@@ -1,0 +1,988 @@
+<main class="book strand-st-testing" data-calc="scientific" data-book-page="topic" data-topic="hypothesis-normal">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis testing &middot; Part 2</span>
+      <h1>Testing a normal mean</h1>
+      <p class="lead">A machine is set to fill cartons with 500 millilitres of juice. A customer thinks it is giving short measures. One carton tells you very little, because single cartons vary. The mean of several cartons varies much less, and that makes it good evidence. This page shows how the mean of a sample is distributed, and how to use it to test a claim about the mean of a normal distribution, with a p-value or a critical region, one-tailed or two-tailed.</p>
+      <p class="where-use"><b>Where you will use this:</b> whenever a claim is about an average rather than a proportion: the mean mass of a product, the mean time a job takes, the mean length of a part.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Testing a normal mean</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on two topics in this course. From <a href="hypothesis-binomial.html">Hypothesis tests with the binomial</a> it uses the language of a test: {m:H_0}, {m:H_1}, the significance level, the p-value, the critical value and the critical region, one-tailed and two-tailed tests, and conclusions that start &ldquo;There is evidence at the 5% level to suggest that&rdquo;. From The normal distribution it uses {m:X sim N(mu, sigma^2)}, your calculator&rsquo;s normal cumulative distribution function and inverse normal function, and standardising, {m:z=frac(x-mu, sigma)}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-mean-of-a-sample">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is Year 2 (A-level) content. Every board states the result of lesson 1 for the sample mean. OCR MEI may also include a test where the variance is not known (lesson 5 mentions it). Check your own board&rsquo;s specification.</p>
+    <p><b>Calculator or table?</b> Every probability and critical value on this page comes from your own calculator&rsquo;s normal functions, as in The normal distribution: the normal cumulative distribution function (inputs, in this order on this page: the lower value, the upper value, the standard deviation and the mean) and the inverse normal function (the area to the left, the standard deviation and the mean). The calculator on this page is a scientific one, with no normal functions: use it for the arithmetic. If your board gives tables, The normal distribution (lesson 3 and Flip it) shows how they are used; lessons 2 and 3 here say where they come in. Where a table gives a different last figure, both answers are accepted.</p>
+    <p><b>Accuracy.</b> Every question says how accurately to give the answer. Give probabilities to 4 decimal places unless the question says otherwise. Keep the calculator&rsquo;s full values while you work, and round only the final answer. Type the number only.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.1108;0.1112" data-mode="value">
+      <p class="qtext">{m:Y sim N(84, 20.25)}. Find {m:P(Y<78.5)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The second number in {m:N(84, 20.25)} is the variance. The calculator needs the standard deviation, {m:sigma=sqrt(20.25)}.</li><li>Normal cumulative distribution function: lower value far below 84, upper value 78.5, {m:sigma=4.5}, {m:mu=84}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.393">You entered the variance, 20.25, as the standard deviation. Enter {m:sigma=sqrt(20.25)=4.5}.</li>
+        <li data-if="0.8892">That is {m:P(Y>78.5)}. &ldquo;Less than 78.5&rdquo; is the area to the left of 78.5.</li>
+      </ul>
+      <div class="solution"><p>{m:sigma=4.5}. Lower value {m:84-45=39}, upper value 78.5, {m:sigma=4.5}, {m:mu=84} gives {m:P(Y<78.5)=0.110812}, which is 0.1108. From a table, {m:z=frac(78.5-84, 4.5)=-1.22} (to 2 decimal places) gives {m:1-0.8888=0.1112}: both are accepted. (The normal distribution page, lessons 2 and 3.)</p></div>
+    </div>
+    <div class="q" data-answers="2.3263" data-mode="value">
+      <p class="qtext">{m:Z sim N(0, 1)}. Find the value {m:a} such that {m:P(Z>a)=0.01}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The inverse normal function uses the area to the left of {m:a}. If 0.01 is to the right, how much is to the left?</li><li>Inverse normal: area 0.99, {m:sigma=1}, {m:mu=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2.3263">That value has 0.01 to its left. The question puts 0.01 to the right of {m:a}, so enter the area {m:1-0.01=0.99}.</li>
+      </ul>
+      <div class="solution"><p>The area to the left of {m:a} is {m:1-0.01=0.99}. Inverse normal with area 0.99, {m:sigma=1}, {m:mu=0} gives 2.326348, which is 2.3263. (The normal distribution page, Flip it.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed test is carried out at the 5% significance level, and the p-value is 0.0614. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Do not reject the null hypothesis, because 0.0614 is more than 0.05</li>
+        <li data-why="A p-value is compared with the significance level. Reject only when the p-value is at most 0.05, and 0.0614 is more.">Reject the null hypothesis, because 0.0614 is a small probability</li>
+        <li data-why="A test never shows that the null hypothesis is true. Not rejecting it means the result is not unusual enough to doubt it.">Accept that the null hypothesis is true</li>
+      </ul>
+      <ol class="ladder"><li>Write 5% as a decimal.</li><li>Is 0.0614 at most 0.05?</li></ol>
+      <div class="solution"><p>0.0614 is more than 0.05, so the result is not significant: do not reject {m:H_0}. (The Hypothesis tests with the binomial page, lesson 2.)</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1.8" data-mode="value">
+      <p class="qtext">A normal distribution has variance 3.24. Find its standard deviation, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The standard deviation is the square root of the variance.</li><li>Which number times itself gives 3.24?</li></ol>
+      <ul class="wrong">
+        <li data-if="1.62">That is half of 3.24. The standard deviation is the square root, not half.</li>
+      </ul>
+      <div class="solution"><p>{m:sigma=sqrt(3.24)=1.8}. Check: {m:1.8*1.8=3.24}.</p></div>
+    </div>
+    <div class="q" data-answers="0.7" data-mode="value">
+      <p class="qtext">Work out {m:frac(4.2, sqrt(36))}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out the square root in the denominator first.</li><li>{m:sqrt(36)=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1167">That is {m:4.2/36}. Take the square root of 36 first.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(36)=6}, so {m:frac(4.2, 6)=0.7}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The mean of a sample</h2>
+    <p><b>An example first.</b> A machine fills cartons of orange juice. The volume of juice in a carton, {m:X} millilitres, is modelled by {m:X sim N(500, 6^2)}: mean 500 millilitres and standard deviation 6 millilitres. A customer buys 9 cartons, each from a different shop on a different day, so that they can be treated as a random sample of the machine&rsquo;s cartons, and works out the mean volume of the 9. Call that mean <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> (read &ldquo;{m:x} bar&rdquo;).</p>
+    <p>Different customers get different cartons, so they get different sample means: for example 501.3, 498.8 and 500.4 millilitres. The sample mean is itself a random variable, written <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math> (&ldquo;{m:X} bar&rdquo;). Its values bunch more closely round 500 than single cartons do, because a carton with too much juice and one with too little cancel each other out in the mean.</p>
+    <p>How much closer? Compare one carton with the mean of 9. One carton has less than 496 millilitres with probability {m:P(X<496)=0.252493}, about 25% (the normal cumulative distribution function with {m:sigma=6} and {m:mu=500}, up to 496). The key idea below says that the mean of 9 cartons has standard deviation {m:frac(6, sqrt(9))=2}. So <math alttext="P(X bar &lt; 496) = 0.022750"><mi>P</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&lt;</mo><mn>496</mn><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow><mo>=</mo><mn>0.022750</mn></math>, about 2% (the same function with standard deviation 2). A mean of 9 cartons is far less likely than one carton to be 4 millilitres short.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim N(mu, sigma^2)}, and <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math> is the mean of a random sample of {m:n} values of {m:X}, then</p>
+      <p><math alttext="X bar is distributed as N(mu, sigma squared, all over n)"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x223c;</mo><mi>N</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mi>&#x3bc;</mi><mo>,</mo><mfrac><mrow><msup><mi>&#x3c3;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>.</p>
+      <ul class="tick">
+        <li>The sample mean has the same mean, {m:mu}, as one value.</li>
+        <li>Its variance is {m:frac(sigma^2, n)}, so its standard deviation is {m:frac(sigma, sqrt(n))}. Some books call this the <em>standard error</em>.</li>
+        <li>It is normal, with a normal population and any sample size.</li>
+        <li>A bigger sample gives a narrower distribution. To halve the standard deviation of <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math>, you need four times as many values.</li>
+      </ul>
+      <p>Every board states this result. Why it works, near the end of the page, gives the reason for the variance and for the normal shape.</p>
+      <p>In the calculator, the standard deviation of <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math> is {m:frac(sigma, sqrt(n))}. Never enter {m:sigma}, and never enter the variance {m:frac(sigma^2, n)}.</p>
+    </div>
+    <figure class="figure-lg">{fig:hypothesis-normal-one-carton}<figcaption>One carton: {m:X sim N(500, 6^2)}. The hatched area, below 496 millilitres, is about 25% of the total.</figcaption></figure>
+    <figure class="figure-lg">{fig:hypothesis-normal-nine-cartons}<figcaption>The mean of 9 cartons: standard deviation 2, so the curve is three times narrower than one carton&rsquo;s (each picture has its own scale: read the axis). The hatched area, below 496 millilitres, is about 2%.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the distribution of the sample mean</h3>
+      <p>For the cartons, {m:X sim N(500, 6^2)}, and a sample of 9 is taken. Find the distribution of <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math>, and <math alttext="P(X bar &lt; 496)"><mi>P</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&lt;</mo><mn>496</mn><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>, to 4 decimal places.</p>
+      <ol class="steps"><li>{m:n=9}, so the variance of <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math> is {m:frac(6^2, 9)=frac(36, 9)=4}, and <math alttext="X bar is distributed as N(500, 4)"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x223c;</mo><mi>N</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mn>500</mn><mo>,</mo><mn>4</mn><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>.</li><li>The standard deviation of <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math> is {m:frac(6, sqrt(9))=2}.</li><li>Normal cumulative distribution function: lower value {m:500-10*2=480}, upper value 496, standard deviation 2, mean 500. The calculator gives 0.022750&hellip;: check yours gives that. A calculator that asks for an upper value only takes 496, 2 and 500, and gives the same.</li></ol>
+      <p>So <math alttext="P(X bar &lt; 496) = 0.0228"><mi>P</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&lt;</mo><mn>496</mn><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow><mo>=</mo><mn>0.0228</mn></math> to 4 decimal places.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sample mean between two values</h3>
+      <p>The height of a variety of pepper plant, eight weeks after sowing, is {m:X} centimetres, where {m:X sim N(73, 8^2)}. A grower measures a random sample of 16 plants. Find the probability that their mean height is between 70.5 and 75 centimetres, to 4 decimal places.</p>
+      <ol class="steps"><li>The standard deviation of the mean is {m:frac(8, sqrt(16))=frac(8, 4)=2}, so <math alttext="X bar is distributed as N(73, 2 squared)"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x223c;</mo><mi>N</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mn>73</mn><mo>,</mo><msup><mn>2</mn><mn>2</mn></msup><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>, where <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math> is the mean height.</li><li>Lower value 70.5, upper value 75, standard deviation 2, mean 73: the calculator gives 0.735695&hellip;</li><li>Or standardise: {m:frac(70.5-73, 2)=-1.25} and {m:frac(75-73, 2)=1}, then the area from {m:-1.25} to 1 under {m:Z}. The answer is the same.</li></ol>
+      <p>So the probability is 0.7357 to 4 decimal places. About 3 random samples of 16 plants in 4 have a mean height in that range.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The length of a type of screw, {m:L} millimetres, is modelled by {m:L sim N(25, 1.2^2)}. A random sample of 16 screws is measured. Find the probability that the mean length is less than 24.57 millimetres.</p>
+      <ol class="steps"><li>The standard deviation of the mean length is {m:frac(1.2, sqrt(16))}, which is exactly <span class="blank" data-answers="0.3">___</span>.</li><li>Use the normal cumulative distribution function with upper value 24.57, the standard deviation from step 1 and mean 25. To 4 decimal places, the probability is <span class="blank" data-answers="0.0759;0.0764">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1.2, 4)=0.3}, and the probability is 0.075881, which is 0.0759. Check by standardising: {m:frac(24.57-25, 0.3)=-1.433333}, and {m:P(Z<-1.433333)=0.075881}. With a table, {m:z} rounds to {m:-1.43}, and {m:1-0.9236=0.0764}: both are accepted.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the mean of a sample</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:X sim N(42, 12^2)}, and <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math> is the mean of a random sample of 18 values of {m:X}. Find the variance of <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math>, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The variance of <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math> is {m:frac(sigma^2, n)}.</li><li>{m:sigma^2=144} and {m:n=18}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.83;2.828;2.8284">That is the standard deviation of <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math>, {m:frac(12, sqrt(18))}. The variance is its square.</li>
+        <li data-if="33.94;33.941">That is {m:frac(144, sqrt(18))}: you divided by {m:sqrt(18)}. The variance divides {m:sigma^2} by {m:n} itself.</li>
+        <li data-if="0.667;0.6667">That is {m:frac(12, 18)}. The variance is {m:sigma^2}, 144, divided by 18.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(12^2, 18)=frac(144, 18)=8}. So <math alttext="X bar is distributed as N(42, 8)"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x223c;</mo><mi>N</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mn>42</mn><mo>,</mo><mn>8</mn><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>, with standard deviation {m:sqrt(8)=2.828427}.</p></div>
+    </div>
+    <div class="q" data-answers="0.15" data-mode="value">
+      <p class="qtext">{m:X sim N(12.4, 0.81)}. Find the standard deviation of the mean of a random sample of 36 values of {m:X}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>First find {m:sigma}: the second number, 0.81, is the variance.</li><li>Then divide {m:sigma} by {m:sqrt(36)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0225">That is the variance of the mean, {m:frac(0.81, 36)}. Its square root is the standard deviation.</li>
+        <li data-if="0.135">That is {m:frac(0.81, 6)}: you divided the variance by {m:sqrt(36)}. Divide {m:sigma=0.9} by 6.</li>
+      </ul>
+      <div class="solution"><p>{m:sigma=sqrt(0.81)=0.9}, so the standard deviation of the mean is {m:frac(0.9, sqrt(36))=frac(0.9, 6)=0.15}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0334;0.0336" data-mode="value">
+      <p class="qtext">The length of a runner bean from one variety, in centimetres, is modelled by {m:N(30, 2.4^2)}. A random sample of 16 beans is measured. Find the probability that their mean length is more than 31.1 centimetres, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The mean of 16 beans has standard deviation {m:frac(2.4, sqrt(16))}.</li><li>Lower value 31.1, upper value far above 30, that standard deviation, mean 30.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3234">That is the probability for one bean, with standard deviation 2.4. The mean of 16 beans has standard deviation {m:frac(2.4, 4)=0.6}.</li>
+        <li data-if="0.0011">You entered the variance of the mean, {m:frac(2.4^2, 16)=0.36}, as the standard deviation. Enter its square root, 0.6.</li>
+      </ul>
+      <div class="solution"><p>The mean <math alttext="X bar is distributed as N(30, 0.6 squared)"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x223c;</mo><mi>N</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mn>30</mn><mo>,</mo><msup><mn>0.6</mn><mn>2</mn></msup><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>. Lower value 31.1, upper value {m:30+10*0.6=36}, standard deviation 0.6, mean 30 gives 0.033377, which is 0.0334. From a table, {m:z=frac(31.1-30, 0.6)=1.83} (to 2 decimal places) gives {m:1-0.9664=0.0336}: both are accepted.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two researchers sample from the same normal population. One uses samples of 10 values, and the other uses samples of 40. How do the distributions of their sample means compare?</p>
+      <ul class="options">
+        <li data-correct>They have the same mean, and the samples of 40 give a standard deviation half as big</li>
+        <li data-why="The standard deviation of the mean is sigma over the square root of n. Four times as many values divides it by the square root of 4, which is 2, not by 4.">They have the same mean, and the samples of 40 give a standard deviation a quarter as big</li>
+        <li data-why="A sample mean is centred on the population mean, whatever the sample size. Only the spread changes.">The samples of 40 give a bigger mean</li>
+      </ul>
+      <ol class="ladder"><li>Write the standard deviation of the mean for {m:n=10} and for {m:n=40}.</li><li>{m:sqrt(40)} is {m:sqrt(4)*sqrt(10)}.</li></ol>
+      <div class="solution"><p>Both have mean {m:mu}. The standard deviations are {m:frac(sigma, sqrt(10))} and {m:frac(sigma, sqrt(40))=frac(sigma, 2 sqrt(10))}: the second is half the first.</p></div>
+    </div>
+    <div class="q" data-answers="64" data-mode="value">
+      <p class="qtext">{m:X} is normal with standard deviation 12. How many values must a random sample have, so that the standard deviation of the sample mean is 1.5? Give a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Solve {m:frac(12, sqrt(n))=1.5}.</li><li>{m:sqrt(n)=frac(12, 1.5)}, then square.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:sqrt(n)}. Square it to find {m:n}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(n)=frac(12, 1.5)=8}, so {m:n=8^2=64}. Check: {m:frac(12, sqrt(64))=frac(12, 8)=1.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.7522" data-mode="value">
+      <p class="qtext">The mass of a cherry tomato from one grower, in grams, is modelled by {m:N(18, 9)}. Find the probability that the mean mass of a random sample of 4 tomatoes is between 16.8 grams and 20.7 grams, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:sigma=sqrt(9)=3}, and the mean of 4 has standard deviation {m:frac(3, sqrt(4))}.</li><li>Lower value 16.8, upper value 20.7, standard deviation 1.5, mean 18.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4714">That uses standard deviation 3, which is right for one tomato. The mean of 4 has standard deviation {m:frac(3, 2)=1.5}.</li>
+      </ul>
+      <div class="solution"><p>The mean <math alttext="X bar is distributed as N(18, 1.5 squared)"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x223c;</mo><mi>N</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mn>18</mn><mo>,</mo><msup><mn>1.5</mn><mn>2</mn></msup><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>. Lower value 16.8, upper value 20.7, standard deviation 1.5, mean 18 gives 0.752214, which is 0.7522. By standardising, {m:z=-0.8} and {m:z=1.8}, and a table gives {m:0.9641-0.2119=0.7522}, the same.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim N(76, 36)}. A random sample of 4 values of {m:X} is taken. What is the distribution of the sample mean?</p>
+      <ul class="options">
+        <li data-correct>Normal, with mean 76 and variance 9</li>
+        <li data-why="Variance 1.5 is the standard deviation, 6, divided by 4. The variance of the mean is the variance, 36, divided by 4.">Normal, with mean 76 and variance 1.5</li>
+        <li data-why="The sample mean is centred on the population mean, 76. Only the variance is divided by 4.">Normal, with mean 19 and variance 9</li>
+      </ul>
+      <ol class="ladder"><li>The mean stays at {m:mu}.</li><li>The variance is {m:frac(sigma^2, n)}, and {m:sigma^2=36}.</li></ol>
+      <div class="solution"><p>The sample mean is {m:N(76, frac(36, 4))=N(76, 9)}, with standard deviation 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Testing a mean with a p-value</h2>
+    <p><b>An example first.</b> Back to the cartons. The customer thinks the machine has drifted, and now puts in less than 500 millilitres on average. The standard deviation of the machine is known from long use to be 6 millilitres, and is assumed not to have changed. Her 9 cartons, a random sample, have mean <math alttext="x bar = 496.3"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>=</mo><mn>496.3</mn></math> millilitres.</p>
+    <p>Let {m:mu} be the mean volume of all the cartons the machine now fills. The test assumes nothing has changed until there is evidence that it has: {m:H_0}: {m:mu=500}. The customer suspects less: {m:H_1}: {m:mu<500}, a one-tailed test, at the 5% level. The test statistic is the sample mean, <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math>. If {m:H_0} is true, <math alttext="X bar is distributed as N(500, 6 squared, all over 9)"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x223c;</mo><mi>N</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mn>500</mn><mo>,</mo><mfrac><mrow><msup><mn>6</mn><mn>2</mn></msup></mrow><mrow><mn>9</mn></mrow></mfrac><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>, with standard deviation 2.</p>
+    <p>As in a binomial test, the p-value is the probability, if {m:H_0} is true, of a result at least as extreme as the one observed, in the direction of {m:H_1}. Here that is a mean of 496.3 or less:</p>
+    <p><math alttext="P(X bar is less than or equal to 496.3) = 0.032157"><mi>P</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mn>496.3</mn><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow><mo>=</mo><mn>0.032157</mn></math> (normal cumulative distribution function: lower value 480, upper value 496.3, standard deviation 2, mean 500).</p>
+    <p>0.0322 is less than 0.05, so the result is significant: reject {m:H_0}. There is evidence at the 5% level to suggest that the mean volume of juice in the cartons is less than 500 millilitres.</p>
+    <p><b>The same test with z.</b> Standardise the sample mean, using the standard deviation of <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math>: {m:z=frac(496.3-500, 2)=-1.85}. Then the p-value is {m:P(Z<=-1.85)=0.032157} (normal cumulative distribution function: lower value far below 0, upper value {m:-1.85}, standard deviation 1, mean 0), the same. The number {m:z} is also called the test statistic. If you use a table, round {m:z} to 2 decimal places first, as in The normal distribution.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to test {m:H_0}: {m:mu=mu_0} for a normal population with known standard deviation {m:sigma}, using the mean <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> of a random sample of {m:n} values:</p>
+      <ul class="tick">
+        <li>If {m:H_0} is true, <math alttext="X bar is distributed as N(mu sub 0, sigma squared, all over n)"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x223c;</mo><mi>N</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><msub><mi>&#x3bc;</mi><mn>0</mn></msub><mo>,</mo><mfrac><mrow><msup><mi>&#x3c3;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>. The hypotheses are about {m:mu}, the population mean, never about <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math>.</li>
+        <li>If {m:H_1} says {m:mu} is bigger, the p-value is <math alttext="P(X bar is greater than or equal to x bar)"><mi>P</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>; if smaller, <math alttext="P(X bar is less than or equal to x bar)"><mi>P</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>.</li>
+        <li>Or work out the test statistic <math alttext="z = (x bar - mu sub 0) over (sigma over sqrt(n))"><mi>z</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2212;</mo><msub><mi>&#x3bc;</mi><mn>0</mn></msub></mrow><mrow><mfrac><mrow><mi>&#x3c3;</mi></mrow><mrow><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></mfrac></math> and find {m:P(Z>=z)} or {m:P(Z<=z)}: the same value.</li>
+        <li>If the p-value is at most the significance level, reject {m:H_0}. Otherwise, do not reject it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a result that is not significant</h3>
+      <p>The mass of a hen&rsquo;s egg on a farm has been modelled by {m:N(58, 5^2)} grams. The farmer changes the hens&rsquo; feed and thinks the mean mass will go up; the standard deviation is assumed to stay at 5 grams. A random sample of 20 eggs laid after the change has mean mass 59.6 grams. Test, at the 5% level, whether the mean mass has increased.</p>
+      <ol class="steps"><li>Let {m:mu} grams be the mean mass of an egg laid after the change. {m:H_0}: {m:mu=58}, {m:H_1}: {m:mu>58}.</li><li>If {m:H_0} is true, the sample mean has standard deviation {m:frac(5, sqrt(20))=1.118034}.</li><li>{m:H_1} says bigger, so the p-value is the probability that the sample mean is at least 59.6: lower value 59.6, upper value {m:58+10*1.118034=69.18034}, standard deviation 1.118034, mean 58 gives 0.076203.</li><li>0.0762 is more than 0.05, so the result is not significant: do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the mean mass of the eggs has increased. A sample mean 1.6 grams above 58 would happen by chance about 8 times in 100 with no change at all.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a significant result, with z</h3>
+      <p>A runner&rsquo;s times for 400 metres have been modelled by {m:N(62.5, 2.8^2)} seconds. After a new training plan, her coach records 16 of her runs, chosen at random over a month: their mean time is 61.25 seconds. Assuming the standard deviation is unchanged, test at the 5% level whether her mean time has gone down.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=62.5}, {m:H_1}: {m:mu<62.5}, where {m:mu} seconds is her mean time after the new plan.</li><li>The standard deviation of the sample mean is {m:frac(2.8, sqrt(16))=0.7}.</li><li>{m:z=frac(61.25-62.5, 0.7)=frac(-1.25, 0.7)=-1.785714}.</li><li>{m:P(Z<=-1.785714)=0.037073} (standard deviation 1, mean 0): less than 0.05, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the runner&rsquo;s mean time for 400 metres has gone down.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A drinks machine is set to put a mean of 200 millilitres in each cup, and the volume is normal with standard deviation 10 millilitres. Staff think it is giving less. A random sample of 20 cups has mean 195.6 millilitres. Test at the 5% level.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=200}, {m:H_1}: {m:mu<200}. If {m:H_0} is true, the sample mean has standard deviation <span class="blank" data-answers="2.2361">___</span>, to 4 decimal places.</li><li>Use the normal cumulative distribution function, with upper value 195.6, the standard deviation from step 1, and the mean from {m:H_0}. To 4 decimal places, the p-value is <span class="blank" data-answers="0.0245;0.0244">___</span>.</li><li>Compare the p-value with 0.05, then decide.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(10, sqrt(20))=2.236068}, which is 2.2361. The p-value is 0.024549, which is 0.0245 (or {m:z=frac(195.6-200, 2.236068)=-1.96774}, and {m:P(Z<=-1.96774)=0.024549}; with a table, {m:z} rounds to {m:-1.97}, and {m:1-0.9756=0.0244}: both are accepted). That is less than 0.05, so reject {m:H_0}: there is evidence at the 5% level to suggest that the machine&rsquo;s mean volume is less than 200 millilitres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: p-values</h2>
+    <div class="q" data-answers="0.0484;0.0485" data-mode="value">
+      <p class="qtext">{m:X} is normal with standard deviation 4. {m:H_0}: {m:mu=35} and {m:H_1}: {m:mu>35}. A random sample of 10 values has mean 37.1. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>If {m:H_0} is true, the sample mean has mean 35 and standard deviation {m:frac(4, sqrt(10))}.</li><li>{m:H_1} says bigger: find the probability that the sample mean is at least 37.1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2998">That uses standard deviation 4, which is right for one value. The mean of 10 values has standard deviation {m:frac(4, sqrt(10))=1.264911}.</li>
+        <li data-if="0.9516;0.9515">That is the probability that the sample mean is at most 37.1. {m:H_1} says bigger, so the p-value is the upper tail.</li>
+      </ul>
+      <div class="solution"><p>Standard deviation {m:frac(4, sqrt(10))=1.264911}. Lower value 37.1, upper value far above 35, standard deviation 1.264911, mean 35 gives 0.048438, which is 0.0484. With a table: {m:z=frac(2.1, 1.264911)=1.660196}, which is 1.66 to 2 decimal places, and {m:1-0.9515=0.0485}: both are accepted.</p></div>
+    </div>
+    <div class="q" data-answers="0.0586;0.0582" data-mode="value">
+      <p class="qtext">{m:X} is normal with standard deviation 15. {m:H_0}: {m:mu=120} and {m:H_1}: {m:mu<120}. A random sample of 25 values has mean 115.3. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The sample mean has standard deviation {m:frac(15, sqrt(25))} if {m:H_0} is true.</li><li>{m:H_1} says smaller: find the probability that the sample mean is at most 115.3.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.377">That uses standard deviation 15. The mean of 25 values has standard deviation {m:frac(15, 5)=3}.</li>
+        <li data-if="0.9414">That is the upper tail. {m:H_1} says smaller, so the p-value is the probability of a sample mean of 115.3 or less.</li>
+      </ul>
+      <div class="solution"><p>Standard deviation {m:frac(15, 5)=3}, and {m:z=frac(115.3-120, 3)=-1.566667}. The p-value is {m:P(Z<=-1.566667)=0.058596}, which is 0.0586. With {m:z} rounded to {m:-1.57}, a table gives {m:1-0.9418=0.0582}: both are accepted. It is more than 0.05: at the 5% level, do not reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A bakery says that its large loaves have a mean mass of 800 grams. A customer thinks they are lighter. She weighs a random sample of 12 loaves, and their mean mass is 793 grams. Which hypotheses should she test?</p>
+      <ul class="options">
+        <li data-correct>Null hypothesis {m:mu=800}, alternative hypothesis {m:mu<800}, where {m:mu} is the mean mass of all the bakery&rsquo;s large loaves</li>
+        <li data-why="793 grams is the sample's mean: it is the evidence, not part of a hypothesis. Both hypotheses use the claimed value, 800.">Null hypothesis {m:mu=800}, alternative hypothesis {m:mu<793}</li>
+        <li data-why="The hypotheses are about the mean of all the loaves, the population mean. The sample mean is what you observe.">Null hypothesis: the sample mean is 800, alternative hypothesis: the sample mean is less than 800</li>
+      </ul>
+      <ol class="ladder"><li>Which claim is assumed true until there is evidence against it?</li><li>Are the hypotheses about these 12 loaves, or all of them?</li></ol>
+      <div class="solution"><p>{m:H_0}: {m:mu=800} and {m:H_1}: {m:mu<800}, about the population mean. The sample mean, 793 grams, is used to decide.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed test of a normal mean is carried out at the 1% level, and the p-value is 0.0083. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Reject the null hypothesis, because 0.0083 is less than 0.01</li>
+        <li data-why="A small p-value is evidence against the null hypothesis: the result would be rare if it were true. Compare it with the level.">Do not reject the null hypothesis, because 0.0083 is very small</li>
+        <li data-why="1% as a decimal is 0.01, not 0.001.">Do not reject the null hypothesis, because 0.0083 is more than 0.001</li>
+      </ul>
+      <ol class="ladder"><li>What is 1% as a decimal?</li><li>Significant means the p-value is at most the level.</li></ol>
+      <div class="solution"><p>1% is 0.01, and 0.0083 is less than 0.01, so the result is significant at the 1% level: reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-answers="1.4" data-mode="value">
+      <p class="qtext">{m:X} is normal with standard deviation 9. {m:H_0}: {m:mu=98.5}. A random sample of 36 values has mean 100.6. Find the test statistic {m:z}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:z} is the sample mean minus 98.5, divided by the standard deviation of the sample mean.</li><li>The standard deviation of the sample mean is {m:frac(9, sqrt(36))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2333">You divided by {m:sigma=9}. Divide by the standard deviation of the sample mean, {m:frac(9, 6)=1.5}.</li>
+        <li data-if="0.9333">You divided by the variance of the sample mean, {m:frac(81, 36)=2.25}. Divide by its square root, 1.5.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(9, sqrt(36))=1.5}, so {m:z=frac(100.6-98.5, 1.5)=frac(2.1, 1.5)=1.4}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0315;0.0314" data-mode="value">
+      <p class="qtext">The breaking strength of a type of rope is normal, with mean 840 newtons and standard deviation 25 newtons. A new fibre is meant to make it stronger, and the standard deviation is assumed not to change. A random sample of 15 ropes made with the new fibre has mean breaking strength 852 newtons. Find the p-value for a test of {m:H_0}: {m:mu=840} against {m:H_1}: {m:mu>840}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>If {m:H_0} is true, the sample mean has mean 840 and standard deviation {m:frac(25, sqrt(15))}.</li><li>Find the probability that the sample mean is at least 852.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3156">That uses standard deviation 25, for one rope. The mean of 15 ropes has standard deviation {m:frac(25, sqrt(15))=6.454972}.</li>
+      </ul>
+      <div class="solution"><p>Standard deviation {m:frac(25, sqrt(15))=6.454972}. Lower value 852, upper value far above 840, standard deviation 6.454972, mean 840 gives 0.031511, which is 0.0315. With a table: {m:z=frac(12, 6.454972)=1.859032}, which is 1.86, and {m:1-0.9686=0.0314}: both are accepted. At the 5% level that is significant.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:H_0}: {m:mu=50} and {m:H_1}: {m:mu>50}, for a normal population. A random sample has mean 52.3. Which probability is the p-value?</p>
+      <ul class="options">
+        <li data-correct>The probability, if the mean is 50, that the sample mean is at least 52.3</li>
+        <li data-why="For a continuous variable, the probability of one exact value is 0. The p-value is a tail: 52.3 or more.">The probability, if the mean is 50, that the sample mean is exactly 52.3</li>
+        <li data-why="The p-value is worked out assuming the null hypothesis, so the mean used is 50, not the sample mean.">The probability, if the mean is 52.3, that the sample mean is at least 50</li>
+      </ul>
+      <ol class="ladder"><li>Which value of {m:mu} does the test assume?</li><li>Which results are at least as extreme as 52.3, in the direction of {m:H_1}?</li></ol>
+      <div class="solution"><p>The p-value is worked out if {m:H_0} is true, so with mean 50. {m:H_1} says bigger, so it is the probability that the sample mean is 52.3 or more.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Critical values and the critical region</h2>
+    <p><b>An example first.</b> For the cartons, decide before any cartons are bought which sample means would make you reject {m:H_0}: {m:mu=500} in favour of {m:H_1}: {m:mu<500}, at the 5% level. Small sample means are evidence for {m:H_1}, so the critical region is <math alttext="x bar is less than or equal to c"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mi>c</mi></math>, where the area below {m:c} is 0.05:</p>
+    <p>Inverse normal: area 0.05, standard deviation 2, mean 500. The calculator gives 496.710&hellip;</p>
+    <p>So the critical region is <math alttext="x bar is less than or equal to 496.71"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mn>496.71</mn></math>, and 496.71 is the critical value. The customer&rsquo;s mean, 496.3, is in the critical region, so reject {m:H_0}: the same decision as the p-value gave.</p>
+    <figure class="figure-lg">{fig:hypothesis-normal-cartons-region}<figcaption>The distribution of the mean of 9 cartons if {m:H_0} is true. The hatched area, sample means of 496.71 millilitres or less, is the critical region: its probability is 0.05.</figcaption></figure>
+    <p><b>Exactly the level.</b> In a binomial test the critical region usually has probability below the level, because a count jumps from one whole number to the next. The sample mean is continuous, so the critical value can be placed where the area is exactly 0.05. The actual significance level of a test of a normal mean is the significance level itself.</p>
+    <p><b>With z.</b> Inverse normal with standard deviation 1 and mean 0 gives the critical values of {m:Z}. These are the ones you need most often (your board&rsquo;s table may give fewer decimal places, such as 1.645):</p>
+    <div class="data-region" role="region" aria-label="Critical values of z" tabindex="0">
+    <table class="data-table" id="critical-z">
+      <caption>Critical values of z, from the inverse normal function</caption>
+      <thead><tr><th scope="col">Area in the upper tail</th><th scope="col">Critical value of z</th></tr></thead>
+      <tbody>
+        <tr><td>0.1</td><td>1.2816</td></tr>
+        <tr><td>0.05</td><td>1.6449</td></tr>
+        <tr><td>0.025</td><td>1.9600</td></tr>
+        <tr><td>0.01</td><td>2.3263</td></tr>
+        <tr><td>0.005</td><td>2.5758</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Write {m:z_c} for a critical value of {m:Z}, to keep it apart from the test statistic {m:z}. For a lower tail, use the negative: {m:-1.6449} has area 0.05 below it. For the cartons, {m:500-1.6449*2=496.7102}, the critical value again.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a one-tailed test of {m:H_0}: {m:mu=mu_0} at level {m:alpha}, with <math alttext="X bar is distributed as N(mu sub 0, sigma squared, all over n)"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x223c;</mo><mi>N</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><msub><mi>&#x3bc;</mi><mn>0</mn></msub><mo>,</mo><mfrac><mrow><msup><mi>&#x3c3;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math> if {m:H_0} is true:</p>
+      <ul class="tick">
+        <li>If {m:H_1} says smaller, the critical region is <math alttext="x bar is less than or equal to c"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mi>c</mi></math>, where {m:c=mu_0-z_c frac(sigma, sqrt(n))}: the inverse normal with area {m:alpha}.</li>
+        <li>If {m:H_1} says bigger, it is <math alttext="x bar is greater than or equal to c"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mi>c</mi></math>, where {m:c=mu_0+z_c frac(sigma, sqrt(n))}: the inverse normal with area {m:1-alpha}.</li>
+        <li>Here {m:z_c} is the critical value of {m:Z} from the table above. Equivalently, reject {m:H_0} when the test statistic {m:z} is beyond {m:z_c}.</li>
+        <li>The probability of the critical region, if {m:H_0} is true, is exactly the level.</li>
+      </ul>
+      <p><b>Rounding a critical value.</b> Each question says how many decimal places to give. If a sample mean is very close to a critical value, compare it with the unrounded value.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an upper critical region</h3>
+      <p>Bags of cement are filled by a machine, and the mass of cement in a bag is normal with standard deviation 0.8 kilograms. The bags should have a mean of 25 kilograms. A manager suspects the machine is putting in too much. He will weigh a random sample of 20 bags. Find the critical region for a test at the 1% level.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=25}, {m:H_1}: {m:mu>25}. If {m:H_0} is true, the sample mean has standard deviation {m:frac(0.8, sqrt(20))=0.178885}.</li><li>{m:H_1} says bigger, so the area to the left of {m:c} is {m:1-0.01=0.99}. Inverse normal: area 0.99, standard deviation 0.178885, mean 25 gives 25.41615.</li><li>Or: {m:c=25+2.3263*0.178885=25.4161}.</li></ol>
+      <p>The critical region is <math alttext="x bar is greater than or equal to 25.42"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mn>25.42</mn></math> kilograms (to 2 decimal places). Sample means above about 25.42 kilograms would be evidence, at the 1% level, that the machine overfills.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: deciding with z</h3>
+      <p>The manager&rsquo;s 20 bags have mean mass 25.35 kilograms. Carry out the test at the 1% level using {m:z}.</p>
+      <ol class="steps"><li>{m:z=frac(25.35-25, 0.178885)=1.956559}.</li><li>For {m:H_1}: {m:mu>25} at 1%, the critical value of {m:Z} is 2.3263.</li><li>1.9566 is less than 2.3263, so {m:z} is not in the critical region: do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 1% level to suggest that the machine puts more than 25 kilograms of cement in a bag, on average. The sample mean, 25.35, is below the critical value 25.42 found above: the same decision.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The time a worker takes to assemble a chair is normal with standard deviation 3 minutes, and the mean has been 38 minutes. A new method is meant to make the mean shorter. A random sample of 16 chairs made by the new method will be timed. Find the critical region for a test at the 10% level.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=38}, {m:H_1}: {m:mu<38}. The sample mean has standard deviation exactly <span class="blank" data-answers="0.75">___</span> if {m:H_0} is true.</li><li>Inverse normal with area 0.1, the standard deviation from step 1 and mean 38. To 2 decimal places, the critical value is <span class="blank" data-answers="37.04">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(3, sqrt(16))=0.75}. The inverse normal gives 37.038836, which is 37.04 (or {m:38-1.2816*0.75=37.0388}). The critical region is sample means of 37.04 minutes or less.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: critical regions</h2>
+    <div class="q" data-answers="62.6" data-mode="value">
+      <p class="qtext">{m:X} is normal with standard deviation 5. {m:H_0}: {m:mu=60} and {m:H_1}: {m:mu>60}, at the 5% level, with a random sample of 10 values. The critical region is <math alttext="x bar is greater than or equal to c"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mi>c</mi></math>. Find {m:c}, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>The sample mean has standard deviation {m:frac(5, sqrt(10))} if {m:H_0} is true.</li><li>Inverse normal with area {m:1-0.05=0.95}, that standard deviation and mean 60.</li></ol>
+      <ul class="wrong">
+        <li data-if="57.4">That has 0.05 below it: it is the critical value for {m:H_1}: {m:mu<60}. Here {m:H_1} says bigger, so use area 0.95.</li>
+        <li data-if="68.2">That uses standard deviation 5. The sample mean of 10 values has standard deviation {m:frac(5, sqrt(10))=1.581139}.</li>
+      </ul>
+      <div class="solution"><p>Inverse normal: area 0.95, standard deviation 1.581139, mean 60 gives 62.600742, which is 62.6. Or {m:60+1.6449*1.581139=62.6008}. With 1.645 or 1.64 from a table you also get 62.6.</p></div>
+    </div>
+    <div class="q" data-answers="8.17" data-mode="value">
+      <p class="qtext">The thickness of glass sheets from a factory is normal with standard deviation 0.6 millimetres. {m:H_0}: {m:mu=8.5} and {m:H_1}: {m:mu<8.5}, at the 1% level, with a random sample of 18 sheets. Find the critical value of the sample mean, to 2 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The sample mean has standard deviation {m:frac(0.6, sqrt(18))}.</li><li>{m:H_1} says smaller: inverse normal with area 0.01.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.83">That has 0.01 above it. {m:H_1} says smaller, so the critical value is below 8.5.</li>
+        <li data-if="7.1">That uses standard deviation 0.6 for the sample mean. Divide by {m:sqrt(18)} first.</li>
+      </ul>
+      <div class="solution"><p>Standard deviation {m:frac(0.6, sqrt(18))=0.141421}. Inverse normal: area 0.01, standard deviation 0.141421, mean 8.5 gives 8.171005, which is 8.17. Or {m:8.5-2.3263*0.141421=8.1710}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0174" data-mode="value">
+      <p class="qtext">If {m:H_0} is true, a sample mean has mean 40 and standard deviation 0.9. A test uses the critical region <math alttext="x bar is greater than or equal to 41.9"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mn>41.9</mn></math>. Find the probability that the test rejects {m:H_0} when {m:H_0} is true, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The test rejects when the sample mean is in the critical region: 41.9 or more.</li><li>Normal cumulative distribution function: lower value 41.9, upper value far above 40, standard deviation 0.9, mean 40.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.05">The probability is exactly the level only when the region was built with the inverse normal for that level. This region was given: work out its probability, the area above 41.9.</li>
+        <li data-if="0.9826">That is the probability that the sample mean is below 41.9. The test rejects when it is 41.9 or more.</li>
+      </ul>
+      <div class="solution"><p>Lower value 41.9, upper value {m:40+10*0.9=49}, standard deviation 0.9, mean 40 gives 0.017381, which is 0.0174. With a table, {m:z=frac(1.9, 0.9)=2.111111}, which is 2.11, and {m:1-0.9826=0.0174}, the same. This is the actual significance level of the test: about 1.7%.</p></div>
+    </div>
+    <div class="q" data-answers="-1.75" data-mode="value">
+      <p class="qtext">A test has {m:H_1}: {m:mu<mu_0} at the 4% level. Find the critical value of {m:Z}, to 2 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:H_1} says smaller, so the critical region is in the lower tail, with area 0.04.</li><li>4% is not in the table: use the inverse normal with area 0.04, standard deviation 1, mean 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.75">That has 0.04 above it. For {m:H_1}: {m:mu<mu_0}, the critical value is in the lower tail, so it is negative.</li>
+      </ul>
+      <div class="solution"><p>Inverse normal with area 0.04, standard deviation 1 and mean 0 gives {m:-1.750686}, which is {m:-1.75}. Reject {m:H_0} when {m:z<=-1.750686}.</p></div>
+    </div>
+    <div class="q" data-answers="6.217" data-mode="value">
+      <p class="qtext">The diameter of ball bearings from a machine is normal with standard deviation 0.05 millimetres, and the mean should be 6.2 millimetres. An engineer will measure a random sample of 15 bearings, to test at the 10% level whether the mean is too big. Find the critical value of the sample mean, to 3 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:H_0}: {m:mu=6.2}, {m:H_1}: {m:mu>6.2}. The sample mean has standard deviation {m:frac(0.05, sqrt(15))}.</li><li>Inverse normal with area 0.9.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.183">That has 0.1 above it in the lower tail. The engineer tests whether the mean is too big, so the critical value is above 6.2.</li>
+      </ul>
+      <div class="solution"><p>Standard deviation {m:frac(0.05, sqrt(15))=0.01291}. Inverse normal: area 0.9, standard deviation 0.01291, mean 6.2 gives 6.216545, which is 6.217. Or {m:6.2+1.2816*0.01291=6.21655}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:H_0}: {m:mu=74} and {m:H_1}: {m:mu<74}. At the 5% level, the critical region is <math alttext="x bar is less than or equal to 72.36"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mn>72.36</mn></math>. The sample mean is 72.5. What should you conclude?</p>
+      <ul class="options">
+        <li data-correct>Do not reject the null hypothesis, because 72.5 is not in the critical region</li>
+        <li data-why="The critical region is sample means of 72.36 or less. 72.5 is more than 72.36, so it is outside the region.">Reject the null hypothesis, because 72.5 is less than 74</li>
+        <li data-why="Not rejecting the null hypothesis never shows it is true. The sample is not unusual enough to doubt it, and that is all.">The mean is shown to be 74</li>
+      </ul>
+      <ol class="ladder"><li>Is 72.5 at most 72.36?</li><li>A sample mean outside the critical region means do not reject.</li></ol>
+      <div class="solution"><p>72.5 is more than 72.36, so it is not in the critical region: do not reject {m:H_0}. A sample mean below 74 is not enough on its own; it must be far enough below.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The hatched area, sample means of 47.33 or more, shows the critical region of a test of {m:H_0}: {m:mu=45} against {m:H_1}: {m:mu>45}. If {m:H_0} is true, the sample mean has standard deviation 1. At which significance level was the test carried out?</p>
+      <figure class="qfig-lg">{fig:hypothesis-normal-which-level}</figure>
+      <ul class="options">
+        <li data-correct>The 1% level</li>
+        <li data-why="At 5% the critical value is 1.6449 standard deviations above 45, about 46.64. The hatching starts at 47.33.">The 5% level</li>
+        <li data-why="At 2.5% the critical value is 1.96 standard deviations above 45, about 46.96. The hatching starts at 47.33.">The 2.5% level</li>
+      </ul>
+      <ol class="ladder"><li>The hatching starts at 47.33. How many standard deviations above 45 is that?</li><li>Compare that number with the critical values of {m:Z}.</li></ol>
+      <div class="solution"><p>{m:frac(47.33-45, 1)=2.33}, which is the critical value 2.3263 rounded. The area above it is 0.01, so the test is at the 1% level.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Two-tailed tests</h2>
+    <p><b>An example first.</b> The juice company itself wants to know whether the machine has drifted either way: too little juice upsets customers, and too much costs money. So {m:H_0}: {m:mu=500} and {m:H_1}: {m:mu!=500}, at the 5% level. Means that are too small and means that are too big are both evidence against {m:H_0}, so the critical region has two parts. As in a binomial test, each tail gets half the level: 0.025.</p>
+    <ul class="tick">
+      <li>Lower part: inverse normal with area 0.025, standard deviation 2, mean 500 gives 496.080 (or {m:500-1.96*2=496.08}).</li>
+      <li>Upper part: area 0.975 gives 503.920 (or {m:500+1.96*2=503.92}).</li>
+    </ul>
+    <p>The critical region is <math alttext="x bar is less than or equal to 496.08"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mn>496.08</mn></math> or <math alttext="x bar is greater than or equal to 503.92"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mn>503.92</mn></math>. The customer&rsquo;s mean of 496.3 is not in it, so the two-tailed test does not reject {m:H_0}, although the one-tailed test in lesson 2 did. A two-tailed test needs stronger evidence in each direction, because half its level goes on each side.</p>
+    <figure class="figure-lg">{fig:hypothesis-normal-cartons-two-tails}<figcaption>The distribution of the mean of 9 cartons if {m:H_0} is true. Both hatched tails, below 496.08 and above 503.92 millilitres, make up the critical region: each has probability 0.025.</figcaption></figure>
+    <p><b>With a p-value.</b> 496.3 is below 500, so find the lower tail, <math alttext="P(X bar is less than or equal to 496.3) = 0.032157"><mi>P</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mn>496.3</mn><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow><mo>=</mo><mn>0.032157</mn></math>, and compare it with half the level, 0.025. It is more, so do not reject. (Doubling the tail and comparing with 0.05 gives the same decision.)</p>
+    <div class="key">
+      <p><b>Key idea:</b> a two-tailed test of {m:H_0}: {m:mu=mu_0} against {m:H_1}: {m:mu!=mu_0} puts half the level in each tail.</p>
+      <ul class="tick">
+        <li>The critical region is <math alttext="x bar is less than or equal to mu sub 0 - z sub c(sigma over sqrt(n))"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><msub><mi>&#x3bc;</mi><mn>0</mn></msub><mo>&#x2212;</mo><msub><mi>z</mi><mi>c</mi></msub><mfrac><mrow><mi>&#x3c3;</mi></mrow><mrow><msqrt><mi>n</mi></msqrt></mrow></mfrac></math> or <math alttext="x bar is greater than or equal to mu sub 0 + z sub c(sigma over sqrt(n))"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><msub><mi>&#x3bc;</mi><mn>0</mn></msub><mo>+</mo><msub><mi>z</mi><mi>c</mi></msub><mfrac><mrow><mi>&#x3c3;</mi></mrow><mrow><msqrt><mi>n</mi></msqrt></mrow></mfrac></math>, where {m:z_c} has half the level above it: 1.96 at the 5% level.</li>
+        <li>For a p-value, compare <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> with {m:mu_0}. Below it, find <math alttext="P(X bar is less than or equal to x bar)"><mi>P</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>; above it, <math alttext="P(X bar is greater than or equal to x bar)"><mi>P</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>. Compare that tail with half the level.</li>
+        <li>With {m:z}: reject when the size of the test statistic {m:z}, ignoring its sign, is at least {m:z_c}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed test with a p-value</h3>
+      <p>A coffee shop&rsquo;s machine pours shots of espresso. The volume of a shot is normal with standard deviation 2.5 millilitres, and is meant to have mean 30 millilitres. The manager wants to know whether the mean has changed. A random sample of 20 shots has mean 31.3 millilitres. Test at the 5% level.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=30}, {m:H_1}: {m:mu!=30}: two-tailed, so 0.025 in each tail.</li><li>The sample mean has standard deviation {m:frac(2.5, sqrt(20))=0.559017}. 31.3 is above 30, so find the upper tail.</li><li>{m:z=frac(31.3-30, 0.559017)=2.325511}, and {m:P(Z>=2.325511)=0.010022} (normal cumulative distribution function with standard deviation 1 and mean 0).</li><li>0.0100 is less than 0.025, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the mean volume of an espresso shot has changed from 30 millilitres.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed critical region</h3>
+      <p>Fence panels are cut by a machine, and their length is normal with standard deviation 4 millimetres. The mean should be 1830 millimetres. An inspector will measure a random sample of 12 panels to test whether the mean is different, at the 10% level. Find the critical region.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=1830}, {m:H_1}: {m:mu!=1830}. Each tail gets 0.05.</li><li>The sample mean has standard deviation {m:frac(4, sqrt(12))=1.154701}.</li><li>Lower: inverse normal with area 0.05 gives 1828.100687. Upper: area 0.95 gives 1831.899313.</li></ol>
+      <p>The critical region is <math alttext="x bar is less than or equal to 1828.1"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mn>1828.1</mn></math> or <math alttext="x bar is greater than or equal to 1831.9"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mn>1831.9</mn></math> millimetres, to 1 decimal place.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A normal population has standard deviation 6, and a two-tailed test of {m:H_0}: {m:mu=75} is to be carried out at the 1% level with a random sample of 16 values. Find the critical region.</p>
+      <ol class="steps"><li>Two-tailed at 1%: each tail gets an area of exactly <span class="blank" data-answers="0.005">___</span>.</li><li>The sample mean has standard deviation {m:frac(6, sqrt(16))=1.5}. Inverse normal with the lower tail&rsquo;s area, standard deviation 1.5 and mean 75: the lower critical value, to 2 decimal places, is <span class="blank" data-answers="71.14">___</span>.</li><li>By symmetry, the upper critical value is the same distance above 75.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Half of 0.01 is 0.005. The inverse normal gives 71.136256, which is 71.14, and the upper value is 78.863744, which is 78.86 (or {m:75+-2.5758*1.5}). The critical region is <math alttext="x bar is less than or equal to 71.14"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mn>71.14</mn></math> or <math alttext="x bar is greater than or equal to 78.86"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mn>78.86</mn></math>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two-tailed tests</h2>
+    <div class="q" data-answers="134.12 and 145.88" data-mode="value">
+      <p class="qtext">{m:X} is normal with standard deviation 12. {m:H_0}: {m:mu=140} and {m:H_1}: {m:mu!=140}, at the 5% level, with a random sample of 16 values. The critical region is <math alttext="x bar is less than or equal to a"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mi>a</mi></math> or <math alttext="x bar is greater than or equal to b"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mi>b</mi></math>. Find {m:a} and {m:b}, each to 2 decimal places. Type the two numbers, the smaller first, like <span class="typed">12.34 and 56.78</span>.</p>
+      <ol class="ladder"><li>The sample mean has standard deviation {m:frac(12, sqrt(16))=3}. Each tail gets 0.025.</li><li>Inverse normal with areas 0.025 and 0.975, or {m:140+-1.96*3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="135.07 and 144.93">You put 5% in each tail, with 1.6449. A two-tailed test at 5% puts 0.025 in each, so use 1.96.</li>
+      </ul>
+      <div class="solution"><p>{m:1.959964*3=5.879892}, so {m:a=140-5.879892=134.120108}, which is 134.12, and {m:b=140+5.879892=145.879892}, which is 145.88.</p></div>
+    </div>
+    <div class="q" data-answers="0.0495" data-mode="value">
+      <p class="qtext">{m:X} is normal with standard deviation 0.12. {m:H_0}: {m:mu=2.5} and {m:H_1}: {m:mu!=2.5}. A random sample of 8 values has mean 2.43. Find the tail probability that you compare with half the significance level, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>2.43 is below 2.5, so find the lower tail.</li><li>The sample mean has standard deviation {m:frac(0.12, sqrt(8))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.099">That is double the tail. Doubling is a fair method, but this question asks for the tail itself, to compare with half the level.</li>
+        <li data-if="0.9505">That is the upper tail. 2.43 is below 2.5, so the tail on its side is the lower one.</li>
+      </ul>
+      <div class="solution"><p>Standard deviation {m:frac(0.12, sqrt(8))=0.042426}, and {m:z=frac(2.43-2.5, 0.042426)=-1.649916}. The tail is {m:P(Z<=-1.649916)=0.049480}, which is 0.0495. At the 5% level, compare with 0.025: it is more, so do not reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A two-tailed test of a normal mean at the 10% level gives the test statistic {m:z=-1.58}. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Do not reject the null hypothesis, because 1.58 is less than 1.6449</li>
+        <li data-why="-1.2816 has 0.1 below it: that puts the whole 10% in one tail. A two-tailed test at 10% puts 0.05 in each, so the critical values are -1.6449 and 1.6449.">Reject the null hypothesis, because -1.58 is below -1.2816</li>
+        <li data-why="A two-tailed test rejects for values of z far out on either side. A negative z counts as much as a positive one.">Do not reject the null hypothesis, because z is negative</li>
+      </ul>
+      <ol class="ladder"><li>Two-tailed at 10%: how much goes in each tail? Which critical value of {m:Z} has that above it?</li><li>Compare the size of {m:z}, ignoring its sign, with that critical value.</li></ol>
+      <div class="solution"><p>Each tail gets 0.05, so the critical values are {m:-1.6449} and 1.6449. The size of {m:z} is 1.58, less than 1.6449, so do not reject {m:H_0}. (The lower tail, {m:P(Z<=-1.58)=0.057053}, is more than 0.05: the same decision.)</p></div>
+    </div>
+    <div class="q" data-answers="2.5758" data-mode="value">
+      <p class="qtext">A two-tailed test is at the 1% level. Find the positive critical value of {m:Z}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Each tail gets half of 1%.</li><li>Inverse normal with area {m:1-0.005=0.995}, standard deviation 1, mean 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.3263">That puts the whole 1% in one tail. A two-tailed test puts 0.005 in each.</li>
+      </ul>
+      <div class="solution"><p>Inverse normal with area 0.995 gives 2.575829, which is 2.5758. Reject {m:H_0} when {m:z<=-2.5758} or {m:z>=2.5758}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these needs a two-tailed test?</p>
+      <ul class="options">
+        <li data-correct>Testing whether the mean time to answer a support call has changed since new software was installed</li>
+        <li data-why="Fallen is one direction, so the test is one-tailed.">Testing whether the mean mass of a chocolate bar has fallen below the 45 grams on its wrapper</li>
+        <li data-why="Longer is one direction, so the test is one-tailed.">Testing whether a new tyre lasts longer, on average, than the old one</li>
+      </ul>
+      <ol class="ladder"><li>Which one gives no direction for the change?</li><li>&ldquo;Changed&rdquo; could be up or down.</li></ol>
+      <div class="solution"><p>&ldquo;Has changed&rdquo; has no direction: {m:H_1}: {m:mu!=mu_0}, a two-tailed test. The other two say which way.</p></div>
+    </div>
+    <div class="q" data-answers="0.0071" data-mode="value">
+      <p class="qtext">Rods cut by a machine have lengths that are normal, with standard deviation 0.4 centimetres, and the mean should be 25 centimetres. A random sample of 10 rods has mean length 25.31 centimetres. For a two-tailed test of whether the mean has changed, find the tail probability to compare with half the level, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The sample mean has standard deviation {m:frac(0.4, sqrt(10))}. 25.31 is above 25: find the upper tail.</li><li>{m:z=frac(25.31-25, 0.4/sqrt(10))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2192">That uses standard deviation 0.4, for one rod. The mean of 10 rods has standard deviation {m:frac(0.4, sqrt(10))=0.126491}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(0.31, 0.126491)=2.450765}, and {m:P(Z>=2.450765)=0.007128}, which is 0.0071. It is less than 0.025, so at the 5% level, reject {m:H_0}: there is evidence that the mean length has changed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. A full test, and the conclusion in context</h2>
+    <p>Every test of a normal mean follows the same steps as a binomial test. Write each one down.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the steps of a test of a normal mean.</p>
+      <ol>
+        <li>Say what {m:mu} is in the context, and state {m:H_0}, {m:H_1} and the significance level.</li>
+        <li>Give the distribution of the sample mean if {m:H_0} is true: <math alttext="X bar is distributed as N(mu sub 0, sigma squared, all over n)"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x223c;</mo><mi>N</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><msub><mi>&#x3bc;</mi><mn>0</mn></msub><mo>,</mo><mfrac><mrow><msup><mi>&#x3c3;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>.</li>
+        <li>Find the p-value, the test statistic {m:z}, or the critical region.</li>
+        <li>Compare: with the level (half the level in each tail of a two-tailed test), or with the critical value. Reject {m:H_0} or do not reject it.</li>
+        <li>Write a conclusion in the context, which does not claim more than the evidence shows.</li>
+      </ol>
+    </div>
+    <p><b>The conclusion.</b> Start with &ldquo;There is evidence at the 5% level to suggest that&rdquo; or &ldquo;There is not enough evidence at the 5% level to suggest that&rdquo;, and finish with the claim about the population mean, in the words of the context. Never write that {m:H_1} is proved, or that {m:H_0} is true or accepted.</p>
+    <p><b>What the test assumes.</b> The population is normal; its standard deviation {m:sigma} is known, and is the same as before any change; and the sample is random, with values that do not affect each other. The section &ldquo;When this model fails&rdquo;, below, looks at each one.</p>
+    <p><b>OCR MEI only.</b> OCR MEI&rsquo;s specification may also include a test of a normal mean when the variance is not known; this page does not teach it, so check your own board&rsquo;s specification.</p>
+    <div class="worked">
+      <h3>Worked example: a full test, written out</h3>
+      <p>A glue maker says that its glue sets in a mean time of 24 minutes, with times normal and standard deviation 1.8 minutes. A builder thinks it takes longer in cold weather. On cold days, she times 15 random uses of the glue, and the mean time is 24.9 minutes. Assuming the standard deviation is 1.8 minutes, carry out a test at the 5% level.</p>
+      <ol class="steps"><li>Let {m:mu} minutes be the mean setting time of the glue on cold days. {m:H_0}: {m:mu=24}, {m:H_1}: {m:mu>24}, at the 5% level.</li><li>If {m:H_0} is true, the sample mean is {m:N(24, frac(1.8^2, 15))}, with standard deviation {m:frac(1.8, sqrt(15))=0.464758}.</li><li>{m:z=frac(24.9-24, 0.464758)=1.936492}, and the p-value is {m:P(Z>=1.936492)=0.026404}.</li><li>0.0264 is less than 0.05: the result is significant, so reject {m:H_0}.</li><li>There is evidence at the 5% level to suggest that the mean setting time of the glue is more than 24 minutes on cold days.</li></ol>
+      <p>Notice what the conclusion does not say. It does not say the maker&rsquo;s claim is false for all weather, because the sample is from cold days only.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Jars of jam are labelled 340 grams. The mass of jam in a jar is normal with standard deviation 5 grams. A trading standards officer weighs a random sample of 14 jars, and their mean mass is 338.3 grams. Test, at the 5% level, whether the mean mass is less than 340 grams, using a critical region.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=340}, {m:H_1}: {m:mu<340}. The sample mean has standard deviation {m:frac(5, sqrt(14))}, which is <span class="blank" data-answers="1.3363">___</span> to 4 decimal places.</li><li>Inverse normal with area 0.05, that standard deviation and mean 340. To 1 decimal place, the critical value is <span class="blank" data-answers="337.8">___</span>.</li><li>Is the sample mean in the critical region? Then write the conclusion.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(5, sqrt(14))=1.336306}, which is 1.3363. The inverse normal gives 337.801972, which is 337.8: the critical region is <math alttext="x bar is less than or equal to 337.8"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mn>337.8</mn></math>. 338.3 is not in it, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that the mean mass of jam in a jar is less than 340 grams.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: conclusions</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Speed bumps are put on a road where car speeds have been normal with mean 30 miles per hour and standard deviation 6 miles per hour. In a random sample of 40 cars afterwards, the mean speed is 28.4 miles per hour. With {m:H_0}: {m:mu=30} and {m:H_1}: {m:mu<30}, the p-value is 0.0458. The test is at the 5% level. Which conclusion is best?</p>
+      <ul class="options">
+        <li data-correct>There is evidence at the 5% level to suggest that the mean speed of cars on the road is now less than 30 miles per hour</li>
+        <li data-why="One sample gives evidence, not proof. A sample mean this low could happen by chance even if the mean were still 30.">The speed bumps have proved that cars now drive more slowly on the road</li>
+        <li data-why="28.4 is the mean of these 40 cars. Another sample would give a different mean. The test is only about whether the mean is below 30.">The mean speed of all cars on the road is now 28.4 miles per hour</li>
+      </ul>
+      <ol class="ladder"><li>Is 0.0458 at most 0.05?</li><li>A conclusion is about the population mean, in context, and does not claim proof.</li></ol>
+      <div class="solution"><p>The sample mean has standard deviation {m:frac(6, sqrt(40))=0.948683}, and {m:z=frac(28.4-30, 0.948683)=-1.686548}, so the p-value is 0.045845, which is 0.0458. It is less than 0.05: reject {m:H_0}. There is evidence at the 5% level to suggest that the mean speed is now less than 30 miles per hour.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of whether the mean length of a species of lizard on an island is more than 9.5 centimetres gives a p-value of 0.1327, at the 5% level. Which conclusion is best?</p>
+      <ul class="options">
+        <li data-correct>There is not enough evidence at the 5% level to suggest that the mean length of the lizards on the island is more than 9.5 centimetres</li>
+        <li data-why="Not rejecting the null hypothesis does not show it is true. The sample is not unusual enough to doubt it, and that is all.">This shows that the mean length of the lizards on the island is 9.5 centimetres</li>
+        <li data-why="0.1327 is more than 0.05, so the result is not significant at the 5% level.">There is evidence at the 5% level to suggest that the mean length is more than 9.5 centimetres</li>
+      </ul>
+      <ol class="ladder"><li>Is 0.1327 at most 0.05?</li><li>What can you say when you do not reject {m:H_0}?</li></ol>
+      <div class="solution"><p>0.1327 is more than 0.05, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that the mean length is more than 9.5 centimetres.</p></div>
+    </div>
+    <div class="q" data-answers="0.0745;0.0749" data-mode="value">
+      <p class="qtext">A kettle has taken a mean of 4.2 minutes to boil a litre of water, with times normal and standard deviation 0.35 minutes. After it is descaled, the owner thinks it boils faster. A random sample of 14 boils has mean time 4.065 minutes. Find the p-value for a test of {m:H_0}: {m:mu=4.2} against {m:H_1}: {m:mu<4.2}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>If {m:H_0} is true, the sample mean has mean 4.2 and standard deviation {m:frac(0.35, sqrt(14))}.</li><li>Find the probability that the sample mean is at most 4.065.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3499">That uses standard deviation 0.35, for one boil. The mean of 14 boils has standard deviation {m:frac(0.35, sqrt(14))=0.093541}.</li>
+        <li data-if="0.9255;0.9251">That is the upper tail. {m:H_1} says smaller, so find the lower tail.</li>
+      </ul>
+      <div class="solution"><p>Standard deviation {m:frac(0.35, sqrt(14))=0.093541}. Lower value far below 4.2, upper value 4.065, standard deviation 0.093541, mean 4.2 gives 0.074481, which is 0.0745. With a table, {m:z=frac(-0.135, 0.093541)=-1.443211}, which is {m:-1.44}, gives {m:1-0.9251=0.0749}: both are accepted. At the 5% level it is not significant.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A researcher tests whether the mean mass of a breed of rabbit is more than 2.1 kilograms, using the masses of a random sample of 30 rabbits. Which of these does the test assume?</p>
+      <ul class="options">
+        <li data-correct>Masses of all the rabbits of this breed follow a normal model, with a standard deviation that is given in advance</li>
+        <li data-why="The model is about the masses of the whole breed. The 30 masses in the sample are what the test observes; it is their mean that the result in lesson 1 describes.">The 30 masses in the sample are normally distributed, whatever the breed's masses are</li>
+        <li data-why="The test uses a known population standard deviation, sigma. The sample mean then has standard deviation sigma divided by the square root of 30: that is worked out, not assumed about the sample.">The sample&rsquo;s own standard deviation is equal to the standard deviation of the sample mean</li>
+      </ul>
+      <ol class="ladder"><li>The distribution of the sample mean, {m:N(mu, frac(sigma^2, n))}, needs two things about the population.</li><li>What shape, and what spread?</li></ol>
+      <div class="solution"><p>The sample mean is {m:N(mu, frac(sigma^2, n))} only if the masses are normal, and the test can only use it if {m:sigma} is known. The sample must also be random.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of a normal mean does not reject {m:H_0}: {m:mu=12}. Which statement is right?</p>
+      <ul class="options">
+        <li data-correct>A sample mean like this one is quite likely if the mean is 12, so the data give no strong reason to think it is different</li>
+        <li data-why="The test cannot show that. A mean a little different from 12, such as 12.1, could give a very similar sample.">The population mean is exactly 12</li>
+        <li data-why="The test does not show the alternative hypothesis is false. There is not enough evidence for it, and that is all.">The alternative hypothesis has been shown to be false</li>
+      </ul>
+      <ol class="ladder"><li>Could a mean a little different from 12 give the same sample?</li><li>Not rejecting is not the same as proving.</li></ol>
+      <div class="solution"><p>Not rejecting {m:H_0} means the sample is the kind of sample a mean of 12 could often give. Other means near 12 could give it too, so nothing is proved.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a sample mean back to the sample size</h2>
+    <p>So far you have started from a sample and ended with a decision. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the sample size and the sample mean to a decision: find the p-value or the critical region, and compare.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a difference you want to detect to the sample size: how many values make that difference significant? Or from a result to the levels at which it is significant.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: how big a sample?</h3>
+      <p>For the cartons, {m:sigma=6} and {m:H_0}: {m:mu=500} against {m:H_1}: {m:mu<500} at the 5% level. The company wants a sample mean 1.5 millilitres short, at 498.5, to be significant. How many cartons must it plan to sample?</p>
+      <ol class="steps"><li>The mean is significant when it is at least 1.6449 standard deviations of the sample mean below 500: {m:1.5>=1.6449*frac(6, sqrt(n))}.</li><li>Rearrange: {m:sqrt(n)>=frac(1.6449*6, 1.5)=6.5796}.</li><li>Square: {m:n>=43.29}. {m:n} is a whole number, so round up.</li></ol>
+      <p>So the sample needs at least 44 cartons. With 43 or fewer, a mean of 498.5 would not be significant at 5%.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the levels at which a result is significant</h3>
+      <p>A one-tailed test with {m:H_1}: {m:mu>mu_0} gives {m:z=2.17}. At which of the levels 1%, 2.5%, 5% and 10% is the result significant?</p>
+      <ol class="steps"><li>The p-value is {m:P(Z>=2.17)=0.015003}.</li><li>It is at most 0.025, 0.05 and 0.1, but more than 0.01.</li></ol>
+      <p>So the result is significant at 2.5%, 5% and 10%, but not at 1%. The p-value is the smallest level at which the result is significant. (Or: 2.17 is beyond 1.96, 1.6449 and 1.2816, but not beyond 2.3263.)</p>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> a sample mean <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> is significant in a one-tailed test when it is in the direction of {m:H_1} and the distance between <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> and {m:mu_0} is at least {m:z_c frac(sigma, sqrt(n))}. Solving for {m:n} (squaring removes the sign of <math alttext="x bar - mu sub 0"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2212;</mo><msub><mi>&#x3bc;</mi><mn>0</mn></msub></math>):</p>
+      <p><math alttext="n is greater than or equal to (z sub c(sigma over (x bar - mu sub 0))) squared"><mi>n</mi><mo>&#x2265;</mo><msup><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><msub><mi>z</mi><mi>c</mi></msub><mfrac><mrow><mi>&#x3c3;</mi></mrow><mrow><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2212;</mo><msub><mi>&#x3bc;</mi><mn>0</mn></msub></mrow></mfrac><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow><mn>2</mn></msup></math>, then round <em>up</em> to a whole number.</p>
+      <ul class="tick">
+        <li>A smaller difference, a larger {m:sigma} or a smaller level (a bigger {m:z_c}) all need a bigger sample.</li>
+        <li>In a two-tailed test, {m:z_c} has half the level beyond it: 1.96 at the 5% level.</li>
+      </ul>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A normal population has {m:sigma=10}. A test of {m:H_0}: {m:mu=80} against {m:H_1}: {m:mu>80} is at the 1% level. Find the smallest sample for which a sample mean of 82 would be significant.</p>
+      <ol class="steps"><li>The difference is 2, so the condition is {m:2>=2.3263*frac(10, sqrt(n))}. Rearranged, {m:sqrt(n)} must be at least <span class="blank" data-answers="11.63">___</span> (to 2 decimal places).</li><li>Square, and round up to a whole number: the smallest sample is <span class="blank" data-answers="136">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sqrt(n)>=frac(2.3263*10, 2)=11.6315}, so {m:n>=135.29}. The smallest whole number is 136.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">A normal population has {m:sigma=4}. A test of {m:H_0}: {m:mu=20} against {m:H_1}: {m:mu<20} is at the 5% level. Find the smallest sample size for which a sample mean of 18.9 would be significant, as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>The difference is {m:20-18.9=1.1}. Solve {m:1.1>=1.6449*frac(4, sqrt(n))}.</li><li>{m:sqrt(n)>=frac(1.6449*4, 1.1)}; square it, and round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="35">{m:n} must be at least 35.78, so 35 is too small. Round up.</li>
+        <li data-if="6">That is {m:sqrt(n)}, rounded up. Square before you round.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(n)>=frac(1.6449*4, 1.1)=5.9815}, so {m:n>=35.78}, and the smallest sample is 36. With 1.645 or 1.64 from a table, {m:n} must be at least 35.78 or 35.56: the answer is still 36.</p></div>
+    </div>
+    <div class="q" data-answers="31" data-mode="value">
+      <p class="qtext">A normal population has {m:sigma=7}. A two-tailed test of {m:H_0}: {m:mu=60} is at the 5% level. Find the smallest sample size for which a sample mean of 62.5 would be significant, as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Two-tailed at 5%: the critical value of {m:Z} is 1.96.</li><li>Solve {m:2.5>=1.96*frac(7, sqrt(n))}, and round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">That uses 1.6449, which is for a one-tailed test at 5%. A two-tailed test needs 1.96.</li>
+        <li data-if="30">{m:n} must be at least 30.12, so 30 is too small. Round up.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(n)>=frac(1.96*7, 2.5)=5.488}, so {m:n>=30.12}, and the smallest sample is 31.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed test of a normal mean has p-value 0.0391. Which is the smallest of the levels 1%, 2.5%, 5% and 10% at which the result is significant?</p>
+      <ul class="options">
+        <li data-correct>The 5% level</li>
+        <li data-why="0.0391 is more than 0.025, so the result is not significant at 2.5%.">The 2.5% level</li>
+        <li data-why="The result is significant at 10%, but also at a smaller level on the list: 0.0391 is at most 0.05.">The 10% level</li>
+      </ul>
+      <ol class="ladder"><li>Compare 0.0391 with 0.01, 0.025, 0.05 and 0.1.</li><li>Significant means the p-value is at most the level.</li></ol>
+      <div class="solution"><p>0.0391 is more than 0.025 and at most 0.05, so 5% is the smallest level on the list at which the result is significant.</p></div>
+    </div>
+    <div class="q" data-answers="3.45;3.44" data-mode="value">
+      <p class="qtext">A normal population has {m:sigma=2}. In a test of {m:H_0}: {m:mu=16} against {m:H_1}: {m:mu>16}, a random sample of 10 values has mean 17.15. Find the smallest significance level at which the result is significant, as a percentage, to 2 decimal places. Type the number only, without the % sign.</p>
+      <ol class="ladder"><li>The smallest such level is the p-value.</li><li>Find the probability that the sample mean is at least 17.15, with standard deviation {m:frac(2, sqrt(10))}, then write it as a percentage.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0345;0.0344">That is the p-value as a decimal. Write it as a percentage: multiply by 100.</li>
+      </ul>
+      <div class="solution"><p>Standard deviation {m:frac(2, sqrt(10))=0.632456}, {m:z=frac(1.15, 0.632456)=1.81831}, and the p-value is 0.034508, which is 3.45%. With {m:z} rounded to 1.82, a table gives {m:1-0.9656=0.0344}, so 3.44%: both are accepted.</p></div>
+    </div>
+    <div class="q" data-answers="7.51;7.53" data-mode="value">
+      <p class="qtext">A test of {m:H_0}: {m:mu=80} against {m:H_1}: {m:mu>80} at the 5% level, with a random sample of 25 values from a normal population, has critical region <math alttext="x bar is greater than or equal to 82.47"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mn>82.47</mn></math>. Find the population standard deviation {m:sigma}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The critical value is 1.6449 standard deviations of the sample mean above 80: {m:82.47=80+1.6449*frac(sigma, sqrt(25))}.</li><li>{m:2.47=1.6449*frac(sigma, 5)}; solve for {m:sigma}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the standard deviation of the sample mean, {m:frac(sigma, 5)}. Multiply by 5 to get {m:sigma}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(sigma, 5)=frac(2.47, 1.6449)=1.501611}, so {m:sigma=5*1.501611=7.508}, which is 7.51. With 1.64 from a table you get 7.53: both are accepted.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>When this model fails</h2>
+    <p>The test is only as good as the model <math alttext="X bar is distributed as N(mu sub 0, sigma squared, all over n)"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&#x223c;</mo><mi>N</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><msub><mi>&#x3bc;</mi><mn>0</mn></msub><mo>,</mo><mfrac><mrow><msup><mi>&#x3c3;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></math>. Check each assumption in the context before you trust it.</p>
+    <ul class="tick">
+      <li><b>The population must be normal.</b> The result in lesson 1 needs a normal population. If the population has a long tail on one side, the sample mean is not normal either, and the p-value can be wrong. The prices of houses sold in a town are an example: a few very expensive houses stretch the right tail.</li>
+      <li><b>The standard deviation must be known, and unchanged.</b> The test uses a value of {m:sigma} from the past. A change that moves the mean may change the spread too: a machine that has been repaired, for example, may become more or less consistent as well. Then the standard deviation of the sample mean is wrong.</li>
+      <li><b>The sample must be random, and the values independent.</b> Values that are linked, such as readings taken one after another from a machine that is warming up, do not cancel out the way the result in lesson 1 needs.</li>
+      <li><b>The test must be fixed before the data.</b> As with a binomial test, choose the hypotheses, the level and the sample size first.</li>
+    </ul>
+    <p><b>A context where it is wrong.</b> A clinic wants to test whether the mean waiting time for an appointment has fallen below 14 days, using the waits of 8 patients. Waiting times are not normal: most are short, but a few are very long, so the distribution has a long tail to the right. So the sample mean of 8 waits is not normal either, and nothing tells the clinic what {m:sigma} is now. The test&rsquo;s p-value would not mean what it says.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when you are asked to criticise a test of a mean, name the assumption that fails and say <em>why</em> it fails in this context: the shape of the population, where {m:sigma} came from, or how the sample was chosen.</p>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A council tests whether the mean daily number of cyclists on a new cycle path is more than 300, using the counts on the first 7 days after it opened, in summer. What is the main problem?</p>
+      <ul class="options">
+        <li data-correct>The first 7 days of summer are not a random sample of all days: they are in one season, and next to each other, so the counts are likely to be linked and higher than usual</li>
+        <li data-why="7 values is a small sample, but a test can still be done with a small sample from a normal population. The bigger problem is which days were used.">7 is too few values to work out a sample mean</li>
+        <li data-why="More than 300 is one direction, so a one-tailed test fits. The problem is the sample.">The test should be two-tailed</li>
+      </ul>
+      <ol class="ladder"><li>Which days could never be in the sample?</li><li>Are days next to each other, in one season, typical of the whole year?</li></ol>
+      <div class="solution"><p>The population is all days, but the sample is 7 days in a row, in summer, just after opening. Days next to each other have similar weather and novelty, so the counts are not independent, and summer days are not typical. The sample does not represent the population.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A factory changes the supplier of the plastic for its bottle caps, and tests whether the mean diameter of a cap has changed. It uses the standard deviation of the diameters from the old supplier. Why might this make the test unreliable?</p>
+      <ul class="options">
+        <li data-correct>Plastic from a new supplier may vary differently, so the old standard deviation may be wrong for the new caps, and so is the spread of the sample mean</li>
+        <li data-why="A standard deviation from the past is what this test uses; that is allowed. The doubt is whether the new caps have the same spread.">A standard deviation must always come from the sample itself</li>
+        <li data-why="A change of supplier could move the mean either way, so a two-tailed test fits. The doubt is about the spread.">The test should be one-tailed</li>
+      </ul>
+      <ol class="ladder"><li>Which number in the test comes from the old supplier?</li><li>Could the change affect the spread as well as the mean?</li></ol>
+      <div class="solution"><p>The test uses {m:frac(sigma, sqrt(n))} with the old {m:sigma}. If the new plastic gives caps that vary more (or less), the true spread of the sample mean is different, and the p-value or critical region is wrong.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student wants to test whether the mean number of goals scored in a football match in a league is more than 2.5, using 6 matches and a normal model. What is wrong with the model?</p>
+      <ul class="options">
+        <li data-correct>Goals are a small whole-number count, often 0, 1, 2 or 3, with a longer tail to the right, so the population is not normal, and the mean of 6 matches is not normal either</li>
+        <li data-why="A mean can be tested even when it is not a whole number. The problem is the shape of the population.">The mean of 2.5 is not a whole number</li>
+        <li data-why="The question is whether the mean is more than 2.5: one direction, so one-tailed is right. The problem is the model.">The test should be two-tailed</li>
+      </ul>
+      <ol class="ladder"><li>What values can the number of goals take?</li><li>Is that shape close to a symmetrical bell?</li></ol>
+      <div class="solution"><p>The number of goals takes a few whole-number values and is skewed, with occasional high scores, so it is not normal. So the mean of 6 matches is not normal either, and the p-value from a normal model is unreliable.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Amir says:</b> {m:X} is normal with {m:sigma=6}. {m:H_0}: {m:mu=72}, {m:H_1}: {m:mu>72}, at the 5% level. A random sample of 25 has mean 74.3. He finds the probability that a value is at least 74.3 with standard deviation 6: 0.3507. So he does not reject {m:H_0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The sample mean of 25 values has standard deviation 6 divided by 5, which is 1.2: the p-value is 0.0276, so he should reject</li>
+        <li data-why="The alternative hypothesis says the mean is bigger, so the upper tail is right. The slip is the standard deviation.">He should find the probability of 74.3 or less</li>
+        <li data-why="The test is one-tailed, so the whole 5% goes in one tail. The slip is the standard deviation.">He should compare with 0.025</li>
+      </ul>
+      <ol class="ladder"><li>Is the test about one value, or the mean of 25?</li><li>The sample mean has standard deviation {m:frac(sigma, sqrt(n))}.</li></ol>
+      <div class="solution"><p>The sample mean has standard deviation {m:frac(6, sqrt(25))=1.2}. Then {m:z=frac(74.3-72, 1.2)=1.916667}, and the p-value is 0.027640, which is 0.0276 (a table, with {m:z=1.92}, gives 0.0274). That is less than 0.05: reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Bea says:</b> {m:X} is normal with {m:sigma=4}, and a random sample of 8 values has mean 43.55. For {m:H_0}: {m:mu=46} against {m:H_1}: {m:mu<46}, the sample mean is {m:N(46, frac(16, 8))=N(46, 2)}, so she enters standard deviation 2 in the calculator and gets 0.1103. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>2 is the variance of the sample mean: the standard deviation is the square root of 2, and the p-value is 0.0416</li>
+        <li data-why="The variance of the sample mean is sigma squared over n, 16 divided by 8. That part is right; the slip is in the calculator.">The variance should be 4 divided by 8</li>
+        <li data-why="The alternative hypothesis says smaller, so the lower tail is right. The slip is the standard deviation she entered.">She should use the upper tail</li>
+      </ul>
+      <ol class="ladder"><li>In {m:N(46, 2)}, what does the 2 stand for?</li><li>The calculator needs the standard deviation.</li></ol>
+      <div class="solution"><p>{m:N(46, 2)} has variance 2, so the standard deviation is {m:sqrt(2)=1.414214}. Then {m:z=frac(43.55-46, 1.414214)=-1.732412}, and the p-value is 0.041600, which is 0.0416: significant at the 5% level.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> shelves cut by a mill should have mean length 250 millimetres, and the lengths are normal with standard deviation 2.5 millimetres. To test at the 5% level whether the shelves are too long, he measures a random sample of 18, with mean 250.8 millimetres. He says: &ldquo;250.8 is more than 1.6449, so reject {m:H_0}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He compared a sample mean with a critical value of Z. Comparing z, 1.36, with 1.6449, or 250.8 with the critical value 250.97, he should not reject</li>
+        <li data-why="Too long is one direction, so 1.6449, for one tail at 5%, is the right critical value of Z. The slip is what he compared it with.">He should have used 1.96</li>
+        <li data-why="The alternative hypothesis says longer, so the upper tail is right. The slip is comparing a sample mean with a value of Z.">He should have used the lower tail</li>
+      </ul>
+      <ol class="ladder"><li>Is 1.6449 a value of the sample mean, or of {m:Z}?</li><li>Standardise 250.8, or find the critical value of the sample mean.</li></ol>
+      <div class="solution"><p>The sample mean has standard deviation {m:frac(2.5, sqrt(18))=0.589256}. Then {m:z=frac(250.8-250, 0.589256)=1.357645}, which is less than 1.6449. Or the critical value of the sample mean is 250.969239 (inverse normal: area 0.95, standard deviation 0.589256, mean 250), and 250.8 is below it. Either way, do not reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dina says:</b> {m:X} is normal with {m:sigma=1.5}. {m:H_0}: {m:mu=18}, {m:H_1}: {m:mu!=18}, at the 5% level. A random sample of 12 has mean 18.82, and she finds the upper tail, 0.0291. That is less than 0.05, so she rejects {m:H_0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The test is two-tailed, so compare the tail with 0.025: 0.0291 is more, so she should not reject</li>
+        <li data-why="18.82 is above 18, so the upper tail is the one to find. The slip is what she compared it with.">She should find the lower tail</li>
+        <li data-why="Her tail, 0.0291, is right: the sample mean has standard deviation 1.5 over the square root of 12. The slip is the comparison.">The sample mean has standard deviation 1.5</li>
+      </ul>
+      <ol class="ladder"><li>Is the test one-tailed or two-tailed?</li><li>How much of the level goes in each tail?</li></ol>
+      <div class="solution"><p>The sample mean has standard deviation {m:frac(1.5, sqrt(12))=0.433013}, and the upper tail is 0.029132, which is 0.0291. The test is two-tailed, so compare with 0.025: 0.0291 is more, so do not reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> {m:X} is normal with {m:sigma=9}. {m:H_0}: {m:mu=240}, {m:H_1}: {m:mu<240}, at the 5% level, with 9 values. The sample mean has standard deviation 3, and {m:240+1.6449*3=244.93}, so the critical region is sample means of 244.93 or less. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>For a lower-tail test the critical value is below 240: it is 240 minus 1.6449 times 3, which is 235.07</li>
+        <li data-why="The standard deviation of the sample mean is 9 over the square root of 9, which is 3. That part is right.">The standard deviation of the sample mean should be 1</li>
+        <li data-why="A one-tailed test at 5% uses 1.6449. The slip is the sign.">He should use 1.96</li>
+      </ul>
+      <ol class="ladder"><li>Should the critical value be above or below 240, for {m:H_1}: {m:mu<240}?</li><li>His region would include 240 itself, the value in {m:H_0}.</li></ol>
+      <div class="solution"><p>{m:240-1.6449*3=235.0653}, so the critical region is sample means of 235.07 or less. Eli&rsquo;s region would reject {m:H_0} for most samples even when {m:mu=240}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gil says:</b> {m:X} is normal with {m:sigma=10}. {m:H_0}: {m:mu=130}, {m:H_1}: {m:mu>130}, at the 5% level, with 25 values. The sample mean has standard deviation {m:frac(10, 25)=0.4}, so the critical value is {m:130+1.6449*0.4=130.66}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Divide by the square root of 25, not by 25: the standard deviation is 2, and the critical value is 133.29</li>
+        <li data-why="The alternative hypothesis says bigger, so adding is right. The slip is the standard deviation of the sample mean.">He should subtract, not add</li>
+        <li data-why="A one-tailed test at 5% uses 1.6449. The slip is the standard deviation of the sample mean.">He should use 2.3263</li>
+      </ul>
+      <ol class="ladder"><li>The standard deviation of the sample mean is {m:frac(sigma, sqrt(n))}.</li><li>{m:sqrt(25)=5}.</li></ol>
+      <div class="solution"><p>{m:frac(10, sqrt(25))=2}, so the critical value is {m:130+1.6449*2=133.2898}, which is 133.29. Gil&rsquo;s value would reject {m:H_0} far too often.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="92.07" data-mode="value">
+      <p class="qtext">{m:X} is normal with standard deviation 7. {m:H_0}: {m:mu=95} and {m:H_1}: {m:mu!=95}, at the 5% level, with a random sample of 22 values. Find the lower critical value of the sample mean, to 2 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Two-tailed at 5%: the lower tail has area 0.025.</li><li>The sample mean has standard deviation {m:frac(7, sqrt(22))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="92.55">That puts the whole 5% in the lower tail. A two-tailed test at 5% puts 0.025 there.</li>
+      </ul>
+      <div class="solution"><p>Standard deviation {m:frac(7, sqrt(22))=1.492405}. Inverse normal: area 0.025, standard deviation 1.492405, mean 95 gives 92.07494, which is 92.07. Or {m:95-1.96*1.492405=92.0749}.</p></div>
+    </div>
+    <div class="q" data-answers="0.808" data-mode="value">
+      <p class="qtext">{m:X} is normal with standard deviation 2.8. Find the standard deviation of the mean of a random sample of 12 values, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Divide {m:sigma} by {m:sqrt(n)}.</li><li>{m:frac(2.8, sqrt(12))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.233">That is {m:frac(2.8, 12)}. Divide by the square root of 12.</li>
+        <li data-if="0.653">That is the variance of the sample mean, {m:frac(2.8^2, 12)}. Its square root is the standard deviation.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2.8, sqrt(12))=0.80829}, which is 0.808 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.0869" data-mode="value">
+      <p class="qtext">The mass of a pack of sliced ham is normal, with mean 212 grams and standard deviation 15 grams. Find the probability that the mean mass of a random sample of 9 packs is less than 205.2 grams, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The mean of 9 packs has standard deviation {m:frac(15, sqrt(9))}.</li><li>Upper value 205.2, that standard deviation, mean 212.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3252">That is the probability for one pack. The mean of 9 packs has standard deviation {m:frac(15, 3)=5}.</li>
+      </ul>
+      <div class="solution"><p>Standard deviation 5. {m:z=frac(205.2-212, 5)=-1.36}, and the probability is {m:P(Z<-1.36)=0.086915}, which is 0.0869.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A recipe website says its bread recipe makes loaves with a mean height of 11 centimetres. A baker wants to test whether the mean height is different when she uses a different flour. Which hypotheses fit?</p>
+      <ul class="options">
+        <li data-correct>Null hypothesis {m:mu=11}, alternative hypothesis {m:mu!=11}</li>
+        <li data-why="Different has no direction, so the alternative hypothesis is not equal, and the test is two-tailed.">Null hypothesis {m:mu=11}, alternative hypothesis {m:mu>11}</li>
+        <li data-why="The null hypothesis gives the mean one value: the website's claim.">Null hypothesis {m:mu!=11}, alternative hypothesis {m:mu=11}</li>
+      </ul>
+      <ol class="ladder"><li>Which claim is assumed true?</li><li>Does &ldquo;different&rdquo; say which way?</li></ol>
+      <div class="solution"><p>Let {m:mu} centimetres be the mean height of loaves made with the different flour. {m:H_0}: {m:mu=11} and {m:H_1}: {m:mu!=11}: a two-tailed test.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of {m:H_0}: {m:mu=64} against {m:H_1}: {m:mu>64} gives {m:z=1.71}. At the 5% level, what is the decision?</p>
+      <ul class="options">
+        <li data-correct>Reject the null hypothesis, because 1.71 is more than 1.6449</li>
+        <li data-why="1.96 is the critical value for a two-tailed test at 5%. This test is one-tailed, so the critical value is 1.6449.">Do not reject the null hypothesis, because 1.71 is less than 1.96</li>
+        <li data-why="The test statistic z is compared with a critical value of Z, not with the significance level.">Do not reject the null hypothesis, because 1.71 is more than 0.05</li>
+      </ul>
+      <ol class="ladder"><li>One-tailed or two-tailed?</li><li>Which critical value of {m:Z} has 0.05 above it?</li></ol>
+      <div class="solution"><p>One-tailed at 5%: the critical value is 1.6449. 1.71 is beyond it, so reject {m:H_0}. (The p-value, {m:P(Z>=1.71)=0.043633}, is less than 0.05: the same decision.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The mean of a random sample of 50 values is used to test a claim about a normal mean, and the test rejects {m:H_0} at the 5% level. Which statement is right?</p>
+      <ul class="options">
+        <li data-correct>If {m:H_0} were true, a sample mean this far from {m:mu_0} would happen in at most 5% of samples</li>
+        <li data-why="A test never gives the probability that a hypothesis is true. The 5% is about samples when the null hypothesis is true.">The probability that {m:H_0} is true is at most 0.05</li>
+        <li data-why="The test is about the mean, not single values. Many single values can be on either side of the mean.">At most 5% of the population&rsquo;s values are near {m:mu_0}</li>
+      </ul>
+      <ol class="ladder"><li>The p-value is worked out assuming which hypothesis?</li><li>What does it measure: samples, or hypotheses?</li></ol>
+      <div class="solution"><p>The test rejects when the p-value is at most 0.05: if {m:H_0} were true, results this extreme would happen in at most 5% of samples. It says nothing directly about the chance that {m:H_0} is true.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give probabilities to 4 decimal places, and write each test in full: the hypotheses, the distribution, the probability or critical region, the comparison and the conclusion in context.</p>
+    <h3>Question 1 (8 marks)</h3>
+    <p>The mass of pasta in a bag filled by a machine is normal with standard deviation 7 grams. The bags are labelled 750 grams, and the machine should fill them with a mean of 750 grams. A supermarket suspects the bags are underfilled, and weighs a random sample of 20 bags. Their mean mass is 746.9 grams.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Write down suitable hypotheses for a test, saying what {m:mu} stands for. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:mu} is about all the bags the machine fills.</li><li>Underfilled means which direction?</li></ol>
+      <div class="solution">
+        <p>Let {m:mu} grams be the mean mass of pasta in all the bags the machine fills. {m:H_0}: {m:mu=750}, {m:H_1}: {m:mu<750}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:mu=750}, with {m:mu} described in context</li><li><b>B1</b> for {m:H_1}: {m:mu<750}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0238;0.0239" data-mode="value" data-marks="5">
+      <p class="qtext"><b>(b)</b> [5 marks] Test, at the 5% level, whether the bags are underfilled. Type the p-value, to 4 decimal places, then write the rest of the test on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>If {m:H_0} is true, the sample mean is {m:N(750, frac(7^2, 20))}.</li><li>Find the probability that the sample mean is at most 746.9, and compare it with 0.05. Then say what that means for the bags.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3289">That uses standard deviation 7, for one bag. The mean of 20 bags has standard deviation {m:frac(7, sqrt(20))=1.565248}.</li>
+        <li data-if="0.9762;0.9761">That is the upper tail. {m:H_1} says the mean is less, so the p-value is the lower tail.</li>
+      </ul>
+      <div class="solution">
+        <p>The sample mean is {m:N(750, 2.45)}, with standard deviation {m:frac(7, sqrt(20))=1.565248}. {m:z=frac(746.9-750, 1.565248)=-1.980517}, and the p-value is 0.023823, which is 0.0238 (with {m:z=-1.98} from a table, 0.0239). This is less than 0.05, so reject {m:H_0}. There is evidence at the 5% level to suggest that the mean mass of pasta in the bags is less than 750 grams.</p>
+        <ul class="markscheme"><li><b>M1</b> for the sample mean as {m:N(750, frac(7^2, 20))}, or standard deviation {m:frac(7, sqrt(20))}</li><li><b>M1</b> for the lower-tail probability, or {m:z=-1.98}</li><li><b>A1</b> for 0.0238 (or 0.0239)</li><li><b>M1</b> for comparing with 0.05 (or {m:z} with {m:-1.6449}), and rejecting {m:H_0}</li><li><b>A1</b> for a conclusion in context that does not claim proof, such as &ldquo;evidence to suggest the mean mass of pasta in a bag is less than 750 grams&rdquo;</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] State one assumption about the 20 bags that the test needs. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Think about how the bags were chosen.</li><li>Say it about these bags, not in general.</li></ol>
+      <div class="solution">
+        <p>The 20 bags are a random sample of the machine&rsquo;s bags, with masses independent of each other (for example, not 20 bags filled one after another just after the machine was set up). Or: the standard deviation is still 7 grams.</p>
+        <ul class="markscheme"><li><b>B1</b> for one assumption in context, such as &ldquo;the bags are a random sample&rdquo; or &ldquo;the standard deviation is still 7 grams&rdquo;</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>Washers are made with an inner diameter that should have mean 10.5 millimetres. The diameters are normal with standard deviation 0.08 millimetres. An engineer measures a random sample of 16 washers to test whether the mean diameter has changed.</p>
+    <div class="q" data-answers="10.448 and 10.552" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the critical region for a test at the 1% level. The region is <math alttext="x bar is less than or equal to a"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mi>a</mi></math> or <math alttext="x bar is greater than or equal to b"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mi>b</mi></math>: type {m:a} and {m:b}, each to 3 decimal places, the smaller first, like <span class="typed">1.234 and 5.678</span>.</p>
+      <ol class="ladder"><li>{m:H_0}: {m:mu=10.5}, {m:H_1}: {m:mu!=10.5}. Each tail gets 0.005, and the sample mean has standard deviation {m:frac(0.08, sqrt(16))}.</li><li>Inverse normal with areas 0.005 and 0.995, or {m:10.5+-2.5758*0.02}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.453 and 10.547">You put 1% in each tail, with 2.3263. A two-tailed test at 1% puts 0.005 in each, so use 2.5758.</li>
+      </ul>
+      <div class="solution">
+        <p>The sample mean has standard deviation {m:frac(0.08, 4)=0.02}. The inverse normal gives 10.448483 (area 0.005) and 10.551517 (area 0.995). The critical region is <math alttext="x bar is less than or equal to 10.448"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2264;</mo><mn>10.448</mn></math> or <math alttext="x bar is greater than or equal to 10.552"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2265;</mo><mn>10.552</mn></math>.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:mu=10.5} and {m:H_1}: {m:mu!=10.5}</li><li><b>M1</b> for standard deviation {m:frac(0.08, sqrt(16))=0.02}</li><li><b>M1</b> for 0.005 in each tail, or {m:z=2.5758}</li><li><b>A1</b> for both values, 10.448 and 10.552</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The sample mean is 10.546 millimetres. State, with a reason, the conclusion of the test, in context. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is 10.546 in either part of the critical region?</li><li>Say what that means for the washers, without claiming proof.</li></ol>
+      <div class="solution">
+        <p>10.546 is between 10.448 and 10.552, so it is not in the critical region: do not reject {m:H_0}. There is not enough evidence at the 1% level to suggest that the mean inner diameter of the washers has changed.</p>
+        <ul class="markscheme"><li><b>B1</b> for &ldquo;10.546 is not in the critical region, so do not reject {m:H_0}&rdquo;</li><li><b>B1</b> for a conclusion in context that does not claim proof</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks)</h3>
+    <p>The heights of seedlings of a plant, grown in the usual compost, are normal with mean 9 centimetres and standard deviation 1.6 centimetres. A gardener tries a new compost, and will test at the 5% level whether the mean height is greater. She assumes the standard deviation is unchanged.</p>
+    <div class="q" data-answers="28" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the smallest number of seedlings she must measure for a sample mean of 9.5 centimetres to be significant, as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Solve {m:0.5>=1.6449*frac(1.6, sqrt(n))}.</li><li>Find {m:sqrt(n)}, square it, and round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">{m:n} must be at least 27.71, so 27 is too small. Round up.</li>
+        <li data-if="40">That uses 1.96, which is for a two-tailed test. This test is one-tailed at 5%, so use 1.6449.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sqrt(n)>=frac(1.6449*1.6, 0.5)=5.2637}, so {m:n>=27.71}, and the smallest sample is 28 seedlings.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1.6, sqrt(n))} with 1.6449 (or 1.645)</li><li><b>M1</b> for {m:0.5>=1.6449*frac(1.6, sqrt(n))}, solved for {m:n}</li><li><b>A1</b> for 28</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] She measures 28 seedlings, a random sample, and their mean height is 9.46 centimetres. State, with a reason, the conclusion of her test. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The sample mean has standard deviation {m:frac(1.6, sqrt(28))}.</li><li>Find {m:z}, or the critical value of the sample mean, and compare.</li></ol>
+      <div class="solution">
+        <p>The sample mean has standard deviation {m:frac(1.6, sqrt(28))=0.302372}, so {m:z=frac(9.46-9, 0.302372)=1.521307}, which is less than 1.6449. (Or the critical value is {m:9+1.6449*0.302372=9.4974}, and 9.46 is below it; or the p-value is 0.064091, more than 0.05.) Do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that the mean height of seedlings in the new compost is greater than 9 centimetres.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:z=1.52} with 1.6449, or the critical value 9.497, or the p-value {m:p=0.0641} (0.0643 from tables), compared correctly</li><li><b>B1</b> for not rejecting {m:H_0}, with a conclusion in context that does not claim proof</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the sample mean has variance {m:frac(sigma^2, n)}.</b> The total of {m:n} independent values has variance {m:n sigma^2}: for independent values, variances add (a result you are given here; it is proved in further study of statistics). The mean is the total divided by {m:n}. In Location and spread you saw that dividing every value by {m:n} divides the standard deviation by {m:n}, so it divides the variance by {m:n^2}. So the mean has variance {m:frac(n sigma^2, n^2)=frac(sigma^2, n)}.</li>
+      <li><b>Why the sample mean is normal.</b> A total of independent normal values is itself normal (another given result), and dividing by {m:n} only changes the scale. So, from a normal population, the sample mean is normal for every {m:n}.</li>
+      <li><b>Why the mean is good evidence.</b> One value is spread out with standard deviation {m:sigma}, so even a big change in {m:mu} is hard to see in one value. The mean of {m:n} values has standard deviation {m:frac(sigma, sqrt(n))}, so a change in {m:mu} stands out more clearly, the bigger the sample.</li>
+      <li><b>Why the p-value and the critical region agree.</b> When {m:H_1} says bigger, the tail probability above <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> gets smaller as <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> gets bigger. The critical value is where that tail is exactly the level, so <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> is in the critical region exactly when its p-value is at most the level.</li>
+      <li><b>Why standardising works.</b> <math alttext="z = (x bar - mu sub 0) over (sigma over sqrt(n))"><mi>z</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>&#x2212;</mo><msub><mi>&#x3bc;</mi><mn>0</mn></msub></mrow><mrow><mfrac><mrow><mi>&#x3c3;</mi></mrow><mrow><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></mfrac></math> counts how many standard deviations of the sample mean <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> is from {m:mu_0}. Every normal distribution has the same areas when measured in standard deviations, so {m:Z} gives the same probabilities.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using {m:sigma} for the sample mean. Its standard deviation is {m:frac(sigma, sqrt(n))}.</li>
+      <li>Entering the variance {m:frac(sigma^2, n)} in the calculator where the standard deviation is needed.</li>
+      <li>Dividing by {m:n} instead of {m:sqrt(n)}.</li>
+      <li>Writing the hypotheses about the sample mean, or with the sample&rsquo;s value in them. They are about {m:mu}.</li>
+      <li>Putting a lower-tail critical value above {m:mu_0}, or an upper-tail one below it.</li>
+      <li>Comparing with the whole level in a two-tailed test. Each tail gets half.</li>
+      <li>Rounding a required sample size down. Round up, so the condition still holds.</li>
+      <li>Writing &ldquo;proves&rdquo;, &ldquo;{m:H_0} is true&rdquo; or &ldquo;accept {m:H_0}&rdquo;. A test gives evidence, or not enough evidence.</li>
+      <li>A conclusion with no context. Say what the result means for the mean in the question.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="hypothesis-normal">
+      <li><label><input type="checkbox"> give the distribution of the mean of a random sample from a normal population, and find probabilities for it</label></li>
+      <li><label><input type="checkbox"> write {m:H_0} and {m:H_1} about a population mean from the words of a question</label></li>
+      <li><label><input type="checkbox"> find a p-value for a sample mean, and compare it with the significance level</label></li>
+      <li><label><input type="checkbox"> find the critical value and critical region for a sample mean, or use the test statistic {m:z}</label></li>
+      <li><label><input type="checkbox"> carry out a two-tailed test, with half the level in each tail</label></li>
+      <li><label><input type="checkbox"> write a conclusion in context that does not claim proof</label></li>
+      <li><label><input type="checkbox"> find the smallest sample, or the levels, at which a result is significant</label></li>
+      <li><label><input type="checkbox"> say, in context, why the normal model, the standard deviation or the sample may make a test unreliable</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
