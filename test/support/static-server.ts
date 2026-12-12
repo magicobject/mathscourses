@@ -5,9 +5,13 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
+import { TEST_SERVER_ID_HEADER, testServerIdFor } from '../../scripts/test-server.mjs';
 
 const ROOT = resolve(__dirname, '..', '..', 'public');
 const PORT = Number(process.env.PORT ?? 4173);
+// Every response names the public/ folder served (as a hash), so a Playwright run can tell its own worktree's server
+// from another worktree's (scripts/test-server.mjs, test/support/global-setup.ts).
+const SERVER_ID = testServerIdFor(ROOT);
 
 const CONTENT_TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -64,6 +68,7 @@ async function resolveFile(urlPath: string): Promise<{ file: string } | { redire
 }
 
 const server = createServer(async (req, res) => {
+  res.setHeader(TEST_SERVER_ID_HEADER, SERVER_ID);
   try {
     const resolved = await resolveFile(req.url ?? '/');
     if (!resolved) throw new Error('path escapes public/');

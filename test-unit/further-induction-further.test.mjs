@@ -265,6 +265,12 @@ test('the claims made in the true-or-false multiple-choice and spot-the-mistake 
   for (const k of range(1, 40)) assert.equal(2 * k * k - (k + 1) ** 2, (k - 1) ** 2 - 2);
   assert.deepEqual(range(1, 12).filter((k) => 2 * k * k < (k + 1) ** 2), [1, 2]);
   assert.deepEqual([2 * 3 * 3, 4 ** 2], [18, 16]);
+  // the spot-the-mistake question: 4^n > n^4 is false for n = 2, 3, 4, and 4k^4 >= (k+1)^4 fails for k = 1, 2 (4 < 16, 64 < 81), holds from 3 (324 >= 256)
+  assert.deepEqual(range(1, 12).filter((n) => !(4 ** n > n ** 4)), [2, 3, 4]);
+  assert.deepEqual(range(1, 40).filter((k) => 4 * k ** 4 < (k + 1) ** 4), [1, 2]);
+  assert.deepEqual([4 * 1 ** 4, 2 ** 4, 4 * 2 ** 4, 3 ** 4, 4 * 3 ** 4, 4 ** 4], [4, 16, 64, 81, 324, 256]);
+  // the start-of-the-step question: u_1 = 1 and u_(n+1) = 2u_n + 3 give u_n = 2^(n+1) - 3
+  assert.deepEqual(sequence(1, (u) => 2 * u + 3, 12), range(1, 12).map((n) => 2 ** (n + 1) - 3));
   assert.ok(range(5, 60).every((k) => (k - 1) ** 2 >= 16 && (k - 1) ** 2 - 2 > 0));
   // you may not subtract inequalities, or multiply by a negative number and keep the sign
   assert.ok(5 > 1 && 4 > 0 && !(5 - 4 > 1 - 0));

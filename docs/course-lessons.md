@@ -13,7 +13,7 @@ Why it exists: a clarity review of every A-level topic, then Further Pure and GC
    - a faded example that repeats the worked example's last step;
    - a question that is a worked example run backwards.
 
-   **Rule:** every question uses data that no worked example, faded example, Key idea, Flip it panel or earlier question on the page has used. A worked example's matrix, curve or data may appear again only if it is the lesson's running example and the question asks something genuinely new; on the Further Pure matrix pages, say why in `ALLOWED_REUSE` in `test-unit/further-no-repeat.test.mjs`; elsewhere, say why in the PR.
+   **Rule:** every question uses data that no worked example, faded example, Key idea, Flip it panel or earlier question on the page has used. A worked example's matrix, curve or data may appear again only if it is the lesson's running example and the question asks something genuinely new; on the Further Pure pages that `test-unit/further-no-repeat.test.mjs` checks, say why in its `ALLOWED_REUSE`; elsewhere, say why in the PR.
 2. **The answer is printed before the question asks for it.** This happens in four ways:
    - in a Key idea ("70 students, 16 per minibus, need 5" above the minibus question);
    - in a "Type it like ..." sample that is the answer itself;
@@ -42,7 +42,8 @@ Read the page as a capable student meeting the topic for the first time who has 
 
 ## 3. Notation decisions (binding across courses)
 
-- **Quadratics (A-level and Further):** p and q are the two roots of a quadratic. Known exceptions still to tidy: (x + p)² + q in `gcse/proof.html`, `further-pure/inverse-trig-calculus.html` and `src/book/alevel/glossary/algebra.mjs`. Completed square a(x + h)² + k, vertex (−h, k).
+- **One meaning per letter on a page.** A letter that names one thing (a point, a vector, a constant, an unknown) is never reused for another on the same page, in any case.
+- **Quadratics (A-level and Further):** p and q are the two roots of a quadratic. Known exceptions still to tidy: (x + p)² + q in `gcse/proof.html` and `src/book/alevel/glossary/algebra.mjs`. Completed square a(x + h)² + k, vertex (−h, k).
 - **Circles:** general form x² + y² + 2gx + 2fy + c = 0, centre (−g, −f), r² = g² + f² − c.
 - **Trig equations:** principal value α, then symmetry for the second solution, then whole periods.
 - **Figures:** an unknown side gets its own letter; an unknown angle gets "?".
@@ -50,8 +51,12 @@ Read the page as a capable student meeting the topic for the first time who has 
   - Polynomial roots are α, β, γ, δ (stated once as the A-level p, q). Coefficients are a to e; a factor with root α is (z − α). Never p, q or r as coefficients. Root sums are Σα, Σαβ, Σαβγ and αβγδ.
   - On the Argand diagram, the argument is θ and the acute reference angle is φ.
   - Matrices are capital letters. A column or vector is a bold small letter in running text (`<b>x</b>`) or written out as mat(x; y) in maths, never the same letter as one of its entries. For simultaneous equations, the unknowns are <b>x</b> with entries x, y, z, and the right-hand column is <b>c</b>.
-  - Lines are r = a + λd (position vector a, direction d; two lines a₁ + λd₁ and a₂ + μd₂): the direction is never b, so b stays free for the position vector of B. Decided 12 Dec 2026 for new and revised pages; pages not yet through their clarity batch may still use r = a + λb. A plane's constant gets a letter that clashes with nothing else on its page, never k.
+  - Lines are r = a + λd (position vector a, direction d; two lines a₁ + λd₁ and a₂ + μd₂): the direction is never b, so b stays free for the position vector of B. The one exception is `vector-planes`, where λ and μ are the plane's parameters, so a line there is r = a + td. Decided 12 Dec 2026 for new and revised pages; pages not yet through their clarity batch may still use r = a + λb.
+  - On the vector pages, k is only ever the unit vector. A plane's constant is h (r·n = h, or ax + by + cz = h). An unknown to find is m, or k on a page where k is not the unit vector. Decided in the Further Pure clarity batches, 12 Dec 2026; pages not yet revised may still use another letter for the constant, as long as it clashes with nothing on the page.
 - **Partial fractions:** A, B, C for the numerators.
+- **Mark schemes and asked-for letters (every course with mark schemes):**
+  - a mark scheme's last A1 or B1 names the final answer, and when that is a number (or a letter equal to a number) it equals the question's key (`test-unit/markscheme-keys.test.mjs`, GCSE, A-level and Further Pure);
+  - every letter a question asks for ("Find k", "the value of k") appears in that question's own maths, or in its exam question's set-up (`test-unit/further-asked-letter.test.mjs`, Further Pure).
 
 ## 4. Process that works
 
@@ -75,7 +80,9 @@ A rule that the reviews keep finding belongs in a test, not only in a guide:
 - **In place:**
   - `test-unit/faded-no-repeat.test.mjs` (every course): a faded example must not repeat a worked example above it.
   - The KS3 check-question rule ([ks3-authoring.md](ks3-authoring.md)): check questions do not repeat the worked or faded numbers.
-  - `test-unit/further-no-repeat.test.mjs` (the Further Pure matrix pages): a question must not set a matrix that a worked example above it has worked. It has a pinned allow-list (`ALLOWED_REUSE`) with a reason for each entry, and a guard that fails when an entry is no longer needed. It is being widened to sums and main expressions and to more pages.
+  - `test-unit/further-no-repeat.test.mjs` (Further Pure: the matrix pages, and every page through clarity batches 3 to 6b): a question must not set a matrix that a worked example above it has worked, and on the wider set of pages nor a sum with number limits or its main expression (the first maths after "find", "show that" and so on). It has a pinned allow-list (`ALLOWED_REUSE`) with a reason for each entry, and a guard that fails when an entry is no longer needed. A page where the main-expression check does not fit (`maclaurin`, whose questions all ask for f″(0)) is listed with its reason and keeps the other checks. Add each page to it as its clarity batch finishes.
+  - `test-unit/markscheme-keys.test.mjs` (GCSE, A-level, Further Pure): a mark scheme's final number equals the key.
+  - `test-unit/further-asked-letter.test.mjs` (Further Pure): every asked-for letter is in its question.
   - Course-specific checks: worked steps say "because" and figure titles and descs never name the right option (KS3, `test-unit/support/ks3-lints.mjs`); expressions don't break across lines (KS2, KS3 and some Further pages); math-fit at 320px (`test/alevel-math-fit.spec.ts` and the Further per-topic specs); axe on every page and state. **A new course must register its pages for each** (`test/support/pages.ts`, `test/support/book-pages.ts`) or add its own.
 - **Not yet built (to add):**
   - the repeat check for questions on every course, comparing numbers, expressions and equations as well as matrices;
@@ -93,7 +100,7 @@ A rule that the reviews keep finding belongs in a test, not only in a guide:
 
   A needed shared change is listed in a "Shared changes needed" section of the PR, and one small PR makes them all afterwards.
 - **Rebase onto `origin/main` before every push,** rebuild and retest; merge PRs one at a time.
-- **Only one Playwright run at a time on a machine** (they share a port). The local default is 4 workers (`playwright.config.ts`); pass `--workers=2` when other worktrees are also building or testing. As of 12 Dec 2026 two failures showed locally but passed in CI: trig-compound math-fit (tan(A + B) 16px too wide) and further polar-area at 320px. They are on the backlog; don't treat a red test as one of these without checking.
+- **Only one Playwright run at a time on a machine** (together they overload it). Each worktree has its own port, worked out from its folder (`scripts/test-server.mjs`; `WM_TEST_PORT` overrides it), and a run stops if the server on that port serves another worktree. The local default is 4 workers (`playwright.config.ts`); pass `--workers=2` when other worktrees are also building or testing. As of 12 Dec 2026 two failures showed locally but passed in CI: trig-compound math-fit (tan(A + B) 16px too wide) and further polar-area at 320px. They are on the backlog; don't treat a red test as one of these without checking.
 - **Helper agents:** a lead that hands pages to helpers must wait for them inside its own run (ending its turn to wait forces an early hand-back). One fixer per batch, doing each page in turn, is more reliable. Fixers can hit their turn limit on big batches: batch edits into node scripts and resume them with a message.
 - **Changing page text changes the Listen sentences.** Recordings are redone in their own job (`public/audio/` is shared); a batch never touches them.
 
