@@ -487,7 +487,7 @@ test('flip it: every answer and slip', () => {
   assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, kSkew, 3], [0, 1, 1])), 5));
   assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, -4, 3], [0, 1, 1])), 5), 'k = -4 is the other solution, ruled out by k > 0');
   assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, 6, 3], [0, 1, 1])), 5 / 3), 'k = 6 makes the distance 5/3, not 5');
-  check('are 5 apart. Find {m:m}', kSkew, [[/gives a negative/, -4], [/forgot to multiply 5 by/, 6]]);
+  check('are 5 apart. Find {m:c}', kSkew, [[/gives a negative/, -4], [/forgot to multiply 5 by/, 6]]);
   checkChoice('How many planes parallel to {m:2x+y+2z=1} are exactly 6 units from it?', /^Two, one on each side$/);
 });
 

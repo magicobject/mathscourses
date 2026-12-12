@@ -523,7 +523,7 @@ test('mixed review: every answer and slip', () => {
   for (const k of [-3, -2, -1, 0, 0.5, 2, 4]) assert.ok(near(det3(cycle(k)), 1 + k ** 3), `1 + k^3 at ${k}`);
   assert.ok(near(det3(cycle(-1)), 0));
   assert.ok(Array.from({ length: 41 }, (_, i) => (i - 20) / 2).filter((k) => near(det3(cycle(k)), 0)).join() === '-1');
-  check('{m:mat(1, h, 0; 0, 1, h; h, 0, 1)}', -1, [[/middle term as/, 1]]);
+  check('{m:mat(1, k, 0; 0, 1, k; k, 0, 1)}', -1, [[/middle term as/, 1]]);
   assert.ok(near(1 - 1 ** 3, 0), 'with the sign slip, 1 - k^3 = 0 at k = 1');
   const review = SYSTEMS.review;
   const reviewPoint = uniquePoint(review);
@@ -565,7 +565,7 @@ test('exam style: every part worked out again', () => {
   assert.deepEqual(direction, [1, 0, -1]);
   assert.ok(lineLiesIn(lineOf([1, 1, 0], [-1, 0, 1]), examTwo(2, 5)));
   check('<b>(f)</b> [2 marks]', direction, [[/wrong sign/, [1, 0, 1]]]);
-  // h = 2, m = 4: (equation 3) - (equation 1 + equation 2) leaves 0 = -1
+  // k = 2, m = 4: (equation 3) - (equation 1 + equation 2) leaves 0 = -1
   const [eq1, eq2, eq3] = examTwo(2, 4);
   const leftover = minus(eq3, plus(eq1, eq2));
   assert.deepEqual(leftover, [0, 0, 0, -1]);
@@ -668,7 +668,7 @@ test('multiple choice: sheaf, prism, lines and the flip', () => {
   checkChoice('How many parameters are needed', /^One: /);
   assert.equal(solutionsOf(planes), 'line');
   // x + y + z = 4, x + 3y + 2z = k, 2x + 4y + 3z = 3k
-  checkChoice('{m:2x+4y+3z=3h}. Which is true', /^They form a sheaf when \{m:h=2\}, and a prism for every other \{m:h\}$/);
+  checkChoice('{m:2x+4y+3z=3k}. Which is true', /^They form a sheaf when \{m:k=2\}, and a prism for every other \{m:k\}$/);
   const fourFamily = (k) => [[1, 1, 1, 4], [1, 3, 2, k], [2, 4, 3, 3 * k]];
   assert.ok(Array.from({ length: 41 }, (_, i) => i - 20).every((k) => classify(fourFamily(k)) === (k === 2 ? 'sheaf' : 'prism')));
   // a third plane for a prism
