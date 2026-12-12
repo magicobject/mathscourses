@@ -104,7 +104,7 @@ test('composites, inverses and probabilities are read the way a teacher says the
 });
 
 test('only a lone f, g or h (or a pair) before a bracket is a function', () => {
-  assert.equal(toSpoken('a height h (in cm)'), 'a height h (in cm)');
+  assert.equal(toSpoken('a height h (in cm)'), 'a height h (in centimetres)'); // not "h of"
   assert.equal(toSpoken('6h(2 + 1)'), 'six h(two plus one)');
   assert.equal(toSpoken('if(x)'), 'if(x)');
   assert.equal(toSpoken('Sophia(x)'), 'Sophia(x)');
@@ -205,14 +205,78 @@ test('stem-and-leaf keys, "given", m/s, km/h, typed powers and algebra p are rea
   assert.equal(toSpoken('3.2x10^5'), 'three point two times ten to the power of five');
   assert.equal(toSpoken('Simplify (4p³)².'), 'Simplify (four p cubed) squared.'); // not "four pence cubed"
   assert.equal(toSpoken('It costs 85p.'), 'It costs eighty-five pence.');
-  assert.equal(toSpoken('Density: g/cm³.'), 'Density: g per cm cubed.');
+  assert.equal(toSpoken('Density: g/cm³.'), 'Density: grams per centimetre cubed.');
 });
 
 test('review fixes: nested n((A ∪ B)′), A′B′C′, plain sets, "|" only means given inside P( ), negative powers, m/min', () => {
   assert.equal(toSpoken('Find n((A ∪ B)′).'), 'Find the number in eigh union B prime.');
-  assert.equal(toSpoken('Triangle ABC is mapped to A′B′C′.'), 'Triangle ABC is mapped to eigh prime B prime C prime.');
+  assert.equal(toSpoken('Triangle ABC is mapped to A′B′C′.'), 'Triangle eigh B C is mapped to eigh prime B prime C prime.');
   assert.equal(toSpoken('Let A be {2, 4, 6} and B be {4, 8}.'), 'Let eigh be the set two, four, six and B be the set four, eight.');
   assert.doesNotMatch(toSpoken('press RAD in the DEG | RAD switch'), /given/);
   assert.equal(toSpoken('Type it like 7^-3.'), 'Type it like seven to the power of minus three.');
   assert.equal(toSpoken('5 m/min'), 'five metres per minute');
+});
+
+test('a unit after "in" is said in full: "How tall is the tree, in m?" is "in metres"', () => {
+  assert.equal(toSpoken('How tall is the tree, in m?'), 'How tall is the tree, in metres?');
+  const plurals = { mm: 'millimetres', cm: 'centimetres', km: 'kilometres', kg: 'kilograms', g: 'grams', s: 'seconds', ml: 'millilitres', l: 'litres', m: 'metres' };
+  for (const [unit, word] of Object.entries(plurals)) assert.equal(toSpoken(`Give your answer in ${unit}.`), `Give your answer in ${word}.`);
+  assert.equal(toSpoken('Find the area, in cm².'), 'Find the area, in centimetres squared.');
+  assert.equal(toSpoken('Answer in m, to 1 decimal place.'), 'Answer in metres, to one decimal place.');
+});
+
+test('a unit after "per", "many", "nearest" or "pi" is said in full too', () => {
+  assert.equal(toSpoken('It costs £5.50 per m².'), 'It costs five pounds fifty per metre squared.');
+  assert.equal(toSpoken('Answer in g/cm³.'), 'Answer in grams per centimetre cubed.');
+  assert.equal(toSpoken('2.5 g/cm³'), 'two point five grams per centimetre cubed');
+  assert.equal(toSpoken('How many km are left?'), 'How many kilometres are left?');
+  assert.equal(toSpoken('both to the nearest cm.'), 'both to the nearest centimetre.');
+  assert.equal(toSpoken('Its area is ___ π cm².'), 'Its area is ___ pi centimetres squared.');
+  assert.equal(toSpoken('£3 per kg, sand'), 'three pounds per kilogram, sand');
+});
+
+test('a one-letter unit name is only a unit when nothing algebraic follows it', () => {
+  assert.equal(toSpoken('It can be done in m ways.'), 'It can be done in m ways.');
+  assert.equal(toSpoken('in m × 2'), 'in m times two');
+  assert.equal(toSpoken('the distance it falls in t seconds'), 'the distance it falls in t seconds');
+  assert.equal(toSpoken('the cm is a unit'), 'the cm is a unit');
+  assert.equal(toSpoken('change it to l = 5'), 'change it to l equals five');
+});
+
+test('a name made of capital letters is said letter by letter, separated by spaces, like "G C S E"', () => {
+  assert.equal(toSpoken('VABCD is a pyramid.'), 'V eigh B C D is a pyramid.');
+  assert.equal(toSpoken('ABCDEFGH is a cuboid.'), 'eigh B C D E F G H is a cuboid.');
+  assert.equal(toSpoken('Find angle ABC.'), 'Find angle eigh B C.');
+  assert.equal(toSpoken('Triangle PQR has a right angle.'), 'Triangle P Q R has a right angle.');
+  assert.equal(toSpoken('DE is parallel to BC.'), 'D E is parallel to B C.');
+  assert.equal(toSpoken('Find the length of AG and BH.'), 'Find the length of eigh G and B H.');
+  assert.equal(toSpoken('Work out angle FAC.'), 'Work out angle F eigh C.');
+  assert.equal(toSpoken('Write the vector AB.'), 'Write the vector eigh B.');
+  assert.equal(toSpoken('Find the angle AVB at the top.'), 'Find the angle eigh V B at the top.');
+  // A list keeps its commas between names, never between letters
+  assert.equal(toSpoken('For two coins: HH, HT, TH and TT.'), 'For two coins: H H, H T, T H and T T.');
+  assert.equal(toSpoken('AB = 6 cm, BC = 7 cm'), 'eigh B equals six centimetres, B C equals seven centimetres');
+  assert.equal(toSpoken('Triangle ABC is mapped to A′B′C′.'), 'Triangle eigh B C is mapped to eigh prime B prime C prime.');
+});
+
+test('a ratio of two names, AP : PB, is said "to" like a ratio of numbers', () => {
+  assert.equal(toSpoken('P is on AB with AP : PB = 2 : 1.'), 'P is on eigh B with eigh P to P B equals two to one.');
+  assert.equal(toSpoken('AB:BC = 1:3'), 'eigh B to B C equals one to three');
+});
+
+test('capital letters that are words, initialisms or numbers are not spelled as names', () => {
+  assert.equal(toSpoken('Which of these is NOT a like term?'), 'Which of these is NOT a like term?');
+  assert.equal(toSpoken('Round UP when you buy things by the box.'), 'Round UP when you buy things by the box.');
+  assert.equal(toSpoken('the arcs must use the SAME radius'), 'the arcs must use the SAME radius');
+  assert.equal(toSpoken('A TV costs £340 including VAT.'), 'A T V costs three hundred and forty pounds including VAT.');
+  assert.equal(toSpoken('Find the HCF and LCM of 12 and 18.'), 'Find the H C F and L C M of twelve and eighteen.');
+  assert.equal(toSpoken('Is that OK? Type your PIN.'), 'Is that OK? Type your PIN.');
+  assert.equal(toSpoken('the eigh and H in CAH, so use cos'), 'the eigh and H in CAH, so use cos');
+  assert.equal(toSpoken('Use BIDMAS in your GCSE.'), 'Use bid mass in your G C S E.');
+  assert.equal(toSpoken('A clock face with Roman numerals I to XII. The hand is between the VII and the VIII.'),
+    'A clock face with Roman numerals I to XII. The hand is between the VII and the VIII.');
+  assert.equal(toSpoken('P = IV, where I is the current'), 'P equals I V, where I is the current');
+  assert.equal(toSpoken('I think V is above the base.'), 'I think V is above the base.');
+  assert.equal(toSpoken('Look for a small D or DEG on the screen.'), 'Look for a small D or DEG on the screen.');
+  assert.equal(toSpoken('Year 9 and KS3 work.'), 'Year nine and KS3 work.');
 });
