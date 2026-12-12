@@ -73,6 +73,8 @@ test('the normal code here is right: known values, symmetry and the inverse', ()
   assert.ok(Math.abs(Phi(-0.84) + Phi(0.84) - 1) < 1e-14);
   assert.ok(Math.abs(invPhi(0.975) - 1.959963984540054) < 1e-9);
   assert.ok(Math.abs(invPhi(0.9) - 1.2815515655446004) < 1e-9);
+  assert.deepEqual(tableZs(0.92), [1.4, 1.41], 'a near tie: 0.9192 and 0.9207 are 0.0008 and 0.0007 from 0.92');
+  assert.deepEqual(tableZs(0.975), [1.96]);
   assert.equal(tableP(1.25), 0.8944);
   assert.equal(tableP(-1.2), 0.1151);
 });
@@ -94,11 +96,21 @@ function prob(mu, variance, { lower = -Infinity, upper = Infinity }) {
     parts: [sigma, ...ends.flatMap((x) => [z(x), calc(x), 1 - calc(x), table(x), 1 - table(x)])],
   };
 }
-/** X ~ N(mu, variance): the value a with P(X < a) = area, and the routes with z read to 2 and to 4 decimal places. */
+/** The z a reader takes from a table of P(Z < z) (z to 2 decimal places, probabilities to 4) for a given area: the
+ *  entry whose probability is nearest the area, and any other entry within 0.0002 of being as near (a near tie). */
+function tableZs(area) {
+  const below = Math.floor(invPhi(area) * 100) / 100;
+  const candidates = [below, round(below + 0.01, 2)].map((z) => ({ z, gap: Math.abs(tableP(z) - area) }));
+  const best = Math.min(...candidates.map((c) => c.gap));
+  return candidates.filter((c) => c.gap <= best + 0.0002 + 1e-12).map((c) => c.z);
+}
+/** X ~ N(mu, variance): the value a with P(X < a) = area, and the routes with z read to 2 decimal places (rounded,
+ *  or the nearest table entry, near ties included) and to 4 decimal places. */
 function valueFrom(mu, variance, area) {
   const sigma = Math.sqrt(variance);
   const z = invPhi(area);
-  return { value: mu + z * sigma, routes: [mu + round(z, 2) * sigma, mu + round(z, 4) * sigma], parts: [sigma, z, mu + z * sigma] };
+  const tableRoutes = tableZs(area).map((zz) => mu + zz * sigma);
+  return { value: mu + z * sigma, routes: [mu + round(z, 2) * sigma, mu + round(z, 4) * sigma, ...tableRoutes], parts: [sigma, z, mu + z * sigma] };
 }
 /** An unknown found from z: the value from the exact z, and from z read to 2 and to 4 decimal places. */
 function fromZ(areas, solve) {
@@ -228,7 +240,7 @@ const TYPED = [
   { find: '{m:X sim N(64, 25)}', work: valueFrom(64, 25, 0.8), wrongs: { 59.8: () => valueFrom(64, 25, 0.2).value, 85: () => 64 + 25 * invPhi(0.8) } },
   { find: '{m:X sim N(12, 2.25)}', work: valueFrom(12, 2.25, 0.9), wrongs: { 10.1: () => valueFrom(12, 2.25, 0.1).value } },
   { find: 'Find {m:z} such that {m:P(Z<z)=0.7}', work: valueFrom(0, 1, 0.7), wrongs: { '-0.52': () => invPhi(0.3) } },
-  { find: 'masses of apples from an orchard', work: valueFrom(150, 144, 0.92), wrongs: { 133.1: () => valueFrom(150, 144, 0.08).value, 352.3: () => 150 + 144 * invPhi(0.92) } },
+  { find: 'masses of apples from an orchard', work: valueFrom(150, 144, 0.92), wrongs: { 133.1: () => valueFrom(150, 144, 0.08).value, 352.3: () => 150 + 144 * invPhi(0.92) }, shows: [tableP(1.4), tableP(1.41)] },
   { find: 'The middle 60% of the distribution', work: valueFrom(20, 4, 0.8), wrongs: { 20.5: () => valueFrom(20, 4, 0.6).value }, shows: [20 - 2 * invPhi(0.8), 2 * invPhi(0.8)] },
   // lesson 4
   { find: '{m:X sim N(mu, 16)}', work: fromZ([0.9], (z) => 30 - 4 * z), wrongs: { 35.1: () => 30 + 4 * invPhi(0.9) }, shows: [4 * invPhi(0.9), 4 * round(invPhi(0.9), 6)] },
@@ -669,6 +681,8 @@ test('the page teaches calculator first, defines its notation before use, links 
   for (const page of ['binomial', 'measures', 'single-variable']) assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', `${page}.html`), 'utf8').length > 0, page);
   assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'curve-sketching.html'), 'utf8').length > 0);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script|href="https?:/);
+  // contexts replaced in review (they repeated other pages): none may survive in any wording
+  assert.doesNotMatch(SOURCE, /potato|cable|day&rsquo;s lengths|helpline|runners? chosen/i);
   assert.doesNotMatch(SOURCE, /\b(just|simply|easy|easily|obviously|clearly)\b/i);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
