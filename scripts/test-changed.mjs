@@ -9,8 +9,9 @@
 //   - only A-level topic pages (or their specs) changed: build, unit tests, those topics' specs and the shared A-level specs
 //   - only GCSE course pages changed: build, unit tests and the GCSE course specs
 //   - anything else, or no list: the full suite
-// Only one run at a time per checkout family: a lock in the shared .git folder makes a second run wait (two runs
-// on one port killed each other, and two runs at once overload the laptop). The lock records its owner's process id,
+// Only one run at a time per checkout family: a lock in the shared .git folder makes a second run wait (two runs at
+// once overload the laptop). Each worktree has its own port (scripts/test-server.mjs), and global-setup.ts checks
+// that the server on it serves this worktree, so the lock is about load, not about sharing a server. The lock records its owner's process id,
 // so a lock left by a killed run is taken over at once (scripts/test-lock.mjs).
 // It also waits while a Playwright run started by hand is going in this same worktree (test/support/global-setup.ts
 // holds a lock for the length of a run), and it runs once per branch tip: when this exact commit and uncommitted state

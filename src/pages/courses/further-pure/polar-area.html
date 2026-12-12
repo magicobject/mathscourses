@@ -607,14 +607,14 @@
       </ul>
       <div class="solution"><p>{m:A=frac(1, 2)*9*frac(3, 2)*2pi} {m:=frac(27pi, 2)}, so {m:k=frac(27, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Find the area of the region bounded by the curve {m:r=2(1+cos(theta))} and the half-lines {m:theta=0} and {m:theta=pi}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
-      <ol class="ladder"><li>From 0 to {m:pi} is the half of the cardioid above the initial line.</li><li>{m:r^2=6+8cos(theta)+2cos(2theta)}.</li></ol>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">Find the area of the region bounded by the curve {m:r=6(1+cos(theta))} and the half-lines {m:theta=0} and {m:theta=pi}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
+      <ol class="ladder"><li>From 0 to {m:pi} is the half of the cardioid above the initial line.</li><li>{m:r^2=54+72cos(theta)+18cos(2theta)}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">That is the whole cardioid, {m:6pi}, so {m:k=6}. From 0 to {m:pi} you have only the half above the initial line.</li>
-        <li data-if="3/2;1.5">That wrongly halves the area {m:3pi} a second time, giving {m:frac(3pi, 2)}. The {m:frac(1, 2)} in the formula is already counted in {m:3pi}, and from 0 to {m:pi} is the half of the curve above the initial line, so the area is {m:3pi}.</li>
+        <li data-if="54">That is the whole cardioid, {m:54pi}, so {m:k=54}. From 0 to {m:pi} you have only the half above the initial line.</li>
+        <li data-if="27/2;13.5">That wrongly halves the area {m:27pi} a second time, giving {m:frac(27pi, 2)}. The {m:frac(1, 2)} in the formula is already counted in {m:27pi}, and from 0 to {m:pi} is the half of the curve above the initial line, so the area is {m:27pi}.</li>
       </ul>
-      <div class="solution"><p>{m:A=frac(1, 2)} {m:[6theta+8sin(theta)+sin(2theta)]_0^pi} {m:=frac(1, 2)*6pi=3pi}, so {m:k=3}.</p></div>
+      <div class="solution"><p>{m:A=frac(1, 2)} {m:[54theta+72sin(theta)+9sin(2theta)]_0^pi} {m:=frac(1, 2)*54pi=27pi}, so {m:k=27}.</p></div>
     </div>
     <div class="q" data-answers="2.220" data-mode="value">
       <p class="qtext">Find the area enclosed by the curve {m:r=frac(1, 2)+cos(theta)}, drawn for {m:r>=0}. Give your answer to 3 decimal places.</p>
@@ -1057,15 +1057,15 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] Show that the area of the region inside the circle {m:r=3cos(theta)} and outside the cardioid {m:r=1+cos(theta)} is {m:pi}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Solve {m:3cos(theta)=1+cos(theta)} for the meeting angles, then use symmetry.</li><li>{m:8cos^2(theta)=4+4cos(2theta)}.</li></ol>
+      <p class="qtext">[4 marks] Show that the area of the region inside the circle {m:r=9sin(theta)} and outside the cardioid {m:r=3(1+sin(theta))} is {m:9pi}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Solve {m:9sin(theta)=3(1+sin(theta))} for the meeting angles, then use the symmetry about {m:theta=frac(pi, 2)}.</li><li>{m:72sin^2(theta)=36-36cos(2theta)}.</li></ol>
       <div class="solution">
-        <p>They meet where {m:cos(theta)=frac(1, 2)}, at {m:theta=+-frac(pi, 3)}, and the circle is outer between them. {m:A=int(0, pi/3)} {m:(9cos^2(theta)-(1+cos(theta))^2) d theta} {m:=int(0, pi/3)} {m:(3+4cos(2theta)-2cos(theta)) d theta} {m:=} {m:[3theta+2sin(2theta)-2sin(theta)]_0^(frac(pi, 3))} {m:=pi+sqrt(3)-sqrt(3)=pi}.</p>
+        <p>They meet where {m:sin(theta)=frac(1, 2)}, at {m:theta=frac(pi, 6)} and {m:theta=frac(5pi, 6)}, where {m:r=frac(9, 2)}, and the circle is outer between them. The region is symmetrical about {m:theta=frac(pi, 2)}, so {m:A=int(pi/6, pi/2)} {m:(81sin^2(theta)-9(1+sin(theta))^2) d theta} {m:=int(pi/6, pi/2)} {m:(27-36cos(2theta)-18sin(theta)) d theta} {m:=} {m:[27theta-18sin(2theta)+18cos(theta)]_(frac(pi, 6))^(frac(pi, 2))} {m:=frac(27pi, 2)-(frac(9pi, 2)-9sqrt(3)+9sqrt(3))=9pi}.</p>
         <ul class="markscheme">
-          <li><b>B1</b> for the meeting angles {m:+-frac(pi, 3)}, with the circle as the outer curve</li>
+          <li><b>B1</b> for the meeting angles {m:frac(pi, 6)} and {m:frac(5pi, 6)}, with the circle as the outer curve</li>
           <li><b>M1</b> for {m:frac(1, 2)int()(R^2-r^2) d theta}, with symmetry used correctly</li>
-          <li><b>M1</b> for {m:9cos^2(theta)-(1+cos(theta))^2=3} {m:+4cos(2theta)-2cos(theta)} and integrating it</li>
-          <li><b>A1</b> for {m:pi}, showing that the {m:sqrt(3)} terms cancel</li>
+          <li><b>M1</b> for {m:81sin^2(theta)-9(1+sin(theta))^2=27} {m:-36cos(2theta)-18sin(theta)} and integrating it</li>
+          <li><b>A1</b> for {m:9pi}, showing that the {m:sqrt(3)} terms cancel</li>
         </ul>
       </div>
     </div>
