@@ -56,7 +56,7 @@ export const FIGURES = {
       ylabel: 'P(F = f)',
       id: 'choosing-model-binomial',
       title: 'A bar chart of the binomial distribution with 12 trials and probability 0.85',
-      desc: `Thirteen thin bars, one for each number of bulbs from 0 to 12, with P(F = f) on the vertical axis. The bars are almost zero up to 6, then rise to the two tallest, at 10 and 11 (the bar at 11 is a little taller), and drop to a shorter bar at 12. The chart has a long tail to the left. The heights are: ${listBars(table).replaceAll('X =', 'F =')}.`,
+      desc: `Thirteen thin bars, one for each number of bulbs from 0 to 12, with P(F = f) on the vertical axis. The bars are almost zero up to 6, then rise to the two tallest, at 10 and 11 (the bar at 11 is a little taller), and drop at 12 to a bar about half as tall as the bar at 11, a little shorter than the bar at 9. The chart has a long tail to the left. The heights are: ${listBars(table).replaceAll('X =', 'F =')}.`,
     });
   },
 

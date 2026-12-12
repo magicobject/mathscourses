@@ -90,24 +90,24 @@ test.describe('the choosing a distribution page marks answers as it promises', (
   });
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
-    const q = page.locator('.q[data-type="mc"]', { hasText: 'Gil says:' });
-    await q.getByRole('button', { name: /There should be 12 trials/ }).click();
-    await expect(q.locator('.q-feedback.oops')).toContainText('5 socks are taken');
-    await q.getByRole('button', { name: /Without putting socks back/ }).click();
+    const q = page.locator('.q[data-type="mc"]', { hasText: 'Jo says:' });
+    await q.getByRole('button', { name: /40 trials are too few/ }).click();
+    await expect(q.locator('.q-feedback.oops')).toContainText('when both conditions hold');
+    await q.getByRole('button', { name: /Only 4 failures are expected/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
 
   test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
-    // the first faded example: 60 beads, 15% red, its p, mean and P(R <= 5)
+    // the first faded example: 60 beads, 18% red, its np, n(1 - p) and P(R <= 7)
     const faded = page.locator('.worked.faded').nth(0);
     const blanks = faded.locator('input.blank-input');
-    await blanks.nth(0).fill('0.15');
+    await blanks.nth(0).fill('10.8');
     await blanks.nth(1).fill('51');
-    await blanks.nth(2).fill('0.0968');
+    await blanks.nth(2).fill('0.1312');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(blanks.nth(1)).toHaveClass(/blank-wrong/);
-    await blanks.nth(1).fill('9');
+    await blanks.nth(1).fill('49.2');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');

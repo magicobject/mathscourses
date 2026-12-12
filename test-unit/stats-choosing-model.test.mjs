@@ -119,7 +119,7 @@ const lastDigits = (cells) => { const counts = Array(10).fill(0); for (const cel
 
 const OXFORD_NOVEMBER = summary(numbers(column('Oxford', 11, 'tmax_degC')));
 const TIREE_MARCH_FROST = summary(numbers(column('Tiree', 3, 'airfrost_days')));
-const LERWICK_JUNE = summary(numbers(column('Lerwick', 6, 'tmax_degC')));
+const TIREE_DECEMBER_TMIN = summary(numbers(column('Tiree', 12, 'tmin_degC')));
 const OXFORD_RAIN_DIGITS = lastDigits(column('Oxford', undefined, 'rain_mm'));
 const TIREE_RAIN_DIGITS = lastDigits(column('Tiree', undefined, 'rain_mm'));
 const LERWICK_RAIN_DIGITS = lastDigits(column('Lerwick', undefined, 'rain_mm'));
@@ -161,14 +161,18 @@ test('every number the page takes from the practice data set is what the CSV say
   // the months at Lerwick with rain_mm above 100, by month, as the question lists them
   assert.deepEqual(LERWICK_WET_BY_MONTH, [24, 22, 17, 1, 2, 1, 6, 9, 18, 23, 27, 27]);
   assert.match(SOURCE, /January 24, February 22, March 17, April 1, May 2, June 1, July 6, August 9, September 18, October 23, November 27, December 27/);
-  // the exam's Junes at Lerwick
-  assert.equal(round(LERWICK_JUNE.mean, 2), 12.62);
-  assert.equal(LERWICK_JUNE.median, 12.6);
-  assert.equal(round(LERWICK_JUNE.sd, 2), 0.93);
-  assert.deepEqual([LERWICK_JUNE.within1, LERWICK_JUNE.within2], [20, 28]);
-  assert.deepEqual(LERWICK_JUNE.sorted.filter((v) => v > 14), [14.6, 14.7]);
-  assert.equal(LERWICK_JUNE.sorted.filter((v) => v === 14).length, 1, 'one June had exactly 14.0');
-  assert.deepEqual([round(20 / 30 * 100, 0), round(28 / 30 * 100, 0)], [67, 93]);
+  // the exam's Decembers at Tiree (tmin_degC)
+  const cold = TIREE_DECEMBER_TMIN;
+  assert.equal(round(cold.mean, 2), 4.16);
+  assert.equal(round(cold.median, 2), 4.35);
+  assert.equal(round(cold.sd, 2), 1.23);
+  assert.deepEqual([cold.within1, cold.within2], [22, 29]);
+  assert.deepEqual([cold.sorted[0], cold.sorted[1], cold.sorted[29]], [0.3, 1.9, 6.1]);
+  assert.match(SOURCE, /mean 4\.16 &deg;C, median 4\.35 &deg;C and standard deviation 1\.23 &deg;C \(dividing by 30\)\. 22 of the 30 values are within 1 standard deviation of the mean, and 29 within 2\. The lowest value is 0\.3 &deg;C and the next lowest 1\.9 &deg;C; the highest is 6\.1 &deg;C\./);
+  assert.deepEqual(cold.sorted.filter((v) => v < 2.14), [0.3, 1.9]);
+  assert.deepEqual([round(22 / 30 * 100, 0), round(29 / 30 * 100, 0)], [73, 97]);
+  assert.deepEqual([round((4.16 - 0.3) / 1.23, 1), round((6.1 - 4.16) / 1.23, 1)], [3.1, 1.6]);
+  assert.ok(cold.mean < cold.median, 'the mean is below the median');
 });
 
 // ---------- the probabilities a question asks for ----------
@@ -269,7 +273,7 @@ const TYPED = [
   // lesson 1
   { find: 'a multiple of 6', work: exactly(8 / 50), wrongs: { 0.1667: () => 1 / 6 } },
   { find: 'first serve goes in with probability 0.62', work: exactly(pmf(9, 0.62, 6)), wrongs: { 0.7287: () => cdf(9, 0.62, 6), 0.5331: () => 1 - cdf(9, 0.62, 5) } },
-  { find: 'sunflowers in a large field', work: normalProb(182, 81, { lower: 197 }), wrongs: { 0.9522: () => Phi(15 / 9) } },
+  { find: 'maize plants in a large field', work: normalProb(182, 81, { lower: 197 }), wrongs: { 0.9522: () => Phi(15 / 9) } },
   { find: 'with 20 faces, numbered 1 to 20, is rolled 18 times', work: exact(18, 0.05, { from: 2 }), wrongs: { 0.0581: () => 1 - cdf(18, 0.05, 2), 0.1683: () => pmf(18, 0.05, 2), 0.7735: () => cdf(18, 0.05, 1) } },
   // lesson 2
   { find: 'Each of 150 bags holds 20 sweets', work: exactly(4.6 / 20), wrongs: { 0.0307: () => 4.6 / 150 } },
@@ -282,29 +286,29 @@ const TYPED = [
   { find: '{m:X sim B(110, 0.25)}', work: exact(110, 0.25, { from: 32 }), wrongs: { 0.1361: () => 1 - cdf(110, 0.25, 32), 0.1892: () => approxValue(110, 0.25, { lower: 31.5 }) } },
   { find: 'A website shows an advert to 140 visitors', work: approx(140, 0.12, { lower: 21.5 }), wrongs: { 0.168: () => approxValue(140, 0.12, { lower: 20.5 }), 0.1373: () => approxValue(140, 0.12, { lower: 21 }) } },
   { find: 'For the advert in the last question', work: exact(140, 0.12, { from: 22 }), wrongs: { 0.167: () => 1 - cdf(140, 0.12, 20) }, shows: [approxValue(140, 0.12, { lower: 21.5 }), round(1 - cdf(140, 0.12, 21) - approxValue(140, 0.12, { lower: 21.5 }), 3)] },
-  { find: '{m:X sim B(n, 0.06)}', work: exactly(Math.floor(5 / 0.06) + 1), wrongs: { 83: () => Math.floor(5 / 0.06) }, shows: [5 / 0.06] },
   // lesson 4
   { find: '{m:X sim B(19, 0.4)}', work: exact(19, 0.4, { to: 5 }), wrongs: { 0.3081: () => cdf(19, 0.4, 6), 0.0933: () => pmf(19, 0.4, 5) } },
   { find: '{m:Y sim N(41, 12.25)}', work: normalProb(41, 12.25, { lower: 37, upper: 45 }), wrongs: { 0.256: () => normalProb(41, 12.25 ** 2, { lower: 37, upper: 45 }).value } },
-  { find: '{m:T sim N(26, 5.76)}', work: inverseNormal(26, 2.4, 0.75), wrongs: { 24.4: () => 26 + 2.4 * inversePhi(0.25) } },
+  { find: '{m:V sim N(26, 5.76)}', work: inverseNormal(26, 2.4, 0.75), wrongs: { 24.4: () => 26 + 2.4 * inversePhi(0.25) } },
   { find: 'A lock code is a whole number from 0 to 99', work: exactly(31 / 100), wrongs: { 0.3: () => 30 / 100, 0.3131: () => 31 / 99 } },
   // flip it
   { find: '{m:X sim B(n, 0.35)}', work: exactly(9.1 / 0.35), wrongs: { 14: () => 9.1 / 0.65, 3.185: () => 9.1 * 0.35 } },
   { find: 'uniform on the whole numbers from 3 to {m:k}', work: exactly(3 + 14 - 1), wrongs: { 17: () => 3 + 14 } },
-  { find: 'The middle 95% of the masses run from 487 to 513 grams', work: { ...inverseNormal(0, 1, 0.975), value: 13 / inversePhi(0.975), routes: [13 / 1.96], parts: [inversePhi(0.975), 1.96, 13, 500, 0.975] }, wrongs: { 6.5: () => 13 / 2, 13.3: () => 26 / 1.96 } },
+  { find: 'The middle 95% of the masses run from 487 to 513 grams', work: { ...inverseNormal(0, 1, 0.975), value: 13 / inversePhi(0.975), routes: [13 / 1.96], parts: [inversePhi(0.975), 1.96, 13, 500, 0.975, 0.025] }, wrongs: { 6.5: () => 13 / 2, 13.3: () => 26 / 1.96 } },
   // when this model fails
-  { find: 'A basketball player takes 8 free throws', work: exactly(8 * 0.45 * 0.55), wrongs: { 3.6: () => 8 * 0.45, 4.4: () => 4.4 } },
+  { find: 'A quiz team answers 8 bonus questions', work: { value: 4.4 / (8 * 0.45 * 0.55), routes: [], parts: [8 * 0.45 * 0.55] }, wrongs: { 0.45: () => (8 * 0.45 * 0.55) / 4.4, 1.98: () => 8 * 0.45 * 0.55 } },
   // mixed review
   { find: 'chosen at random from 11 to 40', work: exactly(9 / 30), wrongs: { 0.2667: () => 8 / 30 } },
   { find: '{m:X sim B(13, 0.55)}', work: exactly(pmf(13, 0.55, 8)), wrongs: { 0.7721: () => cdf(13, 0.55, 8) } },
   { find: '{m:Y sim N(118, 30.25)}', work: normalProb(118, 30.25, { upper: 110 }), wrongs: { 0.3957: () => normalProb(118, 30.25 ** 2, { upper: 110 }).value } },
   { find: '{m:X sim B(75, 0.36)}', work: approx(75, 0.36, { lower: 30.5 }), wrongs: { 0.2738: () => approxValue(75, 0.36, { lower: 29.5 }), 0.2352: () => approxValue(75, 0.36, { lower: 30 }) } },
+  { find: 'A website has 2000 visitors in a day', work: exact(2000, 0.003, { to: 4 }), wrongs: { 0.2698: () => approxValue(2000, 0.003, { upper: 4.5 }), 0.1339: () => pmf(2000, 0.003, 4) }, shows: [0.003, 2000 * 0.003 * 0.997, round(cdf(2000, 0.003, 4) - approxValue(2000, 0.003, { upper: 4.5 }), 3)] },
   { find: '{m:Y sim N(64, 2.89)}', work: inverseNormal(64, 1.7, 0.05), wrongs: { 66.8: () => 64 + 1.7 * inversePhi(0.95) } },
   // exam style
-  { find: 'Using {m:T sim N(12.62, 0.93^2)}', work: normalProb(12.62, 0.93 ** 2, { lower: 14 }), wrongs: { 0.931: () => Phi((14 - 12.62) / 0.93) } },
-  { find: 'In how many of the 30 Junes at Lerwick', work: exactly(LERWICK_JUNE.sorted.filter((v) => v > 14).length), wrongs: { 3: () => LERWICK_JUNE.sorted.filter((v) => v >= 14).length } },
-  { find: 'at most 2 faulty bolts', work: exact(200, 0.02, { to: 2 }), wrongs: { 0.0894: () => cdf(200, 0.02, 1), 0.1458: () => pmf(200, 0.02, 2) } },
-  { find: 'between 39.8 and 40.25 mm long', work: normalProb(40, 0.0225, { lower: 39.8, upper: 40.25 }), wrongs: { 0.0912: () => Phi((39.8 - 40) / 0.15) } },
+  { find: 'Using {m:Y sim N(4.16, 1.23^2)}', work: inverseNormal(4.16, 1.23, 0.05), wrongs: { 6.18: () => 4.16 + 1.23 * inversePhi(0.95), 1.67: () => 4.16 + 1.23 ** 2 * inversePhi(0.05) } },
+  { find: 'In how many of the 30 Decembers at Tiree', work: exactly(TIREE_DECEMBER_TMIN.sorted.filter((v) => v < 2.14).length), wrongs: { 28: () => TIREE_DECEMBER_TMIN.sorted.filter((v) => v > 2.14).length } },
+  { find: 'at most 2 cracked eggs', work: exact(200, 0.02, { to: 2 }), wrongs: { 0.0894: () => cdf(200, 0.02, 1), 0.1458: () => pmf(200, 0.02, 2) } },
+  { find: 'between 56 and 65 grams', work: normalProb(60, 9, { lower: 56, upper: 65 }), wrongs: { 0.0912: () => Phi((56 - 60) / 3), 0.382: () => normalProb(60, 81, { lower: 56, upper: 65 }).value } },
 ];
 
 test('every typed question is in the table above, once (a new question cannot slip past these checks)', () => {
@@ -454,22 +458,22 @@ const findWorked = (fragment) => {
 const bottle = normalProb(502, 2.25, { upper: 500 });
 const both = approx(46, 0.35, { lower: 19.5 });
 const faded3 = approx(72, 0.25, { upper: 14.5 });
-const apples = inverseNormal(152, 8, 0.85);
+const cables = inverseNormal(152, 8, 0.88);
 
 // [a piece of the example, the numbers it may show, the answers its blanks expect (as written on the page)]
 const EXAMPLES = [
   ['A school fair has a draw', [], []],
   ['An inspector tests 28 fuses', [cdf(28, 0.03, 1), pmf(28, 0.03, 0), pmf(28, 0.03, 1)], []],
-  ['A machine fills bottles of water', [...bottle.parts, bottle.value, ...bottle.routes], []],
+  ['A machine fills jars of honey', [...bottle.parts, bottle.value, ...bottle.routes], []],
   ['the number of emails that arrive', [], []],
-  ['A bag holds a very large number of beads', [cdf(60, 0.15, 5)], ['0.15', String(60 * 0.15), String(round(cdf(60, 0.15, 5), 4))]],
+  ['A bag holds a very large number of beads', [cdf(60, 0.18, 7)], ['10.8', '49.2', String(round(cdf(60, 0.18, 7), 4))]],
   ['tmax_degC for the 30 Novembers at Oxford, 1991 to 2020. The mean', [], []],
   ['The table counts the last digits of all 360 values of rain_mm at Oxford', [], [String(360 / 10), String(36 - OXFORD_RAIN_DIGITS[0])]],
   ['first with a normal approximation and then exactly', [...both.parts, both.value, ...both.routes, cdf(46, 0.35, 19), 1 - cdf(46, 0.35, 19), 46 * 0.35 * 0.65], []],
   ['caught by a spam filter by mistake', [0.012, 0.005, cdf(250, 0.012, 1), 250 * 0.012 * 0.988, approxValue(250, 0.012, { upper: 1.5 })], []],
   ['{m:X sim B(72, 0.25)}', [...faded3.parts, faded3.value], [String(72 * 0.25), String(72 * 0.25 * 0.75), '14.5', [faded3.value, ...faded3.routes].map((v) => round(v, 4)).join(';')]],
   ['{m:X sim B(17, 0.45)}. Find', [cdf(17, 0.45, 8), 1 - cdf(17, 0.45, 8)], []],
-  ['The masses of apples from an orchard', [...apples.parts, apples.value, ...apples.routes], []],
+  ['The lengths of cables cut by a machine', [...cables.parts, cables.value, ...cables.routes], []],
   ['{m:X sim B(22, 0.15)}', [cdf(22, 0.15, 5), cdf(22, 0.15, 1), cdf(22, 0.15, 5) - cdf(22, 0.15, 1)], ['1', String(round(cdf(22, 0.15, 5), 4)), String(round(cdf(22, 0.15, 5) - cdf(22, 0.15, 1), 4))]],
   ['{m:X sim B(30, 0.1)} could model', [], []],
   ['A distribution has four bars', [], []],
@@ -492,7 +496,7 @@ test('every number shown in a worked or faded example is worked out here, and ev
   for (const [value, shown] of [
     [cdf(28, 0.03, 1), '0.7953'], [bottle.value, '0.0912'], [bottle.routes[0], '0.0918'], [both.value, '0.1466'], [both.routes[0], '0.1469'],
     [1 - cdf(46, 0.35, 19), '0.1469'], [cdf(250, 0.012, 1), '0.1973'], [approxValue(250, 0.012, { upper: 1.5 }), '0.1918'], [1 - cdf(17, 0.45, 8), '0.3374'],
-    [apples.value, '160.3'], [apples.routes[0], '160.2912'],
+    [cables.value, '161.4'], [cables.routes[0], '161.4'], [cdf(60, 0.18, 7), '0.131234'],
   ]) {
     assert.ok(showsValue(shown, value), `${shown} is ${value}`);
     assert.ok(SOURCE.includes(shown), shown);
@@ -505,10 +509,23 @@ test('the numbers in the lesson text are right', () => {
   // lesson 1: B(12, 0.85) has mean 10.2, and the spinner's 0.2
   assert.equal(round(12 * 0.85, 9), 10.2);
   assert.equal(1 / 5, 0.2);
-  // lesson 2's light bulbs: p = 1.8 / 12 = 0.15, model variance 1.53, data three times that
-  assert.equal(round(1.8 / 12, 9), 0.15);
-  assert.equal(round(12 * 0.15 * 0.85, 9), 1.53);
-  assert.ok(Math.abs(4.6 / 1.53 - 3) < 0.02, 'three times as much');
+  // lesson 1's caption: 1.8 failures expected
+  assert.equal(round(12 * 0.15, 9), 1.8);
+  // the beads: 60 times 0.18 and 0.82
+  assert.deepEqual([round(60 * 0.18, 9), round(60 * 0.82, 9)], [10.8, 49.2]);
+  // lesson 2's glasses: p = 1.4 / 10 = 0.14, model variance 1.204, data about three times that
+  assert.equal(round(1.4 / 10, 9), 0.14);
+  assert.equal(round(10 * 0.14 * 0.86, 9), 1.204);
+  assert.ok(Math.abs(3.6 / 1.204 - 3) < 0.02, 'about three times as much');
+  // lesson 2's help desk: 40, 35, 20 and 5 hours with 0, 1, 2 and 3 missed calls
+  const missed = [[0, 40], [1, 35], [2, 20], [3, 5]];
+  const hours = missed.reduce((total, [, f]) => total + f, 0);
+  const missedMean = missed.reduce((total, [x, f]) => total + x * f, 0) / hours;
+  const missedSd = Math.sqrt(missed.reduce((total, [x, f]) => total + x * x * f, 0) / hours - missedMean ** 2);
+  assert.deepEqual([hours, round(missedMean, 9), round(missedSd, 2)], [100, 0.9, 0.89]);
+  assert.ok(Math.abs(missedMean / missedSd - 1) < 0.02, '0 is about one standard deviation below the mean');
+  assert.equal(round(Phi(-missedMean / missedSd) * 100, 0), 16);
+  assert.match(SOURCE, /none in 40 hours, 1 in 35, 2 in 20 and 3 in 5\. The mean is 0\.9 and the standard deviation 0\.89/);
   assert.equal(120 / 6, 20);
   // lesson 3: B(46, 0.35)
   assert.deepEqual([round(46 * 0.35, 9), round(46 * 0.65, 9), round(16.1 * 0.65, 9)], [16.1, 29.9, 10.465]);
@@ -548,9 +565,10 @@ test('the multiple-choice questions have the right option, and the facts they qu
   assert.match(rightOption('A six-sided dice is made on a 3D printer'), /^No: the higher scores come up more and more often/);
   assert.match(rightOption('models that count by {m:B(12, p)}'), /^The probability is not the same for every month/);
   // lesson 3
-  assert.ok(passesRule(36, 0.2) && !passesRule(300, 0.015) && !passesRule(40, 0.88));
-  assert.deepEqual([round(300 * 0.015, 9), round(40 * 0.12, 9)], [4.5, 4.8]);
-  assert.match(rightOption('For which of these binomial distributions'), /^36 trials with p = 0\.2$/);
+  assert.ok(passesRule(90, 0.7) && !passesRule(250, 0.008));
+  assert.deepEqual([round(90 * 0.7, 9), round(90 * 0.3, 9), round(250 * 0.008, 9)], [63, 27, 2]);
+  assert.match(rightOption('In which of these situations is a normal approximation'), /^A question asks for a normal approximation to the number of 90 customers/);
+  assert.match(rightOption('A building&rsquo;s lift breaks down'), /^Neither the binomial nor a normal approximation/);
   assert.equal(round(400 * 0.005, 9), 2);
   assert.match(rightOption('{m:X sim B(400, 0.005)}'), /^The binomial cumulative distribution function/);
   // lesson 4: the values the solutions quote
@@ -573,18 +591,20 @@ test('the multiple-choice questions have the right option, and the facts they qu
   assert.match(rightOption('A caf&eacute; has 40 tables'), /^Large parties reserve several tables together/);
   assert.match(rightOption('the hour of the day, 0 to 23'), /^Sandwiches sell mostly around lunchtime/);
   // spot the mistake
-  assert.match(rightOption('<b>Gil says:</b>'), /^Without putting socks back/);
-  assert.match(rightOption('<b>Hana says:</b>'), /^The totals are not equally likely: 7 can be made in six ways, but 2 in only one$/);
-  let sevens = 0;
-  for (let a = 1; a <= 6; a += 1) for (let b = 1; b <= 6; b += 1) if (a + b === 7) sevens += 1;
-  assert.equal(sevens, 6);
+  assert.match(rightOption('<b>Gil says:</b>'), /^A mean of 3\.5 fits many shapes/);
+  assert.equal((1 + 6) / 2, 3.5, 'a dice showing only 1s and 6s, equally often, has mean 3.5');
+  assert.equal(60 / 6, 10);
+  assert.match(rightOption('<b>Hana says:</b>'), /^A mass is measured, so it is continuous/);
   assert.match(rightOption('<b>Ivo says:</b>'), /at most 11$/);
-  assert.match(rightOption('<b>Jo says:</b>'), /should be 0\.9$/);
-  assert.match(rightOption('<b>Kit says:</b>'), /^Goals are counted/);
-  assert.match(rightOption('<b>Noor says:</b>'), /needs the cumulative function, up to 9$/);
+  assert.match(rightOption('<b>Jo says:</b>'), /^Only 4 failures are expected/);
+  assert.ok(!passesRule(40, 0.9) && round(40 * 0.9, 9) === 36 && round(40 * 0.1, 9) === 4);
+  assert.ok(cdf(40, 0.9, 40) - cdf(40, 0.9, 32) > 0.95, 'most of the probability is at 33 to 40');
+  assert.match(rightOption('<b>Kit says:</b>'), /^A normal model with that mean and standard deviation puts about 7% of its area below 0 goals/);
+  assert.equal(2.7 / 1.8, 1.5);
+  assert.equal(round(Phi(-1.5) * 100, 0), 7);
+  assert.match(rightOption('<b>Noor says:</b>'), /needs the cumulative function, with upper value 9$/);
   // mixed review
   assert.equal(round(2000 * 0.003, 9), 6);
-  assert.match(rightOption('A website has 2000 visitors in a day'), /^The binomial cumulative distribution function/);
 });
 
 // ---------- the figures ----------
@@ -607,7 +627,7 @@ test('every figure is drawn from its data, the page uses each one once, and the 
   const flowers = pmfTable(12, 0.85);
   assert.ok(flowers.slice(0, 7).every((height) => height < 0.005));
   assert.deepEqual(flowers.map((height, x) => [x, height]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([x]) => x), [11, 10]);
-  assert.ok(flowers[12] < flowers[11]);
+  assert.ok(flowers[12] < flowers[9] && flowers[12] / flowers[11] > 0.4 && flowers[12] / flowers[11] < 0.5, 'the bar at 12 is about half the bar at 11, a little shorter than the bar at 9');
   // P(X >= 9): exactly the bars 9 to 17 are hatched, and they add up to the worked example's answer
   const atLeast = FIGURES['choosing-model-at-least']();
   const hatched = [...atLeast.matchAll(/data-x="(\d+)" data-p="[\d.e-]+"[^>]*data-highlight="true"|data-highlight="true"[^>]*data-x="(\d+)"/g)].map((found) => Number(found[1] ?? found[2]));
@@ -697,8 +717,10 @@ test('the exam section: every part worth N marks has a mark scheme of N lines, a
     const sum = [...question.matchAll(/data-marks="(\d+)"/g)].reduce((s, found) => s + Number(found[1]), 0);
     assert.equal(sum, total, question.slice(0, 30));
   }
-  // the exam's comparison: about 2.07 Junes expected above 14 degrees
-  assert.equal(round(30 * normalProb(12.62, 0.93 ** 2, { lower: 14 }).value, 2), 2.07);
+  // the exam's comparison: 1.5 Decembers expected below the 5% point, and how rare 0.3 degrees is under the model
+  assert.equal(30 * 0.05, 1.5);
+  assert.equal(Number(Phi((0.3 - 4.16) / 1.23).toPrecision(2)), 0.00085);
+  assert.ok(SOURCE.includes('{m:P(Y<0.3)=0.00085}'));
   assert.equal(round(200 * 0.02, 9), 4);
 });
 
@@ -717,6 +739,12 @@ test('the page teaches calculator first, defines its notation before use, source
   assert.match(SOURCE, /enter 0 as the lower value/);
   assert.match(SOURCE, /enter \{m:sigma\}, never the variance/i);
   assert.doesNotMatch(SOURCE, /Binomial PD|Binomial CD|normalcdf|invNorm|Casio|Texas|TI-/i);
+  // the binomial cumulative function's inputs are always written in the stated order: upper value, then n, then p
+  assert.match(SOURCE, /for the binomial cumulative distribution function, the lower value, the upper value, \{m:n\} and \{m:p\}/);
+  assert.doesNotMatch(SOURCE, /\{m:p=[\d.]+\},? up to \d/);
+  assert.ok((SOURCE.match(/upper value \d+, \{m:n=\d+\}, \{m:p=[\d.]+\}/g) ?? []).length >= 12);
+  // uniform counts are rarely, not never, exactly equal (exactly 20 of each in 120 fair rolls has a tiny but real chance)
+  assert.doesNotMatch(SOURCE, /(?<!almost )never exactly/);
   // notation and models are taught before a question uses them
   const firstQuestionAfter = (marker) => SOURCE.indexOf('<div class="q"', SOURCE.indexOf(marker));
   assert.ok(SOURCE.indexOf('To choose, ask three questions in order.') < firstQuestionAfter('<h2>Check your knowledge: three models, and how to choose</h2>'));
