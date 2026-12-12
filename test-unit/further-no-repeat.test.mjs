@@ -36,8 +36,43 @@ const SERIES_AND_COMPLEX_PAGES = [
   'de-moivre',
 ];
 
-const PAGES = [...MATRIX_PAGES, ...SERIES_AND_COMPLEX_PAGES];
-const isWideCheckPage = (page) => SERIES_AND_COMPLEX_PAGES.includes(page);
+// Decision (12 Dec 2026, shared changes after clarity batches 4, 5 and 6b): the pages those batches fixed get the
+// same wide check (sums with number limits and main expressions as well as matrices). Most of them have no matrices
+// and no number sums, so on those the main-expression check is the one that bites.
+const CLARITY_BATCH_PAGES = [
+  'scalar-product',
+  'vector-lines-3d',
+  'induction-further',
+  'complex-roots',
+  'vector-planes',
+  'three-planes',
+  'vector-product',
+  'vector-distances',
+  'maclaurin',
+  'volumes-of-revolution',
+  'improper-integrals-mean-value',
+  'inverse-trig-calculus',
+  'partial-fractions-quadratic',
+  'polar-coordinates',
+  'polar-area',
+];
+
+const PAGES = [...MATRIX_PAGES, ...SERIES_AND_COMPLEX_PAGES, ...CLARITY_BATCH_PAGES];
+const isWideCheckPage = (page) => SERIES_AND_COMPLEX_PAGES.includes(page) || CLARITY_BATCH_PAGES.includes(page);
+
+// Wide-check pages where the main-expression check does not fit, and why. The sum and matrix checks still run there.
+const EXPRESSION_CHECK_DOES_NOT_FIT = new Map([
+  [
+    'maclaurin',
+    "nearly every question gives its own function and asks for f''(0), f'''(0) or y''(0), so the first expression after the verb is that notation, not data",
+  ],
+]);
+
+/** Which comparisons run on a page: matrices everywhere, sums on the wide-check pages, main expressions where they fit. */
+const checksFor = (page) => ({
+  sums: isWideCheckPage(page),
+  mainExpressions: isWideCheckPage(page) && !EXPRESSION_CHECK_DOES_NOT_FIT.has(page),
+});
 
 // Intended reuse: the page, what is reused as the page writes it (spaces ignored), a piece of the one question's
 // text that may set it again, and why that question asks something new.
@@ -77,6 +112,96 @@ const ALLOWED_REUSE = [
     reused: 'cos 3theta',
     question: '{m:cos theta=frac(1, 3)}. Find {m:cos 3theta}',
     reason: 'cos 3theta is what the formula gives, so it is in every example; the question applies it to new data (cos theta = 1/3, where the worked example has 3/5)',
+  },
+  {
+    page: 'induction-further',
+    reused: '2^(k+1)',
+    question: '{m:2^k=64}. Work out {m:2^(k+1)}',
+    reason: 'the worked proof writes 2^(k+1) in letters; the question gives a value of 2^k and asks for a number',
+  },
+  {
+    page: 'induction-further',
+    reused: '2k^2-(k+1)^2',
+    question: 'Work out {m:2k^2-(k+1)^2} when {m:k=5}',
+    reason: 'the worked proof simplifies 2k^2 - (k+1)^2 in letters; the question puts in k = 5, which the page does not',
+  },
+  {
+    page: 'induction-further',
+    reused: '2k^2-(k+1)^2',
+    question: 'Work out {m:2k^2-(k+1)^2} when {m:k=4}',
+    reason: 'the worked proof simplifies 2k^2 - (k+1)^2 in letters; the question puts in k = 4, which the page does not',
+  },
+  {
+    page: 'induction-further',
+    reused: 'e^(2x)',
+    question: 'Work out the number in front of {m:e^(2x)} in the 6th derivative',
+    reason: 'e^(2x) is the running example of the derivative lesson; the faded example checks the 4th and 5th derivatives, and the question asks for the 6th',
+  },
+  {
+    page: 'vector-distances',
+    reused: 'P(3, 2, 3)',
+    question: 'Find the distance from {m:P(3, 2, 3)} to the line',
+    reason: 'the worked examples measure from P(3, 2, 3) to a plane; the question measures to a line the page has not used',
+  },
+  {
+    page: 'volumes-of-revolution',
+    reused: 'y_1^2-y_2^2',
+    question: 'The upper curve is {m:y_1=3x} and the lower is {m:y_2=x^3}',
+    reason: 'y_1^2 - y_2^2 is the formula in its letters; the question puts in curves (3x and x^3) that no worked example uses',
+  },
+  {
+    page: 'improper-integrals-mean-value',
+    reused: 'frac(1, x^2)',
+    question: 'Find the mean value of {m:frac(1, x^2)} over {m:1<=x<=5}',
+    reason: 'the worked examples integrate 1/x^2 to infinity or near 0; the question asks for its mean value over 1 to 5, which the page does not work',
+  },
+  {
+    page: 'improper-integrals-mean-value',
+    reused: 'e^(2x)',
+    question: 'Find the mean value of {m:e^(2x)} over {m:0<=x<=ln 2}',
+    reason: 'the worked mean value of e^(2x) is over 0 to 1; the exam part uses 0 to ln 2, so the integral and the answer are new',
+  },
+  {
+    page: 'partial-fractions-quadratic',
+    reused: 'ln(x^2+9)',
+    question: 'Show that the derivative of {m:ln(x^2+9)}',
+    reason: 'the faded example uses the integral of 2x/(x^2+9) as a fact; the exam part asks for the chain-rule working, which the page never shows',
+  },
+  {
+    page: 'polar-area',
+    reused: 'r=2theta',
+    question: 'bounded by the curve {m:r=2theta} and the half-lines {m:theta=0} and {m:theta=1}',
+    reason: 'the worked example takes the spiral from pi/2 to pi; the question takes it from 0 to 1, a new integral',
+  },
+  {
+    page: 'polar-area',
+    reused: 'r=2+cos(theta)',
+    question: 'Find the area enclosed by the curve {m:r=2+cos(theta)}',
+    reason: 'the worked example finds a quarter (0 to pi/2), where the sine terms do not vanish; the question asks for the whole curve',
+  },
+  {
+    page: 'polar-area',
+    reused: 'r=2+2cos(theta)',
+    question: 'inside both the curve {m:r=2+2cos(theta)} and the curve {m:r=6cos(theta)}',
+    reason: 'the worked example takes the cardioid outside the circle r = 2; the question pairs it with the circle r = 6cos(theta), a new region and new meeting points',
+  },
+  {
+    page: 'polar-area',
+    reused: 'r=2cos(theta)',
+    question: 'bounded by the curve {m:r=2cos(theta)} and the half-lines {m:theta=0} and {m:theta=frac(pi, 4)}',
+    reason: 'r = 2cos(theta) is the running circle of the page; the worked examples use other limits (pi/6 to pi/3, the whole circle), and the question takes 0 to pi/4',
+  },
+  {
+    page: 'polar-area',
+    reused: 'theta=0',
+    question: 'The spiral is {m:r=a theta}, with {m:a>0}',
+    reason: 'theta = 0 is only the lower limit, the first {m:...} after "Show that"; the spiral r = a theta in letters is new',
+  },
+  {
+    page: 'polar-area',
+    reused: 'theta=0',
+    question: 'Find the area of the part of the loop between {m:theta=0} and {m:theta=frac(pi, 6)}',
+    reason: 'theta = 0 is only the lower limit; the lemniscate r^2 = 8cos(2theta) and the limit pi/6 are new data',
   },
 ];
 
@@ -184,15 +309,15 @@ function questionTextsOf(html) {
 }
 
 /** What a question repeats from the worked examples above it: [kind, the repeated expression]. */
-function reusedIn(questionText, workedAbove, isWideCheck) {
+function reusedIn(questionText, workedAbove, checks) {
   const workedMatrices = new Set(workedAbove.flatMap((example) => matricesIn(example.block)));
   const workedSums = new Set(workedAbove.flatMap((example) => numberSumsIn(example.block)));
   const workedExpressions = new Set(workedAbove.flatMap((example) => workedExpressionsIn(example.block)));
   const reused = [
     ...matricesIn(questionText).filter((matrix) => isSquareishMatrixWithNumbers(matrix) && workedMatrices.has(matrix)).map((matrix) => ['matrix', matrix]),
     ...numberSumsIn(questionText).filter((sum) => workedSums.has(sum)).map((sum) => ['sum', sum]),
-  ].filter(([kind]) => isWideCheck || kind === 'matrix');
-  if (!isWideCheck) return reused;
+  ].filter(([kind]) => checks.sums || kind === 'matrix');
+  if (!checks.mainExpressions) return reused;
   const main = mainExpressionOf(questionText);
   if (main && workedExpressions.has(main) && !reused.some(([, expression]) => expression === main)) reused.push(['expression', main]);
   return reused;
@@ -204,7 +329,7 @@ export function repeatsOn(page, html) {
   const repeats = [];
   for (const { text, start, line } of questionTextsOf(html)) {
     const workedAbove = workedBlocks.filter((example) => example.start < start);
-    for (const [kind, expression] of reusedIn(text, workedAbove, isWideCheckPage(page))) {
+    for (const [kind, expression] of reusedIn(text, workedAbove, checksFor(page))) {
       if (!isAllowed(page, expression, text)) repeats.push(`${page}.html:${line} sets the ${kind} ${expression}, which a worked example above it has worked`);
     }
   }
@@ -264,8 +389,15 @@ test('every allowed reuse names a checked page, has a reason and is still needed
     const question = questionTextsOf(html).find(({ text }) => text.includes(entry.question));
     assert.ok(question, `the question "${entry.question}" is on ${entry.page}`);
     const workedAbove = workedBlocksOf(html).filter((example) => example.start < question.start);
-    const stillReused = reusedIn(question.text, workedAbove, isWideCheckPage(entry.page)).some(([, expression]) => expression === reused);
+    const stillReused = reusedIn(question.text, workedAbove, checksFor(entry.page)).some(([, expression]) => expression === reused);
     assert.ok(stillReused, `${entry.reused} on ${entry.page} is still reused (otherwise take it off the list)`);
+  }
+});
+
+test('every page that skips the main-expression check is a wide-check page and says why', () => {
+  for (const [page, reason] of EXPRESSION_CHECK_DOES_NOT_FIT) {
+    assert.ok(isWideCheckPage(page), `${page} is a wide-check page`);
+    assert.ok(reason.length > 20, `${page} says why`);
   }
 });
 

@@ -55,6 +55,7 @@ export const EXTENSIONS = {
 <p>Between any two different fractions there is always another one: their mean is halfway between them. So there is no "next" fraction after 1/2, unlike the whole numbers, where 3 comes straight after 2.</p>
 <p>The ancient Egyptians wrote fractions as sums of different unit fractions (fractions with a numerator of 1). For example, 3/4 = 1/2 + 1/4.</p>`,
     next: {
+      'solving-equations': 'some equations have fractions in them, and you clear the fractions by multiplying both sides by the denominator.',
       percentages: 'a percentage is a fraction out of 100.',
       ratio: 'each part of a ratio is a fraction of the whole.',
       'rearranging-formulae': 'many formulae have fractions in them, and the same rules apply.',
@@ -166,6 +167,7 @@ export const EXTENSIONS = {
 <p>The size of a negative number, ignoring the sign, is its distance from zero on the {term:number-line|number line}. That is why &minus;5 and 5 are both 5 steps from zero.</p>
 <p>No number on the number line squares to give a negative, because a positive times a positive and a negative times a negative are both positive. Mathematicians made up a new number, called i, with i&sup2; = &minus;1. It sounds like a game, but engineers use these numbers to work with electrical signals.</p>`,
     next: {
+      'squares-roots': 'a negative number squared is positive, so a square number has a negative square root as well as a positive one.',
       'algebra-basics': 'letters can stand for negative numbers as well as positive ones.',
       'solving-equations': 'many answers are negative, and you add and subtract negatives while solving.',
       sequences: 'a sequence can count down through zero into the negatives.',
@@ -311,6 +313,7 @@ export const EXTENSIONS = {
 <p>Algebra lets you show that something is true for every number at once. Take any two odd numbers. Write them as 2a + 1 and 2b + 1. Their sum is 2a + 2b + 2 = 2(a + b + 1), which is a multiple of 2. So the sum of two odd numbers is always even, and no amount of trying examples could prove that.</p>
 <p>The word &ldquo;algebra&rdquo; comes from al-jabr, a word in the title of a book written in Baghdad around the year 820 by the mathematician al-Khwarizmi. The word &ldquo;algorithm&rdquo; also comes from his name (in its Latin form).</p>`,
     next: {
+      'shapes-angles': 'an unknown angle is often a letter, such as x or 3x, and the angle facts tell you what it is worth.',
       'rates-of-change': 'a formula such as s = t&sup2; + 2t is worked out by putting numbers in for the letters, and its graph shows how the quantity changes.',
       'solving-equations': 'an equation says that two expressions are equal, and you use algebra to find the unknown.',
       sequences: 'the nth term of a sequence is an algebraic expression.',
