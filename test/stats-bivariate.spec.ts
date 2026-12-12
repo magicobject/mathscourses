@@ -108,7 +108,7 @@ test.describe('the scatter diagrams carry their data', () => {
   });
 
   test('every question figure is a scatter diagram with its points, and none names the kind of correlation', async ({ page }) => {
-    const counts: Record<string, number> = { 'bivariate-apples': 12, 'bivariate-houses': 12, 'bivariate-fertiliser': 11, 'bivariate-battery': 10 };
+    const counts: Record<string, number> = { 'bivariate-apples': 12, 'bivariate-houses': 12, 'bivariate-fertiliser': 11, 'bivariate-battery': 10, 'bivariate-revision': 10 };
     for (const [id, count] of Object.entries(counts)) {
       const figure = page.locator(`svg[aria-labelledby^="${id}-t"]`);
       await expect(figure.locator('circle.pt')).toHaveCount(count);

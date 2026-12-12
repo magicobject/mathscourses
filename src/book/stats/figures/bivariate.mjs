@@ -25,6 +25,8 @@ export const DATA = {
   fertiliser: pairs([0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], [2.1, 3.4, 4.4, 5.1, 5.5, 5.6, 5.3, 4.8, 4.0, 3.0, 1.9]),
   // Check your knowledge 3: hours a battery has been in use, and the charge left (per cent), 10 readings.
   battery: pairs([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [92, 88, 76, 74, 61, 63, 49, 46, 40, 26]),
+  // Check your knowledge 3: hours of revision and a quiz mark out of 50, 10 students; the last pair is far from the rest.
+  revision: pairs([2, 3, 4, 5, 7, 8, 9, 10, 11, 6], [8, 9, 13, 12, 19, 18, 24, 23, 28, 41]),
 };
 
 /** The cafe's regression line of drinks on temperature, as the page gives it: y = -14.2 + 2.76x. */
@@ -109,6 +111,17 @@ export const FIGURES = {
     id: 'bivariate-battery',
     title: 'The charge left in a battery against the number of hours it has been in use, 10 readings',
     desc: `A scatter diagram with one point for each of 10 readings. The horizontal axis is the hours in use, from 0 to 10. The vertical axis is the charge left, from 0 to 100 per cent. The points, as (hours, charge), are ${listPairs(DATA.battery)}.`,
+  }),
+
+  'bivariate-revision': () => scatter({
+    points: DATA.revision,
+    x: [0, 12, 2],
+    y: [0, 50, 10],
+    xlabel: 'Hours of revision',
+    ylabel: 'Quiz mark (out of 50)',
+    id: 'bivariate-revision',
+    title: 'The quiz mark against the hours of revision, for 10 students',
+    desc: `A scatter diagram with one point for each of 10 students. The horizontal axis is the hours of revision, from 0 to 12. The vertical axis is the quiz mark, from 0 to 50. The points, as (hours, mark), are ${listPairs(DATA.revision)}. Nine of the points run from (2, 8) at the left to (11, 28) at the right; the point (6, 41) lies far above them.`,
   }),
 
   // ---- lesson 5: the cafe data again, with its given regression line ----

@@ -82,6 +82,7 @@ const DATA = {
   houses: pairs([2, 7, 11, 15, 18, 23, 26, 31, 34, 39, 42, 47], [9, 4, 12, 6, 8, 11, 5, 10, 7, 13, 6, 8]),
   fertiliser: pairs([0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], [2.1, 3.4, 4.4, 5.1, 5.5, 5.6, 5.3, 4.8, 4.0, 3.0, 1.9]),
   battery: pairs([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [92, 88, 76, 74, 61, 63, 49, 46, 40, 26]),
+  revision: pairs([2, 3, 4, 5, 7, 8, 9, 10, 11, 6], [8, 9, 13, 12, 19, 18, 24, 23, 28, 41]),
 };
 
 /** The points a built figure plots, read back from its data-x and data-y attributes. */
@@ -114,7 +115,7 @@ const pageSays = (text) => assert.ok(squeezed(plain(SOURCE)).includes(squeezed(t
 // ---------- the figures and the values of r quoted for them ----------
 
 test('every figure plots exactly the pairs this file holds, and the page quotes their r correctly', () => {
-  for (const [id, data] of [['bivariate-cafe', 'cafe'], ['bivariate-cafe-line', 'cafe'], ['bivariate-mountain', 'mountain'], ['bivariate-apples', 'apples'], ['bivariate-houses', 'houses'], ['bivariate-fertiliser', 'fertiliser'], ['bivariate-battery', 'battery']]) {
+  for (const [id, data] of [['bivariate-cafe', 'cafe'], ['bivariate-cafe-line', 'cafe'], ['bivariate-mountain', 'mountain'], ['bivariate-apples', 'apples'], ['bivariate-houses', 'houses'], ['bivariate-fertiliser', 'fertiliser'], ['bivariate-battery', 'battery'], ['bivariate-revision', 'revision']]) {
     assert.deepEqual(plotted(id), DATA[data], id);
   }
   pageSays(`r = ${dp(regression(DATA.cafe).r, 2)} (to 2 decimal places)`);
@@ -129,6 +130,23 @@ test('every figure plots exactly the pairs this file holds, and the page quotes 
   const fertiliserPeak = DATA.fertiliser.reduce((best, p) => (p[1] > best[1] ? p : best));
   assert.equal(fertiliserPeak[0], 50, 'the yield peaks at 50 grams per square metre');
   assert.equal(find('charge left in a battery').correct, `r = ${dp(regression(DATA.battery).r, 2)}`);
+  // The possible outlier: r with all 10 students, and without the one at (6, 41).
+  const outlier = find('hours each of 10 students spent revising');
+  const withoutOutlier = DATA.revision.filter(([x, y]) => !(x === 6 && y === 41));
+  assert.equal(withoutOutlier.length, 9);
+  assert.ok(outlier.text.includes(`coefficient is ${dp(regression(DATA.revision).r, 2).toFixed(2)}`), 'r with the outlier');
+  assert.ok(outlier.text.includes(`it is ${dp(regression(withoutOutlier).r, 2).toFixed(2)}`), 'r without the outlier');
+  assert.ok(outlier.solution.includes('from 0.98 to 0.60'));
+  // r = -1: the right option is the only set on one falling straight line; the others are r = 1 and between -1 and 0.
+  const minusOne = find('has a correlation coefficient of exactly');
+  const optionSets = [...minusOne.block.matchAll(/<li(?: data-why="[^"]*"| data-correct)>([^<]*)<\/li>/g)]
+    .map((m) => [...m[1].matchAll(/\((\d+), (\d+)\)/g)].map((p) => [Number(p[1]), Number(p[2])]));
+  const optionR = optionSets.map((set) => regression(set).r);
+  assert.equal(optionSets.length, 3);
+  assert.equal(dp(optionR[2], 6), -1, 'the right option');
+  assert.equal(dp(optionR[0], 6), 1, 'the rising set');
+  assert.ok(optionR[1] > -1 && optionR[1] < -0.9, `the uneven set: ${optionR[1]}`);
+  assert.ok(optionSets[2].every(([x, y]) => y === 20 - 2 * x), 'the solution names the line y = 20 - 2x');
 });
 
 test('the cafe line is the least-squares line of the cafe data, rounded, and the worked example uses it', () => {
@@ -171,6 +189,9 @@ test('lesson 5: predictions and changes from given lines', () => {
   const gas = expectKey('the gas a house used', sf(plus(412, -times(18.6, 6.5)), 3));
   expectWrong(gas, plus(412, times(18.6, 6.5)), 'sign'); expectWrong(gas, times(18.6, 6.5), 'bx only'); expectWrong(gas, plus(412, -times(18.6, 6.5)), 'unrounded');
   expectHint(gas, times(18.6, 6.5));
+  // The intercept that does mean something: 0 degrees is inside -6 to 5.
+  assert.ok(find('call-outs a breakdown service gets').correct.includes('inside the data'));
+  assert.ok(-6 <= 0 && 0 <= 5);
   // The sign rule: r = -0.78, so only the falling line.
   assert.match(find('{m:r=-0.78}').correct, /5\.2 - 0\.4x/);
 });
@@ -183,8 +204,10 @@ test('lesson 6: interpolation and extrapolation', () => {
   assert.equal(plus(84.5, -times(0.92, 35)), 52.3);
   assert.equal(plus(84.5, -times(0.92, 95)), -2.9);
   pageSays('y=84.5-32.2=52.3'); pageSays('y=84.5-87.4=-2.9');
-  assert.match(find('{m:x} from 10 to 40').correct, /x = 25/);
-  assert.match(find('{m:x} from 3 to 18').correct, /x = 25/);
+  assert.match(find('A running club').correct, /trains 25 kilometres/);
+  assert.ok(25 > 10 && 25 < 40 && 60 > 40);
+  assert.match(find('24 rivers').correct, /at 25 degrees/);
+  assert.ok(3.5 >= 3 && 17 <= 18 && 25 > 18);
 });
 
 test('lesson 7 and the exam: every value of r and every line is worked out again from the CSV', () => {
@@ -223,16 +246,18 @@ test('lesson 7 and the exam: every value of r and every line is worked out again
   const january = expectKey('Oxford January with a mean daily minimum of 2.3', dp(plus(15.96, -times(3.16, 2.3)), 1));
   expectWrong(january, dp(plus(15.96, times(3.16, 2.3)), 1), 'sign'); expectWrong(january, dp(times(3.16, 2.3), 1), 'bx only'); expectWrong(january, plus(15.96, -times(3.16, 2.3)), 'unrounded');
   expectHint(january, times(3.16, 2.3));
-  const feb = regression(csvPairs(['Oxford'], 2, 'tmin_degC', 'airfrost_days'));
-  assert.equal(dp(feb.a, 2), 13.97); assert.equal(dp(feb.b, 2), -2.76);
-  const february = expectKey('30 Februaries at Oxford', sf(times(2.76, 1.5), 3));
-  expectWrong(february, plus(13.97, -times(2.76, 1.5)), 'the prediction at 1.5'); expectWrong(february, 2.76, 'the gradient');
+  const mar = regression(csvPairs(['Oxford'], 3, 'tmin_degC', 'airfrost_days'));
+  assert.equal(dp(mar.a, 2), 12.14); assert.equal(dp(mar.b, 2), -2.29);
+  const march = expectKey('30 Marches at Oxford', sf(times(2.29, 2), 3));
+  expectWrong(march, plus(12.14, -times(2.29, 2)), 'the prediction at 2'); expectWrong(march, 2.29, 'the gradient');
   const frostDec = csvPairs(['Oxford'], 12, 'tmin_degC', 'airfrost_days');
   const dec = regression(frostDec);
   assert.equal(dp(dec.a, 2), 15.06); assert.equal(dp(dec.b, 2), -2.46);
   assert.deepEqual([Math.min(...frostDec.map(([t]) => t)), Math.max(...frostDec.map(([t]) => t))], [-2.2, 8.3]);
   assert.equal(plus(15.06, -times(2.46, 9.5)), -8.31);
   assert.ok(find('30 Decembers at Oxford').text.includes('-8.31'));
+  assert.equal(dp(15.06 / 2.46, 1), 6.1, 'the December line reaches 0 days at about 6.1 degrees');
+  assert.ok(find('30 Decembers at Oxford').solution.includes('x=6.1'));
   // Tiree in June (exam question 1).
   const june = csvPairs(['Tiree'], 6, 'rain_mm', 'sun_hours');
   const juneLine = regression(june);
@@ -259,20 +284,29 @@ test('the faded examples\' blanks are right', () => {
 });
 
 test('the Flip it, mixed review and the nursery exam question', () => {
-  const gradient = expectKey('{m:y=22.4} when {m:x=15}', dp((31.4 - 22.4) / (40 - 15), 2));
-  expectWrong(gradient, 9, 'the rise only'); expectWrong(gradient, dp(25 / 9, 2), 'upside down');
+  const gradient = expectKey('{m:y=22.4} when {m:x=15}', dp((33.4 - 22.4) / (40 - 15), 2));
+  expectWrong(gradient, dp(33.4 - 22.4, 1), 'the rise only'); expectWrong(gradient, dp(25 / 11, 2), 'upside down');
   const slope = (52.1 - 40.1) / (6 - 16);
   const intercept = expectKey('{m:y=52.1} when {m:x=6}', plus(52.1, -times(dp(slope, 1), 6)));
   expectWrong(intercept, dp(slope, 1), 'the gradient'); expectWrong(intercept, plus(52.1, times(dp(slope, 1), 6)), 'sign');
-  const laundry = expectKey('laundry in kilograms', sf(plus(4.6, times(0.35, 66)), 3));
+  const laundry = expectKey('laundry in kilograms', sf(plus(3.8, times(0.35, 66)), 3));
   expectWrong(laundry, times(0.35, 66), 'bx only');
   const pool = expectKey('outdoor pool', times(3.5, 6));
   expectWrong(pool, 140 - times(3.5, 6), 'the prediction at 6'); expectWrong(pool, -times(3.5, 6), 'the signed change');
   const backwards = expectKey('{m:y=19.2} when {m:x=8}', dp((13.2 - 19.2) / (20 - 8), 2));
   expectWrong(backwards, 0.5, 'sign'); expectWrong(backwards, (20 - 8) / (13.2 - 19.2), 'upside down');
-  const nursery = expectKey('tray given 11 hours', sf(plus(2.8, times(1.42, 11)), 3));
+  const nursery = expectKey('bed that gets 11 hours of sunlight', sf(plus(2.8, times(1.42, 11)), 3));
   expectWrong(nursery, times(1.42, 11), 'bx only'); expectWrong(nursery, plus(2.8, times(1.42, 11)), 'unrounded');
   assert.ok(nursery.markscheme[1].includes(nursery.keys[0]));
+});
+
+test('words and letters keep one meaning across the course', () => {
+  // Interpolation links back to its first meaning, in Diagrams for one variable, and says this use is different.
+  assert.match(SOURCE, /<b>interpolation<\/b> in <a href="single-variable.html">Diagrams for one variable<\/a>/);
+  pageSays('Here it is used in a different way');
+  // m is the gradient in y = mx + c, so no line on this page uses m for anything else.
+  assert.ok(!/\{m:[^}]*[0-9]m\}/.test(SOURCE), 'no line has a variable called m');
+  assert.ok(find('the mass of a joint of meat').text.includes('t=25+38w'));
 });
 
 // ---------- rules over every question ----------
