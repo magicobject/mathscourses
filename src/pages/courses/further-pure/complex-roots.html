@@ -538,23 +538,23 @@
       </ul>
       <div class="solution"><p>The modulus is {m:4^(frac(1, 4))=sqrt(2)}, and the arguments are {m:frac(pi, 4)}, {m:frac(3pi, 4)}, {m:-frac(3pi, 4)} and {m:-frac(pi, 4)}. So the roots are {m:plusminus 1plusminus i}. Check: {m:(1+i)^4=(2i)^2=-4}.</p></div>
     </div>
-    <div class="q" data-answers="2, -1+sqrt(3)i, -1-sqrt(3)i, 1, -1/2+sqrt(3)i/2, -1/2-sqrt(3)i/2" data-mode="complex">
-      <p class="qtext">Solve {m:z^6-9z^3+8=0}. Type your six answers, like <span class="typed">1, i, -i, 2, 2i, -2i</span>.</p>
-      <ol class="ladder"><li>Let {m:u=z^3}: {m:u^2-9u+8=0}. Solve for {m:u}.</li><li>Then solve {m:z^3=u} for each of the two values.</li></ol>
+    <div class="q" data-answers="4, -2+2sqrt(3)i, -2-2sqrt(3)i, -1, 1/2+sqrt(3)i/2, 1/2-sqrt(3)i/2" data-mode="complex">
+      <p class="qtext">Solve {m:z^6-63z^3-64=0}. Type your six answers, like <span class="typed">1, i, -i, 2, 2i, -2i</span>.</p>
+      <ol class="ladder"><li>Let {m:u=z^3}: {m:u^2-63u-64=0}. Solve for {m:u}.</li><li>Then solve {m:z^3=u} for each of the two values.</li></ol>
       <ul class="wrong">
-        <li data-if="2, 1">Those are the two real roots. The equation has six roots, three for each value of {m:u}: the cube roots of 8 and the cube roots of 1.</li>
-        <li data-if="-2, 1+sqrt(3)i, 1-sqrt(3)i, -1, 1/2+sqrt(3)i/2, 1/2-sqrt(3)i/2">You took the wrong signs. {m:u^2-9u+8=(u-8)(u-1)}, so {m:u=8} or {m:u=1}, not {m:u=-8} or {m:u=-1}.</li>
+        <li data-if="4, -1">Those are the two real roots. The equation has six roots, three for each value of {m:u}: the cube roots of 64 and the cube roots of {m:-1}.</li>
+        <li data-if="-4, 2+2sqrt(3)i, 2-2sqrt(3)i, 1, -1/2+sqrt(3)i/2, -1/2-sqrt(3)i/2">You swapped the signs of the factors. {m:u^2-63u-64=(u-64)(u+1)}, so {m:u=64} or {m:u=-1}, not {m:u=-64} or {m:u=1}.</li>
       </ul>
-      <div class="solution"><p>{m:(u-8)(u-1)=0} gives {m:u=8} or {m:u=1}. The cube roots of 8 are {m:2} and {m:-1plusminus sqrt(3)i}. The cube roots of 1 are {m:1} and {m:-frac(1, 2)plusminus frac(sqrt(3), 2)i}.</p></div>
+      <div class="solution"><p>{m:(u-64)(u+1)=0} gives {m:u=64} or {m:u=-1}. The cube roots of 64 have modulus 4 and arguments 0 and {m:plusminus frac(2pi, 3)}: {m:4} and {m:-2plusminus 2sqrt(3)i}. The cube roots of {m:-1} have modulus 1 and arguments {m:pi} and {m:plusminus frac(pi, 3)}: {m:-1} and {m:frac(1, 2)plusminus frac(sqrt(3), 2)i}.</p></div>
     </div>
     <div class="q" data-answers="0.809" data-mode="value">
-      <p class="qtext">The roots of {m:z^4+z^3+z^2+z+1=0} include {m:z=e^(i frac(4pi, 5))}. Putting {m:w=z+frac(1, z)} gives {m:w^2+w-1=0}. Use this, and {m:cos(pi-theta)=-cos theta}, to find {m:cos frac(pi, 5)}, to 3 decimal places. Type only the number.</p>
-      <ol class="ladder"><li>For this {m:z}, {m:w=2cos frac(4pi, 5)}, which is negative, because {m:frac(4pi, 5)} is more than {m:frac(pi, 2)}. Pick the negative root of the quadratic and halve it.</li><li>{m:frac(pi, 5)=pi-frac(4pi, 5)}, so {m:cos frac(pi, 5)=-cos frac(4pi, 5)}.</li></ol>
+      <p class="qtext">The roots of {m:z^4-z^3+z^2-z+1=0} include {m:z=e^(i frac(pi, 5))}. Putting {m:w=z+frac(1, z)} gives {m:w^2-w-1=0}. Use this to find {m:cos frac(pi, 5)}, to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>For this {m:z}, {m:w=2cos frac(pi, 5)}, which is positive, because {m:frac(pi, 5)} is less than {m:frac(pi, 2)}. Solve the quadratic and pick the positive value.</li><li>Then halve it, because {m:w=2cos theta}.</li></ol>
       <ul class="wrong">
-        <li data-if="-0.809">That is {m:cos frac(4pi, 5)}. The angle {m:frac(pi, 5)} is less than {m:frac(pi, 2)}, so its cosine is positive: {m:cos frac(pi, 5)=-cos frac(4pi, 5)}.</li>
-        <li data-if="1.618">You did not halve. {m:w=2cos frac(4pi, 5)}, so the cosine is half of {m:w}.</li>
+        <li data-if="1.618">You did not halve. {m:w=2cos frac(pi, 5)}, so the cosine is half of {m:w}.</li>
+        <li data-if="-0.309">That comes from the negative root of the quadratic. The root {m:z=e^(i frac(pi, 5))} has a positive cosine, so it comes from the positive value of {m:w}.</li>
       </ul>
-      <div class="solution"><p>{m:w=frac(-1plusminus sqrt(5), 2)}. The negative value is {m:frac(-1-sqrt(5), 2)=-1.618}, so {m:cos frac(4pi, 5)=-0.809}. Then {m:cos frac(pi, 5)=-cos frac(4pi, 5)=0.809}, to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:w=frac(1plusminus sqrt(5), 2)}. The positive value is {m:frac(1+sqrt(5), 2)=1.618}, and {m:w=2cos frac(pi, 5)}, so {m:cos frac(pi, 5)=0.809}, to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="z^2-2z+4" data-mode="exact">
       <p class="qtext">Write the quadratic with real coefficients, with leading term {m:z^2}, whose roots are {m:2e^(i frac(pi, 3))} and {m:2e^(-i frac(pi, 3))}. Type it like <span class="typed">z^2-3z+2</span>.</p>

@@ -581,15 +581,15 @@ test('lesson 4: every equation is solved by an independent method, and each wron
   // the slip's numbers are fourth roots of -1, not of -4
   fourthsOfMinus4.map((root) => scale(1 / SQRT2, root)).forEach((root) => assert.ok(equalsNumber(powerOf(root, 4), c(-1))));
   // z^6 + 7 z^3 - 8 = 0, by putting each answer back in
-  const sextic = (z) => add(add(powerOf(z, 6), scale(-9, powerOf(z, 3))), c(8));
-  const sexticRoots = [...rootsOf(c(8), 3), ...rootsOf(c(1), 3)];
+  const sextic = (z) => add(add(powerOf(z, 6), scale(-63, powerOf(z, 3))), c(-64));
+  const sexticRoots = [...rootsOf(c(64), 3), ...rootsOf(c(-1), 3)];
   sexticRoots.forEach((root) => assert.ok(same(sextic(root), c(0), 1e-9), `${JSON.stringify(root)} is a root`));
-  listCase('Solve {m:z^6-9z^3+8=0}', sexticRoots, [
-    { roots: [c(2), c(1)], says: /two real roots/ },
-    { roots: [...rootsOf(c(-8), 3), ...rootsOf(c(-1), 3)], says: /took the wrong signs/ },
+  listCase('Solve {m:z^6-63z^3-64=0}', sexticRoots, [
+    { roots: [c(4), c(-1)], says: /two real roots/ },
+    { roots: [...rootsOf(c(-64), 3), ...rootsOf(c(1), 3)], says: /swapped the signs of the factors/ },
   ], (root) => same(sextic(root), c(0), 1e-9));
   // the slip is the roots of (u - 8)(u + 1) = u^2 - 7u - 8, so z^6 - 7 z^3 - 8 is zero there and z^6 + 7 z^3 - 8 is not
-  [...rootsOf(c(-8), 3), ...rootsOf(c(-1), 3)].forEach((root) => assert.ok(!same(sextic(root), c(0), 1e-6)));
+  [...rootsOf(c(-64), 3), ...rootsOf(c(1), 3)].forEach((root) => assert.ok(!same(sextic(root), c(0), 1e-6)));
   // cos(2 pi / 5): the quadratic in w, and z + 1/z
   const fifthRoot = unit(TURN / 5);
   const quartic = [0, 1, 2, 3, 4].reduce((total, k) => add(total, powerOf(fifthRoot, k)), c(0));
@@ -599,8 +599,12 @@ test('lesson 4: every equation is solved by an independent method, and each wron
   const otherW = 2 * Math.cos((2 * TURN) / 5);
   assert.ok(near(otherW * otherW + otherW - 1, 0));
   assert.ok(near(Math.cos(TURN / 5), (Math.sqrt(5) - 1) / 4) && near(Math.cos((2 * TURN) / 5), -(Math.sqrt(5) + 1) / 4));
-  assert.ok(near(Math.cos(TURN / 10), -Math.cos((2 * TURN) / 5)), 'cos(pi/5) = -cos(4pi/5)');
-  numberCase('to find {m:cos frac(pi, 5)}', Math.cos(TURN / 10), [{ value: Math.cos((2 * TURN) / 5), says: /That is \{m:cos frac\(4pi, 5\)\}/ }, { value: -otherW, says: /did not halve/ }], { rounding: 0.0006 });
+  const tenthRoot = unit(TURN / 10);
+  const alternating = [0, 1, 2, 3, 4].reduce((total, k) => add(total, scale((-1) ** k, powerOf(tenthRoot, k))), c(0));
+  assert.ok(same(alternating, c(0), 1e-9), 'z^4 - z^3 + z^2 - z + 1 is zero at e^(i pi / 5)');
+  const wTenth = add(tenthRoot, div(c(1), tenthRoot)).re;
+  assert.ok(near(wTenth * wTenth - wTenth - 1, 0) && near(wTenth, (1 + Math.sqrt(5)) / 2));
+  numberCase('to find {m:cos frac(pi, 5)}', Math.cos(TURN / 10), [{ value: wTenth, says: /did not halve/ }, { value: (1 - Math.sqrt(5)) / 4, says: /negative root of the quadratic/ }], { rounding: 0.0006 });
   // the quadratic with the roots e^(+-i pi/3)
   polynomialCase('whose roots are {m:2e^(i frac(pi, 3))} and {m:2e^(-i frac(pi, 3))}', (z) => z * z - 2 * z + 4, [
     { value: 'z^2-z+4', gives: (z) => z * z - z + 4, says: /left out the modulus 2/ },
