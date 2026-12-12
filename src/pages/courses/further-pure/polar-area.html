@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Polar coordinates &middot; Part 2</span>
       <h1>Area in polar coordinates</h1>
-      <p class="lead">A lighthouse beam sweeps round and lights up the sea. The area it lights in one sweep is a slice of a circle, and a slice is easy: it is a fraction of the whole circle. Now let the beam change its length as it turns. Cut the lit region into thin slices, each almost a sector of a circle, and add them up. That sum is an integral, {m:A=frac(1, 2)int(alpha, beta)} {m:r^2 d theta}, and it finds the area of a circle, a cardioid, one petal of a rose or the space between two curves. This page shows you where the formula comes from, how to square {m:r} when it is a sum, and how to choose the limits from the angles where {m:r=0} or where two curves meet.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the next topic after this one, arc length and surface area of revolution, which builds on polar coordinates and on this area formula, and wherever a region is easier to describe by distance and direction than by {m:x} and {m:y}. The same idea of adding up thin slices runs through every integral you have met.</p>
+      <p class="lead">A lighthouse beam sweeps round and lights up the sea. The area it lights in one sweep is a slice of a circle, and the area of a slice is known: it is a fraction of the whole circle. Now let the beam change its length as it turns. Cut the lit region into thin slices, each almost a sector of a circle, and add them up. That sum is an integral, {m:A=frac(1, 2)int(alpha, beta)} {m:r^2 d theta}, and it finds the area of a circle, a cardioid, one petal of a rose or the space between two curves. This page shows you where the formula comes from, how to square {m:r} when it is a sum, and how to choose the limits from the angles where {m:r=0} or where two curves meet.</p>
+      <p class="where-use"><b>Where you will use this:</b> in a later topic, arc length and surface area of revolution, which builds on polar coordinates and on this area formula, and wherever a region is easier to describe by distance and direction than by {m:x} and {m:y}. The same idea of adding up thin slices runs through every integral you have met.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -278,7 +278,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Squaring r: the double-angle identity</h2>
-    <p>The formula needs {m:r^2}, and on most curves {m:r} is a sum, such as {m:1+cos(theta)}. Squaring a sum gives three terms: {m:(a+b)^2=a^2+2ab+b^2}. A student who writes {m:a^2+b^2} loses the middle term and gets the wrong area. A term in {m:cos^2(theta)} cannot be integrated as it stands, so rewrite it with the double-angle formula before you integrate.</p>
+    <p>The formula needs {m:r^2}, and on many curves {m:r} is a sum, such as {m:1+cos(theta)}. Squaring a sum gives three terms: {m:(a+b)^2=a^2+2ab+b^2}. A student who writes {m:a^2+b^2} loses the middle term and gets the wrong area. A term in {m:cos^2(theta)} cannot be integrated as it stands, so rewrite it with the double-angle formula before you integrate.</p>
     <div class="key">
       <p><b>Key idea:</b> from {m:cos(2theta)=2cos^2(theta)-1} and {m:cos(2theta)=1-2sin^2(theta)} you get {m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)} and {m:sin^2(theta)=frac(1, 2)} {m:-frac(1, 2)cos(2theta)}. Over a whole turn the terms in {m:cos(theta)}, {m:sin(theta)} and {m:cos(2theta)} integrate to 0, and the constant term is all that is left. Over a part of a turn they do not vanish, so keep every term.</p>
     </div>
@@ -580,14 +580,14 @@
       </ul>
       <div class="solution"><p>{m:A=frac(1, 2)int(0, pi/2)} {m:(18-18cos(4theta)) d theta=9} {m:[theta-frac(sin(4theta), 4)]_0^(frac(pi, 2))} {m:=frac(9pi, 2)}, so {m:k=frac(9, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">Find the area enclosed by the curve {m:r=2cos(3theta)}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
-      <ol class="ladder"><li>How many petals has {m:r=2cos(3theta)} for {m:r>=0}? How big is each?</li><li>One petal has area {m:frac(pi a^2, 4n)} with {m:a=2} and {m:n=3}.</li></ol>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Find the area enclosed by the curve {m:r=6cos(5theta)}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
+      <ol class="ladder"><li>How many petals has {m:r=6cos(5theta)} for {m:r>=0}? How big is each?</li><li>One petal has area {m:frac(pi a^2, 4n)} with {m:a=6} and {m:n=5}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That integrates over a whole turn, {m:2pi}, so {m:k=2}. The negative values of {m:r} are drawn on top of the three petals again, so every petal is counted twice. Use the stretches where {m:r>=0}: {m:3*frac(pi, 3)=pi}.</li>
-        <li data-if="1/3;0.333">That is one petal, {m:frac(pi, 3)}, so {m:k=frac(1, 3)}. The curve has three petals.</li>
+        <li data-if="18">That integrates over a whole turn, {m:2pi}, so {m:k=18}. {m:r^2} is positive on every stretch, including the five where {m:r<0} and nothing is drawn, so the whole turn counts the area twice. Use the stretches where {m:r>=0}: {m:5*frac(9pi, 5)=9pi}.</li>
+        <li data-if="9/5;1.8">That is one petal, {m:frac(9pi, 5)}, so {m:k=frac(9, 5)}. The curve has five petals.</li>
       </ul>
-      <div class="solution"><p>One petal has area {m:frac(4pi, 12)=frac(pi, 3)}, and there are three petals, so {m:A=pi} and {m:k=1}.</p></div>
+      <div class="solution"><p>One petal has area {m:frac(36pi, 20)=frac(9pi, 5)}, and there are five petals, so {m:A=9pi} and {m:k=9}.</p></div>
     </div>
     <div class="q" data-answers="9/4;2.25" data-mode="value">
       <p class="qtext">Find the area enclosed by the curve {m:r=3cos(2theta)}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
@@ -625,14 +625,14 @@
       </ul>
       <div class="solution"><p>{m:A=} {m:[frac(3theta, 4)+sin(theta)+frac(sin(2theta), 4)]_0^(frac(2pi, 3))} {m:=frac(pi, 2)+frac(3sqrt(3), 8)=2.220} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="41.342" data-mode="value">
-      <p class="qtext">Find the area of the region bounded by the curve {m:r=theta} and the half-lines {m:theta=0} and {m:theta=2pi}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>One turn is from {m:theta=0} to {m:theta=2pi}.</li><li>{m:A=frac(1, 2)int(0, 2pi)} {m:theta^2 d theta}.</li></ol>
+    <div class="q" data-answers="36.174" data-mode="value">
+      <p class="qtext">Find the area of the region bounded by the curve {m:r=theta} and the half-lines {m:theta=pi} and {m:theta=2pi}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The limits are {m:pi} and {m:2pi}, not 0 and {m:2pi}.</li><li>{m:A=frac(1, 2)int(pi, 2pi)} {m:theta^2 d theta}.</li></ol>
       <ul class="wrong">
-        <li data-if="82.683">Leaving out the {m:frac(1, 2)} gives {m:frac(8pi^3, 3)=82.683}. The area is half of that.</li>
-        <li data-if="5.168">That stops at {m:pi}, half way round: {m:frac(pi^3, 6)=5.168}. The first turn goes from 0 to {m:2pi}.</li>
+        <li data-if="72.348">Leaving out the {m:frac(1, 2)} gives {m:frac(7pi^3, 3)=72.348}. The area is half of that.</li>
+        <li data-if="7.402">That integrates {m:r=theta} instead of {m:r^2=theta^2}: {m:frac(1, 2)int(pi, 2pi) theta d theta=frac(3pi^2, 4)=7.402}. Square first.</li>
       </ul>
-      <div class="solution"><p>{m:A=frac(1, 2)*frac((2pi)^3, 3)} {m:=frac(4pi^3, 3)=41.342} to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:A=frac(1, 2)[frac(theta^3, 3)]_pi^(2pi)} {m:=frac(1, 2)*frac(8pi^3-pi^3, 3)=frac(7pi^3, 6)=36.174} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which limits give one petal of the curve {m:r=sin(2theta)}, drawn for {m:r>=0}?</p>
@@ -779,14 +779,14 @@
       </ul>
       <div class="solution"><p>{m:A=frac(1, 2)int(-pi/2, pi/2)} {m:(32cos(theta)+16cos^2(theta)) d theta} {m:=} {m:[16sin(theta)+4theta+2sin(2theta)]_(frac(-pi, 2))^(frac(pi, 2))} {m:=32+4pi=44.566} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="0.571" data-mode="value">
-      <p class="qtext">Find the area of the region inside both the curve {m:r=2cos(theta)} and the curve {m:r=2sin(theta)}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>The circles meet at {m:theta=frac(pi, 4)}, and both pass through the pole.</li><li>For {m:0<theta<frac(pi, 4)} the inner curve is {m:r=2sin(theta)}. The region is symmetrical, so double that part.</li></ol>
+    <div class="q" data-answers="5.137" data-mode="value">
+      <p class="qtext">Find the area of the region inside both the curve {m:r=6cos(theta)} and the curve {m:r=6sin(theta)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The circles meet at {m:theta=frac(pi, 4)}, and both pass through the pole.</li><li>For {m:0<theta<frac(pi, 4)} the inner curve is {m:r=6sin(theta)}. The region is symmetrical, so double that part.</li></ol>
       <ul class="wrong">
-        <li data-if="1.142">Leaving out the {m:frac(1, 2)} gives 1.142. The area is half of that.</li>
-        <li data-if="1.571">That is the area of the half of the circle {m:r=2cos(theta)} above the initial line, {m:frac(pi, 2)=1.571}. The region inside both circles is smaller, because it is cut off where the circles meet, at {m:theta=frac(pi, 4)}.</li>
+        <li data-if="10.274">Leaving out the {m:frac(1, 2)} gives 10.274. The area is half of that.</li>
+        <li data-if="14.137">That is the area of the half of the circle {m:r=6cos(theta)} above the initial line, {m:frac(9pi, 2)=14.137}. The region inside both circles is smaller, because it is cut off where the circles meet, at {m:theta=frac(pi, 4)}.</li>
       </ul>
-      <div class="solution"><p>{m:A=2*frac(1, 2)int(0, pi/4)} {m:4sin^2(theta) d theta=} {m:[2theta-sin(2theta)]_0^(frac(pi, 4))} {m:=frac(pi, 2)-1=0.571} to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:A=2*frac(1, 2)int(0, pi/4)} {m:36sin^2(theta) d theta=} {m:[18theta-9sin(2theta)]_0^(frac(pi, 4))} {m:=frac(9pi, 2)-9=5.137} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">The picture shows the cardioid {m:r=1+cos(theta)} and the circle {m:r=3cos(theta)}. Find the area of the shaded region. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
@@ -833,9 +833,9 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Inner loops and regions cut by lines</h2>
-    <p>The last lesson drew curves for {m:r>=0}. Some curves have a loop where {m:r<0}. A negative {m:r} means going the opposite way along the ray, so for {m:r=1+2cos(theta)} the values between {m:theta=frac(2pi, 3)} and {m:frac(4pi, 3)}, where {m:r<0}, draw a small loop inside the big one. The formula {m:frac(1, 2)int r^2 d theta} still works, because {m:r^2} is positive and a thin sector is the same size on either side of the pole.</p>
+    <p>So far every curve was drawn for {m:r>=0}, as in polar coordinates. Some specifications also draw the points where {m:r<0}, and inner-loop questions need them. The rule: face the direction {m:theta} and walk backwards. On {m:r=1+2cos(theta)}, {m:theta=pi} gives {m:r=-1}. Face left and go 1 unit backwards: you reach the point 1 unit to the right of the pole, labelled {m:(-1, pi)} in the picture below. So the values between {m:theta=frac(2pi, 3)} and {m:frac(4pi, 3)}, where {m:r<0}, draw a small loop inside the big one. The formula {m:frac(1, 2)int r^2 d theta} still works, because {m:r^2} is positive and a thin sector is the same size on either side of the pole.</p>
     <div class="key">
-      <p><b>Key idea:</b> the inner loop is traced where {m:r<0}, between the two angles where {m:r=0} that are furthest from the initial line, and its area is {m:frac(1, 2)int r^2 d theta} between them. A straight line {m:r cos(theta)=p} is {m:r=p sec(theta)}, so a region bounded by a line and a curve is {m:frac(1, 2)int()(R^2-r^2) d theta} too, with the line as the inner or outer curve. A region between a chord and a curve is the sector with a triangle taken off.</p>
+      <p><b>Key idea:</b> the inner loop is traced where {m:r<0}, between the two angles where {m:r=0} that have {m:theta=pi} between them, and its area is {m:frac(1, 2)int r^2 d theta} between them. A straight line {m:x=c} is {m:r cos(theta)=c}, which is {m:r=c sec(theta)}, so a region bounded by a line and a curve is {m:frac(1, 2)int()(R^2-r^2) d theta} too, with the line as the inner or outer curve. A region between a chord and a curve is the sector with a triangle taken off.</p>
     </div>
     <div class="worked">
       <h3>Worked example: an inner loop</h3>
@@ -893,7 +893,7 @@
       <p>Find the area of the inner loop of the curve {m:r=1+sqrt(2)cos(theta)}, in steps.</p>
       <ol class="steps">
         <li>{m:r<0} for {m:frac(3pi, 4)<theta<frac(k pi, 4)}, where {m:k=}<span class="blank" data-answers="5">___</span>.</li>
-        <li>{m:A=frac(1, 2)} {m:[2theta+2sqrt(2)sin(theta)+frac(1, 2)sin(2theta)]_(frac(3pi, 4))^(frac(5pi, 4))} {m:=frac(1, 2)(pi-b)}, where {m:b=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>{m:A=frac(1, 2)} {m:[F(theta)]} from {m:theta=frac(3pi, 4)} to {m:frac(5pi, 4)}, where {m:F(theta)=2theta+2sqrt(2)sin(theta)} {m:+frac(1, 2)sin(2theta)}. That is {m:frac(1, 2)(pi-b)}, where {m:b=}<span class="blank" data-answers="3">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>The area of the inner loop is {m:frac(pi-3, 2)}, about 0.071.</p></details>
     </div>
@@ -903,13 +903,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: inner loops and regions cut by lines</h2>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">For the curve {m:r=1+2cos(theta)}, {m:r} is negative when {m:frac(2pi, 3)<theta<frac(k pi, 3)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:r=0} when {m:cos(theta)=-frac(1, 2)}. What are the two solutions in a turn?</li><li>{m:theta=frac(2pi, 3)} and {m:theta=2pi-frac(2pi, 3)}.</li></ol>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">For the curve {m:r=sqrt(3)+2cos(theta)}, {m:r} is negative when {m:frac(5pi, 6)<theta<frac(k pi, 6)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:r=0} when {m:cos(theta)=-frac(sqrt(3), 2)}. What are the two solutions in a turn?</li><li>{m:theta=frac(5pi, 6)} and {m:theta=2pi-frac(5pi, 6)}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">That ends at {m:theta=pi}, where {m:cos(theta)=-1}. After {m:pi}, {m:cos(theta)} rises again and {m:r} stays negative until {m:cos(theta)=-frac(1, 2)} for the second time, at {m:frac(4pi, 3)}.</li>
+        <li data-if="6">That ends at {m:theta=pi}, where {m:cos(theta)=-1}. After {m:pi}, {m:cos(theta)} rises again and {m:r} stays negative until {m:cos(theta)=-frac(sqrt(3), 2)} for the second time, at {m:frac(7pi, 6)}.</li>
       </ul>
-      <div class="solution"><p>{m:cos(theta)=-frac(1, 2)} at {m:frac(2pi, 3)} and {m:frac(4pi, 3)}, and {m:r<0} between them, so {m:k=4}.</p></div>
+      <div class="solution"><p>{m:cos(theta)=-frac(sqrt(3), 2)} at {m:frac(5pi, 6)} and {m:frac(7pi, 6)}, and {m:r<0} between them, so {m:k=7}.</p></div>
     </div>
     <div class="q" data-answers="2.174" data-mode="value">
       <p class="qtext">Find the area of the inner loop of the curve {m:r=2+4cos(theta)}. Give your answer to 3 decimal places.</p>
@@ -947,30 +947,30 @@
       </ul>
       <div class="solution"><p>At {m:pi}: {m:frac(3pi, 2)}. At {m:frac(pi, 2)}: {m:frac(3pi, 4)+2}. So {m:A=frac(1, 2)(frac(3pi, 4)-2)} {m:=frac(3pi, 8)-1=0.178} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="2.527" data-mode="value">
-      <p class="qtext">Find the area of the region inside the circle {m:r=2cos(theta)} and to the right of the line {m:x=frac(1, 2)}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>The line is {m:r=frac(1, 2)sec(theta)}, and it meets the circle at {m:theta=+-frac(pi, 3)}.</li><li>Between those angles the circle is outer and the line is inner: {m:frac(1, 2)(R^2-r^2)} with {m:r^2=frac(1, 4)sec^2(theta)}.</li></ol>
+    <div class="q" data-answers="2.457" data-mode="value">
+      <p class="qtext">Find the area of the region inside the circle {m:r=4cos(theta)} and to the right of the line {m:x=3}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The line is {m:r=3sec(theta)}. It meets the circle where {m:4cos(theta)=3sec(theta)}, so {m:cos^2(theta)=frac(3, 4)} and {m:theta=+-frac(pi, 6)}.</li><li>Between those angles the circle is outer and the line is inner: {m:frac(1, 2)(R^2-r^2)} with {m:r^2=9sec^2(theta)}.</li></ol>
       <ul class="wrong">
-        <li data-if="5.055">Leaving out the {m:frac(1, 2)} gives 5.055. The area is half of that.</li>
-        <li data-if="2.960">That is the whole part of the circle between the two half-lines {m:theta=+-frac(pi, 3)}, 2.960. It includes the triangle between the pole and the line, which is not in the region. The triangle has area {m:frac(sqrt(3), 4)}, which is 0.433. Take it off.</li>
+        <li data-if="4.913">Leaving out the {m:frac(1, 2)} gives 4.913. The area is half of that.</li>
+        <li data-if="7.653">That is the whole part of the circle between the two half-lines {m:theta=+-frac(pi, 6)}, 7.653. It includes the triangle between the pole and the line, which is not in the region. The triangle has area {m:3sqrt(3)}, which is 5.196. Take it off.</li>
       </ul>
-      <div class="solution"><p>{m:A=} {m:[2theta+sin(2theta)-frac(1, 4)tan(theta)]_0^(frac(pi, 3))} {m:=frac(2pi, 3)+frac(sqrt(3), 2)} {m:-frac(sqrt(3), 4)=2.527} to 3 decimal places.</p></div>
+      <div class="solution"><p>By symmetry, {m:A=int(0, pi/6)} {m:(16cos^2(theta)-9sec^2(theta)) d theta} {m:=[8theta+4sin(2theta)-9tan(theta)]_0^(frac(pi, 6))} {m:=frac(4pi, 3)+2sqrt(3)-3sqrt(3)} {m:=frac(4pi, 3)-sqrt(3)=2.457} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The area of the inner loop of the curve {m:r=1+2cos(theta)} is {m:pi-frac(k sqrt(3), 2)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The inner loop runs from {m:theta=frac(2pi, 3)} to {m:theta=frac(4pi, 3)}.</li><li>{m:A=frac(1, 2)} {m:[3theta+4sin(theta)+sin(2theta)]} between those limits.</li></ol>
+      <p class="qtext">The area of the inner loop of the curve {m:r=sqrt(3)+2cos(theta)} is {m:frac(5pi, 6)-frac(k sqrt(3), 2)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The inner loop runs between the angles where {m:r=0}: {m:theta=frac(5pi, 6)} to {m:theta=frac(7pi, 6)}.</li><li>{m:r^2=3+4sqrt(3)cos(theta)+4cos^2(theta)} {m:=5+4sqrt(3)cos(theta)+2cos(2theta)}, so {m:A=frac(1, 2)} {m:[5theta+4sqrt(3)sin(theta)+sin(2theta)]} between those limits.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That drops the {m:2cos(2theta)} term from {m:r^2}, so it misses the {m:sin(2theta)} part, {m:sqrt(3)}, of the integral. The area is {m:pi-2sqrt(3)=pi-frac(4sqrt(3), 2)} that way, so {m:k=4}. Keep the term: it brings {m:k} back to 3.</li>
-        <li data-if="6">That doubles k. Leaving out the {m:frac(1, 2)} doubles the area to {m:2pi-3sqrt(3)}, and reading the {m:sqrt(3)} term as {m:frac(k sqrt(3), 2)} gives {m:k=6}. With the {m:frac(1, 2)} the area is {m:pi-frac(3sqrt(3), 2)}, so {m:k=3}.</li>
+        <li data-if="4">That drops the {m:2cos(2theta)} term from {m:r^2}, so it misses the {m:sin(2theta)} part of the integral, which adds {m:frac(sqrt(3), 2)}. Keep the term: it brings {m:k} back to 3.</li>
+        <li data-if="6">That doubles k. Leaving out the {m:frac(1, 2)} doubles the area to {m:frac(5pi, 3)-3sqrt(3)}, and reading the {m:sqrt(3)} term as {m:frac(k sqrt(3), 2)} gives {m:k=6}. With the {m:frac(1, 2)} the area is {m:frac(5pi, 6)-frac(3sqrt(3), 2)}, so {m:k=3}.</li>
       </ul>
-      <div class="solution"><p>{m:A=frac(1, 2)(2pi-4sqrt(3)+sqrt(3))} {m:=pi-frac(3sqrt(3), 2)}, so {m:k=3}.</p></div>
+      <div class="solution"><p>{m:sin(frac(7pi, 6))-sin(frac(5pi, 6))=-1}, so the {m:sin(theta)} term gives {m:4sqrt(3)(-1)=-4sqrt(3)}, and {m:sin(frac(7pi, 3))-sin(frac(5pi, 3))=sqrt(3)}. So {m:A=frac(1, 2)(frac(5pi, 3)-4sqrt(3)+sqrt(3))} {m:=frac(5pi, 6)-frac(3sqrt(3), 2)}, about 0.020, and {m:k=3}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">On the inner loop of {m:r=1+2cos(theta)}, {m:r} is negative. Why does the formula {m:frac(1, 2)int r^2 d theta} still give the area of the loop?</p>
       <ul class="options">
         <li data-correct>Because r squared is never negative, and a thin sector with a negative r is the same size, on the opposite side of the pole</li>
         <li data-why="The integrand is r squared, which is positive even where r is negative, so the integral is positive and no sign has to be removed.">It does not: the answer would come out negative, so you must take away the minus sign</li>
-        <li data-why="On the inner loop r really is negative. The formula works because squaring gives a positive number and a negative r just plots the point on the opposite side, which does not change the size of the sector.">Because the loop is drawn for r at least 0, so r is positive after all</li>
+        <li data-why="On the inner loop r really is negative. The formula works because squaring gives a positive number and a negative r plots the point on the opposite side, which does not change the size of the sector.">Because the loop is drawn for r at least 0, so r is positive after all</li>
       </ul>
       <ol class="ladder"><li>What is {m:(-2)^2}?</li><li>A negative r means going the opposite way along the ray.</li></ol>
       <div class="solution"><p>A thin sector with radius {m:abs(r)} has area {m:frac(1, 2)abs(r)^2 d theta} {m:=frac(1, 2)r^2 d theta}, whatever the sign of {m:r}.</p></div>
@@ -1032,14 +1032,14 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] Show that the area enclosed by the cardioid {m:r=a(1+cos(theta))}, with {m:a>0}, is {m:frac(3pi a^2, 2)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Square the bracket, and keep the middle term.</li><li>Over a whole turn, {m:cos(theta)} and {m:cos(2theta)} integrate to 0.</li></ol>
+      <p class="qtext">[4 marks] Show that the area enclosed by the cardioid {m:r=a(1-sin(theta))}, with {m:a>0}, is {m:frac(3pi a^2, 2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Square the bracket, and keep the middle term.</li><li>Use {m:sin^2(theta)=frac(1, 2)} {m:-frac(1, 2)cos(2theta)}. Over a whole turn, {m:sin(theta)} and {m:cos(2theta)} integrate to 0.</li></ol>
       <div class="solution">
-        <p>{m:r^2=a^2(1+2cos(theta)+cos^2(theta))} {m:=a^2(frac(3, 2)+2cos(theta)+frac(1, 2)cos(2theta))}, so {m:A=frac(1, 2)a^2} {m:[frac(3theta, 2)+2sin(theta)+frac(sin(2theta), 4)]_0^(2pi)} {m:=frac(1, 2)a^2*3pi=frac(3pi a^2, 2)}.</p>
+        <p>{m:r^2=a^2(1-2sin(theta)+sin^2(theta))} {m:=a^2(frac(3, 2)-2sin(theta)-frac(1, 2)cos(2theta))}, so {m:A=frac(1, 2)a^2} {m:[frac(3theta, 2)+2cos(theta)-frac(sin(2theta), 4)]_0^(2pi)} {m:=frac(1, 2)a^2*3pi=frac(3pi a^2, 2)}, because {m:2cos(theta)} is 2 at both limits and the sine is 0 at both.</p>
         <ul class="markscheme">
-          <li><b>B1</b> for {m:r^2=a^2(1+2cos(theta)+cos^2(theta))}</li>
-          <li><b>M1</b> for {m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)}</li>
-          <li><b>M1</b> for integrating from 0 to {m:2pi}, or from 0 to {m:pi} and doubling</li>
+          <li><b>B1</b> for {m:r^2=a^2(1-2sin(theta)+sin^2(theta))}</li>
+          <li><b>M1</b> for {m:sin^2(theta)=frac(1, 2)} {m:-frac(1, 2)cos(2theta)}</li>
+          <li><b>M1</b> for integrating from 0 to {m:2pi}</li>
           <li><b>A1</b> for {m:frac(3pi a^2, 2)}</li>
         </ul>
       </div>
@@ -1125,14 +1125,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">The area of the region bounded by the curve {m:r=a theta} and the half-lines {m:theta=0} and {m:theta=pi} is {m:frac(2pi^3, 3)}. Find {m:a}, where {m:a>0}. Type only the number.</p>
-      <ol class="ladder"><li>Find the area in terms of {m:a}: {m:frac(1, 2)int(0, pi)} {m:a^2theta^2 d theta}.</li><li>Put it equal to the given area and solve for a.</li></ol>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The area of the region bounded by the curve {m:r=a theta} and the half-lines {m:theta=0} and {m:theta=2pi} is {m:frac(64pi^3, 3)}. Find {m:a}, where {m:a>0}. Type only the number.</p>
+      <ol class="ladder"><li>Find the area in terms of {m:a}: {m:frac(1, 2)int(0, 2pi)} {m:a^2theta^2 d theta}.</li><li>Put it equal to the given area and solve for a.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That solves {m:a^2=4} but forgets to take the square root: {m:a=2}, not 4. The area grows with {m:a^2}.</li>
-        <li data-if="1.414">That leaves out the {m:frac(1, 2)} when setting up the equation: {m:a^2*frac(pi^3, 3)=frac(2pi^3, 3)} gives {m:a^2=2}. The area is {m:frac(1, 2)a^2*frac(pi^3, 3)} {m:=frac(a^2pi^3, 6)}, which gives {m:a^2=4}.</li>
+        <li data-if="16">That solves {m:a^2=16} but forgets to take the square root: {m:a=4}, not 16. The area grows with {m:a^2}.</li>
+        <li data-if="2.828">That leaves out the {m:frac(1, 2)} when setting up the equation: {m:a^2*frac(8pi^3, 3)=frac(64pi^3, 3)} gives {m:a^2=8}. The area is {m:frac(1, 2)a^2*frac(8pi^3, 3)} {m:=frac(4a^2pi^3, 3)}, which gives {m:a^2=16}.</li>
       </ul>
-      <div class="solution"><p>{m:A=frac(1, 2)a^2*frac(pi^3, 3)} {m:=frac(a^2pi^3, 6)}. Setting {m:frac(a^2pi^3, 6)=frac(2pi^3, 3)} gives {m:a^2=4}, so {m:a=2}.</p></div>
+      <div class="solution"><p>{m:A=frac(1, 2)a^2*frac((2pi)^3, 3)} {m:=frac(4a^2pi^3, 3)}. Setting {m:frac(4a^2pi^3, 3)=frac(64pi^3, 3)} gives {m:a^2=16}, so {m:a=4}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">The area of the region bounded by the curve {m:r=theta} and the half-lines {m:theta=0} and {m:theta=beta} is {m:frac(9, 2)}. Find {m:beta}. Type only the number.</p>
@@ -1264,14 +1264,14 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
     <p class="muted">These questions mix the five lessons, so you have to decide which method to use.</p>
-    <div class="q" data-answers="12" data-mode="value">
-      <p class="qtext">Find the area of the region bounded by the curve {m:r=3theta} and the half-lines {m:theta=0} and {m:theta=2}. Type only the number.</p>
-      <ol class="ladder"><li>{m:r^2=9theta^2}.</li><li>{m:A=frac(1, 2)int(0, 2)} {m:9theta^2 d theta}.</li></ol>
+    <div class="q" data-answers="112.5;225/2" data-mode="value">
+      <p class="qtext">Find the area of the region bounded by the curve {m:r=5theta} and the half-lines {m:theta=0} and {m:theta=3}. Type only the number.</p>
+      <ol class="ladder"><li>{m:r^2=25theta^2}.</li><li>{m:A=frac(1, 2)int(0, 3)} {m:25theta^2 d theta}.</li></ol>
       <ul class="wrong">
-        <li data-if="24">Leaving out the {m:frac(1, 2)} gives {m:int(0, 2) 9theta^2 d theta=24}. The area is half of that.</li>
-        <li data-if="3">That integrates {m:r=3theta} instead of {m:r^2=9theta^2}: {m:frac(1, 2)int(0, 2) 3theta d theta=3}. Square first.</li>
+        <li data-if="225">Leaving out the {m:frac(1, 2)} gives {m:int(0, 3) 25theta^2 d theta=225}. The area is half of that.</li>
+        <li data-if="11.25;45/4">That integrates {m:r=5theta} instead of {m:r^2=25theta^2}: {m:frac(1, 2)int(0, 3) 5theta d theta=11.25}. Square first.</li>
       </ul>
-      <div class="solution"><p>{m:A=frac(9, 2)[frac(theta^3, 3)]_0^2} {m:=frac(9, 2)*frac(8, 3)=12}.</p></div>
+      <div class="solution"><p>{m:A=frac(25, 2)[frac(theta^3, 3)]_0^3} {m:=frac(25, 2)*9=112.5}.</p></div>
     </div>
     <div class="q" data-answers="24" data-mode="value">
       <p class="qtext">Find the area enclosed by the curve {m:r=4(1+cos(theta))}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
@@ -1300,14 +1300,14 @@
       </ul>
       <div class="solution"><p>{m:A=frac(1, 2)(36-4)*2pi=32pi}, so {m:k=32}.</p></div>
     </div>
-    <div class="q" data-answers="2.283" data-mode="value">
-      <p class="qtext">Find the area of the region inside both the curve {m:r=4cos(theta)} and the curve {m:r=4sin(theta)}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>This is the region from the worked example with every length doubled, so the area is 4 times as big.</li><li>The circles meet at {m:theta=frac(pi, 4)}.</li></ol>
+    <div class="q" data-answers="0.886" data-mode="value">
+      <p class="qtext">Find the area of the region inside both the curve {m:r=2sqrt(3)cos(theta)} and the curve {m:r=2sin(theta)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The curves meet where {m:2sqrt(3)cos(theta)=2sin(theta)}, so {m:tan(theta)=sqrt(3)} and {m:theta=frac(pi, 3)}. Both pass through the pole.</li><li>For {m:0<theta<frac(pi, 3)} the inner curve is {m:r=2sin(theta)}; for {m:frac(pi, 3)<theta<frac(pi, 2)} it is {m:r=2sqrt(3)cos(theta)}. The region is not symmetrical, so do both parts.</li></ol>
       <ul class="wrong">
-        <li data-if="4.566">Leaving out the {m:frac(1, 2)} gives 4.566. The area is half of that.</li>
-        <li data-if="6.283">That is the area of the half of the circle {m:r=4cos(theta)} above the initial line, {m:2pi=6.283}. The region inside both circles is smaller: it is cut off where the circles meet, at {m:theta=frac(pi, 4)}.</li>
+        <li data-if="1.772">Leaving out the {m:frac(1, 2)} gives 1.772. The area is half of that.</li>
+        <li data-if="1.571">That is half the area of the circle {m:r=2sin(theta)}, {m:frac(pi, 2)=1.571}. The region inside both curves is cut off where they meet, at {m:theta=frac(pi, 3)}, and is smaller.</li>
       </ul>
-      <div class="solution"><p>With radius 2 the region has area {m:frac(pi, 2)-1}. Doubling every length multiplies it by 4: {m:4(frac(pi, 2)-1)=2pi-4=2.283} to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:A=frac(1, 2)int(0, pi/3)} {m:4sin^2(theta) d theta} {m:+frac(1, 2)int(pi/3, pi/2)} {m:12cos^2(theta) d theta} {m:=[theta-frac(sin(2theta), 2)]_0^(frac(pi, 3))} {m:+3[theta+frac(sin(2theta), 2)]_(frac(pi, 3))^(frac(pi, 2))} {m:=(frac(pi, 3)-frac(sqrt(3), 4))+3(frac(pi, 6)-frac(sqrt(3), 4))} {m:=frac(5pi, 6)-sqrt(3)=0.886} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">The curves {m:r=2(1+cos(theta))} and {m:r=3} meet at a point with {m:0<theta<pi}. Then {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
@@ -1362,60 +1362,60 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator, in radians, for decimals only when the question asks for them.</p>
     <h3>Question 1 (10 marks)</h3>
-    <div class="q" data-answers="4.5;9/2" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] The curve is {m:r=3(1+cos(theta))}. Find {m:r} when {m:theta=frac(pi, 3)}. Type only the number.</p>
+    <div class="q" data-answers="7.5;15/2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The curve is {m:r=5(1+cos(theta))}. Find {m:r} when {m:theta=frac(pi, 3)}. Type only the number.</p>
       <ol class="ladder"><li>Put {m:theta=frac(pi, 3)} into the equation.</li><li>{m:cos(frac(pi, 3))=frac(1, 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">That is {m:r} at {m:theta=0}, where {m:cos(theta)=1}. At {m:theta=frac(pi, 3)}, {m:cos(theta)=frac(1, 2)}, so {m:r=3*frac(3, 2)=4.5}.</li>
-        <li data-if="1.5;3/2">That drops the 1 from the bracket and finds {m:3cos(frac(pi, 3))}. The bracket is {m:1+cos(theta)}, so {m:r=3(1+frac(1, 2))=4.5}.</li>
+        <li data-if="10">That is {m:r} at {m:theta=0}, where {m:cos(theta)=1}. At {m:theta=frac(pi, 3)}, {m:cos(theta)=frac(1, 2)}, so {m:r=5*frac(3, 2)=7.5}.</li>
+        <li data-if="2.5;5/2">That drops the 1 from the bracket and finds {m:5cos(frac(pi, 3))}. The bracket is {m:1+cos(theta)}, so {m:r=5(1+frac(1, 2))=7.5}.</li>
       </ul>
       <div class="solution">
-        <p>{m:r=3(1+cos(frac(pi, 3)))=3*frac(3, 2)} {m:=4.5}.</p>
+        <p>{m:r=5(1+cos(frac(pi, 3)))=5*frac(3, 2)} {m:=7.5}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for {m:cos(frac(pi, 3))=frac(1, 2)}</li>
-          <li><b>A1</b> for 4.5</li>
+          <li><b>A1</b> for 7.5</li>
         </ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext"><b>(b)</b> [4 marks] Show that the area enclosed by the curve is {m:frac(27pi, 2)}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(b)</b> [4 marks] Show that the area enclosed by the curve is {m:frac(75pi, 2)}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Square the bracket and use {m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)}.</li><li>Use the symmetry, or integrate from 0 to {m:2pi}.</li></ol>
       <div class="solution">
-        <p>{m:r^2=9(1+2cos(theta)+cos^2(theta))} {m:=9(frac(3, 2)+2cos(theta)+frac(1, 2)cos(2theta))}. {m:A=frac(1, 2)*9} {m:[frac(3theta, 2)+2sin(theta)+frac(sin(2theta), 4)]_0^(2pi)} {m:=frac(9, 2)*3pi=frac(27pi, 2)}.</p>
+        <p>{m:r^2=25(1+2cos(theta)+cos^2(theta))} {m:=25(frac(3, 2)+2cos(theta)+frac(1, 2)cos(2theta))}. {m:A=frac(1, 2)*25} {m:[frac(3theta, 2)+2sin(theta)+frac(sin(2theta), 4)]_0^(2pi)} {m:=frac(25, 2)*3pi=frac(75pi, 2)}.</p>
         <ul class="markscheme">
-          <li><b>B1</b> for {m:r^2=9(1+2cos(theta)+cos^2(theta))}</li>
+          <li><b>B1</b> for {m:r^2=25(1+2cos(theta)+cos^2(theta))}</li>
           <li><b>M1</b> for {m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)}</li>
           <li><b>M1</b> for {m:frac(1, 2)int(0, 2pi) r^2 d theta} integrated</li>
-          <li><b>A1</b> for {m:frac(27pi, 2)}, with the sine terms 0 at the limits</li>
+          <li><b>A1</b> for {m:frac(75pi, 2)}, with the sine terms 0 at the limits</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="27/4;6.75" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Find the area of the region bounded by the curve {m:r=3(1+cos(theta))} and the half-lines {m:theta=0} and {m:theta=pi}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
+    <div class="q" data-answers="75/4;18.75" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the area of the region bounded by the curve {m:r=5(1+cos(theta))} and the half-lines {m:theta=0} and {m:theta=pi}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
       <ol class="ladder"><li>The part above the initial line is half of the whole curve, by symmetry.</li><li>Use the answer to part (b).</li></ol>
       <ul class="wrong">
-        <li data-if="27/2;13.5">That is the area of the whole curve, {m:frac(27pi, 2)}, so {m:k=frac(27, 2)}. From 0 to {m:pi} is the half above the initial line, so halve it.</li>
-        <li data-if="27/8;3.375">That halves twice. The curve is symmetrical, so the half above the initial line is half of the whole area, {m:frac(27pi, 4)}, not a quarter.</li>
+        <li data-if="75/2;37.5">That is the area of the whole curve, {m:frac(75pi, 2)}, so {m:k=frac(75, 2)}. From 0 to {m:pi} is the half above the initial line, so halve it.</li>
+        <li data-if="75/8;9.375">That halves twice. The curve is symmetrical, so the half above the initial line is half of the whole area, {m:frac(75pi, 4)}, not a quarter.</li>
       </ul>
       <div class="solution">
-        <p>The area above the initial line is half of {m:frac(27pi, 2)}, which is {m:frac(27pi, 4)}, so {m:k=frac(27, 4)}.</p>
+        <p>The area above the initial line is half of {m:frac(75pi, 2)}, which is {m:frac(75pi, 4)}, so {m:k=frac(75, 4)}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for using symmetry, or integrating from 0 to pi</li>
-          <li><b>A1</b> for {m:k=frac(27, 4)}</li>
+          <li><b>A1</b> for {m:k=frac(75, 4)}</li>
         </ul>
       </div>
     </div>
     <div class="q" data-answers="3" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] The curves {m:r=3(1+cos(theta))} and {m:r=frac(9, 2)} meet at a point with {m:0<theta<pi}. Then {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Set {m:3(1+cos(theta))=frac(9, 2)}.</li><li>{m:1+cos(theta)=frac(3, 2)}.</li></ol>
+      <p class="qtext"><b>(d)</b> [2 marks] The curves {m:r=5(1+cos(theta))} and {m:r=frac(5, 2)} meet at a point with {m:0<theta<pi}. Then {m:theta=frac(2pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Set {m:5(1+cos(theta))=frac(5, 2)}.</li><li>{m:1+cos(theta)=frac(1, 2)}, so {m:cos(theta)} is negative.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That is {m:theta=frac(pi, 2)}, where {m:cos(theta)=0} and {m:r=3}. We need {m:r=frac(9, 2)}, which is {m:cos(theta)=frac(1, 2)}.</li>
-        <li data-if="6">That is {m:theta=frac(pi, 6)}, where {m:cos(theta)=frac(sqrt(3), 2)} and {m:r=3(1+0.866)=5.60}. We need {m:r=frac(9, 2)}, which is {m:cos(theta)=frac(1, 2)}.</li>
+        <li data-if="2">That is {m:theta=pi}, where {m:cos(theta)=-1} and {m:r=0}: the pole. We need {m:r=frac(5, 2)}, which is {m:cos(theta)=-frac(1, 2)}.</li>
+        <li data-if="6">That is {m:theta=frac(pi, 3)}, where {m:cos(theta)=frac(1, 2)} and {m:r=7.5}. We need {m:r=frac(5, 2)}, which is {m:cos(theta)=-frac(1, 2)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:cos(theta)=frac(1, 2)} gives {m:theta=frac(pi, 3)}, so {m:k=3}.</p>
+        <p>{m:cos(theta)=-frac(1, 2)} gives {m:theta=frac(2pi, 3)}, so {m:k=3}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:3(1+cos(theta))=frac(9, 2)}, so {m:cos(theta)=frac(1, 2)}</li>
+          <li><b>M1</b> for {m:5(1+cos(theta))=frac(5, 2)}, so {m:cos(theta)=-frac(1, 2)}</li>
           <li><b>A1</b> for {m:k=3}</li>
         </ul>
       </div>
