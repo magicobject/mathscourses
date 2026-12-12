@@ -126,6 +126,7 @@ Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md)
 8. **Done here (5 Dec 2026):** merged worktrees and local branches removed. Clean up the merged agent worktrees under `.claude/worktrees` (about 40 folders) and the stale local branches; `.claude/worktrees` is large and every folder holds its own `node_modules`.
 9. `secret-guard` blocks commands containing globs such as `test-unit/*.test.mjs` or some `sed`/`python` strings: it has cost several retries. Tighten its matching so only real secret-file names trip it (the owner's call: it is a safety hook).
 10. ~~`tsc --noEmit` reports errors in older specs.~~ **Already done (#38):** `npm run typecheck` (`tsc && tsc -p worker`, strict) is clean and runs in the CI gate. Checked 9 Dec 2026. It needs a build first, because the worker imports the generated `worker/generated/page-list.json`.
+11. **Two failures seen locally but passing in CI (12 Dec 2026):** the trig-compound math-fit check (the tan(A + B) formula is 16px too wide at 320px) and Further polar-area scrolling sideways at 320px (340px wide). Find why local and CI differ (fonts or rendering) and fix the content so both pass. Further batch 6 of the clarity review is looking at polar-area.
 
 ## 6. Other plans that exist but have not been started
 

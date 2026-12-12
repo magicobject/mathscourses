@@ -2,6 +2,8 @@
 
 A third interactive book, after GCSE and A-level Pure, covering the **pure content of A-level Further Mathematics**. The content is fixed by [further-pure-syllabus.md](further-pure-syllabus.md), which was checked against the AQA, Edexcel, OCR A and MEI specifications and the DfE content on 28 Nov 2026. This plan is about **who it is for, the order of building, what pages need that A-level pages do not, the new engine work, and the gates**. Neighbouring plans: [alevel-pure-y2-plan.md](alevel-pure-y2-plan.md), [university-bridge-plan.md](university-bridge-plan.md), [entrance-exam-bridge-plan.md](entrance-exam-bridge-plan.md).
 
+**Read [course-lessons.md](course-lessons.md) first:** the clarity standard, the no-repeat and no-printed-answer rules, the notation decisions and the review process that apply to every course.
+
 **What changed from draft 1.** The syllabus is now verified, not from memory. Main corrections: AQA has **no** pure options (its compulsory pure is bigger than the DfE core); MEI's Further Pure with Technology paper is being withdrawn (last exam Summer 2028); the book has 62 topics, not 35 to 45 (39 common core plus 23 extensions); several Year 1 Further topics need A-level **Year 2** topics (section 5).
 
 ## 1. Aims
