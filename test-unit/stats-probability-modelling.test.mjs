@@ -127,9 +127,11 @@ test('the numbers the page takes from the data set are counted again from the CS
   assert.equal(septemberToMarch, 158);
   assert.ok(septemberToMarch * 2 > DATA.lerwickWet);
   assert.ok(SOURCE.includes('most wet months fall from September to March'));
-  // the model's expected number of wet pairs: 359 x (177/360)^2 is 86.8 to 3 significant figures
-  assert.equal(Number((359 * (177 / 360) ** 2).toPrecision(3)), 86.8);
-  assert.ok(SOURCE.includes('{m:359*0.2417=86.8} pairs of wet months in a row, but the data have 117'));
+  // the model's expected number of wet pairs: 359 x (177/360)^2 is 86.78..., about 87, against the 117 in the data
+  const expectedPairs = mul(Q(DATA.pairs), pow(Q(DATA.lerwickWet, 360), 2));
+  assert.equal(Math.round(num(expectedPairs)), 87);
+  assert.ok(SOURCE.includes('359 of the 360 months have a next month.'));
+  assert.ok(SOURCE.includes('{m:359*(frac(177, 360))^2=86.78}&hellip;, about 87 such pairs. The data have 117.'));
 });
 
 // ---------- reading the page ----------
@@ -201,11 +203,11 @@ const TYPED = [
   { find: 'In 250 visits to a website', value: () => share(85, 250), wrongs: { 0.85: () => share(85, 100), 2.94: () => share(250, 85), 2.941: () => share(250, 85) } },
   { find: '{m:P(A)=0.8} and {m:P(A intersect B)=0.58}', value: () => div(...d('0.58 0.8')), wrongs: { 0.464: () => product('0.58 0.8'), 1.38: () => div(...d('0.8 0.58')), 1.379: () => div(...d('0.8 0.58')) } },
   { find: 'about a lost password is 0.15', value: () => product('0.15 360'), wrongs: { 2400: () => div(...d('360 0.15')) } },
-  { find: '{m:P(A)=0.6} and {m:P(B~"|"~A)=0.45}', value: () => product('0.6 0.45'), wrongs: { 1.05: () => add(...d('0.6 0.45')) } },
+  { find: '{m:P(A)=0.6} and {m:P(B given A)=0.45}', value: () => product('0.6 0.45'), wrongs: { 1.05: () => add(...d('0.6 0.45')) } },
   // lesson 1
   { find: 'A ferry made 340 crossings', value: () => share(47, 340), wrongs: { 0.47: () => share(47, 100), 7.23: () => share(340, 47), 7.234: () => share(340, 47) } },
   { find: 'the word ESTIMATE', value: () => share(2, 8), wrongs: { '2/8': () => share(2, 8), '1/6': () => share(1, 6) } },
-  { find: 'people in a car passing a survey point', value: () => sub(ONE, d('0.52 0.29 0.12').reduce(add)), wrongs: { 0.48: () => sub(ONE, q('0.52')), 0.93: () => d('0.52 0.29 0.12').reduce(add) } },
+  { find: 'swapped for a substitute in an online grocery order', value: () => sub(ONE, d('0.52 0.29 0.12').reduce(add)), wrongs: { 0.48: () => sub(ONE, q('0.52')), 0.93: () => d('0.52 0.29 0.12').reduce(add) } },
   { find: 'electric scooter at a docking station', value: () => product('0.08 175'), wrongs: { 2187.5: () => div(...d('175 0.08')) } },
   // lesson 2
   { find: 'A quiz contestant answers 4 questions', value: () => pow(q('0.8'), 4), wrongs: { 3.2: () => product('0.8 4'), 0.0016: () => pow(q('0.2'), 4) } },
@@ -218,25 +220,25 @@ const TYPED = [
   { find: 'Estimate the probability that a month at Lerwick is wet', value: () => share(T.lerwickWet, 360), wrongs: { 0.177: () => share(T.lerwickWet, 1000), 2.03: () => share(360, T.lerwickWet), 2.034: () => share(360, T.lerwickWet) } },
   { find: 'a month and the month after it are both wet', value: () => pow(share(T.lerwickWet, 360), 2), wrongs: { 0.983: () => mul(Q(2), share(T.lerwickWet, 360)), 0.9833: () => mul(Q(2), share(T.lerwickWet, 360)) } },
   { find: 'the month before it was wet', value: () => share(T.wetThenWet, T.wetWithNext), wrongs: { 0.325: () => share(T.wetThenWet, 360), 0.326: () => share(T.wetThenWet, T.pairs) } },
-  { find: 'a bus journey is late as 0.12', value: () => product('325 0.12'), wrongs: { 2708.3: () => div(...d('325 0.12')), 2708.33: () => div(...d('325 0.12')), 2708: () => div(...d('325 0.12')) } },
+  { find: 'a parcel delivery is late as 0.12', value: () => product('325 0.12'), wrongs: { 2708.3: () => div(...d('325 0.12')), 2708.33: () => div(...d('325 0.12')), 2708: () => div(...d('325 0.12')) } },
   // flip it
   { find: 'expects 143 of a shop', value: () => share(143, 260), wrongs: { 1.82: () => share(260, 143), 1.818: () => share(260, 143) } },
   { find: 'two security cameras', value: () => div(share(12, 1500), q('0.06')), wrongs: { 0.008: () => share(12, 1500), 0.0036: () => product('0.06 0.06') } },
-  { find: 'A market stall sells out', value: () => div(...d('0.26 0.4')), wrongs: { 0.104: () => product('0.26 0.4'), 0.16: () => product('0.4 0.4') } },
+  { find: 'A florist runs out of tulips', value: () => div(...d('0.12 0.3')), wrongs: { 0.036: () => product('0.12 0.3'), 0.15: () => product('0.3 0.5'), 0.24: () => div(...d('0.12 0.5')) } },
   // mixed review
   { find: '61 of 380 buses', value: () => share(61, 380), wrongs: { 0.61: () => share(61, 100), 6.23: () => share(380, 61), '6.230': () => share(380, 61) } },
   { find: 'three sets of traffic lights. A model', value: () => product('0.6 0.5 0.45'), wrongs: { 1.55: () => d('0.6 0.5 0.45').reduce(add) } },
   { find: 'A walker carries two torches', value: () => sub(ONE, product('0.1 0.25')), wrongs: { 0.025: () => product('0.1 0.25'), 0.675: () => product('0.9 0.75') } },
   // exam style
-  { find: 'passes none of the tests', value: () => pow(q('0.55'), 3), wrongs: { 0.0911: () => pow(q('0.45'), 3), 0.091: () => pow(q('0.45'), 3), 0.834: () => sub(ONE, pow(q('0.55'), 3)) } },
-  { find: 'exactly one of the 3 tests', value: () => mul(Q(3), mul(q('0.45'), pow(q('0.55'), 2))), wrongs: { 0.136: () => mul(q('0.45'), pow(q('0.55'), 2)) } },
+  { find: 'none of the calls ends in a sale', value: () => pow(q('0.55'), 3), wrongs: { 0.0911: () => pow(q('0.45'), 3), 0.091: () => pow(q('0.45'), 3), 0.834: () => sub(ONE, pow(q('0.55'), 3)) } },
+  { find: 'exactly one of the 3 calls ends in a sale', value: () => mul(Q(3), mul(q('0.45'), pow(q('0.55'), 2))), wrongs: { 0.136: () => mul(q('0.45'), pow(q('0.55'), 2)) } },
   { find: 'treats the two closures as independent', value: () => product('0.03 0.08'), wrongs: { 0.11: () => add(...d('0.03 0.08')) } },
   { find: 'the main road is closed with probability 0.2', value: () => product('0.03 0.2'), wrongs: { 0.0024: () => product('0.03 0.08'), 0.2: () => q('0.2') } },
-  { find: 'a month at Lerwick is frosty', value: () => share(T.lerwickFrosty, 360), wrongs: { 2.09: () => share(360, T.lerwickFrosty), 2.093: () => share(360, T.lerwickFrosty) } },
+  { find: 'the 360 months at Lerwick is frosty', value: () => share(T.lerwickFrosty, 360), wrongs: { 2.09: () => share(360, T.lerwickFrosty), 2.093: () => share(360, T.lerwickFrosty) } },
   { find: 'both stations have a frosty month', value: () => mul(share(T.oxfordFrosty, 360), share(T.lerwickFrosty, 360)), wrongs: { 0.933: () => add(share(T.oxfordFrosty, 360), share(T.lerwickFrosty, 360)), 0.9333: () => add(share(T.oxfordFrosty, 360), share(T.lerwickFrosty, 360)), 0.397: () => share(T.bothFrosty, 360) } },
-  { find: 'P(Lerwick frosty {m:"|"} Oxford frosty)', value: () => share(T.bothFrosty, T.oxfordFrosty), wrongs: { 0.397: () => share(T.bothFrosty, 360), 0.831: () => share(T.bothFrosty, T.lerwickFrosty) } },
-  { find: 'expected number of customers on each day', value: () => share(1400, 7), wrongs: { 9800: () => mul(Q(1400), Q(7)) } },
-  { find: 'visited on a Saturday', value: () => share(330, 1400), wrongs: { 0.143: () => Q(1, 7), 0.1429: () => Q(1, 7), 1.65: () => share(330, 200) } },
+  { find: 'P(Lerwick frosty {m:given} Oxford frosty)', value: () => share(T.bothFrosty, T.oxfordFrosty), wrongs: { 0.397: () => share(T.bothFrosty, 360), 0.831: () => share(T.bothFrosty, T.lerwickFrosty) } },
+  { find: 'expected number of fans at each gate', value: () => share(1450, 5), wrongs: { 7250: () => mul(Q(1450), Q(5)) } },
+  { find: 'used gate A, to 3 significant figures', value: () => share(412, 1450), wrongs: { 0.2: () => Q(1, 5), 1.42: () => div(Q(412), share(1450, 5)) } },
 ];
 
 test('every typed question is in the table above, once (a new question cannot slip past these checks)', () => {
@@ -375,7 +377,9 @@ test('every number the page rounds to 3 significant figures is the value before 
   assert.deepEqual(problems, []);
   // the values the lessons quote, worked out again
   const quoted = [
-    ['{m:P("February")=frac(1, 12)=0.0833} to 3 significant figures', Q(1, 12), 0.0833],
+    ['{m:P("February")=frac(1, 12)=0.08333}&hellip;, which is 0.0833 to 3 significant figures', Q(1, 12), 0.0833],
+    ['which is 0.0345 to 3 significant figures', mul(Q(6, 30), Q(5, 29)), 0.0345],
+    ['which is 0.177 to 3 significant figures', share(T.oxfordFrostyByMonth[0], T.oxfordFrosty), 0.177],
     ['which is 0.0767 to 3 significant figures', Q(28, 365), 0.0767],
     ['which is 0.286 to 3 significant figures', Q(2, 7), 0.286],
     ['which is 0.545 to 3 significant figures', Q(6, 11), 0.545],
@@ -434,8 +438,10 @@ test('the worked examples are right', () => {
   // the cafe: relative frequencies that add up to 1, and two coffees
   assert.ok(eq(d('0.38 0.47 0.15').reduce(add), ONE) && eq(share(152, 400), q('0.38')) && eq(share(188, 400), q('0.47')) && eq(share(60, 400), q('0.15')));
   assert.equal(152 + 188 + 60, 400);
-  // the cards: 6 multiples of 3 from 1 to 20
-  assert.equal(Array.from({ length: 20 }, (_, i) => i + 1).filter((n) => n % 3 === 0).length, 6);
+  // the spinner: 3 red sectors of 10
+  assert.equal(3 + 5 + 2, 10);
+  // the assembly: picking without replacement makes "both walk" less likely than the independent 0.04
+  assert.ok(eq(mul(Q(6, 30), Q(5, 29)), Q(1, 29)) && num(Q(1, 29)) < num(product('0.2 0.2')) && num(Q(5, 29)) < 0.2);
   // the servers: 12.5 times as large, and the backup still fails on about 2% of days
   assert.ok(eq(div(product('0.02 0.25'), product('0.02 0.02')), q('12.5')));
   assert.ok(eq(add(product('0.02 0.25'), product('0.98 0.015')), q('0.0197')));
@@ -444,13 +450,20 @@ test('the worked examples are right', () => {
   assert.ok([46, 53, 49, 52].every((count) => Math.abs(count - 50) <= 4));
   // the pumps: more than twice the 0.08 that independence needs
   assert.ok(eq(div(share(30, 2000), q('0.08')), q('0.1875')) && num(q('0.1875')) > 2 * 0.08);
-  // the checkouts and the garden centre
-  assert.equal(33 + 29 + 28, 90);
-  assert.equal(150 + 140 + 160 + 170 + 200 + 330 + 250, 1400);
+  // the checkouts and the stadium gates
+  assert.equal(37 + 33 + 34 + 36, 140);
+  assert.equal(412 + 318 + 262 + 240 + 218, 1450);
+  // the tree checks: the backup fails on 0.0197 of days, 0.02 to 1 significant figure; Sunday is sunny with probability 0.4
+  assert.equal(Number(num(add(product('0.02 0.25'), product('0.98 0.015'))).toPrecision(1)), 0.02);
+  assert.ok(eq(add(product('0.4 0.7'), product('0.6 0.2')), q('0.4')));
+  // the florist: given Thursday, 0.4, below the 0.5 of Friday, so the independent 0.15 is too large
+  assert.ok(num(div(...d('0.12 0.3'))) < 0.5 && num(product('0.3 0.5')) > 0.12);
   // the cameras: "about twice 0.06" and "more than twice as much"
   assert.ok(num(div(share(12, 1500), q('0.06'))) / 0.06 > 2 && num(div(share(12, 1500), q('0.06'))) / 0.06 < 2.5);
-  // Pia: with P(A) = 0.3 and P(B) = 0.5, P(A and B) can be anything from 0 to 0.3
-  assert.ok(eq(sub(add(...d('0.3 0.5')), ONE), q('-0.2')));
+  // Pia: with P(A) = 0.4 and P(B) = 0.45, P(A and B) can be anything from 0 (as P(A) + P(B) < 1) to 0.4
+  assert.ok(num(sub(add(...d('0.4 0.45')), ONE)) < 0 && eq(product('0.4 0.45'), q('0.18')));
+  // the sports centre in Why it works: 6 of every 11 visits at the weekend, the worked example's 6/11
+  assert.ok(eq(Q(2 * 3, 5 * 1 + 2 * 3), Q(6, 11)));
   // Kai: 1 - 0.8^3, and 10 checks would give 2
   assert.ok(eq(sub(ONE, pow(q('0.8'), 3)), q('0.488')) && eq(product('10 0.2'), Q(2)));
 });
@@ -461,8 +474,8 @@ const optionsOf = (question) => [...question.block.matchAll(/<li data-(correct|w
 const rightOption = (fragment) => { const right = optionsOf(findQuestion(fragment, choices)).filter((option) => option.correct); assert.equal(right.length, 1, fragment); return right[0].text; };
 
 test('every multiple-choice question has the right option, and the numbers its options quote are true', () => {
-  assert.match(rightOption('{m:P(A)=0.3}, {m:P(B)=0.6} and {m:P(A intersect B)=0.24}'), /^No: P\(A given B\) is 0\.24 divided by 0\.6, which is 0\.4, not 0\.3$/);
-  assert.ok(eq(div(...d('0.24 0.6')), q('0.4')) && !eq(product('0.3 0.6'), q('0.24')));
+  assert.match(rightOption('{m:P(A)=0.3}, {m:P(B)=0.6} and {m:P(A intersect B)=0.21}'), /^No: P\(A given B\) is not equal to P\(A\)$/);
+  assert.ok(eq(div(...d('0.21 0.6')), q('0.35')) && !eq(product('0.3 0.6'), q('0.21')));
   assert.match(rightOption('A football match can end'), /no reason to be equally likely/);
   assert.match(rightOption('A bike-hire scheme'), /may not describe July/);
   assert.match(rightOption('Two towns are 10 kilometres apart'), /rain in one makes rain in the other more likely/);
@@ -473,14 +486,17 @@ test('every multiple-choice question has the right option, and the numbers its o
   assert.ok(eq(product('0.1 0.1'), q('0.01')));
   assert.match(rightOption('tennis player'), /too many/);
   assert.match(rightOption('how the 177 wet months fall'), /^The months are not independent/);
-  assert.match(rightOption('A shop has 3 checkouts'), /within 3 of the expected 30/);
-  assert.ok([33, 29, 28].every((count) => Math.abs(count - 90 / 3) <= 3));
+  assert.match(rightOption('A shop has 4 checkouts'), /within 2 of the expected 35/);
+  assert.ok([37, 33, 34, 36].every((count) => Math.abs(count - 140 / 4) <= 2));
   assert.match(rightOption('What does your answer to the camera question show?'), /about twice 0\.06/);
   assert.match(rightOption('<b>Kai says:</b>'), /1 minus 0\.8 cubed, which is 0\.488$/);
   assert.match(rightOption('<b>Lena says:</b>'), /rare rather than impossible/);
   assert.match(rightOption('<b>Mo says:</b>'), /difference of 3 in 100/);
   assert.equal(28 - 100 * 0.25, 3);
-  assert.match(rightOption('<b>Nia says:</b>'), /underestimates P\(both flood\)$/);
+  assert.match(rightOption('<b>Nia says:</b>'), /underestimates P\(both have no water\)$/);
+  // the "less likely" direction is asked too, so "more than the independent model" is not always right
+  assert.match(rightOption('Two food vans park next to each other'), /^P\(both busy\) is less than 0\.25/);
+  assert.ok(eq(product('0.5 0.5'), q('0.25')));
   assert.match(rightOption('<b>Pia says:</b>'), /only when A and B are independent/);
   assert.match(rightOption('timed so that a car that meets a green light'), /^It raises it/);
   assert.match(rightOption('fails to load'), /^37 out of 1000/);
@@ -510,14 +526,15 @@ test('the mark-scheme values of the written parts are right', () => {
   assert.equal(shows.length, 6);
   const exam = SOURCE.split('<section class="exam-section">')[1];
   // Q1(d): the answer to (a) is 0.166 to 3 significant figures
-  assert.ok(exam.includes('P(no test passed) is less than 0.166'));
+  assert.ok(exam.includes('P(no sale) is less than 0.166'));
   // Q2(c): 0.2 against 0.08
   assert.ok(exam.includes('is 0.2, more than 0.08'));
   // Q3(d): 0.872 against 0.478, and the data give 143/360, about 0.397, against the model's 0.218
   assert.deepEqual([sf3(share(T.bothFrosty, T.oxfordFrosty)), sf3(share(T.lerwickFrosty, 360)), sf3(share(T.bothFrosty, 360))], [0.872, 0.478, 0.397]);
   assert.ok(exam.includes('0.872 is far more than 0.478') && exam.includes('the model&rsquo;s 0.218 is far too small (the data give {m:143/360}, about 0.397)'));
-  // Q4(b): Saturday and Sunday above 200, Monday to Thursday below
-  assert.ok([330, 250].every((count) => count > 200) && [150, 140, 160, 170].every((count) => count < 200));
+  // Q4(b): gate A far above 290, gates C, D and E below it
+  assert.ok(412 - 1450 / 5 > 100 && [262, 240, 218].every((count) => count < 1450 / 5));
+  assert.ok(exam.includes('Gate A (412) is far above 290, and gates C, D and E are all below it.'));
 });
 
 // ---------- the figures ----------
@@ -625,14 +642,25 @@ test('the exam section has four questions, and every part worth N marks has a ma
 test('the notation is defined before use, the board claim has its source, and the page links only what it should', () => {
   // "given" is read out in words before any question uses the bar
   const firstDefinition = SOURCE.indexOf('(&ldquo;the probability of {m:B} given {m:A}&rdquo;)');
-  const firstQuestionUse = SOURCE.search(/<p class="qtext">[^\n]*~"\|"~/);
+  const firstQuestionUse = SOURCE.search(/<p class="qtext">[^\n]*\{m:[^}]*given/);
   assert.ok(firstDefinition > 0 && firstDefinition < firstQuestionUse);
+  // the shared symbol, not the old text bar
+  assert.doesNotMatch(SOURCE, /~"\|"~|\{m:"\|"\}/);
+  // P(A)P(B given A) is "the general multiplication rule"; "the multiplication rule" alone is only the independent case
+  for (const found of SOURCE.matchAll(/(general )?multiplication rule([^.]*)/g)) {
+    if (!found[1]) assert.match(found[2], /^ \{m:P\(A intersect B\)=P\(A\)\*P\(B\)\}/, found[0]);
+  }
+  // no example replayed from Exclusive and independent events
+  assert.doesNotMatch(SOURCE, /archer|neighbouring farms|people in a car|cards numbered 1 to 20|market stall/i);
   // every board, Year 2: docs/alevel-statistics-syllabus.md section 4 tags the topic Y2 and [all]
   const syllabus = readFileSync(join(ROOT, 'docs', 'alevel-statistics-syllabus.md'), 'utf8');
   assert.match(syllabus, /\| `stats-probability-modelling` \| Modelling with probability \| Y2 \|[^\n]*\[all\]/);
   assert.match(SOURCE, /<b>Which exam boards need this\?<\/b> Every board: AQA, Edexcel, OCR A and OCR MEI\. It is Year 2 content\./);
   const links = [...SOURCE.matchAll(/href="([^"#]+)"/g)].map((found) => found[1]);
-  assert.deepEqual([...new Set(links)].sort(), ['../gcse/probability-basics.html', 'data-set.html', 'index.html']);
+  assert.deepEqual([...new Set(links)].sort(), ['../gcse/probability-basics.html', 'conditional.html', 'data-set.html', 'index.html', 'probability-laws.html']);
+  // the intro links both prerequisite pages
+  const intro = SOURCE.split('<div class="key">')[1].split('</div>')[0];
+  assert.ok(intro.includes('<a href="probability-laws.html">Exclusive and independent events</a>') && intro.includes('<a href="conditional.html">Conditional probability</a>'));
   assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'gcse', 'probability-basics.html'), 'utf8').includes('Relative frequency and expected outcomes'));
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script|href="https?:/);
   assert.doesNotMatch(plain(SOURCE), /\b(just|simply|easy|easily|obviously|clearly)\b/i);

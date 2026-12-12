@@ -5,7 +5,7 @@
       <span class="eyebrow">Probability &middot; Part 2</span>
       <h1>Modelling with probability</h1>
       <p class="lead">Every probability you work out about the real world rests on a model: a list of outcomes, a probability for each, and some assumptions. This page shows how to build a probability model for a situation, how to say which assumptions it makes, how to judge what a more realistic assumption would do to an answer, and how to compare a model&rsquo;s predictions with data, including the practice weather data set.</p>
-      <p class="where-use"><b>Where you will use this:</b> every distribution topic in this course has a section called &ldquo;When this model fails&rdquo;. It asks the questions this page teaches you to answer.</p>
+      <p class="where-use"><b>Where you will use this:</b> every distribution topic in this course has a section called &ldquo;When this model fails&rdquo;. It asks the questions this page teaches you to answer. You may have met those sections already.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Modelling with probability</span></nav>
     {prereqs}
-    <div class="key"><p>This page builds on Conditional probability in this course, for {m:P(B~"|"~A)} (&ldquo;the probability of {m:B} given {m:A}&rdquo;), the multiplication rule {m:P(A intersect B)=P(A)*P(B~"|"~A)} and the test for independence. It also uses relative frequency and expected numbers from GCSE <a href="../gcse/probability-basics.html">Probability basics</a>. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on two pages in this course. From <a href="probability-laws.html">Exclusive and independent events</a> it uses independent and mutually exclusive events, the multiplication rule {m:P(A intersect B)=P(A)*P(B)} for independent events, and &ldquo;at least one&rdquo;. From <a href="conditional.html">Conditional probability</a> it uses {m:P(B given A)} (&ldquo;the probability of {m:B} given {m:A}&rdquo;), the general multiplication rule {m:P(A intersect B)=P(A)*P(B given A)}, which holds for any two events, and the conditional test for independence. It also uses relative frequency and expected numbers from GCSE <a href="../gcse/probability-basics.html">Probability basics</a>. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-building-a-probability-model">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is Year 2 content. Check your own board&rsquo;s specification.</p>
     <p><b>Calculator.</b> No special functions are needed on this page. The calculator on this page is enough for the products and divisions. Keep the full value of each step, and round only the final answer.</p>
@@ -37,23 +37,23 @@
       <div class="solution"><p>{m:frac(85, 250)=0.34}. This is GCSE <a href="../gcse/probability-basics.html">Probability basics</a>, lesson 5.</p></div>
     </div>
     <div class="q" data-answers="0.725" data-mode="value">
-      <p class="qtext">For two events, {m:P(A)=0.8} and {m:P(A intersect B)=0.58}. Find {m:P(B~"|"~A)}. Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>{m:P(B~"|"~A)=frac(P(A intersect B), P(A))}.</li><li>Work out {m:0.58/0.8}.</li></ol>
+      <p class="qtext">For two events, {m:P(A)=0.8} and {m:P(A intersect B)=0.58}. Find {m:P(B given A)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(B given A)=frac(P(A intersect B), P(A))}.</li><li>Work out {m:0.58/0.8}.</li></ol>
       <ul class="wrong">
         <li data-if="0.464">You multiplied. A conditional probability divides the overlap by the probability of the given event.</li>
         <li data-if="1.38;1.379">You divided the other way round. A probability is never more than 1: the overlap goes in the numerator.</li>
       </ul>
-      <div class="solution"><p>{m:P(B~"|"~A)=frac(0.58, 0.8)=0.725}. This is Conditional probability, lesson 2, in this course.</p></div>
+      <div class="solution"><p>{m:P(B given A)=frac(0.58, 0.8)=0.725}. This is <a href="conditional.html">Conditional probability</a>, lesson 2, in this course.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:P(A)=0.3}, {m:P(B)=0.6} and {m:P(A intersect B)=0.24}. Are {m:A} and {m:B} independent?</p>
+      <p class="qtext">{m:P(A)=0.3}, {m:P(B)=0.6} and {m:P(A intersect B)=0.21}. Are {m:A} and {m:B} independent?</p>
       <ul class="options">
-        <li data-correct>No: P(A given B) is 0.24 divided by 0.6, which is 0.4, not 0.3</li>
+        <li data-correct>No: P(A given B) is not equal to P(A)</li>
         <li data-why="P(A) and P(B) can add up to less than 1 for any pair of events. Compare P(A given B) with P(A).">No: P(A) and P(B) add up to less than 1</li>
         <li data-why="Both events can happen, but that rules out mutual exclusion, not independence. Work out P(A given B).">Yes: the overlap is not 0</li>
       </ul>
-      <ol class="ladder"><li>Work out {m:P(A~"|"~B)=frac(P(A intersect B), P(B))}.</li><li>Independent events have {m:P(A~"|"~B)=P(A)}.</li></ol>
-      <div class="solution"><p>{m:P(A~"|"~B)=frac(0.24, 0.6)=0.4}, but {m:P(A)=0.3}. So knowing {m:B} changes the probability of {m:A}: not independent. Check: {m:P(A)*P(B)=0.18}, not 0.24.</p></div>
+      <ol class="ladder"><li>Work out {m:P(A given B)=frac(P(A intersect B), P(B))}.</li><li>Independent events have {m:P(A given B)=P(A)}.</li></ol>
+      <div class="solution"><p>{m:P(A given B)=frac(0.21, 0.6)=0.35}, but {m:P(A)=0.3}. So knowing {m:B} changes the probability of {m:A}: not independent. Check: {m:P(A)*P(B)=0.18}, not 0.21.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="54" data-mode="value">
@@ -65,10 +65,10 @@
       <div class="solution"><p>{m:0.15*360=54} calls. An expected number is what happens on average, not a promise.</p></div>
     </div>
     <div class="q" data-answers="0.27" data-mode="value">
-      <p class="qtext">{m:P(A)=0.6} and {m:P(B~"|"~A)=0.45}. Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>The multiplication rule: {m:P(A intersect B)=P(A)*P(B~"|"~A)}.</li><li>Work out {m:0.6*0.45}.</li></ol>
+      <p class="qtext">{m:P(A)=0.6} and {m:P(B given A)=0.45}. Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>The general multiplication rule: {m:P(A intersect B)=P(A)*P(B given A)}.</li><li>Work out {m:0.6*0.45}.</li></ol>
       <ul class="wrong">
-        <li data-if="1.05">You added. &ldquo;And&rdquo; uses the multiplication rule.</li>
+        <li data-if="1.05">You added. &ldquo;And&rdquo; uses the general multiplication rule.</li>
       </ul>
       <div class="solution"><p>{m:P(A intersect B)=0.6*0.45=0.27}.</p></div>
     </div>
@@ -79,9 +79,9 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Building a probability model</h2>
-    <p><b>An example first.</b> A game uses 20 cards numbered 1 to 20. They are shuffled and one is drawn. Six of the numbers are multiples of 3: 3, 6, 9, 12, 15 and 18. If every card is equally likely to be drawn, then</p>
-    <p>{m:P("multiple of 3")=frac(6, 20)=0.3}.</p>
-    <p>That answer rests on an assumption: the cards are alike and well shuffled, so no card is more likely than another. The assumption comes from symmetry. Many situations have no symmetry, and then the probabilities come from data.</p>
+    <p><b>An example first.</b> A spinner is divided into 10 equal sectors: 3 are red, 5 are blue and 2 are yellow. If the spinner is equally likely to stop on each sector, then</p>
+    <p>{m:P("red")=frac(3, 10)=0.3}.</p>
+    <p>That answer rests on an assumption: the sectors are the same size and the spinner is balanced, so no sector is more likely than another. The assumption comes from symmetry. Many situations have no symmetry, and then the probabilities come from data.</p>
     <div class="key">
       <p><b>Key idea:</b> a <em>probability model</em> for a situation has three parts.</p>
       <ul class="tick">
@@ -108,7 +108,7 @@
       <h3>Worked example: when &ldquo;equally likely&rdquo; is wrong</h3>
       <p>A survey sheet lists five car colours: white, black, grey, blue and &ldquo;other&rdquo;. A student says that the next car to pass is each colour with probability 0.2. Criticise the model.</p>
       <ol class="steps"><li>The model assumes the five colours are equally likely.</li><li>Nothing makes that true. Five colours are on the list because someone chose to list them, not because of symmetry. There is no reason for the five to be equally common on the road.</li><li>A better model counts the colours of a large number of passing cars and uses the relative frequencies.</li></ol>
-      <p>Having {m:k} outcomes does not make each one have probability {m:frac(1, k)}. Equally likely needs a reason, such as the symmetry of shuffled cards.</p>
+      <p>Having {m:k} outcomes does not make each one have probability {m:frac(1, k)}. Equally likely needs a reason, such as the symmetry of a balanced spinner.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -150,13 +150,13 @@
       <div class="solution"><p>One third each assumes the three results are equally likely, and there is no reason for that. Teams differ in strength, and nothing makes a draw exactly as likely as a win. Relative frequencies from past matches give a better model.</p></div>
     </div>
     <div class="q" data-answers="0.07" data-mode="value">
-      <p class="qtext">A model for the number of people in a car passing a survey point gives P(1 person) {m:=0.52}, P(2 people) {m:=0.29} and P(3 people) {m:=0.12}. The only other outcome is &ldquo;4 or more people&rdquo;. Find its probability. Give your answer as an exact decimal. Type the number only.</p>
+      <p class="qtext">A model for the number of items swapped for a substitute in an online grocery order gives P(no items) {m:=0.52}, P(1 item) {m:=0.29} and P(2 items) {m:=0.12}. The only other outcome is &ldquo;3 or more items&rdquo;. Find its probability. Give your answer as an exact decimal. Type the number only.</p>
       <ol class="ladder"><li>The probabilities in a model add up to 1.</li><li>Work out {m:1-(0.52+0.29+0.12)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.48">You took only P(1 person) away from 1. Take away all three given probabilities.</li>
+        <li data-if="0.48">You took only P(no items) away from 1. Take away all three given probabilities.</li>
         <li data-if="0.93">That is the total of the three given probabilities. The missing one is what is left from 1.</li>
       </ul>
-      <div class="solution"><p>{m:0.52+0.29+0.12=0.93}, so P(4 or more people) {m:=1-0.93=0.07}.</p></div>
+      <div class="solution"><p>{m:0.52+0.29+0.12=0.93}, so P(3 or more items) {m:=1-0.93=0.07}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A bike-hire scheme estimates the probability that a bike is hired in a given hour from data collected in January. Why may this model be poor for July?</p>
@@ -185,29 +185,37 @@
     <p><b>An example first.</b> Use the caf&eacute; model from lesson 1, with {m:P("coffee")=0.47}. What is the probability that the next two customers both order coffee? A quick answer multiplies:</p>
     <p>{m:0.47*0.47=0.2209}.</p>
     <p>That product makes two assumptions. It treats the two customers as independent: one customer&rsquo;s order does not change the other&rsquo;s. And it gives both customers the same probability, 0.47. A group of colleagues who arrive together and order a round of the same drink breaks the first assumption.</p>
+    <p><a href="probability-laws.html">Exclusive and independent events</a> (lesson 4) said that treating two events as independent is an assumption. This lesson shows what that assumption does to an answer.</p>
     <div class="key">
       <p><b>Key idea:</b> look for the assumptions hidden in a calculation.</p>
       <ul class="tick">
         <li>Multiplying, {m:P(A intersect B)=P(A)*P(B)}, assumes that {m:A} and {m:B} are <em>independent</em>.</li>
         <li>Using the same probability for every trial assumes that the probability is <em>constant</em>: it does not change from trial to trial.</li>
-        <li>The multiplication rule always holds: {m:P(A intersect B)=P(A)*P(B~"|"~A)}. If {m:A} makes {m:B} more likely, {m:P(B~"|"~A)>P(B)}, so the true {m:P(A intersect B)} is more than {m:P(A)*P(B)}: the independent model gives too small an answer for &ldquo;both&rdquo;. If {m:A} makes {m:B} less likely, it gives too large an answer.</li>
+        <li>The general multiplication rule holds for any two events: {m:P(A intersect B)=P(A)*P(B given A)}. The multiplication rule {m:P(A intersect B)=P(A)*P(B)} is the special case for independent events, where {m:P(B given A)=P(B)}.</li>
+        <li>If {m:A} makes {m:B} more likely, {m:P(B given A)>P(B)}, so the true {m:P(A intersect B)} is more than {m:P(A)*P(B)}: the independent model gives too small an answer for &ldquo;both&rdquo;. If {m:A} makes {m:B} less likely, the independent model gives too large an answer. The next two worked examples show one of each.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: two smoke alarms</h3>
       <p>A house has two smoke alarms. In a fire, each fails to sound with probability 0.05. A model treats the alarms as independent. Find the model&rsquo;s probability that both fail, and say whether the real probability is likely to be larger or smaller.</p>
-      <ol class="steps"><li>Independent, so multiply: {m:P("both fail")=0.05*0.05=0.0025}.</li><li>The alarms may have been fitted at the same time, with batteries of the same age, and they may share one mains circuit. A cause that stops one alarm can stop the other.</li><li>So P(second fails {m:"|"} first fails) is more than 0.05, and the real probability that both fail is more than 0.0025.</li></ol>
+      <ol class="steps"><li>Independent, so multiply: {m:P("both fail")=0.05*0.05=0.0025}.</li><li>The alarms may have been fitted at the same time, with batteries of the same age, and they may share one mains circuit. A cause that stops one alarm can stop the other.</li><li>So P(second fails {m:given} first fails) is more than 0.05, and the real probability that both fail is more than 0.0025.</li></ol>
       <p>The independent model makes the house look safer than it is. That matters, because &ldquo;both fail&rdquo; is the outcome the second alarm is there to prevent.</p>
     </div>
     <div class="worked">
-      <h3>Worked example: three arrows</h3>
-      <p>An archer hits the target with probability 0.7 on each arrow. Find the probability that all of three arrows hit, state the assumptions, and say what happens to the answer if the archer tires.</p>
-      <ol class="steps"><li>{m:P("all three hit")=0.7*0.7*0.7=0.343}.</li><li>Assumptions: the arrows are independent, and the probability of a hit is 0.7 for every arrow.</li><li>If the archer tires, the probability of a hit falls for the later arrows. Each factor after the first is then less than 0.7, so the probability that all three hit is less than 0.343.</li></ol>
+      <h3>Worked example: when one event makes the other less likely</h3>
+      <p>A class has 30 students, and 6 of them walk to school. Two different students are picked at random to speak at an assembly. A model says each pick walks to school with probability {m:frac(6, 30)=0.2}, independently. Compare the model&rsquo;s probability that both students walk with a more realistic one.</p>
+      <ol class="steps"><li>Independent model: {m:0.2*0.2=0.04}.</li><li>The same student cannot be picked twice. Given that the first student walks, 5 of the other 29 students walk, so P(second walks {m:given} first walks) {m:=frac(5, 29)}, which is less than 0.2.</li><li>The general multiplication rule: P(both walk) {m:=frac(6, 30)*frac(5, 29)=frac(1, 29)=0.03448}&hellip;, which is 0.0345 to 3 significant figures.</li></ol>
+      <p>Picking a walker first leaves fewer walkers for the second pick, so the independent model&rsquo;s 0.04 is too large.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three climbs</h3>
+      <p>A climber attempts three hard routes in a day, and completes each one with probability 0.7. Find the probability that all three routes are completed, state the assumptions, and say what happens to the answer if the climber tires.</p>
+      <ol class="steps"><li>{m:P("all three completed")=0.7*0.7*0.7=0.343}.</li><li>Assumptions: the routes are independent, and the probability of completing a route is 0.7 for every route.</li><li>If the climber tires, the probability falls for the later routes. Each factor after the first is then less than 0.7, so the probability that all three routes are completed is less than 0.343.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>An office has two printers. On any day, each jams with probability 0.1. Both printers use paper from the same box, and on a day when one jams, the other jams with probability 0.4.</p>
-      <ol class="steps"><li>A model that treats the printers as independent gives P(both jam) as an exact decimal: <span class="blank" data-answers="0.01">___</span>.</li><li>The multiplication rule, with the conditional probability given above, gives P(both jam) as an exact decimal: <span class="blank" data-answers="0.04">___</span>.</li><li>So the independent model&rsquo;s answer is too small. The more realistic answer is <span class="blank" data-answers="4">___</span> times as large (type the whole number).</li></ol>
+      <ol class="steps"><li>A model that treats the printers as independent gives P(both jam) as an exact decimal: <span class="blank" data-answers="0.01">___</span>.</li><li>The general multiplication rule, with the conditional probability given above, gives P(both jam) as an exact decimal: <span class="blank" data-answers="0.04">___</span>.</li><li>So the independent model&rsquo;s answer is too small. The more realistic answer is <span class="blank" data-answers="4">___</span> times as large (type the whole number).</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:0.1*0.1=0.01}. With the shared paper, {m:0.1*0.4=0.04}, and {m:0.04/0.01=4}. Paper that jams one printer is likely to jam the other, so the jams are linked.</p></details>
     </div>
   </div>
@@ -245,11 +253,11 @@
       <div class="solution"><p>The constant-probability assumption fails. The later factors are less than 0.8, so the product, and so the probability that all 4 are right, is less than 0.4096.</p></div>
     </div>
     <div class="q" data-answers="0.14" data-mode="value">
-      <p class="qtext">On a flight, P(the flight is delayed) {m:=0.35} and P(the luggage arrives late) {m:=0.2}. An airline&rsquo;s records show that P(luggage late {m:"|"} flight delayed) {m:=0.4}. Find the probability that the flight is delayed and the luggage arrives late. Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>The events are linked, so use the multiplication rule, not {m:P(A)*P(B)}.</li><li>P(delayed and late) {m:=}P(delayed) {m:*} P(late {m:"|"} delayed).</li></ol>
+      <p class="qtext">On a flight, P(the flight is delayed) {m:=0.35} and P(the luggage arrives late) {m:=0.2}. An airline&rsquo;s records show that P(luggage late {m:given} flight delayed) {m:=0.4}. Find the probability that the flight is delayed and the luggage arrives late. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>The events are linked, so use the general multiplication rule, not {m:P(A)*P(B)}.</li><li>P(delayed and late) {m:=}P(delayed) {m:*} P(late {m:given} delayed).</li></ol>
       <ul class="wrong">
         <li data-if="0.07">That is {m:0.35*0.2}, which assumes the events are independent. The records give the conditional probability: use it.</li>
-        <li data-if="0.75">You added. &ldquo;And&rdquo; uses the multiplication rule.</li>
+        <li data-if="0.75">You added. &ldquo;And&rdquo; uses the general multiplication rule.</li>
         <li data-if="0.4">That is the conditional probability on its own. Multiply it by P(delayed).</li>
       </ul>
       <div class="solution"><p>{m:0.35*0.4=0.14}. The independent model would give {m:0.35*0.2=0.07}, half as much: a delay makes late luggage more likely.</p></div>
@@ -259,7 +267,7 @@
       <ul class="options">
         <li data-correct>Selling out on one day does not change the chance on another day, and the chance is 0.6 on every day</li>
         <li data-why="Selling out has probability 0.6 and not selling out 0.4, so the model does not treat them as equally likely.">Selling out and not selling out are equally likely</li>
-        <li data-why="Mutually exclusive days could not all have a sell-out, so the probability would be 0, not 0.216.">The three days are mutually exclusive</li>
+        <li data-why="Using 0.6 for each of the three days assumes the chance stays the same from day to day, not that it rises.">The chance of selling out rises from one day to the next</li>
       </ul>
       <ol class="ladder"><li>What does multiplying assume?</li><li>Why is the same number, 0.6, used three times?</li></ol>
       <div class="solution"><p>Multiplying assumes the days are independent, and using 0.6 each time assumes the probability is constant. A busy weekend or a hot week could break either one.</p></div>
@@ -270,9 +278,9 @@
 <section>
   <div class="wrap narrow">
     <h2>3. More realistic assumptions, and their effect</h2>
-    <p><b>An example first.</b> A model says a person is equally likely to be born in each of the 12 months, so {m:P("February")=frac(1, 12)=0.0833} to 3 significant figures. But the months are not the same length. In a year that is not a leap year, February has 28 of the 365 days. A more realistic model says every <em>day</em> is equally likely:</p>
+    <p><b>An example first.</b> A model says a person is equally likely to be born in each of the 12 months, so {m:P("February")=frac(1, 12)=0.08333}&hellip;, which is 0.0833 to 3 significant figures. But the months are not the same length. In a year that is not a leap year, February has 28 of the 365 days. A more realistic model says every <em>day</em> is equally likely:</p>
     <p>{m:P("February")=frac(28, 365)=0.07671}&hellip;, which is 0.0767 to 3 significant figures.</p>
-    <p>The better assumption lowers the answer, because February is the shortest month. The new model still assumes births are spread evenly over the days of the year; data on births would test that.</p>
+    <p>This gives each month a <em>weight</em>, its number of days: February&rsquo;s weight is 28, out of a total weight of 365. The better assumption lowers the answer, because February is the shortest month. The new model still assumes births are spread evenly over the days of the year; data on births would test that.</p>
     <div class="key">
       <p><b>Key idea:</b> to judge the effect of a more realistic assumption:</p>
       <ol class="steps"><li>say which assumption is unrealistic in this context, and why;</li><li>change the model: a conditional probability in place of independence, or weights in place of &ldquo;equally likely&rdquo;;</li><li>work out the new answer and compare: is it larger or smaller, and by how much?</li></ol>
@@ -280,16 +288,16 @@
     </div>
     <div class="worked">
       <h3>Worked example: a server and its backup</h3>
-      <p>A website runs on a main server, with a backup that takes over if the main one fails. On any day, the main server fails with probability 0.02, and so does the backup. A model treats them as independent. Both are in the same building, so a power cut can stop both. Records give the tree below. Compare the two models&rsquo; probabilities that the website goes down (both servers fail).</p>
+      <p>A website runs on a main server, with a backup that takes over if the main one fails. On any day, the main server fails with probability 0.02, and the backup fails with probability about 0.02. A model treats them as independent. Both are in the same building, so a power cut can stop both. Records give the tree below. Compare the two models&rsquo; probabilities that the website goes down (both servers fail).</p>
       <figure class="figure-lg">{fig:probability-modelling-servers}</figure>
-      <ol class="steps"><li>Independent model: {m:0.02*0.02=0.0004}.</li><li>The tree: P(main fails) {m:=0.02} and P(backup fails {m:"|"} main fails) {m:=0.25}. So P(both fail) {m:=0.02*0.25=0.005}.</li><li>Compare: {m:0.005/0.0004=12.5}.</li></ol>
-      <p>The more realistic model says the website goes down 12.5 times as often as the independent model says. Check the tree against the 0.02: the backup fails on {m:0.005+0.98*0.015=0.0197} of days in all, close to 0.02. The failures are linked, not more frequent.</p>
+      <ol class="steps"><li>Independent model: {m:0.02*0.02=0.0004}.</li><li>The tree: P(main fails) {m:=0.02} and P(backup fails {m:given} main fails) {m:=0.25}. So P(both fail) {m:=0.02*0.25=0.005}.</li><li>Compare: {m:0.005/0.0004=12.5}.</li></ol>
+      <p>The more realistic model says the website goes down 12.5 times as often as the independent model says. Check the tree against the backup&rsquo;s 0.02: add the two paths that end in &ldquo;backup fails&rdquo;, {m:0.02*0.25+0.98*0.015=0.0197}, which is 0.02 to 1 significant figure. The failures are linked, not more frequent.</p>
     </div>
     <div class="worked">
       <h3>Worked example: weights in place of &ldquo;equally likely&rdquo;</h3>
       <p>A sports centre is open every day. A model says a visit is equally likely on each of the 7 days. Counts show that each weekend day has three times as many visits as each weekday. Find P(a visit is at the weekend) under each model.</p>
       <ol class="steps"><li>Equally likely: 2 of the 7 days, so {m:frac(2, 7)=0.2857}&hellip;, which is 0.286 to 3 significant figures.</li><li>Weights: each weekday counts 1 and each weekend day 3. The total weight is {m:5*1+2*3=11}.</li><li>The weekend has weight 6, so {m:P("weekend")=frac(6, 11)=0.5454}&hellip;, which is 0.545 to 3 significant figures.</li></ol>
-      <p>The weights almost double the answer. Over half the visits are at the weekend, although the weekend is only 2 days out of 7.</p>
+      <p>The weights almost double the answer. Over half the visits are at the weekend, although the weekend is only 2 days out of 7. Why it works, at the end of the page, shows why weights give probabilities.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -306,7 +314,7 @@
     <div class="q" data-answers="0.28" data-mode="value">
       <p class="qtext">The tree shows the probability that Saturday is sunny, then the probability that Sunday is sunny. Find the probability that both days are sunny. Give your answer as an exact decimal. Type the number only.</p>
       <figure class="qfig-lg">{fig:probability-modelling-q-weekend}</figure>
-      <ol class="ladder"><li>Both sunny is one path on the tree.</li><li>Multiply along it: P(Saturday sunny) {m:*} P(Sunday sunny {m:"|"} Saturday sunny).</li></ol>
+      <ol class="ladder"><li>Both sunny is one path on the tree.</li><li>Multiply along it: P(Saturday sunny) {m:*} P(Sunday sunny {m:given} Saturday sunny).</li></ol>
       <ul class="wrong">
         <li data-if="0.16">That is {m:0.4*0.4}, which treats the days as independent. The tree gives the Sunday branch after a sunny Saturday: use it.</li>
         <li data-if="1.1">You added. A path on a tree multiplies.</li>
@@ -321,7 +329,7 @@
         <li data-if="0.571;0.5714">You divided the other way round. The tree&rsquo;s answer is the larger one, so divide it by 0.16.</li>
         <li data-if="0.12">That is the difference between the two answers. The question asks how many times as large.</li>
       </ul>
-      <div class="solution"><p>{m:0.28/0.16=1.75}. A sunny Saturday makes a sunny Sunday more likely, so the independent model&rsquo;s answer is too small.</p></div>
+      <div class="solution"><p>{m:0.28/0.16=1.75}. On the tree, P(Sunday sunny) {m:=0.4*0.7+0.6*0.2=0.4}, the same as Saturday. But a sunny Saturday makes a sunny Sunday more likely, so the independent model&rsquo;s answer is too small.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Two friends travel to work together on the same train. A model says each misses the train with probability 0.1, independently, so both miss it with probability 0.01. What is the likely effect of a more realistic assumption?</p>
@@ -330,8 +338,18 @@
         <li data-why="One missing the train makes the other more likely to miss it, not less, so the product is too small, not too large.">P(both miss) is less than 0.01, because the friends help each other catch it</li>
         <li data-why="Travelling together links the two events, so the independent answer is not right. Ask what P(second misses given first misses) is.">P(both miss) stays 0.01, because each friend still misses with probability 0.1</li>
       </ul>
-      <ol class="ladder"><li>Does one friend missing the train change the chance for the other?</li><li>Compare P(second misses {m:"|"} first misses) with 0.1.</li></ol>
-      <div class="solution"><p>The friends travel together, so P(second misses {m:"|"} first misses) is far more than 0.1. By the multiplication rule, P(both miss) is then far more than 0.01.</p></div>
+      <ol class="ladder"><li>Does one friend missing the train change the chance for the other?</li><li>Compare P(second misses {m:given} first misses) with 0.1.</li></ol>
+      <div class="solution"><p>The friends travel together, so P(second misses {m:given} first misses) is far more than 0.1. By the general multiplication rule, P(both miss) is then far more than 0.01.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two food vans park next to each other at a business park, where about the same number of workers buy lunch every day. A model says each van has a busy lunchtime with probability 0.5, independently, so both are busy with probability 0.25. What is the likely effect of a more realistic assumption?</p>
+      <ul class="options">
+        <li data-correct>P(both busy) is less than 0.25, because a worker who buys lunch at one van does not buy it at the other</li>
+        <li data-why="The number of lunch buyers is about the same every day, so a busy lunchtime at one van takes customers from the other. That makes the other less likely to be busy, so the product is too large, not too small.">P(both busy) is more than 0.25, because the vans are next to each other</li>
+        <li data-why="The two vans share one set of customers, so the events are linked and the independent answer is not right. Ask what P(second busy given first busy) is.">P(both busy) stays 0.25, because each van is still busy with probability 0.5</li>
+      </ul>
+      <ol class="ladder"><li>Does one van being busy change the chance that the other is busy?</li><li>Compare P(second busy {m:given} first busy) with 0.5.</li></ol>
+      <div class="solution"><p>The vans share one set of customers, so a busy lunchtime at one leaves fewer customers for the other: P(second busy {m:given} first busy) is less than 0.5. By the general multiplication rule, P(both busy) is then less than 0.25.</p></div>
     </div>
     <div class="q" data-answers="3/8" data-mode="exact">
       <p class="qtext">A library is open 6 days a week. Records show that Saturday has three times as many visitors as each of the other 5 days. Using weights, find the probability that a visit chosen at random is on a Saturday. Give your answer as a fraction in its simplest form.</p>
@@ -360,19 +378,21 @@
   <div class="wrap narrow">
     <h2>4. Comparing a model with data</h2>
     <p><b>An example first.</b> A four-sided dice is rolled 200 times. A model says it is fair, so each score has probability 0.25, and the model expects {m:200*0.25=50} of each score. The dice gives 46 ones, 53 twos, 49 threes and 52 fours. No count is more than 4 away from 50. Differences that small often happen by chance, so the data give no reason to doubt the model. That does not prove the dice is fair: the data are consistent with the model.</p>
+    <p>How large a difference must be before it counts as evidence against a model is not part of this page: hypothesis testing deals with it. In the examples here, each difference is either very small or very large.</p>
     <div class="key">
       <p><b>Key idea:</b> to test a model against data:</p>
       <ul class="tick">
-        <li>work out the <em>expected frequency</em> of each outcome: {m:n*p} for {m:n} trials and a probability {m:p} from the model;</li>
+        <li>work out the <em>expected frequency</em> (the expected number you met at GCSE) of each outcome: {m:n*p} for {m:n} trials and a probability {m:p} from the model;</li>
         <li>compare the observed frequencies with the expected ones. Small differences are expected, because results vary by chance;</li>
-        <li>a large difference, or a pattern in the differences, means an assumption has failed. Say which one, and improve the model, for example with relative frequencies from the data.</li>
+        <li>a large difference, or a pattern in the differences, suggests that an assumption has failed. Say which one, and improve the model, for example with relative frequencies from the data.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: frosty months at Oxford</h3>
-      <p>This uses <a href="data-set.html">the practice data set</a>: monthly weather at Oxford, 1991 to 2020, which is 360 months. The column airfrost_days is the number of days of air frost in the month. Call a month <em>frosty</em> if it had at least one day of air frost. Counting in a spreadsheet (count the Oxford rows where airfrost_days is 1 or more) gives 164 frosty months. A model says every month has the same probability of being frosty. Test the model against the data.</p>
+      <p>This uses <a href="data-set.html">the practice data set</a>: monthly weather at Oxford, 1991 to 2020, which is 360 months. The column airfrost_days is the number of days of air frost in the month. Call a month <em>frosty</em> if it had at least one day of air frost. Counting in a spreadsheet (count the Oxford rows where airfrost_days is 1 or more) gives 164 frosty months, the count used in <a href="probability-laws.html">Exclusive and independent events</a>. A model says every month has the same probability of being frosty. Test the model against the data.</p>
       <ol class="steps"><li>The model&rsquo;s probability: {m:frac(164, 360)=0.4555}&hellip;, which is 0.456 to 3 significant figures.</li><li>There are 30 Januarys and 30 Julys in the data. The model expects {m:30*frac(164, 360)=13.666}&hellip; frosty months of each, which is 13.7 to 3 significant figures.</li><li>The data: 29 of the 30 Januarys were frosty, and none of the 30 Julys.</li></ol>
       <figure class="figure-lg">{fig:probability-modelling-oxford-frost}<figcaption>Under the model, each calendar month would hold about one twelfth (0.0833) of the frosty months. The data put almost all of them between October and April.</figcaption></figure>
+      <p>The chart turns the counts into shares of the 164 frosty months, so that each bar can be set against the model&rsquo;s one twelfth: January&rsquo;s 29 is {m:frac(29, 164)=0.1768}&hellip; of them, which is 0.177 to 3 significant figures, and July&rsquo;s 0 is none.</p>
       <p>The differences are far too large to be chance, and they follow the seasons. The assumption that fails is <em>constant probability</em>: the chance of frost depends on the time of year. A better model gives each calendar month its own probability, estimated from its own 30 years. For January that is {m:frac(29, 30)=0.9666}&hellip;, which is 0.967 to 3 significant figures.</p>
     </div>
     <div class="worked faded">
@@ -405,7 +425,7 @@
       <div class="solution"><p>{m:(frac(177, 360))^2=0.24173}&hellip;, which is 0.242 to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="0.665" data-mode="value">
-      <p class="qtext">In the data, 176 of the wet months have a next month in the data (the last wet month is December 2020). Of those 176, 117 were followed by another wet month. Estimate P(a month is wet {m:"|"} the month before it was wet), to 3 significant figures. Type the number only.</p>
+      <p class="qtext">In the data, 176 of the wet months have a next month in the data (the last wet month is December 2020). Of those 176, 117 were followed by another wet month. Estimate P(a month is wet {m:given} the month before it was wet), to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Given that the month before was wet, the whole is the 176 wet months that have a next month.</li><li>Work out {m:117/176}.</li></ol>
       <ul class="wrong">
         <li data-if="0.325">That divides by all 360 months. Given that the month before was wet, divide by the 176 wet months.</li>
@@ -417,30 +437,30 @@
       <p class="qtext">Compare your last answer with your first. The chart shows how the 177 wet months fall across the calendar months. What does this show about the independence model?</p>
       <figure class="qfig-lg">{fig:probability-modelling-q-lerwick}</figure>
       <ul class="options">
-        <li data-correct>The months are not independent: a wet month makes the next month more likely to be wet, because the wet months bunch together in autumn and winter</li>
+        <li data-correct>The months are not independent: a wet month makes the next month more likely to be wet, because the chance of a wet month is not constant through the year and the wet months bunch together in autumn and winter</li>
         <li data-why="0.665 and 0.492 are far apart: knowing the month before was wet raises the probability a lot. That is not what independence predicts.">The model fits, because the two estimates are close</li>
         <li data-why="A wet month can follow a wet month (117 did), so the events are not mutually exclusive. The question is whether they are independent.">A wet month and a wet next month are mutually exclusive</li>
       </ul>
-      <ol class="ladder"><li>If the months were independent, what would P(wet {m:"|"} month before wet) be close to?</li><li>Look at which calendar months have tall bars.</li></ol>
-      <div class="solution"><p>Independence predicts P(wet {m:"|"} month before wet) close to P(wet), about 0.492. The data give about 0.665. The chart shows why: most wet months fall from September to March, so one wet month is usually next to another. The model also expects about {m:359*0.2417=86.8} pairs of wet months in a row, but the data have 117.</p></div>
+      <ol class="ladder"><li>If the months were independent, what would P(wet {m:given} month before wet) be close to?</li><li>Look at which calendar months have tall bars.</li></ol>
+      <div class="solution"><p>Independence predicts P(wet {m:given} month before wet) close to P(wet), about 0.492. The data give about 0.665. The chart shows why: most wet months fall from September to March, so one wet month is usually next to another. Both assumptions fail together: the probability of a wet month is not constant through the year, and because neighbouring months share a season, knowing one month was wet tells you about the next. The pairs show it too. 359 of the 360 months have a next month. For each, the model&rsquo;s probability that both are wet is {m:(frac(177, 360))^2=0.2417}&hellip;, so it expects {m:359*(frac(177, 360))^2=86.78}&hellip;, about 87 such pairs. The data have 117.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A shop has 3 checkouts. A model says a shopper is equally likely to use each one. Of 90 shoppers, 33 use the first, 29 the second and 28 the third. What should you conclude?</p>
+      <p class="qtext">A shop has 4 checkouts. A model says a shopper is equally likely to use each one. Of 140 shoppers, 37 use the first, 33 the second, 34 the third and 36 the fourth. What should you conclude?</p>
       <ul class="options">
-        <li data-correct>Each count is within 3 of the expected 30, a gap that chance alone could produce, so the model still looks reasonable</li>
-        <li data-why="Chance variation makes counts differ from the expected value. A difference of 3 in 30 is small.">The model is wrong, because the counts are not all 30</li>
+        <li data-correct>Each count is within 2 of the expected 35, a gap that chance alone could produce, so the model still looks reasonable</li>
+        <li data-why="Chance variation makes counts differ from the expected value. A difference of 2 in 35 is small.">The model is wrong, because the counts are not all 30</li>
         <li data-why="Data that fit a model are consistent with it; they never prove it. A larger sample could still show a difference.">The data prove that the checkouts are equally likely</li>
       </ul>
       <ol class="ladder"><li>Work out the expected number for each checkout.</li><li>How far is each count from it? Is that a large difference?</li></ol>
-      <div class="solution"><p>The model expects {m:90/3=30} at each checkout. The counts differ by 3, 1 and 2: small differences that chance can produce. The data are consistent with the model, but do not prove it.</p></div>
+      <div class="solution"><p>The model expects {m:140/4=35} at each checkout. The counts differ by 2, 2, 1 and 1: small differences that chance can produce. The data are consistent with the model, but do not prove it.</p></div>
     </div>
     <div class="q" data-answers="39" data-mode="value">
-      <p class="qtext">A model gives the probability that a bus journey is late as 0.12. How many of 325 journeys would the model expect to be late? Give your answer as a whole number.</p>
+      <p class="qtext">A model gives the probability that a parcel delivery is late as 0.12. How many of 325 deliveries would the model expect to be late? Give your answer as a whole number.</p>
       <ol class="ladder"><li>Expected frequency = {m:n*p}.</li><li>Work out {m:325*0.12}.</li></ol>
       <ul class="wrong">
-        <li data-if="2708.3;2708.33;2708">You divided 325 by 0.12. Multiply the number of journeys by the probability.</li>
+        <li data-if="2708.3;2708.33;2708">You divided 325 by 0.12. Multiply the number of deliveries by the probability.</li>
       </ul>
-      <div class="solution"><p>{m:325*0.12=39} journeys.</p></div>
+      <div class="solution"><p>{m:325*0.12=39} deliveries.</p></div>
     </div>
   </div>
 </section>
@@ -451,12 +471,12 @@
     <p>So far a model has given predictions, and you have compared them with data. Now turn it round: start from the data, and find the probability the model should use, or the conditional probability that the data point to.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From the model to the data: a probability {m:p} gives an expected frequency {m:n*p}, and independence gives {m:P(A intersect B)=P(A)*P(B)}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the data to the model: a frequency gives a probability, {m:p=frac("frequency", n)}, and an observed {m:P(A intersect B)} gives {m:P(B~"|"~A)=frac(P(A intersect B), P(A))}, to compare with {m:P(B)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the data to the model: a frequency gives a probability, {m:p=frac("frequency", n)}, and an observed {m:P(A intersect B)} gives {m:P(B given A)=frac(P(A intersect B), P(A))}, to compare with {m:P(B)}.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: two pumps</h3>
       <p>A water works has two pumps. Each fails on a day with probability 0.08. In the records for 2000 days, both pumps failed on the same day 30 times. Use the records to test the assumption that the pumps fail independently.</p>
-      <ol class="steps"><li>The independent model gives P(both fail) {m:=0.08*0.08=0.0064}.</li><li>The records give P(both fail) as about {m:frac(30, 2000)=0.015}.</li><li>So P(second fails {m:"|"} first fails) is about {m:frac(0.015, 0.08)=0.1875}.</li></ol>
+      <ol class="steps"><li>The independent model gives P(both fail) {m:=0.08*0.08=0.0064}.</li><li>The records give P(both fail) as about {m:frac(30, 2000)=0.015}.</li><li>So P(second fails {m:given} first fails) is about {m:frac(0.015, 0.08)=0.1875}.</li></ol>
       <p>Independence needs this to be 0.08. It is more than twice that, so the pumps&rsquo; failures are linked: something, such as the power supply or the water itself, affects both.</p>
     </div>
     <div class="worked faded">
@@ -479,32 +499,33 @@
       <div class="solution"><p>{m:p=frac(143, 260)=0.55}. Check: {m:260*0.55=143}.</p></div>
     </div>
     <div class="q" data-answers="0.133" data-mode="value">
-      <p class="qtext">A car park has two security cameras. Each is offline on a day with probability 0.06. Over 1500 days, both cameras were offline on the same day 12 times. Estimate P(second camera offline {m:"|"} first camera offline), to 3 significant figures. Type the number only.</p>
+      <p class="qtext">A car park has two security cameras. Each is offline on a day with probability 0.06. Over 1500 days, both cameras were offline on the same day 12 times. Estimate P(second camera offline {m:given} first camera offline), to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>First estimate P(both offline) from the records.</li><li>{m:frac(12, 1500)}, then divide by P(first offline) {m:=0.06}.</li></ol>
       <ul class="wrong">
         <li data-if="0.008">That is P(both offline). Divide it by P(first offline) to get the conditional probability.</li>
         <li data-if="0.0036">That is {m:0.06*0.06}, what an independent model gives for both. The question asks what the records show.</li>
       </ul>
-      <div class="solution"><p>P(both offline) is about {m:frac(12, 1500)=0.008}, so P(second {m:"|"} first) is about {m:frac(0.008, 0.06)=0.1333}&hellip;, which is 0.133 to 3 significant figures.</p></div>
+      <div class="solution"><p>P(both offline) is about {m:frac(12, 1500)=0.008}, so P(second {m:given} first) is about {m:frac(0.008, 0.06)=0.1333}&hellip;, which is 0.133 to 3 significant figures.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">What does your answer to the camera question show?</p>
       <ul class="options">
         <li data-correct>The cameras are offline together more often than an independent model allows: P(second offline given first offline) is about twice 0.06</li>
         <li data-why="Independence would make P(second offline given first offline) equal to 0.06. The records give more than twice that.">The cameras behave independently</li>
-        <li data-why="Both cameras were offline together on 12 days, so the events can happen together: they are not mutually exclusive.">The two cameras are never offline together</li>
+        <li data-why="Under independence, P(second offline given first offline) would be 0.06. The records give about 0.133, which is more, not less.">The cameras are offline together less often than an independent model allows</li>
       </ul>
-      <ol class="ladder"><li>Under independence, what would P(second offline {m:"|"} first offline) be?</li><li>Compare it with your estimate.</li></ol>
-      <div class="solution"><p>Independence needs P(second {m:"|"} first) {m:=0.06}. The records give about 0.133, more than twice as much, so the failures are linked: they may share a power supply or a network link.</p></div>
+      <ol class="ladder"><li>Under independence, what would P(second offline {m:given} first offline) be?</li><li>Compare it with your estimate.</li></ol>
+      <div class="solution"><p>Independence needs P(second {m:given} first) {m:=0.06}. The records give about 0.133, more than twice as much, so the failures are linked: they may share a power supply or a network link.</p></div>
     </div>
-    <div class="q" data-answers="0.65" data-mode="value">
-      <p class="qtext">A market stall sells out on a Saturday with probability 0.4, and on a Sunday with probability 0.4. Records show that it sells out on both days of a weekend in 26% of weekends. Estimate P(sells out on Sunday {m:"|"} sold out on Saturday). Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>{m:P(B~"|"~A)=frac(P(A intersect B), P(A))}.</li><li>Work out {m:0.26/0.4}.</li></ol>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">A florist runs out of tulips on a Thursday with probability 0.3, and on a Friday with probability 0.5. Records show that it runs out on both days in 12% of weeks. Estimate P(runs out on Friday {m:given} ran out on Thursday). Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(B given A)=frac(P(A intersect B), P(A))}.</li><li>Work out {m:0.12/0.3}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.104">You multiplied. A conditional probability divides by the probability of the given event.</li>
-        <li data-if="0.16">That is {m:0.4*0.4}, what an independent model gives for both days. Use the records: 26% of weekends.</li>
+        <li data-if="0.036">You multiplied. A conditional probability divides by the probability of the given event.</li>
+        <li data-if="0.15">That is {m:0.3*0.5}, what an independent model gives for both days. Use the records: 12% of weeks.</li>
+        <li data-if="0.24">That divides by P(runs out on Friday). Here Thursday is given, so divide by 0.3.</li>
       </ul>
-      <div class="solution"><p>{m:frac(0.26, 0.4)=0.65}. That is far above 0.4, so a sell-out on Saturday makes one on Sunday more likely: a busy weekend tends to be busy on both days.</p></div>
+      <div class="solution"><p>{m:frac(0.12, 0.3)=0.4}. That is below 0.5, so running out on a Thursday makes running out on the Friday less likely, perhaps because the florist orders more tulips after running out. An independent model would give P(both) {m:=0.3*0.5=0.15}, too large.</p></div>
     </div>
   </div>
 </section>
@@ -544,24 +565,24 @@
       <div class="solution"><p>Counts vary by chance around the expected frequency. 28 against 25 is a small difference, so the data are consistent with the model.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Nia says:</b> two neighbouring farms are on the same river, and when one floods the other often floods too. So a model that treats their floods as independent overestimates P(both flood). What went wrong?</p>
+      <p class="qtext"><b>Nia says:</b> two flats share one water tank in the roof, and when one flat has no water the other often has none too. So a model that treats &ldquo;the first flat has no water&rdquo; and &ldquo;the second flat has no water&rdquo; as independent overestimates P(both have no water). What went wrong?</p>
       <ul class="options">
-        <li data-correct>She has the direction the wrong way round: one flood makes the other more likely, so the independent model underestimates P(both flood)</li>
-        <li data-why="Linked events are exactly when the independent model is wrong, so it has an effect.">Linked floods make no difference to P(both flood)</li>
-        <li data-why="Both farms can flood together, so the floods are not mutually exclusive.">The floods are mutually exclusive, so P(both flood) is 0</li>
+        <li data-correct>She has the direction the wrong way round: one flat losing water makes the other more likely to lose it, so the independent model underestimates P(both have no water)</li>
+        <li data-why="Linked events are exactly when the independent model is wrong, so it has an effect.">Linked events make no difference to P(both have no water)</li>
+        <li data-why="It depends on the direction of the link. Here one flat losing water makes the other more likely to lose it, so the independent answer is too small.">She is right: when two events are linked, the independent model always gives too large an answer</li>
       </ul>
-      <ol class="ladder"><li>Is P(second farm floods {m:"|"} first floods) more or less than P(second floods)?</li><li>Then compare {m:P(A)*P(B~"|"~A)} with {m:P(A)*P(B)}.</li></ol>
-      <div class="solution"><p>P(second floods {m:"|"} first floods) is more than P(second floods). So {m:P(A)*P(B~"|"~A)} is more than {m:P(A)*P(B)}: the real P(both flood) is larger than the independent model says.</p></div>
+      <ol class="ladder"><li>Is P(second flat has no water {m:given} first has none) more or less than P(second has none)?</li><li>Then compare {m:P(A)*P(B given A)} with {m:P(A)*P(B)}.</li></ol>
+      <div class="solution"><p>P(second flat has no water {m:given} first has none) is more than P(second has none). So {m:P(A)*P(B given A)} is more than {m:P(A)*P(B)}: the real P(both have no water) is larger than the independent model says.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Pia says:</b> {m:P(A)=0.3} and {m:P(B)=0.5}, so {m:P(A intersect B)=0.15} for any two events {m:A} and {m:B}. What went wrong?</p>
+      <p class="qtext"><b>Pia says:</b> {m:P(A)=0.4} and {m:P(B)=0.45}, so {m:P(A intersect B)=0.18} for any two events {m:A} and {m:B}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The product gives P(A and B) only when A and B are independent; in general P(A and B) is P(A) times P(B given A)</li>
-        <li data-why="Adding gives 0.8, which is P(A or B) only for mutually exclusive events. It is not P(A and B).">She should have added: P(A and B) is 0.8</li>
-        <li data-why="P(A and B) can be anything from 0 up to 0.3 here, depending on how the events are linked. It is not fixed at 0.">P(A and B) is always 0</li>
+        <li data-why="Adding gives 0.85, which is P(A or B) only for mutually exclusive events. It is not P(A and B).">She should have added: P(A and B) is 0.85</li>
+        <li data-why="P(A and B) can be anything from 0 up to 0.4 here, depending on how the events are linked. 0.18 is right only for independent events.">Her answer is right for any two events whose probabilities add up to less than 1</li>
       </ul>
-      <ol class="ladder"><li>Which rule always holds for &ldquo;and&rdquo;?</li><li>When does {m:P(B~"|"~A)} equal {m:P(B)}?</li></ol>
-      <div class="solution"><p>The multiplication rule {m:P(A intersect B)=P(A)*P(B~"|"~A)} always holds. It becomes {m:0.3*0.5} only if {m:P(B~"|"~A)=P(B)}, that is, if the events are independent.</p></div>
+      <ol class="ladder"><li>Which rule holds for &ldquo;and&rdquo; for any two events?</li><li>When does {m:P(B given A)} equal {m:P(B)}?</li></ol>
+      <div class="solution"><p>The general multiplication rule {m:P(A intersect B)=P(A)*P(B given A)} holds for any two events. It becomes {m:0.4*0.45} only if {m:P(B given A)=P(B)}, that is, if the events are independent.</p></div>
     </div>
   </div>
 </section>
@@ -593,8 +614,8 @@
         <li data-why="The timing links the lights so that green follows green: the conditional probabilities are larger, not smaller.">It lowers it below the model&rsquo;s answer</li>
         <li data-why="Timed lights are linked, so the independent model no longer gives the right answer.">It makes no difference, because each light still shows green with its own probability</li>
       </ul>
-      <ol class="ladder"><li>Is P(second green {m:"|"} first green) more or less than 0.5?</li><li>Use the multiplication rule along the three lights.</li></ol>
-      <div class="solution"><p>The timing makes P(next green {m:"|"} this one green) more than the model&rsquo;s value, so the product along the path is larger: P(all three green) is more than 0.135.</p></div>
+      <ol class="ladder"><li>Is P(second green {m:given} first green) more or less than 0.5?</li><li>Each factor after the first becomes a conditional probability. Is it larger or smaller than the model&rsquo;s value?</li></ol>
+      <div class="solution"><p>The timing makes P(next green {m:given} this one green) more than the model&rsquo;s value, so the product along the path is larger: P(all three green) is more than 0.135.</p></div>
     </div>
     <div class="q" data-answers="0.975" data-mode="value">
       <p class="qtext">A walker carries two torches. One fails with probability 0.1 and the other with probability 0.25, independently. Find the probability that at least one torch works. Give your answer as an exact decimal. Type the number only.</p>
@@ -623,13 +644,13 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. E1 is a mark for an explanation in context.</p>
     <h3>Question 1 (7 marks)</h3>
-    <p>A learner driver takes 3 practice theory tests. A model says each test is passed with probability 0.45.</p>
+    <p>A new salesperson makes 3 sales calls. A model says each call ends in a sale with probability 0.45.</p>
     <div class="q" data-answers="0.166" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Find the model&rsquo;s probability that the learner passes none of the tests, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Each test is failed with probability {m:1-0.45}.</li><li>None passed: multiply the three probabilities of a fail.</li></ol>
+      <p class="qtext"><b>(a)</b> [2 marks] Find the model&rsquo;s probability that none of the calls ends in a sale, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Each call ends without a sale with probability {m:1-0.45}.</li><li>No sales: multiply the three probabilities of no sale.</li></ol>
       <ul class="wrong">
-        <li data-if="0.0911;0.091">That is {m:0.45^3}, the probability that all three tests are passed.</li>
-        <li data-if="0.834">That is the probability that at least one test is passed. The question asks for none.</li>
+        <li data-if="0.0911;0.091">That is {m:0.45^3}, the probability that all three calls end in a sale.</li>
+        <li data-if="0.834">That is the probability of at least one sale. The question asks for none.</li>
       </ul>
       <div class="solution">
         <p>{m:0.55^3=0.166375}, which is 0.166 to 3 significant figures.</p>
@@ -637,8 +658,8 @@
       </div>
     </div>
     <div class="q" data-answers="0.408" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Find the model&rsquo;s probability that the learner passes exactly one of the 3 tests, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>The pass can be the first, second or third test: three paths.</li><li>Each path is {m:0.45*0.55*0.55}.</li></ol>
+      <p class="qtext"><b>(b)</b> [2 marks] Find the model&rsquo;s probability that exactly one of the 3 calls ends in a sale, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The sale can be on the first, second or third call: three paths.</li><li>Each path is {m:0.45*0.55*0.55}.</li></ol>
       <ul class="wrong">
         <li data-if="0.136">That is one path only. The pass could be on any of the three tests.</li>
       </ul>
@@ -649,18 +670,18 @@
     </div>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] State two assumptions the model makes. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Why can you multiply along a path?</li><li>Why is 0.45 used for every test?</li></ol>
+      <ol class="ladder"><li>Why can you multiply along a path?</li><li>Why is 0.45 used for every call?</li></ol>
       <div class="solution">
-        <p>The tests are independent: passing or failing one test does not change the chance on another. The probability of a pass is the same, 0.45, on every test.</p>
-        <ul class="markscheme"><li><b>B1</b> for the tests being independent</li><li><b>B1</b> for the probability being the same (constant) for every test</li></ul>
+        <p>The calls are independent: a sale on one call does not change the chance on another. The probability of a sale is the same, 0.45, on every call.</p>
+        <ul class="markscheme"><li><b>B1</b> for the calls being independent</li><li><b>B1</b> for the probability being the same (constant) for every call</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="1">
-      <p class="qtext"><b>(d)</b> [1 mark] In fact the learner learns from each test, so the chance of a pass rises. Say how this would change your answer to (a), and why. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>What happens to the probability of a fail on the later tests?</li><li>The answer to (a) multiplies the probabilities of a fail.</li></ol>
+      <p class="qtext"><b>(d)</b> [1 mark] In fact the salesperson gains confidence with each call, so the chance of a sale rises. Say how this would change your answer to (a), and why. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What happens to the probability of no sale on the later calls?</li><li>The answer to (a) multiplies the probabilities of no sale.</li></ol>
       <div class="solution">
-        <p>The probability of a fail on the later tests is less than 0.55. The product of the fail probabilities falls, so P(no test passed) is less than 0.166.</p>
-        <ul class="markscheme"><li><b>E1</b> for &ldquo;smaller&rdquo;, because the later tests are less likely to be failed</li></ul>
+        <p>The probability of no sale on the later calls is less than 0.55. The product of these probabilities falls, so P(no sale) is less than 0.166.</p>
+        <ul class="markscheme"><li><b>E1</b> for &ldquo;smaller&rdquo;, because the later calls are less likely to end without a sale</li></ul>
       </div>
     </div>
     <h3>Question 2 (5 marks)</h3>
@@ -678,7 +699,7 @@
     </div>
     <div class="q" data-answers="0.006" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Records show that on days when the motorway is closed, the main road is closed with probability 0.2. Find a more realistic probability that both roads are closed. Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>The multiplication rule: P(both) {m:=}P(motorway closed) {m:*} P(main road closed {m:"|"} motorway closed).</li><li>{m:0.03*0.2}.</li></ol>
+      <ol class="ladder"><li>The general multiplication rule: P(both) {m:=}P(motorway closed) {m:*} P(main road closed {m:given} motorway closed).</li><li>{m:0.03*0.2}.</li></ol>
       <ul class="wrong">
         <li data-if="0.0024">That is the independent model&rsquo;s answer from (a). Use the conditional probability from the records.</li>
         <li data-if="0.2">That is the conditional probability on its own. Multiply it by P(motorway closed).</li>
@@ -690,17 +711,17 @@
     </div>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] Explain, in context, why the answer to (b) is larger than the answer to (a). Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Compare P(main road closed {m:"|"} motorway closed) with P(main road closed).</li><li>What could link the two closures?</li></ol>
+      <ol class="ladder"><li>Compare P(main road closed {m:given} motorway closed) with P(main road closed).</li><li>What could link the two closures?</li></ol>
       <div class="solution">
-        <p>P(main road closed {m:"|"} motorway closed) is 0.2, more than 0.08, so the closures are not independent. Snow or ice that closes the motorway is likely to affect the road beside it, and diverted traffic adds to the risk.</p>
+        <p>P(main road closed {m:given} motorway closed) is 0.2, more than 0.08, so the closures are not independent. Snow or ice that closes the motorway is likely to affect the road beside it, and diverted traffic adds to the risk.</p>
         <ul class="markscheme"><li><b>B1</b> for comparing 0.2 with 0.08 (the closures are not independent)</li><li><b>E1</b> for a reason in context, such as the same weather affecting both roads</li></ul>
       </div>
     </div>
     <h3>Question 3 (7 marks)</h3>
     <p>This question uses <a href="data-set.html">the practice data set</a> at Oxford and at Lerwick, 1991 to 2020: the same 360 months at each station. As in lesson 4, a month is <em>frosty</em> if airfrost_days, the number of days of air frost in the month, is 1 or more. Counting in a spreadsheet gives 164 frosty months at Oxford and 172 at Lerwick. In 143 of the 360 months, both stations had a frosty month.</p>
     <div class="q" data-answers="0.478" data-mode="value" data-marks="1">
-      <p class="qtext"><b>(a)</b> [1 mark] Estimate the probability that a month at Lerwick is frosty, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Use the relative frequency over the Lerwick months.</li><li>{m:172/360}.</li></ol>
+      <p class="qtext"><b>(a)</b> [1 mark] Find the probability that a month chosen at random from the 360 months at Lerwick is frosty, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Divide the number of frosty months by the number of months.</li><li>{m:172/360}.</li></ol>
       <ul class="wrong">
         <li data-if="2.09;2.093">You divided the other way round. The number of frosty months goes in the numerator.</li>
       </ul>
@@ -722,11 +743,11 @@
       </div>
     </div>
     <div class="q" data-answers="0.872" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Use the data to estimate P(Lerwick frosty {m:"|"} Oxford frosty), to 3 significant figures. Type the number only.</p>
+      <p class="qtext"><b>(c)</b> [2 marks] For the same month chosen at random, find P(Lerwick frosty {m:given} Oxford frosty), to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Given that Oxford was frosty, the whole is the 164 frosty months at Oxford.</li><li>In how many of them was Lerwick frosty too?</li></ol>
       <ul class="wrong">
         <li data-if="0.397">That divides by all 360 months, which gives P(both frosty). Given Oxford frosty, divide by 164.</li>
-        <li data-if="0.831">That divides by Lerwick&rsquo;s 172 frosty months, which gives P(Oxford frosty {m:"|"} Lerwick frosty). Here Oxford is given.</li>
+        <li data-if="0.831">That divides by Lerwick&rsquo;s 172 frosty months, which gives P(Oxford frosty {m:given} Lerwick frosty). Here Oxford is given.</li>
       </ul>
       <div class="solution">
         <p>{m:frac(143, 164)=0.87195}&hellip;, which is 0.872 to 3 significant figures.</p>
@@ -735,51 +756,51 @@
     </div>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(d)</b> [2 marks] Compare your answers to (a) and (c), and explain in context what this shows about the model in (b). Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Independence needs P(Lerwick frosty {m:"|"} Oxford frosty) to equal P(Lerwick frosty).</li><li>What makes a month frosty at both stations?</li></ol>
+      <ol class="ladder"><li>Independence needs P(Lerwick frosty {m:given} Oxford frosty) to equal P(Lerwick frosty).</li><li>What makes a month frosty at both stations?</li></ol>
       <div class="solution">
         <p>0.872 is far more than 0.478, so knowing that Oxford was frosty makes a frosty month at Lerwick much more likely: the events are not independent, and the model&rsquo;s 0.218 is far too small (the data give {m:143/360}, about 0.397). Both stations have their frost in the same season, the colder months of the year, so a frosty month at one tends to be a frosty month at the other.</p>
         <ul class="markscheme"><li><b>B1</b> for comparing 0.872 with 0.478 and saying the events are not independent</li><li><b>E1</b> for a reason in context: frost at both stations comes in the same (winter) months</li></ul>
       </div>
     </div>
     <h3>Question 4 (6 marks)</h3>
-    <p>A garden centre&rsquo;s model says a customer is equally likely to visit on each of the 7 days of the week. Over some weeks in spring it counts 1400 customers: 150 on Monday, 140 on Tuesday, 160 on Wednesday, 170 on Thursday, 200 on Friday, 330 on Saturday and 250 on Sunday.</p>
-    <div class="q" data-answers="200" data-mode="value" data-marks="1">
-      <p class="qtext"><b>(a)</b> [1 mark] Find the model&rsquo;s expected number of customers on each day. Give your answer as a whole number.</p>
-      <ol class="ladder"><li>Each day has probability {m:frac(1, 7)}.</li><li>{m:1400*frac(1, 7)}.</li></ol>
+    <p>A stadium has 5 entrance gates, A to E. Gate A is the one nearest the railway station. A model says a fan is equally likely to use each gate. At one concert the stewards count 1450 fans: 412 at gate A, 318 at gate B, 262 at gate C, 240 at gate D and 218 at gate E.</p>
+    <div class="q" data-answers="290" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find the model&rsquo;s expected number of fans at each gate. Give your answer as a whole number.</p>
+      <ol class="ladder"><li>Each gate has probability {m:frac(1, 5)}.</li><li>{m:1450*frac(1, 5)}.</li></ol>
       <ul class="wrong">
-        <li data-if="9800">You multiplied by 7. Each day gets one seventh of the customers.</li>
+        <li data-if="7250">You multiplied by 5. Each gate gets one fifth of the fans.</li>
       </ul>
       <div class="solution">
-        <p>{m:frac(1400, 7)=200}.</p>
-        <ul class="markscheme"><li><b>B1</b> for 200</li></ul>
+        <p>{m:frac(1450, 5)=290}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 290</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Use the data to comment on the model. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Compare each day&rsquo;s count with the expected number.</li><li>Is there a pattern in the differences?</li></ol>
+      <p class="qtext"><b>(b)</b> [2 marks] Compare the counts with your answer to (a), and say what this shows about the model. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Compare each gate&rsquo;s count with the expected number.</li><li>Which gate stands out, and why might it?</li></ol>
       <div class="solution">
-        <p>Saturday (330) and Sunday (250) are well above 200, and Monday to Thursday are all below it. The differences are large and follow a pattern, so customers are not equally likely to visit on each day: the weekend is busier.</p>
-        <ul class="markscheme"><li><b>B1</b> for comparing the counts with 200, naming Saturday or the weekend</li><li><b>E1</b> for concluding that the days are not equally likely</li></ul>
+        <p>Gate A (412) is far above 290, and gates C, D and E are all below it. A difference that large is not likely to be chance, so fans are not equally likely to use each gate: many arrive by train and use the gate nearest the station.</p>
+        <ul class="markscheme"><li><b>B1</b> for comparing the counts with 290, naming gate A</li><li><b>E1</b> for concluding that the gates are not equally likely, with a reason in context</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.236" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Use the data to estimate the probability that one of the 1400 customers, chosen at random, visited on a Saturday, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Use the relative frequency.</li><li>{m:330/1400}.</li></ol>
+    <div class="q" data-answers="0.284" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the probability that one of the 1450 fans, chosen at random, used gate A, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the relative frequency.</li><li>{m:412/1450}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.143;0.1429">That is {m:frac(1, 7)}, the equally likely model. Use the data.</li>
-        <li data-if="1.65">That divides by the expected 200. Divide by all 1400 customers.</li>
+        <li data-if="0.2">That is {m:frac(1, 5)}, the equally likely model. Use the data.</li>
+        <li data-if="1.42">That divides by the expected 290. Divide by all 1450 fans.</li>
       </ul>
       <div class="solution">
-        <p>{m:frac(330, 1400)=0.23571}&hellip;, which is 0.236 to 3 significant figures.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:frac(330, 1400)}</li><li><b>A1</b> for 0.236</li></ul>
+        <p>{m:frac(412, 1450)=0.28413}&hellip;, which is 0.284 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(412, 1450)}</li><li><b>A1</b> for 0.284</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="1">
-      <p class="qtext"><b>(d)</b> [1 mark] State one assumption you make when you use your answer to (c) to predict the busiest day in December. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>When were the data collected?</li><li>Would customers behave the same way in December?</li></ol>
+      <p class="qtext"><b>(d)</b> [1 mark] State one assumption you make when you use your answer to (c) to predict how many fans will use gate A at a football match at the stadium. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Who were the fans the data came from?</li><li>Would a football crowd arrive the same way?</li></ol>
       <div class="solution">
-        <p>That the pattern of visits in the spring weeks still holds in December. A garden centre&rsquo;s customers may visit on different days in winter, or around Christmas.</p>
-        <ul class="markscheme"><li><b>B1</b> for the pattern (the probabilities) staying the same from spring to December</li></ul>
+        <p>That fans at a football match choose gates the same way as the concert crowd. A football crowd may arrive by car or bus more often, or sit in different parts of the stadium, so the share using gate A may differ.</p>
+        <ul class="markscheme"><li><b>B1</b> for the share using gate A (the probabilities) staying the same from the concert to the match</li></ul>
       </div>
     </div>
   </div>
@@ -789,11 +810,11 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why multiplying assumes independence.</b> The multiplication rule {m:P(A intersect B)=P(A)*P(B~"|"~A)} always holds. It turns into {m:P(A)*P(B)} only when {m:P(B~"|"~A)=P(B)}, which is what independent means.</li>
-      <li><b>Why linked events make &ldquo;both&rdquo; more likely.</b> If {m:A} makes {m:B} more likely, {m:P(B~"|"~A)>P(B)}. Multiply both sides by {m:P(A)}, which is more than 0: {m:P(A intersect B)>P(A)*P(B)}. So the independent model gives too small an answer.</li>
+      <li><b>Why multiplying assumes independence.</b> The general multiplication rule {m:P(A intersect B)=P(A)*P(B given A)} holds for any two events. It turns into the multiplication rule {m:P(A intersect B)=P(A)*P(B)} only when {m:P(B given A)=P(B)}, which is what independent means.</li>
+      <li><b>Why linked events make &ldquo;both&rdquo; more likely.</b> If {m:A} makes {m:B} more likely, {m:P(B given A)>P(B)}. Multiply both sides by {m:P(A)}, which is more than 0: {m:P(A intersect B)>P(A)*P(B)}. So the independent model gives too small an answer. If {m:A} makes {m:B} less likely, both inequalities turn round, and the independent model gives too large an answer.</li>
       <li><b>Why an expected frequency is {m:n*p}.</b> Over many trials, the event happens in about a proportion {m:p} of them. In {m:n} trials, that is about {m:n*p} times.</li>
       <li><b>Why more trials usually give a better estimate.</b> In a few trials, one or two unusual results move the relative frequency a long way. In many trials under the same conditions, unusual results make up a smaller share, so the relative frequency settles down.</li>
-      <li><b>Why weights work.</b> If Saturday has 3 times as many visits as each other day, then out of every 8 visits, about 3 are on a Saturday. Dividing each weight by the total weight makes the probabilities add up to 1.</li>
+      <li><b>Why weights work.</b> If a sports centre is open 7 days and each weekend day has 3 times as many visits as each weekday, then out of every {m:5*1+2*3=11} visits, about 6 are at the weekend. Dividing each weight by the total weight makes the probabilities add up to 1.</li>
       <li><b>Why &ldquo;at least one&rdquo; is 1 minus &ldquo;none&rdquo;.</b> Either none of the events happens, or at least one does, and not both. So the two probabilities add up to 1.</li>
     </ul>
     <h2>Common traps</h2>
@@ -802,7 +823,7 @@
       <li>Treating a relative frequency as the exact probability. It is an estimate, and 0 or 1 from a few trials does not mean impossible or certain.</li>
       <li>Using data from one set of conditions (a season, a time of day) to predict under different conditions.</li>
       <li>Multiplying probabilities without saying that this assumes independence.</li>
-      <li>Getting the direction wrong: when one event makes the other more likely, the independent model gives too small an answer for &ldquo;both&rdquo;.</li>
+      <li>Getting the direction wrong: when one event makes the other more likely, the independent model gives too small an answer for &ldquo;both&rdquo;; when it makes the other less likely, the answer is too large.</li>
       <li>Deciding a model is wrong because the counts are not exactly the expected values. Small differences are chance; look for large differences or a pattern.</li>
       <li>Naming an assumption without a reason in context. Say <em>why</em> it fails in this situation.</li>
     </ul>

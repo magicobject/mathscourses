@@ -119,10 +119,10 @@ test.describe('the figures and the notation are drawn', () => {
     await expect(q.locator('.qtext + figure.qfig-lg svg')).toHaveCount(1);
   });
 
-  test('"given" is drawn as maths and read out with the bar', async ({ page }) => {
+  test('"given" is drawn as maths and read out as "given"', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const alternatives = await page.locator('.q[data-answers="0.725"] .qtext math').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('alttext') ?? ''));
-    expect(alternatives).toContain('P(B | A)');
+    expect(alternatives).toContain('P(B given A)');
   });
 
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
