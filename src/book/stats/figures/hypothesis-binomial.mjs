@@ -1,14 +1,12 @@
 // Figures for the "Hypothesis tests with the binomial" topic page
 // (src/pages/courses/a-level-statistics/hypothesis-binomial.html).
 // Each is a bar chart of the distribution of X if the null hypothesis is true, drawn from n and p here, so a picture
-// cannot disagree with the working on the page. The bars in a critical region are hatched (a pattern, not only a
-// colour) and carry data-region="critical", and a "critical region" label sits above each part of the region. Each
-// description lists every bar's height to 4 decimal places and says which bars are hatched, so a reader who cannot see
-// the picture has the same data. The question figure's title and description never name the significance level.
-//
-// The figure library's distributionBars() has no way to mark some bars, so the hatching and the labels are added here
-// to its finished <svg> (a library option would be better: see the topic's report).
-import { distributionBars, HATCH_FILL, HATCH_STROKE } from '../figure-lib.mjs';
+// cannot disagree with the working on the page. The bars in a critical region are hatched by the figure library's
+// distributionBars({ highlight }) (a pattern, not only a colour; data-highlight="true"), and a "critical region" label
+// sits above each part of the region. Each description lists every bar's height to 4 decimal places and says which
+// bars are hatched, so a reader who cannot see the picture has the same data. The question figure's title and
+// description never name the significance level.
+import { distributionBars } from '../figure-lib.mjs';
 
 /** n choose r, multiplied up one factor at a time so it stays a whole number for the small n used here. */
 function choose(n, r) {
@@ -28,10 +26,10 @@ const listBars = (table) => table.map(([x, probability]) => `P(X = ${x}) is ${pr
 const LABEL_HALF_WIDTH = 86; // "critical region" at the small label size is about 170 units wide
 const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
-/** The position of every bar, read back from the drawn svg: x -> { left, top, width, bottom }. */
+/** The position of every bar, hatched or not, read back from the drawn svg: x -> { left, top, width, bottom }. */
 function barBoxes(svg) {
   const boxes = new Map();
-  for (const found of svg.matchAll(/<rect class="bar" data-x="(\d+)" data-p="[^"]*" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"\/>/g)) {
+  for (const found of svg.matchAll(/<rect class="bar(?:-hatch)?"[^>]* data-x="(\d+)" data-p="[^"]*" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"\/>/g)) {
     const [left, top, width, height] = found.slice(2).map(Number);
     boxes.set(Number(found[1]), { left, top, width, bottom: top + height });
   }
@@ -49,6 +47,7 @@ function regionChart(n, p, { regions, labelled, id, title, descStart }) {
   const hatched = regions.map(([from, to]) => (from === to ? `x = ${from}` : `x = ${from} to ${to}`)).join(', and ');
   const drawn = distributionBars({
     table,
+    highlight: table.map(([x]) => x).filter(inRegion),
     xlabel: 'Number of successes, x',
     id,
     title,
@@ -56,18 +55,12 @@ function regionChart(n, p, { regions, labelled, id, title, descStart }) {
   });
   const boxes = barBoxes(drawn);
   if (boxes.size !== n + 1) throw new Error(`${id}: expected ${n + 1} bars`);
-  // Keep the tick labels asked for, and drop the rest; mark the bars in the critical region.
-  const svg = drawn
-    .replace(/<text class="svg-t small" data-tick-x="(\d+)"[^>]*>[^<]*<\/text>/g, (whole, x) => (labelled.includes(Number(x)) ? whole : ''))
-    .replace(/<rect class="bar" data-x="(\d+)" /g, (whole, x) => (inRegion(Number(x)) ? `<rect class="bar" data-region="critical" data-x="${x}" ` : whole));
-  // A hatched copy of each critical bar, drawn over it.
-  const overlays = table.filter(([x]) => inRegion(x)).map(([x]) => {
-    const box = boxes.get(x);
-    return `<rect class="critical-hatch" data-x="${x}" x="${fmt(box.left)}" y="${fmt(box.top)}" width="${fmt(box.width)}" height="${fmt(box.bottom - box.top)}" fill="url(#${id}-hatch)"/>`;
-  });
+  // Keep the tick labels asked for, and drop the rest.
+  const svg = drawn.replace(/<text class="svg-t small" data-tick-x="(\d+)"[^>]*>[^<]*<\/text>/g, (whole, x) => (labelled.includes(Number(x)) ? whole : ''));
   // A "critical region" label above each part of the region, clear of every bar under it, with a line down to the
   // region when the label has to sit well above the region's own bars.
   // The horizontal axis runs along the bottom of the plot, from its left edge to its right edge.
+  const labels = [];
   const [plotLeft, plotRight] = /<line class="axis" x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"/.exec(drawn).slice(1).map(Number);
   const [lowest, highest] = [plotLeft + LABEL_HALF_WIDTH + 6, plotRight - LABEL_HALF_WIDTH];
   for (const [from, to] of regions) {
@@ -76,11 +69,10 @@ function regionChart(n, p, { regions, labelled, id, title, descStart }) {
     const under = [...boxes.values()].filter((box) => box.left + box.width >= centre - LABEL_HALF_WIDTH && box.left <= centre + LABEL_HALF_WIDTH);
     const baseline = Math.min(...under.map((box) => box.top)) - 14;
     const regionTop = Math.min(...table.filter(([x]) => x >= from && x <= to).map(([x]) => boxes.get(x).top));
-    overlays.push(`<text class="svg-t small" data-region-label="${from}-${to}" x="${fmt(centre)}" y="${fmt(baseline)}" text-anchor="middle">critical region</text>`);
-    if (regionTop - baseline > 60) overlays.push(`<line class="tick" x1="${fmt(regionCentre)}" y1="${fmt(baseline + 8)}" x2="${fmt(regionCentre)}" y2="${fmt(regionTop - 6)}"/>`);
+    labels.push(`<text class="svg-t small" data-region-label="${from}-${to}" x="${fmt(centre)}" y="${fmt(baseline)}" text-anchor="middle">critical region</text>`);
+    if (regionTop - baseline > 60) labels.push(`<line class="tick" x1="${fmt(regionCentre)}" y1="${fmt(baseline + 8)}" x2="${fmt(regionCentre)}" y2="${fmt(regionTop - 6)}"/>`);
   }
-  const pattern = `<pattern id="${id}-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="${HATCH_FILL}"/><line x1="0" y1="0" x2="0" y2="12" stroke="${HATCH_STROKE}" stroke-width="3"/></pattern>`;
-  return svg.replace('<defs>', `<defs>${pattern}`).replace('</svg>', `${overlays.join('')}</svg>`);
+  return svg.replace('</svg>', `${labels.join('')}</svg>`);
 }
 
 export const FIGURES = {

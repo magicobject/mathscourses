@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Hypothesis tests with the binomial</span></nav>
     {prereqs}
-    <div class="key"><p>This page builds on two topics in this course: <a href="binomial.html">The binomial distribution</a>, for {m:X~"~"~B(n, p)} and the binomial cumulative distribution function, and <a href="sampling.html">Populations and samples</a>, for using a sample to say something about a population. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on two topics in this course: <a href="binomial.html">The binomial distribution</a>, for {m:X sim B(n, p)} and the binomial cumulative distribution function, and <a href="sampling.html">Populations and samples</a>, for using a sample to say something about a population. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-hypotheses-and-the-language-of-a-test">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is AS content. Check your own board&rsquo;s specification.</p>
     <p><b>Calculator or by hand?</b> Every probability on this page comes from your own calculator&rsquo;s binomial cumulative distribution function (on many calculators it is labelled Binomial CD; on this page, the cumulative function). Each lesson says what to enter, what comes out, and how to write it down. The calculator on this page is a scientific one, with no binomial functions: use it for the subtractions.</p>
@@ -28,7 +28,7 @@
     <h2>Warm-up: what do you remember?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
     <div class="q" data-answers="0.1243" data-mode="value">
-      <p class="qtext">{m:X~"~"~B(14, 0.4)}. Find {m:P(X<=3)}, to 4 decimal places. Type the number only.</p>
+      <p class="qtext">{m:X sim B(14, 0.4)}. Find {m:P(X<=3)}, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>&ldquo;At most 3&rdquo; is a cumulative probability: 0, 1, 2 and 3 successes.</li><li>Use the cumulative function with {m:n=14}, {m:p=0.4}, up to 3.</li></ol>
       <ul class="wrong">
         <li data-if="0.0398">That is {m:P(X<=2)}. The value 3 is included in {m:X<=3}.</li>
@@ -37,7 +37,7 @@
       <div class="solution"><p>Cumulative function with {m:n=14}, {m:p=0.4}, up to 3: {m:P(X<=3)=0.124309}, which is 0.1243. (The Binomial distribution page, lesson 3.)</p></div>
     </div>
     <div class="q" data-answers="0.3402" data-mode="value">
-      <p class="qtext">{m:X~"~"~B(16, 0.3)}. Find {m:P(X>=6)}, to 4 decimal places. Type the number only.</p>
+      <p class="qtext">{m:X sim B(16, 0.3)}. Find {m:P(X>=6)}, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>The cumulative function gives &ldquo;at most&rdquo;. The complement of {m:X>=6} is {m:X<=5}.</li><li>{m:P(X>=6)=1-P(X<=5)}, and {m:P(X<=5)=0.659782}.</li></ol>
       <ul class="wrong">
         <li data-if="0.1753">That is {m:1-P(X<=6)}, which is {m:P(X>=7)}. The complement of {m:X>=6} ends at 5.</li>
@@ -57,7 +57,7 @@
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="10.5" data-mode="value">
-      <p class="qtext">{m:X~"~"~B(70, 0.15)}. Find the mean of {m:X}, exactly. Type the number only.</p>
+      <p class="qtext">{m:X sim B(70, 0.15)}. Find the mean of {m:X}, exactly. Type the number only.</p>
       <ol class="ladder"><li>The mean of a binomial distribution is {m:np}.</li><li>{m:70*0.15}.</li></ol>
       <ul class="wrong">
         <li data-if="10;11">You rounded. The mean is exactly {m:70*0.15=10.5}, and it need not be a whole number.</li>
@@ -87,15 +87,15 @@
   <div class="wrap narrow">
     <h2>1. Hypotheses and the language of a test</h2>
     <p><b>An example first.</b> A coin might be biased towards heads. You cannot flip it for ever, so you flip it 20 times and count the heads. Let {m:p} be the probability that the coin lands heads. If the coin is fair, {m:p=0.5}, and you would expect about {m:20*0.5=10} heads. Getting 11 or 12 heads would not be surprising, but 19 heads would be. A hypothesis test decides how many heads is too many to go on believing that the coin is fair.</p>
-    <p>The test starts by assuming that the coin is fair. That assumption is the <em>null hypothesis</em>, written {m:H_0}: {m:p=0.5} (read &ldquo;H nought&rdquo;). What you suspect is the <em>alternative hypothesis</em>, {m:H_1}: {m:p>0.5}. The number of heads, {m:X}, is the <em>test statistic</em>: the number from the sample that you use to decide. If {m:H_0} is true, {m:X~"~"~B(20, 0.5)}.</p>
-    <p>Before you flip, you also choose how unlikely a result must be before you reject {m:H_0}. This is the <em>significance level</em>, often 5%. A 5% level means: reject {m:H_0} only for the results that are least likely if {m:H_0} is true, with a total probability of at most 5%. So if the coin really is fair, the test wrongly rejects {m:H_0} with probability at most 0.05. The significance level is the largest probability of wrongly rejecting {m:H_0} that you will accept.</p>
+    <p>The test starts by assuming that the coin is fair. That assumption is the <em>null hypothesis</em>, written {m:H_0}: {m:p=0.5} (read &ldquo;H nought&rdquo;). What you suspect is the <em>alternative hypothesis</em>, {m:H_1}: {m:p>0.5}. The number of heads, {m:X}, is the <em>test statistic</em>: the number from the sample that you use to decide. If {m:H_0} is true, {m:X sim B(20, 0.5)}.</p>
+    <p>Before you flip, you also choose how unlikely a result must be before you reject {m:H_0}. This is the <em>significance level</em>, often 5%. A 5% level means: reject {m:H_0} only for the results most extreme in the direction of {m:H_1}, whose total probability, if {m:H_0} is true, is at most 5%. So if the coin really is fair, the test wrongly rejects {m:H_0} with probability at most 0.05. The significance level is the largest probability of wrongly rejecting {m:H_0} that you will accept.</p>
     <p><b>Population and sample.</b> The 20 flips are a sample. The population is every flip the coin could make, and {m:p} describes the population. The test uses the sample to make an inference about the population, as in Populations and samples.</p>
     <div class="key">
       <p><b>Key idea:</b> a hypothesis test about a probability or proportion {m:p} has</p>
       <ul class="tick">
         <li>a null hypothesis, {m:H_0}, that gives {m:p} a single value. The test assumes it is true;</li>
         <li>an alternative hypothesis, {m:H_1}, that says how {m:p} differs from that value: bigger or smaller for a <em>one-tailed test</em>, or not equal ({m:!=}) for a <em>two-tailed test</em>. Read it from the words: &ldquo;increased&rdquo; or &ldquo;more&rdquo; means bigger, &ldquo;decreased&rdquo; or &ldquo;fewer&rdquo; means smaller, and &ldquo;changed&rdquo; or &ldquo;different&rdquo;, with no direction, means not equal;</li>
-        <li>a test statistic {m:X}, the number of successes in the sample. If {m:H_0} is true, {m:X~"~"~B(n, p)} with the value of {m:p} from {m:H_0};</li>
+        <li>a test statistic {m:X}, the number of successes in the sample. If {m:H_0} is true, {m:X sim B(n, p)} with the value of {m:p} from {m:H_0};</li>
         <li>a significance level, chosen with the hypotheses before the data are collected.</li>
       </ul>
       <p>Both hypotheses are about {m:p}, the probability for the whole population. They never use {m:X} or a proportion from the sample.</p>
@@ -103,18 +103,18 @@
     <div class="worked">
       <h3>Worked example: a one-tailed test</h3>
       <p>Over a long period, 6% of the bolts made by a machine have been faulty. After a service, the manager believes that the proportion of faulty bolts has gone down. She will check a random sample of 50 bolts made after the service. Write down suitable hypotheses, and the distribution of the test statistic if {m:H_0} is true.</p>
-      <ol class="steps"><li>Let {m:p} be the probability that a bolt made after the service is faulty.</li><li>Until there is evidence of a change, assume there is none: {m:H_0}: {m:p=0.06}.</li><li>She believes the proportion has gone down: {m:H_1}: {m:p<0.06}. One direction, so the test is one-tailed.</li><li>{m:X} is the number of faulty bolts in the sample. If {m:H_0} is true, {m:X~"~"~B(50, 0.06)}.</li></ol>
+      <ol class="steps"><li>Let {m:p} be the probability that a bolt made after the service is faulty.</li><li>Until there is evidence of a change, assume there is none: {m:H_0}: {m:p=0.06}.</li><li>She believes the proportion has gone down: {m:H_1}: {m:p<0.06}. One direction, so the test is one-tailed.</li><li>{m:X} is the number of faulty bolts in the sample. If {m:H_0} is true, {m:X sim B(50, 0.06)}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a two-tailed test</h3>
       <p>A games club wants to know whether a dice is biased, either for or against six. They will roll it 30 times. Write down suitable hypotheses, and the distribution of the test statistic if {m:H_0} is true.</p>
-      <ol class="steps"><li>Let {m:p} be the probability that the dice shows a six.</li><li>A fair dice has {m:p=frac(1, 6)}, so {m:H_0}: {m:p=frac(1, 6)}.</li><li>&ldquo;Biased, either for or against&rdquo; has no direction: {m:H_1}: {m:p!=frac(1, 6)}. The test is two-tailed.</li><li>{m:X} is the number of sixes. If {m:H_0} is true, {m:X~"~"~B(30, frac(1, 6))}.</li></ol>
+      <ol class="steps"><li>Let {m:p} be the probability that the dice shows a six.</li><li>A fair dice has {m:p=frac(1, 6)}, so {m:H_0}: {m:p=frac(1, 6)}.</li><li>&ldquo;Biased, either for or against&rdquo; has no direction: {m:H_1}: {m:p!=frac(1, 6)}. The test is two-tailed.</li><li>{m:X} is the number of sixes. If {m:H_0} is true, {m:X sim B(30, frac(1, 6))}.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Over a long period, 35% of the calls to a helpline have lasted more than 10 minutes. After the helpline&rsquo;s website is improved, the manager thinks fewer calls will last that long. A random sample of 28 calls is taken, and {m:X} is the number that last more than 10 minutes.</p>
       <ol class="steps"><li>The null hypothesis gives the long-run proportion, written as a decimal: {m:H_0}: {m:p=}<span class="blank" data-answers="0.35">___</span>.</li><li>The manager expects fewer, so {m:H_1} says that {m:p} is less than that value: a one-tailed test.</li><li>If {m:H_0} is true, the mean of {m:X} is {m:np}, which is 28 times the value in {m:H_0}: <span class="blank" data-answers="9.8">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>35% is 0.35, so {m:H_0}: {m:p=0.35} and {m:H_1}: {m:p<0.35}. If {m:H_0} is true, {m:X~"~"~B(28, 0.35)}, with mean {m:28*0.35=9.8}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>35% is 0.35, so {m:H_0}: {m:p=0.35} and {m:H_1}: {m:p<0.35}. If {m:H_0} is true, {m:X sim B(28, 0.35)}, with mean {m:28*0.35=9.8}.</p></details>
     </div>
   </div>
 </section>
@@ -122,7 +122,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: hypotheses</h2>
     <div class="q" data-type="mc">
-      <p class="qtext">A bus company says that 85% of its buses arrive on time. A group of passengers thinks that fewer than this arrive on time. They will record whether each of 40 buses is on time. Which hypotheses should they test?</p>
+      <p class="qtext">A bus company says that 85% of its buses arrive on time. A group of passengers thinks that fewer than this arrive on time. They will record whether the bus is on time on a random sample of 40 journeys, on different days and routes. Which hypotheses should they test?</p>
       <ul class="options">
         <li data-correct>Null hypothesis {m:p=0.85}, alternative hypothesis {m:p<0.85}</li>
         <li data-why="The null hypothesis is the claim that is assumed true, and it gives p one value. The passengers doubt the claim, so it goes in the null hypothesis.">Null hypothesis {m:p<0.85}, alternative hypothesis {m:p=0.85}</li>
@@ -176,7 +176,7 @@
         <li data-why="The test rejects only when the result is unlikely if the null hypothesis is true. 5% is the most it can reject in that case, not a fixed share whatever the data.">The test rejects the null hypothesis 5% of the time, whatever the data</li>
       </ul>
       <ol class="ladder"><li>The significance level is chosen before the data. What does it control?</li><li>It is about rejecting the null hypothesis when it is true.</li></ol>
-      <div class="solution"><p>The test rejects {m:H_0} only for the least likely results if {m:H_0} is true, with a total probability of at most 5%. So when {m:H_0} is true, the chance of wrongly rejecting it is at most 0.05.</p></div>
+      <div class="solution"><p>The test rejects {m:H_0} only for the results most extreme in the direction of {m:H_1}, whose total probability, if {m:H_0} is true, is at most 5%. So when {m:H_0} is true, the chance of wrongly rejecting it is at most 0.05.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A caf&eacute; owner tests whether more than 30% of her customers order cake. She records what each of 45 customers orders. What is the test statistic?</p>
@@ -186,7 +186,7 @@
         <li data-why="0.3 is the value of p in the null hypothesis. The test statistic is what you count in the sample.">The number 0.3</li>
       </ul>
       <ol class="ladder"><li>The test statistic comes from the sample.</li><li>What does she count?</li></ol>
-      <div class="solution"><p>The test statistic is {m:X}, the number of the 45 customers who order cake. If {m:H_0} is true, {m:X~"~"~B(45, 0.3)}.</p></div>
+      <div class="solution"><p>The test statistic is {m:X}, the number of the 45 customers who order cake. If {m:H_0} is true, {m:X sim B(45, 0.3)}.</p></div>
     </div>
   </div>
 </section>
@@ -194,14 +194,14 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Testing with a p-value</h2>
-    <p><b>An example first.</b> Go back to the coin: {m:H_0}: {m:p=0.5}, {m:H_1}: {m:p>0.5}, at the 5% level, and {m:X~"~"~B(20, 0.5)} if {m:H_0} is true. You flip it 20 times and get 15 heads. Is that unusual for a fair coin?</p>
-    <p>Do not use {m:P(X=15)} on its own. With 20 flips, every single number of heads is fairly unlikely: even the most likely, 10, has {m:P(X=10)=0.176197}. What matters is how far the result is from what {m:H_0} predicts. So find the probability of 15 heads <em>or more</em>: a result at least as extreme as yours, in the direction of {m:H_1}.</p>
+    <p><b>An example first.</b> Go back to the coin: {m:H_0}: {m:p=0.5}, {m:H_1}: {m:p>0.5}, at the 5% level, and {m:X sim B(20, 0.5)} if {m:H_0} is true. You flip it 20 times and get 15 heads. Is that unusual for a fair coin?</p>
+    <p>Do not use {m:P(X=15)} on its own. With 20 flips, every single number of heads is fairly unlikely: even the most likely, 10, has only {m:P(X=10)=0.176197} (from the probability function with {m:n=20}, {m:p=0.5}, at 10). What matters is how far the result is from what {m:H_0} predicts. So find the probability of 15 heads <em>or more</em>: a result at least as extreme as yours, in the direction of {m:H_1}.</p>
     <p>{m:P(X>=15)=1-P(X<=14)=1-0.979305=0.020695}.</p>
     <p><b>On your calculator.</b> Use the cumulative function with {m:n=20}, {m:p=0.5} and the upper value 14, in the order your calculator asks for them. If it also asks for a lower value, enter 0. It shows 0.979305&hellip;: check yours gives that. A calculator that asks for a lower and an upper value can also find {m:P(X>=15)} in one step: lower value 15, upper value 20 shows 0.0206947&hellip;. Write your working as:</p>
-    <p>{m:X~"~"~B(20, 0.5)}, {m:P(X>=15)=1-P(X<=14)=0.0207} (4 d.p.)</p>
+    <p>{m:X sim B(20, 0.5)}, {m:P(X>=15)=1-P(X<=14)=0.0207} (4 d.p.)</p>
     <p>So if the coin were fair, a result this extreme would happen with probability 0.0207, about 2 times in 100. That is less than 0.05, so the result is <em>significant</em> at the 5% level, and you reject {m:H_0}. There is evidence at the 5% level to suggest that the coin is biased towards heads.</p>
     <div class="key">
-      <p><b>Key idea:</b> the <em>p-value</em> is the probability, if {m:H_0} is true, of a result at least as extreme as the one observed, in the direction of {m:H_1}. For an observed value {m:x}:</p>
+      <p><b>Key idea:</b> the <em>p-value</em> is the probability, if {m:H_0} is true, of a result at least as extreme as the one observed, in the direction of {m:H_1}. For a one-tailed test with observed value {m:x} (lesson 4 shows two-tailed tests):</p>
       <ul class="tick">
         <li>if {m:H_1} says {m:p} is bigger, the p-value is {m:P(X>=x)=1-P(X<=x-1)};</li>
         <li>if {m:H_1} says {m:p} is smaller, the p-value is {m:P(X<=x)}.</li>
@@ -211,19 +211,19 @@
     <div class="worked">
       <h3>Worked example: a result that is not significant</h3>
       <p>The bolts from lesson 1: {m:H_0}: {m:p=0.06} and {m:H_1}: {m:p<0.06}. In the random sample of 50 bolts, the manager finds 1 faulty bolt. Test, at the 5% level, whether the proportion of faulty bolts has gone down.</p>
-      <ol class="steps"><li>If {m:H_0} is true, {m:X~"~"~B(50, 0.06)}, and the observed value is 1.</li><li>{m:H_1} says smaller, so the p-value is {m:P(X<=1)}.</li><li>Cumulative function with {m:n=50}, {m:p=0.06}, up to 1: {m:P(X<=1)=0.190003}.</li><li>0.1900 is more than 0.05, so the result is not significant: do not reject {m:H_0}.</li></ol>
+      <ol class="steps"><li>If {m:H_0} is true, {m:X sim B(50, 0.06)}, and the observed value is 1.</li><li>{m:H_1} says smaller, so the p-value is {m:P(X<=1)}.</li><li>Cumulative function with {m:n=50}, {m:p=0.06}, up to 1: {m:P(X<=1)=0.190003}.</li><li>0.1900 is more than 0.05, so the result is not significant: do not reject {m:H_0}.</li></ol>
       <p>There is not enough evidence at the 5% level to suggest that the proportion of faulty bolts has gone down. One faulty bolt is fewer than the {m:50*0.06=3} expected, but a result this low would happen about 19% of the time with no change at all.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a significant result</h3>
       <p>An online shop has found that 25% of the visitors to one of its pages click on a link to a sale. After the page is redesigned, the shop thinks more visitors will click. In a random sample of 40 visitors to the new page, 16 click. Test, at the 5% level, whether the proportion who click has increased.</p>
-      <ol class="steps"><li>Let {m:p} be the probability that a visitor to the new page clicks. {m:H_0}: {m:p=0.25}, {m:H_1}: {m:p>0.25}.</li><li>If {m:H_0} is true, {m:X~"~"~B(40, 0.25)}. {m:H_1} says bigger, so the p-value is {m:P(X>=16)=1-P(X<=15)}.</li><li>Cumulative function with {m:n=40}, {m:p=0.25}, up to 15: {m:P(X<=15)=0.973755}, so {m:P(X>=16)=1-0.973755=0.026245}.</li><li>0.0262 is less than 0.05, so the result is significant: reject {m:H_0}.</li></ol>
+      <ol class="steps"><li>Let {m:p} be the probability that a visitor to the new page clicks. {m:H_0}: {m:p=0.25}, {m:H_1}: {m:p>0.25}.</li><li>If {m:H_0} is true, {m:X sim B(40, 0.25)}. {m:H_1} says bigger, so the p-value is {m:P(X>=16)=1-P(X<=15)}.</li><li>Cumulative function with {m:n=40}, {m:p=0.25}, up to 15: {m:P(X<=15)=0.973755}, so {m:P(X>=16)=1-0.973755=0.026245}.</li><li>0.0262 is less than 0.05, so the result is significant: reject {m:H_0}.</li></ol>
       <p>There is evidence at the 5% level to suggest that the proportion of visitors who click has increased.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Over a long period, 40% of the players of an online quiz have answered its last question correctly. The setters add a clue, and think more players will now answer it correctly. In a random sample of 30 players, 17 answer it correctly. Test, at the 5% level, whether the proportion has increased.</p>
-      <ol class="steps"><li>{m:H_0}: {m:p=0.4}, {m:H_1}: {m:p>0.4}, and if {m:H_0} is true, {m:X~"~"~B(30, 0.4)}.</li><li>The p-value is {m:P(X>=17)=1-P(X<=k)}, where {m:k=}<span class="blank" data-answers="16">___</span>.</li><li>The cumulative function gives {m:P(X<=16)=0.951888}. So the p-value is <span class="blank" data-answers="0.0481">___</span> to 4 decimal places.</li></ol>
+      <ol class="steps"><li>{m:H_0}: {m:p=0.4}, {m:H_1}: {m:p>0.4}, and if {m:H_0} is true, {m:X sim B(30, 0.4)}.</li><li>The p-value is {m:P(X>=17)=1-P(X<=k)}, where {m:k=}<span class="blank" data-answers="16">___</span>.</li><li>The cumulative function with {m:n=30}, {m:p=0.4}, up to your value of {m:k}, gives 0.951888. So the p-value is <span class="blank" data-answers="0.0481">___</span> to 4 decimal places.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:P(X>=17)=1-0.951888=0.048112}, which is 0.0481. That is less than 0.05, so reject {m:H_0}: there is evidence at the 5% level to suggest that more players now answer the last question correctly.</p></details>
     </div>
   </div>
@@ -232,7 +232,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: p-values</h2>
     <div class="q" data-answers="0.0596" data-mode="value">
-      <p class="qtext">{m:H_0}: {m:p=0.3} and {m:H_1}: {m:p>0.3}, and if {m:H_0} is true, {m:X~"~"~B(18, 0.3)}. The observed value is {m:x=9}. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <p class="qtext">{m:H_0}: {m:p=0.3} and {m:H_1}: {m:p>0.3}, and if {m:H_0} is true, {m:X sim B(18, 0.3)}. The observed value is {m:x=9}. Find the p-value, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:H_1} says bigger, so the p-value is {m:P(X>=9)}.</li><li>{m:P(X>=9)=1-P(X<=8)}, and {m:P(X<=8)=0.940414}.</li></ol>
       <ul class="wrong">
         <li data-if="0.021">That is {m:1-P(X<=9)}, which is {m:P(X>=10)}: it leaves out 9 itself. The p-value counts results at least as extreme as 9.</li>
@@ -243,7 +243,7 @@
     </div>
     <div class="q" data-answers="0.0575" data-mode="value">
       <p class="qtext">{m:H_0}: {m:p=0.4} and {m:H_1}: {m:p<0.4}. In 35 trials there are 9 successes. Find the p-value, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(35, 0.4)}. {m:H_1} says smaller, so the extreme results are the small ones.</li><li>The p-value is {m:P(X<=9)}: the cumulative function up to 9.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(35, 0.4)}. {m:H_1} says smaller, so the extreme results are the small ones.</li><li>The p-value is {m:P(X<=9)}: the cumulative function up to 9.</li></ol>
       <ul class="wrong">
         <li data-if="0.026">That is {m:P(X<=8)}, which leaves out 9, the value observed.</li>
         <li data-if="0.0316">That is {m:P(X=9)} only. Fewer successes than 9 are more extreme, so they count too.</li>
@@ -252,7 +252,7 @@
     </div>
     <div class="q" data-answers="0.0243" data-mode="value">
       <p class="qtext">A puzzle website says that 45% of its players solve the daily puzzle within five minutes. A blogger thinks the proportion is higher for players who practise. In a random sample of 22 such players, 15 solve it within five minutes. Find the p-value for a test of {m:H_0}: {m:p=0.45} against {m:H_1}: {m:p>0.45}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(22, 0.45)}, and the p-value is {m:P(X>=15)}.</li><li>{m:P(X>=15)=1-P(X<=14)}.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(22, 0.45)}, and the p-value is {m:P(X>=15)}.</li><li>{m:P(X>=15)=1-P(X<=14)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.008">That is {m:1-P(X<=15)}, which is {m:P(X>=16)}. The complement of {m:X>=15} ends at 14.</li>
         <li data-if="0.992">That is {m:P(X<=15)}. The p-value is the upper tail, from 15 up.</li>
@@ -277,10 +277,10 @@
         <li data-why="The alternative hypothesis says p is less than 0.3, so the extreme results are the small ones.">The probability that X is at least 5</li>
       </ul>
       <ol class="ladder"><li>Which direction does {m:H_1} point?</li><li>Results at least as extreme as 5, in that direction, are 5, 4, 3, 2, 1 and 0.</li></ol>
-      <div class="solution"><p>{m:H_1} says smaller, so the p-value is {m:P(X<=5)} with {m:X~"~"~B(28, 0.3)}.</p></div>
+      <div class="solution"><p>{m:H_1} says smaller, so the p-value is {m:P(X<=5)} with {m:X sim B(28, 0.3)}.</p></div>
     </div>
     <div class="q" data-answers="0.0382" data-mode="value">
-      <p class="qtext">{m:H_0}: {m:p=0.2} and {m:H_1}: {m:p<0.2}, and if {m:H_0} is true, {m:X~"~"~B(45, 0.2)}. The observed value is 4. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <p class="qtext">{m:H_0}: {m:p=0.2} and {m:H_1}: {m:p<0.2}, and if {m:H_0} is true, {m:X sim B(45, 0.2)}. The observed value is 4. Find the p-value, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:H_1} says smaller, so the p-value is {m:P(X<=4)}.</li><li>Cumulative function with {m:n=45}, {m:p=0.2}, up to 4.</li></ol>
       <ul class="wrong">
         <li data-if="0.0254">That is {m:P(X=4)} only. Fewer than 4 successes are more extreme, so add them in: use the cumulative function.</li>
@@ -315,29 +315,29 @@
     <p>If {m:H_0} is true, the probability that {m:X} lands in the critical region is 0.0207. This is the <em>actual significance level</em>: the true probability of rejecting {m:H_0} when it is true. It is below 5% because {m:X} takes only whole numbers, so the tail probabilities go up in steps, and none is exactly 0.05.</p>
     <p>The 15 heads from lesson 2 are in the critical region, so you reject {m:H_0}: the same decision as the p-value gave. The two methods always agree, because the p-value {m:P(X>=x)} is at most 0.05 exactly when {m:x} is in the critical region.</p>
     <div class="key">
-      <p><b>Key idea:</b> the <em>critical region</em> is the set of values of {m:X} that lead you to reject {m:H_0}. The <em>critical value</em> is the value at its edge, the first value in the region. The <em>acceptance region</em> is every other value.</p>
+      <p><b>Key idea:</b> the <em>critical region</em> is the set of values of {m:X} that lead you to reject {m:H_0}. The <em>critical value</em> is the value in the region next to the acceptance region: the first value of {m:X>=c}, or the last value of {m:X<=c}. The <em>acceptance region</em> is every other value. Its name is traditional: a value there means do not reject {m:H_0}, not that {m:H_0} is accepted as true.</p>
       <ul class="tick">
         <li>If {m:H_1} says bigger: the region is {m:X>=c}, where {m:c} is the smallest value with {m:P(X>=c)} at most the level.</li>
         <li>If {m:H_1} says smaller: the region is {m:X<=c}, where {m:c} is the largest value with {m:P(X<=c)} at most the level.</li>
         <li>The <em>actual significance level</em> is the probability of the critical region if {m:H_0} is true. It is at most the level.</li>
       </ul>
-      <p>Show the probabilities on both sides of the critical value: one at most the level, the next one above it. Some questions ask instead for the region whose probability is as close as possible to the level: always do what the question asks. Every question on this page asks for the probability to be at most the level.</p>
+      <p>Show the probabilities on both sides of the critical value: one at most the level, the next one above it. If a question asks instead for the region whose probability is as close as possible to the level, do what it asks, and check your own board&rsquo;s past papers. Every question on this page asks for the probability to be at most the level.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a lower critical region</h3>
       <p>In the past, 30% of the cars brought to a garage for a safety test have failed on their lights. The garage now reminds owners to check their lights before the test. A random sample of 25 cars is to be tested, and {m:X} is the number that fail on lights. Find the critical region for a test at the 10% level of whether the proportion has gone down, and its actual significance level.</p>
-      <ol class="steps"><li>{m:H_0}: {m:p=0.3}, {m:H_1}: {m:p<0.3}. If {m:H_0} is true, {m:X~"~"~B(25, 0.3)}.</li><li>{m:H_1} says smaller, so the region is {m:X<=c}. Cumulative function with {m:n=25}, {m:p=0.3}: {m:P(X<=4)=0.090472}, at most 0.1, and {m:P(X<=5)=0.193488}, more than 0.1.</li><li>So the critical region is {m:X<=4}, and the acceptance region is {m:X>=5}.</li><li>The actual significance level is {m:P(X<=4)=0.0905}, to 4 decimal places.</li></ol>
+      <ol class="steps"><li>{m:H_0}: {m:p=0.3}, {m:H_1}: {m:p<0.3}. If {m:H_0} is true, {m:X sim B(25, 0.3)}.</li><li>{m:H_1} says smaller, so the region is {m:X<=c}. Cumulative function with {m:n=25}, {m:p=0.3}: {m:P(X<=4)=0.090472}, at most 0.1, and {m:P(X<=5)=0.193488}, more than 0.1.</li><li>So the critical region is {m:X<=4}, and the acceptance region is {m:X>=5}.</li><li>The actual significance level is {m:P(X<=4)=0.0905}, to 4 decimal places.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: an upper critical region, then a decision</h3>
       <p>Records at a vet&rsquo;s clinic show that 35% of the dogs brought in are overweight. A nurse thinks the proportion is higher this year. She will check a random sample of 24 dogs. Find the critical region for a test at the 5% level. In the sample, 12 dogs are overweight. What should she conclude?</p>
-      <ol class="steps"><li>{m:H_0}: {m:p=0.35}, {m:H_1}: {m:p>0.35}. If {m:H_0} is true, {m:X~"~"~B(24, 0.35)}.</li><li>The region is {m:X>=c}. {m:P(X>=13)=1-P(X<=12)=1-0.957747=0.042253}, at most 0.05.</li><li>{m:P(X>=12)=1-P(X<=11)=1-0.905770=0.094230}, more than 0.05.</li><li>So the critical region is {m:X>=13}, with actual significance level 0.0423.</li><li>12 is not in the critical region, so do not reject {m:H_0}.</li></ol>
+      <ol class="steps"><li>{m:H_0}: {m:p=0.35}, {m:H_1}: {m:p>0.35}. If {m:H_0} is true, {m:X sim B(24, 0.35)}.</li><li>The region is {m:X>=c}. {m:P(X>=13)=1-P(X<=12)=1-0.957747=0.042253}, at most 0.05.</li><li>{m:P(X>=12)=1-P(X<=11)=1-0.905770=0.094230}, more than 0.05.</li><li>So the critical region is {m:X>=13}, with actual significance level 0.0423.</li><li>12 is not in the critical region, so do not reject {m:H_0}.</li></ol>
       <p>There is not enough evidence at the 5% level to suggest that the proportion of overweight dogs has increased.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>A survey company has found that 15% of the people it phones agree to answer its questions. It tries a new opening script, and thinks more people will agree. It will phone a random sample of 40 people. Find the critical region for a test at the 5% level, and its actual significance level.</p>
-      <ol class="steps"><li>{m:H_1}: {m:p>0.15}, so the region is {m:X>=c}, and if {m:H_0} is true, {m:X~"~"~B(40, 0.15)}.</li><li>The cumulative function gives {m:P(X<=9)=0.932780} and {m:P(X<=10)=0.970079}.</li><li>{m:1-0.932780=0.067220}, more than 0.05, so 10 is not in the region. The critical value is {m:c=}<span class="blank" data-answers="11">___</span>.</li><li>The actual significance level is {m:1-P(X<=10)=}<span class="blank" data-answers="0.0299">___</span> to 4 decimal places.</li></ol>
+      <ol class="steps"><li>{m:H_1}: {m:p>0.15}, so the region is {m:X>=c}, and if {m:H_0} is true, {m:X sim B(40, 0.15)}.</li><li>The cumulative function gives {m:P(X<=9)=0.932780} and {m:P(X<=10)=0.970079}.</li><li>{m:P(X>=10)=1-0.932780=0.067220}, more than 0.05, so 10 is not in the region. Use the other value to test the next value up. The critical value is {m:c=}<span class="blank" data-answers="11">___</span>.</li><li>The actual significance level is the probability of the critical region: <span class="blank" data-answers="0.0299">___</span> to 4 decimal places.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:P(X>=11)=1-0.970079=0.029921}, at most 0.05, and {m:P(X>=10)=0.067220} is more. So the critical region is {m:X>=11}, with actual significance level 0.0299.</p></details>
     </div>
   </div>
@@ -346,7 +346,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: critical regions</h2>
     <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">{m:H_0}: {m:p=0.4} and {m:H_1}: {m:p>0.4}, and if {m:H_0} is true, {m:X~"~"~B(15, 0.4)}. The test is at the 5% level, and its critical region is {m:X>=c}. Find {m:c}, as a whole number. Type the number only.</p>
+      <p class="qtext">{m:H_0}: {m:p=0.4} and {m:H_1}: {m:p>0.4}, and if {m:H_0} is true, {m:X sim B(15, 0.4)}. The test is at the 5% level, and its critical region is {m:X>=c}. Find {m:c}, as a whole number. Type the number only.</p>
       <ol class="ladder"><li>Find the smallest {m:c} with {m:P(X>=c)} at most 0.05.</li><li>Try {m:P(X>=9)=1-P(X<=8)} and {m:P(X>=10)=1-P(X<=9)}.</li></ol>
       <ul class="wrong">
         <li data-if="9">{m:P(X>=9)=0.095047}, which is more than 0.05, so 9 is not in the critical region.</li>
@@ -356,7 +356,7 @@
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">{m:H_0}: {m:p=0.35} and {m:H_1}: {m:p<0.35}, with 40 trials. The test is at the 1% level, and its critical region is {m:X<=c}. Find {m:c}, as a whole number. Type the number only.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(40, 0.35)}. Find the largest {m:c} with {m:P(X<=c)} at most 0.01.</li><li>Try {m:P(X<=6)} and {m:P(X<=7)}.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(40, 0.35)}. Find the largest {m:c} with {m:P(X<=c)} at most 0.01.</li><li>Try {m:P(X<=6)} and {m:P(X<=7)}.</li></ol>
       <ul class="wrong">
         <li data-if="7">{m:P(X<=7)=0.012401}, which is more than 0.01, so 7 is not in the critical region.</li>
         <li data-if="5">{m:P(X<=6)=0.004363} is still at most 0.01, so 6 is in the critical region too. Take the largest value that works.</li>
@@ -365,7 +365,7 @@
     </div>
     <div class="q" data-answers="0.0916" data-mode="value">
       <p class="qtext">{m:H_0}: {m:p=0.3} and {m:H_1}: {m:p>0.3}, with 22 trials, at the 10% level. Find the actual significance level of the test, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>First find the critical region {m:X>=c}, with {m:X~"~"~B(22, 0.3)}.</li><li>{m:P(X>=10)=1-P(X<=9)} and {m:P(X>=9)=1-P(X<=8)}: which is at most 0.1?</li></ol>
+      <ol class="ladder"><li>First find the critical region {m:X>=c}, with {m:X sim B(22, 0.3)}.</li><li>{m:P(X>=10)=1-P(X<=9)} and {m:P(X>=9)=1-P(X<=8)}: which is at most 0.1?</li></ol>
       <ul class="wrong">
         <li data-if="0.1865">That is {m:P(X>=9)}, which is more than 0.1, so 9 is not in the critical region.</li>
         <li data-if="0.0387">That is {m:P(X>=11)}. But {m:P(X>=10)} is also at most 0.1, so 10 is in the critical region too.</li>
@@ -394,7 +394,7 @@
     </div>
     <div class="q" data-answers="16" data-mode="value">
       <p class="qtext">In the past, 45% of the members of a large sports club have paid for the year in one go. The club thinks fewer will do so after a price rise. It will ask a random sample of 50 members. The critical region for a test at the 5% level is {m:X<=c}. Find {m:c}, as a whole number. Type the number only.</p>
-      <ol class="ladder"><li>{m:H_0}: {m:p=0.45}, {m:H_1}: {m:p<0.45}, and {m:X~"~"~B(50, 0.45)} if {m:H_0} is true.</li><li>Find the largest {m:c} with {m:P(X<=c)} at most 0.05: try 16 and 17.</li></ol>
+      <ol class="ladder"><li>{m:H_0}: {m:p=0.45}, {m:H_1}: {m:p<0.45}, and {m:X sim B(50, 0.45)} if {m:H_0} is true.</li><li>Find the largest {m:c} with {m:P(X<=c)} at most 0.05: try 16 and 17.</li></ol>
       <ul class="wrong">
         <li data-if="17">{m:P(X<=17)=0.076530}, which is more than 0.05, so 17 is not in the critical region.</li>
         <li data-if="15">{m:P(X<=16)=0.042653} is still at most 0.05, so 16 is in the critical region too.</li>
@@ -419,7 +419,7 @@
         <li data-why="At 5%, the probability that X is at least 7, 0.0386, is also at most 0.05, so the region would start at 7.">The 5% level</li>
         <li data-why="At 10%, the region would start at 7 too: P(X at least 7) is 0.0386, at most 0.1, and P(X at least 6) is 0.1178, more than 0.1.">The 10% level</li>
       </ul>
-      <ol class="ladder"><li>The hatched bars are 8 to 12. Add their heights, and the height of the bar at 7.</li><li>The region is the largest one whose probability is at most the level.</li></ol>
+      <ol class="ladder"><li>The hatched bars are 8 to 12. Use the cumulative function with {m:n=12}, {m:p=0.3} to find {m:P(X>=8)} and {m:P(X>=7)}.</li><li>The region is the largest one whose probability is at most the level.</li></ol>
       <div class="solution"><p>From the cumulative function with {m:n=12}, {m:p=0.3}: {m:P(X>=8)=1-P(X<=7)=0.009489}, and {m:P(X>=7)=1-P(X<=6)=0.038601}. At the 1% level, 8 is in the region and 7 is not, so the region is {m:X>=8}, as shown. At 5% or 10%, the region would be {m:X>=7}.</p></div>
     </div>
   </div>
@@ -428,9 +428,9 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Two-tailed tests</h2>
-    <p><b>An example first.</b> The games club from lesson 1 tests {m:H_0}: {m:p=frac(1, 6)} against {m:H_1}: {m:p!=frac(1, 6)}, with 30 rolls, at the 10% level. Too few sixes and too many sixes are both evidence against {m:H_0}, so the critical region has two parts, one in each tail. Split the level in half: 5% in each tail.</p>
+    <p><b>An example first.</b> The games club from lesson 1 tests {m:H_0}: {m:p=frac(1, 6)} against {m:H_1}: {m:p!=frac(1, 6)}, with 30 rolls, at the 10% level. Too few sixes and too many sixes are both evidence against {m:H_0}, so the critical region has two parts, one in each tail. Split the level in half: 5% in each tail. Rejecting in the lower tail and rejecting in the upper tail are two ways to reject a true {m:H_0}, and their probabilities add, so halving keeps the total at most 10% (see Why it works, below).</p>
     <ul class="tick">
-      <li>Lower tail: {m:P(X<=1)=0.029489}, at most 0.05, and {m:P(X<=2)=0.102790}, more than 0.05. So {m:X<=1}.</li>
+      <li>Lower tail, from the cumulative function with {m:n=30}, {m:p=frac(1, 6)}: {m:P(X<=1)=0.029489}, at most 0.05, and {m:P(X<=2)=0.102790}, more than 0.05. So {m:X<=1}.</li>
       <li>Upper tail: {m:P(X>=10)=1-P(X<=9)=1-0.980294=0.019706}, at most 0.05, and {m:P(X>=9)=1-P(X<=8)=1-0.949434=0.050566}, more than 0.05. So {m:X>=10}.</li>
     </ul>
     <p>The critical region is {m:X<=1} or {m:X>=10}. The actual significance level is the probability of both parts: {m:0.029489+0.019706=0.049195}, which is 0.0492.</p>
@@ -447,19 +447,19 @@
     <div class="worked">
       <h3>Worked example: a two-tailed test with a p-value</h3>
       <p>A cereal maker says that 45% of the people who buy its cereal choose the large box. A shop manager thinks the proportion at her shop is different. In a random sample of 25 people who buy the cereal at her shop, 6 choose the large box. Test, at the 5% level, whether the proportion is different.</p>
-      <ol class="steps"><li>{m:H_0}: {m:p=0.45}, {m:H_1}: {m:p!=0.45}: two-tailed, so half the level, 0.025, goes in each tail.</li><li>If {m:H_0} is true, {m:X~"~"~B(25, 0.45)}, with mean {m:25*0.45=11.25}. 6 is below the mean, so find the lower tail.</li><li>Cumulative function with {m:n=25}, {m:p=0.45}, up to 6: {m:P(X<=6)=0.025754}.</li><li>0.0258 is more than 0.025, so the result is not significant: do not reject {m:H_0}.</li></ol>
+      <ol class="steps"><li>{m:H_0}: {m:p=0.45}, {m:H_1}: {m:p!=0.45}: two-tailed, so half the level, 0.025, goes in each tail.</li><li>If {m:H_0} is true, {m:X sim B(25, 0.45)}, with mean {m:25*0.45=11.25}. 6 is below the mean, so find the lower tail.</li><li>Cumulative function with {m:n=25}, {m:p=0.45}, up to 6: {m:P(X<=6)=0.025754}.</li><li>0.0258 is more than 0.025, so the result is not significant: do not reject {m:H_0}.</li></ol>
       <p>There is not enough evidence at the 5% level to suggest that the proportion choosing the large box at her shop is different from 45%. Notice that a one-tailed test of {m:p<0.45} at 5% would have rejected {m:H_0}: a two-tailed test needs stronger evidence in each tail.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a two-tailed critical region</h3>
       <p>The makers of a computer game say that each treasure chest in it holds a prize with probability 0.6, independently of the other chests. A player wants to test whether the probability is different. She will open 32 chests. Find the critical region for a test at the 5% level, and its actual significance level.</p>
-      <ol class="steps"><li>{m:H_0}: {m:p=0.6}, {m:H_1}: {m:p!=0.6}, and if {m:H_0} is true, {m:X~"~"~B(32, 0.6)}. Each tail gets 0.025.</li><li>Lower tail: {m:P(X<=13)=0.020882}, at most 0.025, and {m:P(X<=14)=0.046269}, more than 0.025. So {m:X<=13}.</li><li>Upper tail: {m:P(X>=25)=1-P(X<=24)=1-0.975178=0.024822}, at most 0.025, and {m:P(X>=24)=1-P(X<=23)=1-0.942515=0.057485}, more. So {m:X>=25}.</li><li>The critical region is {m:X<=13} or {m:X>=25}. The actual significance level is {m:0.020882+0.024822=0.045704}, which is 0.0457.</li></ol>
+      <ol class="steps"><li>{m:H_0}: {m:p=0.6}, {m:H_1}: {m:p!=0.6}, and if {m:H_0} is true, {m:X sim B(32, 0.6)}. Each tail gets 0.025.</li><li>Lower tail: {m:P(X<=13)=0.020882}, at most 0.025, and {m:P(X<=14)=0.046269}, more than 0.025. So {m:X<=13}.</li><li>Upper tail: {m:P(X>=25)=1-P(X<=24)=1-0.975178=0.024822}, at most 0.025, and {m:P(X>=24)=1-P(X<=23)=1-0.942515=0.057485}, more. So {m:X>=25}.</li><li>The critical region is {m:X<=13} or {m:X>=25}. The actual significance level is {m:0.020882+0.024822=0.045704}, which is 0.0457.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>A school&rsquo;s records suggest that 30% of its students walk to school. A new head teacher thinks the proportion has changed. In a random sample of 36 students, 17 walk to school. Test, at the 5% level, whether the proportion has changed.</p>
-      <ol class="steps"><li>{m:H_0}: {m:p=0.3}, {m:H_1}: {m:p!=0.3}, and if {m:H_0} is true, {m:X~"~"~B(36, 0.3)}. The test is two-tailed, so compare with half the level, written as a decimal: <span class="blank" data-answers="0.025">___</span>.</li><li>The mean is {m:36*0.3=10.8}, and 17 is above it, so use the upper tail. The cumulative function gives {m:P(X<=16)=0.978063}, so {m:P(X>=17)=}<span class="blank" data-answers="0.0219">___</span> to 4 decimal places.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>Half of 5% is 2.5%, or 0.025. {m:P(X>=17)=1-0.978063=0.021937}, which is 0.0219. That is less than 0.025, so reject {m:H_0}: there is evidence at the 5% level to suggest that the proportion of students who walk to school has changed.</p></details>
+      <ol class="steps"><li>{m:H_0}: {m:p=0.3}, {m:H_1}: {m:p!=0.3}, and if {m:H_0} is true, {m:X sim B(36, 0.3)}. The test is two-tailed, so compare the tail with half the level, 0.025.</li><li>The mean is {m:36*0.3=}<span class="blank" data-answers="10.8">___</span>, and 17 is above it, so use the upper tail. The cumulative function gives {m:P(X<=16)=0.978063}, so {m:P(X>=17)=}<span class="blank" data-answers="0.0219">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The mean is {m:36*0.3=10.8}. {m:P(X>=17)=1-0.978063=0.021937}, which is 0.0219. That is less than 0.025, so reject {m:H_0}: there is evidence at the 5% level to suggest that the proportion of students who walk to school has changed.</p></details>
     </div>
   </div>
 </section>
@@ -473,12 +473,12 @@
         <li data-why="P(X at most 4) is 0.0384, more than 0.025. Each tail gets half of 5%, not all of it.">X is at most 4, or at least 12</li>
         <li data-why="P(X at most 3) is 0.0106, which is at most 0.025, so 3 belongs in the region. By symmetry, so does 13.">X is at most 2, or at least 14</li>
       </ul>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(16, 0.5)}. Each tail gets 0.025.</li><li>Try {m:P(X<=3)} and {m:P(X<=4)}. With {m:p=0.5}, the upper tail mirrors the lower one.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(16, 0.5)}. Each tail gets 0.025.</li><li>Try {m:P(X<=3)} and {m:P(X<=4)}. With {m:p=0.5}, the upper tail mirrors the lower one.</li></ol>
       <div class="solution"><p>{m:P(X<=3)=0.010635}, at most 0.025, and {m:P(X<=4)=0.038406}, more. With {m:p=0.5} the distribution is symmetrical, so {m:P(X>=13)=0.010635} and {m:P(X>=12)=0.038406}. The critical region is {m:X<=3} or {m:X>=13}.</p></div>
     </div>
     <div class="q" data-answers="2 and 12" data-mode="value">
       <p class="qtext">{m:H_0}: {m:p=0.2} and {m:H_1}: {m:p!=0.2}, with 35 trials, at the 10% level. The critical region is {m:X<=a} or {m:X>=b}. Find {m:a} and {m:b}, as whole numbers. Type the two numbers, the smaller first, like <span class="typed">3 and 15</span>.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(35, 0.2)}. Each tail gets half of 10%.</li><li>Find the largest {m:a} with {m:P(X<=a)} at most 0.05, and the smallest {m:b} with {m:P(X>=b)} at most 0.05.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(35, 0.2)}. Each tail gets half of 10%.</li><li>Find the largest {m:a} with {m:P(X<=a)} at most 0.05, and the smallest {m:b} with {m:P(X>=b)} at most 0.05.</li></ol>
       <ul class="wrong">
         <li data-if="2 and 13">13 is the upper critical value at the 5% level. At 10%, each tail gets 0.05, and {m:P(X>=12)=0.034357} is at most 0.05.</li>
         <li data-if="3 and 11">You put 10% in each tail. A two-tailed test at 10% puts 0.05 in each: {m:P(X<=3)=0.060524} is more than 0.05.</li>
@@ -487,7 +487,7 @@
     </div>
     <div class="q" data-answers="0.0872" data-mode="value">
       <p class="qtext">{m:H_0}: {m:p=0.5} and {m:H_1}: {m:p!=0.5}, with 28 trials, at the 10% level. Find the actual significance level of the test, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(28, 0.5)}. Find both parts of the critical region, with 0.05 in each tail.</li><li>{m:P(X<=9)=0.043579}. With {m:p=0.5}, the upper tail mirrors the lower one.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(28, 0.5)}. Find both parts of the critical region, with 0.05 in each tail.</li><li>{m:P(X<=9)=0.043579}. With {m:p=0.5}, the upper tail mirrors the lower one.</li></ol>
       <ul class="wrong">
         <li data-if="0.0436">That is one tail only. Add the probabilities of both parts of the critical region.</li>
       </ul>
@@ -495,7 +495,7 @@
     </div>
     <div class="q" data-answers="0.0478" data-mode="value">
       <p class="qtext">{m:H_0}: {m:p=0.3} and {m:H_1}: {m:p!=0.3}. In 50 trials there are 21 successes. Find the tail probability that you compare with half the significance level, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(50, 0.3)}, with mean {m:50*0.3=15}. Is 21 above or below it?</li><li>21 is above the mean, so find {m:P(X>=21)=1-P(X<=20)}.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(50, 0.3)}, with mean {m:50*0.3=15}. Is 21 above or below it?</li><li>21 is above the mean, so find {m:P(X>=21)=1-P(X<=20)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.0251">That is {m:1-P(X<=21)}, which is {m:P(X>=22)}: it leaves out 21, the value observed.</li>
         <li data-if="0.9522">That is {m:P(X<=20)}. 21 is above the mean, so the tail is the upper one: take this away from 1.</li>
@@ -510,7 +510,7 @@
         <li data-why="Doubling is a fair method, but double 0.0411 is 0.0822, which is more than 0.05: that means do not reject.">Reject the null hypothesis, because double 0.0411 is 0.0822</li>
       </ul>
       <ol class="ladder"><li>What is half of 5%, as a decimal?</li><li>Is 0.0411 at most 0.025?</li></ol>
-      <div class="solution"><p>If {m:H_0} is true, {m:X~"~"~B(23, 0.55)} and {m:P(X<=8)=0.041122}. Half the level is 0.025, and 0.0411 is more, so do not reject {m:H_0}.</p></div>
+      <div class="solution"><p>If {m:H_0} is true, {m:X sim B(23, 0.55)} and {m:P(X<=8)=0.041122}. Half the level is 0.025, and 0.0411 is more, so do not reject {m:H_0}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">{m:H_0}: {m:p=0.25} and {m:H_1}: {m:p!=0.25}, with 48 trials. The observed value is 8. Which probability do you find?</p>
@@ -538,30 +538,30 @@
 <section>
   <div class="wrap narrow">
     <h2>5. A full test, and the conclusion in context</h2>
-    <p>Every test follows the same steps, whichever method you use. Write each one down: in an exam, there are marks for each.</p>
+    <p>Every test follows the same steps, whichever method you use. Write each one down.</p>
     <div class="key">
       <p><b>Key idea:</b> the steps of a hypothesis test.</p>
       <ol>
         <li>Say what {m:p} is in the context, and state {m:H_0}, {m:H_1} and the significance level.</li>
-        <li>Give the distribution of {m:X} if {m:H_0} is true: {m:X~"~"~B(n, p)}.</li>
+        <li>Give the distribution of {m:X} if {m:H_0} is true: {m:X sim B(n, p)}.</li>
         <li>Find the p-value, or the critical region.</li>
-        <li>Compare: if the p-value is at most the level, or {m:x} is in the critical region, reject {m:H_0}. Otherwise, do not reject {m:H_0}.</li>
+        <li>Compare: if the p-value is at most the level (in a two-tailed test, compare the tail with half the level), or {m:x} is in the critical region, reject {m:H_0}. Otherwise, do not reject {m:H_0}.</li>
         <li>Write a conclusion in the context, which does not claim more than the evidence shows.</li>
       </ol>
     </div>
     <p><b>The conclusion.</b> A test uses one sample, so it can give evidence, but never proof. Start the conclusion with &ldquo;There is evidence at the 5% level to suggest that&rdquo; or &ldquo;There is not enough evidence at the 5% level to suggest that&rdquo;, and finish the sentence with the claim, in the words of the context. Do not write that {m:H_1} is proved, or that {m:H_0} is true or accepted: not rejecting {m:H_0} means only that the sample is not unusual enough to doubt it.</p>
     <p><b>What the significance level means.</b> If {m:H_0} is true, the test rejects {m:H_0} with probability equal to the actual significance level, which is at most the stated level. A smaller level, such as 1%, makes that mistake less likely, but needs stronger evidence to reject {m:H_0}.</p>
-    <p><b>What this course does not need.</b> This page always uses the exact binomial distribution. OCR A and OCR MEI do not use a normal approximation inside a binomial test. Type I and Type II errors (the names for wrong decisions, and their probabilities) are not part of the A-level Mathematics content every board shares, and Edexcel leaves them out. Check your own board&rsquo;s specification.</p>
+    <p><b>What this course does not need.</b> This page always uses the exact binomial distribution. OCR A and OCR MEI do not use a normal approximation inside a binomial test. Type I and Type II errors (the names for wrong decisions, and their probabilities) are not part of the A-level Mathematics content every board shares. Edexcel&rsquo;s specification leaves out Type I errors. For Type II errors, and for the other boards, check your own board&rsquo;s specification.</p>
     <div class="worked">
       <h3>Worked example: a full test, written out</h3>
       <p>A battery maker says that 80% of its batteries last at least 300 hours. A tester thinks the proportion is lower. In a random sample of 40 of the maker&rsquo;s batteries, 27 last at least 300 hours. Carry out a test at the 5% level.</p>
-      <ol class="steps"><li>Let {m:p} be the probability that one of the maker&rsquo;s batteries lasts at least 300 hours. {m:H_0}: {m:p=0.8}, {m:H_1}: {m:p<0.8}, at the 5% level.</li><li>{m:X} is the number of the 40 that last at least 300 hours. If {m:H_0} is true, {m:X~"~"~B(40, 0.8)}.</li><li>{m:H_1} says smaller, so the p-value is {m:P(X<=27)}. Cumulative function with {m:n=40}, {m:p=0.8}, up to 27: {m:P(X<=27)=0.043242}.</li><li>0.0432 is less than 0.05: the result is significant, so reject {m:H_0}.</li><li>There is evidence at the 5% level to suggest that fewer than 80% of the maker&rsquo;s batteries last at least 300 hours.</li></ol>
+      <ol class="steps"><li>Let {m:p} be the probability that one of the maker&rsquo;s batteries lasts at least 300 hours. {m:H_0}: {m:p=0.8}, {m:H_1}: {m:p<0.8}, at the 5% level.</li><li>{m:X} is the number of the 40 that last at least 300 hours. If {m:H_0} is true, {m:X sim B(40, 0.8)}.</li><li>{m:H_1} says smaller, so the p-value is {m:P(X<=27)}. Cumulative function with {m:n=40}, {m:p=0.8}, up to 27: {m:P(X<=27)=0.043242}.</li><li>0.0432 is less than 0.05: the result is significant, so reject {m:H_0}.</li><li>There is evidence at the 5% level to suggest that fewer than 80% of the maker&rsquo;s batteries last at least 300 hours.</li></ol>
       <p>Notice what the conclusion does not say: it does not say the maker&rsquo;s claim is false, only that this sample is evidence against it.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>An office printer has jammed on 8% of print jobs. After a change of paper, the office manager thinks it jams more often. She records a random sample of 60 print jobs, and the printer jams on 10 of them. Test, at the 5% level, using a critical region.</p>
-      <ol class="steps"><li>{m:H_0}: {m:p=0.08}, {m:H_1}: {m:p>0.08}, and if {m:H_0} is true, {m:X~"~"~B(60, 0.08)}. The critical region is {m:X>=c}.</li><li>The cumulative function gives {m:P(X<=7)=0.895559} and {m:P(X<=8)=0.951754}. {m:1-0.895559=0.104441} is more than 0.05, so 8 is not in the region, and the critical value is {m:c=}<span class="blank" data-answers="9">___</span>.</li><li>The actual significance level is {m:1-P(X<=8)=}<span class="blank" data-answers="0.0482">___</span> to 4 decimal places.</li><li>10 is in the critical region, so reject {m:H_0}.</li></ol>
+      <ol class="steps"><li>{m:H_0}: {m:p=0.08}, {m:H_1}: {m:p>0.08}, and if {m:H_0} is true, {m:X sim B(60, 0.08)}. The critical region is {m:X>=c}.</li><li>The cumulative function gives {m:P(X<=7)=0.895559} and {m:P(X<=8)=0.951754}. {m:P(X>=8)=1-0.895559=0.104441} is more than 0.05, so 8 is not in the region. Use the other value to test the next value up: the critical value is {m:c=}<span class="blank" data-answers="9">___</span>.</li><li>The actual significance level is the probability of the critical region: <span class="blank" data-answers="0.0482">___</span> to 4 decimal places.</li><li>Is 10 in the critical region? Then decide.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:P(X>=9)=1-0.951754=0.048246}, at most 0.05, so the critical region is {m:X>=9}, with actual significance level 0.0482. 10 is in it: there is evidence at the 5% level to suggest that the printer jams on more than 8% of print jobs with the new paper.</p></details>
     </div>
   </div>
@@ -591,7 +591,7 @@
     </div>
     <div class="q" data-answers="0.0524" data-mode="value">
       <p class="qtext">A machine has overfilled 10% of the bags of rice it fills. After an adjustment, the manager thinks it overfills fewer bags. In a random sample of 45 bags, 1 is overfilled. Find the p-value for a test of {m:H_0}: {m:p=0.1} against {m:H_1}: {m:p<0.1}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(45, 0.1)}. {m:H_1} says smaller.</li><li>The p-value is {m:P(X<=1)}.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(45, 0.1)}. {m:H_1} says smaller.</li><li>The p-value is {m:P(X<=1)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.0436">That is {m:P(X=1)} only. No overfilled bags at all is more extreme, so it counts too.</li>
         <li data-if="0.0087">That is {m:P(X=0)}, which leaves out 1, the value observed.</li>
@@ -600,7 +600,7 @@
     </div>
     <div class="q" data-answers="0.0287" data-mode="value">
       <p class="qtext">A test of {m:H_0}: {m:p=0.25} against {m:H_1}: {m:p>0.25} uses 19 trials and the critical region {m:X>=9}. If {m:H_0} is true, find the probability that the test rejects {m:H_0}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>The test rejects {m:H_0} when {m:X} is in the critical region. If {m:H_0} is true, {m:X~"~"~B(19, 0.25)}.</li><li>{m:P(X>=9)=1-P(X<=8)}.</li></ol>
+      <ol class="ladder"><li>The test rejects {m:H_0} when {m:X} is in the critical region. If {m:H_0} is true, {m:X sim B(19, 0.25)}.</li><li>{m:P(X>=9)=1-P(X<=8)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.0089">That is {m:1-P(X<=9)}, which is {m:P(X>=10)}: it leaves out 9, which is in the critical region.</li>
         <li data-if="0.0198">That is {m:P(X=9)} only. The critical region is 9 and every value above it.</li>
@@ -631,7 +631,7 @@
     <div class="worked">
       <h3>Worked example: the levels at which a result is significant</h3>
       <p>In a test of {m:H_0}: {m:p=0.35} against {m:H_1}: {m:p>0.35} with 33 trials, the observed value is 17. At which of the levels 1%, 2.5%, 5% and 10% is the result significant?</p>
-      <ol class="steps"><li>If {m:H_0} is true, {m:X~"~"~B(33, 0.35)}. The p-value is {m:P(X>=17)=1-P(X<=16)=1-0.962271=0.037729}.</li><li>The result is significant at a level when 0.0377 is at most that level: at 5% and 10%.</li><li>It is not significant at 1% or 2.5%.</li></ol>
+      <ol class="steps"><li>If {m:H_0} is true, {m:X sim B(33, 0.35)}. The p-value is {m:P(X>=17)=1-P(X<=16)=1-0.962271=0.037729}.</li><li>The result is significant at a level when 0.0377 is at most that level: at 5% and 10%.</li><li>It is not significant at 1% or 2.5%.</li></ol>
       <p>The p-value is the smallest level at which the result would be significant.</p>
     </div>
     <div class="worked">
@@ -640,11 +640,19 @@
       <ol class="steps"><li>{m:H_0}: {m:p=0.3}, {m:H_1}: {m:p<0.3}. The most extreme result is that no phone comes back: {m:P(X=0)=0.7^n}.</li><li>The test can reject {m:H_0} only if even this result is significant: {m:0.7^n} at most 0.05.</li><li>Try values: {m:0.7^8=0.057648}, more than 0.05. {m:0.7^9=0.040354}, at most 0.05.</li></ol>
       <p>So the smallest sample is 9 phones. With 8 or fewer, even no phones coming back would not be significant.</p>
     </div>
+    <div class="key">
+      <p><b>Key idea:</b> the test can reject {m:H_0} only once its most extreme result is significant.</p>
+      <ul class="tick">
+        <li>If {m:H_1} says {m:p} is smaller, the most extreme result is no successes, with probability {m:(1-p)^n}.</li>
+        <li>If {m:H_1} says {m:p} is bigger, it is that every trial is a success, with probability {m:p^n}. For {m:H_0}: {m:p=0.85} against {m:H_1}: {m:p>0.85} at 5%: {m:0.85^18=0.053646} is too big and {m:0.85^19=0.045599} is not, so 19 trials.</li>
+        <li>In a two-tailed test, both extremes count, and each is compared with half the level: the test can reject once either one is at most half the level. For {m:H_0}: {m:p=0.65} against {m:H_1}: {m:p!=0.65} at 10%, no successes has probability {m:0.35^n}: {m:0.35^2=0.1225} is more than 0.05 and {m:0.35^3=0.042875} is not, so 3 trials (the other extreme, {m:0.65^n}, needs 7).</li>
+      </ul>
+    </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>In the past, 10% of the loaves from a bakery were misshapen. After a new oven arrives, the baker wants to test at the 5% level whether fewer loaves are misshapen. Find the smallest sample of loaves for which the test could reject {m:H_0}.</p>
-      <ol class="steps"><li>The most extreme result is no misshapen loaves, with probability {m:0.9^n}. The test can reject only if this is at most <span class="blank" data-answers="0.05">___</span>.</li><li>{m:0.9^28=0.052335}, which is too big. Multiplying by 0.9 once more gives 0.047101. So the smallest sample is <span class="blank" data-answers="29">___</span> loaves.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>5% is 0.05. With 28 loaves the most extreme result has probability 0.052335, more than 0.05; with 29 it has probability 0.047101, at most 0.05. So 29 loaves.</p></details>
+      <p>In the past, 10% of the loaves from a bakery were misshapen. After a new oven arrives, the baker wants to test at the 10% level whether fewer loaves are misshapen. Find the smallest sample of loaves for which the test could reject {m:H_0}.</p>
+      <ol class="steps"><li>The most extreme result is no misshapen loaves, with probability {m:0.9^n}. The test can reject only if this is at most <span class="blank" data-answers="0.1">___</span>.</li><li>{m:0.9^21=0.109419}, which is too big. Multiplying by 0.9 once more gives 0.098477. So the smallest sample is <span class="blank" data-answers="22">___</span> loaves.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>10% is 0.1. With 21 loaves the most extreme result has probability 0.109419, more than 0.1; with 22 it has probability 0.098477, at most 0.1. So 22 loaves.</p></details>
     </div>
   </div>
 </section>
@@ -682,7 +690,7 @@
         <li data-why="The p-value is 0.0155, which is more than 0.01, so the result is not significant at 1%.">The 1% level</li>
         <li data-why="The result is significant at 5%, but also at a smaller level on the list: the p-value, 0.0155, is at most 0.025.">The 5% level</li>
       </ul>
-      <ol class="ladder"><li>Find the p-value, {m:P(X>=12)}, with {m:X~"~"~B(26, 0.25)}.</li><li>The smallest level on the list that is at least the p-value.</li></ol>
+      <ol class="ladder"><li>Find the p-value, {m:P(X>=12)}, with {m:X sim B(26, 0.25)}.</li><li>The smallest level on the list that is at least the p-value.</li></ol>
       <div class="solution"><p>{m:P(X>=12)=1-P(X<=11)=1-0.984532=0.015468}, which is 0.0155. It is more than 0.01 but at most 0.025, so 2.5% is the smallest level on the list at which the result is significant.</p></div>
     </div>
     <div class="q" data-answers="1.89" data-mode="value">
@@ -692,7 +700,7 @@
         <li data-if="0.0189;0.02">That is the p-value as a decimal. Write it as a percentage: multiply by 100.</li>
         <li data-if="5.53">That is {m:P(X>=15)} as a percentage, which counts 15 too. The observed value is 16.</li>
       </ul>
-      <div class="solution"><p>If {m:H_0} is true, {m:X~"~"~B(20, 0.55)}. {m:P(X>=16)=1-P(X<=15)=1-0.981137=0.018863}, which is 1.89%. The result is significant at any level of 1.89% or more.</p></div>
+      <div class="solution"><p>If {m:H_0} is true, {m:X sim B(20, 0.55)}. {m:P(X>=16)=1-P(X<=15)=1-0.981137=0.018863}, which is 1.89%. The result is significant at any level of 1.89% or more.</p></div>
     </div>
   </div>
 </section>
@@ -703,7 +711,7 @@
     <p>A binomial test is only as good as the binomial model for {m:X} if {m:H_0} is true. Check each of these in the context before you trust a test.</p>
     <ul class="tick">
       <li><b>The sample must be random.</b> The hypotheses are about a population, so the sample must represent it. A website that counts only the visitors who complete a feedback form has a self-selected sample: they may be the keenest visitors, and the test would say nothing reliable about all visitors.</li>
-      <li><b>The trials must be independent, with the same {m:p}.</b> If the items in the sample affect each other, or come from one batch that shares a cause, the spread of {m:X} is not binomial, and the p-value is wrong.</li>
+      <li><b>The trials must be independent, with the same {m:p}.</b> If the trials affect each other (for example, friends who fill in a survey together and copy each other&rsquo;s answers), the spread of {m:X} is not binomial, and the p-value is wrong.</li>
       <li><b>The test must be fixed before the data.</b> The hypotheses, the level and the sample size are chosen first. A researcher who adds people to a survey one at a time, and stops as soon as the result is significant, has many chances to reject {m:H_0}: the true probability of wrongly rejecting it is then much more than the stated level.</li>
     </ul>
     <p><b>A context where it is wrong.</b> A shop wants to test whether a new layout makes more visits to its website end in a purchase, so it counts the purchases in 40 visits made one evening. Several of those visits may be the same person coming back, so the visits are not independent. And evening shoppers may behave differently from daytime ones, so the sample does not represent all visits. A significant result could come from how the sample was chosen, not from the layout.</p>
@@ -711,33 +719,33 @@
       <p><b>Key idea:</b> when you are asked to criticise a test, name the assumption that fails, and say <em>why</em> it fails in this context: who could not be in the sample, which trials affect each other, or what was decided after seeing the data.</p>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A council tests whether more than 20% of the adults in a town cycle to work. It uses the first 40 adults to leave a cycle shop one morning. What is the main problem with the test?</p>
+      <p class="qtext">A train company tests whether more than 20% of its passengers are unhappy with its seats. It uses the 40 passengers who wrote in last week to complain about a delay. What is the main problem with the test?</p>
       <ul class="options">
-        <li data-correct>The sample is not random: people leaving a cycle shop are more likely to cycle, so a significant result could come from where the sample was taken</li>
+        <li data-correct>The sample is not random: people who have recently complained are more likely to be unhappy, so a significant result could come from how the sample was chosen</li>
         <li data-why="40 is a fixed number of trials, which the binomial model needs. The problem is how the 40 were chosen.">40 is too many trials for a binomial model</li>
-        <li data-why="The council asks whether more than 20% cycle: one direction, so a one-tailed test fits. The problem is the sample.">The test should be two-tailed</li>
+        <li data-why="The company asks whether more than 20% are unhappy: one direction, so a one-tailed test fits. The problem is the sample.">The test should be two-tailed</li>
       </ul>
-      <ol class="ladder"><li>Who is in the sample, and who could never be in it?</li><li>Would people at a cycle shop be typical of the town?</li></ol>
-      <div class="solution"><p>The population is all the town&rsquo;s adults, but the sample only includes people at a cycle shop, who are more likely than most to cycle. The sample does not represent the population, so the test&rsquo;s conclusion would not apply to the town.</p></div>
+      <ol class="ladder"><li>Who is in the sample, and who could never be in it?</li><li>Would people who wrote in to complain be typical of all the passengers?</li></ol>
+      <div class="solution"><p>The population is all the company&rsquo;s passengers, but the sample only includes people who chose to complain, who are more likely than most to be unhappy. The sample does not represent the population, so the test&rsquo;s conclusion would not apply to all passengers.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">An inspector tests whether more than 5% of a factory&rsquo;s light bulbs are faulty. She tests 50 bulbs, all taken from one box, which was packed from one machine in one hour. Why may the conclusion not apply to all the factory&rsquo;s bulbs?</p>
+      <p class="qtext">An inspector tests whether more than 5% of a bakery&rsquo;s cakes are underbaked. She checks 50 cakes, all from one tray that was baked in one oven at one time. Which assumption of the test is most in doubt?</p>
       <ul class="options">
-        <li data-correct>Bulbs made together may share a fault, so they are not independent, and they may not be typical of the factory&rsquo;s other machines</li>
-        <li data-why="50 bulbs is a fixed number of trials. The problem is that they all come from one place and time.">50 bulbs is not a fixed number of trials</li>
-        <li data-why="A binomial model works for any p from 0 to 1. The problem is how the bulbs were chosen.">A binomial test needs p to be at least 0.5</li>
+        <li data-correct>That the cakes are independent: if that oven ran cool, many cakes on the tray would be underbaked together</li>
+        <li data-why="50 cakes is a fixed number, chosen before she looks. The doubt is about what the cakes have in common.">That there is a fixed number of trials</li>
+        <li data-why="Each cake is either underbaked or not, so there are two outcomes. The doubt is about what the cakes have in common.">That each trial has two outcomes</li>
       </ul>
-      <ol class="ladder"><li>What do bulbs from one machine in one hour have in common?</li><li>Do they represent every machine in the factory?</li></ol>
-      <div class="solution"><p>A fault in one machine that hour could affect many bulbs together, so the trials are not independent. And one machine may not be typical of the whole factory, so the sample does not represent the population.</p></div>
+      <ol class="ladder"><li>What do cakes baked on one tray at one time have in common?</li><li>If one cake is underbaked, does that change the chance for the cake next to it?</li></ol>
+      <div class="solution"><p>The cakes share one oven and one baking time, so a problem with that oven affects many of them together: the trials are not independent. The tray may also not be typical of the bakery&rsquo;s other ovens and days, so the sample does not represent the population.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A student flips a coin, and after every 10 flips she works out a p-value for {m:H_1}: {m:p>0.5}. She stops as soon as the p-value is below 0.05. Why is her 5% level wrong?</p>
       <ul class="options">
-        <li data-correct>She has many chances to get a significant result, so even with a fair coin her chance of ending up rejecting the null hypothesis is more than 5%</li>
+        <li data-correct>Every extra look is another chance of a significant result by luck, so with a fair coin she is more likely than 5% to end up rejecting the null hypothesis</li>
         <li data-why="Coin flips are independent. The problem is that she decides when to stop after looking at the results.">Coin flips are not independent</li>
         <li data-why="She suspects heads come up more often, so a one-tailed test fits. The problem is stopping when the result looks significant.">She should use a two-tailed test</li>
       </ul>
-      <ol class="ladder"><li>How many times does she check the result?</li><li>Each check is another chance of a significant result by luck.</li></ol>
+      <ol class="ladder"><li>How many times does she check the result?</li><li>If each check alone has a small chance of a lucky significant result, what happens over many checks?</li></ol>
       <div class="solution"><p>The 5% applies to one test with a sample size fixed in advance. Checking again and again, and stopping at the first significant result, gives many chances to reject a true {m:H_0}, so the true chance of wrongly rejecting it is more than 5%.</p></div>
     </div>
   </div>
@@ -748,24 +756,24 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ana says:</b> a dice is thought to land on six more often than 1 time in 6. In 40 rolls there are 10 sixes, so the hypotheses are {m:H_0}: {m:p=frac(1, 6)} and {m:H_1}: {m:p>0.25}. What went wrong?</p>
+      <p class="qtext"><b>Ana says:</b> a seed company says that 1 in 6 of its sunflower seeds fails to sprout, and a gardener thinks more fail. Of 40 seeds, 10 fail to sprout, so the hypotheses are {m:H_0}: {m:p=frac(1, 6)} and {m:H_1}: {m:p>0.25}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The alternative hypothesis must use the same value as the null, one sixth: 0.25 is the sample&rsquo;s proportion, 10 out of 40</li>
-        <li data-why="The null hypothesis is the claim being tested, a fair dice. A sample's proportion never goes in the hypotheses.">The null hypothesis should be p = 0.25</li>
-        <li data-why="More often is one direction, so greater than is right. The slip is the value.">The test should be two-tailed</li>
+        <li data-why="The null hypothesis is the claim being tested, the company's 1 in 6. A sample's proportion never goes in the hypotheses.">The null hypothesis should be p = 0.25</li>
+        <li data-why="More fail is one direction, so greater than is right. The slip is the value.">The test should be two-tailed</li>
       </ul>
       <ol class="ladder"><li>Where does 0.25 come from?</li><li>Hypotheses are written before the data, and both use the value being tested.</li></ol>
       <div class="solution"><p>{m:H_0}: {m:p=frac(1, 6)} and {m:H_1}: {m:p>frac(1, 6)}. The sample&rsquo;s proportion, {m:frac(10, 40)=0.25}, is the evidence: it is not part of the hypotheses.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ben says:</b> to test whether fewer than 30% of a firm&rsquo;s emails are spam, using 25 emails, the hypotheses are {m:H_0}: {m:X=7.5} and {m:H_1}: {m:X<7.5}. What went wrong?</p>
+      <p class="qtext"><b>Ben says:</b> to test whether fewer than 40% of a cinema&rsquo;s customers buy popcorn, using 55 customers, the hypotheses are {m:H_0}: {m:X=22} and {m:H_1}: {m:X<22}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The hypotheses must be about p, the probability that one of the firm&rsquo;s emails is spam, not about X</li>
-        <li data-why="Rounding does not help: the hypotheses should not be about X at all.">7.5 should be rounded to 8, because X is a whole number</li>
+        <li data-correct>The hypotheses must be about p, the probability that a customer of the cinema buys popcorn, not about X</li>
+        <li data-why="X is a count, and 0.4 is a probability. The hypotheses should not be about X at all.">The null hypothesis should be X = 0.4</li>
         <li data-why="Fewer means less than, so the direction is right. The slip is the letter.">The alternative hypothesis should say greater than</li>
       </ul>
-      <ol class="ladder"><li>What is the claim about: these 25 emails, or all of the firm&rsquo;s emails?</li><li>Which letter stands for the population&rsquo;s probability?</li></ol>
-      <div class="solution"><p>{m:H_0}: {m:p=0.3} and {m:H_1}: {m:p<0.3}. {m:X} is the test statistic, the number of spam emails among the 25.</p></div>
+      <ol class="ladder"><li>What is the claim about: these 55 customers, or all of the cinema&rsquo;s customers?</li><li>Which letter stands for the population&rsquo;s probability?</li></ol>
+      <div class="solution"><p>{m:H_0}: {m:p=0.4} and {m:H_1}: {m:p<0.4}. {m:X} is the test statistic, the number of the 55 customers who buy popcorn.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cara says:</b> {m:H_0}: {m:p=0.3}, {m:H_1}: {m:p>0.3}, 24 trials, 11 successes, at the 5% level. She finds {m:P(X=11)=0.0428}, which is less than 0.05, and rejects {m:H_0}. What went wrong?</p>
@@ -775,27 +783,27 @@
         <li data-why="The alternative hypothesis says p is bigger, so the extreme results are the large ones.">She should find the probability of 11 or fewer</li>
       </ul>
       <ol class="ladder"><li>Which results are at least as extreme as 11?</li><li>11, 12, 13, &hellip;, 24.</li></ol>
-      <div class="solution"><p>{m:X~"~"~B(24, 0.3)}, so the p-value is {m:P(X>=11)=1-P(X<=10)=1-0.925764=0.074236}, which is 0.0742. That is more than 0.05: do not reject {m:H_0}.</p></div>
+      <div class="solution"><p>{m:X sim B(24, 0.3)}, so the p-value is {m:P(X>=11)=1-P(X<=10)=1-0.925764=0.074236}, which is 0.0742. That is more than 0.05: do not reject {m:H_0}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dev says:</b> {m:H_0}: {m:p=0.5}, {m:H_1}: {m:p!=0.5}, 26 trials, 8 successes, at the 5% level. He finds {m:P(X<=8)=0.0378}, less than 0.05, and rejects {m:H_0}. What went wrong?</p>
+      <p class="qtext"><b>Dev says:</b> {m:H_0}: {m:p=0.5}, {m:H_1}: {m:p!=0.5}, 26 trials, at the 5% level. He finds the lower part of the critical region: it is {m:X<=8}, because {m:P(X<=8)=0.0378} is at most 0.05. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The test is two-tailed, so he should compare with 0.025: 0.0378 is more, so do not reject</li>
-        <li data-why="8 is below the mean, 13, so the lower tail is the right one.">He should find the probability of 8 or more</li>
-        <li data-why="One value is not enough: fewer than 8 successes are more extreme and count too.">He should find the probability of exactly 8</li>
+        <li data-correct>Each tail gets 0.025, and 0.0378 is more than that: the lower part is X at most 7, with probability 0.0145</li>
+        <li data-why="P(X at most 9) is 0.0843, more than 0.05 and more than 0.025. A region's probability must not be more than its share of the level.">The lower part should be X at most 9</li>
+        <li data-why="The alternative hypothesis says not equal, so too few and too many successes both count: the region has two parts.">The critical region should have only an upper part</li>
       </ul>
-      <ol class="ladder"><li>Is the test one-tailed or two-tailed?</li><li>What is half of 5%?</li></ol>
-      <div class="solution"><p>If {m:H_0} is true, {m:X~"~"~B(26, 0.5)}, and {m:P(X<=8)=0.037759}. Half the level is 0.025, and 0.0378 is more: do not reject {m:H_0}.</p></div>
+      <ol class="ladder"><li>Is the test one-tailed or two-tailed? How much of the level goes in each tail?</li><li>Compare {m:P(X<=8)} and {m:P(X<=7)} with that share.</li></ol>
+      <div class="solution"><p>If {m:H_0} is true, {m:X sim B(26, 0.5)}. From the cumulative function, {m:P(X<=8)=0.037759}, more than 0.025, and {m:P(X<=7)=0.014480}, at most 0.025. So the lower part is {m:X<=7}, and by symmetry the upper part is {m:X>=19}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> {m:H_0}: {m:p=0.25}, {m:H_1}: {m:p>0.25}, about the proportion of a bakery&rsquo;s customers who buy a cake. In 23 customers, 10 buy a cake, and the p-value is 0.0408. &ldquo;This proves that more than 25% of the customers buy a cake.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Eve says:</b> in past years, 25% of the tomato plants in one community garden have had split fruit. After a wet summer, a random sample of 23 of the garden&rsquo;s plants has 10 with split fruit. With {m:H_0}: {m:p=0.25} and {m:H_1}: {m:p>0.25}, the p-value is 0.0408. &ldquo;There is evidence at the 5% level that more than 25% of all the tomato plants in the country have split fruit this year.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>One sample cannot prove a claim: the result only gives evidence for it, at the 5% level</li>
-        <li data-why="0.0408 is less than 0.05, so the result is significant at 5%. The slip is the word proves.">The result is not significant at the 5% level</li>
-        <li data-why="Accept is the wrong word for the null hypothesis too. Here the null is rejected; the slip is claiming proof.">She should say that the null hypothesis is accepted</li>
+        <li data-correct>The sample comes from one garden, so the evidence is about that garden&rsquo;s plants, not tomato plants everywhere</li>
+        <li data-why="0.0408 is less than 0.05, so the result is significant at 5%. The slip is who the conclusion is about.">The result is not significant at the 5% level</li>
+        <li data-why="The alternative hypothesis says p is bigger, and 10 out of 23 is well above a quarter, so the upper tail is right. The slip is who the conclusion is about.">She should use the lower tail</li>
       </ul>
-      <ol class="ladder"><li>Could a sample like this happen by chance if {m:p=0.25}?</li><li>A test gives evidence, never proof.</li></ol>
-      <div class="solution"><p>{m:X~"~"~B(23, 0.25)} and {m:P(X>=10)=1-P(X<=9)=1-0.959221=0.040779}, so reject {m:H_0} at the 5% level. A fair conclusion: there is evidence at the 5% level to suggest that more than 25% of the customers buy a cake.</p></div>
+      <ol class="ladder"><li>Which plants could have been in the sample?</li><li>A conclusion is about the population the sample was taken from.</li></ol>
+      <div class="solution"><p>{m:X sim B(23, 0.25)} and {m:P(X>=10)=1-P(X<=9)=1-0.959221=0.040779}, so reject {m:H_0} at the 5% level. A fair conclusion: there is evidence at the 5% level to suggest that more than 25% of this garden&rsquo;s tomato plants have split fruit this year.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Finn says:</b> {m:H_0}: {m:p=0.3}, {m:H_1}: {m:p<0.3}, 35 trials, and the critical region must have probability at most 5%. He chooses {m:X<=6}, because {m:P(X<=6)=0.0650} is closer to 0.05 than {m:P(X<=5)=0.0269}. What went wrong?</p>
@@ -823,18 +831,18 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="0.0134" data-mode="value">
-      <p class="qtext">{m:H_0}: {m:p=0.4} and {m:H_1}: {m:p>0.4}, and if {m:H_0} is true, {m:X~"~"~B(27, 0.4)}. The observed value is 17. Find the p-value, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>The p-value is {m:P(X>=17)}.</li><li>{m:P(X>=17)=1-P(X<=16)}.</li></ol>
+    <div class="q" data-answers="0.0143" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:p=0.3} and {m:H_1}: {m:p>0.3}, and if {m:H_0} is true, {m:X sim B(27, 0.3)}. The observed value is 14. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Which results are at least as extreme as 14, in the direction of {m:H_1}?</li><li>The cumulative function gives &ldquo;at most&rdquo;: write the p-value as one minus a cumulative probability.</li></ol>
       <ul class="wrong">
-        <li data-if="0.0046">That is {m:1-P(X<=17)}, which is {m:P(X>=18)}: it leaves out 17.</li>
-        <li data-if="0.0088">That is {m:P(X=17)} only. 18 or more successes are more extreme and count too.</li>
+        <li data-if="0.005">That is {m:1-P(X<=14)}, which is {m:P(X>=15)}: it leaves out 14.</li>
+        <li data-if="0.0093">That is {m:P(X=14)} only. 15 or more successes are more extreme and count too.</li>
       </ul>
-      <div class="solution"><p>{m:P(X>=17)=1-P(X<=16)=1-0.986619=0.013381}, which is 0.0134.</p></div>
+      <div class="solution"><p>{m:P(X>=14)=1-P(X<=13)=1-0.985743=0.014257}, which is 0.0143.</p></div>
     </div>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">{m:H_0}: {m:p=0.45} and {m:H_1}: {m:p<0.45}, with 32 trials, at the 5% level. The critical region is {m:X<=c}. Find {m:c}, as a whole number. Type the number only.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(32, 0.45)}. Find the largest {m:c} with {m:P(X<=c)} at most 0.05.</li><li>Try {m:P(X<=9)} and {m:P(X<=10)}.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(32, 0.45)}. Find the largest {m:c} with {m:P(X<=c)} at most 0.05.</li><li>Try {m:P(X<=9)} and {m:P(X<=10)}.</li></ol>
       <ul class="wrong">
         <li data-if="10">{m:P(X<=10)=0.081527}, which is more than 0.05, so 10 is not in the critical region.</li>
         <li data-if="8">{m:P(X<=9)=0.038894} is still at most 0.05, so 9 is in the critical region too.</li>
@@ -853,7 +861,7 @@
     </div>
     <div class="q" data-answers="0.0462" data-mode="value">
       <p class="qtext">{m:H_0}: {m:p=0.35} and {m:H_1}: {m:p>0.35}, with 13 trials, at the 5% level. Find the actual significance level of the test, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(13, 0.35)}. First find the critical region {m:X>=c}.</li><li>Try {m:P(X>=7)} and {m:P(X>=8)}.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(13, 0.35)}. First find the critical region {m:X>=c}.</li><li>Try {m:P(X>=7)} and {m:P(X>=8)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.1295">That is {m:P(X>=7)}, which is more than 0.05, so 7 is not in the critical region.</li>
         <li data-if="0.0126">That is {m:P(X>=9)}. But {m:P(X>=8)} is also at most 0.05, so 8 is in the critical region too.</li>
@@ -861,18 +869,18 @@
       <div class="solution"><p>{m:P(X>=8)=1-P(X<=7)=1-0.953799=0.046201}, at most 0.05, and {m:P(X>=7)=1-P(X<=6)=1-0.870532=0.129468}, more. The critical region is {m:X>=8}, and the actual significance level is 0.0462.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A library tests whether fewer than 15% of its books are returned late, now that it sends reminders. In a random sample of 44 books, 3 are returned late. With {m:H_0}: {m:p=0.15} and {m:H_1}: {m:p<0.15}, the p-value, {m:P(X<=3)}, is 0.0871. The test is at the 5% level. Which conclusion is best?</p>
+      <p class="qtext">A library tests whether fewer than 15% of its books are returned late, now that it sends reminders. In a random sample of 44 books, 3 are returned late. With {m:H_0}: {m:p=0.15} and {m:H_1}: {m:p<0.15}, the p-value, {m:P(X<=3)}, is 0.0871. The test is at the 10% level. Which conclusion is best?</p>
       <ul class="options">
-        <li data-correct>There is not enough evidence at the 5% level to suggest that fewer than 15% of the library&rsquo;s books are returned late</li>
-        <li data-why="0.0871 is more than 0.05, so the result is not significant at 5%.">There is evidence at the 5% level to suggest that fewer than 15% of the books are returned late</li>
-        <li data-why="Not rejecting the null hypothesis does not show it is true. The sample is not unusual enough to doubt it, and that is all.">This shows that 15% of the library&rsquo;s books are returned late</li>
+        <li data-correct>There is evidence at the 10% level to suggest that fewer than 15% of the library&rsquo;s books are returned late</li>
+        <li data-why="The test is at the 10% level, so compare the p-value with 0.1, not 0.05.">There is not enough evidence at the 10% level, because 0.0871 is more than 0.05</li>
+        <li data-why="3 out of 44 is this sample's proportion, and another sample would give a different one. The test is only about whether p is below 15%.">Exactly 3 in every 44 of the library&rsquo;s books are now returned late</li>
       </ul>
-      <ol class="ladder"><li>Is 0.0871 at most 0.05?</li><li>What can you say when you do not reject {m:H_0}?</li></ol>
-      <div class="solution"><p>{m:X~"~"~B(44, 0.15)} and {m:P(X<=3)=0.087054}, more than 0.05: do not reject {m:H_0}. There is not enough evidence at the 5% level to suggest that fewer books are returned late.</p></div>
+      <ol class="ladder"><li>Which level is the test at? Write it as a decimal.</li><li>Is 0.0871 at most that level? A conclusion is about p, in context.</li></ol>
+      <div class="solution"><p>{m:X sim B(44, 0.15)} and {m:P(X<=3)=0.087054}, at most 0.1: reject {m:H_0}. There is evidence at the 10% level to suggest that fewer than 15% of the library&rsquo;s books are returned late.</p></div>
     </div>
     <div class="q" data-answers="9 and 21" data-mode="value">
       <p class="qtext">{m:H_0}: {m:p=0.6} and {m:H_1}: {m:p!=0.6}, with 25 trials, at the 5% level. The critical region is {m:X<=a} or {m:X>=b}. Find {m:a} and {m:b}, as whole numbers. Type the two numbers, the smaller first, like <span class="typed">4 and 18</span>.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(25, 0.6)}. Each tail gets 0.025.</li><li>Find the largest {m:a} with {m:P(X<=a)} at most 0.025, and the smallest {m:b} with {m:P(X>=b)} at most 0.025.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(25, 0.6)}. Each tail gets 0.025.</li><li>Find the largest {m:a} with {m:P(X<=a)} at most 0.025, and the smallest {m:b} with {m:P(X>=b)} at most 0.025.</li></ol>
       <ul class="wrong">
         <li data-if="10 and 20">You put 5% in each tail. A two-tailed test at 5% puts 0.025 in each: {m:P(X<=10)=0.034392} is more than 0.025.</li>
       </ul>
@@ -880,7 +888,7 @@
     </div>
     <div class="q" data-answers="0.0352" data-mode="value">
       <p class="qtext">{m:H_0}: {m:p=0.6} and {m:H_1}: {m:p!=0.6}. In 40 trials there are 30 successes. Find the tail probability that you compare with half the significance level, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(40, 0.6)}, with mean 24. Is 30 above or below it?</li><li>Above, so find {m:P(X>=30)=1-P(X<=29)}.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(40, 0.6)}, with mean 24. Is 30 above or below it?</li><li>Above, so find {m:P(X>=30)=1-P(X<=29)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.0156">That is {m:1-P(X<=30)}, which is {m:P(X>=31)}: it leaves out 30.</li>
         <li data-if="0.9648">That is {m:P(X<=29)}. 30 is above the mean, so take this away from 1.</li>
@@ -905,32 +913,32 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give probabilities to 4 decimal places, and write each test in full: the hypotheses, the distribution, the probability, the comparison and the conclusion in context.</p>
     <h3>Question 1 (7 marks)</h3>
-    <p>In the past, 25% of the players of an online word game have finished its hardest level. The makers add a hint button, and think a higher proportion will now finish it. In a random sample of 30 players after the change, 13 finish the hardest level.</p>
+    <p>Over the past year, 25% of the people who start a free trial of a music app have gone on to subscribe. The app&rsquo;s makers shorten its sign-up form, and think a higher proportion will now subscribe. In a random sample of 30 people who start a free trial after the change, 13 subscribe.</p>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Write down suitable hypotheses for a test, saying what {m:p} stands for. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>{m:p} is a probability about one player.</li><li>The makers think the proportion is higher: which direction?</li></ol>
+      <ol class="ladder"><li>{m:p} is a probability about one person who starts a free trial.</li><li>The makers think the proportion is higher: which direction?</li></ol>
       <div class="solution">
-        <p>Let {m:p} be the probability that a player finishes the hardest level after the change. {m:H_0}: {m:p=0.25}, {m:H_1}: {m:p>0.25}.</p>
+        <p>Let {m:p} be the probability that a person who starts a free trial after the change goes on to subscribe. {m:H_0}: {m:p=0.25}, {m:H_1}: {m:p>0.25}.</p>
         <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:p=0.25}, with {m:p} described in context</li><li><b>B1</b> for {m:H_1}: {m:p>0.25}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.0216" data-mode="value" data-marks="5">
       <p class="qtext"><b>(b)</b> [5 marks] Test, at the 5% level, whether the proportion has increased. Type the p-value, to 4 decimal places, then write the rest of the test on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>If {m:H_0} is true, {m:X~"~"~B(30, 0.25)}. The p-value is {m:P(X>=13)}.</li><li>{m:P(X>=13)=1-P(X<=12)}. Compare it with 0.05, then say what that means for the game.</li></ol>
+      <ol class="ladder"><li>If {m:H_0} is true, {m:X sim B(30, 0.25)}. The p-value is {m:P(X>=13)}.</li><li>{m:P(X>=13)=1-P(X<=12)}. Compare it with 0.05, then say what that means for the app.</li></ol>
       <ul class="wrong">
         <li data-if="0.0082">That is {m:1-P(X<=13)}, which is {m:P(X>=14)}. The complement of {m:X>=13} ends at 12.</li>
         <li data-if="0.9784">That is {m:P(X<=12)}. Take it away from 1.</li>
       </ul>
       <div class="solution">
-        <p>{m:X~"~"~B(30, 0.25)}. {m:P(X>=13)=1-P(X<=12)=1-0.978406=0.021594}, which is 0.0216. This is less than 0.05, so reject {m:H_0}. There is evidence at the 5% level to suggest that the proportion of players who finish the hardest level has increased.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:X~"~"~B(30, 0.25)} and the probability {m:P(X>=13)}</li><li><b>M1</b> for {m:1-P(X<=12)}</li><li><b>A1</b> for 0.0216</li><li><b>M1</b> for comparing the p-value with 0.05, and rejecting {m:H_0}</li><li><b>A1</b> for a conclusion in context that does not claim proof, such as &ldquo;evidence to suggest the proportion who finish has increased&rdquo;</li></ul>
+        <p>{m:X sim B(30, 0.25)}. {m:P(X>=13)=1-P(X<=12)=1-0.978406=0.021594}, which is 0.0216. This is less than 0.05, so reject {m:H_0}. There is evidence at the 5% level to suggest that the proportion of free-trial users who subscribe has increased.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:X sim B(30, 0.25)} and the probability {m:P(X>=13)}</li><li><b>M1</b> for {m:1-P(X<=12)}</li><li><b>A1</b> for 0.0216</li><li><b>M1</b> for comparing the p-value with 0.05, and rejecting {m:H_0}</li><li><b>A1</b> for a conclusion in context that does not claim proof, such as &ldquo;evidence to suggest the proportion who subscribe has increased&rdquo;</li></ul>
       </div>
     </div>
     <h3>Question 2 (6 marks)</h3>
     <p>Over many years, 40% of the visitors to a museum have bought something in its shop. The shop moves to the top floor, and the manager thinks fewer visitors will buy something. A random sample of 48 visitors is taken, and {m:X} is the number who buy something.</p>
     <div class="q" data-answers="13" data-mode="value" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] Find the critical region for a test at the 5% level of whether the proportion has gone down. The critical region is {m:X<=c}: type the value of {m:c}, as a whole number.</p>
-      <ol class="ladder"><li>{m:H_0}: {m:p=0.4}, {m:H_1}: {m:p<0.4}, and if {m:H_0} is true, {m:X~"~"~B(48, 0.4)}.</li><li>Find the largest {m:c} with {m:P(X<=c)} at most 0.05: try 13 and 14.</li></ol>
+      <ol class="ladder"><li>{m:H_0}: {m:p=0.4}, {m:H_1}: {m:p<0.4}, and if {m:H_0} is true, {m:X sim B(48, 0.4)}.</li><li>Find the largest {m:c} with {m:P(X<=c)} at most 0.05: try 13 and 14.</li></ol>
       <ul class="wrong">
         <li data-if="14">{m:P(X<=14)=0.081257}, which is more than 0.05, so 14 is not in the critical region.</li>
         <li data-if="12">{m:P(X<=13)} is still at most 0.05, so 13 is in the critical region too.</li>
@@ -963,7 +971,7 @@
     <p>A website says that 30% of its users visit it on a tablet. An analyst thinks the proportion may have changed. She will take a random sample of 30 users, and {m:X} is the number who visit on a tablet.</p>
     <div class="q" data-answers="4 and 14" data-mode="value" data-marks="4">
       <p class="qtext"><b>(a)</b> [4 marks] Find the critical region for a two-tailed test at the 10% level. The region is {m:X<=a} or {m:X>=b}: type {m:a} and {m:b}, as whole numbers, the smaller first, like <span class="typed">2 and 17</span>.</p>
-      <ol class="ladder"><li>{m:H_0}: {m:p=0.3}, {m:H_1}: {m:p!=0.3}, and if {m:H_0} is true, {m:X~"~"~B(30, 0.3)}. Each tail gets 0.05.</li><li>Lower: try {m:P(X<=4)} and {m:P(X<=5)}. Upper: try {m:P(X>=14)} and {m:P(X>=13)}.</li></ol>
+      <ol class="ladder"><li>{m:H_0}: {m:p=0.3}, {m:H_1}: {m:p!=0.3}, and if {m:H_0} is true, {m:X sim B(30, 0.3)}. Each tail gets 0.05.</li><li>Lower: try {m:P(X<=4)} and {m:P(X<=5)}. Upper: try {m:P(X>=14)} and {m:P(X>=13)}.</li></ol>
       <ul class="wrong">
         <li data-if="5 and 13">You put 10% in each tail. A two-tailed test at 10% puts 0.05 in each: {m:P(X<=5)=0.076595} is more than 0.05.</li>
         <li data-if="3 and 15">That is the critical region at the 5% level. At 10%, each tail gets 0.05, and {m:P(X<=4)=0.030155} is at most 0.05.</li>
@@ -993,25 +1001,25 @@
       </div>
     </div>
     <h3>Question 4 (5 marks)</h3>
-    <p>A charity has found that 15% of the people it writes to send a reply. It tries a new letter, and thinks more people will reply. It sends the new letter to a random sample of 80 people, and 19 reply.</p>
+    <p>A garden centre has found that 12% of the tulip bulbs it sells flower in a different colour from the one on the label. It changes supplier, and the manager thinks more bulbs will now flower in the wrong colour. In a random sample of 80 bulbs from the new supplier, 16 flower in the wrong colour.</p>
     <div class="q" data-type="show" data-marks="1">
-      <p class="qtext"><b>(a)</b> [1 mark] State one assumption about the 80 people that a binomial test needs. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Think about how the people were chosen, or whether they affect each other.</li><li>Say it about these people, not in general.</li></ol>
+      <p class="qtext"><b>(a)</b> [1 mark] State one assumption about the 80 bulbs that a binomial test needs. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Think about how the bulbs were chosen, or whether they have something in common.</li><li>Say it about these bulbs, not in general.</li></ol>
       <div class="solution">
-        <p>The people reply independently of each other (for example, no two live in the same house), and each has the same probability of replying. Or: the 80 are a random sample of the people the charity writes to.</p>
-        <ul class="markscheme"><li><b>B1</b> for one assumption in context, such as &ldquo;people reply independently of each other&rdquo;</li></ul>
+        <p>Each bulb flowers in the wrong colour independently of the others (for example, they do not all come from one mislabelled sack), with the same probability. Or: the 80 are a random sample of the new supplier&rsquo;s bulbs.</p>
+        <ul class="markscheme"><li><b>B1</b> for one assumption in context, such as &ldquo;the bulbs flower in the wrong colour independently of each other&rdquo;</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.0259" data-mode="value" data-marks="4">
-      <p class="qtext"><b>(b)</b> [4 marks] Test, at the 1% level, whether the proportion who reply has increased. Type the p-value, to 4 decimal places, then write the rest of the test on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>{m:H_0}: {m:p=0.15}, {m:H_1}: {m:p>0.15}, and if {m:H_0} is true, {m:X~"~"~B(80, 0.15)}.</li><li>The p-value is {m:P(X>=19)=1-P(X<=18)}. Compare it with 0.01.</li></ol>
+    <div class="q" data-answers="0.0271" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Test, at the 1% level, whether the proportion that flower in the wrong colour has increased. Type the p-value, to 4 decimal places, then write the rest of the test on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>{m:H_0}: {m:p=0.12}, {m:H_1}: {m:p>0.12}, and if {m:H_0} is true, {m:X sim B(80, 0.12)}.</li><li>The p-value is {m:P(X>=16)=1-P(X<=15)}. Compare it with 0.01.</li></ol>
       <ul class="wrong">
-        <li data-if="0.0132">That is {m:1-P(X<=19)}, which is {m:P(X>=20)}: it leaves out 19.</li>
-        <li data-if="0.9741">That is {m:P(X<=18)}. Take it away from 1.</li>
+        <li data-if="0.0131">That is {m:1-P(X<=16)}, which is {m:P(X>=17)}: it leaves out 16.</li>
+        <li data-if="0.9729">That is {m:P(X<=15)}. Take it away from 1.</li>
       </ul>
       <div class="solution">
-        <p>{m:P(X>=19)=1-P(X<=18)=1-0.974132=0.025868}, which is 0.0259. This is more than 0.01, so do not reject {m:H_0}. There is not enough evidence at the 1% level to suggest that more people reply to the new letter.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:P(X>=19)=1-P(X<=18)} with {m:B(80, 0.15)}</li><li><b>A1</b> for 0.0259</li><li><b>M1</b> for comparing with 0.01, and not rejecting {m:H_0}</li><li><b>A1</b> for a conclusion in context, such as &ldquo;not enough evidence to suggest that more people reply&rdquo;</li></ul>
+        <p>{m:P(X>=16)=1-P(X<=15)=1-0.972941=0.027059}, which is 0.0271. This is more than 0.01, so do not reject {m:H_0}. There is not enough evidence at the 1% level to suggest that more of the new supplier&rsquo;s bulbs flower in the wrong colour.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(X>=16)=1-P(X<=15)} with {m:B(80, 0.12)}</li><li><b>A1</b> for 0.0271</li><li><b>M1</b> for comparing with 0.01, and not rejecting {m:H_0}</li><li><b>A1</b> for a conclusion in context, such as &ldquo;not enough evidence to suggest that more bulbs flower in the wrong colour&rdquo;</li></ul>
       </div>
     </div>
   </div>
@@ -1023,7 +1031,7 @@
     <ul class="tick">
       <li><b>Why the p-value is a tail, not one probability.</b> With many trials, every single count has a small probability, even the most likely one. What counts as evidence is being far from what {m:H_0} predicts. The tail collects your result and every result further away, so it measures how far out yours is.</li>
       <li><b>Why the p-value and the critical region agree.</b> When {m:H_1} says {m:p} is bigger, the tail {m:P(X>=x)} gets smaller as {m:x} gets bigger. The critical region starts at the first {m:x} where that tail is at most the level. So {m:x} is in the region exactly when its p-value is at most the level.</li>
-      <li><b>Why the significance level is the chance of wrongly rejecting {m:H_0}.</b> If {m:H_0} is true, {m:X~"~"~B(n, p)} with the value in {m:H_0}, and you reject exactly when {m:X} is in the critical region. So the probability of rejecting is the probability of that region: the actual significance level, which is at most the stated level.</li>
+      <li><b>Why the significance level is the chance of wrongly rejecting {m:H_0}.</b> If {m:H_0} is true, {m:X sim B(n, p)} with the value in {m:H_0}, and you reject exactly when {m:X} is in the critical region. So the probability of rejecting is the probability of that region: the actual significance level, which is at most the stated level.</li>
       <li><b>Why a two-tailed test halves the level.</b> Rejecting in either tail are two separate ways to reject a true {m:H_0}. Their probabilities add, so to keep the total at most the level, each tail gets half.</li>
       <li><b>Why you choose {m:H_1} before the data.</b> If you looked first and then pointed {m:H_1} towards the result, a two-sided chance of rejecting would be tested as if it were one-sided, and the true chance of wrongly rejecting would be up to double the level.</li>
     </ul>

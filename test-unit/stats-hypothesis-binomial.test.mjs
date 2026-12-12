@@ -205,7 +205,7 @@ const TYPED = [
   { find: '{m:p<0.4} is at the 10% level', value: () => smallestN((n) => 0.6 ** n <= 0.1), wrongs: { 4: () => smallestN((n) => 0.6 ** n <= 0.1) - 1 } },
   { find: 'Find the smallest significance level', dist: [20, 0.55], value: (b) => 100 * b.ge(16), route: (b) => 100 * b.geRoute(16), wrongs: { 0.0189: (b) => b.ge(16), 0.02: (b) => b.ge(16), 5.53: (b) => 100 * b.ge(15) } },
   // mixed review
-  { find: 'B(27, 0.4)}. The observed value is 17', dist: [27, 0.4], value: (b) => b.ge(17), route: (b) => b.geRoute(17), wrongs: { 0.0046: (b) => b.ge(18), 0.0088: (b) => b.eq(17) } },
+  { find: 'B(27, 0.3)}. The observed value is 14', dist: [27, 0.3], value: (b) => b.ge(14), route: (b) => b.geRoute(14), wrongs: { 0.005: (b) => b.ge(15), 0.0093: (b) => b.eq(14) } },
   { find: 'with 32 trials, at the 5% level', dist: [32, 0.45], region: lower(0.05), value: (b, e) => regionOf(b, e).lower, wrongs: { 10: (b, e) => regionOf(b, e).lower + 1, 8: (b, e) => regionOf(b, e).lower - 1 } },
   { find: 'with 13 trials, at the 5% level', dist: [13, 0.35], region: upper(0.05), value: (b, e) => regionOf(b, e).size, route: (b, e) => b.geRoute(regionOf(b, e).upper), wrongs: { 0.1295: (b, e) => b.ge(regionOf(b, e).upper - 1), 0.0126: (b, e) => b.ge(regionOf(b, e).upper + 1) } },
   { find: 'with 25 trials, at the 5% level', dist: [25, 0.6], region: two(0.05), value: (b, e) => [regionOf(b, e).lower, regionOf(b, e).upper], wrongs: { '10 and 20': (b) => [b.lowerCritical(0.05), b.upperCritical(0.05)] } },
@@ -216,7 +216,7 @@ const TYPED = [
   { find: '[1 mark] Write down the actual significance level', dist: [48, 0.4], region: lower(0.05), value: (b, e) => regionOf(b, e).size, route: (b, e) => b.leRoute(regionOf(b, e).lower), wrongs: { 0.0813: (b, e) => b.le(regionOf(b, e).lower + 1) } },
   { find: '[4 marks] Find the critical region for a two-tailed test', dist: [30, 0.3], region: two(0.1), value: (b, e) => [regionOf(b, e).lower, regionOf(b, e).upper], wrongs: { '5 and 13': (b) => [b.lowerCritical(0.1), b.upperCritical(0.1)], '3 and 15': (b) => [b.lowerCritical(0.025), b.upperCritical(0.025)] } },
   { find: '[1 mark] If {m:H_0} is true', dist: [30, 0.3], region: two(0.1), value: (b, e) => regionOf(b, e).size, route: (b, e) => b.leRoute(regionOf(b, e).lower) + b.geRoute(regionOf(b, e).upper), wrongs: { 0.0302: (b, e) => b.le(regionOf(b, e).lower), 0.0401: (b, e) => b.ge(regionOf(b, e).upper) } },
-  { find: '[4 marks] Test, at the 1% level', dist: [80, 0.15], value: (b) => b.ge(19), route: (b) => b.geRoute(19), wrongs: { 0.0132: (b) => b.ge(20), 0.9741: (b) => b.le(18) } },
+  { find: '[4 marks] Test, at the 1% level', dist: [80, 0.12], value: (b) => b.ge(16), route: (b) => b.geRoute(16), wrongs: { 0.0131: (b) => b.ge(17), 0.9729: (b) => b.le(15) } },
 ];
 
 const distOf = (entry) => (entry.dist ? binomial(...entry.dist) : null);
@@ -374,7 +374,7 @@ const SHOWN = [
   ['<b>Eve says:</b>', [[23, 0.25]]],
   ['<b>Finn says:</b>', [[35, 0.3]]],
   ['<b>Gina says:</b>', [[29, 0.35]]],
-  ['B(27, 0.4)}. The observed value is 17', [[27, 0.4]]],
+  ['B(27, 0.3)}. The observed value is 14', [[27, 0.3]]],
   ['with 32 trials, at the 5% level', [[32, 0.45]]],
   ['with 13 trials, at the 5% level', [[13, 0.35]]],
   ['A library tests whether', [[44, 0.15]]],
@@ -385,7 +385,7 @@ const SHOWN = [
   ['[1 mark] Write down the actual significance level', [[48, 0.4]]],
   ['[4 marks] Find the critical region for a two-tailed test', [[30, 0.3]]],
   ['[1 mark] If {m:H_0} is true', [[30, 0.3]]],
-  ['[4 marks] Test, at the 1% level', [[80, 0.15]]],
+  ['[4 marks] Test, at the 1% level', [[80, 0.12]]],
 ];
 
 test('every probability shown in a question, its options, hints, messages and solution is worked out here', () => {
@@ -482,12 +482,12 @@ const EXAMPLES = [
   ['15% of the people it phones', [40, 0.15], [], () => [binomial(40, 0.15).upperCritical(0.05), round(binomial(40, 0.15).ge(11), 4)]],
   ['45% of the people who buy its cereal', [25, 0.45], [], []],
   ['each treasure chest in it holds a prize', [32, 0.6], [], []],
-  ['30% of its students walk to school', [36, 0.3], [], () => [0.025, round(binomial(36, 0.3).ge(17), 4)]],
+  ['30% of its students walk to school', [36, 0.3], [], () => [36 * 0.3, round(binomial(36, 0.3).ge(17), 4)]],
   ['80% of its batteries last', [40, 0.8], [], []],
   ['jammed on 8% of print jobs', [60, 0.08], [], () => [binomial(60, 0.08).upperCritical(0.05), round(binomial(60, 0.08).ge(9), 4)]],
   ['the observed value is 17. At which of the levels', [33, 0.35], [], []],
   ['30% of the phones it repairs', [9, 0.3], [], []],
-  ['10% of the loaves from a bakery', [29, 0.1], [0.052335, 0.047101], () => [0.05, smallestN((n) => 0.9 ** n <= 0.05)]],
+  ['10% of the loaves from a bakery', [22, 0.1], [0.109419, 0.098477], () => [0.1, smallestN((n) => 0.9 ** n <= 0.1)]],
 ];
 
 test('every probability in a worked or faded example is worked out here, and every blank expects the right value', () => {
@@ -504,8 +504,12 @@ test('every probability in a worked or faded example is worked out here, and eve
   assert.deepEqual(unexplained, []);
   // the smallest samples in the flip it examples
   assert.equal(smallestN((n) => 0.7 ** n <= 0.05), 9);
-  assert.equal(smallestN((n) => 0.9 ** n <= 0.05), 29);
-  assert.ok(showsValue('0.052335', 0.9 ** 28) && showsValue('0.047101', 0.9 ** 29));
+  assert.equal(smallestN((n) => 0.9 ** n <= 0.1), 22);
+  assert.ok(showsValue('0.109419', 0.9 ** 21) && showsValue('0.098477', 0.9 ** 22));
+  // the Flip it key idea's upper-tail and two-tailed cases
+  assert.equal(smallestN((n) => 0.85 ** n <= 0.05), 19);
+  assert.equal(smallestN((n) => 0.35 ** n <= 0.05), 3);
+  assert.equal(smallestN((n) => 0.65 ** n <= 0.05), 7);
   // the decisions the examples reach
   assert.ok(binomial(50, 0.06).le(1) > 0.05, 'bolts: not significant');
   assert.ok(binomial(40, 0.25).ge(16) <= 0.05, 'visitors: significant');
@@ -523,7 +527,8 @@ test('every probability in a worked or faded example is worked out here, and eve
 
 test('every probability in the lesson text comes from the running coin or dice example', () => {
   const lessonText = SOURCE.replace(/<div class="(?:q|worked[^"]*)"[\s\S]*?\n {4}<\/div>/g, ' ');
-  const values = [...explainedBy(20, 0.5), ...explainedBy(30, 1 / 6)];
+  // and the powers in the Flip it key idea (each also checked by the powers test)
+  const values = [...explainedBy(20, 0.5), ...explainedBy(30, 1 / 6), 0.85 ** 18, 0.85 ** 19, 0.35 ** 2, 0.35 ** 3];
   const shown = longDecimalsIn(lessonText.replace(/<section class="exam-section">[\s\S]*$/, ''));
   assert.ok(shown.length >= 12, `${shown.length} probabilities in the lesson text`);
   assert.deepEqual(shown.filter((value) => !values.some((truth) => showsValue(value, truth))), []);
@@ -552,13 +557,13 @@ test('every multiple-choice question has the right option, and the decisions and
     ['A pottery tests whether', binomial(21, 0.2).ge(9), '0.0144', 0.05, /evidence, at the 5% level/],
     ['have a dog uses a random sample', binomial(21, 0.35).le(5), '0.2009', 0.1, /not enough evidence/],
     ['with 26 trials, the observed value is 12', binomial(26, 0.25).ge(12), '0.0155', null, /^The 2\.5% level$/],
-    ['<b>Eve says:</b>', binomial(23, 0.25).ge(10), '0.0408', 0.05, /cannot prove/],
-    ['A library tests whether', binomial(44, 0.15).le(3), '0.0871', 0.05, /not enough evidence/],
+    ['<b>Eve says:</b>', binomial(23, 0.25).ge(10), '0.0408', 0.05, /one garden/],
+    ['A library tests whether', binomial(44, 0.15).le(3), '0.0871', 0.1, /^There is evidence at the 10% level/],
   ];
   for (const [fragment, truth, shown, level, right] of quoted) {
     const question = findQuestion(fragment, choices);
     assert.ok(question.block.includes(shown) && showsValue(shown, truth), `${fragment}: ${shown} is ${truth}`);
-    if (level !== null) assert.equal(/not enough|^Do not/i.test(rightOption(fragment)), truth > level, `${fragment}: the decision`);
+    if (level !== null && !fragment.includes('Eve')) assert.equal(/not enough|^Do not/i.test(rightOption(fragment)), truth > level, `${fragment}: the decision`);
     assert.match(rightOption(fragment), right, fragment);
   }
   // the levels questions: significant exactly where the p-value is at most the level
@@ -569,11 +574,12 @@ test('every multiple-choice question has the right option, and the decisions and
   // spot the mistake: each slip gives the value the solution names, and the right decision is the other one
   assert.ok(binomial(24, 0.3).eq(11) < 0.05 && binomial(24, 0.3).ge(11) > 0.05, 'Cara');
   assert.ok(showsValue('0.0428', binomial(24, 0.3).eq(11)) && showsValue('0.0742', binomial(24, 0.3).ge(11)));
-  assert.ok(binomial(26, 0.5).le(8) < 0.05 && binomial(26, 0.5).le(8) > 0.025, 'Dev');
+  assert.ok(binomial(26, 0.5).le(8) < 0.05 && binomial(26, 0.5).le(8) > 0.025 && binomial(26, 0.5).lowerCritical(0.025) === 7, 'Dev');
+  assert.ok(showsValue('0.0145', binomial(26, 0.5).le(7)) && showsValue('0.0843', binomial(26, 0.5).le(9)));
   assert.ok(binomial(29, 0.35).ge(15) < 0.05 && binomial(29, 0.35).ge(14) > 0.05, 'Gina');
   assert.ok(showsValue('0.0476', binomial(29, 0.35).ge(15)) && showsValue('0.0978', binomial(29, 0.35).ge(14)));
   assert.equal(10 / 40, 0.25, 'Ana: the sample proportion');
-  assert.equal(25 * 0.3, 7.5, 'Ben: the mean he wrote');
+  assert.equal(55 * 0.4, 22, 'Ben: the mean he wrote');
   // the right options, by their words
   const expected = [
     ['85% of its buses arrive on time', /Null hypothesis p=0\.85, alternative hypothesis p<0\.85|Null hypothesis/],
@@ -592,13 +598,13 @@ test('every multiple-choice question has the right option, and the decisions and
     ['with 48 trials. The observed value is 8', /at most 8, because 8 is below the mean of 12/],
     ['Which of these needs a two-tailed test?', /differs from/],
     ['A test does not reject the null hypothesis', /common when p is 0\.5/],
-    ['cycle to work. It uses the first 40 adults', /not random/],
-    ['more than 5% of a factory', /not independent/],
-    ['after every 10 flips', /many chances/],
+    ['the 40 passengers who wrote in', /not random/],
+    ['more than 5% of a bakery', /^That the cakes are independent/],
+    ['after every 10 flips', /another chance/],
     ['<b>Ana says:</b>', /same value as the null/],
     ['<b>Ben says:</b>', /must be about p/],
     ['<b>Cara says:</b>', /11 or more/],
-    ['<b>Dev says:</b>', /compare with 0\.025/],
+    ['<b>Dev says:</b>', /lower part is X at most 7/],
     ['<b>Finn says:</b>', /X at most 5$/],
     ['<b>Gina says:</b>', /at most 13/],
     ['calls connect within 3 seconds', /alternative hypothesis p.0\.7|alternative/],
@@ -623,13 +629,13 @@ test('every figure is the distribution it names, its hatched bars are exactly th
   for (const [id, [n, p, testOf]] of Object.entries(expected)) {
     const svg = FIGURES[id]();
     const b = binomial(n, p);
-    const bars = [...svg.matchAll(/<rect class="bar"( data-region="critical")? data-x="(\d+)" data-p="([\d.e-]+)"/g)].map((found) => ({ critical: Boolean(found[1]), x: Number(found[2]), height: Number(found[3]) }));
+    const bars = [...svg.matchAll(/<rect class="bar(?:-hatch)?"([^>]*)>/g)].map((found) => ({ critical: /data-highlight="true"/.test(found[1]), x: Number(/data-x="(\d+)"/.exec(found[1])[1]), height: Number(/data-p="([\d.e-]+)"/.exec(found[1])[1]) }));
     assert.deepEqual(bars.map((bar) => bar.x), Array.from({ length: n + 1 }, (_, x) => x), `${id}: one bar for each x`);
     for (const bar of bars) assert.ok(Math.abs(bar.height - b.eq(bar.x)) < 1e-6, `${id}: bar ${bar.x}`);
     const region = criticalRegion(b, testOf);
     const inRegion = (x) => (region.lower !== undefined && x <= region.lower) || (region.upper !== undefined && x >= region.upper);
     assert.deepEqual(bars.filter((bar) => bar.critical).map((bar) => bar.x), bars.filter((bar) => inRegion(bar.x)).map((bar) => bar.x), `${id}: the hatched bars`);
-    assert.equal((svg.match(/<rect class="critical-hatch"/g) ?? []).length, bars.filter((bar) => bar.critical).length, `${id}: a hatch over each critical bar`);
+    for (const found of svg.matchAll(/<rect class="bar-hatch"([^>]*)>/g)) assert.match(found[1], new RegExp(`fill="url\\(#${id}-hatch\\)"`), `${id}: a hatched bar uses this picture's pattern`);
     assert.match(svg, new RegExp(`<pattern id="${id}-hatch"`), `${id}: the hatch pattern is defined`);
     assert.ok((svg.match(/data-region-label=/g) ?? []).length >= 1, `${id}: the region is labelled`);
     const desc = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg)[1];
@@ -758,6 +764,22 @@ test('the page defines its notation before use, teaches calculator first, links 
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
   // the boards' exclusions are said, from the syllabus document's section 11
+  assert.doesNotMatch(SOURCE, /least likely/, 'rejected results are the most extreme in the direction of H1');
   assert.match(SOURCE, /OCR A and OCR MEI do not use a normal approximation inside a binomial test/);
-  assert.match(SOURCE, /Edexcel leaves them out/);
+  assert.match(SOURCE, /Edexcel&rsquo;s specification leaves out Type I errors\. For Type II errors, and for the other boards, check your own board/);
+  assert.doesNotMatch(SOURCE, /Edexcel leaves them out/, 'section 11 backs Type I only');
+});
+
+test('no "Now you finish it" blank has its value printed anywhere else in its own steps', () => {
+  const printed = [];
+  for (const block of WORKED.filter((worked) => /class="blank"/.test(worked))) {
+    const steps = block.split('<details class="check-line">')[0];
+    const answers = [...steps.matchAll(/<span class="blank" data-answers="([^"]+)">/g)].map((found) => found[1].split(';')[0]);
+    const elsewhere = decode(steps.replace(/<span class="blank"[^>]*>[^<]*<\/span>/g, ' '));
+    for (const answer of answers) {
+      const standalone = new RegExp(`(?<![\\d.])${answer.replace('.', '\\.')}(?![\\d.]|%)`);
+      if (standalone.test(elsewhere)) printed.push(`${plain(block).slice(0, 50)}: ${answer}`);
+    }
+  }
+  assert.deepEqual(printed, []);
 });

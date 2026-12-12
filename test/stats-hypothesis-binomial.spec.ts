@@ -99,9 +99,8 @@ test.describe('the figures and the notation are drawn', () => {
     for (const [id, bars, critical] of [['hypothesis-binomial-coin-region', 21, 6], ['hypothesis-binomial-dice-regions', 31, 23], ['hypothesis-binomial-which-level', 13, 5]] as const) {
       const figure = page.locator(`svg[aria-labelledby="${id}-t ${id}-d"]`);
       await expect(figure, id).toHaveCount(1);
-      await expect(figure.locator('rect.bar[data-x][data-p]'), id).toHaveCount(bars);
-      await expect(figure.locator('rect.bar[data-region="critical"]'), id).toHaveCount(critical);
-      await expect(figure.locator('rect.critical-hatch'), id).toHaveCount(critical);
+      await expect(figure.locator('rect[data-x][data-p]'), id).toHaveCount(bars);
+      await expect(figure.locator('rect.bar-hatch[data-highlight="true"]'), id).toHaveCount(critical);
       await expect(figure.locator('text[data-region-label]').first(), id).toHaveText('critical region');
       expect(await figure.locator('desc').textContent(), id).toContain('are the critical region');
     }
@@ -110,11 +109,11 @@ test.describe('the figures and the notation are drawn', () => {
     await expect(q.locator('.qtext + figure.qfig-lg svg')).toHaveCount(1);
   });
 
-  test('H0 and X ~ B(n, p) are drawn as maths and read out', async ({ page }) => {
+  test('H0 and X sim B(n, p) are drawn as maths and read out', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const alternatives = await page.locator(`${P_VALUE} .qtext math`).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('alttext') ?? ''));
     expect(alternatives).toContain('H sub 0');
-    expect(alternatives.join(' | ')).toContain('X ~ B(18, 0.3)');
+    expect(alternatives.join(' | ')).toContain('X is distributed as B(18, 0.3)');
   });
 
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
