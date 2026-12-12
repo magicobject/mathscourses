@@ -1,0 +1,54 @@
+/* The A-level Statistics book (public/courses/a-level-statistics/). Hand-maintained, like book.css. Loaded after
+   book.css and book-alevel.css (which holds the maths and figure styles every advanced book shares, and the
+   .chip-other-book style for a prerequisite in another book).
+
+   COLOUR TOKENS: the four strands reuse four of the A-level colour pairs, which were computed against WCAG AA (text
+   colour on white, paper, paper-dim and its own tint; see the table at the top of book-alevel.css):
+     st-data          = coordinate      #1a5bb0   6.63 / 6.09 / 5.48 / 5.46
+     st-probability   = algebra         #6a3aa2   7.66 / 7.04 / 6.33 / 6.23
+     st-distributions = trigonometry    #1c7338   5.90 / 5.42 / 4.87 / 4.90
+     st-testing       = differentiation #ad1f5c   6.71 / 6.17 / 5.55 / 5.41
+   Nothing new is invented here, so there is nothing new to measure. Colour is never the only signal: every chip,
+   node and legend entry carries the strand's name. */
+
+:root{
+  --c-st-data:var(--c-al-coordinate);             --t-st-data:var(--t-al-coordinate);
+  --c-st-probability:var(--c-al-algebra);         --t-st-probability:var(--t-al-algebra);
+  --c-st-distributions:var(--c-al-trigonometry);  --t-st-distributions:var(--t-al-trigonometry);
+  --c-st-testing:var(--c-al-differentiation);     --t-st-testing:var(--t-al-differentiation);
+}
+
+.book.strand-st-data,.pyr-node.strand-st-data,.g-entry.strand-st-data{--strand:var(--c-st-data);--tint:var(--t-st-data);}
+.book.strand-st-probability,.pyr-node.strand-st-probability,.g-entry.strand-st-probability{--strand:var(--c-st-probability);--tint:var(--t-st-probability);}
+.book.strand-st-distributions,.pyr-node.strand-st-distributions,.g-entry.strand-st-distributions{--strand:var(--c-st-distributions);--tint:var(--t-st-distributions);}
+.book.strand-st-testing,.pyr-node.strand-st-testing,.g-entry.strand-st-testing{--strand:var(--c-st-testing);--tint:var(--t-st-testing);}
+
+.chip-st-data{background:var(--t-st-data);color:var(--c-st-data);}
+.chip-st-probability{background:var(--t-st-probability);color:var(--c-st-probability);}
+.chip-st-distributions{background:var(--t-st-distributions);color:var(--c-st-distributions);}
+.chip-st-testing{background:var(--t-st-testing);color:var(--c-st-testing);}
+
+/* ---------- statistics figures (src/book/stats/figure-lib.mjs) ----------
+   Bars: the strand colour on its own tint (graphics need 3:1; every strand pair is 4.90:1 or better, table above),
+   or navy on #e4eefb where a page has no strand. Box plots use book-alevel.css's .box. The Venn sets and the given
+   regression line are ink; the given line is dashed so it differs from the axes by more than colour. */
+.graph-svg .bar{fill:var(--tint,#e4eefb);stroke:var(--strand,var(--navy));stroke-width:2.5;}
+.graph-svg .median{stroke-width:5;}
+.graph-svg .outlier{stroke-width:3.5;}
+.graph-svg .given-line{stroke-dasharray:14 8;}
+.graph-svg .venn-set{fill:none;stroke:var(--ink);stroke-width:3;}
+@media (forced-colors:active){
+  .graph-svg .bar,.graph-svg .venn-set,.graph-svg .box{fill:Canvas;stroke:CanvasText;}
+}
+
+/* ---------- the data-set page's table ----------
+   A labelled region that scrolls on its own (tabindex="0" so a keyboard can scroll it), with a header row that stays
+   in view. Text is the page's ink on white and on paper, both well over 4.5:1. */
+.data-region{overflow:auto;max-height:30rem;border:2px solid var(--navy);border-radius:8px;background:var(--white);margin:18px 0;}
+.data-region:focus-visible{outline:3px solid var(--navy);outline-offset:3px;}
+.data-table{border-collapse:collapse;font-size:.92rem;min-width:100%;}
+.data-table caption{text-align:left;font-weight:700;padding:10px 12px;}
+.data-table th,.data-table td{border-bottom:1px solid var(--paper-dim,#efe9db);padding:6px 10px;text-align:right;white-space:nowrap;color:var(--ink);}
+.data-table th{position:sticky;top:0;background:var(--paper);vertical-align:bottom;}
+.data-table th:first-child,.data-table td:first-child{text-align:left;}
+.data-table .unit{font-weight:400;}

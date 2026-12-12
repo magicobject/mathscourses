@@ -78,7 +78,7 @@ test('an "al:" prerequisite is resolved, kept apart from needs, and left out of 
 
 test('an unknown "al:" id, or an "al:" need with no resolver, throws', () => {
   assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: ['al:no-such-topic'] })], { resolveExternal }), /unknown topic "al:no-such-topic"/);
-  assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: ['xx:quadratics'] })], { resolveExternal }), /malformed cross-book need "xx:quadratics"/);
+  assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: ['xx:quadratics'] })], { resolveExternal }), /needs "xx:quadratics" in an unknown book "xx" \(known: al\)/);
   for (const bad of ['al:', 'al:Quadratics', 'al:a:b', ':quadratics', 'al:quad ratics']) {
     assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: [bad] })], { resolveExternal }), /malformed cross-book need/, bad);
   }
