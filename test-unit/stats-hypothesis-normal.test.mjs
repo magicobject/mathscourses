@@ -189,7 +189,8 @@ const TYPED = [
   // lesson 3
   { find: 'with a random sample of 10 values. The critical region', work: crit(60, sdOfMean(5, 10), 0.95), wrongs: { 57.4: () => crit(60, sdOfMean(5, 10), 0.05).value, 68.2: () => 60 + z95 * 5 }, shows: [60 + 1.6449 * sdOfMean(5, 10)] },
   { find: 'glass sheets', work: crit(8.5, sdOfMean(0.6, 18), 0.01), wrongs: { 8.83: () => crit(8.5, sdOfMean(0.6, 18), 0.99).value, 7.1: () => 8.5 - z99 * 0.6 }, shows: [8.5 - 2.3263 * sdOfMean(0.6, 18)] },
-  { find: 'Find the critical value of {m:Z}, to 2 decimal places', isCriticalZ: true, work: { value: zFor(0.025), routes: [], parts: [zFor(0.025)] }, wrongs: { 1.96: () => z975 } },
+  { find: 'Find the critical value of {m:Z}, to 2 decimal places', isCriticalZ: true, work: { value: zFor(0.04), routes: [], parts: [zFor(0.04)] }, wrongs: { 1.75: () => zFor(0.96) } },
+  { find: 'Find the probability that the test rejects', work: prob(40, 0.9, { lower: 41.9 }), wrongs: { 0.05: () => 0.05, 0.9826: () => Phi(1.9 / 0.9) } },
   { find: 'ball bearings', work: crit(6.2, sdOfMean(0.05, 15), 0.9), wrongs: { 6.183: () => crit(6.2, sdOfMean(0.05, 15), 0.1).value }, shows: [6.2 + 1.2816 * sdOfMean(0.05, 15)] },
   // lesson 4
   { find: 'standard deviation 12. {m:H_0}', work: both(crit(140, 3, 0.025), crit(140, 3, 0.975)), wrongs: { '135.07 and 144.93': () => [crit(140, 3, 0.05).value, crit(140, 3, 0.95).value] }, shows: [z975 * 3] },
@@ -213,7 +214,7 @@ const TYPED = [
     wrongs: { 1.5: () => 2.47 / z95 },
   },
   // mixed review
-  { find: 'Find the lower critical value of the sample mean', work: crit(95, sdOfMean(7, 20), 0.025), wrongs: { 92.43: () => crit(95, sdOfMean(7, 20), 0.05).value }, shows: [95 - 1.96 * sdOfMean(7, 20)] },
+  { find: 'Find the lower critical value of the sample mean', work: crit(95, sdOfMean(7, 22), 0.025), wrongs: { 92.55: () => crit(95, sdOfMean(7, 22), 0.05).value }, shows: [95 - 1.96 * sdOfMean(7, 22)] },
   { find: 'standard deviation 2.8', work: exactly(sdOfMean(2.8, 12)), wrongs: { 0.233: () => 2.8 / 12, 0.653: () => 2.8 ** 2 / 12 } },
   { find: 'sliced ham', work: prob(212, 5, { upper: 205.2 }), wrongs: { 0.3252: () => Phi(-6.8 / 15) } },
   // exam style
@@ -316,7 +317,7 @@ test('every accepted answer is accepted by the checker, a differently rounded on
   const region = findQuestion('standard deviation 12. {m:H_0}', typed).keys;
   assert.ok(matches('145.88 and 134.12', region, 'value'));
   assert.ok(!matches('134.12', region, 'value'));
-  assert.ok(matches('-1.96', findQuestion('Find the critical value of {m:Z}, to 2 decimal places', typed).keys, 'value'));
+  assert.ok(matches('-1.75', findQuestion('Find the critical value of {m:Z}, to 2 decimal places', typed).keys, 'value'));
 });
 
 // ---------- every number in the hints, messages and solutions ----------
@@ -372,26 +373,30 @@ const cementSd = sdOfMean(0.8, 20);
 const espressoSd = sdOfMean(2.5, 20);
 const fenceSd = sdOfMean(4, 12);
 const glueSd = sdOfMean(1.8, 15);
-const jamSd = sdOfMean(4, 12);
+const jamSd = sdOfMean(5, 14);
 // [a piece of the example, the numbers it may show, the answers its blanks expect]
+/** The answers a probability blank must accept, to 4 decimal places: the calculator's, then the table route's if different. */
+const probabilityBlank = (work) => [...new Set([work.value, ...work.routes].map((v) => round(v, 4)))];
+const screws = prob(25, 0.3, { upper: 24.57 });
+const cups = prob(200, sdOfMean(10, 20), { upper: 195.6 });
 const EXAMPLES = [
   ['Find the distribution of', [Phi(-2)], []],
   ['pepper plant', [Phi(1) - Phi(-1.25)], []],
-  ['type of screw', [Phi(-0.43 / 0.3), -0.43 / 0.3], [0.3, round(Phi(-0.43 / 0.3), 4)]],
+  ['type of screw', [Phi(-0.43 / 0.3), -0.43 / 0.3, 0.9236, ...screws.routes], [[0.3], probabilityBlank(screws)]],
   ['hen&rsquo;s egg', [eggSd, 58 + 10 * eggSd, 1 - Phi(1.6 / eggSd)], []],
-  ['400 metres', [-1.25 / 0.6, Phi(-1.25 / 0.6)], []],
-  ['drinks machine', [Phi(-4.4 / 2.5)], [2.5, round(Phi(-4.4 / 2.5), 4)]],
+  ['400 metres', [-1.25 / 0.7, Phi(-1.25 / 0.7)], []],
+  ['drinks machine', [sdOfMean(10, 20), -4.4 / sdOfMean(10, 20), cups.value, 0.9756, ...cups.routes], [[round(sdOfMean(10, 20), 4)], probabilityBlank(cups)]],
   ['Bags of cement', [cementSd, 25 + z99 * cementSd, 25 + 2.3263 * cementSd, 2.3263], []],
   ['manager&rsquo;s 20 bags', [cementSd, 0.35 / cementSd], []],
-  ['assemble a chair', [38 - zFor(0.9) * 0.75, 38 - 1.2816 * 0.75], [0.75, round(38 - zFor(0.9) * 0.75, 2)]],
+  ['assemble a chair', [38 - zFor(0.9) * 0.75, 38 - 1.2816 * 0.75], [[0.75], [round(38 - zFor(0.9) * 0.75, 2)]]],
   ['espresso', [espressoSd, 1.3 / espressoSd, 1 - Phi(1.3 / espressoSd)], []],
   ['Fence panels', [fenceSd, 1830 - z95 * fenceSd, 1830 + z95 * fenceSd], []],
-  ['{m:H_0}: {m:mu=75}', [75 - z995 * 1.5, 75 + z995 * 1.5, 0.005, 2.5758], [0.005, round(75 - z995 * 1.5, 2)]],
+  ['{m:H_0}: {m:mu=75}', [75 - z995 * 1.5, 75 + z995 * 1.5, 0.005, 2.5758], [[0.005], [round(75 - z995 * 1.5, 2)]]],
   ['glue maker', [glueSd, 0.9 / glueSd, 1 - Phi(0.9 / glueSd)], []],
-  ['Jars of jam', [jamSd, 340 - z95 * jamSd], [round(jamSd, 4), round(340 - z95 * jamSd, 1)]],
-  ['How many cartons would the sample need', [1.6449, (1.6449 * 6) / 1.5], []],
+  ['Jars of jam', [jamSd, 340 - z95 * jamSd], [[round(jamSd, 4)], [round(340 - z95 * jamSd, 1)]]],
+  ['How many cartons must it plan to sample', [1.6449, (1.6449 * 6) / 1.5], []],
   ['gives {m:z=2.17}', [1 - Phi(2.17), 1.6449, 1.2816, 2.3263], []],
-  ['mean of 82 would be significant', [2.3263, (2.3263 * 10) / 2], [round((2.3263 * 10) / 2, 2), sampleSize(0.99, 10, 2).value]],
+  ['mean of 82 would be significant', [2.3263, (2.3263 * 10) / 2], [[round((2.3263 * 10) / 2, 2)], [sampleSize(0.99, 10, 2).value]]],
 ];
 
 test('every number shown in a worked or faded example is worked out here, and every blank expects the right value', () => {
@@ -401,7 +406,7 @@ test('every number shown in a worked or faded example is worked out here, and ev
     for (const shown of longDecimalsIn(block)) if (![...values, ...ALWAYS_KNOWN].some((value) => showsValue(shown, value) || showsValue(shown, -value))) unexplained.push(`${fragment}: ${shown}`);
     const onPage = [...block.matchAll(/<span class="blank" data-answers="([^"]+)">/g)].map((found) => found[1]);
     assert.equal(onPage.length, blanks.length, `${fragment}: ${onPage.length} blanks`);
-    onPage.forEach((answer, i) => assert.ok(Math.abs(Number(answer) - blanks[i]) < 1e-9, `${fragment}: blank ${i + 1} is ${answer}, expected ${blanks[i]}`));
+    onPage.forEach((answer, i) => assert.equal(answer, blanks[i].join(';'), `${fragment}: blank ${i + 1}`));
   }
   assert.deepEqual(unexplained, []);
   // every worked example is in the table, so none is left unchecked
@@ -413,6 +418,11 @@ test('every number shown in a worked or faded example is worked out here, and ev
   assert.equal(round(Phi(1) - Phi(-1.25), 4), 0.7357);
   assert.equal(round(25 + z99 * cementSd, 2), 25.42);
   assert.equal(round(1828.100687, 1), round(1830 - z95 * fenceSd, 1));
+  // the faded examples' tables: the screws need both answers, as the page's "Calculator or table?" note promises
+  assert.deepEqual(probabilityBlank(screws), [0.0759, 0.0764]);
+  assert.deepEqual(probabilityBlank(cups), [0.0245, 0.0244]);
+  // no faded example uses a worked example's standard deviation and tail (the jam jars once repeated the fence panels)
+  assert.notEqual(round(jamSd, 4), round(fenceSd, 4));
   assert.equal(Math.ceil(((z95 * 6) / 1.5) ** 2), 44);
   assert.equal(Math.ceil(((2.3263 * 10) / 2) ** 2), 136);
   assert.ok(SOURCE.includes('So the sample needs at least 44 cartons.'));
@@ -423,6 +433,7 @@ test('the numbers in the lesson text are right, and every critical value printed
   const cartonSd = CARTONS.sigma / Math.sqrt(CARTONS.n);
   assert.equal(cartonSd, 2);
   // lesson 1: one carton against the mean of 9, below 496
+  assert.ok(SOURCE.includes('so that they are a random sample of the machine&rsquo;s cartons'));
   assert.ok(SOURCE.includes('{m:P(X<496)=0.252493}') && showsValue('0.252493', Phi(-4 / 6)));
   assert.ok(showsValue('0.022750', Phi(-2)));
   // lesson 2 to 4: the customer's 496.3
@@ -458,15 +469,15 @@ test('the multiple-choice questions have the right option, and every number they
   assert.equal(sdOfMean(1, 10) / sdOfMean(1, 40), 2);
   assert.match(rightOption('{m:X sim N(76, 36)}'), /mean 76 and variance 9$/);
   assert.match(rightOption('large loaves'), /alternative hypothesis/);
-  assert.match(rightOption('p-value is 0.0183'), /0\.0183 is more than 0\.01$/);
+  assert.match(rightOption('p-value is 0.0083'), /^Reject the null hypothesis, because 0\.0083 is less than 0\.01$/);
   assert.match(rightOption('52.3'), /at least 52\.3$/);
-  assert.match(rightOption('If the null hypothesis is true, what is the probability that the test rejects it?'), /^Exactly 0\.05/);
-  assert.match(rightOption('The sample mean is 72.5'), /^Do not reject/);
+    assert.match(rightOption('The sample mean is 72.5'), /^Do not reject/);
   assert.ok(72.5 > 72.36);
   // the which-level figure: 47.33 is 2.33 standard deviations above 45, the 1% critical value
   assert.equal(round(WHICH_LEVEL.from - WHICH_LEVEL.mu, 2), 2.33);
   assert.equal(round(WHICH_LEVEL.mu + z99 * WHICH_LEVEL.sigma, 2), WHICH_LEVEL.from);
   assert.match(rightOption('At which significance level was the test carried out?'), /^The 1% level$/);
+  assert.ok(findQuestion('At which significance level', choices).text.includes('sample means of 47.33 or more'), 'the stem gives where the hatching starts');
   show(45 + z95, '46.64', whole('At which significance level')); show(45 + z975, '46.96', whole('At which significance level'));
   // two-tailed at 10% with z = -1.58
   assert.ok(1.58 < z95 && -1.58 < zFor(0.1));
@@ -478,13 +489,14 @@ test('the multiple-choice questions have the right option, and every number they
   show(speedSd, '0.948683', whole('Speed bumps')); show(-1.6 / speedSd, '-1.686548', decode(whole('Speed bumps')).replace(/-\s*/g, '-')); show(Phi(-1.6 / speedSd), '0.045845', whole('Speed bumps')); show(Phi(-1.6 / speedSd), '0.0458', whole('Speed bumps'));
   assert.match(rightOption('Speed bumps'), /^There is evidence at the 5% level to suggest/);
   assert.match(rightOption('lizard'), /^There is not enough evidence at the 5% level/);
-  assert.match(rightOption('breed of rabbit'), /normally distributed/);
+  assert.match(rightOption('breed of rabbit'), /normal model, with a standard deviation that is given in advance$/);
   assert.match(rightOption('does not reject {m:H_0}: {m:mu=12}'), /no strong reason/);
-  assert.match(rightOption('p-value 0.0217'), /^The 2\.5% level$/);
+  assert.match(rightOption('p-value 0.0391'), /^The 5% level$/);
+  assert.ok(0.0391 > 0.025 && 0.0391 <= 0.05);
   // when this model fails
   assert.match(rightOption('cycle path'), /not a random sample/);
   assert.match(rightOption('bottle caps'), /old standard deviation may be wrong/);
-  assert.match(rightOption('football match'), /not normal/);
+  assert.match(rightOption('football match'), /not normal either$/);
   // spot the mistake, with each number its working quotes
   const amir = whole('<b>Amir says:</b>');
   show(1 - Phi(2.3 / 6), '0.3507', amir); show(2.3 / 1.2, '1.916667', amir); show(1 - Phi(2.3 / 1.2), '0.027640', amir); show(1 - Phi(2.3 / 1.2), '0.0276', amir); show(1 - tableP(2.3 / 1.2), '0.0274', amir);
@@ -492,7 +504,11 @@ test('the multiple-choice questions have the right option, and every number they
   const bea = whole('<b>Bea says:</b>');
   show(Phi(-2.45 / 2), '0.1103', bea); show(Math.sqrt(2), '1.414214', bea); show(Phi(-2.45 / Math.sqrt(2)), '0.041600', bea); show(Phi(-2.45 / Math.sqrt(2)), '0.0416', bea);
   assert.match(rightOption('<b>Bea says:</b>'), /p-value is 0\.0416$/);
-  assert.match(rightOption('<b>Cal says:</b>'), /must be about/);
+  const cal = whole('<b>Cal says:</b>');
+  const calSd = sdOfMean(2.5, 18);
+  show(calSd, '0.589256', cal); show(0.8 / calSd, '1.357645', cal); show(0.8 / calSd, '1.36', cal); show(250 + z95 * calSd, '250.969239', cal); show(250 + z95 * calSd, '250.97', cal);
+  assert.ok(0.8 / calSd < 1.6449, 'Cal should not have rejected');
+  assert.match(rightOption('<b>Cal says:</b>'), /^He compared a sample mean with a critical value of Z/);
   const dina = whole('<b>Dina says:</b>');
   show(sdOfMean(1.5, 12), '0.433013', dina); show(1 - Phi(0.82 / sdOfMean(1.5, 12)), '0.029132', dina); show(1 - Phi(0.82 / sdOfMean(1.5, 12)), '0.0291', dina);
   assert.ok(1 - Phi(0.82 / sdOfMean(1.5, 12)) > 0.025 && 1 - Phi(0.82 / sdOfMean(1.5, 12)) < 0.05);
@@ -577,4 +593,33 @@ test('the notation: the sample mean is drawn with a bar and read "X bar" or "x b
   for (const question of QUESTIONS.filter((q) => q.type === 'mc')) {
     for (const option of optionsOf(question).filter((o) => o.correct)) assert.doesNotMatch(plain(option.text), /\bproves?\b|\baccept the null\b/i, plain(question.text).slice(0, 50));
   }
+});
+
+test('a smallest sample size: every "at least" bound in a wrong-answer message is the bound its solution prints', () => {
+  let checked = 0;
+  for (const question of typed.filter((q) => /smallest/.test(q.text) || /round up/i.test(q.working))) {
+    const solutionBounds = [...(/<div class="solution">([\s\S]*)/.exec(question.block)?.[1] ?? '').matchAll(/\{m:n>=(\d+\.\d+)\}/g)].map((found) => found[1]);
+    for (const wrong of question.wrongs) {
+      for (const [, bound] of wrong.message.matchAll(/at least (\d+\.\d+)/g)) {
+        checked += 1;
+        assert.ok(solutionBounds.includes(bound), `${plain(question.text).slice(0, 60)}: the message says at least ${bound}, the solution ${solutionBounds.join(', ')}`);
+      }
+    }
+  }
+  assert.ok(checked >= 2, `${checked} bounds checked`);
+});
+
+test('exam question 3(b): the numbers in its solution and mark scheme are worked out here', () => {
+  const part = QUESTIONS.find((question) => question.type === 'show' && question.text.includes('9.46 centimetres'));
+  assert.ok(part, 'the part is on the page');
+  const sd = sdOfMean(1.6, 28);
+  const z = 0.46 / sd;
+  assert.ok(z < z95 && 9.46 < 9 + z95 * sd, 'not significant at 5%');
+  const where = plain(part.block);
+  for (const [shown, value] of [['0.302372', sd], ['1.521307', z], ['1.52', z], ['9.4974', 9 + 1.6449 * sd], ['9.497', 9 + z95 * sd], ['0.064091', 1 - Phi(z)], ['0.0641', 1 - Phi(z)]]) {
+    assert.ok(where.includes(shown), `${shown} is on the page`);
+    assert.ok(showsValue(shown, value), `${shown} is ${value}`);
+  }
+  // the smallest sample in part (a) is 28: with 28 seedlings, 9.5 is just significant
+  assert.ok(9.5 >= 9 + z95 * sd);
 });

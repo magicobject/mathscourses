@@ -23,11 +23,11 @@ async function violations(page: Page) {
 }
 
 // The kettle: N(4.2, 0.35^2), n = 14, P(sample mean <= 4.065); the two-tailed region for mu = 140, sigma = 12, n = 16
-// at 5%; the smallest sample size for sigma = 4, mu = 20, a mean of 18.9 at 5%; the lower 2.5% critical value of Z.
+// at 5%; the smallest sample size for sigma = 4, mu = 20, a mean of 18.9 at 5%; the lower 4% critical value of Z.
 const P_VALUE = '.q[data-answers="0.0745;0.0749"]';
 const TWO_TAILED = '.q[data-answers="134.12 and 145.88"]';
 const SAMPLE_SIZE = '.q[data-answers="36"]';
-const CRITICAL_Z = '.q[data-answers="-1.96"]';
+const CRITICAL_Z = '.q[data-answers="-1.75"]';
 
 async function answer(page: Page, selector: string, typed: string) {
   const q = page.locator(selector);
@@ -71,9 +71,9 @@ test.describe('the normal mean testing page marks answers as it promises', () =>
   });
 
   test('a negative critical value of z typed with a hyphen is right, and the positive one is not', async ({ page }) => {
-    const q = await answer(page, CRITICAL_Z, '1.96');
+    const q = await answer(page, CRITICAL_Z, '1.75');
     await expect(q).not.toHaveClass(/q-correct/);
-    await answer(page, CRITICAL_Z, '-1.96');
+    await answer(page, CRITICAL_Z, '-1.75');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -85,7 +85,7 @@ test.describe('the normal mean testing page marks answers as it promises', () =>
     await expect(q).toHaveClass(/q-correct/);
   });
 
-  test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
+  test('a "Now you finish it" blank marks a right and a wrong entry, accepts the table answer, and "Check my answer" opens', async ({ page }) => {
     // the first faded example: screws N(25, 1.2^2), n = 16, the mean less than 24.57
     const faded = page.locator('.worked.faded').first();
     const blanks = faded.locator('input.blank-input');
@@ -98,6 +98,10 @@ test.describe('the normal mean testing page marks answers as it promises', () =>
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
+    // a table user rounds z to -1.43 and gets 0.0764: also right
+    await blanks.nth(1).fill('0.0764');
+    await faded.getByRole('button', { name: 'Check' }).click();
+    await expect(blanks.nth(1)).toHaveClass(/blank-right/);
   });
 
   test('every exam part shows its mark scheme in the solution, with M or B or A marks', async ({ page }) => {
