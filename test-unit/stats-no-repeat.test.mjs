@@ -20,11 +20,19 @@ const pagesFolder = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', '
 
 // { page, question: a piece of the question's (or, for a blank, the step's) text,
 //   rule: 'repeat' | 'answer-in-question' | 'blank-answer-shown' | 'choice-printed-earlier', reason }
-const ALLOWED_REUSE = [];
+// Found 12 Dec 2026 when the marks label and the accuracy phrase stopped counting as data (they had kept these apart):
+const ALLOWED_REUSE = [
+  { page: 'outliers-cleaning', question: 'By how much does the mean of the 8 values above go down', rule: 'repeat', reason: 'The same 8 values as the median question just above it, on purpose: removing 14.2 moves the mean far more than the median, which is the point of the pair. Author to confirm.' },
+  { page: 'outliers-cleaning', question: 'Find the upper limit of the mean &plusmn; 2 standard deviations rule', rule: 'repeat', reason: 'Shares only the name of the rule (mean plus or minus 2 standard deviations, divisor n) with the earlier question; the data are different.' },
+  { page: 'single-variable', question: 'One of the 360 months is chosen at random', rule: 'repeat', reason: 'Shares only the size of the data set (360 months) and a 30 with the Lerwick question; this one is about the Oxford histogram, different data.' },
+];
 
 const TAG = /<\/?[a-z][a-z0-9]*(?:\s[^<>]*)?>/gi;
 const textOf = (html) => html.replace(TAG, ' ').replace(/&hellip;/g, ' ').replace(/\s+/g, ' ').trim();
 const withoutTypedSample = (html) => html.replace(/Type it like <span class="typed">[\s\S]*?<\/span>\.?/g, ' ');
+// The marks label ("[2 marks]") and the accuracy asked for ("to 3 significant figures", "to 4 decimal places") are not
+// data: two exam parts that share only them are not repeats, and an answer of 3 is not printed by them.
+const withoutMarksAndAccuracy = (text) => text.replace(/\[\d+ marks?\]/gi, ' ').replace(/\bto (?:\d+|one|two|three|four) (?:significant figures?|decimal places?|s\.f\.|d\.p\.)/gi, ' ');
 
 /** The numbers a text prints, in order, as strings ("1,200" and "&minus;3" read as 1200 and -3). */
 export function numbersIn(text) {
@@ -51,10 +59,12 @@ export function settersOn(html) {
       const answers = (/data-answers="([^"]*)"/.exec(match[0].slice(0, match[0].indexOf('>') + 1))?.[1] ?? '').split(';').filter(Boolean);
       const typed = [...qtext.matchAll(/<span class="typed">([\s\S]*?)<\/span>/g)].map((m) => textOf(m[1]));
       const problem = textOf(withoutTypedSample(qtext));
-      setters.push({ kind, line, problem, setup: setupOfProblem(problem), numbers: numbersIn(problem), answers, typed });
+      const data = withoutMarksAndAccuracy(problem);
+      setters.push({ kind, line, problem, setup: setupOfProblem(data), numbers: numbersIn(data), answers, typed });
     } else {
       const problem = kind === 'key' ? textOf(body) : problemTextOf(body);
-      setters.push({ kind, line, problem, setup: setupOfProblem(problem), numbers: numbersIn(problem) });
+      const data = withoutMarksAndAccuracy(problem);
+      setters.push({ kind, line, problem, setup: setupOfProblem(data), numbers: numbersIn(data) });
     }
   }
   return setters;
@@ -65,7 +75,8 @@ export function settersOn(html) {
  * numbers in the same order (a data set copied from above). */
 export function repeatsEarlier(question, earlier) {
   if (question.problem && question.problem === earlier.problem) return true;
-  const isOneExpression = question.setup.length === 1 && question.setup[0].startsWith('{');
+  // One expression on its own is data only when it holds a number (B(20, 0.3)); a lone {m:X} or {m:r} is a name.
+  const isOneExpression = question.setup.length === 1 && question.setup[0].startsWith('{') && numbersIn(question.setup[0]).length > 0;
   if ((question.setup.length >= 2 || isOneExpression) && question.setup.join(' ') === earlier.setup.join(' ')) return true;
   // A distribution or other expression with two or more numbers in it, such as B(20, 0.3), set again.
   const expressionsWithData = question.setup.filter((part) => part.startsWith('{') && numbersIn(part).length >= 2);
@@ -253,6 +264,19 @@ test('normalisedStatement reads entities, drops tags and a closing full stop, an
   assert.equal(normalisedStatement('It is <b>the &ldquo;whole&rdquo; list</b>.'), 'the "whole" list');
   assert.equal(normalisedStatement('{md:X sim B(10,  0.3)}'), '{m:XsimB(10,0.3)}');
   assert.notEqual(normalisedStatement('{m:P}'), normalisedStatement('{m:p}'));
+});
+
+test('the marks label and the accuracy asked for are not data: exam parts that share only them are not repeats', () => {
+  const part = (letter, task) => question(`<b>(${letter})</b> [2 marks] ${task}, to 3 significant figures. Type the number only.`, '0.123');
+  assert.deepEqual(noRepeatProblems('t', page(part('a', 'Find the mean of X'), part('b', 'Find the variance of X'))), []);
+  assert.deepEqual(noRepeatProblems('t', page(question('[1 mark] Find P(A), to 4 decimal places.', '0.5'), question('[1 mark] Find P(B), to 4 decimal places.', '0.5'))), []);
+  // The answer 3 is not "printed in the question" by "to 3 significant figures" or "[3 marks]".
+  assert.deepEqual(noRepeatProblems('t', page(question('[3 marks] How many values lie above the mean? Give your answer as a whole number, to 3 significant figures.', '3'))), []);
+  // A lone letter such as {m:X} or {m:r} is a name, not data: two questions that share only it are not repeats.
+  assert.deepEqual(noRepeatProblems('t', page(question('[2 marks] State two conditions for a binomial model of {m:X}.', '0'), question('[1 mark] Find the mean of {m:X}, exactly.', '6'))), []);
+  // Real data is still compared: the same distribution, or the same data set, is still a repeat.
+  assert.equal(noRepeatProblems('t', page(part('a', 'For {m:X sim B(20, 0.3)}, find P(X=4)'), part('b', 'For {m:X sim B(20, 0.3)}, find P(X=5)'))).length, 1);
+  assert.equal(noRepeatProblems('t', page(worked('The times are 12, 15, 18 and 21 minutes, to 2 decimal places.'), question('[2 marks] The times are 12, 15, 18 and 21. Find the median.', '16.5'))).length, 1);
 });
 
 // ---------- the real pages ----------

@@ -1,0 +1,155 @@
+// Figures for the "Scatter diagrams and correlation" topic page (src/pages/courses/a-level-statistics/bivariate.html).
+// Every figure is a scatter diagram drawn from the pairs listed here (or, for the data-set figure, read from the practice
+// data set at build time), and every description lists every pair, so a reader who cannot see the picture has the same
+// data. A question figure's title and description describe the data, never the answer (they never name the kind of
+// correlation). The only lines drawn are GIVEN regression lines, written on the page with the same a and b.
+import { readFileSync } from 'node:fs';
+import { scatter } from '../figure-lib.mjs';
+
+const CSV = new URL('../data-set/met-office-stations-v1.csv', import.meta.url);
+
+const pairs = (xs, ys) => xs.map((x, i) => [x, ys[i]]);
+const listPairs = (points) => points.map(([x, y]) => `(${x}, ${y})`).join(', ');
+
+/** The made-up data sets on the page, as [x, y] pairs. test-unit/stats-bivariate.test.mjs keeps its own copy. */
+export const DATA = {
+  // Lessons 1 and 5: the highest temperature (degrees Celsius) and the cold drinks a cafe sold, on 10 days.
+  cafe: pairs([13, 15, 16, 18, 19, 21, 22, 24, 26, 28], [22, 30, 27, 38, 35, 46, 44, 52, 58, 64]),
+  // Lesson 2: height above sea level (metres) and the temperature at noon (degrees Celsius), 10 places on a path.
+  mountain: pairs([150, 240, 310, 400, 480, 560, 650, 720, 810, 900], [17.6, 17.9, 16.5, 16.9, 15.4, 16.0, 14.6, 15.1, 13.4, 13.9]),
+  // Check your knowledge 2: the mass of 12 apples (grams) and the number of seeds in each.
+  apples: pairs([112, 120, 128, 135, 141, 150, 156, 163, 170, 178, 185, 192], [6, 4, 8, 5, 7, 4, 8, 5, 6, 9, 5, 8]),
+  // Check your knowledge 2: the house number and the letters delivered in a week, 12 houses in one street.
+  houses: pairs([2, 7, 11, 15, 18, 23, 26, 31, 34, 39, 42, 47], [9, 4, 12, 6, 8, 11, 5, 10, 7, 13, 6, 8]),
+  // Check your knowledge 2: fertiliser (grams per square metre) and the yield of a plot (kilograms), 11 plots.
+  fertiliser: pairs([0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], [2.1, 3.4, 4.4, 5.1, 5.5, 5.6, 5.3, 4.8, 4.0, 3.0, 1.9]),
+  // Check your knowledge 3: hours a battery has been in use, and the charge left (per cent), 10 readings.
+  battery: pairs([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [92, 88, 76, 74, 61, 63, 49, 46, 40, 26]),
+  // Check your knowledge 3: hours of revision and a quiz mark out of 50, 10 students; the last pair is far from the rest.
+  revision: pairs([2, 3, 4, 5, 7, 8, 9, 10, 11, 6], [8, 9, 13, 12, 19, 18, 24, 23, 28, 41]),
+};
+
+/** The cafe's regression line of drinks on temperature, as the page gives it: y = -14.2 + 2.76x. */
+export const CAFE_LINE = [-14.2, 2.76];
+
+/** The clean data set's rows as objects, with the numbers as numbers. */
+function readRows() {
+  const [header, ...lines] = readFileSync(CSV, 'utf8').trim().split(/\r?\n/);
+  const names = header.split(',');
+  return lines.map((line) => Object.fromEntries(line.split(',').map((cell, i) => [names[i], /^-?\d+(\.\d+)?$/.test(cell) ? Number(cell) : cell])));
+}
+
+/** July (sunshine hours, mean daily maximum) pairs for one station, in year order. */
+export function julyPairs(station) {
+  return readRows().filter((row) => row.station === station && row.month === 7).sort((a, b) => a.year - b.year).map((row) => [row.sun_hours, row.tmax_degC]);
+}
+
+export const FIGURES = {
+  // ---- lesson 1: a scatter diagram, one point per day ----
+  'bivariate-cafe': () => scatter({
+    points: DATA.cafe,
+    x: [10, 30, 5],
+    y: [0, 70, 10],
+    xlabel: 'Highest temperature (degrees Celsius)',
+    ylabel: 'Cold drinks sold',
+    id: 'bivariate-cafe',
+    title: 'Cold drinks sold against the highest temperature, on 10 days at a cafe',
+    desc: `A scatter diagram with one point for each of 10 days. The horizontal axis is the highest temperature, from 10 to 30 degrees Celsius. The vertical axis is the number of cold drinks sold, from 0 to 70. The points, as (temperature, drinks), are ${listPairs(DATA.cafe)}. They rise from left to right, close to a straight line.`,
+  }),
+
+  // ---- lesson 2: describing correlation (the worked example) ----
+  'bivariate-mountain': () => scatter({
+    points: DATA.mountain,
+    x: [0, 1000, 200],
+    y: [12, 19, 1],
+    xlabel: 'Height above sea level (metres)',
+    ylabel: 'Temperature at noon (degrees Celsius)',
+    id: 'bivariate-mountain',
+    title: 'Temperature at noon against height above sea level, at 10 places on a mountain path',
+    desc: `A scatter diagram with one point for each of 10 places. The horizontal axis is the height above sea level, from 0 to 1000 metres. The vertical axis is the temperature at noon, from 12 to 19 degrees Celsius. The points, as (height, temperature), are ${listPairs(DATA.mountain)}. They fall from left to right, close to a straight line.`,
+  }),
+
+  // ---- Check your knowledge 2: question figures (the desc gives the data, never the kind of correlation) ----
+  'bivariate-apples': () => scatter({
+    points: DATA.apples,
+    x: [100, 200, 20],
+    y: [0, 10, 2],
+    xlabel: 'Mass of the apple (grams)',
+    ylabel: 'Number of seeds',
+    id: 'bivariate-apples',
+    title: 'The number of seeds against the mass, for 12 apples',
+    desc: `A scatter diagram with one point for each of 12 apples. The horizontal axis is the mass, from 100 to 200 grams. The vertical axis is the number of seeds, from 0 to 10. The points, as (mass, seeds), are ${listPairs(DATA.apples)}.`,
+  }),
+  'bivariate-houses': () => scatter({
+    points: DATA.houses,
+    x: [0, 50, 10],
+    y: [0, 14, 2],
+    xlabel: 'House number',
+    ylabel: 'Letters delivered in a week',
+    id: 'bivariate-houses',
+    title: 'Letters delivered in one week against the house number, for 12 houses in a street',
+    desc: `A scatter diagram with one point for each of 12 houses. The horizontal axis is the house number, from 0 to 50. The vertical axis is the number of letters delivered in the week, from 0 to 14. The points, as (house number, letters), are ${listPairs(DATA.houses)}.`,
+  }),
+  'bivariate-fertiliser': () => scatter({
+    points: DATA.fertiliser,
+    x: [0, 100, 20],
+    y: [0, 6, 1],
+    xlabel: 'Fertiliser (grams per square metre)',
+    ylabel: 'Yield (kilograms)',
+    id: 'bivariate-fertiliser',
+    title: 'The yield of 11 plots against the amount of fertiliser given',
+    desc: `A scatter diagram with one point for each of 11 plots. The horizontal axis is the fertiliser, from 0 to 100 grams per square metre. The vertical axis is the yield, from 0 to 6 kilograms. The points, as (fertiliser, yield), are ${listPairs(DATA.fertiliser)}.`,
+  }),
+
+  // ---- Check your knowledge 3: a question figure (the desc gives the data, never r) ----
+  'bivariate-battery': () => scatter({
+    points: DATA.battery,
+    x: [0, 10, 2],
+    y: [0, 100, 20],
+    xlabel: 'Hours in use',
+    ylabel: 'Charge left (per cent)',
+    id: 'bivariate-battery',
+    title: 'The charge left in a battery against the number of hours it has been in use, 10 readings',
+    desc: `A scatter diagram with one point for each of 10 readings. The horizontal axis is the hours in use, from 0 to 10. The vertical axis is the charge left, from 0 to 100 per cent. The points, as (hours, charge), are ${listPairs(DATA.battery)}.`,
+  }),
+
+  'bivariate-revision': () => scatter({
+    points: DATA.revision,
+    x: [0, 12, 2],
+    y: [0, 50, 10],
+    xlabel: 'Hours of revision',
+    ylabel: 'Quiz mark (out of 50)',
+    id: 'bivariate-revision',
+    title: 'The quiz mark against the hours of revision, for 10 students',
+    desc: `A scatter diagram with one point for each of 10 students. The horizontal axis is the hours of revision, from 0 to 12. The vertical axis is the quiz mark, from 0 to 50. The points, as (hours, mark), are ${listPairs(DATA.revision)}. Nine of the points run from (2, 8) at the left to (11, 28) at the right; the point (6, 41) lies far above them.`,
+  }),
+
+  // ---- lesson 5: the cafe data again, with its given regression line ----
+  'bivariate-cafe-line': () => scatter({
+    points: DATA.cafe,
+    line: CAFE_LINE,
+    x: [10, 30, 5],
+    y: [0, 70, 10],
+    xlabel: 'Highest temperature, x (degrees Celsius)',
+    ylabel: 'Cold drinks sold, y',
+    id: 'bivariate-cafe-line',
+    title: 'The cafe data with the regression line y = -14.2 + 2.76x',
+    desc: `The 10 points of the cafe data, as (temperature, drinks): ${listPairs(DATA.cafe)}. A dashed straight line, the regression line y = -14.2 + 2.76x, runs from about 13.4 drinks at 10 degrees Celsius to about 68.6 drinks at 30 degrees Celsius. The points lie close to it, some above and some below.`,
+  }),
+
+  // ---- lesson 7: two distinct sections of the data set on one diagram ----
+  'bivariate-july-two-stations': () => {
+    const oxford = julyPairs('Oxford');
+    const lerwick = julyPairs('Lerwick');
+    return scatter({
+      points: [...lerwick, ...oxford],
+      x: [50, 350, 50],
+      y: [10, 30, 5],
+      xlabel: 'Total sunshine in July (hours)',
+      ylabel: 'Mean daily maximum (degrees Celsius)',
+      id: 'bivariate-july-two-stations',
+      title: 'July at Lerwick and Oxford, 1991 to 2020: mean daily maximum temperature against total sunshine',
+      desc: `A scatter diagram with 60 points, one for each July from 1991 to 2020 at each of two stations. The horizontal axis is the total sunshine in the month, from 50 to 350 hours; the vertical axis is the mean daily maximum temperature, from 10 to 30 degrees Celsius. The points form two separate groups. Lerwick's 30 points, as (sunshine, temperature), are ${listPairs(lerwick)}. Oxford's 30 points are ${listPairs(oxford)}. Every Lerwick point is below 17 degrees Celsius and every Oxford point is above 20 degrees Celsius.`,
+    });
+  },
+};
