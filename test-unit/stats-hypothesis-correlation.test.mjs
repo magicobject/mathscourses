@@ -281,6 +281,43 @@ test('every figure is drawn from its pairs, and the values of r and the line on 
   assert.ok(!/outlier|far from|correlat|oval|unusual/i.test(words[1] + words[2]), 'the ponds figure title and desc do not give the answer');
 });
 
+test('the fish figures describe their points truly: the curve only as steep as the data show, the logs to exactly 3 places', () => {
+  const descOf = (svg) => /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg)[1];
+  // the rise in mass over each 3 cm step: 16, 34, 36, 64, 53, 102 g, so the points do not get steeper at every step
+  const rises = FISH.slice(1).map(([, mass], i) => mass - FISH[i][1]);
+  const steeperEveryStep = rises.every((rise, i) => i === 0 || rise > rises[i - 1]);
+  const curve = descOf(FIGURES['hypothesis-correlation-fish-curve']());
+  if (/more and more steeply|gets steeper/.test(curve)) assert.ok(steeperEveryStep, 'the description says steeper at every step, but the rises are not increasing');
+  assert.match(curve, /steeper on the right than on the left/);
+  const rightHalf = FISH[FISH.length - 1][1] - FISH[3][1];
+  const leftHalf = FISH[3][1] - FISH[0][1];
+  assert.ok(rightHalf > leftHalf, 'steeper on the right: the right half rises more than the left half');
+  assert.ok(!/gets steeper/.test(SOURCE), 'the page caption makes no every-step claim either');
+  // every log value in the description is printed with exactly 3 decimal places, trailing zeros kept
+  const logs = descOf(FIGURES['hypothesis-correlation-fish-logs']());
+  const listed = [...logs.matchAll(/\((-?\d+\.\d+), (-?\d+\.\d+)\)/g)];
+  assert.equal(listed.length, FISH.length);
+  for (const [index, found] of listed.entries()) {
+    assert.equal(found[1], Math.log10(FISH[index][0]).toFixed(3));
+    assert.equal(found[2], Math.log10(FISH[index][1]).toFixed(3));
+  }
+  assert.ok(logs.includes('(1.380, 2.238)'), 'log 24 is written 1.380, not 1.38');
+});
+
+test('lesson 6 says every board meets linearising in Pure and links where it is taught fully', () => {
+  assert.ok(SOURCE.includes('<h2>6. Straight lines from logarithms</h2>'), 'the lesson heading carries no board tag');
+  assert.ok(SOURCE.includes('<a href="../a-level/exp-modelling.html">Exponential modelling</a>'));
+  assert.ok(!/is for Edexcel/.test(SOURCE), 'no line tells other boards to skip the method');
+  // the [Edexcel] tag stays only on the statistics use, the exam question with a regression line
+  assert.deepEqual([...SOURCE.matchAll(/\[Edexcel\]/g)].length, 1);
+  assert.ok(SOURCE.includes('<h3>Question 3 (6 marks) [Edexcel]</h3>'));
+  // the rank-correlation question is tagged, and the lesson teaches ranks as data before it
+  const rankLesson = SOURCE.indexOf('the finishing places of the same 8 runners in two races');
+  const rankQuestion = SOURCE.indexOf('[MEI] Two judges each put the same 9 cakes in order');
+  assert.ok(rankLesson > 0 && rankQuestion > rankLesson);
+  assert.ok(!/tested with its own table/.test(SOURCE));
+});
+
 // ---------- every test decision on the page ----------
 
 // find: a piece of text that only that example or question has. pairs, r, tails and level: the test. significant:
@@ -292,7 +329,7 @@ const DECISIONS = [
   { find: 'A random sample of 25 pairs gives {m:r=-0.44}', pairs: 25, r: -0.44, tails: 2, level: 0.05, significant: true, alsoAt: { level: 0.01, significant: false } },
   { find: 'For a random sample of 14 pairs, {m:r=-0.49}', pairs: 14, r: -0.49, tails: 1, level: 0.05, significant: true },
   { find: 'For a random sample of 8 pairs, {m:r=0.69}', pairs: 8, r: 0.69, tails: 1, level: 0.025, significant: false },
-  { find: 'For a random sample of 30 pairs, {m:r=0.33}', pairs: 30, r: 0.33, tails: 2, level: 0.05, significant: false, alsoAt: { tails: 1, level: 0.05, significant: true } },
+  { find: 'For a random sample of 6 pairs, {m:r=0.77}', pairs: 6, r: 0.77, tails: 2, level: 0.05, significant: false, alsoAt: { tails: 1, level: 0.05, significant: true } },
   { find: 'The sample gives {m:r=-0.62}', pairs: 10, r: -0.62, tails: 1, level: 0.05, significant: false, wrongSide: true },
   { find: 'Survey A has 50 pairs', pairs: 50, r: 0.25, tails: 1, level: 0.05, significant: true },
   { find: 'Survey B has 6 pairs', pairs: 6, r: 0.71, tails: 1, level: 0.05, significant: false },
@@ -368,6 +405,7 @@ const P_VALUES = [
   { find: 'two-tailed test as 0.0187', pairs: 29, r: -0.434, tails: 2, shown: '0.0187', level: 0.01, significant: false },
   { find: '{m:rho>0} as 0.0446', pairs: 20, r: 0.39, tails: 1, shown: '0.0446', level: 0.025, significant: false },
   { find: 'two-tailed test as 0.0198', pairs: 32, r: -0.41, tails: 2, shown: '0.0198', level: 0.05, significant: true },
+  { find: 'for a two-tailed test as 0.038. The test is two-tailed', pairs: 28, r: -0.394, tails: 2, shown: '0.038', level: 0.05, significant: true },
 ];
 
 test('every p-value is the p-value of its own r and number of pairs, and the decision drawn from it is right', () => {
@@ -466,7 +504,7 @@ const TYPED = [
   { find: 'The model {m:y=4x^2.5}', value: () => Math.log10(4), wrongs: { 4: () => 4, 1.39: () => Math.log(4) } },
   { find: 'The model {m:y=6*1.3^x}', value: () => Math.log10(1.3), wrongs: { 1.3: () => 1.3, 0.778: () => Math.log10(6) } },
   // mixed review
-  { find: 'uses 25 pairs, at the 2% level', value: () => critical(25, 0.02, 2), wrongs: { 0.5052: () => critical(25, 0.01, 2), 0.3961: () => critical(25, 0.05, 2) } },
+  { find: 'uses 16 pairs, at the 2% level', value: () => critical(16, 0.02, 2), wrongs: { 0.6226: () => critical(16, 0.01, 2), 0.4973: () => critical(16, 0.05, 2) } },
   { find: '{m:log y=2.8-0.25 log x}', value: () => 10 ** 2.8, wrongs: { 2.8: () => 2.8, 0.562: () => 10 ** -0.25 } },
   { find: '{m:log y=0.48+0.21x}', value: () => 10 ** 0.21, wrongs: { 3.02: () => 10 ** 0.48, 0.21: () => 0.21 } },
   // exam style
@@ -566,7 +604,7 @@ test('every faded blank is the value worked out here, at the accuracy its step a
 
 // Given data: values a question or example states as its own data (a correlation coefficient from a study, a point on
 // a line), not worked out from anything else on the page.
-const GIVEN = ['0.365', '0.993', '0.998', '0.045', '0.064', '0.007701', '0.031592'];
+const GIVEN = ['0.365', '0.394', '0.998', '0.045', '0.064', '0.007701', '0.031592'];
 /** Every value the page may show, worked out here. */
 function explainedValues() {
   const values = [];
@@ -579,7 +617,7 @@ function explainedValues() {
   // powers of 10 and of e, and logarithms, used on the page
   for (const power of [0.5, 0.36, -0.08, 0.08, 1.25, 0.95, 0.045, 0.6, 0.9, 0.85, 0.12, 1.9, 0.17, -1.82, 0.7, 2.8, -0.25, 0.21, 0.48, 2.66, 0.064]) values.push(10 ** power);
   for (const power of [0.5, 0.36, 2.66]) values.push(Math.exp(power));
-  for (const number of [5, 500, 50000, 4, 6, 1.3, 2.5, 1.2, 100]) values.push(Math.log10(number), Math.log(number));
+  for (const number of [5, 500, 50000, 2, 50, 250, 4, 6, 1.3, 2.5, 1.2, 100]) values.push(Math.log10(number), Math.log(number));
   // the warm-up's binomial p-value: B(25, 0.3), P(X <= 10) and 1 - P(X <= 10)
   let atMostTen = 0;
   let ways = 1;

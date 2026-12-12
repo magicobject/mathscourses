@@ -110,7 +110,7 @@ test.describe('the table, the figures and the notation are drawn', () => {
     }
     await expect(page.locator('svg[aria-labelledby="hypothesis-correlation-fish-logs-t hypothesis-correlation-fish-logs-d"] g[data-line-a="-1.82"][data-line-b="2.92"]')).toHaveCount(1);
     // the question figure sits inside its question, after the question text
-    const q = page.locator('.q[data-type="mc"]', { hasText: 'The diagram shows 12 ponds' });
+    const q = page.locator('.q[data-type="mc"]', { hasText: 'dragonfly species seen at 12 ponds' });
     await expect(q.locator('.qtext + figure.qfig-lg svg')).toHaveCount(1);
   });
 
@@ -118,7 +118,7 @@ test.describe('the table, the figures and the notation are drawn', () => {
     await page.goto(PAGE_PATH);
     const alternatives = await page.locator(`${ONE_TAILED} .qtext math`).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('alttext') ?? ''));
     expect(alternatives).toContain('H sub 0');
-    expect(alternatives.join(' | ')).toMatch(/rho|ρ/);
+    expect(alternatives.join(' | ')).toMatch(/rho|\u03c1/);
   });
 
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
@@ -130,7 +130,7 @@ test.describe('the table, the figures and the notation are drawn', () => {
 
   test('the topics it builds on and the data set are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    for (const target of ['hypothesis-binomial.html', 'bivariate.html', 'data-set.html', '../a-level/exponentials-logs.html']) {
+    for (const target of ['hypothesis-binomial.html', 'bivariate.html', 'data-set.html', '../a-level/exponentials-logs.html', '../a-level/exp-modelling.html']) {
       await expect(page.locator(`main a[href="${target}"]`).first()).toBeVisible();
       const response = await page.request.get(new URL(target, `http://localhost${PAGE_PATH}`).pathname);
       expect(response.ok(), target).toBe(true);

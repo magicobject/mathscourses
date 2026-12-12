@@ -12,6 +12,8 @@ const CSV = new URL('../data-set/met-office-stations-v1.csv', import.meta.url);
 
 const pairs = (xs, ys) => xs.map((x, i) => [x, ys[i]]);
 const listPairs = (points) => points.map(([x, y]) => `(${x}, ${y})`).join(', ');
+/** Pairs written to exactly 3 decimal places, trailing zeros kept, as the description promises. */
+const listPairsTo3dp = (points) => points.map(([x, y]) => `(${x.toFixed(3)}, ${y.toFixed(3)})`).join(', ');
 const log10 = (value) => Math.round(Math.log10(value) * 1000) / 1000;
 
 /** The made-up data sets on the page, as [x, y] pairs. */
@@ -78,7 +80,7 @@ export const FIGURES = {
     ylabel: 'Mass (grams)',
     id: 'hypothesis-correlation-fish-curve',
     title: 'Mass against length, for 7 fish',
-    desc: `A scatter diagram with one point for each of 7 fish. The horizontal axis is the length, in centimetres, from 10 to 30. The vertical axis is the mass, in grams, from 0 to 350. The points, as (length, mass), are ${listPairs(DATA.fish)}. They rise from left to right more and more steeply, along a curve.`,
+    desc: `A scatter diagram with one point for each of 7 fish. The horizontal axis is the length, in centimetres, from 10 to 30. The vertical axis is the mass, in grams, from 0 to 350. The points, as (length, mass), are ${listPairs(DATA.fish)}. They rise from left to right along a curve that is steeper on the right than on the left.`,
   }),
   'hypothesis-correlation-fish-logs': () => {
     const points = fishLogPoints();
@@ -91,7 +93,7 @@ export const FIGURES = {
       ylabel: 'log y, where y is the mass (grams)',
       id: 'hypothesis-correlation-fish-logs',
       title: 'log y against log x for the 7 fish, with the given regression line',
-      desc: `A scatter diagram of the same 7 fish after taking logarithms to base 10. The horizontal axis is log x, from 1 to 1.5, where x is the length in centimetres. The vertical axis is log y, from 1 to 2.6, where y is the mass in grams. The points, as (log x, log y) to 3 decimal places, are ${listPairs(points)}. They lie very close to the dashed straight line log y = -1.82 + 2.92 log x.`,
+      desc: `A scatter diagram of the same 7 fish after taking logarithms to base 10. The horizontal axis is log x, from 1 to 1.5, where x is the length in centimetres. The vertical axis is log y, from 1 to 2.6, where y is the mass in grams. The points, as (log x, log y) to 3 decimal places, are ${listPairsTo3dp(points)}. They lie very close to the dashed straight line log y = -1.82 + 2.92 log x.`,
     });
   },
 
