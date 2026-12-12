@@ -690,9 +690,11 @@ test('lesson 7: putting it together', () => {
 });
 
 test('flip it: from the solution back to the right-hand side', () => {
-  const rhs = find('is {m:x=3}, {m:y=-1}, where {m:A=mat(2, 3; 1, 4)}');
+  const rhs = find('is {m:x=2}, {m:y=1}, where {m:A=mat(2, 3; 1, 4)}');
   const Ar = matricesIn(decode(rhs.text))[0];
-  expectMatrix(rhs, columnOf(apply(Ar, [3, -1])), [[columnOf(apply(Ar, [3, 1])), /treated/], [columnOf(apply(Ar, [-1, 3])), /wrong way round/]]);
+  const ArTransposed = [[Ar[0][0], Ar[1][0]], [Ar[0][1], Ar[1][1]]];
+  assert.notDeepEqual(apply(Ar, [2, 1]), [2, 1], 'the right-hand side is not the given solution, so it cannot be typed back');
+  expectMatrix(rhs, columnOf(apply(Ar, [2, 1])), [[columnOf(apply(ArTransposed, [2, 1])), /columns of/], [columnOf(apply(Ar, [1, 2])), /wrong way round/]]);
   const unknownP = find('{m:4x-3y=h} and {m:x+y=1} is');
   const rowP = readEquation('4x-3y=0', ['x', 'y']).row;
   const secondEquation = readEquation('x+y=1', ['x', 'y']);

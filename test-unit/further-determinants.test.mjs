@@ -285,10 +285,10 @@ test('lesson 3: the sign of the determinant', () => {
   expectValue(find('rotation through {m:90deg} clockwise'), det(clockwise), [[-1, /0\+1/]]);
   const stretch = [[-2, 0], [0, 3]];
   expectValue(find('is applied to a shape. By what factor is the area multiplied?'), Math.abs(det(stretch)), [[det(stretch), /cannot/]]);
-  const kValues = solutions((k) => det([[3, k], [1, 2]]) < 0 && near(Math.abs(det([[3, k], [1, 2]])), 5));
-  assert.deepEqual(kValues, [11]);
-  assert.ok(det([[3, 1], [1, 2]]) > 0 && near(det([[3, 1], [1, 2]]), 5), 'k = 1 keeps the orientation');
-  expectValue(find('reverses orientation and multiplies area by 5. Find'), 11, [[1, /positive/], [-11, /dropped a sign/]]);
+  const kValues = solutions((k) => det([[4, k], [1, 3]]) < 0 && near(Math.abs(det([[4, k], [1, 3]])), 5));
+  assert.deepEqual(kValues, [17]);
+  assert.ok(det([[4, 7], [1, 3]]) > 0 && near(det([[4, 7], [1, 3]]), 5), 'k = 7 keeps the orientation');
+  expectValue(find('reverses orientation and multiplies area by 5. Find'), 17, [[7, /positive/], [-17, /dropped a sign/]]);
   assert.deepEqual(solutions((k) => det([[2, k], [1, 3]]) < 0 && near(Math.abs(det([[2, k], [1, 3]])), 4)), [10], 'the worked example');
   const half = find('The matrix M has determinant {m:frac(1, 2)}');
   covered.add(half);

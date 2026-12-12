@@ -274,7 +274,7 @@
       <p class="qtext">Use matrices to solve {m:5x+2y=7} and {m:7x+3y=9}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
       <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(5, 2; 7, 3)} is {m:dmat(5, 2; 7, 3)=1}, so {m:A^(-1)=mat(3, -2; -7, 5)}.</li></ol>
       <ul class="wrong">
-        <li data-if="53 | 76">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="53 | 76">You multiplied the right-hand column by {m:A} itself. The solution is the inverse of {m:A} times the right-hand column, so use the inverse, not {m:A}.</li>
         <li data-if="39 | 94">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
         <li data-if="-4 | 3">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
       </ul>
@@ -922,7 +922,7 @@
 
     <div class="worked">
       <h3>Worked example: an unknown in the equations</h3>
-      <p>The solution of {m:a x+2y=7} and {m:x+b y=6} is {m:x=3}, {m:y=-1}. Find {m:a} and <b>c</b>.</p>
+      <p>The solution of {m:a x+2y=7} and {m:x+b y=6} is {m:x=3}, {m:y=-1}. Find {m:a} and {m:b}.</p>
       <ol class="steps"><li>Put the solution into the first equation: {m:3a+2*(-1)=7}, so {m:3a=9}.</li><li>Put it into the second: {m:3+b*(-1)=6}, so {m:-b=3}.</li></ol>
       <p>{m:a=3} and {m:b=-3}. Check: {m:3*3+2*(-1)=7} and {m:3+(-3)*(-1)=6}.</p>
     </div>
@@ -1055,14 +1055,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="3 | -1" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">The solution of {m:A}<b>x</b> = <b>c</b> is {m:x=3}, {m:y=-1}, where {m:A=mat(2, 3; 1, 4)}. Find <b>c</b>. Type <b>c</b> in the grid.</p>
-      <ol class="ladder"><li>Multiply {m:A} by the column {m:mat(3; -1)}.</li><li>Row 1 is {m:2, 3} and the column is {m:3, -1}.</li></ol>
+    <div class="q" data-answers="7 | 6" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The solution of {m:A}<b>x</b> = <b>c</b> is {m:x=2}, {m:y=1}, where {m:A=mat(2, 3; 1, 4)}. Find <b>c</b>. Type <b>c</b> in the grid.</p>
+      <ol class="ladder"><li>Multiply {m:A} by the column {m:mat(2; 1)}.</li><li>Row 1 is {m:2, 3} and the column is {m:2, 1}.</li></ol>
       <ul class="wrong">
-        <li data-if="9 | 7">You treated {m:-1} as {m:1}. The top entry is {m:2*3+3*(-1)=6-3}, not {m:6+3}.</li>
-        <li data-if="7 | 11">You put {m:x=-1} and {m:y=3}, the solution the wrong way round. {m:x} is {m:3} and {m:y} is {m:-1}.</li>
+        <li data-if="5 | 10">You used the columns of {m:A} in place of its rows. The top entry is row 1, {m:2, 3}, with the column: {m:2*2+3*1=7}.</li>
+        <li data-if="8 | 9">You put {m:x=1} and {m:y=2}, the solution the wrong way round. {m:x} is {m:2} and {m:y} is {m:1}.</li>
       </ul>
-      <div class="solution"><p><b>c</b> = {m:A}<b>x</b> = {m:mat(2, 3; 1, 4)mat(3; -1)=mat(2*3+3*(-1); 1*3+4*(-1))=mat(3; -1)}.</p></div>
+      <div class="solution"><p><b>c</b> = {m:A}<b>x</b> = {m:mat(2, 3; 1, 4)mat(2; 1)}. Top: {m:2*2+3*1=7}. Bottom: {m:1*2+4*1=6}. So <b>c</b> = {m:mat(7; 6)}.</p></div>
     </div>
 
     <div class="q" data-answers="11" data-mode="value">
@@ -1137,7 +1137,7 @@
         <li data-why="You cannot divide by a matrix. You multiply by its inverse, on the correct side.">He should have divided <b>c</b> by {m:A}</li>
       </ul>
       <ol class="ladder"><li>Where is {m:A} in {m:A}<b>x</b>?</li><li>{m:A^(-1) A=I} only if the two are side by side.</li></ol>
-      <div class="solution"><p>In {m:A}<b>x</b>, {m:A} is on the left of {m:x}, so multiply on the left: {m:A^(-1) A}<b>x</b> = {m:A^(-1)}<b>c</b> gives <b>x</b> = {m:A^(-1)}<b>c</b>.</p></div>
+      <div class="solution"><p>In {m:A}<b>x</b>, {m:A} is on the left of <b>x</b>, so multiply on the left: {m:A^(-1) A}<b>x</b> = {m:A^(-1)}<b>c</b> gives <b>x</b> = {m:A^(-1)}<b>c</b>.</p></div>
     </div>
 
     <div class="q" data-type="mc">
