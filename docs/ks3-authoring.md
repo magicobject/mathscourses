@@ -2,6 +2,8 @@
 
 For anyone (agent or person) adding a unit to the KS3 book (`/courses/ks3/`, Years 7 to 9). Read it with [ks3-plan.md](ks3-plan.md) (sections 2, 4, 5 and 9 are binding), [ks3-design.md](ks3-design.md) and [book-authoring.md](book-authoring.md) (the voice rules and the answer checker are shared with the GCSE and KS2 books). Two finished pilot units are the models to copy: `src/book/ks3/units/y7-ready/page.html` (number, with links back to KS2) and `src/book/ks3/units/y7-algebra-notation/page.html` (algebra, with a tool).
 
+**Read [course-lessons.md](course-lessons.md) first:** the clarity standard, the no-repeat and no-printed-answer rules, the notation decisions and the review process that apply to every course.
+
 ## What a unit is
 
 A unit is one folder, `src/book/ks3/units/<id>/`, with three possible files:

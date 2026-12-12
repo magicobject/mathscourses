@@ -2,6 +2,8 @@
 
 For anyone (agent or person) adding or editing a mission in the KS2 book (`/courses/ks2/`, Years 3 to 6). It is binding. Read it with [ks2-plan.md](ks2-plan.md) (sections 3, 4, 5, 7 and 9), [ks2-design.md](ks2-design.md), [ks2-syllabus.md](ks2-syllabus.md) and [book-authoring.md](book-authoring.md) (the voice rules and the answer checker are shared with the GCSE and KS3 books). [ks3-authoring.md](ks3-authoring.md) carries the lessons of the maths checks; they apply here too and are folded in below. Models to copy: `src/book/ks2/missions/y3-compare-order/page.html` (number, a number line and place-value blocks, the put-in-order answer) and `src/book/ks2/missions/y4-decimals-compare-round/page.html`.
 
+**Read [course-lessons.md](course-lessons.md) first:** the clarity standard, the no-repeat and no-printed-answer rules, the notation decisions and the review process that apply to every course.
+
 Children are 7 to 11. **Nothing leaves the device**: no accounts, analytics, fonts, CDN or embeds. Progress and stickers are in `localStorage` only.
 
 ## What a mission is

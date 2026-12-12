@@ -1,0 +1,111 @@
+# Lessons from building the courses (read before writing or reviewing any course page)
+
+This guide collects what the clarity reviews, maths checks and build work on KS2, KS3, GCSE, A-level Pure and Further Pure showed (to 12 Dec 2026). It applies to **every course, including new ones**. Each course's own authoring guide ([book-authoring.md](book-authoring.md), [alevel-book-authoring.md](alevel-book-authoring.md), [ks2-authoring.md](ks2-authoring.md), [ks3-authoring.md](ks3-authoring.md), and the Further Pure plan [further-pure-plan.md](further-pure-plan.md)) still says how its pages are built; this guide says what every page must get right. Where a course guide is stricter, the course guide wins.
+
+Why it exists: a clarity review of every A-level topic, then Further Pure and GCSE in batches of five, found the same faults again and again. The commonest, by far, was a question whose answer was already on the page. Writing the page right first time is much cheaper than finding dozens of these per page later.
+
+## 1. The two faults found on almost every page
+
+1. **A question repeats a worked or faded example.** The same numbers, expression, equation, matrix, data set or context, so the student copies the answer from a few lines up. This includes:
+   - exam questions built from the lesson's own worked examples;
+   - a Flip it question that is the Flip it worked example with blanks;
+   - two questions on the same page that are the same question;
+   - a faded example that repeats the worked example's last step;
+   - a question that is a worked example run backwards.
+
+   **Rule:** every question uses data that no worked example, faded example, Key idea, Flip it panel or earlier question on the page has used. A worked example's matrix, curve or data may appear again only if it is the lesson's running example and the question asks something genuinely new; on the Further Pure matrix pages, say why in `ALLOWED_REUSE` in `test-unit/further-no-repeat.test.mjs`; elsewhere, say why in the PR.
+2. **The answer is printed before the question asks for it.** This happens in four ways:
+   - in a Key idea ("70 students, 16 per minibus, need 5" above the minibus question);
+   - in a "Type it like ..." sample that is the answer itself;
+   - in a figure title, desc or label;
+   - in the question itself (the answer is a number given as data, or "true for every n ≥ 10 ... find the smallest n").
+
+   **Rule:** no answer equals data given in the question or printed earlier on the page; "Type it like" samples have the right form but never the right value.
+
+## 2. The clarity standard
+
+Read the page as a capable student meeting the topic for the first time who has done **only the prerequisites** in the topic graph. Then check:
+
+- **Show every step; never assert one.** If a line needs working ("this gives 2(x + 1) = 3(x − 3)"), show the working.
+- **A number example before the letters.** Every new idea gets a concrete case first, then the general form.
+- **A reason for every rule within reach.** Give it where the rule appears, or point to "Why it works" by name. A reason parked in "Why it works" with no pointer counts as missing.
+- **Only what the prerequisites teach.** No hint, method or fact from a topic that isn't in the graph's `needs` (implicit differentiation, factorials, square roots, negative × negative, the vector equation of a line, a determinant fact, an integral from the next topic). Either add the prerequisite (the owner decides on graph changes that move a topic) or teach it briefly on the page with a number example and a reason, saying where it is taught fully.
+- **Define before use.** A term, symbol or name (three-letter angle names, lines of symmetry, reciprocal, n! and 0! = 1, minor, cofactor, adjugate, shear, S∞) is defined in the lesson before any question uses it, not inside a hint.
+- **One meaning per letter on a page.** No case clashes, no letter reused for an entry and the column it sits in, no k as a plane's constant when k is a unit vector. Follow the notation decisions in section 3.
+- **Order.** Easier cases before harder ones; nothing used before it is taught.
+- **No claims that depend on topic order** ("a transformation you have not met before", "the next topic") unless the topic graph makes them true. Prefer "you may not have met".
+- **No overclaims and no unsourced exam-board claims.** A board claim must be backed by the course's syllabus document; otherwise write "check your own board's specification". No general statement that the page's own examples contradict.
+- **Figures agree with the text,** and a figure never gives an answer away.
+- **Lesson text never gives away a later answer.**
+- **Wording:** plain, short sentences. "just", "simply", "easy", "obviously" and "clearly" are banned. Say numerator and denominator, never top and bottom (A-level and Further). Units in full where they are read aloud.
+- **Layout:** every formula fits a 320px screen (split a long sum into steps; the math-fit specs check this); no page scrolls sideways at 320px.
+
+## 3. Notation decisions (binding across courses)
+
+- **Quadratics (A-level and Further):** p and q are the two roots of a quadratic. Known exceptions still to tidy: (x + p)² + q in `gcse/proof.html`, `further-pure/inverse-trig-calculus.html` and `src/book/alevel/glossary/algebra.mjs`. Completed square a(x + h)² + k, vertex (−h, k).
+- **Circles:** general form x² + y² + 2gx + 2fy + c = 0, centre (−g, −f), r² = g² + f² − c.
+- **Trig equations:** principal value α, then symmetry for the second solution, then whole periods.
+- **Figures:** an unknown side gets its own letter; an unknown angle gets "?".
+- **Further Pure:**
+  - Polynomial roots are α, β, γ, δ (stated once as the A-level p, q). Coefficients are a to e; a factor with root α is (z − α). Never p, q or r as coefficients. Root sums are Σα, Σαβ, Σαβγ and αβγδ.
+  - On the Argand diagram, the argument is θ and the acute reference angle is φ.
+  - Matrices are capital letters. A column or vector is a bold small letter in running text (`<b>x</b>`) or written out as mat(x; y) in maths, never the same letter as one of its entries. For simultaneous equations, the unknowns are <b>x</b> with entries x, y, z, and the right-hand column is <b>c</b>.
+  - Lines are r = a + λd (position vector a, direction d; two lines a₁ + λd₁ and a₂ + μd₂): the direction is never b, so b stays free for the position vector of B. Decided 12 Dec 2026 for new and revised pages; pages not yet through their clarity batch may still use r = a + λb. A plane's constant gets a letter that clashes with nothing else on its page, never k.
+- **Partial fractions:** A, B, C for the numerators.
+
+## 4. Process that works
+
+- **Author, then an independent clarity review (a reviewer agent run on the `fable` model), then fixes, then a separate maths check.** No agent checks its own work.
+  - The review is read-only, by a different model from the author (a `fable` reviewer). It covers about five pages at a time and checks the prerequisite pages too.
+  - The fixer (a `developer` agent run on `opus`) applies every HIGH and MEDIUM finding.
+  - A separate `tester` recomputes every answer key, wrong-answer value, hint, solution and mark scheme with node, and checks that no test was weakened.
+  - Merge only when the maths check and CI pass.
+- **Reviews: confirm every helper finding against the source yourself.** A helper's line numbers and "repeat" claims are sometimes wrong.
+- **Fixes: choose new data that is not already elsewhere on the page.** Fixers repeatedly found the reviewer's suggested numbers clashed with another question or answer. Recompute each change with node.
+- **Maths checks catch what fixers miss.** Watch for:
+  - a find-and-replace slip ("find a and c" for "find a and b");
+  - a new question whose answer is a fixed point of the data (the answer equals the given solution);
+  - an equal-diagonal matrix that lets a slip be marked right.
+- **Two rounds on the same area without settling:** stop and take it to the owner with a recommendation.
+
+## 5. Make the lesson a test
+
+A rule that the reviews keep finding belongs in a test, not only in a guide:
+
+- **In place:**
+  - `test-unit/faded-no-repeat.test.mjs` (every course): a faded example must not repeat a worked example above it.
+  - The KS3 check-question rule ([ks3-authoring.md](ks3-authoring.md)): check questions do not repeat the worked or faded numbers.
+  - `test-unit/further-no-repeat.test.mjs` (the Further Pure matrix pages): a question must not set a matrix that a worked example above it has worked. It has a pinned allow-list (`ALLOWED_REUSE`) with a reason for each entry, and a guard that fails when an entry is no longer needed. It is being widened to sums and main expressions and to more pages.
+  - Course-specific checks: worked steps say "because" and figure titles and descs never name the right option (KS3, `test-unit/support/ks3-lints.mjs`); expressions don't break across lines (KS2, KS3 and some Further pages); math-fit at 320px (`test/alevel-math-fit.spec.ts` and the Further per-topic specs); axe on every page and state. **A new course must register its pages for each** (`test/support/pages.ts`, `test/support/book-pages.ts`) or add its own.
+- **Not yet built (to add):**
+  - the repeat check for questions on every course, comparing numbers, expressions and equations as well as matrices;
+  - a "Type it like" check: a sample never equals the question's answer;
+  - an answer-in-question check: no key equals a number or expression printed in its own question.
+
+## 6. Working on many pages at once
+
+- **One worktree and branch per batch,** off a fresh `origin/main`. A batch edits only its own pages, their figure sources, their per-topic files and their own tests.
+- **Shared files are off limits to batch fixers:**
+  - every course's `topics.mjs`, `glossary.mjs` and the shared tests;
+  - `scripts/`, `public/js/`, CSS, templates and `test/support/`;
+  - `docs/`, including the backlog;
+  - `public/audio/`.
+
+  A needed shared change is listed in a "Shared changes needed" section of the PR, and one small PR makes them all afterwards.
+- **Rebase onto `origin/main` before every push,** rebuild and retest; merge PRs one at a time.
+- **Only one Playwright run at a time on a machine** (they share a port). The local default is 4 workers (`playwright.config.ts`); pass `--workers=2` when other worktrees are also building or testing. As of 12 Dec 2026 two failures showed locally but passed in CI: trig-compound math-fit (tan(A + B) 16px too wide) and further polar-area at 320px. They are on the backlog; don't treat a red test as one of these without checking.
+- **Helper agents:** a lead that hands pages to helpers must wait for them inside its own run (ending its turn to wait forces an early hand-back). One fixer per batch, doing each page in turn, is more reliable. Fixers can hit their turn limit on big batches: batch edits into node scripts and resume them with a message.
+- **Changing page text changes the Listen sentences.** Recordings are redone in their own job (`public/audio/` is shared); a batch never touches them.
+
+## 7. Tooling
+
+- Never use `sed -i` (it strips CRLF): edit with node or the Edit tool, keep each file's line endings.
+- On the owner's machine a security hook refuses commands whose text has a dot followed by an asterisk (it looks like a secret-file glob): write `[^\n]*` in grep and sed patterns. Never read secret files. Put commit and PR text in a file (`git commit -F`, `gh pr create -F`).
+- Playwright: `npm run build`, then `WM_ALREADY_BUILT=1 npx playwright test <specs> --retries=0`.
+- Generated files (`public/**/*.html`, search indexes, `public/js/built/`) are never hand-edited or committed.
+
+## 8. Listening (Listen and recordings)
+
+- The voice says the letter A as "eigh". Decided 12 Dec 2026, and in the code once the speech-rules PR merges (until then `book-speech.mjs` only respells the letter A): names made of several capitals are spelled letter by letter with spaces and no pauses ("V eigh B C D"), and a unit after "in" is said in full ("in metres").
+- Never put an answer in text that is read aloud before the student has tried.
+- After a speech-rule change, re-record every clip whose spoken text changes, and check them with `scripts/audio-check.py`. The owner listens to a sample.
