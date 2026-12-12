@@ -143,30 +143,30 @@ test('every typed number answer is worked out again from the question, and each 
   const smallestC = [...Array(30).keys()].map((n) => n - 10).find((k) => discriminant(1, 4, k) < 0);
   expectNumber('smallest whole number {m:c}', smallestC, [range(-10, 20).find((k) => discriminant(1, 4, k) === 0)]);
   // lesson 2
-  const threeTwo = real(polyMul([1, neg(c(3, 2))], [1, neg(c(3, -2))]));
-  expectNumber(['Find {m:b}', '{m:3+2i} and {m:3-2i}'], threeTwo[1], [-threeTwo[1]]);
-  expectNumber(['Find {m:c}', '{m:3+2i} and {m:3-2i}'], threeTwo[2], [3 * 3 - 2 * 2, 3 * 3]);
+  const fourThree = real(polyMul([1, neg(c(4, 3))], [1, neg(c(4, -3))]));
+  expectNumber(['Find {m:b}', '{m:4+3i} and {m:4-3i}'], fourThree[1], [-fourThree[1]]);
+  expectNumber(['Find {m:c}', '{m:4+3i} and {m:4-3i}'], fourThree[2], [4 * 4 - 3 * 3, 4 * 4]);
   expectNumber(['{m:-1+3i} and {m:-1-3i}'], real(polyMul([1, neg(c(-1, 3))], [1, neg(c(-1, -3))]))[2], [(-1) * (-1) - 9, 9 - 1]);
   // lesson 3
   const factorThirteen = real(polyMul([1, neg(c(2, 3))], [1, neg(c(2, -3))]));
   expectNumber(['quadratic factor is {m:z^2-4z+c}'], factorThirteen[2], [4 - 9, 9 - 4]);
   const found = polyMul([1, -4, 13], [1, -1]);
-  assert.deepEqual(found.map((x) => x.re), [1, -5, 17, -13], 'p = -1 makes (z^2-4z+13)(z+p) the cubic');
-  expectNumber('Compare the constant terms to find {m:p}', -1, [1, -13]);
+  assert.deepEqual(found.map((x) => x.re), [1, -5, 17, -13], 'alpha = 1 makes (z^2-4z+13)(z-alpha) the cubic');
+  expectNumber('Compare the constant terms to find {m:alpha}', 1, [-1, -13]);
   const cubicC = [...Array(30).keys()].find((k) => same(polyValue([1, -6, k], c(3, 1)), c(0)));
   expectNumber('{m:(z-2)(z^2-6z+c)}', cubicC, [9 - 1]);
   // lesson 4
   const quarticQ = [...Array(60).keys()].find((q) => sameSet(polyMul([1, -4, 5], [1, 0, q]).map((x) => x.re), [1, -4, 14, -36, 45]) || polyMul([1, -4, 5], [1, 0, q]).every((x, i) => near(x.re, [1, -4, 14, -36, 45][i])));
-  expectNumber('Find {m:q} by comparing the constant terms', quarticQ, [45 - 5]);
+  expectNumber('Find {m:m} by comparing the constant terms', quarticQ, [45 - 5]);
   expectNumber('What is its constant term?', polyMul([1, -2, 2], [1, 0, 4])[4].re, [2 + 4]);
   // lesson 5: put the root in, and both parts of the result are zero
   const solveFor = (build, candidates) => candidates.find((value) => same(build(value), c(0)));
-  expectNumber(['{m:z^2+pz+q=0}', 'root {m:3+i}', 'Find {m:p}'], solveFor((p) => polyValue([1, p, 10], c(3, 1)), range(-20, 20)), [6]);
-  expectNumber(['{m:z^2+pz+q=0}', 'root {m:3+i}', 'Find {m:q}'], solveFor((q) => polyValue([1, -6, q], c(3, 1)), range(-30, 30)), [power(c(3, 1), 2).re, -10]);
+  expectNumber(['{m:z^2+kz+m=0}', 'root {m:3+i}', 'Find {m:k}'], solveFor((k) => polyValue([1, k, 10], c(3, 1)), range(-20, 20)), [6]);
+  expectNumber(['{m:z^2+kz+m=0}', 'root {m:3+i}', 'Find {m:m}'], solveFor((m) => polyValue([1, -6, m], c(3, 1)), range(-30, 30)), [power(c(3, 1), 2).re, -10]);
   expectNumber('and the root {m:-2+3i}', real(polyMul([1, neg(c(-2, 3))], [1, neg(c(-2, -3))]))[2], [9 - 4]);
-  expectNumber('{m:z^3+pz^2+qz-6=0}', solveFor((p) => polyValue([1, p, 8, -6], c(1, 1)), range(-20, 20)), [5, -1]);
-  expectNumber('{m:z^3+az^2+4z+8=0}', solveFor((a) => polyValue([1, a, 4, 8], c(0, 2)), range(-20, 20)), [-2, 8]);
-  expectNumber('{m:z^2+az+5=0}', solveFor((a) => polyValue([1, a, 5], c(1, 2)), range(-20, 20)), [2]);
+  expectNumber('{m:z^3+kz^2+mz-6=0}', solveFor((k) => polyValue([1, k, 8, -6], c(1, 1)), range(-20, 20)), [5, -1]);
+  expectNumber('{m:z^3+kz^2+9z+27=0}', solveFor((k) => polyValue([1, k, 9, 27], c(0, 3)), range(-20, 20)), [-3, 27]);
+  expectNumber('{m:z^2+kz+5=0}', solveFor((k) => polyValue([1, k, 5], c(1, 2)), range(-20, 20)), [2]);
   // lesson 6: the positive x for the quartic in x squared
   const u = quadraticRoots(1, -5, -36).map((value) => value.re);
   assert.deepEqual(u.sort((a, b) => a - b), [-4, 9]);
@@ -174,7 +174,7 @@ test('every typed number answer is worked out again from the question, and each 
   assert.equal(Math.sqrt(-(-4)), 2, 'the slip 2 is the square root of the negative value of x squared, with its sign dropped');
   // lesson 7
   expectNumber('smallest possible number of real roots', 5 - 4, [0, 3]);
-  expectNumber('exactly 2 real roots, all different', 6 - 2, [2, 3]);
+  expectNumber('exactly 2 real roots, all different', 8 - 2, [2, 3]);
   expectNumber('exactly one real root. How many non-real', 3 - 1, [1]);
   // flip it
   expectNumber(['Find {m:b}', '{m:4+i} and {m:4-i}'], real(polyMul([1, neg(c(4, 1))], [1, neg(c(4, -1))]))[1], [8]);
@@ -197,13 +197,13 @@ test('every typed number answer is worked out again from the question, and each 
   assert.ok(same(polyValue(examCubic, c(2, 2)), c(0)), '2+2i is a root of the exam cubic');
   const examRealRoot = range(-20, 20).find((r) => same(polyValue(examCubic, c(r)), c(0)));
   expectNumber(['Find the real root', '{m:2+2i}'], examRealRoot, [1, 8]);
-  const examP = solveFor((p) => polyValue([1, p, 13], c(3, 2)), range(-20, 20));
-  expectNumber(['{m:z^2+pz+q=0}', 'root {m:3+2i}', 'Find {m:p}'], examP, [6, -power(c(3, 2), 2).im]);
-  const examQ = solveFor((q) => polyValue([1, examP, q], c(3, 2)), range(-30, 30));
-  expectNumber(['and {m:p=-6}', 'Find {m:q}'], examQ, [5 - 3 * examP, -13]);
+  const examP = solveFor((k) => polyValue([1, k, 40], c(6, 2)), range(-20, 20));
+  expectNumber(['{m:z^2+kz+m=0}', 'root {m:6+2i}', 'Find {m:k}'], examP, [-examP, -power(c(6, 2), 2).im]);
+  const examQ = solveFor((m) => polyValue([1, examP, m], c(6, 2)), range(-60, 60));
+  expectNumber(['and {m:k=-12}', 'Find {m:m}'], examQ, [power(c(6, 2), 2).re - 6 * examP, -examQ]);
   const quarticExam = [1, -2, 9, -8, 20];
   assert.deepEqual(polyMul([1, -2, 5], [1, 0, 4]).map((x) => x.re), quarticExam);
-  expectNumber('so {m:g(z)=(z^2-2z+5)(z^2+pz+q)}', 4, [20 - 5]);
+  expectNumber('so {m:g(z)=(z^2-2z+5)(z^2+kz+m)}', 4, [20 - 5]);
   assert.ok(typed.filter((question) => question.mode === 'value').every((question) => covered.has(question)), 'every value question is covered: ' + typed.filter((question) => question.mode === 'value' && !covered.has(question)).map((question) => plain(question.text).slice(0, 60)).join(' | '));
 });
 
@@ -246,7 +246,7 @@ test('every list or number answer in complex mode is worked out again, and each 
   expectSquareRoots('Find the square roots of {m:2i}', c(0, 2), [{ roots: plusMinus(c(1, -1)), squaresTo: c(0, -2), named: '-2i' }, { roots: plusMinus(c(0, 2)), squaresTo: c(-4) }]);
   // lesson 7
   expectList('Work out {m:f(1+2i)}', [polyValue([1, -2, 3], c(1, 2))], [[c(0)], [add(add(power(c(1, 2), 2), c(-2, 4)), c(3))]]);
-  expectRootsOf('{m:z^3+z^2+z+1=0} has the root {m:-1}', [1, 1, 1, 1], [c(-1), ...pair(c(0, 1))], [[c(-1), c(1), c(-1)], [c(-1)]]);
+  expectRootsOf('{m:z^3-z^2+4z-4=0} has the root {m:1}', [1, -1, 4, -4], [c(1), ...pair(c(0, 2))], [[c(1), c(2), c(-2)], [c(1)]]);
   // flip it
   expectList('roots of a number {m:w} are {m:3-i}', [power(c(3, -1), 2)], [[power(c(3, 1), 2)], [mul(c(3, -1), c(3, 1))]]);
   expectList('roots of a number {m:w} are {m:2-3i}', [power(c(2, -3), 2)], [[power(c(2, 3), 2)], [mul(c(2, -3), c(2, 3))]]);
@@ -427,7 +427,8 @@ test('the claims in the spot-the-mistake options and the other written reasons a
 // ---- arithmetic written anywhere on the page ----
 /** A tiny reader for the page's maths shorthand, over complex numbers. It throws on anything it does not know. */
 function evaluate(source, variables = {}) {
-  const text = source.replace(/\s+/g, '');
+  // the Greek word alpha stands for one letter (j is not used on the page), so that alpha^2 squares all of it
+  const text = source.replace(/\s+/g, '').replace(/alpha/g, 'j');
   const tokens = [];
   for (let at = 0; at < text.length;) {
     const rest = text.slice(at);
@@ -502,7 +503,7 @@ function evaluate(source, variables = {}) {
   if (position !== tokens.length) throw new Error('left over');
   return value;
 }
-const lettersOf = (source) => new Set([...source.replace(/frac|sqrt/g, '')].filter((ch) => /[a-z]/.test(ch) && ch !== 'i'));
+const lettersOf = (source) => new Set([...source.replace(/frac|sqrt/g, '').replace(/alpha/g, 'j')].filter((ch) => /[a-z]/.test(ch) && ch !== 'i'));
 
 test('every equation written in {m:...} on the page is true: numbers added up again, and identities in z tried at several values', () => {
   const POINTS = [c(1.3, 0.7), c(-0.4, 2.1), c(2.2, -1.1), c(0.6, 0.3)];
@@ -590,6 +591,7 @@ test('every "Now you finish it" example and worked example is right in its worki
   // lesson 7
   assert.ok(same(polyValue([1, 1, 1, 1], c(-1)), c(0)));
   assert.deepEqual(polyMul([1, 1], [1, 0, 1]).map((x) => x.re), [1, 1, 1, 1]);
+  assert.deepEqual(polyMul([1, -1], [1, 0, 4]).map((x) => x.re), [1, -1, 4, -4]);
   // flip it: worked examples
   assert.deepEqual(real(polyMul([1, neg(c(5, 2))], [1, neg(c(5, -2))])), [1, -10, 29]);
   assert.deepEqual(polyMul([1, 1], [1, -4, 5]).map((x) => x.re), [1, -3, 1, 5]);

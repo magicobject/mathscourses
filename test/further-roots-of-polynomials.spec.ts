@@ -55,7 +55,7 @@ test.describe('the Roots and coefficients page marks answers as it promises', ()
     await q.getByLabel('Your answer').fill('7');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).not.toHaveClass(/q-correct/);
-    await expect(q.locator('.q-feedback')).toContainText('not p. So');
+    await expect(q.locator('.q-feedback')).toContainText('not k. So');
     await q.getByLabel('Your answer').fill('-7');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).toHaveClass(/q-correct/);
@@ -98,14 +98,14 @@ test.describe('the Roots and coefficients page marks answers as it promises', ()
 });
 
 test.describe('the maths is drawn and the page is navigable', () => {
-  test('every equation has a plain-text alternative, and a fraction and the Greek letters are drawn as such', async ({ page }) => {
+  test('every equation has a plain-text alternative, and a fraction, a power and the Greek letters are drawn as such', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const alternatives = await page.locator('main math').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('alttext') ?? ''));
     expect(alternatives.length).toBeGreaterThan(500);
     expect(alternatives.filter((text) => text.trim() === '')).toEqual([]);
     await expect(page.locator('main math mfrac').first()).toBeAttached();
     await expect(page.locator('main math mi', { hasText: 'α' }).first()).toBeAttached();
-    await expect(page.locator('main math msub').first()).toBeAttached();
+    await expect(page.locator('main math msup').first()).toBeAttached();
   });
 
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {

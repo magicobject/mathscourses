@@ -17,8 +17,8 @@
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/vectors-2d.html">Vectors in two dimensions</a> and <a href="../a-level/simultaneous.html">Simultaneous equations</a>. You need to add column vectors and multiply them by a number, and to solve two linear equations together. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-what-a-matrix-is">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is in the AS course as well as the full A-level, so it is Part 1 of this course. This page writes the zero matrix as {m:O} and the identity matrix as {m:I}, the usual letters.</p>
-    <p><b>Calculator or by hand?</b> Your exam calculator has a matrix mode that adds, multiplies and raises to a power, and every board expects a calculator that can do this for matrices up to {m:3*3}. The exams often say &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, and you need to see how each entry is made. So every question here is meant to be done by hand. Use your calculator&rsquo;s matrix mode afterwards, to check an answer. Check in its manual how to enter a matrix.</p></div>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is in the AS course as well as the full A-level, so it is Part 1 of this course. This page writes the zero matrix as {m:O} and the identity matrix as {m:I}.</p>
+    <p><b>Calculator or by hand?</b> Your calculator may have a matrix mode that adds, multiplies and raises to a power. Check your board&rsquo;s calculator rules, and check in the calculator&rsquo;s manual how to enter a matrix. Some questions say &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, and then you need to show how each entry is made. So every question here is meant to be done by hand. Use your calculator&rsquo;s matrix mode afterwards, to check an answer.</p></div>
   </div>
 </section>
 
@@ -27,21 +27,21 @@
     <h2>Warm-up: what do you remember?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
     <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">The column vectors {m:a=col(2, -1)} and {m:b=col(3, 4)}. Work out the top number of {m:a+b}. Type only the number.</p>
+      <p class="qtext">The column vectors <b>a</b> = {m:col(2, -1)} and <b>b</b> = {m:col(3, 4)}. Work out the top number of <b>a</b> + <b>b</b>. Type only the number.</p>
       <ol class="ladder"><li>To add column vectors, add the numbers in the same place.</li><li>The top numbers are 2 and 3.</li></ol>
       <ul class="wrong">
         <li data-if="3">That is the bottom number, {m:-1+4}. The top number is {m:2+3}.</li>
       </ul>
-      <div class="solution"><p>{m:a+b=col(2+3, -1+4)=col(5, 3)}. The top number is 5.</p></div>
+      <div class="solution"><p><b>a</b> + <b>b</b> = {m:col(2+3, -1+4)=col(5, 3)}. The top number is 5.</p></div>
     </div>
     <div class="q" data-answers="-3" data-mode="value">
-      <p class="qtext">The column vector {m:a=col(2, -1)}. Work out the bottom number of {m:3a}. Type only the number.</p>
-      <ol class="ladder"><li>A number in front of a vector multiplies both of its numbers.</li><li>The bottom number of {m:a} is {m:-1}.</li></ol>
+      <p class="qtext">The column vector <b>a</b> = {m:col(2, -1)}. Work out the bottom number of 3<b>a</b>. Type only the number.</p>
+      <ol class="ladder"><li>A number in front of a vector multiplies both of its numbers.</li><li>The bottom number of <b>a</b> is {m:-1}.</li></ol>
       <ul class="wrong">
         <li data-if="6">That is the top number, {m:3*2}. The bottom number is {m:3*(-1)}.</li>
         <li data-if="-1">The 3 multiplies both numbers, not just the top one.</li>
       </ul>
-      <div class="solution"><p>{m:3a=col(3*2, 3*(-1))=col(6, -3)}. The bottom number is {m:-3}.</p></div>
+      <div class="solution"><p>3<b>a</b> = {m:col(3*2, 3*(-1))=col(6, -3)}. The bottom number is {m:-3}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">Solve {m:2x+y=7} and {m:x-y=2} together. Find {m:x}. Type only the number.</p>
@@ -93,7 +93,7 @@
     <h2>1. What a matrix is</h2>
     <p>A <b>matrix</b> is a rectangular array of numbers, written inside brackets. Each number is an <b>entry</b> (some books say <b>element</b>). The entries lie in <b>rows</b>, which run across, and <b>columns</b>, which run down. We name a matrix with a capital letter: {m:A=mat(2, -1, 0; 3, 5, 4)}.</p>
     <p>The <b>order</b> of a matrix is its number of rows, then its number of columns. A matrix with {m:m} rows and {m:n} columns has order {m:m*n}, read &ldquo;m by n&rdquo;. The matrix A above has 2 rows and 3 columns, so its order is {m:2*3}. Rows come first. A {m:2*3} matrix has {m:2*3=6} entries.</p>
-    <p>A <b>square matrix</b> has the same number of rows as columns, such as a {m:2*2} or {m:3*3} matrix. A matrix with one column, such as {m:mat(3; -2)}, is a <b>column matrix</b>. It is the column vector from Vectors in two dimensions, written as a {m:2*1} matrix. A matrix with one row, such as {m:mat(4, 7)}, is a <b>row matrix</b>.</p>
+    <p>A <b>square matrix</b> has the same number of rows as columns, such as a {m:2*2} or {m:3*3} matrix. A matrix with one column, such as {m:mat(3; -2)}, is a <b>column matrix</b>. It is the column vector from Vectors in two dimensions, written as a {m:2*1} matrix. A column matrix is often named with a small bold letter, like a vector, for example <b>v</b> = {m:mat(2; 5)}. A matrix with one row, such as {m:mat(4, 7)}, is a <b>row matrix</b>.</p>
     <p>To say where an entry is, give its row and then its column. In A above, the entry in row 2, column 3 is 4, and the entry in row 1, column 2 is {m:-1}.</p>
     <p>Two matrices are <b>equal</b> only when they have the same order and every pair of entries in the same position is equal. So {m:mat(1, 2)} and {m:mat(1; 2)} are not equal: one is {m:1*2} and the other is {m:2*1}. Section 8 uses this to find unknown entries.</p>
     <!-- No figure for this lesson: the transformation figures come in the next topic, once a matrix has something to move. -->
@@ -102,7 +102,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: the order of a matrix</h3>
-      <p>Write down the order of {m:mat(1, 0; 4, -2; 3, 5)}, {m:mat(2, -1, 7)} and {m:mat(5; 1; 0; 9)}.</p>
+      <p>Write down the order of {m:P=mat(1, 0; 4, -2; 3, 5)}, {m:Q=mat(2, -1, 7)} and {m:R=mat(5; 1; 0; 9)}.</p>
       <ol class="steps"><li>P has 3 rows and 2 columns, so its order is {m:3*2}.</li><li>Q has 1 row and 3 columns, so its order is {m:1*3}. It is a row matrix.</li><li>R has 4 rows and 1 column, so its order is {m:4*1}. It is a column matrix.</li></ol>
       <p>Always say the rows first, then the columns.</p>
     </div>
@@ -379,9 +379,11 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Multiplying two matrices</h2>
-    <p>Multiplying two matrices is not done entry by entry. Each entry of the product comes from one <b>row</b> of the first matrix and one <b>column</b> of the second. Multiply the matching entries, then add them up.</p>
-    <p>For {m:A=mat(a, b; c, d)} and {m:B=mat(e, f; g, h)}, {m:AB=mat(ae+bg, af+bh; ce+dg, cf+dh)}. For example, the entry in row 1, column 2 of {m:AB} uses row 1 of A, which is {m:a, b}, and column 2 of B, which is {m:f, h}. It is {m:a*f+b*h}.</p>
-    <p><b>When is AB defined?</b> A row of A must have the same number of entries as a column of B. So the number of <i>columns</i> of A must equal the number of <i>rows</i> of B. Then the matrices are called <b>conformable</b> for multiplication. Write the two orders side by side. If A is {m:m*n} and B is {m:n*p}, the middle numbers match, and AB is defined. Its order is the outer numbers, {m:m*p}. If the middle numbers differ, AB is not defined.</p>
+    <p>Multiplying two matrices is not done entry by entry. To see why, start with equations. Take the left sides of two equations, {m:2x+y} and {m:x-y}. Store the coefficients in a matrix and the letters in a column: {m:mat(2, 1; 1, -1)mat(x; y)}. We want this product to give the two left sides back, {m:mat(2x+y; x-y)}.</p>
+    <p>So each row of the matrix goes with the column: multiply the matching entries, then add. With {m:x=3} and {m:y=1}, the first row gives {m:2*3+1*1=7} and the second row gives {m:1*3+(-1)*1=2}. For a second matrix with two columns, do the same with each column in turn. (Why it works, near the end of the page, gives the full reason.)</p>
+    <p>That is the rule. Each entry of the product comes from one <b>row</b> of the first matrix and one <b>column</b> of the second. Multiply the matching entries, then add them up.</p>
+    <p>In letters, for {m:A=mat(a, b; c, d)} and {m:B=mat(e, f; g, h)}, {m:AB=mat(ae+bg, af+bh; ce+dg, cf+dh)}. For example, the entry in row 1, column 2 of {m:AB} uses row 1 of A, which is {m:a, b}, and column 2 of B, which is {m:f, h}. It is {m:a*f+b*h}.</p>
+    <p><b>When is AB defined?</b> A row of A must have the same number of entries as a column of B. So the number of <i>columns</i> of A must equal the number of <i>rows</i> of B. Then the matrices are called <b>conformable</b> for multiplication. Suppose A is {m:2*3} and B is {m:3*4}. Each row of A and each column of B has 3 entries, so they pair up, and AB is defined. There is one entry of AB for each row of A with each column of B. A has 2 rows and B has 4 columns, so AB is {m:2*4}. In general, {m:m*n} times {m:n*p} gives {m:m*p}: the middle numbers match, and the outer numbers give the order. If the middle numbers differ, AB is not defined.</p>
     <div class="key">
       <p><b>Key idea:</b> AB is defined when the number of columns of A equals the number of rows of B. A product of an {m:m*n} matrix and an {m:n*p} matrix has order {m:m*p}. The entry in row i, column j is row i of A times column j of B, added up.</p>
     </div>
@@ -414,14 +416,14 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: multiplying two matrices</h2>
     <div class="q" data-type="mc">
-      <p class="qtext">P has order {m:2*3} and Q has order {m:3*4}. Which statement is true?</p>
+      <p class="qtext">P has order {m:3*2} and Q has order {m:2*5}. Which statement is true?</p>
       <ul class="options">
-        <li data-correct>{m:PQ} is defined and has order {m:2*4}</li>
-        <li data-why="The middle numbers, 3 and 3, match and disappear. The outer numbers, 2 and 4, give the order of the product.">{m:PQ} is defined and has order {m:3*3}</li>
-        <li data-why="Different orders are fine for a product. What matters is that the columns of P (3) equal the rows of Q (3), and they do.">{m:PQ} is not defined, because P and Q have different orders</li>
+        <li data-correct>{m:PQ} is defined and has order {m:3*5}</li>
+        <li data-why="The middle numbers, 2 and 2, match and disappear. The outer numbers, 3 and 5, give the order of the product.">{m:PQ} is defined and has order {m:2*2}</li>
+        <li data-why="Different orders are fine for a product. What matters is that the columns of P (2) equal the rows of Q (2), and they do.">{m:PQ} is not defined, because P and Q have different orders</li>
       </ul>
-      <ol class="ladder"><li>Write the orders side by side: {m:2*3} and {m:3*4}.</li><li>Are the middle numbers equal? If so, the outer numbers give the order.</li></ol>
-      <div class="solution"><p>{m:2*3} and {m:3*4}: the middle numbers are equal, so {m:PQ} is defined. The order is the outer numbers: {m:2*4}.</p></div>
+      <ol class="ladder"><li>Write the orders side by side: {m:3*2} and {m:2*5}.</li><li>Are the middle numbers equal? If so, the outer numbers give the order.</li></ol>
+      <div class="solution"><p>{m:3*2} and {m:2*5}: the middle numbers are equal, so {m:PQ} is defined. The order is the outer numbers: {m:3*5}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">R has order {m:3*2} and S has order {m:3*2}. Which statement is true?</p>
@@ -460,9 +462,9 @@
       <div class="solution"><p>Row 1 of the first matrix with column 1 of the second: {m:2*4+1*1=9}. Row 1 of the first matrix with column 2 of the second: {m:2*0+1*(-2)=-2}. Row 2 of the first matrix with column 1 of the second: {m:(-1)*4+3*1=-1}. Row 2 of the first matrix with column 2 of the second: {m:(-1)*0+3*(-2)=-6}.</p><p>So {m:AB=mat(9, -2; -1, -6)}.</p></div>
     </div>
     <div class="q" data-answers="1 | 24" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">{m:C=mat(3, -1; 2, 4)} and {m:v=mat(2; 5)}. Work out {m:Cv}.</p>
-      <ol class="ladder"><li>C is 2 by 2 and v is 2 by 1, so the product is 2 by 1.</li><li>There is only one column in v. Use it with each row of C.</li></ol>
-      <div class="solution"><p>Row 1 of the first matrix with column 1 of the second: {m:3*2+(-1)*5=1}. Row 2 of the first matrix with column 1 of the second: {m:2*2+4*5=24}.</p><p>So {m:Cv=mat(1; 24)}.</p></div>
+      <p class="qtext">{m:C=mat(3, -1; 2, 4)} and <b>v</b> = {m:mat(2; 5)}. Work out {m:C}<b>v</b>.</p>
+      <ol class="ladder"><li>C is 2 by 2 and <b>v</b> is 2 by 1, so the product is 2 by 1.</li><li>There is only one column in <b>v</b>. Use it with each row of C.</li></ol>
+      <div class="solution"><p>Row 1 of the first matrix with column 1 of the second: {m:3*2+(-1)*5=1}. Row 2 of the first matrix with column 1 of the second: {m:2*2+4*5=24}.</p><p>So {m:C}<b>v</b> = {m:mat(1; 24)}.</p></div>
     </div>
     <div class="q" data-answers="10, 7 | 2, -1" data-mode="matrix" data-rows="2" data-cols="2">
       <p class="qtext">{m:P=mat(1, 0, 2; -1, 3, 1)} and {m:Q=mat(2, 1; 0, -1; 4, 3)}. Work out {m:PQ}.</p>
@@ -470,17 +472,17 @@
       <div class="solution"><p>Row 1 of the first matrix with column 1 of the second: {m:1*2+0*0+2*4=10}. Row 1 of the first matrix with column 2 of the second: {m:1*1+0*(-1)+2*3=7}. Row 2 of the first matrix with column 1 of the second: {m:(-1)*2+3*0+1*4=2}. Row 2 of the first matrix with column 2 of the second: {m:(-1)*1+3*(-1)+1*3=-1}.</p><p>So {m:PQ=mat(10, 7; 2, -1)}.</p></div>
     </div>
     <div class="q" data-answers="-1 | 3 | 2" data-mode="matrix" data-rows="3" data-cols="1">
-      <p class="qtext">{m:R=mat(1, 0, 2; 0, 1, -1; 3, 0, 1)} and {m:t=mat(1; 2; -1)}. Work out {m:Rt}.</p>
-      <ol class="ladder"><li>R is 3 by 3 and t is 3 by 1, so {m:Rt} is 3 by 1.</li><li>Row 1 of R is {m:1, 0, 2}. Multiply it with {m:1, 2, -1} and add.</li></ol>
-      <div class="solution"><p>Row 1 of the first matrix with column 1 of the second: {m:1*1+0*2+2*(-1)=-1}. Row 2 of the first matrix with column 1 of the second: {m:0*1+1*2+(-1)*(-1)=3}. Row 3 of the first matrix with column 1 of the second: {m:3*1+0*2+1*(-1)=2}.</p><p>So {m:Rt=mat(-1; 3; 2)}.</p></div>
+      <p class="qtext">{m:R=mat(1, 0, 2; 0, 1, -1; 3, 0, 1)} and <b>t</b> = {m:mat(1; 2; -1)}. Work out {m:R}<b>t</b>.</p>
+      <ol class="ladder"><li>R is 3 by 3 and <b>t</b> is 3 by 1, so {m:R}<b>t</b> is 3 by 1.</li><li>Row 1 of R is {m:1, 0, 2}. Multiply it with {m:1, 2, -1} and add.</li></ol>
+      <div class="solution"><p>Row 1 of the first matrix with column 1 of the second: {m:1*1+0*2+2*(-1)=-1}. Row 2 of the first matrix with column 1 of the second: {m:0*1+1*2+(-1)*(-1)=3}. Row 3 of the first matrix with column 1 of the second: {m:3*1+0*2+1*(-1)=2}.</p><p>So {m:R}<b>t</b> = {m:mat(-1; 3; 2)}.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">{m:w=mat(2, -1, 4)} and {m:c=mat(3; 5; 1)}. The product {m:wc} is a {m:1*1} matrix, so it has a single entry. Find it. Type only the number.</p>
-      <ol class="ladder"><li>w is a row with 3 entries and c is a column with 3 entries. Multiply the matching entries and add.</li><li>{m:2*3+(-1)*5+4*1}.</li></ol>
+      <p class="qtext"><b>w</b> = {m:mat(2, -1, 4)} and <b>c</b> = {m:mat(3; 5; 1)}. The product <b>wc</b> is a {m:1*1} matrix, so it has a single entry. Find it. Type only the number.</p>
+      <ol class="ladder"><li><b>w</b> is a row with 3 entries and <b>c</b> is a column with 3 entries. Multiply the matching entries and add.</li><li>{m:2*3+(-1)*5+4*1}.</li></ol>
       <ul class="wrong">
         <li data-if="1">You have left out the last product, {m:4*1}. There are three products to add.</li>
       </ul>
-      <div class="solution"><p>{m:wc=2*3+(-1)*5+4*1=6-5+4=5}. The product is the matrix {m:mat(5)}, with the single entry 5.</p></div>
+      <div class="solution"><p><b>wc</b> = {m:2*3+(-1)*5+4*1=6-5+4=5}. The product is the matrix {m:mat(5)}, with the single entry 5.</p></div>
     </div>
   </div>
 </section>
@@ -521,23 +523,23 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: the order matters</h2>
-    <div class="q" data-answers="3, 6 | 1, 6" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">{m:A=mat(1, 2; 0, 1)} and {m:B=mat(3, 0; 1, 4)}. Work out {m:BA}.</p>
-      <ol class="ladder"><li>Take B first: row 1 of B with column 1 of A.</li><li>Row 1 of B is {m:3, 0}. Column 1 of A is {m:1, 0}.</li></ol>
+    <div class="q" data-answers="2, 1 | 6, 5" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:A=mat(2, 1; 0, 1)} and {m:B=mat(1, 0; 3, 2)}. Work out {m:BA}.</p>
+      <ol class="ladder"><li>Take B first: row 1 of B with column 1 of A.</li><li>Row 1 of B is {m:1, 0}. Column 1 of A is {m:2, 0}.</li></ol>
       <ul class="wrong">
-        <li data-if="5, 8 | 1, 4">That is AB. In {m:BA}, B is the first matrix, so its rows go with the columns of A.</li>
+        <li data-if="5, 2 | 3, 2">That is AB. In {m:BA}, B is the first matrix, so its rows go with the columns of A.</li>
       </ul>
-      <div class="solution"><p>Row 1 of the first matrix with column 1 of the second: {m:3*1+0*0=3}. Row 1 of the first matrix with column 2 of the second: {m:3*2+0*1=6}. Row 2 of the first matrix with column 1 of the second: {m:1*1+4*0=1}. Row 2 of the first matrix with column 2 of the second: {m:1*2+4*1=6}.</p><p>So {m:BA=mat(3, 6; 1, 6)}.</p></div>
+      <div class="solution"><p>Row 1 of the first matrix with column 1 of the second: {m:1*2+0*0=2}. Row 1 of the first matrix with column 2 of the second: {m:1*1+0*1=1}. Row 2 of the first matrix with column 1 of the second: {m:3*2+2*0=6}. Row 2 of the first matrix with column 2 of the second: {m:3*1+2*1=5}.</p><p>So {m:BA=mat(2, 1; 6, 5)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A and B are the matrices in the last question: {m:AB=mat(5, 8; 1, 4)} and {m:BA=mat(3, 6; 1, 6)}. Which statement is true?</p>
+      <p class="qtext">A and B are the matrices in the last question: {m:AB=mat(5, 2; 3, 2)} and {m:BA=mat(2, 1; 6, 5)}. Which statement is true?</p>
       <ul class="options">
         <li data-correct>{m:AB != BA}, so the order of multiplication matters</li>
-        <li data-why="Look at the top-right entry: 8 in AB and 6 in BA. The products are different.">{m:AB=BA}, because both products use the same two matrices</li>
+        <li data-why="Look at the top-right entry: 2 in AB and 1 in BA. The products are different.">{m:AB=BA}, because both products use the same two matrices</li>
         <li data-why="A and B are both 2 by 2, so both products are defined.">{m:BA} is not defined</li>
       </ul>
       <ol class="ladder"><li>Compare the two matrices entry by entry.</li><li>Look at the top right.</li></ol>
-      <div class="solution"><p>The top-right entries are 8 and 6, so the matrices are different. The order matters.</p></div>
+      <div class="solution"><p>The top-right entries are 2 and 1, so the matrices are different. The order matters.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">P has order {m:2*3} and Q has order {m:3*3}. Which of the products {m:PQ} and {m:QP} are defined?</p>
@@ -568,10 +570,10 @@
       </ul>
       <div class="solution"><p>{m:AB=mat(2, 2k+3; 0, 3)} and {m:BA=mat(2, 1+k; 0, 3)}. Equal matrices have equal entries, so {m:2k+3=1+k}. So {m:k=-2}.</p></div>
     </div>
-    <div class="q" data-answers="3, 7 | 1, 3" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">{m:A=mat(1, 1; 0, 1)}, {m:B=mat(2, 0; 1, 1)} and {m:C=mat(1, 2; 0, 1)}. Work out {m:ABC}.</p>
-      <ol class="ladder"><li>Multiplication is associative, so you can start with {m:AB} or with {m:BC}.</li><li>{m:AB=mat(3, 1; 1, 1)}. Now multiply by C.</li></ol>
-      <div class="solution"><p>{m:AB=mat(3, 1; 1, 1)}. Then {m:ABC=(AB)C}.</p><p>Row 1 of the first matrix with column 1 of the second: {m:3*1+1*0=3}. Row 1 of the first matrix with column 2 of the second: {m:3*2+1*1=7}. Row 2 of the first matrix with column 1 of the second: {m:1*1+1*0=1}. Row 2 of the first matrix with column 2 of the second: {m:1*2+1*1=3}.</p><p>So {m:ABC=mat(3, 7; 1, 3)}.</p></div>
+    <div class="q" data-answers="6, 2 | 5, 2" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:A=mat(1, 1; 0, 1)}, {m:B=mat(1, 0; 1, 2)} and {m:C=mat(1, 0; 2, 1)}. Work out {m:ABC}.</p>
+      <ol class="ladder"><li>Multiplication is associative, so you can start with {m:AB} or with {m:BC}.</li><li>{m:AB=mat(2, 2; 1, 2)}. Now multiply by C.</li></ol>
+      <div class="solution"><p>{m:AB=mat(2, 2; 1, 2)}. Then {m:ABC=(AB)C}.</p><p>Row 1 of the first matrix with column 1 of the second: {m:2*1+2*2=6}. Row 1 of the first matrix with column 2 of the second: {m:2*0+2*1=2}. Row 2 of the first matrix with column 1 of the second: {m:1*1+2*2=5}. Row 2 of the first matrix with column 2 of the second: {m:1*0+2*1=2}.</p><p>So {m:ABC=mat(6, 2; 5, 2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these is always equal to {m:A(B+C)}?</p>
@@ -605,6 +607,7 @@
       <p>{m:X=mat(1, 1; 1, 1)} and {m:Y=mat(1, -1; -1, 1)}. Work out {m:XY}.</p>
       <ol class="steps"><li>Row 1 of X with column 1 of Y: {m:1*1+1*(-1)=0}.</li><li>Row 1 of X with column 2 of Y: {m:1*(-1)+1*1=0}.</li><li>Row 2 of X with column 1 of Y: {m:1*1+1*(-1)=0}.</li><li>Row 2 of X with column 2 of Y: {m:1*(-1)+1*1=0}.</li></ol>
       <p>{m:XY=mat(0, 0; 0, 0)}. Neither X nor Y is the zero matrix, but {m:XY=O}.</p>
+      <p>This also shows why you cannot &ldquo;cancel&rdquo;. {m:XY=O}, and {m:XO=O} too. So {m:XY=XO}, but Y is not {m:O}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the matrix that adds to zero</h3>
@@ -677,10 +680,10 @@
 <section>
   <div class="wrap narrow">
     <h2>7. Powers of a square matrix</h2>
-    <p>A square matrix can be multiplied by itself: {m:A^2=AA}, {m:A^3=AAA}, and so on. The matrix must be square. If A is {m:2*3}, the middle numbers of {m:2*3} times {m:2*3} are 3 and 2, so {m:AA} is not defined. If A is {m:n*n}, then {m:A^2} is {m:n*n} too.</p>
-    <p>The usual rules of powers hold for positive whole numbers, because multiplication is associative: {m:A^m*A^n=A^(m+n)} and {m:(A^m)^n=A^(m*n)}. To work out {m:A^3}, find {m:A^2} first, then multiply by A: {m:A^3=A^2*A}. That is the same as {m:A*A^2}.</p>
+    <p>A square matrix can be multiplied by itself: {m:A^2=AA}, {m:A^3=AAA}, and so on. The matrix must be square. If A is {m:2*3}, the middle numbers of {m:2*3} times {m:2*3} are 3 and 2, so {m:AA} is not defined. If A is {m:3*3}, then {m:A^2} is {m:3*3} too, and the same holds for any square matrix.</p>
+    <p>The usual rules of powers hold for positive whole numbers, because multiplication is associative: {m:A^r*A^s=A^(r+s)} and {m:(A^r)^s=A^(rs)}. To work out {m:A^3}, find {m:A^2} first, then multiply by A: {m:A^3=A^2*A}. That is the same as {m:A*A^2}.</p>
     <p>Do not use the rule from numbers that {m:(ab)^2=a^2b^2}. For matrices {m:(AB)^2=ABAB}, and you cannot swap the middle B and A, so {m:(AB)^2} is usually not {m:A^2B^2}.</p>
-    <p>A <b>diagonal matrix</b> has zeros everywhere except on the leading diagonal. Its powers are easy: for {m:D=mat(a, 0; 0, b)}, {m:D^n=mat(a^n, 0; 0, b^n)}.</p>
+    <p>A <b>diagonal matrix</b> has zeros everywhere except on the leading diagonal. Its powers are easy to find: for {m:D=mat(a, 0; 0, b)}, {m:D^n=mat(a^n, 0; 0, b^n)}. The worked example below multiplies one out to show why.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:A^n} means A multiplied by itself n times, and only a square matrix has powers. Work out {m:A^2}, then {m:A^3=A^2*A}, and so on. {m:(AB)^2=ABAB}, not {m:A^2B^2}.</p>
     </div>
@@ -693,7 +696,7 @@
     <div class="worked">
       <h3>Worked example: a diagonal matrix</h3>
       <p>{m:D=mat(2, 0; 0, -1)}. Work out {m:D^4}.</p>
-      <ol class="steps"><li>The powers of a diagonal matrix are the powers of its diagonal entries.</li><li>{m:2^4=16} and {m:(-1)^4=1}. The other entries stay 0.</li></ol>
+      <ol class="steps"><li>Multiply once to see why. The top-left entry of {m:D^2} is {m:2*2+0*0=4}, and the bottom-right entry is {m:0*0+(-1)*(-1)=1}. The other two entries are 0, because every product in them has a 0 in it, such as {m:2*0+0*(-1)=0}. So {m:D^2=mat(4, 0; 0, 1)}.</li><li>Each further multiplication by D does the same, so the powers of a diagonal matrix are the powers of its diagonal entries. This works only for a diagonal matrix.</li><li>{m:2^4=16} and {m:(-1)^4=1}. The other entries stay 0.</li></ol>
       <p>{m:D^4=mat(16, 0; 0, 1)}.</p>
     </div>
     <div class="worked">
@@ -729,18 +732,18 @@
       </ul>
       <div class="solution"><p>{m:D^3=mat(8, 0; 0, -27)}, because {m:2^3=8} and {m:(-3)^3=-27}. Check by multiplying: {m:D^2=mat(4, 0; 0, 9)} and then {m:D^2*D} gives the same result.</p></div>
     </div>
-    <div class="q" data-answers="1, 4 | 0, 1" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">{m:M=mat(1, 1; 0, 1)}. Work out {m:M^4}.</p>
+    <div class="q" data-answers="1, 0 | 8, 1" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:M=mat(1, 0; 2, 1)}. Work out {m:M^4}.</p>
       <ol class="ladder"><li>Work out {m:M^2} first, then {m:M^3=M^2*M}, then {m:M^4=M^3*M}.</li><li>Or square {m:M^2}: {m:M^4=(M^2)^2}.</li></ol>
-      <div class="solution"><p>{m:M^2=mat(1, 2; 0, 1)}, {m:M^3=mat(1, 3; 0, 1)}, {m:M^4=mat(1, 4; 0, 1)}.</p></div>
+      <div class="solution"><p>{m:M^2=mat(1, 0; 4, 1)}, {m:M^3=mat(1, 0; 6, 1)}, {m:M^4=mat(1, 0; 8, 1)}.</p></div>
     </div>
-    <div class="q" data-answers="20" data-mode="value">
-      <p class="qtext">{m:M=mat(1, 1; 0, 1)}. From the pattern for the powers of M, write down the top-right entry of {m:M^20}. Type only the number.</p>
-      <ol class="ladder"><li>Look at the top-right entries of {m:M^2}, {m:M^3} and {m:M^4}.</li><li>They are 2, 3 and 4.</li></ol>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">{m:M=mat(1, 0; 2, 1)}. From the pattern for the powers of M, write down the bottom-left entry of {m:M^20}. Type only the number.</p>
+      <ol class="ladder"><li>Look at the bottom-left entries of {m:M^2}, {m:M^3} and {m:M^4}.</li><li>They are 4, 6 and 8.</li></ol>
       <ul class="wrong">
-        <li data-if="1">The top-right entry is 1 only for {m:M} itself. It goes up by 1 with each power.</li>
+        <li data-if="20">That is the power. The bottom-left entry of {m:M} is 2, and it goes up by 2 with each power.</li>
       </ul>
-      <div class="solution"><p>{m:M^n=mat(1, n; 0, 1)}, so the top-right entry of {m:M^20} is 20.</p></div>
+      <div class="solution"><p>{m:M^n=mat(1, 0; 2n, 1)}, so the bottom-left entry of {m:M^20} is 40.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The matrix A has order {m:2*3}. Which statement is true?</p>
@@ -925,14 +928,14 @@
       <div class="solution"><p>Bottom entry: {m:2*2+a*1=1}, so {m:4+a=1} and {m:a=-3}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A has order {m:2*3} and {m:AB} has order {m:2*4}. What is the order of B?</p>
+      <p class="qtext">A has order {m:4*2} and {m:AB} has order {m:4*3}. What is the order of B?</p>
       <ul class="options">
-        <li data-correct>{m:3*4}</li>
-        <li data-why="B must have 3 rows, to match the 3 columns of A. The 2 and the 4 are the outer numbers.">{m:2*4}</li>
-        <li data-why="The order is rows first. B has 3 rows (to match the columns of A) and 4 columns (the columns of AB).">{m:4*3}</li>
+        <li data-correct>{m:2*3}</li>
+        <li data-why="B must have 2 rows, to match the 2 columns of A. The 4 and the 3 are the outer numbers.">{m:4*3}</li>
+        <li data-why="The order is rows first. B has 2 rows (to match the columns of A) and 3 columns (the columns of AB).">{m:3*2}</li>
       </ul>
       <ol class="ladder"><li>The columns of B are the columns of {m:AB}.</li><li>The rows of B must equal the columns of A.</li></ol>
-      <div class="solution"><p>B has 4 columns, because {m:AB} does. B has 3 rows, to match the 3 columns of A. So B is {m:3*4}.</p></div>
+      <div class="solution"><p>B has 3 columns, because {m:AB} does. B has 2 rows, to match the 2 columns of A. So B is {m:2*3}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">A has order {m:3*2} and {m:AB} has order {m:3*3}. How many rows does B have? Type only the number.</p>
@@ -1062,7 +1065,7 @@
       <p class="qtext">{m:P=mat(1, 2, 0; 0, 1, 3; 1, 0, 1)} and {m:Q=mat(2, 0, 1; 1, 1, 0; 0, 2, 1)}. Work out {m:PQ}.</p>
       <ol class="ladder"><li>Both are 3 by 3, so {m:PQ} is 3 by 3 with nine entries. Take one entry at a time.</li><li>Row 1 of P is {m:1, 2, 0}. Column 1 of Q is {m:2, 1, 0}.</li></ol>
       <ul class="wrong">
-        <li data-if="3, 4, 1 | 1, 3, 3 | 1, 2, 7">That is BA, not AB. In a product the first matrix gives the rows and the second gives the columns, so swapping them gives a different answer.</li>
+        <li data-if="3, 4, 1 | 1, 3, 3 | 1, 2, 7">That is QP, not PQ. In a product the first matrix gives the rows and the second gives the columns, so swapping them gives a different answer.</li>
         <li data-if="2, 0, 0 | 0, 1, 0 | 0, 0, 1">You multiplied the matching entries. Each entry of a product is a row of the first matrix times a column of the second, added up.</li>
       </ul>
       <div class="solution"><p>Row 1 of the first matrix with column 1 of the second: {m:1*2+2*1+0*0=4}. Row 1 of the first matrix with column 2 of the second: {m:1*0+2*1+0*2=2}. Row 1 of the first matrix with column 3 of the second: {m:1*1+2*0+0*1=1}. Row 2 of the first matrix with column 1 of the second: {m:0*2+1*1+3*0=1}. Row 2 of the first matrix with column 2 of the second: {m:0*0+1*1+3*2=7}. Row 2 of the first matrix with column 3 of the second: {m:0*1+1*0+3*1=3}. Row 3 of the first matrix with column 1 of the second: {m:1*2+0*1+1*0=2}. Row 3 of the first matrix with column 2 of the second: {m:1*0+0*1+1*2=2}. Row 3 of the first matrix with column 3 of the second: {m:1*1+0*0+1*1=2}.</p><p>So {m:PQ=mat(4, 2, 1; 1, 7, 3; 2, 2, 2)}.</p></div>
@@ -1080,7 +1083,7 @@
 <section class="exam-section">
   <div class="wrap narrow">
     <h2>Exam style</h2>
-    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as a question that says &ldquo;without using a calculator&rdquo; would need.</p>
     <div class="q" data-answers="4, -5 | -5, 20" data-mode="matrix" data-rows="2" data-cols="2" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] {m:A=mat(2, -1; 3, 4)} and {m:B=mat(1, 0; -2, 5)}. Work out {m:AB}.</p>
       <ol class="ladder"><li>Rows of A with columns of B.</li><li>Row 1 of A is {m:2, -1}. Column 1 of B is {m:1, -2}.</li></ol>
@@ -1185,14 +1188,14 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the product is row times column.</b> Suppose {m:u=ex+fy} and {m:v=gx+hy}, and then {m:s=au+bv} and {m:t=cu+dv}. Put the first pair into the second: {m:s=a(ex+fy)+b(gx+hy)=(ae+bg)x+(af+bh)y}. The numbers {m:ae+bg} and {m:af+bh} are the top row of {m:AB}. Each is a row of A with a column of B. The product is the single rule that does the first pair of equations and then the second.</li>
+      <li><b>Why the product is row times column.</b> Take {m:A=mat(1, 2; 0, 1)} and {m:B=mat(3, 0; 1, 4)}. B stores the rule {m:u=3x} and {m:v=x+4y}. A stores {m:s=u+2v} and {m:t=v}. Put the first pair into the second: {m:s=3x+2(x+4y)} which is {m:5x+8y}, and {m:t=x+4y}. The coefficients 5, 8 and 1, 4 are the rows of {m:AB}. The 5 came from {m:1*3+2*1}, which is row 1 of A with column 1 of B. Now the same in letters. A holds {m:a, b, c, d} and B holds {m:e, f, g, h}, as in section 4. Suppose {m:u=ex+fy} and {m:v=gx+hy}, and then {m:s=au+bv} and {m:t=cu+dv}. Put the first pair into the second: {m:s=a(ex+fy)+b(gx+hy)}, which is {m:(ae+bg)x+(af+bh)y}. The numbers {m:ae+bg} and {m:af+bh} are the top row of {m:AB}. Each is a row of A with a column of B. The product is the single rule that does the first pair of equations and then the second.</li>
       <li><b>Why the order matters.</b> In that story {m:AB} means &ldquo;do B first, then A&rdquo;. Doing the two steps in the other order is a different job, and there is no reason to get the same result. The next topic shows this with transformations of the plane.</li>
       <li><b>Why the columns of A must equal the rows of B.</b> Each entry of {m:AB} multiplies a row of A and a column of B, entry by entry. That only works when the row and the column have the same number of entries.</li>
       <li><b>Why only matrices of the same order add.</b> A sum adds the entries in the same position. If one matrix has an entry in a place where the other has none, there is nothing to add.</li>
       <li><b>Why {m:(AB)C=A(BC)}.</b> Each entry of either side is a sum of products of one entry from A, one from B and one from C, with the same row from A, the same column from C, and the middle numbers running through every choice. Both groupings add up exactly the same products. So it is true for every matrix, and we may write {m:ABC}.</li>
-      <li><b>Why {m:A(B+C)=AB+AC}.</b> An entry of {m:A(B+C)} is a row of A times a column of {m:B+C}, which is the sum of a column of B and a column of C. Numbers satisfy {m:p(q+r)=pq+pr}, so the sum splits into the entries of {m:AB} and {m:AC}.</li>
+      <li><b>Why {m:A(B+C)=AB+AC}.</b> An entry of {m:A(B+C)} is a row of A times a column of {m:B+C}, which is the sum of a column of B and a column of C. Numbers satisfy {m:k(x+y)=kx+ky}, so the sum splits into the entries of {m:AB} and {m:AC}.</li>
       <li><b>Why {m:AB=O} does not force {m:A=O} or {m:B=O}.</b> For numbers it works because you can divide by a number that is not zero. A matrix such as {m:mat(1, 1; 1, 1)} has no such division, and the example in section 6 shows the product being zero even though each entry of each matrix is non-zero.</li>
-      <li><b>Why {m:A^m*A^n=A^(m+n)}.</b> {m:A^m*A^n} is A written m times followed by A written n times, which is A written {m:m+n} times. Associativity means we do not need brackets.</li>
+      <li><b>Why {m:A^r*A^s=A^(r+s)}.</b> {m:A^r*A^s} is A written r times followed by A written s times, which is A written {m:r+s} times. Associativity means we do not need brackets.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">

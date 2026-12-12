@@ -29,8 +29,8 @@ async function fillAndCheck(q: Locator, rows: string[][]) {
 const SUM = '.q[data-answers="4, 3 | -2, 7"]';
 // AB with A = (2, 1; -1, 3) and B = (4, 0; 1, -2)
 const PRODUCT = '.q[data-answers="9, -2 | -1, -6"]';
-// BA with A = (1, 2; 0, 1) and B = (3, 0; 1, 4)
-const REVERSED = '.q[data-answers="3, 6 | 1, 6"]';
+// BA with A = (2, 1; 0, 1) and B = (1, 0; 3, 2)
+const REVERSED = '.q[data-answers="2, 1 | 6, 5"]';
 
 test.describe('the Matrices page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
@@ -51,7 +51,7 @@ test.describe('the Matrices page marks answers as it promises', () => {
 
   test('BA given where AB was worked out is named as such', async ({ page }) => {
     const q = page.locator(REVERSED);
-    await fillAndCheck(q, [['5', '8'], ['1', '4']]);
+    await fillAndCheck(q, [['5', '2'], ['3', '2']]);
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('That is AB');
   });

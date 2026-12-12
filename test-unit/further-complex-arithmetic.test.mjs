@@ -99,7 +99,7 @@ const COMPLEX_ANSWERS = [
   ['Work out {m:frac(5-i, 2+i)}', div(c(5, -1), c(2, 1))],
   ['Work out {m:z^2+z^("*")}', add(power(c(2, 1), 2), conj(c(2, 1)))],
   ['Simplify {m:i^42}', power(I, 42)],
-  ['Work out {m:frac(1+i, 1-i)}', div(c(1, 1), c(1, -1))],
+  ['Work out {m:frac(3+i, 1-i)}', div(c(3, 1), c(1, -1))],
   ['Work out {m:3(1+i)-2(4-i)}', sub(scale(3, c(1, 1)), scale(2, c(4, -1)))],
   ['{m:z=1-i}. Work out {m:z^3}', power(c(1, -1), 3)],
   // exam style

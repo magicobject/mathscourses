@@ -312,7 +312,7 @@ test('warm-up and recap answers are worked out again, and each wrong answer is a
   numberCase('exact value of {m:cos(frac(pi, 3))}', Math.cos(PI / 3), [0.866]);
   numberCase('{m:z=3-4i}. Work out {m:z*z^("*")}', mul(c(3, -4), conj(c(3, -4))).re, [9 - 16]);
   complexCase('Work out {m:(3+4i)-(1+6i)}', sub(c(3, 4), c(1, 6)), [{ value: '2+2i', z: c(2, 2) }]);
-  numberCase('to 3 decimal places. Type only the number', Math.atan(3 / 4), [36.9], { rounding: 0.0005 });
+  numberCase('to work out {m:arctan(frac(3, 4))} to 3 decimal places', Math.atan(3 / 4), [36.9], { rounding: 0.0005 });
 });
 
 test('lesson 1: every modulus is worked out from the number, and each slip is a real one', () => {
@@ -323,8 +323,8 @@ test('lesson 1: every modulus is worked out from the number, and each slip is a 
   polarCase('{m:z=-6+8i}. Find', minus6, [slip('2', 'anything', undefined, sum(minus6)), slip('14', 'anything', undefined, sumOfSizes(minus6)), slip('100', 'anything', undefined, squared(minus6))]);
   const onePlus = c(1, -2);
   polarCase('{m:z=1-2i}. Find', onePlus, [slip('5', 'anything', undefined, squared(onePlus)), slip('3', 'anything', undefined, sumOfSizes(onePlus))]);
-  const imaginary = c(0, -4);
-  polarCase('{m:z=-4i}. Find {m:abs(z)}', imaginary, [slip('0', 'anything', undefined, Math.abs(imaginary.re)), slip('16', 'anything', undefined, squared(imaginary))]);
+  const imaginary = c(0, -7);
+  polarCase('{m:z=-7i}. Find {m:abs(z)}', imaginary, [slip('0', 'anything', undefined, Math.abs(imaginary.re)), slip('49', 'anything', undefined, squared(imaginary))]);
   // the figure: read the point back from the picture, not from the page text
   const figurePoint = (name) => { const svg = FIGURES[name](); const found = [...svg.matchAll(/class="argand-point" data-z="(-?[\d.]+),(-?[\d.]+)"/g)].map((match) => c(Number(match[1]), Number(match[2]))); return found; };
   const [findModulus] = figurePoint('argand-modulus-argument-find-modulus');
@@ -365,10 +365,10 @@ test('lesson 3: every argument is the angle atan2 gives, and each wrong answer i
   arg(b, [slip('pi/4', 'acute', acute(b)), slip('-pi/4', 'calculator', calculator(b)), slip('-3pi/4', 'sign', -polar(b).theta)], '{m:z=-1+i}. Find {m:"arg"~z}');
   const d = c(-SQRT3, -1);
   arg(d, [slip('pi/6', 'acute', acute(d)), slip('5pi/6', 'sign', -polar(d).theta), slip('7pi/6', 'turn', polar(d).theta + TURN)], '{m:z=-sqrt(3)-i}. Find {m:"arg"~z}, in radians, with');
-  const e = c(0, -4);
-  arg(e, [slip('pi/2', 'sign', PI / 2), slip('3pi/2', 'turn', 3 * PI / 2), slip('pi', 'anything', PI)], '{m:z=-4i}. Find {m:"arg"~z}, in radians');
-  const f = c(-5, 0);
-  arg(f, [slip('-pi', 'turn', -PI), slip('0', 'anything', 0)], '{m:z=-5}. Find');
+  const e = c(0, -6);
+  arg(e, [slip('pi/2', 'sign', PI / 2), slip('3pi/2', 'turn', 3 * PI / 2), slip('pi', 'anything', PI)], '{m:z=-6i}. Find {m:"arg"~z}, in radians');
+  const f = c(-9, 0);
+  arg(f, [slip('-pi', 'turn', -PI), slip('0', 'anything', 0)], '{m:z=-9}. Find');
   const figure = [...FIGURES['argand-modulus-argument-find-argument']().matchAll(/class="argand-point" data-z="(-?[\d.]+),(-?[\d.]+)"/g)].map((match) => c(Number(match[1]), Number(match[2])))[0];
   assert.ok(same(figure, c(-3, -3)));
   arg(figure, [slip('pi/4', 'acute', acute(figure)), slip('5pi/4', 'turn', polar(figure).theta + TURN), slip('3pi/4', 'sign', -polar(figure).theta)], 'The Argand diagram shows the complex number {m:z}. Find {m:"arg"~z}');
@@ -383,9 +383,9 @@ test('lesson 4: modulus-argument form, in radians and degrees, in each range, in
     rt('(2, pi/3)', 'upside', 2, upsideDown(a)), rt('(4, pi/6)', 'r2', 4, acute(a))]);
   const b = c(-1, SQRT3);
   polarCase('Write {m:z=-1+sqrt(3)i} in modulus', b, [rt('(2, pi/3)', 'acute', 2, acute(b)), rt('(2, -pi/3)', 'calculator', 2, calculator(b))]);
-  const d = c(-2, -2);
-  polarCase('Write {m:z=-2-2i} in modulus', d, [
-    rt('(2sqrt(2), pi/4)', 'acute', 2 * SQRT2, acute(d)), rt('(8, -3pi/4)', 'r2', 8, polar(d).theta), rt('(2sqrt(2), 5pi/4)', 'turn', 2 * SQRT2, 5 * PI / 4)]);
+  const d = c(-4, -4);
+  polarCase('Write {m:z=-4-4i} in modulus', d, [
+    rt('(4sqrt(2), pi/4)', 'acute', 4 * SQRT2, acute(d)), rt('(32, -3pi/4)', 'r2', 32, polar(d).theta), rt('(4sqrt(2), 5pi/4)', 'turn', 4 * SQRT2, 5 * PI / 4)]);
   const e = c(3, -3 * SQRT3);
   polarCase('Write {m:z=3-3sqrt(3)i} in modulus', e, [
     rt('(6, pi/3)', 'sign', 6, -polar(e).theta), rt('(6, 5pi/3)', 'turn', 6, 5 * PI / 3), rt('(6, 2pi/3)', 'anything', 6, PI - acute(e))]);
@@ -410,7 +410,7 @@ test('lesson 4: modulus-argument form, in radians and degrees, in each range, in
   const n = c(-3, -2);
   polarCase('{m:z=-3-2i}. Find {m:"arg"~z} in degrees', n, [rt('33.7', 'acute', undefined, acute(n)), rt('213.7', 'turn')], { rounding: rad(0.05) });
   // every argument
-  polarCase('{m:z=1+i}. Write down every argument', c(1, 1), [rt('-pi/4', 'sign', undefined, -PI / 4), rt('3pi/4', 'anything', undefined, 3 * PI / 4)]);
+  polarCase('{m:z=2+2i}. Write down every argument', c(2, 2), [rt('-pi/4', 'sign', undefined, -PI / 4), rt('3pi/4', 'anything', undefined, 3 * PI / 4)]);
   polarCase('{m:z=-2i}. Write down every argument', c(0, -2), [rt('90', 'anything', undefined, rad(90)), rt('180', 'anything', undefined, rad(180))]);
 });
 
@@ -451,8 +451,9 @@ test('lesson 6: products, quotients, reciprocals and conjugates are worked out f
   polarCase('{m:"arg"~z_1=frac(5pi, 6)} and', fromPolar(1, 5 * PI / 6 + 3 * PI / 4), [rt('19pi/12', 'turn'), rt('pi/12', 'subtractArguments', undefined, 5 * PI / 6 - 3 * PI / 4)]);
   polarCase('Find {m:abs((1+i)(sqrt(3)+i))}', mul(c(1, 1), c(SQRT3, 1)), [rt('2+sqrt(2)', 'addModuli', 2 + SQRT2), rt('sqrt(2)', 'anything', SQRT2)]);
   const product = mul(c(1, 1), c(SQRT3, 1));
-  polarCase('{m:z_1=1+i} and {m:z_2=sqrt(3)+i}. Write', product, [rt('(2sqrt(2), pi/12)', 'subtractArguments', 2 * SQRT2, PI / 4 - PI / 6), rt('(2+sqrt(2), 5pi/12)', 'addModuli', 2 + SQRT2, 5 * PI / 12)]);
-  polarCase('Find {m:frac(1, z)} in modulus', div(c(1), fromPolar(4, PI / 3)), [rt('(1/4, pi/3)', 'sign', 0.25, PI / 3), rt('(4, -pi/3)', 'anything', 4, -PI / 3)]);
+  const reworkedProduct = mul(c(1, -1), c(1, SQRT3));
+  polarCase('{m:z_1=1-i} and {m:z_2=1+sqrt(3)i}. Write', reworkedProduct, [rt('(2sqrt(2), -7pi/12)', 'subtractArguments', 2 * SQRT2, -PI / 4 - PI / 3), rt('(2+sqrt(2), pi/12)', 'addModuli', 2 + SQRT2, PI / 12)]);
+  polarCase('Find {m:frac(1, z)} in modulus', div(c(1), fromPolar(5, PI / 6)), [rt('(1/5, pi/6)', 'sign', 0.2, PI / 6), rt('(5, -pi/6)', 'anything', 5, -PI / 6)]);
   polarCase('Write {m:z^("*")} in modulus', conj(fromPolar(2, 2 * PI / 3)), [rt('(2, 4pi/3)', 'turn', 2), rt('(2, pi/3)', 'mirror', 2, PI - 2 * PI / 3)], { modulusIsGiven: true });
   // the page's two facts about the sum, and the rule for powers
   assert.ok(near(polar(mul(fromPolar(3, PI / 5), fromPolar(3, PI / 5))).r, 9) && near(polar(mul(fromPolar(3, PI / 5), fromPolar(3, PI / 5))).theta, 2 * PI / 5));
@@ -462,7 +463,7 @@ test('flip it and the mixed review are worked out from the numbers', () => {
   complexCase('{m:abs(z)=10}, {m:"Re"~z=-6}', c(-6, Math.sqrt(100 - 36)), [{ value: '-6-8i', z: c(-6, -8) }, { value: '6+8i', z: c(6, 8) }]);
   complexCase('{m:"arg"~z=frac(pi, 3)} and {m:"Im"~z=3sqrt(3)}', c(3 * SQRT3 / Math.tan(PI / 3), 3 * SQRT3), [{ value: '9+3sqrt(3)i', z: c(9, 3 * SQRT3) }]);
   complexCase('{m:abs(z)=2} and {m:"arg"~z=-frac(3pi, 4)}', fromPolar(2, -3 * PI / 4), [{ value: 'sqrt(2)-sqrt(2)i', z: c(SQRT2, -SQRT2) }, { value: '-sqrt(2)+sqrt(2)i', z: c(-SQRT2, SQRT2) }]);
-  complexCase('{m:k} is real and', c(4 / Math.tan(5 * PI / 6), 4), [{ value: '4sqrt(3)+4i', z: c(4 * SQRT3, 4) }]);
+  complexCase('{m:c} is real and', c(4 / Math.tan(5 * PI / 6), 4), [{ value: '4sqrt(3)+4i', z: c(4 * SQRT3, 4) }]);
   numberCase('{m:a} is a positive real number', Math.sqrt(13 * 13 - 12 * 12), [13 - 12, 5 * 5]);
   polarCase('{m:abs(z)=4}, {m:"Im"~z=2sqrt(3)}', fromPolar(4, 2 * PI / 3), [rt('(4, pi/3)', 'anything', 4, PI / 3)], { modulusIsGiven: true });
   polarCase('{m:z=3-4i}. Find {m:abs(z^2)}', mul(c(3, -4), c(3, -4)), [rt('5', 'anything', 5), rt('625', 'anything', 625)]);
@@ -596,7 +597,7 @@ test('the multiple-choice figure questions point at the right labelled point', (
   const [pointA, pointB, pointC, pointD] = read('argand-modulus-argument-choose-argument');
   assert.ok(near(polar(pointC).theta, -3 * PI / 4), 'point C has argument -3pi/4');
   assert.ok(near(polar(pointA).theta, PI / 4) && near(polar(pointB).theta, 3 * PI / 4) && near(polar(pointD).theta, -PI / 4), 'the others are pi/4, 3pi/4 and -pi/4');
-  assert.ok(find('Which labelled point shows a complex number with argument').block.includes('<li data-correct>C</li>'));
+  assert.ok(find('Which labelled point shows a complex number with argument').block.includes('<li data-correct>B</li>'));
   assert.ok(find('Which labelled point shows {m:z+w}').block.includes('<li data-correct>A</li>'));
 });
 

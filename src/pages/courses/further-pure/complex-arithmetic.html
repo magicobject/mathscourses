@@ -15,10 +15,10 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Complex numbers</span></nav>
     {prereqs}
-    <div class="key"><p>This page builds on A-level <a href="../a-level/quadratics.html">Quadratics</a> and <a href="../a-level/indices-surds.html">Indices and surds</a>. You need to expand brackets, find a discriminant, and simplify and rationalise surds. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on A-level <a href="../a-level/quadratics.html">Quadratics</a> and <a href="../a-level/indices-surds.html">Indices and surds</a>. You need to expand brackets, find a discriminant, simplify and rationalise surds, and solve two simultaneous equations (lesson 6 uses them, and A-level Simultaneous equations has the method). The warm-up shows you where to look if you have forgotten the first three.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-number-i">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is in the AS course as well as the full A-level, so it is Part 1 of this course. All the boards write the conjugate as {m:z^("*")}, and the real and imaginary parts as {m:"Re"~z} and {m:"Im"~z}, and so does this page.</p>
-    <p><b>Calculator or by hand?</b> Your exam calculator will probably have a complex mode that does all of this for you. The exams often say &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, and you need to see why the methods work. So every question here is meant to be done by hand. Use your calculator&rsquo;s complex mode afterwards, to check an answer. Check in its manual how to switch the mode on.</p></div>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is in the AS course as well as the full A-level, so it is Part 1 of this course. This page writes the conjugate as {m:z^("*")}, and the real and imaginary parts as {m:"Re"~z} and {m:"Im"~z}. Check your own board&rsquo;s notation, and use the one a question gives you.</p>
+    <p><b>Calculator or by hand?</b> Your exam calculator may have a complex mode that does all of this for you. A question may say &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, and then you need to see why the methods work. So every question here is meant to be done by hand. Use your calculator&rsquo;s complex mode afterwards, to check an answer. Check in its manual how to switch the mode on.</p></div>
   </div>
 </section>
 
@@ -84,7 +84,7 @@
   <div class="wrap narrow">
     <h2>1. The number i</h2>
     <p>The square of a real number is never negative: {m:3^2=9}, {m:(-3)^2=9} and {m:0^2=0}. So no real number is a solution of {m:x^2=-1}. We deal with this by defining a new number, called {m:i}, so that {m:i^2=-1}. It is called the <b>imaginary unit</b>.</p>
-    <p>Every other square root of a negative number follows from it. The number {m:3i} is a square root of {m:-9}, because {m:(3i)^2=3^2*i^2=9*(-1)=-9}. In general, for a positive number k, {m:sqrt(-k)=sqrt(k)*i}.</p>
+    <p>Every other square root of a negative number follows from it. The number {m:3i} is a square root of {m:-9}, because {m:(3i)^2=3^2*i^2=9*(-1)=-9}. So is {m:-3i}, because {m:(-3i)^2=9i^2=-9}. The root sign means the one with a positive number in front of {m:i}: {m:sqrt(-9)=3i}. In general, for a positive number k, {m:sqrt(-k)=sqrt(k)*i}.</p>
     <p>A <b>complex number</b> is a number of the form {m:z=a+bi}, where a and b are real numbers. This is its <b>Cartesian form</b>. The real number a is the <b>real part</b>, written {m:"Re"~z}. The real number b is the <b>imaginary part</b>, written {m:"Im"~z}. The imaginary part is b itself, a real number. It is not {m:bi}. For {m:z=3-5i}, {m:"Re"~z=3} and {m:"Im"~z=-5}.</p>
     <p>Every real number is a complex number with imaginary part 0, so {m:7=7+0i}. A number such as {m:4i}, with real part 0, is <b>purely imaginary</b>.</p>
     <p>Powers of {m:i} repeat every four steps: {m:i^1=i}, {m:i^2=-1}, {m:i^3=i^2*i=-i} and {m:i^4=(i^2)^2=1}. After that {m:i^5=i^4*i=i}, and the pattern starts again. To find a high power, divide the power by 4 and use the remainder.</p>
@@ -150,10 +150,10 @@
     </div>
     <div class="q" data-answers="7i" data-mode="complex">
       <p class="qtext">Write {m:sqrt(-49)} using {m:i}. Type it like <span class="typed">3i</span>.</p>
-      <ol class="ladder"><li>{m:sqrt(-49)=sqrt(49)*sqrt(-1)}, and {m:sqrt(-1)=i}.</li><li>What is {m:sqrt(49)}?</li></ol>
+      <ol class="ladder"><li>Use {m:sqrt(-k)=sqrt(k)*i} with {m:k=49}.</li><li>What is {m:sqrt(49)}?</li></ol>
       <ul class="wrong">
         <li data-if="7">There is no real number whose square is {m:-49}. The answer has an {m:i}.</li>
-        <li data-if="-7i">{m:(-7i)^2=49i^2=-49}, so {m:-7i} is also a square root of {m:-49}. The positive one, {m:sqrt(-49)=7i}, is the one the root sign means.</li>
+        <li data-if="-7i">{m:(-7i)^2=49i^2=-49}, so {m:-7i} is also a square root of {m:-49}. The root sign means the one with a positive number in front of {m:i}, so {m:sqrt(-49)=7i}.</li>
       </ul>
       <div class="solution"><p>{m:sqrt(-49)=7i}. Check: {m:(7i)^2=49i^2=-49}.</p></div>
     </div>
@@ -430,7 +430,7 @@
     <h2>4. The complex conjugate</h2>
     <p>The <b>complex conjugate</b> of {m:z=a+bi} is {m:a-bi}. It is written {m:z^("*")} and said &ldquo;z star&rdquo;. You get it by changing the sign of the imaginary part and leaving the real part alone. So the conjugate of {m:3+4i} is {m:3-4i}, and the conjugate of {m:3-4i} is {m:3+4i}. A real number is its own conjugate, because its imaginary part is 0.</p>
     <p>Multiply a number by its conjugate and the imaginary parts cancel: {m:(a+bi)(a-bi)=a^2-abi+abi-b^2i^2=a^2+b^2}. The answer is a real number, and it is never negative. Add the two and you get {m:(a+bi)+(a-bi)=2a}, also real. Subtract them and you get {m:(a+bi)-(a-bi)=2bi}, which is purely imaginary.</p>
-    <p>The conjugate of a sum is the sum of the conjugates. The conjugate of a product is the product of the conjugates: {m:(zw)^("*")=z^("*")w^("*")}. The worked examples show this once with numbers.</p>
+    <p>The conjugate of a sum is the sum of the conjugates: {m:(z+w)^("*")=z^("*")+w^("*")}. For {m:z=2-3i} and {m:w=1+i}, {m:z+w=3-2i}, so {m:(z+w)^("*")=3+2i}. And {m:z^("*")+w^("*")} is {m:(2+3i)+(1-i)=3+2i}. The conjugate of a product is the product of the conjugates: {m:(zw)^("*")=z^("*")w^("*")}. The worked examples show the product with numbers.</p>
     <!-- The figure for the conjugate (a mirror image) is in lesson 7, where the plane is introduced. -->
     <div class="key">
       <p><b>Key idea:</b> {m:z^("*")=a-bi}. Then {m:z+z^("*")=2a} and {m:z-z^("*")=2bi}, and {m:z*z^("*")=a^2+b^2}, which is real and not negative. This product is the reason the conjugate is useful: it makes a number real.</p>
@@ -543,10 +543,10 @@
       <ul class="options">
         <li data-correct>{m:z+z^("*")}</li>
         <li data-why="z minus z star is 2bi. For z = 3 + 2i it is 4i, which is not real. It is real only when b is 0.">{m:z-z^("*")}</li>
-        <li data-why="For z = 1 + i this is (1 + i) divided by (1 - i), which works out to i. That is not real. It is not real for most z.">{m:z} divided by {m:z^("*")}</li>
+        <li data-why="For z = 1 + i, z squared is 1 + 2i + i squared, which is 2i. That is not real. It is not real for most z.">{m:z^2}</li>
       </ul>
       <ol class="ladder"><li>Write {m:z=a+bi} and work out each one.</li><li>Which one has the imaginary parts cancel?</li></ol>
-      <div class="solution"><p>{m:z+z^("*")=2a} is always real. {m:z-z^("*")=2bi} is real only when {m:b=0}. And {m:frac(z, z^("*"))} is {m:i} for {m:z=1+i}, which is not real. (The product {m:z*z^("*")=a^2+b^2} is also always real.)</p></div>
+      <div class="solution"><p>{m:z+z^("*")=2a} is always real. {m:z-z^("*")=2bi} is real only when {m:b=0}. And {m:z^2=2i} for {m:z=1+i}, which is not real. (The product {m:z*z^("*")=a^2+b^2} is also always real.)</p></div>
     </div>
   </div>
 </section>
@@ -554,7 +554,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Dividing</h2>
-    <p>You cannot read a quotient such as {m:frac(7+i, 1-i)} as a real part and an imaginary part. The denominator has an {m:i} in it. The fix is the same as when you rationalise a surd in the warm-up. Multiply the numerator and the denominator by the <b>conjugate of the denominator</b>. The new denominator is {m:c^2+d^2}, a real number, and you can split the numerator into a real part and an imaginary part.</p>
+    <p>You cannot read a quotient such as {m:frac(7+i, 1-i)} as a real part and an imaginary part. The denominator has an {m:i} in it. The fix is the same as when you rationalise a surd in the warm-up. Multiply the numerator and the denominator by the <b>conjugate of the denominator</b>, here {m:1+i}. The new denominator is {m:(1-i)(1+i)=1+1=2}, a real number (lesson 4). Now you can split the numerator into a real part and an imaginary part.</p>
     <p>Multiplying the numerator and the denominator by the same number does not change the value of the fraction. It is multiplying by 1.</p>
     <p>Divide the real part and the imaginary part by the denominator separately, and leave each as a fraction in its simplest form. When you type an answer, write the fraction on the {m:i} as {m:3i/5} or {m:(3/5)i}, never as 3/5i, which could mean something else.</p>
     <!-- No figure for this lesson: division has a picture in the Argand diagram topic. -->
@@ -687,6 +687,7 @@
   <div class="wrap narrow">
     <h2>6. Equal complex numbers</h2>
     <p>Two complex numbers are equal when their real parts are equal <b>and</b> their imaginary parts are equal: {m:a+bi=c+di} exactly when {m:a=c} and {m:b=d}, for real a, b, c and d. So one equation between complex numbers is really two equations between real numbers. In particular, {m:a+bi=0} only when {m:a=0} and {m:b=0}.</p>
+    <p>Here is why. If {m:a+bi=c+di}, then {m:a-c=(d-b)i}. The left side is real. The right side is real only when {m:d-b=0}, because a number that is not 0, times {m:i}, is not real. So {m:b=d}, and then {m:a=c}. (Why it works, near the end, gives the same reason.)</p>
     <p>This lets you find unknown numbers. Write the unknown number as {m:z=x+yi} with x and y real. Put the equation into the form real part plus imaginary part, then equate the real parts and equate the imaginary parts. Two unknowns need two equations, and that is what you get.</p>
     <!-- No figure for this lesson: it is algebra on the two parts. -->
     <div class="key">
@@ -765,7 +766,7 @@
     </div>
     <div class="q" data-answers="1+2i" data-mode="complex">
       <p class="qtext">{m:z=x+yi}, where x and y are real, and {m:z(2-i)=4+3i}. Find z. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Expand {m:(x+yi)(2-i)}. You get {m:2x-xi+2yi-yi^2}.</li><li>Real part: {m:2x+y}. Imaginary part: {m:2y-x}. Equate to 4 and 3.</li></ol>
+      <ol class="ladder"><li>Expand {m:(x+yi)(2-i)}. You get {m:2x-xi+2yi-yi^2}.</li><li>Real part: {m:2x+y}. Imaginary part: {m:2y-x}. Equate to 4 and 3.</li><li>Double {m:2y-x=3} to get {m:4y-2x=6}. Add it to {m:2x+y=4}: {m:5y=10}.</li></ol>
       <ul class="wrong">
         <li data-if="1-2i">The equations are {m:2x+y=4} and {m:2y-x=3}. Then {m:y=2}, not {m:-2}.</li>
       </ul>
@@ -825,7 +826,7 @@
         <li>{m:z^("*")=3-2i}, which is 3 across and 2 down.</li>
         <li>That point is directly below z. The real axis is halfway between them.</li>
       </ol>
-      <p>So {m:z^("*")} is the reflection of z in the real axis. This is also why {m:z+z^("*")=6} is real: the two upward and downward parts cancel, and 3 across counts twice.</p>
+      <p>So {m:z^("*")} is the reflection of z in the real axis. This matches {m:z+z^("*")=6}. The imaginary parts are 2 up and 2 down, and {m:2+(-2)=0}. The real parts are 3 and 3, and {m:3+3=6}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -883,7 +884,7 @@
     <p>So far you started with complex numbers and worked out a quotient, a product or a conjugate. You can also go the other way. You are told the result, and you find the number that gave it.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From two numbers to their quotient. Multiply the numerator and the denominator by the conjugate of the denominator, so that the denominator becomes real.</p><p>{m:frac(7+i, 1-i)=frac((7+i)(1+i), (1-i)(1+i))=frac(6+8i, 2)=3+4i}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the quotient to a number inside it. Multiply back: if {m:frac(z, w)=q}, then {m:z=q*w}. Or write {m:z=x+yi} and equate the real and imaginary parts.</p><p>If {m:frac(z, 1-i)=3+4i}, then {m:z=(3+4i)(1-i)=3-3i+4i-4i^2=7+i}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the quotient to a number inside it. Multiply back: multiply both sides by the number you divided by. Or write {m:z=x+yi} and equate the real and imaginary parts.</p><p>If {m:frac(z, 1-i)=3+4i}, then {m:z=(3+4i)(1-i)=3-3i+4i-4i^2=7+i}.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: undoing a division</h3>
@@ -963,12 +964,12 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> {m:sqrt(-4)*sqrt(-9)=sqrt(36)=6}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The rule {m:sqrt(a)*sqrt(b)=sqrt(ab)} does not work when a and b are negative. The working should be {m:2i*3i=6i^2=-6}</li>
+        <li data-correct>The rule {m:sqrt(a)*sqrt(b)=sqrt(ab)} does not work when a and b are both negative. The working should be {m:2i*3i=6i^2=-6}</li>
         <li data-why="Not quite. i times i is i squared, which is -1, so 2i times 3i is 6 times -1, which is -6, not 6i.">The answer should be {m:6i}, because {m:2i*3i=6i}</li>
         <li data-why="The square root of -4 is 2i, because (2i) squared is -4. Writing the roots with i first is the safe way.">{m:sqrt(-4)} is not {m:2i}</li>
       </ul>
       <ol class="ladder"><li>Write each root with {m:i} first: {m:sqrt(-4)=2i} and {m:sqrt(-9)=3i}.</li><li>Then multiply.</li></ol>
-      <div class="solution"><p>{m:2i*3i=6i^2=-6}. Always write the square roots of negative numbers with {m:i} before you multiply.</p></div>
+      <div class="solution"><p>{m:2i*3i=6i^2=-6}. Why the rule fails: {m:6} and {m:-6} both square to 36, and {m:sqrt(36)} means the positive one, 6. But the product {m:2i*3i} is {m:-6}. Always write the square roots of negative numbers with {m:i} before you multiply.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cara says:</b> {m:(2+3i)^2=4+9i^2=4-9=-5}. What went wrong?</p>
@@ -991,14 +992,14 @@
       <div class="solution"><p>{m:(1+2i)(1+2i)=1+4i+4i^2=-3+4i}, which has an {m:i}. With {m:1-2i}, {m:(1+2i)(1-2i)=1+4=5}, which is real. So {m:frac(5, 1+2i)=frac(5(1-2i), 5)=1-2i}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> {m:z=3+4i}, so {m:z*z^("*")=(3+4i)(3-4i)=9-16=-7}. What went wrong?</p>
+      <p class="qtext"><b>Eve says:</b> {m:z=1+6i}, so {m:z*z^("*")=(1+6i)(1-6i)=1-36=-35}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The last term is {m:(4i)(-4i)=-16i^2=+16}. So {m:z*z^("*")=9+16=25}</li>
-        <li data-why="The conjugate of 3 + 4i is 3 - 4i. Changing the sign of the real part as well would give -z, not the conjugate.">The conjugate of {m:3+4i} is {m:-3-4i}</li>
+        <li data-correct>The last term is {m:(6i)(-6i)=-36i^2=+36}. So {m:z*z^("*")=1+36=37}</li>
+        <li data-why="The conjugate of 1 + 6i is 1 - 6i. Changing the sign of the real part as well would give -z, not the conjugate.">The conjugate of {m:1+6i} is {m:-1-6i}</li>
         <li data-why="Adding z and z star gives 6, a different thing. The product is what the question asks for, and Eve found the right product to work out.">She should have added {m:z} and {m:z^("*")}</li>
       </ul>
-      <ol class="ladder"><li>Expand {m:(3+4i)(3-4i)} with four terms.</li><li>Work out {m:4i*(-4i)} carefully.</li></ol>
-      <div class="solution"><p>{m:(3+4i)(3-4i)=9-12i+12i-16i^2=9+16=25}. A number times its conjugate is never negative.</p></div>
+      <ol class="ladder"><li>Expand {m:(1+6i)(1-6i)} with four terms.</li><li>Work out {m:6i*(-6i)} carefully.</li></ol>
+      <div class="solution"><p>{m:(1+6i)(1-6i)=1-6i+6i-36i^2=1+36=37}. A number times its conjugate is never negative.</p></div>
     </div>
   </div>
 </section>
@@ -1048,13 +1049,13 @@
       </ul>
       <div class="solution"><p>{m:42=4*10+2}, so {m:i^42=(i^4)^10*i^2=i^2=-1}.</p></div>
     </div>
-    <div class="q" data-answers="i" data-mode="complex">
-      <p class="qtext">Work out {m:frac(1+i, 1-i)}. Type it like <span class="typed">3-2i, or just i if the answer is i</span>.</p>
-      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1+i}.</li><li>Numerator: {m:(1+i)^2}. Denominator: {m:1+1}.</li></ol>
+    <div class="q" data-answers="1+2i" data-mode="complex">
+      <p class="qtext">Work out {m:frac(3+i, 1-i)}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1+i}.</li><li>Numerator: {m:(3+i)(1+i)}. Denominator: {m:1+1}.</li></ol>
       <ul class="wrong">
-        <li data-if="2i">That is the numerator. Divide by the denominator, 2.</li>
+        <li data-if="2+4i">That is the numerator. Divide by the denominator, 2.</li>
       </ul>
-      <div class="solution"><p>Numerator: {m:(1+i)(1+i)=1+2i+i^2=2i}. Denominator: {m:(1-i)(1+i)=2}. The answer is {m:frac(2i, 2)=i}.</p></div>
+      <div class="solution"><p>Numerator: {m:(3+i)(1+i)=3+3i+i+i^2=2+4i}. Denominator: {m:(1-i)(1+i)=2}. The answer is {m:frac(2+4i, 2)=1+2i}.</p></div>
     </div>
     <div class="q" data-answers="5/2;2.5" data-mode="value">
       <p class="qtext">Find the imaginary part of {m:frac(3+2i, 1-i)}. Type only the number, like 3/4.</p>
@@ -1262,7 +1263,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why {m:i} is allowed.</b> A complex number is a pair of real numbers, a and b. Add the pairs part by part, and multiply them by the rule {m:(a, b)(c, d)=(ac-bd, ad+bc)}. This is exactly what you get by expanding brackets and writing {m:i^2=-1}. So nothing contradicts the usual rules of arithmetic. The numbers {m:(a, 0)} behave exactly like the real number a, and {m:(0, 1)} squares to {m:(-1, 0)}.</li>
+      <li><b>Why {m:i} is allowed.</b> A complex number is a pair of real numbers, a and b. Add the pairs part by part, and multiply them by the rule {m:(a, b)(c, d)=(ac-bd, ad+bc)}. This is exactly what you get by expanding brackets and writing {m:i^2=-1}. The numbers {m:(a, 0)} behave exactly like the real number a. Try it on {m:(0, 1)}, which is {m:i}: {m:(0, 1)(0, 1)=(-1, 0)}, because the first part is {m:0*0-1*1=-1} and the second is {m:0*1+1*0=0}. So {m:(-1, 0)} is the real number {m:-1}, and {m:i} is a pair of ordinary real numbers with a multiplying rule. (Checking that pairs obey every usual rule is longer and is not needed for the exam.)</li>
       <li><b>Equal parts.</b> Suppose {m:a+bi=c+di} with real a, b, c, d. Then {m:a-c=(d-b)i}. If {m:d} were not equal to {m:b}, you could divide to get {m:i=frac(a-c, d-b)}, a real number. No real number squares to {m:-1}, so {m:d=b}. Then {m:a=c} too.</li>
       <li><b>A number times its conjugate.</b> {m:(a+bi)(a-bi)} is a difference of two squares: {m:a^2-(bi)^2=a^2-b^2i^2=a^2+b^2}. It is zero only when {m:a=0} and {m:b=0}, that is, only for the number 0. So you can always divide by a number that is not 0.</li>
       <li><b>Division.</b> Multiplying the numerator and the denominator by the same number is multiplying by 1. Choosing the conjugate of the denominator makes the new denominator real, so the answer splits into a real part and an imaginary part.</li>
@@ -1272,7 +1273,7 @@
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Writing the imaginary part as {m:bi}. For {m:3-5i}, {m:"Im"~z=-5}, not {m:-5i}.</li>
-      <li>Using {m:sqrt(a)*sqrt(b)=sqrt(ab)} with negative numbers. Write each root with {m:i} first.</li>
+      <li>Using {m:sqrt(a)*sqrt(b)=sqrt(ab)} when a and b are both negative. Write each root with {m:i} first.</li>
       <li>Leaving {m:i^2} in an answer. Replace it by {m:-1} and collect.</li>
       <li>Squaring {m:(a+bi)^2} as {m:a^2+b^2i^2}. There is a middle term, {m:2abi}.</li>
       <li>Not changing both signs when you subtract a bracket.</li>
@@ -1281,7 +1282,7 @@
       <li>Working out the new denominator as {m:a^2-b^2}. It is {m:a^2+b^2}, because {m:-b^2i^2=+b^2}.</li>
       <li>Forgetting to divide <i>both</i> parts of the numerator by the new denominator.</li>
       <li>Typing {m:2i/3} as <span class="typed">2/3i</span>. Type <span class="typed">2i/3</span> or <span class="typed">(2/3)i</span>.</li>
-      <li>Writing {m:z_1<z_2} for complex numbers that are not real. They cannot be put in order, so do not use {m:<} or {m:>} between them. You can compare their real parts, which are real.</li>
+      <li>Writing {m:z_1<z_2} for complex numbers that are not real. They cannot be put in order, so do not use {m:<} or {m:>} between them. Try it: if {m:i>0}, multiplying both sides by {m:i} gives {m:i^2>0}. If {m:i<0}, multiplying both sides by {m:i} flips the sign and gives {m:i^2>0} too. But {m:i^2=-1}, so neither can be true. You can compare their real parts, which are real.</li>
     </ul>
   </div>
 </section>

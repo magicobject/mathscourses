@@ -135,8 +135,8 @@ test('every typed answer is worked out again from the roots of the printed polyn
   expectNumber('Expand {m:(x+1)^3}', polyFromRoots([c(-1), c(-1), c(-1)])[1], [1]);
   expectNumber('Expand {m:(x-2)(x-3)} to get', polyFromRoots([c(2), c(3)])[2], [-6, -5]);
   // lesson 1
-  expectNumber('Find the sum of the roots of {m:2x^2-7x+3=0}', total(P(2, -7, 3), (r) => r), [-7 / 2, 7]);
-  expectNumber('Find the product of the roots of {m:2x^2-7x+3=0}', allProduct(P(2, -7, 3)), [3, -3 / 2]);
+  expectNumber('Find the sum of the roots of {m:2x^2-9x+5=0}', total(P(2, -9, 5), (r) => r), [-9 / 2, 9]);
+  expectNumber('Find the product of the roots of {m:2x^2-9x+5=0}', allProduct(P(2, -9, 5)), [5, -5 / 2]);
   expectNumber('Find the sum of the roots of {m:4x^2+6x-5=0}', total(P(4, 6, -5), (r) => r), [3 / 2, -6]);
   expectNumber('{m:3x^2+6x+13=0} has no real roots', allProduct(P(3, 6, 13)), [13, -13 / 3]);
   assert.ok(rootsOf(P(3, 6, 13)).every((root) => !isReal(root)), 'the roots of 3x^2+6x+13 are not real');
@@ -145,41 +145,41 @@ test('every typed answer is worked out again from the roots of the printed polyn
   assert.ok(near(kRoots[1], 2 * kRoots[0]), 'the roots of x^2-9x+18 are in the ratio 2 : 1');
   expectNumber('{m:alpha=2beta}. Find {m:k}', allProduct(P(1, -9, 18)), [kRoots[0], kRoots[1]]);
   assert.ok(near(total(P(1, 7, 12), (r) => r), -7), 'x^2+7x+12 has roots with sum -7');
-  expectNumber('have sum {m:7}. Find {m:p}', 7 * -1, [7, 12]);
-  assert.ok(near(total(P(1, -7, 12), (r) => r), 7), 'x^2-7x+12 has roots with sum 7, so p = -7');
+  expectNumber('have sum {m:7}. Find {m:k}', 7 * -1, [7, 12]);
+  assert.ok(near(total(P(1, -7, 12), (r) => r), 7), 'x^2-7x+12 has roots with sum 7, so k = -7');
   // lesson 2
   expectNumber('{m:x^2-8x+5=0}. Find {m:alpha^2+beta^2}', total(P(1, -8, 5), (r) => power(r, 2)), [64 - 5, 64 + 10, 64]);
   expectNumber('{m:2x^2+3x-4=0}. Find {m:alpha^2+beta^2}', total(P(2, 3, -4), (r) => power(r, 2)), [9 / 4 - 4, 9 / 4 + 8]);
   expectNumber('{m:x^2-7x+5=0}. Find {m:frac(1, alpha)+frac(1, beta)}', total(P(1, -7, 5), (r) => div(c(1), r)), [5 / 7, 7]);
-  const gapRoots = rootsOf(P(1, 4, -12)).map((root) => root.re);
-  expectNumber('Find {m:(alpha-beta)^2}. Type', power(c(gapRoots[0] - gapRoots[1]), 2).re, [16 - 48, 16 + 24]);
+  const gapRoots = rootsOf(P(1, 2, -8)).map((root) => root.re);
+  expectNumber('Find {m:(alpha-beta)^2}. Type', power(c(gapRoots[0] - gapRoots[1]), 2).re, [4 - 32, 4 + 16]);
   expectNumber('Find {m:alpha^3+beta^3}', total(P(1, -3, 1), (r) => power(r, 3)), [27 - 3, 27 + 9]);
   assert.ok(near(total(P(1, -6, 8), (r) => power(r, 2)), 20), 'x^2-6x+8 has roots with squares adding to 20, so k = 8');
   expectNumber('{m:alpha^2+beta^2=20}. Find {m:k}', allProduct(P(1, -6, 8)), [36 - 20, (36 + 20) / 2]);
   // lesson 3
-  expectNumber('Find the sum of the roots {m:3alpha}', total(P(1, -4, 2), (r) => scale(3, r)), [4, 3 + 4]);
-  expectNumber('Find the product of the roots {m:3alpha}', allProduct(P(1, -4, 2), (r) => scale(3, r)), [3 * 2, 2 + 3]);
+  expectNumber('Find the sum of the roots {m:4alpha}', total(P(1, -7, 3), (r) => scale(4, r)), [7, 4 + 7]);
+  expectNumber('Find the product of the roots {m:4alpha}', allProduct(P(1, -7, 3), (r) => scale(4, r)), [4 * 3, 3 + 4]);
   expectNumber('Find the product of the roots {m:alpha+2}', allProduct(P(1, -6, 7), (r) => add(r, c(2))), [7 + 2, 7 + 4]);
   expectNumber('Find the sum of the roots {m:frac(1, alpha)}', total(P(1, -6, 4), (r) => div(c(1), r)), [6, 4 / 6]);
-  expectNumber('The equation with roots {m:alpha^2} and {m:beta^2} is {m:x^2+px+q=0}. Find {m:p}', -total(P(1, -3, 1), (r) => power(r, 2)), [7, -9]);
+  expectNumber('The equation with roots {m:alpha^2} and {m:beta^2} is {m:x^2+bx+c=0}. Find {m:b}', -total(P(1, -3, 1), (r) => power(r, 2)), [7, -9]);
   expectNumber('Find the product of the roots {m:2alpha-1}', allProduct(P(1, -5, 2), (r) => sub(scale(2, r), c(1))), [4 * 2 + 2 * 5 + 1, 2 - 2 * 5 + 1]);
 });
 
 test('every typed answer is worked out again from the roots of the printed polynomial, and each wrong answer is a real slip (lessons 4 to 7)', () => {
   // lesson 4
-  expectNumber('Find the sum of the roots of {m:2x^3-5x^2+4x-6=0}', total(P(2, -5, 4, -6), (r) => r), [-5 / 2, 5]);
-  expectNumber('Find {m:alpha*beta+beta*gamma+gamma*alpha} for {m:2x^3-5x^2+4x-6=0}', symmetric(P(2, -5, 4, -6), 2), [4, -2]);
-  expectNumber('Find {m:alpha*beta*gamma} for {m:2x^3-5x^2+4x-6=0}', allProduct(P(2, -5, 4, -6)), [-3, 6]);
-  // roots 2, 3 and gamma: the sum is 9 and the product is 24 on the same cubic
-  const cubic4 = P(1, -9, 26, -24);
-  assert.ok(sameSet(rootsOf(cubic4), [c(2), c(3), c(4)]), 'x^3-9x^2+26x-24 has the roots 2, 3 and 4');
-  expectNumber('Find {m:gamma}. Type only the number.', 9 - 2 - 3, [9 + 5, 24 / 2]);
-  expectNumber('has the roots {m:2}, {m:3} and {m:4}. Find {m:k}', symmetric(cubic4, 2), [2 + 3 + 4, 2 * 3 * 4]);
-  const complexCubic = P(1, -3, 4, -2);
+  expectNumber('Find the sum of the roots of {m:4x^3-6x^2+10x-7=0}', total(P(4, -6, 10, -7), (r) => r), [-6 / 4, 6]);
+  expectNumber('Find &Sigma;{m:alpha*beta} for {m:4x^3-6x^2+10x-7=0}', symmetric(P(4, -6, 10, -7), 2), [10, -10 / 4]);
+  expectNumber('Find {m:alpha*beta*gamma} for {m:4x^3-6x^2+10x-7=0}', allProduct(P(4, -6, 10, -7)), [-7 / 4, 7]);
+  // roots 2, 3 and gamma: the sum is 10 and the product is 30 on the same cubic
+  const cubic4 = P(1, -10, 31, -30);
+  assert.ok(sameSet(rootsOf(cubic4), [c(2), c(3), c(5)]), 'x^3-10x^2+31x-30 has the roots 2, 3 and 5');
+  expectNumber('Find {m:gamma}. Type only the number.', 10 - 2 - 3, [10 + 5, 30 / 3]);
+  expectNumber('has the roots {m:2}, {m:3} and {m:5}. Find {m:k}', symmetric(cubic4, 2), [2 + 3 + 5, 2 * 3 * 5]);
+  const complexCubic = P(1, -5, 9, -5);
   const others = rootsOf(complexCubic).filter((root) => !same(root, c(1)));
   assert.equal(others.length, 2);
   assert.ok(others.every((root) => !isReal(root)), 'the other two roots are not real');
-  expectNumber('Find the product of those two roots', mul(others[0], others[1]).re, [-2]);
+  expectNumber('Find the product of those two roots', mul(others[0], others[1]).re, [-5]);
   // lesson 5
   const cubic5 = P(1, -5, 3, -7);
   expectNumber('{m:x^3-5x^2+3x-7=0}. Find {m:alpha^2+beta^2+gamma^2}', total(cubic5, (r) => power(r, 2)), [25 + 6, 25 - 3]);
@@ -187,17 +187,17 @@ test('every typed answer is worked out again from the roots of the printed polyn
   expectNumber('{m:x^3-5x^2+3x-7=0}. Find {m:frac(1, alpha)', total(cubic5, (r) => div(c(1), r)), [7 / 3, -3 / 7]);
   expectNumber('{m:2x^3+x^2-6x-3=0}. Find {m:frac(1, alpha)', total(P(2, 1, -6, -3), (r) => div(c(1), r)), [2]);
   expectNumber('{m:x^3-5x^2+3x-7=0}. Find {m:alpha^3+beta^3+gamma^3}', total(cubic5, (r) => power(r, 3)), [125 - 45, 125 - 45 - 21]);
-  assert.ok(near(total(P(1, -6, 5, -8), (r) => power(r, 2)), 26), 'x^3-6x^2+5x-8 has squares adding to 26, so p = 5');
-  expectNumber('{m:alpha^2+beta^2+gamma^2=26}. Find {m:p}', 5, [10, (36 + 26) / 2]);
+  assert.ok(near(total(P(1, -6, 5, -8), (r) => power(r, 2)), 26), 'x^3-6x^2+5x-8 has squares adding to 26, so k = 5');
+  expectNumber('{m:alpha^2+beta^2+gamma^2=26}. Find {m:k}', 5, [10, (36 + 26) / 2]);
   // lesson 6: the equation with roots f(root), monic
   const base6 = P(1, -2, 3, -5);
   const transformed = (f) => polyFromRoots(rootsOf(base6).map(f));
-  expectNumber('{m:3gamma} is {m:y^3+py^2+qy+r=0}. Find {m:p}', transformed((r) => scale(3, r))[1], [-2, 6]);
-  expectNumber('{m:3gamma} is {m:y^3+py^2+qy+r=0}. Find {m:r}', transformed((r) => scale(3, r))[3], [-15, -45]);
-  expectNumber('{m:alpha-2}, {m:beta-2} and {m:gamma-2} is {m:y^3+py^2+qy+r=0}. Find {m:p}', transformed((r) => sub(r, c(2)))[1], [-8, -2]);
-  expectNumber('{m:alpha-2}, {m:beta-2} and {m:gamma-2} is {m:y^3+py^2+qy+r=0}. Find {m:r}', transformed((r) => sub(r, c(2)))[3], [-27, -5]);
-  expectNumber('Find the sum of the roots of the equation with roots {m:frac(1, alpha)}', total(base6, (r) => div(c(1), r)), [2, 5 / 3]);
-  expectNumber('{m:alpha+3} and {m:beta+3} is {m:y^2+py+q=0}', polyFromRoots(rootsOf(P(1, -6, 4)).map((r) => add(r, c(3))))[1], [12, -6]);
+  expectNumber('{m:3gamma} is {m:y^3+by^2+cy+d=0}. Find {m:b}', transformed((r) => scale(3, r))[1], [-2, 6]);
+  expectNumber('{m:3gamma} is {m:y^3+by^2+cy+d=0}. Find {m:d}', transformed((r) => scale(3, r))[3], [-15, -45]);
+  expectNumber('{m:alpha-2}, {m:beta-2} and {m:gamma-2} is {m:y^3+by^2+cy+d=0}. Find {m:b}', transformed((r) => sub(r, c(2)))[1], [-8, -2]);
+  expectNumber('{m:alpha-2}, {m:beta-2} and {m:gamma-2} is {m:y^3+by^2+cy+d=0}. Find {m:d}', transformed((r) => sub(r, c(2)))[3], [-27, -5]);
+  expectNumber('Find the sum of the roots of the equation with roots {m:frac(1, alpha)}', total(P(1, -3, 2, -4), (r) => div(c(1), r)), [3, 2]);
+  expectNumber('{m:alpha+3} and {m:beta+3} is {m:y^2+by+c=0}', polyFromRoots(rootsOf(P(1, -6, 4)).map((r) => add(r, c(3))))[1], [12, -6]);
   // lesson 7
   const quartic7 = P(2, -6, 5, -4, 3);
   expectNumber('Find {m:alpha+beta+gamma+delta}', total(quartic7, (r) => r), [-3, 6]);
@@ -206,7 +206,8 @@ test('every typed answer is worked out again from the roots of the printed polyn
   expectNumber('find the product of the four roots', allProduct(quartic7), [-3 / 2, 3]);
   expectNumber('{m:x^4-4x^3+7x^2-6x+2=0}. Find', total(P(1, -4, 7, -6, 2), (r) => power(r, 2)), [16 + 14, 16 - 7]);
   assert.ok(sameSet(rootsOf(P(1, -10, 35, -50, 24)), [c(1), c(2), c(3), c(4)]));
-  expectNumber('{m:x^4-10x^3+px^2-50x+24=0} has the roots {m:1}, {m:2}, {m:3} and {m:4}. Find {m:p}', symmetric(P(1, -10, 35, -50, 24), 2), [2 + 3 + 6, symmetric(P(1, -10, 35, -50, 24), 3)]);
+  assert.ok(sameSet(rootsOf(P(1, -12, 49, -78, 40)), [c(1), c(2), c(4), c(5)]), 'x^4-12x^3+49x^2-78x+40 has the roots 1, 2, 4 and 5');
+  expectNumber('{m:x^4-12x^3+kx^2-78x+40=0} has the roots {m:1}, {m:2}, {m:4} and {m:5}. Find {m:k}', symmetric(P(1, -12, 49, -78, 40), 2), [2 + 4 + 8, symmetric(P(1, -12, 49, -78, 40), 3)]);
 });
 
 test('every typed answer is worked out again from the roots of the printed polynomial, and each wrong answer is a real slip (flip it, mixed review, exam)', () => {
@@ -214,14 +215,14 @@ test('every typed answer is worked out again from the roots of the printed polyn
   expectNumber('have sum {m:7} and product {m:10}. Find {m:b}', -7, [7, 10]);
   assert.ok(sameSet(rootsOf(P(1, -7, 10)), [c(2), c(5)]));
   expectNumber('{m:2x^2+bx+c=0} has the roots {m:3} and {m:frac(1, 2)}', polyFromRoots([c(3), c(0.5)])[1] * 2, [7, -7 / 2]);
-  expectNumber('has the roots {m:1}, {m:2} and {m:-3}. Find {m:q}', polyFromRoots([c(1), c(2), c(-3)])[2], [7, -6]);
+  expectNumber('has the roots {m:1}, {m:2} and {m:-3}. Find {m:c}', polyFromRoots([c(1), c(2), c(-3)])[2], [7, -6]);
   // sum 4, pairs -1, product -6: the monic cubic is x^3 - 4x^2 - x + 6, and its roots do have those sums
   const flipCubic = P(1, -4, -1, 6);
   assert.ok(near(symmetric(flipCubic, 1), 4) && near(symmetric(flipCubic, 2), -1) && near(symmetric(flipCubic, 3), -6));
-  expectNumber('product {m:-6}. Find {m:r}', flipCubic[3], [-6, -4]);
+  expectNumber('product {m:-6}. Find {m:d}', flipCubic[3], [-6, -4]);
   const flipQuartic = polyFromRoots([c(1), c(-1), c(2), c(-2)]);
-  expectNumber('{m:x^4+px^3+qx^2+rx+s=0}. Find {m:q}', flipQuartic[2], [5, 0]);
-  expectNumber('find {m:s}, the constant term', flipQuartic[4], [-4]);
+  expectNumber('{m:x^4+bx^3+cx^2+dx+e=0}. Find {m:c}', flipQuartic[2], [5, 0]);
+  expectNumber('find {m:e}, the constant term', flipQuartic[4], [-4]);
   assert.ok(sameSet(rootsOf(P(1, 0, 5, 0, 4).map((x, i) => (i === 2 ? -5 : x))), [c(1), c(-1), c(2), c(-2)]), 'x^4-5x^2+4');
   const conjugatePair = polyFromRoots([c(2, -3), c(2, 3)]);
   expectNumber('has the root {m:2-3i}. Find {m:c}', conjugatePair[2], [2 * 2 - 3 * 3, 4]);
@@ -231,29 +232,29 @@ test('every typed answer is worked out again from the roots of the printed polyn
   const ratioRoots = rootsOf(P(1, -10, 4));
   expectNumber('Find {m:frac(alpha, beta)+frac(beta, alpha)}. Type only', add(div(ratioRoots[0], ratioRoots[1]), div(ratioRoots[1], ratioRoots[0])).re, [100 / 4, 92]);
   expectNumber('{m:2x^3+4x^2-6x-1=0}. Find {m:alpha^2+beta^2+gamma^2}', total(P(2, 4, -6, -1), (r) => power(r, 2)), [4 - 6, 4 + 3]);
-  expectNumber('Use {m:e_1^3-3e_1e_2+3e_3} to find', total(P(1, -5, 2, 8), (r) => power(r, 3)), [125 - 30 + 24, 125 - 30]);
+  expectNumber('Use the cubes formula of lesson 5 to find', total(P(1, -5, 2, 8), (r) => power(r, 3)), [125 - 30 + 24, 125 - 30]);
   expectNumber('which has no real roots. Find {m:alpha^2+beta^2}', total(P(1, -6, 25), (r) => power(r, 2)), [36 + 50, 36 - 100]);
-  expectNumber('{m:2alpha}, {m:2beta} and {m:2gamma} is {m:y^3+py^2+qy+r=0}. Find {m:q}', polyFromRoots(rootsOf(P(1, -4, 1, -2)).map((r) => scale(2, r)))[2], [1, 2]);
+  expectNumber('{m:2alpha}, {m:2beta} and {m:2gamma} is {m:y^3+by^2+cy+d=0}. Find {m:c}', polyFromRoots(rootsOf(P(1, -4, 1, -2)).map((r) => scale(2, r)))[2], [1, 2]);
   expectNumber('{m:x^4-2x^3-7x^2+8x+12=0}. Find', total(P(1, -2, -7, 8, 12), (r) => power(r, 2)), [4 - 14]);
   const differing = rootsOf(P(1, -11, 28)).map((root) => root.re);
   assert.ok(near(Math.abs(differing[0] - differing[1]), 3), 'x^2-11x+28 has roots 3 apart');
-  expectNumber('differ by 3. Find {m:q}', allProduct(P(1, -11, 28)), [Math.min(...differing), (121 - 9)]);
+  expectNumber('differ by 3. Find {m:k}', allProduct(P(1, -11, 28)), [Math.min(...differing), (121 - 9)]);
   assert.ok(sameSet(rootsOf(P(1, -9, 20, -12)), [c(1), c(2), c(6)]), 'x^3-9x^2+20x-12 has the roots 1, 2 and 6');
-  expectNumber('has the roots {m:1}, {m:2} and {m:gamma}. Find {m:p}', -total(P(1, -9, 20, -12), (r) => r), [9, 6]);
+  expectNumber('has the roots {m:1}, {m:2} and {m:gamma}. Find {m:b}', -total(P(1, -9, 20, -12), (r) => r), [9, 6]);
   // exam style
   expectNumber('Write down {m:alpha+beta}', total(P(1, -7, 2), (r) => r), [-7]);
   expectNumber('<b>(b)</b> [2 marks] For the same equation, find {m:alpha^2+beta^2}.', total(P(1, -7, 2), (r) => power(r, 2)), [49 - 2, 49 + 4]);
   expectNumber('For the same equation, find {m:frac(alpha, beta)+frac(beta, alpha)}', (() => { const [first, second] = rootsOf(P(1, -7, 2)); return add(div(first, second), div(second, first)).re; })(), [45, 2 / 45]);
   expectNumber('Write down {m:alpha*beta*gamma}', allProduct(P(1, -5, 2, 8)), [8]);
   expectNumber('<b>(b)</b> [2 marks] For the same equation, find {m:alpha^2+beta^2+gamma^2}', total(P(1, -5, 2, 8), (r) => power(r, 2)), [25 + 4, 25 - 2]);
-  expectNumber('with roots {m:alpha+1}, {m:beta+1} and {m:gamma+1} is {m:y^3+py^2+qy+r=0}. Find {m:q}', polyFromRoots(rootsOf(P(1, -5, 2, 8)).map((r) => add(r, c(1))))[2], [-5, 2]);
+  expectNumber('with roots {m:alpha+1}, {m:beta+1} and {m:gamma+1} is {m:y^3+by^2+cy+d=0}. Find {m:c}', polyFromRoots(rootsOf(P(1, -5, 2, 8)).map((r) => add(r, c(1))))[2], [-5, 2]);
   // x^3 + p x^2 + q x + 10 with the root 1 + 2i: the roots are 1 + 2i, 1 - 2i and the real root; p = 0 and q = 1
   const examRoots = [c(1, 2), c(1, -2), c(-2)];
   const examCubic = polyFromRoots(examRoots);
   assert.deepEqual(examCubic, [1, 0, 1, 10], 'the exam cubic is x^3 + x + 10');
   assert.ok(rootsOf(examCubic).some((root) => same(root, c(1, 2))));
   expectNumber('Find the real root. Type only the number.', rootsOf(examCubic).find((root) => isReal(root)).re, [2]);
-  expectNumber('For the same equation, find {m:q}. Type only the number.', examCubic[2], [5 + 4]);
+  expectNumber('For the same equation, find {m:c}. Type only the number.', examCubic[2], [5 + 4]);
   expectNumber('<b>(c)</b> [2 marks] For the same equation, find {m:alpha^2+beta^2+gamma^2}', total(examCubic, (r) => power(r, 2)), [2]);
   // 2x^4 - 8x^3 + 3x^2 + 7x - 5
   const examQuartic = P(2, -8, 3, 7, -5);
@@ -334,7 +335,7 @@ test('the options of the multiple-choice questions are true or false for the num
   // 3x^3 - 2x^2 + 5x + 7: the sum and the product of the roots
   only(options('Which statement is true?'), (option) => { const [sum, product] = [...option.text.matchAll(/\{m:([^{}]+)\}/g)].map((found) => evaluate(found[1])); return near(sum.re, total(P(3, -2, 5, 7), (r) => r)) && near(product.re, allProduct(P(3, -2, 5, 7))); });
   // the monic cubic with e1 = 3, e2 = -2, e3 = 5
-  only(options('Which is the monic cubic with these roots?'), (option) => { const p = polynomialOf(mathOf(option.text)); return near(symmetric(p, 1), 3) && near(symmetric(p, 2), -2) && near(symmetric(p, 3), 5); });
+  only(options('Which is the monic cubic with these sums?'), (option) => { const p = polynomialOf(mathOf(option.text)); return near(symmetric(p, 1), 3) && near(symmetric(p, 2), -2) && near(symmetric(p, 3), 5); });
   // y = 2x + 1: the substitution must give x back, for every x
   only(options('Which substitution do you use in the old equation?'), (option) => [c(0.7), c(-1.4), c(3)].every((x) => same(evaluate(/^x=(.*)$/.exec(mathOf(option.text))[1], { y: add(scale(2, x), c(1)) }), x)));
   // a quartic with real coefficients and the roots 1+2i and -1+i: the four roots must be closed under conjugation
@@ -364,11 +365,11 @@ test('the claims in the spot-the-mistake questions and their reasons are true on
   // Gia: roots alpha + 2 of x^2-6x+7: x = y - 2 gives y^2 - 10y + 23, and the old root 3 gives 5, 5 - 2 = 3 and 5 + 2 = 7
   assert.deepEqual(polyFromRoots(rootsOf(P(1, -6, 7)).map((root) => add(root, c(2)))).map((x) => Math.round(x)), [1, -10, 23]);
   assert.ok(3 + 2 === 5 && 5 - 2 === 3 && 5 + 2 === 7);
-  // Hal: x^4+3x^2+6x+10 has the roots 1 +- 2i and -1 +- i, and the squares add to -6
-  const halRoots = rootsOf(P(1, 0, 3, 6, 10));
-  assert.ok(sameSet(halRoots, [c(1, 2), c(1, -2), c(-1, 1), c(-1, -1)]));
-  assert.ok(near(total(P(1, 0, 3, 6, 10), (r) => power(r, 2)), -6));
-  assert.ok(same(power(c(1, 2), 2), c(-3, 4)));
+  // Hal: x^4+8x^2+16x+20 has the roots 1 +- 3i and -1 +- i, and the squares add to -16 (the worked example, x^4+3x^2+6x+10, adds to -6)
+  const halRoots = rootsOf(P(1, 0, 8, 16, 20));
+  assert.ok(sameSet(halRoots, [c(1, 3), c(1, -3), c(-1, 1), c(-1, -1)]));
+  assert.ok(near(total(P(1, 0, 8, 16, 20), (r) => power(r, 2)), -16));
+  assert.ok(same(power(c(1, 3), 2), c(-8, 6)));
 });
 
 // ---- arithmetic written anywhere on the page ----

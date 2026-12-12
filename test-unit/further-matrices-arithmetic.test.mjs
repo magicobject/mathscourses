@@ -49,8 +49,8 @@ const keyMatrix = (key) => key.split('|').map((row) => row.split(',').map((entry
 
 /** Every `mat(...)` in a question's text, in order, with numbers where an entry is a number and null where it is not. */
 const matsIn = (text) => [...text.matchAll(/mat\(([^)]*)\)/g)].map((found) => found[1].split(';').map((row) => row.split(',').map((entry) => (/^\s*-?\d+\s*$/.test(entry) ? Number(entry) : null))));
-/** The matrices named in a text ("{m:A=mat(...)}"), one letter each. */
-const namedIn = (text) => Object.fromEntries([...text.matchAll(/(?<![A-Za-z])([A-Za-z])=mat\(([^)]*)\)/g)].map((found) => {
+/** The matrices named in a text ("{m:A=mat(...)}", or a bold small letter as in "<b>v</b> = {m:mat(...)}"), one letter each. */
+const namedIn = (text) => Object.fromEntries([...text.matchAll(/(?<![A-Za-z])([A-Za-z])=mat\(([^)]*)\)/g), ...text.matchAll(/<b>([a-z])<\/b> = \{m:mat\(([^)]*)\)/g)].map((found) => {
   const rows = found[2].split(';').map((row) => row.split(',').map((entry) => (/^\s*-?\d+\s*$/.test(entry) ? Number(entry) : null)));
   // a matrix with a letter in it is recorded as null, so a later question cannot quietly use an older matrix of the same name
   return [found[1], rows.every((row) => row.every((entry) => entry !== null)) ? rows : null];
@@ -69,9 +69,9 @@ const GRID_ANSWERS = [
   ['Work out {m:frac(1, 2)B}.', (S) => scale(0.5, S.B)],
   ['Work out {m:2A-3B}.', (S) => sub(scale(2, S.A), scale(3, S.B))],
   ['Work out {m:AB}.', (S) => mul(S.A, S.B)],
-  ['Work out {m:Cv}.', (S) => mul(S.C, S.v)],
+  ['Work out {m:C}<b>v</b>.', (S) => mul(S.C, S.v)],
   ['Work out {m:PQ}.', (S) => mul(S.P, S.Q)],
-  ['Work out {m:Rt}.', (S) => mul(S.R, S.t)],
+  ['Work out {m:R}<b>t</b>.', (S) => mul(S.R, S.t)],
   ['Work out {m:BA}.', (S) => mul(S.B, S.A)],
   ['Work out {m:ABC}.', (S) => mul(mul(S.A, S.B), S.C)],
   ['Work out {m:AI}', (S) => mul(S.A, identity(2))],
@@ -155,8 +155,8 @@ const only = (fragment) => { const question = find(fragment); assert.equal(quest
 
 test('the typed number of every number question equals what the question asks for', () => {
   // column vectors and equations
-  assert.equal(only('Work out the top number of {m:a+b}'), 2 + 3);
-  assert.equal(only('Work out the bottom number of {m:3a}'), 3 * -1);
+  assert.equal(only('Work out the top number of <b>a</b> + <b>b</b>'), 2 + 3);
+  assert.equal(only('Work out the bottom number of 3<b>a</b>'), 3 * -1);
   assert.equal(only('Solve {m:2x+y=7} and {m:x-y=2} together'), (7 * -1 - 1 * 2) / (2 * -1 - 1 * 1)); // Cramer's rule
   assert.equal(only('Work out {m:3*(-2)+4*5}'), 3 * -2 + 4 * 5);
   assert.equal(only('Work out {m:(-1)*(-4)+2*3}'), -1 * -4 + 2 * 3);
@@ -185,9 +185,9 @@ test('the typed number of every number question equals what the question asks fo
   const kCommute = only('find the value of {m:k}');
   assert.ok(commute(kCommute));
   for (const other of [-3, -1, 0, 1, 2]) if (other !== kCommute) assert.ok(!commute(other), `k = ${other} should not make them commute`);
-  // lesson 7: the top-right entry of M^20, found by multiplying out
-  const M = namedIn(find('top-right entry of {m:M^20}').text).M;
-  assert.equal(only('top-right entry of {m:M^20}'), power(M, 20)[0][1]);
+  // lesson 7: the bottom-left entry of M^20, found by multiplying out
+  const M = namedIn(find('bottom-left entry of {m:M^20}').text).M;
+  assert.equal(only('bottom-left entry of {m:M^20}'), power(M, 20)[1][0]);
   // lesson 8
   assert.equal(only('{m:mat(3x+1, 2; y-4, 5)=mat(10, 2; 1, 5)}. Find {m:x}'), (10 - 1) / 3);
   assert.equal(only('The same equation, {m:mat(3x+1, 2; y-4, 5)=mat(10, 2; 1, 5)}. Find {m:y}'), 1 + 4);
@@ -244,12 +244,12 @@ test('the multiple-choice questions about orders and definitions have the right 
   const matrixOrderOf = (rows) => rows.length + 'x' + rows[0].length;
   assert.equal(matrixOrderOf(namedIn(find('What is the order of {m:A=').text).A), '2x3');
   assert.match(correct('What is the order of {m:A='), /^\{m:2\*3\}$/);
-  assert.match(correct('P has order {m:2*3} and Q has order {m:3*4}'), /order \{m:2\*4\}/); // (2 by 3)(3 by 4) is 2 by 4
+  assert.match(correct('P has order {m:3*2} and Q has order {m:2*5}'), /order \{m:3\*5\}/); // (3 by 2)(2 by 5) is 3 by 5
   assert.match(correct('R has order {m:3*2} and S has order {m:3*2}'), /not defined/); // columns 2, rows 3
   assert.match(correct('Which of the products {m:PQ} and {m:QP} are defined'), /^\{m:PQ\} only$/); // (2 by 3)(3 by 3) is defined, (3 by 3)(2 by 3) is not
   assert.match(correct('P has order {m:2*3} and Q has order {m:3*2}. Which statement is true?'), /order \{m:2\*2\}[\s\S]*order \{m:3\*3\}/); // PQ is 2 by 2, QP is 3 by 3
   assert.match(correct('The matrix A has order {m:2*3}. Which statement is true?'), /not defined/);
-  assert.match(correct('{m:AB} has order {m:2*4}. What is the order of B?'), /\{m:3\*4\}/); // A is 2 by 3 so B has 3 rows; AB has 4 columns
+  assert.match(correct('{m:AB} has order {m:4*3}. What is the order of B?'), /\{m:2\*3\}/); // A is 4 by 2 so B has 2 rows; AB has 3 columns
   assert.match(correct('Are {m:mat(1, 2, 3)} and {m:mat(1; 2; 3)} equal?'), /^No/);
   assert.match(correct('{m:PQ=O}, but P and Q are not the zero matrix'), /does not mean/);
   // the example in the Dev question really is a product of two non-zero matrices that is zero
