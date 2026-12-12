@@ -21,7 +21,7 @@ export const FIGURES = {
     xlabel: 'Length of call, t (minutes)',
     id: 'measures-calls',
     title: 'A histogram of the lengths of 80 phone calls',
-    desc: `Four bars of unequal width, with frequency density on the vertical axis, so the area of each bar is its frequency. The classes and frequencies are: ${listClasses(CALL_CLASSES, 'minutes')}. The bar for 2 to 5 minutes is the tallest, and the bars fall away to the right of it, with a long tail of longer calls.`,
+    desc: `Four bars of unequal width, with frequency density on the vertical axis, so the area of each bar is its frequency. The classes and frequencies are: ${listClasses(CALL_CLASSES, 'minutes')}. The bars for 0 to 2 and 2 to 5 minutes are the tallest, both at frequency density 9, and the bars fall away to the right, with a long tail of longer calls.`,
   }),
 
   // ---- lesson 3 question: the interquartile range read from a box plot ----

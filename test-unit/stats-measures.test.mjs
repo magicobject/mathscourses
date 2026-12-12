@@ -186,9 +186,10 @@ test('lesson 2: frequency tables and grouped data', () => {
   assert.equal(sizeOf(bedRows.map(([x, f]) => [x, x, f])), 30);
   const bedQ = expectKey('bedrooms in 30 houses', exact(medianOf(expand(bedRows))));
   const mode = bedRows.reduce((best, row) => (row[1] > best[1] ? row : best))[0];
-  expectWrong(bedQ, mode, 'the mode'); expectWrong(bedQ, (30 + 1) / 2, 'the position');
+  assert.equal(mode, bedRows[2][0], 'the mode is also the middle row');
+  expectWrong(bedQ, mode, 'the mode and the middle row'); expectWrong(bedQ, (30 + 1) / 2, 'the position');
   const potatoes = [[100, 150, 8], [150, 200, 19], [200, 250, 15], [250, 350, 8]];
-  const potatoQ = expectKey('50 potatoes', sf(meanOf(midpoints(potatoes)), 3));
+  const potatoQ = expectKey('50 onions', sf(meanOf(midpoints(potatoes)), 3));
   const byEnd = (pick) => total(potatoes.map(([lo, hi, f]) => pick(lo, hi) * f)) / 50;
   expectWrong(potatoQ, sf(byEnd((lo) => lo), 3), 'lower ends'); expectWrong(potatoQ, sf(byEnd((lo, hi) => hi), 3), 'upper ends');
   expectWrong(potatoQ, meanOf(potatoes.map(([lo, hi]) => (lo + hi) / 2)), 'mean of midpoints');
@@ -227,13 +228,16 @@ test('lesson 3: quartiles from a list, and interpolation for grouped data', () =
   // The fish table.
   const fishTable = [.../<table class="data-table" id="fish-table">([\s\S]*?)<\/table>/.exec(SOURCE)[1].matchAll(/<tr><td>\{m:(\d+)&lt;=l&lt;(\d+)\}<\/td><td>(\d+)<\/td><\/tr>|<tr><td>\{m:(\d+)<=l<(\d+)\}<\/td><td>(\d+)<\/td><\/tr>/g)]
     .map((m) => m.slice(1).filter(Boolean).map(Number));
-  assert.deepEqual(fishTable, [[20, 30, 14], [30, 35, 31], [35, 40, 42], [40, 50, 25], [50, 60, 8]]);
+  assert.deepEqual(fishTable, [[20, 30, 18], [30, 35, 41], [35, 40, 55], [40, 50, 36], [50, 60, 10]]);
   const n = sizeOf(fishTable);
   const p90 = expectKey('90th percentile of the fish', sf(interpolate(fishTable, (90 * n) / 100), 3));
   expectWrong(p90, sf(interpolate(fishTable, (90 * (n + 1)) / 100), 3), 'n + 1'); expectWrong(p90, (90 * n) / 100, 'the position');
-  expectHint(p90, (90 * n) / 100);
+  expectHint(p90, n, ...fishTable.map((row, i) => total(fishTable.slice(0, i + 1).map(([, , f]) => f))));
+  assert.ok(p90.wrongs.some((w) => Number(w.value) === (90 * n) / 100));
   const q1 = expectKey('lower quartile of the fish', sf(interpolate(fishTable, n / 4), 3));
-  expectWrong(q1, n / 4, 'the position'); expectWrong(q1, 35, 'the class end');
+  expectWrong(q1, n / 4, 'the position'); expectWrong(q1, n / 4, 'the position, again');
+  const sixteenth = expectKey('estimate the 16th value', exact(interpolate([[0, 10, 14], [10, 20, 8]], 16)));
+  expectWrong(sixteenth, 15, 'midpoint'); expectWrong(sixteenth, ((16 - 14) / 8) * 10, 'no boundary'); expectWrong(sixteenth, 10 + (16 / 8) * 10, 'no b');
   // The worked and faded examples.
   const seedlings = [14.2, 9.6, 12.8, 16.5, 11.1, 13.7, 10.4, 15.3, 12.0, 17.9, 13.1];
   assert.deepEqual(quartilesByHalves(seedlings), { q1: 11.1, q3: 15.3 }); assert.equal(medianOf(seedlings), 13.1);
@@ -269,8 +273,15 @@ test('lesson 4: variance and standard deviation, by both routes, and the data se
   const sQ = expectKey('Find {m:s} for the data 4.1', sf(sampleSdOf(four), 3));
   expectWrong(sQ, sf(sdOf(four), 3), 'sigma'); expectWrong(sQ, sf(sumOfSquaredDeviations(four) / 3, 3), 's squared');
   assert.equal(exact(sumOfSquaredDeviations(four)), '1.46');
+  const deviations = [3, -5, 1, 4];
+  const fifth = expectKey('Four of their deviations', String(-total(deviations)));
+  expectWrong(fifth, total(deviations), 'the sum'); expectWrong(fifth, 12 - total(deviations), 'the value');
+  assert.equal(meanOf([15, 7, 13, 16, 9]), 12, 'five values with these deviations have mean 12');
   // The worked and faded examples, and the calculator check value.
-  assert.equal(exact(varianceOf([6, 9, 11, 4, 10])), '6.8'); assert.equal(sf(sdOf([6, 9, 11, 4, 10]), 3), '2.61');
+  assert.equal(exact(varianceOf([6, 9, 11, 4, 10])), '6.8');
+  assert.equal(meanOf([6, 7, 8, 9, 10]), meanOf([2, 5, 8, 11, 14]));
+  assert.deepEqual([sf(sdOf([6, 7, 8, 9, 10]), 3), sf(sdOf([2, 5, 8, 11, 14]), 3)], ['1.41', '4.24']);
+  assert.equal(varianceOf([2, 5, 8, 11, 14]) / varianceOf([6, 7, 8, 9, 10]), 3 ** 2, 'three times the spread'); assert.equal(sf(sdOf([6, 9, 11, 4, 10]), 3), '2.61');
   const bolts = [12.4, 15.1, 13.8, 11.6, 14.9, 13.2];
   assert.equal(hundredthsOfSquares(bolts), 110302); assert.equal(sf(sdOf(bolts), 3), '1.26');
   assert.equal(sdOf([2, 4, 4, 4, 5, 5, 7, 9]), 2); assert.equal(sf(sampleSdOf([2, 4, 4, 4, 5, 5, 7, 9]), 4), '2.138');
@@ -286,8 +297,9 @@ test('lesson 5: frequency tables and summary statistics', () => {
   const breakdownQ = expectKey('breakdowns of a machine', sf(sdOf(values), 3));
   expectWrong(breakdownQ, exact(varianceOf(values)), 'variance'); expectWrong(breakdownQ, sf(sampleSdOf(values), 3), 's');
   expectHint(breakdownQ, total(values), total(values.map((v) => v * v)), meanOf(values));
-  const sixteen = expectKey('For 16 values', exact(452 / 16));
-  expectWrong(sixteen, sf(16 / 452, 3), 'upside down');
+  const sixteen = expectKey('= 12 856', exact(varianceFromTotals(16, 452, 12856)));
+  expectWrong(sixteen, sf(Math.sqrt(varianceFromTotals(16, 452, 12856)), 3), 'sd'); expectWrong(sixteen, (12856 - 452 ** 2 / 16) / 15, 'n - 1'); expectWrong(sixteen, 452 / 16, 'the mean');
+  assert.ok(varianceFromTotals(16, 452, 12856) > 0);
   const twentyFour = expectKey('For 24 values', sf(Math.sqrt(varianceFromTotals(24, 381.6, 6152.4)), 3));
   expectWrong(twentyFour, sf(varianceFromTotals(24, 381.6, 6152.4), 3), 'variance');
   expectWrong(twentyFour, sf(Math.sqrt((6152.4 - 381.6 ** 2 / 24) / 23), 3), 's');
@@ -316,7 +328,7 @@ test('lesson 6: coding, undone value by value', () => {
   const areas = expectKey('variance of some lengths is 2.65', exact(2.65 * 10 ** 2));
   expectWrong(areas, 2.65 * 10, 'times 10');
   const fahrenheit = expectKey('degrees Fahrenheit', exact(1.8 * 6.5));
-  expectWrong(fahrenheit, exact(1.8 * 6.5 + 32), 'added 32'); expectWrong(fahrenheit, exact(1.8 * 11.5 + 32), 'the mean');
+  expectWrong(fahrenheit, sf(6.5 / 1.8, 3), 'divided'); expectWrong(fahrenheit, exact(1.8 * 11.5 + 32), 'the mean');
   // The rules themselves, on real numbers: coding a list and undoing it gives back the list's own mean and sd.
   const xs = [1487, 1502, 1495, 1478, 1510, 1491];
   const ys = xs.map((x) => (x - 1500) / 10);
@@ -357,6 +369,9 @@ test('lesson 7: combining and changing data sets, worked from the totals', () =>
   assert.equal(exact(combinedMean([[25, 14.8], [15, 16.4]])), '15.4');
   // The multiple-choice question: equal groups with sd 3 and means 10 and 30.
   assert.equal(sf(sdOf([7, 13, 27, 33]), 3), '10.4');
+  const tenEach = [...Array(5).fill(7), ...Array(5).fill(13), ...Array(5).fill(27), ...Array(5).fill(33)];
+  assert.deepEqual([total(tenEach), total(tenEach.map((v) => v * v))], [400, 10180]);
+  assert.equal(varianceOf(tenEach), 109);
 });
 
 test('lesson 8: the October rainfall at Oxford and Tiree, read from the CSV', () => {
@@ -403,6 +418,8 @@ test('Flip it: back from the measures to the data', () => {
   expectWrong(freqQ, 16 + frequency, 'the total frequency');
   // The worked and faded examples.
   assert.equal(8 * 6.5 - total([4, 9, 5, 7, 8, 6, 3]), 10);
+  let workedAdded = 1; while (Math.abs((12 * 5 + 9 * workedAdded) / (12 + workedAdded) - 6.6) > 1e-9) workedAdded += 1;
+  assert.equal(workedAdded, 8);
   assert.deepEqual([12 * 15, 12 * (2 ** 2 + 15 ** 2)], [180, 2748]);
   const worked = []; for (let z = -50; z <= 50; z += 1) if (Math.abs(varianceOf([2, 5, z]) - 6) < 1e-9) worked.push(z);
   assert.deepEqual(worked, [-1, 8]);
@@ -420,7 +437,7 @@ test('the mixed review answers', () => {
   const linear = expectKey('mean of the {m:y} values is 29.4', exact((29.4 - 3) / 4));
   expectWrong(linear, exact(4 * 29.4 + 3), 'again'); expectWrong(linear, exact((29.4 + 3) / 4), 'wrong order');
   const both = expectKey('30 values have mean 8.4', exact((30 * 8.4 + 20 * 9.15) / 50));
-  expectWrong(both, (8.4 + 9.15) / 2, 'halfway');
+  expectWrong(both, 30 * 8.4 + 20 * 9.15, 'the total');
   const variance = expectKey('For 10 values', exact(varianceFromTotals(10, 46, 236.2)));
   expectWrong(variance, sf(Math.sqrt(varianceFromTotals(10, 46, 236.2)), 3), 'sd'); expectWrong(variance, sf((236.2 - 46 ** 2 / 10) / 9, 3), 'n - 1');
   const products = expectKey('mean 3.15', exact(3.15 * 40));
@@ -445,14 +462,14 @@ test('the exam answers, with the data set question read from the CSV', () => {
   const compare = find('same 30 Mays at Lerwick');
   assert.ok(compare.text.includes(`mean sunshine is ${dp(meanOf(lerwick), 1)} hours`) && compare.text.includes(`standard deviation is ${sf(sdOf(lerwick), 3)} hours`));
   // Question 2: coding.
-  const ybar = 37 / 50;
+  const ybar = 43 / 50;
   const xbar = 80 + 4 * ybar;
-  const boltMean = expectKey('mean length of the bolts', exact(xbar));
+  const boltMean = expectKey('mean length of the nails', exact(xbar));
   expectWrong(boltMean, 80 + ybar, 'no multiply'); expectWrong(boltMean, ybar, 'coded');
-  const sdY = Math.sqrt(varianceFromTotals(50, 37, 412));
+  const sdY = Math.sqrt(varianceFromTotals(50, 43, 431));
   const boltSd = expectKey('[3 marks] Find the standard deviation of the lengths', sf(4 * sdY, 3));
   expectWrong(boltSd, sf(sdY, 3), 'coded sd'); expectWrong(boltSd, sf(80 + sdY, 4), 'added 80');
-  const newMean = expectKey('One more bolt', sf((50 * xbar + 97) / 51, 3));
+  const newMean = expectKey('One more nail', sf((50 * xbar + 97) / 51, 3));
   expectWrong(newMean, exact((xbar + 97) / 2), 'halfway');
   // Question 3: the histogram, read back from its bars.
   const svg = FIGURES['measures-parcels']();
@@ -467,6 +484,29 @@ test('the exam answers, with the data set question read from the CSV', () => {
   expectWrong(sd, sf(varianceOf(midpoints(parcels)), 3), 'variance'); expectWrong(sd, sf(sampleSdOf(midpoints(parcels)), 3), 's');
   expectHint(sd, total(midpoints(parcels).map((v) => v * v)));
   assert.ok(mean.hints.includes(String(total(midpoints(parcels)))));
+});
+
+test('every histogram description names exactly the tallest bars', () => {
+  for (const [id, draw] of Object.entries(FIGURES)) {
+    const svg = draw();
+    const bars = [...svg.matchAll(/data-lo="([\d.]+)" data-hi="([\d.]+)" data-f="([\d.]+)"/g)].map((m) => m.slice(1).map(Number)).map(([lo, hi, f]) => ({ lo, hi, density: f / (hi - lo) }));
+    if (!bars.length) continue;
+    const desc = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg)[1];
+    const top = Math.max(...bars.map((b) => b.density));
+    const tallest = bars.filter((b) => Math.abs(b.density - top) < 1e-9);
+    const sentence = desc.split('. ').find((s) => s.includes('tallest'));
+    if (!sentence) continue;
+    if (tallest.length > 1) assert.ok(!/ is the tallest/.test(sentence), `${id}: ${tallest.length} bars share the top, so none "is the tallest"`);
+    for (const b of tallest) assert.ok(sentence.includes(`${b.lo} to ${b.hi}`), `${id}: the tallest bar ${b.lo} to ${b.hi} is named`);
+    for (const b of bars.filter((x) => !tallest.includes(x))) assert.ok(!sentence.includes(`${b.lo} to ${b.hi}`), `${id}: ${b.lo} to ${b.hi} is not the tallest`);
+    if (sentence.includes('frequency density')) assert.ok(sentence.includes(`frequency density ${top}`), `${id}: the density named is ${top}`);
+  }
+});
+
+test('the interpolation recap uses the book\'s letters and links the page that teaches it', () => {
+  assert.ok(SOURCE.includes('<a href="single-variable.html">Diagrams for one variable</a>: find the class'));
+  assert.ok(SOURCE.includes('{m:L+frac("position"-b, f)*w}'));
+  assert.ok(!/This is called <b>linear interpolation<\/b>/.test(SOURCE), 'interpolation is recapped, not taught again');
 });
 
 // ---------- rules over every question ----------
