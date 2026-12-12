@@ -1,0 +1,1007 @@
+<main class="book strand-st-testing" data-calc="scientific" data-book-page="topic" data-topic="hypothesis-correlation">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis testing &middot; Part 2</span>
+      <h1>Testing correlation</h1>
+      <p class="lead">A sample of pairs shows some correlation. Is it real, or could a population with no correlation at all give a sample like this by chance? This page uses the language of hypothesis tests to answer that question, with a table of critical values or a p-value. It also shows what a significant result does and does not tell you, and how logarithms turn two kinds of curve into straight lines.</p>
+      <p class="where-use"><b>Where you will use this:</b> whenever a study reports a correlation from a sample, and in the statistics papers of every exam board.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Testing correlation</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on three topics: <a href="hypothesis-binomial.html">Hypothesis tests with the binomial</a>, for hypotheses, significance levels, critical values and p-values; <a href="bivariate.html">Scatter diagrams and correlation</a>, for the product-moment correlation coefficient {m:r}; and <a href="../a-level/exponentials-logs.html">Exponentials and logarithms</a> in the A-level Pure course, for the laws of logarithms. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-population-correlation-coefficient">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> AQA, Edexcel and OCR A ask you to test a given product-moment correlation coefficient. AQA gives a p-value or a critical value. Edexcel gives critical values in its tables, and writes the hypotheses with {m:rho}. OCR A gives a table of critical values. OCR MEI treats correlation more informally, and also includes rank correlation (lesson 4). Lesson 6, straight lines from logarithms, is for Edexcel. Check your own board&rsquo;s specification and formula booklet.</p>
+    <p><b>Calculator or table?</b> On this page {m:r} is always given: you never work it out (Edexcel also expects you to find {m:r} with your calculator&rsquo;s two-variable statistics mode). The critical values come from the table in lesson 2, and p-values are given, as software prints them. You use the calculator on this page for powers of 10 in lesson 6. In this page, {m:log} means the logarithm to base 10 (the log key on your calculator).</p>
+    <p><b>Accuracy.</b> Every question says how accurately to give the answer. Give critical values to 4 decimal places, as the table prints them. Type the number only.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">A binomial test of {m:H_0}: {m:p=0.3} against {m:H_1}: {m:p>0.3} uses 25 trials, and there are 11 successes. From the cumulative function with 25 trials and {m:p=0.3}, up to 10, the p-value is {m:1-0.902200=0.0978}. The test is at the 10% level. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Reject the null hypothesis, because 0.0978 is less than 0.1</li>
+        <li data-why="The level is 10%, so compare the p-value with 0.1, not with 0.05.">Do not reject the null hypothesis, because 0.0978 is more than 0.05</li>
+        <li data-why="A p-value close to the level still counts. The rule is: at most the level means significant.">Do not reject, because 0.0978 is too close to 0.1 to be sure</li>
+      </ul>
+      <ol class="ladder"><li>Write 10% as a decimal.</li><li>Is 0.0978 at most that decimal?</li></ol>
+      <div class="solution"><p>10% is 0.1, and {m:0.0978<=0.1}, so the result is significant at the 10% level: reject {m:H_0}. (Hypothesis tests with the binomial, lesson 2.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Three data sets have correlation coefficients 0.67, {m:-0.81} and 0.28. Which shows the strongest linear correlation?</p>
+      <ul class="options">
+        <li data-why="0.67 is positive, but its size is smaller than 0.81. The sign gives only the direction.">The one with 0.67</li>
+        <li data-correct>The one with minus 0.81</li>
+        <li data-why="0.28 is the closest of the three to 0, so it shows the weakest correlation.">The one with 0.28</li>
+      </ul>
+      <ol class="ladder"><li>Ignore the signs. Which size is closest to 1?</li><li>The sizes are 0.67, 0.81 and 0.28.</li></ol>
+      <div class="solution"><p>The size gives the strength and the sign gives the direction. 0.81 is the largest size, so {m:r=-0.81} shows the strongest correlation: strong and negative. (Scatter diagrams and correlation, lesson 3.)</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Use the laws of logarithms to find {m:log 4+log 25}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The product law: {m:log 4+log 25=log(4*25)}.</li><li>{m:4*25=100}, and {m:10^2=100}.</li></ol>
+      <ul class="wrong">
+        <li data-if="29">You added 4 and 25. Adding two logarithms multiplies the numbers inside.</li>
+        <li data-if="100">That is {m:4*25}, the number inside the logarithm. Now find {m:log 100}.</li>
+      </ul>
+      <div class="solution"><p>{m:log 4+log 25=log 100=2}, because {m:10^2=100}. (Exponentials and logarithms, lesson 3.)</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A two-tailed binomial test is carried out at the 5% level. What percentage of the level goes in each tail? Give your answer exactly, as a percentage. Type the number only.</p>
+      <ol class="ladder"><li>A two-tailed test splits the level between the two tails.</li><li>Half of 5%.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the whole level. A two-tailed test puts half of it in each tail.</li>
+        <li data-if="0.025">That is the right amount written as a decimal. The question asks for a percentage.</li>
+      </ul>
+      <div class="solution"><p>Half of 5% is 2.5% in each tail, so the two tails together are at most 5%. (Hypothesis tests with the binomial, lesson 4.)</p></div>
+    </div>
+    <div class="q" data-answers="3.16" data-mode="value">
+      <p class="qtext">Work out {m:10^0.5}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the power key: 10, then the power 0.5.</li><li>A power of 0.5 is a square root, so this is the square root of 10.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:10*0.5}. The 0.5 is a power, not a number to multiply by.</li>
+        <li data-if="1.65">That is {m:e^0.5}. The base here is 10.</li>
+      </ul>
+      <div class="solution"><p>{m:10^0.5=sqrt(10)=3.162278}, which is 3.16 to 3 significant figures. It undoes {m:log}: {m:log 3.162278=0.5}. (Exponentials and logarithms, lesson 2.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Over 40 randomly chosen days in a city, the number of umbrellas sold and the number of road accidents show strong positive correlation. Which is the best comment?</p>
+      <ul class="options">
+        <li data-why="Correlation shows the two move together, not that one changes the other.">Selling umbrellas causes road accidents</li>
+        <li data-correct>Rain could explain both: on wet days more umbrellas are sold and more accidents happen</li>
+        <li data-why="Strong correlation is a pattern in the data. It cannot be a mistake just because it seems odd.">The correlation must be a mistake, because umbrellas cannot affect accidents</li>
+      </ul>
+      <ol class="ladder"><li>Is there something that could make both numbers go up on the same days?</li><li>Think about the weather.</li></ol>
+      <div class="solution"><p>Rain is a third variable that raises both. Correlation does not show that one causes the other. (Scatter diagrams and correlation, lesson 4.)</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The population correlation coefficient</h2>
+    <p><b>An example first.</b> A coach wonders whether runners who train for longer run faster. She picks 10 runners from a large running club at random, and records each runner&rsquo;s hours of training a week and time for a 5 km run. The scatter diagram is below. For these 10 pairs, the product-moment correlation coefficient is {m:r=-0.578} (to 3 decimal places): more training goes with shorter times.</p>
+    <figure class="figure-lg">{fig:hypothesis-correlation-runners}<figcaption>Ten runners: the points drift downwards from left to right, but they are far from a straight line.</figcaption></figure>
+    <p>But 10 runners are a sample. If the coach had picked 10 other runners, she would have got a different value of {m:r}. Even if, across the whole club, training and time had no link at all, a sample of only 10 could show a pattern like this by chance. A hypothesis test decides whether {m:r=-0.578} is too far from 0 to put down to chance.</p>
+    <p><b>Two correlation coefficients.</b> {m:r} belongs to the sample. The same measure for the whole population of pairs (every runner in the club) is written {m:rho}, the Greek letter rho (say &ldquo;roe&rdquo;). It is the <em>population correlation coefficient</em>. You never know {m:rho}: the test uses {m:r} to make an inference about it, as a binomial test uses a count to make an inference about {m:p}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a test for correlation has</p>
+      <ul class="tick">
+        <li>the null hypothesis {m:H_0}: {m:rho=0}. The test assumes there is no linear correlation in the population;</li>
+        <li>an alternative hypothesis read from the words of the question: {m:H_1}: {m:rho>0} for positive correlation, {m:H_1}: {m:rho<0} for negative correlation (both one-tailed), or {m:H_1}: {m:rho!=0} for correlation with no direction given (two-tailed);</li>
+        <li>the test statistic {m:r}, the product-moment correlation coefficient of a random sample of pairs;</li>
+        <li>a significance level, chosen with the hypotheses before the data are collected.</li>
+      </ul>
+      <p>Both hypotheses use {m:rho}, never {m:r}: they are about the population, not the sample.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a one-tailed test</h3>
+      <p>Write down hypotheses for the coach&rsquo;s test, saying what {m:rho} stands for.</p>
+      <ol class="steps"><li>{m:rho} is the product-moment correlation coefficient between hours of training a week and 5 km time, for all the runners in the club.</li><li>The test assumes no correlation: {m:H_0}: {m:rho=0}.</li><li>She expects more training to go with <em>shorter</em> times. As one goes up, the other goes down, so the correlation she expects is negative: {m:H_1}: {m:rho<0}. One direction, so the test is one-tailed.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed test</h3>
+      <p>A teacher wants to know whether there is any correlation between the hours that students sleep the night before a test and their test mark. She does not say which way she expects it to go. Write down suitable hypotheses.</p>
+      <ol class="steps"><li>{m:rho} is the product-moment correlation coefficient between hours of sleep and test mark, for all the students in the population she samples from.</li><li>{m:H_0}: {m:rho=0}.</li><li>&ldquo;Any correlation&rdquo; has no direction: {m:H_1}: {m:rho!=0}. The test is two-tailed.</li></ol>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: hypotheses</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A caf&eacute; owner thinks that on colder days she sells more bowls of soup. She records the temperature at noon and the bowls sold on 20 days chosen at random. Which hypotheses should she test?</p>
+      <ul class="options">
+        <li data-correct>Null hypothesis rho = 0, alternative hypothesis rho &lt; 0</li>
+        <li data-why="Colder days with more soup means that as temperature goes down, soup goes up: that is negative correlation.">Null hypothesis rho = 0, alternative hypothesis rho &gt; 0</li>
+        <li data-why="The hypotheses are about the whole population of days, so they use rho, not the sample's r.">Null hypothesis r = 0, alternative hypothesis r &lt; 0</li>
+      </ul>
+      <ol class="ladder"><li>As the temperature goes down, what does she expect the soup sales to do?</li><li>One goes up as the other goes down: which sign of correlation is that?</li></ol>
+      <div class="solution"><p>She expects lower temperatures with higher sales: negative correlation. {m:H_0}: {m:rho=0}, {m:H_1}: {m:rho<0}, where {m:rho} is the correlation between noon temperature and bowls sold, over all days.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An ecologist takes a random sample of 30 ponds and finds the correlation coefficient between pond depth and water temperature. In her test, what does {m:rho} stand for?</p>
+      <ul class="options">
+        <li data-why="That is r. The test uses r as evidence about rho.">The correlation coefficient of her 30 ponds</li>
+        <li data-correct>The correlation coefficient between depth and temperature for all the ponds she could have sampled</li>
+        <li data-why="A critical value comes from a table. rho is a correlation coefficient.">The critical value for 30 pairs</li>
+      </ul>
+      <ol class="ladder"><li>Which coefficient belongs to the sample, and which to the population?</li><li>The hypotheses are about the population.</li></ol>
+      <div class="solution"><p>{m:rho} is the population correlation coefficient: the one for every pond she could have chosen. {m:r} is the value for her 30 ponds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A researcher asks whether the number of hours that teenagers spend gaming in a week is correlated with their reaction time. Which alternative hypothesis fits?</p>
+      <ul class="options">
+        <li data-why="Bigger than 0 is one direction, but the researcher does not say which way.">rho &gt; 0, a one-tailed test</li>
+        <li data-why="That is the null hypothesis: no correlation.">rho = 0, a two-tailed test</li>
+        <li data-correct>rho is not 0, a two-tailed test</li>
+      </ul>
+      <ol class="ladder"><li>Does &ldquo;correlated&rdquo; say which way?</li><li>No direction means not equal.</li></ol>
+      <div class="solution"><p>&ldquo;Is correlated&rdquo; could be positive or negative, so {m:H_1}: {m:rho!=0}, and the test is two-tailed.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a random sample of 8 pairs, {m:r=0.4}. Why is that not enough, on its own, to say that the population has positive correlation?</p>
+      <ul class="options">
+        <li data-correct>With only 8 pairs, a population with no correlation could easily give a value like 0.4 by chance</li>
+        <li data-why="r can be any value from minus 1 to 1. Being below 0.5 does not stop it being evidence: the question is how likely it is by chance.">A correlation coefficient below 0.5 never counts as correlation</li>
+        <li data-why="The size of r does matter. What is missing is a way to judge whether this value is unusual if rho is 0.">The sign of r is all that matters, so 0.4 already shows positive correlation</li>
+      </ul>
+      <ol class="ladder"><li>Would a different sample of 8 pairs give the same {m:r}?</li><li>How far from 0 can {m:r} wander by chance when the sample is small?</li></ol>
+      <div class="solution"><p>{m:r} varies from sample to sample. With few pairs it can be well away from 0 even when {m:rho=0}. A test decides whether the value is far enough from 0 to count as evidence.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A shop tests {m:H_0}: {m:rho=0} using 15 randomly chosen days, with the daily rainfall and the number of customers. What is the test statistic?</p>
+      <ul class="options">
+        <li data-why="0 is the value of rho in the null hypothesis. The test statistic comes from the sample.">The number 0</li>
+        <li data-correct>The correlation coefficient r between rainfall and customers for the 15 days</li>
+        <li data-why="rho describes every day, and is never known. The test statistic is worked out from the sample.">The correlation coefficient between rainfall and customers for every day</li>
+      </ul>
+      <ol class="ladder"><li>The test statistic is a number from the sample.</li><li>Which coefficient can the shop work out from its 15 days?</li></ol>
+      <div class="solution"><p>The test statistic is {m:r}, worked out from the 15 pairs. The hypotheses are about {m:rho}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Critical values from a table</h2>
+    <p><b>An example first.</b> Back to the coach: {m:H_0}: {m:rho=0}, {m:H_1}: {m:rho<0}, at the 5% level, with 10 pairs. The table below gives <em>critical values</em> of {m:r}. Each one is the size that {m:r} must reach to be significant. It is worked out so that, if {m:rho=0}, a sample {m:r} goes that far from 0 in one direction with probability equal to the one-tailed level. Why it works, near the end of the page, says more.</p>
+    <p>Read the row for 10 pairs and the column for a one-tailed test at 5%: the critical value is 0.5494. {m:H_1} says negative, so the <em>critical region</em> is {m:r<=-0.5494}. The coach&rsquo;s {m:r=-0.578} is in it, so reject {m:H_0}. There is evidence at the 5% level to suggest that, in the club, more training goes with shorter 5 km times: negative correlation.</p>
+    <div class="data-region" role="region" aria-label="Table: critical values of the product-moment correlation coefficient" tabindex="0">
+      <table class="data-table" id="critical-values">
+        <caption>Critical values of the product-moment correlation coefficient {m:r}</caption>
+        <thead>
+          <tr><th scope="col">Pairs in the sample</th><th scope="col">One-tailed 5%<br>Two-tailed 10%</th><th scope="col">One-tailed 2.5%<br>Two-tailed 5%</th><th scope="col">One-tailed 1%<br>Two-tailed 2%</th><th scope="col">One-tailed 0.5%<br>Two-tailed 1%</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>6</td><td>0.7293</td><td>0.8114</td><td>0.8822</td><td>0.9172</td></tr>
+          <tr><td>8</td><td>0.6215</td><td>0.7067</td><td>0.7887</td><td>0.8343</td></tr>
+          <tr><td>10</td><td>0.5494</td><td>0.6319</td><td>0.7155</td><td>0.7646</td></tr>
+          <tr><td>12</td><td>0.4973</td><td>0.5760</td><td>0.6581</td><td>0.7079</td></tr>
+          <tr><td>14</td><td>0.4575</td><td>0.5324</td><td>0.6120</td><td>0.6614</td></tr>
+          <tr><td>16</td><td>0.4259</td><td>0.4973</td><td>0.5742</td><td>0.6226</td></tr>
+          <tr><td>18</td><td>0.4000</td><td>0.4683</td><td>0.5425</td><td>0.5897</td></tr>
+          <tr><td>20</td><td>0.3783</td><td>0.4438</td><td>0.5155</td><td>0.5614</td></tr>
+          <tr><td>25</td><td>0.3365</td><td>0.3961</td><td>0.4622</td><td>0.5052</td></tr>
+          <tr><td>30</td><td>0.3061</td><td>0.3610</td><td>0.4226</td><td>0.4629</td></tr>
+          <tr><td>40</td><td>0.2638</td><td>0.3120</td><td>0.3665</td><td>0.4026</td></tr>
+          <tr><td>50</td><td>0.2353</td><td>0.2787</td><td>0.3281</td><td>0.3610</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Reading the columns.</b> Each column has two headings. A two-tailed test at 10% puts 5% in each tail, as in the binomial page, so it uses the same column as a one-tailed test at 5%. Find the level of your test in the right line of the heading. Your exam board&rsquo;s table may show more rows or columns: read it the same way.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to test {m:H_0}: {m:rho=0} with a table, find the row for the number of pairs, and the column for the level and the number of tails. Call the value there the critical value.</p>
+      <ul class="tick">
+        <li>{m:H_1}: {m:rho>0}: reject {m:H_0} if {m:r} is at least the critical value.</li>
+        <li>{m:H_1}: {m:rho<0}: reject {m:H_0} if {m:r} is at most minus the critical value.</li>
+        <li>{m:H_1}: {m:rho!=0}: use the two-tailed heading, and reject {m:H_0} if {m:r} is at least the critical value or at most minus it.</li>
+      </ul>
+      <p>Otherwise, do not reject {m:H_0}. An {m:r} on the wrong side of 0 for a one-tailed {m:H_1} is never significant, however large its size.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed test that is not significant</h3>
+      <p>For the teacher from lesson 1, a random sample of 16 students gives {m:r=0.47} between hours of sleep and test mark. Test, at the 5% level, {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho!=0}.</p>
+      <ol class="steps"><li>Two-tailed at 5%: use the column headed &ldquo;Two-tailed 5%&rdquo;. In the row for 16 pairs, the critical value is 0.4973.</li><li>The critical region is {m:r<=-0.4973} or {m:r>=0.4973}.</li><li>{m:r=0.47} is in neither part: 0.47 is less than 0.4973. Do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that hours of sleep and test marks are correlated. Notice that a one-tailed test of {m:rho>0} at 5% would have used 0.4259, and rejected {m:H_0}: a two-tailed test needs stronger evidence in each direction.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A random sample of 25 pairs gives {m:r=-0.44}. Test {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho!=0} at the 5% level.</p>
+      <ol class="steps"><li>Two-tailed at 5%: in the row for 25 pairs, the column headed &ldquo;Two-tailed 5%&rdquo; gives the critical value <span class="blank" data-answers="0.3961">___</span>.</li><li>The critical region has two parts, one below minus the critical value and one above the critical value. {m:-0.44} is less than minus the critical value, so it is in the lower part: reject {m:H_0}.</li><li>At the 1% level, two-tailed, the same row gives the critical value <span class="blank" data-answers="0.5052">___</span>. The size of {m:r}, 0.44, is less than it, so at 1% the result would not be significant.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>At 5%, the critical value is 0.3961, and {m:-0.44<=-0.3961}: reject {m:H_0}. There is evidence at the 5% level of correlation. At 1%, the critical value is 0.5052, and 0.44 is less than 0.5052: not significant.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: critical values</h2>
+    <p>These questions use the table of critical values in lesson 2.</p>
+    <div class="q" data-answers="0.4683" data-mode="value">
+      <p class="qtext">A test of {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho>0} uses a random sample of 18 pairs, at the 2.5% level. Find the critical value from the table, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Which row? The number of pairs.</li><li>The test is one-tailed: find &ldquo;One-tailed 2.5%&rdquo; in the column headings.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">That is the one-tailed 5% column. This test is at 2.5%.</li>
+        <li data-if="0.5425">That is the one-tailed 1% column. This test is at 2.5%.</li>
+      </ul>
+      <div class="solution"><p>Row 18, column &ldquo;One-tailed 2.5%&rdquo;: 0.4683. Reject {m:H_0} if {m:r>=0.4683}.</p></div>
+    </div>
+    <div class="q" data-answers="0.3783" data-mode="value">
+      <p class="qtext">A test of {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho!=0} uses a random sample of 20 pairs, at the 10% level. Find the critical value from the table, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The test is two-tailed, at 10%: find &ldquo;Two-tailed 10%&rdquo; in the column headings.</li><li>That heading shares its column with &ldquo;One-tailed 5%&rdquo;.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4438">That is the two-tailed 5% column: you halved the level twice. The heading &ldquo;Two-tailed 10%&rdquo; already allows for the two tails.</li>
+      </ul>
+      <div class="solution"><p>Row 20, column &ldquo;One-tailed 5%, Two-tailed 10%&rdquo;: 0.3783. Reject {m:H_0} if {m:r<=-0.3783} or {m:r>=0.3783}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a random sample of 14 pairs, {m:r=-0.49}. Test {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho<0}, at the 5% level. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Reject the null hypothesis, because minus 0.49 is less than minus 0.4575</li>
+        <li data-why="For rho less than 0, compare r with minus the critical value. Minus 0.49 is below minus 0.4575, so it is in the critical region.">Do not reject, because minus 0.49 is less than 0.4575</li>
+        <li data-why="0.5324 is the two-tailed 5% value. This test is one-tailed at 5%.">Do not reject, because 0.49 is less than 0.5324</li>
+      </ul>
+      <ol class="ladder"><li>Row 14, one-tailed 5%.</li><li>{m:H_1} says negative: is {m:r} at most minus the critical value?</li></ol>
+      <div class="solution"><p>The critical value is 0.4575, so the critical region is {m:r<=-0.4575}. {m:-0.49<=-0.4575}: reject {m:H_0}. There is evidence at the 5% level of negative correlation in the population.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a random sample of 8 pairs, {m:r=0.69}. Test {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho>0}, at the 2.5% level. What is the decision?</p>
+      <ul class="options">
+        <li data-why="0.6215 is the 5% value. At 2.5% the critical value for 8 pairs is 0.7067.">Reject, because 0.69 is more than 0.6215</li>
+        <li data-correct>Do not reject, because 0.69 is less than 0.7067</li>
+        <li data-why="0.69 looks large, but with only 8 pairs a value this size is not unusual enough at 2.5%. Use the table.">Reject, because 0.69 shows strong correlation</li>
+      </ul>
+      <ol class="ladder"><li>Row 8, one-tailed 2.5%.</li><li>Is 0.69 at least that value?</li></ol>
+      <div class="solution"><p>The critical value is 0.7067. 0.69 is less than 0.7067, so do not reject {m:H_0}: there is not enough evidence at the 2.5% level of positive correlation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a random sample of 30 pairs, {m:r=0.33}. Test {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho!=0}, at the 5% level. What is the decision?</p>
+      <ul class="options">
+        <li data-why="0.3061 is the one-tailed 5% value. A two-tailed test at 5% uses the two-tailed 5% heading.">Reject, because 0.33 is more than 0.3061</li>
+        <li data-correct>Do not reject, because 0.33 is less than 0.3610</li>
+        <li data-why="0.4226 is the two-tailed 2% value. This test is at 5%.">Do not reject, because 0.33 is less than 0.4226</li>
+      </ul>
+      <ol class="ladder"><li>Two-tailed at 5%: which column heading?</li><li>Row 30 in that column.</li></ol>
+      <div class="solution"><p>Two-tailed 5% shares its column with one-tailed 2.5%: for 30 pairs the critical value is 0.3610. 0.33 is less than 0.3610, and more than minus 0.3610, so do not reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho>0} uses a random sample of 10 pairs, at the 5% level. The sample gives {m:r=-0.62}. What is the decision?</p>
+      <ul class="options">
+        <li data-why="The size of r is more than 0.5494, but its sign is wrong: negative r is no evidence for positive correlation.">Reject, because 0.62 is more than 0.5494</li>
+        <li data-correct>Do not reject: the alternative hypothesis says positive, and a negative r is no evidence for it</li>
+        <li data-why="The hypotheses were chosen before the data. Changing them to fit the result is not allowed.">Change the alternative hypothesis to rho &lt; 0, then reject</li>
+      </ul>
+      <ol class="ladder"><li>Which direction does {m:H_1} point?</li><li>Which side of 0 is {m:r}?</li></ol>
+      <div class="solution"><p>The critical region is {m:r>=0.5494}. {m:r=-0.62} is not in it, so do not reject {m:H_0}. The hypotheses are fixed before the data, so the test cannot be turned round afterwards.</p></div>
+    </div>
+    <div class="q" data-answers="0.3665" data-mode="value">
+      <p class="qtext">A test of {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho<0} uses a random sample of 40 pairs, at the 1% level. Its critical region is {m:r} at most minus a number. Find that number from the table, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The test is one-tailed: find &ldquo;One-tailed 1%&rdquo;.</li><li>Row 40.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4026">That is the one-tailed 0.5% column: you halved the level. A one-tailed test keeps the whole 1% in one tail.</li>
+        <li data-if="0.312">That is the one-tailed 2.5% column. This test is at 1%.</li>
+      </ul>
+      <div class="solution"><p>Row 40, column &ldquo;One-tailed 1%&rdquo;: 0.3665. The critical region is {m:r<=-0.3665}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Testing with a p-value</h2>
+    <p><b>An example first.</b> Software can find a p-value for the coach&rsquo;s sample instead. For 10 pairs with {m:r=-0.578}, it gives a one-tailed p-value of 0.040, to 3 decimal places. That is the probability, if {m:rho=0}, that a sample of 10 pairs gives an {m:r} of {m:-0.578} or less. It is less than 0.05, so the result is significant at 5%, as the table showed.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the p-value of a correlation test is the probability, if {m:rho=0}, of a sample {m:r} at least as extreme as the one observed, in the direction of {m:H_1}. If it is at most the significance level, reject {m:H_0}. Otherwise, do not reject {m:H_0}.</p>
+      <ul class="tick">
+        <li>For a one-tailed test, the p-value is one tail: {m:r} at least as far from 0 in the direction of {m:H_1}.</li>
+        <li>For a two-tailed test, the p-value counts both tails, so it is twice one tail. Compare it with the whole level.</li>
+      </ul>
+    </div>
+    <p><b>Why the whole level for a two-tailed p-value?</b> In the binomial page you compared one tail with half the level. A two-tailed p-value is twice that tail, so &ldquo;the p-value is at most the level&rdquo; is the same rule, with both sides doubled. Read the question carefully: it should say whether a p-value is for a one-tailed or a two-tailed test.</p>
+    <div class="worked">
+      <h3>Worked example: a two-tailed p-value</h3>
+      <p>A film critic takes a random sample of 22 films, and records each film&rsquo;s running time and its average audience rating. The correlation coefficient is {m:r=0.41}. Software gives the p-value for a two-tailed test as 0.0581. Test, at the 5% level, whether running time and rating are correlated.</p>
+      <ol class="steps"><li>{m:rho} is the correlation between running time and rating for all films of the kind sampled. {m:H_0}: {m:rho=0}, {m:H_1}: {m:rho!=0}, at 5%.</li><li>The p-value is for a two-tailed test, so compare it with the whole level: 0.0581 is more than 0.05.</li><li>The result is not significant: do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that running time and audience rating are correlated.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A random sample of 17 pairs gives {m:r=0.46}. Software gives the probability, if {m:rho=0}, of a sample {m:r} of 0.46 or more as 0.031592. Test {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho!=0} at the 5% level.</p>
+      <ol class="steps"><li>The test is two-tailed, so the p-value counts both tails: it is twice the probability above. To 4 decimal places, the p-value is <span class="blank" data-answers="0.0632">___</span>.</li><li>Compare it with the whole level, 0.05, and decide.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2*0.031592=0.063184}, which is 0.0632. That is more than 0.05: do not reject {m:H_0}. There is not enough evidence at the 5% level of correlation. A one-tailed test of {m:rho>0} would have had p-value 0.0316, and would have rejected {m:H_0}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: p-values</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A gardener records the hours of sunshine and the number of visitors to a public garden on 24 randomly chosen days, and gets {m:r=0.38}. Software gives the p-value for a test of {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho>0} as 0.0335. The test is at the 5% level. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Reject the null hypothesis: there is evidence of positive correlation between sunshine and visitors</li>
+        <li data-why="0.0335 is less than 0.05, so the result is significant at 5%.">Do not reject the null hypothesis, because 0.0335 is a small probability</li>
+        <li data-why="The decision compares the p-value with the level, not r. 0.0335 is less than 0.05.">Do not reject, because 0.38 is less than 0.5</li>
+      </ul>
+      <ol class="ladder"><li>Write 5% as a decimal.</li><li>Is 0.0335 at most that?</li></ol>
+      <div class="solution"><p>0.0335 is less than 0.05, so reject {m:H_0}. There is evidence at the 5% level to suggest positive correlation between sunshine and visitors.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a random sample of 40 houses, {m:r=0.43} between floor area and yearly electricity use. Software gives the p-value for a two-tailed test as 0.0056. The test is at the 1% level. What is the decision?</p>
+      <ul class="options">
+        <li data-why="A two-tailed p-value already counts both tails: compare it with the whole level, 0.01.">Do not reject, because 0.0056 is more than half of 0.01</li>
+        <li data-correct>Reject the null hypothesis, because 0.0056 is less than 0.01</li>
+        <li data-why="Comparing with 0.05 is for a test at 5%. This test is at 1%.">Reject the null hypothesis, because 0.0056 is less than 0.05</li>
+      </ul>
+      <ol class="ladder"><li>The p-value is two-tailed: compare it with the whole level.</li><li>Write 1% as a decimal.</li></ol>
+      <div class="solution"><p>0.0056 is less than 0.01: reject {m:H_0}. There is evidence at the 1% level of correlation between floor area and electricity use.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a random sample of 35 pairs, {m:r=0.365}, and software gives the p-value for a two-tailed test as 0.0311. At which of the levels 1%, 5% and 10% is the result significant?</p>
+      <ul class="options">
+        <li data-why="0.0311 is less than 0.05, so it is significant at 5% as well.">At the 10% level only</li>
+        <li data-correct>At the 5% and 10% levels, but not at 1%</li>
+        <li data-why="0.0311 is more than 0.01, so it is not significant at 1%.">At all three levels</li>
+      </ul>
+      <ol class="ladder"><li>Compare 0.0311 with 0.01, 0.05 and 0.1.</li><li>Significant means the p-value is at most the level.</li></ol>
+      <div class="solution"><p>0.0311 is more than 0.01 but less than 0.05 and 0.1. So the result is significant at 5% and at 10%, but not at 1%.</p></div>
+    </div>
+    <div class="q" data-answers="0.0154" data-mode="value">
+      <p class="qtext">For a random sample of 26 pairs, {m:r=-0.47}. Software gives the probability, if {m:rho=0}, of a sample {m:r} of {m:-0.47} or less as 0.007701. Find the p-value for a two-tailed test, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>A two-tailed p-value counts both tails.</li><li>The other tail, {m:r} of 0.47 or more, has the same probability.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0077">That is one tail. A two-tailed p-value counts both, so double it.</li>
+        <li data-if="0.0039">You halved the tail. A two-tailed p-value is twice one tail.</li>
+      </ul>
+      <div class="solution"><p>{m:2*0.007701=0.015402}, which is 0.0154 to 4 decimal places. It is significant at 5% (two-tailed) but not at 1%.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a random sample of 30 pairs, {m:r=0.54}, and software gives the p-value for a two-tailed test as 0.0021. What does 0.0021 mean?</p>
+      <ul class="options">
+        <li data-why="A test never gives the probability that a hypothesis is true. The p-value is worked out assuming rho is 0.">The probability that rho is 0 is 0.0021</li>
+        <li data-why="r is 0.54 in this sample. The p-value is a probability about samples, not a correlation.">About 0.21% of the points show correlation</li>
+        <li data-correct>If there were no correlation in the population, a sample of 30 pairs would give an r this far from 0 only about 2 times in 1000</li>
+      </ul>
+      <ol class="ladder"><li>The p-value is worked out assuming {m:H_0} is true.</li><li>It is the chance of a result at least this extreme.</li></ol>
+      <div class="solution"><p>If {m:rho=0}, the probability of a sample {m:r} at least 0.54 or at most {m:-0.54} is 0.0021: about 2 times in 1000. So the result would be very unusual if there were no correlation, which is strong evidence against {m:H_0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. What a correlation test does and does not show</h2>
+    <p><b>The conclusion.</b> As in every test, give the decision and then a conclusion in context that claims no more than the evidence: &ldquo;There is evidence at the 5% level to suggest negative correlation between hours of training and 5 km time for runners in the club&rdquo;. Never write that the test proves correlation, or that it shows there is none.</p>
+    <p><b>Significant is not the same as strong.</b> The critical values get smaller as the sample gets bigger, because a large sample&rsquo;s {m:r} stays closer to {m:rho}. So with many pairs, a weak correlation can be significant, and with few pairs a strong-looking one may not be.</p>
+    <div class="worked">
+      <h3>Worked example: sample size changes the verdict</h3>
+      <p>Two one-tailed tests of {m:H_1}: {m:rho>0} at the 5% level. Survey A has 50 pairs and {m:r=0.25}. Survey B has 6 pairs and {m:r=0.71}. Which is significant, and what does each result say?</p>
+      <ol class="steps"><li>Survey A: row 50, one-tailed 5%, critical value 0.2353. 0.25 is more than 0.2353: significant. There is evidence of positive correlation, but {m:r=0.25} is weak, so the points are far from a line.</li><li>Survey B: row 6, critical value 0.7293. 0.71 is less than 0.7293: not significant. With only 6 pairs, an {m:r} of 0.71 could happen by chance, even with no correlation.</li></ol>
+      <p>A significant result says there is some correlation in the population. It does not say the correlation is strong.</p>
+    </div>
+    <p><b>Correlation is not cause.</b> A significant result is evidence that the two variables move together in the population. It is not evidence that one causes the other: a third variable may drive both, as in Scatter diagrams and correlation.</p>
+    <p><b>Straight lines only.</b> The test is about <em>linear</em> correlation. Two variables on a clear curve (rising and then falling, say) can have {m:r} near 0 and fail the test, even though they are closely related. Always look at the scatter diagram.</p>
+    <p><b>Rank correlation [MEI].</b> OCR MEI also uses <em>Spearman&rsquo;s rank correlation coefficient</em>. You rank each variable from smallest to largest, and measure how well the two rankings agree. It is 1 whenever one variable always goes up as the other goes up, even along a curve. For example, a young tree gains height each year but more and more slowly: the points lie on a curve that always rises, so the rank coefficient is 1 while {m:r} is less than 1. It is tested with its own table, in the same way. This page does not ask you to work it out; check your own board&rsquo;s specification.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a significant correlation test gives evidence of <em>linear</em> correlation in the population, in context. It does not show the correlation is strong, it does not show cause, and a result that is not significant does not show there is no relationship.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: what the test shows</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Over 36 randomly chosen fires in a county, there is significant positive correlation, at the 1% level, between the number of fire engines sent and the cost of the damage. What can you conclude?</p>
+      <ul class="options">
+        <li data-why="A significant correlation is not evidence of cause. Bigger fires get more engines and cause more damage.">Sending more fire engines causes more damage</li>
+        <li data-correct>There is evidence that the two tend to rise together, and the size of the fire could explain both</li>
+        <li data-why="The test shows the two are linked, but it cannot say which, if either, is the cause.">The damage causes more fire engines to be sent</li>
+      </ul>
+      <ol class="ladder"><li>What could make both numbers large for the same fire?</li><li>Does a correlation test show cause?</li></ol>
+      <div class="solution"><p>The test gives evidence of positive correlation. A big fire gets more engines and also does more damage, so the size of the fire is a third variable. The test says nothing about cause.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random sample of 100 pairs gives {m:r=0.23}, and the two-tailed p-value is 0.0213. Which statement is right?</p>
+      <ul class="options">
+        <li data-why="Significant does not mean strong. r = 0.23 is weak: the points are far from a straight line.">The test shows strong correlation in the population</li>
+        <li data-why="r is not a percentage of causes. It measures how close the points are to a line.">23% of the changes in one variable are caused by the other</li>
+        <li data-correct>At the 5% level there is evidence of some correlation in the population, but it is weak</li>
+      </ul>
+      <ol class="ladder"><li>Compare 0.0213 with 0.05.</li><li>How strong is {m:r=0.23}?</li></ol>
+      <div class="solution"><p>0.0213 is less than 0.05, so the result is significant at 5%: evidence of correlation. But {m:r=0.23} is weak. With 100 pairs, even weak correlation is unlikely to arise by chance.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random sample of 8 pairs gives {m:r=0.59}. A one-tailed test of {m:rho>0} at the 5% level does not reject {m:H_0}. Which is the best comment?</p>
+      <ul class="options">
+        <li data-correct>With 8 pairs, a value of 0.59 is not unusual enough at 5%; a larger sample might show whether the correlation is real</li>
+        <li data-why="Not rejecting the null hypothesis never shows it is true. There is not enough evidence, and that is all.">The test shows there is no correlation in the population</li>
+        <li data-why="The critical value for 8 pairs at 5% is 0.6215, so 0.59 is short of it: the table is right.">The table must be wrong, because 0.59 is moderate correlation</li>
+      </ul>
+      <ol class="ladder"><li>Row 8, one-tailed 5%: is 0.59 at least the critical value?</li><li>What does &ldquo;do not reject&rdquo; allow you to say?</li></ol>
+      <div class="solution"><p>The critical value is 0.6215, and 0.59 is less. So there is not enough evidence at 5% of positive correlation. That is not evidence of no correlation: with so few pairs, the test can miss a real one.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A scatter diagram of 30 pairs shows the points close to a U-shaped curve. {m:r=0.04}, and the test of {m:H_0}: {m:rho=0} is not significant. Which is right?</p>
+      <ul class="options">
+        <li data-why="The points lie close to a curve, so the variables are closely related. The test only measures straight-line patterns.">The two variables are not related</li>
+        <li data-correct>There is no evidence of linear correlation, but the diagram shows the variables are closely related along a curve</li>
+        <li data-why="A U-shape is not a straight line, so neither positive nor negative linear correlation describes it.">There is strong negative correlation hidden in the data</li>
+      </ul>
+      <ol class="ladder"><li>What kind of pattern does {m:r} measure?</li><li>Is a U-shape a straight line?</li></ol>
+      <div class="solution"><p>{m:r} and the test only measure straight-line patterns. A U-shaped pattern has {m:r} close to 0 even though the variables are closely linked. Always look at the diagram.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two judges each put the same 9 cakes in order, from 1st to 9th. A baker wants to measure how well the judges agree. Which is the more natural choice?</p>
+      <ul class="options">
+        <li data-correct>A rank correlation coefficient, because the data are already places in an order</li>
+        <li data-why="The places are ranks, not measurements on a scale, so a rank coefficient fits them directly.">The product-moment coefficient, because rank correlation is only for curves</li>
+        <li data-why="Rankings can be compared: a rank correlation coefficient does exactly that.">Neither, because rankings cannot be correlated</li>
+      </ul>
+      <ol class="ladder"><li>What kind of data do the judges give: measurements, or places in an order?</li><li>Which coefficient works with ranks?</li></ol>
+      <div class="solution"><p>The judges give ranks. A rank correlation coefficient (Spearman&rsquo;s) compares two rankings directly, so it is the natural choice. This is the MEI board extra; check your own board.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. A test on the practice data set</h2>
+    <p>The examples below use <a href="data-set.html">the practice data set</a> of monthly weather at Lerwick (Shetland), Tiree (Inner Hebrides) and Oxford, from 1991 to 2020. Each row is one month at one station. These columns are used:</p>
+    <ul class="tick">
+      <li><code>rain_mm</code>: the total rainfall in the month, in millimetres;</li>
+      <li><code>sun_hours</code>: the total hours of sunshine in the month;</li>
+      <li><code>tmax_degC</code>: the <em>mean daily maximum temperature</em> for the month, in degrees Celsius: each day&rsquo;s highest temperature, averaged over the month.</li>
+    </ul>
+    <p>The values of {m:r} below were worked out from the data set&rsquo;s rows with a spreadsheet, to 3 decimal places. The 30 Octobers at one station are treated as a random sample of Octobers there.</p>
+    <figure class="figure-lg">{fig:hypothesis-correlation-lerwick-october}<figcaption>The 30 Octobers at Lerwick: the points drift downwards, but they are widely spread.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: rain and sunshine in October at Lerwick</h3>
+      <p>For the 30 Octobers at Lerwick, the correlation coefficient between <code>rain_mm</code> and <code>sun_hours</code> is {m:r=-0.372}. Test, at the 5% level, whether rainier Octobers at Lerwick tend to have less sunshine. Would the result be significant at 1%?</p>
+      <ol class="steps"><li>{m:rho} is the correlation between total rainfall and total sunshine for Octobers at Lerwick. {m:H_0}: {m:rho=0}, {m:H_1}: {m:rho<0} (more rain with less sun is negative correlation).</li><li>Row 30, one-tailed 5%: the critical value is 0.3061, so the critical region is {m:r<=-0.3061}.</li><li>{m:-0.372<=-0.3061}: reject {m:H_0}. There is evidence at the 5% level to suggest that rainier Octobers at Lerwick tend to have less sunshine.</li><li>At 1%: the critical value is 0.4226, and 0.372 is less than it, so the result would not be significant at 1%.</li></ol>
+      <p>The correlation is significant but weak: the diagram shows a wide spread about any line. A significant result says the correlation is unlikely to be 0, not that it is strong.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the data set</h2>
+    <p>These questions use <a href="data-set.html">the practice data set</a> and the table of critical values in lesson 2. Each value of {m:r} was worked out from the data set&rsquo;s rows.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">For the 30 Mays at Lerwick, the correlation coefficient between <code>sun_hours</code> and <code>tmax_degC</code> is {m:r=0.251}. Test, at the 5% level, whether sunnier Mays at Lerwick tend to be warmer, using {m:H_1}: {m:rho>0}. What is the decision?</p>
+      <ul class="options">
+        <li data-why="r is positive, but it has to reach the critical value, 0.3061 for 30 pairs at 5%.">Reject, because r is positive</li>
+        <li data-why="0.3610 is the two-tailed 5% value. This test is one-tailed.">Do not reject, because 0.251 is less than 0.3610</li>
+        <li data-correct>Do not reject, because 0.251 is less than 0.3061: not enough evidence that sunnier Mays at Lerwick are warmer</li>
+      </ul>
+      <ol class="ladder"><li>Row 30, one-tailed 5%.</li><li>Is 0.251 at least that value?</li></ol>
+      <div class="solution"><p>The critical value is 0.3061, and 0.251 is less, so do not reject {m:H_0}. There is not enough evidence at the 5% level to suggest that sunnier Mays at Lerwick have a higher mean daily maximum temperature.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For the 30 Septembers at Oxford, the correlation coefficient between <code>rain_mm</code> and <code>sun_hours</code> is {m:r=-0.388}. Test, at the 5% level, whether rainfall and sunshine in September at Oxford are correlated. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Reject the null hypothesis: there is evidence of correlation, because minus 0.388 is less than minus 0.3610</li>
+        <li data-why="The test is two-tailed, so a negative r can be significant. Compare minus 0.388 with minus 0.3610.">Do not reject, because r is negative and the test asks about correlation</li>
+        <li data-why="0.4226 is the two-tailed 2% value. This test is at 5%.">Do not reject, because 0.388 is less than 0.4226</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;Correlated&rdquo; has no direction: two-tailed. Which column?</li><li>Row 30, two-tailed 5%.</li></ol>
+      <div class="solution"><p>{m:H_1}: {m:rho!=0}. Row 30, two-tailed 5%: 0.3610. {m:-0.388<=-0.3610}, so reject {m:H_0}. There is evidence at the 5% level of correlation between rainfall and sunshine in September at Oxford (negative, in this sample).</p></div>
+    </div>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">A student wants to test the correlation between <code>rain_mm</code> and <code>sun_hours</code> for the Septembers at Tiree, 1991 to 2020. Using the data set&rsquo;s list of known issues, how many pairs can the test use? Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>How many Septembers are there from 1991 to 2020?</li><li>The data set page lists the months at Tiree with no sunshine value. Is a September one of them?</li></ol>
+      <ul class="wrong">
+        <li data-if="30">There are 30 Septembers, but September 2002 at Tiree has no sunshine value. A pair needs both values.</li>
+        <li data-if="27">Only one of the three months with no sunshine value is a September. The other two are not.</li>
+      </ul>
+      <div class="solution"><p>There are 30 Septembers, but September 2002 at Tiree has no sunshine value, so that pair is left out: 29 pairs. Use the critical value for 29 pairs, or a p-value worked out for 29 pairs.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For those 29 Septembers at Tiree, {m:r=-0.434}, and software gives the p-value for a two-tailed test as 0.0187. Is the result significant at the 1% level?</p>
+      <ul class="options">
+        <li data-why="The p-value is two-tailed, so compare it with the whole level, 0.01. 0.0187 is more than 0.01.">Yes, because 0.0187 is less than 0.05</li>
+        <li data-correct>No: 0.0187 is more than 0.01, so there is not enough evidence at the 1% level of correlation</li>
+        <li data-why="A negative r can be significant in a two-tailed test. The question is whether the p-value is at most 0.01.">No, because r is negative</li>
+      </ul>
+      <ol class="ladder"><li>Write 1% as a decimal.</li><li>The p-value is two-tailed: compare it with the whole level.</li></ol>
+      <div class="solution"><p>0.0187 is more than 0.01: do not reject {m:H_0} at 1%. (It is less than 0.05, so it would be significant at 5%.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The test on the 30 Octobers at Lerwick (lesson 5) was significant. Why should its conclusion not be applied to Octobers in Oxford?</p>
+      <ul class="options">
+        <li data-why="30 pairs is a reasonable sample. The problem is what the sample comes from.">Because 30 pairs is too few for any conclusion</li>
+        <li data-correct>The sample comes only from Lerwick, so it tells you about Octobers at Lerwick, not at a station with a different climate</li>
+        <li data-why="Oxford's data are in the same data set and measured the same way. The problem is that Oxford was not sampled.">Because Oxford measures rain in different units</li>
+      </ul>
+      <ol class="ladder"><li>What is the population that the 30 Octobers were sampled from?</li><li>Was any Oxford October in the sample?</li></ol>
+      <div class="solution"><p>The sample is the Octobers at Lerwick, so {m:rho} is about Lerwick. A test says nothing about a population it did not sample: Oxford would need its own test.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Straight lines from logarithms [Edexcel]</h2>
+    <p>This lesson is for Edexcel; check your own board&rsquo;s specification. A correlation coefficient and a regression line describe straight-line patterns. Two kinds of curve can be turned into straight lines with logarithms, and then a line tells you the numbers in the curve&rsquo;s equation.</p>
+    <p><b>An example first.</b> Take {m:y=5x^2}. When {m:x} is 1, 10 and 100, {m:y} is 5, 500 and 50000. Now take logarithms. {m:log x} is 0, 1 and 2, and {m:log y} is 0.699, 2.699 and 4.699. Each time {m:log x} goes up by 1, {m:log y} goes up by 2. So the points ({m:log x}, {m:log y}) lie on a straight line with gradient 2 and intercept {m:log 5=0.699}.</p>
+    <p><b>Why.</b> Use the product law and then the power law of logarithms:</p>
+    {md:log y=log(a x^n)}
+    {md:log y=log a+n log x}
+    <p>That is a straight line, with {m:log x} across and {m:log y} up: gradient {m:n}, intercept {m:log a}. In the same way, for {m:y=k b^x}:</p>
+    {md:log y=log(k b^x)}
+    {md:log y=log k+x log b}
+    <p>That is a straight line with {m:x} across and {m:log y} up: gradient {m:log b}, intercept {m:log k}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> in each model, {m:a}, {m:n}, {m:k} and {m:b} are constants, and {m:a}, {m:k}, {m:b}, {m:x} and {m:y} are positive.</p>
+      <ul class="tick">
+        <li>{m:y=a x^n}: plot {m:log y} against {m:log x}. The gradient is {m:n}. The intercept is {m:log a}, so {m:a} is 10 to the power of the intercept.</li>
+        <li>{m:y=k b^x}: plot {m:log y} against {m:x}. The gradient is {m:log b}, so {m:b} is 10 to the power of the gradient. The intercept is {m:log k}, so {m:k} is 10 to the power of the intercept.</li>
+      </ul>
+      <p>If the points on the right graph lie close to a straight line ({m:r} close to 1 or to {m:-1}), the model fits the data well.</p>
+    </div>
+    <figure class="figure-lg">{fig:hypothesis-correlation-fish-curve}<figcaption>Mass against length for 7 fish: the points lie on a curve that gets steeper.</figcaption></figure>
+    <figure class="figure-lg">{fig:hypothesis-correlation-fish-logs}<figcaption>The same 7 fish, as {m:log y} against {m:log x}: the points lie very close to the dashed regression line.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a power model for fish</h3>
+      <p>A biologist measures the length, {m:x} centimetres, and the mass, {m:y} grams, of 7 fish. She thinks {m:y=a x^n}. From the 7 pairs of logarithms, the regression line of {m:log y} on {m:log x} is {m:log y=-1.82+2.92 log x}, and the correlation coefficient between {m:log x} and {m:log y} is 0.999. Find {m:n} and {m:a}, and say what the correlation coefficient tells you.</p>
+      <ol class="steps"><li>Compare with {m:log y=log a+n log x}: the gradient is {m:n}, so {m:n=2.92}.</li><li>The intercept is {m:log a}, so {m:log a=-1.82}.</li><li>Undo the logarithm: {m:a=10^(-1.82)}. On your calculator, enter 10, then the power key, then the power {m:-1.82} (with the negative sign, not the subtract key). It shows 0.0151356&hellip;: check yours gives that. So {m:a=0.0151} to 3 significant figures.</li><li>So {m:y=0.0151x^2.92}. The correlation coefficient, 0.999, is very close to 1: the points of {m:log y} against {m:log x} lie very close to a line, so the model fits these fish well.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential model</h3>
+      <p>The number of bacteria in a dish, {m:y} thousand, is recorded {m:x} hours after the start. The model is {m:y=k b^x}, and the regression line of {m:log y} on {m:x} is {m:log y=1.9+0.17x}. Find {m:k} and {m:b} to 3 significant figures, and say what {m:b} means.</p>
+      <ol class="steps"><li>Compare with {m:log y=log k+x log b}: {m:log k=1.9} and {m:log b=0.17}.</li><li>{m:k=10^1.9=79.432823}, which is 79.4.</li><li>{m:b=10^0.17=1.479108}, which is 1.48.</li><li>So {m:y=79.4*1.48^x}. Each hour, the number of bacteria is multiplied by about 1.48: it grows by about 48% an hour.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A model {m:y=k b^x} has the regression line {m:log y=0.85+0.12x}. Find {m:b} and {m:k} to 3 significant figures.</p>
+      <ol class="steps"><li>The gradient is {m:log b}, so {m:b} is 10 to the power of the gradient. To 3 significant figures, {m:b=}<span class="blank" data-answers="1.32">___</span>.</li><li>The intercept is {m:log k}, so {m:k} is 10 to the power of the intercept. To 3 significant figures, {m:k=}<span class="blank" data-answers="7.08">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:b=10^0.12=1.318257}, which is 1.32, and {m:k=10^0.85=7.079458}, which is 7.08. So {m:y=7.08*1.32^x}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: straight lines from logarithms</h2>
+    <div class="q" data-answers="2.29" data-mode="value">
+      <p class="qtext">A model {m:y=a x^n} has the regression line {m:log y=0.36+1.8 log x}. Find {m:a}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The intercept is {m:log a}.</li><li>So {m:a=10^0.36}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.36">That is {m:log a}. Undo the logarithm: {m:a=10^0.36}.</li>
+        <li data-if="1.43">That is {m:e^0.36}. On this page {m:log} is base 10, so use {m:10^0.36}.</li>
+      </ul>
+      <div class="solution"><p>{m:log a=0.36}, so {m:a=10^0.36=2.290868}, which is 2.29. The model is {m:y=2.29x^1.8}.</p></div>
+    </div>
+    <div class="q" data-answers="0.832" data-mode="value">
+      <p class="qtext">A model {m:y=k b^x} has the regression line {m:log y=1.25-0.08x}. Find {m:b}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The gradient is {m:log b}.</li><li>{m:b=10^(-0.08)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.08">That is {m:log b}. Undo the logarithm.</li>
+        <li data-if="1.2">That is {m:10^0.08}: the gradient is minus 0.08, so use {m:10^(-0.08)}.</li>
+      </ul>
+      <div class="solution"><p>{m:b=10^(-0.08)=0.831764}, which is 0.832. As {m:b} is less than 1, {m:y} falls as {m:x} increases.</p></div>
+    </div>
+    <div class="q" data-answers="8.91" data-mode="value">
+      <p class="qtext">A model {m:y=k b^x} has the regression line {m:log y=0.95+0.045x}. Find {m:k}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The intercept is {m:log k}.</li><li>{m:k=10^0.95}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.11">That is {m:10^0.045}, which is {m:b}. The intercept gives {m:k}.</li>
+        <li data-if="0.95">That is {m:log k}. Undo the logarithm.</li>
+      </ul>
+      <div class="solution"><p>{m:k=10^0.95=8.912509}, which is 8.91.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A scientist thinks the data fit a model {m:y=k b^x}. Which graph should be close to a straight line?</p>
+      <ul class="options">
+        <li data-why="log y against log x is the straight line for a power model, y = ax to the power n.">log y against log x</li>
+        <li data-correct>log y against x</li>
+        <li data-why="Taking the log of x alone does not straighten an exponential. The power x must be brought down by taking the log of y.">y against log x</li>
+      </ul>
+      <ol class="ladder"><li>Take logarithms of both sides of {m:y=k b^x}.</li><li>Which variable is across, and which is up, in the result?</li></ol>
+      <div class="solution"><p>{m:log y=log k+x log b}: a straight line with {m:x} across and {m:log y} up.</p></div>
+    </div>
+    <div class="q" data-answers="3.98" data-mode="value">
+      <p class="qtext">For a model {m:y=a x^n}, the graph of {m:log y} against {m:log x} is a straight line through (0.2, 0.9) and (1.0, 2.1). Find {m:a}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the gradient, {m:n}, from the two points. Then find the intercept: the value of {m:log y} when {m:log x=0}.</li><li>The gradient is {m:frac(2.1-0.9, 1.0-0.2)=1.5}. Go back 0.2 from the first point: the intercept is {m:0.9-1.5*0.2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6">That is the intercept, {m:log a}. Undo the logarithm.</li>
+        <li data-if="7.94">That is {m:10^0.9}: 0.9 is the value of log y at the first point, not at log x = 0.</li>
+      </ul>
+      <div class="solution"><p>{m:n=frac(1.2, 0.8)=1.5}. The intercept is {m:0.9-1.5*0.2=0.6}, so {m:log a=0.6} and {m:a=10^0.6=3.981072}, which is 3.98. The model is {m:y=3.98x^1.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For 8 pairs of data, the correlation coefficient between {m:log x} and {m:log y} is 0.998. What does this suggest?</p>
+      <ul class="options">
+        <li data-why="A model can fit data very well without being proved. The data support it, and that is all.">It proves that y = a x to the power n exactly</li>
+        <li data-correct>The points of log y against log x lie very close to a line, so a model y = a x to the power n fits these data well</li>
+        <li data-why="A line of log y against log x goes with a power model. An exponential model gives a line of log y against x.">A model y = k b to the power x fits these data well</li>
+      </ul>
+      <ol class="ladder"><li>What does a correlation coefficient close to 1 say about the points?</li><li>Which model gives a straight line of {m:log y} against {m:log x}?</li></ol>
+      <div class="solution"><p>0.998 is very close to 1, so the points ({m:log x}, {m:log y}) are very close to a straight line. A power model {m:y=a x^n} gives exactly that line, so it fits well.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a decision back to the sample, and from a model back to the line</h2>
+    <p>So far you have started from a sample and ended with a decision, and started from a line and ended with a model. Now turn both round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the number of pairs and {m:r} to a decision: read the critical value, and compare. From a line of {m:log y} to a model: undo the logarithms.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a value of {m:r} to the sample sizes that would make it significant: find the rows where the critical value is at most the size of {m:r}. From a model to its line: take logarithms.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which sample sizes make r significant?</h3>
+      <p>A one-tailed test at the 5% level gives {m:r=0.53}. For which numbers of pairs in the table would it be significant?</p>
+      <ol class="steps"><li>Look down the one-tailed 5% column for critical values that are at most 0.53.</li><li>Row 10: 0.5494, more than 0.53, so not significant. Row 12: 0.4973, at most 0.53, so significant.</li><li>The critical values fall as the rows go down, so every row from 12 pairs on gives a significant result.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a model to its line</h3>
+      <p>Write {m:y=2.5*1.2^x} as a straight line of {m:log y} against {m:x}, with numbers to 3 significant figures.</p>
+      <ol class="steps"><li>{m:log y=log 2.5+x log 1.2}.</li><li>{m:log 2.5=0.397940}, which is 0.398, and {m:log 1.2=0.079181}, which is 0.0792.</li><li>So {m:log y=0.398+0.0792x}: intercept 0.398, gradient 0.0792.</li></ol>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">A one-tailed test at the 5% level gives {m:r=0.48}. Of the sample sizes in the table, find the smallest number of pairs for which the result is significant. Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Look down the one-tailed 5% column for the first critical value that is at most 0.48.</li><li>Row 12 gives 0.4973 and row 14 gives 0.4575.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">Row 12 has critical value 0.4973, which is more than 0.48, so 0.48 is not significant with 12 pairs.</li>
+        <li data-if="16">16 pairs work, but 14 pairs already do: 0.4575 is at most 0.48.</li>
+      </ul>
+      <div class="solution"><p>Row 12: 0.4973, more than 0.48. Row 14: 0.4575, at most 0.48. So the smallest is 14 pairs.</p></div>
+    </div>
+    <div class="q" data-answers="0.2787" data-mode="value">
+      <p class="qtext">A two-tailed test at the 5% level uses 50 pairs. Find the smallest positive value of {m:r} that leads to rejecting {m:H_0}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The smallest positive value that rejects is the critical value.</li><li>Row 50, two-tailed 5%.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2353">That is the one-tailed 5% value. A two-tailed test at 5% uses the two-tailed 5% heading.</li>
+      </ul>
+      <div class="solution"><p>Row 50, two-tailed 5%: 0.2787. Any {m:r} of 0.2787 or more (or {m:-0.2787} or less) leads to rejecting {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test with 25 pairs and {m:H_1}: {m:rho>0} is significant at the 5% level but not at the 2.5% level. Which could be the value of {m:r}?</p>
+      <ul class="options">
+        <li data-why="0.32 is less than 0.3365, so it is not significant even at 5%.">0.32</li>
+        <li data-correct>0.37</li>
+        <li data-why="0.42 is more than 0.3961, so it is significant at 2.5% as well.">0.42</li>
+      </ul>
+      <ol class="ladder"><li>Row 25: find the one-tailed 5% and 2.5% critical values.</li><li>{m:r} must be at least the first and less than the second.</li></ol>
+      <div class="solution"><p>Row 25 gives 0.3365 at 5% and 0.3961 at 2.5%. {m:r} must be at least 0.3365 and less than 0.3961: of the three, only 0.37 fits.</p></div>
+    </div>
+    <div class="q" data-answers="0.602" data-mode="value">
+      <p class="qtext">The model {m:y=4x^2.5} is drawn as a straight line of {m:log y} against {m:log x}. Find the intercept of the line, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take logarithms: {m:log y=log 4+2.5 log x}.</li><li>The intercept is {m:log 4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:a}. The line&rsquo;s intercept is {m:log a}.</li>
+        <li data-if="1.39">That is {m:ln 4}. On this page {m:log} is base 10.</li>
+      </ul>
+      <div class="solution"><p>{m:log y=log 4+2.5 log x}, so the intercept is {m:log 4=0.602060}, which is 0.602, and the gradient is 2.5.</p></div>
+    </div>
+    <div class="q" data-answers="0.114" data-mode="value">
+      <p class="qtext">The model {m:y=6*1.3^x} is drawn as a straight line of {m:log y} against {m:x}. Find the gradient of the line, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take logarithms: {m:log y=log 6+x log 1.3}.</li><li>The gradient is {m:log 1.3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.3">That is {m:b}. The gradient is {m:log b}.</li>
+        <li data-if="0.778">That is {m:log 6}, the intercept. The gradient goes with {m:x}.</li>
+      </ul>
+      <div class="solution"><p>{m:log y=log 6+x log 1.3}, so the gradient is {m:log 1.3=0.113943}, which is 0.114.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>When the test misleads</h2>
+    <p>The critical values in the table are worked out from a model of how {m:r} varies from sample to sample when {m:rho=0}. Check these in the context before you trust a test.</p>
+    <ul class="tick">
+      <li><b>The sample must be random.</b> The hypotheses are about a population, so the pairs must represent it. A gym that tests whether training time and fitness are correlated using only the members who enter a competition has a sample of its keenest members, and the test says nothing reliable about all members.</li>
+      <li><b>The cloud of points should be an oval.</b> The table assumes that, in the population, the points form an oval or round cloud, thickest in the middle and thinning out evenly (statisticians call this a <em>bivariate normal distribution</em>). A curve, or a few points far from the rest, breaks that assumption. One shop far bigger than all the others in a survey of shop size and takings can make {m:r} large on its own.</li>
+      <li><b>One population, not several.</b> If the pairs come from distinct groups (adults and children measured together, say), the groups can make a correlation appear that is not there inside either group, as in Scatter diagrams and correlation.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> when you are asked to criticise a correlation test, name the assumption that fails and say why it fails in this context: who could not be in the sample, which points are far from the rest, or which groups have been mixed.</p>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The diagram shows 12 ponds. For all 12, {m:r=0.685}, which is significant at the 5% level (one-tailed, critical value 0.4973). Without the pond at (24, 24), the other 11 give {m:r=-0.108}. What is the main problem with the test?</p>
+      <figure class="qfig-lg">{fig:hypothesis-correlation-ponds}</figure>
+      <ul class="options">
+        <li data-why="12 is a small sample, but the table allows for that. The problem is that one point decides the result.">12 pairs is too few for the table to be used</li>
+        <li data-correct>One pond, far from the others, makes r large on its own: the cloud of points is not an oval</li>
+        <li data-why="The test was one-tailed and r is positive. The problem is one point far from the rest.">The test should have been two-tailed</li>
+      </ul>
+      <ol class="ladder"><li>Which point is far from the rest?</li><li>How much does {m:r} change without it?</li></ol>
+      <div class="solution"><p>Eleven ponds form a loose cloud with almost no correlation ({m:r=-0.108}). One large pond, far from them, lifts {m:r} to 0.685. The significant result rests on that one point, so the test is not reliable. Check whether that pond was recorded correctly, and say how much it changes the result.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A teacher tests whether time spent reading is correlated with spelling scores. She uses the 15 students who stay for the after-school reading club. Which assumption is most in doubt?</p>
+      <ul class="options">
+        <li data-correct>That the sample is random: students who choose a reading club may read and spell differently from the rest</li>
+        <li data-why="15 pairs is small, but the table allows for small samples. The doubt is about who is in the sample.">That there are enough pairs for a test</li>
+        <li data-why="Reading time and spelling scores are numbers that can be correlated. The doubt is about how the students were chosen.">That reading time and spelling can be measured</li>
+      </ul>
+      <ol class="ladder"><li>Who is in the sample, and who could never be in it?</li><li>Are club members typical of all students?</li></ol>
+      <div class="solution"><p>The 15 students chose to join a reading club, so they are not a random sample of students. The test would say nothing reliable about all students.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A forester measures trunk width and tree height for 20 trees: 10 oaks and 10 birches, in one diagram. The test is significant, but inside each species there is little correlation. What has gone wrong?</p>
+      <ul class="options">
+        <li data-why="A significant result can still be misleading. Here two different groups have been mixed.">Nothing: a significant result is always right</li>
+        <li data-why="The trees were measured in the same way. The problem is mixing two species.">The heights were measured in the wrong units</li>
+        <li data-correct>Two species form two separate groups, and the gap between the groups makes a correlation that is not there inside either</li>
+      </ul>
+      <ol class="ladder"><li>Do oaks and birches have the same typical sizes?</li><li>What happens to {m:r} when two separate clusters are put on one diagram?</li></ol>
+      <div class="solution"><p>The two species sit in two clusters. The gap between the clusters makes {m:r} large, even though there is little correlation inside each species. Test each species on its own.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Hal says:</b> my 12 pairs give {m:r=0.63}, so my hypotheses are {m:H_0}: {m:r=0} and {m:H_1}: {m:r>0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The hypotheses must be about rho, the correlation in the population, not about r from the sample</li>
+        <li data-why="Positive correlation is the right direction for greater than. The slip is the letter.">The alternative hypothesis should say less than 0</li>
+        <li data-why="The null hypothesis of a correlation test always says no correlation. The slip is the letter.">The null hypothesis should be r = 0.63</li>
+      </ul>
+      <ol class="ladder"><li>Is the claim about these 12 pairs, or about the population?</li><li>Which letter stands for the population&rsquo;s correlation?</li></ol>
+      <div class="solution"><p>{m:H_0}: {m:rho=0} and {m:H_1}: {m:rho>0}. {m:r=0.63} is the evidence, from the sample.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Isla says:</b> for a two-tailed test at 5% with 18 pairs and {m:r=0.43}, the critical value is 0.4000, so I reject {m:H_0}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="0.43 is more than 0.4000, so the comparison is right. The slip is the column.">She should compare minus 0.43 with minus 0.4000</li>
+        <li data-correct>0.4000 is the two-tailed 10% value; at two-tailed 5% the critical value is 0.4683, so she should not reject</li>
+        <li data-why="18 pairs is the right row. The slip is the column.">She should use the row for 20 pairs</li>
+      </ul>
+      <ol class="ladder"><li>Which heading does 0.4000 sit under?</li><li>Find &ldquo;Two-tailed 5%&rdquo; in row 18.</li></ol>
+      <div class="solution"><p>Two-tailed 5% shares its column with one-tailed 2.5%: 0.4683. 0.43 is less than 0.4683, so do not reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Jay says:</b> for 30 randomly chosen towns, the number of libraries and the number of cafes show significant positive correlation at the 1% level, so opening a library brings new cafes. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The level is fine: a significant result at 1% is strong evidence of correlation. The slip is in what he concludes from it.">A 1% level is too strict for this test</li>
+        <li data-correct>Correlation is not cause: bigger towns tend to have more of both</li>
+        <li data-why="30 random towns is a sensible sample. The slip is reading cause into a correlation.">30 towns is too small a sample to be significant</li>
+      </ul>
+      <ol class="ladder"><li>What could make a town have many libraries and many cafes?</li><li>Does a correlation test show cause?</li></ol>
+      <div class="solution"><p>The population of a town is a third variable: bigger towns have more libraries and more cafes. The test gives evidence of correlation, not cause.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Kim says:</b> the model {m:y=k b^x} has the regression line {m:log y=0.7+0.2x}, so {m:k=0.7}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="0.7 is the intercept, which is right to use for k. The slip is not undoing the logarithm.">k should come from the gradient, 0.2</li>
+        <li data-why="The model has k in front, so k is a number. The slip is that the intercept is log k.">k cannot be found from this line</li>
+        <li data-correct>0.7 is log k, so k is 10 to the power 0.7, which is about 5.01</li>
+      </ul>
+      <ol class="ladder"><li>Take logarithms of {m:y=k b^x}: what is the intercept?</li><li>Undo {m:log k=0.7}.</li></ol>
+      <div class="solution"><p>{m:log y=log k+x log b}, so {m:log k=0.7} and {m:k=10^0.7=5.011872}, about 5.01.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Leo says:</b> to test a model {m:y=a x^n}, I plot {m:log y} against {m:x}, and the gradient of the line is {m:n}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>For a power model, plot log y against log x: then the gradient is n</li>
+        <li data-why="log y against x is right for an exponential model, not a power model.">Nothing: log y against x gives n</li>
+        <li data-why="Plotting y against x gives a curve for a power model, so no gradient can be read.">He should plot y against x</li>
+      </ul>
+      <ol class="ladder"><li>Take logarithms of {m:y=a x^n}.</li><li>What multiplies {m:n} in the result: {m:x} or {m:log x}?</li></ol>
+      <div class="solution"><p>{m:log y=log a+n log x}: the straight line has {m:log x} across, so plot {m:log y} against {m:log x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.4622" data-mode="value">
+      <p class="qtext">A test of {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho!=0} uses 25 pairs, at the 2% level. Find the critical value from the table, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The test is two-tailed, at 2%: find &ldquo;Two-tailed 2%&rdquo;.</li><li>Row 25.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5052">That is the two-tailed 1% value: you halved the level. The two-tailed heading already allows for the two tails.</li>
+        <li data-if="0.3961">That is the two-tailed 5% value. This test is at 2%.</li>
+      </ul>
+      <div class="solution"><p>Row 25, two-tailed 2% (one-tailed 1%): 0.4622.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A council officer expects that streets with more trees have lower summer temperatures. She takes 20 random streets. Which alternative hypothesis fits?</p>
+      <ul class="options">
+        <li data-why="More trees with higher temperatures would be positive. She expects lower temperatures.">rho &gt; 0</li>
+        <li data-correct>rho &lt; 0</li>
+        <li data-why="She expects a direction: more trees, lower temperatures. That is one-tailed.">rho is not 0</li>
+      </ul>
+      <ol class="ladder"><li>As the number of trees goes up, what does she expect the temperature to do?</li><li>One up and one down is negative correlation.</li></ol>
+      <div class="solution"><p>More trees with lower temperatures is negative correlation: {m:H_1}: {m:rho<0}, one-tailed.</p></div>
+    </div>
+    <div class="q" data-answers="631" data-mode="value">
+      <p class="qtext">A model {m:y=a x^n} has the regression line {m:log y=2.8-0.25 log x}. Find {m:a}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The intercept is {m:log a}.</li><li>{m:a=10^2.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.8">That is {m:log a}. Undo the logarithm.</li>
+        <li data-if="0.562">That is {m:10^(-0.25)}, from the gradient. The gradient is {m:n}; {m:a} comes from the intercept.</li>
+      </ul>
+      <div class="solution"><p>{m:a=10^2.8=630.957344}, which is 631. With {m:n=-0.25}, the model is {m:y=631x^(-0.25)}: {m:y} falls as {m:x} increases.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a random sample of 20 pairs, {m:r=0.39}, and software gives the p-value for a test of {m:H_1}: {m:rho>0} as 0.0446. The test is at the 2.5% level. What is the decision?</p>
+      <ul class="options">
+        <li data-why="5% is not the level here. Compare with 0.025.">Reject, because 0.0446 is less than 0.05</li>
+        <li data-correct>Do not reject, because 0.0446 is more than 0.025</li>
+        <li data-why="The test is one-tailed, so compare the p-value with the whole level, 0.025.">Reject, because 0.0446 is less than twice 0.025</li>
+      </ul>
+      <ol class="ladder"><li>Write 2.5% as a decimal.</li><li>Is 0.0446 at most that?</li></ol>
+      <div class="solution"><p>0.0446 is more than 0.025: do not reject {m:H_0}. There is not enough evidence at the 2.5% level of positive correlation.</p></div>
+    </div>
+    <div class="q" data-answers="1.62" data-mode="value">
+      <p class="qtext">A model {m:y=k b^x} has the regression line {m:log y=0.48+0.21x}. Find {m:b}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The gradient is {m:log b}.</li><li>{m:b=10^0.21}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.02">That is {m:10^0.48}, which is {m:k}. The gradient gives {m:b}.</li>
+        <li data-if="0.21">That is {m:log b}. Undo the logarithm.</li>
+      </ul>
+      <div class="solution"><p>{m:b=10^0.21=1.621810}, which is 1.62. Each increase of 1 in {m:x} multiplies {m:y} by about 1.62.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Critical values come from the table in lesson 2.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>A crop scientist chooses 12 wheat fields at random. For each field, she records the rainfall in June and the wheat yield. The product-moment correlation coefficient is {m:r=0.68}. She believes that more rain goes with a higher yield.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Say what {m:rho} stands for in her test. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:rho} is a correlation coefficient. For which pairs?</li><li>Population, not sample.</li></ol>
+      <div class="solution">
+        <p>{m:rho} is the product-moment correlation coefficient between June rainfall and wheat yield for all the fields she could have chosen.</p>
+        <ul class="markscheme"><li><b>B1</b> for the population correlation coefficient, in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.6581" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Test, at the 1% level, whether there is positive correlation. Type the critical value, to 4 decimal places, then write the rest of the test on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>{m:H_0}: {m:rho=0}, {m:H_1}: {m:rho>0}: one-tailed.</li><li>Row 12, one-tailed 1%. Compare 0.68 with it, then say what that means for the fields.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7079">That is the one-tailed 0.5% value: you halved the level. A one-tailed test keeps the whole 1% in one tail.</li>
+        <li data-if="0.4973">That is the one-tailed 5% value. This test is at 1%.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:rho=0}, {m:H_1}: {m:rho>0}. Row 12, one-tailed 1%: the critical value is 0.6581. {m:0.68>=0.6581}, so reject {m:H_0}. There is evidence at the 1% level to suggest positive correlation between June rainfall and wheat yield.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses in terms of {m:rho}</li><li><b>M1</b> for the one-tailed 1% critical value for 12 pairs</li><li><b>A1</b> for 0.6581, compared with 0.68, and rejecting {m:H_0}</li><li><b>A1</b> for a conclusion in context that does not claim proof</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] She says the test proves that more rain causes a higher yield. Comment on this. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Does a test prove anything?</li><li>Does correlation show cause?</li></ol>
+      <div class="solution">
+        <p>The test gives evidence of correlation, not proof, and correlation does not show cause: fields with more rain may differ in other ways, such as soil or how they are farmed.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying the test shows correlation (evidence), not that rain causes the higher yield</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>A transport researcher takes a random sample of 32 bus routes in a city. For each route she records the average speed of its buses and the percentage of journeys that arrive late. The correlation coefficient is {m:r=-0.41}. Software gives the p-value for a two-tailed test as 0.0198.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Write down suitable hypotheses for a test of whether average speed and lateness are correlated. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>&ldquo;Correlated&rdquo;: does it give a direction?</li><li>Use {m:rho}.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:rho=0}, {m:H_1}: {m:rho!=0}, where {m:rho} is the correlation between average speed and percentage of late journeys for all the city&rsquo;s bus routes.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:rho=0}</li><li><b>B1</b> for {m:H_1}: {m:rho!=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Carry out the test at the 5% level. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The p-value is two-tailed: compare it with the whole level.</li><li>Then write a conclusion about the bus routes.</li></ol>
+      <div class="solution">
+        <p>0.0198 is less than 0.05, so reject {m:H_0}. There is evidence at the 5% level of correlation between average speed and lateness for the city&rsquo;s bus routes.</p>
+        <ul class="markscheme"><li><b>M1</b> for comparing 0.0198 with 0.05</li><li><b>A1</b> for rejecting {m:H_0}</li><li><b>A1</b> for a conclusion in context that does not claim proof</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Would the conclusion be the same at the 1% level? Give a reason. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write 1% as a decimal.</li><li>Is 0.0198 at most that?</li></ol>
+      <div class="solution">
+        <p>No: 0.0198 is more than 0.01, so at 1% the result is not significant.</p>
+        <ul class="markscheme"><li><b>B1</b> for &ldquo;no&rdquo;, because 0.0198 is more than 0.01</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (6 marks) [Edexcel]</h3>
+    <p>An online club records its number of members, {m:y}, {m:x} months after it opened. The model is {m:y=k b^x}. From 10 months of data, the regression line of {m:log y} on {m:x} is {m:log y=2.66+0.064x}.</p>
+    <div class="q" data-answers="457" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:k}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The intercept of the line is {m:log k}.</li><li>{m:k=10^2.66}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.66">That is {m:log k}. Undo the logarithm.</li>
+        <li data-if="14.3">That is {m:e^2.66}. The logarithm here is base 10.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:log k=2.66}, so {m:k=10^2.66=457.088190}, which is 457.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:log k=2.66} and {m:k=10^2.66}</li><li><b>A1</b> for 457</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.16" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Find {m:b}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The gradient is {m:log b}.</li><li>{m:b=10^0.064}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.064">That is {m:log b}. Undo the logarithm.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:b=10^0.064=1.158777}, which is 1.16.</p>
+        <ul class="markscheme"><li><b>B1</b> for 1.16</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Say what the value of {m:b} means in this context. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What happens to {m:y} when {m:x} goes up by 1?</li><li>Months and members.</li></ol>
+      <div class="solution">
+        <p>Each month, the model multiplies the number of members by about 1.16: the club grows by about 16% a month.</p>
+        <ul class="markscheme"><li><b>B1</b> for the number of members multiplied by about 1.16 each month (about 16% growth a month)</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The correlation coefficient between {m:x} and {m:log y} for the 10 months is 0.993. Explain how this supports the model. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What does 0.993 say about the points of {m:log y} against {m:x}?</li><li>Which model gives a straight line of {m:log y} against {m:x}?</li></ol>
+      <div class="solution">
+        <p>0.993 is very close to 1, so the points of {m:log y} against {m:x} lie very close to a straight line. A model {m:y=k b^x} gives exactly such a line, so the data fit it well.</p>
+        <ul class="markscheme"><li><b>B1</b> for the points lying close to a straight line</li><li><b>B1</b> for linking a straight line of {m:log y} against {m:x} to the model {m:y=k b^x}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why a sample can show correlation that the population does not have.</b> {m:r} is worked out from the sample&rsquo;s pairs, so a different sample gives a different value. When {m:rho=0}, most samples give {m:r} near 0, but a few, by chance, give a value well away from it. The critical value marks where &ldquo;a few&rdquo; becomes rarer than the significance level.</li>
+      <li><b>Why the critical values fall as the sample grows.</b> With more pairs, one unusual pair has less effect on {m:r}, so the values of {m:r} from samples with {m:rho=0} bunch more tightly around 0. A smaller distance from 0 is then already unusual.</li>
+      <li><b>Why a two-tailed column is a one-tailed column at half the level.</b> For a two-tailed test, a large positive {m:r} and a large negative {m:r} are two ways to reject a true {m:H_0}. Their probabilities add, so each tail gets half the level, as in the binomial page.</li>
+      <li><b>Where the table comes from.</b> If {m:rho=0} and the points form the oval cloud described in &ldquo;When the test misleads&rdquo;, mathematicians have worked out how {m:r} varies from sample to sample for each number of pairs. Each table entry is the value that {m:r} exceeds with probability equal to the one-tailed level. Every entry on this page was checked by computing it again from that result.</li>
+      <li><b>Why logarithms straighten the curves.</b> The product law turns the multiplication in {m:a x^n} or {m:k b^x} into an addition, and the power law brings the power down to multiply: {m:log a+n log x} or {m:log k+x log b}. Each is a constant plus a constant times one variable, which is a straight line.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Writing the hypotheses with {m:r}. They are about {m:rho}, the population.</li>
+      <li>Using the one-tailed heading for a two-tailed test, or halving a level that the two-tailed heading has already halved.</li>
+      <li>Reading the wrong row: the row is the number of pairs.</li>
+      <li>Rejecting {m:H_0} for an {m:r} with the right size but the wrong sign for a one-tailed {m:H_1}.</li>
+      <li>Comparing a two-tailed p-value with half the level. A two-tailed p-value already counts both tails.</li>
+      <li>Writing that the test proves correlation, shows cause, or shows strong correlation.</li>
+      <li>Using {m:r} or the test on a curve. Look at the scatter diagram first.</li>
+      <li>Forgetting to undo the logarithm: the intercept is {m:log a} or {m:log k}, not {m:a} or {m:k}.</li>
+      <li>Plotting the wrong graph: {m:log y} against {m:log x} for {m:y=a x^n}, but {m:log y} against {m:x} for {m:y=k b^x}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="hypothesis-correlation">
+      <li><label><input type="checkbox"> write {m:H_0} and {m:H_1} about {m:rho} from the words of a question, and say whether the test is one-tailed or two-tailed</label></li>
+      <li><label><input type="checkbox"> read a critical value from a table, using the right row and column</label></li>
+      <li><label><input type="checkbox"> decide a test from a critical value or from a given p-value</label></li>
+      <li><label><input type="checkbox"> write a conclusion in context that does not claim proof, strength or cause</label></li>
+      <li><label><input type="checkbox"> say why a correlation test may mislead: the sample, points far from the rest, or mixed groups</label></li>
+      <li><label><input type="checkbox"> carry out a test on the practice data set</label></li>
+      <li><label><input type="checkbox"> turn {m:y=a x^n} or {m:y=k b^x} into a straight line, and read the constants from a given line [Edexcel]</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
