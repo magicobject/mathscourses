@@ -101,7 +101,8 @@ const UNITS = [
 // left alone: no word before it asks for a unit.
 const BARE_UNIT_NAMES = { ...UNIT_NAMES, s: ['second', 'seconds'], l: ['litre', 'litres'] };
 const BARE_UNIT = String.raw`(mm|cm|km|kg|ml|m|g|s|l)\b(?!['’])`;
-const ONE_LETTER_UNIT_ENDS = /^\s*(?:[.,;:?!)]|$|(?:squared|cubed|per|to|or|and)\b)/;
+// "and" or "or" then a single letter is algebra: "in m and n".
+const ONE_LETTER_UNIT_ENDS = /^\s*(?:[.,;:?!)]|$|(?:squared|cubed|per|to)\b|(?:or|and)\b(?!\s+[A-Za-z]\b))/;
 const isBareUnit = (unit, after) => unit.length > 1 || ONE_LETTER_UNIT_ENDS.test(after);
 const sayBareUnit = (wordBefore, unit, form, match, offset, whole) => {
   if (!isBareUnit(unit, whole.slice(offset + match.length))) return match;
@@ -111,6 +112,8 @@ const BARE_UNITS = [
   [new RegExp(String.raw`(?<![\w'’])${BARE_UNIT}(?=\s+per\s+(?:mm|cm|km|kg|ml|m|g|s|l)\b)`, 'g'), (match, unit) => BARE_UNIT_NAMES[unit][1]],
   [new RegExp(String.raw`(\b(?:in|many|pi)\s+)${BARE_UNIT}`, 'g'), (match, before, unit, offset, whole) => sayBareUnit(before, unit, 1, match, offset, whole)],
   [new RegExp(String.raw`(\b(?:per|nearest)\s+)${BARE_UNIT}`, 'g'), (match, before, unit, offset, whole) => sayBareUnit(before, unit, 0, match, offset, whole)],
+  // A second unit joined to one said in full: "in m or cm" is "in metres or centimetres", and "cm squared or m squared" too.
+  [new RegExp(String.raw`(\b(?:milli|centi|kilo)?(?:metre|gram|litre|second)s(?:\s+(?:squared|cubed))?\s+(?:or|and)\s+)${BARE_UNIT}`, 'g'), (match, before, unit, offset, whole) => sayBareUnit(before, unit, 1, match, offset, whole)],
 ];
 
 const SMALL = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
@@ -238,7 +241,7 @@ const SAID_AS_WORDS = new Set([
   'NOT', 'IS', 'UP', 'ALL', 'ONE', 'LEFT', 'RIGHT', 'SAME', 'BEFORE', 'AFTER', 'FIRST', 'SHIFT', 'LENGTH', 'SQUARE',
   'PERPENDICULAR', 'RADIUS', 'PERIMETER', 'PROBABILITY', 'AND', 'OR', 'NO', 'YES', 'ONLY', 'NEVER', 'ALWAYS', 'BOTH',
   'EACH', 'EVERY', 'DOWN', 'MORE', 'LESS', 'NOW', 'THEN', 'NEXT', 'LAST', 'OK', 'VAT', 'PIN', 'SOH', 'CAH', 'TOA',
-  'SOHCAHTOA', 'PEMDAS', 'BIDMAS', 'BODMAS', 'EXP', 'DEG', 'RAD', 'GRAD', 'MW',
+  'SOHCAHTOA', 'PEMDAS', 'BIDMAS', 'BODMAS', 'EXP', 'DEG', 'RAD', 'GRAD', 'MW', 'CAST', 'ANS',
 ]);
 const ROMAN_NUMERAL = /^X{0,3}(?:IX|IV|V?I{0,3})$/;
 const CAPITALS_NAME = /(?<![\w'’])[A-Z]{2,}(?![\w'’])/g;

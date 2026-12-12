@@ -241,6 +241,11 @@ test('a one-letter unit name is only a unit when nothing algebraic follows it', 
   assert.equal(toSpoken('the distance it falls in t seconds'), 'the distance it falls in t seconds');
   assert.equal(toSpoken('the cm is a unit'), 'the cm is a unit');
   assert.equal(toSpoken('change it to l = 5'), 'change it to l equals five');
+  assert.equal(toSpoken('Write it in m and n.'), 'Write it in m and n.');
+  assert.equal(toSpoken('Give it in m or cm.'), 'Give it in metres or centimetres.');
+  assert.equal(toSpoken('Areas in cm² or m².'), 'Areas in centimetres squared or metres squared.');
+  assert.equal(toSpoken('lengths in cm and mm'), 'lengths in centimetres and millimetres');
+  assert.equal(toSpoken('in km and m, to 1 decimal place'), 'in kilometres and metres, to one decimal place');
 });
 
 test('a name made of capital letters is said letter by letter, separated by spaces, like "G C S E"', () => {
@@ -277,6 +282,8 @@ test('capital letters that are words, initialisms or numbers are not spelled as 
     'A clock face with Roman numerals I to XII. The hand is between the VII and the VIII.');
   assert.equal(toSpoken('P = IV, where I is the current'), 'P equals I V, where I is the current');
   assert.equal(toSpoken('I think V is above the base.'), 'I think V is above the base.');
+  assert.equal(toSpoken('Use the CAST diagram.'), 'Use the CAST diagram.');
+  assert.doesNotMatch(toSpoken('using the ANS key'), /eigh N S|A N S/);
   assert.equal(toSpoken('Look for a small D or DEG on the screen.'), 'Look for a small D or DEG on the screen.');
   assert.equal(toSpoken('Year 9 and KS3 work.'), 'Year nine and KS3 work.');
 });
