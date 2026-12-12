@@ -155,3 +155,14 @@ test('inverse hyperbolic function names are upright words, in both spellings', (
   }
   assert.match(toMathML('arsinh(x)=ln(x+sqrt(x^2+1))'), /<mi mathvariant="normal">arsinh<\/mi>/);
 });
+
+test('"sim" is "is distributed as": drawn as \u223c, an operator, read in full in the text alternative', () => {
+  const math = toMathML('X sim B(10, 0.3)');
+  assert.match(math, /<mi>X<\/mi><mo>\u223c<\/mo><mi>B<\/mi>/);
+  assert.match(math, /alttext="X is distributed as B\(10, 0\.3\)"/);
+  assert.equal(toLinear('X sim B(n, p)'), 'X ~ B(n, p)', 'answer keys and search keep the plain tilde');
+  assert.equal(toLinear('X sim N(mu, sigma^2)'), 'X ~ N(mu, sigma^2)');
+  // only the whole word: letters that happen to contain it are still single variables
+  assert.equal(toLinear('xsim'), 'xsim');
+  assert.doesNotMatch(toMathML('xsim'), /\u223c/);
+});

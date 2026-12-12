@@ -14,6 +14,7 @@
 //   integral           int(a, b)  or  int()   then write the rest after it:   int(0, 2) x^2 dx
 //   sum                sum(r=1, n)  or  sum(r=1, infinity)
 //   limit              lim(x -> 0)
+//   distributed as     X sim B(n, p)          (drawn as a tilde operator, read "is distributed as")
 //   text               "for all x"            spacing       ~   (a gap)      infinity   infinity
 //   degrees            30deg
 //   a derivative       frac(dy, dx)   frac(d^2y, dx^2)   (d and the letter are drawn as separate pieces)
@@ -34,6 +35,7 @@ const SYMS = {
   elementof: ['∈', 'in', 'op'], notelementof: ['∉', 'not in', 'op'], union: ['∪', 'union', 'op'], intersect: ['∩', 'intersect', 'op'],
   implies: ['⇒', '=>', 'op'], iff: ['⇔', '<=>', 'op'], mapsto: ['↦', '->', 'op'], therefore: ['∴', 'therefore', 'op'], prop: ['∝', 'prop', 'op'],
   plusminus: ['±', '+-', 'op'],
+  sim: ['\u223c', '~', 'op'], // X sim B(n, p): 'is distributed as'
 };
 // What a screen reader should say for a sign that is typed as characters (the alttext only; toLinear keeps the typed form).
 // A comparison gets "is" in front of it unless it is part of a chain such as 0 <= t <= 2, where "is" would repeat.
@@ -41,7 +43,7 @@ const SPOKEN_SIGNS = {
   '->': 'tends to', '<=': 'less than or equal to', '>=': 'greater than or equal to', '!=': 'is not equal to',
   '=>': 'implies', '<=>': 'if and only if', '+-': 'plus or minus', '/': 'over',
 };
-const SPOKEN_NAMED = { mapsto: 'maps to', implies: 'implies', iff: 'if and only if', plusminus: 'plus or minus' };
+const SPOKEN_NAMED = { mapsto: 'maps to', implies: 'implies', iff: 'if and only if', plusminus: 'plus or minus', sim: 'is distributed as' };
 const IS_COMPARISON = new Set(['<=', '>=']);
 const IS_INEQUALITY = new Set(['<', '>', '<=', '>=']);
 const OPS = [['<=>', '⇔', '<=>'], ['=>', '⇒', '=>'], ['+-', '±', '+-'], ['<=', '≤', '<='], ['>=', '≥', '>='], ['!=', '≠', '!='], ['~=', '≈', '≈'], ['->', '→', '->'], ['+', '+', '+'], ['-', '−', '-'], ['*', '×', '*'], ['=', '=', '='], ['<', '&lt;', '<'], ['>', '&gt;', '>'], [',', ',', ','], [';', ';', ';'], [':', ':', ':'], ['/', '/', '/'], ['!', '!', '!']];

@@ -595,8 +595,8 @@ test('the page teaches calculator first, defines its notation, links only the A-
   assert.match(SOURCE, /binomial cumulative distribution function/);
   assert.match(SOURCE, /binomial probability function/);
   // X ~ B(n, p) is defined in lesson 1 before any question uses it
-  const firstDefinition = SOURCE.indexOf('{m:X~"~"~B(n, p)}, read &ldquo;');
-  const firstQuestionUse = SOURCE.indexOf('<p class="qtext">{m:X~"~"~B(');
+  const firstDefinition = SOURCE.indexOf('{m:X sim B(n, p)}, read &ldquo;');
+  const firstQuestionUse = SOURCE.indexOf('<p class="qtext">{m:X sim B(');
   assert.ok(firstDefinition > 0 && firstDefinition < firstQuestionUse);
   // mu is defined before it is used in a question
   assert.ok(SOURCE.indexOf('written {m:mu}') < SOURCE.indexOf('P(X<=mu)'));
