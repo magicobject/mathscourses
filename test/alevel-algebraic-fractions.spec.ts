@@ -232,8 +232,8 @@ const CHECKS: Check[] = [
   E('Write frac(5x+6, x^2+x-12) in partial fractions', ['frac(5x+6, x^2+x-12)'], fx('frac(5x+6, x^2+x-12)'), { accept: ['2/(x+4)+3/(x-3)', '3/(x-3)+2/(x+4)'], reject: ['3/(x+4)+2/(x-3)', '(5x+6)/((x+4)(x-3))'], slips: [{ value: '2/(x-4)+3/(x+3)', says: /\(x-4\)\(x\+3\)=x\^2-x-12, which has the wrong middle term/ }, { value: '3/(x+4)+2/(x-3)', says: /wrong way round/ }] }),
   C('Write frac(2x+7, x^2+4x+4) as', '2x+7', 'x^2+4x+4', ['x+2', '(x+2)^2'], { accept: PAIR(2, 3), reject: ['2,7', '3,2'], slips: [{ value: (c) => `${c[0]},${fx('2x+7')(0)}`, says: /B is not the number term of the numerator.*gives 3=B/ }] }),
   N('Put x=0 into both sides to find B', String((() => { const left = fx('frac(5x+6, (x+4)(x-3))')(0); return (left - 2 / (0 + 4)) * (0 - 3); })()), { shows: ['frac(5x+6, (x+4)(x-3))', 'frac(2, x+4)+frac(B, x-3)'], accept: ['3', '3.0'], reject: ['-3', '1'], slips: [{ value: '-3', says: /Check the sign.*-frac\(1, 2\)=frac\(1, 2\)-frac\(B, 3\)/ }] }),
-  N('[Extra] Divide x^2+4x+1 by x^2+x-2', String(polyDivide(coeffsOf(fx('x^2+4x+1'), 2), coeffsOf(fx('x^2+x-2'), 2)).q[0]), { accept: ['1'], reject: ['4', '3'], slips: [{ value: String(coeffsOf(fx('x^2+4x+1'), 2)[1]), says: /number in front of x in the numerator/ }] }),
-  C('[Extra] Write frac(x^2+4x+1, (x-1)(x+2))', 'x^2+4x+1', '(x-1)(x+2)', ['x-1', 'x+2'], { whole: true, accept: PAIR(2, 1), reject: ['3,3', '1,2'], slips: [{ value: () => polyDivide(coeffsOf(fx('x^2+4x+1'), 2), coeffsOf(fx('x^2+x-2'), 2)).r.join(','), says: /remainder 3x\+3/ }] }),
+  N('[Extra] Divide x^2+3x-7 by x^2-x-2', String(polyDivide(coeffsOf(fx('x^2+3x-7'), 2), coeffsOf(fx('x^2-x-2'), 2)).q[0]), { accept: ['1'], reject: ['3', '4'], slips: [{ value: String(coeffsOf(fx('x^2+3x-7'), 2)[1]), says: /number in front of x in the numerator/ }] }),
+  C('[Extra] Write frac(x^2+3x-7, (x+1)(x-2))', 'x^2+3x-7', '(x+1)(x-2)', ['x+1', 'x-2'], { whole: true, accept: PAIR(3, 1), reject: ['4,-5', '1,3'], slips: [{ value: () => polyDivide(coeffsOf(fx('x^2+3x-7'), 2), coeffsOf(fx('x^2-x-2'), 2)).r.join(','), says: /remainder 4x-5/ }] }),
   // ----- flip it -----
   E('Write frac(3, x-1)+frac(2, x+3)', ['frac(3, x-1)+frac(2, x+3)'], fx('frac(3, x-1)+frac(2, x+3)'), { accept: ['(5x+7)/((x-1)(x+3))', '(5x+7)/((x+3)(x-1))', '(5x+7)/(x^2+2x-3)'], reject: ['5/(2x+2)'], slips: [{ value: '5/(2x+2)', says: /added the numerators and added the denominators/, expect: fx('frac(3+2, (x-1)+(x+3))') }] }),
   E('Find its numerator. Type it like 3x+1', ['frac(2, x-1)-frac(3, x+2)'], (x) => fx('frac(2, x-1)-frac(3, x+2)')(x) * (x - 1) * (x + 2), { accept: ['-x+7', '7-x', '-(x-7)'], reject: ['x-7', '5x+1', '-x+1'], slips: [{ value: '-x+1', says: /did not change the sign of the 3 in -3\(x-1\)/, expect: fx('2(x+2)-3x-3') }] }),
@@ -244,13 +244,15 @@ const CHECKS: Check[] = [
   N('has two vertical asymptotes', typedList(rootsOf(fx('x^2+x-6'))), { shows: ['frac(6, x^2+x-6)'], accept: ['-3 or 2', '2 or -3', 'x=-3 or x=2'], reject: ['3 or -2', '-3'], slips: [{ value: typedList(rootsOf(fx('x^2+x-6')).map((r) => -r)), says: /took the signs from the numbers in the brackets/ }] }),
   E('Given that (x-1) is a factor of x^3-x^2-4x+4', ['frac(12, x^3-x^2-4x+4)'], fx('frac(12, x^3-x^2-4x+4)'), { accept: ['-4/(x-1)+3/(x-2)+1/(x+2)', '-4/(x-1)+1/(x+2)+3/(x-2)', '3/(x-2)+1/(x+2)-4/(x-1)', '1/(x+2)+3/(x-2)-4/(x-1)', '3/(x-2) - 4/(x-1) + 1/(x+2)'], reject: ['4/(x-1)+3/(x-2)+1/(x+2)', '12/(x^3-x^2-4x+4)', '-4/(x-1)+3/(x-2)-1/(x+2)'], slips: [{ value: '-4/(x-1)+3/(x-2)-1/(x+2)', says: /Check the sign of C.*12=C\*\(-3\)\(-4\)/ }, { value: '4/(x-1)+3/(x-2)+1/(x+2)', says: /Check the sign of A.*12=A\*\(-1\)\(3\)/ }] }),
   N('Use this to find', String(1 / (1 * 2) + 1 / (2 * 3) + 1 / (3 * 4)), { shows: ['frac(1, 1*2)+frac(1, 2*3)+frac(1, 3*4)'], accept: ['3/4', '0.75', '9/12'], reject: ['1/4', '1/2'], slips: [{ value: String(1 / (3 + 1)), says: /last term that is left.*1-frac\(1, 4\)/ }] }),
-  N('Simplify the fraction, then find the gradient', String((() => { const f = fx('frac(x^3+2x^2, x)'); const h = 1e-5; return Math.round(((f(3 + h) - f(3 - h)) / (2 * h)) * 1e4) / 1e4; })()), { shows: ['frac(x^3+2x^2, x)'], accept: ['8'], reject: ['15', '5'], slips: [{ value: String(fx('frac(x^3+2x^2, x)')(3)), says: /value of y at x=3, not the gradient/ }] }),
+  N('Solve frac(x^2+2x, x^2-4)=3', typedList(rootsOf((x) => fx('x^2+2x')(x) - 3 * fx('x^2-4')(x)).filter((r) => fx('x^2-4')(r) !== 0)), { accept: ['3', 'x=3'], reject: ['-2 or 3', '-2'], slips: [{ value: typedList(rootsOf((x) => fx('x^2+2x')(x) - 3 * fx('x^2-4')(x))), says: /x=-2 makes the denominator x\^2-4 equal to 0/ }] }),
   // ----- exam style -----
   E('Simplify frac(2x^2-5x-3, x^2-9)', ['frac(2x^2-5x-3, x^2-9)'], fx('frac(2x^2-5x-3, x^2-9)'), { accept: ['(2x+1)/(x+3)', '(1+2x)/(3+x)'], reject: ['(2x-1)/(x+3)', '(2x^2-5x-3)/(x^2-9)'], slips: [{ value: '(2x-1)/(x+3)', says: /\(2x-1\)\(x-3\)=2x\^2-7x\+3, which is not 2x\^2-5x-3/ }] }),
   C('Write frac(3x-13, x^2-2x-3) in the form', '3x-13', 'x^2-2x-3', ['x+1', 'x-3'], { accept: PAIR(4, -1), reject: ['-1,4', '4,1', '4'], slips: [{ value: swap, says: /wrong way round.*A goes with \(x\+1\)/ }, { value: (c) => `${c[0]},${-c[1]}`, says: /Check the sign of B.*-4=B\*\(4\)/ }] }),
   E('Given that (x-3) is a factor of x^3-x^2-5x-3', ['frac(7x-5, x^3-x^2-5x-3)'], fx('frac(7x-5, x^3-x^2-5x-3)'), { accept: ['1/(x-3)-1/(x+1)+3/(x+1)^2', '3/(x+1)^2+1/(x-3)-1/(x+1)', '1/(x-3)-1/(x+1)+3/((x+1)^2)', '1/(x-3)-1/(x+1)+3/(x^2+2x+1)', '-1/(x+1)+1/(x-3)+3/(x+1)^2', '1/(x-3)-1/(x+1)+3/(x+1)\u00b2'], reject: ['1/(x-3)+1/(x+1)+3/(x+1)^2', '(7x-5)/((x-3)(x+1)^2)'], slips: [{ value: '1/(x-3)+1/(x+1)+3/(x+1)^2', says: /A\+B=0.*If A=1, then B is -1/ }] }),
+  N('Solve frac(3, x-1)-frac(2, x+1)=1', typedList(rootsOf((x) => 3 * (x + 1) - 2 * (x - 1) - (x - 1) * (x + 1)).filter((r) => (r - 1) * (r + 1) !== 0)), { accept: ['-2 or 3', '3 or -2', 'x=3 or x=-2'], reject: ['3', '-4', '-1 or 2'], slips: [{ value: typedList(rootsOf((x) => 3 * (x + 1) - 2 * (x - 1) - 1)), says: /did not multiply the 1 on the right/ }, { value: typedList(rootsOf((x) => 3 * (x + 1) - 2 * x - 2 - (x - 1) * (x + 1))), says: /-2\(x-1\) gives -2x\+2, not -2x-2/ }] }),
+  N('Solve frac(3, e^x-1)-frac(2, e^x+1)=1', String(Math.log(rootsOf((u) => 3 * (u + 1) - 2 * (u - 1) - (u - 1) * (u + 1)).filter((u) => u > 0 && u !== 1)[0])), { accept: ['ln3', 'ln(3)', 'x=ln3'], reject: ['3', '-2 or 3', 'ln2'], slips: [{ value: '3', says: /3 is the value of e\^x, not of x/ }, { value: '-2 or 3', says: /values of e\^x, not of x.*e\^x=-2 has no solution/ }] }),
   N('Find int(0, 3)', String((() => { const f = fx('frac(x^2+x-2, x+2)'); const n = 600; let s = f(0) + f(3); for (let i = 1; i < n; i += 1) s += f((3 * i) / n) * (i % 2 ? 4 : 2); return Math.round(((s * 3) / n / 3) * 1e6) / 1e6; })()), { shows: ['frac(x^2+x-2, x+2)'], accept: ['3/2', '1.5', '9/6'], reject: ['9/2', '3'], slips: [{ value: String(4.5), says: /left out the -x term/ }] }),
-  N('Find int(0, 1)', String((() => { const f = fx('frac(3, (x+1)(x+2))'); const n = 600; let s = f(0) + f(1); for (let i = 1; i < n; i += 1) s += f(i / n) * (i % 2 ? 4 : 2); return s / n / 3; })()), { shows: ['frac(3, (x+1)(x+2))'], accept: ['3ln(4/3)', 'ln(64/27)', 'ln(4/3)*3'], reject: ['3ln4-3ln3', '3(ln4-ln3)', '6ln2-3ln3', '3(2ln2-ln3)', 'ln(4/3)', '3ln(3/4)', '3ln3'], slips: [{ value: '3ln4-3ln3', says: /not a single logarithm/, equal: true }, { value: '3ln(3/4)', says: /Your answer is negative/ }, { value: 'ln(4/3)', says: /left out the factor 3/ }, { value: '3ln3', says: /added the two logarithms/ }] }),
+  E('Show that (x-1) is a factor of x^3-2x^2-5x+6', ['frac(13x-19, x^3-2x^2-5x+6)'], fx('frac(13x-19, x^3-2x^2-5x+6)'), { accept: ['1/(x-1)+2/(x-3)-3/(x+2)', '2/(x-3)+1/(x-1)-3/(x+2)', '-3/(x+2)+1/(x-1)+2/(x-3)', '1/(x-1) + 2/(x-3) - 3/(x+2)'], reject: ['1/(x-1)+2/(x-3)+3/(x+2)', '-1/(x-1)+2/(x-3)-3/(x+2)', '(13x-19)/((x-1)(x-3)(x+2))'], slips: [{ value: '1/(x-1)+2/(x-3)+3/(x+2)', says: /Check the sign of C.*-45=C\*\(-3\)\(-5\)/ }, { value: '-1/(x-1)+2/(x-3)-3/(x+2)', says: /Check the sign of A.*-6=A\*\(-2\)\(3\)/ }] }),
   E('Write frac(2, x+1)-frac(3, x-2)', ['frac(2, x+1)-frac(3, x-2)'], fx('frac(2, x+1)-frac(3, x-2)'), { accept: ['(x+7)/((x+1)(2-x))', '(x+7)/((2-x)(x+1))', '(-x-7)/((x+1)(x-2))', '(-x-7)/((x-2)(x+1))', '(-x-7)/(x^2-x-2)', '-(x+7)/((x+1)(x-2))', '-(x+7)/(x^2-x-2)'], reject: ['(-x-1)/((x+1)(x-2))', '(x+7)/((x+1)(x-2))'], slips: [{ value: '(-x-1)/((x+1)(x-2))', says: /did not change the sign of the second part/, expect: fx('frac(2(x-2)-3x+3, (x+1)(x-2))') }] }),
 ];
 
@@ -402,9 +404,9 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
     expect(close(p / q / (r / s), (p / q) * (r / s))).toBe(false);
     expect(close(p / q / (r / s), (q / p) * (r / s))).toBe(false);
   }
-  expect(correctText('which is correct? Here p, q, r and s are not 0')).toBe('Multiply p/q by s/r');
-  expect(options('which is correct? Here p, q, r and s are not 0')[1].why).toContain('1/2 divided by 1/4 is 2, but 1/2 times 1/4 is 1/8');
-  expect(options('which is correct? Here p, q, r and s are not 0')[2].why).toContain('1/2 divided by 1/4 is 2, but 2/1 times 1/4 is 1/2');
+  expect(correctText('which is correct? Here a, b, c and d are not 0')).toBe('Multiply a/b by d/c');
+  expect(options('which is correct? Here a, b, c and d are not 0')[1].why).toContain('1/2 divided by 1/4 is 2, but 1/2 times 1/4 is 1/8');
+  expect(options('which is correct? Here a, b, c and d are not 0')[2].why).toContain('1/2 divided by 1/4 is 2, but 2/1 times 1/4 is 1/2');
   // lesson 3: the lowest common denominator of 1/(x(x+1)) and 1/(x+1)^2: a multiple of x(x+1) and of (x+1)^2 of the least degree
   const multOf = (f: Fx, root: number, times: number) => { let g = f; for (let k = 0; k < times; k += 1) { if (Math.abs(g(root)) > 1e-9) return false; const h = 1e-6; const gg = g; g = (x) => (gg(x + h) - gg(x - h)) / (2 * h); } return true; };
   const cand = { a: fx('x(x+1)^2'), b: fx('x(x+1)'), c: fx('x(x+1)^3') };
@@ -431,23 +433,24 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(solveConsts(target3, [fx('frac(1, x+1)'), fx('frac(1, x-2)')]).err).toBeGreaterThan(1e-3);
   expect(fx('(x+1)(x-2)')(2)).toBe(0); // the second wrong form has the denominator (x+1)(x-2): at x = 2 the right side is 0 but the left side is 3
   expect(correctText('Which is the form of the partial fractions of frac(3, (x+1)(x-2)^2)')).toBe('A/(x + 1) + B/(x - 2) + C/(x - 2)^2');
-  // lesson 6: the curve goes the same way on both sides of x = -2 because the bottom keeps its sign; it changes direction at x = 1
-  const f9 = fx('frac(9x+9, (x-1)(x+2)^2)');
-  expect([f9(-2 - 0.01) > 100, f9(-2 + 0.01) > 100]).toEqual([true, true]);
-  expect([f9(1 - 0.01) < -100, f9(1 + 0.01) > 100]).toEqual([true, true]);
-  expect([fx('9x+9')(-2), fx('9x+9')(-1)]).toEqual([-9, 0]);
-  expect(fx('(x+2)^2')(-2.5) > 0 && fx('(x+2)^2')(-1.5) > 0).toBe(true);
-  expect(fx('x-1')(-2)).toBe(-3);
-  expect(correctText('goes up on both sides of')).toBe('(x + 2) is squared, so the denominator keeps the same sign on both sides of x = -2');
+  // lesson 6: the curve 4/((x+1)(x-3)^2) goes the same way on both sides of x = 3 because the bottom keeps its sign; it changes direction at x = -1
+  const f4 = fx('frac(4, (x+1)(x-3)^2)');
+  expect([f4(3 - 0.01) > 100, f4(3 + 0.01) > 100]).toEqual([true, true]);
+  expect([f4(-1 - 0.01) < -10, f4(-1 + 0.01) > 10]).toEqual([true, true]);
+  expect(fx('(x-3)^2')(2.5) > 0 && fx('(x-3)^2')(3.5) > 0).toBe(true);
+  expect(fx('x+1')(3)).toBe(4);
+  expect(close(f4(3.001) * 4 * 0.001 ** 2, 4, 1e-3)).toBe(true);
+  expect(correctText('goes up on both sides of')).toBe('(x - 3) is squared, so the denominator keeps the same sign on both sides of x = 3');
   // lesson 7: a quadratic bottom must be factorised first; the top has a lower degree, so division gives a quotient of 0
   expect(polyDivide(coeffsOf(fx('4x+3'), 1), coeffsOf(fx('x^2-x-6'), 2)).q).toEqual([]);
   expect(same(fx('(x-3)(x+2)'), fx('x^2-x-6'))).toBe(true);
   expect(correctText('what must you do first')).toBe('Factorise the denominator into straight-line factors');
-  // lesson 7: the student's answer is wrong at x = 0
-  const left0 = fx('frac(5x+1, (x-1)(x+2))')(0);
-  const right0 = fx('frac(2, x-1)+frac(4, x+2)')(0);
-  expect([left0, right0, fx('frac(2, x-1)')(0), fx('frac(4, x+2)')(0)]).toEqual([-0.5, 0, -2, 2]);
-  expect(correctText('does putting x=0 into the student')).toBe('It gives 0, not -1/2, so the answer is wrong');
+  // lesson 7: the student's answer is wrong at x = 0, and the right B is 1
+  const left0 = fx('frac(4x+5, (x-1)(x+2))')(0);
+  const right0 = fx('frac(3, x-1)+frac(2, x+2)')(0);
+  expect([left0, right0, fx('frac(3, x-1)')(0), fx('frac(2, x+2)')(0)]).toEqual([-2.5, -2, -3, 1]);
+  expect(solveConsts(fx('frac(4x+5, (x-1)(x+2))'), [fx('frac(1, x-1)'), fx('frac(1, x+2)')]).c).toEqual([3, 1]);
+  expect(correctText('does putting x=0 into the student')).toBe('It gives -2, not -5/2, so the answer is wrong');
   // flip it: 1/(x-1) + 1/(x+1) = 2x/(x^2-1), and test x = 2
   expect(same(fx('frac(1, x-1)+frac(1, x+1)'), fx('frac(2x, x^2-1)'))).toBe(true);
   expect(same(fx('frac(1, x-1)+frac(1, x+1)'), fx('frac(2, x^2-1)'))).toBe(false);
@@ -720,10 +723,10 @@ test('the page states the conditions on each general rule exactly, and each rule
   expect(text).toContain('use each factor once, to its highest power.');
   expect(text).toContain('When you subtract, put brackets round the whole numerator of the second fraction, so that its signs change.');
   // lesson 4
-  expect(text).toContain('suppose the denominator is two different factors, (x-a)(x-b), and the numerator is a number or a multiple of x plus a number.');
-  expect(text).toContain('When the numerator is a number and the denominator is (x-a)(x-b), A and B are opposite numbers, because the numerator has no x term.');
+  expect(text).toContain('suppose the denominator is two different factors, (x-p)(x-q), and the numerator is a number or a multiple of x plus a number.');
+  expect(text).toContain('When the numerator is a number and the denominator is (x-p)(x-q), A and B are opposite numbers, because the numerator has no x term.');
   // lesson 5
-  expect(text).toContain('suppose the denominator is three different factors, (x-a)(x-b)(x-c), and the numerator is a number or a multiple of x plus a number.');
+  expect(text).toContain('suppose the denominator is three different factors, (x-p)(x-q)(x-r), and the numerator is a number or a multiple of x plus a number.');
   expect(text).toContain('For these factors and numerators, A+B+C=0.');
   // lesson 6
   expect(text).toContain('for a denominator with a repeated factor, write one fraction for each power of that factor, up to the highest power.');

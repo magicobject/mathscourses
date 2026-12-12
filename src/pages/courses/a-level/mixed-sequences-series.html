@@ -58,10 +58,10 @@
 
     <div class="q" data-answers="3" data-mode="value" data-marks="3">
       <p class="qtext"><b>3.</b> [3 marks] The coefficient of {m:x^2} in the expansion of {m:(1+k x)^5} is 90, where k is a positive constant. Find k. <span class="uses"><b>Uses:</b> <a href="binomial-positive.html">Binomial expansion (positive whole-number powers)</a>.</span></p>
-      <ol class="ladder"><li>The term in {m:x^2} is {m:C(5, 2)(k x)^2}. See <a href="binomial-positive.html">Binomial expansion (positive whole-number powers)</a>.</li><li>Both the number k and the letter x are squared.</li></ol>
+      <ol class="ladder"><li>The term in {m:x^2} is {m:nCr(5, 2)(k x)^2}. See <a href="binomial-positive.html">Binomial expansion (positive whole-number powers)</a>.</li><li>Both the number k and the letter x are squared.</li></ol>
       <ul class="wrong"><li data-if="9">That is {m:k^2}. Take the square root to find k.</li></ul>
       <div class="solution">
-        <p>The term in {m:x^2} is {m:frac(5*4, 2)(k x)^2=10 k^2 x^2}. So {m:10k^2=90}, {m:k^2=9} and {m:k=3} (k is positive).</p>
+        <p>{m:nCr(5, 2)=frac(5*4, 2)=10}, so the term in {m:x^2} is {m:10(k x)^2=10 k^2 x^2}. So {m:10k^2=90}, {m:k^2=9} and {m:k=3} (k is positive).</p>
         <ul class="markscheme"><li><b>M1</b> for {m:10 k^2}</li><li><b>A1</b> for {m:k^2=9}</li><li><b>A1</b> for {m:k=3}</li></ul>
       </div>
     </div>
@@ -117,7 +117,7 @@
       <ol class="ladder"><li>What does the total gain when one more term is added?</li><li>Write the total of the first {m:n-1} terms the same way, with {m:n-1} in place of n, and compare the two.</li></ol>
       <ul class="wrong"><li data-if="2036">That is the sum of the first ten terms. The question asks for the tenth term on its own.</li><li data-if="1024">Check {m:S_(n-1)}. Put {m:n-1} in place of n in every part of the formula, including the {m:-n-2}.</li></ul>
       <div class="solution">
-        <p>{m:u_n=S_n-S_(n-1)}. {m:S_n=2^(n+1)-n-2} and {m:S_(n-1)=2^n-(n-1)-2=2^n-n-1}. So {m:u_n=2^(n+1)-n-2-2^n+n+1=2^n-1}. {m:u_10=2^10-1=1023}.</p>
+        <p>{m:u_n=S_n-S_(n-1)}. {m:S_n=2^(n+1)-n-2} and {m:S_(n-1)=2^n-(n-1)-2=2^n-n-1}. So {m:u_n=2^(n+1)-n-2-2^n+n+1}. Now {m:2^(n+1)=2*2^n}, so {m:2^(n+1)-2^n=2^n}, and {m:-n-2+n+1=-1}. So {m:u_n=2^n-1}. {m:u_10=2^10-1=1023}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:u_n=S_n-S_(n-1)}</li><li><b>A1</b> for {m:S_(n-1)=2^n-n-1}</li><li><b>M1</b> for subtracting, with the signs right</li><li><b>A1</b> for {m:u_n=2^n-1}</li><li><b>M1</b> for {m:n=10}</li><li><b>A1</b> for 1023</li></ul>
       </div>
     </div>

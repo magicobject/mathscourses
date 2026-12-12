@@ -188,12 +188,12 @@
     </div>
     <div class="q" data-answers="x-2" data-mode="exact">
       <p class="qtext">Simplify {m:frac(x^3+x^2-4x-4, x^2+3x+2)}. Type it like x+5.</p>
-      <ol class="ladder"><li>Factorise the denominator first. Then test whether each denominator factor is also a factor of the numerator, using the factor theorem.</li><li>When {m:x=-1}, the numerator is {m:-1+1+4-4}. What does that tell you?</li><li>Divide the numerator by that bracket and factorise what is left.</li></ol>
+      <ol class="ladder"><li>Factorise the denominator first. Then test whether each denominator factor is also a factor of the numerator, using the factor theorem.</li><li>When {m:x=-1}, the numerator is {m:-1+1+4-4}. What does that tell you?</li><li>So {m:(x+1)} is a factor of the numerator. Divide the numerator by {m:(x+1)}: the quotient is {m:x^2-4}. Factorise that.</li></ol>
       <ul class="wrong">
         <li data-if="(x^2-4)/(x+2);(x-2)(x+2)/(x+2)">That is equal to the answer, but it is not fully simplified. {m:x^2-4=(x-2)(x+2)}, so the factor {m:(x+2)} can be cancelled as well.</li>
         <li data-if="x+2">The denominator is {m:(x+1)(x+2)}. Both factors cancel, and the factor of the numerator that is left is {m:(x-2)}.</li>
       </ul>
-      <div class="solution"><p>The denominator is {m:(x+1)(x+2)}. The numerator is {m:x^2(x+1)-4(x+1)=(x+1)(x^2-4)=(x+1)(x-2)(x+2)}. Cancel {m:(x+1)} and {m:(x+2)}: the answer is {m:x-2}, for {m:x != -1} and {m:x != -2}.</p></div>
+      <div class="solution"><p>The denominator is {m:(x+1)(x+2)}. When {m:x=-1} the numerator is 0, so {m:(x+1)} is a factor. Dividing gives {m:(x+1)(x^2-4)}, and {m:x^2-4=(x-2)(x+2)}. So the numerator is {m:(x+1)(x-2)(x+2)}. Cancel {m:(x+1)} and {m:(x+2)}: the answer is {m:x-2}, for {m:x != -1} and {m:x != -2}.</p></div>
     </div>
     <div class="q" data-answers="-1" data-mode="value">
       <p class="qtext">Simplify {m:frac(3-x, x-3)}. The answer is a number. Type only the number.</p>
@@ -292,14 +292,14 @@
       <div class="solution"><p>{m:frac(x^2-x-2, x+3)*frac(x^2+3x, x-2)=frac((x-2)(x+1), x+3)*frac(x(x+3), x-2)}. Cancel {m:(x-2)} and {m:(x+3)}. What is left is {m:x(x+1)}, for {m:x != -3}, {m:x != 0} and {m:x != 2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">To work out {m:frac(p, q)} &divide; {m:frac(r, s)}, which is correct? Here p, q, r and s are not 0.</p>
+      <p class="qtext">To work out {m:frac(a, b)} &divide; {m:frac(c, d)}, which is correct? Here a, b, c and d are not 0.</p>
       <ul class="options">
-        <li data-correct>Multiply p/q by s/r</li>
-        <li data-why="That multiplies by r/s, so it multiplies the two fractions and does not divide. Test: 1/2 divided by 1/4 is 2, but 1/2 times 1/4 is 1/8.">Multiply p/q by r/s</li>
-        <li data-why="That turns the first fraction upside down. The fraction you divide by is the one to turn. Test: 1/2 divided by 1/4 is 2, but 2/1 times 1/4 is 1/2.">Multiply q/p by r/s</li>
+        <li data-correct>Multiply a/b by d/c</li>
+        <li data-why="That multiplies by c/d, so it multiplies the two fractions and does not divide. Test: 1/2 divided by 1/4 is 2, but 1/2 times 1/4 is 1/8.">Multiply a/b by c/d</li>
+        <li data-why="That turns the first fraction upside down. The fraction you divide by is the one to turn. Test: 1/2 divided by 1/4 is 2, but 2/1 times 1/4 is 1/2.">Multiply b/a by c/d</li>
       </ul>
       <ol class="ladder"><li>Try it with numbers, such as {m:frac(1, 2)} &divide; {m:frac(1, 4)}.</li><li>How many quarters are there in a half?</li></ol>
-      <div class="solution"><p>Dividing by {m:frac(r, s)} is the same as multiplying by its reciprocal {m:frac(s, r)}. So {m:frac(p, q)} &divide; {m:frac(r, s)=frac(p, q)*frac(s, r)}.</p></div>
+      <div class="solution"><p>Dividing by {m:frac(c, d)} is the same as multiplying by its reciprocal {m:frac(d, c)}. So {m:frac(a, b)} &divide; {m:frac(c, d)=frac(a, b)*frac(d, c)}.</p></div>
     </div>
     <div class="q" data-answers="x/(2(x-1));x/(2x-2)" data-mode="exact">
       <p class="qtext">Simplify {m:frac(2x, x^2-1)} &divide; {m:frac(4, x+1)}. Type it like (x+1)/(x+2).</p>
@@ -451,7 +451,7 @@
     <p>For example, {m:frac(5x+1, (x-1)(x+2))} can be written as {m:frac(2, x-1)+frac(3, x+2)}. Add those two with the method of lesson 3 and you get the original fraction back. The task is to find the numbers 2 and 3.</p>
     <p>Why split a fraction? A simple fraction such as {m:frac(2, x-1)} is easier to expand as a series and easier to integrate than the original. You will do both in later topics.</p>
     <div class="key">
-      <p><b>Key idea:</b> suppose the denominator is two different factors, {m:(x-a)(x-b)}, and the numerator is a number or a multiple of x plus a number. Then {m:frac(px+q, (x-a)(x-b))=frac(A, x-a)+frac(B, x-b)} for two numbers A and B. To find them, multiply both sides by {m:(x-a)(x-b)}. This gives {m:px+q=A(x-b)+B(x-a)}, and it is true for every x. Put {m:x=a} to find A, because it makes the B part 0. Put {m:x=b} to find B. You can also compare coefficients.</p>
+      <p><b>Key idea:</b> suppose the denominator is two different factors, {m:(x-p)(x-q)}, and the numerator is a number or a multiple of x plus a number. Then {m:frac(cx+d, (x-p)(x-q))=frac(A, x-p)+frac(B, x-q)} for two numbers A and B. To find them, multiply both sides by {m:(x-p)(x-q)}. This gives {m:cx+d=A(x-q)+B(x-p)}. It has no fractions in it, so it can be worked out at every x, including {m:x=p} and {m:x=q}, and it is true for every x. A statement like this, true for every x and not only for some, is called an {term:identity-sign|identity}. You do not solve it for x. You use it to find A and B. Exam papers often write an identity with a three-bar equals sign, &equiv;. Put {m:x=p} to find A, because it makes the B part 0. Put {m:x=q} to find B. You can also compare coefficients.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a linear numerator</h3>
@@ -463,8 +463,9 @@
         <li>Put {m:x=-2}. The A part is 0: {m:-9=B*(-3)}, so {m:B=3}.</li>
       </ol>
       <p>The answer is {m:frac(2, x-1)+frac(3, x+2)}. Check by adding: {m:frac(2(x+2)+3(x-1), (x-1)(x+2))=frac(5x+1, (x-1)(x+2))}.</p>
+      <p>Why may you put {m:x=1}, when the fraction has no value there? The line {m:5x+1=A(x+2)+B(x-1)} has no fractions in it, so it can be worked out at {m:x=1} as well. The A and B you want make this line true for every x, so they make it true at {m:x=1} too. That tells you what A must be. The same goes for {m:x=-2} and B. Now check that they work. With {m:A=2} and {m:B=3} the right side is {m:2(x+2)+3(x-1)}, which expands to {m:5x+1}. That is the left side exactly, so the two sides are equal for every x, {m:x=1} and {m:x=-2} included.</p>
     </div>
-    <figure class="figure-lg">{fig:algebraic-fractions-two}<figcaption>Look at the two dashed lines. They are at {m:x=-2} and {m:x=1}, the two values that make the denominator 0. The curve runs up or down beside each one. Each partial fraction accounts for one of them: {m:frac(2, x-1)} for {m:x=1} and {m:frac(3, x+2)} for {m:x=-2}.</figcaption></figure>
+    <figure class="figure-lg">{fig:algebraic-fractions-two}<figcaption>Each dashed line is an {term:asymptote|asymptote}: a line the curve gets closer and closer to. The curve never meets these upright lines. Look at the two dashed lines. They are at {m:x=-2} and {m:x=1}, the two values that make the denominator 0. The curve runs up or down beside each one. Each partial fraction accounts for one of them: {m:frac(2, x-1)} for {m:x=1} and {m:frac(3, x+2)} for {m:x=-2}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a number in the numerator</h3>
       <p>Write {m:frac(7, (x-2)(x+5))} in partial fractions.</p>
@@ -474,7 +475,7 @@
         <li>Put {m:x=2}: {m:7=A*7}, so {m:A=1}.</li>
         <li>Put {m:x=-5}: {m:7=B*(-7)}, so {m:B=-1}.</li>
       </ol>
-      <p>The answer is {m:frac(1, x-2)-frac(1, x+5)}. When the numerator is a number and the denominator is {m:(x-a)(x-b)}, A and B are opposite numbers, because the numerator has no x term. This gives a quick check.</p>
+      <p>The answer is {m:frac(1, x-2)-frac(1, x+5)}. Look at the x terms. On the right, {m:A(x+5)+B(x-2)} has the x terms {m:Ax+Bx}. The left side, 7, has no x term. So {m:A+B=0}. When the numerator is a number and the denominator is {m:(x-p)(x-q)}, A and B are opposite numbers, because the numerator has no x term. This gives a quick check.</p>
     </div>
     <p>The substitution method is quick. You can also compare coefficients. The identity holds for every x, so the x terms on the two sides must match, and so must the number terms.</p>
     <div class="worked">
@@ -576,7 +577,7 @@
     <h2>5. Three different factors</h2>
     <p>The same method works when the denominator has three different factors. You get three partial fractions, one for each factor. Three fractions are the most this page uses.</p>
     <div class="key">
-      <p><b>Key idea:</b> suppose the denominator is three different factors, {m:(x-a)(x-b)(x-c)}, and the numerator is a number or a multiple of x plus a number. Then the fraction equals {m:frac(A, x-a)+frac(B, x-b)+frac(C, x-c)}. Multiply both sides by all three factors. Put {m:x=a}, {m:x=b} and {m:x=c} in turn. Each value makes one bracket 0. That bracket is in two of the three parts, so only one letter is left to find. For these factors and numerators, {m:A+B+C=0}. You can use that to check your working.</p>
+      <p><b>Key idea:</b> suppose the denominator is three different factors, {m:(x-p)(x-q)(x-r)}, and the numerator is a number or a multiple of x plus a number. Then the fraction equals {m:frac(A, x-p)+frac(B, x-q)+frac(C, x-r)}. Multiply both sides by all three factors. Put {m:x=p}, {m:x=q} and {m:x=r} in turn. Each value makes one bracket 0. That bracket is in two of the three parts, so only one letter is left to find. For these factors and numerators, {m:A+B+C=0}. You can use that to check your working.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a linear numerator</h3>
@@ -667,9 +668,10 @@
 <section>
   <div class="wrap narrow">
     <h2>6. A repeated factor</h2>
-    <p>Sometimes a factor appears twice in the denominator, as in {m:(x+2)^2}. This is a {term:repeated-factor|repeated factor}. In lesson 3 you saw that {m:frac(2, x+1)+frac(3, (x+1)^2)=frac(2x+5, (x+1)^2)}. The denominator {m:(x+1)} and the denominator {m:(x+1)^2} are both needed to build fractions with the denominator {m:(x+1)^2}. So partial fractions needs a fraction for each power of the repeated factor.</p>
+    <p>Sometimes a factor appears twice in the denominator, as in {m:(x+2)^2}. This is a {term:repeated-factor|repeated factor}. In lesson 3 you saw that {m:frac(2, x+1)+frac(3, (x+1)^2)=frac(2x+5, (x+1)^2)}. So a fraction over {m:(x+1)^2} can come from two fractions with different denominators.</p>
+    <p>Here is why one fraction is not enough. Try {m:frac(3x+1, (x-1)^2)} with one fraction only. {m:frac(B, (x-1)^2)} would need {m:3x+1=B}, but a number cannot equal {m:3x+1} for every x. {m:frac(A, x-1)} would need {m:3x+1=A(x-1)}, and at {m:x=1} the left side is 4 and the right side is 0, which cannot be. With both fractions, {m:3x+1=A(x-1)+B}: the A part supplies the x term, and B supplies the rest. So partial fractions needs a fraction for each power of the repeated factor.</p>
     <div class="key">
-      <p><b>Key idea:</b> for a denominator with a repeated factor, write one fraction for each power of that factor, up to the highest power. For the denominator {m:(x-a)(x-b)^2}, write {m:frac(A, x-a)+frac(B, x-b)+frac(C, (x-b)^2)}. For the denominator {m:(x-a)^2}, write {m:frac(A, x-a)+frac(B, (x-a)^2)}. The numerator is a number or a multiple of x plus a number. Multiply both sides by the whole denominator. Put in the values that make a factor 0 to find the letters at the ends. For three parts, find the middle letter by comparing the {m:x^2} terms or putting in one more value of x. For a square on its own, compare the x terms.</p>
+      <p><b>Key idea:</b> for a denominator with a repeated factor, write one fraction for each power of that factor, up to the highest power. For the denominator {m:(x-p)(x-q)^2}, write {m:frac(A, x-p)+frac(B, x-q)+frac(C, (x-q)^2)}. For the denominator {m:(x-p)^2}, write {m:frac(A, x-p)+frac(B, (x-p)^2)}. The numerator is a number or a multiple of x plus a number. Multiply both sides by the whole denominator. Put in the values that make a factor 0 to find the letters at the ends. For three parts, find the middle letter by comparing the {m:x^2} terms or putting in one more value of x. For a square on its own, compare the x terms.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a square on its own</h3>
@@ -689,8 +691,9 @@
         <li>Write the form: {m:frac(A, x-1)+frac(B, x+2)+frac(C, (x+2)^2)}. Multiply through: {m:9x+9=A(x+2)^2+B(x-1)(x+2)+C(x-1)}.</li>
         <li>Put {m:x=1}: {m:18=A*9}, so {m:A=2}.</li>
         <li>Put {m:x=-2}: {m:-9=C*(-3)}, so {m:C=3}.</li>
-        <li>Compare the {m:x^2} terms. The left side has none, and the right side has {m:Ax^2+Bx^2}. So {m:A+B=0}, and {m:B=-2}.</li>
+        <li>Compare the {m:x^2} terms. {m:A(x+2)^2} starts {m:Ax^2}. {m:B(x-1)(x+2)} starts {m:Bx^2}. {m:C(x-1)} has no {m:x^2}. So the {m:x^2} terms on the right are {m:Ax^2+Bx^2}. The left side, {m:9x+9}, has none, so {m:A+B=0}, and {m:B=-2}.</li>
       </ol>
+      <p>Or put in one more value, such as {m:x=0}: {m:9=4A-2B-C=8-2B-3}, so {m:B=-2}.</p>
       <p>The answer is {m:frac(2, x-1)-frac(2, x+2)+frac(3, (x+2)^2)}. Check with {m:x=0}: the left side is {m:frac(9, -4)=-frac(9, 4)}. The right side is {m:-2-1+frac(3, 4)=-frac(9, 4)}.</p>
     </div>
     <figure class="figure-lg">{fig:algebraic-fractions-repeated}<figcaption>Look at the two dashed lines. At {m:x=-2}, where the factor is squared, the curve goes up on both sides. At {m:x=1}, where the factor is not squared, the curve goes down on the left and up on the right. The squared factor {m:(x+2)^2} is never negative, and the other factor {m:(x-1)} is not 0 at {m:x=-2}. So the denominator keeps its sign there.</figcaption></figure>
@@ -768,14 +771,14 @@
       <div class="solution"><p>{m:2x-3=A(x+2)+B}. Put {m:x=-2}: {m:-7=B}. Compare the x terms: {m:2=A}. The answer is {m:frac(2, x+2)-frac(7, (x+2)^2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The graph of {m:y=frac(9x+9, (x-1)(x+2)^2)} goes up on both sides of {m:x=-2}. Which fact about the denominator explains this?</p>
+      <p class="qtext">The graph of {m:y=frac(4, (x+1)(x-3)^2)} goes up on both sides of {m:x=3}. Which fact about the denominator explains this?</p>
       <ul class="options">
-        <li data-correct>(x + 2) is squared, so the denominator keeps the same sign on both sides of x = -2</li>
-        <li data-why="The numerator 9x + 9 is -9 at x = -2. It is 0 at x = -1, not at x = -2.">The numerator is 0 at x = -2</li>
-        <li data-why="The factor (x - 1) gives the asymptote at x = 1, where the curve goes down on the left and up on the right. It does not decide what happens at x = -2.">There is a factor (x - 1) in the denominator</li>
+        <li data-correct>(x - 3) is squared, so the denominator keeps the same sign on both sides of x = 3</li>
+        <li data-why="The numerator is the number 4, which is never 0. A numerator of 0 would make the fraction 0, not large.">The numerator is 0 at x = 3</li>
+        <li data-why="The factor (x + 1) gives the asymptote at x = -1, where the curve goes down on the left and up on the right. It does not decide what happens at x = 3.">There is a factor (x + 1) in the denominator</li>
       </ul>
-      <ol class="ladder"><li>Think about the sign of {m:(x+2)^2} on the left of {m:x=-2} and on the right of it.</li></ol>
-      <div class="solution"><p>The square {m:(x+2)^2} is positive on both sides of {m:x=-2}. The numerator and the factor {m:(x-1)} have fixed signs there, so the fraction has the same sign on both sides. Near {m:x=-2} it is {m:frac(-9, -3*(x+2)^2)}, which is positive and large.</p></div>
+      <ol class="ladder"><li>Think about the sign of {m:(x-3)^2} on the left of {m:x=3} and on the right of it.</li></ol>
+      <div class="solution"><p>The square {m:(x-3)^2} is positive on both sides of {m:x=3}. The numerator 4 and the factor {m:(x+1)} are positive near {m:x=3}, so the fraction is positive on both sides. Near {m:x=3} it is close to {m:frac(4, 4(x-3)^2)}, which is positive and large.</p></div>
     </div>
   </div>
 </section>
@@ -787,10 +790,10 @@
     <table class="data">
       <thead><tr><th scope="col">The denominator is</th><th scope="col">Write</th></tr></thead>
       <tbody>
-        <tr><th scope="row">two different factors, {m:(x-a)(x-b)}</th><td>{m:frac(A, x-a)+frac(B, x-b)}</td></tr>
-        <tr><th scope="row">three different factors, {m:(x-a)(x-b)(x-c)}</th><td>{m:frac(A, x-a)+frac(B, x-b)+frac(C, x-c)}</td></tr>
-        <tr><th scope="row">a repeated factor, {m:(x-a)(x-b)^2}</th><td>{m:frac(A, x-a)+frac(B, x-b)+frac(C, (x-b)^2)}</td></tr>
-        <tr><th scope="row">a square, {m:(x-a)^2}</th><td>{m:frac(A, x-a)+frac(B, (x-a)^2)}</td></tr>
+        <tr><th scope="row">two different factors, {m:(x-p)(x-q)}</th><td>{m:frac(A, x-p)+frac(B, x-q)}</td></tr>
+        <tr><th scope="row">three different factors, {m:(x-p)(x-q)(x-r)}</th><td>{m:frac(A, x-p)+frac(B, x-q)+frac(C, x-r)}</td></tr>
+        <tr><th scope="row">a repeated factor, {m:(x-p)(x-q)^2}</th><td>{m:frac(A, x-p)+frac(B, x-q)+frac(C, (x-q)^2)}</td></tr>
+        <tr><th scope="row">a square, {m:(x-p)^2}</th><td>{m:frac(A, x-p)+frac(B, (x-p)^2)}</td></tr>
       </tbody>
     </table>
     <p>The denominator may be given as a quadratic or a cubic that is multiplied out. Then you factorise it first. For a quadratic, use the methods of <a href="quadratics.html">Quadratics</a>. For a cubic, use the factor theorem.</p>
@@ -842,13 +845,15 @@
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(7x+1, x^2-x-2)=frac(5, x-2)+frac(2, x+1)}. Check with {m:x=0}: the left side is {m:frac(1, -2)=-frac(1, 2)}. The right side is {m:-frac(5, 2)+2=-frac(1, 2)}.</p></details>
     </div>
     <h3>Extra: when the numerator is as big as the denominator</h3>
-    <p><b>[Extra]</b> None of the four specifications this course follows (AQA, Edexcel, OCR and MEI) states this idea. You never need it for the lessons above. In every partial fractions question so far, the numerator had a lower {term:degree} than the denominator. When the numerator has the same degree as the denominator or a higher one, the fraction is an {term:improper-algebraic-fraction|improper algebraic fraction}. Divide first. This is like the division in <a href="polynomials.html">Polynomials and the factor theorem</a>, but here you divide by a quadratic. That gives a whole part and a remainder with a lower degree. Then split the remainder.</p>
+    <p><b>[Extra]</b> None of the four specifications this course follows (AQA, Edexcel, OCR and MEI) states this idea. You never need it for the lessons above. In every partial fractions question so far, the numerator had a lower {term:degree} than the denominator. When the numerator has the same degree as the denominator or a higher one, the fraction is an {term:improper-algebraic-fraction|improper algebraic fraction}. Divide first. This is like the division in <a href="polynomials.html">Polynomials and the factor theorem</a>, but here you divide by a quadratic. That gives a {term:quotient|quotient} and a remainder with a lower degree than the denominator. When you divide by a quadratic, the remainder can have an x term. Then split the remainder.</p>
     <div class="worked">
       <h3>Worked example: [Extra] an improper fraction</h3>
       <p>Write {m:frac(x^2+4x+1, (x-1)(x+2))} in the form {m:1+frac(A, x-1)+frac(B, x+2)}.</p>
       <ol class="steps">
         <li>Multiply out the denominator: {m:(x-1)(x+2)=x^2+x-2}. The numerator and the denominator both have degree 2.</li>
-        <li>Divide: {m:x^2+4x+1=1*(x^2+x-2)+(3x+3)}. So the fraction is {m:1+frac(3x+3, (x-1)(x+2))}.</li>
+        <li>Divide the highest power of the numerator, {m:x^2}, by the highest power of the denominator, {m:x^2}. This gives 1, the quotient.</li>
+        <li>Multiply: {m:1*(x^2+x-2)}. Subtract: {m:(x^2+4x+1)-(x^2+x-2)=3x+3}. This has a lower degree than the denominator, so stop. The remainder is {m:3x+3}.</li>
+        <li>So {m:x^2+4x+1=1*(x^2+x-2)+(3x+3)}, and the fraction is {m:1+frac(3x+3, (x-1)(x+2))}.</li>
         <li>Split the remainder: {m:3x+3=A(x+2)+B(x-1)}. Put {m:x=1}: {m:6=3A}, so {m:A=2}. Put {m:x=-2}: {m:-3=-3B}, so {m:B=1}.</li>
       </ol>
       <p>The answer is {m:1+frac(2, x-1)+frac(1, x+2)}. Check with {m:x=0}: the left side is {m:frac(1, -2)=-frac(1, 2)}. The right side is {m:1-2+frac(1, 2)=-frac(1, 2)}.</p>
@@ -863,7 +868,7 @@
       <p class="qtext">Before you can write {m:frac(4x+3, x^2-x-6)} in partial fractions, what must you do first?</p>
       <ul class="options">
         <li data-correct>Factorise the denominator into straight-line factors</li>
-        <li data-why="The numerator has a lower degree than the denominator, so there is no whole part to take out. Dividing gives the same fraction back.">Divide the numerator by the denominator</li>
+        <li data-why="The numerator has a lower degree than the denominator, so the quotient is 0 and there is nothing to take out. Dividing gives the same fraction back.">Divide the numerator by the denominator</li>
         <li data-why="The denominator is already multiplied out. The form needs its factors, so expanding takes you the wrong way.">Expand the denominator</li>
       </ul>
       <ol class="ladder"><li>The form of the partial fractions depends on the factors of the denominator.</li></ol>
@@ -879,14 +884,14 @@
       <div class="solution"><p>{m:x^2+x-12=(x+4)(x-3)}. So {m:5x+6=A(x-3)+B(x+4)}. Put {m:x=-4}: {m:-14=-7A}, so {m:A=2}. Put {m:x=3}: {m:21=7B}, so {m:B=3}. The answer is {m:frac(2, x+4)+frac(3, x-3)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The fraction {m:frac(5x+1, (x-1)(x+2))} has the value {m:-frac(1, 2)} at {m:x=0}. A student writes it as {m:frac(2, x-1)+frac(4, x+2)}. What does putting {m:x=0} into the student's answer show?</p>
+      <p class="qtext">The fraction {m:frac(4x+5, (x-1)(x+2))} has the value {m:-frac(5, 2)} at {m:x=0}. A student writes it as {m:frac(3, x-1)+frac(2, x+2)}. What does putting {m:x=0} into the student's answer show?</p>
       <ul class="options">
-        <li data-correct>It gives 0, not -1/2, so the answer is wrong</li>
-        <li data-why="Put x = 0 into the student's answer: 2/(0 - 1) = -2 and 4/(0 + 2) = 2. They add to 0, not to -1/2.">It gives -1/2, so the answer is right</li>
-        <li data-why="A check at one value can find a mistake: when the two results differ, the answer is wrong. What one value cannot do alone is prove an answer is right.">It gives 0, and a check at one value can never find a mistake</li>
+        <li data-correct>It gives -2, not -5/2, so the answer is wrong</li>
+        <li data-why="Put x = 0 into the student's answer: 3/(0 - 1) = -3 and 2/(0 + 2) = 1. They add to -2, not to -5/2.">It gives -5/2, so the answer is right</li>
+        <li data-why="A check at one value can find a mistake: when the two results differ, the answer is wrong. What one value cannot do alone is prove an answer is right.">It gives -2, and a check at one value can never find a mistake</li>
       </ul>
-      <ol class="ladder"><li>Work out {m:frac(2, 0-1)} and {m:frac(4, 0+2)}, and add them.</li><li>Compare the result with the value of the original fraction.</li></ol>
-      <div class="solution"><p>{m:frac(2, -1)+frac(4, 2)=-2+2=0}. The original is {m:-frac(1, 2)}, so the values differ and the answer is wrong. The correct B is 3.</p></div>
+      <ol class="ladder"><li>Work out {m:frac(3, 0-1)} and {m:frac(2, 0+2)}, and add them.</li><li>Compare the result with the value of the original fraction.</li></ol>
+      <div class="solution"><p>{m:frac(3, -1)+frac(2, 2)=-3+1=-2}. The original is {m:-frac(5, 2)}, so the values differ and the answer is wrong. Putting {m:x=-2} in {m:4x+5=A(x+2)+B(x-1)} gives {m:-3=-3B}, so the correct B is 1.</p></div>
     </div>
     <div class="q" data-answers="A=2,B=3;A=2, B=3;(2,3)" data-mode="exact">
       <p class="qtext">Write {m:frac(2x+7, x^2+4x+4)} as {m:frac(A, x+2)+frac(B, (x+2)^2)}. Find A and B. Type A and B in that order, like A=3, B=4.</p>
@@ -905,20 +910,20 @@
       <div class="solution"><p>Left side: {m:frac(6, 4*(-3))=-frac(1, 2)}. Right side: {m:frac(2, 4)+frac(B, -3)=frac(1, 2)-frac(B, 3)}. So {m:-frac(1, 2)=frac(1, 2)-frac(B, 3)}, which gives {m:frac(B, 3)=1} and {m:B=3}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">[Extra] Divide {m:x^2+4x+1} by {m:x^2+x-2}. The quotient is a number. Type only the number.</p>
+      <p class="qtext">[Extra] Divide {m:x^2+3x-7} by {m:x^2-x-2}. The quotient is a number. Type only the number.</p>
       <ol class="ladder"><li>Divide the highest power of the numerator by the highest power of the denominator.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That is the number in front of x in the numerator. The quotient is how many times the whole denominator goes into the numerator. Compare the {m:x^2} terms.</li>
+        <li data-if="3">That is the number in front of x in the numerator. The quotient is how many times the whole denominator goes into the numerator. Compare the {m:x^2} terms.</li>
       </ul>
-      <div class="solution"><p>{m:x^2+4x+1=1*(x^2+x-2)+(3x+3)}. The quotient is 1 and the remainder is {m:3x+3}.</p></div>
+      <div class="solution"><p>{m:x^2} divided by {m:x^2} is 1. Subtract: {m:(x^2+3x-7)-(x^2-x-2)=4x-5}. So {m:x^2+3x-7=1*(x^2-x-2)+(4x-5)}. The quotient is 1 and the remainder is {m:4x-5}.</p></div>
     </div>
-    <div class="q" data-answers="A=2,B=1;A=2, B=1;(2,1)" data-mode="exact">
-      <p class="qtext">[Extra] Write {m:frac(x^2+4x+1, (x-1)(x+2))} in the form {m:1+frac(A, x-1)+frac(B, x+2)}. Find A and B. Type A and B in that order, like A=3, B=4.</p>
-      <ol class="ladder"><li>Subtract 1 from the fraction. Write the result as one fraction over {m:(x-1)(x+2)}.</li><li>Then find A and B for that fraction.</li></ol>
+    <div class="q" data-answers="A=3,B=1;A=3, B=1;(3,1)" data-mode="exact">
+      <p class="qtext">[Extra] Write {m:frac(x^2+3x-7, (x+1)(x-2))} in the form {m:1+frac(A, x+1)+frac(B, x-2)}. Find A and B. Type A and B in that order, like A=2, B=4.</p>
+      <ol class="ladder"><li>Subtract 1 from the fraction. Write the result as one fraction over {m:(x+1)(x-2)}.</li><li>Then find A and B for that fraction.</li></ol>
       <ul class="wrong">
-        <li data-if="A=3,B=3;A=3, B=3;(3,3)">Those are the numbers in the remainder {m:3x+3}. Use the remainder as the new numerator, and put {m:x=1} and {m:x=-2}.</li>
+        <li data-if="A=4,B=-5;A=4, B=-5;(4,-5)">Those are the numbers in the remainder {m:4x-5}. Use the remainder as the new numerator, and put {m:x=-1} and {m:x=2}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(x^2+4x+1, (x-1)(x+2))-1=frac(x^2+4x+1-x^2-x+2, (x-1)(x+2))=frac(3x+3, (x-1)(x+2))}. Then {m:3x+3=A(x+2)+B(x-1)}. Put {m:x=1}: {m:6=3A}, so {m:A=2}. Put {m:x=-2}: {m:-3=-3B}, so {m:B=1}.</p></div>
+      <div class="solution"><p>{m:(x+1)(x-2)=x^2-x-2}. So {m:frac(x^2+3x-7, (x+1)(x-2))-1} {m:=frac(x^2+3x-7-x^2+x+2, (x+1)(x-2))} {m:=frac(4x-5, (x+1)(x-2))}. Then {m:4x-5=A(x-2)+B(x+1)}. Put {m:x=-1}: {m:-9=-3A}, so {m:A=3}. Put {m:x=2}: {m:3=3B}, so {m:B=1}.</p></div>
     </div>
   </div>
 </section>
@@ -932,8 +937,8 @@
       <div class="flip-side"><h3>Backwards</h3><p>From one fraction to separate fractions. Write the form, multiply through, and find the letters.</p><p>{m:frac(5x+1, (x-1)(x+2))=frac(2, x-1)+frac(3, x+2)}. The same fractions, read the other way.</p></div>
     </div>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the letters to the numerator of the single fraction. For {m:frac(A, x-a)+frac(B, x-b)}, the numerator is {m:A(x-b)+B(x-a)}.</p><p>With {m:A=2}, {m:B=3}, {m:a=1} and {m:b=-2}, the numerator is {m:2(x+2)+3(x-1)=5x+1}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the numerator to the letters. Put {m:x=a} and {m:x=b} into the numerator {m:A(x-b)+B(x-a)}.</p><p>With the numerator {m:5x+1}, putting {m:x=1} gives {m:6=3A}, so {m:A=2}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the letters to the numerator of the single fraction. For {m:frac(A, x-p)+frac(B, x-q)}, the numerator is {m:A(x-q)+B(x-p)}.</p><p>With {m:A=2}, {m:B=3}, {m:p=1} and {m:q=-2}, the numerator is {m:2(x+2)+3(x-1)=5x+1}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the numerator to the letters. Put {m:x=p} and {m:x=q} into the numerator {m:A(x-q)+B(x-p)}.</p><p>With the numerator {m:5x+1}, putting {m:x=1} gives {m:6=3A}, so {m:A=2}.</p></div>
     </div>
     <!-- No figure for this section: the idea is a rewrite, and the figures in lessons 4 to 6 already show the asymptotes that the partial fractions come from. -->
     <div class="worked">
@@ -1093,13 +1098,13 @@
       </ul>
       <div class="solution"><p>The sum is {m:(1-frac(1, 2))+(frac(1, 2)-frac(1, 3))+(frac(1, 3)-frac(1, 4))}. The middle terms cancel in pairs, which leaves {m:1-frac(1, 4)=frac(3, 4)}. Check directly: {m:frac(1, 2)+frac(1, 6)+frac(1, 12)=frac(6+2+1, 12)=frac(9, 12)=frac(3, 4)}.</p></div>
     </div>
-    <div class="q" data-answers="8" data-mode="value">
-      <p class="qtext">The curve {m:y=frac(x^3+2x^2, x)} is defined for {m:x != 0}. Simplify the fraction, then find the gradient of the curve at {m:x=3}. Type only the number.</p>
-      <ol class="ladder"><li>Factorise the numerator, and cancel the factor x.</li><li>Differentiate what is left, using the rule for a power of x. See <a href="differentiation-basics.html">Differentiation from first principles</a>.</li></ol>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Solve {m:frac(x^2+2x, x^2-4)=3}. Type only the number.</p>
+      <ol class="ladder"><li>Factorise the numerator and the denominator, and cancel the common factor. Note the values of x where the original has no value.</li><li>Multiply both sides of the simplified equation by its denominator, and solve.</li></ol>
       <ul class="wrong">
-        <li data-if="15">That is the value of y at {m:x=3}, not the gradient. The gradient is the value of {m:frac(dy, dx)}.</li>
+        <li data-if="-2 or 3;3 or -2">The value {m:x=-2} makes the denominator {m:x^2-4} equal to 0, so the fraction has no value there. Reject it.</li>
       </ul>
-      <div class="solution"><p>{m:frac(x^3+2x^2, x)=frac(x^2(x+2), x)=x^2+2x}, for {m:x != 0}. So {m:frac(dy, dx)=2x+2}. At {m:x=3}, the gradient is {m:2*3+2=8}.</p></div>
+      <div class="solution"><p>{m:frac(x^2+2x, x^2-4)=frac(x(x+2), (x-2)(x+2))=frac(x, x-2)}, for {m:x != 2} and {m:x != -2}. So {m:frac(x, x-2)=3}. Multiply by {m:x-2}: {m:x=3x-6}, so {m:x=3}. This is not an excluded value. Check: {m:frac(9+6, 9-4)=frac(15, 5)=3}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The fraction {m:frac(x+2, x^2-4)} simplifies to {m:frac(1, x-2)}. Why is this true only for {m:x != 2} and {m:x != -2}?</p>
@@ -1167,14 +1172,47 @@
         </ul>
       </div>
     </div>
+    <div class="q" data-answers="-2 or 3" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] Solve {m:frac(3, x-1)-frac(2, x+1)=1}. Type them like 1 or 5.</p>
+      <ol class="ladder"><li>Multiply every term by {m:(x-1)(x+1)}, the 1 on the right as well.</li><li>Put brackets round the second part before you subtract. Then collect everything on one side and factorise the quadratic.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">You did not multiply the 1 on the right by {m:(x-1)(x+1)}. Every term must be multiplied, so the right side is {m:x^2-1}.</li>
+        <li data-if="-1 or 2;2 or -1">Check the sign of the second part. {m:-2(x-1)} gives {m:-2x+2}, not {m:-2x-2}. Also, {m:x=-1} makes a denominator 0, so it could never be an answer.</li>
+      </ul>
+      <div class="solution">
+        <p>Multiply every term by {m:(x-1)(x+1)}: {m:3(x+1)-2(x-1)=(x-1)(x+1)}. The left side is {m:3x+3-2x+2=x+5}. The right side is {m:x^2-1}. So {m:x^2-x-6=0}, which is {m:(x-3)(x+2)=0}. So {m:x=3} or {m:x=-2}. Neither makes a denominator 0, so both are answers. Check {m:x=3}: {m:frac(3, 2)-frac(2, 4)=1}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for multiplying every term by {m:(x-1)(x+1)}</li>
+          <li><b>M1</b> for a correct quadratic, {m:x^2-x-6=0}</li>
+          <li><b>A1</b> for {m:x=3}</li>
+          <li><b>A1</b> for {m:x=-2}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="ln3;ln(3)" data-mode="exact" data-marks="3">
+      <p class="qtext">[3 marks] Solve {m:frac(3, e^x-1)-frac(2, e^x+1)=1}. Give the exact answer, like ln5. <span class="uses"><b>Also uses:</b> <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
+      <ol class="ladder"><li>Write u for {m:e^x}. The equation becomes {m:frac(3, u-1)-frac(2, u+1)=1}, the equation in the question above with u in place of x.</li><li>That gives two values of u. Which of them can {m:e^x} be? A power of e is always positive.</li><li>Take the natural logarithm of both sides of the one that is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">3 is the value of {m:e^x}, not of x. Take the natural logarithm of both sides of {m:e^x=3}.</li>
+        <li data-if="-2 or 3;3 or -2">Those are the values of {m:e^x}, not of x. Also, {m:e^x} is always positive, so {m:e^x=-2} has no solution.</li>
+      </ul>
+      <div class="solution">
+        <p>Write u for {m:e^x}. The equation is {m:frac(3, u-1)-frac(2, u+1)=1}. Multiply every term by {m:(u-1)(u+1)}: {m:3(u+1)-2(u-1)=u^2-1}. So {m:u^2-u-6=0}, which is {m:(u-3)(u+2)=0}. So {m:e^x=3} or {m:e^x=-2}. A power of e is always positive, so {m:e^x=-2} has no solution. From {m:e^x=3}, {m:x=ln 3}. Check: {m:e^x-1=2} and {m:e^x+1=4}, and {m:frac(3, 2)-frac(2, 4)=1}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for writing u for {m:e^x} and solving to {m:u=3} or {m:u=-2}</li>
+          <li><b>B1</b> for rejecting {m:e^x=-2}, because {m:e^x} is always positive</li>
+          <li><b>A1</b> for {m:x=ln 3}</li>
+        </ul>
+      </div>
+    </div>
     <div class="q" data-answers="3/2;1.5" data-mode="value" data-marks="4">
-      <p class="qtext">[4 marks] Find {m:int(0, 3) frac(x^2+x-2, x+2) dx}. Type it like 2/5. <span class="uses"><b>Also uses:</b> <a href="integration-basics.html">Integration as reverse differentiation</a>.</span></p>
-      <ol class="ladder"><li>Factorise the numerator, and simplify the fraction before you integrate.</li><li>The denominator is 0 at {m:x=-2}. Is that value between 0 and 3?</li></ol>
+      <p class="qtext">[4 marks] Find {m:int(0, 3) frac(x^2+x-2, x+2) dx}. Type it like 2/5. <span class="uses"><b>Also uses:</b> <a href="definite-integrals.html">Definite integrals and area</a>.</span></p>
+      <ol class="ladder"><li>Factorise the numerator, and simplify the fraction before you integrate.</li><li>The denominator is 0 at {m:x=-2}. Is that value between 0 and 3?</li><li>Integrate the simpler expression term by term. Then put in 3, put in 0, and subtract.</li></ol>
       <ul class="wrong">
         <li data-if="9/2;4.5">You left out the {m:-x} term when you integrated. The integral of {m:x-1} is {m:frac(x^2, 2)-x}.</li>
       </ul>
       <div class="solution">
-        <p>{m:x^2+x-2=(x-1)(x+2)}, so {m:frac(x^2+x-2, x+2)=x-1} for {m:x != -2}. The value {m:x=-2} is outside the interval from 0 to 3, so the integrand is defined throughout. The integral of {m:x-1} is {m:frac(x^2, 2)-x}. At {m:x=3} it is {m:frac(9, 2)-3=frac(3, 2)}. At {m:x=0} it is 0. So the answer is {m:frac(3, 2)}.</p>
+        <p>{m:x^2+x-2=(x-1)(x+2)}, so {m:frac(x^2+x-2, x+2)=x-1} for {m:x != -2}. The value {m:x=-2} is outside the interval from 0 to 3, so the fraction has a value everywhere from 0 to 3. The integral of {m:x-1} is {m:frac(x^2, 2)-x}. At {m:x=3} it is {m:frac(9, 2)-3=frac(3, 2)}. At {m:x=0} it is 0. So the answer is {m:frac(3, 2)}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for factorising the numerator and cancelling</li>
           <li><b>A1</b> for {m:x-1}</li>
@@ -1198,24 +1236,22 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="3ln(4/3);ln(64/27);ln(4/3)*3;ln(4/3)3;3*ln(4/3)" data-mode="value" data-marks="6">
-      <p class="qtext">[6 marks] Find {m:int(0, 1) frac(3, (x+1)(x+2)) dx}. Give the exact value as a single logarithm like 2ln(5/2). <span class="uses"><b>Also uses:</b> <a href="definite-integrals.html">Definite integrals and area</a>.</span></p>
-      <ol class="ladder"><li>Write {m:frac(3, (x+1)(x+2))} as {m:frac(A, x+1)+frac(B, x+2)}. Put in the value of x that makes each bracket 0 to find A and B.</li><li>Integrate each part. The integral of {m:frac(1, x+a)} is {m:ln abs(x+a)}, and the numbers in front stay in front. Put in both limits, then combine the logarithms.</li></ol>
+    <div class="q" data-answers="1/(x-1)+2/(x-3)-3/(x+2);2/(x-3)+1/(x-1)-3/(x+2);1/(x-1)-3/(x+2)+2/(x-3);-3/(x+2)+1/(x-1)+2/(x-3);2/(x-3)-3/(x+2)+1/(x-1);-3/(x+2)+2/(x-3)+1/(x-1)" data-mode="exact" data-marks="6">
+      <p class="qtext">[6 marks] Show that {m:(x-1)} is a factor of {m:x^3-2x^2-5x+6}. Hence write {m:frac(13x-19, x^3-2x^2-5x+6)} in partial fractions. Type it like 1/(x+1)+2/(x+2)-3/(x+3).</p>
+      <ol class="ladder"><li>Put {m:x=1} into the cubic. Then divide the cubic by {m:(x-1)} and factorise the quadratic you get.</li><li>Write the form for three different factors, multiply through, and put in the three values of x that make a factor 0.</li><li>Check that A, B and C add to 0.</li></ol>
       <ul class="wrong">
-        <li data-if="3ln4-3ln3;3(ln4-ln3);6ln2-3ln3;3(2ln2-ln3)">That value is right, but it is not a single logarithm. Use the log laws to combine it, like 2ln(5/2).</li>
-        <li data-if="-3ln(4/3);3ln(3/4);ln(27/64);-3ln4+3ln3;3ln3-3ln4">Your answer is negative, but the integrand is positive on the interval, so the area must be positive. Check the signs of A and B, and that you took the value at 1 minus the value at 0.</li>
-        <li data-if="ln(4/3);ln4-ln3;2ln2-ln3">You left out the factor 3. The numerator is 3, so A and B are each 3 times as big as for a numerator of 1.</li>
-        <li data-if="3ln3;ln27">You added the two logarithms. The fractions are {m:frac(3, x+1)} and {m:-frac(3, x+2)}: the second one is subtracted.</li>
+        <li data-if="1/(x-1)+2/(x-3)+3/(x+2)">Check the sign of C. At {m:x=-2} the equation is {m:-45=C*(-3)(-5)}, and {m:(-3)(-5)} is positive, so C is negative.</li>
+        <li data-if="-1/(x-1)+2/(x-3)-3/(x+2)">Check the sign of A. At {m:x=1} the equation is {m:-6=A*(-2)(3)}, and a negative divided by a negative is positive.</li>
       </ul>
       <div class="solution">
-        <p>{m:3=A(x+2)+B(x+1)}. Put {m:x=-1}: {m:3=A}. Put {m:x=-2}: {m:3=-B}, so {m:B=-3}. So {m:frac(3, (x+1)(x+2))=frac(3, x+1)-frac(3, x+2)}. The integral is {m:3ln(x+1)-3ln(x+2)=3ln(frac(x+1, x+2))}. At {m:x=1} this is {m:3ln(frac(2, 3))}. At {m:x=0} it is {m:3ln(frac(1, 2))}. Subtract: {m:3ln(frac(2, 3))-3ln(frac(1, 2))=3ln(frac(2, 3)*2)=3ln(frac(4, 3))}.</p>
+        <p>{m:1-2-5+6=0}, so {m:(x-1)} is a factor. Dividing gives {m:x^3-2x^2-5x+6=(x-1)(x^2-x-6)=(x-1)(x-3)(x+2)}. Write {m:frac(A, x-1)+frac(B, x-3)+frac(C, x+2)}. Multiply through: {m:13x-19=A(x-3)(x+2)+B(x-1)(x+2)+C(x-1)(x-3)}. Put {m:x=1}: {m:-6=A*(-2)(3)=-6A}, so {m:A=1}. Put {m:x=3}: {m:20=B*(2)(5)=10B}, so {m:B=2}. Put {m:x=-2}: {m:-45=C*(-3)(-5)=15C}, so {m:C=-3}. Check: {m:1+2-3=0}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:frac(A, x+1)+frac(B, x+2)} and a method for A and B</li>
-          <li><b>A1</b> for {m:A=3} and {m:B=-3}</li>
-          <li><b>M1</b> for integrating to logarithms</li>
-          <li><b>A1</b> for {m:3ln(x+1)-3ln(x+2)}</li>
-          <li><b>M1</b> for substituting both limits and subtracting</li>
-          <li><b>A1</b> for {m:3ln(frac(4, 3))}</li>
+          <li><b>B1</b> for showing that the cubic is 0 at {m:x=1}</li>
+          <li><b>M1</b> for dividing by {m:(x-1)} and factorising to {m:(x-1)(x-3)(x+2)}</li>
+          <li><b>M1</b> for the form with three fractions</li>
+          <li><b>M1</b> for multiplying through and substituting</li>
+          <li><b>A1</b> for two of A, B and C</li>
+          <li><b>A1</b> for {m:frac(1, x-1)+frac(2, x-3)-frac(3, x+2)}</li>
         </ul>
       </div>
     </div>
@@ -1229,10 +1265,10 @@
       <li><b>Why you cancel factors and not terms.</b> The fraction {m:frac(a*b, a*c)} equals {m:frac(b, c)} when a is not 0, because dividing the numerator and the denominator by the same non-zero number does not change the value. A term that is added, as in {m:frac(a+b, a+c)}, is not a multiplier of the whole numerator, so it cannot be divided out.</li>
       <li><b>Why the excluded values stay.</b> A fraction with the denominator 0 has no value. After cancelling, the new fraction may have a value where the old one did not. The two fractions agree only where the old one has a value.</li>
       <li><b>Why a common denominator is needed.</b> You can add parts only when they are measured in the same unit. Thirds and quarters are different units. Twelfths measure both. The same is true of {m:frac(1, x-1)} and {m:frac(1, x+2)}.</li>
-      <li><b>Why dividing is multiplying.</b> Dividing by a number d means multiplying by {m:frac(1, d)}, because {m:frac(1, d)*d=1}. The reciprocal of {m:frac(r, s)} is {m:frac(s, r)}, because {m:frac(r, s)*frac(s, r)=1}, when r and s are not 0.</li>
+      <li><b>Why dividing is multiplying.</b> Dividing by a number d means multiplying by {m:frac(1, d)}, because {m:frac(1, d)*d=1}. The reciprocal of {m:frac(c, d)} is {m:frac(d, c)}, because {m:frac(c, d)*frac(d, c)=1}, when c and d are not 0.</li>
       <li><b>Why you may put in the value that makes a bracket 0.</b> After you multiply through, no fractions are left. Both sides are polynomials in x. They are equal for every x that does not make a denominator 0, which is infinitely many values. Two polynomials that agree at infinitely many values are the same polynomial. So they agree at every x, including the values that make a denominator 0. That is why the substitution is allowed, even though the original fraction has no value there.</li>
       <li><b>Why a repeated factor needs two fractions.</b> The denominators {m:(x+1)} and {m:(x+1)^2} are different. A fraction such as {m:frac(2x+5, (x+1)^2)} needs both {m:frac(A, x+1)} and {m:frac(B, (x+1)^2)}. Multiplying {m:frac(A, x+1)} by {m:(x+1)^2} gives {m:A(x+1)}, which has an x in it. Without that fraction, the numerator could not have an x term.</li>
-      <li><b>Why A + B + C = 0.</b> The factors are {m:(x-a)}, {m:(x-b)} and {m:(x-c)}. The numerator of the identity is {m:A(x-b)(x-c)+B(x-a)(x-c)+C(x-a)(x-b)}. Its {m:x^2} terms add to {m:(A+B+C)x^2}. The left side is a number or a multiple of x plus a number, so it has no {m:x^2} term, and {m:A+B+C=0}.</li>
+      <li><b>Why A + B + C = 0.</b> The factors are {m:(x-p)}, {m:(x-q)} and {m:(x-r)}. The right side of the identity is {m:A(x-q)(x-r)+B(x-p)(x-r)+C(x-p)(x-q)}. Its {m:x^2} terms add to {m:(A+B+C)x^2}. The left side is a number or a multiple of x plus a number, so it has no {m:x^2} term, and {m:A+B+C=0}.</li>
       <li><b>Why each factor gives an asymptote.</b> As x gets close to a value that makes one factor of the denominator 0, the denominator gets close to 0. When the numerator is not 0 at that value, the fraction becomes very large, positive or negative. That is why each factor has its own dashed line in the figures, and its own partial fraction.</li>
     </ul>
     <h2>Common traps</h2>
@@ -1243,14 +1279,14 @@
       <li>Not changing every sign when you subtract. Put brackets round the whole numerator of the second fraction.</li>
       <li>Using {m:(x+1)^3} as the common denominator of {m:frac(2, x+1)} and {m:frac(3, (x+1)^2)}. The lowest common denominator uses the highest power once.</li>
       <li>Writing {m:frac(1, (x-1)(x+2))} as {m:frac(1, x-1)+frac(1, x+2)}. The numerators A and B must be found, and here they are {m:frac(1, 3)} and {m:-frac(1, 3)}.</li>
-      <li>Putting in {m:x=-a} for a factor {m:(x-a)}. The value that makes {m:(x-a)} zero is {m:x=a}.</li>
+      <li>Putting in {m:x=-p} for a factor {m:(x-p)}. The value that makes {m:(x-p)} zero is {m:x=p}.</li>
       <li>For a factor such as {m:(2x-1)}, putting in {m:x=1}. The value that makes it 0 is {m:x=frac(1, 2)}.</li>
       <li>Leaving out a fraction for a repeated factor. {m:(x+2)^2} needs both {m:frac(B, x+2)} and {m:frac(C, (x+2)^2)}.</li>
       <li>Not checking. Put {m:x=0}, or another value that is allowed, into both sides. A difference shows a mistake.</li>
       <li>Trying to split a denominator that does not factorise into straight lines, such as {m:x^2+2x+5}. This page does not cover it.</li>
     </ul>
     <h2>Where this goes next</h2>
-    <p>This page gave you a tool, and later topics use it. In Binomial expansion (fractional and negative powers), you split a fraction into pieces such as {m:frac(A, x-a)} and expand each piece as a series. In Integrating with partial fractions, each piece integrates on its own, and many give a logarithm. In Further Pure, the same splitting turns a sum such as {m:frac(1, 1*2)+frac(1, 2*3)+frac(1, 3*4)}, and so on, into terms that cancel in pairs. This is called the method of differences. At university, partial fractions are used to integrate rational functions in general, including denominators with a quadratic factor that does not split, and to undo the Laplace transform when solving differential equations.</p>
+    <p>This page gave you a tool, and later topics use it. In Binomial expansion (fractional and negative powers), you split a fraction into pieces such as {m:frac(A, x-p)} and expand each piece as a series. In Integrating with partial fractions, each piece integrates on its own, and many give a logarithm. In Further Pure, the same splitting turns a sum such as {m:frac(1, 1*2)+frac(1, 2*3)+frac(1, 3*4)}, and so on, into terms that cancel in pairs. This is called the method of differences. At university, partial fractions are used to integrate rational functions in general, including denominators with a quadratic factor that does not split, and to undo the Laplace transform when solving differential equations.</p>
   </div>
 </section>
 

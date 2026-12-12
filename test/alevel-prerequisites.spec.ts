@@ -12,8 +12,6 @@ type Topic = { id: string; year: number; status: string; needs: string[] };
 
 // 'page->linked page': why that link is allowed even though the linked topic is not a prerequisite.
 const ALLOWED_OUTSIDE_LINKS: Record<string, string> = {
-  'algebraic-fractions->differentiation-basics':
-    'a hint in the one mixed question on the page, which uses the power rule from Year 1 that every student has met',
   'trig-reciprocal-inverse->radians':
     'a signpost for a student who has not yet met radians; the page itself needs only 180 degrees = pi radians',
   'integration-standard->trapezium-rule':

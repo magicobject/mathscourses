@@ -107,7 +107,7 @@ const CHECKS: Check[] = [
   // 1. vectors and column vectors
   { find: 'Write the vector a shown as a column vector', answer: pair([4 - 1, 1 - 5]), slips: [{ value: pair([-(4 - 1), -(1 - 5)]), says: /opposite direction, from the head/ }, { value: pair([4 - 1, Math.abs(1 - 5)]), says: /goes down/ }] },
   { find: 'Write col(-5, 2) in i, j notation', answer: ij([-5, 2]), slips: [{ value: ij([5, 2]), says: /negative/ }, { value: ij([2, -5]), says: /swapped/ }] },
-  { find: 'starts at (2, -1). It moves by col(-3, 4)', answer: pair(add([2, -1], [-3, 4])), slips: [{ value: pair(sub([2, -1], [-3, 4])), says: /subtracted the vector/ }, { value: pair([-3, 4]), says: /the vector itself/ }] },
+  { find: 'starts at (4, -3). It moves by col(-6, 5)', answer: pair(add([4, -3], [-6, 5])), slips: [{ value: pair(sub([4, -3], [-6, 5])), says: /subtracted the vector/ }, { value: pair([-6, 5]), says: /the vector itself/ }] },
   { find: 'Write -p in i, j notation', answer: ij(mul(-1, [7, -3])), slips: [{ value: ij([-7, -3]), says: /i part only/ }, { value: ij([7, 3]), says: /j part only/ }] },
   { find: 'The vector from P to Q is 3i + 2j', answer: pair(add([1, 1], [3, 2])), slips: [{ value: pair([3, 2]), says: /the vector, not the point/ }, { value: pair(sub([1, 1], [3, 2])), says: /subtracted/ }] },
   // 2. adding, subtracting, multiplying
@@ -137,24 +137,24 @@ const CHECKS: Check[] = [
   { find: 'Write vec(OM) in terms of a and b', answer: combo(add([1, 0], mul(0.5, sub([0, 1], [1, 0]))), ['a', 'b']), slips: [{ value: combo(mul(0.5, sub([0, 1], [1, 0])), ['a', 'b']), says: /AM/ }, { value: combo(add([1, 0], [0, 1]), ['a', 'b']), says: /full sum/ }] },
   { find: 'Find vec(AC) in terms of a and c', answer: combo(sub([0, 1], [1, 0]), ['a', 'c']), slips: [{ value: combo(sub([1, 0], [0, 1]), ['a', 'c']), says: /CA/ }, { value: combo(add([1, 0], [0, 1]), ['a', 'c']), says: /OB/ }] },
   { find: 'AP : PB = 1 : 3', answer: combo(add([1, 0], mul(1 / 4, sub([0, 1], [1, 0]))), ['a', 'b']), slips: [{ value: combo(add([1, 0], mul(3 / 4, sub([0, 1], [1, 0]))), ['a', 'b']), says: /3 parts with/ }, { value: combo(add([1, 0], mul(1 / 3, sub([0, 1], [1, 0]))), ['a', 'b']), says: /one third/ }] },
-  { find: 'C (7, k) are collinear', answer: String(collinearY([1, 2], [3, 3], 7)), slips: [{ value: String(collinearY([1, 2], [3, 3], 7) - 2), says: /bottom number/ }] },
+  { find: 'C (7, t) are collinear', answer: String(collinearY([1, 2], [3, 3], 7)), slips: [{ value: String(collinearY([1, 2], [3, 3], 7) - 2), says: /bottom number/ }] },
   { find: 'vec(OA) = 2a and vec(OB) = 3b', answer: combo(sub(mul(3, [0, 1]), mul(2, [1, 0])), ['a', 'b']), slips: [{ value: combo(sub(mul(2, [1, 0]), mul(3, [0, 1])), ['a', 'b']), says: /BA/ }, { value: combo(sub(mul(3, [0, 1]), [1, 0]), ['a', 'b']), says: /took away/ }] },
   { find: 'Find vec(AC) in terms of p and q', answer: combo(add([1, 0], [0, 1]), ['p', 'q']), slips: [{ value: combo(sub([1, 0], [0, 1]), ['p', 'q']), says: /DB/ }] },
   { find: 'k times vec(AB)', answer: String(3 / 1), slips: [{ value: coef(1 / 3), says: /other way round/ }, { value: String(6), says: /<b>b<\/b> part of/ }] },
   // flip
   { find: 'magnitude 12 and direction 25deg', answer: pair([12 * Math.cos(rad(25)), 12 * Math.sin(rad(25))], 1), slips: [{ value: pair([12 * Math.sin(rad(25)), 12 * Math.cos(rad(25))], 1), says: /swapped/ }] },
   { find: 'magnitude 7 and direction 140deg', answer: ij([7 * Math.cos(rad(140)), 7 * Math.sin(rad(140))], 1), slips: [{ value: ij([7 * Math.cos(rad(40)), 7 * Math.sin(rad(40))], 1), says: /acute angle/ }, { value: ij([7 * Math.sin(rad(140)), 7 * Math.cos(rad(140))], 1), says: /swapped/ }] },
-  { find: 'P is the point (-1, 3) and Q is the point (4, -2)', answer: pair(sub([4, -2], [-1, 3])), slips: [{ value: pair(sub([-1, 3], [4, -2])), says: /QP/ }, { value: pair(add([-1, 3], [4, -2])), says: /added the coordinates/ }] },
+  { find: 'P is the point (-2, 5) and Q is the point (4, 1)', answer: pair(sub([4, 1], [-2, 5])), slips: [{ value: pair(sub([-2, 5], [4, 1])), says: /QP/ }, { value: pair(add([-2, 5], [4, 1])), says: /added the coordinates/ }] },
   { find: 'Find the direction of col(-6, 6)', answer: dp(direction([-6, 6]), 1), slips: [{ value: dp(deg(Math.atan(6 / -6)), 1), says: /what the calculator gives/ }, { value: dp(deg(Math.atan(6 / 6)), 1), says: /acute angle in the triangle/ }, { value: dp(direction([-6, -6]), 1), says: /col\(-6, -6\)/ }] },
   // mixed review
   { find: 'find |a + b| to 3 significant figures', answer: sig3(mag(add(A, [-1, 4]))), slips: [{ value: sig3(mag(A) + mag([-1, 4])), says: /added the two magnitudes/ }, { value: sig3(mag(sub(A, [-1, 4]))), says: /You found/ }] },
   { find: 'Find |vec(OM)| to 3 significant figures', answer: sig3(mag(mul(0.5, add([1, 5], [7, -3])))), slips: [{ value: sig3(mag(mul(0.5, sub([7, -3], [1, 5])))), says: /half of/ }] },
   { find: 'unit vector in the direction of col(-8, 6)', answer: unit([-8, 6]), also: [pair(mul(1 / mag([-8, 6]), [-8, 6]), 1)], slips: [{ value: unit14([-8, 6]), says: /8\+6/ }, { value: unit([8, 6]), says: /lost the minus sign/ }] },
-  { find: 'Find the direction of col(-5, -2)', answer: dp(direction([-5, -2]), 1), slips: [{ value: dp(deg(Math.atan(2 / 5)), 1), says: /acute angle/ }, { value: dp(180 - deg(Math.atan(2 / 5)), 1), says: /subtracted/ }] },
-  { find: 'C (5, k) are collinear', answer: String(collinearY([2, 1], [8, 5], 5)), slips: [{ value: String(collinearY([2, 1], [8, 5], 5) - 1), says: /bottom number/ }] },
+  { find: 'Find the direction of col(-4, -7)', answer: dp(direction([-4, -7]), 1), slips: [{ value: dp(deg(Math.atan(7 / 4)), 1), says: /acute angle/ }, { value: dp(180 - deg(Math.atan(7 / 4)), 1), says: /subtracted/ }] },
+  { find: 'C (5, t) are collinear', answer: String(collinearY([2, 1], [8, 5], 5)), slips: [{ value: String(collinearY([2, 1], [8, 5], 5) - 1), says: /bottom number/ }] },
   // exam style
   { find: '|p + 2q|', answer: `sqrt(${Math.round(mag(add([4, -3], mul(2, [1, 2]))) ** 2)})`, slips: [{ value: `sqrt(${Math.round(mag(sub([4, -3], mul(2, [1, 2]))) ** 2)})`, says: /You found/ }, { value: String(6 + 1), says: /added the components/ }] },
-  { find: 'A is the point (-1, 2) and B is the point (9, -3)', answer: pair(add([-1, 2], mul(3 / 5, sub([9, -3], [-1, 2])))), slips: [{ value: pair(add([-1, 2], mul(2 / 5, sub([9, -3], [-1, 2])))), says: /2 parts out of 5/ }, { value: pair(mul(3 / 5, sub([9, -3], [-1, 2]))), says: /the vector/ }] },
+  { find: 'A is the point (2, -5) and B is the point (12, 5)', answer: pair(add([2, -5], mul(3 / 5, sub([12, 5], [2, -5])))), slips: [{ value: pair(add([2, -5], mul(2 / 5, sub([12, 5], [2, -5])))), says: /2 parts out of 5/ }, { value: pair(mul(3 / 5, sub([12, 5], [2, -5]))), says: /the vector/ }] },
   { find: 'Find the angle between p and the positive x-axis', answer: dp(direction([-5, 12]), 1), slips: [{ value: dp(deg(Math.atan(12 / 5)), 1), says: /acute angle/ }, { value: dp(deg(Math.atan(12 / -5)), 1), says: /calculator gives/ }, { value: dp(180 + deg(Math.atan(12 / 5)), 1), says: /added the acute angle/ }] },
   { find: 'Find vec(OM) in terms of a and c', answer: combo(add([1, 0], mul(0.5, [0, 1])), ['a', 'c']), slips: [{ value: combo(add([0, 1], mul(0.5, [1, 0])), ['a', 'c']), says: /midpoint of CB/ }, { value: combo(add([1, 0], [0, 1]), ['a', 'c']), says: /reaches B/ }] },
   { find: 'Show that A, B and C are collinear by finding k', answer: String(kForC), slips: [{ value: '3', says: /in front of <b>b<\/b>/ }, { value: '-2', says: /in front of <b>a<\/b>/ }] },

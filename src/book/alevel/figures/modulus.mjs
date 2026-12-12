@@ -200,7 +200,7 @@ const funcV = (x) => Math.abs(x - 1) - 2; // f(x) = |x - 1| - 2
 const funcLine = (x) => x - 3; // f(x) = x - 3 for x >= 1 (the branch of f on the right of the corner)
 const funcInv = (x) => x + 3;
 const identity = (x) => x;
-const qV = (x) => Math.abs(3 * x + 6); // y = |3x + 6|
+const qV = (x) => Math.abs(3 * x + 9); // y = |3x + 9|
 const meetV = (x) => Math.abs(x - 2);
 const meetL = (x) => (x + 1) / 2;
 
@@ -478,14 +478,14 @@ export const FIGURES = {
   // ---- question figure: find k from the corner ----
   'modulus-q-corner': () => {
     const id = 'modulus-q-corner';
-    const p = sketch(id, { xmin: -5, xmax: 3, ymin: -2, ymax: 9, rows: 1, height: 520 });
+    const p = sketch(id, { xmin: -6, xmax: 2, ymin: -2, ymax: 12, rows: 1, height: 520 });
     keyRow(p, id, 0, 'curve', 'y = |3x + k|');
     draw(p, id, [{ name: 'v', fn: qV }]);
-    mark(p, id, { name: 'corner', x: -2, y: 0, text: '(-2, 0)' });
+    mark(p, id, { name: 'corner', x: -3, y: 0, text: '(-3, 0)' });
     return finish(p, {
       id,
-      title: 'A V-shaped graph with its corner on the x-axis at the marked point (-2, 0)',
-      desc: 'A V-shaped graph above the x-axis. Its corner is the marked point (-2, 0), on the x-axis. The graph crosses the y-axis above the origin. The equation of the graph is y = |3x + k|.',
+      title: 'A V-shaped graph with its corner on the x-axis at the marked point (-3, 0)',
+      desc: 'A V-shaped graph above the x-axis. Its corner is the marked point (-3, 0), on the x-axis. The graph crosses the y-axis above the origin. The equation of the graph is y = |3x + k|.',
     });
   },
 

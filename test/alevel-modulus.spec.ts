@@ -200,7 +200,7 @@ const case1 = (f: (x: number) => number, g: (x: number) => number) => rootsOf((x
 const fWarm = (x: number) => 3 * x - 7;
 const fSq = (x: number) => (x - 1) ** 2 + 2;
 const fAbs3 = (x: number) => A(x + 3) - 6;
-const gfF = (x: number) => 2 * A(x - 3) + 1;
+const gfF = (x: number) => 3 * A(x - 4) - 1;
 const fInvDom = (x: number) => A(x - 2) + 1;
 const fExam = (x: number) => A(x - 3) - 2;
 const intCount = (pred: (n: number) => boolean) => Array.from({ length: 61 }, (_, i) => i - 30).filter(pred).length;
@@ -238,7 +238,7 @@ const CHECKS: Check[] = [
   val('Find the x-coordinate of the corner', String(solve((x) => 2 * x - 8)[0]), [{ value: String(-solve((x) => 2 * x - 8)[0]), says: /changed the sign/ }, { value: String(A(2 * 0 - 8)), says: /y-coordinate where the graph crosses the y-axis/ }]),
   val('Find the y-coordinate of the point where the graph of y=abs(x+7)-3 crosses the y-axis', String(A(0 + 7) - 3), [{ value: String(A(7) + 3), says: /added 3/ }, { value: String(A(7)), says: /left out the -3/ }]),
   val('Find the coordinates of the corner of y=abs(x-5)+1', pt([solve((x) => x - 5)[0], A(0) + 1]), [{ value: pt([-5, 1]), says: /x-5=0 gives x=5/ }, { value: pt([5, 0]), says: /corner of y=abs\(x-5\)/ }]),
-  val('The corner is at (-2, 0). Find k.', String(solve((k) => 3 * -2 + k)[0]), [{ value: String(-solve((k) => 3 * -2 + k)[0]), says: /changed the sign of k/ }, { value: String(-2), says: /x-coordinate of the corner/ }]),
+  val('The corner is at (-3, 0). Find k.', String(solve((k) => 3 * -3 + k)[0]), [{ value: String(-solve((k) => 3 * -3 + k)[0]), says: /changed the sign of k/ }, { value: String(-3), says: /x-coordinate of the corner/ }]),
   val('How many points does the graph of y=abs(2x-5) have on the x-axis', String(solve((x) => A(2 * x - 5)).length), [{ value: '2', says: /cross the x-axis twice/ }]),
   val('The graph of y=abs(x^2-4) crosses the y-axis', String(A(0 ** 2 - 4)), [{ value: String(0 ** 2 - 4), says: /bars then make the answer positive/ }]),
   val('Find f(abs(x)) when x=-3', String(((x: number) => x * x - 2 * x)(A(-3))), [{ value: String(((x: number) => x * x - 2 * x)(-3)), says: /put -3 into f/ }]),
@@ -270,8 +270,8 @@ const CHECKS: Check[] = [
   set('f(x)=abs(x+3)-6 for all real x. Find the range', rangeSet(fAbs3, BIG), rangeString('f(x)', fAbs3, BIG, 'open'), [{ value: rangeString('f(x)', (x) => A(x + 3), BIG, 'open'), says: /range of abs\(x\+3\)/ }, { value: 'f(x)>=6', says: /lost the minus sign/ }, { value: 'f(x)>-6', says: /output -6 is reached/ }]),
   val('Work out f(2)+f(5)', String(A(2 * 2 - 7) + A(2 * 5 - 7)), [{ value: String(2 * 2 - 7 + A(2 * 5 - 7)), says: /left the sign on f\(2\)/ }]),
   inverse('for x >= 2. Find f^(-1)(x)', 'x+1', fInvDom, [2, 2.5, 3.7, 6], [1, 1.5, 2.7, 5], [{ value: 'x-1', fn: (x) => x - 1, says: /f\(x\) without the bars/ }, { value: '3-x', fn: (x) => 3 - x, says: /formula for x < 2/ }]),
-  val('Find fg(-2)', String(A(2 * -2 + 1 - 3)), [{ value: String(2 * A(-2 - 3) + 1), says: /applied f first/ }]),
-  set('Find the range of gf', rangeSet(gfF, BIG), rangeString('gf(x)', gfF, BIG, 'open'), [{ value: rangeString('gf(x)', (x) => A(x - 3), BIG, 'open'), says: /range of f/ }, { value: 'gf(x)>1', says: /output 1 is reached/ }]),
+  val('Find fg(-1)', String(A(3 * -1 - 1 - 4)), [{ value: String(3 * A(-1 - 4) - 1), says: /applied f first/ }]),
+  set('Find the range of gf', rangeSet(gfF, BIG), rangeString('gf(x)', gfF, BIG, 'open'), [{ value: rangeString('gf(x)', (x) => A(x - 4), BIG, 'open'), says: /range of f/ }, { value: 'gf(x)>-1', says: /output -1 is reached/ }]),
   // ----- 8. a modulus on both sides -----
   val('Solve abs(x-1)=abs(x+5)', typedList(solve((x) => A(x - 1) - A(x + 5))), [{ value: String(-solve((x) => A(x - 1) - A(x + 5))[0]), says: /Check the sign/ }]),
   oneOf(['1', '-5'], val('Solve abs(2x+1)=abs(x-4)', typedList(solve((x) => A(2 * x + 1) - A(x - 4))), [{ value: String(solve((x) => A(2 * x + 1) - A(x - 4))[1]), says: /one of the two solutions/ }, { value: String(solve((x) => A(2 * x + 1) - A(x - 4))[0]), says: /one of the two solutions/ }, { value: typedList(solve((x) => A(2 * x + 1) - A(x - 4)).map((r) => -r)), says: /signs the wrong way round/ }])),
@@ -374,8 +374,8 @@ test('students\' usual typings go through the real answer checker', async () => 
   reject('f(x)=abs(x+3)-6 for all real x. Find the range', ['f(x)>-6', 'f(x)>=0', 'x>=-6']);
   accept('for x >= 2. Find f^(-1)(x)', ['x+1', '1+x', 'x + 1', 'y=x+1']);
   reject('for x >= 2. Find f^(-1)(x)', ['x-1', '3-x', 'abs(x)+1']);
-  accept('Find the range of gf', ['gf(x)>=1', 'gf(x) >= 1', 'y>=1', '1<=gf(x)']);
-  reject('Find the range of gf', ['gf(x)>1', 'gf(x)>=0']);
+  accept('Find the range of gf', ['gf(x)>=-1', 'gf(x) >= -1', 'y>=-1', '-1<=gf(x)']);
+  reject('Find the range of gf', ['gf(x)>-1', 'gf(x)>=0', 'gf(x)>=1']);
   accept('Find a and b. Type them as a pair', ['(2,-8)', '2,-8', '(2, -8)', '2 -8', 'a=2, b=-8']);
   reject('Find a and b. Type them as a pair', ['(2,8)', '(-8,2)', '(-2,8)']);
   accept('Solve abs(3-x) > 4', ['x<-1 or x>7', 'x>7 or x<-1', 'x < -1 or x > 7', 'x<-1 or x>7.']);
@@ -500,9 +500,9 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
 });
 
 test('the blanks in every "Now you finish it" are recomputed', () => {
-  const inside = 3 - 8;
+  const inside = 5 - 11;
   const expected = [
-    inside, A(inside), // lesson 1: 3 - 8 = -5, then the modulus 5
+    inside, A(inside), // lesson 1: 5 - 11 = -6, then the modulus 6
     solve((x) => x - 6)[0], 0 - 6, A(0 - 6), // lesson 2: the corner of |x - 6| is at 6, the inside at x = 0 is -6, y = 6
     9 - 3, solve((x) => 2 * x - (9 - 3))[0], -9 - 3, solve((x) => 2 * x - (-9 - 3))[0], // lesson 3: |2x + 3| = 9
     case1((x) => x + 2, (x) => 2 * x + 1)[0], -2 - 1, case1((x) => -(x + 2), (x) => 2 * x + 1)[0], // lesson 4: |x + 2| = 2x + 1
@@ -565,7 +565,7 @@ test('every calculation {m:a=b=c} on the page is right', () => {
     if (Math.max(...nums) - Math.min(...nums) > 0.006) problems.push(`{m:${m[1]}} gives ${nums.join(' and ')}`);
   }
   expect(checked).toBeGreaterThan(80);
-  expect(falseOnPurpose).toBe(4); // x-3=x+1, -1=-3, 3=5 and -4=-6 are each called false on the page, which is why a case fails
+  expect(falseOnPurpose).toBe(5); // x-3=x+1, -1=-3, 3=5, -4=-6 and -2=0 are each called false on the page, which is why a case fails
   expect(problems).toEqual([]);
 });
 
@@ -741,9 +741,9 @@ test('the general rules on the page are pinned with the maths behind them', () =
   expect(text).toContain('to say that x is less than b away from a.');
   expect(text).toContain('Last, you solve equations and inequalities with a modulus on both sides, by squaring.');
   expect(text).toContain('A measurement can be written in the same way, with <=.');
-  expect(text).toContain('[Extra for AQA and Edexcel] If you take OCR, you need this lesson');
+  expect(text).toContain('[OCR] OCR names the squaring fact');
   expect(text).toContain('At most 0.4 from 50 means abs(L-50) <= 0.4.');
-  expect(text).toContain('y=abs(x-p)+q is the V y=abs(x) moved p to the right and q up');
+  expect(text).toContain('y=abs(x-1)+2 is the V y=abs(x) moved 1 to the right and 2 up');
   // |u| < k is -k < u < k and |u| > k is u < -k or u > k, for k > 0; for k < 0 the first has no solution and the second is always true
   for (const k of [0.5, 2, 5]) for (const u of xsFrom(-9, 9, 0.05)) { expect(A(u) < k).toBe(u > -k && u < k); expect(A(u) > k).toBe(u < -k || u > k); expect(A(u) <= k).toBe(u >= -k && u <= k); expect(A(u) >= k).toBe(u <= -k || u >= k); }
   for (const k of [-0.5, -2]) for (const u of xsFrom(-9, 9, 0.05)) { expect(A(u) < k).toBe(false); expect(A(u) > k).toBe(true); }
@@ -753,9 +753,9 @@ test('the general rules on the page are pinned with the maths behind them', () =
   for (const [a, b] of [[7, 2], [-3, 2], [10, 4], [0.5, 1.5]]) for (const x of xsFrom(-20, 20, 0.05)) { expect(A(x - a) < b).toBe(x > a - b && x < a + b); expect(A(x - a) <= b).toBe(x >= a - b && x <= a + b); expect(A(x - a) > b).toBe(x < a - b || x > a + b); }
   for (const x of xsFrom(-20, 20, 0.05)) expect(A(x - 3) < 0).toBe(false);
   expect(text).toContain('when b > 0, abs(x-a) < b means a-b < x < a+b.');
-  // an interval from p to q is |x - a| < b with a = (p + q)/2 and b = (q - p)/2
+  // an interval from m to n (written p and q in this loop) is |x - a| < b with a = (m + n)/2 and b = (n - m)/2
   for (const [p, q] of [[3, 11], [2, 10], [-4, 6], [-1, 4]]) { const [a, b] = [(p + q) / 2, (q - p) / 2]; for (const x of xsFrom(-20, 20, 0.05)) expect(A(x - a) < b).toBe(x > p && x < q); }
-  expect(text).toContain('take the centre a=frac(p+q, 2) and the half-width b=frac(q-p, 2)');
+  expect(text).toContain('take the centre a=frac(m+n, 2) and the half-width b=frac(n-m, 2)');
   // a V and a straight line meet in 0, 1 or 2 points, unless the line runs along one arm of the V
   const V = (x: number) => A(2 * x - 2);
   let along = 0;
@@ -808,7 +808,7 @@ const STATED: Record<string, Stated> = {
   'modulus-ineq-graph': { curves: [{ cls: 'curve', f: (x) => A(x - 3) }, { cls: 'curve-b', f: (x) => x + 1 }], points: { corner: [3, 0], meet: [1, 2] }, on: { corner: [0], meet: [0, 1] } },
   'modulus-func-range': { curves: [{ cls: 'curve', f: (x) => A(x - 1) - 2 }], points: { low: [1, -2], left: [-2, 1], right: [4, 1] }, on: { low: [0], left: [0], right: [0] }, hlines: { level: 1 } },
   'modulus-func-inverse': { curves: [{ cls: 'curve', f: (x) => A(x - 1) - 2, from: 1, to: 6 }, { cls: 'curve-b', f: (x) => x + 3, from: -2, to: 6 }, { cls: 'curve-c', f: identity }], points: { onf: [1, -2], oninv: [-2, 1] }, on: { onf: [0], oninv: [1] }, equal: true, starts: { 0: [1, -2], 1: [-2, 1] } },
-  'modulus-q-corner': { curves: [{ cls: 'curve', f: (x) => A(3 * x + 6) }], points: { corner: [-2, 0] }, on: { corner: [0] } },
+  'modulus-q-corner': { curves: [{ cls: 'curve', f: (x) => A(3 * x + 9) }], points: { corner: [-3, 0] }, on: { corner: [0] } },
   'modulus-q-meet': { curves: [{ cls: 'curve', f: (x) => A(x - 2) }, { cls: 'curve-b', f: (x) => (x + 1) / 2 }], points: { p: [1, 1], q: [5, 3] }, on: { p: [0, 1], q: [0, 1] }, texts: { p: 'P', q: 'Q' } },
 };
 type NumLine = { min: number; max: number; marks: { at: number; open?: boolean }[]; ranges: { from: number; to: number }[]; spans: { from: number; to: number; text: string }[] };
@@ -908,7 +908,7 @@ test('every curve is read back from its drawn path and is the function the page 
 test('every V in a picture has the corner the page says, and an inverse is the reflection of its function in y = x', async () => {
   const { FIGURES, GEOM } = await import('../src/book/alevel/figures/modulus.mjs');
   // the corner of each solid V: the lowest drawn point of the solid curve
-  const corners: Record<string, Pt> = { 'modulus-graph-v': [2, 0], 'modulus-graph-shift': [1, 2], 'modulus-eq-intersect': [0.5, 0], 'modulus-eq-two': [1, 0], 'modulus-eq-reject': [2, 0], 'modulus-eq-none': [1, 0], 'modulus-ineq-graph': [3, 0], 'modulus-func-range': [1, -2], 'modulus-q-corner': [-2, 0], 'modulus-q-meet': [2, 0] };
+  const corners: Record<string, Pt> = { 'modulus-graph-v': [2, 0], 'modulus-graph-shift': [1, 2], 'modulus-eq-intersect': [0.5, 0], 'modulus-eq-two': [1, 0], 'modulus-eq-reject': [2, 0], 'modulus-eq-none': [1, 0], 'modulus-ineq-graph': [3, 0], 'modulus-func-range': [1, -2], 'modulus-q-corner': [-3, 0], 'modulus-q-meet': [2, 0] };
   for (const [id, [cx, cy]] of Object.entries(corners)) {
     const svg = (FIGURES as Record<string, () => string>)[id]();
     const g = (GEOM as Record<string, Geom>)[id];
@@ -1057,7 +1057,7 @@ test('every figure states every marked coordinate and guide line in its text alt
     if (title.length < 20) problems.push(`${id}: the title is too short`);
     if (id.includes('-q-')) {
       expect(SOURCE, id).toContain(`{fig:${id}}`);
-      if (id === 'modulus-q-corner') expect(`${title} ${desc}`, id).not.toMatch(/\bk\s*=|\b6\b|\(0, 6\)|y-intercept/i);
+      if (id === 'modulus-q-corner') expect(`${title} ${desc}`, id).not.toMatch(/\bk\s*=|\b9\b|\(0, 9\)|y-intercept/i);
       if (id === 'modulus-q-meet') expect(`${title} ${desc}`, id).not.toMatch(/\(1, 1\)|\(5, 3\)|x-coordinate|\b5\b/i);
     }
   }

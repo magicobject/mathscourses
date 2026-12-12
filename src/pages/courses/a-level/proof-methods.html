@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Proof: direct, exhaustion, counterexample</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page uses GCSE algebra: expanding brackets, factorising, and simple equations. In section 4 it also uses completing the square, which is explained again as it is used. Section 4 links to Quadratics, where the full method is. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page uses GCSE algebra: expanding brackets, factorising, and simple equations. In section 4 it also uses completing the square, and each step of it is shown as it is used. Section 4 links to Quadratics for more practice. The warm-up shows you where to look if you have forgotten any of it.</p></div>
   </div>
 </section>
 
@@ -91,12 +91,12 @@
     </div>
     <p>Four signs help you write the steps. Learn what each one says.</p>
     <ul class="tick">
-      <li>The sign &rArr; means {term:implies|implies}. &ldquo;A &rArr; B&rdquo; reads &ldquo;if A is true, then B is true&rdquo;.</li>
-      <li>The sign &lArr; points the other way. &ldquo;A &lArr; B&rdquo; reads &ldquo;A is true if B is true&rdquo;.</li>
-      <li>The sign &hArr; means {term:if-and-only-if|if and only if}. It says that both directions hold, so A and B are either both true or both false.</li>
+      <li>The sign &rArr; means {term:implies|implies}. &ldquo;{m:x=4} &rArr; {m:x^2=16}&rdquo; reads &ldquo;if {m:x=4} is true, then {m:x^2=16} is true&rdquo;. In general, the first statement &rArr; the second reads &ldquo;if the first statement is true, then the second is true&rdquo;.</li>
+      <li>The sign &lArr; points the other way. &ldquo;{m:x^2=16} &lArr; {m:x=4}&rdquo; reads &ldquo;{m:x^2=16} is true if {m:x=4} is true&rdquo;.</li>
+      <li>The sign &hArr; means {term:if-and-only-if|if and only if}. It says that both directions hold, so the two statements are either both true or both false.</li>
       <li>The sign &there4; means {term:therefore|therefore}. It joins a reason to the result that follows.</li>
     </ul>
-    <p>The {term:converse} of &ldquo;if A, then B&rdquo; is &ldquo;if B, then A&rdquo;. A true statement can have a false converse. So you must check each direction on its own.</p>
+    <p>The {term:converse} of &ldquo;if the first statement, then the second&rdquo; is &ldquo;if the second statement, then the first&rdquo;. A true statement can have a false converse. For example, &ldquo;if {m:x=4}, then {m:x^2=16}&rdquo; is true. Its converse, &ldquo;if {m:x^2=16}, then {m:x=4}&rdquo;, is false, because x could be {m:-4}. So you must check each direction on its own.</p>
     <div class="worked">
       <h3>Worked example: the three parts of a proof</h3>
       <p>Prove that the sum of two even numbers is even.</p>
@@ -212,7 +212,7 @@
         <li>The sign &cup; is the {term:union|union}. A &cup; B holds everything that is in A or in B or in both.</li>
         <li>The sign &cap; is the {term:intersection|intersection}. A &cap; B holds only what is in both A and B.</li>
         <li>The sign &empty; is the {term:empty-set|empty set}. It is the set with no elements.</li>
-        <li>An {term:interval-notation|interval} such as [&minus;1, 4) is also a set: all the numbers from {m:-1} up to, but not including, 4.</li>
+        <li>An {term:interval-notation|interval} such as [&minus;1, 4) is also a set: all the numbers from {m:-1} up to, but not including, 4. The square bracket means {m:-1} is included. The round bracket means 4 is not.</li>
       </ul>
     </div>
     <div class="worked">
@@ -231,7 +231,7 @@
       <ol class="steps">
         <li>The elements in both sets are 2, 4 and 6. So A &cap; B is &#123;2, 4, 6&#125;.</li>
         <li>Everything in either set is 1, 2, 3, 4, 5, 6, 8 and 10. List each element once. So A &cup; B is &#123;1, 2, 3, 4, 5, 6, 8, 10&#125;.</li>
-        <li>Check the counts: A has 6 elements and B has 5. The intersection has 3, so the union has {m:6+5-3=8}.</li>
+        <li>Check the counts: A has 6 elements and B has 5. The intersection has 3. Adding 6 and 5 counts 2, 4 and 6 twice, so take 3 away: the union has {m:6+5-3=8}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -328,7 +328,7 @@
       <ol class="steps">
         <li>Factorise: {m:n^2-n=n(n-1)}.</li>
         <li>The numbers n and {m:n-1} are consecutive integers. Consecutive integers alternate between even and odd. So one of them is even.</li>
-        <li>An even number times any integer is even. Write the even factor as 2k. Then the product is {m:2k*m=2km}, which is 2 times an integer.</li>
+        <li>An even number times any integer is even. Write the even factor as {m:2k} and call the other factor m. Both k and m are integers. Then the product is {m:2k*m=2(km)}, which is 2 times an integer.</li>
         <li>Conclusion: {m:n^2-n} is even for every integer n. Check with {m:n=6}: {m:6^2-6=30}, which is even.</li>
       </ol>
     </div>
@@ -356,7 +356,8 @@
       <h3>Worked example: a harder form</h3>
       <p>Prove that {m:(2n+1)^2-1} is a multiple of 8 for every integer n.</p>
       <ol class="steps">
-        <li>Expand and simplify: {m:(2n+1)^2-1=4n(n+1)}.</li>
+        <li>Expand: {m:(2n+1)^2-1=4n^2+4n+1-1}, which is {m:4n^2+4n}.</li>
+        <li>Take out 4n: {m:4n^2+4n=4n(n+1)}.</li>
         <li>The numbers n and {m:n+1} are consecutive, so one of them is even. So {m:n(n+1)=2k} for some integer k.</li>
         <li>Then {m:4n(n+1)=4*2k=8k}.</li>
         <li>Conclusion: {m:(2n+1)^2-1} is a multiple of 8. Check with {m:n=3}: {m:7^2-1=48}, and {m:48=8*6}.</li>
@@ -417,9 +418,9 @@
       <div class="solution"><p>{m:(n+1)^2-n^2=n^2+2n+1-n^2=2n+1}. This is 2 times an integer plus 1, so it is odd. Check: {m:6^2-5^2=11}.</p></div>
     </div>
     <div class="q" data-type="show">
-      <p class="qtext">Prove that the sum of any three consecutive integers is a multiple of 3. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write the three integers with one letter.</li><li>Add them and simplify.</li><li>Show the result is 3 times an integer.</li></ol>
-      <div class="solution"><p>Let the integers be n, {m:n+1} and {m:n+2}. Their sum is {m:n+(n+1)+(n+2)=3n+3=3(n+1)}. The number {m:n+1} is an integer, so the sum is a multiple of 3.</p></div>
+      <p class="qtext">Prove that the sum of any five consecutive integers is a multiple of 5. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the five integers with one letter.</li><li>Add them and simplify.</li><li>Show the result is 5 times an integer.</li></ol>
+      <div class="solution"><p>Let the integers be n, {m:n+1}, {m:n+2}, {m:n+3} and {m:n+4}. Their sum is {m:5n+10}, because the numbers 1, 2, 3 and 4 add to 10. Then {m:5n+10=5(n+2)}. The number {m:n+2} is an integer, so the sum is a multiple of 5. Check with 1 to 5: {m:1+2+3+4+5=15=5*3}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">The sum of two consecutive odd numbers is {m:4n+4}, which is a multiple of 4. The sum of two consecutive even numbers {m:2n+(2n+2)} is {m:4n+2}. What remainder does {m:4n+2} leave when you divide by 4?</p>
@@ -433,14 +434,15 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Proving identities and that an expression is always positive</h2>
-    <p>Many proofs are about algebra, not about integers. The command words {term:show-that|show that} mean you must write every step. When you show that two expressions are equal for every value of the letters, you prove an {term:identity-sign|identity}. Start with one side. Change it step by step until it equals the other side. Do not work on both sides at once.</p>
-    <p>To show that an expression is always positive, use {term:completing-the-square|completing the square}. It writes the expression as a square plus a number. A square is never negative, so the expression is at least that number. The full method is in <a href="quadratics.html">Quadratics</a>.</p>
+    <p>Many proofs are about algebra, not about integers. The command words {term:show-that|show that} mean you must write every step. When you show that two expressions are equal for every value of the letters, you prove an {term:identity-sign|identity}. Start with one side. Change it step by step until it equals the other side. Do not work on both sides at once: that starts by writing the two sides as equal, which is the thing you are trying to prove.</p>
+    <p>To show that an expression is always positive, use {term:completing-the-square|completing the square}. It writes the expression as a square plus a number. A square is never negative, so the expression is at least that number. The steps are shown in each example below. <a href="quadratics.html">Quadratics</a> has more practice.</p>
     <div class="key">
       <p><b>Key idea:</b> a square is never negative.</p>
       <ul class="tick">
-        <li>For every real number x, {m:(x-p)^2>=0}. It equals 0 only when {m:x=p}.</li>
-        <li>So {m:(x-p)^2+q} is at least q. If q is positive, the expression is always positive.</li>
-        <li>For a negative x squared term, write {m:-(x-p)^2+q}. It is at most q. If q is negative, the expression is always negative.</li>
+        <li>To complete the square for {m:x^2-6x}, halve the {m:-6} to get {m:-3}. Then {m:(x-3)^2=x^2-6x+9}, so {m:x^2-6x=(x-3)^2-9}. Take away the square of the half.</li>
+        <li>The completed square is written {m:(x+h)^2+k}. For every real number x, {m:(x+h)^2>=0}. It equals 0 only when {m:x=-h}.</li>
+        <li>So {m:(x+h)^2+k} is at least k. If k is positive, the expression is always positive.</li>
+        <li>For a negative x squared term, write {m:-(x+h)^2+k}. It is at most k. If k is negative, the expression is always negative.</li>
       </ul>
     </div>
     <div class="worked">
@@ -457,7 +459,9 @@
       <h3>Worked example: always positive</h3>
       <p>Prove that {m:x^2-6x+10} is positive for every real value of x.</p>
       <ol class="steps">
-        <li>Complete the square: {m:x^2-6x+10=(x-3)^2+1}. Check: {m:(x-3)^2=x^2-6x+9}, and adding 1 gives 10.</li>
+        <li>Complete the square. Half of {m:-6} is {m:-3}, so {m:x^2-6x=(x-3)^2-9}.</li>
+        <li>Add the 10: {m:(x-3)^2-9+10}, which is {m:(x-3)^2+1}. So {m:x^2-6x+10=(x-3)^2+1}. Here {m:h=-3} and {m:k=1}.</li>
+        <li>Check by expanding: {m:(x-3)^2=x^2-6x+9}, and adding 1 gives 10.</li>
         <li>A square is never negative, so {m:(x-3)^2>=0} for every real x.</li>
         <li>Add 1: {m:(x-3)^2+1>=1}.</li>
         <li>Conclusion: the expression is at least 1, so it is positive for every real x. Its lowest value is 1, when {m:x=3}.</li>
@@ -468,8 +472,11 @@
       <h3>Worked example: always negative</h3>
       <p>Prove that {m:-x^2+4x-5} is negative for every real value of x.</p>
       <ol class="steps">
-        <li>Take out the minus sign from the first two terms and complete the square: {m:-x^2+4x-5=-(x-2)^2-1}. Check: {m:-(x-2)^2=-x^2+4x-4}, and subtracting 1 gives {m:-5}.</li>
-        <li>A square is never negative, so {m:-(x-2)^2<=0}.</li>
+        <li>Write {m:-1} outside a bracket round the first two terms: {m:-(x^2-4x)-5}.</li>
+        <li>Inside the bracket, half of {m:-4} is {m:-2}, so {m:x^2-4x=(x-2)^2-4}. The expression is {m:-((x-2)^2-4)-5}.</li>
+        <li>Multiply the bracket by the minus sign: {m:-(x-2)^2+4-5}, which is {m:-(x-2)^2-1}. So {m:-x^2+4x-5=-(x-2)^2-1}.</li>
+        <li>Check by expanding: {m:-(x-2)^2=-x^2+4x-4}, and subtracting 1 gives {m:-5}.</li>
+        <li>A square is never negative, so {m:(x-2)^2>=0}. Putting a minus sign in front makes it 0 or less: {m:-(x-2)^2<=0}. For example, 9 becomes {m:-9}.</li>
         <li>Subtract 1: {m:-(x-2)^2-1<=-1}.</li>
         <li>Conclusion: the expression is at most {m:-1}, so it is negative for every real x.</li>
       </ol>
@@ -478,7 +485,7 @@
       <h3>Worked example: a claim that fails</h3>
       <p>Is it true that {m:x^2+4x+3} is positive for every real x?</p>
       <ol class="steps">
-        <li>Complete the square: {m:x^2+4x+3=(x+2)^2-1}.</li>
+        <li>Complete the square. Half of 4 is 2, so {m:x^2+4x=(x+2)^2-4}. Add the 3: {m:x^2+4x+3=(x+2)^2-1}.</li>
         <li>The square {m:(x+2)^2} can be 0, so the expression can be as low as {m:-1}.</li>
         <li>Try {m:x=-2}: {m:(-2)^2+4*(-2)+3=-1}. This is negative.</li>
         <li>The claim is false, and {m:x=-2} is a counterexample.</li>
@@ -506,11 +513,11 @@
       <ul class="wrong"><li data-if="30">The bracket already gives {m:+25}. You add only the difference.</li><li data-if="-5">The bracket gives 25 and you need 30, so you add 5. A negative k would give 20.</li></ul>
       <div class="solution"><p>{m:x^2-10x+30=(x-5)^2+5}. Check with {m:x=0}: {m:30=25+5}.</p></div>
     </div>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">Find the lowest value of {m:x^2-6x+10}.</p>
-      <ol class="ladder"><li>Write it as {m:(x-3)^2+1}.</li><li>The smallest value of a square is 0.</li></ol>
-      <ul class="wrong"><li data-if="3">That is the value of x where the lowest value happens. The lowest value of the expression is 1.</li><li data-if="10">That is the value when {m:x=0}. It is not the lowest value.</li></ul>
-      <div class="solution"><p>{m:(x-3)^2+1} is smallest when the square is 0, at {m:x=3}. The lowest value is 1. Check: {m:3^2-6*3+10=1}.</p></div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Find the lowest value of {m:x^2-2x+8}.</p>
+      <ol class="ladder"><li>Half of {m:-2} is {m:-1}, so {m:x^2-2x=(x-1)^2-1}.</li><li>Add the 8, so the expression is {m:(x-1)^2+7}.</li><li>The smallest value of a square is 0.</li></ol>
+      <ul class="wrong"><li data-if="1">That is the value of x where the lowest value happens. The lowest value of the expression is the number left when the square is 0.</li><li data-if="8">That is the value when {m:x=0}. It is not the lowest value.</li></ul>
+      <div class="solution"><p>{m:x^2-2x+8=(x-1)^2+7}. This is smallest when the square is 0, at {m:x=1}. The lowest value is 7. Check: {m:1^2-2*1+8=7}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">You have shown that {m:x^2-4x+7=(x-2)^2+3}. Which sentence completes the proof that {m:x^2-4x+7} is always positive?</p>
@@ -548,7 +555,7 @@
     <p>{term:proof-by-exhaustion|Proof by exhaustion} splits every possibility into a small number of cases, then checks each case. The cases must cover everything, with no gaps. There are two kinds.</p>
     <ul class="tick">
       <li><b>A short list of values.</b> For example, all the numbers from 91 to 99. You check each one.</li>
-      <li><b>Cases that cover every integer.</b> For example, every integer is {m:3k}, {m:3k+1} or {m:3k+2}, where k is an integer. This gives three cases, and it covers infinitely many integers.</li>
+      <li><b>Cases that cover every integer.</b> For example, every integer is {m:3k}, {m:3k+1} or {m:3k+2}, where k is an integer. For example, {m:12=3*4}, {m:13=3*4+1} and {m:14=3*4+2}. Then {m:15=3*5} starts the pattern again. This gives three cases, and it covers infinitely many integers.</li>
     </ul>
     <p>The second kind works by the remainder on division. Dividing by 3 leaves remainder 0, 1 or 2. So every integer fits exactly one of the three forms.</p>
     <div class="key">
@@ -566,7 +573,8 @@
         <li>The even numbers 92, 94, 96 and 98 divide by 2, so they are not prime.</li>
         <li>The odd numbers left are 91, 93, 95, 97 and 99.</li>
         <li>{m:7*13=91}, {m:3*31=93}, {m:5*19=95} and {m:9*11=99}. So 91, 93, 95 and 99 are not prime.</li>
-        <li>For 97: it does not divide by 2, 3, 5 or 7. The next prime is 11, and {m:11*11=121} is already above 97. If 97 had a factor other than 1 and itself, one factor would be at most 9. So 97 is prime.</li>
+        <li>For 97: suppose {m:97=a*b} with both factors 10 or more. Then the product would be at least {m:10*10=100}, which is too big. So if 97 had a factor other than 1 and itself, one factor would be 9 or less.</li>
+        <li>The numbers 4, 6, 8 and 9 are multiples of 2 or 3, so testing 2, 3, 5 and 7 is enough. 97 does not divide by 2, 3, 5 or 7. So 97 is prime.</li>
         <li>Conclusion: every number from 91 to 99 has been checked, and only 97 is prime.</li>
       </ol>
       <!-- No figure: the working is a list of cases, and a table of divisions would not show anything the steps do not. -->
@@ -579,14 +587,15 @@
         <li>Case 1: {m:(3k)^2=9k^2=3(3k^2)}. This is a multiple of 3.</li>
         <li>Case 2: {m:(3k+1)^2=9k^2+6k+1=3(3k^2+2k)+1}. This is one more than a multiple of 3.</li>
         <li>Case 3: {m:(3k+2)^2=9k^2+12k+4=3(3k^2+4k+1)+1}. This is one more than a multiple of 3.</li>
-        <li>Conclusion: in every case the square is a multiple of 3 or one more than a multiple of 3. Check with {m:n=5}: {m:5^2=25=3*8+1}.</li>
+        <li>Conclusion: in every case the square is a multiple of 3 or one more than a multiple of 3. Check with the integer 5, which is {m:3*1+2}: {m:5^2=25=3*8+1}.</li>
       </ol>
     </div>
     <div class="worked">
       <h3>Worked example: three consecutive integers</h3>
       <p>Prove that {m:n^3-n} is a multiple of 3 for every integer n.</p>
       <ol class="steps">
-        <li>Factorise: {m:n^3-n=n(n-1)(n+1)}. These are three consecutive integers multiplied together.</li>
+        <li>Take out n: {m:n^3-n=n(n^2-1)}. Then {m:n^2-1=(n-1)(n+1)}, a difference of two squares.</li>
+        <li>So {m:n^3-n=n(n-1)(n+1)}. In order, {m:n-1}, n and {m:n+1} are three consecutive integers multiplied together.</li>
         <li>Case 1: {m:n=3k}. Then the factor n is a multiple of 3, so the product is too.</li>
         <li>Case 2: {m:n=3k+1}. Then {m:n-1=3k} is a multiple of 3.</li>
         <li>Case 3: {m:n=3k+2}. Then {m:n+1=3k+3=3(k+1)} is a multiple of 3.</li>
@@ -597,7 +606,8 @@
       <h3>Worked example: the last digit of a square</h3>
       <p>Show that no square number ends in 7.</p>
       <ol class="steps">
-        <li>The last digit of a square depends only on the last digit of the number. There are ten possible last digits, 0 to 9.</li>
+        <li>Write a whole number as {m:10a+d}, where d is its last digit. Then {m:(10a+d)^2=100a^2+20ad+d^2}.</li>
+        <li>The first two terms are multiples of 10, so they end in 0. So the last digit of the square comes from {m:d^2} alone. For example {m:23^2=529} and {m:3^2=9}. There are ten possible last digits, 0 to 9.</li>
         <li>Square each last digit and look at the last digit of the result: {m:0^2=0}, {m:1^2=1}, {m:2^2=4}, {m:3^2=9}, {m:4^2=16}, {m:5^2=25}, {m:6^2=36}, {m:7^2=49}, {m:8^2=64} and {m:9^2=81}.</li>
         <li>The last digits that appear are 0, 1, 4, 9, 6, 5, 6, 9, 4 and 1. That is the set 0, 1, 4, 5, 6 and 9.</li>
         <li>Conclusion: the digit 7 does not appear, so no square number ends in 7. The same is true of 2, 3 and 8.</li>
@@ -657,9 +667,9 @@
       <div class="solution"><p>Examples support a statement, but they cannot prove it for every integer. Exhaustion needs cases that cover every integer, such as n even and n odd. Here {m:11^2+11=132}, which is even, so the statement is true. It needs a proof.</p></div>
     </div>
     <div class="q" data-type="show">
-      <p class="qtext">Prove that a square number never leaves remainder 2 when divided by 3. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Split the integers into three cases by the remainder on division by 3.</li><li>Square each case and write it as a multiple of 3 plus a number.</li></ol>
-      <div class="solution"><p>Every integer is {m:3k}, {m:3k+1} or {m:3k+2}. Then {m:(3k)^2=9k^2=3(3k^2)} leaves remainder 0. And {m:(3k+1)^2=9k^2+6k+1=3(3k^2+2k)+1} leaves remainder 1. And {m:(3k+2)^2=9k^2+12k+4=3(3k^2+4k+1)+1} leaves remainder 1. The remainder is always 0 or 1, never 2.</p></div>
+      <p class="qtext">Prove by exhaustion that {m:n^2+n} is even for every integer n. Use the two cases n even and n odd. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Every integer is even or odd: {m:n=2k} or {m:n=2k+1}.</li><li>Put each form into {m:n^2+n} and expand.</li><li>Write each result as 2 times an integer.</li></ol>
+      <div class="solution"><p>Every integer is {m:2k} or {m:2k+1}, where k is an integer. Case 1: {m:(2k)^2+2k=4k^2+2k=2(2k^2+k)}, which is even. Case 2: {m:(2k+1)^2+(2k+1)=4k^2+4k+1+2k+1}, which is {m:4k^2+6k+2=2(2k^2+3k+1)}. This is even too. The two cases cover every integer, so {m:n^2+n} is always even.</p></div>
     </div>
   </div>
 </section>
@@ -698,7 +708,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: squares and order</h3>
-      <p>Claim: if {m:a^2>b^2}, then {m:a>b}. Disprove it.</p>
+      <p>Claim: for all real numbers a and b, if {m:a^2>b^2}, then {m:a>b}. Disprove it.</p>
       <ol class="steps">
         <li>You need two numbers whose squares are in one order and whose own values are in the other order.</li>
         <li>Try {m:a=-3} and {m:b=2}. Then {m:(-3)^2=9} and {m:2^2=4}. So {m:a^2>b^2}.</li>
@@ -708,12 +718,12 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Claim: {m:n^2+n+17} is prime for every positive integer n. Show that it is false with {m:n=16}.</p>
+      <p>Claim: {m:n^2+n+11} is prime for every positive integer n. Show that it is false with {m:n=10}.</p>
       <ol class="steps">
-        <li>Work out {m:16^2+16+17=}<span class="blank" data-answers="289">___</span>.</li>
-        <li>Then {m:17*17=289}, so 289 has the factor <span class="blank" data-answers="17">___</span>.</li>
+        <li>Work out {m:10^2+10+11=}<span class="blank" data-answers="121">___</span>.</li>
+        <li>Then {m:11*11=121}, so 121 has the factor <span class="blank" data-answers="11">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:16^2+16+17=256+16+17=289}. Since {m:17*17=289}, the number 289 is not prime. So {m:n=16} is a counterexample.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:10^2+10+11=100+10+11=121}. Since {m:11*11=121}, the number 121 is not prime. So {m:n=10} is a counterexample.</p></details>
     </div>
   </div>
 </section>
@@ -729,7 +739,7 @@
     </div>
     <div class="q" data-answers="16" data-mode="value">
       <p class="qtext">Claim: {m:n^2+n+17} is prime for every positive integer n. Find the smallest positive integer that disproves it.</p>
-      <ol class="ladder"><li>Try values of n in turn, from 1 upwards.</li><li>The expression is prime for a long run of values.</li><li>A factor of 17 will appear when {m:n^2+n} is a multiple of 17.</li></ol>
+      <ol class="ladder"><li>Try values of n in turn, from 1 upwards.</li><li>The expression is prime for a long run of values.</li><li>If {m:n^2+n} is a multiple of 17, then adding 17 gives another multiple of 17. Write {m:n^2+n=n(n+1)}. Which n first makes n or {m:n+1} equal to 17?</li></ol>
       <ul class="wrong"><li data-if="17">At {m:n=17}, {m:17^2+17+17=323=17*19}, so 17 also breaks the claim. But a smaller value does too: check {m:n=16}.</li><li data-if="15">{m:15^2+15+17=257}, which is prime. So {m:n=15} does not break the claim.</li></ul>
       <div class="solution"><p>{m:16^2+16+17=289}, and {m:17*17=289}. The expression is prime for {m:n=1} to {m:n=15}. So the smallest positive integer that disproves it is 16.</p></div>
     </div>
@@ -794,13 +804,13 @@
         <li>Test: {m:1+2+3+4=10}. The number 10 is not a multiple of 4.</li>
         <li>So the claim is false, and {m:1+2+3+4} is a counterexample.</li>
         <li>You can also see why. In general, {m:n+(n+1)+(n+2)+(n+3)=4n+6}.</li>
-        <li>This leaves remainder 2 when divided by 4, for every n. So it is never a multiple of 4.</li>
+        <li>Write it as {m:4n+6=4(n+1)+2}. This leaves remainder 2 when divided by 4, for every n. So it is never a multiple of 4.</li>
       </ol>
       <p>Compare this with three consecutive integers, which add to {m:3n+3=3(n+1)}. That sum is always a multiple of 3, and it can be proved.</p>
     </div>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From a true statement to its consequence: if A is true, then B is true.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>The converse: if B is true, then A is true. It needs its own proof, or its own counterexample.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From a true statement to its consequence: if the first statement is true, then the second is true.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>The converse: if the second statement is true, then the first is true. It needs its own proof, or its own counterexample.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: a statement and its converse</h3>
@@ -858,7 +868,7 @@
         <li data-why="The forward direction also holds. A multiple of 6 is even and is a multiple of 3. So &lArr; alone leaves out a true direction.">&lArr; only, because the forward direction is false</li>
       </ul>
       <ol class="ladder"><li>Test each direction on its own.</li><li>Is a multiple of 6 always even, and always a multiple of 3?</li><li>Is a number that is even and a multiple of 3 always a multiple of 6?</li></ol>
-      <div class="solution"><p>{m:6k=2*3k} is even and a multiple of 3. The other way, a number that is a multiple of 3 and even is 3 times an even number, so it is {m:3*2m=6m}. Both directions hold, so &hArr; is correct.</p></div>
+      <div class="solution"><p>{m:6k=2*3k} is even and a multiple of 3. The other way, let the number be {m:3j}. If j were odd, {m:j=2m+1}, then {m:3j=6m+3=2(3m+1)+1}, which is odd. So an even multiple of 3 has j even, {m:j=2m}, and the number is {m:6m}. Both directions hold, so &hArr; is correct.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">Claim: if n is a prime number, then n is odd. Give the counterexample.</p>
@@ -939,11 +949,11 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="40" data-mode="value">
-      <p class="qtext">Claim: {m:n^2+n+41} is prime for every positive integer n. Find the smallest positive integer that disproves it.</p>
-      <ol class="ladder"><li>The expression is prime for many values. The first failure needs a factor of 41.</li><li>That happens when {m:n^2+n=n(n+1)} is a multiple of 41.</li><li>Try the smallest positive integers that make {m:n(n+1)} a multiple of 41.</li></ol>
-      <ul class="wrong"><li data-if="41">At {m:n=41}, {m:41^2+41+41=1763=41*43}, so 41 also breaks the claim. But a smaller value does too: check {m:n=40}.</li><li data-if="39">{m:39^2+39+41=1601}, which is prime. So {m:n=39} does not break the claim.</li></ul>
-      <div class="solution"><p>{m:40^2+40+41=1681}, and {m:41*41=1681}. It is prime for {m:n=1} to {m:n=39}. So the smallest positive integer that disproves it is 40.</p></div>
+    <div class="q" data-answers="43" data-mode="value">
+      <p class="qtext">Claim: {m:n^2+n+41} is prime for every positive integer n. The lesson showed that {m:n=40} breaks it. Show that {m:n=41} also breaks it: write {m:41^2+41+41} as 41 times a whole number. What is that whole number?</p>
+      <ol class="ladder"><li>One way to fail is to have a factor of 41. Each of the three terms has one.</li><li>{m:41^2} is {m:41*41}. Take 41 out of all three terms.</li><li>Inside the bracket you have {m:41+1+1}.</li></ol>
+      <ul class="wrong"><li data-if="41">{m:41*41} is only the first term, {m:41^2}. The other two terms, 41 and 41, add one more 41 each.</li><li data-if="1763">That is the value of {m:41^2+41+41}. The question asks for the number that multiplies 41.</li><li data-if="42">You took out 41 from two of the terms only. Each of the three terms has a factor of 41.</li></ul>
+      <div class="solution"><p>{m:41^2+41+41=41*(41+1+1)}, which is {m:41*43}. So the value, 1763, has the factors 41 and 43, and it is not prime. The whole number is 43.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which method suits &ldquo;show that no square number ends in 7&rdquo;?</p>
@@ -989,11 +999,11 @@
       <ul class="wrong"><li data-if="20">That is the value when {m:x=0}. It is not the lowest value.</li><li data-if="-4">The number outside the bracket is {m:+4}, so the lowest value is 4, not {m:-4}.</li></ul>
       <div class="solution"><p>{m:(x-4)^2>=0}, so the expression is at least 4. The lowest value is 4, when {m:x=4}. Check: {m:4^2-8*4+20=4}.</p></div>
     </div>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">How many primes are there between 90 and 100?</p>
-      <ol class="ladder"><li>Cross out the even numbers.</li><li>Check 91, 93, 95 and 99 for factors.</li></ol>
-      <ul class="wrong"><li data-if="2">One of your primes is not prime. Check 91: it is {m:7*13}.</li><li data-if="0">One number from 91 to 99 is prime. Check 97.</li></ul>
-      <div class="solution"><p>{m:7*13=91}, {m:3*31=93}, {m:5*19=95} and {m:9*11=99}. The number 97 is prime. So there is 1 prime between 90 and 100.</p></div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many primes are there between 80 and 90?</p>
+      <ol class="ladder"><li>Cross out the even numbers.</li><li>Check 81, 85 and 87 for factors of 3, 5 and 7.</li><li>Test the rest: 83 and 89.</li></ol>
+      <ul class="wrong"><li data-if="3">One of your primes is not prime. Check 87: it is {m:3*29}.</li><li data-if="1">There are two. Check both 83 and 89.</li></ul>
+      <div class="solution"><p>The odd numbers are 81, 83, 85, 87 and 89. Here {m:9*9=81}, {m:5*17=85} and {m:3*29=87}. The numbers 83 and 89 do not divide by 2, 3, 5 or 7, and {m:10*10=100} is above both. So there are 2 primes between 80 and 90.</p></div>
     </div>
     <div class="q" data-type="show">
       <p class="qtext">Prove that the sum of the squares of two consecutive integers is odd. Write your answer on paper, then open the mark scheme.</p>
@@ -1008,14 +1018,14 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper. For the proofs, open the mark scheme and tick each mark you earned. For the typed answer, type it, then read the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement.</p>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] Prove that the sum of any three consecutive even numbers is a multiple of 6. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write the first even number as {m:2n}. What is the next one?</li><li>The three numbers are {m:2n}, {m:2n+2} and {m:2n+4}.</li><li>Add them and take out a factor of 6.</li></ol>
+      <p class="qtext">[3 marks] Prove that the sum of any three consecutive odd numbers is a multiple of 3. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the first odd number as {m:2n+1}. What is the next one?</li><li>The three numbers are {m:2n+1}, {m:2n+3} and {m:2n+5}.</li><li>Add them and take out a factor of 3.</li></ol>
       <div class="solution">
-        <p>Let the numbers be {m:2n}, {m:2n+2} and {m:2n+4}, where n is an integer. Then {m:2n+(2n+2)+(2n+4)=6n+6=6(n+1)}. The number {m:n+1} is an integer, so the sum is a multiple of 6.</p>
+        <p>Let the numbers be {m:2n+1}, {m:2n+3} and {m:2n+5}, where n is an integer. Then {m:(2n+1)+(2n+3)+(2n+5)=6n+9}, and {m:6n+9=3(2n+3)}. The number {m:2n+3} is an integer, so the sum is a multiple of 3. Check with 1, 3 and 5: {m:1+3+5=9=3*3}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for three consecutive even numbers in terms of n, such as {m:2n}, {m:2n+2} and {m:2n+4}</li>
-          <li><b>M1</b> for adding them: {m:6n+6}</li>
-          <li><b>A1</b> for {m:6(n+1)} and a conclusion that says it is a multiple of 6 because {m:n+1} is an integer</li>
+          <li><b>M1</b> for three consecutive odd numbers in terms of n, such as {m:2n+1}, {m:2n+3} and {m:2n+5}</li>
+          <li><b>M1</b> for adding them: {m:6n+9}</li>
+          <li><b>A1</b> for {m:3(2n+3)} and a conclusion that says it is a multiple of 3 because {m:2n+3} is an integer</li>
         </ul>
       </div>
     </div>
@@ -1048,7 +1058,7 @@
       <p class="qtext">[3 marks] Prove that {m:2x^2-12x+19} is positive for every real value of x. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Take out a factor of 2 from the first two terms.</li><li>{m:2x^2-12x=2(x^2-6x)}. Complete the square inside the bracket.</li><li>What do you know about a square?</li></ol>
       <div class="solution">
-        <p>{m:2x^2-12x+19=2(x-3)^2+1}. Check: {m:2(x-3)^2=2x^2-12x+18}, and adding 1 gives 19. A square is never negative, so {m:2(x-3)^2>=0} and the expression is at least 1. It is positive for every real x.</p>
+        <p>Take out 2 from the first two terms: {m:2x^2-12x+19=2(x^2-6x)+19}. Inside the bracket, {m:x^2-6x=(x-3)^2-9}. So the expression is {m:2((x-3)^2-9)+19}. Multiply out the 2: {m:2(x-3)^2-18+19}, which is {m:2(x-3)^2+1}. So {m:2x^2-12x+19=2(x-3)^2+1}. Check: {m:2(x-3)^2=2x^2-12x+18}, and adding 1 gives 19. A square is never negative, so {m:2(x-3)^2>=0} and the expression is at least 1. It is positive for every real x.</p>
         <ul class="markscheme">
           <li><b>M1</b> for {m:2(x-3)^2}</li>
           <li><b>A1</b> for {m:2(x-3)^2+1}</li>

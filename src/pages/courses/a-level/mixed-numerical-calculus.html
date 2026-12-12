@@ -40,7 +40,7 @@
       <ol class="ladder"><li>Check the change of sign first: put 2 and 3 into the left-hand side. See <a href="roots-change-of-sign.html">Locating roots</a>.</li><li>Narrow the interval, or use an iteration. Keep going until the third decimal place settles. See <a href="iteration.html">Iterative methods and Newton-Raphson</a>.</li></ol>
       <ul class="wrong"><li data-if="0.202;0.2016">That is a different root, between 0 and 1. The question asks for the root between 2 and 3.</li></ul>
       <div class="solution">
-        <p>Let {m:f(x)=x^3-5x+1}. {m:f(2)=-1} and {m:f(3)=13}, so there is a root between 2 and 3. {m:f(2.12)} is negative and {m:f(2.13)} is positive. Narrowing again, {m:f(2.1284)} is negative and {m:f(2.1285)} is positive, so the root is 2.128 to 3 decimal places.</p>
+        <p>Let {m:f(x)=x^3-5x+1}. {m:f(2)=-1} and {m:f(3)=13}, so there is a root between 2 and 3. {m:f(2.12)=-0.0719} and {m:f(2.13)=0.0136}, so the root is between 2.12 and 2.13. Repeat the same step for the next two decimal places: {m:f(2.128)=-0.0036} and {m:f(2.129)=0.0050}, then {m:f(2.1284)=-0.0002} and {m:f(2.1285)=0.0007}. The root is between 2.1284 and 2.1285, so it is 2.128 to 3 decimal places.</p>
         <p class="muted">In a mark scheme, M1 is a mark for a correct method, A1 is a mark for a correct answer, and B1 is a mark for a correct fact or value.</p>
         <ul class="markscheme"><li><b>M1</b> for a change of sign</li><li><b>A1</b> for {m:f(2)=-1} and {m:f(3)=13}</li><li><b>M1</b> for narrowing or iterating</li><li><b>A1</b> for 2.128</li></ul>
       </div>
@@ -93,7 +93,7 @@
         <li data-why="On a convex curve each chord lies above the curve, so each trapezium is larger than the area under the curve.">An underestimate, because the curve is convex</li>
         <li data-why="The rule is exact only when each piece of the curve is a straight line. This curve bends, so the estimate differs from the true area.">The exact value, because the curve is smooth</li>
       </ul>
-      <ol class="ladder"><li>Find the second derivative of {m:x^(-1/2)}. Its sign tells you which way the curve bends. See <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</li><li>Think about whether the upper side of each trapezium lies above or below the curve. See <a href="trapezium-rule.html">The trapezium rule</a>.</li></ol>
+      <ol class="ladder"><li>Find the second derivative of {m:x^(-1/2)}. Its sign tells you which way the curve bends. See <a href="trapezium-rule.html">The trapezium rule</a>.</li><li>Think about whether the upper side of each trapezium lies above or below the curve. See <a href="trapezium-rule.html">The trapezium rule</a>.</li></ol>
       <div class="solution"><p>{m:y=x^(-1/2)} has {m:frac(d^2 y, dx^2)=frac(3, 4) x^(-5/2)}, which is positive, so the curve is convex. Each chord lies above the curve, so the trapezium rule gives an overestimate.</p></div>
     </div>
 
@@ -118,7 +118,7 @@
       <ol class="ladder"><li>Write the equation as x equals a function of x. There is more than one way to do it, and only one of them settles on this root.</li><li>Start near the root. The values may settle slowly, so keep going until the third decimal place stops changing.</li></ol>
       <ul class="wrong"><li data-if="0.619">That is the smaller root. The question asks for the larger one.</li></ul>
       <div class="solution">
-        <p>Taking logarithms of {m:e^x=3x} gives {m:x=ln(3x)}. Use {m:x_(n+1)=ln(3 x_n)} from {m:x_0=1.5}: {m:x_1=1.5041}, {m:x_2=1.5068}, {m:x_3=1.5086}, and so on. The values climb slowly, and from {m:x_(11)=1.5120} on they stay at 1.512 to 3 decimal places. The rearrangement {m:x=frac(e^x, 3)} moves away from this root, so it does not work here.</p>
+        <p>Taking logarithms of {m:e^x=3x} gives {m:x=ln(3x)}. Use {m:x_(n+1)=ln(3 x_n)} from {m:x_0=1.5}: {m:x_1=1.5041}, {m:x_2=1.5068}, {m:x_3=1.5086}, and so on. The values climb slowly, and from {m:x_(11)=1.5120} on they stay at 1.512 to 3 decimal places. The rearrangement {m:x=frac(e^x, 3)} moves away from this root: from {m:x_0=1.5} it gives {m:x_1=1.4939} and {m:x_2=1.4848}, going down, away from 1.512. So it does not work here.</p>
         <ul class="markscheme"><li><b>M1</b> for a rearrangement {m:x=ln(3x)}</li><li><b>A1</b> for a correct iteration</li><li><b>M1</b> for a starting value near 1.5</li><li><b>A1</b> for terms that settle</li><li><b>M1</b> for a check on the decimal places</li><li><b>A1</b> for 1.512</li></ul>
       </div>
     </div>

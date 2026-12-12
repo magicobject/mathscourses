@@ -12,7 +12,7 @@ const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'mi
 const FILE = 'mixed-parametric-calculus.html';
 const { expectKeysToBe, expectSlip, expectPairKeys, expectSlipPair } = loadMixedPage(FILE);
 
-registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: parametric equations and calculus', count: 8, exampleQuestions: [7, 8], topicLines: 6 });
+registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: parametric equations and calculus', count: 8, exampleQuestions: [7, 8], topicLines: 8 });
 
 test('1: x = t^2, y = t^3 - 3t has gradient 9/4 at t = 2', () => {
   const x = (t: number) => t * t;

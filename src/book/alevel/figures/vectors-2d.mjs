@@ -79,7 +79,7 @@ export const FIGURES = {
     const p = vplane(0, 9, 0, 4);
     arrow(p, { name: 'a1', from: [1, 1], vec: [3, 2], text: 'a', side: 1, off: 26 });
     arrow(p, { name: 'a2', from: [5, 1], vec: [3, 2], text: 'a', side: 1, off: 26 });
-    return finish(p, { id: 'vectors-2d-equal', title: 'Two arrows for the same vector', desc: 'A grid with two arrows of the same length that point the same way, one higher and further left than the other. Both are labelled a. Each goes 3 across and 2 up.' });
+    return finish(p, { id: 'vectors-2d-equal', title: 'Two arrows for the same vector', desc: 'A grid with two arrows of the same length that point the same way, side by side, one to the left of the other. Both are labelled a. Each goes 3 across and 2 up.' });
   },
   'vectors-2d-components': () => {
     const p = vplane(0, 8, 0, 5);
@@ -144,9 +144,11 @@ export const FIGURES = {
     guide(p, -3, 0, -3, 4);
     arc(p, 0, 0, 0.8, 0, (Math.atan2(4, -3) * 180) / Math.PI);
     p.text(0.45, 0.55, THETA, { anchor: 'start', dx: 4 });
+    arc(p, 0, 0, 1.3, (Math.atan2(4, -3) * 180) / Math.PI, 180); // the acute angle in the triangle, between the arrow and the negative x-axis
+    p.text(-1.3, 0.75, 'acute angle', { anchor: 'end', dx: -4 });
     p.text(-1.5, 0, '3 left', { dy: -14 });
     p.text(-3, 2, '4 up', { anchor: 'start', dx: 14, dy: 8 });
-    return finish(p, { id: 'vectors-2d-direction', title: 'The direction of a vector', desc: 'An arrow a goes from the origin up and to the left, to the point (-3, 4). A dotted arc runs anticlockwise from the positive x-axis to the arrow, marked with the angle theta. Dashed lines show the arrow as 3 to the left and 4 up.' });
+    return finish(p, { id: 'vectors-2d-direction', title: 'The direction of a vector', desc: 'An arrow a goes from the origin up and to the left, to the point (-3, 4). A dotted arc runs anticlockwise from the positive x-axis to the arrow, marked with the angle theta. A second, wider arc marks the acute angle between the arrow and the negative x-axis. Dashed lines show the arrow as 3 to the left and 4 up.' });
   },
 
   // ---- lesson 4: position vectors and the vector between two points ----
