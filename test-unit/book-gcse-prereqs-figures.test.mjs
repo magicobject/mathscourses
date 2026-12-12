@@ -58,6 +58,39 @@ const degreesBetween = (centre, first, second) => {
 };
 const near = (actual, expected, tolerance, message) => assert.ok(Math.abs(actual - expected) <= tolerance, `${message}: ${actual} is not within ${tolerance} of ${expected}`);
 
+/**
+ * The point halfway along an SVG arc "M start A r r 0 0 0 end" (small arc, sweep flag 0). Of the two circles of
+ * radius r through both ends, sweep flag 0 takes the one on which the arc turns the negative way (anticlockwise on
+ * screen) from start to end by less than half a turn.
+ */
+const arcMidpoint = ({ start, end, radius }) => {
+  const chord = [end[0] - start[0], end[1] - start[1]];
+  const chordLength = Math.hypot(...chord);
+  const fromMiddle = Math.sqrt(Math.max(radius * radius - (chordLength / 2) ** 2, 0));
+  const across = [-chord[1] / chordLength, chord[0] / chordLength];
+  const middle = [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2];
+  const signedTurn = (centre) => {
+    let turn = Math.atan2(end[1] - centre[1], end[0] - centre[0]) - Math.atan2(start[1] - centre[1], start[0] - centre[0]);
+    while (turn > Math.PI) turn -= 2 * Math.PI;
+    while (turn <= -Math.PI) turn += 2 * Math.PI;
+    return turn;
+  };
+  const centre = [1, -1].map((side) => [middle[0] + side * fromMiddle * across[0], middle[1] + side * fromMiddle * across[1]]).find((candidate) => signedTurn(candidate) < 0);
+  assert.ok(centre, 'the arc turns the negative way about one of its two possible centres');
+  const midAngle = Math.atan2(start[1] - centre[1], start[0] - centre[0]) + signedTurn(centre) / 2;
+  return [centre[0] + radius * Math.cos(midAngle), centre[1] + radius * Math.sin(midAngle)];
+};
+/** The arc's midpoint lies inside the angle, one radius out from the corner, at `corner` between the rays to `firstEdge` and `secondEdge`. */
+const assertArcInsideAngle = (arc, corner, firstEdge, secondEdge, message) => {
+  const midpoint = arcMidpoint(arc);
+  const whole = degreesBetween(corner, firstEdge, secondEdge);
+  const toFirst = degreesBetween(corner, firstEdge, midpoint);
+  const toSecond = degreesBetween(corner, midpoint, secondEdge);
+  near(toFirst + toSecond, whole, 0.6, `${message}: the arc's midpoint lies inside the angle`);
+  near(toFirst, whole / 2, 1, `${message}: the arc's midpoint is halfway round the angle`);
+  near(Math.hypot(midpoint[0] - corner[0], midpoint[1] - corner[1]), arc.radius, 0.3, `${message}: the arc bulges away from the corner, one radius out`);
+};
+
 const SCALE_FIGURES = [
   { titleId: 'sa25-t', bottomDegrees: 40, topDegrees: 140, answer: 140 },
   { titleId: 'sa27-t', bottomDegrees: 45, topDegrees: 135, answer: 45 },
@@ -74,9 +107,11 @@ for (const { titleId, bottomDegrees, topDegrees, answer } of SCALE_FIGURES) {
 
     const [bottomArc, topArc] = arcs(figure);
     assert.ok(bottomArc && topArc, `${titleId}: two angle arcs`);
-    for (const [arc, centre, expectedDegrees] of [[bottomArc, bottomCrossing, bottomDegrees], [topArc, topCrossing, topDegrees]]) {
+    const rightOfTop = [topCrossing[0] + 50, TOP_LINE_Y];
+    for (const [arc, centre, expectedDegrees, edges] of [[bottomArc, bottomCrossing, bottomDegrees, [rightOfBottom, topCrossing]], [topArc, topCrossing, topDegrees, [rightOfTop, bottomCrossing]]]) {
       for (const end of [arc.start, arc.end]) near(Math.hypot(end[0] - centre[0], end[1] - centre[1]), arc.radius, 0.3, `${titleId}: the arc is centred on the crossing`);
       near(degreesBetween(centre, arc.start, arc.end), expectedDegrees, 0.6, `${titleId}: the arc spans the labelled angle`);
+      assertArcInsideAngle(arc, centre, edges[0], edges[1], `${titleId}: the ${expectedDegrees} degree arc`);
     }
   });
 
@@ -111,6 +146,7 @@ for (const { titleId, degrees, answer } of TRIANGLE_FIGURES) {
       const arc = angleArcs[index];
       for (const end of [arc.start, arc.end]) near(Math.hypot(end[0] - corner[0], end[1] - corner[1]), arc.radius, 0.3, `${titleId}: arc ${index} is centred on its corner`);
       near(degreesBetween(corner, arc.start, arc.end), degrees[index], 0.6, `${titleId}: arc ${index} spans its corner's angle`);
+      assertArcInsideAngle(arc, corner, before, after, `${titleId}: arc ${index}`);
     });
   });
 
@@ -122,6 +158,14 @@ for (const { titleId, degrees, answer } of TRIANGLE_FIGURES) {
     assert.doesNotMatch(words[1] + words[2], new RegExp(`\\b${answer}\\b`), `${titleId}: the title and description do not give the answer`);
   });
 }
+
+// ---------- the page no longer uses the "blank box" picture of a letter ----------
+// Algebra basics is now a prerequisite, so the page's own box picture went, and every hint is in Algebra basics' terms.
+test('shapes-angles never calls a letter a "box": hints and messages use the algebra from Algebra basics', () => {
+  const pageText = readPage('shapes-angles').replace(/viewBox|checkbox/gi, '');
+  const boxLines = pageText.split('\n').map((line, index) => ({ line: index + 1, words: line.match(/\bbox(es)?\b/gi) })).filter(({ words }) => words);
+  assert.deepEqual(boxLines.map(({ line }) => line), [], 'lines that still say "box" or "boxes"');
+});
 
 test('no figure on shapes-angles says "Not drawn to scale": every one is drawn at its labelled angles', () => {
   const figuresWithNote = [...readPage('shapes-angles').matchAll(/<figure class="figure qfig">[\s\S]*?<\/figure>/g)]
