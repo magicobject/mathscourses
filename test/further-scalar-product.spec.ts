@@ -30,16 +30,16 @@ async function typeAndCheck(q: Locator, answer: string) {
   await q.getByRole('button', { name: 'Check' }).click();
 }
 
-// a.b for col(1, -2, 4) and col(3, 5, -2), which is -15
-const THREE_D_DOT = '.q[data-answers="-15"]';
-// the angle between col(2, -1, 3) and col(1, 4, -2), an obtuse angle of 117.8 degrees
-const OBTUSE_ANGLE = '.q[data-answers="117.8"]';
-// cos theta for col(3, 4) and col(5, 12), a fraction
-const COS_FRACTION = '.q[data-answers="63/65"]';
-// p so that col(p, 3) and col(4, -2) are perpendicular
-const UNKNOWN_P = '.q[data-answers="3/2"]';
-// the two values of p that make col(p, 3) and col(p, -12) perpendicular
-const TWO_VALUES = '.q[data-answers="6, -6;-6, 6;6 or -6;-6 or 6"]';
+// a.b for col(2, -3, 1) and col(4, 2, -5), which is -3
+const THREE_D_DOT = '.q[data-answers="-3"]';
+// the angle between col(2, 2, -1) and col(-3, 1, 2), an obtuse angle of 122.3 degrees
+const OBTUSE_ANGLE = '.q[data-answers="122.3"]';
+// cos theta for col(4, 3) and col(8, 15), a fraction
+const COS_FRACTION = '.q[data-answers="77/85"]';
+// x so that col(x, 5) and col(6, -3) are perpendicular
+const UNKNOWN_P = '.q[data-answers="5/2"]';
+// the two values of x that make col(x, 5) and col(x, -5) perpendicular
+const TWO_VALUES = '.q[data-answers="5, -5;-5, 5;5 or -5;-5 or 5"]';
 // 4i-3k as a column of three
 const COLUMN_OF_THREE = '.q[data-answers="4 | 0 | -3"]';
 // the vector from (1, 2) to (4, -1), a column of two
@@ -50,19 +50,19 @@ test.describe('the Scalar product page marks answers as it promises', () => {
 
   test('a scalar product in three dimensions is marked, and adding the components gets its message', async ({ page }) => {
     const q = page.locator(THREE_D_DOT).first();
-    await typeAndCheck(q, '9');
+    await typeAndCheck(q, '1');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('added the components instead of multiplying');
-    await typeAndCheck(q, '-15');
+    await typeAndCheck(q, '-3');
     await expect(q).toHaveClass(/q-correct/);
   });
 
   test('an obtuse angle is marked, and giving the acute angle gets its message', async ({ page }) => {
     const q = page.locator(OBTUSE_ANGLE).first();
-    await typeAndCheck(q, '62.2');
+    await typeAndCheck(q, '57.7');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('You gave the acute angle');
-    await typeAndCheck(q, '117.8');
+    await typeAndCheck(q, '122.3');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -70,28 +70,28 @@ test.describe('the Scalar product page marks answers as it promises', () => {
     const q = page.locator(COS_FRACTION).first();
     await typeAndCheck(q, '7/2');
     await expect(q).not.toHaveClass(/q-correct/);
-    await expect(q.locator('.q-feedback')).toContainText('added the two moduli');
-    await typeAndCheck(q, '63/65');
+    await expect(q.locator('.q-feedback')).toContainText('added the two lengths');
+    await typeAndCheck(q, '77/85');
     await expect(q).toHaveClass(/q-correct/);
   });
 
   test('an unknown that makes two vectors perpendicular is marked as a fraction or a decimal, and forgetting to divide gets its message', async ({ page }) => {
     const q = page.locator(UNKNOWN_P).first();
-    await typeAndCheck(q, '6');
+    await typeAndCheck(q, '15');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('did not divide by the number in front of');
-    await typeAndCheck(q, '1.5');
+    await typeAndCheck(q, '2.5');
     await expect(q).toHaveClass(/q-correct/);
   });
 
   test('two values of p are marked right in either order and with "or", and stopping at p squared gets its message', async ({ page }) => {
     const q = page.locator(TWO_VALUES).first();
-    await typeAndCheck(q, '36');
+    await typeAndCheck(q, '25');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('You stopped at');
-    await typeAndCheck(q, '6');
+    await typeAndCheck(q, '5');
     await expect(q).not.toHaveClass(/q-correct/);
-    for (const typedAnswer of ['-6, 6', '6 or -6']) {
+    for (const typedAnswer of ['-5, 5', '5 or -5']) {
       await typeAndCheck(q, typedAnswer);
       await expect(q, typedAnswer).toHaveClass(/q-correct/);
       await page.reload();
@@ -240,10 +240,10 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator(TWO_VALUES).first();
-      await typeAndCheck(q, '36');
+      await typeAndCheck(q, '25');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await typeAndCheck(q, '6, -6');
+      await typeAndCheck(q, '5, -5');
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }

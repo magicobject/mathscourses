@@ -73,9 +73,9 @@ test.describe('the roots page marks answers as it promises', () => {
 
   test('a multiple-choice option explains itself, then the right one is marked', async ({ page }) => {
     const q = page.locator(PICTURE_CHOICE, { hasText: 'four points on the circle' }).first();
-    await q.locator('.mc button[data-letter="A"]').click();
-    await expect(q.locator('.q-feedback.oops')).toBeVisible();
     await q.locator('.mc button[data-letter="B"]').click();
+    await expect(q.locator('.q-feedback.oops')).toBeVisible();
+    await q.locator('.mc button[data-letter="A"]').click();
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -168,7 +168,7 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator(PICTURE_CHOICE, { hasText: 'four points on the circle' }).first();
-      await q.locator('.mc button[data-letter="A"]').click();
+      await q.locator('.mc button[data-letter="B"]').click();
       const proof = page.locator('.exam-section .q[data-type="show"]').first();
       await proof.getByRole('button', { name: /show me the mark scheme/ }).click();
       expect(await violations(page), `${scheme}: wrong option and a mark scheme`).toEqual([]);
