@@ -49,7 +49,7 @@ const dataTokens = {
   'data-issues': () => `<ul>\n${DATA_SET.knownIssues.map((issue) => `<li>${escapeHtml(issue)}</li>`).join('\n')}\n</ul>`,
   'data-credit': () => [
     `<p>${escapeHtml(DATA_SET.attribution)}</p>`,
-    `<p class="data-credit">Source: ${escapeHtml(DATA_SET.sourceName)}, at <span class="address">${escapeHtml(DATA_SET.sourceAddress)}</span> (retrieved ${escapeHtml(DATA_SET.retrieved)}). This course rearranged it into one table and, for the clean file, moved the markers into their own columns.</p>`,
+    `<p class="data-credit">Source: ${escapeHtml(DATA_SET.sourceName)}, at <span class="address">${escapeHtml(DATA_SET.sourceAddress)}</span> (retrieved ${escapeHtml(DATA_SET.retrieved)}). This course took three of the Met Office's stations (Lerwick, Tiree and Oxford) and the years 1991 to 2020, and put them together in one table. In the clean file the markers are moved into their own columns.</p>`,
     `<p class="data-credit">Licence: the ${escapeHtml(DATA_SET.licenceName)}, at <span class="address">${escapeHtml(DATA_SET.licenceAddress)}</span>.</p>`,
   ].join('\n'),
 };
