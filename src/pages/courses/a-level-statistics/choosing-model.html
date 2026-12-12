@@ -1,0 +1,994 @@
+<main class="book strand-st-distributions" data-calc="scientific" data-book-page="topic" data-topic="choosing-model">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Distributions &middot; Part 2</span>
+      <h1>Choosing a distribution</h1>
+      <p class="lead">The score on a spinner, the number of faulty fuses in a sample, the time a train journey takes: before you can find a probability, you need a model. This course has three: the discrete uniform, the binomial and the normal distribution. This page puts them side by side. It shows how to choose one from the situation and from data, when a normal model can stand in for a binomial one, which calculator function each model needs, and how to say why a model fails.</p>
+      <p class="where-use"><b>Where you will use this:</b> whenever a question gives you a situation rather than a model. You choose the model, say why it fits, and then find the probability.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Choosing a distribution</span></nav>
+    {prereqs}
+    <div class="key"><p>This page brings together three topics in this course. Discrete probability distributions taught the <em>discrete uniform distribution</em>: a fixed list of values, all equally likely. The binomial distribution taught {m:X sim B(n, p)} and its four conditions. The normal distribution taught {m:Y sim N(mu, sigma^2)}, and The normal approximation to the binomial taught when {m:N(np, np(1-p))} can stand in for {m:B(n, p)}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-three-models-and-how-to-choose">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board asks you to choose a suitable distribution for a situation, with reasons, and to recognise when a binomial or normal model may not be appropriate. The discrete uniform distribution is named in the Edexcel and OCR MEI specifications. Boards differ on how far they take the normal approximation to the binomial. Check your own board&rsquo;s specification.</p>
+    <p><b>Your calculator.</b> Its distribution menu has the binomial and normal functions. On this page their inputs are always listed in the same order: for the binomial functions, the value (or a lower and an upper value), then the number of trials {m:n}, then the probability {m:p}; for the normal cumulative distribution function, the lower value, the upper value, the standard deviation {m:sigma} and the mean {m:mu}; for the inverse normal function, the area to the left, {m:sigma} and {m:mu}. Read the labels on your screen and match each number to its label. Some calculators ask for a lower and an upper value: enter 0, or a value far below the mean, as the lower value for &ldquo;at most&rdquo; or &ldquo;less than&rdquo;. Others ask for an upper value only and give the probability up to it: for &ldquo;more than&rdquo;, take that away from 1. Lesson 4 says which function to use for which question, with a check value for each.</p>
+    <p><b>Calculator or table?</b> If your board&rsquo;s booklet has a table of {m:P(Z<z)}, you can standardise instead and read the table. Because {m:z} and the table are rounded, the last decimal place can differ: where the two routes give different answers, both are accepted. The calculator on this page is a scientific one: use it for the arithmetic.</p>
+    <p><b>Accuracy.</b> Every question says how accurately to give the answer. Keep the calculator&rsquo;s full values while you work, and round only the final answer. Type the number only.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="4.335" data-mode="value">
+      <p class="qtext">{m:X sim B(34, 0.15)}. Find the variance of {m:X}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The variance of a binomial distribution is {m:np(1-p)}.</li><li>{m:1-p=0.85}, so work out {m:34*0.15*0.85}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.1">That is the mean, {m:np}. The variance also multiplies by {m:1-p}.</li>
+        <li data-if="28.9">That is {m:n(1-p)}, the mean number of failures. The variance is {m:np(1-p)}.</li>
+      </ul>
+      <div class="solution"><p>{m:np(1-p)=34*0.15*0.85=4.335}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0808" data-mode="value">
+      <p class="qtext">{m:W sim N(62, 6.25)}. Find {m:P(W>65.5)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>6.25 is the variance, so {m:sigma=sqrt(6.25)=2.5}.</li><li>Normal cumulative distribution function: lower value 65.5, upper value far above 62, {m:sigma=2.5}, {m:mu=62}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9192">That is {m:P(W<65.5)}. &ldquo;More than 65.5&rdquo; is the area on the right.</li>
+        <li data-if="0.2877">That uses 6.25 as the standard deviation. 6.25 is the variance, so {m:sigma=2.5}.</li>
+      </ul>
+      <div class="solution"><p>{m:sigma=2.5}, and {m:P(W>65.5)=0.080757}, which is 0.0808. With a table, {m:z=frac(3.5, 2.5)=1.4}, and {m:1-0.9192=0.0808}: the same.</p></div>
+    </div>
+    <div class="q" data-answers="0.28" data-mode="value">
+      <p class="qtext">A whole number {m:X} is picked at random from 1 to 25, each equally likely. Find {m:P(X>18)}. Give the exact value as a decimal. Type the number only.</p>
+      <ol class="ladder"><li>Each of the 25 numbers has probability {m:frac(1, 25)}.</li><li>More than 18 is 19, 20, and so on up to 25. How many numbers is that?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.32">That counts 18 too: 18 to 25 is 8 numbers. More than 18 starts at 19.</li>
+        <li data-if="0.72">That is {m:P(X<=18)}. You want the numbers above 18.</li>
+      </ul>
+      <div class="solution"><p>19 to 25 is {m:25-19+1=7} numbers, so {m:P(X>18)=frac(7, 25)=0.28}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a continuous random variable?</p>
+      <ul class="options">
+        <li data-correct>The time a swimmer takes to swim 100 metres</li>
+        <li data-why="Lengths are counted in whole numbers, so this variable is discrete.">The number of lengths a swimmer completes in an hour</li>
+        <li data-why="A lane number is one of the whole numbers 1 to 8, so it is discrete.">The lane number a swimmer is given, from 1 to 8</li>
+      </ul>
+      <ol class="ladder"><li>A continuous variable is measured, not counted.</li><li>Which of the three can take any value in a range?</li></ol>
+      <div class="solution"><p>A time is measured, and it can be any value in a range, such as 63.27 seconds. The other two are counted, so they take only whole numbers.</p></div>
+    </div>
+    <div class="q" data-answers="77.8" data-mode="value">
+      <p class="qtext">{m:Y sim N(72, 20.25)}. Find the value {m:a} for which {m:P(Y<a)=0.9}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the inverse normal function: enter the area to the left of {m:a}.</li><li>Area 0.9, {m:sigma=sqrt(20.25)=4.5}, {m:mu=72}.</li></ol>
+      <ul class="wrong">
+        <li data-if="98">That uses 20.25 as the standard deviation. It is the variance, so {m:sigma=4.5}.</li>
+        <li data-if="66.2">That is the value with 0.9 of the area to its <em>right</em>. Enter 0.9 as the area to the left.</li>
+      </ul>
+      <div class="solution"><p>The inverse normal function with area 0.9, {m:sigma=4.5}, {m:mu=72} gives 77.766982, which is 77.8. With a table of percentage points, {m:z=1.2816} and {m:a=72+1.2816*4.5=77.7672}: the same to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.1931" data-mode="value">
+      <p class="qtext">{m:X sim B(11, 0.45)}. Find {m:P(X=6)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;Exactly 6&rdquo; is one value: use the binomial probability function.</li><li>{m:x=6}, {m:n=11}, {m:p=0.45}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8262">That is {m:P(X<=6)}, from the cumulative function. You want exactly 6.</li>
+      </ul>
+      <div class="solution"><p>The binomial probability function with {m:x=6}, {m:n=11}, {m:p=0.45} gives 0.193077, which is 0.1931.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Three models, and how to choose</h2>
+    <p><b>An example first.</b> Here are three situations, each with its own model.</p>
+    <ul class="tick">
+      <li>A spinner has 5 equal sectors, numbered 1 to 5. {m:S} is the score. The five scores are equally likely, so {m:S} has a discrete uniform distribution: {m:P(S=s)=frac(1, 5)=0.2} for {m:s=1, 2, 3, 4, 5}.</li>
+      <li>12 bulbs are planted. Each one flowers with probability 0.85, independently of the others. {m:F} is the number that flower, so {m:F sim B(12, 0.85)}.</li>
+      <li>{m:T} is the time a commuter&rsquo;s train journey takes, in minutes. Times are measured, and records of past journeys have one peak, near 38 minutes, and are roughly symmetrical, with a standard deviation of about 2.5 minutes. So a normal model, {m:T sim N(38, 2.5^2)}, is a sensible choice.</li>
+    </ul>
+    <figure class="figure-lg">{fig:choosing-model-uniform}<figcaption>The spinner&rsquo;s score {m:S}: five values, every bar the same height.</figcaption></figure>
+    <figure class="figure-lg">{fig:choosing-model-binomial}<figcaption>{m:F sim B(12, 0.85)}: the whole numbers 0 to 12, with the tallest bars near {m:12*0.85=10.2}.</figcaption></figure>
+    <figure class="figure-lg">{fig:choosing-model-normal}<figcaption>{m:T sim N(38, 2.5^2)}: a smooth curve over every time, with one peak at the mean.</figcaption></figure>
+    <p>The three pictures show the first difference. The uniform and binomial models are <em>discrete</em>: they give a probability to each whole number. The normal model is <em>continuous</em>: it gives a probability to every interval of values.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the three models, and what each one needs.</p>
+      <div class="qtable-wide" tabindex="0" role="region" aria-label="Table of the three models and their conditions">
+      <table class="data">
+        <caption>The three models of this course</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">What it describes</th><th scope="col">Conditions</th><th scope="col">Values</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Discrete uniform</th><td>a value picked from a fixed list</td><td>every value equally likely; each has probability 1 divided by the number of values</td><td>the values in the list</td></tr>
+          <tr><th scope="row">Binomial, {m:B(n, p)}</th><td>the number of successes in trials</td><td>a fixed number of trials {m:n}; two outcomes; the same {m:p} on every trial; independent trials</td><td>{m:0, 1, "..."~, n}</td></tr>
+          <tr><th scope="row">Normal, {m:N(mu, sigma^2)}</th><td>a measured quantity</td><td>one peak and roughly symmetrical; values far from {m:mu} rare</td><td>any value in a range</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>To choose, ask three questions in order.</p>
+      <ol>
+        <li><b>Is the variable counted or measured?</b> A measured quantity (a time, a mass, a length) is continuous: the normal model is the one to check. A counted one is discrete.</li>
+        <li><b>If it is counted, what is counted?</b> The number of successes in a fixed number of trials points to the binomial. One value picked from a list, all equally likely, points to the uniform.</li>
+        <li><b>Do the conditions hold in this context?</b> Check each one and say why, using the situation&rsquo;s own words. If none of the three models fits, say so.</li>
+      </ol>
+      <p>A count can also be approximated by a normal model when it is binomial and {m:np} and {m:n(1-p)} are both more than 5 (lesson 3).</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a draw from a list</h3>
+      <p>A school fair has a draw. 30 balls, numbered 1 to 30, are put in a drum, mixed, and one is taken out without looking. {m:G} is the number on the ball. Choose a model for {m:G}, and find {m:P(G<=12)}.</p>
+      <ol class="steps"><li>{m:G} is one value picked from the list 1 to 30: it is discrete.</li><li>The balls are the same size and are mixed, so each number is equally likely. A discrete uniform model fits: {m:P(G=g)=frac(1, 30)} for {m:g=1, 2, "..."~, 30}.</li><li>1 to 12 is 12 numbers, so {m:P(G<=12)=frac(12, 30)=0.4}.</li></ol>
+      <p>No calculator function is needed for a uniform model: count the values and divide by how many there are.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a count of successes</h3>
+      <p>An inspector tests 28 fuses taken at random from a very large batch, in which 3% of fuses are faulty. {m:D} is the number of faulty fuses. Choose a model for {m:D}, and find {m:P(D<=1)}, to 4 decimal places.</p>
+      <ol class="steps"><li>{m:D} is counted: the number of faulty fuses (successes) in 28 tests (trials), a fixed number.</li><li>Each fuse is faulty or not: two outcomes. The batch is very large, so taking out 28 fuses hardly changes the proportion faulty: {m:p=0.03} on every test, and the tests are independent.</li><li>So {m:D sim B(28, 0.03)}. The binomial cumulative distribution function with {m:n=28}, {m:p=0.03}, up to 1, gives 0.795271.</li></ol>
+      <p>So {m:P(D<=1)=0.7953} to 4 decimal places. Check: {m:P(D=0)+P(D=1)=0.426195+0.369076=0.795271}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a measured quantity</h3>
+      <p>A machine fills bottles of water. Past checks of the volume, {m:V} millilitres, have one peak and are roughly symmetrical, with mean 502 ml and standard deviation 1.5 ml. Choose a model for {m:V}, and find {m:P(V<500)}, to 4 decimal places.</p>
+      <ol class="steps"><li>{m:V} is measured, so it is continuous: check the normal model.</li><li>One peak, roughly symmetrical: a normal model fits. {m:V sim N(502, 1.5^2)}, which is {m:N(502, 2.25)}.</li><li>Normal cumulative distribution function: lower value far below 502, upper value 500, {m:sigma=1.5}, {m:mu=502}. It gives 0.091211.</li></ol>
+      <p>So {m:P(V<500)=0.0912} to 4 decimal places. With a table, {m:z=frac(500-502, 1.5)=-1.33} to 2 decimal places, which gives {m:1-0.9082=0.0918}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: none of the three</h3>
+      <p>{m:E} is the number of emails that arrive in an office inbox in one hour. Which of the three models fits {m:E}?</p>
+      <ol class="steps"><li>{m:E} is counted, so it is discrete: the normal model is not the one to check.</li><li>There is no fixed number of trials: no list of emails that each arrive or not. So it is not binomial.</li><li>Its values have no fixed largest value, and nothing makes them equally likely, so it is not uniform.</li></ol>
+      <p>So none of the three models in this course fits {m:E}. Saying so, with the reason, is a good answer.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A bag holds a very large number of beads, and 15% of them are red. 60 beads are taken at random. {m:R} is the number of red beads.</p>
+      <ol class="steps"><li>{m:R} counts red beads (successes) in a fixed number of draws, and the bag is very large, so the draws are independent with the same probability. As a decimal, {m:p=}<span class="blank" data-answers="0.15">___</span>.</li><li>The mean number of red beads is {m:np=}<span class="blank" data-answers="9">___</span>.</li><li>With the binomial cumulative distribution function, the probability of at most 5 red beads, to 4 decimal places, is <span class="blank" data-answers="0.0968">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:R sim B(60, 0.15)}, with mean {m:60*0.15=9}. The cumulative function with {m:n=60}, {m:p=0.15}, up to 5, gives 0.096799, which is 0.0968.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: three models, and how to choose</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A fair coin is tossed 11 times. Which model suits the number of heads?</p>
+      <ul class="options">
+        <li data-correct>Binomial, with 11 trials and probability 0.5</li>
+        <li data-why="The 12 counts are not equally likely: 0 heads needs every toss to be a tail, but 5 heads can happen in many ways.">Discrete uniform on the whole numbers 0 to 11</li>
+        <li data-why="The count takes only the 12 whole numbers 0 to 11, and the binomial gives their probabilities exactly.">Normal, with mean 5.5</li>
+      </ul>
+      <ol class="ladder"><li>Is the variable counted or measured?</li><li>Is it the number of successes in a fixed number of independent trials?</li></ol>
+      <div class="solution"><p>The tosses are 11 trials, each a head (success) or not, with probability 0.5 every time, and one toss does not affect another. So the number of heads is {m:B(11, 0.5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cucumbers grow in a greenhouse under the same conditions. Which model suits the length of a cucumber picked at random?</p>
+      <ul class="options">
+        <li data-correct>Normal: a length is measured, and lengths are likely to cluster around a typical value</li>
+        <li data-why="There are no trials and no successes to count: a length is measured.">Binomial, counting the centimetres in the length</li>
+        <li data-why="A length is not one of a fixed list of values, and lengths near the typical one are more likely than very short or very long ones.">Discrete uniform on the possible lengths</li>
+      </ul>
+      <ol class="ladder"><li>Is a length counted or measured?</li><li>What shape would a histogram of many lengths be likely to have?</li></ol>
+      <div class="solution"><p>A length is measured, so it is continuous. Lengths grown in the same conditions bunch around a typical value, with fewer very short or very long ones: one peak, roughly symmetrical. A normal model is the one to check against data.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A learner driver takes the driving test until she passes. Which model suits the number of tests she takes?</p>
+      <ul class="options">
+        <li data-correct>None of the three: the number of tests is not fixed in advance, and the counts are not equally likely</li>
+        <li data-why="A binomial counts successes in a fixed number of trials. Here the number of tests is what varies.">Binomial, with one trial for each test</li>
+        <li data-why="The counts are not equally likely: passing on the first or second test is far more likely than needing twenty.">Discrete uniform on 1, 2, 3 and so on</li>
+      </ul>
+      <ol class="ladder"><li>Is there a fixed number of trials?</li><li>Are 1 test, 2 tests and 20 tests equally likely?</li></ol>
+      <div class="solution"><p>The count stops when she passes, so there is no fixed {m:n}: not binomial. Small counts are much more likely than large ones: not uniform. It is a count, not a measurement: not normal. None of the three fits. (Her chance of passing may also change as she practises.)</p></div>
+    </div>
+    <div class="q" data-answers="0.16" data-mode="value">
+      <p class="qtext">A random number generator gives a whole number from 1 to 50, each equally likely. Find the probability that the number is a multiple of 6. Give the exact value as a decimal. Type the number only.</p>
+      <ol class="ladder"><li>A discrete uniform model: each number has probability {m:frac(1, 50)}.</li><li>List the multiples of 6 up to 50: 6, 12, 18, and so on. How many are there?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1667">That is {m:frac(1, 6)}. It would be right if the list went on for ever, but it stops at 50: count the multiples of 6 from 1 to 50.</li>
+      </ul>
+      <div class="solution"><p>The multiples are 6, 12, 18, 24, 30, 36, 42 and 48: 8 of them ({m:54} is too big). So the probability is {m:frac(8, 50)=0.16}.</p></div>
+    </div>
+    <div class="q" data-answers="0.2618" data-mode="value">
+      <p class="qtext">A tennis player&rsquo;s first serve goes in with probability 0.62 each time, independently of her other serves. In one game she makes 9 first serves. Choose a model for the number that go in, and find the probability that exactly 6 go in, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>9 serves (trials), each in or not, with the same probability, independently: {m:X sim B(9, 0.62)}.</li><li>Exactly 6: the binomial probability function with {m:x=6}, {m:n=9}, {m:p=0.62}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7287">That is {m:P(X<=6)}, from the cumulative function. &ldquo;Exactly 6&rdquo; is one value.</li>
+        <li data-if="0.5331">That is {m:P(X>=6)}. &ldquo;Exactly 6&rdquo; is one value.</li>
+      </ul>
+      <div class="solution"><p>{m:X sim B(9, 0.62)}, and the binomial probability function with {m:x=6}, {m:n=9}, {m:p=0.62} gives 0.261806, which is 0.2618.</p></div>
+    </div>
+    <div class="q" data-answers="0.0478;0.0475" data-mode="value">
+      <p class="qtext">The heights of the sunflowers in a large field, in centimetres, have one peak and are roughly symmetrical, with mean 182 and standard deviation 9. Choose a model for the height {m:H} of a sunflower picked at random, and find {m:P(H>197)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>A height is measured, with one peak and a roughly symmetrical shape: {m:H sim N(182, 9^2)}.</li><li>Lower value 197, upper value far above 182, {m:sigma=9}, {m:mu=182}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9522">That is {m:P(H<197)}. &ldquo;Taller than 197&rdquo; is the area on the right.</li>
+      </ul>
+      <div class="solution"><p>{m:H sim N(182, 81)}, and {m:P(H>197)=0.047790}, which is 0.0478. A table, with {m:z=frac(15, 9)=1.67}, gives {m:1-0.9525=0.0475}: both are accepted.</p></div>
+    </div>
+    <div class="q" data-answers="0.2265" data-mode="value">
+      <p class="qtext">A fair dice with 20 faces, numbered 1 to 20, is rolled 18 times. Choose a model for the number of times it shows 20, and find the probability that it shows 20 at least twice, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>18 rolls, each a 20 or not, with probability {m:frac(1, 20)=0.05} every time: {m:X sim B(18, 0.05)}.</li><li>{m:P(X>=2)=1-P(X<=1)}: the cumulative function with {m:n=18}, {m:p=0.05}, up to 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0581">That is {m:1-P(X<=2)}, which is more than 2. At least twice includes 2.</li>
+        <li data-if="0.1683">That is {m:P(X=2)} only. At least twice also counts 3, 4 and more.</li>
+        <li data-if="0.7735">That is {m:P(X<=1)}. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=1)=0.773523}, so {m:P(X>=2)=1-0.773523=0.226477}, which is 0.2265.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Judging a model from data</h2>
+    <p><b>An example first.</b> A factory packs light bulbs in boxes of 12. For 200 boxes, the number of broken bulbs in each box is counted. The counts have mean 1.8 and variance 4.6 (dividing by 200). Is a binomial model reasonable?</p>
+    <p>If each bulb broke independently with the same probability {m:p}, the count would be {m:B(12, p)}, with mean {m:12p}. Matching the data&rsquo;s mean, {m:12p=1.8}, gives {m:p=0.15}. That binomial model has variance {m:12*0.15*0.85=1.53}. The data vary three times as much as that. A dropped box breaks several bulbs at once, so breakages in one box are not independent: the binomial model is not reasonable.</p>
+    <div class="key">
+      <p><b>Key idea:</b> use the data to check the model you chose.</p>
+      <ul class="tick">
+        <li><b>A binomial model, for counts out of {m:n}.</b> Estimate {m:p} as the mean of the counts divided by {m:n}. Then work out {m:np(1-p)} and compare it with the variance of the data. A data variance much bigger than {m:np(1-p)} means the trials are not independent, or {m:p} is not the same every time.</li>
+        <li><b>A normal model, for measurements.</b> A histogram should have one peak and be roughly symmetrical. The mean and the median should be close. About 68% of the values should be within 1 standard deviation of the mean, and about 95% within 2. The model should not give a real chance to impossible values, such as negative ones.</li>
+        <li><b>A discrete uniform model.</b> Each value should turn up about equally often: with 6 values and 120 results, about 20 of each, never exactly.</li>
+        <li><b>Discrete or continuous?</b> A count with only a few values, near 0, is not well modelled by a normal curve, even when the mean and the median are close.</li>
+      </ul>
+      <p>Data never fit a model exactly. Look for a clear failure, not a small difference. <a href="#s-why-it-works">Why it works</a> says why clustered trials spread the counts out.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a normal model from the practice data set</h3>
+      <p>This uses <a href="data-set.html">the practice data set</a>. The column tmax_degC is the mean daily maximum temperature for a month, in degrees Celsius: the average, over the days of that month, of each day&rsquo;s highest temperature. The histogram shows tmax_degC for the 30 Novembers at Oxford, 1991 to 2020. The mean is 10.87 &deg;C, the median 10.9 &deg;C and the standard deviation 1.32 &deg;C (dividing by 30). 22 of the 30 values are within 1 standard deviation of the mean, and 28 within 2. Is a normal model reasonable?</p>
+      <ol class="steps"><li>tmax_degC is measured, so it is continuous.</li><li>Shape: one peak, from 9 to 12 &deg;C, and the bars fall away on both sides, roughly evenly.</li><li>The mean, 10.87 &deg;C, and the median, 10.9 &deg;C, are close.</li><li>{m:frac(22, 30)=73}% are within 1 standard deviation and {m:frac(28, 30)=93}% within 2, to the nearest whole number: near 68% and 95% for 30 values.</li></ol>
+      <p>So a normal model is reasonable: {m:N(10.87, 1.32^2)}.</p>
+    </div>
+    <figure class="figure-lg">{fig:choosing-model-oxford-november}<figcaption>tmax_degC for the 30 Novembers at Oxford, 1991 to 2020: one peak, and roughly the same fall on each side.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>In the practice data set, rain_mm is the total rainfall in a month, in millimetres, written to 1 decimal place. Its last digit is the digit after the decimal point. The table counts the last digits of all 360 values of rain_mm at Oxford. Is a discrete uniform model on 0 to 9 reasonable for the last digit?</p>
+      <div class="qtable-wide" tabindex="0" role="region" aria-label="Table of the last digits of rain_mm at Oxford">
+      <table class="data">
+        <caption>Last digit of rain_mm, Oxford, 360 months</caption>
+        <thead><tr><th scope="col">Digit</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+        <tbody><tr><th scope="row">Count</th><td>28</td><td>33</td><td>43</td><td>37</td><td>35</td><td>37</td><td>41</td><td>32</td><td>37</td><td>37</td></tr></tbody>
+      </table>
+      </div>
+      <ol class="steps"><li>A uniform model expects the same count for each of the 10 digits: {m:frac(360, 10)=}<span class="blank" data-answers="36">___</span>.</li><li>The count furthest from that is for the digit 0. It is below the expected count by <span class="blank" data-answers="8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(360, 10)=36}, and {m:36-28=8}. Every count is between 28 and 43: within 8 of 36 on either side, with no pattern, such as every even digit high. So a uniform model is reasonable for the last digit at Oxford.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: judging a model from data</h2>
+    <div class="q" data-answers="0.23" data-mode="value">
+      <p class="qtext">Each of 150 bags holds 20 sweets. In each bag the number of orange sweets is counted, and the mean of the 150 counts is 4.6. A binomial model {m:B(20, p)} is suggested for the count in a bag. Estimate {m:p}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The mean of {m:B(20, p)} is {m:20p}.</li><li>Solve {m:20p=4.6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0307">That divides by 150, the number of bags. Each count is out of 20 sweets, so divide by 20.</li>
+      </ul>
+      <div class="solution"><p>{m:20p=4.6}, so {m:p=frac(4.6, 20)=0.23}.</p></div>
+    </div>
+    <div class="q" data-answers="3.542" data-mode="value">
+      <p class="qtext">For the sweets in the last question, find the variance of the number of orange sweets in a bag that the model {m:B(20, 0.23)} gives, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The variance of {m:B(n, p)} is {m:np(1-p)}.</li><li>{m:20*0.23*0.77}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.6">That is the mean, {m:np}. The variance also multiplies by {m:1-p}.</li>
+        <li data-if="15.4">That is {m:n(1-p)}, the mean number of sweets that are not orange.</li>
+      </ul>
+      <div class="solution"><p>{m:np(1-p)=20*0.23*0.77=3.542}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For the 150 bags of sweets, the variance of the counts of orange sweets is 8.9 (dividing by 150). What does this say about the binomial model of the last two questions?</p>
+      <ul class="options">
+        <li data-correct>It is a poor model: the counts vary far more than it allows, so the chance of an orange sweet is probably not the same in every bag</li>
+        <li data-why="The model was made to match the mean, so a matching mean shows nothing. The spread is the check.">It is a good model, because its mean matches the data</li>
+        <li data-why="A binomial count can vary, but this one varies about two and a half times as much as the model allows.">It is a good model, because counts always vary from bag to bag</li>
+      </ul>
+      <ol class="ladder"><li>Compare 8.9 with the model&rsquo;s variance, 3.542.</li><li>What could make some bags have many orange sweets and others very few?</li></ol>
+      <div class="solution"><p>8.9 is about two and a half times 3.542. If sweets of one colour are bagged in batches, some bags get many orange sweets and some very few: {m:p} differs from bag to bag, and the binomial model is not reasonable.</p></div>
+    </div>
+    <p>The next questions use <a href="data-set.html">the practice data set</a>. The column airfrost_days is the number of days of air frost in a month: days on which the lowest air temperature was below 0&nbsp;&deg;C.</p>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Open the practice data set. In how many of the 30 Marches at Tiree, 1991 to 2020, was airfrost_days equal to 0? Give a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Keep the rows where the station is Tiree and the month is 3.</li><li>Count the rows where airfrost_days is 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That counts the Marches with at least one day of air frost. The question asks for those with none.</li>
+      </ul>
+      <div class="solution"><p>16 of the 30 Marches had no air frost; the other 14 had between 1 and 8 days.</p></div>
+    </div>
+    <div class="q" data-answers="0.258" data-mode="value">
+      <p class="qtext">The 30 values of airfrost_days for March at Tiree have mean 1.53 days and standard deviation 2.35 days (dividing by 30). A student models them by {m:N(1.53, 2.35^2)}. Find the probability this model gives to fewer than 0 days of air frost, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Fewer than 0 days is the area to the left of 0.</li><li>Lower value far below 1.53, upper value 0, {m:sigma=2.35}, {m:mu=1.53}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.391">That uses {m:2.35^2=5.5225} as the standard deviation. Enter {m:sigma=2.35}.</li>
+        <li data-if="0.742">That is the probability of more than 0 days. Fewer than 0 is the area on the left.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<0)=0.257503}, which is 0.258. A table, with {m:z=frac(-1.53, 2.35)=-0.65}, gives {m:1-0.7422=0.2578}, also 0.258. The model gives about a quarter of Marches a negative number of frost days, which is impossible.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Using your answers to the last two questions, is the student&rsquo;s normal model reasonable for airfrost_days at Tiree in March?</p>
+      <ul class="options">
+        <li data-correct>No: over half the Marches had no frost, so the median is 0, far below the mean, and the curve puts about a quarter of its area below 0</li>
+        <li data-why="Matching the mean and standard deviation of the data does not make the shape right: these counts pile up at 0 with a tail to the right.">Yes: the model has the same mean and standard deviation as the data</li>
+        <li data-why="30 values are enough to see the shape. The shape, not the number of values, is the problem.">No: 30 values are too few for any model</li>
+      </ul>
+      <ol class="ladder"><li>16 of the 30 values are 0. What is the median?</li><li>Compare the median with the mean, and think about the probability below 0.</li></ol>
+      <div class="solution"><p>With 16 zeros, the 15th and 16th values in order are both 0, so the median is 0, well below the mean of 1.53. The counts pile up at 0 with a long tail to the right, and the model wastes about 0.258 of its probability on negative counts. A normal model is not reasonable.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The table counts the last digit of rain_mm (the digit after the decimal point) for all 360 months at Tiree in the practice data set. Is a discrete uniform model on the ten digits reasonable for this last digit?</p>
+      <div class="qtable-wide" tabindex="0" role="region" aria-label="Table of the last digits of rain_mm at Tiree">
+      <table class="data">
+        <caption>Last digit of rain_mm, Tiree, 360 months</caption>
+        <thead><tr><th scope="col">Digit</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+        <tbody><tr><th scope="row">Count</th><td>63</td><td>12</td><td>47</td><td>16</td><td>61</td><td>12</td><td>59</td><td>15</td><td>58</td><td>17</td></tr></tbody>
+      </table>
+      </div>
+      <ul class="options">
+        <li data-correct>No: each even digit turns up 47 to 63 times, and each odd digit only 12 to 17 times</li>
+        <li data-why="The counts do add up to 360, but every table of 360 last digits does. The question is whether the ten counts are about equal.">Yes: the counts add up to 360</li>
+        <li data-why="The differences are not small: an even digit is at least 2.7 times as common as any odd digit, a clear pattern.">Yes: the counts are never exactly equal under a uniform model, so differences are expected</li>
+      </ul>
+      <ol class="ladder"><li>A uniform model expects about {m:frac(360, 10)=36} of each digit.</li><li>Look at the even digits and the odd digits separately.</li></ol>
+      <div class="solution"><p>The even digits have counts from 47 to 63 and the odd digits from 12 to 17, far from 36 each, in a clear pattern. A uniform model is not reasonable for the last digit of rain_mm at Tiree, though it was for Oxford.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Open the practice data set. For the 360 months at Lerwick, count the values of rain_mm whose last digit (the digit after the decimal point) is 5. Give a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Keep the rows where the station is Lerwick.</li><li>Count the rain_mm values that end in .5, such as 120.5.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">36 is the count a uniform model expects for each digit, {m:frac(360, 10)}. Count the values in the data set.</li>
+      </ul>
+      <div class="solution"><p>18 of Lerwick&rsquo;s 360 values end in 5: half of the 36 that a uniform model expects. At Lerwick, as at Tiree, the odd last digits are less common than the even ones.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A six-sided dice is made on a 3D printer and rolled 300 times. The chart shows the proportion of rolls that gave each score. Is a discrete uniform model reasonable for the score?</p>
+      <figure class="qfig-lg">{fig:choosing-model-printed-dice}</figure>
+      <ul class="options">
+        <li data-correct>No: the higher scores come up more and more often, and 6 came up more than twice as often as 1</li>
+        <li data-why="Every score from 1 to 6 did come up, but a uniform model needs them to come up about equally often.">Yes: every score from 1 to 6 came up</li>
+        <li data-why="A dice has six scores, but this one may not be fair: its results are the evidence.">Yes: a dice always has a uniform distribution</li>
+      </ul>
+      <ol class="ladder"><li>A uniform model expects about {m:frac(300, 6)=50} of each score.</li><li>Compare the count for 1 with the count for 6.</li></ol>
+      <div class="solution"><p>The counts are 31, 44, 50, 53, 55 and 67: they rise steadily, and 67 is more than twice 31. The dice favours high scores, so a uniform model is not reasonable.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student counts the months in a year at Lerwick with rain_mm above 100, and models that count by {m:B(12, p)}. Over the 30 years of the practice data set, the number of years in which each month had rain_mm above 100 is: January 24, February 22, March 17, April 1, May 2, June 1, July 6, August 9, September 18, October 23, November 27, December 27. Which binomial condition fails?</p>
+      <ul class="options">
+        <li data-correct>The probability is not the same for every month: a wet month is far more likely in winter than in summer</li>
+        <li data-why="Every year has 12 months, so the number of trials is fixed.">The number of trials is not fixed</li>
+        <li data-why="Each month either has rain_mm above 100 or not: two outcomes.">Each month has more than two outcomes</li>
+      </ul>
+      <ol class="ladder"><li>Work out the proportion for January and for June.</li><li>Which condition needs the same {m:p} on every trial?</li></ol>
+      <div class="solution"><p>January was wet in {m:frac(24, 30)=0.8} of the years, but June in only {m:frac(1, 30)}. The chance of a wet month changes with the season, so {m:p} is not constant and the count is not binomial.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. A normal approximation, or the exact binomial?</h2>
+    <p><b>An example first.</b> A count {m:X sim B(46, 0.35)} has {m:np=16.1} and {m:n(1-p)=29.9}. Both are more than 5, so its bars are close to symmetrical, and {m:N(16.1, 10.465)} is a reasonable approximation, because {m:16.1*0.65=10.465}. But your calculator can also give the exact value from the binomial cumulative distribution function. Which should you use?</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a count that is binomial,</p>
+      <ul class="tick">
+        <li>if the question asks for a normal approximation, check that {m:np} and {m:n(1-p)} are both more than 5, then use {m:N(np, np(1-p))} with a continuity correction;</li>
+        <li>if the question names no method, the binomial cumulative distribution function gives the exact value, which is better;</li>
+        <li>if {m:np} or {m:n(1-p)} is 5 or less, do not use a normal approximation: the bars are lopsided, so use the binomial.</li>
+      </ul>
+      <p>If the count is not binomial, because a condition fails, neither the binomial nor its approximation is a fair model.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: both ways</h3>
+      <p>{m:X sim B(46, 0.35)}. Find {m:P(X>=20)}, to 4 decimal places, first with a normal approximation and then exactly.</p>
+      <ol class="steps"><li>{m:np=16.1} and {m:n(1-p)=29.9}: both more than 5. {m:Y sim N(16.1, 10.465)}, so {m:sigma=sqrt(10.465)=3.234965}.</li><li>At least 20 includes 20, whose block starts at 19.5: {m:P(X>=20)~=P(Y>19.5)}. Lower value 19.5, upper value far above 16.1, {m:sigma=3.234965}, {m:mu=16.1} gives 0.146626.</li><li>Exact: {m:P(X>=20)=1-P(X<=19)}. The binomial cumulative distribution function with {m:n=46}, {m:p=0.35}, up to 19, gives 0.853143, so {m:1-0.853143=0.146857}.</li></ol>
+      <p>The approximation is 0.1466 and the exact value is 0.1469, to 4 decimal places: close, because both {m:np} and {m:n(1-p)} are well over 5. A table, with {m:z=1.05}, gives 0.1469 for the approximation.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when the approximation is not reasonable</h3>
+      <p>Each of 250 independent emails is caught by a spam filter by mistake with probability 0.012. {m:X} is the number caught by mistake. Find {m:P(X<=1)}, to 4 decimal places.</p>
+      <ol class="steps"><li>{m:X sim B(250, 0.012)}, with {m:np=250*0.012=3}: not more than 5.</li><li>So use the binomial cumulative distribution function with {m:n=250}, {m:p=0.012}, up to 1. It gives 0.197349.</li></ol>
+      <p>So {m:P(X<=1)=0.1973}. A normal approximation, {m:N(3, 2.964)} with {m:P(Y<1.5)}, would give 0.1918: out by more than 0.005, because the bars pile up near 0.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim B(72, 0.25)}. Use a normal approximation to find {m:P(X<15)}, to 4 decimal places.</p>
+      <ol class="steps"><li>The mean of the approximation is {m:np=}<span class="blank" data-answers="18">___</span>.</li><li>Its variance is {m:np(1-p)=}<span class="blank" data-answers="13.5">___</span>.</li><li>Less than 15 is at most 14, so the continuity correction uses the boundary <span class="blank" data-answers="14.5">___</span>.</li><li>To 4 decimal places, the approximation is <span class="blank" data-answers="0.1704;0.1711">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:np=72*0.25=18}, which is more than 5, and {m:np(1-p)=18*0.75=13.5}; {m:n(1-p)=54}. {m:sigma=3.674235}, and {m:P(Y<14.5)=0.170402}, which is 0.1704. A table, with {m:z=-0.95}, gives 0.1711.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a normal approximation, or the exact binomial?</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which of these binomial distributions is a normal approximation reasonable?</p>
+      <ul class="options">
+        <li data-correct>36 trials with p = 0.2</li>
+        <li data-why="The expected number of successes is 300 times 0.015, which is 4.5: not more than 5.">300 trials with p = 0.015</li>
+        <li data-why="The expected number of failures is 40 times 0.12, which is 4.8: not more than 5.">40 trials with p = 0.88</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:np} and {m:n(1-p)} for each one.</li><li>Both must be more than 5.</li></ol>
+      <div class="solution"><p>{m:36*0.2=7.2} and {m:36*0.8=28.8}: both are more than 5. The second expects 4.5 successes and the third 4.8 failures, so they fail.</p></div>
+    </div>
+    <div class="q" data-answers="0.2192;0.2206" data-mode="value">
+      <p class="qtext">{m:X sim B(85, 0.4)}. Use a normal approximation to find {m:P(X<=30)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:np=34} and {m:np(1-p)=20.4}, so {m:Y sim N(34, 20.4)}.</li><li>At most 30 includes 30: find {m:P(Y<30.5)}, with {m:sigma=sqrt(20.4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1879">That is {m:P(Y<30)}, with no continuity correction. The block for 30 runs up to 30.5.</li>
+        <li data-if="0.1595">That is {m:P(Y<29.5)}, which leaves out 30. At most 30 includes it.</li>
+        <li data-if="0.2202">That is the exact binomial value. It is close, but the question asks for the normal approximation.</li>
+      </ul>
+      <div class="solution"><p>{m:sigma=4.516636}, and {m:P(Y<30.5)=0.219196}, which is 0.2192. A table, with {m:z=-0.77}, gives 0.2206: both are accepted. (The exact value is 0.220167.)</p></div>
+    </div>
+    <div class="q" data-answers="0.1881" data-mode="value">
+      <p class="qtext">{m:X sim B(110, 0.25)}. Find the exact value of {m:P(X>=32)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;Exact&rdquo; means the binomial cumulative distribution function: {m:P(X>=32)=1-P(X<=31)}.</li><li>{m:n=110}, {m:p=0.25}, up to 31.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1361">That is {m:1-P(X<=32)}, which is more than 32. At least 32 includes 32.</li>
+        <li data-if="0.1892">That is the normal approximation, {m:P(Y>31.5)}. The question asks for the exact value.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=31)=0.811938}, so {m:P(X>=32)=1-0.811938=0.188062}, which is 0.1881.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim B(400, 0.005)}. A question asks for {m:P(X<=3)}, to 4 decimal places. Which method should you use?</p>
+      <ul class="options">
+        <li data-correct>The binomial cumulative distribution function, because only 2 successes are expected</li>
+        <li data-why="400 trials is a lot, but the expected number of successes, 400 times 0.005, is 2: the bars pile up near 0.">A normal approximation, because there are 400 trials</li>
+        <li data-why="Without a continuity correction, the approximation is worse still; and with only 2 successes expected it is not reasonable at all.">A normal approximation without a continuity correction</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:np}.</li><li>Is it more than 5?</li></ol>
+      <div class="solution"><p>{m:np=400*0.005=2}, which is not more than 5, so a normal approximation is poor. The binomial cumulative function gives the exact value.</p></div>
+    </div>
+    <div class="q" data-answers="0.1108;0.1112" data-mode="value">
+      <p class="qtext">A website shows an advert to 140 visitors. Each visitor clicks on it with probability 0.12, independently of the others. Use a normal approximation to find the probability that more than 21 visitors click, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:X sim B(140, 0.12)}, with {m:np=16.8} and {m:np(1-p)=14.784}.</li><li>More than 21 starts at 22, whose block starts at 21.5: find {m:P(Y>21.5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.168">That is {m:P(Y>20.5)}, which takes in 21. More than 21 starts at 22.</li>
+        <li data-if="0.1373">That is {m:P(Y>21)}, with no continuity correction. Use 21.5.</li>
+      </ul>
+      <div class="solution"><p>{m:np=16.8} and {m:n(1-p)=123.2}: both more than 5. {m:sigma=sqrt(14.784)=3.844997}, and {m:P(Y>21.5)=0.110784}, which is 0.1108. A table, with {m:z=1.22}, gives 0.1112: both are accepted.</p></div>
+    </div>
+    <div class="q" data-answers="0.1132" data-mode="value">
+      <p class="qtext">For the advert in the last question, find the exact probability that more than 21 visitors click, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X>21)=1-P(X<=21)}.</li><li>The binomial cumulative distribution function with {m:n=140}, {m:p=0.12}, up to 21.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.167">That is {m:1-P(X<=20)}, which is at least 21. More than 21 leaves 21 out.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=21)=0.886797}, so {m:P(X>21)=1-0.886797=0.113203}, which is 0.1132. The approximation in the last question, 0.1108, is out by about 0.002.</p></div>
+    </div>
+    <div class="q" data-answers="84" data-mode="value">
+      <p class="qtext">{m:X sim B(n, 0.06)}. Find the smallest number of trials {m:n} for which a normal approximation is reasonable by lesson 3&rsquo;s rule. Give a whole number. Type the number only.</p>
+      <ol class="ladder"><li>With {m:p=0.06}, successes are rare: {m:0.06n>5} is the harder condition.</li><li>{m:n>frac(5, 0.06)=83.33}.</li></ol>
+      <ul class="wrong">
+        <li data-if="83">With {m:n=83}, {m:np=4.98}, which is not more than 5.</li>
+      </ul>
+      <div class="solution"><p>{m:0.06n>5} gives {m:n>83.33}, so the smallest whole number is 84. Then {m:np=5.04} and {m:n(1-p)=78.96}: both are more than 5.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Choosing the calculator function</h2>
+    <p><b>An example first.</b> {m:X sim B(17, 0.45)}, and you want {m:P(X>=9)}. The binomial probability function gives one value, such as {m:P(X=9)}: not enough. The cumulative function gives {m:P(X<=x)}, which adds up from 0. At least 9 is everything except 0 to 8, so {m:P(X>=9)=1-P(X<=8)}. Choosing the function is half of the question.</p>
+    <p><b>Your calculator&rsquo;s functions.</b> They are in the distribution (or statistics) menu. The names differ between calculators: look for &ldquo;binomial&rdquo; and &ldquo;normal&rdquo;. On this page the inputs are always listed in the same order, given below. Read the labels on your screen and match each number to its label. The binomial cumulative function and the normal cumulative function come in two styles:</p>
+    <ul class="tick">
+      <li><b>A lower and an upper value.</b> For the binomial, enter 0 as the lower value for {m:P(X<=x)}. For the normal, enter a value far below the mean for &ldquo;less than&rdquo;, and far above it for &ldquo;more than&rdquo;.</li>
+      <li><b>An upper value only.</b> The calculator gives {m:P(X<=x)} for the binomial, or {m:P(Y<y)} for the normal. For &ldquo;more than&rdquo;, take the answer away from 1.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> what you want decides the function.</p>
+      <div class="qtable-wide" tabindex="0" role="region" aria-label="Table of which calculator function to use">
+      <table class="data">
+        <caption>Which function, with which inputs, and a check value</caption>
+        <thead><tr><th scope="col">You want</th><th scope="col">Function</th><th scope="col">Inputs, in this order</th><th scope="col">Check value</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">a uniform probability</th><td>none</td><td>count the values you want, divide by how many there are</td><td>4 values of 10 give 0.4</td></tr>
+          <tr><th scope="row">{m:P(X=x)}, binomial</th><td>binomial probability function</td><td>{m:x}, {m:n}, {m:p}</td><td>{m:x=2}, {m:n=5}, {m:p=0.5} gives 0.3125</td></tr>
+          <tr><th scope="row">{m:P(X<=x)}, binomial</th><td>binomial cumulative distribution function</td><td>lower value (if asked), upper value {m:x}, {m:n}, {m:p}</td><td>0, 2, {m:n=5}, {m:p=0.5} gives 0.5</td></tr>
+          <tr><th scope="row">{m:P(a<Y<b)}, normal</th><td>normal cumulative distribution function</td><td>lower value {m:a}, upper value {m:b}, {m:sigma}, {m:mu}</td><td>{m:-1}, 1, {m:sigma=1}, {m:mu=0} gives 0.682689&hellip;</td></tr>
+          <tr><th scope="row">a value {m:a} from a probability, normal</th><td>inverse normal function</td><td>the area to the left of {m:a}, {m:sigma}, {m:mu}</td><td>area 0.95, {m:sigma=1}, {m:mu=0} gives 1.644853&hellip;</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul class="tick">
+        <li>Binomial &ldquo;at least {m:x}&rdquo; is {m:1-P(X<=x-1)}; &ldquo;from {m:a} to {m:b}&rdquo; is {m:P(X<=b)-P(X<=a-1)}.</li>
+        <li>Normal: enter {m:sigma}, never the variance. For a value with an area {m:q} to its <em>right</em>, enter {m:1-q} as the area to the left.</li>
+        <li>A normal variable is continuous, so the probability of one exact value is 0: {m:P(Y=a)=0}. There is no function to use.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: at least, for a binomial</h3>
+      <p>{m:X sim B(17, 0.45)}. Find {m:P(X>=9)}, to 4 decimal places.</p>
+      <ol class="steps"><li>At least 9 is not one value, so not the probability function. {m:P(X>=9)=1-P(X<=8)}.</li><li>Binomial cumulative distribution function: lower value 0 (if asked), upper value 8, {m:n=17}, {m:p=0.45}. It gives 0.662564.</li><li>{m:1-0.662564=0.337436}.</li></ol>
+      <p>So {m:P(X>=9)=0.3374} to 4 decimal places.</p>
+      <figure class="figure-lg">{fig:choosing-model-at-least}<figcaption>{m:X sim B(17, 0.45)}: the hatched bars, 9 to 17, are {m:P(X>=9)}; the plain bars, 0 to 8, are {m:P(X<=8)}.</figcaption></figure>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a value from a probability</h3>
+      <p>The masses of apples from an orchard are modelled by {m:M sim N(152, 64)}, in grams. Find the mass that 15% of apples are heavier than, to 1 decimal place.</p>
+      <ol class="steps"><li>A value from a probability: the inverse normal function.</li><li>15% are heavier, so the area to the left is {m:1-0.15=0.85}. {m:sigma=sqrt(64)=8}.</li><li>Area 0.85, {m:sigma=8}, {m:mu=152} gives 160.291467.</li></ol>
+      <p>So 15% of apples are heavier than 160.3 grams. With a table of percentage points, {m:z=1.0364} and {m:152+1.0364*8=160.2912}: the same.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim B(22, 0.15)}. Find {m:P(2<=X<=5)}, to 4 decimal places.</p>
+      <ol class="steps"><li>From 2 to 5 is {m:P(X<=5)} take away the cumulative probability up to <span class="blank" data-answers="1">___</span>.</li><li>To 4 decimal places, the cumulative function with {m:n=22}, {m:p=0.15}, up to 5, gives <span class="blank" data-answers="0.9001">___</span>.</li><li>To 4 decimal places, {m:P(2<=X<=5)=}<span class="blank" data-answers="0.7633">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(2<=X<=5)=P(X<=5)-P(X<=1)}, because the values 0 and 1 are not wanted. {m:P(X<=5)=0.900055} and {m:P(X<=1)=0.136724}, so the answer is {m:0.900055-0.136724=0.763331}, which is 0.7633.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: choosing the calculator function</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim B(16, 0.7)}. Which function, with which inputs, gives {m:P(X=11)}?</p>
+      <ul class="options">
+        <li data-correct>The binomial probability function, with x = 11, n = 16 and p = 0.7</li>
+        <li data-why="The cumulative function adds up every value from 0 to 11, so it gives the probability of at most 11.">The binomial cumulative distribution function, up to 11</li>
+        <li data-why="A normal approximation needs the expected number of failures, 16 times 0.3 which is 4.8, to be more than 5; and the exact value is available anyway.">The normal cumulative distribution function from 10.5 to 11.5</li>
+      </ul>
+      <ol class="ladder"><li>Is &ldquo;exactly 11&rdquo; one value or many?</li><li>Which function gives the probability of one value?</li></ol>
+      <div class="solution"><p>Exactly 11 is one value, so use the binomial probability function with {m:x=11}, {m:n=16}, {m:p=0.7}. It gives 0.210 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:Y sim N(85, 36)}. Which gives the value below which 30% of the distribution lies?</p>
+      <ul class="options">
+        <li data-correct>The inverse normal function with area 0.3, standard deviation 6 and mean 85</li>
+        <li data-why="An area of 0.7 to the left gives the value with 30% above it, not below it.">The inverse normal function with area 0.7, standard deviation 6 and mean 85</li>
+        <li data-why="The cumulative function turns a value into a probability. Here the probability is known and the value is wanted.">The normal cumulative distribution function with upper value 0.3</li>
+      </ul>
+      <ol class="ladder"><li>Are you given a value or a probability?</li><li>Below which 30% lie: what is the area to the left?</li></ol>
+      <div class="solution"><p>A value from a probability needs the inverse normal function. 30% lie below it, so the area to the left is 0.3, with {m:sigma=sqrt(36)=6} and {m:mu=85}. It gives 81.9 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.1629" data-mode="value">
+      <p class="qtext">{m:X sim B(19, 0.4)}. Find {m:P(X<6)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Less than 6 is at most 5.</li><li>Binomial cumulative distribution function: upper value 5, {m:n=19}, {m:p=0.4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3081">That is {m:P(X<=6)}, which includes 6. Less than 6 stops at 5.</li>
+        <li data-if="0.0933">That is {m:P(X=5)} only, from the probability function. Less than 6 counts 0 to 5.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<6)=P(X<=5)}, and the cumulative function with {m:n=19}, {m:p=0.4}, up to 5, gives 0.162922, which is 0.1629.</p></div>
+    </div>
+    <div class="q" data-answers="0.7469;0.7458" data-mode="value">
+      <p class="qtext">{m:Y sim N(41, 12.25)}. Find {m:P(37<Y<45)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Normal cumulative distribution function: lower value 37, upper value 45.</li><li>{m:sigma=sqrt(12.25)=3.5}, {m:mu=41}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.256">That uses 12.25 as the standard deviation. It is the variance, so {m:sigma=3.5}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(37<Y<45)=0.746902}, which is 0.7469. A table, with {m:z} rounded to {m:-1.14} and 1.14, gives {m:0.8729-0.1271=0.7458}: both are accepted.</p></div>
+    </div>
+    <div class="q" data-answers="27.6" data-mode="value">
+      <p class="qtext">{m:T sim N(26, 5.76)}. Find the value {m:t} for which {m:P(T>t)=0.25}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The area to the <em>right</em> of {m:t} is 0.25, so the area to the left is 0.75.</li><li>Inverse normal: area 0.75, {m:sigma=sqrt(5.76)=2.4}, {m:mu=26}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24.4">That has 0.25 of the area to its <em>left</em>. The question says more than {m:t}: enter 0.75.</li>
+      </ul>
+      <div class="solution"><p>Area 0.75, {m:sigma=2.4}, {m:mu=26} gives 27.618775, which is 27.6. With a table of percentage points, {m:z=0.6745} and {m:26+0.6745*2.4=27.6188}: the same.</p></div>
+    </div>
+    <div class="q" data-answers="0.31" data-mode="value">
+      <p class="qtext">A lock code is a whole number from 0 to 99, chosen at random with each equally likely. Find the probability that the code is at least 69. Give the exact value as a decimal. Type the number only.</p>
+      <ol class="ladder"><li>A uniform model, with no calculator function: 0 to 99 is 100 values.</li><li>69 to 99 is {m:99-69+1} values.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3">That counts {m:99-69=30} values, which leaves one out. From 69 to 99 there are 31.</li>
+        <li data-if="0.3131">That divides by 99. 0 to 99 is 100 values, because 0 counts too.</li>
+      </ul>
+      <div class="solution"><p>There are 100 codes, and 69 to 99 is {m:99-69+1=31} of them, so the probability is {m:frac(31, 100)=0.31}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:Y sim N(30, 4)}, where {m:Y} is a time in seconds. What is {m:P(Y=30)}?</p>
+      <ul class="options">
+        <li data-correct>0, because a single value has no area under the curve</li>
+        <li data-why="Going from 29.5 to 30.5 is a continuity correction, for a count approximated by a normal curve. Y is a time, already continuous.">The area under the curve from 29.5 to 30.5</li>
+        <li data-why="Half of the area is below the mean, 30, but that is the probability that Y is less than 30, not equal to it.">0.5, because 30 is the mean</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:Y} discrete or continuous?</li><li>What is the area above a single point?</li></ol>
+      <div class="solution"><p>{m:Y} is continuous, and the probability of any one exact value is 0. A time recorded as &ldquo;30 seconds&rdquo; to the nearest second is really an interval, from 29.5 to 30.5 seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a model back to the situation</h2>
+    <p>So far you have started with a situation and chosen a model. Now turn it round: you are given the model, or its chart, and you say what situation it could describe and what its numbers mean there.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From a situation to a model: counted or measured, what is counted, then check the conditions and find the numbers {m:n} and {m:p}, or {m:mu} and {m:sigma}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a model to a situation: read what each number means, describe a situation with those numbers, and check that the model&rsquo;s conditions hold in it.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> reading a model,</p>
+      <ul class="tick">
+        <li>{m:B(n, p)}: {m:n} trials, each a success with probability {m:p}, independently; the variable counts the successes, from 0 to {m:n}, with mean {m:np};</li>
+        <li>{m:N(mu, sigma^2)}: a measured quantity centred on {m:mu}, with about 95% of values within {m:1.96 sigma} of {m:mu};</li>
+        <li>a discrete uniform model on the whole numbers from {m:a} to {m:b}: there are {m:b-a+1} values, each with probability {m:frac(1, b-a+1)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a situation for a binomial model</h3>
+      <p>Describe a situation that {m:X sim B(30, 0.1)} could model, and say what 30 and 0.1 mean in it.</p>
+      <ol class="steps"><li>30 trials, each a success with probability 0.1: for example, 30 phone screens tested from a very large batch in which 10% are scratched.</li><li>{m:X} is the number of scratched screens; 30 is the number tested, and 0.1 the proportion of the batch that is scratched.</li><li>The conditions: a fixed number tested, scratched or not, and the batch is very large, so {m:p} stays at 0.1 and the screens are independent.</li></ol>
+      <p>The mean is {m:30*0.1=3} scratched screens.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a model from its chart</h3>
+      <p>A distribution has four bars, at 1, 2, 3 and 4, each of height 0.25. Name the model, and describe a situation it fits.</p>
+      <ol class="steps"><li>Four values, all equally likely: a discrete uniform model with {m:P(X=x)=frac(1, 4)}.</li><li>A situation: the score on a fair four-sided dice, numbered 1 to 4.</li></ol>
+      <figure class="figure-lg">{fig:choosing-model-flip-uniform}<figcaption>Four bars of the same height, at 1, 2, 3 and 4.</figcaption></figure>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A model says {m:X} is uniform on the whole numbers from 7 to {m:k}, with {m:P(X=x)=frac(1, 16)}.</p>
+      <ol class="steps"><li>There are 16 values, starting at 7, so the largest value is {m:k=}<span class="blank" data-answers="22">___</span>.</li><li>{m:X<=10} holds for 7, 8, 9 and 10, so {m:P(X<=10)=}<span class="blank" data-answers="0.25">___</span>.</li><li>As a decimal, {m:P(X>=20)=}<span class="blank" data-answers="0.1875">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:k=7+16-1=22}. Four values are at most 10, so {m:frac(4, 16)=0.25}. 20, 21 and 22 are at least 20: {m:frac(3, 16)=0.1875}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which situation could {m:X sim B(14, 0.5)} model?</p>
+      <ul class="options">
+        <li data-correct>The number of boys among 14 babies, if each baby is equally likely to be a boy or a girl, independently</li>
+        <li data-why="A birthday falls on a Saturday or Sunday with probability 2 in 7, not 0.5.">The number of 14 babies whose birthdays fall on a Saturday or Sunday</li>
+        <li data-why="The number of babies born in a day is not a count of successes in a fixed number of trials.">The number of babies born in a hospital in 14 hours</li>
+      </ul>
+      <ol class="ladder"><li>What are the 14 trials, and what is a success?</li><li>Is the probability of a success 0.5 in each option?</li></ol>
+      <div class="solution"><p>14 trials (the babies), each a success (a boy) with probability 0.5, independently. The weekend birthdays have {m:p=frac(2, 7)}, and the births in 14 hours have no fixed number of trials.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which situation could {m:L sim N(170, 0.49)} model?</p>
+      <ul class="options">
+        <li data-correct>The length, in millimetres, of a bolt made by a machine set to make bolts 170 mm long</li>
+        <li data-why="A number in a box is counted, a whole number, and nothing suggests a peak at 170 with tiny spread.">The number of bolts in a box sold as holding 170</li>
+        <li data-why="A number of faulty bolts is a count of successes, which suggests a binomial model, not a normal one.">The number of faulty bolts in a sample of 170</li>
+      </ul>
+      <ol class="ladder"><li>Is the variable in a normal model counted or measured?</li><li>What would the mean, 170, be in each situation?</li></ol>
+      <div class="solution"><p>A length is measured, centred on the length the machine is set to, 170 mm, with standard deviation {m:sqrt(0.49)=0.7} mm. The other two are counts.</p></div>
+    </div>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">A model {m:X sim B(n, 0.35)} is used for the number of people in a sample who own a dog. The mean of the model is 9.1. Find {m:n}. Give a whole number. Type the number only.</p>
+      <ol class="ladder"><li>The mean is {m:np}, so {m:0.35n=9.1}.</li><li>{m:n=frac(9.1, 0.35)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That divides by {m:1-p=0.65}. The mean is {m:np}: divide by {m:p=0.35}.</li>
+        <li data-if="3.185">That multiplies 9.1 by 0.35. Divide instead: {m:n=frac(9.1, 0.35)}.</li>
+      </ul>
+      <div class="solution"><p>{m:n=frac(9.1, 0.35)=26}: the sample has 26 people. Check: {m:26*0.35=9.1}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">{m:X} is uniform on the whole numbers from 3 to {m:k}, with {m:P(X=x)=frac(1, 14)}. Find {m:k}. Give a whole number. Type the number only.</p>
+      <ol class="ladder"><li>There are 14 values, and the first is 3.</li><li>{m:k=3+14-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">That gives 15 values, 3 to 17. Count them: 3 to {m:k} is {m:k-3+1} values.</li>
+      </ul>
+      <div class="solution"><p>{m:k-3+1=14}, so {m:k=16}. Check: 3, 4, and so on up to 16 is 14 numbers.</p></div>
+    </div>
+    <div class="q" data-answers="6.63" data-mode="value">
+      <p class="qtext">The mass of a bag of flour, in grams, is modelled by {m:N(mu, sigma^2)}. The middle 95% of the masses run from 487 to 513 grams. Find {m:sigma}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The middle is symmetrical about {m:mu}, so {m:mu=500}, and 513 is 13 above it.</li><li>The middle 95% is within {m:1.959964 sigma} of {m:mu} (the inverse normal with area 0.975). Solve {m:1.959964 sigma=13}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.5">That uses 2 for the &ldquo;about 95%&rdquo;. For exactly the middle 95%, use 1.959964 from the inverse normal function.</li>
+        <li data-if="13.3">That divides the whole width, 26, by 1.96. Use the distance from the mean to one end, 13.</li>
+      </ul>
+      <div class="solution"><p>{m:mu=500}, and {m:sigma=frac(13, 1.959964)=6.632775}, which is 6.63. A table of percentage points gives {m:z=1.96}, and {m:frac(13, 1.96)=6.6327}: the same.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The chart shows a probability distribution on the whole numbers 0 to 6. Which model is it?</p>
+      <figure class="qfig-lg">{fig:choosing-model-which-chart}</figure>
+      <ul class="options">
+        <li data-correct>A binomial distribution with 6 trials and p = 0.5</li>
+        <li data-why="With p = 0.3 the tallest bar would be at 2 and the chart would have a longer tail to the right, not be symmetrical about 3.">A binomial distribution with 6 trials and p = 0.3</li>
+        <li data-why="A uniform model has every bar the same height; these bars are tallest in the middle.">A discrete uniform distribution on 0 to 6</li>
+      </ul>
+      <ol class="ladder"><li>Are the bars the same height?</li><li>Is the chart symmetrical? Which value of {m:p} gives a symmetrical binomial?</li></ol>
+      <div class="solution"><p>The heights are {m:frac(1, 64)}, {m:frac(6, 64)}, {m:frac(15, 64)}, {m:frac(20, 64)}, {m:frac(15, 64)}, {m:frac(6, 64)} and {m:frac(1, 64)}: symmetrical about 3, the middle of 0 to 6. A binomial with 6 trials is symmetrical only when {m:p=0.5}, and {m:6*0.5=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>When this model fails</h2>
+    <p>Every model rests on assumptions. Choosing a model means checking them in the context, and saying which one fails if it does.</p>
+    <ul class="tick">
+      <li><b>Discrete uniform.</b> It needs every value to be equally likely. Anything that favours some values, such as a badly made dice or people&rsquo;s habits, breaks it.</li>
+      <li><b>Binomial.</b> It needs a fixed number of trials, two outcomes, the same {m:p} every time and independent trials. When trials cluster, or {m:p} changes, counts spread out more than {m:np(1-p)} allows.</li>
+      <li><b>Normal.</b> It needs a measured quantity with one peak and a roughly symmetrical shape. A long tail, two peaks, a count with few values, or a limit such as 0 close to the mean break it.</li>
+      <li><b>The normal approximation to a binomial.</b> It needs the binomial to hold first, and {m:np} and {m:n(1-p)} both more than 5.</li>
+    </ul>
+    <p><b>A context where it is wrong.</b> A teacher models the number of the 25 pupils in a class who are absent on a given day as {m:B(25, p)}. But illnesses spread from pupil to pupil, so one absence makes others more likely: the pupils are not independent. And absences are more common in winter, so {m:p} is not the same every day. Days with many absences happen far more often than {m:B(25, p)} says, and a normal approximation built on it inherits the same faults.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when you are asked to criticise a choice of model, name the model&rsquo;s assumption that fails, and say <em>why</em> it fails in the context. If another model fits better, name it and say why.</p>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A caf&eacute; has 40 tables. The owner models the number of tables reserved for a Saturday night by {m:B(40, p)}. Why may this be a poor model?</p>
+      <ul class="options">
+        <li data-correct>Large parties reserve several tables together, so one table being reserved makes others more likely to be reserved</li>
+        <li data-why="There are exactly 40 tables, so the number of trials is fixed.">The number of tables is not fixed</li>
+        <li data-why="Each table is reserved or not: two outcomes.">A table can have more than two outcomes</li>
+      </ul>
+      <ol class="ladder"><li>Which binomial condition is about one trial affecting another?</li><li>How do large groups reserve tables?</li></ol>
+      <div class="solution"><p>A party of twelve may reserve three tables at once. Reservations come in groups, so the tables are not independent, and the number reserved spreads out more than a binomial model allows.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A shop owner models the hour of the day, 0 to 23, in which the next sandwich is sold by a discrete uniform model. Why may this be a poor model?</p>
+      <ul class="options">
+        <li data-correct>Sandwiches sell mostly around lunchtime, so some hours are far more likely than others</li>
+        <li data-why="A uniform model can have 24 values, or many more. The number of values is not the problem.">There are too many hours for a uniform model</li>
+        <li data-why="The hour is a whole number from 0 to 23, so it is discrete, and a discrete model can be used.">A time is continuous, so no discrete model can be used</li>
+      </ul>
+      <ol class="ladder"><li>What does a uniform model assume about the 24 hours?</li><li>When do people buy sandwiches?</li></ol>
+      <div class="solution"><p>A uniform model gives every hour probability {m:frac(1, 24)}. Sales bunch around lunchtime and hardly happen at night, so the hours are not equally likely.</p></div>
+    </div>
+    <div class="q" data-answers="1.98" data-mode="value">
+      <p class="qtext">A basketball player takes 8 free throws in each match. Over 40 matches, the number she scores has mean 3.6 and variance 4.4. A model {m:B(8, 0.45)} has the same mean. Find the variance this model gives, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The variance of {m:B(n, p)} is {m:np(1-p)}.</li><li>{m:8*0.45*0.55}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.6">That is the mean, {m:np}. The variance also multiplies by {m:1-p}.</li>
+        <li data-if="4.4">That is the variance of the data. The question asks for the model&rsquo;s.</li>
+      </ul>
+      <div class="solution"><p>{m:8*0.45*0.55=1.98}. The data&rsquo;s variance, 4.4, is more than twice that: her chance of scoring seems to change from match to match, so {m:p} is not the same every time and the binomial model is poor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gil says:</b> a drawer holds 12 socks, and 4 of them are black. I take 5 socks out, one at a time, without putting any back. The number of black socks is {m:B(5, frac(1, 3))}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Without putting socks back, the chance of black changes after every sock, and with only 12 socks the change is large</li>
+        <li data-why="4 out of 12 is one third, so the first sock is black with probability one third. The slip is later.">The probability should be 4 out of 12, not one third</li>
+        <li data-why="5 socks are taken, so there are 5 trials, not 12.">There should be 12 trials, one for each sock</li>
+      </ul>
+      <ol class="ladder"><li>If the first sock is black, what is the chance that the second is black?</li><li>Which condition needs the same {m:p} on every trial?</li></ol>
+      <div class="solution"><p>If the first sock is black, the second is black with probability {m:frac(3, 11)}; if not, {m:frac(4, 11)}. {m:p} changes and the trials are not independent, so the count is not binomial.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Hana says:</b> the total score on two fair six-sided dice is uniform on 2 to 12, so the probability of a total of 7 is {m:frac(1, 11)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The totals are not equally likely: 7 can be made in six ways, but 2 in only one</li>
+        <li data-why="2 to 12 is 11 totals, so the count of values is right. The slip is assuming they are equally likely.">There are 12 possible totals, not 11</li>
+        <li data-why="Each dice is uniform, but that does not make their total uniform.">Each dice has 6 faces, so the probability should be one sixth for every total</li>
+      </ul>
+      <ol class="ladder"><li>In how many ways can two dice make 2? And 7?</li><li>Are the 11 totals equally likely?</li></ol>
+      <div class="solution"><p>Of the 36 equally likely pairs, only (1, 1) makes 2, but six pairs make 7. So {m:P("total" = 7)=frac(6, 36)=frac(1, 6)}, and the totals are not uniform.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ivo says:</b> {m:X sim B(30, 0.45)}, so {m:P(X>=12)=1-P(X<=12)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>At least 12 includes 12, so it should be 1 minus the probability that X is at most 11</li>
+        <li data-why="1 minus a cumulative probability is right for at least; the slip is the upper value.">He should use the probability function instead</li>
+        <li data-why="The cumulative function is the right one. The slip is which value it goes up to.">It should be the probability that X is at most 12</li>
+      </ul>
+      <ol class="ladder"><li>Which values does {m:1-P(X<=12)} leave?</li><li>Does at least 12 include 12?</li></ol>
+      <div class="solution"><p>{m:1-P(X<=12)} is {m:P(X>=13)}. At least 12 is everything except 0 to 11, so {m:P(X>=12)=1-P(X<=11)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Jo says:</b> {m:Y sim N(150, 16)}. To find the value that 10% of the distribution is above, I use the inverse normal function with area 0.1. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The inverse normal function takes the area to the left, so the area should be 0.9</li>
+        <li data-why="The inverse normal function is the right function for a value from a probability. The slip is the area.">She should use the normal cumulative distribution function</li>
+        <li data-why="The area to enter is a probability, between 0 and 1, so 10 is wrong. The slip is the side.">The area should be 10, not 0.1</li>
+      </ul>
+      <ol class="ladder"><li>10% above means how much below?</li><li>Which area does the inverse normal function ask for?</li></ol>
+      <div class="solution"><p>10% above the value means 90% below it, so the area to enter is 0.9, with {m:sigma=4}, {m:mu=150}. Area 0.1 gives the value with 10% <em>below</em> it.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Kit says:</b> the numbers of goals in 38 football matches have mean 2.7 and median 3. They are close, so a normal model is reasonable for the number of goals. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Goals are counted, with only a few whole-number values close to 0, so a smooth symmetrical curve fits them badly</li>
+        <li data-why="The mean and the median are close, so that part is right; it is not enough on its own.">The mean and the median should be exactly equal</li>
+        <li data-why="38 values can show a shape. The problem is the kind of variable.">38 matches are too few for any model</li>
+      </ul>
+      <ol class="ladder"><li>Is a number of goals counted or measured?</li><li>How many values are common, and how close is 0 to the mean?</li></ol>
+      <div class="solution"><p>A close mean and median is one check, not the only one. The number of goals takes a few whole-number values, 0, 1, 2, 3 and so on, with 0 close to the mean, so a normal curve over every value fits badly.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Noor says:</b> {m:X sim B(14, 0.6)}. For {m:P(X<=9)} I used the binomial probability function with {m:x=9}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The probability function gives only the probability that X is exactly 9; at most 9 needs the cumulative function, up to 9</li>
+        <li data-why="The binomial is the right model. The slip is which binomial function.">She should use a normal approximation</li>
+        <li data-why="Up to 9 is right for at most 9; the slip is the function, not the value.">She should go up to 10</li>
+      </ul>
+      <ol class="ladder"><li>Which values does &ldquo;at most 9&rdquo; count?</li><li>Which function adds them up?</li></ol>
+      <div class="solution"><p>At most 9 counts 0, 1, 2, and so on up to 9. The probability function gives {m:P(X=9)} only; the cumulative function with {m:n=14}, {m:p=0.6}, up to 9, adds them all.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.3" data-mode="value">
+      <p class="qtext">A whole number {m:X} is chosen at random from 11 to 40, each equally likely. Find {m:P(X<=19)}. Give the exact value as a decimal. Type the number only.</p>
+      <ol class="ladder"><li>11 to 40 is {m:40-11+1=30} numbers.</li><li>11 to 19 is how many numbers?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2667">That counts {m:19-11=8} numbers, which leaves one out. From 11 to 19 there are 9.</li>
+      </ul>
+      <div class="solution"><p>11 to 19 is {m:19-11+1=9} numbers out of 30, so {m:P(X<=19)=frac(9, 30)=0.3}.</p></div>
+    </div>
+    <div class="q" data-answers="0.1989" data-mode="value">
+      <p class="qtext">{m:X sim B(13, 0.55)}. Find {m:P(X=8)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>One value: the binomial probability function.</li><li>{m:x=8}, {m:n=13}, {m:p=0.55}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7721">That is {m:P(X<=8)}, from the cumulative function. You want exactly 8.</li>
+      </ul>
+      <div class="solution"><p>The binomial probability function with {m:x=8}, {m:n=13}, {m:p=0.55} gives 0.198858, which is 0.1989.</p></div>
+    </div>
+    <div class="q" data-answers="0.0729;0.0735" data-mode="value">
+      <p class="qtext">{m:Y sim N(118, 30.25)}. Find {m:P(Y<110)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:sigma=sqrt(30.25)=5.5}.</li><li>Lower value far below 118, upper value 110, {m:sigma=5.5}, {m:mu=118}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3957">That uses 30.25 as the standard deviation. It is the variance, so {m:sigma=5.5}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y<110)=0.072898}, which is 0.0729. A table, with {m:z=-1.45}, gives {m:1-0.9265=0.0735}: both are accepted.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A website has 2000 visitors in a day, and each one buys something with probability 0.003, independently. A question asks for the probability that at most 4 visitors buy something, to 4 decimal places, and names no method. Which method is best?</p>
+      <ul class="options">
+        <li data-correct>The binomial cumulative distribution function, which gives the exact value</li>
+        <li data-why="6 buyers are expected, so the approximation is reasonable, but it is still an approximation; the exact value is better when no method is named.">A normal approximation, because 6 buyers are expected, which is more than 5</li>
+        <li data-why="The number of buyers is a count of successes in 2000 trials, not one of a list of equally likely values.">A discrete uniform model on 0 to 2000</li>
+      </ul>
+      <ol class="ladder"><li>Is the count binomial?</li><li>Which method gives the exact value?</li></ol>
+      <div class="solution"><p>The count is {m:B(2000, 0.003)}, with {m:np=6}. A normal approximation would be allowed, but nothing asks for one, so the binomial cumulative function, up to 4, gives the best answer: the exact value.</p></div>
+    </div>
+    <div class="q" data-answers="0.1999;0.2005" data-mode="value">
+      <p class="qtext">{m:X sim B(75, 0.36)}. Use a normal approximation to find {m:P(X>30)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:np=27} and {m:np(1-p)=17.28}, so {m:Y sim N(27, 17.28)}.</li><li>More than 30 starts at 31, whose block starts at 30.5: find {m:P(Y>30.5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2738">That is {m:P(Y>29.5)}, which takes in 30. More than 30 starts at 31.</li>
+        <li data-if="0.2352">That is {m:P(Y>30)}, with no continuity correction. Use 30.5.</li>
+      </ul>
+      <div class="solution"><p>{m:sigma=sqrt(17.28)=4.156922}, and {m:P(Y>30.5)=0.199903}, which is 0.1999. A table, with {m:z=0.84}, gives 0.2005: both are accepted.</p></div>
+    </div>
+    <div class="q" data-answers="61.2" data-mode="value">
+      <p class="qtext">{m:Y sim N(64, 2.89)}. Find the value below which 5% of the distribution lies, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>A value from a probability: the inverse normal function, area 0.05.</li><li>{m:sigma=sqrt(2.89)=1.7}, {m:mu=64}.</li></ol>
+      <ul class="wrong">
+        <li data-if="66.8">That is the value with 5% <em>above</em> it. Below which 5% lie: enter 0.05 as the area to the left.</li>
+      </ul>
+      <div class="solution"><p>Area 0.05, {m:sigma=1.7}, {m:mu=64} gives 61.203749, which is 61.2. With a table of percentage points, {m:z=-1.6449} and {m:64-1.6449*1.7=61.2037}: the same.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Name the model, and say why it fits, before you use it.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>This question uses <a href="data-set.html">the practice data set</a>. The column tmax_degC is the mean daily maximum temperature for a month, in degrees Celsius. For the 30 Junes at Lerwick, 1991 to 2020, the values of tmax_degC have mean 12.62 &deg;C, median 12.6 &deg;C and standard deviation 0.93 &deg;C (dividing by 30). 20 of the 30 values are within 1 standard deviation of the mean, and 28 within 2.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Give two reasons, from the figures above and the kind of variable, why a normal model may be reasonable for tmax_degC at Lerwick in June. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is tmax_degC counted or measured?</li><li>Compare the mean with the median, and the counts within 1 and 2 standard deviations with 68% and 95%.</li></ol>
+      <div class="solution">
+        <p>tmax_degC is measured, so it is continuous. The mean, 12.62, and the median, 12.6, are almost equal, which suggests a symmetrical shape. And {m:frac(20, 30)=67}% are within 1 standard deviation and {m:frac(28, 30)=93}% within 2, close to the 68% and 95% of a normal model.</p>
+        <ul class="markscheme"><li><b>B1</b> for one reason, such as the mean and median close (so roughly symmetrical), or a continuous measured variable</li><li><b>B1</b> for a second reason, such as about 67% within 1 standard deviation and 93% within 2, close to 68% and 95%</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0689;0.0694" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Using {m:T sim N(12.62, 0.93^2)}, find the probability that tmax_degC at Lerwick in a June is above 14 &deg;C, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:P(T>14)}: lower value 14, upper value far above 12.62.</li><li>{m:sigma=0.93}, {m:mu=12.62}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.931">That is {m:P(T<14)}. Above 14 &deg;C is the area on the right.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(T>14)=0.068922}, which is 0.0689. A table, with {m:z=frac(14-12.62, 0.93)=1.48}, gives {m:1-0.9306=0.0694}: both are accepted.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(T>14)} with the normal model, or for standardising: {m:frac(14-12.62, 0.93)}</li><li><b>M1</b> for the normal function with {m:mu=12.62} and {m:sigma=0.93}, or for {m:1-P(Z<1.48)}</li><li><b>A1</b> for 0.0689 (or 0.0694 from a table)</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Open the practice data set. In how many of the 30 Junes at Lerwick was tmax_degC above 14 &deg;C? Give a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Keep the rows where the station is Lerwick and the month is 6.</li><li>Count the values of tmax_degC that are more than 14.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That counts 14.0 too. Above 14 &deg;C means more than 14, so 14.0 is not included.</li>
+      </ul>
+      <div class="solution">
+        <p>Two Junes: tmax_degC was 14.6 &deg;C in one and 14.7 &deg;C in the other. One more June had exactly 14.0 &deg;C, which is not above 14.</p>
+        <ul class="markscheme"><li><b>B1</b> for 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] Use your answers to parts (b) and (c) to comment on the model. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>How many of 30 Junes does the model expect above 14 &deg;C?</li><li>Compare that with the count from the data.</li></ol>
+      <div class="solution">
+        <p>The model expects {m:30*0.0689=2.07} Junes above 14 &deg;C, and the data have 2. They agree well, which supports the normal model for this tail of the distribution.</p>
+        <ul class="markscheme"><li><b>B1</b> for about 2.07 expected against 2 observed, so the model agrees with the data</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>A machine makes bolts, and 2% of the bolts it makes are faulty. A box holds 200 bolts taken from the machine&rsquo;s output. {m:F} is the number of faulty bolts in a box.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] A binomial model {m:F sim B(200, 0.02)} is suggested. State two conditions that must hold for it, in the context of the bolts. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What does the binomial need of the probability of a fault?</li><li>What does it need of one bolt and another?</li></ol>
+      <div class="solution">
+        <p>Each bolt must be faulty with the same probability, 0.02, and whether one bolt is faulty must not affect any other: the bolts must be independent. (A fault that makes a run of bad bolts, such as a worn part, would break both.)</p>
+        <ul class="markscheme"><li><b>B1</b> for the probability of a faulty bolt being the same, 0.02, for every bolt</li><li><b>B1</b> for the bolts being faulty independently of each other, in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.2351" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Using the binomial model, find the probability that a box holds at most 2 faulty bolts, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>At most 2: the binomial cumulative distribution function.</li><li>Upper value 2, {m:n=200}, {m:p=0.02}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0894">That is {m:P(F<=1)}, which leaves out 2. At most 2 includes it.</li>
+        <li data-if="0.1458">That is {m:P(F=2)} only. At most 2 counts 0, 1 and 2.</li>
+      </ul>
+      <div class="solution">
+        <p>The binomial cumulative distribution function with {m:n=200}, {m:p=0.02}, up to 2, gives 0.235148, which is 0.2351.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(F<=2)} with {m:B(200, 0.02)}</li><li><b>A1</b> for 0.2351</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Explain why a normal approximation to the binomial model is not suitable here. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Work out {m:np}.</li><li>What does the rule need of it?</li></ol>
+      <div class="solution">
+        <p>{m:np=200*0.02=4}, which is not more than 5. The distribution piles up near 0 with a tail to the right, so a symmetrical normal curve fits it badly.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:np=4}, not more than 5 (so the distribution is not symmetrical)</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.861" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The length {m:L} of a bolt, in millimetres, is modelled by {m:N(40, 0.0225)}. Find the probability that a bolt is between 39.8 and 40.25 mm long, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:sigma=sqrt(0.0225)=0.15}.</li><li>Normal cumulative distribution function: lower value 39.8, upper value 40.25, {m:sigma=0.15}, {m:mu=40}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0912">That is the probability below 39.8 only. You want the area between 39.8 and 40.25.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(39.8<L<40.25)=0.860998}, which is 0.861. A table, with {m:z} rounded to {m:-1.33} and 1.67, gives {m:0.9525-0.0918=0.8607}, also 0.861.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:sigma=0.15}</li><li><b>M1</b> for the normal function from 39.8 to 40.25, or for standardising both ends</li><li><b>A1</b> for 0.861</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why counted or measured comes first.</b> A count can only take whole numbers, so its model must give each whole number a probability: a discrete model. A measurement can take any value in a range, so its model must give probabilities to intervals: a continuous model, such as the normal.</li>
+      <li><b>Why clustering makes the counts spread out.</b> When trials are independent, successes and failures mix, and the count stays near {m:np} with variance {m:np(1-p)}. When trials move together, as bulbs in a dropped box do, a box tends to have many successes or very few. Counts far from the mean become more common, so the variance grows beyond {m:np(1-p)}.</li>
+      <li><b>Why a symmetrical shape has its mean close to its median.</b> In a symmetrical distribution, the values above the middle balance the values below it, so the mean and the median both sit at the middle. A long tail on one side pulls the mean towards it, but hardly moves the median.</li>
+      <li><b>Why uniform counts are never exactly equal.</b> Even with a fair dice, each roll is random, so the counts of the six scores differ by chance. A uniform model is doubtful only when the differences are large or follow a pattern.</li>
+      <li><b>Why the approximation needs {m:np>5} and {m:n(1-p)>5}.</b> Then the mean is more than {m:sqrt(5)} standard deviations from each end of the range 0 to {m:n}, so the bars are close to symmetrical and the curve gives little probability to impossible counts. The normal approximation to the binomial shows why.</li>
+      <li><b>Why {m:P(Y=a)=0} for a normal {m:Y}.</b> A probability is an area under the curve, and a single point has no width, so no area.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Choosing a normal model for a count with only a few values, or a binomial for a measurement.</li>
+      <li>Calling a situation binomial without checking that the trials are independent and {m:p} stays the same.</li>
+      <li>Assuming every list of values is uniform: totals of two dice, or numbers people choose, are not.</li>
+      <li>Judging a normal model on the mean and median alone, without the shape, the spread or impossible values.</li>
+      <li>Using a normal approximation when no method is named, or when {m:np} or {m:n(1-p)} is 5 or less.</li>
+      <li>Picking the probability function for &ldquo;at most&rdquo;, or {m:1-P(X<=x)} for &ldquo;at least {m:x}&rdquo;.</li>
+      <li>Entering the area to the right in the inverse normal function, or the variance where it asks for {m:sigma}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="choosing-model">
+      <li><label><input type="checkbox"> choose between a discrete uniform, a binomial and a normal model for a situation, and say why</label></li>
+      <li><label><input type="checkbox"> say when none of the three models fits</label></li>
+      <li><label><input type="checkbox"> use data to judge a model: the shape, the mean against the median, the spread and impossible values</label></li>
+      <li><label><input type="checkbox"> compare the variance of counts with {m:np(1-p)} to check a binomial model</label></li>
+      <li><label><input type="checkbox"> decide between a normal approximation and the exact binomial value</label></li>
+      <li><label><input type="checkbox"> choose the right calculator function, with its inputs, for a probability or a value</label></li>
+      <li><label><input type="checkbox"> describe a situation that a given model fits, and what its numbers mean</label></li>
+      <li><label><input type="checkbox"> say, in context, which assumption of a model fails</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
