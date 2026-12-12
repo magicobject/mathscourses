@@ -125,31 +125,31 @@ const CHECKS = [
   { find: ['Work out {m:int(0, 2) 3x^2 dx}'], value: () => integrate((x) => 3 * x * x, 0, 2), slips: [3 * 2 ** 3] },
   { find: ['Work out {m:int(1, 9) x^(-1/2) dx}'], value: () => integrate((x) => x ** -0.5, 1, 9), slips: [2 * Math.sqrt(9)] },
   // ---- lesson 1 ----
-  { find: ['Find {m:int(1, infinity) frac(1, x^3) dx}'], value: () => integrate((x) => x ** -3, 1, Infinity), slips: [integrate((x) => x ** -2, 1, Infinity)] },
+  { find: ['Find {m:int(1, infinity) frac(1, x^5) dx}'], value: () => integrate((x) => x ** -5, 1, Infinity), slips: [integrate((x) => x ** -2, 1, Infinity)] },
   { find: ['Find {m:int(2, infinity) frac(1, x^2) dx}'], value: () => integrate((x) => x ** -2, 2, Infinity), slips: [1 / 2 ** 2] },
   { find: ['Find {m:int(0, infinity) e^(-3x) dx}'], value: () => integrate((x) => Math.exp(-3 * x), 0, Infinity), slips: [3, -1 / 3] },
   { find: ['Find {m:int(1, infinity) frac(6, x^4) dx}'], value: () => integrate((x) => 6 * x ** -4, 1, Infinity), slips: [6, -2] },
   { find: ['Find {m:int(-infinity, 0) e^(2x) dx}'], value: () => integrate((x) => Math.exp(2 * x), -Infinity, 0), slips: [0, 2] },
-  { find: ['Find {m:int(2, infinity) frac(12, x^3) dx}'], value: () => integrate((x) => 12 * x ** -3, 2, Infinity), slips: [12 / 2 ** 2] },
-  { find: ['smallest whole number {m:p}'], value: () => [1, 2, 3, 4].find((p) => convergesAtInfinity((x) => x ** -p)), slips: [1] },
+  { find: ['Find {m:int(3, infinity) frac(12, x^3) dx}'], value: () => integrate((x) => 12 * x ** -3, 3, Infinity), slips: [12 / 3 ** 2] },
+  { find: ['to find {m:int(1, infinity) x^(-3/2) dx}'], value: () => integrate((x) => x ** -1.5, 1, Infinity), slips: [3 / 2 - 1] },
   // ---- lesson 2: limits, by putting in a very large or very small number ----
-  { find: ['Find {m:lim(t -> infinity)(3-2e^(-t))}'], value: () => atLarge((t) => 3 - 2 * Math.exp(-t)), slips: [3 - 2 * 1] },
+  { find: ['Find {m:lim(t -> infinity)(7-4e^(-t))}'], value: () => atLarge((t) => 7 - 4 * Math.exp(-t)), slips: [7 - 4 * 1] },
   { find: ['Find {m:lim(t -> infinity) t^3 e^(-t)}'], value: () => atLarge((t) => t ** 3 * Math.exp(-t)), slips: [] },
-  { find: ['Find {m:lim(x -> "0+")(4+x ln x)}'], value: () => nearZero((x) => 4 + x * ln(x)), slips: [0] },
+  { find: ['Find {m:lim(x -> "0+")(3-2x ln x)}'], value: () => nearZero((x) => 3 - 2 * x * ln(x)), slips: [0] },
   { find: ['smallest positive whole number {m:t}'], value: () => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].find((t) => t * Math.exp(-t) < 0.01), slips: [6] },
   { find: ['Work out {m:x ln x} when'], decimalPlaces: 3, value: () => 0.01 * ln(0.01), slips: [0.046, roundTo(ln(0.01), 3)] },
-  { find: ['Find {m:lim(t -> infinity)(1-(t+1) e^(-t))}'], value: () => atLarge((t) => 1 - (t + 1) * Math.exp(-t)) , slips: [1 - 1] },
+  { find: ['Find {m:lim(t -> infinity)(2-(t+3) e^(-t))}'], value: () => atLarge((t) => 2 - (t + 3) * Math.exp(-t)) , slips: [2 - 3] },
   { find: ['Find {m:lim(x -> "0+")(2-5x^2 ln x)}'], value: () => nearZero((x) => 2 - 5 * x * x * ln(x)), slips: [2 - 5 * 1] },
   // ---- lesson 3: an end where the function blows up ----
   { find: ['Find {m:int(0, 1) x^(-3/4) dx}'], value: () => integrate((x) => x ** -0.75, 0, 1), slips: [1 / 4] },
-  { find: ['Find {m:int(0, 1) x^(-1/3) dx}'], value: () => integrate((x) => x ** (-1 / 3), 0, 1), slips: [2 / 3] },
-  { find: ['Find {m:int(0, 8) x^(-2/3) dx}'], value: () => integrate((x) => x ** (-2 / 3), 0, 8), slips: [8 ** (1 / 3)] },
-  { find: ['Find {m:int(1, 2) frac(1, sqrt(x-1)) dx}'], value: () => integrate((x, distanceFromLo) => distanceFromLo ** -0.5, 1, 2), slips: [1] },
-  { find: ['{m:int(0, 1) x^(-p) dx=5}'], value: () => [1 / 5, 4 / 5, 9 / 10].find((p) => close(integrate((x) => x ** -p, 0, 1), 5, 1e-6)), slips: [1 / 5, -4] },
+  { find: ['Find {m:int(0, 1) x^(-2/5) dx}'], value: () => integrate((x) => x ** (-2 / 5), 0, 1), slips: [3 / 5] },
+  { find: ['Find {m:int(0, 32) x^(-4/5) dx}'], value: () => integrate((x) => x ** (-4 / 5), 0, 32), slips: [32 ** (1 / 5)] },
+  { find: ['Find {m:int(3, 7) frac(1, sqrt(x-3)) dx}'], value: () => integrate((x, distanceFromLo) => distanceFromLo ** -0.5, 3, 7), slips: [2] },
+  { find: ['{m:int(0, 1) x^(-n) dx=5}'], value: () => [1 / 5, 4 / 5, 9 / 10].find((n) => close(integrate((x) => x ** -n, 0, 1), 5, 1e-6)), slips: [1 / 5, -4] },
   { find: ['Find {m:int(0, 1) (x^(-1/2)+1) dx}'], value: () => integrate((x) => x ** -0.5 + 1, 0, 1), slips: [2] },
-  { find: ['Find {m:int(0, 1) 6x^(-1/3) dx}'], value: () => integrate((x) => 6 * x ** (-1 / 3), 0, 1), slips: [6 * (2 / 3)] },
+  { find: ['Find {m:int(0, 1) 10x^(-3/5) dx}'], value: () => integrate((x) => 10 * x ** (-3 / 5), 0, 1), slips: [10 * (2 / 5)] },
   // ---- lesson 4: parts, and a limit ----
-  { find: ['Find {m:int(0, infinity) x e^(-2x) dx}'], value: () => integrate((x) => x * Math.exp(-2 * x), 0, Infinity), slips: [1 / 2] },
+  { find: ['Find {m:int(0, infinity) x e^(-4x) dx}'], value: () => integrate((x) => x * Math.exp(-4 * x), 0, Infinity), slips: [1 / 4] },
   { find: ['Find {m:int(0, infinity) x e^(-3x) dx}'], value: () => integrate((x) => x * Math.exp(-3 * x), 0, Infinity), slips: [1 / 3] },
   { find: ['Find {m:int(0, infinity) x^2 e^(-x) dx}'], value: () => integrate((x) => x * x * Math.exp(-x), 0, Infinity), slips: [integrate((x) => x * Math.exp(-x), 0, Infinity)] },
   { find: ['Find {m:int(1, infinity) frac(ln x, x^3) dx}'], value: () => integrate((x) => ln(x) / x ** 3, 1, Infinity), slips: [1 / 2, integrate((x) => ln(x) / x ** 2, 1, Infinity)] },
@@ -157,40 +157,39 @@ const CHECKS = [
   { find: ['Find {m:int(2, infinity) x e^(-x) dx}'], decimalPlaces: 3, value: () => integrate((x) => x * Math.exp(-x), 2, Infinity), slips: [roundTo(2 * Math.exp(-2), 3)] },
   { find: ['Find {m:int(0, 1) x^3 ln x dx}'], value: () => integrate((x) => x ** 3 * ln(x), 0, 1), slips: [-1 / 4, 1 / 16] },
   // ---- lesson 5: mean values ----
-  { find: ['mean value of {m:x^3} over'], value: () => integrate((x) => x ** 3, 0, 2) / 2, slips: [integrate((x) => x ** 3, 0, 2)] },
+  { find: ['mean value of {m:x^3} over'], value: () => integrate((x) => x ** 3, 0, 4) / 4, slips: [integrate((x) => x ** 3, 0, 4)] },
   { find: ['mean value of {m:x^2+1} over'], value: () => integrate((x) => x * x + 1, 1, 4) / 3, slips: [integrate((x) => x * x + 1, 1, 4), integrate((x) => x * x + 1, 1, 4) / 4] },
-  { find: ['mean value of {m:frac(1, x^2)} over'], value: () => integrate((x) => x ** -2, 1, 4) / 3, slips: [integrate((x) => x ** -2, 1, 4)] },
+  { find: ['mean value of {m:frac(1, x^2)} over'], value: () => integrate((x) => x ** -2, 1, 5) / 4, slips: [integrate((x) => x ** -2, 1, 5)] },
   { find: ['mean value of {m:cos x} over'], decimalPlaces: 3, value: () => integrate((x) => Math.cos(x), 0, Math.PI / 3) / (Math.PI / 3), slips: [roundTo(integrate((x) => Math.cos(x), 0, Math.PI / 3), 3), roundTo(integrate((x) => Math.cos(x), 0, Math.PI / 3) * (Math.PI / 3), 3)] },
   { find: ['mean value of {m:e^(-x)} over'], decimalPlaces: 3, value: () => integrate((x) => Math.exp(-x), 0, 2) / 2, slips: [roundTo(integrate((x) => Math.exp(-x), 0, 2), 3)] },
   { find: ['mean value of {m:5-2x} over'], value: () => integrate((x) => 5 - 2 * x, 0, 4) / 4, slips: [integrate((x) => 5 - 2 * x, 0, 4)] },
   { find: ['equal 12? Give your answer'], decimalPlaces: 3, value: () => Math.sqrt(integrate((x) => x * x, 0, 6) / 6), slips: [integrate((x) => x * x, 0, 6) / 6] },
   // ---- flip it ----
   { find: ['{m:int(1, infinity) frac(k, x^3) dx=2}'], value: () => [1, 2, 3, 4, 5].find((k) => close(integrate((x) => k * x ** -3, 1, Infinity), 2)), slips: [2 / 1] },
-  { find: ['{m:int(0, infinity) e^(-a x) dx=frac(1, 4)}'], value: () => [1 / 4, 1, 2, 3, 4, 5].find((a) => close(integrate((x) => Math.exp(-a * x), 0, Infinity), 1 / 4)), slips: [1 / 4] },
+  { find: ['{m:int(0, infinity) 3e^(-a x) dx=frac(1, 2)}'], value: () => [1 / 2, 1, 2, 3, 4, 5, 6, 7].find((a) => close(integrate((x) => 3 * Math.exp(-a * x), 0, Infinity), 1 / 2)), slips: [1 / 2, 2] },
   { find: ['{m:int(0, b) x^(-1/2) dx=6}'], value: () => [3, 9, 36].find((b) => close(integrate((x) => x ** -0.5, 0, b), 6)), slips: [Math.sqrt(9), 6 ** 2] },
-  { find: ['{m:int(1, infinity) x^(-p) dx=frac(1, 3)}'], value: () => [2, 3, 4, 5].find((p) => close(integrate((x) => x ** -p, 1, Infinity), 1 / 3)), slips: [3] },
+  { find: ['{m:int(1, infinity) x^(-n) dx=frac(1, 3)}'], value: () => [2, 3, 4, 5].find((n) => close(integrate((x) => x ** -n, 1, Infinity), 1 / 3)), slips: [3] },
   { find: ['mean value of {m:2x+1} over'], value: () => [2, 4, 8, 9].find((b) => close(integrate((x) => 2 * x + 1, 0, b) / b, 9)), slips: [4] },
   // ---- mixed review ----
-  { find: ['Find {m:int(2, infinity) frac(1, (x-1)^2) dx}'], value: () => integrate((x) => (x - 1) ** -2, 2, Infinity), slips: [1 / 2] },
+  { find: ['Find {m:int(1, infinity) frac(6, (x+2)^2) dx}'], value: () => integrate((x) => 6 * (x + 2) ** -2, 1, Infinity), slips: [6 / 1] },
   { find: ['Find {m:int(0, infinity) e^(-x/2) dx}'], value: () => integrate((x) => Math.exp(-x / 2), 0, Infinity), slips: [1 / 2] },
   { find: ['Find {m:int(0, 16) x^(-3/4) dx}'], value: () => integrate((x) => x ** -0.75, 0, 16), slips: [16 ** 0.25] },
-  { find: ['mean value of {m:x^2} over {m:1<=x<=3}'], value: () => integrate((x) => x * x, 1, 3) / 2, slips: [integrate((x) => x * x, 1, 3)] },
+  { find: ['mean value of {m:x^2} over {m:1<=x<=4}'], value: () => integrate((x) => x * x, 1, 4) / 3, slips: [integrate((x) => x * x, 1, 4)] },
   { find: ['smallest whole number {m:t} for which'], value: () => { let t = 2; while (!(integrate((x) => x ** -2, 1, t) > 0.99)) t += 1; return t; }, slips: [100] },
   { find: ['mean value of {m:frac(1, x)} over'], decimalPlaces: 3, value: () => integrate((x) => 1 / x, 1, 3) / 2, slips: [roundTo(ln(3), 3)] },
   { find: ['Find {m:int(1, e) ln x dx}'], value: () => integrate((x) => ln(x), 1, e), slips: [0] },
   { find: ['Find {m:int(-infinity, -1) frac(1, x^2) dx}'], value: () => integrate((x) => x ** -2, -Infinity, -1), slips: [-1] },
   { find: ['Find {m:int(1, 5) frac(1, sqrt(5-x)) dx}'], value: () => integrate((x, distanceFromLo, distanceFromHi) => distanceFromHi ** -0.5, 1, 5), slips: [2] },
   // ---- exam style ----
-  { find: ['Hence find {m:int(0, infinity) x e^(-x) dx}'], value: () => integrate((x) => x * Math.exp(-x), 0, Infinity), slips: [0] },
-  { find: ['Hence find {m:int(1, infinity) x e^(-x) dx}'], decimalPlaces: 3, value: () => integrate((x) => x * Math.exp(-x), 1, Infinity), slips: [roundTo(integrate((x) => x * Math.exp(-x), 0, 1), 3)] },
-  { find: ['Find {m:int(0, 1) (x^(-1/2)+x^(-1/3)) dx}'], value: () => integrate((x) => x ** -0.5 + x ** (-1 / 3), 0, 1), slips: [3 / 2] },
+  { find: ['Hence find {m:int(0, infinity) (x+1) e^(-x) dx}'], value: () => integrate((x) => (x + 1) * Math.exp(-x), 0, Infinity), slips: [2 - 2] },
+  { find: ['Hence find {m:int(1, infinity) (x+1) e^(-x) dx}'], decimalPlaces: 3, value: () => integrate((x) => (x + 1) * Math.exp(-x), 1, Infinity), slips: [roundTo(integrate((x) => (x + 1) * Math.exp(-x), 0, 1), 3)] },
+  { find: ['Find {m:int(0, 1) (x^(-3/7)+x^(-1/6)) dx}'], value: () => integrate((x) => x ** (-3 / 7) + x ** (-1 / 6), 0, 1), slips: [6 / 5] },
   { find: ['Find the mean value of {m:e^(2x)} over'], decimalPlaces: 3, value: () => integrate((x) => Math.exp(2 * x), 0, ln(2)) / ln(2), slips: [1.5] },
   { find: ['does {m:e^(2x)} equal its mean value'], decimalPlaces: 3, value: () => ln(integrate((x) => Math.exp(2 * x), 0, ln(2)) / ln(2)) / 2, slips: [roundTo(ln(integrate((x) => Math.exp(2 * x), 0, ln(2)) / ln(2)), 3)] },
-  { find: ['Work out the mean value in part (c)'], decimalPlaces: 3, value: () => integrate((x) => ln(x), 1, e) / (e - 1), slips: [roundTo(1 / e, 3)] },
-  // exam question 4: 1/(x^2+4) from 0 to infinity is pi/4, from minus infinity to infinity is pi/2, and its mean value over 0 to 2 is pi/16
-  { find: ['{m:int(0, infinity) frac(1, x^2+4) dx} converges'], value: () => Math.PI / integrate((x) => 1 / (x * x + 4), 0, Infinity), slips: [2] },
-  { find: ['{m:int(-infinity, infinity) frac(1, x^2+4) dx} is improper at both ends'], value: () => Math.PI / (integrate((x) => 1 / (x * x + 4), -Infinity, 0) + integrate((x) => 1 / (x * x + 4), 0, Infinity)), slips: [Math.PI / integrate((x) => 1 / (x * x + 4), 0, Infinity)] },
-  { find: ['mean value of {m:frac(1, x^2+4)} over'], decimalPlaces: 3, value: () => integrate((x) => 1 / (x * x + 4), 0, 2) / 2, slips: [roundTo(integrate((x) => 1 / (x * x + 4), 0, 2), 3)] },
+  { find: ['Work out the mean value in part (c)'], decimalPlaces: 3, value: () => integrate((x) => ln(x), 1, e ** 2) / (e ** 2 - 1), slips: [roundTo(integrate((x) => ln(x), 1, e ** 2) / e ** 2, 3)] },
+  // exam question 4: 1/(x+1)^2 from 0 to infinity is 1, and its mean value over 0 to 3 is 1/4 (part (c), the divergence, is written)
+  { find: ['Hence find {m:int(0, infinity) frac(1, (x+1)^2) dx}'], value: () => integrate((x) => (x + 1) ** -2, 0, Infinity), slips: [0] },
+  { find: ['mean value of {m:frac(1, (x+1)^2)} over'], value: () => integrate((x) => (x + 1) ** -2, 0, 3) / 3, slips: [integrate((x) => (x + 1) ** -2, 0, 3)] },
 ];
 
 const findTyped = (fragments) => {
@@ -285,20 +284,21 @@ test('each convergence question picks the integral that really converges (or div
   assert.equal(converging.length, 3, 'three "which converges" questions: lessons 1, 3 and 4');
   const [lessonOne, lessonThree, lessonFour] = converging;
   checkOptions(lessonOne, [
-    ['frac(1, x^2) dx}', convergesAtInfinity((x) => x ** -2)],
+    ['x^(-5/3) dx}', convergesAtInfinity((x) => x ** (-5 / 3))],
     ['frac(1, x) dx}', convergesAtInfinity((x) => 1 / x)],
-    ['frac(1, sqrt(x)) dx}', convergesAtInfinity((x) => x ** -0.5)],
+    ['x^(-2/3) dx}', convergesAtInfinity((x) => x ** (-2 / 3))],
   ]);
   checkOptions(lessonThree, [
-    ['int(0, 1) frac(1, sqrt(x)) dx', convergesAtZero((x) => x ** -0.5)],
-    ['int(0, 1) frac(1, x^2) dx', convergesAtZero((x) => x ** -2)],
-    ['int(0, 1) frac(1, x) dx', convergesAtZero((x) => 1 / x)],
+    ['int(0, 1) x^(-1/4) dx', convergesAtZero((x) => x ** -0.25)],
+    ['int(0, 1) x^(-3/2) dx', convergesAtZero((x) => x ** -1.5)],
+    ['int(0, 2) frac(1, x) dx', convergesAtZero((x) => 1 / x)],
   ]);
   checkOptions(lessonFour, [
-    ['frac(ln x, x^2) dx', convergesAtInfinity((x) => ln(x) / x ** 2)],
+    ['frac(ln x, x^4) dx', convergesAtInfinity((x) => ln(x) / x ** 4)],
     ['frac(ln x, x) dx', convergesAtInfinity((x) => ln(x) / x)],
-    ['int(1, infinity) ln x dx', convergesAtInfinity((x) => ln(x))],
+    ['frac(ln x, sqrt(x)) dx', convergesAtInfinity((x) => ln(x) / Math.sqrt(x))],
   ]);
+  assert.ok(close(integrate((x) => x ** (-5 / 3), 1, Infinity), 3 / 2) && close(integrate((x) => x ** -0.25, 0, 1), 4 / 3) && close(integrate((x) => ln(x) / x ** 4, 1, Infinity), 1 / 9), 'the values the solutions give');
   const diverging = choices.filter((question) => plain(question.text) === 'Which of these integrals diverges?');
   assert.equal(diverging.length, 1);
   checkOptions(diverging[0], [
@@ -321,28 +321,29 @@ test('the limit question picks the one expression that tends to 0, checked by pu
 test('the mean-value multiple-choice questions: the integral is the mean times the width', () => {
   const [lessonFive] = choiceBy('over {m:1<=x<=5} is 3');
   checkOptions(lessonFive, [['It is 12', close(3 * (5 - 1), 12)], ['It is 15', close(3 * (5 - 1), 15)], ['frac(3, 4)', close(3 * (5 - 1), 3 / 4)]]);
-  const [flip] = choiceBy('over {m:0<=x<=6} is 4');
-  checkOptions(flip, [['It is 24', close(4 * 6, 24)], ['frac(2, 3)', close(4 * 6, 2 / 3)], ['It is 10', close(4 * 6, 10)]]);
+  const [flip] = choiceBy('{m:int(2, 7) f(x) dx=30}');
+  checkOptions(flip, [['It is 6', close(30 / (7 - 2), 6)], ['It is 150', close(30 / (7 - 2), 150)], ['frac(30, 7)', close(30 / (7 - 2), 30 / 7)]]);
 });
 
 test('each spot-the-mistake claim is true: the wrong working fails a check and the corrected one passes', () => {
-  // Ana: 1 / x falls towards 0 but its area is infinite
-  assert.ok(!convergesAtInfinity((x) => 1 / x));
-  assert.ok(close(integrate((x) => 1 / x, 1, 100), ln(100)) && ln(100) > 4.6 && ln(1000) > 6.9);
-  // Ben: 1 / x^2 is never negative, so -2 is impossible; the piece from 0 to 1 diverges
-  assert.ok([-1, -0.5, 0.5, 1, 3].every((x) => x ** -2 > 0));
-  assert.ok(!convergesAtZero((x) => x ** -2));
-  // Cleo: the integral of ln x from 0 to 1 exists, and is -1, because s ln s tends to 0
-  assert.ok(close(integrate((x) => ln(x), 0, 1), -1));
+  // Ana: 1 / (x + 1) falls towards 0 but its area is infinite; ln(t + 1) is 4.6 at t = 99 and 6.9 at t = 999
+  assert.ok(!convergesAtInfinity((x) => 1 / (x + 1)));
+  assert.ok(close(integrate((x) => 1 / (x + 1), 0, 99), ln(100)) && ln(100) > 4.6 && ln(1000) > 6.9);
+  // Ben: 1 / (x - 1)^2 is never negative, so -3/2 is impossible; the piece from 1 to 3 diverges
+  assert.ok(close(-1 / (3 - 1) - -1 / (0 - 1), -3 / 2), 'the wrong working really gives -3/2');
+  assert.ok([0, 0.5, 1.5, 3].every((x) => (x - 1) ** -2 > 0));
+  assert.ok(!convergesAtZero((x) => x ** -2), 'near x = 1 the integrand is 1 / (x - 1)^2, the same as 1 / x^2 near 0');
+  // Cleo: the integral of ln x from 0 to 2 exists, and is 2 ln 2 - 2, because s ln s tends to 0
+  assert.ok(close(integrate((x) => ln(x), 0, 2), 2 * ln(2) - 2) && roundTo(2 * ln(2) - 2, 3) === -0.614);
   assert.ok(close(nearZero((s) => s * ln(s)), 0, 1e-9));
-  // Dan: 9 is the area; the mean value is 3
-  assert.ok(close(integrate((x) => x * x, 0, 3), 9) && close(integrate((x) => x * x, 0, 3) / 3, 3));
-  // Eve: the integral is 1 and not 0, and x e^-x is positive
-  assert.ok(close(integrate((x) => x * Math.exp(-x), 0, Infinity), 1));
-  assert.ok([0.1, 1, 5, 20].every((x) => x * Math.exp(-x) > 0));
-  // Faye: 1 / sqrt(x) converges near 0 (to 2) but not at infinity, so the whole integral diverges
-  assert.ok(close(integrate((x) => x ** -0.5, 0, 1), 2));
-  assert.ok(!convergesAtInfinity((x) => x ** -0.5));
+  // Dan: 4 is the area under x^3 from 0 to 2; the mean value is 2
+  assert.ok(close(integrate((x) => x ** 3, 0, 2), 4) && close(integrate((x) => x ** 3, 0, 2) / 2, 2));
+  // Eve: the integral of x e^-5x is 1/25 and not 0, and x e^-5x is positive
+  assert.ok(close(integrate((x) => x * Math.exp(-5 * x), 0, Infinity), 1 / 25));
+  assert.ok([0.1, 1, 5, 20].every((x) => x * Math.exp(-5 * x) > 0));
+  // Faye: 1 / x^2 converges at infinity (to 1) but not near 0, so the whole integral diverges
+  assert.ok(close(integrate((x) => x ** -2, 1, Infinity), 1));
+  assert.ok(!convergesAtZero((x) => x ** -2));
 });
 
 // ---- the results the lessons state ----

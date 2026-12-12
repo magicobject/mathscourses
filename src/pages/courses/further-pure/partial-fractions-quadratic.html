@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Calculus and numerical methods &middot; Part 2</span>
       <h1>Partial fractions with a quadratic factor</h1>
-      <p class="lead">The fraction {m:frac(3x^2+4x+11, (x+1)(x^2+4))} cannot be integrated as it stands. Split it into {m:frac(2, x+1)+frac(x+3, x^2+4)} and every piece can be done: a logarithm for the first, a logarithm for the {m:x} in the numerator of the second, and an arctan for the number in the numerator of the second. What is new is the factor {m:x^2+4}, which has no real roots and so cannot be broken into straight-line brackets. It needs a numerator of the form {m:Bx+C}, not just a number. This page shows you how to choose the form, find the constants, integrate each piece, and cope with a numerator that is too big.</p>
+      <p class="lead">The fraction {m:frac(3x^2+4x+11, (x+1)(x^2+4))} cannot be integrated as it stands. Split it into {m:frac(2, x+1)+frac(x+3, x^2+4)} and every piece can be done: a logarithm for the first, a logarithm for the {m:x} in the numerator of the second, and an arctan for the number in the numerator of the second. What is new is the factor {m:x^2+4}, which has no real roots and so cannot be broken into straight-line brackets. It needs a numerator of the form {m:Bx+C}, not a number on its own. This page shows you how to choose the form, find the constants, integrate each piece, and cope with a numerator that is too big.</p>
       <p class="where-use"><b>Where you will use this:</b> in exam questions that say &ldquo;express in partial fractions&rdquo; and then &ldquo;hence find the integral&rdquo;, in later work on differential equations, and at university in inverse Laplace transforms, where splitting a fraction is often the first step.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -17,7 +17,7 @@
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/integration-fractions.html">Integrating with partial fractions</a> and on A-level <a href="../a-level/algebraic-fractions.html">Algebraic fractions</a>, and on the arctan integral from the topic on the calculus of inverse trig functions, which the warm-up recalls. You need partial fractions with straight-line factors, the integral of {m:frac(1, x+a)}, and the integral of {m:frac(1, x^2+a^2)}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-choosing-the-form">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Many Further Maths specifications include partial fractions with a quadratic factor, nearly always followed by an integral that gives a logarithm and an arctan. Whether the quadratic is always of the form {m:x^2+c}, whether a number may stand in front of {m:x^2}, and whether the numerator may be as big as the denominator differ between boards, so check your own specification for how far it goes. Lesson 5 covers the improper-fraction case for everyone.</p>
+    <p><b>Which exam boards need this?</b> Many Further Maths specifications include partial fractions with a quadratic factor, often followed by an integral that gives a logarithm and an arctan. Whether the quadratic is always of the form {m:x^2+d}, whether a number may stand in front of {m:x^2}, and whether the numerator may be as big as the denominator differ between boards, so check your own specification for how far it goes. Lesson 5 covers the improper-fraction case for everyone.</p>
     <p><b>Calculator or by hand?</b> Do the splitting and the integrating by hand: questions say &ldquo;show that&rdquo; or &ldquo;find the exact value&rdquo;. A calculator, in radian mode, is useful afterwards, to check a decimal answer, or to check the constants by putting a value of {m:x} into both sides.</p></div>
   </div>
 </section>
@@ -95,15 +95,15 @@
   <div class="wrap narrow">
     <h2>1. Choosing the form</h2>
     <p>You already know that a fraction with two straight-line brackets in the denominator splits into one piece for each bracket, with a number in the numerator of each: {m:frac(1, (x+1)(x+2))=frac(A, x+1)+frac(B, x+2)}. This page is about a denominator such as {m:(x+1)(x^2+4)}, where one factor is a quadratic that will not break into straight-line brackets.</p>
-    <p>Look at {m:x^2+4}. It is zero only when {m:x^2=-4}, and no real number squares to a negative, so it has no real roots and cannot be written as two brackets with real numbers in them. Compare {m:x^2-4}, which is {m:(x-2)(x+2)}, and {m:x^2-9}, which is {m:(x-3)(x+3)}. A quadratic {m:x^2+q} with {m:q} positive always stays whole, and so it is called <b>irreducible</b>. A quadratic {m:x^2-q}, where {m:q} is a square number, always factorises as a difference of two squares.</p>
-    <p>An irreducible quadratic gets a numerator that is allowed to be a straight line, {m:Bx+C}, and not just a number:</p>
-    <p>{m:frac(N(x), (x+p)(x^2+q))=frac(A, x+p)+frac(Bx+C, x^2+q)}</p>
-    <p>The reason is the number of unknowns. Put the right side over the common denominator and the numerator is {m:A(x^2+q)+(Bx+C)(x+p)}, which has a term in {m:x^2}, a term in {m:x} and a number term. The numerator {m:N(x)} on the left can have all three, so you need three unknowns to match them: {m:A}, {m:B} and {m:C}. With only a number over the quadratic you would have two unknowns, {m:A} and {m:B}, and could not match three coefficients.</p>
+    <p>Look at {m:x^2+4}. It is zero only when {m:x^2=-4}, and no real number squares to a negative, so it has no real roots and cannot be written as two brackets with real numbers in them. Compare {m:x^2-4}, which is {m:(x-2)(x+2)}, and {m:x^2-9}, which is {m:(x-3)(x+3)}. A quadratic {m:x^2+d} with {m:d} positive always stays whole, and so it is called <b>irreducible</b>. A quadratic {m:x^2-d}, where {m:d} is a square number, always factorises as a difference of two squares. ({m:x^2-3} also has real roots, {m:sqrt(3)} and {m:-sqrt(3)}, so it factorises too, but the questions here keep to square numbers.)</p>
+    <p>An irreducible quadratic gets a numerator that is allowed to be a straight line, {m:Bx+C}, and not only a number:</p>
+    <p>{m:frac(N(x), (x+b)(x^2+d))=frac(A, x+b)+frac(Bx+C, x^2+d)}</p>
+    <p>The reason is the number of unknowns. Put the right side over the common denominator and the numerator is {m:A(x^2+d)+(Bx+C)(x+b)}, which has a term in {m:x^2}, a term in {m:x} and a number term. The numerator {m:N(x)} on the left can have all three, so you need three unknowns to match them: {m:A}, {m:B} and {m:C}. With only a number over the quadratic you would have two unknowns, {m:A} and {m:B}, and could not match three coefficients.</p>
     <div class="key">
-      <p><b>Key idea:</b> give each straight-line factor {m:x+p} a piece {m:frac(A, x+p)}, and each irreducible quadratic factor {m:x^2+q} a piece {m:frac(Bx+C, x^2+q)}. The number of unknowns is the degree of the denominator: three for {m:(x+p)(x^2+q)}. Factorise first: a factor such as {m:x^2-9} must be broken into {m:(x-3)(x+3)} before you choose the form. This works when the numerator has a lower degree than the denominator. If it does not, see lesson 5.</p>
+      <p><b>Key idea:</b> give each straight-line factor {m:x+b} a piece {m:frac(A, x+b)}, and each irreducible quadratic factor {m:x^2+d} a piece {m:frac(Bx+C, x^2+d)}. The number of unknowns is the degree of the denominator: three for {m:(x+b)(x^2+d)}. Factorise first: a factor such as {m:x^2-9} must be broken into {m:(x-3)(x+3)} before you choose the form. This works when the numerator has a lower degree than the denominator. If it does not, see lesson 5.</p>
     </div>
     <div class="worked">
-      <h3>Worked example: one linear and one quadratic factor</h3>
+      <h3>Worked example: one straight-line and one quadratic factor</h3>
       <p>Write down the form of the partial fractions of {m:frac(5x+1, (x-2)(x^2+3))}. Do not find the constants.</p>
       <ol class="steps">
         <li>The denominator has a straight-line factor, {m:x-2}, and a quadratic, {m:x^2+3}. Check the quadratic: {m:x^2=-3} has no real solutions, so it stays whole.</li>
@@ -126,14 +126,14 @@
       <ol class="steps">
         <li>{m:x^2+9}: {m:x^2=-9} has no real solution, so it stays whole.</li>
         <li>{m:x^2-16=(x-4)(x+4)}, so it factorises.</li>
-        <li>{m:x^2+1}: {m:x^2=-1} has no real solution, so it stays whole. A plus sign in front of a positive number always means a quadratic that stays whole.</li>
+        <li>{m:x^2+1}: {m:x^2=-1} has no real solution, so it stays whole. For a quadratic with no {m:x} term, a plus sign in front of a positive number always means it stays whole.</li>
       </ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Write down the form of the partial fractions of {m:frac(2x, (x+4)(x^2+7))}.</p>
       <ol class="steps">
-        <li>The quadratic {m:x^2+7} does not factorise, so the form is {m:frac(A, x+4)+frac(Bx+C, x^2+k)}, where {m:k=}<span class="blank" data-answers="7">___</span>.</li>
+        <li>The quadratic {m:x^2+7} does not factorise, so the form is {m:frac(A, x+4)} plus {m:Bx+C} over {m:x^2} plus <span class="blank" data-answers="7">___</span>.</li>
         <li>The number of unknown constants is <span class="blank" data-answers="3">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>The form is {m:frac(2x, (x+4)(x^2+7))=frac(A, x+4)+frac(Bx+C, x^2+7)}, with the three unknowns {m:A}, {m:B} and {m:C}.</p></details>
@@ -162,16 +162,16 @@
       <div class="solution"><p>The form is {m:frac(A, x-5)+frac(Bx+C, x^2+8)}: one unknown for the straight-line factor and two for the quadratic, so 3.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">How many unknown constants are needed to split {m:frac(x, (x^2-9)(x^2+2))} into partial fractions? Type only the number.</p>
-      <ol class="ladder"><li>Factorise {m:x^2-9} first.</li><li>{m:x^2-9=(x-3)(x+3)}. Each straight-line factor has its own number.</li></ol>
+      <p class="qtext">How many unknown constants are needed to split {m:frac(x, (x^2-25)(x^2+3))} into partial fractions? Type only the number.</p>
+      <ol class="ladder"><li>Factorise {m:x^2-25} first.</li><li>{m:x^2-25=(x-5)(x+5)}. Each straight-line factor has its own number.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You treated {m:x^2-9} as one factor. It factorises as {m:(x-3)(x+3)}, and each bracket has its own number, so the unknowns are {m:A}, {m:B}, {m:C} and {m:D}.</li>
+        <li data-if="3">You treated {m:x^2-25} as one factor. It factorises as {m:(x-5)(x+5)}, and each bracket has its own number, so the unknowns are {m:A}, {m:B}, {m:C} and {m:D}.</li>
       </ul>
-      <div class="solution"><p>The form is {m:frac(A, x-3)+frac(B, x+3)+frac(Cx+D, x^2+2)}: two numbers and one {m:Cx+D}, so 4. The denominator has degree 4.</p></div>
+      <div class="solution"><p>The form is {m:frac(A, x-5)+frac(B, x+5)+frac(Cx+D, x^2+3)}: two numbers and one {m:Cx+D}, so 4. The denominator has degree 4.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">How many of {m:x^2+16}, {m:x^2-16}, {m:x^2+1}, {m:x^2-1} and {m:x^2+25} cannot be factorised into straight-line brackets? Type only the number.</p>
-      <ol class="ladder"><li>A quadratic {m:x^2+q} with {m:q} positive has no real roots.</li><li>{m:x^2-16} and {m:x^2-1} are differences of two squares.</li></ol>
+      <ol class="ladder"><li>A quadratic {m:x^2+d} with {m:d} positive has no real roots.</li><li>{m:x^2-16} and {m:x^2-1} are differences of two squares.</li></ol>
       <ul class="wrong">
         <li data-if="2">That counts the quadratics that do factorise: {m:x^2-16=(x-4)(x+4)} and {m:x^2-1=(x-1)(x+1)}. The other three have a plus sign, and cannot be factorised.</li>
       </ul>
@@ -194,14 +194,14 @@
       <div class="solution"><p>{m:(x+2)(x^2+1)}, {m:(x^2+9)(x+1)} and {m:x(x^2+2)} have a quadratic that stays whole. {m:(x-1)(x-4)} has none, and {m:(x^2-9)(x-2)=(x-3)(x+3)(x-2)} has none after factorising. So the answer is 3.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is the right form for the partial fractions of {m:frac(5x+1, (x-2)(x^2+3))}?</p>
+      <p class="qtext">Which is the right form for the partial fractions of {m:frac(4x-3, (x+5)(x^2+6))}?</p>
       <ul class="options">
-        <li data-correct>It is {m:frac(A, x-2)+frac(Bx+C, x^2+3)}</li>
-        <li data-why="This gives the quadratic only a number in the numerator, so there are two unknowns for a numerator that has three coefficients. An x term in the numerator could not be matched.">It is {m:frac(A, x-2)+frac(B, x^2+3)}</li>
-        <li data-why="This is the right way round for the wrong factors. The straight-line factor takes a number in the numerator, and the quadratic factor takes a straight line.">It is {m:frac(Ax+B, x-2)+frac(C, x^2+3)}</li>
+        <li data-correct>It is {m:frac(A, x+5)+frac(Bx+C, x^2+6)}</li>
+        <li data-why="This gives the quadratic only a number in the numerator, so there are two unknowns for a numerator that has three coefficients. An x term in the numerator could not be matched.">It is {m:frac(A, x+5)+frac(B, x^2+6)}</li>
+        <li data-why="This is the right way round for the wrong factors. The straight-line factor takes a number in the numerator, and the quadratic factor takes a straight line.">It is {m:frac(Ax+B, x+5)+frac(C, x^2+6)}</li>
       </ul>
       <ol class="ladder"><li>The straight-line factor gets one unknown.</li><li>The quadratic that stays whole gets a numerator of the form {m:Bx+C}.</li></ol>
-      <div class="solution"><p>The denominator has degree 3, so there are three unknowns: {m:A} over {m:x-2}, and {m:B} and {m:C} in the numerator over {m:x^2+3}.</p></div>
+      <div class="solution"><p>The denominator has degree 3, so there are three unknowns: {m:A} over {m:x+5}, and {m:B} and {m:C} in the numerator over {m:x^2+6}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the right form for the partial fractions of {m:frac(x+3, (x^2-1)(x^2+5))}?</p>
@@ -219,16 +219,16 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Finding the constants</h2>
-    <p>Multiply both sides of {m:frac(N(x), (x+p)(x^2+q))=frac(A, x+p)+frac(Bx+C, x^2+q)} by the whole denominator to clear the fractions. The left side leaves {m:N(x)}, and the right side leaves</p>
-    <p>{m:N(x)=A(x^2+q)+(Bx+C)(x+p)}</p>
+    <p>Multiply both sides of {m:frac(N(x), (x+b)(x^2+d))=frac(A, x+b)+frac(Bx+C, x^2+d)} by the whole denominator to clear the fractions. The left side leaves {m:N(x)}, and the right side leaves</p>
+    <p>{m:N(x)=A(x^2+d)+(Bx+C)(x+b)}</p>
     <p>This is true for every value of {m:x}, so you can use it in two ways, and a question usually needs both.</p>
     <ul class="tick">
-      <li><b>Choose a value of {m:x} that makes a bracket zero.</b> Put {m:x=-p}. Then {m:x+p=0}, the whole {m:(Bx+C)} term disappears, and {m:N(-p)=A(p^2+q)}. That gives {m:A} straight away: it is the cover-up rule from A-level. No real number makes {m:x^2+q} zero, so there is no such trick for {m:B} and {m:C}.</li>
-      <li><b>Compare coefficients.</b> Multiply out the right side: {m:A x^2+A q+B x^2+(B p+C)x+C p}. Collect: the {m:x^2} terms are {m:A+B}, the {m:x} terms are {m:B p+C}, and the number terms are {m:A q+C p}. Match each with the same term of {m:N(x)}.</li>
+      <li><b>Choose a value of {m:x} that makes a bracket zero.</b> Put {m:x=-b}. Then {m:x+b=0}, the whole {m:(Bx+C)} term disappears, and {m:N(-b)=A(b^2+d)}. That gives {m:A} straight away. It is the A-level method of putting in the value that makes a bracket zero. Some books call it the cover-up rule, and this page does too: cover up the bracket {m:x+b} in the denominator of the fraction on the left, and put {m:x=-b} into everything that is left. For {m:frac(3x^2+4x+11, (x+1)(x^2+4))}, cover up {m:x+1} and put {m:x=-1} into the rest: {m:frac(3-4+11, 1+4)=2}, which is {m:A}. It works because the {m:(Bx+C)} term is the one multiplied by the bracket you covered, so it is zero there. No real number makes {m:x^2+d} zero, so there is no such trick for {m:B} and {m:C}.</li>
+      <li><b>Compare coefficients.</b> Multiply out the right side: {m:A x^2+A d+B x^2+(B b+C)x+C b}. Collect: the {m:x^2} terms are {m:A+B}, the {m:x} terms are {m:B b+C}, and the number terms are {m:A d+C b}. Match each with the same term of {m:N(x)}.</li>
     </ul>
-    <p>If the quadratic has a number in front of the {m:x^2}, say {m:k x^2+q}, the working is the same, but the numerator of {m:A(k x^2+q)+(Bx+C)(x+p)} has {m:A k+B} for the {m:x^2} terms, and cover-up gives {m:A=frac(N(-p), k p^2+q)}.</p>
+    <p>If the quadratic has a number in front of the {m:x^2}, say {m:n x^2+d}, the working is the same, but the numerator of {m:A(n x^2+d)+(Bx+C)(x+b)} has {m:A n+B} for the {m:x^2} terms, and putting {m:x=-b} (the cover-up rule) gives {m:A=frac(N(-b), n b^2+d)}.</p>
     <div class="key">
-      <p><b>Key idea:</b> multiply through by the whole denominator. Find {m:A} by putting {m:x=-p}, and divide by the quadratic at that value: {m:p^2+q}. Then find {m:B} from the {m:x^2} terms ({m:A+B}), and {m:C} from the number terms ({m:A q+C p}) or the {m:x} terms ({m:B p+C}). Use the third set of terms as a check, or put in a value such as {m:x=0} or {m:x=1} on both sides of the original fraction.</p>
+      <p><b>Key idea:</b> multiply through by the whole denominator. Find {m:A} by putting {m:x=-b}, and divide by the quadratic at that value: {m:b^2+d}. Then find {m:B} from the {m:x^2} terms ({m:A+B}), and {m:C} from the number terms ({m:A d+C b}) or the {m:x} terms ({m:B b+C}). Use the third set of terms as a check, or put in a value such as {m:x=0} or {m:x=1} on both sides of the original fraction.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a first full example</h3>
@@ -261,7 +261,7 @@
         <li>The {m:x^2} terms: the left side has none, so {m:0=A+B} and {m:B=-frac(1, 2)}.</li>
         <li>The number terms: {m:1=A+C}, so {m:C=frac(1, 2)}.</li>
       </ol>
-      <p>So {m:frac(1, (x+1)(x^2+1))=frac(1, 2(x+1))+frac(-x+1, 2(x^2+1))}. Check the {m:x} terms: {m:0=B+C=-frac(1, 2)+frac(1, 2)}.</p>
+      <p>So the pieces are {m:frac(1, 2)} over {m:x+1}, and {m:-frac(1, 2)x+frac(1, 2)} over {m:x^2+1}. Multiply the numerator and the denominator of each piece by 2 to clear the halves: {m:frac(1, (x+1)(x^2+1))=frac(1, 2(x+1))+frac(-x+1, 2(x^2+1))}. Check the {m:x} terms: {m:0=B+C=-frac(1, 2)+frac(1, 2)}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a number in front of the x squared</h3>
@@ -354,14 +354,14 @@
       </ul>
       <div class="solution"><p>{m:x=A(x^2+1)+(Bx+C)(x+1)}. Put {m:x=-1}: {m:-1=2A}, so {m:A=-frac(1, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:frac(5x^2+5, (x+1)(2x^2+3))} is the same as {m:frac(A, x+1)+frac(Bx+C, 2x^2+3)}. Find {m:A}. Type only the number.</p>
-      <ol class="ladder"><li>Put {m:x=-1} into {m:5x^2+5}, and divide by {m:2x^2+3} at {m:x=-1}.</li><li>At {m:x=-1} the quadratic is {m:2*(-1)^2+3}.</li></ol>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:frac(7x^2+x+4, (x-1)(3x^2+1))} is the same as {m:frac(A, x-1)+frac(Bx+C, 3x^2+1)}. Find {m:A}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=1} into {m:7x^2+x+4}, and divide by {m:3x^2+1} at {m:x=1}.</li><li>At {m:x=1} the quadratic is {m:3*1^2+1}.</li></ol>
       <ul class="wrong">
-        <li data-if="5/2">You used {m:1+3=4} for the quadratic. It is {m:2x^2+3}, and at {m:x=-1} that is {m:2+3=5}.</li>
-        <li data-if="10">You forgot to divide by the quadratic. At {m:x=-1} you have {m:10=A(2+3)=5A}.</li>
+        <li data-if="6">You used {m:1+1=2} for the quadratic. It is {m:3x^2+1}, and at {m:x=1} that is {m:3+1=4}.</li>
+        <li data-if="12">You forgot to divide by the quadratic. At {m:x=1} you have {m:12=A(3+1)=4A}.</li>
       </ul>
-      <div class="solution"><p>{m:5x^2+5=A(2x^2+3)+(Bx+C)(x+1)}. Put {m:x=-1}: {m:10=5A}, so {m:A=2}.</p></div>
+      <div class="solution"><p>{m:7x^2+x+4=A(3x^2+1)+(Bx+C)(x-1)}. Put {m:x=1}: {m:12=4A}, so {m:A=3}. (The other constants are {m:B=-2} and {m:C=-1}.)</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">{m:frac(4x^2-8x+7, (x-2)(x^2+3))} is the same as {m:frac(A, x-2)+frac(Bx+C, x^2+3)}. It is given that {m:A=1}. Find {m:B}. Type only the number.</p>
@@ -398,14 +398,14 @@
     <h2>3. Integrating each piece</h2>
     <p>Each piece of the partial fractions is of a kind you can integrate. There are three kinds.</p>
     <ul class="tick">
-      <li><b>A number over a straight-line bracket.</b> {m:int() frac(A, x+p) dx=A ln(abs(x+p))+c}. The modulus is there because {m:x+p} can be negative.</li>
-      <li><b>An {m:x} over a quadratic.</b> The derivative of {m:x^2+q} is {m:2x}, so {m:int() frac(2x, x^2+q) dx=ln(x^2+q)+c}, and for any multiple, {m:int() frac(B x, x^2+q) dx=frac(B, 2) ln(x^2+q)+c}. There is no modulus, because {m:x^2+q} is always positive.</li>
-      <li><b>A number over a quadratic.</b> This is the arctan integral from the calculus of inverse trig functions: {m:int() frac(C, x^2+a^2) dx=frac(C, a) arctan(frac(x, a))+c}, where {m:a^2=q}. The {m:frac(1, a)} is easily forgotten, and it matters.</li>
+      <li><b>A number over a straight-line bracket.</b> {m:int() frac(A, x+b) dx=A ln(abs(x+b))+c}. The modulus is there because {m:x+b} can be negative.</li>
+      <li><b>An {m:x} over a quadratic.</b> You met this in lesson 4 of the calculus of inverse trig functions. The derivative of {m:x^2+d} is {m:2x}, so {m:int() frac(2x, x^2+d) dx=ln(x^2+d)+c}, and for any multiple, {m:int() frac(B x, x^2+d) dx=frac(B, 2) ln(x^2+d)+c}. There is no modulus, because {m:x^2+d} is always positive.</li>
+      <li><b>A number over a quadratic.</b> This is the arctan integral from the calculus of inverse trig functions: {m:int() frac(C, x^2+a^2) dx=frac(C, a) arctan(frac(x, a))+c}, where {m:a^2=d}. The {m:frac(1, a)} is easily forgotten, and it matters.</li>
     </ul>
-    <p>A numerator of the form {m:Bx+C} is two pieces, {m:frac(Bx, x^2+q)} and {m:frac(C, x^2+q)}, which are integrated by different rules: split it before you integrate.</p>
-    <p>If the quadratic has a number in front of the {m:x^2}, the rules change a little. The derivative of {m:k x^2+q} is {m:2k x}, so {m:int() frac(B x, k x^2+q) dx=frac(B, 2k) ln(k x^2+q)+c}. For the arctan, take the {m:k} out of the denominator first: {m:frac(6, 2x^2+18)=frac(3, x^2+9)}.</p>
+    <p>A numerator of the form {m:Bx+C} is two pieces, {m:frac(Bx, x^2+d)} and {m:frac(C, x^2+d)}, which are integrated by different rules: split it before you integrate.</p>
+    <p>If the quadratic has a number in front of the {m:x^2}, the rules change a little. The derivative of {m:n x^2+d} is {m:2n x}, so {m:int() frac(B x, n x^2+d) dx=frac(B, 2n) ln(n x^2+d)+c}. For the arctan, take the {m:n} out of the denominator first: {m:frac(9, 3x^2+12)=frac(3, x^2+4)}.</p>
     <div class="key">
-      <p><b>Key idea:</b> split the numerator {m:Bx+C} in two. The {m:Bx} piece gives a logarithm of the quadratic with coefficient {m:frac(B, 2)}, or {m:frac(B, 2k)} if the quadratic is {m:k x^2+q}. The {m:C} piece gives an arctan, with the {m:frac(1, a)} in the coefficient and the {m:a} inside the arctan, where {m:a=sqrt(q)}. A straight-line bracket gives a logarithm with a modulus.</p>
+      <p><b>Key idea:</b> split the numerator {m:Bx+C} in two. The {m:Bx} piece gives a logarithm of the quadratic with coefficient {m:frac(B, 2)}, or {m:frac(B, 2n)} if the quadratic is {m:n x^2+d}. The {m:C} piece gives an arctan, with the {m:frac(1, a)} in the coefficient and the {m:a} inside the arctan, where {m:a=sqrt(d)}. A straight-line bracket gives a logarithm with a modulus.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the full integral</h3>
@@ -442,7 +442,7 @@
       <p>Find {m:int() frac(2x, x^2+1) dx}, and say why the answer needs no modulus.</p>
       <ol class="steps">
         <li>The numerator is the derivative of the denominator, so the integral is {m:ln(x^2+1)+c}.</li>
-        <li>Since {m:x^2>=0}, the denominator {m:x^2+1} is at least 1 for every {m:x}, so it is never negative and the modulus changes nothing. For {m:ln(abs(x+p))} the bracket can be negative, so the modulus stays.</li>
+        <li>Since {m:x^2>=0}, the denominator {m:x^2+1} is at least 1 for every {m:x}, so it is never negative and the modulus changes nothing. For {m:ln(abs(x+b))} the bracket can be negative, so the modulus stays.</li>
       </ol>
     </div>
     <div class="worked faded">
@@ -487,14 +487,14 @@
       </ul>
       <div class="solution"><p>{m:a=5}, so {m:int() frac(10, x^2+25) dx=frac(10, 5) arctan(frac(x, 5))=2 arctan(frac(x, 5))}, and {m:k=2}.</p></div>
     </div>
-    <div class="q" data-answers="3/2" data-mode="value">
-      <p class="qtext">{m:int() frac(3, x^2+4) dx=k arctan(frac(x, 2))+c}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+    <div class="q" data-answers="5/2" data-mode="value">
+      <p class="qtext">{m:int() frac(5, x^2+4) dx=k arctan(frac(x, 2))+c}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>Here {m:a^2=4}, so {m:a=2}.</li><li>The coefficient is {m:frac(C, a)}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You forgot the {m:frac(1, a)}. The coefficient is {m:frac(3, 2)}, because {m:a=2}.</li>
-        <li data-if="6">You multiplied by {m:a}. The rule divides by {m:a}.</li>
+        <li data-if="5">You forgot the {m:frac(1, a)}. The coefficient is {m:frac(5, 2)}, because {m:a=2}.</li>
+        <li data-if="10">You multiplied by {m:a}. The rule divides by {m:a}.</li>
       </ul>
-      <div class="solution"><p>{m:a=2}, so {m:int() frac(3, x^2+4) dx=frac(3, 2) arctan(frac(x, 2))}, and {m:k=frac(3, 2)}.</p></div>
+      <div class="solution"><p>{m:a=2}, so {m:int() frac(5, x^2+4) dx=frac(5, 2) arctan(frac(x, 2))}, and {m:k=frac(5, 2)}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">{m:int() frac(4x, x^2+9) dx=k ln(x^2+9)+c}. Find {m:k}. Type only the number.</p>
@@ -532,23 +532,23 @@
       <div class="solution"><p>The derivative of {m:3x^2+4} is {m:6x}, which is the numerator, so {m:int() frac(6x, 3x^2+4) dx=ln(3x^2+4)+c}, and {m:k=1}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is {m:int() frac(4x+6, x^2+9) dx}?</p>
+      <p class="qtext">Which is {m:int() frac(8x+3, x^2+9) dx}?</p>
       <ul class="options">
-        <li data-correct>It is {m:2 ln(x^2+9)+2 arctan(frac(x, 3))+c}</li>
-        <li data-why="This does not halve the log term and does not divide the arctan term by the number a. The x term gives half its coefficient, and the number term is divided by a.">It is {m:4 ln(x^2+9)+6 arctan(frac(x, 3))+c}</li>
-        <li data-why="The log term is right, but the arctan term has not been divided by a, which is 3 here. The number in the numerator of the quadratic is divided by a, so six becomes two.">It is {m:2 ln(x^2+9)+6 arctan(frac(x, 3))+c}</li>
+        <li data-correct>It is {m:4 ln(x^2+9)+arctan(frac(x, 3))+c}</li>
+        <li data-why="This does not halve the log term and does not divide the arctan term by the number a. The x term gives half its coefficient, and the number term is divided by a.">It is {m:8 ln(x^2+9)+3 arctan(frac(x, 3))+c}</li>
+        <li data-why="The log term is right, but the arctan term has not been divided by a, which is 3 here. The number in the numerator over the quadratic is divided by a, so three becomes one.">It is {m:4 ln(x^2+9)+3 arctan(frac(x, 3))+c}</li>
       </ul>
-      <ol class="ladder"><li>Split the numerator: {m:frac(4x, x^2+9)+frac(6, x^2+9)}.</li><li>The first is the derivative of the denominator, halved. The second needs {m:frac(C, a)} with {m:a=3}.</li></ol>
-      <div class="solution"><p>{m:int() frac(4x, x^2+9) dx=frac(4, 2) ln(x^2+9)=2 ln(x^2+9)}, and {m:int() frac(6, x^2+9) dx=frac(6, 3) arctan(frac(x, 3))=2 arctan(frac(x, 3))}.</p></div>
+      <ol class="ladder"><li>Split the numerator: {m:frac(8x, x^2+9)+frac(3, x^2+9)}.</li><li>The first is a multiple of the derivative of the denominator: halve the 8. The second needs {m:frac(C, a)} with {m:a=3}.</li></ol>
+      <div class="solution"><p>{m:int() frac(8x, x^2+9) dx=frac(8, 2) ln(x^2+9)=4 ln(x^2+9)}, and {m:int() frac(3, x^2+9) dx=frac(3, 3) arctan(frac(x, 3))=arctan(frac(x, 3))}.</p></div>
     </div>
-    <div class="q" data-answers="3/2" data-mode="value">
-      <p class="qtext">{m:int() (frac(2, x+1)+frac(x+3, x^2+4)) dx=2 ln(abs(x+1))+p ln(x^2+4)+q arctan(frac(x, 2))+c}. Find {m:q}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>Split {m:frac(x+3, x^2+4)} into {m:frac(x, x^2+4)} and {m:frac(3, x^2+4)}.</li><li>The {m:q} comes from the {m:3}, with {m:a=2}.</li></ol>
+    <div class="q" data-answers="5/4" data-mode="value">
+      <p class="qtext">{m:int() (frac(3, x-2)+frac(x+5, x^2+16)) dx} {m:=3 ln(abs(x-2))+k ln(x^2+16)+m arctan(frac(x, 4))+c}. Find {m:m}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Split {m:frac(x+5, x^2+16)} into {m:frac(x, x^2+16)} and {m:frac(5, x^2+16)}.</li><li>The {m:m} comes from the {m:5}, with {m:a=4}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You forgot to divide by {m:a=2}. The number piece {m:frac(3, x^2+4)} gives {m:frac(3, 2) arctan(frac(x, 2))}.</li>
-        <li data-if="1/2">That is {m:p}, the coefficient of the log, from the {m:x} piece. The {m:q} comes from the number 3.</li>
+        <li data-if="5">You forgot to divide by {m:a=4}. The number piece {m:frac(5, x^2+16)} gives {m:frac(5, 4) arctan(frac(x, 4))}.</li>
+        <li data-if="1/2">That is {m:k}, the coefficient of the log, from the {m:x} piece. The {m:m} comes from the number 5.</li>
       </ul>
-      <div class="solution"><p>{m:int() frac(3, x^2+4) dx=frac(3, 2) arctan(frac(x, 2))}, so {m:q=frac(3, 2)}. The {m:x} piece gives {m:p=frac(1, 2)}.</p></div>
+      <div class="solution"><p>{m:int() frac(5, x^2+16) dx=frac(5, 4) arctan(frac(x, 4))}, so {m:m=frac(5, 4)}. The {m:x} piece gives {m:k=frac(1, 2)}.</p></div>
     </div>
   </div>
 </section>
@@ -580,17 +580,18 @@
       <h3>Worked example: logs that cancel</h3>
       <p>Find the exact value of {m:int(0, 1) frac(1, (x+1)(x^2+1)) dx}.</p>
       <ol class="steps">
-        <li>From lessons 2 and 3, the integral is {m:frac(1, 2) ln(abs(x+1))-frac(1, 4) ln(x^2+1)+frac(1, 2) arctan x}.</li>
+        <li>From lesson 2, the fraction is {m:frac(1, 2(x+1))+frac(-x+1, 2(x^2+1))}. Integrate the three pieces: {m:frac(1, 2) ln(abs(x+1))} from the first; {m:-frac(1, 2)*frac(1, 2) ln(x^2+1)=-frac(1, 4) ln(x^2+1)} from {m:frac(-x, 2(x^2+1))}, because the {m:x} piece is halved; and {m:frac(1, 2) arctan x} from {m:frac(1, 2(x^2+1))}.</li>
+        <li>So the integral is {m:frac(1, 2) ln(abs(x+1))-frac(1, 4) ln(x^2+1)+frac(1, 2) arctan x}.</li>
         <li>At {m:x=1}: {m:frac(1, 2) ln 2-frac(1, 4) ln 2+frac(1, 2) arctan 1=frac(1, 4) ln 2+frac(pi, 8)}.</li>
         <li>At {m:x=0}: {m:frac(1, 2) ln 1-frac(1, 4) ln 1+frac(1, 2) arctan 0=0}.</li>
       </ol>
       <p>So the value is {m:frac(1, 4) ln 2+frac(pi, 8)}, which is 0.566 to 3 decimal places.</p>
     </div>
     <div class="worked">
-      <h3>Worked example: a bracket that is just x</h3>
+      <h3>Worked example: a bracket that is only x</h3>
       <p>Find the exact value of {m:int(1, 3) frac(1, x(x^2+1)) dx}.</p>
       <ol class="steps">
-        <li>The factor {m:x} is a straight-line bracket with {m:p=0}. Cover-up at {m:x=0} gives {m:A=1}, and then {m:frac(1, x(x^2+1))=frac(1, x)-frac(x, x^2+1)}.</li>
+        <li>The factor {m:x} is a straight-line bracket with {m:b=0}. The form is {m:frac(A, x)+frac(Bx+C, x^2+1)}, so {m:1=A(x^2+1)+(Bx+C)x}. Put {m:x=0}: {m:A=1}. The {m:x^2} terms: {m:0=A+B}, so {m:B=-1}. The {m:x} terms: {m:0=C}. So {m:frac(1, x(x^2+1))=frac(1, x)-frac(x, x^2+1)}.</li>
         <li>The integral is {m:ln(abs(x))-frac(1, 2) ln(x^2+1)}.</li>
         <li>At {m:x=3}: {m:ln 3-frac(1, 2) ln 10}. At {m:x=1}: {m:ln 1-frac(1, 2) ln 2=-frac(1, 2) ln 2}.</li>
         <li>Subtract: {m:ln 3-frac(1, 2) ln 10+frac(1, 2) ln 2=ln 3-frac(1, 2) ln 5}.</li>
@@ -622,13 +623,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: definite integrals</h2>
-    <div class="q" data-answers="0.693" data-mode="value">
-      <p class="qtext">Find {m:int(0, 1) frac(2x, x^2+1) dx}, to 3 decimal places. Type only the number.</p>
-      <ol class="ladder"><li>The numerator is the derivative of the denominator, so the integral is {m:ln(x^2+1)}.</li><li>Put in {m:x=1} and {m:x=0}.</li></ol>
+    <div class="q" data-answers="1.609" data-mode="value">
+      <p class="qtext">Find {m:int(0, 2) frac(2x, x^2+1) dx}, to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>The numerator is the derivative of the denominator, so the integral is {m:ln(x^2+1)}.</li><li>Put in {m:x=2} and {m:x=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.347">You halved. The numerator {m:2x} is exactly the derivative of {m:x^2+1}, so the integral is {m:ln(x^2+1)}, with nothing in front.</li>
+        <li data-if="0.805">You halved. The numerator {m:2x} is exactly the derivative of {m:x^2+1}, so the integral is {m:ln(x^2+1)}, with nothing in front.</li>
       </ul>
-      <div class="solution"><p>{m:int(0, 1) frac(2x, x^2+1) dx=[ln(x^2+1)]=ln 2-ln 1=ln 2=0.693}, to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:int(0, 2) frac(2x, x^2+1) dx=[ln(x^2+1)]=ln 5-ln 1=ln 5=1.609}, to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="2.356" data-mode="value">
       <p class="qtext">Find {m:int(0, 2) frac(6, x^2+4) dx}, to 3 decimal places. Type only the number.</p>
@@ -652,12 +653,12 @@
       <div class="solution"><p>{m:3 ln 2-frac(1, 2) ln(frac(17, 10))+2(arctan 4-arctan 3)=2.0794-0.2653+0.1537}, which is 1.968 to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="1/2" data-mode="value">
-      <p class="qtext">{m:int(0, 2) frac(x, x^2+4) dx=k ln 2}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>The integral is {m:frac(1, 2) ln(x^2+4)}.</li><li>At {m:x=2}: {m:ln 8}. At {m:x=0}: {m:ln 4}.</li></ol>
+      <p class="qtext">{m:int(0, 4) frac(x, x^2+16) dx=k ln 2}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The integral is {m:frac(1, 2) ln(x^2+16)}.</li><li>At {m:x=4}: {m:ln 32}. At {m:x=0}: {m:ln 16}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You forgot the half. The numerator {m:x} is half of the derivative {m:2x}, so the integral is {m:frac(1, 2) ln(x^2+4)}.</li>
+        <li data-if="1">You forgot the half. The numerator {m:x} is half of the derivative {m:2x}, so the integral is {m:frac(1, 2) ln(x^2+16)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 2)(ln 8-ln 4)=frac(1, 2) ln 2}, so {m:k=frac(1, 2)}.</p></div>
+      <div class="solution"><p>{m:frac(1, 2)(ln 32-ln 16)=frac(1, 2) ln 2}, so {m:k=frac(1, 2)}.</p></div>
     </div>
     <div class="q" data-answers="3/2" data-mode="value">
       <p class="qtext">{m:2 ln 3-ln 6=ln k}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
@@ -667,13 +668,13 @@
       </ul>
       <div class="solution"><p>{m:2 ln 3-ln 6=ln 9-ln 6=ln(frac(9, 6))=ln(frac(3, 2))}, so {m:k=frac(3, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="12" data-mode="value">
-      <p class="qtext">{m:int(0, 3) frac(1, x^2+9) dx=frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:a=3}, so the integral is {m:frac(1, 3) arctan(frac(x, 3))}.</li><li>At {m:x=3}: {m:frac(1, 3) arctan 1}.</li></ol>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">{m:int(0, 5) frac(1, x^2+25) dx=frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:a=5}, so the integral is {m:frac(1, 5) arctan(frac(x, 5))}.</li><li>At {m:x=5}: {m:frac(1, 5) arctan 1}.</li></ol>
       <ul class="wrong">
-        <li data-if="4">You forgot the {m:frac(1, 3)}. {m:arctan 1} is {m:frac(pi, 4)}, and the integral is a third of that.</li>
+        <li data-if="4">You forgot the {m:frac(1, 5)}. {m:arctan 1} is {m:frac(pi, 4)}, and the integral is a fifth of that.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 3)(arctan 1-arctan 0)=frac(1, 3)*frac(pi, 4)=frac(pi, 12)}, so {m:k=12}.</p></div>
+      <div class="solution"><p>{m:frac(1, 5)(arctan 1-arctan 0)=frac(1, 5)*frac(pi, 4)=frac(pi, 20)}, so {m:k=20}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">{m:int(0, sqrt(3)) frac(1, x^2+1) dx=frac(pi, k)}. Find {m:k}. Type only the number.</p>
@@ -692,14 +693,14 @@
       <div class="solution"><p>{m:frac(1, 2)(ln 5-ln 4)+frac(3, 2) arctan(frac(1, 2))=0.1116+0.6955}, which is 0.807 to 3 decimal places.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is the exact value of {m:int(0, 1) frac(1, (x+1)(x^2+1)) dx}?</p>
+      <p class="qtext">Which is the exact value of {m:int(0, 1) frac(x, (x+1)(x^2+1)) dx}?</p>
       <ul class="options">
-        <li data-correct>It is {m:frac(1, 4) ln 2+frac(pi, 8)}</li>
-        <li data-why="This takes the coefficient of the second logarithm as minus a half, so that the two logarithm terms cancel. It is minus a quarter, because the x term is halved, and so a log of two is left.">It is {m:frac(pi, 8)}</li>
-        <li data-why="The log part is right, but the arctan term has an extra factor of two. The number in the numerator is a half, and at x equal to one the arctan is pi over four, so the term is pi over eight.">It is {m:frac(1, 4) ln 2+frac(pi, 4)}</li>
+        <li data-correct>It is {m:frac(pi, 8)-frac(1, 4) ln 2}</li>
+        <li data-why="The sign of the log part is wrong. The first piece is minus a half over x plus one, which gives minus a half log two, and the x piece gives plus a quarter log two, so a quarter log two is taken away.">It is {m:frac(pi, 8)+frac(1, 4) ln 2}</li>
+        <li data-why="The log part is right, but the arctan term has an extra factor of two. The number in the numerator is a half, and at x equal to one the arctan is pi over four, so the term is pi over eight.">It is {m:frac(pi, 4)-frac(1, 4) ln 2}</li>
       </ul>
-      <ol class="ladder"><li>The integral is {m:frac(1, 2) ln(abs(x+1))-frac(1, 4) ln(x^2+1)+frac(1, 2) arctan x}.</li><li>At {m:x=1}: {m:arctan 1=frac(pi, 4)}, and {m:ln(x+1)} and {m:ln(x^2+1)} both become {m:ln 2}.</li></ol>
-      <div class="solution"><p>At {m:x=1}: {m:frac(1, 2) ln 2-frac(1, 4) ln 2+frac(1, 2)*frac(pi, 4)}. At {m:x=0} everything is 0. So the value is {m:frac(1, 4) ln 2+frac(pi, 8)}.</p></div>
+      <ol class="ladder"><li>Split it: {m:x=A(x^2+1)+(Bx+C)(x+1)} gives {m:A=-frac(1, 2)}, {m:B=frac(1, 2)} and {m:C=frac(1, 2)}, so the fraction is {m:-frac(1, 2(x+1))+frac(x+1, 2(x^2+1))}.</li><li>The integral is {m:-frac(1, 2) ln(abs(x+1))+frac(1, 4) ln(x^2+1)+frac(1, 2) arctan x}. At {m:x=1} both logs are {m:ln 2}.</li></ol>
+      <div class="solution"><p>At {m:x=1}: {m:-frac(1, 2) ln 2+frac(1, 4) ln 2+frac(1, 2)*frac(pi, 4)}. At {m:x=0} everything is 0. So the value is {m:frac(pi, 8)-frac(1, 4) ln 2}.</p></div>
     </div>
   </div>
 </section>
@@ -707,22 +708,23 @@
 <section>
   <div class="wrap narrow">
     <h2>5. When the numerator is as big as the denominator</h2>
-    <p>Everything so far had a numerator of lower degree than the denominator. If the numerator has the same degree as the denominator, for example a cubic over {m:(x+p)(x^2+q)}, which is also a cubic, the fraction is <b>improper</b>. Partial fractions need a lower numerator, so a constant has to come out first. The fraction is a constant plus a proper fraction:</p>
-    <p>{m:frac(N(x), (x+p)(x^2+q))=K+frac(A, x+p)+frac(Bx+C, x^2+q)}</p>
-    <p>There are four unknowns now, because the denominator is a cubic and there is one more, {m:K}. Multiply through: {m:N(x)=K(x+p)(x^2+q)+A(x^2+q)+(Bx+C)(x+p)}. Then compare:</p>
+    <p>Everything so far had a numerator of lower degree than the denominator. If the numerator has the same degree as the denominator, for example a cubic over {m:(x+b)(x^2+d)}, which is also a cubic, the fraction is <b>improper</b>. Partial fractions need a lower numerator, so a constant has to come out first (Why it works, below, says why). A-level <a href="../a-level/integration-fractions.html">Integrating with partial fractions</a> divides first to find it; here the constant is found as one more unknown instead. The fraction is a constant plus a proper fraction:</p>
+    <p>{m:frac(N(x), (x+b)(x^2+d))=K+frac(A, x+b)+frac(Bx+C, x^2+d)}</p>
+    <p>There are four unknowns now, because the denominator is a cubic and there is one more, {m:K}. Multiply through: {m:N(x)=K(x+b)(x^2+d)+A(x^2+d)+(Bx+C)(x+b)}. Then compare:</p>
     <ul class="tick">
-      <li>The {m:x^3} terms: only {m:K(x+p)(x^2+q)} has one, so {m:K} is the {m:x^3} coefficient of {m:N(x)}, when the denominator starts with {m:x^3}.</li>
-      <li>Put {m:x=-p}: the {m:K} term and the {m:(Bx+C)} term both disappear, so {m:A=frac(N(-p), p^2+q)}, as before.</li>
-      <li>The {m:x^2} terms: {m:K p+A+B}. The {m:x} terms: {m:K q+B p+C}. The number terms: {m:K p q+A q+C p}. Use two of these for {m:B} and {m:C}, and the third as a check.</li>
+      <li>The {m:x^3} terms: only {m:K(x+b)(x^2+d)} has one, so {m:K} is the {m:x^3} coefficient of {m:N(x)}, when the denominator starts with {m:x^3}.</li>
+      <li>Put {m:x=-b}: the {m:K} term and the {m:(Bx+C)} term both disappear, so {m:A=frac(N(-b), b^2+d)}, as before.</li>
+      <li>The {m:x^2} terms: {m:K b+A+B}. The {m:x} terms: {m:K d+B b+C}. The number terms: {m:K b d+A d+C b}. Use two of these for {m:B} and {m:C}, and the third as a check.</li>
     </ul>
     <div class="key">
-      <p><b>Key idea:</b> check the degrees first. If the numerator is not lower than the denominator, there is a constant {m:K} to find before the pieces, and four unknowns instead of three. Cover-up for {m:A} still works as it is. Integrating the {m:K} gives {m:K x}, and the pieces after that are done as in lesson 3.</p>
+      <p><b>Key idea:</b> check the degrees first. If the numerator has the same degree as the denominator, there is a constant {m:K} to find before the pieces, and four unknowns instead of three. Putting {m:x=-b} for {m:A} (the cover-up rule) still works as it is. Integrating the {m:K} gives {m:K x}, and the pieces after that are done as in lesson 3.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a constant and three pieces</h3>
       <p>Express {m:frac(2x^3+5x^2+12x+19, (x+1)(x^2+4))} in partial fractions.</p>
       <ol class="steps">
         <li>The numerator and the denominator are both cubics, so there is a constant: {m:K+frac(A, x+1)+frac(Bx+C, x^2+4)}. The {m:x^3} coefficient of the numerator is 2, so {m:K=2}.</li>
+        <li>Multiply through: {m:2x^3+5x^2+12x+19} {m:=K(x+1)(x^2+4)+A(x^2+4)+(Bx+C)(x+1)}. The first product is {m:K(x^3+x^2+4x+4)}.</li>
         <li>Put {m:x=-1}: the numerator is {m:-2+5-12+19=10}, so {m:10=A(1+4)} and {m:A=2}.</li>
         <li>The {m:x^2} terms: {m:5=K+A+B=2+2+B}, so {m:B=1}.</li>
         <li>The {m:x} terms: {m:12=4K+B+C=8+1+C}, so {m:C=3}.</li>
@@ -799,16 +801,16 @@
       </ul>
       <div class="solution"><p>The {m:x} terms: {m:39=36+(-1+C)=35+C}, so {m:C=4}. Check the number terms: {m:58=36+18+4}.</p></div>
     </div>
-    <div class="q" data-answers="7.722" data-mode="value">
-      <p class="qtext">Find {m:int(0, 2) frac(2x^3+5x^2+12x+19, (x+1)(x^2+4)) dx}, to 3 decimal places. Type only the number.</p>
-      <ol class="ladder"><li>Split it: {m:2+frac(2, x+1)+frac(x+3, x^2+4)}. The integral is {m:2 x+2 ln(abs(x+1))+frac(1, 2) ln(x^2+4)+frac(3, 2) arctan(frac(x, 2))}.</li><li>The constant 2 gives {m:2x}. Do not leave it out.</li></ol>
+    <div class="q" data-answers="1.936" data-mode="value">
+      <p class="qtext">Find {m:int(0, 1) frac(2x^3+8x^2+9x+22, (x+3)(x^2+4)) dx}, to 3 decimal places. Use radians. Type only the number.</p>
+      <ol class="ladder"><li>Split it: {m:K=2}, and putting {m:x=-3} gives {m:A=1}. Then {m:B=1} and {m:C=-2}, so the integrand is {m:2+frac(1, x+3)+frac(x-2, x^2+4)}.</li><li>The integral is {m:2 x+ln(abs(x+3))+frac(1, 2) ln(x^2+4)-arctan(frac(x, 2))}. The constant 2 gives {m:2x}: do not leave it out.</li></ol>
       <ul class="wrong">
-        <li data-if="3.722">You left out the integral of the constant 2. It is {m:2x}, and between 0 and 2 it adds 4.</li>
+        <li data-if="-0.064">You left out the integral of the constant 2. It is {m:2x}, and between 0 and 1 it adds 2.</li>
       </ul>
-      <div class="solution"><p>The constant gives {m:2*2=4}, and the other pieces give 3.722. The total is 7.722.</p></div>
+      <div class="solution"><p>The constant gives {m:2*1=2}. The other pieces give {m:ln(frac(4, 3))+frac(1, 2) ln(frac(5, 4))-arctan(frac(1, 2))=0.28768+0.11157-0.46365=-0.06440}. The total is 1.936, to 3 decimal places.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these needs a constant to be taken out before you can use the form {m:frac(A, x+p)+frac(Bx+C, x^2+q)}?</p>
+      <p class="qtext">Which of these needs a constant to be taken out before you can use the form {m:frac(A, x+b)+frac(Bx+C, x^2+d)}?</p>
       <ul class="options">
         <li data-correct>It is {m:frac(x^3+2, (x+1)(x^2+4))}</li>
         <li data-why="The numerator is a quadratic and the denominator is a cubic, so the numerator has the lower degree. This fraction is already proper, and splits straight into the usual three pieces.">It is {m:frac(3x^2+1, (x-1)(x^2+4))}</li>
@@ -831,7 +833,7 @@
 <section>
   <div class="wrap narrow">
     <h2>Prove it</h2>
-    <p>You have used two facts without proof: that the integral of {m:frac(1, x^2+a^2)} is {m:frac(1, a) arctan(frac(x, a))}, and that a number alone over the quadratic is not enough. Here are the proofs.</p>
+    <p>Two facts underpin this page: that the integral of {m:frac(1, x^2+a^2)} is {m:frac(1, a) arctan(frac(x, a))}, which the calculus of inverse trig functions proved, and that a number alone over the quadratic is not enough, which lesson 1 gave a reason for by counting unknowns. Here are both written out as proofs, the way an exam would want them.</p>
     <div class="worked">
       <h3>Worked proof: the arctan integral</h3>
       <p>Show that {m:frac(d, dx)(frac(1, a) arctan(frac(x, a)))=frac(1, x^2+a^2)}, for {m:a>0}.</p>
@@ -900,7 +902,7 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from the pieces back to the fraction</h2>
-    <p>So far you started with one fraction and split it. You can also go the other way: you have the pieces, or the answer to the integral, and you work back to the fraction. This is how examiners check your constants, and how a question builds an integral from the answer.</p>
+    <p>So far you started with one fraction and split it. You can also go the other way: you have the pieces, or the answer to the integral, and you work back to the fraction. This is a good way to check your constants, and it is how a question builds an integral from the answer.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From the fraction to the integral: split it into partial fractions, find {m:A}, {m:B} and {m:C}, then integrate each piece.</p><p>{m:frac(3x^2+4x+11, (x+1)(x^2+4))=frac(2, x+1)+frac(x+3, x^2+4)}, so the integral is {m:2 ln(abs(x+1))+frac(1, 2) ln(x^2+4)+frac(3, 2) arctan(frac(x, 2))}.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From the pieces to the fraction: put them over the common denominator and add the numerators. From the integral to the fraction: differentiate it, then put the pieces over a common denominator.</p><p>The derivative of {m:2 ln(abs(x+1))+frac(1, 2) ln(x^2+4)+frac(3, 2) arctan(frac(x, 2))} is {m:frac(2, x+1)+frac(x, x^2+4)+frac(3, x^2+4)}, which is {m:frac(2, x+1)+frac(x+3, x^2+4)}, and over a common denominator that is {m:frac(3x^2+4x+11, (x+1)(x^2+4))}.</p></div>
@@ -931,13 +933,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="11" data-mode="value">
-      <p class="qtext">{m:frac(2, x+1)+frac(x+3, x^2+4)=frac(p x^2+q x+r, (x+1)(x^2+4))}. Find {m:r}. Type only the number.</p>
-      <ol class="ladder"><li>Over the common denominator, the numerator is {m:2(x^2+4)+(x+3)(x+1)}.</li><li>The number term has two parts: {m:2*4} and {m:3*1}.</li></ol>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">{m:frac(3, x-2)+frac(2x+1, x^2+5)=frac(N(x), (x-2)(x^2+5))}. What is the number term of {m:N(x)}? Type only the number.</p>
+      <ol class="ladder"><li>Over the common denominator, the numerator is {m:3(x^2+5)+(2x+1)(x-2)}.</li><li>The number term has two parts: {m:3*5} and {m:1*(-2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="8">You left out the number term of {m:(x+3)(x+1)}, which is {m:3*1=3}. The number terms are {m:8+3}.</li>
+        <li data-if="15">You left out the number term of {m:(2x+1)(x-2)}, which is {m:1*(-2)=-2}. The number terms are {m:15-2}.</li>
       </ul>
-      <div class="solution"><p>{m:2(x^2+4)+(x+3)(x+1)=2x^2+8+x^2+4x+3=3x^2+4x+11}, so {m:r=11}.</p></div>
+      <div class="solution"><p>{m:3(x^2+5)+(2x+1)(x-2)=3x^2+15+2x^2-3x-2=5x^2-3x+13}, so the number term is 13.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">{m:frac(d, dx)(3 arctan(frac(x, 2)))=frac(k, x^2+4)}. Find {m:k}. Type only the number.</p>
@@ -956,13 +958,13 @@
       </ul>
       <div class="solution"><p>The derivative of {m:ln(x^2+1)} is {m:frac(2x, x^2+1)}, so the derivative of {m:5 ln(x^2+1)} is {m:frac(10x, x^2+1)}, and {m:k=10}.</p></div>
     </div>
-    <div class="q" data-answers="-1" data-mode="value">
-      <p class="qtext">The integral of {m:f(x)} is {m:3 ln(abs(x-1))+2 arctan x+c}. Find {m:f(0)}. Type only the number.</p>
-      <ol class="ladder"><li>Differentiate the integral: {m:f(x)=frac(3, x-1)+frac(2, 1+x^2)}.</li><li>Put {m:x=0} into each piece.</li></ol>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The integral of {m:f(x)} is {m:4 ln(abs(x+2))+3 arctan x+c}. Find {m:f(0)}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate the integral: {m:f(x)=frac(4, x+2)+frac(3, 1+x^2)}.</li><li>Put {m:x=0} into each piece.</li></ol>
       <ul class="wrong">
-        <li data-if="5">You took {m:frac(3, 0-1)} as {m:3}. It is {m:frac(3, -1)=-3}, and then {m:-3+2=-1}.</li>
+        <li data-if="7">You took {m:frac(4, 0+2)} as 4. It is {m:frac(4, 2)=2}, and then {m:2+3=5}.</li>
       </ul>
-      <div class="solution"><p>{m:f(x)=frac(3, x-1)+frac(2, 1+x^2)}, so {m:f(0)=frac(3, -1)+frac(2, 1)=-3+2=-1}.</p></div>
+      <div class="solution"><p>{m:f(x)=frac(4, x+2)+frac(3, 1+x^2)}, so {m:f(0)=frac(4, 2)+frac(3, 1)=2+3=5}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">The partial fractions of {m:frac(N(x), (x-1)(x^2+2))} are {m:frac(2, x-1)+frac(-x+3, x^2+2)}. What is the coefficient of {m:x} in {m:N(x)}? Type only the number.</p>
@@ -973,14 +975,14 @@
       <div class="solution"><p>{m:(-x+3)(x-1)=-x^2+x+3x-3=-x^2+4x-3}, and {m:2(x^2+2)=2x^2+4}. So {m:N(x)=x^2+4x+1}, and the coefficient of {m:x} is 4.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which function has the derivative {m:frac(3x^2+2x+1, (x-1)(x^2+1))}?</p>
+      <p class="qtext">Which function has the derivative {m:frac(2x^2+5x+7, (x+1)(x^2+1))}?</p>
       <ul class="options">
-        <li data-correct>It is {m:3 ln(abs(x-1))+2 arctan x}</li>
-        <li data-why="The first part is right, but the arctan part has lost its coefficient. Its derivative is one over one plus x squared, which is only half of the two over one plus x squared that is needed.">It is {m:3 ln(abs(x-1))+arctan x}</li>
-        <li data-why="The log of the quadratic has a derivative with an x in the numerator, but the fraction needs a plain number over one plus x squared, which comes from arctan, not from a log.">It is {m:3 ln(abs(x-1))+ln(x^2+1)}</li>
+        <li data-correct>It is {m:2 ln(abs(x+1))+5 arctan x}</li>
+        <li data-why="The first part is right, but the arctan part has lost its coefficient. Its derivative is one over one plus x squared, which is only a fifth of the five over one plus x squared that is needed.">It is {m:2 ln(abs(x+1))+arctan x}</li>
+        <li data-why="The log of the quadratic has a derivative with an x in the numerator, but the fraction needs a plain number over one plus x squared, which comes from arctan, not from a log.">It is {m:2 ln(abs(x+1))+5 ln(x^2+1)}</li>
       </ul>
-      <ol class="ladder"><li>Split the fraction into partial fractions first.</li><li>{m:frac(3x^2+2x+1, (x-1)(x^2+1))=frac(3, x-1)+frac(2, x^2+1)}.</li></ol>
-      <div class="solution"><p>The partial fractions are {m:frac(3, x-1)+frac(2, x^2+1)}, which integrate to {m:3 ln(abs(x-1))+2 arctan x}.</p></div>
+      <ol class="ladder"><li>Split the fraction into partial fractions first: put {m:x=-1} to find {m:A}.</li><li>{m:frac(2x^2+5x+7, (x+1)(x^2+1))=frac(2, x+1)+frac(5, x^2+1)}.</li></ol>
+      <div class="solution"><p>The partial fractions are {m:frac(2, x+1)+frac(5, x^2+1)}, which integrate to {m:2 ln(abs(x+1))+5 arctan x}.</p></div>
     </div>
   </div>
 </section>
@@ -1003,7 +1005,7 @@
       <p class="qtext"><b>Ben says:</b> {m:int() frac(1, x^2+4) dx=arctan(frac(x, 2))+c}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The coefficient should be {m:frac(1, 2)}. The derivative of {m:arctan(frac(x, 2))} is {m:frac(2, x^2+4)}, which is twice the integrand</li>
-        <li data-why="A logarithm comes from a numerator that is the derivative of the denominator. Here the numerator is just a number over a quadratic with no real roots, which gives an arctan.">There should be a logarithm, not an arctan</li>
+        <li data-why="A logarithm comes from a numerator that is the derivative of the denominator. Here the numerator is a plain number over a quadratic with no real roots, which gives an arctan.">There should be a logarithm, not an arctan</li>
         <li data-why="The inside of the arctan must be x divided by a, here 2, so that the derivative of the inside brings the factor one over a in. The fault is in the number in front.">The arctan should be of {m:x}, not of {m:frac(x, 2)}</li>
       </ul>
       <ol class="ladder"><li>Differentiate Ben&rsquo;s answer.</li><li>The derivative of {m:arctan(frac(x, 2))} is {m:frac(1, 1+frac(x^2, 4))*frac(1, 2)}.</li></ol>
@@ -1186,39 +1188,39 @@
         </ul></div>
     </div>
     <h3>Question 2 (8 marks)</h3>
-    <p>{m:g(x)=frac(3x^3-4x^2+7x-7, (x-2)(x^2+1))}.</p>
-    <div class="q" data-answers="3" data-mode="value" data-marks="1">
-      <p class="qtext"><b>(a)</b> [1 mark] {m:g(x)} can be written as {m:K+frac(A, x-2)+frac(Bx+C, x^2+1)}. Write down {m:K}. Type only the number.</p>
-      <ol class="ladder"><li>Which term of the right side has an {m:x^3} when it is multiplied out?</li><li>Only {m:K(x-2)(x^2+1)}, and the denominator starts with {m:x^3}.</li></ol>
-      <div class="solution"><p>Only {m:K(x-2)(x^2+1)} has an {m:x^3} term, namely {m:K x^3}, and the numerator has {m:3x^3}, so {m:K=3}.</p>
+    <p>{m:g(x)=frac(2x^3+2x^2+5x+6, (x-1)(x^2+4))}.</p>
+    <div class="q" data-answers="2" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] {m:g(x)} can be written as {m:K+frac(A, x-1)+frac(Bx+C, x^2+4)}. Write down {m:K}. Type only the number.</p>
+      <ol class="ladder"><li>Which term of the right side has an {m:x^3} when it is multiplied out?</li><li>Only {m:K(x-1)(x^2+4)}, and the denominator starts with {m:x^3}.</li></ol>
+      <div class="solution"><p>Only {m:K(x-1)(x^2+4)} has an {m:x^3} term, namely {m:K x^3}, and the numerator has {m:2x^3}, so {m:K=2}.</p>
         <ul class="markscheme">
-          <li><b>B1</b> for {m:K=3}</li>
+          <li><b>B1</b> for {m:K=2}</li>
         </ul></div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext"><b>(b)</b> [4 marks] Find the values of {m:A}, {m:B} and {m:C}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put {m:x=2} to find {m:A}, with {m:K=3}.</li><li>Then compare the {m:x^2} terms and the number terms.</li></ol>
+      <ol class="ladder"><li>Put {m:x=1} to find {m:A}, with {m:K=2}.</li><li>Then compare the {m:x^2} terms and the number terms. The first product is {m:2(x^3-x^2+4x-4)}.</li></ol>
       <div class="solution">
-        <p>{m:3x^3-4x^2+7x-7=3(x-2)(x^2+1)+A(x^2+1)+(Bx+C)(x-2)}. Put {m:x=2}: {m:24-16+14-7=5A}, so {m:A=3}. The {m:x^2} terms: {m:-4=-6+A+B}, so {m:B=-1}. The number terms: {m:-7=-6+A-2C}, so {m:C=2}.</p>
+        <p>{m:2x^3+2x^2+5x+6} {m:=2(x-1)(x^2+4)+A(x^2+4)+(Bx+C)(x-1)}. Put {m:x=1}: {m:2+2+5+6=5A}, so {m:A=3}. The {m:x^2} terms: {m:2=-2+A+B}, so {m:B=1}. The number terms: {m:6=-8+4A-C}, so {m:C=-2}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for a method for a constant, such as putting {m:x=2}, or comparing coefficients with {m:K} included</li>
+          <li><b>M1</b> for a method for a constant, such as putting {m:x=1}, or comparing coefficients with {m:K} included</li>
           <li><b>A1</b> for {m:A=3}</li>
-          <li><b>A1</b> for {m:B=-1}</li>
-          <li><b>A1</b> for {m:C=2}</li>
+          <li><b>A1</b> for {m:B=1}</li>
+          <li><b>A1</b> for {m:C=-2}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="4.968" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Hence find {m:int(3, 4) g(x) dx}, to 3 decimal places. Use radians. Type only the number.</p>
-      <ol class="ladder"><li>The integral is {m:3 x+3 ln(abs(x-2))-frac(1, 2) ln(x^2+1)+2 arctan x}.</li><li>The constant 3 gives {m:3x}, which adds {m:3} between the limits.</li></ol>
+    <div class="q" data-answers="7.432" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Hence find {m:int(2, 4) g(x) dx}, to 3 decimal places. Use radians. Type only the number.</p>
+      <ol class="ladder"><li>The integral is {m:2 x+3 ln(abs(x-1))+frac(1, 2) ln(x^2+4)-arctan(frac(x, 2))}.</li><li>The constant 2 gives {m:2x}, which adds {m:4} between the limits.</li></ol>
       <ul class="wrong">
-        <li data-if="1.968">You left out the integral of the constant 3. It is {m:3x}, and between 3 and 4 it adds 3.</li>
+        <li data-if="3.432">You left out the integral of the constant 2. It is {m:2x}, and between 2 and 4 it adds 4.</li>
       </ul>
-      <div class="solution"><p>The constant gives {m:3*4-3*3=3}. The other pieces give {m:3 ln 2-frac(1, 2) ln(frac(17, 10))+2(arctan 4-arctan 3)=1.968}. The total is 4.968.</p>
+      <div class="solution"><p>The constant gives {m:2*4-2*2=4}. The other pieces give {m:3 ln 3+frac(1, 2) ln(frac(20, 8))-(arctan 2-arctan 1)=3.432}. The total is 7.432.</p>
         <ul class="markscheme">
           <li><b>M1</b> for integrating the constant and the three pieces</li>
-          <li><b>A1</b> for {m:3x+3 ln(abs(x-2))-frac(1, 2) ln(x^2+1)+2 arctan x}</li>
-          <li><b>A1</b> for 4.968</li>
+          <li><b>A1</b> for {m:2x+3 ln(abs(x-1))+frac(1, 2) ln(x^2+4)-arctan(frac(x, 2))}</li>
+          <li><b>A1</b> for 7.432</li>
         </ul></div>
     </div>
     <h3>Question 3 (9 marks)</h3>
@@ -1273,18 +1275,18 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="2.957" data-mode="value" data-marks="4">
-      <p class="qtext"><b>(b)</b> [4 marks] Hence, or otherwise, find {m:int(0, 3) frac(4x+6, x^2+9) dx}, to 3 decimal places. Use radians. Type only the number.</p>
+    <div class="q" data-answers="4.867" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Hence, or otherwise, find {m:int(0, 3 sqrt(3)) frac(4x+6, x^2+9) dx}, to 3 decimal places. Use radians. Type only the number.</p>
       <ol class="ladder"><li>Split the numerator: {m:frac(4x, x^2+9)+frac(6, x^2+9)}. By part (a), {m:frac(2x, x^2+9)} integrates to {m:ln(x^2+9)}, and {m:4x=2*2x}.</li><li>The second piece is an arctan with {m:a=3}.</li></ol>
       <ul class="wrong">
-        <li data-if="4.343">You did not halve the log term. From part (a), {m:4x} is 2 lots of {m:2x}, so the log term has coefficient 2, not 4.</li>
+        <li data-if="7.640">You did not halve the log term. From part (a), {m:4x} is 2 lots of {m:2x}, so the log term has coefficient 2, not 4.</li>
       </ul>
-      <div class="solution"><p>{m:int() frac(4x+6, x^2+9) dx=2 ln(x^2+9)+2 arctan(frac(x, 3))}. At {m:x=3}: {m:2 ln 18+2 arctan 1}. At {m:x=0}: {m:2 ln 9+0}. Subtract: {m:2 ln 2+frac(pi, 2)=2.957}.</p>
+      <div class="solution"><p>{m:int() frac(4x+6, x^2+9) dx=2 ln(x^2+9)+2 arctan(frac(x, 3))}. At {m:x=3 sqrt(3)}: {m:x^2+9=36}, so it is {m:2 ln 36+2 arctan(sqrt(3))}. At {m:x=0}: {m:2 ln 9+0}. Subtract: {m:2 ln 4+frac(2 pi, 3)=4.867}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for splitting the numerator into the {m:x} piece and the number piece</li>
           <li><b>A1</b> for {m:2 ln(x^2+9)}</li>
           <li><b>A1</b> for {m:2 arctan(frac(x, 3))}</li>
-          <li><b>A1</b> for 2.957</li>
+          <li><b>A1</b> for 4.867</li>
         </ul></div>
     </div>
   </div>
@@ -1295,24 +1297,24 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why the numerator is {m:Bx+C}.</b> The denominator has degree 3, so the numerator of the right side, once it is over the common denominator, has up to three coefficients to match. Three unknowns are needed: {m:A}, {m:B} and {m:C}. A plain number over the quadratic gives only two, and the proof above shows that it fails.</li>
-      <li><b>Why putting {m:x=-p} is allowed.</b> The fraction itself is not defined at {m:x=-p}. But after multiplying through by the denominator, the equation {m:N(x)=A(x^2+q)+(Bx+C)(x+p)} is true for every {m:x}, including {m:-p}, because two sides that agree for every other value of {m:x} are the same polynomial.</li>
+      <li><b>Why putting {m:x=-b} is allowed.</b> The fraction itself is not defined at {m:x=-b}. But after multiplying through by the denominator, the equation {m:N(x)=A(x^2+d)+(Bx+C)(x+b)} is true for every {m:x}, including {m:-b}, because two sides that agree for every other value of {m:x} are the same polynomial.</li>
       <li><b>Why comparing coefficients is allowed.</b> Two polynomials that are equal for every {m:x} have the same coefficient of each power of {m:x}. That is why you may match the {m:x^2} terms, the {m:x} terms and the number terms.</li>
-      <li><b>Why there is no modulus on the quadratic.</b> {m:x^2+q} is positive for every {m:x}, so {m:ln(x^2+q)} is always defined. A straight-line bracket can be negative, so it needs the modulus.</li>
-      <li><b>Why the {m:x} piece gives half its coefficient.</b> The derivative of {m:ln(x^2+q)} is {m:frac(2x, x^2+q)}, so {m:frac(x, x^2+q)} is half of it, and its integral is half of {m:ln(x^2+q)}.</li>
+      <li><b>Why there is no modulus on the quadratic.</b> {m:x^2+d} is positive for every {m:x}, so {m:ln(x^2+d)} is always defined. A straight-line bracket can be negative, so it needs the modulus.</li>
+      <li><b>Why the {m:x} piece gives half its coefficient.</b> The derivative of {m:ln(x^2+d)} is {m:frac(2x, x^2+d)}, so {m:frac(x, x^2+d)} is half of it, and its integral is half of {m:ln(x^2+d)}.</li>
       <li><b>Why the arctan has {m:frac(1, a)} in front.</b> The derivative of {m:arctan(frac(x, a))} is {m:frac(a, x^2+a^2)}, which is {m:a} times too big, so you divide by {m:a}.</li>
-      <li><b>Why an improper fraction has a constant.</b> For large {m:x} the fraction is close to the ratio of the leading terms, a constant. The pieces {m:frac(A, x+p)} and {m:frac(Bx+C, x^2+q)} both shrink to zero for large {m:x}, so the constant {m:K} has to carry the rest.</li>
+      <li><b>Why an improper fraction has a constant.</b> For large {m:x} the fraction is close to the ratio of the leading terms, a constant. The pieces {m:frac(A, x+b)} and {m:frac(Bx+C, x^2+d)} both shrink to zero for large {m:x}, so the constant {m:K} has to carry the rest.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Giving the quadratic a plain number in the numerator, instead of {m:Bx+C}.</li>
       <li>Leaving a quadratic such as {m:x^2-9} whole. If it factorises, break it into straight-line brackets, and give each a number.</li>
-      <li>Putting {m:x=p} instead of {m:x=-p} to find {m:A}. The bracket {m:x+p} is zero when {m:x=-p}.</li>
-      <li>Forgetting to divide by the quadratic at that value when finding {m:A}: {m:A=frac(N(-p), p^2+q)}.</li>
+      <li>Putting {m:x=b} instead of {m:x=-b} to find {m:A}. The bracket {m:x+b} is zero when {m:x=-b}.</li>
+      <li>Forgetting to divide by the quadratic at that value when finding {m:A}: {m:A=frac(N(-b), b^2+d)}.</li>
       <li>Forgetting that {m:A} counts in the {m:x^2} terms: they are {m:A+B}, not {m:B} alone. With an improper fraction, {m:K} counts too.</li>
-      <li>Integrating {m:frac(Bx+C, x^2+q)} as one piece. Split it: the {m:x} piece gives a log, and the number piece gives an arctan.</li>
-      <li>Forgetting the half in front of the log: {m:int() frac(Bx, x^2+q) dx=frac(B, 2) ln(x^2+q)}.</li>
-      <li>Forgetting the {m:frac(1, a)} in front of the arctan, or using {m:q} instead of {m:a=sqrt(q)}.</li>
-      <li>With {m:k x^2+q}, forgetting to use {m:2k x} for the derivative, and to take the {m:k} out for the arctan.</li>
+      <li>Integrating {m:frac(Bx+C, x^2+d)} as one piece. Split it: the {m:x} piece gives a log, and the number piece gives an arctan.</li>
+      <li>Forgetting the half in front of the log: {m:int() frac(Bx, x^2+d) dx=frac(B, 2) ln(x^2+d)}.</li>
+      <li>Forgetting the {m:frac(1, a)} in front of the arctan, or using {m:d} instead of {m:a=sqrt(d)}.</li>
+      <li>With {m:n x^2+d}, forgetting to use {m:2n x} for the derivative, and to take the {m:n} out for the arctan.</li>
       <li>Writing {m:arctan 1=frac(pi, 2)}. It is {m:frac(pi, 4)}.</li>
       <li>Leaving out the integral of the constant {m:K} in an improper fraction: it is {m:K x}.</li>
       <li>Using degrees on the calculator for an arctan. Calculus needs radians.</li>
@@ -1324,9 +1326,9 @@
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="partial-fractions-quadratic">
-      <li><label><input type="checkbox"> choose the form {m:frac(A, x+p)+frac(Bx+C, x^2+q)}, factorising a quadratic first if it can be factorised, and count the unknowns</label></li>
-      <li><label><input type="checkbox"> find {m:A} by putting {m:x=-p}, and {m:B} and {m:C} by comparing coefficients or putting in values of {m:x}</label></li>
-      <li><label><input type="checkbox"> deal with a number in front of {m:x^2}, and with a bracket that is just {m:x}</label></li>
+      <li><label><input type="checkbox"> choose the form {m:frac(A, x+b)+frac(Bx+C, x^2+d)}, factorising a quadratic first if it can be factorised, and count the unknowns</label></li>
+      <li><label><input type="checkbox"> find {m:A} by putting {m:x=-b}, and {m:B} and {m:C} by comparing coefficients or putting in values of {m:x}</label></li>
+      <li><label><input type="checkbox"> deal with a number in front of {m:x^2}, and with a bracket that is only {m:x}</label></li>
       <li><label><input type="checkbox"> integrate each piece: a log with a modulus, a log with half the coefficient, and an arctan with the {m:frac(1, a)}</label></li>
       <li><label><input type="checkbox"> find a definite integral exactly, with the logs combined and {m:arctan 1=frac(pi, 4)}, and to 3 decimal places</label></li>
       <li><label><input type="checkbox"> take the constant out of an improper fraction, and integrate it</label></li>
