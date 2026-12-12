@@ -270,6 +270,20 @@ function evalPiece(raw: string): number | null {
     return new Function('ATAN', 'SQRT', 'COS', 'SIN', `return (${s});`)((x: number) => deg(Math.atan(x)), Math.sqrt, (d: number) => Math.cos(rad(d)), (d: number) => Math.sin(rad(d))) as number;
   } catch { return null; }
 }
+test('the worked angle past 90 degrees uses a magnitude and an angle that no question uses', () => {
+  const keyBox = /<p><b>An angle past \{m:90deg\}\.<\/b>([\s\S]*?)<\/p>/.exec(SOURCE)?.[1] ?? '';
+  const angle = /direction of \{m:(\d+)deg\}/.exec(keyBox)?.[1];
+  const magnitude = /For magnitude (\d+)/.exec(keyBox)?.[1];
+  expect(angle, 'the key box names its angle').toBeTruthy();
+  expect(magnitude, 'the key box names its magnitude').toBeTruthy();
+  const problems: string[] = [];
+  for (const q of questions()) {
+    if (new RegExp(`magnitude ${magnitude}(?!\\d)`).test(q.plain)) problems.push(`uses magnitude ${magnitude}: ${q.plain.slice(0, 80)}`);
+    if (new RegExp(`(^|[^\\d.])${angle}deg`).test(q.plain)) problems.push(`uses ${angle} degrees: ${q.plain.slice(0, 80)}`);
+  }
+  expect(problems).toEqual([]);
+});
+
 test('every calculation {m:a=b=c} on the page is right (to the rounding it shows)', () => {
   const problems: string[] = [];
   let checked = 0;
