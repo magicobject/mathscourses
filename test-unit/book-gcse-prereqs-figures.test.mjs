@@ -1,8 +1,9 @@
 // Owner decisions, 12 Dec 2026, for three GCSE topics:
 //   - squares-roots needs negative-numbers, shapes-angles needs algebra-basics, solving-equations needs fractions,
 //     and the topic graph still has no cycle;
-//   - the two parallel-line figures on shapes-angles that said "Not drawn to scale" are now drawn at their labelled
-//     angles (40 degrees with its co-interior 140, and x = 45 with 3x = 135), so the note is gone from them.
+//   - every figure on shapes-angles that said "Not drawn to scale" is now drawn at its labelled angles, so the note is
+//     gone from the page: the two parallel-line figures (40 degrees with its co-interior 140, and x = 45 with 3x = 135)
+//     and the two triangles (x, 2x, 3x drawn at 30, 60, 90; 3x, 4x, 5x drawn at 45, 60, 75).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -87,3 +88,45 @@ for (const { titleId, bottomDegrees, topDegrees, answer } of SCALE_FIGURES) {
     assert.doesNotMatch(words[1] + words[2], new RegExp(`\\b${answer}\\b`), `${titleId}: the title and description do not give the answer`);
   });
 }
+
+// ---------- the two triangle figures are drawn to scale ----------
+const polygonVertices = (figure) => /<polygon points="([^"]+)"/.exec(figure)[1].trim().split(/\s+/).map((pair) => pair.split(',').map(Number));
+
+/** Vertices in the polygon's order (bottom left, bottom right, top); arcs in the same order. */
+const TRIANGLE_FIGURES = [
+  { titleId: 'sa11-t', degrees: [90, 30, 60], answer: 30 },
+  { titleId: 'sa20-t', degrees: [45, 60, 75], answer: 75 },
+];
+for (const { titleId, degrees, answer } of TRIANGLE_FIGURES) {
+  test(`${titleId}: each angle of the triangle, and the arc that marks it, is the angle the question labels`, () => {
+    const figure = figureWithTitleId(readPage('shapes-angles'), titleId);
+    const corners = polygonVertices(figure);
+    assert.equal(corners.length, 3, `${titleId}: a triangle`);
+    const angleArcs = arcs(figure);
+    assert.equal(angleArcs.length, 3, `${titleId}: three angle arcs`);
+    corners.forEach((corner, index) => {
+      const before = corners[(index + 2) % 3];
+      const after = corners[(index + 1) % 3];
+      near(degreesBetween(corner, before, after), degrees[index], 0.3, `${titleId}: the angle at corner ${index}`);
+      const arc = angleArcs[index];
+      for (const end of [arc.start, arc.end]) near(Math.hypot(end[0] - corner[0], end[1] - corner[1]), arc.radius, 0.3, `${titleId}: arc ${index} is centred on its corner`);
+      near(degreesBetween(corner, arc.start, arc.end), degrees[index], 0.6, `${titleId}: arc ${index} spans its corner's angle`);
+    });
+  });
+
+  test(`${titleId}: drawn to scale, so no "Not drawn to scale", and its title and description still hide the answer`, () => {
+    const figure = figureWithTitleId(readPage('shapes-angles'), titleId);
+    assert.doesNotMatch(figure, /Not drawn to scale/);
+    const words = /<title[^>]*>([^<]*)<\/title><desc[^>]*>([^<]*)<\/desc>/.exec(figure);
+    assert.ok(words, `${titleId}: a title and a description`);
+    assert.doesNotMatch(words[1] + words[2], new RegExp(`\\b${answer}\\b`), `${titleId}: the title and description do not give the answer`);
+  });
+}
+
+test('no figure on shapes-angles says "Not drawn to scale": every one is drawn at its labelled angles', () => {
+  const figuresWithNote = [...readPage('shapes-angles').matchAll(/<figure class="figure qfig">[\s\S]*?<\/figure>/g)]
+    .map((match) => match[0])
+    .filter((figure) => /Not drawn to scale/i.test(figure))
+    .map((figure) => /<title id="([^"]+)"/.exec(figure)?.[1] ?? 'untitled');
+  assert.deepEqual(figuresWithNote, [], 'figures still marked "Not drawn to scale": draw them to scale (and add them to the checks above)');
+});
