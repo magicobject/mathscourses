@@ -146,6 +146,7 @@ const T4D = [[1, '0.08'], [2, '0.17'], [3, '0.22'], [4, '0.26'], [5, '0.16'], [6
 const sumOver = (table, keep) => add(...table.filter(([x]) => keep(x)).map(([, p]) => p));
 
 const kTable = (fixed, multiples) => div(sub(1, add(...fixed)), add(...multiples)); // fixed probabilities and k multiples
+const FACTORS_OF_30 = Array.from({ length: 30 }, (_, i) => i + 1).filter((value) => 30 % value === 0);
 const SPINNER_PROBABILITIES = { 1: '0.5', 2: '0.3', 3: '0.2' };
 const spinTotal = (total) => add(...[1, 2, 3].flatMap((a) => [1, 2, 3].filter((b) => a + b === total).map((b) => mul(SPINNER_PROBABILITIES[a], SPINNER_PROBABILITIES[b]))));
 
@@ -163,16 +164,16 @@ const TYPED = [
   { find: 'with one probability missing', table: T2A, value: () => sub(1, add('0.27', '0.38', '0.09')), wrongs: { 0.74: () => add('0.27', '0.38', '0.09') } },
   { find: '{m:P(X=3)=2k} and {m:P(X=4)=4k}', value: () => kTable([], [1, 1, 2, 4]), wrongs: { 0.25: () => frac(1, 4) } },
   { find: '{m:P(X=1)=0.05}, {m:P(X=2)=4k}', value: () => kTable(['0.05', '0.25'], [4, 1]), wrongs: { 0.2: () => frac(1, 5), 0.7: () => sub(1, '0.3') } },
-  { find: '{m:P(X=3)=0.12}, {m:P(X=5)=3k}', value: () => mul(5, kTable(['0.12', '0.28'], [3, 5])), wrongs: { 0.075: () => kTable(['0.12', '0.28'], [3, 5]), 0.625: () => frac(5, 8) } },
+  { find: '{m:P(X=3)=0.31}, {m:P(X=5)=3k}', value: () => mul(5, kTable(['0.31', '0.37'], [3, 5])), wrongs: { 0.04: () => kTable(['0.31', '0.37'], [3, 5]), 0.625: () => frac(5, 8) } },
   { find: '{m:P(X=3)=4k}, {m:P(X=4)=2k}', value: () => mul(4, kTable([], [1, 2, 4, 2, 1])), wrongs: { '4/10': () => frac(4, 10), '1/10': () => kTable([], [1, 2, 4, 2, 1]), 0.4: () => frac(2, 5) } },
   // lesson 3
-  { find: 'for {m:x=1}, 2, 3, 4, 5 and 6. Find {m:k}', value: () => fromFormula([1, 2, 3, 4, 5, 6], (x) => x).k, wrongs: { '1/6': () => frac(1, 6), 0.0476: () => frac(1, 21), 0.048: () => frac(1, 21) } },
+  { find: 'for {m:x=2}, 3, 5 and 7. Find {m:k}', value: () => fromFormula([2, 3, 5, 7], (x) => x).k, wrongs: { '1/4': () => frac(1, 4), 0.0588: () => frac(1, 17), 0.059: () => frac(1, 17) } },
   { find: '{m:P(X=x)=frac(k, x)}', value: () => fromFormula([1, 2, 4], (x) => frac(1, x)).k, wrongs: { '7/4': () => fromFormula([1, 2, 4], (x) => frac(1, x)).total, '1/3': () => frac(1, 3), 0.571: () => frac(4, 7), 0.5714: () => frac(4, 7) } },
-  { find: '{m:P(X=x)=frac(x^2, 30)}', value: () => frac(9, 30), wrongs: { 0.2: () => frac(6, 30), 0.1: () => frac(3, 30) } },
+  { find: '{m:P(X=x)=frac(x^2, 55)}', value: () => fromFormula([1, 2, 3, 4, 5], (x) => x * x).p(3), wrongs: { 0.109: () => frac(3 * 2, 55), 0.0545: () => frac(3, 55) } },
   { find: '{m:P(X=x)=k(x+3)}', value: () => fromFormula([0, 1, 2, 3], (x) => x + 3).p(2), wrongs: { 0.0556: () => fromFormula([0, 1, 2, 3], (x) => x + 3).k } },
   { find: '{m:P(X=x)=k*2^x}', value: () => fromFormula([0, 1, 2, 3, 4], (x) => 2 ** x).p(4), wrongs: { 0.0323: () => fromFormula([0, 1, 2, 3, 4], (x) => 2 ** x).k, 0.533: () => frac(16, 30) } },
   // lesson 4
-  { find: 'Find {m:P(X<=3)}. Give', table: T4A, value: () => sumOver(T4A, (x) => x <= 3), wrongs: { 0.25: () => sumOver(T4A, (x) => x <= 2), 0.37: () => tableP(T4A)(3) } },
+  { find: 'Find {m:P(X<=4)}. Give', table: T4A, value: () => sumOver(T4A, (x) => x <= 4), wrongs: { 0.62: () => sumOver(T4A, (x) => x <= 3), 0.23: () => tableP(T4A)(4) } },
   { find: 'Find {m:P(X<3)}', table: T4B, value: () => sumOver(T4B, (x) => x < 3), wrongs: { 0.91: () => sumOver(T4B, (x) => x <= 3) } },
   { find: 'Find {m:P(X>4)}', table: T4C, value: () => sumOver(T4C, (x) => x > 4), wrongs: { 0.57: () => sumOver(T4C, (x) => x >= 4), 0.67: () => sumOver(T4C, (x) => x <= 4) } },
   { find: 'Find {m:P(2<X<=5)}', table: T4D, value: () => sumOver(T4D, (x) => x > 2 && x <= 5), wrongs: { 0.81: () => sumOver(T4D, (x) => x >= 2 && x <= 5), 0.48: () => sumOver(T4D, (x) => x > 2 && x < 5) } },
@@ -192,7 +193,7 @@ const TYPED = [
   { find: '{m:P(X<=4)=0.42}', value: () => sub(sub(1, '0.42'), '0.19'), wrongs: { 0.58: () => sub(1, '0.42'), 0.12: () => sub('0.42', '0.3') } },
   { find: '{m:P(X<=6)=0.4}', value: () => div(6, '0.4'), wrongs: { 2.4: () => mul(6, '0.4') } },
   { find: '{m:k=frac(1, 28)}', value: () => { let n = 0; let total = 0; while (total < 28) { n += 1; total += n; } assert.equal(total, 28); return frac(n); }, wrongs: { 28: () => frac(28) } },
-  { find: '{m:P(X>=3)=0.38}', value: () => sub(sub(1, '0.38'), '0.2'), wrongs: { 0.62: () => sub(1, '0.38'), 0.28: () => sub('0.38', '0.1') } },
+  { find: '{m:P(X>=3)=0.31}', value: () => sub(sub(1, '0.31'), '0.13'), wrongs: { 0.69: () => sub(1, '0.31'), 0.21: () => sub('0.31', '0.1') } },
   // mixed review
   { find: '{m:P(X=x)=k(x+2)}', value: () => add(fromFormula([1, 2, 3, 4, 5], (x) => x + 2).p(4), fromFormula([1, 2, 3, 4, 5], (x) => x + 2).p(5)), wrongs: { 0.72: () => frac(5 + 6 + 7, 25), 0.48: () => frac(3 + 4 + 5, 25) } },
   { find: 'tickets numbered 1 to 50', value: () => frac(50 - 32 + 1, 50), wrongs: { 0.36: () => frac(50 - 33 + 1, 50) } },
@@ -202,8 +203,8 @@ const TYPED = [
   { find: '<b>(b)</b> [2 marks] Find {m:P(X>=2)}', value: () => sub(1, fromFormula([1, 2, 3, 4], (x) => x * (x + 1)).p(1)), wrongs: { 0.05: () => frac(2, 40), 0.8: () => frac(12 + 20, 40) } },
   { find: 'Find {m:P(S<=4)}', value: () => add(spinTotal(2), spinTotal(3), spinTotal(4)), wrongs: { 0.55: () => add(spinTotal(2), spinTotal(3)), 0.16: () => add(spinTotal(5), spinTotal(6)) } },
   { find: 'Write down {m:P(X=17)}', value: () => frac(1, 30), wrongs: { 0.0333: () => frac(1, 30), 0.033: () => frac(1, 30) } },
-  { find: 'a multiple of 7', value: () => frac([7, 14, 21, 28].length, 30), wrongs: { '4/30': () => frac(4, 30), '1/7': () => frac(1, 7) } },
-  { find: 'both numbers chosen are more than 25', value: () => mul(frac(5, 30), frac(5, 30)), wrongs: { '1/6': () => frac(5, 30), '1/3': () => add(frac(5, 30), frac(5, 30)) } },
+  { find: 'a factor of 30', value: () => frac(FACTORS_OF_30.length, 30), wrongs: { '8/30': () => frac(8, 30), '7/30': () => frac(FACTORS_OF_30.length - 1, 30), '6/30': () => frac(FACTORS_OF_30.length - 2, 30) } },
+  { find: 'both numbers chosen are more than 24', value: () => mul(frac(6, 30), frac(6, 30)), wrongs: { '1/5': () => frac(6, 30), '2/5': () => add(frac(6, 30), frac(6, 30)) } },
 ];
 
 /** Days of air frost in each November at Tiree, from the data set's CSV, and the estimates made from them. */
@@ -301,7 +302,7 @@ test('every key is accepted by the checker, a fraction key refuses its rounded d
   assert.ok(matches('0.278', threeFigures, 'value'));
   assert.ok(!matches('0.28', threeFigures, 'value'));
   assert.ok(!matches('0.2778', threeFigures, 'value'));
-  assert.ok(!matches('4/30', findQuestion('a multiple of 7', typed).keys, 'exact'));
+  assert.ok(!matches('8/30', findQuestion('a factor of 30', typed).keys, 'exact'));
   // Lesson 14 of the pilots: several questions on one idea must not share an answer.
   const seen = new Map();
   for (const entry of TYPED) {
@@ -323,7 +324,7 @@ const findWorked = (fragment) => {
 // [a piece of the faded example, the values its blanks expect, in order]
 const FADED = [
   ['Two archers each shoot', () => [mul('0.4', '0.7'), mul('0.6', '0.3'), add(mul('0.6', '0.7'), mul('0.4', '0.3'))]],
-  ['{m:P(X=2)=0.16}', () => { const k = kTable(['0.16', '0.24'], [1, 3]); return [mul(4, k), k, mul(3, k)]; }],
+  ['{m:P(X=2)=0.1}, {m:P(X=4)=k}', () => { const k = kTable(['0.1', '0.22'], [1, 3]); return [mul(4, k), k, mul(3, k)]; }],
   ['{m:P(X=x)=k(8-x)}', () => { const d = fromFormula([1, 2, 3, 4], (x) => 8 - x); return [d.total, d.k, d.p(1)]; }],
   ['probabilities 0.41, 0.3, 0.17 and 0.12', () => [add('0.41', '0.3'), sub(1, add('0.41', '0.3'))]],
   ['a random digit from 0 to 9', () => [frac(10), frac(7), frac(7, 10)]],
@@ -364,6 +365,11 @@ test('the worked examples and the lesson text add up', () => {
   const square = fromFormula([1, 2, 3], (x) => x * x);
   assert.ok(same(square.k, frac(1, 14)) && Number(toNumber(square.p(3)).toPrecision(3)) === 0.643);
   has('{m:P(X=3)=frac(9, 14)=0.642857}');
+  // the powers of 2 halve each time, so 2^0 = 1; and k/x over the denominator 4
+  assert.deepEqual([3, 2, 1, 0].map((power) => 2 ** power), [8, 4, 2, 1]);
+  has('{m:2^3=8}, {m:2^2=4} and {m:2^1=2}');
+  assert.ok(same(add(frac(4, 4), frac(2, 4), frac(1, 4)), frac(7, 4)));
+  has('{m:frac(4k, 4)+frac(2k, 4)+frac(k, 4)=frac(7k, 4)}');
   assert.equal(Number((9 / 14).toFixed(6)), 0.642857);
   // lesson 4: the running example, the worked example and the formula
   const running = [[0, '0.08'], [1, '0.22'], [2, '0.35'], [3, '0.25'], [4, '0.1']];
@@ -373,6 +379,10 @@ test('the worked examples and the lesson text add up', () => {
   assert.ok(same(add(...worked.map(([, p]) => p)), 1));
   assert.ok(same(sumOver(worked, (x) => x <= 3), '0.63') && same(sumOver(worked, (x) => x > 3), '0.37') && same(sumOver(worked, (x) => x >= 2 && x < 5), '0.74'));
   assert.deepEqual([1, 2, 3, 4, 5].map((x) => toNumber(sumOver(worked, (v) => v <= x))), [0.12, 0.32, 0.63, 0.86, 1]);
+  // the Flip it's range as a difference of cumulative probabilities, on the same table
+  assert.ok(same(sub(sumOver(worked, (x) => x <= 4), sumOver(worked, (x) => x <= 1)), sumOver(worked, (x) => x > 1 && x <= 4)));
+  has('{m:P(1<X<=4)=P(X<=4)-P(X<=1)=0.86-0.12=0.74}');
+  has('{m:1<X<=4} is two conditions at once');
   has('are 0.12, 0.32, 0.63, 0.86 and 1');
   const plusTwo = fromFormula([0, 1, 2, 3, 4], (x) => x + 2);
   assert.ok(same(plusTwo.total, 20) && same(add(plusTwo.p(3), plusTwo.p(4)), frac(11, 20)));
@@ -385,6 +395,11 @@ test('the worked examples and the lesson text add up', () => {
   assert.deepEqual(DICE.map((d) => grid.flatMap(([, cells]) => cells).filter((cell) => cell === d).length), [1, 3, 5, 7, 9, 11]);
   assert.deepEqual([6, 11, 15, 8].map((count) => count / 40), [0.15, 0.275, 0.375, 0.2]);
   assert.equal(6 + 11 + 15 + 8, 40);
+  assert.equal(DICE.map((d) => grid.flatMap(([, cells]) => cells).filter((cell) => cell === d).length)[3], 2 * 4 - 1);
+  // the uniform counting example: 3 to 5 is three numbers, and 0 to 20 is 21
+  assert.equal([3, 4, 5].length, 5 - 3 + 1);
+  assert.equal(Array.from({ length: 21 }, (_, i) => i).length, 20 - 0 + 1);
+  has('So there are 21 whole numbers from 0 to 20.');
   // flip it worked examples
   assert.deepEqual([[0.15, 0], [0.4, 0.15], [0.8, 0.4], [1, 0.8]].map(([a, b]) => toNumber(sub(String(a), String(b)))), [0.15, 0.25, 0.4, 0.2]);
   assert.ok(same(sub('0.45', '0.2'), '0.25') && same(sub(1, add('0.2', '0.25', '0.15')), '0.4'));
@@ -427,31 +442,34 @@ test('every multiple-choice question has three options and one right one, and th
     assert.equal(options.length, 3, plain(question.text));
     assert.equal(options.filter((option) => option.correct).length, 1, plain(question.text));
   }
-  assert.match(rightOption('Which two events are mutually exclusive'), /score is 2, and the score is odd/);
+  assert.match(rightOption('Which two events are mutually exclusive'), /score is 1, and the score is more than 4/);
   assert.match(rightOption('Which of these is a discrete random variable'), /number of emails/);
   assert.match(rightOption('{m:S} is the number of sixes'), /^0, 1 and 2$/);
-  assert.match(rightOption('{m:P(X=2)=0.3}. What does this say'), /takes the value 2 is 0\.3/);
+  assert.match(rightOption('{m:P(M=4)=0.05}. What does this say'), /exactly 4 goals in a match is 0\.05$/);
   // the three lists of probabilities: only the first adds up to 1 with none negative
   assert.ok(same(add('0.2', '0.35', '0.45'), 1) && same(add('0.4', '0.35', '0.3'), '1.05') && same(add('0.6', '0.5', '-0.1'), 1));
   assert.match(rightOption('Which list of probabilities'), /0\.2, 0\.35 and 0\.45/);
   assert.ok(same(add(frac(2, 12), frac(3, 12), frac(4, 12)), frac(9, 12)));
   assert.match(rightOption('{m:P(X=x)=frac(x, 12)}'), /less than 1/);
-  assert.match(rightOption('takes the whole numbers 0 to 5. Which of these is equal to {m:P(X>=3)}'), /at most 2$/);
+  assert.match(rightOption('takes the whole numbers 0 to 9. Which of these is equal to {m:P(X>=7)}'), /^One minus the probability that X is at most 6$/);
   assert.match(rightOption('Which of these has a discrete uniform distribution'), /ten-sided/);
   assert.ok(!same(chanceOfPairs((a, b) => a + b === 7), chanceOfPairs((a, b) => a + b === 2)));
   assert.match(rightOption('poor model for Novembers at Tiree'), /climate may change/);
   assert.match(rightOption('fed from the same fuel tank'), /not independent/);
   assert.match(rightOption('guess the number of sweets'), /round numbers/);
-  assert.match(rightOption('umbrellas'), /wetter/);
+  assert.match(rightOption('birthday cakes'), /fewer people live in the village/);
   // spot the mistake
   assert.ok(same(add('0.25', '0.3', '0.35', '0.2'), '1.1'));
   assert.match(rightOption('<b>Asha says:</b>'), /add up to 1\.1/);
-  assert.ok(same(fromFormula([2, 3, 4], (x) => x).k, frac(1, 9)));
-  assert.match(rightOption('<b>Bilal says:</b>'), /9k, so k is one ninth/);
-  assert.match(rightOption('<b>Chloe says:</b>'), /P\(X = 0\) \+ P\(X = 1\)$/);
+  const bilal = fromFormula([1, 2, 3], (x) => x + 6);
+  assert.ok(same(bilal.total, 24) && same(bilal.k, frac(1, 24)) && same(mul(frac(1, 3), bilal.total), 8));
+  assert.match(rightOption('<b>Bilal says:</b>'), /7k, 8k and 9k, which add up to 24k, so k is one twenty-fourth/);
+  assert.match(rightOption('<b>Chloe says:</b>'), /stops at P\(X = 4\)$/);
   assert.match(rightOption('<b>Dmitri says:</b>'), /at most 3$/);
-  assert.ok(same(chanceOfPairs((a, b) => a + b === 12), frac(1, 36)));
-  assert.match(rightOption('<b>Elif says:</b>'), /1\/36$/);
+  const spinnerOneToThree = [1, 2, 3];
+  assert.ok(same(chanceOfPairs((a, b) => a + b === 6, spinnerOneToThree, spinnerOneToThree), frac(1, 9)));
+  assert.ok(!same(chanceOfPairs((a, b) => a + b === 4, spinnerOneToThree, spinnerOneToThree), frac(1, 9)));
+  assert.match(rightOption('<b>Elif says:</b>'), /1\/9$/);
   assert.match(rightOption('Which formula gives it'), /5 minus x, all over 10/);
   assert.match(rightOption('Which of these is equal to {m:P(3<X<=7)}'), /at most 7, minus the probability that X is at most 3$/);
 });

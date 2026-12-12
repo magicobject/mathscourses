@@ -76,21 +76,21 @@ test.describe('the discrete distributions page marks answers as it promises', ()
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Bilal says:' });
     await q.getByRole('button', { name: /total should be set equal to 3/ }).click();
     await expect(q.locator('.q-feedback.oops')).toContainText('The slip is in the total');
-    await q.getByRole('button', { name: /add up to 9k/ }).click();
+    await q.getByRole('button', { name: /add up to 24k/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
 
   test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
-    // the second faded example: 0.16 + k + 3k + 0.24 = 1
+    // the second faded example: 0.1 + k + 3k + 0.22 = 1
     const faded = page.locator('.worked.faded').nth(1);
     const blanks = faded.locator('input.blank-input');
     await blanks.nth(0).fill('1');
-    await blanks.nth(1).fill('0.15');
-    await blanks.nth(2).fill('0.45');
+    await blanks.nth(1).fill('0.17');
+    await blanks.nth(2).fill('0.51');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-wrong/);
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);
-    await blanks.nth(0).fill('0.6');
+    await blanks.nth(0).fill('0.68');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
