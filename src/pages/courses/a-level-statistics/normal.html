@@ -15,10 +15,10 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>The normal distribution</span></nav>
     {prereqs}
-    <div class="key"><p>This page builds on four topics: The binomial distribution in this course, for a random variable {m:X}, its mean {m:mu} and your calculator&rsquo;s distribution menu; Diagrams for one variable, for histograms, where area stands for frequency or probability; Location and spread, for the standard deviation {m:sigma}; and A-level Pure <a href="../a-level/curve-sketching.html">Convexity and points of inflection</a>, for the point where a curve changes its bend. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on four topics: <a href="binomial.html">The binomial distribution</a> in this course, for a random variable {m:X}, its mean {m:mu} and your calculator&rsquo;s distribution menu; <a href="single-variable.html">Diagrams for one variable</a>, for histograms, where area stands for frequency or probability; <a href="measures.html">Location and spread</a>, for the standard deviation {m:sigma}; and A-level Pure <a href="../a-level/curve-sketching.html">Convexity and points of inflection</a>, for the point where a curve changes its bend. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-normal-curve">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is Year 2 (A-level) content. Every board asks you to find a normal probability, to work backwards from a probability, and to find an unknown mean or standard deviation. That last step needs the standardising of lesson 3. Check your own board&rsquo;s specification.</p>
-    <p><b>Calculator or table?</b> Your own calculator has normal functions in its distribution (or statistics) menu, and they are the main method on this page. Look for &ldquo;normal&rdquo;: the names differ between calculators. Some boards also give a table of normal probabilities or of percentage points in their formulae booklet, and others give none: check your own board&rsquo;s booklet. Lesson 3 shows how a table is used. The calculator on this page is a scientific one: it has no normal functions, but you can use it for the arithmetic.</p>
+    <p><b>Calculator or table?</b> Your own calculator has normal functions in its distribution (or statistics) menu, and they are the main method on this page. Look for &ldquo;normal&rdquo;: the names differ between calculators. Some boards give a short table of percentage points of the normal distribution in their formulae booklet (Flip it explains what that is): check your own board&rsquo;s formulae booklet. Lesson 3 shows how a table of normal probabilities is used, in case you meet one. The calculator on this page is a scientific one: it has no normal functions, but you can use it for the arithmetic.</p>
     <p><b>Accuracy.</b> Every question says how accurately to give the answer, for example &ldquo;to 4 decimal places&rdquo;. Keep the calculator&rsquo;s full values while you work, and round only the final answer. Type the number only, with no &ldquo;P(X &lt; 3) =&rdquo; in front.</p></div>
   </div>
 </section>
@@ -90,14 +90,15 @@
     <p><b>An example first.</b> A machine fills bags of rice. 500 bags are weighed, to the nearest 0.1 gram, and the histogram below shows the masses.</p>
     <figure class="figure-lg">{fig:normal-rice-histogram}<figcaption>500 bags of rice. The bars are highest in the middle, near 1005 grams, and fall away the same on both sides.</figcaption></figure>
     <p>The shape has one peak, in the middle. It is symmetrical. Most bags are close to the middle, and very few are far from it. In Diagrams for one variable you scaled a histogram so that its total area is 1: then the area over an interval is the probability that a bag chosen at random is in it. Scaled like that, these bars follow a smooth bell-shaped curve. That curve is a <em>normal curve</em>.</p>
-    <p>A normal curve is fixed by two numbers: its mean {m:mu}, where the peak is, and its standard deviation {m:sigma}, which says how spread out it is. For the rice, the data suggest {m:mu=1005} grams and {m:sigma=4} grams.</p>
+    <p>A normal curve is fixed by two numbers: its mean {m:mu}, where the peak is, and its standard deviation {m:sigma}, which says how spread out it is. The 500 masses have a mean of about 1005 grams and a standard deviation of about 4 grams (worked out as in Location and spread), so for the rice take {m:mu=1005} and {m:sigma=4}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:X sim N(mu, sigma^2)}, read &ldquo;{m:X} has the normal distribution with mean {m:mu} and variance {m:sigma^2}&rdquo;. The second number is the <em>variance</em>, the square of the standard deviation: {m:N(1005, 16)} and {m:N(1005, 4^2)} are the same distribution, with {m:sigma=4}.</p>
       <ul class="tick">
         <li>The curve is bell-shaped and symmetrical about {m:mu}. The mean, the median and the mode are all {m:mu}.</li>
         <li>The total area under the curve is 1. The probability that {m:X} is between two values is the area under the curve between them.</li>
-        <li>The curve has points of inflection at {m:mu-sigma} and {m:mu+sigma}. Between them it is concave (bending like the top of a hill); outside them it is convex.</li>
-        <li>About 68% of values lie within 1 standard deviation of the mean, about 95% within 2, and about 99.7% within 3.</li>
+        <li>The curve has points of inflection at {m:mu-sigma} and {m:mu+sigma}. Between them it is concave (bending like the top of a hill); outside them it is convex. (Why it works, near the end of the page, says why.)</li>
+        <li>The two thin ends of the curve, far from the mean, are its <em>tails</em>.</li>
+        <li>About 68% of values lie within 1 standard deviation of the mean, about 95% within 2, and about 99.7% within 3. (Lesson 2 checks the 68% on your calculator.)</li>
         <li>For a continuous variable, the probability of one exact value is 0: there is no area over a single point. So {m:P(X<=a)=P(X<a)}.</li>
       </ul>
     </div>
@@ -196,13 +197,13 @@
   <div class="wrap narrow">
     <h2>2. Probabilities from your calculator</h2>
     <p><b>An example first.</b> For the rice model {m:X sim N(1005, 16)}, the probability that a bag weighs less than 1001.4 grams is the area under the curve to the left of 1001.4. There is no formula you can use by hand for an area under a normal curve, so your calculator works it out.</p>
-    <p><b>The normal cumulative distribution function.</b> It is in the distribution menu (look for &ldquo;normal&rdquo;). Calculators ask for the same four things, but not always in the same order. On this page they are always listed as: the lower value, the upper value, the standard deviation {m:sigma} and the mean {m:mu}. Read the labels on your screen and match each number to its label. Enter {m:sigma}, never the variance {m:sigma^2}.</p>
+    <p><b>The normal cumulative distribution function.</b> It is in the distribution menu (look for &ldquo;normal&rdquo;). Most calculators ask for four things, but not always in the same order. On this page they are always listed as: the lower value, the upper value, the standard deviation {m:sigma} and the mean {m:mu}. Read the labels on your screen and match each number to its label. Enter {m:sigma}, never the variance {m:sigma^2}.</p>
     <p><b>Two styles of input.</b></p>
     <ul class="tick">
       <li><b>A lower and an upper value.</b> The calculator gives the area between them. For &ldquo;less than {m:a}&rdquo; there is no lower end, so enter a lower value far below the mean: 10 standard deviations below is plenty, or a very large negative number such as {m:-1000000}. For &ldquo;more than {m:a}&rdquo;, enter {m:a} as the lower value and a value far above the mean as the upper value.</li>
       <li><b>An upper value only.</b> Some calculators ask for one value {m:x} and give {m:P(X<x)}. For &ldquo;more than&rdquo;, take the answer away from 1.</li>
     </ul>
-    <p><b>A check value.</b> Before you start, enter lower value {m:-1}, upper value 1, {m:sigma=1} and {m:mu=0}. You should see 0.6826894&hellip;, the &ldquo;about 68%&rdquo; of lesson 1. If you do not, check the order of the inputs.</p>
+    <p><b>A check value.</b> Before you start, enter lower value {m:-1}, upper value 1, {m:sigma=1} and {m:mu=0}. You should see 0.6826894&hellip;, the &ldquo;about 68%&rdquo; of lesson 1. With the upper-value-only style, enter 1 (with {m:sigma=1} and {m:mu=0}): you should see 0.8413447&hellip;. If you do not, check the order of the inputs.</p>
     <div class="key">
       <p><b>Key idea:</b> for {m:X sim N(mu, sigma^2)}, with the normal cumulative distribution function,</p>
       <ul class="tick">
@@ -242,6 +243,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: probabilities from your calculator</h2>
+    <p class="intro">Some solutions below also give the answer from a table. Lesson 3 explains tables; if you use a calculator, ignore that part.</p>
     <div class="q" data-answers="0.9554" data-mode="value">
       <p class="qtext">{m:X sim N(40, 9)}. Find {m:P(X<45.1)}, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>9 is the variance. What is {m:sigma}?</li><li>Lower value far below 40, upper value 45.1, {m:sigma=3}, {m:mu=40}.</li></ol>
@@ -265,7 +267,7 @@
       <ul class="wrong">
         <li data-if="0.9892">That uses 0.25 as the standard deviation. 0.25 is the variance, so {m:sigma=0.5}.</li>
       </ul>
-      <div class="solution"><p>{m:P(6.8<X<8.1)=0.804174}, which is 0.8042. From a table, {m:0.9192-0.1151=0.8041}: both are accepted.</p></div>
+      <div class="solution"><p>{m:P(6.8<X<8.1)=0.804174}, which is 0.8042. From a table (lesson 3), {m:0.9192-0.1151=0.8041}: both are accepted.</p></div>
     </div>
     <div class="q" data-answers="0.3085" data-mode="value">
       <p class="qtext">The heights of a kind of sunflower, in cm, are modelled by {m:N(165, 144)}. Find the probability that a sunflower chosen at random is taller than 171 cm, to 4 decimal places. Type the number only.</p>
@@ -281,7 +283,7 @@
       <ul class="wrong">
         <li data-if="0.8944">That is {m:P(X<55)}. Take away {m:P(X<45)} as well, or enter 45 as the lower value.</li>
       </ul>
-      <div class="solution"><p>{m:P(45<X<55)=0.788700}, which is 0.7887. From a table, {m:0.8944-0.1056=0.7888}: both are accepted.</p></div>
+      <div class="solution"><p>{m:P(45<X<55)=0.788700}, which is 0.7887. From a table (lesson 3), {m:0.8944-0.1056=0.7888}: both are accepted.</p></div>
     </div>
     <div class="q" data-answers="0.0591;0.0594" data-mode="value">
       <p class="qtext">The time, in hours, that a fully charged phone battery lasts is modelled by {m:N(38.5, 2.56)}. Find the probability that a battery lasts less than 36 hours, to 4 decimal places. Type the number only.</p>
@@ -289,7 +291,7 @@
       <ul class="wrong">
         <li data-if="0.9409">That is the probability of more than 36 hours. &ldquo;Less than&rdquo; is the area on the left.</li>
       </ul>
-      <div class="solution"><p>With {m:T} the time, {m:T sim N(38.5, 2.56)} and {m:P(T<36)=0.059085}, which is 0.0591. A table, with {m:z} rounded to {m:-1.56}, gives 0.0594: both are accepted.</p></div>
+      <div class="solution"><p>With {m:T} the time, {m:T sim N(38.5, 2.56)} and {m:P(T<36)=0.059085}, which is 0.0591. A table (lesson 3) gives 0.0594: both are accepted.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">{m:X sim N(80, 49)}. A calculator&rsquo;s normal cumulative distribution function asks for a lower value, an upper value, the standard deviation and the mean. Which entries give {m:P(X>90)}?</p>
@@ -308,17 +310,17 @@
   <div class="wrap narrow">
     <h2>3. The standard normal distribution</h2>
     <p><b>An example first.</b> A bag of rice weighs 1011 grams. The model is {m:X sim N(1005, 4^2)}, so the bag is 6 grams above the mean, which is {m:frac(1011-1005, 4)=1.5} standard deviations. That number, how many standard deviations a value is above the mean, is its <em>z-value</em>. A value below the mean has a negative z-value.</p>
-    <p>Every normal curve has the same shape once you measure in standard deviations from the mean. So the probability that a bag weighs less than 1011 grams is the same as the probability that a normal value is less than 1.5 standard deviations above its mean. The normal distribution with mean 0 and standard deviation 1 is called the <em>standard normal distribution</em>, and its variable is called {m:Z}.</p>
+    <p>Every normal curve has the same shape once you measure in standard deviations from the mean (Why it works, near the end of the page, says why). So the probability that a bag weighs less than 1011 grams is the same as the probability that a normal value is less than 1.5 standard deviations above its mean. The normal distribution with mean 0 and standard deviation 1 is called the <em>standard normal distribution</em>, and its variable is called {m:Z}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:Z sim N(0, 1)}. If {m:X sim N(mu, sigma^2)}, a value {m:x} has z-value</p>
       <p>{m:z=frac(x-mu, sigma)}, and {m:P(X<x)=P(Z<z)}.</p>
       <ul class="tick">
         <li>Turning {m:x} into {m:z} is called <em>standardising</em>.</li>
-        <li>The curve of {m:Z} is symmetrical about 0, so {m:P(Z>-a)=P(Z<a)} and {m:P(Z<-a)=1-P(Z<a)}.</li>
+        <li>The curve of {m:Z} is symmetrical about 0, so {m:P(Z>-a)=P(Z<a)}, and {m:P(Z<-a)=P(Z>a)=1-P(Z<a)}.</li>
         <li>z-values compare values from different normal distributions: the larger the z-value, the further above its own mean the value is.</li>
       </ul>
     </div>
-    <p><b>Using a table.</b> If your board&rsquo;s booklet has a table of {m:P(Z<z)}, it lists {m:z} to 2 decimal places, with the probabilities to 4 decimal places. To use it, standardise, round {m:z} to 2 decimal places, and read off the probability. Because {m:z} and the table&rsquo;s values are rounded, the answer can differ from the calculator&rsquo;s in the last decimal place. On this page, where the two routes give different answers, both are accepted. With a calculator, you can enter {m:z} with {m:sigma=1} and {m:mu=0}, or the original values: the area is the same.</p>
+    <p><b>Using a table.</b> A table of normal probabilities lists {m:P(Z<z)} for {m:z} to 2 decimal places, with the probabilities to 4 decimal places. Such tables usually list only positive values of {m:z}: use the symmetry for a negative one. To use it, standardise, round {m:z} to 2 decimal places, and read off the probability. Because {m:z} and the table&rsquo;s values are rounded, the answer can differ from the calculator&rsquo;s in the last decimal place. On this page, where the two routes give different answers, both are accepted. With a calculator, you can enter {m:z} with {m:sigma=1} and {m:mu=0}, or the original values: the area is the same.</p>
     <div class="worked">
       <h3>Worked example: comparing two results</h3>
       <p>Marks in a maths test are modelled by {m:N(60, 25)}, and marks in an English test by {m:N(66, 36)}. A pupil scores 68 in maths and 75 in English. Which result is better, compared with the other pupils?</p>
@@ -328,15 +330,15 @@
     <div class="worked">
       <h3>Worked example: standardising, and the symmetry</h3>
       <p>{m:X sim N(15, 4)}. Find {m:P(X>13.32)}, to 4 decimal places, by standardising.</p>
-      <ol class="steps"><li>{m:sigma=2}, so {m:z=frac(13.32-15, 2)=-0.84}.</li><li>{m:P(X>13.32)=P(Z>-0.84)}. By symmetry, {m:P(Z>-0.84)=P(Z<0.84)}.</li><li>The calculator (with {m:sigma=1}, {m:mu=0}) or a table gives {m:P(Z<0.84)=0.799546}.</li></ol>
+      <ol class="steps"><li>{m:sigma=2}, so {m:z=frac(13.32-15, 2)=-0.84}.</li><li>{m:P(X>13.32)=P(Z>-0.84)}. By symmetry, {m:P(Z>-0.84)=P(Z<0.84)}.</li><li>The calculator (with {m:sigma=1}, {m:mu=0}) gives {m:P(Z<0.84)=0.799546} (a table gives 0.7995).</li><li>In the same way, the area to the left of {m:-0.84} is {m:P(Z<-0.84)=P(Z>0.84)=1-0.799546=0.200454}.</li></ol>
       <p>So {m:P(X>13.32)=0.7995} to 4 decimal places.</p>
     </div>
     <figure class="figure-lg">{fig:normal-standard-shaded}<figcaption>{m:P(Z>-0.84)}: the hatched area. By symmetry it is the same size as the area to the left of 0.84.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>{m:X sim N(90, 64)}. Find {m:P(X<102)}, to 4 decimal places, by standardising.</p>
-      <ol class="steps"><li>{m:sigma=8}, so the z-value of 102 is {m:z=}<span class="blank" data-answers="1.5">___</span>.</li><li>So {m:P(X<102)=}<span class="blank" data-answers="0.9332">___</span> to 4 decimal places.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:z=frac(102-90, 8)=frac(12, 8)=1.5}, and {m:P(Z<1.5)=0.933193}, which is 0.9332.</p></details>
+      <p>{m:X sim N(90, 64)}. Find {m:P(X<99.2)}, to 4 decimal places, by standardising.</p>
+      <ol class="steps"><li>{m:sigma=8}, so the z-value of 99.2 is {m:z=}<span class="blank" data-answers="1.15">___</span>.</li><li>So {m:P(X<99.2)=}<span class="blank" data-answers="0.8749">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:z=frac(99.2-90, 8)=frac(9.2, 8)=1.15}, and {m:P(Z<1.15)=0.874928}, which is 0.8749.</p></details>
     </div>
   </div>
 </section>
@@ -414,7 +416,7 @@
       <div class="flip-side"><h3>Forwards</h3><p>From a value to a probability: the normal cumulative distribution function, or standardise and find {m:P(Z<z)}.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From a probability to a value: the inverse normal function, or find {m:z} and then {m:x=mu+z sigma}.</p></div>
     </div>
-    <p><b>The inverse normal function.</b> It is in the same menu, next to the normal cumulative distribution function. Enter the area to the <em>left</em> of the value you want, then {m:sigma} and {m:mu}. Some calculators also ask which tail: choose left, so that the area you enter is always the area to the left. It gives the value {m:a} with {m:P(X<a)} equal to that area. A check value: area 0.975, {m:sigma=1}, {m:mu=0} gives 1.959963&hellip;. So 95% of a normal distribution lies within 1.96 standard deviations of the mean: the &ldquo;2&rdquo; of lesson 1 is rounded.</p>
+    <p><b>The inverse normal function.</b> It is in the same menu, next to the normal cumulative distribution function. Enter the area to the <em>left</em> of the value you want, then {m:sigma} and {m:mu}. Some calculators also ask which tail: choose left, so that the area you enter is always the area to the left. It gives the value {m:a} with {m:P(X<a)} equal to that area. A check value: area 0.975, {m:sigma=1}, {m:mu=0} gives 1.959963&hellip;. That leaves 0.025 above 1.96 and, by symmetry, 0.025 below {m:-1.96}, so {m:1-0.05=0.95} lies between them: 95% of a normal distribution is within 1.96 standard deviations of the mean. The &ldquo;2&rdquo; of lesson 1 is rounded.</p>
     <div class="key">
       <p><b>Key idea:</b> to find {m:a} from a probability,</p>
       <ul class="tick">
@@ -422,7 +424,7 @@
         <li>if {m:P(X>a)=p}, the area to the left is {m:1-p}: enter that;</li>
         <li>for the middle part of the distribution, use the symmetry: the two limits are the same distance either side of {m:mu}.</li>
       </ul>
-      <p>With a table of percentage points, find {m:z} first, then {m:a=mu+z sigma}.</p>
+      <p>A table of <em>percentage points</em> runs the other way from a table of {m:P(Z<z)}: it lists a probability {m:p} and gives the {m:z} with {m:P(Z<z)=p}. For example, {m:p=0.99} gives {m:z=2.3263}. With such a table, find {m:z} first, then {m:a=mu+z sigma}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the value below which 90% lie</h3>
@@ -478,14 +480,14 @@
       </ul>
       <div class="solution"><p>The inverse normal gives 0.5244, which is 0.52 to 2 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="169.7" data-mode="value">
-      <p class="qtext">The masses of apples from an orchard, in grams, are modelled by {m:N(150, 144)}. The heaviest 5% are sold as &ldquo;large&rdquo;. Find the least mass of a large apple, to 1 decimal place. Type the number only.</p>
-      <ol class="ladder"><li>Let {m:M} be the mass, and {m:m} the least mass of a large apple: {m:P(M>m)=0.05}.</li><li>Area to the left 0.95, {m:sigma=12}, {m:mu=150}.</li></ol>
+    <div class="q" data-answers="166.9" data-mode="value">
+      <p class="qtext">The masses of apples from an orchard, in grams, are modelled by {m:N(150, 144)}. The heaviest 8% are sold as &ldquo;large&rdquo;. Find the least mass of a large apple, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Let {m:M} be the mass, and {m:m} the least mass of a large apple: {m:P(M>m)=0.08}.</li><li>Area to the left 0.92, {m:sigma=12}, {m:mu=150}.</li></ol>
       <ul class="wrong">
-        <li data-if="130.3">That is the mass with 5% below it: the lightest 5%. The heaviest 5% are above {m:m}.</li>
-        <li data-if="386.9">That uses 144 as the standard deviation. 144 is the variance, so {m:sigma=12}.</li>
+        <li data-if="133.1">That is the mass with 8% below it: the lightest 8%. The heaviest 8% are above {m:m}.</li>
+        <li data-if="352.3">That uses 144 as the standard deviation. 144 is the variance, so {m:sigma=12}.</li>
       </ul>
-      <div class="solution"><p>Inverse normal: area 0.95, {m:sigma=12}, {m:mu=150} gives 169.738, so a large apple weighs at least 169.7 grams.</p></div>
+      <div class="solution"><p>Inverse normal: area 0.92, {m:sigma=12}, {m:mu=150} gives 166.861, so a large apple weighs at least 166.9 grams.</p></div>
     </div>
     <div class="q" data-answers="21.7" data-mode="value">
       <p class="qtext">{m:X sim N(20, 4)}. The middle 60% of the distribution lies between two limits the same distance either side of the mean. Find the upper limit, to 1 decimal place. Type the number only.</p>
@@ -533,19 +535,19 @@
       <h3>Worked example: an unknown standard deviation</h3>
       <p>{m:X sim N(40, sigma^2)} and {m:P(X>46)=0.2}. Find {m:sigma}, to 3 significant figures.</p>
       <ol class="steps"><li>{m:P(X<46)=1-0.2=0.8}, so {m:z=0.841621}.</li><li>{m:frac(46-40, sigma)=0.841621}, so {m:sigma=frac(6, 0.841621)}.</li></ol>
-      <p>So {m:sigma=7.13} to 3 significant figures.</p>
+      <p>So {m:sigma=7.13} to 3 significant figures. (With {m:z} read from a table as 0.84, you get 7.14.)</p>
     </div>
     <div class="worked">
       <h3>Worked example: both unknown</h3>
       <p>{m:X sim N(mu, sigma^2)}, {m:P(X<31)=0.1} and {m:P(X>58)=0.25}. Find {m:sigma} and {m:mu}, each to 3 significant figures.</p>
-      <ol class="steps"><li>Area 0.1 gives {m:z=-1.281552}: {m:31-mu=-1.281552 sigma}.</li><li>Area {m:1-0.25=0.75} gives {m:z=0.674490}: {m:58-mu=0.674490 sigma}.</li><li>Subtract the first equation from the second: the {m:mu} goes. {m:27=1.956041 sigma}, so {m:sigma=13.8034}.</li><li>{m:mu=31+1.281552*13.8034=48.6898}.</li></ol>
+      <ol class="steps"><li>Area 0.1 gives {m:z=-1.281552}: {m:31-mu=-1.281552 sigma}.</li><li>Area {m:1-0.25=0.75} gives {m:z=0.674490}: {m:58-mu=0.674490 sigma}.</li><li>Subtract the first equation from the second: the {m:mu} goes. {m:58-31=27} and {m:0.674490-(-1.281552)=1.956042}, so {m:27=1.956042 sigma} and {m:sigma=13.8034}.</li><li>{m:mu=31+1.281552*13.8034=48.6898}.</li></ol>
       <p>So {m:sigma=13.8} and {m:mu=48.7}, to 3 significant figures. Check: 31 is below the mean and 58 is above it, as the probabilities say.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>{m:X sim N(mu, 25)} and {m:P(X>72)=0.3}. Find {m:mu}, to 3 significant figures.</p>
-      <ol class="steps"><li>The area to the left of 72 is 0.7, so to 4 decimal places {m:z=}<span class="blank" data-answers="0.5244">___</span>.</li><li>{m:frac(72-mu, 5)=z}, so to 3 significant figures {m:mu=}<span class="blank" data-answers="69.4">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:z=0.524401}. {m:mu=72-5*0.524401=69.378}, which is 69.4.</p></details>
+      <p>{m:X sim N(mu, 36)} and {m:P(X>72)=0.4}. Find {m:mu}, to 3 significant figures.</p>
+      <ol class="steps"><li>The area to the left of 72 is 0.6, so to 4 decimal places {m:z=}<span class="blank" data-answers="0.2533">___</span>.</li><li>{m:frac(72-mu, 6)=z}, so to 3 significant figures {m:mu=}<span class="blank" data-answers="70.5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:z=0.253347}. {m:mu=72-6*0.253347=70.480}, which is 70.5.</p></details>
     </div>
   </div>
 </section>
@@ -643,14 +645,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: does the model fit?</h2>
-    <p>The first two questions use the course&rsquo;s practice data set: <a href="data-set.html">the practice data set</a> describes it and has the file to download. The column <b>tmax_degC</b> is the mean daily maximum temperature for the month, in degrees Celsius: the average, over the days of that month, of each day&rsquo;s highest temperature.</p>
+    <p>The first three questions use the course&rsquo;s practice data set: <a href="data-set.html">the practice data set</a> describes it and has the file to download. The column <b>tmax_degC</b> is the mean daily maximum temperature for the month, in degrees Celsius: the average, over the days of that month, of each day&rsquo;s highest temperature. The column <b>rain_mm</b> is the total rainfall in the month, in millimetres.</p>
     <div class="q" data-answers="0.138" data-mode="value">
       <p class="qtext">At Oxford, the 30 values of tmax_degC for July (one for each year from 1991 to 2020) have mean 23.05 &deg;C and standard deviation 1.79 &deg;C (dividing by 30). Model the July tmax_degC at Oxford by a normal distribution with this mean and standard deviation. Find the probability the model gives to a July with tmax_degC above 25 &deg;C, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>{m:T sim N(23.05, 1.79^2)}. You want {m:P(T>25)}.</li><li>Lower value 25, an upper value far above 23.05, {m:sigma=1.79}, {m:mu=23.05}.</li></ol>
       <ul class="wrong">
         <li data-if="0.862">That is {m:P(T<25)}. Above 25 &deg;C is the area on the right.</li>
       </ul>
-      <div class="solution"><p>{m:P(T>25)=1-P(T<25)=1-0.862008=0.137992}, which is 0.138. Over 30 Julys, the model expects about {m:30*0.138=4.14} with tmax_degC above 25 &deg;C.</p></div>
+      <div class="solution"><p>{m:P(T>25)=1-P(T<25)=1-0.862008=0.137992}, which is 0.138.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Open the practice data set. In how many of the 30 Julys at Oxford, from 1991 to 2020, was tmax_degC above 25 &deg;C? Give a whole number. Type the number only.</p>
@@ -658,13 +660,13 @@
       <ul class="wrong">
         <li data-if="26">That counts the Julys at or below 25 &deg;C. The question asks for those above 25 &deg;C.</li>
       </ul>
-      <div class="solution"><p>The Julys of 1995 (25.1), 2006 (27.1), 2013 (25.5) and 2018 (27.4): 4 of them. The normal model expected about 4.1, so on this count the model agrees well with the data.</p></div>
+      <div class="solution"><p>The Julys of 1995 (25.1), 2006 (27.1), 2013 (25.5) and 2018 (27.4): 4 of them. The normal model expects about {m:30*0.138=4.14}, so on this count the model agrees well with the data.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The histogram shows the monthly rainfall at Oxford, rain_mm in the practice data set, for all 360 months from 1991 to 2020. Is a normal model reasonable for the monthly rainfall?</p>
       <figure class="qfig-lg">{fig:normal-oxford-rain}</figure>
       <ul class="options">
-        <li data-correct>No: the bars fall away much more slowly on the right of the peak than on the left, so the shape is not symmetrical</li>
+        <li data-correct>No: the bars run much further to the right of the peak than to the left (a long tail to the right), so the shape is not symmetrical</li>
         <li data-why="One peak is needed, but the histogram must also be roughly symmetrical about it, and this one is not.">Yes: the histogram has one peak</li>
         <li data-why="The number of values is not the problem: 360 months is plenty. The shape is.">No: a normal model needs more than 360 values</li>
       </ul>
@@ -710,11 +712,11 @@
       <li><b>The variable is continuous.</b> A count with only a few possible values, such as 0, 1, 2 or 3, has gaps that a smooth curve does not.</li>
       <li><b>The shape is symmetrical, with one peak.</b> Data with a long tail on one side, or two peaks, do not fit.</li>
       <li><b>Values far from the mean are rare.</b> A normal model gives almost no chance to values more than 3 standard deviations from the mean. Data with occasional extreme values have &ldquo;heavier tails&rdquo; than the model.</li>
-      <li><b>Every value is possible.</b> A normal curve never reaches the axis, so it gives some probability to every value. That matters when the mean is close to a limit, such as 0 for a time or a top mark for a test.</li>
+      <li><b>Every value is possible.</b> A normal curve never reaches the axis, so it gives some probability to every range of values, however far from the mean. That matters when the mean is close to a limit, such as 0 for a time or a top mark for a test.</li>
     </ul>
-    <p><b>A context where it is wrong.</b> Think of the gaps between one call and the next at a busy helpline. Most gaps are short and a few are very long, so a histogram has its peak near 0 and a long tail to the right. A gap cannot be negative. A normal model with the same mean and standard deviation would give a real chance to negative gaps, and too little to the very long ones.</p>
+    <p><b>A context where it is wrong.</b> Think of the amounts of the claims made to a car insurance company in a year. Most claims are small and a few are very large, so a histogram has its peak near 0 and a long tail to the right. A claim cannot be negative. A normal model with the same mean and standard deviation would give a real chance to negative claims, and too little to the very large ones.</p>
     <div class="key">
-      <p><b>Key idea:</b> when you are asked to criticise a normal model, name the feature of the data that does not fit and say <em>why</em> it does not fit in this context. &ldquo;The data are skewed&rdquo; is a start; &ldquo;a few very long gaps give a long tail to the right&rdquo; says why.</p>
+      <p><b>Key idea:</b> when you are asked to criticise a normal model, name the feature of the data that does not fit and say <em>why</em> it does not fit in this context. &ldquo;The data are skewed&rdquo; is a start; &ldquo;a few very large claims give a long tail to the right&rdquo; says why.</p>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why may a normal model be poor for the yearly incomes of the households in a town?</p>
@@ -764,14 +766,14 @@
       <div class="solution"><p>{m:sigma=5}, so {m:z=frac(39-30, 5)=1.8} and {m:P(X>39)=1-0.964070=0.035930}, about 0.0359. Gus&rsquo;s {m:z=0.36} gives 0.3594, ten times too big.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Hana says:</b> {m:X sim N(50, 9)}. {m:X<=47} means {m:X<46}, so {m:P(X<=47)=P(X<46)}. What went wrong?</p>
+      <p class="qtext"><b>Hana says:</b> {m:X sim N(50, 9)}. {m:X<=47} means {m:X<48}, so {m:P(X<=47)=P(X<48)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>X is continuous, so it can take values between 46 and 47, and at most 47 is the same as less than 47</li>
+        <li data-correct>X is continuous, so it can take values between 47 and 48, and at most 47 is the same as less than 47</li>
         <li data-why="Hana did not need the variance here; her slip is about which values X can take.">She should have used the variance, 9, as the standard deviation</li>
         <li data-why="The complement is for more than a value. Less than or equal to 47 is read from the left of the curve.">She should take the probability away from 1</li>
       </ul>
-      <ol class="ladder"><li>Can a normal variable take the value 46.5?</li><li>What is {m:P(X=47)} for a continuous variable?</li></ol>
-      <div class="solution"><p>Changing &ldquo;at most 47&rdquo; to &ldquo;less than 46&rdquo; is the rule for whole-number counts, such as a binomial. A normal variable takes every value, and {m:P(X=47)=0}, so {m:P(X<=47)=P(X<47)}.</p></div>
+      <ol class="ladder"><li>Can a normal variable take the value 47.5?</li><li>What is {m:P(X=47)} for a continuous variable?</li></ol>
+      <div class="solution"><p>Changing &ldquo;at most 47&rdquo; to &ldquo;less than 48&rdquo; is the rule for whole-number counts, such as a binomial. A normal variable takes every value, and {m:P(X=47)=0}, so {m:P(X<=47)=P(X<47)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ivo says:</b> {m:X sim N(70, 36)} and {m:P(X>a)=0.1}. Inverse normal with area 0.1, {m:sigma=6} and {m:mu=70} gives {m:a=62.3}. What went wrong?</p>
@@ -819,13 +821,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="0.7745" data-mode="value">
-      <p class="qtext">{m:X sim N(82, 36)}. Find {m:P(76<X<91)}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>{m:sigma=6}.</li><li>Lower value 76, upper value 91.</li></ol>
+    <div class="q" data-answers="0.7865" data-mode="value">
+      <p class="qtext">{m:X sim N(82, 36)}. Find {m:P(76<X<91.6)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:sigma=6}.</li><li>Lower value 76, upper value 91.6.</li></ol>
       <ul class="wrong">
-        <li data-if="0.9332">That is {m:P(X<91)}. Take away {m:P(X<76)} as well.</li>
+        <li data-if="0.9452">That is {m:P(X<91.6)}. Take away {m:P(X<76)} as well.</li>
       </ul>
-      <div class="solution"><p>{m:P(76<X<91)=0.933193-0.158655=0.774538}, which is 0.7745.</p></div>
+      <div class="solution"><p>{m:P(76<X<91.6)=P(X<91.6)-P(X<76)=0.786545}, which is 0.7865.</p></div>
     </div>
     <div class="q" data-answers="6.27" data-mode="value">
       <p class="qtext">{m:X sim N(6.5, 0.36)}. Find {m:a} such that {m:P(X<a)=0.35}, to 3 significant figures. Type the number only.</p>
@@ -835,13 +837,13 @@
       </ul>
       <div class="solution"><p>The inverse normal gives 6.2688, which is 6.27. Check: {m:z=-0.3853} and {m:6.5-0.3853*0.6=6.2688}.</p></div>
     </div>
-    <div class="q" data-answers="0.0668" data-mode="value">
-      <p class="qtext">The curve of a normal distribution has points of inflection at 9 and 21. Find the probability that a value from this distribution is more than 24, to 4 decimal places. Type the number only.</p>
+    <div class="q" data-answers="0.0446" data-mode="value">
+      <p class="qtext">The curve of a normal distribution has points of inflection at 9 and 21. Find the probability that a value from this distribution is more than 25.2, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>The mean is halfway between the points of inflection, and each point is one standard deviation from it.</li><li>{m:mu=15} and {m:sigma=6}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.2266">That uses 12, the gap between the points, as {m:sigma}. The gap is two standard deviations.</li>
+        <li data-if="0.1977">That uses 12, the gap between the points, as {m:sigma}. The gap is two standard deviations.</li>
       </ul>
-      <div class="solution"><p>{m:mu=15}, {m:sigma=6}, so {m:P(X>24)=1-0.933193=0.066807}, which is 0.0668.</p></div>
+      <div class="solution"><p>{m:mu=15}, {m:sigma=6}, so {m:P(X>25.2)=1-0.955435=0.044565}, which is 0.0446.</p></div>
     </div>
     <div class="q" data-answers="10.2;10.3" data-mode="value">
       <p class="qtext">{m:X sim N(100, sigma^2)} and {m:P(X>112)=0.12}. Find {m:sigma}, to 3 significant figures. Type the number only.</p>
@@ -885,9 +887,9 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Write the distribution and the probability in symbols before the number.</p>
     <h3>Question 1 (7 marks)</h3>
-    <p>The mass {m:M} grams of a potato from a farm is modelled by {m:M sim N(210, 30^2)}.</p>
+    <p>The mass {m:M} grams of a mango from a grower is modelled by {m:M sim N(210, 30^2)}.</p>
     <div class="q" data-answers="0.0912;0.0918" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Find the probability that a potato weighs more than 250 grams, to 4 decimal places. Type the number only.</p>
+      <p class="qtext"><b>(a)</b> [2 marks] Find the probability that a mango weighs more than 250 grams, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:sigma=30}. You want {m:P(M>250)}.</li><li>Lower value 250 and an upper value far above 210, or {m:1-P(M<250)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.9088">That is {m:P(M<250)}. More than 250 grams is the area on the right.</li>
@@ -908,51 +910,51 @@
         <ul class="markscheme"><li><b>M1</b> for {m:P(M<255)-P(M<195)}, or the normal function from 195 to 255</li><li><b>A1</b> for 0.6247</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="241" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] The heaviest 15% of potatoes are sold as &ldquo;baking potatoes&rdquo;. Find the least mass of a baking potato, to the nearest gram. Type the number only.</p>
-      <ol class="ladder"><li>Let {m:m} be the least mass: {m:P(M>m)=0.15}, so the area to its left is 0.85.</li><li>Area 0.85 gives {m:z=1.0364}.</li></ol>
+    <div class="q" data-answers="166" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The lightest 7% of mangoes are rejected. Find the greatest mass of a rejected mango, to the nearest gram. Type the number only.</p>
+      <ol class="ladder"><li>Let {m:m} be the greatest mass of a rejected mango: {m:P(M<m)=0.07}.</li><li>Area 0.07 gives a negative z-value: {m:z=-1.4758}.</li></ol>
       <ul class="wrong">
-        <li data-if="179">That is the mass with 15% below it: the lightest 15%. The heaviest 15% are above {m:m}.</li>
+        <li data-if="254">That is the mass with 7% above it: the heaviest 7%. The lightest 7% are below {m:m}.</li>
       </ul>
       <div class="solution">
-        <p>{m:z=1.036433}, so {m:m=210+1.036433*30=241.093}, which is 241 grams.</p>
-        <ul class="markscheme"><li><b>B1</b> for the area 0.85, or {m:z=1.0364}</li><li><b>M1</b> for {m:frac(m-210, 30)=1.0364}, or the inverse normal with area 0.85</li><li><b>A1</b> for 241</li></ul>
+        <p>{m:z=-1.475791}, so {m:m=210-1.475791*30=165.726}, which is 166 grams.</p>
+        <ul class="markscheme"><li><b>B1</b> for the area 0.07, or {m:z=-1.4758}</li><li><b>M1</b> for {m:frac(m-210, 30)=-1.4758}, or the inverse normal with area 0.07</li><li><b>A1</b> for 166</li></ul>
       </div>
     </div>
     <h3>Question 2 (8 marks)</h3>
-    <p>A machine cuts lengths of cable. The length {m:L} cm of a cable is modelled by {m:L sim N(mu, sigma^2)}. 10% of the cables are shorter than 49.2 cm and 5% are longer than 53.1 cm.</p>
-    <div class="q" data-answers="1.33;1.34" data-mode="value" data-marks="4">
+    <p>The time {m:F} minutes of a ferry crossing is modelled by {m:F sim N(mu, sigma^2)}. 9% of crossings take less than 49.2 minutes and 3% take more than 53.1 minutes.</p>
+    <div class="q" data-answers="1.21" data-mode="value" data-marks="4">
       <p class="qtext"><b>(a)</b> [4 marks] Find {m:sigma}, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Area 0.1 gives {m:z=-1.2816}; the area to the left of 53.1 is 0.95, which gives {m:z=1.6449}.</li><li>{m:49.2-mu=-1.2816 sigma} and {m:53.1-mu=1.6449 sigma}. Subtract.</li></ol>
+      <ol class="ladder"><li>Area 0.09 gives {m:z=-1.3408}; the area to the left of 53.1 is 0.97, which gives {m:z=1.8808}.</li><li>{m:49.2-mu=-1.3408 sigma} and {m:53.1-mu=1.8808 sigma}. Subtract.</li></ol>
       <ul class="wrong">
-        <li data-if="10.7">That uses {m:1.6449-1.2816}. The z-value for 49.2 is negative, so the difference is {m:1.6449-(-1.2816)=2.9265}.</li>
+        <li data-if="7.22">That uses {m:1.8808-1.3408}. The z-value for 49.2 is negative, so the difference is {m:1.8808-(-1.3408)=3.2216}.</li>
       </ul>
       <div class="solution">
-        <p>Subtracting: {m:3.9=2.926405 sigma}, so {m:sigma=1.3327}, which is 1.33. With z-values read from a table to 2 decimal places you may get 1.34: both are accepted.</p>
-        <ul class="markscheme"><li><b>B1</b> for {m:z=-1.2816} and {m:z=1.6449}</li><li><b>M1</b> for two equations in {m:mu} and {m:sigma}</li><li><b>M1</b> for subtracting to remove {m:mu}</li><li><b>A1</b> for 1.33</li></ul>
+        <p>Subtracting: {m:53.1-49.2=3.9} and {m:1.880794-(-1.340755)=3.221549}, so {m:3.9=3.221549 sigma} and {m:sigma=1.2106}, which is 1.21.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:z=-1.3408} and {m:z=1.8808}</li><li><b>M1</b> for two equations in {m:mu} and {m:sigma}</li><li><b>M1</b> for subtracting to remove {m:mu}</li><li><b>A1</b> for 1.21</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="50.9" data-mode="value" data-marks="2">
+    <div class="q" data-answers="50.8" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Find {m:mu}, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Put your full value of {m:sigma} into either equation.</li><li>{m:mu=49.2+1.2816 sigma}.</li></ol>
+      <ol class="ladder"><li>Put your full value of {m:sigma} into either equation.</li><li>{m:mu=49.2+1.3408 sigma}.</li></ol>
       <ul class="wrong">
-        <li data-if="47.5">That subtracts {m:1.2816 sigma} from 49.2. 10% are shorter than 49.2, so the mean is above it: add.</li>
+        <li data-if="47.6">That subtracts {m:1.3408 sigma} from 49.2. Only 9% of crossings take less than 49.2 minutes, so the mean is above it: add.</li>
       </ul>
       <div class="solution">
-        <p>{m:mu=49.2+1.281552*1.3327=50.908}, which is 50.9. Check with the other equation: {m:53.1-1.644854*1.3327=50.908}.</p>
-        <ul class="markscheme"><li><b>M1</b> for substituting {m:sigma} into one equation</li><li><b>A1</b> for 50.9</li></ul>
+        <p>{m:mu=49.2+1.340755*1.2106=50.823}, which is 50.8. Check with the other equation: {m:53.1-1.880794*1.2106=50.823}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:sigma} into one equation</li><li><b>A1</b> for 50.8</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] The machine&rsquo;s blade wears during the day, so later cables are cut a little longer. Explain why this may make the normal model unsuitable for all the cables cut in one day. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Does the mean length stay the same all day?</li><li>What would a histogram of a whole day&rsquo;s cables look like?</li></ol>
+      <p class="qtext"><b>(c)</b> [2 marks] In stormy weather, crossings take a good deal longer. Explain why this may make one normal model unsuitable for all the crossings in a year. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Do stormy crossings and calm crossings have the same mean time?</li><li>What would a histogram of a whole year&rsquo;s crossings look like?</li></ol>
       <div class="solution">
-        <p>The mean length changes during the day, so the cables do not all come from one normal distribution with a fixed mean. A whole day&rsquo;s lengths would be more spread out than the model says, and the histogram might be flat-topped or lopsided rather than one symmetrical bell.</p>
-        <ul class="markscheme"><li><b>B1</b> for &ldquo;the mean (or the distribution) changes during the day&rdquo;</li><li><b>B1</b> for a consequence in context, such as the day&rsquo;s lengths not being symmetrical or one bell shape</li></ul>
+        <p>Stormy crossings have a larger mean time than calm ones, so the year&rsquo;s times mix two groups rather than coming from one normal distribution with a fixed mean. A histogram of the year&rsquo;s times might have a second peak, or a long tail to the right, rather than one symmetrical bell.</p>
+        <ul class="markscheme"><li><b>B1</b> for &ldquo;the mean (or the distribution) is different in stormy weather&rdquo;</li><li><b>B1</b> for a consequence in context, such as the day&rsquo;s lengths not being symmetrical or one bell shape</li></ul>
       </div>
     </div>
     <h3>Question 3 (6 marks)</h3>
-    <p>In a school&rsquo;s sports day, the time {m:T} seconds taken by a runner in the 100 metres is modelled by {m:T sim N(14.8, 0.64)}.</p>
+    <p>The time {m:T} minutes that a train takes between two stations is modelled by {m:T sim N(14.8, 0.64)}.</p>
     <div class="q" data-answers="14 and 15.6" data-mode="value" data-marks="1">
       <p class="qtext"><b>(a)</b> [1 mark] Find the two values of {m:t} at the points of inflection of the curve, exactly. Type the two numbers with &ldquo;and&rdquo; between them.</p>
       <ol class="ladder"><li>The points of inflection are at {m:mu-sigma} and {m:mu+sigma}.</li><li>{m:sigma=sqrt(0.64)}.</li></ol>
@@ -965,10 +967,10 @@
       </div>
     </div>
     <div class="q" data-answers="0.1587" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that a runner chosen at random takes less than 14 seconds, to 4 decimal places. Type the number only.</p>
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that a journey chosen at random takes less than 14 minutes, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>You want {m:P(T<14)}, with {m:sigma=0.8}.</li><li>14 is one standard deviation below the mean.</li></ol>
       <ul class="wrong">
-        <li data-if="0.8413">That is {m:P(T>14)}. Less than 14 seconds is the area on the left.</li>
+        <li data-if="0.8413">That is {m:P(T>14)}. Less than 14 minutes is the area on the left.</li>
       </ul>
       <div class="solution">
         <p>{m:P(T<14)=P(Z<-1)=0.158655}, which is 0.1587.</p>
@@ -976,10 +978,10 @@
       </div>
     </div>
     <div class="q" data-answers="0.0283" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Five runners are chosen at random, and their times are independent. Find the probability that exactly 3 of them take less than 14 seconds, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>Each runner is a trial: a success is a time under 14 seconds, with the probability from part (b).</li><li>The number of successes {m:Y} has {m:Y sim B(5, 0.158655)}. You want {m:P(Y=3)}.</li></ol>
+      <p class="qtext"><b>(c)</b> [3 marks] Five journeys are chosen at random, and their times are independent. Find the probability that exactly 3 of them take less than 14 minutes, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Each journey is a trial: a success is a time under 14 minutes, with the probability from part (b).</li><li>The number of successes {m:Y} has {m:Y sim B(5, 0.158655)}. You want {m:P(Y=3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.0028">That is one order only. Multiply by {m:nCr(5, 3)=10}, the number of ways to choose which 3 runners are under 14 seconds.</li>
+        <li data-if="0.0028">That is one order only. Multiply by {m:nCr(5, 3)=10}, the number of ways to choose which 3 journeys are under 14 minutes.</li>
       </ul>
       <div class="solution">
         <p>{m:P(Y=3)=nCr(5, 3)*0.158655^3*0.841345^2=10*0.0039936*0.707861=0.028269}, which is 0.0283. With {m:p=0.1587} the answer is the same to 4 decimal places.</p>
@@ -1006,7 +1008,7 @@
       <li>Reading &ldquo;more than&rdquo; as the area on the left. Sketch the curve and shade the area you want.</li>
       <li>Entering the area to the right into the inverse normal. It needs the area to the left.</li>
       <li>Giving a z-value the wrong sign: a value below the mean has a negative z-value.</li>
-      <li>Changing {m:P(X<=47)} to {m:P(X<46)}, the rule for whole-number counts. For a normal variable, {m:<=} and {m:<} give the same probability.</li>
+      <li>Changing {m:P(X<=47)} to {m:P(X<48)}, the rule for whole-number counts. For a normal variable, {m:<=} and {m:<} give the same probability.</li>
       <li>Rounding {m:z} too early when finding {m:mu} or {m:sigma}. Keep 4 decimal places or more.</li>
       <li>Using a normal model without checking the shape of the data, or for a quantity whose mean is close to a limit such as 0.</li>
     </ul>

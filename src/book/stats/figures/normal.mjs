@@ -9,7 +9,9 @@ import { histogram, normalCurve } from '../figure-lib.mjs';
 const listClasses = (classes, unit) => classes.map(([lo, hi, frequency]) => `${lo} to ${hi} ${unit}: ${frequency}`).join(', ');
 
 // Lesson 1: 500 bags of rice from one machine (the page's own made-up data). The frequencies are the counts that
-// N(1005, 4 squared) gives for 500 bags, rounded; they add up to 500 and are symmetrical about 1005.
+// N(1005, 4 squared) gives for 500 bags, rounded, where each end class also takes the tail beyond it (so the first
+// class counts every bag under 995 grams: 3, where 993 to 995 alone would be 2). They add up to 500 and are
+// symmetrical about 1005.
 export const RICE_CLASSES = [
   [993, 995, 3], [995, 997, 8], [997, 999, 22], [999, 1001, 46], [1001, 1003, 75], [1003, 1005, 96],
   [1005, 1007, 96], [1007, 1009, 75], [1009, 1011, 46], [1011, 1013, 22], [1013, 1015, 8], [1015, 1017, 3],

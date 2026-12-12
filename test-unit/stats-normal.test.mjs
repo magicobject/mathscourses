@@ -228,7 +228,7 @@ const TYPED = [
   { find: '{m:X sim N(64, 25)}', work: valueFrom(64, 25, 0.8), wrongs: { 59.8: () => valueFrom(64, 25, 0.2).value, 85: () => 64 + 25 * invPhi(0.8) } },
   { find: '{m:X sim N(12, 2.25)}', work: valueFrom(12, 2.25, 0.9), wrongs: { 10.1: () => valueFrom(12, 2.25, 0.1).value } },
   { find: 'Find {m:z} such that {m:P(Z<z)=0.7}', work: valueFrom(0, 1, 0.7), wrongs: { '-0.52': () => invPhi(0.3) } },
-  { find: 'masses of apples from an orchard', work: valueFrom(150, 144, 0.95), wrongs: { 130.3: () => valueFrom(150, 144, 0.05).value, 386.9: () => 150 + 144 * invPhi(0.95) } },
+  { find: 'masses of apples from an orchard', work: valueFrom(150, 144, 0.92), wrongs: { 133.1: () => valueFrom(150, 144, 0.08).value, 352.3: () => 150 + 144 * invPhi(0.92) } },
   { find: 'The middle 60% of the distribution', work: valueFrom(20, 4, 0.8), wrongs: { 20.5: () => valueFrom(20, 4, 0.6).value }, shows: [20 - 2 * invPhi(0.8), 2 * invPhi(0.8)] },
   // lesson 4
   { find: '{m:X sim N(mu, 16)}', work: fromZ([0.9], (z) => 30 - 4 * z), wrongs: { 35.1: () => 30 + 4 * invPhi(0.9) }, shows: [4 * invPhi(0.9), 4 * round(invPhi(0.9), 6)] },
@@ -237,26 +237,26 @@ const TYPED = [
   { find: '{m:P(X<15)=0.2} and {m:P(X<27)=0.9}', work: fromZ([0.2, 0.9], (low, high) => 12 / (high - low)), wrongs: { 27.3: () => 12 / (invPhi(0.9) + invPhi(0.2)) }, shows: [invPhi(0.9) - invPhi(0.2), 15 - invPhi(0.2) * 12 / (invPhi(0.9) - invPhi(0.2))] },
   { find: 'masses of pears in a crate', work: fromZ([0.3], (z) => (170 - 180) / z), wrongs: { '-19.1': () => (170 - 180) / -invPhi(0.3) } },
   // lesson 5
-  { find: 'tmax_degC for July (one for each year', work: prob(23.05, 1.79 ** 2, { lower: 25 }), wrongs: { 0.862: () => Phi((25 - 23.05) / 1.79) }, shows: [30 * 0.138] },
-  { find: 'In how many of the 30 Julys', work: exactly(oxfordJuly.filter((t) => t > 25).length), wrongs: { 26: () => oxfordJuly.filter((t) => t <= 25).length }, shows: [25.1, 25.5, 27.1, 27.4] },
+  { find: 'tmax_degC for July (one for each year', work: prob(23.05, 1.79 ** 2, { lower: 25 }), wrongs: { 0.862: () => Phi((25 - 23.05) / 1.79) } },
+  { find: 'In how many of the 30 Julys', work: exactly(oxfordJuly.filter((t) => t > 25).length), wrongs: { 26: () => oxfordJuly.filter((t) => t <= 25).length }, shows: [25.1, 25.5, 27.1, 27.4, 0.138, 30 * 0.138] },
   { find: 'spend on homework one evening', work: prob(3.2, 4, { upper: 0 }), wrongs: { 0.2119: () => Phi(-3.2 / 4) } },
   // mixed review
-  { find: '{m:X sim N(82, 36)}', work: prob(82, 36, { lower: 76, upper: 91 }), wrongs: { 0.9332: () => Phi(1.5) } },
+  { find: '{m:X sim N(82, 36)}', work: prob(82, 36, { lower: 76, upper: 91.6 }), wrongs: { 0.9452: () => Phi(1.6) } },
   { find: '{m:X sim N(6.5, 0.36)}', work: valueFrom(6.5, 0.36, 0.35), wrongs: { 6.73: () => valueFrom(6.5, 0.36, 0.65).value }, shows: [0.3853 * 0.6] },
-  { find: 'points of inflection at 9 and 21', work: prob(15, 36, { lower: 24 }), wrongs: { 0.2266: () => 1 - Phi(9 / 12) } },
+  { find: 'points of inflection at 9 and 21', work: prob(15, 36, { lower: 25.2 }), wrongs: { 0.1977: () => 1 - Phi(10.2 / 12) } },
   { find: '{m:X sim N(100, sigma^2)}', work: fromZ([0.88], (z) => 12 / z), wrongs: { '-10.2': () => 12 / invPhi(0.12) } },
   { find: 'Find {m:P(-1.8<Z<1.8)}', work: prob(0, 1, { lower: -1.8, upper: 1.8 }), wrongs: { 0.9641: () => Phi(1.8) } },
   { find: 'volume of water in a bottle', work: prob(503, 4, { lower: 500, upper: 506 }), wrongs: { 0.4332: () => Phi(1.5) - 0.5 } },
   // exam style
   { find: 'weighs more than 250 grams', work: prob(210, 900, { lower: 250 }), wrongs: { 0.9088: () => Phi(40 / 30) } },
   { find: 'Find {m:P(195<M<255)}', work: prob(210, 900, { lower: 195, upper: 255 }), wrongs: { 0.9332: () => Phi(1.5) } },
-  { find: 'baking potatoes', work: valueFrom(210, 900, 0.85), wrongs: { 179: () => valueFrom(210, 900, 0.15).value } },
-  { find: '<b>(a)</b> [4 marks] Find {m:sigma}', work: fromZ([0.1, 0.95], (low, high) => 3.9 / (high - low)), wrongs: { 10.7: () => 3.9 / (invPhi(0.95) + invPhi(0.1)) }, shows: [invPhi(0.95) - invPhi(0.1), 1.6449 + 1.2816] },
-  { find: '<b>(b)</b> [2 marks] Find {m:mu}', work: fromZ([0.1, 0.95], (low, high) => 49.2 - low * (3.9 / (high - low))), wrongs: { 47.5: () => 49.2 + invPhi(0.1) * (3.9 / (invPhi(0.95) - invPhi(0.1))) }, shows: [3.9 / (invPhi(0.95) - invPhi(0.1))] },
+  { find: 'lightest 7% of mangoes', work: valueFrom(210, 900, 0.07), wrongs: { 254: () => valueFrom(210, 900, 0.93).value } },
+  { find: '<b>(a)</b> [4 marks] Find {m:sigma}', work: fromZ([0.09, 0.97], (low, high) => 3.9 / (high - low)), wrongs: { 7.22: () => 3.9 / (invPhi(0.97) + invPhi(0.09)) }, shows: [invPhi(0.97) - invPhi(0.09), 1.8808 + 1.3408] },
+  { find: '<b>(b)</b> [2 marks] Find {m:mu}', work: fromZ([0.09, 0.97], (low, high) => 49.2 - low * (3.9 / (high - low))), wrongs: { 47.6: () => 49.2 + invPhi(0.09) * (3.9 / (invPhi(0.97) - invPhi(0.09))) }, shows: [3.9 / (invPhi(0.97) - invPhi(0.09))] },
   { find: 'Find the two values of {m:t}', work: exactly([14.8 - sigmaOf(0.64), 14.8 + sigmaOf(0.64)]), wrongs: { '14.16 and 15.44': () => [14.8 - 0.64, 14.8 + 0.64] } },
-  { find: 'takes less than 14 seconds', work: prob(14.8, 0.64, { upper: 14 }), wrongs: { 0.8413: () => 1 - p14 } },
+  { find: 'takes less than 14 minutes,', work: prob(14.8, 0.64, { upper: 14 }), wrongs: { 0.8413: () => 1 - p14 } },
   {
-    find: 'exactly 3 of them take less than 14 seconds',
+    find: 'exactly 3 of them take less than 14 minutes',
     work: { value: choose(5, 3) * p14 ** 3 * (1 - p14) ** 2, routes: [choose(5, 3) * 0.1587 ** 3 * 0.8413 ** 2], parts: [p14, 1 - p14, p14 ** 3, (1 - p14) ** 2] },
     wrongs: { 0.0028: () => p14 ** 3 * (1 - p14) ** 2 },
   },
@@ -418,16 +418,16 @@ const EXAMPLES = [
   ['find {m:P(998<X<1008)}', [Phi(0.75) - Phi(-1.75), Phi(0.75), Phi(-1.75), 0.773373 - 0.040059], []],
   ['{m:Y sim N(30, 6.25)}', [1 - Phi(1.2)], [2.5, round(1 - Phi(1.2), 4)]],
   ['A pupil scores 68 in maths', [], []],
-  ['Find {m:P(X>13.32)}', [Phi(0.84)], []],
-  ['{m:X sim N(90, 64)}', [Phi(1.5)], [1.5, round(Phi(1.5), 4)]],
+  ['Find {m:P(X>13.32)}', [Phi(0.84), 1 - Phi(0.84)], []],
+  ['{m:X sim N(90, 64)}', [Phi(1.15)], [1.15, round(Phi(1.15), 4)]],
   ['such that {m:P(X<a)=0.9}', [1005 + 4 * invPhi(0.9), invPhi(0.9)], []],
   ['such that {m:P(X>b)=0.05}', [1005 + 4 * invPhi(0.95)], []],
   ['the limits of the middle 95% of masses', [1005 - 4 * invPhi(0.975), 1005 + 4 * invPhi(0.975), 0.025, 0.975], []],
   ['{m:X sim N(48, 16)}', [48 + 4 * invPhi(0.75), invPhi(0.75)], [0.75, round(48 + 4 * invPhi(0.75), 1)]],
   ['{m:X sim N(mu, 9)} and {m:P(X<20)=0.85}. Find', [z85, 3 * z85, 20 - 3 * z85], []],
   ['{m:X sim N(40, sigma^2)}', [invPhi(0.8), 6 / invPhi(0.8)], []],
-  ['{m:P(X<31)=0.1} and {m:P(X>58)=0.25}', [invPhi(0.1), invPhi(0.75), invPhi(0.75) - invPhi(0.1), 27 / (invPhi(0.75) - invPhi(0.1)), 31 - invPhi(0.1) * 27 / (invPhi(0.75) - invPhi(0.1))], []],
-  ['{m:X sim N(mu, 25)}', [invPhi(0.7), 72 - 5 * invPhi(0.7)], [round(invPhi(0.7), 4), round(72 - 5 * invPhi(0.7), 1)]],
+  ['{m:P(X<31)=0.1} and {m:P(X>58)=0.25}', [invPhi(0.1), invPhi(0.75), invPhi(0.75) - invPhi(0.1), 0.674490 + 1.281552, 27 / (invPhi(0.75) - invPhi(0.1)), 31 - invPhi(0.1) * 27 / (invPhi(0.75) - invPhi(0.1))], []],
+  ['{m:X sim N(mu, 36)}', [invPhi(0.6), 72 - 6 * invPhi(0.6)], [round(invPhi(0.6), 4), round(72 - 6 * invPhi(0.6), 1)]],
   ['The lengths of 200 leaves', [], []],
   ['50 parcels at a depot', [Phi(-2.1 / 1.6)], []],
   ['100 measurements have mean 40.2', [], [35.1, 45.3, 68]],
@@ -466,6 +466,9 @@ test('the numbers in the lesson text are right', () => {
   // the calculator check values
   assert.ok(String(Phi(1) - Phi(-1)).startsWith('0.6826894') && SOURCE.includes('You should see 0.6826894&hellip;'));
   assert.ok(String(invPhi(0.975)).startsWith('1.959963') && SOURCE.includes('gives 1.959963&hellip;'));
+  assert.ok(String(Phi(1)).startsWith('0.8413447') && SOURCE.includes('you should see 0.8413447&hellip;'));
+  assert.ok(round(invPhi(0.99), 4) === 2.3263 && SOURCE.includes('{m:p=0.99} gives {m:z=2.3263}'));
+  assert.ok(round(6 / round(invPhi(0.8), 2), 2) === 7.14 && SOURCE.includes('as 0.84, you get 7.14'));
   assert.ok(SOURCE.includes('Within 2 standard deviations is 95.4%') && round(100 * (2 * Phi(2) - 1), 1) === 95.4);
   // lesson 3's first example: 1011 grams is 1.5 standard deviations above 1005
   assert.equal((1011 - 1005) / 4, 1.5);
@@ -508,7 +511,10 @@ test('the multiple-choice questions have the right option, and the facts they qu
   // P(X > 80) = 0.05: z = 1.6449
   assert.equal(round(invPhi(0.95), 4), 1.6449);
   assert.match(rightOption('{m:P(X>80)=0.05}. Which equation is right?'), /equals 1\.6449$/);
-  assert.match(rightOption('monthly rainfall at Oxford'), /^No: the bars fall away much more slowly on the right/);
+  assert.match(rightOption('monthly rainfall at Oxford'), /^No: the bars run much further to the right of the peak than to the left/);
+  // the figure: two classes left of the peak class, six to its right
+  const peak = OXFORD_RAIN_CLASSES.findIndex(([, , f]) => f === Math.max(...OXFORD_RAIN_CLASSES.map(([, , g]) => g)));
+  assert.deepEqual([peak, OXFORD_RAIN_CLASSES.length - 1 - peak], [2, 6]);
   assert.match(rightOption('80 lengths have mean 31.0 mm'), /^Yes/);
   assert.ok(0.2 / 2.2 < 0.1, 'the mean and median differ by less than a tenth of a standard deviation');
   assert.match(rightOption('everyone at a primary school'), /^No: a normal curve has a single peak/);
@@ -524,7 +530,11 @@ test('the multiple-choice questions have the right option, and the facts they qu
   const show = (value, shown) => assert.ok(showsValue(shown, value), `${shown} is not ${value}`);
   assert.match(rightOption('<b>Gus says:</b>'), /standard deviation, 5$/);
   show(1 - Phi(1.8), '0.035930'); show(Phi(1.8), '0.964070'); show(1 - Phi(9 / 25), '0.3594');
-  assert.match(rightOption('<b>Hana says:</b>'), /continuous/);
+  assert.match(rightOption('<b>Hana says:</b>'), /continuous, so it can take values between 47 and 48/);
+  // the count rule Hana misapplies is the binomial page's own: at most a means less than a + 1
+  for (const [, atMost, lessThan] of SOURCE.matchAll(/\{m:X<=(\d+)\} means \{m:X<(\d+)\}/g)) assert.equal(Number(lessThan), Number(atMost) + 1);
+  for (const [, atMost, lessThan] of SOURCE.matchAll(/\{m:P\(X<=(\d+)\)\} to \{m:P\(X<(\d+)\)\}/g)) assert.equal(Number(lessThan), Number(atMost) + 1);
+  assert.match(SOURCE, /at most 47&rdquo; to &ldquo;less than 48&rdquo;/);
   assert.match(rightOption('<b>Ivo says:</b>'), /area to the left of a is 0\.9/);
   show(70 + 6 * invPhi(0.1), '62.3'); show(70 + 6 * invPhi(0.9), '77.7');
   assert.match(rightOption('<b>Jo says:</b>'), /same as less than 0\.7/);
@@ -655,7 +665,8 @@ test('the page teaches calculator first, defines its notation before use, links 
   // tmax_degC is introduced by its real name and meaning before a question uses it
   assert.ok(SOURCE.indexOf('is the mean daily maximum temperature for the month') < SOURCE.indexOf('<p class="qtext">At Oxford'));
   const links = [...SOURCE.matchAll(/href="([^"#]+)"/g)].map((found) => found[1]);
-  assert.deepEqual([...new Set(links)].sort(), ['../a-level/curve-sketching.html', 'data-set.html', 'index.html']);
+  assert.deepEqual([...new Set(links)].sort(), ['../a-level/curve-sketching.html', 'binomial.html', 'data-set.html', 'index.html', 'measures.html', 'single-variable.html']);
+  for (const page of ['binomial', 'measures', 'single-variable']) assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', `${page}.html`), 'utf8').length > 0, page);
   assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'curve-sketching.html'), 'utf8').length > 0);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script|href="https?:/);
   assert.doesNotMatch(SOURCE, /\b(just|simply|easy|easily|obviously|clearly)\b/i);
@@ -664,7 +675,7 @@ test('the page teaches calculator first, defines its notation before use, links 
 });
 
 test('the exam\'s binomial part uses the probability from part (b), and both routes give the key', () => {
-  const b = findQuestion('exactly 3 of them take less than 14 seconds', typed);
+  const b = findQuestion('exactly 3 of them take less than 14 minutes', typed);
   assert.equal(round(choose(5, 3) * p14 ** 3 * (1 - p14) ** 2, 4), 0.0283);
   assert.equal(round(choose(5, 3) * 0.1587 ** 3 * 0.8413 ** 2, 4), 0.0283);
   assert.deepEqual(b.keys, ['0.0283']);
