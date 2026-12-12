@@ -5,7 +5,7 @@
       <span class="eyebrow">Distributions &middot; Part 1</span>
       <h1>The binomial distribution</h1>
       <p class="lead">Roll a dice 10 times and count the sixes. Plant 20 seeds and count how many grow. Each time, the same trial is repeated a fixed number of times, and you count the successes. The binomial distribution gives the probability of each possible count. This page shows when the model fits, how to find its probabilities from a formula and on your calculator, how to find the number of trials from a probability, and when the model fails.</p>
-      <p class="where-use"><b>Where you will use this:</b> in Hypothesis tests with the binomial, the next topic in Part 1, where you test a claim about a probability. It comes back in Part 2, in The normal approximation to the binomial.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Hypothesis tests with the binomial, a later topic in Part 1, where you test a claim about a probability. It comes back in Part 2, in The normal approximation to the binomial.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -28,7 +28,7 @@
     <h2>Warm-up: what do you remember?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
     <div class="q" data-answers="126" data-mode="value">
-      <p class="qtext">Work out {m:nCr(9, 4)}. Type the number only.</p>
+      <p class="qtext">Work out {m:nCr(9, 4)}, as a whole number. Type the number only.</p>
       <ol class="ladder"><li>Use {m:nCr(n, r)=frac(n!, r!(n-r)!)} with {m:n=9} and {m:r=4}.</li><li>Cancel the {m:5!}: {m:frac(9*8*7*6, 4!)}, and {m:4! =24}.</li></ol>
       <ul class="wrong">
         <li data-if="3024">That is {m:9*8*7*6}. Divide by {m:4! =24}, because the order of the 4 chosen does not matter.</li>
@@ -36,7 +36,7 @@
       <div class="solution"><p>{m:nCr(9, 4)=frac(9*8*7*6, 24)=frac(3024, 24)=126}. Check: row 9 of Pascal&rsquo;s triangle is 1, 9, 36, 84, 126, &hellip;</p></div>
     </div>
     <div class="q" data-answers="0.21" data-mode="value">
-      <p class="qtext">A spinner lands on red with probability 0.3 on every spin, and the spins are independent. Find the probability that the first spin is red and the second is not red. Type the number only.</p>
+      <p class="qtext">A spinner lands on red with probability 0.3 on every spin, and the spins are independent. Find the probability that the first spin is red and the second is not red, exactly. Type the number only.</p>
       <ol class="ladder"><li>The probability of not red is {m:1-0.3}.</li><li>For independent events, multiply the probabilities.</li></ol>
       <ul class="wrong">
         <li data-if="0.09">That is red on both spins, {m:0.3*0.3}. The second spin must be not red, with probability 0.7.</li>
@@ -45,7 +45,7 @@
       <div class="solution"><p>{m:0.3*(1-0.3)=0.3*0.7=0.21}.</p></div>
     </div>
     <div class="q" data-answers="0.35" data-mode="value">
-      <p class="qtext">A random variable {m:Y} takes the values 0, 1 and 2. {m:P(Y=0)=0.2} and {m:P(Y=1)=0.45}. Find {m:P(Y=2)}. Type the number only.</p>
+      <p class="qtext">A random variable {m:Y} takes the values 0, 1 and 2. {m:P(Y=0)=0.2} and {m:P(Y=1)=0.45}. Find {m:P(Y=2)}, exactly. Type the number only.</p>
       <ol class="ladder"><li>The probabilities of all the values of a random variable add up to 1.</li><li>{m:P(Y=2)=1-0.2-0.45}.</li></ol>
       <ul class="wrong">
         <li data-if="0.65">That is {m:0.2+0.45}. Take it away from 1.</li>
@@ -54,7 +54,7 @@
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="0.064" data-mode="value">
-      <p class="qtext">Work out {m:0.4^3}. Type the number only.</p>
+      <p class="qtext">Work out {m:0.4^3}, exactly. Type the number only.</p>
       <ol class="ladder"><li>{m:0.4^3} means {m:0.4*0.4*0.4}.</li><li>{m:0.4*0.4=0.16}.</li></ol>
       <ul class="wrong">
         <li data-if="1.2">That is {m:0.4*3}. The power means three 0.4s multiplied together.</li>
@@ -63,7 +63,7 @@
       <div class="solution"><p>{m:0.4*0.4*0.4=0.16*0.4=0.064}.</p></div>
     </div>
     <div class="q" data-answers="0.1279" data-mode="value">
-      <p class="qtext">Work out {m:1-0.8721}. Type the number only.</p>
+      <p class="qtext">Work out {m:1-0.8721}, exactly. Type the number only.</p>
       <ol class="ladder"><li>What do you add to 0.8721 to make 1?</li><li>{m:0.8721+0.1=0.9721}, and 0.0279 more makes 1.</li></ol>
       <div class="solution"><p>{m:1-0.8721=0.1279}. Check: {m:0.8721+0.1279=1}.</p></div>
     </div>
@@ -86,7 +86,7 @@
     <h2>1. When is a situation binomial?</h2>
     <p><b>Random variables.</b> A random variable is a number that comes from chance, such as the number of sixes in 10 rolls of a dice. It is written with a capital letter, {m:X}. A value it can take is written with a small letter, {m:x}. {m:P(X=3)} means &ldquo;the probability that {m:X} takes the value 3&rdquo;. The probabilities of all the values add up to 1.</p>
     <p><b>Trials and successes.</b> Each roll of the dice is a <em>trial</em>. Each trial has two outcomes: a six, which we call a <em>success</em>, or not a six, a <em>failure</em>. &ldquo;Success&rdquo; is only the name of the outcome you are counting. It need not be good: when you count faulty light bulbs, a faulty bulb is a success.</p>
-    <p><b>An example first.</b> Roll a fair dice 10 times, and let {m:X} be the number of fives. There are 10 trials. Each one is a five (success) or not (failure). The probability of a five is {m:frac(1, 6)} on every roll. One roll does not change the next, so the rolls are <em>independent</em>. These four facts make {m:X} a binomial random variable.</p>
+    <p><b>An example first.</b> Roll a fair dice 10 times, and let {m:X} be the number of sixes. There are 10 trials. Each one is a six (success) or not (failure). The probability of a six is {m:frac(1, 6)} on every roll. One roll does not change the next, so the rolls are <em>independent</em>. These four facts make {m:X} a binomial random variable.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:X} has a binomial distribution when it counts the successes in trials where</p>
       <ul class="tick">
@@ -99,8 +99,8 @@
     </div>
     <div class="worked">
       <h3>Worked example: writing the distribution</h3>
-      <p>A fair dice is rolled 10 times. {m:X} is the number of fives. Write down the distribution of {m:X}.</p>
-      <ol class="steps"><li>Trials: the 10 rolls, so {m:n=10}.</li><li>Success: a five. Failure: any other score. Two outcomes.</li><li>The probability of a five is {m:frac(1, 6)} on every roll, and the rolls are independent.</li><li>So {m:X sim B(10, frac(1, 6))}.</li></ol>
+      <p>A fair dice is rolled 10 times. {m:X} is the number of sixes. Write down the distribution of {m:X}.</p>
+      <ol class="steps"><li>Trials: the 10 rolls, so {m:n=10}.</li><li>Success: a six. Failure: any other score. Two outcomes.</li><li>The probability of a six is {m:frac(1, 6)} on every roll, and the rolls are independent.</li><li>So {m:X sim B(10, frac(1, 6))}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a situation that is not binomial</h3>
@@ -110,9 +110,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A quiz has 15 questions, each with 4 options and one right answer. A student guesses every answer at random. {m:X} is the number of right answers, and {m:X sim B(n, p)}.</p>
-      <ol class="steps"><li>The number of trials is {m:n=}<span class="blank" data-answers="15">___</span>.</li><li>A guess is right with probability {m:p=}<span class="blank" data-answers="0.25">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>Each question is one trial, so {m:n=15}. One option in 4 is right, so {m:p=frac(1, 4)=0.25}.</p></details>
+      <p>A quiz has 15 questions, each with 4 options and one right answer. A student guesses every answer at random. {m:X} is the number of <em>wrong</em> answers, and {m:X sim B(n, p)}.</p>
+      <ol class="steps"><li>A success is a wrong answer. A guess is wrong with probability {m:p=}<span class="blank" data-answers="0.75;3/4">___</span>.</li><li>{m:X} can be any whole number from 0 up to the number of questions. That is <span class="blank" data-answers="16">___</span> different values.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Three options in 4 are wrong, so {m:p=frac(3, 4)=0.75}, and {m:X sim B(15, 0.75)}. {m:X} can be 0, 1, 2, and so on up to 15: that is 16 values, not 15, because 0 counts too.</p></details>
     </div>
   </div>
 </section>
@@ -140,7 +140,7 @@
       <div class="solution"><p>After a red counter is taken, 4 of the 9 left are red, so the probability changes from {m:frac(5, 10)} to {m:frac(4, 9)}. The trials depend on each other.</p></div>
     </div>
     <div class="q" data-answers="0.2" data-mode="value">
-      <p class="qtext">Each seed in a packet grows with probability 0.8, independently of the others. 24 seeds are planted and {m:X} is the number that do <em>not</em> grow. {m:X} is binomial. Find its parameter {m:p}. Type the number only.</p>
+      <p class="qtext">Each seed in a packet grows with probability 0.8, independently of the others. 24 seeds are planted and {m:X} is the number that do <em>not</em> grow. {m:X} is binomial. Find its parameter {m:p}, exactly. Type the number only.</p>
       <ol class="ladder"><li>What is a &ldquo;success&rdquo; here? It is the outcome that {m:X} counts.</li><li>{m:X} counts seeds that do not grow.</li></ol>
       <ul class="wrong">
         <li data-if="0.8">That is the probability that a seed grows. {m:X} counts seeds that do not grow, so {m:p=1-0.8}.</li>
@@ -148,10 +148,11 @@
       </ul>
       <div class="solution"><p>A success is a seed that does not grow: {m:p=1-0.8=0.2}. So {m:X sim B(24, 0.2)}.</p></div>
     </div>
-    <div class="q" data-answers="1/3" data-mode="value">
+    <div class="q" data-answers="1/3" data-mode="exact">
       <p class="qtext">A fair dice is rolled 30 times. {m:X} is the number of rolls that score more than 4. Find {m:p} for the distribution of {m:X}, as a fraction in its simplest form.</p>
       <ol class="ladder"><li>Which scores are more than 4?</li><li>5 and 6: two of the six scores.</li></ol>
       <ul class="wrong">
+        <li data-if="2/6">That is the right value, but not in its simplest form. Divide the numerator and the denominator by 2.</li>
         <li data-if="0.3333;0.333;0.33">That is right to a few decimal places, but the question asks for an exact fraction.</li>
         <li data-if="1/2">That counts 4, 5 and 6. More than 4 means 5 or 6.</li>
         <li data-if="1/6">That is a single score. Two scores, 5 and 6, are more than 4.</li>
@@ -196,6 +197,7 @@
         <li>{m:nCr(n, x)} counts the orders, {m:p^x} is for the successes and {m:(1-p)^(n-x)} for the failures.</li>
         <li>The two powers add up to {m:n}: every trial is a success or a failure.</li>
         <li>{m:nCr(n, 0)=1}, so the probability of no successes is {m:P(X=0)=(1-p)^n}.</li>
+        <li>{m:nCr(n, n)=1} too, because there is only one order with every trial a success. So {m:P(X=n)=p^n}. For example, with 5 trials and {m:p=0.4}, {m:P(X=5)=0.4^5=0.01024}.</li>
       </ul>
     </div>
     <div class="worked">
@@ -211,7 +213,7 @@
       <ol class="steps"><li>No successes means 9 failures: {m:P(X=0)=0.85^9=0.231617}, which is 0.2316.</li><li>One success: {m:nCr(9, 1)=9} orders, so {m:P(X=1)=9*0.15*0.85^8}.</li><li>{m:0.85^8=0.272491}, so {m:P(X=1)=9*0.15*0.272491=0.3679} to 4 decimal places.</li></ol>
       <p>One success is more likely than none, because there are 9 orders for it.</p>
     </div>
-    <p><b>On your calculator.</b> Choose the binomial probability function in the distribution menu (on many calculators it is labelled Binomial PD). Enter the value {m:x}, the number of trials {m:n} and the probability {m:p}. For the first worked example, enter {m:x=3}, {m:n=8} and {m:p=0.35}: it shows 0.2785857&hellip;, the same as the formula. Write your working as:</p>
+    <p><b>On your calculator.</b> Choose the binomial probability function in the distribution menu (on many calculators it is labelled Binomial PD). On this page it is called the probability function, for short. It needs three numbers: the number of trials {m:n}, the probability {m:p} and the value {m:x}. Enter them in the order your calculator asks for them. For the first worked example, {m:n=8}, {m:p=0.35} and {m:x=3}: it shows 0.2785857&hellip;, the same as the formula. Write your working as:</p>
     <p>{m:X sim B(8, 0.35)}, {m:P(X=3)=0.2786} (4 d.p.)</p>
     <p>Use the formula when a question asks you to show the working, and to check that you have entered the right numbers.</p>
     <div class="worked faded">
@@ -241,16 +243,7 @@
         <li data-if="0.0021">You left out {m:nCr(10, 3)=120}, the number of orders.</li>
         <li data-if="0.0031">The powers are swapped. 0.25 is the probability of success, so it gets the power 3.</li>
       </ul>
-      <div class="solution"><p>{m:120*0.015625*0.133484=0.250282}, which is 0.2503. On a calculator: binomial probability function, {m:x=3}, {m:n=10}, {m:p=0.25}.</p></div>
-    </div>
-    <div class="q" data-answers="0.00218" data-mode="value">
-      <p class="qtext">{m:X sim B(12, 0.6)}. Find the probability that every trial is a success, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Every trial is a success means {m:X=12}.</li><li>{m:nCr(12, 12)=1} and there are no failures, so {m:P(X=12)=0.6^12}.</li></ol>
-      <ul class="wrong">
-        <li data-if="0.0022">That is 0.00218 rounded to 2 significant figures. Give 3 significant figures: the first non-zero digit is the first of the three.</li>
-        <li data-if="0.0000168">That is {m:0.4^12}, the probability that every trial is a failure.</li>
-      </ul>
-      <div class="solution"><p>{m:P(X=12)=0.6^12=0.00217678}, which is 0.00218 to 3 significant figures.</p></div>
+      <div class="solution"><p>{m:120*0.015625*0.133484=0.250282}, which is 0.2503. On a calculator: the probability function with {m:n=10}, {m:p=0.25} and {m:x=3}.</p></div>
     </div>
     <div class="q" data-answers="0.1673" data-mode="value">
       <p class="qtext">{m:X sim B(11, 0.15)}. Find the probability of no successes, to 4 decimal places. Type the number only.</p>
@@ -260,17 +253,26 @@
       </ul>
       <div class="solution"><p>{m:P(X=0)=0.85^11=0.167343}, which is 0.1673 to 4 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="0.2009" data-mode="value">
-      <p class="qtext">A fair dice is rolled 6 times. Find the probability of exactly two fours, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>{m:X}, the number of fours, has {m:X sim B(6, frac(1, 6))}.</li><li>{m:P(X=2)=nCr(6, 2)(frac(1, 6))^2(frac(5, 6))^4}, and {m:nCr(6, 2)=15}.</li></ol>
+    <div class="q" data-answers="0.00218" data-mode="value">
+      <p class="qtext">{m:X sim B(12, 0.6)}. Find the probability that every trial is a success, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Every trial is a success means {m:X=12}.</li><li>Use {m:P(X=n)=p^n} from the Key idea.</li></ol>
       <ul class="wrong">
-        <li data-if="0.0134">That is one order only. Multiply by {m:nCr(6, 2)=15}, the number of ways to choose which 2 rolls are fours.</li>
+        <li data-if="0.0022">That is 0.00218 rounded to 2 significant figures. Give 3 significant figures: the first non-zero digit is the first of the three.</li>
+        <li data-if="0.0000168">That is {m:0.4^12}, the probability that every trial is a failure.</li>
       </ul>
-      <div class="solution"><p>{m:15*frac(1, 36)*frac(625, 1296)=frac(9375, 46656)=0.200939}, which is 0.2009.</p></div>
+      <div class="solution"><p>{m:P(X=12)=0.6^12=0.00217678}, which is 0.00218 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.2605" data-mode="value">
+      <p class="qtext">A fair dice is rolled 8 times. Find the probability of exactly two fours, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:X}, the number of fours, has {m:X sim B(8, frac(1, 6))}.</li><li>{m:P(X=2)=nCr(8, 2)(frac(1, 6))^2(frac(5, 6))^6}, and {m:nCr(8, 2)=28}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0093">That is one order only. Multiply by {m:nCr(8, 2)=28}, the number of ways to choose which 2 rolls are fours.</li>
+      </ul>
+      <div class="solution"><p>{m:28*frac(1, 36)*frac(15625, 46656)=frac(437500, 1679616)=0.260476}, which is 0.2605.</p></div>
     </div>
     <div class="q" data-answers="0.2128" data-mode="value">
       <p class="qtext">{m:X sim B(9, 0.45)}. Find {m:P(X=5)}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>Use the binomial probability function with {m:x=5}, {m:n=9}, {m:p=0.45}, or the formula.</li><li>{m:nCr(9, 5)=126}, {m:0.45^5=0.018453} and {m:0.55^4=0.091506}.</li></ol>
+      <ol class="ladder"><li>Use the probability function with {m:n=9}, {m:p=0.45} and {m:x=5}, or the formula.</li><li>{m:nCr(9, 5)=126}, {m:0.45^5=0.018453} and {m:0.55^4=0.091506}.</li></ol>
       <ul class="wrong">
         <li data-if="0.0017">You left out {m:nCr(9, 5)=126}.</li>
         <li data-if="0.26">The powers are swapped: 5 successes give {m:0.45^5}, and 4 failures give {m:0.55^4}.</li>
@@ -297,7 +299,7 @@
     <p>{m:P(X=0)=0.6^5=0.07776} and {m:P(X=1)=5*0.4*0.6^4=0.2592}.</p>
     <p>{m:P(X<=1)=0.07776+0.2592=0.33696}.</p>
     <figure class="figure-lg">{fig:binomial-five-trials}<figcaption>{m:X sim B(5, 0.4)}. {m:P(X<=1)} is the total height of the first two bars, at {m:x=0} and {m:x=1}.</figcaption></figure>
-    <p>A probability such as {m:P(X<=x)}, which adds up every value from 0 to {m:x}, is called a <em>cumulative probability</em>. With 30 trials, {m:P(X<=12)} would need 13 probabilities added. Your calculator does this in one step with its <b>binomial cumulative distribution function</b> (on many calculators it is labelled Binomial CD). Enter the number of trials {m:n}, the probability {m:p} and the upper value {m:x}. It gives {m:P(X<=x)}.</p>
+    <p>A probability such as {m:P(X<=x)}, which adds up every value from 0 to {m:x}, is called a <em>cumulative probability</em>. With 30 trials, {m:P(X<=12)} would need 13 probabilities added. Your calculator does this in one step with its <b>binomial cumulative distribution function</b> (on many calculators it is labelled Binomial CD; on this page, the cumulative function). Enter the number of trials {m:n}, the probability {m:p} and the upper value {m:x}, in the order your calculator asks for them. Some calculators also ask for a lower value: for {m:P(X<=x)}, enter 0 as the lower value. It gives {m:P(X<=x)}. Check yours on the example above: {m:n=5}, {m:p=0.4}, lower value 0 (if it asks), upper value 1 shows 0.33696.</p>
     <p><b>Less than.</b> {m:X} only takes whole numbers. So {m:X<6} means {m:X} is 5 or less: {m:P(X<6)=P(X<=5)}. The cumulative function only gives &ldquo;less than or equal to&rdquo;, so change a &ldquo;less than&rdquo; first.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:P(X<=x)=P(X=0)+P(X=1)+"..."+P(X=x)}. Get it from the binomial cumulative distribution function with {m:n}, {m:p} and the upper value {m:x}.</p>
@@ -307,7 +309,7 @@
     <div class="worked">
       <h3>Worked example: at most, and exactly</h3>
       <p>{m:X sim B(15, 0.3)}. Find {m:P(X<=4)} and {m:P(X=4)}, each to 4 decimal places.</p>
-      <ol class="steps"><li>Cumulative function with {m:n=15}, {m:p=0.3}, up to {m:x=4}: {m:P(X<=4)=0.515491}, so 0.5155.</li><li>Probability function with {m:x=4}, {m:n=15}, {m:p=0.3}: {m:P(X=4)=0.218623}, so 0.2186.</li></ol>
+      <ol class="steps"><li>Cumulative function with {m:n=15}, {m:p=0.3}, up to {m:x=4}: {m:P(X<=4)=0.515491}, so 0.5155.</li><li>Probability function with {m:n=15}, {m:p=0.3}, {m:x=4}: {m:P(X=4)=0.218623}, so 0.2186.</li></ol>
       <p>{m:P(X<=4)} is bigger, because it also counts 0, 1, 2 and 3 successes.</p>
     </div>
     <div class="worked">
@@ -319,7 +321,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>{m:X sim B(12, 0.25)}. Find {m:P(X<3)}, to 4 decimal places.</p>
-      <ol class="steps"><li>{m:P(X<3)=P(X<=k)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li><li>Use the cumulative function with {m:n=12} and {m:p=0.25}: {m:P(X<3)=}<span class="blank" data-answers="0.3907">___</span> to 4 decimal places.</li></ol>
+      <ol class="steps"><li>{m:P(X<3)=P(X<=k)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li><li>Use the cumulative function with {m:n=12} and {m:p=0.25}, up to your value of {m:k}: {m:P(X<3)=}<span class="blank" data-answers="0.3907">___</span> to 4 decimal places.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:P(X<3)=P(X<=2)=0.390675}, which is 0.3907.</p></details>
     </div>
   </div>
@@ -355,7 +357,7 @@
     </div>
     <div class="q" data-answers="0.1795" data-mode="value">
       <p class="qtext">{m:X sim B(30, 0.2)}. Find the probability of exactly 6 successes, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>&ldquo;Exactly&rdquo; needs the probability function, not the cumulative one.</li><li>Enter {m:x=6}, {m:n=30}, {m:p=0.2}.</li></ol>
+      <ol class="ladder"><li>&ldquo;Exactly&rdquo; needs the probability function, not the cumulative one.</li><li>Enter {m:n=30}, {m:p=0.2} and {m:x=6}.</li></ol>
       <ul class="wrong">
         <li data-if="0.607">That is {m:P(X<=6)}, from the cumulative function. &ldquo;Exactly 6&rdquo; is {m:P(X=6)}.</li>
       </ul>
@@ -397,7 +399,7 @@
     <p>The cumulative function only gives {m:P(X<=x)}. For &ldquo;at least&rdquo; and &ldquo;more than&rdquo;, use the <em>complement</em>: the outcomes that are left over.</p>
     <p><b>An example first.</b> Go back to {m:X sim B(5, 0.4)}. &ldquo;At least 2&rdquo; is {m:X>=2}: the values 2, 3, 4 and 5. Every other value, 0 or 1, is in {m:X<=1}. The two lists cover every value once, and all the probabilities add up to 1. So</p>
     <p>{m:P(X>=2)=1-P(X<=1)=1-0.33696=0.66304}.</p>
-    <p>Notice that the complement of {m:X>=2} ends at 1, not 2. This is the slip most often made on this topic.</p>
+    <p>Notice that the complement of {m:X>=2} ends at 1, not 2. Ending it at 2 is a common slip.</p>
     <table class="data">
       <caption>From words to the calculator, for a count of 5</caption>
       <thead><tr><th scope="col">In words</th><th scope="col">In symbols</th><th scope="col">From the cumulative function</th></tr></thead>
@@ -426,23 +428,23 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>{m:X sim B(18, 0.4)}. Find {m:P(X>=9)}, to 4 decimal places.</p>
-      <ol class="steps"><li>{m:P(X>=9)=1-P(X<=k)}, where {m:k=}<span class="blank" data-answers="8">___</span>.</li><li>From the cumulative function, {m:P(X<=8)=0.736841}. So {m:P(X>=9)=}<span class="blank" data-answers="0.2632">___</span> to 4 decimal places.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:1-0.736841=0.263159}, which is 0.2632.</p></details>
+      <p>{m:X sim B(18, 0.4)}. Find {m:P(X>=10)}, to 4 decimal places.</p>
+      <ol class="steps"><li>{m:P(X>=10)=1-P(X<=k)}, where {m:k=}<span class="blank" data-answers="9">___</span>.</li><li>The cumulative function with {m:n=18}, {m:p=0.4}, up to {m:k}, gives 0.865286. So {m:P(X>=10)=}<span class="blank" data-answers="0.1347">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:k=9}, and {m:1-0.865286=0.134714}, which is 0.1347.</p></details>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: at least and more than</h2>
-    <div class="q" data-answers="0.2277" data-mode="value">
-      <p class="qtext">{m:X sim B(20, 0.3)}. Find {m:P(X>=8)}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>The complement of {m:X>=8} is {m:X<=7}.</li><li>{m:P(X<=7)=0.772272}.</li></ol>
+    <div class="q" data-answers="0.5836" data-mode="value">
+      <p class="qtext">{m:X sim B(20, 0.3)}. Find {m:P(X>=6)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Which values are not {m:X>=6}? Write them as &ldquo;at most&rdquo; something.</li><li>{m:P(X>=6)=1-P(X<=5)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.1133">That is {m:1-P(X<=8)}, which is {m:P(X>=9)}. The complement of {m:X>=8} is {m:X<=7}.</li>
-        <li data-if="0.7723">That is {m:P(X<=7)}. Take it away from 1.</li>
+        <li data-if="0.392">That is {m:1-P(X<=6)}, which is {m:P(X>=7)}. The complement of {m:X>=6} is {m:X<=5}.</li>
+        <li data-if="0.4164">That is {m:P(X<=5)}. Take it away from 1.</li>
       </ul>
-      <div class="solution"><p>{m:P(X>=8)=1-P(X<=7)=1-0.772272=0.227728}, which is 0.2277.</p></div>
+      <div class="solution"><p>{m:P(X>=6)=1-P(X<=5)=1-0.416371=0.583629}, which is 0.5836.</p></div>
     </div>
     <div class="q" data-answers="0.2528" data-mode="value">
       <p class="qtext">{m:X sim B(12, 0.7)}. Find {m:P(X>9)}, to 4 decimal places. Type the number only.</p>
@@ -471,7 +473,7 @@
       <div class="solution"><p>{m:1-0.933100=0.066900}, which is 0.0669.</p></div>
     </div>
     <div class="q" data-answers="0.2081" data-mode="value">
-      <p class="qtext">A factory&rsquo;s model says each parcel it sends is late with probability 0.08, independently of the others. It sends 50 parcels. Find the probability that more than 5 are late, to 4 decimal places. Type the number only.</p>
+      <p class="qtext">Each scratch card in a large batch wins a prize with probability 0.08, independently of the others. 50 cards are bought. Find the probability that more than 5 of them win a prize, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim B(50, 0.08)}. &ldquo;More than 5&rdquo; is {m:X>=6}.</li><li>{m:P(X>5)=1-P(X<=5)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.371">That is {m:1-P(X<=4)}, which is {m:P(X>=5)}. &ldquo;More than 5&rdquo; does not include 5.</li>
@@ -480,14 +482,14 @@
       <div class="solution"><p>{m:P(X>5)=1-P(X<=5)=1-0.791874=0.208126}, which is 0.2081.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:X} is binomial. Which of these is equal to the probability that {m:X} is at least 4?</p>
+      <p class="qtext">{m:X} is binomial with 30 trials. Which of these is equal to the probability that {m:X} is at least 14?</p>
       <ul class="options">
-        <li data-correct>One minus the probability that X is at most 3</li>
-        <li data-why="That also takes away X = 4, which is part of at least 4.">One minus the probability that X is at most 4</li>
-        <li data-why="That is the probability of at most 3, the opposite event.">The probability that X is at most 3</li>
+        <li data-correct>One minus the probability that X is at most 13</li>
+        <li data-why="That also takes away X = 14, which is part of at least 14.">One minus the probability that X is at most 14</li>
+        <li data-why="That is the probability of at most 13, the other side of 14.">The probability that X is at most 13</li>
       </ul>
-      <ol class="ladder"><li>Which values are not &ldquo;at least 4&rdquo;?</li><li>0, 1, 2 and 3.</li></ol>
-      <div class="solution"><p>The complement of {m:X>=4} is {m:X<=3}, so {m:P(X>=4)=1-P(X<=3)}.</p></div>
+      <ol class="ladder"><li>Which values are not &ldquo;at least 14&rdquo;?</li><li>The values from 0 up to one below 14.</li></ol>
+      <div class="solution"><p>The values not in {m:X>=14} are 0 to 13, so {m:P(X>=14)=1-P(X<=13)}.</p></div>
     </div>
     <div class="q" data-answers="0.5443" data-mode="value">
       <p class="qtext">{m:X sim B(10, 0.85)}. Find {m:P(X>=9)}, to 4 decimal places. Type the number only.</p>
@@ -505,8 +507,9 @@
   <div class="wrap narrow">
     <h2>5. Between two values</h2>
     <p><b>An example first.</b> For {m:X sim B(5, 0.4)}, what is {m:P(2<=X<=3)}? The values 0 to 3 are in {m:P(X<=3)}. Take away the values 0 and 1, which are {m:P(X<=1)}. What is left is 2 and 3:</p>
+    <p>The cumulative function with {m:n=5}, {m:p=0.4}, up to 3 gives {m:P(X<=3)=0.91296}, and {m:P(X<=1)=0.33696} from lesson 3. So</p>
     <p>{m:P(2<=X<=3)=P(X<=3)-P(X<=1)=0.91296-0.33696=0.576}.</p>
-    <p>Check: {m:P(X=2)+P(X=3)=0.3456+0.2304=0.576}.</p>
+    <p>Check with the probability function: {m:P(X=2)+P(X=3)=0.3456+0.2304=0.576}.</p>
     <p>The value you take away ends one below the lower value: to keep 2, take away up to 1. For a strict inequality, change it to &ldquo;less than or equal to&rdquo; first: {m:3<X} means {m:X>=4}, and {m:X<9} means {m:X<=8}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:P(a<=X<=b)=P(X<=b)-P(X<=a-1)}.</p>
@@ -526,9 +529,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>{m:X sim B(24, 0.45)}. Find {m:P(8<=X<=13)}, to 4 decimal places.</p>
-      <ol class="steps"><li>{m:P(8<=X<=13)=P(X<=13)-P(X<=k)}, where {m:k=}<span class="blank" data-answers="7">___</span>.</li><li>From the cumulative function, {m:P(X<=13)=0.865867} and {m:P(X<=7)=0.086293}. So the answer is <span class="blank" data-answers="0.7796">___</span> to 4 decimal places.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:0.865867-0.086293=0.779574}, which is 0.7796.</p></details>
+      <p>{m:X sim B(24, 0.45)}. Find {m:P(9<=X<=14)}, to 4 decimal places.</p>
+      <ol class="steps"><li>{m:P(9<=X<=14)=P(X<=14)-P(X<=k)}, where {m:k=}<span class="blank" data-answers="8">___</span>.</li><li>The cumulative function with {m:n=24}, {m:p=0.45} gives 0.935231 up to 14, and 0.173003 up to {m:k}. So the answer is <span class="blank" data-answers="0.7622">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:k=8}, one below 9. {m:0.935231-0.173003=0.762228}, which is 0.7622.</p></details>
     </div>
   </div>
 </section>
@@ -568,17 +571,17 @@
       <div class="solution"><p>{m:P(X<=13)-P(X<=8)=0.837078-0.088474=0.748604}, which is 0.7486.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:X} is binomial. Which of these is equal to {m:P(4<=X<=8)}?</p>
+      <p class="qtext">{m:X} is binomial with 20 trials. Which of these is equal to {m:P(6<=X<=11)}?</p>
       <ul class="options">
-        <li data-correct>The probability that X is at most 8, minus the probability that X is at most 3</li>
-        <li data-why="Taking away at most 4 also takes away X = 4, which you want to keep.">The probability that X is at most 8, minus the probability that X is at most 4</li>
-        <li data-why="Subtracting the other way gives a negative number. The bigger cumulative probability comes first.">The probability that X is at most 3, minus the probability that X is at most 8</li>
+        <li data-correct>The probability that X is at most 11, minus the probability that X is at most 5</li>
+        <li data-why="Taking away at most 6 also takes away X = 6, which you want to keep.">The probability that X is at most 11, minus the probability that X is at most 6</li>
+        <li data-why="Subtracting the other way gives a negative number. The bigger cumulative probability comes first.">The probability that X is at most 5, minus the probability that X is at most 11</li>
       </ul>
-      <ol class="ladder"><li>Which values must you take away from 0 to 8 to leave 4 to 8?</li><li>0, 1, 2 and 3.</li></ol>
-      <div class="solution"><p>{m:P(4<=X<=8)=P(X<=8)-P(X<=3)}.</p></div>
+      <ol class="ladder"><li>Which values must you take away from 0 to 11 to leave 6 to 11?</li><li>The values from 0 up to one below 6.</li></ol>
+      <div class="solution"><p>Take away the values 0 to 5: {m:P(6<=X<=11)=P(X<=11)-P(X<=5)}.</p></div>
     </div>
     <div class="q" data-answers="0.7618" data-mode="value">
-      <p class="qtext">A model says each of 60 seedlings is damaged by frost with probability 0.12, independently of the others. Find the probability that between 5 and 10 seedlings, inclusive, are damaged, to 4 decimal places. Type the number only.</p>
+      <p class="qtext">A shop&rsquo;s model says each of 60 customers pays in cash with probability 0.12, independently of the others. Find the probability that between 5 and 10 customers, inclusive, pay in cash, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim B(60, 0.12)}. You want {m:P(5<=X<=10)}.</li><li>{m:P(X<=10)-P(X<=4)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.6416">That is {m:P(X<=10)-P(X<=5)}, which leaves out 5. &ldquo;Inclusive&rdquo; means 5 and 10 both count.</li>
@@ -597,16 +600,16 @@
       <p><b>Key idea:</b> if {m:X sim B(n, p)}, the mean of {m:X} is {m:mu=np}.</p>
       <ul class="tick">
         <li>The mean need not be a whole number: for {m:B(12, 0.35)} it is {m:12*0.35=4.2}, a value {m:X} can never take.</li>
-        <li>The spread of a binomial distribution (its variance, {m:np(1-p)}) is taught in Part 2, in The normal approximation to the binomial.</li>
+        <li>How spread out a binomial distribution is has its own formula, taught in Part 2, in The normal approximation to the binomial.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: the mean, and more than the mean</h3>
       <p>{m:X sim B(10, 0.4)}. Find the mean of {m:X}, and the probability that {m:X} is more than its mean, to 4 decimal places.</p>
       <ol class="steps"><li>{m:mu=np=10*0.4=4}.</li><li>More than 4 is {m:X>=5}, so {m:P(X>4)=1-P(X<=4)}.</li><li>{m:P(X<=4)=0.633103}, so {m:P(X>4)=1-0.633103=0.366897}.</li></ol>
-      <p>So the mean is 4, and {m:P(X>4)=0.3669} to 4 decimal places. {m:X} is more than its mean less than half the time here, because {m:P(X=4)=0.2508} is a big share in the middle.</p>
+      <p>So the mean is 4, and {m:P(X>4)=0.3669} to 4 decimal places. {m:X} is more than its mean less than half the time here, because {m:P(X=4)} is a big share in the middle: the probability function with {m:n=10}, {m:p=0.4}, {m:x=4} gives 0.2508.</p>
     </div>
-    <figure class="figure-lg">{fig:binomial-ten-trials}<figcaption>{m:X sim B(10, 0.4)}. The bars balance at the mean, {m:x=4}, which is also the tallest bar.</figcaption></figure>
+    <figure class="figure-lg">{fig:binomial-ten-trials}<figcaption>{m:X sim B(10, 0.4)}. If the bars were weights on a ruler, the ruler would balance at the mean, {m:mu=4}: that is what a mean is. Here the bar at 4 is also the tallest.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the number of trials from the mean</h3>
       <p>{m:X sim B(n, 0.3)} and the mean of {m:X} is 4.8. Find {m:n}.</p>
@@ -615,8 +618,8 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>{m:X sim B(36, 0.25)}. Find the mean, and {m:P(X<=mu)} to 4 decimal places.</p>
-      <ol class="steps"><li>{m:mu=36*0.25=}<span class="blank" data-answers="9">___</span>.</li><li>From the cumulative function, {m:P(X<=mu)=}<span class="blank" data-answers="0.5883">___</span> to 4 decimal places.</li></ol>
+      <p>{m:X sim B(36, 0.25)}. Find the mean, and the probability that {m:X} is at most its mean, to 4 decimal places.</p>
+      <ol class="steps"><li>{m:mu=36*0.25=}<span class="blank" data-answers="9">___</span>.</li><li>Use the cumulative function, up to the mean: the probability is <span class="blank" data-answers="0.5883">___</span> to 4 decimal places.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:mu=9} and {m:P(X<=9)=0.588318}, which is 0.5883.</p></details>
     </div>
   </div>
@@ -625,7 +628,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: the mean</h2>
     <div class="q" data-answers="18" data-mode="value">
-      <p class="qtext">{m:X sim B(45, 0.4)}. Find the mean of {m:X}. Type the number only.</p>
+      <p class="qtext">{m:X sim B(45, 0.4)}. Find the mean of {m:X}, exactly. Type the number only.</p>
       <ol class="ladder"><li>The mean is {m:np}.</li><li>{m:45*0.4}.</li></ol>
       <ul class="wrong">
         <li data-if="112.5">That is {m:45/0.4}. The mean is {m:n} times {m:p}.</li>
@@ -641,7 +644,7 @@
       <div class="solution"><p>{m:mu=26*0.35=9.1}.</p></div>
     </div>
     <div class="q" data-answers="0.3" data-mode="value">
-      <p class="qtext">{m:X sim B(25, p)} and the mean of {m:X} is 7.5. Find {m:p}. Type the number only.</p>
+      <p class="qtext">{m:X sim B(25, p)} and the mean of {m:X} is 7.5. Find {m:p}, exactly. Type the number only.</p>
       <ol class="ladder"><li>{m:np=7.5} with {m:n=25}.</li><li>{m:p=frac(7.5, 25)}.</li></ol>
       <ul class="wrong">
         <li data-if="3.3333;3.333;3.33">That is {m:frac(25, 7.5)}, the wrong way up. A probability is at most 1: {m:p=frac(7.5, 25)}.</li>
@@ -650,7 +653,7 @@
       <div class="solution"><p>{m:25p=7.5}, so {m:p=frac(7.5, 25)=0.3}.</p></div>
     </div>
     <div class="q" data-answers="40" data-mode="value">
-      <p class="qtext">{m:X sim B(n, 0.35)} and the mean of {m:X} is 14. Find {m:n}. Type the number only.</p>
+      <p class="qtext">{m:X sim B(n, 0.35)} and the mean of {m:X} is 14. Find {m:n}, as a whole number. Type the number only.</p>
       <ol class="ladder"><li>{m:0.35n=14}.</li><li>Divide 14 by 0.35.</li></ol>
       <ul class="wrong">
         <li data-if="4.9">That is {m:14*0.35}. Divide 14 by 0.35 to find {m:n}.</li>
@@ -684,8 +687,8 @@
     <h2>Flip it: from a probability back to n or p</h2>
     <p>So far you have used {m:n} and {m:p} to find a probability. Now turn it round: you are given a probability, and you find {m:n} or {m:p}.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From {m:n} and {m:p} to a probability: put them into the formula or the calculator.</p><p>{m:P(X=0)=(1-p)^n}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From a probability to {m:n} or {m:p}: write an equation or inequality, then solve it, or try values of {m:n} one at a time.</p><p>{m:P(X>=1)=1-(1-p)^n}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:n} and {m:p} to a probability: put them into the formula or the calculator. With 3 trials and {m:p=0.2}, the probability of at least one success is {m:1-0.8^3=1-0.512=0.488}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a probability to {m:n} or {m:p}: write an equation or inequality, then solve it, or try values of {m:n} one at a time. In general {m:P(X>=1)=1-(1-p)^n}, and you solve for the letter you do not know.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: the fewest trials</h3>
@@ -696,19 +699,19 @@
     <div class="worked">
       <h3>Worked example: finding p</h3>
       <p>{m:X sim B(6, p)} and {m:P(X=0)=0.117649}. Find {m:p}.</p>
-      <ol class="steps"><li>{m:P(X=0)=(1-p)^6}, so {m:(1-p)^6=0.117649}.</li><li>Take the sixth root of both sides: {m:1-p=0.117649^(frac(1, 6))=0.7}.</li><li>{m:p=1-0.7=0.3}.</li></ol>
+      <ol class="steps"><li>{m:P(X=0)=(1-p)^6}, so {m:(1-p)^6=0.117649}.</li><li>Take the sixth root of both sides: {m:1-p=0.117649^(frac(1, 6))=0.7}. On a calculator, use the root key, or raise to the power {m:1/6} with the brackets typed in.</li><li>{m:p=1-0.7=0.3}.</li></ol>
       <p>Check: {m:0.7^6=0.117649}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: trying values on the calculator</h3>
       <p>{m:X sim B(n, 0.35)}. Find the smallest {m:n} for which {m:P(X>=2)>0.9}.</p>
       <ol class="steps"><li>{m:P(X>=2)=1-P(X<=1)}. There is no neat equation for {m:n}, so try values with the cumulative function.</li><li>{m:n=9}: {m:P(X<=1)=0.121085}, so {m:P(X>=2)=0.878915}, which is not more than 0.9.</li><li>{m:n=10}: {m:P(X<=1)=0.085954}, so {m:P(X>=2)=0.914046}, which is more than 0.9.</li></ol>
-      <p>So the smallest {m:n} is 10. Show the values either side of the answer, as here.</p>
+      <p>So the smallest {m:n} is 10. More trials give more chances of 2 or more successes, so {m:P(X>=2)} only gets bigger as {m:n} grows: once it passes 0.9 it stays above. Show the values either side of the answer, as here, so a reader can see that 9 trials are not enough and 10 are.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Each trial is a success with probability 0.25, independently. Find the smallest {m:n} so that the probability of at least one success is more than 0.95.</p>
-      <ol class="steps"><li>You need {m:1-0.75^n>0.95}, so {m:0.75^n<}<span class="blank" data-answers="0.05">___</span>.</li><li>{m:0.75^10=0.0563} and {m:0.75^11=0.0422}. The smallest {m:n} is <span class="blank" data-answers="11">___</span>.</li></ol>
+      <ol class="steps"><li>You need {m:1-0.75^n>0.95}, so {m:0.75^n<}<span class="blank" data-answers="0.05">___</span>.</li><li>Try {m:n=10}: {m:0.75^10=0.0563}. One more trial gives 0.0422. The smallest {m:n} is <span class="blank" data-answers="11">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:0.75^10=0.0563} is not below 0.05, but {m:0.75^11=0.0422} is. So {m:n=11}.</p></details>
     </div>
   </div>
@@ -717,7 +720,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="8" data-mode="value">
-      <p class="qtext">Each trial is a success with probability 0.15, independently. Find the smallest number of trials so that the probability of at least one success is more than 0.7. Type the number only.</p>
+      <p class="qtext">Each trial is a success with probability 0.15, independently. Find the smallest number of trials so that the probability of at least one success is more than 0.7, as a whole number. Type the number only.</p>
       <ol class="ladder"><li>You need {m:1-0.85^n>0.7}, so {m:0.85^n<0.3}.</li><li>Try {m:n=7} and {m:n=8}.</li></ol>
       <ul class="wrong">
         <li data-if="7">{m:0.85^7=0.3206}, which is not below 0.3. Try one more trial.</li>
@@ -725,7 +728,7 @@
       <div class="solution"><p>{m:0.85^7=0.3206} and {m:0.85^8=0.2725}. The first below 0.3 is at {m:n=8}.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">Each trial is a success with probability 0.6, independently. Find the smallest number of trials {m:n} so that the probability that every trial is a success is less than 0.03. Type the number only.</p>
+      <p class="qtext">Each trial is a success with probability 0.6, independently. Find the smallest number of trials {m:n} so that the probability that every trial is a success is less than 0.03, as a whole number. Type the number only.</p>
       <ol class="ladder"><li>Every trial a success has probability {m:0.6^n}.</li><li>Try {m:n=6} and {m:n=7}.</li></ol>
       <ul class="wrong">
         <li data-if="6">{m:0.6^6=0.0467}, which is not less than 0.03.</li>
@@ -733,7 +736,7 @@
       <div class="solution"><p>{m:0.6^6=0.0467} and {m:0.6^7=0.0280}, so {m:n=7}.</p></div>
     </div>
     <div class="q" data-answers="0.6" data-mode="value">
-      <p class="qtext">{m:X sim B(4, p)} and {m:P(X=0)=0.0256}. Find {m:p}. Type the number only.</p>
+      <p class="qtext">{m:X sim B(4, p)} and {m:P(X=0)=0.0256}. Find {m:p}, exactly. Type the number only.</p>
       <ol class="ladder"><li>{m:P(X=0)=(1-p)^4}.</li><li>{m:1-p=0.0256^(frac(1, 4))}.</li></ol>
       <ul class="wrong">
         <li data-if="0.4">That is {m:1-p}, the probability of failure. Take it away from 1.</li>
@@ -749,7 +752,7 @@
       <div class="solution"><p>{m:p=0.0754^(frac(1, 6))=0.6500}, which is 0.65 to 2 decimal places. Check: {m:0.65^6=0.0754}.</p></div>
     </div>
     <div class="q" data-answers="14" data-mode="value">
-      <p class="qtext">{m:X sim B(n, 0.3)}. Find the smallest {m:n} for which {m:P(X>=2)>0.95}. Type the number only.</p>
+      <p class="qtext">{m:X sim B(n, 0.3)}. Find the smallest {m:n} for which {m:P(X>=2)>0.95}, as a whole number. Type the number only.</p>
       <ol class="ladder"><li>{m:P(X>=2)=1-P(X<=1)}. Try values of {m:n} with the cumulative function.</li><li>Try {m:n=13} and {m:n=14}.</li></ol>
       <ul class="wrong">
         <li data-if="13">With {m:n=13}, {m:P(X>=2)=0.9363}, which is not more than 0.95.</li>
@@ -757,7 +760,7 @@
       <div class="solution"><p>{m:n=13}: {m:1-P(X<=1)=0.9363}. {m:n=14}: {m:1-P(X<=1)=0.9525}, more than 0.95. So {m:n=14}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">A fair coin is flipped {m:n} times. The probability of no heads is {m:frac(1, 64)}. Find {m:n}. Type the number only.</p>
+      <p class="qtext">A fair coin is flipped {m:n} times. The probability of no heads is {m:frac(1, 64)}. Find {m:n}, as a whole number. Type the number only.</p>
       <ol class="ladder"><li>No heads has probability {m:0.5^n=(frac(1, 2))^n}.</li><li>Which power of 2 is 64?</li></ol>
       <ul class="wrong">
         <li data-if="32">That is {m:64/2}. You need {m:2^n=64}.</li>
@@ -773,23 +776,23 @@
     <p>A binomial model is only as good as its four conditions. Check each one in the context before you use it.</p>
     <ul class="tick">
       <li><b>No fixed number of trials.</b> &ldquo;Roll until a six comes&rdquo; has no fixed {m:n}, so the number of rolls is not binomial.</li>
-      <li><b>The probability changes.</b> Taking items without putting them back changes {m:p} after each one, as with the cards in lesson 1. If the group is very large, such as 10 people from a town of 50&nbsp;000, the change is tiny, and the binomial is still a good model.</li>
+      <li><b>The probability changes.</b> Taking items without putting them back changes {m:p} after each one, as with the cards in lesson 1. If the group is very large, such as 20 light bulbs tested from a batch of 100&nbsp;000, removing a few changes {m:p} by a tiny amount, and the binomial is still a good model.</li>
       <li><b>The trials are not independent.</b> One cold in a household makes the others more likely to catch it. Seeds in one tray share the same soil and water, so a dry tray can make many fail together.</li>
-      <li><b>More than two outcomes.</b> Group them into two: &ldquo;a six&rdquo; and &ldquo;not a six&rdquo;. This is fine, as long as you count one kind.</li>
+      <li><b>Not a count of successes.</b> The total score on 10 dice is not binomial: it adds up scores from 1 to 6, rather than counting how many trials gave one outcome. A trial with several outcomes is fine if you group them into two, such as &ldquo;a six&rdquo; and &ldquo;not a six&rdquo;, and count one kind.</li>
     </ul>
     <p><b>A context where it is wrong.</b> Count the rainy days in a week, and try {m:B(7, p)}. Rain on one day makes rain the next day more likely, because weather systems last for days, so the days are not independent. And the chance of rain changes with the season, so {m:p} is not the same all year. A binomial model would get the spread of the counts wrong: weeks with no rain and weeks with rain every day would both happen more often than the model says.</p>
     <div class="key">
       <p><b>Key idea:</b> when you are asked to criticise a binomial model, name the condition that fails and say <em>why</em> it fails in this context. &ldquo;The trials are not independent&rdquo; is not enough on its own. &ldquo;People in the same house pass a cold to each other, so the trials are not independent&rdquo; says why.</p>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The 6 people living in one house are tested for a cold, and {m:X} is the number who have one. Why may {m:B(6, p)} be a poor model for {m:X}?</p>
+      <p class="qtext">8 trains run one after another along the same line each morning. {m:X} is the number of them that arrive late. Why may {m:B(8, p)} be a poor model for {m:X}?</p>
       <ul class="options">
-        <li data-correct>People in the same house pass a cold to each other, so the trials are not independent</li>
-        <li data-why="There are exactly 6 people, so the number of trials is fixed.">The number of trials is not fixed</li>
-        <li data-why="Each person has a cold or does not: two outcomes.">There are more than two outcomes for each person</li>
+        <li data-correct>A late train holds up the trains behind it, so whether one is late changes the chance for the next</li>
+        <li data-why="There are exactly 8 trains, so the number of trials is fixed.">The number of trials is not fixed</li>
+        <li data-why="Each train is late or not late: two outcomes.">Each train has more than two outcomes</li>
       </ul>
-      <ol class="ladder"><li>Does one person having a cold change the chance for another?</li><li>Which condition is about one trial affecting another?</li></ol>
-      <div class="solution"><p>A cold spreads within a household, so one person having it makes the others more likely to have it. The trials are not independent.</p></div>
+      <ol class="ladder"><li>If the first train is late, what happens to the trains behind it on the same line?</li><li>Which condition is about one trial affecting another?</li></ol>
+      <div class="solution"><p>Trains on one line queue behind each other, so one late train makes the next ones more likely to be late. The trials are not independent.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A machine packs bags of flour all day. A part wears as the day goes on, so bags packed later are more likely to be underweight. 100 bags from the day are checked. Why may a binomial model for the number underweight be poor?</p>
@@ -819,14 +822,14 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ana says:</b> {m:X sim B(10, 0.3)}, so {m:P(X>=4)=1-P(X<=4)}. What went wrong?</p>
+      <p class="qtext"><b>Ana says:</b> {m:X sim B(12, 0.45)}, so {m:P(X>6)=1-P(X<=5)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The complement of at least 4 is at most 3, so it should be one minus the probability of at most 3</li>
+        <li data-correct>More than 6 does not include 6, so the values left over are 0 to 6: it is one minus the probability of at most 6</li>
         <li data-why="The complement is the right idea, since the cumulative function only gives at most. The slip is where it ends.">She should not use the complement at all</li>
-        <li data-why="Taking away from 1 is right: all the probabilities add up to 1.">She should take it away from 10, not from 1</li>
+        <li data-why="Taking away from 1 is right: all the probabilities add up to 1.">She should take it away from 12, not from 1</li>
       </ul>
-      <ol class="ladder"><li>Which values make up {m:X>=4}? Which are left?</li><li>The values left are 0, 1, 2 and 3.</li></ol>
-      <div class="solution"><p>{m:P(X>=4)=1-P(X<=3)=1-0.649611=0.350389}. Ana&rsquo;s version gives {m:1-P(X<=4)=0.150268}, which is {m:P(X>=5)}.</p></div>
+      <ol class="ladder"><li>Which whole numbers are more than 6? Which are left?</li><li>The values left are 0 up to 6, and 6 is one of them.</li></ol>
+      <div class="solution"><p>{m:P(X>6)=1-P(X<=6)=1-0.739315=0.260685}. Ana&rsquo;s version gives {m:1-P(X<=5)=0.473070}, which is {m:P(X>=6)}: it wrongly counts 6.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> {m:X sim B(9, 0.4)}, so {m:P(X=3)=0.4^3*0.6^6}. What went wrong?</p>
@@ -849,14 +852,14 @@
       <div class="solution"><p>{m:P(3<=X<=7)=P(X<=7)-P(X<=2)=0.7244} to 4 decimal places. Cara&rsquo;s version gives 0.6781, which leaves out {m:X=3}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dev says:</b> 10 cards are dealt from a pack of 52 without putting any back, so the number of hearts is {m:B(10, 0.25)}. What went wrong?</p>
+      <p class="qtext"><b>Dev says:</b> a learner driver practises parking 20 times in one afternoon. She parks well on 40% of her first attempts, so the number of good parks is {m:B(20, 0.4)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The probability of a heart changes as cards are dealt, so the trials are not independent</li>
-        <li data-why="One card in four is a heart at the start, so 0.25 is right for the first card. The problem is that it changes.">The probability of a heart is not 0.25</li>
-        <li data-why="10 cards are dealt, a fixed number of trials.">The number of trials is not fixed</li>
+        <li data-correct>She gets better with practice, so her chance of a good park is not the same on every attempt</li>
+        <li data-why="She makes 20 attempts, a fixed number of trials.">The number of attempts is not fixed</li>
+        <li data-why="Each attempt is a good park or not: two outcomes.">Each attempt has more than two outcomes</li>
       </ul>
-      <ol class="ladder"><li>If the first card is a heart, what is the chance the second is?</li><li>{m:frac(12, 51)}, not {m:frac(13, 52)}.</li></ol>
-      <div class="solution"><p>A pack of 52 is small, so each card dealt changes the chance for the next: {m:frac(13, 52)}, then {m:frac(12, 51)} or {m:frac(13, 51)}. The trials depend on each other.</p></div>
+      <ol class="ladder"><li>Is her twentieth attempt as likely to go well as her first?</li><li>Which condition is about the probability on each trial?</li></ol>
+      <div class="solution"><p>Practice makes later attempts more likely to go well, so {m:p} rises during the afternoon. A binomial model needs the same {m:p} on every trial.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eve says:</b> {m:X sim B(11, 0.6)}, so {m:P(X<5)=P(X<=5)}. What went wrong?</p>
@@ -869,14 +872,14 @@
       <div class="solution"><p>{m:P(X<5)=P(X<=4)=0.0994} to 4 decimal places, not {m:P(X<=5)=0.2465}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Finn says:</b> {m:X sim B(20, 0.35)} has mean 7, so {m:X} will be 7. What went wrong?</p>
+      <p class="qtext"><b>Finn says:</b> {m:X sim B(20, 0.35)} has mean 7, so {m:P(X<=7)} must be one half. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The mean is a long-run average. X can be any whole number from 0 to 20</li>
-        <li data-why="The mean is right: 20 times 0.35 is 7. The slip is what it means.">The mean is not 7</li>
-        <li data-why="A mean can be a value that X takes, as here. The slip is thinking X must equal it.">The mean of a binomial is never a whole number</li>
+        <li data-correct>The mean is a long-run average, not a halfway point: the probability of at most 7 need not be one half</li>
+        <li data-why="The mean is right: 20 times 0.35 is 7. The slip is what he says follows from it.">The mean is not 7</li>
+        <li data-why="At most 7 includes 7. The slip is expecting one half.">He should have used X less than 7</li>
       </ul>
-      <ol class="ladder"><li>What is the probability that {m:X} is exactly 7?</li><li>It is about 0.18, far from certain.</li></ol>
-      <div class="solution"><p>{m:P(X=7)=0.1844} to 4 decimal places, so {m:X} is 7 less than a fifth of the time. The mean, 7, is the average over many repeats.</p></div>
+      <ol class="ladder"><li>Work out {m:P(X<=7)} with the cumulative function.</li><li>Is it close to 0.5?</li></ol>
+      <div class="solution"><p>The cumulative function with {m:n=20}, {m:p=0.35}, up to 7 gives {m:P(X<=7)=0.6010} to 4 decimal places, well above one half. The bar at 7 itself holds 0.1844 of the probability.</p></div>
     </div>
   </div>
 </section>
@@ -892,14 +895,14 @@
       </ul>
       <div class="solution"><p>{m:286*0.2^3*0.8^10=0.245672}, which is 0.2457.</p></div>
     </div>
-    <div class="q" data-answers="0.3567" data-mode="value">
-      <p class="qtext">{m:X sim B(21, 0.65)}. Find {m:P(X>=15)}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>{m:P(X>=15)=1-P(X<=14)}.</li><li>{m:P(X<=14)=0.643305}.</li></ol>
+    <div class="q" data-answers="0.2009" data-mode="value">
+      <p class="qtext">{m:X sim B(21, 0.65)}. Find the probability that {m:X} is at least 16, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>At least 16 is {m:X>=16}. What is its complement?</li><li>{m:P(X<=15)=0.799124}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.2009">That is {m:1-P(X<=15)}, which leaves out 15.</li>
-        <li data-if="0.6433">That is {m:P(X<=14)}. Take it away from 1.</li>
+        <li data-if="0.0924">That is {m:1-P(X<=16)}, which leaves out 16.</li>
+        <li data-if="0.7991">That is {m:P(X<=15)}. Take it away from 1.</li>
       </ul>
-      <div class="solution"><p>{m:1-0.643305=0.356695}, which is 0.3567.</p></div>
+      <div class="solution"><p>{m:P(X>=16)=1-P(X<=15)=1-0.799124=0.200876}, which is 0.2009.</p></div>
     </div>
     <div class="q" data-answers="0.5194" data-mode="value">
       <p class="qtext">{m:X sim B(17, 0.3)}. Find {m:P(2<X<6)}, to 4 decimal places. Type the number only.</p>
@@ -911,7 +914,7 @@
       <div class="solution"><p>{m:P(X<=5)-P(X<=2)=0.596819-0.077385=0.519434}, which is 0.5194.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">A spam filter&rsquo;s model says each of 80 emails is spam with probability 0.05, independently. Find the mean number of spam emails. Type the number only.</p>
+      <p class="qtext">A spam filter&rsquo;s model says each of 80 emails is spam with probability 0.05, independently. Find the mean number of spam emails, exactly. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim B(80, 0.05)}.</li><li>The mean is {m:np}.</li></ol>
       <ul class="wrong">
         <li data-if="1600">That is {m:80/0.05}. The mean is {m:80*0.05}.</li>
@@ -927,7 +930,7 @@
       <div class="solution"><p>{m:P(X<4)=P(X<=3)=0.438514}, which is 0.4385.</p></div>
     </div>
     <div class="q" data-answers="25" data-mode="value">
-      <p class="qtext">{m:X sim B(n, 0.4)} has mean 10. Find {m:n}. Type the number only.</p>
+      <p class="qtext">{m:X sim B(n, 0.4)} has mean 10. Find {m:n}, as a whole number. Type the number only.</p>
       <ol class="ladder"><li>{m:0.4n=10}.</li><li>Divide 10 by 0.4.</li></ol>
       <ul class="wrong">
         <li data-if="4">That is {m:10*0.4}. Divide instead: {m:n=frac(10, 0.4)}.</li>
@@ -1005,13 +1008,13 @@
       </div>
     </div>
     <h3>Question 2 (6 marks)</h3>
-    <p>A test has 16 questions. Each has 5 options, and one option is right. A student guesses every answer at random. {m:X} is the number of right answers.</p>
+    <p>In a game, a spinner lands on gold with probability 0.2 on each spin, independently of the other spins. A player spins it 16 times. {m:X} is the number of golds.</p>
     <div class="q" data-answers="3.2" data-mode="value" data-marks="1">
-      <p class="qtext"><b>(a)</b> [1 mark] Find the mean of {m:X}. Type the number only.</p>
-      <ol class="ladder"><li>{m:X sim B(16, frac(1, 5))}.</li><li>The mean is {m:np}.</li></ol>
+      <p class="qtext"><b>(a)</b> [1 mark] Find the mean of {m:X}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:X sim B(16, 0.2)}.</li><li>The mean is {m:np}.</li></ol>
       <ul class="wrong">
         <li data-if="3">You rounded. The mean is exactly {m:16*0.2=3.2}.</li>
-        <li data-if="80">That is {m:16*5}. The probability of a right guess is {m:frac(1, 5)=0.2}, so the mean is {m:16*0.2}.</li>
+        <li data-if="80">That is {m:16/0.2}. The mean is {m:n} times {m:p}: {m:16*0.2}.</li>
       </ul>
       <div class="solution">
         <p>{m:mu=16*0.2=3.2}.</p>
@@ -1019,7 +1022,7 @@
       </div>
     </div>
     <div class="q" data-answers="0.4019" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that the student gets more right answers than the mean, to 4 decimal places. Type the number only.</p>
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that the player gets more golds than the mean, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>More than 3.2 means at least 4.</li><li>{m:P(X>=4)=1-P(X<=3)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.2018">That is {m:1-P(X<=4)}, which is {m:P(X>=5)}. 4 is more than 3.2, so it counts.</li>
@@ -1031,7 +1034,7 @@
       </div>
     </div>
     <div class="q" data-answers="0.8326" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that the student gets between 2 and 6 right answers, inclusive, to 4 decimal places. Type the number only.</p>
+      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that the player gets between 2 and 6 golds, inclusive, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:P(2<=X<=6)=P(X<=6)-P(X<=1)}.</li><li>{m:P(X<=6)=0.973343} and {m:P(X<=1)=0.140737}.</li></ol>
       <ul class="wrong">
         <li data-if="0.6215">That is {m:P(X<=6)-P(X<=2)}, which leaves out 2. Take away up to 1.</li>
@@ -1055,7 +1058,7 @@
       </div>
     </div>
     <div class="q" data-answers="23" data-mode="value" data-marks="4">
-      <p class="qtext"><b>(b)</b> [4 marks] Find the smallest number of parts in a pack for which the probability that at least one part is faulty is more than 0.75. Type the number only.</p>
+      <p class="qtext"><b>(b)</b> [4 marks] Find the smallest number of parts in a pack for which the probability that at least one part is faulty is more than 0.75, as a whole number. Type the number only.</p>
       <ol class="ladder"><li>At least one faulty has probability {m:1-0.94^n}. You need {m:1-0.94^n>0.75}.</li><li>So {m:0.94^n<0.25}. Try {m:n=22} and {m:n=23}.</li></ol>
       <ul class="wrong">
         <li data-if="22">{m:0.94^22=0.2563}, which is not below 0.25, so 22 parts are not enough.</li>
@@ -1068,7 +1071,7 @@
     <h3>Question 4 (5 marks)</h3>
     <p>A model assumes that each adult in a large town cycles to work with probability 0.35, independently of the others. 32 adults from the town are chosen at random. {m:X} is the number who cycle to work.</p>
     <div class="q" data-answers="11.2" data-mode="value" data-marks="1">
-      <p class="qtext"><b>(a)</b> [1 mark] Find the mean number of adults in the sample who cycle to work. Type the number only.</p>
+      <p class="qtext"><b>(a)</b> [1 mark] Find the mean number of adults in the sample who cycle to work, exactly. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim B(32, 0.35)}.</li><li>The mean is {m:np}.</li></ol>
       <ul class="wrong">
         <li data-if="11">You rounded. The mean is exactly {m:32*0.35=11.2}.</li>
@@ -1090,11 +1093,11 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] The 32 adults are in fact chosen as 8 groups of 4 adults who live in the same house. Explain why the binomial model may not be suitable. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Do adults in one house make their choices independently?</li><li>Name the condition, and say why it fails here.</li></ol>
+      <p class="qtext"><b>(c)</b> [2 marks] In fact, 16 of the adults live in the town centre, close to where they work, and 16 live in villages 15 miles away. Explain why the binomial model may not be suitable. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is an adult who lives 15 miles from work as likely to cycle as one who lives close by?</li><li>Name the condition, and say why it fails here.</li></ol>
       <div class="solution">
-        <p>Adults in the same house may travel together, or share bikes, so whether one cycles affects whether another does. The 32 trials are then not independent.</p>
-        <ul class="markscheme"><li><b>B1</b> for &ldquo;the trials are not independent&rdquo;</li><li><b>B1</b> for a reason in context, such as adults in one house travelling together</li></ul>
+        <p>Adults who live close to work are more likely to cycle than adults 15 miles away, so the probability of cycling is not the same, 0.35, for every adult in the sample.</p>
+        <ul class="markscheme"><li><b>B1</b> for &ldquo;the probability is not the same for every adult&rdquo;</li><li><b>B1</b> for a reason in context, such as distance from work changing the chance of cycling</li></ul>
       </div>
     </div>
   </div>
@@ -1108,7 +1111,7 @@
       <li><b>Why the probabilities add up to 1.</b> The terms {m:nCr(n, x)p^x(1-p)^(n-x)} are the terms of the binomial expansion of {m:(p+(1-p))^n}. That is {m:1^n=1}. This is where the distribution gets its name.</li>
       <li><b>Why {m:P(X<x)=P(X<=x-1)}.</b> {m:X} is a count, so it is a whole number. The whole numbers less than {m:x} are the ones up to {m:x-1}.</li>
       <li><b>Why the complement works.</b> Every value of {m:X} is either at most {m:x-1} or at least {m:x}, never both. So {m:P(X<=x-1)+P(X>=x)=1}.</li>
-      <li><b>Why the mean is {m:np}.</b> Think of each trial as scoring 1 for a success and 0 for a failure. One trial scores 1 with probability {m:p}, so its average score is {m:1*p+0*(1-p)=p}. {m:X} is the total score of {m:n} trials, so its average is {m:n} lots of {m:p}: {m:np}.</li>
+      <li><b>Why the mean is {m:np}.</b> Think of each trial as scoring 1 for a success and 0 for a failure. One trial scores 1 with probability {m:p}, so its average score is {m:1*p+0*(1-p)=p}. {m:X} is the total score of {m:n} trials. The average of a total is the total of the averages (over many repeats, every trial&rsquo;s scores add into the total), so the average of {m:X} is {m:n} lots of {m:p}: {m:np}.</li>
       <li><b>Why independence matters.</b> The formula multiplies the probabilities of the trials. You can only multiply like that when one trial does not change the others.</li>
     </ul>
     <h2>Common traps</h2>
