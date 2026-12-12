@@ -335,25 +335,26 @@ test('warm-up and recap answers are worked out again, and each wrong answer is a
 });
 
 test('lesson 1: every value of e^(i theta) is worked out from cos and sin, and each slip is a real one', () => {
-  complexCase('Write {m:e^(i frac(3pi, 2))} in the form', unit(3 * PI / 2), [{ value: 'i', z: unit(PI / 2) }]);
+  complexCase('Write {m:e^(-i pi)} in the form', unit(-PI), [{ value: '1', z: unit(0) }]);
   complexCase('Write {m:e^(i frac(pi, 6))} in the form', unit(PI / 6), [{ value: '1/2+sqrt(3)i/2', z: c(Math.sin(PI / 6), Math.cos(PI / 6)), name: 'cosSwap' }]);
   complexCase('Write {m:e^(-i frac(pi, 3))} in the form', unit(-PI / 3), [{ value: '1/2+sqrt(3)i/2', z: unit(PI / 3), name: 'sign' }]);
   complexCase('Write {m:e^(i frac(5pi, 4))} in the form', unit(5 * PI / 4), [
     { value: 'sqrt(2)/2+sqrt(2)i/2', z: unit(PI / 4), name: 'quarter' },
     { value: '-sqrt(2)/2+sqrt(2)i/2', z: c(Math.cos(5 * PI / 4), -Math.sin(5 * PI / 4)), name: 'sign' },
   ]);
-  complexCase('Work out {m:e^(i pi)+1}', add(unit(PI), c(1)), [{ value: '2', z: add(c(1), c(1)) }]);
+  // e^(i pi) taken as 1 gives 1 - 1 = 0
+  complexCase('Work out {m:1-e^(i pi)}', sub(c(1), unit(PI)), [{ value: '0', z: sub(c(1), c(1)) }]);
   noProblems();
 });
 
 test('lesson 2: every exponential form is worked out from the number, and each slip is a real one', () => {
-  const sqrtThreePlusI = c(SQRT3, 1);
-  polarCase('{m:z=sqrt(3)+i}. Write', sqrtThreePlusI, [rt('(2, pi/3)', 'upside', 2, upsideDown(sqrtThreePlusI)), rt('(4, pi/6)', 'r2', 4)]);
+  const threeRootThreePlusThreeI = c(3 * SQRT3, 3);
+  polarCase('{m:z=3sqrt(3)+3i}. Write', threeRootThreePlusThreeI, [rt('(6, pi/3)', 'upside', 6, upsideDown(threeRootThreePlusThreeI)), rt('(36, pi/6)', 'r2', 36)]);
   const minus3 = c(-3, 3);
   polarCase('{m:z=-3+3i}. Write', minus3, [rt('(3sqrt(2), pi/4)', 'acute', 3 * SQRT2, acute(minus3)), rt('(3sqrt(2), -pi/4)', 'calculator', 3 * SQRT2, calculator(minus3)), rt('(6, 3pi/4)', 'anything', 3 + 3)]);
   polarCase('{m:z=-4}. Write', c(-4), [rt('(4, -pi)', 'turn', 4, -PI), rt('(4, 0)', 'anything', 4, 0)]);
-  const onePlus = c(1, -1);
-  polarCase('{m:z=1-i}. Write', onePlus, [rt('(sqrt(2), -pi/4)', 'turn', SQRT2, polar(onePlus).theta), rt('(sqrt(2), pi/4)', 'sign', SQRT2, -polar(onePlus).theta)]);
+  const onePlus = c(2, -2);
+  polarCase('{m:z=2-2i}. Write', onePlus, [rt('(2sqrt(2), -pi/4)', 'turn', 2 * SQRT2, polar(onePlus).theta), rt('(2sqrt(2), pi/4)', 'sign', 2 * SQRT2, -polar(onePlus).theta)]);
   // the figure: read the point back from the picture, not from the page text
   const [figurePoint] = [...FIGURES['complex-exponential-form-find-form']().matchAll(/class="argand-point" data-z="(-?[\d.]+),(-?[\d.]+)"/g)].map((match) => c(Number(match[1]), Number(match[2])));
   assert.ok(same(figurePoint, c(-2, -2)));
@@ -392,8 +393,8 @@ test('lesson 3: every product, quotient, reciprocal and conjugate is worked out 
 });
 
 test('lesson 4: every sum, difference and quotient of exponentials is worked out, and each slip is a real one', () => {
-  complexCase('Work out {m:e^(i frac(pi, 3))+e^(-i frac(pi, 3))}', add(unit(PI / 3), unit(-PI / 3)), [{ value: '1/2', z: c(Math.cos(PI / 3)) }, { value: 'sqrt(3)i', z: sub(unit(PI / 3), unit(-PI / 3)) }]);
-  complexCase('Work out {m:e^(i frac(pi, 6))-e^(-i frac(pi, 6))}', sub(unit(PI / 6), unit(-PI / 6)), [{ value: '1', z: c(2 * Math.sin(PI / 6)) }, { value: 'sqrt(3)', z: add(unit(PI / 6), unit(-PI / 6)) }]);
+  complexCase('Work out {m:e^(i frac(3pi, 4))+e^(-i frac(3pi, 4))}', add(unit(3 * PI / 4), unit(-3 * PI / 4)), [{ value: '-sqrt(2)/2', z: c(Math.cos(3 * PI / 4)) }, { value: 'sqrt(2)i', z: sub(unit(3 * PI / 4), unit(-3 * PI / 4)) }]);
+  complexCase('Work out {m:e^(i frac(5pi, 4))-e^(-i frac(5pi, 4))}', sub(unit(5 * PI / 4), unit(-5 * PI / 4)), [{ value: '-sqrt(2)', z: add(unit(5 * PI / 4), unit(-5 * PI / 4)) }, { value: 'sqrt(2)i', z: neg(sub(unit(5 * PI / 4), unit(-5 * PI / 4))) }]);
   complexCase('Work out {m:frac(e^(i pi)+e^(-i pi), 2)}', div(add(unit(PI), unit(-PI)), c(2)), [{ value: '1', z: c(1) }]);
   const difference = sub(unit(PI / 2), unit(-PI / 2));
   complexCase('Work out {m:frac(e^(i frac(pi, 2))-e^(-i frac(pi, 2)), 2i)}', div(difference, c(0, 2)), [{ value: 'i', z: div(difference, c(2)) }, { value: '2', z: div(difference, c(0, 1)) }]);
@@ -402,16 +403,17 @@ test('lesson 4: every sum, difference and quotient of exponentials is worked out
 
 test('lesson 5: every complex power, sum and square is worked out, and each slip is a real one', () => {
   const ln = Math.log;
-  complexCase('Write {m:e^(ln 2+i frac(pi, 2))} in the form', exponential(c(ln(2), PI / 2)), [{ value: '2', z: c(Math.exp(ln(2))) }, { value: 'i', z: unit(PI / 2) }]);
+  complexCase('Write {m:e^(ln 4-i frac(pi, 2))} in the form', exponential(c(ln(4), -PI / 2)), [{ value: '4', z: c(4) }, { value: '-i', z: unit(-PI / 2) }, { value: '4i', z: c(0, 4) }]);
   complexCase('Write {m:e^(ln 3-i frac(pi, 3))} in the form', exponential(c(ln(3), -PI / 3)), [{ value: '3/2+3sqrt(3)i/2', z: fromPolar(3, PI / 3) }, { value: '1/2-sqrt(3)i/2', z: unit(-PI / 3) }]);
   const onePlusThird = add(c(1), unit(PI / 3));
   polarCase('Write {m:1+e^(i frac(pi, 3))} in exponential form', onePlusThird, [rt('(2, pi/6)', 'addModuli', 2, PI / 6), rt('(sqrt(3), pi/3)', 'anything', SQRT3, PI / 3)]);
   const onePlusMinusHalf = add(c(1), unit(-PI / 2));
   polarCase('Write {m:1+e^(-i frac(pi, 2))} in exponential form', onePlusMinusHalf, [rt('(2, -pi/4)', 'addModuli', 2, -PI / 4), rt('(sqrt(2), -pi/2)', 'anything', SQRT2, -PI / 2)]);
   complexCase('Simplify {m:e^(i frac(2pi, 3))+e^(i frac(pi, 3))}', add(unit(2 * PI / 3), unit(PI / 3)), [{ value: 'sqrt(3)', z: c(2 * Math.cos(PI / 6)) }, { value: 'i', z: c(0, 2 * Math.cos(PI / 3)) }]);
-  const cosine = 3 / 5;
-  const sine = 4 / 5;
-  complexCase('{m:cos theta=frac(3, 5)} and {m:sin theta=frac(4, 5)}. Find', mul(c(cosine, sine), c(cosine, sine)), [{ value: '9/25+16i/25', z: c(cosine * cosine, sine * sine) }, { value: '-7/25+12i/25', z: c(cosine * cosine - sine * sine, cosine * sine) }]);
+  const cosine = 5 / 13;
+  const sine = 12 / 13;
+  complexCase('{m:cos theta=frac(5, 13)} and {m:sin theta=frac(12, 13)}. Write {m:w=e^(2i theta)}', mul(c(cosine, sine), c(cosine, sine)), [{ value: '25/169+144i/169', z: c(cosine * cosine, sine * sine) }, { value: '-119/169+60i/169', z: c(cosine * cosine - sine * sine, cosine * sine) }]);
+  assert.ok(near(mul(c(cosine, sine), c(cosine, sine)).re, -119 / 169) && near(mul(c(cosine, sine), c(cosine, sine)).im, 120 / 169));
   // the double-angle values the page states: cos 2theta = -7/25, sin 2theta = 24/25, for the angle with cos 3/5 and sin 4/5
   const theta = Math.atan2(4, 3);
   assert.ok(near(Math.cos(2 * theta), -7 / 25) && near(Math.sin(2 * theta), 24 / 25));
@@ -452,23 +454,23 @@ test('the exam parts are worked out from the numbers', () => {
   polarCase('(b) [3 marks] {m:w=1-i}', w, [rt('(sqrt(2), pi/4)', 'sign', SQRT2, PI / 4), rt('(2, -pi/4)', 'r2', 2)]);
   polarCase('(c) [3 marks] Find {m:zw}', mul(z, w), [rt('(2sqrt(2), 7pi/12)', 'sign', 2 * SQRT2, PI / 3 + PI / 4), rt('(2+sqrt(2), pi/12)', 'addModuli', 2 + SQRT2, PI / 12)]);
   polarCase('(d) [3 marks] Find {m:frac(z, w)}', div(z, w), [rt('(sqrt(2), pi/12)', 'sign', SQRT2, PI / 3 - PI / 4), rt('(2sqrt(2), 7pi/12)', 'multipliedModuli', 2 * SQRT2, 7 * PI / 12)]);
-  // question 2: z = 1 + e^(i 2pi/3)
-  const oneAndTwoThirds = add(c(1), unit(2 * PI / 3));
-  polarCase('(b) [2 marks] Find {m:abs(z)} when', oneAndTwoThirds, [rt('2', 'anything', 2), rt('-1', 'anything', 2 * Math.cos(2 * PI / 3))]);
-  polarCase('(c) [3 marks] Find {m:"arg"~z} when', oneAndTwoThirds, [rt('2pi/3', 'anything', undefined, 2 * PI / 3)]);
-  complexCase('(d) [3 marks] Write {m:z} in the form', oneAndTwoThirds, [{ value: '-1/2+sqrt(3)i/2', z: unit(2 * PI / 3) }]);
-  // question 3: z^2 - 2 sqrt(3) z + 4 = 0
-  const rootPlus = c(SQRT3, 1);
-  const rootMinus = c(SQRT3, -1);
-  for (const root of [rootPlus, rootMinus]) assert.ok(same(add(sub(mul(root, root), scale(2 * SQRT3, root)), c(4)), c(0), 1e-9), 'both numbers solve the equation');
-  complexCase('(a) [3 marks] The equation', rootPlus, [{ value: 'sqrt(3)-i', z: rootMinus }, { value: '2sqrt(3)+2i', z: c(2 * SQRT3, 2) }]);
-  polarCase('(b) [2 marks] Write the root', rootPlus, [rt('(2, pi/3)', 'upside', 2, upsideDown(rootPlus)), rt('(4, pi/6)', 'r2', 4)]);
-  polarCase('(c) [3 marks] The coefficients are real', rootMinus, [rt('(2, pi/6)', 'sign', 2, PI / 6), rt('(2, 5pi/6)', 'mirror', 2, polar(neg(conj(rootPlus))).theta)]);
+  // question 2: z = 1 + e^(-i pi/3)
+  const oneAndMinusThird = add(c(1), unit(-PI / 3));
+  polarCase('(b) [2 marks] Find {m:abs(z)} when', oneAndMinusThird, [rt('2', 'anything', 2), rt('1', 'anything', 2 * Math.cos(-PI / 3))]);
+  polarCase('(c) [3 marks] Find {m:"arg"~z} when', oneAndMinusThird, [rt('-pi/3', 'anything', undefined, -PI / 3)]);
+  complexCase('(d) [3 marks] Write {m:z} in the form', oneAndMinusThird, [{ value: '1/2-sqrt(3)i/2', z: unit(-PI / 3) }]);
+  // question 3: z^2 - 6z + 12 = 0
+  const rootPlus = c(3, SQRT3);
+  const rootMinus = c(3, -SQRT3);
+  for (const root of [rootPlus, rootMinus]) assert.ok(same(add(sub(mul(root, root), scale(6, root)), c(12)), c(0), 1e-9), 'both numbers solve the equation');
+  complexCase('(a) [3 marks] The equation', rootPlus, [{ value: '3-sqrt(3)i', z: rootMinus }, { value: '6+2sqrt(3)i', z: c(6, 2 * SQRT3) }]);
+  polarCase('(b) [2 marks] Write the root', rootPlus, [rt('(2sqrt(3), pi/3)', 'upside', 2 * SQRT3, upsideDown(rootPlus)), rt('(12, pi/6)', 'r2', 12)]);
+  polarCase('(c) [3 marks] The coefficients are real', rootMinus, [rt('(2sqrt(3), pi/6)', 'sign', 2 * SQRT3, PI / 6), rt('(2sqrt(3), 5pi/6)', 'mirror', 2 * SQRT3, polar(neg(conj(rootPlus))).theta)]);
   complexCase('(d) [3 marks] Use the exponential forms', mul(rootPlus, rootMinus), [{ value: '1', z: c(1) }, { value: '0', z: c(0) }]);
   // question 4
-  const root1 = unit(PI / 4);
-  const root2 = unit(-PI / 4);
-  complexCase('(b) [3 marks] Work out {m:frac(e^(i frac(pi, 4))-e^(-i frac(pi, 4)), 2i)}', div(sub(root1, root2), c(0, 2)), [{ value: 'sqrt(2)', z: div(sub(root1, root2), c(0, 1)) }, { value: 'sqrt(2)i/2', z: div(sub(root1, root2), c(2)) }]);
+  const root1 = unit(5 * PI / 6);
+  const root2 = unit(-5 * PI / 6);
+  complexCase('(b) [3 marks] Work out {m:frac(e^(i frac(5pi, 6))-e^(-i frac(5pi, 6)), 2i)}', div(sub(root1, root2), c(0, 2)), [{ value: '1', z: div(sub(root1, root2), c(0, 1)) }, { value: 'i/2', z: div(sub(root1, root2), c(2)) }]);
   const unitZ = unit(2 * PI / 3);
   complexCase('(c) [3 marks] {m:z=e^(i frac(2pi, 3))}', add(unitZ, div(c(1), unitZ)), [{ value: '1', z: c(2 * Math.cos(PI / 3)) }, { value: '-1/2', z: c(Math.cos(2 * PI / 3)) }]);
   complexCase('(d) [2 marks] With the same {m:z}', sub(unitZ, div(c(1), unitZ)), [{ value: 'sqrt(3)', z: c(2 * Math.sin(2 * PI / 3)) }, { value: '-sqrt(3)i', z: neg(sub(unitZ, div(c(1), unitZ))) }]);
@@ -527,9 +529,9 @@ test('the unit circle figure and the choose-a-point figure show what the page sa
   const [pointA, pointB, pointC, pointD] = points;
   for (const point of points) assert.ok(near(polar(point).r, 1, 1e-6), 'every point is on the unit circle');
   assert.ok(near(polar(pointA).theta, PI / 6, 1e-6) && near(polar(pointB).theta, 5 * PI / 6, 1e-6) && near(polar(pointC).theta, -5 * PI / 6, 1e-6) && near(polar(pointD).theta, -PI / 6, 1e-6));
-  const question = find('Which labelled point is {m:e^(i frac(5pi, 6))}');
-  assert.ok(question.block.includes('<li data-correct>B</li>'), 'the answer is B, the point at 5 pi over 6');
-  assert.ok(same(pointB, unit(5 * PI / 6), 1e-6));
+  const question = find('Which labelled point is {m:e^(-i frac(5pi, 6))}');
+  assert.ok(question.block.includes('<li data-correct>C</li>'), 'the answer is C, the point at minus 5 pi over 6');
+  assert.ok(same(pointC, unit(-5 * PI / 6), 1e-6));
 });
 
 test('the spot-the-mistake claims are true, and the corrected answers are right', () => {
@@ -538,16 +540,16 @@ test('the spot-the-mistake claims are true, and the corrected answers are right'
   // Cara: -2 e^(i pi/3) has modulus 2 and argument -2pi/3
   const cara = mul(c(-2), unit(PI / 3));
   assert.ok(near(polar(cara).r, 2) && near(polar(cara).theta, -2 * PI / 3) && near(PI / 3 + PI - TURN, -2 * PI / 3));
-  // Dev: 2e^(i pi/3) * 3e^(i pi/6) = 6e^(i pi/2) = 6i
-  const dev = mul(fromPolar(2, PI / 3), fromPolar(3, PI / 6));
-  assert.ok(same(dev, c(0, 6), 1e-9) && !near(PI * PI / 18, PI / 2));
+  // Dev: 4e^(i pi/4) * 2e^(i pi/2) = 8e^(i 3pi/4), not 8e^(i pi^2/8)
+  const dev = mul(fromPolar(4, PI / 4), fromPolar(2, PI / 2));
+  assert.ok(same(dev, fromPolar(8, 3 * PI / 4), 1e-9) && !near(PI * PI / 8, 3 * PI / 4));
   // Eve: the wrong working gives sqrt(cos^2 - sin^2), which is not 1 (for example at 0.3 radians), and the right one is 1
   assert.ok(!near(Math.sqrt(Math.cos(0.6)), 1) && near(Math.sqrt(Math.cos(0.3) ** 2 + Math.sin(0.3) ** 2), 1));
   // Fay: 1/z for z = 2e^(i pi/4) is (1/2)e^(-i pi/4), not (1/2)e^(i pi/4)
   const fay = div(c(1), fromPolar(2, PI / 4));
   assert.ok(same(fay, fromPolar(0.5, -PI / 4), 1e-9) && !same(fay, fromPolar(0.5, PI / 4), 1e-9));
-  // Gus: |1 + i| = sqrt(2), not 2
-  assert.ok(near(polar(add(c(1), unit(PI / 2))).r, SQRT2));
+  // Gus: |e^(i pi/2) + e^(-i pi/2)| = |i + (-i)| = 0, not 1 + 1 = 2
+  assert.ok(same(unit(PI / 2), I) && same(unit(-PI / 2), c(0, -1)) && near(polar(add(unit(PI / 2), unit(-PI / 2))).r, 0));
 });
 
 test('the written proofs and the identities they prove are true', () => {
@@ -572,6 +574,8 @@ test('the written proofs and the identities they prove are true', () => {
   const zw = mul(c(1, SQRT3), c(1, -1));
   assert.ok(near(zw.re, 1 + SQRT3) && near(zw.im, SQRT3 - 1) && near(zw.re, 2 * SQRT2 * Math.cos(PI / 12)));
   // the worked examples of lesson 5
+  assert.ok(same(add(c(1), unit(2 * PI / 3)), unit(PI / 3), 1e-9) && near(2 * Math.cos(PI / 3), 1));
+  assert.ok(same(exponential(c(2, PI)), c(-(Math.E ** 2)), 1e-9));
   assert.ok(same(exponential(c(Math.log(3), PI)), c(-3), 1e-9));
   assert.ok(same(add(unit(5 * PI / 6), unit(PI / 6)), I, 1e-9));
   assert.ok(near(polar(add(c(1), unit(PI / 2))).r, SQRT2) && near(polar(add(c(1), unit(PI / 2))).theta, PI / 4));
@@ -612,7 +616,7 @@ test('every equation written in the page is true, with the rounding the page sho
   let checked = 0;
   for (const expression of mathOf(SOURCE)) {
     // the deliberately wrong workings on the page: slips quoted in wrong-answer messages (i^2=1, e^(i pi)=1) and in the spot-the-mistake questions
-    if (expression === 'i^2=1' || expression === 'e^(i pi)=1' || expression.includes('=0+1=1') || expression.includes('frac(pi^2, 18)') || expression.includes('sqrt(cos^2 theta-sin^2 theta)') || expression.includes('abs(1)+abs(')) continue;
+    if (expression === 'i^2=1' || expression === 'e^(i pi)=1' || expression.includes('=0+1=1') || expression.includes('frac(pi^2, 8)') || expression.includes('sqrt(cos^2 theta-sin^2 theta)') || expression.includes('abs(e^(i frac(pi, 2)))+abs(')) continue;
     const sides = expression.split('=').map((side) => side.trim()).filter((side) => side !== '');
     const read = sides.map((side) => ({ side, value: /[<>"]/.test(side) ? undefined : tryEvaluate(side) })).filter((entry) => entry.value !== undefined);
     for (let at = 1; at < read.length; at += 1) {

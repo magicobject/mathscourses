@@ -26,8 +26,8 @@ async function answer(page: Page, question: ReturnType<Page['locator']>, typed: 
 
 // z = 1 + i, z^6 in the principal range: 8e^(-i pi/2)
 const SIXTH_POWER = '.q[data-answers="(8, -pi/2)"]';
-// the real part of (c + i s)^3, typed as an expression
-const REAL_PART = '.q[data-answers="c^3-3cs^2"]';
+// the real part of (c + i s)^5, typed as an expression
+const REAL_PART = '.q[data-answers="c^5-10c^3s^2+5cs^4"]';
 
 test.describe('the de Moivre page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
@@ -55,10 +55,10 @@ test.describe('the de Moivre page marks answers as it promises', () => {
 
   test('an expression answer is marked right, and a slip gets its own message', async ({ page }) => {
     const q = page.locator(REAL_PART).first();
-    await answer(page, q, 'c^3+3cs^2');
+    await answer(page, q, 'c^5+10c^3s^2+5cs^4');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('You used');
-    await answer(page, q, 'c^3-3cs^2');
+    await answer(page, q, 'c^5-10c^3s^2+5cs^4');
     await expect(q).toHaveClass(/q-correct/);
   });
 

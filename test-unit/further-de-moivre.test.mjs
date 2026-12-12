@@ -417,7 +417,8 @@ test('lesson 2: every power of a complex number is worked out by multiplying out
   polarCase('{m:z=1+i}. Find {m:z^6}', powerOf(onePlusI, 6), [rt('(8, 3pi/2)', 'turn', 8, 3 * PI / 2), rt('(6sqrt(2), -pi/2)', 'modulusMultiplied', 6 * SQRT2, -PI / 2)]);
   const rootThree = c(SQRT3, 1);
   polarCase('{m:z=sqrt(3)+i}. Find {m:z^4}', powerOf(rootThree, 4), [rt('(8, 2pi/3)', 'modulusMultiplied', 8, 2 * PI / 3), rt('(16, pi/6)', 'argumentKept', 16, PI / 6)]);
-  complexCase('Find {m:(1+i)^4}', powerOf(onePlusI, 4), [{ value: '4', z: c(4), name: 'half' }]);
+  complexCase('Find {m:(1-i)^6}', powerOf(c(1, -1), 6), [{ value: '-8i', z: powerOf(c(1, 1), 6).re === 0 ? c(0, -8) : c(0), name: 'sign' }]);
+  assert.ok(same(powerOf(c(1, 1), 4), c(-4)), 'the worked example (1 + i)^4 is -4');
   complexCase('Find {m:(sqrt(3)+i)^6}', powerOf(rootThree, 6), [{ value: '64', z: c(64), name: 'sign' }, { value: '-12', z: c(-12), name: 'modulusMultiplied' }]);
   const oneMinusI = c(1, -1);
   complexCase('Find {m:(1-i)^5}', powerOf(oneMinusI, 5), [{ value: '-4-4i', z: fromPolar(SQRT2 ** 5, 5 * PI / 4), name: 'sign' }]);
@@ -445,39 +446,58 @@ test('lesson 3: every multiple-angle expression is the function it is for, and e
     assert.ok(near(cube.re, cos(theta) ** 3 - 3 * cos(theta) * sin(theta) ** 2) && near(cube.im, 3 * cos(theta) ** 2 * sin(theta) - sin(theta) ** 3));
     assert.ok(near(cube.re, cos(3 * theta)) && near(cube.im, sin(3 * theta)));
   }
-  exactCase('Find the real part of {m:(c+i s)^3}', (theta) => cos(theta) ** 3 - 3 * cos(theta) * sin(theta) ** 2, [
-    { value: 'c^3+3cs^2', gives: (theta) => cos(theta) ** 3 + 3 * cos(theta) * sin(theta) ** 2 },
-    { value: 'c^3-3c^2s', gives: (theta) => cos(theta) ** 3 - 3 * cos(theta) ** 2 * sin(theta) },
+  const reParts = { 5: (c0, s0) => c0 ** 5 - 10 * c0 ** 3 * s0 ** 2 + 5 * c0 * s0 ** 4, 6: (c0, s0) => c0 ** 6 - 15 * c0 ** 4 * s0 ** 2 + 15 * c0 ** 2 * s0 ** 4 - s0 ** 6 };
+  const imParts = { 5: (c0, s0) => 5 * c0 ** 4 * s0 - 10 * c0 ** 2 * s0 ** 3 + s0 ** 5, 6: (c0, s0) => 6 * c0 ** 5 * s0 - 20 * c0 ** 3 * s0 ** 3 + 6 * c0 * s0 ** 5 };
+  // the real and imaginary parts of (c + i s)^5 and ^6, found by multiplying out, are the ones the page writes
+  for (const theta of THETAS) for (const n of [5, 6]) {
+    const power = powerOf(c(cos(theta), sin(theta)), n);
+    assert.ok(near(power.re, reParts[n](cos(theta), sin(theta))) && near(power.im, imParts[n](cos(theta), sin(theta))), `parts of (c+is)^${n}`);
+    assert.ok(near(power.re, cos(n * theta)) && near(power.im, sin(n * theta)));
+  }
+  exactCase('Find the real part of {m:(c+i s)^5}', (theta) => reParts[5](cos(theta), sin(theta)), [
+    { value: 'c^5+10c^3s^2+5cs^4', gives: (theta) => cos(theta) ** 5 + 10 * cos(theta) ** 3 * sin(theta) ** 2 + 5 * cos(theta) * sin(theta) ** 4 },
+    { value: 'c^5-10c^3s^2-5cs^4', gives: (theta) => cos(theta) ** 5 - 10 * cos(theta) ** 3 * sin(theta) ** 2 - 5 * cos(theta) * sin(theta) ** 4 },
   ]);
-  exactCase('Find the imaginary part of {m:(c+i s)^3}', (theta) => 3 * cos(theta) ** 2 * sin(theta) - sin(theta) ** 3, [
-    { value: '3c^2s+s^3', gives: (theta) => 3 * cos(theta) ** 2 * sin(theta) + sin(theta) ** 3 },
+  exactCase('Find the imaginary part of {m:(c+i s)^5}', (theta) => imParts[5](cos(theta), sin(theta)), [
+    { value: '5c^4s+10c^2s^3+s^5', gives: (theta) => 5 * cos(theta) ** 4 * sin(theta) + 10 * cos(theta) ** 2 * sin(theta) ** 3 + sin(theta) ** 5 },
+    { value: '5c^4s-10c^2s^3-s^5', gives: (theta) => 5 * cos(theta) ** 4 * sin(theta) - 10 * cos(theta) ** 2 * sin(theta) ** 3 - sin(theta) ** 5 },
   ]);
-  exactCase('to write {m:cos 3theta} in terms of {m:c} only', (theta) => cos(3 * theta), [
-    { value: '-2c^3+3c', gives: (theta) => cos(theta) ** 3 - 3 * cos(theta) * (cos(theta) ** 2 - 1) },
+  exactCase('Find the real part of {m:(c+i s)^6}', (theta) => reParts[6](cos(theta), sin(theta)), [
+    { value: 'c^6-15c^4s^2+15c^2s^4+s^6', gives: (theta) => reParts[6](cos(theta), sin(theta)) + 2 * sin(theta) ** 6 },
+    { value: 'c^6+15c^4s^2+15c^2s^4+s^6', gives: (theta) => cos(theta) ** 6 + 15 * cos(theta) ** 4 * sin(theta) ** 2 + 15 * cos(theta) ** 2 * sin(theta) ** 4 + sin(theta) ** 6 },
   ]);
-  exactCase('to write {m:sin 3theta} in terms of {m:s} only', (theta) => sin(3 * theta), [
-    { value: '3s-3s^3', gives: (theta) => 3 * (1 - sin(theta) ** 2) * sin(theta) },
+  exactCase('Find the imaginary part of {m:(c+i s)^6}', (theta) => imParts[6](cos(theta), sin(theta)), [
+    { value: '6c^5s+20c^3s^3+6cs^5', gives: (theta) => 6 * cos(theta) ** 5 * sin(theta) + 20 * cos(theta) ** 3 * sin(theta) ** 3 + 6 * cos(theta) * sin(theta) ** 5 },
+    { value: '6c^5s-20c^3s^3-6cs^5', gives: (theta) => 6 * cos(theta) ** 5 * sin(theta) - 20 * cos(theta) ** 3 * sin(theta) ** 3 - 6 * cos(theta) * sin(theta) ** 5 },
   ]);
-  exactCase('Write {m:cos 4theta} in terms of {m:c} only', (theta) => cos(4 * theta), [
-    { value: '6c^4-6c^2+1', gives: (theta) => cos(theta) ** 4 - 6 * cos(theta) ** 2 * (1 - cos(theta) ** 2) + (1 - cos(theta) ** 4) },
+  exactCase('Write {m:cos 6theta} in terms of {m:c} only', (theta) => cos(6 * theta), [
+    { value: '32c^6-45c^4+15c^2-1', gives: (theta) => cos(theta) ** 6 - 15 * cos(theta) ** 4 * (1 - cos(theta) ** 2) + 15 * cos(theta) ** 2 * (1 - cos(theta) ** 2) ** 2 - (1 - cos(theta) ** 6) },
   ]);
-  exactCase('Find {m:sin 4theta} in terms of {m:s} and {m:c}', (theta) => sin(4 * theta), [
-    { value: '4sc^3+4s^3c', gives: (theta) => 4 * cos(theta) ** 3 * sin(theta) + 4 * cos(theta) * sin(theta) ** 3 },
+  const tanOf = Math.tan;
+  exactCase('Write {m:tan 4theta} in terms of {m:t}', (theta) => tanOf(4 * theta), [
+    { value: '(4t+4t^3)/(1+6t^2+t^4)', gives: (theta) => (4 * tanOf(theta) + 4 * tanOf(theta) ** 3) / (1 + 6 * tanOf(theta) ** 2 + tanOf(theta) ** 4) },
+    { value: '(4t-4t^3)/(1-6t^2)', gives: (theta) => (4 * tanOf(theta) - 4 * tanOf(theta) ** 3) / (1 - 6 * tanOf(theta) ** 2) },
   ]);
-  exactCase('Write {m:tan 3theta} in terms of {m:t}', (theta) => Math.tan(3 * theta), [
-    { value: '(3t+t^3)/(1+3t^2)', gives: (theta) => (3 * Math.tan(theta) + Math.tan(theta) ** 3) / (1 + 3 * Math.tan(theta) ** 2) },
-    { value: '(3t-t^3)/(3t^2-1)', gives: (theta) => (3 * Math.tan(theta) - Math.tan(theta) ** 3) / (3 * Math.tan(theta) ** 2 - 1) },
+  exactCase('Write {m:tan 5theta} in terms of {m:t}', (theta) => tanOf(5 * theta), [
+    { value: '(5t+10t^3+t^5)/(1+10t^2+5t^4)', gives: (theta) => (5 * tanOf(theta) + 10 * tanOf(theta) ** 3 + tanOf(theta) ** 5) / (1 + 10 * tanOf(theta) ** 2 + 5 * tanOf(theta) ** 4) },
+    { value: '(5t-10t^3+t^5)/(1-10t^2)', gives: (theta) => (5 * tanOf(theta) - 10 * tanOf(theta) ** 3 + tanOf(theta) ** 5) / (1 - 10 * tanOf(theta) ** 2) },
   ]);
+  // the faded example: cos 4 theta in s only
+  for (const theta of THETAS) assert.ok(near(cos(4 * theta), 8 * sin(theta) ** 4 - 8 * sin(theta) ** 2 + 1) && near(cos(4 * theta), (1 - sin(theta) ** 2) ** 2 - 6 * (1 - sin(theta) ** 2) * sin(theta) ** 2 + sin(theta) ** 4));
   // cos 5 theta = 16 c^5 - a c^3 + 5 c: a is 20, and the coefficient before substituting is 10
   numberCase('{m:cos 5theta=16c^5-a c^3+5c}', 20, [10]);
   for (const theta of THETAS) assert.ok(near(cos(5 * theta), 16 * cos(theta) ** 5 - 20 * cos(theta) ** 3 + 5 * cos(theta)));
   const binomial = (n, k) => { let value = 1; for (let step = 1; step <= k; step += 1) value = (value * (n - k + step)) / step; return value; };
-  numberCase('Find the coefficient of {m:c^2 s^2}', -binomial(4, 2), [binomial(4, 2)]);
+  numberCase('Find the coefficient of {m:c^3 s^4}', binomial(7, 4), [-binomial(7, 4)]);
+  // (c + i s)^7 has c^3 s^4 with the coefficient 35, from multiplying out
+  for (const theta of THETAS) assert.ok(near(powerOf(c(cos(theta), sin(theta)), 7).re, cos(theta) ** 7 - 21 * cos(theta) ** 5 * sin(theta) ** 2 + 35 * cos(theta) ** 3 * sin(theta) ** 4 - 7 * cos(theta) * sin(theta) ** 6));
   // the real part of (c + i s)^4 has c^2 s^2 with the coefficient -6
   for (const theta of THETAS) assert.ok(near(powerOf(c(cos(theta), sin(theta)), 4).re, cos(theta) ** 4 - 6 * cos(theta) ** 2 * sin(theta) ** 2 + sin(theta) ** 4));
-  const fraction = 3 / 5;
-  numberCase('{m:cos theta=frac(3, 5)}. Find {m:cos 3theta}', 4 * fraction ** 3 - 3 * fraction, [-(4 * fraction ** 3 - 3 * fraction), (4 * fraction) ** 3 - 3 * fraction]);
-  // the angle with cosine 3/5 has cos 3 theta = -117/125
+  const fraction = 1 / 3;
+  numberCase('{m:cos theta=frac(1, 3)}. Find {m:cos 3theta}', 4 * fraction ** 3 - 3 * fraction, [-(4 * fraction ** 3 - 3 * fraction), (4 * fraction) ** 3 - 3 * fraction]);
+  // the angle with cosine 1/3 has cos 3 theta = -23/27
+  assert.ok(near(Math.cos(3 * Math.acos(1 / 3)), -23 / 27));
+  // the worked check at cos theta = 3/5
   assert.ok(near(Math.cos(3 * Math.acos(3 / 5)), -117 / 125));
   noProblems();
 });
@@ -490,11 +510,11 @@ test('lesson 4: every power-reduction answer is worked out, and each slip is a r
   const sixth = unit(PI / 6);
   const fourthDifference = sub(powerOf(sixth, 4), div(c(1), powerOf(sixth, 4)));
   complexCase('{m:z=e^(i frac(pi, 6))}. Find {m:z^4-frac(1, z^4)}', fourthDifference, [{ value: 'sqrt(3)', z: c(SQRT3) }, { value: 'sqrt(3)i/2', z: c(0, SQRT3 / 2) }]);
-  numberCase('{m:cos^3 theta=frac(cos 3theta+a cos theta, 4)}', 3, [6]);
-  numberCase('{m:sin^3 theta=frac(a sin theta-sin 3theta, 4)}', 3, [6]);
-  numberCase('{m:cos^4 theta=frac(cos 4theta+a cos 2theta+3, 8)}', 4, [8]);
-  numberCase('{m:8sin^4 theta=cos 4theta+k cos 2theta+3}', -4, [4]);
-  numberCase('{m:sin^2 theta=frac(1-cos 2theta, k)}', 2, [4]);
+  numberCase('{m:cos^5 theta=frac(cos 5theta+a cos 3theta+10cos theta, 16)}', 5, [10]);
+  numberCase('{m:sin^5 theta=frac(sin 5theta-5sin 3theta+a sin theta, 16)}', 10, [20]);
+  numberCase('{m:sin^6 theta=frac(10-15cos 2theta+k cos 4theta-cos 6theta, 32)}', 6, [-6]);
+  complexCase('exact value of {m:sin^5(frac(pi, 3))}', c(sin(PI / 3) ** 5), [{ value: '9sqrt(3)/2', z: c(9 * SQRT3 / 2) }, { value: '11sqrt(3)/32', z: c(11 * SQRT3 / 32) }]);
+    numberCase('{m:sin^2 theta=frac(1-cos 2theta, k)}', 2, [4]);
   complexCase('exact value of {m:cos^3(frac(pi, 6))}', c(cos(PI / 6) ** 3), [{ value: '3sqrt(3)/2', z: c(3 * SQRT3 / 2) }]);
   // every power-reduction formula the page states, at several angles, from Math.cos and Math.sin
   for (const theta of [-2.4, -0.7, 0.3, 1.1, 2.6, 3.9]) {
@@ -502,11 +522,16 @@ test('lesson 4: every power-reduction answer is worked out, and each slip is a r
     assert.ok(near(sin(theta) ** 3, (3 * sin(theta) - sin(3 * theta)) / 4), `sin cubed at ${theta}`);
     assert.ok(near(cos(theta) ** 4, (cos(4 * theta) + 4 * cos(2 * theta) + 3) / 8), `cos to the fourth at ${theta}`);
     assert.ok(near(sin(theta) ** 4, (cos(4 * theta) - 4 * cos(2 * theta) + 3) / 8), `sin to the fourth at ${theta}`);
+    assert.ok(near(cos(theta) ** 5, (cos(5 * theta) + 5 * cos(3 * theta) + 10 * cos(theta)) / 16), `cos to the fifth at ${theta}`);
+    assert.ok(near(sin(theta) ** 5, (sin(5 * theta) - 5 * sin(3 * theta) + 10 * sin(theta)) / 16), `sin to the fifth at ${theta}`);
+    assert.ok(near(sin(theta) ** 6, (10 - 15 * cos(2 * theta) + 6 * cos(4 * theta) - cos(6 * theta)) / 32), `sin to the sixth at ${theta}`);
+    assert.ok(near(cos(theta) ** 6, (cos(6 * theta) + 6 * cos(4 * theta) + 15 * cos(2 * theta) + 10) / 32), `cos to the sixth at ${theta}`);
+    assert.ok(near(cos(theta) ** 2 * sin(theta) ** 2, (1 - cos(4 * theta)) / 8), `cos squared sin squared at ${theta}`);
     assert.ok(near(cos(theta) ** 2, (1 + cos(2 * theta)) / 2) && near(sin(theta) ** 2, (1 - cos(2 * theta)) / 2), `squares at ${theta}`);
     // z^n + z^-n = 2 cos n theta, z^n - z^-n = 2 i sin n theta, and the binomial expansions the page writes out
     const point = unit(theta);
     const inverse = div(c(1), point);
-    for (const n of [1, 2, 3, 4]) {
+    for (const n of [1, 2, 3, 4, 5, 6]) {
       assert.ok(same(add(powerOf(point, n), powerOf(inverse, n)), c(2 * cos(n * theta)), 1e-9) && same(sub(powerOf(point, n), powerOf(inverse, n)), c(0, 2 * sin(n * theta)), 1e-9));
     }
     const sumCubed = powerOf(add(point, inverse), 3);
@@ -521,15 +546,16 @@ test('lesson 4: every power-reduction answer is worked out, and each slip is a r
   // the value cos^4 (pi/3) = 1/16 from the formula and directly
   assert.ok(near((cos(4 * PI / 3) + 4 * cos(2 * PI / 3) + 3) / 8, 1 / 16) && near(cos(PI / 3) ** 4, 1 / 16));
   assert.ok(near(Math.cos(PI / 6) ** 3, 3 * SQRT3 / 8));
+  assert.ok(near(Math.sin(PI / 3) ** 5, 9 * SQRT3 / 32));
   noProblems();
 });
 
 test('lesson 5: every sum of a series is worked out by adding the terms, and each slip is a real one', () => {
   const sumTerms = (count, ratio) => { let total = c(0); for (let step = 0; step < count; step += 1) total = add(total, powerOf(ratio, step)); return total; };
-  const half = c(0, 0.5);
+  const half = c(0, 0.75);
   // the infinite sum, to many terms
   const longSum = sumTerms(200, half);
-  complexCase('{m:z=frac(i, 2)}', longSum, [{ value: '4/5-2i/5', z: conj(longSum) }]);
+  complexCase('{m:z=frac(3i, 4)}', longSum, [{ value: '16/25-12i/25', z: conj(longSum) }]);
   const third = unit(PI / 3);
   complexCase('{m:z=e^(i frac(pi, 3))}. Find {m:1+z+z^2+z^3}', sumTerms(4, third), [{ value: '-1/2+sqrt(3)i/2', z: sumTerms(5, third) }]);
   numberCase('with {m:n=3} and {m:theta=frac(pi, 3)} to find', [0, 1, 2].reduce((sum, k) => sum + Math.cos(k * PI / 3), 0), [[1, 2, 3].reduce((sum, k) => sum + Math.cos(k * PI / 3), 0)]);
@@ -537,8 +563,10 @@ test('lesson 5: every sum of a series is worked out by adding the terms, and eac
   let partialC = 0;
   let partialS = 0;
   for (let k = 0; k < 200; k += 1) { partialC += Math.cos(k * PI / 2) / 2 ** k; partialS += Math.sin(k * PI / 2) / 2 ** k; }
-  numberCase('Find the sum when {m:theta=frac(pi, 2)}', partialC, [2 * (2 - Math.cos(PI / 2)), partialS]);
-  assert.ok(near(partialS, 0.4));
+  assert.ok(near(partialS, 0.4) && near(partialC, 0.8), 'the worked check at pi/2');
+  let seriesAtPi = 0;
+  for (let k = 0; k < 200; k += 1) seriesAtPi += Math.cos(k * PI) / 2 ** k;
+  numberCase('Find the sum when {m:theta=pi}', seriesAtPi, [2 * (2 - Math.cos(PI)), 2 * (2 - 1) / (5 - 4)]);
   for (const theta of [0.4, 1.3, 2.5, -1.1]) {
     let sumC = 0;
     let sumS = 0;
@@ -574,14 +602,17 @@ test('flip it and the mixed review are worked out from the numbers', () => {
   numberCase('{m:(cos frac(pi, 7)+i sin frac(pi, 7))^n=1}', smallestPower(c(Math.cos(PI / 7), Math.sin(PI / 7)), (z) => near(z.re, 1, 1e-9) && Math.abs(z.im) < 1e-9), [7]);
   const root = c(1, 1);
   assert.ok(same(powerOf(root, 4), c(-4)) && near(polar(root).theta, PI / 4));
-  complexCase('{m:z^4=-4}, and the argument', root, [{ value: '-1-i', z: c(-1, -1) }]);
-  assert.ok(same(powerOf(c(-1, -1), 4), c(-4)) && near(polar(c(-1, -1)).theta, -3 * PI / 4), 'the slip also has a fourth power of -4, with another argument');
+  const cubeRoot = fromPolar(3, PI / 3);
+  assert.ok(same(powerOf(cubeRoot, 3), c(-27)) && near(polar(cubeRoot).theta, PI / 3));
+  complexCase('{m:z^3=-27}, and the argument', cubeRoot, [{ value: '3/2-3sqrt(3)i/2', z: fromPolar(3, -PI / 3) }]);
+  assert.ok(same(powerOf(fromPolar(3, -PI / 3), 3), c(-27)) && near(polar(fromPolar(3, -PI / 3)).theta, -PI / 3), 'the slip also has a cube of -27, with another argument');
   numberCase('{m:abs(z^5)=32}', Math.pow(32, 1 / 5), [32 / 5]);
   numberCase('{m:cos 3theta=frac(1, 2)}, so', 2 * 0.5, [0.5]);
   // 4c^3 - 3c = 1/2 is the same as 8c^3 - 6c - 1 = 0: check at the angles with cos 3 theta = 1/2
   for (const theta of [PI / 9, -PI / 9, 5 * PI / 9]) { const cosine = Math.cos(theta); assert.ok(near(8 * cosine ** 3 - 6 * cosine - 1, 0), `8c^3 - 6c - 1 at ${theta}`); }
-  polarCase('{m:cos 3theta=0}, and', unit(PI / 6), [rt('pi/2', 'anything', undefined, PI / 2)]);
-  assert.ok(near(Math.cos(3 * PI / 6), 0, 1e-9) && [PI / 18, PI / 9].every((angle) => Math.abs(Math.cos(3 * angle)) > 0.1), 'pi/6 is the smallest positive angle with cos 3 theta = 0');
+  polarCase('{m:cos 5theta=0}, and', unit(PI / 10), [rt('pi/2', 'anything', undefined, PI / 2)]);
+  assert.ok(near(Math.cos(5 * PI / 10), 0, 1e-9) && [PI / 20, PI / 12, PI / 15].every((angle) => Math.abs(Math.cos(5 * angle)) > 0.1), 'pi/10 is the smallest positive angle with cos 5 theta = 0');
+  assert.ok(near(Math.cos(3 * PI / 6), 0, 1e-9), 'the worked example cos 3 theta = 0');
   // the worked solution of 4c^3 - 3c = 0 on [0, pi]
   for (const theta of [PI / 6, PI / 2, 5 * PI / 6]) assert.ok(near(4 * Math.cos(theta) ** 3 - 3 * Math.cos(theta), 0, 1e-9));
   assert.ok(near(powerOf(root, 8).re, 16) && near(powerOf(root, -4).re, -0.25) && near(powerOf(c(1, 1), 8).im, 0));
@@ -591,7 +622,7 @@ test('flip it and the mixed review are worked out from the numbers', () => {
   polarCase('{m:z=-1-i}. Find {m:z^2}', powerOf(minusOneMinusI, 2), [rt('(2, -3pi/2)', 'turn', 2, -3 * PI / 2), rt('(sqrt(2), pi/2)', 'modulusMultiplied', SQRT2, PI / 2)]);
   polarCase('Find the modulus of {m:(1+i)^3(1-i)^2}', mul(powerOf(c(1, 1), 3), powerOf(c(1, -1), 2)), [rt('32', 'anything', 32)]);
   complexCase('Find {m:(cos frac(pi, 5)-i sin frac(pi, 5))^5}', powerOf(c(Math.cos(PI / 5), -Math.sin(PI / 5)), 5), [{ value: '1', z: c(1), name: 'half' }]);
-  exactCase('Use {m:(c+i s)^2} to write {m:sin 2theta}', (theta) => Math.sin(2 * theta), [{ value: 'c^2-s^2', gives: (theta) => Math.cos(theta) ** 2 - Math.sin(theta) ** 2 }]);
+  exactCase('Use {m:(c+i s)^2} to express {m:sin 2theta}', (theta) => Math.sin(2 * theta), [{ value: 'c^2-s^2', gives: (theta) => Math.cos(theta) ** 2 - Math.sin(theta) ** 2 }]);
   complexCase('Find {m:(1+i)^(-2)}', powerOf(c(1, 1), -2), [{ value: 'i/2', z: c(0, 0.5) }]);
   const two = fromPolar(2, PI / 6);
   const third = fromPolar(1, PI / 3);
@@ -604,27 +635,20 @@ test('flip it and the mixed review are worked out from the numbers', () => {
 });
 
 test('the exam parts are worked out from the numbers', () => {
-  // question 1: z = 1 + sqrt(3) i
-  const z = c(1, SQRT3);
-  polarCase('(a) [3 marks] {m:z=1+sqrt(3)i}', z, [rt('(2, pi/6)', 'upside', 2, upsideDown(z)), rt('(4, pi/3)', 'r2', 4)]);
-  complexCase('(b) [3 marks] Find {m:z^6}', powerOf(z, 6), [{ value: '-64', z: c(-64), name: 'half' }, { value: '12', z: c(12), name: 'modulusMultiplied' }]);
-  complexCase('(c) [3 marks] Find {m:z^(-3)}', powerOf(z, -3), [{ value: '1/8', z: c(1 / 8), name: 'half' }, { value: '-6', z: c(-6), name: 'modulusMultiplied' }]);
+  // question 1: z = -1 - sqrt(3) i
+  const z = c(-1, -SQRT3);
+  polarCase('(a) [3 marks] {m:z=-1-sqrt(3)i}', z, [rt('(2, pi/3)', 'calculator', 2, calculator(z)), rt('(2, -pi/3)', 'acute', 2, -acute(z))]);
+  complexCase('(b) [3 marks] Find {m:z^5}', powerOf(z, 5), [{ value: '-16-16sqrt(3)i', z: powerOf(c(-1, SQRT3), 5), name: 'sign' }, { value: '-5+5sqrt(3)i', z: scale(10 / 32, powerOf(z, 5)), name: 'modulusMultiplied' }]);
+  complexCase('(c) [3 marks] Find {m:z^(-3)}', powerOf(z, -3), [{ value: '-1/8', z: c(-1 / 8), name: 'half' }, { value: '-6', z: c(-6), name: 'modulusMultiplied' }]);
   numberCase('(d) [2 marks] Find the smallest positive integer', [1, 2, 3, 4, 5, 6].find((n) => Math.abs(powerOf(z, n).im) < 1e-9 * Math.hypot(powerOf(z, n).re, powerOf(z, n).im)), [6]);
+  assert.ok(isReal(powerOf(z, 6)) && same(powerOf(z, 3), c(8)), 'z^3 = 8 and z^6 = 64 are real');
   // question 2
   const cosFive = (cosine) => 16 * cosine ** 5 - 20 * cosine ** 3 + 5 * cosine;
   numberCase('(b) [2 marks] Hence find the value of {m:cos 5theta}', cosFive(0.5), [0.5 ** 0 * (16 * 0.5 ** 5 - 20 * 0.5 ** 3 - 5 * 0.5)]);
   assert.ok(near(cosFive(Math.cos(PI / 3)), Math.cos(5 * PI / 3)) && near(Math.cos(5 * PI / 3), 0.5));
   exactCase(['(c) [3 marks] Use de Moivre', 'tan 2theta'], (theta) => Math.tan(2 * theta), [{ value: '2t/(1+t^2)', gives: (theta) => (2 * Math.tan(theta)) / (1 + Math.tan(theta) ** 2) }]);
-  // question 3: the integral of cos^4 over 0 to pi/2, by Simpson's rule (never by the page's formula)
-  const steps = 2000;
-  let simpson = 0;
-  for (let step = 0; step <= steps; step += 1) {
-    const x = (step * (PI / 2)) / steps;
-    const weight = step === 0 || step === steps ? 1 : (step % 2 === 1 ? 4 : 2);
-    simpson += weight * Math.cos(x) ** 4;
-  }
-  simpson *= (PI / 2) / steps / 3;
-  numberCase('(c) [3 marks] Hence find the exact value', simpson, [3 * PI / 2], { rounding: 1e-9 });
+  // question 3: cos^6 (pi/8) = (10 + 7 root 2)/32, from Math.cos directly (never by the page's formula)
+  complexCase('(c) [3 marks] Hence find the exact value', c(Math.cos(PI / 8) ** 6), [{ value: '(5+4sqrt(2))/16', z: c((10 + 8 * SQRT2) / 32) }, { value: '10+7sqrt(2)', z: c(10 + 7 * SQRT2) }]);
   // question 4
   const w = c(0, 1 / 3);
   complexCase('(a) [3 marks] {m:w=frac(i, 3)}', div(c(1), sub(c(1), w)), [{ value: '9/10-3i/10', z: conj(div(c(1), sub(c(1), w))) }]);
@@ -672,8 +696,8 @@ test('de Moivre\'s theorem is true, for positive, zero and negative whole number
     assert.ok(near(fifth.re, Math.cos(theta) ** 5 - 10 * Math.cos(theta) ** 3 * Math.sin(theta) ** 2 + 5 * Math.cos(theta) * Math.sin(theta) ** 4));
     assert.ok(near(Math.tan(2 * theta), 2 * t / (1 - t ** 2)));
   }
-  // the integral the exam question needs: antiderivative (1/8)(sin 4 theta / 4 + 2 sin 2 theta + 3 theta) is 0 at both limits except 3 theta
-  assert.ok(near((Math.sin(2 * PI) / 4 + 2 * Math.sin(PI) + 3 * PI / 2) / 8, 3 * PI / 16, 1e-9));
+  // the exact value the exam question needs: cos^6 (pi/8) from the formula of part (b)
+  assert.ok(near((Math.cos(3 * PI / 4) + 6 * Math.cos(PI / 2) + 15 * Math.cos(PI / 4) + 10) / 32, (10 + 7 * SQRT2) / 32, 1e-9));
 });
 
 test('the written proofs, and the induction results they use, are true', () => {
@@ -694,9 +718,11 @@ test('the written proofs, and the induction results they use, are true', () => {
   // cos 3 theta = 4 cos^3 - 3 cos, sin^4, cos 5 theta, cos^4 - the identities the written proofs reach
   for (const theta of [-1.4, 0.2, 1.1, 2.7]) {
     assert.ok(near(Math.cos(3 * theta), 4 * Math.cos(theta) ** 3 - 3 * Math.cos(theta)));
-    assert.ok(near(Math.sin(theta) ** 4, (Math.cos(4 * theta) - 4 * Math.cos(2 * theta) + 3) / 8));
+    assert.ok(near(Math.sin(5 * theta), 16 * Math.sin(theta) ** 5 - 20 * Math.sin(theta) ** 3 + 5 * Math.sin(theta)));
+    assert.ok(near(Math.cos(theta) ** 2 * Math.sin(theta) ** 2, (1 - Math.cos(4 * theta)) / 8));
+    assert.ok(near(Math.cos(theta) ** 6, (Math.cos(6 * theta) + 6 * Math.cos(4 * theta) + 15 * Math.cos(2 * theta) + 10) / 32));
+    for (const n of [1, 2, 5]) assert.ok(same(powerOf(c(Math.cos(theta), -Math.sin(theta)), n), c(Math.cos(n * theta), -Math.sin(n * theta)), 1e-9), 'the power of cos - i sin');
     assert.ok(near(Math.cos(5 * theta), 16 * Math.cos(theta) ** 5 - 20 * Math.cos(theta) ** 3 + 5 * Math.cos(theta)));
-    assert.ok(near(Math.cos(theta) ** 4, (Math.cos(4 * theta) + 4 * Math.cos(2 * theta) + 3) / 8));
     for (const n of [1, 3, 6]) assert.ok(same(add(powerOf(unit(theta), n), powerOf(unit(theta), -n)), c(2 * Math.cos(n * theta)), 1e-9));
     // the conjugate of the bottom: cos^2 + sin^2 = 1
     assert.ok(near(Math.cos(3 * theta) ** 2 + Math.sin(3 * theta) ** 2, 1));
@@ -789,7 +815,7 @@ test('every equation written in the page is true, with the rounding the page sho
   const failures = [];
   let checked = 0;
   // the deliberately wrong workings quoted in wrong-answer messages and in the spot-the-mistake questions
-  const WRONG_WORKINGS = ['i^2=1', 'i^3=i', 'cos pi=1', '=2e^(i pi)=-2', '(1+i)^4=(sqrt(2))^4(cos'];
+  const WRONG_WORKINGS = ['i^2=1', 'i^3=i', 'i^4=-1', 'i^5=-i', 'i^6=1', 'cos pi=1', '=2e^(i pi)=-2', '(1+i)^4=(sqrt(2))^4(cos'];
   for (const expression of mathOf(SOURCE)) {
     if (WRONG_WORKINGS.some((slip) => expression.includes(slip))) continue;
     const sides = expression.split('=').map((side) => side.trim()).filter((side) => side !== '');
@@ -829,7 +855,8 @@ test('the page has the parts the plan asks of a Further Pure topic', () => {
   // a Prove it section, which links to the induction page
   assert.match(SOURCE, /<h2>Prove it<\/h2>/);
   assert.ok(SOURCE.includes('href="induction.html"') && SOURCE.includes('href="complex-exponential-form.html"'), 'links to the induction and Euler pages');
-  assert.ok(SOURCE.includes('href="../a-level/binomial-positive.html"') && SOURCE.includes('href="../a-level/trig-compound.html"'), 'links to the A-level pages it builds on');
+  assert.ok(SOURCE.includes('href="../a-level/binomial-positive.html"') && SOURCE.includes('href="../a-level/trig-compound.html"') && SOURCE.includes('href="../a-level/series-geometric.html"'), 'links to the A-level pages it builds on');
+  assert.ok(SOURCE.split('href="../a-level/series-geometric.html"').length - 1 >= 2, 'the geometric series page is linked in the box and at its first use');
   // the heading outline never skips a level, and the lessons are numbered
   const levels = [...SOURCE.matchAll(/<h([1-6])[ >]/g)].map((found) => Number(found[1]));
   for (let at = 1; at < levels.length; at += 1) assert.ok(levels[at] - levels[at - 1] <= 1, `heading level jumps from ${levels[at - 1]} to ${levels[at]}`);

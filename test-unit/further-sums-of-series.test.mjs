@@ -72,9 +72,9 @@ test('the typed answer of every other number question equals what the question a
   // warm-up and recap
   expectNumber('Write out {m:sum(r=1, 4)3r}', 3 + 6 + 9 + 12);
   expectNumber('Work out the sum of the whole numbers from 1 to 20', bruteSum(1, 20, (r) => r));
-  const expand = (n) => n * (n + 3) - n * n;
+  const expand = (n) => 2 * n * (n + 3) - 2 * n * n; // 2r(r+3) = 2r^2 + kr: the same k for every r
   assert.equal(expand(1) / 1, expand(2) / 2);
-  expectNumber('expands to {m:r^2+kr}', expand(1));
+  expectNumber('expands to {m:2r^2+kr}', expand(1));
   expectNumber('Work out the number of terms in the sum {m:sum(r=4, 10)r}', bruteSum(4, 10, () => 1));
   const factorK = [2, 5, 9].map((n) => (n * (n + 1) + 3 * (n + 1)) / (n + 1) - n);
   assert.deepEqual(factorK, [3, 3, 3]);
@@ -86,35 +86,44 @@ test('the typed answer of every other number question equals what the question a
   // lesson 2 and 3
   expectNumber('Find the sum of the squares of the first 30', bruteSum(1, 30, (r) => r * r));
   expectNumber('Work out {m:(sum(r=1, 5)r)^2-sum(r=1, 5)r^2}', bruteSum(1, 5, (r) => r) ** 2 - bruteSum(1, 5, (r) => r * r));
-  expectNumber('Work out {m:sum(r=1, 9)r^3-sum(r=1, 8)r^3}', bruteSum(1, 9, (r) => r ** 3) - bruteSum(1, 8, (r) => r ** 3));
+  expectNumber('Work out {m:sum(r=1, 19)r^3-sum(r=1, 18)r^3}', bruteSum(1, 19, (r) => r ** 3) - bruteSum(1, 18, (r) => r ** 3));
   // lesson 5
   expectNumber('How many terms are there in {m:sum(r=7, 30)r^2}', bruteSum(7, 30, () => 1));
   // lesson 6: the series as printed, term by term
   const written = (count, term) => bruteSum(1, count, term);
   expectNumber('Work out {m:1*2+2*3+3*4+"..."+6*7}', written(6, (i) => i * (i + 1)));
   expectNumber('Work out {m:2^2+4^2+6^2+"..."+16^2}', written(8, (i) => (2 * i) ** 2));
-  expectNumber('sum of the first 12 odd numbers', written(12, (i) => 2 * i - 1));
+  expectNumber('sum of the first 13 terms of {m:3+5+7+"..."}', written(13, (i) => 2 * i + 1));
   expectNumber('Work out {m:1^3+2^3+3^3+"..."+9^3}', written(9, (i) => i ** 3));
   expectNumber('Work out {m:1*3+2*4+3*5+"..."+10*12}', written(10, (i) => i * (i + 2)));
   expectNumber('Work out {m:1^2+3^2+5^2+"..."+19^2}', written(10, (i) => (2 * i - 1) ** 2));
   // lesson 7 and the flip-it section: find n from a total
-  expectN('{m:sum(r=1, n)r=55}', 'r', 55);
+  expectN('{m:sum(r=1, n)r=91}', 'r', 91);
   expectN('{m:sum(r=1, n)r=153}', 'r', 153);
   expectN('{m:sum(r=1, n)r^2=140}', 'r^2', 140);
-  expectN('{m:sum(r=1, n)r^3=3025}', 'r^3', 3025);
+  expectN('{m:sum(r=1, n)r^3=11025}', 'r^3', 11025);
   expectN('{m:sum(r=1, n)2r=156}', '2r', 156);
   expectN('{m:sum(r=1, n)(r^2+r)=frac(n(n+1)(n+2), 3)} equals 330', '(r^2+r)', 330);
-  expectNumber('Using {m:sum(r=1, n)r(r+3)=frac(n(n+1)(n+5), 3)}, work out', bruteSum(1, 12, (r) => r * (r + 3)));
-  expectN('{m:sum(r=1, n)r=465}', 'r', 465);
-  expectN('{m:sum(r=1, n)r^2=285}', 'r^2', 285);
+  expectNumber('Using {m:sum(r=1, n)r(r+3)=frac(n(n+1)(n+5), 3)}, work out', bruteSum(1, 10, (r) => r * (r + 3)));
+  expectN('{m:sum(r=1, n)r=351}', 'r', 351);
+  expectN('{m:sum(r=1, n)r^2=1496}', 'r^2', 1496);
   expectN('{m:sum(r=1, n)r^3=4356}', 'r^3', 4356);
   expectN('{m:sum(r=1, n)r^2=506}', 'r^2', 506);
-  // S_n = n(n+1)(n+2)/3 is the sum of r(r+1): checked, then the 10th term, and the 6th and the 4th to 10th in the exam
+  // The Flip it worked example: S_n = n(n+1)(n+2)/3 is the sum of r(r+1), so its 5th term is 5*6 = 30
   for (let n = 1; n <= 25; n += 1) assert.equal(bruteSum(1, n, (r) => r * (r + 1)), n * (n + 1) * (n + 2) / 3, `S_${n}`);
-  const partial = (n) => bruteSum(1, n, (r) => r * (r + 1));
-  expectNumber('Find the 10th term', partial(10) - partial(9));
-  expectNumber('Find the 6th term', partial(6) - partial(5));
-  expectNumber('Find the sum of the 4th to the 10th terms', partial(10) - partial(3));
+  const workedPartial = (n) => bruteSum(1, n, (r) => r * (r + 1));
+  assert.equal(workedPartial(5) - workedPartial(4), 30);
+  // The Flip it question: S_n = n(n+1)^2 is the sum of r(3r+1), so the 10th term is S_10 - S_9 (and the formula is the one printed)
+  for (let n = 1; n <= 25; n += 1) assert.equal(bruteSum(1, n, (r) => r * (3 * r + 1)), n * (n + 1) ** 2, `S_${n}`);
+  const questionPartial = (n) => n * (n + 1) ** 2;
+  expectNumber('{m:S_n=n(n+1)^2} is the sum of the first {m:n} terms. Find the 10th term', questionPartial(10) - questionPartial(9));
+  assert.equal(questionPartial(10) - questionPartial(9), 10 * (3 * 10 + 1)); // the 10th term of the series r(3r+1), added term by term
+  // The exam question: S_n = n^2(n+1) is the sum of r(3r-1): the 6th term, and the 4th to 10th terms
+  for (let n = 1; n <= 25; n += 1) assert.equal(bruteSum(1, n, (r) => r * (3 * r - 1)), n * n * (n + 1), `S_${n}`);
+  const examPartial = (n) => n * n * (n + 1);
+  expectNumber('Find the 6th term', examPartial(6) - examPartial(5));
+  expectNumber('Find the sum of the 4th to the 10th terms', bruteSum(4, 10, (r) => r * (3 * r - 1)));
+  assert.equal(examPartial(10) - examPartial(3), bruteSum(4, 10, (r) => r * (3 * r - 1)));
   // S_1 = 7 and S_2 = 17 for the sum of (ar + b): the only whole-number pair, found by trying them all
   const pairs = [];
   for (let a = -30; a <= 30; a += 1) for (let b = -30; b <= 30; b += 1) if (bruteSum(1, 1, (r) => a * r + b) === 7 && bruteSum(1, 2, (r) => a * r + b) === 17) pairs.push([a, b]);
@@ -123,13 +132,13 @@ test('the typed answer of every other number question equals what the question a
   expectNumber('Find {m:b}. Type only the number.', 4);
   // mixed review and exam
   expectNumber('Work out {m:2^3+4^3+6^3+8^3+10^3}', written(5, (i) => (2 * i) ** 3));
-  const ks = []; for (let k = -30; k <= 30; k += 1) if ([1, 2, 3, 4, 5, 6, 7, 8].every((n) => bruteSum(1, n, (r) => r * (r + 3)) === n * (n + 1) * (n + k) / 3)) ks.push(k);
-  assert.deepEqual(ks, [5]);
-  expectNumber('Find the value of {m:k}.', 5);
-  expectN('{m:sum(r=1, n)r(r+3)=154}', 'r(r+3)', 154);
+  const ks = []; for (let k = -30; k <= 30; k += 1) if ([1, 2, 3, 4, 5, 6, 7, 8].every((n) => bruteSum(1, n, (r) => r * (r + 4)) === n * (n + 1) * (2 * n + k) / 6)) ks.push(k);
+  assert.deepEqual(ks, [13]);
+  expectNumber('Find the value of {m:k}.', 13);
+  expectN('{m:sum(r=1, n)r(r+4)=348}', 'r(r+4)', 348);
   expectNumber('Work out {m:1*3+2*4+3*5+"..."+20*22}', written(20, (i) => i * (i + 2)));
   expectNumber('Work out {m:2^2+4^2+6^2+"..."+40^2}', written(20, (i) => (2 * i) ** 2));
-  expectNumber('Hence work out {m:sum(r=1, 12)r(r+3)}', bruteSum(1, 12, (r) => r * (r + 3)));
+  expectNumber('Hence work out {m:sum(r=1, 12)r(r+4)}', bruteSum(1, 12, (r) => r * (r + 4)));
 });
 
 test('every typed question is covered by one of the two checks above', () => {
@@ -165,7 +174,7 @@ test('in each formula question the right option equals the sum for every n, and 
     ['What is {m:sum(r=1, n)7}?', (n) => bruteSum(1, n, () => 7), 'n'],
     ['Which of these is the sum {m:sum(r=1, n)r^2}?', (n) => bruteSum(1, n, (r) => r * r), 'n'],
     ['Which of these is the sum {m:sum(r=1, n)r^3}?', (n) => bruteSum(1, n, (r) => r ** 3), 'n'],
-    ['Which of these is {m:sum(r=1, n)(r^2+r)}?', (n) => bruteSum(1, n, (r) => r * r + r), 'n'],
+    ['Which of these is {m:sum(r=1, n)(3r^2+r)}?', (n) => bruteSum(1, n, (r) => 3 * r * r + r), 'n'],
     ['What is {m:sum(r=1, 2n)r}, the sum of the whole numbers from 1 to {m:2n}?', (n) => bruteSum(1, 2 * n, (r) => r), 'n'],
     ['Which of these is {m:sum(r=1, n)(r^2-r)}?', (n) => bruteSum(1, n, (r) => r * r - r), 'n'],
     ['Which of these is {m:sum(r=1, n)2r^3}?', (n) => bruteSum(1, n, (r) => 2 * r ** 3), 'n'],
@@ -202,9 +211,9 @@ test('the other multiple-choice questions have the right option first, with the 
   assert.deepEqual([bruteSum(1, 2, (r) => r * (r + 1)), bruteSum(1, 2, (r) => r) * bruteSum(1, 2, (r) => r + 1)], [8, 15]);
   check('How should', 'Multiply out');
   check('Which is the correct way to find', 'k-1');
-  check('What is the {m:r}th term of {m:1*2+2*3+3*4', 'r(r+1)');
-  // the first terms of 1*2 + 2*3 + 3*4: 2, 6, 12
-  assert.deepEqual([1, 2, 3].map((r) => r * (r + 1)), [2, 6, 12]);
+  check('What is the {m:r}th term of {m:1*5+2*6+3*7', 'r(r+4)');
+  // the first terms of 1*5 + 2*6 + 3*7: 5, 12, 21 (and not 5r: 5, 10, 15)
+  assert.deepEqual([1, 2, 3].map((r) => r * (r + 4)), [5, 12, 21]);
   // the spot-the-mistake questions
   assert.deepEqual([bruteSum(1, 2, (r) => r * r + 3), 5 + 3, 5 + 6], [11, 8, 11]); // Ben: the constant is added n times
   check('Ana says:', 'sum of the <em>cubes</em>');
@@ -215,8 +224,11 @@ test('the other multiple-choice questions have the right option first, with the 
   assert.deepEqual([bruteSum(1, 4, (r) => r * r), bruteSum(1, 5, (r) => r * r)], [30, 55]);
   check('Eve says:', '4r^2');
   assert.deepEqual([bruteSum(1, 2, (r) => (2 * r) ** 2), 4 * bruteSum(1, 2, (r) => r * r)], [20, 20]);
-  check('Faye says:', 'n(2n+1)');
-  assert.deepEqual([bruteSum(1, 4, (r) => r), 2 * bruteSum(1, 2, (r) => r)], [10, 6]); // twice the sum to n is not the sum to 2n
+  check('Faye says:', 'n(2n+1)(4n+1)');
+  assert.deepEqual([bruteSum(1, 4, (r) => r * r), 2 * bruteSum(1, 2, (r) => r * r), 4 * bruteSum(1, 2, (r) => r * r)], [30, 10, 20]); // twice (or four times) the sum to n is not the sum to 2n
+  for (let n = 1; n <= 15; n += 1) assert.equal(bruteSum(1, 2 * n, (r) => r * r), n * (2 * n + 1) * (4 * n + 1) / 3, `Faye at n = ${n}`);
+  // Cara: for n = 3 the sum of r(r+2) is 26, and the product of the two sums is 72
+  assert.deepEqual([bruteSum(1, 3, (r) => r * (r + 2)), bruteSum(1, 3, (r) => r) * bruteSum(1, 3, (r) => r + 2)], [26, 72]);
 });
 
 // ---- wrong answers ----
@@ -302,7 +314,8 @@ test('the numbers in the worked examples are true, worked out by adding the term
   assert.equal(total(6, 15, 'r^2'), 1185);
   assert.equal(total(4, 10, 'r^3'), 2989);
   assert.equal(total(5, 9, '(r^2+1)'), 260);
-  assert.equal(total(5, 12, 'r^2'), 620);
+  assert.equal(total(7, 12, 'r^2'), 559);
+  assert.equal(total(1, 6, 'r^2'), 91);
   assert.equal(1 ** 2 + 4 + 9, 14); // not used on the page: guard that the helper above is plain arithmetic
   assert.equal(total(1, 10, 'r(r+1)'), 440);
   assert.equal(bruteSum(1, 10, (i) => (2 * i) ** 2), 1540);
@@ -322,6 +335,9 @@ test('the numbers in the worked examples are true, worked out by adding the term
     assert.equal(total(1, n, '(2r+1)'), n * (n + 2));
     assert.equal(total(1, n, 'r(r+1)'), n * (n + 1) * (n + 2) / 3);
     assert.equal(total(1, n, 'r(r+3)'), n * (n + 1) * (n + 5) / 3);
+    assert.equal(total(1, n, 'r(r+4)'), n * (n + 1) * (2 * n + 13) / 6); // the exam group: k = 13
+    assert.equal(total(1, n, '(3r^2+r)'), n * (n + 1) ** 2);
+    assert.equal(total(1, n, 'r(r+2)'), n * (n + 1) * (2 * n + 7) / 6); // Cara's sum of r(r+2)
     assert.equal(total(1, n, '(r^2-r)'), (n - 1) * n * (n + 1) / 3);
     assert.equal(total(1, n, '(4r-1)'), n * (2 * n + 1));
     assert.equal(total(1, n, 'r^2'), n * (n + 1) * (2 * n + 1) / 6);
@@ -337,7 +353,7 @@ test('the numbers in the worked examples are true, worked out by adding the term
     assert.equal((n + 1) ** 3 - 1, 3 * total(1, n, 'r^2') + 3 * total(1, n, 'r') + n);
   }
   // the page states these results: each appears in the source
-  for (const claim of ['frac(n(n+1)(2n+1), 6)', 'frac(n^2(n+1)^2, 4)', 'frac(n(n+1)(n+2), 3)', 'frac(n(n+1)(n+5), 3)', 'frac((n-1)n(n+1), 3)', 'n(2n+1)', 'n(n+2)']) assert.ok(SOURCE.includes(claim), claim);
+  for (const claim of ['frac(n(n+1)(2n+13), 6)', 'n(n+1)^2', 'frac(n(2n+1)(4n+1), 3)', 'frac(n(n+1)(2n+1), 6)', 'frac(n^2(n+1)^2, 4)', 'frac(n(n+1)(n+2), 3)', 'frac(n(n+1)(n+5), 3)', 'frac((n-1)n(n+1), 3)', 'n(2n+1)', 'n(n+2)']) assert.ok(SOURCE.includes(claim), claim);
 });
 
 // ---- structure ----
