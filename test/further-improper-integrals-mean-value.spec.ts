@@ -42,11 +42,11 @@ test.describe('the Improper integrals page marks answers as it promises', () => 
     await expect(q).toHaveClass(/q-correct/);
   });
 
-  test('a fraction is marked right however it is typed, and the integral on its own gets its own message', async ({ page }) => {
+  test('a fraction is marked right however it is typed, and one term on its own gets its own message', async ({ page }) => {
     const q = page.locator(FRACTION);
-    await answer(page, q, '26/3');
+    await answer(page, q, '4/3');
     await expect(q).not.toHaveClass(/q-correct/);
-    await expect(q.locator('.q-feedback')).toContainText('Divide it by the width');
+    await expect(q.locator('.q-feedback')).toContainText('second term only');
     for (const typed of ['13/3', '26/6']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);

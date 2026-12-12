@@ -216,8 +216,8 @@ const POSITIVE_STATIONARY = /^\{m:y=(.+?)\}\. Find the positive value of \{m:x\}
 const SECOND_DERIVATIVE = /^\{m:frac\(dy, dx\)=(.+?)\} for \{m:y=(.+?)\}\. Find \{m:frac\(d\^2y, dx\^2\)\} when \{m:x=(\d+)\}\. /;
 const SPLIT_TOP = /^\{m:(\d+)x\+(\d+)=A\(2x\+2\)\+B\}, for all \{m:x\}\. Find \{m:B\}\. Type only the number\.$/;
 const SINE_SUBSTITUTION = /^With \{m:x=(\d+)sin\(theta\)\}, \{m:sqrt\((\d+)-x\^2\)=k cos\(theta\)\}\. Find \{m:k\}\. Type only the number\.$/;
-const TAN_LIMIT = /^The substitution \{m:x=tan\(theta\)\} changes the limit \{m:x=(\d+)\} into \{m:theta=frac\(pi, k\)\}\. Find \{m:k\}\. Type only the number\.$/;
-const TAN_SUBSTITUTION_LIMIT = /^The substitution \{m:x=tan\(theta\)\} changes \{m:(int\([^{}]*)\} into \{m:int\(0, frac\(pi, k\)\)cos\^2\(theta\)d theta\}\. Find \{m:k\}\. Type only the number\.$/;
+const TAN_LIMIT = /^The substitution \{m:x=tan\(theta\)\} changes the limit \{m:x=(.+?)\} into \{m:theta=frac\(pi, k\)\}\. Find \{m:k\}\. Type only the number\.$/;
+const TAN_SUBSTITUTION_LIMIT = /^The substitution \{m:x=(\d+)tan\(theta\)\} changes \{m:(int\([^{}]*)\} into \{m:frac\(1, n\)int\(0, frac\(pi, 4\)\)cos\^2\(theta\)d theta\}\. Find \{m:n\}\. Type only the number\.$/;
 const ANGLE_AS_PI_OVER_K = /^Work out \{m:(arctan|arcsin)\((.+?)\)\}\. (?:It is a multiple of \{m:pi\}: it equals|It equals) \{m:frac\(pi, k\)\}\. Find \{m:k\}\. Type only the number\.$/;
 
 const kindOf = (question) => {
@@ -349,12 +349,15 @@ test('the other typed questions each have the answer that their printed numbers 
       const [, factor, number] = found.map(Number);
       for (const theta of [0.2, 0.7, 1.1]) assert.ok(close(Math.sqrt(number - (factor * Math.sin(theta)) ** 2) / Math.cos(theta), keyOf(question)), text);
     } else if ((found = TAN_LIMIT.exec(text))) {
-      assert.ok(close(Math.PI / Math.atan(Number(found[1])), keyOf(question)), text);
+      assert.ok(close(Math.PI / Math.atan(constant(found[1])), keyOf(question)), text);
     } else if ((found = TAN_SUBSTITUTION_LIMIT.exec(text))) {
-      const { high } = readIntegral(found[1]);
-      assert.ok(close(Math.PI / Math.atan(constant(high)), keyOf(question)), text);
-      // the integrand really becomes cos^2(theta) when x = tan(theta): 1/(1 + x^2)^2 times dx/d(theta) = sec^2(theta)
-      for (const theta of [0.2, 0.5, 0.7]) assert.ok(close((1 / (1 + Math.tan(theta) ** 2) ** 2) / Math.cos(theta) ** 2, Math.cos(theta) ** 2));
+      const scale = Number(found[1]);
+      const { low, high, body } = readIntegral(found[2]);
+      // the limits become 0 and pi/4
+      assert.ok(close(Math.atan(constant(low) / scale), 0) && close(Math.atan(constant(high) / scale), Math.PI / 4), text);
+      // the integrand times dx/d(theta) = scale sec^2(theta) is cos^2(theta) over the key
+      const integrand = asFunction(body);
+      for (const theta of [0.2, 0.5, 0.7]) assert.ok(close((integrand(scale * Math.tan(theta)) * scale) / Math.cos(theta) ** 2, Math.cos(theta) ** 2 / keyOf(question)), text);
     } else if ((found = ANGLE_AS_PI_OVER_K.exec(text))) {
       const inverse = found[1] === 'arctan' ? Math.atan : Math.asin;
       assert.ok(close(Math.PI / inverse(constant(found[2])), keyOf(question)), text);
@@ -368,21 +371,21 @@ test('the typed questions that do not follow a pattern are checked one by one', 
   const names = remaining.map((question) => readableText(question));
   const cosOfAngle = find('sin(y)=frac(3, 5)');
   assert.ok(close(Math.sqrt(1 - (3 / 5) ** 2), keyNumber(cosOfAngle.keys[0])));
-  // f'(x) = 1/(4+x^2), f(0) = 0, so f(2) is the integral from 0 to 2
-  const firstFlip = find("{m:f'(x)=frac(1, 4+x^2)} and {m:f(0)=0}");
-  assert.equal(roundTo3(simpson(asFunction('frac(1, 4+x^2)'), 0, 2)), Number(firstFlip.keys[0]));
-  // f'(x) = 5/sqrt(1-25x^2), f(0) = 0, so f(1/10) is the integral from 0 to 1/10, and it is pi/k
-  const secondFlip = find("{m:f'(x)=frac(5, sqrt(1-25x^2))} and {m:f(0)=0}");
-  assert.ok(close(Math.PI / simpson(asFunction('frac(5, sqrt(1-25x^2))'), 0, 0.1), Number(secondFlip.keys[0]), 1e-4));
+  // f'(x) = 1/(16+x^2), f(0) = 0, so f(4) is the integral from 0 to 4
+  const firstFlip = find("{m:f'(x)=frac(1, 16+x^2)} and {m:f(0)=0}");
+  assert.equal(roundTo3(simpson(asFunction('frac(1, 16+x^2)'), 0, 4)), Number(firstFlip.keys[0]));
+  // f'(x) = 6/sqrt(1-36x^2), f(0) = 0, so f(1/12) is the integral from 0 to 1/12, and it is pi/k
+  const secondFlip = find("{m:f'(x)=frac(6, sqrt(1-36x^2))} and {m:f(0)=0}");
+  assert.ok(close(Math.PI / simpson(asFunction('frac(6, sqrt(1-36x^2))'), 0, 1 / 12), Number(secondFlip.keys[0]), 1e-4));
   // dy/dx = -1/sqrt(1-x^2) is the gradient of arccos, which is pi at x = -1, so y = arccos(x) and y(0) = pi/2
   const arccosFlip = find('passes through {m:(-1, pi)}');
   for (const x of [-0.5, 0, 0.5]) assert.ok(close(derivativeAt(Math.acos, x), asFunction('-frac(1, sqrt(1-x^2))')(x)));
   assert.equal(Math.acos(-1), Math.PI);
   assert.ok(close(Math.PI / Math.acos(0), keyNumber(arccosFlip.keys[0])));
-  // y = arcsin(3x) is pi/6 where 3x = sin(pi/6)
-  const whereAngle = find('passes through the point where {m:y=frac(pi, 6)}');
-  assert.ok(close(Math.sin(Math.PI / 6) / 3, keyNumber(whereAngle.keys[0])));
-  assert.ok(close(Math.asin(3 * keyNumber(whereAngle.keys[0])), Math.PI / 6));
+  // y = arcsin(4x) is pi/3 where 4x = sin(pi/3)
+  const whereAngle = find('passes through the point where {m:y=frac(pi, 3)}');
+  assert.equal(roundTo3(Math.sin(Math.PI / 3) / 4), keyNumber(whereAngle.keys[0]));
+  assert.ok(Math.abs(Math.asin(4 * keyNumber(whereAngle.keys[0])) - Math.PI / 3) < 0.01, 'the rounded key is near the point');
   assert.deepEqual(names.length, 5, `unchecked typed questions: ${names.join(' | ')}`);
 });
 
@@ -428,19 +431,19 @@ const FORMULA_SLIPS = [
   { find: 'Differentiate {m:arcsin(frac(x, 2))}', wrong: '1/(2sqrt(1-x^2))', slip: (x) => 1 / (2 * Math.sqrt(1 - x * x)), word: /not/ },
   { find: 'Differentiate {m:arctan(x^3)}', wrong: '3x^2/(1+x^3)', slip: (x) => (3 * x * x) / (1 + x ** 3), word: /not/ },
   { find: 'Differentiate {m:arctan(x^3)}', wrong: '1/(1+x^6)', slip: (x) => 1 / (1 + x ** 6), word: /forgot/ },
-  { find: 'Differentiate {m:arctan(frac(x, 3))}', wrong: '(1/3)/(1+x^2)', slip: (x) => 1 / 3 / (1 + x * x), word: /squared/ },
-  { find: 'Find {m:int()frac(1, sqrt(9-x^2))dx}', wrong: 'arcsin(x)', slip: (x) => Math.asin(x), word: /with the/ },
-  { find: 'Find {m:int()frac(1, sqrt(9-x^2))dx}', wrong: 'arcsin(x/9)', slip: (x) => Math.asin(x / 9), word: /square root/ },
+  { find: 'Differentiate {m:arctan(frac(x, 4))}', wrong: '(1/4)/(1+x^2)', slip: (x) => 1 / 4 / (1 + x * x), word: /squared/ },
+  { find: 'Find {m:int()frac(1, sqrt(36-x^2))dx}', wrong: 'arcsin(x)', slip: (x) => Math.asin(x), word: /with the/ },
+  { find: 'Find {m:int()frac(1, sqrt(36-x^2))dx}', wrong: 'arcsin(x/36)', slip: (x) => Math.asin(x / 36), word: /square root/ },
   { find: 'Find {m:int()frac(1, 16+x^2)dx}', wrong: '(1/16)arctan(x/16)', slip: (x) => Math.atan(x / 16) / 16, word: /square root/ },
-  { find: 'Find {m:int()frac(1, sqrt(4-9x^2))dx}', wrong: '(1/3)arcsin(x/2)', slip: (x) => Math.asin(x / 2) / 3, word: /used/ },
-  { find: 'Find {m:int()frac(1, x^2+6x+13)dx}', wrong: '(1/2)arctan(x/2)', slip: (x) => Math.atan(x / 2) / 2, word: /bracket/ },
+  { find: 'Find {m:int()frac(1, sqrt(9-4x^2))dx}', wrong: '(1/2)arcsin(x/3)', slip: (x) => Math.asin(x / 3) / 2, word: /used/ },
+  { find: 'Find {m:int()frac(1, x^2+6x+25)dx}', wrong: '(1/4)arctan(x/4)', slip: (x) => Math.atan(x / 4) / 4, word: /bracket/ },
   { find: 'Find {m:int()frac(1, sqrt(8-2x-x^2))dx}', wrong: 'arcsin((x+1)/9)', slip: (x) => Math.asin((x + 1) / 9), word: /square root/ },
   { find: 'Find {m:int()frac(1, sqrt(8-2x-x^2))dx}', wrong: 'arcsin((x-1)/3)', slip: (x) => Math.asin((x - 1) / 3), word: /sign/ },
   { find: 'Find {m:int()frac(1, x^2-4x+5)dx}', wrong: 'arctan(x)', slip: (x) => Math.atan(x), word: /bracket/ },
-  { find: 'Find {m:int()frac(2x, x^2+9)dx}', wrong: '(1/3)arctan(x/3)', slip: (x) => Math.atan(x / 3) / 3, word: /logarithm/ },
+  { find: 'Find {m:int()frac(2x, x^2+16)dx}', wrong: '(1/4)arctan(x/4)', slip: (x) => Math.atan(x / 4) / 4, word: /logarithm/ },
   { find: 'Find {m:int()frac(6x+2, x^2+1)dx}', wrong: '3ln(x^2+1)', slip: (x) => 3 * Math.log(x * x + 1), word: /only/ },
   { find: 'Find {m:int()frac(x, sqrt(4-x^2))dx}', wrong: 'arcsin(x/2)', slip: (x) => Math.asin(x / 2), word: /number 1/ },
-  { find: 'Find {m:int()frac(2x+6, x^2+2x+5)dx}', wrong: 'ln(x^2+2x+5)+arctan((x+1)/2)', slip: (x) => Math.log(x * x + 2 * x + 5) + Math.atan((x + 1) / 2), word: /not 1/ },
+  { find: 'Find {m:int()frac(2x+7, x^2+4x+8)dx}', wrong: 'ln(x^2+4x+8)+3arctan((x+2)/2)', slip: (x) => Math.log(x * x + 4 * x + 8) + 3 * Math.atan((x + 2) / 2), word: /not 3/ },
   { find: 'Find {m:int()frac(4x+1, x^2+1)dx}', wrong: '4ln(x^2+1)+arctan(x)', slip: (x) => 4 * Math.log(x * x + 1) + Math.atan(x), word: /2 in front/ },
   { find: 'Find {m:int()frac(1, sqrt(25-x^2))dx}', wrong: 'arcsin(x/25)', slip: (x) => Math.asin(x / 25), word: /square root/ },
 ];
@@ -491,49 +494,48 @@ const NUMERIC_SLIPS = [
   ['crosses the {m:y}-axis', '0.785', () => Math.atan(1)],
   ['{m:int(0, 1)frac(1, 4+x^2)dx}', '0.464', () => Math.atan(0.5)],
   ['{m:int(0, 2)frac(1, sqrt(9-x^2))dx}', '41.81', () => (Math.asin(2 / 3) * 180) / Math.PI],
-  ['{m:int(0, 3)frac(1, 9+x^2)dx} equals', '4', () => Math.PI / Math.atan(1)],
+  ['{m:int(0, 5)frac(1, 25+x^2)dx} equals', '4', () => Math.PI / Math.atan(1)],
   ['{m:int(0, 2)frac(1, x^2-4x+8)dx}', '4', () => Math.PI / Math.atan(1)],
   ['{m:int(0, 1)frac(1, x^2+2x+2)dx}', '1.107', () => Math.atan(2)],
-  ['{m:int(0, 1)frac(x, 1+x^2)dx}', '0.693', () => Math.log(2)],
-  ['{m:int(0, 2)frac(x+1, x^2+4)dx}', '0.347', () => Math.log(2) / 2],
-  ['{m:int(0, 2)frac(x+1, x^2+4)dx}', '0.393', () => Math.PI / 8],
-  ['{m:int(0, 1)frac(1, (1+x^2)^2)dx}', '0.393', () => Math.PI / 8],
-  ['{m:int(0, 1)frac(1, (1+x^2)^(frac(3, 2)))dx}', '0.785', () => Math.PI / 4],
+  ['{m:int(0, 3)frac(x, 1+x^2)dx}', '2.303', () => Math.log(10)],
+  ['{m:int(0, 3)frac(x+1, x^2+9)dx}', '0.347', () => Math.log(2) / 2],
+  ['{m:int(0, 3)frac(x+1, x^2+9)dx}', '0.262', () => Math.PI / 12],
+  ['{m:int(0, sqrt(3))frac(1, (1+x^2)^2)dx}', '0.524', () => Math.PI / 6],
+  ['{m:int(0, 2)frac(1, (4+x^2)^(frac(3, 2)))dx}', '0.707', () => Math.SQRT1_2],
   ['{m:int(0, frac(sqrt(3), 2))frac(x^2, sqrt(1-x^2))dx}', '0.524', () => Math.PI / 6],
   ['{m:int(0, 2)sqrt(4-x^2)dx}', '6.283', () => 2 * Math.PI],
-  ['{m:int(0, 3)frac(1, 9+x^2)dx} equals', '4', () => Math.PI / Math.atan(1)],
-  ['{m:int(0, 2)frac(1, 4+x^2)dx} equals', '4', () => Math.PI / Math.atan(1)],
-  ['{m:int(0, frac(1, 6))frac(1, sqrt(1-9x^2))dx}', '6', () => Math.PI / Math.asin(0.5)],
-  ['{m:y=frac(1, 2)arctan(frac(x, 2))}', '1/2', () => derivativeAt(asFunction('arctan(frac(x, 2))'), 0)],
-  ['{m:f\'(x)=frac(1, 4+x^2)}', '0.785', () => Math.atan(1)],
+  ['{m:int(0, 3sqrt(3))frac(1, 9+x^2)dx} equals', '3', () => Math.PI / Math.atan(Math.sqrt(3))],
+  ['{m:int(0, frac(1, 8))frac(1, sqrt(1-16x^2))dx}', '6', () => Math.PI / Math.asin(0.5)],
+  ['{m:y=frac(1, 5)arctan(frac(x, 5))}', '1/5', () => derivativeAt(asFunction('arctan(frac(x, 5))'), 0)],
+  ['{m:f\'(x)=frac(1, 16+x^2)}', '0.785', () => Math.atan(1)],
   ['{m:y=arctan(frac(1, x))}', '1/5', () => 1 / 5],
-  ['{m:y=arctan(x^2)}', '2', () => 2],
-  ['{m:y=arcsin(3x)}', '5/3', () => 1 / (3 / 5)],
-  ['{m:y=arcsin(3x)}', '3', () => 3],
-  ['{m:int(0, 1)frac(2x+4, x^2+4x+13)dx}', '0.163', () => Math.log(18 / 13) / 2],
-  ['{m:int(0, 1)frac(2x+10, x^2+4x+13)dx}', '0.325', () => Math.log(18 / 13)],
-  ['{m:int(0, 1)frac(2x+10, x^2+4x+13)dx}', '0.395', () => 2 * (Math.atan(1) - Math.atan(2 / 3))],
-  ['{m:int(0, 1)frac(3, (1+x^2)^2)dx}', '0.643', () => Math.PI / 8 + 0.25],
+  ['{m:y=arctan(x^4)}', '4', () => 4],
+  ['{m:y=arcsin(4x)}', '5/4', () => 1 / (4 / 5)],
+  ['{m:y=arcsin(4x)}', '4', () => 4],
+  ['{m:y=arcsin(4x)} passes through the point where {m:y=frac(pi, 3)}', '0.866', () => Math.sin(Math.PI / 3)],
+  ['{m:int(0, 1)frac(2x+4, x^2+4x+20)dx}', '0.112', () => Math.log(25 / 20) / 2],
+  ['{m:int(0, 1)frac(2x+10, x^2+4x+20)dx}', '0.223', () => Math.log(25 / 20)],
+  ['{m:int(0, 1)frac(2x+10, x^2+4x+20)dx}', '0.270', () => 1.5 * (Math.atan(3 / 4) - Math.atan(1 / 2))],
+  ['{m:int(0, 2)frac(3, (4+x^2)^2)dx}', '0.080', () => Math.PI / 64 + 1 / 32],
   ['{m:int(0, sqrt(3))frac(1, (1+x^2)^(frac(3, 2)))dx}', '1.047', () => Math.PI / 3],
   ['{m:6x+7=A(2x+2)+B}', '4', () => 7 - 3],
   ['{m:6x+7=A(2x+2)+B}', '7', () => 7],
   ['{m:x=2sin(theta)}', '4', () => 4],
-  ['{m:int(0, 1)sqrt(1-x^2)dx} equals', '2', () => Math.PI / (Math.PI / 2)],
+  ['{m:int(-1, 1)sqrt(1-x^2)dx} equals', '4', () => Math.PI / (Math.PI / 4)],
   ['{m:y=arctan(x)-frac(x, 2)}', '2', () => 2],
-  ['x^2+6x+13=(x+3)^2+k', '13', () => 13],
-  ['x^2+6x+13=(x+3)^2+k', '22', () => 13 + 9],
-  ['x^2+4x+13=(x+2)^2+k', '13', () => 13],
-  ['x^2+4x+13=(x+2)^2+k', '17', () => 13 + 4],
-  ['{m:x=tan(theta)} changes {m:int(0, 1)', '2', () => Math.PI / (Math.PI / 2)],
-  ['{m:x=tan(theta)} changes the limit', '2', () => Math.PI / (Math.PI / 2)],
+  ['x^2+6x+25=(x+3)^2+k', '25', () => 25],
+  ['x^2+6x+25=(x+3)^2+k', '34', () => 25 + 9],
+  ['x^2+4x+20=(x+2)^2+k', '20', () => 20],
+  ['x^2+4x+20=(x+2)^2+k', '24', () => 20 + 4],
+  ['{m:x=2tan(theta)} changes {m:int(0, 2)', '16', () => 4 ** 2],
+  ['{m:x=tan(theta)} changes the limit', '3', () => Math.PI / Math.atan(Math.sqrt(3))],
   ['The integral {m:int(0, 1)frac(1, 1+x^2)dx} equals', '2', () => Math.PI / (Math.PI / 2)],
-  ['The integral {m:int(0, frac(1, 2))frac(1, sqrt(1-x^2))dx} equals', '3', () => Math.PI / Math.asin(Math.sqrt(3) / 2)],
+  ['The integral {m:int(0, frac(sqrt(3), 2))frac(1, sqrt(1-x^2))dx} equals', '6', () => Math.PI / Math.asin(0.5)],
   ['The integral {m:int(0, sqrt(3))frac(1, 1+x^2)dx} equals', '6', () => Math.PI / Math.atan(1 / Math.sqrt(3))],
-  ['The integral {m:int(-1, 0)frac(1, sqrt(3-2x-x^2))dx} equals', '3', () => Math.PI / Math.asin(Math.sqrt(3) / 2)],
-  ["{m:f'(x)=frac(5, sqrt(1-25x^2))} and", '3', () => Math.PI / Math.asin(Math.sqrt(3) / 2)],
+  ['The integral {m:int(2, 4)frac(1, sqrt(12+4x-x^2))dx} equals', '3', () => Math.PI / Math.asin(Math.sqrt(3) / 2)],
+  ["{m:f'(x)=frac(6, sqrt(1-36x^2))} and", '3', () => Math.PI / Math.asin(Math.sqrt(3) / 2)],
   ['{m:frac(dy, dx)=-frac(1, sqrt(1-x^2))} and passes', '4', () => Math.PI / Math.acos(Math.SQRT1_2)],
   ['The integral {m:int(1, 2)frac(1, x^2-2x+2)dx} equals', '2', () => Math.PI / (Math.PI / 2)],
-  ['{m:y=arcsin(3x)} passes through the point where {m:y=frac(pi', '1/2', () => Math.sin(Math.PI / 6)],
   ['Work out {m:arctan(1)}', '2', () => Math.PI / (Math.PI / 2)],
   ['Work out {m:arctan(1)}', '6', () => Math.PI / Math.atan(1 / Math.sqrt(3))],
   ['sin(y)=frac(3, 5)', '16/25', () => 1 - 0.6 ** 2],

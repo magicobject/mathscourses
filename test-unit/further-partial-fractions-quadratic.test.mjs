@@ -261,12 +261,12 @@ test('every constant asked for (A, B, C or K) equals the value found by solving 
 test('the exam stems: every constant asked for in questions 2 and 3 is found by solving, and the constants the lessons print are true', () => {
   const stem = (heading) => decode(new RegExp(`${heading}[\\s\\S]*?<p>\\{m:([\\s\\S]*?)\\}\\.?(?:, and \\{m:([\\s\\S]*?)\\}\\.)?</p>`).exec(SOURCE) ? '' : '');
   void stem;
-  // question 2: g(x) = (3x^3-4x^2+7x-7)/((x-2)(x^2+1)) = K + A/(x-2) + (Bx+C)/(x^2+1)
-  const g = 'frac(3x^3-4x^2+7x-7, (x-2)(x^2+1))';
-  const gForm = 'K+frac(A, x-2)+frac(Bx+C, x^2+1)';
+  // question 2: g(x) = (2x^3+2x^2+5x+6)/((x-1)(x^2+4)) = K + A/(x-1) + (Bx+C)/(x^2+4)
+  const g = 'frac(2x^3+2x^2+5x+6, (x-1)(x^2+4))';
+  const gForm = 'K+frac(A, x-1)+frac(Bx+C, x^2+4)';
   assert.ok(SOURCE.includes(`{m:g(x)=${g}}`));
   const gSolved = solveUnknowns(g, gForm).solved;
-  assert.ok(close(gSolved.K, 3) && close(gSolved.A, 3) && close(gSolved.B, -1) && close(gSolved.C, 2));
+  assert.ok(close(gSolved.K, 2) && close(gSolved.A, 3) && close(gSolved.B, 1) && close(gSolved.C, -2));
   assert.ok(close(keyValue(find('{m:g(x)} can be written as', 'Write down {m:K}').keys[0]), gSolved.K));
   // question 3: h(x) = (5x^2+5x+10)/((x+1)(2x^2+8)) = A/(x+1) + (Bx+C)/(2x^2+8)
   const h = 'frac(5x^2+5x+10, (x+1)(2x^2+8))';
@@ -287,7 +287,7 @@ test('the exam stems: every constant asked for in questions 2 and 3 is found by 
 // =================================================================================================================================
 // Indefinite integrals: "find k" is checked by differentiating the printed answer.
 // =================================================================================================================================
-const INTEGRAL = /\{m:int\(\) (.+?) dx=([^{}]+)\}\. Find \{m:([a-z])\}/;
+const INTEGRAL = /\{m:int\(\) (.+?) dx(?:\} \{m:)?=([^{}]+)\}\. Find \{m:([a-z])\}/;
 const DERIVATIVE = /\{m:frac\(d, dx\)\((.+?)\)=([^{}]+)\}\. Find \{m:([a-z])\}/;
 test('every "find k" integral: the printed answer, differentiated, equals the integrand, for the key', () => {
   let checked = 0;
@@ -298,7 +298,7 @@ test('every "find k" integral: the printed answer, differentiated, equals the in
     if (!integral && !differential) continue;
     const [, left, rightRaw, letter] = integral ?? differential;
     const right = rightRaw.replace(/\+c$/, '');
-    const unknowns = [...new Set(tokenize(right).filter((token) => token.kind === 'var' && /[kpq]/.test(token.text)).map((token) => token.text))];
+    const unknowns = [...new Set(tokenize(right).filter((token) => token.kind === 'var' && /^[kmn]$/.test(token.text)).map((token) => token.text))];
     assert.ok(unknowns.includes(letter), text);
     const zero = Object.fromEntries(unknowns.map((name) => [name, 0]));
     // the unknowns are linear: find each by matching the derivative (or the function) at many x
@@ -312,7 +312,7 @@ test('every "find k" integral: the printed answer, differentiated, equals the in
     if (unknowns.length === 1) {
       solved = { [unknowns[0]]: keyValue(question.keys[0]) };
     } else {
-      // two unknowns (p and q): solve the 2 x 2 normal equations
+      // two unknowns (m and n): solve the 2 x 2 normal equations
       const [first, second] = unknowns;
       const c1 = points.map((x) => parts(first)(x)); const c2 = points.map((x) => parts(second)(x)); const r = points.map((x) => target(x) - base(x));
       const dot = (u, v) => u.reduce((total, ui, i) => total + ui * v[i], 0);
@@ -350,13 +350,13 @@ test('every decimal answer to a definite integral equals Simpson\'s rule on the 
 });
 
 test('the exact-value integral questions: the multiple k of ln 2, or the number under pi, is right', () => {
-  const ln2 = integrate('frac(x, x^2+4)', 0, 2);
-  assert.ok(close(keyValue(find('{m:int(0, 2) frac(x, x^2+4) dx=k ln 2}').keys[0]) * Math.log(2), ln2, 1e-9));
-  const pi12 = integrate('frac(1, x^2+9)', 0, 3);
-  assert.ok(close(Math.PI / keyValue(find('{m:int(0, 3) frac(1, x^2+9) dx=frac(pi, k)}').keys[0]), pi12, 1e-9));
+  const ln2 = integrate('frac(x, x^2+16)', 0, 4);
+  assert.ok(close(keyValue(find('{m:int(0, 4) frac(x, x^2+16) dx=k ln 2}').keys[0]) * Math.log(2), ln2, 1e-9));
+  const pi20 = integrate('frac(1, x^2+25)', 0, 5);
+  assert.ok(close(Math.PI / keyValue(find('{m:int(0, 5) frac(1, x^2+25) dx=frac(pi, k)}').keys[0]), pi20, 1e-9));
   const pi3 = integrate('frac(1, x^2+1)', 0, Math.sqrt(3));
   assert.ok(close(Math.PI / keyValue(find('{m:int(0, sqrt(3)) frac(1, x^2+1) dx=frac(pi, k)}').keys[0]), pi3, 1e-9));
-  for (const question of [find('{m:int(0, 2) frac(x, x^2+4) dx=k ln 2}'), find('{m:int(0, 3) frac(1, x^2+9) dx=frac(pi, k)}'), find('{m:int(0, sqrt(3)) frac(1, x^2+1) dx=frac(pi, k)}')]) solvedQuestions.add(question);
+  for (const question of [find('{m:int(0, 4) frac(x, x^2+16) dx=k ln 2}'), find('{m:int(0, 5) frac(1, x^2+25) dx=frac(pi, k)}'), find('{m:int(0, sqrt(3)) frac(1, x^2+1) dx=frac(pi, k)}')]) solvedQuestions.add(question);
 });
 
 test('the exam parts that use the stems: the decimals and the exact values are right', () => {
@@ -364,13 +364,13 @@ test('the exam parts that use the stems: the decimals and the exact values are r
   const fExact = Math.log(3) + 1.5 * Math.log(2) - Math.PI / 4;
   assert.ok(close(integrate(f, 0, 2), fExact, 1e-9), 'the exact value in part (b)');
   assert.equal(roundedTo3(fExact), find('Find the value of the integral in part (b)').keys[0]);
-  const g = 'frac(3x^3-4x^2+7x-7, (x-2)(x^2+1))';
-  assert.equal(roundedTo3(integrate(g, 3, 4)), find('Hence find {m:int(3, 4) g(x) dx}').keys[0]);
+  const g = 'frac(2x^3+2x^2+5x+6, (x-1)(x^2+4))';
+  assert.equal(roundedTo3(integrate(g, 2, 4)), find('Hence find {m:int(2, 4) g(x) dx}').keys[0]);
   const h = 'frac(5x^2+5x+10, (x+1)(2x^2+8))';
   assert.ok(close(integrate(h, 0, 2), Math.log(3) + 0.75 * Math.log(2) + Math.PI / 8, 1e-9), 'the exact value in question 3(c)');
-  assert.ok(close(integrate('frac(4x+6, x^2+9)', 0, 3), 2 * Math.log(2) + Math.PI / 2, 1e-9), 'question 4(b)');
-  assert.equal(roundedTo3(2 * Math.log(2) + Math.PI / 2), find('Hence, or otherwise, find {m:int(0, 3) frac(4x+6, x^2+9) dx}').keys[0]);
-  for (const fragments of [['Find the value of the integral in part (b)'], ['Hence find {m:int(3, 4) g(x) dx}'], ['Hence, or otherwise, find {m:int(0, 3) frac(4x+6, x^2+9) dx}'], ['[2 marks] Find {m:A}'], ['[2 marks] Find {m:B}'], ['{m:g(x)} can be written as']]) solvedQuestions.add(find(...fragments));
+  assert.ok(close(integrate('frac(4x+6, x^2+9)', 0, 3 * Math.sqrt(3)), 2 * Math.log(4) + (2 * Math.PI) / 3, 1e-9), 'question 4(b)');
+  assert.equal(roundedTo3(2 * Math.log(4) + (2 * Math.PI) / 3), find('Hence, or otherwise, find {m:int(0, 3 sqrt(3)) frac(4x+6, x^2+9) dx}').keys[0]);
+  for (const fragments of [['Find the value of the integral in part (b)'], ['Hence find {m:int(2, 4) g(x) dx}'], ['Hence, or otherwise, find {m:int(0, 3 sqrt(3)) frac(4x+6, x^2+9) dx}'], ['[2 marks] Find {m:A}'], ['[2 marks] Find {m:B}'], ['{m:g(x)} can be written as']]) solvedQuestions.add(find(...fragments));
 });
 
 // =================================================================================================================================
@@ -384,7 +384,7 @@ test('the counting, logarithm and flip-it questions have the right keys', () => 
   // lesson 1: the number of unknowns is the degree of the bottom once it is fully factorised
   assert.equal(key('How many unknown constants are there in {m:frac(A, x+1)+frac(Bx+C, x^2+4)}'), unknownCount(['linear', 'quadratic']));
   assert.equal(key('frac(3x+1, (x-5)(x^2+8))'), unknownCount(['linear', 'quadratic']));
-  assert.equal(key('frac(x, (x^2-9)(x^2+2))'), unknownCount(['linear', 'linear', 'quadratic'])); // x^2-9 = (x-3)(x+3)
+  assert.equal(key('frac(x, (x^2-25)(x^2+3))'), unknownCount(['linear', 'linear', 'quadratic'])); // x^2-25 = (x-5)(x+5)
   assert.equal(key('cannot be factorised into straight-line brackets'), [16, -16, 1, -1, 25].filter((c) => !factorises(c)).length);
   assert.equal(key('frac(3, (x+1)(x-2)(x^2+1)(x^2+9))'), unknownCount(['linear', 'linear', 'quadratic', 'quadratic']));
   assert.equal(key('have a quadratic factor that stays whole'), 3);
@@ -401,15 +401,15 @@ test('the counting, logarithm and flip-it questions have the right keys', () => 
   // the value of the left side at x = 1
   assert.ok(close(key('Put {m:x=1} into the left side'), value('frac(3x^2+4x+11, (x+1)(x^2+4))', { x: 1 })));
   // flip it
-  const combined = (x) => value('frac(2, x+1)+frac(x+3, x^2+4)', { x }) * (x + 1) * (x * x + 4);
-  const px2qxr = (x) => 3 * x * x + 4 * x + key('Find {m:r}');
-  for (const x of SAMPLE_X) assert.ok(close(combined(x), px2qxr(x)), 'the combined top is 3x^2+4x+r');
+  const combined = (x) => value('frac(3, x-2)+frac(2x+1, x^2+5)', { x }) * (x - 2) * (x * x + 5);
+  const combinedTop = (x) => 5 * x * x - 3 * x + key('Find {m:c}');
+  for (const x of SAMPLE_X) assert.ok(close(combined(x), combinedTop(x)), 'the combined top is 5x^2-3x+c');
   const k6 = key('frac(d, dx)(3 arctan'); // d/dx 3 arctan(x/2) = k/(x^2+4)
   for (const x of SAMPLE_X) assert.ok(close(derivative('3 arctan(frac(x, 2))', x), value('frac(k, x^2+4)', { k: k6, x }), 1e-6));
   const k10 = key('frac(d, dx)(5 ln'); // d/dx 5 ln(x^2+1) = k x/(x^2+1)
   for (const x of SAMPLE_X) assert.ok(close(derivative('5 ln(x^2+1)', x), value('frac(k x, x^2+1)', { k: k10, x }), 1e-6));
-  const f0 = key('The integral of {m:f(x)} is'); // f = derivative of 3 ln|x-1| + 2 arctan x
-  assert.ok(close(derivative('3 ln(abs(x-1))+2 arctan x', 0), f0, 1e-6));
+  const f0 = key('The integral of {m:f(x)} is'); // f = derivative of 4 ln|x+2| + 3 arctan x
+  assert.ok(close(derivative('4 ln(abs(x+2))+3 arctan x', 0), f0, 1e-6));
   // N(x) from the partial fractions: its x coefficient and x^2 coefficient
   const numerator1 = (x) => value('frac(2, x-1)+frac(-x+3, x^2+2)', { x }) * (x - 1) * (x * x + 2);
   assert.ok(close(firstCoefficient(numerator1) - 0, key('frac(N(x), (x-1)(x^2+2))')), 'the x coefficient of N');
@@ -445,7 +445,7 @@ slip(['arctan 1=frac(pi, k)'], () => [['2', Math.PI / (Math.PI / 2), '90 degrees
 // lesson 1
 slip(['How many unknown constants are there in {m:frac(A, x+1)+frac(Bx+C, x^2+4)}'], () => [['2', 2, 'one for each factor']]);
 slip(['frac(3x+1, (x-5)(x^2+8))'], () => [['2', 1 + 1, 'only one unknown'], ['4', 2 + 2, 'straight-line factor two unknowns']]);
-slip(['frac(x, (x^2-9)(x^2+2))'], () => [['3', unknownCount(['quadratic', 'quadratic']) - 1, 'treated {m:x^2-9} as one factor']]);
+slip(['frac(x, (x^2-25)(x^2+3))'], () => [['3', unknownCount(['quadratic', 'quadratic']) - 1, 'treated {m:x^2-25} as one factor']]);
 slip(['cannot be factorised'], () => [['2', [16, -16, 1, -1, 25].filter(factorises).length, 'do factorise']]);
 slip(['frac(3, (x+1)(x-2)(x^2+1)(x^2+9))'], () => [['4', 4, 'each factor one unknown']]);
 slip(['have a quadratic factor that stays whole'], () => [['4', 3 + 1, 'You counted']]);
@@ -457,25 +457,25 @@ cover(['frac(x^2+x+22'], (c) => [['1', topCoefficientSquared(c), 'x^2} coefficie
 cover(['frac(3x^2+3x+6'], (c) => [['6', c.N(0), 'number term of the numerator'], ['-4', c.N(0) - c.solved.A * c.q, 'stopped at']]);
 cover(['frac(3x^2+3x-7'], (c) => [['3', firstCoefficient(c.N), 'coefficient of the numerator'], ['9', firstCoefficient(c.N) + c.a * c.solved.B, 'You added']]);
 cover(['frac(x, (x+1)(x^2+1))'], (c) => [['1/2', coverOtherSign(c), 'You put {m:x=1}'], ['-1', coverNoDivision(c), 'forgot to divide']]);
-cover(['frac(5x^2+5, (x+1)(2x^2+3))'], (c) => [['5/2', coverIgnoringK(c), 'You used'], ['10', coverNoDivision(c), 'forgot to divide']]);
+cover(['frac(7x^2+x+4, (x-1)(3x^2+1))'], (c) => [['6', coverIgnoringK(c), 'You used'], ['12', coverNoDivision(c), 'forgot to divide']]);
 cover(['frac(4x^2-8x+7'], (c) => [['4', topCoefficientSquared(c), 'x^2} coefficient of the numerator'], ['5', topCoefficientSquared(c) + c.solved.A, 'You added {m:A}']]);
 slip(['Put {m:x=1} into the left side'], () => [['18/5', value('frac(3x^2+4x+11, 1+4)', { x: 1 }), 'forgot the bracket']], 'frac(3x^2+4x+11, (x+1)(x^2+4))=frac(2, x+1)+frac(x+3, x^2+4)');
 // lesson 3
 slip(['frac(8, x-3) dx=k ln'], () => [['1', 1, 'dropped the multiplier']]);
 slip(['frac(6x, x^2+4) dx=k ln'], () => [['6', 6, 'did not halve'], ['12', 6 * 2, 'doubled']]);
 slip(['frac(10, x^2+25)'], () => [['10', 10, 'forgot the'], ['50', 10 * 5, 'multiplied by']]);
-slip(['frac(3, x^2+4) dx=k arctan'], () => [['3', 3, 'forgot the'], ['6', 3 * 2, 'multiplied by']]);
+slip(['frac(5, x^2+4) dx=k arctan'], () => [['5', 5, 'forgot the'], ['10', 5 * 2, 'multiplied by']]);
 slip(['frac(4x, x^2+9)'], () => [['4', 4, 'did not halve'], ['8', 4 * 2, 'doubled']]);
 slip(['frac(5, x^2+1) dx=k arctan x'], () => [['5/2', 5 / 2, 'halved the 5']]);
 slip(['frac(6, 2x^2+18)'], () => [['3', 6 / 2, 'forgot to divide by'], ['2', 6 / 3, 'forgot to take the 2 out']]);
 slip(['frac(6x, 3x^2+4)'], () => [['3', 6 / 2, 'did not use the 3'], ['2', 6 / 3, 'did not halve']]);
-slip(['Find {m:q}'], () => [['3', 3, 'forgot to divide by'], ['1/2', 1 / 2, 'That is {m:p}']]);
-slip(['int(0, 1) frac(2x, x^2+1)'], () => [['0.347', Math.log(2) / 2, 'You halved']]);
+slip(['Find {m:n}'], () => [['5', 5, 'forgot to divide by'], ['1/2', 1 / 2, 'That is {m:m}']]);
+slip(['int(0, 2) frac(2x, x^2+1)'], () => [['0.805', Math.log(5) / 2, 'You halved']]);
 slip(['int(0, 2) frac(6, x^2+4)'], () => [['4.712', 6 * Math.PI / 4, 'forgot the']]);
 slip(['int(1, 3) frac(4, x+1)'], () => [['4.394', 4 * Math.log(3), 'put the limits into']]);
-slip(['{m:int(0, 2) frac(x, x^2+4) dx=k ln 2}'], () => [['1', 1, 'forgot the half']]);
+slip(['{m:int(0, 4) frac(x, x^2+16) dx=k ln 2}'], () => [['1', 1, 'forgot the half']]);
 slip(['2 ln 3-ln 6=ln k'], () => [['3', 9 - 6, 'subtracted the numbers']]);
-slip(['{m:int(0, 3) frac(1, x^2+9) dx=frac(pi, k)}'], () => [['4', 4, 'forgot the']]);
+slip(['{m:int(0, 5) frac(1, x^2+25) dx=frac(pi, k)}'], () => [['4', 4, 'forgot the']]);
 slip(['{m:int(0, sqrt(3)) frac(1, x^2+1) dx=frac(pi, k)}'], () => [['6', 6, 'whose tangent is']]);
 slip(['int(0, 1) frac(x+3, x^2+4)'], () => [['1.503', 0.5 * Math.log(5 / 4) + 3 * Math.atan(0.5), 'forgot to divide by']]);
 // lesson 5
@@ -483,13 +483,13 @@ cover(['frac(4x^3+5x^2+39x+58, (x+1)(x^2+9))=K'], (c) => [['5', (c.N(1) - c.N(-1
 cover(['=4+frac(A, x+1)'], (c) => [['20', c.N(-1), 'forgot to divide']]);
 cover(['=4+frac(2, x+1)+frac(Bx+C'], (c) => [['3', 5 - 2, 'left out the']]);
 cover(['frac(-x+C, x^2+9)'], (c) => [['3', 39 - 4 * c.q, 'left out the']]);
-slip(['int(0, 2) frac(2x^3+5x^2+12x+19'], () => [['3.722', integrate('frac(2x^3+5x^2+12x+19, (x+1)(x^2+4))', 0, 2) - 4, 'left out the integral']]);
+slip(['int(0, 1) frac(2x^3+8x^2+9x+22'], () => [['-0.064', integrate('frac(2x^3+8x^2+9x+22, (x+3)(x^2+4))', 0, 1) - 2, 'left out the integral']]);
 slip(['How many unknown constants are there in {m:K+frac(A, x+1)'], () => [['3', 3, 'left out']]);
 // flip it
-slip(['frac(p x^2+q x+r'], () => [['8', 2 * 4, 'left out']]);
+slip(['frac(a x^2+b x+c'], () => [['15', 3 * 5, 'left out']]);
 slip(['frac(d, dx)(3 arctan'], () => [['3/2', 3 / 2, 'integration rule backwards'], ['3', 3, 'forgot the 2']]);
 slip(['frac(d, dx)(5 ln'], () => [['5', 5, 'forgot the']]);
-slip(['The integral of {m:f(x)} is'], () => [['5', 3 + 2, 'took']]);
+slip(['The integral of {m:f(x)} is'], () => [['7', 4 + 3, 'took']]);
 slip(['frac(N(x), (x-1)(x^2+2))'], () => [['2', -1 + 3, 'added the numbers']]);
 // mixed review
 cover(['frac(3x^2+x-1'], (c) => [['9/13', coverOtherSign(c), 'You put {m:x=-2}'], ['13', coverNoDivision(c), 'forgot to divide']]);
@@ -502,10 +502,10 @@ slip(['int(1, 2) frac(4x+2'], () => [['4.309', 4 * Math.log(5 / 2) + 2 * (Math.a
 slip(['frac(N(x), (x+2)(x^2+5))'], () => [['3', 3, 'first product only'], ['5', 3 - -2, 'subtracted']]);
 // exam
 slip(['Find the value of the integral in part (b)'], () => [['0.568', Math.log(3) + 1.5 * Math.log(2) - Math.PI / 2, 'forgot to divide by']]);
-slip(['Hence find {m:int(3, 4) g(x) dx}'], () => [['1.968', integrate('frac(3x^3-4x^2+7x-7, (x-2)(x^2+1))', 3, 4) - 3, 'left out the integral']]);
+slip(['Hence find {m:int(2, 4) g(x) dx}'], () => [['3.432', integrate('frac(2x^3+2x^2+5x+6, (x-1)(x^2+4))', 2, 4) - 4, 'left out the integral']]);
 slip(['[2 marks] Find {m:A}'], () => [['10', 5 - 5 + 10, 'forgot to divide']]);
 slip(['[2 marks] Find {m:B}'], () => [['5', 5, 'whole {m:x^2} coefficient']]);
-slip(['Hence, or otherwise, find {m:int(0, 3)'], () => [['4.343', 4 * Math.log(2) + Math.PI / 2, 'did not halve']]);
+slip(['Hence, or otherwise, find {m:int(0, 3 sqrt(3))'], () => [['7.639', 4 * Math.log(4) + (2 * Math.PI) / 3, 'did not halve']]);
 
 test('every wrong-answer value is a real slip, its message names the slip, and none is also a right answer', () => {
   const problems = []; const seen = new Set();
@@ -588,7 +588,7 @@ function checkTruth(question, isTrue) {
 }
 
 test('lesson 1 form questions: only the right form can equal the fraction, with the unknowns found by solving', () => {
-  for (const [fragments, whole] of [[['right form', 'frac(5x+1, (x-2)(x^2+3))'], 'frac(5x+1, (x-2)(x^2+3))'], [['right form', 'frac(x+3, (x^2-1)(x^2+5))'], 'frac(x+3, (x^2-1)(x^2+5))']]) {
+  for (const [fragments, whole] of [[['right form', 'frac(4x-3, (x+5)(x^2+6))'], 'frac(4x-3, (x+5)(x^2+6))'], [['right form', 'frac(x+3, (x^2-1)(x^2+5))'], 'frac(x+3, (x^2-1)(x^2+5))']]) {
     checkTruth(choiceBy(...fragments), (form) => solveUnknowns(whole, form.replace(/^It is /, ''), { allowNoFit: true }).fits);
   }
 });
@@ -604,16 +604,16 @@ test('lesson 2 constants: only one set of constants equals the fraction', () => 
 });
 
 test('lesson 3 and mixed integrals: only the right antiderivative has the integrand as its derivative', () => {
-  for (const [fragments, body] of [[['Which is {m:int() frac(4x+6, x^2+9) dx}'], 'frac(4x+6, x^2+9)'], [['Which is {m:int() frac(6x, x^2+9) dx}'], 'frac(6x, x^2+9)']]) {
+  for (const [fragments, body] of [[['Which is {m:int() frac(8x+3, x^2+9) dx}'], 'frac(8x+3, x^2+9)'], [['Which is {m:int() frac(6x, x^2+9) dx}'], 'frac(6x, x^2+9)']]) {
     checkTruth(choiceBy(...fragments), (answer) => [0.7, 1.4, 2.2, 3.9, 5.1].every((x) => close(derivative(answer.replace(/^It is /, '').replace(/\+c$/, ''), x, { c: 0 }), value(body, { x }), 1e-6)));
   }
   // the flip-it question runs the other way: the integrand is given and the options are functions
-  checkTruth(choiceBy('Which function has the derivative'), (answer) => [0.7, 1.4, 2.2, 3.9, 5.1].every((x) => close(derivative(answer, x), value('frac(3x^2+2x+1, (x-1)(x^2+1))', { x }), 1e-6)));
+  checkTruth(choiceBy('Which function has the derivative'), (answer) => [0.7, 1.4, 2.2, 3.9, 5.1].every((x) => close(derivative(answer, x), value('frac(2x^2+5x+7, (x+1)(x^2+1))', { x }), 1e-6)));
 });
 
 test('lesson 4: only the right exact value equals the integral', () => {
-  const area = integrate('frac(1, (x+1)(x^2+1))', 0, 1);
-  checkTruth(choiceBy('exact value of {m:int(0, 1) frac(1, (x+1)(x^2+1)) dx}'), (answer) => close(value(answer), area, 1e-9));
+  const area = integrate('frac(x, (x+1)(x^2+1))', 0, 1);
+  checkTruth(choiceBy('exact value of {m:int(0, 1) frac(x, (x+1)(x^2+1)) dx}'), (answer) => close(value(answer), area, 1e-9));
 });
 
 test('lesson 5: only a fraction whose top is as big as its bottom needs a constant taken out', () => {
