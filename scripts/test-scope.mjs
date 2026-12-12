@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 const isDoc = (f) => f.startsWith('docs/') || (f.endsWith('.md') && !f.startsWith('public/') && !f.startsWith('src/'));
 const isKs2 = (f) => /^(src\/book\/ks2\/|src\/pages\/courses\/ks2\/|scripts\/build-ks2\.mjs$|public\/css\/ks2\.css$|public\/js\/ks2[-.]|test\/ks2-|test-unit\/ks2)/.test(f);
 const isKs3 = (f) => /^(src\/book\/ks3\/|src\/pages\/courses\/ks3\/|scripts\/build-ks3\.mjs$|public\/css\/ks3\.css$|public\/js\/ks3\.mjs$|test\/ks3-|test\/support\/ks3-pages\.ts$|test-unit\/ks3|test-unit\/support\/ks3-)/.test(f);
-const isFurther = (f) => /^(src\/book\/further\/|src\/pages\/courses\/further-pure\/|scripts\/build-further\.mjs$|scripts\/further-lib\.mjs$|public\/css\/book-further\.css$|test\/further-|test\/support\/further-pages\.ts$|test-unit\/further)/.test(f);
+const isFurther = (f) => /^(src\/book\/further\/|src\/pages\/courses\/further-pure\/|scripts\/build-further\.mjs$|public\/css\/book-further\.css$|test\/further-|test\/support\/further-pages\.ts$|test-unit\/further)/.test(f);
 const alevelTopicOf = (f) => f.match(/^(?:src\/pages\/courses\/a-level\/|test\/alevel-)([a-z0-9-]+)\.(?:html|spec\.ts)$/)?.[1];
 const sharedAlevelSpecs = ['alevel-book', 'alevel-structure', 'alevel-layout', 'alevel-language', 'alevel-mc', 'alevel-key', 'alevel-math-fit'];
 const isGcsePage = (f) => /^src\/pages\/courses\/gcse\/[a-z0-9-]+\.html$/.test(f);

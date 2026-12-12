@@ -39,7 +39,7 @@ test('Further Pure-only changes run the Further Pure book spec and nothing else'
   for (const files of [
     ['src/book/further/topics.mjs'],
     ['src/pages/courses/further-pure/index.html', 'src/pages/courses/further-pure/complex-arithmetic.html'],
-    ['scripts/build-further.mjs', 'scripts/further-lib.mjs'],
+    ['scripts/build-further.mjs'],
     ['public/css/book-further.css', 'test/further-book.spec.ts', 'test/support/further-pages.ts', 'test-unit/further.test.mjs'],
     ['src/book/further/glossary.mjs', 'docs/further-pure-plan.md'],
   ]) {
@@ -52,7 +52,7 @@ test('every Further Pure spec is in scope, not only the book spec', () => {
 });
 
 test('shared engine files, even with Further Pure files beside them, run everything', () => {
-  for (const shared of ['scripts/book-lib.mjs', 'scripts/build.mjs', 'scripts/test-scope.mjs', 'public/js/book.mjs', 'public/css/book.css', 'public/css/book-alevel.css']) {
+  for (const shared of ['scripts/book-lib.mjs', 'scripts/topic-book-lib.mjs', 'scripts/build-topic-book.mjs', 'scripts/build.mjs', 'scripts/test-scope.mjs', 'public/js/book.mjs', 'public/css/book.css', 'public/css/book-alevel.css']) {
     assert.equal(testScopeFor([shared, 'src/book/further/topics.mjs']).playwrightFilters, 'all', shared);
   }
 });
