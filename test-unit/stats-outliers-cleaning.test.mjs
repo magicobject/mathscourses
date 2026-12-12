@@ -158,7 +158,7 @@ test('lessons 1 and 2: the 1.5 x IQR rule and box plots', () => {
   const pq = quartiles(parcels);
   assert.deepEqual([pq.q1, pq.q3], [4.0, 4.9]);
   const pf = fences(pq.q1, pq.q3);
-  const q11 = expectKey('Eleven parcels', exact(pf.upper));
+  const q11 = expectKey('Eleven watermelons', exact(pf.upper));
   const ordered = sorted(parcels);
   const withMedian = { q1: middleOf(ordered.slice(0, 6)), q3: middleOf(ordered.slice(5)) };
   expectWrong(q11, exact(fences(withMedian.q1, withMedian.q3).upper), 'the median put in both halves');
@@ -178,8 +178,8 @@ test('lessons 1 and 2: the 1.5 x IQR rule and box plots', () => {
   expectWrong(q13, exact(3.6 - screen.iqr), 'Q1 - IQR'); expectWrong(q13, exact(5.8 - 1.5 * screen.iqr), 'from Q3'); expectWrong(q13, exact(screen.upper), 'the upper fence');
 
   assert.equal(fences(20, 28).upper, 40);
-  assert.match(correctOption('largest value is 40'), /^No/);
-  assert.match(correctOption('typed in again by mistake as 580'), /does not change/);
+  assert.match(correctOption('largest value is 40'), /^No: it is on the upper fence/);
+  assert.match(correctOption('typed in again by mistake as 630'), /does not change/);
 
   // The commuters' worked example and its box plot.
   const commute = [18, 22, 25, 19, 47, 21, 24, 23, 20, 26, 17, 28];
@@ -187,6 +187,8 @@ test('lessons 1 and 2: the 1.5 x IQR rule and box plots', () => {
   const cf = fences(cq.q1, cq.q3);
   assert.deepEqual([cq.q1, cq.median, cq.q3, cf.lower, cf.upper], [19.5, 22.5, 25.5, 10.5, 34.5]);
   assert.deepEqual(outliersBy(commute, cf), [47]);
+  assert.equal(Math.max(...commute) - Math.min(...commute), 30, 'the range of the cycling times, from the cross');
+  assert.match(plain(SOURCE), /The range is still the largest value minus the smallest: \{m:47-17=30\} minutes/);
   const figure = FIGURES['outliers-cleaning-commute']();
   for (const [name, value] of Object.entries({ min: 17, q1: cq.q1, median: cq.median, q3: cq.q3, max: 28 })) assert.match(figure, new RegExp(`data-${name}="${value}"`));
   assert.match(figure, /data-value="47"/);
@@ -204,6 +206,9 @@ test('lessons 1 and 2: the 1.5 x IQR rule and box plots', () => {
   assert.equal(choir.upper, 68.5);
   assert.equal(Math.max(...[63, 67, 70, 78].filter((v) => v <= choir.upper)), 67);
   assert.match(correctOption('members of a choir'), /^At 67/);
+  assert.match(find('members of a choir').text, /drawn as in this lesson/, 'the choir question names the whisker convention it marks');
+  assert.match(plain(SOURCE), /Both ways are in use: check which one your own board's mark schemes use\./, 'the page says both whisker conventions exist');
+  assert.ok(!/The whisker does not go to the fence/.test(SOURCE), 'whisker-to-fence is not called wrong');
 });
 
 test('lesson 3: the mean and standard deviation rule', () => {
@@ -214,7 +219,14 @@ test('lesson 3: the mean and standard deviation rule', () => {
   assert.equal(dp(low, 3), '50.134'); assert.equal(dp(high, 3), '73.866');
   const commute = fromList([18, 22, 25, 19, 47, 21, 24, 23, 20, 26, 17, 28]);
   assert.equal(sf(commute.mean + 2 * commute.sigma, 4), '39.33');
-  assert.equal(sf(fromList([18, 22, 25, 19, 21, 24, 23, 20, 26, 17, 28]).sigma, 3), '3.32');
+  const eleven = [18, 22, 25, 19, 21, 24, 23, 20, 26, 17, 28];
+  assert.deepEqual([sumOf(eleven), sumOfSquares(eleven)], [290 - 47, 7698 - 47 ** 2]);
+  assert.deepEqual([sumOf(eleven), sumOfSquares(eleven)], [243, 5489]);
+  assert.equal(sf(fromList(eleven).sigma, 3), '3.32');
+  assert.equal(dp(fromList(eleven).variance, 3), '10.992');
+  const elevenQ = quartiles(eleven);
+  assert.deepEqual([elevenQ.median, elevenQ.q1, elevenQ.q3, elevenQ.q3 - elevenQ.q1], [22, 19, 25, 6], 'the table: median and IQR without 47');
+  assert.deepEqual([dp(fromList(eleven).mean, 1), dp(commute.mean, 1), sf(commute.sigma, 3), Math.max(...eleven) - Math.min(...eleven)], ['22.1', '24.2', '7.58', 11]);
 
   const eels = expectKey('lengths of 50 eels', exact(31.4 + 2 * 4.6));
   expectWrong(eels, exact(31.4 + 4.6), '1 SD'); expectWrong(eels, exact(31.4 + 3 * 4.6), '3 SD'); expectWrong(eels, exact(31.4 - 2 * 4.6), 'the lower limit');
@@ -224,7 +236,7 @@ test('lesson 3: the mean and standard deviation rule', () => {
   expectWrong(p, exact(puzzle.mean + 2 * puzzle.sigma), '2 SD'); expectWrong(p, exact(puzzle.mean + puzzle.variance), 'the variance added'); expectWrong(p, exact(puzzle.mean - 3 * puzzle.sigma), 'the lower limit');
   const emails = [12, 15, 14, 13, 16, 14, 15, 13, 14, 26];
   const e = fromList(emails);
-  const eq = expectKey('numbers of emails', sf(e.mean + 2 * e.sigma, 3));
+  const eq = expectKey('books returned to a library', sf(e.mean + 2 * e.sigma, 3));
   expectWrong(eq, sf(e.mean + 2 * e.s, 3), 'divisor n - 1'); expectWrong(eq, sf(e.mean + 2 * e.variance, 3), 'the variance');
   expectHint(eq, sumOf(emails), sumOfSquares(emails));
   assert.ok(26 > e.mean + 2 * e.sigma);
@@ -268,6 +280,7 @@ test('lessons 4 and 5: the Oxford March example, keep or remove, and removing va
   const afterRemoval = fromTotals(14, 652 - 94, 31192 - 94 ** 2);
   assert.deepEqual([sf(afterRemoval.mean, 3), sf(afterRemoval.sigma, 3)], ['39.9', '2.87']);
   assert.deepEqual([sf(fromList(fifteen).mean, 3), sf(fromList(fifteen).sigma, 3)], ['43.5', '13.8']);
+  assert.equal(sf(fromTotals(15, 652, 31192).sigma, 3), '13.8');
   const compost = [7.1, 6.8, 7.5, 8.0, 6.9, 7.3, 7.7, 7.2, 6.6, 15.6];
   assert.equal(tenths(compost), 80.7);
   assert.equal(Math.round(sumOfSquares(compost) * 100) / 100, 715.85);
@@ -307,12 +320,17 @@ test('lesson 6: cleaning data, with the raw Met Office file read again', () => {
   const januaryCells = rawCells('Tiree', 1, 'sun_hours', [2005, 2006, 2007, 2008, 2009]);
   assert.deepEqual(januaryCells, ['29.6#', '38.1#', '---', '29.8#', '41.9#']);
 
-  const februaryCells = rawCells('Tiree', 2, 'sun_hours', [2002, 2003, 2004, 2005, 2006]);
-  assert.ok(find('sunshine, in hours, for the years').text.includes(februaryCells.join(', ').replace(/, ([^,]*)$/, ' and $1')));
-  const february = februaryCells.map(rawValue).filter((v) => v !== null);
-  const feb = expectKey('Tiree in February', exact(tenths(february) / february.length));
-  expectWrong(feb, exact(tenths(february) / 5), 'the missing year as 0'); expectWrong(feb, dp(tenths(february) / 5, 1), 'the same, rounded');
-  expectHint(feb, tenths(february));
+  const februaryCells = rawCells('Tiree', 2, 'sun_hours', [2000, 2001, 2002, 2003, 2004, 2005]);
+  assert.ok(find('Tiree in February').text.includes(februaryCells.join(', ').replace(/, ([^,]*)$/, ' and $1')));
+  const sensor = februaryCells.filter((c) => c.endsWith('#')).map(rawValue);
+  const withValue = februaryCells.map(rawValue).filter((v) => v !== null);
+  assert.equal(sensor.length, 3);
+  const feb = expectKey('Tiree in February', exact(tenths(sensor) / sensor.length));
+  expectWrong(feb, exact(tenths(withValue) / withValue.length), 'all five values'); expectWrong(feb, dp(tenths(withValue) / withValue.length, 1), 'all five, rounded');
+  expectWrong(feb, exact(tenths(sensor) / 4), 'the missing year counted'); expectWrong(feb, '52.28', 'the same, 2 d.p.'); expectWrong(feb, dp(tenths(sensor) / 4, 1), 'the same, 1 d.p.');
+  expectHint(feb, tenths(sensor));
+  const cleanFebruary = CLEAN_ROWS.filter((r) => r.station === 'Tiree' && r.month === '2' && Number(r.year) >= 2000 && Number(r.year) <= 2005).map((r) => r.sun_sensor);
+  assert.deepEqual(cleanFebruary, ['Campbell-Stokes', 'Campbell-Stokes', 'automatic', 'automatic', '', 'automatic']);
 
   const coffee = expectKey('cup of coffee', exact((167 - 32) / 1.8));
   expectWrong(coffee, dp(167 / 1.8, 2), 'no 32 taken away'); expectWrong(coffee, dp(167 / 1.8, 1), 'no 32 taken away, 1 d.p.'); expectWrong(coffee, exact(1.8 * 167 + 32), 'the formula the other way');
@@ -325,9 +343,13 @@ test('lesson 6: cleaning data, with the raw Met Office file read again', () => {
   expectWrong(june, sf(tenths(all) / 5, 3), 'all five'); expectWrong(june, exact(tenths(all) / 5), 'all five, unrounded');
   expectWrong(june, sf(tenths(measured) / 5, 3), 'divided by 5'); expectWrong(june, exact(tenths(measured) / 5), 'divided by 5, unrounded');
 
-  assert.match(correctOption('birth masses of 12 lambs'), /4\.5/);
+  assert.match(correctOption('100-metre race'), /13\.9/);
   const lerwickFirstSensor = RAW_ROWS.filter((r) => r.station === 'Lerwick' && r.sun_hours.endsWith('#')).sort((a, b) => a.year - b.year || a.month - b.month)[0];
   assert.deepEqual([lerwickFirstSensor.year, lerwickFirstSensor.month], ['2008', '5']);
+  // "nearly all": from May 2008 every Lerwick sunshine value has a # except January 2010, which is an estimate.
+  const lerwickFromMay2008 = RAW_ROWS.filter((r) => r.station === 'Lerwick' && Number(r.year) * 12 + Number(r.month) >= 2008 * 12 + 5);
+  assert.deepEqual(lerwickFromMay2008.filter((r) => !r.sun_hours.endsWith('#')).map((r) => `${r.year}-${r.month} ${r.sun_hours}`), ['2010-1 38.5*']);
+  assert.match(find('from May 2008 onwards').text, /nearly all of Lerwick's sunshine values have a # from May 2008 onwards, and none before/);
   assert.match(correctOption('from May 2008 onwards'), /change to the automatic sensor/);
 });
 
@@ -349,7 +371,7 @@ test('the data-set set: December at Oxford, read again from the CSV', () => {
   assert.equal(correctOption('Which Decembers at Oxford'), '2010 and 2015');
   const kept = values.filter((v) => v >= df.lower && v <= df.upper);
   const keptStats = fromList(kept);
-  const sdQ = expectKey('other 28 December values', sf(keptStats.sigma, 3));
+  const sdQ = expectKey('of tmax at Oxford that are left', sf(keptStats.sigma, 3));
   expectWrong(sdQ, sf(fromTotals(30, sumOf(kept), sumOfSquares(kept)).sigma, 3), 'still divided by 30'); expectWrong(sdQ, sf(fromList(values).sigma, 3), 'all 30');
   expectHint(sdQ, tenths(kept), Math.round(sumOfSquares(kept) * 100) / 100);
   assert.equal(dp(fromList(values).mean, 2), '8.25'); assert.equal(dp(keptStats.mean, 2), '8.26');
@@ -361,24 +383,26 @@ test('the Flip it, spot the mistake and mixed review answers', () => {
   assert.deepEqual([(18.6 + 43.4) / 2, exact((43.4 - 18.6) / 4)], [31, '6.2']);
   const f1 = expectKey('lower fence of 4.2', exact((22.2 - 4.2) / 4));
   expectWrong(f1, exact(22.2 - 4.2), 'the gap'); expectWrong(f1, exact((22.2 - 4.2) / 1.5), 'divided by 1.5'); expectWrong(f1, exact((22.2 - 4.2) / 3), 'divided by 3');
-  const f2 = expectKey('Its limits are 12.5 and 50.9', exact((50.9 - 12.5) / 6));
+  const f2 = expectKey('limits for a data set are 12.5 and 50.9', exact((50.9 - 12.5) / 6));
   expectWrong(f2, exact((50.9 - 12.5) / 4), 'divided by 4'); expectWrong(f2, exact((50.9 - 12.5) / 2), '3 sigma'); expectWrong(f2, exact((50.9 + 12.5) / 2), 'the mean');
-  const upper = fences(33, 45).upper;
+  const upper = fences(36, 50).upper;
   const f3 = expectKey('smallest whole number', Math.floor(upper) + 1);
-  expectWrong(f3, upper, 'on the fence'); expectWrong(f3, 45 + (45 - 33), 'Q3 + IQR');
-  const iqr = (11.4 - 7.8) / 1.5;
-  const f4 = expectKey('upper fence of the 1.5 x IQR rule is 11.4', exact(7.8 - iqr));
-  expectWrong(f4, exact(7.8 - 1.5 * iqr), '1.5 IQR below Q3'); expectWrong(f4, exact(iqr), 'the IQR');
+  expectWrong(f3, upper, 'on the fence'); expectWrong(f3, 50 + (50 - 36), 'Q3 + IQR');
+  const iqr = (12.8 - 8.6) / 1.5;
+  const f4 = expectKey('upper fence of the 1.5 x IQR rule is 12.8', exact(8.6 - iqr));
+  expectWrong(f4, exact(8.6 - 1.5 * iqr), '1.5 IQR below Q3'); expectWrong(f4, exact(iqr), 'the IQR');
 
-  assert.match(correctOption('Mo says'), /fence is 32/);
-  assert.equal(20 + 1.5 * (20 - 12), 32);
+  assert.match(correctOption('Mo says'), /IQR, 6, so the fence is 30/);
+  assert.equal(21 + 1.5 * (21 - 15), 30); assert.equal(21 + 1.5 * 21, 52.5);
   assert.ok(49 < 40 + 2 * 6);
   assert.match(correctOption('Nia says'), /12/);
-  assert.equal(exact(tenths([112.4, 98.7, 120.5, 105.2]) / 4), '109.2');
-  assert.equal(exact(tenths([112.4, 98.7, 120.5, 105.2]) / 5), '87.36');
+  assert.equal(18500 / 1000, 18.5); assert.equal(18500 / 100, 185);
+  assert.match(correctOption('Omar says'), /18\.5 kilograms/);
   const pip = fromTotals(19, 455, 13080 - 45 ** 2);
   assert.equal(fromTotals(20, 500, 13080).sigma, Math.sqrt(29));
   assert.deepEqual([sf(pip.variance, 3), sf(pip.sigma, 3), sf(fromTotals(20, 455, 11055).sigma, 3)], ['8.37', '2.89', '5.93']);
+  const pipQ = find('Pip says');
+  expectInSolution(pipQ, sf(11055 / 19 - (455 / 19) ** 2, 3), sf(pip.sigma, 3), sf(fromTotals(20, 455, 11055).sigma, 3));
 
   const sixteen = [40, 47, 44, 53, 46, 45, 48, 43, 29, 46, 50, 44, 47, 49, 45, 61];
   const mq = quartiles(sixteen);
@@ -394,9 +418,11 @@ test('the Flip it, spot the mistake and mixed review answers', () => {
   const diary = [2.4, 0, 5.1, 0.6, 3.8];
   const m3 = expectKey('weather diary', exact(tenths(diary) / diary.length));
   expectWrong(m3, exact(tenths(diary) / 7), 'divided by 7'); expectWrong(m3, exact(tenths(diary) / 4), 'the 0 left out');
-  const heights = [4.2, 3.9, 5.1, 4.6, 4.4, 4.0];
-  const m4 = expectKey('heights of 6 seedlings', sf(tenths(heights) / 6, 3));
-  expectWrong(m4, sf((tenths(heights) - 5.1 + 51) / 6, 4), '51 left as it was'); expectWrong(m4, exact((tenths(heights) - 5.1) / 5), '51 removed');
+  const calls = [4.5, 6.2, 3.8, 312 / 60, 5.4, 4.9, 6.0];
+  const m4 = expectKey('lengths of 7 phone calls', sf(tenths(calls) / 7, 3));
+  const asTyped = (tenths(calls) - 5.2 + 312) / 7;
+  expectWrong(m4, sf(asTyped, 4), '312 left as it was'); expectWrong(m4, sf(asTyped, 3), 'the same, 3 s.f.');
+  expectWrong(m4, sf((tenths(calls) - 5.2) / 6, 4), '312 removed'); expectWrong(m4, sf((tenths(calls) - 5.2) / 6, 3), 'the same, 3 s.f.');
   assert.match(correctOption('data logger'), /^Treat them as missing/);
 });
 
@@ -486,7 +512,7 @@ test('the blanks in every "Now you finish it" example are right', () => {
   assert.deepEqual(blanks, [
     exact(bf.iqr), exact(bf.upper), exact(bf.lower),
     exact(48.5 - 2 * 3.2), exact(48.5 + 2 * 3.2),
-    exact(80.7 - 15.6), exact(715.85 - 15.6 ** 2), sf((80.7 - 15.6) / 9, 3),
+    exact(80.7 - 15.6), exact(715.85 - 15.6 ** 2), sf((80.7 - 15.6) / 9, 3), sf(fromTotals(9, 80.7 - 15.6, 715.85 - 15.6 ** 2).sigma, 3),
     exact(tenths(january)), String(january.length), exact(tenths(january) / january.length),
     exact(59 + 1.5 * 26), exact((59 + 1.5 * 26) / 2.5),
   ]);

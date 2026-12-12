@@ -95,12 +95,12 @@
       <ol class="steps"><li>In order: 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 47. With 12 values, the lower half is the first 6 and the upper half is the last 6.</li><li>{m:Q_1=(19+20)/2=19.5} and {m:Q_3=(25+26)/2=25.5}, so {m:"IQR"=25.5-19.5=6}.</li><li>{m:1.5*"IQR"=1.5*6=9}.</li><li>Lower fence {m:19.5-9=10.5}. Upper fence {m:25.5+9=34.5}.</li><li>No time is below 10.5. Only 47 is above 34.5.</li></ol>
       <p>So 47 minutes is an outlier, and no other time is. The fences are 9 minutes beyond the quartiles, and 47 is more than 20 minutes beyond the upper quartile.</p>
     </div>
-    <p><b>Why 1.5?</b> It is a choice that has become standard, not a law of nature. It is wide enough that ordinary data rarely has a value beyond the fences, so a value beyond them deserves a second look. Why the rule is built on the quartiles, and not on the mean, is in &ldquo;Why it works&rdquo; at the end of the page.</p>
+    <p><b>Why 1.5?</b> It is a choice that has become standard, not a law of nature. It is wide enough that most values in ordinary data lie inside the fences, so a value beyond them deserves a second look. Why the rule is built on the quartiles, and not on the mean, is in &ldquo;Why it works&rdquo; at the end of the page.</p>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Ten bus journeys took, in minutes and in order, 31, 33, 34, 36, 37, 38, 40, 41, 43 and 58. Use the 1.5 &times; IQR rule to find the fences.</p>
+      <p>Ten ferry crossings took, in minutes and in order, 31, 33, 34, 36, 37, 38, 40, 41, 43 and 58. Use the 1.5 &times; IQR rule to find the fences.</p>
       <ol class="steps"><li>The lower half is 31, 33, 34, 36, 37, and the upper half is 38, 40, 41, 43, 58. The middle values of the halves give the interquartile range: {m:"IQR"=}<span class="blank" data-answers="7">___</span>.</li><li>Add 1.5 &times; IQR to the upper quartile: the upper fence is <span class="blank" data-answers="51.5">___</span>.</li><li>Take 1.5 &times; IQR away from the lower quartile: the lower fence is <span class="blank" data-answers="23.5">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:Q_1=34} and {m:Q_3=41}, so {m:"IQR"=7} and {m:1.5*7=10.5}. The fences are {m:34-10.5=23.5} and {m:41+10.5=51.5}. So 58 minutes is an outlier, and no journey is below the lower fence.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:Q_1=34} and {m:Q_3=41}, so {m:"IQR"=7} and {m:1.5*7=10.5}. The fences are {m:34-10.5=23.5} and {m:41+10.5=51.5}. So 58 minutes is an outlier, and no crossing is below the lower fence.</p></details>
     </div>
   </div>
 </section>
@@ -108,14 +108,14 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: the 1.5 &times; IQR rule</h2>
     <div class="q" data-answers="6.25" data-mode="value">
-      <p class="qtext">Eleven parcels have masses, in kilograms, of 4.2, 3.8, 5.1, 4.6, 9.7, 4.0, 4.4, 3.5, 4.9, 4.3 and 4.7. Find the upper fence for the 1.5 &times; IQR rule, in kilograms. Give the exact value. Type the number only.</p>
+      <p class="qtext">Eleven watermelons have masses, in kilograms, of 4.2, 3.8, 5.1, 4.6, 9.7, 4.0, 4.4, 3.5, 4.9, 4.3 and 4.7. Find the upper fence for the 1.5 &times; IQR rule, in kilograms. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Put the masses in order. With 11 values the median is the 6th, and it goes in neither half: each half has 5 values.</li><li>{m:Q_1=4.0} and {m:Q_3=4.9}. Find the IQR, then add 1.5 times it to {m:Q_3}.</li></ol>
       <ul class="wrong">
         <li data-if="5.85">You put the median, 4.4, into both halves. When the number of values is odd, the median is in neither half.</li>
         <li data-if="5.8">That is {m:Q_3+"IQR"}. The fence is 1.5 &times; IQR above {m:Q_3}.</li>
         <li data-if="7.35">That is {m:1.5*Q_3}. Multiply the interquartile range by 1.5, not the quartile.</li>
       </ul>
-      <div class="solution"><p>In order: 3.5, 3.8, 4.0, 4.2, 4.3, 4.4, 4.6, 4.7, 4.9, 5.1, 9.7. The median is 4.4. Lower half 3.5 to 4.3, so {m:Q_1=4.0}. Upper half 4.6 to 9.7, so {m:Q_3=4.9}. {m:"IQR"=0.9} and {m:1.5*0.9=1.35}, so the upper fence is {m:4.9+1.35=6.25} kilograms. The parcel of 9.7 kilograms is an outlier.</p></div>
+      <div class="solution"><p>In order: 3.5, 3.8, 4.0, 4.2, 4.3, 4.4, 4.6, 4.7, 4.9, 5.1, 9.7. The median is 4.4. Lower half 3.5 to 4.3, so {m:Q_1=4.0}. Upper half 4.6 to 9.7, so {m:Q_3=4.9}. {m:"IQR"=0.9} and {m:1.5*0.9=1.35}, so the upper fence is {m:4.9+1.35=6.25} kilograms. The watermelon of 9.7 kilograms is an outlier.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">The resting pulse rates of 14 adults, in beats a minute, are 68, 74, 61, 95, 66, 48, 70, 63, 88, 67, 71, 64, 73 and 69. How many of them are outliers by the 1.5 &times; IQR rule? Give your answer as a whole number. Type the number only.</p>
@@ -139,22 +139,22 @@
     <div class="q" data-type="mc">
       <p class="qtext">A data set has {m:Q_1=20} and {m:Q_3=28}. Its largest value is 40. Is 40 an outlier by the 1.5 &times; IQR rule?</p>
       <ul class="options">
-        <li data-correct>No: the upper fence is 40, and a value has to be above the fence to be an outlier</li>
-        <li data-why="Being the largest value is not enough. Work out the upper fence and compare.">Yes: it is the largest value</li>
+        <li data-correct>No: it is on the upper fence, not above it</li>
+        <li data-why="The rule needs a value more than 1.5 times the IQR beyond the quartile. A value exactly on the fence is not beyond it.">Yes: it is on the upper fence, and a value on the fence counts</li>
         <li data-why="The rule measures from the upper quartile, 28, not from the median.">Yes: it is more than 1.5 times the interquartile range above the median</li>
       </ul>
       <ol class="ladder"><li>{m:"IQR"=28-20=8}. Work out the upper fence.</li><li>Is 40 above the fence, or on it?</li></ol>
       <div class="solution"><p>The upper fence is {m:28+1.5*8=28+12=40}. The value 40 is on the fence, not beyond it, so it is not an outlier by this rule.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">In a data set of 40 values, the largest value is 58. It is typed in again by mistake as 580. What happens to the upper fence of the 1.5 &times; IQR rule?</p>
+      <p class="qtext">In a data set of 40 values, the largest value is 63. It is typed in again by mistake as 630. What happens to the upper fence of the 1.5 &times; IQR rule?</p>
       <ul class="options">
         <li data-correct>It does not change, because the quartiles do not change</li>
         <li data-why="The fence is worked out from the quartiles. Changing the largest value does not move either quartile.">It goes up by a lot</li>
         <li data-why="Nothing in the working gets smaller: the quartiles stay where they are.">It goes down</li>
       </ul>
       <ol class="ladder"><li>Which values does the upper fence depend on?</li><li>Is the largest value used to find {m:Q_1} or {m:Q_3}? Does its size matter, or only its position?</li></ol>
-      <div class="solution"><p>The upper fence is {m:Q_3+1.5*"IQR"}. The quartiles depend on the values near a quarter and three quarters of the way through the ordered data. The largest value stays the largest, whether it is 58 or 580, so the quartiles and the fence stay the same. The value 580 will be beyond the fence, so the rule will flag it.</p></div>
+      <div class="solution"><p>The upper fence is {m:Q_3+1.5*"IQR"}. The quartiles depend on the values near a quarter and three quarters of the way through the ordered data. The largest value stays the largest, whether it is 63 or 630, so the quartiles and the fence stay the same. The value 630 will be beyond the fence, so the rule will flag it.</p></div>
     </div>
   </div>
 </section>
@@ -168,14 +168,15 @@
       <ul class="tick">
         <li>draw the box from {m:Q_1} to {m:Q_3}, with a line at the median, as before;</li>
         <li>mark each outlier with a cross, at its value;</li>
-        <li>end each whisker at the most extreme value that is <em>not</em> an outlier. The whisker does not go to the fence, because no value need lie at the fence.</li>
+        <li>end each whisker at the most extreme value that is <em>not</em> an outlier. This page draws them this way.</li>
       </ul>
-      <p>Some books draw the whisker to the fence instead. Check how your own board&rsquo;s mark schemes want it drawn.</p>
+      <p>Some books and mark schemes draw the whisker out to the fence instead. Both ways are in use: check which one your own board&rsquo;s mark schemes use.</p>
+      <p>The crosses are still values in the data. So the largest value may be a cross, not the end of a whisker, and the range is worked out from the crosses too.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the cycling times as a box plot</h3>
       <p>Draw a box plot of the twelve cycling times from lesson 1, showing the outlier.</p>
-      <ol class="steps"><li>From lesson 1: {m:Q_1=19.5}, {m:Q_3=25.5}, the fences are 10.5 and 34.5, and 47 is the only outlier.</li><li>The median is halfway between the 6th and 7th times in order: {m:(22+23)/2=22.5}.</li><li>The lower whisker ends at the smallest time, 17, because it is not an outlier.</li><li>The upper whisker ends at 28, the largest time that is not an outlier. A cross marks 47.</li></ol>
+      <ol class="steps"><li>From lesson 1: {m:Q_1=19.5}, {m:Q_3=25.5}, the fences are 10.5 and 34.5, and 47 is the only outlier.</li><li>The median is halfway between the 6th and 7th times in order: {m:(22+23)/2=22.5}.</li><li>The lower whisker ends at the smallest time, 17, because it is not an outlier.</li><li>The upper whisker ends at 28, the largest time that is not an outlier. A cross marks 47.</li><li>The range is still the largest value minus the smallest: {m:47-17=30} minutes, from the cross to the end of the lower whisker.</li></ol>
       <figure class="figure-lg">{fig:outliers-cleaning-commute}<figcaption>The cycling times. The upper whisker stops at 28 minutes, and the cross shows the outlier.</figcaption></figure>
       <p>The cross makes the unusual ride stand out, and the box and whiskers show the spread of the other eleven.</p>
     </div>
@@ -187,7 +188,7 @@
     <div class="q" data-answers="34" data-mode="value">
       <p class="qtext">The box plot shows the waiting times at a clinic, in minutes. Find the range of the waiting times, in minutes. Give your answer as a whole number. Type the number only.</p>
       <figure class="qfig-lg">{fig:outliers-cleaning-clinic}</figure>
-      <ol class="ladder"><li>The range is the largest value minus the smallest. The crosses are values in the data too.</li><li>Which mark on the plot is the largest value?</li></ol>
+      <ol class="ladder"><li>The range is the largest value minus the smallest. Which marks on the plot are values in the data?</li><li>Which mark on the plot is the largest value?</li></ol>
       <ul class="wrong">
         <li data-if="21">That uses the end of the upper whisker, 33. The crosses are real values, and the largest one is the largest value.</li>
         <li data-if="7">That is the interquartile range, the length of the box.</li>
@@ -195,13 +196,13 @@
       <div class="solution"><p>The smallest value is 12, at the end of the lower whisker. The largest is the cross at 46. The range is {m:46-12=34} minutes.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The ages, in years, of the members of a choir have {m:Q_1=41}, median 46 and {m:Q_3=52}. The four oldest members are 63, 67, 70 and 78. On a box plot that shows outliers by the 1.5 &times; IQR rule, where does the upper whisker end?</p>
+      <p class="qtext">The ages, in years, of the members of a choir have {m:Q_1=41}, median 46 and {m:Q_3=52}. The four oldest members are 63, 67, 70 and 78. On a box plot that shows outliers by the 1.5 &times; IQR rule, drawn as in this lesson, where does the upper whisker end?</p>
       <ul class="options">
         <li data-correct>At 67, the oldest age that is not an outlier</li>
-        <li data-why="The fence is a boundary, not a value in the data. The whisker ends at a real value.">At 68.5, the upper fence</li>
+        <li data-why="On this page the whisker ends at a real value, the largest that is not an outlier. (Some books draw it to the fence.)">At 68.5, the upper fence</li>
         <li data-why="78 is above the upper fence, so it is marked with a cross, and so is 70.">At 78, the oldest age</li>
       </ul>
-      <ol class="ladder"><li>Work out the upper fence: {m:52+1.5*11}.</li><li>Which of the four ages are below the fence? The whisker ends at the largest of them.</li></ol>
+      <ol class="ladder"><li>Work out the interquartile range, then the upper fence.</li><li>The upper fence is {m:52+1.5*11=68.5}. Which of the four ages are below it? The whisker ends at the largest of them.</li></ol>
       <div class="solution"><p>{m:"IQR"=52-41=11}, so the upper fence is {m:52+16.5=68.5}. 70 and 78 are above it, so they are crosses. The largest age below the fence is 67, so the upper whisker ends at 67.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -222,7 +223,7 @@
     <h2>3. The mean and standard deviation rule</h2>
     <p>The second kind of rule measures distance from the mean, in standard deviations. Use {m:sigma}, the standard deviation with divisor {m:n}, unless a question says otherwise.</p>
     <div class="key">
-      <p><b>Key idea: the mean &plusmn; {m:k} standard deviations rule.</b> A value is an outlier if it is more than {m:k} standard deviations from the mean: below <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> {m:-k sigma}, or above <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> {m:+k sigma}.</p>
+      <p><b>Key idea: the mean &plusmn; {m:k} standard deviations rule.</b> A value is an outlier if it is more than {m:k} standard deviations from the mean: below <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> {m:-k sigma}, or above <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> {m:+k sigma}. These two values are the lower and upper <b>limits</b>.</p>
       <p>A common choice is {m:k=2}. A question may give another value, such as {m:k=3}. Use the rule the question states.</p>
     </div>
     <p><b>On your calculator.</b> Put the data into the single-variable statistics mode, as in Location and spread, and read off <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> and {m:sigma_x} (the standard deviation with divisor {m:n}). A check value: 2, 4, 4, 4, 5, 5, 7, 9 gives <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = 5 and {m:sigma_x=2}. From summary statistics, use <math alttext="sigma squared = (sum of x squared) over n minus x bar squared"><msup><mi>&sigma;</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&minus;</mo><msup><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mn>2</mn></msup></math>.</p>
@@ -236,7 +237,7 @@
     <div class="worked">
       <h3>Worked example: both rules on the cycling times</h3>
       <p>For the twelve cycling times, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 290 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 7698. Compare the mean &plusmn; 2 standard deviations rule with the 1.5 &times; IQR rule.</p>
-      <ol class="steps"><li><math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = {m:290/12=24.1667"..."} and {m:sigma^2=7698/12-24.1667^2=57.472"..."}, so {m:sigma=7.581"..."}.</li><li>The upper limit is {m:24.1667+2*7.581=39.33} (to 4 significant figures). 47 is above it, so it is an outlier by this rule too.</li><li>Leave 47 out and the other eleven times have {m:sigma=3.32} (to 3 significant figures). The one long ride more than doubled the standard deviation.</li></ol>
+      <ol class="steps"><li><math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = {m:290/12=24.1667"..."} and {m:sigma^2=7698/12-24.1667^2=57.472"..."}, so {m:sigma=7.581"..."}.</li><li>The upper limit is {m:24.1667+2*7.581=39.33} (to 4 significant figures). 47 is above it, so it is an outlier by this rule too.</li><li>Leave 47 out. The other eleven times have <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = {m:290-47=243} and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = {m:7698-47^2=5489}, so <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = {m:243/11=22.09"..."} and {m:sigma^2=5489/11-22.0909^2=499-488.008=10.992}, which gives {m:sigma=3.32} (to 3 significant figures). The one long ride more than doubled the standard deviation.</li></ol>
       <p>The upper limit, 39.33, is further out than the upper fence, 34.5, because the outlier itself made {m:sigma} bigger. With several outliers, this rule can miss some of them.</p>
     </div>
     <div class="worked faded">
@@ -261,7 +262,7 @@
       <div class="solution"><p>{m:31.4+2*4.6=31.4+9.2=40.6} centimetres.</p></div>
     </div>
     <div class="q" data-answers="68.4" data-mode="value">
-      <p class="qtext">40 people time how long they take to solve a puzzle, {m:x} seconds. <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 2088 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 110&nbsp;160. A question uses the rule &ldquo;more than 3 standard deviations from the mean&rdquo;. Find the upper limit, in seconds. Give the exact value. Type the number only.</p>
+      <p class="qtext">40 people time how long they take to solve a puzzle, {m:x} seconds. <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 2088 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 110&nbsp;160. Use the rule &ldquo;more than 3 standard deviations from the mean&rdquo;. Find the upper limit, in seconds. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li><math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = {m:2088/40=52.2}.</li><li>{m:sigma^2=frac(110160, 40)-52.2^2}. Take the square root, then add 3 standard deviations to the mean.</li></ol>
       <ul class="wrong">
         <li data-if="63">That is 2 standard deviations above the mean. This question&rsquo;s rule uses 3.</li>
@@ -271,7 +272,7 @@
       <div class="solution"><p><math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = 52.2 and {m:sigma^2=2754-2724.84=29.16}, so {m:sigma=5.4}. The upper limit is {m:52.2+3*5.4=52.2+16.2=68.4} seconds.</p></div>
     </div>
     <div class="q" data-answers="22.7" data-mode="value">
-      <p class="qtext">The numbers of emails a person receives on 10 days are 12, 15, 14, 13, 16, 14, 15, 13, 14 and 26. Find the upper limit for the mean &plusmn; 2 standard deviations rule (standard deviation with divisor {m:n}), to 3 significant figures. Type the number only.</p>
+      <p class="qtext">The numbers of books returned to a library on 10 days are 12, 15, 14, 13, 16, 14, 15, 13, 14 and 26. Find the upper limit for the mean &plusmn; 2 standard deviations rule (standard deviation with divisor {m:n}), to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Use your calculator&rsquo;s statistics mode, or find <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 152 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 2452.</li><li><math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = 15.2 and {m:sigma^2=245.2-15.2^2=14.16}.</li></ol>
       <ul class="wrong">
         <li data-if="23.1">You used the divisor {m:n-1}. This question uses {m:sigma}, with divisor {m:n}.</li>
@@ -314,7 +315,7 @@
     <p>The next example uses <a href="data-set.html">the practice data set</a>. The column tmax_degC is the <b>mean daily maximum temperature</b> for a month: the highest temperature of each day, averaged over the month, in degrees Celsius. The column tmin_degC is the <b>mean daily minimum temperature</b>, worked out the same way from the lowest temperature of each day, and airfrost_days is the number of <b>days of air frost</b> in the month.</p>
     <div class="worked">
       <h3>Worked example: a real but unusual month</h3>
-      <p>For the 30 Marches at Oxford from 1991 to 2020, tmax has {m:Q_1=10.6}, median 11.45 and {m:Q_3=12.4}. The lowest value is 6.3 degrees Celsius, in March 2013. Is it an outlier, and should it be kept?</p>
+      <p>For the 30 Marches at Oxford from 1991 to 2020, tmax has (by the rule in Location and spread) {m:Q_1=10.6}, median 11.45 and {m:Q_3=12.4}. The lowest value is 6.3 degrees Celsius, in March 2013. Is it an outlier, and should it be kept?</p>
       <ol class="steps"><li>{m:"IQR"=12.4-10.6=1.8} and {m:1.5*1.8=2.7}. The lower fence is {m:10.6-2.7=7.9}, and the upper fence is {m:12.4+2.7=15.1}.</li><li>6.3 is below 7.9, so March 2013 is an outlier. No other March is beyond a fence.</li><li>Could it be right? A month much colder than usual is possible weather. The data set shows the same month was also extreme in other ways: tmin was 0.2 degrees Celsius and there were 16 days of air frost, both far from every other March in the 30 years.</li><li>Nothing in the data set marks the value as estimated or missing.</li></ol>
       <p>So keep it. It is a real, very cold March. Removing it would make March at Oxford look more settled than it was.</p>
       <figure class="figure-lg">{fig:outliers-cleaning-oxford-march}<figcaption>The 30 Oxford Marches. The cross is March 2013.</figcaption></figure>
@@ -396,13 +397,13 @@
       <h3>Worked example: removing a value from the totals</h3>
       <p>For 15 values, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 652 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 31&nbsp;192. One value, 94, is found to be a typing error, and the original record is lost, so it is removed. Find the mean and the standard deviation of the other 14 values.</p>
       <ol class="steps"><li>New totals: <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = {m:652-94=558} and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = {m:31192-94^2=31192-8836=22356}. Now {m:n=14}.</li><li><math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = {m:558/14=39.857"..."}, which is 39.9 to 3 significant figures.</li><li>{m:sigma^2=22356/14-39.857^2=1596.857-1588.592=8.265"..."}, so {m:sigma=2.87} to 3 significant figures.</li></ol>
-      <p>Before the removal, the mean was 43.5 and the standard deviation was 13.8 (to 3 significant figures). One wrong value had made the data look nearly five times as spread out as it is.</p>
+      <p>Before the removal, the mean was {m:652/15=43.5} and the standard deviation was {m:sqrt(31192/15-43.467^2)=13.8} (both to 3 significant figures). One wrong value had made the data look nearly five times as spread out as it is.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Ten bags of compost have masses {m:x} kilograms with <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 80.7 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 715.85. One of them, 15.6 kilograms, is a larger size of bag that was counted by mistake, so it is left out. Find the mean mass of the other nine bags.</p>
-      <ol class="steps"><li>Take the mass of the larger bag off the total: the new <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> is <span class="blank" data-answers="65.1">___</span>.</li><li>Take its square, 243.36, off the total of the squares: the new <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> is <span class="blank" data-answers="472.49">___</span>.</li><li>Divide the new total by the nine bags: the mean is <span class="blank" data-answers="7.23">___</span> kilograms, to 3 significant figures.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p><math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = {m:80.7-15.6=65.1} and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = {m:715.85-243.36=472.49}. The mean is {m:65.1/9=7.2333"..."}, which is 7.23 kilograms. (The standard deviation of the nine is {m:sqrt(472.49/9-7.2333^2)=0.422} kilograms, to 3 significant figures.)</p></details>
+      <p>Ten bags of compost have masses {m:x} kilograms with <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 80.7 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 715.85. One of them, 15.6 kilograms, is a larger size of bag that was counted by mistake, so it is left out. Find the mean and the standard deviation of the masses of the other nine bags.</p>
+      <ol class="steps"><li>Take the mass of the larger bag off the total: the new <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> is <span class="blank" data-answers="65.1">___</span>.</li><li>Take its square, 243.36, off the total of the squares: the new <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> is <span class="blank" data-answers="472.49">___</span>.</li><li>Divide the new total by the nine bags: the mean is <span class="blank" data-answers="7.23">___</span> kilograms, to 3 significant figures.</li><li>{m:sigma^2=472.49/9-7.2333^2}, so the standard deviation is <span class="blank" data-answers="0.422">___</span> kilograms, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p><math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = {m:80.7-15.6=65.1} and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = {m:715.85-243.36=472.49}. The mean is {m:65.1/9=7.2333"..."}, which is 7.23 kilograms. {m:sigma^2=52.4989"..."-52.3211"..."=0.1778"..."}, so {m:sigma=0.42164"..."}, which is 0.422 kilograms.</p></details>
     </div>
   </div>
 </section>
@@ -500,9 +501,9 @@
     </div>
     <div class="worked">
       <h3>Worked example: a unit error</h3>
-      <p>A gardener measures 8 sunflower seedlings in centimetres: 12.4, 11.8, 0.13, 12.9, 13.1, 12.2, 11.6 and 12.7. Clean the data, and find the mean height.</p>
-      <ol class="steps"><li>0.13 centimetres is far too small for a seedling this age, and 0.13 metres is 13 centimetres, which fits with the rest. It was written in metres.</li><li>Convert it: {m:0.13*100=13} centimetres.</li><li>The cleaned total is 99.7, so the mean is {m:99.7/8=12.4625}, which is 12.5 centimetres to 3 significant figures.</li></ol>
-      <p>Left as it was, the 0.13 would have given a mean of 10.9 centimetres (to 3 significant figures), lower than seven of the eight seedlings.</p>
+      <p>A teacher measures the lengths of 8 used pencils in centimetres: 12.4, 11.8, 0.13, 12.9, 13.1, 12.2, 11.6 and 12.7. Clean the data, and find the mean length.</p>
+      <ol class="steps"><li>0.13 centimetres is far too short for a pencil, and 0.13 metres is 13 centimetres, which fits with the rest. It was written in metres.</li><li>Convert it: {m:0.13*100=13} centimetres.</li><li>The cleaned total is {m:12.4+11.8+13+12.9+13.1+12.2+11.6+12.7=99.7}, so the mean is {m:99.7/8=12.4625}, which is 12.5 centimetres to 3 significant figures.</li></ol>
+      <p>Left as it was, the 0.13 would have given a mean of 10.9 centimetres (to 3 significant figures), shorter than seven of the eight pencils.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -515,13 +516,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: cleaning data</h2>
-    <div class="q" data-answers="74.4" data-mode="value">
-      <p class="qtext">The raw file&rsquo;s sun_hours cells for Tiree in February, 2002 to 2006, are 52.5#, 78.3#, ---, 78.3# and 88.5#. Find the mean February sunshine, in hours, for the years that have a value. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>What does --- mean? Should that year count in {m:n}?</li><li>Four years have a value, and they add up to 297.6.</li></ol>
+    <div class="q" data-answers="69.7" data-mode="value">
+      <p class="qtext">The raw file&rsquo;s sun_hours cells for Tiree in February, 2000 to 2005, are 68.2, 95.6, 52.5#, 78.3#, --- and 78.3#. Find the mean February sunshine, in hours, of the values measured by the automatic sensor. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Which marker shows the automatic sensor? Which cell has no value at all?</li><li>Three cells have a #, and they add up to 209.1.</li></ol>
       <ul class="wrong">
-        <li data-if="59.52;59.5">You divided by 5, as if the missing year had 0 hours of sunshine. Leave it out, and divide by 4.</li>
+        <li data-if="74.58;74.6">That is the mean of all five values. The question asks only for the values with a #, from the automatic sensor.</li>
+        <li data-if="52.275;52.28;52.3">You divided by 4, counting the missing year. Leave out the ---: only three values have a #.</li>
       </ul>
-      <div class="solution"><p>2004 is missing, so use the other four: {m:52.5+78.3+78.3+88.5=297.6}, and {m:297.6/4=74.4} hours.</p></div>
+      <div class="solution"><p>2000 and 2001 have no #, so they came from the older recorder, and 2004 is missing. The sensor values are {m:52.5+78.3+78.3=209.1}, and {m:209.1/3=69.7} hours.</p></div>
     </div>
     <div class="q" data-answers="75" data-mode="value">
       <p class="qtext">A caf&eacute; records the temperature of each cup of coffee it serves, in degrees Celsius. One entry is 167, from a thermometer left on its Fahrenheit setting. Convert 167 degrees Fahrenheit to degrees Celsius, using {m:C=frac(F-32, 1.8)}. Give the exact value. Type the number only.</p>
@@ -542,17 +544,17 @@
       <div class="solution"><p>The values with no * are 6.6, 75.9 and 65.3, which add up to 147.8. The mean is {m:147.8/3=49.267"..."}, which is 49.3 millimetres. The mean of all five is 47.64, so here the conclusion hardly depends on the two estimates.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A farm records the birth masses of 12 lambs in kilograms. Eleven are between 3.8 and 5.6, and one is 45. What is the most likely explanation?</p>
+      <p class="qtext">A school records the times of 12 pupils in a 100-metre race, in seconds. Eleven are between 12.6 and 16.4, and one is 139. What is the most likely explanation?</p>
       <ul class="options">
-        <li data-correct>A recording error: probably 4.5 with the decimal point left out</li>
-        <li data-why="A newborn lamb cannot weigh 45 kilograms: that is the mass of a grown sheep.">A real, unusually heavy lamb, so keep it</li>
-        <li data-why="45 grams would be far too light for a lamb, so a change of unit does not explain it either.">A unit error: it was measured in grams</li>
+        <li data-why="139 minutes is more than two hours, even further from the rest, so a change of unit does not explain it.">A unit error: it was timed in minutes</li>
+        <li data-why="139 seconds is more than two minutes for 100 metres, slower than walking. Nobody running a race takes that long.">A real, unusually slow runner, so keep it</li>
+        <li data-correct>A recording error: probably 13.9 with the decimal point left out</li>
       </ul>
-      <ol class="ladder"><li>Could a newborn lamb weigh 45 kilograms?</li><li>Which small change to 45 gives a value like the others?</li></ol>
-      <div class="solution"><p>45 kilograms is impossible for a newborn lamb, and 45 grams is far too light. 4.5 kilograms fits with the rest, so the decimal point was probably left out. Check the record before correcting it.</p></div>
+      <ol class="ladder"><li>Could a pupil running a race take 139 seconds to cover 100 metres? Would a different unit help?</li><li>Which small change to 139 gives a value like the others?</li></ol>
+      <div class="solution"><p>139 seconds is slower than walking, and 139 minutes is longer still, so neither a real time nor a unit error explains it. 13.9 seconds fits with the rest, so the decimal point was probably left out. Check the record before correcting it.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">In the raw file, Lerwick&rsquo;s sunshine values have a # from May 2008 onwards. A student finds that the mean June sunshine at Lerwick is different for 1991 to 2007 and for 2008 to 2020. What should she say?</p>
+      <p class="qtext">In the raw file, nearly all of Lerwick&rsquo;s sunshine values have a # from May 2008 onwards, and none before. A student finds that the mean June sunshine at Lerwick is different for 1991 to 2007 and for 2008 to 2020. What should she say?</p>
       <ul class="options">
         <li data-correct>Part of the difference could come from the change to the automatic sensor, not from a change in the weather</li>
         <li data-why="The # marks how the value was measured, not a mistake. The values are real readings.">The values with a # are errors, so the later years should be left out</li>
@@ -630,12 +632,12 @@
         <li data-why="Check the upper fence too: 9.4 + 3.6 = 13.0, and 2015 has 13.4.">2010 only</li>
         <li data-why="1995 has 4.6, which is above the lower fence, 3.4, so it is not an outlier.">1995, 2010 and 2015</li>
       </ul>
-      <ol class="ladder"><li>The fences are 3.4 and {m:9.4+3.6}.</li><li>Look for values below 3.4 and values above 13.0.</li></ol>
+      <ol class="ladder"><li>You have the lower fence. Work out the upper fence too, from {m:Q_3=9.4}.</li><li>The fences are 3.4 and 13.0. Look for values below 3.4 and values above 13.0.</li></ol>
       <div class="solution"><p>The fences are 3.4 and 13.0 degrees Celsius. December 2010 (2.7) is below the lower fence, and December 2015 (13.4) is above the upper fence. Every other value is between them.</p></div>
     </div>
     <div class="q" data-answers="1.33" data-mode="value">
-      <p class="qtext">Leave out the two outliers, 2.7 and 13.4. Find the standard deviation {m:sigma} of the other 28 December values of tmax at Oxford, in degrees Celsius, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Take both values off <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math>, and both squares off <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math>. Now {m:n=28}.</li><li>The new totals are 231.3 and 1960.51.</li></ol>
+      <p class="qtext">Leave out the Decembers that are outliers by the 1.5 &times; IQR rule. Find the standard deviation {m:sigma} of the December values of tmax at Oxford that are left, in degrees Celsius, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The outliers are 2.7 (2010) and 13.4 (2015). Take both values off <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math>, and both squares off <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math>. Now {m:n=28}.</li><li>The new totals are 231.3 and 1960.51.</li></ol>
       <ul class="wrong">
         <li data-if="2.43">You changed the totals but still divided by 30. After the removal there are 28 values.</li>
         <li data-if="1.89">That is the standard deviation of all 30 values. Remove the two outliers from the totals first.</li>
@@ -643,7 +645,7 @@
       <div class="solution"><p><math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = {m:247.4-2.7-13.4=231.3} and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = {m:2147.36-7.29-179.56=1960.51}. <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = {m:231.3/28=8.2607"..."} and {m:sigma^2=70.0182-68.2394=1.7788"..."}, so {m:sigma=1.3337"..."}, which is 1.33 degrees Celsius. With all 30 values, {m:sigma=1.89}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The mean of all 30 December values is 8.25 degrees Celsius, and the mean of the 28 without the outliers is 8.26 (both to 2 decimal places). Why does removing the outliers hardly change the mean?</p>
+      <p class="qtext">The mean of all 30 December values is 8.25 degrees Celsius, and the mean of the values left when the outliers are removed is 8.26 (both to 2 decimal places). Why does removing the outliers hardly change the mean?</p>
       <ul class="options">
         <li data-correct>One outlier is below the rest and one is above, and the two together have a mean of 8.05, close to the mean of the rest</li>
         <li data-why="The mean is not resistant to outliers: one extreme value on its own moves it. Here two pull in opposite directions.">The mean is never changed by outliers</li>
@@ -678,7 +680,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>A data set has {m:Q_1=26}, and the upper fence of the 1.5 &times; IQR rule is 59. Find {m:Q_3}.</p>
-      <ol class="steps"><li>The upper fence is {m:Q_3+1.5(Q_3-26)=2.5Q_3-39}. Set it equal to 59: {m:2.5Q_3=}<span class="blank" data-answers="98">___</span>.</li><li>Divide by 2.5: {m:Q_3=}<span class="blank" data-answers="39.2">___</span>.</li></ol>
+      <ol class="steps"><li>{m:"IQR"=Q_3-26}, so the upper fence is {m:Q_3+1.5(Q_3-26)=Q_3+1.5Q_3-39=2.5Q_3-39}. Set it equal to 59: {m:2.5Q_3=}<span class="blank" data-answers="98">___</span>.</li><li>Divide by 2.5: {m:Q_3=}<span class="blank" data-answers="39.2">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:2.5Q_3=59+39=98}, so {m:Q_3=98/2.5=39.2}. Check: {m:"IQR"=13.2}, and {m:39.2+1.5*13.2=39.2+19.8=59}.</p></details>
     </div>
   </div>
@@ -697,7 +699,7 @@
       <div class="solution"><p>{m:4*"IQR"=22.2-4.2=18}, so {m:"IQR"=4.5}. (Then {m:Q_1=4.2+6.75=10.95} and {m:Q_3=22.2-6.75=15.45}.)</p></div>
     </div>
     <div class="q" data-answers="6.4" data-mode="value">
-      <p class="qtext">A question uses the rule &ldquo;more than 3 standard deviations from the mean&rdquo;. Its limits are 12.5 and 50.9. Find the standard deviation. Give the exact value. Type the number only.</p>
+      <p class="qtext">Use the rule &ldquo;more than 3 standard deviations from the mean&rdquo;. Its limits for a data set are 12.5 and 50.9. Find the standard deviation. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>The limits are the mean minus 3 standard deviations and the mean plus 3 standard deviations.</li><li>So they are {m:6 sigma} apart.</li></ol>
       <ul class="wrong">
         <li data-if="9.6">You divided by 4, as for the 2 standard deviations rule. With 3 on each side, the limits are {m:6 sigma} apart.</li>
@@ -706,23 +708,23 @@
       </ul>
       <div class="solution"><p>{m:6 sigma=50.9-12.5=38.4}, so {m:sigma=6.4}. (The mean is {m:(12.5+50.9)/2=31.7}.)</p></div>
     </div>
-    <div class="q" data-answers="64" data-mode="value">
-      <p class="qtext">A data set of whole numbers has {m:Q_1=33} and {m:Q_3=45}. What is the smallest whole number that would be an outlier above the data, by the 1.5 &times; IQR rule? Give your answer as a whole number. Type the number only.</p>
+    <div class="q" data-answers="72" data-mode="value">
+      <p class="qtext">A data set of whole numbers has {m:Q_1=36} and {m:Q_3=50}. What is the smallest whole number that would be an outlier above the data, by the 1.5 &times; IQR rule? Give your answer as a whole number. Type the number only.</p>
       <ol class="ladder"><li>Work out the upper fence.</li><li>A value on the fence is not an outlier. It has to be above it.</li></ol>
       <ul class="wrong">
-        <li data-if="63">That is the upper fence. A value on the fence is not an outlier; it has to be above it.</li>
-        <li data-if="57;58">You added the IQR to {m:Q_3}. The fence is 1.5 &times; IQR above {m:Q_3}.</li>
+        <li data-if="71">That is the upper fence. A value on the fence is not an outlier; it has to be above it.</li>
+        <li data-if="64;65">You added the IQR to {m:Q_3}. The fence is 1.5 &times; IQR above {m:Q_3}.</li>
       </ul>
-      <div class="solution"><p>{m:"IQR"=45-33=12}, so the upper fence is {m:45+18=63}. 63 is on the fence, so it is not an outlier. The smallest whole number above 63 is 64.</p></div>
+      <div class="solution"><p>{m:"IQR"=50-36=14}, so the upper fence is {m:50+21=71}. 71 is on the fence, so it is not an outlier. The smallest whole number above 71 is 72.</p></div>
     </div>
-    <div class="q" data-answers="5.4" data-mode="value">
-      <p class="qtext">A data set has {m:Q_3=7.8}, and the upper fence of the 1.5 &times; IQR rule is 11.4. Find {m:Q_1}. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>{m:1.5*"IQR"=11.4-7.8}. Find the IQR.</li><li>{m:Q_1=Q_3-"IQR"}.</li></ol>
+    <div class="q" data-answers="5.8" data-mode="value">
+      <p class="qtext">A data set has {m:Q_3=8.6}, and the upper fence of the 1.5 &times; IQR rule is 12.8. Find {m:Q_1}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>How far is the upper fence above {m:Q_3}? That distance is 1.5 &times; IQR.</li><li>{m:1.5*"IQR"=12.8-8.6}. Find the IQR, then {m:Q_1=Q_3-"IQR"}.</li></ol>
       <ul class="wrong">
-        <li data-if="4.2">You took {m:1.5*"IQR"} away from {m:Q_3}. {m:Q_1} is one IQR below {m:Q_3}, not 1.5.</li>
-        <li data-if="2.4">That is the IQR. Take it away from {m:Q_3} to find {m:Q_1}.</li>
+        <li data-if="4.4">You took {m:1.5*"IQR"} away from {m:Q_3}. {m:Q_1} is one IQR below {m:Q_3}, not 1.5.</li>
+        <li data-if="2.8">That is the IQR. Take it away from {m:Q_3} to find {m:Q_1}.</li>
       </ul>
-      <div class="solution"><p>{m:1.5*"IQR"=11.4-7.8=3.6}, so {m:"IQR"=2.4}. {m:Q_1=7.8-2.4=5.4}.</p></div>
+      <div class="solution"><p>{m:1.5*"IQR"=12.8-8.6=4.2}, so {m:"IQR"=2.8}. {m:Q_1=8.6-2.8=5.8}.</p></div>
     </div>
   </div>
 </section>
@@ -732,14 +734,14 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Mo says:</b> {m:Q_1=12} and {m:Q_3=20}, so the upper fence is {m:20+1.5*20=50}. What went wrong?</p>
+      <p class="qtext"><b>Mo says:</b> {m:Q_1=15} and {m:Q_3=21}, so the upper fence is {m:21+1.5*21=52.5}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>He multiplied the upper quartile by 1.5; it should be 1.5 times the IQR, 8, so the fence is 32</li>
-        <li data-why="The fence is measured from the upper quartile, so starting from 20 is right. The slip is what he multiplied by 1.5.">He should have started from the median</li>
+        <li data-correct>He multiplied the upper quartile by 1.5; it should be 1.5 times the IQR, 6, so the fence is 30</li>
+        <li data-why="The fence is measured from the upper quartile, so starting from 21 is right. The slip is what he multiplied by 1.5.">He should have started from the median</li>
         <li data-why="1.5 is the usual multiplier for this rule. The slip is what it multiplies.">He should have used 2 instead of 1.5</li>
       </ul>
-      <ol class="ladder"><li>What is multiplied by 1.5 in the rule?</li><li>{m:"IQR"=20-12}.</li></ol>
-      <div class="solution"><p>{m:"IQR"=20-12=8}, so the upper fence is {m:20+1.5*8=20+12=32}.</p></div>
+      <ol class="ladder"><li>What is multiplied by 1.5 in the rule?</li><li>{m:"IQR"=21-15}.</li></ol>
+      <div class="solution"><p>{m:"IQR"=21-15=6}, so the upper fence is {m:21+1.5*6=21+9=30}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Nia says:</b> the data has mean 40 and standard deviation 6. The value 49 is more than one standard deviation above the mean, so it is an outlier by the mean &plusmn; 2 standard deviations rule. What went wrong?</p>
@@ -752,14 +754,14 @@
       <div class="solution"><p>The upper limit is {m:40+12=52}. 49 is below 52, so it is not an outlier by this rule.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Omar says:</b> a weather file has these five monthly sunshine totals, in hours: 112.4, 98.7, ---, 120.5 and 105.2. I typed --- as 0, so the mean is {m:436.8/5=87.36} hours. What went wrong?</p>
+      <p class="qtext"><b>Omar says:</b> an airline lists the masses of checked suitcases in kilograms, and one entry, 18&nbsp;500, was typed in grams. I divided it by 100, so it is 185 kilograms. That is an outlier, so I removed it. What went wrong?</p>
       <ul class="options">
-        <li data-correct>--- means missing, not 0 hours; leave it out and divide by 4, which gives 109.2 hours</li>
-        <li data-why="Removing the markers is right, but --- is not a value at all: it means nothing was recorded.">He should have typed --- as the mean of the other four</li>
-        <li data-why="The total of the four values is right. The slip is the 0 and the divisor.">He added the four values wrongly</li>
+        <li data-correct>There are 1000 grams in a kilogram, so it is 18.5 kilograms, which fits with the rest and should stay</li>
+        <li data-why="Multiplying makes the number bigger still. Grams to kilograms is a division, by 1000.">He should have multiplied by 100, not divided</li>
+        <li data-why="The value is a real mass in the wrong unit. Converting it correctly keeps a real value in the data.">He should have removed 18 500 straight away, without converting it</li>
       </ul>
-      <ol class="ladder"><li>What does --- mean in the file?</li><li>How many values does he really have?</li></ol>
-      <div class="solution"><p>--- marks a missing value. Leave it out: {m:436.8/4=109.2} hours. Putting 0 in pretends the month had no sunshine at all, which drags the mean down.</p></div>
+      <ol class="ladder"><li>How many grams are there in a kilogram?</li><li>Is the converted mass still an outlier?</li></ol>
+      <div class="solution"><p>{m:18500/1000=18.5} kilograms, a normal mass for a suitcase. The slip was dividing by 100. Once it is in the right unit, there is no reason to remove it.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Pip says:</b> for 20 values, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 500 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 13&nbsp;080. I removed the error 45, so <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 455 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 11&nbsp;055, and {m:sigma^2=11055/20-(455/20)^2}. What went wrong?</p>
@@ -769,7 +771,7 @@
         <li data-why="The new total, 455, is right: 500 minus 45.">She should not have changed the total</li>
       </ul>
       <ol class="ladder"><li>How many values are left after one is removed?</li><li>Which number in her working is still the old {m:n}?</li></ol>
-      <div class="solution"><p>There are 19 values left. {m:sigma^2=11055/19-(455/19)^2=581.84-573.48=8.36} (to 3 significant figures), so {m:sigma=2.89}. Dividing by 20 gives {m:sigma=5.93}, more than twice as big.</p></div>
+      <div class="solution"><p>There are 19 values left. {m:sigma^2=11055/19-(455/19)^2=581.842"..."-573.476"..."=8.3657"..."}, which is 8.37 to 3 significant figures, so {m:sigma=2.89}. Dividing by 20 gives {m:sigma=5.93}, more than twice as big.</p></div>
     </div>
   </div>
 </section>
@@ -779,7 +781,7 @@
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="13" data-mode="value">
       <p class="qtext">Sixteen values are 40, 47, 44, 53, 46, 45, 48, 43, 29, 46, 50, 44, 47, 49, 45 and 61. Remove the outliers by the 1.5 &times; IQR rule, then find the range of the values that are left. Give your answer as a whole number. Type the number only.</p>
-      <ol class="ladder"><li>In order, the lower half is the first 8 values and the upper half the last 8. {m:Q_1=44} and {m:Q_3=48.5}.</li><li>The fences are 37.25 and 55.25. Which values are outside them?</li></ol>
+      <ol class="ladder"><li>In order, the lower half is the first 8 values and the upper half the last 8. Find the quartiles, then the fences.</li><li>{m:Q_1=44} and {m:Q_3=48.5}, so the fences are 37.25 and 55.25. Which values are outside them?</li></ol>
       <ul class="wrong">
         <li data-if="32">That is the range of all 16 values. Remove the outliers first.</li>
         <li data-if="21">You removed only 29. Check the upper end too: 61 is above the upper fence.</li>
@@ -805,14 +807,14 @@
       </ul>
       <div class="solution"><p>Five days were recorded: 2.4, 0, 5.1, 0.6 and 3.8, which add up to 11.9. The mean is {m:11.9/5=2.38} millimetres. The 0 stays: it is a dry day, not a missing one.</p></div>
     </div>
-    <div class="q" data-answers="4.37" data-mode="value">
-      <p class="qtext">The heights of 6 seedlings, in centimetres, are recorded as 4.2, 3.9, 51, 4.6, 4.4 and 4.0. One was measured in millimetres. Clean the data, then find the mean height in centimetres, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Which value does not fit? Change it from millimetres to centimetres.</li><li>51 millimetres is 5.1 centimetres.</li></ol>
+    <div class="q" data-answers="5.14" data-mode="value">
+      <p class="qtext">A help desk records the lengths of 7 phone calls in minutes: 4.5, 6.2, 3.8, 312, 5.4, 4.9 and 6.0. One length was recorded in a different unit. Clean the data, then find the mean length in minutes, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Which value does not fit? Which unit would make it fit with the others?</li><li>312 seconds is {m:312/60=5.2} minutes.</li></ol>
       <ul class="wrong">
-        <li data-if="12;12.02">You left 51 as it was. It is in millimetres: change it to centimetres first.</li>
-        <li data-if="4.22">You removed 51. It is a real height in the wrong unit, so convert it instead.</li>
+        <li data-if="48.97;49">You left 312 as it was. It is in seconds: change it to minutes first.</li>
+        <li data-if="5.133;5.13">You removed 312. It is a real length in the wrong unit, so convert it instead.</li>
       </ul>
-      <div class="solution"><p>51 millimetres is 5.1 centimetres. The cleaned heights add up to {m:4.2+3.9+5.1+4.6+4.4+4.0=26.2}, and {m:26.2/6=4.3667"..."}, which is 4.37 centimetres.</p></div>
+      <div class="solution"><p>312 seconds is {m:312/60=5.2} minutes, which fits with the rest. The cleaned lengths add up to {m:4.5+6.2+3.8+5.2+5.4+4.9+6.0=36}, and {m:36/7=5.1428"..."}, which is 5.14 minutes.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A data logger records the temperature in a greenhouse every hour. For three hours it was switched off for repairs, and the file shows 0.0 for those hours. What should be done with these three values?</p>
@@ -906,7 +908,7 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] A student says December 1999 should be removed from the data before working out the typical December rainfall at Lerwick, because it is an outlier by both rules. Comment on the student&rsquo;s view. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(d)</b> [2 marks] A student says December 1999 should be removed from the data before working out the typical December rainfall at Lerwick, because it is an outlier by both rules. In the raw file, the 1999 value has no marker. Comment on the student&rsquo;s view. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Could a December really have 274.2 millimetres of rain?</li><li>Does the raw file mark the value as missing or estimated?</li></ol>
       <div class="solution">
         <p>Being an outlier does not make it wrong. A very wet December is possible weather, and the raw file has no marker on the value, so it is a real measurement. It should be kept; removing it would make December rainfall at Lerwick look lower and less variable than it is. (The median and interquartile range could be used as the typical value and spread, because they are little affected by it.)</p>
@@ -977,7 +979,7 @@
       <li>Measuring the fences from the median instead of from the quartiles.</li>
       <li>Counting a value exactly on a fence as an outlier.</li>
       <li>Checking only one end of the data for outliers.</li>
-      <li>Drawing a whisker to the fence, or to an outlier, instead of to the most extreme value that is not an outlier (check your board&rsquo;s convention).</li>
+      <li>Drawing a whisker out to an outlier, instead of marking the outlier with a cross.</li>
       <li>Removing an outlier because it is an outlier, without asking whether it could be right.</li>
       <li>Using one standard deviation, or the variance, where the rule asks for 2 or 3 standard deviations.</li>
       <li>Changing the totals after removing a value, but still dividing by the old {m:n}.</li>

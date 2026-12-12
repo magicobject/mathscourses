@@ -18,10 +18,10 @@ async function violations(page: Page) {
   return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`);
 }
 
-// The pulse-rate count (3 outliers), the parcels' upper fence (6.25) and the Tiree February sunshine mean (74.4).
+// The pulse-rate count (3 outliers), the watermelons' upper fence (6.25) and the Tiree February sensor mean (69.7).
 const PULSES = '.q[data-answers="3"]';
-const PARCELS = '.q[data-answers="6.25"]';
-const TIREE = '.q[data-answers="74.4"]';
+const WATERMELONS = '.q[data-answers="6.25"]';
+const TIREE = '.q[data-answers="69.7"]';
 
 test.describe('the Outliers and cleaning data page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
@@ -42,7 +42,7 @@ test.describe('the Outliers and cleaning data page marks answers as it promises'
   });
 
   test('a fence of Q3 + IQR gets its own message, then the right fence is marked right', async ({ page }) => {
-    const q = page.locator(PARCELS);
+    const q = page.locator(WATERMELONS);
     await q.getByLabel('Your answer').fill('5.8');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q.locator('.q-feedback')).toContainText('1.5');
@@ -51,13 +51,13 @@ test.describe('the Outliers and cleaning data page marks answers as it promises'
     await expect(q).toHaveClass(/q-correct/);
   });
 
-  test('a missing value counted as 0 gets its own message', async ({ page }) => {
+  test('counting the missing year gets its own message', async ({ page }) => {
     const q = page.locator(TIREE);
-    await q.getByLabel('Your answer').fill('59.52');
+    await q.getByLabel('Your answer').fill('52.275');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).not.toHaveClass(/q-correct/);
-    await expect(q.locator('.q-feedback')).toContainText('divide by 4');
-    await q.getByLabel('Your answer').fill('74.4');
+    await expect(q.locator('.q-feedback')).toContainText('counting the missing year');
+    await q.getByLabel('Your answer').fill('69.7');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
@@ -65,7 +65,7 @@ test.describe('the Outliers and cleaning data page marks answers as it promises'
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'members of a choir' });
     await q.getByRole('button', { name: /^At 68\.5/ }).click();
-    await expect(q.locator('.q-feedback.oops')).toContainText('The fence is a boundary');
+    await expect(q.locator('.q-feedback.oops')).toContainText('On this page the whisker ends at a real value');
     await q.getByRole('button', { name: /^At 67/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
