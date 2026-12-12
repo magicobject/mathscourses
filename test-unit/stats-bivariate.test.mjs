@@ -300,6 +300,21 @@ test('the Flip it, mixed review and the nursery exam question', () => {
   assert.ok(nursery.markscheme[1].includes(nursery.keys[0]));
 });
 
+test('the general statements about curves and units hold', () => {
+  // A hump (rise then fall) gives r near 0: the fertiliser plots.
+  assert.ok(Math.abs(regression(DATA.fertiliser).r) < 0.2);
+  pageSays('climbing to a peak and coming down again');
+  // A curve that falls fast and then levels off can still give a large r, so the page must not call it weak.
+  const levelling = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((x) => [x, 60 * 0.7 ** x]);
+  assert.ok(regression(levelling).r < -0.7, `levelling-off curve: r = ${regression(levelling).r}`);
+  pageSays('falls fast and then levels off, can still show fairly strong correlation');
+  // Celsius to Fahrenheit multiplies by 1.8 and adds 32; r does not change, and the page says it is shifted as well as stretched.
+  const fahrenheit = DATA.cafe.map(([x, y]) => [1.8 * x + 32, y]);
+  assert.equal(dp(regression(fahrenheit).r, 6), dp(regression(DATA.cafe).r, 6));
+  pageSays('only stretched and shifted along an axis');
+  pageSays('also adds 32 to every value');
+});
+
 test('words and letters keep one meaning across the course', () => {
   // Interpolation links back to its first meaning, in Diagrams for one variable, and says this use is different.
   assert.match(SOURCE, /<b>interpolation<\/b> in <a href="single-variable.html">Diagrams for one variable<\/a>/);
