@@ -6,6 +6,21 @@ import { argand } from '../figure-lib.mjs';
 /** The description every question figure starts with: the ranges, so a screen reader knows the size of the picture and not the answer. */
 const axesDescription = (re, im) => `Axes marked Re and Im, with the same scale on both. The real axis runs from ${re[0]} to ${re[1]} and the imaginary axis from ${im[0]} to ${im[1]}, with one unit between ticks.`;
 
+/** Greek letters and the root sign for the figure labels, written as code points so this file stays plain ASCII. */
+const THETA = String.fromCodePoint(0x3b8);
+const PHI = String.fromCodePoint(0x3c6);
+const ROOT = String.fromCodePoint(0x221a);
+
+/** The arc of the circle about the origin with this `radius` (graph units), from angle `from` anticlockwise to angle `to` (radians, less than a half turn apart). */
+const arcMarkup = (diagram, radius, from, to, className) => {
+  const pointAt = (angle) => `${diagram.X(radius * Math.cos(angle)).toFixed(1)} ${diagram.Y(radius * Math.sin(angle)).toFixed(1)}`;
+  const radiusInPixels = (radius * diagram.unit).toFixed(1);
+  return `<path class="${className}" d="M${pointAt(from)} A${radiusInPixels} ${radiusInPixels} 0 0 0 ${pointAt(to)}"/>`;
+};
+
+/** A letter centred at the point `radius` graph units from the origin in the direction `angle`. */
+const angleLabel = (diagram, radius, angle, text) => `<text class="svg-t alt" x="${diagram.X(radius * Math.cos(angle)).toFixed(1)}" y="${(diagram.Y(radius * Math.sin(angle)) + 8).toFixed(1)}" text-anchor="middle">${text}</text>`;
+
 export const FIGURES = {
   // ---- lesson 1: the modulus is the length of the arrow (the worked example gives the numbers, so the description does too) ----
   'argand-modulus-argument-length': () => {
@@ -38,14 +53,21 @@ export const FIGURES = {
   // ---- lesson 3: a number in the second quarter (the worked example gives the numbers, so the description does too) ----
   'argand-modulus-argument-quadrant': () => {
     const diagram = argand({ re: [-3, 2], im: [-1, 2] });
-    diagram.vector(-Math.sqrt(3), 1, { label: 'z', side: -1 });
-    diagram.vector(-Math.sqrt(3), 0, { side: -1 });
-    diagram.vector(0, 1, { from: [-Math.sqrt(3), 0] });
+    const argument = (5 * Math.PI) / 6;
+    diagram.vector(-Math.sqrt(3), 1, { label: 'z', side: 1 });
+    diagram.vector(-Math.sqrt(3), 0, { label: `${ROOT}3`, side: -1, offset: 62 });
+    diagram.vector(0, 1, { from: [-Math.sqrt(3), 0], label: '1', side: -1 });
+    const angleMarks = [
+      arcMarkup(diagram, 0.5, argument, Math.PI, 'curve'),
+      angleLabel(diagram, 0.82, (argument + Math.PI) / 2, PHI),
+      arcMarkup(diagram, 1.5, 0, argument, 'curve-b'),
+      angleLabel(diagram, 1.8, Math.PI / 4, THETA),
+    ].join('');
     return diagram.svg({
       id: 'argand-modulus-argument-quadrant',
-      title: 'The complex number z = -sqrt(3) + i as an arrow from the origin, in the second quarter of the plane',
-      desc: 'Axes marked Re and Im with the same scale on both. An arrow from the origin, labelled z, points up and to the left: about 1.73 to the left and 1 up. Under it, a horizontal arrow along the real axis and a vertical arrow of length 1 form a right-angled triangle. The small angle at the origin, between the arrow and the negative real axis, is the acute angle.',
-    });
+      title: 'The complex number z = -sqrt(3) + i as an arrow from the origin, in the second quarter of the plane, with its two angles marked',
+      desc: 'Axes marked Re and Im with the same scale on both. An arrow from the origin, labelled z, points up and to the left: about 1.73 to the left and 1 up. Under it, a horizontal side of length root 3 along the real axis and a vertical side of length 1 form a right-angled triangle. The small angle at the origin, between the arrow and the negative real axis, is the acute angle: it is marked with a short arc and labelled phi. The whole angle, from the positive real axis anticlockwise round to the arrow, is marked with a longer arc and labelled theta.',
+    }).replace(/<\/svg>$/, `${angleMarks}</svg>`);
   },
 
   // ---- questions: no answers in the title or description ----
