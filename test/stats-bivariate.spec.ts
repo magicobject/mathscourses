@@ -84,7 +84,7 @@ test.describe('the Scatter diagrams and correlation page marks answers as it pro
   });
 
   test('a written exam part shows its mark scheme on request, and every mark scheme uses M, A or B marks', async ({ page }) => {
-    const q = page.locator('.q[data-type="show"]', { hasText: 'proves that more light causes more growth' });
+    const q = page.locator('.q[data-type="show"]', { hasText: 'proves that more sunlight causes more growth' });
     await q.getByRole('button', { name: /show me the mark scheme/ }).click();
     await expect(q.locator('.markscheme')).toBeVisible();
     const schemes = await page.locator('.exam-section .markscheme').evaluateAll((nodes) => nodes.map((node) => node.textContent ?? ''));
