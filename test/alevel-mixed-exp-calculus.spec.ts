@@ -58,21 +58,22 @@ test('5: the minimum value of y = e^(2x) - 8e^x is -16', () => {
   expect(derivative((x) => derivative(y, x, 1e-4), points[0], 1e-3)).toBeGreaterThan(0); // a minimum
   expectKeysToBe(5, y(points[0]));
   const wrongSlope = (x: number) => Math.exp(2 * x) - 8 * Math.exp(x); // e^(2x) differentiated as e^(2x)
-  expectSlip(5, '0', y(root(wrongSlope, 0, 4)), /chain rule[\s\S]*factor 2/);
+  expectSlip(5, '0', y(root(wrongSlope, 0, 4)), /k e\^\(kx\)[\s\S]*factor 2/);
   expectSlip(5, 'ln(4)', points[0], /x-coordinate/);
 });
 
-test('6: the integral of x e^(x^2) from 0 to 1 is (e - 1)/2', () => {
-  const value = integral((x) => x * Math.exp(x * x), 0, 1);
+test('6: the integral of x e^(x^2) from 0 to 2 is (e^4 - 1)/2', () => {
+  const value = integral((x) => x * Math.exp(x * x), 0, 2);
   expectKeysToBe(6, value);
-  expectSlip(6, 'e-1', 2 * value, /divide by 2/);
-  expectSlip(6, 'e/2', Math.exp(1) / 2, /only the upper limit/);
+  expectSlip(6, 'e^4-1', 2 * value, /divide by 2/);
+  expectSlip(6, 'e^4/2', Math.exp(4) / 2, /only the upper limit/);
+  expectSlip(6, '(e^2-1)/2', integral((x) => x * Math.exp(x * x), 0, Math.SQRT2), /kept the x-limits/); // u still running 0 to 2, so x only to root 2
 });
 
 test('7: T = 20 + 60 e^(-0.05 t) falls at 1.82 degrees per minute at t = 10', () => {
   const T = (t: number) => 20 + 60 * Math.exp(-0.05 * t);
   expectKeysToBe(7, -derivative(T, 10), 2);
-  expectSlip(7, '36.4', 60 * Math.exp(-0.5), /chain rule|factor/, 3);
+  expectSlip(7, '36.4', 60 * Math.exp(-0.5), /factor/, 3);
   expectSlip(7, '-1.82', derivative(T, 10), /falling[\s\S]*negative/);
   expectSlip(7, '56.4', T(10), /temperature at 10 minutes/, 3);
 });
@@ -89,14 +90,14 @@ test('8: y = x e^(-3x) has its point of inflection at x = 2/3', () => {
   expectSlip(8, '2', root(wrongSecond, 0, 5), /chain rule/);
 });
 
-test('9 (challenge): the integral of (ln x)^2 from 1 to e is e - 2', () => {
-  const value = integral((x) => ln(x) ** 2, 1, E);
+test('9 (challenge): the integral of (ln x)^2 from 1 to e^2 is 2e^2 - 2', () => {
+  const value = integral((x) => ln(x) ** 2, 1, E * E);
   expectKeysToBe(9, value);
   const F = (x: number) => x * ln(x) ** 2 - 2 * x * ln(x) + 2 * x;
   expect(derivative(F, 1.9)).toBeCloseTo(ln(1.9) ** 2, 6);
   const secondRoundDropsTheTwo = (x: number) => x * ln(x) ** 2 - (x * ln(x) - x); // the new integral taken as the integral of ln x, not 2 ln x
-  expectSlip(9, 'e-1', secondRoundDropsTheTwo(E) - secondRoundDropsTheTwo(1), /second round of parts[\s\S]*the 2 stays/);
-  expectSlip(9, 'e', F(E), /only the upper limit/);
-  expectSlip(9, 'e+2', F(E) + F(1), /subtraction/);
+  expectSlip(9, '3e^2-1', secondRoundDropsTheTwo(E * E) - secondRoundDropsTheTwo(1), /second round of parts[\s\S]*the 2 stays/);
+  expectSlip(9, '2e^2', F(E * E), /only the upper limit/);
+  expectSlip(9, '2e^2+2', F(E * E) + F(1), /subtraction/);
   expect(PI).toBeGreaterThan(3);
 });

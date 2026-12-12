@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Mixed problems &middot; Year 2</span>
       <h1>Mixed problems: exponentials and calculus</h1>
-      <p class="lead">Exponentials and logarithms turn up inside almost every calculus question in a Year 2 paper. These seven questions and one challenge each join them to differentiation, integration or a differential equation, so you practise choosing the method as well as using it.</p>
+      <p class="lead">Exponentials and logarithms turn up inside almost every calculus question in a Year 2 paper. These eight questions and one challenge each join them to differentiation, integration or a differential equation, so you practise choosing the method as well as using it.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -81,31 +81,31 @@
 
     <div class="q" data-answers="-16" data-mode="value" data-marks="5">
       <p class="qtext"><b>5.</b> [5 marks] The curve E has equation {m:y=e^(2x)-8e^x}. Find the exact minimum value of y. <span class="uses"><b>Uses:</b> <a href="differentiation-standard.html">Differentiating standard functions</a>, <a href="differentiation-applications.html">Tangents, normals and stationary points</a>, <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
-      <ol class="ladder"><li>Differentiate each term. The derivative of {m:e^(2x)} has a factor from the chain rule. See <a href="differentiation-standard.html">Differentiating standard functions</a>.</li><li>Set {m:frac(dy, dx)=0} and factorise. Use {m:e^(2x)=(e^x)^2} if it helps. See <a href="exponentials-logs.html">Exponentials and logarithms</a>.</li><li>The question asks for the value of y, not the value of x. See <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</li></ol>
-      <ul class="wrong"><li data-if="0">You differentiated {m:e^(2x)} as {m:e^(2x)}. The chain rule brings in a factor 2.</li><li data-if="ln(4);1.386;1.39">That is the x-coordinate of the stationary point. The question asks for the minimum value of y.</li></ul>
+      <ol class="ladder"><li>Differentiate each term. The derivative of {m:e^(kx)} is {m:k e^(kx)}, so {m:e^(2x)} gives {m:2e^(2x)}. See <a href="differentiation-standard.html">Differentiating standard functions</a>.</li><li>Set {m:frac(dy, dx)=0} and factorise. Use {m:e^(2x)=(e^x)^2} if it helps. See <a href="exponentials-logs.html">Exponentials and logarithms</a>.</li><li>The question asks for the value of y, not the value of x. See <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</li></ol>
+      <ul class="wrong"><li data-if="0">You differentiated {m:e^(2x)} as {m:e^(2x)}. The derivative of {m:e^(kx)} is {m:k e^(kx)}, so there is a factor 2.</li><li data-if="ln(4);1.386;1.39">That is the x-coordinate of the stationary point. The question asks for the minimum value of y.</li></ul>
       <div class="solution">
         <p>{m:frac(dy, dx)=2e^(2x)-8e^x=2e^x(e^x-4)}. This is 0 when {m:e^x=4}. Then {m:y=4^2-8*4=-16}. The second derivative {m:4e^(2x)-8e^x} is {m:64-32=32} when {m:e^x=4}: it is positive, so this is a minimum.</p>
-        <ul class="markscheme"><li><b>M1</b> for differentiating, with the chain rule on {m:e^(2x)}</li><li><b>A1</b> for {m:2e^(2x)-8e^x}</li><li><b>M1</b> for factorising and reaching {m:e^x=4}</li><li><b>A1</b> for {m:y=-16}</li><li><b>B1</b> for a reason that it is a minimum</li></ul>
+        <ul class="markscheme"><li><b>M1</b> for differentiating, with the factor 2 in the derivative of {m:e^(2x)}</li><li><b>A1</b> for {m:2e^(2x)-8e^x}</li><li><b>M1</b> for factorising and reaching {m:e^x=4}</li><li><b>A1</b> for {m:y=-16}</li><li><b>B1</b> for a reason that it is a minimum</li></ul>
       </div>
     </div>
 
-    <div class="q" data-answers="(e-1)/2;(1/2)(e-1);e/2-1/2;0.5e-0.5;(1/2)e-1/2;0.5(e-1)" data-mode="value" data-marks="4">
-      <p class="qtext"><b>6.</b> [4 marks] Use the substitution {m:u=x^2} to find the exact value of {m:int(0, 1) x e^(x^2) dx}. Type it like (e^3-1)/4. <span class="uses"><b>Uses:</b> <a href="integration-substitution.html">Integration by substitution</a>, <a href="integration-standard.html">Integrating standard functions</a>.</span></p>
+    <div class="q" data-answers="(e^4-1)/2;(1/2)(e^4-1);e^4/2-1/2;0.5e^4-0.5;(1/2)e^4-1/2;0.5(e^4-1)" data-mode="value" data-marks="4">
+      <p class="qtext"><b>6.</b> [4 marks] Use the substitution {m:u=x^2} to find the exact value of {m:int(0, 2) x e^(x^2) dx}. Type it like (e^3-1)/4. <span class="uses"><b>Uses:</b> <a href="integration-substitution.html">Integration by substitution</a>, <a href="integration-standard.html">Integrating standard functions</a>.</span></p>
       <ol class="ladder"><li>Find {m:frac(du, dx)} and write {m:x dx} in terms of {m:du}. See <a href="integration-substitution.html">Integration by substitution</a>.</li><li>Change the limits to u-values, so that the whole integral is in u.</li><li>Integrate {m:e^u}, and put in both limits. See <a href="integration-standard.html">Integrating standard functions</a>.</li></ol>
-      <ul class="wrong"><li data-if="e-1">You did not divide by 2. Since {m:du=2x dx}, the product {m:x dx} is only half of {m:du}.</li><li data-if="e/2;(1/2)e;0.5e">You put in only the upper limit. Subtract the value at the lower limit.</li></ul>
+      <ul class="wrong"><li data-if="e^4-1">You did not divide by 2. Since {m:du=2x dx}, the product {m:x dx} is only half of {m:du}.</li><li data-if="e^4/2;(1/2)e^4;0.5e^4">You put in only the upper limit. Subtract the value at the lower limit.</li><li data-if="(e^2-1)/2;0.5(e^2-1);(1/2)(e^2-1)">You kept the x-limits. When {m:x=2}, {m:u=4}, so the upper limit for u is 4.</li></ul>
       <div class="solution">
-        <p>{m:u=x^2}, so {m:du=2x dx} and {m:x dx=frac(1, 2) du}. When {m:x=0}, {m:u=0}. When {m:x=1}, {m:u=1}. The integral is {m:int(0, 1) frac(1, 2) e^u du=[frac(1, 2) e^u]_0^1=frac(1, 2)(e-1)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:du=2x dx} and the integrand {m:frac(1, 2) e^u}</li><li><b>A1</b> for the limits 0 and 1</li><li><b>M1</b> for integrating to {m:frac(1, 2) e^u}</li><li><b>A1</b> for {m:frac(1, 2)(e-1)}</li></ul>
+        <p>{m:u=x^2}, so {m:du=2x dx} and {m:x dx=frac(1, 2) du}. When {m:x=0}, {m:u=0}. When {m:x=2}, {m:u=4}. The integral is {m:int(0, 4) frac(1, 2) e^u du=[frac(1, 2) e^u]_0^4=frac(1, 2)(e^4-1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:du=2x dx} and the integrand {m:frac(1, 2) e^u}</li><li><b>A1</b> for the limits 0 and 4</li><li><b>M1</b> for integrating to {m:frac(1, 2) e^u}</li><li><b>A1</b> for {m:frac(1, 2)(e^4-1)}</li></ul>
       </div>
     </div>
 
     <div class="q" data-answers="1.82" data-mode="value" data-marks="4">
       <p class="qtext"><b>7.</b> [4 marks] A cup of tea cools so that its temperature after t minutes is {m:T=20+60 e^(-0.05 t)} degrees Celsius. Find the rate at which the temperature is falling when {m:t=10}, in degrees Celsius per minute. Give your answer to 3 significant figures. <span class="uses"><b>Uses:</b> <a href="exp-modelling.html">Exponential modelling</a>, <a href="differentiation-standard.html">Differentiating standard functions</a>.</span></p>
-      <ol class="ladder"><li>The rate of change of T is {m:frac(dT, dt)}. Differentiate, using the chain rule on the exponential. See <a href="differentiation-standard.html">Differentiating standard functions</a>.</li><li>The temperature is falling, so {m:frac(dT, dt)} is negative. The question asks for the rate of fall.</li><li>Put {m:t=10} in, and round at the end. See <a href="exp-modelling.html">Exponential modelling</a>.</li></ol>
-      <ul class="wrong"><li data-if="-1.82;-1.8">The temperature is falling, so {m:frac(dT, dt)} is negative. The question asks for the rate at which it falls.</li><li data-if="36.4;36.39">You left out the factor {m:-0.05} that the chain rule brings in.</li><li data-if="56.4;56.39">That is the temperature at 10 minutes. The question asks for the rate at which it is falling.</li></ul>
+      <ol class="ladder"><li>The rate of change of T is {m:frac(dT, dt)}. The derivative of {m:e^(kt)} is {m:k e^(kt)}, here with {m:k=-0.05}. See <a href="differentiation-standard.html">Differentiating standard functions</a>.</li><li>The temperature is falling, so {m:frac(dT, dt)} is negative. The question asks for the rate of fall.</li><li>Put {m:t=10} in, and round at the end. See <a href="exp-modelling.html">Exponential modelling</a>.</li></ol>
+      <ul class="wrong"><li data-if="-1.82;-1.8">The temperature is falling, so {m:frac(dT, dt)} is negative. The question asks for the rate at which it falls.</li><li data-if="36.4;36.39">You left out the factor {m:-0.05}. The derivative of {m:e^(kt)} is {m:k e^(kt)}, and here k is {m:-0.05}.</li><li data-if="56.4;56.39">That is the temperature at 10 minutes. The question asks for the rate at which it is falling.</li></ul>
       <div class="solution">
         <p>{m:frac(dT, dt)=60*(-0.05) e^(-0.05 t)=-3 e^(-0.05 t)}. At {m:t=10}: {m:-3 e^(-0.5)=-1.82}. The temperature is falling at 1.82 degrees Celsius per minute.</p>
-        <ul class="markscheme"><li><b>M1</b> for differentiating {m:e^(-0.05 t)} with the chain rule</li><li><b>A1</b> for {m:frac(dT, dt)=-3 e^(-0.05 t)}</li><li><b>M1</b> for substituting {m:t=10}</li><li><b>A1</b> for 1.82</li></ul>
+        <ul class="markscheme"><li><b>M1</b> for differentiating {m:e^(-0.05 t)} to {m:-0.05 e^(-0.05 t)}</li><li><b>A1</b> for {m:frac(dT, dt)=-3 e^(-0.05 t)}</li><li><b>M1</b> for substituting {m:t=10}</li><li><b>A1</b> for 1.82</li></ul>
       </div>
     </div>
 
@@ -125,13 +125,13 @@
   <div class="wrap narrow">
     <h2>Challenge</h2>
     <p class="muted">This one is harder than an exam question usually is, and it has no steps to follow: you choose the method. Two nudges are there if you need them, and neither names the method.</p>
-    <div class="q" data-answers="e-2;-2+e" data-mode="value" data-marks="6">
-      <p class="qtext"><b>9.</b> [6 marks] Find the exact value of {m:int(1, e) (ln x)^2 dx}. <span class="uses"><b>Uses:</b> <a href="integration-parts.html">Integration by parts</a>, <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
+    <div class="q" data-answers="2e^2-2;-2+2e^2;2(e^2-1)" data-mode="value" data-marks="6">
+      <p class="qtext"><b>9.</b> [6 marks] Find the exact value of {m:int(1, e^2) (ln x)^2 dx}. <span class="uses"><b>Uses:</b> <a href="integration-parts.html">Integration by parts</a>, <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
       <ol class="ladder"><li>You cannot integrate {m:(ln x)^2} directly. Think about what you could write it as.</li><li>After one round the new integral still has a logarithm in it. The same idea works again.</li></ol>
-      <ul class="wrong"><li data-if="e-1">Check the second round of parts. The new integral is of {m:2 ln x}, so the 2 stays.</li><li data-if="e">You put in only the upper limit. The value at the lower limit is not 0.</li><li data-if="e+2">Check the subtraction. The value at the lower limit is positive, and it is subtracted.</li></ul>
+      <ul class="wrong"><li data-if="3e^2-1">Check the second round of parts. The new integral is of {m:2 ln x}, so the 2 stays.</li><li data-if="2e^2">You put in only the upper limit. The value at the lower limit is not 0.</li><li data-if="2e^2+2">Check the subtraction. The value at the lower limit is positive, and it is subtracted.</li></ul>
       <div class="solution">
-        <p>Write {m:(ln x)^2=1*(ln x)^2}, with {m:u=(ln x)^2} and {m:frac(dv, dx)=1}. Then {m:int() (ln x)^2 dx=x(ln x)^2-int() 2 ln x dx}. For the new integral, {m:int() ln x dx=x ln x-x}. So {m:F(x)=x(ln x)^2-2x ln x+2x}. {m:F(e)=e-2e+2e=e} and {m:F(1)=0-0+2=2}. The integral is {m:e-2}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:u=(ln x)^2} and {m:frac(dv, dx)=1}</li><li><b>A1</b> for {m:x(ln x)^2-int() 2 ln x dx}</li><li><b>M1</b> for a second round on {m:int() ln x dx}</li><li><b>A1</b> for {m:F(x)=x(ln x)^2-2x ln x+2x}</li><li><b>M1</b> for {m:F(e)-F(1)}</li><li><b>A1</b> for {m:e-2}</li></ul>
+        <p>Write {m:(ln x)^2=1*(ln x)^2}, with {m:u=(ln x)^2} and {m:frac(dv, dx)=1}. {m:frac(du, dx)=frac(2 ln x, x)} and {m:v=x}, so the parts formula gives {m:x(ln x)^2-int() x*frac(2 ln x, x) dx}. The x cancels, so {m:int() (ln x)^2 dx=x(ln x)^2-int() 2 ln x dx}. For the new integral, {m:int() ln x dx=x ln x-x}. So {m:F(x)=x(ln x)^2-2x ln x+2x}. {m:ln(e^2)=2}, so {m:F(e^2)=4e^2-4e^2+2e^2=2e^2}, and {m:F(1)=0-0+2=2}. The integral is {m:2e^2-2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:u=(ln x)^2} and {m:frac(dv, dx)=1}</li><li><b>A1</b> for {m:x(ln x)^2-int() 2 ln x dx}</li><li><b>M1</b> for a second round on {m:int() ln x dx}</li><li><b>A1</b> for {m:F(x)=x(ln x)^2-2x ln x+2x}</li><li><b>M1</b> for {m:F(e^2)-F(1)}</li><li><b>A1</b> for {m:2e^2-2}</li></ul>
       </div>
     </div>
   </div>

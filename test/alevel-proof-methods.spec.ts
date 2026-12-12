@@ -32,8 +32,8 @@ function questions(): Question[] {
 
 // ---- counterexample questions: "Find the smallest positive integer (n) that disproves it / shows Mia is wrong" ----
 // Each claim is true for the early values and false at the answer. The page's typed answer must be that smallest value.
+// (n^2 + n + 41 is the lesson's worked example, so its review question asks for the factor at n = 41 instead: tested below.)
 const CLAIMS: { find: string; holds: (n: number) => boolean }[] = [
-  { find: '{m:n^2+n+41}', holds: (n) => isPrime(n * n + n + 41) },
   { find: '{m:6n+1}', holds: (n) => isPrime(6 * n + 1) },
   { find: '{m:n^2+n+17}', holds: (n) => isPrime(n * n + n + 17) },
   { find: '{m:2^n-1}', holds: (n) => n < 2 || isPrime(2 ** n - 1) },
@@ -58,6 +58,17 @@ test('each counterexample question has the smallest positive integer that breaks
   }
 });
 
+test('the n = 41 question: 41^2 + 41 + 41 is 41 times the key, and the key is not 1', () => {
+  const q = questions().find((x) => x.qtext.includes('{m:41^2+41+41}'));
+  expect(q).toBeTruthy();
+  const value = 41 ** 2 + 41 + 41;
+  expect(q!.answers).toEqual([String(value / 41)]);
+  expect(value % 41).toBe(0);
+  expect(isPrime(value)).toBe(false);
+  expect(q!.wrongs).toEqual(expect.arrayContaining(['41', String(value), '42']));
+  expect(q!.wrongs).not.toContain(String(value / 41));
+});
+
 test('the counterexamples quoted in the lesson and in the multiple-choice reasons really break their claims', () => {
   const squares = (n: number) => n * n + n + 41;
   expect(isPrime(squares(39))).toBe(true);
@@ -67,6 +78,10 @@ test('the counterexamples quoted in the lesson and in the multiple-choice reason
   expect(6 * 4 + 1).toBe(25);
   expect(2 ** 4 - 1).toBe(15);
   expect(16 * 16 + 16 + 17).toBe(289);
+  // the faded example: n^2 + n + 11 is prime for n = 1 to 9 and fails at n = 10 with 121 = 11 * 11
+  for (let n = 1; n <= 9; n += 1) expect(isPrime(n * n + n + 11), String(n)).toBe(true);
+  expect(10 * 10 + 10 + 11).toBe(121);
+  expect(11 * 11).toBe(121);
   expect(17 * 17).toBe(289);
   // a^2 > b^2 does not give a > b: a = -3, b = 2
   expect((-3) ** 2 > 2 ** 2 && !(-3 > 2)).toBe(true);
@@ -93,6 +108,7 @@ test('the exhaustion lists and counts on the page are right', () => {
   expect(range(51, 59)).toEqual([53, 59]);
   expect(range(31, 49)).toHaveLength(5);
   expect(range(21, 29)).toEqual([23, 29]);
+  expect(range(81, 89)).toEqual([83, 89]);
   const lastDigits = new Set(Array.from({ length: 10 }, (_, d) => (d * d) % 10));
   expect([...lastDigits].sort()).toEqual(['0', '1', '4', '5', '6', '9'].map(Number).sort());
   // squares leave remainder 0 or 1 when divided by 3, and 0 or 1 when divided by 4
@@ -108,7 +124,7 @@ test('the exhaustion lists and counts on the page are right', () => {
   expect(answerOf('primes are there between 60 and 70')).toEqual(['2']);
   expect(answerOf('different last digits can a square number have')).toEqual([String(lastDigits.size)]);
   expect(answerOf('smallest prime number greater than 20')).toEqual(['23']);
-  expect(answerOf('primes are there between 90 and 100')).toEqual(['1']);
+  expect(answerOf('primes are there between 80 and 90')).toEqual(['2']);
 });
 
 // ---- identities and always-positive claims ----
@@ -135,6 +151,27 @@ const IDENTITIES: { text: string; left: (n: number) => number; right: (n: number
   { text: '3x^2-12x+14=3(x-2)^2+2', left: (x) => 3 * x * x - 12 * x + 14, right: (x) => 3 * (x - 2) ** 2 + 2 },
   { text: 'x^2-8x+20=(x-4)^2+4', left: (x) => x * x - 8 * x + 20, right: (x) => (x - 4) ** 2 + 4 },
   { text: 'x^2-10x+30=(x-5)^2+5', left: (x) => x * x - 10 * x + 30, right: (x) => (x - 5) ** 2 + 5 },
+  { text: 'x^2-2x+8=(x-1)^2+7', left: (x) => x * x - 2 * x + 8, right: (x) => (x - 1) ** 2 + 7 },
+  { text: 'x^2-2x=(x-1)^2-1', left: (x) => x * x - 2 * x, right: (x) => (x - 1) ** 2 - 1 },
+  { text: 'x^2-6x=(x-3)^2-9', left: (x) => x * x - 6 * x, right: (x) => (x - 3) ** 2 - 9 },
+  { text: 'x^2-4x=(x-2)^2-4', left: (x) => x * x - 4 * x, right: (x) => (x - 2) ** 2 - 4 },
+  { text: 'x^2+4x=(x+2)^2-4', left: (x) => x * x + 4 * x, right: (x) => (x + 2) ** 2 - 4 },
+  { text: '-(x-2)^2+4-5', left: (x) => -((x - 2) ** 2) + 4 - 5, right: (x) => -x * x + 4 * x - 5 },
+  { text: '2x^2-12x+19=2(x^2-6x)+19', left: (x) => 2 * x * x - 12 * x + 19, right: (x) => 2 * (x * x - 6 * x) + 19 },
+  { text: '2(x-3)^2-18+19', left: (x) => 2 * (x - 3) ** 2 - 18 + 19, right: (x) => 2 * x * x - 12 * x + 19 },
+  { text: '4n+6=4(n+1)+2', left: (n) => 4 * n + 6, right: (n) => 4 * (n + 1) + 2 },
+  { text: '(2n+1)+(2n+3)+(2n+5)=6n+9', left: (n) => (2 * n + 1) + (2 * n + 3) + (2 * n + 5), right: (n) => 6 * n + 9 },
+  { text: '6n+9=3(2n+3)', left: (n) => 6 * n + 9, right: (n) => 3 * (2 * n + 3) },
+  { text: '5n+10=5(n+2)', left: (n) => 5 * n + 10, right: (n) => 5 * (n + 2) },
+  { text: 'n^3-n=n(n^2-1)', left: (n) => n ** 3 - n, right: (n) => n * (n * n - 1) },
+  { text: 'n^2-1=(n-1)(n+1)', left: (n) => n * n - 1, right: (n) => (n - 1) * (n + 1) },
+  { text: '(2n+1)^2-1=4n^2+4n+1-1', left: (n) => (2 * n + 1) ** 2 - 1, right: (n) => 4 * n * n + 4 * n + 1 - 1 },
+  { text: '4n^2+4n=4n(n+1)', left: (n) => 4 * n * n + 4 * n, right: (n) => 4 * n * (n + 1) },
+  { text: '(10a+d)^2=100a^2+20ad+d^2', left: (a) => (10 * a + 7) ** 2, right: (a) => 100 * a * a + 20 * a * 7 + 49 },
+  { text: '(2k)^2+2k=4k^2+2k=2(2k^2+k)', left: (k) => (2 * k) ** 2 + 2 * k, right: (k) => 2 * (2 * k * k + k) },
+  { text: '(2k+1)^2+(2k+1)=4k^2+4k+1+2k+1', left: (k) => (2 * k + 1) ** 2 + (2 * k + 1), right: (k) => 4 * k * k + 4 * k + 1 + 2 * k + 1 },
+  { text: '4k^2+6k+2=2(2k^2+3k+1)', left: (k) => 4 * k * k + 6 * k + 2, right: (k) => 2 * (2 * k * k + 3 * k + 1) },
+  { text: '3j=6m+3=2(3m+1)+1', left: (m) => 6 * m + 3, right: (m) => 2 * (3 * m + 1) + 1 },
   { text: 'x^2+6x+10=(x+3)^2+1', left: (x) => x * x + 6 * x + 10, right: (x) => (x + 3) ** 2 + 1 },
   { text: 'n+(n+1)+(n+2)+(n+3)=4n+6', left: (n) => 4 * n + 6, right: (n) => n + (n + 1) + (n + 2) + (n + 3) },
   { text: '(2n+1)+(2n+3)+(2n+5)+(2n+7)=8n+16', left: (n) => (2 * n + 1) + (2 * n + 3) + (2 * n + 5) + (2 * n + 7), right: (n) => 8 * n + 16 },

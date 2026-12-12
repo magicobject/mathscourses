@@ -10,12 +10,12 @@ registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: proof and al
 
 const isPrime = (n: number) => { if (n < 2) return false; for (let d = 2; d * d <= n; d += 1) if (n % d === 0) return false; return true; };
 
-test('1: n^2 + n + 41 first fails to be prime at n = 40', () => {
+test('1: 2n^2 + 11 first fails to be prime at n = 11', () => {
   const counterexamples: number[] = [];
-  for (let n = 1; n <= 60; n += 1) if (!isPrime(n * n + n + 41)) counterexamples.push(n);
+  for (let n = 1; n <= 60; n += 1) if (!isPrime(2 * n * n + 11)) counterexamples.push(n);
   expectKeysToBe(1, counterexamples[0]);
-  expectSlip(1, '41', counterexamples[1], /smaller one does too/); // a counterexample, but not the smallest
-  expectSlip(1, '1681', counterexamples[0] ** 2 + counterexamples[0] + 41, /value of the expression/);
+  expectSlip(1, '12', counterexamples[1], /smaller one does too/); // a counterexample, but not the smallest
+  expectSlip(1, '253', 2 * counterexamples[0] ** 2 + 11, /value of the expression/);
 });
 
 test('2: n^2 + 2 is a multiple of 3 for 20 of the integers 1 to 30', () => {
