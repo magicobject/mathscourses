@@ -523,7 +523,7 @@ test('the exact inner-loop k and the extra slips of the area questions are the v
   decimal(['{m:r=1+sin(theta)}'], [0.5 * simpson((theta) => 2 + 2 * Math.sin(theta), 0, TURN)]);
   decimal(['{m:r=2(1+cos(theta))}, drawn for'], [0.5 * simpson((theta) => 4 * (2 + 2 * Math.cos(theta)), 0, TURN)]);
   decimal(['{m:r=2+cos(theta)}, drawn for'], [0.5 * simpson((theta) => 4 + 4 * Math.cos(theta), 0, TURN)]);
-  decimal(['{m:r=2(1+cos(theta))} and the half-lines'], [wholeArea(curveOf('2(1+cos(theta))')), halfSquare(curveOf('2(1+cos(theta))'), 0, pi) / 2]);
+  decimal(['{m:r=6(1+cos(theta))} and the half-lines'], [wholeArea(curveOf('6(1+cos(theta))')), halfSquare(curveOf('6(1+cos(theta))'), 0, pi) / 2]);
 });
 
 test('every unknown in a "find the number" question is the one that gives the stated area', () => {

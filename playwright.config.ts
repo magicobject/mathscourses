@@ -1,10 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
+import { testPortFor } from './scripts/test-server.mjs';
 
-// Several Claude sessions can test different worktrees at once: set WM_TEST_PORT to avoid reusing another worktree's server.
-// Without WM_TEST_PORT each checkout (worktree) gets its own port, worked out from its folder, so a test run
-// never silently reuses another worktree's server and tests the wrong files.
-const folderPort = 4200 + ([...__dirname].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 700);
-const PORT = Number(process.env.WM_TEST_PORT ?? folderPort);
+// Several sessions can test different worktrees at once. Each checkout (worktree) gets its own port, worked out from
+// its folder (scripts/test-server.mjs), and WM_TEST_PORT overrides it. A server already on that port is reused only
+// when it serves this worktree's public/ folder: test/support/global-setup.ts checks the id the server sends and
+// stops the run otherwise, so a run never silently tests another worktree's files. CI starts its own server.
+const PORT = Number(process.env.WM_TEST_PORT ?? testPortFor(__dirname));
 
 // Build once per run: `npm test` and `npm run test:quick` (npm_lifecycle_event) and `test:changed` (WM_ALREADY_BUILT) build before the
 // unit tests, which read the built pages, so the server must not build a second time. Run on its own
