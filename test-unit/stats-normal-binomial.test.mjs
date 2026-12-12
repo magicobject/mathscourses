@@ -640,6 +640,12 @@ test('the exam section: every part worth N marks has a mark scheme of N lines, a
     const sum = [...question.matchAll(/data-marks="(\d+)"/g)].reduce((s, found) => s + Number(found[1]), 0);
     assert.equal(sum, total, question.slice(0, 30));
   }
+  // question 2(b): the mark scheme's n is the key's n, and no earlier n is left
+  assert.match(exam, /<li><b>A1<\/b> for \{m:n=190\}<\/li>/);
+  assert.doesNotMatch(exam, /160/);
+  // question 2(c): the first hint takes the approximation from part (a) and the exact value from the question
+  assert.match(exam, /<li>Take your approximation from part \(a\), and the exact value from the question\.<\/li>/);
+  assert.doesNotMatch(exam, /exact value from your answer to part \(a\)/);
   // question 2(c): the exact value it quotes, and the differences and checks its mark scheme gives
   assert.equal(round(cdf(240, 0.35, 90) - cdf(240, 0.35, 79), 4), 0.5382);
   assert.equal(round(0.5392 - 0.5382, 4), 0.001);
