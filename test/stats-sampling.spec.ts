@@ -72,10 +72,10 @@ test.describe('the Populations and samples page marks answers as it promises', (
   });
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
-    const q = page.locator('.q[data-type="mc"]', { hasText: 'every 12th row, starting at row 7' });
-    await q.getByRole('button', { name: /^June/ }).click();
-    await expect(q.locator('.q-feedback.oops')).toContainText('Count from row 1');
-    await q.getByRole('button', { name: /^July/ }).click();
+    const q = page.locator('.q[data-type="mc"]', { hasText: 'every 24th row, starting at row 10' });
+    await q.getByRole('button', { name: /^September/ }).click();
+    await expect(q.locator('.q-feedback.oops')).toContainText('counting from row 1');
+    await q.getByRole('button', { name: /^October/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
 

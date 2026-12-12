@@ -95,26 +95,26 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Differentiating inverse trig functions</h2>
-    <p>{m:arcsin(x)} is the angle between {m:-frac(pi, 2)} and {m:frac(pi, 2)} whose sine is {m:x}. It exists for {m:x} from {m:-1} to 1. {m:arccos(x)} is the angle between 0 and {m:pi} whose cosine is {m:x}, for the same {m:x}. {m:arctan(x)} is the angle strictly between {m:-frac(pi, 2)} and {m:frac(pi, 2)} whose tan is {m:x}, for every {m:x}. Their derivatives come from the fact that each one undoes a trig function. Take {m:y=arctan(x)}. Then {m:tan(y)=x}, and you can differentiate both sides with respect to {m:x}.</p>
+    <p>{m:arcsin(x)} is the angle between {m:-frac(pi, 2)} and {m:frac(pi, 2)} whose sine is {m:x}. It exists for {m:x} from {m:-1} to 1. {m:arccos(x)} is the angle between 0 and {m:pi} whose cosine is {m:x}, for the same {m:x}. {m:arctan(x)} is the angle strictly between {m:-frac(pi, 2)} and {m:frac(pi, 2)} whose tan is {m:x}, for every {m:x}. Their derivatives come from the fact that each one undoes a trig function. Take {m:y=arctan(x)}. Then {m:x=tan(y)}, which you can differentiate with respect to {m:y}. The inverse rule from A-level, {m:frac(dy, dx)=frac(1, frac(dx, dy))}, then turns that round. It is the same idea that gives the derivative of {m:ln x} from {m:x=e^y}.</p>
     <div class="worked">
       <h3>Worked example: where the arctan result comes from</h3>
       <p>Find {m:frac(dy, dx)} when {m:y=arctan(x)}.</p>
       <ol class="steps">
-        <li>{m:y=arctan(x)} means {m:tan(y)=x}. Differentiate both sides with respect to {m:x}: {m:sec^2(y)frac(dy, dx)=1}.</li>
-        <li>Use {m:sec^2(y)=1+tan^2(y)=1+x^2}, because {m:tan(y)=x}.</li>
-        <li>So {m:frac(dy, dx)=frac(1, 1+x^2)}.</li>
+        <li>{m:y=arctan(x)} means {m:x=tan(y)}. Differentiate {m:x} with respect to {m:y}: {m:frac(dx, dy)=sec^2(y)}.</li>
+        <li>By the inverse rule, {m:frac(dy, dx)=frac(1, frac(dx, dy))=frac(1, sec^2(y))}.</li>
+        <li>Use {m:sec^2(y)=1+tan^2(y)=1+x^2}, because {m:tan(y)=x}. So {m:frac(dy, dx)=frac(1, 1+x^2)}.</li>
       </ol>
     </div>
     <div class="worked">
       <h3>Worked example: where the arcsin result comes from</h3>
       <p>Find {m:frac(dy, dx)} when {m:y=arcsin(x)}.</p>
       <ol class="steps">
-        <li>{m:y=arcsin(x)} means {m:sin(y)=x}. Differentiate both sides with respect to {m:x}: {m:cos(y)frac(dy, dx)=1}.</li>
+        <li>{m:y=arcsin(x)} means {m:x=sin(y)}, so {m:frac(dx, dy)=cos(y)}, and by the inverse rule {m:frac(dy, dx)=frac(1, cos(y))}.</li>
         <li>Use {m:cos^2(y)=1-sin^2(y)=1-x^2}. Here {m:y} is between {m:-frac(pi, 2)} and {m:frac(pi, 2)}, where cos is not negative, so {m:cos(y)=sqrt(1-x^2)}.</li>
         <li>So {m:frac(dy, dx)=frac(1, sqrt(1-x^2))}.</li>
       </ol>
     </div>
-    <p>For arccos, notice that {m:arccos(x)=frac(pi, 2)-arcsin(x)}: the two angles add up to a right angle. The {m:frac(pi, 2)} is a constant, so it disappears when you differentiate, and only the sign changes.</p>
+    <p>For arccos, notice that {m:arccos(x)=frac(pi, 2)-arcsin(x)}. Here is why, for {m:x} between 0 and 1. Draw a right-angled triangle with hypotenuse 1 and one side {m:x}. One acute angle has sine {m:x}, so it is {m:arcsin(x)}. The other acute angle has cosine {m:x}, so it is {m:arccos(x)}. The two acute angles of a right-angled triangle add up to {m:frac(pi, 2)}. The triangle covers only {m:x} between 0 and 1; the Prove it section proves it for every {m:x} from {m:-1} to 1. The {m:frac(pi, 2)} is a constant, so it disappears when you differentiate, and only the sign changes.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:frac(d, dx)arcsin(x)=frac(1, sqrt(1-x^2))}, {m:frac(d, dx)arccos(x)=-frac(1, sqrt(1-x^2))} and {m:frac(d, dx)arctan(x)=frac(1, 1+x^2)}. Put a function {m:u} inside, and the chain rule multiplies each one by {m:u'}. For example, {m:frac(d, dx)arctan(u)=frac(u', 1+u^2)}. The two square-root results hold for {m:x} strictly between {m:-1} and 1, and the picture shows why.</p>
     </div>
@@ -171,14 +171,14 @@
         <li>{m:1+u^2=1+frac(1, x^2)=frac(x^2+1, x^2)}.</li>
         <li>{m:frac(u', 1+u^2)=-frac(1, x^2)*frac(x^2, x^2+1)=-frac(1, 1+x^2)}.</li>
       </ol>
-      <p>This is the derivative of {m:-arctan(x)}, which fits: for positive {m:x}, {m:arctan(x)+arctan(frac(1, x))=frac(pi, 2)}, and the right side is a constant.</p>
+      <p>This is the derivative of {m:-arctan(x)}, which fits: for positive {m:x}, {m:arctan(x)+arctan(frac(1, x))=frac(pi, 2)}, and the right side is a constant. To see why, draw a right-angled triangle whose two shorter sides are 1 and {m:x}. One acute angle has tan {m:x} and the other has tan {m:frac(1, x)}, and the two add up to a right angle.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Differentiate {m:arcsin(5x)}.</p>
       <ol class="steps">
-        <li>The inside is {m:u=5x}, so {m:u'=a}, where {m:a=}<span class="blank" data-answers="5">___</span>.</li>
-        <li>{m:u^2=(5x)^2=kx^2}, where {m:k=}<span class="blank" data-answers="25">___</span>.</li>
+        <li>The inside is {m:u=5x}, so {m:u'} is <span class="blank" data-answers="5">___</span>.</li>
+        <li>{m:u^2=(5x)^2}, which is <span class="blank" data-answers="25">___</span> times {m:x^2}.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(d, dx)arcsin(5x)=frac(5, sqrt(1-25x^2))}.</p></details>
     </div>
@@ -292,7 +292,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Integrals that give arcsin and arctan</h2>
-    <p>Differentiating can be read backwards. By the chain rule, {m:frac(d, dx)arcsin(frac(x, a))=frac(frac(1, a), sqrt(1-frac(x^2, a^2)))=frac(1, sqrt(a^2-x^2))}, because {m:a} comes out from under the root as {m:sqrt(a^2)=a} and cancels. In the same way {m:frac(d, dx)(frac(1, a)arctan(frac(x, a)))=frac(1, a)*frac(frac(1, a), 1+frac(x^2, a^2))=frac(1, a^2+x^2)}. Written as integrals, these are the two standard results.</p>
+    <p>Differentiating can be read backwards. You have already found that {m:frac(d, dx)arcsin(frac(x, 2))=frac(1, sqrt(4-x^2))}. The same steps work for any positive {m:a}. By the chain rule, {m:frac(d, dx)arcsin(frac(x, a))=frac(frac(1, a), sqrt(1-frac(x^2, a^2)))}. Under the root, {m:1-frac(x^2, a^2)=frac(a^2-x^2, a^2)}, and its square root is {m:frac(sqrt(a^2-x^2), a)}. Dividing {m:frac(1, a)} by that leaves {m:frac(1, sqrt(a^2-x^2))}. In the same way {m:frac(d, dx)(frac(1, a)arctan(frac(x, a)))=frac(1, a)*frac(frac(1, a), 1+frac(x^2, a^2))=frac(1, a^2+x^2)}. Written as integrals, these are the two standard results.</p>
     <div class="key">
       <p><b>Key idea:</b> for {m:a>0}, {m:int()frac(1, sqrt(a^2-x^2))dx=arcsin(frac(x, a))+c}, for {m:abs(x)<a}, and {m:int()frac(1, a^2+x^2)dx=frac(1, a)arctan(frac(x, a))+c}. In each, {m:a} is the square root of the number that stands on its own: in {m:frac(1, sqrt(9-x^2))} it is 3, and in {m:frac(1, 4+x^2)} it is 2. Look for a lone {m:x^2} on its own with a plain number beside it, and a constant in the numerator.</p>
     </div>
@@ -355,8 +355,8 @@
       <h3>Now you finish it</h3>
       <p>Find {m:int(0, 3)frac(1, 9+x^2)dx}, as a multiple of {m:pi}.</p>
       <ol class="steps">
-        <li>The number on its own is 9, so {m:a=b}, where {m:b=}<span class="blank" data-answers="3">___</span>.</li>
-        <li>The integral is {m:frac(1, 3)[arctan(frac(x, 3))]}, which is {m:frac(1, 3)*arctan(1)=frac(pi, k)}, where {m:k=}<span class="blank" data-answers="12">___</span>.</li>
+        <li>The number on its own is 9, so {m:a} is <span class="blank" data-answers="3">___</span>.</li>
+        <li>The integral is {m:frac(1, 3)[arctan(frac(x, 3))]}, which is {m:frac(1, 3)*arctan(1)}. That is {m:pi} divided by <span class="blank" data-answers="12">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 3)(arctan(1)-arctan(0))=frac(1, 3)*frac(pi, 4)=frac(pi, 12)}.</p></details>
     </div>
@@ -366,14 +366,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: integrals that give arcsin and arctan</h2>
-    <div class="q" data-answers="arcsin(x/3)" data-mode="exact">
-      <p class="qtext">Find {m:int()frac(1, sqrt(9-x^2))dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
-      <ol class="ladder"><li>The number on its own is 9, so {m:a=3}.</li><li>The result is {m:arcsin(frac(x, a))}.</li></ol>
+    <div class="q" data-answers="arcsin(x/6)" data-mode="exact">
+      <p class="qtext">Find {m:int()frac(1, sqrt(36-x^2))dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
+      <ol class="ladder"><li>The number on its own is 36. What is its square root?</li><li>The result is {m:arcsin(frac(x, a))}.</li></ol>
       <ul class="wrong">
-        <li data-if="arcsin(x)">The result is {m:arcsin(frac(x, a))}, with the {m:a} in it. Here {m:a=3}.</li>
-        <li data-if="arcsin(x/9)">{m:a} is the square root of 9, which is 3, not 9.</li>
+        <li data-if="arcsin(x)">The result is {m:arcsin(frac(x, a))}, with the {m:a} in it. Here {m:a=6}.</li>
+        <li data-if="arcsin(x/36)">{m:a} is the square root of 36, which is 6, not 36.</li>
       </ul>
-      <div class="solution"><p>{m:int()frac(1, sqrt(3^2-x^2))dx=arcsin(frac(x, 3))+c}.</p></div>
+      <div class="solution"><p>{m:int()frac(1, sqrt(6^2-x^2))dx=arcsin(frac(x, 6))+c}.</p></div>
     </div>
     <div class="q" data-answers="(1/4)arctan(x/4);arctan(x/4)/4;0.25arctan(x/4)" data-mode="exact">
       <p class="qtext">Find {m:int()frac(1, 16+x^2)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
@@ -392,21 +392,21 @@
       </ul>
       <div class="solution"><p>{m:arctan(1)-arctan(0)=frac(pi, 4)-0}, so {m:k=4}.</p></div>
     </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">The integral {m:int(0, frac(1, 2))frac(1, sqrt(1-x^2))dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The integral is {m:[arcsin(x)]} between 0 and {m:frac(1, 2)}.</li><li>{m:arcsin(frac(1, 2))=frac(pi, 6)}.</li></ol>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The integral {m:int(0, frac(sqrt(3), 2))frac(1, sqrt(1-x^2))dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The integral is {m:[arcsin(x)]} between 0 and {m:frac(sqrt(3), 2)}.</li><li>Which angle has sine {m:frac(sqrt(3), 2)}? It is 60 degrees.</li></ol>
       <ul class="wrong">
-        <li data-if="3">{m:frac(pi, 3)} is 60 degrees, and {m:sin(60deg)} is not a half. {m:arcsin(frac(1, 2))} is 30 degrees, {m:frac(pi, 6)}.</li>
+        <li data-if="6">{m:frac(pi, 6)} is 30 degrees, and {m:sin(30deg)} is a half. The angle whose sine is {m:frac(sqrt(3), 2)} is 60 degrees, {m:frac(pi, 3)}.</li>
       </ul>
-      <div class="solution"><p>{m:arcsin(frac(1, 2))-arcsin(0)=frac(pi, 6)}, so {m:k=6}.</p></div>
+      <div class="solution"><p>{m:arcsin(frac(sqrt(3), 2))-arcsin(0)=frac(pi, 3)}, so {m:k=3}.</p></div>
     </div>
-    <div class="q" data-answers="12" data-mode="value">
-      <p class="qtext">The integral {m:int(0, 3)frac(1, 9+x^2)dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Here {m:a=3}, so the integral is {m:frac(1, 3)[arctan(frac(x, 3))]} between 0 and 3.</li><li>{m:frac(1, 3)*arctan(1)}.</li></ol>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">The integral {m:int(0, 5)frac(1, 25+x^2)dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Here {m:a=5}, so the integral is {m:frac(1, 5)[arctan(frac(x, 5))]} between 0 and 5.</li><li>{m:frac(1, 5)*arctan(1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="4">You forgot the {m:frac(1, 3)} in front. {m:frac(1, 3)*frac(pi, 4)=frac(pi, 12)}.</li>
+        <li data-if="4">You forgot the {m:frac(1, 5)} in front. {m:frac(1, 5)*frac(pi, 4)=frac(pi, 20)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 3)(arctan(1)-arctan(0))=frac(1, 3)*frac(pi, 4)=frac(pi, 12)}, so {m:k=12}.</p></div>
+      <div class="solution"><p>{m:frac(1, 5)(arctan(1)-arctan(0))=frac(1, 5)*frac(pi, 4)=frac(pi, 20)}, so {m:k=20}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">The integral {m:int(0, sqrt(3))frac(1, 1+x^2)dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
@@ -416,22 +416,22 @@
       </ul>
       <div class="solution"><p>{m:tan(frac(pi, 3))=sqrt(3)}, so the integral is {m:frac(pi, 3)} and {m:k=3}.</p></div>
     </div>
-    <div class="q" data-answers="(1/3)arcsin(3x/2);arcsin(3x/2)/3" data-mode="exact">
-      <p class="qtext">Find {m:int()frac(1, sqrt(4-9x^2))dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
-      <ol class="ladder"><li>Take out the 9: {m:4-9x^2=9(frac(4, 9)-x^2)}, so the root is {m:3sqrt((frac(2, 3))^2-x^2)}.</li><li>Here {m:a=frac(2, 3)}. So the integral is {m:frac(1, 3)arcsin(frac(x, a))}.</li></ol>
+    <div class="q" data-answers="(1/2)arcsin(2x/3);arcsin(2x/3)/2;0.5arcsin(2x/3)" data-mode="exact">
+      <p class="qtext">Find {m:int()frac(1, sqrt(9-4x^2))dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
+      <ol class="ladder"><li>Take out the 4: {m:9-4x^2=4(frac(9, 4)-x^2)}, so the root is {m:2sqrt((frac(3, 2))^2-x^2)}.</li><li>Here {m:a=frac(3, 2)}. So the integral is {m:frac(1, 2)arcsin(frac(x, a))}.</li></ol>
       <ul class="wrong">
-        <li data-if="arcsin(3x/2)">You forgot the {m:frac(1, 3)} in front. Check by differentiating: {m:arcsin(frac(3x, 2))} has gradient {m:frac(3, sqrt(4-9x^2))}, three times too big.</li>
-        <li data-if="(1/3)arcsin(x/2)">{m:a=frac(2, 3)}, so {m:frac(x, a)=frac(3x, 2)}. Here you used {m:frac(x, 2)}.</li>
+        <li data-if="arcsin(2x/3)">You forgot the {m:frac(1, 2)} in front. Check by differentiating: {m:arcsin(frac(2x, 3))} has gradient {m:frac(2, sqrt(9-4x^2))}, two times too big.</li>
+        <li data-if="(1/2)arcsin(x/3)">{m:a=frac(3, 2)}, so {m:frac(x, a)=frac(2x, 3)}. Here you used {m:frac(x, 3)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, sqrt(4-9x^2))=frac(1, 3)*frac(1, sqrt((frac(2, 3))^2-x^2))}, so the integral is {m:frac(1, 3)arcsin(frac(3x, 2))+c}.</p></div>
+      <div class="solution"><p>{m:frac(1, sqrt(9-4x^2))=frac(1, 2)*frac(1, sqrt((frac(3, 2))^2-x^2))}, so the integral is {m:frac(1, 2)arcsin(frac(2x, 3))+c}.</p></div>
     </div>
-    <div class="q" data-answers="(1/6)arctan(2x/3);arctan(2x/3)/6" data-mode="exact">
-      <p class="qtext">Find {m:int()frac(1, 9+4x^2)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
-      <ol class="ladder"><li>Take out the 4: {m:9+4x^2=4(frac(9, 4)+x^2)}, so {m:a=frac(3, 2)}.</li><li>The integral is {m:frac(1, 4)*frac(1, a)arctan(frac(x, a))}.</li></ol>
+    <div class="q" data-answers="(1/10)arctan(5x/2);arctan(5x/2)/10;0.1arctan(5x/2)" data-mode="exact">
+      <p class="qtext">Find {m:int()frac(1, 4+25x^2)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
+      <ol class="ladder"><li>Take out the 25: {m:4+25x^2=25(frac(4, 25)+x^2)}, so {m:a=frac(2, 5)}.</li><li>The integral is {m:frac(1, 25)*frac(1, a)arctan(frac(x, a))}.</li></ol>
       <ul class="wrong">
-        <li data-if="(1/3)arctan(2x/3)">That is twice too big. {m:frac(1, 4)*frac(1, a)=frac(1, 4)*frac(2, 3)=frac(1, 6)}: do not forget the 4 that you took out.</li>
+        <li data-if="(5/2)arctan(5x/2)">That is 25 times too big. {m:frac(1, 25)*frac(1, a)=frac(1, 25)*frac(5, 2)=frac(1, 10)}: do not forget the 25 that you took out.</li>
       </ul>
-      <div class="solution"><p>{m:int()frac(1, 9+4x^2)dx=frac(1, 4)*frac(2, 3)arctan(frac(2x, 3))+c=frac(1, 6)arctan(frac(2x, 3))+c}.</p></div>
+      <div class="solution"><p>{m:int()frac(1, 4+25x^2)dx=frac(1, 25)*frac(5, 2)arctan(frac(5x, 2))+c=frac(1, 10)arctan(frac(5x, 2))+c}.</p></div>
     </div>
     <div class="q" data-answers="0.232" data-mode="value">
       <p class="qtext">Work out {m:int(0, 1)frac(1, 4+x^2)dx}. Give your answer to 3 decimal places.</p>
@@ -452,12 +452,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which of these integrals gives an arcsin?</p>
       <ul class="options">
-        <li data-correct>{m:int()frac(1, sqrt(4-x^2))dx}</li>
-        <li data-why="A plus under the square root gives an inverse hyperbolic function, not an arcsin. That is a later topic. The arcsin result needs a minus under the root.">{m:int()frac(1, sqrt(4+x^2))dx}</li>
-        <li data-why="There is no square root here. A minus between two squares in the denominator of a fraction is done by partial fractions, and it gives logarithms.">{m:int()frac(1, 4-x^2)dx}</li>
+        <li data-correct>{m:int()frac(1, sqrt(16-x^2))dx}</li>
+        <li data-why="A plus under the square root gives an inverse hyperbolic function, not an arcsin. That is a later topic. The arcsin result needs a minus under the root.">{m:int()frac(1, sqrt(16+x^2))dx}</li>
+        <li data-why="There is no square root here. A minus between two squares in the denominator of a fraction is done by partial fractions, and it gives logarithms.">{m:int()frac(1, 16-x^2)dx}</li>
       </ul>
       <ol class="ladder"><li>The arcsin result needs a square root, and a minus sign inside it.</li><li>Look for {m:sqrt(a^2-x^2)} in the denominator.</li></ol>
-      <div class="solution"><p>{m:int()frac(1, sqrt(2^2-x^2))dx=arcsin(frac(x, 2))+c}. The other two have a plus under a root and no root at all.</p></div>
+      <div class="solution"><p>{m:int()frac(1, sqrt(4^2-x^2))dx=arcsin(frac(x, 4))+c}. The other two have a plus under a root and no root at all.</p></div>
     </div>
   </div>
 </section>
@@ -465,9 +465,9 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Completing the square</h2>
-    <p>The standard results need a lone {m:x^2}, with nothing else beside it but a plain number. A quadratic such as {m:x^2+2x+5} has an {m:x} term as well. Completing the square removes it: {m:x^2+bx+c=(x+frac(b, 2))^2+(c-frac(b^2, 4))}. Then the bracket plays the part of {m:x}. This is a substitution {m:u=x+frac(b, 2)} done in your head, and it works because {m:frac(d, dx)(x+frac(b, 2))=1}, so there is no extra factor to find.</p>
+    <p>The standard results need a lone {m:x^2}, with nothing else beside it but a plain number. A quadratic such as {m:x^2+2x+5} has an {m:x} term as well. Completing the square removes it: {m:x^2+2x+5=(x+1)^2+4}. Halve the 2 to get the 1 in the bracket, then {m:5-1^2=4}. Then the bracket plays the part of {m:x}. This is a substitution {m:u=x+1} done in your head, and it works because {m:frac(d, dx)(x+1)=1}, so there is no extra factor to find.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:int()frac(1, (x+p)^2+a^2)dx=frac(1, a)arctan(frac(x+p, a))+c}, and {m:int()frac(1, sqrt(a^2-(x+p)^2))dx=arcsin(frac(x+p, a))+c}. To get there, complete the square on the quadratic. For a quadratic with {m:-x^2} in it, take out the sign: {m:3-2x-x^2=3-(x^2+2x)=3-((x+1)^2-1)=4-(x+1)^2}.</p>
+      <p><b>Key idea:</b> {m:int()frac(1, (x+h)^2+a^2)dx=frac(1, a)arctan(frac(x+h, a))+c}, and {m:int()frac(1, sqrt(a^2-(x+h)^2))dx=arcsin(frac(x+h, a))+c}. To get there, complete the square on the quadratic. For a quadratic with {m:-x^2} in it, take out the sign: {m:3-2x-x^2=3-(x^2+2x)=3-((x+1)^2-1)=4-(x+1)^2}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: an arctan</h3>
@@ -516,8 +516,8 @@
       <h3>Now you finish it</h3>
       <p>Find {m:int()frac(1, x^2+4x+13)dx}.</p>
       <ol class="steps">
-        <li>{m:x^2+4x+13=(x+p)^2+q}, where {m:p=}<span class="blank" data-answers="2">___</span>.</li>
-        <li>So {m:q=}<span class="blank" data-answers="9">___</span>, and {m:a=3}.</li>
+        <li>Write {m:x^2+4x+13} as {m:(x+h)^2+k}. Halve the 4: the number in the bracket is <span class="blank" data-answers="2">___</span>.</li>
+        <li>The number left over is {m:13-2^2}, which is <span class="blank" data-answers="9">___</span>, and so {m:a=3}.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:x^2+4x+13=(x+2)^2+9}, so the integral is {m:frac(1, 3)arctan(frac(x+2, 3))+c}.</p></details>
     </div>
@@ -527,23 +527,23 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: completing the square</h2>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">{m:x^2+6x+13=(x+3)^2+k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Multiply out {m:(x+3)^2}.</li><li>{m:(x+3)^2=x^2+6x+9}. What must be added to make 13?</li></ol>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">{m:x^2+6x+25=(x+3)^2+k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply out {m:(x+3)^2}.</li><li>{m:(x+3)^2=x^2+6x+9}. What must be added to make 25?</li></ol>
       <ul class="wrong">
-        <li data-if="13">{m:(x+3)^2} already has a 9 in it. The 9 is part of 13, so only 4 is left to add.</li>
-        <li data-if="22">You added the 9 to the 13. The square brings its own 9, so take it away: {m:13-9=4}.</li>
+        <li data-if="25">{m:(x+3)^2} already has a 9 in it. The 9 is part of 25, so only 16 is left to add.</li>
+        <li data-if="34">You added the 9 to the 25. The square brings its own 9, so take it away: {m:25-9=16}.</li>
       </ul>
-      <div class="solution"><p>{m:(x+3)^2=x^2+6x+9}, so {m:x^2+6x+13=(x+3)^2+4}, and {m:k=4}.</p></div>
+      <div class="solution"><p>{m:(x+3)^2=x^2+6x+9}, so {m:x^2+6x+25=(x+3)^2+16}, and {m:k=16}.</p></div>
     </div>
-    <div class="q" data-answers="(1/2)arctan((x+3)/2);arctan((x+3)/2)/2;0.5arctan((x+3)/2)" data-mode="exact">
-      <p class="qtext">Find {m:int()frac(1, x^2+6x+13)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
-      <ol class="ladder"><li>{m:x^2+6x+13=(x+3)^2+4}, so {m:a=2}.</li><li>The result is {m:frac(1, a)arctan(frac(x+3, a))}.</li></ol>
+    <div class="q" data-answers="(1/4)arctan((x+3)/4);arctan((x+3)/4)/4;0.25arctan((x+3)/4)" data-mode="exact">
+      <p class="qtext">Find {m:int()frac(1, x^2+6x+25)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
+      <ol class="ladder"><li>{m:x^2+6x+25=(x+3)^2+16}, so {m:a=4}.</li><li>The result is {m:frac(1, a)arctan(frac(x+3, a))}.</li></ol>
       <ul class="wrong">
-        <li data-if="arctan((x+3)/2)">You forgot the {m:frac(1, a)} in front. With {m:a=2} it is a half.</li>
-        <li data-if="(1/2)arctan(x/2)">You used {m:x} rather than the bracket {m:x+3}. The bracket takes the place of {m:x}.</li>
+        <li data-if="arctan((x+3)/4)">You forgot the {m:frac(1, a)} in front. With {m:a=4} it is a quarter.</li>
+        <li data-if="(1/4)arctan(x/4)">You used {m:x} rather than the bracket {m:x+3}. The bracket takes the place of {m:x}.</li>
       </ul>
-      <div class="solution"><p>{m:int()frac(1, (x+3)^2+2^2)dx=frac(1, 2)arctan(frac(x+3, 2))+c}.</p></div>
+      <div class="solution"><p>{m:int()frac(1, (x+3)^2+4^2)dx=frac(1, 4)arctan(frac(x+3, 4))+c}.</p></div>
     </div>
     <div class="q" data-answers="arcsin((x+1)/3)" data-mode="exact">
       <p class="qtext">Find {m:int()frac(1, sqrt(8-2x-x^2))dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
@@ -563,8 +563,8 @@
       <div class="solution"><p>{m:frac(1, 2)(arctan(0)-arctan(-1))=frac(1, 2)*frac(pi, 4)=frac(pi, 8)}, so {m:k=8}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">The integral {m:int(-1, 0)frac(1, sqrt(3-2x-x^2))dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:3-2x-x^2=4-(x+1)^2}, so the integral is {m:[arcsin(frac(x+1, 2))]} between {m:-1} and 0.</li><li>At {m:x=0}: {m:arcsin(frac(1, 2))}. At {m:x=-1}: {m:arcsin(0)}.</li></ol>
+      <p class="qtext">The integral {m:int(2, 4)frac(1, sqrt(12+4x-x^2))dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x^2-4x=(x-2)^2-4}, so {m:12+4x-x^2=16-(x-2)^2}, and the integral is {m:[arcsin(frac(x-2, 4))]} between 2 and 4.</li><li>At {m:x=4}: {m:arcsin(frac(1, 2))}. At {m:x=2}: {m:arcsin(0)}.</li></ol>
       <ul class="wrong">
         <li data-if="3">{m:arcsin(frac(1, 2))} is 30 degrees, {m:frac(pi, 6)}. {m:frac(pi, 3)} would be the angle with sine {m:frac(sqrt(3), 2)}.</li>
       </ul>
@@ -578,13 +578,13 @@
       </ul>
       <div class="solution"><p>{m:x^2-4x+5=(x-2)^2+1^2}, so the integral is {m:arctan(x-2)+c}.</p></div>
     </div>
-    <div class="q" data-answers="(1/4)arctan((x+1)/2);arctan((x+1)/2)/4;0.25arctan((x+1)/2)" data-mode="exact">
-      <p class="qtext">Find {m:int()frac(1, 2x^2+4x+10)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
-      <ol class="ladder"><li>Take out the 2 from the denominator: {m:2x^2+4x+10=2(x^2+2x+5)}.</li><li>{m:x^2+2x+5=(x+1)^2+4}. The result has {m:frac(1, 2)} from the 2 and {m:frac(1, a)} from the arctan.</li></ol>
+    <div class="q" data-answers="(1/9)arctan((x+1)/3);arctan((x+1)/3)/9" data-mode="exact">
+      <p class="qtext">Find {m:int()frac(1, 3x^2+6x+30)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
+      <ol class="ladder"><li>Take out the 3 from the denominator: {m:3x^2+6x+30=3(x^2+2x+10)}.</li><li>{m:x^2+2x+10=(x+1)^2+9}. The result has {m:frac(1, 3)} from the 3 and {m:frac(1, a)} from the arctan.</li></ol>
       <ul class="wrong">
-        <li data-if="(1/2)arctan((x+1)/2)">You forgot the 2 that you took out. It gives another factor of {m:frac(1, 2)}, so the answer is {m:frac(1, 2)*frac(1, 2)=frac(1, 4)} in front.</li>
+        <li data-if="(1/3)arctan((x+1)/3)">You forgot the 3 that you took out. It gives another factor of {m:frac(1, 3)}, so the answer is {m:frac(1, 3)*frac(1, 3)=frac(1, 9)} in front.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 2)*frac(1, 2)arctan(frac(x+1, 2))=frac(1, 4)arctan(frac(x+1, 2))}.</p></div>
+      <div class="solution"><p>{m:frac(1, 3)*frac(1, 3)arctan(frac(x+1, 3))=frac(1, 9)arctan(frac(x+1, 3))}.</p></div>
     </div>
     <div class="q" data-answers="0.322" data-mode="value">
       <p class="qtext">Work out {m:int(0, 1)frac(1, x^2+2x+2)dx}. Give your answer to 3 decimal places.</p>
@@ -612,12 +612,12 @@
     <h2>4. Numerators that are not constant</h2>
     <p>So far the numerator has been a number. If the numerator has an {m:x} in it, there are three cases, and you choose by looking at the numerator and the denominator together.</p>
     <ul class="tick">
-      <li>The numerator is a multiple of the derivative of the denominator: the answer is a logarithm. {m:int()frac(2x, x^2+9)dx=ln(x^2+9)+c}, because {m:2x} is the derivative of {m:x^2+9}.</li>
+      <li>The numerator is a multiple of the derivative of the denominator: the answer is a logarithm. {m:int()frac(2x, x^2+25)dx=ln(x^2+25)+c}, because {m:2x} is the derivative of {m:x^2+25}.</li>
       <li>The numerator is a number: the answer is an arctan or an arcsin, from lessons 2 and 3.</li>
       <li>The numerator is a mixture: split it into a multiple of the derivative of the denominator, plus a number, and do each part by its own rule.</li>
     </ul>
     <div class="key">
-      <p><b>Key idea:</b> to integrate {m:frac(px+q, x^2+bx+c)}, write the numerator as {m:A(2x+b)+B}, where {m:2x+b} is the derivative of the denominator. Then {m:A(2x+b)} gives {m:A ln(x^2+bx+c)}, and the number {m:B} in the numerator gives an arctan after you complete the square. The same idea with a square root: {m:int()frac(x, sqrt(a^2-x^2))dx=-sqrt(a^2-x^2)+c}, because the derivative of the thing under the root is {m:-2x}.</p>
+      <p><b>Key idea:</b> to integrate a fraction such as {m:frac(2x+5, x^2+2x+5)}, write the numerator as a multiple of the derivative of the denominator, plus a number: {m:2x+5=1(2x+2)+3}. The multiple of the derivative gives that multiple of the log of the denominator, and the number left over gives an arctan after you complete the square. The same idea works with a square root: {m:int()frac(x, sqrt(a^2-x^2))dx=-sqrt(a^2-x^2)+c}. Check it by the chain rule: {m:frac(d, dx)sqrt(a^2-x^2)=frac(-2x, 2sqrt(a^2-x^2))=-frac(x, sqrt(a^2-x^2))}, so the minus sign in front gives back {m:frac(x, sqrt(a^2-x^2))}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a logarithm and an arctan</h3>
@@ -637,6 +637,16 @@
         <li>The second part is {m:3int()frac(1, (x+1)^2+4)dx=3*frac(1, 2)arctan(frac(x+1, 2))}.</li>
       </ol>
       <p>The answer is {m:ln(x^2+2x+5)+frac(3, 2)arctan(frac(x+1, 2))+c}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a multiple other than 1</h3>
+      <p>Find {m:int()frac(4x+9, x^2+2x+5)dx}.</p>
+      <ol class="steps">
+        <li>The derivative of the denominator is {m:2x+2}. Write {m:4x+9=A(2x+2)+B}. The {m:x} terms give {m:4=2A}, so {m:A=2}. The numbers give {m:9=2A+B=4+B}, so {m:B=5}.</li>
+        <li>So {m:4x+9=2(2x+2)+5}. The first part gives {m:2ln(x^2+2x+5)}.</li>
+        <li>The second part is {m:5int()frac(1, (x+1)^2+4)dx=5*frac(1, 2)arctan(frac(x+1, 2))}.</li>
+      </ol>
+      <p>The answer is {m:2ln(x^2+2x+5)+frac(5, 2)arctan(frac(x+1, 2))+c}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: with a square root</h3>
@@ -660,8 +670,8 @@
       <h3>Now you finish it</h3>
       <p>Find {m:int()frac(4x+3, x^2+9)dx}.</p>
       <ol class="steps">
-        <li>Write {m:4x=2*2x}. The first part is {m:c_1 ln(x^2+9)}, where {m:c_1=}<span class="blank" data-answers="2">___</span>.</li>
-        <li>The second part is {m:3int()frac(1, x^2+9)dx=3*frac(1, 3)arctan(frac(x, 3))=c_2 arctan(frac(x, 3))}, where {m:c_2=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>Write {m:4x=2*2x}. The first part is {m:ln(x^2+9)} times <span class="blank" data-answers="2">___</span>.</li>
+        <li>The second part is {m:3int()frac(1, x^2+9)dx=3*frac(1, 3)arctan(frac(x, 3))}, which is {m:arctan(frac(x, 3))} times <span class="blank" data-answers="1">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>The answer is {m:2ln(x^2+9)+arctan(frac(x, 3))+c}.</p></details>
     </div>
@@ -671,13 +681,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: numerators that are not constant</h2>
-    <div class="q" data-answers="ln(x^2+9);ln(9+x^2)" data-mode="exact">
-      <p class="qtext">Find {m:int()frac(2x, x^2+9)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
-      <ol class="ladder"><li>What is the derivative of the denominator, {m:x^2+9}?</li><li>When the numerator is the derivative of the denominator, the answer is the natural log of the denominator.</li></ol>
+    <div class="q" data-answers="ln(x^2+16);ln(16+x^2)" data-mode="exact">
+      <p class="qtext">Find {m:int()frac(2x, x^2+16)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
+      <ol class="ladder"><li>What is the derivative of the denominator, {m:x^2+16}?</li><li>When the numerator is the derivative of the denominator, the answer is the natural log of the denominator.</li></ol>
       <ul class="wrong">
-        <li data-if="(1/3)arctan(x/3)">That is the answer when the numerator is the number 1. Here the numerator is {m:2x}, the derivative of the denominator, so the answer is a logarithm.</li>
+        <li data-if="(1/4)arctan(x/4)">That is the answer when the numerator is the number 1. Here the numerator is {m:2x}, the derivative of the denominator, so the answer is a logarithm.</li>
       </ul>
-      <div class="solution"><p>{m:frac(d, dx)(x^2+9)=2x}, so {m:int()frac(2x, x^2+9)dx=ln(x^2+9)+c}.</p></div>
+      <div class="solution"><p>{m:frac(d, dx)(x^2+16)=2x}, so {m:int()frac(2x, x^2+16)dx=ln(x^2+16)+c}.</p></div>
     </div>
     <div class="q" data-answers="3ln(x^2+1)+2arctan(x);2arctan(x)+3ln(x^2+1);3ln(1+x^2)+2arctan(x);2arctan(x)+3ln(1+x^2)" data-mode="exact">
       <p class="qtext">Find {m:int()frac(6x+2, x^2+1)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
@@ -696,30 +706,30 @@
       </ul>
       <div class="solution"><p>{m:frac(d, dx)(-sqrt(4-x^2))=frac(x, sqrt(4-x^2))}, so the integral is {m:-sqrt(4-x^2)+c}.</p></div>
     </div>
-    <div class="q" data-answers="0.347" data-mode="value">
-      <p class="qtext">Work out {m:int(0, 1)frac(x, 1+x^2)dx}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>The derivative of {m:1+x^2} is {m:2x}, so the numerator is half of that.</li><li>The integral is {m:frac(1, 2)[ln(1+x^2)]} between 0 and 1.</li></ol>
+    <div class="q" data-answers="1.151" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 3)frac(x, 1+x^2)dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The derivative of {m:1+x^2} is {m:2x}, so the numerator is half of that.</li><li>The integral is {m:frac(1, 2)[ln(1+x^2)]} between 0 and 3.</li></ol>
       <ul class="wrong">
-        <li data-if="0.693">You forgot the half. The numerator is {m:x}, which is half of {m:2x}, so the integral is half of {m:ln(2)=0.693}.</li>
+        <li data-if="2.303">You forgot the half. The numerator is {m:x}, which is half of {m:2x}, so the integral is half of {m:ln(10)=2.303}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 2)(ln(2)-ln(1))=frac(1, 2)*0.6931=0.347} to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:frac(1, 2)(ln(10)-ln(1))=frac(1, 2)*2.3026=1.151} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="0.739" data-mode="value">
-      <p class="qtext">Work out {m:int(0, 2)frac(x+1, x^2+4)dx}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>Split the numerator: {m:frac(x, x^2+4)+frac(1, x^2+4)}.</li><li>The first is {m:frac(1, 2)ln(x^2+4)} and the second is {m:frac(1, 2)arctan(frac(x, 2))}.</li></ol>
+    <div class="q" data-answers="0.608" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 3)frac(x+1, x^2+9)dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Split the numerator: {m:frac(x, x^2+9)+frac(1, x^2+9)}.</li><li>The first is {m:frac(1, 2)ln(x^2+9)} and the second is {m:frac(1, 3)arctan(frac(x, 3))}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.347">That is the logarithm part on its own: {m:frac(1, 2)ln(2)=0.347}. The number 1 in the numerator gives an arctan part as well, {m:frac(pi, 8)=0.393}.</li>
-        <li data-if="0.393">That is the arctan part on its own: {m:frac(pi, 8)=0.393}. The {m:x} in the numerator gives a logarithm part as well, {m:frac(1, 2)ln(2)=0.347}.</li>
+        <li data-if="0.347">That is the logarithm part on its own: {m:frac(1, 2)(ln(18)-ln(9))=frac(1, 2)ln(2)=0.347}. The number 1 in the numerator gives an arctan part as well, {m:frac(pi, 12)=0.262}.</li>
+        <li data-if="0.262">That is the arctan part on its own: {m:frac(1, 3)arctan(1)=frac(pi, 12)=0.262}. The {m:x} in the numerator gives a logarithm part as well, {m:frac(1, 2)ln(2)=0.347}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 2)ln(2)+frac(pi, 8)=0.3466+0.3927=0.739} to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:frac(1, 2)ln(2)+frac(pi, 12)=0.3466+0.2618=0.608} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="ln(x^2+2x+5)+2arctan((x+1)/2);2arctan((x+1)/2)+ln(x^2+2x+5);ln(5+2x+x^2)+2arctan((x+1)/2);2arctan((x+1)/2)+ln(5+2x+x^2)" data-mode="exact">
-      <p class="qtext">Find {m:int()frac(2x+6, x^2+2x+5)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
-      <ol class="ladder"><li>The derivative of the denominator is {m:2x+2}. Write {m:2x+6=(2x+2)+4}.</li><li>The second part is {m:4int()frac(1, (x+1)^2+4)dx}, with {m:a=2}.</li></ol>
+    <div class="q" data-answers="ln(x^2+4x+8)+(3/2)arctan((x+2)/2);(3/2)arctan((x+2)/2)+ln(x^2+4x+8);ln(x^2+4x+8)+1.5arctan((x+2)/2);1.5arctan((x+2)/2)+ln(x^2+4x+8)" data-mode="exact">
+      <p class="qtext">Find {m:int()frac(2x+7, x^2+4x+8)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
+      <ol class="ladder"><li>The derivative of the denominator is {m:2x+4}. Write {m:2x+7=(2x+4)+3}.</li><li>{m:x^2+4x+8=(x+2)^2+4}. The second part is {m:3int()frac(1, (x+2)^2+4)dx}, with {m:a=2}.</li></ol>
       <ul class="wrong">
-        <li data-if="ln(x^2+2x+5)+arctan((x+1)/2)">The arctan part is {m:4*frac(1, 2)=2}, not 1. The 4 in the numerator is multiplied by the {m:frac(1, a)=frac(1, 2)}.</li>
+        <li data-if="ln(x^2+4x+8)+3arctan((x+2)/2)">The arctan part is {m:3*frac(1, 2)=frac(3, 2)}, not 3. The 3 in the numerator is multiplied by the {m:frac(1, a)=frac(1, 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:int()frac(2x+2, x^2+2x+5)dx=ln(x^2+2x+5)} and {m:4int()frac(1, (x+1)^2+4)dx=4*frac(1, 2)arctan(frac(x+1, 2))=2arctan(frac(x+1, 2))}.</p></div>
+      <div class="solution"><p>{m:int()frac(2x+4, x^2+4x+8)dx=ln(x^2+4x+8)} and {m:3int()frac(1, (x+2)^2+4)dx=3*frac(1, 2)arctan(frac(x+2, 2))=frac(3, 2)arctan(frac(x+2, 2))}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">{m:6x+7=A(2x+2)+B}, for all {m:x}. Find {m:B}. Type only the number.</p>
@@ -748,14 +758,14 @@
     <h2>5. Choosing a trig substitution</h2>
     <p>A root such as {m:sqrt(1-x^2)} in the numerator of a fraction, or a denominator such as {m:(1+x^2)^2}, is not one of the standard forms. A trig substitution turns them into something you can integrate. The choice follows the shape.</p>
     <div class="key">
-      <p><b>Key idea:</b> for {m:a^2-x^2}, put {m:x=a sin(theta)}. Then {m:a^2-x^2=a^2cos^2(theta)}, so {m:sqrt(a^2-x^2)=a cos(theta)}, and {m:dx=a cos(theta)d theta}. For {m:a^2+x^2}, put {m:x=a tan(theta)}. Then {m:a^2+x^2=a^2sec^2(theta)}, and {m:dx=a sec^2(theta)d theta}. Change the limits as well: find the value of {m:theta} for each value of {m:x}, between {m:-frac(pi, 2)} and {m:frac(pi, 2)}.</p>
+      <p><b>Key idea:</b> for {m:a^2-x^2}, put {m:x=a sin(theta)}. Then {m:a^2-x^2=a^2-a^2sin^2(theta)=a^2cos^2(theta)}. For angles between {m:-frac(pi, 2)} and {m:frac(pi, 2)} cos is not negative, so the root is {m:sqrt(a^2-x^2)=a cos(theta)}. Differentiate {m:x} with respect to {m:theta}: {m:frac(dx, d theta)=a cos(theta)}, so {m:dx=a cos(theta)d theta}. For {m:a^2+x^2}, put {m:x=a tan(theta)}. Then {m:a^2+x^2=a^2sec^2(theta)}, and {m:dx=a sec^2(theta)d theta}. Change the limits as well: find the value of {m:theta} for each value of {m:x}, between {m:-frac(pi, 2)} and {m:frac(pi, 2)}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the area of a quarter circle</h3>
       <p>Find {m:int(0, 1)sqrt(1-x^2)dx}.</p>
       <ol class="steps">
         <li>Put {m:x=sin(theta)}, so {m:dx=cos(theta)d theta} and {m:sqrt(1-x^2)=cos(theta)}. The limits: {m:x=0} gives {m:theta=0}, and {m:x=1} gives {m:theta=frac(pi, 2)}.</li>
-        <li>The integral becomes {m:int(0, frac(pi, 2))cos^2(theta)d theta}. Use {m:cos^2(theta)=frac(1+cos(2theta), 2)}.</li>
+        <li>The integral becomes {m:int(0, frac(pi, 2))cos^2(theta)d theta}. Use {m:cos^2(theta)=frac(1+cos(2theta), 2)}, the double angle formula, as in A-level Integrating standard functions.</li>
         <li>{m:[frac(theta, 2)+frac(sin(2theta), 4)]=frac(pi, 4)+0-0=frac(pi, 4)}.</li>
       </ol>
       <p>This fits: the curve {m:y=sqrt(1-x^2)} is the top-right quarter of a circle of radius 1, with area {m:frac(pi, 4)}.</p>
@@ -783,7 +793,7 @@
       <h3>Worked example: a power of one and a half</h3>
       <p>Find {m:int(0, 1)frac(1, (1+x^2)^(frac(3, 2)))dx}.</p>
       <ol class="steps">
-        <li>Put {m:x=tan(theta)}. Then {m:(1+x^2)^(frac(3, 2))=sec^3(theta)}, and {m:dx=sec^2(theta)d theta}.</li>
+        <li>Put {m:x=tan(theta)}. Then {m:(1+x^2)^(frac(3, 2))=sec^3(theta)}, and {m:dx=sec^2(theta)d theta}. The limits: {m:x=0} gives {m:theta=0}, and {m:x=1} gives {m:theta=frac(pi, 4)}.</li>
         <li>The integral becomes {m:int(0, frac(pi, 4))frac(sec^2(theta), sec^3(theta))d theta=int(0, frac(pi, 4))cos(theta)d theta}.</li>
         <li>{m:[sin(theta)]=sin(frac(pi, 4))-sin(0)=frac(1, sqrt(2))}, which is 0.707 to 3 decimal places.</li>
       </ol>
@@ -792,8 +802,8 @@
       <h3>Now you finish it</h3>
       <p>Find {m:int(0, 3)sqrt(9-x^2)dx}, which is the area of a quarter of a circle of radius 3.</p>
       <ol class="steps">
-        <li>Put {m:x=3sin(theta)}. Then {m:dx=k cos(theta)d theta}, where {m:k=}<span class="blank" data-answers="3">___</span>.</li>
-        <li>{m:sqrt(9-x^2)=3cos(theta)}, so the integrand becomes {m:m cos^2(theta)d theta}, where {m:m=}<span class="blank" data-answers="9">___</span>.</li>
+        <li>Put {m:x=3sin(theta)}. Then {m:dx} is {m:cos(theta)d theta} times <span class="blank" data-answers="3">___</span>.</li>
+        <li>{m:sqrt(9-x^2)=3cos(theta)}, so the integrand becomes {m:cos^2(theta)d theta} times <span class="blank" data-answers="9">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:int(0, frac(pi, 2))9cos^2(theta)d theta=9*frac(pi, 4)=frac(9pi, 4)}, a quarter of the area {m:pi*3^2}.</p></details>
     </div>
@@ -811,37 +821,37 @@
       </ul>
       <div class="solution"><p>{m:4-x^2=4-4sin^2(theta)=4cos^2(theta)}, so {m:sqrt(4-x^2)=2cos(theta)}, and {m:k=2}.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">The substitution {m:x=tan(theta)} changes the limit {m:x=1} into {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>You need the angle whose tan is 1.</li><li>{m:theta=arctan(1)}.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The substitution {m:x=tan(theta)} changes the limit {m:x=frac(1, sqrt(3))} into {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>You need the angle whose tan is {m:frac(1, sqrt(3))}.</li><li>{m:tan(30deg)=frac(1, sqrt(3))}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">{m:frac(pi, 2)} is the angle where tan is not defined. {m:x=1} gives {m:theta=arctan(1)=frac(pi, 4)}.</li>
+        <li data-if="3">{m:frac(pi, 3)} is 60 degrees, and {m:tan(60deg)=sqrt(3)}. The angle whose tan is {m:frac(1, sqrt(3))} is 30 degrees, {m:frac(pi, 6)}.</li>
       </ul>
-      <div class="solution"><p>{m:theta=arctan(1)=frac(pi, 4)}, so {m:k=4}.</p></div>
+      <div class="solution"><p>{m:theta=arctan(frac(1, sqrt(3)))=frac(pi, 6)}, so {m:k=6}.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">The integral {m:int(0, 1)sqrt(1-x^2)dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Draw {m:y=sqrt(1-x^2)}. What shape is it, and how much of it is between {m:x=0} and {m:x=1}?</li><li>The area of the whole circle of radius 1 is {m:pi}.</li></ol>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The integral {m:int(-1, 1)sqrt(1-x^2)dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Draw {m:y=sqrt(1-x^2)}. What shape is it, and how much of it is between {m:x=-1} and {m:x=1}?</li><li>The area of the whole circle of radius 1 is {m:pi}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">{m:frac(pi, 2)} is the area of a half circle. Between {m:x=0} and {m:x=1} the curve is only a quarter of the circle.</li>
+        <li data-if="4">{m:frac(pi, 4)} is the area of a quarter circle, from {m:x=0} to {m:x=1}. From {m:x=-1} to {m:x=1} the curve is the whole top half of the circle.</li>
       </ul>
-      <div class="solution"><p>The curve is the top half of the unit circle, and {m:x=0} to {m:x=1} is a quarter of the whole circle, so the area is {m:frac(pi, 4)} and {m:k=4}.</p></div>
+      <div class="solution"><p>The curve is the top half of the unit circle, and {m:x=-1} to {m:x=1} is the whole of that half, so the area is {m:frac(pi, 2)} and {m:k=2}. By substitution: {m:x=sin(theta)} with limits {m:-frac(pi, 2)} and {m:frac(pi, 2)} gives {m:int(-frac(pi, 2), frac(pi, 2))cos^2(theta)d theta=frac(pi, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="0.643" data-mode="value">
-      <p class="qtext">Work out {m:int(0, 1)frac(1, (1+x^2)^2)dx}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>Use {m:x=tan(theta)}. The integral becomes {m:int(0, frac(pi, 4))cos^2(theta)d theta}.</li><li>{m:int()cos^2(theta)d theta=frac(theta, 2)+frac(sin(2theta), 4)}.</li></ol>
+    <div class="q" data-answers="0.740" data-mode="value">
+      <p class="qtext">Work out {m:int(0, sqrt(3))frac(1, (1+x^2)^2)dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Use {m:x=tan(theta)}. The upper limit {m:x=sqrt(3)} gives {m:theta=frac(pi, 3)}, so the integral becomes {m:int(0, frac(pi, 3))cos^2(theta)d theta}.</li><li>{m:int()cos^2(theta)d theta=frac(theta, 2)+frac(sin(2theta), 4)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.393">That is {m:frac(pi, 8)}, which is only the first part. At {m:theta=frac(pi, 4)} the second part is {m:frac(sin(frac(pi, 2)), 4)=frac(1, 4)}, so add 0.25.</li>
+        <li data-if="0.524">That is {m:frac(pi, 6)}, which is only the first part. At {m:theta=frac(pi, 3)} the second part is {m:frac(sin(frac(2pi, 3)), 4)=frac(sqrt(3), 8)}, so add 0.2165.</li>
       </ul>
-      <div class="solution"><p>{m:frac(pi, 8)+frac(1, 4)=0.3927+0.25=0.643} to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:frac(pi, 6)+frac(sqrt(3), 8)=0.5236+0.2165=0.740} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="0.707" data-mode="value">
-      <p class="qtext">Work out {m:int(0, 1)frac(1, (1+x^2)^(frac(3, 2)))dx}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>Use {m:x=tan(theta)}. The integral becomes {m:int(0, frac(pi, 4))cos(theta)d theta}.</li><li>{m:int()cos(theta)d theta=sin(theta)}.</li></ol>
+    <div class="q" data-answers="0.177" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 2)frac(1, (4+x^2)^(frac(3, 2)))dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Use {m:x=2tan(theta)}, so {m:dx=2sec^2(theta)d theta} and {m:(4+x^2)^(frac(3, 2))=8sec^3(theta)}. The limits are 0 and {m:frac(pi, 4)}.</li><li>The integral becomes {m:frac(1, 4)int(0, frac(pi, 4))cos(theta)d theta}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.785">That is {m:frac(pi, 4)}, the upper limit, not the integral. The integral of {m:cos(theta)} is {m:sin(theta)}, and {m:sin(frac(pi, 4))=0.707}.</li>
+        <li data-if="0.707">That is {m:sin(frac(pi, 4))}, without the {m:frac(1, 4)} in front. The 2 from {m:dx} over the 8 from {m:2^3} gives {m:frac(2, 8)=frac(1, 4)}.</li>
       </ul>
-      <div class="solution"><p>{m:sin(frac(pi, 4))-sin(0)=0.7071}, which is 0.707 to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:frac(2sec^2(theta), 8sec^3(theta))=frac(1, 4)cos(theta)}, so the integral is {m:frac(1, 4)(sin(frac(pi, 4))-sin(0))=frac(1, 4sqrt(2))=0.177} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="0.307" data-mode="value">
       <p class="qtext">Work out {m:int(0, frac(sqrt(3), 2))frac(x^2, sqrt(1-x^2))dx}. Give your answer to 3 decimal places.</p>
@@ -885,13 +895,13 @@
 <section>
   <div class="wrap narrow">
     <h2>Prove it</h2>
-    <p>You have used some facts without proof: the derivative of arccos, and the two standard integrals. Here are two proofs. The second shows where the {m:frac(1, a)} in the arctan result comes from.</p>
+    <p>Lesson 1 found the derivative of arccos from the fact that {m:arccos(x)=frac(pi, 2)-arcsin(x)}, which the triangle showed only for {m:x} between 0 and 1. Here it is straight from the inverse rule, for every {m:x} between {m:-1} and 1. Lesson 2 found the two standard integrals by differentiating; the second proof gets the arctan one by a substitution, and shows where the {m:frac(1, a)} comes from.</p>
     <div class="worked">
       <h3>Worked proof: the derivative of arccos</h3>
       <p>Show that {m:frac(d, dx)arccos(x)=-frac(1, sqrt(1-x^2))}, for {m:-1<x<1}.</p>
       <ol class="steps">
-        <li>Let {m:y=arccos(x)}, so {m:cos(y)=x}, with {m:y} between 0 and {m:pi}.</li>
-        <li>Differentiate both sides with respect to {m:x}: {m:-sin(y)frac(dy, dx)=1}.</li>
+        <li>Let {m:y=arccos(x)}, so {m:x=cos(y)}, with {m:y} between 0 and {m:pi}.</li>
+        <li>Differentiate {m:x} with respect to {m:y}: {m:frac(dx, dy)=-sin(y)}. By the inverse rule, {m:frac(dy, dx)=frac(1, frac(dx, dy))=-frac(1, sin(y))}.</li>
         <li>Between 0 and {m:pi}, {m:sin(y)} is not negative, so {m:sin(y)=sqrt(1-cos^2(y))=sqrt(1-x^2)}.</li>
         <li>So {m:frac(dy, dx)=-frac(1, sin(y))=-frac(1, sqrt(1-x^2))}.</li>
       </ol>
@@ -914,9 +924,9 @@
     <h2>Check your knowledge: prove it</h2>
     <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] Show that {m:frac(d, dx)arcsin(frac(x, a))=frac(1, sqrt(a^2-x^2))}, for {m:a>0} and {m:abs(x)<a}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Use the chain rule with {m:u=frac(x, a)}, so {m:u'=frac(1, a)}.</li><li>Put {m:1-frac(x^2, a^2)} over a common denominator, then take the square root.</li></ol>
-      <div class="solution"><p>{m:frac(d, dx)arcsin(frac(x, a))=frac(frac(1, a), sqrt(1-frac(x^2, a^2)))=frac(frac(1, a), frac(sqrt(a^2-x^2), a))=frac(1, sqrt(a^2-x^2))}, using {m:sqrt(a^2)=a} for {m:a>0}.</p><ul class="markscheme"><li><b>M1</b> for the chain rule, with {m:u'=frac(1, a)}</li><li><b>A1</b> for {m:1-frac(x^2, a^2)=frac(a^2-x^2, a^2)}</li><li><b>A1</b> for taking the root, {m:sqrt(a^2)=a}, and cancelling to reach the result</li></ul></div>
+      <p class="qtext">[3 marks] Show that {m:frac(d, dx)arccos(frac(x, a))=-frac(1, sqrt(a^2-x^2))}, for {m:a>0} and {m:abs(x)<a}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the chain rule with {m:u=frac(x, a)}, so {m:u'=frac(1, a)}, and remember the minus sign for arccos.</li><li>Put {m:1-frac(x^2, a^2)} over a common denominator, then take the square root.</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)arccos(frac(x, a))=-frac(frac(1, a), sqrt(1-frac(x^2, a^2)))=-frac(frac(1, a), frac(sqrt(a^2-x^2), a))=-frac(1, sqrt(a^2-x^2))}, using {m:sqrt(a^2)=a} for {m:a>0}.</p><ul class="markscheme"><li><b>M1</b> for the chain rule on the arccos result, with {m:u'=frac(1, a)} and the minus sign</li><li><b>A1</b> for {m:1-frac(x^2, a^2)=frac(a^2-x^2, a^2)}</li><li><b>A1</b> for taking the root, {m:sqrt(a^2)=a}, and cancelling to reach the result</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] Use the substitution {m:x=a sin(theta)} to show that {m:int()frac(1, sqrt(a^2-x^2))dx=arcsin(frac(x, a))+c}, for {m:a>0}. Write your answer on paper, then open the mark scheme.</p>
@@ -924,9 +934,9 @@
       <div class="solution"><p>{m:dx=a cos(theta)d theta}, and {m:sqrt(a^2-x^2)=sqrt(a^2cos^2(theta))=a cos(theta)}, because {m:cos(theta)} is not negative for {m:theta} between {m:-frac(pi, 2)} and {m:frac(pi, 2)}. The integral becomes {m:int()frac(a cos(theta), a cos(theta))d theta=int()1d theta=theta+c}. Since {m:sin(theta)=frac(x, a)}, {m:theta=arcsin(frac(x, a))}.</p><ul class="markscheme"><li><b>B1</b> for {m:dx=a cos(theta)d theta}</li><li><b>M1</b> for {m:a^2-x^2=a^2cos^2(theta)}, so the root is {m:a cos(theta)}</li><li><b>A1</b> for the integrand becoming 1, and the integral {m:theta+c}</li><li><b>A1</b> for {m:theta=arcsin(frac(x, a))}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] Show that {m:frac(d, dx)arctan(frac(1, x))=-frac(1, 1+x^2)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write {m:u=frac(1, x)=x^(-1)}, and find {m:u'}.</li><li>Simplify {m:1+u^2} by putting it over a common denominator.</li></ol>
-      <div class="solution"><p>{m:u=x^(-1)}, so {m:u'=-frac(1, x^2)}. {m:1+u^2=1+frac(1, x^2)=frac(x^2+1, x^2)}. So the derivative is {m:frac(u', 1+u^2)=-frac(1, x^2)*frac(x^2, x^2+1)=-frac(1, 1+x^2)}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(u', 1+u^2)} with {m:u'=-frac(1, x^2)}</li><li><b>A1</b> for {m:1+u^2=frac(x^2+1, x^2)}</li><li><b>A1</b> for dividing and cancelling {m:x^2}, to give {m:-frac(1, 1+x^2)}</li></ul></div>
+      <p class="qtext">[3 marks] Show that {m:frac(d, dx)arctan(frac(2, x))=-frac(2, x^2+4)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:u=frac(2, x)=2x^(-1)}, and find {m:u'}.</li><li>Simplify {m:1+u^2} by putting it over a common denominator.</li></ol>
+      <div class="solution"><p>{m:u=2x^(-1)}, so {m:u'=-frac(2, x^2)}. {m:1+u^2=1+frac(4, x^2)=frac(x^2+4, x^2)}. So the derivative is {m:frac(u', 1+u^2)=-frac(2, x^2)*frac(x^2, x^2+4)=-frac(2, x^2+4)}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(u', 1+u^2)} with {m:u'=-frac(2, x^2)}</li><li><b>A1</b> for {m:1+u^2=frac(x^2+4, x^2)}</li><li><b>A1</b> for dividing and cancelling {m:x^2}, to give {m:-frac(2, x^2+4)}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] Show that {m:int(0, frac(1, 2))frac(1, 1+4x^2)dx=frac(pi, 8)}. Write your answer on paper, then open the mark scheme.</p>
@@ -981,21 +991,21 @@
       </ul>
       <div class="solution"><p>{m:y=arctan(x)+c}. At {m:(0, 2)}: {m:2=0+c}. So {m:y=arctan(x)+2}.</p></div>
     </div>
-    <div class="q" data-answers="0.393" data-mode="value">
-      <p class="qtext">{m:f'(x)=frac(1, 4+x^2)} and {m:f(0)=0}. Find {m:f(2)}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:f(x)=frac(1, 2)arctan(frac(x, 2))+c}. Use {m:f(0)=0} to find {m:c}.</li><li>{m:c=0}, so {m:f(2)=frac(1, 2)arctan(1)}.</li></ol>
+    <div class="q" data-answers="0.098" data-mode="value">
+      <p class="qtext">{m:f'(x)=frac(1, 64+x^2)} and {m:f(0)=0}. Find {m:f(8)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:f(x)=frac(1, 8)arctan(frac(x, 8))+c}. Use {m:f(0)=0} to find {m:c}.</li><li>{m:c=0}, so {m:f(8)=frac(1, 8)arctan(1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.785">You forgot the {m:frac(1, 2)} in front. {m:arctan(1)=frac(pi, 4)=0.785}, and half of that is 0.393.</li>
+        <li data-if="0.785">You forgot the {m:frac(1, 8)} in front. {m:arctan(1)=frac(pi, 4)=0.785}, and an eighth of that is 0.098.</li>
       </ul>
-      <div class="solution"><p>{m:f(x)=frac(1, 2)arctan(frac(x, 2))}, since {m:f(0)=0} makes {m:c=0}. So {m:f(2)=frac(1, 2)*frac(pi, 4)=frac(pi, 8)=0.393} to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:f(x)=frac(1, 8)arctan(frac(x, 8))}, since {m:f(0)=0} makes {m:c=0}. So {m:f(8)=frac(1, 8)*frac(pi, 4)=frac(pi, 32)=0.098} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">{m:f'(x)=frac(5, sqrt(1-25x^2))} and {m:f(0)=0}. Then {m:f(frac(1, 10))=frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:f(x)=arcsin(5x)+c}, and {m:f(0)=0} gives {m:c=0}.</li><li>{m:f(frac(1, 10))=arcsin(frac(1, 2))}.</li></ol>
+      <p class="qtext">{m:f'(x)=frac(6, sqrt(1-36x^2))} and {m:f(0)=0}. Then {m:f(frac(1, 12))=frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Which arcsin has this derivative? The inside is {m:6x}. Then {m:f(0)=0} gives {m:c=0}.</li><li>{m:f(frac(1, 12))=arcsin(6*frac(1, 12))}.</li></ol>
       <ul class="wrong">
         <li data-if="3">{m:frac(pi, 3)} is the angle whose sine is {m:frac(sqrt(3), 2)}. {m:arcsin(frac(1, 2))=frac(pi, 6)}.</li>
       </ul>
-      <div class="solution"><p>{m:f(x)=arcsin(5x)}, so {m:f(frac(1, 10))=arcsin(frac(1, 2))=frac(pi, 6)} and {m:k=6}.</p></div>
+      <div class="solution"><p>{m:f(x)=arcsin(6x)}, so {m:f(frac(1, 12))=arcsin(frac(1, 2))=frac(pi, 6)} and {m:k=6}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these functions has derivative {m:frac(3, 9+x^2)}?</p>
@@ -1007,13 +1017,13 @@
       <ol class="ladder"><li>Differentiate each option, by the chain rule.</li><li>{m:frac(d, dx)arctan(frac(x, 3))=frac(frac(1, 3), 1+frac(x^2, 9))}.</li></ol>
       <div class="solution"><p>{m:frac(frac(1, 3), 1+frac(x^2, 9))=frac(frac(1, 3)*9, 9+x^2)=frac(3, 9+x^2)}.</p></div>
     </div>
-    <div class="q" data-answers="1/4" data-mode="value">
-      <p class="qtext">Find the gradient of the curve {m:y=frac(1, 2)arctan(frac(x, 2))} at the point where {m:x=0}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>Differentiate {m:arctan(frac(x, 2))} first: the inside is {m:frac(x, 2)}.</li><li>{m:frac(dy, dx)=frac(1, 2)*frac(frac(1, 2), 1+frac(x^2, 4))}.</li></ol>
+    <div class="q" data-answers="1/25" data-mode="value">
+      <p class="qtext">Find the gradient of the curve {m:y=frac(1, 5)arctan(frac(x, 5))} at the point where {m:x=0}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Differentiate {m:arctan(frac(x, 5))} first: the inside is {m:frac(x, 5)}.</li><li>{m:frac(dy, dx)=frac(1, 5)*frac(frac(1, 5), 1+frac(x^2, 25))}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/2">You did not use the {m:frac(1, 2)} in front of the arctan. It multiplies the derivative: {m:frac(1, 2)*frac(1, 2)=frac(1, 4)}.</li>
+        <li data-if="1/5">You did not use the {m:frac(1, 5)} in front of the arctan. It multiplies the derivative: {m:frac(1, 5)*frac(1, 5)=frac(1, 25)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(dy, dx)=frac(1, 2)*frac(frac(1, 2), 1+frac(x^2, 4))=frac(1, 4+x^2)}. At {m:x=0}: {m:frac(1, 4)}.</p></div>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(1, 5)*frac(frac(1, 5), 1+frac(x^2, 25))=frac(1, 25+x^2)}. At {m:x=0}: {m:frac(1, 25)}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">A curve has gradient {m:frac(dy, dx)=-frac(1, sqrt(1-x^2))} and passes through {m:(-1, pi)}. When {m:x=0}, {m:y=frac(pi, k)}. Find {m:k}. Type only the number.</p>
@@ -1054,7 +1064,7 @@
       <p class="qtext"><b>Cleo says:</b> {m:frac(d, dx)arccos(x)=frac(1, sqrt(1-x^2))}, the same as for arcsin. What went wrong?</p>
       <ul class="options">
         <li data-correct>arccos goes down as {m:x} goes up, so its gradient is negative: {m:frac(d, dx)arccos(x)=-frac(1, sqrt(1-x^2))}</li>
-        <li data-why="The square root is the same for both: for arccos, cos of y equals x gives sin of y equal to the square root of one minus x squared, just as for arcsin.">The square root should be {m:sqrt(1+x^2)}</li>
+        <li data-why="The square root is the same for both: for arccos, cos of y equals x gives sin of y equal to the square root of one minus x squared, the same as for arcsin.">The square root should be {m:sqrt(1+x^2)}</li>
         <li data-why="arccos exists for x from minus one to one, like arcsin, and the derivative exists strictly between them.">The derivative is not defined</li>
       </ul>
       <ol class="ladder"><li>{m:arccos(0)=frac(pi, 2)} and {m:arccos(1)=0}. As {m:x} goes from 0 to 1, does {m:arccos(x)} go up or down?</li><li>A function that goes down has a negative gradient.</li></ol>
@@ -1067,7 +1077,7 @@
         <li data-why="The number a is the square root of 4, which is 2, so x over 2 is right inside the arcsin. The problem is the missing square root.">The {m:frac(x, 2)} should be {m:frac(x, 4)}</li>
         <li data-why="Neither sign works without a square root. This integral needs partial fractions, and it gives logarithms.">It should be an arctan</li>
       </ul>
-      <ol class="ladder"><li>Differentiate Dan&rsquo;s answer. Does it give the integrand?</li><li>Look at the bottom of the integrand: is there a square root?</li></ol>
+      <ol class="ladder"><li>Differentiate Dan&rsquo;s answer. Does it give the integrand?</li><li>Look at the denominator of the integrand: is there a square root?</li></ol>
       <div class="solution"><p>Dan&rsquo;s answer differentiates to {m:frac(1, sqrt(4-x^2))}. The integrand {m:frac(1, 4-x^2)} has no square root, so it needs partial fractions.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1087,7 +1097,7 @@
         <li data-why="The arctan result needs a number in the numerator. Here the numerator has an x in it, so the arctan result does not apply.">The {m:frac(1, 2)} should be {m:frac(1, 4)}</li>
         <li data-why="Faye was right that a is 2. The problem is that this integral is not an arctan at all.">The {m:frac(x, 2)} should be {m:frac(x, 4)}</li>
       </ul>
-      <ol class="ladder"><li>Look at the top: is it a number, or the derivative of the denominator?</li><li>What is the derivative of {m:x^2+4}?</li></ol>
+      <ol class="ladder"><li>Look at the numerator: is it a number, or the derivative of the denominator?</li><li>What is the derivative of {m:x^2+4}?</li></ol>
       <div class="solution"><p>{m:frac(d, dx)ln(x^2+4)=frac(2x, x^2+4)}, so the integral is {m:ln(x^2+4)+c}. Faye&rsquo;s answer differentiates to {m:frac(1, 4+x^2)}, which has no {m:x} in the numerator.</p></div>
     </div>
   </div>
@@ -1096,13 +1106,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="3/(9+x^2);3/(x^2+9)" data-mode="exact">
-      <p class="qtext">Differentiate {m:arctan(frac(x, 3))} with respect to {m:x}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
-      <ol class="ladder"><li>The inside is {m:u=frac(x, 3)}, so {m:u'=frac(1, 3)}.</li><li>{m:frac(u', 1+u^2)=frac(frac(1, 3), 1+frac(x^2, 9))}. Multiply the numerator and denominator by 9.</li></ol>
+    <div class="q" data-answers="4/(16+x^2);4/(x^2+16)" data-mode="exact">
+      <p class="qtext">Differentiate {m:arctan(frac(x, 4))} with respect to {m:x}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
+      <ol class="ladder"><li>The inside is {m:u=frac(x, 4)}, so {m:u'=frac(1, 4)}.</li><li>{m:frac(u', 1+u^2)=frac(frac(1, 4), 1+frac(x^2, 16))}. Multiply the numerator and denominator by 16.</li></ol>
       <ul class="wrong">
-        <li data-if="(1/3)/(1+x^2)">{m:u^2=(frac(x, 3))^2=frac(x^2, 9)}, not {m:x^2}. The 3 is squared as well.</li>
+        <li data-if="(1/4)/(1+x^2)">{m:u^2=(frac(x, 4))^2=frac(x^2, 16)}, not {m:x^2}. The 4 is squared as well.</li>
       </ul>
-      <div class="solution"><p>{m:frac(frac(1, 3), 1+frac(x^2, 9))=frac(frac(1, 3)*9, 9+x^2)=frac(3, 9+x^2)}.</p></div>
+      <div class="solution"><p>{m:frac(frac(1, 4), 1+frac(x^2, 16))=frac(frac(1, 4)*16, 16+x^2)=frac(4, 16+x^2)}.</p></div>
     </div>
     <div class="q" data-answers="arcsin(x/5)" data-mode="exact">
       <p class="qtext">Find {m:int()frac(1, sqrt(25-x^2))dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
@@ -1120,13 +1130,13 @@
       </ul>
       <div class="solution"><p>{m:frac(dy, dx)=-frac(1, 1+x^2)}. When {m:x=2}: {m:-frac(1, 5)}.</p></div>
     </div>
-    <div class="q" data-answers="8" data-mode="value">
-      <p class="qtext">The integral {m:int(0, 2)frac(1, 4+x^2)dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Here {m:a=2}, so the integral is {m:frac(1, 2)[arctan(frac(x, 2))]}.</li><li>{m:frac(1, 2)arctan(1)}.</li></ol>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The integral {m:int(0, 3sqrt(3))frac(1, 9+x^2)dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Here {m:a=3}, so the integral is {m:frac(1, 3)[arctan(frac(x, 3))]}.</li><li>{m:frac(1, 3)arctan(sqrt(3))}, and the angle whose tan is {m:sqrt(3)} is 60 degrees.</li></ol>
       <ul class="wrong">
-        <li data-if="4">You forgot the {m:frac(1, 2)} in front. {m:frac(1, 2)*frac(pi, 4)=frac(pi, 8)}.</li>
+        <li data-if="3">You forgot the {m:frac(1, 3)} in front. {m:frac(1, 3)*frac(pi, 3)=frac(pi, 9)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 2)(arctan(1)-arctan(0))=frac(pi, 8)}, so {m:k=8}.</p></div>
+      <div class="solution"><p>{m:frac(1, 3)(arctan(sqrt(3))-arctan(0))=frac(1, 3)*frac(pi, 3)=frac(pi, 9)}, so {m:k=9}.</p></div>
     </div>
     <div class="q" data-answers="0.524" data-mode="value">
       <p class="qtext">Work out {m:int(0, 1)frac(1, sqrt(4-x^2))dx}. Give your answer to 3 decimal places.</p>
@@ -1164,13 +1174,13 @@
       </ul>
       <div class="solution"><p>{m:arctan(1)-arctan(0)=frac(pi, 4)-0}, so {m:k=4}.</p></div>
     </div>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">Find the gradient of the curve {m:y=arctan(x^2)} at the point where {m:x=1}. Type only the number.</p>
-      <ol class="ladder"><li>{m:u=x^2}, so {m:u'=2x}.</li><li>{m:frac(dy, dx)=frac(2x, 1+x^4)}.</li></ol>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the gradient of the curve {m:y=arctan(x^4)} at the point where {m:x=1}. Type only the number.</p>
+      <ol class="ladder"><li>{m:u=x^4}, so {m:u'=4x^3}.</li><li>{m:frac(dy, dx)=frac(4x^3, 1+x^8)}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That is the numerator, {m:2x}, on its own. The denominator is {m:1+x^4=2} at {m:x=1}, so divide.</li>
+        <li data-if="4">That is the numerator, {m:4x^3}, on its own. The denominator is {m:1+x^8=2} at {m:x=1}, so divide.</li>
       </ul>
-      <div class="solution"><p>{m:frac(2x, 1+x^4)=frac(2, 2)=1}.</p></div>
+      <div class="solution"><p>{m:frac(4x^3, 1+x^8)=frac(4, 2)=2}.</p></div>
     </div>
     <div class="q" data-answers="(1/2)arctan((x-1)/2);arctan((x-1)/2)/2;0.5arctan((x-1)/2)" data-mode="exact">
       <p class="qtext">Find {m:int()frac(1, x^2-2x+5)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">arctan(x/7)</span>.</p>
@@ -1197,158 +1207,158 @@
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
     <h3>Question 1 (10 marks)</h3>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Use {m:sin(y)=x} to show that, for {m:y=arcsin(x)} with {m:-1<x<1}, {m:frac(dy, dx)=frac(1, sqrt(1-x^2))}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Differentiate both sides of {m:sin(y)=x} with respect to {m:x}.</li><li>Use {m:cos^2(y)=1-sin^2(y)}, and say which root to take.</li></ol>
+      <p class="qtext"><b>(a)</b> [3 marks] {m:y=arcsin(4x)}, for {m:-frac(1, 4)<x<frac(1, 4)}. Write {m:x} in terms of {m:y}, and use the inverse rule to show that {m:frac(dy, dx)=frac(4, sqrt(1-16x^2))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:sin(y)=4x}, so {m:x=frac(1, 4)sin(y)}. Differentiate {m:x} with respect to {m:y}.</li><li>Turn it round with {m:frac(dy, dx)=frac(1, frac(dx, dy))}, then use {m:cos^2(y)=1-sin^2(y)}, and say which root to take.</li></ol>
       <div class="solution">
-        <p>{m:cos(y)frac(dy, dx)=1}, so {m:frac(dy, dx)=frac(1, cos(y))}. Since {m:y} is between {m:-frac(pi, 2)} and {m:frac(pi, 2)}, {m:cos(y)} is positive, so {m:cos(y)=sqrt(1-sin^2(y))=sqrt(1-x^2)}. So {m:frac(dy, dx)=frac(1, sqrt(1-x^2))}.</p>
+        <p>{m:x=frac(1, 4)sin(y)}, so {m:frac(dx, dy)=frac(1, 4)cos(y)}, and by the inverse rule {m:frac(dy, dx)=frac(4, cos(y))}. Since {m:y} is between {m:-frac(pi, 2)} and {m:frac(pi, 2)}, {m:cos(y)} is positive, so {m:cos(y)=sqrt(1-sin^2(y))=sqrt(1-16x^2)}. So {m:frac(dy, dx)=frac(4, sqrt(1-16x^2))}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for differentiating, to get {m:cos(y)frac(dy, dx)=1}</li>
-          <li><b>M1</b> for {m:cos(y)=sqrt(1-sin^2(y))}, using {m:sin(y)=x}</li>
+          <li><b>M1</b> for {m:frac(dx, dy)=frac(1, 4)cos(y)} and the inverse rule, to get {m:frac(dy, dx)=frac(4, cos(y))}</li>
+          <li><b>M1</b> for {m:cos(y)=sqrt(1-sin^2(y))}, using {m:sin(y)=4x}</li>
           <li><b>A1</b> for the positive root, because {m:y} is between {m:-frac(pi, 2)} and {m:frac(pi, 2)}, and the conclusion</li>
         </ul>
       </div>
     </div>
     <div class="q" data-answers="5" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Find the gradient of the curve {m:y=arcsin(3x)} at the point where {m:x=frac(4, 15)}. Type only the number.</p>
-      <ol class="ladder"><li>The inside is {m:u=3x}, so {m:u'=3}.</li><li>When {m:x=frac(4, 15)}, {m:3x=frac(4, 5)}, and {m:1-(frac(4, 5))^2=frac(9, 25)}.</li></ol>
+      <p class="qtext"><b>(b)</b> [2 marks] Find the gradient of the curve {m:y=arcsin(4x)} at the point where {m:x=frac(3, 20)}. Type only the number.</p>
+      <ol class="ladder"><li>Use part (a): {m:frac(dy, dx)=frac(4, sqrt(1-16x^2))}.</li><li>When {m:x=frac(3, 20)}, {m:4x=frac(3, 5)}, and {m:1-(frac(3, 5))^2=frac(16, 25)}.</li></ol>
       <ul class="wrong">
-        <li data-if="5/3">You forgot the factor 3 in the numerator. {m:frac(3, frac(3, 5))=5}.</li>
-        <li data-if="3">That is the numerator on its own. Divide by the square root, {m:sqrt(frac(9, 25))=frac(3, 5)}.</li>
+        <li data-if="5/4">You forgot the factor 4 in the numerator. {m:frac(4, frac(4, 5))=5}.</li>
+        <li data-if="4">That is the numerator on its own. Divide by the square root, {m:sqrt(frac(16, 25))=frac(4, 5)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:frac(dy, dx)=frac(3, sqrt(1-9x^2))}. When {m:x=frac(4, 15)}: {m:9x^2=frac(16, 25)}, so {m:sqrt(1-frac(16, 25))=frac(3, 5)}, and the gradient is {m:frac(3, frac(3, 5))=5}.</p>
+        <p>{m:frac(dy, dx)=frac(4, sqrt(1-16x^2))}. When {m:x=frac(3, 20)}: {m:16x^2=frac(9, 25)}, so {m:sqrt(1-frac(9, 25))=frac(4, 5)}, and the gradient is {m:frac(4, frac(4, 5))=5}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:frac(3, sqrt(1-(3x)^2))}</li>
+          <li><b>M1</b> for {m:frac(4, sqrt(1-(4x)^2))} at {m:x=frac(3, 20)}</li>
           <li><b>A1</b> for 5</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="18" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] The integral {m:int(0, frac(1, 6))frac(1, sqrt(1-9x^2))dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Part (b) gives {m:frac(d, dx)arcsin(3x)=frac(3, sqrt(1-9x^2))}. Use it backwards.</li><li>The integral is {m:frac(1, 3)[arcsin(3x)]} between 0 and {m:frac(1, 6)}.</li></ol>
+    <div class="q" data-answers="24" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The integral {m:int(0, frac(1, 8))frac(1, sqrt(1-16x^2))dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Part (a) gives {m:frac(d, dx)arcsin(4x)=frac(4, sqrt(1-16x^2))}. Use it backwards.</li><li>The integral is {m:frac(1, 4)[arcsin(4x)]} between 0 and {m:frac(1, 8)}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You forgot the {m:frac(1, 3)} in front. {m:arcsin(frac(1, 2))=frac(pi, 6)}, and a third of that is {m:frac(pi, 18)}.</li>
+        <li data-if="6">You forgot the {m:frac(1, 4)} in front. {m:arcsin(frac(1, 2))=frac(pi, 6)}, and a quarter of that is {m:frac(pi, 24)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:int(0, frac(1, 6))frac(1, sqrt(1-9x^2))dx=frac(1, 3)[arcsin(3x)]=frac(1, 3)(arcsin(frac(1, 2))-arcsin(0))=frac(1, 3)*frac(pi, 6)=frac(pi, 18)}.</p>
+        <p>{m:int(0, frac(1, 8))frac(1, sqrt(1-16x^2))dx=frac(1, 4)[arcsin(4x)]}, between 0 and {m:frac(1, 8)}. That is {m:frac(1, 4)(arcsin(frac(1, 2))-arcsin(0))=frac(1, 4)*frac(pi, 6)=frac(pi, 24)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:frac(1, 3)arcsin(3x)}</li>
+          <li><b>M1</b> for {m:frac(1, 4)arcsin(4x)}</li>
           <li><b>A1</b> for {m:arcsin(frac(1, 2))=frac(pi, 6)}</li>
-          <li><b>A1</b> for {m:frac(pi, 18)}, so {m:k=18}</li>
+          <li><b>A1</b> for {m:frac(pi, 24)}, so {m:k=24}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="1/6" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] The curve {m:y=arcsin(3x)} passes through the point where {m:y=frac(pi, 6)}. Find the value of {m:x} there. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>Put {m:y=frac(pi, 6)}: {m:arcsin(3x)=frac(pi, 6)}.</li><li>Take the sine of both sides.</li></ol>
+    <div class="q" data-answers="0.217" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The curve {m:y=arcsin(4x)} passes through the point where {m:y=frac(pi, 3)}. Find the value of {m:x} there. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Put {m:y=frac(pi, 3)}: {m:arcsin(4x)=frac(pi, 3)}.</li><li>Take the sine of both sides.</li></ol>
       <ul class="wrong">
-        <li data-if="1/2">That is {m:3x}, not {m:x}. {m:3x=sin(frac(pi, 6))=frac(1, 2)}, so {m:x=frac(1, 6)}.</li>
+        <li data-if="0.866">That is {m:4x}, not {m:x}. {m:4x=sin(frac(pi, 3))=frac(sqrt(3), 2)}, so divide by 4.</li>
       </ul>
       <div class="solution">
-        <p>{m:3x=sin(frac(pi, 6))=frac(1, 2)}, so {m:x=frac(1, 6)}.</p>
+        <p>{m:4x=sin(frac(pi, 3))=frac(sqrt(3), 2)}, so {m:x=frac(sqrt(3), 8)=0.217} to 3 decimal places.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:3x=sin(frac(pi, 6))}</li>
-          <li><b>A1</b> for {m:x=frac(1, 6)}</li>
+          <li><b>M1</b> for {m:4x=sin(frac(pi, 3))}</li>
+          <li><b>A1</b> for {m:x=frac(sqrt(3), 8)=0.217}</li>
         </ul>
       </div>
     </div>
     <h3>Question 2 (10 marks)</h3>
-    <div class="q" data-answers="9" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] {m:x^2+4x+13=(x+2)^2+k}. Find {m:k}. Type only the number.</p>
+    <div class="q" data-answers="16" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:x^2+4x+20=(x+2)^2+k}. Find {m:k}. Type only the number.</p>
       <ol class="ladder"><li>Multiply out {m:(x+2)^2}.</li><li>{m:(x+2)^2=x^2+4x+4}.</li></ol>
       <ul class="wrong">
-        <li data-if="13">{m:(x+2)^2} already has a 4 in it, which is part of the 13. Only {m:13-4=9} is left to add.</li>
-        <li data-if="17">You added the 4 to the 13. The square brings its own 4, so take it away: {m:13-4=9}.</li>
+        <li data-if="20">{m:(x+2)^2} already has a 4 in it, which is part of the 20. Only {m:20-4=16} is left to add.</li>
+        <li data-if="24">You added the 4 to the 20. The square brings its own 4, so take it away: {m:20-4=16}.</li>
       </ul>
       <div class="solution">
-        <p>{m:(x+2)^2=x^2+4x+4}, so {m:x^2+4x+13=(x+2)^2+9}, and {m:k=9}.</p>
+        <p>{m:(x+2)^2=x^2+4x+4}, so {m:x^2+4x+20=(x+2)^2+16}, and {m:k=16}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for {m:(x+2)^2=x^2+4x+4}</li>
-          <li><b>A1</b> for 9</li>
+          <li><b>A1</b> for 16</li>
         </ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext"><b>(b)</b> [4 marks] Show that {m:int(-2, 1)frac(1, x^2+4x+13)dx=frac(pi, 12)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Use part (a), so the denominator is {m:(x+2)^2+3^2}.</li><li>The integral is {m:frac(1, 3)[arctan(frac(x+2, 3))]} between {m:-2} and 1.</li></ol>
+      <p class="qtext"><b>(b)</b> [4 marks] Show that {m:int(-2, 2)frac(1, x^2+4x+20)dx=frac(pi, 16)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use part (a), so the denominator is {m:(x+2)^2+4^2}.</li><li>The integral is {m:frac(1, 4)[arctan(frac(x+2, 4))]} between {m:-2} and 2.</li></ol>
       <div class="solution">
-        <p>{m:int(-2, 1)frac(1, (x+2)^2+3^2)dx=frac(1, 3)[arctan(frac(x+2, 3))]=frac(1, 3)(arctan(1)-arctan(0))=frac(1, 3)*frac(pi, 4)=frac(pi, 12)}.</p>
+        <p>{m:int(-2, 2)frac(1, (x+2)^2+4^2)dx=frac(1, 4)[arctan(frac(x+2, 4))]}, between {m:-2} and 2. That is {m:frac(1, 4)(arctan(1)-arctan(0))=frac(1, 4)*frac(pi, 4)=frac(pi, 16)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for the denominator as {m:(x+2)^2+3^2}</li>
-          <li><b>A1</b> for {m:frac(1, 3)arctan(frac(x+2, 3))}</li>
+          <li><b>M1</b> for the denominator as {m:(x+2)^2+4^2}</li>
+          <li><b>A1</b> for {m:frac(1, 4)arctan(frac(x+2, 4))}</li>
           <li><b>M1</b> for substituting both limits, giving {m:arctan(1)} and {m:arctan(0)}</li>
-          <li><b>A1</b> for {m:frac(1, 3)*frac(pi, 4)=frac(pi, 12)}</li>
+          <li><b>A1</b> for {m:frac(1, 4)*frac(pi, 4)=frac(pi, 16)}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="0.325" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Work out {m:int(0, 1)frac(2x+4, x^2+4x+13)dx}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>The numerator is the derivative of the denominator.</li><li>The integral is {m:[ln(x^2+4x+13)]} between 0 and 1.</li></ol>
+    <div class="q" data-answers="0.223" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Work out {m:int(0, 1)frac(2x+4, x^2+4x+20)dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The numerator is the derivative of the denominator.</li><li>The integral is {m:[ln(x^2+4x+20)]} between 0 and 1.</li></ol>
       <ul class="wrong">
-        <li data-if="0.163">You halved it. The numerator {m:2x+4} is exactly the derivative of the denominator, so no half is needed.</li>
+        <li data-if="0.112">You halved it. The numerator {m:2x+4} is exactly the derivative of the denominator, so no half is needed.</li>
       </ul>
       <div class="solution">
-        <p>{m:ln(18)-ln(13)=ln(frac(18, 13))=0.325} to 3 decimal places.</p>
+        <p>{m:ln(25)-ln(20)=ln(frac(5, 4))=0.223} to 3 decimal places.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:ln(x^2+4x+13)}</li>
-          <li><b>A1</b> for 0.325</li>
+          <li><b>M1</b> for {m:ln(x^2+4x+20)}</li>
+          <li><b>A1</b> for 0.223</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="0.720" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] Hence work out {m:int(0, 1)frac(2x+10, x^2+4x+13)dx}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>Write {m:2x+10=(2x+4)+6}.</li><li>The part from {m:2x+4} is part (c). The part from 6 is {m:6int(0, 1)frac(1, (x+2)^2+9)dx}, which is {m:2[arctan(frac(x+2, 3))]}.</li></ol>
+    <div class="q" data-answers="0.493" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Hence work out {m:int(0, 1)frac(2x+10, x^2+4x+20)dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Write {m:2x+10=(2x+4)+6}.</li><li>The part from {m:2x+4} is part (c). The part from 6 is {m:6int(0, 1)frac(1, (x+2)^2+16)dx}, which is {m:frac(3, 2)[arctan(frac(x+2, 4))]}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.325">That is only the logarithm part, from {m:2x+4}. The 6 left over gives an arctan part as well, {m:2(arctan(1)-arctan(frac(2, 3)))=0.395}.</li>
-        <li data-if="0.395">That is only the arctan part, from the 6. The {m:2x+4} gives a logarithm part as well, 0.325.</li>
+        <li data-if="0.223">That is only the logarithm part, from {m:2x+4}. The 6 left over gives an arctan part as well, {m:frac(3, 2)(arctan(frac(3, 4))-arctan(frac(1, 2)))=0.270}.</li>
+        <li data-if="0.270">That is only the arctan part, from the 6. The {m:2x+4} gives a logarithm part as well, 0.223.</li>
       </ul>
       <div class="solution">
-        <p>{m:int(0, 1)frac(2x+4, x^2+4x+13)dx=0.325}, and {m:6*frac(1, 3)(arctan(1)-arctan(frac(2, 3)))=2(0.7854-0.5880)=0.395}. The total is 0.720 to 3 decimal places.</p>
+        <p>{m:int(0, 1)frac(2x+4, x^2+4x+20)dx=0.2231}, and {m:6*frac(1, 4)(arctan(frac(3, 4))-arctan(frac(1, 2)))=1.5(0.6435-0.4636)=0.2699}. The total is 0.493 to 3 decimal places.</p>
         <ul class="markscheme">
           <li><b>M1</b> for splitting the numerator as {m:(2x+4)+6}</li>
-          <li><b>A1</b> for 0.720</li>
+          <li><b>A1</b> for 0.493</li>
         </ul>
       </div>
     </div>
     <h3>Question 3 (10 marks)</h3>
-    <div class="q" data-answers="4" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] The substitution {m:x=tan(theta)} changes {m:int(0, 1)frac(1, (1+x^2)^2)dx} into {m:int(0, frac(pi, k))cos^2(theta)d theta}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The upper limit {m:x=1} becomes {m:theta=arctan(1)}.</li><li>The lower limit {m:x=0} becomes {m:theta=0}.</li></ol>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The substitution {m:x=2tan(theta)} changes {m:int(0, 2)frac(1, (4+x^2)^2)dx} into {m:frac(1, n)int(0, frac(pi, 4))cos^2(theta)d theta}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:dx=2sec^2(theta)d theta}, and {m:4+x^2=4+4tan^2(theta)=4sec^2(theta)}.</li><li>So {m:(4+x^2)^2=16sec^4(theta)}. Divide {m:2sec^2(theta)} by it.</li></ol>
       <ul class="wrong">
-        <li data-if="2">{m:x=1} gives {m:theta=arctan(1)}, which is {m:frac(pi, 4)}. A right angle, {m:frac(pi, 2)}, would be where {m:tan} is not defined.</li>
+        <li data-if="16">You left out the 2 in {m:dx=2sec^2(theta)d theta}. {m:frac(2sec^2(theta), 16sec^4(theta))=frac(1, 8)cos^2(theta)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:theta=arctan(1)=frac(pi, 4)}, so {m:k=4}.</p>
+        <p>{m:frac(2sec^2(theta), 16sec^4(theta))=frac(1, 8)cos^2(theta)}, and the limits {m:x=0} and {m:x=2} become {m:theta=0} and {m:theta=arctan(1)=frac(pi, 4)}. So {m:n=8}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:theta=arctan(1)}</li>
-          <li><b>A1</b> for {m:k=4}</li>
+          <li><b>M1</b> for {m:dx=2sec^2(theta)d theta} and {m:4+x^2=4sec^2(theta)}</li>
+          <li><b>A1</b> for {m:n=8}</li>
         </ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext"><b>(b)</b> [4 marks] Show that {m:int(0, 1)frac(1, (1+x^2)^2)dx=frac(pi, 8)+frac(1, 4)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put {m:x=tan(theta)}, so {m:dx=sec^2(theta)d theta} and {m:1+x^2=sec^2(theta)}.</li><li>Use {m:cos^2(theta)=frac(1+cos(2theta), 2)}.</li></ol>
+      <p class="qtext"><b>(b)</b> [4 marks] Show that {m:int(0, 2)frac(1, (4+x^2)^2)dx=frac(pi, 64)+frac(1, 32)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use part (a): the integral is {m:frac(1, 8)int(0, frac(pi, 4))cos^2(theta)d theta}.</li><li>Use {m:cos^2(theta)=frac(1+cos(2theta), 2)}.</li></ol>
       <div class="solution">
-        <p>{m:int(0, 1)frac(1, (1+x^2)^2)dx=int(0, frac(pi, 4))frac(sec^2(theta), sec^4(theta))d theta=int(0, frac(pi, 4))cos^2(theta)d theta=int(0, frac(pi, 4))frac(1+cos(2theta), 2)d theta}. This is {m:[frac(theta, 2)+frac(sin(2theta), 4)]=frac(pi, 8)+frac(1, 4)-0}.</p>
+        <p>By part (a) the integral is {m:frac(1, 8)int(0, frac(pi, 4))cos^2(theta)d theta=frac(1, 8)int(0, frac(pi, 4))frac(1+cos(2theta), 2)d theta}. This is {m:frac(1, 8)[frac(theta, 2)+frac(sin(2theta), 4)]}, between 0 and {m:frac(pi, 4)}, which is {m:frac(1, 8)(frac(pi, 8)+frac(1, 4))=frac(pi, 64)+frac(1, 32)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:dx=sec^2(theta)d theta} and {m:1+x^2=sec^2(theta)}</li>
-          <li><b>A1</b> for the integrand {m:cos^2(theta)}, with limits 0 and {m:frac(pi, 4)}</li>
-          <li><b>M1</b> for {m:cos^2(theta)=frac(1+cos(2theta), 2)} and integrating</li>
-          <li><b>A1</b> for {m:frac(pi, 8)+frac(1, 4)}, using {m:sin(frac(pi, 2))=1}</li>
+          <li><b>M1</b> for using part (a), with the {m:frac(1, 8)} and limits 0 and {m:frac(pi, 4)}</li>
+          <li><b>M1</b> for {m:cos^2(theta)=frac(1+cos(2theta), 2)}</li>
+          <li><b>A1</b> for integrating to {m:frac(theta, 2)+frac(sin(2theta), 4)}</li>
+          <li><b>A1</b> for {m:frac(pi, 64)+frac(1, 32)}, using {m:sin(frac(pi, 2))=1}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="1.928" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Hence work out {m:int(0, 1)frac(3, (1+x^2)^2)dx}. Give your answer to 3 decimal places.</p>
+    <div class="q" data-answers="0.241" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Hence work out {m:int(0, 2)frac(3, (4+x^2)^2)dx}. Give your answer to 3 decimal places.</p>
       <ol class="ladder"><li>The 3 in the numerator comes out of the integral.</li><li>Use the result of part (b).</li></ol>
       <ul class="wrong">
-        <li data-if="0.643">That is the integral of {m:frac(1, (1+x^2)^2)}, without the 3 in the numerator. Multiply by 3.</li>
+        <li data-if="0.080">That is the integral of {m:frac(1, (4+x^2)^2)}, without the 3 in the numerator. Multiply by 3.</li>
       </ul>
       <div class="solution">
-        <p>{m:3(frac(pi, 8)+frac(1, 4))=3*0.6427=1.928} to 3 decimal places.</p>
+        <p>{m:3(frac(pi, 64)+frac(1, 32))=3*0.08034=0.241} to 3 decimal places.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:3(frac(pi, 8)+frac(1, 4))}</li>
-          <li><b>A1</b> for 1.928</li>
+          <li><b>M1</b> for {m:3(frac(pi, 64)+frac(1, 32))}</li>
+          <li><b>A1</b> for 0.241</li>
         </ul>
       </div>
     </div>
@@ -1428,11 +1438,11 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the arctan result has no trig in it.</b> {m:tan(y)=x} links {m:y} and {m:x}. Differentiating gives {m:sec^2(y)frac(dy, dx)=1}, and the identity {m:sec^2(y)=1+tan^2(y)=1+x^2} turns the {m:y} in the answer into an {m:x}.</li>
-      <li><b>Why arcsin has a root, and a plus sign.</b> {m:sin(y)=x} gives {m:cos(y)frac(dy, dx)=1}, and {m:cos(y)=sqrt(1-x^2)}. The positive root is the right one, because {m:arcsin} only gives angles between {m:-frac(pi, 2)} and {m:frac(pi, 2)}, where cos is not negative.</li>
+      <li><b>Why the arctan result has no trig in it.</b> {m:x=tan(y)} links {m:y} and {m:x}. The inverse rule gives {m:frac(dy, dx)=frac(1, sec^2(y))}, and the identity {m:sec^2(y)=1+tan^2(y)=1+x^2} turns the {m:y} in the answer into an {m:x}.</li>
+      <li><b>Why arcsin has a root, and a plus sign.</b> {m:x=sin(y)} gives {m:frac(dx, dy)=cos(y)}, so {m:frac(dy, dx)=frac(1, cos(y))}, and {m:cos(y)=sqrt(1-x^2)}. The positive root is the right one, because {m:arcsin} only gives angles between {m:-frac(pi, 2)} and {m:frac(pi, 2)}, where cos is not negative.</li>
       <li><b>Why arccos is the negative of arcsin.</b> {m:arcsin(x)+arccos(x)=frac(pi, 2)} for every {m:x}. A constant has derivative zero, so the two derivatives are opposites.</li>
       <li><b>Why the standard integrals have {m:frac(1, a)} and {m:a} in them.</b> In {m:int()frac(1, a^2+x^2)dx}, the substitution {m:x=a t} gives {m:dx=a dt} and {m:a^2+x^2=a^2(1+t^2)}. So the integral is {m:frac(1, a)int()frac(1, 1+t^2)dt}, and the {m:frac(1, a)} stays out in front. With a root, {m:sqrt(a^2-x^2)=a sqrt(1-t^2)}, and the {m:a} cancels with the one from {m:dx}.</li>
-      <li><b>Why completing the square works.</b> The bracket {m:x+p} has derivative 1. So replacing {m:x} with {m:x+p} in a result does not add any factor to the answer.</li>
+      <li><b>Why completing the square works.</b> The bracket {m:x+h} has derivative 1. So replacing {m:x} with {m:x+h} in a result does not add any factor to the answer.</li>
       <li><b>Why a logarithm appears.</b> {m:frac(d, dx)ln(f(x))=frac(f'(x), f(x))}. When the numerator of a fraction is the derivative of its denominator, the chain rule has been run backwards, and the answer is the log of the denominator.</li>
       <li><b>Why {m:x=a sin(theta)} helps.</b> It turns {m:a^2-x^2} into {m:a^2cos^2(theta)}, which is a perfect square, so the root disappears. For {m:a^2+x^2}, the substitution {m:x=a tan(theta)} gives {m:a^2sec^2(theta)}, another perfect square.</li>
       <li><b>Why the limits change.</b> The new integral is in {m:theta}, so it must run over the values of {m:theta} that match the original values of {m:x}. If you go back to {m:x} at the end, you can use the original limits instead.</li>
@@ -1460,7 +1470,7 @@
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="inverse-trig-calculus">
       <li><label><input type="checkbox"> differentiate {m:arcsin(x)}, {m:arccos(x)} and {m:arctan(x)}, and explain where the results come from</label></li>
-      <li><label><input type="checkbox"> use the chain, product and quotient rules with them, and find a gradient or a second derivative at a point</label></li>
+      <li><label><input type="checkbox"> use the chain and product rules with them, and find a gradient or a second derivative at a point</label></li>
       <li><label><input type="checkbox"> recognise {m:frac(1, sqrt(a^2-x^2))} and {m:frac(1, a^2+x^2)}, and integrate them with the right {m:a} and {m:frac(1, a)}</label></li>
       <li><label><input type="checkbox"> find exact values of definite integrals, such as {m:frac(pi, 8)}</label></li>
       <li><label><input type="checkbox"> complete the square to bring a quadratic into the standard forms</label></li>

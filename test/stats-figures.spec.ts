@@ -18,7 +18,7 @@ const FIGURES: Record<string, string> = JSON.parse(execFileSync(
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 test('there is a sample of every figure', () => {
-  expect(Object.keys(FIGURES).sort()).toEqual(['boxPlot', 'cumulativeFrequency', 'distributionBars', 'histogram', 'normalCurve', 'scatter', 'tree', 'venn']);
+  expect(Object.keys(FIGURES).sort()).toEqual(['boxPlot', 'cumulativeFrequency', 'distributionBars', 'distributionBarsHighlight', 'histogram', 'normalCurve', 'populationGrid', 'populationGridClusters', 'populationGridStrata', 'scatter', 'tree', 'venn']);
 });
 
 for (const [name, svg] of Object.entries(FIGURES)) {

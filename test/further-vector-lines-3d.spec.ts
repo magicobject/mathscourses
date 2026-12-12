@@ -83,8 +83,8 @@ test.describe('the Lines in 3-D page marks answers as it promises', () => {
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Dev says' });
-    await q.getByRole('button', { name: /He is right: every sign/ }).click();
-    await expect(q.locator('.q-feedback.oops')).toContainText('Only the sign of the number in a numerator is turned round');
+    await q.getByRole('button', { name: /He is right: copy each number/ }).click();
+    await expect(q.locator('.q-feedback.oops')).toContainText('Each numerator is a letter minus a number');
     await q.getByRole('button', { name: /The point has the wrong signs/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
@@ -243,7 +243,7 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Dev says' });
-      await q.getByRole('button', { name: /He is right: every sign/ }).click();
+      await q.getByRole('button', { name: /He is right: copy each number/ }).click();
       const written = page.locator('.exam-section .q[data-type="show"]').first();
       await written.getByRole('button', { name: /show me the mark scheme/ }).click();
       expect(await violations(page), `${scheme}: wrong option and a mark scheme`).toEqual([]);

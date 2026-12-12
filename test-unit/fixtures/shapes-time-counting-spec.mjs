@@ -98,11 +98,11 @@ export const SPEC = {
         { because: 'angle B', value: () => 2 * (180 / (3 + 2)) }, { because: 'x', value: () => 180 / (3 + 2) },
         { because: 'the sum of the two angles', value: () => 180 }] },
     // flip it
-    { id: 'qf1', find: 'four equal sides and its diagonals are different lengths', choice: 'A rhombus' },
+    { id: 'qf1', find: 'two pairs of parallel sides. Its diagonals are different lengths', choice: 'A parallelogram' },
     { id: 'qf2', find: 'exactly one pair of parallel sides and no line of symmetry', choice: 'A trapezium' },
-    { id: 'qf3', find: 'In triangle ABP, angle APB is 90', mode: 'value', key: () => 2 * 35, slips: [
-      { because: 'half the angle at A', value: () => 35 }, { because: 'the third angle of the small triangle', value: () => 180 - 90 - 35 },
-      { because: 'taken from 180', value: () => 180 - 35 }] },
+    { id: 'qf3', find: 'In triangle ABP, angle APB is 90', mode: 'value', key: () => 2 * 32, slips: [
+      { because: 'half the angle at A', value: () => 32 }, { because: 'the third angle of the small triangle', value: () => 180 - 90 - 32 },
+      { because: 'taken from 180', value: () => 180 - 32 }] },
     { id: 'qf4', find: 'How many of its four angles are 108', mode: 'value',
       key: () => [72, 108, 72, 108].filter((angle) => angle === 108).length, slips: [
         { because: 'only the one next to the 72', value: () => 1 }, { because: 'all but the 72', value: () => 3 }] },

@@ -31,8 +31,8 @@ async function typeAndCheck(q: Locator, answer: string) {
   await q.getByRole('button', { name: 'Check' }).click();
 }
 
-// the angle between a = (2, 1, 2) and b = (2, 0, 1) from the sine: 26.6 degrees (63.4 is the cosine slip)
-const LINE_PLANE_ANGLE = '.q[data-answers="26.6"]';
+// the angle between a = (1, 2, 2) and b = (3, 0, 4) from the sine: 42.8 degrees (47.2 is the cosine slip)
+const LINE_PLANE_ANGLE = '.q[data-answers="42.8"]';
 // sin theta for two vectors, a fraction
 const SINE_FRACTION = '.q[data-answers="4/5"]';
 // a x b for a = (1, 2, 0) and b = (0, 1, 3), a column of three
@@ -43,12 +43,12 @@ test.describe('the vector product page marks answers as it promises', () => {
 
   test('an angle is marked, using the cosine gets its message, and so does a calculator left in radians', async ({ page }) => {
     const q = page.locator(LINE_PLANE_ANGLE).first();
-    await typeAndCheck(q, '63.4');
+    await typeAndCheck(q, '47.2');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('You used');
-    await typeAndCheck(q, '0.5');
+    await typeAndCheck(q, '0.7');
     await expect(q.locator('.q-feedback')).toContainText('calculator was in radians');
-    await typeAndCheck(q, '26.6');
+    await typeAndCheck(q, '42.8');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -206,10 +206,10 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator(LINE_PLANE_ANGLE).first();
-      await typeAndCheck(q, '63.4');
+      await typeAndCheck(q, '47.2');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await typeAndCheck(q, '26.6');
+      await typeAndCheck(q, '42.8');
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }

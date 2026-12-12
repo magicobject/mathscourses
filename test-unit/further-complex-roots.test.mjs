@@ -437,12 +437,12 @@ test('lesson 1: every nth root is found, and each wrong answer is a real slip', 
   // the slip: the square root of 81 is 9, so the roots have modulus 9 and are roots of z^4 = 9^4
   fourth.map((root) => scale(3, root)).forEach((root) => assert.ok(equalsNumber(powerOf(root, 4), c(6561))));
   // 27 i
-  const twentySevenI = c(0, 27);
-  const cubesOf27i = rootsOf(twentySevenI, 3);
-  cubesOf27i.forEach((root) => assert.ok(equalsNumber(powerOf(root, 3), twentySevenI)));
-  const secondQuarter = cubesOf27i.find((root) => root.re < 0 && root.im > 0);
-  polarCase('One of the cube roots of {m:27i} is in the second quarter', secondQuarter, [rt('(3, pi/6)', /\{m:k=0\}.*first quarter/, 3, PI / 6), rt('(27, 5pi/6)', /cube root of the modulus/, 27, (5 * PI) / 6)]);
-  assert.ok(equalsNumber(powerOf(fromPolar(3, PI / 6), 3), twentySevenI), 'the first-quarter slip is also a root');
+  const minusEightI = c(0, -8);
+  const cubesOfMinus8i = rootsOf(minusEightI, 3);
+  cubesOfMinus8i.forEach((root) => assert.ok(equalsNumber(powerOf(root, 3), minusEightI)));
+  const fourthQuarterOfMinus8i = cubesOfMinus8i.filter((root) => root.re > 0 && root.im < 0);
+  assert.equal(fourthQuarterOfMinus8i.length, 1);
+  polarCase('One of the cube roots of {m:-8i} is in the fourth quarter', fourthQuarterOfMinus8i[0], [rt('(2, -pi/2)', /did not divide the argument by 3/, 2, -PI / 2), rt('(8, -pi/6)', /cube root of the modulus/, 8, -PI / 6)]);
   // z^3 = -27
   const cubesOfMinus27 = rootsOf(c(-27), 3);
   cubesOfMinus27.forEach((root) => assert.ok(equalsNumber(powerOf(root, 3), c(-27))));
@@ -489,10 +489,16 @@ test('lesson 2: every root of unity answer is worked out, and each wrong answer 
   const ninth = unit(TURN / 9);
   polarCase('{m:omega=e^(i frac(2pi, 9))}. Find the argument of {m:omega^8}', powerOf(ninth, 8), [rt('8pi/9', /multiplied 8 by/, undefined, (8 * PI) / 9), rt('-2pi/9', 'turn', undefined, (-2 * PI) / 9)]);
   const quadraticFactor = (z) => z * z + z + 1;
-  polynomialCase('{m:z^3-1=(z-1)(z^2+a z+b)}', quadraticFactor, [
-    { value: 'z^2-z+1', gives: (z) => z * z - z + 1, says: /Multiply it out/ },
-    { value: 'z^2+1', gives: (z) => z * z + 1, says: /Multiply it out/ },
+  const cubicFactor = (z) => z ** 3 + z * z + z + 1;
+  polynomialCase('{m:z^4-1=(z-1)(z^3+a z^2+b z+c)}', cubicFactor, [
+    { value: 'z^3-z^2+z-1', gives: (z) => z ** 3 - z * z + z - 1, says: /Multiply it out/ },
+    { value: 'z^3+1', gives: (z) => z ** 3 + 1, says: /Multiply it out/ },
   ]);
+  for (const at of POINTS) {
+    assert.ok(near((at - 1) * cubicFactor(at), at ** 4 - 1));
+    assert.ok(near((at - 1) * (at ** 3 - at * at + at - 1), at ** 4 - 2 * at ** 3 + 2 * at * at - 2 * at + 1));
+    assert.ok(near((at - 1) * (at ** 3 + 1), at ** 4 - at ** 3 + at - 1));
+  }
   // (z - 1)(z^2 + z + 1) is z^3 - 1, and the other two products are not
   for (const at of POINTS) {
     assert.ok(near((at - 1) * quadraticFactor(at), at ** 3 - 1));
@@ -509,7 +515,7 @@ test('lesson 3: every corner, side and area is worked out, and each wrong answer
     { value: '-2-i', z: polygon(squareCorner, 4)[2], name: /opposite corner/ },
   ]);
   const triangle = polygon(c(3), 3);
-  listCase('The corners of an equilateral triangle are three complex numbers', [triangle[1], triangle[2]], [
+  listCase('An equilateral triangle has its centre at the origin', [triangle[1], triangle[2]], [
     { roots: [mul(I, c(3)), mul(neg(I), c(3))], says: /quarter of a turn/ },
   ]);
   assert.ok(near(distance(triangle[0], triangle[1]), distance(triangle[1], triangle[2])) && near(distance(triangle[1], triangle[2]), distance(triangle[2], triangle[0])), 'the three corners are an equilateral triangle');
@@ -545,10 +551,11 @@ test('lesson 3: every corner, side and area is worked out, and each wrong answer
 
 test('lesson 3: the figures, and the question that reads a picture', () => {
   const [A, B, C, D] = readPoints(FIGURES['complex-roots-choose-vertex']());
-  const roots = [A, B, C, D].map((point) => equalsNumber(powerOf(point, 6), c(64)));
-  assert.deepEqual(roots, [false, true, false, false], 'only B is a root of z^6 = 64');
+  const roots = [A, B, C, D].map((point) => equalsNumber(powerOf(point, 2), c(2, 2 * Math.sqrt(3))));
+  assert.deepEqual(roots, [false, true, false, false], 'only B is a root of z^2 = 2 + 2 root 3 i');
   for (const point of [A, B, C, D]) assert.ok(near(Math.hypot(point.re, point.im), 2));
-  for (const point of [A, C, D]) assert.ok(equalsNumber(powerOf(point, 6), c(-64)), 'the wrong options are roots of z^6 = -64');
+  const R3 = Math.round(2 * Math.sqrt(3) * 1e6) / 1e6;
+  assert.deepEqual([A, C, D].map((point) => [powerOf(point, 2).re, powerOf(point, 2).im].map((x) => Math.round(x * 1e6) / 1e6 + 0)), [[-2, R3], [-4, 0], [2, -R3]], 'the squares the reasons name');
   const multipleChoice = QUESTIONS.find((question) => question.type === 'mc' && plain(question.text).includes('four points on the circle'));
   const options = [...multipleChoice.block.matchAll(/<li data-(correct|why="[^"]*")>([^<]*)<\/li>/g)];
   assert.deepEqual(options.map((option) => option[2]), ['Point A', 'Point B', 'Point C', 'Point D']);
@@ -574,15 +581,15 @@ test('lesson 4: every equation is solved by an independent method, and each wron
   // the slip's numbers are fourth roots of -1, not of -4
   fourthsOfMinus4.map((root) => scale(1 / SQRT2, root)).forEach((root) => assert.ok(equalsNumber(powerOf(root, 4), c(-1))));
   // z^6 + 7 z^3 - 8 = 0, by putting each answer back in
-  const sextic = (z) => add(add(powerOf(z, 6), scale(7, powerOf(z, 3))), c(-8));
-  const sexticRoots = [...rootsOf(c(1), 3), ...rootsOf(c(-8), 3)];
+  const sextic = (z) => add(add(powerOf(z, 6), scale(-63, powerOf(z, 3))), c(-64));
+  const sexticRoots = [...rootsOf(c(64), 3), ...rootsOf(c(-1), 3)];
   sexticRoots.forEach((root) => assert.ok(same(sextic(root), c(0), 1e-9), `${JSON.stringify(root)} is a root`));
-  listCase('Solve {m:z^6+7z^3-8=0}', sexticRoots, [
-    { roots: [c(1), c(-2)], says: /two real roots/ },
-    { roots: [...rootsOf(c(8), 3), ...rootsOf(c(-1), 3)], says: /swapped the signs of the factors/ },
+  listCase('Solve {m:z^6-63z^3-64=0}', sexticRoots, [
+    { roots: [c(4), c(-1)], says: /two real roots/ },
+    { roots: [...rootsOf(c(-64), 3), ...rootsOf(c(1), 3)], says: /swapped the signs of the factors/ },
   ], (root) => same(sextic(root), c(0), 1e-9));
   // the slip is the roots of (u - 8)(u + 1) = u^2 - 7u - 8, so z^6 - 7 z^3 - 8 is zero there and z^6 + 7 z^3 - 8 is not
-  [...rootsOf(c(8), 3), ...rootsOf(c(-1), 3)].forEach((root) => assert.ok(!same(sextic(root), c(0), 1e-6)));
+  [...rootsOf(c(-64), 3), ...rootsOf(c(1), 3)].forEach((root) => assert.ok(!same(sextic(root), c(0), 1e-6)));
   // cos(2 pi / 5): the quadratic in w, and z + 1/z
   const fifthRoot = unit(TURN / 5);
   const quartic = [0, 1, 2, 3, 4].reduce((total, k) => add(total, powerOf(fifthRoot, k)), c(0));
@@ -592,15 +599,20 @@ test('lesson 4: every equation is solved by an independent method, and each wron
   const otherW = 2 * Math.cos((2 * TURN) / 5);
   assert.ok(near(otherW * otherW + otherW - 1, 0));
   assert.ok(near(Math.cos(TURN / 5), (Math.sqrt(5) - 1) / 4) && near(Math.cos((2 * TURN) / 5), -(Math.sqrt(5) + 1) / 4));
-  numberCase('Use this to find {m:cos frac(2pi, 5)}', Math.cos(TURN / 5), [{ value: wValue, says: /The cosine is half of it/ }, { value: Math.cos((2 * TURN) / 5), says: /cos frac\(4pi, 5\)/ }], { rounding: 0.0006 });
+  const tenthRoot = unit(TURN / 10);
+  const alternating = [0, 1, 2, 3, 4].reduce((total, k) => add(total, scale((-1) ** k, powerOf(tenthRoot, k))), c(0));
+  assert.ok(same(alternating, c(0), 1e-9), 'z^4 - z^3 + z^2 - z + 1 is zero at e^(i pi / 5)');
+  const wTenth = add(tenthRoot, div(c(1), tenthRoot)).re;
+  assert.ok(near(wTenth * wTenth - wTenth - 1, 0) && near(wTenth, (1 + Math.sqrt(5)) / 2));
+  numberCase('to find {m:cos frac(pi, 5)}', Math.cos(TURN / 10), [{ value: wTenth, says: /did not halve/ }, { value: (1 - Math.sqrt(5)) / 4, says: /negative root of the quadratic/ }], { rounding: 0.0006 });
   // the quadratic with the roots e^(+-i pi/3)
-  polynomialCase('whose roots are {m:e^(i frac(pi, 3))} and {m:e^(-i frac(pi, 3))}', (z) => z * z - z + 1, [
-    { value: 'z^2+z+1', gives: (z) => z * z + z + 1, says: /roots \{m:e\^\(plusminus i frac\(2pi, 3\)\)\}/ },
-    { value: 'z^2-2z+1', gives: (z) => z * z - 2 * z + 1, says: /left out the cosine/ },
+  polynomialCase('whose roots are {m:2e^(i frac(pi, 3))} and {m:2e^(-i frac(pi, 3))}', (z) => z * z - 2 * z + 4, [
+    { value: 'z^2-z+4', gives: (z) => z * z - z + 4, says: /left out the modulus 2/ },
+    { value: 'z^2-2z+2', gives: (z) => z * z - 2 * z + 2, says: /product of the moduli/ },
   ]);
   for (const at of POINTS) {
-    const byRoots = mul(sub(c(at), unit(PI / 3)), sub(c(at), unit(-PI / 3)));
-    assert.ok(same(byRoots, c(at * at - at + 1), 1e-9), '(z - e^(i pi/3))(z - e^(-i pi/3)) is z^2 - z + 1');
+    const byRoots = mul(sub(c(at), scale(2, unit(PI / 3))), sub(c(at), scale(2, unit(-PI / 3))));
+    assert.ok(same(byRoots, c(at * at - 2 * at + 4), 1e-9), '(z - 2e^(i pi/3))(z - 2e^(-i pi/3)) is z^2 - 2z + 4');
     const secondPair = mul(sub(c(at), unit((2 * PI) / 3)), sub(c(at), unit((-2 * PI) / 3)));
     assert.ok(same(secondPair, c(at * at + at + 1), 1e-9));
   }

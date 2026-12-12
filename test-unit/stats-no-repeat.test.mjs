@@ -4,6 +4,9 @@
 //     (the same numbers in the same order, the same expression, or the same problem text);
 //  2. no question's answer is a number printed in the question itself;
 //  3. no "Type it like" sample is the answer.
+//  4. no faded example's blank has its answer printed later in the same step;
+//  5. no multiple-choice question's right option is, word for word, a sentence or expression printed earlier on the page
+//     outside the questions.
 // A repeat that is intended (a running example asked something genuinely new) goes in ALLOWED_REUSE with its reason.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,7 +18,8 @@ import { problemTextOf, setupOfProblem } from './support/faded-examples.mjs';
 
 const pagesFolder = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'pages', 'courses', 'a-level-statistics');
 
-// { page, question: a piece of the question's text, rule: 'repeat' | 'answer-in-question', reason }
+// { page, question: a piece of the question's (or, for a blank, the step's) text,
+//   rule: 'repeat' | 'answer-in-question' | 'blank-answer-shown' | 'choice-printed-earlier', reason }
 const ALLOWED_REUSE = [];
 
 const TAG = /<\/?[a-z][a-z0-9]*(?:\s[^<>]*)?>/gi;
@@ -87,7 +91,91 @@ export function noRepeatProblems(page, html, allowed = ALLOWED_REUSE) {
     const typedAnswer = setter.typed.find((sample) => setter.answers.some((answer) => sameValue(sample, answer)));
     if (typedAnswer !== undefined) problems.push(`${where} has the answer as its "Type it like" sample (${typedAnswer})`);
   });
+  for (const { line, step, answer } of blankAnswersShownLater(html)) {
+    if (!isAllowed({ problem: step }, 'blank-answer-shown')) problems.push(`${page}:${line} a faded blank's answer ${answer} is printed later in the same step: "${step.slice(0, 70)}"`);
+  }
+  for (const { line, problem, option } of choicesPrintedEarlier(html)) {
+    if (!isAllowed({ problem }, 'choice-printed-earlier')) problems.push(`${page}:${line} the right option is printed earlier on the page: "${option.slice(0, 70)}"`);
+  }
   return problems;
+}
+
+// ---------- answers shown before the student gives them ----------
+// (a) A faded example's blank whose answer is printed later in the same step ("n = ___ because there are 15 trials").
+// (b) A multiple-choice question whose right option is, word for word, a sentence or expression printed earlier on the
+//     page outside the questions (in a lesson, a Key idea, a worked or faded example or a caption).
+
+const ENTITIES = { '&ldquo;': '"', '&rdquo;': '"', '&lsquo;': "'", '&rsquo;': "'", '&amp;': '&', '&nbsp;': ' ', '&ndash;': '-', '&mdash;': '-', '&minus;': '-' };
+const QUESTION_BLOCK = /<div class="q"[^>]*>[\s\S]*?(?=<div class="(?:worked|key|q)[" ]|<\/section>)/g;
+const lineAt = (html, index) => html.slice(0, index).split('\n').length;
+
+/** Text compared word for word: tags dropped, entities read, maths written without spaces, words in lower case
+ * (maths keeps its case: P and p differ), no full stop at the end, no "It is" in front. */
+export function normalisedStatement(html) {
+  const pieces = textOf(html.replace(/&[a-z]+;/g, (entity) => ENTITIES[entity] ?? entity)).split(/(\{md?:[^{}]*\})/);
+  return pieces
+    .map((piece) => (piece.startsWith('{') ? `{m:${piece.replace(/^\{md?:/, '').replace(/\s+/g, '')}` : piece.toLowerCase()))
+    .join('')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\s*[.,;:!?]+$/, '')
+    .replace(/^(?:it is|it's|they are) /, '');
+}
+
+/** The blanks of each faded example whose answer is printed after the blank in the same step. */
+export function blankAnswersShownLater(html) {
+  const found = [];
+  for (const block of html.matchAll(/<div class="worked faded"[^>]*>([\s\S]*?)(?=<div class="(?:worked|key|q)[" ]|<\/section>)/g)) {
+    const steps = block[1].replace(/<details[\s\S]*?<\/details>/g, '');
+    for (const step of steps.matchAll(/<(li|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+      const blanks = [...step[2].matchAll(/<span class="blank" data-answers="([^"]*)">[\s\S]*?<\/span>/g)];
+      for (const blank of blanks) {
+        const after = step[2].slice(blank.index + blank[0].length).replace(/<span class="blank"[^>]*>[\s\S]*?<\/span>/g, ' ')
+          .replace(/\(type [^()]* or [^()]*\)/g, ' '); // an instruction listing the choices, such as (type are or are not)
+        const afterText = textOf(after);
+        const shown = blank[1].split(';').filter(Boolean).find((answer) => (/^-?\d+(?:\.\d+)?$/.test(answer.trim())
+          ? numbersIn(afterText).includes(String(Number(answer)))
+          : answer.trim().length >= 2 && afterText.replace(/\s+/g, '').toLowerCase().includes(answer.replace(/\s+/g, '').toLowerCase())));
+        if (shown !== undefined) found.push({ line: lineAt(html, block.index + block[0].indexOf(step[0])), step: textOf(step[2]), answer: shown });
+      }
+    }
+  }
+  return found;
+}
+
+/** Every sentence, quoted sentence, whole line and maths expression printed outside the question blocks, normalised. */
+function statementsOutsideQuestions(html) {
+  const outside = html.replace(QUESTION_BLOCK, ' ');
+  const lines = outside.replace(/<(?:p|li|h[1-6]|figcaption|summary|td|th|dt|dd)\b[^>]*>|<\/(?:p|li|h[1-6]|figcaption|summary|td|th|dt|dd)>|<br\s*\/?>/g, '\n').split('\n');
+  const statements = new Set();
+  for (const line of lines) {
+    const text = textOf(line);
+    if (!text) continue;
+    statements.add(normalisedStatement(text));
+    for (const sentence of text.split(/(?<=[.!?])\s+(?=[A-Z{"])/)) statements.add(normalisedStatement(sentence));
+    for (const expression of text.match(/\{md?:[^{}]*\}/g) ?? []) statements.add(normalisedStatement(expression));
+    for (const quoted of text.matchAll(/&ldquo;([\s\S]*?)&rdquo;/g)) statements.add(normalisedStatement(quoted[1])); // a sentence quoted in a sentence
+  }
+  statements.delete('');
+  return statements;
+}
+
+/** The multiple-choice questions whose right option is printed earlier on the page outside the questions. */
+export function choicesPrintedEarlier(html) {
+  const found = [];
+  for (const question of html.matchAll(QUESTION_BLOCK)) {
+    if (!/^<div class="q"[^>]*data-type="mc"/.test(question[0])) continue;
+    // The closing tag ends the last question block above, which would otherwise run to the end of the slice.
+    const earlier = statementsOutsideQuestions(`${html.slice(0, question.index)}</section>`);
+    for (const option of question[0].matchAll(/<li data-correct[^>]*>([\s\S]*?)<\/li>/g)) {
+      const statement = normalisedStatement(option[1]);
+      if (earlier.has(statement)) {
+        const qtext = /<p class="qtext">([\s\S]*?)<\/p>/.exec(question[0])?.[1] ?? '';
+        found.push({ line: lineAt(html, question.index), problem: textOf(qtext), option: textOf(option[1]) });
+      }
+    }
+  }
+  return found;
 }
 
 // ---------- the detector ----------
@@ -123,6 +211,48 @@ test('an allowed reuse is accepted only for its own page, rule and question', ()
   const allowed = [{ page: 't', question: 'How many red counters', rule: 'answer-in-question', reason: 'test' }];
   assert.deepEqual(noRepeatProblems('t', html, allowed), []);
   assert.equal(noRepeatProblems('u', html, allowed).length, 1);
+});
+
+const faded = (steps) => `<div class="worked faded"><h3>Now you finish it</h3><p>A dice is rolled.</p><ol class="steps">${steps.map((step) => `<li>${step}</li>`).join('')}</ol><details class="check-line"><summary>Check my answer</summary><p>So n = 15.</p></details></div>`;
+const blank = (answers) => `<span class="blank" data-answers="${answers}">___</span>`;
+const choice = (qtext, right, wrong = 'Something else') => `<div class="q" data-type="mc"><p class="qtext">${qtext}</p><ul class="options"><li data-correct>${right}</li><li data-why="w">${wrong}</li></ul></div>`;
+
+test('the detector flags a faded blank whose answer is printed later in the same step, and only later in that step', () => {
+  assert.deepEqual(noRepeatProblems('t', page(faded([`The number of trials is {m:n=}${blank('15')}, one for each of the 15 questions.`]))), [
+    't:1 a faded blank\'s answer 15 is printed later in the same step: "The number of trials is {m:n=} ___ , one for each of the 15 questions."',
+  ]);
+  assert.equal(noRepeatProblems('t', page(faded([`A success has probability {m:p=}${blank('0.25')}, so {m:1-p=0.75}. The probability is {m:0.25}.`]))).length, 1);
+  assert.equal(noRepeatProblems('t', page(faded([`The sample is a ${blank('census')}, a census of every member.`]))).length, 1, 'a word answer');
+  // Printed before the blank, in another step, or in the check-line: not this rule.
+  assert.deepEqual(noRepeatProblems('t', page(faded([`There are 15 questions, so {m:n=}${blank('15')}.`, `And {m:p=}${blank('0.25')}.`, 'One in 4 is 0.25.']))), []);
+  // An instruction that lists the choices, such as (type are or are not), gives nothing away.
+  assert.deepEqual(noRepeatProblems('t', page(faded([`So A and B ${blank('are')} mutually exclusive (type are or are not).`]))), []);
+  // Another blank's answer later in the step is not printed text.
+  assert.deepEqual(noRepeatProblems('t', page(faded([`{m:n=}${blank('15')} and {m:15p=}${blank('3.75')}.`]))), ['t:1 a faded blank\'s answer 15 is printed later in the same step: "{m:n=} ___ and {m:15p=} ___ ."']);
+});
+
+test('the detector flags a multiple-choice right option printed word for word earlier on the page outside the questions', () => {
+  const lesson = '<p>A census is when every member of the population is included. A sample is part of it.</p>';
+  assert.deepEqual(noRepeatProblems('t', page(lesson, choice('What is a census?', 'When every member of the population is included'))), []);
+  assert.deepEqual(noRepeatProblems('t', page(lesson, choice('What is a census?', 'A census is when every member of the population is included.'))), [
+    't:2 the right option is printed earlier on the page: "A census is when every member of the population is included."',
+  ]);
+  // An expression: maths spacing does not matter, its letter case does, and "It is" in front is ignored.
+  const key = '<div class="key"><p>{m:P(X=3)=nCr(7, 3)*0.2^3*0.8^4}, and the mean is {m:np}.</p></div>';
+  assert.equal(noRepeatProblems('t', page(key, choice('Which is the mean?', 'It is {m:n p}'))).length, 1);
+  // A sentence quoted inside another sentence counts as printed.
+  const quoting = '<p>&ldquo;Not independent&rdquo; is not enough. &ldquo;People share colds, so the trials are not independent&rdquo; says why.</p>';
+  assert.equal(noRepeatProblems('t', page(quoting, choice('Criticise the model.', 'People share colds, so the trials are not independent'))).length, 1);
+  assert.deepEqual(noRepeatProblems('t', page(key, choice('Which is the mean?', 'It is {m:nP}'))), []);
+  // Text inside an earlier question (its options, hints, solutions) is not counted, nor text after the question.
+  assert.deepEqual(noRepeatProblems('t', page(choice('Pick one.', 'A simple random sample'), choice('Pick another.', 'A simple random sample', 'A census'))), []);
+  assert.deepEqual(noRepeatProblems('t', page(choice('What is a census?', 'Every member is included'), '<p>Every member is included.</p>')), []);
+});
+
+test('normalisedStatement reads entities, drops tags and a closing full stop, and keeps the case of maths', () => {
+  assert.equal(normalisedStatement('It is <b>the &ldquo;whole&rdquo; list</b>.'), 'the "whole" list');
+  assert.equal(normalisedStatement('{md:X sim B(10,  0.3)}'), '{m:XsimB(10,0.3)}');
+  assert.notEqual(normalisedStatement('{m:P}'), normalisedStatement('{m:p}'));
 });
 
 // ---------- the real pages ----------

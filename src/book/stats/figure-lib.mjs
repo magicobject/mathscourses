@@ -9,10 +9,14 @@
 //   boxPlot({ min, q1, median, q3, max, outliers, scale })        data-min/q1/median/q3/max; outliers data-value
 //   cumulativeFrequency({ points: [[x, cf], ...] })               data-x/data-cf on each plotted point
 //   scatter({ points: [[x, y], ...], line: [a, b] })               data-x/data-y; a GIVEN line y = a + bx (data-a/data-b)
-//   distributionBars({ table: [[x, p], ...] })                    thin, visibly separate bars (data-x/data-p)
+//   distributionBars({ table: [[x, p], ...], highlight: [x, ...] }) thin, visibly separate bars (data-x/data-p); the
+//                                                                 highlighted ones hatched (data-highlight="true")
 //   normalCurve({ mu, sigma, shade: [{ from, to }], inflection }) hatched shading (data-from/data-to), inflection points
 //   tree({ first: [{ label, p }], second: [[{ label, p }], ...] })  at most two stages; data-p on each branch
 //   venn({ labels: ['A', 'B'], regions: { onlyA, both, onlyB, neither } })  data-region on each number
+//   populationGrid({ count, columns, chosen: [unit, ...], groups: [{ label, kind, from, to }] })  numbered units,
+//                                                                 chosen ones ringed (data-unit/data-chosen), strata or
+//                                                                 clusters outlined (data-group/-kind/-from/-to)
 // Each returns the finished <svg>. Pass { id, title, desc }: svg() throws on an empty title or desc. A question figure's
 // desc must give the data (or the page gives it in a table beside it) but never the answer. Output is deterministic.
 import { plane, label, HATCH_FILL, HATCH_STROKE } from '../alevel/figure-lib.mjs';
@@ -176,12 +180,17 @@ export function scatter({ points, line = null, x: [xmin, xmax, xstep], y: [ymin,
   return finish('scatter', p, { id, title, desc });
 }
 
-/** A discrete distribution as thin bars, visibly separate (a discrete variable takes only these values). */
-export function distributionBars({ table, xlabel, ylabel = 'P(X = x)', yStep, id, title, desc }) {
+/** A discrete distribution as thin bars, visibly separate (a discrete variable takes only these values). The bars at
+ * the values in `highlight` (for example the x in P(X <= 1)) are hatched and carry data-highlight="true": a pattern,
+ * not a colour, marks them. */
+export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X = x)', yStep, id, title, desc }) {
   if (!Array.isArray(table) || table.length === 0) throw new Error('distributionBars: give at least one value');
   for (const [x, prob] of table) {
     requireNumbers('distributionBars', { x, p: prob });
     if (prob < 0 || prob > 1) throw new Error(`distributionBars: P(X = ${x}) must be between 0 and 1`);
+  }
+  for (const value of highlight) {
+    if (!table.some(([x]) => x === value)) throw new Error(`distributionBars: highlight ${value} is not one of the values`);
   }
   const sum = table.reduce((total, [, prob]) => total + prob, 0);
   if (Math.abs(sum - 1) > 1e-9) throw new Error(`distributionBars: the probabilities add up to ${sum}, not 1`);
@@ -193,7 +202,9 @@ export function distributionBars({ table, xlabel, ylabel = 'P(X = x)', yStep, id
   const p = frame('distributionBars', { xmin: xs[0] - gap, xmax: xs[xs.length - 1] + gap, ymax, xticks: xs, yticks: stepsOf(step, ymax, step), xlabel, ylabel });
   const halfWidth = gap * 0.2; // bars 40% of the gap wide: always visibly separate
   for (const [x, prob] of table) {
-    p.raw(`<rect class="bar" data-x="${num(x)}" data-p="${num(prob)}" x="${fmt(p.X(x - halfWidth))}" y="${fmt(p.Y(prob))}" width="${fmt(p.X(x + halfWidth) - p.X(x - halfWidth))}" height="${fmt(p.Y(0) - p.Y(prob))}"/>`);
+    // A hatched bar's fill is an attribute (the pattern's id is per picture, so a stylesheet cannot name it).
+    const look = highlight.includes(x) ? 'class="bar-hatch" fill="url(#hatch)" data-highlight="true"' : 'class="bar"';
+    p.raw(`<rect ${look} data-x="${num(x)}" data-p="${num(prob)}" x="${fmt(p.X(x - halfWidth))}" y="${fmt(p.Y(prob))}" width="${fmt(p.X(x + halfWidth) - p.X(x - halfWidth))}" height="${fmt(p.Y(0) - p.Y(prob))}"/>`);
   }
   return finish('distributionBars', p, { id, title, desc });
 }
@@ -294,4 +305,79 @@ export function venn({ labels: [nameA, nameB] = ['A', 'B'], regions, id, title, 
     + '<circle class="venn-set venn-a" cx="290" cy="212" r="150"/><circle class="venn-set venn-b" cx="430" cy="212" r="150"/>'
     + `<text class="svg-t alt" x="170" y="68" text-anchor="middle">${label(nameA)}</text><text class="svg-t alt" x="550" y="68" text-anchor="middle">${label(nameB)}</text>`
     + `${numbers}</svg>`;
+}
+
+const GRID = Object.freeze({ width: 720, side: 20, top: 12, bottom: 12, cellHeight: 56, maxCellWidth: 72, labelLane: 40, minColumns: 2, maxColumns: 12, maxUnits: 200 });
+
+/**
+ * A population as a grid of numbered units (1 to `count`, in rows of `columns`), for sampling. Each chosen unit is
+ * ringed by a filled circle with its number in white, so a shape as well as a fill marks it. `groups` outline strata
+ * (solid) or clusters (dashed), each a rectangle of units from its top-left unit `from` to its bottom-right unit `to`,
+ * labelled above. data-unit and data-chosen on every unit; data-group, data-group-kind, data-from and data-to on
+ * every group.
+ */
+export function populationGrid({ count, columns, chosen = [], groups = [], id, title, desc }) {
+  const name = 'populationGrid';
+  if (!Number.isInteger(count) || count < 1 || count > GRID.maxUnits) throw new Error(`${name}: count must be a whole number from 1 to ${GRID.maxUnits}`);
+  if (!Number.isInteger(columns) || columns < GRID.minColumns || columns > GRID.maxColumns) throw new Error(`${name}: columns must be a whole number from ${GRID.minColumns} to ${GRID.maxColumns}`);
+  const inPopulation = (unit) => Number.isInteger(unit) && unit >= 1 && unit <= count;
+  const chosenUnits = new Set();
+  for (const unit of chosen) {
+    if (!inPopulation(unit)) throw new Error(`${name}: unit ${unit} is not in the population (1 to ${count})`);
+    if (chosenUnits.has(unit)) throw new Error(`${name}: unit ${unit} is chosen twice`);
+    chosenUnits.add(unit);
+  }
+  const rowOf = (unit) => Math.floor((unit - 1) / columns);
+  const columnOf = (unit) => (unit - 1) % columns;
+  const grouped = new Set();
+  for (const group of groups) {
+    if (!group.label || !String(group.label).trim()) throw new Error(`${name}: every group needs a label`);
+    if (group.kind !== 'stratum' && group.kind !== 'cluster') throw new Error(`${name}: "${group.label}": a group's kind is stratum or cluster`);
+    if (!inPopulation(group.from) || !inPopulation(group.to)) throw new Error(`${name}: "${group.label}": from and to must be units in the population`);
+    if (rowOf(group.from) > rowOf(group.to) || columnOf(group.from) > columnOf(group.to)) throw new Error(`${name}: "${group.label}" must be a rectangle: from is its top-left unit, to its bottom-right unit`);
+    for (let row = rowOf(group.from); row <= rowOf(group.to); row += 1) {
+      for (let column = columnOf(group.from); column <= columnOf(group.to); column += 1) {
+        const unit = row * columns + column + 1;
+        if (grouped.has(unit)) throw new Error(`${name}: "${group.label}" and another group overlap at unit ${unit}`);
+        grouped.add(unit);
+      }
+    }
+  }
+  requireMeta(name, { id, title, desc });
+
+  const cellWidth = Math.min(GRID.maxCellWidth, (GRID.width - 2 * GRID.side) / columns);
+  const left = (GRID.width - columns * cellWidth) / 2;
+  const rows = rowOf(count) + 1;
+  const rowsWithALabel = new Set(groups.map((group) => rowOf(group.from)));
+  const rowTop = [];
+  let y = GRID.top;
+  for (let row = 0; row < rows; row += 1) {
+    if (rowsWithALabel.has(row)) y += GRID.labelLane;
+    rowTop.push(y);
+    y += GRID.cellHeight;
+  }
+  const height = y + GRID.bottom;
+  const markRadius = Math.min(cellWidth, GRID.cellHeight) / 2 - 6;
+
+  const units = [];
+  for (let unit = 1; unit <= count; unit += 1) {
+    const x = left + columnOf(unit) * cellWidth;
+    const top = rowTop[rowOf(unit)];
+    const [centreX, centreY] = [x + cellWidth / 2, top + GRID.cellHeight / 2];
+    const isChosen = chosenUnits.has(unit);
+    units.push(`<g class="unit" data-unit="${unit}" data-chosen="${isChosen}">`
+      + `<rect class="unit-cell" x="${fmt(x + 6)}" y="${fmt(top + 4)}" width="${fmt(cellWidth - 12)}" height="${fmt(GRID.cellHeight - 8)}"/>`
+      + (isChosen ? `<circle class="unit-mark" cx="${fmt(centreX)}" cy="${fmt(centreY)}" r="${fmt(markRadius)}"/>` : '')
+      + `<text class="svg-t small unit-number${isChosen ? ' on-mark' : ''}" x="${fmt(centreX)}" y="${fmt(centreY + 7)}" text-anchor="middle">${unit}</text></g>`);
+  }
+  const outlines = groups.map((group) => {
+    const x = left + columnOf(group.from) * cellWidth + 3;
+    const top = rowTop[rowOf(group.from)] - 2;
+    const width = (columnOf(group.to) - columnOf(group.from) + 1) * cellWidth - 6;
+    const bottom = rowTop[rowOf(group.to)] + GRID.cellHeight + 2;
+    return `<g class="group" data-group="${esc(group.label)}" data-group-kind="${group.kind}" data-from="${group.from}" data-to="${group.to}">`
+      + `<rect class="group-outline ${group.kind}" x="${fmt(x)}" y="${fmt(top)}" width="${fmt(width)}" height="${fmt(bottom - top)}"/>`
+      + `<text class="svg-t alt group-label" x="${fmt(x + 4)}" y="${fmt(top - 8)}" text-anchor="start">${label(group.label)}</text></g>`;
+  });
+  return `<svg class="graph-svg stats-fig" data-figure="${name}" data-count="${count}" data-columns="${columns}" viewBox="0 0 ${GRID.width} ${fmt(height)}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>${units.join('')}${outlines.join('')}</svg>`;
 }

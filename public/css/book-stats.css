@@ -37,8 +37,25 @@
 .graph-svg .outlier{stroke-width:3.5;}
 .graph-svg .given-line{stroke-dasharray:14 8;}
 .graph-svg .venn-set{fill:none;stroke:var(--ink);stroke-width:3;}
+/* A highlighted bar (distributionBars' highlight) is hatched: its fill is the pattern, an attribute set per picture, so
+   no fill here. Stripes #5f7299 on the pattern fill #e4eefb 4.12:1 and on the paper #f8f5ee 4.43:1; the outline is the
+   strand colour (on the paper 5.42:1 or better, on #e4eefb 5.04:1 or better; navy 14.32 and 13.31). A pattern, not a
+   colour, sets it apart from the plain bars. test-unit/stats-figures.test.mjs recomputes these. */
+.graph-svg .bar-hatch{stroke:var(--strand,var(--navy));stroke-width:2.5;}
+/* The population grid (populationGrid). Cells are white with an --ink-soft outline (#4a5568 on white 7.53:1); a number
+   is ink on white (15.65:1). A chosen unit is ringed by a navy circle with its number in white (15.59:1), so a shape and
+   a fill mark it, not a colour alone. Strata and clusters are outlined in the strand colour (navy without a strand),
+   strata solid and clusters dashed, and labelled in the same colour (.svg-t.alt: 5.42:1 or better on the paper). */
+.graph-svg .unit-cell{fill:var(--white);stroke:var(--ink-soft);stroke-width:1.5;}
+.graph-svg .unit-mark{fill:var(--navy);stroke:var(--navy);stroke-width:2;}
+.graph-svg .svg-t.on-mark{fill:var(--white);}
+.graph-svg .group-outline{fill:none;stroke:var(--strand,var(--navy));stroke-width:3;}
+.graph-svg .group-outline.cluster{stroke-dasharray:12 6;}
 @media (forced-colors:active){
   .graph-svg .bar,.graph-svg .venn-set,.graph-svg .box{fill:Canvas;stroke:CanvasText;}
+  .graph-svg .bar-hatch,.graph-svg .group-outline,.graph-svg .unit-cell{stroke:CanvasText;}
+  .graph-svg .unit-mark{fill:CanvasText;stroke:CanvasText;}
+  .graph-svg .svg-t.on-mark{fill:Canvas;}
 }
 
 /* ---------- the data-set page's table ----------

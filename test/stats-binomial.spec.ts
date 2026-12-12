@@ -19,9 +19,9 @@ async function violations(page: Page) {
   return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`);
 }
 
-// B(6, 0.3), P(X = 2) by the formula; B(20, 0.3), P(X >= 8); B(19, 0.6), P(8 < X <= 13)
+// B(6, 0.3), P(X = 2) by the formula; B(20, 0.3), P(X >= 6); B(19, 0.6), P(8 < X <= 13)
 const FORMULA = '.q[data-answers="0.3241"]';
-const AT_LEAST = '.q[data-answers="0.2277"]';
+const AT_LEAST = '.q[data-answers="0.5836"]';
 const BETWEEN = '.q[data-answers="0.7486"]';
 
 async function answer(page: Page, selector: string, typed: string) {
@@ -50,9 +50,9 @@ test.describe('the binomial page marks answers as it promises', () => {
   });
 
   test('a complement that ends one too high gets its own message, then the right answer is marked right', async ({ page }) => {
-    const q = await answer(page, AT_LEAST, '0.1133');
+    const q = await answer(page, AT_LEAST, '0.392');
     await expect(q.locator('.q-feedback')).toContainText('The complement of');
-    await answer(page, AT_LEAST, '0.2277');
+    await answer(page, AT_LEAST, '0.5836');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -62,8 +62,12 @@ test.describe('the binomial page marks answers as it promises', () => {
     await expect(q.locator('.q-feedback')).toContainText('leaves out 8');
   });
 
-  test('a fraction is accepted where the question asks for one', async ({ page }) => {
+  test('a fraction in its simplest form is accepted, and one not in its simplest form is not', async ({ page }) => {
     const q = page.locator('.q[data-answers="1/3"]');
+    await q.getByLabel('Your answer').fill('2/6');
+    await q.getByRole('button', { name: 'Check' }).click();
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).toContainText('simplest form');
     await q.getByLabel('Your answer').fill('0.3333');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q.locator('.q-feedback')).toContainText('exact fraction');
@@ -76,20 +80,20 @@ test.describe('the binomial page marks answers as it promises', () => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Ana says:' });
     await q.getByRole('button', { name: /should not use the complement/ }).click();
     await expect(q.locator('.q-feedback.oops')).toContainText('cumulative function only gives at most');
-    await q.getByRole('button', { name: /complement of at least 4 is at most 3/ }).click();
+    await q.getByRole('button', { name: /More than 6 does not include 6/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
 
   test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
-    // the fourth faded example: B(18, 0.4), P(X >= 9) = 1 - P(X <= 8)
+    // the fourth faded example: B(18, 0.4), P(X >= 10) = 1 - P(X <= 9)
     const faded = page.locator('.worked.faded').nth(3);
     const blanks = faded.locator('input.blank-input');
-    await blanks.nth(0).fill('9');
-    await blanks.nth(1).fill('0.2632');
+    await blanks.nth(0).fill('10');
+    await blanks.nth(1).fill('0.1347');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-wrong/);
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);
-    await blanks.nth(0).fill('8');
+    await blanks.nth(0).fill('9');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
@@ -116,10 +120,11 @@ test.describe('the figures and the notation are drawn', () => {
     await expect(q.locator('.qtext + figure.qfig-lg svg')).toHaveCount(1);
   });
 
-  test('X ~ B(n, p) is drawn as maths and read out as "X ~ B(..)"', async ({ page }) => {
+  test('X ~ B(n, p) is drawn as maths, the tilde as an operator, and read out as "X is distributed as B(..)"', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const alternative = await page.locator(`${FORMULA} .qtext math`).first().getAttribute('alttext');
-    expect(alternative ?? '').toContain('X ~ B(6, 0.3)');
+    expect(alternative ?? '').toContain('X is distributed as B(6, 0.3)');
+    expect(await page.locator(`${FORMULA} .qtext math`).first().locator('mo', { hasText: '\u223c' }).count()).toBe(1);
   });
 
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
@@ -162,10 +167,10 @@ test.describe('the page is accessible in the states a student sees', () => {
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
-      const q = await answer(page, AT_LEAST, '0.7723');
+      const q = await answer(page, AT_LEAST, '0.4164');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await answer(page, AT_LEAST, '0.2277');
+      await answer(page, AT_LEAST, '0.5836');
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }
