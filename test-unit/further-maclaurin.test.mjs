@@ -191,19 +191,21 @@ test('every typed answer is worked out again from the question, and each wrong a
   // lesson 1
   expectNumber('{m:f(x)=e^(3x)}. Work out {m:f\'\'(0)}', derivativeAtZero(expOf(scale(3, X)), 2), [derivativeAtZero(expOf(scale(3, X)), 1), 3 * 2]);
   expectNumber('{m:f(0)=2}, {m:f\'(0)=3} and {m:f\'\'(0)=8}', 8 / factorial(2), [8, 8 * factorial(2)]);
-  expectNumber('{m:f(x)=ln(1+x)} has {m:f\'\'(x)=-(1+x)^(-2)}', derivativeAtZero(lnS, 2), [1]);
-  assert.equal(-((1 + 0) ** -2), derivativeAtZero(lnS, 2));
-  expectNumber('In the series of {m:ln(1+x)}, {m:f\'\'\'(0)=2}', coefficient(lnS, 3), [derivativeAtZero(lnS, 3), derivativeAtZero(lnS, 3) / 3]);
-  assert.equal(derivativeAtZero(lnS, 3), 2);
+  const reciprocal = powerOf(add(constant(1), X), -1);
+  expectNumber('{m:f(x)=(1+x)^(-1)} has {m:f\'\'(x)=2(1+x)^(-3)}', derivativeAtZero(reciprocal, 2), [-2]);
+  assert.ok(near(2 * (1 + 0) ** -3, derivativeAtZero(reciprocal, 2)));
+  const lnOneMinus = ln1p(scale(-1, X));
+  expectNumber('{m:f(x)=ln(1-x)} has {m:f\'\'\'(x)=-2(1-x)^(-3)}', coefficient(lnOneMinus, 3), [derivativeAtZero(lnOneMinus, 3), derivativeAtZero(lnOneMinus, 3) / 3]);
+  assert.ok(near(derivativeAtZero(lnOneMinus, 3), -2 * (1 - 0) ** -3));
   expectNumber('{m:f(x)=e^(-x)}. Work out {m:f\'\'\'(0)}', derivativeAtZero(expOf(scale(-1, X)), 3), [1, -3]);
   // lesson 2
   expectNumber('coefficient of {m:x^4} in the series of {m:e^x}', coefficient(eExp, 4), [1 / 4, 1]);
   expectNumber('coefficient of {m:x^5} in the series of {m:sin x}', coefficient(sinS, 5), [-coefficient(sinS, 5), 1 / factorial(4)]);
   expectNumber('coefficient of {m:x^6} in the series of {m:cos x}', coefficient(cosS, 6), [-coefficient(cosS, 6), -1 / factorial(5)]);
-  expectNumber('coefficient of {m:x^2} in the series of {m:(1+x)^(-2)}', coefficient(powerOf(add(constant(1), X), -2), 2), [-3, (-2 * -1) / 2]);
+  expectNumber('coefficient of {m:x^2} in the series of {m:(1+x)^(-4)}', coefficient(powerOf(add(constant(1), X), -4), 2), [-coefficient(powerOf(add(constant(1), X), -4), 2), (-4 * -3) / 2]);
   expectNumber('coefficient of {m:x^5} in the series of {m:ln(1+x)}', coefficient(lnS, 5), [1 / factorial(5), -coefficient(lnS, 5)]);
-  const squareRoot = powerOf(add(constant(1), X), 1 / 2);
-  expectNumber('coefficient of {m:x^3} in the series of {m:(1+x)^(1/2)}', coefficient(squareRoot, 3), [(1 / 2) * (-1 / 2) * (-3 / 2), -coefficient(squareRoot, 3)]);
+  const threeHalves = powerOf(add(constant(1), X), 3 / 2);
+  expectNumber('coefficient of {m:x^3} in the series of {m:(1+x)^(3/2)}', coefficient(threeHalves, 3), [(3 / 2) * (1 / 2) * (-1 / 2), -coefficient(threeHalves, 3)]);
   // lesson 3
   expectNumber('coefficient of {m:x^2} in the series of {m:e^(3x)}', coefficient(expOf(scale(3, X)), 2), [3 / 2, 9]);
   expectNumber('coefficient of {m:x^3} in the series of {m:sin 2x}', coefficient(sinOf(scale(2, X)), 3), [-2 / 6, -coefficient(sinOf(scale(2, X)), 3)]);
@@ -214,9 +216,9 @@ test('every typed answer is worked out again from the question, and each wrong a
   expectNumber('coefficient of {m:x^3} in the series of {m:e^x cos x}', coefficient(expTimesCos, 3), [1 / 6, 1 * (-1 / 2)]);
   expectNumber('coefficient of {m:x^4} in the series of {m:cos(x^2)}', coefficient(cosOf(multiply(X, X)), 4), [-1 / factorial(4), 1 / 2]);
   const lnDifference = subtract(lnS, ln1p(scale(-1, X)));
-  expectNumber('coefficient of {m:x^3} in the series of {m:ln(1+x)-ln(1-x)}', coefficient(lnDifference, 3), [coefficient(lnS, 3), 0]);
+  expectNumber('coefficient of {m:x^5} in the series of {m:ln(1+x)-ln(1-x)}', coefficient(lnDifference, 5), [coefficient(lnS, 5), 0]);
   // lesson 4: ranges and estimates
-  expectNumber('The series of {m:ln(1+2x)} is true for', 1 / 2, [1, 2]);
+  expectNumber('for which the series of {m:ln(1+6x)} is true', 1 / 6, [1, 6]);
   expectNumber('{m:(1+4x)^(-1)} is true for', 1 / 4, [4, 1]);
   expectNumber('to estimate {m:e^(0.5)}', roundTo(firstTerms(eExp, 4, 0.5), 3), [firstTerms(eExp, 3, 0.5), firstTerms(eExp, 2, 0.5)]);
   assert.ok(near(roundTo(firstTerms(eExp, 4, 0.5), 3), 1.646));
@@ -225,23 +227,31 @@ test('every typed answer is worked out again from the question, and each wrong a
   assert.ok(Math.abs(roundTo(firstTerms(lnS, 4, 0.1), 4) - Math.log(1.1)) < 1e-4);
   // lesson 5
   const tanS = tanOf(X);
-  expectNumber('Given that {m:f(0)=0}', 2 * 1 ** 2 + 2 * 0 * 0, [2 * 0 * 0, 1 ** 2 + 2 * 0 * 0]);
-  expectNumber('Given {m:f(0)=0}, {m:f\'(0)=1}, {m:f\'\'(0)=0} and {m:f\'\'\'(0)=2} for {m:f=tan x}', coefficient(tanS, 3), [derivativeAtZero(tanS, 3), 1 / factorial(3)]);
-  assert.equal(Math.round(derivativeAtZero(tanS, 3)), 2);
+  // e^(x^2): f' = 2x f, f'' = 2f + 2x f'
+  const expSquare = expOf(multiply(X, X));
+  assert.ok(near(derivativeAtZero(expSquare, 1), 2 * 0 * 1));
+  expectNumber('{m:f(x)=e^(x^2)}, so {m:f\'=2x*f}', derivativeAtZero(expSquare, 2), [0, 1]);
+  assert.ok(near(derivativeAtZero(expSquare, 2), 2 * 1 + 2 * 0 * 0));
+  expectNumber('For {m:f(x)=e^(x^2)}, {m:f\'\'(0)=2}', coefficient(expSquare, 2), [derivativeAtZero(expSquare, 2), derivativeAtZero(expSquare, 2) * 2]);
   // the relationships used for tan x: f' = 1 + f^2, f'' = 2 f f', f''' = 2 f'^2 + 2 f f''
   const tanDerivative = (r) => Math.round(derivativeAtZero(tanS, r));
   assert.deepEqual([tanDerivative(0), tanDerivative(1), tanDerivative(2), tanDerivative(3)], [0, 1 + 0 ** 2, 2 * 0 * 1, 2 * 1 ** 2 + 2 * 0 * 0]);
   /** y' = right(x, y) solved as a series: (n + 1) c_(n+1) is the nth coefficient of x-part plus the y-part. */
   const solveDifferentialEquation = (yFactor, xFactor, start) => { const c = [start]; for (let n = 0; n < LENGTH - 1; n += 1) c.push((yFactor * c[n] + (n === 1 ? xFactor : 0)) / (n + 1)); return c; };
-  const planeY = solveDifferentialEquation(1, 1, 1);
-  expectNumber('{m:y\'=x+y} and {m:y=1} when {m:x=0}. Differentiating gives', derivativeAtZero(planeY, 2), [derivativeAtZero(planeY, 1)]);
-  expectNumber('and {m:y\'\'(0)=2}. Work out the coefficient of {m:x^2}', coefficient(planeY, 2), [derivativeAtZero(planeY, 2), 1 / 2]);
-  const expSin = expOf(sinS);
-  expectNumber('Given {m:f(0)=1} and {m:f\'(0)=1}, work out {m:f\'\'(0)}', derivativeAtZero(expSin, 2), [0]);
-  const sinXCoefficientOfCube = coefficient(sinS, 3);
-  const cubeOfU = coefficient(power(sinS, 3), 3) / 6;
-  expectNumber('with {m:u=sin x=x-frac(x^3, 6)} to work out the coefficient of {m:x^3}', coefficient(expSin, 3), [cubeOfU, sinXCoefficientOfCube]);
-  assert.equal(coefficient(power(sinS, 2), 3), 0, 'u^2 has no x^3 term');
+  // y' = x - y with y(0) = 2: y'' = 1 - y'
+  const fallingY = solveDifferentialEquation(-1, 1, 2);
+  expectNumber('{m:y\'=x-y} and {m:y=2} when {m:x=0}. Work out {m:y\'(0)}', derivativeAtZero(fallingY, 1), [2]);
+  expectNumber('Differentiate {m:y\'=x-y} to get {m:y\'\'}', derivativeAtZero(fallingY, 2), [1 + derivativeAtZero(fallingY, 1), 1]);
+  assert.ok(near(derivativeAtZero(fallingY, 2), 1 - derivativeAtZero(fallingY, 1)));
+  expectNumber('For the same {m:y}, {m:y\'\'(0)=3}', coefficient(fallingY, 2), [derivativeAtZero(fallingY, 2)]);
+  // e^(2 sin x): f' = 2 cos x f, f'' = -2 sin x f + 2 cos x f'
+  const expTwoSin = expOf(scale(2, sinS));
+  assert.ok(near(derivativeAtZero(expTwoSin, 1), 2));
+  expectNumber('For {m:f(x)=e^(2 sin x)}, {m:f\'=2 cos x*f}', derivativeAtZero(expTwoSin, 2), [derivativeAtZero(expTwoSin, 1)]);
+  assert.ok(near(derivativeAtZero(expTwoSin, 2), -2 * 0 * 1 + 2 * 1 * 2));
+  const twoSinCube = coefficient(power(scale(2, sinS), 3), 3) / 6;
+  expectNumber('with {m:u=2 sin x=2x-frac(x^3, 3)}', coefficient(expTwoSin, 3), [twoSinCube, coefficient(scale(2, sinS), 3)]);
+  assert.equal(coefficient(power(scale(2, sinS), 2), 3), 0, 'u^2 has no x^3 term');
   // flip it
   const fromSeries = [4, 3, -6];
   expectNumber('begins {m:4+3x-6x^2+"..."}', factorial(2) * fromSeries[2], [fromSeries[2], -factorial(2) * fromSeries[2]]);
@@ -249,34 +259,36 @@ test('every typed answer is worked out again from the question, and each wrong a
   const findA = (target, build, from = 1, to = 40) => range(from, to).filter((a) => near(build(a), target));
   assert.deepEqual(findA(18, (a) => coefficient(expOf(scale(a, X)), 2)), [6]);
   expectNumber('where {m:a>0}, is 18', 6, [6 ** 2, 18 / 2]);
-  assert.deepEqual(findA(-8, (a) => coefficient(ln1p(scale(a, X)), 2)), [4]);
-  expectNumber('series of {m:ln(1+a*x)}, where {m:a>0}, is {m:-8}', 4, [4 ** 2, 8]);
-  const alternatingHarmonic = range(1, 6000).reduce((total, r) => total + (-1) ** (r + 1) / r, 0);
-  expectNumber('equals {m:ln k}. Find {m:k}', Math.round(Math.exp(alternatingHarmonic)), [1, 1 / 2]);
-  assert.ok(near(Math.exp(alternatingHarmonic), 2, 1e-3));
+  assert.deepEqual(findA(-25 / 2, (a) => coefficient(ln1p(scale(a, X)), 2)), [5]);
+  expectNumber('series of {m:ln(1+a*x)}, where {m:a>0}, is {m:-frac(25, 2)}', 5, [5 ** 2, 25 / 2]);
+  const exponentialSum = range(0, 40).reduce((total, r) => total + 2 ** r / factorial(r), 0);
+  expectNumber('equals {m:e^k}. Find {m:k}', Math.round(Math.log(exponentialSum)), [1]);
+  assert.ok(near(Math.log(exponentialSum), 2, 1e-9));
   // mixed review
   expectNumber('coefficient of {m:x^2} in the series of {m:e^(-3x)}', coefficient(expOf(scale(-3, X)), 2), [-coefficient(expOf(scale(-3, X)), 2), 9]);
-  expectNumber('coefficient of {m:x^4} in the series of {m:cos 2x}', coefficient(cosOf(scale(2, X)), 4), [2 ** 2 / factorial(4), -coefficient(cosOf(scale(2, X)), 4)]);
-  const inverseRoot = powerOf(add(constant(1), X), -1 / 2);
-  expectNumber('coefficient of {m:x^3} in the series of {m:(1+x)^(-1/2)}', coefficient(inverseRoot, 3), [-coefficient(inverseRoot, 3), (-1 / 2) * (-3 / 2) * (-5 / 2)]);
+  expectNumber('coefficient of {m:x^4} in the series of {m:cos 3x}', coefficient(cosOf(scale(3, X)), 4), [3 ** 2 / factorial(4), -coefficient(cosOf(scale(3, X)), 4)]);
+  const inverseThreeHalves = powerOf(add(constant(1), X), -3 / 2);
+  expectNumber('coefficient of {m:x^3} in the series of {m:(1+x)^(-3/2)}', coefficient(inverseThreeHalves, 3), [-coefficient(inverseThreeHalves, 3), (-3 / 2) * (-5 / 2) * (-7 / 2)]);
   expectNumber('coefficient of {m:x^3} in the series of {m:e^x ln(1+x)}', coefficient(expTimesLn, 3), [1 / 3 - 1 / 2, 1 / 3 + 1 / 2 + 1 / 2]);
   expectNumber('to estimate {m:sin 0.1}', roundTo(firstTerms(sinS, 4, 0.1), 5), [0.1, roundTo(0.1 - 0.1 ** 3 / 2, 4)]);
   assert.ok(Math.abs(roundTo(firstTerms(sinS, 4, 0.1), 5) - Math.sin(0.1)) < 1e-5);
   expectNumber('{m:(1+5x)^(1/3)} is true for', 1 / 5, [5, 1]);
   expectNumber('to estimate {m:tan 0.3}', roundTo(firstTerms(tanS, 4, 0.3), 3), [0.3, roundTo(0.3 + 0.3 ** 3, 3)]);
   assert.ok(Math.abs(roundTo(firstTerms(tanS, 4, 0.3), 3) - Math.tan(0.3)) < 5e-4);
-  const cubeRoot = powerOf(add(constant(1), X), 1 / 3);
-  expectNumber('{m:f(x)=(1+x)^(1/3)} has', coefficient(cubeRoot, 2), [-2 / 9, 1 / 9]);
-  assert.ok(near(derivativeAtZero(cubeRoot, 2), -2 / 9));
+  const fourthRoot = powerOf(add(constant(1), X), 1 / 4);
+  expectNumber('{m:f(x)=(1+x)^(1/4)} has', coefficient(fourthRoot, 2), [-3 / 16, 3 / 32]);
+  assert.ok(near(derivativeAtZero(fourthRoot, 2), -3 / 16));
   // exam style
   const lnTwo = ln1p(scale(2, X));
   expectNumber('{m:f(x)=ln(1+2x)}. Work out {m:f\'\'(0)}', derivativeAtZero(lnTwo, 2), [-derivativeAtZero(lnTwo, 2), -2]);
-  expectNumber('The series in (b) is true for {m:-frac(1, 2)<x<=a}', 1 / 2, [1, 2]);
-  expectNumber('coefficient of {m:x^2} in the series of {m:e^(2x)}', coefficient(expOf(scale(2, X)), 2), [4, 1 / 2]);
-  expectNumber('to estimate {m:tan 0.2}', roundTo(firstTerms(tanS, 4, 0.2), 4), [0.2, roundTo(0.2 + 0.2 ** 3 / 6, 4)]);
+  expectNumber('The series in (b) is true for {m:b<x<=a}', -1 / 2, [-1, -2]);
+  expectNumber('coefficient of {m:x^2} in the series of {m:e^(4x)}', coefficient(expOf(scale(4, X)), 2), [16, 1 / 2]);
+  const lnCos = lnOf(cosS);
+  expectNumber('to estimate {m:ln(cos 0.3)}', roundTo(firstTerms(lnCos, 5, 0.3), 4), [roundTo(firstTerms(lnCos, 3, 0.3), 4), roundTo(-(0.3 ** 2) / 2 - 0.3 ** 4 / 4, 4)]);
+  assert.ok(Math.abs(roundTo(firstTerms(lnCos, 5, 0.3), 4) - Math.log(Math.cos(0.3))) < 1e-4);
   const doubleY = solveDifferentialEquation(2, 1, 1);
   expectNumber('{m:y\'=2y+x} and {m:y=1} when {m:x=0}', derivativeAtZero(doubleY, 2), [4, derivativeAtZero(doubleY, 1)]);
-  expectNumber('coefficient of {m:x^2} in the series of {m:(1+x)^(-1/2)}', coefficient(inverseRoot, 2), [-coefficient(inverseRoot, 2), (-1 / 2) * (-3 / 2)]);
+  expectNumber('coefficient of {m:x^2} in the series of {m:(1+x)^(-3/2)}', coefficient(inverseThreeHalves, 2), [-coefficient(inverseThreeHalves, 2), (-3 / 2) * (-5 / 2)]);
   expectNumber('The series in (b) is true for {m:abs(x)<a}', 1 / 3, [3, 1]);
   expectNumber('to estimate {m:ln 1.5}', roundTo(firstTerms(lnS, 4, 0.5), 3), [firstTerms(lnS, 3, 0.5), roundTo(0.5 + 0.5 ** 2 / 2 + 0.5 ** 3 / 3, 3)]);
   // every typed question has been covered, once
@@ -289,7 +301,7 @@ test('the three rounded answers are those a student gets with the stated terms, 
   assert.equal(roundTo(0.5 + 0.125 + 0.5 ** 3 / 6 + 1, 3), 1.646);
   assert.equal(roundTo(0.3 - 0.3 ** 3 / 6, 4), 0.2955);
   assert.equal(roundTo(0.1 - 0.1 ** 2 / 2 + 0.1 ** 3 / 3, 4), 0.0953);
-  assert.equal(roundTo(0.2 + 0.2 ** 3 / 3, 4), 0.2027);
+  assert.equal(roundTo(-(0.3 ** 2) / 2 - 0.3 ** 4 / 12, 4), -0.0457);
   assert.equal(roundTo(0.5 - 0.125 + 0.5 ** 3 / 3, 3), 0.417);
 });
 
@@ -357,9 +369,11 @@ test('the formula and claim options of the multiple-choice questions are right o
     [1, 0, 1 / 2, 0, 1 / 24].every((c, r) => near(c, cosS[r])),
   ]);
   assert.ok([0, 1, 0, -1 / 6, 0, 1 / 120].every((c, r) => near(c, sinS[r])), 'the second option is the series of sin x');
-  // the general term of ln(1 + x)
-  const lnTerm = (formula) => range(1, 12).every((r) => near(formula(r), lnS[r]));
-  checkOptions('Which is the general term of {m:ln(1+x)}?', [lnTerm((r) => (-1) ** (r + 1) / r), lnTerm((r) => (-1) ** (r + 1) / factorial(r)), lnTerm((r) => 1 / r)]);
+  // the general term of ln(1 - x)
+  const lnMinus = ln1p(scale(-1, X));
+  const lnTerm = (formula) => range(1, 12).every((r) => near(formula(r), lnMinus[r]));
+  checkOptions('Which is the general term of {m:ln(1-x)}?', [lnTerm((r) => -1 / r), lnTerm((r) => (-1) ** (r + 1) / r), lnTerm((r) => -1 / factorial(r))]);
+  assert.ok(range(1, 12).every((r) => near((-1) ** (r + 1) / r, lnS[r])), 'the second option is the general term of ln(1 + x)');
   // e^(x^2)
   const expSquared = expOf(multiply(X, X));
   checkOptions('How do you find the series of {m:e^(x^2)}?', [
@@ -389,47 +403,50 @@ test('the formula and claim options of the multiple-choice questions are right o
     !everyX.filter((x) => x < -1 || x > 1).some((x) => expWorks(-x)),
     !everyX.filter((x) => Math.abs(x) >= 1).some((x) => expWorks(-x)),
   ]);
-  // why x = 2 cannot be used for ln 3
-  assert.ok(Math.abs(lnPartial(2, 60)) > 1e9 || Math.abs(lnPartial(2, 59)) > 1e9);
-  assert.ok(Math.log(3) > 1 && Math.log(3) < 1.1);
-  checkOptions('Why can the series of {m:ln(1+x)} not be used with {m:x=2} to find {m:ln 3}?', [!inRange(2), Number.isNaN(Math.log(3)), lnS.slice(3).every((c) => near(c, 0))]);
-  // the derivative of e^(sin x), at several points, by a small difference
-  const f = (x) => Math.exp(Math.sin(x));
+  // why x = 1.5 cannot be used for ln 2.5
+  assert.ok(Math.abs(lnPartial(1.5, 400)) > 1e9 || Math.abs(lnPartial(1.5, 399)) > 1e9);
+  assert.ok(near(Math.log(2.5), 0.9163, 1e-4));
+  checkOptions('Why can the series of {m:ln(1+x)} not be used with {m:x=1.5} to find {m:ln 2.5}?', [!inRange(1.5), Number.isNaN(Math.log(2.5)), lnS.slice(3).every((c) => near(c, 0))]);
+  // the derivative of e^(tan x), at several points, by a small difference
+  const f = (x) => Math.exp(Math.tan(x));
   const slope = (x) => (f(x + 1e-6) - f(x - 1e-6)) / 2e-6;
-  const optionsAgree = (formula) => [0.3, 1, 2.4, -1.1].every((x) => Math.abs(formula(x) - slope(x)) < 1e-5);
-  checkOptions('What is the derivative of {m:f(x)=e^(sin x)}?', [optionsAgree((x) => Math.cos(x) * Math.exp(Math.sin(x))), optionsAgree((x) => Math.exp(Math.sin(x))), optionsAgree((x) => Math.sin(x) * Math.exp(Math.sin(x)))]);
+  const optionsAgree = (formula) => [0.3, 1, -1.1, 0.7].every((x) => Math.abs(formula(x) - slope(x)) < 1e-4 * Math.max(1, Math.abs(slope(x))));
+  checkOptions('What is {m:f\'} for {m:f(x)=e^(tan x)}', [optionsAgree((x) => f(x) / Math.cos(x) ** 2), optionsAgree((x) => f(x)), optionsAgree((x) => Math.tan(x) * f(x))]);
   // 1 - x^2/2 + x^4/24 is cos x, and e^(-x^2/2) has x^4 coefficient 1/8
   const gaussian = expOf(scale(-1 / 2, multiply(X, X)));
   assert.ok(near(gaussian[4], 1 / 8) && near(cosS[4], 1 / 24));
   checkOptions('is the series of which function?', [[1, 0, -1 / 2, 0, 1 / 24].every((c, r) => near(c, cosS[r])), [1, 0, -1 / 2, 0, 1 / 24].every((c, r) => near(c, sinS[r])), [1, 0, -1 / 2, 0, 1 / 24].every((c, r) => near(c, gaussian[r]))]);
-  // general term of sin x
-  const sinTerm = (power, coefficientOf) => range(0, 6).every((r) => near(coefficientOf(r), sinS[power(r)]));
-  checkOptions('Which is the general term of the series of {m:sin x}?', [
-    sinTerm((r) => 2 * r + 1, (r) => (-1) ** r / factorial(2 * r + 1)),
-    sinTerm((r) => 2 * r, (r) => (-1) ** r / factorial(2 * r)),
-    sinTerm((r) => 2 * r + 1, (r) => (-1) ** r / factorial(2 * r)),
+  // general term of sin 2x
+  const sinTwo = sinOf(scale(2, X));
+  const sinTwoTerm = (coefficientOf) => range(0, 6).every((r) => near(coefficientOf(r), sinTwo[2 * r + 1]));
+  checkOptions('Which is the general term of the series of {m:sin 2x}?', [
+    sinTwoTerm((r) => (-1) ** r * 2 ** (2 * r + 1) / factorial(2 * r + 1)),
+    sinTwoTerm((r) => (-1) ** r / factorial(2 * r + 1)),
+    sinTwoTerm((r) => (-1) ** r * 2 / factorial(2 * r + 1)),
   ]);
-  assert.ok(range(0, 6).every((r) => near((-1) ** r / factorial(2 * r), cosS[2 * r])), 'the second option is the general term of cos x');
+  assert.ok(range(0, 6).every((r) => near((-1) ** r / factorial(2 * r + 1), sinS[2 * r + 1])), 'the second option is the general term of sin x');
 });
 
 test('the claims of the spot-the-mistake questions hold', () => {
-  const expTwo = expOf(scale(2, X));
-  // Ana: the x^3 coefficient of e^(2x) is f'''(0)/3! = 8/6 = 4/3, not 8
-  assert.equal(Math.round(derivativeAtZero(expTwo, 3)), 8);
-  assert.ok(near(expTwo[3], 4 / 3) && !near(expTwo[3], 8));
+  const expFive = expOf(scale(5, X));
+  // Ana: the x^2 coefficient of e^(5x) is f''(0)/2! = 25/2, not 25
+  assert.equal(Math.round(derivativeAtZero(expFive, 2)), 25);
+  assert.ok(near(expFive[2], 25 / 2) && !near(expFive[2], 25));
   // Ben: the x^3 term of sin x is negative
   assert.equal(Math.round(derivativeAtZero(sinOf(X), 3)), -1);
   assert.ok(sinOf(X)[3] < 0 && sinOf(X)[5] > 0 && sinOf(X)[7] < 0);
-  // Cara: x = 3 gives terms 3, -9/2, 9 ... which grow
-  const termsAtThree = range(1, 6).map((r) => (-1) ** (r + 1) * 3 ** r / r);
-  assert.deepEqual(termsAtThree.slice(0, 3), [3, -4.5, 9]);
-  assert.ok(Math.abs(termsAtThree[5]) > Math.abs(termsAtThree[2]));
-  // Dev: e^(2x) is 1 at x = 0, but twice the series of e^x is 2
-  assert.equal(Math.exp(2 * 0), 1);
-  assert.equal(2 * evaluate(expOf(X), 0), 2);
-  assert.deepEqual(expTwo.slice(0, 3), [1, 2, 2]);
-  // Eve: x^3 * x^3 is x^6; the pairs for x^3 in e^x sin x are (x^2/2)(x) and (1)(-x^3/6), making 1/3
-  const product = multiply(expOf(X), sinOf(X));
+  // Cara: x = 5 gives terms 5, -25/2, 125/3 ... which grow
+  const termsAtFive = range(1, 6).map((r) => (-1) ** (r + 1) * 5 ** r / r);
+  assert.deepEqual(termsAtFive.slice(0, 2), [5, -12.5]);
+  assert.ok(near(termsAtFive[2], 125 / 3));
+  assert.ok(Math.abs(termsAtFive[5]) > Math.abs(termsAtFive[2]));
+  // Dev: e^(3x) is 1 at x = 0, but three times the series of e^x is 3
+  assert.equal(Math.exp(3 * 0), 1);
+  assert.equal(3 * evaluate(expOf(X), 0), 3);
+  assert.deepEqual(expOf(scale(3, X)).slice(0, 3), [1, 3, 4.5]);
+  // Eve: x^3 * x^3 is x^6; the pairs for x^3 in e^(-x) sin x are (x^2/2)(x) and (1)(-x^3/6), making 1/3
+  assert.deepEqual(expOf(scale(-1, X)).slice(0, 3), [1, -1, 0.5]);
+  const product = multiply(expOf(scale(-1, X)), sinOf(X));
   assert.ok(near(product[3], 1 / 2 - 1 / 6) && near(product[3], 1 / 3));
   assert.equal(sinOf(X)[0], 0);
   assert.equal(sinOf(X)[2], 0);
@@ -451,6 +468,7 @@ test('the series the worked examples and the exam solutions state are what the e
   assert.deepEqual(rounded(expOf(scale(2, X)), 4), fractions(1, 2, 2, 4 / 3));
   // lesson 2: coefficient of x^8 in cos x, and (1+x)^(1/2) = 1 + x/2 - x^2/8
   assert.ok(near(cosOf(X)[8], 1 / 40320) && factorial(8) === 40320);
+  assert.ok(near(sinOf(X)[7], -1 / factorial(7)), 'x^7 in sin x has r = 3');
   assert.deepEqual(rounded(powerOf(add(constant(1), X), 1 / 2), 3), fractions(1, 1 / 2, -1 / 8));
   assert.ok(near(derivativeAtZero(powerOf(add(constant(1), X), 1 / 2), 2), -1 / 4));
   // lesson 3: e^(-2x), e^x sin x, ln(1+x) - ln(1-x), cos 2x
@@ -459,6 +477,8 @@ test('the series the worked examples and the exam solutions state are what the e
   assert.deepEqual(rounded(subtract(ln1p(X), ln1p(scale(-1, X))), 4), fractions(0, 2, 0, 2 / 3));
   assert.deepEqual(ln1p(scale(-1, X)).slice(1, 4).map((value) => roundTo(value, 9)), fractions(-1, -1 / 2, -1 / 3));
   assert.deepEqual(rounded(cosOf(scale(2, X)), 5), fractions(1, 0, -2, 0, 2 / 3));
+  // a series inside a series: ln(1 + sin x) = x - x^2/2 + x^3/6
+  assert.deepEqual(rounded(ln1p(sinOf(X)), 4), fractions(0, 1, -1 / 2, 1 / 6));
   // lesson 4: the estimate of e^0.2 by four terms, the total for e^0.1 by three, the next term
   assert.ok(near(firstTerms(expOf(X), 4, 0.2), 1.2213333333, 1e-9) && roundTo(firstTerms(expOf(X), 4, 0.2), 3) === 1.221 && roundTo(Math.exp(0.2), 3) === 1.221);
   assert.ok(near(Math.exp(0.2), 1.221403, 1e-6));
@@ -476,10 +496,15 @@ test('the series the worked examples and the exam solutions state are what the e
   // exam: ln(1+2x), e^(2x) sin x, tan x, y' = 2y + x, (1+3x)^(-1/2)
   assert.deepEqual(range(0, 3).map((r) => Math.round(derivativeAtZero(ln1p(scale(2, X)), r))), [0, 2, -4, 16]);
   assert.deepEqual(rounded(ln1p(scale(2, X)), 4), fractions(0, 2, -2, 8 / 3));
-  assert.deepEqual(rounded(multiply(expOf(scale(2, X)), sinOf(X)), 4), fractions(0, 1, 2, 11 / 6));
+  assert.deepEqual(rounded(multiply(expOf(scale(4, X)), sinOf(X)), 4), fractions(0, 1, 4, 47 / 6));
+  assert.deepEqual(rounded(expOf(scale(4, X)), 4), fractions(1, 4, 8, 32 / 3));
+  // ln(cos x): y' = -tan x, y'' = -1 - y'^2, derivatives 0, 0, -1, 0, -2, series -x^2/2 - x^4/12
+  assert.deepEqual(range(0, 4).map((r) => Math.round(derivativeAtZero(lnOf(cosOf(X)), r)) + 0), [0, 0, -1, 0, -2]);
+  assert.deepEqual(rounded(lnOf(cosOf(X)), 5).map((value) => value + 0), fractions(0, 0, -1 / 2, 0, -1 / 12));
   assert.deepEqual(rounded(solveY(2, 1, 1), 4), fractions(1, 2, 5 / 2, 5 / 3));
   assert.deepEqual([0, 1, 2, 3].map((r) => Math.round(derivativeAtZero(solveY(2, 1, 1), r))), [1, 2, 5, 10]);
-  assert.deepEqual(rounded(stretch(3, powerOf(add(constant(1), X), -1 / 2)), 3), fractions(1, -3 / 2, 27 / 8));
+  assert.deepEqual(rounded(powerOf(add(constant(1), X), -3 / 2), 3), fractions(1, -3 / 2, 15 / 8));
+  assert.deepEqual(rounded(stretch(3, powerOf(add(constant(1), X), -3 / 2)), 3), fractions(1, -9 / 2, 135 / 8));
   assert.ok(near(Math.log(4), 2 * Math.LN2));
   assert.equal(roundTo(0.5 - 0.5 ** 2 / 2 + 0.5 ** 3 / 3, 3), 0.417);
   // the engine's own differential-equation solver satisfies y' = a y + x: check the series against the equation

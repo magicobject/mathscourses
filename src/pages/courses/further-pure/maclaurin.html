@@ -132,22 +132,22 @@
       <ol class="ladder"><li>Differentiate {m:x^3} three times.</li><li>It gives {m:3*2*1=3!}.</li></ol>
       <div class="solution"><p>{m:x^r} differentiated {m:r} times gives {m:r!}, so to get back to the coefficient you divide {m:f^((r))(0)} by {m:r!}.</p></div>
     </div>
-    <div class="q" data-answers="-1" data-mode="value">
-      <p class="qtext">{m:f(x)=ln(1+x)} has {m:f''(x)=-(1+x)^(-2)}. Work out {m:f''(0)}. Type only the number.</p>
-      <ol class="ladder"><li>Put {m:x=0}: {m:-(1+0)^(-2)}.</li><li>{m:1^(-2)=1}.</li></ol>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:f(x)=(1+x)^(-1)} has {m:f''(x)=2(1+x)^(-3)}. Work out {m:f''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=0}: {m:2(1+0)^(-3)}.</li><li>{m:1^(-3)=1}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">That loses the minus sign in front of the bracket. {m:f''(0)=-1*1=-1}.</li>
+        <li data-if="-2">That puts in a minus sign. The 2 in front is positive, and 1 to any power is 1, so {m:f''(0)=2*1=2}.</li>
       </ul>
-      <div class="solution"><p>{m:f''(0)=-(1)^(-2)=-1}.</p></div>
+      <div class="solution"><p>{m:f''(0)=2(1)^(-3)=2}.</p></div>
     </div>
-    <div class="q" data-answers="1/3" data-mode="value">
-      <p class="qtext">In the series of {m:ln(1+x)}, {m:f'''(0)=2}. Work out the coefficient of {m:x^3}. Type it as a fraction.</p>
-      <ol class="ladder"><li>The coefficient is {m:frac(f'''(0), 3!)}.</li><li>{m:3! =6}.</li></ol>
+    <div class="q" data-answers="-1/3" data-mode="value">
+      <p class="qtext">{m:f(x)=ln(1-x)} has {m:f'''(x)=-2(1-x)^(-3)}. Work out the coefficient of {m:x^3} in its series. Type it as a fraction.</p>
+      <ol class="ladder"><li>{m:f'''(0)=-2}, and the coefficient is {m:frac(f'''(0), 3!)}.</li><li>{m:3! =6}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That is {m:f'''(0)} on its own. Divide by {m:3! =6}.</li>
-        <li data-if="2/3">That divides by 3 only. The factorial is {m:3! =3*2*1=6}.</li>
+        <li data-if="-2">That is {m:f'''(0)} on its own. Divide by {m:3! =6}.</li>
+        <li data-if="-2/3">That divides by 3 only. The factorial is {m:3! =3*2*1=6}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(2, 3!)=frac(2, 6)=frac(1, 3)}.</p></div>
+      <div class="solution"><p>{m:f'''(0)=-2(1)^(-3)=-2}, so the coefficient is {m:frac(-2, 3!)=frac(-2, 6)=-frac(1, 3)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why can there be no Maclaurin series for {m:f(x)=ln x}?</p>
@@ -182,7 +182,7 @@
       <li>{m:(1+x)^n=1+n*x+frac(n(n-1), 2!)x^2+frac(n(n-1)(n-2), 3!)x^3+"..."}, true for {m:abs(x)<1}. If {m:n} is a positive whole number it stops, and is true for every {m:x}.</li>
     </ul>
     <p>The last one is the binomial expansion from A-level. It is a Maclaurin series, because the {m:r}th derivative of {m:(1+x)^n} at 0 is {m:n(n-1)"..."(n-r+1)}. The signs of {m:sin x} and {m:cos x} alternate because their derivatives go round in a cycle of four: {m:sin x}, {m:cos x}, {m:-sin x}, {m:-cos x}. At {m:x=0} this gives {m:0, 1, 0, -1}, and then it repeats. Only the odd powers survive in {m:sin x}, and only the even powers in {m:cos x}.</p>
-    <p>A <b>general term</b> is a formula for the coefficient of {m:x^r}, or for the whole term, that works for any {m:r}. To find one coefficient, find which {m:r} gives the power you want. The power {m:x^8} in {m:cos x} comes from {m:2r=8}, so {m:r=4}.</p>
+    <p>A <b>general term</b> is a formula for the coefficient of {m:x^r}, or for the whole term, that works for any {m:r}. To find one coefficient, find which {m:r} gives the power you want. In {m:e^x} and {m:ln(1+x)}, {m:r} is the power of {m:x}. In {m:sin x} and {m:cos x} the powers skip, so {m:r} only counts the terms: {m:r=0, 1, 2} gives the powers 1, 3, 5 in {m:sin x} and 0, 2, 4 in {m:cos x}. The {m:ln(1+x)} series starts at {m:r=1}; the others start at {m:r=0}. The power {m:x^7} in {m:sin x} comes from {m:2r+1=7}, so {m:r=3}.</p>
     <div class="key">
       <p><b>Key idea:</b> learn the five standard series, and use the general term to read off any single coefficient. For {m:sin x} the power is {m:2r+1}, for {m:cos x} it is {m:2r}, and the sign is {m:(-1)^r}.</p>
     </div>
@@ -246,24 +246,24 @@
       <ol class="ladder"><li>{m:cos 0=1}, so the series starts with 1.</li><li>Which signs do the even derivatives have at 0?</li></ol>
       <div class="solution"><p>The even derivatives of {m:cos x} at 0 are {m:-1, 1, -1, "..."} after the first, so the signs alternate, and only even powers appear.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Work out the coefficient of {m:x^2} in the series of {m:(1+x)^(-2)}. Type only the number.</p>
-      <ol class="ladder"><li>The coefficient is {m:frac(n(n-1), 2!)} with {m:n=-2}.</li><li>{m:n-1=-3}.</li></ol>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Work out the coefficient of {m:x^2} in the series of {m:(1+x)^(-4)}. Type only the number.</p>
+      <ol class="ladder"><li>The coefficient is {m:frac(n(n-1), 2!)} with {m:n=-4}.</li><li>{m:n-1=-5}.</li></ol>
       <ul class="wrong">
-        <li data-if="-3">That loses a minus sign. {m:(-2)(-3)=6}, which is positive, and {m:frac(6, 2)=3}.</li>
-        <li data-if="1">That uses {m:n(n+1)=(-2)(-1)=2} in place of {m:n(n-1)}. The second factor is {m:n-1=-3}.</li>
+        <li data-if="-10">That loses a minus sign. {m:(-4)(-5)=20}, which is positive, and {m:frac(20, 2)=10}.</li>
+        <li data-if="6">That uses {m:n(n+1)=(-4)(-3)=12} in place of {m:n(n-1)}. The second factor is {m:n-1=-5}.</li>
       </ul>
-      <div class="solution"><p>{m:frac((-2)(-3), 2!)=frac(6, 2)=3}.</p></div>
+      <div class="solution"><p>{m:frac((-4)(-5), 2!)=frac(20, 2)=10}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is the general term of {m:ln(1+x)}?</p>
+      <p class="qtext">Which is the general term of {m:ln(1-x)}?</p>
       <ul class="options">
-        <li data-correct>{m:frac((-1)^(r+1)*x^r, r)}</li>
-        <li data-why="The denominator of the ln(1 + x) series is r, not r factorial. The terms are x, x squared over 2, x cubed over 3, so the denominators are 1, 2, 3.">{m:frac((-1)^(r+1)*x^r, r!)}</li>
-        <li data-why="The signs alternate. The series is x minus x squared over 2 plus x cubed over 3, so the sign is plus or minus in turn.">{m:frac(x^r, r)}</li>
+        <li data-correct>{m:-frac(x^r, r)}</li>
+        <li data-why="That is the general term of ln(1 + x). Replacing x by -x multiplies each term by (-1) to the power r as well, and that cancels the alternating signs.">{m:frac((-1)^(r+1)*x^r, r)}</li>
+        <li data-why="The denominator of the ln series is r, not r factorial. Replacing x by -x changes the signs only.">{m:-frac(x^r, r!)}</li>
       </ul>
-      <ol class="ladder"><li>The first terms are {m:x-frac(x^2, 2)+frac(x^3, 3)}.</li><li>The denominators are 1, 2, 3.</li></ol>
-      <div class="solution"><p>The first term, {m:r=1}, is {m:+x}, so the sign is {m:(-1)^(r+1)}, and the denominator is {m:r}.</p></div>
+      <ol class="ladder"><li>Replace {m:x} by {m:-x} in the general term {m:frac((-1)^(r+1)*x^r, r)}.</li><li>{m:(-x)^r=(-1)^r*x^r}, and {m:(-1)^(r+1)*(-1)^r=(-1)^(2r+1)=-1}.</li></ol>
+      <div class="solution"><p>{m:frac((-1)^(r+1)*(-x)^r, r)=frac((-1)^(2r+1)*x^r, r)=-frac(x^r, r)}, so every term is negative.</p></div>
     </div>
     <div class="q" data-answers="1/5" data-mode="value">
       <p class="qtext">Work out the coefficient of {m:x^5} in the series of {m:ln(1+x)}. Type it as a fraction.</p>
@@ -274,14 +274,14 @@
       </ul>
       <div class="solution"><p>{m:frac((-1)^6, 5)=frac(1, 5)}.</p></div>
     </div>
-    <div class="q" data-answers="1/16" data-mode="value">
-      <p class="qtext">Work out the coefficient of {m:x^3} in the series of {m:(1+x)^(1/2)}. Type it as a fraction.</p>
-      <ol class="ladder"><li>The coefficient is {m:frac(n(n-1)(n-2), 3!)} with {m:n=frac(1, 2)}.</li><li>{m:frac(1, 2)*(-frac(1, 2))*(-frac(3, 2))=frac(3, 8)}.</li></ol>
+    <div class="q" data-answers="-1/16" data-mode="value">
+      <p class="qtext">Work out the coefficient of {m:x^3} in the series of {m:(1+x)^(3/2)}. Type it as a fraction.</p>
+      <ol class="ladder"><li>The coefficient is {m:frac(n(n-1)(n-2), 3!)} with {m:n=frac(3, 2)}.</li><li>{m:frac(3, 2)*frac(1, 2)*(-frac(1, 2))=-frac(3, 8)}.</li></ol>
       <ul class="wrong">
-        <li data-if="3/8">That is the numerator of the fraction only. Divide by {m:3! =6}: {m:frac(3, 8)/6=frac(1, 16)}.</li>
-        <li data-if="-1/16">That has the wrong sign. Two of the three factors, {m:-frac(1, 2)} and {m:-frac(3, 2)}, are negative, so their product is positive.</li>
+        <li data-if="-3/8">That is the numerator of the fraction only. Divide by {m:3! =6}: {m:-frac(3, 8)/6=-frac(1, 16)}.</li>
+        <li data-if="1/16">That has the wrong sign. One of the three factors, {m:-frac(1, 2)}, is negative, so their product is negative.</li>
       </ul>
-      <div class="solution"><p>{m:frac((1/2)(-1/2)(-3/2), 3!)=frac(3/8, 6)=frac(1, 16)}.</p></div>
+      <div class="solution"><p>{m:frac((3/2)(1/2)(-1/2), 3!)=frac(-3/8, 6)=-frac(1, 16)}.</p></div>
     </div>
   </div>
 </section>
@@ -293,7 +293,7 @@
       <li><b>Substitute.</b> Replace {m:x} in a standard series by another expression, such as {m:-2x} or {m:x^2}. Put the whole expression in brackets before you raise it to a power: {m:(-2x)^2=4x^2}.</li>
       <li><b>Multiply or combine.</b> Multiply two series term by term, and collect the terms with the same power of {m:x}. Stop at the power the question asks for: no term above it is needed. A series for {m:ln((1+x)/(1-x))} can be made by taking one series away from another, using the laws of logarithms.</li>
     </ol>
-    <p>To get the term in {m:x^n} of a product, add up every pair of terms whose powers add to {m:n}. Missing one pair is the usual error. Replacing {m:x} by something also changes the condition under which the series is true: you apply the condition to the new expression (lesson 4).</p>
+    <p>To get the term in {m:x^3} of a product, add up every pair of terms whose powers add to 3: powers 0 and 3, 1 and 2, 2 and 1, 3 and 0. Missing one pair is the usual error. Replacing {m:x} by something also changes the condition under which the series is true: you apply the condition to the new expression (lesson 4).</p>
     <div class="key">
       <p><b>Key idea:</b> substitute a whole expression for {m:x}, in brackets. To multiply two series, take every pair of terms whose powers add up to the power you want, and stop there.</p>
     </div>
@@ -312,8 +312,14 @@
     <div class="worked">
       <h3>Worked example: taking one series from another</h3>
       <p>Find the series of {m:ln(1+x)-ln(1-x)} up to and including the term in {m:x^3}.</p>
-      <ol class="steps"><li>{m:ln(1+x)=x-frac(x^2, 2)+frac(x^3, 3)-"..."}.</li><li>Replace {m:x} by {m:-x}: {m:ln(1-x)=-x-frac(x^2, 2)-frac(x^3, 3)-"..."}.</li><li>Take the second from the first. The {m:x^2} terms cancel, and the {m:x} and {m:x^3} terms double.</li></ol>
+      <ol class="steps"><li>{m:ln(1+x)=x-frac(x^2, 2)+frac(x^3, 3)-"..."}.</li><li>Replace {m:x} by {m:-x}: {m:ln(1-x)=(-x)-frac((-x)^2, 2)+frac((-x)^3, 3)-"..."}, which is {m:-x-frac(x^2, 2)-frac(x^3, 3)-"..."}.</li><li>Take the second from the first. The {m:x^2} terms cancel, and the {m:x} and {m:x^3} terms double.</li></ol>
       <p>{m:ln(1+x)-ln(1-x)=2x+frac(2, 3)x^3+"..."}</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a series inside a series</h3>
+      <p>Find the series of {m:ln(1+sin x)} up to and including the term in {m:x^3}.</p>
+      <ol class="steps"><li>Let {m:u=sin x=x-frac(x^3, 6)+"..."}. Then {m:ln(1+u)=u-frac(u^2, 2)+frac(u^3, 3)-"..."}, and {m:u^4} starts at {m:x^4}, so stop there.</li><li>Put the whole series in for {m:u}. {m:u^2=(x-frac(x^3, 6))^2=x^2+"..."}, because every other product has a power above 3. In the same way {m:u^3=x^3+"..."}.</li><li>Collect: {m:x-frac(x^3, 6)-frac(x^2, 2)+frac(x^3, 3)}, and {m:-frac(1, 6)+frac(1, 3)=frac(1, 6)}.</li></ol>
+      <p>{m:ln(1+sin x)=x-frac(x^2, 2)+frac(x^3, 6)+"..."}</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -390,14 +396,14 @@
       </ul>
       <div class="solution"><p>{m:-frac((x^2)^2, 2!)=-frac(x^4, 2)}, so the coefficient is {m:-frac(1, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="2/3" data-mode="value">
-      <p class="qtext">Work out the coefficient of {m:x^3} in the series of {m:ln(1+x)-ln(1-x)}. Type it as a fraction.</p>
-      <ol class="ladder"><li>The {m:x^3} term of {m:ln(1+x)} is {m:frac(x^3, 3)}.</li><li>The {m:x^3} term of {m:ln(1-x)} is {m:-frac(x^3, 3)}.</li></ol>
+    <div class="q" data-answers="2/5" data-mode="value">
+      <p class="qtext">Work out the coefficient of {m:x^5} in the series of {m:ln(1+x)-ln(1-x)}. Type it as a fraction.</p>
+      <ol class="ladder"><li>The {m:x^5} term of {m:ln(1+x)} is {m:frac(x^5, 5)}.</li><li>The {m:x^5} term of {m:ln(1-x)} is {m:frac((-x)^5, 5)=-frac(x^5, 5)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/3">That uses the first series only. Taking away {m:ln(1-x)}, whose {m:x^3} term is {m:-frac(x^3, 3)}, adds another {m:frac(1, 3)}.</li>
-        <li data-if="0">The {m:x^2} terms cancel, but the {m:x^3} terms do not. They are {m:frac(1, 3)} and {m:-frac(1, 3)}, and taking the second away makes {m:frac(1, 3)+frac(1, 3)}.</li>
+        <li data-if="1/5">That uses the first series only. Taking away {m:ln(1-x)}, whose {m:x^5} term is {m:-frac(x^5, 5)}, adds another {m:frac(1, 5)}.</li>
+        <li data-if="0">The even powers cancel, but the odd powers do not. The {m:x^5} terms are {m:frac(1, 5)} and {m:-frac(1, 5)}, and taking the second away makes {m:frac(1, 5)+frac(1, 5)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 3)-(-frac(1, 3))=frac(2, 3)}.</p></div>
+      <div class="solution"><p>{m:frac(1, 5)-(-frac(1, 5))=frac(2, 5)}.</p></div>
     </div>
   </div>
 </section>
@@ -406,11 +412,12 @@
     <h2>4. Where the series can be trusted</h2>
     <p>A Maclaurin series is a copy of the function near {m:x=0}. Whether it is a good copy further out depends on the function.</p>
     <ul class="tick">
-      <li>{m:e^x}, {m:sin x} and {m:cos x}: the series equals the function for every {m:x}. The terms always shrink in the end, because {m:r!} grows faster than {m:x^r}.</li>
+      <li>{m:e^x}, {m:sin x} and {m:cos x}: the series equals the function for every {m:x}. In {m:e^x}, each term is the one before it times {m:frac(x, r)}. Once {m:r} is bigger than {m:x}, that multiplier is less than 1, so the terms shrink. For {m:x=10} the terms grow as far as {m:r=10}, and after that each one is smaller than the last.</li>
       <li>{m:ln(1+x)}: only for {m:-1<x<=1}. At {m:x=-1} the function is not defined, and for {m:x>1} the terms grow and the sum does not settle.</li>
       <li>{m:(1+x)^n}, when {m:n} is not a positive whole number: only for {m:abs(x)<1}.</li>
     </ul>
-    <p>When {m:x} is replaced by an expression {m:u}, the same condition applies to {m:u}. For {m:ln(1+3x)}, the condition is {m:-1<3x<=1}, so {m:-frac(1, 3)<x<=frac(1, 3)}. For {m:(1+2x)^(-1)} it is {m:abs(2x)<1}, so {m:abs(x)<frac(1, 2)}.</p>
+    <p>At {m:x=1} the series of {m:ln(1+x)} is {m:1-frac(1, 2)+frac(1, 3)-"..."}. The terms shrink and change sign in turn, so the running totals close in on one number, which is {m:ln 2}. So {m:x=1} is allowed. (For {m:(1+x)^n} the ends are left out, as on the binomial page.)</p>
+    <p>When {m:x} is replaced by an expression {m:u}, the same condition applies to {m:u}. For {m:ln(1+8x)}, the condition is {m:-1<8x<=1}, so {m:-frac(1, 8)<x<=frac(1, 8)}. For {m:(1+2x)^(-1)} it is {m:abs(2x)<1}, so {m:abs(x)<frac(1, 2)}.</p>
     <p>Inside its range, a series gives an estimate. Using more terms is better, and a smaller {m:x} is better. The first term you leave out gives a rough idea of how big the error is. Outside the range, no number of terms helps: the answers swing about, further and further from the true value.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:e^x}, {m:sin x} and {m:cos x}: every {m:x}. {m:ln(1+x)}: {m:-1<x<=1}. {m:(1+x)^n}: {m:abs(x)<1}. For a substitution, apply the condition to the whole expression that replaces {m:x}.</p>
@@ -451,7 +458,7 @@
         <li data-why="The ends are the wrong way round. At x = -1 the function ln(1 + x) = ln 0 is not defined, so -1 is out. At x = 1 the series gives 1 - 1/2 + 1/3 - 1/4 and so on, which does settle, so 1 is in.">{m:-1<=x<1}</li>
         <li data-why="ln(1 + x) is not even defined for x at or below -1, and for x above 1 the terms of the series grow. The series is true only between -1 and 1.">every value of {m:x}</li>
       </ul>
-      <ol class="ladder"><li>What is {m:ln(1+x)} when {m:x=-1}?</li><li>Try {m:x=2}: the terms are {m:2, -2, frac(8, 3), "..."}.</li></ol>
+      <ol class="ladder"><li>What is {m:ln(1+x)} when {m:x=-1}?</li><li>Try {m:x=3}: the terms are {m:3, -frac(9, 2), 9, "..."}.</li></ol>
       <div class="solution"><p>At {m:x=-1} the function is {m:ln 0}, which is undefined. Beyond {m:x=1} the series does not settle. At {m:x=1} it gives {m:ln 2}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -464,14 +471,14 @@
       <ol class="ladder"><li>Compare {m:x^r} with {m:r!} for large {m:r}.</li><li>Which grows faster?</li></ol>
       <div class="solution"><p>{m:r!} grows faster than {m:x^r} for any {m:x}, so the terms shrink to nothing and the series settles for every {m:x}.</p></div>
     </div>
-    <div class="q" data-answers="1/2" data-mode="value">
-      <p class="qtext">The series of {m:ln(1+2x)} is true for {m:-frac(1, 2)<x<=a}. Work out {m:a}. Type it as a fraction.</p>
-      <ol class="ladder"><li>Apply {m:-1<u<=1} with {m:u=2x}.</li><li>{m:2x<=1}.</li></ol>
+    <div class="q" data-answers="1/6" data-mode="value">
+      <p class="qtext">What is the largest value of {m:x} for which the series of {m:ln(1+6x)} is true? Type it as a fraction.</p>
+      <ol class="ladder"><li>Apply {m:-1<u<=1} with {m:u=6x}.</li><li>{m:6x<=1}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">That does not divide by 2. {m:2x<=1} gives {m:x<=frac(1, 2)}.</li>
-        <li data-if="2">That multiplies by 2 in place of dividing. {m:2x<=1} gives {m:x<=frac(1, 2)}.</li>
+        <li data-if="1">That is the end for {m:ln(1+x)}. Here {m:u=6x}, so {m:6x<=1}, which gives {m:x<=frac(1, 6)}.</li>
+        <li data-if="6">That multiplies by 6 in place of dividing. {m:6x<=1} gives {m:x<=frac(1, 6)}.</li>
       </ul>
-      <div class="solution"><p>{m:2x<=1} gives {m:x<=frac(1, 2)}, so {m:a=frac(1, 2)}.</p></div>
+      <div class="solution"><p>{m:-1<6x<=1} gives {m:-frac(1, 6)<x<=frac(1, 6)}. The end {m:x=frac(1, 6)} is in the range, so the largest value is {m:frac(1, 6)}.</p></div>
     </div>
     <div class="q" data-answers="1/4" data-mode="value">
       <p class="qtext">The series of {m:(1+4x)^(-1)} is true for {m:abs(x)<a}. Work out {m:a}. Type it as a fraction.</p>
@@ -501,14 +508,14 @@
       <div class="solution"><p>{m:0.3-frac(0.027, 6)=0.3-0.0045=0.2955}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Why can the series of {m:ln(1+x)} not be used with {m:x=2} to find {m:ln 3}?</p>
+      <p class="qtext">Why can the series of {m:ln(1+x)} not be used with {m:x=1.5} to find {m:ln 2.5}?</p>
       <ul class="options">
-        <li data-correct>{m:x=2} is outside {m:-1<x<=1}, so the series does not settle on {m:ln 3}</li>
-        <li data-why="ln 3 is defined, it is about 1.0986. The problem is that x = 2 is outside the range for which the series is true.">Because {m:ln 3} is not defined</li>
-        <li data-why="The series has infinitely many terms. The problem is that x = 2 is outside the range for which it is true, however many terms are used.">Because the series has only three terms</li>
+        <li data-correct>{m:x=1.5} is outside {m:-1<x<=1}, so the series does not settle on {m:ln 2.5}</li>
+        <li data-why="ln 2.5 is defined, it is about 0.9163. The problem is that x = 1.5 is outside the range for which the series is true.">Because {m:ln 2.5} is not defined</li>
+        <li data-why="The series has infinitely many terms. The problem is that x = 1.5 is outside the range for which it is true, however many terms are used.">Because the series has only three terms</li>
       </ul>
-      <ol class="ladder"><li>{m:ln 3=ln(1+2)}.</li><li>Is {m:2} in the range {m:-1<x<=1}?</li></ol>
-      <div class="solution"><p>{m:ln 3=ln(1+2)}, so {m:x=2}, which is outside the range. The running totals swing about and never settle.</p></div>
+      <ol class="ladder"><li>{m:ln 2.5=ln(1+1.5)}.</li><li>Is {m:1.5} in the range {m:-1<x<=1}?</li></ol>
+      <div class="solution"><p>{m:ln 2.5=ln(1+1.5)}, so {m:x=1.5}, which is outside the range. The running totals swing about and never settle.</p></div>
     </div>
     <div class="q" data-answers="0.0953" data-mode="value">
       <p class="qtext">Use the first three terms of the series of {m:ln(1+x)}, {m:x-frac(x^2, 2)+frac(x^3, 3)}, to estimate {m:ln 1.1}, to 4 decimal places. Type the number.</p>
@@ -524,7 +531,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. When the derivatives get awkward</h2>
-    <p>For {m:tan x} and {m:e^(sin x)} each derivative is longer than the last. For a function given only by a differential equation there is no formula to differentiate. The way through is to write the first derivative using the function itself, and then to differentiate that relationship again and again. At the end, put {m:x=0} and work up from {m:f(0)}.</p>
+    <p>For {m:tan x} and {m:e^(sin x)} each derivative is longer than the last. For a function given only by a differential equation (an equation that links {m:y} with its derivative; here {m:y'} means {m:frac(dy, dx)}) there is no formula to differentiate. The way through is to write the first derivative using the function itself, and then to differentiate that relationship again and again. At the end, put {m:x=0} and work up from {m:f(0)}.</p>
     <ol class="steps">
       <li>Write {m:f'(x)} using {m:f(x)}.</li>
       <li>Differentiate that, with the product and chain rules, to get {m:f''}. Then again for {m:f'''}.</li>
@@ -537,19 +544,19 @@
     <div class="worked">
       <h3>Worked example: tan x</h3>
       <p>Find the series of {m:tan x} up to and including the term in {m:x^3}.</p>
-      <ol class="steps"><li>Let {m:f=tan x}. Then {m:f'=sec^2 x=1+tan^2 x=1+f^2}.</li><li>Differentiate: {m:f''=2f*f'}.</li><li>Differentiate again, using the product rule: {m:f'''=2(f')^2+2f*f''}.</li><li>At {m:x=0}: {m:f(0)=0}, so {m:f'(0)=1+0=1}, {m:f''(0)=2*0*1=0} and {m:f'''(0)=2*1^2+0=2}.</li></ol>
+      <ol class="steps"><li>Let {m:f=tan x}. Then {m:f'=sec^2 x}. The identity {m:sec^2 x=1+tan^2 x} (A-level trigonometry) turns this into {m:f'=1+f^2}.</li><li>{m:f} is a function of {m:x}, so use the chain rule: the derivative of {m:f^2} is {m:2f} times the derivative of {m:f}. So {m:f''=2f*f'}. Check with {m:f=x^3}: {m:f^2=x^6} has derivative {m:6x^5}, and {m:2f*f'=2x^3*3x^2=6x^5}.</li><li>Differentiate again, using the product rule: {m:f'''=2(f')^2+2f*f''}.</li><li>At {m:x=0}: {m:f(0)=0}, so {m:f'(0)=1+0=1}, {m:f''(0)=2*0*1=0} and {m:f'''(0)=2*1^2+0=2}.</li></ol>
       <p>{m:tan x=0+x+0+frac(2, 3!)x^3+"..."=x+frac(1, 3)x^3+"..."}</p>
     </div>
     <div class="worked">
       <h3>Worked example: a differential equation</h3>
       <p>{m:y} satisfies {m:y'=x+y}, and {m:y=1} when {m:x=0}. Find the series of {m:y} up to and including the term in {m:x^3}.</p>
-      <ol class="steps"><li>{m:y'=x+y}, so at {m:x=0}: {m:y'(0)=0+1=1}.</li><li>Differentiate: {m:y''=1+y'}, so {m:y''(0)=1+1=2}.</li><li>Differentiate again: {m:y'''=y''}, so {m:y'''(0)=2}.</li></ol>
+      <ol class="steps"><li>{m:y'=x+y}, so at {m:x=0}: {m:y'(0)=0+1=1}.</li><li>Differentiate each side: {m:x} gives 1 and {m:y} gives {m:y'}, so {m:y''=1+y'} and {m:y''(0)=1+1=2}.</li><li>Differentiate again: {m:y'''=y''}, so {m:y'''(0)=2}.</li></ol>
       <p>{m:y=1+x+frac(2, 2!)x^2+frac(2, 3!)x^3+"..."=1+x+x^2+frac(1, 3)x^3+"..."}</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Find the series of {m:f(x)=e^(sin x)} up to and including the term in {m:x^3}. The relationships are {m:f'=cos x*f}, {m:f''=-sin x*f+cos x*f'} and {m:f'''=-cos x*f-2 sin x*f'+cos x*f''}.</p>
-      <ol class="steps"><li>{m:f(0)=e^0=1}, and {m:f'(0)=cos 0*f(0)=}<span class="blank" data-answers="1">___</span>.</li><li>{m:f''(0)=-sin 0*f(0)+cos 0*f'(0)=0+1=}<span class="blank" data-answers="1">___</span>.</li><li>{m:f'''(0)=-1*1-0+1*1=}<span class="blank" data-answers="0">___</span>.</li><li>{m:2! =}<span class="blank" data-answers="2">___</span>, so the coefficient of {m:x^2} is {m:frac(1, 2)}.</li></ol>
+      <p>Find the series of {m:f(x)=e^(sin x)} up to and including the term in {m:x^3}. By the chain rule, {m:f'=cos x*f}.</p>
+      <ol class="steps"><li>Product rule: {m:f''=-sin x*f+cos x*f'}.</li><li>Again, on each term: {m:-sin x*f} gives {m:-cos x*f-sin x*f'}, and {m:cos x*f'} gives {m:-sin x*f'+cos x*f''}. So {m:f'''=-cos x*f-2 sin x*f'+cos x*f''}.</li><li>{m:f(0)=e^0=1}, and {m:f'(0)=cos 0*f(0)=}<span class="blank" data-answers="1">___</span>.</li><li>{m:f''(0)=-sin 0*f(0)+cos 0*f'(0)=0+1=}<span class="blank" data-answers="1">___</span>.</li><li>{m:f'''(0)=-1*1-0+1*1=}<span class="blank" data-answers="0">___</span>.</li><li>{m:2! =}<span class="blank" data-answers="2">___</span>, so the coefficient of {m:x^2} is {m:frac(1, 2)}.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:f'(0)=1}, {m:f''(0)=1} and {m:f'''(0)=-1+1=0}. So {m:e^(sin x)=1+x+frac(x^2, 2)+0*x^3+"..."}, and the {m:x^3} term is missing.</p></details>
     </div>
   </div>
@@ -558,66 +565,74 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: awkward derivatives</h2>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">For {m:f=tan x}, {m:f'''=2(f')^2+2f*f''}. Given that {m:f(0)=0}, {m:f'(0)=1} and {m:f''(0)=0}, work out {m:f'''(0)}. Type only the number.</p>
-      <ol class="ladder"><li>Put the values in: {m:2*1^2+2*0*0}.</li><li>{m:2*1^2=2}.</li></ol>
+      <p class="qtext">{m:f(x)=e^(x^2)}, so {m:f'=2x*f}. The product rule gives {m:f''=2f+2x*f'}. Work out {m:f''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f(0)=e^0=1}, and {m:f'(0)=2*0*1=0}.</li><li>{m:f''(0)=2*1+2*0*0}.</li></ol>
       <ul class="wrong">
-        <li data-if="0">That drops the first term. {m:2(f')^2=2*1^2=2} is not zero, and only the second term, {m:2f*f''}, is.</li>
-        <li data-if="1">That drops the 2 in {m:2(f')^2+2f*f''}. With it, at {m:x=0} you get {m:2*1^2+0=2}.</li>
+        <li data-if="0">That drops the first term. {m:2f(0)=2*1=2} is not zero; only {m:2x*f'} is zero at {m:x=0}.</li>
+        <li data-if="1">That is {m:f(0)}. Put it into {m:f''=2f+2x*f'}: {m:2*1+0=2}.</li>
       </ul>
-      <div class="solution"><p>{m:f'''(0)=2*1^2+2*0*0=2}.</p></div>
-    </div>
-    <div class="q" data-answers="1/3" data-mode="value">
-      <p class="qtext">Given {m:f(0)=0}, {m:f'(0)=1}, {m:f''(0)=0} and {m:f'''(0)=2} for {m:f=tan x}, work out the coefficient of {m:x^3}. Type it as a fraction.</p>
-      <ol class="ladder"><li>The coefficient is {m:frac(f'''(0), 3!)}.</li><li>{m:frac(2, 6)}.</li></ol>
-      <ul class="wrong">
-        <li data-if="2">That is {m:f'''(0)} on its own. Divide by {m:3! =6}.</li>
-        <li data-if="1/6">That uses 1 in place of {m:f'''(0)=2}. The coefficient is {m:frac(2, 6)}.</li>
-      </ul>
-      <div class="solution"><p>{m:frac(2, 3!)=frac(2, 6)=frac(1, 3)}.</p></div>
-    </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:y'=x+y} and {m:y=1} when {m:x=0}. Differentiating gives {m:y''=1+y'}. Work out {m:y''(0)}. Type only the number.</p>
-      <ol class="ladder"><li>First find {m:y'(0)=0+1}.</li><li>Then {m:y''(0)=1+y'(0)}.</li></ol>
-      <ul class="wrong">
-        <li data-if="1">That is {m:y'(0)}. Put it into {m:y''=1+y'}: {m:1+1=2}.</li>
-      </ul>
-      <div class="solution"><p>{m:y'(0)=0+1=1}, so {m:y''(0)=1+1=2}.</p></div>
+      <div class="solution"><p>{m:f(0)=1} and {m:f'(0)=0}, so {m:f''(0)=2*1+2*0*0=2}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">{m:y'=x+y}, {m:y=1} when {m:x=0}, and {m:y''(0)=2}. Work out the coefficient of {m:x^2} in the series of {m:y}. Type only the number.</p>
+      <p class="qtext">For {m:f(x)=e^(x^2)}, {m:f''(0)=2}. Work out the coefficient of {m:x^2} in its series. Type only the number.</p>
+      <ol class="ladder"><li>The coefficient is {m:frac(f''(0), 2!)}.</li><li>{m:2! =2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:f''(0)} on its own. Divide by {m:2! =2}.</li>
+        <li data-if="4">That multiplies by {m:2!}. The series divides by the factorial: {m:frac(2, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2, 2!)=1}. This agrees with replacing {m:x} by {m:x^2} in the series of {m:e^x}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">{m:y'=x-y} and {m:y=2} when {m:x=0}. Work out {m:y'(0)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=0} and {m:y=2} into {m:y'=x-y}.</li><li>{m:0-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:y(0)}. {m:y'(0)=0-y(0)=0-2=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:y'(0)=0-2=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Differentiate {m:y'=x-y} to get {m:y''}, and work out {m:y''(0)}, given {m:y(0)=2} and {m:y'(0)=-2}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate each side: {m:x} gives 1 and {m:y} gives {m:y'}.</li><li>{m:y''=1-y'}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That has {m:y''=1+y'}. The derivative of {m:-y} is {m:-y'}, so {m:y''=1-y'=1-(-2)=3}.</li>
+        <li data-if="1">That drops the derivative of {m:-y}. Differentiating {m:x-y} gives {m:1-y'}, not 1.</li>
+      </ul>
+      <div class="solution"><p>{m:y''=1-y'}, so {m:y''(0)=1-(-2)=3}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">For the same {m:y}, {m:y''(0)=3}. Work out the coefficient of {m:x^2} in the series of {m:y}. Type it as a fraction.</p>
       <ol class="ladder"><li>The coefficient is {m:frac(y''(0), 2!)}.</li><li>{m:2! =2}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That is {m:y''(0)} on its own. Divide by {m:2! =2}.</li>
-        <li data-if="1/2">That has divided twice. The coefficient is {m:frac(2, 2)=1}.</li>
+        <li data-if="3">That is {m:y''(0)} on its own. Divide by {m:2! =2}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(2, 2!)=1}.</p></div>
+      <div class="solution"><p>{m:frac(3, 2!)=frac(3, 2)}. So far the series is {m:y=2-2x+frac(3, 2)x^2+"..."}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">What is the derivative of {m:f(x)=e^(sin x)}?</p>
+      <p class="qtext">What is {m:f'} for {m:f(x)=e^(tan x)}, written using {m:f}?</p>
       <ul class="options">
-        <li data-correct>{m:cos x*e^(sin x)}</li>
-        <li data-why="That leaves out the chain rule. The derivative of e to the u is e to the u times the derivative of u, and here u = sin x has derivative cos x.">{m:e^(sin x)}</li>
-        <li data-why="The derivative of sin x is cos x, not sin x. The chain rule gives cos x times e to the sin x.">{m:sin x*e^(sin x)}</li>
+        <li data-correct>{m:f'=sec^2 x*f}</li>
+        <li data-why="That leaves out the chain rule. The derivative of e to the u is e to the u times the derivative of u, and here u = tan x has derivative sec squared x.">{m:f'=f}</li>
+        <li data-why="The derivative of tan x is sec squared x, not tan x. The chain rule gives sec squared x times f.">{m:f'=tan x*f}</li>
       </ul>
-      <ol class="ladder"><li>The chain rule: {m:frac(d, dx)e^u=e^u*frac(du, dx)}.</li><li>Here {m:u=sin x}.</li></ol>
-      <div class="solution"><p>{m:u=sin x} has {m:frac(du, dx)=cos x}, so {m:f'(x)=cos x*e^(sin x)=cos x*f(x)}.</p></div>
+      <ol class="ladder"><li>The chain rule: {m:frac(d, dx)e^u=e^u*frac(du, dx)}.</li><li>Here {m:u=tan x}, and {m:frac(d, dx)tan x=sec^2 x}.</li></ol>
+      <div class="solution"><p>{m:f'=sec^2 x*e^(tan x)=sec^2 x*f}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">For {m:f(x)=e^(2 sin x)}, {m:f'=2 cos x*f}. Differentiate this with the product rule to get {m:f''}, then work out {m:f''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f''=-2 sin x*f+2 cos x*f'}.</li><li>{m:f(0)=1} and {m:f'(0)=2 cos 0*1=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:f'(0)}. Put it into {m:f''=-2 sin x*f+2 cos x*f'}: {m:0+2*1*2=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:f''=-2 sin x*f+2 cos x*f'}. At {m:x=0}: {m:f(0)=1}, {m:f'(0)=2}, so {m:f''(0)=-2*0*1+2*1*2=4}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">For {m:f=e^(sin x)}, {m:f''=-sin x*f+cos x*f'}. Given {m:f(0)=1} and {m:f'(0)=1}, work out {m:f''(0)}. Type only the number.</p>
-      <ol class="ladder"><li>{m:sin 0=0} and {m:cos 0=1}.</li><li>{m:-0*1+1*1}.</li></ol>
+      <p class="qtext">Use {m:e^u=1+u+frac(u^2, 2)+frac(u^3, 6)} with {m:u=2 sin x=2x-frac(x^3, 3)} to work out the coefficient of {m:x^3} in the series of {m:e^(2 sin x)}. Type it as a fraction or a whole number.</p>
+      <ol class="ladder"><li>{m:u} gives {m:-frac(x^3, 3)}, and {m:frac(u^3, 6)} gives {m:frac((2x)^3, 6)=frac(4, 3)x^3}.</li><li>{m:u^2=4x^2+"..."} has no {m:x^3} term.</li></ol>
       <ul class="wrong">
-        <li data-if="0">That drops the second term. {m:cos 0*f'(0)=1*1=1}, and {m:-sin 0*f(0)=0}.</li>
+        <li data-if="4/3">That has only the term from {m:frac(u^3, 6)}. The term from {m:u} itself is {m:-frac(x^3, 3)}.</li>
+        <li data-if="-1/3">That has only the term from {m:u}. Add the term from {m:frac(u^3, 6)}, which is {m:frac(4, 3)x^3}.</li>
       </ul>
-      <div class="solution"><p>{m:f''(0)=-0*1+1*1=1}.</p></div>
-    </div>
-    <div class="q" data-answers="0" data-mode="value">
-      <p class="qtext">Use {m:e^u=1+u+frac(u^2, 2)+frac(u^3, 6)} with {m:u=sin x=x-frac(x^3, 6)} to work out the coefficient of {m:x^3} in the series of {m:e^(sin x)}. Type it as a fraction or a whole number.</p>
-      <ol class="ladder"><li>{m:u} gives {m:-frac(x^3, 6)}, and {m:frac(u^3, 6)} gives {m:frac(x^3, 6)}.</li><li>{m:u^2} has no {m:x^3} term.</li></ol>
-      <ul class="wrong">
-        <li data-if="1/6">That has only the term from {m:frac(u^3, 6)}. The term from {m:u} itself is {m:-frac(x^3, 6)}.</li>
-        <li data-if="-1/6">That has only the term from {m:u}. The term from {m:frac(u^3, 6)=frac(x^3, 6)} cancels it.</li>
-      </ul>
-      <div class="solution"><p>{m:u^2=x^2+"..."} has no {m:x^3} term, so the {m:x^3} terms are {m:-frac(1, 6)+frac(1, 6)=0}. This agrees with {m:f'''(0)=0}.</p></div>
+      <div class="solution"><p>{m:u^2=4x^2+"..."} has no {m:x^3} term, so the {m:x^3} terms are {m:-frac(1, 3)+frac(4, 3)=1}.</p></div>
     </div>
   </div>
 </section>
@@ -678,14 +693,14 @@
       </ul>
       <div class="solution"><p>{m:frac(a^2, 2)=18} gives {m:a^2=36}, and {m:a>0}, so {m:a=6}.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">The coefficient of {m:x^2} in the series of {m:ln(1+a*x)}, where {m:a>0}, is {m:-8}. Find {m:a}. Type only the number.</p>
-      <ol class="ladder"><li>The {m:x^2} term is {m:-frac((a*x)^2, 2)=-frac(a^2, 2)x^2}.</li><li>{m:frac(a^2, 2)=8}.</li></ol>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The coefficient of {m:x^2} in the series of {m:ln(1+a*x)}, where {m:a>0}, is {m:-frac(25, 2)}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>The {m:x^2} term is {m:-frac((a*x)^2, 2)=-frac(a^2, 2)x^2}.</li><li>{m:frac(a^2, 2)=frac(25, 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="16">That is {m:a^2}. Take the square root: {m:a=sqrt(16)=4}.</li>
-        <li data-if="8">That is the size of the coefficient. The coefficient is {m:-frac(a^2, 2)}, so {m:a^2=16} and {m:a=4}.</li>
+        <li data-if="25">That is {m:a^2}. Take the square root: {m:a=sqrt(25)=5}.</li>
+        <li data-if="25/2">That is the size of the coefficient. The coefficient is {m:-frac(a^2, 2)}, so {m:a^2=25} and {m:a=5}.</li>
       </ul>
-      <div class="solution"><p>{m:-frac(a^2, 2)=-8} gives {m:a^2=16}, and {m:a>0}, so {m:a=4}.</p></div>
+      <div class="solution"><p>{m:-frac(a^2, 2)=-frac(25, 2)} gives {m:a^2=25}, and {m:a>0}, so {m:a=5}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The series {m:1-frac(x^2, 2)+frac(x^4, 24)-"..."} is the series of which function?</p>
@@ -698,13 +713,12 @@
       <div class="solution"><p>The {m:x^4} coefficient is {m:frac(1, 4!)=frac(1, 24)}, the same as in {m:cos x}. For {m:e^(-x^2/2)} it would be {m:frac(1, 8)}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">The sum {m:1-frac(1, 2)+frac(1, 3)-frac(1, 4)+"..."} equals {m:ln k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Compare with the series of {m:ln(1+x)}.</li><li>Put {m:x=1}.</li></ol>
+      <p class="qtext">The sum {m:1+2+frac(2^2, 2!)+frac(2^3, 3!)+"..."} equals {m:e^k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Compare with {m:e^x=1+x+frac(x^2, 2!)+frac(x^3, 3!)+"..."}.</li><li>The second term is {m:x}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">That is {m:x}. The function is {m:ln(1+x)}, so {m:k=1+x=1+1=2}.</li>
-        <li data-if="1/2">That is the second term of the sum, not {m:k}. The sum is {m:ln(1+1)}, so {m:k=2}.</li>
+        <li data-if="1">With {m:x=1} the series of {m:e^x} is {m:1+1+frac(1, 2!)+"..."}. Here the second term is 2, so {m:x=2}.</li>
       </ul>
-      <div class="solution"><p>With {m:x=1} the series of {m:ln(1+x)} is the sum, so it is {m:ln(1+1)=ln 2} and {m:k=2}.</p></div>
+      <div class="solution"><p>With {m:x=2} the series of {m:e^x} is the sum, which is true for every {m:x}, so the sum is {m:e^2} and {m:k=2}.</p></div>
     </div>
   </div>
 </section>
@@ -713,14 +727,14 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ana says:</b> &ldquo;{m:f(x)=e^(2x)} has {m:f'''(0)=8}, so the coefficient of {m:x^3} in its series is 8.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Ana says:</b> &ldquo;{m:f(x)=e^(5x)} has {m:f''(0)=25}, so the coefficient of {m:x^2} in its series is 25.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>She forgot to divide by {m:3! =6}. The coefficient is {m:frac(8, 6)=frac(4, 3)}</li>
-        <li data-why="The coefficient is the derivative at 0 divided by r factorial. Without the division the series would not copy the function: the x cubed term would be six times too big.">Nothing: the coefficient of {m:x^r} is the {m:r}th derivative at 0</li>
-        <li data-why="The factorial goes in the denominator. Differentiating x cubed three times brings out 3 factorial, so the coefficient is the derivative divided by 3 factorial.">She should have multiplied by {m:3! =6}, to get 48</li>
+        <li data-correct>She forgot to divide by {m:2! =2}. The coefficient is {m:frac(25, 2)}</li>
+        <li data-why="The coefficient is the derivative at 0 divided by r factorial. Without the division the series would not copy the function: the x squared term would be twice too big.">Nothing: the coefficient of {m:x^r} is the {m:r}th derivative at 0</li>
+        <li data-why="The factorial goes in the denominator. Differentiating x squared twice brings out 2 factorial, so the coefficient is the derivative divided by 2 factorial.">She should have multiplied by {m:2! =2}, to get 50</li>
       </ul>
-      <ol class="ladder"><li>The coefficient is {m:frac(f^((3))(0), 3!)}.</li><li>What is {m:3! }?</li></ol>
-      <div class="solution"><p>The coefficient is {m:frac(f'''(0), 3!)=frac(8, 6)=frac(4, 3)}.</p></div>
+      <ol class="ladder"><li>The coefficient is {m:frac(f''(0), 2!)}.</li><li>What is {m:2! }?</li></ol>
+      <div class="solution"><p>The coefficient is {m:frac(f''(0), 2!)=frac(25, 2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> &ldquo;The series of {m:sin x} is {m:x+frac(x^3, 3!)+frac(x^5, 5!)+"..."}, because every coefficient is {m:frac(1, r!)}, which is positive.&rdquo; What went wrong?</p>
@@ -733,34 +747,34 @@
       <div class="solution"><p>{m:f'''(0)=-cos 0=-1}, so the {m:x^3} term is {m:-frac(x^3, 6)}. The signs alternate: {m:x-frac(x^3, 3!)+frac(x^5, 5!)-"..."}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cara says:</b> &ldquo;The series {m:x-frac(x^2, 2)+frac(x^3, 3)-"..."} with {m:x=3} gives {m:ln 4}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Cara says:</b> &ldquo;The series {m:x-frac(x^2, 2)+frac(x^3, 3)-"..."} with {m:x=5} gives {m:ln 6}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:x=3} is outside {m:-1<x<=1}, so the series does not settle on {m:ln 4}</li>
-        <li data-why="ln(1 + x) with x = 3 does give ln 4, so the choice of x is right. The problem is that 3 is outside the range for which the series is true.">She needed {m:x=4}</li>
-        <li data-why="No number of terms helps. For x = 3 the terms grow, so the running totals swing about and never settle.">She needed more terms</li>
+        <li data-correct>{m:x=5} is outside {m:-1<x<=1}, so the series does not settle on {m:ln 6}</li>
+        <li data-why="ln(1 + x) with x = 5 does give ln 6, so the choice of x is right. The problem is that 5 is outside the range for which the series is true.">She needed {m:x=6}</li>
+        <li data-why="No number of terms helps. For x = 5 the terms grow, so the running totals swing about and never settle.">She needed more terms</li>
       </ul>
-      <ol class="ladder"><li>{m:ln 4=ln(1+3)}.</li><li>What is the range of {m:x} for the series of {m:ln(1+x)}?</li></ol>
-      <div class="solution"><p>{m:x=3} is not in {m:-1<x<=1}. The terms are {m:3, -frac(9, 2), 9, "..."}, which grow.</p></div>
+      <ol class="ladder"><li>{m:ln 6=ln(1+5)}.</li><li>What is the range of {m:x} for the series of {m:ln(1+x)}?</li></ol>
+      <div class="solution"><p>{m:x=5} is not in {m:-1<x<=1}. The terms are {m:5, -frac(25, 2), frac(125, 3), "..."}, which grow.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dev says:</b> &ldquo;The series of {m:e^(2x)} is {m:2(1+x+frac(x^2, 2)+"...")}, because the 2 doubles the function.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Dev says:</b> &ldquo;The series of {m:e^(3x)} is {m:3(1+x+frac(x^2, 2)+"...")}, because the 3 multiplies the function by 3.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:x} must be replaced by {m:2x} in the series: {m:1+2x+2x^2+"..."}. The 2 is in the exponent, so it does not multiply the whole function</li>
-        <li data-why="e to the 2x is not twice e to the x. At x = 0 the first is 1 and the second is 2.">Nothing: the 2 makes {m:e^(2x)} twice {m:e^x}</li>
-        <li data-why="Squaring the terms is not what the 2 in the exponent does. The 2 multiplies x, so x is replaced by 2x.">He should have squared each term of the series of {m:e^x}</li>
+        <li data-correct>{m:x} must be replaced by {m:3x} in the series: {m:1+3x+frac(9, 2)x^2+"..."}. The 3 is in the exponent, so it does not multiply the whole function</li>
+        <li data-why="e to the 3x is not three times e to the x. At x = 0 the first is 1 and the second is 3.">Nothing: the 3 makes {m:e^(3x)} three times {m:e^x}</li>
+        <li data-why="Cubing the terms is not what the 3 in the exponent does. The 3 multiplies x, so x is replaced by 3x.">He should have cubed each term of the series of {m:e^x}</li>
       </ul>
-      <ol class="ladder"><li>What is {m:e^(2*0)}?</li><li>The exponent {m:x} becomes {m:2x}.</li></ol>
-      <div class="solution"><p>At {m:x=0}, {m:e^(2x)=1} but {m:2(1+0)=2}, so Dev&rsquo;s series is wrong. Replacing {m:x} by {m:2x} gives {m:1+2x+frac((2x)^2, 2)+"..."=1+2x+2x^2+"..."}.</p></div>
+      <ol class="ladder"><li>What is {m:e^(3*0)}?</li><li>The exponent {m:x} becomes {m:3x}.</li></ol>
+      <div class="solution"><p>At {m:x=0}, {m:e^(3x)=1} but {m:3(1+0)=3}, so Dev&rsquo;s series is wrong. Replacing {m:x} by {m:3x} gives {m:1+3x+frac((3x)^2, 2)+"..."=1+3x+frac(9, 2)x^2+"..."}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> &ldquo;In the series of {m:e^x sin x} the {m:x^3} term is {m:frac(x^3, 6)*(-frac(x^3, 6))=-frac(x^6, 36)}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Eve says:</b> &ldquo;In the series of {m:e^(-x) sin x} the {m:x^3} term is {m:(-frac(x^3, 6))*(-frac(x^3, 6))=frac(x^6, 36)}.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>She multiplied the two {m:x^3} terms, which makes {m:x^6}. The {m:x^3} term needs every pair of powers adding to 3: {m:frac(x^2, 2)*x} and {m:1*(-frac(x^3, 6))}</li>
         <li data-why="Multiplying x cubed by x cubed gives x to the 6, not x cubed. To get x cubed you need powers that add to 3, such as 2 and 1, or 0 and 3.">Nothing: the {m:x^3} terms multiply</li>
-        <li data-why="That uses only one pair. The x cubed term of a product comes from every pair whose powers add to 3, including 2 and 1, and 0 and 3.">She should have added the two {m:x^3} terms, {m:frac(x^3, 6)-frac(x^3, 6)}</li>
+        <li data-why="That uses only one pair. The x cubed term of a product comes from every pair whose powers add to 3, including 2 and 1, and 0 and 3.">She should have added the two {m:x^3} terms, {m:-frac(x^3, 6)-frac(x^3, 6)}</li>
       </ul>
       <ol class="ladder"><li>Which powers add up to 3?</li><li>Pairs: {m:0} and {m:3}, {m:1} and {m:2}, {m:2} and {m:1}, {m:3} and {m:0}.</li></ol>
-      <div class="solution"><p>{m:sin x} has no {m:x^0} or {m:x^2} term, so the pairs are {m:frac(x^2, 2)*x} and {m:1*(-frac(x^3, 6))}. They make {m:frac(1, 2)-frac(1, 6)=frac(1, 3)}.</p></div>
+      <div class="solution"><p>{m:e^(-x)=1-x+frac(x^2, 2)-frac(x^3, 6)+"..."}. {m:sin x} has no {m:x^0} or {m:x^2} term, so the pairs are {m:frac(x^2, 2)*x} and {m:1*(-frac(x^3, 6))}. They make {m:frac(1, 2)-frac(1, 6)=frac(1, 3)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Finn says:</b> &ldquo;{m:f(x)=sqrt(x)} has {m:f'(x)=frac(1, 2*sqrt(x))}, which is undefined at 0, so I will take the coefficient of {m:x} to be 0.&rdquo; What went wrong?</p>
@@ -786,23 +800,23 @@
       </ul>
       <div class="solution"><p>{m:frac((-3x)^2, 2!)=frac(9x^2, 2)}, so the coefficient is {m:frac(9, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="2/3" data-mode="value">
-      <p class="qtext">Work out the coefficient of {m:x^4} in the series of {m:cos 2x}. Type it as a fraction.</p>
-      <ol class="ladder"><li>The {m:x^4} term of {m:cos x} is {m:frac(x^4, 4!)}.</li><li>{m:(2x)^4=16x^4}.</li></ol>
+    <div class="q" data-answers="27/8" data-mode="value">
+      <p class="qtext">Work out the coefficient of {m:x^4} in the series of {m:cos 3x}. Type it as a fraction.</p>
+      <ol class="ladder"><li>The {m:x^4} term of {m:cos x} is {m:frac(x^4, 4!)}.</li><li>{m:(3x)^4=81x^4}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/6">That uses {m:2^2=4} in place of {m:2^4=16}. {m:(2x)^4=16x^4}, so the coefficient is {m:frac(16, 24)}.</li>
-        <li data-if="-2/3">That has the wrong sign. The {m:x^4} term of {m:cos x} is positive, and it stays positive.</li>
+        <li data-if="3/8">That uses {m:3^2=9} in place of {m:3^4=81}. {m:(3x)^4=81x^4}, so the coefficient is {m:frac(81, 24)}.</li>
+        <li data-if="-27/8">That has the wrong sign. The {m:x^4} term of {m:cos x} is positive, and it stays positive.</li>
       </ul>
-      <div class="solution"><p>{m:frac((2x)^4, 4!)=frac(16x^4, 24)=frac(2, 3)x^4}.</p></div>
+      <div class="solution"><p>{m:frac((3x)^4, 4!)=frac(81x^4, 24)=frac(27, 8)x^4}.</p></div>
     </div>
-    <div class="q" data-answers="-5/16" data-mode="value">
-      <p class="qtext">Work out the coefficient of {m:x^3} in the series of {m:(1+x)^(-1/2)}. Type it as a fraction.</p>
-      <ol class="ladder"><li>The coefficient is {m:frac(n(n-1)(n-2), 3!)} with {m:n=-frac(1, 2)}.</li><li>{m:(-frac(1, 2))(-frac(3, 2))(-frac(5, 2))=-frac(15, 8)}.</li></ol>
+    <div class="q" data-answers="-35/16" data-mode="value">
+      <p class="qtext">Work out the coefficient of {m:x^3} in the series of {m:(1+x)^(-3/2)}. Type it as a fraction.</p>
+      <ol class="ladder"><li>The coefficient is {m:frac(n(n-1)(n-2), 3!)} with {m:n=-frac(3, 2)}.</li><li>{m:(-frac(3, 2))(-frac(5, 2))(-frac(7, 2))=-frac(105, 8)}.</li></ol>
       <ul class="wrong">
-        <li data-if="5/16">That has the wrong sign. All three factors are negative, so their product is negative.</li>
-        <li data-if="-15/8">That is the numerator of the fraction only. Divide by {m:3! =6}: {m:-frac(15, 8)/6=-frac(5, 16)}.</li>
+        <li data-if="35/16">That has the wrong sign. All three factors are negative, so their product is negative.</li>
+        <li data-if="-105/8">That is the numerator of the fraction only. Divide by {m:3! =6}: {m:-frac(105, 8)/6=-frac(35, 16)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(-15/8, 6)=-frac(15, 48)=-frac(5, 16)}.</p></div>
+      <div class="solution"><p>{m:frac(-105/8, 6)=-frac(105, 48)=-frac(35, 16)}.</p></div>
     </div>
     <div class="q" data-answers="1/3" data-mode="value">
       <p class="qtext">Work out the coefficient of {m:x^3} in the series of {m:e^x ln(1+x)}. Type it as a fraction.</p>
@@ -832,14 +846,14 @@
       <div class="solution"><p>{m:abs(5x)<1} gives {m:abs(x)<frac(1, 5)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is the general term of the series of {m:sin x}?</p>
+      <p class="qtext">Which is the general term of the series of {m:sin 2x}?</p>
       <ul class="options">
-        <li data-correct>{m:frac((-1)^r*x^(2r+1), (2r+1)!)}</li>
-        <li data-why="That is the general term of cos x, with even powers. The series of sin x has only odd powers, so the power is 2r + 1.">{m:frac((-1)^r*x^(2r), (2r)!)}</li>
-        <li data-why="The power and the factorial go together. For x cubed the factorial is 3 factorial, so the power is 2r + 1 and the factorial is (2r + 1) factorial.">{m:frac((-1)^r*x^(2r+1), (2r)!)}</li>
+        <li data-correct>{m:frac((-1)^r*2^(2r+1)*x^(2r+1), (2r+1)!)}</li>
+        <li data-why="That is the general term of sin x. Replacing x by 2x puts the whole of 2x to the power 2r + 1, so a factor 2 to the power 2r + 1 appears.">{m:frac((-1)^r*x^(2r+1), (2r+1)!)}</li>
+        <li data-why="The 2 is raised to the same power as x. (2x) to the power 2r + 1 is 2 to the power 2r + 1 times x to the power 2r + 1, not 2 times it.">{m:frac((-1)^r*2*x^(2r+1), (2r+1)!)}</li>
       </ul>
-      <ol class="ladder"><li>The powers are 1, 3, 5, so {m:2r+1}.</li><li>The denominator matches the power.</li></ol>
-      <div class="solution"><p>The terms are {m:x^1/1!, -x^3/3!, x^5/5!}: power {m:2r+1}, denominator {m:(2r+1)!}, sign {m:(-1)^r}.</p></div>
+      <ol class="ladder"><li>Replace {m:x} by {m:2x} in {m:frac((-1)^r*x^(2r+1), (2r+1)!)}.</li><li>{m:(2x)^(2r+1)=2^(2r+1)*x^(2r+1)}.</li></ol>
+      <div class="solution"><p>{m:frac((-1)^r*(2x)^(2r+1), (2r+1)!)=frac((-1)^r*2^(2r+1)*x^(2r+1), (2r+1)!)}. For {m:r=1} it gives {m:-frac(8x^3, 6)}.</p></div>
     </div>
     <div class="q" data-answers="0.309" data-mode="value">
       <p class="qtext">Use the first two terms of the series of {m:tan x}, {m:x+frac(x^3, 3)}, to estimate {m:tan 0.3}, to 3 decimal places. Type the number.</p>
@@ -850,14 +864,14 @@
       </ul>
       <div class="solution"><p>{m:0.3+frac(0.027, 3)=0.3+0.009=0.309}.</p></div>
     </div>
-    <div class="q" data-answers="-1/9" data-mode="value">
-      <p class="qtext">{m:f(x)=(1+x)^(1/3)} has {m:f''(x)=-frac(2, 9)(1+x)^(-5/3)}. Work out the coefficient of {m:x^2} in the series. Type it as a fraction.</p>
-      <ol class="ladder"><li>The coefficient is {m:frac(f''(0), 2!)}.</li><li>{m:f''(0)=-frac(2, 9)}.</li></ol>
+    <div class="q" data-answers="-3/32" data-mode="value">
+      <p class="qtext">{m:f(x)=(1+x)^(1/4)} has {m:f''(x)=-frac(3, 16)(1+x)^(-7/4)}. Work out the coefficient of {m:x^2} in the series. Type it as a fraction.</p>
+      <ol class="ladder"><li>The coefficient is {m:frac(f''(0), 2!)}.</li><li>{m:f''(0)=-frac(3, 16)}.</li></ol>
       <ul class="wrong">
-        <li data-if="-2/9">That is {m:f''(0)} on its own. Divide by {m:2! =2}.</li>
-        <li data-if="1/9">That has the wrong sign. {m:f''(0)=-frac(2, 9)} is negative.</li>
+        <li data-if="-3/16">That is {m:f''(0)} on its own. Divide by {m:2! =2}.</li>
+        <li data-if="3/32">That has the wrong sign. {m:f''(0)=-frac(3, 16)} is negative.</li>
       </ul>
-      <div class="solution"><p>{m:frac(-2/9, 2)=-frac(1, 9)}. This agrees with {m:frac(n(n-1), 2!)=frac((1/3)(-2/3), 2)}.</p></div>
+      <div class="solution"><p>{m:frac(-3/16, 2)=-frac(3, 32)}. This agrees with {m:frac(n(n-1), 2!)=frac((1/4)(-3/4), 2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">For which values of {m:x} is the series of {m:e^(-x)} true?</p>
@@ -889,42 +903,42 @@
       <ol class="ladder"><li>You have {m:f''(0)=-4} from part (a).</li><li>Find {m:f'''(x)} and put in {m:x=0}.</li><li>The series is {m:f(0)+f'(0)x+frac(f''(0), 2!)x^2+frac(f'''(0), 3!)x^3}.</li></ol>
       <div class="solution"><p>{m:f(0)=ln 1=0}, {m:f'(0)=2}, {m:f''(0)=-4}. Then {m:f'''(x)=16(1+2x)^(-3)}, so {m:f'''(0)=16}. The series is {m:0+2x+frac(-4, 2)x^2+frac(16, 6)x^3=2x-2x^2+frac(8, 3)x^3}.</p><ul class="markscheme"><li><b>B1</b> for {m:f(0)=0} and {m:f'(0)=2}</li><li><b>M1</b> for using {m:f(0)+f'(0)x+frac(f''(0), 2!)x^2+frac(f'''(0), 3!)x^3}</li><li><b>A1</b> for {m:f'''(0)=16}</li><li><b>A1</b> for {m:2x-2x^2+frac(8, 3)x^3}</li></ul></div>
     </div>
-    <div class="q" data-answers="1/2" data-mode="value" data-marks="1">
-      <p class="qtext"><b>(c)</b> [1 mark] The series in (b) is true for {m:-frac(1, 2)<x<=a}. Work out {m:a}. Type it as a fraction.</p>
+    <div class="q" data-answers="-1/2" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] The series in (b) is true for {m:b<x<=a}. Work out {m:b}. Type it as a fraction.</p>
       <ol class="ladder"><li>The condition is {m:-1<2x<=1}.</li><li>Divide by 2.</li></ol>
       <ul class="wrong">
-        <li data-if="1">That does not divide by 2. {m:2x<=1} gives {m:x<=frac(1, 2)}.</li>
-        <li data-if="2">That multiplies by 2 in place of dividing. {m:2x<=1} gives {m:x<=frac(1, 2)}.</li>
+        <li data-if="-1">That does not divide by 2. {m:-1<2x} gives {m:x>-frac(1, 2)}.</li>
+        <li data-if="-2">That multiplies by 2 in place of dividing. {m:-1<2x} gives {m:x>-frac(1, 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:2x<=1} gives {m:x<=frac(1, 2)}.</p><ul class="markscheme"><li><b>B1</b> for {m:a=frac(1, 2)}</li></ul></div>
+      <div class="solution"><p>{m:-1<2x<=1} gives {m:-frac(1, 2)<x<=frac(1, 2)}, so {m:b=-frac(1, 2)} (and {m:a=frac(1, 2)}).</p><ul class="markscheme"><li><b>B1</b> for {m:b=-frac(1, 2)}</li></ul></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Work out the coefficient of {m:x^2} in the series of {m:e^(2x)}. Type only the number.</p>
-      <ol class="ladder"><li>Replace {m:x} by {m:2x} in {m:frac(x^2, 2!)}.</li><li>{m:(2x)^2=4x^2}.</li></ol>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Work out the coefficient of {m:x^2} in the series of {m:e^(4x)}. Type only the number.</p>
+      <ol class="ladder"><li>Replace {m:x} by {m:4x} in {m:frac(x^2, 2!)}.</li><li>{m:(4x)^2=16x^2}.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That forgets to divide by {m:2! =2}. {m:frac(4x^2, 2)=2x^2}.</li>
-        <li data-if="1/2">That is the coefficient in {m:e^x}. Replace {m:x} by {m:2x}, so {m:(2x)^2=4x^2}.</li>
+        <li data-if="16">That forgets to divide by {m:2! =2}. {m:frac(16x^2, 2)=8x^2}.</li>
+        <li data-if="1/2">That is the coefficient in {m:e^x}. Replace {m:x} by {m:4x}, so {m:(4x)^2=16x^2}.</li>
       </ul>
-      <div class="solution"><p>{m:frac((2x)^2, 2!)=2x^2}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac((2x)^2, 2!)}</li><li><b>A1</b> for 2</li></ul></div>
+      <div class="solution"><p>{m:frac((4x)^2, 2!)=8x^2}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac((4x)^2, 2!)}</li><li><b>A1</b> for 8</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] <b>(b)</b> Find the series of {m:e^(2x) sin x} up to and including the term in {m:x^3}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>{m:e^(2x)=1+2x+2x^2+"..."} and {m:sin x=x-frac(x^3, 6)}.</li><li>Which pairs of terms make {m:x^3}?</li></ol>
-      <div class="solution"><p>{m:e^(2x)=1+2x+2x^2+frac(4, 3)x^3+"..."} and {m:sin x=x-frac(x^3, 6)+"..."}. The product has {m:x} from {m:1*x}, {m:2x^2} from {m:2x*x}, and the {m:x^3} terms {m:2x^2*x=2x^3} and {m:1*(-frac(x^3, 6))}. So the series is {m:x+2x^2+(2-frac(1, 6))x^3=x+2x^2+frac(11, 6)x^3}.</p><ul class="markscheme"><li><b>B1</b> for {m:e^(2x)=1+2x+2x^2+"..."} and {m:sin x=x-frac(x^3, 6)+"..."}</li><li><b>M1</b> for multiplying and collecting the {m:x^3} terms from {m:2x^2*x} and {m:1*(-frac(x^3, 6))}</li><li><b>A1</b> for {m:x+2x^2+frac(11, 6)x^3}</li></ul></div>
+      <p class="qtext">[3 marks] <b>(b)</b> Find the series of {m:e^(4x) sin x} up to and including the term in {m:x^3}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:e^(4x)=1+4x+8x^2+"..."} and {m:sin x=x-frac(x^3, 6)}.</li><li>Which pairs of terms make {m:x^3}?</li></ol>
+      <div class="solution"><p>{m:e^(4x)=1+4x+8x^2+frac(32, 3)x^3+"..."} and {m:sin x=x-frac(x^3, 6)+"..."}. The product has {m:x} from {m:1*x}, {m:4x^2} from {m:4x*x}, and the {m:x^3} terms {m:8x^2*x=8x^3} and {m:1*(-frac(x^3, 6))}. So the series is {m:x+4x^2+(8-frac(1, 6))x^3=x+4x^2+frac(47, 6)x^3}.</p><ul class="markscheme"><li><b>B1</b> for {m:e^(4x)=1+4x+8x^2+"..."} and {m:sin x=x-frac(x^3, 6)+"..."}</li><li><b>M1</b> for multiplying and collecting the {m:x^3} terms from {m:8x^2*x} and {m:1*(-frac(x^3, 6))}</li><li><b>A1</b> for {m:x+4x^2+frac(47, 6)x^3}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="5">
-      <p class="qtext">[5 marks] <b>(a)</b> Given that {m:y=tan x}, show that {m:y'=1+y^2}. Hence find the Maclaurin series of {m:tan x} up to and including the term in {m:x^3}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>{m:frac(d, dx)tan x=sec^2 x}, and {m:sec^2 x=1+tan^2 x}.</li><li>Differentiate {m:y'=1+y^2} twice, using the chain and product rules.</li><li>Put {m:x=0}, starting with {m:y(0)=0}.</li></ol>
-      <div class="solution"><p>{m:y'=sec^2 x=1+tan^2 x=1+y^2}. Differentiating gives {m:y''=2y*y'}, and again {m:y'''=2(y')^2+2y*y''}. At {m:x=0}: {m:y=0}, {m:y'=1}, {m:y''=0} and {m:y'''=2}. So {m:tan x=x+frac(2, 3!)x^3+"..."=x+frac(1, 3)x^3+"..."}.</p><ul class="markscheme"><li><b>B1</b> for {m:y'=sec^2 x=1+y^2}</li><li><b>M1</b> for {m:y''=2y*y'}</li><li><b>M1</b> for {m:y'''=2(y')^2+2y*y''}, with the product rule</li><li><b>A1</b> for {m:y(0)=0}, {m:y'(0)=1}, {m:y''(0)=0} and {m:y'''(0)=2}</li><li><b>A1</b> for {m:x+frac(1, 3)x^3}</li></ul></div>
+      <p class="qtext">[5 marks] <b>(a)</b> Given that {m:y=ln(cos x)}, show that {m:y''=-1-(y')^2}. Hence find the Maclaurin series of {m:y} up to and including the term in {m:x^4}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:y'=frac(-sin x, cos x)=-tan x}, so {m:y''=-sec^2 x}, and {m:sec^2 x=1+tan^2 x}.</li><li>Differentiate {m:y''=-1-(y')^2} twice, using the chain and product rules.</li><li>Put {m:x=0}, starting with {m:y(0)=ln 1=0}.</li></ol>
+      <div class="solution"><p>{m:y'=-tan x}, so {m:y''=-sec^2 x=-(1+tan^2 x)=-1-(y')^2}. Differentiating gives {m:y'''=-2y'*y''}, and again {m:y''''=-2(y'')^2-2y'*y'''}. At {m:x=0}: {m:y=0}, {m:y'=0}, {m:y''=-1}, {m:y'''=0} and {m:y''''=-2}. So {m:ln(cos x)=-frac(x^2, 2!)-frac(2, 4!)x^4+"..."=-frac(x^2, 2)-frac(x^4, 12)+"..."}.</p><ul class="markscheme"><li><b>B1</b> for {m:y'=-tan x} and {m:y''=-sec^2 x=-1-(y')^2}</li><li><b>M1</b> for {m:y'''=-2y'*y''}</li><li><b>M1</b> for {m:y''''=-2(y'')^2-2y'*y'''}, with the product rule</li><li><b>A1</b> for {m:y(0)=0}, {m:y'(0)=0}, {m:y''(0)=-1}, {m:y'''(0)=0} and {m:y''''(0)=-2}</li><li><b>A1</b> for {m:-frac(x^2, 2)-frac(x^4, 12)}</li></ul></div>
     </div>
-    <div class="q" data-answers="0.2027" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Use the first two terms of the series of {m:tan x} to estimate {m:tan 0.2}, to 4 decimal places. Type the number.</p>
-      <ol class="ladder"><li>{m:tan x=x+frac(x^3, 3)}.</li><li>{m:0.2^3=0.008}.</li></ol>
+    <div class="q" data-answers="-0.0457" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Use your series from (a) to estimate {m:ln(cos 0.3)}, to 4 decimal places. Type the number.</p>
+      <ol class="ladder"><li>{m:ln(cos x)=-frac(x^2, 2)-frac(x^4, 12)}.</li><li>{m:0.3^2=0.09} and {m:0.3^4=0.0081}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.2">That is the first term only. Add {m:frac(0.2^3, 3)}, which is about 0.00267.</li>
-        <li data-if="0.2013">That divides {m:0.008} by 6. The series of {m:tan x} has {m:frac(x^3, 3)}, not {m:frac(x^3, 3!)}.</li>
+        <li data-if="-0.045">That is the first term only. Take away {m:frac(0.3^4, 12)}, which is about 0.000675.</li>
+        <li data-if="-0.0470">That divides {m:0.0081} by 4. The {m:x^4} term is {m:-frac(x^4, 12)}.</li>
       </ul>
-      <div class="solution"><p>{m:0.2+frac(0.008, 3)=0.2+0.002667=0.202667}, which is 0.2027 to 4 decimal places.</p><ul class="markscheme"><li><b>M1</b> for {m:0.2+frac(0.2^3, 3)}</li><li><b>A1</b> for 0.2027</li></ul></div>
+      <div class="solution"><p>{m:-frac(0.09, 2)-frac(0.0081, 12)=-0.045-0.000675=-0.045675}, which is {m:-0.0457} to 4 decimal places.</p><ul class="markscheme"><li><b>M1</b> for {m:-frac(0.3^2, 2)-frac(0.3^4, 12)}</li><li><b>A1</b> for {m:-0.0457}</li></ul></div>
     </div>
     <div class="q" data-answers="5" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] {m:y'=2y+x} and {m:y=1} when {m:x=0}. Work out {m:y''(0)}. Type only the number.</p>
@@ -940,26 +954,26 @@
       <ol class="ladder"><li>You have {m:y(0)=1}, {m:y'(0)=2} and {m:y''(0)=5}.</li><li>Differentiate {m:y''=2y'+1} to get {m:y'''}.</li></ol>
       <div class="solution"><p>{m:y(0)=1}, {m:y'(0)=2}, {m:y''(0)=5}. Differentiating {m:y''=2y'+1} gives {m:y'''=2y''}, so {m:y'''(0)=10}. The series is {m:1+2x+frac(5, 2)x^2+frac(10, 6)x^3=1+2x+frac(5, 2)x^2+frac(5, 3)x^3}.</p><ul class="markscheme"><li><b>B1</b> for {m:y'(0)=2} and {m:y''(0)=5}</li><li><b>M1</b> for {m:y'''=2y''}</li><li><b>A1</b> for {m:y'''(0)=10}</li><li><b>A1</b> for {m:1+2x+frac(5, 2)x^2+frac(5, 3)x^3}</li></ul></div>
     </div>
-    <div class="q" data-answers="3/8" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Work out the coefficient of {m:x^2} in the series of {m:(1+x)^(-1/2)}. Type it as a fraction.</p>
-      <ol class="ladder"><li>The coefficient is {m:frac(n(n-1), 2!)} with {m:n=-frac(1, 2)}.</li><li>{m:(-frac(1, 2))(-frac(3, 2))=frac(3, 4)}.</li></ol>
+    <div class="q" data-answers="15/8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Work out the coefficient of {m:x^2} in the series of {m:(1+x)^(-3/2)}. Type it as a fraction.</p>
+      <ol class="ladder"><li>The coefficient is {m:frac(n(n-1), 2!)} with {m:n=-frac(3, 2)}.</li><li>{m:(-frac(3, 2))(-frac(5, 2))=frac(15, 4)}.</li></ol>
       <ul class="wrong">
-        <li data-if="-3/8">That has the wrong sign. Both factors are negative, so their product is positive.</li>
-        <li data-if="3/4">That forgets to divide by {m:2! =2}.</li>
+        <li data-if="-15/8">That has the wrong sign. Both factors are negative, so their product is positive.</li>
+        <li data-if="15/4">That forgets to divide by {m:2! =2}.</li>
       </ul>
-      <div class="solution"><p>{m:frac((-1/2)(-3/2), 2!)=frac(3/4, 2)=frac(3, 8)}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(n(n-1), 2!)} with {m:n=-frac(1, 2)}</li><li><b>A1</b> for {m:frac(3, 8)}</li></ul></div>
+      <div class="solution"><p>{m:frac((-3/2)(-5/2), 2!)=frac(15/4, 2)=frac(15, 8)}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(n(n-1), 2!)} with {m:n=-frac(3, 2)}</li><li><b>A1</b> for {m:frac(15, 8)}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] <b>(b)</b> Find the series of {m:(1+3x)^(-1/2)} up to and including the term in {m:x^2}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Replace {m:x} by {m:3x} in the series of {m:(1+x)^(-1/2)}.</li><li>The series starts {m:1-frac(1, 2)x+frac(3, 8)x^2}.</li></ol>
-      <div class="solution"><p>{m:(1+x)^(-1/2)=1-frac(1, 2)x+frac(3, 8)x^2+"..."}. Replacing {m:x} by {m:3x}: {m:1-frac(3, 2)x+frac(3, 8)*9x^2=1-frac(3, 2)x+frac(27, 8)x^2}.</p><ul class="markscheme"><li><b>M1</b> for replacing {m:x} by {m:3x}</li><li><b>A1</b> for {m:-frac(3, 2)x}</li><li><b>A1</b> for {m:frac(27, 8)x^2}</li></ul></div>
+      <p class="qtext">[3 marks] <b>(b)</b> Find the series of {m:(1+3x)^(-3/2)} up to and including the term in {m:x^2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Replace {m:x} by {m:3x} in the series of {m:(1+x)^(-3/2)}.</li><li>Put the whole of {m:3x} in brackets: {m:(3x)^2=9x^2}.</li></ol>
+      <div class="solution"><p>{m:(1+x)^(-3/2)=1-frac(3, 2)x+frac(15, 8)x^2+"..."}. Replacing {m:x} by {m:3x}: {m:1-frac(9, 2)x+frac(15, 8)*9x^2=1-frac(9, 2)x+frac(135, 8)x^2}.</p><ul class="markscheme"><li><b>M1</b> for replacing {m:x} by {m:3x}</li><li><b>A1</b> for {m:-frac(9, 2)x}</li><li><b>A1</b> for {m:frac(135, 8)x^2}</li></ul></div>
     </div>
     <div class="q" data-answers="1/3" data-mode="value" data-marks="1">
       <p class="qtext"><b>(c)</b> [1 mark] The series in (b) is true for {m:abs(x)<a}. Work out {m:a}. Type it as a fraction.</p>
       <ol class="ladder"><li>The condition is {m:abs(3x)<1}.</li><li>Divide by 3.</li></ol>
       <ul class="wrong">
         <li data-if="3">That multiplies by 3 in place of dividing. {m:abs(3x)<1} gives {m:abs(x)<frac(1, 3)}.</li>
-        <li data-if="1">That is the condition for {m:(1+x)^(-1/2)}. Here {m:x} is replaced by {m:3x}.</li>
+        <li data-if="1">That is the condition for {m:(1+x)^(-3/2)}. Here {m:x} is replaced by {m:3x}.</li>
       </ul>
       <div class="solution"><p>{m:abs(3x)<1} gives {m:abs(x)<frac(1, 3)}.</p><ul class="markscheme"><li><b>B1</b> for {m:a=frac(1, 3)}</li></ul></div>
     </div>
@@ -986,7 +1000,7 @@
       <li><b>Why the coefficient is {m:frac(f^((r))(0), r!)}.</b> Differentiate {m:x^r} exactly {m:r} times and you get {m:r!}. Terms with a lower power have gone to zero by then, and terms with a higher power still have a factor {m:x}, which is zero at {m:x=0}. So {m:f^((r))(0)} picks out only {m:r! a_r}.</li>
       <li><b>Why the series of {m:sin x} and {m:cos x} alternate.</b> The derivatives go round in a cycle of four, {m:sin x, cos x, -sin x, -cos x}. At 0 this gives {m:0, 1, 0, -1} for {m:sin x} and {m:1, 0, -1, 0} for {m:cos x}, so every second non-zero term changes sign.</li>
       <li><b>Why {m:e^x} works for every {m:x}.</b> The terms are {m:frac(x^r, r!)}. The factorial grows faster than any power, so after some point the terms get small very quickly, whatever {m:x} is.</li>
-      <li><b>Why {m:ln(1+x)} stops working past {m:x=1}.</b> Differentiate its series: {m:1-x+x^2-x^3+"..."} is a geometric series with common ratio {m:-x}, and it adds up to {m:frac(1, 1+x)} only when {m:abs(x)<1}. The series of {m:ln(1+x)} inherits the same boundary.</li>
+      <li><b>Why {m:ln(1+x)} stops working past {m:x=1}.</b> Differentiate its series: {m:1-x+x^2-x^3+"..."} is a geometric series with common ratio {m:-x}, and it adds up to {m:frac(1, 1+x)} only when {m:abs(x)<1}. So the series of {m:ln(1+x)} cannot work when {m:abs(x)>1}. The two ends are settled separately: {m:x=1} works and {m:x=-1} does not.</li>
       <li><b>Why you can substitute for {m:x}.</b> A series is an identity in {m:x}: it holds for every {m:x} in its range. So you may replace {m:x} by any expression {m:u} whose values stay in the range, and the series you get is still true.</li>
       <li><b>Why a series is only a copy near zero.</b> It matches the function and its first few derivatives at 0, and nothing else. Away from 0 the match gets worse, and the first term you leave out gives a rough idea how much.</li>
     </ul>

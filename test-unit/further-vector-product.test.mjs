@@ -335,11 +335,14 @@ test('2. direction and length: every answer and slip', () => {
   const unit = unitVector(crossProduct(e, f));
   assert.ok(near(lengthOf(unit), 1) && isNormalTo(unit, e, f) && sameDirection(unit, crossProduct(e, f)));
   check('Find the vector of length 1 in the direction of {m:a*b}', unit, [[/itself/, crossProduct(e, f)], [/opposite way/, unitVector(crossProduct(f, e))]]);
-  const [g, h] = [[2, 1, 2], [2, 0, 1]];
-  const acute = toArcsin(lengthOf(crossProduct(g, h)) / (lengthOf(g) * lengthOf(h)));
-  assert.equal(oneDecimal(acute), 26.6);
+  const [g, h] = [[1, 2, 2], [3, 0, 4]];
+  assert.deepEqual(crossProduct(g, h), [8, 2, -6]);
+  const sineGH = lengthOf(crossProduct(g, h)) / (lengthOf(g) * lengthOf(h));
+  assert.ok(near(sineGH, Math.sqrt(104) / 15));
+  const acute = toArcsin(sineGH);
+  assert.equal(oneDecimal(acute), 42.8);
   assert.ok(dotProduct(g, h) > 0 && near(acute, angleBetween(g, h)), 'a . b is positive, so the sine gives the angle itself');
-  check('Find the angle between them using', oneDecimal(acute), [[/as a cosine/, oneDecimal(toArccos(1 / Math.sqrt(5)))], radiansSlip(acute)]);
+  check('Find the angle between them using', oneDecimal(acute), [[/as a cosine/, oneDecimal(toArccos(sineGH))], radiansSlip(acute)]);
   const [p, q] = [[1, 1, 0], [-1, 0, 1]];
   assert.ok(near(lengthOf(crossProduct(p, q)), Math.sqrt(3)) && dotProduct(p, q) < 0);
   const obtuse = angleBetween(p, q);
@@ -353,10 +356,10 @@ test('3. areas: every answer and slip', () => {
   assert.deepEqual(crossProduct(a, b), [-3, 2, 6]);
   check('A parallelogram has sides {m:a=col(2, 0, 1)} and {m:b=col(2, 3, 0)}', lengthOf(crossProduct(a, b)), [[/forgot the square root/, 49], [/added the sizes/, 3 + 2 + 6]]);
   check('A triangle has sides {m:a=col(2, 0, 1)} and {m:b=col(2, 3, 0)}', lengthOf(crossProduct(a, b)) / 2, [[/area of the parallelogram/, 7], [/halved/, 49 / 2]]);
-  const [A, B, C] = [[1, 0, 1], [3, 1, 3], [3, -1, 1]];
-  assert.deepEqual([minus(B, A), minus(C, A)], [[2, 1, 2], [2, -1, 0]]);
-  assert.deepEqual(crossProduct(minus(B, A), minus(C, A)), [2, 4, -4]);
-  check('Find the area of the triangle with corners {m:A(1, 0, 1)}', triangleArea(A, B, C), [[/forgot the half/, 6], [/added the entries/, (2 + 4 - 4) / 2]]);
+  const [A, B, C] = [[0, 2, 2], [3, 2, 5], [-1, 4, 0]];
+  assert.deepEqual([minus(B, A), minus(C, A)], [[3, 0, 3], [-1, 2, -2]]);
+  assert.deepEqual(crossProduct(minus(B, A), minus(C, A)), [-6, 3, 6]);
+  check('Find the area of the triangle with corners {m:A(0, 2, 2)}', triangleArea(A, B, C), [[/forgot the half/, 9], [/halved the squared length/, 81 / 2]]);
   const [P, Q, R] = [[0, 1, 1], [1, 2, 3], [2, 1, 0]];
   check('{m:A(0, 1, 1)}, {m:B(1, 2, 3)} and {m:C(2, 1, 0)} are three points', crossProduct(minus(Q, P), minus(R, P)), [[/other way round/, crossProduct(minus(R, P), minus(Q, P))], [/position vectors/, crossProduct(Q, R)]]);
   assert.deepEqual(crossProduct(minus(Q, P), minus(R, P)), [-1, 5, -2]);
@@ -393,9 +396,9 @@ test('4. normals and planes: every answer and slip', () => {
 
 test('5. the line (r - a) x b = 0: every answer and slip', () => {
   check('Write down its direction vector exactly as it appears in the equation', [1, -2, 3], [[/position vector/, [2, 1, 0]]]);
-  const line = lineOf([1, 2, 3], [2, 0, 1]);
+  const line = lineOf([0, 1, 4], [3, 1, -1]);
   check('Find the position vector of its point with {m:lambda=2}', pointAt(line, 2), [[/gave only 2b/, scaled(2, line.direction)]]);
-  assert.deepEqual(pointAt(line, 2), [5, 2, 5]);
+  assert.deepEqual(pointAt(line, 2), [6, 3, 2]);
   // the point (3, k, 2) on the line through (1, 2, 0) with direction (1, -1, 1): (2, k - 2, 2) must be twice the direction
   const other = lineOf([1, 2, 0], [1, -1, 1]);
   const k = 0;
@@ -421,10 +424,11 @@ test('6. putting it together: every answer and slip', () => {
 });
 
 test('flip it: every answer and slip', () => {
-  // (3, 1, 0) x (1, k, 2) has bottom entry 3k - 1 = 8
-  const k = 3;
-  assert.equal(crossProduct([3, 1, 0], [1, k, 2])[2], 8);
-  check('The bottom entry of {m:a*b} is 8', k, [[/stopped at/, 9], [/made the second product/, (8 - 1) / 3]]);
+  // (2, 3, 1) x (k, 1, 4) has bottom entry 2 - 3k = -10
+  const k = 4;
+  assert.equal(crossProduct([2, 3, 5], [k, 1, 4])[2], -10);
+  assert.ok([-5, -4, 3, 5].every((other) => crossProduct([2, 3, 5], [other, 1, 4])[2] !== -10));
+  check('The bottom entry of {m:a*b} is {m:-10}', k, [[/stopped at/, 12], [/lost a sign/, -k]]);
   const [a, b] = [[2, 0, 1], [2, 3, 0]];
   const stretched = scaled(14 / lengthOf(crossProduct(a, b)), crossProduct(a, b));
   assert.deepEqual(stretched, [-6, 4, 12]);
@@ -463,28 +467,30 @@ test('mixed review: every answer and slip', () => {
 });
 
 test('exam style: every part worked out again', () => {
-  const [P, Q, R] = [[1, 1, 0], [3, 2, 2], [3, 0, 0]];
+  const [P, Q, R] = [[1, 1, 0], [4, 1, -1], [1, 3, -1]];
   check('<b>(a)</b> [1 mark]', minus(Q, P), [[/P minus Q/, minus(P, Q)]]);
   check('<b>(b)</b> [1 mark]', minus(R, P), [[/P minus R/, minus(P, R)]]);
   const product = crossProduct(minus(Q, P), minus(R, P));
-  assert.deepEqual(product, [2, 4, -4]);
+  assert.deepEqual(product, [2, 3, 6]);
   assert.ok(isGeometricVectorProduct(minus(Q, P), minus(R, P), product));
-  check('<b>(d)</b> [2 marks]', triangleArea(P, Q, R), [[/forgot the half/, 6], [/halved the squared length/, 36 / 2]]);
-  const plane = planeThrough([1, 2, -2], P);
-  assert.ok(isOnPlane(plane, Q) && isOnPlane(plane, R) && sameDirection([1, 2, -2], product));
-  check('<b>(e)</b> [2 marks]', plane.k, [[/unsimplified normal/, planeThrough(product, P).k]]);
-  const [u, v] = [[1, 1, 0], [-1, 0, 1]];
+  check('<b>(d)</b> [2 marks]', triangleArea(P, Q, R), [[/forgot the half/, 7], [/halved the squared length/, 49 / 2]]);
+  const plane = planeThrough([2, 3, 6], P);
+  assert.ok(isOnPlane(plane, Q) && isOnPlane(plane, R) && sameDirection([2, 3, 6], product));
+  check('<b>(e)</b> [2 marks]', plane.k, [[/added the entries of the normal/, 2 + 3 + 6], [/a direction in the plane/, dotProduct(minus(Q, P), product)]]);
+  const [u, v] = [[1, 0, 1], [1, 1, 0]];
   check('<b>(f)</b> [2 marks]', crossProduct(u, v), [[/v\*u/, crossProduct(v, u)], [/lost the sign of the middle entry/, flipMiddle(crossProduct(u, v))]]);
   assert.ok(near(lengthOf(crossProduct(u, v)) / (lengthOf(u) * lengthOf(v)), Math.sqrt(3) / 2));
-  assert.equal(dotProduct(u, v), -1);
-  check('<b>(h)</b> [2 marks]', oneDecimal(angleBetween(u, v)), [[/gave the acute angle/, 60], radiansSlip(angleBetween(u, v))]);
-  const [n1, n2] = [[1, 2, -1], [2, -1, 1]];
+  assert.equal(dotProduct(u, v), 1);
+  check('<b>(h)</b> [2 marks]', oneDecimal(angleBetween(u, v)), [[/gave the obtuse angle/, 120], radiansSlip(angleBetween(u, v))]);
+  const [n1, n2] = [[1, 1, 2], [2, -1, 1]];
   check('<b>(i)</b> [2 marks]', crossProduct(n1, n2), [[/n_2\*n_1/, crossProduct(n2, n1)], [/added the two normals/, plus(n1, n2)]]);
-  const meetingLine = lineOf([1, 1, 0], crossProduct(n1, n2));
-  for (const [normal, k] of [[n1, 3], [n2, 1]]) assert.ok(isOnPlane({ normal, k }, meetingLine.point) && isNormalTo(normal, meetingLine.direction));
+  assert.deepEqual(crossProduct(n1, n2), [3, 3, -3]);
+  const meetingLine = lineOf([3, 3, -1], scaled(1 / 3, crossProduct(n1, n2)));
+  assert.deepEqual(meetingLine.direction, [1, 1, -1]);
+  for (const [normal, k] of [[n1, 4], [n2, 2]]) assert.ok(isOnPlane({ normal, k }, meetingLine.point) && isNormalTo(normal, meetingLine.direction));
   const hit = meeting(meetingLine, { normal: [1, -1, 1], k: 3 });
-  assert.deepEqual([hit.t, hit.point], [-3, [-2, 10, 15]]);
-  check('<b>(k)</b> [2 marks]', hit.t, [[/lost a sign/, 3]]);
+  assert.deepEqual([hit.t, hit.point], [-4, [-1, -1, 3]]);
+  check('<b>(k)</b> [2 marks]', hit.t, [[/lost a sign/, -hit.t], [/left out the/, meeting(lineOf([3, 3, 0], [1, 1, -1]), { normal: [1, -1, 1], k: 3 }).t]]);
   const exam4 = lineOf([2, 1, 0], [1, -1, 2]);
   assert.ok(isOnLine(exam4, [5, -2, 6]));
   assert.ok(isZeroVector(crossProduct(minus([5, -2, 6], exam4.point), exam4.direction)));
@@ -504,13 +510,13 @@ test('exam style: every part worked out again', () => {
 
 test('the written exam parts: each is shown true when worked out again', () => {
   // (c) the vector product of PQ and PR
-  assert.deepEqual(crossProduct([2, 1, 2], [2, -1, 0]), [2, 4, -4]);
-  assert.deepEqual([1 * 0 - 2 * -1, 2 * 2 - 2 * 0, 2 * -1 - 1 * 2], [2, 4, -4]);
-  // (g) sin theta = sqrt(3) / 2 for (1, 1, 0) and (-1, 0, 1)
-  const [u, v] = [[1, 1, 0], [-1, 0, 1]];
+  assert.deepEqual(crossProduct([3, 0, -1], [0, 2, -1]), [2, 3, 6]);
+  assert.deepEqual([0 * -1 - -1 * 2, -1 * 0 - 3 * -1, 3 * 2 - 0 * 0], [2, 3, 6]);
+  // (g) sin theta = sqrt(3) / 2 for (1, 0, 1) and (1, 1, 0)
+  const [u, v] = [[1, 0, 1], [1, 1, 0]];
   assert.ok(near(lengthOf(crossProduct(u, v)), Math.sqrt(3)) && near(lengthOf(u), Math.sqrt(2)) && near(lengthOf(v), Math.sqrt(2)));
-  // (j) the point (1, 1, 0) lies on both planes
-  assert.deepEqual([1 + 2 * 1 - 0, 2 * 1 - 1 + 0], [3, 1]);
+  // (j) the point (2, 2, 0) lies on both planes
+  assert.deepEqual([2 + 2 + 2 * 0, 2 * 2 - 2 + 0], [4, 2]);
   // (l) P(5, -2, 6) is on (r - (2, 1, 0)) x (1, -1, 2) = 0
   assert.deepEqual(minus([5, -2, 6], [2, 1, 0]), [3, -3, 6]);
   assert.deepEqual(crossProduct([3, -3, 6], [1, -1, 2]), [0, 0, 0]);
@@ -550,11 +556,11 @@ test('multiple choice: products, perpendicular vectors, normals and points on a 
   assert.equal(optionsOf(ninety).length, 3);
   assert.ok(near(Math.sin(toRadians(90)), 1) && near(Math.sin(0), 0) && !near(Math.sin(toRadians(45)), 1));
 
-  const triangleChoice = checkChoice('{m:vec(AB)*vec(AC)=col(2, -4, 4)}. What is the area of the triangle {m:ABC}?', /^3$/);
-  assert.deepEqual(optionsOf(triangleChoice).map((option) => option.text), ['3', '6', '18']);
-  assert.equal(lengthOf([2, -4, 4]) / 2, 3);
-  assert.equal(lengthOf([2, -4, 4]), 6);
-  assert.equal(lengthOf([2, -4, 4]) ** 2 / 2, 18);
+  const triangleChoice = checkChoice('{m:vec(AB)*vec(AC)=col(6, -2, 3)}. What is the area of the triangle {m:ABC}?', /^3\.5$/);
+  assert.deepEqual(optionsOf(triangleChoice).map((option) => option.text), ['3.5', '7', '24.5']);
+  assert.equal(lengthOf([6, -2, 3]) / 2, 3.5);
+  assert.equal(lengthOf([6, -2, 3]), 7);
+  assert.equal(lengthOf([6, -2, 3]) ** 2 / 2, 24.5);
   checkChoice('Which expression gives the area of the triangle {m:ABC}?', /^\{m:frac\(1, 2\)abs\(vec\(AB\)\*vec\(AC\)\)\}$/);
 
   const planeChoice = checkChoice('Which is a normal to the plane {m:r=col(1, 1, 1)+lambda col(2, 1, 0)+mu col(1, 0, 3)}?', /^\{m:col\(3, -6, -1\)\}$/);
@@ -601,10 +607,12 @@ test('multiple choice: skew or not, and a vector product of two vectors in a pla
 });
 
 test('spot the mistake: each slip is the one the right option names', () => {
-  // Ana: the middle entry is a3 b1 - a1 b3 = 12 - 6 = 6, not 1 * 6 - 3 * 4 = -6
-  const [a, b] = [[1, 2, 3], [4, 5, 6]];
-  assert.deepEqual(crossProduct(a, b), [-3, 6, -3]);
-  assert.equal(1 * 6 - 3 * 4, -6);
+  // Ana: the middle entry is a3 b1 - a1 b3 = 12 - 5 = 7, not 1 * 5 - 4 * 3 = -7
+  const [a, b] = [[1, 3, 4], [3, 1, 5]];
+  assert.deepEqual(crossProduct(a, b), [11, 7, -8]);
+  assert.equal(a[0] * b[2] - a[2] * b[0], -7);
+  // the lesson's example of the determinant entries
+  assert.deepEqual(crossProduct([1, 2, 3], [4, 5, 6]), [-3, 6, -3]);
   checkChoice('<b>Ana says:</b>', /She used the reversed products/);
   // Ben: |(2, 2, 1)| = 3 is the parallelogram, the triangle is 3/2
   assert.equal(lengthOf([2, 2, 1]), 3);
@@ -714,7 +722,8 @@ test('the worked examples: products, angles, areas, planes and lines are right',
   // 3: areas
   assert.deepEqual(crossProduct([2, 1, 2], [2, -1, 0]), [2, 4, -4]);
   assert.equal(lengthOf([2, 4, -4]), 6);
-  assert.equal(triangleArea([1, 0, 2], [2, 2, 4], [1, 2, 3]), 1.5);
+  assert.equal(triangleArea([2, 1, 2], [5, 5, 2], [2, 1, 6]), 10);
+  assert.deepEqual(crossProduct([3, 4, 0], [0, 0, 4]), [16, -12, 0]);
   assert.ok(near(triangleArea([1, 0, 2], [3, 1, 1], [2, 2, 4]), 5 * Math.sqrt(2) / 2));
   assert.ok(Math.abs(triangleArea([1, 0, 2], [3, 1, 1], [2, 2, 4]) - 3.54) < 0.005);
   assert.equal(triangleArea([1, 1, 1], [2, 1, 0], [0, 3, 1]), 1.5);
@@ -767,16 +776,19 @@ test('the worked examples: products, angles, areas, planes and lines are right',
   assert.deepEqual(crossProduct([2, 1, 0], [1, 3, 2]), [2, -4, 5]);
   assert.equal(triangleArea([0, 0, 0], [0, 3, 0], [3, 0, 4]), 7.5);
   assert.deepEqual(crossProduct([0, 3, 0], [3, 0, 4]), [12, 0, -9]);
-  const longer = scaled(4, crossProduct([2, 1, 2], [0, 1, 1]));
-  assert.deepEqual(longer, [-4, -8, 8]);
+  assert.deepEqual(crossProduct([2, 1, 0], [0, 2, -2]), [-2, 4, 4]);
+  const longer = scaled(2, crossProduct([2, 1, 0], [0, 2, -2]));
+  assert.deepEqual(longer, [-4, 8, 8]);
   assert.equal(lengthOf(longer), 12);
   assert.deepEqual(crossProduct([0, 0, 1], [1, 0, 0]).length, 3);
   assert.deepEqual(crossProduct([1, 0, 0], [0, 1, 1]), [0, -1, 1]);
   assert.ok(near(lengthOf([0, -1, 1]), Math.sqrt(2)));
   // the intercept triangle in the faded example of lesson 6
-  assert.deepEqual(fromPoints([1, 0, 0], [0, 2, 0], [0, 0, 1]), [2, 1, 2]);
-  assert.equal(planeThrough([2, 1, 2], [1, 0, 0]).k, 2);
-  assert.equal(triangleArea([1, 0, 0], [0, 2, 0], [0, 0, 1]), 1.5);
+  assert.deepEqual(fromPoints([1, 0, 0], [0, 2, 0], [0, 0, 4]), [8, 4, 2]);
+  const intercept = planeThrough([4, 2, 1], [1, 0, 0]);
+  assert.equal(intercept.k, 4);
+  assert.ok(isOnPlane(intercept, [0, 2, 0]) && isOnPlane(intercept, [0, 0, 4]));
+  assert.ok(near(triangleArea([1, 0, 0], [0, 2, 0], [0, 0, 4]), Math.sqrt(21)));
 });
 
 test('every blank in a "Now you finish it" example is right', () => {
@@ -796,9 +808,9 @@ test('every blank in a "Now you finish it" example is right', () => {
   assert.deepEqual(answers[3], [...normal, dotProduct([1, 2, 0], normal)]);
   // 5: (p - a) x b for P(4, 0, 6) and the line through (2, 1, 0) with direction (1, -1, 3)
   assert.deepEqual(answers[4], crossProduct(minus([4, 0, 6], [2, 1, 0]), [1, -1, 3]));
-  // 6: AB x AC for A(1, 0, 0), B(0, 2, 0), C(0, 0, 1), and k = a . n
-  const intercepts = fromPoints([1, 0, 0], [0, 2, 0], [0, 0, 1]);
-  assert.deepEqual(answers[5], [...intercepts, dotProduct([1, 0, 0], intercepts)]);
+  // 6: AB x AC for A(1, 0, 0), B(0, 2, 0), C(0, 0, 4), and k = a . n with the normal divided by 2
+  const intercepts = fromPoints([1, 0, 0], [0, 2, 0], [0, 0, 4]);
+  assert.deepEqual(answers[5], [...intercepts, dotProduct([1, 0, 0], scaled(1 / 2, intercepts))]);
 });
 
 // ---------------------------------------------------------------- the figures
@@ -910,8 +922,8 @@ test('every accepted answer is accepted by the checker, in the mode the question
   assert.deepEqual([...new Set(typed.map((question) => question.mode))].sort(), ['matrix', 'value']);
   const fraction = typed.find((question) => question.keys[0] === '4/5');
   assert.ok(matches('4/5', fraction.keys, 'value') && matches('0.8', fraction.keys, 'value') && !matches('3/5', fraction.keys, 'value'));
-  const angle = typed.find((question) => question.keys[0] === '26.6');
-  assert.ok(matches('26.6', angle.keys, 'value') && !matches('26.5', angle.keys, 'value'));
+  const angle = typed.find((question) => question.keys[0] === '42.8');
+  assert.ok(matches('42.8', angle.keys, 'value') && !matches('42.7', angle.keys, 'value'));
   const unit = gridQuestions.find((question) => question.keys[0] === '-1/3 | -2/3 | 2/3');
   assert.ok(matches('-1/3 | -2/3 | 2/3', unit.keys, 'matrix'), 'fractions are accepted in a grid');
 });

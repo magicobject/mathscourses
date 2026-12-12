@@ -99,33 +99,35 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('Expand {m:(x+2)^2}.', multiply([2, 1], [2, 1])[1], [0, 2]); // squaring each term gives x^2 + 4, with no x term; or the 2 from the bracket
   expectVolume('between {m:x=0} and {m:x=9}', volumeAboutX(Math.sqrt, 0, 9), [9 ** 2, 9]);
   expectVolume('between {m:x=0} and {m:x=1} is spun about the x-axis. {m:V=k*pi}', volumeAboutX((x) => x * x, 0, 1), [integrate((x) => x * x, 0, 1), 1 ** 4]);
-  expectVolume('{m:V=pi int(1, 4) 4x dx=k*pi}', volumeAboutX((x) => 2 * Math.sqrt(x), 1, 4), [2 * 4 ** 2, 2 * 4 ** 2 + 2 * 1 ** 2]);
+  expectVolume('For the solid in the last question, {m:V=k*pi}. Type {m:k}.', volumeAboutX((x) => 2 * Math.sqrt(x), 1, 4), [2 * 4 ** 2, 2 * 4 ** 2 + 2 * 1 ** 2]);
   expectVolume('{m:y=frac(1, x)} between {m:x=1} and {m:x=2}', volumeAboutX((x) => 1 / x, 1, 2), [-volumeAboutX((x) => 1 / x, 1, 2), -1 / 2 + 1 + 1]);
   // lesson 2: about the y-axis
   expectNumber('{m:y=2x}. Work out {m:x^2} when {m:y=6}', (6 / 2) ** 2, [6 ** 2, 6 / 2]);
   expectVolume('the line {m:y=6} is spun about the y-axis', volumeAboutY(Math.sqrt, 0, 6), [6 ** 2, 6]);
-  expectVolume('{m:V=pi int(0, 12) frac(y, 3) dy=k*pi}', volumeAboutY((y) => Math.sqrt(y / 3), 0, 12), [12 ** 2 / 3, 12 / 3]);
+  expectVolume('For the solid about the y-axis in the last question', volumeAboutY((y) => Math.sqrt(y / 3), 0, 12), [12 ** 2 / 3, 12 / 3]);
   expectVolume('{m:V=pi int(0, 2) y^4 dy=k*pi}', volumeAboutY((y) => y * y, 0, 2), [integrate((y) => y * y, 0, 2), 2 ** 4]);
   expectVolume('{m:V=pi int(0, 4)(4-y) dy=k*pi}', volumeAboutY((y) => Math.sqrt(4 - y), 0, 4), [4 * 4, 4 - 4]);
   // lesson 3: between two curves
   const tube = volumeBetween(() => 3, () => 1, 0, 2);
   assert.ok(near(tube, 3 ** 2 * 2 - 1 ** 2 * 2));
   expectVolume('between the lines {m:y=3} and {m:y=1}', tube, [integrate(() => (3 - 1) ** 2, 0, 2), 3 ** 2 * 2]);
-  expectNumber('The upper curve is {m:y_1=2x}', (2 * 1) ** 2 - (1 ** 2) ** 2, [(2 - 1) ** 2, 2 ** 2 + 1 ** 2]);
-  const lineAndParabola = volumeBetween((x) => x, (x) => x * x, 0, 1);
-  expectVolume('{m:V=pi int(0, 1)(x^2-x^4) dx=k*pi}', lineAndParabola, [1 / 3 + 1 / 5, 1 / 3]);
+  expectNumber('The upper curve is {m:y_1=3x}', (3 * 1) ** 2 - (1 ** 3) ** 2, [(3 - 1) ** 2, 3 ** 2 + 1 ** 2]);
+  const lineAndQuartic = volumeBetween((x) => x, (x) => x ** 4, 0, 1);
+  expectVolume('For the solid with a hole in the last question', lineAndQuartic, [1 / 3 + 1 / 9, 1 / 3]);
   const meetingPoints = range(-5, 5).filter((x) => x * x === x + 2);
   assert.deepEqual(meetingPoints, [-1, 2]);
   expectNumber('The curves {m:y=x^2} and {m:y=x+2} meet at two points', Math.max(...meetingPoints), [Math.min(...meetingPoints), 2 ** 2]);
   expectVolume('between {m:y=x} and {m:y=x^3}', volumeBetween((x) => x, (x) => x ** 3, 0, 1), [1 / 3 + 1 / 7, integrate((x) => x - x ** 3, 0, 1)]);
   // lesson 4: parametric curves
   expectNumber('{m:frac(dx, dt)} when {m:t=4}', 2 * 4, [4 ** 2, 2]);
-  expectNumber('Work out {m:y^2 frac(dx, dt)} when {m:t=2}', 2 ** 2 * (3 * 2 ** 2), [2 ** 2, 2 ** 2 * 2 ** 3]);
+  expectNumber('Work out {m:y^2 frac(dx, dt)} when {m:t=2}', (2 * 2) ** 2 * (3 * 2 ** 2), [(2 * 2) ** 2, (2 * 2) ** 2 * 2 ** 3]);
   expectVolume('The curve {m:x=2t}, {m:y=t} for {m:0<=t<=3}', volumeParametric((t) => t, () => 2, 0, 3), [integrate((t) => t * t, 0, 3), 2 * 3 ** 3]);
   const upperT = [0, 1, 2, 3].find((t) => 2 * t + 1 === 5);
   expectNumber('{m:x=2t+1}. The curve is spun between', upperT, [5, [0, 1, 2, 3].find((t) => 2 * t + 1 === 1)]);
   expectVolume('The curve {m:x=t^2}, {m:y=t^3} for', volumeParametric((t) => t ** 3, (t) => 2 * t, 0, 1), [integrate((t) => t ** 6, 0, 1), 2 * 1 ** 7]);
-  expectVolume('The curve {m:x=t^2}, {m:y=t} for {m:0<=t<=3}', volumeParametric((t) => t, (t) => 2 * t, 0, 3), [integrate((t) => t * t, 0, 3), 2 * 3 ** 4]);
+  const steeperParabola = volumeParametric((t) => 3 * t, (t) => 2 * t, 0, 3);
+  assert.ok(nearIntegral(steeperParabola, volumeAboutX((x) => Math.sqrt(9 * x), 0, 9))); // the check in the solution: y^2 = 9x, x from 0 to 9
+  expectVolume('The curve {m:x=t^2}, {m:y=3t} for {m:0<=t<=3}', steeperParabola, [integrate((t) => 9 * t * t, 0, 3), volumeParametric((t) => Math.sqrt(3) * t, (t) => 2 * t, 0, 3)]); // no dx/dt; or y^2 taken as 3t^2
   // lesson 5: cones, spheres and unknown numbers
   const coneVolume = (radius, height) => (radius * radius * height) / 3;
   const sphereVolume = (radius) => (4 * radius ** 3) / 3;
@@ -136,18 +138,18 @@ test('every typed number answer is worked out again from the question, and each 
   assert.ok(nearIntegral(volumeAboutX((x) => Math.sqrt(9 - x * x), 0, 3), sphereVolume(3) / 2));
   expectNumber('A hemisphere (half a sphere) has radius 3', sphereVolume(3) / 2, [sphereVolume(3), sphereVolume(3) / 4]);
   expectVolume('from {m:y=0} to {m:y=8}. {m:V=pi int(0, 8) 2y dy', volumeAboutY((y) => Math.sqrt(2 * y), 0, 8), [2 * 8 ** 2, 2 * 8]);
-  const slopeFor = (volumeCoefficient) => range(1, 20).find((k) => nearIntegral(volumeAboutX((x) => k * x, 0, 3), volumeCoefficient));
-  expectNumber('The region under {m:y=k*x}', slopeFor(36), [2 ** 2]);
-  assert.equal(slopeFor(36), 2);
+  const slopeFor = (volumeCoefficient) => range(1, 20).find((m) => nearIntegral(volumeAboutX((x) => m * x, 0, 2), volumeCoefficient));
+  expectNumber('The region under {m:y=m*x}', slopeFor(24), [3 ** 2]);
+  assert.equal(slopeFor(24), 3);
   const twoPieces = integrate((x) => x * x, 0, 1) + integrate(() => 1, 1, 2);
   expectVolume('followed by the line {m:y=1}', twoPieces, [integrate((x) => x * x, 0, 1), 1 ** 2 * 2]);
   // flip it: an unknown limit or constant
   const limitFor = (target, volume) => range(1, 30).find((b) => nearIntegral(volume(b), target));
-  expectNumber('{m:y=sqrt(x)} between {m:x=0} and {m:x=b} is spun about the x-axis. The volume is {m:8pi}', limitFor(8, (b) => volumeAboutX(Math.sqrt, 0, b)), [4 ** 2, 8]);
-  assert.equal(limitFor(8, (b) => volumeAboutX(Math.sqrt, 0, b)), 4);
+  expectNumber('{m:y=sqrt(3x)} between {m:x=0} and {m:x=b} is spun about the x-axis. The volume is {m:6pi}', limitFor(6, (b) => volumeAboutX((x) => Math.sqrt(3 * x), 0, b)), [2 ** 2, 6]);
+  assert.equal(limitFor(6, (b) => volumeAboutX((x) => Math.sqrt(3 * x), 0, b)), 2);
   expectNumber('The volume is {m:frac(32pi, 5)}', [1, 2, 3, 4].find((b) => nearIntegral(volumeAboutX((x) => x * x, 0, b), 32 / 5)), [2 ** 5]);
-  expectNumber('The region between {m:x^2=3y}, the y-axis and the line {m:y=d}', limitFor(24, (d) => volumeAboutY((y) => Math.sqrt(3 * y), 0, d)), [4 ** 2, 8]);
-  assert.equal(limitFor(24, (d) => volumeAboutY((y) => Math.sqrt(3 * y), 0, d)), 4);
+  expectNumber('The region between {m:x^2=4y}, the y-axis and the line {m:y=d}', limitFor(50, (d) => volumeAboutY((y) => Math.sqrt(4 * y), 0, d)), [5 ** 2, 50]);
+  assert.equal(limitFor(50, (d) => volumeAboutY((y) => Math.sqrt(4 * y), 0, d)), 5);
   expectNumber('The line {m:y=x} for {m:0<=x<=h} is spun about the x-axis. The volume is {m:9pi}', limitFor(9, (h) => volumeAboutX((x) => x, 0, h)), [3 ** 3, 9]);
   assert.equal(limitFor(9, (h) => volumeAboutX((x) => x, 0, h)), 3);
   // mixed review
@@ -155,7 +157,7 @@ test('every typed number answer is worked out again from the question, and each 
   expectVolume('{m:y=sqrt(2x)}', volumeAboutX((x) => Math.sqrt(2 * x), 0, 3), [2 * 3 ** 2, 2 * 3]);
   expectVolume('{m:V=pi int(0, 1) y^(2/3) dy=k*pi}', volumeAboutY((y) => y ** (1 / 3), 0, 1), [5 / 3, 1]);
   expectVolume('between the lines {m:y=x} and {m:y=2x}', volumeBetween((x) => 2 * x, (x) => x, 0, 1), [integrate((x) => (2 * x - x) ** 2, 0, 1), integrate((x) => 4 * x * x, 0, 1)]);
-  expectVolume('The curve {m:x=t}, {m:y=t^2}', volumeParametric((t) => t * t, () => 1, 0, 2), [integrate((t) => t * t, 0, 2), 2 ** 4]);
+  expectVolume('The curve {m:x=t}, {m:y=t^2}', volumeParametric((t) => t * t, () => 1, 0, 3), [integrate((t) => t * t, 0, 3), 3 ** 4]);
   expectNumber('A cone has base radius 6 and height 5', coneVolume(6, 5), [6 * 6 * 5, (2 / 3) * 6 * 6 * 5]);
   expectNumber('A sphere has radius 6', sphereVolume(6), [4 * 6 ** 3, (4 / 3) * 6 ** 2]);
   const coneAboutY = volumeAboutY((y) => y / 2, 0, 4);
@@ -169,7 +171,7 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('{m:y=x^2+1}. Work out {m:x^2} when {m:y=5}', 5 - 1, [5 + 1, 5]);
   expectNumber('Work out {m:(x+2)^2-x^4} when {m:x=1}', (1 + 2) ** 2 - 1 ** 4, [(3 - 1) ** 2, (1 + 2) - 1 ** 2]);
   expectNumber('{m:x=t^2} and {m:y=2t}. Work out {m:y^2 frac(dx, dt)} when {m:t=1}', (2 * 1) ** 2 * (2 * 1), [(2 * 1) ** 2, 2 * 1]);
-  expectNumber('about the y-axis. Work out {m:x^2}', 2 * 8, [8, Math.sqrt(2 * 8)]);
+  expectNumber('about the y-axis. Work out {m:x^2}', 5 * 6, [6, 5 + 6]); // the y on its own; or 5 and 6 added
   expectNumber('A cone has base radius 3 and height 5', coneVolume(3, 5), [3 * 3 * 5, (1 / 3) * 3 * 5]);
   expectVolume('Work out {m:int(1, 3) x dx}.', integrate((x) => x, 1, 3), [3 ** 2 / 2, 3 ** 2 / 2 + 1 / 2]);
   // every typed question has been checked
@@ -226,6 +228,9 @@ test('every volume printed in a worked example is the volume of the region it de
     ['{m:frac(72pi, 5)}', 72 / 5, volumeBetween((x) => x + 2, (x) => x * x, -1, 2)],
     ['{m:2pi}', 2, volumeParametric((t) => 2 * t, (t) => 2 * t, 0, 1)],
     ['{m:64pi}', 64, volumeAboutY((y) => Math.sqrt(2 * y), 0, 8)],
+    ['{m:90pi}', 90, volumeAboutY((y) => Math.sqrt(5 * y), 0, 6)],
+    ['{m:frac(512pi, 21)}', 512 / 21, volumeBetween((x) => 4 * x, (x) => x ** 3, 0, 2)],
+    ['{m:frac(2pi, 9)}', 2 / 9, volumeBetween((x) => x, (x) => x ** 4, 0, 1)],
     ['{m:18pi}', 18, volumeAboutX(() => 3, 0, 2)],
   ];
   for (const [text, expected, numeric] of printed) {
@@ -234,14 +239,25 @@ test('every volume printed in a worked example is the volume of the region it de
   }
   // the bowl in decimals, to 4 and to 3 significant figures
   assert.equal(Number((128 * Math.PI).toPrecision(4)), 402.1);
-  assert.equal(Number((64 * Math.PI).toPrecision(3)), 201);
+  assert.equal(Number((90 * Math.PI).toPrecision(3)), 283);
+  // the exam's frustum: y = x from h to 2h is 7/3 pi h^3, the big cone less the tip, for several h
+  for (const h of [1, 2, 3.5]) {
+    assert.ok(nearIntegral(volumeAboutX((x) => x, h, 2 * h), (7 / 3) * h ** 3), `frustum h = ${h}`);
+    assert.ok(near((2 * h) ** 2 * (2 * h) / 3 - (h * h * h) / 3, (7 / 3) * h ** 3));
+  }
+  // the y-axis parametric example: x = t, y = t^2 for t from 0 to 2 about the y-axis is 8 pi
+  assert.ok(nearIntegral(integrate((t) => t * t * 2 * t, 0, 2), volumeAboutY(Math.sqrt, 0, 4)) && nearIntegral(volumeAboutY(Math.sqrt, 0, 4), 8));
+  // the number check of the disc formula: y = 3 from 0 to 2 is the cylinder 18 pi
+  assert.ok(nearIntegral(volumeAboutX(() => 3, 0, 2), 3 ** 2 * 2));
+  // the smaller solid in the third faded example: under y = sqrt(x) from 0 to 1 is pi / 2
+  assert.ok(nearIntegral(volumeAboutX(Math.sqrt, 0, 1), 1 / 2));
   // the cone and the sphere, with letters: the integral of a straight line and of a half-circle, for several sizes
   for (const [radius, height] of [[1, 1], [2, 5], [3, 4], [7, 2.5]]) {
     assert.ok(nearIntegral(volumeAboutX((x) => (radius / height) * x, 0, height), (radius * radius * height) / 3), `cone ${radius}, ${height}`);
   }
   for (const radius of [1, 2, 3, 5.5]) assert.ok(nearIntegral(volumeAboutX((x) => Math.sqrt(radius * radius - x * x), -radius, radius), (4 * radius ** 3) / 3), `sphere ${radius}`);
-  // the sphere's own steps: r^3 - r^3/3 = 2 r^3 / 3 at x = r, and the same with a minus sign at x = -r
-  for (const radius of [1, 2, 3]) assert.ok(near(radius ** 3 - radius ** 3 / 3, (2 * radius ** 3) / 3));
+  // the sphere's own steps: r^3 - r^3/3 = 2 r^3 / 3 at x = r, and -r^3 - (-r)^3/3 = -2 r^3 / 3 at x = -r
+  for (const radius of [1, 2, 3]) assert.ok(near(radius ** 3 - radius ** 3 / 3, (2 * radius ** 3) / 3) && near(-(radius ** 3) - (-radius) ** 3 / 3, -(2 * radius ** 3) / 3));
   // the exact end values in the exam answer (b) of the two-curve question
   assert.ok(near(8 / 3 + 8 + 8 - 32 / 5, 184 / 15) && near(-1 / 3 + 2 - 4 + 1 / 5, -32 / 15) && near(184 / 15 + 32 / 15, 72 / 5));
   // the k and the limits found in the unknown-number examples
@@ -285,15 +301,18 @@ test('the options of the multiple-choice questions that name an integrand are ri
     const agrees = yValues.every((y) => near(option(y), (Math.sqrt(y / 3)) ** 2));
     assert.equal(yOptions[i].correct, agrees, `y = 3x^2 about the y-axis: option ${i + 1}`);
   });
-  // between y = x and y = x^2: x^2 - x^4 (the difference of squares), not (x - x^2)^2 and not x - x^2
-  const washerOptions = optionsOf(choiceWith('{m:y=x} and {m:y=x^2} for {m:0<=x<=1} is spun about the x-axis. Which integral'));
-  [(x) => x * x - x ** 4, (x) => (x - x * x) ** 2, (x) => x - x * x].forEach((option, i) => {
-    const agrees = [0.1, 0.4, 0.8].every((x) => near(option(x), x ** 2 - (x * x) ** 2));
+  // between y = x and y = x^4: x^2 - x^8 (the difference of squares), not (x - x^4)^2 and not x - x^4
+  const washerOptions = optionsOf(choiceWith('{m:y=x} and {m:y=x^4} for {m:0<=x<=1} is spun about the x-axis. Which integral'));
+  [(x) => x * x - x ** 8, (x) => (x - x ** 4) ** 2, (x) => x - x ** 4].forEach((option, i) => {
+    const agrees = [0.1, 0.4, 0.8].every((x) => near(option(x), x ** 2 - (x ** 4) ** 2));
     assert.equal(washerOptions[i].correct, agrees, `washer option ${i + 1}`);
   });
-  // the wrong washer is smaller: the volume the square-of-the-difference gives is 1/30, against 2/15
-  assert.ok(nearIntegral(integrate((x) => (x - x * x) ** 2, 0, 1), 1 / 30));
-  assert.ok(!nearIntegral(integrate((x) => (x - x * x) ** 2, 0, 1), 2 / 15));
+  // the wrong washer is smaller: the volume the square-of-the-difference gives is 1/9, against 2/9
+  assert.ok(nearIntegral(integrate((x) => (x - x ** 4) ** 2, 0, 1), 1 / 9));
+  assert.ok(!nearIntegral(integrate((x) => (x - x ** 4) ** 2, 0, 1), 2 / 9));
+  // Dev: the region between y = 4x and y = x^3 (they meet at x = 0 and x = 2), 16x^2 - x^6 and not (4x - x^3)^2
+  assert.deepEqual(range(0, 5).filter((x) => 4 * x === x ** 3), [0, 2]);
+  assert.ok(!nearIntegral(integrate((x) => (4 * x - x ** 3) ** 2, 0, 2), 512 / 21));
   // tube: the square of the difference is wrong at once for the lines y = 2 and y = 1
   assert.deepEqual([2 ** 2 - 1 ** 2, (2 - 1) ** 2], [3, 1]);
 });
@@ -319,8 +338,8 @@ test('the claims in the other multiple-choice and spot-the-mistake questions hol
   // the parametric formula: the t-route and the x-route give the same number for x = t^2, y = t, and dropping dx/dt does not
   assert.ok(nearIntegral(volumeParametric((t) => t, (t) => 2 * t, 0, 2), volumeAboutX(Math.sqrt, 0, 4)));
   assert.ok(!nearIntegral(integrate((t) => t * t, 0, 2), volumeAboutX(Math.sqrt, 0, 4)));
-  // the limits of x for t from 0 to 2 with x = t^2 (the options say 0 to 4, 0 to 2 and 0 to 1)
-  assert.deepEqual([0, 2].map((t) => t * t), [0, 4]);
+  // the limits of x for t from 1 to 2 with x = t^3 (the options say 1 to 8, 1 to 2 and 1 to 4)
+  assert.deepEqual([1, 2].map((t) => t ** 3), [1, 8]);
   // the sphere: the half-circle exists exactly for -r <= x <= r, and the left half has the same volume as the right half
   for (const radius of [1, 3, 4.5]) {
     assert.ok(Number.isNaN(Math.sqrt(radius * radius - (radius + 0.1) ** 2)));
@@ -386,7 +405,7 @@ test('every blank in a "Now you finish it" example is the value of the sum writt
   assert.ok(checked >= 15, `${checked} blanks checked`);
   assert.equal(SOURCE.match(/class="worked faded"/g).length, 5);
   // the one blank that stands after words is k, and 2 is the answer worked out above (k^2 = 4 with k > 0)
-  assert.ok(SOURCE.includes('{m:k=}<span class="blank" data-answers="2">'));
+  assert.ok(SOURCE.includes('{m:m=}<span class="blank" data-answers="2">'));
   assert.ok(near(Math.sqrt(32 / 8), 2));
   // every blank holds a number
   for (const found of SOURCE.matchAll(/class="blank" data-answers="([^"]*)"/g)) assert.ok(Number.isFinite(valueOf(found[1])), found[1]);
@@ -470,7 +489,7 @@ test('every exam part has a mark scheme with one line for each mark, and the mar
 test('the page names the boards carefully, the calculator advice and how to type a volume, links nowhere outside the site, and is plain ASCII', () => {
   assert.match(SOURCE, /Which exam boards need this\?<\/b> Volumes of revolution about the x-axis and the y-axis are part of the Further Maths pure content[^<]*Check your own specification/);
   assert.match(SOURCE, /<b>Calculator or by hand\?<\/b>/);
-  assert.match(SOURCE, /<b>How to type an answer\.<\/b>[\s\S]*?type <span class="typed">32\/5<\/span>/);
+  assert.match(SOURCE, /<b>How to type an answer\.<\/b>[\s\S]*?type <span class="typed">7\/3<\/span>/);
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex

@@ -317,10 +317,11 @@ test('1. the distance from a point to a line: every answer and slip', () => {
   const t = footOnLine(line, [5, 1, 1]).t;
   assert.equal(dotProduct(minus([5, 1, 1], line.point), line.direction), 9);
   check('{m:(5, 1, 1)}. The foot of the perpendicular', t, [[/stopped at/, 9], [/divided by/, 9 / lengthOf(line.direction)]]);
-  const other = lineOf([0, 3, 1], [2, 2, 1]);
-  const { t: otherT, foot } = footOnLine(other, [3, 3, 4]);
-  assert.equal(otherT, 1);
-  check('is the point {m:(3, 3, 4)}. Find the foot', foot, [[/forgot to add/, scaled(otherT, other.direction)], [/vec\(PF\)/, minus(foot, [3, 3, 4])]]);
+  const other = lineOf([1, 0, -1], [2, -1, 2]);
+  const { t: otherT, foot } = footOnLine(other, [4, -4, 3]);
+  assert.equal(otherT, 2);
+  assert.deepEqual(foot, [5, -2, 3]);
+  check('is the point {m:(4, -4, 3)}. Find the foot', foot, [[/forgot to add/, scaled(otherT, other.direction)], [/vec\(PF\)/, minus(foot, [4, -4, 3])]]);
   check('to find the distance from {m:P(4, 2, 5)} to the line', distanceToLine(lineOf([1, 0, 1], [3, 0, 4]), [4, 2, 5]), [[/forgot to divide by/, 10], [/scalar product/, 5]]);
   const third = lineOf([2, 0, 1], [1, 1, 2]);
   const p3 = [0, 3, 2];
@@ -343,8 +344,9 @@ test('2. the distance from a point to a plane: every answer and slip', () => {
   const slipsB = planeSlips(planeB, [1, -2, 4]);
   assert.equal(slipsB.top, -12);
   check('Find the distance from {m:P(1, -2, 4)} to the plane', distanceToPlane(planeB, [1, -2, 4]), [slipsB.negative, slipsB.noDivision]);
-  const planeC = { normal: [1, -2, 2], k: 7 };
-  check('to the plane {m:r"."col(1, -2, 2)=7}', distanceToPlane(planeC, [3, 1, 0]), [[/took the length of the normal/, 6 / 5], [/forgot to divide by/, 6]]);
+  const planeC = { normal: [2, -1, -2], k: 11 };
+  assert.equal(dotProduct(planeC.normal, [3, 1, 0]) - planeC.k, -6);
+  check('to the plane {m:r"."col(2, -1, -2)=11}', distanceToPlane(planeC, [3, 1, 0]), [[/took the length of the normal/, 6 / (2 + 1 + 2)], [/forgot to divide by/, 6]]);
   const planeD = { normal: [2, -2, 1], k: 12 };
   check('Find the distance from the origin to the plane {m:2x-2y+z=12}', distanceToPlane(planeD, [0, 0, 0]), [[/forgot to divide by/, 12], [/multiplied by/, 12 * 3]]);
   const planeE = { normal: [1, 2, 2], k: 3 };
@@ -444,11 +446,12 @@ test('6. putting it together: every answer and slip', () => {
   assert.ok(isOnLineAt(cartesian, [2, 5, 2]));
   check('to the line {m:frac(x, 2)=frac(y-3, 2)=z-1}', distanceToLine(cartesian, pointOnCartesian), [[/found t=0/, footOnLine(cartesian, pointOnCartesian).t], forgotRoot(36)]);
   checkChoice('For which pair of lines does this formula fail to give an answer?', /^Two parallel lines, because/);
-  const planeLambda = { normal: [2, -1, 2], k: 10 };
-  const firstPlane = planeThrough([2, -1, 2], [1, 1, 0]);
-  assert.ok(isNormalTo(planeLambda.normal, [1, 0, -1], [1, 2, 0]), 'the vector-form plane has this normal');
-  assert.equal(firstPlane.k, 1);
-  check('The planes {m:r=col(1, 1, 0)+lambda col(1, 0, -1)+mu col(1, 2, 0)}', distanceBetweenParallelPlanes(firstPlane, planeLambda), [[/forgot to divide by/, 9], [/added the right-hand sides/, 11 / 3]]);
+  const planeLambda = { normal: [-2, -2, 1], k: 5 };
+  assert.deepEqual(crossProduct([1, 0, 2], [0, 1, 2]), [-2, -2, 1]);
+  const firstPlane = planeThrough([-2, -2, 1], [1, 1, 0]);
+  assert.ok(isNormalTo(planeLambda.normal, [1, 0, 2], [0, 1, 2]), 'the vector-form plane has this normal');
+  assert.equal(firstPlane.k, -4);
+  check('The planes {m:r=col(1, 1, 0)+lambda col(1, 0, 2)+mu col(0, 1, 2)}', distanceBetweenParallelPlanes(firstPlane, planeLambda), [[/forgot to divide by/, 9], [/added the right-hand sides/, (-4 + 5) / 3]]);
   const lineHere = lineOf([1, 1, 0], [0, 1, 1]);
   check('Find the distance from {m:P(3, 2, 3)} to the line {m:r=col(1, 1, 0)+t col(0, 1, 1)}', threeSignificantFigures(distanceToLine(lineHere, [3, 2, 3])), [
     [/forgot to divide by/, threeSignificantFigures(lengthOf(crossProduct(minus([3, 2, 3], lineHere.point), lineHere.direction)))],
@@ -469,28 +472,35 @@ test('flip it: every answer and slip', () => {
   equalNumber(distanceToPlane(plane, [7.5, 1, 0]), 4);
   equalNumber(distanceToPlane(plane, [-4.5, 1, 0]), 4);
   check('is 4 units from the plane {m:2x-2y+z=1}. Find {m:h}', 7.5, [[/left out/, 6], [/other side/, -4.5]]);
-  const { foot } = footOnPlane({ normal: [1, 2, 2], k: 3 }, [2, 3, 2]);
-  const tip = plus([1, 1, 0], scaled(3 / 3, [1, 2, 2]));
-  assert.deepEqual(tip, [2, 3, 2]);
-  equalNumber(distanceToPlane({ normal: [1, 2, 2], k: 3 }, tip), 3);
-  assert.deepEqual(foot, [1, 1, 0]);
-  check('on the side that {m:n=col(1, 2, 2)} points to', tip, [[/other side/, minus([1, 1, 0], [1, 2, 2])], [/added 3n/, plus([1, 1, 0], scaled(3, [1, 2, 2]))]]);
-  // l1 = s(1, -1, 0), l2 = (2, 3, k) + t(1, 0, 2): n = (-2, -2, 1), (b - a) . n = k - 10
-  const kSkew = 22;
-  assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [1, -1, 0]), lineOf([2, 3, kSkew], [1, 0, 2])), 4));
-  assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [1, -1, 0]), lineOf([2, 3, -2], [1, 0, 2])), 4), 'k = -2 is the other solution, ruled out by k > 0');
-  check('are 4 apart. Find {m:k}', kSkew, [[/took 10 away from 12/, 2], [/gave abs/, 12]]);
+  const flipPlane = { normal: [2, 2, 1], k: 4 };
+  const F = [1, 0, 2];
+  assert.ok(isOnPlane(flipPlane, F));
+  const tip = plus(F, scaled(6 / lengthOf(flipPlane.normal), flipPlane.normal));
+  assert.deepEqual(tip, [5, 4, 4]);
+  equalNumber(distanceToPlane(flipPlane, tip), 6);
+  assert.ok(dotProduct(flipPlane.normal, tip) > flipPlane.k, 'on the side the normal points to');
+  assert.deepEqual(footOnPlane(flipPlane, tip).foot, F);
+  check('on the side that {m:n=col(2, 2, 1)} points to', tip, [[/other side/, minus(F, scaled(2, flipPlane.normal))], [/added 6n/, plus(F, scaled(6, flipPlane.normal))]]);
+  // l1 = s(2, 1, 0), l2 = (1, k, 3) + t(0, 1, 1): n = (1, -2, 2), (b - a) . n = 7 - 2k
+  assert.deepEqual(crossProduct([2, 1, 0], [0, 1, 1]), [1, -2, 2]);
+  const kSkew = 11;
+  assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, kSkew, 3], [0, 1, 1])), 5));
+  assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, -4, 3], [0, 1, 1])), 5), 'k = -4 is the other solution, ruled out by k > 0');
+  assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, 6, 3], [0, 1, 1])), 5 / 3), 'k = 6 makes the distance 5/3, not 5');
+  check('are 5 apart. Find {m:k}', kSkew, [[/gives a negative/, -4], [/forgot to multiply 5 by/, 6]]);
   checkChoice('How many planes parallel to {m:2x+y+2z=1} are exactly 6 units from it?', /^Two, one on each side$/);
 });
 
 test('mixed review: every answer and slip', () => {
-  const line = lineOf([2, 1, 0], [1, 2, 2]);
-  check('Find the distance from {m:P(8, 1, 6)} to the line', distanceToLine(line, [8, 1, 6]), [forgotRoot(36), [/gave the value of/, footOnLine(line, [8, 1, 6]).t]]);
+  const line = lineOf([1, 3, 0], [2, 1, 2]);
+  assert.deepEqual(footOnLine(line, [1, 9, 6]).foot, [5, 5, 4]);
+  check('Find the distance from {m:P(1, 9, 6)} to the line', distanceToLine(line, [1, 9, 6]), [forgotRoot(36), [/gave the value of/, footOnLine(line, [1, 9, 6]).t]]);
   const plane = { normal: [3, -4, 0], k: 10 };
   check('to the plane {m:3x-4y=10}', distanceToPlane(plane, [5, -2, 7]), [[/forgot to divide by/, 13], [/lost the sign/, Math.abs(3 * 5 - 4 * 2 - 10) / 5]]);
   const planeTwo = { normal: [2, 1, -2], k: 0 };
-  const { foot } = footOnPlane(planeTwo, [4, 1, 0]);
-  check('Find the foot of the perpendicular from {m:P(4, 1, 0)}', foot, [[/added/, plus([4, 1, 0], planeTwo.normal)], [/reflection/, reflectionInPlane(planeTwo, [4, 1, 0])]]);
+  const { foot, s } = footOnPlane(planeTwo, [6, 2, -2]);
+  assert.equal(s, 2);
+  check('Find the foot of the perpendicular from {m:P(6, 2, -2)}', foot, [[/added/, plus([6, 2, -2], scaled(s, planeTwo.normal))], [/reflection/, reflectionInPlane(planeTwo, [6, 2, -2])], [/moved by one/, minus([6, 2, -2], planeTwo.normal)]]);
   checkChoice('What is the quickest way to find the distance between them?', /^Take any point of/);
   const one = lineOf([0, 0, 0], [0, 1, -1]);
   const two = lineOf([2, 2, 0], [2, 0, -1]);
@@ -500,7 +510,7 @@ test('mixed review: every answer and slip', () => {
   check('{m:l_1}: {m:r=s col(0, 1, -1)} and {m:l_2}', distanceBetweenSkewLines(one, two), [negativeDistance(topTwo / lengthOf(nTwo)), [/forgot to divide by/, Math.abs(topTwo)]]);
   check('to the plane {m:r"."col(2, 3, 6)=14}', distanceToPlane({ normal: [2, 3, 6], k: 14 }, [0, 0, 0]), [[/forgot to divide by/, 14], [/divided by/, 14 / 49]]);
   checkChoice('Which expression gives the shortest distance from {m:P} to the line', /^\{m:frac\(abs\(\(p-a\)\*d\), abs\(d\)\)\}$/);
-  checkChoice('Which gives the distance from the origin to the plane', /^\{m:frac\(abs\(d\), sqrt\(a\^2\+b\^2\+c\^2\)\)\}$/);
+  checkChoice('Which gives the distance from the origin to the plane', /^\{m:frac\(abs\(k\), sqrt\(n_1\^2\+n_2\^2\+n_3\^2\)\)\}$/);
   checkChoice('A line {m:r=a+t d} is always the same distance from a plane', /^\{m:d"\."n=0\}$/);
   const same = checkChoice('How far apart are the planes {m:x+2y+2z=3} and {m:3x+6y+6z=9}?', /^0, because they are the same plane$/);
   assert.ok(isMultiple([1, 2, 2], [3, 6, 6]) && 3 * 3 === 9, 'dividing the second plane by 3 gives the first');
@@ -508,14 +518,16 @@ test('mixed review: every answer and slip', () => {
 });
 
 test('exam style: every part worked out again', () => {
-  // question 1: the line (1, 0, 1) + t (3, 0, 4), A(1, 0, 1), P(4, 2, 5)
-  const line = lineOf([1, 0, 1], [3, 0, 4]);
-  const [A, P] = [[1, 0, 1], [4, 2, 5]];
+  // question 1: the line (1, 1, 0) + t (2, -1, 2), A(1, 1, 0), P(7, 1, 3)
+  const line = lineOf([1, 1, 0], [2, -1, 2]);
+  const [A, P] = [[1, 1, 0], [7, 1, 3]];
   check('<b>(a)</b> [1 mark] Find {m:vec(AP)}', minus(P, A), [[/A minus P/, minus(A, P)]]);
-  assert.deepEqual(crossProduct(minus(P, A), line.direction), [8, 0, -6]);
-  check('<b>(c)</b> [2 marks] Find the shortest distance from {m:P}', distanceToLine(line, P), [[/forgot to divide by/, 10], [/multiplied by/, 50]]);
-  const { foot } = footOnLine(line, P);
-  check('<b>(d)</b> [2 marks] Find the foot {m:F} of the perpendicular from {m:P} to {m:l}', foot, [[/forgot to add/, scaled(1, line.direction)]]);
+  const product = crossProduct(minus(P, A), line.direction);
+  assert.deepEqual(product, [3, -6, -6]);
+  check('<b>(c)</b> [2 marks] Find the shortest distance from {m:P}', distanceToLine(line, P), [[/forgot to divide by/, lengthOf(product)], [/multiplied by/, lengthOf(product) * lengthOf(line.direction)]]);
+  const { foot, t } = footOnLine(line, P);
+  assert.equal(t, 2);
+  check('<b>(d)</b> [2 marks] Find the foot {m:F} of the perpendicular from {m:P} to {m:l}', foot, [[/forgot to add/, scaled(t, line.direction)]]);
   check('<b>(e)</b> [1 mark] Find the reflection of {m:P} in {m:l}', reflectionInLine(line, P), [[/gave the foot/, foot]]);
   // question 2: the plane through A, B, C and the point D
   const [B, C, D, E] = [[1, -1, 1], [2, -1, 0], [3, 1, 0], [3, 0, 4]];
@@ -523,10 +535,10 @@ test('exam style: every part worked out again', () => {
   assert.ok(isOnPlane(plane, B) && isOnPlane(plane, C) && isOnPlane(plane, D) && plane.k === 5);
   assert.ok(isMultiple(crossProduct(minus(C, B), minus(D, B)), plane.normal), 'the page\'s normal is a multiple of AB x AC');
   const slips = planeSlips(plane, E);
-  check('<b>(b)</b> [2 marks] Find the shortest distance from {m:D}', distanceToPlane(plane, E), [slips.noDivision, [/forgot to take away/, dotProduct(plane.normal, E) / 3]]);
+  check('<b>(b)</b> [2 marks] Find the shortest distance from {m:Q}', distanceToPlane(plane, E), [slips.noDivision, [/forgot to take away/, dotProduct(plane.normal, E) / 3]]);
   const footE = footOnPlane(plane, E).foot;
-  check('<b>(c)</b> [2 marks] Find the foot {m:F} of the perpendicular from {m:D}', footE, [[/added n to d/, plus(E, plane.normal)]]);
-  check('<b>(d)</b> [1 mark] Find the reflection of {m:D}', reflectionInPlane(plane, E), [[/gave the foot/, footE]]);
+  check('<b>(c)</b> [2 marks] Find the foot {m:F} of the perpendicular from {m:Q}', footE, [[/added n to q/, plus(E, plane.normal)]]);
+  check('<b>(d)</b> [1 mark] Find the reflection of {m:Q}', reflectionInPlane(plane, E), [[/gave the foot/, footE]]);
   // question 3: two skew lines
   const first = lineOf([0, 2, 1], [0, -2, 1]);
   const second = lineOf([1, 3, 4], [1, -2, 0]);
@@ -550,8 +562,9 @@ test('exam style: every part worked out again', () => {
 });
 
 test('the written exam parts: each is shown true when worked out again', () => {
-  // (b) AP x d = (8, 0, -6)
-  assert.deepEqual(crossProduct([3, 2, 4], [3, 0, 4]), [8, 0, -6]);
+  // (b) AP x d = (3, -6, -6)
+  assert.deepEqual(crossProduct([6, 0, 3], [2, -1, 2]), [3, -6, -6]);
+  assert.deepEqual([0 * 2 - 3 * -1, 3 * 2 - 6 * 2, 6 * -1 - 0 * 2], [3, -6, -6]);
   // question 2 (a): the plane through A, B and C is 2x - y + 2z = 5
   const [A, B, C] = [[1, -1, 1], [2, -1, 0], [3, 1, 0]];
   assert.deepEqual(crossProduct(minus(B, A), minus(C, A)), [2, -1, 2]);
@@ -677,11 +690,15 @@ test('the worked examples: distances, feet and reflections are right', () => {
   assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [1, -1, 0]), lineOf([2, 3, 1], [1, 0, 2])), 3));
   // 5: reflections
   assert.ok(sameVector(reflectionInPlane({ normal: [1, 2, 2], k: 3 }, [2, 3, 2]), [0, -1, -2]));
-  assert.ok(sameVector(reflectionInPlane({ normal: [1, -2, 2], k: 0 }, [1, 1, 5]), [-1, 5, 1]));
-  // 6: the plane through (1, 0, 0), (0, 2, 0), (0, 0, 3), and the intercept plane of the faded example
-  const together = planeThrough([6, 3, 2], [1, 0, 0]);
-  assert.ok(isOnPlane(together, [0, 2, 0]) && isOnPlane(together, [0, 0, 3]));
-  equalNumber(distanceToPlane(together, [1, 1, 2]), 1);
+  assert.ok(sameVector(reflectionInPlane({ normal: [1, -2, 2], k: 0 }, [2, -1, 7]), [-2, 7, -1]));
+  assert.equal(footOnPlane({ normal: [1, -2, 2], k: 0 }, [2, -1, 7]).s, 2, 'this example has s = 2');
+  equalNumber(distanceToPlane({ normal: [1, -2, 2], k: 0 }, [-2, 7, -1]), 6);
+  // 6: the plane through (2, 0, 0), (0, 1, 0), (0, 0, 2), and the intercept plane of the faded example
+  assert.deepEqual(crossProduct(minus([0, 1, 0], [2, 0, 0]), minus([0, 0, 2], [2, 0, 0])), [2, 4, 2]);
+  const together = planeThrough([1, 2, 1], [2, 0, 0]);
+  assert.equal(together.k, 2);
+  assert.ok(isOnPlane(together, [0, 1, 0]) && isOnPlane(together, [0, 0, 2]));
+  assert.ok(near(distanceToPlane(together, [3, 2, 1]), Math.sqrt(6)));
   const intercepts = planeThrough([2, 1, 2], [1, 0, 0]);
   assert.ok(isOnPlane(intercepts, [0, 2, 0]) && isOnPlane(intercepts, [0, 0, 1]));
   equalNumber(distanceToPlane(intercepts, [2, 2, 1]), 2);
