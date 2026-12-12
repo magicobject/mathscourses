@@ -145,13 +145,16 @@ test('every typed number answer is worked out again from the question, and each 
   // lesson 6
   const double = sequence((u) => 2 * u + 1, 1, 8);
   expectNumber('{m:u_(n+1)=2u_n+1} and {m:u_1=1}. Work out {m:u_6}', double[5], [2 ** 5, double[4]]);
-  expectNumber('Use the rule to work out {m:u_8}', double[7], [2 * 127, 127 + 1]);
+  const threeFoldPlusTwo = sequence((u) => 3 * u + 2, 1, 8);
+  assert.equal(threeFoldPlusTwo[4], 161);
+  expectNumber('Use the rule to work out {m:u_6}', threeFoldPlusTwo[5], [3 * 161, 161 + 2]);
   assert.equal(double[6], 127);
   const triple = sequence((u) => 3 * u - 2, 2, 8);
   expectNumber('{m:u_(n+1)=3u_n-2} and {m:u_1=2}. Work out {m:u_4}', triple[3], [3 ** 3, 3 ** 4 + 1]);
   expectConstant('{m:3(3^(k-1)+1)-2=3^k+c}', (c, k) => 3 * (3 ** (k - 1) + 1) - 2 - (3 ** k + c), 1, [3 * 1]);
-  const triangular = sequence((u, n) => u + 2 * n, 0, 10);
-  expectNumber('{m:u_(n+1)=u_n+2n} and {m:u_1=0}. Work out {m:u_8}', triangular[7], [triangular[6], triangular[8]]);
+  const addFourN = sequence((u, n) => u + 4 * n, 2, 10);
+  expectNumber('{m:u_(n+1)=u_n+4n} and {m:u_1=2}. Work out {m:u_7}', addFourN[6], [addFourN[5], addFourN[7]]);
+  addFourN.forEach((u, i) => assert.equal(u, 2 * (i + 1) ** 2 - 2 * (i + 1) + 2, 'u_n = 2n^2 - 2n + 2'));
   expectNumber('Work out its value when {m:k=9}', 9 * 8 + 2 * 9, [9 * 8, 9 ** 2]);
   // lesson 7
   const firstComposite = range(1, 100).find((n) => !isPrime(n * n + n + 41));

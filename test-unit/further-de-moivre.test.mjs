@@ -403,7 +403,7 @@ test('lesson 1: every power on the unit circle is worked out by multiplying out,
   const third = c(Math.cos(PI / 3), Math.sin(PI / 3));
   complexCase('Find {m:(cos frac(pi, 3)+i sin frac(pi, 3))^(-2)}', powerOf(third, -2), [{ value: '-1/2+sqrt(3)i/2', z: powerOf(third, 2), name: 'sign' }]);
   const doubled = (angle) => c(Math.cos(angle), Math.sin(angle));
-  numberCase('{m:(cos 2theta+i sin 2theta)^5=cos k theta+i sin k theta}', 10, [2 + 5, 2 ** 5]);
+  numberCase('{m:(cos 2theta+i sin 2theta)^5=cos q theta+i sin q theta}', 10, [2 + 5, 2 ** 5]);
   // the power of the number with angle 2 theta is the number with angle 10 theta, at several angles
   for (const theta of [0.2, 0.7, 1.9]) assert.ok(same(powerOf(doubled(2 * theta), 5), doubled(10 * theta), 1e-9));
   complexCase('Find {m:(e^(i frac(pi, 3)))^3}', powerOf(unit(PI / 3), 3), [{ value: '1', z: c(1), name: 'half' }]);
@@ -512,9 +512,9 @@ test('lesson 4: every power-reduction answer is worked out, and each slip is a r
   complexCase('{m:z=e^(i frac(pi, 6))}. Find {m:z^4-frac(1, z^4)}', fourthDifference, [{ value: 'sqrt(3)', z: c(SQRT3) }, { value: 'sqrt(3)i/2', z: c(0, SQRT3 / 2) }]);
   numberCase('{m:cos^5 theta=frac(cos 5theta+a cos 3theta+10cos theta, 16)}', 5, [10]);
   numberCase('{m:sin^5 theta=frac(sin 5theta-5sin 3theta+a sin theta, 16)}', 10, [20]);
-  numberCase('{m:sin^6 theta=frac(10-15cos 2theta+k cos 4theta-cos 6theta, 32)}', 6, [-6]);
+  numberCase('{m:sin^6 theta=frac(10-15cos 2theta+q cos 4theta-cos 6theta, 32)}', 6, [-6]);
   complexCase('exact value of {m:sin^5(frac(pi, 3))}', c(sin(PI / 3) ** 5), [{ value: '9sqrt(3)/2', z: c(9 * SQRT3 / 2) }, { value: '11sqrt(3)/32', z: c(11 * SQRT3 / 32) }]);
-    numberCase('{m:sin^2 theta=frac(1-cos 2theta, k)}', 2, [4]);
+    numberCase('{m:sin^2 theta=frac(1-cos 2theta, q)}', 2, [4]);
   complexCase('exact value of {m:cos^3(frac(pi, 6))}', c(cos(PI / 6) ** 3), [{ value: '3sqrt(3)/2', z: c(3 * SQRT3 / 2) }]);
   // every power-reduction formula the page states, at several angles, from Math.cos and Math.sin
   for (const theta of [-2.4, -0.7, 0.3, 1.1, 2.6, 3.9]) {
@@ -635,13 +635,13 @@ test('flip it and the mixed review are worked out from the numbers', () => {
 });
 
 test('the exam parts are worked out from the numbers', () => {
-  // question 1: z = -1 - sqrt(3) i
-  const z = c(-1, -SQRT3);
-  polarCase('(a) [3 marks] {m:z=-1-sqrt(3)i}', z, [rt('(2, pi/3)', 'calculator', 2, calculator(z)), rt('(2, -pi/3)', 'acute', 2, -acute(z))]);
-  complexCase('(b) [3 marks] Find {m:z^5}', powerOf(z, 5), [{ value: '-16-16sqrt(3)i', z: powerOf(c(-1, SQRT3), 5), name: 'sign' }, { value: '-5+5sqrt(3)i', z: scale(10 / 32, powerOf(z, 5)), name: 'modulusMultiplied' }]);
-  complexCase('(c) [3 marks] Find {m:z^(-3)}', powerOf(z, -3), [{ value: '-1/8', z: c(-1 / 8), name: 'half' }, { value: '-6', z: c(-6), name: 'modulusMultiplied' }]);
+  // question 1: z = -2 - 2sqrt(3) i
+  const z = c(-2, -2 * SQRT3);
+  polarCase('(a) [3 marks] {m:z=-2-2sqrt(3)i}', z, [rt('(4, pi/3)', 'calculator', 4, calculator(z)), rt('(4, -pi/3)', 'acute', 4, -acute(z))]);
+  complexCase('(b) [3 marks] Find {m:z^5}', powerOf(z, 5), [{ value: '-512-512sqrt(3)i', z: powerOf(c(-2, 2 * SQRT3), 5), name: 'sign' }, { value: '-10+10sqrt(3)i', z: scale(20 / 1024, powerOf(z, 5)), name: 'modulusMultiplied' }]);
+  complexCase('(c) [3 marks] Find {m:z^(-3)}', powerOf(z, -3), [{ value: '-1/64', z: c(-1 / 64), name: 'half' }, { value: '-12', z: c(-12), name: 'modulusMultiplied' }]);
   numberCase('(d) [2 marks] Find the smallest positive integer', [1, 2, 3, 4, 5, 6].find((n) => Math.abs(powerOf(z, n).im) < 1e-9 * Math.hypot(powerOf(z, n).re, powerOf(z, n).im)), [6]);
-  assert.ok(isReal(powerOf(z, 6)) && same(powerOf(z, 3), c(8)), 'z^3 = 8 and z^6 = 64 are real');
+  assert.ok(isReal(powerOf(z, 6)) && same(powerOf(z, 3), c(64)), 'z^3 = 64 and z^6 = 4096 are real');
   // question 2
   const cosFive = (cosine) => 16 * cosine ** 5 - 20 * cosine ** 3 + 5 * cosine;
   numberCase('(b) [2 marks] Hence find the value of {m:cos 5theta}', cosFive(0.5), [0.5 ** 0 * (16 * 0.5 ** 5 - 20 * 0.5 ** 3 - 5 * 0.5)]);

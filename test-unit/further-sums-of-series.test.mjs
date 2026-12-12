@@ -98,9 +98,9 @@ test('the typed answer of every other number question equals what the question a
   expectNumber('Work out {m:1*3+2*4+3*5+"..."+10*12}', written(10, (i) => i * (i + 2)));
   expectNumber('Work out {m:1^2+3^2+5^2+"..."+19^2}', written(10, (i) => (2 * i - 1) ** 2));
   // lesson 7 and the flip-it section: find n from a total
-  expectN('{m:sum(r=1, n)r=91}', 'r', 91);
+  expectN('{m:sum(r=1, n)r=435}', 'r', 435);
   expectN('{m:sum(r=1, n)r=153}', 'r', 153);
-  expectN('{m:sum(r=1, n)r^2=140}', 'r^2', 140);
+  expectN('{m:sum(r=1, n)r^2=819}', 'r^2', 819);
   expectN('{m:sum(r=1, n)r^3=11025}', 'r^3', 11025);
   expectN('{m:sum(r=1, n)2r=156}', '2r', 156);
   expectN('{m:sum(r=1, n)(r^2+r)=frac(n(n+1)(n+2), 3)} equals 330', '(r^2+r)', 330);
@@ -113,11 +113,11 @@ test('the typed answer of every other number question equals what the question a
   for (let n = 1; n <= 25; n += 1) assert.equal(bruteSum(1, n, (r) => r * (r + 1)), n * (n + 1) * (n + 2) / 3, `S_${n}`);
   const workedPartial = (n) => bruteSum(1, n, (r) => r * (r + 1));
   assert.equal(workedPartial(5) - workedPartial(4), 30);
-  // The Flip it question: S_n = n(n+1)^2 is the sum of r(3r+1), so the 10th term is S_10 - S_9 (and the formula is the one printed)
-  for (let n = 1; n <= 25; n += 1) assert.equal(bruteSum(1, n, (r) => r * (3 * r + 1)), n * (n + 1) ** 2, `S_${n}`);
-  const questionPartial = (n) => n * (n + 1) ** 2;
-  expectNumber('{m:S_n=n(n+1)^2} is the sum of the first {m:n} terms. Find the 10th term', questionPartial(10) - questionPartial(9));
-  assert.equal(questionPartial(10) - questionPartial(9), 10 * (3 * 10 + 1)); // the 10th term of the series r(3r+1), added term by term
+  // The Flip it question: S_n = n(n+1)(2n+3) is the sum of 2r(3r+2), so the 10th term is S_10 - S_9 (and the formula is the one printed)
+  for (let n = 1; n <= 25; n += 1) assert.equal(bruteSum(1, n, (r) => 2 * r * (3 * r + 2)), n * (n + 1) * (2 * n + 3), `S_${n}`);
+  const questionPartial = (n) => n * (n + 1) * (2 * n + 3);
+  expectNumber('{m:S_n=n(n+1)(2n+3)} is the sum of the first {m:n} terms. Find the 10th term', questionPartial(10) - questionPartial(9));
+  assert.equal(questionPartial(10) - questionPartial(9), 2 * 10 * (3 * 10 + 2)); // the 10th term of the series 2r(3r+2), added term by term
   // The exam question: S_n = n^2(n+1) is the sum of r(3r-1): the 6th term, and the 4th to 10th terms
   for (let n = 1; n <= 25; n += 1) assert.equal(bruteSum(1, n, (r) => r * (3 * r - 1)), n * n * (n + 1), `S_${n}`);
   const examPartial = (n) => n * n * (n + 1);

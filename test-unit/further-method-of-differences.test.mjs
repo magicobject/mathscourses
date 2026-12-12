@@ -235,7 +235,7 @@ test('the typed answer of every other number question equals what the question a
   assert.ok(Math.abs(Math.exp(logSum(1, 15, 2)) - 6) < 1e-9);
   expectKey(['sum(r=1, 15)ln'], F(6));
   assert.ok(Math.abs(Math.exp(logSum(1, 8, 1)) - 5) < 1e-12);
-  expectKey(['sum(r=1, 8)ln'], F(5));
+  expectKey(['sum(r=1, 24)ln'], F(5));
   const surdSum = (low, high, termFor) => { let total = 0; for (let r = low; r <= high; r += 1) total += termFor(r); return total; };
   assert.ok(Math.abs(surdSum(4, 24, (r) => Math.sqrt(r + 1) - Math.sqrt(r)) - 3) < 1e-12);
   expectKey(['sum(r=4, 24)(sqrt'], F(3));
@@ -351,15 +351,15 @@ const SLIPS = [
   [['frac(29, 30)'], [['30', F(30), 'That is {m:n+1}']]],
   [['sum(r=1, 6)(r^3-(r-1)^3)'], [['215', sub(F(216), ONE), 'took away']]],
   [['sum(r=2, 7)frac(1, r^2-1)'], [['69/56', bruteSum(2, 7, printedTerm('frac(1, r-1)-frac(1, r+1)')), 'before multiplying']]],
-  [['sum(r=1, 8)ln'], [['10', F(10), 'forgot to take away']]],
+  [['sum(r=1, 24)ln'], [['30', F(30), 'forgot to take away']]],
   [['sum(r=1, 7)frac(2, r(r+2))'], [['91/144', mul(F(1, 2), bruteSum(1, 7, printedTerm('frac(1, r)-frac(1, r+2)'))), 'cancel']]],
   [['sum(r=9, 63)frac(1, sqrt'], [['8', F(8), 'forgot to take away'], ['7', F(7), 'took away']]],
   [['S_n=frac(n(n+1)(2n+1), 6)'], [['91', F(6 * 7 * 13, 6), 'sum of six terms']]],
 ];
 // The exam parts are looked up by their part letters and numbers, so the same fragment can appear in two places.
 const EXAM_SLIPS = [
-  [['Find {m:sum(r=1, infinity)frac(1, (r+1)(r+3))}'], [['5/6', add(F(1, 2), F(1, 3)), 'forgot the']]],
-  [['Find {m:sum(r=5, infinity)frac(1, (r+1)(r+3))}'], [['5/12', F(5, 12), 'from {m:r=1}']]],
+  [['Find {m:sum(r=1, infinity)frac(1, (r+3)(r+5))}'], [['9/20', add(F(1, 4), F(1, 5)), 'forgot the']]],
+  [['Find {m:sum(r=5, infinity)frac(1, (r+3)(r+5))}'], [['9/40', F(9, 40), 'from {m:r=1}']]],
   [['Find {m:sum(r=1, infinity)frac(1, (3r-2)(3r+1))}'], [['1', ONE, 'dropped the']]],
   [['S_n>0.33'], [['33', F(33), 'S_33']]],
   [['Find {m:sum(r=1, 6)(r+1)*2^r}'], [['384', mul(F(6), F(64)), 'where the formula has'], ['1792', mul(F(7), F(256)), 'used {m:n=7}']]],
@@ -581,13 +581,13 @@ test('every result the lessons state as a formula in n holds for n = 1 .. 30, ch
     ['sum (2r-1) = n^2', 1, '2r-1', (n) => F(n * n)],
     ['sum 1/(r(r+1)) with S_r - S_(r-1)', 1, 'frac(1, r(r+1))', (n) => F(n, n + 1)],
     ['sum r/(r+1)! = 1 - 1/(n+1)! in exam Q4(b)', 1, 'frac(r, (r+1)!)', (n) => sub(ONE, div(ONE, evaluate(`(${n}+1)!`)))],
-    ['exam Q1(b): 5/12 - (2n+5)/(2(n+2)(n+3)) for 1/((r+1)(r+3))', 1, 'frac(1, (r+1)(r+3))', (n) => sub(F(5, 12), div(F(2 * n + 5), F(2 * (n + 2) * (n + 3))))],
+    ['exam Q1(b): 9/40 - (2n+9)/(2(n+4)(n+5)) for 1/((r+3)(r+5))', 1, 'frac(1, (r+3)(r+5))', (n) => sub(F(9, 40), div(F(2 * n + 9), F(2 * (n + 4) * (n + 5))))],
   ];
   for (const [name, low, termSource, closedForm] of claims) {
     for (let n = Math.max(low, 1); n <= 30; n += 1) assert.ok(same(total(low, termSource)(n), closedForm(n)), `${name} at n = ${n}`);
   }
   // each formula the page prints for these is in the source
-  for (const claim of ['frac(n, n+1)', 'n^2+2n', 'frac(n(3n+5), 2(n+1)(n+2))', 'frac(n, 2n+1)', 'frac(1, 4)-frac(1, 2(n+1)(n+2))', 'frac(n(n+1)(n+2), 3)', '(n+1)!-1', 'frac(n(n+1)(2n+1), 6)', '2n^2+6n', 'frac(5, 12)-frac(2n+5, 2(n+2)(n+3))', '1-frac(1, (n+1)!)', 'frac(n, 3n+1)', 'frac(n, 2(3n+2))', 'n*2^(n+1)', 'frac(n(5n+b), 6(n+2)(n+3))']) assert.ok(SOURCE.includes(claim), claim);
+  for (const claim of ['frac(n, n+1)', 'n^2+2n', 'frac(n(3n+5), 2(n+1)(n+2))', 'frac(n, 2n+1)', 'frac(1, 4)-frac(1, 2(n+1)(n+2))', 'frac(n(n+1)(n+2), 3)', '(n+1)!-1', 'frac(n(n+1)(2n+1), 6)', '2n^2+6n', 'frac(9, 40)-frac(2n+9, 2(n+4)(n+5))', '1-frac(1, (n+1)!)', 'frac(n, 3n+1)', 'frac(n, 2(3n+2))', 'n*2^(n+1)', 'frac(n(5n+b), 6(n+2)(n+3))']) assert.ok(SOURCE.includes(claim), claim);
 });
 
 test('the identities the lessons use hold for many values of r', () => {
@@ -618,8 +618,8 @@ test('the identities the lessons use hold for many values of r', () => {
     ['1/((r+2)(r+3)) = 1/(r+2) - 1/(r+3)', 'frac(1, (r+2)(r+3))', 'frac(1, r+2)-frac(1, r+3)'],
     ['1/(r(r+7)) = (1/7)(1/r - 1/(r+7))', 'frac(1, r(r+7))', 'frac(1, 7)(frac(1, r)-frac(1, r+7))'],
     ['1/(r(r+1)(r+4)) as A/r + B/(r+1) + C/(r+4)', 'frac(1, r(r+1)(r+4))', 'frac(1, 4r)-frac(1, 3(r+1))+frac(1, 12(r+4))'],
-    ['1/(r+1) - 1/(r+3) = 2/((r+1)(r+3)) in exam Q1(a)', 'frac(1, r+1)-frac(1, r+3)', 'frac(2, (r+1)(r+3))'],
-    ['1/((r+1)(r+3)) = (1/2)(1/(r+1) - 1/(r+3))', 'frac(1, (r+1)(r+3))', 'frac(1, 2)(frac(1, r+1)-frac(1, r+3))'],
+    ['1/(r+3) - 1/(r+5) = 2/((r+3)(r+5)) in exam Q1(a)', 'frac(1, r+3)-frac(1, r+5)', 'frac(2, (r+3)(r+5))'],
+    ['1/((r+3)(r+5)) = (1/2)(1/(r+3) - 1/(r+5))', 'frac(1, (r+3)(r+5))', 'frac(1, 2)(frac(1, r+3)-frac(1, r+5))'],
     ['1/((r+2)(r+4)) = (1/2)(1/(r+2) - 1/(r+4))', 'frac(1, (r+2)(r+4))', 'frac(1, 2)(frac(1, r+2)-frac(1, r+4))'],
     ['1/((2r+1)(2r+3)) = (1/2)(1/(2r+1) - 1/(2r+3))', 'frac(1, (2r+1)(2r+3))', 'frac(1, 2)(frac(1, 2r+1)-frac(1, 2r+3))'],
     ['1/((3r-2)(3r+1)) = (1/3)(1/(3r-2) - 1/(3r+1)) in exam Q2(a)', 'frac(1, (3r-2)(3r+1))', 'frac(1, 3)(frac(1, 3r-2)-frac(1, 3r+1))'],
@@ -761,10 +761,10 @@ test('the exam parts and the written proofs carry the right marks, and every mar
 
 test('the exam and prove-it results are true, written out for many n', () => {
   // exam Q1: (a) the identity, (b) the formula, (c) the limit, (d) the tail from r = 5
-  const tail = bruteSum(5, 5000, printedTerm('frac(1, (r+1)(r+3))'));
-  assert.ok(Math.abs(toNumber(tail) - 13 / 84) < 1e-3);
-  assert.ok(same(bruteSum(1, 4, printedTerm('frac(1, (r+1)(r+3))')), F(11, 42)));
-  assert.ok(same(add(F(11, 42), F(13, 84)), F(5, 12)), 'the first four terms and the tail from r = 5 make 5/12');
+  const tail = bruteSum(5, 5000, printedTerm('frac(1, (r+3)(r+5))'));
+  assert.ok(Math.abs(toNumber(tail) - 17 / 144) < 1e-3);
+  assert.ok(same(bruteSum(1, 4, printedTerm('frac(1, (r+3)(r+5))')), F(77, 720)));
+  assert.ok(same(add(F(77, 720), F(17, 144)), F(9, 40)), 'the first four terms and the tail from r = 5 make 9/40');
   // exam Q4: the first five terms of r/(r+1)! make 719/720, and the sum of six terms is 1 - 1/5040
   assert.ok(same(bruteSum(1, 5, printedTerm('frac(r, (r+1)!)')), F(719, 720)) && same(bruteSum(1, 6, printedTerm('frac(r, (r+1)!)')), F(5039, 5040)));
   assert.ok(same(add(add(add(add(F(1, 2), F(1, 3)), F(1, 8)), F(1, 30)), F(1, 144)), F(719, 720)), 'the check on the page');

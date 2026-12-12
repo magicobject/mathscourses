@@ -405,8 +405,8 @@ test('lesson 5: every complex power, sum and square is worked out, and each slip
   const ln = Math.log;
   complexCase('Write {m:e^(ln 4-i frac(pi, 2))} in the form', exponential(c(ln(4), -PI / 2)), [{ value: '4', z: c(4) }, { value: '-i', z: unit(-PI / 2) }, { value: '4i', z: c(0, 4) }]);
   complexCase('Write {m:e^(ln 3-i frac(pi, 3))} in the form', exponential(c(ln(3), -PI / 3)), [{ value: '3/2+3sqrt(3)i/2', z: fromPolar(3, PI / 3) }, { value: '1/2-sqrt(3)i/2', z: unit(-PI / 3) }]);
-  const onePlusThird = add(c(1), unit(PI / 3));
-  polarCase('Write {m:1+e^(i frac(pi, 3))} in exponential form', onePlusThird, [rt('(2, pi/6)', 'addModuli', 2, PI / 6), rt('(sqrt(3), pi/3)', 'anything', SQRT3, PI / 3)]);
+  const sixthPlusHalf = add(unit(PI / 6), unit(PI / 2));
+  polarCase('Write {m:e^(i frac(pi, 6))+e^(i frac(pi, 2))} in exponential form', sixthPlusHalf, [rt('(2, pi/3)', 'addModuli', 2, PI / 3), rt('(sqrt(3), pi/2)', 'anything', SQRT3, PI / 2)]);
   const onePlusMinusHalf = add(c(1), unit(-PI / 2));
   polarCase('Write {m:1+e^(-i frac(pi, 2))} in exponential form', onePlusMinusHalf, [rt('(2, -pi/4)', 'addModuli', 2, -PI / 4), rt('(sqrt(2), -pi/2)', 'anything', SQRT2, -PI / 2)]);
   complexCase('Simplify {m:e^(i frac(2pi, 3))+e^(i frac(pi, 3))}', add(unit(2 * PI / 3), unit(PI / 3)), [{ value: 'sqrt(3)', z: c(2 * Math.cos(PI / 6)) }, { value: 'i', z: c(0, 2 * Math.cos(PI / 3)) }]);
