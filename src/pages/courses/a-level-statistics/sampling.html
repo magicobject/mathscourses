@@ -1,0 +1,1170 @@
+<main class="book strand-st-data" data-calc="scientific" data-book-page="topic" data-topic="sampling">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Sampling and data &middot; Part 1</span>
+      <h1>Populations and samples</h1>
+      <p class="lead">Statistics starts with a question about a whole group: every tree in a wood, every bottle a machine fills, every July at one weather station. Measuring the whole group is often too slow, too costly or impossible, so you measure a sample and use it to say something about the whole. This page shows you seven ways to choose a sample, how to judge whether a sample is fair, and why two samples from the same group give different answers.</p>
+      <p class="where-use"><b>Where you will use this:</b> in every later topic in this course, because all of them work with data from a sample. In Hypothesis tests with the binomial you use a sample to test a claim about a whole population. Exam questions on your board&rsquo;s large data set often ask how a sample from it was chosen.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Populations and samples</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on GCSE <a href="../gcse/averages.html">Averages and spread</a>, in its lesson on sampling and bias: what a population, a sample and a random sample are, what makes a sample biased, and how to scale up from a sample to the whole population. You also need the mean. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-populations-censuses-and-samples">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board. Populations and samples, simple random and opportunity sampling, choosing and criticising a sampling method, and the idea that different samples can lead to different conclusions are AS content for AQA, Edexcel, OCR A and OCR MEI. Some boards name more methods. Edexcel names stratified, systematic and quota sampling, and the difference between a census and a sample. OCR A asks you to criticise systematic, stratified, quota and cluster sampling. OCR MEI names further methods too, including self-selected samples. This page teaches all of them, so check your own board&rsquo;s specification for exactly which methods it names.</p>
+    <p><b>Calculator.</b> The calculator work on this page is arithmetic and making random whole numbers. Your own calculator has a random number function: you give it the smallest and the largest whole number allowed, and each press gives one of them at random. Look for a key or menu item whose name starts with &ldquo;Ran&rdquo;. The calculator on this page has no random number function, so use your own.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from GCSE?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="840" data-mode="value">
+      <p class="qtext">In a random sample of 80 trees from a forest of 2,400 trees, 28 have a leaf disease. Estimate how many of the trees in the whole forest have the disease. Type the number only.</p>
+      <ol class="ladder"><li>What fraction of the sample has the disease?</li><li>{m:28/80=0.35}. Take that fraction of the whole forest.</li></ol>
+      <ul class="wrong">
+        <li data-if="28">That is the number in the sample. The question asks about the whole forest of 2,400 trees.</li>
+        <li data-if="30">That is {m:2400/80}, how many times bigger the forest is than the sample. Multiply it by the 28 diseased trees.</li>
+      </ul>
+      <div class="solution"><p>The fraction of the sample with the disease is {m:28/80=0.35}. For the forest: {m:0.35*2400=840} trees. It is an estimate: another sample would give a slightly different answer.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A bus company wants to know what the adults in a town think of its timetable. Which sample is most likely to be biased?</p>
+      <ul class="options">
+        <li data-correct>The adults waiting at one bus stop at 8 in the morning</li>
+        <li data-why="Every address on the list has the same chance of being chosen, so this sample is not likely to be biased.">Adults chosen at random from a list of every address in the town</li>
+        <li data-why="Chance decides who is asked, and the list covers the whole town, so this sample is not likely to be biased.">Adults chosen by drawing numbered addresses for the whole town out of a hat</li>
+      </ul>
+      <ol class="ladder"><li>Does every adult in the town have the same chance of being asked?</li><li>Who is never at a bus stop at 8 in the morning?</li></ol>
+      <div class="solution"><p>People at a bus stop at 8 in the morning all use the bus, and at one time of day. Adults who drive, walk or travel later have no chance of being asked, so the sample is biased.</p></div>
+    </div>
+    <div class="q" data-answers="4.8" data-mode="value">
+      <p class="qtext">The masses, in kilograms, of five parcels are 4.2, 5.1, 3.8, 6.3 and 4.6. Work out the mean mass, in kilograms. The answer is exact. Type the number only.</p>
+      <ol class="ladder"><li>Add the five masses.</li><li>The total is 24. Divide it by the number of parcels.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.6">That is the median, the middle value in order. The mean is the total divided by 5.</li>
+        <li data-if="24">That is the total of the masses. Divide it by the 5 parcels.</li>
+      </ul>
+      <div class="solution"><p>{m:4.2+5.1+3.8+6.3+4.6=24}, and {m:24/5=4.8} kilograms.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1/14" data-mode="exact">
+      <p class="qtext">30 members are chosen at random from a club of 420 members. What is the probability that one particular member is chosen? Give your answer as a fraction in its simplest form. Type it like <span class="typed">3/8</span>.</p>
+      <ol class="ladder"><li>Every member has the same chance. Compare the number chosen with the number of members.</li><li>Write {m:frac(30, 420)}, then simplify it.</li></ol>
+      <ul class="wrong">
+        <li data-if="30/420">That is the right value, but it is not in its simplest form. Divide the numerator and the denominator by 30.</li>
+        <li data-if="1/30">The denominator here is the number chosen. The probability is the number chosen out of the number of members.</li>
+      </ul>
+      <div class="solution"><p>30 of the 420 members are chosen, so the probability is {m:frac(30, 420)=frac(1, 14)}.</p></div>
+    </div>
+    <div class="q" data-answers="375" data-mode="value">
+      <p class="qtext">Work out {m:frac(3, 8)*1000}. Type the number only.</p>
+      <ol class="ladder"><li>Find one eighth of 1000 first.</li><li>{m:1000/8=125}. Multiply it by 3.</li></ol>
+      <ul class="wrong"><li data-if="125">That is one eighth of 1000. Three eighths is three times as much.</li></ul>
+      <div class="solution"><p>{m:1000/8=125} and {m:3*125=375}.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">Work out {m:1200/48}. Type the number only.</p>
+      <ol class="ladder"><li>How many 48s make 1200?</li><li>{m:48*20=960}. How many more 48s make up the rest?</li></ol>
+      <ul class="wrong"><li data-if="0.04">That is {m:48/1200}, the other way round. Divide 1200 by 48.</li></ul>
+      <div class="solution"><p>{m:48*25=1200}, so {m:1200/48=25}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Populations, censuses and samples</h2>
+    <p>A bakery makes 600 loaves a day and wants to know their mean mass. Weighing all 600 loaves would give the exact answer. Weighing 20 of them is quicker, and gives an estimate.</p>
+    <p>The whole group you want to know about is the <b>population</b>. Here it is the 600 loaves made that day. A population can be people, but also objects, places or times: every bolt a machine makes, every tree in a wood, every day of a year.</p>
+    <ul class="tick">
+      <li>Collecting data from <em>every</em> member of the population is a <b>census</b>. Weighing all 600 loaves is a census.</li>
+      <li>Collecting data from <em>part</em> of the population is a <b>sample</b>. Weighing 20 loaves is a sample of size 20.</li>
+      <li>One member of the population, such as one loaf, is a <b>sampling unit</b>.</li>
+      <li>The list of sampling units you choose from is the <b>sampling frame</b>, for example a numbered list of the day&rsquo;s loaves, 1 to 600. The frame should match the population. Any member missing from the list can never be chosen.</li>
+    </ul>
+    <p>This course writes {m:N} for the number of members in the population and {m:n} for the number in the sample. For the bakery, {m:N=600} and {m:n=20}.</p>
+    <p><b>Census or sample?</b> A census gives the exact value for the whole population, because every member is measured. But it is slow and costly, it produces a lot of data to handle, and it is impossible when the test destroys what it tests (you cannot burn every match to time it and still sell the matches). A sample is quicker and cheaper, and works when the test destroys the item. But it gives only an estimate, a different sample would give a different estimate, and a badly chosen sample can be biased.</p>
+    <p><b>Scaling up.</b> The mean of a sample estimates the mean of the population. To estimate a total for the population, multiply the sample mean by {m:N}. This is the same scaling up as at GCSE.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a census measures every member of the population, and a sample measures some of them. A sample gives an estimate, which may differ from the population&rsquo;s value. Use a sample when a census would be too slow or too costly, or would destroy what you test.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: naming the parts</h3>
+      <p>A wood has 1,350 oak trees. A survey wants the mean height of these trees. Name the population, say why a sample might be used, and suggest a sampling frame.</p>
+      <ol class="steps"><li>The population is all 1,350 oak trees in the wood, because those are the trees the survey wants to know about.</li><li>Measuring the height of a tall tree takes time and equipment, so measuring all 1,350 is slow and costly. A sample is quicker and cheaper.</li><li>A sampling frame: a map of the wood with every oak marked and numbered 1 to 1,350.</li></ol>
+      <p>The sample&rsquo;s mean height will estimate the mean height of all 1,350 oaks.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: estimating a total</h3>
+      <p>A farm has 840 bales of hay. A sample of 25 bales has a mean mass of 212.4 kg. Estimate the total mass of all 840 bales.</p>
+      <ol class="steps"><li>The sample mean, 212.4 kg, estimates the mean mass of all the bales.</li><li>The total is about {m:212.4*840=178416} kg.</li></ol>
+      <p>So the bales have a total mass of about 178,416 kg. It is an estimate: another 25 bales would give a slightly different sample mean.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sample of 30 of the 2,250 bags of compost in a warehouse has a mean mass of 39.7 kg. Estimate the total mass of all the bags, and find what fraction of the bags is in the sample.</p>
+      <ol class="steps"><li>Total mass: about {m:39.7*2250=}<span class="blank" data-answers="89325">___</span> kg.</li><li>{m:2250/30=}<span class="blank" data-answers="75">___</span>, so one bag in every 75 is in the sample.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:39.7*2250=89325} kg, and {m:frac(30, 2250)=frac(1, 75)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: populations, censuses and samples</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A village council collects data from every household in the village about how it heats its home. What is this?</p>
+      <ul class="options">
+        <li data-correct>A census, because every member of the population is included</li>
+        <li data-why="The population here is the households of the village, and every one of them is included, so it is not a sample.">A sample, because a village is only part of the country</li>
+        <li data-why="A sampling frame is the list you choose from. Collecting data from every household is a census.">A sampling frame, because the households can be listed</li>
+      </ul>
+      <ol class="ladder"><li>What is the population: who does the council want to know about?</li><li>Is every member of that population included?</li></ol>
+      <div class="solution"><p>The population is the households in the village, and data comes from every one of them, so it is a census.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A firm makes climbing ropes. To find the load at which a rope breaks, each rope tested is pulled until it snaps. Why must the firm use a sample?</p>
+      <ul class="options">
+        <li data-correct>Testing destroys each rope, so a census would leave no ropes to sell</li>
+        <li data-why="A census measures every rope, so it would give the exact population value. The problem is that it destroys them.">A sample is always more accurate than a census</li>
+        <li data-why="A census is possible for a small population. The problem here is that the test destroys the rope.">There are too few ropes for a census</li>
+      </ul>
+      <ol class="ladder"><li>What happens to a rope that has been tested?</li><li>What would be left if every rope were tested?</li></ol>
+      <div class="solution"><p>The test destroys the rope. A census would test, and so destroy, every rope the firm makes.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">To survey the adults of a town about its parks, a researcher uses the membership list of the town&rsquo;s tennis club as the sampling frame. What is the main problem?</p>
+      <ul class="options">
+        <li data-correct>The list leaves out most adults in the town, and tennis players may use the parks differently from other adults</li>
+        <li data-why="The length of the list is not the problem. The problem is who is missing from it.">The list is too long to number</li>
+        <li data-why="Members of a list can be chosen at random. The problem is who is not on the list.">Members of a tennis club cannot be chosen at random</li>
+      </ul>
+      <ol class="ladder"><li>The sampling frame should match the population. What is the population here?</li><li>Who in the population is not on the list?</li></ol>
+      <div class="solution"><p>The population is all adults in the town, but only tennis club members can be chosen. Everyone else has no chance of being in the sample, and they may use the parks differently.</p></div>
+    </div>
+    <div class="q" data-answers="2256" data-mode="value">
+      <p class="qtext">A sample of 40 of the 960 boxes in a delivery has a mean mass of 2.35 kg. Estimate the total mass, in kilograms, of all 960 boxes. Type the number only.</p>
+      <ol class="ladder"><li>The sample mean estimates the mean mass of every box.</li><li>Multiply the sample mean by the number of boxes in the whole delivery.</li></ol>
+      <ul class="wrong">
+        <li data-if="94">That is {m:2.35*40}, the total mass of the 40 boxes in the sample. The question asks about all 960 boxes.</li>
+      </ul>
+      <div class="solution"><p>{m:2.35*960=2256} kg.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A sample of 45 households is chosen from a town&rsquo;s 1,800 households. What percentage of the households are in the sample? The answer is exact. Type the number only.</p>
+      <ol class="ladder"><li>Write the sample as a fraction of the population: {m:frac(45, 1800)}.</li><li>Multiply the fraction by 100 to make a percentage.</li></ol>
+      <ul class="wrong">
+        <li data-if="40">That is {m:1800/45}, the number of households for each one in the sample. Work out {m:frac(45, 1800)*100}.</li>
+        <li data-if="0.025">That is the fraction as a decimal. Multiply it by 100 for a percentage.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(45, 1800)=0.025}, and {m:0.025*100=2.5}, so 2.5% of the households are in the sample.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A survey studies the trees in a park. Which of these is a sampling unit?</p>
+      <ul class="options">
+        <li data-correct>One tree in the park</li>
+        <li data-why="Every tree in the park together is the population, not one sampling unit.">Every tree in the park</li>
+        <li data-why="A list of the trees is the sampling frame. A sampling unit is one member.">A numbered list of the trees in the park</li>
+      </ul>
+      <ol class="ladder"><li>A sampling unit is one member of the population.</li><li>What is one member of this population?</li></ol>
+      <div class="solution"><p>The population is the trees in the park, so one sampling unit is one tree.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Simple random sampling</h2>
+    <p>A sample is <b>random</b> when chance decides who is in it, not a person. In a <b>simple random sample</b> of size {m:n}, every possible group of {m:n} members has the same chance of being the sample. So every member has the same chance of being chosen: {m:n} out of {m:N}. For a sample of 20 from 600 loaves, each loaf has a chance of {m:frac(20, 600)=frac(1, 30)}.</p>
+    <p><b>How to choose one.</b></p>
+    <ol>
+      <li>Get the sampling frame: a list of every member of the population.</li>
+      <li>Number the members 1 to {m:N}.</li>
+      <li>Make random whole numbers from 1 to {m:N}.</li>
+      <li>Ignore a number that is already chosen, and carry on until you have {m:n} different numbers.</li>
+      <li>The members with those numbers are the sample.</li>
+    </ol>
+    <p><b>With a calculator.</b> Use the random number function with smallest value 1 and largest value {m:N}. In your working, write: &ldquo;Number the members 1 to {m:N}. Use the calculator&rsquo;s random number function to make whole numbers from 1 to {m:N}, ignoring repeats, until there are {m:n} different numbers. Those members are the sample.&rdquo;</p>
+    <p><b>With random digits.</b> A question may give random digits instead, printed in blocks of five. Read them from left to right in groups of as many digits as {m:N} has: two digits for up to 99, three for up to 999. Number the members to match, for example 001 to 480. Ignore a group that is 0, more than {m:N}, or a repeat. For a small population you can also put numbered tickets in a hat and draw {m:n} of them.</p>
+    <p><b>Good:</b> chance does the choosing, so the method cannot favour anyone, and every member has the same chance. <b>Not so good:</b> it needs a sampling frame, which may not exist. In a large or spread-out population, reaching the members chosen can be slow and costly. A small random sample can still be unusual by chance.</p>
+    <div class="key">
+      <p><b>Key idea:</b> in a simple random sample, every group of {m:n} members is equally likely to be chosen. Number the sampling frame 1 to {m:N}, make random numbers from 1 to {m:N}, and ignore repeats.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using random digits</h3>
+      <p>The 480 trees in an orchard are numbered 001 to 480. Choose a simple random sample of 4 trees with these random digits: 57204 12630 41198 40926.</p>
+      <ol class="steps"><li>Read the digits in groups of three, because 480 has three digits: 572, 041, 263, 041, 198, 409, and so on.</li><li>572 is more than 480, so ignore it. Keep 041 and 263.</li><li>The next 041 is a repeat, so ignore it. Keep 198 and 409.</li></ol>
+      <p>The sample is trees 041, 263, 198 and 409. Six groups were read to find four trees.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The 85 members of a club are numbered 01 to 85. Choose a simple random sample of 3 members with the random digits 39920 78539 64112.</p>
+      <ol class="steps"><li>Read in pairs, because 85 has two digits. The first pair is 39: keep it.</li><li>The second pair is <span class="blank" data-answers="92">___</span>. It is more than 85, so ignore it.</li><li>The next two pairs are 07 and <span class="blank" data-answers="85">___</span>. Keep both.</li><li>The number of pairs read to find 3 members is <span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The pairs are 39, 92, 07, 85. Ignore 92. The sample is members 39, 07 and 85, from 4 pairs.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: simple random sampling</h2>
+    <div class="q" data-answers="33" data-mode="value">
+      <p class="qtext">The 60 sheep in a field are numbered 01 to 60. A simple random sample of 4 sheep is chosen with the random digits 84160 96127 09335, read in pairs. What is the number of the fourth sheep chosen? Type the number only.</p>
+      <ol class="ladder"><li>Split the digits into pairs: 84, 16, 09, 61, and so on.</li><li>Ignore any pair above 60 and any repeat. Keep going until you have four.</li></ol>
+      <ul class="wrong">
+        <li data-if="9;09">09 has already been chosen, as the second sheep. A repeat is ignored.</li>
+        <li data-if="61">61 is more than 60, so there is no sheep 61. Ignore it.</li>
+        <li data-if="27">That is the third sheep chosen. Carry on to the fourth.</li>
+      </ul>
+      <div class="solution"><p>The pairs are 84, 16, 09, 61, 27, 09, 33. Ignore 84 and 61 (more than 60) and the second 09 (a repeat). The sample is 16, 09, 27 and 33, so the fourth sheep is number 33.</p></div>
+    </div>
+    <div class="q" data-answers="1/40" data-mode="exact">
+      <p class="qtext">A simple random sample of 15 is taken from 600 invoices. What is the probability that one particular invoice is in the sample? Give your answer as a fraction in its simplest form. Type it like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>In a simple random sample every invoice has the same chance: {m:n} out of {m:N}.</li><li>Write {m:frac(15, 600)} and simplify it.</li></ol>
+      <ul class="wrong">
+        <li data-if="15/600">That is the right value, but it is not in its simplest form. Divide the numerator and the denominator by 15.</li>
+        <li data-if="1/15">The denominator should be the number of invoices, 600, divided down. Work out {m:frac(15, 600)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(15, 600)=frac(1, 40)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A factory has 500 workers. Which of these is a simple random sample of 20 of them?</p>
+      <ul class="options">
+        <li data-correct>Number the workers 1 to 500 and choose 20 different numbers with a calculator&rsquo;s random number function</li>
+        <li data-why="Who arrives first decides who is in the sample, not chance. Workers on later shifts cannot be chosen.">The first 20 workers through the gate in the morning</li>
+        <li data-why="The workers choose themselves, so chance does not decide who is in the sample.">The first 20 workers who volunteer</li>
+      </ul>
+      <ol class="ladder"><li>In a simple random sample, chance decides who is chosen.</li><li>Which method gives every group of 20 workers the same chance?</li></ol>
+      <div class="solution"><p>Numbering every worker and choosing numbers at random gives every group of 20 workers the same chance. In the other two, the time of arrival or the workers themselves decide.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">While you choose a simple random sample, the calculator gives a number that is already in the sample. What should you do?</p>
+      <ul class="options">
+        <li data-correct>Ignore it and make another random number</li>
+        <li data-why="Each member can be in the sample once only. Counting one twice gives that member extra weight.">Use it, so that member is in the sample twice</li>
+        <li data-why="There is no need. Ignoring the repeat keeps every member&rsquo;s chance the same.">Start again from the beginning</li>
+      </ul>
+      <ol class="ladder"><li>Can one member be in the sample twice?</li><li>What does the method say about a repeat?</li></ol>
+      <div class="solution"><p>Ignore the repeat and make another number, until there are {m:n} different members.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A survey takes a simple random sample of 50 farms from all the farms in a large county. What is the main disadvantage of this method here?</p>
+      <ul class="options">
+        <li data-correct>The farms chosen may be far apart, so visiting them all is slow and costly</li>
+        <li data-why="In a simple random sample every farm has the same chance of being chosen.">Some farms have more chance of being chosen than others</li>
+        <li data-why="It does need a sampling frame: a list of every farm in the county, numbered.">It cannot be done without asking the farms to volunteer</li>
+      </ul>
+      <ol class="ladder"><li>Think about where 50 farms chosen at random from a large county would be.</li><li>What does it take to collect data from each of them?</li></ol>
+      <div class="solution"><p>The method is fair, but the farms chosen are likely to be spread all over the county, so reaching them all takes a lot of time and money.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The 250 rooms in a hotel are numbered 001 to 250. A simple random sample of 3 rooms is chosen with the random digits 30719 82446 01572 13008, read in groups of three. How many groups do you read to find the 3 rooms? Type the number only.</p>
+      <ol class="ladder"><li>The groups are 307, 198, 244, 601, and so on.</li><li>Ignore any group above 250. Count every group you read, kept or not, until 3 rooms are chosen.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the number of rooms. Count the groups you ignore as well.</li>
+        <li data-if="5">After five groups only two rooms are chosen: 601 and 572 are more than 250.</li>
+      </ul>
+      <div class="solution"><p>The groups are 307, 198, 244, 601, 572, 130. Ignore 307, 601 and 572. Rooms 198, 244 and 130 are chosen after 6 groups.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Systematic sampling</h2>
+    <p>A list has 200 names, and you want a sample of 10. Take every 20th name, because {m:200/10=20}. Choose a start at random from 1 to 20, say 7. The sample is names 7, 27, 47, and so on up to 187.</p>
+    <p>That is a <b>systematic sample</b>: members are taken at regular intervals from an ordered list.</p>
+    <ol>
+      <li>Number the list 1 to {m:N}.</li>
+      <li>Work out the interval {m:k=N/n}. If it is not a whole number, use the whole number below it, so the sample stays inside the list.</li>
+      <li>Choose a start at random from 1 to {m:k}, with the calculator&rsquo;s random number function.</li>
+      <li>Take the start, then every {m:k}th member after it, until you have {m:n} members.</li>
+    </ol>
+    <p>The {m:r}th member chosen is {m:"start"+(r-1)k}, because each step adds {m:k} and the first member has had no steps.</p>
+    <p><b>Good:</b> it is quick and simple, and the sample is spread evenly through the list. It suits a long list or a production line (&ldquo;test every 50th item&rdquo;). <b>Not so good:</b> it needs an ordered list. If the list has a pattern that repeats every {m:k} members, every member chosen is at the same point of the pattern, and the sample is biased. It is not a simple random sample: once the start is chosen the rest is fixed, so there are only {m:k} possible samples, and two members next to each other in the list can never both be in it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a systematic sample takes every {m:k}th member of an ordered list, with {m:k=N/n} and a start chosen at random from 1 to {m:k}. Watch for a pattern in the list that repeats every {m:k} members.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: invoices</h3>
+      <p>An accountant checks a systematic sample of 40 of a firm&rsquo;s 1,200 invoices, listed by date. The random start is 17. List the first four invoices chosen and the last one.</p>
+      <ol class="steps"><li>The interval is {m:k=1200/40=30}, so the start is chosen from 1 to 30.</li><li>The first four are 17, then {m:17+30=47}, then 77 and 107.</li><li>The 40th is {m:17+39*30=17+1170=1187}.</li></ol>
+      <p>So the invoices chosen are 17, 47, 77, 107, and so on, up to 1187. There are 30 possible samples, one for each start from 1 to 30.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sorting office takes a systematic sample of 35 of the 945 parcels on its list. The random start is 8. Find the interval and the number of the 5th parcel chosen.</p>
+      <ol class="steps"><li>The interval is {m:945/35=}<span class="blank" data-answers="27">___</span>.</li><li>The 5th parcel is {m:8+4*27=}<span class="blank" data-answers="116">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:k=27}, and the 5th parcel is {m:8+108=116}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: systematic sampling</h2>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">A systematic sample of 45 is taken from a list of 2,160 seed packets. What is the sampling interval? Type the number only.</p>
+      <ol class="ladder"><li>The interval is {m:k=N/n}.</li><li>Work out {m:2160/45}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.021;0.0208;0.02">That is {m:45/2160}, the other way round. The interval is the population size divided by the sample size.</li>
+      </ul>
+      <div class="solution"><p>{m:k=2160/45=48}: take every 48th packet.</p></div>
+    </div>
+    <div class="q" data-answers="136" data-mode="value">
+      <p class="qtext">A systematic sample takes every 25th item from a list, starting at item 11. What is the number of the 6th item chosen? Type the number only.</p>
+      <ol class="ladder"><li>The {m:r}th item is {m:"start"+(r-1)k}.</li><li>The 6th item is the start plus five steps of 25.</li></ol>
+      <ul class="wrong">
+        <li data-if="161">That adds six steps. The first item is the start itself, so the 6th item is five steps on.</li>
+        <li data-if="150">That is {m:6*25}. Start from item 11 and add five steps of 25.</li>
+      </ul>
+      <div class="solution"><p>{m:11+5*25=11+125=136}. Check by listing: 11, 36, 61, 86, 111, 136.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">A systematic sample of 24 is taken from a list of 720 trees. How many different samples could this method give? Type the number only.</p>
+      <ol class="ladder"><li>Once the start is chosen, the whole sample is fixed.</li><li>How many starts are possible? Find the interval first.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is the sample size. The number of possible samples is the number of possible starts, 1 to the interval.</li>
+      </ul>
+      <div class="solution"><p>The interval is {m:720/24=30}. The start is one of 1 to 30, and each start gives one sample, so there are 30 possible samples.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A shop lists its takings for every day of the year, in date order. To estimate the mean daily takings, the manager takes every 7th day, starting at day 3. What is the problem?</p>
+      <ul class="options">
+        <li data-correct>Every day chosen is the same day of the week, and takings may differ from one day of the week to another</li>
+        <li data-why="The start must be between 1 and the interval, and 3 is. The problem is the pattern in the list.">The start should have been day 1</li>
+        <li data-why="A systematic sample of dates is fine when the interval does not match a pattern in the list.">A systematic sample can never be used for dates</li>
+      </ul>
+      <ol class="ladder"><li>The list has a pattern that repeats every 7 days. What is it?</li><li>Day 3, day 10, day 17: what do these days have in common?</li></ol>
+      <div class="solution"><p>The week repeats every 7 days, so every day chosen is the same day of the week. If, say, they are all Saturdays, the sample says nothing about quieter days, and the estimate is biased.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is a systematic sample not a simple random sample?</p>
+      <ul class="options">
+        <li data-correct>Once the start is chosen, the rest of the sample is fixed, so two members next to each other in the list can never both be in it</li>
+        <li data-why="The start is chosen at random, from 1 to the interval.">The start is not chosen at random</li>
+        <li data-why="Every member is in exactly one of the possible samples, so every member has the same chance. The difference is which groups can occur.">Some members of the list have no chance of being chosen</li>
+      </ul>
+      <ol class="ladder"><li>In a simple random sample, every group of {m:n} members is equally likely.</li><li>Can members 5 and 6 both be in a systematic sample?</li></ol>
+      <div class="solution"><p>Each member has the same chance, but most groups of {m:n} members can never be the sample, for example any group with two neighbours in it. So it is not a simple random sample.</p></div>
+    </div>
+    <div class="q" data-answers="3592" data-mode="value">
+      <p class="qtext">A machine fills 3,600 bottles in a shift. A systematic sample of 60 bottles is checked, and the random start is bottle 52. What is the number of the last bottle checked? Type the number only.</p>
+      <ol class="ladder"><li>Find the interval: {m:3600/60}.</li><li>The 60th bottle is the start plus 59 steps.</li></ol>
+      <ul class="wrong">
+        <li data-if="3652">That adds 60 steps, which runs past the end of the list. The 60th bottle is 59 steps after the start.</li>
+      </ul>
+      <div class="solution"><p>The interval is {m:3600/60=60}. The last bottle is {m:52+59*60=52+3540=3592}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Stratified sampling</h2>
+    <p>A population of 200 has 120 people in group A and 80 in group B. A sample of 10 should have the same split: group A is {m:frac(120, 200)} of the population, so it gets {m:frac(120, 200)*10=6} places, and group B gets 4.</p>
+    <p>Groups like these, which do not overlap and together make up the whole population, are <b>strata</b> (one of them is a <b>stratum</b>). In a <b>stratified sample</b>, each stratum gets its share of the sample in proportion to its size. Then a simple random sample of that size is taken inside each stratum.</p>
+    <p>The number taken from a stratum is {m:frac("size of stratum", N)*n}.</p>
+    <p><b>Rounding.</b> Round each number to the nearest whole number, then check that they add up to {m:n}. If rounding makes the total one too many or one too few, change the stratum whose value was nearest to halfway, and say so.</p>
+    <p><b>Good:</b> every stratum is represented in its fair share. When the strata differ from each other (ages, types, sites), this makes the estimate more reliable than a simple random sample of the same size. Chance still chooses inside each stratum. <b>Not so good:</b> you need the size of each stratum and a sampling frame for each one, and the strata must be clear-cut, with no member in two of them.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a stratified sample takes {m:frac("size of stratum", N)*n} members from each stratum, by simple random sampling inside it. Check that the rounded numbers add up to {m:n}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: whole numbers</h3>
+      <p>A vet&rsquo;s practice has 960 registered animals: 432 dogs, 336 cats and 192 others. Find how many of each to put in a stratified sample of 40.</p>
+      <ol class="steps"><li>Dogs: {m:frac(432, 960)*40=18}.</li><li>Cats: {m:frac(336, 960)*40=14}.</li><li>Others: {m:frac(192, 960)*40=8}.</li></ol>
+      <p>Check: {m:18+14+8=40}. Then the practice numbers its dogs 1 to 432 and chooses 18 of them with random numbers, and the same for the cats and the others.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: rounding</h3>
+      <p>A college has 1,130 students: 517 in the first year, 389 in the second and 224 in the third. Find how many of each year to put in a stratified sample of 60.</p>
+      <ol class="steps"><li>First year: {m:frac(517, 1130)*60=27.45"..."}, which rounds to 27.</li><li>Second year: {m:frac(389, 1130)*60=20.65"..."}, which rounds to 21.</li><li>Third year: {m:frac(224, 1130)*60=11.89"..."}, which rounds to 12.</li></ol>
+      <p>Check: {m:27+21+12=60}, so no change is needed.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>An orchard has 600 trees: 330 apple, 150 pear and 120 plum. Find how many of each to put in a stratified sample of 20.</p>
+      <ol class="steps"><li>Apple: {m:frac(330, 600)*20=}<span class="blank" data-answers="11">___</span>.</li><li>Pear: {m:frac(150, 600)*20=}<span class="blank" data-answers="5">___</span>.</li><li>Plum: {m:frac(120, 600)*20=}<span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>11 apple, 5 pear and 4 plum trees, and {m:11+5+4=20}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: stratified sampling</h2>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A factory has 1,500 workers: 900 on the day shift and 600 on the night shift. How many night-shift workers should be in a stratified sample of 45? Type the number only.</p>
+      <ol class="ladder"><li>Use {m:frac("size of stratum", N)*n}.</li><li>Work out {m:frac(600, 1500)*45}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That is the number from the day shift. The night shift has 600 of the 1,500 workers.</li>
+        <li data-if="22;23;22.5">That splits the sample equally. The shares must be in proportion to the size of each shift.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(600, 1500)*45=0.4*45=18}. The day shift gets the other 27.</p></div>
+    </div>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">A wood is split into three zones with 412, 287 and 151 trees. How many trees from the zone with 287 trees should be in a stratified sample of 50? Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Add the zones to find {m:N}.</li><li>{m:N=850}. Work out {m:frac(287, 850)*50} and round it to the nearest whole number.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That cuts off the decimal part. {m:16.88"..."} rounds to the nearest whole number, which is up.</li>
+      </ul>
+      <div class="solution"><p>{m:N=412+287+151=850}. {m:frac(287, 850)*50=16.88"..."}, which rounds to 17. (The other zones get 24 and 9, and {m:24+17+9=50}.)</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A theatre has 1,248 seats: 624 in the stalls, 416 in the circle and 208 in the balcony. A stratified sample of 36 seats is checked for damage. How many balcony seats are in it? Type the number only.</p>
+      <ol class="ladder"><li>What fraction of the seats are in the balcony?</li><li>{m:frac(208, 1248)=frac(1, 6)}. Take that fraction of 36.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That splits the 36 equally between the three parts. The balcony has the fewest seats, so it gets the smallest share.</li>
+        <li data-if="18">That is the number from the stalls, which have half the seats.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(208, 1248)*36=frac(1, 6)*36=6}. The stalls get 18 and the circle 12.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A survey of the hours that adults in a town sleep splits them into age groups. Why might a stratified sample by age be better than a simple random sample of the same size?</p>
+      <ul class="options">
+        <li data-correct>If the age groups sleep differently, the stratified sample is sure to include each group in its fair share</li>
+        <li data-why="A stratified sample still uses chance, inside each stratum, and both samples are the same size.">A stratified sample needs no random numbers</li>
+        <li data-why="Both samples use chance. A stratified sample fixes how many come from each age group, which can make the estimate more reliable, but it is not free of all error.">A stratified sample can never be biased or unusual</li>
+      </ul>
+      <ol class="ladder"><li>What could happen to the age groups in a simple random sample, by chance?</li><li>What does a stratified sample fix in advance?</li></ol>
+      <div class="solution"><p>By chance, a simple random sample could have too many young adults and too few older ones. A stratified sample fixes each age group&rsquo;s share, so if the groups sleep differently, the estimate is more reliable.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is needed for a stratified sample but not for a simple random sample?</p>
+      <ul class="options">
+        <li data-correct>The size of each stratum, and a list of the members of each stratum</li>
+        <li data-why="Both methods use random numbers: a stratified sample uses them inside each stratum.">A way of making random numbers</li>
+        <li data-why="Either method works with any sample size.">A larger sample size</li>
+      </ul>
+      <ol class="ladder"><li>What do you need to work out each stratum&rsquo;s share?</li><li>What do you need to choose at random inside a stratum?</li></ol>
+      <div class="solution"><p>The share for each stratum needs the stratum&rsquo;s size, and choosing at random inside it needs a list of its members.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A population has three strata of sizes 245, 168 and 87. How many members of the stratum of size 245 should be in a stratified sample of 30? Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>{m:N=245+168+87=500}.</li><li>Work out {m:frac(245, 500)*30} and round it to the nearest whole number.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That cuts off the decimal part of 14.7. Round to the nearest whole number.</li>
+        <li data-if="10">That splits the sample equally. The shares must be in proportion to the strata.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(245, 500)*30=14.7}, which rounds to 15. The others are {m:10.08"..."} and {m:5.22}, which round to 10 and 5, and {m:15+10+5=30}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Quota, opportunity and self-selected samples</h2>
+    <p>In the three methods on this page so far, chance chooses the members. In the three below, a person does. They are quicker and cheaper, but they are not random, so they can be biased.</p>
+    <ul class="tick">
+      <li><b>Opportunity sample</b> (also called a convenience sample): use whoever is available at the time and place you collect the data, for example the first 25 shoppers to walk past.</li>
+      <li><b>Self-selected sample</b> (also called a volunteer sample): members of the population decide for themselves to take part, for example by answering an online poll or sending back a card. People with strong views, or more free time, are more likely to reply.</li>
+      <li><b>Quota sample</b>: the population is split into groups, as for a stratified sample, and each group gets a quota in proportion to its size. Then an interviewer chooses anyone who fits a group, until each quota is full.</li>
+    </ul>
+    <p>A quota sample keeps the proportions of the groups right, and needs no sampling frame. But the interviewer, not chance, chooses who to ask. An interviewer may pick people who look friendly or who are quick to find. People who are not there at that time, or who refuse, are left out.</p>
+    <p><b>Good:</b> all three are quick and cheap, and need no sampling frame. <b>Not so good:</b> they are not random, so they can be biased, and there is no way to measure how far from the truth the estimate might be.</p>
+    <div class="key">
+      <p><b>Key idea:</b> in opportunity, self-selected and quota samples, a person chooses the members, not chance. A quota sample fixes the share of each group like a stratified sample, but the interviewer chooses who fills it.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: setting quotas</h3>
+      <p>A market researcher wants a quota sample of 80 adults in a high street. In the town, 35% of adults are aged 18 to 34, 40% are aged 35 to 64 and 25% are 65 or over. Find the quotas, and say who is likely to be missed if she works on a weekday morning.</p>
+      <ol class="steps"><li>18 to 34: {m:0.35*80=28}.</li><li>35 to 64: {m:0.4*80=32}.</li><li>65 or over: {m:0.25*80=20}. Check: {m:28+32+20=80}.</li><li>On a weekday morning, most adults with jobs are at work, so the people she meets in each age group are mostly those who do not work then.</li></ol>
+      <p>The quotas are 28, 32 and 20. The proportions are right, but within each age group the sample is likely to be biased.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A quota sample of 140 people has quotas of 45%, 30% and 25% for three groups. Find the three quotas.</p>
+      <ol class="steps"><li>{m:0.45*140=}<span class="blank" data-answers="63">___</span>.</li><li>{m:0.3*140=}<span class="blank" data-answers="42">___</span>.</li><li>{m:0.25*140=}<span class="blank" data-answers="35">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>63, 42 and 35, and {m:63+42+35=140}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: quota, opportunity and self-selected samples</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A reporter asks the first 30 people who leave a railway station after 8 in the morning what they think of the trains. What kind of sample is this?</p>
+      <ul class="options">
+        <li data-correct>An opportunity sample</li>
+        <li data-why="Nobody numbered a list or used random numbers: the reporter asked whoever came out first.">A simple random sample</li>
+        <li data-why="The reporter set no quotas for groups: anyone who came out was asked.">A quota sample</li>
+      </ul>
+      <ol class="ladder"><li>Who decides who is asked: chance, a quota, or the time and place?</li><li>The reporter asks whoever is available.</li></ol>
+      <div class="solution"><p>It uses whoever happens to be there at that time, so it is an opportunity sample. It leaves out people who travel at other times or by other means.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A website asks its visitors to answer a poll on a new road plan. Why is the result likely to be biased?</p>
+      <ul class="options">
+        <li data-correct>Visitors choose whether to answer, and people with strong views are more likely to do so</li>
+        <li data-why="A large number of replies does not remove bias. The people who reply chose themselves.">Too many people may answer</li>
+        <li data-why="An online poll can still be self-selected and biased even if the questions are fair. The problem is who chooses to answer.">The questions are online rather than on paper</li>
+      </ul>
+      <ol class="ladder"><li>Who decides who is in this sample?</li><li>Which people are most likely to bother to answer?</li></ol>
+      <div class="solution"><p>It is a self-selected sample. People who feel strongly about the plan are more likely to answer, and people who never visit the website cannot answer at all.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">A quota sample of 75 adults is to be 48% women and 52% men. How many women should be in it? Type the number only.</p>
+      <ol class="ladder"><li>Find 48% of 75.</li><li>{m:0.48*75}.</li></ol>
+      <ul class="wrong">
+        <li data-if="39">That is the number of men, 52% of 75.</li>
+      </ul>
+      <div class="solution"><p>{m:0.48*75=36} women, and {m:75-36=39} men.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the main difference between a quota sample and a stratified sample?</p>
+      <ul class="options">
+        <li data-correct>In a quota sample the interviewer chooses the members of each group; in a stratified sample chance chooses them</li>
+        <li data-why="Both methods give each group a share in proportion to its size.">In a quota sample the groups are not in proportion to their sizes</li>
+        <li data-why="Both methods split the population into groups first.">A quota sample does not split the population into groups</li>
+      </ul>
+      <ol class="ladder"><li>Both methods work out a number for each group in the same way.</li><li>How are the members inside each group chosen?</li></ol>
+      <div class="solution"><p>The numbers per group are worked out the same way. A stratified sample then chooses at random from a list of each group; a quota sample lets the interviewer choose.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A quota sample of 50 visitors to a museum is to be 18% aged under 16, 52% aged 16 to 59 and the rest aged 60 or over. How many should be aged 60 or over? Type the number only.</p>
+      <ol class="ladder"><li>What percentage is &ldquo;the rest&rdquo;?</li><li>{m:100-18-52=30}%. Find that percentage of 50.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is the quota for under 16, 18% of 50.</li>
+        <li data-if="26">That is the quota for 16 to 59, 52% of 50.</li>
+      </ul>
+      <div class="solution"><p>The rest is 30%, and {m:0.3*50=15}. Check: {m:9+26+15=50}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Cluster sampling</h2>
+    <p>A delivery firm has 48 depots, with 25 vans at each. To check the vans&rsquo; tyres, it chooses 6 depots at random and checks every van at them. That is a sample of {m:6*25=150} vans, but the inspectors visit only 6 places.</p>
+    <p>That is a <b>cluster sample</b>. The population is split into <b>clusters</b>: natural groups such as depots, streets, boxes or classes. Some clusters are chosen at random. Then every member of each chosen cluster is in the sample (a one-stage cluster sample), or a simple random sample is taken inside each chosen cluster (two-stage).</p>
+    <p><b>Clusters and strata.</b> In a stratified sample, <em>every</em> stratum is sampled, and the strata are groups that differ from each other. In a cluster sample, only <em>some</em> clusters are sampled, so each cluster should be like a small copy of the population.</p>
+    <p><b>Good:</b> it is much cheaper and quicker when the population is spread out, and you need a list of the clusters, plus a list of the members of the chosen clusters only. <b>Not so good:</b> members of one cluster are often alike (houses in one street, vans at one depot), so the sample can miss the variety in the population. It is usually less reliable than a simple random sample of the same size.</p>
+    <p>OCR A names cluster sampling. Check your own board&rsquo;s specification.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a cluster sample chooses some clusters at random and samples inside those clusters only. It saves time and money when the population is spread out, but members of a cluster are often alike.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the depots</h3>
+      <p>Describe how the delivery firm above should choose its cluster sample of 6 depots, and give one weakness of the method.</p>
+      <ol class="steps"><li>Number the depots 1 to 48. That list is the sampling frame for the clusters.</li><li>Use the random number function to make whole numbers from 1 to 48, ignoring repeats, until there are 6 different numbers.</li><li>Check every van at the 6 depots chosen.</li></ol>
+      <p>Weakness: vans at one depot may all be driven on the same kind of roads, so their tyres may be alike. Six depots may not show the variety across all 48.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A city has 120 blocks of flats. A two-stage cluster sample chooses 5 blocks at random, then 8 flats at random in each chosen block. Find the sample size and the probability that one particular block is chosen.</p>
+      <ol class="steps"><li>Sample size: {m:5*8=}<span class="blank" data-answers="40">___</span> flats.</li><li>The probability is {m:frac(5, 120)}, which in its simplest form is <span class="blank" data-answers="1/24" data-mode="exact">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>40 flats, and {m:frac(5, 120)=frac(1, 24)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: cluster sampling</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">An energy firm picks 5 of a town&rsquo;s 80 streets at random and reads the meter of every house in those 5 streets. What kind of sample is this?</p>
+      <ul class="options">
+        <li data-correct>A cluster sample</li>
+        <li data-why="In a stratified sample every group is sampled. Here only 5 of the 80 streets are.">A stratified sample</li>
+        <li data-why="Chance chooses the streets, but whole streets are taken, so not every group of houses is equally likely.">A simple random sample of houses</li>
+      </ul>
+      <ol class="ladder"><li>Are all the groups sampled, or only some of them?</li><li>The streets are natural groups, chosen at random.</li></ol>
+      <div class="solution"><p>Streets are clusters. Some are chosen at random and every house in them is in the sample, so it is a one-stage cluster sample.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why might the energy firm&rsquo;s cluster sample not represent the whole town well?</p>
+      <ul class="options">
+        <li data-correct>Houses in one street are often alike in size and age, so 5 streets may miss the variety across the town</li>
+        <li data-why="Chance chose the streets, so the firm did not pick them on purpose. The problem is that houses in a street are alike.">The firm chose the streets it liked best</li>
+        <li data-why="Every house in a chosen street is read. The problem is how alike they are.">Some houses in each chosen street are left out</li>
+      </ul>
+      <ol class="ladder"><li>Think about the houses along one street.</li><li>Are they likely to differ as much as houses across the whole town?</li></ol>
+      <div class="solution"><p>Houses along one street are often built at the same time and to a similar size, so they use similar amounts of energy. Five streets may not show the range across the town.</p></div>
+    </div>
+    <div class="q" data-answers="240" data-mode="value">
+      <p class="qtext">An egg farm packs its eggs in trays of 30. Each day, 8 of the 400 trays packed are chosen at random, and every egg on them is checked. How many eggs are checked each day? Type the number only.</p>
+      <ol class="ladder"><li>Every egg on each chosen tray is checked.</li><li>Multiply the number of trays chosen by the eggs on each tray.</li></ol>
+      <ul class="wrong">
+        <li data-if="38">That adds 8 and 30. There are 30 eggs on each of the 8 trays.</li>
+      </ul>
+      <div class="solution"><p>{m:8*30=240} eggs.</p></div>
+    </div>
+    <div class="q" data-answers="1/50" data-mode="exact">
+      <p class="qtext">For the egg farm, what is the probability that one particular tray is chosen on a given day? Give your answer as a fraction in its simplest form. Type it like <span class="typed">3/7</span>.</p>
+      <ol class="ladder"><li>8 trays are chosen at random from 400.</li><li>Write {m:frac(8, 400)} and simplify it.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/400">That is the right value, but it is not in its simplest form. Divide the numerator and the denominator by 8.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(8, 400)=frac(1, 50)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student takes a sample from <a href="data-set.html">the practice data set</a> of monthly weather. She picks 3 of its 30 years at random and uses every row for those years. What kind of sample is this?</p>
+      <ul class="options">
+        <li data-correct>A cluster sample, with each year as a cluster</li>
+        <li data-why="Only 3 of the 30 years are sampled. In a stratified sample every year would be.">A stratified sample, with each year as a stratum</li>
+        <li data-why="Chance picks the years, but whole years are taken, so not every group of rows is equally likely.">A simple random sample of rows</li>
+      </ul>
+      <ol class="ladder"><li>The rows fall into natural groups, one for each year.</li><li>Are all the groups sampled, or only some?</li></ol>
+      <div class="solution"><p>The years are clusters: 3 are chosen at random and every row in them is used. Weather in one year is linked from month to month, so 3 years may be unusual (a hot summer affects several rows at once).</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Choosing and criticising a method</h2>
+    <p>This table compares the seven methods. &ldquo;Random&rdquo; means chance chooses the members.</p>
+    <div class="data-region" role="region" aria-label="The sampling methods compared" tabindex="0">
+    <table class="data-table columns-table">
+      <caption>The sampling methods compared</caption>
+      <thead><tr><th scope="col">Method</th><th scope="col">Random?</th><th scope="col">Needs a list of the population?</th><th scope="col">Best when</th></tr></thead>
+      <tbody>
+        <tr><td>Simple random</td><td>Yes</td><td>Yes</td><td>there is a list and the members can be reached at little cost</td></tr>
+        <tr><td>Systematic</td><td>Only the start</td><td>Yes, in order</td><td>a long list or a production line with no repeating pattern</td></tr>
+        <tr><td>Stratified</td><td>Yes, inside each stratum</td><td>Yes, for each stratum</td><td>the population has groups that differ</td></tr>
+        <tr><td>Cluster</td><td>Yes, the clusters</td><td>Only a list of clusters</td><td>the population is spread out in natural groups</td></tr>
+        <tr><td>Quota</td><td>No</td><td>No</td><td>there is no list, but the group sizes are known</td></tr>
+        <tr><td>Opportunity</td><td>No</td><td>No</td><td>time and money are short</td></tr>
+        <tr><td>Self-selected</td><td>No</td><td>No</td><td>people must agree to take part anyway</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><b>To criticise a sample, ask:</b></p>
+    <ol>
+      <li>Does the sampling frame match the population, or is anyone missing from it?</li>
+      <li>Does chance choose the members, or does a person, or do the members choose themselves?</li>
+      <li>Who is more likely, or less likely, to be chosen? Could that group differ from the rest? (That is bias.)</li>
+      <li>Who did not reply? People who do not reply may differ from those who do.</li>
+      <li>Is the sample big enough? Bigger random samples give estimates that vary less.</li>
+      <li>Are the questions or measurements fair?</li>
+    </ol>
+    <div class="key">
+      <p><b>Key idea:</b> to criticise a sampling method, ask who could not be chosen, who chose themselves and who chose the members. To improve it, suggest a random method with a sampling frame that matches the population, and a larger sample.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: criticising a sample</h3>
+      <p>To estimate the mean time that working adults in a town spend travelling to work, a researcher emails a questionnaire to the 500 members of the town&rsquo;s cycling club, and 140 reply. Give three criticisms and an improvement.</p>
+      <ol class="steps"><li>The sampling frame is wrong: the population is all working adults in the town, but only cycling club members can be chosen.</li><li>Club members may travel differently from other adults (many may cycle to work), so their times may differ. The sample is biased.</li><li>Only 140 of the 500 replied, so the sample is self-selected: the people who reply may differ from those who do not.</li><li>Improvement: take a simple random sample from a list of every address in the town, or a stratified sample by area, and follow up people who do not reply.</li></ol>
+      <p>The sample of 140 is large, but a large biased sample is still biased.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: choosing a method</h3>
+      <p>A supermarket chain wants to check how fresh the fruit is across its 60 stores. Suggest a sampling method, with a reason.</p>
+      <ol class="steps"><li>The fruit is spread across 60 stores, and visiting all of them would be costly.</li><li>The stores are natural clusters. Number them 1 to 60 and choose some at random.</li><li>At each chosen store, check a simple random sample of the fruit on display.</li></ol>
+      <p>A two-stage cluster sample keeps the travel cost down, and chance still chooses the stores and the fruit.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: choosing and criticising a method</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A brickworks makes 5,000 bricks a day, one after another along a production line. An inspector wants to test a sample of them. Which method suits best?</p>
+      <ul class="options">
+        <li data-correct>A systematic sample: test every 100th brick from a random start</li>
+        <li data-why="Bricks are not people with views; a quota sample is for choosing people from known groups without a list.">A quota sample</li>
+        <li data-why="Bricks cannot volunteer, and the inspector should not pick the bricks herself.">A self-selected sample</li>
+      </ul>
+      <ol class="ladder"><li>The bricks come off the line in order, one after another.</li><li>Which method takes members at regular intervals from an ordered list?</li></ol>
+      <div class="solution"><p>The line gives an ordered list, so a systematic sample is quick and spreads the tests across the whole day. (Check that nothing on the line repeats every 100 bricks.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A council wants the views of residents in its 4 wards, which have very different numbers of residents. It has a full list of the residents of each ward. Which method suits best?</p>
+      <ul class="options">
+        <li data-correct>A stratified sample, with the wards as strata</li>
+        <li data-why="The council has full lists, so it does not need to give up on chance. A quota sample lets the interviewer choose.">A quota sample by ward</li>
+        <li data-why="Taking whole wards would leave some wards out completely, and the council wants every ward&rsquo;s views.">A cluster sample of 2 wards</li>
+      </ul>
+      <ol class="ladder"><li>Should every ward be represented?</li><li>The council knows the size of each ward and has a list of its residents.</li></ol>
+      <div class="solution"><p>Every ward should be in the sample in proportion to its size, and the lists allow random sampling inside each ward: a stratified sample.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A local radio station asks listeners to phone in and vote on a plan for a new bypass. It then says the vote shows what people in the region think. What is wrong with this?</p>
+      <ul class="options">
+        <li data-correct>The callers chose to take part, and only listeners could, so the sample is self-selected and biased</li>
+        <li data-why="A large number of calls does not fix the bias. More callers of the same kind are still self-selected.">Too few people are likely to phone in</li>
+        <li data-why="The callers were not chosen by an interviewer with quotas; they chose themselves.">It is a quota sample, so it is biased</li>
+      </ul>
+      <ol class="ladder"><li>Who decided who was in the sample?</li><li>Who could not take part at all?</li></ol>
+      <div class="solution"><p>Listeners who feel strongly are more likely to call, and people who do not listen to that station cannot take part. The result describes the callers, not the region.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which change makes a sample&rsquo;s estimate vary less from one sample to another?</p>
+      <ul class="options">
+        <li data-correct>Taking a larger random sample</li>
+        <li data-why="Asking the same people again gives the same answers. It does not tell you how much other samples would vary.">Asking the same people a second time</li>
+        <li data-why="An opportunity sample is not random, so it can be biased whatever its size.">Using an opportunity sample of the same size</li>
+      </ul>
+      <ol class="ladder"><li>In a small sample, one unusual member changes the mean a lot.</li><li>What happens in a bigger random sample?</li></ol>
+      <div class="solution"><p>In a larger random sample one unusual member has less effect on the mean, so the estimates from different samples are closer together.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A researcher has no list of a town&rsquo;s dog owners, but knows what share of them are aged under 40, 40 to 59, and 60 or over. Which method can she use?</p>
+      <ul class="options">
+        <li data-correct>A quota sample, with quotas set from the age shares</li>
+        <li data-why="A stratified sample needs a list of the members of each age group, and she has no list.">A stratified sample by age</li>
+        <li data-why="A systematic sample needs an ordered list of the dog owners, and she has none.">A systematic sample of dog owners</li>
+      </ul>
+      <ol class="ladder"><li>Which methods need a list of the population?</li><li>Which method uses known group sizes but no list?</li></ol>
+      <div class="solution"><p>With no sampling frame she cannot use a random method. A quota sample keeps the age shares right; she should say that it is not random and may be biased.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>8. Different samples, different conclusions</h2>
+    <p>Two random samples from the same population almost never give the same mean. Which members happen to be chosen changes the result. This is <b>sampling variation</b>. So one sample can point to one conclusion, and another sample to a different one.</p>
+    <p>Using a sample to say something about the population is called <b>inference</b>. Done informally, it goes like this:</p>
+    <ul class="tick">
+      <li>a sample mean is an estimate of the population mean, and another sample would give another estimate;</li>
+      <li>larger random samples give estimates that vary less;</li>
+      <li>a sample result far from a claimed value, compared with how much samples vary, is evidence against the claim. A result close to it is not.</li>
+    </ul>
+    <p>The topic Hypothesis tests with the binomial turns this last idea into a precise test. The examples below use <a href="data-set.html">the practice data set</a> of monthly weather at Lerwick, Tiree and Oxford, 1991 to 2020. The temperatures are the mean daily maximum for each month, in degrees Celsius.</p>
+    <div class="worked">
+      <h3>Worked example: two samples of Oxford Julys</h3>
+      <p>Take the 30 Julys at Oxford as the population. Sample A is a systematic sample of 5, every 6th year from 1991: the Julys of 1991, 1997, 2003, 2009 and 2015. Sample B is every 6th year from 1994: 1994, 2000, 2006, 2012 and 2018. Compare what the two samples say about the claim &ldquo;the mean July temperature at Oxford is more than 24 degrees Celsius&rdquo;.</p>
+      <ol class="steps"><li>Sample A, from the data set: 22.2, 22.8, 23.7, 22.4, 22.6. The total is 113.7, so the mean is {m:113.7/5=22.74}.</li><li>Sample B: 24.8, 20.8, 27.1, 20.5, 27.4. The total is 120.6, so the mean is {m:120.6/5=24.12}.</li><li>Sample A suggests the claim is false (22.74 is below 24). Sample B suggests it is true (24.12 is above 24).</li></ol>
+      <p>The two samples lead to opposite conclusions. The mean of all 30 Julys is 23.05 degrees Celsius, so Sample B happened to pick several hot summers. Five years is a small sample, and July temperatures vary a lot from year to year.</p>
+    </div>
+    <figure class="figure-lg">{fig:sampling-july-means}<figcaption>All six samples of this kind, one for each starting year from 1991 to 1996. The dashed line is the mean of all 30 Julys. Every sample mean is an estimate, and they spread out on both sides of the line.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a pattern in the data set</h3>
+      <p>Oxford has 360 rows in the data set, in order of year and then month. Number them 1 (January 1991) to 360 (December 2020). Why is a systematic sample of 30 of these rows a poor way to estimate the mean monthly temperature at Oxford?</p>
+      <ol class="steps"><li>The interval is {m:360/30=12}.</li><li>Every 12th row is the same month of a later year. Starting at row 1 gives rows 1, 13, 25, and so on: every one is a January.</li><li>The rows follow a yearly cycle, warm in summer and cold in winter, and the interval matches the cycle exactly.</li></ol>
+      <p>The 30 January rows have a mean of 7.99 degrees Celsius (to 2 decimal places), but the mean of all 360 rows is 14.99. The sample is badly biased, because the list has a pattern that repeats every 12 rows.</p>
+    </div>
+    <figure class="figure-lg">{fig:sampling-oxford-cycle}<figcaption>The first 24 Oxford rows. The pattern of one year repeats in the next, 12 rows later.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A systematic sample of Oxford&rsquo;s August rainfall takes every 5th year from 1991: 1991, 1996, 2001, 2006, 2011 and 2016. The rainfall totals, in millimetres, are 11.6, 53.1, 92.0, 58.7, 65.6 and 41.2. Find the sample mean.</p>
+      <ol class="steps"><li>The total is <span class="blank" data-answers="322.2">___</span> millimetres.</li><li>The mean is the total divided by 6: <span class="blank" data-answers="53.7">___</span> millimetres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>11.6 + 53.1 + 92.0 + 58.7 + 65.6 + 41.2 = 322.2, and {m:322.2/6=53.7} millimetres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: samples from the data set</h2>
+    <p>The first question uses the January rainfall at Tiree, from <a href="data-set.html">the practice data set</a>. The years are numbered 01 (1991) to 30 (2020).</p>
+    <div class="data-region" role="region" aria-label="January rainfall at Tiree, 1991 to 2020" tabindex="0">
+    <table class="data-table" id="tiree-january">
+      <caption>January rainfall at Tiree, 1991 to 2020</caption>
+      <thead><tr><th scope="col">Number</th><th scope="col">Year</th><th scope="col">Rainfall <span class="unit">(mm)</span></th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td>1991</td><td>115.9</td></tr>
+        <tr><td>02</td><td>1992</td><td>84.9</td></tr>
+        <tr><td>03</td><td>1993</td><td>258.7</td></tr>
+        <tr><td>04</td><td>1994</td><td>179.7</td></tr>
+        <tr><td>05</td><td>1995</td><td>182.8</td></tr>
+        <tr><td>06</td><td>1996</td><td>88.7</td></tr>
+        <tr><td>07</td><td>1997</td><td>44.4</td></tr>
+        <tr><td>08</td><td>1998</td><td>207.5</td></tr>
+        <tr><td>09</td><td>1999</td><td>173.5</td></tr>
+        <tr><td>10</td><td>2000</td><td>124.8</td></tr>
+        <tr><td>11</td><td>2001</td><td>109.6</td></tr>
+        <tr><td>12</td><td>2002</td><td>155.0</td></tr>
+        <tr><td>13</td><td>2003</td><td>100.8</td></tr>
+        <tr><td>14</td><td>2004</td><td>140.6</td></tr>
+        <tr><td>15</td><td>2005</td><td>148.3</td></tr>
+        <tr><td>16</td><td>2006</td><td>76.6</td></tr>
+        <tr><td>17</td><td>2007</td><td>144.3</td></tr>
+        <tr><td>18</td><td>2008</td><td>161.7</td></tr>
+        <tr><td>19</td><td>2009</td><td>151.8</td></tr>
+        <tr><td>20</td><td>2010</td><td>72.8</td></tr>
+        <tr><td>21</td><td>2011</td><td>100.0</td></tr>
+        <tr><td>22</td><td>2012</td><td>137.8</td></tr>
+        <tr><td>23</td><td>2013</td><td>140.4</td></tr>
+        <tr><td>24</td><td>2014</td><td>187.4</td></tr>
+        <tr><td>25</td><td>2015</td><td>177.6</td></tr>
+        <tr><td>26</td><td>2016</td><td>186.2</td></tr>
+        <tr><td>27</td><td>2017</td><td>83.4</td></tr>
+        <tr><td>28</td><td>2018</td><td>181.6</td></tr>
+        <tr><td>29</td><td>2019</td><td>75.8</td></tr>
+        <tr><td>30</td><td>2020</td><td>130.8</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-answers="147.9" data-mode="value">
+      <p class="qtext">Choose a simple random sample of 4 Januaries from the table, with the random digits 70315 88624 09217 46530 read in pairs. Work out the mean January rainfall of your sample, in millimetres, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>The pairs are 70, 31, 58, 86, 24, 09, and so on. Ignore any pair above 30.</li><li>The sample is numbers 24, 09, 21 and 30. Look up their rainfall, add, and divide by 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="591.7">That is the total of the four values. Divide it by 4 for the mean.</li>
+        <li data-if="147.92;147.93;147.925">Round the mean to 1 decimal place, as the question asks.</li>
+      </ul>
+      <div class="solution"><p>The pairs are 70, 31, 58, 86, 24, 09, 21, 74, 65, 30. Ignore 70, 31, 58, 86, 74 and 65 (above 30). The sample is 24 (2014), 09 (1999), 21 (2011) and 30 (2020), with rainfall 187.4, 173.5, 100.0 and 130.8. The total is 591.7, and {m:591.7/4=147.925}, which is 147.9 millimetres to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Your sample mean for Tiree&rsquo;s January rainfall is below 150 millimetres. Does it prove that the mean of all 30 Januaries is below 150 millimetres?</p>
+      <ul class="options">
+        <li data-correct>No: it is an estimate from 4 years, and another sample of 4 could give a mean above 150</li>
+        <li data-why="A random sample can still be unusual by chance, especially a sample of only 4. It gives an estimate, not proof.">Yes: the sample was chosen at random, so it must match the population</li>
+        <li data-why="Being close to 150 does not make the sample wrong. It means the sample cannot settle the question either way.">No: the sample mean is wrong, because it is close to 150</li>
+      </ul>
+      <ol class="ladder"><li>Would a different set of random digits give the same 4 years?</li><li>Look at the table: how much do the January totals vary?</li></ol>
+      <div class="solution"><p>The January totals range from 44.4 to 258.7 millimetres, so the mean of 4 of them changes a lot from sample to sample. A sample mean a little below 150 is not proof. To be surer, use a larger sample, or all 30 values.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Oxford&rsquo;s 360 rows in the data set are numbered 1 to 360 in order of year, then month, so row 1 is January 1991. A systematic sample takes every 15th row, starting at row 2. How many different months of the year appear in the sample? Type the number only.</p>
+      <ol class="ladder"><li>List the rows: 2, 17, 32, 47, 62, and so on. Which month is each? Row 13 is the January of the next year.</li><li>Row 2 is February. Each step of 15 rows is one year and 3 months, so the month moves on by 3 each time.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">Not every month appears. The month moves on by 3 each step, so it comes back to February after a few steps.</li>
+        <li data-if="24">That is the sample size, {m:360/15}. The question asks how many different months appear.</li>
+      </ul>
+      <div class="solution"><p>Rows 2, 17, 32 and 47 are February, May, August and November. Row 62 is February again, and the pattern repeats. Only 4 different months appear, because 15 rows is one year and 3 months, and 3 goes into 12 four times.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A systematic sample of Oxford&rsquo;s 360 rows takes every 12th row, starting at row 7. Which month is every row in the sample?</p>
+      <ul class="options">
+        <li data-correct>July</li>
+        <li data-why="Row 7 is the seventh month of 1991. Count from row 1, January.">June</li>
+        <li data-why="Every 12th row is the same month of a later year, so the sample has one month only.">A mix of all twelve months</li>
+      </ul>
+      <ol class="ladder"><li>Row 1 is January 1991. Which month is row 7?</li><li>Twelve rows later is the same month a year later.</li></ol>
+      <div class="solution"><p>Row 7 is July 1991, row 19 is July 1992, and so on: every row is a July. The sample mean would estimate the mean July temperature, not the mean over the whole year.</p></div>
+    </div>
+    <div class="q" data-answers="6.67" data-mode="value">
+      <p class="qtext">A systematic sample of the Januaries at Lerwick takes every 5th year from 1993: 1993, 1998, 2003, 2008, 2013 and 2018. The days of air frost in those Januaries are 8, 5, 10, 2, 6 and 9. Work out the sample mean number of days of air frost, to 2 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Add the six values.</li><li>The total is 40. Divide by the number of years in the sample.</li></ol>
+      <ul class="wrong">
+        <li data-if="40">That is the total. Divide it by the 6 years.</li>
+        <li data-if="6.66">{m:40/6=6.666"..."}. To 2 decimal places it rounds up.</li>
+        <li data-if="6.7">Give the answer to 2 decimal places, as the question asks.</li>
+      </ul>
+      <div class="solution"><p>{m:8+5+10+2+6+9=40}, and {m:40/6=6.666"..."}, which is 6.67 days to 2 decimal places.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which usually gives a sample mean closer to the population mean?</p>
+      <ul class="options">
+        <li data-correct>A simple random sample of 20 rather than one of 5</li>
+        <li data-why="A sample of 5 is more easily pulled away from the population mean by one unusual value.">A simple random sample of 5 rather than one of 20</li>
+        <li data-why="Five years in a row can all be unusual together, for example during a run of warm summers. A random sample spreads the choice.">Five consecutive years rather than a random sample of 5</li>
+      </ul>
+      <ol class="ladder"><li>How much can one unusual value move the mean of 5 values? Of 20 values?</li><li>Larger random samples vary less.</li></ol>
+      <div class="solution"><p>In a sample of 20, one unusual value moves the mean a quarter as much as in a sample of 5, so the means of larger random samples cluster more closely around the population mean.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the sample back to the population</h2>
+    <p>So far you started with a population and a method, and found the sample. You can also go the other way: from a sample, work out the size of the population or of a stratum, or name the method that was used.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the population and the method to the sample. {m:N} and {m:n} give the interval {m:k=N/n}; the strata sizes give each stratum&rsquo;s share.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the sample to the population. The interval and the sample size give {m:N=kn}. A stratum&rsquo;s share of the sample equals its share of the population. A description of how the members were chosen names the method.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the population size from a stratum</h3>
+      <p>A stratified sample of 45 has 12 members from a stratum of 320. How many members does the population have?</p>
+      <ol class="steps"><li>The stratum&rsquo;s share of the sample is {m:frac(12, 45)}, and this equals its share of the population, {m:frac(320, N)}.</li><li>So {m:N=320*frac(45, 12)=320*3.75=1200}.</li></ol>
+      <p>Check: {m:frac(320, 1200)*45=12}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the population size from an interval</h3>
+      <p>Two members next to each other in a systematic sample are numbers 14 and 50. The sample has 25 members, and the interval was {m:N/n} exactly. Find {m:N}.</p>
+      <ol class="steps"><li>The interval is {m:k=50-14=36}.</li><li>{m:k=N/n}, so {m:N=kn=36*25=900}.</li></ol>
+      <p>Check: {m:900/25=36}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: naming the method</h3>
+      <p>An inspector chose a number at random from 1 to 9 and got 4. She then tested items 4, 13, 22, 31, and so on. Name the method.</p>
+      <ol class="steps"><li>The items are 9 apart, at regular intervals in an ordered list.</li><li>Only the start was random.</li></ol>
+      <p>It is a systematic sample with interval 9.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="720" data-mode="value">
+      <p class="qtext">A stratified sample of 40 has 15 members from a stratum of 270. How many members does the population have? Type the number only.</p>
+      <ol class="ladder"><li>The stratum&rsquo;s share of the sample, {m:frac(15, 40)}, equals its share of the population, {m:frac(270, N)}.</li><li>{m:N=270*frac(40, 15)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="101.25">That is {m:270*frac(15, 40)}, the fraction the wrong way up. The population is bigger than the stratum.</li>
+      </ul>
+      <div class="solution"><p>{m:N=270*frac(40, 15)=720}. Check: {m:frac(270, 720)*40=15}.</p></div>
+    </div>
+    <div class="q" data-answers="952" data-mode="value">
+      <p class="qtext">A stratified sample of 56 has 21 members from a stratum of 357. How many members does the population have? Type the number only.</p>
+      <ol class="ladder"><li>{m:frac(21, 56)=frac(357, N)}.</li><li>{m:N=357*frac(56, 21)}. Note that {m:357/21=17}.</li></ol>
+      <ul class="wrong">
+        <li data-if="133.875">That is {m:357*frac(21, 56)}, the fraction the wrong way up. The population is bigger than the stratum.</li>
+      </ul>
+      <div class="solution"><p>{m:N=357*frac(56, 21)=17*56=952}. Check: {m:frac(357, 952)*56=21}.</p></div>
+    </div>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">In a systematic sample, the 3rd member chosen is number 61 and the 7th is number 141. What was the random start? Type the number only.</p>
+      <ol class="ladder"><li>From the 3rd to the 7th member is 4 steps of the interval.</li><li>{m:141-61=80}, so the interval is {m:80/4=20}. Go back 2 steps from the 3rd member.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is the interval. The start is the 1st member: go back from 61.</li>
+        <li data-if="41">That is the 2nd member. Go back one more step to the start.</li>
+      </ul>
+      <div class="solution"><p>The interval is {m:80/4=20}. The start is {m:61-2*20=21}. Check: 21, 41, 61, 81, 101, 121, 141.</p></div>
+    </div>
+    <div class="q" data-answers="864" data-mode="value">
+      <p class="qtext">Two members next to each other in a systematic sample are numbers 38 and 65. The sample has 32 members, and the interval was {m:N/n} exactly. Find the size of the population. Type the number only.</p>
+      <ol class="ladder"><li>The interval is the gap between neighbours in the sample.</li><li>{m:k=65-38=27}. Then {m:N=kn}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That is the interval. Multiply it by the sample size.</li>
+      </ul>
+      <div class="solution"><p>{m:k=27}, so {m:N=27*32=864}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An interviewer had to ask 20 men and 25 women. She stopped people in a shopping centre until she had enough of each. Name the method.</p>
+      <ul class="options">
+        <li data-correct>A quota sample</li>
+        <li data-why="She chose who to ask herself, with no list and no random numbers.">A stratified sample</li>
+        <li data-why="She did not ask whoever came along: she stopped once each group was full.">An opportunity sample with no groups</li>
+      </ul>
+      <ol class="ladder"><li>There are fixed numbers for each group.</li><li>Who chose the people in each group: chance or the interviewer?</li></ol>
+      <div class="solution"><p>Fixed numbers for groups, filled by the interviewer&rsquo;s own choice: a quota sample.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A researcher numbered all 75 schools in a county, chose 3 of them at random, and asked every teacher at those 3 schools to fill in a survey. Name the method.</p>
+      <ul class="options">
+        <li data-correct>A cluster sample</li>
+        <li data-why="Only 3 of the 75 schools are sampled. In a stratified sample every school would be.">A stratified sample</li>
+        <li data-why="Whole schools are taken, so not every group of teachers is equally likely.">A simple random sample of teachers</li>
+      </ul>
+      <ol class="ladder"><li>The teachers are in natural groups: their schools.</li><li>Are some or all of the groups sampled?</li></ol>
+      <div class="solution"><p>Schools are clusters: 3 are chosen at random, and everyone in them is asked. It is a one-stage cluster sample.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;My online poll had 2,000 replies, so the result must be free of bias.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The replies are self-selected, and a large biased sample is still biased</li>
+        <li data-why="The number of replies is not the problem: a sample of 2,000 is large. The problem is who chose to reply.">2,000 replies is too few for a poll</li>
+        <li data-why="A self-selected sample can be biased whatever its size. Nothing is wrong with polls being online in itself.">Nothing: a large sample cannot be biased</li>
+      </ul>
+      <ol class="ladder"><li>Who decided who was in Ana&rsquo;s sample?</li><li>Does asking more of the same kind of people remove a bias?</li></ol>
+      <div class="solution"><p>People choose whether to answer an online poll, so the sample is self-selected. More replies of the same kind do not remove the bias.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;For a stratified sample of 40 from strata of 260 and 140, I take 20 from each stratum.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The shares must be in proportion to the strata: 26 from the stratum of 260 and 14 from the stratum of 140</li>
+        <li data-why="The sample size is 40, which is fine. The slip is how it is split.">The sample should be bigger</li>
+        <li data-why="A stratified sample is not split equally: each stratum&rsquo;s share is in proportion to its size.">Nothing: each stratum gets an equal share</li>
+      </ul>
+      <ol class="ladder"><li>What fraction of the population is the stratum of 260?</li><li>{m:frac(260, 400)*40}.</li></ol>
+      <div class="solution"><p>{m:frac(260, 400)*40=26} and {m:frac(140, 400)*40=14}. An equal split gives the smaller stratum too large a share.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> &ldquo;For a systematic sample of 30 from a list of 600, I chose a random start from 1 to 600.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The start must be from 1 to 20, the interval; a later start runs off the end of the list before 30 are chosen</li>
+        <li data-why="The start must be random, so a calculator&rsquo;s random number is right. The slip is the range.">The start should not be chosen at random</li>
+        <li data-why="The interval is 600 divided by 30, which is 20; the slip is the range of the start.">The interval should be 30</li>
+      </ul>
+      <ol class="ladder"><li>Work out the interval {m:600/30}.</li><li>If the start were 500, where would the 30th member be?</li></ol>
+      <div class="solution"><p>The interval is 20, so the start must be from 1 to 20. With a start of 500, the 30th member would be {m:500+29*20=1080}, past the end of the list.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> &ldquo;A quota sample is random, because its quotas match the population.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The interviewer chooses who fills each quota, so chance does not decide</li>
+        <li data-why="The quotas do match the population; that is the point of them. The slip is about how the members are chosen.">The quotas do not match the population</li>
+        <li data-why="A quota sample is not random, so it is not a simple random sample.">Nothing: a quota sample is a simple random sample</li>
+      </ul>
+      <ol class="ladder"><li>What does &ldquo;random&rdquo; mean for a sample?</li><li>Who picks the people in a quota sample?</li></ol>
+      <div class="solution"><p>A sample is random when chance chooses the members. In a quota sample the interviewer does, so it is not random, even though the proportions are right.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> &ldquo;A census is always better than a sample.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A census can be too slow or too costly, and it is impossible when the test destroys the items</li>
+        <li data-why="A census of the whole population gives the exact value, so it is not less accurate. Its problems are cost, time and destructive tests.">A census is less accurate than a sample</li>
+        <li data-why="A census can be done for any population that can be listed and measured; the problem is cost, time or a test that destroys.">A census can only be done on people</li>
+      </ul>
+      <ol class="ladder"><li>What does a census cost?</li><li>Think of testing how long light bulbs last.</li></ol>
+      <div class="solution"><p>A census gives the exact value, but it may take too long or cost too much, and if the test destroys the item (a light bulb run until it fails), a census leaves nothing to sell.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">A systematic sample of 36 is taken from a list of 1,620 trees. What is the sampling interval? Type the number only.</p>
+      <ol class="ladder"><li>{m:k=N/n}.</li><li>Work out {m:1620/36}.</li></ol>
+      <ul class="wrong"><li data-if="0.022;0.0222">That is {m:36/1620}, the other way round.</li></ul>
+      <div class="solution"><p>{m:1620/36=45}.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A garage services 1,050 cars a year: 315 petrol, 525 diesel and 210 electric. How many diesel cars should be in a stratified sample of 30? Type the number only.</p>
+      <ol class="ladder"><li>What fraction of the cars are diesel?</li><li>{m:frac(525, 1050)=frac(1, 2)}.</li></ol>
+      <ul class="wrong"><li data-if="10">That splits the 30 equally. Diesel cars are half of all the cars.</li><li data-if="9">That is the number of petrol cars.</li></ul>
+      <div class="solution"><p>{m:frac(525, 1050)*30=15}. Petrol gets 9 and electric 6.</p></div>
+    </div>
+    <div class="q" data-answers="30504" data-mode="value">
+      <p class="qtext">A sample of 50 of the 1,240 sacks of potatoes in a store has a mean mass of 24.6 kg. Estimate the total mass, in kilograms, of all the sacks. Type the number only.</p>
+      <ol class="ladder"><li>The sample mean estimates the mean mass of every sack.</li><li>Multiply it by the number of sacks in the store.</li></ol>
+      <ul class="wrong"><li data-if="1230">That is {m:24.6*50}, the mass of the sample only.</li></ul>
+      <div class="solution"><p>{m:24.6*1240=30504} kg.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The 40 boxes in a delivery are numbered. 5 boxes are chosen at random and every item in them is checked. Name the method.</p>
+      <ul class="options">
+        <li data-correct>A cluster sample</li>
+        <li data-why="Only 5 of the 40 boxes are sampled, not every box.">A stratified sample</li>
+        <li data-why="The boxes are chosen by chance, so a person did not choose them.">An opportunity sample</li>
+      </ul>
+      <ol class="ladder"><li>The items are in natural groups: the boxes.</li><li>Are some or all of the boxes sampled?</li></ol>
+      <div class="solution"><p>The boxes are clusters, chosen at random, with every item in them checked: a cluster sample.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these methods needs no sampling frame?</p>
+      <ul class="options">
+        <li data-correct>Quota sampling</li>
+        <li data-why="A simple random sample needs a numbered list of the whole population.">Simple random sampling</li>
+        <li data-why="A stratified sample needs a list of the members of each stratum.">Stratified sampling</li>
+      </ul>
+      <ol class="ladder"><li>Which methods use random numbers on a list?</li><li>Which method lets an interviewer choose people who fit?</li></ol>
+      <div class="solution"><p>In a quota sample the interviewer finds people who fit each group, so no list is needed.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A quota sample of 120 people is to have 15% aged under 25. How many people aged under 25 should be in it? Type the number only.</p>
+      <ol class="ladder"><li>Find 15% of 120.</li><li>10% of 120 is 12, and 5% is half of that.</li></ol>
+      <ul class="wrong"><li data-if="102">That is the number aged 25 or over, 85% of 120.</li></ul>
+      <div class="solution"><p>{m:0.15*120=18}.</p></div>
+    </div>
+    <div class="q" data-answers="1/35" data-mode="exact">
+      <p class="qtext">A simple random sample of 24 is taken from 840 parcels. What is the probability that one particular parcel is in the sample? Give your answer as a fraction in its simplest form. Type it like <span class="typed">1/9</span>.</p>
+      <ol class="ladder"><li>Every parcel has the same chance, {m:n} out of {m:N}.</li><li>Simplify {m:frac(24, 840)}.</li></ol>
+      <ul class="wrong"><li data-if="24/840">That is the right value, but it is not in its simplest form. Divide the numerator and the denominator by 24.</li></ul>
+      <div class="solution"><p>{m:frac(24, 840)=frac(1, 35)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two random samples of 10 batteries from the same batch have mean lives of 41.2 hours and 44.8 hours. What is the best conclusion?</p>
+      <ul class="options">
+        <li data-correct>Samples vary: both means estimate the batch&rsquo;s mean life, and a larger sample would give a more reliable estimate</li>
+        <li data-why="Both samples are random, so neither is a mistake. Different samples give different means.">One of the samples must have been chosen wrongly</li>
+        <li data-why="The batteries are from one batch. Different samples from the same population vary, so the means differing does not show two populations.">The batteries must come from two different batches</li>
+      </ul>
+      <ol class="ladder"><li>Do two samples from one population usually give the same mean?</li><li>What does a sample mean estimate?</li></ol>
+      <div class="solution"><p>This is sampling variation. Each sample mean is an estimate of the batch&rsquo;s mean life. A larger random sample would vary less.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer, or open the mark scheme for a written answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact, reason or value.</p>
+    <div class="q" data-answers="21" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] A garden centre has 2,400 plants for sale: 1,080 shrubs, 840 perennials and 480 trees. A stratified sample of 60 plants is checked for pests. How many perennials should be in the sample? Type the number only.</p>
+      <ol class="ladder"><li>Use {m:frac("size of stratum", N)*n}.</li><li>Work out {m:frac(840, 2400)*60}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That splits the 60 equally between the three kinds. The shares must be in proportion.</li>
+        <li data-if="27">That is the number of shrubs.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(840, 2400)*60=0.35*60=21}. (Shrubs 27, trees 12.)</p><ul class="markscheme"><li><b>M1</b> for {m:frac(840, 2400)*60}</li><li><b>A1</b> for 21</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Describe how the perennials in the sample should be chosen. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Inside each stratum, a stratified sample uses a simple random sample.</li><li>What list do you need, and how do you use random numbers on it?</li></ol>
+      <div class="solution"><p>List all 840 perennials and number them 1 to 840. Use the calculator&rsquo;s random number function to make whole numbers from 1 to 840, ignoring repeats, until there are 21 different numbers. Check those plants.</p><ul class="markscheme"><li><b>B1</b> for numbering the perennials 1 to 840 (a sampling frame)</li><li><b>B1</b> for choosing 21 different random numbers from 1 to 840, ignoring repeats</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Give one advantage of the stratified sample here over a simple random sample of 60 plants. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What could happen to the kinds of plant in a simple random sample, by chance?</li><li>Pests may affect shrubs, perennials and trees differently.</li></ol>
+      <div class="solution"><p>Each kind of plant is sure to be in the sample in proportion to its numbers, which matters if pests affect the kinds differently.</p><ul class="markscheme"><li><b>B1</b> for each kind of plant represented in proportion (with a reason in context)</li></ul></div>
+    </div>
+    <div class="q" data-answers="35" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] A hire shop has a list of the 1,575 tools out on hire. A systematic sample of 45 of them is taken to check the return dates. Find the sampling interval. Type the number only.</p>
+      <ol class="ladder"><li>{m:k=N/n}.</li><li>Work out {m:1575/45}.</li></ol>
+      <ul class="wrong"><li data-if="0.029;0.0286">That is {m:45/1575}, the other way round.</li></ul>
+      <div class="solution"><p>{m:1575/45=35}.</p><ul class="markscheme"><li><b>M1</b> for {m:1575/45}</li><li><b>A1</b> for 35</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Explain how the first tool should be chosen, and why the sample is not a simple random sample. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The start is chosen at random, but from which numbers?</li><li>Once the start is fixed, can two neighbouring tools both be chosen?</li></ol>
+      <div class="solution"><p>Choose a whole number at random from 1 to 35 (for example with the calculator&rsquo;s random number function) as the first tool, then take every 35th tool. It is not a simple random sample because once the start is chosen the rest is fixed: most groups of 45 tools, such as any with two neighbouring tools, can never be chosen.</p><ul class="markscheme"><li><b>B1</b> for a random start from 1 to 35</li><li><b>B1</b> for not every group of 45 tools being possible (the rest are fixed by the start)</li></ul></div>
+    </div>
+    <div class="q" data-answers="125.7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] From <a href="data-set.html">the practice data set</a>, a simple random sample of 5 Junes at Lerwick has these sunshine totals, in hours: 147.3, 109.8, 141.7, 91.5 and 138.2. Work out the sample mean, in hours, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Add the five values.</li><li>The total is 628.5. Divide it by 5.</li></ol>
+      <ul class="wrong"><li data-if="628.5">That is the total. Divide it by the 5 Junes.</li></ul>
+      <div class="solution"><p>147.3 + 109.8 + 141.7 + 91.5 + 138.2 = 628.5, and {m:628.5/5=125.7} hours.</p><ul class="markscheme"><li><b>M1</b> for the total 628.5 divided by 5</li><li><b>A1</b> for 125.7</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] A visitor claims that a June at Lerwick has more than 150 hours of sunshine on average. Comment on the claim, using your answer to part (a). Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is the sample mean above or below 150?</li><li>How sure can a sample of 5 make you?</li></ol>
+      <div class="solution"><p>The sample mean, 125.7 hours, is below 150, so the sample does not support the claim. But it is a sample of only 5 Junes, and sunshine varies a lot from year to year, so another sample could give a different mean. The sample is evidence against the claim, not proof.</p><ul class="markscheme"><li><b>B1</b> for 125.7 below 150, so the sample does not support the claim</li><li><b>B1</b> for saying the sample is small and another sample could give a different mean, so this is not certain</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Suggest how the estimate of the mean June sunshine at Lerwick could be made more reliable. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What makes sample means vary less?</li><li>How many Junes are in the data set?</li></ol>
+      <div class="solution"><p>Use a larger random sample of Junes, or all 30 Junes in the data set.</p><ul class="markscheme"><li><b>B1</b> for a larger random sample, or using all 30 Junes</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] To estimate how much the households of a town recycle, a researcher stands outside one supermarket on a Saturday morning and asks the first 50 shoppers. Give two reasons why the sample may not represent the town&rsquo;s households, and suggest a better method. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Who chooses who is asked, and who has no chance of being asked?</li><li>Could two shoppers come from the same household? What list of households could the researcher use?</li></ol>
+      <div class="solution"><p>It is an opportunity sample, not random: only people who shop at that supermarket on a Saturday morning can be asked, and they may recycle differently from other households. The sample is of shoppers, not households: two shoppers may come from one household, and some households are never asked. Better: take a simple random sample (or a stratified sample by area) from a list of every address in the town.</p><ul class="markscheme"><li><b>B1</b> for one valid reason: an opportunity sample at one place and time leaves out households that do not shop there then</li><li><b>B1</b> for a second valid reason, for example shoppers are not households, or the sample is small</li><li><b>B1</b> for a random method using a list of every household in the town</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why chance makes a sample fair.</b> When chance chooses, nothing about a member (where it is, what it thinks, how hard it is to reach) changes its chance of being chosen. So no group is favoured in advance, and the sample has no bias from the way it was chosen. It can still be unusual by chance.</li>
+      <li><b>Why each member of a simple random sample has a chance of {m:n} out of {m:N}.</b> Every member is treated the same way, so each has the same chance. The sample always fills {m:n} places, so the {m:N} equal chances add up to {m:n}, and each chance is {m:frac(n, N)}: 20 of 600 loaves gives {m:frac(1, 30)} for each loaf.</li>
+      <li><b>Why each member of a systematic sample also has a chance of {m:frac(n, N)}.</b> There are {m:k} possible starts, so {m:k} possible samples, each with a chance of {m:frac(1, k)}. Every member is in exactly one of them, so its chance is {m:frac(1, k)=frac(n, N)}. But groups such as two neighbours are never chosen, so it is not a simple random sample.</li>
+      <li><b>Why a stratified sample uses {m:frac("size of stratum", N)*n}.</b> Giving each stratum the same share of the sample as it has of the population makes the sample a scaled-down copy of the population&rsquo;s make-up. The vet&rsquo;s dogs are {m:frac(432, 960)=0.45} of the animals, and 0.45 of the sample of 40 is 18.</li>
+      <li><b>Why the population size comes back from a stratum.</b> The share of the sample equals the share of the population, {m:frac("from stratum", n)=frac("stratum size", N)}, so {m:N} can be found from the other three numbers. That is the Flip it section.</li>
+      <li><b>Why bigger samples vary less.</b> One unusual value 10 above the rest moves the mean of 5 values by {m:10/5=2}, but the mean of 50 values by only {m:10/50=0.2}. So the means of larger random samples stay closer to the population mean.</li>
+      <li><b>Why a large biased sample is still biased.</b> If a method leaves a group out, a bigger sample made the same way leaves out the same group. Size reduces chance variation, not bias.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Calling a sample random because nobody planned it. An opportunity sample is not random: it takes whoever is there.</li>
+      <li>Thinking a large sample cannot be biased. A large self-selected or opportunity sample is still biased.</li>
+      <li>Splitting a stratified sample equally between the strata. The shares must be in proportion to the strata&rsquo;s sizes.</li>
+      <li>Forgetting to check that the rounded stratum numbers add up to {m:n}.</li>
+      <li>Choosing a systematic start from 1 to {m:N}. It must be from 1 to the interval {m:k}.</li>
+      <li>Counting the start as a step: the {m:r}th member of a systematic sample is the start plus {m:(r-1)k}, not {m:rk}.</li>
+      <li>Using a systematic interval that matches a pattern in the list, such as every 7th day or every 12th month.</li>
+      <li>Mixing up strata and clusters. Every stratum is sampled; only some clusters are.</li>
+      <li>Calling a quota sample stratified. In a quota sample the interviewer chooses the members.</li>
+      <li>Keeping a repeated random number, or one that is 0 or larger than {m:N}.</li>
+      <li>Treating one sample&rsquo;s result as the truth about the population. Another sample would give a different result.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="sampling">
+      <li><label><input type="checkbox"> name the population, sampling unit and sampling frame, and say when to use a census or a sample</label></li>
+      <li><label><input type="checkbox"> choose a simple random sample with random numbers or random digits</label></li>
+      <li><label><input type="checkbox"> choose a systematic sample, and spot a pattern in the list that would bias it</label></li>
+      <li><label><input type="checkbox"> work out the numbers for a stratified sample or a quota sample, and check the total</label></li>
+      <li><label><input type="checkbox"> describe opportunity, self-selected and cluster samples, and say how they can be biased</label></li>
+      <li><label><input type="checkbox"> choose a sampling method for a situation and criticise one, with reasons</label></li>
+      <li><label><input type="checkbox"> explain why different samples give different conclusions, and use a sample mean as an estimate</label></li>
+      <li><label><input type="checkbox"> work back from a sample to the size of the population, or to the method used</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
