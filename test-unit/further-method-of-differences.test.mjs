@@ -205,10 +205,12 @@ test('the typed answer of every other number question equals what the question a
   // warm-up and recap
   expectKey(['Work out {m:frac(1, 2)-frac(1, 3)}'], sub(F(1, 2), F(1, 3)));
   for (let r = 1; r <= 9; r += 1) assert.ok(same(evaluate('frac(1, r(r+1))', r), add(div(F(1), F(r)), div(F(-1), F(r + 1)))), 'A = 1 and B = -1');
-  expectKey(['frac(A, r)+frac(B, r+1)}. Find {m:B}', 'r(r+1)'], coverUp('frac(1, r)', -1));
+  for (let r = 1; r <= 9; r += 1) assert.ok(same(evaluate('frac(1, (r+2)(r+3))', r), sub(div(ONE, F(r + 2)), div(ONE, F(r + 3)))), 'A = 1 and B = -1');
+  expectKey(['frac(A, r+2)+frac(B, r+3)}. Find {m:B}'], coverUp('frac(1, r+2)', -3));
   expectKey(['S_n=frac(n, n+1)}. Find {m:S_5}'], S(5));
   for (let r = 1; r <= 9; r += 1) assert.ok(same(evaluate('frac(1, r(r+2))', r), add(mul(F(1, 2), div(F(1), F(r))), mul(F(-1, 2), div(F(1), F(r + 2))))), 'A = 1/2 and B = -1/2');
-  expectKey(['frac(A, r)+frac(B, r+2)}. Find {m:A}'], coverUp('frac(1, r+2)', 0));
+  for (let r = 1; r <= 9; r += 1) assert.ok(same(evaluate('frac(1, r(r+7))', r), mul(F(1, 7), sub(div(ONE, F(r)), div(ONE, F(r + 7))))), 'A = 1/7 and B = -1/7');
+  expectKey(['frac(A, r)+frac(B, r+7)}. Find {m:A}'], coverUp('frac(1, r+7)', 0));
   // lesson 1 and 2: how many pieces are left
   const gapOne = survivingPieces(1, 30, [[0, 1], [1, -1]]);
   assert.deepEqual(gapOne.map(([index, count]) => [index, count]), [[1, 1], [31, -1]]);
@@ -216,30 +218,31 @@ test('the typed answer of every other number question equals what the question a
   const gapFour = survivingPieces(1, 30, [[0, 1], [4, -1]]);
   assert.deepEqual(gapFour.map(([index]) => index), [1, 2, 3, 4, 31, 32, 33, 34]);
   expectKey(['f(r)-f(r+4)'], F(gapFour.length));
-  // the formula n(3n+b) / (2(n+1)(n+2)): the one whole number b that fits every n from 1 to 12
-  const fits = []; for (let b = -30; b <= 30; b += 1) if ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].every((n) => same(bruteSum(1, n, printedTerm('frac(1, r)-frac(1, r+2)')), F(n * (3 * n + b), 2 * (n + 1) * (n + 2))))) fits.push(b);
-  assert.deepEqual(fits, [5]);
-  expectKey(['Find {m:b}'], F(5));
+  // the formula n(5n+b) / (6(n+2)(n+3)): the one whole number b that fits every n from 1 to 12
+  const fits = []; for (let b = -30; b <= 30; b += 1) if ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].every((n) => same(bruteSum(1, n, printedTerm('frac(1, r+1)-frac(1, r+3)')), F(n * (5 * n + b), 6 * (n + 2) * (n + 3))))) fits.push(b);
+  assert.deepEqual(fits, [13]);
+  expectKey(['Find {m:b}'], F(13));
   // lesson 3: partial fractions by the cover-up rule, and the identity they give
   expectKey(['frac(1, r(r+5))=frac(A, r)'], coverUp('frac(1, r+5)', 0));
   for (let r = 1; r <= 12; r += 1) assert.ok(same(evaluate('frac(1, r(r+1)(r+2))', r), add(add(div(F(1, 2), F(r)), div(F(-1), F(r + 1))), div(F(1, 2), F(r + 2)))));
-  expectKey(['frac(A, r)+frac(B, r+1)+frac(C, r+2)}. Find {m:B}'], coverUp('frac(1, r(r+2))', -1));
+  for (let r = 1; r <= 12; r += 1) assert.ok(same(evaluate('frac(1, r(r+1)(r+4))', r), add(sub(div(F(1, 4), F(r)), div(F(1, 3), F(r + 1))), div(F(1, 12), F(r + 4)))), 'A = 1/4, B = -1/3, C = 1/12');
+  expectKey(['frac(A, r)+frac(B, r+1)+frac(C, r+4)}. Find {m:C}'], coverUp('frac(1, r(r+1))', -4));
   // lesson 4
   const factorFits = []; for (let a = -10; a <= 10; a += 1) if (Array.from({ length: 12 }, (_, i) => i + 1).every((r) => same(sub(evaluate('r(r+1)(r+2)(r+3)', r), evaluate('(r-1)r(r+1)(r+2)', r)), mul(F(a), evaluate('r(r+1)(r+2)', r))))) factorFits.push(a);
   assert.deepEqual(factorFits, [4]);
   expectKey(['Find {m:a}'], F(4));
-  const logSum = (count) => { let total = 0; for (let r = 1; r <= count; r += 1) total += Math.log((r + 1) / r); return total; };
-  assert.ok(Math.abs(Math.exp(logSum(99)) - 100) < 1e-9);
-  expectKey(['sum(r=1, 99)ln'], F(100));
-  assert.ok(Math.abs(Math.exp(logSum(7)) - 8) < 1e-12);
-  expectKey(['sum(r=1, 7)ln'], F(8));
-  const surdSum = (count, termFor) => { let total = 0; for (let r = 1; r <= count; r += 1) total += termFor(r); return total; };
-  assert.ok(Math.abs(surdSum(15, (r) => Math.sqrt(r + 1) - Math.sqrt(r)) - 3) < 1e-12);
-  expectKey(['sum(r=1, 15)(sqrt'], F(3));
-  assert.ok(Math.abs(surdSum(99, (r) => 1 / (Math.sqrt(r + 1) + Math.sqrt(r))) - 9) < 1e-9);
-  expectKey(['sum(r=1, 99)frac(1, sqrt'], F(9));
-  assert.ok(Math.abs(surdSum(24, (r) => 1 / (Math.sqrt(r) + Math.sqrt(r + 1))) - 4) < 1e-9);
-  expectKey(['sum(r=1, 24)frac(1, sqrt'], F(4));
+  const logSum = (low, high, shift) => { let total = 0; for (let r = low; r <= high; r += 1) total += Math.log((r + shift + 1) / (r + shift)); return total; };
+  assert.ok(Math.abs(Math.exp(logSum(1, 15, 2)) - 6) < 1e-9);
+  expectKey(['sum(r=1, 15)ln'], F(6));
+  assert.ok(Math.abs(Math.exp(logSum(1, 8, 1)) - 5) < 1e-12);
+  expectKey(['sum(r=1, 24)ln'], F(5));
+  const surdSum = (low, high, termFor) => { let total = 0; for (let r = low; r <= high; r += 1) total += termFor(r); return total; };
+  assert.ok(Math.abs(surdSum(4, 24, (r) => Math.sqrt(r + 1) - Math.sqrt(r)) - 3) < 1e-12);
+  expectKey(['sum(r=4, 24)(sqrt'], F(3));
+  assert.ok(Math.abs(surdSum(1, 99, (r) => 2 / (Math.sqrt(r + 1) + Math.sqrt(r))) - 18) < 1e-9);
+  expectKey(['sum(r=1, 99)frac(2, sqrt'], F(18));
+  assert.ok(Math.abs(surdSum(9, 63, (r) => 1 / (Math.sqrt(r) + Math.sqrt(r + 1))) - 5) < 1e-9);
+  expectKey(['sum(r=9, 63)frac(1, sqrt'], F(5));
   // lesson 5: S_n = 5 - 2/(n+1) settles on 5; how many terms to be close
   assert.ok(Math.abs(5 - 2 / (1e6 + 1) - 5) < 1e-5);
   expectKey(['S_n=5-frac(2, n+1)'], F(5));
@@ -251,11 +254,12 @@ test('the typed answer of every other number question equals what the question a
   // the same for 0.003 in the worked example: 333, and 332 is too few
   assert.ok(sub(ONE, S(333)).top * 1000n < sub(ONE, S(333)).bottom * 3n);
   assert.ok(sub(ONE, S(332)).top * 1000n > sub(ONE, S(332)).bottom * 3n);
-  // the exam: n / (2n+1) > 0.49 first at n = 25
-  const exceeds = []; for (let n = 1; n <= 60; n += 1) if (F(n, 2 * n + 1).top * 100n > 49n * F(n, 2 * n + 1).bottom) exceeds.push(n);
-  assert.equal(exceeds[0], 25);
-  assert.ok(exceeds.every((n, index) => n === 25 + index), 'and it stays above');
-  expectKey(['S_n>0.49'], F(25));
+  // the exam: n / (3n+1) > 0.33 first at n = 34 (n = 33 gives exactly 0.33)
+  const exceeds = []; for (let n = 1; n <= 80; n += 1) if (F(n, 3 * n + 1).top * 100n > 33n * F(n, 3 * n + 1).bottom) exceeds.push(n);
+  assert.equal(exceeds[0], 34);
+  assert.ok(exceeds.every((n, index) => n === 34 + index), 'and it stays above');
+  assert.ok(same(F(33, 3 * 33 + 1), F(33, 100)), 'S_33 is exactly 0.33');
+  expectKey(['S_n>0.33'], F(34));
   // exam Q4: 1 - S_n = 1/(n+1)! is below 0.001 first at n = 6 (5040 > 1000 >= 720)
   const factorialGap = []; for (let n = 1; n <= 12; n += 1) if (sub(ONE, bruteSum(1, n, printedTerm('frac(r, (r+1)!)'))).top * 1000n < sub(ONE, bruteSum(1, n, printedTerm('frac(r, (r+1)!)'))).bottom) factorialGap.push(n);
   assert.equal(factorialGap[0], 6);
@@ -272,11 +276,11 @@ test('the typed answer of every other number question equals what the question a
   const solved = []; for (let n = 1; n <= 200; n += 1) if (same(S(n), F(29, 30))) solved.push(n);
   assert.deepEqual(solved, [29]);
   expectKey(['frac(29, 30)'], F(29));
-  expectKey(['S_n=frac(n(n+1)(n+2), 3)'], fromTotal((n) => F(n * (n + 1) * (n + 2), 3), 5));
+  expectKey(['S_n=frac(n(n+1)(2n+1), 6)'], fromTotal((n) => F(n * (n + 1) * (2 * n + 1), 6), 6));
   expectKey(['frac(A, r+1)+frac(B, r+3)'], coverUp('frac(1, r+3)', -1));
-  const factorialSums = []; for (let n = 1; n <= 10; n += 1) if (same(bruteSum(1, n, printedTerm('r*r!')), F(119))) factorialSums.push(n);
-  assert.deepEqual(factorialSums, [4]);
-  expectKey(['sum(r=1, n)r*r! =119'], F(4));
+  const doublingSums = []; for (let n = 1; n <= 12; n += 1) if (same(bruteSum(1, n, printedTerm('(r+1)*2^r')), F(320))) doublingSums.push(n);
+  assert.deepEqual(doublingSums, [5]);
+  expectKey(['sum(r=1, n)(r+1)*2^r=320'], F(5));
 });
 
 test('every typed question is covered by one of the checks above', () => {
@@ -286,44 +290,43 @@ test('every typed question is covered by one of the checks above', () => {
 });
 
 // ---- wrong answers: each is the value its slip gives ----
-const sumOfOneOver = (low, high) => bruteSum(low, high, printedTerm('frac(1, r)'));
 const partialSumsOfSquares = (n) => F(n * (n + 1) * (2 * n + 1), 6);
 /** [the question's fragments, [[the wrong value on the page, the value the slip gives, a phrase the message must contain]]] */
 const SLIPS = [
   [['Work out {m:frac(1, 2)-frac(1, 3)}'], [['0', div(sub(F(1), F(1)), sub(F(2), F(3))), 'numerators and the denominators'], ['-1', div(F(1), sub(F(2), F(3))), 'denominators']]],
-  [['frac(A, r)+frac(B, r+1)}. Find {m:B}', 'r(r+1)'], [['1', coverUp('frac(1, r+1)', 0), 'That is {m:A}']]],
+  [['frac(A, r+2)+frac(B, r+3)}. Find {m:B}'], [['1', coverUp('frac(1, r+3)', -2), 'That is {m:A}']]],
   [['S_n=frac(n, n+1)}. Find {m:S_5}'], [['1', div(F(5), F(5)), 'both places']]],
   [['Work out {m:sum(r=2, 5)r}'], [['15', bruteSum(1, 5, printedTerm('r')), 'starts at']]],
   [['to work out {m:sum(r=1, 10)r}'], [['110', mul(F(10), F(11)), 'divide by 2']]],
-  [['frac(A, r)+frac(B, r+2)}. Find {m:A}'], [['2', div(ONE, coverUp('frac(1, r+2)', 0)), 'Divide by 2'], ['1', mul(F(2), coverUp('frac(1, r+2)', 0)), 'not 1']]],
-  [['sum(r=1, 9)(frac(1, r)-frac(1, r+1))'], [['1', sumOfOneOver(1, 1), 'lost the last'], ['1/10', sumOfOneOver(10, 10), 'last piece on its own']]],
-  [['sum(r=1, 20)((r+1)^2-r^2)'], [['441', F(21 ** 2), 'forgot the first piece'], ['400', F(20 ** 2), 'used {m:20^2}']]],
+  [['frac(A, r)+frac(B, r+7)}. Find {m:A}'], [['7', div(ONE, coverUp('frac(1, r+7)', 0)), 'Divide by 7'], ['1', mul(F(7), coverUp('frac(1, r+7)', 0)), 'not 1']]],
+  [['sum(r=1, 7)(frac(1, r+3)-frac(1, r+4))'], [['1/4', F(1, 4), 'lost the last'], ['1/11', F(1, 11), 'last piece on its own']]],
+  [['sum(r=1, 20)((r+3)^2-(r+2)^2)'], [['529', F(23 ** 2), 'forgot the first piece'], ['475', F(22 ** 2 - 3 ** 2), 'used {m:22^2-3^2}']]],
   [['sum(r=3, 12)(frac(1, r)-frac(1, r+1))'], [['12/13', sub(ONE, div(F(1), F(13))), 'started at'], ['1/4', sub(div(F(1), F(3)), div(F(1), F(12))), 'last piece']]],
   [['sum(r=1, 3)(frac(1, r^2)-frac(1, (r+1)^2))'], [['3/4', sub(ONE, div(F(1), F(4))), 'one term'], ['1/16', div(F(1), F(16)), 'last piece on its own']]],
   [['sum(r=1, 4)((r+1)^3-r^3)'], [['125', F(125), 'forgot to take away'], ['64', F(64), 'used {m:4^3}']]],
-  [['sum(r=1, 15)(r^2-(r-1)^2)'], [['224', sub(F(225), ONE), 'took away']]],
+  [['sum(r=3, 15)(r^2-(r-1)^2)'], [['225', F(15 ** 2), 'forgot to take away'], ['216', sub(F(225), F(9)), 'took away']]],
   [['sum(r=1, 4)5(frac(1, r)-frac(1, r+1))'], [['4/5', sub(ONE, F(1, 5)), 'without the 5']]],
-  [['sum(r=1, 8)(frac(1, r)-frac(1, r+2))'], [['9/10', sub(ONE, F(1, 10)), 'gap as 1'], ['7/5', sub(F(3, 2), F(1, 10)), 'only one at the end']]],
+  [['sum(r=1, 6)(frac(1, r+3)-frac(1, r+5))'], [['3/20', sub(F(1, 4), F(1, 10)), 'gap as 1'], ['7/20', sub(add(F(1, 4), F(1, 5)), F(1, 10)), 'only one at the end']]],
   [['sum(r=1, 20)(r^2-(r+2)^2)'], [['920', F(920), 'wrong way round'], ['-436', sub(add(F(1), F(4)), F(441)), 'only one at the end']]],
   [['f(r)-f(r+4)'], [['4', F(4), 'one end'], ['2', F(2), 'gap of 1']]],
   [['sum(r=2, 10)(frac(1, r-1)-frac(1, r+1))'], [['3/2', add(F(1), F(1, 2)), 'start only']]],
   [['sum(r=1, 10)(r-(r+3))'], [['-3', evaluate('r-(r+3)', 1), 'one term']]],
-  [['Find {m:b}'], [['3', F(3), 'number in front']]],
+  [['Find {m:b}'], [['5', F(5), 'number in front']]],
   [['sum(r=1, 5)(frac(1, r+1)-frac(1, r+3))'], [['5/6', add(F(1, 2), F(1, 3)), 'start only']]],
   [['frac(1, r(r+5))=frac(A, r)'], [['5', F(5), 'number in the bracket']]],
-  [['Work out {m:sum(r=1, 9)frac(1, r(r+1))}'], [['1/10', F(1, 10), 'last piece']]],
+  [['Work out {m:sum(r=1, 19)frac(1, r(r+1))}'], [['1/20', F(1, 20), 'last piece']]],
   [['sum(r=1, 12)frac(1, (r+1)(r+2))'], [['12/13', sub(ONE, F(1, 13)), 'starts at 1'], ['11/26', sub(F(1, 2), F(1, 13)), 'last piece']]],
-  [['sum(r=1, 10)frac(1, r(r+2))'], [['175/132', bruteSum(1, 10, printedTerm('frac(1, r)-frac(1, r+2)')), 'forgot the']]],
-  [['sum(r=1, 10)frac(1, (2r-1)(2r+1))'], [['1/2', F(1, 2), 'infinitely many']]],
+  [['sum(r=1, 6)frac(1, (r+2)(r+4))'], [['67/180', bruteSum(1, 6, printedTerm('frac(1, r+2)-frac(1, r+4)')), 'forgot the']]],
+  [['sum(r=1, 10)frac(1, (2r+1)(2r+3))'], [['1/6', F(1, 6), 'left out the last piece']]],
   [['to work out {m:sum(r=1, 5)frac(1, r(r+1)(r+2))}'], [['19/84', sub(F(1, 4), F(1, 42)), 'forgot the 2']]],
-  [['frac(A, r)+frac(B, r+1)+frac(C, r+2)}. Find {m:B}'], [['1', F(1), 'sign is wrong'], ['1/2', coverUp('frac(1, (r+1)(r+2))', 0), 'That is {m:A}']]],
+  [['frac(A, r)+frac(B, r+1)+frac(C, r+4)}. Find {m:C}'], [['-1/12', F(-1, 12), 'sign is wrong'], ['1/4', coverUp('frac(1, (r+1)(r+4))', 0), 'That is {m:A}']]],
   [['sum(r=1, 49)frac(2, r(r+1))'], [['49/50', F(49, 50), 'without the 2']]],
   [['sum(r=1, 4)frac(6, r(r+2))'], [['17/15', bruteSum(1, 4, printedTerm('frac(1, r)-frac(1, r+2)')), 'without the 3']]],
   [['Find {m:a}'], [['3', F(3), '(r+3)-(r-1)']]],
-  [['sum(r=1, 99)ln'], [['99', F(99), 'used {m:n}']]],
-  [['sum(r=1, 15)(sqrt'], [['4', F(4), 'forgot to take away']]],
+  [['sum(r=1, 15)ln'], [['18', F(18), 'forgot to take away']]],
+  [['sum(r=4, 24)(sqrt'], [['5', F(5), 'forgot to take away'], ['4', F(4), 'took away']]],
   [['sum(r=1, 5)r*r!'], [['720', F(720), 'forgot to take away'], ['119', sub(F(120), ONE), 'That is {m:5!-1}']]],
-  [['sum(r=1, 99)frac(1, sqrt'], [['10', F(10), 'forgot to take away']]],
+  [['sum(r=1, 99)frac(2, sqrt'], [['9', F(9), 'without the 2'], ['20', F(20), 'forgot to take away']]],
   [['sum(r=1, 10)(3r^2+3r+1)'], [['1331', F(11 ** 3), 'forgot to take away'], ['1000', F(10 ** 3), 'used {m:10^3}']]],
   [['sum(r=1, 5)(4r^3+6r^2+4r+1)'], [['1296', F(6 ** 4), 'forgot to take away']]],
   [['to work out {m:sum(r=1, 8)2^r}'], [['512', F(2 ** 9), 'forgot to take away']]],
@@ -347,20 +350,20 @@ const SLIPS = [
   [['sum(r=1, 4)(3^(r+1)-3^r)'], [['243', F(3 ** 5), 'forgot to take away']]],
   [['frac(29, 30)'], [['30', F(30), 'That is {m:n+1}']]],
   [['sum(r=1, 6)(r^3-(r-1)^3)'], [['215', sub(F(216), ONE), 'took away']]],
-  [['sum(r=2, 5)frac(1, r^2-1)'], [['17/15', bruteSum(2, 5, printedTerm('frac(1, r-1)-frac(1, r+1)')), 'before multiplying']]],
-  [['sum(r=1, 7)ln'], [['7', F(7), 'used {m:n}']]],
+  [['sum(r=2, 7)frac(1, r^2-1)'], [['69/56', bruteSum(2, 7, printedTerm('frac(1, r-1)-frac(1, r+1)')), 'before multiplying']]],
+  [['sum(r=1, 24)ln'], [['30', F(30), 'forgot to take away']]],
   [['sum(r=1, 7)frac(2, r(r+2))'], [['91/144', mul(F(1, 2), bruteSum(1, 7, printedTerm('frac(1, r)-frac(1, r+2)'))), 'cancel']]],
-  [['sum(r=1, 24)frac(1, sqrt'], [['5', F(5), 'forgot to take away']]],
-  [['S_n=frac(n(n+1)(n+2), 3)'], [['70', F(5 * 6 * 7, 3), 'sum of five terms']]],
+  [['sum(r=9, 63)frac(1, sqrt'], [['8', F(8), 'forgot to take away'], ['7', F(7), 'took away']]],
+  [['S_n=frac(n(n+1)(2n+1), 6)'], [['91', F(6 * 7 * 13, 6), 'sum of six terms']]],
 ];
 // The exam parts are looked up by their part letters and numbers, so the same fragment can appear in two places.
 const EXAM_SLIPS = [
-  [['Find {m:sum(r=1, infinity)frac(1, r(r+2))}'], [['3/2', add(ONE, F(1, 2)), 'forgot the']]],
-  [['Find {m:sum(r=5, infinity)frac(1, r(r+2))}'], [['3/4', F(3, 4), 'from {m:r=1}']]],
-  [['Find {m:sum(r=1, infinity)frac(1, (2r-1)(2r+1))}'], [['1', ONE, 'dropped the']]],
-  [['S_n>0.49'], [['24', F(24), 'S_24']]],
-  [['Find {m:sum(r=1, 6)r*r!}'], [['5040', F(5040), 'forgot to take away'], ['719', sub(F(720), ONE), 'That is {m:6!-1}']]],
-  [['sum(r=1, n)r*r! =119'], [['5', F(5), 'That is {m:n+1}']]],
+  [['Find {m:sum(r=1, infinity)frac(1, (r+3)(r+5))}'], [['9/20', add(F(1, 4), F(1, 5)), 'forgot the']]],
+  [['Find {m:sum(r=5, infinity)frac(1, (r+3)(r+5))}'], [['9/40', F(9, 40), 'from {m:r=1}']]],
+  [['Find {m:sum(r=1, infinity)frac(1, (3r-2)(3r+1))}'], [['1', ONE, 'dropped the']]],
+  [['S_n>0.33'], [['33', F(33), 'S_33']]],
+  [['Find {m:sum(r=1, 6)(r+1)*2^r}'], [['384', mul(F(6), F(64)), 'where the formula has'], ['1792', mul(F(7), F(256)), 'used {m:n=7}']]],
+  [['sum(r=1, n)(r+1)*2^r=320'], [['6', F(6), 'That is {m:n+1}']]],
   [['Find {m:sum(r=1, 5)frac(r, (r+1)!)}'], [['119/120', sub(ONE, div(ONE, F(120))), 'where the formula has']]],
   [['1-S_n<0.001'], [['7', F(7), 'That is {m:n+1}']]],
 ];
@@ -441,11 +444,11 @@ test('in each formula multiple-choice question exactly the right option is true,
     ['{m:frac(1, 3)-frac(1, n+2)}', sameEverywhere(oneTo(15), lessonOne, (n) => sub(F(1, 3), inverse(n, 2)))],
   ]);
   // 2.4: the gap-2 sum
-  const gapTwo = sumTo('frac(1, r)-frac(1, r+2)');
-  checkOptions(choiceBy('Which of these is {m:sum(r=1, n)(frac(1, r)-frac(1, r+2))}'), [
-    ['{m:frac(3, 2)-frac(1, n+1)-frac(1, n+2)}', sameEverywhere(oneTo(15), gapTwo, (n) => sub(sub(F(3, 2), inverse(n, 1)), inverse(n, 2)))],
-    ['{m:1-frac(1, n+2)}', sameEverywhere(oneTo(15), gapTwo, (n) => sub(ONE, inverse(n, 2)))],
-    ['{m:frac(3, 2)-frac(1, n)-frac(1, n+1)}', sameEverywhere(oneTo(15), gapTwo, (n) => sub(sub(F(3, 2), inverse(n, 0)), inverse(n, 1)))],
+  const gapTwo = sumTo('frac(1, r+2)-frac(1, r+4)');
+  checkOptions(choiceBy('Which of these is {m:sum(r=1, n)(frac(1, r+2)-frac(1, r+4))}'), [
+    ['{m:frac(7, 12)-frac(1, n+3)-frac(1, n+4)}', sameEverywhere(oneTo(15), gapTwo, (n) => sub(sub(F(7, 12), inverse(n, 3)), inverse(n, 4)))],
+    ['{m:frac(1, 3)-frac(1, n+4)}', sameEverywhere(oneTo(15), gapTwo, (n) => sub(F(1, 3), inverse(n, 4)))],
+    ['{m:frac(7, 12)-frac(1, n+2)-frac(1, n+3)}', sameEverywhere(oneTo(15), gapTwo, (n) => sub(sub(F(7, 12), inverse(n, 2)), inverse(n, 3)))],
   ]);
   // 3.5: 1/(r(r+3)) is one third of 1/r - 1/(r+3)
   const product = (r) => evaluate('frac(1, r(r+3))', r);
@@ -454,28 +457,30 @@ test('in each formula multiple-choice question exactly the right option is true,
     ['{m:frac(1, r)-frac(1, r+3)}', sameEverywhere(oneTo(15), product, (r) => sub(inverse(r, 0), inverse(r, 3)))],
     ['{m:frac(1, 3)(frac(1, r+3)-frac(1, r))}', sameEverywhere(oneTo(15), product, (r) => mul(F(1, 3), sub(inverse(r, 3), inverse(r, 0))))],
   ]);
-  // 4.5: rationalising 1 / (sqrt(r+1) + sqrt(r))
-  const surd = (r) => 1 / (Math.sqrt(r + 1) + Math.sqrt(r));
+  // 4.5: rationalising 1 / (sqrt(r+2) + sqrt(r))
+  const surd = (r) => 1 / (Math.sqrt(r + 2) + Math.sqrt(r));
   const closeEverywhere = (candidate) => oneTo(15).every((r) => Math.abs(surd(r) - candidate(r)) < 1e-12);
-  checkOptions(choiceBy('Which of these is equal to {m:frac(1, sqrt(r+1)+sqrt(r))}'), [
-    ['{m:sqrt(r+1)-sqrt(r)}', closeEverywhere((r) => Math.sqrt(r + 1) - Math.sqrt(r))],
-    ['{m:sqrt(r+1)+sqrt(r)}', closeEverywhere((r) => Math.sqrt(r + 1) + Math.sqrt(r))],
-    ['{m:sqrt(r)-sqrt(r+1)}', closeEverywhere((r) => Math.sqrt(r) - Math.sqrt(r + 1))],
+  checkOptions(choiceBy('Which of these is equal to {m:frac(1, sqrt(r+2)+sqrt(r))}'), [
+    ['{m:frac(sqrt(r+2)-sqrt(r), 2)}', closeEverywhere((r) => (Math.sqrt(r + 2) - Math.sqrt(r)) / 2)],
+    ['{m:sqrt(r+2)-sqrt(r)}', closeEverywhere((r) => Math.sqrt(r + 2) - Math.sqrt(r))],
+    ['{m:frac(sqrt(r)-sqrt(r+2), 2)}', closeEverywhere((r) => (Math.sqrt(r) - Math.sqrt(r + 2)) / 2)],
   ]);
   // 5.7: which series settles on a number: S_n for each, at 1000 and at 1,000,000 terms
   const settles = (partialSumFor) => Math.abs(partialSumFor(1e6) - partialSumFor(1e3)) < 0.01;
   checkOptions(choiceBy('Which of these series has a sum to infinity'), [
-    ['{m:sum(r=1, infinity)frac(1, r(r+1))}', settles((n) => n / (n + 1))],
-    ['{m:sum(r=1, infinity)ln(frac(r+1, r))}', settles((n) => Math.log(n + 1))],
-    ['{m:sum(r=1, infinity)(sqrt(r+1)-sqrt(r))}', settles((n) => Math.sqrt(n + 1) - 1)],
+    ['{m:sum(r=1, infinity)frac(1, (r+1)(r+2))}', settles((n) => 0.5 - 1 / (n + 2))],
+    ['{m:sum(r=1, infinity)((r+1)^2-r^2)}', settles((n) => n * n + 2 * n)],
+    ['{m:sum(r=1, infinity)ln(frac(r+2, r+1))}', settles((n) => Math.log((n + 2) / 2))],
   ]);
+  assert.ok(sameEverywhere(oneTo(15), sumTo('frac(1, (r+1)(r+2))'), (n) => sub(F(1, 2), inverse(n, 2))), 'S_n = 1/2 - 1/(n+2)');
+  assert.ok(sameEverywhere(oneTo(15), sumTo('(r+1)^2-r^2'), (n) => F(n * n + 2 * n)), 'S_n = n^2 + 2n');
   assert.ok(Math.abs(logOfPartialSums(1000) - Math.log(1001)) < 1e-9 && Math.abs(squareRootPartialSums(1000) - (Math.sqrt(1001) - 1)) < 1e-9, 'the closed forms used above are the sums');
-  // flip it: S_n = 1/3 - 1/(2n+3) is the sum of 2 / ((2r+1)(2r+3)) and of no other series offered
-  const target = (n) => sub(F(1, 3), inverse(2 * n, 3));
-  checkOptions(choiceBy('Which series has {m:S_n=frac(1, 3)-frac(1, 2n+3)}'), [
-    ['{m:sum(r=1, n)frac(2, (2r+1)(2r+3))}', sameEverywhere(oneTo(15), sumTo('frac(2, (2r+1)(2r+3))'), target)],
-    ['{m:sum(r=1, n)frac(1, (2r+1)(2r+3))}', sameEverywhere(oneTo(15), sumTo('frac(1, (2r+1)(2r+3))'), target)],
-    ['{m:sum(r=1, n)frac(2, (2r-1)(2r+1))}', sameEverywhere(oneTo(15), sumTo('frac(2, (2r-1)(2r+1))'), target)],
+  // flip it: S_n = 1/4 - 1/(3n+4) is the sum of 3 / ((3r+1)(3r+4)) and of no other series offered
+  const target = (n) => sub(F(1, 4), inverse(3 * n, 4));
+  checkOptions(choiceBy('Which series has {m:S_n=frac(1, 4)-frac(1, 3n+4)}'), [
+    ['{m:sum(r=1, n)frac(3, (3r+1)(3r+4))}', sameEverywhere(oneTo(15), sumTo('frac(3, (3r+1)(3r+4))'), target)],
+    ['{m:sum(r=1, n)frac(1, (3r+1)(3r+4))}', sameEverywhere(oneTo(15), sumTo('frac(1, (3r+1)(3r+4))'), target)],
+    ['{m:sum(r=1, n)frac(3, (3r+2)(3r+5))}', sameEverywhere(oneTo(15), sumTo('frac(3, (3r+2)(3r+5))'), target)],
   ]);
 });
 function logOfPartialSums(count) { let total = 0; for (let r = 1; r <= count; r += 1) total += Math.log((r + 1) / r); return total; }
@@ -499,9 +504,11 @@ test('each spot-the-mistake claim is true: the wrong answer fails a check and th
   assert.ok(same(add(add(ONE, F(1, 2)), F(0)), F(3, 2)));
   checkOptions(choiceBy('Cleo says'), [['combine to {m:frac(2, r(r+2))}', true], ['The pieces left at the end are wrong', false], ['The fraction cannot be split', false]]);
   // Dan: the partial sums of ln((r+1)/r) are ln(n+1), with no limit
-  assert.ok(logOfPartialSums(1e6) > logOfPartialSums(1e3) + 6);
+  const dansSum = (n) => Math.log((n + 4) / 4);
+  for (let n = 1; n <= 30; n += 1) { let total = 0; for (let r = 1; r <= n; r += 1) total += Math.log((r + 4) / (r + 3)); assert.ok(Math.abs(total - dansSum(n)) < 1e-9); }
+  assert.ok(dansSum(1e6) > dansSum(1e3) + 6);
   checkOptions(choiceBy('Dan says'), [['which grows without limit', true], ['The terms do not tend to 0', false], ['The sum to infinity is 1', false]]);
-  assert.ok(Math.log((1e6 + 1) / 1e6) < 1e-5, 'but the terms do tend to 0');
+  assert.ok(Math.log((1e6 + 4) / (1e6 + 3)) < 1e-5, 'but the terms do tend to 0');
   // Eve: from r = 3 the sum is 1/3 - 1/(n+1), and Eve's 1 - 1/(n+1) is wrong at n = 3
   const fromThree = (n) => bruteSum(3, n, printedTerm('frac(1, r)-frac(1, r+1)'));
   assert.ok(Array.from({ length: 18 }, (_, i) => i + 3).every((n) => same(fromThree(n), sub(F(1, 3), oneOver(1)(n)))));
@@ -557,6 +564,12 @@ test('every result the lessons state as a formula in n holds for n = 1 .. 30, ch
     ['... = n^3 + 3n^2 + 3n', 1, '(r+1)^3-r^3', (n) => F(n ** 3 + 3 * n ** 2 + 3 * n)],
     ['sum r^2 = n(n+1)(2n+1)/6', 1, 'r^2', partialSumsOfSquares],
     ['sum 2^r = 2^(n+1) - 2', 1, '2^r', (n) => F(2n ** BigInt(n + 1) - 2n)],
+    ['sum 1/(r+1) - 1/(r+3) = n(5n+13)/(6(n+2)(n+3))', 1, 'frac(1, r+1)-frac(1, r+3)', (n) => F(n * (5 * n + 13), 6 * (n + 2) * (n + 3))],
+    ['sum 1/(r+2) - 1/(r+4) = 7/12 - 1/(n+3) - 1/(n+4)', 1, 'frac(1, r+2)-frac(1, r+4)', (n) => sub(sub(F(7, 12), inverse(n, 3)), inverse(n, 4))],
+    ['sum 1/((3r-2)(3r+1)) = n/(3n+1)', 1, 'frac(1, (3r-2)(3r+1))', (n) => F(n, 3 * n + 1)],
+    ['sum 1/((3r-1)(3r+2)) = n/(2(3n+2))', 1, 'frac(1, (3r-1)(3r+2))', (n) => F(n, 2 * (3 * n + 2))],
+    ['sum (r+1)*2^r = n*2^(n+1) in exam Q3(b)', 1, '(r+1)*2^r', (n) => mul(F(n), power(F(2), n + 1))],
+    ['sum 3/((3r+1)(3r+4)) = 1/4 - 1/(3n+4)', 1, 'frac(3, (3r+1)(3r+4))', (n) => sub(F(1, 4), inverse(3 * n, 4))],
     ['sum (r+1)^4 - r^4', 1, '4r^3+6r^2+4r+1', (n) => F((n + 1) ** 4 - 1)],
     ['sum 3^(r+1) - 3^r', 1, '3^(r+1)-3^r', (n) => F(3n ** BigInt(n + 1) - 3n)],
     // lesson 5
@@ -568,13 +581,13 @@ test('every result the lessons state as a formula in n holds for n = 1 .. 30, ch
     ['sum (2r-1) = n^2', 1, '2r-1', (n) => F(n * n)],
     ['sum 1/(r(r+1)) with S_r - S_(r-1)', 1, 'frac(1, r(r+1))', (n) => F(n, n + 1)],
     ['sum r/(r+1)! = 1 - 1/(n+1)! in exam Q4(b)', 1, 'frac(r, (r+1)!)', (n) => sub(ONE, div(ONE, evaluate(`(${n}+1)!`)))],
-    ['sum (1/r) - 1/(r+2) in exam Q1(b): 3/4 - (2n+3)/(2(n+1)(n+2)) for 1/(r(r+2))', 1, 'frac(1, r(r+2))', (n) => sub(F(3, 4), div(F(2 * n + 3), F(2 * (n + 1) * (n + 2))))],
+    ['exam Q1(b): 9/40 - (2n+9)/(2(n+4)(n+5)) for 1/((r+3)(r+5))', 1, 'frac(1, (r+3)(r+5))', (n) => sub(F(9, 40), div(F(2 * n + 9), F(2 * (n + 4) * (n + 5))))],
   ];
   for (const [name, low, termSource, closedForm] of claims) {
     for (let n = Math.max(low, 1); n <= 30; n += 1) assert.ok(same(total(low, termSource)(n), closedForm(n)), `${name} at n = ${n}`);
   }
   // each formula the page prints for these is in the source
-  for (const claim of ['frac(n, n+1)', 'n^2+2n', 'frac(n(3n+5), 2(n+1)(n+2))', 'frac(n, 2n+1)', 'frac(1, 4)-frac(1, 2(n+1)(n+2))', 'frac(n(n+1)(n+2), 3)', '(n+1)!-1', 'frac(n(n+1)(2n+1), 6)', '2n^2+6n', 'frac(3, 4)-frac(2n+3, 2(n+1)(n+2))', '1-frac(1, (n+1)!)']) assert.ok(SOURCE.includes(claim), claim);
+  for (const claim of ['frac(n, n+1)', 'n^2+2n', 'frac(n(3n+5), 2(n+1)(n+2))', 'frac(n, 2n+1)', 'frac(1, 4)-frac(1, 2(n+1)(n+2))', 'frac(n(n+1)(n+2), 3)', '(n+1)!-1', 'frac(n(n+1)(2n+1), 6)', '2n^2+6n', 'frac(9, 40)-frac(2n+9, 2(n+4)(n+5))', '1-frac(1, (n+1)!)', 'frac(n, 3n+1)', 'frac(n, 2(3n+2))', 'n*2^(n+1)', 'frac(n(5n+b), 6(n+2)(n+3))']) assert.ok(SOURCE.includes(claim), claim);
 });
 
 test('the identities the lessons use hold for many values of r', () => {
@@ -602,6 +615,18 @@ test('the identities the lessons use hold for many values of r', () => {
     ['1/(r(r+1)) - 1/((r+1)(r+2)) = 2/(r(r+1)(r+2))', 'frac(1, r(r+1))-frac(1, (r+1)(r+2))', 'frac(2, r(r+1)(r+2))'],
     ['6/(r(r+2)) = 3(1/r - 1/(r+2))', 'frac(6, r(r+2))', '3(frac(1, r)-frac(1, r+2))'],
     ['1/r! - 1/(r+1)! = r/(r+1)! in exam Q4(a)', 'frac(1, r!)-frac(1, (r+1)!)', 'frac(r, (r+1)!)'],
+    ['1/((r+2)(r+3)) = 1/(r+2) - 1/(r+3)', 'frac(1, (r+2)(r+3))', 'frac(1, r+2)-frac(1, r+3)'],
+    ['1/(r(r+7)) = (1/7)(1/r - 1/(r+7))', 'frac(1, r(r+7))', 'frac(1, 7)(frac(1, r)-frac(1, r+7))'],
+    ['1/(r(r+1)(r+4)) as A/r + B/(r+1) + C/(r+4)', 'frac(1, r(r+1)(r+4))', 'frac(1, 4r)-frac(1, 3(r+1))+frac(1, 12(r+4))'],
+    ['1/(r+3) - 1/(r+5) = 2/((r+3)(r+5)) in exam Q1(a)', 'frac(1, r+3)-frac(1, r+5)', 'frac(2, (r+3)(r+5))'],
+    ['1/((r+3)(r+5)) = (1/2)(1/(r+3) - 1/(r+5))', 'frac(1, (r+3)(r+5))', 'frac(1, 2)(frac(1, r+3)-frac(1, r+5))'],
+    ['1/((r+2)(r+4)) = (1/2)(1/(r+2) - 1/(r+4))', 'frac(1, (r+2)(r+4))', 'frac(1, 2)(frac(1, r+2)-frac(1, r+4))'],
+    ['1/((2r+1)(2r+3)) = (1/2)(1/(2r+1) - 1/(2r+3))', 'frac(1, (2r+1)(2r+3))', 'frac(1, 2)(frac(1, 2r+1)-frac(1, 2r+3))'],
+    ['1/((3r-2)(3r+1)) = (1/3)(1/(3r-2) - 1/(3r+1)) in exam Q2(a)', 'frac(1, (3r-2)(3r+1))', 'frac(1, 3)(frac(1, 3r-2)-frac(1, 3r+1))'],
+    ['1/((3r-1)(3r+2)) = (1/3)(1/(3r-1) - 1/(3r+2))', 'frac(1, (3r-1)(3r+2))', 'frac(1, 3)(frac(1, 3r-1)-frac(1, 3r+2))'],
+    ['1/(3r+1) - 1/(3r+4) = 3/((3r+1)(3r+4))', 'frac(1, 3r+1)-frac(1, 3r+4)', 'frac(3, (3r+1)(3r+4))'],
+    ['r*2^(r+1) - (r-1)*2^r = (r+1)*2^r in exam Q3(a)', 'r*2^(r+1)-(r-1)*2^r', '(r+1)*2^r'],
+    ['2^(r+1) = 2 * 2^r', '2^(r+1)', '2*2^r'],
   ];
   for (const [name, left, right] of identities) for (let r = 2; r <= 40; r += 1) assert.ok(same(evaluate(left, r), evaluate(right, r)), `${name} at r = ${r}`);
   // the surd, log and square-root identities, in floating point
@@ -622,7 +647,7 @@ test('the flip-it formulas hold: u_r = S_r - S_(r-1) for each series the page gi
     ['S_n = n/(n+1) gives 1/(r(r+1))', (n) => F(n, n + 1), (r) => evaluate('frac(1, r(r+1))', r)],
     ['S_n = n^2 + 2n gives 2r + 1', (n) => F(n * n + 2 * n), (r) => F(2 * r + 1)],
     ['S_n = 3^n - 1 gives 2 * 3^(r-1)', (n) => F(3n ** BigInt(n) - 1n), (r) => F(2n * 3n ** BigInt(r - 1))],
-    ['S_n = n(n+1)(n+2)/3 gives r(r+1)', (n) => F(n * (n + 1) * (n + 2), 3), (r) => F(r * (r + 1))],
+    ['S_n = n(n+1)(2n+1)/6 gives r^2', (n) => F(n * (n + 1) * (2 * n + 1), 6), (r) => F(r * r)],
   ];
   for (const [name, total, term] of series) {
     assert.ok(same(total(1), term(1)), `${name}: u_1 = S_1`);
@@ -736,13 +761,16 @@ test('the exam parts and the written proofs carry the right marks, and every mar
 
 test('the exam and prove-it results are true, written out for many n', () => {
   // exam Q1: (a) the identity, (b) the formula, (c) the limit, (d) the tail from r = 5
-  const tail = bruteSum(5, 5000, printedTerm('frac(1, r(r+2))'));
-  assert.ok(Math.abs(toNumber(tail) - 11 / 60) < 1e-3);
-  assert.ok(same(add(bruteSum(1, 4, printedTerm('frac(1, r(r+2))')), F(11, 60)), F(3, 4)), 'the first four terms and the tail from r = 5 make 3/4');
+  const tail = bruteSum(5, 5000, printedTerm('frac(1, (r+3)(r+5))'));
+  assert.ok(Math.abs(toNumber(tail) - 17 / 144) < 1e-3);
+  assert.ok(same(bruteSum(1, 4, printedTerm('frac(1, (r+3)(r+5))')), F(77, 720)));
+  assert.ok(same(add(F(77, 720), F(17, 144)), F(9, 40)), 'the first four terms and the tail from r = 5 make 9/40');
   // exam Q4: the first five terms of r/(r+1)! make 719/720, and the sum of six terms is 1 - 1/5040
   assert.ok(same(bruteSum(1, 5, printedTerm('frac(r, (r+1)!)')), F(719, 720)) && same(bruteSum(1, 6, printedTerm('frac(r, (r+1)!)')), F(5039, 5040)));
   assert.ok(same(add(add(add(add(F(1, 2), F(1, 3)), F(1, 8)), F(1, 30)), F(1, 144)), F(719, 720)), 'the check on the page');
-  // exam Q3: (n+1)! - 1 is 119 at n = 4 and 5039 at n = 6
+  // exam Q3: n * 2^(n+1) is 320 at n = 5 and 768 at n = 6
+  assert.ok(same(bruteSum(1, 5, printedTerm('(r+1)*2^r')), F(320)) && same(bruteSum(1, 6, printedTerm('(r+1)*2^r')), F(768)));
+  // the factorial results in the lesson: the sum of r * r! to n = 4 is 119 and to n = 6 is 5039
   assert.ok(same(bruteSum(1, 4, printedTerm('r*r!')), F(119)) && same(bruteSum(1, 6, printedTerm('r*r!')), F(5039)));
   // the worked example check values on the page
   assert.ok(same(bruteSum(1, 3, printedTerm('frac(1, r)-frac(1, r+1)')), F(3, 4)));
@@ -762,7 +790,7 @@ test('the exam and prove-it results are true, written out for many n', () => {
 });
 
 test('the page says which exam boards need it and what to do about calculators, links nowhere outside the site, and is plain ASCII', () => {
-  assert.match(SOURCE, /Which exam boards need this\?<\/b> All the main Further Maths specifications include/);
+  assert.match(SOURCE, /Which exam boards need this\?<\/b> Specifications differ in how far they go with the method of differences/);
   assert.match(SOURCE, /<b>Calculator or by hand\?<\/b>/);
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
@@ -774,9 +802,9 @@ test('the page says which exam boards need it and what to do about calculators, 
 test('the first Key box links the topics the page builds on, and each exists', () => {
   const firstKey = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
   const links = [...firstKey.matchAll(/href="([^"]+)"/g)].map((found) => found[1]);
-  assert.deepEqual(links, ['sums-of-series.html', '../a-level/algebraic-fractions.html']);
+  assert.deepEqual(links, ['sums-of-series.html', '../a-level/algebraic-fractions.html', '../a-level/binomial-positive.html', '../a-level/exponentials-logs.html']);
   assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'sums-of-series.html'), 'utf8').length > 0);
-  assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'algebraic-fractions.html'), 'utf8').length > 0);
+  for (const name of ['algebraic-fractions', 'binomial-positive', 'exponentials-logs']) assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', `${name}.html`), 'utf8').length > 0);
 });
 
 test('the five lessons each have a Key idea, a worked example, a "Now you finish it" example and a check set, and the page covers what the syllabus lists', () => {

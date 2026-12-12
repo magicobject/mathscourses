@@ -2,6 +2,16 @@
 // matrix that a worked example on the same page has already worked through, or the answer is on screen and the
 // question tests nothing. A matrix may come back only when it is the lesson's running example and the question
 // asks something new: those are listed in ALLOWED_REUSE below, each with its reason.
+//
+// Decision (12 Dec 2026, clarity review batch 3): the same check covers the series, induction and complex pages,
+// and on those five pages it compares two more things besides matrices (the matrix pages keep the matrix check only:
+// their other repeats were outside batch 3's review):
+// - a sum with number limits (such as {m:sum(r=1, 5)r(r+2)}, or one to infinity) that a worked example has worked;
+// - the main expression of a question that asks to prove, show, find, work out or write something: the first
+//   {m:...} after that verb, when it is a worked example's expression (the whole {m:...}, or one side of an "=").
+//   It counts only when it carries data: a number other than 1 (a 1 on its own is nearly always structure, as in
+//   {m:k+1}, {m:frac(1, z)} or {m:M^(-1)}), or a sum or a matrix. Subscripts such as {m:z_2} are not numbers.
+// Every comparison uses the {m:...} source with the spaces taken out, so it is plain text matching, nothing cleverer.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -18,69 +28,148 @@ const MATRIX_PAGES = [
   'invariant-points-lines',
 ];
 
-// Intended reuse: the page, the matrix as the page writes it (spaces ignored), a piece of the one question's text
-// that may set it again, and why that question asks something new.
+const SERIES_AND_COMPLEX_PAGES = [
+  'sums-of-series',
+  'induction',
+  'method-of-differences',
+  'complex-exponential-form',
+  'de-moivre',
+];
+
+const PAGES = [...MATRIX_PAGES, ...SERIES_AND_COMPLEX_PAGES];
+const isWideCheckPage = (page) => SERIES_AND_COMPLEX_PAGES.includes(page);
+
+// Intended reuse: the page, what is reused as the page writes it (spaces ignored), a piece of the one question's
+// text that may set it again, and why that question asks something new.
 const ALLOWED_REUSE = [
   {
     page: 'matrix-transformations',
-    matrix: 'mat(0, -1; -1, 0)',
+    reused: 'mat(0, -1; -1, 0)',
     question: 'Which transformation has matrix {m:mat(0, -1; -1, 0)}?',
     reason: 'a standard reflection matrix: the worked example uses it to move a point, the question asks which reflection it is',
   },
   {
     page: 'matrix-transformations',
-    matrix: 'mat(-1, 0; 0, 1)',
+    reused: 'mat(-1, 0; 0, 1)',
     question: '<b>Ben says:</b>',
     reason: 'spot the mistake: Ben gives the y-axis reflection for the x-axis one, and the student explains why i stays put',
   },
   {
     page: 'matrix-inverses',
-    matrix: 'mat(0, -1; -1, 0)',
+    reused: 'mat(0, -1; -1, 0)',
     question: 'inverse of the reflection in the line {m:y=-x}, which has matrix',
     reason: 'it is only the swapped matrix in the working for the reflection in y = x; the question inverts a different reflection',
   },
   {
     page: 'matrix-inverses',
-    matrix: 'mat(1, 1; 0, 1)',
+    reused: 'mat(1, 1; 0, 1)',
     question: '{m:A=mat(1, 1; 0, 1)} and {m:A B=mat(3, 4; 1, 2)}',
     reason: 'it is only one of the nine 2 by 2 minors in the 3 by 3 worked example; here it is a matrix to undo',
   },
   {
     page: 'matrix-inverses',
-    matrix: 'mat(1, 1; 0, 1)',
+    reused: 'mat(1, 1; 0, 1)',
     question: '<b>Chloe says:</b>',
     reason: 'it is only one of the nine 2 by 2 minors in the 3 by 3 worked example; here the question is the order of an inverse of a product',
+  },
+  {
+    page: 'de-moivre',
+    reused: 'cos 3theta',
+    question: '{m:cos theta=frac(1, 3)}. Find {m:cos 3theta}',
+    reason: 'cos 3theta is what the formula gives, so it is in every example; the question applies it to new data (cos theta = 1/3, where the worked example has 3/5)',
   },
 ];
 
 const withoutSpaces = (text) => text.replace(/\s+/g, '');
-const isAllowed = (page, matrix, questionText) =>
+const isAllowed = (page, reused, questionText) =>
   ALLOWED_REUSE.some(
-    (entry) => entry.page === page && withoutSpaces(entry.matrix) === matrix && questionText.includes(entry.question),
+    (entry) => entry.page === page && withoutSpaces(entry.reused) === reused && questionText.includes(entry.question),
   );
+
+/** The index of the bracket that closes the one opened at openIndex. */
+function closingBracket(source, openIndex) {
+  let depth = 0;
+  let end = openIndex;
+  for (; end < source.length; end += 1) {
+    if (source[end] === '(') depth += 1;
+    if (source[end] === ')') depth -= 1;
+    if (depth === 0) break;
+  }
+  return end;
+}
 
 /** Every mat(...) or dmat(...) in a piece of page source, balanced brackets and all, with dmat read as mat and the spaces taken out. */
 export function matricesIn(source) {
-  const found = [];
-  for (const start of source.matchAll(/\bd?mat\(/g)) {
-    let depth = 0;
-    let end = start.index + start[0].length - 1;
-    for (; end < source.length; end += 1) {
-      if (source[end] === '(') depth += 1;
-      if (source[end] === ')') depth -= 1;
-      if (depth === 0) break;
-    }
-    found.push(source.slice(start.index, end + 1).replace(/^d/, '').replace(/\s+/g, ''));
-  }
-  return found;
+  return [...source.matchAll(/\bd?mat\(/g)].map((start) => {
+    const end = closingBracket(source, start.index + start[0].length - 1);
+    return source.slice(start.index, end + 1).replace(/^d/, '').replace(/\s+/g, '');
+  });
 }
 
 /** A matrix worth comparing: at least two columns (not a single point written as a column) and at least one number in it. */
 export const isSquareishMatrixWithNumbers = (matrix) => /\d/.test(matrix) && matrix.split(';')[0].includes(',');
 
-/** Each worked example (faded ones too) as its whole block, up to the next example or the end of its section, with where it starts. */
+/** The contents of every {m:...} in a piece of page source, spaces taken out. */
+export function mathStringsIn(source) {
+  const found = [];
+  for (const start of source.matchAll(/\{m:/g)) {
+    let depth = 1;
+    let end = start.index + 3;
+    for (; end < source.length && depth > 0; end += 1) {
+      if (source[end] === '{') depth += 1;
+      if (source[end] === '}') depth -= 1;
+    }
+    found.push(withoutSpaces(source.slice(start.index + 3, end - 1)));
+  }
+  return found;
+}
+
+/**
+ * Every sum with number limits in a piece of page source: sum(limits) and the term after it, up to a "+", "-",
+ * "=" or "," outside brackets, or the end of the {m:...}. A sum to infinity counts; a sum to n does not (that is
+ * a formula, and a question may quote it to use it).
+ */
+export function numberSumsIn(source) {
+  const sums = [];
+  for (const math of mathStringsIn(source)) {
+    for (const start of math.matchAll(/sum\(/g)) {
+      const limitsEnd = closingBracket(math, start.index + 3);
+      const limits = math.slice(start.index + 4, limitsEnd);
+      if (!/^[a-z]=-?\d+,(\d+|infinity)$/.test(limits)) continue;
+      let depth = 0;
+      let end = limitsEnd + 1;
+      for (; end < math.length; end += 1) {
+        const character = math[end];
+        if (character === '(') depth += 1;
+        if (character === ')') depth -= 1;
+        if (depth < 0 || (depth === 0 && '+-=,'.includes(character) && end > limitsEnd + 1)) break;
+      }
+      sums.push(math.slice(start.index, end));
+    }
+  }
+  return sums;
+}
+
+const ASKING_VERB = /\b(prove|show that|find|work out|write)\b/i;
+
+/** An expression carries data when, subscripts aside, it has a number other than 1 in it, or it is a sum or a matrix. */
+export const carriesData = (expression) =>
+  /[02-9]/.test(expression.replace(/_(\([^)]*\)|\w)/g, '')) || /sum\(|mat\(/.test(expression);
+
+/** The first {m:...} after the question's verb, when it carries data and is more than a single letter or two. */
+export function mainExpressionOf(questionText) {
+  const verb = ASKING_VERB.exec(questionText);
+  if (!verb) return undefined;
+  const [first] = mathStringsIn(questionText.slice(verb.index));
+  return first && first.length >= 6 && carriesData(first) ? first : undefined;
+}
+
+/** What a worked example has worked: each of its {m:...}, whole and split at each "=". */
+const workedExpressionsIn = (block) => mathStringsIn(block).flatMap((math) => [math, ...math.split('=')]);
+
+/** Each worked example (faded ones too) as its whole block, up to the next example, question or the end of its section, with where it starts. */
 const workedBlocksOf = (html) =>
-  [...html.matchAll(/<div class="worked[^"]*"[^>]*>([\s\S]*?)(?=<div class="worked|<\/section>)/g)].map((match) => ({
+  [...html.matchAll(/<div class="worked[^"]*"[^>]*>([\s\S]*?)(?=<div class="worked|<div class="q"|<\/section>)/g)].map((match) => ({
     block: match[1],
     start: match.index,
   }));
@@ -88,20 +177,35 @@ const workedBlocksOf = (html) =>
 /** What each question sets: every qtext, and every exam stem ("<b>Question 1.</b> ..."), with its line number. */
 function questionTextsOf(html) {
   const texts = [];
-  for (const match of html.matchAll(/<p class="qtext">([\s\S]*?)<\/p>|<p><b>Question \d+\.<\/b>([\s\S]*?)<\/p>/g)) {
+  for (const match of html.matchAll(/<p class="qtext"[^>]*>([\s\S]*?)<\/p>|<p><b>Question \d+\.<\/b>([\s\S]*?)<\/p>/g)) {
     texts.push({ text: match[1] ?? match[2], start: match.index, line: html.slice(0, match.index).split('\n').length });
   }
   return texts;
 }
 
-/** Each question that sets a matrix already worked in an example above it on the same page, other than the allowed reuse. */
-export function repeatedMatricesOn(page, html) {
+/** What a question repeats from the worked examples above it: [kind, the repeated expression]. */
+function reusedIn(questionText, workedAbove, isWideCheck) {
+  const workedMatrices = new Set(workedAbove.flatMap((example) => matricesIn(example.block)));
+  const workedSums = new Set(workedAbove.flatMap((example) => numberSumsIn(example.block)));
+  const workedExpressions = new Set(workedAbove.flatMap((example) => workedExpressionsIn(example.block)));
+  const reused = [
+    ...matricesIn(questionText).filter((matrix) => isSquareishMatrixWithNumbers(matrix) && workedMatrices.has(matrix)).map((matrix) => ['matrix', matrix]),
+    ...numberSumsIn(questionText).filter((sum) => workedSums.has(sum)).map((sum) => ['sum', sum]),
+  ].filter(([kind]) => isWideCheck || kind === 'matrix');
+  if (!isWideCheck) return reused;
+  const main = mainExpressionOf(questionText);
+  if (main && workedExpressions.has(main) && !reused.some(([, expression]) => expression === main)) reused.push(['expression', main]);
+  return reused;
+}
+
+/** Each question that sets a matrix, a sum or a main expression already worked in an example above it on the same page, other than the allowed reuse. */
+export function repeatsOn(page, html) {
   const workedBlocks = workedBlocksOf(html);
   const repeats = [];
   for (const { text, start, line } of questionTextsOf(html)) {
-    const worked = new Set(workedBlocks.filter((example) => example.start < start).flatMap((example) => matricesIn(example.block)));
-    for (const matrix of matricesIn(text).filter(isSquareishMatrixWithNumbers)) {
-      if (worked.has(matrix) && !isAllowed(page, matrix, text)) repeats.push(`${page}.html:${line} sets ${matrix}, which a worked example above it has worked`);
+    const workedAbove = workedBlocks.filter((example) => example.start < start);
+    for (const [kind, expression] of reusedIn(text, workedAbove, isWideCheckPage(page))) {
+      if (!isAllowed(page, expression, text)) repeats.push(`${page}.html:${line} sets the ${kind} ${expression}, which a worked example above it has worked`);
     }
   }
   return repeats;
@@ -116,36 +220,63 @@ test('the matrix reader finds nested matrices, reads dmat as mat and ignores spa
   assert.ok(!isSquareishMatrixWithNumbers('mat(a,b;c,d)'), 'the general matrix in letters is not data');
 });
 
-test('the check flags a question that sets a worked example matrix, and leaves a new matrix alone', () => {
-  const worked = '<section><div class="worked"><h3>Worked example</h3><p>Find {m:dmat(3, 1; 2, 4)}.</p></div></section>';
-  assert.equal(repeatedMatricesOn('x', `${worked}<p class="qtext">Find {m:det M} for {m:M=mat(3, 1; 2, 4)}.</p>`).length, 1);
-  assert.equal(repeatedMatricesOn('x', `${worked}<p><b>Question 1.</b> {m:M=mat(3,1;2,4)}.</p>`).length, 1);
-  assert.equal(repeatedMatricesOn('x', `${worked}<p class="qtext">Find {m:det M} for {m:M=mat(4, 1; 3, 2)}.</p>`).length, 0);
+test('the sum reader keeps sums with number limits and their term, and leaves sums to n alone', () => {
+  assert.deepEqual(numberSumsIn('{m:sum(r=1, 5)r(r+2)=55+2*15} and {m:2sum(r=1, 12)r^2+sum(r=1, 12)r}'), [
+    'sum(r=1,5)r(r+2)',
+    'sum(r=1,12)r^2',
+    'sum(r=1,12)r',
+  ]);
+  assert.deepEqual(numberSumsIn('{m:sum(r=1, infinity)frac(1, r(r+2))=frac(3, 4)}'), ['sum(r=1,infinity)frac(1,r(r+2))']);
+  assert.deepEqual(numberSumsIn('{m:sum(r=1, n)r(r+3)=frac(n(n+1)(n+5), 3)}'), [], 'a sum to n is a formula, not data');
 });
 
-test('every allowed reuse names a matrix page, has a reason and is still needed', () => {
+test('the main expression is the first {m:...} after the verb, and only when it carries a number', () => {
+  assert.equal(mainExpressionOf('Work out {m:e^(i frac(pi, 3))+e^(-i frac(pi, 3))}.'), 'e^(ifrac(pi,3))+e^(-ifrac(pi,3))');
+  assert.equal(mainExpressionOf('<b>(b)</b> Prove by induction that {m:u_n=3^(n-1)+1} for every {m:n}.'), 'u_n=3^(n-1)+1');
+  assert.equal(mainExpressionOf('{m:z^4=-4}. Find {m:z}.'), undefined, 'a single letter is not an expression to compare');
+  assert.equal(mainExpressionOf('Work out {m:z_1 z_2} and {m:M^(k+1)}.'), undefined, 'subscripts and a lone 1 are structure, not data');
+  assert.equal(mainExpressionOf('Prove that {m:sum(r=1, n)frac(1, r(r+1))=frac(n, n+1)}.'), 'sum(r=1,n)frac(1,r(r+1))=frac(n,n+1)', 'a sum counts');
+  assert.equal(mainExpressionOf('Which of these is {m:sum(r=1, n)(r^2+r)}?'), undefined, 'no asking verb');
+});
+
+test('the check flags a question that sets a worked example matrix, sum or expression, and leaves new data alone', () => {
+  const worked = '<section><div class="worked"><h3>Worked example</h3><p>Find {m:dmat(3, 1; 2, 4)}.</p></div></section>';
+  assert.equal(repeatsOn('sums-of-series', `${worked}<p class="qtext">Find {m:det M} for {m:M=mat(3, 1; 2, 4)}.</p>`).length, 1);
+  assert.equal(repeatsOn('sums-of-series', `${worked}<p><b>Question 1.</b> {m:M=mat(3,1;2,4)}.</p>`).length, 1);
+  assert.equal(repeatsOn('sums-of-series', `${worked}<p class="qtext">Find {m:det M} for {m:M=mat(4, 1; 3, 2)}.</p>`).length, 0);
+  const workedSum = '<section><div class="worked"><p>Work out {m:sum(r=1, 5)r(r+2)}.</p><p>So the sum is {m:55+30=85}.</p></div></section>';
+  assert.equal(repeatsOn('sums-of-series', `${workedSum}<p class="qtext">Work out {m:sum(r=1, 5)r(r+2)}.</p>`).length, 1);
+  assert.equal(repeatsOn('sums-of-series', `${workedSum}<p class="qtext">Work out {m:sum(r=1, 7)r(r+2)}.</p>`).length, 0);
+  const workedProof = '<section><div class="worked"><p>Prove that {m:u_n=3^(n-1)+1}.</p></div></section>';
+  assert.equal(repeatsOn('sums-of-series', `${workedProof}<p class="qtext">Prove by induction that {m:u_n=3^(n-1)+1}.</p>`).length, 1);
+  assert.equal(repeatsOn('sums-of-series', `${workedProof}<p class="qtext">Prove by induction that {m:u_n=2^(n+1)-3}.</p>`).length, 0);
+  const workedPower = '<section><div class="worked"><p>{m:(1+i)^4=(sqrt(2))^4e^(i pi)=-4}</p></div></section>';
+  assert.equal(repeatsOn('sums-of-series', `${workedPower}<p class="qtext">Find {m:(1+i)^4}.</p>`).length, 1, 'one side of a worked "=" counts');
+  assert.equal(repeatsOn('sums-of-series', `<p class="qtext">Find {m:(1+i)^4}.</p>${workedPower}`).length, 0, 'only worked examples above the question count');
+});
+
+test('every allowed reuse names a checked page, has a reason and is still needed', () => {
   for (const entry of ALLOWED_REUSE) {
-    assert.ok(MATRIX_PAGES.includes(entry.page), `${entry.page} is one of the matrix pages`);
-    assert.ok(entry.reason.length > 20, `${entry.matrix} on ${entry.page} has a reason`);
+    assert.ok(PAGES.includes(entry.page), `${entry.page} is one of the checked pages`);
+    assert.ok(entry.reason.length > 20, `${entry.reused} on ${entry.page} has a reason`);
     const html = pageSource(entry.page);
-    const matrix = withoutSpaces(entry.matrix);
+    const reused = withoutSpaces(entry.reused);
     const question = questionTextsOf(html).find(({ text }) => text.includes(entry.question));
     assert.ok(question, `the question "${entry.question}" is on ${entry.page}`);
     const workedAbove = workedBlocksOf(html).filter((example) => example.start < question.start);
-    const inQuestion = matricesIn(question.text).includes(matrix);
-    const inWorked = workedAbove.some((example) => matricesIn(example.block).includes(matrix));
-    assert.ok(inQuestion && inWorked, `${entry.matrix} on ${entry.page} is still reused (otherwise take it off the list)`);
+    const stillReused = reusedIn(question.text, workedAbove, isWideCheckPage(entry.page)).some(([, expression]) => expression === reused);
+    assert.ok(stillReused, `${entry.reused} on ${entry.page} is still reused (otherwise take it off the list)`);
   }
 });
 
-test('the scan finds the worked examples and questions on each matrix page (a guard against finding none)', () => {
-  for (const page of MATRIX_PAGES) {
+test('the scan finds the worked examples and questions on each checked page (a guard against finding none)', () => {
+  for (const page of PAGES) {
     const html = pageSource(page);
     assert.ok(workedBlocksOf(html).length >= 10, `${page} has worked examples`);
     assert.ok(questionTextsOf(html).length >= 50, `${page} has questions`);
   }
 });
 
-test('no question on a matrix page sets a matrix that a worked example above it has already worked', () => {
-  assert.deepEqual(MATRIX_PAGES.flatMap((page) => repeatedMatricesOn(page, pageSource(page))), []);
+test('no question on a checked page sets a matrix, sum or main expression that a worked example above it has already worked', () => {
+  assert.deepEqual(PAGES.flatMap((page) => repeatsOn(page, pageSource(page))), []);
 });

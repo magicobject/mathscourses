@@ -334,8 +334,8 @@ const SYSTEMS = {
   faceSheaf: [[1, 1, 0, 1], [1, 0, -1, -1], [0, 1, 1, 2]], // x + y = 1, x - z = -1, y + z = 2
   faintPrism: [[1, -1, 2, 2], [2, 1, -1, 1], [3, 0, 1, 4]],
   figureQuestion: [[1, -1, 0, 0], [1, 1, 1, 6], [2, 0, 1, 10]],
-  lineQuestion: [[1, -1, 0, 0], [1, 1, 1, 6], [2, 0, 1, 6]], // lesson 4: the line (2, 2, 2) + t (1, 1, -2)
-  lineQuestionTwo: [[1, 1, 0, 4], [0, 1, -1, 2], [1, 0, 1, 2]],
+  lineQuestion: [[1, -2, 0, 0], [1, 1, 1, 6], [2, -1, 1, 6]], // lesson 4: the line (4, 2, 0) + t (2, 1, -3)
+  lineQuestionTwo: [[1, -1, 0, 1], [0, 1, 1, 4], [1, 0, 1, 5]],
   fadedLine: [[1, 1, 0, 3], [0, 1, -1, 1], [1, 0, 1, 2]],
   thirdPoint: [[1, 0, 1, 5], [0, 1, 1, 4], [1, 1, 0, 3]],
   scalarForm: [[1, 1, 0, 3], [0, 1, 1, 5], [1, 0, 1, 4]],
@@ -343,8 +343,12 @@ const SYSTEMS = {
   review: [[1, 1, 1, 2], [2, -1, 1, 6], [1, 2, -1, -1]],
   exam: [[1, 1, 1, 6], [2, -1, 1, 3], [1, 2, -1, 2]],
 };
-const withK = (k) => [[1, 2, -1, 3], [2, k, 1, 3], [1, -1, 2, 0]];
+// the worked example of lesson 5: x + 2y - z = 3, 2x + ky + z = 3, x - y + 2z = m
 const withKAndC = (k, c) => [[1, 2, -1, 3], [2, k, 1, 3], [1, -1, 2, c]];
+// the check-your-knowledge questions of lesson 5: x + y + 2z = 4, 2x + ky + 3z = 5, x - 2y + z = m
+const lessonFive = (k, m) => [[1, 1, 2, 4], [2, k, 3, 5], [1, -2, 1, m]];
+// exam question 2: x + y + z = 2, 2x + y + kz = 3, 3x + 2y + 3z = m
+const examTwo = (k, m) => [[1, 1, 1, 2], [2, 1, k, 3], [3, 2, 3, m]];
 
 // ---------------------------------------------------------------- the typed and grid questions, each worked out again
 test('the warm-up and recap', () => {
@@ -366,7 +370,7 @@ test('the warm-up and recap', () => {
 
 test('1. three equations make three planes: every answer and slip', () => {
   const rowsOfA = [[1, 2, -1], [2, -1, 3], [1, -3, 0]];
-  check('as {m:A mat(x; y; z)=b}. Type {m:A} in the grid', rowsOfA, [[/lost the minus sign/, [[1, 2, 1], [2, -1, 3], [1, -3, 0]]], [/put the 5/, [[1, 2, -1], [2, -1, 3], [1, -3, 5]]]]);
+  check('as {m:A mat(x; y; z)} = <b>c</b>. Type {m:A} in the grid', rowsOfA, [[/lost the minus sign/, [[1, 2, 1], [2, -1, 3], [1, -3, 0]]], [/put the 5/, [[1, 2, -1], [2, -1, 3], [1, -3, 5]]]]);
   const cofactorMatrix = [[1, 2, 1], [2, 1, 0], [1, 0, 3]];
   const [c1, c2, c3] = topRowMinors(cofactorMatrix);
   assert.deepEqual([c1, c2, c3], [3, 6, -1]);
@@ -390,9 +394,9 @@ test('1. three equations make three planes: every answer and slip', () => {
 });
 
 test('2. the other seven cases: every answer and slip', () => {
-  const multiplier = 2;
-  check('The planes {m:x+y+z=3} and {m:2x+2y+2z=k} are the same plane', multiplier * 3, [[/copied the 3/, 3], [/added 2 to 3/, 2 + 3]]);
-  assert.ok(isProportional([1, 1, 1, 3], [2, 2, 2, 6]) && !isProportional([1, 1, 1, 3], [2, 2, 2, 5]));
+  const multiplier = 3;
+  check('The planes {m:x-2y+z=4} and {m:3x-6y+3z=h} are the same plane', multiplier * 4, [[/copied the 4/, 4], [/added 3 to 4/, 3 + 4]]);
+  assert.ok(isProportional([1, -2, 1, 4], [3, -6, 3, 12]) && !isProportional([1, -2, 1, 4], [3, -6, 3, 7]));
   const first = [3, -1, 2];
   const second = [-6, 2];
   const factor = second[0] / first[0];
@@ -411,69 +415,77 @@ test('3. sheaf or prism: every answer and slip', () => {
   const sheafValues = Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => classify(sumSheaf(k)) === 'sheaf');
   assert.deepEqual(sheafValues, [4]);
   assert.ok(Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => k !== 4).every((k) => classify(sumSheaf(k)) === 'prism'));
-  check('{m:x+y+2z=3}, {m:2x-y+z=1} and {m:3x+3z=k}', 4, [[/subtracted the right-hand sides/, 3 - 1], [/copied the first right-hand side/, 3]]);
-  const [e1, e2] = [[1, 2, 1, 4], [2, 1, -1, 1]];
-  check('Add the equations {m:x+2y+z=4} and {m:2x+y-z=1}', normalOf(plus(e1, e2)), [[/took the second equation away/, normalOf(minus(e1, e2))], [/right-hand side/, [3, 3, rightSideOf(plus(e1, e2))]]]);
-  assert.deepEqual(plus(e1, e2), [3, 3, 0, 5]);
+  check('{m:x+y+2z=3}, {m:2x-y+z=1} and {m:3x+3z=h}', 4, [[/subtracted the right-hand sides/, 3 - 1], [/copied the first right-hand side/, 3]]);
+  const [e1, e2] = [[1, -2, 3, 4], [2, 2, -1, 1]];
+  check('Add the equations {m:x-2y+3z=4} and {m:2x+2y-z=1}', normalOf(plus(e1, e2)), [[/took the second equation away/, normalOf(minus(e1, e2))], [/right-hand side/, [3, 0, rightSideOf(plus(e1, e2))]]]);
+  assert.deepEqual(plus(e1, e2), [3, 0, 2, 5]);
   // x + 2y + z = 4, 2x + y - z = 1, 3y + 3z = k: twice the first minus the second
   const combination = (k) => [[1, 2, 1, 4], [2, 1, -1, 1], [0, 3, 3, k]];
   assert.deepEqual(minus(scaled(2, [1, 2, 1, 4]), [2, 1, -1, 1]), [0, 3, 3, 7]);
   const sheafK = Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => classify(combination(k)) === 'sheaf');
   assert.deepEqual(sheafK, [7]);
-  check('{m:x+2y+z=4}, {m:2x+y-z=1} and {m:3y+3z=k}', 7, [[/added the second right-hand side/, 2 * 4 + 1], [/doubled the second right-hand side/, 4 - 2 * 1]]);
+  check('{m:x+2y+z=4}, {m:2x+y-z=1} and {m:3y+3z=h}', 7, [[/added the second right-hand side/, 2 * 4 + 1], [/doubled the second right-hand side/, 4 - 2 * 1]]);
 });
 
 test('4. the line of a sheaf: every answer and slip', () => {
   const planes = SYSTEMS.lineQuestion;
   assert.equal(classify(planes), 'sheaf');
   const direction = lineDirection(planes);
-  assert.deepEqual(direction, [1, 1, -2]);
-  check('meet in a line. Find a direction vector of the line, with first entry 1', direction, [[/lost the minus sign/, [1, 1, 2]], [/constant part/, [1, 1, 6]]]);
-  // the point with z = 0: from x - y = 0 and x + y = 6 (the third plane, 2x = 6, agrees)
-  const atZeroZ = 6 / 2;
-  assert.ok(lineLiesIn(lineOf([2, 2, 2], direction), planes));
-  assert.ok(planes.every((plane) => satisfies(plane, [atZeroZ, atZeroZ, 0])));
-  check('passes through a point with {m:z=0}. Find its {m:x}-coordinate', atZeroZ, [[/stopped at/, 6], [/wrong sign/, -atZeroZ]]);
-  const line = lineOf([2, 2, 2], direction);
-  const lambdaAtX5 = (5 - line.point[0]) / line.direction[0];
-  assert.deepEqual(pointAt(line, lambdaAtX5), [5, 5, -4]);
-  check('meets the plane {m:x=5}. Find {m:lambda} there', lambdaAtX5, [[/took .*to be the/, 5], [/added 2 to 5/, 5 + 2]]);
-  // x + y = 4, y - z = 2, x + z = 2 with z = lambda
+  const middleOne = scaled(1 / direction[1], direction);
+  assert.deepEqual(middleOne, [2, 1, -3]);
+  check('meet in a line. Find a direction vector of the line, with middle entry 1', middleOne, [[/lost the minus sign/, [2, 1, 3]], [/constant part/, [2, 1, 6]]]);
+  // the point with z = 0: x = 2y and x + y = 6 (the third plane, 2x - y = 6, agrees)
+  const yAtZeroZ = 6 / 3;
+  const atZeroZ = 2 * yAtZeroZ;
+  assert.ok(lineLiesIn(lineOf([4, 2, 0], middleOne), planes));
+  assert.ok(planes.every((plane) => satisfies(plane, [atZeroZ, yAtZeroZ, 0])));
+  check('passes through a point with {m:z=0}. Find its {m:x}-coordinate', atZeroZ, [[/That is the \{?m?:?y/, yAtZeroZ], [/stopped at/, 6]]);
+  const line = lineOf([4, 2, 0], middleOne);
+  const lambdaAtX10 = (10 - line.point[0]) / line.direction[0];
+  assert.deepEqual(pointAt(line, lambdaAtX10), [10, 5, -9]);
+  assert.ok(planes.every((plane) => satisfies(plane, pointAt(line, lambdaAtX10))));
+  check('meets the plane {m:x=10}. Find {m:lambda} there', lambdaAtX10, [[/took .*to be the/, 10], [/added 4 to 10/, (10 + 4) / 2]]);
+  // x - y = 1, y + z = 4, x + z = 5 with z = lambda
   const second = SYSTEMS.lineQuestionTwo;
   assert.equal(classify(second), 'sheaf');
-  const solveAt = (zValue) => { const y = 2 + zValue; return [4 - y, y, zValue]; };
+  const solveAt = (zValue) => { const y = 4 - zValue; return [1 + y, y, zValue]; };
   assert.ok(second.every((plane) => satisfies(plane, solveAt(3))));
-  check('Put {m:z=lambda}. Find the point of the line when {m:lambda=3}', solveAt(3), [[/used \{?m?:?x=2\+/, [2 + 3, 2 - 3, 3]]]);
-  assert.ok(lineLiesIn(lineOf([2, 2, 0], [-1, 1, 1]), second));
+  check('Put {m:z=lambda}. Find the point of the line when {m:lambda=3}', solveAt(3), [[/used \{?m?:?y=4\+/, [1 + 4 + 3, 4 + 3, 3]]]);
+  assert.ok(lineLiesIn(lineOf([5, 4, 0], [-1, -1, 1]), second));
 });
 
 test('5. putting it together: every answer and slip', () => {
-  // x + 2y - z = 3, 2x + ky + z = 3, x - y + 2z = c
-  const matrixWith = (k) => withKAndC(k, 0).map(normalOf);
-  const [a1, a2, a3] = matrixWith(0)[0];
-  void [a1, a2, a3];
+  // x + y + 2z = 4, 2x + ky + 3z = 5, x - 2y + z = m
+  const matrixWith = (k) => lessonFive(k, 0).map(normalOf);
   const kRoot = linearRoot((k) => det3(matrixWith(k)));
-  assert.equal(kRoot, 1);
-  const slipPlus = linearRoot((k) => { const [m1, m2, m3] = topRowMinors(matrixWith(k)); return 1 * m1 + 2 * m2 + -1 * m3; });
-  const slipSign = linearRoot((k) => { const [m1, m2, m3] = topRowMinors(matrixWith(k)); return 1 * m1 - 2 * m2 + m3; });
+  assert.equal(kRoot, -1);
+  for (const k of [-3, 0, 2, 5]) assert.equal(det3(matrixWith(k)), -k - 1, `-k - 1 at k = ${k}`);
+  const slipPlus = linearRoot((k) => { const [m1, m2, m3] = topRowMinors(matrixWith(k)); return 1 * m1 + 1 * m2 + 2 * m3; });
+  const slipLastReversed = linearRoot((k) => { const [m1, m2, m3] = topRowMinors(matrixWith(k)); return 1 * m1 - 1 * m2 + 2 * -m3; });
   assert.equal(slipPlus, -3);
-  assert.equal(slipSign, 7);
-  check('{m:2x+ky+z=3} and {m:x-y+2z=c} do not meet at a single point', kRoot, [[/added the middle term/, slipPlus], [/left out the sign of the entry/, slipSign]]);
-  const sheafC = Array.from({ length: 41 }, (_, i) => i - 20).filter((c) => classify(withKAndC(1, c)) === 'sheaf');
-  assert.deepEqual(sheafC, [0]);
-  check('form a sheaf. Find {m:c}', 0, [[/added the right-hand sides/, 3 + 3], [/copied one of the right-hand sides/, 3]]);
-  const direction = lineDirection(withKAndC(1, 0));
-  assert.deepEqual(direction, [1, -1, -1]);
-  assert.ok(lineLiesIn(lineOf([1, 1, 0], [-1, 1, 1]), withKAndC(1, 0)));
-  check('share a line. Find its direction vector, with first entry 1', direction, [[/wrong sign/, [1, -1, 1]], [/opposite way/, [-1, 1, 1]]]);
-  // x + y + z = 1, x + 2y + 3z = k, 2x + 3y + 4z = 2k: a sheaf for k = 1 only
-  const sumFamily = (k) => [[1, 1, 1, 1], [1, 2, 3, k], [2, 3, 4, 2 * k]];
-  assert.ok(Array.from({ length: 41 }, (_, i) => i - 20).every((k) => classify(sumFamily(k)) === (k === 1 ? 'sheaf' : 'prism')));
-  const lineAtOne = lineOf([1, 0, 0], [1, -2, 1]);
-  assert.ok(lineLiesIn(lineAtOne, sumFamily(1)));
-  const yAtZ2 = pointAt(lineAtOne, 2)[1];
-  assert.ok(sumFamily(1).every((plane) => satisfies(plane, pointAt(lineAtOne, 2))));
-  check('Find the {m:y}-coordinate of the point of the line with {m:z=2}', yAtZ2, [[/lost the minus sign/, -yAtZ2], [/used \{?m?:?lambda=1/, pointAt(lineAtOne, 1)[1]]]);
+  assert.equal(slipLastReversed, -5);
+  check('{m:2x+ky+3z=5} and {m:x-2y+z=m} do not meet at a single point', kRoot, [[/added the middle term/, slipPlus], [/last 2 by 2 determinant the wrong way round/, slipLastReversed]]);
+  const sheafM = Array.from({ length: 41 }, (_, i) => i - 20).filter((m) => classify(lessonFive(-1, m)) === 'sheaf');
+  assert.deepEqual(sheafM, [1]);
+  assert.ok(Array.from({ length: 41 }, (_, i) => i - 20).filter((m) => m !== 1).every((m) => classify(lessonFive(-1, m)) === 'prism'));
+  assert.deepEqual(plus(normalOf(lessonFive(-1, 1)[0]), normalOf(lessonFive(-1, 1)[2])), normalOf(lessonFive(-1, 1)[1]), 'the second normal is the first plus the third');
+  check('form a sheaf. Find {m:m}', 1, [[/added the first two right-hand sides/, 4 + 5], [/copied the first right-hand side/, 4]]);
+  const direction = lineDirection(lessonFive(-1, 1));
+  const middleOne = scaled(1 / direction[1], direction);
+  assert.ok(sameVector(middleOne, [5, 1, -3]));
+  assert.ok(lineLiesIn(lineOf([-2, 0, 3], [5, 1, -3]), lessonFive(-1, 1)));
+  check('share a line. Find its direction vector, with middle entry 1', middleOne, [[/wrong sign/, [5, 1, 3]], [/opposite way/, [-5, -1, 3]]]);
+  // x + y + z = 4, x + 3y + 2z = k, 2x + 4y + 3z = 3k: a sheaf for k = 2 only
+  const sumFamily = (k) => [[1, 1, 1, 4], [1, 3, 2, k], [2, 4, 3, 3 * k]];
+  assert.ok(Array.from({ length: 41 }, (_, i) => i - 20).every((k) => classify(sumFamily(k)) === (k === 2 ? 'sheaf' : 'prism')));
+  const lineAtTwo = lineOf([6, 0, -2], [1, 1, -2]);
+  assert.ok(lineLiesIn(lineAtTwo, sumFamily(2)));
+  const lambdaAtZ2 = (6 - lineAtTwo.point[2]) / lineAtTwo.direction[2];
+  assert.equal(lambdaAtZ2, -4);
+  const pointAtZ2 = pointAt(lineAtTwo, lambdaAtZ2);
+  assert.deepEqual(pointAtZ2, [2, -4, 6]);
+  assert.ok(sumFamily(2).every((plane) => satisfies(plane, pointAtZ2)));
+  check('Find the {m:y}-coordinate of the point of the line with {m:z=6}', pointAtZ2[1], [[/lost a sign/, pointAt(lineAtTwo, -lambdaAtZ2)[1]], [/x-coordinate/, pointAtZ2[0]]]);
   const scalarThree = SYSTEMS.thirdPoint;
   const meetingPoint = uniquePoint(scalarThree);
   assert.deepEqual(meetingPoint, [2, 1, 3]);
@@ -487,17 +499,18 @@ test('flip it: every answer and slip', () => {
   assert.deepEqual(added, [2, 0, 3, 3]);
   const sumPlane = (k) => [[1, 1, 1, 2], [1, -1, 2, 1], [2, 0, 3, k]];
   assert.deepEqual(Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => classify(sumPlane(k)) === 'sheaf'), [3]);
-  check('A third plane {m:2x+3z=k} contains the same line', 3, [[/took the second equation from the first/, 2 - 1]]);
-  const through = [2, -1, 3];
-  const rightSides = [[1, 2, 1], [2, -1, 0], [0, 1, 1]].map((normal) => dotProduct(normal, through));
-  assert.deepEqual(rightSides, [3, 5, 2]);
-  const meetingPlanes = [[1, 2, 1, 3], [2, -1, 0, 5], [0, 1, 1, 2]];
+  check('A third plane {m:2x+3z=h} contains the same line', 3, [[/took the second equation from the first/, 2 - 1]]);
+  const through = [3, 1, -2];
+  const flipNormals = [[2, 1, 1], [1, -2, 0], [0, 1, 2]];
+  const rightSides = flipNormals.map((normal) => dotProduct(normal, through));
+  assert.deepEqual(rightSides, [5, 1, -3]);
+  const meetingPlanes = flipNormals.map((normal, i) => [...normal, rightSides[i]]);
   assert.deepEqual(uniquePoint(meetingPlanes), through);
-  check('Three planes meet at {m:(2, -1, 3)}', rightSides, [[/used \{?m?:?y=1/, [rightSides[0], 2 * 2 - 1, rightSides[2]]]]);
+  check('Three planes meet at {m:(3, 1, -2)}', rightSides, [[/used \{?m?:?z=2/, [rightSides[0], rightSides[1], dotProduct([0, 1, 2], [3, 1, 2])]]]);
   const sheafLine = lineOf([1, 0, 2], [0, 1, 1]);
   const planeConstant = sheafLine.point[0];
   assert.equal(sheafLine.direction[0], 0, 'the line does not move in x, so x = constant contains it');
-  check('One of them is {m:x=k}', planeConstant, [[/z-coordinate/, sheafLine.point[2]], [/y-coordinate/, sheafLine.point[1]]]);
+  check('One of them is {m:x=h}', planeConstant, [[/z-coordinate/, sheafLine.point[2]], [/y-coordinate/, sheafLine.point[1]]]);
 });
 
 test('mixed review: every answer and slip', () => {
@@ -516,11 +529,13 @@ test('mixed review: every answer and slip', () => {
   const reviewPoint = uniquePoint(review);
   assert.deepEqual(reviewPoint, [2, -1, 1]);
   check('Solve {m:x+y+z=2}, {m:2x-y+z=6} and {m:x+2y-z=-1}', reviewPoint, [[/z where \{?m?:?x should be/, [...reviewPoint].reverse()]]);
-  const line = lineOf([0, 3, 0], [1, -2, 1]);
-  assert.ok(lineLiesIn(line, SYSTEMS.sheaf));
-  const lambdaAtX4 = 4;
-  assert.deepEqual(pointAt(line, lambdaAtX4), [4, -5, 4]);
-  check('Find the {m:y}-coordinate of the point of the line with {m:x=4}', pointAt(line, lambdaAtX4)[1], [[/added \{?m?:?2lambda/, 3 + 2 * 4], [/lost the minus sign on the 5/, 5]]);
+  const reviewSheaf = [[2, 1, 0, 5], [3, 0, -1, 4], [1, 2, 1, 6]];
+  assert.equal(classify(reviewSheaf), 'sheaf');
+  const line = lineOf([0, 5, -4], [1, -2, 3]);
+  assert.ok(lineLiesIn(line, reviewSheaf));
+  const lambdaAtX4 = (4 - line.point[0]) / line.direction[0];
+  assert.deepEqual(pointAt(line, lambdaAtX4), [4, -3, 8]);
+  check('Find the {m:y}-coordinate of the point of the line with {m:x=4}', pointAt(line, lambdaAtX4)[1], [[/added \{?m?:?2lambda/, 5 + 2 * 4], [/lost the minus sign on the 3/, 3]]);
 });
 
 test('exam style: every part worked out again', () => {
@@ -540,42 +555,56 @@ test('exam style: every part worked out again', () => {
   const unscaled = printedInverse.map((row) => dotProduct(row, planes.map(rightSideOf)));
   assert.deepEqual(unscaled, [7, 14, 21]);
   check('<b>(b)</b> [2 marks]', point, [[/forgot the factor/, unscaled]]);
-  const kPart = linearRoot((k) => det3(withKAndC(k, 0).map(normalOf)));
-  check('<b>(d)</b> [2 marks]', kPart, [[/stopped at/, 3]]);
-  const direction = lineDirection(withKAndC(1, 0));
-  check('<b>(f)</b> [2 marks]', direction, [[/wrong sign/, [1, -1, 1]]]);
-  // k = 1, c = 2: (equation 3) - (equation 2 - equation 1) leaves 0 = p
-  const [eq1, eq2, eq3] = withKAndC(1, 2);
-  const leftover = minus(eq3, minus(eq2, eq1));
-  assert.deepEqual(leftover, [0, 0, 0, 2]);
-  check('<b>(g)</b> [1 mark]', leftover[3], [[/wrong way round/, -2]]);
-  // a sheaf with the line r = (1, 1, 1) + lambda (1, -2, 1) of x + y + z = 3 and 2x + y = 3: x + 2y + 3z = k
-  const lineThree = lineOf([1, 1, 1], [1, -2, 1]);
-  assert.ok(lineLiesIn(lineThree, [[1, 1, 1, 3], [2, 1, 0, 3]]));
-  const kSheaf = dotProduct([1, 2, 3], lineThree.point);
-  assert.equal(classify([[1, 1, 1, 3], [2, 1, 0, 3], [1, 2, 3, kSheaf]]), 'sheaf');
-  check('<b>(i)</b> [2 marks]', kSheaf, [[/used the direction/, dotProduct([1, 2, 3], lineThree.direction)]]);
-  const angle = toDegrees(Math.acos(dotProduct([1, 1, 1], [2, 1, 0]) / (lengthOf([1, 1, 1]) * lengthOf([2, 1, 0]))));
-  assert.equal(oneDecimal(angle), 39.2);
+  // question 2: the determinant is k - 2
+  for (const k of [-3, 0, 1, 2, 5]) assert.equal(det3(examTwo(k, 0).map(normalOf)), k - 2, `k - 2 at k = ${k}`);
+  const kPart = linearRoot((k) => det3(examTwo(k, 0).map(normalOf)));
+  assert.equal(kPart, 2);
+  check('<b>(d)</b> [2 marks]', kPart, [[/wrong sign/, -2]]);
+  for (let m = -10; m <= 10; m += 1) assert.equal(classify(examTwo(2, m)), m === 5 ? 'sheaf' : 'prism', `m = ${m}`);
+  const direction = lineDirection(examTwo(2, 5));
+  assert.deepEqual(direction, [1, 0, -1]);
+  assert.ok(lineLiesIn(lineOf([1, 1, 0], [-1, 0, 1]), examTwo(2, 5)));
+  check('<b>(f)</b> [2 marks]', direction, [[/wrong sign/, [1, 0, 1]]]);
+  // k = 2, m = 4: (equation 3) - (equation 1 + equation 2) leaves 0 = -1
+  const [eq1, eq2, eq3] = examTwo(2, 4);
+  const leftover = minus(eq3, plus(eq1, eq2));
+  assert.deepEqual(leftover, [0, 0, 0, -1]);
+  check('<b>(g)</b> [1 mark]', leftover[3], [[/wrong way round/, -leftover[3]]]);
+  // question 3: the line r = (2, 2, 1) + lambda (2, 1, -1) of x - y + z = 1 and x + y + 3z = 7, and the third plane x + 2z = k
+  const lineThree = lineOf([2, 2, 1], [2, 1, -1]);
+  const [alphaOne, alphaTwo] = [[1, -1, 1, 1], [1, 1, 3, 7]];
+  assert.ok(lineLiesIn(lineThree, [alphaOne, alphaTwo]));
+  assert.ok(isMultiple(lineThree.direction, crossProduct(normalOf(alphaOne), normalOf(alphaTwo))));
+  const kSheaf = dotProduct([1, 0, 2], lineThree.point);
+  assert.equal(kSheaf, 4);
+  assert.equal(classify([alphaOne, alphaTwo, [1, 0, 2, kSheaf]]), 'sheaf');
+  check('<b>(i)</b> [2 marks]', kSheaf, [[/used the direction/, dotProduct([1, 0, 2], lineThree.direction)]]);
+  const cosine = dotProduct(normalOf(alphaOne), normalOf(alphaTwo)) / (lengthOf(normalOf(alphaOne)) * lengthOf(normalOf(alphaTwo)));
+  const angle = toDegrees(Math.acos(cosine));
+  assert.equal(oneDecimal(angle), 58.5);
   const slipRadians = oneDecimal(toRadians(angle));
-  const slipSine = oneDecimal(toDegrees(Math.asin(dotProduct([1, 1, 1], [2, 1, 0]) / (lengthOf([1, 1, 1]) * lengthOf([2, 1, 0])))));
+  const slipSine = oneDecimal(toDegrees(Math.asin(cosine)));
   check('<b>(j)</b> [3 marks]', oneDecimal(angle), [[/calculator was in radians/, slipRadians], [/used the sine/, slipSine]]);
-  assert.ok(near(dotProduct([1, 1, 1], [2, 1, 0]) / (lengthOf([1, 1, 1]) * lengthOf([2, 1, 0])), 0.7745966692414834));
-  assert.ok(isMultiple([2, 2, 2], [1, 1, 1]) && !isProportional([1, 1, 1, 3], [2, 2, 2, 10]));
-  const cSame = [2, 2, 2].every((entry) => entry === 2) ? 2 * 3 : NaN;
-  assert.ok(isProportional([1, 1, 1, 3], [2, 2, 2, cSame]));
-  check('<b>(l)</b> [2 marks]', cSame, [[/copied the 3/, 3], [/added 2 to 3/, 5]]);
-  // x + y + z = 3, 2x + y = 3, x + 2y + 3z = k: 3 (first) - (second) gives the third left-hand side
-  assert.deepEqual(minus(scaled(3, [1, 1, 1, 3]), [2, 1, 0, 3]), [1, 2, 3, 6]);
-  const sheafKs = Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => classify([[1, 1, 1, 3], [2, 1, 0, 3], [1, 2, 3, k]]) === 'sheaf');
-  assert.deepEqual(sheafKs, [6]);
-  check('<b>(m)</b> [2 marks]', 6, [[/stopped at/, 3 * 3], [/added the second right-hand side/, 3 * 3 + 3]]);
-  // k = 9: z = 0 gives x + y = 3 and x + 2y = 9
-  const yAtZeroZ = 9 - 3;
-  const xAtZeroZ = 3 - yAtZeroZ;
-  assert.equal(xAtZeroZ, -3);
-  assert.ok(satisfies([1, 1, 1, 3], [xAtZeroZ, yAtZeroZ, 0]) && satisfies([1, 2, 3, 9], [xAtZeroZ, yAtZeroZ, 0]));
-  check('<b>(o)</b> [2 marks]', xAtZeroZ, [[/x=y-3/, yAtZeroZ - 3], [/y-coordinate/, yAtZeroZ]]);
+  assert.ok(near(cosine, 3 / Math.sqrt(33)));
+  // question 4: 2x - y + z = 1, 4x - 2y + 2z = 5, x + y = 2
+  const examFour = [[2, -1, 1, 1], [4, -2, 2, 5], [1, 1, 0, 2]];
+  assert.equal(classify(examFour), 'two-parallel');
+  const mSame = 2 * rightSideOf(examFour[0]);
+  assert.ok(isProportional(examFour[0], [4, -2, 2, mSame]));
+  assert.equal(classify([examFour[0], [4, -2, 2, mSame], examFour[2]]), 'two-same-cut');
+  check('<b>(l)</b> [2 marks]', mSame, [[/copied the 1/, 1], [/added 2 to 1/, 2 + 1]]);
+  // question 5: x + 2y - z = 2, x - y + z = 1, 3x + z = k: the first plus twice the second gives the third left-hand side
+  const examFive = (k) => [[1, 2, -1, 2], [1, -1, 1, 1], [3, 0, 1, k]];
+  assert.deepEqual(plus(examFive(0)[0], scaled(2, examFive(0)[1])), [3, 0, 1, 4]);
+  const sheafKs = Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => classify(examFive(k)) === 'sheaf');
+  assert.deepEqual(sheafKs, [4]);
+  assert.equal(classify(examFive(7)), 'prism');
+  check('<b>(m)</b> [2 marks]', 4, [[/only once/, 2 + 1], [/doubled the first right-hand side/, 2 * 2 + 1]]);
+  // k = 7: x = 0 gives z = 7 and then y = 6
+  const zAtZeroX = 7;
+  const yAtZeroX = zAtZeroX - 1;
+  assert.ok(satisfies(examFive(7)[1], [0, yAtZeroX, zAtZeroX]) && satisfies(examFive(7)[2], [0, yAtZeroX, zAtZeroX]));
+  check('<b>(o)</b> [2 marks]', yAtZeroX, [[/wrong sign/, -yAtZeroX], [/z-coordinate/, zAtZeroX]]);
 });
 
 test('every typed question on the page was checked above', () => {
@@ -626,7 +655,7 @@ test('multiple choice: sheaf, prism, lines and the flip', () => {
   assertPrinted(q.text, SYSTEMS.figureQuestion, 'picture question');
   assert.match(q.block, /\{fig:three-planes-which\}/);
   // the line of the sheaf
-  const lineQuestion = checkChoice('Which is the line they share', /^\{m:r=col\(2, 2, 2\)\+lambda col\(1, 1, -2\)\}$/);
+  const lineQuestion = checkChoice('Which is the line they share', /^\{m:r=col\(4, 2, 0\)\+lambda col\(2, 1, -3\)\}$/);
   const planes = SYSTEMS.lineQuestion;
   const [correct, wrongDirection, wrongPoint] = optionsOf(lineQuestion).map((option) => {
     const found = /r=col\(([-\d, ]*)\)\+lambda col\(([-\d, ]*)\)/.exec(option.text);
@@ -634,16 +663,18 @@ test('multiple choice: sheaf, prism, lines and the flip', () => {
   });
   assert.ok(lineLiesIn(correct, planes));
   assert.ok(planes.every((plane) => satisfies(plane, wrongDirection.point)) && !lineLiesIn(wrongDirection, planes));
-  assert.equal(dotProduct([1, 1, 1], wrongDirection.direction), 4);
-  assert.ok(!satisfies(planes[1], wrongPoint.point) && dotProduct(normalOf(planes[1]), wrongPoint.point) === 3);
+  assert.equal(dotProduct([1, 1, 1], wrongDirection.direction), 6);
+  assert.ok(!satisfies(planes[1], wrongPoint.point) && dotProduct(normalOf(planes[1]), wrongPoint.point) === 4);
   checkChoice('How many parameters are needed', /^One: /);
   assert.equal(solutionsOf(planes), 'line');
-  // x + y + z = 1, x + 2y + 3z = k, 2x + 3y + 4z = 2k
-  checkChoice('{m:2x+3y+4z=2k}. Which is true', /^They form a sheaf when \{m:k=1\}, and a prism for every other \{m:k\}$/);
+  // x + y + z = 4, x + 3y + 2z = k, 2x + 4y + 3z = 3k
+  checkChoice('{m:2x+4y+3z=3k}. Which is true', /^They form a sheaf when \{m:k=2\}, and a prism for every other \{m:k\}$/);
+  const fourFamily = (k) => [[1, 1, 1, 4], [1, 3, 2, k], [2, 4, 3, 3 * k]];
+  assert.ok(Array.from({ length: 41 }, (_, i) => i - 20).every((k) => classify(fourFamily(k)) === (k === 2 ? 'sheaf' : 'prism')));
   // a third plane for a prism
-  const flip = checkChoice('Which third plane forms a prism with them', /^\{m:2x\+z=5\}$/);
+  const flip = checkChoice('Which third plane forms a prism with them', /^\{m:2x\+y\+z=6\}$/);
   const [prismThird, sheafThird, pointThird] = optionsOf(flip).map((option) => parsePlane(option.text));
-  const base = [[1, 1, 1, 3], [1, -1, 0, 0]];
+  const base = [[1, 2, 1, 3], [1, -1, 0, 1]];
   assert.equal(classify([...base, prismThird]), 'prism');
   assert.equal(classify([...base, sheafThird]), 'sheaf');
   assert.equal(classify([...base, pointThird]), 'point');
@@ -675,10 +706,12 @@ test('spot the mistake: each slip is the one the right option names', () => {
   assert.equal(solutionsOf(chloe), 'line');
   // Dev: no two planes parallel, but a prism
   const dev = checkChoice('<b>Dev says:</b>', /Planes can meet in pairs without all meeting at one point/);
-  assertPrinted(dev.text, SYSTEMS.prism, 'Dev');
-  assert.equal(det3(SYSTEMS.prism.map(normalOf)), 0);
-  assert.equal(classify(SYSTEMS.prism), 'prism');
-  assert.ok(PAIRS.every(([i, j]) => !isMultiple(normalOf(SYSTEMS.prism[i]), normalOf(SYSTEMS.prism[j]))), 'no two planes are parallel');
+  const devPlanes = [[1, 1, 2, 1], [1, -1, 1, 2], [2, 0, 3, 5]];
+  assertPrinted(dev.text, devPlanes, 'Dev');
+  assert.equal(det3(devPlanes.map(normalOf)), 0);
+  assert.equal(classify(devPlanes), 'prism');
+  assert.deepEqual(plus(devPlanes[0], devPlanes[1]), [2, 0, 3, 3], 'the first two add to 2x + 3z = 3');
+  assert.ok(PAIRS.every(([i, j]) => !isMultiple(normalOf(devPlanes[i]), normalOf(devPlanes[j]))), 'no two planes are parallel');
   const claims = QUESTIONS.filter((question) => /<b>(Ana|Ben|Chloe|Dev) says:<\/b>/.test(question.text));
   assert.equal(claims.length, 4);
   covered.add(claims[0]);
@@ -991,7 +1024,7 @@ test('every figure has a title and a description, an id from the topic, and the 
 test('the page prints the planes and lines the figures draw', () => {
   const text = decode(SOURCE);
   assert.ok(text.includes('{m:x+y+z=6}') && text.includes('{m:x-y+z=2}') && text.includes('{m:x+y-z=4}') && text.includes('P(3, 2, 1)'), 'the point figure');
-  assert.ok(text.includes('{m:x+y+z=3}') && text.includes('{m:2x+y=3}') && text.includes('{m:x+2y+3z=6}') && text.includes('r=col(1, 1, 1)+t col(1, -2, 1)'), 'the sheaf figure');
+  assert.ok(text.includes('{m:x+y+z=3}') && text.includes('{m:2x+y=3}') && text.includes('{m:x+2y+3z=6}') && text.includes('r=col(1, 1, 1)+lambda col(1, -2, 1)'), 'the sheaf figure');
   assert.ok(text.includes('{m:x+2y+3z=9}'), 'the prism figure');
   assert.ok(text.includes('{m:2x+2y+2z=10}') && text.includes('{m:x-y=0}'), 'the two parallel planes figure');
   assert.ok(text.includes('{m:x+2y-z=-1}') && text.includes('{m:x+2y-z=3}') && text.includes('{m:x+2y-z=5}'), 'the three parallel planes figure');
@@ -1015,8 +1048,8 @@ test('every accepted answer is accepted by the checker, in the mode the question
   assert.deepEqual(rejected, []);
   assert.deepEqual(clashes, []);
   assert.deepEqual([...new Set(typed.map((question) => question.mode))].sort(), ['matrix', 'value']);
-  const angle = typed.find((question) => question.keys[0] === '39.2');
-  assert.ok(matches('39.2', angle.keys, 'value') && !matches('39.3', angle.keys, 'value'));
+  const angle = typed.find((question) => question.keys[0] === '58.5');
+  assert.ok(matches('58.5', angle.keys, 'value') && !matches('58.6', angle.keys, 'value'));
 });
 
 test('the matrix keys are readable, the right size, within the box limit, and a column or a 3 by 3 grid', () => {
@@ -1123,25 +1156,25 @@ test('every exam part has a mark scheme with one line for each mark, and the mar
 });
 
 test('the exam mark-scheme claims are true: elimination, scalar products and the contradiction', () => {
-  // (e): with k = 1, equation 2 minus equation 1 is x - y + 2z = 0
-  const [e1, e2, e3] = withKAndC(1, 0);
-  assert.deepEqual(minus(e2, e1), [1, -1, 2, 0]);
-  assert.deepEqual(minus(e2, e1), e3);
-  assert.ok(PAIRS.every(([i, j]) => !isMultiple(normalOf(withKAndC(1, 0)[i]), normalOf(withKAndC(1, 0)[j]))), 'no two normals are parallel');
+  // (e): with k = 2, equation 1 plus equation 2 is 3x + 2y + 3z = 5
+  const [e1, e2, e3] = examTwo(2, 5);
+  assert.deepEqual(plus(e1, e2), [3, 2, 3, 5]);
+  assert.deepEqual(plus(e1, e2), e3);
+  assert.ok(PAIRS.every(([i, j]) => !isMultiple(normalOf(examTwo(2, 5)[i]), normalOf(examTwo(2, 5)[j]))), 'no two normals are parallel');
   // (h): the point and the direction
-  const line = lineOf([1, 1, 1], [1, -2, 1]);
-  assert.ok(satisfies([1, 1, 1, 3], line.point) && satisfies([2, 1, 0, 3], line.point));
-  assert.equal(dotProduct([1, 1, 1], line.direction), 0);
-  assert.equal(dotProduct([2, 1, 0], line.direction), 0);
-  // (k): the second equation is x + y + z = 5
-  assert.equal(rightSideOf([2, 2, 2, 10]) / 2, 5);
-  // (n): E3 - E1 is y + 2z = 6 and 2 E1 - E2 is y + 2z = 3, for k = 9
-  const prismRows = [[1, 1, 1, 3], [2, 1, 0, 3], [1, 2, 3, 9]];
-  assert.deepEqual(minus(prismRows[2], prismRows[0]), [0, 1, 2, 6]);
-  assert.deepEqual(minus(scaled(2, prismRows[0]), prismRows[1]), [0, 1, 2, 3]);
+  const line = lineOf([2, 2, 1], [2, 1, -1]);
+  assert.ok(satisfies([1, -1, 1, 1], line.point) && satisfies([1, 1, 3, 7], line.point));
+  assert.equal(dotProduct([1, -1, 1], line.direction), 0);
+  assert.equal(dotProduct([1, 1, 3], line.direction), 0);
+  // (k): the second equation is 2x - y + z = 5/2
+  assert.equal(rightSideOf([4, -2, 2, 5]) / 2, 5 / 2);
+  // (n): E1 + 2 E2 is 3x + z = 4, against 3x + z = 7
+  const prismRows = [[1, 2, -1, 2], [1, -1, 1, 1], [3, 0, 1, 7]];
+  assert.deepEqual(plus(prismRows[0], scaled(2, prismRows[1])), [3, 0, 1, 4]);
+  assert.ok(PAIRS.every(([i, j]) => !isMultiple(normalOf(prismRows[i]), normalOf(prismRows[j]))), 'no two normals are parallel');
   // the written parts say what these give
   const text = spoken(SOURCE);
-  for (const claim of ['x-y+2z=0', 'y+2z=6', 'y+2z=3', 'x+y+z=5', 'col(1, 1, 1)"."col(1, -2, 1)=1-2+1=0']) assert.ok(text.includes(claim), claim);
+  for (const claim of ['3x+2y+3z=5', '3x+z=4', '3x+z=7', '2x-y+z=frac(5, 2)', 'col(1, -1, 1)"."col(2, 1, -1)=2-1-1=0']) assert.ok(text.includes(claim), claim);
 });
 
 test('the page names the boards, the calculator advice and the flag for OCR A, links nowhere outside the site, and is plain ASCII', () => {

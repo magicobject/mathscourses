@@ -219,8 +219,8 @@ const keysMatch = (question, answer) => {
 const SLIP_ADD = /added the components instead of multiplying/;
 const SLIP_DROP = /dropped the minus signs/;
 const SLIP_LAST = /left out the last pair/;
-const SLIP_ONE_LENGTH = /divided by only one modulus/;
-const SLIP_SUM_LENGTHS = /added the (?:two )?moduli/;
+const SLIP_ONE_LENGTH = /divided by only one length/;
+const SLIP_SUM_LENGTHS = /added the (?:two )?lengths/;
 
 // ---------------------------------------------------------------- classifying every typed question
 const has = (question, fragment) => question.text.includes(fragment);
@@ -234,14 +234,14 @@ const kindOf = (question) => {
   if (has(question, 'Find {m:cos theta}, where')) return 'cosGiven';
   if (has(question, 'Find {m:cos theta} as a fraction')) return 'cosVectors';
   if (has(question, 'Find the angle between {m:a} and {m:b}')) return 'angle';
-  if (has(question, 'Find the two possible values of {m:p}')) return 'twoValues';
-  if (has(question, '{m:q>0}')) return 'lengthUnknown';
+  if (has(question, 'Find the two possible values of {m:x}')) return 'twoValues';
+  if (has(question, '{m:x>0}')) return 'lengthUnknown';
   if (has(question, 'perpendicular. Find') || has(question, 'have {m:a"."b=')) return 'unknown';
   if (has(question, 'as a column vector')) return 'toColumn';
   if (has(question, 'Find {m:vec(AB)}')) return 'vectorAB';
   if (has(question, 'position vector of {m:B}')) return 'pointB';
   if (has(question, 'Find angle {m:A B C}')) return 'triangle';
-  if (has(question, 'acute angle between the lines') && has(question, '{m:r_1=')) return 'lines';
+  if (has(question, 'angle between the lines') && has(question, '{m:r_1=')) return 'lines';
   return 'custom';
 };
 const byKind = (kind) => typed.filter((question) => kindOf(question) === kind);
@@ -355,8 +355,8 @@ test('an unknown that makes the scalar product 0 (or a given value), and the two
   }
   for (const question of byKind('twoValues')) {
     const text = decode(question.text);
-    const [, firstSecond] = /\{m:a=col\(p, (-?\d+)\)\}/.exec(text);
-    const [, secondSecond] = /\{m:b=col\(p, (-?\d+)\)\}/.exec(text);
+    const [, firstSecond] = /\{m:a=col\(x, (-?\d+)\)\}/.exec(text);
+    const [, secondSecond] = /\{m:b=col\(x, (-?\d+)\)\}/.exec(text);
     const roots = Array.from({ length: 121 }, (_, i) => i - 60).filter((p) => p * p + Number(firstSecond) * Number(secondSecond) === 0);
     assert.equal(roots.length, 2);
     assert.equal(roots[0], -roots[1]);
@@ -414,7 +414,7 @@ test('the angle at a corner of a triangle, and the acute angle between two lines
       const found = new RegExp(`\\{m:${name}=(col\\([^)]*\\))\\+${parameter} (col\\([^)]*\\))\\}`).exec(decode(question.text));
       return [readVector(found[1]), readVector(found[2])];
     };
-    const [[p1, d1], [p2, d2]] = [read('r_1', 't'), read('r_2', 's')];
+    const [[p1, d1], [p2, d2]] = [read('r_1', 'lambda'), read('r_2', 'mu')];
     const theta = angleBetween(d1, d2);
     const acute = theta > 90 ? 180 - theta : theta;
     keysMatch(question, oneDecimal(acute));
@@ -444,12 +444,12 @@ test('the warm-up and recap answers and their slips', () => {
   covered.add(pythagoras);
   assert.ok(near(asNumber(pythagoras.keys[0]), Math.hypot(5, 12)));
   assert.deepEqual(pythagoras.wrongs.map((wrong) => asNumber(wrong.value)), [5 * 5 + 12 * 12, 5 + 12]);
-  const lineExample = find('{m:y=2x+1} and {m:y=-3x+4}');
+  const lineExample = find('{m:y=x+3} and {m:y=-2x+1}');
   covered.add(lineExample);
-  const tilt = angleBetween([1, 2], [1, -3]);
+  const tilt = angleBetween([1, 1], [1, -2]);
   assert.ok(near(asNumber(lineExample.keys[0]), oneDecimal(180 - tilt)));
   assert.ok(near(asNumber(lineExample.wrongs[0].value), oneDecimal(tilt)));
-  assert.ok(near(tilt, 135));
+  assert.ok(near(oneDecimal(tilt), 108.4));
   // the modulus question in the warm-up is the 3-4-5 vector
   assert.ok(byKind('length').some((question) => /col\(3, 4\)/.test(question.text)));
 });
@@ -639,14 +639,14 @@ test('every accepted answer is accepted by the checker, in the mode the question
 });
 
 test('a fraction in simplest form, and the same value another way: the checker agrees with the key', () => {
-  const fraction = typed.find((question) => question.text.includes('Find {m:cos theta} as a fraction') && question.keys[0] === '63/65');
-  assert.ok(matches('63/65', fraction.keys, 'value'));
-  assert.ok(!matches('0.97', fraction.keys, 'value'), 'a rounded decimal is not the fraction');
-  const both = typed.find((question) => question.keys[0] === '3/2');
-  assert.ok(matches('1.5', both.keys, 'value'), 'the same value as a decimal is right');
+  const fraction = typed.find((question) => question.text.includes('Find {m:cos theta} as a fraction') && question.keys[0] === '77/85');
+  assert.ok(matches('77/85', fraction.keys, 'value'));
+  assert.ok(!matches('0.91', fraction.keys, 'value'), 'a rounded decimal is not the fraction');
+  const both = typed.find((question) => question.keys[0] === '5/2');
+  assert.ok(matches('2.5', both.keys, 'value'), 'the same value as a decimal is right');
   const two = byKind('twoValues')[0];
-  for (const typedAnswer of ['6, -6', '-6, 6', '6 or -6', '-6 or 6']) assert.ok(matches(typedAnswer, two.keys, 'value'), typedAnswer);
-  for (const typedAnswer of ['6', '-6', '6, 6', '36']) assert.ok(!matches(typedAnswer, two.keys, 'value'), typedAnswer);
+  for (const typedAnswer of ['5, -5', '-5, 5', '5 or -5', '-5 or 5']) assert.ok(matches(typedAnswer, two.keys, 'value'), typedAnswer);
+  for (const typedAnswer of ['5', '-5', '5, 5', '25']) assert.ok(!matches(typedAnswer, two.keys, 'value'), typedAnswer);
   const angle = byKind('angle')[0];
   assert.ok(matches(angle.keys[0], angle.keys, 'value') && !matches(String(Number(angle.keys[0]) + 0.1), angle.keys, 'value'));
 });
@@ -754,7 +754,7 @@ test('every exam part has a mark scheme with one line for each mark, and the mar
 test('the exam question: every part worked out again', () => {
   const examSection = SOURCE.split('<section class="exam-section">')[1].split('</section>')[0];
   const part = (letter) => QUESTIONS.find((question) => examSection.includes(question.block.slice(0, 200)) && question.text.includes(`<b>(${letter})</b>`));
-  const a = [2, 3, 6];
+  const a = [4, 4, 7];
   const b = [1, -2, 2];
   assert.equal(part('a').keys[0], String(lengthOf(a)));
   assert.equal(part('b').keys[0], String(dotProduct(a, b)));
@@ -762,7 +762,7 @@ test('the exam question: every part worked out again', () => {
   assert.equal(part('d').keys[0], String(oneDecimal(angleBetween(a, b))));
   assert.deepEqual(keyColumn(part('e').keys[0]), minus([3, -1, 4], [1, 2, 0]));
   assert.equal(part('f').keys[0], String(oneDecimal(angleBetween(minus([1, 2, 0], [3, -1, 4]), minus([2, 5, 2], [3, -1, 4])))));
-  assert.equal(dotProduct(minus([2, 3, 1], [0, 1, 2]), minus([1, -1, 0], [0, 1, 2])), 0);
+  assert.equal(dotProduct(minus([3, 1, 4], [1, 0, 2]), minus([2, 2, 0], [1, 0, 2])), 0);
   assert.ok(near(dotProduct([1, 2, 2], [2, 2, 1]) / (3 * 3), 8 / 9));
   assert.ok(dotProduct([3, -2, 1], [1, 4, 2]) < 0 && dotProduct([3, -2, 1], [1, 4, 2]) === -3);
   assert.equal(part('k').keys[0], String(6 * 4 * Math.round(Math.cos((120 * Math.PI) / 180) * 2) / 2));
@@ -804,8 +804,8 @@ test('the wording: a zero scalar product says why the angle is a right angle, th
   assert.equal(SOURCE.split(`data-why="${rightAngleReason}"`).length - 1, 8);
   assert.equal(SOURCE.includes('-1p+14'), false);
   assert.equal(SOURCE.includes('-1p=-14'), false);
-  assert.match(SOURCE, /\{m:14-p=0\} gives \{m:-p=-14\}/);
+  assert.match(SOURCE, /\{m:14-x=0\} gives \{m:-x=-14\}/);
   assert.match(SOURCE, /data-if="-0\.866">That is the negative of \{m:sin 120deg\}, not \{m:cos 120deg\}\./);
   assert.equal(SOURCE.includes('earns only the last mark'), false);
-  assert.match(SOURCE, /may earn only the last mark/);
+  assert.match(SOURCE, /does not lose the marks for the method/);
 });

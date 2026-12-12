@@ -24,10 +24,10 @@ async function answer(page: Page, question: ReturnType<Page['locator']>, typed: 
   await question.getByRole('button', { name: 'Check' }).click();
 }
 
-// z = sqrt(3) + i, principal range: 2e^(i pi/6)
-const SQRT3_PLUS_I = '.q[data-answers="(2, pi/6)"]';
-// z = 1 - i with 0 <= theta < 2 pi: sqrt(2) e^(i 7pi/4)
-const POSITIVE_RANGE = '.q[data-answers="(sqrt(2), 7pi/4)"]';
+// z = 3sqrt(3) + 3i, principal range: 6e^(i pi/6)
+const SQRT3_PLUS_I = '.q[data-answers="(6, pi/6)"]';
+// z = 2 - 2i with 0 <= theta < 2 pi: 2sqrt(2) e^(i 7pi/4)
+const POSITIVE_RANGE = '.q[data-answers="(2sqrt(2), 7pi/4)"]';
 // z = -4: 4 e^(i pi)
 const NEGATIVE_REAL = '.q[data-answers="(4, pi)"]';
 // every argument of -1: pi + 2k pi
@@ -38,12 +38,12 @@ test.describe('the exponential form page marks answers as it promises', () => {
 
   test('an exponential-form answer is marked right however it is typed, and a slip gets its own message', async ({ page }) => {
     const q = page.locator(SQRT3_PLUS_I).first();
-    for (const typed of ['2e^(i pi/6)', '(2, pi/6)', '2(cos(pi/6)+isin(pi/6))']) {
+    for (const typed of ['6e^(i pi/6)', '(6, pi/6)', '6(cos(pi/6)+isin(pi/6))']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
       await page.reload();
     }
-    await answer(page, q, '2e^(i pi/3)');
+    await answer(page, q, '6e^(i pi/3)');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('divided the real part by the imaginary part');
   });
@@ -56,10 +56,10 @@ test.describe('the exponential form page marks answers as it promises', () => {
     await answer(page, negativeReal, '4e^(i pi)');
     await expect(negativeReal).toHaveClass(/q-correct/);
     const positive = page.locator(POSITIVE_RANGE).first();
-    await answer(page, positive, 'sqrt(2)e^(-i pi/4)');
+    await answer(page, positive, '2sqrt(2)e^(-i pi/4)');
     await expect(positive).not.toHaveClass(/q-correct/);
     await expect(positive.locator('.q-feedback')).toContainText('Add a whole turn');
-    await answer(page, positive, 'sqrt(2)e^(i 7pi/4)');
+    await answer(page, positive, '2sqrt(2)e^(i 7pi/4)');
     await expect(positive).toHaveClass(/q-correct/);
   });
 
@@ -81,9 +81,9 @@ test.describe('the exponential form page marks answers as it promises', () => {
 
   test('a multiple-choice option explains itself, then the right one is marked', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Which labelled point is' }).first();
-    await q.getByRole('button', { name: 'C', exact: true }).click();
-    await expect(q.locator('.q-feedback.oops')).toContainText('below the real axis');
     await q.getByRole('button', { name: 'B', exact: true }).click();
+    await expect(q.locator('.q-feedback.oops')).toContainText('below the real axis');
+    await q.getByRole('button', { name: 'C', exact: true }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -161,10 +161,10 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator(POSITIVE_RANGE).first();
-      await answer(page, q, 'sqrt(2)e^(-i pi/4)');
+      await answer(page, q, '2sqrt(2)e^(-i pi/4)');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong range and a hint`).toEqual([]);
-      await answer(page, q, 'sqrt(2)e^(i 7pi/4)');
+      await answer(page, q, '2sqrt(2)e^(i 7pi/4)');
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }
@@ -176,7 +176,7 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Which labelled point is' }).first();
-      await q.getByRole('button', { name: 'C', exact: true }).click();
+      await q.getByRole('button', { name: 'B', exact: true }).click();
       const proof = page.locator('.exam-section .q[data-type="show"]').first();
       await proof.getByRole('button', { name: /show me the mark scheme/ }).click();
       expect(await violations(page), `${scheme}: wrong option and a mark scheme`).toEqual([]);

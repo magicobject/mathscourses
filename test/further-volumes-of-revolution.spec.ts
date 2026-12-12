@@ -27,7 +27,7 @@ async function answer(question: ReturnType<Page['locator']>, typed: string) {
 // the volume under y = 2 root x from 1 to 4 (30 pi), the solid from y = x^2 about the x-axis (pi / 5) and the tube (2 pi / 15)
 const THIRTY = '.q[data-answers="30"]';
 const FIFTH = '.q[data-answers="1/5"]';
-const TWO_FIFTEENTHS = '.q[data-answers="2/15"]';
+const TWO_NINTHS = '.q[data-answers="2/9"]';
 const DISC_SLICE = { hasText: 'A thin slice of a solid of revolution' };
 const SPHERE_LIMITS = { hasText: 'Why do the limits go from' };
 
@@ -46,10 +46,10 @@ test.describe('the volumes page marks answers as it promises', () => {
   });
 
   test('a fraction is accepted as a fraction, and adding in place of subtracting gets its own message', async ({ page }) => {
-    const q = page.locator(TWO_FIFTEENTHS).first();
-    await answer(q, '8/15');
+    const q = page.locator(TWO_NINTHS).first();
+    await answer(q, '4/9');
     await expect(q.locator('.q-feedback')).toContainText('adds');
-    await answer(q, '2/15');
+    await answer(q, '2/9');
     await expect(q).toHaveClass(/q-correct/);
   });
 

@@ -26,9 +26,9 @@ async function fillAndCheck(q: Locator, rows: string[][]) {
   await q.getByRole('button', { name: 'Check' }).click();
 }
 
-// The sum of the first 6 squares (91), and the matrix M^3 for M = (3, -4; 1, -1)
+// The sum of the first 6 squares (91), and the matrix M^3 for M = (2, 1; -1, 0)
 const SQUARES = '.q[data-answers="91"]';
-const POWER = '.q[data-answers="7, -12 | 3, -5"]';
+const POWER = '.q[data-answers="4, 3 | -3, -2"]';
 
 test.describe('the Proof by induction page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
@@ -60,10 +60,10 @@ test.describe('the Proof by induction page marks answers as it promises', () => 
 
   test('the right matrix power is marked right in every box, and M squared gets its own message', async ({ page }) => {
     const q = page.locator(POWER);
-    await fillAndCheck(q, [['5', '-8'], ['2', '-3']]);
+    await fillAndCheck(q, [['3', '2'], ['-2', '-1']]);
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('asks for');
-    await fillAndCheck(q, [['7', '-12'], ['3', '-5']]);
+    await fillAndCheck(q, [['4', '3'], ['-3', '-2']]);
     await expect(q).toHaveClass(/q-correct/);
     await expect(q.locator('.mx-cell.mx-right')).toHaveCount(4);
   });
@@ -112,7 +112,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
     await expect(sum.locator('.qtext math munderover').first()).toBeVisible();
     expect((await sum.locator('.qtext math').first().getAttribute('alttext')) ?? '').toContain('sum from');
     const alternatives = await page.locator(`${POWER} math`).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('alttext') ?? ''));
-    expect(alternatives.join(' ')).toContain('matrix with rows (3, -4) and (1, -1)');
+    expect(alternatives.join(' ')).toContain('matrix with rows (2, 1) and (-1, 0)');
   });
 
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
@@ -189,7 +189,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
-      await fillAndCheck(page.locator(POWER), [['5', '-8'], ['2', '-3']]);
+      await fillAndCheck(page.locator(POWER), [['3', '2'], ['-2', '-1']]);
       const proof = page.locator('.exam-section .q[data-type="show"]').first();
       await proof.getByRole('button', { name: /show me the mark scheme/ }).click();
       expect(await violations(page), `${scheme}: wrong grid answer and a mark scheme`).toEqual([]);

@@ -56,14 +56,14 @@ export const FIGURES = {
   'complex-roots-choose-vertex': () => {
     const diagram = argand({ re: [-3, 3], im: [-3, 3] });
     diagram.circle([0, 0], 2);
-    diagram.point(SQRT3, 1, { label: 'A', dy: 26 });
-    diagram.point(1, SQRT3, { label: 'B' });
+    diagram.point(1, SQRT3, { label: 'A' });
+    diagram.point(SQRT3, 1, { label: 'B', dy: 26 });
     diagram.point(0, 2, { label: 'C', dx: -12, anchor: 'end' });
     diagram.point(-SQRT3, 1, { label: 'D', dx: -12, anchor: 'end' });
     return diagram.svg({
       id: 'complex-roots-choose-vertex',
       title: 'An Argand diagram with a circle centred on the origin and four points on it labelled A, B, C and D',
-      desc: `${axesDescription([-3, 3], [-3, 3])} A circle of radius 2 is centred on the origin. Four points on the circle are marked, all in the upper half of the plane. A is at the point (root 3, 1). B is at (1, root 3). C is at (0, 2). D is at (minus root 3, 1).`,
+      desc: `${axesDescription([-3, 3], [-3, 3])} A circle of radius 2 is centred on the origin. Four points on the circle are marked, all in the upper half of the plane. A is at the point (1, root 3). B is at (root 3, 1). C is at (0, 2). D is at (minus root 3, 1).`,
     });
   },
 };

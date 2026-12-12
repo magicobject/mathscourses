@@ -25,12 +25,12 @@ async function answer(question: ReturnType<Page['locator']>, typed: string) {
   await question.getByRole('button', { name: 'Check' }).click();
 }
 
-// the x^4 coefficient of e^x (1/24); the x^3 coefficient of (1 + x)^(1/2) (1/16); 5! over 3!; the coefficient choice; the ln 3 choice
+// the x^4 coefficient of e^x (1/24); the x^3 coefficient of (1 + x)^(3/2) (-1/16); 5! over 3!; the coefficient choice; the ln 2.5 choice
 const EXPONENTIAL_COEFFICIENT = '.q[data-answers="1/24"]';
-const SQUARE_ROOT_COEFFICIENT = '.q[data-answers="1/16"]';
+const SQUARE_ROOT_COEFFICIENT = '.q[data-answers="-1/16"]';
 const FACTORIAL_QUOTIENT = '.q[data-answers="20"]';
 const WHICH_COEFFICIENT = { hasText: 'Which is the coefficient of' };
-const WHY_NOT_LN_THREE = { hasText: 'not be used with' };
+const WHY_NOT_LN_TWO_AND_A_HALF = { hasText: 'not be used with' };
 
 test.describe('the Maclaurin page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
@@ -46,15 +46,15 @@ test.describe('the Maclaurin page marks answers as it promises', () => {
 
   test('a decimal is accepted as the same number as a fraction', async ({ page }) => {
     const q = page.locator(SQUARE_ROOT_COEFFICIENT).first();
-    await answer(q, '0.0625');
+    await answer(q, '-0.0625');
     await expect(q).toHaveClass(/q-correct/);
   });
 
   test('a negative fraction is accepted, and the sign slip gets its own message', async ({ page }) => {
-    const q = page.locator('.q[data-answers="-5/16"]').first();
-    await answer(q, '5/16');
+    const q = page.locator('.q[data-answers="-35/16"]').first();
+    await answer(q, '35/16');
     await expect(q.locator('.q-feedback')).toContainText('wrong sign');
-    await answer(q, '-5/16');
+    await answer(q, '-35/16');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -76,8 +76,8 @@ test.describe('the Maclaurin page marks answers as it promises', () => {
     await expect(q).toHaveClass(/q-correct/);
   });
 
-  test('the "x = 2 for ln 3" question says the problem is the range, not the number of terms', async ({ page }) => {
-    const q = page.locator('.q[data-type="mc"]', WHY_NOT_LN_THREE).first();
+  test('the "x = 1.5 for ln 2.5" question says the problem is the range, not the number of terms', async ({ page }) => {
+    const q = page.locator('.q[data-type="mc"]', WHY_NOT_LN_TWO_AND_A_HALF).first();
     await q.locator('.mc button[data-letter="C"]').click();
     await expect(q.locator('.q-feedback.oops')).toContainText('infinitely many terms');
     await q.locator('.mc button[data-letter="A"]').click();
