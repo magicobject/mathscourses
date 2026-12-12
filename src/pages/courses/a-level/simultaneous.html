@@ -41,7 +41,7 @@
         <li data-if="8">You wrote {m:(-2)^2} as {m:-4}. Squaring a negative number gives a positive number, so {m:(-2)^2=4}.</li>
         <li data-if="-8">You used {m:c=1}. Here {m:c=-1}, so {m:-4ac=+12}.</li>
       </ul>
-      <div class="solution"><p>{m:b^2-4ac=4-4*3*(-1)}, which is {m:4+12=16}. The discriminant is positive, so the quadratic has two different solutions.</p></div>
+      <div class="solution"><p>{m:b^2-4ac=4-4*3*(-1)}, which is {m:4+12=16}. The discriminant is positive, so the quadratic has two different solutions (two different roots).</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="10-3x" data-mode="exact">
@@ -125,7 +125,7 @@
       <p>The solution is {m:x=3} and {m:y=2}.</p>
     </div>
     <h3>Method 2: elimination</h3>
-    <p>{term:elimination} removes one letter by adding or subtracting the two equations. Use it when both equations look like {m:ax+by=c}. Here a, b and c are numbers.</p>
+    <p>{term:elimination} removes one letter by adding or subtracting the two equations. Use it when both equations have the x term and the y term on the left and a number on the right, like {m:3x+2y=11}.</p>
     <div class="key">
       <p><b>Key idea:</b> to eliminate a letter, make its {term:coefficient|coefficients} the same size in both equations. The coefficient is the number in front of the letter. If the two terms have the same sign, subtract the equations. If they have opposite signs, add the equations. Then solve for the letter that is left.</p>
     </div>
@@ -260,14 +260,14 @@
       <div class="solution"><p>{m:3x+1=3x-2} gives {m:1=-2}. This is never true. So there is no solution, and the lines are parallel.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">How many solutions do {m:x+2y=3} and {m:2x+4y=6} have?</p>
+      <p class="qtext">How many solutions do {m:3x-y=2} and {m:6x-2y=4} have?</p>
       <ul class="options">
         <li data-correct>Infinitely many solutions on one line</li>
         <li data-why="Two lines give exactly one solution only if they cross at a single point. Here the second equation is the first one doubled, so the two lines are the same line.">Exactly one solution at a crossing point</li>
-        <li data-why="No solution needs a statement that is never true, such as 1 = 4. Here you reach 6 = 6, which is always true, so the equations do not contradict each other.">No solution at all, as with parallel lines</li>
+        <li data-why="No solution needs a statement that is never true, such as 1 = 4. Here you reach 4 = 4, which is always true, so the equations do not contradict each other.">No solution at all, as with parallel lines</li>
       </ul>
-      <ol class="ladder"><li>Make x the subject of the first equation: {m:x=3-2y}.</li><li>Replace x in the second equation and simplify.</li><li>Is the statement you reach sometimes, never or always true?</li></ol>
-      <div class="solution"><p>{m:2(3-2y)+4y=6} gives {m:6=6}. This is always true. The second equation is the first doubled, so both are the same line. Every point on it is a solution.</p></div>
+      <ol class="ladder"><li>Make y the subject of the first equation: {m:y=3x-2}.</li><li>Replace y in the second equation and simplify.</li><li>Is the statement you reach sometimes, never or always true?</li></ol>
+      <div class="solution"><p>{m:6x-2(3x-2)=4} gives {m:6x-6x+4=4}, so {m:4=4}. This is always true. The second equation is the first doubled, so both are the same line. Every point on it is a solution.</p></div>
     </div>
     <div class="q" data-answers="(3,4);3,4;x=3,y=4" data-mode="exact">
       <p class="qtext">Solve {m:3x-y=5} and {m:2x+3y=18}. Type your answer with x first, like (1,2).</p>
@@ -293,9 +293,9 @@
 <section>
   <div class="wrap narrow">
     <h2>2. A line and a quadratic</h2>
-    <p>Now one equation is {term:linear-equation|linear} and the other is a {term:quadratic|quadratic}. Here a quadratic equation means the highest total power of the letters is 2. So it may contain {m:x^2}, {m:y^2} or {m:xy}. Its graph is a curve. The solutions are the points where the line meets the curve.</p>
+    <p>Now one equation is {term:linear-equation|linear} and the other is a {term:quadratic|quadratic}. Here a quadratic equation has a term where the powers of the letters add up to 2, and no term where they add up to more. In {m:x^2} the power is 2. In {m:xy} the powers are 1 and 1, which add up to 2. So it may contain {m:x^2}, {m:y^2} or {m:xy}. Its graph is a curve. The solutions are the points where the line meets the curve.</p>
     <figure class="figure-lg">{fig:simultaneous-line-parabola}<figcaption>Look at the two marked points. The dashed line meets the {term:parabola} at {m:(1, 0)} and at {m:(4, 3)}. Each point is one solution.</figcaption></figure>
-    <p>{term:elimination|Elimination} does not work well here. Adding the equations leaves a squared term behind. Use {term:substitution} instead.</p>
+    <p>{term:elimination|Elimination} removes a letter and leaves a linear equation. Here a squared term is always left, so you get a quadratic whichever way you go. {term:substitution|Substitution} always works, so use it. When both equations start &ldquo;y =&rdquo;, put the two expressions for y equal. This is substitution.</p>
     <div class="key">
       <p><b>Key idea:</b> to solve a line and a quadratic, start with the linear equation. Write one letter on its own. Replace that letter in the quadratic. Rearrange to {m:ax^2+bx+c=0} and solve. Then use the linear equation to find the other letter for each solution. Write each answer as a pair.</p>
     </div>
@@ -311,10 +311,9 @@
       </ol>
       <p>The solutions are {m:x=1, y=0} and {m:x=4, y=3}. As points, they are {m:(1, 0)} and {m:(4, 3)}.</p>
     </div>
-    <p>Use the linear equation to find y. It gives one y for each x. A circle can give two y values for one x. Only one of them is on the line.</p>
     <div class="worked">
       <h3>Worked example: a line and a circle</h3>
-      <p>Solve {m:x+y=1} and {m:x^2+y^2=13}. The second equation is a circle with its centre at the origin. See <a href="circles.html">Circles</a>.</p>
+      <p>Solve {m:x+y=1} and {m:x^2+y^2=13}. From GCSE, {m:x^2+y^2=r^2} is a circle with its centre at the origin and radius r. Here {m:r^2=13}. You will meet other circles later, in <a href="circles.html">Circles</a>.</p>
       <ol class="steps">
         <li>Make y the subject of the line: {m:y=1-x}.</li>
         <li>Replace y in the circle: {m:x^2+(1-x)^2=13}.</li>
@@ -326,6 +325,7 @@
       <p>The solutions are {m:(3, -2)} and {m:(-2, 3)}.</p>
     </div>
     <figure class="figure-lg">{fig:simultaneous-line-circle}<figcaption>Look at the two marked points. The dashed line cuts the circle at {m:(-2, 3)} and at {m:(3, -2)}.</figcaption></figure>
+    <p>Why find y from the line? Try the circle with {m:x=3}. You get {m:9+y^2=13}, so {m:y^2=4}. Then {m:y=2} or {m:y=-2}. The circle gives two values. But {m:(3, 2)} is not on the line, because {m:3+2=5}, not 1. The line gives one y for each x, so it gives only the right one.</p>
     <p>Take care with {m:(1-x)^2}. It is {m:1-2x+x^2}, with a middle term. It is not {m:1-x^2}.</p>
     <div class="worked">
       <h3>Worked example: when the quadratic does not factorise</h3>
@@ -395,15 +395,15 @@
       </ul>
       <div class="solution"><p>{m:x^2-3x+2=0} gives {m:(x-1)(x-2)=0}, so {m:x=1} or {m:x=2}. Then {m:y=3*1-2=1} and {m:y=3*2-2=4}.</p></div>
     </div>
-    <div class="q" data-answers="3.56" data-mode="value">
-      <p class="qtext">The line {m:y=x+3} meets the curve {m:y=x^2-2x+1} at two points. Find the larger x-coordinate. Give your answer to 2 decimal places.</p>
-      <ol class="ladder"><li>Put the expressions for y equal. You get {m:x^2-3x-2=0}.</li><li>This does not factorise. Use the {term:quadratic-formula|quadratic formula} with {m:a=1}, {m:b=-3}, {m:c=-2}.</li><li>The larger x uses the plus sign.</li></ol>
+    <div class="q" data-answers="4.24" data-mode="value">
+      <p class="qtext">The line {m:y=x+2} meets the curve {m:y=x^2-3x+1} at two points. Find the larger x-coordinate. Give your answer to 2 decimal places.</p>
+      <ol class="ladder"><li>Put the expressions for y equal. You get {m:x^2-4x-1=0}.</li><li>This does not factorise. Use the {term:quadratic-formula|quadratic formula} with {m:a=1}, {m:b=-4}, {m:c=-1}.</li><li>The larger x uses the plus sign.</li></ol>
       <ul class="wrong">
-        <li data-if="-0.56">That is the smaller x-coordinate. Use the plus sign for the larger.</li>
-        <li data-if="7.12">You forgot to divide by 2. The formula has {m:2a=2} in the denominator.</li>
-        <li data-if="4.12">That is {m:sqrt(17)}. The solution is {m:frac(3+sqrt(17), 2)}.</li>
+        <li data-if="-0.24">That is the smaller x-coordinate. Use the plus sign for the larger.</li>
+        <li data-if="8.47">You forgot to divide by 2. The formula has {m:2a=2} in the denominator.</li>
+        <li data-if="4.47">That is {m:sqrt(20)}. The solution is {m:frac(4+sqrt(20), 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:x=frac(3+sqrt(17), 2)}, which is about 3.56. The other solution is about {m:-0.56}.</p></div>
+      <div class="solution"><p>The part under the root is {m:16+4=20}. So {m:x=frac(4+sqrt(20), 2)}, which is about 4.24. The other solution is about {m:-0.24}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">The line {m:y=x+1} meets the curve {m:xy=6} at two points. One point has a positive x-coordinate. Find its y-coordinate. Type only the number.</p>
@@ -448,11 +448,13 @@
   <div class="wrap narrow">
     <h2>3. How many points? The discriminant</h2>
     <p>A line and a curve can meet twice, once or not at all. You can tell which before you solve. Substitute to get a quadratic. Then find its {term:discriminant}, {m:b^2-4ac}, as in <a href="quadratics.html">Quadratics</a>.</p>
+    <p>Each solution of that quadratic is the x-coordinate of one meeting point. So counting its solutions counts the meeting points. Quadratics called the solutions roots.</p>
     <figure class="figure-lg">{fig:simultaneous-cases}<figcaption>Look at the three parallel lines. The dotted line cuts the curve twice. The dashed line touches it once, at {m:(2, 0)}. The dash-dot line misses it.</figcaption></figure>
+    <p>Why does zero mean a tangent? Look at the dotted line. It cuts the curve at two points. Slide it down and keep its gradient the same. The two points move closer together. At the dashed line they become one point. The two solutions have become one repeated solution. The line now touches the curve and does not cut through it. A line that touches a curve like this is a {term:tangent}.</p>
     <div class="key">
-      <p><b>Key idea:</b> substitute to get {m:ax^2+bx+c=0}. If the discriminant is positive, the graphs meet at two points. If it is zero, they meet at one point. The quadratic has a {term:repeated-root|repeated solution}, and the line is a {term:tangent}. If it is negative, they do not meet.</p>
+      <p><b>Key idea:</b> substitute to get {m:ax^2+bx+c=0}. If the discriminant is positive, the graphs meet at two points. If it is zero, they meet at one point. The quadratic has a {term:repeated-root|repeated solution} (a repeated root), and the line is a tangent. If it is negative, they do not meet.</p>
     </div>
-    <p>The same test works for a line and a circle. You met it in <a href="circles.html">Circles</a>. The discriminant counts the {term:point-of-intersection|points of intersection}. It does not find them.</p>
+    <p>The same test works for a line and a circle. Substitute the line into the circle. You get a quadratic, and its discriminant counts the {term:point-of-intersection|points of intersection} in the same way. The worked example below shows this. The discriminant counts the points. It does not find them.</p>
     <div class="worked">
       <h3>Worked example: show that a line is a tangent</h3>
       <p>Show that the line {m:y=2x-4} is a tangent to the curve {m:y=x^2-2x}. Find the point where they touch.</p>
@@ -462,6 +464,19 @@
         <li>Solve: {m:(x-2)^2=0}, so {m:x=2}. Then {m:y=2*2-4=0}.</li>
       </ol>
       <p>The {term:point-of-contact|point of contact} is {m:(2, 0)}. Check in the curve: {m:2^2-2*2=0}. This is the dashed line in the figure.</p>
+    </div>
+    <!-- No figure for the circle tangent: the figure above already shows a line touching a curve, and the working is the point of this example. -->
+    <div class="worked">
+      <h3>Worked example: a line and a circle</h3>
+      <p>Show that the line {m:x+y=6} is a tangent to the circle {m:x^2+y^2=18}.</p>
+      <ol class="steps">
+        <li>Make y the subject of the line: {m:y=6-x}.</li>
+        <li>Replace y in the circle: {m:x^2+(6-x)^2=18}.</li>
+        <li>Expand {m:(6-x)^2=36-12x+x^2}. So {m:2x^2-12x+36=18}, which gives {m:2x^2-12x+18=0}.</li>
+        <li>Here {m:a=2}, {m:b=-12} and {m:c=18}. The discriminant is {m:(-12)^2-4*2*18}. This is {m:144-144=0}.</li>
+        <li>The discriminant is 0, so there is one repeated solution. The line is a tangent.</li>
+      </ol>
+      <p>The repeated solution is {m:x=3}, and the line gives {m:y=3}. Check in the circle: {m:9+9=18}. You will use this test again in <a href="circles.html">Circles</a>.</p>
     </div>
     <div class="worked">
       <h3>Worked example: two points or none</h3>
@@ -487,12 +502,12 @@
       <h3>Worked example: find the gradient of a tangent</h3>
       <p>The line {m:y=mx} is a tangent to the curve {m:y=x^2-4x+9}. Find the possible values of m.</p>
       <ol class="steps">
-        <li>Put the expressions for y equal: {m:x^2-4x+9=mx}. So {m:x^2-(4+m)x+9=0}.</li>
-        <li>Here {m:b=-(4+m)}. The discriminant is {m:(4+m)^2-4*1*9}. This is {m:(4+m)^2-36}.</li>
+        <li>Put the expressions for y equal: {m:x^2-4x+9=mx}. Subtract {m:mx}: {m:x^2-4x-mx+9=0}. The x terms are {m:-4x-mx}, which is {m:-(4+m)x}. So {m:x^2-(4+m)x+9=0}.</li>
+        <li>Here {m:a=1}, {m:b=-(4+m)} and {m:c=9}. Squaring removes the minus sign, so {m:b^2=(4+m)^2}. The discriminant is {m:(4+m)^2-4*1*9}. This is {m:(4+m)^2-36}.</li>
         <li>For a tangent, the discriminant is 0. So {m:(4+m)^2=36}.</li>
         <li>Take the square root. {m:4+m=6} or {m:4+m=-6}. So {m:m=2} or {m:m=-10}.</li>
       </ol>
-      <p>There are two tangents through the origin, so there are two values of m. Check {m:m=2}: {m:x^2-6x+9=0} gives {m:x=3}, and both equations give {m:y=6}.</p>
+      <p>Every line {m:y=mx} passes through the origin. Two of these lines touch the curve, so there are two values of m. Check {m:m=2}: {m:x^2-6x+9=0} gives {m:x=3}, and both equations give {m:y=6}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -597,7 +612,7 @@
         <li>Expand and rearrange: {m:x^2-10x+21=0}. Factorise: {m:(x-3)(x-7)=0}.</li>
         <li>{m:x=3} gives {m:y=7}. {m:x=7} gives {m:y=3}.</li>
       </ol>
-      <p>The sides are 3 cm and 7 cm. The two solutions describe the same rectangle turned round. Check: {m:2*(3+7)=20} and {m:3*7=21}.</p>
+      <p>The sides are 3 cm and 7 cm. The two solutions describe the same rectangle turned round. Check: {m:2*(3+7)=20} and {m:3*7=21}. Both values are positive, so both fit. If one value were negative, you would reject it, because a length cannot be negative.</p>
     </div>
     <p>A line through two points gives {term:simultaneous-equations|simultaneous equations} too. The unknowns are the numbers in the equation of the line. <a href="straight-lines.html">Straight lines</a> used the gradient formula. This is a second way to find the same line.</p>
     <!-- No figure here: the line through two points is drawn in Straight lines, and the working shows everything this example teaches. -->
@@ -663,14 +678,14 @@
       <div class="solution"><p>{m:(y+2)^2+y^2=34} gives {m:2y^2+4y-30=0}, so {m:y^2+2y-15=0} and {m:(y+5)(y-3)=0}. Then {m:y=3} gives {m:x=5}, and {m:y=-5} gives {m:x=-3}. Check: {m:25+9=34} and {m:9+25=34}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Two numbers satisfy {m:x+y=10} and {m:xy=21}. Which quadratic equation do you get for x?</p>
+      <p class="qtext">Two numbers satisfy {m:x+y=11} and {m:xy=24}. Which quadratic equation do you get for x?</p>
       <ul class="options">
-        <li data-why="Replacing y by 10 &minus; x gives x(10 &minus; x) = 21, which is 10x &minus; x&sup2; = 21. Moving everything to the right gives x&sup2; &minus; 10x + 21 = 0. The 10x is negative.">The quadratic {m:x^2+10x+21=0}</li>
-        <li data-why="From 10x &minus; x&sup2; = 21, add x&sup2; and subtract 10x from both sides to get 0 = x&sup2; &minus; 10x + 21. The number 21 stays positive.">The quadratic {m:x^2-10x-21=0}</li>
-        <li data-correct>The quadratic {m:x^2-10x+21=0}</li>
+        <li data-why="Replacing y by 11 &minus; x gives x(11 &minus; x) = 24, which is 11x &minus; x&sup2; = 24. Moving everything to the right gives x&sup2; &minus; 11x + 24 = 0. The 11x is negative.">The quadratic {m:x^2+11x+24=0}</li>
+        <li data-why="From 11x &minus; x&sup2; = 24, add x&sup2; and subtract 11x from both sides to get 0 = x&sup2; &minus; 11x + 24. The number 24 stays positive.">The quadratic {m:x^2-11x-24=0}</li>
+        <li data-correct>The quadratic {m:x^2-11x+24=0}</li>
       </ul>
-      <ol class="ladder"><li>Make y the subject of {m:x+y=10}.</li><li>Replace y in {m:xy=21} and move every term to one side.</li></ol>
-      <div class="solution"><p>{m:y=10-x}, so {m:x(10-x)=21} and {m:10x-x^2=21}. Rearranged, {m:x^2-10x+21=0}.</p></div>
+      <ol class="ladder"><li>Make y the subject of {m:x+y=11}.</li><li>Replace y in {m:xy=24} and move every term to one side.</li></ol>
+      <div class="solution"><p>{m:y=11-x}, so {m:x(11-x)=24} and {m:11x-x^2=24}. Rearranged, {m:x^2-11x+24=0}.</p></div>
     </div>
   </div>
 </section>
@@ -681,19 +696,20 @@
     <p>So far you solved equations to find where graphs meet. You can also go the other way. You can start from the meeting points and find a missing number in an equation.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From two equations to the points where their graphs meet. Substitute, solve, then find the other letter.</p><p>{m:y=x^2-3x+3} and {m:y=x} give {m:x^2-4x+3=0}. So {m:x=1} or {m:x=3}, and the points are {m:(1, 1)} and {m:(3, 3)}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the meeting points to a missing number in an equation. Put the known x into both equations. Or compare the quadratic with the one made from its solutions.</p><p>If two graphs meet where {m:x=1} and {m:x=3}, the quadratic is {m:(x-1)(x-3)=x^2-4x+3}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the meeting points to a missing number in an equation. Put the known x into both equations. Or compare the quadratic with the one made from its solutions.</p><p>If two graphs meet where {m:x=1} and {m:x=3}, the quadratic is {m:a(x-1)(x-3)}. When the coefficient of {m:x^2} is 1, a is 1. Then it is {m:x^2-4x+3}.</p></div>
     </div>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From a pair of equations to their solution. Two linear equations usually give one pair of values.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From a solution to a pair of equations. Many pairs work, so one equation is never enough. Any two different lines through the point have it as their solution.</p><p>The point {m:(2, 3)} fits {m:x+y=5} and {m:x-y=-1}. It also fits many other pairs.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a solution to a pair of equations. Many pairs work. Any two different lines through the point have it as their solution. One line on its own is not enough, because every point on it fits.</p><p>The point {m:(2, 3)} fits {m:x+y=5} and {m:x-y=-1}. It also fits many other pairs.</p></div>
     </div>
     <figure class="figure-lg">{fig:simultaneous-flip}<figcaption>Look at the two marked points. The curve {m:y=x^2+bx+c} meets the dashed line {m:y=x} where {m:x=1} and where {m:x=3}. The numbers b and c are found from these two facts.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: from the meeting points to the curve</h3>
       <p>The curve {m:y=x^2+bx+c} meets the line {m:y=x} where {m:x=1} and {m:x=3}. Find b and c.</p>
+      <p>This is the curve from Forwards above, with b and c hidden.</p>
       <ol class="steps">
         <li>Put the expressions for y equal: {m:x^2+bx+c=x}. So {m:x^2+(b-1)x+c=0}.</li>
-        <li>This quadratic has solutions 1 and 3, so it is {m:(x-1)(x-3)}. This is {m:x^2-4x+3}.</li>
+        <li>This quadratic has solutions 1 and 3, so it is {m:a(x-1)(x-3)}, as in Quadratics. Its coefficient of {m:x^2} is 1, so {m:a=1}. So it is {m:(x-1)(x-3)}, which is {m:x^2-4x+3}.</li>
         <li>Compare the two forms. {m:b-1=-4} and {m:c=3}. So {m:b=-3}.</li>
       </ol>
       <p>The curve is {m:y=x^2-3x+3}. Check: at {m:x=1}, {m:y=1-3+3=1}. At {m:x=3}, {m:y=9-9+3=3}. Both points are on {m:y=x}.</p>
@@ -716,19 +732,20 @@
     </div>
     <div class="q" data-answers="10" data-mode="value">
       <p class="qtext">The curve {m:y=x^2+bx+c} meets the line {m:y=x} where {m:x=2} and where {m:x=5}. Find the value of c. Type only the number.</p>
-      <ol class="ladder"><li>Put the expressions for y equal: {m:x^2+(b-1)x+c=0}.</li><li>This quadratic has solutions 2 and 5. Write it as {m:(x-2)(x-5)}.</li><li>Expand and compare the number terms.</li></ol>
+      <ol class="ladder"><li>Put the expressions for y equal: {m:x^2+(b-1)x+c=0}.</li><li>This quadratic has solutions 2 and 5. Write it as {m:(x-2)(x-5)}. The {m:x^2} term is {m:1x^2}, so there is no number in front of the brackets.</li><li>Expand and compare the number terms.</li></ol>
       <ul class="wrong">
         <li data-if="7">That is the sum of the solutions. The number term c is their product.</li>
       </ul>
-      <div class="solution"><p>{m:(x-2)(x-5)=x^2-7x+10}, so {m:c=10}. Check: the number term of a quadratic is the product of the solutions, {m:2*5=10}.</p></div>
+      <div class="solution"><p>{m:(x-2)(x-5)=x^2-7x+10}, so {m:c=10}. Check: here the coefficient of {m:x^2} is 1, so the number term is the product of the solutions, {m:2*5=10}.</p></div>
     </div>
-    <div class="q" data-answers="-6" data-mode="value">
-      <p class="qtext">The curve {m:y=x^2+bx+c} meets the line {m:y=x} where {m:x=2} and where {m:x=5}. Find the value of b. Type only the number.</p>
-      <ol class="ladder"><li>Put the expressions for y equal: {m:x^2+(b-1)x+c=0}.</li><li>This is the same as {m:(x-2)(x-5)=x^2-7x+10}.</li><li>Compare the coefficients of x.</li></ol>
+    <div class="q" data-answers="-8" data-mode="value">
+      <p class="qtext">The curve {m:y=x^2+bx+c} meets the line {m:y=x} where {m:x=3} and where {m:x=6}. Find the value of b. Type only the number.</p>
+      <ol class="ladder"><li>Put the expressions for y equal: {m:x^2+(b-1)x+c=0}.</li><li>This quadratic has solutions 3 and 6. The {m:x^2} term is {m:1x^2}, so there is no number in front of the brackets. Write it as {m:(x-3)(x-6)} and expand.</li><li>Compare the coefficients of x.</li></ol>
       <ul class="wrong">
-        <li data-if="-7">That is {m:b-1}, the coefficient of x in the quadratic. Add 1 to get b.</li>
+        <li data-if="-9">That is {m:b-1}, the coefficient of x in the quadratic. Add 1 to get b.</li>
+        <li data-if="-10">You subtracted 1 from {m:-9}. The coefficient of x is {m:b-1=-9}, so add 1 to get b.</li>
       </ul>
-      <div class="solution"><p>{m:b-1=-7}, so {m:b=-6}. The curve is {m:y=x^2-6x+10}. Check: at {m:x=2}, {m:y=4-12+10=2}. At {m:x=5}, {m:y=25-30+10=5}.</p></div>
+      <div class="solution"><p>{m:(x-3)(x-6)=x^2-9x+18}. So {m:b-1=-9}, and {m:b=-8}. The curve is {m:y=x^2-8x+18}. Check: at {m:x=3}, {m:y=9-24+18=3}. At {m:x=6}, {m:y=36-48+18=6}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">The lines {m:y=ax-2} and {m:y=x+b} meet at the point {m:(4, 10)}. Find the value of a. Type only the number.</p>
@@ -767,14 +784,14 @@
       <div class="solution"><p>{m:11-5=6}, so {m:2x=6} and {m:x=3}. Then {m:9+2y=11} gives {m:y=1}. Ben used {m:11+5=16}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cara says:</b> replacing y by {m:x+1} in {m:x^2+y^2=25} gives {m:x^2+x^2+1=25}. What went wrong?</p>
+      <p class="qtext"><b>Cara says:</b> replacing y by {m:x+1} in {m:x^2+y^2=41} gives {m:x^2+x^2+1=41}. What went wrong?</p>
       <ul class="options">
         <li data-correct>She left out the middle term when squaring</li>
         <li data-why="The line gives y = x + 1, so replacing y in the circle by x + 1 is right. The mistake comes in the next step.">She should have replaced x instead of replacing y</li>
         <li data-why="The line is y = x + 1, so y is replaced by x + 1 and not by x &minus; 1. The substitution itself is correct.">She should have used {m:x-1} in place of y</li>
       </ul>
       <ol class="ladder"><li>The bracket is {m:(x+1)^2}. Write it as {m:(x+1)(x+1)}.</li><li>Multiply every term by every term.</li></ol>
-      <div class="solution"><p>{m:(x+1)^2=x^2+2x+1}, not {m:x^2+1}. The equation is {m:x^2+x^2+2x+1=25}, which gives {m:2x^2+2x-24=0}.</p></div>
+      <div class="solution"><p>{m:(x+1)^2=x^2+2x+1}, not {m:x^2+1}. The equation is {m:x^2+x^2+2x+1=41}, which gives {m:2x^2+2x-40=0}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dev says:</b> the line {m:y=x+1} meets the curve {m:y=x^2-5} where {m:x=3} and {m:x=-2}. He writes the points as {m:(3, -2)} and {m:(-2, 3)}. What went wrong?</p>
@@ -830,7 +847,7 @@
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">The line {m:y=x+k} is a tangent to the circle {m:x^2+y^2=8}. The number k is positive. Find the value of k. Type only the number.</p>
-      <ol class="ladder"><li>Replace y in the circle by {m:(x+k)}. You get {m:2x^2+2kx+k^2-8=0}.</li><li>For a tangent, the discriminant is 0.</li><li>The discriminant is {m:(2k)^2-4*2*(k^2-8)=64-4k^2}.</li></ol>
+      <ol class="ladder"><li>Replace y in the circle by {m:(x+k)}: {m:x^2+(x+k)^2=8}.</li><li>Expand {m:(x+k)^2=x^2+2kx+k^2}. So {m:2x^2+2kx+k^2-8=0}.</li><li>Here {m:a=2}, {m:b=2k} and {m:c=k^2-8}. For a tangent, the discriminant is 0.</li><li>{m:b^2=4k^2} and {m:4ac=8k^2-64}. So the discriminant is {m:4k^2-8k^2+64}, which is {m:64-4k^2}.</li></ol>
       <ul class="wrong">
         <li data-if="16">That is {m:k^2}. Take the square root to get k.</li>
         <li data-if="-4">That is the other tangent. The question says k is positive.</li>
@@ -938,14 +955,14 @@
       </div>
     </div>
     <div class="q" data-answers="(4,3);4,3;x=4,y=3" data-mode="exact" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] The line {m:y=2x-5} is a tangent to the curve {m:y=x^2-6x+11}. Find the coordinates of the point where the line touches the curve. Type it like (1,2).</p>
-      <ol class="ladder"><li>Put the expressions for y equal and rearrange to a quadratic.</li><li>A tangent gives one repeated solution. Solve for x.</li><li>Find y from the line.</li></ol>
+      <p class="qtext"><b>(b)</b> [3 marks] Use your value of k from part (a). Find the coordinates of the point where the tangent touches the curve. Type it like (1,2).</p>
+      <ol class="ladder"><li>Put your value of k into {m:y=2x+k} to get the tangent.</li><li>Put the expressions for y equal and rearrange to a quadratic. A tangent gives one repeated solution. Solve for x.</li><li>Find y from the line.</li></ol>
       <ul class="wrong">
         <li data-if="4">That is the x-coordinate. Find y as well.</li>
         <li data-if="(3,4);3,4;x=3,y=4">Your pair has y before x. Write x first.</li>
       </ul>
       <div class="solution">
-        <p>{m:x^2-6x+11=2x-5} gives {m:x^2-8x+16=0}, so {m:(x-4)^2=0} and {m:x=4}. Then {m:y=2*4-5=3}. Check in the curve: {m:16-24+11=3}.</p>
+        <p>From part (a), {m:k=-5}, so the tangent is {m:y=2x-5}. Then {m:x^2-6x+11=2x-5} gives {m:x^2-8x+16=0}, so {m:(x-4)^2=0} and {m:x=4}. Then {m:y=2*4-5=3}. Check in the curve: {m:16-24+11=3}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for equating the expressions for y</li>
           <li><b>A1</b> for {m:x=4}</li>
@@ -1002,7 +1019,7 @@
       <li><b>No solution or infinitely many.</b> Lines with the same gradient and different y-intercepts never meet. The equations contradict each other. Lines with the same gradient and the same y-intercept are the same line. Every point on it works.</li>
       <li><b>A line and a quadratic.</b> Replacing y turns the pair into one quadratic in x. Its solutions are the x-coordinates of the common points. The line then gives exactly one y for each x.</li>
       <li><b>The discriminant.</b> The discriminant counts the solutions of the quadratic: two, one repeated, or none. Each solution is one common point. A repeated solution means the line touches the curve without crossing it.</li>
-      <li><b>Working backwards.</b> A quadratic with solutions p and q is {m:(x-p)(x-q)}. So known meeting points give the factors, and the factors give the unknown numbers.</li>
+      <li><b>Working backwards.</b> A quadratic with solutions p and q is {m:a(x-p)(x-q)}. When the coefficient of {m:x^2} is 1, it is {m:(x-p)(x-q)}. So known meeting points give the factors, and the factors give the unknown numbers.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
@@ -1012,7 +1029,7 @@
       <li>Multiplying only the left side of an equation. Multiply the number on the right too.</li>
       <li>Dropping brackets when you substitute. {m:3x+2(2x-1)} is {m:7x-2}, not {m:3x+4x-1}.</li>
       <li>Writing {m:(1-x)^2} as {m:1-x^2}. It is {m:1-2x+x^2}.</li>
-      <li>Using elimination on a line and a curve. Use substitution.</li>
+      <li>Trying to remove {m:x^2} or {m:y^2} by adding or subtracting. Substitute from the linear equation instead.</li>
       <li>Finding y from the curve, or from the wrong x. Use the linear equation, and keep each x with its own y.</li>
       <li>Dividing both sides by x in {m:x^2=5x}. The value of x could be 0, so you lose the solution {m:x=0}. Factorise instead.</li>
       <li>Thinking a discriminant of 0 means no solutions. It means exactly one, so the line is a tangent.</li>

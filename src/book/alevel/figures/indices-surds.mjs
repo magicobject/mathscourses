@@ -145,7 +145,7 @@ export const FIGURES = {
     p.raw(`<polygon class="shade" points="${pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}" style="stroke:var(--ink);stroke-width:3"/>`);
     p.raw(`<rect x="${(x0 + A - B).toFixed(1)}" y="${y0}" width="${B.toFixed(1)}" height="${B.toFixed(1)}" fill="none" style="stroke:var(--ink);stroke-width:3;stroke-dasharray:10 6"/>`);
     p.raw(`<line class="guide" x1="${x0}" y1="${(y0 + B).toFixed(1)}" x2="${x0 + A - B}" y2="${(y0 + B).toFixed(1)}"/>`);
-    p.note(x0 + A - B / 2, y0 + B / 2 + 8, '2', { anchor: 'middle' });
+    p.note(x0 + A - B / 2, y0 + B / 2 + 8, 'area 2', { anchor: 'middle' });
     p.note(x0 + A / 2, y0 + A + 38, '3', { anchor: 'middle' });
     p.note(x0 - 14, y0 + A / 2 + 8, '3', { anchor: 'end' });
     p.note(x0 + A - B / 2, y0 - 16, `${R}2`, { anchor: 'middle' });
@@ -163,7 +163,7 @@ export const FIGURES = {
     return finish(p, {
       id: 'indices-surds-conjugate',
       title: 'A difference of two squares as a rectangle',
-      desc: 'On the left, a square of side 3 with a dashed corner square of side root 2 removed. The L-shaped part left over has area 9 minus 2 = 7. On the right, the same area is a rectangle of width 3 plus root 2 and height 3 minus root 2, so the product of the two conjugates is 7.',
+      desc: 'On the left, a square of side 3 with a dashed corner square of side root 2 removed. The L-shaped part left over has area 9 minus 2 = 7. A thin line cuts it into two strips, each 3 minus root 2 wide: one 3 long and one root 2 long. On the right, the two strips are put end to end to make a rectangle of width 3 plus root 2 and height 3 minus root 2, so the product of the two conjugates is 7.',
     });
   },
 

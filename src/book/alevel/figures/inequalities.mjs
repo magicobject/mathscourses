@@ -254,7 +254,7 @@ export const FIGURES = {
     p.line(0, p.ymin, 0, p.ymax, { cls: 'curve' });
     p.straight(-1, 4, { cls: 'curve' });
     p.straight(1, 0, { cls: 'curve-b' });
-    p.text(-0.3, 2.2, 'x ' + GE + ' 0', { cls: 'alt', anchor: 'end' });
+    p.text(0.3, 5.6, 'x ' + GE + ' 0', { cls: 'alt', anchor: 'start' });
     p.text(4.5, -0.9, 'x + y ' + LE + ' 4', { cls: 'alt', anchor: 'end' });
     p.text(4.6, 5.0, 'y > x', { cls: 'alt', anchor: 'middle', dx: -30 });
     return finish(p, {
