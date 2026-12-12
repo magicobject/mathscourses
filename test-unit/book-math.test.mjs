@@ -177,3 +177,11 @@ test('"given" is the conditional bar: drawn as \u2223, an operator, read "given"
   assert.equal(toLinear('xgiven'), 'xgiven');
   assert.doesNotMatch(toMathML('xgiven'), /\u2223/);
 });
+
+test('bar(x) is a mean: x with a macron accent over it, read "x bar"', () => {
+  assert.equal(toMathML('bar(x)'), '<math alttext="x bar"><mover accent="true"><mrow><mi>x</mi></mrow><mo>\u00af</mo></mover></math>');
+  assert.match(toMathML('bar(X)=5.2'), /alttext="X bar = 5\.2"/);
+  assert.equal(toLinear('bar(x)'), 'x bar', 'answer keys and search say it in words');
+  assert.match(toMathML('frac(sum x, n)=bar(x)'), /<mover accent="true"><mrow><mi>x<\/mi><\/mrow><mo>\u00af<\/mo><\/mover>/);
+  assert.throws(() => toMathML('bar(x, y)'), /bar\(\.\.\.\) needs 1 part/);
+});
