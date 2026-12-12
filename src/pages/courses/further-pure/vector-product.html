@@ -17,7 +17,7 @@
     {prereqs}
     <div class="key"><p>This page builds on planes (a normal vector, and the equation of a plane through three points found by solving two equations) and on determinants (the 2 by 2 determinant and the 3 by 3 determinant, expanded along the top row). The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-working-out-the-vector-product">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> The vector product is compulsory for AQA, OCR and MEI, and Edexcel puts it in its optional Further Pure 1 paper, so check whether your course takes that paper. OCR teaches it in the first year, and AQA and MEI in the second year, so check when your own course reaches it. AQA, OCR and MEI print the vector product in their formula booklets, so check your own booklet to see exactly what you are given. AQA also lists the line in the form {m:(r-a)*b=0}. The scalar triple product and the volume of a tetrahedron are a later topic and are not needed here, and neither are distances.</p>
+    <p><b>Which exam boards need this?</b> The vector product is compulsory for AQA, OCR and MEI, and Edexcel puts it in its optional Further Pure 1 paper, so check whether your course takes that paper. OCR teaches it in the first year, and AQA and MEI in the second year, so check when your own course reaches it. AQA, OCR and MEI print the vector product in their formula booklets, so check your own booklet to see exactly what you are given. AQA also lists the line in the form {m:(r-a)*d=0}. The scalar triple product and the volume of a tetrahedron are a later topic and are not needed here, and neither are distances.</p>
     <p><b>Calculator or by hand?</b> Work out each vector product by hand: an exam question that says &ldquo;show that&rdquo; needs your working written down. Many calculators have a vector product, and it is a good way to check your answer, but check what your own course allows. A calculator is needed only to turn {m:sin theta} into an angle, and it must be in <b>degrees</b> mode (the question says if it wants radians).</p></div>
   </div>
 </section>
@@ -85,14 +85,15 @@
     <p>For two vectors {m:a=col(a_1, a_2, a_3)} and {m:b=col(b_1, b_2, b_3)} in three dimensions, the <b>vector product</b> (also called the <b>cross product</b>) is a new vector:</p>
     <p>{m:a*b=col(a_2 b_3-a_3 b_2, a_3 b_1-a_1 b_3, a_1 b_2-a_2 b_1)}</p>
     <p>The sign between the two vectors is a cross, {m:a*b}, and the answer is a <b>vector</b> with three entries. That is the difference from the scalar product {m:a"."b}, which is a single number. Each entry is a 2 by 2 determinant made from the other two rows. The top entry uses rows 2 and 3, and the bottom entry uses rows 1 and 2. The middle entry uses rows 1 and 3, but with the sign reversed: it is {m:a_3 b_1-a_1 b_3}, not {m:a_1 b_3-a_3 b_1}.</p>
-    <p>That reversal is why most people use the <b>determinant form</b>. Write {m:i}, {m:j} and {m:k} in the top row, then the entries of {m:a}, then the entries of {m:b}, and expand along the top row. The minus sign in front of the middle term takes care of the reversal for you:</p>
+    <p>For example, take {m:a=col(1, 2, 3)} and {m:b=col(4, 5, 6)}, and write the two columns side by side. The top entry leaves out row 1: {m:dmat(2, 5; 3, 6)=12-15=-3}. The bottom entry leaves out row 3: {m:dmat(1, 4; 2, 5)=5-8=-3}. The middle entry leaves out row 2 and reverses the sign: {m:dmat(1, 4; 3, 6)=6-12=-6}, so the middle entry is 6. So {m:a*b=col(-3, 6, -3)}.</p>
+    <p>That reversal is why most people use the <b>determinant form</b>. Here {m:i}, {m:j} and {m:k} are the unit vectors along the axes, {m:col(1, 0, 0)}, {m:col(0, 1, 0)} and {m:col(0, 0, 1)}. A determinant is a number made from numbers, so this is a way to remember the formula: treat {m:i}, {m:j} and {m:k} as letters while you expand, and the answer {m:x i+y j+z k} is the vector {m:col(x, y, z)}. Write {m:i}, {m:j} and {m:k} in the top row, then the entries of {m:a}, then the entries of {m:b}, and expand along the top row. The minus sign in front of the middle term takes care of the reversal for you:</p>
     <p>{m:a*b=dmat(i, j, k; a_1, a_2, a_3; b_1, b_2, b_3)=i dmat(a_2, a_3; b_2, b_3)-j dmat(a_1, a_3; b_1, b_3)+k dmat(a_1, a_2; b_1, b_2)}</p>
     <p>Four things to get right every time:</p>
     <ul class="tick">
       <li><b>The answer is a vector.</b> It has three entries. A single number is a scalar product, not a vector product.</li>
       <li><b>The middle entry is the one that goes wrong.</b> It is {m:a_3 b_1-a_1 b_3}: the first product starts with {m:a_3}. In the determinant form it is minus the 2 by 2 determinant.</li>
-      <li><b>Order matters.</b> Swapping the two vectors changes the sign of every entry: {m:b*a=-(a*b)}. The scalar product has no such rule, because {m:b"."a=a"."b}.</li>
-      <li><b>Check it with the scalar product.</b> A vector product must have a scalar product of 0 with both {m:a} and {m:b} (the next lesson says why). One slip in a sign nearly always breaks this.</li>
+      <li><b>Order matters.</b> Swapping the two vectors changes the sign of every entry: {m:b*a=-(a*b)}. Look at the top entry. For {m:a*b} it is {m:a_2 b_3-a_3 b_2}. For {m:b*a} it is {m:b_2 a_3-b_3 a_2}, the same two products taken away the other way round. The same happens in the other two entries. The scalar product has no such rule, because {m:b"."a=a"."b}.</li>
+      <li><b>Check it with the scalar product.</b> A vector product must have a scalar product of 0 with both {m:a} and {m:b} (lesson 2 checks this with numbers, and Why it works at the end of the page shows it always happens). One slip in a sign nearly always breaks this.</li>
     </ul>
     <div class="key">
       <p><b>Key idea:</b> {m:a*b=col(a_2 b_3-a_3 b_2, a_3 b_1-a_1 b_3, a_1 b_2-a_2 b_1)}, which is the determinant with {m:i}, {m:j}, {m:k} on top, expanded along the top row. It is a vector. {m:b*a=-(a*b)}.</p>
@@ -110,7 +111,7 @@
     <div class="worked">
       <h3>Worked example: the determinant form</h3>
       <p>Use the determinant form to find {m:a*b} for {m:a=col(1, 0, 2)} and {m:b=col(3, 1, -1)}.</p>
-      <ol class="steps"><li>The {m:i} term is {m:dmat(0, 2; 1, -1)=0*(-1)-2*1=-2}.</li><li>The {m:j} term is minus {m:dmat(1, 2; 3, -1)=1*(-1)-2*3=-7}, so it is {m:7}.</li><li>The {m:k} term is {m:dmat(1, 0; 3, 1)=1*1-0*3=1}.</li></ol>
+      <ol class="steps"><li>The {m:i} term is {m:dmat(0, 2; 1, -1)=0*(-1)-2*1=-2}.</li><li>The {m:j} determinant is {m:dmat(1, 2; 3, -1)=1*(-1)-2*3=-7}. The {m:j} term is minus that, so it is {m:7}.</li><li>The {m:k} term is {m:dmat(1, 0; 3, 1)=1*1-0*3=1}.</li></ol>
       <p>So {m:a*b=-2i+7j+k=col(-2, 7, 1)}.</p>
     </div>
 
@@ -202,7 +203,7 @@
       <ul class="options">
         <li data-correct>{m:col(-2, 1, -4)}</li>
         <li data-why="Swapping the two vectors changes the sign. The scalar product has the same value either way round, but the vector product does not.">{m:col(2, -1, 4)}</li>
-        <li data-why="Every entry changes sign, not just the first two.">{m:col(-2, 1, 4)}</li>
+        <li data-why="Every entry changes sign, not only the first two.">{m:col(-2, 1, 4)}</li>
       </ul>
       <ol class="ladder"><li>{m:b*a=-(a*b)}.</li><li>Change the sign of every entry.</li></ol>
       <div class="solution"><p>{m:b*a=-(a*b)=-col(2, -1, 4)=col(-2, 1, -4)}.</p></div>
@@ -223,22 +224,22 @@
 <section>
   <div class="wrap narrow">
     <h2>2. The direction and the length of the vector product</h2>
-    <p><b>Direction.</b> The vector product {m:a*b} is perpendicular to both {m:a} and {m:b}. In symbols, {m:(a*b)"."a=0} and {m:(a*b)"."b=0}. This is why it is useful: it gives a direction at right angles to two others. There are two directions at right angles to a flat sheet, one up and one down. The vector product picks one by the <b>right-hand rule</b>. Point the first finger of your right hand along {m:a} and the second finger along {m:b}, and your thumb points along {m:a*b}. The vector {m:b*a} points the opposite way.</p>
+    <p><b>Direction.</b> The vector product {m:a*b} is perpendicular to both {m:a} and {m:b}. In symbols, {m:(a*b)"."a=0} and {m:(a*b)"."b=0}. This is why it is useful: it gives a direction at right angles to two others. There are two directions at right angles to a flat sheet, one up and one down. The vector product picks one by the <b>right-hand rule</b>. Point the first finger of your right hand along {m:a} and the second finger along {m:b}, and your thumb points along {m:a*b}. The vector {m:b*a} points the opposite way. Why it works, at the end of the page, shows that the scalar products are always 0.</p>
     <figure class="figure-lg">{fig:vector-product-direction}<figcaption>The vectors {m:a=col(2, 0, 0)} and {m:b=col(0, 2, 1)}, the flat four-sided shape between them, and their vector product {m:c=a*b=col(0, -2, 4)}, which starts at the origin and points away from the shape. The picture is not to scale along the x-axis, so the right angles do not look like right angles.</figcaption></figure>
     <p><b>Length.</b> The length of the vector product is</p>
     <p>{m:abs(a*b)=abs(a)abs(b)sin theta}</p>
-    <p>where {m:theta} is the angle between {m:a} and {m:b}, between {m:0deg} and {m:180deg}. The sine of an angle in that range is never negative, so no modulus is needed. Compare the scalar product, {m:a"."b=abs(a)abs(b)cos theta}, which uses the cosine.</p>
+    <p>(Why it works, at the end of the page, shows where this comes from.) Here {m:theta} is the angle between {m:a} and {m:b}, between {m:0deg} and {m:180deg}. The sine of an angle in that range is never negative, so no modulus is needed. Compare the scalar product, {m:a"."b=abs(a)abs(b)cos theta}, which uses the cosine.</p>
     <p><b>Finding an angle.</b> Rearranging gives {m:sin theta=frac(abs(a*b), abs(a)abs(b))}. But a sine does not say whether an angle is acute or obtuse: {m:sin 30deg} and {m:sin 150deg} are both {m:frac(1, 2)}. So look at the sign of the scalar product {m:a"."b}. If it is positive the angle is acute, and if it is negative the angle is obtuse and you take {m:180deg} minus the angle the calculator gives. (The scalar product alone gives the angle in one step with {m:cos theta=frac(a"."b, abs(a)abs(b))}, and that is often quicker. The vector product is the better choice when you already have it, or when a question asks for the sine.)</p>
     <p><b>A unit vector.</b> Divide {m:a*b} by its length to get a vector of length 1 at right angles to both {m:a} and {m:b}: {m:hat(n)=frac(1, abs(a*b))(a*b)}.</p>
     <p>Four things to get right every time:</p>
     <ul class="tick">
       <li><b>{m:a*b} is at right angles to {m:a} and {m:b}.</b> It does not lie in the same plane as them. Check by working out two scalar products, which must both be 0.</li>
-      <li><b>The length uses the sine, and the scalar product uses the cosine.</b> A vector product of length {m:abs(a)abs(b)} means the vectors are at {m:90deg}.</li>
+      <li><b>The length uses the sine, and the scalar product uses the cosine.</b> A vector product that is the zero vector means the sine is 0, so the vectors are parallel.</li>
       <li><b>{m:b*a} has the same length as {m:a*b} but points the other way.</b></li>
       <li><b>A sine gives two angles.</b> Use the sign of the scalar product to choose between the acute angle and the obtuse one.</li>
     </ul>
     <div class="key">
-      <p><b>Key idea:</b> {m:a*b} is perpendicular to both {m:a} and {m:b}, and {m:abs(a*b)=abs(a)abs(b)sin theta}. It is a vector of the right direction and the right length for the area of the parallelogram on {m:a} and {m:b}.</p>
+      <p><b>Key idea:</b> {m:a*b} is perpendicular to both {m:a} and {m:b}, and {m:abs(a*b)=abs(a)abs(b)sin theta}. Its direction is at right angles to both vectors, and its length is the area of the parallelogram with sides {m:a} and {m:b} (lesson 3).</p>
     </div>
 
 
@@ -340,14 +341,14 @@
       <div class="solution"><p>{m:abs(a)abs(b)sin theta=abs(a)abs(b)} gives {m:sin theta=1}, so {m:theta=90deg}. The vectors are perpendicular.</p></div>
     </div>
 
-    <div class="q" data-answers="26.6" data-mode="value">
-      <p class="qtext">{m:a=col(2, 1, 2)} and {m:b=col(2, 0, 1)}. Find the angle between them using {m:sin theta=frac(abs(a*b), abs(a)abs(b))}, in degrees to 1 decimal place. Type only the number.</p>
-      <ol class="ladder"><li>{m:a*b=col(1, 2, -2)}, so {m:abs(a*b)=3}.</li><li>{m:abs(a)=3} and {m:abs(b)=sqrt(5)}.</li></ol>
+    <div class="q" data-answers="42.8" data-mode="value">
+      <p class="qtext">{m:a=col(1, 2, 2)} and {m:b=col(3, 0, 4)}. Find the angle between them using {m:sin theta=frac(abs(a*b), abs(a)abs(b))}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>{m:a*b=col(2*4-2*0, 2*3-1*4, 1*0-2*3)=col(8, 2, -6)}, so {m:abs(a*b)=sqrt(104)}.</li><li>{m:abs(a)=3} and {m:abs(b)=5}.</li></ol>
       <ul class="wrong">
-        <li data-if="63.4">You used {m:frac(1, sqrt(5))} as a cosine. It is the sine, so {m:theta=arcsin(frac(1, sqrt(5)))}.</li>
-        <li data-if="0.5">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+        <li data-if="47.2">You used {m:frac(sqrt(104), 15)} as a cosine. It is the sine, so {m:theta=arcsin(frac(sqrt(104), 15))}.</li>
+        <li data-if="0.7">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
       </ul>
-      <div class="solution"><p>{m:sin theta=frac(3, 3 sqrt(5))=frac(1, sqrt(5))}, so {m:theta=arcsin(frac(1, sqrt(5)))}, which is about {m:26.6deg}. The scalar product {m:a"."b=6} is positive, so the angle is acute.</p></div>
+      <div class="solution"><p>{m:sin theta=frac(sqrt(104), 3*5)=frac(sqrt(104), 15)}, so {m:theta=arcsin(frac(sqrt(104), 15))}, which is about {m:42.8deg}. The scalar product {m:a"."b=3+0+8=11} is positive, so the angle is acute.</p></div>
     </div>
 
     <div class="q" data-answers="120" data-mode="value">
@@ -370,10 +371,10 @@
     <p>The dashed line cuts the parallelogram into two equal triangles, so the area of the <b>triangle</b> with sides {m:a} and {m:b} is half of that: {m:frac(1, 2)abs(a*b)}.</p>
     <p><b>A triangle from three points.</b> For a triangle {m:ABC}, take the two vectors that start at {m:A}, which are {m:vec(AB)=b-a} and {m:vec(AC)=c-a}. Then the area is</p>
     <p>{m:frac(1, 2)abs(vec(AB)*vec(AC))}</p>
-    <p>This is the same as the formula {m:frac(1, 2)abs(a)abs(b)sin C} from A-level, but it needs no angle at all. Four things to get right every time:</p>
+    <p>This is the same as the A-level formula, half the product of two sides times the sine of the angle between them, {m:frac(1, 2)*AB*AC*sin A}, but it needs no angle at all. Four things to get right every time:</p>
     <ul class="tick">
       <li><b>Use two vectors that start at the same corner</b>, such as {m:vec(AB)} and {m:vec(AC)}. The position vectors of {m:B} and {m:C} are the sides of a triangle with a corner at the origin, which is not this triangle.</li>
-      <li><b>The area is a length.</b> It is the modulus of the vector product, a number, not the vector product itself.</li>
+      <li><b>The area is a number.</b> It is the length of the vector product, {m:abs(a*b)}, not the vector product itself.</li>
       <li><b>A triangle is half a parallelogram.</b> Do not forget the {m:frac(1, 2)}.</li>
       <li><b>Leave a square root exact when you are asked to.</b> A vector product of length {m:sqrt(50)} gives an area of {m:frac(5 sqrt(2), 2)}, because {m:sqrt(50)=5 sqrt(2)}.</li>
     </ul>
@@ -392,9 +393,9 @@
 
     <div class="worked">
       <h3>Worked example: the area of a triangle</h3>
-      <p>Find the area of the triangle with corners {m:A(1, 0, 2)}, {m:B(2, 2, 4)} and {m:C(1, 2, 3)}.</p>
-      <ol class="steps"><li>{m:vec(AB)=col(2, 2, 4)-col(1, 0, 2)=col(1, 2, 2)} and {m:vec(AC)=col(1, 2, 3)-col(1, 0, 2)=col(0, 2, 1)}.</li><li>{m:vec(AB)*vec(AC)=col(2*1-2*2, 2*0-1*1, 1*2-2*0)=col(-2, -1, 2)}.</li><li>{m:abs(vec(AB)*vec(AC))=sqrt(4+1+4)=3}.</li></ol>
-      <p>The area is {m:frac(1, 2)*3=frac(3, 2)}.</p>
+      <p>Find the area of the triangle with corners {m:A(2, 1, 2)}, {m:B(5, 5, 2)} and {m:C(2, 1, 6)}.</p>
+      <ol class="steps"><li>{m:vec(AB)=col(5, 5, 2)-col(2, 1, 2)=col(3, 4, 0)} and {m:vec(AC)=col(2, 1, 6)-col(2, 1, 2)=col(0, 0, 4)}.</li><li>{m:vec(AB)*vec(AC)=col(4*4-0*0, 0*0-3*4, 3*0-4*0)=col(16, -12, 0)}.</li><li>{m:abs(vec(AB)*vec(AC))=sqrt(256+144+0)=20}.</li></ol>
+      <p>The area is {m:frac(1, 2)*20=10}.</p>
     </div>
 
 
@@ -438,14 +439,14 @@
       <div class="solution"><p>The area is {m:frac(1, 2)abs(a*b)=frac(1, 2)*7=frac(7, 2)}.</p></div>
     </div>
 
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Find the area of the triangle with corners {m:A(1, 0, 1)}, {m:B(3, 1, 3)} and {m:C(3, -1, 1)}. Type only the number.</p>
-      <ol class="ladder"><li>Work out {m:vec(AB)} and {m:vec(AC)}, then the vector product.</li><li>{m:vec(AB)=col(2, 1, 2)} and {m:vec(AC)=col(2, -1, 0)}.</li></ol>
+    <div class="q" data-answers="9/2" data-mode="value">
+      <p class="qtext">Find the area of the triangle with corners {m:A(0, 2, 2)}, {m:B(3, 2, 5)} and {m:C(-1, 4, 0)}. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:vec(AB)} and {m:vec(AC)}, then the vector product.</li><li>{m:vec(AB)=col(3, 0, 3)} and {m:vec(AC)=col(-1, 2, -2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You forgot the half. {m:abs(vec(AB)*vec(AC))=6} is the parallelogram, and the triangle is half of it.</li>
-        <li data-if="1">You added the entries of the vector product, {m:2+4-4=2}, and halved. Find its length, {m:sqrt(4+16+16)}.</li>
+        <li data-if="9">You forgot the half. {m:abs(vec(AB)*vec(AC))=9} is the parallelogram, and the triangle is half of it.</li>
+        <li data-if="81/2">You halved the squared length, 81. Take the square root first, then halve.</li>
       </ul>
-      <div class="solution"><p>{m:vec(AB)*vec(AC)=col(1*0-2*(-1), 2*2-2*0, 2*(-1)-1*2)=col(2, 4, -4)}. {m:abs(vec(AB)*vec(AC))=sqrt(4+16+16)=6}, so the area is {m:frac(1, 2)*6=3}.</p></div>
+      <div class="solution"><p>{m:vec(AB)*vec(AC)=col(0*(-2)-3*2, 3*(-1)-3*(-2), 3*2-0*(-1))=col(-6, 3, 6)}. {m:abs(vec(AB)*vec(AC))=sqrt(36+9+36)=9}, so the area is {m:frac(1, 2)*9=frac(9, 2)}.</p></div>
     </div>
 
     <div class="q" data-answers="-1 | 5 | -2" data-mode="matrix" data-rows="3" data-cols="1">
@@ -459,14 +460,14 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">{m:vec(AB)*vec(AC)=col(2, -4, 4)}. What is the area of the triangle {m:ABC}?</p>
+      <p class="qtext">{m:vec(AB)*vec(AC)=col(4, -3, 12)}. What is the area of the triangle {m:ABC}?</p>
       <ul class="options">
-        <li data-correct>3</li>
-        <li data-why="The modulus of the vector product, 6, is the area of the parallelogram. The triangle is half of it.">6</li>
-        <li data-why="That is half of the squared length, 36. Take the square root first: the length is 6, and half of it is 3.">18</li>
+        <li data-correct>6.5</li>
+        <li data-why="The length of the vector product, 13, is the area of the parallelogram. The triangle is half of it.">13</li>
+        <li data-why="That is half of the squared length, 169. Take the square root first: the length is 13, and half of it is 6.5.">84.5</li>
       </ul>
-      <ol class="ladder"><li>First find the length of {m:col(2, -4, 4)}.</li><li>{m:sqrt(4+16+16)}.</li></ol>
-      <div class="solution"><p>{m:abs(col(2, -4, 4))=sqrt(4+16+16)=sqrt(36)=6}, so the area of the triangle is {m:frac(1, 2)*6=3}.</p></div>
+      <ol class="ladder"><li>First find the length of {m:col(4, -3, 12)}.</li><li>{m:sqrt(16+9+144)}.</li></ol>
+      <div class="solution"><p>{m:abs(col(4, -3, 12))=sqrt(16+9+144)=sqrt(169)=13}, so the area of the triangle is {m:frac(1, 2)*13=6.5}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -497,26 +498,26 @@
     <h2>4. A normal to a plane, and where two planes meet</h2>
     <p>A <b>normal</b> to a plane is perpendicular to every vector in the plane. If {m:b} and {m:c} are two vectors in the plane that are not parallel, then {m:b*c} is perpendicular to both of them, so it is a normal:</p>
     <p>{m:n=b*c}</p>
-    <p>This is the one-step method that the planes topic promised. It replaces the two equations {m:n"."b=0} and {m:n"."c=0}. The rest is as before: the plane through a point {m:A} with normal {m:n} is {m:r"."n=k}, where {m:k=a"."n}.</p>
-    <p><b>Through three points.</b> For {m:A}, {m:B} and {m:C} not on one line, use {m:b=vec(AB)} and {m:c=vec(AC)}, so {m:n=vec(AB)*vec(AC)}. <b>From a vector equation</b> {m:r=a+lambda b+mu c}, the normal is {m:b*c}, and {m:a} is a point of the plane.</p>
+    <p>This is the one-step method that the planes topic promised. It replaces the two equations {m:n"."b=0} and {m:n"."c=0}. The rest is as before: the plane through a point {m:A} with normal {m:n} is {m:r"."n=h}, where {m:h=a"."n}.</p>
+    <p><b>Through three points.</b> For {m:A}, {m:B} and {m:C} not on one line, use the two vectors {m:vec(AB)} and {m:vec(AC)}, which lie in the plane, so {m:n=vec(AB)*vec(AC)}. <b>From a vector equation</b> {m:r=a+lambda b+mu c}, the normal is {m:b*c}, and {m:a} is a point of the plane.</p>
     <figure class="figure-lg">{fig:vector-product-plane}<figcaption>The plane through {m:A(2, 0, 0)}, {m:B(0, 2, 0)} and {m:C(0, 0, 1)}, shown as the triangle {m:ABC}, with the normal {m:n=col(1, 1, 2)} drawn from {m:A}. It is the first worked example below. The picture is not to scale along the x-axis.</figcaption></figure>
     <p><b>Two planes that meet.</b> Two planes that are not parallel meet in a line. That line lies in both planes, so it is perpendicular to both normals {m:n_1} and {m:n_2}. The vector product {m:n_1*n_2} is perpendicular to both, so it is the direction of the line. To find a point on the line, put one coordinate equal to a convenient number (often 0) and solve the two equations for the other two.</p>
     <p>Four things to get right every time:</p>
     <ul class="tick">
       <li><b>Use two vectors that lie in the plane</b>, such as {m:vec(AB)} and {m:vec(AC)}, not the position vectors of the points.</li>
-      <li><b>Then find {m:k} from a point:</b> {m:k=a"."n}. Check it with another of the points.</li>
+      <li><b>Then find {m:h} from a point:</b> {m:h=a"."n}. Check it with another of the points.</li>
       <li><b>Any multiple of a normal is a normal.</b> If {m:b*c=col(2, 2, 4)}, divide by 2 and use {m:col(1, 1, 2)} to keep the numbers small.</li>
       <li><b>{m:n_1*n_2} gives a direction, not a point.</b> A line needs a point as well.</li>
     </ul>
     <div class="key">
-      <p><b>Key idea:</b> {m:vec(AB)*vec(AC)} is a normal to the plane through {m:A}, {m:B} and {m:C}, and {m:b*c} is a normal to {m:r=a+lambda b+mu c}. Then {m:k=a"."n}. The line where two planes meet has direction {m:n_1*n_2}.</p>
+      <p><b>Key idea:</b> {m:vec(AB)*vec(AC)} is a normal to the plane through {m:A}, {m:B} and {m:C}, and {m:b*c} is a normal to {m:r=a+lambda b+mu c}. Then {m:h=a"."n}. The line where two planes meet has direction {m:n_1*n_2}.</p>
     </div>
 
 
     <div class="worked">
       <h3>Worked example: a plane through three points</h3>
       <p>Find the Cartesian equation of the plane through {m:A(2, 0, 0)}, {m:B(0, 2, 0)} and {m:C(0, 0, 1)}.</p>
-      <ol class="steps"><li>{m:vec(AB)=col(-2, 2, 0)} and {m:vec(AC)=col(-2, 0, 1)}.</li><li>The top entry is {m:2*1-0*0=2}, the middle entry is {m:0*(-2)-(-2)*1=2} and the bottom entry is {m:(-2)*0-2*(-2)=4}, so {m:vec(AB)*vec(AC)=col(2, 2, 4)}. Divide by 2 to use {m:n=col(1, 1, 2)}.</li><li>{m:k=a"."n=2*1+0*1+0*2=2}.</li></ol>
+      <ol class="steps"><li>{m:vec(AB)=col(-2, 2, 0)} and {m:vec(AC)=col(-2, 0, 1)}.</li><li>The top entry is {m:2*1-0*0=2}, the middle entry is {m:0*(-2)-(-2)*1=2} and the bottom entry is {m:(-2)*0-2*(-2)=4}, so {m:vec(AB)*vec(AC)=col(2, 2, 4)}. Divide by 2 to use {m:n=col(1, 1, 2)}.</li><li>{m:h=a"."n=2*1+0*1+0*2=2}.</li></ol>
       <p>The plane is {m:x+y+2z=2}. Check {m:B}: {m:0+2+0=2}. Check {m:C}: {m:0+0+2*1=2}.</p>
     </div>
 
@@ -524,7 +525,7 @@
     <div class="worked">
       <h3>Worked example: the same plane in one step</h3>
       <p>The planes topic found the plane through {m:A(1, 0, 2)}, {m:B(3, 1, 1)} and {m:C(2, 2, 4)} by solving two equations. Find it with the vector product.</p>
-      <ol class="steps"><li>{m:vec(AB)=col(2, 1, -1)} and {m:vec(AC)=col(1, 2, 2)}.</li><li>{m:vec(AB)*vec(AC)=col(1*2-(-1)*2, (-1)*1-2*2, 2*2-1*1)=col(4, -5, 3)}.</li><li>{m:k=a"."n=1*4+0*(-5)+2*3=10}.</li></ol>
+      <ol class="steps"><li>{m:vec(AB)=col(2, 1, -1)} and {m:vec(AC)=col(1, 2, 2)}.</li><li>{m:vec(AB)*vec(AC)=col(1*2-(-1)*2, (-1)*1-2*2, 2*2-1*1)=col(4, -5, 3)}.</li><li>{m:h=a"."n=1*4+0*(-5)+2*3=10}.</li></ol>
       <p>The plane is {m:4x-5y+3z=10}. Check {m:B}: {m:12-5+3=10}. It is the same plane as before, found without solving any equations.</p>
     </div>
 
@@ -532,7 +533,7 @@
     <div class="worked">
       <h3>Worked example: from the vector form</h3>
       <p>Find the Cartesian equation of the plane {m:r=col(1, 2, 0)+lambda col(1, -1, 2)+mu col(2, 1, 1)}.</p>
-      <ol class="steps"><li>{m:n=col(1, -1, 2)*col(2, 1, 1)=col((-1)*1-2*1, 2*2-1*1, 1*1-(-1)*2)=col(-3, 3, 3)}. Divide by 3 to use {m:n=col(-1, 1, 1)}.</li><li>{m:k=a"."n=1*(-1)+2*1+0*1=1}.</li></ol>
+      <ol class="steps"><li>{m:n=col(1, -1, 2)*col(2, 1, 1)=col((-1)*1-2*1, 2*2-1*1, 1*1-(-1)*2)=col(-3, 3, 3)}. Divide by 3 to use {m:n=col(-1, 1, 1)}.</li><li>{m:h=a"."n=1*(-1)+2*1+0*1=1}.</li></ol>
       <p>The plane is {m:-x+y+z=1}. Check the directions: {m:col(-1, 1, 1)"."col(1, -1, 2)=-1-1+2=0} and {m:col(-1, 1, 1)"."col(2, 1, 1)=-2+1+1=0}.</p>
     </div>
 
@@ -541,7 +542,7 @@
       <h3>Worked example: where two planes meet</h3>
       <p>Find a vector equation of the line where the planes {m:x+2y-z=3} and {m:2x-y+z=1} meet.</p>
       <ol class="steps"><li>The normals are {m:n_1=col(1, 2, -1)} and {m:n_2=col(2, -1, 1)}. The direction is {m:n_1*n_2}. Its top entry is {m:2*1-(-1)*(-1)=1}, the middle entry is {m:(-1)*2-1*1=-3} and the bottom entry is {m:1*(-1)-2*2=-5}, so {m:n_1*n_2=col(1, -3, -5)}.</li><li>For a point, put {m:z=0}. Then {m:x+2y=3} and {m:2x-y=1}. The second gives {m:y=2x-1}, so {m:x+2(2x-1)=3}, which is {m:5x=5}. So {m:x=1} and {m:y=1}.</li></ol>
-      <p>The line is {m:r=col(1, 1, 0)+t col(1, -3, -5)}. Check the direction: {m:col(1, 2, -1)"."col(1, -3, -5)=1-6+5=0} and {m:col(2, -1, 1)"."col(1, -3, -5)=2+3-5=0}.</p>
+      <p>The line is {m:r=col(1, 1, 0)+lambda col(1, -3, -5)}. Check the direction: {m:col(1, 2, -1)"."col(1, -3, -5)=1-6+5=0} and {m:col(2, -1, 1)"."col(1, -3, -5)=2+3-5=0}.</p>
     </div>
 
 
@@ -568,13 +569,13 @@
     </div>
 
     <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">A plane has normal {m:n=col(5, 3, -1)} and passes through {m:C(1, 1, 3)}. Its equation is {m:r"."n=k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:k=c"."n}, using the position vector of {m:C}.</li><li>{m:1*5+1*3+3*(-1)}.</li></ol>
+      <p class="qtext">A plane has normal {m:n=col(5, 3, -1)} and passes through {m:C(1, 1, 3)}. Its equation is {m:r"."n=h}. Find {m:h}. Type only the number.</p>
+      <ol class="ladder"><li>{m:h=c"."n}, using the position vector of {m:C}.</li><li>{m:1*5+1*3+3*(-1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="11">You made the last product {m:+3}. {m:3*(-1)=-3}, so {m:k=5+3-3}.</li>
+        <li data-if="11">You made the last product {m:+3}. {m:3*(-1)=-3}, so {m:h=5+3-3}.</li>
         <li data-if="8">You left out the last product. All three products are added: {m:5+3-3}.</li>
       </ul>
-      <div class="solution"><p>{m:k=c"."n=1*5+1*3+3*(-1)=5+3-3=5}. The plane is {m:5x+3y-z=5}. Check {m:A(1, 0, 0)}: {m:5}.</p></div>
+      <div class="solution"><p>{m:h=c"."n=1*5+1*3+3*(-1)=5+3-3=5}. The plane is {m:5x+3y-z=5}. Check {m:A(1, 0, 0)}: {m:5}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -589,23 +590,23 @@
     </div>
 
     <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">The plane through {m:A(2, 1, 0)}, {m:B(3, 3, 1)} and {m:C(1, 2, 3)} has normal {m:col(5, -4, 3)}. Its equation is {m:5x-4y+3z=k}. Find {m:k}. Type only the number.</p>
+      <p class="qtext">The plane through {m:A(2, 1, 0)}, {m:B(3, 3, 1)} and {m:C(1, 2, 3)} has normal {m:col(5, -4, 3)}. Its equation is {m:5x-4y+3z=h}. Find {m:h}. Type only the number.</p>
       <ol class="ladder"><li>Put the coordinates of {m:A} into {m:5x-4y+3z}.</li><li>{m:5*2-4*1+3*0}.</li></ol>
       <ul class="wrong">
-        <li data-if="14">You lost the minus sign on the middle product. {m:(-4)*1=-4}, so {m:k=10-4+0}.</li>
+        <li data-if="14">You lost the minus sign on the middle product. {m:(-4)*1=-4}, so {m:h=10-4+0}.</li>
         <li data-if="10">You stopped after the first product, {m:5*2}. All three products are added.</li>
       </ul>
-      <div class="solution"><p>{m:k=5*2-4*1+3*0=10-4+0=6}. Check {m:B}: {m:15-12+3=6}. Check {m:C}: {m:5-8+9=6}.</p></div>
+      <div class="solution"><p>{m:h=5*2-4*1+3*0=10-4+0=6}. Check {m:B}: {m:15-12+3=6}. Check {m:C}: {m:5-8+9=6}.</p></div>
     </div>
 
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">The plane {m:r=col(2, 1, 3)+lambda col(1, 1, 0)+mu col(0, 1, 1)} has normal {m:n=col(1, -1, 1)}. Its equation is {m:x-y+z=k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:k=a"."n}, using the position vector {m:a=col(2, 1, 3)}.</li><li>{m:2*1+1*(-1)+3*1}.</li></ol>
+      <p class="qtext">The plane {m:r=col(2, 1, 3)+lambda col(1, 1, 0)+mu col(0, 1, 1)} has normal {m:n=col(1, -1, 1)}. Its equation is {m:x-y+z=h}. Find {m:h}. Type only the number.</p>
+      <ol class="ladder"><li>{m:h=a"."n}, using the position vector {m:a=col(2, 1, 3)}.</li><li>{m:2*1+1*(-1)+3*1}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You added the coordinates of the point, {m:2+1+3}. {m:k} is the scalar product {m:a"."n}, so the middle product is {m:-1}.</li>
-        <li data-if="0">You used a direction instead of the point. {m:k} comes from the position vector of a point of the plane: {m:a"."n}.</li>
+        <li data-if="6">You added the coordinates of the point, {m:2+1+3}. {m:h} is the scalar product {m:a"."n}, so the middle product is {m:-1}.</li>
+        <li data-if="0">You used a direction instead of the point. {m:h} comes from the position vector of a point of the plane: {m:a"."n}.</li>
       </ul>
-      <div class="solution"><p>{m:k=a"."n=2*1+1*(-1)+3*1=2-1+3=4}.</p></div>
+      <div class="solution"><p>{m:h=a"."n=2*1+1*(-1)+3*1=2-1+3=4}.</p></div>
     </div>
 
     <div class="q" data-answers="1 | 5 | 3" data-mode="matrix" data-rows="3" data-cols="1">
@@ -632,28 +633,28 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>5. A line in the form (r &minus; a) &times; b = 0</h2>
-    <p>The line {m:r=a+lambda b} says {m:r-a=lambda b}: the vector from {m:A} to any point of the line is a multiple of {m:b}. A multiple of {m:b} is parallel to {m:b}, and the vector product of two parallel vectors is the <b>zero vector</b> {m:col(0, 0, 0)}, because the angle between them is {m:0deg} or {m:180deg} and its sine is 0. So</p>
-    <p>{m:(r-a)*b=0}</p>
-    <p>is another way to write the same line, where {m:a} is the position vector of a point on the line, {m:b} is its direction, and the 0 on the right is the zero vector. Multiplying out the bracket gives the form {m:r*b=a*b}.</p>
-    <p><b>Testing a point.</b> A point {m:P} with position vector {m:p} is on the line exactly when {m:(p-a)*b} is the zero vector. All three entries must be 0. If any one of them is not 0, {m:P} is not on the line.</p>
-    <p><b>The line through two points.</b> For the line through {m:A} and {m:B}, the direction is {m:vec(AB)=b-a}, so the line is {m:(r-a)*(b-a)=0}.</p>
+    <h2>5. A line in the form (r &minus; a) &times; d = 0</h2>
+    <p>The line {m:r=a+lambda d} says {m:r-a=lambda d}: the vector from {m:A} to any point of the line is a multiple of {m:d}. A multiple of {m:d} is parallel to {m:d}, and the vector product of two parallel vectors is the <b>zero vector</b> {m:col(0, 0, 0)}, because the angle between them is {m:0deg} or {m:180deg} and its sine is 0. So</p>
+    <p>{m:(r-a)*d=0}</p>
+    <p>is another way to write the same line, where {m:a} is the position vector of a point on the line, {m:d} is its direction, and the 0 on the right is the zero vector. A vector product multiplies out over a bracket, as long as you keep the order: {m:(r-a)*d=r*d-a*d}. (Each entry of the formula is made of ordinary products.) So the line can also be written {m:r*d=a*d}.</p>
+    <p><b>Testing a point.</b> A point {m:P} with position vector {m:p} is on the line exactly when {m:(p-a)*d} is the zero vector. All three entries must be 0. If any one of them is not 0, {m:P} is not on the line.</p>
+    <p><b>The line through two points.</b> For the line through {m:A} and {m:B}, the direction is {m:d=vec(AB)}. The line is {m:(r-a)*d=0}.</p>
     <p>Four things to get right every time:</p>
     <ul class="tick">
       <li><b>The right-hand side is the zero vector</b>, with three zeros, not the single number 0.</li>
-      <li><b>{m:a} is a point and {m:b} is a direction.</b> Do not use two points, or two directions.</li>
-      <li><b>This form has no parameter.</b> To list points of the line, change it to {m:r=a+lambda b}.</li>
+      <li><b>{m:a} is a point and {m:d} is a direction.</b> Do not use two points, or two directions.</li>
+      <li><b>This form has no parameter.</b> To list points of the line, change it to {m:r=a+lambda d}.</li>
       <li><b>All three entries must be 0 when you test a point.</b> One entry that is 0 proves nothing.</li>
     </ul>
     <div class="key">
-      <p><b>Key idea:</b> {m:(r-a)*b=0} is the line through {m:A} with direction {m:b}, because {m:r-a} must be parallel to {m:b}. A point {m:P} is on it when {m:(p-a)*b} is the zero vector.</p>
+      <p><b>Key idea:</b> {m:(r-a)*d=0} is the line through {m:A} with direction {m:d}, because {m:r-a} must be parallel to {m:d}. A point {m:P} is on it when {m:(p-a)*d} is the zero vector.</p>
     </div>
 
 
     <div class="worked">
       <h3>Worked example: back to the vector form</h3>
-      <p>Write the line {m:(r-col(1, 2, 3))*col(2, 0, 1)=0} in the form {m:r=a+lambda b}.</p>
-      <ol class="steps"><li>The form {m:(r-a)*b=0} has {m:a=col(1, 2, 3)} and {m:b=col(2, 0, 1)}.</li></ol>
+      <p>Write the line {m:(r-col(1, 2, 3))*col(2, 0, 1)=0} in the form {m:r=a+lambda d}.</p>
+      <ol class="steps"><li>The form {m:(r-a)*d=0} has {m:a=col(1, 2, 3)} and {m:d=col(2, 0, 1)}.</li></ol>
       <p>The line is {m:r=col(1, 2, 3)+lambda col(2, 0, 1)}.</p>
     </div>
 
@@ -675,41 +676,41 @@
 
 
     <div class="worked">
-      <h3>Worked example: the form r &times; b = a &times; b</h3>
-      <p>Write the line {m:(r-col(1, 2, 3))*col(2, 0, 1)=0} in the form {m:r*b=c}, and check a point of it.</p>
-      <ol class="steps"><li>{m:c=a*b=col(1, 2, 3)*col(2, 0, 1)=col(2*1-3*0, 3*2-1*1, 1*0-2*2)=col(2, 5, -4)}.</li><li>For the point {m:P(3, 2, 4)}, which is on the line: {m:p*b=col(3, 2, 4)*col(2, 0, 1)=col(2*1-4*0, 4*2-3*1, 3*0-2*2)=col(2, 5, -4)}.</li></ol>
-      <p>The line is {m:r*col(2, 0, 1)=col(2, 5, -4)}. Every point of the line gives the same vector product {m:r*b}.</p>
+      <h3>Worked example: the form r &times; d = a &times; d</h3>
+      <p>Write the line {m:(r-col(1, 2, 3))*col(2, 0, 1)=0} in the form {m:r*d=c}, and check a point of it.</p>
+      <ol class="steps"><li>{m:c=a*d=col(1, 2, 3)*col(2, 0, 1)=col(2*1-3*0, 3*2-1*1, 1*0-2*2)=col(2, 5, -4)}.</li><li>For the point {m:P(3, 2, 4)}, which is on the line: {m:p*d=col(3, 2, 4)*col(2, 0, 1)=col(2*1-4*0, 4*2-3*1, 3*0-2*2)=col(2, 5, -4)}.</li></ol>
+      <p>The line is {m:r*col(2, 0, 1)=col(2, 5, -4)}. Every point of the line gives the same vector product {m:r*d}.</p>
     </div>
 
 
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Is {m:P(4, 0, 6)} on the line {m:(r-col(2, 1, 0))*col(1, -1, 3)=0}?</p>
-      <ol class="steps"><li>{m:p-a=col(2, -1, 6)}.</li><li>The top entry of {m:(p-a)*b} is {m:(-1)*3-6*(-1)}, which is <span class="blank" data-answers="3">___</span>. The middle entry is {m:6*1-2*3}, which is <span class="blank" data-answers="0">___</span>. The bottom entry is {m:2*(-1)-(-1)*1}, which is <span class="blank" data-answers="-1">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:(p-a)*b=col(3, 0, -1)}, which is not the zero vector, so {m:P} is not on the line. Check: {m:p-a=col(2, -1, 6)} is not a multiple of {m:col(1, -1, 3)}, because 2 times it is {m:col(2, -2, 6)}.</p></details>
+      <ol class="steps"><li>{m:p-a=col(2, -1, 6)}.</li><li>The top entry of {m:(p-a)*d} is {m:(-1)*3-6*(-1)}, which is <span class="blank" data-answers="3">___</span>. The middle entry is {m:6*1-2*3}, which is <span class="blank" data-answers="0">___</span>. The bottom entry is {m:2*(-1)-(-1)*1}, which is <span class="blank" data-answers="-1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(p-a)*d=col(3, 0, -1)}, which is not the zero vector, so {m:P} is not on the line. Check: {m:p-a=col(2, -1, 6)} is not a multiple of {m:col(1, -1, 3)}, because 2 times it is {m:col(2, -2, 6)}.</p></details>
     </div>
 
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the line (r &minus; a) &times; b = 0</h2>
+    <h2>Check your knowledge: the line (r &minus; a) &times; d = 0</h2>
     <div class="q" data-answers="1 | -2 | 3" data-mode="matrix" data-rows="3" data-cols="1">
       <p class="qtext">A line has the equation {m:(r-col(2, 1, 0))*col(1, -2, 3)=0}. Write down its direction vector exactly as it appears in the equation. Type it in the grid.</p>
-      <ol class="ladder"><li>In {m:(r-a)*b=0}, one vector is a point and the other is the direction.</li><li>The direction is the vector that is not inside the bracket.</li></ol>
+      <ol class="ladder"><li>In {m:(r-a)*d=0}, one vector is a point and the other is the direction.</li><li>The direction is the vector that is not inside the bracket.</li></ol>
       <ul class="wrong">
-        <li data-if="2 | 1 | 0">That is the position vector {m:a} of a point on the line, the one inside the bracket. The direction is {m:b}, the vector outside it.</li>
+        <li data-if="2 | 1 | 0">That is the position vector {m:a} of a point on the line, the one inside the bracket. The direction is {m:d}, the vector outside it.</li>
       </ul>
-      <div class="solution"><p>The direction is {m:b=col(1, -2, 3)}. The line goes through the point {m:(2, 1, 0)}.</p></div>
+      <div class="solution"><p>The direction is {m:d=col(1, -2, 3)}. The line goes through the point {m:(2, 1, 0)}.</p></div>
     </div>
 
-    <div class="q" data-answers="5 | 2 | 5" data-mode="matrix" data-rows="3" data-cols="1">
-      <p class="qtext">A line has the equation {m:(r-col(1, 2, 3))*col(2, 0, 1)=0}. Find the position vector of its point with {m:lambda=2}, where {m:r=a+lambda b}. Type it in the grid.</p>
-      <ol class="ladder"><li>The line is {m:r=col(1, 2, 3)+lambda col(2, 0, 1)}.</li><li>{m:2col(2, 0, 1)=col(4, 0, 2)}.</li></ol>
+    <div class="q" data-answers="6 | 3 | 2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">A line has the equation {m:(r-col(0, 1, 4))*col(3, 1, -1)=0}. Find the position vector of its point with {m:lambda=2}, where {m:r=a+lambda d}. Type it in the grid.</p>
+      <ol class="ladder"><li>The line is {m:r=col(0, 1, 4)+lambda col(3, 1, -1)}.</li><li>{m:2col(3, 1, -1)=col(6, 2, -2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="4 | 0 | 2">You gave only {m:2b}, the steps along the line. Add the starting point {m:a} as well.</li>
+        <li data-if="6 | 2 | -2">You gave only {m:2d}, the steps along the line. Add the starting point {m:a} as well.</li>
       </ul>
-      <div class="solution"><p>{m:r=col(1, 2, 3)+2col(2, 0, 1)=col(1, 2, 3)+col(4, 0, 2)=col(5, 2, 5)}.</p></div>
+      <div class="solution"><p>{m:r=col(0, 1, 4)+2col(3, 1, -1)=col(0, 1, 4)+col(6, 2, -2)=col(6, 3, 2)}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -744,13 +745,13 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">In the equation {m:(r-a)*b=0}, what is the 0 on the right-hand side?</p>
+      <p class="qtext">In the equation {m:(r-a)*d=0}, what is the 0 on the right-hand side?</p>
       <ul class="options">
         <li data-correct>The zero vector, with three entries that are all 0</li>
         <li data-why="A vector product is a vector, not a number, so the right-hand side must be a vector too.">The number 0</li>
-        <li data-why="The right-hand side is the zero vector, not the direction. The direction b is already on the left.">The vector {m:b}</li>
+        <li data-why="The right-hand side is the zero vector, not the direction. The direction d is already on the left.">The vector {m:d}</li>
       </ul>
-      <ol class="ladder"><li>Is {m:(r-a)*b} a number or a vector?</li><li>It has three entries.</li></ol>
+      <ol class="ladder"><li>Is {m:(r-a)*d} a number or a vector?</li><li>It has three entries.</li></ol>
       <div class="solution"><p>The vector product of two parallel vectors is the zero vector {m:col(0, 0, 0)}. It has three entries, and all three must be 0.</p></div>
     </div>
   </div>
@@ -776,7 +777,7 @@
       <h3>Worked example: two lines that never meet</h3>
       <p>The line {m:l_1} is {m:r=col(1, 1, 0)+lambda col(1, 2, 1)} and the line {m:l_2} is {m:r=col(0, 3, 1)+mu col(2, 1, 0)}. Find the plane that contains {m:l_1} and is parallel to {m:l_2}, and say whether {m:l_2} lies in it.</p>
       <ol class="steps"><li>A normal must be perpendicular to both directions: {m:col(1, 2, 1)*col(2, 1, 0)=col(2*0-1*1, 1*2-1*0, 1*1-2*2)=col(-1, 2, -3)}.</li><li>The plane contains the point {m:(1, 1, 0)}, so {m:k=-1*1+2*1+(-3)*0=1}. It is {m:-x+2y-3z=1}.</li><li>Test the point {m:(0, 3, 1)} of {m:l_2}: {m:0+6-3=3}, which is not 1.</li></ol>
-      <p>The plane is {m:-x+2y-3z=1}, and {m:l_2} does not lie in it. The line {m:l_2} is parallel to the plane but not in it, so the lines are not in one plane: they do not meet and are not parallel, so they are skew.</p>
+      <p>The plane is {m:-x+2y-3z=1}. {m:l_2} is parallel to the plane and one of its points is off the plane, so {m:l_2} never meets the plane. {m:l_1} lies in the plane, so the lines never meet. Their directions {m:col(1, 2, 1)} and {m:col(2, 1, 0)} are not multiples of each other, so the lines are not parallel. Lines that do not meet and are not parallel are skew.</p>
     </div>
 
 
@@ -790,9 +791,9 @@
 
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A plane meets the axes at {m:A(1, 0, 0)}, {m:B(0, 2, 0)} and {m:C(0, 0, 1)}. Find the area of the triangle {m:ABC} and the equation of the plane.</p>
-      <ol class="steps"><li>{m:vec(AB)=col(-1, 2, 0)} and {m:vec(AC)=col(-1, 0, 1)}.</li><li>The top entry of {m:vec(AB)*vec(AC)} is {m:2*1-0*0}, which is <span class="blank" data-answers="2">___</span>. The middle entry is {m:0*(-1)-(-1)*1}, which is <span class="blank" data-answers="1">___</span>. The bottom entry is {m:(-1)*0-2*(-1)}, which is <span class="blank" data-answers="2">___</span>.</li><li>With {m:n=col(2, 1, 2)}, {m:k=a"."n=1*2+0+0}, which is <span class="blank" data-answers="2">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:abs(col(2, 1, 2))=3}, so the area is {m:frac(3, 2)}, and the plane is {m:2x+y+2z=2}. Check {m:B}: {m:2*1=2}. Check {m:C}: {m:2*1=2}.</p></details>
+      <p>A plane meets the axes at {m:A(1, 0, 0)}, {m:B(0, 2, 0)} and {m:C(0, 0, 4)}. Find the area of the triangle {m:ABC} and the equation of the plane.</p>
+      <ol class="steps"><li>{m:vec(AB)=col(-1, 2, 0)} and {m:vec(AC)=col(-1, 0, 4)}.</li><li>The top entry of {m:vec(AB)*vec(AC)} is {m:2*4-0*0}, which is <span class="blank" data-answers="8">___</span>. The middle entry is {m:0*(-1)-(-1)*4}, which is <span class="blank" data-answers="4">___</span>. The bottom entry is {m:(-1)*0-2*(-1)}, which is <span class="blank" data-answers="2">___</span>.</li><li>Divide by 2 to use {m:n=col(4, 2, 1)}. Then {m:h=a"."n=1*4+0+0}, which is <span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:abs(col(8, 4, 2))=sqrt(84)=2 sqrt(21)}, so the area is {m:frac(1, 2)*2 sqrt(21)=sqrt(21)}, and the plane is {m:4x+2y+z=4}. Check {m:B}: {m:2*2=4}. Check {m:C}: {m:1*4=4}.</p></details>
     </div>
 
   </div>
@@ -868,23 +869,23 @@
 
     <div class="worked">
       <h3>Worked example: a vector of a given length</h3>
-      <p>Find a vector of length 12 that is perpendicular to both {m:a=col(2, 1, 2)} and {m:b=col(0, 1, 1)}.</p>
-      <ol class="steps"><li>{m:a*b=col(1*1-2*1, 2*0-2*1, 2*1-1*0)=col(-1, -2, 2)}, which has length {m:sqrt(1+4+4)=3}.</li><li>To make the length 12, multiply by {m:frac(12, 3)=4}.</li></ol>
-      <p>The vector is {m:4col(-1, -2, 2)=col(-4, -8, 8)}. Its length is {m:sqrt(16+64+64)=12}.</p>
+      <p>Find a vector of length 12 that is perpendicular to both {m:a=col(2, 1, 0)} and {m:b=col(0, 2, -2)}.</p>
+      <ol class="steps"><li>{m:a*b=col(1*(-2)-0*2, 0*0-2*(-2), 2*2-1*0)=col(-2, 4, 4)}, which has length {m:sqrt(4+16+16)=6}.</li><li>To make the length 12, multiply by {m:frac(12, 6)=2}.</li></ol>
+      <p>The vector is {m:2col(-2, 4, 4)=col(-4, 8, 8)}. Its length is {m:sqrt(16+64+64)=12}.</p>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">{m:a=col(3, 1, 0)} and {m:b=col(1, k, 2)}. The bottom entry of {m:a*b} is 8. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The bottom entry is {m:a_1 b_2-a_2 b_1}.</li><li>{m:3k-1*1=8}.</li></ol>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:a=col(2, 3, 5)} and {m:b=col(k, 1, 4)}. The bottom entry of {m:a*b} is {m:-10}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The bottom entry is {m:a_1 b_2-a_2 b_1}.</li><li>{m:2*1-3k=-10}.</li></ol>
       <ul class="wrong">
-        <li data-if="9">You stopped at {m:3k=9}. Divide by 3 to find {m:k}.</li>
-        <li data-if="7/3">You made the second product {m:+1}. It is {m:-1*1}, so {m:3k-1=8}, which gives {m:3k=9}.</li>
+        <li data-if="12">You stopped at {m:3k=12}. Divide by 3 to find {m:k}.</li>
+        <li data-if="-4">You lost a sign. {m:2-3k=-10} gives {m:-3k=-12}, so {m:k=4}.</li>
       </ul>
-      <div class="solution"><p>{m:a_1 b_2-a_2 b_1=3k-1*1=3k-1}. {m:3k-1=8} gives {m:3k=9}, so {m:k=3}.</p></div>
+      <div class="solution"><p>{m:a_1 b_2-a_2 b_1=2*1-3k=2-3k}. {m:2-3k=-10} gives {m:-3k=-12}, so {m:k=4}.</p></div>
     </div>
 
     <div class="q" data-answers="-6 | 4 | 12" data-mode="matrix" data-rows="3" data-cols="1">
@@ -933,14 +934,14 @@
     <h2>Spot the mistake</h2>
     <p class="intro">Each of these students has made a mistake. Find it.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ana says:</b> for {m:a=col(1, 2, 3)} and {m:b=col(4, 5, 6)}, the vector product is {m:col(-3, -6, -3)}, because the middle entry is {m:1*6-3*4=-6}. What went wrong?</p>
+      <p class="qtext"><b>Ana says:</b> for {m:a=col(1, 3, 4)} and {m:b=col(3, 1, 5)}, the vector product is {m:col(11, -7, -8)}, because the middle entry is {m:1*5-4*3=-7}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The middle entry is {m:a_3 b_1-a_1 b_3=3*4-1*6=6}, so {m:a*b=col(-3, 6, -3)}. She used the reversed products</li>
-        <li data-why="She did take the products of the right kinds, but in the wrong order: the middle entry is minus the 2 by 2 determinant, so it is 6, not -6.">Nothing is wrong: the middle entry has the sign of its determinant</li>
-        <li data-why="The first and last entries, -3 and -3, are right: 2*6 - 3*5 = -3 and 1*5 - 2*4 = -3. Only the middle one is wrong.">All three entries should be positive</li>
+        <li data-correct>The middle entry is {m:a_3 b_1-a_1 b_3=4*3-1*5=7}, so {m:a*b=col(11, 7, -8)}. She used the reversed products</li>
+        <li data-why="She did take the products of the right kinds, but in the wrong order: the middle entry is minus the 2 by 2 determinant, so it is 7, not -7.">Nothing is wrong: the middle entry has the sign of its determinant</li>
+        <li data-why="The first and last entries, 11 and -8, are right: 3*5 - 4*1 = 11 and 1*1 - 3*3 = -8. Only the middle one is wrong.">All three entries should be positive</li>
       </ul>
-      <ol class="ladder"><li>The middle entry is {m:a_3 b_1-a_1 b_3}.</li><li>{m:3*4-1*6}.</li></ol>
-      <div class="solution"><p>{m:a*b=col(2*6-3*5, 3*4-1*6, 1*5-2*4)=col(-3, 6, -3)}. Check: {m:col(-3, 6, -3)"."a=-3+12-9=0}.</p></div>
+      <ol class="ladder"><li>The middle entry is {m:a_3 b_1-a_1 b_3}.</li><li>{m:4*3-1*5}.</li></ol>
+      <div class="solution"><p>{m:a*b=col(3*5-4*1, 4*3-1*5, 1*1-3*3)=col(11, 7, -8)}. Check: {m:col(11, 7, -8)"."a=11+21-32=0}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -959,9 +960,9 @@
       <ul class="options">
         <li data-correct>The order does matter for a vector product. {m:b*a=-(a*b)=col(-1, 2, -3)}: every sign changes</li>
         <li data-why="Swapping the two vectors changes the sign of every entry, so the product is not the same. It is the scalar product whose order does not matter.">She is right: {m:a*b} and {m:b*a} are equal</li>
-        <li data-why="Every entry changes sign, not just the first. The product of a vector with itself is not the point here.">Only the first entry changes sign</li>
+        <li data-why="Every entry changes sign, not only the first. The product of a vector with itself is not the point here.">Only the first entry changes sign</li>
       </ul>
-      <ol class="ladder"><li>Swap two rows of a determinant and what happens?</li><li>Its sign changes.</li></ol>
+      <ol class="ladder"><li>The top entry of {m:a*b} is {m:a_2 b_3-a_3 b_2}. What is the top entry of {m:b*a}?</li><li>It is {m:b_2 a_3-b_3 a_2}: the same two products, taken away the other way round, so its sign is changed. The other two entries are the same.</li></ol>
       <div class="solution"><p>{m:b*a=-(a*b)=-col(1, -2, 3)=col(-1, 2, -3)}. It has the same length but points the other way.</p></div>
     </div>
 
@@ -1046,117 +1047,119 @@
   <div class="wrap narrow">
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
-    <p><b>Question 1.</b> The points {m:P(1, 1, 0)}, {m:Q(3, 2, 2)} and {m:R(3, 0, 0)} lie on the plane {m:alpha}.</p>
+    <p><b>Question 1.</b> The points {m:P(1, 1, 0)}, {m:Q(-1, 4, 0)} and {m:R(1, 2, 3)} lie on the plane {m:alpha}.</p>
 
-    <div class="q" data-answers="2 | 1 | 2" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
+    <div class="q" data-answers="-2 | 3 | 0" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
       <p class="qtext"><b>(a)</b> [1 mark] Find {m:vec(PQ)}. Type it in the grid.</p>
-      <ol class="ladder"><li>{m:vec(PQ)} is the position vector of {m:Q} minus the position vector of {m:P}.</li><li>The top entry is {m:3-1}.</li></ol>
+      <ol class="ladder"><li>{m:vec(PQ)} is the position vector of {m:Q} minus the position vector of {m:P}.</li><li>The top entry is {m:-1-1}.</li></ol>
       <ul class="wrong">
-        <li data-if="-2 | -1 | -2">You worked out P minus Q, which is the vector {m:vec(QP)}. Take the start point away from the end point: {m:vec(PQ)=q-p}.</li>
+        <li data-if="2 | -3 | 0">You worked out P minus Q, which is the vector {m:vec(QP)}. Take the start point away from the end point: {m:vec(PQ)=q-p}.</li>
       </ul>
-      <div class="solution"><p>{m:vec(PQ)=col(3, 2, 2)-col(1, 1, 0)=col(2, 1, 2)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(2, 1, 2)}</li></ul></div>
+      <div class="solution"><p>{m:vec(PQ)=col(-1, 4, 0)-col(1, 1, 0)=col(-2, 3, 0)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(-2, 3, 0)}</li></ul></div>
     </div>
 
-    <div class="q" data-answers="2 | -1 | 0" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
+    <div class="q" data-answers="0 | 1 | 3" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
       <p class="qtext"><b>(b)</b> [1 mark] Find {m:vec(PR)}. Type it in the grid.</p>
-      <ol class="ladder"><li>{m:vec(PR)} is the position vector of {m:R} minus the position vector of {m:P}.</li><li>The top entry is {m:3-1}.</li></ol>
+      <ol class="ladder"><li>{m:vec(PR)} is the position vector of {m:R} minus the position vector of {m:P}.</li><li>The bottom entry is {m:3-0}.</li></ol>
       <ul class="wrong">
-        <li data-if="-2 | 1 | 0">You worked out P minus R, which is the vector {m:vec(RP)}. Take the start point away from the end point: {m:vec(PR)=r-p}.</li>
+        <li data-if="0 | -1 | -3">You worked out P minus R, which is the vector {m:vec(RP)}. Take the start point away from the end point: {m:vec(PR)=r-p}.</li>
       </ul>
-      <div class="solution"><p>{m:vec(PR)=col(3, 0, 0)-col(1, 1, 0)=col(2, -1, 0)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(2, -1, 0)}</li></ul></div>
+      <div class="solution"><p>{m:vec(PR)=col(1, 2, 3)-col(1, 1, 0)=col(0, 1, 3)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(0, 1, 3)}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Show that {m:vec(PQ)*vec(PR)=col(2, 4, -4)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Use {m:col(2, 1, 2)} and {m:col(2, -1, 0)} in the three entries.</li><li>The top entry is {m:1*0-2*(-1)}.</li></ol>
-      <div class="solution"><p>{m:vec(PQ)*vec(PR)=col(1*0-2*(-1), 2*2-2*0, 2*(-1)-1*2)=col(2, 4, -4)}.</p><ul class="markscheme"><li><b>M1</b> for using {m:a_2 b_3-a_3 b_2}, {m:a_3 b_1-a_1 b_3} and {m:a_1 b_2-a_2 b_1} with {m:vec(PQ)} and {m:vec(PR)}</li><li><b>A1</b> for the three entries {m:2}, {m:4} and {m:-4}, with the working shown</li></ul></div>
+      <p class="qtext"><b>(c)</b> [2 marks] Show that {m:vec(PQ)*vec(PR)=col(9, 6, -2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:col(-2, 3, 0)} and {m:col(0, 1, 3)} in the three entries.</li><li>The top entry is {m:3*3-0*1}.</li></ol>
+      <div class="solution"><p>{m:vec(PQ)*vec(PR)=col(3*3-0*1, 0*0-(-2)*3, (-2)*1-3*0)=col(9, 6, -2)}.</p><ul class="markscheme"><li><b>M1</b> for using {m:a_2 b_3-a_3 b_2}, {m:a_3 b_1-a_1 b_3} and {m:a_1 b_2-a_2 b_1} with {m:vec(PQ)} and {m:vec(PR)}</li><li><b>A1</b> for the three entries {m:9}, {m:6} and {m:-2}, with the working shown</li></ul></div>
     </div>
 
-    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+    <div class="q" data-answers="11/2" data-mode="value" data-marks="2">
       <p class="qtext"><b>(d)</b> [2 marks] Find the area of the triangle {m:PQR}. Type only the number.</p>
-      <ol class="ladder"><li>The area is {m:frac(1, 2)abs(vec(PQ)*vec(PR))}.</li><li>{m:abs(col(2, 4, -4))=sqrt(4+16+16)}.</li></ol>
+      <ol class="ladder"><li>The area is {m:frac(1, 2)abs(vec(PQ)*vec(PR))}.</li><li>{m:abs(col(9, 6, -2))=sqrt(81+36+4)}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You forgot the half. {m:abs(vec(PQ)*vec(PR))=6} is the parallelogram, and the triangle is half of it.</li>
-        <li data-if="18">You halved the squared length, {m:frac(36, 2)}. Take the square root first, then halve.</li>
+        <li data-if="11">You forgot the half. {m:abs(vec(PQ)*vec(PR))=11} is the parallelogram, and the triangle is half of it.</li>
+        <li data-if="121/2">You halved the squared length, {m:frac(121, 2)}. Take the square root first, then halve.</li>
       </ul>
-      <div class="solution"><p>{m:abs(col(2, 4, -4))=sqrt(4+16+16)=6}, so the area is {m:frac(1, 2)*6=3}.</p><ul class="markscheme"><li><b>M1</b> for the length of the vector product, {m:sqrt(4+16+16)=6}</li><li><b>A1</b> for the area {m:3}, after halving</li></ul></div>
+      <div class="solution"><p>{m:abs(col(9, 6, -2))=sqrt(81+36+4)=11}, so the area is {m:frac(1, 2)*11=frac(11, 2)}.</p><ul class="markscheme"><li><b>M1</b> for the length of the vector product, {m:sqrt(81+36+4)=11}</li><li><b>A1</b> for the area {m:frac(11, 2)}, after halving</li></ul></div>
     </div>
 
-    <div class="q" data-answers="3" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(e)</b> [2 marks] The plane {m:alpha} has normal {m:col(1, 2, -2)}, so its equation is {m:r"."col(1, 2, -2)=k}. Use the point {m:P} to find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:k=p"."n}, with {m:p=col(1, 1, 0)}.</li><li>{m:1*1+1*2+0*(-2)}.</li></ol>
+    <div class="q" data-answers="15" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(e)</b> [2 marks] The plane {m:alpha} has normal {m:col(9, 6, -2)}, so its equation is {m:r"."col(9, 6, -2)=h}. Use the point {m:P} to find {m:h}. Type only the number.</p>
+      <ol class="ladder"><li>{m:h=p"."n}, with {m:p=col(1, 1, 0)}.</li><li>{m:1*9+1*6+0*(-2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You used the unsimplified normal {m:col(2, 4, -4)}, which gives {m:6} for its own equation. For the normal {m:col(1, 2, -2)}, {m:k} is 3.</li>
+        <li data-if="13">You added the entries of the normal, {m:9+6+(-2)}. Multiply each one by the matching coordinate of {m:P}, then add.</li>
+        <li data-if="0">You used {m:vec(PQ)}, a direction in the plane, in place of the position vector of {m:P}. A direction in the plane always gives 0.</li>
       </ul>
-      <div class="solution"><p>{m:k=p"."n=1*1+1*2+0*(-2)=3}. The plane is {m:x+2y-2z=3}. Check {m:Q}: {m:3+4-4=3}.</p><ul class="markscheme"><li><b>M1</b> for the scalar product of the position vector of a point of the plane with the normal</li><li><b>A1</b> for {m:k=3}</li></ul></div>
+      <div class="solution"><p>{m:h=p"."n=1*9+1*6+0*(-2)=15}. The plane is {m:9x+6y-2z=15}. Check {m:Q}: {m:-9+24+0=15}. Check {m:R}: {m:9+12-6=15}.</p><ul class="markscheme"><li><b>M1</b> for the scalar product of the position vector of a point of the plane with the normal</li><li><b>A1</b> for {m:h=15}</li></ul></div>
     </div>
 
-    <p><b>Question 2.</b> The vectors {m:u=col(1, 1, 0)} and {m:v=col(-1, 0, 1)} make an angle {m:theta}.</p>
+    <p><b>Question 2.</b> The vectors {m:u=col(1, 0, 1)} and {m:v=col(1, 1, 0)} make an angle {m:theta}.</p>
 
-    <div class="q" data-answers="1 | -1 | 1" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
+    <div class="q" data-answers="-1 | 1 | 1" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
       <p class="qtext"><b>(f)</b> [2 marks] Find {m:u*v}. Type it in the grid.</p>
-      <ol class="ladder"><li>The top entry is {m:1*1-0*0}.</li><li>The middle entry is {m:0*(-1)-1*1}.</li></ol>
+      <ol class="ladder"><li>The top entry is {m:0*0-1*1}.</li><li>The middle entry is {m:1*1-1*0}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1 | 1 | -1">You worked out {m:v*u}, the other way round. The question asks for {m:u*v}.</li>
-        <li data-if="1 | 1 | 1">You lost the sign of the middle entry. It is {m:0*(-1)-1*1=-1}.</li>
+        <li data-if="1 | -1 | -1">You worked out {m:v*u}, the other way round. The question asks for {m:u*v}.</li>
+        <li data-if="-1 | -1 | 1">You lost the sign of the middle entry. It is {m:1*1-1*0=1}.</li>
       </ul>
-      <div class="solution"><p>{m:u*v=col(1*1-0*0, 0*(-1)-1*1, 1*0-1*(-1))=col(1, -1, 1)}.</p><ul class="markscheme"><li><b>M1</b> for using the three expressions {m:a_2 b_3-a_3 b_2}, {m:a_3 b_1-a_1 b_3} and {m:a_1 b_2-a_2 b_1}</li><li><b>A1</b> for {m:col(1, -1, 1)}</li></ul></div>
+      <div class="solution"><p>{m:u*v=col(0*0-1*1, 1*1-1*0, 1*1-0*1)=col(-1, 1, 1)}.</p><ul class="markscheme"><li><b>M1</b> for using the three expressions {m:a_2 b_3-a_3 b_2}, {m:a_3 b_1-a_1 b_3} and {m:a_1 b_2-a_2 b_1}</li><li><b>A1</b> for {m:col(-1, 1, 1)}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(g)</b> [3 marks] Show that {m:sin theta=frac(sqrt(3), 2)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Use {m:sin theta=frac(abs(u*v), abs(u)abs(v))}.</li><li>Find {m:abs(col(1, -1, 1))}, {m:abs(u)} and {m:abs(v)}.</li></ol>
-      <div class="solution"><p>{m:abs(u*v)=sqrt(1+1+1)=sqrt(3)}, {m:abs(u)=sqrt(1+1+0)=sqrt(2)} and {m:abs(v)=sqrt(1+0+1)=sqrt(2)}. So {m:sin theta=frac(sqrt(3), sqrt(2)sqrt(2))=frac(sqrt(3), 2)}.</p><ul class="markscheme"><li><b>M1</b> for {m:sin theta=frac(abs(u*v), abs(u)abs(v))}</li><li><b>A1</b> for {m:abs(u*v)=sqrt(3)} and {m:abs(u)=abs(v)=sqrt(2)}</li><li><b>A1</b> for {m:frac(sqrt(3), 2)}, shown with {m:sqrt(2)sqrt(2)=2}</li></ul></div>
+      <ol class="ladder"><li>Use {m:sin theta=frac(abs(u*v), abs(u)abs(v))}.</li><li>Find {m:abs(col(-1, 1, 1))}, {m:abs(u)} and {m:abs(v)}.</li></ol>
+      <div class="solution"><p>{m:abs(u*v)=sqrt(1+1+1)=sqrt(3)}, {m:abs(u)=sqrt(1+0+1)=sqrt(2)} and {m:abs(v)=sqrt(1+1+0)=sqrt(2)}. So {m:sin theta=frac(sqrt(3), sqrt(2)sqrt(2))=frac(sqrt(3), 2)}.</p><ul class="markscheme"><li><b>M1</b> for {m:sin theta=frac(abs(u*v), abs(u)abs(v))}</li><li><b>A1</b> for {m:abs(u*v)=sqrt(3)} and {m:abs(u)=abs(v)=sqrt(2)}</li><li><b>A1</b> for {m:frac(sqrt(3), 2)}, shown with {m:sqrt(2)sqrt(2)=2}</li></ul></div>
     </div>
 
-    <div class="q" data-answers="120" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(h)</b> [2 marks] The scalar product {m:u"."v=-1}. Find the angle {m:theta} in degrees. Type only the number.</p>
-      <ol class="ladder"><li>{m:sin theta=frac(sqrt(3), 2)} gives {m:60deg} or {m:120deg}.</li><li>A negative scalar product means the angle is obtuse.</li></ol>
+    <div class="q" data-answers="60" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(h)</b> [2 marks] Work out the scalar product {m:u"."v}, and use it to find the angle {m:theta} in degrees. Type only the number.</p>
+      <ol class="ladder"><li>{m:sin theta=frac(sqrt(3), 2)} gives {m:60deg} or {m:120deg}.</li><li>{m:u"."v=1+0+0}. A positive scalar product means the angle is acute.</li></ol>
       <ul class="wrong">
-        <li data-if="60">You gave the acute angle. {m:u"."v=-1} is negative, so the angle is obtuse: {m:180deg-60deg}.</li>
-        <li data-if="2.1">Your calculator was in radians. The answer must be in degrees.</li>
+        <li data-if="120">You gave the obtuse angle. {m:u"."v=1} is positive, so the angle is acute.</li>
+        <li data-if="1">Your calculator was in radians. The answer must be in degrees.</li>
       </ul>
-      <div class="solution"><p>{m:sin theta=frac(sqrt(3), 2)} gives {m:theta=60deg} or {m:120deg}. The scalar product is negative, so the angle is obtuse and {m:theta=120deg}.</p><ul class="markscheme"><li><b>M1</b> for finding both {m:60deg} and {m:120deg}, or {m:cos theta=-frac(1, 2)}</li><li><b>A1</b> for {m:120deg}</li></ul></div>
+      <div class="solution"><p>{m:sin theta=frac(sqrt(3), 2)} gives {m:theta=60deg} or {m:120deg}. The scalar product {m:u"."v=1*1+0*1+1*0=1} is positive, so the angle is acute and {m:theta=60deg}.</p><ul class="markscheme"><li><b>M1</b> for finding both {m:60deg} and {m:120deg} with {m:u"."v=1}, or {m:cos theta=frac(1, 2)}</li><li><b>A1</b> for {m:60deg}</li></ul></div>
     </div>
 
-    <p><b>Question 3.</b> The planes {m:pi_1}: {m:x+2y-z=3} and {m:pi_2}: {m:2x-y+z=1} meet in a line {m:l}.</p>
+    <p><b>Question 3.</b> The planes {m:pi_1}: {m:x+y+2z=4} and {m:pi_2}: {m:2x-y+z=2} meet in a line {m:l}.</p>
 
-    <div class="q" data-answers="1 | -3 | -5" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
-      <p class="qtext"><b>(i)</b> [2 marks] Find {m:n_1*n_2}, where {m:n_1=col(1, 2, -1)} and {m:n_2=col(2, -1, 1)} are normals to {m:pi_1} and {m:pi_2}. Type it in the grid.</p>
-      <ol class="ladder"><li>The top entry is {m:2*1-(-1)*(-1)}.</li><li>The middle entry is {m:(-1)*2-1*1}.</li></ol>
+    <div class="q" data-answers="3 | 3 | -3" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(i)</b> [2 marks] Find {m:n_1*n_2}, where {m:n_1=col(1, 1, 2)} and {m:n_2=col(2, -1, 1)} are normals to {m:pi_1} and {m:pi_2}. Type it in the grid.</p>
+      <ol class="ladder"><li>The top entry is {m:1*1-2*(-1)}.</li><li>The middle entry is {m:2*2-1*1}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1 | 3 | 5">You worked out {m:n_2*n_1}, the other way round. The question asks for {m:n_1*n_2}.</li>
-        <li data-if="3 | 1 | 0">You added the two normals. The direction of the line is their vector product, not their sum.</li>
+        <li data-if="-3 | -3 | 3">You worked out {m:n_2*n_1}, the other way round. The question asks for {m:n_1*n_2}.</li>
+        <li data-if="3 | 0 | 3">You added the two normals. The direction of the line is their vector product, not their sum.</li>
       </ul>
-      <div class="solution"><p>The top entry is {m:2*1-(-1)*(-1)=1}, the middle entry is {m:(-1)*2-1*1=-3} and the bottom entry is {m:1*(-1)-2*2=-5}, so {m:n_1*n_2=col(1, -3, -5)}.</p><ul class="markscheme"><li><b>M1</b> for the three expressions with {m:n_1} first</li><li><b>A1</b> for {m:col(1, -3, -5)}</li></ul></div>
+      <div class="solution"><p>The top entry is {m:1*1-2*(-1)=3}, the middle entry is {m:2*2-1*1=3} and the bottom entry is {m:1*(-1)-1*2=-3}, so {m:n_1*n_2=col(3, 3, -3)}.</p><ul class="markscheme"><li><b>M1</b> for the three expressions with {m:n_1} first</li><li><b>A1</b> for {m:col(3, 3, -3)}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(j)</b> [2 marks] Show that the point {m:A(1, 1, 0)} lies on both planes. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put {m:x=1}, {m:y=1} and {m:z=0} into each equation.</li><li>The first gives {m:1+2*1-0}.</li></ol>
-      <div class="solution"><p>In {m:pi_1}: {m:1+2*1-0=3}. In {m:pi_2}: {m:2*1-1+0=1}. Both are true, so {m:A} is on both planes.</p><ul class="markscheme"><li><b>M1</b> for substituting {m:(1, 1, 0)} into both equations</li><li><b>A1</b> for {m:1+2-0=3} and {m:2-1+0=1}, with a conclusion</li></ul></div>
+      <p class="qtext"><b>(j)</b> [2 marks] Show that the point {m:A(3, 3, -1)} lies on both planes. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:x=3}, {m:y=3} and {m:z=-1} into each equation.</li><li>The first gives {m:3+3+2*(-1)}.</li></ol>
+      <div class="solution"><p>In {m:pi_1}: {m:3+3+2*(-1)=4}. In {m:pi_2}: {m:2*3-3+(-1)=2}. Both are true, so {m:A} is on both planes.</p><ul class="markscheme"><li><b>M1</b> for substituting {m:(3, 3, -1)} into both equations</li><li><b>A1</b> for {m:3+3-2=4} and {m:6-3-1=2}, with a conclusion</li></ul></div>
     </div>
 
-    <div class="q" data-answers="-3" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(k)</b> [2 marks] The line {m:l} is {m:r=col(1, 1, 0)+t col(1, -3, -5)}. It meets the plane {m:x-y+z=3}. Find the value of {m:t} at the meeting point. Type only the number.</p>
-      <ol class="ladder"><li>On the line, {m:x=1+t}, {m:y=1-3t} and {m:z=-5t}. Put them into the plane.</li><li>{m:(1+t)-(1-3t)+(-5t)=-t}.</li></ol>
+    <div class="q" data-answers="-4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(k)</b> [2 marks] Dividing {m:n_1*n_2} by 3 gives the direction {m:col(1, 1, -1)}, so the line {m:l} is {m:r=col(3, 3, -1)+lambda col(1, 1, -1)}. It meets the plane {m:x-y+z=3}. Find the value of {m:lambda} at the meeting point. Type only the number.</p>
+      <ol class="ladder"><li>On the line, {m:x=3+lambda}, {m:y=3+lambda} and {m:z=-1-lambda}. Put them into the plane.</li><li>{m:(3+lambda)-(3+lambda)+(-1-lambda)=-1-lambda}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You lost a sign. {m:-t=3} gives {m:t=-3}, not {m:3}.</li>
+        <li data-if="4">You lost a sign. {m:-1-lambda=3} gives {m:-lambda=4}, so {m:lambda=-4}, not {m:4}.</li>
+        <li data-if="-3">You left out the {m:-1} in {m:z=-1-lambda}. The plane gives {m:-1-lambda=3}, not {m:-lambda=3}.</li>
       </ul>
-      <div class="solution"><p>{m:(1+t)-(1-3t)+(-5t)=1+t-1+3t-5t=-t}. {m:-t=3} gives {m:t=-3}. The meeting point is {m:col(1, 1, 0)-3col(1, -3, -5)=col(-2, 10, 15)}. Check: {m:-2-10+15=3}.</p><ul class="markscheme"><li><b>M1</b> for substituting the line into the plane</li><li><b>A1</b> for {m:t=-3}</li></ul></div>
+      <div class="solution"><p>{m:(3+lambda)-(3+lambda)+(-1-lambda)=-1-lambda}. {m:-1-lambda=3} gives {m:lambda=-4}. The meeting point is {m:col(3, 3, -1)-4col(1, 1, -1)=col(-1, -1, 3)}. Check: {m:-1+1+3=3}.</p><ul class="markscheme"><li><b>M1</b> for substituting the line into the plane</li><li><b>A1</b> for {m:lambda=-4}</li></ul></div>
     </div>
 
     <p><b>Question 4.</b> A line {m:l} has the equation {m:(r-col(2, 1, 0))*col(1, -1, 2)=0}. The point {m:P} is {m:(5, -2, 6)}.</p>
 
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(l)</b> [2 marks] Show that {m:P} lies on {m:l}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Work out {m:p-a} and then {m:(p-a)*b}.</li><li>{m:p-a=col(5, -2, 6)-col(2, 1, 0)}.</li></ol>
-      <div class="solution"><p>{m:p-a=col(3, -3, 6)}, and {m:col(3, -3, 6)*col(1, -1, 2)=col((-3)*2-6*(-1), 6*1-3*2, 3*(-1)-(-3)*1)=col(0, 0, 0)}. The vector product is the zero vector, so {m:P} is on {m:l}.</p><ul class="markscheme"><li><b>M1</b> for working out {m:(p-a)*b}, with {m:p-a=col(3, -3, 6)}</li><li><b>A1</b> for the zero vector {m:col(0, 0, 0)}, with a conclusion</li></ul></div>
+      <ol class="ladder"><li>Work out {m:p-a} and then {m:(p-a)*d}.</li><li>{m:p-a=col(5, -2, 6)-col(2, 1, 0)}.</li></ol>
+      <div class="solution"><p>{m:p-a=col(3, -3, 6)}, and {m:col(3, -3, 6)*col(1, -1, 2)=col((-3)*2-6*(-1), 6*1-3*2, 3*(-1)-(-3)*1)=col(0, 0, 0)}. The vector product is the zero vector, so {m:P} is on {m:l}.</p><ul class="markscheme"><li><b>M1</b> for working out {m:(p-a)*d}, with {m:p-a=col(3, -3, 6)}</li><li><b>A1</b> for the zero vector {m:col(0, 0, 0)}, with a conclusion</li></ul></div>
     </div>
 
     <div class="q" data-answers="1 | 2 | -2" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
-      <p class="qtext"><b>(m)</b> [1 mark] The line is {m:r=a+lambda b}. Find the position vector of the point of {m:l} with {m:lambda=-1}. Type it in the grid.</p>
-      <ol class="ladder"><li>{m:a=col(2, 1, 0)} and {m:b=col(1, -1, 2)}.</li><li>{m:-b=col(-1, 1, -2)}.</li></ol>
+      <p class="qtext"><b>(m)</b> [1 mark] The line is {m:r=a+lambda d}. Find the position vector of the point of {m:l} with {m:lambda=-1}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:a=col(2, 1, 0)} and {m:d=col(1, -1, 2)}.</li><li>{m:-d=col(-1, 1, -2)}.</li></ol>
       <ul class="wrong">
         <li data-if="3 | 0 | 2">You used {m:lambda=1}. The question has {m:lambda=-1}, so subtract {m:b}.</li>
       </ul>
@@ -1196,8 +1199,8 @@
 
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(q)</b> [3 marks] Show that the plane containing {m:O}, {m:A} and {m:C} has equation {m:x-2y-2z=0}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>{m:a*c=col(5, -10, -10)} is a normal. Divide it by 5.</li><li>The plane passes through the origin, so {m:k=0}.</li></ol>
-      <div class="solution"><p>The normal is {m:a*c=5col(1, -2, -2)}, so the plane is {m:x-2y-2z=k}. It contains {m:O}, so {m:k=0}. Check {m:A}: {m:2-6+4=0}. Check {m:C}: {m:2+4-6=0}.</p><ul class="markscheme"><li><b>M1</b> for using {m:a*c} or a multiple of it as the normal</li><li><b>A1</b> for the normal {m:col(1, -2, -2)} and {m:k=0} because the plane contains {m:O}</li><li><b>B1</b> for checking that {m:A} and {m:C} satisfy {m:x-2y-2z=0}: {m:2-6+4=0} and {m:2+4-6=0}</li></ul></div>
+      <ol class="ladder"><li>{m:a*c=col(5, -10, -10)} is a normal. Divide it by 5.</li><li>The plane passes through the origin, so {m:h=0}.</li></ol>
+      <div class="solution"><p>The normal is {m:a*c=5col(1, -2, -2)}, so the plane is {m:x-2y-2z=h}. It contains {m:O}, so {m:h=0}. Check {m:A}: {m:2-6+4=0}. Check {m:C}: {m:2+4-6=0}.</p><ul class="markscheme"><li><b>M1</b> for using {m:a*c} or a multiple of it as the normal</li><li><b>A1</b> for the normal {m:col(1, -2, -2)} and {m:h=0} because the plane contains {m:O}</li><li><b>B1</b> for checking that {m:A} and {m:C} satisfy {m:x-2y-2z=0}: {m:2-6+4=0} and {m:2+4-6=0}</li></ul></div>
     </div>
   </div>
 </section>
@@ -1206,10 +1209,10 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why {m:a*b} is perpendicular to {m:a}.</b> Multiply out {m:(a*b)"."a} with {m:a=col(a_1, a_2, a_3)}. It is {m:a_1(a_2 b_3-a_3 b_2)+a_2(a_3 b_1-a_1 b_3)+a_3(a_1 b_2-a_2 b_1)}, which is six products. They cancel in pairs: {m:a_1 a_2 b_3} with {m:-a_2 a_1 b_3}, {m:-a_1 a_3 b_2} with {m:a_3 a_1 b_2}, and {m:-a_2 a_3 b_1} with {m:a_2 a_3 b_1}. So the scalar product is 0. The same happens for {m:b}.</li>
-      <li><b>Why {m:b*a=-(a*b)}.</b> Swapping {m:a} and {m:b} swaps two rows of the determinant, and swapping two rows of a determinant changes its sign.</li>
-      <li><b>Why the length is {m:abs(a)abs(b)sin theta}.</b> Multiply out {m:abs(a*b)^2} and {m:abs(a)^2 abs(b)^2-(a"."b)^2}. Both come to the same terms, so they are equal. Then {m:abs(a)^2 abs(b)^2-(a"."b)^2=abs(a)^2 abs(b)^2(1-cos^2 theta)=abs(a)^2 abs(b)^2 sin^2 theta}, and the square root gives the result, with {m:sin theta} never negative between {m:0deg} and {m:180deg}.</li>
+      <li><b>Why {m:b*a=-(a*b)}.</b> Look at the top entry. For {m:a*b} it is {m:a_2 b_3-a_3 b_2}. For {m:b*a} it is {m:b_2 a_3-b_3 a_2}, the same two products taken away the other way round, so it is minus the first. The same happens in the other two entries. For example, with {m:a=col(2, 1, 3)} and {m:b=col(1, 4, 2)}, the top entry of {m:a*b} is {m:1*2-3*4=-10} and the top entry of {m:b*a} is {m:4*3-2*1=10}.</li>
+      <li><b>Why the length is {m:abs(a)abs(b)sin theta}.</b> Multiply out {m:abs(a*b)^2} and {m:abs(a)^2 abs(b)^2-(a"."b)^2}. Both come to the same terms, so they are equal. For example, with {m:a=col(2, 1, 2)} and {m:b=col(2, 0, 1)}, {m:a*b=col(1, 2, -2)}, so {m:abs(a*b)^2=9}, and {m:abs(a)^2 abs(b)^2-(a"."b)^2=9*5-36=9}. Then {m:abs(a)^2 abs(b)^2-(a"."b)^2=abs(a)^2 abs(b)^2(1-cos^2 theta)=abs(a)^2 abs(b)^2 sin^2 theta}, and the square root gives the result, with {m:sin theta} never negative between {m:0deg} and {m:180deg}.</li>
       <li><b>Why the length is an area.</b> A parallelogram with sides {m:a} and {m:b} has a base {m:abs(a)} and a height {m:abs(b)sin theta}, which is the base times the height.</li>
-      <li><b>Why {m:(r-a)*b=0} is a line.</b> The vector product of two vectors has length {m:abs(r-a)abs(b)sin theta}, which is 0 only when {m:r-a} is 0, or {m:theta} is {m:0deg} or {m:180deg}. Then {m:r-a} is a multiple of {m:b}, and {m:r=a+lambda b}.</li>
+      <li><b>Why {m:(r-a)*d=0} is a line.</b> The vector product of two vectors has length {m:abs(r-a)abs(d)sin theta}, which is 0 only when {m:r-a} is 0, or {m:theta} is {m:0deg} or {m:180deg}. Then {m:r-a} is a multiple of {m:d}, and {m:r=a+lambda d}.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
@@ -1220,9 +1223,9 @@
       <li>Taking the angle from a sine without checking whether the scalar product says it is obtuse.</li>
       <li>Forgetting the half for the area of a triangle, or finding the area as a vector.</li>
       <li>Using the position vectors of {m:B} and {m:C} as the sides of a triangle {m:ABC}. The sides are {m:vec(AB)} and {m:vec(AC)}.</li>
-      <li>Forgetting that a normal can be divided by a common factor, and then finding {m:k} from the unsimplified normal for the equation of the simplified one.</li>
+      <li>Forgetting that a normal can be divided by a common factor, and then finding {m:h} from the unsimplified normal for the equation of the simplified one.</li>
       <li>Taking {m:n_1*n_2} as a point on the line where two planes meet. It is only a direction.</li>
-      <li>Writing the right-hand side of {m:(r-a)*b=0} as the number 0. It is the zero vector.</li>
+      <li>Writing the right-hand side of {m:(r-a)*d=0} as the number 0. It is the zero vector.</li>
       <li>Working with the calculator in radians. Check the mode.</li>
     </ul>
   </div>
@@ -1238,7 +1241,7 @@
       <li><label><input type="checkbox"> find the area of a parallelogram or a triangle in three dimensions from vectors or from three points</label></li>
       <li><label><input type="checkbox"> find a normal to a plane, and its equation, from three points or from the vector form</label></li>
       <li><label><input type="checkbox"> find the direction of the line where two planes meet, and a point on it</label></li>
-      <li><label><input type="checkbox"> write a line as {m:(r-a)*b=0}, and test whether a point is on it</label></li>
+      <li><label><input type="checkbox"> write a line as {m:(r-a)*d=0}, and test whether a point is on it</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
