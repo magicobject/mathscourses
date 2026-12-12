@@ -213,7 +213,7 @@
       <ol class="steps"><li>No successes means 9 failures: {m:P(X=0)=0.85^9=0.231617}, which is 0.2316.</li><li>One success: {m:nCr(9, 1)=9} orders, so {m:P(X=1)=9*0.15*0.85^8}.</li><li>{m:0.85^8=0.272491}, so {m:P(X=1)=9*0.15*0.272491=0.3679} to 4 decimal places.</li></ol>
       <p>One success is more likely than none, because there are 9 orders for it.</p>
     </div>
-    <p><b>On your calculator.</b> Choose the binomial probability function in the distribution menu (on many calculators it is labelled Binomial PD). On this page it is called the probability function, for short. It needs three numbers: the number of trials {m:n}, the probability {m:p} and the value {m:x}. Enter them in the order your calculator asks for them. For the first worked example, {m:n=8}, {m:p=0.35} and {m:x=3}: it shows 0.2785857&hellip;, the same as the formula. Write your working as:</p>
+    <p><b>On your calculator.</b> Choose the binomial probability function in the distribution menu. It needs three numbers: the value {m:x}, the number of trials {m:n} and the probability {m:p}. Read the labels on your screen and match each number to its label. For the first worked example, {m:x=3}, {m:n=8} and {m:p=0.35}: it shows 0.2785857&hellip;, the same as the formula. Write your working as:</p>
     <p>{m:X sim B(8, 0.35)}, {m:P(X=3)=0.2786} (4 d.p.)</p>
     <p>Use the formula when a question asks you to show the working, and to check that you have entered the right numbers.</p>
     <div class="worked faded">
@@ -243,7 +243,7 @@
         <li data-if="0.0021">You left out {m:nCr(10, 3)=120}, the number of orders.</li>
         <li data-if="0.0031">The powers are swapped. 0.25 is the probability of success, so it gets the power 3.</li>
       </ul>
-      <div class="solution"><p>{m:120*0.015625*0.133484=0.250282}, which is 0.2503. On a calculator: the probability function with {m:n=10}, {m:p=0.25} and {m:x=3}.</p></div>
+      <div class="solution"><p>{m:120*0.015625*0.133484=0.250282}, which is 0.2503. On a calculator: the binomial probability function with {m:x=3}, {m:n=10} and {m:p=0.25}.</p></div>
     </div>
     <div class="q" data-answers="0.1673" data-mode="value">
       <p class="qtext">{m:X sim B(11, 0.15)}. Find the probability of no successes, to 4 decimal places. Type the number only.</p>
@@ -272,7 +272,7 @@
     </div>
     <div class="q" data-answers="0.2128" data-mode="value">
       <p class="qtext">{m:X sim B(9, 0.45)}. Find {m:P(X=5)}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>Use the probability function with {m:n=9}, {m:p=0.45} and {m:x=5}, or the formula.</li><li>{m:nCr(9, 5)=126}, {m:0.45^5=0.018453} and {m:0.55^4=0.091506}.</li></ol>
+      <ol class="ladder"><li>Use the binomial probability function with {m:x=5}, {m:n=9} and {m:p=0.45}, or the formula.</li><li>{m:nCr(9, 5)=126}, {m:0.45^5=0.018453} and {m:0.55^4=0.091506}.</li></ol>
       <ul class="wrong">
         <li data-if="0.0017">You left out {m:nCr(9, 5)=126}.</li>
         <li data-if="0.26">The powers are swapped: 5 successes give {m:0.45^5}, and 4 failures give {m:0.55^4}.</li>
@@ -299,8 +299,8 @@
     <p>{m:P(X=0)=0.6^5=0.07776} and {m:P(X=1)=5*0.4*0.6^4=0.2592}.</p>
     <p>{m:P(X<=1)=0.07776+0.2592=0.33696}.</p>
     <figure class="figure-lg">{fig:binomial-five-trials}<figcaption>{m:X sim B(5, 0.4)}. {m:P(X<=1)} is the total height of the first two bars, at {m:x=0} and {m:x=1}.</figcaption></figure>
-    <p>A probability such as {m:P(X<=x)}, which adds up every value from 0 to {m:x}, is called a <em>cumulative probability</em>. With 30 trials, {m:P(X<=12)} would need 13 probabilities added. Your calculator does this in one step with its <b>binomial cumulative distribution function</b> (on many calculators it is labelled Binomial CD; on this page, the cumulative function). Enter the number of trials {m:n}, the probability {m:p} and the upper value {m:x}, in the order your calculator asks for them. Some calculators also ask for a lower value: for {m:P(X<=x)}, enter 0 as the lower value. It gives {m:P(X<=x)}. Check yours on the example above: {m:n=5}, {m:p=0.4}, lower value 0 (if it asks), upper value 1 shows 0.33696.</p>
-    <p><b>Less than.</b> {m:X} only takes whole numbers. So {m:X<6} means {m:X} is 5 or less: {m:P(X<6)=P(X<=5)}. The cumulative function only gives &ldquo;less than or equal to&rdquo;, so change a &ldquo;less than&rdquo; first.</p>
+    <p>A probability such as {m:P(X<=x)}, which adds up every value from 0 to {m:x}, is called a <em>cumulative probability</em>. With 30 trials, {m:P(X<=12)} would need 13 probabilities added. Your calculator does this in one step with its <b>binomial cumulative distribution function</b> (on this page, the binomial cumulative function). Enter the lower value (if your calculator asks for one), the upper value {m:x}, the number of trials {m:n} and the probability {m:p}, matching each number to its label. Some calculators also ask for a lower value: for {m:P(X<=x)}, enter 0 as the lower value. It gives {m:P(X<=x)}. Check yours on the example above: lower value 0 (if it asks), upper value 1, {m:n=5}, {m:p=0.4} shows 0.33696.</p>
+    <p><b>Less than.</b> {m:X} only takes whole numbers. So {m:X<6} means {m:X} is 5 or less: {m:P(X<6)=P(X<=5)}. The binomial cumulative function only gives &ldquo;less than or equal to&rdquo;, so change a &ldquo;less than&rdquo; first.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:P(X<=x)=P(X=0)+P(X=1)+"..."+P(X=x)}. Get it from the binomial cumulative distribution function with {m:n}, {m:p} and the upper value {m:x}.</p>
       <p>{m:P(X<x)=P(X<=x-1)}, because {m:X} is a whole number.</p>
@@ -321,7 +321,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>{m:X sim B(12, 0.25)}. Find {m:P(X<3)}, to 4 decimal places.</p>
-      <ol class="steps"><li>{m:P(X<3)=P(X<=k)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li><li>Use the cumulative function with {m:n=12} and {m:p=0.25}, up to your value of {m:k}: {m:P(X<3)=}<span class="blank" data-answers="0.3907">___</span> to 4 decimal places.</li></ol>
+      <ol class="steps"><li>{m:P(X<3)=P(X<=k)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li><li>Use the binomial cumulative function up to your value of {m:k}, with {m:n=12} and {m:p=0.25}: {m:P(X<3)=}<span class="blank" data-answers="0.3907">___</span> to 4 decimal places.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:P(X<3)=P(X<=2)=0.390675}, which is 0.3907.</p></details>
     </div>
   </div>
@@ -331,9 +331,9 @@
     <h2>Check your knowledge: cumulative probabilities</h2>
     <div class="q" data-answers="0.6405" data-mode="value">
       <p class="qtext">{m:X sim B(14, 0.35)}. Find {m:P(X<=5)}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>Use the cumulative function, not the probability function.</li><li>Enter {m:n=14}, {m:p=0.35} and the upper value 5.</li></ol>
+      <ol class="ladder"><li>Use the binomial cumulative function, not the binomial probability function.</li><li>Enter the upper value 5, {m:n=14} and {m:p=0.35}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.2178">That is {m:P(X=5)}. &ldquo;At most 5&rdquo; also counts 0 to 4: use the cumulative function.</li>
+        <li data-if="0.2178">That is {m:P(X=5)}. &ldquo;At most 5&rdquo; also counts 0 to 4: use the binomial cumulative function.</li>
         <li data-if="0.4227">That is {m:P(X<=4)}. The value 5 is included in {m:X<=5}.</li>
       </ul>
       <div class="solution"><p>{m:P(X<=5)=0.640506}, which is 0.6405.</p></div>
@@ -357,9 +357,9 @@
     </div>
     <div class="q" data-answers="0.1795" data-mode="value">
       <p class="qtext">{m:X sim B(30, 0.2)}. Find the probability of exactly 6 successes, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>&ldquo;Exactly&rdquo; needs the probability function, not the cumulative one.</li><li>Enter {m:n=30}, {m:p=0.2} and {m:x=6}.</li></ol>
+      <ol class="ladder"><li>&ldquo;Exactly&rdquo; needs the binomial probability function, not the cumulative one.</li><li>Enter {m:x=6}, {m:n=30} and {m:p=0.2}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.607">That is {m:P(X<=6)}, from the cumulative function. &ldquo;Exactly 6&rdquo; is {m:P(X=6)}.</li>
+        <li data-if="0.607">That is {m:P(X<=6)}, from the binomial cumulative function. &ldquo;Exactly 6&rdquo; is {m:P(X=6)}.</li>
       </ul>
       <div class="solution"><p>{m:P(X=6)=0.179457}, which is 0.1795.</p></div>
     </div>
@@ -386,7 +386,7 @@
       <ol class="ladder"><li>{m:X}, the number of faulty bulbs, has {m:X sim B(40, 0.04)}.</li><li>&ldquo;At most 2&rdquo; is {m:X<=2}.</li></ol>
       <ul class="wrong">
         <li data-if="0.521">That is {m:P(X<=1)}, fewer than 2. &ldquo;At most 2&rdquo; includes 2.</li>
-        <li data-if="0.2646">That is {m:P(X=2)}, exactly 2. Use the cumulative function.</li>
+        <li data-if="0.2646">That is {m:P(X=2)}, exactly 2. Use the binomial cumulative function.</li>
       </ul>
       <div class="solution"><p>{m:X sim B(40, 0.04)}, {m:P(X<=2)=0.785535}, which is 0.7855.</p></div>
     </div>
@@ -396,13 +396,13 @@
 <section>
   <div class="wrap narrow">
     <h2>4. At least x, and more than x</h2>
-    <p>The cumulative function only gives {m:P(X<=x)}. For &ldquo;at least&rdquo; and &ldquo;more than&rdquo;, use the <em>complement</em>: the outcomes that are left over.</p>
+    <p>The binomial cumulative function only gives {m:P(X<=x)}. For &ldquo;at least&rdquo; and &ldquo;more than&rdquo;, use the <em>complement</em>: the outcomes that are left over.</p>
     <p><b>An example first.</b> Go back to {m:X sim B(5, 0.4)}. &ldquo;At least 2&rdquo; is {m:X>=2}: the values 2, 3, 4 and 5. Every other value, 0 or 1, is in {m:X<=1}. The two lists cover every value once, and all the probabilities add up to 1. So</p>
     <p>{m:P(X>=2)=1-P(X<=1)=1-0.33696=0.66304}.</p>
     <p>Notice that the complement of {m:X>=2} ends at 1, not 2. Ending it at 2 is a common slip.</p>
     <table class="data">
       <caption>From words to the calculator, for a count of 5</caption>
-      <thead><tr><th scope="col">In words</th><th scope="col">In symbols</th><th scope="col">From the cumulative function</th></tr></thead>
+      <thead><tr><th scope="col">In words</th><th scope="col">In symbols</th><th scope="col">From the binomial cumulative function</th></tr></thead>
       <tbody>
         <tr><th scope="row">at most 5</th><td>{m:X<=5}</td><td>{m:P(X<=5)}</td></tr>
         <tr><th scope="row">fewer than 5</th><td>{m:X<=4}</td><td>{m:P(X<=4)}</td></tr>
@@ -429,7 +429,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>{m:X sim B(18, 0.4)}. Find {m:P(X>=10)}, to 4 decimal places.</p>
-      <ol class="steps"><li>{m:P(X>=10)=1-P(X<=k)}, where {m:k=}<span class="blank" data-answers="9">___</span>.</li><li>The cumulative function with {m:n=18}, {m:p=0.4}, up to {m:k}, gives 0.865286. So {m:P(X>=10)=}<span class="blank" data-answers="0.1347">___</span> to 4 decimal places.</li></ol>
+      <ol class="steps"><li>{m:P(X>=10)=1-P(X<=k)}, where {m:k=}<span class="blank" data-answers="9">___</span>.</li><li>The binomial cumulative function up to {m:k}, with {m:n=18}, {m:p=0.4}, gives 0.865286. So {m:P(X>=10)=}<span class="blank" data-answers="0.1347">___</span> to 4 decimal places.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:k=9}, and {m:1-0.865286=0.134714}, which is 0.1347.</p></details>
     </div>
   </div>
@@ -507,13 +507,13 @@
   <div class="wrap narrow">
     <h2>5. Between two values</h2>
     <p><b>An example first.</b> For {m:X sim B(5, 0.4)}, what is {m:P(2<=X<=3)}? The values 0 to 3 are in {m:P(X<=3)}. Take away the values 0 and 1, which are {m:P(X<=1)}. What is left is 2 and 3:</p>
-    <p>The cumulative function with {m:n=5}, {m:p=0.4}, up to 3 gives {m:P(X<=3)=0.91296}, and {m:P(X<=1)=0.33696} from lesson 3. So</p>
+    <p>The binomial cumulative function up to 3, with {m:n=5}, {m:p=0.4}, gives {m:P(X<=3)=0.91296}, and {m:P(X<=1)=0.33696} from lesson 3. So</p>
     <p>{m:P(2<=X<=3)=P(X<=3)-P(X<=1)=0.91296-0.33696=0.576}.</p>
-    <p>Check with the probability function: {m:P(X=2)+P(X=3)=0.3456+0.2304=0.576}.</p>
+    <p>Check with the binomial probability function: {m:P(X=2)+P(X=3)=0.3456+0.2304=0.576}.</p>
     <p>The value you take away ends one below the lower value: to keep 2, take away up to 1. For a strict inequality, change it to &ldquo;less than or equal to&rdquo; first: {m:3<X} means {m:X>=4}, and {m:X<9} means {m:X<=8}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:P(a<=X<=b)=P(X<=b)-P(X<=a-1)}.</p>
-      <p>Some calculators&rsquo; cumulative function asks for a lower and an upper value: then you can enter {m:a} and {m:b} directly. The subtraction works on every calculator, and it shows your method.</p>
+      <p>Some calculators&rsquo; binomial cumulative function asks for a lower and an upper value: then you can enter {m:a} and {m:b} directly. The subtraction works on every calculator, and it shows your method.</p>
     </div>
     <div class="worked">
       <h3>Worked example: between, inclusive</h3>
@@ -530,7 +530,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>{m:X sim B(24, 0.45)}. Find {m:P(9<=X<=14)}, to 4 decimal places.</p>
-      <ol class="steps"><li>{m:P(9<=X<=14)=P(X<=14)-P(X<=k)}, where {m:k=}<span class="blank" data-answers="8">___</span>.</li><li>The cumulative function with {m:n=24}, {m:p=0.45} gives 0.935231 up to 14, and 0.173003 up to {m:k}. So the answer is <span class="blank" data-answers="0.7622">___</span> to 4 decimal places.</li></ol>
+      <ol class="steps"><li>{m:P(9<=X<=14)=P(X<=14)-P(X<=k)}, where {m:k=}<span class="blank" data-answers="8">___</span>.</li><li>The binomial cumulative function up to 14, with {m:n=24}, {m:p=0.45}, gives 0.935231, and up to {m:k} it gives 0.173003. So the answer is <span class="blank" data-answers="0.7622">___</span> to 4 decimal places.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:k=8}, one below 9. {m:0.935231-0.173003=0.762228}, which is 0.7622.</p></details>
     </div>
   </div>
@@ -607,7 +607,7 @@
       <h3>Worked example: the mean, and more than the mean</h3>
       <p>{m:X sim B(10, 0.4)}. Find the mean of {m:X}, and the probability that {m:X} is more than its mean, to 4 decimal places.</p>
       <ol class="steps"><li>{m:mu=np=10*0.4=4}.</li><li>More than 4 is {m:X>=5}, so {m:P(X>4)=1-P(X<=4)}.</li><li>{m:P(X<=4)=0.633103}, so {m:P(X>4)=1-0.633103=0.366897}.</li></ol>
-      <p>So the mean is 4, and {m:P(X>4)=0.3669} to 4 decimal places. {m:X} is more than its mean less than half the time here, because {m:P(X=4)} is a big share in the middle: the probability function with {m:n=10}, {m:p=0.4}, {m:x=4} gives 0.2508.</p>
+      <p>So the mean is 4, and {m:P(X>4)=0.3669} to 4 decimal places. {m:X} is more than its mean less than half the time here, because {m:P(X=4)} is a big share in the middle: the binomial probability function with {m:x=4}, {m:n=10}, {m:p=0.4} gives 0.2508.</p>
     </div>
     <figure class="figure-lg">{fig:binomial-ten-trials}<figcaption>{m:X sim B(10, 0.4)}. If the bars were weights on a ruler, the ruler would balance at the mean, {m:mu=4}: that is what a mean is. Here the bar at 4 is also the tallest.</figcaption></figure>
     <div class="worked">
@@ -619,7 +619,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>{m:X sim B(36, 0.25)}. Find the mean, and the probability that {m:X} is at most its mean, to 4 decimal places.</p>
-      <ol class="steps"><li>{m:mu=36*0.25=}<span class="blank" data-answers="9">___</span>.</li><li>Use the cumulative function, up to the mean: the probability is <span class="blank" data-answers="0.5883">___</span> to 4 decimal places.</li></ol>
+      <ol class="steps"><li>{m:mu=36*0.25=}<span class="blank" data-answers="9">___</span>.</li><li>Use the binomial cumulative function, up to the mean: the probability is <span class="blank" data-answers="0.5883">___</span> to 4 decimal places.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:mu=9} and {m:P(X<=9)=0.588318}, which is 0.5883.</p></details>
     </div>
   </div>
@@ -705,7 +705,7 @@
     <div class="worked">
       <h3>Worked example: trying values on the calculator</h3>
       <p>{m:X sim B(n, 0.35)}. Find the smallest {m:n} for which {m:P(X>=2)>0.9}.</p>
-      <ol class="steps"><li>{m:P(X>=2)=1-P(X<=1)}. There is no neat equation for {m:n}, so try values with the cumulative function.</li><li>{m:n=9}: {m:P(X<=1)=0.121085}, so {m:P(X>=2)=0.878915}, which is not more than 0.9.</li><li>{m:n=10}: {m:P(X<=1)=0.085954}, so {m:P(X>=2)=0.914046}, which is more than 0.9.</li></ol>
+      <ol class="steps"><li>{m:P(X>=2)=1-P(X<=1)}. There is no neat equation for {m:n}, so try values with the binomial cumulative function.</li><li>{m:n=9}: {m:P(X<=1)=0.121085}, so {m:P(X>=2)=0.878915}, which is not more than 0.9.</li><li>{m:n=10}: {m:P(X<=1)=0.085954}, so {m:P(X>=2)=0.914046}, which is more than 0.9.</li></ol>
       <p>So the smallest {m:n} is 10. More trials give more chances of 2 or more successes, so {m:P(X>=2)} only gets bigger as {m:n} grows: once it passes 0.9 it stays above. Show the values either side of the answer, as here, so a reader can see that 9 trials are not enough and 10 are.</p>
     </div>
     <div class="worked faded">
@@ -753,7 +753,7 @@
     </div>
     <div class="q" data-answers="14" data-mode="value">
       <p class="qtext">{m:X sim B(n, 0.3)}. Find the smallest {m:n} for which {m:P(X>=2)>0.95}, as a whole number. Type the number only.</p>
-      <ol class="ladder"><li>{m:P(X>=2)=1-P(X<=1)}. Try values of {m:n} with the cumulative function.</li><li>Try {m:n=13} and {m:n=14}.</li></ol>
+      <ol class="ladder"><li>{m:P(X>=2)=1-P(X<=1)}. Try values of {m:n} with the binomial cumulative function.</li><li>Try {m:n=13} and {m:n=14}.</li></ol>
       <ul class="wrong">
         <li data-if="13">With {m:n=13}, {m:P(X>=2)=0.9363}, which is not more than 0.95.</li>
       </ul>
@@ -825,7 +825,7 @@
       <p class="qtext"><b>Ana says:</b> {m:X sim B(12, 0.45)}, so {m:P(X>6)=1-P(X<=5)}. What went wrong?</p>
       <ul class="options">
         <li data-correct>More than 6 does not include 6, so the values left over are 0 to 6: it is one minus the probability of at most 6</li>
-        <li data-why="The complement is the right idea, since the cumulative function only gives at most. The slip is where it ends.">She should not use the complement at all</li>
+        <li data-why="The complement is the right idea, since the binomial cumulative function only gives at most. The slip is where it ends.">She should not use the complement at all</li>
         <li data-why="Taking away from 1 is right: all the probabilities add up to 1.">She should take it away from 12, not from 1</li>
       </ul>
       <ol class="ladder"><li>Which whole numbers are more than 6? Which are left?</li><li>The values left are 0 up to 6, and 6 is one of them.</li></ol>
@@ -865,8 +865,8 @@
       <p class="qtext"><b>Eve says:</b> {m:X sim B(11, 0.6)}, so {m:P(X<5)=P(X<=5)}. What went wrong?</p>
       <ul class="options">
         <li data-correct>X less than 5 does not include 5, so it is the probability that X is at most 4</li>
-        <li data-why="Less than 5 is a cumulative probability, so the cumulative function is the right tool. The slip is the upper value.">She should have used the probability function</li>
-        <li data-why="Less than 5 is not a complement: it is the values 0 to 4, which the cumulative function gives directly.">It should be one minus the probability that X is at most 5</li>
+        <li data-why="Less than 5 is a cumulative probability, so the binomial cumulative function is the right tool. The slip is the upper value.">She should have used the binomial probability function</li>
+        <li data-why="Less than 5 is not a complement: it is the values 0 to 4, which the binomial cumulative function gives directly.">It should be one minus the probability that X is at most 5</li>
       </ul>
       <ol class="ladder"><li>Which whole numbers are less than 5?</li><li>0, 1, 2, 3 and 4.</li></ol>
       <div class="solution"><p>{m:P(X<5)=P(X<=4)=0.0994} to 4 decimal places, not {m:P(X<=5)=0.2465}.</p></div>
@@ -878,8 +878,8 @@
         <li data-why="The mean is right: 20 times 0.35 is 7. The slip is what he says follows from it.">The mean is not 7</li>
         <li data-why="At most 7 includes 7. The slip is expecting one half.">He should have used X less than 7</li>
       </ul>
-      <ol class="ladder"><li>Work out {m:P(X<=7)} with the cumulative function.</li><li>Is it close to 0.5?</li></ol>
-      <div class="solution"><p>The cumulative function with {m:n=20}, {m:p=0.35}, up to 7 gives {m:P(X<=7)=0.6010} to 4 decimal places, well above one half. The bar at 7 itself holds 0.1844 of the probability.</p></div>
+      <ol class="ladder"><li>Work out {m:P(X<=7)} with the binomial cumulative function.</li><li>Is it close to 0.5?</li></ol>
+      <div class="solution"><p>The binomial cumulative function up to 7, with {m:n=20}, {m:p=0.35}, gives {m:P(X<=7)=0.6010} to 4 decimal places, well above one half. The bar at 7 itself holds 0.1844 of the probability.</p></div>
     </div>
   </div>
 </section>
@@ -889,7 +889,7 @@
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="0.2457" data-mode="value">
       <p class="qtext">{m:X sim B(13, 0.2)}. Find {m:P(X=3)}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>Exactly 3: the probability function, or the formula.</li><li>{m:nCr(13, 3)=286}.</li></ol>
+      <ol class="ladder"><li>Exactly 3: the binomial probability function, or the formula.</li><li>{m:nCr(13, 3)=286}.</li></ol>
       <ul class="wrong">
         <li data-if="0.0009">You left out {m:nCr(13, 3)=286}, the number of orders.</li>
       </ul>
@@ -992,7 +992,7 @@
       </ul>
       <div class="solution">
         <p>{m:P(X=18)=nCr(20, 18)*0.85^18*0.15^2=0.229338}, which is 0.2293.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:nCr(20, 18)*0.85^18*0.15^2}, or the probability function with {m:n=20}, {m:p=0.85}</li><li><b>A1</b> for 0.2293</li></ul>
+        <ul class="markscheme"><li><b>M1</b> for {m:nCr(20, 18)*0.85^18*0.15^2}, or the binomial probability function with {m:x=18}, {m:n=20}, {m:p=0.85}</li><li><b>A1</b> for 0.2293</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.6477" data-mode="value" data-marks="3">
@@ -1118,7 +1118,7 @@
     <ul class="tick traps">
       <li>Leaving out {m:nCr(n, x)}, so only one order is counted.</li>
       <li>Swapping the powers: {m:p} goes with the number of successes.</li>
-      <li>Using the probability function for &ldquo;at most&rdquo;, or the cumulative function for &ldquo;exactly&rdquo;.</li>
+      <li>Using the binomial probability function for &ldquo;at most&rdquo;, or the binomial cumulative function for &ldquo;exactly&rdquo;.</li>
       <li>Writing {m:P(X>=x)=1-P(X<=x)}. The complement of {m:X>=x} is {m:X<=x-1}.</li>
       <li>Taking away {m:P(X<=a)} for {m:P(a<=X<=b)}. Take away {m:P(X<=a-1)}.</li>
       <li>Treating &ldquo;less than&rdquo; or &ldquo;more than&rdquo; as if the end value were included.</li>
@@ -1135,7 +1135,7 @@
     <ul class="checklist" data-checklist="binomial">
       <li><label><input type="checkbox"> say when a binomial model fits, and write {m:X sim B(n, p)}</label></li>
       <li><label><input type="checkbox"> find {m:P(X=x)} from the formula with {m:nCr(n, x)}, and with my calculator</label></li>
-      <li><label><input type="checkbox"> find {m:P(X<=x)} and {m:P(X<x)} with the cumulative function</label></li>
+      <li><label><input type="checkbox"> find {m:P(X<=x)} and {m:P(X<x)} with the binomial cumulative function</label></li>
       <li><label><input type="checkbox"> find {m:P(X>=x)} and {m:P(X>x)} with the complement</label></li>
       <li><label><input type="checkbox"> find the probability that {m:X} is between two values</label></li>
       <li><label><input type="checkbox"> find the mean {m:np}, and {m:n} or {m:p} from the mean</label></li>

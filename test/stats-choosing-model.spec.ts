@@ -28,7 +28,7 @@ const AT_MOST = '.q[data-answers="0.2192;0.2206"]';
 const MORE_THAN = '.q[data-answers="0.1108;0.1112"]';
 const EXACT = '.q[data-answers="0.1881"]';
 const LOCK_CODE = '.q[data-answers="0.31"]';
-const NO_FROST = '.q[data-answers="16"]';
+const NO_FROST = '.q[data-answers="16"]:has-text("air frost")';
 const NORMAL = '.q[data-answers="0.0729;0.0735"]';
 
 async function answer(page: Page, selector: string, typed: string) {
@@ -43,7 +43,7 @@ test.describe('the choosing a distribution page marks answers as it promises', (
 
   test('the answer to 4 decimal places is marked right, and a value rounded differently is not', async ({ page }) => {
     await expect(await answer(page, AT_MOST, '0.219')).not.toHaveClass(/q-correct/);
-    await expect(await answer(page, AT_MOST, '0.21920')).not.toHaveClass(/q-correct/);
+    await expect(await answer(page, AT_MOST, '0.219196')).not.toHaveClass(/q-correct/);
     await expect(await answer(page, AT_MOST, '0.2192')).toHaveClass(/q-correct/);
   });
 
@@ -182,7 +182,7 @@ test.describe('the figures and the notation are drawn', () => {
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
     await expect(page).toHaveURL(/#s-1-three-models-and-how-to-choose$/);
     await expect(page.locator('#s-1-three-models-and-how-to-choose')).toBeVisible();
-    await page.locator('a[href="#s-why-it-works"]').click();
+    await page.locator('a[href="#s-why-it-works"]:not(.toc a)').first().click();
     await expect(page.locator('#s-why-it-works')).toBeVisible();
   });
 

@@ -623,3 +623,10 @@ test('exam question 3(b): the numbers in its solution and mark scheme are worked
   // the smallest sample in part (a) is 28: with 28 seedlings, 9.5 is just significant
   assert.ok(9.5 >= 9 + z95 * sd);
 });
+
+test('the prerequisite box links both topics the page builds on', () => {
+  const box = SOURCE.slice(SOURCE.indexOf('This page builds on two topics'), SOURCE.indexOf('</div>', SOURCE.indexOf('This page builds on two topics')));
+  assert.match(box, /<a href="hypothesis-binomial.html">Hypothesis tests with the binomial<\/a>/);
+  assert.match(box, /<a href="normal.html">The normal distribution<\/a>/);
+  assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'normal.html'), 'utf8').length > 0);
+});

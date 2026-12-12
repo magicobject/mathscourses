@@ -427,7 +427,7 @@ test('the numbers in the lesson text are right', () => {
   // lesson 6: the means quoted in the text
   exactly(binomial(5, 0.4).eq(5), 0.01024);
   exactly(1 - 0.8 ** 3, 0.488);
-  for (const shown of ['{m:P(X=5)=0.4^5=0.01024}', '{m:1-0.8^3=1-0.512=0.488}', 'upper value 1 shows 0.33696']) assert.ok(page.includes(shown), shown);
+  for (const shown of ['{m:P(X=5)=0.4^5=0.01024}', '{m:1-0.8^3=1-0.512=0.488}', 'upper value 1, {m:n=5}, {m:p=0.4} shows 0.33696']) assert.ok(page.includes(shown), shown);
   exactly(30 * 0.2, 6);
   exactly(12 * 0.35, 4.2);
   assert.ok(page.includes('{m:30*0.2=6}') && page.includes('{m:12*0.35=4.2}'));
@@ -625,4 +625,27 @@ test('the page teaches calculator first, defines its notation, links only the A-
   assert.doesNotMatch(SOURCE, /\b(just|simply|easy|easily|obviously|clearly)\b/i);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
+});
+
+test('the calculator functions use the book-wide names and input order: x, n, p; then lower (if asked), upper, n, p', () => {
+  // the same wording as The normal approximation and Choosing a model; no make-specific labels
+  assert.doesNotMatch(SOURCE, /Binomial [PC]D/);
+  assert.doesNotMatch(SOURCE, /(?<!binomial) (probability|cumulative) function/, 'every short name says "binomial"');
+  const inputLists = [...SOURCE.matchAll(/binomial (probability|cumulative) function((?: up to [^,]+,)? with \{m:[a-z]=[^}]*\}(?:,? (?:and )?\{m:[a-z]=[^}]*\})*)/g)];
+  assert.ok(inputLists.length >= 9, `found ${inputLists.length} worked calculator inputs`);
+  for (const [whole, kind, inputs] of inputLists) {
+    const names = [...inputs.matchAll(/\{m:([a-z])=/g)].map((found) => found[1]).join('');
+    assert.equal(names, kind === 'probability' ? 'xnp' : 'np', whole);
+    if (kind === 'cumulative') assert.match(inputs, /^ up to /, `the upper value comes before n and p: ${whole}`);
+  }
+  // the "Enter ..." rungs follow the same order
+  const enterLists = [...SOURCE.matchAll(/Enter ([^<]*?\{m:n=[^<]*?)\.(?!\d)/g)].map((found) => found[1]);
+  assert.ok(enterLists.length >= 2, `found ${enterLists.length} Enter lists`);
+  for (const inputs of enterLists) {
+    const names = [...inputs.matchAll(/\{m:([a-z])=/g)].map((found) => found[1]).join('');
+    if (names === 'np') assert.match(inputs, /^the upper value \d+, \{m:n=/, inputs);
+    else assert.equal(names, 'xnp', inputs);
+  }
+  assert.match(SOURCE, /the value \{m:x\}, the number of trials \{m:n\} and the probability \{m:p\}/);
+  assert.match(SOURCE, /the lower value \(if your calculator asks for one\), the upper value \{m:x\}, the number of trials \{m:n\} and the probability \{m:p\}/);
 });
