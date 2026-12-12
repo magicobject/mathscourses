@@ -123,7 +123,7 @@ const TYPED = [
   // warm-up and recap
   { find: 'fair 12-sided dice', value: () => q(cards(12, (c) => 12 % c === 0).length, 12), wrongs: { '6/12': () => q(6, 12), '5/12': () => q(cards(12, (c) => 12 % c === 0 && c !== 1).length, 12), '4/12': () => q(cards(12, (c) => 12 % c === 0 && c !== 1 && c !== 12).length, 12) } },
   { find: 'lands on green with probability 0.4', value: () => P('0.4').times('0.4'), wrongs: { 0.8: () => P('0.4').plus('0.4') } },
-  { find: '23 play chess', value: () => q(50).minus(sum(q(23).minus(8), 8, q(17).minus(8))), wrongs: { 10: () => q(50 - 23 - 17) } },
+  { find: '27 play chess', value: () => q(60).minus(sum(q(27).minus(7), 7, q(19).minus(7))), wrongs: { 14: () => q(60 - 27 - 19) } },
   { find: 'Work out {m:0.65*0.4}', value: () => P('0.65').times('0.4'), wrongs: { 2.6: () => P('6.5').times('0.4') } },
   { find: 'frac(5, 12)+frac(1, 4)', value: () => q(5, 12).plus(q(1, 4)), wrongs: { '8/12': () => q(8, 12), '6/16': () => q(5 + 1, 12 + 4), '3/8': () => q(6, 16) } },
   // lesson 1
@@ -136,7 +136,8 @@ const TYPED = [
   { find: '{m:P(B)=0.42}', value: () => sum('0.7', '0.42').minus('0.85'), wrongs: { 1.12: () => sum('0.7', '0.42'), 0.15: () => P('0.85').minus('0.7') } },
   { find: 'school fair', value: () => sum('0.34', '0.15').minus('0.06'), wrongs: { 0.49: () => sum('0.34', '0.15'), 0.37: () => sum('0.34', '0.15').minus('0.12') } },
   { find: '{m:P(A union B)=0.81}', value: () => P('0.81').minus('0.47').plus('0.2'), wrongs: { 0.34: () => P('0.81').minus('0.47'), 0.14: () => P('0.81').minus('0.47').minus('0.2') } },
-  { find: 'visitors to a museum', value: () => q(46 + 29 - 17, 80), wrongs: { '58/80': () => q(58, 80), '75/80': () => q(46 + 29, 80), '15/16': () => q(75, 80) } },
+  { find: 'Sam works out', value: () => sum('0.24', '0.17', '0.32'), wrongs: { 0.9: () => sum('0.24', '0.17').plus(sum('0.17', '0.32')), 0.56: () => sum('0.24', '0.32') } },
+  { find: 'visitors to a museum', value: () => q(37 + 29 - 14, 72), wrongs: { '52/72': () => q(52, 72), '26/36': () => q(52, 72), '66/72': () => q(37 + 29, 72), '11/12': () => q(66, 72) } },
   // lesson 3
   { find: '{m:P(B)=0.46}', value: () => sum('0.31', '0.46'), wrongs: { 0.1426: () => P('0.31').times('0.46') } },
   { find: '{m:P(C)=0.13}', value: () => one.minus(sum('0.2', '0.35', '0.13')), wrongs: { 0.68: () => sum('0.2', '0.35', '0.13') } },
@@ -154,7 +155,7 @@ const TYPED = [
   // lesson 6
   { find: 'fits its cap', value: () => P('0.95').times('0.92'), wrongs: { 0.004: () => P('0.05').times('0.08'), 1.87: () => sum('0.95', '0.92') } },
   { find: 'biased coin, which lands heads', value: () => q(1, 6).times(one.minus('0.3')).plus(q(5, 6).times('0.3')), wrongs: { '22/60': () => q(22, 60), '1/20': () => q(1, 6).times('0.3'), '3/60': () => q(3, 60), '7/60': () => q(1, 6).times('0.7') } },
-  { find: 'three alarms', value: () => one.minus(P('0.1').pow(3)), wrongs: { 0.729: () => P('0.9').pow(3), 0.001: () => P('0.1').pow(3) } },
+  { find: 'picks a digit from 0 to 9', value: () => one.minus(q(9, 10).pow(3)), wrongs: { 0.729: () => q(9, 10).pow(3), 0.3: () => sum(q(1, 10), q(1, 10), q(1, 10)), 0.001: () => q(1, 10).pow(3) } },
   { find: '{m:P(A)=0.2} and {m:P(B)=0.65}', value: () => P('0.2').times('0.35').plus(P('0.8').times('0.65')), wrongs: { 0.13: () => P('0.2').times('0.65'), 0.72: () => sum('0.2', '0.65').minus(P('0.2').times('0.65')) } },
   { find: '4 green and 6 yellow', value: () => q(4, 10).times(q(6, 10)).times(2), wrongs: { '48/100': () => q(48, 100), '24/50': () => q(24, 50), '24/100': () => q(4, 10).times(q(6, 10)), '6/25': () => q(24, 100) } },
   // lesson 7
@@ -163,23 +164,23 @@ const TYPED = [
   { find: 'finish a puzzle', value: () => one.minus('0.18').minus('0.49'), wrongs: { 0.67: () => sum('0.18', '0.49') } },
   { find: 'delivery van', value: () => P('0.65').times('0.35').times(2), wrongs: { 0.2275: () => P('0.65').times('0.35'), 0.4225: () => P('0.65').pow(2) } },
   // flip it: p solves 0.25 + p - 0.25p = 0.7
-  { find: '{m:P(A)=0.25} and {m:P(A union B)=0.7}', value: () => P('0.7').minus('0.25').over(one.minus('0.25')), wrongs: { 0.45: () => P('0.7').minus('0.25') } },
-  { find: '{m:P(A intersect B)=0.12}', value: () => P('0.12').over('0.15'), wrongs: { 0.018: () => P('0.12').times('0.15'), 0.03: () => P('0.15').minus('0.12') } },
+  { find: '{m:P(A)=0.45} and {m:P(A union B)=0.78}', value: () => P('0.78').minus('0.45').over(one.minus('0.45')), wrongs: { 0.33: () => P('0.78').minus('0.45') } },
+  { find: "{m:P(A intersect B')=0.11}", value: () => P('0.11').over(one.minus('0.8')), wrongs: { 0.1375: () => P('0.11').over('0.8'), 0.022: () => P('0.11').times(one.minus('0.8')) } },
   { find: 'marked {m:y}', value: () => one.minus(sum('0.15', '0.25', '0.32')), wrongs: { 0.72: () => sum('0.15', '0.25', '0.32') } },
   { find: 'twice as likely as {m:B}', value: () => P('0.69').over(3), wrongs: { 0.345: () => P('0.69').over(2), 0.46: () => P('0.69').over(3).times(2) } },
   { find: 'independent and equally likely', value: () => sum('0.3', '0.3').minus('0.09'), wrongs: { 0.6: () => sum('0.3', '0.3'), 0.045: () => P('0.09').over(2) } },
   // mixed review
   { find: '{m:P(A union B)=0.62}', value: () => P('0.42').minus(sum('0.42', '0.33').minus('0.62')), wrongs: { 0.13: () => sum('0.42', '0.33').minus('0.62'), 0.58: () => one.minus('0.42') } },
   { find: 'fair 8-sided dice', value: () => one.minus(q(6, 8).pow(2)), wrongs: { '28/64': () => q(64 - 36, 64), '1/2': () => q(2, 8).plus(q(2, 8)), '4/8': () => q(1, 2), '32/64': () => q(1, 2), '1/16': () => q(2, 8).pow(2), '4/64': () => q(1, 16) } },
-  { find: "{m:P(B')=0.35}", value: () => P('0.8').times(one.minus('0.35')), wrongs: { 0.28: () => P('0.8').times('0.35') } },
+  { find: "{m:P(B')=0.35}", value: () => P('0.9').times(one.minus('0.35')), wrongs: { 0.315: () => P('0.9').times('0.35') } },
   { find: '{m:P(A)=0.15} and {m:P(B)=0.3}', value: () => one.minus('0.15').times(one.minus('0.3')), wrongs: { 0.045: () => P('0.15').times('0.3'), 0.55: () => one.minus('0.15').minus('0.3') } },
-  { find: '40 cards numbered 1 to 40', value: () => unionOfCards(40, (c) => c % 6 === 0, (c) => c > 30), wrongs: { '15/40': () => q(15, 40), '16/40': () => q(cards(40, (c) => c % 6 === 0).length + cards(40, (c) => c > 30).length, 40), '2/5': () => q(16, 40) } },
-  { find: 'red, blue, green or white', value: () => one.minus('0.15').minus('0.25').over(3), wrongs: { 0.3: () => P('0.6').over(2), 0.4: () => P('0.6').over(3).times(2) } },
+  { find: '40 cards numbered 1 to 40', value: () => q(cards(40, (c) => c % 6 === 0 && c <= 30).length, 40), wrongs: { '5/40': () => q(5, 40), '6/40': () => q(cards(40, (c) => c % 6 === 0).length, 40), '3/20': () => q(6, 40), '1/40': () => q(cards(40, (c) => c % 6 === 0 && c > 30).length, 40) } },
+  { find: 'red, blue, green or white', value: () => one.minus('0.2').minus('0.32').over(4), wrongs: { 0.16: () => one.minus('0.2').minus('0.32').over(3), 0.36: () => one.minus('0.2').minus('0.32').over(4).times(3) } },
   // exam style
   { find: '[2 marks] Find {m:P(A intersect B)}', value: () => sum('0.4', '0.35').minus('0.61'), wrongs: { 0.75: () => sum('0.4', '0.35') } },
   { find: "Find {m:P(A union B')}", value: () => one.minus(P('0.35').minus('0.14')), wrongs: { 0.21: () => P('0.35').minus('0.14'), 1.05: () => P('0.4').plus(one.minus('0.35')) } },
   { find: 'Find {m:P(M union N)}', value: () => q(90 + 100 - 56, 200), wrongs: { 0.95: () => q(190, 200) } },
-  { find: 'fails exactly one', value: () => P('0.92').times('0.15').plus(P('0.08').times('0.85')), wrongs: { 0.138: () => P('0.92').times('0.15'), 0.218: () => one.minus(P('0.92').times('0.85')) } },
+  { find: 'fails exactly one', value: () => P('0.92').times('0.15').plus(P('0.08').times('0.85')), wrongs: { 0.138: () => P('0.92').times('0.15'), 0.012: () => P('0.08').times('0.15') } },
   { find: 'fails at least one', value: () => one.minus(P('0.92').times('0.85')), wrongs: { 0.782: () => P('0.92').times('0.85'), 0.23: () => sum('0.08', '0.15') } },
   { find: 'mutually exclusive and {m:P(A union B)=0.76}', value: () => P('0.76').minus('0.3'), wrongs: { 1.06: () => sum('0.76', '0.3') } },
   { find: 'independent and {m:P(A union B)=0.825}', value: () => P('0.825').minus('0.3').over(one.minus('0.3')), wrongs: { 0.525: () => P('0.825').minus('0.3') } },
@@ -269,8 +270,8 @@ test('every key is accepted by the checker, and a decimal key refuses a differen
   assert.ok(!matches('0.87', key, 'value'));
   // a simplest-form key refuses the same value written another way
   const fraction = findQuestion('visitors to a museum', typed).keys;
-  assert.ok(matches('29/40', fraction, 'exact'));
-  assert.ok(!matches('58/80', fraction, 'exact'));
+  assert.ok(matches('13/18', fraction, 'exact'));
+  assert.ok(!matches('52/72', fraction, 'exact'));
 });
 
 // ---------- every "=" the page writes out with numbers on both sides ----------
@@ -331,7 +332,7 @@ const findWorked = (fragment) => {
 const FADED = [
   ['{m:P(C intersect D\')=0.32}', () => [one.minus(sum('0.32', '0.06', '0.27')), sum('0.32', '0.06'), sum('0.32', '0.06', '0.27')]],
   ['{m:P(C)=0.46}', () => [sum('0.46', '0.29').minus('0.17'), one.minus(sum('0.46', '0.29').minus('0.17'))]],
-  ['{m:P(E)=0.17}', () => [sum('0.17', '0.56').minus('0.73'), 'are']],
+  ['{m:P(G)=0.17}', () => [sum('0.17', '0.56').minus('0.73'), 'are']],
   ['{m:P(J)=0.7}', () => [P('0.7').times('0.2'), one.minus('0.2'), P('0.7').times(one.minus('0.2'))]],
   ['At a concert, 300 people', () => [q(180, 300), q(90, 300), q(180, 300).times(q(90, 300)), q(54, 300).equals(q(180, 300).times(q(90, 300))) ? 'are' : 'are not']],
   ['probabilities 0.6 and 0.45', () => [one.minus('0.6').times(one.minus('0.45')), one.minus(one.minus('0.6').times(one.minus('0.45')))]],
@@ -402,31 +403,36 @@ test('the multiple-choice answers are right, worked out from their data', () => 
   assert.ok(q(20, 160).times(q(40, 160)).equals(q(1, 32)) && !q(1, 32).equals(q(3, 80)));
   assert.equal(q(1, 32).toNumber(), 0.03125);
   assert.equal(q(3, 80).toNumber(), 0.0375);
-  assert.match(rightOption('are {m:L} and {m:T} independent'), /^No: P\(L\) times P\(T\) is 1\/32, which is not 3\/80/);
+  assert.match(rightOption('are {m:L} and {m:T} independent'), /^No: P\(L\) times P\(T\) is 1\/32, which is not P\(L and T\)$/);
   // the Venn diagram of counts: 12, 8, 12, 18 out of 50
   assert.ok(q(20, 50).times(q(20, 50)).equals(q(8, 50)));
   assert.match(rightOption('how many of 50 people'), /^Yes/);
   // swimmers and cyclists
   assert.ok(q(54, 90).times(q(30, 90)).equals(q(18, 90)));
   assert.match(rightOption('54 swim'), /^Yes: 0\.6 times one third is 0\.2/);
-  // A only 0.2, B only 0.3, both 0.2
-  assert.ok(sum('0.2', '0.2').times(sum('0.3', '0.2')).equals('0.2'));
-  assert.match(rightOption('of {m:B} only is 0.3'), /^Yes: P\(A\) is 0\.4 and P\(B\) is 0\.5/);
+  // A only 0.45, B only 0.1, both 0.3; the "only regions" slip multiplies 0.45 by 0.1
+  assert.ok(sum('0.45', '0.3').times(sum('0.1', '0.3')).equals('0.3'));
+  assert.ok(P('0.45').times('0.1').equals('0.045'));
+  assert.match(rightOption('of {m:B} only is 0.1'), /^Yes: P\(A\) is 0\.75 and P\(B\) is 0\.4, and 0\.75 times 0\.4 is 0\.3$/);
   // the rest
   assert.match(rightOption('Which region of a Venn diagram is'), /^Inside circle B but outside circle A$/);
   assert.match(rightOption('studies French'), /French but not Spanish/);
-  assert.match(rightOption('Sam works out'), /^The overlap, with probability 0\.1$/);
-  assert.ok(sum('0.2', '0.1').plus(sum('0.1', '0.3')).minus('0.1').equals(sum('0.2', '0.1', '0.3')));
   assert.match(rightOption('connecting bus'), /both could be late together/);
   assert.match(rightOption('Which one shows two independent stages?'), /^After each first-stage branch, the second-stage branches are 0\.6 and 0\.4$/);
   assert.match(rightOption('A coin is flipped 3 times'), /mutually exclusive/);
   assert.match(rightOption('A length is measured in centimetres'), /^At most 20 cm; at least 20 cm$/);
   assert.match(rightOption('A fair coin is flipped twice'), /first flip is a head; the second flip is a head/);
-  assert.match(rightOption('Which two outcomes cannot happen together'), /score of 2, and an odd score/);
+  assert.match(rightOption('Which two outcomes cannot happen together'), /^A score less than 3, and a score more than 4$/);
+  const die = [1, 2, 3, 4, 5, 6];
+  assert.equal(die.filter((s) => s < 3 && s > 4).length, 0);
+  assert.ok(die.some((s) => s % 2 === 0 && s > 3) && die.some((s) => s % 2 === 1 && s < 3));
   assert.match(rightOption('<b>Jo says:</b>'), /take away P\(C and D\)/);
-  assert.match(rightOption('<b>Kit says:</b>'), /not independent/);
-  assert.match(rightOption('<b>Lee says:</b>'), /0\.3 times 0\.6 is 0\.18/);
-  assert.ok(P('0.3').times('0.6').equals('0.18'));
+  assert.match(rightOption('<b>Kit says:</b>'), /^Multiplying is only right for independent events/);
+  assert.ok(P('0.6').times('0.35').equals('0.21') && sum('0.6', '0.35').equals('0.95'));
+  // without independence, P(J and K) can be anything from max(0, 0.6 + 0.35 - 1) = 0 up to min(0.6, 0.35) = 0.35
+  assert.ok(sum('0.6', '0.35').minus(1).toNumber() < 0);
+  assert.match(rightOption('<b>Lee says:</b>'), /0\.2 times 0\.55 is 0\.11/);
+  assert.ok(P('0.2').times('0.55').equals('0.11'));
   assert.match(rightOption('<b>Mo says:</b>'), /P\(B\) minus P\(A and B\)/);
   assert.match(rightOption('<b>Nia says:</b>'), /3\/8/);
   assert.ok(q(4, 9).times(q(3, 8)).equals(q(1, 6)));
@@ -467,7 +473,8 @@ test('the two data-set tables are counted again from the CSV, and the Oxford wor
   const product = q(both + frostOnly, total).times(q(both + sunOnly, total));
   assert.equal(Number(product.toNumber().toPrecision(3)), 0.291);
   assert.equal(Number(q(both, total).toNumber().toPrecision(3)), 0.147);
-  assert.ok(SOURCE.includes('{m:P(F)*P(S)=0.291} to 3 significant figures') && SOURCE.includes('{m:P(F intersect S)=frac(53, 360)}, which is 0.147 to 3 significant figures'));
+  assert.ok(q(164, 360).times(q(230, 360)).equals(q(37720, 129600)));
+  assert.ok(SOURCE.includes('{m:P(F)*P(S)=frac(164, 360)*frac(230, 360)=frac(37720, 129600)}, which is 0.291 to 3 significant figures') && SOURCE.includes('{m:P(F intersect S)=frac(53, 360)}, which is 0.147 to 3 significant figures'));
   // each variable is named and explained before it is used
   for (const [name, meaning] of [['airfrost_days', 'number of days of air frost in the month'], ['sun_hours', 'total hours of sunshine in the month'], ['rain_mm', 'total rainfall in the month, in millimetres']]) {
     assert.ok(SOURCE.includes(`${name} is the ${meaning}`), name);
@@ -541,6 +548,15 @@ test('every figure is drawn from the numbers the page uses, and the page uses ea
   // the second worked example's diagram comes from P(A) = 0.55, P(B) = 0.35, P(A or B) = 0.74
   const overlap = sum('0.55', '0.35').minus('0.74');
   assert.deepEqual([overlap, P('0.55').minus(overlap), P('0.35').minus(overlap), one.minus('0.74')].map(String), ['4/25', '39/100', '19/100', '13/50']);
+});
+
+test('each Venn diagram of the cards uses the letters the text around it uses', () => {
+  const labelsOf = (svg) => [...svg.matchAll(/<text class="svg-t alt"[^>]*>([^<]*)<\/text>/g)].map((found) => found[1]);
+  for (const [id, letters] of [['probability-laws-cards', ['A', 'B']], ['probability-laws-exclusive', ['A', 'E']]]) {
+    assert.deepEqual(labelsOf(FIGURES[id]()), letters, id);
+    const before = SOURCE.split(`{fig:${id}}`)[0].split('</p>').slice(-2).join(' ');
+    for (const letter of letters) assert.ok(before.includes(`{m:${letter}}`), `${id}: the text before it names ${letter}`);
+  }
 });
 
 test('a question figure\'s title and description never give the answer', () => {
@@ -630,4 +646,17 @@ test('the notation is defined before it is used, the page links only what it bui
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
   // Part 1 page: conditional probability notation is left to Part 2
   assert.doesNotMatch(SOURCE, /P\(A \| B\)|given that \{m:B\}/);
+});
+
+test('review points: lesson text is not replayed as a later answer, and the faded and question numbers differ', () => {
+  // the exclusivity "more than 1" fact is left to its question, and the lateness context is not in the lesson
+  assert.doesNotMatch(SOURCE, /can never be mutually exclusive, because a probability is never more than 1/);
+  const lesson4 = SOURCE.split('<h2>4. Independent events</h2>')[1].split('<h2>Check your knowledge')[0];
+  assert.doesNotMatch(lesson4, /\blate\b/);
+  // the museum question does not reuse the lesson 2 faded example's 0.46, 0.29 and 0.17
+  assert.doesNotMatch(findQuestion('visitors to a museum', typed).text, /\b(46|29|17)\b[^\n]*\b(46|29|17)\b[^\n]*\b(46|29|17)\b/);
+  // the multiplication rule is named in lesson 4, and exam 3(a) has no wrong answer equal to 3(b)'s key
+  assert.match(lesson4, /This is the <em>multiplication rule<\/em>/);
+  const partB = findQuestion('fails at least one', typed).keys[0];
+  assert.ok(!findQuestion('fails exactly one', typed).wrongs.some((wrong) => wrong.value === partB));
 });

@@ -54,14 +54,14 @@ export const FIGURES = {
     });
   },
 
-  // ---- lesson 3: the cards again; A is "a multiple of 4", C is "an odd number": no card is in both ----
+  // ---- lesson 3: the cards again; A is "a multiple of 4", E is "an odd number": no card is in both ----
   'probability-laws-exclusive': () => {
     const regions = { onlyA: 5, both: 0, onlyB: 10, neither: 5 };
     return venn({
-      labels: ['A', 'C'], regions,
+      labels: ['A', 'E'], regions,
       id: 'probability-laws-exclusive',
-      title: 'Twenty cards numbered 1 to 20: A is a multiple of 4, C is an odd number',
-      desc: `${vennDesc('A', 'C', regions, ' cards')} The overlap is empty: no card is both a multiple of 4 and odd.`,
+      title: 'Twenty cards numbered 1 to 20: A is a multiple of 4, E is an odd number',
+      desc: `${vennDesc('A', 'E', regions, ' cards')} The overlap is empty: no card is both a multiple of 4 and odd.`,
     });
   },
 

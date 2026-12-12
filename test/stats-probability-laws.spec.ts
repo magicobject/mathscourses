@@ -22,7 +22,7 @@ async function violations(page: Page) {
 // P(A) = 0.5, P(B) = 0.36, P(A and B) = 0.18: P(A or B); the bottle tree: no fault; the museum visitors, simplest form
 const ADDITION = '.q[data-answers="0.68"]';
 const TREE = '.q[data-answers="0.874"]';
-const MUSEUM = '.q[data-answers="29/40"]';
+const MUSEUM = '.q[data-answers="13/18"]';
 
 async function answer(page: Page, selector: string, typed: string) {
   const q = page.locator(selector);
@@ -53,18 +53,18 @@ test.describe('the page marks answers as it promises', () => {
   });
 
   test('a fraction that is not simplified gets its own message, and the simplest form is marked right', async ({ page }) => {
-    const q = await answer(page, MUSEUM, '58/80');
+    const q = await answer(page, MUSEUM, '52/72');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('can be simplified');
-    await answer(page, MUSEUM, '29/40');
+    await answer(page, MUSEUM, '13/18');
     await expect(q).toHaveClass(/q-correct/);
   });
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Kit says:' });
-    await q.getByRole('button', { name: /always mutually exclusive, not the other way round/ }).click();
-    await expect(q.locator('.q-feedback.oops')).toContainText('exclusive events are not independent');
-    await q.getByRole('button', { name: /If J happens, K cannot/ }).click();
+    await q.getByRole('button', { name: /always P\(J\) times P\(K\)/ }).click();
+    await expect(q.locator('.q-feedback.oops')).toContainText('true only for independent events');
+    await q.getByRole('button', { name: /only right for independent events/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
 
