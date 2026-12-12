@@ -1,0 +1,916 @@
+<main class="book strand-st-data" data-calc="scientific" data-book-page="topic" data-topic="bivariate">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Sampling and data &middot; Part 1</span>
+      <h1>Scatter diagrams and correlation</h1>
+      <p class="lead">On a warm day a caf&eacute; sells more cold drinks. Higher up a mountain the air is colder. Each time, two things are measured together, and one seems to move with the other. This page shows how to draw and read a scatter diagram, how to describe the pattern in words and with a number, what a given regression line tells you and when its predictions can be trusted, and what a pattern does not show.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Testing correlation, in Part 2, where you test whether a value of {m:r} from a sample is evidence of correlation in the whole population.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Scatter diagrams and correlation</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on A-level Pure <a href="../a-level/straight-lines.html">Straight lines</a>: the gradient of a line, the equation {m:y=mx+c}, and what the gradient and the starting value mean in a linear model. It also builds on Diagrams for one variable in this course, for reading a diagram&rsquo;s scales and comparing groups of data. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-two-variables-and-scatter-diagrams">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. Reading scatter diagrams, describing correlation, interpreting a given regression line, distinct sections of a population, and correlation not showing cause are all AS content. No board asks you to calculate a regression line in this topic: the line is always given. Edexcel also asks you to turn a curve such as {m:y=ax^n} into a straight line with logarithms. That is taught in Testing correlation, not on this page. Check your own board&rsquo;s specification.</p>
+    <p><b>Calculator.</b> The calculator work on this page is arithmetic: putting a value of {m:x} into a regression line. Your own calculator also has a two-variable (paired data) statistics mode that can work out {m:r} and a regression line from a list of pairs. This page never asks you to do that: {m:r} and the line are always given. Edexcel asks you to find {m:r} with a calculator in Testing correlation, so check your own board&rsquo;s specification.</p>
+    <p><b>Accuracy.</b> Every question says how accurately to give the answer, for example &ldquo;to 3 significant figures&rdquo;. Keep full values while you work, and round only the final answer. Type the number only.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the gradient of the straight line through the points {m:(2, 7)} and {m:(6, 19)}. The answer is a whole number. Type the number only.</p>
+      <ol class="ladder"><li>The gradient is the change in y divided by the change in x.</li><li>Work out {m:frac(19-7, 6-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the change in y only. Divide it by the change in x, which is 4.</li>
+        <li data-if="1/3;0.33;0.333">That is the change in x over the change in y, the wrong way up.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(19-7, 6-2)=frac(12, 4)=3}. This is the topic Straight lines in A-level Pure.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">For the line {m:y=12+3x}, by how much does {m:y} increase when {m:x} increases by 5? The answer is a whole number. Type the number only.</p>
+      <ol class="ladder"><li>The gradient says how much y changes when x increases by 1.</li><li>The gradient is 3. How much for an increase of 5?</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That is the value of y when x is 5. The question asks how much y goes up.</li>
+        <li data-if="3">That is the increase when x goes up by 1. Here x goes up by 5.</li>
+      </ul>
+      <div class="solution"><p>Each increase of 1 in x adds 3 to y, so an increase of 5 adds {m:3*5=15}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">For the line {m:y=20-2.5x}, find the value of {m:y} when {m:x=6}. The answer is a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Put 6 in place of x.</li><li>{m:2.5*6=15}. Take it away from 20.</li></ol>
+      <ul class="wrong">
+        <li data-if="35">The line has &minus;2.5x, so take 15 away from 20, not add it.</li>
+        <li data-if="15">That is 2.5 times 6. Take it away from 20.</li>
+      </ul>
+      <div class="solution"><p>{m:y=20-2.5*6=20-15=5}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="7.7" data-mode="value">
+      <p class="qtext">The lower quartile of a set of rainfall totals is 14.6 millimetres and the upper quartile is 22.3 millimetres. Find the interquartile range, in millimetres. The answer is exact. Type the number only.</p>
+      <ol class="ladder"><li>The interquartile range is the upper quartile minus the lower quartile.</li><li>Work out {m:22.3-14.6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36.9">That adds the quartiles. The interquartile range is their difference.</li>
+        <li data-if="18.45">That is halfway between the quartiles. Take the lower quartile from the upper.</li>
+      </ul>
+      <div class="solution"><p>{m:22.3-14.6=7.7} millimetres. This is in Diagrams for one variable.</p></div>
+    </div>
+    <div class="q" data-answers="y=-2x+16;-2x+16;y=16-2x;16-2x" data-mode="exact">
+      <p class="qtext">Find the equation of the straight line with gradient {m:-2} through the point {m:(3, 10)}. Give it in the form y = mx + c, with numbers in place of m and c.</p>
+      <ol class="ladder"><li>Use {m:y-y_1=m(x-x_1)} with the point {m:(3, 10)}.</li><li>{m:y-10=-2(x-3)}. Expand the bracket, then add 10 to both sides.</li></ol>
+      <ul class="wrong">
+        <li data-if="y=-2x+10;-2x+10;y=10-2x;10-2x">The 10 is the value of y at x = 3, not where the line crosses the y-axis. Use {m:y-10=-2(x-3)}.</li>
+        <li data-if="y=-2x+4;-2x+4;y=4-2x;4-2x">Check the bracket: {m:-2(x-3)=-2x+6}, not {m:-2x-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:y-10=-2(x-3)=-2x+6}, so {m:y=-2x+16}. Check: at {m:x=3}, {m:y=-6+16=10}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Two variables and scatter diagrams</h2>
+    <p>A caf&eacute; owner records two things on each of 10 days: the highest temperature that day, in degrees Celsius, and the number of cold drinks sold. Each day gives a pair of values. On one day it was 22 degrees and 44 drinks were sold, so that day&rsquo;s pair is {m:(22, 44)}.</p>
+    <p>Data made of pairs like this, two variables measured on each member, are <b>bivariate data</b>. The questions are about how the two variables are linked: do more drinks sell on warmer days?</p>
+    <ul class="tick">
+      <li>The <b>explanatory variable</b> is the one that may explain the changes in the other, or that you use to predict the other. Here it is the temperature. It is also called the independent variable. It goes on the horizontal axis, and is written {m:x}.</li>
+      <li>The <b>response variable</b> is the one that may change because of it, or that you want to predict. Here it is the number of drinks. It is also called the dependent variable. It goes on the vertical axis, and is written {m:y}.</li>
+      <li>Sometimes neither variable changes the other, for example the length and the width of a leaf. Then put the one you will predict <em>from</em> on the horizontal axis.</li>
+    </ul>
+    <p>A <b>scatter diagram</b> plots one point for each pair: the {m:x}-value across and the {m:y}-value up. The points are not joined, because each one is a separate member (here, a separate day).</p>
+    <figure class="figure-lg">{fig:bivariate-cafe}<figcaption>One point for each of the 10 days. The point for the day with 22 degrees and 44 drinks is 22 across and 44 up. On warmer days, more drinks were sold.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> bivariate data are pairs of values. Put the explanatory variable (the one that explains, or that you predict from) on the horizontal {m:x}-axis, and the response variable on the vertical {m:y}-axis. Plot one point for each pair, and do not join the points.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: naming the variables</h3>
+      <p>A car dealer records the age, in years, and the price, in thousands of pounds, of 15 used cars of one model. Which is the explanatory variable, and which axis does each go on?</p>
+      <ol class="steps"><li>As a car gets older, its price tends to fall. The age may explain the price; the price cannot change the age.</li><li>So the age is the explanatory variable, on the horizontal axis.</li><li>The price is the response variable, on the vertical axis.</li></ol>
+      <p>Each point on the scatter diagram is one car: its age across and its price up.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when neither variable causes the other</h3>
+      <p>A botanist measures the length and the width of 20 leaves from one tree. She wants to estimate the width of a leaf from its length. Which variable goes on the horizontal axis?</p>
+      <ol class="steps"><li>A leaf&rsquo;s length does not cause its width, or the other way round. Both depend on how the leaf grew.</li><li>She will predict the width <em>from</em> the length, so the length goes on the horizontal axis.</li></ol>
+      <p>The width goes on the vertical axis, as the variable to be predicted.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: scatter diagrams</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A council records the speed limit and the number of accidents in a year on each of 12 roads. Which is the explanatory variable?</p>
+      <ul class="options">
+        <li data-correct>The speed limit</li>
+        <li data-why="The number of accidents is what may change because of the speed limit, so it is the response variable.">The number of accidents</li>
+        <li data-why="A scatter diagram has one variable on each axis. One of them is the explanatory variable.">Neither, because both go on the same axis</li>
+      </ul>
+      <ol class="ladder"><li>Which variable could explain changes in the other?</li><li>Can the number of accidents change the speed limit that was set?</li></ol>
+      <div class="solution"><p>The speed limit may affect how many accidents happen, so it is the explanatory variable, on the horizontal axis. The number of accidents is the response variable.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A school records the final exam mark and the mock exam mark, taken in the winter, of 30 students. A teacher wants to estimate a student&rsquo;s final mark from the mock mark. Which variable goes on the horizontal axis?</p>
+      <ul class="options">
+        <li data-why="It does matter here: the variable you predict from goes on the horizontal axis.">Either, because neither mark causes the other</li>
+        <li data-why="The final mark is what the teacher wants to estimate, so it is the response variable, on the vertical axis.">The final mark, because it is the one that counts</li>
+        <li data-correct>The mock mark, because the teacher estimates the final mark from it</li>
+      </ul>
+      <ol class="ladder"><li>Which mark will the teacher know first, and which will she estimate?</li><li>When neither variable causes the other, the one you predict from goes across.</li></ol>
+      <div class="solution"><p>Neither mark causes the other: both depend on how well the student knows the subject. The teacher knows the mock mark and estimates the final mark from it. So the mock mark is the explanatory variable, on the horizontal axis.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is bivariate data?</p>
+      <ul class="options">
+        <li data-why="That is one variable, height, measured on each tree.">The heights of 30 trees in a wood</li>
+        <li data-why="These are two summaries of one variable, not two variables measured on each member.">The mean and the median of 30 rainfall totals</li>
+        <li data-correct>The rainfall and the number of umbrellas sold at a shop, on each of 30 days</li>
+      </ul>
+      <ol class="ladder"><li>Bivariate data has two variables measured on each member.</li><li>In which option is each member (a tree, a day) measured twice?</li></ol>
+      <div class="solution"><p>Each day gives a pair: the rainfall and the number of umbrellas sold. That is bivariate data.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A scientist sets 8 tanks of water at different temperatures and measures how fast algae grow in each tank. Which is the response variable?</p>
+      <ul class="options">
+        <li data-correct>How fast the algae grow</li>
+        <li data-why="The scientist chooses the temperatures, so the temperature is the explanatory variable.">The temperature of the water</li>
+        <li data-why="The number of tanks is how many members there are, not a variable.">The number of tanks</li>
+      </ul>
+      <ol class="ladder"><li>Which variable does the scientist set, and which does she measure?</li><li>The response is what may change because of the other.</li></ol>
+      <div class="solution"><p>The scientist sets the temperature (explanatory) and measures the growth, which may respond to it. The growth is the response variable.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Describing correlation</h2>
+    <p><b>Correlation</b> describes how two variables move together in a straight-line pattern.</p>
+    <ul class="tick">
+      <li><b>Positive correlation:</b> as {m:x} increases, {m:y} tends to increase. The points rise from left to right, like the caf&eacute; data.</li>
+      <li><b>Negative correlation:</b> as {m:x} increases, {m:y} tends to decrease. The points fall from left to right.</li>
+      <li><b>No correlation:</b> the points show no straight-line pattern (they may still follow a curve: see below).</li>
+    </ul>
+    <p>&ldquo;Tends to&rdquo; matters: correlation is about the general pattern. A few pairs can go the other way, and the correlation is still there.</p>
+    <p><b>Strength.</b> The correlation is <b>strong</b> when the points lie close to a straight line, and <b>weak</b> when they are spread widely around one.</p>
+    <p><b>Not every pattern is a straight line.</b> Points can follow a clear curve, for example climbing to a peak and coming down again. Then there is a relationship, but it is not linear, and the correlation can be weak or close to none. Other curves, such as one that falls fast and then levels off, can still show fairly strong correlation, even though a straight line is the wrong model. Describe what you see: &ldquo;the points follow a curve&rdquo;.</p>
+    <p><b>A point that does not fit.</b> A point far from the pattern of the others is a possible outlier. Check whether it is a recording error before you use it.</p>
+    <figure class="figure-lg">{fig:bivariate-mountain}<figcaption>The higher the place on the path, the lower the temperature at noon tends to be. The points lie close to a straight line that falls from left to right.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> describe correlation by its direction (positive, negative or none) and its strength (strong or weak), then say what it means in context. Correlation is about a straight-line pattern only.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: describing a scatter diagram</h3>
+      <p>The diagram above shows the height above sea level, in metres, and the temperature at noon, in degrees Celsius, at 10 places on a mountain path on one day. Describe the correlation, and say what it means.</p>
+      <ol class="steps"><li>Direction: the points fall from left to right, so the correlation is negative.</li><li>Strength: the points lie close to a straight line, so it is strong.</li><li>In context: the higher a place on the path, the lower the temperature at noon tends to be.</li></ol>
+      <p>There is strong negative correlation between height and temperature.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: describing correlation</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The scatter diagram shows the mass, in grams, and the number of seeds of 12 apples. Describe the correlation.</p>
+      <figure class="qfig-lg">{fig:bivariate-apples}</figure>
+      <ul class="options">
+        <li data-why="The points are spread widely about any straight line, so the correlation is not strong.">Strong positive correlation</li>
+        <li data-correct>Weak positive correlation</li>
+        <li data-why="The heavier apples tend to have a few more seeds, so the points rise a little from left to right.">Weak negative correlation</li>
+      </ul>
+      <ol class="ladder"><li>Do the points rise or fall, overall, from left to right?</li><li>Are they close to a straight line, or widely spread?</li></ol>
+      <div class="solution"><p>Heavier apples tend to have slightly more seeds, but the points are widely spread. There is weak positive correlation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The scatter diagram shows the house number and the number of letters delivered in one week, for 12 houses in a street. Which description fits?</p>
+      <figure class="qfig-lg">{fig:bivariate-houses}</figure>
+      <ul class="options">
+        <li data-correct>No correlation: the numbers of letters do not tend to rise or fall along the street</li>
+        <li data-why="The points do not rise from left to right overall: high and low numbers of letters appear all along the street.">Weak positive correlation</li>
+        <li data-why="The points do not fall from left to right, and they are not close to any line.">Strong negative correlation</li>
+      </ul>
+      <ol class="ladder"><li>Cover the left half of the diagram, then the right half. Do the letters change?</li><li>Is there any straight-line pattern?</li></ol>
+      <div class="solution"><p>The numbers of letters go up and down along the street with no pattern. There is no correlation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The scatter diagram shows the amount of fertiliser given to 11 plots and the yield of each plot. Which statement is right?</p>
+      <figure class="qfig-lg">{fig:bivariate-fertiliser}</figure>
+      <ul class="options">
+        <li data-why="The points follow a clear curve, so yield and fertiliser are related, even though the points are not near a straight line.">There is no relationship, because the points are not near a straight line</li>
+        <li data-why="The yield rises only at first. After about 50 grams per square metre it falls.">There is strong positive correlation, because the yield rises</li>
+        <li data-correct>The yield rises and then falls: a clear relationship, but not a straight-line one, so there is little linear correlation</li>
+      </ul>
+      <ol class="ladder"><li>Follow the points from left to right. Do they keep rising?</li><li>Correlation describes a straight-line pattern. Is this pattern a straight line?</li></ol>
+      <div class="solution"><p>The yield rises up to about 50 grams per square metre, then falls. That is a curved relationship. A straight line fits it badly, so there is little linear correlation, even though the variables are related.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A study of 25 houses finds that the thicker the loft insulation, the lower the yearly heating bill tends to be, although two houses with thick insulation have high bills. What kind of correlation is this?</p>
+      <ul class="options">
+        <li data-correct>Negative correlation</li>
+        <li data-why="As the thickness goes up, the bill tends to go down. That is negative correlation.">Positive correlation, because both are about saving heat</li>
+        <li data-why="Correlation is about the general pattern. A few houses that go against it do not remove it.">No correlation, because two houses go against the pattern</li>
+      </ul>
+      <ol class="ladder"><li>As one variable goes up, what does the other tend to do?</li><li>Does every house have to follow the pattern?</li></ol>
+      <div class="solution"><p>Thicker insulation goes with lower bills in general: negative correlation. The two houses with high bills are exceptions to the pattern.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The correlation coefficient r</h2>
+    <p>Words such as &ldquo;strong&rdquo; and &ldquo;weak&rdquo; are rough. A number measures correlation more exactly. The <b>product-moment correlation coefficient</b>, written {m:r} (also called Pearson&rsquo;s correlation coefficient), measures how close the points lie to a straight line. It is worked out from all the pairs, by software or a calculator. On this page it is always given.</p>
+    <ul class="tick">
+      <li>{m:r} is always between {m:-1} and 1: {m:-1<=r<=1}.</li>
+      <li>{m:r=1} is <b>perfect positive correlation</b>: every point lies exactly on a straight line that rises. {m:r=-1} is <b>perfect negative correlation</b>: every point lies exactly on a straight line that falls.</li>
+      <li>The sign gives the direction: {m:r} above 0 is positive correlation, below 0 is negative.</li>
+      <li>The size, ignoring the sign, gives the strength. Close to 1 is strong; close to 0 is weak or none. So {m:r=-0.75} shows stronger correlation than {m:r=0.6}.</li>
+    </ul>
+    <p>Worked out from the 10 pairs with a calculator&rsquo;s two-variable statistics mode, the caf&eacute; data have {m:r=0.99} (to 2 decimal places) and the mountain path has {m:r=-0.94}: both strong, in opposite directions. There is no fixed rule for the words. This page uses &ldquo;strong&rdquo; for a size above about 0.7, &ldquo;moderate&rdquo; from about 0.4 to 0.7, and &ldquo;weak&rdquo; below about 0.4.</p>
+    <p><b>What {m:r} does not change with.</b> {m:r} has no units. It stays the same if you change the units of either variable (centimetres to metres, degrees Celsius to degrees Fahrenheit): the diagram is only stretched and shifted along an axis, as &ldquo;Why it works&rdquo; at the end of the page explains. It also stays the same if you swap {m:x} and {m:y}, because the points are just as close to a straight line whichever variable goes across. It does not measure how steep the line is: a steep line and a shallow line can both have {m:r=1}.</p>
+    <p><b>What {m:r} misses.</b> It measures straight-line patterns only. The fertiliser plots in the last set follow a clear curve, but their {m:r} is only {m:-0.10}. One point far from the others can also change {m:r} a lot (the last question below shows one), so always look at the diagram as well as the number.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the product-moment correlation coefficient {m:r} is between {m:-1} and 1. Its sign gives the direction of the correlation and its size gives the strength. It measures straight-line patterns only, has no units, and is not changed by changing units.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reading values of r</h3>
+      <p>Three data sets have {m:r=0.97}, {m:r=-0.55} and {m:r=0.08}. Describe the correlation in each.</p>
+      <ol class="steps"><li>{m:r=0.97}: positive, and close to 1, so strong positive correlation. The points lie close to a rising line.</li><li>{m:r=-0.55}: negative, and about halfway to {m:-1}, so moderate negative correlation. The points fall from left to right but are spread out.</li><li>{m:r=0.08}: close to 0, so little or no linear correlation.</li></ol>
+      <p>For the third set, look at the diagram before saying there is no relationship: the points could follow a curve.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the correlation coefficient</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The scatter diagram shows the charge left in a battery, as a percentage, against the number of hours it has been in use. Which value of {m:r} fits it best?</p>
+      <figure class="qfig-lg">{fig:bivariate-battery}</figure>
+      <ul class="options">
+        <li data-why="The charge falls as the hours go up, so the correlation is negative and r is below 0.">r = 0.99</li>
+        <li data-correct>r = &minus;0.99</li>
+        <li data-why="The points lie very close to a straight line, so r is close to &minus;1, not close to 0.">r = &minus;0.35</li>
+      </ul>
+      <ol class="ladder"><li>Do the points rise or fall? That gives the sign.</li><li>How close are they to a straight line? That gives the size.</li></ol>
+      <div class="solution"><p>The points fall from left to right (negative) and lie very close to a straight line (strong), so {m:r} is close to {m:-1}: {m:r=-0.99}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which value of the correlation coefficient shows the strongest linear correlation?</p>
+      <ul class="options">
+        <li data-why="0.74 is positive, but its size is smaller than 0.92. The sign does not affect the strength.">r = 0.74</li>
+        <li data-why="0.18 is close to 0, so it shows weak correlation.">r = 0.18</li>
+        <li data-correct>r = &minus;0.92</li>
+      </ul>
+      <ol class="ladder"><li>Ignore the signs. Which value is closest to 1?</li><li>The sign gives only the direction.</li></ol>
+      <div class="solution"><p>The sizes are 0.74, 0.18 and 0.92. The largest is 0.92, so {m:r=-0.92} shows the strongest correlation: strong and negative.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For 30 bridges, the correlation coefficient between the length in feet and the building cost is worked out. The lengths are then changed from feet to metres, and {m:r} is worked out again. What happens to {m:r}?</p>
+      <ul class="options">
+        <li data-why="r has no units. Changing the units of a variable stretches the diagram but does not move the points closer to or further from a line.">It is multiplied by the number of metres in a foot</li>
+        <li data-correct>It stays the same</li>
+        <li data-why="Longer bridges still cost more in metres as in feet, so the direction does not change.">It changes sign</li>
+      </ul>
+      <ol class="ladder"><li>Does {m:r} have units?</li><li>When every length is multiplied by the same number, does the pattern of the points change?</li></ol>
+      <div class="solution"><p>Changing feet to metres multiplies every length by the same number. The diagram is squeezed sideways, but the points are no closer to a line and no further from it, so {m:r} does not change.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these cannot be a value of the product-moment correlation coefficient?</p>
+      <ul class="options">
+        <li data-why="&minus;0.98 is between &minus;1 and 1: strong negative correlation.">r = &minus;0.98</li>
+        <li data-why="0 is between &minus;1 and 1: no linear correlation.">r = 0</li>
+        <li data-correct>r = 1.15</li>
+      </ul>
+      <ol class="ladder"><li>What are the smallest and largest values {m:r} can take?</li><li>{m:r=1} already means every point is on a rising line.</li></ol>
+      <div class="solution"><p>{m:r} is always between {m:-1} and 1, so 1.15 is impossible. If you work out a value like this, there is a mistake in the working.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The scatter diagram shows the hours each of 10 students spent revising and their mark in a quiz out of 50. With all 10 points, the correlation coefficient is 0.60. Leaving out the student at (6, 41), it is 0.98. What is the best comment?</p>
+      <figure class="qfig-lg">{fig:bivariate-revision}</figure>
+      <ul class="options">
+        <li data-why="The other nine points lie close to a rising line. One point far from them has pulled the value down, so 0.60 understates how close the rest are.">The correlation is moderate, because 0.60 is the value for all the data</li>
+        <li data-correct>The point at (6, 41) is a possible outlier that changes the value a lot: check whether it was recorded correctly before using 0.60</li>
+        <li data-why="A point should be left out only for a reason, such as a recording error. Leaving it out just to make the value larger is not allowed.">Always leave the point out, because 0.98 is the larger value</li>
+      </ul>
+      <ol class="ladder"><li>Which point is far from the pattern of the others?</li><li>How much does that one point change the value?</li></ol>
+      <div class="solution"><p>Nine points lie close to a rising line, and one, (6, 41), is far above it. That one point lowers the value from 0.98 to 0.60. It is a possible outlier: check whether it is a recording error. If it is, correct it or leave it out; if it is a real mark, keep it, and say that one student changes the value a lot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Correlation is not causation</h2>
+    <p>Strong correlation shows that two variables move together. It does not show that one <em>causes</em> the other to change. There are other reasons two variables can be correlated:</p>
+    <ul class="tick">
+      <li><b>A third variable</b> affects both. They move together because of it, not because of each other.</li>
+      <li><b>Coincidence.</b> Two things that both happen to rise over the same years are correlated, even with no link between them.</li>
+      <li><b>The cause runs the other way.</b> {m:y} may be what changes {m:x}.</li>
+    </ul>
+    <p>To show that changing {m:x} causes a change in {m:y}, you need an <b>experiment</b>: change {m:x} on members chosen at random, keep everything else the same, and compare. Data that are only observed, like most data sets, can show correlation but not cause.</p>
+    <p>Correlation can still come from a real cause. Warmer weather may well make people buy more cold drinks. But the caf&eacute;&rsquo;s data alone do not prove it: something else may differ on warm days, such as more visitors in the summer holidays.</p>
+    <div class="key">
+      <p><b>Key idea:</b> correlation does not imply causation. Before saying one variable causes the other, ask whether a third variable could affect both, whether it could be coincidence, and whether the cause could run the other way.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a third variable</h3>
+      <p>Suppose a seaside town records, for each week of one summer, the number of ice creams sold and the number of people treated for sunburn, and finds {m:r=0.86}. A visitor says that eating ice cream causes sunburn. Comment.</p>
+      <ol class="steps"><li>{m:r=0.86} shows strong positive correlation: weeks with more ice cream sales tend to have more sunburn.</li><li>A third variable explains both: in hot, sunny weeks more people buy ice cream, and more people get sunburnt.</li><li>The data are only observed, so they cannot show that ice cream causes sunburn.</li></ol>
+      <p>The correlation is real, but it is caused by the weather, not by the ice cream.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: correlation and cause</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Across 15 villages, there is strong positive correlation between the number of churches and the number of pubs. What is the best explanation?</p>
+      <ul class="options">
+        <li data-why="The data compare 15 villages at one time, not one village over many years, so two things rising over the same years cannot explain it.">It is a coincidence: both happened to rise over the same years</li>
+        <li data-correct>Villages with more people tend to need more churches and more pubs</li>
+        <li data-why="Pubs do not bring the kind of visitors who need more churches built. There is a far likelier explanation that affects both.">Pubs bring visitors, who then need more churches, so the cause runs from pubs to churches</li>
+      </ul>
+      <ol class="ladder"><li>What could make a village have more churches <em>and</em> more pubs?</li><li>Think about how many people live there.</li></ol>
+      <div class="solution"><p>A village with more people tends to have more churches and more pubs. The number of people is a third variable that explains the correlation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Over 25 years, the number of mobile phone masts in a country and the number of people reporting hay fever both rose, and {m:r=0.93}. What is the best comment?</p>
+      <ul class="options">
+        <li data-why="Pollen could bring on hay fever, but it does not make anyone build a phone mast, so it cannot explain both.">The pollen count is a third variable that causes both</li>
+        <li data-why="Nobody builds phone masts because people have hay fever. Nothing links them in that direction either.">The cause runs the other way: more hay fever leads to more masts</li>
+        <li data-correct>Many things grew over those 25 years; masts and hay fever reports may have risen for unrelated reasons</li>
+      </ul>
+      <ol class="ladder"><li>What do the two variables have in common?</li><li>Would anything that rose over those 25 years be correlated with them?</li></ol>
+      <div class="solution"><p>Both rose over time. Anything else that rose over those years, such as the price of a loaf, would be correlated with them too. The correlation may be coincidence.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In 40 towns, the number of police officers for every 1,000 people and the number of crimes reported for every 1,000 people show positive correlation. A councillor says that police officers cause crime. Which reply is best?</p>
+      <ul class="options">
+        <li data-why="Both are counted for every 1,000 people, so the size of the town has already been taken out.">Bigger towns have more of both, so the size of the town explains it</li>
+        <li data-correct>Towns with more crime may employ more officers to deal with it</li>
+        <li data-why="Positive r shows the variables move together. It says nothing about which, if either, causes the other.">The councillor is right, because r is positive</li>
+      </ul>
+      <ol class="ladder"><li>Could the number of crimes affect the number of officers?</li><li>Which way could the cause run?</li></ol>
+      <div class="solution"><p>A town with a lot of crime is likely to employ more police officers. So the crime may cause the officers, not the other way round.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A grower wants to know whether a new feed makes tomato plants produce more fruit. Which gives the best evidence that it does?</p>
+      <ul class="options">
+        <li data-correct>Choose half of 40 similar plants at random to get the feed, treat all 40 the same in every other way, and compare their fruit</li>
+        <li data-why="Gardens that use the feed may differ in other ways (soil, sun, care), so any difference might not be due to the feed.">Compare gardens that already use the feed with gardens that do not</li>
+        <li data-why="Correlation from observed data does not show cause, however strong it is.">Find the correlation between the feed used and the fruit grown in 40 gardens</li>
+      </ul>
+      <ol class="ladder"><li>Which option changes only the feed, and keeps everything else the same?</li><li>Who decides which plants get the feed?</li></ol>
+      <div class="solution"><p>An experiment changes only the feed, and chance decides which plants get it. Then any difference in fruit is likely to be caused by the feed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Regression lines</h2>
+    <p>A line of best fit drawn by eye is different for every person who draws it. A <b>regression line</b> is found by a fixed rule from the data: it is the straight line that makes the sum of the squares of the vertical distances from the points to the line as small as possible. The line found this way is called the regression line of {m:y} on {m:x}, and software or a calculator works it out. On this page, as in the exam, it is always given.</p>
+    <p>A regression line is written {m:y=a+bx}. Compare it with {m:y=mx+c} from Straight lines: {m:b} plays the part of {m:m}, and {m:a} plays the part of {m:c}.</p>
+    <ul class="tick">
+      <li><b>The gradient {m:b}</b> is the predicted change in {m:y} for each increase of 1 in {m:x}. Its units are units of {m:y} per unit of {m:x}. For an increase of {m:k} in {m:x}, the predicted change in {m:y} is {m:b*k}.</li>
+      <li><b>The intercept {m:a}</b> is the predicted value of {m:y} when {m:x=0}. It means something only if {m:x=0} makes sense and is close to the data. Often it is not.</li>
+      <li><b>To predict</b> {m:y} for a value of {m:x}, put the value into the line.</li>
+      <li><b>The sign of {m:b} is always the sign of {m:r}.</b> A rising pattern gives a line with a positive gradient, and a falling pattern a negative one. When {m:r=0}, the line is flat: {m:b=0}.</li>
+    </ul>
+    <p>For the caf&eacute; data, the regression line of {m:y}, the number of cold drinks sold, on {m:x}, the highest temperature in degrees Celsius, worked out from the 10 pairs with a calculator&rsquo;s two-variable statistics mode, is {m:y=-14.2+2.76x}.</p>
+    <figure class="figure-lg">{fig:bivariate-cafe-line}<figcaption>The dashed regression line runs through the middle of the points, with some above it and some below.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> in the regression line {m:y=a+bx}, {m:b} is the predicted change in {m:y} for each increase of 1 in {m:x}, and {m:a} is the predicted {m:y} when {m:x=0}, which may have no sensible meaning. Say what each means in context, with units.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the caf&eacute;&rsquo;s line</h3>
+      <p>Use the line {m:y=-14.2+2.76x} for the caf&eacute;. Say what 2.76 and {m:-14.2} mean, and predict the number of cold drinks sold on a day with a highest temperature of 23 degrees Celsius.</p>
+      <ol class="steps"><li>2.76 is the gradient: for each extra degree, the line predicts about 2.76 more cold drinks sold.</li><li>{m:-14.2} is the predicted number of drinks at 0 degrees. A negative number of drinks is impossible, and 0 degrees is far below the coldest day in the data, 13 degrees. So it has no sensible meaning here.</li><li>At 23 degrees: {m:2.76*23=63.48}.</li><li>{m:y=-14.2+63.48=49.28}.</li></ol>
+      <p>The line predicts about 49 cold drinks on a day with a highest temperature of 23 degrees.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A delivery firm&rsquo;s regression line of {m:t}, the delivery time in minutes, on {m:d}, the distance in kilometres, is {m:t=8.4+2.15d}. Predict the delivery time for a distance of 12 kilometres. Both answers are exact.</p>
+      <ol class="steps"><li>The gradient part: {m:2.15*12=}<span class="blank" data-answers="25.8">___</span> minutes.</li><li>Add the intercept, 8.4. The predicted time is <span class="blank" data-answers="34.2">___</span> minutes.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2.15*12=25.8} and {m:8.4+25.8=34.2} minutes.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: regression lines</h2>
+    <div class="q" data-answers="6.49" data-mode="value">
+      <p class="qtext">For 15 bushes, the regression line of {m:y}, the mass of fruit in kilograms, on {m:x}, the hours of sunshine a day, is {m:y=1.84+0.62x}. Predict the mass of fruit from a bush with 7.5 hours of sunshine a day, in kilograms, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=7.5} into the line.</li><li>{m:0.62*7.5=4.65}. Add 1.84.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.65">That is the gradient part only. Add the intercept, 1.84.</li>
+        <li data-if="18.45;18.5">That adds 1.84 and 0.62 before multiplying. Multiply 0.62 by 7.5 first, then add 1.84.</li>
+      </ul>
+      <div class="solution"><p>{m:0.62*7.5=4.65}, so {m:y=1.84+4.65=6.49} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="10.2" data-mode="value">
+      <p class="qtext">In a study of 20 ponds, the regression line of {m:y}, the number of clumps of frog spawn, on {m:x}, the area of the pond in square metres, is {m:y=3.2+0.85x}. By how much does the predicted number of clumps go up when the area increases by 12 square metres? Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The gradient is the predicted increase for each extra square metre.</li><li>Multiply the gradient by 12. The intercept does not change the increase.</li></ol>
+      <ul class="wrong">
+        <li data-if="13.4">That is the predicted number for a pond of 12 square metres. The question asks for the increase.</li>
+        <li data-if="0.85">That is the increase for 1 more square metre. Here the area goes up by 12.</li>
+      </ul>
+      <div class="solution"><p>The increase is {m:0.85*12=10.2} clumps. The intercept, 3.2, is the same at every area, so it does not affect the increase.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A cook&rsquo;s regression line of {m:t}, the cooking time in minutes, on {m:w}, the mass of a joint of meat in kilograms, is {m:t=25+38w}. What does the 38 mean?</p>
+      <ul class="options">
+        <li data-why="That describes the 25: the predicted time when the mass is 0.">The cooking time for a joint with no mass</li>
+        <li data-correct>Each extra kilogram adds about 38 minutes to the predicted cooking time</li>
+        <li data-why="38 is a number of minutes for each kilogram, not a mass.">The largest joint that can be cooked, in kilograms</li>
+      </ul>
+      <ol class="ladder"><li>Which letter does 38 multiply, and what does that letter stand for?</li><li>What does the gradient of a regression line mean?</li></ol>
+      <div class="solution"><p>38 is the gradient, in minutes per kilogram: each extra kilogram adds about 38 minutes to the predicted cooking time.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For 40 winter nights with the lowest temperature from {m:-6} to 5 degrees Celsius, the regression line of {m:y}, the number of call-outs a breakdown service gets, on {m:x}, the lowest temperature in degrees Celsius, is {m:y=62-4.5x}. What is the best comment on the 62?</p>
+      <ul class="options">
+        <li data-why="An intercept has a sensible meaning when x = 0 makes sense and is inside the data. Here it is both.">It has no sensible meaning, because an intercept never does</li>
+        <li data-correct>It is the predicted number of call-outs on a night with a lowest temperature of 0 degrees, which is inside the data, so it makes sense</li>
+        <li data-why="The change for each degree is the gradient, 4.5, not the 62.">The number of call-outs goes down by 62 for each degree warmer</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:x=0} into the line. What night does that describe?</li><li>Is 0 degrees inside {m:-6} to 5?</li></ol>
+      <div class="solution"><p>62 is the predicted number of call-outs on a night with a lowest temperature of 0 degrees. Nights from 6 degrees below 0 to 5 degrees above are in the data, so 0 degrees is inside it, and the intercept has a sensible meaning here.</p></div>
+    </div>
+    <div class="q" data-answers="291" data-mode="value">
+      <p class="qtext">For 14 winter weeks, the regression line of {m:y}, the gas a house used in kilowatt hours, on {m:x}, the mean outdoor temperature in degrees Celsius, is {m:y=412-18.6x}. Predict the gas used in a week with a mean temperature of 6.5 degrees Celsius, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=6.5} into the line. The gradient is negative.</li><li>{m:18.6*6.5=120.9}. Take it away from 412.</li></ol>
+      <ul class="wrong">
+        <li data-if="532.9;533">The line has &minus;18.6x, so take 120.9 away from 412, not add it.</li>
+        <li data-if="120.9;121">That is the gradient part only. Take it away from 412.</li>
+        <li data-if="291.1">Round to 3 significant figures, as the question asks.</li>
+      </ul>
+      <div class="solution"><p>{m:18.6*6.5=120.9}, so {m:y=412-120.9=291.1}, which is 291 kilowatt hours to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A data set has {m:r=-0.78}. Which of these could be its regression line of y on x?</p>
+      <ul class="options">
+        <li data-why="This line rises, so its data would have positive r. The sign of b is always the sign of r.">y = 5.2 + 0.4x</li>
+        <li data-correct>y = 5.2 &minus; 0.4x</li>
+        <li data-why="The gradient here is +0.4, so the line rises. A negative intercept does not make the correlation negative.">y = &minus;5.2 + 0.4x</li>
+      </ul>
+      <ol class="ladder"><li>What does a negative r tell you about the direction of the pattern?</li><li>Which line has a negative gradient?</li></ol>
+      <div class="solution"><p>Negative {m:r} means the points fall from left to right, so the regression line has a negative gradient. Only {m:y=5.2-0.4x} does. The sign of {m:a} tells you nothing about the correlation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Interpolation and extrapolation</h2>
+    <p>A prediction from a regression line is only as good as the data behind it.</p>
+    <p>You met the word <b>interpolation</b> in <a href="single-variable.html">Diagrams for one variable</a>, where it meant estimating a value between two plotted points on a cumulative frequency graph. Here it is used in a different way: for a prediction from a regression line at a value of {m:x} between the smallest and largest {m:x} in the data. Both uses mean working inside what you have.</p>
+    <ul class="tick">
+      <li><b>Interpolation</b> is predicting for a value of {m:x} inside the range of the data. The line was fitted there, so the prediction is reliable if the correlation is strong.</li>
+      <li><b>Extrapolation</b> is predicting for a value of {m:x} outside the range of the data. There are no data there, and the pattern may change (the fertiliser yields rose, then fell). An extrapolated prediction is unreliable, however strong the correlation.</li>
+      <li><b>Weak correlation</b> means the points are far from the line, so even an interpolated prediction can be far out.</li>
+      <li><b>Predict {m:y} from {m:x} only.</b> The regression line of {m:y} on {m:x} is made for predicting {m:y}. It was fitted to make the vertical distances, in {m:y}, small (section 5), not the distances in {m:x}. So rearranging it to predict {m:x} from {m:y} does not give a reliable estimate: that needs a different line, of {m:x} on {m:y}, which is not on this page.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> interpolation (inside the range of the data) is reliable when the correlation is strong. Extrapolation (outside the range) is unreliable. Use the line of {m:y} on {m:x} to predict {m:y}, not {m:x}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: inside and outside the data</h3>
+      <p>For water between 20 and 60 degrees Celsius, the regression line of {m:y}, the time a sugar cube takes to dissolve in seconds, on {m:x}, the water temperature in degrees Celsius, is {m:y=84.5-0.92x}, with {m:r=-0.96}. Predict the time at 35 degrees and at 95 degrees, and comment on each prediction.</p>
+      <ol class="steps"><li>At 35 degrees: {m:0.92*35=32.2}, so {m:y=84.5-32.2=52.3} seconds.</li><li>35 is inside 20 to 60, so this is interpolation. {m:r=-0.96} is strong, so the prediction is reliable.</li><li>At 95 degrees: {m:0.92*95=87.4}, so {m:y=84.5-87.4=-2.9} seconds.</li><li>95 is outside 20 to 60, so this is extrapolation. A negative time is impossible: the straight-line pattern does not carry on that far.</li></ol>
+      <p>The first prediction, 52.3 seconds, is reliable. The second is meaningless.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For apple trees from 4 to 15 years old, the regression line of {m:y}, the mass of apples a tree gives in kilograms, on {m:x}, the age of the tree in years, is {m:y=6.5+3.4x}, with {m:r=0.91}. Predict the mass for a tree that is 9 years old. Both answers are exact.</p>
+      <ol class="steps"><li>The gradient part: {m:3.4*9=}<span class="blank" data-answers="30.6">___</span> kilograms.</li><li>Add 6.5. The predicted mass is <span class="blank" data-answers="37.1">___</span> kilograms.</li><li>9 years is inside 4 to 15 years, so this is interpolation, and {m:r} is strong: the prediction is reliable.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3.4*9=30.6} and {m:6.5+30.6=37.1} kilograms.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: interpolation and extrapolation</h2>
+    <div class="q" data-answers="45.8" data-mode="value">
+      <p class="qtext">For 18 lorries carrying loads from 2.5 to 9.0 tonnes, the regression line of {m:y}, the fuel used in litres for each 100 kilometres, on {m:x}, the load in tonnes, is {m:y=17.3+4.6x}. Predict the fuel used by a lorry with a load of 6.2 tonnes, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=6.2} into the line.</li><li>{m:4.6*6.2=28.52}. Add 17.3.</li></ol>
+      <ul class="wrong">
+        <li data-if="28.52;28.5">That is the gradient part only. Add the intercept, 17.3.</li>
+        <li data-if="45.82">Round to 3 significant figures, as the question asks.</li>
+      </ul>
+      <div class="solution"><p>{m:4.6*6.2=28.52}, so {m:y=17.3+28.52=45.82}, which is 45.8 to 3 significant figures, in litres for each 100 kilometres. 6.2 tonnes is inside the data, so this is interpolation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A running club has a regression line of {m:y}, a runner&rsquo;s time for 10 kilometres, on {m:x}, the distance the runner trains each week, from 22 runners who train between 10 and 40 kilometres a week. Here {m:r=-0.95}. Which prediction from the line is the most reliable?</p>
+      <ul class="options">
+        <li data-why="60 kilometres is more than any runner in the data trains: that is extrapolation.">The prediction for a runner who trains 60 kilometres a week</li>
+        <li data-correct>The prediction for a runner who trains 25 kilometres a week</li>
+        <li data-why="No runner in the data trains less than 10 kilometres a week, so 0 is outside the data: that is extrapolation.">The prediction for a runner who does no training</li>
+      </ul>
+      <ol class="ladder"><li>Which amount of training is inside the range of the data?</li><li>Interpolation with strong correlation is reliable.</li></ol>
+      <div class="solution"><p>25 kilometres is inside 10 to 40, so the prediction there is interpolation, and {m:r=-0.95} is strong. The other two are extrapolation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A garden centre has a regression line of {m:y}, its sales of seed packets in a week, on {m:x}, the hours of sunshine that week, from weeks with 5 to 30 hours of sunshine. Here {m:r=0.21}. Is the line&rsquo;s prediction for a week with 18 hours of sunshine reliable?</p>
+      <ul class="options">
+        <li data-why="Being inside the range is not enough. With r = 0.21 the points are far from the line.">Yes, because 18 is inside the range of the data</li>
+        <li data-correct>No: 18 is inside the range, but r = 0.21 shows weak correlation, so the points are far from the line</li>
+        <li data-why="A regression line gives an estimate, never an exact value.">Yes, because a regression line gives exact values</li>
+      </ul>
+      <ol class="ladder"><li>Is 18 hours inside 5 to 30 hours?</li><li>What does r = 0.21 say about how close the points are to the line?</li></ol>
+      <div class="solution"><p>18 is inside the range, so it is interpolation. But {m:r=0.21} is weak: the points are widely spread about the line, so a prediction from it could be far out.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A hotel has a regression line of {m:y}, the water used in a day in litres, on {m:x}, the number of guests that day. The manager rearranges it to estimate the number of guests on a day when a known amount of water was used. What is the best comment?</p>
+      <ul class="options">
+        <li data-correct>It is not reliable: the line of y on x is made for predicting the water from the guests, not the guests from the water</li>
+        <li data-why="Rearranging gives an equation, but not the best estimate of x: that needs a different line, of x on y.">It is fine, because any straight line can be rearranged</li>
+        <li data-why="The problem is not the size of the numbers but which variable the line was made to predict.">It is fine as long as the answer is a whole number of guests</li>
+      </ul>
+      <ol class="ladder"><li>Which variable was the line made to predict?</li><li>What would you need to predict x from y?</li></ol>
+      <div class="solution"><p>The regression line of {m:y} on {m:x} predicts the water used from the number of guests. To estimate the guests from the water, a different line, of {m:x} on {m:y}, is needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Distinct sections of a population</h2>
+    <p>A population can be made of <b>distinct sections</b>: groups such as different places, species, machines or seasons, which may behave differently. If you put them on one scatter diagram, the pattern for all of them together can be quite different from the pattern inside each one. Putting sections together can make a strong correlation appear, or hide the correlation that each section has.</p>
+    <p>So look for clusters of points that come from different groups. Describe each section on its own, and use a separate regression line for each.</p>
+    <p><b>The practice data set.</b> The examples below use <a href="data-set.html">the practice data set</a> of monthly weather at Lerwick (Shetland), Tiree (Inner Hebrides) and Oxford, from 1991 to 2020. Each row is one month at one station, and these columns are used:</p>
+    <ul class="tick">
+      <li><code>sun_hours</code>: the total hours of sunshine in the month;</li>
+      <li><code>tmax_degC</code>: the <em>mean daily maximum temperature</em> for the month, in degrees Celsius: each day&rsquo;s highest temperature, averaged over the month;</li>
+      <li><code>tmin_degC</code>: the <em>mean daily minimum temperature</em>: each day&rsquo;s lowest temperature, averaged over the month;</li>
+      <li><code>airfrost_days</code>: the number of days in the month with an air frost, when the air temperature fell below 0 degrees Celsius;</li>
+      <li><code>rain_mm</code>: the total rainfall in the month, in millimetres.</li>
+    </ul>
+    <p>The values of {m:r} and the regression lines below were worked out from the data set&rsquo;s rows with a spreadsheet. A calculator&rsquo;s two-variable statistics mode gives the same values.</p>
+    <figure class="figure-lg">{fig:bivariate-july-two-stations}<figcaption>Every July at Lerwick and at Oxford from 1991 to 2020. The points form two separate groups: Lerwick&rsquo;s Julys at the bottom left, Oxford&rsquo;s at the top right.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> when the data come from distinct sections, the pattern for all the data together can differ from the pattern in each section. Look for clusters, describe each section separately, and do not use one section&rsquo;s line for another.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two stations in July</h3>
+      <p>The diagram shows the total sunshine, <code>sun_hours</code>, and the mean daily maximum temperature, <code>tmax_degC</code>, for the 30 Julys at Lerwick and the 30 Julys at Oxford. For all 60 Julys together, {m:r=0.90}. For Oxford alone {m:r=0.84}, and for Lerwick alone {m:r=0.51}. What do the values show?</p>
+      <ol class="steps"><li>The points form two groups. Every Lerwick July has a mean daily maximum below 17 degrees Celsius, and every Oxford July is above 20 degrees. Most Lerwick Julys also have less sunshine than any Oxford July.</li><li>Together, {m:r=0.90}: strong positive correlation. But much of it comes from the gap between the two groups. Oxford is much further south than Lerwick, and its Julys are both sunnier and warmer.</li><li>Inside each station the correlation is weaker: strong at Oxford, {m:r=0.84}, and only moderate at Lerwick, {m:r=0.51}.</li></ol>
+      <p>The two stations are distinct sections. One line through all 60 points would describe neither station well: describe each one, and use a line for each.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For the 30 Julys at Oxford alone, with sunshine from 157 to 303.7 hours, the regression line of {m:y}, the mean daily maximum temperature in degrees Celsius, on {m:x}, the total sunshine in hours, is {m:y=14.93+0.0383x}. Predict the mean daily maximum temperature for an Oxford July with 230 hours of sunshine.</p>
+      <ol class="steps"><li>The gradient part, exactly: {m:0.0383*230=}<span class="blank" data-answers="8.809">___</span> degrees.</li><li>Add 14.93. The prediction, to 3 significant figures, is <span class="blank" data-answers="23.7">___</span> degrees Celsius.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.0383*230=8.809} and {m:14.93+8.809=23.739}, which is 23.7 degrees Celsius to 3 significant figures. 230 hours is inside the data, so this is interpolation.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: distinct sections and the data set</h2>
+    <p>These questions use <a href="data-set.html">the practice data set</a>. The values of {m:r} and the lines were worked out from its rows with a spreadsheet.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">For January, the correlation between <code>sun_hours</code> and <code>tmax_degC</code> is {m:r=-0.61} at Tiree (29 Januaries: one has no sunshine value) and {m:r=0.22} at Oxford. For the 59 Januaries at both stations together, {m:r=0.00} to 2 decimal places. What is the best conclusion?</p>
+      <ul class="options">
+        <li data-why="Each station on its own shows some correlation. Putting them together hides it.">Sunshine and temperature are not related in January at either station, because r for both together is 0.00</li>
+        <li data-correct>The two stations are distinct sections with different patterns, and putting them together hides both: describe each station on its own</li>
+        <li data-why="Different sections can show different patterns. Neither value is a mistake.">Tiree&rsquo;s value must be a mistake, because the other values are not negative</li>
+      </ul>
+      <ol class="ladder"><li>Compare the signs of r at the two stations.</li><li>What happens when a falling pattern and a rising pattern are put on one diagram?</li></ol>
+      <div class="solution"><p>At Tiree, sunnier Januaries tend to be colder (moderate negative correlation). At Oxford there is weak positive correlation. Put together, the two patterns cancel out and {m:r} is about 0. Each station should be described on its own.</p></div>
+    </div>
+    <div class="q" data-answers="8.7" data-mode="value">
+      <p class="qtext">For the 30 Januaries at Oxford, with <code>tmin_degC</code> from {m:-1.0} to 4.8, {m:r=-0.91}, and the regression line of {m:y}, the number of days of air frost (<code>airfrost_days</code>), on {m:x}, the mean daily minimum temperature in degrees Celsius (<code>tmin_degC</code>), is {m:y=15.96-3.16x}. Predict the number of days of air frost in an Oxford January with a mean daily minimum of 2.3 degrees Celsius, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=2.3} into the line. The gradient is negative.</li><li>{m:3.16*2.3=7.268}. Take it away from 15.96.</li></ol>
+      <ul class="wrong">
+        <li data-if="23.2;23.23;23.228">The line has &minus;3.16x, so take 7.268 away from 15.96, not add it.</li>
+        <li data-if="7.3;7.27;7.268">That is the gradient part only. Take it away from 15.96.</li>
+        <li data-if="8.69;8.692">Round to 1 decimal place, as the question asks.</li>
+      </ul>
+      <div class="solution"><p>{m:3.16*2.3=7.268}, so {m:y=15.96-7.268=8.692}, which is 8.7 days to 1 decimal place. 2.3 is inside {m:-1.0} to 4.8, and {m:r=-0.91} is strong, so the prediction is reliable.</p></div>
+    </div>
+    <div class="q" data-answers="4.58" data-mode="value">
+      <p class="qtext">For the 30 Marches at Oxford, the regression line of {m:y}, the number of days of air frost, on {m:x}, the mean daily minimum temperature in degrees Celsius, is {m:y=12.14-2.29x}. By how many days does the predicted number of air frosts fall when the mean daily minimum rises by 2 degrees Celsius? Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The gradient is the change for each rise of 1 degree. Here the rise is 2 degrees.</li><li>Multiply 2.29 by 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.56">That is the predicted number of air frosts when the minimum is 2 degrees. The question asks how much the prediction falls.</li>
+        <li data-if="2.29">That is the fall for a rise of 1 degree. Here the rise is 2 degrees.</li>
+      </ul>
+      <div class="solution"><p>Each rise of 1 degree lowers the prediction by 2.29 days, so a rise of 2 degrees lowers it by {m:2.29*2=4.58} days.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For the 30 Decembers at Oxford, with <code>tmin_degC</code> from {m:-2.2} to 8.3, the regression line of {m:y}, the number of days of air frost, on {m:x}, the mean daily minimum temperature, is {m:y=15.06-2.46x}. For a December with a mean daily minimum of 9.5 degrees Celsius, the line gives {m:-8.31} days. What has gone wrong?</p>
+      <ul class="options">
+        <li data-why="Putting 9.5 into the line does give &minus;8.31. The problem is using the line there at all.">The arithmetic is wrong: the line cannot give a negative answer</li>
+        <li data-why="The gradient is negative because warmer Decembers have fewer frosts. That is right.">The gradient should be positive</li>
+        <li data-correct>No December in the data was as warm as 9.5 degrees, and past about 6 degrees the line runs on below 0 frosts, which no month can have</li>
+      </ul>
+      <ol class="ladder"><li>Is 9.5 inside {m:-2.2} to 8.3?</li><li>For what value of {m:x} does the line give 0 days?</li></ol>
+      <div class="solution"><p>9.5 degrees is warmer than any December in the data, so the prediction is an extrapolation. The line reaches 0 days at about {m:x=6.1}; the number of frosts stops there, but the line keeps falling.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Should the regression line for the Julys at Oxford, from the last &ldquo;Now you finish it&rdquo;, be used to predict the mean daily maximum temperature of a Lerwick July from its sunshine?</p>
+      <ul class="options">
+        <li data-why="r = 0.84 shows the line suits Oxford. Lerwick is a different section, with a different pattern.">Yes, because the Oxford line has strong correlation, r = 0.84</li>
+        <li data-why="Temperature and sunshine are measured the same way at both stations. The problem is that the stations behave differently.">No, because Lerwick measures temperature differently</li>
+        <li data-correct>No: Lerwick is a distinct section with a different pattern, and most of its July sunshine totals are below Oxford&rsquo;s lowest, 157 hours</li>
+      </ul>
+      <ol class="ladder"><li>Do the two stations form one group or two on the diagram?</li><li>Are Lerwick&rsquo;s sunshine totals inside the range of Oxford&rsquo;s data?</li></ol>
+      <div class="solution"><p>Lerwick&rsquo;s Julys are a different section: much cooler for the same sunshine. Most of its sunshine totals are also below 157 hours, so using the Oxford line would be extrapolation as well. For 120 hours, the Oxford line gives about 19.5 degrees, far above any Lerwick July.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the pattern back to the data</h2>
+    <p>So far you started with the data and found the pattern: a description, a value of {m:r}, a prediction from a line. You can also go the other way: from a description or a value of {m:r} back to what the diagram looks like, and from two predictions back to the line itself.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the points to the pattern: direction and strength, then {m:r}. From the line and a value of {m:x} to a prediction of {m:y}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:r} to the picture: its sign gives the direction and its size how close the points are to a line. From two predictions, which are two points on the line, to {m:b} and {m:a}, as in Straight lines.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the line from two predictions</h3>
+      <p>A report gives two predictions from its regression line of {m:y} on {m:x}: {m:y=31.6} when {m:x=10}, and {m:y=40.6} when {m:x=25}. Find the line.</p>
+      <ol class="steps"><li>Both predictions lie on the line, so they are two points on it: {m:(10, 31.6)} and {m:(25, 40.6)}.</li><li>The gradient: {m:b=frac(40.6-31.6, 25-10)=frac(9, 15)=0.6}.</li><li>The intercept: {m:31.6=a+0.6*10}, so {m:a=31.6-6=25.6}.</li></ol>
+      <p>The line is {m:y=25.6+0.6x}. Check: {m:0.6*25=15} and {m:25.6+15=40.6}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the picture from r</h3>
+      <p>A scatter diagram has {m:r=-0.3}. Describe what it looks like.</p>
+      <ol class="steps"><li>The sign is negative, so the points drift down from left to right.</li><li>The size, 0.3, is small, so the points are spread widely around any line.</li></ol>
+      <p>A loose cloud of points that falls a little from left to right: weak negative correlation.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A regression line of {m:y} on {m:x} predicts {m:y=13.9} when {m:x=4}, and {m:y=8.3} when {m:x=12}. Find the line. Both answers are exact.</p>
+      <ol class="steps"><li>The gradient: {m:b=frac(8.3-13.9, 12-4)=}<span class="blank" data-answers="-0.7">___</span>.</li><li>The intercept: {m:a=13.9-b*4=}<span class="blank" data-answers="16.7">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:b=frac(-5.6, 8)=-0.7} and {m:a=13.9+2.8=16.7}, so the line is {m:y=16.7-0.7x}. Check: {m:0.7*12=8.4} and {m:16.7-8.4=8.3}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.44" data-mode="value">
+      <p class="qtext">A regression line of {m:y} on {m:x} predicts {m:y=22.4} when {m:x=15}, and {m:y=33.4} when {m:x=40}. Find the gradient {m:b}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The two predictions are two points on the line.</li><li>{m:b=frac(33.4-22.4, 40-15)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That is the change in y only. Divide it by the change in x, 25.</li>
+        <li data-if="2.27;2.3;2.273;2.2727">That is the change in x over the change in y, the wrong way up.</li>
+      </ul>
+      <div class="solution"><p>{m:b=frac(11, 25)=0.44}. Each increase of 1 in {m:x} raises the prediction by 0.44.</p></div>
+    </div>
+    <div class="q" data-answers="59.3" data-mode="value">
+      <p class="qtext">A regression line of {m:y} on {m:x} predicts {m:y=52.1} when {m:x=6}, and {m:y=40.1} when {m:x=16}. Find the intercept {m:a}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the gradient first: {m:frac(40.1-52.1, 16-6)}.</li><li>The gradient is {m:-1.2}. Then {m:52.1=a+(-1.2)*6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.2">That is the gradient. The question asks for the intercept, a.</li>
+        <li data-if="44.9">The gradient is negative: {m:52.1=a-7.2}, so add 7.2 to 52.1.</li>
+      </ul>
+      <div class="solution"><p>{m:b=frac(-12, 10)=-1.2}. Then {m:52.1=a-7.2}, so {m:a=59.3}. Check: {m:1.2*16=19.2} and {m:59.3-19.2=40.1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these four-point data sets, written as {m:(x, y)}, has a correlation coefficient of exactly {m:-1}?</p>
+      <ul class="options">
+        <li data-why="These points rise: y goes up by 2 each time. They all lie on a straight line, so the value is exactly 1, not &minus;1.">(1, 12), (2, 14), (3, 16), (4, 18)</li>
+        <li data-why="These points fall, but by 3, then 0, then 4: they are not all on one straight line, so the value is between &minus;1 and 0.">(1, 18), (2, 15), (3, 15), (4, 11)</li>
+        <li data-correct>(1, 18), (2, 16), (3, 14), (4, 12)</li>
+      </ul>
+      <ol class="ladder"><li>The value is exactly &minus;1 only when every point lies on one straight line that falls.</li><li>In which set does y fall by the same amount each time x goes up by 1?</li></ol>
+      <div class="solution"><p>In the third set, {m:y} falls by 2 each time {m:x} goes up by 1, so every point lies on the line {m:y=20-2x}, which falls. That is perfect negative correlation, with a correlation coefficient of exactly {m:-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A regression line of y on x has gradient {m:b=-2.4}. Which of these could be the data&rsquo;s value of {m:r}?</p>
+      <ul class="options">
+        <li data-why="r and b always have the same sign. A falling line comes from a falling pattern.">r = 0.7</li>
+        <li data-correct>r = &minus;0.7</li>
+        <li data-why="When r = 0 the regression line is flat, with b = 0. Here b is not 0.">r = 0</li>
+      </ul>
+      <ol class="ladder"><li>What does a negative gradient say about the pattern of the points?</li><li>The sign of b is always the sign of r.</li></ol>
+      <div class="solution"><p>A negative gradient means the pattern falls, so {m:r} is negative: {m:r=-0.7}. It cannot be 0, because then the line would be flat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> &ldquo;For the rainfall and the river level, {m:r=-0.89}. That is weak correlation, because {m:r} is negative.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The sign gives only the direction; the size, 0.89, is close to 1, so the correlation is strong (and negative)</li>
+        <li data-why="&minus;0.89 is between &minus;1 and 1, so it is a possible value of r.">r cannot be negative</li>
+        <li data-why="A negative r does not mean weak. The size gives the strength.">Nothing: a negative r always means weak correlation</li>
+      </ul>
+      <ol class="ladder"><li>Which part of r gives the direction, and which the strength?</li><li>How close is 0.89 to 1?</li></ol>
+      <div class="solution"><p>The size of {m:r} gives the strength. 0.89 is close to 1, so this is strong negative correlation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gus says:</b> &ldquo;The regression line of the price of a train ticket, y pounds, on the distance, x miles, is {m:y=3.9+0.21x}. So each extra mile adds 3.90 pounds to the predicted price.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-why="The line is given, so there is no need to work it out again. The slip is in reading it.">The line should have been worked out again</li>
+        <li data-correct>Each extra mile adds 0.21 pounds: the gradient is 0.21, and 3.9 is the predicted price at 0 miles</li>
+        <li data-why="The 3.9 is the intercept, the predicted price at 0 miles. It is not the price for each mile.">Each extra mile adds 4.11 pounds, because 3.9 + 0.21 = 4.11</li>
+      </ul>
+      <ol class="ladder"><li>Which number in {m:y=a+bx} multiplies x?</li><li>What does the number on its own mean?</li></ol>
+      <div class="solution"><p>The gradient, 0.21, is the extra predicted cost for each mile. The intercept, 3.9, is the predicted price for 0 miles.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Hal says:</b> &ldquo;I have a regression line of the time a cyclist takes to recover after a race on the cyclist&rsquo;s age, from 20 cyclists aged 18 to 45, with {m:r=0.83}. A 48-year-old is close to 45, so the line&rsquo;s prediction for her is interpolation.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-why="0.83 is strong correlation. The slip is about where the prediction is made.">r = 0.83 is too weak for any prediction</li>
+        <li data-correct>48 is not between 18 and 45, so the prediction is an extrapolation, however close it is</li>
+        <li data-why="Interpolation means between the smallest and largest x in the data. Anything outside that is extrapolation, however close.">Nothing: an age a few years outside the data counts as inside it</li>
+      </ul>
+      <ol class="ladder"><li>What are the youngest and oldest ages in the data?</li><li>Is 48 between them?</li></ol>
+      <div class="solution"><p>The ages in the data run from 18 to 45, and 48 is not between them, so this is extrapolation. Being only 3 years outside is less of a stretch than being 30 years outside, but nothing in the data shows that the pattern carries on to 48.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ivy says:</b> &ldquo;I found a regression line of the daily milk yield on the daily feed from all 40 cows on two farms together. The hill farm keeps a different breed from the valley farm, and I will use my line to predict the yield of a hill farm cow.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-why="More data help only when they follow the same pattern. Cows of a different breed may not.">Nothing: a line from more cows is always better</li>
+        <li data-correct>A line through both farms&rsquo; cows may fit neither farm: the prediction should come from a line found from the hill farm&rsquo;s cows</li>
+        <li data-why="Rearranging the line would predict the feed, which is not what Ivy wants. The problem is which cows the line came from.">She should rearrange the line to predict the feed instead</li>
+      </ul>
+      <ol class="ladder"><li>Could the hill farm&rsquo;s cows follow a different pattern from the valley farm&rsquo;s?</li><li>Which cows should the line for a hill farm cow come from?</li></ol>
+      <div class="solution"><p>With different breeds, the two farms are distinct sections. A line through all 40 cows can sit between the two farms&rsquo; patterns and fit neither, so a prediction for a hill farm cow should use a line found from the hill farm&rsquo;s cows alone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="26.9" data-mode="value">
+      <p class="qtext">For days with 20 to 90 swimmers, a leisure centre&rsquo;s regression line of {m:y}, the towel laundry in kilograms, on {m:x}, the number of swimmers, is {m:y=3.8+0.35x}. Predict the towel laundry on a day with 66 swimmers, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=66} into the line.</li><li>{m:0.35*66=23.1}. Add 3.8.</li></ol>
+      <ul class="wrong"><li data-if="23.1">That is the gradient part only. Add the intercept, 3.8.</li></ul>
+      <div class="solution"><p>{m:0.35*66=23.1}, so {m:y=3.8+23.1=26.9} kilograms. 66 swimmers is inside the data, so this is interpolation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A study of 30 streams measures the speed of the water and the number of mayfly larvae found in a net. Which is the explanatory variable?</p>
+      <ul class="options">
+        <li data-correct>The speed of the water</li>
+        <li data-why="The larvae cannot change the speed of the water. The number of larvae is the response.">The number of mayfly larvae</li>
+        <li data-why="The size of the net is kept the same, so it is not one of the two variables.">The size of the net</li>
+      </ul>
+      <ol class="ladder"><li>Which variable could affect the other?</li><li>Can the larvae change how fast the water flows?</li></ol>
+      <div class="solution"><p>The speed of the water may affect how many larvae live there, so it is the explanatory variable, on the horizontal axis.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which value of the correlation coefficient fits &ldquo;weak negative correlation&rdquo;?</p>
+      <ul class="options">
+        <li data-why="&minus;0.94 is close to &minus;1: strong negative correlation.">r = &minus;0.94</li>
+        <li data-correct>r = &minus;0.24</li>
+        <li data-why="0.24 is weak, but positive.">r = 0.24</li>
+      </ul>
+      <ol class="ladder"><li>Negative: which values are below 0?</li><li>Weak: which of those is close to 0?</li></ol>
+      <div class="solution"><p>{m:r=-0.24} is negative and close to 0: weak negative correlation.</p></div>
+    </div>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">For an outdoor pool, the regression line of {m:y}, the number of visitors in a day, on {m:x}, the rainfall that day in millimetres, is {m:y=140-3.5x}. By how much does the predicted number of visitors fall when the rainfall increases by 6 millimetres? The answer is a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Each extra millimetre lowers the prediction by 3.5.</li><li>Multiply 3.5 by 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="119">That is the predicted number of visitors on a day with 6 millimetres of rain. The question asks how much the prediction falls.</li>
+        <li data-if="-21">The question asks by how much it falls, so give the size of the fall: a positive number.</li>
+      </ul>
+      <div class="solution"><p>{m:3.5*6=21}: the predicted number of visitors falls by 21.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For 24 rivers with water temperatures from 3 to 18 degrees Celsius, a regression line of {m:y}, the oxygen dissolved in the water, on {m:x}, the water temperature in degrees Celsius, is found. Which of these predictions is an extrapolation?</p>
+      <ul class="options">
+        <li data-why="3.5 degrees is inside 3 to 18 degrees, so that is interpolation.">The prediction for water at 3.5 degrees</li>
+        <li data-why="17 degrees is inside 3 to 18 degrees, so that is interpolation.">The prediction for water at 17 degrees</li>
+        <li data-correct>The prediction for water at 25 degrees</li>
+      </ul>
+      <ol class="ladder"><li>Extrapolation is outside the range of the data.</li><li>Which temperature is not between 3 and 18 degrees?</li></ol>
+      <div class="solution"><p>25 degrees is warmer than any river in the data, 18 degrees at most, so predicting there is extrapolation.</p></div>
+    </div>
+    <div class="q" data-answers="-0.5" data-mode="value">
+      <p class="qtext">A regression line of {m:y} on {m:x} predicts {m:y=19.2} when {m:x=8}, and {m:y=13.2} when {m:x=20}. Find the gradient {m:b}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The two predictions are two points on the line.</li><li>{m:b=frac(13.2-19.2, 20-8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">y falls from 19.2 to 13.2 as x rises, so the gradient is negative.</li>
+        <li data-if="-2">That is the change in x over the change in y, the wrong way up.</li>
+      </ul>
+      <div class="solution"><p>{m:b=frac(-6, 12)=-0.5}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact, reason or value.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>From <a href="data-set.html">the practice data set</a>, for the 30 Junes at Tiree, the correlation between the total rainfall, <code>rain_mm</code>, and the total sunshine, <code>sun_hours</code>, is {m:r=-0.52}. The rainfall in these Junes runs from 22.9 to 135.8 millimetres. The regression line of {m:y}, the sunshine in hours, on {m:x}, the rainfall in millimetres, is {m:y=246.7-0.832x}.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Describe the correlation between rainfall and sunshine in these Junes, in context. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The sign of r gives the direction; its size gives the strength.</li><li>Say what it means for rain and sunshine.</li></ol>
+      <div class="solution"><p>Moderate negative correlation: Junes with more rain tend to have less sunshine.</p><ul class="markscheme"><li><b>B1</b> for negative correlation, with a statement in context (wetter Junes tend to be less sunny)</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Interpret the value 0.832 in the regression line, in context. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which letter does 0.832 multiply in the line?</li><li>What happens to the predicted sunshine for each extra millimetre of rain?</li></ol>
+      <div class="solution"><p>For each extra millimetre of rain in a June, the predicted sunshine falls by 0.832 hours.</p><ul class="markscheme"><li><b>B1</b> for each extra millimetre of rainfall lowering the predicted sunshine by 0.832 hours</li></ul></div>
+    </div>
+    <div class="q" data-answers="184" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Estimate the total sunshine in a June at Tiree with 75 millimetres of rain. Give your answer in hours, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=75} into the line.</li><li>{m:0.832*75=62.4}. Take it away from 246.7.</li></ol>
+      <ul class="wrong">
+        <li data-if="309.1;309">The line has &minus;0.832x, so take 62.4 away from 246.7, not add it.</li>
+        <li data-if="184.3">Round to 3 significant figures, as the question asks.</li>
+      </ul>
+      <div class="solution"><p>{m:0.832*75=62.4}, so {m:y=246.7-62.4=184.3}, which is 184 hours to 3 significant figures.</p><ul class="markscheme"><li><b>M1</b> for putting 75 into the line: {m:246.7-0.832*75}</li><li><b>A1</b> for 184</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Give two reasons why the line should not be used to estimate the sunshine in a June with 180 millimetres of rain. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is 180 inside the range of the rainfall data?</li><li>How strong is the correlation?</li></ol>
+      <div class="solution"><p>180 millimetres is outside the data, 22.9 to 135.8 millimetres, so the estimate would be an extrapolation: the pattern may not continue. Also, {m:r=-0.52} is only moderate, so the points are widely spread about the line and even estimates inside the data are rough.</p><ul class="markscheme"><li><b>B1</b> for 180 being outside the range of the data (extrapolation)</li><li><b>B1</b> for the correlation being only moderate, so the points are spread widely about the line</li></ul></div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>A gardener records, for lettuces growing in 16 beds in different gardens, the hours of direct sunlight each bed gets a day, from 6 to 14 hours, and how much the lettuce in each bed grows in a week. The gardener does not choose how much sun a bed gets. The product-moment correlation coefficient is {m:r=0.88}, and the regression line of {m:y}, the growth in millimetres, on {m:x}, the hours of sunlight a day, is {m:y=2.8+1.42x}.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] State which is the explanatory variable, with a reason. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which variable could change because of the other?</li><li>Can a lettuce&rsquo;s growth change how much sun its bed gets?</li></ol>
+      <div class="solution"><p>The hours of sunlight a day: the growth may change because of the sunlight, but the growth cannot change the sunlight.</p><ul class="markscheme"><li><b>B1</b> for the hours of sunlight, with a reason (it may affect the growth, and the growth cannot affect it)</li></ul></div>
+    </div>
+    <div class="q" data-answers="18.4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Predict the growth of the lettuce in a bed that gets 11 hours of sunlight a day. Give your answer in millimetres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=11} into the line.</li><li>{m:1.42*11=15.62}. Add 2.8.</li></ol>
+      <ul class="wrong">
+        <li data-if="15.6;15.62">That is the gradient part only. Add the intercept, 2.8.</li>
+        <li data-if="18.42">Round to 3 significant figures, as the question asks.</li>
+      </ul>
+      <div class="solution"><p>{m:1.42*11=15.62}, so {m:y=2.8+15.62=18.42}, which is 18.4 millimetres to 3 significant figures.</p><ul class="markscheme"><li><b>M1</b> for {m:2.8+1.42*11}</li><li><b>A1</b> for 18.4</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Explain why the line should not be used to predict the growth of the lettuce in a bed that gets 3 hours of sunlight a day. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What range of hours of sunlight is in the data?</li><li>Is 3 inside it?</li></ol>
+      <div class="solution"><p>3 hours is outside the data, 6 to 14 hours, so it would be extrapolation. The pattern may not continue: in deep shade a lettuce may hardly grow at all.</p><ul class="markscheme"><li><b>B1</b> for 3 hours being outside the range of the data, so the prediction is an extrapolation</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The gardener says: &ldquo;The value of {m:r} proves that more sunlight causes more growth.&rdquo; Comment on this claim. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Did the gardener choose which beds get more sun, or only record it?</li><li>Could the sunnier beds also differ in another way?</li></ol>
+      <div class="solution"><p>{m:r=0.88} shows strong positive correlation, but these data are only observed, and correlation in observed data does not prove cause. The sunnier beds are in different gardens, which may also have warmer soil or be watered more, and that may cause the growth. To show cause, an experiment would give different amounts of light to similar lettuces chosen at random, and keep everything else the same.</p><ul class="markscheme"><li><b>B1</b> for saying that correlation in observed data does not, on its own, prove cause</li><li><b>B1</b> for another factor that could explain the growth (such as warmer soil or more watering), or for describing a fair experiment</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the sign of {m:r} gives the direction.</b> Split the scatter diagram into four quarters, with a line across at the mean of the {m:y}-values and a line up at the mean of the {m:x}-values. When the points sit mostly (roughly speaking) in the top-right and bottom-left quarters, large {m:x} goes with large {m:y}: {m:r} is positive. When they sit mostly in the top-left and bottom-right, {m:r} is negative. When they are spread over all four, {m:r} is close to 0.</li>
+      <li><b>Why {m:b} has the same sign as {m:r}.</b> Both come from the same quarters. Points mostly in the top-right and bottom-left make a rising pattern, and the line that fits a rising pattern rises.</li>
+      <li><b>Why changing units does not change {m:r}.</b> Changing centimetres to metres multiplies every {m:x}-value by the same number. The diagram is stretched or squeezed, but the points stay in the same quarters and no closer to or further from a line. Changing degrees Celsius to degrees Fahrenheit also adds 32 to every value, which moves every point the same distance and leaves the pattern the same. {m:r} measures how close the points are to a line, so it does not change.</li>
+      <li><b>Why extrapolation is risky.</b> The line was fitted only where there are data. Outside that range, nothing in the data says the pattern carries on. The fertiliser yields rose and then fell; a straight line from the first five plots would have kept rising.</li>
+      <li><b>Why a third variable makes correlation.</b> If hot weather raises both ice cream sales and sunburn, then weeks with high sales are mostly hot weeks, which are also weeks with a lot of sunburn. The two move together without either one causing the other.</li>
+      <li><b>Why sections can make or hide correlation.</b> Two groups that sit apart on the diagram, one low and left and one high and right, look like a rising pattern together, even if each group on its own is a loose cloud. Two groups with opposite patterns, as at Tiree and Oxford in January, can cancel out to {m:r} close to 0.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Putting the response variable on the horizontal axis. The explanatory variable goes across.</li>
+      <li>Calling a negative {m:r} weak. The sign gives the direction; the size gives the strength.</li>
+      <li>Saying that {m:r} close to 0 means no relationship. The points may follow a curve: look at the diagram.</li>
+      <li>Saying that correlation shows cause. Check for a third variable, coincidence, or a cause the other way round.</li>
+      <li>Reading the intercept {m:a} as the change for each unit. That is the gradient {m:b}.</li>
+      <li>Trusting an extrapolated prediction because {m:r} is strong. Outside the data, the pattern may change.</li>
+      <li>Rearranging the line of {m:y} on {m:x} to predict {m:x} from {m:y}.</li>
+      <li>Using one line for data from distinct sections, or one section&rsquo;s line for another section.</li>
+      <li>Forgetting to say what a value means in context, with its units.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="bivariate">
+      <li><label><input type="checkbox"> name the explanatory and response variables, and put each on the right axis of a scatter diagram</label></li>
+      <li><label><input type="checkbox"> describe correlation by its direction and strength, in context, and spot a curved pattern or an outlier</label></li>
+      <li><label><input type="checkbox"> say what a value of the correlation coefficient {m:r} tells me, and what it does not</label></li>
+      <li><label><input type="checkbox"> explain why correlation does not show cause, with a third variable, coincidence or a reversed cause</label></li>
+      <li><label><input type="checkbox"> interpret {m:a} and {m:b} in a given regression line {m:y=a+bx}, and use it to predict</label></li>
+      <li><label><input type="checkbox"> tell interpolation from extrapolation, and say how reliable a prediction is</label></li>
+      <li><label><input type="checkbox"> spot distinct sections in a scatter diagram, and explain how they can change the pattern</label></li>
+      <li><label><input type="checkbox"> find a regression line from two of its predictions</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
