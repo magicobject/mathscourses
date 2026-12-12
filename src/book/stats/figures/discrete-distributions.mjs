@@ -44,7 +44,7 @@ export const FIGURES = {
     xlabel: 'Score on the spinner, x',
     id: 'discrete-distributions-uniform-spinner',
     title: 'A bar chart of the score on a fair spinner numbered 1 to 8',
-    desc: `Eight thin bars, at x = 1 to 8, all the same height, with P(X = x) on the vertical axis. Each height is 0.125, which is one eighth.`,
+    desc: `Eight thin bars, at x = 1 to 8, all the same height, with P(X = x) on the vertical axis. Each height is one eighth. The heights are: ${listBars(SPINNER, 'X')}.`,
   }),
 
   // ---- lesson 6: the larger score when two fair dice are rolled ----
