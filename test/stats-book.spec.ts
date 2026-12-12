@@ -167,8 +167,15 @@ test.describe('the practice data set page', () => {
     const table = region.locator('table');
     await expect(table.locator('caption')).toHaveText('Monthly weather in 2020 at Lerwick, Tiree and Oxford');
     await expect(table.locator('thead th[scope="col"]')).toHaveCount(10);
+    await expect(table.locator('thead th').first()).toHaveCSS('position', 'sticky'); // the column names stay in view as it scrolls
     await expect(table.locator('tbody tr')).toHaveCount(36);
     await expect(page.locator('main')).toContainText('The download has all 1080 rows.');
+  });
+
+  test('a row header in a topic page\'s table does not stick: only column headers do', async ({ page }) => {
+    await page.goto('/courses/a-level-statistics/probability-laws.html');
+    const rowHeader = page.locator('.data-table tbody th[scope="row"]').first();
+    await expect(rowHeader).toHaveCSS('position', 'static');
   });
 
   test('credits the source and licence as plain text, with no link to another website', async ({ page }) => {
