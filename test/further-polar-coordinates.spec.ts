@@ -50,7 +50,7 @@ test.describe('the Polar coordinates page marks answers as it promises', () => {
     await expect(q).toHaveCount(1);
     await answer(page, q, '5');
     await expect(q).not.toHaveClass(/q-correct/);
-    await answer(page, q, '-5');
+    await answer(page, q, '-5.0');
     await expect(q).toHaveClass(/q-correct/);
   });
 

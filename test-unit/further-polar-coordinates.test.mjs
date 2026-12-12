@@ -439,8 +439,15 @@ test('every place where two printed curves meet is found by looking for a sign c
     const multiple = Number(multipleText || 1);
     const { theta } = meetingPoint(first, second, upperText === 'pi' ? Math.PI : Math.PI / 2);
     assert.ok(close((multiple * Math.PI) / theta, onlyKey(question), 1e-6), readableText(question));
-    // the slips: the angles pi/3, pi/2, pi/6 and pi, where cos(theta) is 1/2, 0, root 3 over 2 and -1
-    note(question, [3, 2, 6, 1].map((divisor) => multiple * divisor));
+    // the named slips: pi/6 (sin and cos swapped), pi/3 (cos(theta) with the wrong sign), and pi, where the cardioid is at the pole
+    const slipAngles = new Map([
+      ['2cos(theta)|1', [Math.PI / 6]],
+      ['4(1+cos(theta))|2', [Math.PI / 3, Math.PI]],
+      ['5(1+cos(theta))|5', [Math.PI / 3, Math.PI]],
+    ]);
+    const angles = slipAngles.get(`${first}|${second}`);
+    assert.ok(angles, `slips known for ${first} and ${second}`);
+    note(question, angles.map((angle) => (multiple * Math.PI) / angle));
   }
   for (const question of ofKind('curvesMeetX')) {
     const [, first, second] = kindOf.get(question).found;
