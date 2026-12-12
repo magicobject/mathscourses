@@ -79,17 +79,17 @@ test.describe('the conditional probability page marks answers as it promises', (
   });
 
   test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
-    // the first faded example: 180 cars, 60 diesel, P(T | D) = 0.8 and P(D | T') = 0.25
+    // the first faded example: 160 cars, 40 diesel, P(T | D) = 0.925, 3 diesel fails, P(D | T') = 0.125
     const faded = page.locator('.worked.faded').first();
     const blanks = faded.locator('input.blank-input');
-    await blanks.nth(0).fill('60');
-    await blanks.nth(1).fill('0.8');
-    await blanks.nth(2).fill('0.2');
+    await blanks.nth(0).fill('0.925');
+    await blanks.nth(1).fill('3');
+    await blanks.nth(2).fill('0.12');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);
     await expect(blanks.nth(2)).toHaveClass(/blank-wrong/);
-    await blanks.nth(2).fill('0.25');
+    await blanks.nth(2).fill('0.125');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(2)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
@@ -125,10 +125,10 @@ test.describe('the figures and the notation are drawn', () => {
     await expect(page.locator(`${PARCELS} .qtext + figure.qfig-lg svg`)).toHaveCount(1);
   });
 
-  test('P(K | N) is drawn as maths and read out with the bar', async ({ page }) => {
+  test('P(K given N) is drawn as maths and read out as "given"', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const alternative = await page.locator(`${SHOP_GIVEN_NEXT_DAY} .qtext math`).first().getAttribute('alttext');
-    expect(alternative ?? '').toContain('P(K | N)');
+    expect(alternative ?? '').toContain('P(K given N)');
   });
 
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
@@ -138,10 +138,11 @@ test.describe('the figures and the notation are drawn', () => {
     await expect(page.locator('#s-1-given-that-a-smaller-whole')).toBeVisible();
   });
 
-  test('the GCSE topic it builds on and the data set page are linked and open', async ({ page }) => {
+  test('the topics it builds on and the data set page are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('a[href="../gcse/conditional-probability.html"]').first()).toBeVisible();
-    for (const path of ['/courses/gcse/conditional-probability.html', '/courses/a-level-statistics/data-set.html']) {
+    await expect(page.locator('a[href="probability-laws.html"]').first()).toBeVisible();
+    for (const path of ['/courses/gcse/conditional-probability.html', '/courses/a-level-statistics/data-set.html', '/courses/a-level-statistics/probability-laws.html']) {
       const response = await page.request.get(path);
       expect(response.ok(), path).toBe(true);
     }

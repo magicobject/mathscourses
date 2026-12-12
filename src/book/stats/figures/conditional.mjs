@@ -69,10 +69,10 @@ export const FIGURES = {
 
   // ---- lesson 5, worked example: a bag scanner ----
   'conditional-scanner': () => twoStageTree({
-    first: [branch('Banned', 0.04), branch('Allowed', 0.96)],
+    first: [branch('Banned', 0.02), branch('Allowed', 0.98)],
     second: [
-      [branch('Alarm', 0.9), branch('No alarm', 0.1)],
-      [branch('Alarm', 0.05), branch('No alarm', 0.95)],
+      [branch('Alarm', 0.85), branch('No alarm', 0.15)],
+      [branch('Alarm', 0.03), branch('No alarm', 0.97)],
     ],
     id: 'conditional-scanner',
     title: 'A tree for whether a bag holds a banned item, then whether the scanner sounds its alarm',
@@ -80,7 +80,7 @@ export const FIGURES = {
 
   // ---- lesson 5, check questions: a driver's route, then whether the delivery is late ----
   'conditional-q-routes': () => twoStageTree({
-    first: [branch('Route A', 0.6), branch('Route B', 0.4)],
+    first: [branch('Coast', 0.6), branch('Motorway', 0.4)],
     second: [
       [branch('Late', 0.15), branch('On time', 0.85)],
       [branch('Late', 0.25), branch('On time', 0.75)],
