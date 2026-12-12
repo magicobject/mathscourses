@@ -132,25 +132,25 @@ const PATTERNS = {
   greatestR: /^The curve \{m:r=(.+?)\} is sketched for \{m:r>=0\}\. Find the greatest value of \{m:r\}\. Type only the number\.$/,
   poleAngle: /^The curve \{m:r=(.+?)\}(?:, drawn for \{m:r>=0\},)? passes through the pole at \{m:theta=frac\((\d*)pi, k\)\}, for \{m:0<theta<pi\}\. Find \{m:k\}\. Type only the number\.$/,
   firstPoleAngle: /^The rose \{m:r=(.+?)\} first reaches the pole at \{m:theta=frac\(pi, k\)\}, for \{m:theta>0\}\. Find \{m:k\}\. Type only the number\.$/,
-  coordinateOnCurve: /^The curve \{m:r=(.+?)\} passes through the point where \{m:theta=(.+?)\}\. Find the \{m:(x|y)\}-coordinate of that point\. Give your answer to 3 decimal places\.$/,
+  coordinateOnCurve: /^The curve \{m:r=(.+?)\} passes through the point where \{m:theta=(.+?)\}\. Find the \{m:(x|y)\}-coordinate of that point\. (?:Give your answer to 3 decimal places|Type only the number)\.$/,
   petals: /^How many petals does the curve \{m:r=(.+?)\} have, for \{m:r>=0\}\? Type only the number\.$/,
   increasePerTurn: /^The spiral is \{m:r=(.+?)\}\. By how much does \{m:r\} increase when \{m:theta\} increases by \{m:2pi\}, one whole turn\? Give your answer to 3 decimal places\.$/,
   ratioPerTurn: /^The spiral is \{m:r=(.+?)\}\. Find the ratio of \{m:r\} at \{m:theta\+2pi\} to \{m:r\} at \{m:theta\}\. Give your answer to 3 decimal places\.$/,
-  circleToPolar: /^The circle \{m:x\^2\+y\^2=(\d+)(x|y)\} has polar equation \{m:r=k (cos|sin)\(theta\)\}\. Find \{m:k\}\. Type only the number\.$/,
+  circleToPolar: /^The circle \{m:(?:\(x-(\d+)\)\^2\+y\^2|x\^2\+\(y-(\d+)\)\^2)=(\d+)\} has polar equation \{m:r=k (cos|sin)\(theta\)\}\. Find \{m:k\}\. Type only the number\.$/,
   circleRadius: /^The curve \{m:r=(\d+)(cos|sin)\(theta\)\} is a circle(?: \{m:C\})?\. Find its radius\. Type only the number\.$/,
   circleCentre: /^The curve \{m:r=(\d+)(cos|sin)\(theta\)\} is a circle\. Find the \{m:(x|y)\}-coordinate of its centre\. Type only the number\.$/,
   circleSquared: /^The circle \{m:r=(\d+)cos\(theta\)\} has Cartesian equation \{m:\(x-a\)\^2\+y\^2=b\}\. Find \{m:b\}\. Type only the number\.$/,
-  lineToPolar: /^The line \{m:(\d+)x\+(\d+)y=(\d+)\} has polar equation \{m:r\((\d+)cos\(theta\)\+(\d+)sin\(theta\)\)=k\}\. Find \{m:k\}\. Type only the number\.$/,
+  lineCrossesYAxis: /^The line \{m:r\((\d+)cos\(theta\)\+(\d+)sin\(theta\)\)=(\d+)\} crosses the \{m:y\}-axis at \{m:y=k\}\. Find \{m:k\}\. Type only the number\.$/,
   lineCrossesAxis: /^The line \{m:r cos\(theta-(.+?)\)=(\d+)\} crosses the \{m:x\}-axis at \{m:x=k\}\. Find \{m:k\}\. Type only the number\.$/,
   halfLineGradient: /^The half-line \{m:theta=(.+?)\} lies on the line \{m:y=m x\}\. Find \{m:m\}\. Type only the number\.$/,
   halfLineAngle: /^The half-line \{m:y=(\d+)x\}, with \{m:x>=0\}, is \{m:theta=alpha\}\. Find \{m:alpha\} in radians, to 3 decimal places\.$/,
   curvesMeetR: /^The curves \{m:r=(.+?)\} and \{m:r=(.+?)\} meet at a point with \{m:0<theta<frac\(pi, 2\)\}\. Find \{m:r\} there\. Type only the number\.$/,
-  curvesMeetK: /^The curves \{m:r=(.+?)\} and \{m:r=(.+?)\} meet at a point with \{m:0<theta<(frac\(pi, 2\)|pi)\}\. Then \{m:theta=frac\(pi, k\)\}\. Find \{m:k\}\. Type only the number\.$/,
+  curvesMeetK: /^The curves \{m:r=(.+?)\} and \{m:r=(.+?)\} meet at a point with \{m:0<theta<(frac\(pi, 2\)|pi)\}\. Then \{m:theta=frac\((\d*)pi, k\)\}\. Find \{m:k\}\. Type only the number\.$/,
   curvesMeetX: /^The curves \{m:r=(.+?)\} and \{m:r=(.+?)\} meet at a point with \{m:0<theta<frac\(pi, 2\)\}\. Find the \{m:x\}-coordinate of that point\. Give your answer to 3 decimal places\.$/,
   circleMeetsRay: /^The circle \{m:r=(\d+)cos\(theta\)\} meets the line \{m:theta=(.+?)\} at the point \{m:P\}\. Find the distance \{m:OP\} from the pole, to 3 decimal places\.$/,
-  circleMeetsRayX: /^The circle \{m:r=(\d+)cos\(theta\)\} meets the line \{m:theta=(.+?)\} at \{m:P\}\. Find the \{m:x\}-coordinate of \{m:P\}\. Give your answer to 3 decimal places\.$/,
+  circleMeetsRayX: /^The circle \{m:r=(\d+)cos\(theta\)\} meets the line \{m:theta=(.+?)\} at \{m:P\}\. Find the \{m:x\}-coordinate of \{m:P\}\. (?:Give your answer to 3 decimal places|Type only the number)\.$/,
   distanceOnCurve: /^The points \{m:A\} and \{m:B\} on the (?:curve|spiral) \{m:r=(.+?)\} have \{m:theta=(.+?)\} and \{m:theta=(.+?)\}\. Find the distance \{m:AB\}\. Give your answer to 3 decimal places\.$/,
-  greatestAt: /^The curve \{m:r=(.+?)\}, for \{m:0<=theta<=frac\(pi, 2\)\}, has its greatest \{m:r\} at \{m:theta=frac\(pi, k\)\}\. Find \{m:k\}\. Type only the number\.$/,
+  greatestAt: /^The curve \{m:r=(.+?)\}, for \{m:0<=theta<=frac\(pi, (\d+)\)\}, has its greatest \{m:r\} at \{m:theta=frac\(pi, k\)\}\. Find \{m:k\}\. Type only the number\.$/,
   readTwoValues: /^The curve \{m:r=a\+b cos\(theta\)\} has \{m:r=(\d+)\} when \{m:theta=0\} and \{m:r=(\d+)\} when \{m:theta=pi\}\. Find \{m:(a|b)\}\. Type only the number\.$/,
   findScale: /^The (?:cardioid|rose|spiral) \{m:r=a ?(.+?)\} passes through the point with polar coordinates \{m:(\(.+?\))\}(?:, where the angle is in radians)?\. Find \{m:a\}\. Type only the number\.$/,
 };
@@ -319,7 +319,7 @@ test('every ratio of r over a turn of a spiral is the same at every angle', () =
   for (const question of questions) {
     const curve = curveOf(kindOf.get(question).found[1]);
     for (const theta of [0, 0.7, 2.2]) assertRoundedKey(question, curve(theta + TURN) / curve(theta));
-    note(question, [Math.PI, Math.exp(Math.PI / 2)]);
+    note(question, [Math.PI / 2, Math.exp(Math.PI / 4)]);
   }
 });
 
@@ -360,7 +360,11 @@ test('every circle given as r = N cos(theta) or N sin(theta) has the radius, cen
     assert.ok(close(centre[0], radius, 1e-6));
   }
   for (const question of ofKind('circleToPolar')) {
-    const [, size, axis, trig] = kindOf.get(question).found;
+    const [, centreX, centreY, radiusSquared, trig] = kindOf.get(question).found;
+    const axis = centreX ? 'x' : 'y';
+    const centre = Number(centreX ?? centreY);
+    assert.equal(centre ** 2, Number(radiusSquared), 'the circle passes through the pole');
+    const size = 2 * centre;
     assert.equal(axis === 'x', trig === 'cos', 'x goes with cos and y with sin');
     const k = onlyKey(question);
     // every point of r = k trig(theta) is on the Cartesian circle x^2 + y^2 = size * (x or y)
@@ -369,24 +373,20 @@ test('every circle given as r = N cos(theta) or N sin(theta) has the radius, cen
       const point = { x: radius * Math.cos(theta), y: radius * Math.sin(theta) };
       assert.ok(close(point.x ** 2 + point.y ** 2, Number(size) * point[axis], 1e-6), `${readableText(question)} at ${theta}`);
     }
-    note(question, [Number(size) / 2, Number(size) ** 2]);
+    note(question, [centre, size ** 2]);
   }
   assert.ok(ofKind('circleRadius').length + ofKind('circleCentre').length + ofKind('circleToPolar').length >= 8);
 });
 
-test('every polar equation of a line has the number the printed Cartesian line gives, checked at points on the line', () => {
-  const questions = ofKind('lineToPolar');
+test('every line r(a cos(theta) + b sin(theta)) = c crosses the y-axis at the point where theta = pi/2 fits', () => {
+  const questions = ofKind('lineCrossesYAxis');
   assert.equal(questions.length, 1);
   for (const question of questions) {
-    const [, a, b, c, ca, cb] = kindOf.get(question).found.map(Number);
-    assert.deepEqual([a, b], [ca, cb]);
-    for (const x of [-2, 0.5, 1, 4]) {
-      const y = (c - a * x) / b;
-      const radius = Math.hypot(x, y);
-      const theta = Math.atan2(y, x);
-      assert.ok(close(radius * (a * Math.cos(theta) + b * Math.sin(theta)), onlyKey(question), 1e-9), `at x = ${x}`);
-    }
-    note(question, [c / Math.hypot(a, b)]);
+    const [, a, b, c] = kindOf.get(question).found.map(Number);
+    const k = onlyKey(question);
+    assert.ok(close(k * (a * Math.cos(Math.PI / 2) + b * Math.sin(Math.PI / 2)), c, 1e-9), 'the point r = k, theta = pi/2 is on the line');
+    assert.ok(close(b * k, c, 1e-9), 'and (0, k) is on the Cartesian line a x + b y = c');
+    note(question, [c / a, c]);
   }
 });
 
@@ -435,10 +435,12 @@ test('every place where two printed curves meet is found by looking for a sign c
     note(question, [Math.cos(theta), curveOf(second)(0) === 0 ? 0 : 2]);
   }
   for (const question of ofKind('curvesMeetK')) {
-    const [, first, second, upperText] = kindOf.get(question).found;
+    const [, first, second, upperText, multipleText] = kindOf.get(question).found;
+    const multiple = Number(multipleText || 1);
     const { theta } = meetingPoint(first, second, upperText === 'pi' ? Math.PI : Math.PI / 2);
-    assert.ok(close(Math.PI / theta, onlyKey(question), 1e-6), readableText(question));
-    note(question, [Math.PI / (Math.PI / 2), Math.PI / (Math.PI / 6)]);
+    assert.ok(close((multiple * Math.PI) / theta, onlyKey(question), 1e-6), readableText(question));
+    // the slips: the angles pi/3, pi/2, pi/6 and pi, where cos(theta) is 1/2, 0, root 3 over 2 and -1
+    note(question, [3, 2, 6, 1].map((divisor) => multiple * divisor));
   }
   for (const question of ofKind('curvesMeetX')) {
     const [, first, second] = kindOf.get(question).found;
@@ -485,11 +487,13 @@ test('the angle at which a petal is longest is where the printed equation reache
   const questions = ofKind('greatestAt');
   assert.equal(questions.length, 1);
   for (const question of questions) {
-    const curve = curveOf(kindOf.get(question).found[1]);
+    const [, equation, upperDivisor] = kindOf.get(question).found;
+    const curve = curveOf(equation);
     let bestTheta = 0;
-    for (let step = 0; step <= 100000; step += 1) { const theta = (Math.PI / 2) * (step / 100000); if (curve(theta) > curve(bestTheta)) bestTheta = theta; }
+    for (let step = 0; step <= 100000; step += 1) { const theta = (Math.PI / Number(upperDivisor)) * (step / 100000); if (curve(theta) > curve(bestTheta)) bestTheta = theta; }
     assert.ok(close(Math.PI / bestTheta, onlyKey(question), 1e-4), readableText(question));
-    note(question, [2, 8]);
+    // the slips: theta = pi/2 (the multiple inside the sine forgotten) and the end of the range
+    note(question, [2, Number(upperDivisor)]);
   }
 });
 
@@ -560,10 +564,10 @@ test('the typed questions that follow no pattern are checked one by one', () => 
   const readCurve = CURVES.readLimacon;
   note(readA, [readCurve(0), (readCurve(0) - readCurve(Math.PI)) / 2]);
   assert.equal(onlyKey(readA), (readCurve(0) + readCurve(Math.PI)) / 2, 'a is half way between r at theta = 0 and at theta = pi');
-  // r = 7 sin(3 theta) is r = 7 cos(3 theta) turned by pi/6, because sin(3 theta) = cos(3 theta - pi/2) = cos(3 (theta - pi/6))
-  const turned = slipsOf(['is the curve {m:r=7cos(3theta)} turned anticlockwise'], [2, 3]);
+  // r = 7 sin(2 theta) is r = 7 cos(2 theta) turned by pi/4, because sin(2 theta) = cos(2 theta - pi/2) = cos(2 (theta - pi/4))
+  const turned = slipsOf(['is the curve {m:r=7cos(2theta)} turned anticlockwise'], [2, 8]);
   const turnAngle = Math.PI / onlyKey(turned);
-  for (const theta of [0.1, 0.5, 1.3, 2.9]) assert.ok(close(7 * cosine(3 * (theta - turnAngle)), 7 * sine(3 * theta), 1e-9), `at ${theta}`);
+  for (const theta of [0.1, 0.5, 1.3, 2.9]) assert.ok(close(7 * cosine(2 * (theta - turnAngle)), 7 * sine(2 * theta), 1e-9), `at ${theta}`);
   assert.equal(unmatched.length, 12, unmatched.map((question) => readableText(question)).join(' | '));
 });
 
@@ -607,7 +611,7 @@ test('exam question 4: the line r cos(theta - pi/6) = 3 is checked point by poin
 
 test('the slips of the questions whose kind records none are the values the named mistakes give', () => {
   // r at a given angle: the sign of a negative cosine or sine lost, the number in front of the angle left out, or two terms added before the trig
-  slipsOf(['{m:r=3+2cos(theta)}. Find {m:r} when'], [3 + 2, (3 + 2) * cosine(Math.PI / 3)]);
+  slipsOf(['{m:r=5+4cos(theta)}. Find {m:r} when'], [5 + 4, (5 + 4) * cosine(Math.PI / 3)]);
   slipsOf(['{m:r=4(1-cos(theta))}. Find {m:r} when'], [4 * (1 - Math.abs(cosine((2 * Math.PI) / 3)))]);
   slipsOf(['{m:r=2+sin(theta)}. Find {m:r} when'], [2 + Math.abs(sine((7 * Math.PI) / 6))]);
   slipsOf(['{m:r=2+3sin(theta)}. Find {m:r} when'], [2 + 3, 2 + 3 * cosine((5 * Math.PI) / 6)]);
@@ -620,13 +624,14 @@ test('the slips of the questions whose kind records none are the values the name
   slipsOf(['{m:r=6(1-cos(theta))} is sketched'], [6, 6 * (1 - 1)]);
   slipsOf(['{m:r=6sin(4theta)} is sketched'], [6 * 4, 4]);
   slipsOf(['{m:r=7-2cos(theta)} is sketched'], [7 - 2, 7]);
-  slipsOf(['{m:r=2(1+cos(theta))} is sketched'], [2]);
+  slipsOf(['{m:r=5(1+cos(theta))} is sketched'], [5]);
   slipsOf(['{m:r=7sin(3theta)} is sketched'], [7 * 3]);
   slipsOf(['{m:r=2cos(theta)-sqrt(3)}, drawn for'], [Math.PI / Math.acos(1 / 2), Math.PI / Math.acos(Math.SQRT1_2)]);
   // the angle of the pole as pi over k: the pole is reached where the number in front of cos(theta) would make r zero
-  slipsOf(['{m:r=1+2cos(theta)} passes through the pole at {m:theta=frac(2pi, k)}'], [2, 6]);
+  // 5 pi over k: k = 5 puts theta at pi, and k = 30 at pi/6, where the cosine has the wrong sign
+  slipsOf(['{m:r=sqrt(3)+2cos(theta)} passes through the pole at {m:theta=frac(5pi, k)}'], [5, 30]);
   slipsOf(['{m:r=1+sqrt(2)cos(theta)} passes through the pole'], [3, 6]);
-  slipsOf(['{m:r=2cos(3theta)} first reaches the pole'], [3, 2]);
+  slipsOf(['{m:r=5cos(4theta)} first reaches the pole'], [4, 2]);
   // petals: an even multiple does not double with r >= 0, and an odd one is its own count
   for (const question of ofKind('petals')) {
     const [, equation] = kindOf.get(question).found;
