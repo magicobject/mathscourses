@@ -241,14 +241,14 @@ export const FIGURES = {
     p.straight(1 / 7, 5 / 7, { cls: 'curve-b' });
     rightAngle(p, 1.5, 4.5, [7, 1], [1, -7], 16);
     rightAngle(p, 5.5, 1.5, [1, -7], [7, 1], 16);
-    p.point(-2, 4, { label: 'A', dx: -14, dy: -8, anchor: 'end' });
-    p.point(5, 5, { label: 'B', dx: 12, dy: -12 });
-    p.point(6, -2, { label: 'C', dx: 12, dy: 24 });
+    p.point(-2, 4, { label: 'P', dx: -14, dy: -8, anchor: 'end' });
+    p.point(5, 5, { label: 'Q', dx: 12, dy: -12 });
+    p.point(6, -2, { label: 'R', dx: 12, dy: 24 });
     p.point(2, 1, { label: 'centre', dx: -14, dy: 34, anchor: 'end' });
     return finish(p, {
       id: 'circles-circumcircle',
       title: 'The circle through the three corners of a triangle',
-      desc: 'A triangle ABC with all three corners on a circle. Two dashed lines are the perpendicular bisectors of sides AB and BC, each meeting its side at a right angle. The two dashed lines cross at the centre of the circle.',
+      desc: 'A triangle PQR with all three corners on a circle. Two dashed lines are the perpendicular bisectors of sides PQ and QR, each meeting its side at a right angle. The two dashed lines cross at the centre of the circle.',
     });
   },
 
@@ -322,13 +322,13 @@ export const FIGURES = {
     p.line(0, 0, 0, 6, { cls: 'curve', clip: false });
     p.line(8, 0, 0, 6, { cls: 'curve', clip: false });
     rightAngle(p, 0, 0, [1, 0], [0, 1]);
-    p.point(0, 0, { label: 'A (0, 0)', dx: -14, dy: 34, anchor: 'end' });
-    p.point(8, 0, { label: 'B (8, 0)', dx: 14, dy: 34 });
-    p.point(0, 6, { label: 'C (0, 6)', dx: 16, dy: -10 });
+    p.point(0, 0, { label: 'P (0, 0)', dx: -14, dy: 34, anchor: 'end' });
+    p.point(8, 0, { label: 'Q (8, 0)', dx: 14, dy: 34 });
+    p.point(0, 6, { label: 'R (0, 6)', dx: 16, dy: -10 });
     return finish(p, {
       id: 'circles-q-triangle',
-      title: 'Triangle ABC with a right angle at A',
-      desc: 'A triangle with corners A (0, 0) at the origin, B (8, 0) on the x-axis and C (0, 6) on the y-axis. The angle at A is a right angle, marked with a small square.',
+      title: 'Triangle PQR with a right angle at P',
+      desc: 'A triangle with corners P (0, 0) at the origin, Q (8, 0) on the x-axis and R (0, 6) on the y-axis. The angle at P is a right angle, marked with a small square.',
     });
   },
 };

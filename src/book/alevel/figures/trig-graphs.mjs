@@ -159,10 +159,10 @@ function buildQCircle(id) {
   angleArc(p, a, 0.3);
   p.text(-0.2, -0.55, `${a}${DEG}`, { anchor: 'end', dx: -4 });
   mark(p, meta, 'P', x, y, { on: 'circle', text: 'P', dx: 14, dy: 28 });
-  note(p, 20, 66, 'P has x = 0.5', 'x-coordinate');
+  note(p, 20, 66, 'P is 0.5 across', 'across');
   meta.facts = ['300', '0.5'];
   meta.angles = [{ point: 'P', angle: a }];
-  return finish(p, meta, { id, title: 'The unit circle and the point at 300 degrees', desc: 'A circle of radius 1 centred at the origin. A line from the origin to the point P makes an angle of 300 degrees, measured anticlockwise from the positive x-axis, shown by a dotted arc that passes through the top and the left of the circle. P is in the bottom right of the circle, below the x-axis, and its x-coordinate is 0.5. A dashed line joins P to the x-axis.' });
+  return finish(p, meta, { id, title: 'The unit circle and the point at 300 degrees', desc: 'A circle of radius 1 centred at the origin. A line from the origin to the point P makes an angle of 300 degrees, measured anticlockwise from the positive x-axis, shown by a dotted arc that passes through the top and the left of the circle. P is in the bottom right of the circle, below the x-axis, and its first coordinate, how far across it is, is 0.5. A dashed line joins P to the x-axis.' });
 }
 
 // ---- right-angled triangles for the exact values ----

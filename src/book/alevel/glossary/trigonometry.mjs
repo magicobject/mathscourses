@@ -67,7 +67,7 @@ export const TERMS = [
       'Triangle ABC has A = 30&deg;, <em>a</em> = 7 and <em>b</em> = 10. The sine rule gives {m:sin(B)=frac(10 sin(30deg), 7)=frac(5,7)}.',
       'So B = 45.6&deg; or B = 180&deg; &minus; 45.6&deg; = 134.4&deg;. Both work, because 30&deg; + 134.4&deg; is less than 180&deg;. There are two triangles.',
     ],
-    watch: 'Two angles have the same sine: {m:sin(theta)=sin(180deg-theta)}. Always check whether the second angle fits in the triangle (the three angles must add to 180&deg;). If it does not fit, there is only one triangle.',
+    watch: 'The calculator gives the principal value {m:alpha}, which is acute here. The sine graph is symmetrical about 90&deg;, so {m:180deg-alpha} has the same sine. Always check whether the second angle fits in the triangle (the three angles must add to 180&deg;). If it does not fit, there is only one triangle.',
     see: ['sine-rule'],
     aka: ['SSA', 'two triangles'],
   },
@@ -173,7 +173,8 @@ export const TERMS = [
     def: 'The single angle that a calculator gives when you press an inverse key such as sin&minus;&sup1;. It always lies in a fixed range that depends on the key.',
     example: [
       'sin&minus;&sup1;(0.5) gives 30&deg;, and sin&minus;&sup1;(&minus;0.5) gives &minus;30&deg;. The principal values of sin&minus;&sup1; lie between &minus;90&deg; and 90&deg;.',
-      'Solve {m:sin(x)=0.5} for {m:0deg<=x<=360deg}. The calculator gives 30&deg;. The other solution is 150&deg;, found by symmetry.',
+      'Solve {m:sin(x)=0.5} for {m:0deg<=x<=360deg}. The calculator gives the principal value {m:alpha=30deg}. The second solution is {m:180deg-alpha=150deg}, found by symmetry. Then add or take away whole periods to fill the range.',
+      'cos&minus;&sup1;(&minus;0.5) gives 120&deg;. Put a negative value into the key as it is.',
     ],
     watch: 'The calculator gives one answer, but a trigonometric equation can have several. The calculator value is where you start, not the whole solution. Principal values: {m:sin^(-1)} gives &minus;90&deg; to 90&deg;. {m:cos^(-1)} gives 0&deg; to 180&deg;. {m:tan^(-1)} gives &minus;90&deg; to 90&deg;, not including &minus;90&deg; or 90&deg;.',
     see: ['trigonometric-equation', 'cast-diagram', 'inverse-trigonometric-functions'],

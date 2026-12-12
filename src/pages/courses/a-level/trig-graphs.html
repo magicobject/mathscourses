@@ -64,27 +64,28 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Angles of any size</h2>
-    <p>In a right-angled triangle an angle is less than 90&deg;. To use sine, cosine and tangent for any angle, we need a new picture. It is the {term:unit-circle|unit circle}: a circle of radius 1 with its centre at the origin.</p>
+    <p>In a right-angled triangle the other two angles are less than 90&deg;. To use sine, cosine and tangent for any angle, we need a new picture. It is the {term:unit-circle|unit circle}: a circle of radius 1 with its centre at the origin.</p>
     <p>Measure an angle from the positive x-axis. Turn anticlockwise for a positive angle and clockwise for a negative angle. The line at that angle meets the circle at a point P.</p>
+    <p>First take an acute angle, {m:theta=30deg}. Drop a line from P straight down to the x-axis. This makes a right-angled triangle. Its hypotenuse is the radius, which is 1. The side opposite the angle is {m:1*sin(30deg)=0.5}. That is the height of P. The side next to the angle is {m:1*cos(30deg)=0.866}. That is how far across P is. So P is at {m:(0.866, 0.5)}, which is {m:(cos(30deg), sin(30deg))}. We use this as the meaning of sine and cosine for every angle.</p>
     <div class="key">
       <p><b>Key idea:</b> the point P on the unit circle at angle {m:theta} has coordinates {m:(cos(theta), sin(theta))}.</p>
       <ul class="tick">
-        <li>{m:cos(theta)} is the x-coordinate of P.</li>
-        <li>{m:sin(theta)} is the y-coordinate of P.</li>
-        <li>{m:tan(theta)=frac(y, x)} is the y-coordinate divided by the x-coordinate. It is the gradient of the line from the origin to P.</li>
+        <li>{m:cos(theta)} is the first coordinate of P: how far across it is.</li>
+        <li>{m:sin(theta)} is the second coordinate of P: its height.</li>
+        <li>{m:tan(theta)=frac(sin(theta), cos(theta))} is the height divided by how far across. It is the gradient of the line from the origin to P.</li>
       </ul>
     </div>
-    <p>For an angle in a right-angled triangle this gives the same answers as before. It also works for angles of 90&deg; or more.</p>
+    <p>For an angle in a right-angled triangle this gives the same answers as before, as the 30&deg; case shows. It also works for angles of 90&deg; or more.</p>
     <figure class="figure-lg">{fig:trig-graphs-unit-circle}<figcaption>Look at the point P. The line from the origin to P is at {m:150deg}. P is at {m:(-0.866, 0.5)}, so {m:cos(150deg)=-0.866} and {m:sin(150deg)=0.5}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: reading sine, cosine and tangent from the circle</h3>
       <p>Use the figure to find {m:sin(150deg)}, {m:cos(150deg)} and {m:tan(150deg)}.</p>
       <ol class="steps">
-        <li>The y-coordinate of P is 0.5, so {m:sin(150deg)=0.5}.</li>
-        <li>The x-coordinate of P is {m:-0.866}, so {m:cos(150deg)=-0.866}.</li>
+        <li>The second coordinate of P, its height, is 0.5, so {m:sin(150deg)=0.5}.</li>
+        <li>The first coordinate of P, how far across it is, is {m:-0.866}, so {m:cos(150deg)=-0.866}.</li>
         <li>{m:tan(150deg)=frac(0.5, -0.866)=-0.577}.</li>
       </ol>
-      <p>The cosine is negative because P is to the left of the y-axis. The tangent is negative because it is a positive y divided by a negative x.</p>
+      <p>The cosine is negative because P is to the left of the y-axis. The tangent is negative because it is a positive height divided by a negative distance across. The dashed line in the figure makes the same triangle as for 30&deg;, flipped to the left. Check with Pythagoras: {m:0.866^2+0.5^2=1}, the radius squared.</p>
     </div>
     <p>The axes split the plane into four {term:quadrant|quadrants}. Quadrant 1 is the top right. The numbers go anticlockwise. The signs of the coordinates tell you which of sine, cosine and tangent are positive.</p>
     <figure class="figure-lg">{fig:trig-graphs-quadrants}<figcaption>Look at the four quarters. In the top right all three are positive. In the top left only sine is positive. In the bottom left only tangent is positive. In the bottom right only cosine is positive.</figcaption></figure>
@@ -99,7 +100,7 @@
       </ol>
       <p>Check with a calculator: {m:sin(200deg)=-0.342}, {m:cos(200deg)=-0.940} and {m:tan(200deg)=0.364}.</p>
     </div>
-    <p>A turn of 360&deg; brings you back to the same point. So adding or taking away 360&deg; does not change sine, cosine or tangent. A negative angle is the same point as the positive angle 360&deg; larger.</p>
+    <p>A turn of 360&deg; brings you back to the same point. So adding or taking away 360&deg; does not change sine, cosine or tangent. An angle between {m:-360deg} and 0 is the same point as the positive angle 360&deg; larger.</p>
     <div class="worked">
       <h3>Worked example: angles beyond 360&deg; and negative angles</h3>
       <p>Find {m:sin(405deg)} and {m:cos(-120deg)}, to 3 decimal places.</p>
@@ -112,12 +113,12 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Find {m:sin(330deg)}.</p>
+      <p>Find {m:cos(-45deg)} to 3 decimal places.</p>
       <ol class="steps">
-        <li>{m:330deg} is in quadrant 4, where sine is negative.</li>
-        <li>{m:330-360=-30}, so {m:sin(330deg)=sin(-30deg)=}<span class="blank" data-answers="-0.5">___</span>.</li>
+        <li>{m:-45+360=}<span class="blank" data-answers="315">___</span>, so {m:cos(-45deg)=cos(315deg)}.</li>
+        <li>{m:315deg} is in quadrant 4, where cosine is positive. A calculator gives {m:cos(315deg)=}<span class="blank" data-answers="0.707">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:sin(330deg)=-0.5}. Check: sine is negative in quadrant 4, and 330&deg; is 30&deg; short of a full turn.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:cos(-45deg)=0.707}. Check: cosine is positive in quadrant 4, and 315&deg; is 45&deg; short of a full turn.</p></details>
     </div>
   </div>
 </section>
@@ -126,11 +127,11 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: angles of any size</h2>
     <div class="q" data-answers="-0.866" data-mode="value">
-      <p class="qtext">P is the point on the unit circle at {m:300deg}. Its x-coordinate is 0.5. Find {m:sin(300deg)} to 3 decimal places. Type only the number.</p>
+      <p class="qtext">P is the point on the unit circle at {m:300deg}. Its first coordinate, how far across it is, is 0.5. Find {m:sin(300deg)} to 3 decimal places. Type only the number.</p>
       <figure class="qfig-lg">{fig:trig-graphs-q-circle}</figure>
-      <ol class="ladder"><li>Every point on the unit circle has {m:x^2+y^2=1}.</li><li>{m:y^2=1-0.5^2=0.75}. Is P above or below the x-axis?</li></ol>
-      <ul class="wrong"><li data-if="0.866">That is the size of the y-coordinate. P is below the x-axis, so the y-coordinate and the sine are negative.</li><li data-if="0.5">That is the x-coordinate, which is {m:cos(300deg)}. Sine is the y-coordinate.</li></ul>
-      <div class="solution"><p>{m:y^2=1-0.25=0.75}, so y is 0.866 or {m:-0.866}. P is below the x-axis, so {m:sin(300deg)=-0.866}.</p></div>
+      <ol class="ladder"><li>Drop a line from P to the x-axis. It makes a right-angled triangle with hypotenuse 1 and one short side 0.5.</li><li>Pythagoras: the other side squared is {m:1^2-0.5^2=0.75}. Is P above or below the x-axis?</li></ol>
+      <ul class="wrong"><li data-if="0.866">That is the size of the second coordinate. P is below the x-axis, so its second coordinate, the sine, is negative.</li><li data-if="0.5">That is the first coordinate, which is {m:cos(300deg)}. Sine is the second coordinate.</li></ul>
+      <div class="solution"><p>The other side squared is {m:1-0.25=0.75}, so its length is 0.866. P is below the x-axis, so {m:sin(300deg)=-0.866}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these angles has a negative sine and a negative cosine?</p>
@@ -161,14 +162,14 @@
       <div class="solution"><p>{m:225deg} is in quadrant 3, so the sine is negative. {m:sin(225deg)=-0.707}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">What is the sign of {m:tan(150deg)}?</p>
+      <p class="qtext">What is the sign of {m:tan(130deg)}?</p>
       <ul class="options">
         <li data-correct>Negative</li>
-        <li data-why="Sine is positive at 150&deg;, but tangent is sine divided by cosine. The cosine is negative, so the tangent is negative.">Positive, because the sine is positive</li>
-        <li data-why="Tangent is zero only where the y-coordinate is zero, at 0&deg; and 180&deg;. At 150&deg; the y-coordinate is 0.5.">Zero</li>
+        <li data-why="Sine is positive at 130&deg;, but tangent is the second coordinate divided by the first. The first coordinate is negative, so the tangent is negative.">Positive, because the sine is positive</li>
+        <li data-why="Tangent is zero only where the second coordinate is zero, at 0&deg; and 180&deg;. At 130&deg; it is positive.">Zero</li>
       </ul>
-      <ol class="ladder"><li>Tangent is the y-coordinate divided by the x-coordinate.</li><li>At 150&deg;, the y-coordinate is positive and the x-coordinate is negative.</li></ol>
-      <div class="solution"><p>The point at 150&deg; is in quadrant 2. A positive y divided by a negative x is negative. This matches {m:tan(150deg)=-0.577}.</p></div>
+      <ol class="ladder"><li>Tangent is the second coordinate divided by the first.</li><li>At 130&deg;, the second coordinate is positive and the first is negative.</li></ol>
+      <div class="solution"><p>The point at 130&deg; is in quadrant 2. A positive number divided by a negative number is negative. This matches {m:tan(130deg)=-1.192}.</p></div>
     </div>
   </div>
 </section>
@@ -177,13 +178,14 @@
   <div class="wrap narrow">
     <h2>2. Exact values</h2>
     <p>An {term:exact-value|exact value} is written with fractions and surds, not as a rounded decimal. Three special angles have exact values: 30&deg;, 45&deg; and 60&deg;. You can rebuild them from two triangles.</p>
-    <p>The first is half of an equilateral triangle with side 2. Cutting it down the middle gives a right-angled triangle. Its hypotenuse is 2 and its short side is 1. Pythagoras gives the third side: {m:sqrt(2^2-1^2)=sqrt(3)}. The angles are 30&deg;, 60&deg; and 90&deg;.</p>
+    <p>The first is half of an equilateral triangle with side 2. Each angle of the equilateral triangle is 60&deg;. Cutting it down the middle gives a right-angled triangle. The cut halves the base, so the short side is 1, and the hypotenuse is 2. The cut also halves the 60&deg; angle at the peak, so it is 30&deg;. Pythagoras gives the third side: {m:sqrt(2^2-1^2)=sqrt(3)}. The angles are 30&deg;, 60&deg; and 90&deg;.</p>
     <figure class="figure-lg">{fig:trig-graphs-tri-30-60}<figcaption>Look at the sides. The short side is 1, the side along the bottom is {m:sqrt(3)} and the hypotenuse is 2. The 30&deg; angle is opposite the side of length 1. The 60&deg; angle is opposite the side of length {m:sqrt(3)}.</figcaption></figure>
     <p>The second is half of a square with side 1, cut along its diagonal. It has two sides of 1 and a hypotenuse of {m:sqrt(2)}. Its angles are 45&deg;, 45&deg; and 90&deg;.</p>
     <figure class="figure-lg">{fig:trig-graphs-tri-45}<figcaption>Look at the two short sides. Both are 1. The hypotenuse is {m:sqrt(2)}. The two acute angles are both 45&deg;.</figcaption></figure>
     <p>Now read off the ratios. Sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent.</p>
+    <p>The angles 0&deg; and 90&deg; do not fit in a triangle, so they come from the unit circle. At 0&deg; the point P is {m:(1, 0)}, so {m:cos(0deg)=1} and {m:sin(0deg)=0}. At 90&deg; the point P is {m:(0, 1)}, so {m:cos(90deg)=0} and {m:sin(90deg)=1}.</p>
     <div class="key">
-      <p><b>Key idea:</b> learn this table, or rebuild it from the two triangles.</p>
+      <p><b>Key idea:</b> learn this table, or rebuild it from the two triangles and the unit circle.</p>
       <table class="data">
         <thead><tr><th scope="col">Angle</th><th scope="col">{m:0deg}</th><th scope="col">{m:30deg}</th><th scope="col">{m:45deg}</th><th scope="col">{m:60deg}</th><th scope="col">{m:90deg}</th></tr></thead>
         <tbody>
@@ -192,10 +194,10 @@
           <tr><th scope="row">{m:tan(theta)}</th><td>0</td><td>{m:frac(sqrt(3),3)}</td><td>1</td><td>{m:sqrt(3)}</td><td>does not exist</td></tr>
         </tbody>
       </table>
-      <p>The tangent of 30&deg; can also be written {m:frac(1, sqrt(3))}. It is the same number. The tangent of 90&deg; does not exist, because the x-coordinate is 0 and you cannot divide by 0.</p>
+      <p>The tangent of 30&deg; can also be written {m:frac(1, sqrt(3))}. It is the same number: multiply the numerator and the denominator by {m:sqrt(3)} to get {m:frac(sqrt(3), 3)}. In the same way {m:sin(45deg)=frac(1, sqrt(2))=frac(sqrt(2), 2)}. Either form is correct. The tangent of 90&deg; does not exist, because {m:cos(90deg)=0} and you cannot divide by 0.</p>
     </div>
     <p>There is a pattern in the sine row. It reads {m:frac(sqrt(0),2)}, {m:frac(sqrt(1),2)}, {m:frac(sqrt(2),2)}, {m:frac(sqrt(3),2)} and {m:frac(sqrt(4),2)}. The cosine row is the same list backwards.</p>
-    <p>You can also read exact values from the graph of sine. The graph below goes from 0&deg; to 90&deg;. Each dashed line across reads a height off the y-axis.</p>
+    <p>The graph of sine is drawn in lesson 3. Here is the first part of it, from 0&deg; to 90&deg;, with the exact values from the table marked on the y-axis. Use it to see the sizes: {m:frac(1,2)} is less than {m:frac(sqrt(2),2)}, which is less than {m:frac(sqrt(3),2)}.</p>
     <figure class="figure-lg">{fig:trig-graphs-exact-sin}<figcaption>Look at the four points. At 30&deg; the height is {m:frac(1,2)}. At 45&deg; it is {m:frac(sqrt(2),2)}. At 60&deg; it is {m:frac(sqrt(3),2)}. At 90&deg; it is 1. The curve rises quickly at first and flattens near 90&deg;.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a product of exact values</h3>
@@ -207,7 +209,13 @@
       </ol>
       <!-- No figure: the working uses the table above. -->
     </div>
-    <p>For an angle outside 0&deg; to 90&deg;, use the matching acute angle. It is the acute angle between the line from the origin and the x-axis. Find its exact value, then use the quadrant to choose the sign.</p>
+    <p>For an angle outside 0&deg; to 90&deg;, use the matching acute angle. It is the acute angle between the line from the origin and the x-axis. The points at 30&deg;, 150&deg;, 210&deg; and 330&deg; are mirror images of each other in the axes. Their coordinates have the same sizes. Only the signs change. So the matching acute angle gives the size, and the quadrant gives the sign.</p>
+    <ul class="tick">
+      <li>In quadrant 2 the matching acute angle is 180&deg; minus the angle.</li>
+      <li>In quadrant 3 it is the angle minus 180&deg;.</li>
+      <li>In quadrant 4 it is 360&deg; minus the angle.</li>
+    </ul>
+    <p>This is for finding the value of a sine, cosine or tangent. To solve an equation such as {m:sin(x)=k}, section 5 teaches a different method.</p>
     <div class="worked">
       <h3>Worked example: an exact value for a larger angle</h3>
       <p>Find the exact value of {m:cos(150deg)}.</p>
@@ -216,7 +224,16 @@
         <li>{m:cos(30deg)=frac(sqrt(3),2)}.</li>
         <li>Cosine is negative in quadrant 2, so {m:cos(150deg)=-frac(sqrt(3),2)}.</li>
       </ol>
-      <p>This agrees with the unit circle figure in lesson 1, where the x-coordinate at 150&deg; was {m:-0.866}.</p>
+      <p>This agrees with the unit circle figure in lesson 1, where the first coordinate of P at 150&deg; was {m:-0.866}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exact value in quadrant 3</h3>
+      <p>Find the exact value of {m:cos(210deg)}.</p>
+      <ol class="steps">
+        <li>{m:210deg} is in quadrant 3. The matching acute angle is {m:210-180=30}.</li>
+        <li>{m:cos(30deg)=frac(sqrt(3),2)}.</li>
+        <li>Cosine is negative in quadrant 3, so {m:cos(210deg)=-frac(sqrt(3),2)}.</li>
+      </ol>
     </div>
     <div class="worked">
       <h3>Worked example: an exact length</h3>
@@ -265,23 +282,23 @@
       <ol class="ladder"><li>Cosine is adjacent over hypotenuse.</li><li>In the 30, 60, 90 triangle, the side next to the 30&deg; angle is {m:sqrt(3)}.</li></ol>
       <div class="solution"><p>The side next to the 30&deg; angle is {m:sqrt(3)} and the hypotenuse is 2. So {m:cos(30deg)=frac(sqrt(3),2)}.</p></div>
     </div>
-    <div class="q" data-answers="-sqrt(3)/2;-sqrt3/2;-&radic;3/2;-(sqrt3)/2;-(sqrt(3)/2);-(sqrt(3))/2;-(1/2)sqrt(3);-0.5sqrt(3);-&frac12;sqrt(3);minus root 3 over 2;-root 3 over 2" data-mode="exact">
-      <p class="qtext">Write down the exact value of {m:cos(150deg)}. Type it like -sqrt(5)/3.</p>
-      <ol class="ladder"><li>Find the matching acute angle: {m:180-150}.</li><li>Cosine is negative in quadrant 2.</li></ol>
-      <ul class="wrong"><li data-if="sqrt(3)/2;sqrt3/2;&radic;3/2">You have the size but not the sign. {m:150deg} is in quadrant 2, where cosine is negative.</li><li data-if="-1/2;-0.5">That is {m:cos(120deg)}. The matching acute angle for 150&deg; is 30&deg;, and {m:cos(30deg)=frac(sqrt(3),2)}.</li></ul>
-      <div class="solution"><p>The matching acute angle is {m:180-150=30}. {m:cos(30deg)=frac(sqrt(3),2)}, and cosine is negative in quadrant 2. So {m:cos(150deg)=-frac(sqrt(3),2)}.</p></div>
+    <div class="q" data-answers="-sqrt(2)/2;-sqrt2/2;-&radic;2/2;-1/sqrt(2);-1/sqrt2;-1/&radic;2;-(sqrt2)/2;-(sqrt(2))/2;-(sqrt(2)/2);-(1/sqrt(2));-(1/2)sqrt(2);-0.5sqrt(2);minus root 2 over 2;-root 2 over 2" data-mode="exact">
+      <p class="qtext">Write down the exact value of {m:cos(135deg)}. Type it like -sqrt(5)/3.</p>
+      <ol class="ladder"><li>Find the matching acute angle: {m:180-135}.</li><li>Cosine is negative in quadrant 2.</li></ol>
+      <ul class="wrong"><li data-if="sqrt(2)/2;sqrt2/2;&radic;2/2;1/sqrt(2)">You have the size but not the sign. {m:135deg} is in quadrant 2, where cosine is negative.</li><li data-if="-1/2;-0.5">That is {m:cos(120deg)}. The matching acute angle for 135&deg; is 45&deg;, and {m:cos(45deg)=frac(sqrt(2),2)}.</li></ul>
+      <div class="solution"><p>The matching acute angle is {m:180-135=45}. {m:cos(45deg)=frac(sqrt(2),2)}, and cosine is negative in quadrant 2. So {m:cos(135deg)=-frac(sqrt(2),2)}.</p></div>
     </div>
-    <div class="q" data-answers="3/4;0.75" data-mode="value">
-      <p class="qtext">Find the exact value of {m:sin(60deg) cos(30deg)}. Type it like 5/8.</p>
-      <ol class="ladder"><li>Write each as a fraction with a surd.</li><li>{m:frac(sqrt(3),2)*frac(sqrt(3),2)}. Multiply the numerators, then the denominators.</li></ol>
-      <ul class="wrong"><li data-if="3/2;1.5">You multiplied the numerators to get 3 but did not multiply the denominators. {m:2*2=4}, not 2.</li></ul>
-      <div class="solution"><p>{m:frac(sqrt(3),2)*frac(sqrt(3),2)=frac(3,4)}.</p></div>
+    <div class="q" data-answers="1/2;0.5" data-mode="value">
+      <p class="qtext">Find the exact value of {m:sin(45deg) cos(45deg)}. Type it like 5/8.</p>
+      <ol class="ladder"><li>Write each as a fraction with a surd.</li><li>{m:frac(sqrt(2),2)*frac(sqrt(2),2)}. Multiply the numerators, then the denominators.</li></ol>
+      <ul class="wrong"><li data-if="1">You multiplied the numerators to get 2 but did not multiply the denominators. {m:2*2=4}, not 2.</li></ul>
+      <div class="solution"><p>{m:frac(sqrt(2),2)*frac(sqrt(2),2)=frac(2,4)=frac(1,2)}.</p></div>
     </div>
-    <div class="q" data-answers="10.4" data-mode="value">
-      <p class="qtext">A right-angled triangle has a hypotenuse of 12 cm and an angle of {m:60deg}. Find the side opposite the {m:60deg} angle, to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>Opposite and hypotenuse: use sine.</li><li>{m:12 sin(60deg)}.</li></ol>
-      <ul class="wrong"><li data-if="6">That is {m:12 cos(60deg)}, the side next to the angle. The side opposite uses sine.</li></ul>
-      <div class="solution"><p>{m:12 sin(60deg)=12*0.8660=10.39}, so 10.4 cm to 3 significant figures.</p></div>
+    <div class="q" data-answers="7.79" data-mode="value">
+      <p class="qtext">A right-angled triangle has a hypotenuse of 9 cm and an angle of {m:60deg}. Find the side opposite the {m:60deg} angle, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Opposite and hypotenuse: use sine.</li><li>{m:9 sin(60deg)}.</li></ol>
+      <ul class="wrong"><li data-if="4.5">That is {m:9 cos(60deg)}, the side next to the angle. The side opposite uses sine.</li></ul>
+      <div class="solution"><p>{m:9 sin(60deg)=9*0.8660=7.794}, so 7.79 cm to 3 significant figures.</p></div>
     </div>
   </div>
 </section>
@@ -289,6 +306,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. The graphs of sine and cosine</h2>
+    <p>Until now x and y were the coordinates of P. On a graph those letters have new jobs. From here on, x is the angle and y is the value of its sine. So the height of the graph at an angle is the height of P on the unit circle.</p>
     <p>Draw the angle on the x-axis and the value of the sine on the y-axis. Each angle gives one point. Joining the points gives the graph of {m:y=sin(x)}.</p>
     <figure class="figure-lg">{fig:trig-graphs-sine}<figcaption>Look at the highest and lowest points. The wave starts at the origin, rises to {m:(90deg, 1)}, falls through 180&deg; to {m:(270deg, -1)} and comes back to 0 at 360&deg;.</figcaption></figure>
     <p>The graph does not stop at 360&deg;. It repeats the same shape again and again, in both directions. One full repeat is called a cycle. The length of one cycle is the {term:period}. For sine the period is 360&deg;. The {term:amplitude} is the distance from the middle line to the top. For {m:y=sin(x)} the amplitude is 1.</p>
@@ -316,6 +334,7 @@
     <p>The graphs have symmetry. It lets you find a value from another value you already know.</p>
     <p>The sine graph has a mirror line at {m:x=90deg}. Two angles the same distance either side of 90&deg; have the same sine. Those angles add up to 180&deg;.</p>
     <figure class="figure-lg">{fig:trig-graphs-sine-mirror}<figcaption>Look at the two points at height 0.5. One is at 30&deg; and one is at 150&deg;. Each is 60&deg; from the mirror line at 90&deg;. So {m:sin(30deg)=sin(150deg)}.</figcaption></figure>
+    <p>You used this in Trigonometry in triangles. It is why the sine rule can give two angles: an acute one and 180&deg; minus it. There the angle was called {m:theta}. Here it is x.</p>
     <p>The sine graph also looks the same after a half turn about the origin. An angle and the same angle with a minus sign give values of opposite sign.</p>
     <figure class="figure-lg">{fig:trig-graphs-sine-odd}<figcaption>Look at the two points. The point at 30&deg; has height 0.5. The point at {m:-30deg} has height {m:-0.5}. So {m:sin(-30deg)=-sin(30deg)}.</figcaption></figure>
     <p>The cosine graph is symmetrical about the y-axis. An angle and the same angle with a minus sign give the same value.</p>
@@ -325,7 +344,7 @@
       <ul class="tick">
         <li>{m:sin(180deg-x)=sin(x)}. The sine graph has a mirror line at 90&deg;.</li>
         <li>{m:sin(-x)=-sin(x)}. A half turn about the origin.</li>
-        <li>{m:cos(-x)=cos(x)}. The cosine graph has a mirror line at the y-axis. Because cosine repeats every 360&deg;, {m:cos(360deg-x)=cos(x)} too.</li>
+        <li>{m:cos(-x)=cos(x)}. The cosine graph has a mirror line at the y-axis. Because cosine repeats every 360&deg;, {m:cos(360deg-x)=cos(x)} too. On the graph from 0&deg; to 360&deg; this shows as a mirror line at {m:x=180deg}.</li>
       </ul>
     </div>
     <div class="worked">
@@ -381,17 +400,17 @@
       <ul class="wrong"><li data-if="0.5">You have {m:sin(30deg)}. For a negative angle, sine changes sign: {m:sin(-x)=-sin(x)}.</li></ul>
       <div class="solution"><p>{m:sin(-30deg)=-sin(30deg)=-0.5}.</p></div>
     </div>
-    <div class="q" data-answers="0.342" data-mode="value">
-      <p class="qtext">Given that {m:sin(20deg)=0.342} to 3 significant figures, find {m:sin(160deg)}. Type only the number.</p>
-      <ol class="ladder"><li>Use the mirror line at 90&deg;.</li><li>{m:180-160=20}.</li></ol>
-      <ul class="wrong"><li data-if="-0.342">The sine of 160&deg; is positive, because 160&deg; is in quadrant 2. This would be {m:sin(200deg)}.</li><li data-if="0.94">That is {m:cos(20deg)}. The question is about sine.</li></ul>
-      <div class="solution"><p>{m:160=180-20}, so {m:sin(160deg)=sin(20deg)=0.342}.</p></div>
+    <div class="q" data-answers="0.423" data-mode="value">
+      <p class="qtext">Given that {m:sin(25deg)=0.423} to 3 significant figures, find {m:sin(155deg)}. Type only the number.</p>
+      <ol class="ladder"><li>Use the mirror line at 90&deg;.</li><li>{m:180-155=25}.</li></ol>
+      <ul class="wrong"><li data-if="-0.423">The sine of 155&deg; is positive, because 155&deg; is in quadrant 2. This would be {m:sin(205deg)}.</li><li data-if="0.906">That is {m:cos(25deg)}. The question is about sine.</li></ul>
+      <div class="solution"><p>{m:155=180-25}, so {m:sin(155deg)=sin(25deg)=0.423}.</p></div>
     </div>
-    <div class="q" data-answers="0.819" data-mode="value">
-      <p class="qtext">Given that {m:cos(35deg)=0.819} to 3 significant figures, find {m:cos(325deg)}. Type only the number.</p>
-      <ol class="ladder"><li>{m:325=360-35}.</li><li>Use {m:cos(360deg-x)=cos(x)}.</li></ol>
-      <ul class="wrong"><li data-if="-0.819">The cosine of 325&deg; is positive, because 325&deg; is in quadrant 4. It is the same as {m:cos(35deg)}.</li></ul>
-      <div class="solution"><p>{m:cos(325deg)=cos(360deg-35deg)=cos(35deg)=0.819}.</p></div>
+    <div class="q" data-answers="0.766" data-mode="value">
+      <p class="qtext">Given that {m:cos(40deg)=0.766} to 3 significant figures, find {m:cos(320deg)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:320=360-40}.</li><li>Use {m:cos(360deg-x)=cos(x)}.</li></ol>
+      <ul class="wrong"><li data-if="-0.766">The cosine of 320&deg; is positive, because 320&deg; is in quadrant 4. It is the same as {m:cos(40deg)}.</li></ul>
+      <div class="solution"><p>{m:cos(320deg)=cos(360deg-40deg)=cos(40deg)=0.766}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">Find {m:sin(450deg)}. Type only the number.</p>
@@ -405,13 +424,13 @@
 <section>
   <div class="wrap narrow">
     <h2>4. The graph of tangent</h2>
-    <p>The {term:tangent-function|tangent} of an angle is the y-coordinate divided by the x-coordinate on the unit circle. This is a problem at 90&deg; and at 270&deg;. There the x-coordinate is 0 and you cannot divide by 0.</p>
-    <p>Near those angles the tangent gets very large. A little below 90&deg; it is a large positive number. A little above 90&deg; it is a large negative number. The graph has a vertical {term:asymptote}: a line that the curve gets closer and closer to.</p>
+    <p>The {term:tangent-function|tangent} of an angle is the second coordinate of P divided by the first. That is the sine divided by the cosine. This is a problem at 90&deg; and at 270&deg;. There the first coordinate, the cosine, is 0 and you cannot divide by 0.</p>
+    <p>Near those angles the tangent gets very large. A little below 90&deg; it is a large positive number. A little above 90&deg; it is a large negative number. For example {m:tan(89deg)=57.3}, {m:tan(89.9deg)=573} and {m:tan(91deg)=-57.3}. The graph has a vertical {term:asymptote}: a line that the curve gets closer and closer to.</p>
     <figure class="figure-lg">{fig:trig-graphs-tan}<figcaption>Look at the dashed lines at {m:x=90deg} and {m:x=270deg}. These are the asymptotes. The curve rises towards each line and comes up again from the bottom after it. It passes through {m:(45deg, 1)} and {m:(135deg, -1)}, and crosses the x-axis at 0&deg;, 180&deg; and 360&deg;.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the graph of {m:y=tan(x)}.</p>
       <ul class="tick">
-        <li>The period is 180&deg;: {m:tan(x+180deg)=tan(x)}. This is half the period of sine and cosine.</li>
+        <li>The period is 180&deg;: {m:tan(x+180deg)=tan(x)}. This is half the period of sine and cosine. Half a turn takes P to the opposite point of the circle. Both coordinates change sign, so their quotient stays the same. For example {m:tan(225deg)=tan(45deg)=1}.</li>
         <li>There are asymptotes at {m:x=90deg}, {m:x=270deg} and every 180&deg; before and after them (&hellip;, {m:-90deg}, {m:90deg}, {m:270deg}, &hellip;).</li>
         <li>The graph goes through the origin and rises between each pair of asymptotes. It takes every value, so it has no highest or lowest value and no amplitude.</li>
         <li>{m:tan(-x)=-tan(x)}. The graph looks the same after a half turn about the origin.</li>
@@ -460,9 +479,9 @@
     </div>
     <div class="q" data-answers="90 or 270" data-mode="value">
       <p class="qtext">Give the two values of x between {m:0deg} and {m:360deg} where {m:y=tan(x)} has an asymptote. Type your answers like 11 or 22.</p>
-      <ol class="ladder"><li>The tangent does not exist where the x-coordinate on the unit circle is 0.</li><li>The first is 90&deg;. The next is one period later.</li></ol>
+      <ol class="ladder"><li>The tangent does not exist where the cosine is 0, that is, where P is on the y-axis of the unit circle.</li><li>The first is 90&deg;. The next is one period later.</li></ol>
       <ul class="wrong"><li data-if="90">That is one of them. The next asymptote is 180&deg; further on.</li></ul>
-      <div class="solution"><p>The x-coordinate on the unit circle is 0 at 90&deg; and at 270&deg;. The asymptotes are at {m:x=90deg} and {m:x=270deg}.</p></div>
+      <div class="solution"><p>The cosine is 0 at 90&deg; and at 270&deg;, where P is on the y-axis. The asymptotes are at {m:x=90deg} and {m:x=270deg}.</p></div>
     </div>
     <div class="q" data-answers="-1" data-mode="value">
       <p class="qtext">Find {m:tan(135deg)}. Type only the number.</p>
@@ -470,11 +489,11 @@
       <ul class="wrong"><li data-if="1">That is {m:tan(45deg)}. Tangent is negative in quadrant 2.</li></ul>
       <div class="solution"><p>The matching acute angle is 45&deg;, where tangent is 1. Tangent is negative in quadrant 2, so {m:tan(135deg)=-1}. The graph passes through {m:(135deg, -1)}.</p></div>
     </div>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">Find {m:tan(225deg)}. Type only the number.</p>
-      <ol class="ladder"><li>Take away one period, 180&deg;.</li><li>{m:225-180=45}.</li></ol>
-      <ul class="wrong"><li data-if="-1">{m:225deg} is in quadrant 3, where tangent is positive. Also, {m:tan(225deg)=tan(45deg)=1}.</li></ul>
-      <div class="solution"><p>{m:tan(225deg)=tan(225deg-180deg)=tan(45deg)=1}.</p></div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Find {m:tan(315deg)}. Type only the number.</p>
+      <ol class="ladder"><li>Take away one period, 180&deg;.</li><li>{m:315-180=135}.</li></ol>
+      <ul class="wrong"><li data-if="1">That is {m:tan(45deg)}. {m:315deg} is in quadrant 4, where tangent is negative.</li></ul>
+      <div class="solution"><p>{m:tan(315deg)=tan(315deg-180deg)=tan(135deg)=-1}. Check: {m:315deg} is in quadrant 4, where tangent is negative.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which statement is true for the graph of {m:y=tan(x)}?</p>
@@ -486,11 +505,11 @@
       <ol class="ladder"><li>Look at how the curve climbs towards each asymptote.</li><li>Does it stop at any height?</li></ol>
       <div class="solution"><p>The curve climbs to larger and larger positive values as it nears each asymptote from the left. After the asymptote it comes up from larger and larger negative values. It has no highest or lowest value, and so no amplitude. Its period is 180&deg;.</p></div>
     </div>
-    <div class="q" data-answers="-sqrt(3);-sqrt3;-&radic;3" data-mode="exact">
-      <p class="qtext">Write down the exact value of {m:tan(300deg)}. Type it like -sqrt(5).</p>
-      <ol class="ladder"><li>The period is 180&deg;. {m:300-180=120}.</li><li>The matching acute angle for 120&deg; is 60&deg;. Is tangent positive or negative in quadrant 2?</li></ol>
-      <ul class="wrong"><li data-if="sqrt(3);sqrt3;&radic;3">The size is right, but tangent is negative here. {m:300deg} is in quadrant 4, where only cosine is positive.</li><li data-if="-sqrt(3)/3;-sqrt3/3;-1/sqrt(3);-&radic;3/3">That is {m:tan(150deg)}. The matching acute angle for 300&deg; is 60&deg;, and {m:tan(60deg)=sqrt(3)}.</li></ul>
-      <div class="solution"><p>{m:300deg} is in quadrant 4. The matching acute angle is {m:360-300=60}, and {m:tan(60deg)=sqrt(3)}. Tangent is negative in quadrant 4, so {m:tan(300deg)=-sqrt(3)}.</p></div>
+    <div class="q" data-answers="-sqrt(3)/3;-sqrt3/3;-&radic;3/3;-1/sqrt(3);-1/sqrt3;-1/&radic;3;-(sqrt3)/3;-(sqrt(3))/3;-(sqrt(3)/3);-(1/sqrt(3));-(1/3)sqrt(3)" data-mode="exact">
+      <p class="qtext">Write down the exact value of {m:tan(330deg)}. Type it like -sqrt(5)/3.</p>
+      <ol class="ladder"><li>{m:330deg} is in quadrant 4. The matching acute angle is {m:360-330=30}.</li><li>Is tangent positive or negative in quadrant 4?</li></ol>
+      <ul class="wrong"><li data-if="sqrt(3)/3;sqrt3/3;&radic;3/3;1/sqrt(3)">You have the size but not the sign. {m:330deg} is in quadrant 4, where only cosine is positive.</li><li data-if="-sqrt(3);-sqrt3;-&radic;3">That is {m:tan(120deg)}. The matching acute angle for 330&deg; is 30&deg;, and {m:tan(30deg)=frac(sqrt(3),3)}.</li></ul>
+      <div class="solution"><p>{m:330deg} is in quadrant 4. The matching acute angle is {m:360-330=30}, and {m:tan(30deg)=frac(sqrt(3),3)}. Tangent is negative in quadrant 4, so {m:tan(330deg)=-frac(sqrt(3),3)}.</p></div>
     </div>
   </div>
 </section>
@@ -500,35 +519,42 @@
     <h2>5. Finding every angle with a given value</h2>
     <p>Suppose you are told {m:sin(x)=0.5} and asked for every x between 0&deg; and 360&deg;. Draw the graph of sine and add the horizontal line {m:y=0.5}. Every point where the line cuts the curve is a solution.</p>
     <figure class="figure-lg">{fig:trig-graphs-solve-sin}<figcaption>Look at the dashed line at height 0.5. It cuts the wave at two points, at {m:x=30deg} on the way up and at {m:x=150deg} on the way down.</figcaption></figure>
+    <p>Your calculator does the first step. Press an inverse key, such as {m:sin^(-1)}, and it gives one angle. This angle is called the {term:principal-value|principal value}. We write it {m:alpha}. Each inverse key gives its principal value in a fixed range:</p>
+    <ul class="tick">
+      <li>{m:sin^(-1)} gives an angle from {m:-90deg} to 90&deg;.</li>
+      <li>{m:cos^(-1)} gives an angle from 0&deg; to 180&deg;.</li>
+      <li>{m:tan^(-1)} gives an angle between {m:-90deg} and 90&deg;. It never gives exactly {m:-90deg} or 90&deg;.</li>
+    </ul>
+    <p>Put the value into the key as it is, even when it is negative. For example {m:sin^(-1)(-0.5)=-30deg}. When you know an exact value, use the angle the key would give. For example {m:cos^(-1)(-frac(1,2))=120deg}.</p>
     <div class="key">
       <p><b>Key idea:</b> to find every angle in a range with a given sine, cosine or tangent:</p>
       <ol class="steps">
         <li>Sketch the graph for the range and draw the horizontal line at the given value. Each point where they meet is a solution, so you know how many to find.</li>
-        <li>Use your calculator, or an exact value, to find the matching acute angle. For a negative value, use the size of the value.</li>
-        <li>Use the symmetry of the graph and the quadrants to find the other angles.</li>
-        <li>Check that every answer lies inside the range.</li>
+        <li>Find the principal value {m:alpha} with the inverse key, or from an exact value.</li>
+        <li>Find the second solution in one cycle, by the symmetry of the graph.</li>
+        <li>Add or take away whole periods to bring every solution into the range. The period is {m:360deg} for sine and cosine and {m:180deg} for tangent. Check that every answer lies inside the range.</li>
       </ol>
-      <p>For sine, the pairs are {m:x} and {m:180deg-x}. For cosine, they are {m:x} and {m:360deg-x}. For tangent, they are {m:x} and {m:x+180deg}.</p>
+      <p>The second solution in one cycle is {m:180deg-alpha} for sine, {m:360deg-alpha} (or {m:-alpha}) for cosine, and {m:alpha+180deg} for tangent.</p>
+      <p>These rules work because {m:alpha} is already a solution. For sine, the mirror line is at 90&deg;. For cosine, the mirror lines are at the y-axis and at 180&deg;. For tangent, the graph repeats every 180&deg;.</p>
     </div>
     <div class="worked">
       <h3>Worked example: sine</h3>
       <p>Solve {m:sin(x)=0.5} for {m:0deg<=x<=360deg}.</p>
       <ol class="steps">
-        <li>The calculator gives {m:sin^(-1)(0.5)=30deg}. This is the first solution.</li>
-        <li>Use the mirror line at 90&deg;: the other solution is {m:180-30=150}.</li>
-        <li>The solutions are {m:x=30deg} and {m:x=150deg}.</li>
+        <li>The calculator gives {m:sin^(-1)(0.5)=30deg}. This is the principal value, {m:alpha=30deg}. It is the first solution.</li>
+        <li>Use the mirror line at 90&deg;: the second solution is {m:180-30=150}.</li>
+        <li>Both are in the range. The solutions are {m:x=30deg} and {m:x=150deg}.</li>
       </ol>
     </div>
-    <p>When the value is negative, find the matching acute angle from the size of the value. Then use the quadrants to place it.</p>
+    <p>When the value is negative, the steps are the same. Put the negative value into the key.</p>
     <figure class="figure-lg">{fig:trig-graphs-solve-cos}<figcaption>Look at the dashed line at height {m:-0.5}. It cuts the cosine wave at two points, at {m:x=120deg} and at {m:x=240deg}. Both are in the part of the wave that is below the x-axis.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: cosine with a negative value</h3>
       <p>Solve {m:cos(x)=-0.5} for {m:0deg<=x<=360deg}.</p>
       <ol class="steps">
-        <li>Use the size of the value. {m:cos^(-1)(0.5)=60deg} is the matching acute angle.</li>
-        <li>Cosine is negative in quadrants 2 and 3. In quadrant 2 the angle is {m:180-60=120}.</li>
-        <li>In quadrant 3 the angle is {m:180+60=240}. (This is also {m:360-120}, as the symmetry rule says.)</li>
-        <li>The solutions are {m:x=120deg} and {m:x=240deg}.</li>
+        <li>The calculator gives {m:cos^(-1)(-0.5)=120deg}. So {m:alpha=120deg}.</li>
+        <li>For cosine the second solution is {m:360-120=240}.</li>
+        <li>Both are in the range. The solutions are {m:x=120deg} and {m:x=240deg}.</li>
       </ol>
     </div>
     <figure class="figure-lg">{fig:trig-graphs-solve-tan}<figcaption>Look at the dashed line at height {m:-1}. It cuts the tangent curve once every 180&deg;: at {m:x=135deg} and at {m:x=315deg}.</figcaption></figure>
@@ -536,9 +562,9 @@
       <h3>Worked example: tangent</h3>
       <p>Solve {m:tan(x)=-1} for {m:0deg<=x<=360deg}.</p>
       <ol class="steps">
-        <li>The matching acute angle is {m:tan^(-1)(1)=45deg}.</li>
-        <li>Tangent is negative in quadrants 2 and 4. In quadrant 2 the angle is {m:180-45=135}.</li>
-        <li>The period is 180&deg;, so add 180&deg;: {m:135+180=315}.</li>
+        <li>The calculator gives {m:tan^(-1)(-1)=-45deg}. So {m:alpha=-45deg}, which is outside the range.</li>
+        <li>The second solution in one cycle is {m:alpha+180}, which is {m:-45+180=135}. This is inside the range.</li>
+        <li>The period is 180&deg;, so add 180&deg; again: {m:135+180=315}. The next one, 495&deg;, is outside the range.</li>
         <li>The solutions are {m:x=135deg} and {m:x=315deg}.</li>
       </ol>
     </div>
@@ -546,9 +572,8 @@
       <h3>Worked example: a different range</h3>
       <p>Solve {m:cos(x)=-0.4} for {m:-180deg<=x<=180deg}. Give your answers to 1 decimal place.</p>
       <ol class="steps">
-        <li>The cosine graph is symmetrical about the y-axis, so solutions come in pairs {m:x} and {m:-x}.</li>
-        <li>The calculator gives {m:cos^(-1)(-0.4)=113.6deg}. The inverse cosine key gives an angle from 0&deg; to 180&deg;, which is inside this range.</li>
-        <li>The other solution is {m:-113.6deg}.</li>
+        <li>The calculator gives {m:cos^(-1)(-0.4)=113.6deg}, so {m:alpha=113.6deg}. The inverse cosine key gives an angle from 0&deg; to 180&deg;, which is inside this range.</li>
+        <li>The cosine graph is symmetrical about the y-axis, so the second solution is {m:-alpha=-113.6deg}. (The other form, {m:360-113.6=246.4}, is outside the range. Taking away 360&deg; gives {m:-113.6deg} again.)</li>
         <li>The solutions are {m:x=113.6deg} and {m:x=-113.6deg}.</li>
       </ol>
       <!-- No figure: the cosine graph in lesson 3 shows the mirror symmetry about the y-axis. -->
@@ -558,9 +583,9 @@
       <h3>Now you finish it</h3>
       <p>Solve {m:sin(x)=-0.3} for {m:0deg<=x<=360deg}. Give your answers to 1 decimal place.</p>
       <ol class="steps">
-        <li>The matching acute angle is {m:sin^(-1)(0.3)=17.5deg}.</li>
-        <li>Sine is negative in quadrants 3 and 4. In quadrant 3: {m:180+17.5=}<span class="blank" data-answers="197.5">___</span>.</li>
-        <li>In quadrant 4: {m:360-17.5=}<span class="blank" data-answers="342.5">___</span>.</li>
+        <li>The calculator gives {m:sin^(-1)(-0.3)=-17.5deg}. So {m:alpha=-17.5deg}, which is outside the range.</li>
+        <li>The second solution in one cycle is {m:180-alpha}: {m:180-(-17.5)=}<span class="blank" data-answers="197.5">___</span>.</li>
+        <li>Add a whole period, 360&deg;, to {m:alpha}: {m:-17.5+360=}<span class="blank" data-answers="342.5">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:x=197.5deg} and {m:x=342.5deg}. Check: both angles are between 180&deg; and 360&deg;, where sine is negative.</p></details>
     </div>
@@ -573,33 +598,33 @@
     <div class="q" data-answers="53.1 or 126.9" data-mode="value">
       <p class="qtext">Solve {m:sin(x)=0.8} for {m:0deg<=x<=360deg}. Give your answers in degrees to 1 decimal place. Type your answers like 11.5 or 22.5.</p>
       <figure class="qfig-lg">{fig:trig-graphs-q-solve}</figure>
-      <ol class="ladder"><li>The line cuts the wave twice. Find the first angle with {m:sin^(-1)(0.8)}.</li><li>The second angle is {m:180} minus the first.</li></ol>
+      <ol class="ladder"><li>The line cuts the wave twice. Find the principal value {m:alpha=sin^(-1)(0.8)}.</li><li>The second solution is {m:180deg-alpha}.</li></ol>
       <ul class="wrong"><li data-if="53.1">That is one solution. The line cuts the graph twice, so there is a second: {m:180-53.1}.</li></ul>
       <div class="solution"><p>{m:sin^(-1)(0.8)=53.1deg}. The other solution is {m:180-53.1=126.9}. So {m:x=53.1deg} or {m:x=126.9deg}.</p></div>
     </div>
     <div class="q" data-answers="72.5 or 287.5" data-mode="value">
       <p class="qtext">Solve {m:cos(x)=0.3} for {m:0deg<=x<=360deg}. Give your answers in degrees to 1 decimal place. Type your answers like 11.5 or 22.5.</p>
-      <ol class="ladder"><li>The calculator gives the first angle.</li><li>For cosine the pairs are {m:x} and {m:360-x}.</li></ol>
-      <ul class="wrong"><li data-if="72.5 or 107.5">You used {m:180-72.5}, which is the rule for sine. For cosine, the pairs are {m:x} and {m:360-x}.</li></ul>
+      <ol class="ladder"><li>The calculator gives the principal value {m:alpha}.</li><li>For cosine the second solution is {m:360deg-alpha}.</li></ol>
+      <ul class="wrong"><li data-if="72.5 or 107.5">You used {m:180-72.5}, which is the rule for sine. For cosine, the second solution is {m:360-72.5}.</li></ul>
       <div class="solution"><p>{m:cos^(-1)(0.3)=72.5deg}. The other solution is {m:360-72.5=287.5}. So {m:x=72.5deg} or {m:x=287.5deg}.</p></div>
     </div>
     <div class="q" data-answers="63.4 or 243.4" data-mode="value">
       <p class="qtext">Solve {m:tan(x)=2} for {m:0deg<=x<=360deg}. Give your answers in degrees to 1 decimal place. Type your answers like 11.5 or 22.5.</p>
-      <ol class="ladder"><li>The calculator gives the first angle.</li><li>The tangent graph repeats every 180&deg;. Add 180&deg;.</li></ol>
+      <ol class="ladder"><li>The calculator gives the principal value {m:alpha}.</li><li>For tangent the second solution is {m:alpha+180deg}.</li></ol>
       <ul class="wrong"><li data-if="63.4 or 116.6">You used {m:180-63.4}, which gives an angle with tangent {m:-2}. For a positive value of the tangent, add 180&deg;.</li></ul>
       <div class="solution"><p>{m:tan^(-1)(2)=63.4deg}. Add the period: {m:63.4+180=243.4}. So {m:x=63.4deg} or {m:x=243.4deg}.</p></div>
     </div>
     <div class="q" data-answers="216.9 or 323.1" data-mode="value">
       <p class="qtext">Solve {m:sin(x)=-0.6} for {m:0deg<=x<=360deg}. Give your answers in degrees to 1 decimal place. Type your answers like 11.5 or 22.5.</p>
-      <ol class="ladder"><li>The matching acute angle is {m:sin^(-1)(0.6)=36.9deg}.</li><li>Sine is negative in quadrants 3 and 4.</li></ol>
-      <ul class="wrong"><li data-if="-36.9">That is the calculator value, but it is outside the range. Use {m:180+36.9} and {m:360-36.9}.</li><li data-if="36.9 or 143.1">These have a sine of {m:+0.6}. The value is negative, so the angles are in quadrants 3 and 4.</li></ul>
-      <div class="solution"><p>The matching acute angle is 36.9&deg;. In quadrant 3: {m:180+36.9=216.9}. In quadrant 4: {m:360-36.9=323.1}. So {m:x=216.9deg} or {m:x=323.1deg}.</p></div>
+      <ol class="ladder"><li>The calculator gives the principal value {m:alpha=sin^(-1)(-0.6)=-36.9deg}. It is negative, so it is outside the range.</li><li>The second solution in one cycle is {m:180deg-alpha}. Then add 360&deg; to {m:alpha}.</li></ol>
+      <ul class="wrong"><li data-if="-36.9">That is the calculator value, but it is outside the range. Use {m:180-(-36.9)} and {m:-36.9+360}.</li><li data-if="36.9 or 143.1">These have a sine of {m:+0.6}. The value is negative, so put {m:-0.6} into the inverse key and keep its minus sign.</li></ul>
+      <div class="solution"><p>{m:sin^(-1)(-0.6)=-36.9deg}, so {m:alpha=-36.9deg}. The second solution in one cycle is {m:180-(-36.9)=216.9}. Adding 360&deg; to {m:alpha} gives {m:-36.9+360=323.1}. So {m:x=216.9deg} or {m:x=323.1deg}.</p></div>
     </div>
-    <div class="q" data-answers="-113.6 or 113.6;&plusmn;113.6;+-113.6;+/-113.6" data-mode="value">
-      <p class="qtext">Solve {m:cos(x)=-0.4} for {m:-180deg<=x<=180deg}. Give your answers in degrees to 1 decimal place. Type your answers like -11.5 or 22.5.</p>
-      <ol class="ladder"><li>The inverse cosine gives an angle between 0&deg; and 180&deg;.</li><li>The cosine graph is symmetrical about the y-axis.</li></ol>
-      <ul class="wrong"><li data-if="113.6">That is one solution. By symmetry, {m:-113.6} is a solution too.</li><li data-if="113.6 or 246.4">{m:246.4} is outside the range {m:-180deg<=x<=180deg}. Use the symmetry {m:cos(-x)=cos(x)} instead.</li></ul>
-      <div class="solution"><p>{m:cos^(-1)(-0.4)=113.6deg}, and by symmetry {m:-113.6deg} is also a solution. So {m:x=-113.6deg} or {m:x=113.6deg}.</p></div>
+    <div class="q" data-answers="-134.4 or 134.4;&plusmn;134.4;+-134.4;+/-134.4" data-mode="value">
+      <p class="qtext">Solve {m:cos(x)=-0.7} for {m:-180deg<=x<=180deg}. Give your answers in degrees to 1 decimal place. Type your answers like -11.5 or 22.5.</p>
+      <ol class="ladder"><li>The inverse cosine key gives the principal value {m:alpha}, between 0&deg; and 180&deg;.</li><li>The cosine graph is symmetrical about the y-axis, so the second solution is {m:-alpha}.</li></ol>
+      <ul class="wrong"><li data-if="134.4">That is one solution. By symmetry, {m:-134.4} is a solution too.</li><li data-if="134.4 or 225.6">{m:225.6} is outside the range {m:-180deg<=x<=180deg}. Use the symmetry {m:cos(-x)=cos(x)} instead.</li></ul>
+      <div class="solution"><p>{m:cos^(-1)(-0.7)=134.4deg}, so {m:alpha=134.4deg}. By symmetry {m:-134.4deg} is also a solution. So {m:x=-134.4deg} or {m:x=134.4deg}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">How many solutions does {m:cos(x)=2} have?</p>
@@ -613,14 +638,14 @@
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">How many solutions does {m:tan(x)=1} have for {m:0deg<=x<=720deg}? Type only the number.</p>
-      <ol class="ladder"><li>The tangent graph repeats every 180&deg;.</li><li>The first solution is 45&deg;. List the solutions up to 720&deg;.</li></ol>
+      <ol class="ladder"><li>The tangent graph repeats every 180&deg;.</li><li>The principal value is {m:alpha=45deg}. Add whole periods of 180&deg; and list the solutions up to 720&deg;.</li></ol>
       <ul class="wrong"><li data-if="2">There are two in the first 360&deg;, but the range goes to 720&deg;, which is two full turns. The line meets the curve once every 180&deg;.</li></ul>
       <div class="solution"><p>{m:x=45deg}, {m:225deg}, {m:405deg} and {m:585deg}. The next would be {m:765deg}, which is outside the range. That is 4 solutions.</p></div>
     </div>
     <div class="q" data-answers="30 or 330" data-mode="value">
       <p class="qtext">Solve {m:cos(x)=frac(sqrt(3),2)} for {m:0deg<=x<=360deg}. Give your answers in degrees. Type your answers like 11 or 22.</p>
-      <ol class="ladder"><li>{m:frac(sqrt(3),2)} is an exact value. Which angle has this cosine?</li><li>For cosine the pairs are {m:x} and {m:360-x}.</li></ol>
-      <ul class="wrong"><li data-if="30 or 150">You used {m:180-30}, which is the rule for sine. The cosine graph has a mirror line at 180&deg;, so the pair is {m:30deg} and {m:360-30}.</li></ul>
+      <ol class="ladder"><li>{m:frac(sqrt(3),2)} is an exact value. Which angle has this cosine? That is {m:alpha}.</li><li>For cosine the second solution is {m:360deg-alpha}.</li></ol>
+      <ul class="wrong"><li data-if="30 or 150">You used {m:180-30}, which is the rule for sine. For cosine, the second solution is {m:360-30}.</li></ul>
       <div class="solution"><p>{m:cos(30deg)=frac(sqrt(3),2)}, so one solution is {m:30deg}. The other is {m:360-30=330}. So {m:x=30deg} or {m:x=330deg}.</p></div>
     </div>
   </div>
@@ -632,7 +657,7 @@
     <p>A wave can be taller or more squashed than {m:y=sin(x)}. You can read two things from the graph: how tall it is and how long one cycle takes.</p>
     <p>A number in front of the sine changes the amplitude. The graph of {m:y=2 sin(x)} has amplitude 2. It is twice as tall, but it crosses the x-axis in the same places.</p>
     <figure class="figure-lg">{fig:trig-graphs-amplitude}<figcaption>Look at the highest points. The dashed wave {m:y=sin(x)} reaches height 1 at 90&deg;. The solid wave {m:y=2 sin(x)} reaches height 2 at 90&deg;. Both are 0 at 0&deg;, 180&deg; and 360&deg;.</figcaption></figure>
-    <p>A number multiplying the angle changes the period. The graph of {m:y=sin(2x)} goes through a full cycle in 180&deg;, not 360&deg;. It is squashed from the sides.</p>
+    <p>A number multiplying the angle changes the period. The graph of {m:y=sin(2x)} goes through a full cycle in 180&deg;, not 360&deg;. It is squashed from the sides. When x goes from 0&deg; to 180&deg;, {m:2x} goes from 0&deg; to 360&deg;. So the sine has done a full cycle by the time x reaches 180&deg;.</p>
     <figure class="figure-lg">{fig:trig-graphs-period}<figcaption>Look at the solid wave. Its first highest point is at {m:(45deg, 1)}. It crosses the x-axis at 90&deg; and ends its first cycle at 180&deg;. It does a second full cycle by 360&deg;. The dashed wave {m:y=sin(x)} only does one.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> for positive numbers a and b:</p>
@@ -641,6 +666,7 @@
         <li>{m:y=sin(bx)} and {m:y=cos(bx)} have period {m:frac(360deg, b)}. The graph is squashed from the sides if b is more than 1, and stretched if b is less than 1.</li>
         <li>{m:y=tan(bx)} has period {m:frac(180deg, b)}.</li>
       </ul>
+      <p>If the number in front is negative, the graph is turned upside down. The amplitude is the size of the number. For example {m:y=-2 sin(x)} has amplitude 2.</p>
       <p>The full rules for stretching and moving any graph are in Transformations of graphs. Here you only read the amplitude and the period.</p>
     </div>
     <div class="worked">
@@ -701,17 +727,17 @@
       <ul class="wrong"><li data-if="1440">You multiplied by 4. A bigger number squashes the graph, so the period gets shorter: divide 360&deg; by 4.</li></ul>
       <div class="solution"><p>{m:frac(360deg, 4)=90deg}.</p></div>
     </div>
-    <div class="q" data-answers="60" data-mode="value">
-      <p class="qtext">Find the period of {m:y=tan(3x)}, in degrees. Type only the number.</p>
-      <ol class="ladder"><li>The period of {m:tan(x)} is 180&deg;.</li><li>Divide it by 3.</li></ol>
-      <ul class="wrong"><li data-if="540">You multiplied by 3. A bigger number squashes the graph, so the period gets shorter: divide 180&deg; by 3.</li><li data-if="120">You used 360&deg;. The period of tangent is 180&deg;.</li></ul>
-      <div class="solution"><p>{m:frac(180deg, 3)=60deg}.</p></div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">Find the period of {m:y=tan(5x)}, in degrees. Type only the number.</p>
+      <ol class="ladder"><li>The period of {m:tan(x)} is 180&deg;.</li><li>Divide it by 5.</li></ol>
+      <ul class="wrong"><li data-if="900">You multiplied by 5. A bigger number squashes the graph, so the period gets shorter: divide 180&deg; by 5.</li><li data-if="72">You used 360&deg;. The period of tangent is 180&deg;.</li></ul>
+      <div class="solution"><p>{m:frac(180deg, 5)=36deg}.</p></div>
     </div>
-    <div class="q" data-answers="720" data-mode="value">
-      <p class="qtext">Find the period of {m:y=cos(frac(x,2))}, in degrees. Type only the number.</p>
-      <ol class="ladder"><li>Write {m:frac(x,2)} as {m:frac(1,2)x}, so {m:b=frac(1,2)}.</li><li>Divide 360&deg; by {m:frac(1,2)}.</li></ol>
-      <ul class="wrong"><li data-if="180">You divided by 2 instead of by {m:frac(1,2)}. Here the graph is stretched, so the period is longer than 360&deg;.</li></ul>
-      <div class="solution"><p>{m:frac(360deg, frac(1,2))=720deg}. The graph is stretched, so one cycle takes longer.</p></div>
+    <div class="q" data-answers="1080" data-mode="value">
+      <p class="qtext">Find the period of {m:y=cos(frac(x,3))}, in degrees. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:frac(x,3)} as {m:frac(1,3)x}, so {m:b=frac(1,3)}.</li><li>Divide 360&deg; by {m:frac(1,3)}.</li></ol>
+      <ul class="wrong"><li data-if="120">You divided by 3 instead of by {m:frac(1,3)}. Here the graph is stretched, so the period is longer than 360&deg;.</li></ul>
+      <div class="solution"><p>{m:frac(360deg, frac(1,3))=1080deg}. The graph is stretched, so one cycle takes longer.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">How many solutions does {m:sin(3x)=0} have for {m:0deg<=x<=360deg}? Type only the number.</p>
@@ -745,8 +771,8 @@
       <h3>Worked example: from an exact value back to the angles</h3>
       <p>Solve {m:sin(x)=-frac(sqrt(3),2)} for {m:0deg<=x<=360deg}.</p>
       <ol class="steps">
-        <li>The size of the value is {m:frac(sqrt(3),2)}, which is {m:sin(60deg)}. The matching acute angle is 60&deg;.</li>
-        <li>Sine is negative in quadrants 3 and 4. In quadrant 3: {m:180+60=240}. In quadrant 4: {m:360-60=300}.</li>
+        <li>The size of the value is {m:frac(sqrt(3),2)}, which is {m:sin(60deg)}. So the calculator would give the principal value {m:alpha=-60deg}.</li>
+        <li>The second solution in one cycle is {m:180-alpha}: {m:180-(-60)=240}. Adding 360&deg; to {m:alpha} gives {m:-60+360=300}.</li>
         <li>The solutions are {m:x=240deg} and {m:x=300deg}.</li>
       </ol>
       <p>Going forwards, {m:sin(240deg)} and {m:sin(300deg)} both equal {m:-frac(sqrt(3),2)}. One value comes from two angles.</p>
@@ -759,27 +785,27 @@
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="300" data-mode="value">
       <p class="qtext">One solution of {m:cos(x)=0.5} is {m:x=60deg}. Find the other solution for {m:0deg<=x<=360deg}. Type only the number.</p>
-      <ol class="ladder"><li>The cosine graph is symmetrical about 180&deg;.</li><li>The pair of {m:x} is {m:360-x}.</li></ol>
+      <ol class="ladder"><li>The cosine graph is symmetrical about 180&deg;.</li><li>For cosine the second solution is {m:360-60}.</li></ol>
       <ul class="wrong"><li data-if="120">You used {m:180-60}, which is the rule for sine. {m:cos(120deg)=-0.5}, not 0.5.</li></ul>
       <div class="solution"><p>{m:360-60=300}. Check: {m:cos(300deg)=0.5}.</p></div>
     </div>
-    <div class="q" data-answers="-1/2;-0.5" data-mode="value">
-      <p class="qtext">Write down the exact value of {m:sin(210deg)}. Type it like 3/4.</p>
-      <ol class="ladder"><li>{m:210deg} is in quadrant 3. The matching acute angle is {m:210-180=30}.</li><li>Is sine positive or negative in quadrant 3?</li></ol>
-      <ul class="wrong"><li data-if="1/2;0.5">You have the size but not the sign. {m:210deg} is in quadrant 3, where sine is negative.</li></ul>
-      <div class="solution"><p>The matching acute angle is 30&deg; and {m:sin(30deg)=frac(1,2)}. Sine is negative in quadrant 3, so {m:sin(210deg)=-frac(1,2)}.</p></div>
+    <div class="q" data-answers="-sqrt(2)/2;-sqrt2/2;-&radic;2/2;-1/sqrt(2);-1/sqrt2;-1/&radic;2;-(sqrt2)/2;-(sqrt(2))/2;-(sqrt(2)/2);-(1/sqrt(2));-(1/2)sqrt(2);-0.5sqrt(2);minus root 2 over 2;-root 2 over 2" data-mode="exact">
+      <p class="qtext">Write down the exact value of {m:cos(225deg)}. Type it like -sqrt(5)/3.</p>
+      <ol class="ladder"><li>{m:225deg} is in quadrant 3. The matching acute angle is {m:225-180=45}.</li><li>Is cosine positive or negative in quadrant 3?</li></ol>
+      <ul class="wrong"><li data-if="sqrt(2)/2;sqrt2/2;&radic;2/2;1/sqrt(2)">You have the size but not the sign. {m:225deg} is in quadrant 3, where cosine is negative.</li></ul>
+      <div class="solution"><p>The matching acute angle is 45&deg; and {m:cos(45deg)=frac(sqrt(2),2)}. Cosine is negative in quadrant 3, so {m:cos(225deg)=-frac(sqrt(2),2)}.</p></div>
     </div>
-    <div class="q" data-answers="240 or 300" data-mode="value">
-      <p class="qtext">Solve {m:sin(x)=-frac(sqrt(3),2)} for {m:0deg<=x<=360deg}. Give your answers in degrees. Type your answers like 11 or 22.</p>
-      <ol class="ladder"><li>Use the size of the value: which acute angle has a sine of {m:frac(sqrt(3),2)}?</li><li>Sine is negative in quadrants 3 and 4.</li></ol>
-      <ul class="wrong"><li data-if="60 or 120">Those angles have a sine of {m:+frac(sqrt(3),2)}. The value is negative, so the angles are in quadrants 3 and 4.</li></ul>
-      <div class="solution"><p>The matching acute angle is 60&deg;. In quadrant 3: {m:180+60=240}. In quadrant 4: {m:360-60=300}.</p></div>
+    <div class="q" data-answers="-135 or -45" data-mode="value">
+      <p class="qtext">Solve {m:sin(x)=-frac(sqrt(2),2)} for {m:-180deg<=x<=180deg}. Give your answers in degrees. Type your answers like -11 or 22.</p>
+      <ol class="ladder"><li>The size of the value is {m:frac(sqrt(2),2)}, which is {m:sin(45deg)}. So the calculator would give the principal value {m:alpha=-45deg}.</li><li>The second solution in one cycle is {m:180deg-alpha}. If it is outside the range, take away 360&deg;.</li></ol>
+      <ul class="wrong"><li data-if="-45">That is one solution. The line cuts the wave twice in this range.</li><li data-if="-45 or 225">{m:225deg} is outside the range {m:-180deg<=x<=180deg}. Take away 360&deg; to bring it inside.</li><li data-if="45 or 135">Those angles have a sine of {m:+frac(sqrt(2),2)}. The value is negative, so keep its minus sign when you find {m:alpha}.</li></ul>
+      <div class="solution"><p>{m:alpha=-45deg}, which is inside the range. The second solution in one cycle is {m:180-(-45)=225}, which is outside the range. Taking away 360&deg; gives {m:225-360=-135}. So {m:x=-135deg} or {m:x=-45deg}.</p></div>
     </div>
     <div class="q" data-answers="120" data-mode="value">
       <p class="qtext">Solve {m:tan(x)=-sqrt(3)} for {m:0deg<=x<=180deg}. Type only the number.</p>
-      <ol class="ladder"><li>The matching acute angle is {m:tan^(-1)(sqrt(3))}, which is an exact value from the table.</li><li>Tangent is negative in quadrant 2.</li></ol>
-      <ul class="wrong"><li data-if="60">That has a tangent of {m:+sqrt(3)}. The value is negative, so the angle is in quadrant 2: {m:180-60}.</li></ul>
-      <div class="solution"><p>{m:tan(60deg)=sqrt(3)}, so the matching acute angle is 60&deg;. In quadrant 2: {m:180-60=120}. The period is 180&deg;, so there is no other solution up to 180&deg;.</p></div>
+      <ol class="ladder"><li>{m:tan(60deg)=sqrt(3)}, an exact value from the table. So the calculator would give the principal value {m:alpha=-60deg}.</li><li>That is outside the range. Add the period, 180&deg;.</li></ol>
+      <ul class="wrong"><li data-if="60">That has a tangent of {m:+sqrt(3)}. The value is negative, so {m:alpha=-60deg}. Add 180&deg; to bring it into the range.</li></ul>
+      <div class="solution"><p>{m:tan(60deg)=sqrt(3)}, so {m:alpha=-60deg}. This is outside the range. Add the period: {m:-60+180=120}. The next solution would be 300&deg;, which is outside the range, so there is only one solution.</p></div>
     </div>
   </div>
 </section>
@@ -793,10 +819,10 @@
       <ul class="options">
         <li data-correct>Sine is positive up to 180&deg;, so {m:sin(150deg)=0.5}</li>
         <li data-why="Sine is negative from 180&deg; to 360&deg;, not only after 270&deg;. For example, sin(200&deg;) is negative.">Sine is negative only after 270&deg;</li>
-        <li data-why="The sign of sine is the sign of the y-coordinate. Whether the angle is more than 90&deg; does not matter on its own.">The angle should have been less than 90&deg;</li>
+        <li data-why="The sign of sine is the sign of the second coordinate of P. Whether the angle is more than 90&deg; does not matter on its own.">The angle should have been less than 90&deg;</li>
       </ul>
-      <ol class="ladder"><li>Sine is the y-coordinate on the unit circle.</li><li>Where is the point at 150&deg;?</li></ol>
-      <div class="solution"><p>The point at 150&deg; is in quadrant 2, above the x-axis. The y-coordinate is positive, so {m:sin(150deg)=0.5}. Sine is negative from 180&deg; to 360&deg;.</p></div>
+      <ol class="ladder"><li>Sine is the second coordinate of P on the unit circle.</li><li>Where is the point at 150&deg;?</li></ol>
+      <div class="solution"><p>The point at 150&deg; is in quadrant 2, above the x-axis. Its second coordinate is positive, so {m:sin(150deg)=0.5}. Sine is negative from 180&deg; to 360&deg;.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> &ldquo;{m:sin(x)=0.5} for {m:0deg<=x<=360deg}. The calculator gives 30&deg;, so {m:x=30deg}.&rdquo; What is missing?</p>
@@ -834,21 +860,21 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="-0.5" data-mode="value">
-      <p class="qtext">Find {m:cos(240deg)}. Type only the number.</p>
-      <ol class="ladder"><li>Which quadrant is {m:240deg} in?</li><li>The matching acute angle is {m:240-180=60}.</li></ol>
-      <ul class="wrong"><li data-if="0.5">You have the size but not the sign. {m:240deg} is in quadrant 3, where cosine is negative.</li><li data-if="-0.866">That is {m:sin(240deg)}. The question asks for the cosine.</li></ul>
-      <div class="solution"><p>The matching acute angle is 60&deg; and {m:cos(60deg)=0.5}. Cosine is negative in quadrant 3, so {m:cos(240deg)=-0.5}.</p></div>
+    <div class="q" data-answers="0.866" data-mode="value">
+      <p class="qtext">Find {m:cos(330deg)} to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>Which quadrant is {m:330deg} in?</li><li>The matching acute angle is {m:360-330=30}.</li></ol>
+      <ul class="wrong"><li data-if="-0.866">You have the size but not the sign. {m:330deg} is in quadrant 4, where cosine is positive.</li><li data-if="-0.5">That is {m:sin(330deg)}. The question asks for the cosine.</li></ul>
+      <div class="solution"><p>The matching acute angle is 30&deg; and {m:cos(30deg)=0.866}. Cosine is positive in quadrant 4, so {m:cos(330deg)=0.866}.</p></div>
     </div>
     <div class="q" data-answers="20.5 or 159.5" data-mode="value">
       <p class="qtext">Solve {m:sin(x)=0.35} for {m:0deg<=x<=360deg}. Give your answers in degrees to 1 decimal place. Type your answers like 11.5 or 22.5.</p>
-      <ol class="ladder"><li>The calculator gives the first angle.</li><li>The second is {m:180} minus the first.</li></ol>
+      <ol class="ladder"><li>The calculator gives the principal value {m:alpha}.</li><li>The second solution is {m:180deg-alpha}.</li></ol>
       <ul class="wrong"><li data-if="20.5">That is one solution. The line cuts the sine graph twice, so find the second: {m:180-20.5}.</li></ul>
       <div class="solution"><p>{m:sin^(-1)(0.35)=20.5deg}. The other solution is {m:180-20.5=159.5}.</p></div>
     </div>
     <div class="q" data-answers="26.6 or 206.6" data-mode="value">
       <p class="qtext">Solve {m:tan(x)=0.5} for {m:0deg<=x<=360deg}. Give your answers in degrees to 1 decimal place. Type your answers like 11.5 or 22.5.</p>
-      <ol class="ladder"><li>The calculator gives the first angle.</li><li>Add the period, 180&deg;.</li></ol>
+      <ol class="ladder"><li>The calculator gives the principal value {m:alpha}.</li><li>The second solution is {m:alpha+180deg}.</li></ol>
       <ul class="wrong"><li data-if="26.6 or 153.4">You used {m:180-26.6}, which gives an angle with tangent {m:-0.5}. For a positive value, add 180&deg;.</li></ul>
       <div class="solution"><p>{m:tan^(-1)(0.5)=26.6deg}. Add 180&deg;: {m:26.6+180=206.6}.</p></div>
     </div>
@@ -883,12 +909,12 @@
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
     <div class="q" data-answers="224.4 or 315.6" data-mode="value" data-marks="3">
       <p class="qtext">[3 marks] Solve {m:sin(x)=-0.7} for {m:0deg<=x<=360deg}. Give your answers in degrees to 1 decimal place. Type your answers like 11.5 or 22.5.</p>
-      <ol class="ladder"><li>Use the size of the value to find the matching acute angle.</li><li>Sine is negative in quadrants 3 and 4.</li></ol>
-      <ul class="wrong"><li data-if="-44.4">That is the calculator value, but it is outside the range. Use {m:180+44.4} and {m:360-44.4}.</li></ul>
+      <ol class="ladder"><li>Find the principal value {m:alpha=sin^(-1)(-0.7)}. It is negative, so it is outside the range.</li><li>The second solution in one cycle is {m:180deg-alpha}. Then add 360&deg; to {m:alpha}.</li></ol>
+      <ul class="wrong"><li data-if="-44.4">That is the calculator value, but it is outside the range. Use {m:180-(-44.4)} and {m:-44.4+360}.</li></ul>
       <div class="solution">
-        <p>{m:sin^(-1)(0.7)=44.4deg}. In quadrant 3: {m:180+44.4=224.4}. In quadrant 4: {m:360-44.4=315.6}.</p>
+        <p>{m:sin^(-1)(-0.7)=-44.4deg}, so {m:alpha=-44.4deg}. The second solution in one cycle is {m:180-(-44.4)=224.4}. Adding 360&deg; to {m:alpha} gives {m:-44.4+360=315.6}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for finding the acute angle {m:44.4deg}</li>
+          <li><b>M1</b> for the principal value {m:-44.4deg}</li>
           <li><b>A1</b> for {m:224.4deg}</li>
           <li><b>A1</b> for {m:315.6deg}</li>
         </ul>
@@ -916,9 +942,9 @@
       </div>
     </div>
     <div class="q" data-answers="8" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Using your value of b from part (a), the graph is {m:y=3 sin(4x)}. How many solutions does {m:3 sin(4x)=1.5} have for {m:0deg<=x<=360deg}? Type only the number.</p>
-      <ol class="ladder"><li>Divide both sides by 3, so the line is {m:y=0.5} on a graph of amplitude 1.</li><li>How many cycles does {m:sin(4x)} have in 360&deg;? How many times does the line cut each one?</li></ol>
-      <ul class="wrong"><li data-if="2">That is the number for {m:sin(x)=0.5}. The graph of {m:sin(4x)} has several cycles in 360&deg;.</li><li data-if="4">That is the number of cycles. The line cuts each cycle twice.</li></ul>
+      <p class="qtext"><b>(b)</b> [3 marks] Use your value of b from part (a). How many solutions does {m:3 sin(bx)=1.5} have for {m:0deg<=x<=360deg}? Type only the number.</p>
+      <ol class="ladder"><li>Divide both sides by 3, so the line is {m:y=0.5} on a graph of amplitude 1.</li><li>How many cycles does {m:sin(bx)} have in 360&deg;? How many times does the line cut each one?</li></ol>
+      <ul class="wrong"><li data-if="2">That is the number for {m:sin(x)=0.5}. The graph of {m:sin(bx)} has several cycles in 360&deg;.</li><li data-if="4">That is the number of cycles. The line cuts each cycle twice.</li></ul>
       <div class="solution">
         <p>{m:3 sin(4x)=1.5} means {m:sin(4x)=0.5}. The period is 90&deg;, so there are {m:frac(360, 90)=4} cycles. The line {m:y=0.5} cuts each cycle twice, so there are {m:4*2=8} solutions.</p>
         <ul class="markscheme">
@@ -930,10 +956,10 @@
     </div>
     <div class="q" data-answers="-63.4 or 116.6" data-mode="value" data-marks="3">
       <p class="qtext">[3 marks] Solve {m:tan(x)=-2} for {m:-180deg<=x<=180deg}. Give your answers in degrees to 1 decimal place. Type your answers like -11.5 or 22.5.</p>
-      <ol class="ladder"><li>The inverse tangent key gives an angle between {m:-90} and 90.</li><li>The period of tangent is 180&deg;, so add 180&deg; to find the other solution.</li></ol>
+      <ol class="ladder"><li>The inverse tangent key gives the principal value {m:alpha}, between {m:-90deg} and 90&deg;.</li><li>The second solution is {m:alpha+180deg}, because the period of tangent is 180&deg;.</li></ol>
       <ul class="wrong"><li data-if="-63.4">That is one solution. The tangent graph repeats every 180&deg;, so {m:-63.4+180} is another, and it is inside the range.</li><li data-if="63.4 or -116.6">Those angles have a tangent of {m:+2}. The value is negative, so use the calculator value {m:-63.4} and add 180&deg;.</li></ul>
       <div class="solution">
-        <p>{m:tan^(-1)(-2)=-63.4deg}, which is inside the range. Add 180&deg;: {m:-63.4+180=116.6}. Adding another 180&deg; would be outside the range.</p>
+        <p>{m:tan^(-1)(-2)=-63.4deg}, so {m:alpha=-63.4deg}, which is inside the range. Add 180&deg;: {m:-63.4+180=116.6}. Adding another 180&deg; would be outside the range.</p>
         <ul class="markscheme">
           <li><b>M1</b> for {m:tan^(-1)(-2)=-63.4deg}</li>
           <li><b>M1</b> for adding 180&deg;</li>
@@ -946,7 +972,7 @@
       <ol class="ladder"><li>First find the two solutions between 0&deg; and 360&deg;.</li><li>The range is two full turns. Add 360&deg; to each solution.</li></ol>
       <ul class="wrong"><li data-if="101.5 or 258.5">These are the solutions in the first turn. The range goes to 720&deg;, so add 360&deg; to each to find two more.</li></ul>
       <div class="solution">
-        <p>{m:cos^(-1)(-0.2)=101.5deg}. The other solution in the first turn is {m:360-101.5=258.5}. Adding 360&deg; gives {m:101.5+360=461.5} and {m:258.5+360=618.5}.</p>
+        <p>{m:cos^(-1)(-0.2)=101.5deg}, so {m:alpha=101.5deg}. The second solution in the first turn is {m:360-101.5=258.5}. Adding a whole period, 360&deg;, gives {m:101.5+360=461.5} and {m:258.5+360=618.5}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for {m:cos^(-1)(-0.2)=101.5deg}</li>
           <li><b>A1</b> for {m:258.5deg}</li>
@@ -962,18 +988,20 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>The unit circle.</b> In a right-angled triangle with hypotenuse 1, the side next to the angle is {m:cos(theta)} and the side opposite is {m:sin(theta)}. Putting that triangle in the circle makes the next-to side the x-coordinate and the opposite side the y-coordinate. Using the coordinates for any angle extends the idea, and it agrees with the old definition when the angle is acute.</li>
+      <li><b>The unit circle.</b> In a right-angled triangle with hypotenuse 1, the side next to the angle is {m:cos(theta)} and the side opposite is {m:sin(theta)}. Putting that triangle in the circle makes the next-to side the first coordinate and the opposite side the second coordinate. Using the coordinates for any angle extends the idea, and it agrees with the old definition when the angle is acute.</li>
       <li><b>The exact values.</b> An equilateral triangle of side 2 has three angles of 60&deg;. Its height splits it into two triangles with angles 30&deg;, 60&deg; and 90&deg;. The base of each is 1 and the hypotenuse is 2. Pythagoras gives the height {m:sqrt(3)}. A square of side 1 has a diagonal of {m:sqrt(2)}, which gives the 45&deg; triangle.</li>
       <li><b>Period.</b> A full turn of 360&deg; returns to the same point on the circle, so the coordinates repeat. That is why sine and cosine repeat every 360&deg;. Tangent is the gradient of the line to the point. Half a turn, 180&deg;, gives the same line, so tangent repeats every 180&deg;.</li>
-      <li><b>The symmetries.</b> The angle {m:180deg-x} gives the point reflected in the y-axis. Its y-coordinate is the same, so {m:sin(180deg-x)=sin(x)}. The angle {m:-x} gives the point reflected in the x-axis. Its y-coordinate changes sign, so {m:sin(-x)=-sin(x)}, and its x-coordinate stays the same, so {m:cos(-x)=cos(x)}.</li>
-      <li><b>The asymptotes.</b> {m:tan(theta)=frac(y, x)}. When the x-coordinate is 0, at 90&deg; and 270&deg;, the division is impossible. Close to those angles the x-coordinate is tiny and the quotient is very large.</li>
+      <li><b>The symmetries.</b> The angle {m:180deg-theta} gives the point reflected in the y-axis. Its height is the same, so {m:sin(180deg-theta)=sin(theta)}. The angle {m:-theta} gives the point reflected in the x-axis. Its height changes sign, so {m:sin(-theta)=-sin(theta)}. Its distance across stays the same, so {m:cos(-theta)=cos(theta)}. On the graphs the angle is called x, so these read {m:sin(180deg-x)=sin(x)}, {m:sin(-x)=-sin(x)} and {m:cos(-x)=cos(x)}.</li>
+      <li><b>The asymptotes.</b> {m:tan(theta)=frac(sin(theta), cos(theta))}. When the cosine is 0, at 90&deg; and 270&deg;, the division is impossible. Close to those angles the cosine is tiny and the quotient is very large.</li>
+      <li><b>The principal value.</b> Sine and tangent are one-to-one on the part of the graph from {m:-90deg} to 90&deg;, and cosine on the part from 0&deg; to 180&deg;. On those parts every value appears once. That is why each inverse key can give one answer only.</li>
       <li><b>Period of {m:sin(bx)}.</b> The graph of {m:sin(bx)} is at the same height when {m:bx} has gone up by 360&deg;. That takes {m:x} up by {m:frac(360deg, b)}.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Using a calculator set to radians. Check that it shows DEG.</li>
-      <li>Giving only the calculator&rsquo;s answer. An equation like {m:sin(x)=0.5} usually has more than one solution in a range.</li>
-      <li>Using the wrong pair. Sine uses {m:x} and {m:180deg-x}. Cosine uses {m:x} and {m:360deg-x}. Tangent uses {m:x} and {m:x+180deg}.</li>
+      <li>Giving only the calculator&rsquo;s answer. The calculator gives the principal value {m:alpha}. An equation like {m:sin(x)=0.5} usually has more than one solution in a range.</li>
+      <li>Using the wrong second solution. Sine uses {m:180deg-alpha}. Cosine uses {m:360deg-alpha}. Tangent uses {m:alpha+180deg}.</li>
+      <li>Dropping the minus sign of a negative value. Put {m:-0.3} into the key as it is: {m:sin^(-1)(-0.3)} is {m:-17.5deg}, not {m:17.5deg}.</li>
       <li>Forgetting the sign. Work out which quadrant the angle is in, and use it to decide whether the answer is positive or negative.</li>
       <li>Giving an answer outside the range. Always check the end points.</li>
       <li>Saying tangent has period 360&deg;. Its period is 180&deg;.</li>
@@ -991,7 +1019,7 @@
       <li><label><input type="checkbox"> write down the exact values at 0&deg;, 30&deg;, 45&deg;, 60&deg; and 90&deg;, and use them for larger angles</label></li>
       <li><label><input type="checkbox"> sketch the graphs of sine, cosine and tangent, and state their period and symmetries</label></li>
       <li><label><input type="checkbox"> say where the tangent graph has asymptotes</label></li>
-      <li><label><input type="checkbox"> use a graph to find every solution of a simple equation in a given range</label></li>
+      <li><label><input type="checkbox"> use a graph and the principal value to find every solution of a simple equation in a given range</label></li>
       <li><label><input type="checkbox"> read the amplitude and the period of a sine, cosine or tangent graph</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>

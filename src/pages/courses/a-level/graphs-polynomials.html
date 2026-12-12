@@ -68,16 +68,17 @@
   <div class="wrap narrow">
     <h2>1. The ends of a graph, and the y-intercept</h2>
     <p>A {term:polynomial} is a sum of powers of x, such as {m:x^3-5x^2+2}. When x is very large, the highest power takes over. Try {m:x=100} in {m:y=x^3-5x^2+2}. The term {m:x^3} is 1&nbsp;000&nbsp;000 and the term {m:5x^2} is only 50&nbsp;000. The first is 20 times bigger. So far from the origin, the graph looks like the graph of {m:x^3}.</p>
+    <p>Now try {m:x=-100}. The term {m:x^3} is {m:(-100)^3=-1000000}, and it still takes over. An odd power of a negative number is negative. So for {m:x^3} the left end goes down while the right end goes up. An even power of a negative number is positive: {m:(-100)^4=100000000}. So for {m:x^4} the left end goes up, the same as the right end. A negative number in front changes the sign of both ends.</p>
     <p>The {term:leading-term|leading term} is the term with the highest power of x. It decides the {term:end-behaviour|end behaviour}: whether the left end and the right end of the graph go up or down.</p>
     <figure class="figure-lg">{fig:graphs-polynomials-ends-odd}<figcaption>Look at the two curves. The solid curve has a positive {m:x^3} term. It starts at the bottom left and ends at the top right. The dashed curve has a negative {m:x^3} term. It starts at the top left and ends at the bottom right. An odd power gives two ends that point in opposite directions.</figcaption></figure>
     <figure class="figure-lg">{fig:graphs-polynomials-ends-even}<figcaption>Look at the two curves. The solid curve has a positive {m:x^4} term, and both ends go up. The dashed curve has a negative {m:x^4} term, and both ends go down. An even power gives two ends that point the same way.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> look at the leading term. Two things decide the ends: the power (odd or even) and the sign of its number.</p>
+      <p><b>Key idea:</b> look at the leading term. Two things decide the ends: the power (odd or even) and the sign of the {term:coefficient}, the number in front.</p>
       <ul class="tick">
-        <li>Odd power, positive number: the graph starts at the bottom left and ends at the top right.</li>
-        <li>Odd power, negative number: the graph starts at the top left and ends at the bottom right.</li>
-        <li>Even power, positive number: both ends go up.</li>
-        <li>Even power, negative number: both ends go down.</li>
+        <li>Odd power, positive coefficient: the graph starts at the bottom left and ends at the top right.</li>
+        <li>Odd power, negative coefficient: the graph starts at the top left and ends at the bottom right.</li>
+        <li>Even power, positive coefficient: both ends go up.</li>
+        <li>Even power, negative coefficient: both ends go down.</li>
       </ul>
     </div>
     <div class="worked">
@@ -86,7 +87,7 @@
       <ol class="steps">
         <li>The highest power is 4, so the leading term is {m:-2x^4}.</li>
         <li>The power 4 is even, so both ends point the same way.</li>
-        <li>The number {m:-2} is negative, so both ends go down.</li>
+        <li>The coefficient {m:-2} is negative, so both ends go down.</li>
       </ol>
       <!-- No figure: the dashed curve in the second picture above shows both ends going down. -->
     </div>
@@ -94,13 +95,13 @@
       <h3>Worked example: the highest power is not written first</h3>
       <p>Describe the ends of {m:y=5-x^3}.</p>
       <ol class="steps">
-        <li>Put the terms in order of power: {m:y=-x^3+5}. The leading term is {m:-x^3}.</li>
+        <li>Put the terms in order of power: {m:y=-x^3+5}. The leading term is {m:-x^3}, which is {m:-1*x^3}.</li>
         <li>The power 3 is odd, so the two ends point in opposite directions.</li>
-        <li>The number {m:-1} is negative, so the graph starts at the top left and ends at the bottom right.</li>
+        <li>The coefficient {m:-1} is negative, so the graph starts at the top left and ends at the bottom right.</li>
       </ol>
       <!-- No figure: the dashed curve in the first picture above has this shape. -->
     </div>
-    <p>The {term:y-intercept} is where the graph meets the y-axis. At that point {m:x=0}. For an expanded polynomial, the y-intercept is the constant term. For a factorised polynomial, put {m:x=0} into every bracket and multiply the numbers you get.</p>
+    <p>The {term:y-intercept} is the point where the graph meets the y-axis. At that point {m:x=0}, so you only need its y-coordinate. For an expanded polynomial, the y-coordinate is the constant term. For {m:y=x^3-5x^2+2} the y-intercept is {m:(0, 2)}. For a factorised polynomial, put {m:x=0} into every bracket and multiply the numbers you get.</p>
     <div class="worked">
       <h3>Worked example: the y-intercept of a factorised cubic</h3>
       <p>Find the y-intercept of {m:y=(x+2)(x-1)(x-3)}.</p>
@@ -199,7 +200,7 @@
       <p><b>Key idea:</b> the four facts for a sketch.</p>
       <ul class="tick">
         <li><b>The roots.</b> Set each bracket to 0. Mark each point on the x-axis.</li>
-        <li><b>Cross or touch.</b> Look at the power of each bracket. Power 1: the graph crosses the axis. Power 2: it touches the axis and turns back. Power 3: it crosses, and the gradient is 0 at the root. This number is the {term:multiplicity}.</li>
+        <li><b>Cross or touch.</b> Look at the power of each bracket. This power is the {term:multiplicity} of the root. In {m:y=(x+3)(x-1)^2} the root 1 has multiplicity 2 and the root {m:-3} has multiplicity 1. Multiplicity 1: the graph crosses the axis. Multiplicity 2: it touches the axis and turns back. Multiplicity 3: it crosses, and it is flat for a moment as it does.</li>
         <li><b>The y-intercept.</b> Put {m:x=0} into every bracket and multiply.</li>
         <li><b>The ends.</b> Multiply the x terms of the brackets to find the leading term.</li>
       </ul>
@@ -218,6 +219,7 @@
       <figure class="figure-lg">{fig:graphs-polynomials-cubic-three}<figcaption>Look at the three marked points on the x-axis. The curve crosses the axis at each of them. It meets the y-axis at {m:(0, 6)}.</figcaption></figure>
     </div>
     <p>A bracket that appears twice is a {term:repeated-root|repeated root}. The graph touches the x-axis there. It does not cross.</p>
+    <p>Why does a squared bracket touch? Look at {m:y=(x+3)(x-1)^2} close to {m:x=1}. At {m:x=0.9}, {m:(x-1)^2=0.01} and {m:y=3.9*0.01=0.039}. At {m:x=1.1}, {m:(x-1)^2=0.01} and {m:y=4.1*0.01=0.041}. Both are positive. A square is never negative, so y does not change sign at the root. The graph comes down to the axis and goes back up. Now look close to {m:x=-3}. At {m:x=-3.1} the bracket {m:(x+3)} is {m:-0.1}, so y is negative. At {m:x=-2.9} the bracket is 0.1, so y is positive. The sign of y changes, so the graph crosses.</p>
     <div class="worked">
       <h3>Worked example: a cubic with a repeated root</h3>
       <p>Sketch {m:y=(x+3)(x-1)^2}.</p>
@@ -226,6 +228,7 @@
         <li>The bracket {m:(x+3)} appears once, so the graph crosses at {m:-3}. The bracket {m:(x-1)} is squared, so the graph touches the axis at 1.</li>
         <li>y-intercept: {m:3*(-1)^2=3}, so {m:(0, 3)}.</li>
         <li>Ends: the leading term is {m:x^3}, which is positive. The graph starts at the bottom left and ends at the top right.</li>
+        <li>Draw it: start low on the left and cross at {m:-3}. The graph is now above the axis. It passes through {m:(0, 3)}, comes down to touch the axis at 1 from above, and rises again.</li>
       </ol>
       <figure class="figure-lg">{fig:graphs-polynomials-cubic-touch}<figcaption>Look at the point {m:(1, 0)}. The curve comes down to the x-axis, touches it and turns back up. At {m:(-3, 0)} it crosses.</figcaption></figure>
     </div>
@@ -237,6 +240,7 @@
         <li>The bracket {m:(x+1)} is squared, so the graph touches the axis at {m:-1}. The bracket {m:(2-x)} appears once, so it crosses at 2.</li>
         <li>y-intercept: {m:2*1^2=2}, so {m:(0, 2)}.</li>
         <li>Ends: the leading term is {m:-x^3}. The graph starts at the top left and ends at the bottom right.</li>
+        <li>Draw it: start high on the left and come down to touch the axis at {m:-1} from above. Rise through {m:(0, 2)} to a high point, then come down and cross at 2.</li>
       </ol>
       <figure class="figure-lg">{fig:graphs-polynomials-cubic-negative}<figcaption>Look at the left end and the right end. The left end is high and the right end is low, because the {m:x^3} term is negative. The curve touches the axis at {m:-1} and crosses at 2.</figcaption></figure>
     </div>
@@ -245,7 +249,7 @@
       <p>Sketch {m:y=(x-1)^3}.</p>
       <ol class="steps">
         <li>The only root is {m:x=1}. The bracket appears three times, which is an odd number, so the graph crosses the axis.</li>
-        <li>With a power of 3 the gradient is 0 at the root. The graph levels out for a moment and keeps going the same way. This is a {term:point-of-inflection}.</li>
+        <li>Compare it with {m:y=x-1}, which crosses at the same point. At {m:x=1.1} the line has {m:y=0.1}. The cubic has {m:y=0.1^3=0.001}, which is 100 times closer to the axis. At {m:x=0.9} the cubic has {m:y=(-0.1)^3=-0.001}. So close to the root the curve runs almost along the axis. The tangent there is flat, so the gradient is 0. The sign still changes, so the graph crosses and keeps going the same way. This is a {term:point-of-inflection}.</li>
         <li>y-intercept: {m:(-1)^3=-1}, so {m:(0, -1)}.</li>
         <li>Ends: the leading term is {m:x^3}, which is positive. The graph starts at the bottom left and ends at the top right.</li>
       </ol>
@@ -256,7 +260,7 @@
       <ul class="tick">
         <li>An odd power (1 or 3): the graph crosses the x-axis.</li>
         <li>An even power (2 or 4): the graph touches the x-axis and turns back.</li>
-        <li>A power of 2 or more makes the graph level with the axis at the root. With 2 it touches and turns back. With 3 the gradient is 0 and it crosses.</li>
+        <li>A power of 2 or more makes the graph flat at the root: the x-axis is its tangent there. With 2 it touches and turns back. With 3 the gradient is 0 and it crosses.</li>
       </ul>
     </div>
     <p>If the polynomial is not factorised, factorise it first. Take out any common factor, then factorise what is left.</p>
@@ -339,18 +343,18 @@
       <ol class="ladder"><li>The touching root has a squared bracket.</li><li>The root x = &minus;2 comes from the bracket (x + 2).</li></ol>
       <div class="solution"><p>The root {m:x=-2} comes from {m:(x+2)}, which appears once, so it crosses. The root {m:x=3} comes from {m:(x-3)}, which is squared, so it touches. The leading term is {m:x^3}, so the right end goes up.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Find the largest x-coordinate of a point where {m:y=x^3-x^2-6x} meets the x-axis.</p>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the largest x-coordinate of a point where {m:y=x^3+4x^2-12x} meets the x-axis.</p>
       <ol class="ladder"><li>Take out the common factor x.</li><li>Factorise the quadratic that is left.</li></ol>
-      <ul class="wrong"><li data-if="-2">That is the smallest root. You need the largest.</li></ul>
-      <div class="solution"><p>{m:x^3-x^2-6x=x(x-3)(x+2)}. The roots are {m:-2}, 0 and 3. The largest is 3.</p></div>
+      <ul class="wrong"><li data-if="-6">That is the smallest root. You need the largest.</li></ul>
+      <div class="solution"><p>{m:x^3+4x^2-12x=x(x^2+4x-12)}, which is {m:x(x+6)(x-2)}. The roots are {m:-6}, 0 and 2. The largest is 2.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">What does the graph of {m:y=(x-1)^3} do at x = 1?</p>
+      <p class="qtext">What does the graph of {m:y=(x+2)^3} do at x = &minus;2?</p>
       <ul class="options">
         <li data-correct>It crosses the x-axis, with gradient 0 there</li>
         <li data-why="Only an even power makes the graph turn back. The bracket has the power 3, which is odd, so the graph crosses.">It touches the x-axis and turns back</li>
-        <li data-why="At x = 1 the bracket is 0, so y = 0. The graph does meet the x-axis there.">It does not meet the x-axis at x = 1</li>
+        <li data-why="At x = &minus;2 the bracket is 0, so y = 0. The graph does meet the x-axis there.">It does not meet the x-axis at x = &minus;2</li>
       </ul>
       <ol class="ladder"><li>Is the power odd or even?</li><li>An odd power crosses.</li></ol>
       <div class="solution"><p>The power 3 is odd, so the graph crosses the axis. A power of 3 also makes the gradient 0 at the root, and the graph keeps going the same way. This is a point of inflection. See the figure in this lesson.</p></div>
@@ -381,6 +385,7 @@
         <li>The bracket {m:(x+2)} is squared, so the graph touches the axis at {m:-2}. The other two brackets appear once, so it crosses at 1 and at 3.</li>
         <li>y-intercept: {m:2^2*(-1)*(-3)=12}, so {m:(0, 12)}.</li>
         <li>Ends: the leading term is {m:x^4}, which is positive. Both ends go up.</li>
+        <li>Draw it: come down from the top left and touch the axis at {m:-2} from above. Rise through {m:(0, 12)}, come down to cross at 1, dip below the axis, cross at 3 and rise.</li>
       </ol>
       <figure class="figure-lg">{fig:graphs-polynomials-quartic-double}<figcaption>Look at the point {m:(-2, 0)}. The curve comes down to the axis, touches it and turns back up. At {m:(1, 0)} and {m:(3, 0)} it crosses.</figcaption></figure>
     </div>
@@ -392,6 +397,7 @@
         <li>y-intercept: {m:1^2*(-2)^2=4}, so {m:(0, 4)}.</li>
         <li>Ends: the leading term is {m:x^4}. Both ends go up.</li>
         <li>A square is never negative, so the product of two squares is never negative. The graph stays on or above the x-axis.</li>
+        <li>Draw it: come down from the top left and touch the axis at {m:-1}. Rise through {m:(0, 4)} to a small hump, come down to touch the axis at 2, and rise again.</li>
       </ol>
       <figure class="figure-lg">{fig:graphs-polynomials-quartic-two}<figcaption>Look at the two marked points on the x-axis. The curve touches the axis at both and never goes below it. Between them it makes a small hump above the axis.</figcaption></figure>
     </div>
@@ -403,6 +409,7 @@
         <li>Factorise {m:x^2-4=(x-2)(x+2)}. So {m:y=x^2(x-2)(x+2)}.</li>
         <li>Roots: {m:x=0}, {m:x=2} and {m:x=-2}. The factor {m:x^2} is squared, so the graph touches the axis at 0. It crosses at 2 and at {m:-2}.</li>
         <li>y-intercept: the constant term is 0, so {m:(0, 0)}. Ends: the leading term is {m:x^4}, so both ends go up.</li>
+        <li>Draw it: both ends go up, so the graph comes down from the top left and crosses at {m:-2}. It is now below the axis, and it stays below until it crosses again at 2. So it touches the axis at 0 from below. Check with one point: at {m:x=1}, {m:y=1-4=-3}.</li>
       </ol>
       <figure class="figure-lg">{fig:graphs-polynomials-quartic-flat}<figcaption>Look at the origin. The curve rises to touch the x-axis there from below, then goes back down. It crosses the axis at {m:-2} and at 2.</figcaption></figure>
     </div>
@@ -487,10 +494,10 @@
     <ul class="tick">
       <li>When {m:x=1}, {m:y=6}. When {m:x=2}, {m:y=3}. When {m:x=6}, {m:y=1}.</li>
       <li>As x gets bigger, y gets smaller and closer to 0. It never reaches 0.</li>
-      <li>As x gets closer to 0 from the positive side, y gets bigger and bigger.</li>
+      <li>As x gets closer to 0 from the positive side, y gets bigger and bigger. When {m:x=0.1}, {m:y=60}. When {m:x=0.01}, {m:y=600}. On the negative side, when {m:x=-0.1}, {m:y=-60}.</li>
       <li>When {m:x=0} you cannot divide by 0. So the graph has no point on the y-axis.</li>
     </ul>
-    <p>The graph gets closer and closer to the two axes but never touches them. A line like this is an {term:asymptote}. The x-axis, {m:y=0}, is one. The y-axis, {m:x=0}, is the other. Here the asymptotes are the two axes themselves. Write their equations on your sketch. An asymptote that is not an axis is drawn as a dashed line, with its equation written beside it.</p>
+    <p>The graph gets closer and closer to the two axes but never touches them. A line like this is an {term:asymptote}. The x-axis, {m:y=0}, is one. The y-axis, {m:x=0}, is the other. Here the asymptotes are the two axes themselves. Write their equations on your sketch.</p>
     <p>The graph has two separate pieces, called {term:branch|branches}. For negative x the values of y are negative, so the second branch is in the bottom left.</p>
     <figure class="figure-lg">{fig:graphs-polynomials-recip-pos}<figcaption>Look at the two branches. The top right branch passes through {m:(1, 6)}, {m:(2, 3)} and {m:(6, 1)}. The bottom left branch passes through {m:(-2, -3)}. The two axes are the asymptotes {m:x=0} and {m:y=0}.</figcaption></figure>
     <div class="worked">
@@ -508,7 +515,7 @@
       <ul class="tick">
         <li>If a is positive, the branches are in the top right and the bottom left.</li>
         <li>If a is negative, the branches are in the top left and the bottom right.</li>
-        <li>The product {m:x*y} is always a. Doubling x halves y. We say y is {term:inversely-proportional|inversely proportional} to x.</li>
+        <li>The product {m:x*y} is always a. Doubling x halves y. We say y is {term:inversely-proportional|inversely proportional} to x. Lesson 6 comes back to this.</li>
       </ul>
     </div>
     <div class="worked">
@@ -522,6 +529,7 @@
       <figure class="figure-lg">{fig:graphs-polynomials-recip-neg}<figcaption>Look at the two branches. They are the branches of the first graph, but in the other two corners. The branch in the bottom right passes through {m:(2, -3)}. The branch in the top left passes through {m:(-2, 3)}.</figcaption></figure>
     </div>
     <p>Now look at {m:y=frac(a, x^2)}. The {term:denominator|denominator} is {m:x^2}, which is never negative. So y has the same sign as a for every x except 0. Both branches are on the same side of the x-axis. Also {m:(-x)^2=x^2}, so the left branch is the mirror image of the right branch in the y-axis.</p>
+    <p>Try {m:y=frac(4, x^2)}. When {m:x=10}, {m:y=0.04}. When {m:x=0.1}, {m:y=400}. So this graph also gets close to both axes: close to the x-axis for large x, and very high up near the y-axis.</p>
     <figure class="figure-lg">{fig:graphs-polynomials-recip-sq}<figcaption>Look at the two branches of {m:y=frac(4, x^2)}. Both are above the x-axis. They pass through {m:(1, 4)} and {m:(-1, 4)}, and through {m:(2, 1)} and {m:(-2, 1)}. The y-axis is a line of symmetry.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the graph of {m:y=frac(a, x^2)} also has the asymptotes {m:x=0} and {m:y=0}.</p>
@@ -640,7 +648,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Where two graphs meet</h2>
-    <p>At a {term:point-of-intersection|point where two graphs meet}, both graphs have the same x and the same y. So set the two expressions for y equal to each other. Solve for x. Then put each x back into one equation to find y.</p>
+    <p>At a {term:point-of-intersection|point where two graphs meet}, both graphs have the same x and the same y. So set the two expressions for y equal to each other. Solve for x. Then put each x back into one equation to find y. In the pictures in this lesson, the second graph is dashed.</p>
     <div class="key">
       <p><b>Key idea:</b> the steps for where two graphs meet.</p>
       <ul class="tick">
@@ -729,14 +737,14 @@
       <div class="solution"><p>{m:x^3-x^2-2x=0}, so {m:x(x^2-x-2)=x(x-2)(x+1)=0}. The solutions are {m:x=-1}, {m:x=0} and {m:x=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">How many points of intersection do {m:y=frac(4, x^2)} and {m:y=1} have?</p>
+      <p class="qtext">How many points of intersection do {m:y=frac(9, x^2)} and {m:y=1} have?</p>
       <ul class="options">
         <li data-correct>Two</li>
-        <li data-why="The equation x squared = 4 has two solutions, x = 2 and x = &minus;2, because (&minus;2) squared is also 4.">One</li>
-        <li data-why="The curve takes the value 1 when x = 2 and when x = &minus;2, so the line meets it at those two points.">None</li>
+        <li data-why="The equation x squared = 9 has two solutions, x = 3 and x = &minus;3, because (&minus;3) squared is also 9.">One</li>
+        <li data-why="The curve takes the value 1 when x = 3 and when x = &minus;3, so the line meets it at those two points.">None</li>
       </ul>
-      <ol class="ladder"><li>Set {m:frac(4, x^2)=1}.</li><li>How many numbers have a square equal to 4?</li></ol>
-      <div class="solution"><p>{m:frac(4, x^2)=1} gives {m:x^2=4}, so {m:x=2} or {m:x=-2}. There are two points: {m:(2, 1)} and {m:(-2, 1)}.</p></div>
+      <ol class="ladder"><li>Set {m:frac(9, x^2)=1}.</li><li>How many numbers have a square equal to 9?</li></ol>
+      <div class="solution"><p>{m:frac(9, x^2)=1} gives {m:x^2=9}, so {m:x=3} or {m:x=-3}. There are two points: {m:(3, 1)} and {m:(-3, 1)}.</p></div>
     </div>
     <div class="q" data-answers="3,4;3, 4" data-mode="exact">
       <p class="qtext">The graphs of {m:y=frac(12, x)} and {m:y=7-x} meet at two points. Find the point with the smaller x-coordinate. Type it like (2, 5).</p>
@@ -766,11 +774,11 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Proportion</h2>
-    <p>Two quantities are in {term:proportional|proportion} when one is a fixed number times the other. The sign &prop; reads &ldquo;is proportional to&rdquo;. The fixed number is k.</p>
+    <p>Two quantities are in {term:proportional|proportion} when one is a fixed number times the other. The sign &prop; reads &ldquo;is proportional to&rdquo;. So y &prop; {m:x^2} means {m:y=kx^2}, where k is a fixed number.</p>
     <ul class="tick">
-      <li>{m:y=kx^n} means y is proportional to {m:x^n}. For example, {m:y=kx^2} means y is proportional to {m:x^2}.</li>
-      <li>{m:y=frac(k, x)} means y is {term:inversely-proportional|inversely proportional} to x. Its graph is a reciprocal graph.</li>
-      <li>{m:y=k*sqrt(x)} means y is proportional to the square root of x. Its graph is half of a parabola on its side, starting at the origin.</li>
+      <li>{m:y=kx^2} means y is proportional to {m:x^2}. In the same way {m:y=kx^3} means y is proportional to {m:x^3}.</li>
+      <li>{m:y=frac(k, x)} means y is {term:inversely-proportional|inversely proportional} to x. Its graph is a reciprocal graph. This is the graph {m:y=frac(a, x)} from lesson 4. The number called a there is called k here, because k is the usual letter in a proportion.</li>
+      <li>{m:y=k*sqrt(x)} means y is proportional to the square root of x. Its graph is half of a parabola on its side, starting at the origin. Squaring both sides gives {m:y^2=k^2*x}. That is a parabola with x and y swapped, so it lies on its side. A square root is never negative, so for positive k you get only the top half.</li>
     </ul>
     <div class="key">
       <p><b>Key idea:</b> to use a proportion, write the equation with k, find k from one known point, then use the equation. The graph shows which kind of proportion it is.</p>
@@ -824,11 +832,11 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: proportion</h2>
-    <div class="q" data-answers="80" data-mode="value">
-      <p class="qtext">y is proportional to {m:x^2}. When {m:x=2}, {m:y=20}. Find y when {m:x=4}.</p>
-      <ol class="ladder"><li>Write {m:y=kx^2} and find k.</li><li>{m:20=k*2^2}.</li></ol>
-      <ul class="wrong"><li data-if="40">You treated y as proportional to x. It is proportional to {m:x^2}, so use {m:x^2} in both steps.</li></ul>
-      <div class="solution"><p>{m:20=4k}, so {m:k=5}. When {m:x=4}, {m:y=5*4^2=80}.</p></div>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">y is proportional to {m:x^2}. When {m:x=2}, {m:y=12}. Find y when {m:x=4}.</p>
+      <ol class="ladder"><li>Write {m:y=kx^2} and find k.</li><li>{m:12=k*2^2}.</li></ol>
+      <ul class="wrong"><li data-if="24">You treated y as proportional to x. It is proportional to {m:x^2}, so use {m:x^2} in both steps.</li></ul>
+      <div class="solution"><p>{m:12=4k}, so {m:k=3}. When {m:x=4}, {m:y=3*4^2=48}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">y is inversely proportional to x. When {m:x=3}, {m:y=8}. Find y when {m:x=8}.</p>
@@ -916,7 +924,7 @@
     </div>
     <div class="q" data-answers="(x-1)^2(x+2)(x-3);(x+2)(x-3)(x-1)^2;(x-1)(x-1)(x+2)(x-3)" data-mode="exact">
       <p class="qtext">A quartic has {m:x^4} coefficient 1. It touches the x-axis at {m:x=1} and crosses it at {m:x=-2} and {m:x=3}. Write its equation in factorised form. Type it like y=(x+4)(x-5)^3.</p>
-      <ol class="ladder"><li>A quartic has four factors. The touching root appears twice.</li><li>Each root {m:x=a} gives a bracket {m:(x-a)}.</li></ol>
+      <ol class="ladder"><li>A quartic has four factors. The touching root appears twice.</li><li>Each root {m:x=p} gives a bracket {m:(x-p)}.</li></ol>
       <ul class="wrong">
         <li data-if="(x-1)(x+2)(x-3);(x+2)(x-3)(x-1)">That has only three factors, so it is a cubic. The touching root at 1 must appear twice.</li>
         <li data-if="(x+1)^2(x-2)(x+3);(x-2)(x+3)(x+1)^2">The signs are the wrong way round. The root {m:x=1} gives the bracket {m:(x-1)}.</li>
@@ -961,14 +969,14 @@
       <div class="solution"><p>At {m:x=0} the brackets are {m:-2}, 3 and 4. {m:(-2)*3*4=-24}. The y-intercept is {m:(0, -24)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Sam says:</b> the graph of {m:y=frac(-3, x^2)} has one branch in the top left and one in the bottom right. What went wrong?</p>
+      <p class="qtext"><b>Sam says:</b> the graph of {m:y=frac(-5, x^2)} has one branch in the top left and one in the bottom right. What went wrong?</p>
       <ul class="options">
-        <li data-correct>That describes y = &minus;3/x. For x squared, both branches are below the x-axis, because x squared is never negative</li>
+        <li data-correct>That describes y = &minus;5/x. For x squared, both branches are below the x-axis, because x squared is never negative</li>
         <li data-why="Branches in the top right and bottom left belong to a positive number in the numerator with x to the power 1. Here the number is negative and x squared is positive, so y is negative.">The branches should be in the top right and the bottom left</li>
         <li data-why="A negative number in the numerator makes y negative whenever the denominator is positive. The denominator, x squared, is positive, so both branches are below the axis.">Both branches should be above the x-axis</li>
       </ul>
       <ol class="ladder"><li>Is {m:x^2} ever negative?</li><li>What sign is a negative number divided by a positive one?</li></ol>
-      <div class="solution"><p>{m:x^2} is positive for every x except 0, and {m:-3} is negative. So y is negative everywhere, and both branches are below the x-axis.</p></div>
+      <div class="solution"><p>{m:x^2} is positive for every x except 0, and {m:-5} is negative. So y is negative everywhere, and both branches are below the x-axis.</p></div>
     </div>
   </div>
 </section>
@@ -1089,19 +1097,19 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="-2 or -1 or 1 or 2" data-mode="value" data-marks="4">
-      <p class="qtext">[4 marks] Find the x-coordinates of the points where {m:y=x^4-5x^2+4} meets the x-axis. Type them like 1 or 2 or 3 or 4.</p>
-      <ol class="ladder"><li>Treat {m:x^2} as one unknown. The expression looks like a quadratic.</li><li>Factorise it as {m:(x^2-1)(x^2-4)}.</li><li>Solve {m:x^2=1} and {m:x^2=4}. Each has two solutions.</li></ol>
+    <div class="q" data-answers="-4 or -2 or 2 or 4" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] Find the x-coordinates of the points where {m:y=x^4-20x^2+64} meets the x-axis. Type them like 1 or 2 or 3 or 4.</p>
+      <ol class="ladder"><li>Treat {m:x^2} as one unknown. The expression looks like a quadratic.</li><li>Factorise it as {m:(x^2-4)(x^2-16)}.</li><li>Solve {m:x^2=4} and {m:x^2=16}. Each has two solutions.</li></ol>
       <ul class="wrong">
-        <li data-if="1 or 4">These are the values of {m:x^2}, not of x. Take the square root, positive and negative.</li>
-        <li data-if="-2 or 2">You solved {m:x^2=4} only. The factor {m:(x^2-1)} gives {m:x=1} and {m:x=-1} as well.</li>
+        <li data-if="4 or 16">These are the values of {m:x^2}, not of x. Take the square root, positive and negative.</li>
+        <li data-if="-2 or 2">You solved {m:x^2=4} only. The factor {m:(x^2-16)} gives {m:x=4} and {m:x=-4} as well.</li>
       </ul>
       <div class="solution">
-        <p>{m:x^4-5x^2+4=(x^2-1)(x^2-4)=(x-1)(x+1)(x-2)(x+2)}. The roots are {m:-2}, {m:-1}, 1 and 2.</p>
+        <p>{m:x^4-20x^2+64=(x^2-4)(x^2-16)}, which is {m:(x-2)(x+2)(x-4)(x+4)}. The roots are {m:-4}, {m:-2}, 2 and 4.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:(x^2-1)(x^2-4)}</li>
+          <li><b>M1</b> for {m:(x^2-4)(x^2-16)}</li>
           <li><b>A1</b> for the correct factors</li>
-          <li><b>M1</b> for solving {m:x^2=1} and {m:x^2=4}</li>
+          <li><b>M1</b> for solving {m:x^2=4} and {m:x^2=16}</li>
           <li><b>A1</b> for all four values</li>
         </ul>
       </div>
@@ -1114,8 +1122,8 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>The leading term wins far away.</b> When x is very large, the highest power is far bigger than all the others. So the ends of the graph follow the leading term.</li>
-      <li><b>A factor gives a root.</b> If {m:(x-a)} is a factor, then putting {m:x=a} makes one bracket 0, and the whole product is 0. That is why each bracket gives a point on the x-axis.</li>
-      <li><b>An odd power keeps the sign change.</b> Shortly before a root a bracket {m:(x-a)} is negative, and soon after it is positive. Raise it to an odd power and the sign still changes, so the graph crosses. Raise it to an even power and the sign does not change, so the graph touches and turns back.</li>
+      <li><b>A factor gives a root.</b> If {m:(x-p)} is a factor, then putting {m:x=p} makes one bracket 0, and the whole product is 0. That is why each bracket gives a point on the x-axis.</li>
+      <li><b>An odd power keeps the sign change.</b> Shortly before a root p, the bracket {m:(x-p)} is negative. Soon after, it is positive. Raise it to an odd power and the sign still changes, so the graph crosses. Raise it to an even power and the sign does not change, so the graph touches and turns back.</li>
       <li><b>The y-intercept is x = 0.</b> Every point on the y-axis has {m:x=0}. So you put 0 into each bracket and multiply.</li>
       <li><b>A reciprocal graph has no point at x = 0.</b> You cannot divide by 0. As x gets close to 0, the size of {m:frac(a, x)} grows without limit: it is very large and positive on one side of 0 and very large and negative on the other. As x grows, it shrinks towards 0. That is why the axes are asymptotes.</li>
       <li><b>The product xy stays constant.</b> If {m:y=frac(a, x)}, then {m:x*y=a}. Doubling x halves y, which is inverse proportion.</li>
