@@ -21,12 +21,12 @@ async function violations(page: Page) {
 }
 
 // B(80, 0.55), P(X <= 48), where a table gives 0.8438; B(150, 0.18), P(X > 31); B(90, 0.45), the exact P(X <= 37);
-// B(120, 0.5), P(X = 63); the exam's p and n from N(48, 33.6)
+// B(120, 0.5), P(X = 63); the exam's p and n from N(57, 39.9)
 const AT_MOST = '.q[data-answers="0.8441;0.8438"]';
 const MORE_THAN = '.q[data-answers="0.1694;0.1685"]';
 const EXACT = '.q[data-answers="0.2633"]';
 const EXACTLY = '.q[data-answers="0.0626;0.0617"]';
-const PAIR = '.q[data-answers="0.3 and 160"]';
+const PAIR = '.q[data-answers="0.3 and 190"]';
 
 async function answer(page: Page, selector: string, typed: string) {
   const q = page.locator(selector);
@@ -76,15 +76,15 @@ test.describe('the normal approximation page marks answers as it promises', () =
   });
 
   test('two values are right in either order, and one value alone is not', async ({ page }) => {
-    await expect(await answer(page, PAIR, '160')).not.toHaveClass(/q-correct/);
-    await expect(await answer(page, PAIR, '160 and 0.3')).toHaveClass(/q-correct/);
+    await expect(await answer(page, PAIR, '190')).not.toHaveClass(/q-correct/);
+    await expect(await answer(page, PAIR, '190 and 0.3')).toHaveClass(/q-correct/);
   });
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Ben says:' });
     await q.getByRole('button', { name: /There should be no continuity correction/ }).click();
     await expect(q.locator('.q-feedback.oops')).toContainText('counts in whole numbers');
-    await q.getByRole('button', { name: /should be less than 34\.5/ }).click();
+    await q.getByRole('button', { name: /should be less than 72\.5/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
 

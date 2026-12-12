@@ -178,7 +178,7 @@ const TYPED = [
   { find: '{m:X sim B(90, 0.3)}', work: exactly(90 * 0.3 * 0.7), wrongs: { 27: () => 90 * 0.3, 0.21: () => 0.3 * 0.7, 63: () => 90 * 0.7 } },
   { find: '{m:X sim B(120, 0.45)}', work: exactly(Math.sqrt(120 * 0.45 * 0.55)), wrongs: { 29.7: () => 120 * 0.45 * 0.55 } },
   { find: '{m:X sim B(48, 0.75)}', work: exactly(Math.sqrt(48 * 0.75 * 0.25)), wrongs: { 9: () => 48 * 0.75 * 0.25, 36: () => 48 * 0.75 } },
-  { find: 'A quiz has 40 questions', work: exactly(Math.sqrt(40 * 0.25 * 0.75)), wrongs: { 7.5: () => 40 * 0.25 * 0.75, 10: () => 40 * 0.25 } },
+  { find: 'A computer program picks 40 whole numbers', work: exactly(Math.sqrt(40 * 0.25 * 0.75)), wrongs: { 7.5: () => 40 * 0.25 * 0.75, 10: () => 40 * 0.25 } },
   { find: 'One trial is a success with probability 0.15', work: exactly(0.15 * 0.85), wrongs: { 0.15: () => 0.15, 0.0225: () => 0.15 ** 2 } },
   // lesson 2
   { find: '{m:X sim B(n, 0.08)}', work: exactly(Math.floor(5 / 0.08) + 1), wrongs: { 62: () => Math.floor(5 / 0.08) } },
@@ -189,9 +189,10 @@ const TYPED = [
   { find: '{m:X sim B(150, 0.18)}', work: approx(150, 0.18, { lower: 31.5 }), wrongs: { 0.2285: () => approxValue(150, 0.18, { lower: 30.5 }), 0.8306: () => approxValue(150, 0.18, { upper: 31.5 }) } },
   { find: '{m:X sim B(120, 0.5)}', work: approx(120, 0.5, { lower: 62.5, upper: 63.5 }), wrongs: { 0: () => 0 } },
   { find: '{m:X sim B(200, 0.35)}', work: approx(200, 0.35, { lower: 64.5, upper: 75.5 }), wrongs: { 0.5415: () => approxValue(200, 0.35, { lower: 65, upper: 75 }), 0.4953: () => approxValue(200, 0.35, { lower: 65.5, upper: 74.5 }) } },
-  { find: 'A machine makes washers', work: approx(500, 0.06, { lower: 34.5 }), wrongs: { 0.1502: () => approxValue(500, 0.06, { lower: 35.5 }) } },
+  { find: 'A printer prints a batch of 500 photos', work: approx(500, 0.06, { lower: 34.5 }), wrongs: { 0.1502: () => approxValue(500, 0.06, { lower: 35.5 }) } },
   // lesson 4
   { find: '{m:X sim B(90, 0.45)}', work: exact(90, 0.45, { to: 37 }), wrongs: { 0.2625: () => approxValue(90, 0.45, { upper: 37.5 }), 0.0646: () => pmf(90, 0.45, 37) }, shows: [90 * 0.45 * 0.55, approxValue(90, 0.45, { upper: 37.5 })] },
+  { find: 'gives {m:P(X<=62)~=0.2059}', work: { value: Math.abs(approxValue(150, 0.45, { upper: 62.5 }) - cdf(150, 0.45, 62)), routes: [], parts: [cdf(150, 0.45, 62), approxValue(150, 0.45, { upper: 62.5 })] }, wrongs: { 0.2062: () => cdf(150, 0.45, 62), '-0.0003': () => approxValue(150, 0.45, { upper: 62.5 }) - cdf(150, 0.45, 62) } },
   { find: '{m:X sim B(130, 0.4)}', work: approx(130, 0.4, { lower: 57.5 }), wrongs: { 0.1223: () => approxValue(130, 0.4, { lower: 58.5 }), 0.1623: () => exact(130, 0.4, { from: 58 }).value }, shows: [exact(130, 0.4, { from: 58 }).value] },
   { find: '{m:X sim B(40, 0.5)}', work: exact(40, 0.5, { to: 17 }), wrongs: { 0.2146: () => approxValue(40, 0.5, { upper: 17.5 }), 0.1341: () => cdf(40, 0.5, 16) }, shows: [cdf(40, 0.5, 17) - approxValue(40, 0.5, { upper: 17.5 })] },
   // flip it
@@ -206,14 +207,14 @@ const TYPED = [
   { find: '{m:X sim B(180, 0.25)}', work: exactly(Math.sqrt(180 * 0.25 * 0.75)), wrongs: { 33.75: () => 180 * 0.25 * 0.75 } },
   { find: '{m:X sim B(160, 0.6)}', work: approx(160, 0.6, { upper: 89.5 }), wrongs: { 0.1665: () => approxValue(160, 0.6, { upper: 90 }), 0.1874: () => approxValue(160, 0.6, { upper: 90.5 }) } },
   { find: '{m:X sim B(45, 0.55)}', work: exact(45, 0.55, { from: 28 }), wrongs: { 0.1302: () => 1 - cdf(45, 0.55, 28), 0.0754: () => pmf(45, 0.55, 28) } },
-  { find: 'approximated by {m:N(63, 18.9)}', work: exactly(63 / (1 - 18.9 / 63)), wrongs: { 210: () => 63 / (18.9 / 63) } },
+  { find: 'approximated by {m:N(99, 54.45)}', work: exactly(99 / (1 - 54.45 / 99)), wrongs: { 180: () => 99 / (54.45 / 99) } },
   { find: '{m:X sim B(n, 0.9)}', work: exactly(5 / 0.1 + 1), wrongs: { 50: () => 5 / 0.1, 6: () => Math.floor(5 / 0.9) + 1 } },
   // exam style
   { find: 'Find the mean and the variance of {m:G}', work: exactly([150 * 0.72, 150 * 0.72 * 0.28]), wrongs: { '108 and 42': () => [150 * 0.72, 150 * 0.28] } },
-  { find: 'at least 100 seeds in a tray germinate', work: approx(150, 0.72, { lower: 99.5 }), wrongs: { 0.9137: () => approxValue(150, 0.72, { lower: 100.5 }), 0.0611: () => approxValue(150, 0.72, { upper: 99.5 }) } },
+  { find: 'at least 100 of the 150 levels give a reward', work: approx(150, 0.72, { lower: 99.5 }), wrongs: { 0.9137: () => approxValue(150, 0.72, { lower: 100.5 }), 0.0611: () => approxValue(150, 0.72, { upper: 99.5 }) } },
   { find: 'the exact value of the probability in part (c)', work: exact(150, 0.72, { from: 100 }), wrongs: { 0.9121: () => 1 - cdf(150, 0.72, 100) }, shows: [approxValue(150, 0.72, { lower: 99.5 }) - exact(150, 0.72, { from: 100 }).value] },
-  { find: 'from 80 to 90 times inclusive', work: approx(240, 0.35, { lower: 79.5, upper: 90.5 }), wrongs: { 0.4975: () => approxValue(240, 0.35, { lower: 80, upper: 90 }), 0.4538: () => approxValue(240, 0.35, { lower: 80.5, upper: 89.5 }) } },
-  { find: 'A second spinner is spun', work: exactly([1 - 33.6 / 48, 48 / (1 - 33.6 / 48)]), wrongs: { '0.7 and 68.57': () => [33.6 / 48, 48 / (33.6 / 48)] } },
+  { find: 'from 80 to 90 of the calls inclusive', work: approx(240, 0.35, { lower: 79.5, upper: 90.5 }), wrongs: { 0.4975: () => approxValue(240, 0.35, { lower: 80, upper: 90 }), 0.4538: () => approxValue(240, 0.35, { lower: 80.5, upper: 89.5 }) } },
+  { find: 'A second help line takes', work: exactly([1 - 39.9 / 57, 57 / (1 - 39.9 / 57)]), wrongs: { '0.7 and 81.43': () => [39.9 / 57, 57 / (39.9 / 57)] } },
 ];
 
 const keyValues = (question) => question.keys.map((key) => (/ and /.test(key) ? key.split(' and ').map(Number) : Number(key)));
@@ -252,6 +253,19 @@ test('every key is the answer worked out here, written to exactly the accuracy i
   assert.deepEqual(problems, []);
 });
 
+test('the page says the two routes can differ in the last one or two decimal places, and that is true of every key', () => {
+  assert.match(SOURCE, /the last one or two decimal places can differ/);
+  const gaps = [];
+  for (const question of typed) {
+    if (question.keys.length !== 2) continue;
+    const [calculator, table] = question.keys;
+    gaps.push(Math.round(Math.abs(Number(calculator) - Number(table)) * 10 ** decimalsIn(calculator)));
+  }
+  assert.ok(gaps.length >= 10, `${gaps.length} questions with two routes`);
+  assert.ok(gaps.every((gap) => gap >= 1 && gap < 100), `every gap is within the last two places: ${gaps.join(', ')}`);
+  assert.ok(Math.max(...gaps) >= 10, 'some gap reaches the second-last place, so "the last place" alone would be wrong');
+});
+
 test('the table routes: each key lists exactly the calculator answer and every different table answer', () => {
   const problems = [];
   let differing = 0;
@@ -276,7 +290,7 @@ test('the table routes: each key lists exactly the calculator answer and every d
     const text = findQuestion(entry.find, typed).text;
     if (!['dp', 'sf'].includes(statedAccuracy(text).kind)) continue;
     if (entry.work.exactBinomial) assert.equal(entry.work.routes.length, 0, entry.find);
-    else if (/normal approximation|P\(W|Y<-0.5/.test(text)) assert.equal(entry.work.routes.length, 1, entry.find);
+    else if (/Use a normal approximation|approximated by|P\(W/.test(text)) assert.equal(entry.work.routes.length, 1, entry.find);
   }
 });
 
@@ -312,9 +326,9 @@ test('every accepted answer is accepted by the checker, and every typed answer i
   assert.ok(matches('0.8441', key, 'value') && matches('0.8438', key, 'value'));
   assert.ok(!matches('0.844', key, 'value') && !matches('0.84406', key, 'value'));
   // the pairs are right in either order, and wrong with one value
-  const pair = findQuestion('A second spinner is spun', typed).keys;
-  assert.ok(matches('160 and 0.3', pair, 'value'));
-  assert.ok(!matches('160', pair, 'value'));
+  const pair = findQuestion('A second help line takes', typed).keys;
+  assert.ok(matches('190 and 0.3', pair, 'value'));
+  assert.ok(!matches('190', pair, 'value'));
 });
 
 // ---------- every number in the hints, messages and solutions ----------
@@ -338,7 +352,7 @@ test('every z-value a table route quotes is the z of its question, rounded to 2 
   let checked = 0;
   for (const entry of TYPED) {
     const { working } = findQuestion(entry.find, typed);
-    const quoted = [...working.matchAll(/\{m:z=(-?\d+\.\d\d)\}|rounded to (?:\{m:)?(-?\d+\.\d\d)\}? and (?:\{m:)?(-?\d+\.\d\d)/g)].flatMap((found) => found.slice(1).filter(Boolean));
+    const quoted = [...working.matchAll(/\{m:z=(-?\d+\.\d\d)\}|rounded to (?:\{m:)?(-?\d+\.\d\d)\}?(?: and (?:\{m:)?(-?\d+\.\d\d))?/g)].flatMap((found) => found.slice(1).filter(Boolean));
     for (const z of quoted) {
       checked += 1;
       if (!entry.work.parts.some((part) => round(part, 2) === Number(z))) problems.push(`${entry.find}: z = ${z}`);
@@ -385,11 +399,11 @@ const EXAMPLES = [
   ['Compare the variances of', [], []],
   ['{m:X sim B(75, 0.2)}.', [Math.sqrt(12)], ['15', '12', String(round(Math.sqrt(75 * 0.2 * 0.8), 2))]],
   ['{m:X sim B(80, 0.15)}. Is a normal', [], []],
-  ['{m:X sim B(30, 0.08)}. Is a normal', [], []],
+  ['{m:X sim B(45, 0.92)}. Is a normal', [], []],
   ['{m:X sim B(150, 0.04)}', [], [String(150 * 0.04), String(150 * 0.96)]],
   ['Use a normal approximation to find {m:P(X<=20)}', [...running.parts, running.value, ...running.routes, (20.5 - 24) / Math.sqrt(14.4)], []],
-  ['find an approximation for {m:P(X>28)}', [...approx(60, 0.4, { lower: 28.5 }).parts], []],
-  ['find an approximation for {m:P(19<=X<27)}', [...approx(60, 0.4, { lower: 18.5, upper: 26.5 }).parts, approxValue(60, 0.4, { lower: 18.5, upper: 26.5 })], []],
+  ['find an approximation for {m:P(X>28)}', [...approx(60, 0.4, { lower: 28.5 }).parts, ...approx(60, 0.4, { lower: 28.5 }).routes], []],
+  ['find an approximation for {m:P(19<=X<27)}', [...approx(60, 0.4, { lower: 18.5, upper: 26.5 }).parts, ...approx(60, 0.4, { lower: 18.5, upper: 26.5 }).routes, approxValue(60, 0.4, { lower: 18.5, upper: 26.5 })], []],
   ['{m:X sim B(100, 0.35)} is approximated', [...approx(100, 0.35, { upper: 29.5 }).parts], ['29.5', [approx(100, 0.35, { upper: 29.5 }).value, ...approx(100, 0.35, { upper: 29.5 }).routes].map((v) => round(v, 4)).join(';')]],
   ['Compare the exact value of {m:P(X<=20)}', [cdf(60, 0.4, 20), running.value, approxValue(60, 0.4, { upper: 20 }), 0.1782 - 0.1786, 0.1459 - 0.1786], []],
   ['Compare the exact value of {m:P(X<=1)}', [cdf(40, 0.05, 1), Math.sqrt(1.9), approxValue(40, 0.05, { upper: 1.5 }), approxValue(40, 0.05, { upper: -0.5 }), 0.3584 - 0.3991], []],
@@ -414,7 +428,9 @@ test('every number shown in a worked or faded example is worked out here, and ev
   // the rounded answers the examples state
   for (const [value, shown] of [
     [Math.sqrt(9.5), '3.08'], [running.value, '0.1782'], [running.routes[0], '0.1788'], [approxValue(60, 0.4, { lower: 28.5 }), '0.1178'],
-    [approxValue(60, 0.4, { lower: 18.5, upper: 26.5 }), '0.6714'], [cdf(60, 0.4, 20), '0.1786'], [approxValue(60, 0.4, { upper: 20 }), '0.1459'],
+    [approxValue(60, 0.4, { lower: 18.5, upper: 26.5 }), '0.6714'], [cdf(60, 0.4, 20), '0.1786'],
+    [approx(60, 0.4, { lower: 28.5 }).routes[0], '0.1170'], [approx(60, 0.4, { lower: 18.5, upper: 26.5 }).routes[0], '0.6719'],
+    [tableP(0.92), '0.8212'], [tableP((28.5 - 24) / Math.sqrt(14.4)), '0.8830'], [tableP(0.66), '0.7454'], [tableP(1.45), '0.9265'], [approxValue(60, 0.4, { upper: 20 }), '0.1459'],
     [cdf(40, 0.05, 1), '0.3991'], [approxValue(40, 0.05, { upper: 1.5 }), '0.3584'],
   ]) {
     assert.ok(showsValue(shown, value), `${shown} is ${value}`);
@@ -445,6 +461,20 @@ test('the numbers in the lesson text are right', () => {
   assert.ok(SOURCE.includes('gives 0.178570') && showsValue('0.178570', cdf(60, 0.4, 20)));
   assert.ok(SOURCE.includes('out by about 0.0004') && round(Math.abs(running.value - cdf(60, 0.4, 20)), 4) === 0.0004);
   assert.ok(SOURCE.includes('working out 21 separate probabilities'), 'P(X <= 20) has 21 terms, 0 to 20');
+  // lesson 1: p(1 - p) at three values, and the identity behind "largest at 0.5"
+  assert.deepEqual([0.3 * 0.7, 0.5 * 0.5, 0.7 * 0.3].map((v) => round(v, 9)), [0.21, 0.25, 0.21]);
+  for (const p of [0.1, 0.3, 0.5, 0.85]) assert.ok(Math.abs(p * (1 - p) - (0.25 - (p - 0.5) ** 2)) < 1e-12);
+  // lesson 2: 11 trials are enough with p = 0.5, and 10 are not
+  assert.ok(11 * 0.5 > 5 && !(10 * 0.5 > 5));
+  // lesson 2, the failures side: B(45, 0.92)
+  assert.equal(round(45 * 0.92, 9), 41.4);
+  assert.equal(round(45 * 0.08, 9), 3.6);
+  // flip it: p(1 - p) = 0.16 has the roots 0.2 and 0.8
+  assert.equal(round(0.2 * 0.8, 9), 0.16);
+  // when this model fails: the far tail of B(80, 0.15)
+  assert.ok(SOURCE.includes('is 0.000494') && showsValue('0.000494', 1 - cdf(80, 0.15, 23)));
+  assert.ok(SOURCE.includes('is 0.000159: about a third of it') && showsValue('0.000159', approxValue(80, 0.15, { lower: 23.5 })));
+  assert.ok(Math.abs(approxValue(80, 0.15, { lower: 23.5 }) / (1 - cdf(80, 0.15, 23)) - 1 / 3) < 0.03);
   // why it works: the square root of 5
   assert.equal(round(Math.sqrt(5), 2), 2.24);
   // the rule's promise: with np > 5 and n(1 - p) > 5 the mean is more than sqrt(5) standard deviations from 0 and n
@@ -465,6 +495,9 @@ test('the multiple-choice questions have the right option, and the facts they qu
   assert.deepEqual([0.4, 0.7, 0.85].map((p) => round(100 * p * (1 - p), 9)), [24, 21, 12.75]);
   assert.deepEqual([24, 21, 12.75].map((v) => Number(Math.sqrt(v).toPrecision(3))), [4.9, 4.58, 3.57]);
   assert.match(rightOption('has the largest standard deviation?'), /p = 0\.4$/);
+  // the error question: the approximation it quotes is the one worked out here
+  assert.equal(round(approxValue(150, 0.45, { upper: 62.5 }), 4), 0.2059);
+  assert.equal(round(round(cdf(150, 0.45, 62), 4) - 0.2059, 4), 0.0003);
   // which approximation is reasonable
   assert.ok(passesRule(70, 0.2) && !passesRule(200, 0.01) && !passesRule(25, 0.9));
   assert.match(rightOption('For which of these binomial distributions'), /^70 trials with p = 0\.2$/);
@@ -481,7 +514,6 @@ test('the multiple-choice questions have the right option, and the facts they qu
   assert.match(rightOption('approximates {m:P(30<X<=40)}'), /between 30\.5 and 40\.5$/);
   assert.match(rightOption('gave {m:P(Y<52.5)}'), /at most 52$/);
   // the most accurate method, and the least accurate approximation (with the values its solution quotes)
-  assert.match(rightOption('{m:X sim B(150, 0.45)}'), /^The binomial cumulative distribution function/);
   const cases = [[100, 0.03, 1], [400, 0.5, 190], [400, 0.3, 115]].map(([n, p, x]) => ({ exact: cdf(n, p, x), estimate: approxValue(n, p, { upper: x + 0.5 }) }));
   const errors = cases.map(({ exact: e, estimate }) => Math.abs(e - estimate));
   assert.equal(errors.indexOf(Math.max(...errors)), 0);
@@ -490,20 +522,22 @@ test('the multiple-choice questions have the right option, and the facts they qu
   assert.match(rightOption('Which approximation is likely to be the least accurate?'), /^100 trials with p = 0\.03/);
   // when the model fails
   assert.match(rightOption('Some topics she knows well'), /not binomial to begin with$/);
-  assert.equal(round(1000 * 0.002, 9), 2);
-  assert.match(rightOption('Each ticket in a raffle'), /^Only about 2 winners/);
+  assert.equal(round(1000 * 0.003, 9), 3);
+  assert.match(rightOption('scanner fails to read each item'), /^Only about 3 failed reads/);
   // spot the mistake, with the numbers each solution quotes
-  assert.equal(round(50 * 0.6 * 0.4, 9), 12);
-  assert.equal(round(50 * 0.4, 9), 20);
-  assert.match(rightOption('<b>Ana says:</b>'), /which is 12$/);
-  assert.match(rightOption('<b>Ben says:</b>'), /less than 34\.5$/);
-  assert.match(rightOption('<b>Cal says:</b>'), /more than 18\.5$/);
+  assert.equal(round(110 * 0.6 * 0.4, 9), 26.4);
+  assert.equal(round(110 * 0.4, 9), 44);
+  assert.equal(round(110 * 0.6, 9), 66);
+  assert.match(rightOption('<b>Ana says:</b>'), /which is 26\.4$/);
+  assert.match(rightOption('<b>Ben says:</b>'), /less than 72\.5$/);
+  assert.match(rightOption('<b>Cal says:</b>'), /more than 33\.5$/);
   assert.equal(round(100 * 0.42 * 0.58, 9), 24.36);
   const dee = findQuestion('<b>Dee says:</b>', choices);
-  assert.ok(dee.working.includes(`about ${round(normalProb(42, 24.36, { lower: 39.5, upper: 40.5 }).value, 4)}`), 'Dee: the interval probability');
-  assert.match(rightOption('<b>Dee says:</b>'), /between 39\.5 and 40\.5$/);
-  assert.equal(round(25 * 0.04 * 0.96, 9), 0.96);
-  assert.match(rightOption('<b>Eli says:</b>'), /^Only 1 success is expected/);
+  assert.ok(dee.working.includes(`about ${round(normalProb(42, 24.36, { lower: 45.5, upper: 46.5 }).value, 4)}`), 'Dee: the interval probability');
+  assert.match(rightOption('<b>Dee says:</b>'), /between 45\.5 and 46\.5$/);
+  assert.equal(round(25 * 0.96 * 0.04, 9), 0.96);
+  assert.equal(round(25 * 0.96, 9), 24);
+  assert.match(rightOption('<b>Eli says:</b>'), /^Only 1 failure is expected/);
   assert.equal(round(60 * 0.35 * 0.65, 9), 13.65);
   assert.equal(round(Math.sqrt(13.65), 4), 3.6946);
   assert.ok(13.65 / Math.sqrt(13.65) > 3.5 && 13.65 / Math.sqrt(13.65) < 4, 'almost four times too wide');
@@ -606,6 +640,13 @@ test('the exam section: every part worth N marks has a mark scheme of N lines, a
     const sum = [...question.matchAll(/data-marks="(\d+)"/g)].reduce((s, found) => s + Number(found[1]), 0);
     assert.equal(sum, total, question.slice(0, 30));
   }
+  // question 2(c): the exact value it quotes, and the differences and checks its mark scheme gives
+  assert.equal(round(cdf(240, 0.35, 90) - cdf(240, 0.35, 79), 4), 0.5382);
+  assert.equal(round(0.5392 - 0.5382, 4), 0.001);
+  assert.equal(round(0.5397 - 0.5382, 4), 0.0015);
+  assert.ok(Math.abs(approxValue(240, 0.35, { lower: 79.5, upper: 90.5 }) - (cdf(240, 0.35, 90) - cdf(240, 0.35, 79)) - 0.001) < 0.0001);
+  assert.equal(round(240 * 0.35, 9), 84);
+  assert.equal(round(240 * 0.65, 9), 156);
   // the exam's comparison: the approximation in (c) is out by about 0.002
   assert.equal(round(approxValue(150, 0.72, { lower: 99.5 }) - exact(150, 0.72, { from: 100 }).value, 3), 0.002);
 });
@@ -634,7 +675,7 @@ test('the page teaches calculator first, defines its notation before use, source
   assert.ok(SOURCE.indexOf('is called a <em>continuity correction</em>') < firstQuestionAfter('<h2>Check your knowledge: the continuity correction</h2>'));
   // links: the course hub and anchors on this page only (no other page is linked by address)
   const links = [...SOURCE.matchAll(/href="([^"#]+)"/g)].map((found) => found[1]);
-  assert.deepEqual([...new Set(links)].sort(), ['index.html']);
+  assert.deepEqual([...new Set(links)].sort(), ['binomial.html', 'index.html', 'normal.html']);
   for (const [, anchor] of SOURCE.matchAll(/href="#([^"]+)"/g)) assert.match(anchor, /^s-(1-the-spread-of-a-binomial-distribution|why-it-works)$/);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script|href="https?:/);
   assert.doesNotMatch(SOURCE, /\b(just|simply|easy|easily|obviously|clearly)\b/i);

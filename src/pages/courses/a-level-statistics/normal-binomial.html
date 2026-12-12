@@ -15,10 +15,10 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>The normal approximation to the binomial</span></nav>
     {prereqs}
-    <div class="key"><p>This page builds on The normal distribution in this course: the model {m:Y sim N(mu, sigma^2)}, its curve, the normal cumulative distribution function and standardising. That topic built on The binomial distribution, and this page uses it too: {m:X sim B(n, p)}, the mean {m:np}, and the binomial cumulative distribution function. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on <a href="normal.html">The normal distribution</a> in this course: the model {m:Y sim N(mu, sigma^2)}, its curve, the normal cumulative distribution function and standardising. That topic built on <a href="binomial.html">The binomial distribution</a>, and this page uses it too: {m:X sim B(n, p)}, the mean {m:np}, and the binomial cumulative distribution function. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-spread-of-a-binomial-distribution">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Every board links the normal distribution to the binomial in Year 2 (A-level), but they go to different depths. Edexcel expects you to use the approximation, with the continuity correction of lesson 3. OCR A asks you to recognise when the approximation is used, with no calculations. OCR MEI asks you to understand how and why it is used. AQA&rsquo;s specification keeps to the national wording, &ldquo;link to the binomial distribution&rdquo;. The variance {m:np(1-p)} of lesson 1 is in AQA&rsquo;s formulae booklet. This page teaches the whole method. Check your own board&rsquo;s specification and formulae booklet.</p>
-    <p><b>Calculator or table?</b> Your calculator&rsquo;s distribution menu gives normal probabilities and binomial probabilities. They are the main method on this page. If your board&rsquo;s booklet has a table of {m:P(Z<z)}, you can standardise instead and read the table. Because {m:z} and the table are rounded, the last decimal place can differ: where the two routes give different answers, both are accepted. The calculator on this page is a scientific one: use it for the arithmetic.</p>
+    <p><b>Calculator or table?</b> Your calculator&rsquo;s distribution menu gives normal probabilities and binomial probabilities. They are the main method on this page. If you meet a table of {m:P(Z<z)} (lesson 3 of The normal distribution shows how one is used), you can standardise and read it instead. Because {m:z} and the table are rounded, the last one or two decimal places can differ: where the two routes give different answers, both are accepted. The calculator on this page is a scientific one: use it for the arithmetic.</p>
     <p><b>Accuracy.</b> Every question says how accurately to give the answer. Keep the calculator&rsquo;s full values while you work, and round only the final answer. Type the number only.</p></div>
   </div>
 </section>
@@ -98,7 +98,7 @@
         <li>the variance is {m:sigma^2=np(1-p)}, where {m:1-p} is the probability of a failure;</li>
         <li>the standard deviation is {m:sigma=sqrt(np(1-p))}.</li>
       </ul>
-      <p>For one trial ({m:n=1}) the variance is {m:p(1-p)}. {m:p(1-p)} is largest when {m:p=0.5}, and it gets smaller as {m:p} moves away from 0.5 on either side. So for a fixed number of trials, the spread is largest when success and failure are equally likely.</p>
+      <p>For one trial ({m:n=1}) the variance is {m:p(1-p)}. For example, {m:0.3*0.7=0.21}, {m:0.5*0.5=0.25} and {m:0.7*0.3=0.21}. In general {m:p(1-p)=0.25-(p-0.5)^2}, and the squared term is 0 only when {m:p=0.5}: so {m:p(1-p)} is largest when {m:p=0.5}, and it gets smaller as {m:p} moves away from 0.5 on either side. So for a fixed number of trials, the spread is largest when success and failure are equally likely.</p>
     </div>
     <div class="worked">
       <h3>Worked example: mean, variance and standard deviation</h3>
@@ -151,11 +151,11 @@
       <div class="solution"><p>{m:48*0.75*0.25=9}, so {m:sigma=sqrt(9)=3}.</p></div>
     </div>
     <div class="q" data-answers="2.74" data-mode="value">
-      <p class="qtext">A quiz has 40 questions, each with 4 options. A player guesses every answer at random, independently. Find the standard deviation of the number of right answers, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>The number of right answers {m:R} has {m:R sim B(40, 0.25)}.</li><li>The variance is {m:40*0.25*0.75}.</li></ol>
+      <p class="qtext">A computer program picks 40 whole numbers at random from 1 to 8, each pick independent of the others. Find the standard deviation of the number of picks that are 1 or 2, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Each pick is 1 or 2 with probability {m:frac(2, 8)=0.25}, so the number of such picks {m:R} has {m:R sim B(40, 0.25)}.</li><li>The variance is {m:40*0.25*0.75}.</li></ol>
       <ul class="wrong">
         <li data-if="7.5">That is the variance. The standard deviation is its square root.</li>
-        <li data-if="10">That is the mean number of right answers, {m:40*0.25}.</li>
+        <li data-if="10">That is the mean number of picks that are 1 or 2, {m:40*0.25}.</li>
       </ul>
       <div class="solution"><p>{m:sigma^2=40*0.25*0.75=7.5}, so {m:sigma=sqrt(7.5)=2.7386}, which is 2.74.</p></div>
     </div>
@@ -194,7 +194,7 @@
       <p>{m:np>5} and {m:n(1-p)>5},</p>
       <p>then {m:X} can be approximated by {m:Y sim N(np, np(1-p))}: the normal distribution with the same mean and variance.</p>
       <ul class="tick">
-        <li>The rule needs {m:n} to be large, and {m:p} not too close to 0 or 1. The closer {m:p} is to 0.5, the smaller {m:n} can be.</li>
+        <li>The rule needs enough trials for the value of {m:p}: the further {m:p} is from 0.5, the more trials it takes. With {m:p=0.5}, 11 trials are enough, since {m:11*0.5=5.5}.</li>
         <li>You may also see the condition written as &ldquo;{m:n} is large and {m:p} is close to 0.5&rdquo;. Boards word it in their own ways: check your board&rsquo;s specification. This course uses the rule above. <a href="#s-why-it-works">Why it works</a> says why 5 is enough.</li>
       </ul>
     </div>
@@ -206,9 +206,9 @@
     </div>
     <div class="worked">
       <h3>Worked example: the approximation is not reasonable</h3>
-      <p>{m:X sim B(30, 0.08)}. Is a normal approximation reasonable?</p>
-      <ol class="steps"><li>{m:np=30*0.08=2.4}, which is not more than 5.</li></ol>
-      <p>So it is not reasonable. With 2.4 successes expected, almost all the probability is on the counts 0 to 5, and the bars are lopsided, like the second chart above.</p>
+      <p>{m:X sim B(45, 0.92)}. Is a normal approximation reasonable?</p>
+      <ol class="steps"><li>{m:np=45*0.92=41.4}, which is more than 5.</li><li>{m:n(1-p)=45*0.08=3.6}, which is not more than 5.</li></ol>
+      <p>So it is not reasonable, even though plenty of successes are expected. With only 3.6 failures expected, the count is close to its largest value, 45: the bars pile up near 45 and tail off to the left, the mirror image of the second chart above. Both checks are needed.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -285,15 +285,15 @@
     <h2>3. The continuity correction</h2>
     <p><b>An example first.</b> {m:X sim B(16, 0.5)} is approximated by {m:Y sim N(8, 4)}. {m:P(X<=7)} is the total height of the bars at 0, 1, 2, and so on up to 7: the hatched bars below.</p>
     <figure class="figure-lg">{fig:normal-binomial-at-most-bars}<figcaption>{m:P(X<=7)} for {m:X sim B(16, 0.5)}: the hatched bars, at 0 to 7.</figcaption></figure>
-    <p>Now picture each bar as a block 1 unit wide, centred on its whole number, as in a histogram. The block for 7 runs from 6.5 to 7.5, and the block for 8 from 7.5 to 8.5. So the blocks for 0 to 7 end at 7.5, and the matching area under the normal curve is the area to the left of 7.5:</p>
+    <p>Now picture each bar as a block 1 unit wide, centred on its whole number, as in a histogram. A block 1 unit wide has an area equal to its height, so the area of the block for 7 is {m:P(X=7)}, and the total area of the blocks for 0 to 7 is {m:P(X<=7)}. The block for 7 runs from 6.5 to 7.5, and the block for 8 from 7.5 to 8.5. So the blocks for 0 to 7 end at 7.5, and the matching area under the normal curve is the area to the left of 7.5:</p>
     <p>{m:P(X<=7)~=P(Y<7.5)}.</p>
-    <figure class="figure-lg">{fig:normal-binomial-at-most-curve}<figcaption>{m:P(Y<7.5)} for {m:Y sim N(8, 4)}: the hatched area, which stops half a unit beyond 7.</figcaption></figure>
+    <figure class="figure-lg">{fig:normal-binomial-at-most-curve}<figcaption>{m:P(Y<7.5)} for {m:Y sim N(8, 4)}: the hatched area, which stops half a unit beyond 7. The hatching stops at 7.5, a quarter of the way from 8 back to 6.</figcaption></figure>
     <p><b>On your calculator.</b> Use the normal cumulative distribution function, as in The normal distribution. On this page its inputs are always listed in the same order: the lower value, the upper value, the standard deviation {m:sigma} and the mean {m:mu}. Read the labels on your screen and match each number to its label, and enter {m:sigma}, never the variance. There are two styles of input:</p>
     <ul class="tick">
       <li><b>A lower and an upper value.</b> For &ldquo;less than&rdquo;, enter a lower value far below the mean, such as {m:-1000}. For &ldquo;more than&rdquo;, enter an upper value far above the mean, such as 1000.</li>
       <li><b>An upper value only.</b> Some calculators ask for one value {m:y} and give {m:P(Y<y)}. For &ldquo;more than&rdquo;, take the answer away from 1.</li>
     </ul>
-    <p>Check yours on the example: lower value {m:-1000}, upper value 7.5, {m:sigma=2} and {m:mu=8} gives 0.401294. The exact binomial value, from the binomial cumulative distribution function with {m:n=16} and {m:p=0.5}, up to 7, is 0.401810: very close. Stopping at 7 instead of 7.5 gives {m:P(Y<7)=0.308538}, which misses half of the bar at 7.</p>
+    <p>Check yours on the example: lower value {m:-1000}, upper value 7.5, {m:sigma=2} and {m:mu=8} gives 0.401294. The exact binomial value, from the binomial cumulative distribution function with lower value 0 (if asked), upper value 7, {m:n=16} and {m:p=0.5}, is 0.401810: very close. Stopping at 7 instead of 7.5 gives {m:P(Y<7)=0.308538}, which misses half of the bar at 7.</p>
     <p>Moving each boundary half a unit, so that the normal area covers the whole blocks you want, is called a <em>continuity correction</em>. The binomial counts in whole numbers; the normal variable is continuous, so its boundaries need not be whole numbers.</p>
     <div class="key">
       <p><b>Key idea:</b> list the whole numbers you want, then go half a unit beyond the first and the last. With {m:X sim B(n, p)} approximated by {m:Y sim N(np, np(1-p))}, and whole numbers {m:a} and {m:b}:</p>
@@ -311,25 +311,25 @@
         </tbody>
       </table>
       </div>
-      <p>{m:Y} is continuous, so {m:P(Y<=c)=P(Y<c)}: on the normal side, &ldquo;less than&rdquo; and &ldquo;less than or equal to&rdquo; give the same probability. Write the working in four lines: the approximation, the corrected probability in symbols, the calculator&rsquo;s inputs, and the value.</p>
+      <p>{m:Y} is continuous, so {m:P(Y<=y)=P(Y<y)}: on the normal side, &ldquo;less than&rdquo; and &ldquo;less than or equal to&rdquo; give the same probability. Write the working in four lines: the approximation, the corrected probability in symbols, the calculator&rsquo;s inputs, and the value.</p>
     </div>
     <div class="worked">
       <h3>Worked example: at most</h3>
       <p>{m:X sim B(60, 0.4)}. Use a normal approximation to find {m:P(X<=20)}, to 4 decimal places.</p>
       <ol class="steps"><li>{m:np=24} and {m:n(1-p)=36}: both more than 5. The variance is {m:24*0.6=14.4}, so {m:Y sim N(24, 14.4)} and {m:sigma=sqrt(14.4)=3.794733}.</li><li>At most 20 includes 20, whose block ends at 20.5: {m:P(X<=20)~=P(Y<20.5)}.</li><li>Lower value {m:-1000}, upper value 20.5, {m:sigma=3.794733}, {m:mu=24}: the calculator gives 0.178178.</li></ol>
-      <p>So {m:P(X<=20)~=0.1782} to 4 decimal places. With a table, {m:z=frac(20.5-24, 3.794733)=-0.922} rounds to {m:-0.92}, and {m:1-0.8212=0.1788}.</p>
+      <p>So {m:P(X<=20)~=0.1782} to 4 decimal places. With a table, {m:z=frac(20.5-24, 3.794733)=-0.922} rounds to {m:-0.92}. The table gives {m:P(Z<0.92)=0.8212}, so by symmetry {m:P(Z<-0.92)=1-0.8212=0.1788}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: more than</h3>
       <p>With the same {m:X}, find an approximation for {m:P(X>28)}, to 4 decimal places.</p>
       <ol class="steps"><li>More than 28 starts at 29, and the block for 29 starts at 28.5: {m:P(X>28)~=P(Y>28.5)}.</li><li>Lower value 28.5, upper value 1000, {m:sigma=3.794733}, {m:mu=24}: the calculator gives 0.117840.</li></ol>
-      <p>So {m:P(X>28)~=0.1178} to 4 decimal places.</p>
+      <p>So {m:P(X>28)~=0.1178} to 4 decimal places. With a table, {m:z=frac(28.5-24, 3.794733)=1.186} rounds to 1.19. The table gives {m:P(Z<1.19)=0.8830}, so {m:P(Z>1.19)=1-0.8830=0.1170}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: between two values</h3>
       <p>With the same {m:X}, find an approximation for {m:P(19<=X<27)}, to 4 decimal places.</p>
-      <ol class="steps"><li>The whole numbers are 19, 20, and so on up to 26: 27 is left out.</li><li>Half a unit beyond the first and the last: {m:P(19<=X<27)~=P(18.5<Y<26.5)}.</li><li>Lower value 18.5, upper value 26.5, {m:sigma=3.794733}, {m:mu=24}: the calculator gives 0.671374.</li></ol>
-      <p>So {m:P(19<=X<27)~=0.6714} to 4 decimal places.</p>
+      <ol class="steps"><li>The whole numbers are 19, 20, and so on up to 26: 27 is left out.</li><li>Half a unit beyond the first and the last: {m:P(19<=X<27)~=P(18.5<Y<26.5)}.</li><li>Lower value 18.5, upper value 26.5, {m:sigma=3.794733}, {m:mu=24}: the calculator gives 0.671374. With an upper value only, find {m:P(Y<26.5)-P(Y<18.5)}.</li></ol>
+      <p>So {m:P(19<=X<27)~=0.6714} to 4 decimal places. With a table, the two z-values are {m:frac(18.5-24, 3.794733)=-1.449} and {m:frac(26.5-24, 3.794733)=0.659}, rounded to {m:-1.45} and 0.66. The table gives {m:P(Z<0.66)=0.7454} and {m:P(Z<1.45)=0.9265}, so the answer is {m:0.7454-(1-0.9265)=0.7454-0.0735=0.6719}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -369,7 +369,7 @@
         <li data-if="0.8157">That is {m:P(Y<48)}, with no continuity correction. The block for 48 runs up to 48.5.</li>
         <li data-if="0.7842">That is {m:P(Y<47.5)}, which leaves out 48. At most 48 includes 48, so go up to 48.5.</li>
       </ul>
-      <div class="solution"><p>{m:sigma=4.449719}, and {m:P(Y<48.5)=0.844064}, which is 0.8441. A table, with {m:z=1.01}, gives 0.8438: both are accepted.</p></div>
+      <div class="solution"><p>{m:sigma=4.449719}, and {m:P(Y<48.5)=0.844064}, which is 0.8441. A table, with {m:z} rounded to 1.01, gives 0.8438: both are accepted.</p></div>
     </div>
     <div class="q" data-answers="0.1694;0.1685" data-mode="value">
       <p class="qtext">{m:X sim B(150, 0.18)}. Use a normal approximation to find {m:P(X>31)}, to 4 decimal places. Type the number only.</p>
@@ -378,7 +378,7 @@
         <li data-if="0.2285">That is {m:P(Y>30.5)}, which takes in 31. More than 31 starts at 32, so use 31.5.</li>
         <li data-if="0.8306">That is {m:P(Y<31.5)}. &ldquo;More than&rdquo; is the area on the right.</li>
       </ul>
-      <div class="solution"><p>{m:np=27}, {m:np(1-p)=22.14} and {m:sigma=4.705316}. {m:P(Y>31.5)=0.169444}, which is 0.1694. A table, with {m:z=0.96}, gives 0.1685: both are accepted.</p></div>
+      <div class="solution"><p>{m:np=27}, {m:np(1-p)=22.14} and {m:sigma=4.705316}. {m:P(Y>31.5)=0.169444}, which is 0.1694. A table, with {m:z} rounded to 0.96, gives 0.1685: both are accepted.</p></div>
     </div>
     <div class="q" data-answers="0.0626;0.0617" data-mode="value">
       <p class="qtext">{m:X sim B(120, 0.5)}. Use a normal approximation to find {m:P(X=63)}, to 4 decimal places. Type the number only.</p>
@@ -398,12 +398,12 @@
       <div class="solution"><p>{m:sigma=6.745369}, and {m:P(64.5<Y<75.5)=0.585142}, which is 0.5851. A table, with {m:z} rounded to {m:-0.82} and 0.82, gives {m:0.7939-0.2061=0.5878}: both are accepted.</p></div>
     </div>
     <div class="q" data-answers="0.1984;0.1977" data-mode="value">
-      <p class="qtext">A machine makes washers, and each washer is faulty with probability 0.06, independently of the others. A box holds 500 washers. Use a normal approximation to find the probability that a box holds at least 35 faulty washers, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>The number faulty, {m:F}, has {m:F sim B(500, 0.06)}, approximated by {m:Y sim N(30, 28.2)}.</li><li>At least 35 includes 35, whose block starts at 34.5: find {m:P(Y>34.5)}.</li></ol>
+      <p class="qtext">A printer prints a batch of 500 photos, and each photo has a streak with probability 0.06, independently of the others. Use a normal approximation to find the probability that at least 35 photos in the batch have a streak, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The number with a streak, {m:F}, has {m:F sim B(500, 0.06)}, approximated by {m:Y sim N(30, 28.2)}.</li><li>At least 35 includes 35, whose block starts at 34.5: find {m:P(Y>34.5)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.1502">That is {m:P(Y>35.5)}, which leaves out 35. At least 35 includes 35, so start at 34.5.</li>
       </ul>
-      <div class="solution"><p>{m:np=30}, {m:np(1-p)=28.2} and {m:sigma=5.310367}. {m:P(F>=35)~=P(Y>34.5)=0.198386}, which is 0.1984. A table, with {m:z=0.85}, gives 0.1977: both are accepted.</p></div>
+      <div class="solution"><p>{m:np=30}, {m:np(1-p)=28.2} and {m:sigma=5.310367}. {m:P(F>=35)~=P(Y>34.5)=0.198386}, which is 0.1984. A table, with {m:z} rounded to 0.85, gives 0.1977: both are accepted.</p></div>
     </div>
   </div>
 </section>
@@ -418,7 +418,7 @@
     </ul>
     <p>Check yours on lesson 3&rsquo;s first example: lower value 0 (if asked), upper value 7, {m:n=16}, {m:p=0.5} gives 0.401810. For {m:X sim B(60, 0.4)}, lower value 0, upper value 20, {m:n=60}, {m:p=0.4} gives 0.178570. The approximation, 0.1782, is out by about 0.0004.</p>
     <div class="key">
-      <p><b>Key idea:</b> the binomial cumulative distribution function gives the exact value of {m:P(X<=x)}; for &ldquo;at least&rdquo; and &ldquo;more than&rdquo; use {m:1-P(X<=x)} as in The binomial distribution. The normal approximation gives a value close to it when {m:np} and {m:n(1-p)} are both more than 5, and the continuity correction usually makes it closer still.</p>
+      <p><b>Key idea:</b> the binomial cumulative distribution function gives the exact value of {m:P(X<=x)}; for &ldquo;more than {m:a}&rdquo; use {m:P(X>a)=1-P(X<=a)}, and for &ldquo;at least {m:a}&rdquo; use {m:P(X>=a)=1-P(X<=a-1)}, as in The binomial distribution. The normal approximation gives a value close to it when {m:np} and {m:n(1-p)} are both more than 5, and the continuity correction usually makes it closer still.</p>
       <ul class="tick">
         <li>When a question asks for an approximation, give the approximation. When it asks for a probability and names no method, the exact value from the binomial function is better.</li>
         <li>The size of the difference, approximation minus exact value, shows how good the approximation is.</li>
@@ -428,13 +428,13 @@
     <div class="worked">
       <h3>Worked example: with and without the continuity correction</h3>
       <p>{m:X sim B(60, 0.4)}. Compare the exact value of {m:P(X<=20)} with the normal approximation, with and without the continuity correction, each to 4 decimal places.</p>
-      <ol class="steps"><li>Exact: the binomial cumulative distribution function with {m:n=60}, {m:p=0.4}, up to 20, gives 0.178570, which is 0.1786.</li><li>With the correction: {m:P(Y<20.5)=0.178178}, which is 0.1782. The difference is {m:0.1782-0.1786=-0.0004}.</li><li>Without it: {m:P(Y<20)=0.145920}, which is 0.1459. The difference is {m:0.1459-0.1786=-0.0327}.</li></ol>
+      <ol class="steps"><li>Exact: the binomial cumulative distribution function with lower value 0 (if asked), upper value 20, {m:n=60}, {m:p=0.4} gives 0.178570, which is 0.1786.</li><li>With the correction: {m:P(Y<20.5)=0.178178}, which is 0.1782. The difference is {m:0.1782-0.1786=-0.0004}.</li><li>Without it: {m:P(Y<20)=0.145920}, which is 0.1459. The difference is {m:0.1459-0.1786=-0.0327}.</li></ol>
       <p>The continuity correction makes the approximation about 80 times closer here. Without it, the area leaves out half of the bar at 20.</p>
     </div>
     <div class="worked">
       <h3>Worked example: an approximation that is poor</h3>
       <p>{m:X sim B(40, 0.05)}. Compare the exact value of {m:P(X<=1)} with the normal approximation, each to 4 decimal places.</p>
-      <ol class="steps"><li>Exact: the binomial cumulative distribution function with {m:n=40}, {m:p=0.05}, up to 1, gives 0.399064, which is 0.3991.</li><li>The approximation: {m:np=2} and {m:np(1-p)=1.9}, so {m:Y sim N(2, 1.9)}, {m:sigma=1.378405}, and {m:P(Y<1.5)=0.358400}, which is 0.3584.</li><li>The difference is {m:0.3584-0.3991=-0.0407}, a hundred times the difference in the last example.</li></ol>
+      <ol class="steps"><li>Exact: the binomial cumulative distribution function with lower value 0 (if asked), upper value 1, {m:n=40}, {m:p=0.05} gives 0.399064, which is 0.3991.</li><li>The approximation: {m:np=2} and {m:np(1-p)=1.9}, so {m:Y sim N(2, 1.9)}, {m:sigma=1.378405}, and {m:P(Y<1.5)=0.358400}, which is 0.3584.</li><li>The difference is {m:0.3584-0.3991=-0.0407}, a hundred times the difference in the last example.</li></ol>
       <p>{m:np=2} is not more than 5: the bars pile up near 0, and a symmetrical curve cannot follow them. The curve even gives a probability of 0.034863 to {m:Y<-0.5}, which stands for counts below 0. Use the exact value.</p>
     </div>
     <div class="worked faded">
@@ -464,17 +464,16 @@
         <li data-if="0.1223">That is {m:P(Y>58.5)}, which leaves out 58. At least 58 includes it, so start at 57.5.</li>
         <li data-if="0.1623">That is the exact binomial value. It is very close, but the question asks for the normal approximation.</li>
       </ul>
-      <div class="solution"><p>{m:sigma=5.585696}, and {m:P(Y>57.5)=0.162396}, which is 0.1624. A table, with {m:z=0.98}, gives 0.1635: both are accepted. The exact value is 0.162343.</p></div>
+      <div class="solution"><p>{m:sigma=5.585696}, and {m:P(Y>57.5)=0.162396}, which is 0.1624. A table, with {m:z} rounded to 0.98, gives 0.1635: both are accepted. The exact value is 0.162343.</p></div>
     </div>
-    <div class="q" data-type="mc">
-      <p class="qtext">{m:X sim B(150, 0.45)}. A question asks for {m:P(X<=70)}, to 4 decimal places, and names no method. Your calculator has a binomial cumulative distribution function. Which method gives the most accurate answer?</p>
-      <ul class="options">
-        <li data-correct>The binomial cumulative distribution function, up to 70</li>
-        <li data-why="The continuity correction makes the approximation close, but it is still an approximation. The binomial function gives the exact value.">The normal approximation with a continuity correction</li>
-        <li data-why="Without the correction the approximation leaves out half of the bar at 70, so it is the least accurate of the three.">The normal approximation without a continuity correction</li>
+    <div class="q" data-answers="0.0003" data-mode="value">
+      <p class="qtext">{m:X sim B(150, 0.45)}. The normal approximation with a continuity correction gives {m:P(X<=62)~=0.2059}. Find the exact value of {m:P(X<=62)}, then the size of the approximation&rsquo;s error (the difference between the two, as a positive number), to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Lower value 0 (if asked), upper value 62, {m:n=150}, {m:p=0.45} in the binomial cumulative distribution function.</li><li>Take the smaller value from the larger one.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2062">That is the exact value. The question then asks how far the approximation is from it.</li>
+        <li data-if="-0.0003">That is the approximation minus the exact value. The size of the error is the difference as a positive number.</li>
       </ul>
-      <ol class="ladder"><li>Which method gives the exact value?</li><li>Does the question ask for an approximation?</li></ol>
-      <div class="solution"><p>The binomial function adds up the exact probabilities of 0 to 70. Nothing asks for an approximation, so the exact value is the best answer.</p></div>
+      <div class="solution"><p>The binomial cumulative distribution function gives 0.206233, which is 0.2062. The error is {m:0.2062-0.2059=0.0003}: the approximation is very close, because {m:np=67.5} and {m:n(1-p)=82.5} are both far more than 5.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Each option is a binomial distribution and a probability, found with a normal approximation and a continuity correction. Which approximation is likely to be the least accurate?</p>
@@ -484,11 +483,11 @@
         <li data-why="The expected numbers are 120 and 280, both far more than 5, so the curve fits well.">400 trials with p = 0.3, the probability of at most 115 successes</li>
       </ul>
       <ol class="ladder"><li>Work out {m:np} and {m:n(1-p)} for each one.</li><li>Which one fails the rule that both are more than 5?</li></ol>
-      <div class="solution"><p>{m:100*0.03=3}: only 3 successes are expected, so the bars pile up near 0 and the curve fits badly. The exact values and approximations are 0.1946 and 0.1896; 0.1711 and 0.1711; 0.3137 and 0.3117.</p></div>
+      <div class="solution"><p>{m:100*0.03=3}: only 3 successes are expected, so the bars pile up near 0 and the curve fits badly. The exact values come from the binomial cumulative distribution function and the approximations from the normal one, with a continuity correction. For 100 trials with {m:p=0.03}, the exact value is 0.1946 and the approximation 0.1896. For 400 trials with {m:p=0.5}, both are 0.1711. For 400 trials with {m:p=0.3}, the exact value is 0.3137 and the approximation 0.3117.</p></div>
     </div>
     <div class="q" data-answers="0.2148" data-mode="value">
       <p class="qtext">{m:X sim B(40, 0.5)}. The normal approximation with a continuity correction gives {m:P(X<=17)~=0.2146}. Find the exact value of {m:P(X<=17)}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>Use the binomial cumulative distribution function.</li><li>{m:n=40}, {m:p=0.5}, up to 17.</li></ol>
+      <ol class="ladder"><li>Use the binomial cumulative distribution function.</li><li>Lower value 0 (if asked), upper value 17, {m:n=40}, {m:p=0.5}.</li></ol>
       <ul class="wrong">
         <li data-if="0.2146">That is the approximation, given in the question. Find the exact value with the binomial function.</li>
         <li data-if="0.1341">That is {m:P(X<=16)}, which leaves out 17. At most 17 includes it.</li>
@@ -511,6 +510,7 @@
       <p><b>Key idea:</b> working back to the binomial,</p>
       <ul class="tick">
         <li>{m:1-p=frac(sigma^2, mu)}, then {m:n=frac(mu, p)}; {m:n} must come out as a whole number;</li>
+        <li>given {m:n} and the variance instead, {m:p(1-p)} is the variance divided by {m:n}. That is a quadratic in {m:p} with two roots that add to 1: for example, {m:p(1-p)=0.16} has the roots {m:p=0.2} and {m:p=0.8}, since {m:0.2*0.8=0.16}. The question says which one to keep;</li>
         <li>a boundary such as {m:c+0.5} sits between the whole numbers {m:c} and {m:c+1}. Decide which side holds the whole numbers you want, and write the binomial inequality with them.</li>
       </ul>
     </div>
@@ -581,7 +581,7 @@
     </div>
     <div class="q" data-answers="0.4" data-mode="value">
       <p class="qtext">{m:X sim B(50, p)}, where {m:p<0.5}, and the variance of {m:X} is 12. Find {m:p}, exactly. Type the number only.</p>
-      <ol class="ladder"><li>{m:50p(1-p)=12}, so {m:p(1-p)=0.24}, which is the quadratic {m:p^2-p+0.24=0}.</li><li>It factorises as {m:(p-0.4)(p-0.6)=0}. Which root is less than 0.5?</li></ol>
+      <ol class="ladder"><li>{m:50p(1-p)=12}, so {m:p(1-p)=0.24}, which is the quadratic {m:p^2-p+0.24=0}.</li><li>Solve the quadratic: its two roots add to 1. Which root is less than 0.5?</li></ol>
       <ul class="wrong">
         <li data-if="0.6">0.6 solves the equation, but the question says {m:p<0.5}.</li>
       </ul>
@@ -597,10 +597,10 @@
     <ul class="tick">
       <li><b>The binomial model must hold.</b> A fixed number of trials, two outcomes, independent trials and the same {m:p} every time. If the count is not binomial, a normal curve with mean {m:np} and variance {m:np(1-p)} is built on the wrong numbers.</li>
       <li><b>The shape must be close to symmetrical.</b> When {m:np} or {m:n(1-p)} is 5 or less, the bars pile up at one end and the curve fits badly.</li>
-      <li><b>The far tails are the weakest part.</b> Even when the rule holds, a very small probability, far from the mean, can be out by a large fraction of itself.</li>
+      <li><b>The far tails are the weakest part.</b> Even when the rule holds, a very small probability, far from the mean, can be out by a large fraction of itself. For {m:X sim B(80, 0.15)}, where {m:np=12}, the exact {m:P(X>=24)=1-P(X<=23)} is 0.000494 (binomial cumulative distribution function, upper value 23, {m:n=80}, {m:p=0.15}), but the approximation {m:P(Y>23.5)} with {m:Y sim N(12, 10.2)} is 0.000159: about a third of it.</li>
       <li><b>The curve covers impossible counts.</b> A normal curve gives some probability to values below 0 and above {m:n}, which a count can never take.</li>
     </ul>
-    <p><b>A context where it is wrong.</b> A hospital ward has 30 beds, and each patient is counted as having caught a stomach bug or not. A bug spreads from one patient to the next, so the patients are not independent: once one has it, others are more likely to catch it. The count is not binomial, so neither {m:B(30, p)} nor its normal approximation is a fair model, however large {m:np} is.</p>
+    <p><b>A context where it is wrong.</b> In a storm, each of the 30 houses in a street is counted as flooded or not. Water that floods one house often floods the houses next to it, so the houses are not independent: once one floods, its neighbours are more likely to flood too. The count is not binomial, so neither {m:B(30, p)} nor its normal approximation is a fair model, however large {m:np} is.</p>
     <div class="key">
       <p><b>Key idea:</b> when you are asked to criticise the approximation, say which assumption fails and why, in the context: the trials are not independent, {m:p} changes, or too few successes or failures are expected for the bars to be symmetrical.</p>
     </div>
@@ -615,14 +615,14 @@
       <div class="solution"><p>The binomial model needs the same probability of success on every trial. Her chance is high on some questions and low on others, so the count is not {m:B(30, p)}, and the normal approximation built from it is not reliable.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Each ticket in a raffle wins with probability 0.002, independently. 1000 tickets are sold. Why is a normal approximation poor for the number of winning tickets?</p>
+      <p class="qtext">A shop&rsquo;s scanner fails to read each item with probability 0.003, independently of the other items. It scans 1000 items. Why is a normal approximation poor for the number of items it fails to read?</p>
       <ul class="options">
-        <li data-correct>Only about 2 winners are expected, so the bars pile up near 0 and are far from symmetrical</li>
-        <li data-why="The tickets are independent, as the question says, so the binomial model holds. The shape is the problem.">The tickets are not independent</li>
+        <li data-correct>Only about 3 failed reads are expected, so the bars pile up near 0 and are far from symmetrical</li>
+        <li data-why="The items are independent, as the question says, so the binomial model holds. The shape is the problem.">The items are not independent</li>
         <li data-why="1000 trials is plenty in number; the trouble is how few successes are expected.">1000 is too many trials for a normal approximation</li>
       </ul>
       <ol class="ladder"><li>Work out {m:np}.</li><li>Is it more than 5?</li></ol>
-      <div class="solution"><p>{m:np=1000*0.002=2}, which is not more than 5. The count is usually 0, 1, 2, 3 or 4, with a tail to the right: a symmetrical curve does not fit.</p></div>
+      <div class="solution"><p>{m:np=1000*0.003=3}, which is not more than 5. The count is usually between 0 and 6, with a tail to the right: a symmetrical curve does not fit.</p></div>
     </div>
     <div class="q" data-answers="0.0155;0.0154" data-mode="value">
       <p class="qtext">{m:X sim B(40, 0.08)} is approximated by {m:Y sim N(3.2, 2.944)}. A count below 0 is impossible. With a continuity correction, counts below 0 stand for {m:Y<-0.5}. Find the probability the approximation gives to {m:Y<-0.5}, to 3 significant figures. Type the number only.</p>
@@ -630,7 +630,7 @@
       <ul class="wrong">
         <li data-if="0.0311">That is {m:P(Y<0)}. Counts below 0 are {m:-1}, {m:-2} and so on, whose blocks end at {m:-0.5}.</li>
       </ul>
-      <div class="solution"><p>{m:sigma=1.715809}, and {m:P(Y<-0.5)=0.015526}, which is 0.0155. A table, with {m:z=-2.16}, gives 0.0154: both are accepted. About 1.5% of the probability is on impossible counts, a sign the model is poor: {m:np=3.2} is not more than 5.</p></div>
+      <div class="solution"><p>{m:sigma=1.715809}, and {m:P(Y<-0.5)=0.015526}, which is 0.0155. A table, with {m:z} rounded to {m:-2.16}, gives 0.0154: both are accepted. About 1.5% of the probability is on impossible counts, a sign the model is poor: {m:np=3.2} is not more than 5.</p></div>
     </div>
   </div>
 </section>
@@ -640,54 +640,54 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ana says:</b> {m:X sim B(50, 0.6)}, so the normal approximation is {m:N(30, 20)}. What went wrong?</p>
+      <p class="qtext"><b>Ana says:</b> {m:X sim B(110, 0.6)}, so the normal approximation is {m:N(66, 44)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>20 is n times (1 minus p). The variance is n times p times (1 minus p), which is 12</li>
-        <li data-why="The mean is right: 50 times 0.6 is 30. The slip is in the variance.">The mean should be 20</li>
-        <li data-why="The second number of N is the variance, so it should not be a square root. The slip is which variance she worked out.">The second number should be the square root of 20</li>
+        <li data-correct>44 is n times (1 minus p). The variance is n times p times (1 minus p), which is 26.4</li>
+        <li data-why="The mean is right: 110 times 0.6 is 66. The slip is in the variance.">The mean should be 44</li>
+        <li data-why="The second number of N is the variance, so it should not be a square root. The slip is which variance she worked out.">The second number should be the square root of 44</li>
       </ul>
       <ol class="ladder"><li>Work out {m:np(1-p)}.</li><li>What is {m:n(1-p)}?</li></ol>
-      <div class="solution"><p>{m:np(1-p)=50*0.6*0.4=12}, so the approximation is {m:N(30, 12)}. Ana&rsquo;s 20 is {m:50*0.4}, the expected number of failures.</p></div>
+      <div class="solution"><p>{m:np(1-p)=110*0.6*0.4=26.4}, so the approximation is {m:N(66, 26.4)}. Ana&rsquo;s 44 is {m:110*0.4}, the expected number of failures.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ben says:</b> {m:P(X<=34)~=P(Y<33.5)}. What went wrong?</p>
+      <p class="qtext"><b>Ben says:</b> {m:P(X<=72)~=P(Y<71.5)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>At most 34 includes 34, whose block ends at 34.5, so it should be less than 34.5</li>
+        <li data-correct>At most 72 includes 72, whose block ends at 72.5, so it should be less than 72.5</li>
         <li data-why="A continuity correction is needed: the binomial counts in whole numbers and the normal does not.">There should be no continuity correction</li>
-        <li data-why="The area for at most 34 is on the left of the curve, so it is less than, not more than.">It should be the probability that Y is more than 33.5</li>
+        <li data-why="The area for at most 72 is on the left of the curve, so it is less than, not more than.">It should be the probability that Y is more than 71.5</li>
       </ul>
-      <ol class="ladder"><li>Does &ldquo;at most 34&rdquo; include 34?</li><li>Where does the block for 34 end?</li></ol>
-      <div class="solution"><p>{m:P(X<=34)~=P(Y<34.5)}. Ben&rsquo;s 33.5 cuts off the whole block for 34.</p></div>
+      <ol class="ladder"><li>Does &ldquo;at most 72&rdquo; include 72?</li><li>Where does the block for 72 end?</li></ol>
+      <div class="solution"><p>{m:P(X<=72)~=P(Y<72.5)}. Ben&rsquo;s 71.5 cuts off the whole block for 72.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cal says:</b> {m:P(X>18)~=P(Y>17.5)}. What went wrong?</p>
+      <p class="qtext"><b>Cal says:</b> {m:P(X>33)~=P(Y>32.5)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>More than 18 starts at 19, whose block starts at 18.5, so it should be more than 18.5</li>
-        <li data-why="For a count, more than 18 does not include 18. Cal's 17.5 takes in the block for 18.">More than 18 includes 18, so 17.5 is right</li>
-        <li data-why="Going half a unit is right; the slip is going the wrong way from the first whole number wanted.">The boundary should move by a whole unit, to 17</li>
+        <li data-correct>More than 33 starts at 34, whose block starts at 33.5, so it should be more than 33.5</li>
+        <li data-why="For a count, more than 33 does not include 33. Cal's 32.5 takes in the block for 33.">More than 33 includes 33, so 32.5 is right</li>
+        <li data-why="Going half a unit is right; the slip is going the wrong way from the first whole number wanted.">The boundary should move by a whole unit, to 32</li>
       </ul>
-      <ol class="ladder"><li>Which is the first whole number in &ldquo;more than 18&rdquo;?</li><li>Where does its block start?</li></ol>
-      <div class="solution"><p>{m:P(X>18)=P(X>=19)~=P(Y>18.5)}. Cal&rsquo;s 17.5 is the answer for &ldquo;at least 18&rdquo;.</p></div>
+      <ol class="ladder"><li>Which is the first whole number in &ldquo;more than 33&rdquo;?</li><li>Where does its block start?</li></ol>
+      <div class="solution"><p>{m:P(X>33)=P(X>=34)~=P(Y>33.5)}. Cal&rsquo;s 32.5 is the answer for &ldquo;at least 33&rdquo;.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dee says:</b> {m:X sim B(100, 0.42)} is approximated by {m:Y sim N(42, 24.36)}, so {m:P(X=40)~=P(Y=40)=0}. What went wrong?</p>
+      <p class="qtext"><b>Dee says:</b> {m:X sim B(100, 0.42)} is approximated by {m:Y sim N(42, 24.36)}, so {m:P(X=46)~=P(Y=46)=0}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The bar for 40 is a block from 39.5 to 40.5, so she should find the probability that Y is between 39.5 and 40.5</li>
+        <li data-correct>The bar for 46 is a block from 45.5 to 46.5, so she should find the probability that Y is between 45.5 and 46.5</li>
         <li data-why="The variance is right: 100 times 0.42 times 0.58 is 24.36. The slip is the single value.">The variance should be 42</li>
-        <li data-why="The binomial probability of exactly 40 is not 0, and the approximation can give it: as an interval, not a single point.">A normal approximation can never give a probability for one value</li>
+        <li data-why="The binomial probability of exactly 46 is not 0, and the approximation can give it: as an interval, not a single point.">A normal approximation can never give a probability for one value</li>
       </ul>
-      <ol class="ladder"><li>For a continuous {m:Y}, what is {m:P(Y=40)}?</li><li>Which interval does the bar for 40 cover?</li></ol>
-      <div class="solution"><p>{m:P(X=40)~=P(39.5<Y<40.5)}, which is about 0.0744. A single point has no area, so it must become an interval.</p></div>
+      <ol class="ladder"><li>For a continuous {m:Y}, what is {m:P(Y=46)}?</li><li>Which interval does the bar for 46 cover?</li></ol>
+      <div class="solution"><p>{m:P(X=46)~=P(45.5<Y<46.5)}: lower value 45.5, upper value 46.5, {m:sigma=sqrt(24.36)}, {m:mu=42} gives about 0.0582. A single point has no area, so it must become an interval.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eli says:</b> {m:X sim B(25, 0.04)}. 25 trials is a lot, so I can use {m:N(1, 0.96)}. What went wrong?</p>
+      <p class="qtext"><b>Eli says:</b> {m:X sim B(25, 0.96)}. {m:p} is large, so plenty of successes are expected, and I can use {m:N(24, 0.96)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>Only 1 success is expected, which is not more than 5, so the approximation is not reasonable</li>
-        <li data-why="The variance is right: 25 times 0.04 times 0.96 is 0.96. The problem is whether to approximate at all.">The variance should be 0.04</li>
-        <li data-why="The mean is right: 25 times 0.04 is 1. The problem is whether to approximate at all.">The mean should be 24</li>
+        <li data-correct>Only 1 failure is expected, which is not more than 5, so the approximation is not reasonable</li>
+        <li data-why="The variance is right: 25 times 0.96 times 0.04 is 0.96. The problem is whether to approximate at all.">The variance should be 1, the expected number of failures</li>
+        <li data-why="The mean is right: 25 times 0.96 is 24. The problem is whether to approximate at all.">The mean should be 1</li>
       </ul>
-      <ol class="ladder"><li>Work out {m:np}.</li><li>What does the rule need?</li></ol>
-      <div class="solution"><p>{m:np=1}, which is not more than 5. The bars are piled up at 0 and 1, so a normal curve does not fit. Use the binomial distribution itself.</p></div>
+      <ol class="ladder"><li>Work out {m:np} and {m:n(1-p)}.</li><li>What does the rule need of both?</li></ol>
+      <div class="solution"><p>{m:np=24} is plenty, but {m:n(1-p)=25*0.04=1}, which is not more than 5. The bars are piled up at 24 and 25, so a normal curve does not fit. Use the binomial distribution itself.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Fay says:</b> {m:X sim B(60, 0.35)} is approximated by {m:Y sim N(21, 13.65)}. In the normal cumulative distribution function I entered 13.65 as the standard deviation. What went wrong?</p>
@@ -720,11 +720,11 @@
         <li data-if="0.1665">That is {m:P(Y<90)}, with no continuity correction. Less than 90 stops at 89, whose block ends at 89.5.</li>
         <li data-if="0.1874">That is {m:P(Y<90.5)}, which takes in 90. Less than 90 leaves 90 out.</li>
       </ul>
-      <div class="solution"><p>{m:sigma=6.196773}, and {m:P(Y<89.5)=0.147104}, which is 0.1471. A table, with {m:z=-1.05}, gives 0.1469: both are accepted.</p></div>
+      <div class="solution"><p>{m:sigma=6.196773}, and {m:P(Y<89.5)=0.147104}, which is 0.1471. A table, with {m:z} rounded to {m:-1.05}, gives 0.1469: both are accepted.</p></div>
     </div>
     <div class="q" data-answers="0.2056" data-mode="value">
       <p class="qtext">{m:X sim B(45, 0.55)}. Find the exact value of {m:P(X>=28)}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>{m:P(X>=28)=1-P(X<=27)}.</li><li>The binomial cumulative distribution function with {m:n=45}, {m:p=0.55}, up to 27.</li></ol>
+      <ol class="ladder"><li>{m:P(X>=28)=1-P(X<=27)}.</li><li>The binomial cumulative distribution function with lower value 0 (if asked), upper value 27, {m:n=45}, {m:p=0.55}.</li></ol>
       <ul class="wrong">
         <li data-if="0.1302">That is {m:1-P(X<=28)}, which is more than 28. At least 28 includes 28.</li>
         <li data-if="0.0754">That is {m:P(X=28)} only. At least 28 counts 28, 29, 30 and so on.</li>
@@ -741,13 +741,13 @@
       <ol class="ladder"><li>List the whole numbers: the first is 31, the last is 40.</li><li>Go half a unit beyond each.</li></ol>
       <div class="solution"><p>The whole numbers are 31 to 40, so {m:P(30<X<=40)~=P(30.5<Y<40.5)}.</p></div>
     </div>
-    <div class="q" data-answers="90" data-mode="value">
-      <p class="qtext">{m:B(n, p)} is approximated by {m:N(63, 18.9)}. Find {m:n}. Give a whole number. Type the number only.</p>
-      <ol class="ladder"><li>{m:1-p=frac(18.9, 63)}.</li><li>{m:1-p=0.3}, so {m:p=0.7}. Then {m:n=frac(63, p)}.</li></ol>
+    <div class="q" data-answers="220" data-mode="value">
+      <p class="qtext">{m:B(n, p)} is approximated by {m:N(99, 54.45)}. Find {m:n}. Give a whole number. Type the number only.</p>
+      <ol class="ladder"><li>{m:1-p=frac(54.45, 99)}.</li><li>{m:1-p=0.55}, so {m:p=0.45}. Then {m:n=frac(99, p)}.</li></ol>
       <ul class="wrong">
-        <li data-if="210">That divides 63 by {m:1-p=0.3}. Divide by {m:p=0.7}.</li>
+        <li data-if="180">That divides 99 by {m:1-p=0.55}. Divide by {m:p=0.45}.</li>
       </ul>
-      <div class="solution"><p>{m:1-p=frac(18.9, 63)=0.3}, so {m:p=0.7} and {m:n=frac(63, 0.7)=90}. Check: {m:90*0.7*0.3=18.9}.</p></div>
+      <div class="solution"><p>{m:1-p=frac(54.45, 99)=0.55}, so {m:p=0.45} and {m:n=frac(99, 0.45)=220}. Check: {m:220*0.45*0.55=54.45}.</p></div>
     </div>
     <div class="q" data-answers="51" data-mode="value">
       <p class="qtext">{m:X sim B(n, 0.9)}. Find the smallest number of trials {m:n} for which the expected numbers of successes and of failures are both more than 5. Give a whole number. Type the number only.</p>
@@ -766,12 +766,12 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Write the approximation and the corrected probability in symbols before the number.</p>
     <h3>Question 1 (8 marks)</h3>
-    <p>A garden centre sows seeds in trays of 150. Each seed germinates with probability 0.72, independently of the others. {m:G} is the number of seeds in a tray that germinate.</p>
+    <p>In a computer game, each level gives a reward with probability 0.72, independently of the other levels. A player plays 150 levels. {m:G} is the number of levels that give a reward.</p>
     <div class="q" data-answers="108 and 30.24" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Find the mean and the variance of {m:G}, exactly. Type the two numbers with &ldquo;and&rdquo; between them.</p>
       <ol class="ladder"><li>{m:G sim B(150, 0.72)}.</li><li>The mean is {m:np} and the variance is {m:np(1-p)}.</li></ol>
       <ul class="wrong">
-        <li data-if="108 and 42">42 is {m:n(1-p)}, the mean number of seeds that do not germinate. The variance is {m:np(1-p)}.</li>
+        <li data-if="108 and 42">42 is {m:n(1-p)}, the mean number of levels with no reward. The variance is {m:np(1-p)}.</li>
       </ul>
       <div class="solution">
         <p>The mean is {m:150*0.72=108} and the variance is {m:108*0.28=30.24}.</p>
@@ -783,24 +783,24 @@
       <ol class="ladder"><li>Work out {m:np} and {m:n(1-p)}.</li><li>What does the rule need of them?</li></ol>
       <div class="solution">
         <p>{m:np=108} and {m:n(1-p)=42} are both more than 5, so the distribution is close to symmetrical and a normal curve fits it well.</p>
-        <ul class="markscheme"><li><b>B1</b> for {m:np} and {m:n(1-p)} both more than 5 (or {m:n} large and {m:p} not close to 0 or 1), with the values</li></ul>
+        <ul class="markscheme"><li><b>B1</b> for {m:np} and {m:n(1-p)} both more than 5 (or {m:n} large and {m:p} close to 0.5), with the values</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.9389;0.9394" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Use a normal approximation to find the probability that at least 100 seeds in a tray germinate, to 4 decimal places. Type the number only.</p>
+      <p class="qtext"><b>(c)</b> [3 marks] Use a normal approximation to find the probability that at least 100 of the 150 levels give a reward, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:Y sim N(108, 30.24)}. At least 100 includes 100, whose block starts at 99.5.</li><li>Find {m:P(Y>99.5)}, with {m:sigma=sqrt(30.24)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.9137">That is {m:P(Y>100.5)}, which leaves out 100. At least 100 includes it, so start at 99.5.</li>
         <li data-if="0.0611">That is {m:P(Y<99.5)}. At least 100 is the area on the right.</li>
       </ul>
       <div class="solution">
-        <p>{m:sigma=5.499091}, and {m:P(G>=100)~=P(Y>99.5)=0.938913}, which is 0.9389. A table, with {m:z=-1.55}, gives 0.9394: both are accepted.</p>
+        <p>{m:sigma=5.499091}, and {m:P(G>=100)~=P(Y>99.5)=0.938913}, which is 0.9389. A table, with {m:z} rounded to {m:-1.55}, gives 0.9394: both are accepted.</p>
         <ul class="markscheme"><li><b>B1</b> for the continuity correction, {m:P(Y>99.5)}</li><li><b>M1</b> for the normal function with {m:mu=108} and {m:sigma=sqrt(30.24)}, or for standardising</li><li><b>A1</b> for 0.9389 (or 0.9394 from a table)</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.9369" data-mode="value" data-marks="2">
       <p class="qtext"><b>(d)</b> [2 marks] Use the binomial distribution to find the exact value of the probability in part (c), to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>{m:P(G>=100)=1-P(G<=99)}.</li><li>The binomial cumulative distribution function with {m:n=150}, {m:p=0.72}, up to 99.</li></ol>
+      <ol class="ladder"><li>{m:P(G>=100)=1-P(G<=99)}.</li><li>The binomial cumulative distribution function with lower value 0 (if asked), upper value 99, {m:n=150}, {m:p=0.72}.</li></ol>
       <ul class="wrong">
         <li data-if="0.9121">That is {m:1-P(G<=100)}, which leaves out 100. At least 100 is {m:1-P(G<=99)}.</li>
       </ul>
@@ -810,9 +810,9 @@
       </div>
     </div>
     <h3>Question 2 (8 marks)</h3>
-    <p>A spinner lands on red with probability 0.35. It is spun 240 times, and the spins are independent. {m:R} is the number of times it lands on red.</p>
+    <p>Each call to a help line is about a bill with probability 0.35, independently of the other calls. On one day the help line takes 240 calls. {m:R} is the number of those calls that are about a bill.</p>
     <div class="q" data-answers="0.5392;0.5397" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Use a normal approximation to find the probability that the spinner lands on red from 80 to 90 times inclusive, to 4 decimal places. Type the number only.</p>
+      <p class="qtext"><b>(a)</b> [3 marks] Use a normal approximation to find the probability that from 80 to 90 of the calls inclusive are about a bill, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:R sim B(240, 0.35)}, approximated by {m:Y sim N(84, 54.6)}.</li><li>From 80 to 90 inclusive: {m:P(79.5<Y<90.5)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.4975">That is {m:P(80<Y<90)}, with no continuity correction. Go half a unit beyond 80 and 90.</li>
@@ -823,23 +823,23 @@
         <ul class="markscheme"><li><b>B1</b> for {m:N(84, 54.6)} and the continuity correction, 79.5 and 90.5</li><li><b>M1</b> for the normal function from 79.5 to 90.5, or for standardising both ends</li><li><b>A1</b> for 0.5392 (or 0.5397 from a table)</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.3 and 160" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] A second spinner is spun {m:n} times. The number of times it lands on blue is {m:B(n, p)}, and it is approximated by {m:N(48, 33.6)}. Find {m:p} and {m:n}, exactly. Type the two numbers with &ldquo;and&rdquo; between them.</p>
-      <ol class="ladder"><li>{m:1-p=frac(33.6, 48)}.</li><li>Then {m:n=frac(48, p)}.</li></ol>
+    <div class="q" data-answers="0.3 and 190" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] A second help line takes {m:n} calls in a day. The number of them about a bill is {m:B(n, p)}, and it is approximated by {m:N(57, 39.9)}. Find {m:p} and {m:n}, exactly. Type the two numbers with &ldquo;and&rdquo; between them.</p>
+      <ol class="ladder"><li>{m:1-p=frac(39.9, 57)}.</li><li>Then {m:n=frac(57, p)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.7 and 68.57">0.7 is {m:1-p}, so {m:p=0.3}. Then {m:n=frac(48, 0.3)}, a whole number.</li>
+        <li data-if="0.7 and 81.43">0.7 is {m:1-p}, so {m:p=0.3}. Then {m:n=frac(57, 0.3)}, a whole number.</li>
       </ul>
       <div class="solution">
-        <p>{m:1-p=frac(33.6, 48)=0.7}, so {m:p=0.3}, and {m:n=frac(48, 0.3)=160}. Check: {m:160*0.3*0.7=33.6}.</p>
+        <p>{m:1-p=frac(39.9, 57)=0.7}, so {m:p=0.3}, and {m:n=frac(57, 0.3)=190}. Check: {m:190*0.3*0.7=39.9}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:frac(np(1-p), np)=1-p}, or two equations solved together</li><li><b>A1</b> for {m:p=0.3}</li><li><b>A1</b> for {m:n=160}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] A student says the normal approximation is no longer needed, because a calculator can find binomial probabilities. Give one reason the student is partly right, and one reason the approximation is still worth knowing. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>What can a calculator&rsquo;s binomial function do for 240 trials?</li><li>What does the approximation show, or give quickly?</li></ol>
+      <p class="qtext"><b>(c)</b> [2 marks] The exact value of the probability in part (a) is 0.5382, to 4 decimal places. Say how far your approximation is from it, and give a reason, from the values of {m:n} and {m:p}, why the approximation is so close. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Take the exact value from your answer to part (a).</li><li>Work out {m:np} and {m:n(1-p)}, and compare them with 5.</li></ol>
       <div class="solution">
-        <p>The calculator&rsquo;s binomial cumulative distribution function gives the exact probability in one step, so for a probability like the one in part (a) the approximation is not needed. But the approximation explains why the count has a bell-shaped distribution, gives a quick estimate from {m:np} and {m:np(1-p)}, and may be asked for by a board.</p>
-        <ul class="markscheme"><li><b>B1</b> for the exact value being available directly from the binomial function</li><li><b>B1</b> for a use of the approximation, such as a quick estimate, the link between the two models, or a board asking for it</li></ul>
+        <p>{m:0.5392-0.5382=0.001}: the approximation is out by about 0.001 (about 0.0015 with the table value, 0.5397). It is close because {m:np=84} and {m:n(1-p)=156} are both far more than 5, so the bars of {m:B(240, 0.35)} are close to symmetrical and the normal curve follows them well.</p>
+        <ul class="markscheme"><li><b>B1</b> for a difference of about 0.001 (0.0015 from a table value)</li><li><b>B1</b> for {m:np=84} and {m:n(1-p)=156} both far more than 5, or the bars being close to symmetrical</li></ul>
       </div>
     </div>
   </div>
@@ -851,8 +851,8 @@
     <ul class="tick">
       <li><b>Why the variance is {m:np(1-p)}.</b> One trial, scored 1 or 0, has mean {m:p} and variance {m:p-p^2=p(1-p)} (lesson 1). The count adds the scores of {m:n} independent trials, and the variances of independent quantities add (a result proved beyond this course), so the variance is {m:np(1-p)}.</li>
       <li><b>Why the bars become bell-shaped.</b> The count is a total of many independent scores of 0 or 1. Totals like that bunch around their mean, with fewer and fewer results further away on each side. When {m:p=0.5} the scores are balanced and the bars are symmetrical for any {m:n}; when {m:p} is near 0 or 1 the bars start lopsided, and it takes many more trials to even them out.</li>
-      <li><b>Why the rule uses 5.</b> The mean divided by the standard deviation is {m:frac(np, sqrt(np(1-p)))=sqrt(frac(np, 1-p))}, which is at least {m:sqrt(np)}. So if {m:np>5}, the mean is more than {m:sqrt(5)=2.24} standard deviations above 0. In the same way {m:n(1-p)>5} puts the mean more than 2.24 standard deviations below {m:n}. Then the curve gives only a small probability to the impossible counts below 0 or above {m:n}. The number 5 is a rule of thumb, not a sharp line.</li>
-      <li><b>Why a half.</b> Each whole number {m:x} is a bar; drawn as a block of width 1 centred on {m:x}, it runs from {m:x-0.5} to {m:x+0.5}. The normal area matches the blocks you want only if it starts and stops at their edges.</li>
+      <li><b>Why the rule uses 5.</b> The mean divided by the standard deviation is {m:frac(np, sqrt(np(1-p)))}. Since {m:np=sqrt(np)*sqrt(np)}, one {m:sqrt(np)} cancels, leaving {m:frac(sqrt(np), sqrt(1-p))}. Dividing by {m:sqrt(1-p)}, a number below 1, makes it larger than {m:sqrt(np)}. So if {m:np>5}, the mean is more than {m:sqrt(5)=2.24} standard deviations above 0. In the same way {m:n(1-p)>5} puts the mean more than 2.24 standard deviations below {m:n}. Then the curve gives only a small probability to the impossible counts below 0 or above {m:n}. The number 5 is a rule of thumb, not a sharp line.</li>
+      <li><b>Why a half.</b> Each whole number {m:x} is a bar; drawn as a block of width 1 centred on {m:x}, it runs from {m:x-0.5} to {m:x+0.5}. Its width is 1, so its area equals its height, the probability of {m:x}, and the total area of the blocks is the probability you want. The normal area matches the blocks you want only if it starts and stops at their edges.</li>
       <li><b>Why {m:P(X=a)} is not 0 but {m:P(Y=a)} is.</b> {m:X} is a count, so a single value has a bar with a height. {m:Y} is continuous, so a single value has no area under the curve. The block from {m:a-0.5} to {m:a+0.5} gives the area that matches the bar.</li>
       <li><b>Why dividing {m:sigma^2} by {m:mu} gives {m:1-p}.</b> {m:frac(np(1-p), np)}: the {m:np} on the numerator and the denominator cancel.</li>
     </ul>
@@ -861,7 +861,7 @@
       <li>Using {m:n(1-p)} as the variance. It is the expected number of failures; the variance is {m:np(1-p)}.</li>
       <li>Entering the variance into the calculator where it asks for the standard deviation.</li>
       <li>Forgetting the continuity correction, or moving the boundary the wrong way. List the whole numbers you want, then go half a unit beyond the first and the last.</li>
-      <li>Reading &ldquo;more than 18&rdquo; as including 18, or &ldquo;less than 15&rdquo; as including 15.</li>
+      <li>Reading &ldquo;more than 33&rdquo; as including 33, or &ldquo;less than 15&rdquo; as including 15.</li>
       <li>Writing {m:P(Y=a)} for &ldquo;exactly {m:a}&rdquo;. It is 0: use {m:P(a-0.5<Y<a+0.5)}.</li>
       <li>Using the approximation when {m:np} or {m:n(1-p)} is 5 or less, or when the trials are not independent.</li>
       <li>Giving the approximation when a question asks for the exact value, or the exact value when it asks for the approximation.</li>
