@@ -15,6 +15,7 @@ export const STATS_BOOK_PATH = '/courses/a-level-statistics/';
 
 export const STATS_HUB_PAGES: BookPage[] = [
   { path: STATS_BOOK_PATH, titleContains: 'A-level Statistics, topic by topic', heading: /^A-level Statistics, topic by topic$/ },
+  { path: `${STATS_BOOK_PATH}data-set.html`, titleContains: 'The practice data set', heading: /^The practice data set: weather at three UK stations$/ },
 ];
 
 const escapeForRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[-\\u2013]');

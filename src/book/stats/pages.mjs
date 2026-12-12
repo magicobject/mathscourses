@@ -16,6 +16,14 @@ export const STATS_PAGES = [
     description: 'An online course for the statistics in A-level Mathematics: sampling, data, probability, the binomial and normal distributions and hypothesis testing. The topics are being written.',
     canonicalPath: 'courses/a-level-statistics/',
   },
+  {
+    slug: 'courses/a-level-statistics/data-set',
+    searchSections: false,
+    searchWords: 'large data set practice data download csv spreadsheet weather met office rainfall sunshine temperature',
+    book: 'hub',
+    title: `The practice data set: weather at three UK stations | ${TITLE_TAIL}`,
+    description: 'Monthly weather at Lerwick, Tiree and Oxford, 1991 to 2020, from the Met Office: a practice data set to download and explore, with its columns, known issues and licence.',
+  },
 ];
 
 export const statsTopicTitle = (topic) => `${topic.title} | ${TITLE_TAIL}`;

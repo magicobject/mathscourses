@@ -93,9 +93,9 @@ test.describe('the Statistics book sends nothing anywhere', () => {
     }
   });
 
-  test('the book folder holds only its pages and its search index', async () => {
+  test('the book folder holds only its pages, its search index and the two data files', async () => {
     const files = readdirSync(BOOK_FOLDER, { recursive: true, encoding: 'utf8' }).filter((f) => /\.[a-z]+$/.test(f));
-    expect(files.filter((f) => !f.endsWith('.html') && f !== 'search-index.json')).toEqual([]);
+    expect(files.filter((f) => !f.endsWith('.html') && f !== 'search-index.json').sort()).toEqual(['met-office-stations-raw-v1.csv', 'met-office-stations-v1.csv']);
   });
 });
 
@@ -136,6 +136,54 @@ test.describe('the Statistics hub', () => {
       const isLive = existsSync(join(__dirname, '..', 'src', 'pages', 'courses', 'a-level-statistics', `${topic.id}.html`));
       expect(index.some((entry) => entry.u.startsWith(`${topic.id}.html`)), topic.id).toBe(isLive);
     }
+  });
+});
+
+test.describe('the practice data set page', () => {
+  const DATA_PAGE = `${STATS_BOOK_PATH}data-set.html`;
+
+  test('offers both files from this site, byte for byte the committed files, with their sizes and row count', async ({ page, request }) => {
+    await page.goto(DATA_PAGE);
+    const links = page.locator('.data-downloads a[download]');
+    await expect(links).toHaveCount(2);
+    for (const name of ['met-office-stations-v1.csv', 'met-office-stations-raw-v1.csv']) {
+      const link = page.locator(`.data-downloads a[href="${name}"]`);
+      await expect(link).toHaveCount(1);
+      const committed = readFileSync(join(__dirname, '..', 'src', 'book', 'stats', 'data-set', name));
+      const response = await request.get(`${STATS_BOOK_PATH}${name}`);
+      expect(response.status(), name).toBe(200);
+      expect(response.headers()['content-type'], name).toMatch(/^text\/csv/);
+      expect(Buffer.compare(await response.body(), committed), `${name} is served unchanged`).toBe(0);
+      await expect(link.locator('xpath=..')).toContainText(`${Math.round(committed.length / 1024)} KB`);
+      await expect(link.locator('xpath=..')).toContainText('all 1080 rows');
+    }
+  });
+
+  test('shows a sample in a labelled region a keyboard can scroll, and says how many rows the download has', async ({ page }) => {
+    await page.goto(DATA_PAGE);
+    const region = page.getByRole('region', { name: 'The 2020 rows of the data set' });
+    await expect(region).toHaveAttribute('tabindex', '0');
+    const table = region.locator('table');
+    await expect(table.locator('caption')).toHaveText('Monthly weather in 2020 at Lerwick, Tiree and Oxford');
+    await expect(table.locator('thead th[scope="col"]')).toHaveCount(10);
+    await expect(table.locator('tbody tr')).toHaveCount(36);
+    await expect(page.locator('main')).toContainText('The download has all 1080 rows.');
+  });
+
+  test('credits the source and licence as plain text, with no link to another website', async ({ page }) => {
+    await page.goto(DATA_PAGE);
+    const credit = page.locator('section#credit');
+    await expect(credit).toContainText('Contains public sector information licensed under the Open Government Licence v3.0. Source: Met Office.');
+    await expect(credit).toContainText('https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data');
+    await expect(credit).toContainText('https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/');
+    await expect(credit).toContainText('retrieved 12 December 2026');
+    await expect(credit.locator('a')).toHaveCount(0);
+  });
+
+  test('is in the search index as a page, and the data files are not', async () => {
+    const index: { u: string }[] = JSON.parse(readFileSync(join(BOOK_FOLDER, 'search-index.json'), 'utf8'));
+    expect(index.some((entry) => entry.u === 'data-set.html')).toBe(true);
+    expect(index.some((entry) => entry.u.endsWith('.csv'))).toBe(false);
   });
 });
 
