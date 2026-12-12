@@ -1,0 +1,1239 @@
+<main class="book strand-st-probability" data-calc="scientific" data-book-page="topic" data-topic="probability-laws">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Probability &middot; Part 1</span>
+      <h1>Exclusive and independent events</h1>
+      <p class="lead">Two things can happen by chance: a card is red, a card is a king. Can they both happen? Does one make the other more likely? This page gives the two rules that answer these questions: the addition rule, for &ldquo;A or B&rdquo;, and the multiplication rule, for &ldquo;A and B&rdquo; when the events are independent. It shows how to use Venn diagrams, two-way tables and tree diagrams to find probabilities, and how to test whether two events are independent.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Discrete probability distributions in Part 1, where the values a count can take are mutually exclusive events, and in Conditional probability in Part 2.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Exclusive and independent events</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on GCSE <a href="../gcse/probability-basics.html">Probability</a>: adding the probabilities of outcomes that cannot happen together, multiplying for independent events, Venn diagrams, two-way tables and tree diagrams. The warm-up shows you where to look if you have forgotten any of it. The set notation is explained again in lesson 1.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-events-and-set-notation">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is AS content. Check your own board&rsquo;s specification.</p>
+    <p><b>Calculator.</b> No special functions are needed on this page. The calculator on this page is enough for the sums and products. Your own calculator can also work in fractions, which helps with cards and dice.</p>
+    <p><b>Accuracy.</b> Every question says how to give the answer: as an exact decimal (such as 0.63), as a fraction in its simplest form, or as a whole number. Type the number only, with no &ldquo;P(A) =&rdquo; in front.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="1/2" data-mode="exact">
+      <p class="qtext">A fair 12-sided dice, numbered 1 to 12, is rolled once. Find the probability that the score is a factor of 12. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>List the factors of 12: the numbers that divide into 12 exactly.</li><li>They are 1, 2, 3, 4, 6 and 12. Remember 1 and 12 themselves.</li></ol>
+      <ul class="wrong">
+        <li data-if="6/12">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 6.</li>
+        <li data-if="5/12">That leaves out a factor. 1 is a factor of 12, because 1 times 12 is 12.</li>
+        <li data-if="4/12">That leaves out 1 and 12. Every number is a factor of itself, and 1 is a factor of every number.</li>
+      </ul>
+      <div class="solution"><p>The factors are 1, 2, 3, 4, 6 and 12: six of the 12 equally likely scores. So the probability is {m:frac(6, 12)=frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.16" data-mode="value">
+      <p class="qtext">A spinner lands on green with probability 0.4 on every spin, and the spins are independent. It is spun twice. Find the probability that it lands on green both times. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;Both times&rdquo; means green on the first spin and green on the second.</li><li>For independent events, multiply the probabilities.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8">You added {m:0.4+0.4}. &ldquo;And&rdquo; for independent events means multiply.</li>
+      </ul>
+      <div class="solution"><p>{m:0.4*0.4=0.16}.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">In a group of 50 people, 23 play chess, 17 play draughts and 8 play both. How many play neither game? Give your answer as a whole number.</p>
+      <ol class="ladder"><li>Draw a Venn diagram and put 8 in the overlap first.</li><li>Chess only: {m:23-8}. Draughts only: {m:17-8}. Then take everyone inside the circles away from 50.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is {m:50-23-17}, which takes the 8 who play both away twice. Inside the circles there are {m:15+8+9=32} people.</li>
+      </ul>
+      <div class="solution"><p>Chess only {m:23-8=15}, draughts only {m:17-8=9}, both 8. Inside the circles: {m:15+8+9=32}. Neither: {m:50-32=18}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.26" data-mode="value">
+      <p class="qtext">Work out {m:0.65*0.4}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:65*4} first, then place the decimal point.</li><li>{m:65*4=260}. 0.65 has two decimal places and 0.4 has one, so the answer has three.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.6">Count the decimal places: 0.65 has two and 0.4 has one, so the answer has three: 0.260.</li>
+      </ul>
+      <div class="solution"><p>{m:0.65*0.4=0.260}, which is 0.26.</p></div>
+    </div>
+    <div class="q" data-answers="2/3" data-mode="exact">
+      <p class="qtext">Work out {m:frac(5, 12)+frac(1, 4)}. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Write both fractions with the same denominator.</li><li>{m:frac(1, 4)=frac(3, 12)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/12">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 4.</li>
+        <li data-if="6/16;3/8">You added the numerators and the denominators. Write {m:frac(1, 4)} as {m:frac(3, 12)} first, then add the numerators only.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(5, 12)+frac(3, 12)=frac(8, 12)=frac(2, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A fair dice is rolled once. Which two outcomes cannot happen together?</p>
+      <ul class="options">
+        <li data-correct>A score of 2, and an odd score</li>
+        <li data-why="A score of 2 is even and less than 3, so both can happen together.">An even score, and a score less than 3</li>
+        <li data-why="A score of 6 is more than 4 and even, so both can happen together.">A score more than 4, and an even score</li>
+      </ul>
+      <ol class="ladder"><li>For each pair, look for one score that fits both.</li><li>Is 2 an odd number?</li></ol>
+      <div class="solution"><p>2 is even, so a score of 2 is never odd. The other pairs share a score: 2 is even and less than 3, and 6 is more than 4 and even.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Events and set notation</h2>
+    <p><b>Words first.</b> An <em>experiment</em> is anything with an outcome that comes from chance, such as picking a card. The <em>sample space</em> is the set of every possible outcome. An <em>event</em> is a set of outcomes, such as &ldquo;the card is even&rdquo;, and it is named with a capital letter. {m:P(A)} means &ldquo;the probability of the event {m:A}&rdquo;.</p>
+    <p><b>An example first.</b> Twenty cards are numbered 1 to 20, and one is picked at random. Let {m:A} be the event &ldquo;a multiple of 4&rdquo;: the cards 4, 8, 12, 16 and 20. Let {m:B} be the event &ldquo;more than 14&rdquo;: the cards 15 to 20. So {m:P(A)=frac(5, 20)} and {m:P(B)=frac(6, 20)}.</p>
+    <figure class="figure-lg">{fig:probability-laws-cards}<figcaption>The 20 cards sorted into {m:A} and {m:B}. The numbers are counts of cards. The rectangle is the whole sample space.</figcaption></figure>
+    <p>Three new symbols describe the regions of this diagram.</p>
+    <ul class="tick">
+      <li>{m:A'}, read &ldquo;A prime&rdquo; or &ldquo;not A&rdquo;, is the <em>complement</em> of {m:A}: every outcome that is not in {m:A}. Here it is the 15 cards outside circle {m:A}.</li>
+      <li>{m:A intersect B}, read &ldquo;A intersection B&rdquo; or &ldquo;A and B&rdquo;, is the outcomes in both events: the overlap. Here it is 16 and 20.</li>
+      <li>{m:A union B}, read &ldquo;A union B&rdquo; or &ldquo;A or B&rdquo;, is the outcomes in at least one of the events: everything inside the circles. Here it is the {m:3+2+4=9} cards 4, 8, 12, 15, 16, 17, 18, 19 and 20. &ldquo;Or&rdquo; in probability includes &ldquo;both&rdquo;.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> for events {m:A} and {m:B} in a Venn diagram,</p>
+      <ul class="tick">
+        <li>{m:A intersect B} is the overlap, and {m:A union B} is everything inside the circles;</li>
+        <li>{m:A intersect B'} is in {m:A} but not in {m:B}: the &ldquo;{m:A} only&rdquo; region;</li>
+        <li>outside both circles is {m:(A union B)'}, which is the same region as {m:A' intersect B'}: not in {m:A} and not in {m:B};</li>
+        <li>{m:P(A')=1-P(A)}, because every outcome is in {m:A} or in {m:A'}, never both. The four regions add up to 1.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reading a Venn diagram of probabilities</h3>
+      <p>The Venn diagram shows the probabilities of the four regions for events {m:A} and {m:B}. Find {m:P(A)}, {m:P(B')}, {m:P(A intersect B')} and {m:P(A union B)}.</p>
+      <figure class="figure-lg">{fig:probability-laws-venn-worked}</figure>
+      <ol class="steps"><li>{m:P(A)} is the whole of circle {m:A}: {m:0.25+0.15=0.4}.</li><li>{m:B'} is everything outside circle {m:B}: {m:0.25+0.2=0.45}. Check: {m:1-P(B)=1-0.55=0.45}.</li><li>{m:A intersect B'} is &ldquo;{m:A} only&rdquo;, so {m:P(A intersect B')=0.25}.</li><li>{m:A union B} is everything inside the circles: {m:0.25+0.15+0.4=0.8}. Check: {m:1-0.2=0.8}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Events {m:C} and {m:D} have {m:P(C intersect D')=0.32}, {m:P(C intersect D)=0.06} and {m:P(C' intersect D)=0.27}. Find the probability of the region outside both circles, {m:P(C)} and {m:P(C union D)}.</p>
+      <ol class="steps"><li>The four regions add up to 1, so outside both circles is {m:1-0.32-0.06-0.27=}<span class="blank" data-answers="0.35">___</span>.</li><li>{m:P(C)} is &ldquo;{m:C} only&rdquo; plus the overlap: <span class="blank" data-answers="0.38">___</span>.</li><li>{m:P(C union D)} is the three regions inside the circles: <span class="blank" data-answers="0.65">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Outside: {m:1-0.65=0.35}. {m:P(C)=0.32+0.06=0.38}. {m:P(C union D)=0.32+0.06+0.27=0.65}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: events and set notation</h2>
+    <div class="q" data-answers="0.53" data-mode="value">
+      <p class="qtext">The Venn diagram shows the probabilities for events {m:A} and {m:B}. Find {m:P(B')}. Give your answer as an exact decimal. Type the number only.</p>
+      <figure class="qfig-lg">{fig:probability-laws-q-venn}</figure>
+      <ol class="ladder"><li>{m:B'} is every region outside circle {m:B}.</li><li>That is &ldquo;{m:A} only&rdquo; and the region outside both circles.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.47">That is {m:P(B)}, the whole of circle {m:B}. {m:B'} is everything outside it.</li>
+        <li data-if="0.6">That is {m:1-0.4}, which only takes away &ldquo;{m:B} only&rdquo;. The overlap is in {m:B} too.</li>
+      </ul>
+      <div class="solution"><p>Outside circle {m:B}: {m:0.18+0.35=0.53}. Check: {m:P(B)=0.07+0.4=0.47}, and {m:1-0.47=0.53}.</p></div>
+    </div>
+    <div class="q" data-answers="0.38" data-mode="value">
+      <p class="qtext">Events {m:E} and {m:G} have {m:P(E)=0.52} and {m:P(E intersect G)=0.14}. Find {m:P(E intersect G')}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:E intersect G'} is the part of {m:E} that is not in {m:G}.</li><li>Take the overlap away from the whole of {m:E}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.66">You added the overlap. {m:E intersect G'} is {m:E} with the overlap taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:E} is split into &ldquo;{m:E} only&rdquo; and the overlap, so {m:P(E intersect G')=0.52-0.14=0.38}.</p></div>
+    </div>
+    <div class="q" data-answers="2/5" data-mode="exact">
+      <p class="qtext">One card is picked at random from 30 cards numbered 1 to 30. {m:A} is the event &ldquo;a multiple of 5&rdquo; and {m:B} is &ldquo;more than 22&rdquo;. Find {m:P(A union B)}. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>List the cards in {m:A} and in {m:B}. Which cards are in both?</li><li>{m:A}: 5, 10, 15, 20, 25, 30. {m:B}: 23 to 30. Count each card once.</li></ol>
+      <ul class="wrong">
+        <li data-if="12/30;6/15">That is the right value, but the fraction can be simplified.</li>
+        <li data-if="14/30;7/15">That counts 25 and 30 twice. They are in both events, but each is one card.</li>
+        <li data-if="2/30;1/15">That is {m:P(A intersect B)}, the cards in both. {m:A union B} is the cards in at least one.</li>
+      </ul>
+      <div class="solution"><p>{m:A} has 6 cards and {m:B} has 8 (23 to 30). Two cards, 25 and 30, are in both. So {m:A union B} has {m:6+8-2=12} cards, and {m:P(A union B)=frac(12, 30)=frac(2, 5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which region of a Venn diagram is {m:A' intersect B}?</p>
+      <ul class="options">
+        <li data-correct>Inside circle B but outside circle A</li>
+        <li data-why="That is A intersect B prime: in A but not in B.">Inside circle A but outside circle B</li>
+        <li data-why="That is A prime intersect B prime: not in A and not in B.">Outside both circles</li>
+      </ul>
+      <ol class="ladder"><li>{m:A'} means &ldquo;not in {m:A}&rdquo;.</li><li>The outcome must be in {m:B} and not in {m:A}.</li></ol>
+      <div class="solution"><p>{m:A' intersect B} is in {m:B} and not in {m:A}: the &ldquo;{m:B} only&rdquo; region.</p></div>
+    </div>
+    <div class="q" data-answers="0.36" data-mode="value">
+      <p class="qtext">Events {m:A} and {m:B} have {m:P(A union B)=0.64}. Find {m:P(A' intersect B')}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Which region is {m:A' intersect B'}: not in {m:A} and not in {m:B}?</li><li>It is outside both circles, the complement of {m:A union B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.64">That is {m:P(A union B)}, inside the circles. {m:A' intersect B'} is outside both.</li>
+      </ul>
+      <div class="solution"><p>{m:A' intersect B'} is {m:(A union B)'}, so {m:P(A' intersect B')=1-0.64=0.36}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student is picked at random. {m:A} is &ldquo;studies French&rdquo; and {m:B} is &ldquo;studies Spanish&rdquo;. What does {m:A intersect B'} mean?</p>
+      <ul class="options">
+        <li data-correct>The student studies French but not Spanish</li>
+        <li data-why="That would be A union B prime. The sign here is intersection, which means and.">The student studies French or does not study Spanish</li>
+        <li data-why="That is A prime intersect B prime. A intersect B prime is in A.">The student studies neither language</li>
+      </ul>
+      <ol class="ladder"><li>{m:intersect} means &ldquo;and&rdquo;; the prime means &ldquo;not&rdquo;.</li><li>Read it as &ldquo;{m:A} and not {m:B}&rdquo;.</li></ol>
+      <div class="solution"><p>{m:A intersect B'} is &ldquo;{m:A} and not {m:B}&rdquo;: studies French and does not study Spanish.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The addition rule</h2>
+    <p><b>An example first.</b> Go back to the 20 cards. {m:P(A)=frac(5, 20)} and {m:P(B)=frac(6, 20)}. Adding them gives {m:frac(11, 20)}, but only 9 cards are in {m:A union B}. The cards 16 and 20 are in both events, so the sum counts them twice. Take them away once:</p>
+    <p>{m:frac(5, 20)+frac(6, 20)-frac(2, 20)=frac(9, 20)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for any two events {m:A} and {m:B},</p>
+      <p>{m:P(A union B)=P(A)+P(B)-P(A intersect B)}.</p>
+      <ul class="tick">
+        <li>{m:P(A)+P(B)} counts the overlap twice, so take it away once.</li>
+        <li>The rule links four probabilities. Given any three, you can find the fourth.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: or, and neither</h3>
+      <p>{m:P(A)=0.45}, {m:P(B)=0.3} and {m:P(A intersect B)=0.12}. Find {m:P(A union B)} and the probability that neither event happens.</p>
+      <ol class="steps"><li>{m:P(A union B)=0.45+0.3-0.12}.</li><li>{m:0.45+0.3=0.75}, and {m:0.75-0.12=0.63}.</li><li>Neither is outside both circles: {m:1-0.63=0.37}.</li></ol>
+      <p>So {m:P(A union B)=0.63} and {m:P(A' intersect B')=0.37}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the overlap from the other three</h3>
+      <p>{m:P(A)=0.55}, {m:P(B)=0.35} and {m:P(A union B)=0.74}. Find {m:P(A intersect B)}, then fill in the Venn diagram.</p>
+      <ol class="steps"><li>Put the numbers into the rule: {m:0.74=0.55+0.35-P(A intersect B)}.</li><li>{m:0.55+0.35=0.9}, so {m:P(A intersect B)=0.9-0.74=0.16}.</li><li>{m:A} only: {m:0.55-0.16=0.39}. {m:B} only: {m:0.35-0.16=0.19}.</li><li>Outside both: {m:1-0.74=0.26}.</li></ol>
+    </div>
+    <figure class="figure-lg">{fig:probability-laws-addition}<figcaption>The Venn diagram from the second worked example. The three regions inside the circles add up to 0.74.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:P(C)=0.46}, {m:P(D)=0.29} and {m:P(C intersect D)=0.17}. Find {m:P(C union D)} and {m:P(C' intersect D')}.</p>
+      <ol class="steps"><li>{m:P(C union D)=0.46+0.29-0.17=}<span class="blank" data-answers="0.58">___</span>.</li><li>Outside both circles: {m:P(C' intersect D')=}<span class="blank" data-answers="0.42">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.46+0.29=0.75} and {m:0.75-0.17=0.58}. Then {m:1-0.58=0.42}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the addition rule</h2>
+    <div class="q" data-answers="0.68" data-mode="value">
+      <p class="qtext">{m:P(A)=0.5}, {m:P(B)=0.36} and {m:P(A intersect B)=0.18}. Find {m:P(A union B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:P(A union B)=P(A)+P(B)-P(A intersect B)}.</li><li>{m:0.5+0.36=0.86}. Now take away the overlap once.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.86">That is {m:P(A)+P(B)}, which counts the overlap twice. Take away {m:P(A intersect B)} once.</li>
+        <li data-if="1.04">You added the overlap. It is already counted twice in {m:P(A)+P(B)}, so take it away.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A union B)=0.5+0.36-0.18=0.68}.</p></div>
+    </div>
+    <div class="q" data-answers="0.27" data-mode="value">
+      <p class="qtext">{m:P(A)=0.7}, {m:P(B)=0.42} and {m:P(A union B)=0.85}. Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Write the addition rule with the numbers in: {m:0.85=0.7+0.42-P(A intersect B)}.</li><li>{m:0.7+0.42=1.12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.12">That is {m:P(A)+P(B)}, which is more than 1, so it cannot be a probability. Take away {m:P(A union B)}.</li>
+        <li data-if="0.15">That is {m:0.85-0.7}, the &ldquo;{m:B} only&rdquo; region. The overlap is {m:P(B)} minus that.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=0.7+0.42-0.85=1.12-0.85=0.27}.</p></div>
+    </div>
+    <div class="q" data-answers="0.43" data-mode="value">
+      <p class="qtext">At a school fair, a game&rsquo;s rules say that a ticket wins a sweet with probability 0.34, wins a toy with probability 0.15, and wins both with probability 0.06. Find the probability that a ticket wins at least one prize. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;At least one prize&rdquo; is &ldquo;sweet or toy or both&rdquo;: a union.</li><li>{m:0.34+0.15-0.06}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.49">That is {m:0.34+0.15}, which counts the tickets that win both twice. Take away 0.06.</li>
+        <li data-if="0.37">You took the overlap away twice. Take it away once.</li>
+      </ul>
+      <div class="solution"><p>{m:0.34+0.15-0.06=0.43}.</p></div>
+    </div>
+    <div class="q" data-answers="0.54" data-mode="value">
+      <p class="qtext">{m:P(A union B)=0.81}, {m:P(A)=0.47} and {m:P(A intersect B)=0.2}. Find {m:P(B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:0.81=0.47+P(B)-0.2}.</li><li>{m:0.47-0.2=0.27}, so {m:0.81=P(B)+0.27}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.34">That is {m:0.81-0.47}, the &ldquo;{m:B} only&rdquo; region. Add the overlap to get all of {m:B}.</li>
+        <li data-if="0.14">You took the overlap away instead of adding it back. {m:P(B)=0.81-0.47+0.2}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(B)=0.81-0.47+0.2=0.54}. Check: {m:0.47+0.54-0.2=0.81}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A Venn diagram has 0.2 in {m:A} only, 0.1 in the overlap and 0.3 in {m:B} only. Sam works out {m:P(A)+P(B)=0.3+0.4=0.7} and calls it {m:P(A union B)}. Which part has Sam counted twice?</p>
+      <ul class="options">
+        <li data-correct>The overlap, with probability 0.1</li>
+        <li data-why="A only is inside circle A but not circle B, so P(A) counts it and P(B) does not: it is counted once.">The region A only, with probability 0.2</li>
+        <li data-why="Outside both circles is in neither P(A) nor P(B), so it is not counted at all.">The region outside both circles</li>
+      </ul>
+      <ol class="ladder"><li>Which regions make up {m:P(A)}? Which make up {m:P(B)}?</li><li>Which region is in both lists?</li></ol>
+      <div class="solution"><p>{m:P(A)=0.2+0.1} and {m:P(B)=0.1+0.3}, so the overlap, 0.1, is in both. The right value is {m:P(A union B)=0.7-0.1=0.6}.</p></div>
+    </div>
+    <div class="q" data-answers="29/40" data-mode="exact">
+      <p class="qtext">Of 80 visitors to a museum, 46 visit the caf&eacute;, 29 visit the shop and 17 visit both. One visitor is chosen at random. Find the probability that they visit the caf&eacute; or the shop or both. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Count the visitors in the union: {m:46+29-17}.</li><li>Divide by the 80 visitors, then simplify.</li></ol>
+      <ul class="wrong">
+        <li data-if="58/80">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 2.</li>
+        <li data-if="75/80;15/16">That counts the 17 who visit both twice. Take them away once.</li>
+      </ul>
+      <div class="solution"><p>{m:46+29-17=58} visitors go to at least one, so the probability is {m:frac(58, 80)=frac(29, 40)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Mutually exclusive events</h2>
+    <p><b>An example first.</b> With the 20 cards, let {m:A} be &ldquo;a multiple of 4&rdquo; again and let {m:E} be &ldquo;an odd number&rdquo;. Every multiple of 4 is even, so no card is in both. The overlap is empty, and {m:P(A intersect E)=0}.</p>
+    <figure class="figure-lg">{fig:probability-laws-exclusive}<figcaption>No card is a multiple of 4 and odd, so the overlap holds 0 cards.</figcaption></figure>
+    <p>Two events that cannot both happen are called <em>mutually exclusive</em>. With nothing in the overlap, the addition rule has nothing to take away: {m:P(A union E)=frac(5, 20)+frac(10, 20)=frac(15, 20)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:A} and {m:B} are mutually exclusive when they cannot both happen. Then</p>
+      <p>{m:P(A intersect B)=0} and {m:P(A union B)=P(A)+P(B)}.</p>
+      <ul class="tick">
+        <li>To test whether two events are mutually exclusive, find {m:P(A intersect B)} and see whether it is 0.</li>
+        <li>For three or more events, where no two can happen together, add all their probabilities.</li>
+        <li>{m:A} and {m:A'} are always mutually exclusive, and {m:P(A)+P(A')=1}.</li>
+        <li>Two events with {m:P(A)+P(B)>1} can never be mutually exclusive, because a probability is never more than 1.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using exclusive events</h3>
+      <p>{m:A} and {m:B} are mutually exclusive, with {m:P(A)=0.22} and {m:P(B)=0.47}. Find {m:P(A union B)} and {m:P(A' intersect B')}.</p>
+      <ol class="steps"><li>They cannot both happen, so {m:P(A union B)=0.22+0.47=0.69}.</li><li>Outside both circles: {m:1-0.69=0.31}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: testing for exclusive events</h3>
+      <p>{m:P(C)=0.48}, {m:P(D)=0.37} and {m:P(C union D)=0.71}. Are {m:C} and {m:D} mutually exclusive?</p>
+      <ol class="steps"><li>From the addition rule, {m:P(C intersect D)=0.48+0.37-0.71}.</li><li>{m:0.48+0.37=0.85}, so {m:P(C intersect D)=0.85-0.71=0.14}.</li><li>{m:P(C intersect D)} is not 0, so {m:C} and {m:D} can happen together.</li></ol>
+      <p>So {m:C} and {m:D} are not mutually exclusive.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:P(E)=0.17}, {m:P(G)=0.56} and {m:P(E union G)=0.73}. Are {m:E} and {m:G} mutually exclusive?</p>
+      <ol class="steps"><li>{m:P(E intersect G)=0.17+0.56-0.73=}<span class="blank" data-answers="0">___</span>.</li><li>So {m:E} and {m:G} <span class="blank" data-answers="are">___</span> mutually exclusive (type are or are not).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.17+0.56=0.73}, so the overlap is {m:0.73-0.73=0}. The events cannot both happen: they are mutually exclusive.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mutually exclusive events</h2>
+    <div class="q" data-answers="0.77" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are mutually exclusive, with {m:P(A)=0.31} and {m:P(B)=0.46}. Find {m:P(A union B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Mutually exclusive means the overlap is 0.</li><li>So {m:P(A union B)=P(A)+P(B)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1426">You multiplied. For mutually exclusive events, &ldquo;or&rdquo; means add.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A union B)=0.31+0.46=0.77}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:P(A)=0.38}, {m:P(B)=0.27} and {m:P(A union B)=0.57}. Are {m:A} and {m:B} mutually exclusive?</p>
+      <ul class="options">
+        <li data-correct>No: the overlap has probability 0.08, not 0</li>
+        <li data-why="P(A or B) being less than 1 says nothing about the overlap. Work out P(A and B) from the addition rule.">Yes: P(A or B) is less than 1</li>
+        <li data-why="Many events that can happen together have probabilities adding to less than 1. Find the overlap.">Yes: P(A) + P(B) is less than 1</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:P(A intersect B)} with the addition rule.</li><li>{m:0.38+0.27=0.65}. Compare that with 0.57.</li></ol>
+      <div class="solution"><p>{m:P(A intersect B)=0.38+0.27-0.57=0.08}. That is not 0, so the events can happen together: they are not mutually exclusive.</p></div>
+    </div>
+    <div class="q" data-answers="0.32" data-mode="value">
+      <p class="qtext">Events {m:A}, {m:B} and {m:C} are mutually exclusive: no two can happen together. {m:P(A)=0.2}, {m:P(B)=0.35} and {m:P(C)=0.13}. Find the probability that none of the three happens. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>No two overlap, so the probability that one of them happens is {m:0.2+0.35+0.13}.</li><li>&ldquo;None&rdquo; is everything else.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.68">That is the probability that one of the three happens. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:0.2+0.35+0.13=0.68}, so the probability of none is {m:1-0.68=0.32}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">One card is taken at random from a standard pack of 52. Which two events are mutually exclusive?</p>
+      <ul class="options">
+        <li data-correct>The card is a club, and the card is red</li>
+        <li data-why="The king of hearts is both a king and a heart, so these can happen together.">The card is a king, and the card is a heart</li>
+        <li data-why="The jack, queen and king of hearts and of diamonds are red picture cards, so these can happen together.">The card is red, and the card is a jack, queen or king</li>
+      </ul>
+      <ol class="ladder"><li>For each pair, look for one card that is in both events.</li><li>What colour are the clubs?</li></ol>
+      <div class="solution"><p>Clubs are black, so no club is red: those two events cannot both happen. The king of hearts is in both of the second pair, and a red jack is in both of the third.</p></div>
+    </div>
+    <div class="q" data-answers="0.35" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are mutually exclusive, with {m:P(A)=0.26} and {m:P(A union B)=0.61}. Find {m:P(B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>For mutually exclusive events, {m:P(A union B)=P(A)+P(B)}.</li><li>So {m:0.61=0.26+P(B)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.87">You added 0.26 to 0.61. Take it away: {m:P(B)=0.61-0.26}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(B)=0.61-0.26=0.35}.</p></div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="exact">
+      <p class="qtext">In a class of 28 students, 9 walk to school and 12 come by bus. No student does both. One student is chosen at random. Find the probability that the student neither walks nor comes by bus. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>No student does both, so {m:9+12} students walk or come by bus.</li><li>How many are left out of 28?</li></ol>
+      <ul class="wrong">
+        <li data-if="7/28">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 7.</li>
+        <li data-if="3/4;21/28">That is the probability that the student walks or comes by bus. You want the rest.</li>
+      </ul>
+      <div class="solution"><p>{m:9+12=21} students walk or come by bus, so {m:28-21=7} do neither. The probability is {m:frac(7, 28)=frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:P(A)=0.6} and {m:P(B)=0.5}. Can {m:A} and {m:B} be mutually exclusive?</p>
+      <ul class="options">
+        <li data-correct>No: then P(A or B) would be 1.1, which is more than 1</li>
+        <li data-why="Any events can only be mutually exclusive if their probabilities add up to at most 1. Here they add up to 1.1.">Yes: any two events can be mutually exclusive</li>
+        <li data-why="Mutually exclusive events need not have probabilities adding to exactly 1. The problem is that 1.1 is more than 1.">No: their probabilities do not add up to exactly 1</li>
+      </ul>
+      <ol class="ladder"><li>If they were mutually exclusive, what would {m:P(A union B)} be?</li><li>Can a probability be more than 1?</li></ol>
+      <div class="solution"><p>If they were mutually exclusive, {m:P(A union B)=0.6+0.5=1.1}. No probability is more than 1, so they must overlap: at least {m:1.1-1=0.1} of the probability is in both.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Independent events</h2>
+    <p>Two events are <em>independent</em> when one happening does not change the probability of the other.</p>
+    <p><b>An example first.</b> Go back to the 20 cards, and {m:A}, &ldquo;a multiple of 4&rdquo;. {m:P(A)=frac(5, 20)=frac(1, 4)}. Now let {m:D} be &ldquo;at most 8&rdquo;: the cards 1 to 8. Among those 8 cards, the multiples of 4 are 4 and 8, which is 2 out of 8, or {m:frac(1, 4)}. Knowing {m:D} happened leaves the chance of {m:A} at {m:frac(1, 4)}, so {m:A} and {m:D} are independent. And {m:P(A intersect D)=frac(2, 20)=frac(1, 10)}, which is the same as {m:P(A)*P(D)=frac(1, 4)*frac(8, 20)=frac(1, 10)}.</p>
+    <p>Compare {m:B}, &ldquo;more than 14&rdquo;. Among those 6 cards, the multiples of 4 are 16 and 20: 2 out of 6, or {m:frac(1, 3)}. Knowing {m:B} happened changes the chance of {m:A} from {m:frac(1, 4)} to {m:frac(1, 3)}, so {m:A} and {m:B} are not independent. Here {m:P(A intersect B)=frac(2, 20)=0.1}, but {m:P(A)*P(B)=0.25*0.3=0.075}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:A} and {m:B} are independent when one happening does not change the probability of the other. Then</p>
+      <p>{m:P(A intersect B)=P(A)*P(B)}.</p>
+      <ul class="tick">
+        <li><b>The test:</b> work out {m:P(A)*P(B)} and compare it with {m:P(A intersect B)}. If they are equal, the events are independent. If not, they are not.</li>
+        <li>If {m:A} and {m:B} are independent, so are {m:A} and {m:B'}, {m:A'} and {m:B}, and {m:A'} and {m:B'}. For example {m:P(A intersect B')=P(A)*P(B')}. Why it works, at the end of the page, shows why.</li>
+        <li>For three or more independent events, multiply all their probabilities.</li>
+        <li>Mutually exclusive is not the same as independent. If {m:P(A)} and {m:P(B)} are both more than 0, mutually exclusive events are never independent: {m:P(A intersect B)=0}, but {m:P(A)*P(B)} is not 0.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: and, then or</h3>
+      <p>{m:A} and {m:B} are independent, with {m:P(A)=0.6} and {m:P(B)=0.15}. Find {m:P(A intersect B)} and {m:P(A union B)}.</p>
+      <ol class="steps"><li>Independent, so {m:P(A intersect B)=0.6*0.15=0.09}.</li><li>The addition rule: {m:P(A union B)=0.6+0.15-0.09}.</li><li>{m:0.6+0.15=0.75}, and {m:0.75-0.09=0.66}.</li></ol>
+      <p>So {m:P(A intersect B)=0.09} and {m:P(A union B)=0.66}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: testing for independence</h3>
+      <p>(a) {m:P(C)=0.45}, {m:P(D)=0.4} and {m:P(C intersect D)=0.18}. (b) {m:P(E)=0.3}, {m:P(G)=0.5} and {m:P(E union G)=0.7}. In each case, are the two events independent?</p>
+      <ol class="steps"><li>(a) {m:P(C)*P(D)=0.45*0.4=0.18}, which equals {m:P(C intersect D)}. So {m:C} and {m:D} are independent.</li><li>(b) First find the overlap: {m:P(E intersect G)=0.3+0.5-0.7=0.1}.</li><li>{m:P(E)*P(G)=0.3*0.5=0.15}, which is not 0.1. So {m:E} and {m:G} are not independent.</li></ol>
+    </div>
+    <p><b>Independence in a model.</b> When a model treats two events as independent, that is an assumption. Ask whether one thing could affect both events at once. Two friends who travel to school together are likely to be late on the same mornings, because the same traffic holds them both up. Treating &ldquo;the first friend is late&rdquo; and &ldquo;the second friend is late&rdquo; as independent would give the wrong probability that both are late.</p>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:J} and {m:K} are independent, with {m:P(J)=0.7} and {m:P(K)=0.2}. Find {m:P(J intersect K)} and {m:P(J intersect K')}.</p>
+      <ol class="steps"><li>{m:P(J intersect K)=0.7*0.2=}<span class="blank" data-answers="0.14">___</span>.</li><li>{m:J} and {m:K'} are independent too. {m:P(K')=}<span class="blank" data-answers="0.8">___</span>, so {m:P(J intersect K')=}<span class="blank" data-answers="0.56">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.7*0.2=0.14}. {m:P(K')=1-0.2=0.8}, and {m:0.7*0.8=0.56}. Check: {m:0.14+0.56=0.7}, which is {m:P(J)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: independent events</h2>
+    <div class="q" data-answers="0.21" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.35} and {m:P(B)=0.6}. Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>For independent events, &ldquo;and&rdquo; means multiply.</li><li>{m:0.35*0.6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.95">You added. For independent events, {m:P(A intersect B)=P(A)*P(B)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=0.35*0.6=0.21}.</p></div>
+    </div>
+    <div class="q" data-answers="0.62" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.5} and {m:P(B)=0.24}. Find {m:P(A union B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>First find the overlap: {m:P(A intersect B)=0.5*0.24}.</li><li>Then use the addition rule.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.74">That is {m:P(A)+P(B)}. The events are independent, not mutually exclusive, so take away the overlap {m:0.5*0.24=0.12}.</li>
+        <li data-if="0.12">That is {m:P(A intersect B)}. The question asks for {m:P(A union B)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=0.5*0.24=0.12}, so {m:P(A union B)=0.5+0.24-0.12=0.62}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:P(A)=0.3}, {m:P(B)=0.7} and {m:P(A intersect B)=0.24}. Are {m:A} and {m:B} independent?</p>
+      <ul class="options">
+        <li data-correct>No: 0.3 times 0.7 is 0.21, which is not 0.24</li>
+        <li data-why="The test is a product, not a sum. P(A) + P(B) = 1 says nothing about independence.">Yes: P(A) + P(B) is 1</li>
+        <li data-why="An overlap that is not 0 shows they are not mutually exclusive. Independence needs the overlap to equal P(A) times P(B).">Yes: P(A and B) is not 0</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:P(A)*P(B)}.</li><li>Compare it with {m:P(A intersect B)=0.24}.</li></ol>
+      <div class="solution"><p>{m:P(A)*P(B)=0.3*0.7=0.21}, but {m:P(A intersect B)=0.24}. They are not equal, so {m:A} and {m:B} are not independent.</p></div>
+    </div>
+    <div class="q" data-answers="0.45" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.8} and {m:P(A intersect B)=0.36}. Find {m:P(B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Independent: {m:0.36=0.8*P(B)}.</li><li>Divide 0.36 by 0.8.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.288">You multiplied 0.36 by 0.8. Divide instead: {m:P(B)=frac(0.36, 0.8)}.</li>
+        <li data-if="0.44">That is {m:0.8-0.36}. For independent events the overlap is a product, so divide.</li>
+      </ul>
+      <div class="solution"><p>{m:P(B)=frac(0.36, 0.8)=0.45}. Check: {m:0.8*0.45=0.36}.</p></div>
+    </div>
+    <div class="q" data-answers="0.3" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.25} and {m:P(B)=0.6}. Find {m:P(A' intersect B')}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:A'} and {m:B'} are independent too.</li><li>{m:P(A')=0.75} and {m:P(B')=0.4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.15">That is {m:P(A intersect B)}, both events happening. You want neither.</li>
+        <li data-if="0.85">That is {m:1-0.25*0.6}, the probability that not both happen. Neither is {m:P(A')*P(B')}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A' intersect B')=0.75*0.4=0.3}. Check with the addition rule: {m:P(A union B)=0.25+0.6-0.15=0.7}, and {m:1-0.7=0.3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:A} and {m:B} are mutually exclusive, with {m:P(A)=0.3} and {m:P(B)=0.4}. Are they independent?</p>
+      <ul class="options">
+        <li data-correct>No: P(A and B) is 0, but P(A) times P(B) is 0.12</li>
+        <li data-why="Mutually exclusive events with probabilities above 0 are never independent: if one happens, the other cannot.">Yes: mutually exclusive events are always independent</li>
+        <li data-why="You can tell. Mutually exclusive means P(A and B) = 0. Compare that with P(A) times P(B).">There is not enough information to tell</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:P(A intersect B)} for mutually exclusive events?</li><li>Work out {m:0.3*0.4} and compare.</li></ol>
+      <div class="solution"><p>{m:P(A intersect B)=0}, but {m:P(A)*P(B)=0.3*0.4=0.12}. Not equal, so not independent. If {m:A} happens, {m:B} cannot: one event changes the other&rsquo;s probability to 0.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A fair dice is rolled once. {m:E} is &ldquo;the score is even&rdquo; and {m:G} is &ldquo;the score is at most 2&rdquo;. Are {m:E} and {m:G} independent?</p>
+      <ul class="options">
+        <li data-correct>Yes: P(E and G) is 1/6, which equals 1/2 times 1/3</li>
+        <li data-why="They can both happen (a score of 2), so they are not mutually exclusive. But that does not stop them being independent: check the product.">No: they can both happen, so they are not independent</li>
+        <li data-why="One roll can still give independent events. Compare P(E and G) with P(E) times P(G).">No: events on the same roll are never independent</li>
+      </ul>
+      <ol class="ladder"><li>{m:P(E)=frac(3, 6)} and {m:P(G)=frac(2, 6)}. Which score is in both?</li><li>Only 2 is even and at most 2.</li></ol>
+      <div class="solution"><p>{m:P(E intersect G)=frac(1, 6)} (the score 2), and {m:P(E)*P(G)=frac(1, 2)*frac(1, 3)=frac(1, 6)}. They are equal, so {m:E} and {m:G} are independent.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A model says that a train is late with probability 0.1, that its connecting bus is late with probability 0.2, and that the two are independent. Which is the best reason to doubt the model?</p>
+      <ul class="options">
+        <li data-correct>On a day of snow or heavy traffic, both could be late together</li>
+        <li data-why="Two independent events need not have probabilities adding up to 1. That is true of an event and its complement.">The two probabilities do not add up to 1</li>
+        <li data-why="Being run by different companies is a reason the two might be independent, not a reason to doubt it.">The train and the bus are run by different companies</li>
+      </ul>
+      <ol class="ladder"><li>Independence fails when one thing can affect both events.</li><li>What could make a train and a bus late on the same day?</li></ol>
+      <div class="solution"><p>Bad weather or heavy traffic can delay both, so a late train makes a late bus more likely. The events may not be independent, and the model would get the probability that both are late wrong.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Two-way tables and testing independence</h2>
+    <p>A <em>two-way table</em> counts every member of a group by two features. For a member chosen at random, each probability is a count divided by the total. Then the test from lesson 4 works on the table: compare {m:P(A intersect B)} with {m:P(A)*P(B)}.</p>
+    <p><b>An example first.</b> In a year group of 120 students, 45 study history ({m:H}) and 40 walk to school ({m:W}). 15 do both. One student is chosen at random.</p>
+    <div class="data-region" role="region" aria-label="History and walking to school, 120 students" tabindex="0">
+    <table class="data-table">
+      <caption>History and walking to school, 120 students</caption>
+      <thead><tr><th scope="col">Student</th><th scope="col">Walks (W)</th><th scope="col">Does not walk</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">History (H)</th><td>15</td><td>30</td><td>45</td></tr>
+        <tr><th scope="row">No history</th><td>25</td><td>50</td><td>75</td></tr>
+        <tr><th scope="row">Total</th><td>40</td><td>80</td><td>120</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>{m:P(H)=frac(45, 120)=frac(3, 8)} and {m:P(W)=frac(40, 120)=frac(1, 3)}, so {m:P(H)*P(W)=frac(3, 24)=frac(1, 8)}. And {m:P(H intersect W)=frac(15, 120)=frac(1, 8)}. They are equal, so for a student chosen at random from this year group, {m:H} and {m:W} are independent.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to test for independence with a two-way table,</p>
+      <ul class="tick">
+        <li>find {m:P(A)} and {m:P(B)} from the row and column totals, and {m:P(A intersect B)} from the cell where they meet;</li>
+        <li>compare {m:P(A intersect B)} with {m:P(A)*P(B)}, and say what the answer means in the context.</li>
+      </ul>
+      <p>A Venn diagram of counts works the same way: divide each count by the total.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: frost and sunshine at Oxford</h3>
+      <p>This uses <a href="data-set.html">the practice data set</a>: monthly weather at Oxford, 1991 to 2020, which is 360 months. The column airfrost_days is the number of days of air frost in the month, and sun_hours is the total hours of sunshine in the month. One of the 360 months is chosen at random. {m:F} is &ldquo;at least one day of air frost&rdquo; and {m:S} is &ldquo;more than 100 hours of sunshine&rdquo;. Are {m:F} and {m:S} independent?</p>
+      <div class="data-region" role="region" aria-label="Frost and sunshine at Oxford, 360 months" tabindex="0">
+      <table class="data-table">
+        <caption>Frost and sunshine at Oxford, 360 months</caption>
+        <thead><tr><th scope="col">Month</th><th scope="col">Sunshine over 100 hours (S)</th><th scope="col">100 hours or less</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Air frost (F)</th><td>53</td><td>111</td><td>164</td></tr>
+          <tr><th scope="row">No air frost</th><td>177</td><td>19</td><td>196</td></tr>
+          <tr><th scope="row">Total</th><td>230</td><td>130</td><td>360</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ol class="steps"><li>{m:P(F)=frac(164, 360)} and {m:P(S)=frac(230, 360)}, so {m:P(F)*P(S)=0.291} to 3 significant figures.</li><li>{m:P(F intersect S)=frac(53, 360)}, which is 0.147 to 3 significant figures.</li><li>0.147 is far from 0.291, so {m:F} and {m:S} are not independent.</li></ol>
+      <p>In context: months with frost are mostly winter months, which have little sunshine. So a frosty month is less likely to be a sunny one.</p>
+    </div>
+    <p><b>A group or a sample?</b> Here the question is about a month chosen at random from these 360 months, so the probabilities are exact and the test gives a clear answer. If the 360 months were treated as a sample, to judge the weather at Oxford in general, a small difference between the two numbers could come from chance alone. Deciding how big a difference matters is not part of this page.</p>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>At a concert, 300 people are counted. 180 buy a programme ({m:G}), 90 arrive by train ({m:V}), and 54 do both. One person is chosen at random. Are {m:G} and {m:V} independent?</p>
+      <ol class="steps"><li>{m:P(G)=frac(180, 300)=}<span class="blank" data-answers="0.6">___</span> and {m:P(V)=frac(90, 300)=}<span class="blank" data-answers="0.3">___</span>.</li><li>Multiply them: {m:P(G)*P(V)=}<span class="blank" data-answers="0.18">___</span>.</li><li>Compare with {m:P(G intersect V)=frac(54, 300)}. The events <span class="blank" data-answers="are">___</span> independent (type are or are not).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(G)=0.6}, {m:P(V)=0.3}, and {m:0.6*0.3=0.18}. {m:frac(54, 300)=0.18} too. They are equal, so the events are independent.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two-way tables</h2>
+    <p>The first two questions use this table of a club&rsquo;s 160 members. {m:L} is &ldquo;left-handed&rdquo; and {m:T} is &ldquo;plays tennis&rdquo;. One member is chosen at random.</p>
+    <div class="data-region" role="region" aria-label="A club's 160 members by hand and tennis" tabindex="0">
+    <table class="data-table">
+      <caption>A club&rsquo;s 160 members by hand and tennis</caption>
+      <thead><tr><th scope="col">Member</th><th scope="col">Plays tennis (T)</th><th scope="col">No tennis</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Left-handed (L)</th><td>6</td><td>14</td><td>20</td></tr>
+        <tr><th scope="row">Right-handed</th><td>34</td><td>106</td><td>140</td></tr>
+        <tr><th scope="row">Total</th><td>40</td><td>120</td><td>160</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-answers="3/80" data-mode="exact">
+      <p class="qtext">Find {m:P(L intersect T)} for the club member. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>{m:L intersect T} is the cell where the left-handed row meets the tennis column.</li><li>Divide that count by the total number of members.</li></ol>
+      <ul class="wrong">
+        <li data-if="6/160">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 2.</li>
+        <li data-if="1/32;5/160">That is {m:P(L)*P(T)}, what the overlap would be if the events were independent. Read the overlap from the table.</li>
+      </ul>
+      <div class="solution"><p>6 members are left-handed and play tennis, so {m:P(L intersect T)=frac(6, 160)=frac(3, 80)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For the club member chosen at random, are {m:L} and {m:T} independent?</p>
+      <ul class="options">
+        <li data-correct>No: P(L) times P(T) is 1/32, which is not 3/80</li>
+        <li data-why="Events that can both happen can still fail to be independent. Compare P(L and T) with P(L) times P(T).">Yes: a member can be left-handed and play tennis</li>
+        <li data-why="Independent events can have different probabilities. The test compares P(L and T) with the product.">No: P(L) and P(T) are different</li>
+      </ul>
+      <ol class="ladder"><li>{m:P(L)=frac(20, 160)} and {m:P(T)=frac(40, 160)}.</li><li>Multiply them, and compare with {m:P(L intersect T)}.</li></ol>
+      <div class="solution"><p>{m:P(L)*P(T)=frac(1, 8)*frac(1, 4)=frac(1, 32)}, and {m:P(L intersect T)=frac(3, 80)}. As decimals these are 0.03125 and 0.0375: not equal, so {m:L} and {m:T} are not independent.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">In a group of 250 people, 100 have property {m:A} and 75 have property {m:B}. For a person chosen at random, {m:A} and {m:B} are independent. How many people have both properties? Give your answer as a whole number.</p>
+      <ol class="ladder"><li>{m:P(A)=frac(100, 250)} and {m:P(B)=frac(75, 250)}.</li><li>Independent: {m:P(A intersect B)=P(A)*P(B)}. Multiply that by 250 to get a count.</li></ol>
+      <ul class="wrong">
+        <li data-if="175">That is {m:100+75}. Find the probability of both, {m:0.4*0.3}, then multiply by 250.</li>
+        <li data-if="0.12">That is the probability of both. The question asks how many people: multiply by 250.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A)=0.4} and {m:P(B)=0.3}, so {m:P(A intersect B)=0.12}. The number with both is {m:0.12*250=30}.</p></div>
+    </div>
+    <p>The next two questions use <a href="data-set.html">the practice data set</a>: monthly weather at Lerwick, 1991 to 2020, which is 360 months. rain_mm is the total rainfall in the month, in millimetres, and sun_hours is the total hours of sunshine in the month. One of the 360 months is chosen at random. {m:R} is &ldquo;more than 100 millimetres of rain&rdquo; and {m:U} is &ldquo;more than 150 hours of sunshine&rdquo;.</p>
+    <div class="data-region" role="region" aria-label="Rain and sunshine at Lerwick, 360 months" tabindex="0">
+    <table class="data-table">
+      <caption>Rain and sunshine at Lerwick, 360 months</caption>
+      <thead><tr><th scope="col">Month</th><th scope="col">Sunshine over 150 hours (U)</th><th scope="col">150 hours or less</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Rain over 100 mm (R)</th><td>6</td><td>171</td><td>177</td></tr>
+        <tr><th scope="row">100 mm or less</th><td>48</td><td>135</td><td>183</td></tr>
+        <tr><th scope="row">Total</th><td>54</td><td>306</td><td>360</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-answers="1/60" data-mode="exact">
+      <p class="qtext">Find {m:P(R intersect U)} for the Lerwick month. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Read the count where the rain row meets the sunshine column.</li><li>Divide by 360, then simplify.</li></ol>
+      <ul class="wrong">
+        <li data-if="6/360;3/180;2/120">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 6.</li>
+        <li data-if="6/177;2/59">That divides by the 177 rainy months. A month is chosen from all 360.</li>
+      </ul>
+      <div class="solution"><p>6 months had both, so {m:P(R intersect U)=frac(6, 360)=frac(1, 60)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For the Lerwick month chosen at random, are {m:R} and {m:U} independent?</p>
+      <ul class="options">
+        <li data-correct>No: P(R) times P(U) is 0.07375, far more than P(R and U), which is about 0.017</li>
+        <li data-why="P(R) and P(U) do not need to add up to 1. The test compares P(R and U) with P(R) times P(U).">Yes: P(R) and P(U) add up to less than 1</li>
+        <li data-why="Only 6 months had both, but that is the point: independence would give far more. Compare the product with P(R and U).">Yes: very few months had both</li>
+      </ul>
+      <ol class="ladder"><li>{m:P(R)=frac(177, 360)} and {m:P(U)=frac(54, 360)}. Multiply them.</li><li>Compare with {m:P(R intersect U)=frac(1, 60)}.</li></ol>
+      <div class="solution"><p>{m:P(R)*P(U)=frac(177, 360)*frac(54, 360)=0.07375}, but {m:P(R intersect U)=0.0167} to 3 significant figures. Far apart, so not independent. In context: very wet months at Lerwick are seldom very sunny ones.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The Venn diagram shows how many of 50 people are in events {m:A} and {m:B}. For a person chosen at random, are {m:A} and {m:B} independent?</p>
+      <figure class="qfig-lg">{fig:probability-laws-q-venn-counts}</figure>
+      <ul class="options">
+        <li data-correct>Yes: P(A) times P(B) equals P(A and B)</li>
+        <li data-why="The circles overlap, so the events are not mutually exclusive, but that does not decide independence. Work out the product.">No: the circles overlap</li>
+        <li data-why="Equal counts in the two only regions do not decide it. Compare P(A and B) with P(A) times P(B).">No: A only and B only hold the same number</li>
+      </ul>
+      <ol class="ladder"><li>{m:P(A)=frac(12+8, 50)} and {m:P(B)=frac(8+12, 50)}.</li><li>Multiply them, and compare with {m:P(A intersect B)=frac(8, 50)}.</li></ol>
+      <div class="solution"><p>{m:P(A)=0.4} and {m:P(B)=0.4}, so {m:P(A)*P(B)=0.16}. {m:P(A intersect B)=frac(8, 50)=0.16}. They are equal, so {m:A} and {m:B} are independent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Tree diagrams</h2>
+    <p>A tree diagram shows one stage after another. Each path through the tree is one outcome of both stages.</p>
+    <ul class="tick">
+      <li><b>Along a path, multiply.</b> When the stages are independent, the probability of a path is the product of its branches.</li>
+      <li><b>Across paths, add.</b> Two different paths cannot both happen, so they are mutually exclusive and their probabilities add.</li>
+    </ul>
+    <p>When the stages are independent, the second-stage branches show the same probabilities after every first-stage branch. Taking a counter from a bag, then putting it back before the next one, keeps the stages independent. Not putting it back changes the second stage, which is a topic for Part 2.</p>
+    <div class="key">
+      <p><b>Key idea:</b> on a tree of independent stages, the probability of a path is the product along it, and the probability of an event made of several paths is the sum of those paths.</p>
+      <p>&ldquo;At least one&rdquo; is everything except &ldquo;none&rdquo;: {m:P("at least one")=1-P("none")}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two archers</h3>
+      <p>Two archers each shoot one arrow at a target, independently. The first hits with probability 0.75 and the second with probability 0.8. Find the probability that exactly one arrow hits, and the probability that at least one hits.</p>
+      <figure class="figure-lg">{fig:probability-laws-archers}</figure>
+      <ol class="steps"><li>Exactly one hit is two paths: first hits and second misses, {m:0.75*0.2=0.15}; first misses and second hits, {m:0.25*0.8=0.2}.</li><li>The paths are mutually exclusive, so add: {m:0.15+0.2=0.35}.</li><li>At least one hit is everything except two misses: {m:1-0.25*0.2=1-0.05=0.95}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a tree and a Venn diagram agree</h3>
+      <p>{m:A} and {m:B} are independent, with {m:P(A)=0.3} and {m:P(B)=0.45}. Find the probability that exactly one of {m:A} and {m:B} happens.</p>
+      <ol class="steps"><li>Tree: {m:A} then not {m:B} is {m:0.3*0.55=0.165}; not {m:A} then {m:B} is {m:0.7*0.45=0.315}.</li><li>Add the two paths: {m:0.165+0.315=0.48}.</li><li>Check with a Venn diagram: {m:P(A intersect B)=0.3*0.45=0.135}, so {m:P(A union B)=0.3+0.45-0.135=0.615}. Exactly one is the union without the overlap: {m:0.615-0.135=0.48}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two independent events have probabilities 0.6 and 0.45. Find the probability that neither happens, and the probability that at least one happens.</p>
+      <ol class="steps"><li>Neither: {m:(1-0.6)*(1-0.45)=0.4*0.55=}<span class="blank" data-answers="0.22">___</span>.</li><li>At least one is everything except neither: <span class="blank" data-answers="0.78">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.4*0.55=0.22}, and {m:1-0.22=0.78}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tree diagrams</h2>
+    <div class="q" data-answers="0.874" data-mode="value">
+      <p class="qtext">One machine fills a bottle and a second machine fits its cap. The tree diagram shows the probabilities, and the two machines work independently. Find the probability that a bottle has no fault. Give your answer as an exact decimal. Type the number only.</p>
+      <figure class="qfig-lg">{fig:probability-laws-q-tree}</figure>
+      <ol class="ladder"><li>No fault means the filling is OK and the cap is OK: one path.</li><li>Multiply along the path.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.004">That is both faulty, {m:0.05*0.08}. No fault is the &ldquo;OK, OK&rdquo; path.</li>
+        <li data-if="1.87">You added along the path. Along a path, multiply.</li>
+      </ul>
+      <div class="solution"><p>{m:0.95*0.92=0.874}.</p></div>
+    </div>
+    <div class="q" data-answers="11/30" data-mode="exact">
+      <p class="qtext">A fair dice is rolled and a biased coin, which lands heads with probability 0.3, is spun. The two are independent. Find the probability that exactly one of &ldquo;the dice shows 6&rdquo; and &ldquo;the coin lands heads&rdquo; happens. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Two paths: a 6 and tails, or not a 6 and heads. Write 0.3 as {m:frac(3, 10)}.</li><li>{m:frac(1, 6)*frac(7, 10)+frac(5, 6)*frac(3, 10)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="22/60">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 2.</li>
+        <li data-if="1/20;3/60">That is both happening, {m:frac(1, 6)*frac(3, 10)}. Exactly one is the two paths where one happens and the other does not.</li>
+        <li data-if="7/60">That is only one of the two paths. Add the path &ldquo;not a 6, and heads&rdquo;.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 6)*frac(7, 10)=frac(7, 60)} and {m:frac(5, 6)*frac(3, 10)=frac(15, 60)}. Add: {m:frac(22, 60)=frac(11, 30)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.999" data-mode="value">
+      <p class="qtext">A building has three alarms. Each one works with probability 0.9, independently of the others. Find the probability that at least one alarm works. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;At least one works&rdquo; is everything except &ldquo;none works&rdquo;.</li><li>None works: {m:0.1*0.1*0.1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.729">That is {m:0.9^3}, all three working. At least one is {m:1-P("none")}.</li>
+        <li data-if="0.001">That is the probability that none works. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:P("none")=0.1^3=0.001}, so {m:P("at least one")=1-0.001=0.999}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Each tree below has a first stage with branches 0.3 and 0.7. Which one shows two independent stages?</p>
+      <ul class="options">
+        <li data-correct>After each first-stage branch, the second-stage branches are 0.6 and 0.4</li>
+        <li data-why="The second stage changes with the first: 0.6 and 0.4 after one branch, 0.5 and 0.5 after the other. So the stages are not independent.">After the 0.3 branch they are 0.6 and 0.4; after the 0.7 branch they are 0.5 and 0.5</li>
+        <li data-why="The branches from one point must add up to 1, and 0.6 and 0.6 add up to 1.2. This is not a probability tree at all.">After each first-stage branch, the second-stage branches are 0.6 and 0.6</li>
+      </ul>
+      <ol class="ladder"><li>Independent: the first stage does not change the probabilities of the second.</li><li>Check that the branches from each point add up to 1, too.</li></ol>
+      <div class="solution"><p>Independence means the second-stage probabilities are the same whatever happened first, so the same pair, 0.6 and 0.4, follows each first-stage branch.</p></div>
+    </div>
+    <div class="q" data-answers="0.59" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.2} and {m:P(B)=0.65}. Find the probability that exactly one of {m:A} and {m:B} happens. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Two paths: {m:A} and not {m:B}; not {m:A} and {m:B}.</li><li>{m:0.2*0.35+0.8*0.65}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.13">That is {m:P(A intersect B)}, both happening. Exactly one leaves that out.</li>
+        <li data-if="0.72">That is {m:P(A union B)}, which includes both happening. Take away {m:P(A intersect B)=0.13}.</li>
+      </ul>
+      <div class="solution"><p>{m:0.2*0.35=0.07} and {m:0.8*0.65=0.52}. Add: {m:0.07+0.52=0.59}.</p></div>
+    </div>
+    <div class="q" data-answers="12/25" data-mode="exact">
+      <p class="qtext">A bag holds 4 green and 6 yellow counters. A counter is taken at random, its colour is noted and it is put back. Then a second counter is taken at random. Find the probability that the two counters are different colours. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>The counter is put back, so the second pick is independent of the first. Two paths: green then yellow, yellow then green.</li><li>Each path is {m:frac(4, 10)*frac(6, 10)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="48/100;24/50">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 4.</li>
+        <li data-if="24/100;6/25">That is one path only. Green then yellow and yellow then green are both &ldquo;different colours&rdquo;.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(4, 10)*frac(6, 10)+frac(6, 10)*frac(4, 10)=frac(48, 100)=frac(12, 25)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Events from counts and measurements</h2>
+    <p>Many events are about a number that comes from chance: the number of goals in a match, the score on a dice, a waiting time. The two rules on this page are what make these numbers work.</p>
+    <p><b>An example first.</b> A model for the number of goals a team scores in a match gives these probabilities.</p>
+    <div class="data-region" role="region" aria-label="A model for the goals in one match" tabindex="0">
+    <table class="data-table">
+      <caption>A model for the goals in one match</caption>
+      <thead><tr><th scope="col">Goals</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4 or more</th></tr></thead>
+      <tbody><tr><th scope="row">Probability</th><td>0.25</td><td>0.35</td><td>0.22</td><td>0.12</td><td>0.06</td></tr></tbody>
+    </table>
+    </div>
+    <p>A team scores one number of goals in a match, never two different numbers. So &ldquo;0 goals&rdquo;, &ldquo;1 goal&rdquo; and so on are mutually exclusive, and the probability of &ldquo;at most 1 goal&rdquo; is {m:0.25+0.35=0.6}. Every possible number is in the table, so the probabilities add up to 1: {m:0.25+0.35+0.22+0.12+0.06=1}.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>The values a count can take are mutually exclusive, so to find the probability of several values, add them. All the values together have probability 1.</li>
+        <li>For a measurement, such as a time, ranges that do not overlap are mutually exclusive, so their probabilities add. Say where each boundary value goes: &ldquo;less than 4 minutes&rdquo; and &ldquo;4 minutes or more&rdquo; cover every time once.</li>
+        <li>Counts or measurements from repeats that do not affect each other are independent, so multiply.</li>
+      </ul>
+      <p>Discrete probability distributions, in Part 1, builds on the first point. Continuous distributions, such as the normal distribution in Part 2, use the second.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two matches</h3>
+      <p>Use the goals model above for two matches, independently. Find the probability of no goals in either match, and the probability of exactly 1 goal in the two matches together.</p>
+      <ol class="steps"><li>No goals in both: {m:0.25*0.25=0.0625}.</li><li>Exactly 1 goal in total is 1 then 0, or 0 then 1: two mutually exclusive orders.</li><li>{m:0.35*0.25+0.25*0.35=0.0875+0.0875=0.175}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a waiting time</h3>
+      <p>A model says the wait for a bus is less than 4 minutes with probability 0.35, and from 4 minutes up to (but not including) 10 minutes with probability 0.5. Waits on different days are independent. Find the probability of a wait of 10 minutes or more, and the probability of waiting 10 minutes or more on both of two days.</p>
+      <ol class="steps"><li>The three ranges cover every wait once, so {m:P("10 minutes or more")=1-0.35-0.5=0.15}.</li><li>Two days, independent: {m:0.15*0.15=0.0225}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A model for the number of people in a car arriving at a car park: 1 person with probability 0.45, 2 people with probability 0.3, 3 people with probability 0.15, and 4 or more for the rest. Cars are independent.</p>
+      <ol class="steps"><li>{m:P("4 or more")=1-0.45-0.3-0.15=}<span class="blank" data-answers="0.1">___</span>.</li><li>{m:P("at least 2")} adds the last three: <span class="blank" data-answers="0.55">___</span>.</li><li>Two cars, each with 1 person: {m:0.45*0.45=}<span class="blank" data-answers="0.2025">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:1-0.9=0.1}. {m:0.3+0.15+0.1=0.55}, which is also {m:1-0.45}. {m:0.45^2=0.2025}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: counts and measurements</h2>
+    <div class="q" data-answers="0.15" data-mode="value">
+      <p class="qtext">A model for the number of faulty items in a box: 0 with probability 0.58, 1 with probability 0.27, 2 with probability 0.1, and 3 or more for the rest. Find the probability that a box has at least 2 faulty items. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;At least 2&rdquo; is 2, or 3 or more.</li><li>It is everything except 0 and 1: {m:1-0.58-0.27}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1">That is exactly 2. At least 2 also includes 3 or more.</li>
+        <li data-if="0.85">That is at most 1. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:1-0.58-0.27=0.15}. Check: 3 or more is {m:1-0.58-0.27-0.1=0.05}, and {m:0.1+0.05=0.15}.</p></div>
+    </div>
+    <div class="q" data-answers="0.04" data-mode="value">
+      <p class="qtext">A model for the number of letters delivered to a house on a weekday: none with probability 0.2, 1 with probability 0.35, 2 with probability 0.3, and 3 or more with probability 0.15. Days are independent. Find the probability that no letters arrive on either of two weekdays. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>None on the first day and none on the second.</li><li>Independent: multiply.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">You added. &ldquo;None on both days&rdquo; is &ldquo;and&rdquo;, so multiply.</li>
+      </ul>
+      <div class="solution"><p>{m:0.2*0.2=0.04}.</p></div>
+    </div>
+    <div class="q" data-answers="0.33" data-mode="value">
+      <p class="qtext">A model says the time to finish a puzzle is under 5 minutes with probability 0.18, and from 5 minutes up to (but not including) 8 minutes with probability 0.49. Find the probability that it takes 8 minutes or more. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>The ranges &ldquo;under 5&rdquo;, &ldquo;5 up to 8&rdquo; and &ldquo;8 or more&rdquo; do not overlap and cover every time.</li><li>{m:1-0.18-0.49}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.67">That is the probability of under 8 minutes. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:1-0.18-0.49=0.33}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A coin is flipped 3 times. Why can you add the probability of exactly 1 head and the probability of exactly 2 heads, to find the probability of 1 or 2 heads?</p>
+      <ul class="options">
+        <li data-correct>The number of heads cannot be 1 and 2 at once, so the two events are mutually exclusive</li>
+        <li data-why="The flips are independent, but that is the reason for multiplying along a sequence of flips, not for adding.">The flips are independent of each other</li>
+        <li data-why="The size of the probabilities does not matter. Adding is right because the events cannot both happen.">Each probability is less than one half</li>
+      </ul>
+      <ol class="ladder"><li>When can you add two probabilities to get &ldquo;or&rdquo;?</li><li>Can 3 flips give exactly 1 head and exactly 2 heads?</li></ol>
+      <div class="solution"><p>Three flips give one number of heads. Exactly 1 and exactly 2 cannot both happen, so they are mutually exclusive and the probabilities add.</p></div>
+    </div>
+    <div class="q" data-answers="0.455" data-mode="value">
+      <p class="qtext">A model says a delivery van&rsquo;s journey takes under 30 minutes with probability 0.65, independently from day to day. Find the probability that the journey takes under 30 minutes on exactly one of two days. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Two orders: under 30 then not, or not then under 30.</li><li>Each order is {m:0.65*0.35}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2275">That is one order only. The quick day can be the first or the second.</li>
+        <li data-if="0.4225">That is {m:0.65^2}, under 30 minutes on both days.</li>
+      </ul>
+      <div class="solution"><p>{m:0.65*0.35=0.2275}, and there are two orders: {m:2*0.2275=0.455}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A length is measured in centimetres. Which pair of events is <em>not</em> mutually exclusive?</p>
+      <ul class="options">
+        <li data-correct>At most 20 cm; at least 20 cm</li>
+        <li data-why="A length is either under 20 cm or not, never both, so these are mutually exclusive.">Less than 20 cm; 20 cm or more</li>
+        <li data-why="No length is under 15 cm and over 25 cm at once, so these are mutually exclusive.">Less than 15 cm; more than 25 cm</li>
+      </ul>
+      <ol class="ladder"><li>For each pair, look for one length that is in both events.</li><li>Where does a length of exactly 20 cm go?</li></ol>
+      <div class="solution"><p>A length of exactly 20 cm is at most 20 cm and at least 20 cm, so those two events can both happen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a combined probability back to a missing one</h2>
+    <p>So far you have combined {m:P(A)} and {m:P(B)} to find {m:P(A union B)} or {m:P(A intersect B)}. Now turn it round: you know a combined probability and how the events are linked, and you find a missing probability.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:P(A)}, {m:P(B)} and the link (exclusive, independent, or a known overlap) to {m:P(A union B)}: put the numbers into the rule.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:P(A union B)} or {m:P(A intersect B)} back to {m:P(A)} or {m:P(B)}: write the rule as an equation, with a letter for the unknown, and solve it.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: independent events, P(B) unknown</h3>
+      <p>{m:A} and {m:B} are independent, with {m:P(A)=0.4} and {m:P(A union B)=0.7}. Find {m:P(B)}.</p>
+      <ol class="steps"><li>Let {m:P(B)=p}. Independent, so {m:P(A intersect B)=0.4p}.</li><li>The addition rule: {m:0.7=0.4+p-0.4p}, so {m:0.7=0.4+0.6p}.</li><li>{m:0.6p=0.3}, so {m:p=0.5}.</li></ol>
+      <p>Check: {m:0.4+0.5-0.2=0.7}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a region from a Venn diagram</h3>
+      <p>The Venn diagram shows the probabilities for {m:A} and {m:B}, with the overlap marked {m:x}. Find {m:x}, then decide whether {m:A} and {m:B} are independent.</p>
+      <figure class="figure-lg">{fig:probability-laws-flip-venn}</figure>
+      <ol class="steps"><li>The four regions add up to 1: {m:0.2+x+0.3+0.1=1}, so {m:x=0.4}.</li><li>{m:P(A)=0.2+0.4=0.6} and {m:P(B)=0.4+0.3=0.7}.</li><li>{m:P(A)*P(B)=0.6*0.7=0.42}, which is not 0.4. So {m:A} and {m:B} are not independent.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:C} and {m:D} are mutually exclusive, with {m:P(C union D)=0.81} and {m:P(C)=0.37}. Find {m:P(D)} and {m:P(C' intersect D')}.</p>
+      <ol class="steps"><li>Mutually exclusive, so {m:0.81=0.37+P(D)}, and {m:P(D)=}<span class="blank" data-answers="0.44">___</span>.</li><li>Outside both circles: <span class="blank" data-answers="0.19">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(D)=0.81-0.37=0.44}. Outside both: {m:1-0.81=0.19}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.25} and {m:P(A union B)=0.7}. Find {m:P(B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Let {m:P(B)=p}: {m:0.7=0.25+p-0.25p}.</li><li>{m:p-0.25p=0.75p}, so {m:0.75p=0.45}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.45">That is {m:0.7-0.25}, which leaves out the overlap. Independent events overlap: {m:P(A intersect B)=0.25p}.</li>
+      </ul>
+      <div class="solution"><p>{m:0.75p=0.7-0.25=0.45}, so {m:p=frac(0.45, 0.75)=0.6}. Check: {m:0.25+0.6-0.15=0.7}.</p></div>
+    </div>
+    <div class="q" data-answers="0.8" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A intersect B)=0.12} and {m:P(B)=0.15}. Find {m:P(A)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Independent: {m:0.12=P(A)*0.15}.</li><li>Divide 0.12 by 0.15.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.018">You multiplied 0.12 by 0.15. Divide instead.</li>
+        <li data-if="0.03">That is {m:0.15-0.12}. For independent events the overlap is a product, so divide.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A)=frac(0.12, 0.15)=0.8}. Check: {m:0.8*0.15=0.12}.</p></div>
+    </div>
+    <div class="q" data-answers="0.28" data-mode="value">
+      <p class="qtext">The Venn diagram shows the probabilities for {m:A} and {m:B}, with the overlap marked {m:y}. Find {m:y}. Give your answer as an exact decimal. Type the number only.</p>
+      <figure class="qfig-lg">{fig:probability-laws-q-flip-venn}</figure>
+      <ol class="ladder"><li>The four regions add up to 1.</li><li>{m:0.15+y+0.25+0.32=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.72">That is {m:0.15+0.25+0.32}, the three known regions. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:0.15+0.25+0.32=0.72}, so {m:y=1-0.72=0.28}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For events {m:A} and {m:B}, the probability of {m:A} only is 0.2, of {m:B} only is 0.3 and of both is 0.2. Are {m:A} and {m:B} independent?</p>
+      <ul class="options">
+        <li data-correct>Yes: P(A) is 0.4 and P(B) is 0.5, and 0.4 times 0.5 is 0.2</li>
+        <li data-why="A only is not P(A): P(A) includes the overlap. With P(A) = 0.4 and P(B) = 0.5 the product is 0.2.">No: 0.2 times 0.3 is 0.06, not 0.2</li>
+        <li data-why="Events that can happen together may still be independent. Test with the product.">No: A and B can happen together</li>
+      </ul>
+      <ol class="ladder"><li>{m:P(A)} is &ldquo;{m:A} only&rdquo; plus the overlap.</li><li>{m:P(A)=0.4} and {m:P(B)=0.5}. Multiply them.</li></ol>
+      <div class="solution"><p>{m:P(A)=0.2+0.2=0.4} and {m:P(B)=0.3+0.2=0.5}. {m:0.4*0.5=0.2}, which equals {m:P(A intersect B)}. So {m:A} and {m:B} are independent.</p></div>
+    </div>
+    <div class="q" data-answers="0.23" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are mutually exclusive, {m:P(A union B)=0.69} and {m:A} is twice as likely as {m:B}. Find {m:P(B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Let {m:P(B)=p}, so {m:P(A)=2p}.</li><li>Mutually exclusive: {m:2p+p=0.69}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.345">That is {m:0.69/2}. {m:A} and {m:B} together make {m:3p}, not {m:2p}.</li>
+        <li data-if="0.46">That is {m:P(A)}. The question asks for {m:P(B)}.</li>
+      </ul>
+      <div class="solution"><p>{m:3p=0.69}, so {m:p=0.23}. Check: {m:P(A)=0.46}, and {m:0.46+0.23=0.69}.</p></div>
+    </div>
+    <div class="q" data-answers="0.51" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent and equally likely, and {m:P(A intersect B)=0.09}. Find {m:P(A union B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Let {m:P(A)=P(B)=p}. Then {m:p^2=0.09}.</li><li>{m:p=0.3}. Now use the addition rule.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6">That is {m:P(A)+P(B)}. Take away the overlap, 0.09.</li>
+        <li data-if="0.045">That halves 0.09. {m:p^2=0.09} means {m:p=sqrt(0.09)=0.3}.</li>
+      </ul>
+      <div class="solution"><p>{m:p^2=0.09}, so {m:p=0.3}. {m:P(A union B)=0.3+0.3-0.09=0.51}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Jo says:</b> {m:P(C)=0.5} and {m:P(D)=0.4}, so {m:P(C union D)=0.9}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Adding is only right if C and D cannot both happen. In general, take away P(C and D)</li>
+        <li data-why="Multiplying gives P(C and D) for independent events, not P(C or D).">She should have multiplied 0.5 by 0.4</li>
+        <li data-why="0.9 is not more than 1, so it could be a probability. The slip is leaving out the overlap.">0.9 is too big to be a probability</li>
+      </ul>
+      <ol class="ladder"><li>What does the addition rule say for any two events?</li><li>Is there any reason to think {m:C} and {m:D} cannot both happen?</li></ol>
+      <div class="solution"><p>{m:P(C union D)=P(C)+P(D)-P(C intersect D)}. Jo&rsquo;s answer is right only if {m:C} and {m:D} are mutually exclusive, which the question does not say.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Kit says:</b> {m:J} and {m:K} are mutually exclusive, so they must be independent. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>If J happens, K cannot, so J changes the probability of K. Exclusive events with probabilities above 0 are not independent</li>
+        <li data-why="Exclusive events can have any probabilities that add up to at most 1. The slip is thinking exclusive means independent.">Mutually exclusive events always have probabilities adding up to 1</li>
+        <li data-why="Independent events need not be exclusive, and exclusive events are not independent unless one has probability 0.">Independent events are always mutually exclusive, not the other way round</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:P(J intersect K)} for exclusive events?</li><li>For independence it would have to equal {m:P(J)*P(K)}.</li></ol>
+      <div class="solution"><p>For exclusive events {m:P(J intersect K)=0}. If both probabilities are above 0, {m:P(J)*P(K)} is above 0, so the test fails: they are not independent.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Lee says:</b> {m:P(A)=0.3}, {m:P(B)=0.6} and {m:P(A intersect B)=0.18}. {m:P(A)+P(B)} is not 1, so {m:A} and {m:B} are not independent. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The test uses the product: 0.3 times 0.6 is 0.18, so A and B are independent</li>
+        <li data-why="Lee's conclusion is wrong too: the product shows the events are independent.">Nothing: the events are not independent</li>
+        <li data-why="P(A) + P(B) = 1 is not the test for mutually exclusive events either. The test for independence is the product.">P(A) + P(B) = 1 is the test for mutually exclusive events</li>
+      </ul>
+      <ol class="ladder"><li>What is the test for independence?</li><li>Work out {m:0.3*0.6}.</li></ol>
+      <div class="solution"><p>{m:P(A)*P(B)=0.3*0.6=0.18=P(A intersect B)}, so {m:A} and {m:B} are independent. Whether {m:P(A)+P(B)} is 1 has nothing to do with it.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Mo says:</b> {m:P(A' intersect B)=1-P(A intersect B)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A prime intersect B is the part of B outside A, so it is P(B) minus P(A and B)</li>
+        <li data-why="1 minus P(A and B) is everything except the overlap, which includes A only and the outside region too.">It should be 1 minus P(A or B)</li>
+        <li data-why="P(A prime) times P(B) is only right when A and B are independent, which is not given.">It should be P(A prime) times P(B)</li>
+      </ul>
+      <ol class="ladder"><li>Shade {m:A' intersect B} on a Venn diagram.</li><li>It is &ldquo;{m:B} only&rdquo;.</li></ol>
+      <div class="solution"><p>{m:A' intersect B} is in {m:B} and not in {m:A}: circle {m:B} without the overlap. So {m:P(A' intersect B)=P(B)-P(A intersect B)}. Mo&rsquo;s {m:1-P(A intersect B)} also counts &ldquo;{m:A} only&rdquo; and the outside.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Nia says:</b> a bag has 4 red and 5 blue counters. Two are taken without putting the first back. The probability that both are red is {m:frac(4, 9)*frac(4, 9)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The first counter is not put back, so the picks are not independent: the second red has probability 3/8</li>
+        <li data-why="Multiplying along the path is right. The slip is the second probability.">She should have added the two probabilities</li>
+        <li data-why="4/9 is right for the first pick. The second pick changes because one counter has gone.">The first red has probability 4/5</li>
+      </ul>
+      <ol class="ladder"><li>After a red is taken, how many counters are left, and how many are red?</li><li>8 counters, 3 of them red.</li></ol>
+      <div class="solution"><p>Without putting it back, the second pick depends on the first: {m:frac(4, 9)*frac(3, 8)=frac(12, 72)=frac(1, 6)}. Nia&rsquo;s product treats the picks as independent.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Raj says:</b> a fair dice is rolled twice, so the probability of at least one 6 is {m:frac(1, 6)+frac(1, 6)=frac(1, 3)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A 6 on each roll can both happen, so the events are not exclusive. Use 1 minus the probability of no 6s</li>
+        <li data-why="Multiplying gives the probability of a 6 on both rolls, not at least one.">He should have multiplied to get 1/36</li>
+        <li data-why="The probability of a 6 on one roll of a fair dice is 1/6. The slip is adding events that can both happen.">The probability of a 6 is not 1/6</li>
+      </ul>
+      <ol class="ladder"><li>Can both rolls be a 6?</li><li>&ldquo;At least one&rdquo; is everything except &ldquo;none&rdquo;.</li></ol>
+      <div class="solution"><p>Both rolls can be 6, so adding counts that outcome twice. {m:P("at least one 6")=1-(frac(5, 6))^2=1-frac(25, 36)=frac(11, 36)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.29" data-mode="value">
+      <p class="qtext">{m:P(A)=0.42}, {m:P(B)=0.33} and {m:P(A union B)=0.62}. Find {m:P(A intersect B')}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>First find the overlap with the addition rule.</li><li>{m:A intersect B'} is {m:A} without the overlap.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.13">That is {m:P(A intersect B)}, the overlap. Take it away from {m:P(A)}.</li>
+        <li data-if="0.58">That is {m:P(A')}. {m:A intersect B'} is the part of {m:A} outside {m:B}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=0.42+0.33-0.62=0.13}, so {m:P(A intersect B')=0.42-0.13=0.29}.</p></div>
+    </div>
+    <div class="q" data-answers="7/16" data-mode="exact">
+      <p class="qtext">A fair 8-sided dice, numbered 1 to 8, is rolled twice. Find the probability that at least one roll scores 7 or more. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>&ldquo;At least one&rdquo; is everything except &ldquo;neither roll scores 7 or more&rdquo;.</li><li>One roll scores 6 or less with probability {m:frac(6, 8)}. The rolls are independent.</li></ol>
+      <ul class="wrong">
+        <li data-if="28/64">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 4.</li>
+        <li data-if="1/2;4/8;32/64">That adds {m:frac(2, 8)+frac(2, 8)}, which counts &ldquo;both rolls score 7 or more&rdquo; twice. Use 1 minus the probability of neither.</li>
+        <li data-if="1/16;4/64">That is both rolls scoring 7 or more. At least one includes one roll only.</li>
+      </ul>
+      <div class="solution"><p>{m:P("neither")=(frac(6, 8))^2=frac(36, 64)}, so {m:P("at least one")=1-frac(36, 64)=frac(28, 64)=frac(7, 16)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.52" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.8} and {m:P(B')=0.35}. Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(B)=1-0.35}.</li><li>Independent: multiply {m:P(A)} by {m:P(B)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.28">That is {m:0.8*0.35}, which is {m:P(A intersect B')}. Use {m:P(B)=0.65}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(B)=0.65}, so {m:P(A intersect B)=0.8*0.65=0.52}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Of 90 club members, 54 swim, 30 cycle and 18 do both. For a member chosen at random, are &ldquo;swims&rdquo; and &ldquo;cycles&rdquo; independent?</p>
+      <ul class="options">
+        <li data-correct>Yes: 0.6 times one third is 0.2, which equals 18/90</li>
+        <li data-why="Members who do both show the events are not exclusive. Independence needs the product test.">No: 18 members do both</li>
+        <li data-why="The probabilities need not add up to 1. Compare P(both) with the product.">No: 54/90 and 30/90 do not add up to 1</li>
+      </ul>
+      <ol class="ladder"><li>P(swims) is {m:frac(54, 90)} and P(cycles) is {m:frac(30, 90)}.</li><li>Multiply, and compare with {m:frac(18, 90)}.</li></ol>
+      <div class="solution"><p>{m:frac(54, 90)=0.6} and {m:frac(30, 90)=frac(1, 3)}. The product is {m:0.2}, and {m:frac(18, 90)=0.2}. Equal, so the events are independent.</p></div>
+    </div>
+    <div class="q" data-answers="0.595" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.15} and {m:P(B)=0.3}. Find the probability that neither happens. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Neither is {m:A' intersect B'}, and {m:A'} and {m:B'} are independent.</li><li>{m:0.85*0.7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.045">That is both happening, {m:0.15*0.3}. You want neither.</li>
+        <li data-if="0.55">That is {m:1-0.15-0.3}, which treats the events as exclusive. They are independent, so they overlap.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A' intersect B')=0.85*0.7=0.595}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A fair coin is flipped twice. Which two events are independent?</p>
+      <ul class="options">
+        <li data-correct>The first flip is a head; the second flip is a head</li>
+        <li data-why="If both flips are heads, the first must be a head, so one event changes the other.">The first flip is a head; both flips are heads</li>
+        <li data-why="These cannot both happen: they are mutually exclusive, so they are not independent.">The first flip is a head; the first flip is a tail</li>
+      </ul>
+      <ol class="ladder"><li>For each pair, does one event change the probability of the other?</li><li>Does the first flip change the second?</li></ol>
+      <div class="solution"><p>The two flips do not affect each other, so &ldquo;first is a head&rdquo; and &ldquo;second is a head&rdquo; are independent: {m:frac(1, 4)=frac(1, 2)*frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="3/8" data-mode="exact">
+      <p class="qtext">One card is picked at random from 40 cards numbered 1 to 40. {m:A} is &ldquo;a multiple of 6&rdquo; and {m:B} is &ldquo;more than 30&rdquo;. Find {m:P(A union B)}. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>{m:A}: 6, 12, 18, 24, 30, 36. {m:B}: 31 to 40.</li><li>Only 36 is in both.</li></ol>
+      <ul class="wrong">
+        <li data-if="15/40">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 5.</li>
+        <li data-if="16/40;2/5">That counts 36 twice. Take away the card in both.</li>
+      </ul>
+      <div class="solution"><p>{m:A} has 6 cards, {m:B} has 10, and 1 card is in both. So {m:A union B} has {m:6+10-1=15} cards: {m:frac(15, 40)=frac(3, 8)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">A spinner lands on red, blue, green or white. {m:P("red")=0.15}, {m:P("blue")=0.25}, and green is twice as likely as white. Find the probability of white. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>The four colours are mutually exclusive and cover every outcome, so their probabilities add up to 1.</li><li>Let white be {m:w}, so green is {m:2w}: {m:0.15+0.25+3w=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3">That is {m:0.6/2}. Green and white together are {m:3w}, so divide 0.6 by 3.</li>
+        <li data-if="0.4">That is the probability of green, {m:2w}. The question asks for white.</li>
+      </ul>
+      <div class="solution"><p>{m:3w=1-0.15-0.25=0.6}, so {m:w=0.2}. Check: {m:0.15+0.25+0.4+0.2=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Write each probability in symbols before its value.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>Events {m:A} and {m:B} have {m:P(A)=0.4}, {m:P(B)=0.35} and {m:P(A union B)=0.61}.</p>
+    <div class="q" data-answers="0.14" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Use the addition rule.</li><li>{m:0.61=0.4+0.35-P(A intersect B)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.75">That is {m:P(A)+P(B)}. Take away {m:P(A union B)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(A intersect B)=0.4+0.35-0.61=0.14}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.4+0.35-0.61}</li><li><b>A1</b> for 0.14</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Show that {m:A} and {m:B} are independent. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What is the test for independence?</li><li>Work out {m:P(A)*P(B)} and compare it with your answer to (a).</li></ol>
+      <div class="solution">
+        <p>{m:P(A)*P(B)=0.4*0.35=0.14}, which equals {m:P(A intersect B)}. So {m:A} and {m:B} are independent.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.4*0.35=0.14}</li><li><b>A1</b> for saying it equals {m:P(A intersect B)}, so the events are independent</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.79" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:P(A union B')}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Shade {m:A union B'} on a Venn diagram: everything in {m:A}, and everything outside {m:B}.</li><li>The only region left out is &ldquo;{m:B} only&rdquo;.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.21">That is &ldquo;{m:B} only&rdquo;, the one region left out. Take it away from 1.</li>
+        <li data-if="1.05">That is {m:P(A)+P(B')}, which counts &ldquo;{m:A} only&rdquo; twice. Take away {m:P(A intersect B')=0.26}.</li>
+      </ul>
+      <div class="solution">
+        <p>&ldquo;{m:B} only&rdquo; is {m:0.35-0.14=0.21}. Every other region is in {m:A union B'}, so {m:P(A union B')=1-0.21=0.79}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-(0.35-0.14)}, or {m:0.4+0.65-0.26}</li><li><b>A1</b> for 0.79</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>A college has 200 students. 90 study maths ({m:M}), 100 study a science ({m:N}), and 56 study both. One student is chosen at random.</p>
+    <div class="q" data-answers="0.67" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:P(M union N)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Count the students in at least one: {m:90+100-56}.</li><li>Divide by 200.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.95">That is {m:frac(190, 200)}, which counts the 56 students who study both twice.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:90+100-56=134}, so {m:P(M union N)=frac(134, 200)=0.67}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(90+100-56, 200)}, or {m:0.45+0.5-0.28}</li><li><b>A1</b> for 0.67</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Determine whether {m:M} and {m:N} are independent. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:P(M)}, {m:P(N)} and {m:P(M intersect N)} as decimals.</li><li>Compare {m:P(M)*P(N)} with {m:P(M intersect N)}.</li></ol>
+      <div class="solution">
+        <p>{m:P(M)=0.45} and {m:P(N)=0.5}, so {m:P(M)*P(N)=0.225}. {m:P(M intersect N)=frac(56, 200)=0.28}. These are not equal, so {m:M} and {m:N} are not independent.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(M)*P(N)} worked out from 0.45 and 0.5</li><li><b>A1</b> for 0.225 and 0.28</li><li><b>A1</b> for &ldquo;not equal, so not independent&rdquo;</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Say what your answer to (b) means about the students in this college. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is {m:P(M intersect N)} more or less than independence would give?</li><li>More students study both than independence would give.</li></ol>
+      <div class="solution">
+        <p>More students study both maths and a science than would if the choices were unconnected: studying one goes with studying the other.</p>
+        <ul class="markscheme"><li><b>B1</b> for a statement in context, such as &ldquo;students who study maths are more likely to also study a science&rdquo;</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks)</h3>
+    <p>A model says that a new phone passes a screen test with probability 0.92 and a battery test with probability 0.85, and that the two tests are passed independently.</p>
+    <div class="q" data-answers="0.206" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the probability that a phone fails exactly one of the two tests. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Two paths: pass the screen and fail the battery, or fail the screen and pass the battery.</li><li>{m:0.92*0.15+0.08*0.85}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.138">That is one path only. Add the path &ldquo;fails the screen test, passes the battery test&rdquo;.</li>
+        <li data-if="0.218">That is the probability of failing at least one test, which includes failing both.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0.92*0.15=0.138} and {m:0.08*0.85=0.068}. Add: {m:0.138+0.068=0.206}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.92*0.15+0.08*0.85}</li><li><b>A1</b> for 0.206</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.218" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that a phone fails at least one test. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>At least one fail is everything except passing both.</li><li>Pass both: {m:0.92*0.85}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.782">That is the probability of passing both. Take it away from 1.</li>
+        <li data-if="0.23">That is {m:0.08+0.15}, which counts failing both tests twice.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P("pass both")=0.92*0.85=0.782}, so {m:P("fail at least one")=1-0.782=0.218}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-0.92*0.85}</li><li><b>A1</b> for 0.218</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Give a reason why the two tests may not be passed independently. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Could one cause make a phone fail both tests?</li><li>Think about how the phones are made.</li></ol>
+      <div class="solution">
+        <p>A problem in the factory, such as a faulty batch of parts or a damaged phone, could make the same phone fail both tests, so failing one makes failing the other more likely.</p>
+        <ul class="markscheme"><li><b>B1</b> for one cause, in context, that could affect both tests at once</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (5 marks)</h3>
+    <p>Events {m:A} and {m:B} have {m:P(A)=0.3} and {m:P(B)=p}.</p>
+    <div class="q" data-answers="0.46" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Given that {m:A} and {m:B} are mutually exclusive and {m:P(A union B)=0.76}, find {m:p}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Mutually exclusive: {m:P(A union B)=P(A)+P(B)}.</li><li>{m:0.3+p=0.76}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.06">You added 0.3 to 0.76. Take it away.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0.3+p=0.76}, so {m:p=0.46}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.3+p=0.76}</li><li><b>A1</b> for 0.46</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.75" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Instead, given that {m:A} and {m:B} are independent and {m:P(A union B)=0.825}, find {m:p}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Independent: {m:P(A intersect B)=0.3p}.</li><li>{m:0.825=0.3+p-0.3p}, so {m:0.7p=0.525}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.525">That is {m:0.825-0.3}, which leaves out the overlap {m:0.3p}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0.825=0.3+p-0.3p=0.3+0.7p}, so {m:0.7p=0.525} and {m:p=0.75}. Check: {m:0.3+0.75-0.225=0.825}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.3+p-0.3p=0.825}</li><li><b>M1</b> for {m:0.7p=0.525}</li><li><b>A1</b> for 0.75</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the addition rule takes the overlap away.</b> The outcomes in {m:A union B} are &ldquo;{m:A} only&rdquo;, &ldquo;both&rdquo; and &ldquo;{m:B} only&rdquo;. {m:P(A)} counts the first two and {m:P(B)} counts the last two, so &ldquo;both&rdquo; is counted twice. Taking {m:P(A intersect B)} away once leaves each region counted once.</li>
+      <li><b>Why {m:P(A')=1-P(A)}.</b> Every outcome is in {m:A} or in {m:A'}, and never in both. So the two are mutually exclusive, and together they have probability 1.</li>
+      <li><b>Why independent probabilities multiply.</b> Think of 1000 repeats. {m:A} happens in about {m:1000*P(A)} of them. {m:B} is not affected by {m:A}, so {m:B} happens in the same share, {m:P(B)}, of those repeats. That is about {m:1000*P(A)*P(B)} repeats with both, so {m:P(A intersect B)=P(A)*P(B)}. For example, with {m:P(A)=0.3} and {m:P(B)=0.5}, about 300 repeats have {m:A}, and half of those, 150, have {m:B} too: {m:frac(150, 1000)=0.3*0.5}.</li>
+      <li><b>Why {m:A} and {m:B'} are independent when {m:A} and {m:B} are.</b> {m:A} is split into {m:A intersect B} and {m:A intersect B'}, so {m:P(A intersect B')=P(A)-P(A)*P(B)}. Take out the common factor: {m:P(A)*(1-P(B))=P(A)*P(B')}. That is the test for {m:A} and {m:B'}.</li>
+      <li><b>Why exclusive events with probabilities above 0 are not independent.</b> If {m:A} happens, {m:B} cannot, so knowing {m:A} changes the chance of {m:B} to 0. In symbols, {m:P(A intersect B)=0} while {m:P(A)*P(B)} is above 0.</li>
+      <li><b>Why you add the paths of a tree.</b> Each path is a different outcome of both stages, so no two paths can both happen. They are mutually exclusive, and the addition rule has no overlap to take away.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Adding {m:P(A)+P(B)} for &ldquo;A or B&rdquo; when the events can both happen. Take away {m:P(A intersect B)}.</li>
+      <li>Multiplying {m:P(A)*P(B)} for &ldquo;A and B&rdquo; when the events are not known to be independent.</li>
+      <li>Thinking mutually exclusive means independent. Exclusive events are linked: one rules the other out.</li>
+      <li>Testing independence with a sum. The test is the product: {m:P(A intersect B)=P(A)*P(B)}.</li>
+      <li>Reading &ldquo;{m:A} only&rdquo; as {m:P(A)}. {m:P(A)} includes the overlap.</li>
+      <li>Treating &ldquo;or&rdquo; as &ldquo;one but not both&rdquo;. {m:A union B} includes both.</li>
+      <li>Counting only one order on a tree, such as &ldquo;hit then miss&rdquo; but not &ldquo;miss then hit&rdquo;.</li>
+      <li>Assuming independence in a context where one cause can affect both events.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="probability-laws">
+      <li><label><input type="checkbox"> read and use {m:A'}, {m:A intersect B} and {m:A union B} on a Venn diagram</label></li>
+      <li><label><input type="checkbox"> use {m:P(A union B)=P(A)+P(B)-P(A intersect B)}, and find any one of the four from the others</label></li>
+      <li><label><input type="checkbox"> say when events are mutually exclusive, and add their probabilities</label></li>
+      <li><label><input type="checkbox"> multiply the probabilities of independent events, including their complements</label></li>
+      <li><label><input type="checkbox"> test two events for independence, from probabilities, a two-way table or a Venn diagram</label></li>
+      <li><label><input type="checkbox"> use a tree diagram for independent stages, and &ldquo;at least one&rdquo; as 1 minus &ldquo;none&rdquo;</label></li>
+      <li><label><input type="checkbox"> add the probabilities of the values of a count, or of ranges of a measurement that do not overlap</label></li>
+      <li><label><input type="checkbox"> find a missing probability from a combined one</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
