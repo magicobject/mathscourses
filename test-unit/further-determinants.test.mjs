@@ -227,9 +227,10 @@ test('lesson 1: the 2 by 2 determinant', () => {
   expectValue(find('for the rotation {m:M=mat(0, -1; 1, 0)}'), det([[0, -1], [1, 0]]), [[0 - 1, /0\+1/], [0, /only/]]);
   expectValue(find('Find {m:det M} for {m:M=mat(2, 1; 6, 3)}'), det([[2, 1], [6, 3]]), [[2 * 3 + 1 * 6, /added/]]);
   expectValue(find('mat(frac(1, 2), 3; 4, 6)'), det([[0.5, 3], [4, 6]]), [[0.5 * 6 + 3 * 4, /added/], [3 * 4 - 0.5 * 6, /smaller product/]]);
-  const kSolutions = solutions((k) => near(det([[k, 3], [2, 4]]), 14));
-  assert.deepEqual(kSolutions, [5]);
-  expectValue(find('{m:mat(k, 3; 2, 4)} has determinant 14'), 5, [[(14 - 6) / 4, /took 6 away/]]);
+  const kSolutions = solutions((k) => near(det([[k, 2], [3, 5]]), 14));
+  assert.deepEqual(kSolutions, [4]);
+  expectValue(find('{m:mat(k, 2; 3, 5)} has determinant 14'), 4, [[(14 - 6) / 5, /took 6 away/]]);
+  assert.deepEqual(solutions((k) => near(det([[k, 3], [2, 4]]), 14)), [5], 'the worked example');
   assert.deepEqual(solutions((x) => near(det([[3, x], [4, 2]]), 14)), [-2]);
   expectValue(find('{m:mat(3, x; 4, 2)} has determinant'), -2, [[2, /minus sign/]]);
   // the worked examples
@@ -284,10 +285,11 @@ test('lesson 3: the sign of the determinant', () => {
   expectValue(find('rotation through {m:90deg} clockwise'), det(clockwise), [[-1, /0\+1/]]);
   const stretch = [[-2, 0], [0, 3]];
   expectValue(find('is applied to a shape. By what factor is the area multiplied?'), Math.abs(det(stretch)), [[det(stretch), /cannot/]]);
-  const kValues = solutions((k) => det([[2, k], [1, 3]]) < 0 && near(Math.abs(det([[2, k], [1, 3]])), 4));
-  assert.deepEqual(kValues, [10]);
-  assert.ok(det([[2, 2], [1, 3]]) > 0 && near(det([[2, 2], [1, 3]]), 4), 'k = 2 keeps the orientation');
-  expectValue(find('reverses orientation and multiplies area by 4. Find'), 10, [[2, /positive/], [-10, /dropped a sign/]]);
+  const kValues = solutions((k) => det([[3, k], [1, 2]]) < 0 && near(Math.abs(det([[3, k], [1, 2]])), 5));
+  assert.deepEqual(kValues, [11]);
+  assert.ok(det([[3, 1], [1, 2]]) > 0 && near(det([[3, 1], [1, 2]]), 5), 'k = 1 keeps the orientation');
+  expectValue(find('reverses orientation and multiplies area by 5. Find'), 11, [[1, /positive/], [-11, /dropped a sign/]]);
+  assert.deepEqual(solutions((k) => det([[2, k], [1, 3]]) < 0 && near(Math.abs(det([[2, k], [1, 3]])), 4)), [10], 'the worked example');
   const half = find('The matrix M has determinant {m:frac(1, 2)}');
   covered.add(half);
   assert.match(ONE_OF_THEM(half).html, /halved, and the orientation is kept/);
@@ -323,10 +325,13 @@ test('lesson 4: singular matrices', () => {
     assert.ok(near(image[0] * 2 - image[1] * 1, 0), `the image of ${point} is on the line y = 2x`);
   }
   assert.ok(!samePoint(apply(squashed, [1, 0]), [0, 0]), 'not everything goes to the origin');
-  const same = [[2, 6], [1, 3]];
-  assert.ok(samePoint(apply(same, [3, 0]), [6, 3]) && samePoint(apply(same, [0, 1]), [6, 3]));
-  assert.deepEqual(solutions((x) => samePoint(apply(same, [x, 2]), [6, 3])), [-3]);
-  expectValue(find('The point {m:(x, 2)} is also sent to'), -3, [[(6 + 12) / 2, /added 12/], [(6 - 12) / -2, /dropped the minus/]]);
+  const same = [[3, 6], [1, 2]];
+  assert.equal(det(same), 0);
+  assert.ok(samePoint(apply(same, [4, 0]), [12, 4]));
+  assert.deepEqual(solutions((x) => samePoint(apply(same, [x, 3]), [12, 4])), [-2]);
+  expectValue(find('The point {m:(x, 3)} is also sent to'), -2, [[(12 + 18) / 3, /added 18/], [(12 - 18) / -3, /dropped the minus/]]);
+  // the worked example's matrix still sends (3, 0) and (0, 1) to the same point
+  assert.ok(samePoint(apply([[2, 6], [1, 3]], [3, 0]), [6, 3]) && samePoint(apply([[2, 6], [1, 3]], [0, 1]), [6, 3]));
   assert.deepEqual(solutions((d) => near(det([[2, 3], [4, d]]), 0)), [6]);
   expectValue(find('{m:mat(2, 3; 4, d)} is singular'), 6, [[12, /Divide/]]);
   expectMatrixOptions(find('For which of these matrices do the two columns point along the same line'), (M) => near(det(M), 0));
@@ -342,9 +347,9 @@ test('lesson 5: the determinant of a product', () => {
   const squareOf = [[1, 1], [3, 1]];
   assert.equal(det(squareOf), -2);
   expectValue(find('{m:det A=-2}. Find {m:det(A^2)}'), det(mul(squareOf, squareOf)), [[-2 * 2, /doubled/]]);
-  const A = [[3, 1], [2, 4]];
-  const reflection = [[0, 1], [1, 0]];
-  expectValue(find('{m:A=mat(3, 1; 2, 4)} and {m:B=mat(0, 1; 1, 0)}'), det(mul(A, reflection)), [[det(A), /det B/]]);
+  const A = [[4, 1], [3, 2]];
+  const reflection = [[0, -1], [-1, 0]];
+  expectValue(find('{m:A=mat(4, 1; 3, 2)} and {m:B=mat(0, -1; -1, 0)}'), det(mul(A, reflection)), [[det(A), /det B/]]);
   expectValue(find('{m:det M=5}. Find {m:det(M^3)}'), 5 ** 3, [[5 * 3, /multiplied by 3/]]);
   const doubled = [[1, 3], [2, 5]];
   expectValue(find('Every entry of A is doubled'), det(scaleBy(2, doubled)), [[2 * det(doubled), /doubled/]]);
@@ -369,16 +374,17 @@ test('lesson 5: the determinant of a product', () => {
   assert.deepEqual(mul([[3, 0], [0, 3]], [[1, 0], [0, -1]]), [[3, 0], [0, -3]]);
   assert.deepEqual(mul([[1, 2], [3, 5]], [[2, 0], [1, 4]]), [[4, 8], [11, 20]]);
   assert.equal(det([[4, 8], [11, 20]]), -8);
-  assert.deepEqual(mul(A, reflection), [[1, 3], [4, 2]]);
+  assert.deepEqual(mul(A, reflection), [[-1, -4], [-2, -3]]);
   assert.deepEqual(scaleBy(2, doubled), [[2, 6], [4, 10]]);
 });
 
 test('lesson 6: the 3 by 3 determinant', () => {
   const sameBothWays = (M) => { assert.ok(near(eliminationDeterminant(M), tripleProduct(M)), JSON.stringify(M)); return eliminationDeterminant(M); };
   expectValue(find('Find {m:dmat(1, 0, 2; 0, 3, 1; 1, 1, 0)}'), sameBothWays([[1, 0, 2], [0, 3, 1], [1, 1, 0]]), [[5, /plus sign/]]);
-  const triangular = [[2, 1, 3], [0, 4, 1], [0, 0, 5]];
-  expectValue(find('Find {m:dmat(2, 1, 3; 0, 4, 1; 0, 0, 5)}'), sameBothWays(triangular), [[2 + 4 + 5, /added/]]);
-  assert.equal(det(triangular), 2 * 4 * 5);
+  const triangular = [[3, 2, 1], [0, 2, 5], [0, 0, 4]];
+  expectValue(find('Find {m:dmat(3, 2, 1; 0, 2, 5; 0, 0, 4)}'), sameBothWays(triangular), [[3 + 2 + 4, /added/]]);
+  assert.equal(det(triangular), 3 * 2 * 4);
+  assert.equal(sameBothWays([[2, 1, 3], [0, 4, 1], [0, 0, 5]]), 40, 'the worked example');
   expectValue(find('Find {m:dmat(1, 2, 3; 0, 1, 4; 5, 6, 0)}'), sameBothWays([[1, 2, 3], [0, 1, 4], [5, 6, 0]]), [[-24 - 40 - 15, /plus sign/]]);
   expectMatrixOptions(find('Which of these 3 by 3 matrices is singular?'), (M) => near(sameBothWays(M), 0));
   assert.deepEqual(solutions((k) => near(det([[k, 1, 0], [2, 1, 1], [0, 3, 1]]), 0)), [-1]);
@@ -396,6 +402,9 @@ test('lesson 6: the 3 by 3 determinant', () => {
   // the worked and the faded examples
   assert.equal(sameBothWays([[1, 2, 0], [3, 1, 2], [0, 1, 1]]), -7);
   assert.equal(sameBothWays([[1, 2, 3], [4, 5, 6], [7, 8, 9]]), 0);
+  assert.equal(sameBothWays([[1, 2, 3], [2, 4, 6], [0, 1, 5]]), 0, 'one row a multiple of another');
+  assert.match(SOURCE, /if one row is a multiple of another row, the determinant is 0/);
+  assert.match(SOURCE, /and so does a row that is a multiple of another row/, 'the rule is in the key idea of lesson 6');
   assert.equal(sameBothWays([[2, 0, 0], [0, 3, 0], [0, 0, 4]]), 24);
   assert.equal(sameBothWays([[2, 1, 0], [1, 3, 1], [0, 2, 1]]), 1);
   assert.equal(sameBothWays([[1, 2, 3], [2, 4, 6], [1, 0, 1]]), 0);
@@ -407,8 +416,8 @@ test('lesson 7: putting it together', () => {
   expectValue(find('sends a region of area 5 onto a region of area 30'), 2, [[1, /took the 2 away/]]);
   expectList(find('multiplies every area by 6'), [2, -1], [[[1, -2], /took the 2 away/]]);
   expectValue(find('A shape of area 4 is transformed by B, and then by A'), 4 * Math.abs(3 * -2), [[-4 * Math.abs(3 * -2), /never negative/]]);
-  assert.deepEqual(solutions((k) => near(det([[k, 3], [1, k + 2]]), 0)), [-3, 1]);
-  expectList(find('for which {m:mat(k, 3; 1, k+2)} is singular'), [1, -3], [[[-1, 3], /opposite sign/]]);
+  assert.deepEqual(solutions((k) => near(det([[k, 4], [2, k - 2]]), 0)), [-2, 4]);
+  expectList(find('for which {m:mat(k, 4; 2, k-2)} is singular'), [4, -2], [[[-4, 2], /opposite sign/]]);
   const unchanged = find('leaves the area of every shape unchanged');
   covered.add(unchanged);
   assert.equal(ONE_OF_THEM(unchanged).html, '{m:1} or {m:-1}');
@@ -424,7 +433,8 @@ test('lesson 7: putting it together', () => {
   const finalArea = imageSize(mul([[0, 1], [1, 0]], [[2, 1], [1, 3]]), 5);
   assert.equal(finalArea, 25);
   assert.ok(det(mul([[0, 1], [1, 0]], [[2, 1], [1, 3]])) < 0, 'the orientation is reversed');
-  assert.equal(imageSize([[3, 1], [2, 4]], 3), 30);
+  assert.deepEqual(solutions((k) => near(det([[k, 3], [1, k + 2]]), 0)), [-3, 1]);
+  assert.equal(imageSize([[5, 2], [1, 2]], 3), 24);
 });
 
 test('flip it: from the determinant back to the matrix', () => {
@@ -481,9 +491,9 @@ test('spot the mistake: every claim in the reasons is true', () => {
   assert.equal(det([[-3, 2], [6, 4]]), -24);
   assert.match(ONE_OF_THEM(dev).html, /so {m:k=3}/);
   // Eve: the middle piece is taken away
-  assert.equal(1 * (1 * 1 - 2 * 1) + 2 * (3 * 1 - 2 * 0) + 0, 5);
-  assert.equal(det([[1, 2, 0], [3, 1, 2], [0, 1, 1]]), -7);
-  assert.match(ONE_OF_THEM(eve).html, /=-7/);
+  assert.equal(2 * (2 * 1 - 1 * 3) + 1 * (1 * 1 - 1 * 0) + 0, -1);
+  assert.equal(det([[2, 1, 0], [1, 2, 1], [0, 3, 1]]), -3);
+  assert.match(ONE_OF_THEM(eve).html, /=-3/);
   // Finn: det 0 sends the plane onto the line y = 2x
   assert.equal(det([[1, 2], [2, 4]]), 0);
   assert.ok(samePoint(apply([[1, 2], [2, 4]], [1, 0]), [1, 2]));
@@ -491,13 +501,13 @@ test('spot the mistake: every claim in the reasons is true', () => {
 });
 
 test('mixed review', () => {
-  const singular = find('{m:M=mat(4, 2; 6, 3)}. Which statement is true?');
+  const singular = find('{m:M=mat(6, 4; 9, 6)}. Which statement is true?');
   covered.add(singular);
   assert.equal(det(questionMatrix(singular)), 0);
   assert.equal(ONE_OF_THEM(singular).html, 'M is singular');
   expectValue(find('Find {m:det M} for {m:M=mat(-4, 3; 2, -1)}'), det([[-4, 3], [2, -1]]), [[4 + 6, /added/], [6 - 4, /wrong way round/]]);
-  const nine = [[1, 2], [3, 5]];
-  expectValue(find('{m:M=mat(1, 2; 3, 5)} is applied to a region of area 9'), imageSize(nine, 9), [[-imageSize(nine, 9), /never negative/]]);
+  const nine = [[2, 3], [3, 4]];
+  expectValue(find('{m:M=mat(2, 3; 3, 4)} is applied to a region of area 9'), imageSize(nine, 9), [[-imageSize(nine, 9), /never negative/]]);
   expectValue(find('Find {m:dmat(2, 0, 1; 1, 1, 0; 0, 3, 1)}'), det([[2, 0, 1], [1, 1, 0], [0, 3, 1]]), [[2 - 3, /plus sign/]]);
   expectValue(find('{m:det M=7} and {m:det N=-2}. Find'), 7 * -2, [[7 + -2, /added/]]);
   assert.deepEqual(solutions((k) => near(det([[2, k], [5, 10]]), 0)), [4]);
@@ -518,13 +528,15 @@ test('mixed review', () => {
 
 test('the exam question: every part worked out again', () => {
   const part = (letter) => find(`<b>(${letter})</b>`);
-  expectValue(part('a'), det([[3, 1], [2, 4]]), [[3 * 4 + 1 * 2, /added/]]);
-  assert.deepEqual(solutions((k) => near(det([[3, k], [2, 4]]), 0)), [6]);
-  expectValue(part('b'), 6, [[-6, /12\+2k=0/]]);
-  assert.deepEqual(solutions((k) => near(det([[3, k], [2, 4]]), -8)), [10]);
-  expectValue(part('c'), 10, [[-10, /dividing/], [2, /positive/]]);
+  expectValue(part('a'), det([[5, 1], [2, 4]]), [[5 * 4 + 1 * 2, /added/]]);
+  assert.deepEqual(solutions((k) => near(det([[5, k], [2, 4]]), 0)), [10]);
+  expectValue(part('b'), 10, [[-10, /20\+2k=0/]]);
+  assert.deepEqual(solutions((k) => near(det([[5, k], [2, 4]]), -8)), [14]);
+  expectValue(part('c'), 14, [[-14, /dividing/], [6, /positive/]]);
+  assert.ok(near(det([[5, 6], [2, 4]]), 8), 'k = 6 gives +8');
   covered.add(part('d'));
-  assert.equal(imageSize([[3, 1], [2, 4]], 3), 30);
+  assert.equal(imageSize([[5, 1], [2, 4]], 3), 54);
+  assert.match(part('d').block, /18\*3=54/);
   const A = [[2, -1], [3, 4]];
   const B = [[1, 2], [-1, 5]];
   expectValue(part('e'), det(A), [[2 * 4 - 3, /took/]]);

@@ -25,8 +25,8 @@ async function fillAndCheck(q: Locator, rows: string[][]) {
   await q.getByRole('button', { name: 'Check' }).click();
 }
 
-// the rotation through 60 degrees anticlockwise
-const ROTATION_60 = '.q[data-answers^="1/2, -sqrt(3)/2 | sqrt(3)/2, 1/2"]';
+// the rotation through 30 degrees clockwise
+const ROTATION_30_CLOCKWISE = '.q[data-answers^="sqrt(3)/2, 1/2 | -1/2, sqrt(3)/2"]';
 // the reflection in the plane z = 0
 const REFLECTION_Z = '.q[data-answers="1, 0, 0 | 0, 1, 0 | 0, 0, -1"]';
 
@@ -34,20 +34,20 @@ test.describe('the Matrix transformations page marks answers as it promises', ()
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
   test('the right rotation matrix is marked right, as a surd or as a decimal half', async ({ page }) => {
-    const q = page.locator(ROTATION_60);
-    await fillAndCheck(q, [['1/2', '-sqrt(3)/2'], ['sqrt(3)/2', '1/2']]);
+    const q = page.locator(ROTATION_30_CLOCKWISE);
+    await fillAndCheck(q, [['sqrt(3)/2', '1/2'], ['-1/2', 'sqrt(3)/2']]);
     await expect(q).toHaveClass(/q-correct/);
     await expect(q.locator('.mx-cell.mx-right')).toHaveCount(4);
     await page.reload();
-    await fillAndCheck(q, [['0.5', '-sqrt(3)/2'], ['sqrt(3)/2', '0.5']]);
+    await fillAndCheck(q, [['sqrt(3)/2', '0.5'], ['-0.5', 'sqrt(3)/2']]);
     await expect(q).toHaveClass(/q-correct/);
   });
 
-  test('a clockwise rotation given for an anticlockwise one gets its own message', async ({ page }) => {
-    const q = page.locator(ROTATION_60);
-    await fillAndCheck(q, [['1/2', 'sqrt(3)/2'], ['-sqrt(3)/2', '1/2']]);
+  test('an anticlockwise rotation given for a clockwise one gets its own message', async ({ page }) => {
+    const q = page.locator(ROTATION_30_CLOCKWISE);
+    await fillAndCheck(q, [['sqrt(3)/2', '-1/2'], ['1/2', 'sqrt(3)/2']]);
     await expect(q).not.toHaveClass(/q-correct/);
-    await expect(q.locator('.q-feedback')).toContainText('clockwise');
+    await expect(q.locator('.q-feedback')).toContainText('anticlockwise');
   });
 
   test('a three by three grid marks the plane reflection, and the wrong signs get a message', async ({ page }) => {
@@ -113,7 +113,7 @@ test.describe('the matrices and figures are drawn and the grids fit the answers'
     const boxTop = (await box.boundingBox())!.y;
     const gridTop = (await page.locator('.q[data-mode="matrix"]').first().boundingBox())!.y;
     expect(boxTop).toBeLessThan(gridTop);
-    const q = page.locator(ROTATION_60);
+    const q = page.locator(ROTATION_30_CLOCKWISE);
     await q.getByLabel('Row 1, column 1', { exact: true }).focus();
     await page.keyboard.press('Tab');
     await expect(q.getByLabel('Row 1, column 2', { exact: true })).toBeFocused();
@@ -147,11 +147,11 @@ test.describe('the page is accessible in the states a student sees', () => {
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
-      const q = page.locator(ROTATION_60);
-      await fillAndCheck(q, [['1/2', 'sqrt(3)/2'], ['-sqrt(3)/2', '1/2']]);
+      const q = page.locator(ROTATION_30_CLOCKWISE);
+      await fillAndCheck(q, [['sqrt(3)/2', '-1/2'], ['1/2', 'sqrt(3)/2']]);
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await fillAndCheck(q, [['1/2', '-sqrt(3)/2'], ['sqrt(3)/2', '1/2']]);
+      await fillAndCheck(q, [['sqrt(3)/2', '1/2'], ['-1/2', 'sqrt(3)/2']]);
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }

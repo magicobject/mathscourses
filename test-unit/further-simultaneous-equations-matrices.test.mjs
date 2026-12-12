@@ -510,8 +510,8 @@ test('lesson 1: writing a matrix equation', () => {
   expectMatrix(rightHand, columnOf(S2.b), [[columnOf([...S2.b].reverse()), /wrong order/]]);
   const rearranged = typedAnswerA('Rearrange {m:y=2x-1} and {m:3x+y=9}', ['x', 'y'], (S) => [[[[-S.A[0][0], S.A[0][1]], S.A[1]], /did not change the sign of/], [S.A.map((row) => [row[1], row[0]]), /put the {m:y} column first|put the y column first/]]);
   assert.deepEqual(rearranged.A, [[-2, 1], [3, 1]]);
-  const missing = typedAnswerA('Write {m:x+2y=3} and {m:y=5} as', ['x', 'y'], (S) => [[S.A.map((row) => row.map((x) => (x === 0 ? 1 : x))), /missing {m:x}|missing x/]]);
-  assert.deepEqual(missing.A, [[1, 2], [0, 1]]);
+  const missing = typedAnswerA('Write {m:2x+y=4} and {m:y=3} as', ['x', 'y'], (S) => [[S.A.map((row) => row.map((x) => (x === 0 ? 1 : x))), /missing {m:x}|missing x/]]);
+  assert.deepEqual(missing.A, [[2, 1], [0, 1]]);
   const three = typedAnswerA('Write {m:x+y+z=6}, {m:2y-z=1} and {m:x-3z=-4}', ['x', 'y', 'z'], (S) => [[S.A.map((row) => row.map((x) => (x === 0 ? 1 : x))), /missing unknown has coefficient 0/], [transpose(S.A), /columns as rows/]]);
   assert.deepEqual(three.A, [[1, 1, 1], [0, 2, -1], [1, 0, -3]]);
   // reading a matrix equation back as equations
@@ -541,10 +541,10 @@ test('lesson 1: writing a matrix equation', () => {
 });
 
 test('lessons 2 and 3: the multiple-choice questions about the method', () => {
-  const side = find('Which line gives {m:x}?');
+  const side = find('Which line gives <b>x</b>?');
   covered.add(side);
-  assert.equal(onlyRight(side).html, '{m:x=A^(-1) b}');
-  assert.match(side.options.find((option) => option.html.includes('b A^(-1)')).why, /left.*not defined/);
+  assert.equal(onlyRight(side).html, '<b>x</b> = {m:A^(-1)}<b>c</b>');
+  assert.match(side.options.find((option) => option.html.includes('<b>c</b>{m:A^(-1)}')).why, /left.*not defined/);
   const which = find('Which of these is the solution of {m:2x+y=7} and {m:3x+2y=12}?');
   covered.add(which);
   const S = systemOf(which.text, ['x', 'y']);
@@ -593,7 +593,7 @@ test('lesson 5: no unique solution', () => {
   assert.equal(howMany(S3.A, S3.b), 'infinite');
   covered.add(infinite);
   assert.equal(onlyRight(infinite).html, 'Infinitely many');
-  const none = find('How many solutions do {m:x+2y=3} and {m:x+2y=5} have?');
+  const none = find('How many solutions do {m:3x+y=2} and {m:3x+y=7} have?');
   const S4 = systemOf(none.text, ['x', 'y']);
   assert.equal(howMany(S4.A, S4.b), 'none');
   covered.add(none);
@@ -605,10 +605,10 @@ test('lesson 5: no unique solution', () => {
   const squares = withK('{m:kx+3y=1} and {m:12x+ky=2}');
   assert.deepEqual(solutions((k) => det(squares.at(k).A) === 0), [-6, 6]);
   expectList(squares.question, [6, -6], [[[-det(squares.at(0).A)], /k\^2=36|square root of 36/]]);
-  const same = withK('Find {m:k} so that {m:x+2y=3} and {m:2x+4y=k}');
-  assert.deepEqual(solutions((k) => howMany(same.at(k).A, same.at(k).b) === 'infinite'), [6]);
-  assert.ok(candidates.filter((k) => k !== 6).every((k) => howMany(same.at(k).A, same.at(k).b) === 'none'), 'every other k has no solution');
-  expectValue(same.question, 6, [[same.at(0).b[0], /copied the/]]);
+  const same = withK('Find {m:k} so that {m:3x-y=4} and {m:6x-2y=k}');
+  assert.deepEqual(solutions((k) => howMany(same.at(k).A, same.at(k).b) === 'infinite'), [8]);
+  assert.ok(candidates.filter((k) => k !== 8).every((k) => howMany(same.at(k).A, same.at(k).b) === 'none'), 'every other k has no solution');
+  expectValue(same.question, 8, [[same.at(0).b[0], /copied the/]]);
   const statement = withK('Look at {m:2x+y=3} and {m:6x+3y=k}');
   covered.add(statement.question);
   assert.deepEqual(solutions((k) => howMany(statement.at(k).A, statement.at(k).b) === 'infinite'), [9]);
@@ -639,10 +639,12 @@ test('lesson 6: three equations in three unknowns', () => {
   covered.add(zero);
   assert.equal(det(matricesIn(decode(zero.text))[0]), 0);
   assert.match(onlyRight(zero).html, /no inverse/);
-  const withK = find('The matrix {m:mat(1, 2, k; 0, 1, 1; 1, 0, 1)} has no inverse');
+  const withK = find('The matrix {m:mat(1, k, 2; 0, 1, 1; 1, 0, 3)} has no inverse');
   const at = (k) => matricesIn(decode(withK.text), { k })[0];
-  assert.deepEqual(solutions((k) => det(at(k)) === 0), [3]);
-  expectValue(withK, 3, [[-3, /3\+k=0/]]);
+  assert.deepEqual(solutions((k) => det(at(k)) === 0), [-1]);
+  // the slip: every term of the top-row expansion added, so the middle sign is lost
+  const middleAdded = (k) => { const M = at(k); return M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) + M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]); };
+  expectValue(withK, -1, [[solutions((k) => middleAdded(k) === 0)[0], /added the middle term/]]);
   const nonzero = find('determinant {m:-4}. How many solutions do they have?');
   covered.add(nonzero);
   assert.equal(onlyRight(nonzero).html, 'Exactly one');
@@ -661,16 +663,16 @@ test('lesson 7: putting it together', () => {
   const unknowns = find('Find {m:a} and {m:b}');
   const text = decode(unknowns.text);
   const [coefficientOfY, firstRight] = /\{m:a x\+(\d+)y=(\d+)\}/.exec(text).slice(1).map(Number);
-  const secondRight = Number(/\{m:x\+b y=(\d+)\}/.exec(text)[1]);
+  const [coefficientOfX, secondRight] = /\{m:(\d*)x\+b y=(\d+)\}/.exec(text).slice(1).map((found) => Number(found || 1));
   const [solutionX, solutionY] = /\{m:x=(-?\d+)\}, \{m:y=(-?\d+)\}/.exec(text).slice(1).map(Number);
   const a = (firstRight - coefficientOfY * solutionY) / solutionX;
-  const b = (secondRight - solutionX) / solutionY;
+  const b = (secondRight - coefficientOfX * solutionX) / solutionY;
   const slipA = (firstRight - coefficientOfY * -solutionY) / solutionX;
-  const slipB = (secondRight - solutionX) / -solutionY;
+  const slipB = (secondRight - coefficientOfX * solutionX) / -solutionY;
   expectMatrix(unknowns, columnOf([a, b]), [[columnOf([slipA, slipB]), /y=1/]]);
-  assert.deepEqual([a, b], [3, -3]);
-  assert.equal(a * 3 + 2 * -1, 7);
-  assert.equal(3 + b * -1, 6);
+  assert.deepEqual([a, b], [4, -4]);
+  assert.equal(a * 2 + 3 * -1, 5);
+  assert.equal(2 * 2 + b * -1, 8);
   const cannot = find('cannot be solved with the inverse of the matrix of coefficients');
   covered.add(cannot);
   for (const option of cannot.options) {
@@ -680,7 +682,7 @@ test('lesson 7: putting it together', () => {
   // the worked examples
   assertClose(solve([[1, 2], [2, 3]], [8, 13]), [2, 3]);
   assertClose(solve([[-2, 1], [1, 1]], [1, 7]), [2, 5]);
-  assertClose(solve([[3, 1], [5, 2]], [7, 12]), [2, 1]);
+  assertClose(solve([[4, 1], [7, 2]], [7, 13]), [1, 3]);
   assertClose(solve([[2, 1], [1, 1]], [5, 3]), [2, 1]);
   assertClose(solve([[1, 1, 1], [4, 2, 1], [9, 3, 1]], [6, 11, 18]), [1, 2, 3]);
   for (const x of [1, 2, 3]) assert.equal(x * x + 2 * x + 3, [6, 11, 18][x - 1], 'the curve y = x^2 + 2x + 3 passes through the points');
@@ -688,10 +690,10 @@ test('lesson 7: putting it together', () => {
 });
 
 test('flip it: from the solution back to the right-hand side', () => {
-  const rhs = find('is {m:x=2}, {m:y=-1}, where {m:A=mat(3, 1; 2, 4)}');
+  const rhs = find('is {m:x=3}, {m:y=-1}, where {m:A=mat(2, 3; 1, 4)}');
   const Ar = matricesIn(decode(rhs.text))[0];
-  expectMatrix(rhs, columnOf(apply(Ar, [2, -1])), [[columnOf(apply(Ar, [2, 1])), /treated/], [columnOf(apply(Ar, [-1, 2])), /wrong way round/]]);
-  const unknownP = find('{m:4x-3y=p} and {m:x+y=1} is');
+  expectMatrix(rhs, columnOf(apply(Ar, [3, -1])), [[columnOf(apply(Ar, [3, 1])), /treated/], [columnOf(apply(Ar, [-1, 3])), /wrong way round/]]);
+  const unknownP = find('{m:4x-3y=h} and {m:x+y=1} is');
   const rowP = readEquation('4x-3y=0', ['x', 'y']).row;
   const secondEquation = readEquation('x+y=1', ['x', 'y']);
   assert.equal(secondEquation.row[0] * 2 + secondEquation.row[1] * -1, secondEquation.rhs, 'the other equation holds');
@@ -707,10 +709,10 @@ test('flip it: from the solution back to the right-hand side', () => {
     const S = systemOf(option.html, ['x', 'y']);
     assert.equal(closeTo(apply(S.A, [1, 2]), S.b), option.correct, `option ${option.html}`);
   }
-  const fromInverse = find('The inverse of {m:A} is {m:mat(2, -1; -5, 3)}, and the solution');
+  const fromInverse = find('The inverse of {m:A} is {m:mat(3, -1; -5, 2)}, and the solution');
   const given = matricesIn(decode(fromInverse.text))[0];
-  expectMatrix(fromInverse, columnOf(apply(inverse(given), [1, 2])), [[columnOf(apply(given, [1, 2])), /multiplied the solution by the inverse/]]);
-  const three = find('where {m:A=mat(1, 1, 1; 1, 2, 3; 1, 3, 6)}');
+  expectMatrix(fromInverse, columnOf(apply(inverse(given), [1, 3])), [[columnOf(apply(given, [1, 3])), /multiplied the solution by the inverse/]]);
+  const three = find('where {m:A=mat(1, 2, 0; 0, 1, 3; 2, 0, 1)}');
   const A3 = matricesIn(decode(three.text))[0];
   expectMatrix(three, columnOf(apply(A3, [2, -1, 1])), [[columnOf(apply(A3, [2, 1, 1])), /treated/], [columnOf(apply(A3, [1, -1, 2])), /wrong way round/]]);
   // the worked examples
@@ -733,7 +735,7 @@ test('spot the mistake: every claim in the reasons is true', () => {
   assert.ok(sameMatrix(Mana, transpose(equations.A)), 'her matrix is the transpose of the matrix of the equations');
   assert.ok(sameMatrix(matricesIn(decode(onlyRight(ana).html))[0], equations.A), 'the right option gives the matrix of the equations');
   // Ben: A^-1 on the left; b a column
-  assert.match(onlyRight(find('Ben says')).html, /x=A\^\(-1\) b/);
+  assert.match(onlyRight(find('Ben says')).html, /<b>x<\/b> = \{m:A\^\(-1\)\}<b>c<\/b>/);
   // Chloe: determinant 0 can give infinitely many or none
   assert.equal(howMany([[1, 2], [2, 4]], [3, 6]), 'infinite');
   assert.equal(howMany([[1, 2], [2, 4]], [3, 7]), 'none');
@@ -761,7 +763,7 @@ test('mixed review', () => {
   const S = systemOf(rearranged.text, ['x', 'y']);
   expectMatrix(rearranged, S.A, [[[[-S.A[0][0], S.A[0][1]], S.A[1]], /did not change the sign of/], [S.A.map((row) => [row[1], row[0]]), /put the {m:y} column first|put the y column first/]]);
   assert.deepEqual(S.A, [[-3, 1], [1, 4]]);
-  const none = find('How many solutions do {m:3x+6y=9} and {m:x+2y=4} have?');
+  const none = find('How many solutions do {m:2x-4y=6} and {m:x-2y=5} have?');
   const SN = systemOf(none.text, ['x', 'y']);
   assert.equal(howMany(SN.A, SN.b), 'none');
   covered.add(none);
@@ -770,7 +772,7 @@ test('mixed review', () => {
   const atK = (value) => systemOf(k.text, ['x', 'y'], value, true);
   assert.deepEqual(solutions((value) => det(atK(value).A) === 0), [4]);
   expectValue(k, 4, [[-det(atK(0).A), /3k=12/]]);
-  const p = find('The solution of {m:5x-2y=p}');
+  const p = find('The solution of {m:5x-2y=h}');
   const rowP = readEquation('5x-2y=0', ['x', 'y']).row;
   expectValue(p, rowP[0] * 3 + rowP[1] * -4, [[rowP[0] * 3 + rowP[1] * 4, /lost the sign/]]);
   assert.equal(3 + -4, -1, 'the other equation holds');
@@ -944,11 +946,11 @@ test('every accepted answer is accepted by the checker, in the mode the question
 });
 
 test('a fraction in simplest form is right in a grid box, and so is the same value written another way (an equal fraction or decimal, 9 Dec 2026); the lists of values of k work in either order', () => {
-  const fractions = find('{m:2x+y=1} and {m:3x+4y=2}');
-  assert.ok(matches('2/5 | 1/5', fractions.keys, 'matrix'));
-  assert.ok(matches('4/10 | 1/5', fractions.keys, 'matrix'), 'an equal unsimplified fraction is right');
-  assert.ok(!matches('0.39 | 1/5', fractions.keys, 'matrix'), 'a rounded decimal is not right');
-  assert.ok(!matches('1/5 | 2/5', fractions.keys, 'matrix'), 'the solution the wrong way round is not right');
+  const fractions = find('{m:3x+y=1} and {m:2x+4y=3}');
+  assert.ok(matches('1/10 | 7/10', fractions.keys, 'matrix'));
+  assert.ok(matches('2/20 | 7/10', fractions.keys, 'matrix'), 'an equal unsimplified fraction is right');
+  assert.ok(!matches('0.09 | 7/10', fractions.keys, 'matrix'), 'a rounded decimal is not right');
+  assert.ok(!matches('7/10 | 1/10', fractions.keys, 'matrix'), 'the solution the wrong way round is not right');
   const two = find('{m:kx+3y=1} and {m:12x+ky=2}');
   for (const typedAnswer of ['6, -6', '-6, 6', '6 or -6', '-6 or 6']) assert.ok(matches(typedAnswer, two.keys, 'value'), typedAnswer);
   for (const typedAnswer of ['6', '-6', '6, 6', '-6, -6', '36', '6, -6, 1']) assert.ok(!matches(typedAnswer, two.keys, 'value'), typedAnswer);

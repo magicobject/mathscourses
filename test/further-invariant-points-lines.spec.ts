@@ -26,12 +26,12 @@ async function fillAndCheck(q: Locator, rows: string[][]) {
   await q.getByRole('button', { name: 'Check' }).click();
 }
 
-// the gradients of the invariant lines through the origin of the matrix with rows 1, 1 and -3, 5 (1 and 3)
-const TWO_GRADIENTS = '.q[data-answers="1, 3;3, 1;1 or 3;3 or 1"]';
+// the gradients of the invariant lines through the origin of the matrix with rows 2, 1 and -2, 5 (1 and 2)
+const TWO_GRADIENTS = '.q[data-answers="1, 2;2, 1;1 or 2;2 or 1"]';
 // the line of invariant points of the matrix with rows -1, 4 and -2, 5 (gradient 1/2)
 const ONE_GRADIENT = '.q[data-answers="1/2;0.5"]';
-// the image of (1, 2) under the matrix with rows 2, 1 and 2, 3
-const IMAGE_GRID = '.q[data-answers="4 | 8"]';
+// the image of (2, 3) under the matrix with rows 1, 2 and 3, 2
+const IMAGE_GRID = '.q[data-answers="8 | 12"]';
 
 test.describe('the Invariant points and lines page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
@@ -52,14 +52,14 @@ test.describe('the Invariant points and lines page marks answers as it promises'
 
   test('two gradients are marked right in either order and with "or", and the reversed subtraction gets its own message', async ({ page }) => {
     const q = page.locator(TWO_GRADIENTS).first();
-    await q.getByLabel('Your answer').fill('-1, -3');
+    await q.getByLabel('Your answer').fill('-1, -2');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('reversed the subtraction');
     await q.getByLabel('Your answer').fill('1');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).not.toHaveClass(/q-correct/);
-    for (const typed of ['3, 1', '1 or 3']) {
+    for (const typed of ['2, 1', '1 or 2']) {
       await q.getByLabel('Your answer').fill(typed);
       await q.getByRole('button', { name: 'Check' }).click();
       await expect(q, typed).toHaveClass(/q-correct/);
@@ -69,10 +69,10 @@ test.describe('the Invariant points and lines page marks answers as it promises'
 
   test('a grid for the image of a point marks the right column, and the rows-for-columns slip gets its message', async ({ page }) => {
     const q = page.locator(IMAGE_GRID).first();
-    await fillAndCheck(q, [['6'], ['7']]);
+    await fillAndCheck(q, [['11'], ['10']]);
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('columns of M');
-    await fillAndCheck(q, [['4'], ['8']]);
+    await fillAndCheck(q, [['8'], ['12']]);
     await expect(q).toHaveClass(/q-correct/);
     await expect(q.locator('.mx-cell.mx-right')).toHaveCount(2);
   });
@@ -227,11 +227,11 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator(TWO_GRADIENTS).first();
-      await q.getByLabel('Your answer').fill('-1, -3');
+      await q.getByLabel('Your answer').fill('-1, -2');
       await q.getByRole('button', { name: 'Check' }).click();
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await q.getByLabel('Your answer').fill('1, 3');
+      await q.getByLabel('Your answer').fill('1, 2');
       await q.getByRole('button', { name: 'Check' }).click();
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
@@ -244,9 +244,9 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator(IMAGE_GRID).first();
-      await fillAndCheck(q, [['6'], ['7']]);
+      await fillAndCheck(q, [['11'], ['10']]);
       expect(await violations(page), `${scheme}: wrong grid answer`).toEqual([]);
-      await fillAndCheck(q, [['4'], ['8']]);
+      await fillAndCheck(q, [['8'], ['12']]);
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right grid answer`).toEqual([]);
     }

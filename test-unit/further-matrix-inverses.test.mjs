@@ -280,8 +280,8 @@ test('lesson 1: the 2 by 2 inverse', () => {
   const options = find('Which of these is the inverse of {m:mat(4, 3; 1, 1)}?');
   const target = questionMatrices(options)[0];
   expectMatrixOptions(options, (candidate) => sameMatrix(cleaned(mul(target, candidate)), identity(2)));
-  const [M, N] = questionMatrices(find('{m:M=mat(2, 3; 1, 2)} and {m:N=mat(2, -3; -1, 2)}'));
-  expectValue(find('{m:M=mat(2, 3; 1, 2)} and {m:N=mat(2, -3; -1, 2)}'), mul(M, N)[0][0], [[2 * 2 + 3 * 1, /treated/]]);
+  const [M, N] = questionMatrices(find('{m:M=mat(3, 4; 2, 3)} and {m:N=mat(3, -4; -2, 3)}'));
+  expectValue(find('{m:M=mat(3, 4; 2, 3)} and {m:N=mat(3, -4; -2, 3)}'), mul(M, N)[0][0], [[3 * 3 + 4 * 2, /treated/]]);
   assert.ok(sameMatrix(N, inverse(M)), 'N is the inverse of M');
   const identityQuestion = find('What is {m:M M^(-1)}?');
   covered.add(identityQuestion);
@@ -327,22 +327,22 @@ test('lesson 3: matrices with no inverse', () => {
   expectValue(find('{m:mat(k, 2; 8, k)} has no inverse and'), 4, [[16, /square root/], [-4, /positive/]]);
   const dependsOnK = find('depends on {m:k}. For which values');
   covered.add(dependsOnK);
-  assert.deepEqual(solutions((k) => inverse([[2, k], [3, 6]]) === null), [4]);
-  assert.equal(onlyRight(dependsOnK).html, 'Every value of {m:k} except {m:4}');
-  assert.ok(candidates.filter((k) => inverse([[2, k], [3, 6]]) !== null).length === candidates.length - 1, 'every other k has an inverse');
+  assert.deepEqual(solutions((k) => inverse([[3, k], [2, 4]]) === null), [6]);
+  assert.equal(onlyRight(dependsOnK).html, 'Every value of {m:k} except {m:6}');
+  assert.ok(candidates.filter((k) => inverse([[3, k], [2, 4]]) !== null).length === candidates.length - 1, 'every other k has an inverse');
   const reasons = dependsOnK.options.filter((option) => !option.correct).map((option) => option.why);
-  assert.match(reasons[0], /k is 4 the determinant is 12-12=0/);
-  assert.match(reasons[1], /12-3k\. Setting it to 0 gives k=4, not 12/);
-  assert.match(reasons[2], /2\*6-4\*3=0/);
-  const why = find('Why does a matrix with determinant 0, such as {m:mat(2, 6; 1, 3)}, have no inverse?');
+  assert.match(reasons[0], /k is 6 the determinant is 12-12=0/);
+  assert.match(reasons[1], /12-2k\. Setting it to 0 gives k=6, not 12/);
+  assert.match(reasons[2], /3\*4-6\*2=0/);
+  const why = find('Why does a matrix with determinant 0, such as {m:mat(3, 6; 2, 4)}, have no inverse?');
   covered.add(why);
-  const S = [[2, 6], [1, 3]];
+  const S = [[3, 6], [2, 4]];
   assert.equal(det(S), 0);
-  assertClose(apply(S, [3, 0]), apply(S, [0, 1]), 'two points with the same image');
-  assertClose(apply(S, [3, 0]), [6, 3]);
+  assertClose(apply(S, [2, 0]), apply(S, [0, 1]), 'two points with the same image');
+  assertClose(apply(S, [2, 0]), [6, 4]);
   assert.match(onlyRight(why).html, /same point/);
-  assert.equal(2 + 6 + 1 + 3, 12, 'the entries add up to 12, not 0');
-  assert.match(why.options.find((option) => /add up to zero/.test(option.html)).why, /add up to 12/);
+  assert.equal(3 + 6 + 2 + 4, 15, 'the entries add up to 15, not 0');
+  assert.match(why.options.find((option) => /add up to zero/.test(option.html)).why, /add up to 15/);
   const gridK = find('For {m:k=5}, find {m:M^(-1)}');
   const kMatrix = questionMatrices(gridK, { k: 5 })[0];
   expectMatrix(gridK, inverse(kMatrix), [[slip.noDivide(kMatrix), SLIP_WORDS.noDivide], [slip.keepDiagonal(kMatrix), SLIP_WORDS.keepDiagonal]]);
@@ -355,10 +355,10 @@ test('lesson 3: matrices with no inverse', () => {
 });
 
 test('lesson 4: inverses of products and matrix equations', () => {
-  const product = find('{m:A=mat(2, 1; 1, 1)} and {m:B=mat(1, 1; 0, 1)}. Find {m:(A B)^(-1)}');
+  const product = find('{m:A=mat(4, 7; 1, 2)} and {m:B=mat(1, 1; 0, 1)}. Find {m:(A B)^(-1)}');
   const [A, B] = questionMatrices(product);
   expectMatrix(product, inverse(mul(A, B)), [[cleaned(mul(inverse(A), inverse(B))), /order/]]);
-  const given = find('{m:A^(-1)=mat(1, 2; 0, 1)} and {m:B^(-1)=mat(1, 0; -3, 1)}');
+  const given = find('{m:A^(-1)=mat(1, 4; 0, 1)} and {m:B^(-1)=mat(1, 0; 2, 1)}');
   const [Ai, Bi] = questionMatrices(given);
   expectMatrix(given, mul(Bi, Ai), [[mul(Ai, Bi), /order/]]);
   assert.ok(sameMatrix(mul(Bi, Ai), inverse(mul(inverse(Ai), inverse(Bi)))), 'B^-1 A^-1 is the inverse of A B');
@@ -383,7 +383,7 @@ test('lesson 4: inverses of products and matrix equations', () => {
   const [AL, BL] = questionMatrices(leftEquation);
   expectMatrix(leftEquation, mul(inverse(AL), BL), [[cleaned(mul(BL, inverse(AL))), /on the right/]]);
   assert.ok(sameMatrix(cleaned(mul(AL, mul(inverse(AL), BL))), BL), 'A X = B holds');
-  const rightEquation = find('Find {m:X} when {m:X A=B}.', '{m:A=mat(3, 1; 2, 1)}');
+  const rightEquation = find('Find {m:X} when {m:X A=B}.', '{m:A=mat(5, 4; 1, 1)}');
   const [AR, BR] = questionMatrices(rightEquation);
   expectMatrix(rightEquation, mul(BR, inverse(AR)), [[cleaned(mul(inverse(AR), BR)), /on the left/]]);
   assert.ok(sameMatrix(cleaned(mul(mul(BR, inverse(AR)), AR)), BR), 'X A = B holds');
@@ -413,10 +413,10 @@ test('lesson 5: inverse transformations', () => {
   const stretch = find('is a stretch by a factor of 3 parallel to the y-axis');
   const S = questionMatrices(stretch)[0];
   expectMatrix(stretch, inverse(S), [[[[3, 0], [0, 1]], /x-axis/], [S, /itself/]]);
-  const pointQuestion = find('sends the point {m:P} to {m:(5, 3)}');
+  const pointQuestion = find('sends the point {m:P} to {m:(8, 3)}');
   const Mp = questionMatrices(pointQuestion)[0];
-  expectValue(pointQuestion, apply(inverse(Mp), [5, 3])[0], [[apply(Mp, [5, 3])[0], /applied/], [apply(inverse(Mp), [5, 3])[1], /y-coordinate/]]);
-  assertClose(apply(Mp, apply(inverse(Mp), [5, 3])), [5, 3], 'M sends P to (5, 3)');
+  expectValue(pointQuestion, apply(inverse(Mp), [8, 3])[0], [[apply(Mp, [8, 3])[0], /applied/], [apply(inverse(Mp), [8, 3])[1], /y-coordinate/]]);
+  assertClose(apply(Mp, apply(inverse(Mp), [8, 3])), [8, 3], 'M sends P to (8, 3)');
   const shear = find('The shear {m:M=mat(1, 3; 0, 1)}');
   const Msh = questionMatrices(shear)[0];
   expectValue(shear, apply(inverse(Msh), [8, 2])[0], [[8 + 3 * 2, /added/]]);
@@ -491,12 +491,12 @@ test('lesson 7: putting it together', () => {
   const equation = find('{m:A=mat(2, 1; 5, 3)} and {m:B=mat(1, 4; 2, 0)}');
   const [A, B] = questionMatrices(equation);
   expectMatrix(equation, mul(inverse(A), B), [[cleaned(mul(B, inverse(A))), /on the right/]]);
-  const reflection = reflectionMatrix([0, 1], [1, 0]);
-  const enlargement = [[2, 0], [0, 2]];
-  const combined = mul(enlargement, reflection);
-  const combinedQuestion = find('followed by the enlargement with scale factor 2');
-  expectValue(combinedQuestion, apply(inverse(combined), [6, 4])[0], [[apply(combined, [6, 4])[0], /applied/], [apply(inverse(combined), [6, 4])[1], /y-coordinate/]]);
-  assertClose(apply(combined, apply(inverse(combined), [6, 4])), [6, 4]);
+  const quarterTurn = reflectionMatrix([0, 1], [-1, 0]);
+  const enlargement = [[3, 0], [0, 3]];
+  const combined = mul(enlargement, quarterTurn);
+  const combinedQuestion = find('followed by the enlargement with scale factor 3');
+  expectValue(combinedQuestion, apply(inverse(combined), [-6, 9])[0], [[apply(combined, [-6, 9])[0], /applied/], [apply(inverse(combined), [-6, 9])[1], /y-coordinate/]]);
+  assertClose(apply(combined, apply(inverse(combined), [-6, 9])), [-6, 9]);
   const must = find('Which statement must be true?');
   covered.add(must);
   assert.equal(onlyRight(must).html, '{m:det M != 0}');
@@ -538,8 +538,8 @@ test('flip it: from the inverse back to the matrix', () => {
   const whichMatrix = find('as its inverse?');
   const Nw = questionMatrices(whichMatrix)[0];
   expectMatrixOptions(whichMatrix, (candidate) => sameMatrix(cleaned(mul(candidate, Nw)), identity(2)));
-  const images = find('sends {m:(1, 0)} to {m:(3, 1)} and {m:(0, 1)} to {m:(2, 1)}');
-  const T = transpose([[3, 1], [2, 1]]);
+  const images = find('sends {m:(1, 0)} to {m:(4, 3)} and {m:(0, 1)} to {m:(1, 1)}');
+  const T = transpose([[4, 3], [1, 1]]);
   expectMatrix(images, inverse(T), [[inverse(transpose(T)), /images as rows/], [T, /matrix of \{m:T\} itself/]]);
   // the worked examples
   assertClose(inverse([[3, -2], [-4, 3]]), [[3, 2], [4, 3]]);
@@ -559,9 +559,9 @@ test('spot the mistake: every claim in the reasons is true', () => {
   assert.match(onlyRight(ana).html, /did not change the signs of {m:1} and {m:7}/);
   assert.match(onlyRight(ana).html, /mat\(4, -1; -7, 2\)/);
   // Ben: the determinant is 0, so there is no inverse; the zero matrix is no inverse either
-  assert.equal(det([[2, 6], [1, 3]]), 0);
-  assert.equal(inverse([[2, 6], [1, 3]]), null);
-  assertClose(mul([[2, 6], [1, 3]], [[0, 0], [0, 0]]), [[0, 0], [0, 0]]);
+  assert.equal(det([[5, 10], [2, 4]]), 0);
+  assert.equal(inverse([[5, 10], [2, 4]]), null);
+  assertClose(mul([[5, 10], [2, 4]], [[0, 0], [0, 0]]), [[0, 0], [0, 0]]);
   assert.match(onlyRight(ben).html, /no inverse at all/);
   // Chloe: A^-1 B^-1 is the matrix she wrote and it is not the inverse of A B
   const chloeA = [[1, 1], [0, 1]];
@@ -633,7 +633,7 @@ function examMatrices(n, unknowns) {
 test('the exam question: every part worked out again', () => {
   const part = (letter) => find(`<b>(${letter})</b>`);
   const [M, N] = examMatrices(1);
-  expectValue(part('a'), det(M), [[3 * 2 + 1 * 5, /added/], [-det(M), /other way round/]]);
+  expectValue(part('a'), det(M), [[7 * 1 + 3 * 2, /added/], [-det(M), /other way round/]]);
   expectMatrix(part('b'), inverse(M), [[slip.keepDiagonal(M), SLIP_WORDS.keepDiagonal], [slip.keepSigns(M), SLIP_WORDS.keepSigns]]);
   expectMatrix(part('c'), inverse(mul(M, N)), [[cleaned(mul(inverse(M), inverse(N))), /order reverses/]]);
   covered.add(part('d'));

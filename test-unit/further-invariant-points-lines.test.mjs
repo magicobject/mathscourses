@@ -208,7 +208,7 @@ test('the warm-up and recap answers and their slips', () => {
 });
 
 test('lesson 1: invariant points', () => {
-  const M1 = [[2, -1], [1, 0]];
+  const M1 = [[4, -3], [1, 0]];
   const q1 = find('Which of these points is invariant under M?');
   covered.add(q1);
   assert.ok(sameMatrix(questionMatrix(q1), M1));
@@ -284,7 +284,7 @@ test('lesson 2: lines of invariant points', () => {
 });
 
 test('lesson 3: invariant lines', () => {
-  for (const [fragment, M] of [['the reflection in the y-axis. Which of these lines', [[-1, 0], [0, 1]]], ['{m:M=mat(3, 0; 0, 1)}. Which of these lines is invariant under M?', [[3, 0], [0, 1]]]]) {
+  for (const [fragment, M] of [['the reflection in the y-axis. Which of these lines', [[-1, 0], [0, 1]]], ['{m:M=mat(5, 0; 0, 1)}. Which of these lines is invariant under M?', [[5, 0], [0, 1]]]]) {
     const q = find(fragment);
     covered.add(q);
     assert.ok(sameMatrix(questionMatrix(q), M));
@@ -308,18 +308,18 @@ test('lesson 3: invariant lines', () => {
 });
 
 test('lesson 4: invariant lines through the origin', () => {
-  const MC = [[1, 1], [-3, 5]];
-  assert.deepEqual(invariantDirections(MC).gradients, [1, 3]);
-  expectList(find('{m:M=mat(1, 1; -3, 5)}. Type your answers'), [1, 3], [[[-1, -3], /reversed/], [[1, 1 / 3], /y over x/]]);
+  const MC = [[2, 1], [-2, 5]];
+  assert.deepEqual(invariantDirections(MC).gradients, [1, 2]);
+  expectList(find('{m:M=mat(2, 1; -2, 5)}. Type your answers'), [1, 2], [[[-1, -2], /reversed/], [[1, 1 / 2], /y over x/]]);
   const M25 = [[0, 2], [3, 5]];
   assert.deepEqual(invariantDirections(M25).gradients, [-0.5, 3]);
   expectList(find('{m:M=mat(0, 2; 3, 5)}'), [-0.5, 3], [[[0.5, -3], /reversed/], [[1 / 3, -2], /upside down/]]);
-  const M26 = [[3, 1], [-1, 1]];
-  assert.deepEqual(invariantDirections(M26).gradients, [-1]);
-  expectValue(find('the only invariant line through the origin of {m:M=mat(3, 1; -1, 1)}'), -1, [[1, /reversed/]]);
-  const M27 = [[2, 0], [3, 1]];
-  assert.deepEqual(invariantDirections(M27).gradients, [3, Infinity]);
-  expectValue(find('has two invariant lines through the origin. One is the y-axis'), 3, [[-3, /reversed/], [1 / 3, /y over x/]]);
+  const M26 = [[5, 1], [-4, 1]];
+  assert.deepEqual(invariantDirections(M26).gradients, [-2]);
+  expectValue(find('the only invariant line through the origin of {m:M=mat(5, 1; -4, 1)}'), -2, [[2, /reversed/]]);
+  const M27 = [[3, 0], [4, 1]];
+  assert.deepEqual(invariantDirections(M27).gradients, [2, Infinity]);
+  expectValue(find('has two invariant lines through the origin. One is the y-axis'), 2, [[-2, /reversed/], [1 / 2, /y over x/]]);
   const shear = find('{m:M=mat(1, 2; 0, 1)}. How many invariant lines through the origin does M have?');
   covered.add(shear);
   assert.equal(countInvariantLines(questionMatrix(shear)), 1);
@@ -331,21 +331,26 @@ test('lesson 4: invariant lines through the origin', () => {
   expectValue(find('{m:M=mat(1, k; 6, 2)}. The line {m:y=2x} is invariant'), 2, [[3, /10\+2/]]);
   const MA = [[2, 1], [2, 3]];
   assert.ok(lineIsInvariant(MA, y_equals(2)));
-  expectMatrix(find('Find the image of the point {m:(1, 2)}, which is on the invariant line'), column(...apply(MA, [1, 2])), [[mul(transpose(MA), column(1, 2)), /columns of M/]]);
+  const M32 = [[1, 2], [3, 2]];
+  assert.ok(lineIsInvariant(M32, y_equals(1.5)));
+  expectMatrix(find('Find the image of the point {m:(2, 3)}, which is on the invariant line'), column(...apply(M32, [2, 3])), [[mul(transpose(M32), column(2, 3)), /columns of M/]]);
   assert.deepEqual(invariantDirections(MA).gradients, [-1, 2]);
 });
 
 test('lesson 5: invariant lines not through the origin', () => {
   const shear = [[1, 2], [0, 1]];
-  const q = find('{m:M=mat(1, 2; 0, 1)}. Which of these lines is invariant under M?');
+  const leftShear = [[1, -2], [0, 1]];
+  const q = find('{m:M=mat(1, -2; 0, 1)}. Which of these lines is invariant under M?');
   covered.add(q);
-  for (const option of q.options) assert.equal(lineIsInvariant(shear, lineFromOption(option.html)), option.correct, option.html);
+  for (const option of q.options) assert.equal(lineIsInvariant(leftShear, lineFromOption(option.html)), option.correct, option.html);
   // families: which gradient m has y = mx + k invariant for EVERY k
   const everyK = (M, m) => [-7, -2, 1, 3, 10].every((k) => lineIsInvariant(M, y_equals(m, k)));
   const MA = [[2, 1], [2, 3]];
   const M34 = [[3, 2], [1, 2]];
   const M73 = [[2, 1], [3, 4]];
-  for (const [fragment, M, answer, other] of [['{m:M=mat(2, 1; 2, 3)} has an invariant line {m:y=mx+k} for every value', MA, 2, -1], ['{m:M=mat(3, 2; 1, 2)} has an invariant line {m:y=mx+k} for every value', M34, 0.5, -1], ['{m:M=mat(2, 1; 3, 4)} has an invariant line {m:y=mx+k} for every value', M73, 3, -1]]) {
+  const M64 = [[3, 1], [6, 4]];
+  const M52 = [[5, 2], [2, 2]];
+  for (const [fragment, M, answer, other] of [['{m:M=mat(3, 1; 6, 4)} has an invariant line {m:y=mx+k} for every value', M64, 3, -2], ['{m:M=mat(5, 2; 2, 2)} has an invariant line {m:y=mx+k} for every value', M52, 0.5, -2], ['{m:M=mat(2, 1; 3, 4)} has an invariant line {m:y=mx+k} for every value', M73, 3, -1]]) {
     const gradients = invariantDirections(M).gradients;
     assert.deepEqual(gradients.filter((g) => everyK(M, g)), [answer], fragment);
     assert.ok(gradients.includes(other));
@@ -353,12 +358,15 @@ test('lesson 5: invariant lines not through the origin', () => {
   }
   // d - 1 - b m
   const dMinus = (M, m) => M[1][1] - 1 - M[0][1] * m;
-  expectValue(find('Work out {m:d-1-b m} for {m:m=-1}'), dMinus(MA, -1), [[3 - 1 - 1, /-1\*\(-1\)/], [3 - (1 * -1), /forgot/]]);
-  assert.ok(near(dMinus(MA, 2), 0) && near(dMinus(M34, 0.5), 0));
+  expectValue(find('Work out {m:d-1-b m} for {m:m=-2}'), dMinus(M64, -2), [[4 - 1 - 2, /-1\*\(-2\)/], [4 - (1 * -2), /forgot/]]);
+  assert.ok(near(dMinus(MA, 2), 0) && near(dMinus(M34, 0.5), 0) && near(dMinus(M64, 3), 0) && near(dMinus(M52, 0.5), 0));
   assert.ok(everyK(shear, 0));
-  // the image of (0, 3)
-  assert.ok(lineIsInvariant(MA, y_equals(2, 3)));
-  expectMatrix(find('The point {m:(0, 3)} is on the line {m:y=2x+3}. Find its image'), column(...apply(MA, [0, 3])), [[mul(transpose(MA), column(0, 3)), /columns of M/]]);
+  // the lesson's opening example: y = 2x + 3 is invariant under MA, y = -x + 3 is not, and the worked example's check line
+  assert.ok(lineIsInvariant(MA, y_equals(2, 3)) && !lineIsInvariant(MA, y_equals(-1, 3)) && lineIsInvariant(MA, y_equals(2, -1)));
+  assert.ok(samePoint(apply(MA, [0, -1]), [-1, -3]));
+  // the image of (0, 2)
+  assert.ok(lineIsInvariant(M64, y_equals(3, 2)));
+  expectMatrix(find('The point {m:(0, 2)} is on the line {m:y=3x+2}. Find its image'), column(...apply(M64, [0, 2])), [[mul(transpose(M64), column(0, 2)), /columns of M/]]);
   // the structural statement
   const parallel = find('An invariant line does not pass through the origin. Which statement must be true?');
   covered.add(parallel);
@@ -366,7 +374,7 @@ test('lesson 5: invariant lines not through the origin', () => {
   // vertical lines
   const verticals = (M) => { const set = [-3, -1, 0, 2, 4].filter((h) => lineIsInvariant(M, x_equals(h))); return set.length === 5 ? 'every' : set.length === 0 ? 'none' : set.length === 1 && set[0] === 0 ? 'y-axis' : 'other'; };
   const label = (option) => (/Every vertical line/.test(option.html) ? 'every' : /Only the y-axis/.test(option.html) ? 'y-axis' : /None/.test(option.html) ? 'none' : 'other');
-  for (const fragment of ['{m:M=mat(1, 0; 5, 1)}. Which vertical lines', '{m:M=mat(2, 0; 1, 1)}. Which vertical lines', '{m:P=mat(2, 0; 5, 1)}. Which vertical lines']) {
+  for (const fragment of ['{m:M=mat(1, 0; -2, 1)}. Which vertical lines', '{m:M=mat(2, 0; 1, 1)}. Which vertical lines', '{m:A=mat(3, 0; -2, 1)}. Which vertical lines']) {
     const question = find(fragment);
     covered.add(question);
     assert.equal(label(ONE_OF_THEM(question)), verticals(questionMatrix(question)), fragment);
@@ -389,11 +397,13 @@ test('lesson 6: the standard transformations', () => {
   expectValue(find('{m:M=mat(frac(3, 5), frac(4, 5); frac(4, 5), -frac(3, 5))} is a reflection'), 0.5, [[-0.5, /positive/], [2, /upside down/]]);
   expectValue(find('{m:M=mat(-frac(3, 5), frac(4, 5); frac(4, 5), frac(3, 5))} is a reflection'), 2, [[-2, /positive/], [0.5, /upside down/]]);
   // the reflection in y = x: lines perpendicular to the mirror
-  const swap = find('is the reflection in the line {m:y=x}. Which of these lines is invariant under M?');
-  covered.add(swap);
-  for (const option of swap.options) assert.equal(lineIsInvariant([[0, 1], [1, 0]], lineFromOption(option.html)), option.correct, option.html);
+  const mirror = find('reflects every point in the y-axis. Which of these lines');
+  covered.add(mirror);
+  assert.ok(sameMatrix(questionMatrix(mirror), [[-1, 0], [0, 1]]));
+  for (const option of mirror.options) assert.equal(lineIsInvariant([[-1, 0], [0, 1]], lineFromOption(option.html)), option.correct, option.html);
   // the stretch: two invariant lines through the origin
   assert.deepEqual(invariantDirections([[3, 0], [0, 1]]).gradients, [0, Infinity]);
+  assert.deepEqual(invariantDirections([[1, 0], [0, 3]]).gradients.map((gradient) => gradient + 0), [0, Infinity], '-0 read as 0');
   expectValue(find('is a stretch. How many invariant lines through the origin does it have'), 2, [[1, /x-axis/]]);
   // which matrix has no invariant line
   const none = find('Which of these matrices has no invariant line through the origin?');
@@ -436,7 +446,7 @@ test('lesson 7: finding unknown entries', () => {
   assert.equal(statement.options.findIndex((option) => option.correct), 0);
   assert.equal(statement.options[0].html, '{m:M P=P}');
   // the image of (4, 5)
-  const N = [[-2, 2], [0, 1]];
+  const N = [[3, -1], [2, 1]];
   expectMatrix(find('Find the image of the point {m:(4, 5)}'), column(...apply(N, [4, 5])), [[mul(transpose(N), column(4, 5)), /columns of M/]]);
   // the worked examples
   assert.ok(samePoint(apply([[-2, 2], [0, 1]], [2, 3]), [2, 3]));
@@ -457,16 +467,17 @@ test('flip it: building a matrix from what it leaves alone', () => {
   assert.ok(lineIsFixed(fromImages([1, 0], [4, 1]), y_equals(0)));
   assert.ok(lineIsFixed(fromImages([1, 3], [0, 1]), x_equals(0)));
   assert.ok(lineIsFixed(fromImages([3, 1], [-2, 0]), y_equals(1)));
-  // two invariant lines y = x and y = 3x for [[a, 1], [c, d]]
+  // two invariant lines y = x and y = 3x for [[a, 2], [c, d]]
   const triples = [];
-  for (let a = -6; a <= 6; a += 1) for (let c = -6; c <= 6; c += 1) for (let d = -6; d <= 6; d += 1) {
-    const M = [[a, 1], [c, d]];
+  for (let a = -9; a <= 9; a += 1) for (let c = -9; c <= 9; c += 1) for (let d = -9; d <= 9; d += 1) {
+    const M = [[a, 2], [c, d]];
     const lines = invariantDirections(M);
     if (!lines.all && lines.gradients.length === 2 && near(lines.gradients[0], 1) && near(lines.gradients[1], 3)) triples.push([a, c, d]);
   }
-  assert.ok(triples.length > 0 && triples.every(([, c]) => c === -3) && triples.every(([a, , d]) => d - a === 4));
-  expectValue(find('Find {m:c}. Type only the number.', 'invariant lines {m:y=x} and {m:y=3x}'), -3, [[3, /last number/]]);
-  expectValue(find('Find {m:d-a}. Type only the number.'), 4, [[-4, /a-d/]]);
+  assert.ok(triples.length > 0 && triples.every(([, c]) => c === -6) && triples.every(([a, , d]) => d - a === 8));
+  assert.ok(lineIsInvariant([[1, 2], [-6, 9]], y_equals(1)) && lineIsInvariant([[1, 2], [-6, 9]], y_equals(3)));
+  expectValue(find('Find {m:c}. Type only the number.', 'invariant lines {m:y=x} and {m:y=3x}'), -6, [[6, /last number/], [-3, /in front of/]]);
+  expectValue(find('Find {m:d-a}. Type only the number.'), 8, [[-8, /a-d/], [4, /in front of/]]);
   const matrices = find('has a line of invariant points that is the line {m:y=x}');
   covered.add(matrices);
   for (const option of matrices.options) {
@@ -488,41 +499,43 @@ test('spot the mistake: every claim in the reasons is true', () => {
   assert.ok(near(fixedPoints(A).gradient, -2));
   assert.match(spot[0].options[0].html, /y=-2x/);
   // Ben
-  const B = [[2, 1], [2, 3]];
-  assert.deepEqual(invariantDirections(B).gradients, [-1, 2]);
-  assert.ok(!lineIsInvariant(B, y_equals(1)));
-  assert.deepEqual([1, -2].map((m) => m * m + m - 2), [0, 0], 'his wrong equation has roots 1 and -2');
+  const B = [[4, 1], [6, 3]];
+  assert.deepEqual(invariantDirections(B).gradients, [-3, 2]);
+  assert.ok(!lineIsInvariant(B, y_equals(3)) && samePoint(apply(B, [1, 3]), [7, 15]));
+  assert.deepEqual([3, -2].map((m) => m * m - m - 6), [0, 0], 'his wrong equation has roots 3 and -2');
   assert.match(spot[1].options[0].html, /m=2/);
   // Cara
-  assert.ok(samePoint(apply(B, [1, 2]), [4, 8]) && lineIsInvariant(B, y_equals(2)));
+  const C = [[3, 1], [4, 3]];
+  assert.ok(samePoint(apply(C, [1, 2]), [5, 10]) && lineIsInvariant(C, y_equals(2)));
   // Dev
   assert.equal(invariantDirections([[-1, 0], [0, -1]]).all, true);
   assert.ok(samePoint(apply([[-1, 0], [0, -1]], [1, 1]), [-1, -1]));
   // Eve
-  assert.ok(!lineIsInvariant([[1, 2], [0, 1]], x_equals(0)));
-  assert.ok(samePoint(apply([[1, 2], [0, 1]], [0, 1]), [2, 1]));
+  assert.ok(!lineIsInvariant([[1, 3], [0, 1]], x_equals(0)));
+  assert.ok(samePoint(apply([[1, 3], [0, 1]], [0, 1]), [3, 1]));
   // Finn
-  const swap = [[0, 1], [1, 0]];
-  assert.ok(samePoint(apply(swap, [0, 3]), [3, 0]));
-  assert.ok(!lineIsInvariant(swap, y_equals(1, 3)) && lineIsInvariant(swap, y_equals(-1, 3)));
+  const mirror = [[1, 0], [0, -1]];
+  assert.ok(samePoint(apply(mirror, [0, 3]), [0, -3]) && samePoint(apply(mirror, [2, 5]), [2, -5]));
+  assert.ok(!lineIsInvariant(mirror, y_equals(0, 3)) && lineIsInvariant(mirror, x_equals(2)));
   // Gina
-  const G = [[2, 1], [1, 1]];
-  assert.equal((G[0][0] - 1) * (G[1][1] - 1) - G[0][1] * G[1][0], -1);
+  const G = [[3, 1], [1, 2]];
+  assert.equal((G[0][0] - 1) * (G[1][1] - 1) - G[0][1] * G[1][0], 1);
   assert.equal(fixedPoints(G).kind, 'origin');
-  assert.ok(samePoint(apply(G, [1, 1]), [3, 2]));
+  assert.ok(samePoint(apply(G, [1, 1]), [4, 3]));
 });
 
 test('mixed review', () => {
-  const shear = find('{m:M=mat(1, 2; 0, 1)}. Which statement describes the invariant points of M?');
+  const shear = find('{m:M=mat(1, 0; -4, 1)}. Which statement describes the invariant points of M?');
   covered.add(shear);
   assert.equal(fixedPoints(questionMatrix(shear)).kind, 'line');
+  assert.ok(lineIsFixed(questionMatrix(shear), x_equals(0)));
   assert.match(ONE_OF_THEM(shear).html, /one line through the origin/);
   assert.deepEqual(solutions((k) => samePoint(apply([[k, 1], [2, -3]], [2, 1]), [2, 1])), [0.5]);
   expectValue(find('{m:M=mat(k, 1; 2, -3)}'), 0.5, [[1.5, /2k=2\+1/]]);
   assert.deepEqual(invariantDirections([[3, 1], [2, 2]]).gradients, [-2, 1]);
   expectList(find('{m:M=mat(3, 1; 2, 2)}'), [1, -2], [[[2, -1], /reversed/]]);
-  const MA = [[2, 1], [2, 3]];
-  const lines = find('{m:M=mat(2, 1; 2, 3)}. Which of these lines is invariant under M?');
+  const MA = [[2, 1], [4, 5]];
+  const lines = find('{m:M=mat(2, 1; 4, 5)}. Which of these lines is invariant under M?');
   covered.add(lines);
   for (const option of lines.options) assert.equal(lineIsInvariant(MA, lineFromOption(option.html)), option.correct, option.html);
   const enlargement = find('is an enlargement with scale factor 3');
@@ -545,16 +558,16 @@ test('mixed review', () => {
 });
 
 test('the exam question: every part worked out again', () => {
-  const M = [[3, 2], [1, 2]];
+  const M = [[4, 3], [2, 3]];
   expectValue(find('Work out {m:(a-1)(d-1)-b c} for the matrix'), (M[0][0] - 1) * (M[1][1] - 1) - M[0][1] * M[1][0], [[(M[0][0] - 1) * (M[1][1] - 1) + M[0][1] * M[1][0], /added/]]);
   assert.ok(near(fixedPoints(M).gradient, -1));
   expectValue(find('The matrix M has a line of invariant points through the origin. Find its gradient'), -1, [[1, /changing its sign/]]);
-  assert.deepEqual(invariantDirections(M).gradients, [-1, 0.5]);
-  expectList(find('Find the gradients of the invariant lines of M that pass through the origin'), [0.5, -1], [[[-0.5, 1], /reversed/], [[2, -1], /upside down/]]);
-  assert.ok(lineIsInvariant(M, y_equals(0.5, 3)));
+  assert.deepEqual(invariantDirections(M).gradients.map((gradient) => Math.round(gradient * 1e9) / 1e9), [-1, Math.round((2 / 3) * 1e9) / 1e9]);
+  expectList(find('Find the gradients of the invariant lines of M that pass through the origin'), [2 / 3, -1], [[[-2 / 3, 1], /reversed/], [[3 / 2, -1], /upside down/]]);
+  assert.ok(lineIsInvariant(M, y_equals(2 / 3, 3)));
   const k = [-6, -3, 0, 2, 4].filter((value) => lineIsInvariant(M, y_equals(-1, value)));
   assert.deepEqual(k, [0]);
-  expectValue(find('is invariant for one value of {m:k} only'), 0, [[3, /d-1-b m=3/]]);
+  expectValue(find('is invariant for one value of {m:k} only'), 0, [[5, /d-1-b m=5/]]);
   const pairs = [];
   for (const s of candidates.filter((x) => Number.isInteger(x))) for (const t of candidates.filter((x) => Number.isInteger(x))) if (samePoint(apply([[s, 1], [t, 3]], [1, 2]), [1, 2])) pairs.push([s, t]);
   assert.deepEqual(pairs, [[-1, -4]]);
@@ -573,10 +586,10 @@ test('the exam question: every part worked out again', () => {
   covered.add(P);
   assert.deepEqual([-3, -1, 0, 2, 4].filter((h) => lineIsInvariant(questionMatrix(P), x_equals(h))), [0]);
   assert.equal(ONE_OF_THEM(P).html, 'Only the y-axis');
-  assert.deepEqual(solutions((value) => lineIsInvariant([[3, 1], [value, 4]], y_equals(2))), [2]);
-  expectValue(find('<b>(m)</b>'), 2, [[10, /y-coordinate that the image must have/], [18, /10\+8/]]);
-  assert.equal(countInvariantLines([[0, -1], [1, 0]]), 0);
-  assert.ok(samePoint(apply([[0, -1], [1, 0]], [0, 1]), [-1, 0]));
+  assert.deepEqual(solutions((value) => lineIsInvariant([[1, 2], [value, 5]], y_equals(3))), [6]);
+  expectValue(find('<b>(m)</b>'), 6, [[21, /y-coordinate that the image must have/], [36, /21\+15/]]);
+  assert.equal(countInvariantLines([[0, 1], [-1, 0]]), 0);
+  assert.ok(samePoint(apply([[0, 1], [-1, 0]], [0, 1]), [1, 0]));
   for (const question of written) covered.add(question);
 });
 
@@ -754,9 +767,9 @@ test('every accepted answer is accepted by the checker, in the mode the question
 });
 
 test('a list of gradients is accepted in either order and with "or", and one gradient, or a wrong one, is not', () => {
-  const two = find('{m:M=mat(1, 1; -3, 5)}. Type your answers');
-  for (const typedAnswer of ['1, 3', '3, 1', '1 or 3', '3 or 1']) assert.ok(matches(typedAnswer, two.keys, 'value'), typedAnswer);
-  for (const typedAnswer of ['1', '3', '1, 4', '-1, -3', '1, 3, 3']) assert.ok(!matches(typedAnswer, two.keys, 'value'), typedAnswer);
+  const two = find('{m:M=mat(2, 1; -2, 5)}. Type your answers');
+  for (const typedAnswer of ['1, 2', '2, 1', '1 or 2', '2 or 1']) assert.ok(matches(typedAnswer, two.keys, 'value'), typedAnswer);
+  for (const typedAnswer of ['1', '2', '1, 4', '-1, -2', '1, 2, 2']) assert.ok(!matches(typedAnswer, two.keys, 'value'), typedAnswer);
   const half = find('{m:M=mat(0, 2; 3, 5)}');
   for (const typedAnswer of ['3, -1/2', '-0.5, 3', '-1/2 or 3']) assert.ok(matches(typedAnswer, half.keys, 'value'), typedAnswer);
   assert.ok(!matches('3, 1/2', half.keys, 'value'));

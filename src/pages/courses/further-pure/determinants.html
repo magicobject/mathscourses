@@ -195,13 +195,13 @@
       <div class="solution"><p>{m:dmat(frac(1, 2), 3; 4, 6)=frac(1, 2)*6-3*4=3-12=-9}.</p></div>
     </div>
 
-    <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">The matrix {m:mat(k, 3; 2, 4)} has determinant 14. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Write the determinant: {m:k*4-3*2=14}.</li><li>That is {m:4k-6=14}.</li></ol>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The matrix {m:mat(k, 2; 3, 5)} has determinant 14. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Write the determinant: {m:k*5-2*3=14}.</li><li>That is {m:5k-6=14}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">You took 6 away from 14. The equation is {m:4k-6=14}, so {m:4k=14+6=20}.</li>
+        <li data-if="1.6">You took 6 away from 14. The equation is {m:5k-6=14}, so {m:5k=14+6=20}.</li>
       </ul>
-      <div class="solution"><p>{m:4k-6=14} gives {m:4k=20} and {m:k=5}.</p></div>
+      <div class="solution"><p>{m:5k-6=14} gives {m:5k=20} and {m:k=4}. Check: {m:dmat(4, 2; 3, 5)=4*5-2*3=20-6=14}.</p></div>
     </div>
 
     <div class="q" data-answers="-2" data-mode="value">
@@ -344,7 +344,7 @@
       <li>A <b>reflection</b> in a line through the origin has determinant {m:-1}. It keeps area, and reverses orientation.</li>
       <li>An <b>enlargement</b> with scale factor {m:k} and centre the origin has determinant {m:k^2}, because it multiplies each of two lengths by {m:k}.</li>
       <li>A <b>stretch</b> with scale factor {m:k} parallel to an axis has determinant {m:k}.</li>
-      <li>A <b>shear</b> such as {m:mat(1, 2; 0, 1)} has determinant 1: it slides the shape without changing its area.</li>
+      <li>A <b>shear</b> is a transformation you have not met before. The matrix {m:mat(1, 2; 0, 1)} leaves {m:(1, 0)} where it is and sends {m:(0, 1)} to {m:(2, 1)}, so it slides the top of the unit square 2 to the right. The square becomes a parallelogram with the same base and height, so the area is unchanged: the determinant is {m:1*1-2*0=1}.</li>
     </ul>
     <div class="key">
       <p><b>Key idea:</b> the size of {m:det M} is the area scale factor. A positive determinant keeps orientation and a negative one reverses it, as a reflection does. A determinant of {m:-3} means the area is multiplied by 3 <i>and</i> the shape is turned over.</p>
@@ -430,14 +430,14 @@
       <div class="solution"><p>{m:dmat(-2, 0; 0, 3)=(-2)*3-0*0=-6}. The area scale factor is 6, and the shape is turned over.</p></div>
     </div>
 
-    <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">{m:M=mat(2, k; 1, 3)} reverses orientation and multiplies area by 4. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The determinant is negative, with size 4, so {m:det M=-4}.</li><li>{m:6-k=-4}.</li></ol>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">{m:M=mat(3, k; 1, 2)} reverses orientation and multiplies area by 5. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The determinant is negative, with size 5, so {m:det M=-5}.</li><li>{m:3*2-k*1=6-k}, so {m:6-k=-5}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That value gives a determinant of {m:6-2=4}, which is positive, so the orientation is kept. You need {m:6-k=-4}.</li>
-        <li data-if="-10">You dropped a sign. {m:6-k=-4} gives {m:-k=-10}, and dividing by {m:-1} gives {m:k=10}.</li>
+        <li data-if="1">That value gives a determinant of {m:6-1=5}, which is positive, so the orientation is kept. You need {m:6-k=-5}.</li>
+        <li data-if="-11">You dropped a sign. {m:6-k=-5} gives {m:-k=-11}, and dividing by {m:-1} gives {m:k=11}.</li>
       </ul>
-      <div class="solution"><p>{m:2*3-k*1=-4} gives {m:6-k=-4}, so {m:k=10}. Check: {m:dmat(2, 10; 1, 3)=6-10=-4}.</p></div>
+      <div class="solution"><p>{m:3*2-k*1=-5} gives {m:6-k=-5}, so {m:k=11}. Check: {m:dmat(3, 11; 1, 2)=6-11=-5}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -505,11 +505,11 @@
       <p class="qtext">Which of these matrices is singular?</p>
       <ul class="options">
         <li data-why="The determinant is 1 times 4-2 times 3=4-6=-2, which is not 0.">{m:mat(1, 2; 3, 4)}</li>
-        <li data-correct>{m:mat(2, 4; 3, 6)}</li>
+        <li data-correct>{m:mat(3, 9; 2, 6)}</li>
         <li data-why="The determinant is 3 times 2-1 times 5=6-5=1, which is not 0.">{m:mat(3, 1; 5, 2)}</li>
       </ul>
       <ol class="ladder"><li>A matrix is singular when its determinant is 0.</li><li>Work out {m:a d-b c} for each.</li></ol>
-      <div class="solution"><p>{m:dmat(2, 4; 3, 6)=2*6-4*3=12-12=0}.</p></div>
+      <div class="solution"><p>{m:dmat(3, 9; 2, 6)=3*6-9*2=18-18=0}.</p></div>
     </div>
 
     <div class="q" data-answers="2" data-mode="value">
@@ -550,14 +550,14 @@
       <div class="solution"><p>The unit square is squashed flat, to a line or a point. So the whole plane goes onto a line through the origin (or onto the origin when all four entries are 0).</p></div>
     </div>
 
-    <div class="q" data-answers="-3" data-mode="value">
-      <p class="qtext">{m:M=mat(2, 6; 1, 3)} sends the point {m:(3, 0)} to {m:(6, 3)}. The point {m:(x, 2)} is also sent to {m:(6, 3)}. Find {m:x}. Type only the number.</p>
-      <ol class="ladder"><li>Find the image of {m:(x, 2)} in terms of {m:x}.</li><li>{m:mat(2, 6; 1, 3)mat(x; 2)=mat(2x+12; x+6)}. The top number must be 6.</li></ol>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">{m:M=mat(3, 6; 1, 2)} sends the point {m:(4, 0)} to {m:(12, 4)}. The point {m:(x, 3)} is also sent to {m:(12, 4)}. Find {m:x}. Type only the number.</p>
+      <ol class="ladder"><li>Find the image of {m:(x, 3)} in terms of {m:x}.</li><li>{m:mat(3, 6; 1, 2)mat(x; 3)=mat(3x+18; x+6)}. The top number must be 12.</li></ol>
       <ul class="wrong">
-        <li data-if="9">You added 12 to 6. The equation is {m:2x+12=6}, so {m:2x=6-12=-6}.</li>
-        <li data-if="3">You dropped the minus sign. {m:2x=6-12=-6}, so {m:x=-3}.</li>
+        <li data-if="10">You added 18 to 12. The equation is {m:3x+18=12}, so {m:3x=12-18=-6}.</li>
+        <li data-if="2">You dropped the minus sign. {m:3x=12-18=-6}, so {m:x=-2}.</li>
       </ul>
-      <div class="solution"><p>{m:2x+12=6} gives {m:2x=-6} and {m:x=-3}. Check the bottom number: {m:x+6=-3+6=3}, which is right.</p></div>
+      <div class="solution"><p>{m:3x+18=12} gives {m:3x=-6} and {m:x=-2}. Check the bottom number: {m:x+6=-2+6=4}, which is right.</p></div>
     </div>
 
     <div class="q" data-answers="6" data-mode="value">
@@ -640,13 +640,13 @@
       <div class="solution"><p>{m:det(A^2)=(-2)*(-2)=4}.</p></div>
     </div>
 
-    <div class="q" data-answers="-10" data-mode="value">
-      <p class="qtext">{m:A=mat(3, 1; 2, 4)} and {m:B=mat(0, 1; 1, 0)}. Find {m:det(A B)}. Type only the number.</p>
-      <ol class="ladder"><li>Find {m:det A} and {m:det B}, and multiply them.</li><li>{m:det A=3*4-1*2=10}, and B is a reflection.</li></ol>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">{m:A=mat(4, 1; 3, 2)} and {m:B=mat(0, -1; -1, 0)}. Find {m:det(A B)}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:det A} and {m:det B}, and multiply them.</li><li>{m:det A=4*2-1*3=5}, and B is a reflection.</li></ol>
       <ul class="wrong">
-        <li data-if="10">You forgot that {m:det B=-1}. B is the reflection in {m:y=x}, so the product is {m:10*(-1)}.</li>
+        <li data-if="5">You forgot that {m:det B=-1}. B is the reflection in {m:y=-x}, so the product is {m:5*(-1)}.</li>
       </ul>
-      <div class="solution"><p>{m:det A=3*4-1*2=10} and {m:det B=0*0-1*1=-1}, so {m:det(A B)=10*(-1)=-10}. Check: {m:A B=mat(1, 3; 4, 2)} and {m:dmat(1, 3; 4, 2)=1*2-3*4=2-12=-10}.</p></div>
+      <div class="solution"><p>{m:det A=4*2-1*3=5} and {m:det B=0*0-(-1)*(-1)=-1}, so {m:det(A B)=5*(-1)=-5}. Check: {m:A B=mat(-1, -4; -2, -3)} and {m:dmat(-1, -4; -2, -3)=3-8=-5}.</p></div>
     </div>
 
     <div class="q" data-answers="125" data-mode="value">
@@ -707,7 +707,7 @@
     <p>{m:dmat(a, b, c; d, e, f; g, h, i)=a*dmat(e, f; h, i)-b*dmat(d, f; g, i)+c*dmat(d, e; g, h)}.</p>
     <p>The minus sign in the middle is the one that is forgotten most. The three pieces are {m:a(e i-f h)}, {m:-b(d i-f g)} and {m:+c(d h-e g)}. A zero in the top row makes its piece vanish, so you save work.</p>
     <div class="key">
-      <p><b>Key idea:</b> expand along the top row with the signs plus, minus, plus. The size of the answer is the volume scale factor, and its sign says whether the space is turned over. A row or a column of zeros gives a determinant of 0.</p>
+      <p><b>Key idea:</b> expand along the top row with the signs plus, minus, plus. The size of the answer is the volume scale factor, and its sign says whether the space is turned over. A row or a column of zeros gives a determinant of 0, and so does a row that is a multiple of another row.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a first 3 by 3 determinant</h3>
@@ -728,6 +728,13 @@
       <p>Show that {m:mat(1, 2, 3; 4, 5, 6; 7, 8, 9)} is singular.</p>
       <ol class="steps"><li>{m:1*dmat(5, 6; 8, 9)=1*(5*9-6*8)=1*(45-48)=-3}.</li><li>{m:-2*dmat(4, 6; 7, 9)=-2*(4*9-6*7)=-2*(36-42)=-2*(-6)=12}.</li><li>{m:3*dmat(4, 5; 7, 8)=3*(4*8-5*7)=3*(32-35)=3*(-3)=-9}.</li></ol>
       <p>{m:-3+12-9=0}, so the matrix is singular.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: one row a multiple of another</h3>
+      <p>In {m:mat(1, 2, 3; 2, 4, 6; 0, 1, 5)}, row 2 is 2 times row 1. Find the determinant.</p>
+      <ol class="steps"><li>{m:1*dmat(4, 6; 1, 5)=1*(4*5-6*1)=14}.</li><li>{m:-2*dmat(2, 6; 0, 5)=-2*(2*5-6*0)=-20}.</li><li>{m:3*dmat(2, 4; 0, 1)=3*(2*1-4*0)=6}.</li></ol>
+      <p>{m:14-20+6=0}. This always happens: <b>if one row is a multiple of another row, the determinant is 0</b>, and the matrix squashes space flat. So when you see such a pair of rows, you know the answer without any working.</p>
     </div>
 
     <div class="worked">
@@ -757,13 +764,13 @@
       <div class="solution"><p>{m:dmat(1, 0, 2; 0, 3, 1; 1, 1, 0)=1*(3*0-1*1)-0*(0*0-1*1)+2*(0*1-3*1)=-1-0-6=-7}.</p></div>
     </div>
 
-    <div class="q" data-answers="40" data-mode="value">
-      <p class="qtext">Find {m:dmat(2, 1, 3; 0, 4, 1; 0, 0, 5)}. Type only the number.</p>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">Find {m:dmat(3, 2, 1; 0, 2, 5; 0, 0, 4)}. Type only the number.</p>
       <ol class="ladder"><li>Every number below the main diagonal is 0.</li><li>The determinant is the product of the diagonal numbers.</li></ol>
       <ul class="wrong">
-        <li data-if="11">You added the diagonal numbers {m:2+4+5}. The determinant is their product.</li>
+        <li data-if="9">You added the diagonal numbers {m:3+2+4}. The determinant is their product.</li>
       </ul>
-      <div class="solution"><p>{m:2*(4*5-1*0)-1*(0*5-1*0)+3*(0*0-4*0)=40-0+0=40}, which is {m:2*4*5}.</p></div>
+      <div class="solution"><p>{m:3*(2*4-5*0)-2*(0*4-5*0)+1*(0*0-2*0)}, which is {m:24-0+0=24}. That is {m:3*2*4}.</p></div>
     </div>
 
     <div class="q" data-answers="1" data-mode="value">
@@ -857,9 +864,9 @@
 
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>{m:mat(3, 1; 2, 4)} is applied to a triangle of area 3. Find the area of the image.</p>
-      <ol class="steps"><li>The determinant: {m:3*4-1*2=}<span class="blank" data-answers="10">___</span>.</li><li>The area of the image: {m:10*3=}<span class="blank" data-answers="30">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:det M=3*4-1*2=10}, which is positive, so the area is multiplied by 10: {m:10*3=30}.</p></details>
+      <p>{m:mat(5, 2; 1, 2)} is applied to a triangle of area 3. Find the area of the image.</p>
+      <ol class="steps"><li>The determinant: {m:5*2-2*1=}<span class="blank" data-answers="8">___</span>.</li><li>The area of the image: {m:8*3=}<span class="blank" data-answers="24">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:det M=5*2-2*1=8}, which is positive, so the area is multiplied by 8: {m:8*3=24}.</p></details>
     </div>
   </div>
 </section>
@@ -893,13 +900,13 @@
       <div class="solution"><p>{m:3*(-2)=-6}, so the area scale factor is 6 and the area is {m:6*4=24}. The orientation is reversed.</p></div>
     </div>
 
-    <div class="q" data-answers="1, -3;-3, 1;1 or -3;-3 or 1" data-mode="value">
-      <p class="qtext">Find the values of {m:k} for which {m:mat(k, 3; 1, k+2)} is singular. Type your answers like <span class="typed">1, 4</span>.</p>
-      <ol class="ladder"><li>The determinant is {m:k(k+2)-3}.</li><li>Expand and factorise: {m:k^2+2k-3}.</li></ol>
+    <div class="q" data-answers="4, -2;-2, 4;4 or -2;-2 or 4" data-mode="value">
+      <p class="qtext">Find the values of {m:k} for which {m:mat(k, 4; 2, k-2)} is singular. Type your answers like <span class="typed">1, 4</span>.</p>
+      <ol class="ladder"><li>The determinant is {m:k(k-2)-4*2}.</li><li>Expand and factorise: {m:k^2-2k-8}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1, 3;3, -1">Each root has the opposite sign to the number in its bracket. {m:(k+3)(k-1)=0} gives {m:k=-3} and {m:k=1}.</li>
+        <li data-if="-4, 2;2, -4">Each root has the opposite sign to the number in its bracket. {m:(k-4)(k+2)=0} gives {m:k=4} and {m:k=-2}.</li>
       </ul>
-      <div class="solution"><p>{m:k^2+2k-3=(k+3)(k-1)=0}, so {m:k=-3} or {m:k=1}.</p></div>
+      <div class="solution"><p>{m:k^2-2k-8=(k-4)(k+2)=0}, so {m:k=4} or {m:k=-2}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -938,7 +945,7 @@
     <h2>Flip it: from the determinant back to the matrix</h2>
     <p>So far you started with a matrix and found its determinant. You can also go the other way. You are told what the matrix does to area and orientation, or what its determinant is, and you work out the matrix or some of its entries.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the matrix to its determinant. Take the second diagonal away from the first, and read the size as the area scale factor and the sign as the orientation.</p><p>{m:mat(3, 1; 2, 4)} has determinant 10.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the matrix to its determinant. Take the second diagonal away from the first, and read the size as the area scale factor and the sign as the orientation.</p><p>{m:mat(4, 3; 1, 2)} has determinant 5.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From the determinant to the matrix. An area scale factor and an orientation give an equation in the unknown entries. An enlargement with area scale factor {m:r} has scale factor {m:sqrt(r)}.</p><p>If a matrix doubles area and reverses orientation, its determinant is {m:-2}.</p></div>
     </div>
     <div class="worked">
@@ -1096,14 +1103,14 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> the determinant of {m:mat(1, 2, 0; 3, 1, 2; 0, 1, 1)} is {m:1*(1*1-2*1)+2*(3*1-2*0)+0=-1+6=5}. What went wrong?</p>
+      <p class="qtext"><b>Eve says:</b> the determinant of {m:mat(2, 1, 0; 1, 2, 1; 0, 3, 1)} is {m:2*(2*1-1*3)+1*(1*1-1*0)+0}, which is {m:-2+1=-1}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The middle piece has a minus sign: {m:1*(-1)-2*3+0=-7}</li>
-        <li data-why="The 2 by 2 determinants are 1 times 1-2 times 1=-1 and 3 times 1-2 times 0=3, which are right. The mistake is the sign.">The 2 by 2 determinants are wrong</li>
-        <li data-why="The determinant is -7, not 5.">Nothing: the answer is 5</li>
+        <li data-correct>The middle piece has a minus sign: {m:2*(-1)-1*1+0=-3}</li>
+        <li data-why="The 2 by 2 determinants are 2 times 1-1 times 3=-1 and 1 times 1-1 times 0=1, which are right. The mistake is the sign.">The 2 by 2 determinants are wrong</li>
+        <li data-why="The determinant is -3, not -1.">Nothing: the answer is {m:-1}</li>
       </ul>
       <ol class="ladder"><li>What are the signs along the top row?</li><li>Plus, minus, plus.</li></ol>
-      <div class="solution"><p>{m:dmat(1, 2, 0; 3, 1, 2; 0, 1, 1)=1*(1*1-2*1)-2*(3*1-2*0)+0*(3*1-1*0)=-1-6+0=-7}.</p></div>
+      <div class="solution"><p>{m:dmat(2, 1, 0; 1, 2, 1; 0, 3, 1)} is {m:2*(2*1-1*3)-1*(1*1-1*0)+0}, which is {m:-2-1+0=-3}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -1123,14 +1130,14 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:M=mat(4, 2; 6, 3)}. Which statement is true?</p>
+      <p class="qtext">{m:M=mat(6, 4; 9, 6)}. Which statement is true?</p>
       <ul class="options">
         <li data-correct>M is singular</li>
-        <li data-why="The determinant is 4 times 3-2 times 6=0, not 12. The area scale factor is 0.">M multiplies every area by 12</li>
+        <li data-why="The determinant is 6 times 6-4 times 9=0, not 36. The area scale factor is 0.">M multiplies every area by 36</li>
         <li data-why="The determinant is 0, so M is singular and has no inverse.">M is non-singular</li>
       </ul>
-      <ol class="ladder"><li>Find {m:det M}.</li><li>{m:4*3-2*6}.</li></ol>
-      <div class="solution"><p>{m:dmat(4, 2; 6, 3)=4*3-2*6=12-12=0}.</p></div>
+      <ol class="ladder"><li>Find {m:det M}.</li><li>{m:6*6-4*9}.</li></ol>
+      <div class="solution"><p>{m:dmat(6, 4; 9, 6)=6*6-4*9=36-36=0}.</p></div>
     </div>
 
     <div class="q" data-answers="-2" data-mode="value">
@@ -1144,12 +1151,12 @@
     </div>
 
     <div class="q" data-answers="9" data-mode="value">
-      <p class="qtext">{m:M=mat(1, 2; 3, 5)} is applied to a region of area 9. Find the area of the image. Type only the number.</p>
-      <ol class="ladder"><li>Find {m:det M}.</li><li>{m:1*5-2*3=-1}. Use its size.</li></ol>
+      <p class="qtext">{m:M=mat(2, 3; 3, 4)} is applied to a region of area 9. Find the area of the image. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:det M}.</li><li>{m:2*4-3*3=-1}. Use its size.</li></ol>
       <ul class="wrong">
         <li data-if="-9">An area is never negative. The area scale factor is the size of {m:-1}, which is 1.</li>
       </ul>
-      <div class="solution"><p>{m:det M=1*5-2*3=-1}. The area scale factor is 1, so the area is {m:1*9=9}, and the orientation is reversed.</p></div>
+      <div class="solution"><p>{m:det M=2*4-3*3=-1}. The area scale factor is 1, so the area is {m:1*9=9}, and the orientation is reversed.</p></div>
     </div>
 
     <div class="q" data-answers="5" data-mode="value">
@@ -1242,39 +1249,39 @@
   <div class="wrap narrow">
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
-    <p><b>Question 1.</b> The matrix {m:M=mat(3, k; 2, 4)}, where {m:k} is a constant, represents a transformation of the plane.</p>
-    <div class="q" data-answers="10" data-mode="value" data-marks="1">
+    <p><b>Question 1.</b> The matrix {m:M=mat(5, k; 2, 4)}, where {m:k} is a constant, represents a transformation of the plane.</p>
+    <div class="q" data-answers="18" data-mode="value" data-marks="1">
       <p class="qtext"><b>(a)</b> [1 mark] Find {m:det M} when {m:k=1}. Type only the number.</p>
-      <ol class="ladder"><li>The determinant is {m:a d-b c}.</li><li>{m:3*4-1*2}.</li></ol>
+      <ol class="ladder"><li>The determinant is {m:a d-b c}.</li><li>{m:5*4-1*2}.</li></ol>
       <ul class="wrong">
-        <li data-if="14">You added the products. The determinant takes {m:b c=2} away from {m:a d=12}.</li>
+        <li data-if="22">You added the products. The determinant takes {m:b c=2} away from {m:a d=20}.</li>
       </ul>
-      <div class="solution"><p>{m:dmat(3, 1; 2, 4)=3*4-1*2=12-2=10}.</p><ul class="markscheme"><li><b>B1</b> for {m:10}</li></ul></div>
-    </div>
-
-    <div class="q" data-answers="6" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] The matrix M is singular. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Write {m:det M} in terms of {m:k} and set it to 0.</li><li>{m:3*4-k*2=12-2k}.</li></ol>
-      <ul class="wrong">
-        <li data-if="-6">You wrote {m:12+2k=0}. The determinant is {m:3*4-k*2}, so the {m:2k} is taken away, and {m:12-2k=0} gives {m:2k=12}.</li>
-      </ul>
-      <div class="solution"><p>{m:det M=3*4-k*2=12-2k=0}, so {m:2k=12} and {m:k=6}.</p><ul class="markscheme"><li><b>M1</b> for {m:12-2k=0}</li><li><b>A1</b> for {m:k=6}</li></ul></div>
+      <div class="solution"><p>{m:dmat(5, 1; 2, 4)=5*4-1*2=20-2=18}.</p><ul class="markscheme"><li><b>B1</b> for {m:18}</li></ul></div>
     </div>
 
     <div class="q" data-answers="10" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] The determinant of M is {m:-8}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:12-2k=-8}.</li><li>Take 12 from both sides.</li></ol>
+      <p class="qtext"><b>(b)</b> [2 marks] The matrix M is singular. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:det M} in terms of {m:k} and set it to 0.</li><li>{m:5*4-k*2=20-2k}.</li></ol>
       <ul class="wrong">
-        <li data-if="-10">{m:12-2k=-8} gives {m:-2k=-20}, and dividing {m:-20} by {m:-2} gives {m:+10}.</li>
-        <li data-if="2">That value gives a determinant of {m:12-4=8}, which is positive. You need {m:12-2k=-8}.</li>
+        <li data-if="-10">You wrote {m:20+2k=0}. The determinant is {m:5*4-k*2}, so the {m:2k} is taken away, and {m:20-2k=0} gives {m:2k=20}.</li>
       </ul>
-      <div class="solution"><p>{m:12-2k=-8} gives {m:-2k=-20}, so {m:k=10}.</p><ul class="markscheme"><li><b>M1</b> for {m:12-2k=-8}</li><li><b>A1</b> for {m:k=10}</li></ul></div>
+      <div class="solution"><p>{m:det M=5*4-k*2=20-2k=0}, so {m:2k=20} and {m:k=10}.</p><ul class="markscheme"><li><b>M1</b> for {m:20-2k=0}</li><li><b>A1</b> for {m:k=10}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="14" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The determinant of M is {m:-8}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:20-2k=-8}.</li><li>Take 20 from both sides.</li></ol>
+      <ul class="wrong">
+        <li data-if="-14">{m:20-2k=-8} gives {m:-2k=-28}, and dividing {m:-28} by {m:-2} gives {m:+14}.</li>
+        <li data-if="6">That value gives a determinant of {m:20-12=8}, which is positive. You need {m:20-2k=-8}.</li>
+      </ul>
+      <div class="solution"><p>{m:20-2k=-8} gives {m:-2k=-28}, so {m:k=14}.</p><ul class="markscheme"><li><b>M1</b> for {m:20-2k=-8}</li><li><b>A1</b> for {m:k=14}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] When {m:k=1}, a triangle of area 3 is transformed by M. Show that the image has area 30. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(d)</b> [2 marks] When {m:k=1}, a triangle of area 3 is transformed by M. Show that the image has area 54. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Use your answer to part (a).</li><li>The area is multiplied by the size of the determinant.</li></ol>
-      <div class="solution"><p>From part (a), {m:det M=10}, which is positive, so the area scale factor is 10. The area of the image is {m:10*3=30}.</p><ul class="markscheme"><li><b>M1</b> for using {m:det M=10} as the area scale factor</li><li><b>A1</b> for {m:10*3=30}</li></ul></div>
+      <div class="solution"><p>From part (a), {m:det M=18}, which is positive, so the area scale factor is 18. The area of the image is {m:18*3=54}.</p><ul class="markscheme"><li><b>M1</b> for using {m:det M=18} as the area scale factor</li><li><b>A1</b> for {m:18*3=54}</li></ul></div>
     </div>
 
     <p><b>Question 2.</b> {m:A=mat(2, -1; 3, 4)} and {m:B=mat(1, 2; -1, 5)}.</p>
