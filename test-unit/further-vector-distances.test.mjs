@@ -481,12 +481,12 @@ test('flip it: every answer and slip', () => {
   assert.ok(dotProduct(flipPlane.normal, tip) > flipPlane.k, 'on the side the normal points to');
   assert.deepEqual(footOnPlane(flipPlane, tip).foot, F);
   check('on the side that {m:n=col(2, 2, 1)} points to', tip, [[/other side/, minus(F, scaled(2, flipPlane.normal))], [/added 6n/, plus(F, scaled(6, flipPlane.normal))]]);
-  // l1 = s(2, 1, 0), l2 = (1, k, 3) + t(0, 1, 1): n = (1, -2, 2), (b - a) . n = 7 - 2k
+  // l1 = s(2, 1, 0), l2 = (1, g, 3) + t(0, 1, 1): n = (1, -2, 2), (b - a) . n = 7 - 2g
   assert.deepEqual(crossProduct([2, 1, 0], [0, 1, 1]), [1, -2, 2]);
   const gSkew = 11;
   assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, gSkew, 3], [0, 1, 1])), 5));
-  assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, -4, 3], [0, 1, 1])), 5), 'k = -4 is the other solution, ruled out by k > 0');
-  assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, 6, 3], [0, 1, 1])), 5 / 3), 'k = 6 makes the distance 5/3, not 5');
+  assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, -4, 3], [0, 1, 1])), 5), 'g = -4 is the other solution, ruled out by g > 0');
+  assert.ok(near(distanceBetweenSkewLines(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, 6, 3], [0, 1, 1])), 5 / 3), 'g = 6 makes the distance 5/3, not 5');
   check('are 5 apart. Find {m:g}', gSkew, [[/gives a negative/, -4], [/forgot to multiply 5 by/, 6]]);
   checkChoice('How many planes parallel to {m:2x+y+2z=1} are exactly 6 units from it?', /^Two, one on each side$/);
 });

@@ -193,12 +193,6 @@ const ALLOWED_REUSE = [
   },
   {
     page: 'polar-area',
-    reused: 'r=3cos(theta)',
-    question: 'inside the circle {m:r=3cos(theta)} and outside the cardioid {m:r=1+cos(theta)}',
-    reason: 'the worked example finds the region inside both curves; the exam part asks for the region inside the circle and outside the cardioid, which needs a different integrand',
-  },
-  {
-    page: 'polar-area',
     reused: 'theta=0',
     question: 'The spiral is {m:r=a theta}, with {m:a>0}',
     reason: 'theta = 0 is only the lower limit, the first {m:...} after "Show that"; the spiral r = a theta in letters is new',

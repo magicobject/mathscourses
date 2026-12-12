@@ -523,6 +523,12 @@ test('the exact inner-loop k and the extra slips of the area questions are the v
   decimal(['{m:r=1+sin(theta)}'], [0.5 * simpson((theta) => 2 + 2 * Math.sin(theta), 0, TURN)]);
   decimal(['{m:r=2(1+cos(theta))}, drawn for'], [0.5 * simpson((theta) => 4 * (2 + 2 * Math.cos(theta)), 0, TURN)]);
   decimal(['{m:r=2+cos(theta)}, drawn for'], [0.5 * simpson((theta) => 4 + 4 * Math.cos(theta), 0, TURN)]);
+  // exam show-that: inside r = 9sin(theta) and outside r = 3(1+sin(theta)); they meet at pi/6 and 5pi/6, where r = 4.5, and the area is 9pi
+  const bigCircle = curveOf('9sin(theta)');
+  const sineCardioid = curveOf('3(1+sin(theta))');
+  for (const meet of [pi / 6, (5 * pi) / 6]) assert.ok(close(bigCircle(meet), 4.5, 1e-12) && close(sineCardioid(meet), 4.5, 1e-12), 'the curves meet at r = 4.5');
+  assert.ok(Math.abs(outsideArea(bigCircle, sineCardioid) - 9 * pi) < 1e-6, 'the area inside the circle and outside the cardioid is 9pi');
+  assert.ok(Math.abs(simpson((theta) => 81 * Math.sin(theta) ** 2 - 9 * (1 + Math.sin(theta)) ** 2, pi / 6, pi / 2) - 9 * pi) < 1e-6, 'twice pi/6 to pi/2, as the solution works it');
   decimal(['{m:r=6(1+cos(theta))} and the half-lines'], [wholeArea(curveOf('6(1+cos(theta))')), halfSquare(curveOf('6(1+cos(theta))'), 0, pi) / 2]);
 });
 
