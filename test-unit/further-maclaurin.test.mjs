@@ -227,12 +227,12 @@ test('every typed answer is worked out again from the question, and each wrong a
   assert.ok(Math.abs(roundTo(firstTerms(lnS, 4, 0.1), 4) - Math.log(1.1)) < 1e-4);
   // lesson 5
   const tanS = tanOf(X);
-  // e^(x^2): f' = 2x f, f'' = 2f + 2x f'
-  const expSquare = expOf(multiply(X, X));
-  assert.ok(near(derivativeAtZero(expSquare, 1), 2 * 0 * 1));
-  expectNumber('{m:f(x)=e^(x^2)}, so {m:f\'=2x*f}', derivativeAtZero(expSquare, 2), [0, 1]);
-  assert.ok(near(derivativeAtZero(expSquare, 2), 2 * 1 + 2 * 0 * 0));
-  expectNumber('For {m:f(x)=e^(x^2)}, {m:f\'\'(0)=2}', coefficient(expSquare, 2), [derivativeAtZero(expSquare, 2), derivativeAtZero(expSquare, 2) * 2]);
+  // e^(3x^2): f' = 6x f, f'' = 6f + 6x f'
+  const expSquare = expOf(scale(3, multiply(X, X)));
+  assert.ok(near(derivativeAtZero(expSquare, 1), 6 * 0 * 1));
+  expectNumber('{m:f(x)=e^(3x^2)}, so {m:f\'=6x*f}', derivativeAtZero(expSquare, 2), [0, 1]);
+  assert.ok(near(derivativeAtZero(expSquare, 2), 6 * 1 + 6 * 0 * 0));
+  expectNumber('For {m:f(x)=e^(3x^2)}, {m:f\'\'(0)=6}', coefficient(expSquare, 2), [derivativeAtZero(expSquare, 2), derivativeAtZero(expSquare, 2) * 2]);
   // the relationships used for tan x: f' = 1 + f^2, f'' = 2 f f', f''' = 2 f'^2 + 2 f f''
   const tanDerivative = (r) => Math.round(derivativeAtZero(tanS, r));
   assert.deepEqual([tanDerivative(0), tanDerivative(1), tanDerivative(2), tanDerivative(3)], [0, 1 + 0 ** 2, 2 * 0 * 1, 2 * 1 ** 2 + 2 * 0 * 0]);
@@ -416,13 +416,13 @@ test('the formula and claim options of the multiple-choice questions are right o
   const gaussian = expOf(scale(-1 / 2, multiply(X, X)));
   assert.ok(near(gaussian[4], 1 / 8) && near(cosS[4], 1 / 24));
   checkOptions('is the series of which function?', [[1, 0, -1 / 2, 0, 1 / 24].every((c, r) => near(c, cosS[r])), [1, 0, -1 / 2, 0, 1 / 24].every((c, r) => near(c, sinS[r])), [1, 0, -1 / 2, 0, 1 / 24].every((c, r) => near(c, gaussian[r]))]);
-  // general term of sin 2x
-  const sinTwo = sinOf(scale(2, X));
+  // general term of sin 4x
+  const sinTwo = sinOf(scale(4, X));
   const sinTwoTerm = (coefficientOf) => range(0, 6).every((r) => near(coefficientOf(r), sinTwo[2 * r + 1]));
-  checkOptions('Which is the general term of the series of {m:sin 2x}?', [
-    sinTwoTerm((r) => (-1) ** r * 2 ** (2 * r + 1) / factorial(2 * r + 1)),
+  checkOptions('Which is the general term of the series of {m:sin 4x}?', [
+    sinTwoTerm((r) => (-1) ** r * 4 ** (2 * r + 1) / factorial(2 * r + 1)),
     sinTwoTerm((r) => (-1) ** r / factorial(2 * r + 1)),
-    sinTwoTerm((r) => (-1) ** r * 2 / factorial(2 * r + 1)),
+    sinTwoTerm((r) => (-1) ** r * 4 / factorial(2 * r + 1)),
   ]);
   assert.ok(range(0, 6).every((r) => near((-1) ** r / factorial(2 * r + 1), sinS[2 * r + 1])), 'the second option is the general term of sin x');
 });
@@ -440,14 +440,18 @@ test('the claims of the spot-the-mistake questions hold', () => {
   assert.deepEqual(termsAtFive.slice(0, 2), [5, -12.5]);
   assert.ok(near(termsAtFive[2], 125 / 3));
   assert.ok(Math.abs(termsAtFive[5]) > Math.abs(termsAtFive[2]));
-  // Dev: e^(3x) is 1 at x = 0, but three times the series of e^x is 3
-  assert.equal(Math.exp(3 * 0), 1);
-  assert.equal(3 * evaluate(expOf(X), 0), 3);
-  assert.deepEqual(expOf(scale(3, X)).slice(0, 3), [1, 3, 4.5]);
-  // Eve: x^3 * x^3 is x^6; the pairs for x^3 in e^(-x) sin x are (x^2/2)(x) and (1)(-x^3/6), making 1/3
-  assert.deepEqual(expOf(scale(-1, X)).slice(0, 3), [1, -1, 0.5]);
-  const product = multiply(expOf(scale(-1, X)), sinOf(X));
-  assert.ok(near(product[3], 1 / 2 - 1 / 6) && near(product[3], 1 / 3));
+  // Dev: e^(6x) is 1 at x = 0, but six times the series of e^x is 6
+  assert.equal(Math.exp(6 * 0), 1);
+  assert.equal(6 * evaluate(expOf(X), 0), 6);
+  assert.deepEqual(expOf(scale(6, X)).slice(0, 3), [1, 6, 18]);
+  // Eve: x^3 * x^3 is x^6; the pairs for x^3 in e^(-2x) sin x are (2x^2)(x) and (1)(-x^3/6), making 11/6
+  assert.ok(near(expOf(scale(-2, X))[2], 2) && near(expOf(scale(-2, X))[3], -4 / 3));
+  assert.ok(near((-4 / 3) * (-1 / 6), 2 / 9));
+  const product = multiply(expOf(scale(-2, X)), sinOf(X));
+  assert.ok(near(product[3], 2 - 1 / 6) && near(product[3], 11 / 6));
+  // the e^x terms at x = 10 grow up to r = 9, the r = 10 term equals the r = 9 term, and they shrink after that
+  const termAtTen = (r) => 10 ** r / factorial(r);
+  assert.ok(range(1, 9).every((r) => termAtTen(r) > termAtTen(r - 1)) && near(termAtTen(10), termAtTen(9)) && range(11, 20).every((r) => termAtTen(r) < termAtTen(r - 1)));
   assert.equal(sinOf(X)[0], 0);
   assert.equal(sinOf(X)[2], 0);
   assert.ok(near(1 / 6 * (-1 / 6), -1 / 36));

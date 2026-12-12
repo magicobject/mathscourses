@@ -139,7 +139,7 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('A hemisphere (half a sphere) has radius 3', sphereVolume(3) / 2, [sphereVolume(3), sphereVolume(3) / 4]);
   expectVolume('from {m:y=0} to {m:y=8}. {m:V=pi int(0, 8) 2y dy', volumeAboutY((y) => Math.sqrt(2 * y), 0, 8), [2 * 8 ** 2, 2 * 8]);
   const slopeFor = (volumeCoefficient) => range(1, 20).find((m) => nearIntegral(volumeAboutX((x) => m * x, 0, 2), volumeCoefficient));
-  expectNumber('The region under {m:y=m*x}', slopeFor(24), [3 ** 2]);
+  expectNumber('The region under {m:y=n*x}', slopeFor(24), [3 ** 2]);
   assert.equal(slopeFor(24), 3);
   const twoPieces = integrate((x) => x * x, 0, 1) + integrate(() => 1, 1, 2);
   expectVolume('followed by the line {m:y=1}', twoPieces, [integrate((x) => x * x, 0, 1), 1 ** 2 * 2]);
@@ -405,7 +405,7 @@ test('every blank in a "Now you finish it" example is the value of the sum writt
   assert.ok(checked >= 15, `${checked} blanks checked`);
   assert.equal(SOURCE.match(/class="worked faded"/g).length, 5);
   // the one blank that stands after words is k, and 2 is the answer worked out above (k^2 = 4 with k > 0)
-  assert.ok(SOURCE.includes('{m:m=}<span class="blank" data-answers="2">'));
+  assert.ok(SOURCE.includes('{m:n=}<span class="blank" data-answers="2">'));
   assert.ok(near(Math.sqrt(32 / 8), 2));
   // every blank holds a number
   for (const found of SOURCE.matchAll(/class="blank" data-answers="([^"]*)"/g)) assert.ok(Number.isFinite(valueOf(found[1])), found[1]);

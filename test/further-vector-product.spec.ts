@@ -32,7 +32,7 @@ async function typeAndCheck(q: Locator, answer: string) {
 }
 
 // the angle between a = (1, 2, 2) and b = (3, 0, 4) from the sine: 42.8 degrees (47.2 is the cosine slip)
-const LINE_PLANE_ANGLE = '.q[data-answers^="42.8"]';
+const LINE_PLANE_ANGLE = '.q[data-answers="42.8"]';
 // sin theta for two vectors, a fraction
 const SINE_FRACTION = '.q[data-answers="4/5"]';
 // a x b for a = (1, 2, 0) and b = (0, 1, 3), a column of three

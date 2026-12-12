@@ -412,7 +412,7 @@
     <h2>4. Where the series can be trusted</h2>
     <p>A Maclaurin series is a copy of the function near {m:x=0}. Whether it is a good copy further out depends on the function.</p>
     <ul class="tick">
-      <li>{m:e^x}, {m:sin x} and {m:cos x}: the series equals the function for every {m:x}. In {m:e^x}, each term is the one before it times {m:frac(x, r)}. Once {m:r} is bigger than {m:x}, that multiplier is less than 1, so the terms shrink. For {m:x=10} the terms grow as far as {m:r=10}, and after that each one is smaller than the last.</li>
+      <li>{m:e^x}, {m:sin x} and {m:cos x}: the series equals the function for every {m:x}. In {m:e^x}, each term is the one before it times {m:frac(x, r)}. Once {m:r} is bigger than {m:x}, that multiplier is less than 1, so the terms shrink. For {m:x=10} the terms grow up to {m:r=9}, the {m:r=10} term equals the {m:r=9} term, and after that each one is smaller than the last.</li>
       <li>{m:ln(1+x)}: only for {m:-1<x<=1}. At {m:x=-1} the function is not defined, and for {m:x>1} the terms grow and the sum does not settle.</li>
       <li>{m:(1+x)^n}, when {m:n} is not a positive whole number: only for {m:abs(x)<1}.</li>
     </ul>
@@ -564,21 +564,21 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: awkward derivatives</h2>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:f(x)=e^(x^2)}, so {m:f'=2x*f}. The product rule gives {m:f''=2f+2x*f'}. Work out {m:f''(0)}. Type only the number.</p>
-      <ol class="ladder"><li>{m:f(0)=e^0=1}, and {m:f'(0)=2*0*1=0}.</li><li>{m:f''(0)=2*1+2*0*0}.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:f(x)=e^(3x^2)}, so {m:f'=6x*f}. The product rule gives {m:f''=6f+6x*f'}. Work out {m:f''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f(0)=e^0=1}, and {m:f'(0)=6*0*1=0}.</li><li>{m:f''(0)=6*1+6*0*0}.</li></ol>
       <ul class="wrong">
-        <li data-if="0">That drops the first term. {m:2f(0)=2*1=2} is not zero; only {m:2x*f'} is zero at {m:x=0}.</li>
-        <li data-if="1">That is {m:f(0)}. Put it into {m:f''=2f+2x*f'}: {m:2*1+0=2}.</li>
+        <li data-if="0">That drops the first term. {m:6f(0)=6*1=6} is not zero; only {m:6x*f'} is zero at {m:x=0}.</li>
+        <li data-if="1">That is {m:f(0)}. Put it into {m:f''=6f+6x*f'}: {m:6*1+0=6}.</li>
       </ul>
-      <div class="solution"><p>{m:f(0)=1} and {m:f'(0)=0}, so {m:f''(0)=2*1+2*0*0=2}.</p></div>
+      <div class="solution"><p>{m:f(0)=1} and {m:f'(0)=0}, so {m:f''(0)=6*1+6*0*0=6}.</p></div>
     </div>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">For {m:f(x)=e^(x^2)}, {m:f''(0)=2}. Work out the coefficient of {m:x^2} in its series. Type only the number.</p>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">For {m:f(x)=e^(3x^2)}, {m:f''(0)=6}. Work out the coefficient of {m:x^2} in its series. Type only the number.</p>
       <ol class="ladder"><li>The coefficient is {m:frac(f''(0), 2!)}.</li><li>{m:2! =2}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That is {m:f''(0)} on its own. Divide by {m:2! =2}.</li>
-        <li data-if="4">That multiplies by {m:2!}. The series divides by the factorial: {m:frac(2, 2)}.</li>
+        <li data-if="6">That is {m:f''(0)} on its own. Divide by {m:2! =2}.</li>
+        <li data-if="12">That multiplies by {m:2!}. The series divides by the factorial: {m:frac(6, 2)}.</li>
       </ul>
       <div class="solution"><p>{m:frac(2, 2!)=1}. This agrees with replacing {m:x} by {m:x^2} in the series of {m:e^x}.</p></div>
     </div>
@@ -757,24 +757,24 @@
       <div class="solution"><p>{m:x=5} is not in {m:-1<x<=1}. The terms are {m:5, -frac(25, 2), frac(125, 3), "..."}, which grow.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dev says:</b> &ldquo;The series of {m:e^(3x)} is {m:3(1+x+frac(x^2, 2)+"...")}, because the 3 multiplies the function by 3.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Dev says:</b> &ldquo;The series of {m:e^(6x)} is {m:6(1+x+frac(x^2, 2)+"...")}, because the 6 multiplies the function by 6.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:x} must be replaced by {m:3x} in the series: {m:1+3x+frac(9, 2)x^2+"..."}. The 3 is in the exponent, so it does not multiply the whole function</li>
-        <li data-why="e to the 3x is not three times e to the x. At x = 0 the first is 1 and the second is 3.">Nothing: the 3 makes {m:e^(3x)} three times {m:e^x}</li>
-        <li data-why="Cubing the terms is not what the 3 in the exponent does. The 3 multiplies x, so x is replaced by 3x.">He should have cubed each term of the series of {m:e^x}</li>
+        <li data-correct>{m:x} must be replaced by {m:6x} in the series: {m:1+6x+18x^2+"..."}. The 6 is in the exponent, so it does not multiply the whole function</li>
+        <li data-why="e to the 6x is not six times e to the x. At x = 0 the first is 1 and the second is 6.">Nothing: the 6 makes {m:e^(6x)} six times {m:e^x}</li>
+        <li data-why="Raising the terms to the power 6 is not what the 6 in the exponent does. The 6 multiplies x, so x is replaced by 6x.">He should have raised each term of the series of {m:e^x} to the power 6</li>
       </ul>
       <ol class="ladder"><li>What is {m:e^(3*0)}?</li><li>The exponent {m:x} becomes {m:3x}.</li></ol>
-      <div class="solution"><p>At {m:x=0}, {m:e^(3x)=1} but {m:3(1+0)=3}, so Dev&rsquo;s series is wrong. Replacing {m:x} by {m:3x} gives {m:1+3x+frac((3x)^2, 2)+"..."=1+3x+frac(9, 2)x^2+"..."}.</p></div>
+      <div class="solution"><p>At {m:x=0}, {m:e^(6x)=1} but {m:6(1+0)=6}, so Dev&rsquo;s series is wrong. Replacing {m:x} by {m:6x} gives {m:1+6x+frac((6x)^2, 2)+"..."=1+6x+18x^2+"..."}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> &ldquo;In the series of {m:e^(-x) sin x} the {m:x^3} term is {m:(-frac(x^3, 6))*(-frac(x^3, 6))=frac(x^6, 36)}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Eve says:</b> &ldquo;In the series of {m:e^(-2x) sin x} the {m:x^3} term is {m:(-frac(4, 3)x^3)*(-frac(x^3, 6))=frac(2, 9)x^6}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>She multiplied the two {m:x^3} terms, which makes {m:x^6}. The {m:x^3} term needs every pair of powers adding to 3: {m:frac(x^2, 2)*x} and {m:1*(-frac(x^3, 6))}</li>
+        <li data-correct>She multiplied the two {m:x^3} terms, which makes {m:x^6}. The {m:x^3} term needs every pair of powers adding to 3: {m:2x^2*x} and {m:1*(-frac(x^3, 6))}</li>
         <li data-why="Multiplying x cubed by x cubed gives x to the 6, not x cubed. To get x cubed you need powers that add to 3, such as 2 and 1, or 0 and 3.">Nothing: the {m:x^3} terms multiply</li>
-        <li data-why="That uses only one pair. The x cubed term of a product comes from every pair whose powers add to 3, including 2 and 1, and 0 and 3.">She should have added the two {m:x^3} terms, {m:-frac(x^3, 6)-frac(x^3, 6)}</li>
+        <li data-why="That uses only one pair. The x cubed term of a product comes from every pair whose powers add to 3, including 2 and 1, and 0 and 3.">She should have added the two {m:x^3} terms, {m:-frac(4, 3)x^3-frac(x^3, 6)}</li>
       </ul>
       <ol class="ladder"><li>Which powers add up to 3?</li><li>Pairs: {m:0} and {m:3}, {m:1} and {m:2}, {m:2} and {m:1}, {m:3} and {m:0}.</li></ol>
-      <div class="solution"><p>{m:e^(-x)=1-x+frac(x^2, 2)-frac(x^3, 6)+"..."}. {m:sin x} has no {m:x^0} or {m:x^2} term, so the pairs are {m:frac(x^2, 2)*x} and {m:1*(-frac(x^3, 6))}. They make {m:frac(1, 2)-frac(1, 6)=frac(1, 3)}.</p></div>
+      <div class="solution"><p>{m:e^(-2x)=1-2x+2x^2-frac(4, 3)x^3+"..."}. {m:sin x} has no {m:x^0} or {m:x^2} term, so the pairs are {m:2x^2*x} and {m:1*(-frac(x^3, 6))}. They make {m:2-frac(1, 6)=frac(11, 6)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Finn says:</b> &ldquo;{m:f(x)=sqrt(x)} has {m:f'(x)=frac(1, 2*sqrt(x))}, which is undefined at 0, so I will take the coefficient of {m:x} to be 0.&rdquo; What went wrong?</p>
@@ -846,14 +846,14 @@
       <div class="solution"><p>{m:abs(5x)<1} gives {m:abs(x)<frac(1, 5)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is the general term of the series of {m:sin 2x}?</p>
+      <p class="qtext">Which is the general term of the series of {m:sin 4x}?</p>
       <ul class="options">
-        <li data-correct>{m:frac((-1)^r*2^(2r+1)*x^(2r+1), (2r+1)!)}</li>
-        <li data-why="That is the general term of sin x. Replacing x by 2x puts the whole of 2x to the power 2r + 1, so a factor 2 to the power 2r + 1 appears.">{m:frac((-1)^r*x^(2r+1), (2r+1)!)}</li>
-        <li data-why="The 2 is raised to the same power as x. (2x) to the power 2r + 1 is 2 to the power 2r + 1 times x to the power 2r + 1, not 2 times it.">{m:frac((-1)^r*2*x^(2r+1), (2r+1)!)}</li>
+        <li data-correct>{m:frac((-1)^r*4^(2r+1)*x^(2r+1), (2r+1)!)}</li>
+        <li data-why="That is the general term of sin x. Replacing x by 4x puts the whole of 4x to the power 2r + 1, so a factor 4 to the power 2r + 1 appears.">{m:frac((-1)^r*x^(2r+1), (2r+1)!)}</li>
+        <li data-why="The 4 is raised to the same power as x. (4x) to the power 2r + 1 is 4 to the power 2r + 1 times x to the power 2r + 1, not 4 times it.">{m:frac((-1)^r*4*x^(2r+1), (2r+1)!)}</li>
       </ul>
-      <ol class="ladder"><li>Replace {m:x} by {m:2x} in {m:frac((-1)^r*x^(2r+1), (2r+1)!)}.</li><li>{m:(2x)^(2r+1)=2^(2r+1)*x^(2r+1)}.</li></ol>
-      <div class="solution"><p>{m:frac((-1)^r*(2x)^(2r+1), (2r+1)!)=frac((-1)^r*2^(2r+1)*x^(2r+1), (2r+1)!)}. For {m:r=1} it gives {m:-frac(8x^3, 6)}.</p></div>
+      <ol class="ladder"><li>Replace {m:x} by {m:4x} in {m:frac((-1)^r*x^(2r+1), (2r+1)!)}.</li><li>{m:(4x)^(2r+1)=4^(2r+1)*x^(2r+1)}.</li></ol>
+      <div class="solution"><p>{m:frac((-1)^r*(4x)^(2r+1), (2r+1)!)=frac((-1)^r*4^(2r+1)*x^(2r+1), (2r+1)!)}. For {m:r=1} it gives {m:-frac(64x^3, 6)=-frac(32x^3, 3)}.</p></div>
     </div>
     <div class="q" data-answers="0.309" data-mode="value">
       <p class="qtext">Use the first two terms of the series of {m:tan x}, {m:x+frac(x^3, 3)}, to estimate {m:tan 0.3}, to 3 decimal places. Type the number.</p>

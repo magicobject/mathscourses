@@ -387,17 +387,17 @@ test('4. normals and planes: every answer and slip', () => {
   const planeVector = { point: [2, 1, 3], b, c };
   const normal3 = crossProduct(b, c);
   assert.deepEqual(normal3, [1, -1, 1]);
-  check('has normal {m:n=col(1, -1, 1)}. Its equation is {m:x-y+z=k}', dotProduct(planeVector.point, normal3), [[/added the coordinates of the point/, sum(planeVector.point)], [/used a direction/, dotProduct(b, normal3)]]);
+  check('has normal {m:n=col(1, -1, 1)}. Its equation is {m:x-y+z=h}', dotProduct(planeVector.point, normal3), [[/added the coordinates of the point/, sum(planeVector.point)], [/used a direction/, dotProduct(b, normal3)]]);
   const [n1, n2] = [[2, -1, 1], [1, 1, -2]];
   assert.deepEqual(crossProduct(n1, n2), [1, 5, 3]);
   assert.ok(isNormalTo(crossProduct(n1, n2), n1, n2));
   check('Work out {m:n_1*n_2}, where {m:n_1=col(2, -1, 1)}', crossProduct(n1, n2), [[/n_2\*n_1/, crossProduct(n2, n1)], [/added the two normals/, plus(n1, n2)]]);
 });
 
-test('5. the line (r - a) x b = 0: every answer and slip', () => {
+test('5. the line (r - a) x d = 0: every answer and slip', () => {
   check('Write down its direction vector exactly as it appears in the equation', [1, -2, 3], [[/position vector/, [2, 1, 0]]]);
   const line = lineOf([0, 1, 4], [3, 1, -1]);
-  check('Find the position vector of its point with {m:lambda=2}', pointAt(line, 2), [[/gave only 2b/, scaled(2, line.direction)]]);
+  check('Find the position vector of its point with {m:lambda=2}', pointAt(line, 2), [[/gave only 2d/, scaled(2, line.direction)]]);
   assert.deepEqual(pointAt(line, 2), [6, 3, 2]);
   // the point (3, k, 2) on the line through (1, 2, 0) with direction (1, -1, 1): (2, k - 2, 2) must be twice the direction
   const other = lineOf([1, 2, 0], [1, -1, 1]);
@@ -467,16 +467,16 @@ test('mixed review: every answer and slip', () => {
 });
 
 test('exam style: every part worked out again', () => {
-  const [P, Q, R] = [[1, 1, 0], [4, 1, -1], [1, 3, -1]];
+  const [P, Q, R] = [[1, 1, 0], [-1, 4, 0], [1, 2, 3]];
   check('<b>(a)</b> [1 mark]', minus(Q, P), [[/P minus Q/, minus(P, Q)]]);
   check('<b>(b)</b> [1 mark]', minus(R, P), [[/P minus R/, minus(P, R)]]);
   const product = crossProduct(minus(Q, P), minus(R, P));
-  assert.deepEqual(product, [2, 3, 6]);
+  assert.deepEqual(product, [9, 6, -2]);
   assert.ok(isGeometricVectorProduct(minus(Q, P), minus(R, P), product));
-  check('<b>(d)</b> [2 marks]', triangleArea(P, Q, R), [[/forgot the half/, 7], [/halved the squared length/, 49 / 2]]);
-  const plane = planeThrough([2, 3, 6], P);
-  assert.ok(isOnPlane(plane, Q) && isOnPlane(plane, R) && sameDirection([2, 3, 6], product));
-  check('<b>(e)</b> [2 marks]', plane.k, [[/added the entries of the normal/, 2 + 3 + 6], [/a direction in the plane/, dotProduct(minus(Q, P), product)]]);
+  check('<b>(d)</b> [2 marks]', triangleArea(P, Q, R), [[/forgot the half/, 11], [/halved the squared length/, 121 / 2]]);
+  const plane = planeThrough([9, 6, -2], P);
+  assert.ok(isOnPlane(plane, Q) && isOnPlane(plane, R) && sameDirection([9, 6, -2], product));
+  check('<b>(e)</b> [2 marks]', plane.k, [[/added the entries of the normal/, 9 + 6 - 2], [/a direction in the plane/, dotProduct(minus(Q, P), product)]]);
   const [u, v] = [[1, 0, 1], [1, 1, 0]];
   check('<b>(f)</b> [2 marks]', crossProduct(u, v), [[/v\*u/, crossProduct(v, u)], [/lost the sign of the middle entry/, flipMiddle(crossProduct(u, v))]]);
   assert.ok(near(lengthOf(crossProduct(u, v)) / (lengthOf(u) * lengthOf(v)), Math.sqrt(3) / 2));
@@ -510,8 +510,8 @@ test('exam style: every part worked out again', () => {
 
 test('the written exam parts: each is shown true when worked out again', () => {
   // (c) the vector product of PQ and PR
-  assert.deepEqual(crossProduct([3, 0, -1], [0, 2, -1]), [2, 3, 6]);
-  assert.deepEqual([0 * -1 - -1 * 2, -1 * 0 - 3 * -1, 3 * 2 - 0 * 0], [2, 3, 6]);
+  assert.deepEqual(crossProduct([-2, 3, 0], [0, 1, 3]), [9, 6, -2]);
+  assert.deepEqual([3 * 3 - 0 * 1, 0 * 0 - -2 * 3, -2 * 1 - 3 * 0], [9, 6, -2]);
   // (g) sin theta = sqrt(3) / 2 for (1, 0, 1) and (1, 1, 0)
   const [u, v] = [[1, 0, 1], [1, 1, 0]];
   assert.ok(near(lengthOf(crossProduct(u, v)), Math.sqrt(3)) && near(lengthOf(u), Math.sqrt(2)) && near(lengthOf(v), Math.sqrt(2)));
@@ -556,11 +556,11 @@ test('multiple choice: products, perpendicular vectors, normals and points on a 
   assert.equal(optionsOf(ninety).length, 3);
   assert.ok(near(Math.sin(toRadians(90)), 1) && near(Math.sin(0), 0) && !near(Math.sin(toRadians(45)), 1));
 
-  const triangleChoice = checkChoice('{m:vec(AB)*vec(AC)=col(6, -2, 3)}. What is the area of the triangle {m:ABC}?', /^3\.5$/);
-  assert.deepEqual(optionsOf(triangleChoice).map((option) => option.text), ['3.5', '7', '24.5']);
-  assert.equal(lengthOf([6, -2, 3]) / 2, 3.5);
-  assert.equal(lengthOf([6, -2, 3]), 7);
-  assert.equal(lengthOf([6, -2, 3]) ** 2 / 2, 24.5);
+  const triangleChoice = checkChoice('{m:vec(AB)*vec(AC)=col(4, -3, 12)}. What is the area of the triangle {m:ABC}?', /^6\.5$/);
+  assert.deepEqual(optionsOf(triangleChoice).map((option) => option.text), ['6.5', '13', '84.5']);
+  assert.equal(lengthOf([4, -3, 12]) / 2, 6.5);
+  assert.equal(lengthOf([4, -3, 12]), 13);
+  assert.equal(lengthOf([4, -3, 12]) ** 2 / 2, 84.5);
   checkChoice('Which expression gives the area of the triangle {m:ABC}?', /^\{m:frac\(1, 2\)abs\(vec\(AB\)\*vec\(AC\)\)\}$/);
 
   const planeChoice = checkChoice('Which is a normal to the plane {m:r=col(1, 1, 1)+lambda col(2, 1, 0)+mu col(1, 0, 3)}?', /^\{m:col\(3, -6, -1\)\}$/);
@@ -576,7 +576,7 @@ test('multiple choice: products, perpendicular vectors, normals and points on a 
   const [onLine, notOne, notTwo] = optionsOf(pointChoice).map((option) => decode(option.text).match(/-?\d+/g).map(Number));
   assert.ok(isOnLine(lineChoice, onLine) && !isOnLine(lineChoice, notOne) && !isOnLine(lineChoice, notTwo));
   assert.deepEqual([minus(notOne, lineChoice.point), minus(notTwo, lineChoice.point)], [[1, 1, 0], [2, 2, -1]]);
-  checkChoice('In the equation {m:(r-a)*b=0}, what is the 0 on the right-hand side?', /^The zero vector/);
+  checkChoice('In the equation {m:(r-a)*d=0}, what is the 0 on the right-hand side?', /^The zero vector/);
 });
 
 test('multiple choice: skew or not, and a vector product of two vectors in a plane', () => {
@@ -1054,7 +1054,7 @@ test('a parameter is never written straight against a column, which would be rea
 
 test('the page covers what the syllabus lists for this topic and leaves the later topics alone', () => {
   const text = plain(SOURCE).toLowerCase();
-  for (const word of ['vector product', 'cross product', 'determinant form', 'perpendicular', 'right-hand rule', 'parallelogram', 'area of the triangle', 'normal', 'three points', 'where two planes meet', '(r - a) x b = 0', 'zero vector', 'degrees']) assert.ok(text.includes(word), word);
+  for (const word of ['vector product', 'cross product', 'determinant form', 'perpendicular', 'right-hand rule', 'parallelogram', 'area of the triangle', 'normal', 'three points', 'where two planes meet', '(r - a) x d = 0', 'zero vector', 'degrees']) assert.ok(text.includes(word), word);
   // distances and the triple product are later topics, only named; none of their working appears here
   assert.doesNotMatch(text, /\btriple product\b[^.]*\b(find|work out)\b|\bvolume of a (tetrahedron|parallelepiped)\b[^.]*\bfind\b/);
   assert.doesNotMatch(text, /\bperpendicular distance\b|\bshortest distance (of|from) /);

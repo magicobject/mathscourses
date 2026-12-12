@@ -395,7 +395,7 @@ test('1. three equations make three planes: every answer and slip', () => {
 
 test('2. the other seven cases: every answer and slip', () => {
   const multiplier = 3;
-  check('The planes {m:x-2y+z=4} and {m:3x-6y+3z=k} are the same plane', multiplier * 4, [[/copied the 4/, 4], [/added 3 to 4/, 3 + 4]]);
+  check('The planes {m:x-2y+z=4} and {m:3x-6y+3z=h} are the same plane', multiplier * 4, [[/copied the 4/, 4], [/added 3 to 4/, 3 + 4]]);
   assert.ok(isProportional([1, -2, 1, 4], [3, -6, 3, 12]) && !isProportional([1, -2, 1, 4], [3, -6, 3, 7]));
   const first = [3, -1, 2];
   const second = [-6, 2];
@@ -415,7 +415,7 @@ test('3. sheaf or prism: every answer and slip', () => {
   const sheafValues = Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => classify(sumSheaf(k)) === 'sheaf');
   assert.deepEqual(sheafValues, [4]);
   assert.ok(Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => k !== 4).every((k) => classify(sumSheaf(k)) === 'prism'));
-  check('{m:x+y+2z=3}, {m:2x-y+z=1} and {m:3x+3z=k}', 4, [[/subtracted the right-hand sides/, 3 - 1], [/copied the first right-hand side/, 3]]);
+  check('{m:x+y+2z=3}, {m:2x-y+z=1} and {m:3x+3z=h}', 4, [[/subtracted the right-hand sides/, 3 - 1], [/copied the first right-hand side/, 3]]);
   const [e1, e2] = [[1, -2, 3, 4], [2, 2, -1, 1]];
   check('Add the equations {m:x-2y+3z=4} and {m:2x+2y-z=1}', normalOf(plus(e1, e2)), [[/took the second equation away/, normalOf(minus(e1, e2))], [/right-hand side/, [3, 0, rightSideOf(plus(e1, e2))]]]);
   assert.deepEqual(plus(e1, e2), [3, 0, 2, 5]);
@@ -424,7 +424,7 @@ test('3. sheaf or prism: every answer and slip', () => {
   assert.deepEqual(minus(scaled(2, [1, 2, 1, 4]), [2, 1, -1, 1]), [0, 3, 3, 7]);
   const sheafK = Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => classify(combination(k)) === 'sheaf');
   assert.deepEqual(sheafK, [7]);
-  check('{m:x+2y+z=4}, {m:2x+y-z=1} and {m:3y+3z=k}', 7, [[/added the second right-hand side/, 2 * 4 + 1], [/doubled the second right-hand side/, 4 - 2 * 1]]);
+  check('{m:x+2y+z=4}, {m:2x+y-z=1} and {m:3y+3z=h}', 7, [[/added the second right-hand side/, 2 * 4 + 1], [/doubled the second right-hand side/, 4 - 2 * 1]]);
 });
 
 test('4. the line of a sheaf: every answer and slip', () => {
@@ -480,12 +480,12 @@ test('5. putting it together: every answer and slip', () => {
   assert.ok(Array.from({ length: 41 }, (_, i) => i - 20).every((k) => classify(sumFamily(k)) === (k === 2 ? 'sheaf' : 'prism')));
   const lineAtTwo = lineOf([6, 0, -2], [1, 1, -2]);
   assert.ok(lineLiesIn(lineAtTwo, sumFamily(2)));
-  const lambdaAtZ2 = (2 - lineAtTwo.point[2]) / lineAtTwo.direction[2];
-  assert.equal(lambdaAtZ2, -2);
+  const lambdaAtZ2 = (6 - lineAtTwo.point[2]) / lineAtTwo.direction[2];
+  assert.equal(lambdaAtZ2, -4);
   const pointAtZ2 = pointAt(lineAtTwo, lambdaAtZ2);
-  assert.deepEqual(pointAtZ2, [4, -2, 2]);
+  assert.deepEqual(pointAtZ2, [2, -4, 6]);
   assert.ok(sumFamily(2).every((plane) => satisfies(plane, pointAtZ2)));
-  check('Find the {m:y}-coordinate of the point of the line with {m:z=2}', pointAtZ2[1], [[/took \{?m?:?lambda=2/, pointAt(lineAtTwo, 2)[1]], [/x-coordinate/, pointAtZ2[0]]]);
+  check('Find the {m:y}-coordinate of the point of the line with {m:z=6}', pointAtZ2[1], [[/lost a sign/, pointAt(lineAtTwo, -lambdaAtZ2)[1]], [/x-coordinate/, pointAtZ2[0]]]);
   const scalarThree = SYSTEMS.thirdPoint;
   const meetingPoint = uniquePoint(scalarThree);
   assert.deepEqual(meetingPoint, [2, 1, 3]);
@@ -499,7 +499,7 @@ test('flip it: every answer and slip', () => {
   assert.deepEqual(added, [2, 0, 3, 3]);
   const sumPlane = (k) => [[1, 1, 1, 2], [1, -1, 2, 1], [2, 0, 3, k]];
   assert.deepEqual(Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => classify(sumPlane(k)) === 'sheaf'), [3]);
-  check('A third plane {m:2x+3z=k} contains the same line', 3, [[/took the second equation from the first/, 2 - 1]]);
+  check('A third plane {m:2x+3z=h} contains the same line', 3, [[/took the second equation from the first/, 2 - 1]]);
   const through = [3, 1, -2];
   const flipNormals = [[2, 1, 1], [1, -2, 0], [0, 1, 2]];
   const rightSides = flipNormals.map((normal) => dotProduct(normal, through));
@@ -510,7 +510,7 @@ test('flip it: every answer and slip', () => {
   const sheafLine = lineOf([1, 0, 2], [0, 1, 1]);
   const planeConstant = sheafLine.point[0];
   assert.equal(sheafLine.direction[0], 0, 'the line does not move in x, so x = constant contains it');
-  check('One of them is {m:x=k}', planeConstant, [[/z-coordinate/, sheafLine.point[2]], [/y-coordinate/, sheafLine.point[1]]]);
+  check('One of them is {m:x=h}', planeConstant, [[/z-coordinate/, sheafLine.point[2]], [/y-coordinate/, sheafLine.point[1]]]);
 });
 
 test('mixed review: every answer and slip', () => {
@@ -523,7 +523,7 @@ test('mixed review: every answer and slip', () => {
   for (const k of [-3, -2, -1, 0, 0.5, 2, 4]) assert.ok(near(det3(cycle(k)), 1 + k ** 3), `1 + k^3 at ${k}`);
   assert.ok(near(det3(cycle(-1)), 0));
   assert.ok(Array.from({ length: 41 }, (_, i) => (i - 20) / 2).filter((k) => near(det3(cycle(k)), 0)).join() === '-1');
-  check('{m:mat(1, k, 0; 0, 1, k; k, 0, 1)}', -1, [[/middle term as/, 1]]);
+  check('{m:mat(1, h, 0; 0, 1, h; h, 0, 1)}', -1, [[/middle term as/, 1]]);
   assert.ok(near(1 - 1 ** 3, 0), 'with the sign slip, 1 - k^3 = 0 at k = 1');
   const review = SYSTEMS.review;
   const reviewPoint = uniquePoint(review);
@@ -565,10 +565,10 @@ test('exam style: every part worked out again', () => {
   assert.deepEqual(direction, [1, 0, -1]);
   assert.ok(lineLiesIn(lineOf([1, 1, 0], [-1, 0, 1]), examTwo(2, 5)));
   check('<b>(f)</b> [2 marks]', direction, [[/wrong sign/, [1, 0, 1]]]);
-  // k = 2, m = 7: (equation 3) - (equation 1 + equation 2) leaves 0 = 2
-  const [eq1, eq2, eq3] = examTwo(2, 7);
+  // h = 2, m = 4: (equation 3) - (equation 1 + equation 2) leaves 0 = -1
+  const [eq1, eq2, eq3] = examTwo(2, 4);
   const leftover = minus(eq3, plus(eq1, eq2));
-  assert.deepEqual(leftover, [0, 0, 0, 2]);
+  assert.deepEqual(leftover, [0, 0, 0, -1]);
   check('<b>(g)</b> [1 mark]', leftover[3], [[/wrong way round/, -leftover[3]]]);
   // question 3: the line r = (2, 2, 1) + lambda (2, 1, -1) of x - y + z = 1 and x + y + 3z = 7, and the third plane x + 2z = k
   const lineThree = lineOf([2, 2, 1], [2, 1, -1]);
@@ -668,7 +668,7 @@ test('multiple choice: sheaf, prism, lines and the flip', () => {
   checkChoice('How many parameters are needed', /^One: /);
   assert.equal(solutionsOf(planes), 'line');
   // x + y + z = 4, x + 3y + 2z = k, 2x + 4y + 3z = 3k
-  checkChoice('{m:2x+4y+3z=3k}. Which is true', /^They form a sheaf when \{m:k=2\}, and a prism for every other \{m:k\}$/);
+  checkChoice('{m:2x+4y+3z=3h}. Which is true', /^They form a sheaf when \{m:h=2\}, and a prism for every other \{m:h\}$/);
   const fourFamily = (k) => [[1, 1, 1, 4], [1, 3, 2, k], [2, 4, 3, 3 * k]];
   assert.ok(Array.from({ length: 41 }, (_, i) => i - 20).every((k) => classify(fourFamily(k)) === (k === 2 ? 'sheaf' : 'prism')));
   // a third plane for a prism
