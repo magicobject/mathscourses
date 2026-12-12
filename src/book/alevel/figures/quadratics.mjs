@@ -103,8 +103,8 @@ export const FIGURES = {
 
   'quadratics-shifted': () => {
     const p = sketch({ xmin: -8, xmax: 4, ymin: -6, ymax: 8 });
-    band(p, 'solid: y = (x + 3)^2 - 4', 'dashed: y = x^2');
-    p.curve((x) => x * x, { cls: 'curve-b' });
+    band(p, 'solid: y = (x + 3)^2 - 4', 'dotted: y = x^2');
+    p.curve((x) => x * x, { cls: 'curve-c' });
     p.curve((x) => (x + 3) * (x + 3) - 4);
     p.line(-3, -4, -3, 8, { cls: 'guide' });
     p.point(-3, -4, { label: 'vertex (-3, -4)', dy: 40, dx: 0, anchor: 'middle' });
@@ -112,7 +112,7 @@ export const FIGURES = {
     return finish(p, {
       id: 'quadratics-shifted',
       title: 'The graph of y = (x + 3) squared minus 4 compared with y = x squared',
-      desc: 'The dashed curve is y = x squared with its vertex at the origin. The solid curve has the same shape, moved 3 units left and 4 units down. Its vertex is the labelled point (-3, -4) and its axis of symmetry is the dashed line x = -3.',
+      desc: 'The dotted curve is y = x squared with its vertex at the origin. The solid curve has the same shape, moved 3 units left and 4 units down. Its vertex is the labelled point (-3, -4) and its axis of symmetry is the dashed line x = -3.',
     });
   },
 
@@ -337,14 +337,14 @@ export const FIGURES = {
 
   'quadratics-q-vertex': () => {
     const p = sketch({ xmin: -2, xmax: 6, ymin: -5, ymax: 9 });
-    band(p, 'y = a(x - 2)^2 - 3');
+    band(p, 'y = a(x + h)^2 + k');
     p.curve(parab(2, -8, 5));
     p.point(2, -3, { label: 'vertex (2, -3)', dx: 0, dy: 40, anchor: 'middle' });
     p.point(0, 5, { label: '(0, 5)', dx: -14, dy: 8, anchor: 'end' });
     return finish(p, {
       id: 'quadratics-q-vertex',
       title: 'A parabola with vertex (2, -3) through (0, 5)',
-      desc: 'An upward-opening parabola with its vertex at (2, -3). It crosses the y-axis at (0, 5). Its equation is written as y = a(x - 2) squared minus 3, where a is still to be found.',
+      desc: 'An upward-opening parabola with its vertex at (2, -3). It crosses the y-axis at (0, 5). Its equation has the form y = a(x + h) squared plus k.',
     });
   },
 
