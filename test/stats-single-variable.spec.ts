@@ -80,8 +80,8 @@ test.describe('the Diagrams for one variable page marks answers as it promises',
     const blanks = faded.locator('input.blank-input');
     await blanks.nth(0).fill('3');
     await blanks.nth(1).fill('3');
-    await blanks.nth(2).fill('14.5');
-    await blanks.nth(3).fill('2.4');
+    await blanks.nth(2).fill('17.5');
+    await blanks.nth(3).fill('3.25');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(blanks.nth(1)).toHaveClass(/blank-wrong/);

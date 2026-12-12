@@ -127,8 +127,8 @@ test('lesson 1: class boundaries and frequency densities', () => {
   const ages = expectKey('class 25\u201334 years', exact(47 / (35 - 25)));
   for (const slip of [5.2, 5.22, 5.222]) assert.equal(roundedTo(47 / 9, String(slip).split('.')[1].length), slip);
   expectWrong(ages, 5.2, 'width 9'); expectWrong(ages, 470, 'multiplied');
-  const masses = expectKey('width of the class 60\u201364', exact(64.5 - 59.5));
-  expectWrong(masses, 64 - 60, 'the numbers written');
+  const masses = expectKey('width of the class 60\u201367', exact(67.5 - 59.5));
+  expectWrong(masses, 67 - 60, 'the numbers written');
   const boundary = expectKey('upper class boundary of the class 18\u201324', 25);
   expectWrong(boundary, 24.5, 'treated as rounded'); expectWrong(boundary, 24, 'the last age');
   // The worked example: the seedlings, rounded to the nearest millimetre.
@@ -146,10 +146,10 @@ test('lesson 1: class boundaries and frequency densities', () => {
 test('lesson 2: frequencies from a histogram', () => {
   const whole = expectKey('{m:20<=x<45} of height 3.4', exact(3.4 * (45 - 20)));
   expectWrong(whole, exact(3.4 * 45), 'times the end'); expectWrong(whole, exact(3.4 * 20), 'times the start');
-  const k = 48 / (2 * 6);
-  const runs = expectKey('computer program', exact(k * 4 * 2.75));
-  expectWrong(runs, exact(4 * 2.75), 'the area'); expectWrong(runs, exact(2.75 * (48 / 6)), 'the height alone');
-  expectHint(runs, 4);
+  const k = 90 / (3 * 5);
+  const runs = expectKey('computer program', exact(k * 6 * 1.5));
+  expectWrong(runs, exact(6 * 1.5), 'the area'); expectWrong(runs, exact(1.5 * (90 / 5)), 'the heights alone');
+  expectHint(runs, k);
   const known = 5 * 2.8 + 5 * 8.4 + 10 * 1.4;
   const missing = expectKey('masses of 115 eggs', exact((115 - known) / 5));
   expectWrong(missing, exact(115 - known), 'the frequency');
@@ -190,8 +190,10 @@ test('lesson 4: linear interpolation on the potato graph, and the worked example
   const iqr = expectKey('interquartile range of the masses', roundedTo(valueAtHeight(POTATOES, 120) - valueAtHeight(POTATOES, 40), 1));
   expectWrong(iqr, 120 - 40, 'the heights');
   assert.equal(exact(roundedTo(valueAtHeight(POTATOES, 120), 2) - roundedTo(valueAtHeight(POTATOES, 40), 2)), 44.49, 'the solution subtracts the rounded quartiles');
-  const heavier = expectKey('heavier than 180 grams', 160 - heightAtValue(POTATOES, 180));
-  expectWrong(heavier, heightAtValue(POTATOES, 180), 'at most 180');
+  const heavier = expectKey('heavier than 170 grams', 160 - heightAtValue(POTATOES, 170));
+  expectWrong(heavier, heightAtValue(POTATOES, 170), 'at most 170');
+  // The median's printed working keeps three decimal places, so it rounds to the stated answer.
+  assert.ok(median.solution.includes(String(roundedTo(valueAtHeight(POTATOES, 80), 3))), 'the worked median is printed truthfully');
   const percentile = expectKey('85th percentile', roundedTo(valueAtHeight(POTATOES, 0.85 * 160), 1));
   expectWrong(percentile, 0.85 * 160, 'the height');
   const lighter = expectKey('lighter than 130 grams', roundedTo((heightAtValue(POTATOES, 130) / 160) * 100, 1));
@@ -248,8 +250,8 @@ test('lesson 6 and the exam: every value from the data set is read again from th
   const sunQ = expectKey('more than 175 hours', estimate);
   expectWrong(sunQ, sun[4].f + sun[5].f, 'everything above 150'); expectWrong(sunQ, exact(25 * sun[4].fd), 'the part bar alone');
   const above175 = valuesOf('Lerwick', 'sun_hours').filter((v) => v > 175).length;
-  expectSolution(sunQ, above175, sun[4].f, sun[4].fd, sun[5].fd);
-  assert.ok(countIn(valuesOf('Lerwick', 'sun_hours'), 150, 175) > countIn(valuesOf('Lerwick', 'sun_hours'), 175, 200), 'more of the 150 to 200 months are near 150');
+  expectSolution(sunQ, above175, sun[4].fd, sun[5].fd);
+  assert.ok(above175 < estimate, 'the solution says the estimate is too high');
   // Oxford monthly rainfall: the exam question.
   const rainValues = valuesOf('Oxford', 'rain_mm');
   const rain = classesOf(rainValues, OXFORD_RAIN_BOUNDS);
@@ -311,12 +313,12 @@ test('the flip, mixed review and exam answers', () => {
   expectWrong(count, exact(10 * 0.014), 'the proportion'); expectWrong(count, exact(300 * 0.014), 'no width');
   const cumulative = expectKey('cumulative frequency at 5', 2 * 6 + 3 * 8);
   expectWrong(cumulative, 6 + 8, 'the heights'); expectWrong(cumulative, 2 * 6 + 3 * 8 + 5 * 3, 'all three bars');
-  const seconds = expectKey('class 40\u201344 seconds', exact(18 / 5));
-  expectWrong(seconds, exact(18 / 4), 'width 4');
-  const thirtieth = expectKey('30th percentile', roundedTo(30 + ((0.3 * 160 - 20) / (64 - 20)) * 20, 1));
+  const seconds = expectKey('class 40\u201347 seconds', exact(84 / 8));
+  expectWrong(seconds, exact(84 / 7), 'width 7');
+  const thirtieth = expectKey('30th percentile', roundedTo(valueAtHeight([[35, 20], [55, 64]], 0.3 * 160), 1));
   expectWrong(thirtieth, 0.3 * 160, 'the height');
-  const perSquare = expectKey('stands for 30 items', 30 / (1.5 * 4));
-  expectWrong(perSquare, 30 / 4, 'height only'); expectWrong(perSquare, exact((1.5 * 4) / 30), 'the other way up');
+  const perSquare = expectKey('stands for 36 items', 36 / (1.5 * 6));
+  expectWrong(perSquare, 36 / 6, 'height only'); expectWrong(perSquare, exact((1.5 * 6) / 36), 'the other way up');
   const upperQuarter = expectKey('more than 35', 1 / 4);
   expectWrong(upperQuarter, 80 / 4, 'the count'); expectWrong(upperQuarter, 3 / 4, 'the rest');
   const lastBar = expectKey('histogram shows 90 values', exact((90 - 4 * 3 - 6 * 5) / 15));
@@ -324,15 +326,17 @@ test('the flip, mixed review and exam answers', () => {
   // Exam question 1: the runner beans. 2 beans per square centimetre.
   const k = 32 / (2.5 * 6.4);
   assert.equal(k, 2);
-  const beanBoundary = expectKey('upper class boundary of the class 20\u201324', 24.5);
-  expectWrong(beanBoundary, 24, 'the number written'); expectWrong(beanBoundary, 25, 'as if ages');
-  const beans = expectKey('number of beans in the class 10\u201319', exact(5 * 1.2 * k));
-  expectWrong(beans, exact(5 * 1.2), 'the area');
-  const others = exact((5 * 1.2 + 2.5 * 4.4 + 2.5 * 6.4 + 5 * 2.6) * k);
-  assert.equal(others, 92);
-  const lastHeight = expectKey('height of the bar for 40\u201359', exact((100 - others) / k / 10));
+  const beanBoundary = expectKey('upper class boundary of the class 14\u201318', 18.5);
+  expectWrong(beanBoundary, 18, 'the number written'); expectWrong(beanBoundary, 19, 'as if ages');
+  const beans = expectKey('number of beans in the class 4\u201313', exact(5 * 1.4 * k));
+  expectWrong(beans, exact(5 * 1.4), 'the area');
+  const others = exact((5 * 1.4 + 2.5 * 4.4 + 2.5 * 6.4 + 5 * 2.6) * k);
+  assert.equal(others, 94);
+  const lastHeight = expectKey('height of the bar for 34\u201353', exact((100 - others) / k / 10));
   expectWrong(lastHeight, 100 - others, 'the beans'); expectWrong(lastHeight, exact((100 - others) / 10), 'one bean per square centimetre');
-  assert.ok(lastHeight.markscheme[0].includes('92') && lastHeight.markscheme[1].includes('4'));
+  assert.ok(lastHeight.markscheme[0].includes('94') && lastHeight.markscheme[1].includes('3'));
+  // The hint for (c) must not print the answer to (b).
+  assert.ok(!new RegExp(`\\b${beans.keys[0]}\\b`).test(lastHeight.hints.replace(/\d+\u2013\d+/g, '')), 'the (c) hint does not give the (b) answer');
   // Exam question 2: the garden centre.
   const gardenMedian = expectKey('median time', roundedTo(valueAtHeight(GARDEN, 100), 1));
   expectWrong(gardenMedian, roundedTo(valueAtHeight(GARDEN, 100.5), 1), 'n + 1 over 2');
@@ -385,8 +389,8 @@ test('the blanks in every "Now you finish it" example are right', () => {
   const blanks = [...SOURCE.matchAll(/<span class="blank" data-answers="([^"]+)"/g)].map((m) => m[1]);
   const runners = [[30, 34], [40, 62]];
   assert.deepEqual(blanks, [
-    // lesson 1: leaves to the nearest centimetre, 3-5 and 10-14
-    String(5.5 - 2.5), String(12 / 3), String(14 + 0.5), String(exact(12 / 5)),
+    // lesson 1: leaves to the nearest centimetre, 3-5 and 10-17
+    String(5.5 - 2.5), String(12 / 3), String(17 + 0.5), String(exact(26 / (17.5 - 9.5))),
     // lesson 2: part of a bar
     String(52 - 40), String(exact((52 - 40) * 2.5)),
     // lesson 4: the runners
