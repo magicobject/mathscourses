@@ -94,22 +94,23 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('Work out {m:2^6-6^2}.', 2 ** 6 - 6 ** 2, [2 * 6 - 6 ** 2]);
   expectNumber('Work out {m:(k+1)^2-(2k+1)} when {m:k=6}', (6 + 1) ** 2 - (2 * 6 + 1), [(6 + 1) ** 2]);
   // lesson 1
-  expectNumber('Work out {m:2^n-n^2} when {m:n=6}', 2 ** 6 - 6 ** 2, [2 ** 6, 2 * 6 - 6 ** 2]);
-  expectNumber('{m:2^k=40}. Work out', 2 * 40, [40 + 1]);
+  expectNumber('Work out {m:2^n-n^2} when {m:n=8}', 2 ** 8 - 8 ** 2, [2 ** 8, 2 * 8 - 8 ** 2]);
+  expectNumber('{m:2^k=64}. Work out', 2 * 64, [64 + 1]);
   expectNumber('Work out {m:2k^2-(k+1)^2} when {m:k=5}', 2 * 5 ** 2 - 6 ** 2, [(2 * 5) ** 2 - 6 ** 2, 5 ** 2 - 6 ** 2]);
   const smallestStart = (holds) => range(1, 60).find((n) => holds(n) && range(n, 80).every(holds));
   const worksFrom = (holds, slips) => slips.forEach((n) => assert.ok(!holds(n) || !range(n, 80).every(holds), `n = ${n} is not a true start`));
-  const quadraticClaim = (n) => n * n > 2 * n + 1;
-  worksFrom(quadraticClaim, [1, 2]);
-  expectNumber('{m:n^2>2n+1} is false for', smallestStart(quadraticClaim), [1, 2]);
+  const quadraticClaim = (n) => n * n > 4 * n + 1;
+  worksFrom(quadraticClaim, [4, 1]);
+  expectNumber('{m:n^2>4n+1} is false for', smallestStart(quadraticClaim), [4, 1]);
   expectNumber('Work out {m:4k+2} when {m:k=5}', 4 * 5 + 2, [4 * 5]);
   // lesson 2
   expectNumber('Work out {m:8!}.', factorial(8), [factorial(7) + 8, factorial(7) + 1]);
   expectNumber('{m:1*1!+2*2!+3*3!}', sumTo(3, (r) => r * factorial(r)), [sumTo(3, factorial), 3 * factorial(3)]);
   expectNumber('Work out it when {m:k=4}', 5 * factorial(5), [5 * 5, 4 * factorial(5)]);
   const factorialBeatsTwoPower = (n) => factorial(n) > 2 ** n;
-  worksFrom(factorialBeatsTwoPower, [3, 1]);
-  expectNumber('for {m:n=1}, {m:n=2} and {m:n=3}. Type the smallest', smallestStart(factorialBeatsTwoPower), [3, 1]);
+  const factorialBeatsSquare = (n) => factorial(n) > n * n;
+  worksFrom(factorialBeatsSquare, [3, 1]);
+  expectNumber('for {m:n=1}, {m:n=2} and {m:n=3}. Type the smallest', smallestStart(factorialBeatsSquare), [3, 1]);
   expectNumber('Work out {m:6*2^5}', 6 * 2 ** 5, [2 ** 6, 6 * 2]);
   expectNumber('Work out {m:(n+1)!-1} when {m:n=5}', factorial(6) - 1, [factorial(6), factorial(5) - 1]);
   // lesson 3: values from the derivative engine
@@ -124,7 +125,7 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('in the 6th derivative', nthDerivative([1], 2, 6)[0], [2 * 6, 2 ** 5]);
   expectNumber('Work out {m:(-1)^(k-1)*(-k)} when {m:k=6}', (-1) ** 5 * -6, [(-1) ** 5 * 6]);
   // lesson 4
-  expectNumber('Work out {m:(1+x)^n-(1+n*x)} when', (1 + 2) ** 3 - (1 + 3 * 2), [(1 + 2) ** 3, 1 + 3 * 2]);
+  expectNumber('Work out {m:(1+x)^n-(1+n*x)} when', (1 + 3) ** 3 - (1 + 3 * 3), [(1 + 3) ** 3, 1 + 3 * 3]);
   const productOfBrackets = (k) => { const first = [1, 1]; const second = [1, k]; const out = [0, 0, 0]; first.forEach((a, i) => second.forEach((b, j) => { out[i + j] += a * b; })); return out; };
   assert.deepEqual(productOfBrackets(5), [1, 6, 5]);
   expectNumber('=1+(k+1)x+c*x^2}', productOfBrackets(5)[2], [productOfBrackets(5)[1], 1]);
@@ -133,35 +134,39 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('Work out {m:(1+x)^4} when', (1 + -0.5) ** 4, [(1 + -0.5) ** 3, 1 + -0.5]);
   expectNumber('Work out {m:2-frac(1, n)-sum', 2 - 1 / 3 - sumTo(3, (r) => 1 / r ** 2), [2 - 1 / 3, sumTo(3, (r) => 1 / r ** 2)]);
   // lesson 5
-  expectNumber('Work out {m:S_2=', sumTo(2, (r) => r / factorial(r + 1)), [1 / 2 + 2 / 3, 2 / factorial(3)]);
+  assert.ok(near(sumTo(4, (r) => r / factorial(r + 1)), 119 / 120));
+  expectNumber('Work out {m:S_5=S_4+frac(5, 6!)}', sumTo(5, (r) => r / factorial(r + 1)), [119 / 120 + 5 / 6, 5 / factorial(6)]);
   expectNumber('{m:u_1=4} and {m:u_(n+1)=2u_n-3}', sequence(4, (u) => 2 * u - 3, 4)[3], [sequence(4, (u) => 2 * u - 3, 4)[2]]);
   expectNumber('{m:u_n=2*3^(n-1)-1}. Work out {m:u_5}', 2 * 3 ** 4 - 1, [2 * 3 ** 4, 2 * 3 ** 5 - 1]);
-  expectNumber('Work out this when {m:k=3}', 3 * (2 * 3 ** 2 - 1) + 2, [3 * (2 * 3 ** 2 - 1)]);
-  expectNumber('Work out {m:S_4}', 1 - 1 / factorial(5), [1 / factorial(5), 1 - 1 / factorial(4)]);
-  expectNumber('Work out {m:u_6}. Type only', sequence(1, (u, n) => u + 2 * n + 1, 6)[5], [sequence(1, (u, n) => u + 2 * n + 1, 6)[4]]);
+  expectNumber('Work out this when {m:k=5}', 3 * (2 * 3 ** 4 - 1) + 2, [3 * (2 * 3 ** 4 - 1)]);
+  expectNumber('Work out {m:S_6}', 1 - 1 / factorial(7), [1 / factorial(7), 1 - 1 / factorial(6)]);
+  expectNumber('{m:u_(n+1)=u_n+2n+2}. Work out {m:u_5}', sequence(2, (u, n) => u + 2 * n + 2, 5)[4], [sequence(2, (u, n) => u + 2 * n + 2, 5)[3]]);
   // lesson 6
-  const factorialBeatsThreePower = (n) => factorial(n) > 3 ** n;
-  worksFrom(factorialBeatsThreePower, [6, 4]);
-  expectNumber('{m:n!>3^n} is false for', smallestStart(factorialBeatsThreePower), [6, 4]);
-  expectNumber('Work out {m:2k^2-(k+1)^2} when {m:k=2}', 2 * 2 ** 2 - 3 ** 2, [3 ** 2 - 2 * 2 ** 2]);
-  const doubleSquareBeatsBracket = (k) => 2 * k * k >= (k + 1) ** 2;
-  worksFrom(doubleSquareBeatsBracket, [2, 1]);
-  expectNumber('for which {m:2k^2>=(k+1)^2} is true', smallestStart(doubleSquareBeatsBracket), [2, 1]);
+  const factorialBeatsSixPower = (n) => factorial(n) > 6 ** n;
+  worksFrom(factorialBeatsSixPower, [13, 6]);
+  assert.deepEqual([factorial(13), 6 ** 13, factorial(14), 6 ** 14], [6227020800, 13060694016, 87178291200, 78364164096]);
+  expectNumber('{m:n!>6^n} is false for', smallestStart(factorialBeatsSixPower), [13, 6]);
+  expectNumber('Work out {m:2k^2-(k+1)^2} when {m:k=4}', 2 * 4 ** 2 - 5 ** 2, [5 ** 2 - 2 * 4 ** 2]);
+  const doubleSquareBeatsBracket = (k) => 2 * k * k >= (k + 2) ** 2;
+  worksFrom(doubleSquareBeatsBracket, [4, 3]);
+  expectNumber('for which {m:2k^2>=(k+2)^2} is true', smallestStart(doubleSquareBeatsBracket), [4, 3]);
   const twoPowerBeatsSquare = (n) => 2 ** n > n * n;
-  const brokenClaimRight = (n) => n * n + n + 1;
+  const brokenClaimRight = (n) => n * n + n + 3;
   const evenSum = (n) => sumTo(n, (r) => 2 * r);
-  expectNumber('Work out the right side minus the left side when {m:n=1}', brokenClaimRight(1) - evenSum(1), [brokenClaimRight(1), evenSum(1)]);
+  expectNumber('Work out the right side minus the left side when {m:n=1}', brokenClaimRight(1) - evenSum(1), [brokenClaimRight(1), brokenClaimRight(1) + evenSum(1)]);
   expectNumber('For how many whole numbers {m:n} from 1 to 10', range(1, 10).filter(twoPowerBeatsSquare).length, [range(5, 10).length, 10]);
   // flip it
   const twoPowerBeatsCube = (n) => 2 ** n > n ** 3;
   assert.deepEqual(range(1, 12).filter((n) => !twoPowerBeatsCube(n)), range(2, 9));
   worksFrom(twoPowerBeatsCube, [9, 1]);
   expectNumber('{m:2^n>n^3} is true for {m:n=1}', smallestStart(twoPowerBeatsCube), [9, 1]);
-  assert.equal(range(1, 8).filter((a) => a ** 4 === 81).length, 1);
-  expectNumber('4th derivative {m:81e^(a*x)}', range(1, 8).find((a) => a ** 4 === 81), [81 / 4]);
+  assert.equal(range(1, 8).filter((a) => a ** 5 === 32).length, 1);
+  expectNumber('5th derivative {m:32e^(a*x)}', range(1, 8).find((a) => a ** 5 === 32), [32 / 5]);
   const smallestUnknownInFactorialBound = range(0, 6).filter((a) => near(1 - 1 / factorial(1 + a), 1 / 2));
   assert.deepEqual(smallestUnknownInFactorialBound, [1]);
-  expectNumber('(n+a)!)} is true for every', 1, [2, 0]);
+  const constantInPowerSum = 2 - sumTo(1, (r) => r * 2 ** r) + 2;
+  assert.ok(range(1, 12).every((n) => sumTo(n, (r) => r * 2 ** r) === (n - 1) * 2 ** (n + 1) + constantInPowerSum));
+  expectNumber('{m:sum(r=1, n)r*2^r=(n-1)2^(n+1)+c}', constantInPowerSum, [-2]);
   const quadrupleRule = (c) => range(1, 10).every((n) => (4 ** n + 1) === 4 * (4 ** (n - 1) + 1) + c);
   assert.ok(quadrupleRule(-3) && !quadrupleRule(3) && !quadrupleRule(1));
   expectNumber('{m:u_n=4^(n-1)+1}. It follows', -3, [3, 1]);
@@ -171,7 +176,7 @@ test('every typed number answer is worked out again from the question, and each 
   // mixed review
   expectNumber('from 1 to 8', range(1, 8).filter(factorialBeatsTwoPower).length, [8 - 4, 8]);
   expectNumber('Work out {m:3^n-(2n+1)} when', 3 ** 5 - (2 * 5 + 1), [3 ** 5, 2 * 5 + 1]);
-  expectNumber('in the 4th derivative', nthDerivative([1], 3, 4)[0], [3 * 4, 4 ** 3]);
+  expectNumber('in the 3rd derivative', nthDerivative([1], 5, 3)[0], [5 * 3, 3 ** 5]);
   const fifthLn = lnDerivative(5);
   expectNumber('Work out the 5th derivative when {m:x=1}', fifthLn.c * 1 ** fifthLn.p, [factorial(5), -fifthLn.c]);
   expectNumber('{m:u_1=2} and {m:u_(n+1)=2u_n+1}', sequence(2, (u) => 2 * u + 1, 4)[3], [sequence(2, (u) => 2 * u + 1, 4)[2]]);
@@ -399,7 +404,7 @@ test('each line of each step holds for k = 1 to 15 (or for k from the starting v
   for (const k of range(9, 30)) assert.ok(BigInt(k + 1) * 4n ** BigInt(k) > 4n * 4n ** BigInt(k));
   for (const k of range(1, 15)) assert.ok(BigInt(k + 1) * 2n ** BigInt(k - 1) >= 2n * 2n ** BigInt(k - 1));
   // the faded and worked numbers: 5040, 40320 and powers of 3
-  assert.deepEqual([factorial(7), 3 ** 7, 8 * factorial(7), 8 * 3 ** 7, 3 * 3 ** 7, 3 ** 8], [5040, 2187, 40320, 17496, 6561, 6561]);
+  assert.deepEqual([factorial(8), 3 ** 8, 9 * factorial(8), 9 * 3 ** 8, 3 * 3 ** 8, 3 ** 9], [40320, 6561, 362880, 59049, 19683, 19683]);
   assert.deepEqual([factorial(7), 4 ** 7, factorial(8), 4 ** 8, factorial(9), 4 ** 9], [5040, 16384, 40320, 65536, 362880, 262144]);
   assert.deepEqual([factorial(11), 5 ** 11, factorial(12), 5 ** 12], [39916800, 48828125, 479001600, 244140625]);
   assert.deepEqual([factorial(6), 3 ** 6, 2 ** 9, 9 ** 3, 2 ** 10, 10 ** 3], [720, 729, 512, 729, 1024, 1000]);

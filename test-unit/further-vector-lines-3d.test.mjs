@@ -253,7 +253,7 @@ test('the warm-up and recap', () => {
   const length = lengthOf([2, 6, 3]);
   check('{m:a=col(2, 6, 3)}. Find {m:abs(a)}', length, [[/forgot the square root/, length * length], [/did not square/, 2 + 6 + 3]]);
   const k = (5 - 11) / 2;
-  check('Solve {m:5-2k=11}', k, [[/lost a minus sign/, -k], [/added 5 to the right/, (11 + 5) / 2 * -1]]);
+  check('Solve {m:5-2c=11}', k, [[/lost a minus sign/, -k], [/added 5 to the right/, (11 + 5) / 2 * -1]]);
   assert.equal((11 + 5) / 2 * -1, -8, 'adding 5 instead of taking it away: -2k = 16');
 });
 
@@ -267,39 +267,39 @@ test('1. a line from a point and a direction: every answer and slip', () => {
   const l3 = lineOf([3, 1, -2], [-1, 2, 4]);
   const lambdaAtZero = -l3.point[0] / l3.direction[0];
   check(`${lineText('r', l3.point, l3.direction)}} passes through a point whose x-coordinate is 0. Find the value`, lambdaAtZero, [[/moved the 3 across/, -lambdaAtZero]]);
-  check(`${lineText('r', l3.point, l3.direction)}} passes through a point whose x-coordinate is 0, where`, pointAt(l3, lambdaAtZero)[1], [[/left out the 1/, lambdaAtZero * l3.direction[1]], [/used lambda=-3/, pointAt(l3, -lambdaAtZero)[1]]]);
+  check(`${lineText('r', l3.point, l3.direction)}} passes through a point whose x-coordinate is 0. Find the y-coordinate`, pointAt(l3, lambdaAtZero)[1], [[/left out the 1/, lambdaAtZero * l3.direction[1]], [/used lambda=-3/, pointAt(l3, -lambdaAtZero)[1]]]);
   const l4 = lineOf([2, 1, -3], [1, 2, 2]);
   const t = (5 - l4.point[1]) / l4.direction[1];
-  assert.ok(isOnLine(l4, [pointAt(l4, t)[0], 5, 1]), '(k, 5, 1) is on the line for one value of lambda');
-  check('The point {m:(k, 5, 1)}', pointAt(l4, t)[0], [[/x-component of the position vector/, l4.point[0]], [/x-component of the direction/, l4.direction[0]]]);
+  assert.ok(isOnLine(l4, [pointAt(l4, t)[0], 5, 1]), '(k, 5, 1) is on the line for one value of t');
+  check('The point {m:(c, 5, 1)}', pointAt(l4, t)[0], [[/x-component of the position vector/, l4.point[0]], [/x-component of the direction/, l4.direction[0]]]);
 });
 
 test('2. the Cartesian form: every answer and slip', () => {
-  const l1 = lineOf([1, -3, 2], [2, 4, 5]);
-  assert.equal(cartesian(l1.point, l1.direction), 'frac(x-1, 2)=frac(y+3, 4)=frac(z-2, 5)');
+  const l1 = lineOf([3, -1, 4], [2, 5, 3]);
+  assert.equal(cartesian(l1.point, l1.direction), 'frac(x-3, 2)=frac(y+1, 5)=frac(z-4, 3)');
   check('Find its direction vector. Type it in the grid', l1.direction, [[/That is a point on the line/, l1.point]]);
   check('Find the position vector of one point on it', l1.point, [[/each number with the sign/, l1.point.map((value) => -value)], [/y and z numbers with the signs/, l1.point.map((value, axis) => axis === 0 ? value : -value)]]);
   const l2 = lineOf([2, -1, 4], [3, 2, 6]);
   assert.equal(cartesian(l2.point, l2.direction), 'frac(x-2, 3)=frac(y+1, 2)=frac(z-4, 6)');
   const lambdaAtFive = (5 - l2.point[0]) / l2.direction[0];
   check('Find the y-coordinate of the point of the line whose x-coordinate is 5', pointAt(l2, lambdaAtFive)[1], [[/stopped at/, pointAt(l2, lambdaAtFive)[1] + 1], [/added 1 instead of taking it away/, pointAt(l2, lambdaAtFive)[1] + 2]]);
-  const [A, B] = [[1, 2, 3], [3, 5, 2]];
-  assert.equal(cartesian(A, minus(B, A)), 'frac(x-1, 2)=frac(y-2, 3)=frac(z-3, -1)');
-  check('frac(y-2, p)', minus(B, A)[1], [[/y-coordinate of B/, B[1]], [/added the two y-coordinates/, A[1] + B[1]]]);
+  const [A, B] = [[2, 1, 4], [5, 3, 3]];
+  assert.equal(cartesian(A, minus(B, A)), 'frac(x-2, 3)=frac(y-1, 2)=frac(z-4, -1)');
+  check('frac(y-1, c)', minus(B, A)[1], [[/y-coordinate of B/, B[1]], [/added the two y-coordinates/, A[1] + B[1]]]);
 });
 
 test('3. parallel lines: every answer and slip', () => {
   const [d1, d2] = [[1, -2, 4], [3, -6, 12]];
   assert.ok(isMultiple(d1, d2));
-  check('col(k, -6, 12)}', 3 * d1[0], [[/multiple is positive 3/, -3], [/did not multiply the first entry/, d1[0]]]);
+  check('col(c, -6, 12)}', 3 * d1[0], [[/multiple is positive 3/, -3], [/did not multiply the first entry/, d1[0]]]);
   const first = lineOf([1, -1, 2], [2, 1, -1]);
   const a = first.point[0] + 2 * ((0 - first.point[1]) / first.direction[1]);
   assert.ok(isOnLine(first, [a, 0, 1]) && isMultiple(first.direction, [4, 2, -2]), 'a point of the second line is on the first');
-  check('are the same line. Find {m:a}', a, [[/x-component of the first line/, first.point[0]], [/used lambda=2/, pointAt(first, 2)[0]]]);
+  check('are the same line. Find {m:c}', a, [[/x-component of the first line/, first.point[0]], [/used lambda=2/, pointAt(first, 2)[0]]]);
 
   const p = 6 * (2 / 4);
   assert.ok(isMultiple([p, 2, -1], [6, 4, -2]));
-  check('are parallel. Find {m:p}', p, [[/multiplied by 2 instead of dividing/, 6 * 2], [/lost the sign/, -p]]);
+  check('col(c, 2, -1)} and {m:r=col(0, 1, 1)+mu col(6, 4, -2)} are parallel. Find {m:c}', p, [[/multiplied by 2 instead of dividing/, 6 * 2], [/lost the sign/, -p]]);
 });
 
 test('4. meeting lines: every answer and slip', () => {
@@ -309,10 +309,10 @@ test('4. meeting lines: every answer and slip', () => {
   assert.equal(found.kind, 'meet');
   check('Find the value of {m:mu} at that point', found.mu, [[/did not divide by 2/, 4], [/took 2 from the wrong side/, 0]]);
   check('Find the value of {m:lambda} at that point', found.lambda, [[/took lambda equal to mu/, found.mu], [/took 1 away from mu/, found.mu - 1]]);
-  check('meet where {m:lambda=3} and {m:mu=2}', found.point, [[/put mu=2 into/, pointAt(l1, found.mu)]]);
+  check('col(-1, 1, 2)}. They meet at a single point. Find the position vector', found.point, [[/put mu=2 into/, pointAt(l1, found.mu)]]);
   assert.deepEqual([found.lambda, found.mu], [3, 2]);
   const m1 = lineOf([2, 1, 0], [1, -1, 2]);
-  const m2 = lineOf([3, 0, 2], [1, 1, -1]);
+  const m2 = lineOf([4, 1, 1], [1, 1, -1]);
   const meetsAgain = relation(m1, m2);
   assert.equal(meetsAgain.kind, 'meet');
   check(`${lineText('r', m1.point, m1.direction)}} and {m:${lineText('r', m2.point, m2.direction, 'mu')}} meet`, meetsAgain.point, [[/first line with lambda=0/, m1.point]]);
@@ -330,12 +330,12 @@ test('4. meeting lines: every answer and slip', () => {
 test('5. the angle between lines: every answer and slip', () => {
   const d1 = [1, 2, 2];
   const d2 = [2, 3, -6];
-  check('col(2, 3, -6)} are given. Find the acute angle', acuteTo1dp(d1, d2), [[GIVEN_MESSAGE.obtuse, oneDecimal(angleBetween(d1, d2))], radiansSlip(acuteAngle(d1, d2))]);
+  check('col(2, 3, -6)}. Find the acute angle', acuteTo1dp(d1, d2), [[GIVEN_MESSAGE.obtuse, oneDecimal(angleBetween(d1, d2))], radiansSlip(acuteAngle(d1, d2))]);
   assert.ok(dotProduct(d1, d2) < 0);
   check('Find {m:cos theta}, where {m:theta} is the acute angle', Math.abs(dotProduct(d1, d2)) / (lengthOf(d1) * lengthOf(d2)), [[/obtuse angle between the vectors/, dotProduct(d1, d2) / (lengthOf(d1) * lengthOf(d2))], [/added the lengths/, 4 / (lengthOf(d1) + lengthOf(d2))]]);
   const [e1, e2] = [[1, -1, 2], [2, 1, -3]];
-  assert.ok(find('{m:r_1=col(2, -1, 0)+lambda col(1, -1, 2)}'));
-  check('{m:r_1=col(2, -1, 0)+lambda col(1, -1, 2)}', acuteTo1dp(e1, e2), [[GIVEN_MESSAGE.obtuse, oneDecimal(angleBetween(e1, e2))], radiansSlip(acuteAngle(e1, e2))]);
+  assert.ok(find('{m:r=col(2, -1, 0)+lambda col(1, -1, 2)}'));
+  check('{m:r=col(2, -1, 0)+lambda col(1, -1, 2)}', acuteTo1dp(e1, e2), [[GIVEN_MESSAGE.obtuse, oneDecimal(angleBetween(e1, e2))], radiansSlip(acuteAngle(e1, e2))]);
   // perpendicular: (1, -2, k) . (4, 3, -2) = 0
   const kValue = (-(1 * 4 + -2 * 3)) / -2;
   assert.ok(near(dotProduct([1, -2, kValue], [4, 3, -2]), 0));
@@ -343,18 +343,18 @@ test('5. the angle between lines: every answer and slip', () => {
   assert.ok(near(dotProduct([1, -2, kFromBadSecond], [4, 3, 2]), 0));
   const kFromBadFirst = -(4 * 1 + 3 * 2) / -2; // the middle entry of the first direction taken as +2
   assert.ok(near(dotProduct([1, 2, kFromBadFirst], [4, 3, -2]), 0));
-  check('col(1, -2, k)', kValue, [[/last entry of the second direction/, kFromBadSecond], [/middle entry of the first direction/, kFromBadFirst]]);
+  check('col(1, -2, c)', kValue, [[/last entry of the second direction/, kFromBadSecond], [/middle entry of the first direction/, kFromBadFirst]]);
   const cartesianFirst = [2, 1, 2];
   const cartesianSecond = [2, 3, 6];
   assert.equal(cartesian([1, -2, 0], cartesianFirst), 'frac(x-1, 2)=frac(y+2, 1)=frac(z, 2)');
   check('{m:frac(x, 2)=frac(y+1, 3)=frac(z-5, 6)}', acuteTo1dp(cartesianFirst, cartesianSecond), [[/numbers in the tops/, acuteTo1dp([1, -2, 0], [0, -1, 5])], radiansSlip(acuteAngle(cartesianFirst, cartesianSecond))]);
-  const skewFirst = lineOf([1, 2, 0], [1, 0, 1]);
-  const skewSecond = lineOf([0, 1, 2], [1, 1, 0]);
+  const skewFirst = lineOf([1, 0, 0], [1, 2, 2]);
+  const skewSecond = lineOf([0, 3, 1], [0, 0, 1]);
   assert.equal(relation(skewFirst, skewSecond).kind, 'skew');
-  check('The skew lines {m:r=col(1, 2, 0)+lambda col(1, 0, 1)}', acuteTo1dp(skewFirst.direction, skewSecond.direction), [[/angle whose sine/, 30], radiansSlip(acuteAngle(skewFirst.direction, skewSecond.direction))]);
+  check('{m:r=col(1, 0, 0)+lambda col(1, 2, 2)}', acuteTo1dp(skewFirst.direction, skewSecond.direction), [[/angle whose sine/, oneDecimal(Math.asin(2 / 3) * 180 / Math.PI)], radiansSlip(acuteAngle(skewFirst.direction, skewSecond.direction))]);
   assert.ok(near(Math.asin(0.5) * 180 / Math.PI, 30));
-  const [p1, p2] = [[2, 1, 2], [1, 2, -2]];
-  check('Find the scalar product of the two direction vectors', dotProduct(p1, p2), [[/dropped the minus sign/, 2 * 1 + 1 * 2 + 2 * 2], [/left out the last pair/, 2 * 1 + 1 * 2]]);
+  const [p1, p2] = [[2, 2, 1], [1, -2, 2]];
+  check('Find the scalar product of the two direction vectors', dotProduct(p1, p2), [[/dropped the minus sign/, 2 * 1 + 2 * 2 + 1 * 2], [/left out the last pair/, 2 * 1 + 2 * -2]]);
 });
 
 test('6. putting it together: every answer and slip', () => {
@@ -365,13 +365,13 @@ test('6. putting it together: every answer and slip', () => {
   const l2 = lineOf([-1, -4, 2], [2, 3, -1]);
   const found = relation(l1, l2);
   assert.equal(found.kind, 'meet');
-  check('{m:r=col(-1, -4, 2)+mu col(2, 3, -1)} meet. Find', found.point, [[/put the value of mu into the first line/, pointAt(l1, found.mu)]]);
+  check('{m:r=col(-1, -4, 2)+mu col(2, 3, -1)} meet. Find the position vector', found.point, [[/put the value of mu into the first line/, pointAt(l1, found.mu)]]);
   assert.deepEqual(found.point, [3, 2, 0]);
-  check('meet at {m:(3, 2, 0)}. Find the acute angle', acuteTo1dp(l1.direction, l2.direction), [[/90deg-10.9deg/, oneDecimal(90 - acuteAngle(l1.direction, l2.direction))], radiansSlip(acuteAngle(l1.direction, l2.direction))]);
+  check('{m:r=col(-1, -4, 2)+mu col(2, 3, -1)} meet. Find the acute angle', acuteTo1dp(l1.direction, l2.direction), [[/90deg-10.9deg/, oneDecimal(90 - acuteAngle(l1.direction, l2.direction))], radiansSlip(acuteAngle(l1.direction, l2.direction))]);
   // (3, -1, 2) . (1, k, -1) = 0
   const k = 3 - 2;
   assert.ok(near(dotProduct([3, -1, 2], [1, k, -1]), 0));
-  check('col(1, k, -1)', k, [[/lost the minus sign on the middle product/, -1], [/left out the last pair/, 3]]);
+  check('col(1, c, -1)', k, [[/lost the minus sign on the middle product/, -1], [/left out the last pair/, 3]]);
   assert.ok(near(dotProduct([3, 1, 2], [1, -1, -1]), 0) && near(dotProduct([3, -1], [1, 3]), 0), 'the slips: 3 + k - 2 = 0 gives k = -1, and 3 - k = 0 gives k = 3');
 });
 
@@ -381,18 +381,18 @@ test('flip it: every answer and slip', () => {
   check('{m:P(7, 1, 0)} is on the line', 3, [[/did not divide by 2/, 6], [/added 1 to 7/, 4]]);
   const b = lineOf([3, -1, 2], [2, 3, -2]);
   assert.ok(isOnLine(b, [7, 5, -2]));
-  check('The point {m:(7, k, -2)}', 5, [[/y-component of the direction/, b.direction[1]], [/value of lambda/, 2]]);
+  check('The point {m:(7, c, -2)}', 5, [[/y-component of the direction/, b.direction[1]], [/value of lambda/, 2]]);
   const c1 = lineOf([2, 1, 0], [1, 1, 2]);
   const c2 = lineOf([5, 0, 4], [-1, 1, -1]);
   const meets = relation(c1, c2);
   assert.equal(meets.kind, 'meet');
-  check('col(5, 0, k)', c2.point[2], [[/left out mu/, c1.direction[2] * meets.lambda], [/lost a sign/, c1.direction[2] * meets.lambda - meets.mu]]);
+  check('col(5, 0, c)', c2.point[2], [[/left out mu/, c1.direction[2] * meets.lambda], [/lost a sign/, c1.direction[2] * meets.lambda - meets.mu]]);
   assert.equal(c1.direction[2] * meets.lambda + meets.mu, 4);
   const d = lineOf([2, 0, 1], [1, -2, 3]);
-  check('parallel to {m:r=col(1, 1, 1)+lambda col(1, -2, 3)}', pointAt(d, 2), [[/position vector of the other line/, pointAt(lineOf([1, 1, 1], [1, -2, 3]), 2)], [/gave only 2b/, scaled(2, d.direction)]]);
+  check('parallel to {m:r=col(1, 1, 1)+lambda col(1, -2, 3)}', pointAt(d, 2), [[/position vector of the other line/, pointAt(lineOf([1, 1, 1], [1, -2, 3]), 2)], [/gave only \{m:2d\}/, scaled(2, d.direction)]]);
   const e = lineOf([1, 2, 1], [3, -1, 2]);
   assert.ok(isOnLine(e, [7, 0, 5]));
-  check('{m:r=col(1, 2, k)+lambda col(3, -1, 2)} passes through', 1, [[/added 2lambda to 5/, 9], [/value of lambda/, 2]]);
+  check('{m:r=col(1, 2, c)+lambda col(3, -1, 2)} passes through', 1, [[/added 2lambda to 5/, 9], [/value of lambda/, 2]]);
   const f = lineOf([1, 1, 1], [2, 1, 4]);
   const lambdaAtNine = (9 - f.point[2]) / f.direction[2];
   check('passes through the point with z-coordinate 9', lambdaAtNine, [[/forgot to take the 1 away/, 9 / 4], [/added 1 instead of taking it away/, (9 + 1) / 4]]);
@@ -401,7 +401,7 @@ test('flip it: every answer and slip', () => {
 test('mixed review and exam parts: every answer and slip', () => {
   const [a, b] = [[3, -1, 2], [2, 5, -4]];
   check('{m:a=col(3, -1, 2)} and {m:b=col(2, 5, -4)}', dotProduct(a, b), [[/dropped the minus signs/, sum(a.map((x, i) => Math.abs(x) * Math.abs(b[i])))], [/left out the last pair/, dotProduct(a.slice(0, 2), b.slice(0, 2))]]);
-  const [c, d] = [[1, 2, 2], [2, -2, 1]];
+  const [c, d] = [[1, 4, -1], [2, 0, 2]];
   check('Find the angle between the lines with directions', oneDecimal(angleBetween(c, d)), [[/That is the scalar product/, dotProduct(c, d)], radiansSlip(angleBetween(c, d))]);
   check('{m:A(0, 5, -2)} and {m:B(3, 1, 4)}', minus([3, 1, 4], [0, 5, -2]), [[/A minus B/, minus([0, 5, -2], [3, 1, 4])]]);
   const l = lineOf([4, 0, 3], [1, 2, -1]);
@@ -413,7 +413,7 @@ test('mixed review and exam parts: every answer and slip', () => {
   check('Two lines have direction vectors {m:col(1, 1, 0)} and {m:col(0, 1, 1)}', acuteTo1dp(e, f), [[/angle whose sine/, 30], radiansSlip(acuteAngle(e, f))]);
   const k = 1;
   assert.ok(near(dotProduct([2, k, 1], [1, 3, -5]), 0));
-  check('{m:col(2, k, 1)} and {m:col(1, 3, -5)} are perpendicular', k, [[/lost the minus sign on/, -7 / 3], [/added 2 and 5/, 7 / 3]]);
+  check('{m:col(2, c, 1)} and {m:col(1, 3, -5)} are perpendicular', k, [[/lost the minus sign on/, -7 / 3], [/added 2 and 5/, 7 / 3]]);
   const pair = relation(lineOf([0, 0, 0], [2, 1, 0]), lineOf([1, 5, 0], [1, -1, 0]));
   assert.equal(pair.kind, 'meet');
   check('{m:2lambda-mu=1} and {m:lambda+mu=5}', 2, [[/value of mu/, 3], [/did not divide by 3/, 6]]);
@@ -480,7 +480,7 @@ test('multiple choice: each right option is true, and the wrong options are the 
   const q5 = checkChoice('Which is a direction vector of the line {m:frac(x-1, 3)=frac(3-y, 2)=frac(z+2, 4)}', /^\{m:col\(3, -2, 4\)\}$/);
   assert.ok(isMultiple([3, 2 * -1, 4], [3, -2, 4]), '3 - y over 2 is y - 3 over -2');
   assert.equal(wrongTexts(q5).length, 2);
-  checkChoice('Which is a direction vector of the line {m:x=4}', /^\{m:col\(0, 3, 2\)\}$/);
+  checkChoice('Which is a direction vector of the line {m:x=2}', /^\{m:col\(0, 4, 5\)\}$/);
   const q6 = checkChoice('Which vector equation is the line {m:frac(x+1, 3)=frac(y-2, -4)=frac(z-5, 2)}', /^\{m:r=col\(-1, 2, 5\)\+lambda col\(3, -4, 2\)\}$/);
   assert.equal(cartesian([-1, 2, 5], [3, -4, 2]), 'frac(x+1, 3)=frac(y-2, -4)=frac(z-5, 2)');
   assert.equal(wrongTexts(q6).length, 2);
@@ -518,14 +518,18 @@ test('multiple choice: parallel, same, meet, skew', () => {
   const fourPoints = relation(throughPoints(pA, pB), throughPoints(pC, pD));
   assert.equal(fourPoints.kind, 'skew');
   assert.ok(near(fourPoints.lambda, 8 / 3) && near(fourPoints.mu, 7 / 3));
-  checkChoice('{m:A(0, 1, 2)}, {m:B(2, 2, 5)}, {m:C(3, -1, 0)} and {m:D(4, 1, 2)}. Which is true', /^They are skew$/);
+  const [qA, qB, qC, qD] = [[1, 0, 2], [2, 1, 3], [0, 3, 1], [1, 2, 3]];
+  const fourAgain = relation(throughPoints(qA, qB), throughPoints(qC, qD));
+  assert.equal(fourAgain.kind, 'skew');
+  assert.ok(near(fourAgain.lambda, 1) && near(fourAgain.mu, 2));
+  checkChoice('{m:A(1, 0, 2)}, {m:B(2, 1, 3)}, {m:C(0, 3, 1)} and {m:D(1, 2, 3)}. Which is true', /^They are skew$/);
   checkChoice('have how many points in common', /^None or exactly one$/);
   assert.equal(relation(lineOf([1, 0, 0], [1, 1, 0]), lineOf([0, 1, 1], [1, 1, 0])).kind, 'parallel');
   checkChoice('{m:r=col(1, 0, 0)+lambda col(1, 1, 0)} and {m:r=col(0, 1, 1)+mu col(1, 1, 0)}. Which is true?', /^They are parallel, but different lines$/);
 });
 
 test('multiple choice: angles, directions and the figure that asks for them', () => {
-  const q = checkChoice('cross at the point P. Which two vectors give the angle', /^\{m:col\(-2, 1, 0\)\} and \{m:col\(-1, 1, 1\)\}$/);
+  const q = checkChoice('They cross at the point {m:P}. Which two vectors give the angle', /^\{m:col\(-2, 1, 0\)\} and \{m:col\(-1, 1, 1\)\}$/);
   assert.match(q.block, /\{fig:vector-lines-3d-angle\}/);
   const [first, second] = printedLines(q);
   assert.deepEqual(first, LINES.angle.first);
@@ -548,14 +552,14 @@ test('spot the mistake: each slip is the one the right option names', () => {
   assert.deepEqual([2 + ben.lambda, 1 + ben.mu], [3, -1]);
   assert.deepEqual(pointAt(lineOf([0, 1, 2], [1, 1, 1]), 1), [1, 2, 3]);
   checkChoice('<b>Ben says:</b>', /did not test the z equation/);
-  // Chloe: (1, -1, 2) . (2, 1, -3) = -5, the obtuse angle 123.1, the acute angle 56.9
-  assert.equal(dotProduct([1, -1, 2], [2, 1, -3]), -5);
-  assert.equal(oneDecimal(angleBetween([1, -1, 2], [2, 1, -3])), 123.1);
-  assert.equal(oneDecimal(acuteAngle([1, -1, 2], [2, 1, -3])), 56.9);
+  // Chloe: (1, 0, -1) . (1, 1, 2) = -1, the obtuse angle 106.8, the acute angle 73.2
+  assert.equal(dotProduct([1, 0, -1], [1, 1, 2]), -1);
+  assert.equal(oneDecimal(angleBetween([1, 0, -1], [1, 1, 2])), 106.8);
+  assert.equal(oneDecimal(acuteAngle([1, 0, -1], [1, 1, 2])), 73.2);
   checkChoice('<b>Chloe says:</b>', /obtuse angle between the vectors/);
-  // Dev: the point of frac(x-2, 3)=frac(y+1, 4)=frac(z-5, -2) is (2, -1, 5)
-  assert.equal(cartesian([2, -1, 5], [3, 4, -2]), 'frac(x-2, 3)=frac(y+1, 4)=frac(z-5, -2)');
-  checkChoice('<b>Dev says:</b>', /\(2, -1, 5\)/);
+  // Dev: the point of frac(x-4, 2)=frac(y+3, 5)=frac(z-1, -3) is (4, -3, 1)
+  assert.equal(cartesian([4, -3, 1], [2, 5, -3]), 'frac(x-4, 2)=frac(y+3, 5)=frac(z-1, -3)');
+  checkChoice('<b>Dev says:</b>', /\(4, -3, 1\)/);
   // Eve: the direction is b - a = (3, -2, -4) and her equation at lambda = 1 is (5, 2, 2), not B
   assert.deepEqual(minus([4, 0, -1], [1, 2, 3]), [3, -2, -4]);
   assert.deepEqual(pointAt(lineOf([1, 2, 3], [4, 0, -1]), 1), [5, 2, 2]);
@@ -638,7 +642,7 @@ test('the worked examples: lines, points, angles and unknowns are right', () => 
 
   assert.equal(cartesian([1, 2, 3], throughPoints([1, 2, 3], [3, 5, 2]).direction), 'frac(x-1, 2)=frac(y-2, 3)=frac(z-3, -1)');
   assert.ok(near(((3 - 1) / 2), 1) && near((5 - 2) / 3, 1) && near((2 - 3) / -1, 1), 'B satisfies the Cartesian form');
-  assert.ok(near((3 - 1) / 2, (3 - -1) / 4) && near((3 - -1) / 4, (1 + 2) / 3), 'lambda = 1 on the 3 - y example');
+  assert.ok(near((3 - 1) / 2, (3 - -1) / 4) && near((3 - -1) / 4, (1 + 2) / 3), 't = 1 on the 3 - y example');
   assert.deepEqual(plus([1, 3, -2], [2, -4, 3]), [3, -1, 1]);
   assert.ok(near((5 - 1) / 4, 1) && near((-1 + 3) / 2, 1) && near((1 - 2) / -1, 1), 'the faded Cartesian check');
   // 3: parallel and the same line
@@ -804,8 +808,8 @@ test('the page prints the lines the figures draw', () => {
   assert.ok(text.includes(lineText('r', LINES.meet.first.point, LINES.meet.first.direction)) && text.includes(lineText('r', LINES.meet.second.point, LINES.meet.second.direction, 'mu')), 'the meeting lines');
   assert.ok(text.includes(lineText('r', LINES.skew.second.point, LINES.skew.second.direction, 'mu')), 'the skew lines');
   assert.ok(text.includes(lineText('r', LINES.which.first.point, LINES.which.first.direction)) && text.includes(lineText('r', LINES.which.second.point, LINES.which.second.direction, 'mu')), 'the question lines');
-  assert.ok(text.includes(lineText('r_1', LINES.angle.first.point, LINES.angle.first.direction)), 'the angle lines');
-  assert.ok(text.includes(lineText('r_2', LINES.angle.second.point, LINES.angle.second.direction, 'mu')));
+  assert.ok(text.includes(lineText('r', LINES.angle.first.point, LINES.angle.first.direction)), 'the angle lines');
+  assert.ok(text.includes(lineText('r', LINES.angle.second.point, LINES.angle.second.direction, 'mu')));
 });
 
 // ---------------------------------------------------------------- the checker, the keys and the structure
@@ -928,8 +932,8 @@ test('the page names the calculator advice, the boards and the next topic, links
   assert.match(SOURCE, /<b>Which exam boards need this\?<\/b>/);
   assert.match(SOURCE, /<b>Calculator or by hand\?<\/b>/);
   assert.match(SOURCE, /degrees<\/b> mode/);
-  assert.match(SOURCE, /MEI teaches them in the second year/);
-  assert.match(SOURCE, /in the next topic, planes/);
+  assert.match(SOURCE, /check your own specification/);
+  assert.match(SOURCE, /in the topic on planes/);
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   assert.ok(/^[\x00-\x7f]*$/.test(SOURCE), 'plain ASCII');

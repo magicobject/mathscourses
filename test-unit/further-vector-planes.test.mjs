@@ -270,9 +270,9 @@ test('the warm-up and recap', () => {
   const m = [3, -4, 12];
   check('{m:n=col(3, -4, 12)}. Find {m:abs(n)}', lengthOf(m), [[/forgot the square root/, dotProduct(m, m)], [/did not square/, sum(m)]]);
   assert.equal(lengthOf(m), 13);
-  const [u, v] = [[2, 1, 2], [1, -2, 2]];
+  const [u, v] = [[1, 2, 2], [6, 2, -3]];
   assert.equal(dotProduct(u, v), 4);
-  check('{m:u=col(2, 1, 2)} and {m:v=col(1, -2, 2)}', oneDecimal(angleBetween(u, v)), [radiansSlip(angleBetween(u, v)), [/as the sine/, oneDecimal(toArcsin(4 / 9))]]);
+  check('{m:u=col(1, 2, 2)} and {m:v=col(6, 2, -3)}', oneDecimal(angleBetween(u, v)), [radiansSlip(angleBetween(u, v)), [/as the sine/, oneDecimal(toArcsin(4 / 21))]]);
   const line = lineOf([1, 0, 2], [2, 1, -1]);
   const tAtFive = (5 - line.point[0]) / line.direction[0];
   check('has a point whose x-coordinate is 5', tAtFive, [[/took 2 away from 5/, 5 - 2], [/stopped at/, 5 - 1]]);
@@ -286,14 +286,14 @@ test('1. a plane from a point and a normal: every answer and slip', () => {
   const plane3 = planeOf([3, -1, 2], 9);
   const k = 3 * 2 + 2 * 2 - plane3.k;
   assert.ok(isOnPlane(plane3, [2, k, 2]));
-  check('The point {m:(2, k, 2)} is on the plane {m:3x-y+2z=9}', k, [[/turned/, plane3.k - 3 * 2 - 2 * 2], [/added 9 to 10/, 3 * 2 + 2 * 2 + plane3.k]]);
+  check('The point {m:(2, m, 2)} is on the plane {m:3x-y+2z=9}', k, [[/turned/, plane3.k - 3 * 2 - 2 * 2], [/added 9 to 10/, 3 * 2 + 2 * 2 + plane3.k]]);
   const size = [2, -3, 6];
   check('{m:2x-3y+6z=10}. Find the length of its normal vector', lengthOf(size), [[/forgot the square root/, dotProduct(size, size)], [/did not square/, sum(size)]]);
   assert.deepEqual(parsePlane('2x-3y+6z=10').normal, size);
 });
 
 test('2. vector form and three points: every answer and slip', () => {
-  const plane = { point: [1, 0, 1], b: [1, 2, 0], c: [2, 1, 1] };
+  const plane = { point: [2, 1, 0], b: [1, 0, 2], c: [3, 1, 1] };
   const at = (lambda, mu) => plus(plus(plane.point, scaled(lambda, plane.b)), scaled(mu, plane.c));
   check('has a point with {m:lambda=2} and {m:mu=-1}', at(2, -1), [[/swapped the two numbers/, at(-1, 2)], [/gave only/, minus(scaled(2, plane.b), plane.c)]]);
   // a normal to (1, 1, 2) and (1, -1, 0) with first entry 1
@@ -304,9 +304,9 @@ test('2. vector form and three points: every answer and slip', () => {
   check('whose first entry is 1, using {m:n"."b=0} and {m:n"."c=0}', firstEntryOne, [[/4, not 0/, [1, 1, 1]], [/You took q=-p/, [1, -1, 0]]]);
   assert.ok(!isNormalTo([1, 1, 1], b, c) && !isNormalTo([1, -1, 0], b, c));
   // k for r = (4, 1, 2) + ... with n = (1, 1, -1)
-  const n = [1, 1, -1];
-  assert.ok(isNormalTo(n, [1, 1, 2], [1, -1, 0]));
-  check('has normal {m:n=col(1, 1, -1)}. Its equation is {m:r"."n=k}', dotProduct([4, 1, 2], n), [[/last product/, 4 + 1 + 2], [/instead of the point/, dotProduct([1, 1, 2], n)]]);
+  const n = [1, -2, 2];
+  assert.ok(isNormalTo(n, [2, 1, 0], [0, 1, 1]));
+  check('has normal {m:n=col(1, -2, 2)}. Its equation is {m:r"."n=h}', dotProduct([4, 1, 2], n), [[/middle product/, 4 + 2 + 4], [/instead of the point/, dotProduct([2, 1, 0], n)]]);
   // 2x + 3y + 6z = 12 on the x-axis
   const axisPlane = planeOf([2, 3, 6], 12);
   check('The plane {m:2x+3y+6z=12} meets the x-axis', axisPlane.k / axisPlane.normal[0], [[/did not divide by 2/, 12], [/divided by 3/, axisPlane.k / 3]]);
@@ -319,14 +319,14 @@ test('3. where a line meets a plane: every answer and slip', () => {
   assert.equal(hit1.kind, 'meet');
   assert.deepEqual([hit1.t, hit1.point], [2, [2, 3, 0]]);
   check('meets the plane {m:x+2y+z=8}. Find the value of {m:t}', hit1.t, [[/stopped at/, plane1.k - dotProduct(line1.point, plane1.normal)], [/added 4 to 8/, (plane1.k + dotProduct(line1.point, plane1.normal)) / dotProduct(line1.direction, plane1.normal)]]);
-  check('{m:x+2y+z=8} where {m:t=2}. Find the position vector', hit1.point, [[/gave only 2d/, scaled(2, line1.direction)]]);
+  check('{m:x+2y+z=8}. Use the value of {m:t} where they meet', hit1.point, [[/gave only 2d/, scaled(2, line1.direction)]]);
   const parallelLine = lineOf([1, 1, 1], [2, -1, 0]);
   assert.equal(meeting(parallelLine, planeOf([1, 2, -1], 3)).kind, 'parallel');
   assert.equal(meeting(lineOf([1, 1, 0], [1, 3, 1]), planeOf([2, -1, 1], 1)).kind, 'inside');
   // a line parallel to 2x + ky + 3z = 5: 2 + k + 3 = 0
   const kParallel = -(2 + 3);
   assert.equal(meeting(lineOf([1, 0, 2], [1, 1, 1]), planeOf([2, kParallel, 3], 5)).kind, 'parallel');
-  check('is parallel to the plane {m:2x+ky+3z=5}', kParallel, [[/lost the minus sign/, -kParallel], [/left out the last pair/, -2]]);
+  check('is parallel to the plane {m:2x+my+3z=5}', kParallel, [[/lost the minus sign/, -kParallel], [/left out the last pair/, -2]]);
   const line2 = lineOf([2, -1, 3], [1, 2, -2]);
   const plane2 = planeOf([3, 1, 2], 14);
   const hit2 = meeting(line2, plane2);
@@ -354,11 +354,12 @@ test('4. angles with planes: every answer and slip', () => {
   check('Find the acute angle between the planes {m:2x+y-2z=1} and {m:2x-3y+6z=4}', oneDecimal(planeToPlane(n3, n4)), [[GIVEN_MESSAGE.obtuse, oneDecimal(angleBetween(n3, n4))], radiansSlip(planeToPlane(n3, n4))]);
   assert.equal(oneDecimal(planeToPlane(n3, n4)), 58.4);
   assert.ok(sameDirection([2, 6, -4], [1, 3, -2]));
-  check('is perpendicular to the plane {m:x+3y-2z=5}', 3 * 2, [[/y-entry of the normal/, 3]]);
+  assert.ok(sameDirection([6, 15, -3], [2, 5, -1]));
+  check('is perpendicular to the plane {m:2x+5y-z=4}', 3 * 5, [[/y-entry of the normal/, 5]]);
   // 2x + ky - z = 1 and x + y + 3z = 2 are perpendicular: 2 + k - 3 = 0
   const kPerpendicular = 3 - 2;
   assert.equal(dotProduct([2, kPerpendicular, -1], [1, 1, 3]), 0);
-  check('are perpendicular. Find {m:k}', kPerpendicular, [[/into \+3/, -(2 + 3)], [/left out the last pair/, -2]]);
+  check('are perpendicular. Find {m:m}', kPerpendicular, [[/into \+3/, -(2 + 3)], [/left out the last pair/, -2]]);
   assert.equal(dotProduct([2, -5, -1], [1, 1, -3]), 0, 'the slip: with +3 for the last product, the equation is 2 + k + 3 = 0');
 });
 
@@ -368,7 +369,7 @@ test('5. putting it together: every answer and slip', () => {
   const hit = meeting(line, plane);
   assert.deepEqual([hit.t, hit.point], [2, [4, 3, 7]]);
   check('meets the plane {m:x-2y+2z=12}. Find the value of {m:t}', hit.t, [[/stopped at/, 8], [/added 4 to 12/, (12 + 4) / 4]]);
-  check('{m:x-2y+2z=12} where {m:t=2}', hit.point, [[/gave only 2d/, scaled(2, line.direction)]]);
+  check('{m:x-2y+2z=12}. Use the value of {m:t} where they meet', hit.point, [[/gave only 2d/, scaled(2, line.direction)]]);
   check('Find the angle between the line {m:r=col(0, 1, 3)+t col(2, 1, 2)} and the plane', oneDecimal(lineToPlane(line.direction, plane.normal)), [[/used the cosine/, oneDecimal(angleBetween(line.direction, plane.normal))], radiansSlip(lineToPlane(line.direction, plane.normal))]);
   const coordinate = [0, 1, 0];
   const slanted = [2, -1, 2];
@@ -378,11 +379,11 @@ test('5. putting it together: every answer and slip', () => {
 });
 
 test('flip it: every answer and slip', () => {
-  const x = planeOf([3, -1, 2], 6);
-  check('The plane {m:3x-y+2z=6} meets the x-axis', x.k / x.normal[0], [[/did not divide by 3/, x.k], [/divided by 2/, x.k / 2]]);
+  const zAxis = planeOf([4, -1, 2], 12);
+  check('The plane {m:4x-y+2z=12} meets the z-axis', zAxis.k / zAxis.normal[2], [[/did not divide by 2/, zAxis.k], [/divided by 4/, zAxis.k / 4]]);
   const k = dotProduct([2, 3, -1], [1, -2, 3]);
   assert.equal(k, -7);
-  check('The plane {m:2x+3y-z=k} passes through {m:(1, -2, 3)}', k, [[/dropped the minus signs/, 2 + 6 + 3], [/size is right/, -k]]);
+  check('The plane {m:2x+3y-z=h} passes through {m:(1, -2, 3)}', k, [[/dropped the minus signs/, 2 + 6 + 3], [/size is right/, -k]]);
   const [A, B] = [[1, 2, -1], [3, 4, 1]];
   const along = minus(B, A);
   const p = -dotProduct([2, 1, 0], along) / along[2];
@@ -397,12 +398,12 @@ test('flip it: every answer and slip', () => {
 test('mixed review: every answer and slip', () => {
   const [a, n] = [[3, -1, 2], [2, 5, -4]];
   check('{m:a=col(3, -1, 2)} and {m:n=col(2, 5, -4)}', dotProduct(a, n), [[/dropped the minus signs/, 6 + 5 + 8], [/left out the last pair/, 6 - 5]]);
-  const [P, Q] = [[1, 2, 0], [3, 1, 2]];
-  const kAlong = 4;
+  const [P, Q] = [[2, 0, 1], [3, 2, 4]];
+  const kAlong = -2;
   assert.equal(dotProduct(minus(Q, P), [1, kAlong, 1]), 0);
-  check('is parallel to the plane {m:x+ky+z=6}', kAlong, [[/moved {m:k} the wrong way|moved k the wrong way/, -kAlong], [/left out the last pair/, 2]]);
-  const [e, f] = [[2, -1, 2], [1, 2, 2]];
-  check('Two lines have direction vectors {m:col(2, -1, 2)} and {m:col(1, 2, 2)}', oneDecimal(angleBetween(e, f)), [[/used the sine/, oneDecimal(toArcsin(4 / 9))], radiansSlip(angleBetween(e, f))]);
+  check('is parallel to the plane {m:x+my+z=6}', kAlong, [[/moved \{m:4\} the wrong way/, -kAlong], [/left out the last pair/, -0.5]]);
+  const [e, f] = [[2, 3, 6], [2, -1, 2]];
+  check('Two lines have direction vectors {m:col(2, 3, 6)} and {m:col(2, -1, 2)}', oneDecimal(angleBetween(e, f)), [[/used the sine/, oneDecimal(toArcsin(13 / 21))], radiansSlip(angleBetween(e, f))]);
   const [b, c] = [[1, 0, 1], [0, 1, 2]];
   const crossed = normalTo(b, c);
   const firstEntryOne = crossed.map((entry) => entry / crossed[0]);
@@ -551,12 +552,12 @@ test('multiple choice: angles, parallel planes, the line that is perpendicular t
   assert.ok(!isOnPlane(plane, pointAt(line, 1)) && sameVector(pointAt(line, 1), [3, -2, 4]), 't = 1 gives a point that is not on the plane');
   assert.equal(optionsOf(q3).length, 3);
   // the flip: a parallel plane through a point
-  const q4 = checkChoice('Which plane is parallel to {m:2x-y+z=3} and passes through', /^\{m:2x-y\+z=5\}$/);
+  const q4 = checkChoice('Which plane is parallel to {m:3x+y-2z=4} and passes through', /^\{m:3x\+y-2z=3\}$/);
   const [parallel, original, pointAsNormal] = optionPlanes(q4);
-  const wanted = planeThrough([2, -1, 1], [2, 1, 2]);
+  const wanted = planeThrough([3, 1, -2], [1, 2, 1]);
   assert.deepEqual(parallel, wanted);
-  assert.ok(!isOnPlane(original, [2, 1, 2]) && original.k === 3);
-  assert.deepEqual(pointAsNormal.normal, [2, 1, 2]);
+  assert.ok(!isOnPlane(original, [1, 2, 1]) && original.k === 4);
+  assert.deepEqual(pointAsNormal.normal, [1, 2, 1]);
   // a direction parallel to a plane
   const q5 = checkChoice('Which direction vector gives a line parallel to the plane {m:x+y+z=3}', /^\{m:col\(1, -1, 0\)\}$/);
   assert.equal(dotProduct([1, -1, 0], [1, 1, 1]), 0);
@@ -577,11 +578,11 @@ test('spot the mistake: each slip is the one the right option names', () => {
   assert.equal(dotProduct(ben.line.point, ben.plane.normal), -1);
   assert.equal(meeting(ben.line, ben.plane).kind, 'parallel');
   checkChoice('<b>Ben says:</b>', /only makes the line parallel/);
-  // Chloe: 41.8 is the angle with the normal, 48.2 the angle with the plane
-  const [dChloe, nChloe] = [[1, 0, 2], [1, 2, 2]];
-  assert.equal(dotProduct(dChloe, nChloe), 5);
-  assert.equal(oneDecimal(angleBetween(dChloe, nChloe)), 41.8);
-  assert.equal(oneDecimal(lineToPlane(dChloe, nChloe)), 48.2);
+  // Chloe: 48.2 is the angle with the normal, 41.8 the angle with the plane
+  const [dChloe, nChloe] = [[1, 2, 2], [4, 0, 3]];
+  assert.equal(dotProduct(dChloe, nChloe), 10);
+  assert.equal(oneDecimal(angleBetween(dChloe, nChloe)), 48.2);
+  assert.equal(oneDecimal(lineToPlane(dChloe, nChloe)), 41.8);
   assert.equal(90 - 41.8, 48.2);
   checkChoice('<b>Dev says:</b>', /multiples of each other, so the planes are parallel/);
   checkChoice('<b>Chloe says:</b>', /angle between the line and the normal/);
@@ -973,7 +974,7 @@ test('the page names the calculator advice, the boards and the next topics, link
   assert.match(SOURCE, /<b>Which exam boards need this\?<\/b>/);
   assert.match(SOURCE, /<b>Calculator or by hand\?<\/b>/);
   assert.match(SOURCE, /degrees<\/b> mode/);
-  assert.match(SOURCE, /Edexcel and MEI examine them in the first year/);
+  assert.match(SOURCE, /check your own specification/);
   assert.match(SOURCE, /<p class="where-use"><b>Where you will use this:<\/b> in the next topics/);
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
