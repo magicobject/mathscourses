@@ -51,6 +51,6 @@ export const TOPICS = [
   t('choosing-model', 'Choosing a distribution', 'st-distributions', 2, ['normal-binomial'], 'Choosing a model for a situation, and saying why another model fails'),
   // O. Statistical hypothesis testing
   t('hypothesis-binomial', 'Hypothesis tests with the binomial', 'st-testing', 1, ['binomial', 'sampling'], 'Testing a claim about a proportion, and finding where the evidence against it starts'),
-  t('hypothesis-correlation', 'Testing correlation', 'st-testing', 2, ['hypothesis-binomial', 'bivariate'], 'Testing whether a correlation is real, and reading a test someone else has done'),
+  t('hypothesis-correlation', 'Testing correlation', 'st-testing', 2, ['hypothesis-binomial', 'bivariate', 'al:exponentials-logs'], 'Testing whether a correlation is real, and reading a test someone else has done'),
   t('hypothesis-normal', 'Testing a normal mean', 'st-testing', 2, ['hypothesis-binomial', 'normal'], 'Testing a claim about a mean, and finding the sample means that would reject it'),
 ];
