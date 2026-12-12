@@ -1,0 +1,1014 @@
+<main class="book strand-st-probability" data-calc="scientific" data-book-page="topic" data-topic="conditional">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Probability &middot; Part 2</span>
+      <h1>Conditional probability</h1>
+      <p class="lead">You are told that a runner trained with a club. Does that change the chance that they finished quickly? Conditional probability is the probability of one event when you know that another has happened. This page shows how to find it from two-way tables, Venn diagrams and tree diagrams, how to use the formula and the multiplication rule, how to test for independence with it, and why the probability of A given B is not the probability of B given A.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Modelling with probability, in Part 2, which builds on this page.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Conditional probability</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on Exclusive and independent events in this course, for set notation ({m:A'}, {m:A intersect B} and {m:A union B}), the addition rule, independent events and tree diagrams. It also builds on GCSE <a href="../gcse/conditional-probability.html">Conditional probability</a>, for &ldquo;given that&rdquo; and trees without replacement. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-given-that-a-smaller-whole">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is Year 2 content. Lesson 5, working a tree backwards to find the probability of the first stage given the second, is left out by OCR A and OCR MEI. Check your own board&rsquo;s specification.</p>
+    <p><b>Calculator.</b> No special functions are needed on this page. The calculator on this page is enough for the products and divisions. Keep the full value of each division, and round only the final answer.</p>
+    <p><b>Accuracy.</b> Every question says how to give the answer: as an exact decimal (such as 0.35), as a fraction in its simplest form, or to 3 significant figures. Type the number only, with no &ldquo;P(A) =&rdquo; in front.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.43" data-mode="value">
+      <p class="qtext">Events {m:A} and {m:B} have {m:P(A)=0.62} and {m:P(A intersect B)=0.19}. Find {m:P(A intersect B')}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:A intersect B'} is the part of {m:A} outside {m:B}: the &ldquo;{m:A} only&rdquo; region.</li><li>{m:A} is split into &ldquo;{m:A} only&rdquo; and the overlap. Take the overlap away.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.81">You added the overlap. {m:A intersect B'} is {m:A} with the overlap taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B')=0.62-0.19=0.43}.</p></div>
+    </div>
+    <div class="q" data-answers="0.245" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.7} and {m:P(B)=0.35}. Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>For independent events, &ldquo;and&rdquo; means multiply.</li><li>Work out {m:0.7*0.35}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.05">You added. For independent events, {m:P(A intersect B)=P(A)*P(B)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=0.7*0.35=0.245}.</p></div>
+    </div>
+    <div class="q" data-answers="2/3" data-mode="exact">
+      <p class="qtext">A bag holds 9 green and 4 white counters. A green counter is taken out and not put back. Find the probability that the next counter taken at random is green. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>How many counters are left in the bag? How many of them are green?</li><li>One green counter has gone, so there are 12 counters and 8 of them are green.</li></ol>
+      <ul class="wrong">
+        <li data-if="9/13">That is the chance for the first counter. One green counter has been taken out, so the bag has changed.</li>
+        <li data-if="3/4;9/12">You took one counter off the total but not off the greens. The counter taken out was green, so 8 greens are left.</li>
+        <li data-if="8/12;4/6">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 4.</li>
+      </ul>
+      <div class="solution"><p>12 counters are left and 8 are green, so the probability is {m:frac(8, 12)=frac(2, 3)}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="3/14" data-mode="exact">
+      <p class="qtext">Work out {m:frac(3, 8)*frac(4, 7)}. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Multiply the numerators, then multiply the denominators.</li><li>{m:frac(12, 56)}. Now divide the numerator and denominator by 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="12/56;6/28">That is the right value, but the fraction can be simplified further: divide the numerator and denominator by 4.</li>
+        <li data-if="7/15">You added the numerators and the denominators. To multiply fractions, multiply the numerators and the denominators.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3*4, 8*7)=frac(12, 56)=frac(3, 14)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.8125" data-mode="value">
+      <p class="qtext">Work out {m:0.26/0.32}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the numerator and denominator by 100: {m:frac(26, 32)}.</li><li>Both 26 and 32 divide by 2, which gives {m:frac(13, 16)}. Then divide 13 by 16.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0832">You multiplied. The question asks you to divide 0.26 by 0.32.</li>
+        <li data-if="1.2308;1.231;1.23">You divided the other way round: that is {m:0.32/0.26}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(0.26, 0.32)=frac(26, 32)=frac(13, 16)=0.8125}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which region of a Venn diagram is {m:(A union B)'}?</p>
+      <ul class="options">
+        <li data-correct>Outside both circles</li>
+        <li data-why="The overlap is A intersect B. A union B is everything inside the circles, and the prime means not in it.">The overlap of the two circles</li>
+        <li data-why="That is A intersect B prime. A union B prime is outside both circles.">Inside circle A but outside circle B</li>
+      </ul>
+      <ol class="ladder"><li>{m:A union B} is everything inside the circles.</li><li>The prime means &ldquo;not&rdquo;: everything that is not inside a circle.</li></ol>
+      <div class="solution"><p>{m:A union B} is everything inside the two circles, so its complement {m:(A union B)'} is everything outside both.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Given that: a smaller whole</h2>
+    <p><b>An example first.</b> 240 runners finish a fun run. The table shows whether each one trained with a club ({m:C}) and whether they finished in under 30 minutes ({m:Q}).</p>
+    <div class="data-region" role="region" aria-label="240 runners by club training and finishing time" tabindex="0">
+    <table class="data-table">
+      <caption>240 runners by club training and finishing time</caption>
+      <thead><tr><th scope="col">Runner</th><th scope="col">Under 30 minutes (Q)</th><th scope="col">30 minutes or more</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Trained with a club (C)</th><td>54</td><td>36</td><td>90</td></tr>
+        <tr><th scope="row">Did not</th><td>42</td><td>108</td><td>150</td></tr>
+        <tr><th scope="row">Total</th><td>96</td><td>144</td><td>240</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>One runner is chosen at random. {m:P(Q)=frac(96, 240)=0.4}.</p>
+    <p>Now you are told that the runner trained with a club. Only the 90 club runners are possible now, and 54 of them finished in under 30 minutes. So the probability is {m:frac(54, 90)=0.6}. Knowing that {m:C} happened changed the probability of {m:Q} from 0.4 to 0.6.</p>
+    <p>This is written {m:P(Q~"|"~C)}, read &ldquo;the probability of {m:Q} given {m:C}&rdquo;. The bar is read &ldquo;given&rdquo;. It is called a <em>conditional probability</em>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:P(A~"|"~B)} is the probability that {m:A} happens when you know that {m:B} has happened.</p>
+      <ul class="tick">
+        <li>Knowing {m:B} rules out every outcome outside {m:B}. So {m:B} becomes the whole: it gives the denominator.</li>
+        <li>With counts, {m:P(A~"|"~B)} is the number in both {m:A} and {m:B}, divided by the number in {m:B}.</li>
+        <li>{m:P(A'~"|"~B)=1-P(A~"|"~B)}. Given {m:B}, either {m:A} happens or it does not, so the two add up to 1.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the other way round</h3>
+      <p>Use the fun-run table. Find {m:P(C~"|"~Q)}, and compare it with {m:P(Q~"|"~C)}.</p>
+      <ol class="steps"><li>Given {m:Q}, look only at the &ldquo;Under 30 minutes&rdquo; column: 96 runners.</li><li>54 of them trained with a club, so {m:P(C~"|"~Q)=frac(54, 96)=frac(9, 16)=0.5625}.</li><li>{m:P(Q~"|"~C)=frac(54, 90)=0.6}. The numerators are the same, 54, but the denominators count different groups.</li></ol>
+      <p>So {m:P(C~"|"~Q)} and {m:P(Q~"|"~C)} are different. The event after the bar decides the denominator.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: given &ldquo;not&rdquo;, and the complement</h3>
+      <p>Use the fun-run table. Find {m:P(Q~"|"~C')} and {m:P(Q'~"|"~C)}.</p>
+      <ol class="steps"><li>Given {m:C'}, look only at the &ldquo;Did not&rdquo; row: 150 runners. 42 of them finished in under 30 minutes.</li><li>{m:P(Q~"|"~C')=frac(42, 150)=0.28}.</li><li>{m:P(Q'~"|"~C)=1-P(Q~"|"~C)=1-0.6=0.4}.</li></ol>
+      <p>Check from the table: 36 of the 90 club runners took 30 minutes or more, and {m:frac(36, 90)=0.4}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>180 cars take a safety test. 60 are diesel ({m:D}); 48 of those pass. 120 are not diesel; 84 of those pass. In total 132 pass ({m:T}) and 48 fail. One car is chosen at random. Find {m:P(T~"|"~D)} and {m:P(D~"|"~T')}.</p>
+      <ol class="steps"><li>Given {m:D}, only the diesel cars are possible: there are <span class="blank" data-answers="60">___</span> of them.</li><li>48 of the diesel cars pass. As an exact decimal, {m:P(T~"|"~D)=}<span class="blank" data-answers="0.8">___</span>.</li><li>Given {m:T'}, only the cars that fail are possible. The diesel cars that fail are {m:60-48}. As an exact decimal, {m:P(D~"|"~T')=}<span class="blank" data-answers="0.25">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(T~"|"~D)=frac(48, 60)=0.8}. 12 diesel cars fail, out of 48 cars that fail, so {m:P(D~"|"~T')=frac(12, 48)=0.25}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: given that</h2>
+    <p>The first four questions use this table of an online shop&rsquo;s 500 orders. {m:K} is &ldquo;ordered on a weekday&rdquo; and {m:N} is &ldquo;delivered the next day&rdquo;. One order is chosen at random.</p>
+    <div class="data-region" role="region" aria-label="500 orders by day ordered and delivery" tabindex="0">
+    <table class="data-table">
+      <caption>500 orders by day ordered and delivery</caption>
+      <thead><tr><th scope="col">Order</th><th scope="col">Next day (N)</th><th scope="col">Later</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Weekday (K)</th><td>224</td><td>126</td><td>350</td></tr>
+        <tr><th scope="row">Weekend</th><td>51</td><td>99</td><td>150</td></tr>
+        <tr><th scope="row">Total</th><td>275</td><td>225</td><td>500</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-answers="0.64" data-mode="value">
+      <p class="qtext">Find {m:P(N~"|"~K)} for the order. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Given {m:K}, look only at the weekday row. How many orders are in it?</li><li>How many of the weekday orders were delivered the next day? Divide by the weekday total.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.448">That divides by all 500 orders, which is {m:P(N intersect K)}. Given {m:K}, divide by the 350 weekday orders.</li>
+        <li data-if="0.815;0.8145">That divides by the 275 next-day orders, which is {m:P(K~"|"~N)}. Given {m:K}, the weekday row is the whole.</li>
+      </ul>
+      <div class="solution"><p>{m:P(N~"|"~K)=frac(224, 350)=0.64}.</p></div>
+    </div>
+    <div class="q" data-answers="0.815" data-mode="value">
+      <p class="qtext">Find {m:P(K~"|"~N)} for the order, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Given {m:N}, look only at the next-day column.</li><li>The next-day column holds 275 orders. How many of them were weekday orders?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.64">That is {m:P(N~"|"~K)}, with the weekday orders as the whole. Here {m:N} is given, so divide by the 275 next-day orders.</li>
+        <li data-if="0.448">That divides by all 500 orders. Given {m:N}, divide by the 275 next-day orders.</li>
+      </ul>
+      <div class="solution"><p>{m:P(K~"|"~N)=frac(224, 275)=0.81454}&hellip;, which is 0.815 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.66" data-mode="value">
+      <p class="qtext">Find {m:P(N'~"|"~K')} for the order. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:K'} is a weekend order and {m:N'} is a later delivery.</li><li>Given {m:K'}, look only at the weekend row: 150 orders.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.34">That is {m:P(N~"|"~K')}, the weekend orders delivered the next day. You want the ones delivered later.</li>
+        <li data-if="0.198">That divides by all 500 orders. Given {m:K'}, divide by the 150 weekend orders.</li>
+      </ul>
+      <div class="solution"><p>{m:P(N'~"|"~K')=frac(99, 150)=0.66}. Check: {m:P(N~"|"~K')=frac(51, 150)=0.34}, and {m:1-0.34=0.66}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which fraction is {m:P(K~"|"~N')} for the order?</p>
+      <ul class="options">
+        <li data-correct>126 out of 225</li>
+        <li data-why="That divides by the 350 weekday orders, which gives P(N prime given K). Here N prime is given: the 225 later deliveries are the whole.">126 out of 350</li>
+        <li data-why="That divides by all 500 orders, which gives P(K and N prime). Given N prime, only the 225 later deliveries count.">126 out of 500</li>
+      </ul>
+      <ol class="ladder"><li>Which event comes after the bar? That event gives the denominator.</li><li>{m:N'} is the &ldquo;Later&rdquo; column: 225 orders.</li></ol>
+      <div class="solution"><p>Given {m:N'}, the whole is the 225 later deliveries, and 126 of them were weekday orders: {m:P(K~"|"~N')=frac(126, 225)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.58" data-mode="value">
+      <p class="qtext">For two events, {m:P(A~"|"~B)=0.42}. Find {m:P(A'~"|"~B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Given {m:B}, either {m:A} happens or it does not.</li><li>{m:P(A'~"|"~B)=1-P(A~"|"~B)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.42">You added 1. The two conditional probabilities add up to 1, so take 0.42 away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A'~"|"~B)=1-0.42=0.58}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a town, most of the people who own a boat live near the coast. Which statement must be true?</p>
+      <ul class="options">
+        <li data-correct>Given that a person owns a boat, they are more likely than not to live near the coast</li>
+        <li data-why="That swaps the two events. Most coast dwellers could still not own a boat: the coast group may be much bigger than the boat group.">Given that a person lives near the coast, they are more likely than not to own a boat</li>
+        <li data-why="Nothing is said about everyone in the town. The statement is about the boat owners only.">Most people in the town live near the coast</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;Most of the people who own a boat&rdquo;: which group is the whole?</li><li>The boat owners are given. Write it as P(near the coast given owns a boat).</li></ol>
+      <div class="solution"><p>The statement says P(near the coast {m:"|"} owns a boat) is more than 0.5. It says nothing about P(owns a boat {m:"|"} near the coast), which has a different denominator.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The formula</h2>
+    <p><b>An example first.</b> In the fun run, {m:P(Q intersect C)=frac(54, 240)} and {m:P(C)=frac(90, 240)}. Divide one by the other:</p>
+    <p>{m:frac(54, 240)/frac(90, 240)=frac(54, 90)=0.6}.</p>
+    <p>The 240s cancel, and the answer is {m:P(Q~"|"~C)} again. So a conditional probability is the probability of the overlap, divided by the probability of the event that is given. This works when you only have probabilities, not counts.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for events {m:A} and {m:B}, with {m:P(B)} not 0,</p>
+      <p>{m:P(A~"|"~B)=frac(P(A intersect B), P(B))}.</p>
+      <ul class="tick">
+        <li>The numerator is the overlap. The denominator is the probability of the event after the bar.</li>
+        <li>If {m:A} and {m:B} are mutually exclusive, {m:P(A intersect B)=0}, so {m:P(A~"|"~B)=0}. For one roll of a dice, the score is never 1 given that it is even.</li>
+        <li>If {m:B} lies inside {m:A} (every outcome in {m:B} is in {m:A}), then {m:A intersect B} is all of {m:B}, so {m:P(A~"|"~B)=1}. For one roll of a dice, the score is certainly even given that it is 4.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a Venn diagram</h3>
+      <p>The Venn diagram shows the probabilities for events {m:A} and {m:B}. Find {m:P(A~"|"~B)}, {m:P(B~"|"~A)} and {m:P(A~"|"~B')}.</p>
+      <figure class="figure-lg">{fig:conditional-venn-worked}</figure>
+      <ol class="steps"><li>{m:P(B)=0.12+0.36=0.48}, so {m:P(A~"|"~B)=frac(0.12, 0.48)=0.25}.</li><li>{m:P(A)=0.33+0.12=0.45}, so {m:P(B~"|"~A)=frac(0.12, 0.45)=frac(4, 15)}, which is 0.267 to 3 significant figures.</li><li>{m:B'} is everything outside circle {m:B}: {m:P(B')=0.33+0.19=0.52}. The part of it inside {m:A} is &ldquo;{m:A} only&rdquo;, 0.33.</li><li>{m:P(A~"|"~B')=frac(0.33, 0.52)=0.6346}&hellip;, which is 0.635 to 3 significant figures.</li></ol>
+      <p>{m:A} is more likely when {m:B} has not happened than when it has.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the overlap first</h3>
+      <p>{m:P(A)=0.55}, {m:P(B)=0.32} and {m:P(A union B)=0.71}. Find {m:P(A~"|"~B)} and {m:P(B~"|"~A)}.</p>
+      <ol class="steps"><li>The addition rule gives the overlap: {m:P(A intersect B)=0.55+0.32-0.71=0.16}.</li><li>{m:P(A~"|"~B)=frac(0.16, 0.32)=0.5}.</li><li>{m:P(B~"|"~A)=frac(0.16, 0.55)=0.2909}&hellip;, which is 0.291 to 3 significant figures.</li></ol>
+      <p>Same numerator, different denominators, so different answers.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For events {m:C} and {m:D}, the probability of &ldquo;{m:C} only&rdquo; is 0.18, of both is 0.09 and of &ldquo;{m:D} only&rdquo; is 0.51. Find {m:P(D)} and {m:P(C~"|"~D)}.</p>
+      <ol class="steps"><li>{m:P(D)} is the overlap together with &ldquo;{m:D} only&rdquo;: <span class="blank" data-answers="0.6">___</span>.</li><li>Divide the overlap by {m:P(D)}. As an exact decimal, {m:P(C~"|"~D)=}<span class="blank" data-answers="0.15">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(D)=0.09+0.51=0.6}, and {m:P(C~"|"~D)=frac(0.09, 0.6)=0.15}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the formula</h2>
+    <div class="q" data-answers="0.375" data-mode="value">
+      <p class="qtext">The Venn diagram shows the probabilities for events {m:A} and {m:B}. Find {m:P(A~"|"~B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <figure class="qfig-lg">{fig:conditional-q-venn}</figure>
+      <ol class="ladder"><li>{m:P(A~"|"~B)=frac(P(A intersect B), P(B))}.</li><li>{m:P(B)} is the overlap together with &ldquo;{m:B} only&rdquo;.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.24">That is {m:P(A intersect B)}, the overlap. Divide it by {m:P(B)}.</li>
+        <li data-if="0.6">You divided by &ldquo;{m:B} only&rdquo;. {m:P(B)} includes the overlap: {m:0.24+0.4}.</li>
+        <li data-if="0.48">That is {m:P(B~"|"~A)}, which divides by {m:P(A)}. Here {m:B} is given, so divide by {m:P(B)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(B)=0.24+0.4=0.64}, so {m:P(A~"|"~B)=frac(0.24, 0.64)=0.375}.</p></div>
+    </div>
+    <div class="q" data-answers="0.52" data-mode="value">
+      <p class="qtext">Use the same Venn diagram as the question above. Find {m:P(B'~"|"~A)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Given {m:A}, the whole is circle {m:A}: {m:0.26+0.24}.</li><li>The part of {m:A} outside {m:B} is &ldquo;{m:A} only&rdquo;.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.48">That is {m:P(B~"|"~A)}. You want the part of {m:A} outside {m:B}.</li>
+        <li data-if="0.26">That is {m:P(A intersect B')}. Divide it by {m:P(A)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A)=0.26+0.24=0.5}, so {m:P(B'~"|"~A)=frac(0.26, 0.5)=0.52}. Check: {m:P(B~"|"~A)=frac(0.24, 0.5)=0.48}, and {m:1-0.48=0.52}.</p></div>
+    </div>
+    <div class="q" data-answers="0.75" data-mode="value">
+      <p class="qtext">{m:P(A intersect B)=0.18} and {m:P(B)=0.24}. Find {m:P(A~"|"~B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(A~"|"~B)=frac(P(A intersect B), P(B))}.</li><li>Work out {m:0.18/0.24}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.3333;1.333;1.33">You divided the other way round. A probability is never more than 1: the overlap goes in the numerator.</li>
+        <li data-if="0.0432">You multiplied. The formula divides the overlap by {m:P(B)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A~"|"~B)=frac(0.18, 0.24)=0.75}.</p></div>
+    </div>
+    <div class="q" data-answers="0.35" data-mode="value">
+      <p class="qtext">{m:P(A)=0.6}, {m:P(B)=0.3} and {m:P(A union B)=0.69}. Find {m:P(B~"|"~A)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>First find {m:P(A intersect B)} with the addition rule.</li><li>{m:P(A intersect B)=0.6+0.3-0.69}. Then divide by {m:P(A)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7">That is {m:P(A~"|"~B)}, which divides by {m:P(B)}. Here {m:A} is given, so divide by {m:P(A)=0.6}.</li>
+        <li data-if="0.21">That is {m:P(A intersect B)}. Divide it by {m:P(A)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=0.9-0.69=0.21}, so {m:P(B~"|"~A)=frac(0.21, 0.6)=0.35}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:A} and {m:B} are mutually exclusive, and {m:P(B)=0.3}. What is {m:P(A~"|"~B)}?</p>
+      <ul class="options">
+        <li data-correct>It is 0, because A cannot happen when B has happened</li>
+        <li data-why="Knowing B tells you a lot: A and B cannot both happen, so given B, A is impossible.">It is P(A), because knowing B does not change anything</li>
+        <li data-why="The overlap is 0, so the numerator of the formula is 0, not P(B).">It is 1, because B has happened</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:P(A intersect B)} for mutually exclusive events?</li><li>Put it into the numerator of the formula.</li></ol>
+      <div class="solution"><p>{m:P(A intersect B)=0}, so {m:P(A~"|"~B)=frac(0, 0.3)=0}.</p></div>
+    </div>
+    <div class="q" data-answers="3/8" data-mode="exact">
+      <p class="qtext">{m:P(A intersect B)=frac(3, 20)} and {m:P(A)=frac(2, 5)}. Find {m:P(B~"|"~A)}. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>{m:P(B~"|"~A)=frac(P(A intersect B), P(A))}.</li><li>Dividing by {m:frac(2, 5)} is the same as multiplying by {m:frac(5, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/50">You multiplied by {m:frac(2, 5)}. Divide by it instead: multiply by {m:frac(5, 2)}.</li>
+        <li data-if="8/3">You divided the other way round. The overlap goes in the numerator.</li>
+        <li data-if="15/40">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 5.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3, 20)*frac(5, 2)=frac(15, 40)=frac(3, 8)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The multiplication rule and tree diagrams</h2>
+    <p><b>An example first.</b> A jar holds 6 lemon and 4 lime sweets. Two are taken at random, one after the other, without putting the first back. The first is lime with probability {m:frac(4, 10)}. If it is lime, 9 sweets are left and 3 of them are lime. So the probability that the second is lime, given that the first was lime, is {m:frac(3, 9)}. Both are lime with probability</p>
+    <p>{m:frac(4, 10)*frac(3, 9)=frac(12, 90)=frac(2, 15)}.</p>
+    <p>That product is the formula of lesson 2 turned round. Multiply both sides of {m:P(B~"|"~A)=frac(P(A intersect B), P(A))} by {m:P(A)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the <em>multiplication rule</em> holds for any two events:</p>
+      <p>{m:P(A intersect B)=P(A)*P(B~"|"~A)}.</p>
+      <ul class="tick">
+        <li>On a tree diagram, each second-stage branch is a conditional probability: the probability given the branch before it.</li>
+        <li>Multiply along a path. Different paths cannot both happen, so add across paths.</li>
+        <li>Without replacement, the second-stage branches change with the first pick. The stages are then not independent.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conditional-jar}<figcaption>The jar of 6 lemon and 4 lime sweets. After the first sweet, 9 are left, so every second-stage branch has denominator 9.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: two sweets</h3>
+      <p>Use the tree for the jar. Find the probability that both sweets are lemon, and the probability that the two sweets are different flavours.</p>
+      <ol class="steps"><li>Both lemon is one path: {m:frac(6, 10)*frac(5, 9)=frac(30, 90)=frac(1, 3)}.</li><li>Different flavours is two paths. Lemon then lime: {m:frac(6, 10)*frac(4, 9)=frac(24, 90)}. Lime then lemon: {m:frac(4, 10)*frac(6, 9)=frac(24, 90)}.</li><li>Add the paths: {m:frac(24, 90)+frac(24, 90)=frac(48, 90)=frac(8, 15)}.</li></ol>
+      <p>Check: the four paths add up to 1. {m:frac(30, 90)+frac(48, 90)+frac(12, 90)=frac(90, 90)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a tree with given probabilities</h3>
+      <p>On a working day it rains with probability 0.3. Given that it rains, a commuter is late with probability 0.25. Given that it is dry, the commuter is late with probability 0.1. Find the probability that the commuter is late.</p>
+      <figure class="figure-lg">{fig:conditional-commute}</figure>
+      <ol class="steps"><li>Rain and late: {m:0.3*0.25=0.075}.</li><li>Dry and late: {m:0.7*0.1=0.07}.</li><li>These two paths are the only ways to be late, and they cannot both happen. Add: {m:0.075+0.07=0.145}.</li></ol>
+      <p>So {m:P("late")=0.145}. It lies between the two conditional probabilities, 0.1 and 0.25, because it mixes them.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A tray holds 8 eggs, and 2 of them are cracked. Two eggs are taken at random without replacement. Find the probability that both are cracked, and the probability that exactly one is cracked.</p>
+      <ol class="steps"><li>The first egg is cracked with probability {m:frac(2, 8)}. Given that, 7 eggs are left and 1 is cracked, so the second is cracked with probability <span class="blank" data-answers="1/7">___</span>.</li><li>Multiply along the path. As a fraction in its simplest form, {m:P("both cracked")=}<span class="blank" data-answers="1/28">___</span>.</li><li>Exactly one cracked is two paths: cracked then not, and not then cracked. Their total, as a fraction in its simplest form, is <span class="blank" data-answers="3/7">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(2, 8)*frac(1, 7)=frac(2, 56)=frac(1, 28)}. Exactly one: {m:frac(2, 8)*frac(6, 7)+frac(6, 8)*frac(2, 7)=frac(24, 56)=frac(3, 7)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the multiplication rule</h2>
+    <div class="q" data-answers="5/33" data-mode="exact">
+      <p class="qtext">A pot holds 7 blue pens and 5 black pens. Two pens are taken at random without replacement. Find the probability that both are black. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>The first is black with probability {m:frac(5, 12)}. Given that, how many pens are left, and how many are black?</li><li>{m:frac(5, 12)*frac(4, 11)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20/132;10/66">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 4.</li>
+        <li data-if="25/144">That puts the first pen back. Without replacement, the second pen is black with probability {m:frac(4, 11)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(5, 12)*frac(4, 11)=frac(20, 132)=frac(5, 33)}.</p></div>
+    </div>
+    <div class="q" data-answers="35/66" data-mode="exact">
+      <p class="qtext">From the same pot of blue and black pens as the question above, two pens are taken at random without replacement. Find the probability that they are different colours. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Two paths: blue then black, and black then blue.</li><li>{m:frac(7, 12)*frac(5, 11)+frac(5, 12)*frac(7, 11)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="35/132">That is one path only. Black then blue gives different colours too.</li>
+        <li data-if="70/132">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 2.</li>
+      </ul>
+      <div class="solution"><p>Each path is {m:frac(35, 132)}, so the total is {m:frac(70, 132)=frac(35, 66)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.14" data-mode="value">
+      <p class="qtext">{m:P(A)=0.4} and {m:P(B~"|"~A)=0.35}. Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>The multiplication rule: {m:P(A intersect B)=P(A)*P(B~"|"~A)}.</li><li>Work out {m:0.4*0.35}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.75">You added. &ldquo;And&rdquo; uses the multiplication rule.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=0.4*0.35=0.14}.</p></div>
+    </div>
+    <div class="q" data-answers="0.7" data-mode="value">
+      <p class="qtext">{m:P(B~"|"~A)=0.6} and {m:P(A intersect B)=0.42}. Find {m:P(A)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>The multiplication rule: {m:0.42=P(A)*0.6}.</li><li>Divide 0.42 by 0.6.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.252">You multiplied 0.42 by 0.6. Divide instead: {m:P(A)=frac(0.42, 0.6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A)=frac(0.42, 0.6)=0.7}. Check: {m:0.7*0.6=0.42}.</p></div>
+    </div>
+    <div class="q" data-answers="0.061" data-mode="value">
+      <p class="qtext">A depot sorts each parcel by hand or by machine, and then the parcel is sent to the right place (OK) or to the wrong place (Error). The tree shows the probabilities. Find the probability that a parcel is sent to the wrong place. Give your answer as an exact decimal. Type the number only.</p>
+      <figure class="qfig-lg">{fig:conditional-q-parcels}</figure>
+      <ol class="ladder"><li>Two paths end in Error: hand then Error, and machine then Error.</li><li>Multiply along each path, then add.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.14">You added the two conditional probabilities, 0.04 and 0.1. Multiply each by the probability of its first branch first.</li>
+        <li data-if="0.026">That is one path only, by hand. Add the machine path.</li>
+        <li data-if="0.035">That is one path only, by machine. Add the hand path.</li>
+      </ul>
+      <div class="solution"><p>{m:0.65*0.04=0.026} and {m:0.35*0.1=0.035}. Add: {m:0.026+0.035=0.061}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A tree shows two counters taken from a bag without replacement. After the first-stage branch &ldquo;red&rdquo;, the second-stage branch &ldquo;red&rdquo; is marked {m:frac(4, 9)}. What does {m:frac(4, 9)} stand for?</p>
+      <ul class="options">
+        <li data-correct>The probability that the second counter is red, given that the first was red</li>
+        <li data-why="Both red is a whole path: the first branch times this one. The branch on its own is the conditional probability.">The probability that both counters are red</li>
+        <li data-why="The branch follows the red first counter, so it is conditional on that. The second is red with a different probability if the first was not red.">The probability that the second counter is red, whatever the first was</li>
+      </ul>
+      <ol class="ladder"><li>Where does the branch start?</li><li>A second-stage branch is the probability given the branch before it.</li></ol>
+      <div class="solution"><p>A second-stage branch is a conditional probability: P(second red {m:"|"} first red). Both red is that branch times the first-stage branch.</p></div>
+    </div>
+    <div class="q" data-answers="10/21" data-mode="exact">
+      <p class="qtext">A raffle has 15 tickets left, and 4 of them win a prize. Ali buys 2 of the tickets, chosen at random. Find the probability that at least one of Ali&rsquo;s tickets wins. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>&ldquo;At least one&rdquo; is everything except &ldquo;neither wins&rdquo;.</li><li>Neither wins: {m:frac(11, 15)*frac(10, 14)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11/21">That is the probability that neither ticket wins. Take it away from 1.</li>
+        <li data-if="8/15">That adds {m:frac(4, 15)+frac(4, 15)}, which counts &ldquo;both win&rdquo; twice and ignores that the tickets are not put back.</li>
+        <li data-if="100/210;50/105">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 10.</li>
+      </ul>
+      <div class="solution"><p>{m:P("neither wins")=frac(11, 15)*frac(10, 14)=frac(110, 210)=frac(11, 21)}, so {m:P("at least one wins")=1-frac(11, 21)=frac(10, 21)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Independence and conditional probability</h2>
+    <p><b>An example first.</b> In the fun run, {m:P(Q)=0.4} but {m:P(Q~"|"~C)=0.6}. Knowing that the runner trained with a club changes the probability of a fast finish, so {m:Q} and {m:C} are not independent.</p>
+    <p>Exclusive and independent events said that two events are independent when one happening does not change the probability of the other. Conditional probability says that in symbols.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:A} and {m:B} are independent when {m:P(A~"|"~B)=P(A)}.</p>
+      <ul class="tick">
+        <li>Then the multiplication rule gives {m:P(A intersect B)=P(B)*P(A~"|"~B)=P(B)*P(A)}: the test you already know.</li>
+        <li>When {m:P(A)} and {m:P(B)} are both above 0, the three tests {m:P(A~"|"~B)=P(A)}, {m:P(B~"|"~A)=P(B)} and {m:P(A intersect B)=P(A)*P(B)} all agree. Use whichever is easiest.</li>
+        <li>If {m:P(B~"|"~A)=P(B~"|"~A')}, knowing whether {m:A} happened makes no difference to {m:B}, so the events are independent. Why it works, at the end of the page, shows why.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a test with conditional probability</h3>
+      <p>{m:P(A)=0.35}, {m:P(B)=0.6} and {m:P(A intersect B)=0.21}. Are {m:A} and {m:B} independent?</p>
+      <ol class="steps"><li>{m:P(A~"|"~B)=frac(0.21, 0.6)=0.35}.</li><li>That equals {m:P(A)}, so knowing {m:B} does not change the probability of {m:A}.</li></ol>
+      <p>So {m:A} and {m:B} are independent. Check: {m:P(A)*P(B)=0.35*0.6=0.21}, which is {m:P(A intersect B)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: frost and rain at Tiree</h3>
+      <p>This uses <a href="data-set.html">the practice data set</a>: monthly weather at Tiree, an island off the west coast of Scotland, 1991 to 2020, which is 360 months. The column airfrost_days is the number of days of air frost in the month, and rain_mm is the total rainfall in the month, in millimetres. One of the 360 months is chosen at random. {m:F} is &ldquo;at least one day of air frost&rdquo; and {m:W} is &ldquo;more than 120 millimetres of rain&rdquo;. Are {m:F} and {m:W} independent?</p>
+      <div class="data-region" role="region" aria-label="Frost and rain at Tiree, 360 months" tabindex="0">
+      <table class="data-table">
+        <caption>Frost and rain at Tiree, 360 months</caption>
+        <thead><tr><th scope="col">Month</th><th scope="col">Rain over 120 mm (W)</th><th scope="col">120 mm or less</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Air frost (F)</th><td>36</td><td>57</td><td>93</td></tr>
+          <tr><th scope="row">No air frost</th><td>91</td><td>176</td><td>267</td></tr>
+          <tr><th scope="row">Total</th><td>127</td><td>233</td><td>360</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ol class="steps"><li>{m:P(W)=frac(127, 360)}, which is 0.353 to 3 significant figures.</li><li>Given {m:F}, look only at the 93 frosty months: {m:P(W~"|"~F)=frac(36, 93)}, which is 0.387 to 3 significant figures.</li><li>0.387 is not 0.353, so {m:F} and {m:W} are not independent.</li></ol>
+      <p>In context: a frosty month was more likely to be very wet than a month chosen from all 360. In these data every month with frost falls between October and April, and the five wettest calendar months on average at Tiree were October to February.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:P(C)=0.45}, {m:P(D)=0.6} and {m:P(C intersect D)=0.24}. Use a conditional probability to decide whether {m:C} and {m:D} are independent.</p>
+      <ol class="steps"><li>As an exact decimal, {m:P(C~"|"~D)=}<span class="blank" data-answers="0.4">___</span>.</li><li>Compare it with {m:P(C)}. The events <span class="blank" data-answers="are not">___</span> independent (type are or are not).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(C~"|"~D)=frac(0.24, 0.6)=0.4}, which is not {m:P(C)=0.45}. Knowing {m:D} changes the probability of {m:C}, so they are not independent.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: independence</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:P(A)=0.25}, {m:P(B)=0.8} and {m:P(A intersect B)=0.2}. Are {m:A} and {m:B} independent?</p>
+      <ul class="options">
+        <li data-correct>Yes: P(A given B) is 0.2 divided by 0.8, which is 0.25, the same as P(A)</li>
+        <li data-why="Comparing P(A and B) with P(A) is not a test. Compare P(A given B) with P(A), or P(A and B) with P(A) times P(B).">No: P(A and B) is 0.2, not 0.25</li>
+        <li data-why="P(A) and P(B) need not add up to 1 for anything. Work out P(A given B).">No: P(A) and P(B) add up to more than 1</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:P(A~"|"~B)} with the formula.</li><li>Compare it with {m:P(A)}.</li></ol>
+      <div class="solution"><p>{m:P(A~"|"~B)=frac(0.2, 0.8)=0.25=P(A)}, so the events are independent. Check: {m:0.25*0.8=0.2}.</p></div>
+    </div>
+    <div class="q" data-answers="0.56" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A~"|"~B)=0.45} and {m:P(B)=0.2}. Find {m:P(A union B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Independent, so {m:P(A)=P(A~"|"~B)}.</li><li>{m:P(A intersect B)=0.45*0.2}. Then use the addition rule.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.65">That is {m:P(A)+P(B)}. Independent events can both happen, so take away the overlap {m:0.45*0.2=0.09}.</li>
+        <li data-if="0.09">That is {m:P(A intersect B)}. The question asks for {m:P(A union B)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A)=0.45} and {m:P(A intersect B)=0.45*0.2=0.09}. So {m:P(A union B)=0.45+0.2-0.09=0.56}.</p></div>
+    </div>
+    <p>The next two questions use the Tiree table in the worked example above.</p>
+    <div class="q" data-answers="0.283" data-mode="value">
+      <p class="qtext">For the Tiree month chosen at random, find {m:P(F~"|"~W)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Given {m:W}, look only at the &ldquo;Rain over 120 mm&rdquo; column.</li><li>That column holds 127 months. How many of them had air frost?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1">That divides by all 360 months, which is {m:P(F intersect W)}. Given {m:W}, divide by the 127 wet months.</li>
+        <li data-if="0.387">That is {m:P(W~"|"~F)}, from the worked example. Here {m:W} is given, so divide by 127.</li>
+      </ul>
+      <div class="solution"><p>{m:P(F~"|"~W)=frac(36, 127)=0.28346}&hellip;, which is 0.283 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.659" data-mode="value">
+      <p class="qtext">For the Tiree month chosen at random, find {m:P(W'~"|"~F')}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:F'} is &ldquo;no air frost&rdquo; and {m:W'} is &ldquo;120 mm or less&rdquo;.</li><li>Given {m:F'}, look only at the &ldquo;No air frost&rdquo; row: 267 months.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.489">That divides by all 360 months. Given {m:F'}, divide by the 267 months with no air frost.</li>
+        <li data-if="0.755">That is {m:P(F'~"|"~W')}, which divides by the 233 months with 120 mm or less. Here {m:F'} is given.</li>
+      </ul>
+      <div class="solution"><p>{m:P(W'~"|"~F')=frac(176, 267)=0.65917}&hellip;, which is 0.659 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A cat owner notices that P(the cat is indoors {m:"|"} it is raining) is 0.8, and P(the cat is indoors) is 0.5. What does this show?</p>
+      <ul class="options">
+        <li data-correct>&ldquo;Indoors&rdquo; and &ldquo;raining&rdquo; are not independent: rain makes indoors more likely</li>
+        <li data-why="Independent events have P(A given B) equal to P(A). Here 0.8 is not 0.5.">They are independent, because the cat can be indoors whatever the weather</li>
+        <li data-why="Mutually exclusive would mean the cat is never indoors when it rains: P(indoors given rain) would be 0.">They are mutually exclusive</li>
+      </ul>
+      <ol class="ladder"><li>Compare P(indoors {m:"|"} raining) with P(indoors).</li><li>If they were independent, the two would be equal.</li></ol>
+      <div class="solution"><p>0.8 is not 0.5, so knowing it is raining changes the probability that the cat is indoors. The events are not independent.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A shop has 120 bikes. 40 are mountain bikes, and 15 of those are red. 36 of the 120 bikes are red. For a bike chosen at random, are &ldquo;mountain bike&rdquo; and &ldquo;red&rdquo; independent?</p>
+      <ul class="options">
+        <li data-correct>No: P(red given mountain bike) is 0.375, but P(red) is 0.3</li>
+        <li data-why="Being red and being a mountain bike can both happen, but that decides mutual exclusion, not independence. Compare the probabilities.">No: some mountain bikes are red</li>
+        <li data-why="Work out both: 15 out of 40 is 0.375, and 36 out of 120 is 0.3. They are not equal.">Yes: the red bikes are spread across every type</li>
+      </ul>
+      <ol class="ladder"><li>Given a mountain bike, the whole is the 40 mountain bikes.</li><li>Compare {m:frac(15, 40)} with {m:frac(36, 120)}.</li></ol>
+      <div class="solution"><p>P(red {m:"|"} mountain bike) {m:=frac(15, 40)=0.375} and P(red) {m:=frac(36, 120)=0.3}. Not equal, so not independent: a mountain bike is more likely to be red than a bike chosen from all 120.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Working a tree backwards</h2>
+    <p><b>Which boards?</b> This lesson finds the probability of a first-stage event given a second-stage one. OCR A and OCR MEI leave it out of A-level Mathematics. Check your board&rsquo;s specification.</p>
+    <p><b>An example first.</b> Go back to the commuter in lesson 3. You see the commuter arrive late. What is the probability that it rained? The tree gives {m:P("late"~"|"~"rain")=0.25}, but now the order is turned round: you know the second stage and ask about the first. Use the formula:</p>
+    <p>{m:P("rain"~"|"~"late")=frac(P("rain" intersect "late"), P("late"))=frac(0.075, 0.145)=0.5172}&hellip;, which is 0.517 to 3 significant figures.</p>
+    <p>Before you knew about the lateness, rain had probability 0.3. Knowing the commuter was late raises it to 0.517.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find {m:P(A~"|"~B)} when the tree has {m:A} first and {m:B} second:</p>
+      <ol class="steps"><li>find {m:P(A intersect B)}: multiply along the path through {m:A} and {m:B};</li><li>find {m:P(B)}: add every path that ends in {m:B};</li><li>divide: {m:P(A~"|"~B)=frac(P(A intersect B), P(B))}.</li></ol>
+      <p>{m:P(A~"|"~B)} and {m:P(B~"|"~A)} have the same numerator, {m:P(A intersect B)}, but different denominators. They are equal only when {m:P(A)=P(B)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a bag scanner</h3>
+      <p>At an airport, 4% of bags hold a banned item. The scanner sounds its alarm for 90% of bags with a banned item, and for 5% of bags without one. The scanner sounds its alarm. Find the probability that the bag holds a banned item.</p>
+      <figure class="figure-lg">{fig:conditional-scanner}</figure>
+      <ol class="steps"><li>Banned and alarm: {m:0.04*0.9=0.036}.</li><li>Allowed and alarm: {m:0.96*0.05=0.048}. So {m:P("alarm")=0.036+0.048=0.084}.</li><li>{m:P("banned"~"|"~"alarm")=frac(0.036, 0.084)=0.42857}&hellip;, which is 0.429 to 3 significant figures.</li></ol>
+      <p>The scanner finds 90% of banned items, but fewer than half of its alarms are for a banned item. Allowed bags are so common that their 5% of false alarms outnumber the true ones.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>70% of the students in a class revise for a test. A student who revises passes with probability 0.9, and a student who does not passes with probability 0.5. A student who passed is chosen at random. Find the probability that they revised.</p>
+      <ol class="steps"><li>Add the two paths that end in a pass. As an exact decimal, {m:P("pass")=}<span class="blank" data-answers="0.78">___</span>.</li><li>Divide the path &ldquo;revised and passed&rdquo; by {m:P("pass")}. To 3 significant figures, {m:P("revised"~"|"~"pass")=}<span class="blank" data-answers="0.808">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.7*0.9=0.63} and {m:0.3*0.5=0.15}, so {m:P("pass")=0.78}. Then {m:frac(0.63, 0.78)=0.80769}&hellip;, which is 0.808.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: working a tree backwards</h2>
+    <div class="q" data-answers="0.19" data-mode="value">
+      <p class="qtext">A driver takes route A or route B, and then the delivery is late or on time. The tree shows the probabilities. Find the probability that the delivery is late. Give your answer as an exact decimal. Type the number only.</p>
+      <figure class="qfig-lg">{fig:conditional-q-routes}</figure>
+      <ol class="ladder"><li>Two paths end in Late.</li><li>{m:0.6*0.15+0.4*0.25}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">You added the two conditional probabilities, 0.15 and 0.25. Multiply each by its first branch first.</li>
+        <li data-if="0.09">That is one path only, route A. Add the route B path.</li>
+      </ul>
+      <div class="solution"><p>{m:0.6*0.15=0.09} and {m:0.4*0.25=0.1}. Add: {m:0.09+0.1=0.19}.</p></div>
+    </div>
+    <div class="q" data-answers="0.474" data-mode="value">
+      <p class="qtext">Use the same tree as the question above. A delivery is late. Find the probability that the driver took route A, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>You want P(route A {m:"|"} late). The numerator is the path through route A and Late.</li><li>The denominator is the probability of a late delivery, from both paths.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.15">That is P(late {m:"|"} route A), the branch on the tree. Late is given here, so divide by P(late).</li>
+        <li data-if="0.09">That is P(route A and late). Divide it by P(late).</li>
+        <li data-if="0.6">That is P(route A) before you know the delivery is late. Knowing it is late changes it.</li>
+      </ul>
+      <div class="solution"><p>P(route A {m:"|"} late) {m:=frac(0.09, 0.19)=0.47368}&hellip;, which is 0.474 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.875" data-mode="value">
+      <p class="qtext">{m:P(A)=0.25}, {m:P(B~"|"~A)=0.56} and {m:P(B)=0.16}. Find {m:P(A~"|"~B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>First find {m:P(A intersect B)} with the multiplication rule.</li><li>{m:P(A intersect B)=0.25*0.56}. Then divide by {m:P(B)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.56">That is {m:P(B~"|"~A)}. The two conditional probabilities have different denominators.</li>
+        <li data-if="0.14">That is {m:P(A intersect B)}. Divide it by {m:P(B)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=0.25*0.56=0.14}, so {m:P(A~"|"~B)=frac(0.14, 0.16)=0.875}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Of the hikers rescued on a mountain, 80% were not carrying a map. Which statement follows?</p>
+      <ul class="options">
+        <li data-correct>P(no map given rescued) is 0.8; this says nothing on its own about P(rescued given no map)</li>
+        <li data-why="That swaps the events. Most hikers without a map are never rescued, because most hikers are never rescued at all.">A hiker without a map has an 80% chance of being rescued</li>
+        <li data-why="The 80% is about rescued hikers only. It does not say how many of all hikers carry a map.">80% of all hikers on the mountain carry no map</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;Of the hikers rescued&rdquo;: which group is the whole?</li><li>The rescued hikers are given.</li></ol>
+      <div class="solution"><p>The rescued hikers are the whole, so the 80% is P(no map {m:"|"} rescued). P(rescued {m:"|"} no map) has a different denominator, all the hikers with no map, and needs more information.</p></div>
+    </div>
+    <div class="q" data-answers="3/4" data-mode="exact">
+      <p class="qtext">Box X holds 3 red and 2 blue balls. Box Y holds 1 red and 4 blue balls. A fair coin decides which box to use, and one ball is taken from it at random. The ball is red. Find the probability that it came from box X. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Box X and red: {m:frac(1, 2)*frac(3, 5)}. Box Y and red: {m:frac(1, 2)*frac(1, 5)}.</li><li>Divide the box X path by the total of the two red paths.</li></ol>
+      <ul class="wrong">
+        <li data-if="30/40;6/8">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 10 (or by 2).</li>
+        <li data-if="3/5">That is P(red {m:"|"} box X). Here red is given, so divide by P(red).</li>
+        <li data-if="3/10">That is P(box X and red). Divide it by P(red).</li>
+      </ul>
+      <div class="solution"><p>{m:P("red")=frac(3, 10)+frac(1, 10)=frac(4, 10)}, so P(box X {m:"|"} red) {m:=frac(3, 10)/frac(4, 10)=frac(3, 4)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a conditional probability back to a missing piece</h2>
+    <p>So far you have used the overlap and the given event to find a conditional probability. Now turn it round: you know a conditional probability, and you find a missing probability or a missing branch.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:P(A intersect B)} and {m:P(B)} to {m:P(A~"|"~B)}: divide.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:P(A~"|"~B)} to a missing probability: write the multiplication rule {m:P(A intersect B)=P(B)*P(A~"|"~B)} with the numbers in, and solve it.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the branch after A'</h3>
+      <p>{m:P(A)=0.4}, {m:P(B~"|"~A)=0.3} and {m:P(B)=0.24}. Find {m:P(B~"|"~A')}.</p>
+      <ol class="steps"><li>The path through {m:A}: {m:P(A intersect B)=0.4*0.3=0.12}.</li><li>The two paths to {m:B} add up to {m:P(B)}, so {m:P(A' intersect B)=0.24-0.12=0.12}.</li><li>{m:P(A')=0.6}, so {m:P(B~"|"~A')=frac(0.12, 0.6)=0.2}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown branch</h3>
+      <p>On a tree, {m:P(A)=0.25}, {m:P(B~"|"~A')=0.2} and {m:P(B)=0.3}. The branch {m:P(B~"|"~A)} is {m:x}. Find {m:x}.</p>
+      <ol class="steps"><li>The two paths to {m:B}: {m:0.25x+0.75*0.2=0.3}.</li><li>{m:0.75*0.2=0.15}, so {m:0.25x=0.15}.</li><li>{m:x=frac(0.15, 0.25)=0.6}.</li></ol>
+      <p>Check: {m:0.25*0.6+0.15=0.3}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:P(A~"|"~B)=0.36} and {m:P(A intersect B)=0.117}. Find {m:P(B)} and {m:P(A' intersect B)}.</p>
+      <ol class="steps"><li>The multiplication rule: {m:0.117=P(B)*0.36}. As an exact decimal, {m:P(B)=}<span class="blank" data-answers="0.325">___</span>.</li><li>{m:B} splits into {m:A intersect B} and {m:A' intersect B}. As an exact decimal, {m:P(A' intersect B)=}<span class="blank" data-answers="0.208">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(B)=frac(0.117, 0.36)=0.325}, and {m:0.325-0.117=0.208}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.95" data-mode="value">
+      <p class="qtext">{m:P(A~"|"~B)=0.8} and {m:P(A intersect B)=0.76}. Find {m:P(B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(A intersect B)=P(B)*P(A~"|"~B)}.</li><li>{m:0.76=P(B)*0.8}. Divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.608">You multiplied 0.76 by 0.8. Divide instead: {m:P(B)=frac(0.76, 0.8)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(B)=frac(0.76, 0.8)=0.95}. Check: {m:0.95*0.8=0.76}.</p></div>
+    </div>
+    <div class="q" data-answers="0.225" data-mode="value">
+      <p class="qtext">{m:P(A)=0.4}, {m:P(B~"|"~A)=0.7} and {m:P(B)=0.415}. Find {m:P(B~"|"~A')}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(A intersect B)=0.4*0.7=0.28}. The rest of {m:P(B)} is the path through {m:A'}.</li><li>{m:P(A' intersect B)=0.415-0.28}. Divide it by {m:P(A')=0.6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.135">That is {m:P(A' intersect B)}, the path. The branch is that divided by {m:P(A')}.</li>
+        <li data-if="0.3375">You divided by {m:P(A)=0.4}. The path goes through {m:A'}, so divide by {m:P(A')=0.6}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A' intersect B)=0.415-0.28=0.135}, so {m:P(B~"|"~A')=frac(0.135, 0.6)=0.225}. Check: {m:0.28+0.6*0.225=0.415}.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">{m:P(A~"|"~B)=0.25}, {m:P(B)=0.52} and {m:P(A)=0.26}. Find {m:P(B~"|"~A)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>First the overlap: {m:P(A intersect B)=0.52*0.25}.</li><li>Then divide by {m:P(A)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.13">That is {m:P(A intersect B)}. Divide it by {m:P(A)=0.26}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=0.52*0.25=0.13}, so {m:P(B~"|"~A)=frac(0.13, 0.26)=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.65" data-mode="value">
+      <p class="qtext">In a sports club, the probability that a member chosen at random swims and cycles is 0.195. Of the members who swim, 30% also cycle. Find the probability that a member chosen at random swims. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;Of the members who swim, 30% cycle&rdquo; is P(cycles {m:"|"} swims) {m:=0.3}.</li><li>{m:0.195=P("swims")*0.3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0585">You multiplied 0.195 by 0.3. Divide instead.</li>
+      </ul>
+      <div class="solution"><p>{m:P("swims")=frac(0.195, 0.3)=0.65}. Check: {m:0.65*0.3=0.195}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">On a tree, {m:P(A)=0.5}, {m:P(B~"|"~A)=0.6} and {m:P(B)=0.5}. What is {m:P(B~"|"~A')}?</p>
+      <ul class="options">
+        <li data-correct>It is 0.4: the path through A prime is 0.5 minus 0.3, and 0.2 divided by 0.5 is 0.4</li>
+        <li data-why="P(B given A prime) is a branch, not P(B). The path through A is 0.3, so the path through A prime must be 0.2.">It is 0.5, the same as P(B)</li>
+        <li data-why="0.2 is the path through A prime and B. The branch is that path divided by P(A prime) = 0.5.">It is 0.2</li>
+      </ul>
+      <ol class="ladder"><li>{m:P(A intersect B)=0.5*0.6=0.3}.</li><li>The other path to {m:B} is {m:0.5-0.3}. Divide it by {m:P(A')}.</li></ol>
+      <div class="solution"><p>{m:P(A' intersect B)=0.5-0.3=0.2}, and {m:P(A')=0.5}, so {m:P(B~"|"~A')=frac(0.2, 0.5)=0.4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Amir says:</b> {m:P(A)=0.4}, {m:P(B)=0.5} and {m:P(A intersect B)=0.1}, so {m:P(A~"|"~B)=frac(0.1, 0.4)=0.25}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He divided by P(A). Given B, the denominator is P(B), so the answer is 0.2</li>
+        <li data-why="The overlap is the right numerator. The slip is the denominator.">He should have used P(A) in the numerator</li>
+        <li data-why="Multiplying gives the overlap of independent events, not a conditional probability.">He should have multiplied 0.1 by 0.5</li>
+      </ul>
+      <ol class="ladder"><li>Which event comes after the bar?</li><li>The event after the bar gives the denominator.</li></ol>
+      <div class="solution"><p>{m:P(A~"|"~B)=frac(0.1, 0.5)=0.2}. Amir&rsquo;s 0.25 is {m:P(B~"|"~A)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Bella says:</b> a jar has 5 toffees and 6 mints. Two are taken at random without replacement, so the probability that both are toffees is {m:frac(5, 11)*frac(5, 10)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>After one toffee is taken, only 4 toffees are left, so the second fraction is 4/10</li>
+        <li data-why="The denominator 10 is right: one sweet has gone. The numerator must drop too.">The second fraction should be 5/11</li>
+        <li data-why="Adding gives a probability of either, not both. Along a path, multiply.">She should have added the fractions</li>
+      </ul>
+      <ol class="ladder"><li>Given the first is a toffee, how many sweets are left? How many are toffees?</li><li>10 sweets, and 4 toffees.</li></ol>
+      <div class="solution"><p>{m:frac(5, 11)*frac(4, 10)=frac(20, 110)=frac(2, 11)}. Bella lowered the denominator but not the numerator.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> 90% of the cars that fail an inspection are over ten years old, so 90% of cars over ten years old fail it. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He swapped the events: P(old given fail) is not P(fail given old)</li>
+        <li data-why="The 90% is about the cars that fail, so it is a conditional probability. The slip is which event is given.">90% is P(fail), not a conditional probability</li>
+        <li data-why="Independence is not the issue: the two conditional probabilities have different denominators whether or not the events are independent.">He assumed the events were independent</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;Of the cars that fail&rdquo;: which group is the whole?</li><li>The claim makes &ldquo;over ten years old&rdquo; the whole instead.</li></ol>
+      <div class="solution"><p>The fact is P(over ten years {m:"|"} fail) {m:=0.9}. Chen&rsquo;s claim is about P(fail {m:"|"} over ten years), which divides by all the old cars, most of which may pass.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dana says:</b> {m:P(A~"|"~B)=0.2}, so {m:P(A'~"|"~B')=0.8}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The complement rule keeps the same given event: P(A prime given B) is 0.8</li>
+        <li data-why="P(A prime given B) = 1 minus P(A given B) = 0.8 is right. Dana changed the given event as well.">It should be 0.2, the same as P(A given B)</li>
+        <li data-why="Conditional probabilities are probabilities, so the complement rule works, as long as the given event stays the same.">A conditional probability has no complement</li>
+      </ul>
+      <ol class="ladder"><li>Which two conditional probabilities must add up to 1?</li><li>Given {m:B}, either {m:A} happens or it does not.</li></ol>
+      <div class="solution"><p>{m:P(A'~"|"~B)=1-0.2=0.8}. {m:P(A'~"|"~B')} is given {m:B'}, a different whole, and cannot be found from {m:P(A~"|"~B)} alone.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> {m:P(A)=0.5}, {m:P(B)=0.5} and {m:P(A intersect B)=0.1}. Then {m:P(A~"|"~B)=P(B~"|"~A)}, so {m:A} and {m:B} are independent. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The test compares P(A given B) with P(A): here 0.2 is not 0.5, so they are not independent</li>
+        <li data-why="Both are 0.1 divided by 0.5 = 0.2, so they are equal. The slip is using that as the test.">P(A given B) is not equal to P(B given A)</li>
+        <li data-why="Independence does not need the overlap to be 0. That is mutual exclusion.">Independent events must have P(A and B) = 0</li>
+      </ul>
+      <ol class="ladder"><li>What does independence say about {m:P(A~"|"~B)}?</li><li>Compare {m:P(A~"|"~B)} with {m:P(A)}.</li></ol>
+      <div class="solution"><p>{m:P(A~"|"~B)=frac(0.1, 0.5)=0.2}, but {m:P(A)=0.5}. Knowing {m:B} changes the probability of {m:A}, so they are not independent. {m:P(A~"|"~B)} equals {m:P(B~"|"~A)} here only because {m:P(A)=P(B)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> 30% of a shop&rsquo;s batteries come from supplier S and the rest from supplier T. 8% of S&rsquo;s batteries are faulty and 3% of T&rsquo;s. A battery is faulty, so the probability that it came from S is 0.08. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>0.08 is P(faulty given S). P(S given faulty) is 0.024 divided by 0.045, about 0.533</li>
+        <li data-why="0.3 is P(S) before you know the battery is faulty. Knowing it is faulty changes it.">The answer is 0.3, the share from S</li>
+        <li data-why="Adding the two fault rates does not give a probability of S. Work out P(S and faulty) and P(faulty).">The answer is 0.08 plus 0.03</li>
+      </ul>
+      <ol class="ladder"><li>Which event is given: the supplier or the fault?</li><li>P(S and faulty) {m:=0.3*0.08}. P(faulty) adds both paths.</li></ol>
+      <div class="solution"><p>P(S and faulty) {m:=0.3*0.08=0.024} and P(T and faulty) {m:=0.7*0.03=0.021}, so P(faulty) {m:=0.045}. P(S {m:"|"} faulty) {m:=frac(0.024, 0.045)=0.5333}&hellip;, about 0.533.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="8/15" data-mode="exact">
+      <p class="qtext">Of 150 students, 60 study art, and 24 of those also study music. 45 of the 150 study music. A music student is chosen at random. Find the probability that they also study art. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Music is given: the whole is the 45 music students.</li><li>24 students study both.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/5;24/60">That divides by the 60 art students, which is P(music {m:"|"} art). The music students are given.</li>
+        <li data-if="4/25;24/150">That divides by all 150 students. Given music, divide by 45.</li>
+        <li data-if="24/45">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 3.</li>
+      </ul>
+      <div class="solution"><p>P(art {m:"|"} music) {m:=frac(24, 45)=frac(8, 15)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.4375" data-mode="value">
+      <p class="qtext">{m:P(A)=0.7}, {m:P(B~"|"~A)=0.2} and {m:P(B~"|"~A')=0.6}. Find {m:P(A~"|"~B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(A intersect B)=0.7*0.2} and {m:P(A' intersect B)=0.3*0.6}.</li><li>{m:P(B)} is the sum of the two paths. Divide the first path by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2">That is {m:P(B~"|"~A)}, the branch on the tree. Here {m:B} is given.</li>
+        <li data-if="0.14">That is {m:P(A intersect B)}. Divide it by {m:P(B)}.</li>
+        <li data-if="0.32">That is {m:P(B)}. Divide {m:P(A intersect B)} by it.</li>
+      </ul>
+      <div class="solution"><p>{m:P(B)=0.14+0.18=0.32}, so {m:P(A~"|"~B)=frac(0.14, 0.32)=0.4375}.</p></div>
+    </div>
+    <div class="q" data-answers="6/55" data-mode="exact">
+      <p class="qtext">Two students are chosen at random from a group of 4 physics students and 7 maths students. Find the probability that both are physics students. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>The second student is chosen from the 10 who are left.</li><li>{m:frac(4, 11)*frac(3, 10)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16/121">That chooses the first student again. Two different students are chosen, so the second fraction is {m:frac(3, 10)}.</li>
+        <li data-if="12/110">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 2.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(4, 11)*frac(3, 10)=frac(12, 110)=frac(6, 55)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A fair dice is rolled once. {m:A} is &ldquo;the score is more than 2&rdquo; and {m:B} is &ldquo;the score is 5 or 6&rdquo;. What is {m:P(A~"|"~B)}?</p>
+      <ul class="options">
+        <li data-correct>1: every score in B is more than 2</li>
+        <li data-why="That is P(A). Knowing B tells you the score is 5 or 6, which is certainly more than 2.">Two thirds, the probability of A</li>
+        <li data-why="That is P(B given A): 2 of the 4 scores in A are in B. Here B is given.">One half</li>
+      </ul>
+      <ol class="ladder"><li>Given {m:B}, the score is 5 or 6.</li><li>Is each of those more than 2?</li></ol>
+      <div class="solution"><p>{m:B} lies inside {m:A}, so {m:A intersect B=B} and {m:P(A~"|"~B)=frac(P(B), P(B))=1}.</p></div>
+    </div>
+    <div class="q" data-answers="0.85" data-mode="value">
+      <p class="qtext">{m:P(B)=0.4} and {m:P(A intersect B)=0.06}. Find {m:P(A'~"|"~B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>First {m:P(A~"|"~B)=frac(0.06, 0.4)}.</li><li>Then {m:P(A'~"|"~B)=1-P(A~"|"~B)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.15">That is {m:P(A~"|"~B)}. Take it away from 1.</li>
+        <li data-if="0.34">That is {m:P(A' intersect B)}. Divide it by {m:P(B)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A~"|"~B)=0.15}, so {m:P(A'~"|"~B)=1-0.15=0.85}. Check: {m:frac(0.4-0.06, 0.4)=0.85}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:P(B~"|"~A)=0.45} and {m:P(B~"|"~A')=0.45}. Are {m:A} and {m:B} independent?</p>
+      <ul class="options">
+        <li data-correct>Yes: B has the same probability whether or not A happens</li>
+        <li data-why="P(A) is not needed: whatever it is, P(B) works out at 0.45, the same as P(B given A).">You cannot tell without P(A)</li>
+        <li data-why="Equal conditional probabilities are the sign of independence, not of mutual exclusion.">No: they are mutually exclusive</li>
+      </ul>
+      <ol class="ladder"><li>Does knowing whether {m:A} happened change the probability of {m:B}?</li><li>{m:P(B)=P(A)*0.45+P(A')*0.45}.</li></ol>
+      <div class="solution"><p>{m:P(B)=0.45*(P(A)+P(A'))=0.45}, which is {m:P(B~"|"~A)}. So {m:A} and {m:B} are independent.</p></div>
+    </div>
+    <div class="q" data-answers="5/12" data-mode="exact">
+      <p class="qtext">A box holds 9 batteries, and 2 of them are flat. Two batteries are taken at random without replacement. Find the probability that at least one is flat. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>At least one flat is everything except neither flat.</li><li>Neither flat: {m:frac(7, 9)*frac(6, 8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7/12">That is the probability that neither is flat. Take it away from 1.</li>
+        <li data-if="4/9">That adds {m:frac(2, 9)+frac(2, 9)}, which ignores that the first battery is not put back and counts &ldquo;both flat&rdquo; twice.</li>
+        <li data-if="30/72;15/36">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 6.</li>
+      </ul>
+      <div class="solution"><p>{m:P("neither flat")=frac(7, 9)*frac(6, 8)=frac(42, 72)=frac(7, 12)}, so {m:P("at least one flat")=1-frac(7, 12)=frac(5, 12)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Write each probability in symbols before its value.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A gym has 200 members. The table shows whether each member goes to a class ({m:L}) and whether they usually come in the morning ({m:M}). One member is chosen at random.</p>
+    <div class="data-region" role="region" aria-label="200 gym members by class and time of day" tabindex="0">
+    <table class="data-table">
+      <caption>200 gym members by class and time of day</caption>
+      <thead><tr><th scope="col">Member</th><th scope="col">Morning (M)</th><th scope="col">Later in the day</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Goes to a class (L)</th><td>36</td><td>54</td><td>90</td></tr>
+        <tr><th scope="row">No class</th><td>44</td><td>66</td><td>110</td></tr>
+        <tr><th scope="row">Total</th><td>80</td><td>120</td><td>200</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-answers="0.45" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:P(L~"|"~M)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Given {m:M}, the whole is the morning column.</li><li>80 members come in the morning, and 36 of them go to a class.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">That is {m:P(M~"|"~L)}, which divides by the 90 class members. Given {m:M}, divide by 80.</li>
+        <li data-if="0.18">That divides by all 200 members. Given {m:M}, divide by 80.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(L~"|"~M)=frac(36, 80)=0.45}.</p>
+        <ul class="markscheme"><li><b>M1</b> for a denominator of 80 (the morning members)</li><li><b>A1</b> for 0.45</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Determine whether {m:L} and {m:M} are independent. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Compare {m:P(M~"|"~L)} with {m:P(M)}, or {m:P(L~"|"~M)} with {m:P(L)}.</li><li>{m:P(M)=frac(80, 200)}.</li></ol>
+      <div class="solution">
+        <p>{m:P(M)=frac(80, 200)=0.4} and {m:P(M~"|"~L)=frac(36, 90)=0.4}. These are equal, so {m:L} and {m:M} are independent. (Or: {m:P(L)=0.45=P(L~"|"~M)}.)</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:P(M)=0.4} (or {m:P(L)=0.45})</li><li><b>B1</b> for {m:P(M~"|"~L)=0.4} (or {m:P(L~"|"~M)=0.45})</li><li><b>A1</b> for saying they are equal, so the events are independent</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.55" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:P(L'~"|"~M')}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Given {m:M'}, the whole is the &ldquo;Later in the day&rdquo; column: 120 members.</li><li>How many of them go to no class?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.33">That divides by all 200 members. Given {m:M'}, divide by 120.</li>
+        <li data-if="0.6">That is {m:P(M'~"|"~L')}, which divides by the 110 members who go to no class. Given {m:M'}, divide by 120.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(L'~"|"~M')=frac(66, 120)=0.55}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(66, 120)}</li><li><b>A1</b> for 0.55</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>A drawer holds 4 white socks and 6 grey socks. Two socks are taken at random without replacement.</p>
+    <div class="q" data-answers="7/15" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the probability that the two socks are the same colour. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Two paths: white then white, and grey then grey.</li><li>{m:frac(4, 10)*frac(3, 9)+frac(6, 10)*frac(5, 9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3;30/90">That is grey then grey only. White then white is the same colour too.</li>
+        <li data-if="13/25;52/100">That puts the first sock back. Without replacement the second-stage denominators are 9.</li>
+        <li data-if="42/90;14/30">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 6.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(4, 10)*frac(3, 9)=frac(12, 90)} and {m:frac(6, 10)*frac(5, 9)=frac(30, 90)}. Add: {m:frac(42, 90)=frac(7, 15)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for one correct path, such as {m:frac(4, 10)*frac(3, 9)}</li><li><b>M1</b> for adding the two same-colour paths</li><li><b>A1</b> for {m:frac(7, 15)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5/7" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Given that the two socks are the same colour, find the probability that both are grey. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Both grey is inside &ldquo;same colour&rdquo;, so the overlap is P(both grey).</li><li>Divide P(both grey) by P(same colour).</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">That is P(both grey) before you know the colours match. Divide it by P(same colour).</li>
+        <li data-if="30/42">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 6.</li>
+      </ul>
+      <div class="solution">
+        <p>P(both grey {m:"|"} same colour) {m:=frac(30, 90)/frac(42, 90)=frac(30, 42)=frac(5, 7)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for seeing that the overlap is P(both grey) {m:=frac(30, 90)}</li><li><b>M1</b> for dividing by P(same colour) {m:=frac(42, 90)}</li><li><b>A1</b> for {m:frac(5, 7)}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks)</h3>
+    <p>Events {m:A} and {m:B} have {m:P(A)=0.5}, {m:P(B)=0.4} and {m:P(A~"|"~B)=0.45}.</p>
+    <div class="q" data-answers="0.18" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>The multiplication rule: {m:P(A intersect B)=P(B)*P(A~"|"~B)}.</li><li>{m:0.4*0.45}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.225">That is {m:0.5*0.45}, which uses {m:P(A)}. The given event in {m:P(A~"|"~B)} is {m:B}, so multiply by {m:P(B)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(A intersect B)=0.4*0.45=0.18}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 0.18</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.72" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:P(A union B)}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>The addition rule.</li><li>{m:0.5+0.4-0.18}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9">That is {m:P(A)+P(B)}, which counts the overlap twice. Take away 0.18.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(A union B)=0.5+0.4-0.18=0.72}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.5+0.4-P(A intersect B)}</li><li><b>A1</b> for 0.72</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.44" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:P(B~"|"~A')}. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(A' intersect B)} is the part of {m:B} outside {m:A}: {m:0.4-0.18}.</li><li>Divide it by {m:P(A')}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.22">That is {m:P(A' intersect B)}. Divide it by {m:P(A')=0.5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(A' intersect B)=0.4-0.18=0.22} and {m:P(A')=0.5}, so {m:P(B~"|"~A')=frac(0.22, 0.5)=0.44}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(P(A' intersect B), P(A'))} with {m:P(A' intersect B)=0.22}</li><li><b>A1</b> for 0.44</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>A garden centre buys 70% of its bulbs from grower G and the rest from grower H. A bulb from G flowers with probability 0.9, and a bulb from H with probability 0.8. Part (b) works a tree backwards: check whether your board needs it.</p>
+    <div class="q" data-answers="0.87" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] A bulb is chosen at random. Find the probability that it flowers. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Two paths end in &ldquo;flowers&rdquo;.</li><li>{m:0.7*0.9+0.3*0.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.85">That is the mean of 0.9 and 0.8. G supplies more bulbs, so weight each by its share.</li>
+        <li data-if="0.63">That is the G path only. Add the H path.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P("flowers")=0.7*0.9+0.3*0.8=0.63+0.24=0.87}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.7*0.9+0.3*0.8}</li><li><b>A1</b> for 0.87</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.462" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] A bulb does not flower. Find the probability that it came from grower H, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The H path that does not flower: {m:0.3*0.2}.</li><li>P(does not flower) is {m:1-0.87}. Divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2">That is P(does not flower {m:"|"} H), the branch. Here &ldquo;does not flower&rdquo; is given.</li>
+        <li data-if="0.06">That is P(H and does not flower). Divide it by P(does not flower).</li>
+      </ul>
+      <div class="solution">
+        <p>P(H and does not flower) {m:=0.3*0.2=0.06}, and P(does not flower) {m:=1-0.87=0.13}. So P(H {m:"|"} does not flower) {m:=frac(0.06, 0.13)=0.4615}&hellip;, which is 0.462.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.3*0.2=0.06}</li><li><b>M1</b> for dividing by 0.13 (or by {m:0.7*0.1+0.3*0.2})</li><li><b>A1</b> for 0.462</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Explain why your answer to (b) is more than 0.3. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What is P(H) before you know anything about the bulb?</li><li>Which grower&rsquo;s bulbs fail more often?</li></ol>
+      <div class="solution">
+        <p>P(H) is 0.3. A bulb from H fails to flower more often (0.2) than one from G (0.1), so knowing the bulb did not flower makes H more likely.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying that H&rsquo;s bulbs fail more often than G&rsquo;s, so a bulb that fails is more likely to be from H</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the formula divides by {m:P(B)}.</b> Think of 1000 repeats. {m:B} happens in about {m:1000*P(B)} of them, and both happen in about {m:1000*P(A intersect B)}. Among the repeats where {m:B} happened, the share where {m:A} happened is {m:frac(1000*P(A intersect B), 1000*P(B))=frac(P(A intersect B), P(B))}.</li>
+      <li><b>Why {m:P(A'~"|"~B)=1-P(A~"|"~B)}.</b> {m:B} splits into {m:A intersect B} and {m:A' intersect B}, so {m:P(A intersect B)+P(A' intersect B)=P(B)}. Divide by {m:P(B)}: {m:P(A~"|"~B)+P(A'~"|"~B)=1}.</li>
+      <li><b>Why the multiplication rule holds.</b> It is the formula {m:P(B~"|"~A)=frac(P(A intersect B), P(A))} with both sides multiplied by {m:P(A)}. That is why a path on a tree is the first branch times the conditional second branch.</li>
+      <li><b>Why {m:P(A~"|"~B)=P(A)} is the same test as {m:P(A intersect B)=P(A)*P(B)}.</b> Multiply {m:P(A~"|"~B)=P(A)} by {m:P(B)}: the left side becomes {m:P(A intersect B)}. Divide the other way to go back.</li>
+      <li><b>Why equal branches mean independence.</b> If {m:P(B~"|"~A)=P(B~"|"~A')=k}, the two paths to {m:B} give {m:P(B)=P(A)*k+P(A')*k=k(P(A)+P(A'))=k}. So {m:P(B)=P(B~"|"~A)}.</li>
+      <li><b>Why {m:P(A~"|"~B)} and {m:P(B~"|"~A)} differ.</b> Both have the numerator {m:P(A intersect B)}. One divides by {m:P(B)}, the other by {m:P(A)}. They are equal only when {m:P(A)=P(B)}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Dividing by the wrong event. The event after the bar gives the denominator.</li>
+      <li>Dividing by the whole sample, which gives {m:P(A intersect B)}, not {m:P(A~"|"~B)}.</li>
+      <li>Reading a second-stage branch as the probability of the whole path. Multiply by the first branch.</li>
+      <li>Keeping the same numerator in the second fraction when picking without replacement.</li>
+      <li>Swapping the events: reading {m:P(B~"|"~A)} as {m:P(A~"|"~B)}.</li>
+      <li>Changing the given event when taking a complement: {m:P(A'~"|"~B)=1-P(A~"|"~B)}, but {m:P(A'~"|"~B')} is something else.</li>
+      <li>Testing independence with {m:P(A~"|"~B)=P(B~"|"~A)}. Compare {m:P(A~"|"~B)} with {m:P(A)}.</li>
+      <li>Reading a branch off a tree when the question asks about the first stage given the second.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="conditional">
+      <li><label><input type="checkbox"> read {m:P(A~"|"~B)} as &ldquo;the probability of {m:A} given {m:B}&rdquo; and find it from a two-way table</label></li>
+      <li><label><input type="checkbox"> use {m:P(A~"|"~B)=frac(P(A intersect B), P(B))}, including from a Venn diagram</label></li>
+      <li><label><input type="checkbox"> use {m:P(A'~"|"~B)=1-P(A~"|"~B)}</label></li>
+      <li><label><input type="checkbox"> use the multiplication rule {m:P(A intersect B)=P(A)*P(B~"|"~A)} and trees for picks without replacement</label></li>
+      <li><label><input type="checkbox"> test for independence with {m:P(A~"|"~B)=P(A)}</label></li>
+      <li><label><input type="checkbox"> explain why {m:P(A~"|"~B)} and {m:P(B~"|"~A)} are different</label></li>
+      <li><label><input type="checkbox"> work a tree backwards to find the probability of the first stage given the second (if my board needs it)</label></li>
+      <li><label><input type="checkbox"> find a missing probability or branch from a conditional probability</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
