@@ -54,8 +54,8 @@ export const FIGURES = {
     mark(st, { name: 'A', at: point, text: 'A' });
     mark(st, { name: 'R', at: along(point, direction, steps), text: 'R' });
     return finish(st, {
-      title: 'A line through the point A in the direction b, and the point R one step along it',
-      desc: 'Three axes meet at the origin O, (0, 0, 0). A dashed arrow a goes from O to the point A at (1, 1, 1). A solid line l passes through A and points up and to the right, with a step of 1 along the x-axis, 2 along the y-axis and 1 up. The point R, at (2, 3, 2), is one such step from A along the line.',
+      title: 'A line through the point A in the direction d, and the point R one step d along it',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). A dashed arrow a goes from O to the point A at (1, 1, 1). A solid line l passes through A and points up and to the right, with a step of 1 along the x-axis, 2 along the y-axis and 1 up. The point R, at (2, 3, 2), is one step of the direction d = (1, 2, 1) from A along the line.',
     });
   },
 
@@ -67,7 +67,7 @@ export const FIGURES = {
     mark(st, { name: 'P', at: LINES.meet.meetsAt, text: 'P' });
     return finish(st, {
       title: 'Two lines that cross at the point P',
-      desc: 'Two straight lines, l 1 and l 2, in three dimensions. They cross at the point P at (5, 4, 1). Each arrow points the way its parameter increases. The line l 1 is r = (1, 2, 3) + lambda times (2, 1, -1). The line l 2 is r = (4, 5, 2) + mu times (1, -1, -1).',
+      desc: 'Two straight lines, l 1 and l 2, in three dimensions. They cross at the point P. Each arrow points the way its parameter increases. The line l 1 is r = (1, 2, 3) + lambda times (2, 1, -1). The line l 2 is r = (4, 5, 2) + mu times (1, -1, -1).',
     });
   },
 

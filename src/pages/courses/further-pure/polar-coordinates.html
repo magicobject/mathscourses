@@ -5,7 +5,7 @@
       <span class="eyebrow">Polar coordinates &middot; Part 2</span>
       <h1>Polar coordinates</h1>
       <p class="lead">To say where a lighthouse is, you can give its position east and north of you, or you can say &ldquo;4 miles away, in the direction 60 degrees from east&rdquo;. The second way gives a distance and an angle, and these are the polar coordinates {m:(r, theta)}. Some curves that need a long equation in {m:x} and {m:y} become one short line in {m:r} and {m:theta}: a circle, a heart-shaped cardioid, a flower with petals, a spiral. This page shows you how to switch between the two kinds of coordinates, and how to sketch a curve given as {m:r} in terms of {m:theta}.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the next topic, area in polar coordinates, where you add up thin slices of a polar curve, in arc length and surface area of revolution, which build on it, and wherever a problem is easier to describe by distance and direction than by {m:x} and {m:y}. The idea of a length and an angle is the same one you met in the modulus-argument form of a complex number.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, area in polar coordinates, where you add up thin slices of a polar curve, in arc length and surface area of revolution, which build on it, and wherever a problem is easier to describe by distance and direction than by {m:x} and {m:y}. If you have met the modulus-argument form of a complex number, this is the same idea of a length and an angle. You do not need it for this page.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -18,7 +18,7 @@
     <div class="key"><p>This page builds on A-level <a href="../a-level/radians.html">Radians</a>, <a href="../a-level/trig-compound.html">Compound angle formulae</a> and <a href="../a-level/graph-transformations.html">Graph transformations</a>. You need to be comfortable working in radians, to know the exact values of sine and cosine for the angles {m:frac(pi, 6)}, {m:frac(pi, 4)} and {m:frac(pi, 3)}, and to know what it means to translate or stretch a graph. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-points-and-converting-coordinates">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Further Maths specifications generally include polar coordinates, converting between polar and Cartesian form, and sketching curves given as {m:r=f(theta)}. Some specifications say that the sketches show {m:r>=0} only and give the range of {m:theta}, and some also allow negative {m:r}, so check your own specification for which curves you must know and which convention it uses.</p>
-    <p><b>Calculator or by hand?</b> Do the exact values by hand, using the special angles. Use the calculator, set to <b>radians</b>, for angles such as {m:arctan(frac(4, 3))} and for decimals. A question that says &ldquo;to 3 decimal places&rdquo; wants the calculator.</p></div>
+    <p><b>Calculator or by hand?</b> Do the exact values by hand, using the special angles. Use the calculator, set to <b>radians</b>, for angles such as {m:arctan(frac(4, 3))} and for decimals. {m:arctan} is the inverse tangent, the button marked {m:tan^(-1)} on most calculators. A question that says &ldquo;to 3 decimal places&rdquo; wants the calculator.</p></div>
   </div>
 </section>
 
@@ -96,10 +96,10 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Points and converting coordinates</h2>
-    <p>Pick a fixed point {m:O}, called the <b>pole</b>, and a fixed half-line starting at it, called the <b>initial line</b>. Almost always the pole is the origin and the initial line is the positive {m:x}-axis. A point {m:P} is then described by two numbers: its distance {m:r} from the pole, and the angle {m:theta} from the initial line to the line {m:OP}, measured <b>anticlockwise</b>, in radians. We write {m:P=(r, theta)}. In this course {m:r} is a distance, so {m:r>=0}. The pole itself has {m:r=0}, and any angle will do.</p>
-    <p>A direction can be described by many angles, because a whole turn of {m:2pi} brings you back: {m:(3, frac(pi, 4))} and {m:(3, frac(9pi, 4))} are the same point. To get one answer, a question asks for {m:theta} in a stated range. Two ranges are common: {m:-pi<theta<=pi}, which is the angle you get from a calculator&rsquo;s {m:arctan} after fixing the quarter, and {m:0<=theta<2pi}, which goes once round anticlockwise.</p>
+    <p>Pick a fixed point {m:O}, called the <b>pole</b>, and a fixed half-line starting at it, called the <b>initial line</b>. Almost always the pole is the origin and the initial line is the positive {m:x}-axis. A point {m:P} is then described by two numbers: its distance {m:r} from the pole, and the angle {m:theta} from the initial line to the line {m:OP}, measured <b>anticlockwise</b>, in radians. We write {m:P=(r, theta)}. On this page {m:r} is a distance, so {m:r>=0}. (Area in polar coordinates, later in the course, shows what a negative {m:r} means.) The pole itself has {m:r=0}, and any angle will do.</p>
+    <p>A direction can be described by many angles, because a whole turn of {m:2pi} brings you back: {m:(2, frac(pi, 6))} and {m:(2, frac(13pi, 6))} are the same point. To get one answer, a question asks for {m:theta} in a stated range. Two ranges are common: {m:-pi<theta<=pi}, which is the angle you get from a calculator&rsquo;s {m:arctan} after fixing the quarter, and {m:0<=theta<2pi}, which goes once round anticlockwise.</p>
     <div class="key">
-      <p><b>Key idea:</b> from polar to Cartesian, {m:x=r cos(theta)} and {m:y=r sin(theta)}. From Cartesian to polar, {m:r^2=x^2+y^2} and {m:tan(theta)=frac(y, x)}, but {m:tan(theta)=frac(y, x)} fits two opposite directions, so always look at which quarter the point is in. Find the acute angle {m:alpha=arctan(frac(abs(y), abs(x)))}, then place it: first quarter {m:theta=alpha}, second quarter {m:theta=pi-alpha}, third quarter {m:theta=alpha-pi} (or {m:pi+alpha} if you want {m:theta} positive), fourth quarter {m:theta=-alpha} (or {m:2pi-alpha}).</p>
+      <p><b>Key idea:</b> from polar to Cartesian, {m:x=r cos(theta)} and {m:y=r sin(theta)}. From Cartesian to polar, {m:r^2=x^2+y^2} and {m:tan(theta)=frac(y, x)}, but {m:tan(theta)=frac(y, x)} fits two opposite directions, so always look at which quarter (quadrant) the point is in. Find the acute angle {m:phi=arctan(frac(abs(y), abs(x)))}, then place it: first quarter {m:theta=phi}, second quarter {m:theta=pi-phi}, third quarter {m:theta=phi-pi} (or {m:pi+phi} if you want {m:theta} positive), fourth quarter {m:theta=-phi} (or {m:2pi-phi}).</p>
     </div>
     <figure class="figure-lg">{fig:polar-coordinates-point}<figcaption>The point {m:P=(4, frac(pi, 3))}. The solid line has length {m:r=4}, and {m:theta} is the angle from the initial line (the positive {m:x}-axis) up to it. The dashed lines drop to the axes and give {m:x=4cos(frac(pi, 3))=2} and {m:y=4sin(frac(pi, 3))=2sqrt(3)}, about 3.46.</figcaption></figure>
     <div class="worked">
@@ -134,8 +134,8 @@
       <p>Write the point {m:(-1, sqrt(3))} in polar form, with {m:-pi<theta<=pi}.</p>
       <ol class="steps">
         <li>{m:r=sqrt(1+3)=2}.</li>
-        <li>The acute angle is {m:alpha=arctan(frac(sqrt(3), 1))=frac(pi, 3)}. The point is up and to the left: second quarter.</li>
-        <li>{m:theta=pi-alpha=pi-frac(pi, 3)=frac(2pi, 3)}.</li>
+        <li>The acute angle is {m:phi=arctan(frac(sqrt(3), 1))=frac(pi, 3)}. The point is up and to the left: second quarter.</li>
+        <li>{m:theta=pi-phi=pi-frac(pi, 3)=frac(2pi, 3)}.</li>
       </ol>
       <p>The point is {m:(2, frac(2pi, 3))}.</p>
     </div>
@@ -144,20 +144,20 @@
       <p>Write {m:(-3, -4)} in polar form, with {m:-pi<theta<=pi}, to 3 decimal places.</p>
       <ol class="steps">
         <li>{m:r=sqrt(9+16)=5}.</li>
-        <li>The acute angle is {m:alpha=arctan(frac(4, 3))=0.927}. Both coordinates are negative: third quarter.</li>
-        <li>{m:theta=alpha-pi=0.927-3.142=-2.214}.</li>
+        <li>The acute angle is {m:phi=arctan(frac(4, 3))=0.927}. Both coordinates are negative: third quarter.</li>
+        <li>{m:theta=phi-pi=0.927-3.142=-2.214}.</li>
       </ol>
-      <p>The point is {m:(5, -2.214)}. With {m:0<=theta<2pi} the angle would be {m:pi+alpha=4.069}.</p>
+      <p>The point is {m:(5, -2.214)}. With {m:0<=theta<2pi} the angle would be {m:pi+phi=4.069}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: asking for a positive angle</h3>
       <p>Write {m:(3, -3)} in polar form, with {m:0<=theta<2pi}.</p>
       <ol class="steps">
         <li>{m:r=sqrt(9+9)=3sqrt(2)}.</li>
-        <li>The point is below the {m:x}-axis, to the right: fourth quarter, with {m:alpha=frac(pi, 4)}.</li>
-        <li>{m:theta=2pi-alpha=2pi-frac(pi, 4)=frac(7pi, 4)}.</li>
+        <li>The point is below the {m:x}-axis, to the right: fourth quarter, with {m:phi=frac(pi, 4)}.</li>
+        <li>{m:theta=2pi-phi=2pi-frac(pi, 4)=frac(7pi, 4)}.</li>
       </ol>
-      <p>The point is {m:(3sqrt(2), frac(7pi, 4))}. The principal angle would be {m:-frac(pi, 4)}, which is the same direction.</p>
+      <p>The point is {m:(3sqrt(2), frac(7pi, 4))}. In the range {m:-pi<theta<=pi} the angle would be {m:-frac(pi, 4)}, which is the same direction.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the distance between two points</h3>
@@ -167,6 +167,16 @@
         <li>Pythagoras (or the cosine rule, with {m:cos(frac(pi, 2))=0}): {m:AB^2=3^2+4^2=25}.</li>
       </ol>
       <p>So {m:AB=5}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the distance when the angle is not a right angle</h3>
+      <p>{m:A=(5, frac(pi, 4))} and {m:B=(8, frac(7pi, 12))}. Find the distance {m:AB}.</p>
+      <ol class="steps">
+        <li>The angle {m:AOB} is {m:frac(7pi, 12)-frac(3pi, 12)=frac(4pi, 12)=frac(pi, 3)}.</li>
+        <li>The triangle {m:AOB} has sides 5 and 8 with the angle {m:frac(pi, 3)} between them, so use the cosine rule.</li>
+        <li>{m:AB^2=5^2+8^2-2*5*8cos(frac(pi, 3))} {m:=89-40=49}.</li>
+      </ol>
+      <p>So {m:AB=7}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -201,50 +211,50 @@
       </ul>
       <div class="solution"><p>{m:r=sqrt((-5)^2+12^2)=sqrt(169)=13}.</p></div>
     </div>
-    <div class="q" data-answers="2.214" data-mode="value">
-      <p class="qtext">Write the point {m:(-3, 4)} in polar form {m:(r, theta)} with {m:-pi<theta<=pi}. Find {m:theta} to 3 decimal places.</p>
-      <ol class="ladder"><li>The point is up and to the left. Which quarter is that?</li><li>The acute angle is {m:arctan(frac(4, 3))=0.927}. In the second quarter {m:theta=pi-alpha}.</li></ol>
+    <div class="q" data-answers="1.951" data-mode="value">
+      <p class="qtext">Write the point {m:(-2, 5)} in polar form {m:(r, theta)} with {m:-pi<theta<=pi}. Find {m:theta} to 3 decimal places.</p>
+      <ol class="ladder"><li>The point is up and to the left. Which quarter is that?</li><li>The acute angle is {m:arctan(frac(5, 2))=1.190}. In the second quarter {m:theta=pi-phi}.</li></ol>
       <ul class="wrong">
-        <li data-if="-0.927">That is what the calculator gives for {m:arctan(frac(4, -3))}, an angle in the fourth quarter. The point is in the second quarter, half a turn away: {m:-0.927+pi=2.214}.</li>
-        <li data-if="0.927">That is the acute angle only, which points up and to the right. In the second quarter {m:theta=pi-0.927=2.214}.</li>
+        <li data-if="-1.190">That is what the calculator gives for {m:arctan(frac(5, -2))}, an angle in the fourth quarter. The point is in the second quarter, half a turn away: {m:-1.190+pi=1.951}.</li>
+        <li data-if="1.190">That is the acute angle only, which points up and to the right. In the second quarter {m:theta=pi-1.190=1.951}.</li>
       </ul>
-      <div class="solution"><p>The acute angle is {m:alpha=arctan(frac(4, 3))=0.927}. Second quarter: {m:theta=pi-0.927=2.214} to 3 decimal places.</p></div>
+      <div class="solution"><p>The acute angle is {m:phi=arctan(frac(5, 2))=1.190}. Second quarter: {m:theta=pi-1.190=1.951} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="-2.498" data-mode="value">
       <p class="qtext">Write the point {m:(-4, -3)} in polar form {m:(r, theta)} with {m:-pi<theta<=pi}. Find {m:theta} to 3 decimal places.</p>
-      <ol class="ladder"><li>Both coordinates are negative: third quarter.</li><li>The acute angle is {m:arctan(frac(3, 4))=0.644}. In the third quarter {m:theta=alpha-pi}.</li></ol>
+      <ol class="ladder"><li>Both coordinates are negative: third quarter.</li><li>The acute angle is {m:arctan(frac(3, 4))=0.644}. In the third quarter {m:theta=phi-pi}.</li></ol>
       <ul class="wrong">
         <li data-if="0.644">That is the acute angle only, which points up and to the right. The point is in the third quarter, so {m:theta=0.644-pi=-2.498}.</li>
         <li data-if="3.785">That is the same direction, but the question wants {m:-pi<theta<=pi}, and 3.785 is bigger than {m:pi}. Take away a whole turn: {m:3.785-2pi=-2.498}.</li>
       </ul>
-      <div class="solution"><p>{m:alpha=arctan(frac(3, 4))=0.644}. Third quarter: {m:theta=alpha-pi=0.644-3.142=-2.498} to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:phi=arctan(frac(3, 4))=0.644}. Third quarter: {m:theta=phi-pi=0.644-3.142=-2.498} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="5.640" data-mode="value">
       <p class="qtext">Write the point {m:(4, -3)} in polar form {m:(r, theta)} with {m:0<=theta<2pi}. Find {m:theta} to 3 decimal places.</p>
-      <ol class="ladder"><li>The point is below the {m:x}-axis, to the right: fourth quarter.</li><li>{m:alpha=arctan(frac(3, 4))=0.644}, and {m:theta=2pi-alpha}.</li></ol>
+      <ol class="ladder"><li>The point is below the {m:x}-axis, to the right: fourth quarter.</li><li>{m:phi=arctan(frac(3, 4))=0.644}, and {m:theta=2pi-phi}.</li></ol>
       <ul class="wrong">
         <li data-if="-0.644">That is the same direction, but the question wants {m:0<=theta<2pi}, and {m:-0.644} is negative. Add a whole turn: {m:-0.644+2pi=5.640}.</li>
         <li data-if="0.644">That is the acute angle only, which points up and to the right. The point is in the fourth quarter: {m:theta=2pi-0.644=5.640}.</li>
       </ul>
-      <div class="solution"><p>{m:alpha=arctan(frac(3, 4))=0.644}. Fourth quarter: {m:theta=2pi-0.644=5.640} to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:phi=arctan(frac(3, 4))=0.644}. Fourth quarter: {m:theta=2pi-0.644=5.640} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The point with Cartesian coordinates {m:(1, sqrt(3))} has polar angle {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:tan(theta)=frac(y, x)}. Which angle has that tangent?</li><li>{m:tan(theta)=sqrt(3)}, and {m:tan(60deg)=sqrt(3)}.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The point with Cartesian coordinates {m:(sqrt(3), 1)} has polar angle {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:tan(theta)=frac(y, x)}. Which angle has that tangent?</li><li>{m:tan(theta)=frac(1, sqrt(3))}, and {m:tan(30deg)=frac(1, sqrt(3))}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">{m:frac(pi, 6)} has {m:tan=frac(1, sqrt(3))}. You divided {m:x} by {m:y}. {m:tan(theta)} is {m:y} over {m:x}, which is {m:sqrt(3)}, so {m:theta=frac(pi, 3)}.</li>
-        <li data-if="2">{m:frac(pi, 2)} is straight up, where {m:x=0}. This point has {m:x=1}, and {m:tan(theta)=sqrt(3)} gives {m:theta=frac(pi, 3)}.</li>
+        <li data-if="3">{m:frac(pi, 3)} has {m:tan=sqrt(3)}. You divided {m:x} by {m:y}. {m:tan(theta)} is {m:y} over {m:x}, which is {m:frac(1, sqrt(3))}, so {m:theta=frac(pi, 6)}.</li>
+        <li data-if="2">{m:frac(pi, 2)} is straight up, where {m:x=0}. This point has {m:x=sqrt(3)}, and {m:tan(theta)=frac(1, sqrt(3))} gives {m:theta=frac(pi, 6)}.</li>
       </ul>
-      <div class="solution"><p>{m:tan(theta)=frac(sqrt(3), 1)=sqrt(3)}, so {m:theta=frac(pi, 3)} and {m:k=3}.</p></div>
+      <div class="solution"><p>{m:tan(theta)=frac(1, sqrt(3))}, so {m:theta=frac(pi, 6)} and {m:k=6}.</p></div>
     </div>
-    <div class="q" data-answers="-8.660" data-mode="value">
-      <p class="qtext">Find the {m:x}-coordinate of the point with polar coordinates {m:(10, frac(5pi, 6))}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:x=r cos(theta)}.</li><li>{m:frac(5pi, 6)} is {m:150deg}, in the second quarter.</li></ol>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">Find the {m:x}-coordinate of the point with polar coordinates {m:(10, frac(4pi, 3))}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x=r cos(theta)}.</li><li>{m:frac(4pi, 3)} is {m:240deg}, in the third quarter.</li></ol>
       <ul class="wrong">
-        <li data-if="8.660">Check the sign. {m:150deg} is in the second quarter, to the left of the {m:y}-axis, so {m:x} is negative: {m:10cos(150deg)=-8.660}.</li>
-        <li data-if="5">That is {m:10sin(150deg)}, the {m:y}-coordinate. The {m:x}-coordinate uses cosine: {m:10cos(150deg)=-8.660}.</li>
+        <li data-if="5">Check the sign. {m:240deg} is in the third quarter, to the left of the {m:y}-axis, so {m:x} is negative: {m:10cos(240deg)=-5}.</li>
+        <li data-if="-8.660">That is {m:10sin(240deg)}, the {m:y}-coordinate. The {m:x}-coordinate uses cosine: {m:10cos(240deg)=-5}.</li>
       </ul>
-      <div class="solution"><p>{m:x=10cos(frac(5pi, 6))=10*(-frac(sqrt(3), 2))=-8.660} to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:x=10cos(frac(4pi, 3))=10*(-frac(1, 2))=-5}.</p></div>
     </div>
     <div class="q" data-answers="-6" data-mode="value">
       <p class="qtext">Find the {m:y}-coordinate of the point with polar coordinates {m:(12, -frac(pi, 6))}. Type only the number.</p>
@@ -292,7 +302,7 @@
     <h2>2. Converting equations</h2>
     <p>The same two rules that move a point between the two systems move a whole equation. To go from Cartesian to polar, replace {m:x} by {m:r cos(theta)}, {m:y} by {m:r sin(theta)} and {m:x^2+y^2} by {m:r^2}. To go from polar to Cartesian, do the reverse: replace {m:r cos(theta)} by {m:x}, {m:r sin(theta)} by {m:y} and {m:r^2} by {m:x^2+y^2}. The useful trick is to multiply both sides of a polar equation by {m:r}, so that {m:r cos(theta)} and {m:r sin(theta)} appear.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:r=a} is a circle with its centre at the pole and radius {m:a}, because {m:x^2+y^2=a^2}. {m:theta=alpha} is a half-line from the pole, at angle {m:alpha} to the initial line. {m:r cos(theta)=p} is the vertical line {m:x=p}, and {m:r sin(theta)=q} is the horizontal line {m:y=q}. {m:r=2a cos(theta)} is a circle of radius {m:a} with its centre at {m:(a, 0)}, and {m:r=2b sin(theta)} is a circle of radius {m:b} with its centre at {m:(0, b)}: both pass through the pole. A line at distance {m:p} from the pole, whose nearest point is in the direction {m:alpha}, is {m:r cos(theta-alpha)=p}, which is {m:x cos(alpha)+y sin(alpha)=p}.</p>
+      <p><b>Key idea:</b> {m:r=a} is a circle with its centre at the pole and radius {m:a}, because {m:x^2+y^2=a^2}. {m:theta=alpha} is a half-line from the pole, at angle {m:alpha} to the initial line. {m:r cos(theta)=c} is the vertical line {m:x=c}, and {m:r sin(theta)=u} is the horizontal line {m:y=u}. {m:r=2a cos(theta)} is a circle of radius {m:a} with its centre at {m:(a, 0)}, and {m:r=2b sin(theta)} is a circle of radius {m:b} with its centre at {m:(0, b)}: both pass through the pole. A line at distance {m:h} from the pole, whose nearest point is in the direction {m:alpha}, is {m:r cos(theta-alpha)=h}, which is {m:x cos(alpha)+y sin(alpha)=h}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a circle about the pole</h3>
@@ -357,7 +367,7 @@
         <li>So {m:frac(1, 2)r cos(theta)+frac(sqrt(3), 2)r sin(theta)=2}, which is {m:frac(1, 2)x+frac(sqrt(3), 2)y=2}.</li>
         <li>Multiply by 2: {m:x+sqrt(3)y=4}.</li>
       </ol>
-      <p>This is the line whose nearest point to the pole is 2 away, in the direction {m:frac(pi, 3)}.</p>
+      <p>This is the line whose nearest point to the pole is 2 away, in the direction {m:frac(pi, 3)}. Why: at {m:theta=frac(pi, 3)} the equation gives {m:r=2}. At every other angle on the line {m:cos(theta-frac(pi, 3))<1}, so {m:r>2}: every other point is further away.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -375,20 +385,20 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: converting equations</h2>
     <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">The circle {m:x^2+y^2=10x} has polar equation {m:r=k cos(theta)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Replace {m:x^2+y^2} by {m:r^2} and {m:x} by {m:r cos(theta)}.</li><li>{m:r^2=10r cos(theta)}. Divide by {m:r}.</li></ol>
+      <p class="qtext">The circle {m:(x-5)^2+y^2=25} has polar equation {m:r=k cos(theta)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply out the bracket: {m:x^2-10x+25+y^2=25}, so {m:x^2+y^2=10x}.</li><li>Replace {m:x^2+y^2} by {m:r^2} and {m:x} by {m:r cos(theta)}: {m:r^2=10r cos(theta)}. Divide by {m:r}.</li></ol>
       <ul class="wrong">
         <li data-if="5">5 is the radius of the circle. The polar equation is {m:r=10cos(theta)}, and the 10 is the diameter: {m:r^2=10r cos(theta)} gives {m:r=10cos(theta)}.</li>
       </ul>
-      <div class="solution"><p>{m:r^2=10r cos(theta)}, so {m:r=10cos(theta)} and {m:k=10}.</p></div>
+      <div class="solution"><p>{m:x^2-10x+y^2=0}, so {m:x^2+y^2=10x} and {m:r^2=10r cos(theta)}. Then {m:r=10cos(theta)} and {m:k=10}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">The circle {m:x^2+y^2=6y} has polar equation {m:r=k sin(theta)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Replace {m:x^2+y^2} by {m:r^2} and {m:y} by {m:r sin(theta)}.</li><li>{m:r^2=6r sin(theta)}. Divide by {m:r}.</li></ol>
+      <p class="qtext">The circle {m:x^2+(y-3)^2=9} has polar equation {m:r=k sin(theta)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply out the bracket: {m:x^2+y^2-6y+9=9}, so {m:x^2+y^2=6y}.</li><li>Replace {m:x^2+y^2} by {m:r^2} and {m:y} by {m:r sin(theta)}: {m:r^2=6r sin(theta)}. Divide by {m:r}.</li></ol>
       <ul class="wrong">
         <li data-if="3">3 is the radius of the circle. The polar equation is {m:r=6sin(theta)}, and the 6 is the diameter.</li>
       </ul>
-      <div class="solution"><p>{m:r^2=6r sin(theta)}, so {m:r=6sin(theta)} and {m:k=6}.</p></div>
+      <div class="solution"><p>{m:x^2+y^2-6y=0}, so {m:x^2+y^2=6y} and {m:r^2=6r sin(theta)}. Then {m:r=6sin(theta)} and {m:k=6}.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">The curve {m:r=14cos(theta)} is a circle. Find its radius. Type only the number.</p>
@@ -416,31 +426,32 @@
       </ul>
       <div class="solution"><p>{m:r=2b sin(theta)} has its centre at {m:(0, b)}. Here {m:2b=10}, so the centre is {m:(0, 5)}.</p></div>
     </div>
-    <div class="q" data-answers="16" data-mode="value">
-      <p class="qtext">The circle {m:r=8cos(theta)} has Cartesian equation {m:(x-a)^2+y^2=b}. Find {m:b}. Type only the number.</p>
-      <ol class="ladder"><li>Multiply by {m:r} to get {m:x^2+y^2=8x}, then complete the square.</li><li>{m:(x-4)^2+y^2=16}. What does the right-hand side stand for?</li></ol>
+    <div class="q" data-answers="100" data-mode="value">
+      <p class="qtext">The circle {m:r=20cos(theta)} has Cartesian equation {m:(x-a)^2+y^2=b}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply by {m:r} to get {m:x^2+y^2=20x}, then complete the square.</li><li>{m:(x-10)^2+y^2=100}. What does the right-hand side stand for?</li></ol>
       <ul class="wrong">
-        <li data-if="4">4 is the radius of the circle. In {m:(x-a)^2+y^2=b} the right-hand side is the radius squared, {m:4^2=16}.</li>
-        <li data-if="64">That squares the 8. The radius is {m:frac(8, 2)=4}, and {m:b} is the radius squared: {m:4^2=16}.</li>
+        <li data-if="10">10 is the radius of the circle. In {m:(x-a)^2+y^2=b} the right-hand side is the radius squared, {m:10^2=100}.</li>
+        <li data-if="400">That squares the 20. The radius is {m:frac(20, 2)=10}, and {m:b} is the radius squared: {m:10^2=100}.</li>
       </ul>
-      <div class="solution"><p>{m:r^2=8r cos(theta)} gives {m:x^2+y^2=8x}, so {m:(x-4)^2+y^2=16}, and {m:b=16}.</p></div>
+      <div class="solution"><p>{m:r^2=20r cos(theta)} gives {m:x^2+y^2=20x}, so {m:(x-10)^2+y^2=100}, and {m:b=100}.</p></div>
     </div>
-    <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">The line {m:3x+4y=10} has polar equation {m:r(3cos(theta)+4sin(theta))=k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Replace {m:x} by {m:r cos(theta)} and {m:y} by {m:r sin(theta)}.</li><li>{m:3r cos(theta)+4r sin(theta)=10}. Take {m:r} out as a factor.</li></ol>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The line {m:r(2cos(theta)+5sin(theta))=20} crosses the {m:y}-axis at {m:y=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The positive {m:y}-axis is the half-line {m:theta=frac(pi, 2)}, where {m:cos(theta)=0} and {m:sin(theta)=1}.</li><li>Put those in: {m:r(0+5)=20}. The distance up the {m:y}-axis is {m:r}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">2 is the distance from the pole to the line, which belongs to the form {m:r cos(theta-alpha)=2}, where the coefficients have been divided by 5. In the form {m:r(3cos(theta)+4sin(theta))=k}, nothing is divided, so {m:k=10}.</li>
+        <li data-if="10">That puts {m:theta=0}, which is the {m:x}-axis: the line crosses the {m:x}-axis at {m:x=10}. On the {m:y}-axis {m:theta=frac(pi, 2)}, so {m:5r=20}.</li>
+        <li data-if="20">That is the right-hand side, before dividing by anything. At {m:theta=frac(pi, 2)} the bracket is {m:0+5=5}, so {m:5r=20} and {m:r=4}.</li>
       </ul>
-      <div class="solution"><p>{m:3r cos(theta)+4r sin(theta)=10}, so {m:r(3cos(theta)+4sin(theta))=10} and {m:k=10}.</p></div>
+      <div class="solution"><p>At {m:theta=frac(pi, 2)}, {m:r(2*0+5*1)=20}, so {m:r=4}: the point {m:(0, 4)}, and {m:k=4}. (In Cartesian form the line is {m:2x+5y=20}, and {m:x=0} gives {m:y=4}.)</p></div>
     </div>
-    <div class="q" data-answers="8" data-mode="value">
-      <p class="qtext">The line {m:r cos(theta-frac(pi, 3))=4} crosses the {m:x}-axis at {m:x=k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Expand it: {m:frac(1, 2)x+frac(sqrt(3), 2)y=4}.</li><li>On the {m:x}-axis, {m:y=0}.</li></ol>
+    <div class="q" data-answers="-8" data-mode="value">
+      <p class="qtext">The line {m:r cos(theta-frac(2pi, 3))=4} crosses the {m:x}-axis at {m:x=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Expand it: {m:cos(frac(2pi, 3))=-frac(1, 2)} and {m:sin(frac(2pi, 3))=frac(sqrt(3), 2)}, so {m:-frac(1, 2)x+frac(sqrt(3), 2)y=4}.</li><li>On the {m:x}-axis, {m:y=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That is {m:p}, the distance from the pole to the line. The line crosses the {m:x}-axis further out, because it is slanted. Put {m:y=0} in {m:frac(1, 2)x+frac(sqrt(3), 2)y=4}: {m:x=8}.</li>
-        <li data-if="2">That multiplies 4 by {m:cos(frac(pi, 3))=frac(1, 2)}. You need to divide: {m:frac(1, 2)x=4} gives {m:x=8}.</li>
+        <li data-if="4">That is {m:h}, the distance from the pole to the line. The line crosses the {m:x}-axis further out, and on the left, because it is slanted. Put {m:y=0} in {m:-frac(1, 2)x+frac(sqrt(3), 2)y=4}: {m:x=-8}.</li>
+        <li data-if="-2">That multiplies 4 by {m:cos(frac(2pi, 3))=-frac(1, 2)}. You need to divide: {m:-frac(1, 2)x=4} gives {m:x=-8}.</li>
       </ul>
-      <div class="solution"><p>{m:cos(theta-frac(pi, 3))=frac(1, 2)cos(theta)+frac(sqrt(3), 2)sin(theta)}, so the line is {m:frac(1, 2)x+frac(sqrt(3), 2)y=4}. With {m:y=0}: {m:frac(1, 2)x=4}, so {m:x=8} and {m:k=8}.</p></div>
+      <div class="solution"><p>{m:cos(theta-frac(2pi, 3))=-frac(1, 2)cos(theta)+frac(sqrt(3), 2)sin(theta)}, so the line is {m:-frac(1, 2)x+frac(sqrt(3), 2)y=4}. With {m:y=0}: {m:-frac(1, 2)x=4}, so {m:x=-8} and {m:k=-8}.</p></div>
     </div>
     <div class="q" data-answers="-1" data-mode="value">
       <p class="qtext">The half-line {m:theta=frac(3pi, 4)} lies on the line {m:y=m x}. Find {m:m}. Type only the number.</p>
@@ -489,13 +500,13 @@
     <p>To sketch a curve {m:r=f(theta)}, you do not need to plot hundreds of points. Work through the same short list each time.</p>
     <ol class="steps">
       <li><b>Which values of {m:theta}?</b> {m:r} is a distance, so only the angles where {m:f(theta)>=0} are drawn. Where {m:f(theta)} would be negative, nothing is drawn.</li>
-      <li><b>Symmetry.</b> If {m:f(-theta)=f(theta)} (as for {m:cos(theta)}), the curve is a mirror image about the initial line. If {m:f(pi-theta)=f(theta)} (as for {m:sin(theta)}), it is a mirror image about the line {m:theta=frac(pi, 2)}, the {m:y}-axis.</li>
+      <li><b>Symmetry.</b> If {m:f(-theta)=f(theta)} (as for {m:cos(theta)}), the curve is a mirror image about the initial line. If {m:f(pi-theta)=f(theta)} (as for {m:sin(theta)}), it is a mirror image about the line {m:theta=frac(pi, 2)}, the {m:y}-axis. (The reason: the point at {m:-theta} is the reflection of the point at {m:theta} in the initial line, and the point at {m:pi-theta} is its reflection in the {m:y}-axis.)</li>
       <li><b>Largest and smallest {m:r}.</b> They show how far out the curve goes, and in which direction.</li>
-      <li><b>Where {m:r=0}.</b> Then the curve passes through the pole, and the line {m:theta=} that angle is the tangent to the curve there.</li>
+      <li><b>Where {m:r=0}.</b> Then the curve passes through the pole, and the half-line {m:theta=} that angle, carried on through the pole, is the tangent to the curve there. (See &ldquo;Why the tangent at the pole is along that half-line&rdquo; in Why it works, near the end of the page.)</li>
       <li><b>A short table of points</b>, at multiples of {m:frac(pi, 6)} or {m:frac(pi, 4)}, and a smooth curve through them.</li>
     </ol>
     <div class="key">
-      <p><b>Key idea:</b> the curves {m:r=a+b cos(theta)}, with {m:a>0} and {m:b>0}, are all drawn the same way, and their shape depends on how {m:a} compares with {m:b}. If {m:a=b} it is a <b>cardioid</b>, {m:r=a(1+cos(theta))}, with a point (a cusp) at the pole. If {m:b<a<2b} it is a rounded curve with a small dent, or dimple, on the left. If {m:a>=2b} it is an egg shape with no dent. If {m:a<b}, then {m:r=0} when {m:cos(theta)=-frac(a, b)}, and the part with {m:r>=0} is a single loop that starts and ends at the pole. Change {m:cos} to {m:sin} and the picture turns through a quarter turn, so that it is symmetrical about the {m:y}-axis. Change {m:+b} to {m:-b} and it turns through a half turn.</p>
+      <p><b>Key idea:</b> the curves {m:r=a+b cos(theta)}, with {m:a>0} and {m:b>0}, are all drawn the same way, and their shape depends on how {m:a} compares with {m:b}. If {m:a=b} it is a <b>cardioid</b>, {m:r=a(1+cos(theta))}, with a point (a cusp) at the pole. If {m:b<a<2b} it is a rounded curve with a small dent, or dimple, on the left. If {m:a>=2b} it is an egg shape with no dent. For example {m:r=3+2cos(theta)} has a dimple ({m:2<3<4}) and {m:r=5+2cos(theta)} does not ({m:5>=4}). The reason for the {m:2b} needs calculus that is not on this page, so learn the rule. If {m:a<b}, then {m:r=0} when {m:cos(theta)=-frac(a, b)}, and the part with {m:r>=0} is a single loop that starts and ends at the pole. Change {m:cos} to {m:sin} and the picture turns through a quarter turn, so that it is symmetrical about the {m:y}-axis (lesson 4 shows why: {m:sin(theta)=cos(theta-frac(pi, 2))}). Change {m:+b} to {m:-b} and it turns through a half turn.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a circle, with r not negative</h3>
@@ -504,7 +515,7 @@
         <li>{m:r>=0} when {m:cos(theta)>=0}, which is {m:-frac(pi, 2)<=theta<=frac(pi, 2)}.</li>
         <li>{m:r=4} at {m:theta=0}, falling to {m:r=0} at {m:theta=-frac(pi, 2)} and {m:theta=frac(pi, 2)}.</li>
       </ol>
-      <p>The curve is the whole circle of diameter 4 along the initial line, drawn once. The angles from {m:frac(pi, 2)} to {m:frac(3pi, 2)} have {m:r<0}, so nothing is drawn there.</p>
+      <p>The curve is the whole circle of diameter 4 along the initial line, drawn once. For the angles from {m:frac(pi, 2)} to {m:frac(3pi, 2)}, {m:4cos(theta)} would be negative, so nothing is drawn there.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a cardioid</h3>
@@ -516,7 +527,7 @@
       </ol>
       <p>The curve is a heart shape, furthest out at {m:(2, 0)}, with a cusp at the pole.</p>
     </div>
-    <figure class="figure-lg">{fig:polar-coordinates-cardioid}<figcaption>The cardioid {m:r=1+cos(theta)}. It is furthest from the pole, {m:r=2}, along the initial line. It has a cusp at the pole, where the tangent is the initial line itself.</figcaption></figure>
+    <figure class="figure-lg">{fig:polar-coordinates-cardioid}<figcaption>The cardioid {m:r=1+cos(theta)}. It is furthest from the pole, {m:r=2}, along the initial line. It has a cusp at the pole, where the tangent is the line through the pole along the initial line.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a limacon with a dimple</h3>
       <p>Sketch {m:r=3+2cos(theta)}.</p>
@@ -537,7 +548,7 @@
         <li>{m:r>=0} only for {m:-frac(2pi, 3)<=theta<=frac(2pi, 3)}. Symmetrical about the initial line.</li>
         <li>Points, for {m:theta=0, frac(pi, 3), frac(pi, 2), frac(2pi, 3)}: {m:r=3, 2, 1, 0}.</li>
       </ol>
-      <p>The curve is one loop, starting at the pole along the line {m:theta=-frac(2pi, 3)}, going out to {m:(3, 0)} and back to the pole along {m:theta=frac(2pi, 3)}. Those two lines are the tangents at the pole. If your course also draws negative {m:r}, the angles from {m:frac(2pi, 3)} to {m:frac(4pi, 3)} add a small loop inside this one. This course stops at {m:r>=0}.</p>
+      <p>The curve is one loop, starting at the pole along the line {m:theta=-frac(2pi, 3)}, going out to {m:(3, 0)} and back to the pole along {m:theta=frac(2pi, 3)}. Those two half-lines, carried on through the pole, are the tangents there. If your course also draws negative {m:r}, the angles from {m:frac(2pi, 3)} to {m:frac(4pi, 3)} add a small loop inside this one. This page stops at {m:r>=0}; Area in polar coordinates, later in the course, shows how the small loop is drawn.</p>
     </div>
     <figure class="figure-lg">{fig:polar-coordinates-loop}<figcaption>The curve {m:r=1+2cos(theta)}, drawn for {m:r>=0}. The open dot is the pole: the curve passes through it at both ends of the loop, and the tangents there are the lines {m:theta=frac(2pi, 3)} and {m:theta=-frac(2pi, 3)}.</figcaption></figure>
     <div class="worked">
@@ -545,9 +556,9 @@
       <p>Sketch {m:r=2(1+sin(theta))}.</p>
       <ol class="steps">
         <li>{m:r>=0} for every {m:theta}. {m:sin(pi-theta)=sin(theta)}, so the curve is symmetrical about the {m:y}-axis, the line {m:theta=frac(pi, 2)}.</li>
-        <li>Largest {m:r=4} at {m:theta=frac(pi, 2)}. {m:r=0} when {m:sin(theta)=-1}: at {m:theta=-frac(pi, 2)}, below the pole.</li>
+        <li>Largest {m:r=4} at {m:theta=frac(pi, 2)}. {m:r=0} when {m:sin(theta)=-1}, at {m:theta=-frac(pi, 2)}, so the curve comes into the pole from below.</li>
       </ol>
-      <p>The cardioid is {m:r=2(1+cos(theta))} turned a quarter turn anticlockwise: it points up, with its cusp at the pole.</p>
+      <p>The curve has the shape of the cardioid {m:r=1+cos(theta)}, twice the size, turned a quarter turn anticlockwise (lesson 4 shows why): it points up, with its cusp at the pole.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a cardioid that points left</h3>
@@ -573,14 +584,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: sketching circles, cardioids and limacons</h2>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">The curve is {m:r=3+2cos(theta)}. Find {m:r} when {m:theta=frac(pi, 3)}. Type only the number.</p>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The curve is {m:r=5+4cos(theta)}. Find {m:r} when {m:theta=frac(pi, 3)}. Type only the number.</p>
       <ol class="ladder"><li>Put {m:theta=frac(pi, 3)} in. What is {m:cos(frac(pi, 3))}?</li><li>{m:cos(frac(pi, 3))=frac(1, 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="5">That is {m:r} when {m:theta=0}, where {m:cos(theta)=1}. At {m:theta=frac(pi, 3)}, {m:cos(theta)=frac(1, 2)}.</li>
-        <li data-if="2.5">That multiplies the whole of {m:3+2} by {m:cos(theta)}. Only the 2 is multiplied: {m:3+2*frac(1, 2)=4}.</li>
+        <li data-if="9">That is {m:r} when {m:theta=0}, where {m:cos(theta)=1}. At {m:theta=frac(pi, 3)}, {m:cos(theta)=frac(1, 2)}.</li>
+        <li data-if="4.5">That multiplies the whole of {m:5+4} by {m:cos(theta)}. Only the 4 is multiplied: {m:5+4*frac(1, 2)=7}.</li>
       </ul>
-      <div class="solution"><p>{m:r=3+2cos(frac(pi, 3))=3+2*frac(1, 2)=4}.</p></div>
+      <div class="solution"><p>{m:r=5+4cos(frac(pi, 3))=5+4*frac(1, 2)=7}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">The curve is {m:r=4(1-cos(theta))}. Find {m:r} when {m:theta=frac(2pi, 3)}. Type only the number.</p>
@@ -616,14 +627,14 @@
       </ul>
       <div class="solution"><p>{m:cos(theta)>=-1}, so {m:r<=6(1+1)=12}, reached when {m:theta=pi}.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The curve {m:r=1+2cos(theta)} passes through the pole at {m:theta=frac(2pi, k)}, for {m:0<theta<pi}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The curve passes through the pole when {m:r=0}.</li><li>{m:1+2cos(theta)=0} gives {m:cos(theta)=-frac(1, 2)}.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The curve {m:r=sqrt(3)+2cos(theta)} passes through the pole at {m:theta=frac(5pi, k)}, for {m:0<theta<pi}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The curve passes through the pole when {m:r=0}.</li><li>{m:sqrt(3)+2cos(theta)=0} gives {m:cos(theta)=-frac(sqrt(3), 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That gives {m:theta=pi}, where {m:cos(theta)=-1}, and {m:r=1-2=-1}, which is not 0. We need {m:cos(theta)=-frac(1, 2)}, which is {m:theta=frac(2pi, 3)}.</li>
-        <li data-if="6">That gives {m:theta=frac(pi, 3)}, where {m:cos(theta)=+frac(1, 2)} and {m:r=1+1=2}. We need {m:cos(theta)=-frac(1, 2)}, in the second quarter, so {m:theta=frac(2pi, 3)}.</li>
+        <li data-if="5">That gives {m:theta=pi}, where {m:cos(theta)=-1} and {m:sqrt(3)+2cos(theta)} would be {m:sqrt(3)-2}, which is not 0. We need {m:cos(theta)=-frac(sqrt(3), 2)}, which is {m:theta=frac(5pi, 6)}.</li>
+        <li data-if="30">That makes {m:theta=frac(pi, 6)}, where {m:cos(theta)=+frac(sqrt(3), 2)} and {m:r=2sqrt(3)}. We need {m:cos(theta)=-frac(sqrt(3), 2)}, in the second quarter, so {m:theta=frac(5pi, 6)}.</li>
       </ul>
-      <div class="solution"><p>{m:cos(theta)=-frac(1, 2)}, so {m:theta=pi-frac(pi, 3)=frac(2pi, 3)}, and {m:k=3}.</p></div>
+      <div class="solution"><p>{m:cos(theta)=-frac(sqrt(3), 2)}, so {m:theta=pi-frac(pi, 6)=frac(5pi, 6)}, and {m:k=6}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">The curve {m:r=1+sqrt(2)cos(theta)} passes through the pole at {m:theta=frac(3pi, k)}, for {m:0<theta<pi}. Find {m:k}. Type only the number.</p>
@@ -635,7 +646,7 @@
       <div class="solution"><p>{m:cos(theta)=-frac(1, sqrt(2))}, so {m:theta=pi-frac(pi, 4)=frac(3pi, 4)}, and {m:k=4}.</p></div>
     </div>
     <div class="q" data-answers="1.5" data-mode="value">
-      <p class="qtext">The curve {m:r=2+2cos(theta)} passes through the point where {m:theta=frac(pi, 3)}. Find the {m:x}-coordinate of that point. Give your answer to 3 decimal places.</p>
+      <p class="qtext">The curve {m:r=2+2cos(theta)} passes through the point where {m:theta=frac(pi, 3)}. Find the {m:x}-coordinate of that point. Type only the number.</p>
       <ol class="ladder"><li>First find {m:r} when {m:theta=frac(pi, 3)}.</li><li>Then {m:x=r cos(theta)}.</li></ol>
       <ul class="wrong">
         <li data-if="3">That is {m:r}, the distance from the pole. The {m:x}-coordinate is {m:r cos(theta)=3*frac(1, 2)}.</li>
@@ -653,14 +664,14 @@
       <div class="solution"><p>{m:r=3(1-frac(1, 2))=1.5}, so {m:y=1.5sin(frac(2pi, 3))=1.5*frac(sqrt(3), 2)=1.299} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which statement about the curve {m:r=3+2cos(theta)} is true?</p>
+      <p class="qtext">Which statement about the curve {m:r=7+4cos(theta)} is true?</p>
       <ul class="options">
         <li data-correct>It has a small dent, or dimple, on the left, and never reaches the pole</li>
-        <li data-why="A cardioid has a cusp at the pole, and that needs the two numbers to be equal, as in r equals 3 plus 3 cos theta. Here the numbers are 3 and 2, and r is never smaller than 1.">It is a cardioid, with a cusp at the pole</li>
-        <li data-why="A loop through the pole needs r to reach 0. The smallest value of 3 plus 2 cos theta is 3 minus 2, which is 1, so r never reaches 0.">It has a loop through the pole</li>
+        <li data-why="A cardioid has a cusp at the pole, and that needs the two numbers to be equal, as in r equals 7 plus 7 cos theta. Here the numbers are 7 and 4, and r is never smaller than 3.">It is a cardioid, with a cusp at the pole</li>
+        <li data-why="A loop through the pole needs r to reach 0. The smallest value of 7 plus 4 cos theta is 7 minus 4, which is 3, so r never reaches 0.">It has a loop through the pole</li>
       </ul>
-      <ol class="ladder"><li>Find the smallest value of {m:r}, when {m:cos(theta)=-1}.</li><li>Compare {m:a=3} with {m:b=2}: is {m:b<a<2b}?</li></ol>
-      <div class="solution"><p>The smallest {m:r} is {m:3-2=1}, so the curve never reaches the pole. {m:2<3<4}, so {m:b<a<2b}, and there is a dimple.</p></div>
+      <ol class="ladder"><li>Find the smallest value of {m:r}, when {m:cos(theta)=-1}.</li><li>Compare {m:a=7} with {m:b=4}: is {m:b<a<2b}?</li></ol>
+      <div class="solution"><p>The smallest {m:r} is {m:7-4=3}, so the curve never reaches the pole. {m:4<7<8}, so {m:b<a<2b}, and there is a dimple.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The cardioid {m:r=2-2sin(theta)} extends furthest from the pole in which direction?</p>
@@ -679,9 +690,9 @@
   <div class="wrap narrow">
     <h2>4. Roses, spirals and moving a curve</h2>
     <p>Two more families are worth knowing. A <b>rose</b> is {m:r=a cos(n theta)} or {m:r=a sin(n theta)}, where {m:n} is a whole number: the curve is a flower whose petals all meet at the pole. A <b>spiral</b> is a curve in which {m:r} keeps growing as {m:theta} goes round and round.</p>
-    <p>For a rose, {m:r} swings between {m:-a} and {m:a}. Where {m:r>=0}, you get a petal, and each petal is {m:a} long. The petals come from the separate stretches of {m:theta} on which the cosine (or sine) is not negative.</p>
+    <p>For a rose, {m:a cos(n theta)} swings between {m:-a} and {m:a}. Where it is not negative, you get a petal, and each petal is {m:a} long. The petals come from the separate stretches of {m:theta} on which the cosine (or sine) is not negative.</p>
     <div class="key">
-      <p><b>Key idea:</b> with {m:r>=0}, the rose {m:r=a cos(n theta)} or {m:r=a sin(n theta)} has <b>{m:n} petals</b>, each of length {m:a} (the greatest value of {m:r}). The petals of {m:r=a cos(n theta)} point in the directions {m:theta=frac(2pi k, n)}, where {m:k} is 0, 1, 2 and so on. The petals of {m:r=a sin(n theta)} point in the directions {m:theta=frac(pi, 2n)+frac(2pi k, n)}. The curve is at the pole between petals, where {m:n theta} is an odd multiple of {m:frac(pi, 2)}. A spiral {m:r=a theta}, for {m:theta>=0}, goes out by {m:2pi a} every turn. If your course also draws negative {m:r}, a rose with an even {m:n} has {m:2n} petals; check your specification.</p>
+      <p><b>Key idea:</b> with {m:r>=0}, the rose {m:r=a cos(n theta)} or {m:r=a sin(n theta)} has <b>{m:n} petals</b>, each of length {m:a} (the greatest value of {m:r}). The petals of {m:r=a cos(n theta)} point in the directions {m:theta=0}, {m:frac(2pi, n)}, {m:frac(4pi, n)}, and so on, a turn of {m:frac(2pi, n)} each time. The petals of {m:r=a sin(n theta)} point in the directions {m:theta=frac(pi, 2n)}, {m:frac(pi, 2n)+frac(2pi, n)}, {m:frac(pi, 2n)+frac(4pi, n)}, and so on. (Why it works, near the end of the page, explains why there are {m:n} petals.) The curve is at the pole between petals, where {m:n theta} is an odd multiple of {m:frac(pi, 2)}. A spiral {m:r=a theta}, for {m:theta>=0}, goes out by {m:2pi a} every turn. If your course also draws negative {m:r}, a rose with an even {m:n} has {m:2n} petals; check your specification.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a three-petal rose</h3>
@@ -739,7 +750,7 @@
         <li>So {m:r=1+cos(theta-frac(pi, 2))}.</li>
         <li>{m:cos(theta-frac(pi, 2))=sin(theta)}, by the compound angle formula.</li>
       </ol>
-      <p>The new equation is {m:r=1+sin(theta)}: the cardioid that points up. Replacing {m:theta} by {m:theta-alpha} in {m:r=f(theta)} turns the curve anticlockwise through {m:alpha}. Writing {m:r=k f(theta)} (that is, replacing {m:r} by {m:frac(r, k)}) stretches it from the pole by scale factor {m:k}.</p>
+      <p>The new equation is {m:r=1+sin(theta)}: the cardioid that points up. Replacing {m:theta} by {m:theta-alpha} in {m:r=f(theta)} turns the curve anticlockwise through {m:alpha}. Writing {m:r=s f(theta)} (that is, replacing {m:r} by {m:frac(r, s)}) stretches it from the pole by scale factor {m:s}: every point moves {m:s} times as far from the pole, in the same direction. For example, {m:r=2(1+cos(theta))} is the cardioid {m:r=1+cos(theta)} stretched by scale factor 2.</p>
     </div>
     <div class="worked">
       <h3>Worked example: one rose from another</h3>
@@ -799,14 +810,14 @@
       </ul>
       <div class="solution"><p>{m:r=5cos(3*frac(pi, 9))=5cos(frac(pi, 3))=5*frac(1, 2)=2.5}.</p></div>
     </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">The rose {m:r=2cos(3theta)} first reaches the pole at {m:theta=frac(pi, k)}, for {m:theta>0}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>It reaches the pole when {m:r=0}, which is when {m:cos(3theta)=0}.</li><li>The first time {m:cos} is 0 is at {m:frac(pi, 2)}, so {m:3theta=frac(pi, 2)}.</li></ol>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The rose {m:r=5cos(4theta)} first reaches the pole at {m:theta=frac(pi, k)}, for {m:theta>0}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>It reaches the pole when {m:r=0}, which is when {m:cos(4theta)=0}.</li><li>The first time {m:cos} is 0 is at {m:frac(pi, 2)}, so {m:4theta=frac(pi, 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">{m:theta=frac(pi, 3)} gives {m:3theta=pi}, where {m:cos(pi)=-1} and {m:r=-2}: that is not the pole. The first zero is when {m:3theta=frac(pi, 2)}, which is {m:theta=frac(pi, 6)}.</li>
-        <li data-if="2">That solves {m:cos(theta)=0}, which is {m:theta=frac(pi, 2)}. The cosine has {m:3theta} inside, so solve {m:3theta=frac(pi, 2)}.</li>
+        <li data-if="4">{m:theta=frac(pi, 4)} gives {m:4theta=pi}, where {m:cos(pi)=-1} and {m:5cos(4theta)} would be {m:-5}: that is not the pole. The first zero is when {m:4theta=frac(pi, 2)}, which is {m:theta=frac(pi, 8)}.</li>
+        <li data-if="2">That solves {m:cos(theta)=0}, which is {m:theta=frac(pi, 2)}. The cosine has {m:4theta} inside, so solve {m:4theta=frac(pi, 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:cos(3theta)=0} first when {m:3theta=frac(pi, 2)}, so {m:theta=frac(pi, 6)} and {m:k=6}.</p></div>
+      <div class="solution"><p>{m:cos(4theta)=0} first when {m:4theta=frac(pi, 2)}, so {m:theta=frac(pi, 8)} and {m:k=8}.</p></div>
     </div>
     <div class="q" data-answers="9.425" data-mode="value">
       <p class="qtext">The spiral is {m:r=2theta}. Find {m:r} when {m:theta=frac(3pi, 2)}. Give your answer to 3 decimal places.</p>
@@ -825,14 +836,14 @@
       </ul>
       <div class="solution"><p>{m:3(theta+2pi)-3theta=6pi=18.850} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="23.141" data-mode="value">
-      <p class="qtext">The spiral is {m:r=e^(frac(theta, 2))}. Find the ratio of {m:r} at {m:theta+2pi} to {m:r} at {m:theta}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>Divide: {m:frac(e^(frac(theta+2pi, 2)), e^(frac(theta, 2)))}. Subtract the powers.</li><li>The power left is {m:frac(2pi, 2)}.</li></ol>
+    <div class="q" data-answers="4.810" data-mode="value">
+      <p class="qtext">The spiral is {m:r=e^(frac(theta, 4))}. Find the ratio of {m:r} at {m:theta+2pi} to {m:r} at {m:theta}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Divide: {m:frac(e^(frac(theta+2pi, 4)), e^(frac(theta, 4)))}. Subtract the powers.</li><li>The power left is {m:frac(2pi, 4)}.</li></ol>
       <ul class="wrong">
-        <li data-if="3.142">That is {m:pi}, the power of {m:e}. The ratio is {m:e^(pi)=23.141}.</li>
-        <li data-if="4.81">That is {m:e^(frac(pi, 2))}. The turn adds {m:2pi} to {m:theta}, so the power goes up by {m:frac(2pi, 2)=pi}, and the ratio is {m:e^(pi)}.</li>
+        <li data-if="1.571">That is {m:frac(pi, 2)}, the power of {m:e}. The ratio is {m:e^(frac(pi, 2))=4.810}.</li>
+        <li data-if="2.193">That is {m:e^(frac(pi, 4))}. The turn adds {m:2pi} to {m:theta}, so the power goes up by {m:frac(2pi, 4)=frac(pi, 2)}, and the ratio is {m:e^(frac(pi, 2))}.</li>
       </ul>
-      <div class="solution"><p>The ratio is {m:e^(frac(theta+2pi, 2)-frac(theta, 2))=e^(pi)=23.141} to 3 decimal places.</p></div>
+      <div class="solution"><p>The ratio is {m:e^(frac(theta+2pi, 4)-frac(theta, 4))=e^(frac(pi, 2))=4.810} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">The curve is {m:r=2(1+cos(theta-frac(pi, 2)))}. Find {m:r} when {m:theta=pi}. Type only the number.</p>
@@ -862,14 +873,14 @@
       <div class="solution"><p>Replace {m:theta} by {m:theta-frac(pi, 3)}, which gives {m:r=2+cos(theta-frac(pi, 3))}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">For {m:r>=0}, in which directions do the three petals of {m:r=a cos(3theta)} point?</p>
+      <p class="qtext">The rose {m:r=a sin(4theta)}, with {m:a>0}, is drawn for {m:r>=0}. One petal points along {m:theta=frac(pi, 8)}. In which direction does the next petal, going anticlockwise, point?</p>
       <ul class="options">
-        <li data-correct>{m:theta=0, frac(2pi, 3), frac(4pi, 3)}</li>
-        <li data-why="These directions are only a sixth of a turn apart. The three petals are spread evenly round the pole, so each one is a third of a turn, which is 2 pi over 3, from the next, not pi over 3.">{m:theta=0, frac(pi, 3), frac(2pi, 3)}</li>
-        <li data-why="These are the petals of r equals a sin 3 theta, the sine rose. The cosine rose has a petal along the initial line, where theta is 0 and cos 0 is 1.">{m:theta=frac(pi, 6), frac(5pi, 6), frac(3pi, 2)}</li>
+        <li data-correct>{m:theta=frac(5pi, 8)}</li>
+        <li data-why="At 3 pi over 8, 4 theta is 3 pi over 2, where the sine is minus 1. The sine is negative there, so no petal is drawn in that direction.">{m:theta=frac(3pi, 8)}</li>
+        <li data-why="That direction does have a petal, but it is the one after next. There are four petals spread evenly round the pole, a quarter turn apart, and 9 pi over 8 is half a turn from pi over 8.">{m:theta=frac(9pi, 8)}</li>
       </ul>
-      <ol class="ladder"><li>The first petal is where {m:cos(3theta)=1}: {m:theta=0}.</li><li>The next one is where {m:3theta=2pi}.</li></ol>
-      <div class="solution"><p>{m:cos(3theta)=1} when {m:3theta=0, 2pi, 4pi}, so {m:theta=0, frac(2pi, 3), frac(4pi, 3)}.</p></div>
+      <ol class="ladder"><li>A petal points where {m:sin(4theta)=1}, so {m:4theta=frac(pi, 2)}, then {m:frac(pi, 2)+2pi}, and so on.</li><li>{m:4theta=frac(5pi, 2)} gives the next one.</li></ol>
+      <div class="solution"><p>{m:sin(4theta)=1} when {m:4theta=frac(pi, 2)}, then {m:frac(5pi, 2)}, and so on, so the petals point along {m:theta=frac(pi, 8)}, then {m:frac(5pi, 8)}: a quarter turn on.</p></div>
     </div>
   </div>
 </section>
@@ -961,13 +972,13 @@
       <div class="solution"><p>{m:5cos(theta)=2+cos(theta)} gives {m:cos(theta)=frac(1, 2)}, so {m:theta=frac(pi, 3)} and {m:r=5*frac(1, 2)=2.5}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The curves {m:r=4(1+cos(theta))} and {m:r=6} meet at a point with {m:0<theta<pi}. Then {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Equate: {m:4(1+cos(theta))=6}. Solve for {m:cos(theta)}.</li><li>{m:1+cos(theta)=frac(3, 2)}.</li></ol>
+      <p class="qtext">The curves {m:r=4(1+cos(theta))} and {m:r=2} meet at a point with {m:0<theta<pi}. Then {m:theta=frac(2pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Equate: {m:4(1+cos(theta))=2}. Solve for {m:cos(theta)}.</li><li>{m:1+cos(theta)=frac(1, 2)}, so {m:cos(theta)} is negative: the second quarter.</li></ol>
       <ul class="wrong">
-        <li data-if="6">{m:frac(pi, 6)} has {m:cos=frac(sqrt(3), 2)}, and that gives {m:r=4(1+0.866)=7.46}, not 6. We need {m:cos(theta)=frac(1, 2)}, which is {m:theta=frac(pi, 3)}.</li>
-        <li data-if="2">{m:theta=frac(pi, 2)} has {m:cos(theta)=0}, which gives {m:r=4}, not 6. We need {m:cos(theta)=frac(1, 2)}, which is {m:theta=frac(pi, 3)}.</li>
+        <li data-if="6">That makes {m:theta=frac(pi, 3)}, where {m:cos(theta)=frac(1, 2)} and {m:r=4(1+frac(1, 2))=6}, not 2. We need {m:cos(theta)=-frac(1, 2)}, which is {m:theta=frac(2pi, 3)}.</li>
+        <li data-if="2">That makes {m:theta=pi}, where {m:cos(theta)=-1} and {m:r=0}: that is the pole, not the circle. We need {m:cos(theta)=-frac(1, 2)}, which is {m:theta=frac(2pi, 3)}.</li>
       </ul>
-      <div class="solution"><p>{m:1+cos(theta)=frac(3, 2)}, so {m:cos(theta)=frac(1, 2)} and {m:theta=frac(pi, 3)}, and {m:k=3}.</p></div>
+      <div class="solution"><p>{m:1+cos(theta)=frac(1, 2)}, so {m:cos(theta)=-frac(1, 2)} and {m:theta=pi-frac(pi, 3)=frac(2pi, 3)}, and {m:k=3}.</p></div>
     </div>
     <div class="q" data-answers="1.988" data-mode="value">
       <p class="qtext">The curves {m:r=4sin(theta)} and {m:r=2+sin(theta)} meet at a point with {m:0<theta<frac(pi, 2)}. Find the {m:x}-coordinate of that point. Give your answer to 3 decimal places.</p>
@@ -1005,34 +1016,34 @@
       </ul>
       <div class="solution"><p>{m:r_A=5+3*frac(1, 2)=6.5} and {m:r_B=5-3*frac(1, 2)=3.5}. {m:AB^2=6.5^2+3.5^2-2*6.5*3.5*cos(frac(pi, 3))=54.5-22.75=31.75}, so {m:AB=5.635} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">The curve {m:r=4sin(2theta)}, for {m:0<=theta<=frac(pi, 2)}, has its greatest {m:r} at {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:r} is greatest when {m:sin(2theta)=1}.</li><li>{m:2theta=frac(pi, 2)}.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The curve {m:r=5sin(3theta)}, for {m:0<=theta<=frac(pi, 3)}, has its greatest {m:r} at {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:r} is greatest when {m:sin(3theta)=1}.</li><li>{m:3theta=frac(pi, 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">{m:sin(2theta)=1} when the angle inside is {m:frac(pi, 2)}, which is {m:2theta}, not {m:theta}. So {m:theta=frac(pi, 4)}, not {m:frac(pi, 2)}.</li>
-        <li data-if="8">That is too small: {m:frac(pi, 8)} gives {m:2theta=frac(pi, 4)}, where {m:sin} is only 0.707. {m:sin(2theta)=1} needs {m:2theta=frac(pi, 2)}, so {m:theta=frac(pi, 4)}.</li>
+        <li data-if="2">{m:sin(3theta)=1} when the angle inside is {m:frac(pi, 2)}, which is {m:3theta}, not {m:theta}. So {m:theta=frac(pi, 6)}, not {m:frac(pi, 2)}.</li>
+        <li data-if="3">That is the end of the range, {m:theta=frac(pi, 3)}, where {m:sin(3theta)=sin(pi)=0} and the curve is back at the pole. {m:sin(3theta)=1} needs {m:3theta=frac(pi, 2)}, so {m:theta=frac(pi, 6)}.</li>
       </ul>
-      <div class="solution"><p>{m:sin(2theta)=1} when {m:2theta=frac(pi, 2)}, so {m:theta=frac(pi, 4)} and {m:k=4}.</p></div>
+      <div class="solution"><p>{m:sin(3theta)=1} when {m:3theta=frac(pi, 2)}, so {m:theta=frac(pi, 6)} and {m:k=6}: the tip of the petal, where {m:r=5}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The cardioid {m:r=1+cos(theta)} and the circle {m:r=3cos(theta)} are both sketched for {m:r>=0}. How many points do they have in common?</p>
+      <p class="qtext">The limacon {m:r=3+cos(theta)} and the circle {m:r=7cos(theta)} are both sketched for {m:r>=0}. How many points do they have in common?</p>
       <ul class="options">
-        <li data-correct>3</li>
-        <li data-why="Solving one plus cos theta equals 3 cos theta gives two points, at angles pi over 3 and minus pi over 3. But both curves also pass through the pole, which that equation does not find, so there is a third point.">2</li>
-        <li data-why="Solving one plus cos theta equals 3 cos theta gives cos theta equals one half, and that has two solutions between minus pi and pi, not one, so there is more than one common point.">1</li>
+        <li data-correct>2</li>
+        <li data-why="The circle passes through the pole, but the limacon does not: 3 plus cos theta is never smaller than 3 minus 1, which is 2. So the pole is not a common point, and there is no third one.">3</li>
+        <li data-why="Solving 3 plus cos theta equals 7 cos theta gives cos theta equals one half, and that has two solutions between minus pi and pi, not one, so there is more than one common point.">1</li>
       </ul>
-      <ol class="ladder"><li>Solve {m:1+cos(theta)=3cos(theta)} and count the solutions.</li><li>Then ask: does each curve pass through the pole? Check at {m:theta=pi} and {m:theta=frac(pi, 2)}.</li></ol>
-      <div class="solution"><p>{m:cos(theta)=frac(1, 2)} gives {m:theta=frac(pi, 3)} and {m:theta=-frac(pi, 3)}: two points. The cardioid has {m:r=0} at {m:theta=pi} and the circle at {m:theta=frac(pi, 2)}, so the pole is a third common point.</p></div>
+      <ol class="ladder"><li>Solve {m:3+cos(theta)=7cos(theta)} and count the solutions.</li><li>Then ask: does each curve pass through the pole? Find the smallest value of {m:3+cos(theta)}.</li></ol>
+      <div class="solution"><p>{m:6cos(theta)=3}, so {m:cos(theta)=frac(1, 2)}: {m:theta=frac(pi, 3)} and {m:theta=-frac(pi, 3)}, both with {m:r=3.5}. That is two points. The circle reaches the pole, but the limacon never does, because {m:r>=3-1=2}. So there are 2 common points.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The curve {m:r=sin(2theta)} is sketched for {m:0<=theta<pi} and {m:r>=0}. Which are the tangents to the curve at the pole?</p>
+      <p class="qtext">The curve {m:r=sin(5theta)} is sketched for {m:0<=theta<=frac(pi, 5)}: one petal. Which are the tangents to the curve at the pole?</p>
       <ul class="options">
-        <li data-correct>{m:theta=0} and {m:theta=frac(pi, 2)}</li>
-        <li data-why="At theta equal to pi over 4, sin 2 theta is sin of pi over 2, which is 1, so r is at its greatest, not 0. That is the middle of the petal, not a tangent at the pole.">{m:theta=frac(pi, 4)}</li>
-        <li data-why="Theta equal to pi over 2 is one tangent, but not the only one: r is also 0 at theta equal to 0, where sin 0 is 0. The petal starts and ends at the pole, along two different lines.">{m:theta=frac(pi, 2)} only</li>
+        <li data-correct>{m:theta=0} and {m:theta=frac(pi, 5)}</li>
+        <li data-why="At theta equal to pi over 10, sin 5 theta is sin of pi over 2, which is 1, so r is at its greatest, not 0. That is the middle of the petal, not a tangent at the pole.">{m:theta=frac(pi, 10)}</li>
+        <li data-why="Theta equal to pi over 5 is one tangent, but not the only one: r is also 0 at theta equal to 0, where sin 0 is 0. The petal starts and ends at the pole, along two different lines.">{m:theta=frac(pi, 5)} only</li>
       </ul>
-      <ol class="ladder"><li>The curve is at the pole when {m:r=0}, so {m:sin(2theta)=0}.</li><li>{m:2theta=0, pi}.</li></ol>
-      <div class="solution"><p>{m:sin(2theta)=0} when {m:2theta=0} or {m:pi}, so {m:theta=0} or {m:theta=frac(pi, 2)}, in the range given.</p></div>
+      <ol class="ladder"><li>The curve is at the pole when {m:r=0}, so {m:sin(5theta)=0}.</li><li>{m:5theta=0, pi}.</li></ol>
+      <div class="solution"><p>{m:sin(5theta)=0} when {m:5theta=0} or {m:pi}, so {m:theta=0} or {m:theta=frac(pi, 5)}, the two ends of the petal.</p></div>
     </div>
   </div>
 </section>
@@ -1041,20 +1052,21 @@
   <div class="wrap narrow">
     <h2>6. Tangents parallel and perpendicular to the initial line</h2>
     <p><b>[Extra]</b> <b>[Edx]</b> Only the Edexcel specification (7.3) names this idea. As this course reads the AQA, OCR A and MEI specifications, they do not set it, so for those boards it is extra: you never need it for the lessons above, but it is good practice with the product rule. Check your own specification.</p>
-    <p>The tangent to a curve points along the curve. To find where the tangent is level, or upright, we need {m:x} and {m:y} as functions of {m:theta}. Every point of the curve {m:r=f(theta)} has {m:x=r cos(theta)} and {m:y=r sin(theta)}, and {m:r} changes with {m:theta}, so we use the product rule.</p>
+    <p>The tangent to a curve points along the curve. To find where the tangent is level, or upright, we need {m:x} and {m:y} as functions of {m:theta}. Every point of the curve {m:r=f(theta)} has {m:x=r cos(theta)} and {m:y=r sin(theta)}, and {m:r} changes with {m:theta}, so we use the product rule. This lesson uses the product rule and the chain rule from <a href="../a-level/differentiation-rules.html">A-level Differentiation rules</a>, and the double angle formulae.</p>
     <div class="key">
-      <p><b>Key idea:</b> the tangent is <b>parallel to the initial line</b> (level) where {m:frac(dy, d theta)=0}, which is {m:frac(d, d theta)(r sin(theta))=0}. The tangent is <b>perpendicular to the initial line</b> (upright) where {m:frac(dx, d theta)=0}, which is {m:frac(d, d theta)(r cos(theta))=0}. By the product rule, {m:frac(dy, d theta)=frac(dr, d theta)sin(theta)+r cos(theta)} and {m:frac(dx, d theta)=frac(dr, d theta)cos(theta)-r sin(theta)}. Solve for {m:theta}, then find {m:r}. <b>Not</b> {m:frac(dr, d theta)=0}: that finds where {m:r} stops growing or shrinking, which is a different thing. The pole needs separate care: there {m:r=0} and the tangent is the line {m:theta=alpha}, found as in lesson 5.</p>
+      <p><b>Key idea:</b> the tangent is <b>parallel to the initial line</b> (level) where {m:frac(dy, d theta)=0}, which is {m:frac(d, d theta)(r sin(theta))=0}. The tangent is <b>perpendicular to the initial line</b> (upright) where {m:frac(dx, d theta)=0}, which is {m:frac(d, d theta)(r cos(theta))=0}. By the product rule, {m:frac(dy, d theta)=frac(dr, d theta)sin(theta)+r cos(theta)} and {m:frac(dx, d theta)=frac(dr, d theta)cos(theta)-r sin(theta)}. Solve for {m:theta}, then find {m:r}. Why: where {m:frac(dy, d theta)=0} but {m:frac(dx, d theta)} is not 0, the point is moving sideways only, so the tangent is level; where {m:frac(dx, d theta)=0} but {m:frac(dy, d theta)} is not 0, it is moving straight up or down, so the tangent is upright. If both are 0, as at the cusp of a cardioid, this test tells you nothing, so always check the other one. <b>Not</b> {m:frac(dr, d theta)=0}: that finds where {m:r} stops growing or shrinking, which is a different thing. The pole needs separate care: there {m:r=0} and the tangent is the line {m:theta=alpha}, found as in lesson 5.</p>
     </div>
     <div class="worked">
       <h3>Worked example: tangents parallel to the initial line</h3>
       <p>Find the point of the cardioid {m:r=2(1+cos(theta))}, for {m:0<theta<pi}, where the tangent is parallel to the initial line.</p>
       <ol class="steps">
-        <li>{m:y=r sin(theta)=2(1+cos(theta))sin(theta)=2sin(theta)+sin(2theta)}.</li>
-        <li>{m:frac(dy, d theta)=2cos(theta)+2cos(2theta)=2cos(theta)+2(2cos^2(theta)-1)=2(2cos(theta)-1)(cos(theta)+1)}.</li>
+        <li>{m:y=r sin(theta)=2(1+cos(theta))sin(theta)} {m:=2sin(theta)+2sin(theta)cos(theta)} {m:=2sin(theta)+sin(2theta)}, using {m:2sin(theta)cos(theta)=sin(2theta)}.</li>
+        <li>{m:frac(dy, d theta)=2cos(theta)+2cos(2theta)} {m:=2cos(theta)+2(2cos^2(theta)-1)}, using {m:cos(2theta)=2cos^2(theta)-1}.</li>
+        <li>{m:=4cos^2(theta)+2cos(theta)-2} {m:=2(2cos^2(theta)+cos(theta)-1)} {m:=2(2cos(theta)-1)(cos(theta)+1)}.</li>
         <li>{m:frac(dy, d theta)=0} gives {m:cos(theta)=frac(1, 2)} or {m:cos(theta)=-1}. In {m:0<theta<pi} only {m:cos(theta)=frac(1, 2)} is possible, so {m:theta=frac(pi, 3)}.</li>
         <li>{m:r=2(1+frac(1, 2))=3}.</li>
       </ol>
-      <p>The point is {m:(3, frac(pi, 3))}, which is {m:(frac(3, 2), frac(3sqrt(3), 2))} in Cartesian coordinates. Check that the tangent is not also upright there: {m:frac(dx, d theta)=-2sin(theta)(1+2cos(theta))=-2sqrt(3)}, not 0. By symmetry there is another point at {m:theta=-frac(pi, 3)}. The value {m:cos(theta)=-1} is {m:theta=pi}, the pole, where the tangent is the line {m:theta=pi}: the initial line itself.</p>
+      <p>The point is {m:(3, frac(pi, 3))}, which is {m:(frac(3, 2), frac(3sqrt(3), 2))} in Cartesian coordinates. Check that the tangent is not also upright there: {m:frac(dx, d theta)=-2sin(theta)(1+2cos(theta))} (worked out in the next example), which at {m:theta=frac(pi, 3)} is {m:-2*frac(sqrt(3), 2)*(1+1)=-2sqrt(3)}, not 0. By symmetry there is another point at {m:theta=-frac(pi, 3)}. The value {m:cos(theta)=-1} is {m:theta=pi}, the pole, where both derivatives are 0. The tangent there is the half-line {m:theta=pi} carried on through the pole: the line through the pole along the initial line.</p>
     </div>
     <div class="worked">
       <h3>Worked example: tangents perpendicular to the initial line</h3>
@@ -1084,15 +1096,21 @@
         <li>{m:frac(dr, d theta)=6cos(2theta)=0} at {m:theta=frac(pi, 4)}, where {m:r=3} is greatest.</li>
         <li>But {m:frac(dy, d theta)=frac(dr, d theta)sin(theta)+r cos(theta)=0+3cos(frac(pi, 4))=frac(3sqrt(2), 2)}, which is about 2.121, not 0.</li>
       </ol>
-      <p>So the tangent at the farthest point is not level. (It is not upright either: {m:frac(dx, d theta)=-3sin(frac(pi, 4))} is not 0.) The level tangent is found from {m:y=3sin(2theta)sin(theta)=6sin^2(theta)cos(theta)}: {m:frac(dy, d theta)=6sin(theta)(2cos^2(theta)-sin^2(theta))=0} gives {m:tan^2(theta)=2} (apart from the pole, where {m:sin(theta)=0}), so {m:theta=0.955}.</p>
+      <p>So the tangent at the farthest point is not level. (It is not upright either: {m:frac(dx, d theta)=-3sin(frac(pi, 4))} is not 0.) The level tangent is found like this.</p>
+      <ol class="steps">
+        <li>{m:y=3sin(2theta)sin(theta)=6sin^2(theta)cos(theta)}.</li>
+        <li>By the product rule, {m:frac(dy, d theta)=12sin(theta)cos^2(theta)-6sin^3(theta)} {m:=6sin(theta)(2cos^2(theta)-sin^2(theta))}.</li>
+        <li>Apart from the pole, where {m:sin(theta)=0}, this is 0 when {m:sin^2(theta)=2cos^2(theta)}, so {m:tan^2(theta)=2}.</li>
+        <li>In the range, {m:tan(theta)=sqrt(2)}, so {m:theta=arctan(sqrt(2))=0.955}.</li>
+      </ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find the point of the limacon {m:r=3+2cos(theta)}, for {m:0<theta<pi}, where the tangent is perpendicular to the initial line.</p>
       <ol class="steps">
         <li>{m:x=r cos(theta)=3cos(theta)+2cos^2(theta)}.</li>
-        <li>{m:frac(dx, d theta)=-3sin(theta)-4sin(theta)cos(theta)=-sin(theta)(3+a cos(theta))}, where {m:a=}<span class="blank" data-answers="4">___</span>.</li>
-        <li>In {m:0<theta<pi}, {m:sin(theta)} is not 0, so {m:cos(theta)=-frac(3, 4)}. Then {m:r=3+2(-frac(3, 4))=b}, where {m:b=}<span class="blank" data-answers="1.5;3/2">___</span>.</li>
+        <li>{m:frac(dx, d theta)=-3sin(theta)-4sin(theta)cos(theta)=-sin(theta)(3+w cos(theta))}, where {m:w=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>In {m:0<theta<pi}, {m:sin(theta)} is not 0, so {m:cos(theta)=-frac(3, 4)}. Then {m:r=3+2(-frac(3, 4))=v}, where {m:v=}<span class="blank" data-answers="1.5;3/2">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>The tangent is upright at the point with {m:cos(theta)=-frac(3, 4)} and {m:r=frac(3, 2)}, where {m:x=frac(3, 2)(-frac(3, 4))=-frac(9, 8)}. The tangent is the line {m:x=-frac(9, 8)}.</p></details>
     </div>
@@ -1103,13 +1121,13 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: tangents parallel and perpendicular to the initial line</h2>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The cardioid {m:r=6(1+cos(theta))}, for {m:0<theta<pi}, has a tangent parallel to the initial line at {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Write {m:y=r sin(theta)=6(1+cos(theta))sin(theta)} and differentiate it with the product rule.</li><li>{m:y=6sin(theta)+3sin(2theta)}, so {m:frac(dy, d theta)=6cos(theta)+6cos(2theta)=6(2cos(theta)-1)(cos(theta)+1)}.</li></ol>
+      <p class="qtext">The cardioid {m:r=6(1-cos(theta))}, for {m:0<theta<pi}, has a tangent parallel to the initial line at {m:theta=frac(2pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:y=r sin(theta)=6(1-cos(theta))sin(theta)} and differentiate it with the product rule.</li><li>{m:y=6sin(theta)-3sin(2theta)}, so {m:frac(dy, d theta)=6cos(theta)-6cos(2theta)} {m:=-6(2cos(theta)+1)(cos(theta)-1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That treats {m:r} as a constant, so it differentiates only {m:sin(theta)} and gets {m:cos(theta)=0}. But {m:r} changes with {m:theta}, so use the product rule: {m:frac(dy, d theta)=6(2cos(theta)-1)(cos(theta)+1)}, which is 0 when {m:cos(theta)=frac(1, 2)}.</li>
-        <li data-if="1.5">That is {m:theta=frac(2pi, 3)}, where {m:frac(dx, d theta)=0}: the tangent is perpendicular to the initial line there. For a tangent parallel to it, solve {m:frac(dy, d theta)=0}, which gives {m:cos(theta)=frac(1, 2)}.</li>
+        <li data-if="4">That treats {m:r} as a constant, so it differentiates only {m:sin(theta)} and gets {m:cos(theta)=0}, which is {m:theta=frac(pi, 2)}. But {m:r} changes with {m:theta}, so use the product rule: {m:frac(dy, d theta)=-6(2cos(theta)+1)(cos(theta)-1)}, which is 0 when {m:cos(theta)=-frac(1, 2)}.</li>
+        <li data-if="6">That is {m:theta=frac(pi, 3)}, where {m:frac(dx, d theta)=0}: the tangent is perpendicular to the initial line there. For a tangent parallel to it, solve {m:frac(dy, d theta)=0}, which gives {m:cos(theta)=-frac(1, 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(dy, d theta)=6(2cos(theta)-1)(cos(theta)+1)=0} gives {m:cos(theta)=frac(1, 2)} in the range, so {m:theta=frac(pi, 3)} and {m:k=3}.</p></div>
+      <div class="solution"><p>{m:frac(dy, d theta)=-6(2cos(theta)+1)(cos(theta)-1)=0} gives {m:cos(theta)=-frac(1, 2)} in the range ({m:cos(theta)=1} is {m:theta=0}, outside it), so {m:theta=frac(2pi, 3)} and {m:k=3}.</p></div>
     </div>
     <div class="q" data-answers="7.794" data-mode="value">
       <p class="qtext">The cardioid {m:r=6(1+cos(theta))} has a point of greatest {m:y}-coordinate. Find that greatest {m:y}. Give your answer to 3 decimal places.</p>
@@ -1131,14 +1149,14 @@
       </ul>
       <div class="solution"><p>{m:frac(dx, d theta)=-6sin(theta)(1+2cos(theta))=0} gives {m:cos(theta)=-frac(1, 2)}, so {m:theta=frac(2pi, 3)} and {m:r=6(1-frac(1, 2))=3}. Then {m:x=3(-frac(1, 2))=-1.5}. (The other solution, {m:theta=0}, gives {m:x=12}, the greatest {m:x}.)</p></div>
     </div>
-    <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">The circle {m:r=10sin(theta)} has a point of greatest {m:x}-coordinate. Find that greatest {m:x}. Type only the number.</p>
-      <ol class="ladder"><li>{m:x=10sin(theta)cos(theta)=5sin(2theta)}.</li><li>The tangent is upright where {m:frac(dx, d theta)=10cos(2theta)=0}. Find {m:theta}, then {m:x}.</li></ol>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The circle {m:r=14sin(theta)} has a point of greatest {m:x}-coordinate. Find that greatest {m:x}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x=14sin(theta)cos(theta)=7sin(2theta)}.</li><li>The tangent is upright where {m:frac(dx, d theta)=14cos(2theta)=0}. Find {m:theta}, then {m:x}.</li></ol>
       <ul class="wrong">
-        <li data-if="10">That is the greatest {m:r}, at {m:theta=frac(pi, 2)}, found from {m:frac(dr, d theta)=0}. That point has {m:x=0}, and its tangent is level. The greatest {m:x} is where {m:frac(dx, d theta)=0}.</li>
+        <li data-if="14">That is the greatest {m:r}, at {m:theta=frac(pi, 2)}, found from {m:frac(dr, d theta)=0}. That point has {m:x=0}, and its tangent is level. The greatest {m:x} is where {m:frac(dx, d theta)=0}.</li>
         <li data-if="0">That is {m:x} at {m:theta=frac(pi, 2)}, where {m:frac(dr, d theta)=0} and the tangent is level, at the top of the circle. The greatest {m:x} is where {m:frac(dx, d theta)=0}, which is {m:theta=frac(pi, 4)}.</li>
       </ul>
-      <div class="solution"><p>{m:x=5sin(2theta)}, which is greatest when {m:sin(2theta)=1}, at {m:theta=frac(pi, 4)}. So the greatest {m:x} is 5. (The circle has centre {m:(0, 5)} and radius 5, so its rightmost point has {m:x=5}.)</p></div>
+      <div class="solution"><p>{m:x=7sin(2theta)}, which is greatest when {m:sin(2theta)=1}, at {m:theta=frac(pi, 4)}. So the greatest {m:x} is 7. (The circle has centre {m:(0, 7)} and radius 7, so its rightmost point has {m:x=7}.)</p></div>
     </div>
     <div class="q" data-answers="-1.333" data-mode="value">
       <p class="qtext">The limacon {m:r=4+3cos(theta)} has a point of least {m:x}-coordinate. Find that least {m:x}. Give your answer to 3 decimal places.</p>
@@ -1225,9 +1243,9 @@
       <div class="solution"><p>{m:r^2=a r+a r cos(theta)}, so {m:x^2+y^2=a r+a x}, and {m:x^2+y^2-a x=a r}. Squaring both sides: {m:(x^2+y^2-a x)^2=a^2r^2=a^2(x^2+y^2)}.</p><ul class="markscheme"><li><b>B1</b> for {m:r cos(theta)=x} and {m:r^2=x^2+y^2}</li><li><b>M1</b> for multiplying by {m:r}, to get {m:r^2=a r+a r cos(theta)}</li><li><b>M1</b> for isolating {m:a r}, as {m:x^2+y^2-a x=a r}</li><li><b>A1</b> for squaring both sides and using {m:r^2=x^2+y^2}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] Show that the line {m:r cos(theta-alpha)=p} has Cartesian equation {m:x cos(alpha)+y sin(alpha)=p}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext">[3 marks] Show that the line {m:r cos(theta-alpha)=h} has Cartesian equation {m:x cos(alpha)+y sin(alpha)=h}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Expand {m:cos(theta-alpha)} with the compound angle formula.</li><li>Then multiply by {m:r}, and replace {m:r cos(theta)} and {m:r sin(theta)}.</li></ol>
-      <div class="solution"><p>{m:cos(theta-alpha)=cos(theta)cos(alpha)+sin(theta)sin(alpha)}, so {m:r cos(theta)cos(alpha)+r sin(theta)sin(alpha)=p}. Replacing {m:r cos(theta)} by {m:x} and {m:r sin(theta)} by {m:y}: {m:x cos(alpha)+y sin(alpha)=p}.</p><ul class="markscheme"><li><b>M1</b> for {m:cos(theta-alpha)=cos(theta)cos(alpha)+sin(theta)sin(alpha)}</li><li><b>A1</b> for {m:r cos(theta)cos(alpha)+r sin(theta)sin(alpha)=p}</li><li><b>A1</b> for replacing {m:r cos(theta)=x} and {m:r sin(theta)=y}</li></ul></div>
+      <div class="solution"><p>{m:cos(theta-alpha)=cos(theta)cos(alpha)+sin(theta)sin(alpha)}, so {m:r cos(theta)cos(alpha)+r sin(theta)sin(alpha)=h}. Replacing {m:r cos(theta)} by {m:x} and {m:r sin(theta)} by {m:y}: {m:x cos(alpha)+y sin(alpha)=h}.</p><ul class="markscheme"><li><b>M1</b> for {m:cos(theta-alpha)=cos(theta)cos(alpha)+sin(theta)sin(alpha)}</li><li><b>A1</b> for {m:r cos(theta)cos(alpha)+r sin(theta)sin(alpha)=h}</li><li><b>A1</b> for replacing {m:r cos(theta)=x} and {m:r sin(theta)=y}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] The spiral is {m:r=a theta}, with {m:a>0} and {m:theta>=0}. Show that the distance from the pole to the spiral, along any ray, goes up by {m:2pi a} each turn. Write your answer on paper, then open the mark scheme.</p>
@@ -1289,16 +1307,16 @@
         <li data-if="10">10 is {m:a+b}, the value of {m:r} at {m:theta=0}. Add the two equations, {m:a+b=10} and {m:a-b=4}, to get {m:2a=14}.</li>
         <li data-if="3">3 is {m:b}. You found the difference, {m:2b=6}. {m:a} comes from the sum, {m:2a=14}.</li>
       </ul>
-      <div class="solution"><p>{m:a+b=10} and {m:a-b=4}. Adding, {m:2a=14}, so {m:a=7}. (Then {m:b=3}.)</p></div>
+      <div class="solution"><p>{m:a+b=10} and {m:a-b=4}. Adding, {m:2a=14}, so {m:a=7}.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The curve {m:r=a+b cos(theta)} has {m:r=10} when {m:theta=0} and {m:r=4} when {m:theta=pi}. Find {m:b}. Type only the number.</p>
-      <ol class="ladder"><li>Two equations: {m:a+b=10} and {m:a-b=4}.</li><li>Subtract the second from the first.</li></ol>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The curve {m:r=a+b cos(theta)} has {m:r=12} when {m:theta=0} and {m:r=2} when {m:theta=pi}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>Two equations: {m:a+b=12} and {m:a-b=2}.</li><li>Subtract the second from the first.</li></ol>
       <ul class="wrong">
-        <li data-if="6">6 is {m:2b}. Subtracting gives {m:2b=6}, so {m:b} is half of that.</li>
-        <li data-if="7">7 is {m:a}. {m:b} comes from the difference, {m:2b=6}.</li>
+        <li data-if="10">10 is {m:2b}. Subtracting gives {m:2b=10}, so {m:b} is half of that.</li>
+        <li data-if="7">7 is {m:a}, from the sum {m:2a=14}. {m:b} comes from the difference, {m:2b=10}.</li>
       </ul>
-      <div class="solution"><p>{m:(a+b)-(a-b)=10-4}, so {m:2b=6} and {m:b=3}.</p></div>
+      <div class="solution"><p>{m:(a+b)-(a-b)=12-2}, so {m:2b=10} and {m:b=5}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">The curve in the picture is {m:r=a+b cos(theta)}. Find {m:a}. Type only the number.</p>
@@ -1336,14 +1354,14 @@
       <div class="solution"><p>{m:6=a*3}, so {m:a=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A rose has 5 petals, each of length 3, and one petal points along the initial line. Which equation is it, for {m:r>=0}?</p>
+      <p class="qtext">A rose has 7 petals, each of length 2, and one petal points along the initial line. Which equation is it, for {m:r>=0}?</p>
       <ul class="options">
-        <li data-correct>{m:r=3cos(5theta)}</li>
-        <li data-why="The number in front of the angle gives the number of petals, and the number out in front gives their length. This curve has 3 petals of length 5, which is the wrong way round.">{m:r=5cos(3theta)}</li>
-        <li data-why="This has 5 petals of length 3, but sin of 0 is 0, so the curve is at the pole when theta is 0. The first petal points along 18 degrees, not along the initial line.">{m:r=3sin(5theta)}</li>
+        <li data-correct>{m:r=2cos(7theta)}</li>
+        <li data-why="The number in front of the angle gives the number of petals, and the number out in front gives their length. This curve has 2 petals of length 7, which is the wrong way round.">{m:r=7cos(2theta)}</li>
+        <li data-why="This has 7 petals of length 2, but sin of 0 is 0, so the curve is at the pole when theta is 0. The first petal points along pi over 14, not along the initial line.">{m:r=2sin(7theta)}</li>
       </ul>
       <ol class="ladder"><li>Which number is the number of petals, and which is the length?</li><li>A petal on the initial line needs {m:r} to be greatest when {m:theta=0}.</li></ol>
-      <div class="solution"><p>{m:r=a cos(n theta)} has {m:n} petals of length {m:a}, with one along {m:theta=0}. So {m:a=3} and {m:n=5}.</p></div>
+      <div class="solution"><p>{m:r=a cos(n theta)} has {m:n} petals of length {m:a}, with one along {m:theta=0}. So {m:a=2} and {m:n=7}.</p></div>
     </div>
   </div>
 </section>
@@ -1383,34 +1401,34 @@
       <div class="solution"><p>{m:1+2cos(theta)=0} gives {m:cos(theta)=-frac(1, 2)}, and {m:theta=pi-frac(pi, 3)=frac(2pi, 3)}. Cleo&rsquo;s angle gives {m:r=1+1=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dan says:</b> the petals of {m:r=3sin(2theta)} are 6 long, because of the 2 in front of {m:theta}. What went wrong?</p>
+      <p class="qtext"><b>Dan says:</b> the petals of {m:r=5sin(4theta)} are 20 long, because of the 4 in front of {m:theta}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The sine is never more than 1, so {m:r} is never more than 3. The 2 inside changes the number of petals, not their length</li>
-        <li data-why="The length of a petal is 3, as the correct statement says, but the number of petals is the 2 inside the sine, which is 2 petals when r is not negative, not 6.">The petals are 3 long, and there are 6 of them</li>
-        <li data-why="The sine of any angle is never more than 1, so 3 times the sine is never more than 3. There is no way to get 6.">The petals are 1.5 long, because the 2 divides 3</li>
+        <li data-correct>The sine is never more than 1, so {m:r} is never more than 5. The 4 inside changes the number of petals, not their length</li>
+        <li data-why="The length of a petal is 5, as the correct statement says, but the number of petals is the 4 inside the sine, which is 4 petals when r is not negative, not 20.">The petals are 5 long, and there are 20 of them</li>
+        <li data-why="Nothing divides the 5. At the tip of each petal the sine is 1, so r reaches 5 times 1, which is 5, not 1.25.">The petals are 1.25 long, because the 4 divides 5</li>
       </ul>
-      <ol class="ladder"><li>What is the biggest value of {m:sin(2theta)}?</li><li>Multiply it by the 3 in front.</li></ol>
-      <div class="solution"><p>{m:sin(2theta)<=1}, so {m:r<=3}, and each petal is 3 long. The 2 inside the sine gives 2 petals.</p></div>
+      <ol class="ladder"><li>What is the biggest value of {m:sin(4theta)}?</li><li>Multiply it by the 5 in front.</li></ol>
+      <div class="solution"><p>{m:sin(4theta)<=1}, so {m:r<=5}, and each petal is 5 long. The 4 inside the sine gives 4 petals.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> the curves {m:r=1+cos(theta)} and {m:r=3cos(theta)} meet only at {m:theta=frac(pi, 3)}, where {m:r=frac(3, 2)}. What went wrong?</p>
+      <p class="qtext"><b>Eve says:</b> the curves {m:r=2+2cos(theta)} and {m:r=6cos(theta)} meet only at {m:theta=frac(pi, 3)}, where {m:r=3}. What went wrong?</p>
       <ul class="options">
         <li data-correct>They also meet at {m:theta=-frac(pi, 3)}, and at the pole, which both curves pass through</li>
-        <li data-why="The value of r is right: the cosine of pi over 3 is one half, and 3 times one half is three halves. The mistake is that Eve stopped too soon.">The value of {m:r} should be 3, not {m:frac(3, 2)}</li>
+        <li data-why="The value of r is right: the cosine of pi over 3 is one half, and 6 times one half is 3. The mistake is that Eve stopped too soon.">The value of {m:r} should be 6, not 3</li>
         <li data-why="The two curves are not the same, and they do meet at pi over 3. The mistake is that there are more meeting points than the one Eve found.">They do not meet at all</li>
       </ul>
       <ol class="ladder"><li>How many angles between {m:-pi} and {m:pi} have {m:cos(theta)=frac(1, 2)}?</li><li>Does each curve pass through the pole? At what angles?</li></ol>
       <div class="solution"><p>{m:cos(theta)=frac(1, 2)} gives both {m:theta=frac(pi, 3)} and {m:theta=-frac(pi, 3)}. The cardioid reaches the pole at {m:theta=pi} and the circle at {m:theta=frac(pi, 2)}, so the pole is a common point as well.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Faye says:</b> the circle {m:x^2+y^2=4y} has polar equation {m:r=4cos(theta)}. What went wrong?</p>
+      <p class="qtext"><b>Faye says:</b> the circle {m:x^2+y^2=10y} has polar equation {m:r=10cos(theta)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:y} becomes {m:r sin(theta)}, not {m:r cos(theta)}. The equation is {m:r=4sin(theta)}</li>
+        <li data-correct>{m:y} becomes {m:r sin(theta)}, not {m:r cos(theta)}. The equation is {m:r=10sin(theta)}</li>
         <li data-why="Replacing x squared plus y squared by r squared is right, and so is dividing by r afterwards. The mistake is in the replacement for y, which is r sin theta.">{m:x^2+y^2} should not become {m:r^2}</li>
-        <li data-why="Dividing by r is allowed here, because the curve r equals 4 sin theta still passes through the pole, so no point is lost. The mistake is using cosine in place of sine.">You cannot divide by {m:r}</li>
+        <li data-why="Dividing by r is allowed here, because the curve r equals 10 sin theta still passes through the pole, so no point is lost. The mistake is using cosine in place of sine.">You cannot divide by {m:r}</li>
       </ul>
-      <ol class="ladder"><li>Which of {m:r cos(theta)} and {m:r sin(theta)} is {m:y}?</li><li>Test {m:r=4cos(theta)} at {m:theta=0}: {m:r=4}. Is that point on the circle {m:x^2+y^2=4y}?</li></ol>
-      <div class="solution"><p>{m:x^2+y^2=4y} becomes {m:r^2=4r sin(theta)}, so {m:r=4sin(theta)}. Faye&rsquo;s {m:r=4cos(theta)} is the circle {m:x^2+y^2=4x}, which has its centre at {m:(2, 0)}.</p></div>
+      <ol class="ladder"><li>Which of {m:r cos(theta)} and {m:r sin(theta)} is {m:y}?</li><li>Test {m:r=10cos(theta)} at {m:theta=0}: {m:r=10}. Is that point on the circle {m:x^2+y^2=10y}?</li></ol>
+      <div class="solution"><p>{m:x^2+y^2=10y} becomes {m:r^2=10r sin(theta)}, so {m:r=10sin(theta)}. Faye&rsquo;s {m:r=10cos(theta)} is the circle {m:x^2+y^2=10x}, which has its centre at {m:(5, 0)}.</p></div>
     </div>
   </div>
 </section>
@@ -1430,12 +1448,12 @@
     </div>
     <div class="q" data-answers="2.159" data-mode="value">
       <p class="qtext">Write the point {m:(-2, 3)} in polar form {m:(r, theta)} with {m:0<=theta<2pi}. Find {m:theta} to 3 decimal places.</p>
-      <ol class="ladder"><li>The point is up and to the left: second quarter.</li><li>The acute angle is {m:arctan(frac(3, 2))=0.983}, and {m:theta=pi-alpha}.</li></ol>
+      <ol class="ladder"><li>The point is up and to the left: second quarter.</li><li>The acute angle is {m:arctan(frac(3, 2))=0.983}, and {m:theta=pi-phi}.</li></ol>
       <ul class="wrong">
         <li data-if="-0.983">That is what the calculator gives for {m:arctan(frac(3, -2))}, an angle in the fourth quarter. The point is in the second quarter, half a turn away: {m:-0.983+pi=2.159}.</li>
         <li data-if="0.983">That is the acute angle only, which points up and to the right. In the second quarter {m:theta=pi-0.983=2.159}.</li>
       </ul>
-      <div class="solution"><p>{m:alpha=arctan(frac(3, 2))=0.983}. Second quarter: {m:theta=pi-0.983=2.159} to 3 decimal places.</p></div>
+      <div class="solution"><p>{m:phi=arctan(frac(3, 2))=0.983}. Second quarter: {m:theta=pi-0.983=2.159} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="-7.794" data-mode="value">
       <p class="qtext">Find the {m:x}-coordinate of the point with polar coordinates {m:(9, frac(7pi, 6))}. Give your answer to 3 decimal places.</p>
@@ -1447,13 +1465,13 @@
       <div class="solution"><p>{m:x=9cos(frac(7pi, 6))=9*(-frac(sqrt(3), 2))=-7.794} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="12" data-mode="value">
-      <p class="qtext">The circle {m:x^2+y^2=12y} has polar equation {m:r=k sin(theta)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Replace {m:x^2+y^2} by {m:r^2} and {m:y} by {m:r sin(theta)}.</li><li>{m:r^2=12r sin(theta)}. Divide by {m:r}.</li></ol>
+      <p class="qtext">The circle {m:x^2+(y-6)^2=36} has polar equation {m:r=k sin(theta)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply out the bracket: {m:x^2+y^2-12y+36=36}, so {m:x^2+y^2=12y}.</li><li>Replace {m:x^2+y^2} by {m:r^2} and {m:y} by {m:r sin(theta)}: {m:r^2=12r sin(theta)}. Divide by {m:r}.</li></ol>
       <ul class="wrong">
         <li data-if="6">6 is the radius of the circle. The polar equation is {m:r=12sin(theta)}, and the 12 is the diameter.</li>
         <li data-if="144">That squares the 12. The equation is {m:r^2=12r sin(theta)}, and dividing by {m:r} gives {m:r=12sin(theta)}.</li>
       </ul>
-      <div class="solution"><p>{m:r^2=12r sin(theta)}, so {m:r=12sin(theta)} and {m:k=12}.</p></div>
+      <div class="solution"><p>{m:x^2+y^2-12y=0}, so {m:x^2+y^2=12y} and {m:r^2=12r sin(theta)}. Then {m:r=12sin(theta)} and {m:k=12}.</p></div>
     </div>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">The curve {m:r=18cos(theta)} is a circle. Find its radius. Type only the number.</p>
@@ -1535,117 +1553,118 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator, in radians, for decimals only when the question asks for them.</p>
     <h3>Question 1 (10 marks)</h3>
-    <div class="q" data-answers="3" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] The curve {m:r=6cos(theta)} is a circle {m:C}. Find its radius. Type only the number.</p>
-      <ol class="ladder"><li>{m:r=2a cos(theta)} is a circle of radius {m:a}.</li><li>{m:2a=6}.</li></ol>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The curve {m:r=16cos(theta)} is a circle {m:C}. Find its radius. Type only the number.</p>
+      <ol class="ladder"><li>{m:r=2a cos(theta)} is a circle of radius {m:a}.</li><li>{m:2a=16}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">6 is the diameter, the distance across the circle along the initial line. The radius is half of it.</li>
+        <li data-if="16">16 is the diameter, the distance across the circle along the initial line. The radius is half of it.</li>
       </ul>
       <div class="solution">
-        <p>{m:r=2a cos(theta)} with {m:2a=6}, so the radius is {m:a=3}.</p>
+        <p>{m:r=2a cos(theta)} with {m:2a=16}, so the radius is {m:a=8}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:2a=6}, or {m:x^2+y^2=6x}</li>
-          <li><b>A1</b> for 3</li>
+          <li><b>M1</b> for {m:2a=16}, or {m:x^2+y^2=16x}</li>
+          <li><b>A1</b> for 8</li>
         </ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Show that the Cartesian equation of {m:C} is {m:(x-3)^2+y^2=9}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Multiply both sides of {m:r=6cos(theta)} by {m:r}.</li><li>Replace {m:r^2} and {m:r cos(theta)}, then complete the square.</li></ol>
+      <p class="qtext"><b>(b)</b> [3 marks] Show that the Cartesian equation of {m:C} is {m:(x-8)^2+y^2=64}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply both sides of {m:r=16cos(theta)} by {m:r}.</li><li>Replace {m:r^2} and {m:r cos(theta)}, then complete the square.</li></ol>
       <div class="solution">
-        <p>{m:r^2=6r cos(theta)}, so {m:x^2+y^2=6x}. Then {m:x^2-6x+9+y^2=9}, so {m:(x-3)^2+y^2=9}.</p>
+        <p>{m:r^2=16r cos(theta)}, so {m:x^2+y^2=16x}. Then {m:x^2-16x+64+y^2=64}, so {m:(x-8)^2+y^2=64}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for multiplying by {m:r}, to get {m:r^2=6r cos(theta)}</li>
-          <li><b>A1</b> for {m:x^2+y^2=6x}</li>
-          <li><b>A1</b> for completing the square to reach {m:(x-3)^2+y^2=9}</li>
+          <li><b>M1</b> for multiplying by {m:r}, to get {m:r^2=16r cos(theta)}</li>
+          <li><b>A1</b> for {m:x^2+y^2=16x}</li>
+          <li><b>A1</b> for completing the square to reach {m:(x-8)^2+y^2=64}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="5.196" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] The circle {m:r=6cos(theta)} meets the line {m:theta=frac(pi, 6)} at the point {m:P}. Find the distance {m:OP} from the pole, to 3 decimal places.</p>
+    <div class="q" data-answers="13.856" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The circle {m:r=16cos(theta)} meets the line {m:theta=frac(pi, 6)} at the point {m:P}. Find the distance {m:OP} from the pole, to 3 decimal places.</p>
       <ol class="ladder"><li>The point is on the circle, with {m:theta=frac(pi, 6)}.</li><li>{m:OP=r}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">That is {m:r} at {m:theta=0}, the far end of the diameter along the initial line. At {m:theta=frac(pi, 6)}, {m:cos(theta)=0.866}.</li>
-        <li data-if="3">That is {m:6sin(frac(pi, 6))}. The circle is {m:r=6cos(theta)}, with a cosine: {m:6cos(frac(pi, 6))=5.196}.</li>
+        <li data-if="16">That is {m:r} at {m:theta=0}, the far end of the diameter along the initial line. At {m:theta=frac(pi, 6)}, {m:cos(theta)=0.866}.</li>
+        <li data-if="8">That is {m:16sin(frac(pi, 6))}. The circle is {m:r=16cos(theta)}, with a cosine: {m:16cos(frac(pi, 6))=13.856}.</li>
       </ul>
       <div class="solution">
-        <p>{m:OP=6cos(frac(pi, 6))=6*frac(sqrt(3), 2)=3sqrt(3)=5.196} to 3 decimal places.</p>
+        <p>{m:OP=16cos(frac(pi, 6))=16*frac(sqrt(3), 2)=8sqrt(3)=13.856} to 3 decimal places.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:6cos(frac(pi, 6))}</li>
-          <li><b>A1</b> for 5.196</li>
+          <li><b>M1</b> for {m:16cos(frac(pi, 6))}</li>
+          <li><b>A1</b> for 13.856</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="4.5" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] The circle {m:r=6cos(theta)} meets the line {m:theta=frac(pi, 6)} at {m:P}. Find the {m:x}-coordinate of {m:P}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>Part (c) gives {m:r} for {m:P}. Then {m:x=r cos(theta)}.</li><li>{m:x=3sqrt(3)*cos(frac(pi, 6))}.</li></ol>
+    <div class="q" data-answers="12" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The circle {m:r=16cos(theta)} meets the line {m:theta=frac(pi, 6)} at {m:P}. Find the {m:x}-coordinate of {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>Part (c) gives {m:r} for {m:P}. Then {m:x=r cos(theta)}.</li><li>{m:x=8sqrt(3)*cos(frac(pi, 6))}.</li></ol>
       <ul class="wrong">
-        <li data-if="5.196">That is {m:r}, the distance {m:OP}. The {m:x}-coordinate is {m:r cos(theta)=5.196*0.866}.</li>
-        <li data-if="2.598">That is {m:r sin(theta)}, the {m:y}-coordinate. The {m:x}-coordinate uses cosine.</li>
+        <li data-if="13.856">That is {m:r}, the distance {m:OP}. The {m:x}-coordinate is {m:r cos(theta)=13.856*0.866}.</li>
+        <li data-if="6.928">That is {m:r sin(theta)}, the {m:y}-coordinate. The {m:x}-coordinate uses cosine.</li>
       </ul>
       <div class="solution">
-        <p>{m:r=6cos(frac(pi, 6))=3sqrt(3)}, so {m:x=3sqrt(3)cos(frac(pi, 6))=3sqrt(3)*frac(sqrt(3), 2)=frac(9, 2)=4.5}.</p>
+        <p>{m:r=16cos(frac(pi, 6))=8sqrt(3)}, so {m:x=8sqrt(3)cos(frac(pi, 6))=8sqrt(3)*frac(sqrt(3), 2)=12}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:r=6cos(frac(pi, 6))}</li>
+          <li><b>M1</b> for {m:r=16cos(frac(pi, 6))}</li>
           <li><b>M1</b> for {m:x=r cos(frac(pi, 6))}</li>
-          <li><b>A1</b> for 4.5</li>
+          <li><b>A1</b> for 12</li>
         </ul>
       </div>
     </div>
     <h3>Question 2 (10 marks)</h3>
-    <div class="q" data-answers="4" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] The curve {m:r=2(1+cos(theta))} is sketched for {m:r>=0}. Find the greatest value of {m:r}. Type only the number.</p>
-      <ol class="ladder"><li>{m:cos(theta)} is at most 1.</li><li>{m:2(1+1)}.</li></ol>
+    <div class="q" data-answers="10" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The curve {m:r=5(1+cos(theta))} is sketched for {m:r>=0}. Find the greatest value of {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>{m:cos(theta)} is at most 1.</li><li>{m:5(1+1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That is {m:r} at {m:theta=frac(pi, 2)}, where {m:cos(theta)=0}. The greatest {m:r} is when {m:cos(theta)=1}: {m:2(1+1)=4}.</li>
+        <li data-if="5">That is {m:r} at {m:theta=frac(pi, 2)}, where {m:cos(theta)=0}. The greatest {m:r} is when {m:cos(theta)=1}: {m:5(1+1)=10}.</li>
       </ul>
       <div class="solution">
-        <p>{m:cos(theta)<=1}, so {m:r<=2(1+1)=4}, reached when {m:theta=0}.</p>
+        <p>{m:cos(theta)<=1}, so {m:r<=5(1+1)=10}, reached when {m:theta=0}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for {m:cos(theta)=1}</li>
-          <li><b>A1</b> for 4</li>
+          <li><b>A1</b> for 10</li>
         </ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Sketch the curve {m:r=2(1+cos(theta))}. Mark the greatest value of {m:r}, and show where the curve meets the pole. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>It is a cardioid. Which way does it point? Where is the cusp?</li><li>{m:r=4} at {m:theta=0} and {m:r=0} at {m:theta=pi}.</li></ol>
+      <p class="qtext"><b>(b)</b> [3 marks] Sketch the curve {m:r=5(1+cos(theta))}. Mark the greatest value of {m:r}, and show where the curve meets the pole. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>It is a cardioid. Which way does it point? Where is the cusp?</li><li>{m:r=10} at {m:theta=0} and {m:r=0} at {m:theta=pi}.</li></ol>
       <div class="solution">
-        <p>The curve is a heart shape, symmetrical about the initial line, reaching {m:(4, 0)} on the right and with a cusp at the pole on the left, where {m:theta=pi}.</p>
+        <p>The curve is a heart shape, symmetrical about the initial line, reaching {m:(10, 0)} on the right and with a cusp at the pole on the left, where {m:theta=pi}.</p>
         <ul class="markscheme">
           <li><b>B1</b> for a closed curve symmetrical about the initial line</li>
-          <li><b>B1</b> for the greatest {m:r=4}, marked on the initial line at {m:(4, 0)}</li>
+          <li><b>B1</b> for the greatest {m:r=10}, marked on the initial line at {m:(10, 0)}</li>
           <li><b>B1</b> for a cusp at the pole, on the left, where {m:theta=pi}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="3" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] The curves {m:r=2(1+cos(theta))} and {m:r=3} meet at a point with {m:0<theta<pi}. Then {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Equate: {m:2(1+cos(theta))=3}.</li><li>{m:cos(theta)=frac(1, 2)}.</li></ol>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The curves {m:r=5(1+cos(theta))} and {m:r=5} meet at a point with {m:0<theta<pi}. Then {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Equate: {m:5(1+cos(theta))=5}.</li><li>{m:1+cos(theta)=1}, so {m:cos(theta)=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">{m:frac(pi, 6)} has {m:cos=frac(sqrt(3), 2)}, which gives {m:r=2(1+0.866)=3.73}, not 3. We need {m:cos(theta)=frac(1, 2)}, which is {m:theta=frac(pi, 3)}.</li>
+        <li data-if="3">That is {m:theta=frac(pi, 3)}, where {m:cos(theta)=frac(1, 2)} and {m:r=5(1+frac(1, 2))=7.5}, not 5. We need {m:cos(theta)=0}, which is {m:theta=frac(pi, 2)}.</li>
+        <li data-if="1">That is {m:theta=pi}, where {m:cos(theta)=-1} and {m:r=0}: the pole, not the circle. We need {m:cos(theta)=0}, which is {m:theta=frac(pi, 2)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:2(1+cos(theta))=3} gives {m:cos(theta)=frac(1, 2)}, so {m:theta=frac(pi, 3)} and {m:k=3}.</p>
+        <p>{m:5(1+cos(theta))=5} gives {m:cos(theta)=0}, so {m:theta=frac(pi, 2)} and {m:k=2}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:2(1+cos(theta))=3}, so {m:cos(theta)=frac(1, 2)}</li>
-          <li><b>A1</b> for {m:k=3}</li>
+          <li><b>M1</b> for {m:5(1+cos(theta))=5}, so {m:cos(theta)=0}</li>
+          <li><b>A1</b> for {m:k=2}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="5.196" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] The points {m:A} and {m:B} on the curve {m:r=2(1+cos(theta))} have {m:theta=frac(pi, 3)} and {m:theta=-frac(pi, 3)}. Find the distance {m:AB}. Give your answer to 3 decimal places.</p>
+    <div class="q" data-answers="12.990" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The points {m:A} and {m:B} on the curve {m:r=5(1+cos(theta))} have {m:theta=frac(pi, 3)} and {m:theta=-frac(pi, 3)}. Find the distance {m:AB}. Give your answer to 3 decimal places.</p>
       <ol class="ladder"><li>Find {m:r} at each angle. What is the angle between the two lines from the pole?</li><li>Use the cosine rule, or split the triangle in half.</li></ol>
       <ul class="wrong">
-        <li data-if="6">That adds the two distances from the pole, 3 and 3. That works only if the pole is between the points. Here the angle at the pole is {m:frac(2pi, 3)}, so use the cosine rule.</li>
-        <li data-if="3">That is {m:r}, the distance from the pole to each point. {m:AB} is the distance between the two points, which is longer.</li>
+        <li data-if="15">That adds the two distances from the pole, 7.5 and 7.5. That works only if the pole is between the points. Here the angle at the pole is {m:frac(2pi, 3)}, so use the cosine rule.</li>
+        <li data-if="7.5">That is {m:r}, the distance from the pole to each point. {m:AB} is the distance between the two points, which is longer.</li>
       </ul>
       <div class="solution">
-        <p>Both points have {m:r=2(1+frac(1, 2))=3}. The angle between the lines from the pole is {m:frac(2pi, 3)}. {m:AB^2=3^2+3^2-2*3*3*cos(frac(2pi, 3))=18+9=27}, so {m:AB=3sqrt(3)=5.196} to 3 decimal places.</p>
+        <p>Both points have {m:r=5(1+frac(1, 2))=7.5}. The angle between the lines from the pole is {m:frac(2pi, 3)}. {m:AB^2=7.5^2+7.5^2-2*7.5*7.5*cos(frac(2pi, 3))} {m:=112.5+56.25=168.75}, so {m:AB=7.5sqrt(3)=12.990} to 3 decimal places.</p>
         <ul class="markscheme">
-          <li><b>B1</b> for {m:r=3} at both points</li>
+          <li><b>B1</b> for {m:r=7.5} at both points</li>
           <li><b>M1</b> for the cosine rule with the angle {m:frac(2pi, 3)}</li>
-          <li><b>A1</b> for 5.196</li>
+          <li><b>A1</b> for 12.990</li>
         </ul>
       </div>
     </div>
@@ -1691,19 +1710,19 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="6" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] The curve {m:r=7sin(3theta)} is the curve {m:r=7cos(3theta)} turned anticlockwise through {m:frac(pi, k)} about the pole. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Turning anticlockwise through {m:alpha} replaces {m:theta} by {m:theta-alpha}.</li><li>{m:cos(3theta-3alpha)=sin(3theta)} when {m:3alpha=frac(pi, 2)}.</li></ol>
+    <div class="q" data-answers="4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The curve {m:r=7sin(2theta)} is the curve {m:r=7cos(2theta)} turned anticlockwise through {m:frac(pi, k)} about the pole. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Turning anticlockwise through {m:alpha} replaces {m:theta} by {m:theta-alpha}.</li><li>{m:cos(2theta-2alpha)=sin(2theta)} when {m:2alpha=frac(pi, 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That uses {m:alpha=frac(pi, 2)}, but the angle inside the cosine is {m:3(theta-alpha)}, so {m:3alpha=frac(pi, 2)} and {m:alpha=frac(pi, 6)}.</li>
-        <li data-if="3">That uses {m:3alpha=pi}, which gives {m:cos(3theta-pi)=-cos(3theta)}, not {m:sin(3theta)}. Use {m:3alpha=frac(pi, 2)}, so {m:alpha=frac(pi, 6)}.</li>
+        <li data-if="2">That uses {m:alpha=frac(pi, 2)}, but the angle inside the cosine is {m:2(theta-alpha)}, so {m:2alpha=frac(pi, 2)} and {m:alpha=frac(pi, 4)}.</li>
+        <li data-if="8">That halves the angle twice: {m:alpha=frac(pi, 8)} gives {m:2alpha=frac(pi, 4)}, and {m:cos(2theta-frac(pi, 4))} is not {m:sin(2theta)}. Use {m:2alpha=frac(pi, 2)}, so {m:alpha=frac(pi, 4)}.</li>
       </ul>
       <div class="solution">
-        <p>Turning through {m:alpha} gives {m:r=7cos(3(theta-alpha))=7cos(3theta-3alpha)}. Since {m:cos(3theta-frac(pi, 2))=sin(3theta)}, {m:3alpha=frac(pi, 2)}, so {m:alpha=frac(pi, 6)} and {m:k=6}.</p>
+        <p>Turning through {m:alpha} gives {m:r=7cos(2(theta-alpha))=7cos(2theta-2alpha)}. Since {m:cos(2theta-frac(pi, 2))=sin(2theta)}, {m:2alpha=frac(pi, 2)}, so {m:alpha=frac(pi, 4)} and {m:k=4}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for replacing {m:theta} by {m:theta-alpha}</li>
-          <li><b>M1</b> for {m:3alpha=frac(pi, 2)}, using {m:cos(3theta-frac(pi, 2))=sin(3theta)}</li>
-          <li><b>A1</b> for {m:k=6}</li>
+          <li><b>M1</b> for {m:2alpha=frac(pi, 2)}, using {m:cos(2theta-frac(pi, 2))=sin(2theta)}</li>
+          <li><b>A1</b> for {m:k=4}</li>
         </ul>
       </div>
     </div>
@@ -1752,13 +1771,13 @@
     </div>
     <div class="q" data-answers="6" data-mode="value" data-marks="3">
       <p class="qtext"><b>(d)</b> [3 marks] The circle {m:r=6sin(theta)} meets the line {m:L} at {m:B} and at one other point {m:Q}, with {m:0<theta<pi}. At {m:Q}, {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>At a point on both curves, put {m:r=6sin(theta)} into {m:r cos(theta-frac(pi, 6))=3}, and expand the cosine.</li><li>Write the 3 on the right as {m:3sin^2(theta)+3cos^2(theta)}. The equation then factorises.</li></ol>
+      <ol class="ladder"><li>At a point on both curves, put {m:r=6sin(theta)} into {m:r cos(theta-frac(pi, 6))=3}, and expand the cosine.</li><li>Take {m:3sin^2(theta)} from both sides: {m:3-3sin^2(theta)=3cos^2(theta)}. The equation then factorises.</li></ol>
       <ul class="wrong">
         <li data-if="2">That is {m:theta=frac(pi, 2)}, the point {m:B}, which the question has already given you. The other point has {m:tan(theta)=frac(1, sqrt(3))}.</li>
         <li data-if="3">That is {m:theta=frac(pi, 3)}, which comes from {m:6cos(theta)=3}. The circle is {m:r=6sin(theta)}, with a sine, and it has {m:r=3} at {m:theta=frac(pi, 6)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:6sin(theta)cos(theta-frac(pi, 6))=3} gives {m:3sqrt(3)sin(theta)cos(theta)+3sin^2(theta)} {m:=3sin^2(theta)+3cos^2(theta)}. So {m:3cos(theta)(sqrt(3)sin(theta)-cos(theta))=0}. {m:cos(theta)=0} gives {m:theta=frac(pi, 2)}, which is {m:B}. {m:sqrt(3)sin(theta)=cos(theta)} gives {m:tan(theta)=frac(1, sqrt(3))}, so {m:theta=frac(pi, 6)} and {m:k=6}.</p>
+        <p>{m:6sin(theta)cos(theta-frac(pi, 6))=3} gives {m:3sqrt(3)sin(theta)cos(theta)+3sin^2(theta)=3}. Taking {m:3sin^2(theta)} from both sides, {m:3sqrt(3)sin(theta)cos(theta)=3-3sin^2(theta)=3cos^2(theta)}. So {m:3cos(theta)(sqrt(3)sin(theta)-cos(theta))=0}. {m:cos(theta)=0} gives {m:theta=frac(pi, 2)}, which is {m:B}. {m:sqrt(3)sin(theta)=cos(theta)} gives {m:tan(theta)=frac(1, sqrt(3))}, so {m:theta=frac(pi, 6)} and {m:k=6}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for putting {m:r=6sin(theta)} into the equation of {m:L} and expanding the cosine</li>
           <li><b>M1</b> for reaching {m:cos(theta)(sqrt(3)sin(theta)-cos(theta))=0}, or {m:tan(theta)=frac(1, sqrt(3))}, and rejecting {m:theta=frac(pi, 2)}</li>
@@ -1777,6 +1796,7 @@
       <li><b>Why {m:tan(theta)=frac(y, x)} needs a check.</b> The points {m:(-3, 4)} and {m:(3, -4)} point in opposite directions, but both have {m:frac(y, x)=-frac(4, 3)}, so the tangent cannot tell them apart. The calculator always gives an angle between {m:-frac(pi, 2)} and {m:frac(pi, 2)}, so look at the signs of {m:x} and {m:y} to see which quarter you want.</li>
       <li><b>Why multiplying by {m:r} helps.</b> It turns {m:r cos(theta)} into {m:x}, and {m:r^2} into {m:x^2+y^2}. Multiplying by {m:r} can add the pole as an extra point, because {m:r=0} fits any equation with {m:r} as a factor. For {m:r=2a cos(theta)} the pole is on the curve already, at {m:theta=frac(pi, 2)}, so nothing changes.</li>
       <li><b>Why {m:r=2a cos(theta)} is a circle.</b> Let {m:A=(2a, 0)} and let {m:P=(r, theta)}. If the angle {m:OPA} is a right angle, then in the right-angled triangle {m:OPA} the side {m:OP} next to the angle {m:theta} is {m:OA cos(theta)=2a cos(theta)}. A right angle at {m:P} is exactly the property of the points {m:P} on the circle with diameter {m:OA}.</li>
+      <li><b>Why the tangent at the pole is along that half-line.</b> As {m:theta} comes up to an angle {m:alpha} where {m:r=0}, the points of the curve lie on half-lines closer and closer to {m:theta=alpha}, and closer and closer to the pole. So the curve runs into the pole along that half-line, and the line through the pole in that direction is the tangent there.</li>
       <li><b>Why a cardioid has a cusp.</b> As {m:theta} comes up to {m:pi} from below, {m:r} shrinks steadily to 0, and the curve runs into the pole along the direction {m:theta=pi}. From the other side the lower half does the same, so the two halves meet head-on at the pole, in a point, with the line {m:theta=pi} as the tangent.</li>
       <li><b>Why a rose has {m:n} petals.</b> {m:cos(n theta)} goes through {m:n} complete cycles as {m:theta} goes once round. Each cycle has one stretch where it is positive, and that stretch is a petal.</li>
       <li><b>Why the equation of two curves misses the pole.</b> At the pole {m:r=0}, but the angle is not fixed. Two curves may reach the pole at different angles, so there is no single {m:theta} with {m:f(theta)=g(theta)=0}, yet both pass through the same point.</li>
@@ -1806,9 +1826,9 @@
       <li><label><input type="checkbox"> describe a point by its distance {m:r} and angle {m:theta}, and convert between polar and Cartesian coordinates, placing the angle in the right quarter</label></li>
       <li><label><input type="checkbox"> find the distance between two points given in polar form</label></li>
       <li><label><input type="checkbox"> convert an equation between Cartesian and polar form, using {m:x=r cos(theta)}, {m:y=r sin(theta)} and {m:r^2=x^2+y^2}</label></li>
-      <li><label><input type="checkbox"> recognise {m:r=a}, {m:theta=alpha}, {m:r=2a cos(theta)} and {m:r cos(theta-alpha)=p} as circles and lines</label></li>
+      <li><label><input type="checkbox"> recognise {m:r=a}, {m:theta=alpha}, {m:r=2a cos(theta)} and {m:r cos(theta-alpha)=h} as circles and lines</label></li>
       <li><label><input type="checkbox"> sketch a cardioid, a limacon, a rose and a spiral for {m:r>=0}, using symmetry, the greatest {m:r} and the angles where {m:r=0}</label></li>
-      <li><label><input type="checkbox"> turn or stretch a polar curve by changing {m:theta} to {m:theta-alpha} or by writing {m:r=k f(theta)}</label></li>
+      <li><label><input type="checkbox"> turn or stretch a polar curve by changing {m:theta} to {m:theta-alpha} or by writing {m:r=s f(theta)}</label></li>
       <li><label><input type="checkbox"> find where two polar curves meet, including at the pole, and the tangents at the pole</label></li>
       <li><label><input type="checkbox"> [Extra] find where the tangent to a polar curve is parallel or perpendicular to the initial line, using {m:frac(d, d theta)(r sin(theta))=0} and {m:frac(d, d theta)(r cos(theta))=0}</label></li>
       <li><label><input type="checkbox"> work back from a picture or a description to the equation of the curve</label></li>

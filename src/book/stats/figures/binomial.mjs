@@ -49,7 +49,7 @@ export const FIGURES = {
   'binomial-ten-trials': () => bars(10, 0.4, {
     id: 'binomial-ten-trials',
     title: 'A bar chart of the binomial distribution with 10 trials and probability 0.4',
-    descStart: 'Eleven thin bars, one for each number of successes from 0 to 10, with P(X = x) on the vertical axis. The bars rise to the tallest at x = 4 and fall away on both sides, more slowly to the right.',
+    descStart: 'Eleven thin bars, one for each number of successes from 0 to 10, with P(X = x) on the vertical axis. The bars rise to the tallest at x = 4 and fall away on both sides, with a longer tail to the right.',
   }),
 
   // ---- mixed review question: which p? (the title and description give the heights, never p) ----

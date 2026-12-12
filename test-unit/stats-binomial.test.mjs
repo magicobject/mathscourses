@@ -144,13 +144,13 @@ const TYPED = [
   { find: 'Work out {m:1-0.8721}', value: () => 1 - 0.8721, wrongs: {} },
   // lesson 1
   { find: 'grows with probability 0.8, independently', value: () => 1 - 0.8, wrongs: { 0.8: () => 0.8, 24: () => 24 } },
-  { find: 'rolls that score more than 4', value: () => 2 / 6, wrongs: { 0.3333: () => 1 / 3, 0.333: () => 1 / 3, 0.33: () => 1 / 3, '1/2': () => 3 / 6, '1/6': () => 1 / 6 } },
+  { find: 'rolls that score more than 4', value: () => 2 / 6, wrongs: { '2/6': () => 2 / 6, 0.3333: () => 1 / 3, 0.333: () => 1 / 3, 0.33: () => 1 / 3, '1/2': () => 3 / 6, '1/6': () => 1 / 6 } },
   // lesson 2: P(X = x)
   { find: 'B(6, 0.3)}. Use the formula', dist: [6, 0.3], value: (b) => b.eq(2), wrongs: { 0.0216: () => 0.3 ** 2 * 0.7 ** 4, 0.0595: () => choose(6, 2) * 0.3 ** 4 * 0.7 ** 2 } },
   { find: 'B(10, 0.25)}. Find {m:P(X=3)}', dist: [10, 0.25], value: (b) => b.eq(3), wrongs: { 0.0021: () => 0.25 ** 3 * 0.75 ** 7, 0.0031: () => choose(10, 3) * 0.25 ** 7 * 0.75 ** 3 } },
   { find: 'B(12, 0.6)}. Find the probability that every trial', dist: [12, 0.6], value: (b) => b.eq(12), wrongs: { 0.0022: (b) => b.eq(12), 0.0000168: (b) => b.eq(0) } },
   { find: 'B(11, 0.15)}. Find the probability of no successes', dist: [11, 0.15], value: (b) => b.eq(0), wrongs: { 0.3248: (b) => b.eq(1) } },
-  { find: 'A fair dice is rolled 6 times', dist: [6, 1 / 6], value: (b) => b.eq(2), wrongs: { 0.0134: () => (1 / 6) ** 2 * (5 / 6) ** 4 } },
+  { find: 'A fair dice is rolled 8 times', dist: [8, 1 / 6], value: (b) => b.eq(2), wrongs: { 0.0093: () => (1 / 6) ** 2 * (5 / 6) ** 6 } },
   { find: 'B(9, 0.45)}. Find {m:P(X=5)}', dist: [9, 0.45], value: (b) => b.eq(5), wrongs: { 0.0017: () => 0.45 ** 5 * 0.55 ** 4, 0.26: () => choose(9, 5) * 0.45 ** 4 * 0.55 ** 5 } },
   // lesson 3: at most, less than
   { find: 'B(14, 0.35)}. Find {m:P(X<=5)}', dist: [14, 0.35], value: (b) => b.le(5), wrongs: { 0.2178: (b) => b.eq(5), 0.4227: (b) => b.le(4) } },
@@ -160,18 +160,18 @@ const TYPED = [
   { find: 'B(16, 0.65)}. Find the probability that {m:X} is at most 12', dist: [16, 0.65], value: (b) => b.le(12), wrongs: { 0.7108: (b) => b.le(11) } },
   { find: '40 light bulbs are tested', dist: [40, 0.04], value: (b) => b.le(2), wrongs: { 0.521: (b) => b.le(1), 0.2646: (b) => b.eq(2) } },
   // lesson 4: at least, more than
-  { find: 'B(20, 0.3)}. Find {m:P(X>=8)}', dist: [20, 0.3], value: (b) => b.ge(8), route: (b) => b.geRoute(8), wrongs: { 0.1133: (b) => b.ge(9), 0.7723: (b) => b.le(7) } },
+  { find: 'B(20, 0.3)}. Find {m:P(X>=6)}', dist: [20, 0.3], value: (b) => b.ge(6), route: (b) => b.geRoute(6), wrongs: { 0.392: (b) => b.ge(7), 0.4164: (b) => b.le(5) } },
   { find: 'B(12, 0.7)}. Find {m:P(X>9)}', dist: [12, 0.7], value: (b) => b.ge(10), route: (b) => b.geRoute(10), wrongs: { 0.4925: (b) => b.ge(9), 0.7472: (b) => b.le(9) } },
   { find: 'B(35, 0.15)}. Find the probability of at least one', dist: [35, 0.15], value: (b) => b.ge(1), route: (b) => b.geRoute(1), wrongs: { 0.0034: (b) => b.eq(0) } },
   { find: 'B(22, 0.5)}. Find {m:P(X>=15)}', dist: [22, 0.5], value: (b) => b.ge(15), route: (b) => b.geRoute(15), wrongs: { 0.0262: (b) => b.ge(16), 0.9331: (b) => b.le(14) } },
-  { find: 'each parcel it sends is late with probability 0.08', dist: [50, 0.08], value: (b) => b.ge(6), route: (b) => b.geRoute(6), wrongs: { 0.371: (b) => b.ge(5), 0.7919: (b) => b.le(5) } },
+  { find: 'Each scratch card in a large batch', dist: [50, 0.08], value: (b) => b.ge(6), route: (b) => b.geRoute(6), wrongs: { 0.371: (b) => b.ge(5), 0.7919: (b) => b.le(5) } },
   { find: 'B(10, 0.85)}. Find {m:P(X>=9)}', dist: [10, 0.85], value: (b) => b.ge(9), route: (b) => b.geRoute(9), wrongs: { 0.1969: (b) => b.ge(10), 0.3474: (b) => b.eq(9) } },
   // lesson 5: between
   { find: 'B(15, 0.5)}. Find {m:P(5<=X<=9)}', dist: [15, 0.5], value: (b) => b.between(5, 9), route: (b) => b.betweenRoute(5, 9), wrongs: { 0.6982: (b) => b.between(6, 9) } },
   { find: 'B(28, 0.25)}. Find {m:P(4<X<=10)}', dist: [28, 0.25], value: (b) => b.between(5, 10), route: (b) => b.betweenRoute(5, 10), wrongs: { 0.877: (b) => b.between(4, 10) } },
   { find: 'B(40, 0.3)}. Find {m:P(10<=X<15)}', dist: [40, 0.3], value: (b) => b.between(10, 14), route: (b) => b.betweenRoute(10, 14), wrongs: { 0.6889: (b) => b.between(10, 15) } },
   { find: 'B(19, 0.6)}. Find {m:P(8<X<=13)}', dist: [19, 0.6], value: (b) => b.between(9, 13), route: (b) => b.betweenRoute(9, 13), wrongs: { 0.8018: (b) => b.between(8, 13) } },
-  { find: 'each of 60 seedlings is damaged by frost', dist: [60, 0.12], value: (b) => b.between(5, 10), route: (b) => b.betweenRoute(5, 10), wrongs: { 0.6416: (b) => b.between(6, 10) } },
+  { find: 'each of 60 customers pays in cash', dist: [60, 0.12], value: (b) => b.between(5, 10), route: (b) => b.betweenRoute(5, 10), wrongs: { 0.6416: (b) => b.between(6, 10) } },
   // lesson 6: the mean
   { find: 'B(45, 0.4)}. Find the mean', dist: [45, 0.4], value: (b) => b.mean, wrongs: { 112.5: () => 45 / 0.4 } },
   { find: 'B(26, 0.35)}. Find the mean', dist: [26, 0.35], value: (b) => b.mean, wrongs: { 9: (b) => Math.round(b.mean) } },
@@ -187,7 +187,7 @@ const TYPED = [
   { find: 'A fair coin is flipped {m:n} times', value: () => smallestN((n) => 0.5 ** n <= 1 / 64), wrongs: { 32: () => 64 / 2 } },
   // mixed review
   { find: 'B(13, 0.2)}. Find {m:P(X=3)}', dist: [13, 0.2], value: (b) => b.eq(3), wrongs: { 0.0009: () => 0.2 ** 3 * 0.8 ** 10 } },
-  { find: 'B(21, 0.65)}. Find {m:P(X>=15)}', dist: [21, 0.65], value: (b) => b.ge(15), route: (b) => b.geRoute(15), wrongs: { 0.2009: (b) => b.ge(16), 0.6433: (b) => b.le(14) } },
+  { find: 'B(21, 0.65)}. Find the probability that {m:X} is at least 16', dist: [21, 0.65], value: (b) => b.ge(16), route: (b) => b.geRoute(16), wrongs: { 0.0924: (b) => b.ge(17), 0.7991: (b) => b.le(15) } },
   { find: 'B(17, 0.3)}. Find {m:P(2<X<6)}', dist: [17, 0.3], value: (b) => b.between(3, 5), route: (b) => b.betweenRoute(3, 5), wrongs: { 0.6978: (b) => b.between(3, 6), 0.3949: (b) => b.between(4, 5) } },
   { find: 'each of 80 emails is spam', dist: [80, 0.05], value: (b) => b.mean, wrongs: { 1600: () => 80 / 0.05 } },
   { find: 'B(26, 0.15)}. Find the probability that {m:X} is fewer than 4', dist: [26, 0.15], value: (b) => b.le(3), wrongs: { 0.6505: (b) => b.le(4) } },
@@ -196,9 +196,9 @@ const TYPED = [
   // exam style
   { find: 'exactly 18 seeds grow', dist: [20, 0.85], value: (b) => b.eq(18), wrongs: { 0.0012: () => 0.85 ** 18 * 0.15 ** 2 } },
   { find: 'at least 17 seeds grow', dist: [20, 0.85], value: (b) => b.ge(17), route: (b) => b.geRoute(17), wrongs: { 0.4049: (b) => b.ge(18), 0.3523: (b) => b.le(16) } },
-  { find: '[1 mark] Find the mean of {m:X}', dist: [16, 0.2], value: (b) => b.mean, wrongs: { 3: (b) => Math.floor(b.mean), 80: () => 16 * 5 } },
-  { find: 'more right answers than the mean', dist: [16, 0.2], value: (b) => b.ge(4), route: (b) => b.geRoute(4), wrongs: { 0.2018: (b) => b.ge(5), 0.5981: (b) => b.le(3) } },
-  { find: 'between 2 and 6 right answers', dist: [16, 0.2], value: (b) => b.between(2, 6), route: (b) => b.betweenRoute(2, 6), wrongs: { 0.6215: (b) => b.between(3, 6) } },
+  { find: '[1 mark] Find the mean of {m:X}', dist: [16, 0.2], value: (b) => b.mean, wrongs: { 3: (b) => Math.floor(b.mean), 80: () => 16 / 0.2 } },
+  { find: 'more golds than the mean', dist: [16, 0.2], value: (b) => b.ge(4), route: (b) => b.geRoute(4), wrongs: { 0.2018: (b) => b.ge(5), 0.5981: (b) => b.le(3) } },
+  { find: 'between 2 and 6 golds', dist: [16, 0.2], value: (b) => b.between(2, 6), route: (b) => b.betweenRoute(2, 6), wrongs: { 0.6215: (b) => b.between(3, 6) } },
   { find: 'A pack holds 25 parts', dist: [25, 0.06], value: (b) => b.eq(0), wrongs: { 0.7871: (b) => b.ge(1) } },
   { find: 'smallest number of parts in a pack', dist: [23, 0.06], ns: [22], value: () => smallestN((n) => 1 - 0.94 ** n > 0.75), wrongs: { 22: () => smallestN((n) => 1 - 0.94 ** n > 0.75) - 1 } },
   { find: 'mean number of adults in the sample', dist: [32, 0.35], value: (b) => b.mean, wrongs: { 11: (b) => Math.floor(b.mean) } },
@@ -233,6 +233,11 @@ test('every key is the answer worked out here, written to exactly the accuracy i
     if (distanceFromBoundary(truth, accuracy) <= 1e-6) problems.push(`${entry.find}: ${truth} is within 1e-6 of a rounding boundary`);
   }
   assert.deepEqual(problems, []);
+});
+
+test('every typed question states its accuracy, exact and whole-number answers included', () => {
+  const silent = typed.filter((question) => !/to \d (decimal places|significant figures)|exactly|as a whole number|simplest form/.test(question.text));
+  assert.deepEqual(silent.map((question) => plain(question.text).slice(0, 70)), []);
 });
 
 test('every probability answer states its accuracy, and every key that is not exact comes from a binomial model', () => {
@@ -280,7 +285,16 @@ test('every accepted answer is accepted by the checker, and every typed answer i
   const rejected = [];
   for (const question of typed) for (const key of question.keys) if (!matches(key, question.keys, question.mode)) rejected.push(`[${question.mode}] ${key}`);
   assert.deepEqual(rejected, []);
-  assert.deepEqual(typed.filter((question) => question.mode !== 'value').map((question) => question.mode), []);
+  // a question that asks for the simplest form is checked in exact mode, so 2/6 is not marked right for 1/3; every other
+  // typed answer is a value
+  const simplest = typed.filter((question) => /simplest form/.test(question.text));
+  assert.ok(simplest.length >= 1);
+  for (const question of simplest) {
+    assert.equal(question.mode, 'exact', plain(question.text).slice(0, 60));
+    assert.ok(question.wrongs.some((wrong) => /^\d+\/\d+$/.test(wrong.value) && wrong.value !== question.keys[0]), 'it has a not-simplest-form wrong answer');
+  }
+  assert.deepEqual(typed.filter((question) => !simplest.includes(question) && question.mode !== 'value').map((question) => question.mode), []);
+  assert.ok(!matches('2/6', ['1/3'], 'exact'));
   // a rounded key refuses a value rounded to a different accuracy (close() is equality, not "about")
   const key = findQuestion('B(6, 0.3)}. Use the formula', typed).keys;
   assert.ok(matches('0.3241', key, 'value'));
@@ -348,8 +362,8 @@ const findWorked = (fragment) => {
 
 // [a piece of the example, [n, p], other n it shows, other values it shows, the answers its blanks expect]
 const EXAMPLES = [
-  ['A quiz has 15 questions', [15, 0.25], [], [], [15, 1 / 4]],
-  ['B(8, 0.35)}. Find {m:P(X=3)}', [8, 0.35], [], [], []],
+  ['A quiz has 15 questions', [15, 0.75], [], [], [3 / 4, 16]],
+  ['B(8, 0.35)}. Find {m:P(X=3)}', [8, 0.35], [], [choose(8, 3) * 0.35 ** 3], []], // 56 x 0.042875 = 2.401, the first of two multiplications
   ['B(9, 0.15)}. Find {m:P(X=0)}', [9, 0.15], [], [], []],
   ['B(7, 0.4)}. Use the formula', [7, 0.4], [], [], () => [choose(7, 2), 0.6 ** 5, round(binomial(7, 0.4).eq(2), 4)]],
   ['B(15, 0.3)}. Find {m:P(X<=4)}', [15, 0.3], [], [], []],
@@ -357,10 +371,10 @@ const EXAMPLES = [
   ['B(12, 0.25)}. Find {m:P(X<3)}', [12, 0.25], [], [], () => [2, round(binomial(12, 0.25).le(2), 4)]],
   ['B(25, 0.2)}. Find {m:P(X>=8)}', [25, 0.2], [], [], []],
   ['B(16, 0.15)}. Find {m:P(X>3)}', [16, 0.15], [], [], []],
-  ['B(18, 0.4)}. Find {m:P(X>=9)}', [18, 0.4], [], [], () => [8, round(binomial(18, 0.4).ge(9), 4)]],
+  ['B(18, 0.4)}. Find {m:P(X>=10)}', [18, 0.4], [], [], () => [9, round(binomial(18, 0.4).ge(10), 4)]],
   ['B(30, 0.35)}. Find {m:P(8<=X<=12)}', [30, 0.35], [], [binomial(30, 0.35).between(8, 12)], []],
   ['B(20, 0.25)}. Find {m:P(3<X<9)}', [20, 0.25], [], [binomial(20, 0.25).between(4, 8)], []],
-  ['B(24, 0.45)}. Find {m:P(8<=X<=13)}', [24, 0.45], [], [binomial(24, 0.45).between(8, 13)], () => [7, round(binomial(24, 0.45).between(8, 13), 4)]],
+  ['B(24, 0.45)}. Find {m:P(9<=X<=14)}', [24, 0.45], [], [binomial(24, 0.45).between(9, 14)], () => [8, round(binomial(24, 0.45).between(9, 14), 4)]],
   ['B(10, 0.4)}. Find the mean', [10, 0.4], [], [], []],
   ['the mean of {m:X} is 4.8', [16, 0.3], [], [4.8 / 0.3], []],
   ['B(36, 0.25)}. Find the mean', [36, 0.25], [], [], () => [36 * 0.25, round(binomial(36, 0.25).le(9), 4)]],
@@ -377,7 +391,7 @@ test('every probability shown in a worked or faded example is worked out here, a
     const values = [...[n, ...otherNs].flatMap((size) => explainedBy(size, p)), ...also];
     for (const shown of longDecimalsIn(block)) if (!values.some((value) => showsValue(shown, value))) unexplained.push(`${fragment}: ${shown}`);
     const expected = typeof blanks === 'function' ? blanks() : blanks;
-    const onPage = [...block.matchAll(/<span class="blank" data-answers="([^"]+)">/g)].map((found) => found[1]);
+    const onPage = [...block.matchAll(/<span class="blank" data-answers="([^"]+)">/g)].map((found) => found[1].split(';')[0]);
     assert.equal(onPage.length, expected.length, `${fragment}: ${onPage.length} blanks`);
     onPage.forEach((answer, i) => assert.ok(showsValue(answer, expected[i]) && decimalsIn(answer) <= 5, `${fragment}: blank ${i + 1} is ${answer}, expected ${expected[i]}`));
   }
@@ -411,6 +425,9 @@ test('the numbers in the lesson text are right', () => {
   exactly(five.eq(3), 0.2304);
   for (const shown of ['0.07776+0.2592=0.33696', '1-P(X<=1)=1-0.33696=0.66304', 'P(X<=3)-P(X<=1)=0.91296-0.33696=0.576', 'P(X=2)+P(X=3)=0.3456+0.2304=0.576']) assert.ok(page.includes(shown), shown);
   // lesson 6: the means quoted in the text
+  exactly(binomial(5, 0.4).eq(5), 0.01024);
+  exactly(1 - 0.8 ** 3, 0.488);
+  for (const shown of ['{m:P(X=5)=0.4^5=0.01024}', '{m:1-0.8^3=1-0.512=0.488}', 'upper value 1 shows 0.33696']) assert.ok(page.includes(shown), shown);
   exactly(30 * 0.2, 6);
   exactly(12 * 0.35, 4.2);
   assert.ok(page.includes('{m:30*0.2=6}') && page.includes('{m:12*0.35=4.2}'));
@@ -443,16 +460,17 @@ test('the formula question has one right option, equal to P(X = 3) worked out he
 
 test('the "which is equal to" options are tested on a real distribution: only the right one is equal', () => {
   const b = binomial(20, 0.3);
-  const [lessThanSeven, atLeastFour, fourToEight] = [b.le(6), b.ge(4), b.between(4, 8)];
+  const thirty = binomial(30, 0.45);
+  const [lessThanSeven, atLeastFourteen, sixToEleven] = [b.le(6), thirty.ge(14), b.between(6, 11)];
   // P(X < 7): at most 6 (right), at most 7, 1 - at most 6
   assert.deepEqual([b.le(6), b.le(7), 1 - b.le(6)].map((v) => Math.abs(v - lessThanSeven) < 1e-12), [true, false, false]);
   assert.match(rightOption('Which of these is equal to {m:P(X<7)}'), /at most 6/);
-  // at least 4: 1 - at most 3 (right), 1 - at most 4, at most 3
-  assert.deepEqual([1 - b.le(3), 1 - b.le(4), b.le(3)].map((v) => Math.abs(v - atLeastFour) < 1e-12), [true, false, false]);
-  assert.match(rightOption('the probability that {m:X} is at least 4'), /One minus the probability that X is at most 3/);
-  // P(4 <= X <= 8): at most 8 - at most 3 (right), at most 8 - at most 4, at most 3 - at most 8
-  assert.deepEqual([b.le(8) - b.le(3), b.le(8) - b.le(4), b.le(3) - b.le(8)].map((v) => Math.abs(v - fourToEight) < 1e-12), [true, false, false]);
-  assert.match(rightOption('Which of these is equal to {m:P(4<=X<=8)}'), /at most 8, minus the probability that X is at most 3/);
+  // at least 14 (30 trials): 1 - at most 13 (right), 1 - at most 14, at most 13
+  assert.deepEqual([1 - thirty.le(13), 1 - thirty.le(14), thirty.le(13)].map((v) => Math.abs(v - atLeastFourteen) < 1e-12), [true, false, false]);
+  assert.match(rightOption('the probability that {m:X} is at least 14'), /One minus the probability that X is at most 13/);
+  // P(6 <= X <= 11): at most 11 - at most 5 (right), at most 11 - at most 6, at most 5 - at most 11
+  assert.deepEqual([b.le(11) - b.le(5), b.le(11) - b.le(6), b.le(5) - b.le(11)].map((v) => Math.abs(v - sixToEleven) < 1e-12), [true, false, false]);
+  assert.match(rightOption('Which of these is equal to {m:P(6<=X<=11)}'), /at most 11, minus the probability that X is at most 5/);
 });
 
 test('the other multiple-choice questions have the right option, and the facts their solutions quote are true', () => {
@@ -464,28 +482,28 @@ test('the other multiple-choice questions have the right option, and the facts t
   assert.match(rightOption('A box has 50 phones'), /^X ~ B\(50, 0\.02\)/);
   assert.match(rightOption('so the mean is 4.5'), /never equals 4\.5/);
   assert.equal(18 * 0.25, 4.5);
-  assert.match(rightOption('The 6 people living in one house'), /not independent/);
+  assert.match(rightOption('8 trains run one after another'), /holds up the trains behind it/);
   assert.match(rightOption('A machine packs bags of flour'), /not the same for every bag/);
   assert.match(rightOption('10 adults are chosen at random from a town'), /^Yes/);
   assert.match(rightOption('best modelled by {m:B(12, 0.5)}'), /fair coin is flipped 12 times/);
   // spot the mistake, with each number its solution quotes
   const show = (value, shown) => assert.ok(showsValue(shown, value), `${shown} is not ${value}`);
-  assert.match(rightOption('<b>Ana says:</b>'), /at most 3/);
-  const ana = binomial(10, 0.3);
-  show(ana.le(3), '0.649611'); show(ana.ge(4), '0.350389'); show(ana.ge(5), '0.150268');
+  assert.match(rightOption('<b>Ana says:</b>'), /one minus the probability of at most 6/);
+  const ana = binomial(12, 0.45);
+  show(ana.le(6), '0.739315'); show(ana.ge(7), '0.260685'); show(ana.ge(6), '0.473070');
   assert.match(rightOption('<b>Ben says:</b>'), /9C3 = 84/);
   assert.equal(choose(9, 3), 84);
   show(binomial(9, 0.4).eq(3), '0.250823'); show(0.4 ** 3 * 0.6 ** 6, '0.0030'); show(0.6 ** 6, '0.046656');
   assert.match(rightOption('<b>Cara says:</b>'), /at most 2/);
   const cara = binomial(14, 0.45);
   show(cara.between(3, 7), '0.7244'); show(cara.between(4, 7), '0.6781');
-  assert.match(rightOption('<b>Dev says:</b>'), /not independent/);
+  assert.match(rightOption('<b>Dev says:</b>'), /not the same on every attempt/);
   assert.match(rightOption('<b>Eve says:</b>'), /at most 4/);
   show(binomial(11, 0.6).le(4), '0.0994'); show(binomial(11, 0.6).le(5), '0.2465');
-  assert.match(rightOption('<b>Finn says:</b>'), /long-run average/);
+  assert.match(rightOption('<b>Finn says:</b>'), /not a halfway point/);
   assert.equal(20 * 0.35, 7);
-  show(binomial(20, 0.35).eq(7), '0.1844');
-  for (const [fragment, numbers] of [['<b>Ana says:</b>', ['0.649611', '0.350389', '0.150268']], ['<b>Ben says:</b>', ['0.250823', '0.0030']], ['<b>Cara says:</b>', ['0.7244', '0.6781']], ['<b>Eve says:</b>', ['0.0994', '0.2465']], ['<b>Finn says:</b>', ['0.1844']]]) {
+  show(binomial(20, 0.35).le(7), '0.6010'); show(binomial(20, 0.35).eq(7), '0.1844');
+  for (const [fragment, numbers] of [['<b>Ana says:</b>', ['0.739315', '0.260685', '0.473070']], ['<b>Ben says:</b>', ['0.250823', '0.0030']], ['<b>Cara says:</b>', ['0.7244', '0.6781']], ['<b>Eve says:</b>', ['0.0994', '0.2465']], ['<b>Finn says:</b>', ['0.6010', '0.1844']]]) {
     const working = findQuestion(fragment, choices).working;
     for (const number of numbers) assert.ok(working.includes(number), `${fragment} quotes ${number}`);
   }
@@ -599,7 +617,7 @@ test('the page teaches calculator first, defines its notation, links only the A-
   const firstQuestionUse = SOURCE.indexOf('<p class="qtext">{m:X sim B(');
   assert.ok(firstDefinition > 0 && firstDefinition < firstQuestionUse);
   // mu is defined before it is used in a question
-  assert.ok(SOURCE.indexOf('written {m:mu}') < SOURCE.indexOf('P(X<=mu)'));
+  assert.equal(SOURCE.indexOf('{m:mu'), SOURCE.indexOf('written {m:mu}') + 'written '.length, 'mu is first used where it is defined');
   const links = [...SOURCE.matchAll(/href="([^"#]+)"/g)].map((found) => found[1]);
   assert.deepEqual([...new Set(links)].sort(), ['../a-level/binomial-positive.html', 'index.html']);
   assert.ok(readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level', 'binomial-positive.html'), 'utf8').length > 0);

@@ -84,7 +84,7 @@ const roseRange = [0, Math.PI / 2];
 
 // ---- the kinds of typed question ----
 const PATTERNS = {
-  parallelAngle: /^The cardioid \{m:r=(.+?)\}, for \{m:0<theta<pi\}, has a tangent parallel to the initial line at \{m:theta=frac\(pi, k\)\}\. Find \{m:k\}\. Type only the number\.$/,
+  parallelAngle: /^The cardioid \{m:r=(.+?)\}, for \{m:0<theta<pi\}, has a tangent parallel to the initial line at \{m:theta=frac\((\d*)pi, k\)\}\. Find \{m:k\}\. Type only the number\.$/,
   extremeCoordinate: /^The (?:cardioid|circle|limacon|rose) \{m:r=(.+?)\}(, for \{m:0<=theta<=frac\(pi, 2\)\},)? has a point of (greatest|least) \{m:(x|y)\}-coordinate\. Find that (?:greatest|least) \{m:(?:x|y)\}\. (?:Type only the number|Give your answer to 3 decimal places)\.$/,
 };
 const kindOf = new Map(typed.map((question) => {
@@ -135,12 +135,13 @@ test('every tangent angle k is the angle, in the range, where dy/dtheta changes 
   assert.ok(questions.length >= 1);
   for (const question of questions) {
     const radius = radiusFunction(kindOf.get(question).found[1]);
+    const multiple = Number(kindOf.get(question).found[2] || 1) * Math.PI;
     const parallel = zerosOf((theta) => derivative((angle) => yOf(radius, angle), theta), 1e-4, Math.PI - 1e-4);
     assert.equal(parallel.length, 1, `${question.text}: exactly one tangent parallel to the initial line in the range`);
-    assert.ok(close(Math.PI / parallel[0], onlyKey(question)), `${question.text}: k = ${Math.PI / parallel[0]}`);
+    assert.ok(close(multiple / parallel[0], onlyKey(question)), `${question.text}: k = ${multiple / parallel[0]}`);
     // the slips: treating r as a constant (leaving out the product rule), and finding the perpendicular tangent instead
-    const constantR = zerosOf((theta) => radius(theta) * Math.cos(theta), 1e-4, Math.PI - 1e-4).map((theta) => Math.PI / theta);
-    const perpendicular = zerosOf((theta) => derivative((angle) => xOf(radius, angle), theta), 1e-4, Math.PI - 1e-4).map((theta) => Math.PI / theta);
+    const constantR = zerosOf((theta) => radius(theta) * Math.cos(theta), 1e-4, Math.PI - 1e-4).map((theta) => multiple / theta);
+    const perpendicular = zerosOf((theta) => derivative((angle) => xOf(radius, angle), theta), 1e-4, Math.PI - 1e-4).map((theta) => multiple / theta);
     assert.ok(constantR.length >= 1 && perpendicular.length >= 1);
     note(question, [...constantR, ...perpendicular]);
   }

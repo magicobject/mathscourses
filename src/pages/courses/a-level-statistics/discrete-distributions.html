@@ -1,0 +1,1060 @@
+<main class="book strand-st-distributions" data-calc="scientific" data-book-page="topic" data-topic="discrete-distributions">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Distributions &middot; Part 1</span>
+      <h1>Discrete probability distributions</h1>
+      <p class="lead">Toss three coins and count the heads. Roll two dice and note the larger score. Each time the result is a number that comes from chance. A probability distribution lists every value that number can take, with the probability of each. This page shows how to write a distribution as a table and as a formula, why its probabilities add up to 1, how to find a missing probability, how to find the probability of a range of values, and how to build a distribution from an experiment or from data.</p>
+      <p class="where-use"><b>Where you will use this:</b> in The binomial distribution, the next topic in Part 1. The binomial is a discrete distribution with its own formula. Its probabilities add up to 1, and you find a range of values by adding, or with the complement, as on this page.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Discrete probability distributions</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on Exclusive and independent events in this course: you add the probabilities of events that cannot happen together (mutually exclusive events), and you multiply the probabilities of events that do not affect each other (independent events). It also uses GCSE <a href="../gcse/probability-basics.html">Probability</a>: the probability that an event does not happen is 1 minus the probability that it does, and the table of the 36 outcomes when two dice are rolled. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-random-variables-and-their-distributio">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is AS content: simple discrete distributions as tables and as formulae, with probabilities that add up to 1. Edexcel and OCR MEI also name the discrete uniform distribution (lesson 5). Check your own board&rsquo;s specification.</p>
+    <p><b>Not on this page.</b> Working out the mean and variance of a general discrete random variable is not part of the A-level Mathematics subject content. You meet the mean of one special distribution, the binomial, in The binomial distribution. Check your own board&rsquo;s specification.</p>
+    <p><b>Calculator.</b> The calculator work on this page is adding, subtracting and multiplying probabilities, and working with fractions. Use the calculator on this page, or your own. There is no distribution function to use here.</p>
+    <p><b>Accuracy.</b> Every question says how to give the answer: an exact value, a fraction, a whole number, or a decimal to 3 significant figures. Type the number only, with no &ldquo;P(X = 3) =&rdquo; in front.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.57" data-mode="value">
+      <p class="qtext">Events {m:A} and {m:B} are mutually exclusive. {m:P(A)=0.15} and {m:P(B)=0.42}. Find {m:P(A "or" B)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Mutually exclusive events cannot happen together.</li><li>For mutually exclusive events, {m:P(A "or" B)=P(A)+P(B)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.063">You multiplied. Multiplying is for &ldquo;and&rdquo; with independent events. &ldquo;Or&rdquo; with mutually exclusive events means add.</li>
+      </ul>
+      <div class="solution"><p>{m:0.15+0.42=0.57}.</p></div>
+    </div>
+    <div class="q" data-answers="0.34" data-mode="value">
+      <p class="qtext">Events {m:C} and {m:D} are independent. {m:P(C)=0.4} and {m:P(D)=0.85}. Find the probability that both {m:C} and {m:D} happen. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>For independent events, {m:P(C "and" D)=P(C)*P(D)}.</li><li>Work out {m:0.4*0.85}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.25">You added. A probability can never be more than 1. For &ldquo;both&rdquo; with independent events, multiply.</li>
+      </ul>
+      <div class="solution"><p>{m:0.4*0.85=0.34}.</p></div>
+    </div>
+    <div class="q" data-answers="0.73" data-mode="value">
+      <p class="qtext">The probability that a train is late is 0.27. Find the probability that it is not late. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The train is either late or not late, so the two probabilities add up to 1.</li><li>Work out {m:1-0.27}.</li></ol>
+      <div class="solution"><p>{m:1-0.27=0.73}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1/6" data-mode="value">
+      <p class="qtext">A fair coin is tossed and a fair dice is rolled. Find the probability of a head and a score less than 3, as a fraction. Type the number only.</p>
+      <ol class="ladder"><li>The coin and the dice do not affect each other, so the events are independent.</li><li>{m:P("head")=frac(1, 2)}. Scores less than 3 are 1 and 2, so that probability is {m:frac(2, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1667;0.167">That is right to a few decimal places, but the question asks for an exact fraction.</li>
+        <li data-if="1/4">That uses less than 3 as 1, 2 and 3. Less than 3 means 1 or 2.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*frac(2, 6)=frac(2, 12)=frac(1, 6)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">One fair dice is rolled. Which two events are mutually exclusive?</p>
+      <ul class="options">
+        <li data-correct>The score is 1, and the score is more than 4</li>
+        <li data-why="A score of 6 is both even and more than 4, so they can happen together.">The score is even, and the score is more than 4</li>
+        <li data-why="A score of 3 is also less than 5, so they can happen together.">The score is 3, and the score is less than 5</li>
+      </ul>
+      <ol class="ladder"><li>Mutually exclusive events have no outcome in common.</li><li>For each pair, look for a score that is in both events.</li></ol>
+      <div class="solution"><p>A score more than 4 is 5 or 6, so no score is both 1 and more than 4. The other pairs share a score: 6 in the first, 3 in the second.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Random variables and their distributions</h2>
+    <p><b>An example first.</b> Toss three fair coins and count the heads. Each coin is a head or a tail, and the coins do not affect each other, so each of the 8 outcomes HHH, HHT, HTH, THH, HTT, THT, TTH, TTT has probability {m:frac(1, 2)*frac(1, 2)*frac(1, 2)=frac(1, 8)}. The number of heads is 0 (TTT), 1 (three outcomes), 2 (three outcomes) or 3 (HHH).</p>
+    <p><b>Random variables.</b> A number that comes from chance, like this count of heads, is a <em>random variable</em>. It is written with a capital letter, {m:X}. A value it can take is written with a small letter, {m:x}. {m:P(X=2)} means &ldquo;the probability that {m:X} takes the value 2&rdquo;. In general it is {m:P(X=x)}.</p>
+    <p>{m:X} here is a <em>discrete</em> random variable: its values can be listed, with gaps between them. Counts are discrete. A variable that can take any value in a range, such as a time or a mass, is <em>continuous</em>. This page is about discrete random variables.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the <em>probability distribution</em> of a discrete random variable {m:X} gives every value {m:x} that {m:X} can take, with its probability {m:P(X=x)}.</p>
+      <ul class="tick">
+        <li>Each probability is between 0 and 1.</li>
+        <li>The probabilities add up to 1. The values are mutually exclusive ({m:X} cannot take two values at once), and between them they cover every outcome, so their probabilities add up to the probability of &ldquo;something happens&rdquo;, which is 1.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three coins</h3>
+      <p>Three fair coins are tossed. {m:X} is the number of heads. Write the probability distribution of {m:X} as a table.</p>
+      <ol class="steps"><li>The values are 0, 1, 2 and 3.</li><li>Each of the 8 outcomes has probability {m:frac(1, 8)}. Count the outcomes for each value: 1, 3, 3 and 1.</li><li>So {m:P(X=0)=frac(1, 8)}, {m:P(X=1)=frac(3, 8)}, {m:P(X=2)=frac(3, 8)} and {m:P(X=3)=frac(1, 8)}.</li><li>Check: {m:frac(1, 8)+frac(3, 8)+frac(3, 8)+frac(1, 8)=frac(8, 8)=1}.</li></ol>
+      <div class="data-region" role="region" aria-label="The distribution of the number of heads in three tosses" tabindex="0">
+      <table class="data-table">
+        <caption>The number of heads in three tosses</caption>
+        <thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th></tr></thead>
+        <tbody><tr><td>0</td><td>{m:frac(1, 8)}</td></tr><tr><td>1</td><td>{m:frac(3, 8)}</td></tr><tr><td>2</td><td>{m:frac(3, 8)}</td></tr><tr><td>3</td><td>{m:frac(1, 8)}</td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <figure class="figure-lg">{fig:discrete-distributions-three-coins}<figcaption>The distribution of the number of heads in three tosses. Each bar is one value of {m:X}. The bars stand apart because {m:X} cannot take a value between them, such as 1.5.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: probabilities that are not equal</h3>
+      <p>A part made in a factory goes through two checks. It passes check A with probability 0.9 and check B with probability 0.8, independently. {m:Y} is the number of checks it passes. Find the distribution of {m:Y}.</p>
+      <ol class="steps"><li>{m:Y=0}: it fails both. {m:P(Y=0)=0.1*0.2=0.02}.</li><li>{m:Y=2}: it passes both. {m:P(Y=2)=0.9*0.8=0.72}.</li><li>{m:Y=1}: it passes A only ({m:0.9*0.2=0.18}) or B only ({m:0.1*0.8=0.08}). These cannot both happen, so add: {m:P(Y=1)=0.18+0.08=0.26}.</li><li>Check: {m:0.02+0.26+0.72=1}.</li></ol>
+      <p>One check passed is more likely than none, but less likely than two.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two archers each shoot one arrow at a target. The first hits with probability 0.6 and the second with probability 0.3, independently. {m:H} is the number of hits. Find the distribution of {m:H}.</p>
+      <ol class="steps"><li>Both miss: {m:P(H=0)=0.4*0.7=}<span class="blank" data-answers="0.28">___</span>.</li><li>Both hit: {m:P(H=2)=0.6*0.3=}<span class="blank" data-answers="0.18">___</span>.</li><li>One hits: the first only, or the second only. Work out each and add: {m:P(H=1)=}<span class="blank" data-answers="0.54">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(H=1)=0.6*0.7+0.4*0.3=0.42+0.12=0.54}. Check: {m:0.28+0.54+0.18=1}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: random variables</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a discrete random variable?</p>
+      <ul class="options">
+        <li data-correct>The number of emails a person receives in one hour</li>
+        <li data-why="A height can be any value in a range, such as 131.6 cm, so it is continuous.">The height of a child, in centimetres</li>
+        <li data-why="A temperature can be any value in a range, so it is continuous.">The temperature at noon</li>
+      </ul>
+      <ol class="ladder"><li>Discrete values can be listed, with gaps between them.</li><li>Which one is a count?</li></ol>
+      <div class="solution"><p>The number of emails is a count: 0, 1, 2, &hellip;. A height and a temperature can take any value in a range.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">Two fair coins are tossed. {m:X} is the number of tails. Find {m:P(X=1)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>List the 4 equally likely outcomes: HH, HT, TH, TT.</li><li>How many of them have exactly one tail?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That counts HT only. TH also has one tail, so there are two outcomes.</li>
+      </ul>
+      <div class="solution"><p>HT and TH have one tail each: {m:P(X=1)=frac(2, 4)=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.32" data-mode="value">
+      <p class="qtext">A machine has two parts that work independently. Part A works with probability 0.95 and part B with probability 0.7. {m:W} is the number of parts that work. Find {m:P(W=1)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>One part works: A works and B does not, or B works and A does not.</li><li>{m:0.95*0.3} and {m:0.05*0.7}. Add them, because the two cases cannot both happen.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.285">That is &ldquo;A works and B does not&rdquo; only. Add the other case, B works and A does not.</li>
+        <li data-if="0.665">That is {m:0.95*0.7}, both parts working, which is {m:P(W=2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(W=1)=0.95*0.3+0.05*0.7=0.285+0.035=0.32}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A fair dice is rolled twice. {m:S} is the number of sixes. Which list gives every value {m:S} can take?</p>
+      <ul class="options">
+        <li data-correct>0, 1 and 2</li>
+        <li data-why="Both rolls could be something other than a six, so 0 sixes can happen.">1 and 2</li>
+        <li data-why="S counts sixes, not the score. Two rolls give at most 2 sixes.">1, 2, 3, 4, 5 and 6</li>
+      </ul>
+      <ol class="ladder"><li>What is the fewest sixes possible in two rolls? The most?</li><li>{m:S} is a count of sixes, not a score.</li></ol>
+      <div class="solution"><p>{m:S} can be 0 (no sixes), 1 or 2 (both sixes).</p></div>
+    </div>
+    <div class="q" data-answers="4/9" data-mode="value">
+      <p class="qtext">Two fair dice are rolled. {m:E} is the number of dice that show 5 or more. Find {m:P(E=1)}, as a fraction. Type the number only.</p>
+      <ol class="ladder"><li>One dice shows 5 or more with probability {m:frac(2, 6)=frac(1, 3)}.</li><li>One dice only: the first and not the second, or the second and not the first.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/9">That is one of the two cases only, {m:frac(1, 3)*frac(2, 3)}. Either dice could be the one, so double it.</li>
+        <li data-if="0.444;0.4444">That is right to a few decimal places, but the question asks for an exact fraction.</li>
+      </ul>
+      <div class="solution"><p>{m:P(E=1)=frac(1, 3)*frac(2, 3)+frac(2, 3)*frac(1, 3)=frac(4, 9)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:M} is the number of goals a team scores in a match, and {m:P(M=4)=0.05}. What does this say?</p>
+      <ul class="options">
+        <li data-correct>The probability that the team scores exactly 4 goals in a match is 0.05</li>
+        <li data-why="M = 4 is the single value 4. Four goals or fewer is a range of values: 0, 1, 2, 3 and 4.">The probability that the team scores 4 goals or fewer in a match is 0.05</li>
+        <li data-why="A probability is a long-run proportion. It does not promise exactly 5 matches in every 100.">The team scores 4 goals in exactly 5 of every 100 matches</li>
+      </ul>
+      <ol class="ladder"><li>{m:M} is a count of goals, so {m:M=4} is one value of it.</li><li>Read {m:P(M=4)} aloud, using the context.</li></ol>
+      <div class="solution"><p>{m:P(M=4)} is the probability that {m:M} takes the value 4: that the team scores exactly 4 goals. That probability is 0.05.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Tables: finding a missing probability</h2>
+    <p><b>An example first.</b> {m:X} takes the values 1, 2, 3 and 4. {m:P(X=1)=0.15}, {m:P(X=2)=0.3} and {m:P(X=4)=0.2}. The probabilities add up to 1, so {m:P(X=3)=1-0.15-0.3-0.2=0.35}.</p>
+    <p>Sometimes the table gives the probabilities in terms of an unknown number, often called {m:k}. Add them up, set the total equal to 1, and solve for {m:k}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a table is a probability distribution only when</p>
+      <ul class="tick">
+        <li>every probability is between 0 and 1, and</li>
+        <li>the probabilities add up to 1.</li>
+      </ul>
+      <p>To find a missing probability, or an unknown such as {m:k}: add the probabilities, set the total equal to 1, and solve.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding k</h3>
+      <p>{m:X} takes the values 0, 1, 2 and 3, with {m:P(X=0)=k}, {m:P(X=1)=2k}, {m:P(X=2)=3k} and {m:P(X=3)=0.4}. Find {m:k}, and then {m:P(X=2)}.</p>
+      <ol class="steps"><li>Add: {m:k+2k+3k+0.4=1}.</li><li>So {m:6k=0.6}, and {m:k=0.1}.</li><li>{m:P(X=2)=3k=0.3}.</li></ol>
+      <p>Check: {m:0.1+0.2+0.3+0.4=1}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: is it a distribution?</h3>
+      <p>A table gives {m:P(X=1)=0.5}, {m:P(X=2)=0.45}, {m:P(X=3)=0.15} and {m:P(X=4)=-0.1}. Is this a probability distribution?</p>
+      <ol class="steps"><li>The total is {m:0.5+0.45+0.15-0.1=1}, so the total is right.</li><li>But {m:P(X=4)} is negative, and no probability can be less than 0.</li></ol>
+      <p>So it is not a probability distribution. Check both conditions, not only the total.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} takes the values 2, 4, 6 and 8, with {m:P(X=2)=0.1}, {m:P(X=4)=k}, {m:P(X=6)=3k} and {m:P(X=8)=0.22}. Find {m:k}, and then {m:P(X=6)}.</p>
+      <ol class="steps"><li>The four probabilities add up to 1, so {m:4k=}<span class="blank" data-answers="0.68">___</span>.</li><li>Divide by 4: {m:k=}<span class="blank" data-answers="0.17">___</span>.</li><li>{m:P(X=6)=3k=}<span class="blank" data-answers="0.51">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.1+k+3k+0.22=1} gives {m:4k=0.68}, so {m:k=0.17} and {m:P(X=6)=0.51}. Check: {m:0.1+0.17+0.51+0.22=1}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tables</h2>
+    <div class="q" data-answers="0.26" data-mode="value">
+      <p class="qtext">The table shows the distribution of {m:X}, with one probability missing. Find {m:P(X=2)}. Give the exact value. Type the number only.</p>
+      <div class="data-region" role="region" aria-label="Table: a distribution with P(X = 2) missing" tabindex="0"><table class="data-table"><caption>A distribution with {m:P(X=2)} missing</caption><thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th></tr></thead><tbody><tr><td>0</td><td>0.27</td></tr><tr><td>1</td><td>0.38</td></tr><tr><td>2</td><td>?</td></tr><tr><td>3</td><td>0.09</td></tr></tbody></table></div>
+      <ol class="ladder"><li>The probabilities add up to 1.</li><li>Take the three known probabilities away from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.74">That is the total of the three known probabilities. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:0.27+0.38+0.09=0.74}, so {m:P(X=2)=1-0.74=0.26}.</p></div>
+    </div>
+    <div class="q" data-answers="0.125" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1, 2, 3 and 4, with {m:P(X=1)=k}, {m:P(X=2)=k}, {m:P(X=3)=2k} and {m:P(X=4)=4k}. Find {m:k}. Give the exact value as a decimal. Type the number only.</p>
+      <ol class="ladder"><li>Add the four probabilities and set the total equal to 1.</li><li>{m:k+k+2k+4k=8k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That gives each of the 4 values the same probability. Add the multiples of {m:k}: there are {m:8k} in all.</li>
+      </ul>
+      <div class="solution"><p>{m:8k=1}, so {m:k=frac(1, 8)=0.125}.</p></div>
+    </div>
+    <div class="q" data-answers="0.14" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1, 2, 3 and 4, with {m:P(X=1)=0.05}, {m:P(X=2)=4k}, {m:P(X=3)=0.25} and {m:P(X=4)=k}. Find {m:k}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:0.05+4k+0.25+k=1}.</li><li>Collect the {m:k} terms: {m:5k=1-0.3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2">That solves {m:5k=1} and leaves out the known probabilities 0.05 and 0.25.</li>
+        <li data-if="0.7">That is {m:5k}. Divide by 5 to find {m:k}.</li>
+      </ul>
+      <div class="solution"><p>{m:5k+0.3=1}, so {m:5k=0.7} and {m:k=0.14}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} takes the values 1, 2 and 3. Which list of probabilities, for {m:X=1}, 2 and 3 in that order, can be a probability distribution?</p>
+      <ul class="options">
+        <li data-correct>Probabilities 0.2, 0.35 and 0.45</li>
+        <li data-why="These add up to 1.05. The probabilities of a distribution add up to exactly 1.">Probabilities 0.4, 0.35 and 0.3</li>
+        <li data-why="These add up to 1, but a probability cannot be negative.">Probabilities 0.6, 0.5 and minus 0.1</li>
+      </ul>
+      <ol class="ladder"><li>Check that each probability is between 0 and 1.</li><li>Check that they add up to 1.</li></ol>
+      <div class="solution"><p>{m:0.2+0.35+0.45=1}, and each is between 0 and 1. The second list adds up to 1.05, and the third has a negative probability.</p></div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">{m:X} takes the values 3, 5, 7 and 9, with {m:P(X=3)=0.31}, {m:P(X=5)=3k}, {m:P(X=7)=0.37} and {m:P(X=9)=5k}. Find {m:P(X=9)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>First find {m:k}: {m:0.31+3k+0.37+5k=1}.</li><li>Collect the {m:k} terms, find {m:k}, then {m:P(X=9)=5k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.04">That is {m:k}. The question asks for {m:P(X=9)=5k}.</li>
+        <li data-if="0.625">That solves {m:8k=1} and leaves out 0.31 and 0.37.</li>
+      </ul>
+      <div class="solution"><p>{m:8k=1-0.68=0.32}, so {m:k=0.04} and {m:P(X=9)=5*0.04=0.2}.</p></div>
+    </div>
+    <div class="q" data-answers="2/5" data-mode="exact">
+      <p class="qtext">{m:X} takes the values 1, 2, 3, 4 and 5, with {m:P(X=1)=k}, {m:P(X=2)=2k}, {m:P(X=3)=4k}, {m:P(X=4)=2k} and {m:P(X=5)=k}. Find {m:P(X=3)}, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>{m:k+2k+4k+2k+k=10k=1}.</li><li>{m:P(X=3)=4k}. Simplify the fraction.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/10">Right value, but it can be simplified: divide the numerator and denominator by 2.</li>
+        <li data-if="1/10">That is {m:k}. The question asks for {m:P(X=3)=4k}.</li>
+        <li data-if="0.4">Right value, but the question asks for a fraction in its simplest form.</li>
+      </ul>
+      <div class="solution"><p>{m:10k=1}, so {m:k=frac(1, 10)} and {m:P(X=3)=frac(4, 10)=frac(2, 5)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Distributions written as a formula</h2>
+    <p><b>An example first.</b> {m:P(X=x)=frac(x, 10)} for {m:x=1, 2, 3, 4}. Put each value into the formula: {m:P(X=1)=0.1}, {m:P(X=2)=0.2}, {m:P(X=3)=0.3} and {m:P(X=4)=0.4}. They add up to 1, so this is a probability distribution. The values after &ldquo;for&rdquo; are the only values {m:X} can take: {m:P(X=x)=0} for every other {m:x}.</p>
+    <p>A formula can hold an unknown, such as {m:P(X=x)=kx}. Then you find {m:k} in the same way as with a table. A formula may have {m:x} as the power, such as {m:k*2^x}. When {m:x=0} this needs {m:2^0}. Look at the pattern: {m:2^3=8}, {m:2^2=4} and {m:2^1=2}, and each is half the one before. So {m:2^0} is half of 2, which is 1.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a distribution given as a formula,</p>
+      <ul class="tick">
+        <li>put each listed value of {m:x} into the formula to get its probability;</li>
+        <li>add the probabilities, set the total equal to 1, and solve for any unknown.</li>
+      </ul>
+      <p>Write the probabilities in a table as you go, so you can check the total at a glance.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: P(X = x) = kx</h3>
+      <p>{m:P(X=x)=kx} for {m:x=1, 2, 3, 4, 5}. Find {m:k}, and then {m:P(X=4)}.</p>
+      <ol class="steps"><li>The probabilities are {m:k}, {m:2k}, {m:3k}, {m:4k} and {m:5k}.</li><li>Add: {m:15k=1}, so {m:k=frac(1, 15)}.</li><li>{m:P(X=4)=4k=frac(4, 15)}.</li></ol>
+      <p>Do not write {m:5k=1} because there are 5 values. The probabilities are not all {m:k}: add what the formula gives.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a square in the formula</h3>
+      <p>{m:P(X=x)=kx^2} for {m:x=1, 2, 3}. Find {m:k}, and {m:P(X=3)} to 3 significant figures.</p>
+      <ol class="steps"><li>The probabilities are {m:k*1^2=k}, {m:k*2^2=4k} and {m:k*3^2=9k}.</li><li>Add: {m:14k=1}, so {m:k=frac(1, 14)}.</li><li>{m:P(X=3)=frac(9, 14)=0.642857}.</li></ol>
+      <p>So {m:P(X=3)=0.643} to 3 significant figures. Keep the exact fraction until the last step, then round.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:P(X=x)=k(8-x)} for {m:x=1, 2, 3, 4}. Find {m:k}, and {m:P(X=1)} to 3 significant figures.</p>
+      <ol class="steps"><li>The probabilities are {m:7k}, {m:6k}, {m:5k} and {m:4k}. Their total is {m:k} times <span class="blank" data-answers="22">___</span>.</li><li>So {m:k=} <span class="blank" data-answers="1/22">___</span> (as a fraction).</li><li>{m:P(X=1)=7k}, which is <span class="blank" data-answers="0.318">___</span> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:7+6+5+4=22}, so {m:22k=1} and {m:k=frac(1, 22)}. {m:P(X=1)=frac(7, 22)=0.31818}, which is 0.318.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: formulae</h2>
+    <div class="q" data-answers="1/17" data-mode="value">
+      <p class="qtext">{m:P(X=x)=kx} for {m:x=2}, 3, 5 and 7. Find {m:k}, as a fraction. Type the number only.</p>
+      <ol class="ladder"><li>Put each value into the formula: the probabilities are {m:2k}, {m:3k}, {m:5k} and {m:7k}.</li><li>Add the multiples of {m:k} and set the total equal to 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4">That treats every value as having probability {m:k}. The probabilities are {m:2k}, {m:3k} and so on: add them.</li>
+        <li data-if="0.0588;0.059">That is right to a few decimal places, but the question asks for an exact fraction.</li>
+      </ul>
+      <div class="solution"><p>{m:2k+3k+5k+7k=17k=1}, so {m:k=frac(1, 17)}.</p></div>
+    </div>
+    <div class="q" data-answers="4/7" data-mode="value">
+      <p class="qtext">{m:P(X=x)=frac(k, x)} for {m:x=1}, 2 and 4. Find {m:k}, as a fraction. Type the number only.</p>
+      <ol class="ladder"><li>The probabilities are {m:k}, {m:frac(k, 2)} and {m:frac(k, 4)}.</li><li>Write each over the denominator 4: {m:k=frac(4k, 4)} and {m:frac(k, 2)=frac(2k, 4)}. Then add the numerators.</li></ol>
+      <ul class="wrong">
+        <li data-if="7/4">That is the total {m:frac(7, 4)} itself. Solve {m:frac(7k, 4)=1} for {m:k}.</li>
+        <li data-if="1/3">That gives each of the 3 values the same probability. Put each value into the formula first.</li>
+        <li data-if="0.571;0.5714">That is right to a few decimal places, but the question asks for an exact fraction.</li>
+      </ul>
+      <div class="solution"><p>Over the denominator 4: {m:frac(4k, 4)+frac(2k, 4)+frac(k, 4)=frac(7k, 4)}. Set it equal to 1: {m:frac(7k, 4)=1}. Multiply both sides by 4: {m:7k=4}. Divide by 7: {m:k=frac(4, 7)}. Check: {m:frac(4, 7)+frac(2, 7)+frac(1, 7)=1}.</p></div>
+    </div>
+    <div class="q" data-answers="0.164" data-mode="value">
+      <p class="qtext">{m:P(X=x)=frac(x^2, 55)} for {m:x=1}, 2, 3, 4 and 5. Find {m:P(X=3)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=3} into the formula.</li><li>{m:3^2} means {m:3*3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.109">That uses {m:3*2=6}. {m:3^2} means {m:3*3=9}.</li>
+        <li data-if="0.0545">That is {m:frac(3, 55)}. The formula squares {m:x}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=3)=frac(9, 55)=0.16364}, which is 0.164 to 3 significant figures. Check: {m:1+4+9+16+25=55}, so the probabilities add up to 1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Is {m:P(X=x)=frac(x, 12)} for {m:x=2}, 3 and 4 a probability distribution?</p>
+      <ul class="options">
+        <li data-correct>No, because the probabilities add up to less than 1</li>
+        <li data-why="Each probability is between 0 and 1, but they must also add up to 1.">Yes, because each probability is between 0 and 1</li>
+        <li data-why="A formula can give a distribution, as long as its probabilities pass both tests.">No, because a distribution cannot be given by a formula</li>
+      </ul>
+      <ol class="ladder"><li>Work out the three probabilities.</li><li>Add them up.</li></ol>
+      <div class="solution"><p>{m:frac(2, 12)+frac(3, 12)+frac(4, 12)=frac(9, 12)}, which is less than 1. So it is not a probability distribution.</p></div>
+    </div>
+    <div class="q" data-answers="0.278" data-mode="value">
+      <p class="qtext">{m:P(X=x)=k(x+3)} for {m:x=0}, 1, 2 and 3. Find {m:P(X=2)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The probabilities are {m:3k}, {m:4k}, {m:5k} and {m:6k}.</li><li>{m:18k=1}, and {m:P(X=2)=5k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0556">That is {m:k}. The question asks for {m:P(X=2)=5k}.</li>
+      </ul>
+      <div class="solution"><p>{m:k=frac(1, 18)}, so {m:P(X=2)=frac(5, 18)=0.27778}, which is 0.278 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.516" data-mode="value">
+      <p class="qtext">{m:P(X=x)=k*2^x} for {m:x=0}, 1, 2, 3 and 4. Find {m:P(X=4)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:2^0=1}, so the probabilities are {m:k}, {m:2k}, {m:4k}, {m:8k} and {m:16k}.</li><li>{m:31k=1}, and {m:P(X=4)=16k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0323">That is {m:k}. The question asks for {m:P(X=4)=16k}.</li>
+        <li data-if="0.533">That uses {m:2^0=0}, so the total is {m:30k}. Any number to the power 0 is 1, so the total is {m:31k}.</li>
+      </ul>
+      <div class="solution"><p>{m:k(1+2+4+8+16)=31k=1}, so {m:P(X=4)=frac(16, 31)=0.51613}, which is 0.516 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Cumulative probabilities: at most, at least, between</h2>
+    <p><b>An example first.</b> {m:X} has this distribution: {m:P(X=0)=0.08}, {m:P(X=1)=0.22}, {m:P(X=2)=0.35}, {m:P(X=3)=0.25} and {m:P(X=4)=0.1}. The probability that {m:X} is at most 2 is {m:P(X<=2)}, read &ldquo;the probability that {m:X} is less than or equal to 2&rdquo;. The values 0, 1 and 2 are mutually exclusive, so add:</p>
+    <p>{m:P(X<=2)=0.08+0.22+0.35=0.65}.</p>
+    <p>A probability such as {m:P(X<=x)}, which adds up every value up to and including {m:x}, is called a <em>cumulative probability</em>.</p>
+    <p><b>Less than.</b> {m:X} takes only the values in its table. So {m:X<2} means {m:X} is 0 or 1, and {m:P(X<2)=0.08+0.22=0.3}. It leaves out 2.</p>
+    <p><b>Between.</b> {m:1<X<=4} is two conditions at once: {m:X} is more than 1, and {m:X} is at most 4. So it is the values 2, 3 and 4.</p>
+    <p><b>At least, using the complement.</b> {m:X>=3} is the values 3 and 4. Every other value is in {m:X<=2}. So {m:P(X>=3)=1-P(X<=2)=1-0.65=0.35}. Check: {m:0.25+0.1=0.35}. The complement is quicker when there are many values to add.</p>
+    <div class="data-region" role="region" aria-label="From words to symbols" tabindex="0">
+    <table class="data-table columns-table">
+      <caption>From words to symbols, when X takes the whole numbers 0 to 10</caption>
+      <thead><tr><th scope="col">In words</th><th scope="col">In symbols</th><th scope="col">The values</th></tr></thead>
+      <tbody>
+        <tr><td>at most 4</td><td>{m:X<=4}</td><td>0 to 4</td></tr>
+        <tr><td>less than 4</td><td>{m:X<4}</td><td>0 to 3</td></tr>
+        <tr><td>at least 4</td><td>{m:X>=4}</td><td>4 to 10</td></tr>
+        <tr><td>more than 4</td><td>{m:X>4}</td><td>5 to 10</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> to find the probability of a range of values, list the values in the range and add their probabilities.</p>
+      <ul class="tick">
+        <li>&ldquo;At most&rdquo; ({m:<=}) and &ldquo;at least&rdquo; ({m:>=}) include the end value. &ldquo;Less than&rdquo; ({m:<}) and &ldquo;more than&rdquo; ({m:>}) leave it out.</li>
+        <li>{m:P(X>=a)=1-P(X<a)}: the complement of &ldquo;at least {m:a}&rdquo; is &ldquo;less than {m:a}&rdquo;.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: at most, more than, and between</h3>
+      <p>{m:X} takes the values 1 to 5, with probabilities 0.12, 0.2, 0.31, 0.23 and 0.14 in that order. Find {m:P(X<=3)}, {m:P(X>3)} and {m:P(2<=X<5)}.</p>
+      <ol class="steps"><li>{m:P(X<=3)=0.12+0.2+0.31=0.63}.</li><li>{m:X>3} is the complement of {m:X<=3}: {m:P(X>3)=1-0.63=0.37}. Check: {m:0.23+0.14=0.37}.</li><li>{m:2<=X<5} is the values 2, 3 and 4: {m:0.2+0.31+0.23=0.74}.</li></ol>
+      <p>The cumulative probabilities {m:P(X<=x)} for {m:x=1} to 5 are 0.12, 0.32, 0.63, 0.86 and 1. The last one is always 1, because it adds every probability in the table.</p>
+    </div>
+    <figure class="figure-lg">{fig:discrete-distributions-cumulative}<figcaption>The distribution in the worked example. {m:P(X<=3)} is the total height of the first three bars, at {m:x=1}, 2 and 3.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: from a formula</h3>
+      <p>{m:P(X=x)=frac(x+2, 20)} for {m:x=0, 1, 2, 3, 4}. Find {m:P(X>=3)}.</p>
+      <ol class="steps"><li>The probabilities are {m:frac(2, 20)}, {m:frac(3, 20)}, {m:frac(4, 20)}, {m:frac(5, 20)} and {m:frac(6, 20)}. They add up to {m:frac(20, 20)=1}.</li><li>{m:X>=3} is 3 and 4: {m:frac(5, 20)+frac(6, 20)=frac(11, 20)}.</li><li>Or by the complement: {m:1-P(X<=2)=1-frac(9, 20)=frac(11, 20)}.</li></ol>
+      <p>So {m:P(X>=3)=frac(11, 20)=0.55}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} takes the values 0 to 3, with probabilities 0.41, 0.3, 0.17 and 0.12 in that order. Find {m:P(X>1)} using the complement.</p>
+      <ol class="steps"><li>The complement of {m:X>1} is {m:X<=1}, and {m:P(X<=1)=}<span class="blank" data-answers="0.71">___</span>.</li><li>Take it away from 1: {m:P(X>1)=}<span class="blank" data-answers="0.29">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(X<=1)=0.41+0.3=0.71}, so {m:P(X>1)=1-0.71=0.29}. Check: {m:0.17+0.12=0.29}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: cumulative probabilities</h2>
+    <div class="q" data-answers="0.85" data-mode="value">
+      <p class="qtext">The table shows the distribution of {m:X}. Find {m:P(X<=4)}. Give the exact value. Type the number only.</p>
+      <div class="data-region" role="region" aria-label="Table: a distribution with values 1 to 5, for at most 4" tabindex="0"><table class="data-table"><caption>A distribution with values 1 to 5</caption><thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th></tr></thead><tbody><tr><td>1</td><td>0.06</td></tr><tr><td>2</td><td>0.19</td></tr><tr><td>3</td><td>0.37</td></tr><tr><td>4</td><td>0.23</td></tr><tr><td>5</td><td>0.15</td></tr></tbody></table></div>
+      <ol class="ladder"><li>&ldquo;At most 4&rdquo; is the values 1, 2, 3 and 4.</li><li>Add their probabilities, or take {m:P(X=5)} away from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.62">That is {m:P(X<=3)}. {m:X<=4} includes 4.</li>
+        <li data-if="0.23">That is {m:P(X=4)} only. Add the values below 4 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=4)=0.06+0.19+0.37+0.23=0.85}. Or {m:1-0.15=0.85}.</p></div>
+    </div>
+    <div class="q" data-answers="0.77" data-mode="value">
+      <p class="qtext">The table shows the distribution of {m:X}. Find {m:P(X<3)}. Give the exact value. Type the number only.</p>
+      <div class="data-region" role="region" aria-label="Table: a distribution with values 0 to 4, for less than 3" tabindex="0"><table class="data-table"><caption>A distribution with values 0 to 4</caption><thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th></tr></thead><tbody><tr><td>0</td><td>0.32</td></tr><tr><td>1</td><td>0.26</td></tr><tr><td>2</td><td>0.19</td></tr><tr><td>3</td><td>0.14</td></tr><tr><td>4</td><td>0.09</td></tr></tbody></table></div>
+      <ol class="ladder"><li>Which values are less than 3?</li><li>0, 1 and 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.91">That is {m:P(X<=3)}. &ldquo;Less than 3&rdquo; leaves out 3.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<3)=0.32+0.26+0.19=0.77}.</p></div>
+    </div>
+    <div class="q" data-answers="0.33" data-mode="value">
+      <p class="qtext">The table shows the distribution of {m:X}. Find {m:P(X>4)}. Give the exact value. Type the number only.</p>
+      <div class="data-region" role="region" aria-label="Table: a distribution with values 2 to 6, for more than 4" tabindex="0"><table class="data-table"><caption>A distribution with values 2 to 6</caption><thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th></tr></thead><tbody><tr><td>2</td><td>0.17</td></tr><tr><td>3</td><td>0.26</td></tr><tr><td>4</td><td>0.24</td></tr><tr><td>5</td><td>0.19</td></tr><tr><td>6</td><td>0.14</td></tr></tbody></table></div>
+      <ol class="ladder"><li>&ldquo;More than 4&rdquo; is the values 5 and 6.</li><li>Add those two, or take {m:P(X<=4)} away from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.57">That is {m:P(X>=4)}, which includes 4. &ldquo;More than 4&rdquo; leaves it out.</li>
+        <li data-if="0.67">That is {m:P(X<=4)}. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>4)=0.19+0.14=0.33}. Or {m:1-P(X<=4)=1-0.67=0.33}.</p></div>
+    </div>
+    <div class="q" data-answers="0.64" data-mode="value">
+      <p class="qtext">The table shows the distribution of {m:X}. Find {m:P(2<X<=5)}. Give the exact value. Type the number only.</p>
+      <div class="data-region" role="region" aria-label="Table: a distribution with values 1 to 6" tabindex="0"><table class="data-table"><caption>A distribution with values 1 to 6</caption><thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th></tr></thead><tbody><tr><td>1</td><td>0.08</td></tr><tr><td>2</td><td>0.17</td></tr><tr><td>3</td><td>0.22</td></tr><tr><td>4</td><td>0.26</td></tr><tr><td>5</td><td>0.16</td></tr><tr><td>6</td><td>0.11</td></tr></tbody></table></div>
+      <ol class="ladder"><li>{m:2<X} leaves out 2. {m:X<=5} includes 5.</li><li>So the values are 3, 4 and 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.81">That includes {m:X=2}. {m:2<X} means {m:X} is more than 2.</li>
+        <li data-if="0.48">That leaves out {m:X=5}. {m:X<=5} includes 5.</li>
+      </ul>
+      <div class="solution"><p>{m:P(2<X<=5)=0.22+0.26+0.16=0.64}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} takes the whole numbers 0 to 9. Which of these is equal to {m:P(X>=7)}?</p>
+      <ul class="options">
+        <li data-correct>One minus the probability that X is at most 6</li>
+        <li data-why="That also takes away X = 7, which is part of at least 7.">One minus the probability that X is at most 7</li>
+        <li data-why="That is the probability of at most 6, the opposite event.">The probability that X is at most 6</li>
+      </ul>
+      <ol class="ladder"><li>Which values are not &ldquo;at least 7&rdquo;?</li><li>0 to 6.</li></ol>
+      <div class="solution"><p>The complement of {m:X>=7} is {m:X<=6}, so {m:P(X>=7)=1-P(X<=6)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.567" data-mode="value">
+      <p class="qtext">{m:P(X=x)=frac(x+5, 30)} for {m:x=1}, 2, 3 and 4. Find {m:P(X>2)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;More than 2&rdquo; is the values 3 and 4.</li><li>{m:P(X=3)=frac(8, 30)} and {m:P(X=4)=frac(9, 30)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8">That is {m:P(X>=2)}, which includes 2. &ldquo;More than 2&rdquo; leaves it out.</li>
+        <li data-if="0.433">That is {m:P(X<=2)}. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>2)=frac(8, 30)+frac(9, 30)=frac(17, 30)=0.56667}, which is 0.567 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The discrete uniform distribution</h2>
+    <p><b>An example first.</b> Roll a fair dice, and let {m:X} be the score. The six scores are equally likely, so {m:P(X=x)=frac(1, 6)} for {m:x=1, 2, 3, 4, 5, 6}. Every bar of its chart would be the same height.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a random variable has a <em>discrete uniform distribution</em> when it takes {m:n} different values, all equally likely. Then</p>
+      <p>{m:P(X=x)=frac(1, n)} for each of the {m:n} values.</p>
+      <ul class="tick">
+        <li>The {m:n} probabilities of {m:frac(1, n)} add up to {m:n*frac(1, n)=1}.</li>
+        <li>The probability of a range is the number of values in the range, divided by {m:n}.</li>
+        <li>Count the values with care: there are {m:b-a+1} whole numbers from {m:a} to {m:b}. For example, from 3 to 5 there are 3, 4 and 5: three numbers, which is 5 minus 3, plus 1. So there are 21 whole numbers from 0 to 20.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fair spinner</h3>
+      <p>A fair spinner has 8 equal sectors, numbered 1 to 8. {m:X} is the score. Find {m:P(X>5)} and {m:P(2<X<7)}, as fractions.</p>
+      <ol class="steps"><li>8 equally likely values, so each has probability {m:frac(1, 8)}.</li><li>{m:X>5} is 6, 7 and 8: three values. {m:P(X>5)=frac(3, 8)}.</li><li>{m:2<X<7} is 3, 4, 5 and 6: four values. {m:P(2<X<7)=frac(4, 8)=frac(1, 2)}.</li></ol>
+    </div>
+    <figure class="figure-lg">{fig:discrete-distributions-uniform-spinner}<figcaption>The score on the fair spinner numbered 1 to 8: a discrete uniform distribution. Every bar has the same height.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A calculator gives a random digit from 0 to 9, each equally likely. {m:X} is the digit. Find {m:P(X<=6)}, as a decimal.</p>
+      <ol class="steps"><li>The number of possible digits is <span class="blank" data-answers="10">___</span>.</li><li>Count the digits that are at most 6, starting from 0: there are <span class="blank" data-answers="7">___</span> of them.</li><li>{m:P(X<=6)=}<span class="blank" data-answers="0.7">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>There are 10 digits, because 0 counts. The digits 0 to 6 are at most 6: seven of them. So {m:P(X<=6)=frac(7, 10)=0.7}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the discrete uniform distribution</h2>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">A fair dice has 12 faces, numbered 1 to 12. {m:X} is the score. Find {m:P(X>9)}. Give the exact value as a decimal. Type the number only.</p>
+      <ol class="ladder"><li>Which scores are more than 9?</li><li>10, 11 and 12: three of the 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.333;1/3">That counts 9 as well. &ldquo;More than 9&rdquo; leaves out 9.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>9)=frac(3, 12)=0.25}.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on the whole numbers {m:1, 2, "..."~, n}, and {m:P(X=1)=0.04}. Find {m:n}. Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Each value has probability {m:frac(1, n)}.</li><li>Solve {m:frac(1, n)=0.04}.</li></ol>
+      <div class="solution"><p>{m:frac(1, n)=0.04}, so {m:n=frac(1, 0.04)=25}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these has a discrete uniform distribution?</p>
+      <ul class="options">
+        <li data-correct>The score on one roll of a fair ten-sided dice numbered 1 to 10</li>
+        <li data-why="A total of 7 can be made in 6 ways, but a total of 2 in only 1 way, so the totals are not equally likely.">The total score when two fair dice are rolled</li>
+        <li data-why="One head can happen in 2 ways (HT and TH), but two heads in only 1 way, so the values are not equally likely.">The number of heads when two fair coins are tossed</li>
+      </ul>
+      <ol class="ladder"><li>Uniform means every value is equally likely.</li><li>For each one, can some values be made in more ways than others?</li></ol>
+      <div class="solution"><p>The ten faces of a fair dice are equally likely, so each score has probability {m:frac(1, 10)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.556" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on the whole numbers from 3 to 11. Find {m:P(X>=7)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>How many whole numbers are there from 3 to 11?</li><li>{m:11-3+1=9}. How many of them are 7 or more?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.444">That leaves out 7. &ldquo;At least 7&rdquo; is 7, 8, 9, 10 and 11.</li>
+        <li data-if="0.625">That uses {m:11-3=8} values. Count them: from 3 to 11 there are {m:11-3+1=9}.</li>
+      </ul>
+      <div class="solution"><p>9 values, and 5 of them (7 to 11) are at least 7. {m:P(X>=7)=frac(5, 9)=0.55556}, which is 0.556 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.24" data-mode="value">
+      <p class="qtext">A whole number from 1 to 25 is chosen at random, each equally likely. Find the probability that it is a multiple of 4. Give the exact value as a decimal. Type the number only.</p>
+      <ol class="ladder"><li>List the multiples of 4 up to 25.</li><li>4, 8, 12, 16, 20 and 24.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">One number in four would be right from 1 to 24. From 1 to 25 there are 6 multiples of 4 out of 25.</li>
+      </ul>
+      <div class="solution"><p>6 of the 25 numbers are multiples of 4, so the probability is {m:frac(6, 25)=0.24}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Distributions from experiments and from data</h2>
+    <p><b>An example first.</b> Roll two fair dice and let {m:D} be the larger of the two scores (if they are equal, {m:D} is that score). The table below shows {m:D} for each of the 36 pairs. The dice are independent, so each pair has probability {m:frac(1, 6)*frac(1, 6)=frac(1, 36)}.</p>
+    <div class="data-region" role="region" aria-label="The larger score for each pair of dice" tabindex="0">
+    <table class="data-table">
+      <caption>The larger score, for the first dice (rows) and the second dice (columns)</caption>
+      <thead><tr><th scope="col">First / second</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+        <tr><th scope="row">2</th><td>2</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+        <tr><th scope="row">3</th><td>3</td><td>3</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+        <tr><th scope="row">4</th><td>4</td><td>4</td><td>4</td><td>4</td><td>5</td><td>6</td></tr>
+        <tr><th scope="row">5</th><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>6</td></tr>
+        <tr><th scope="row">6</th><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> to find the distribution of a random variable from an experiment,</p>
+      <ul class="tick">
+        <li>list every outcome, in a table or a tree, with its probability;</li>
+        <li>work out the value of the random variable for each outcome;</li>
+        <li>for each value, add the probabilities of the outcomes that give it.</li>
+      </ul>
+      <p>When a distribution comes from data, the probabilities are estimates: each one is the relative frequency, the number of times the value happened divided by the total.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the larger score</h3>
+      <p>Use the table to find the distribution of {m:D}, the larger score on two fair dice.</p>
+      <ol class="steps"><li>Count the cells for each value: 1 appears once, 2 three times, 3 five times, 4 seven times, 5 nine times and 6 eleven times.</li><li>So {m:P(D=d)=frac(1, 36)}, {m:frac(3, 36)}, {m:frac(5, 36)}, {m:frac(7, 36)}, {m:frac(9, 36)} and {m:frac(11, 36)} for {m:d=1} to 6.</li><li>Check: {m:1+3+5+7+9+11=36}, so they add up to 1.</li></ol>
+      <p>The counts go up by 2 each time, so the distribution can also be written as a formula: {m:P(D=d)=frac(2d-1, 36)} for {m:d=1, 2, "..."~, 6}. Check it against the table: 4 appears 7 times, and {m:2*4-1=7}.</p>
+    </div>
+    <figure class="figure-lg">{fig:discrete-distributions-larger-score}<figcaption>The larger score on two fair dice. A larger score is more likely, because more pairs give it.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a distribution from data</h3>
+      <p>A caf&eacute; has 3 ovens. On 40 days it recorded how many were in use at noon: none on 6 days, one on 11 days, two on 15 days and all three on 8 days. Estimate the distribution of {m:N}, the number of ovens in use at noon.</p>
+      <ol class="steps"><li>Divide each count by the 40 days: {m:frac(6, 40)=0.15}, {m:frac(11, 40)=0.275}, {m:frac(15, 40)=0.375} and {m:frac(8, 40)=0.2}.</li><li>So the estimates are {m:P(N=0)=0.15}, {m:P(N=1)=0.275}, {m:P(N=2)=0.375} and {m:P(N=3)=0.2}.</li><li>Check: {m:6+11+15+8=40}, so they add up to 1.</li></ol>
+      <p>These are estimates from 40 days. Another 40 days would give slightly different ones.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two fair spinners are each numbered 1 to 4, with equal sectors. Both are spun, and {m:T} is the total of the two scores. Find {m:P(T=6)}.</p>
+      <ol class="steps"><li>The number of equally likely pairs is <span class="blank" data-answers="16">___</span>.</li><li>List the pairs with a total of 6. There are <span class="blank" data-answers="3">___</span> of them.</li><li>So {m:P(T=6)=}<span class="blank" data-answers="0.1875">___</span>, as a decimal.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4*4=16} pairs, each with probability {m:frac(1, 16)}. Three give a total of 6: (2, 4), (3, 3) and (4, 2). So {m:P(T=6)=frac(3, 16)=0.1875}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: experiments and data</h2>
+    <div class="q" data-answers="2/9" data-mode="exact">
+      <p class="qtext">Two fair dice are rolled. {m:G} is the difference between the scores: the larger minus the smaller, or 0 if they are equal. Find {m:P(G=2)}, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Which pairs have a difference of 2? Start with (1, 3) and (3, 1).</li><li>(1, 3), (2, 4), (3, 5), (4, 6), and each the other way round.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/36">Right value, but it can be simplified: divide the numerator and denominator by 4.</li>
+        <li data-if="1/9">That counts each pair one way only. (1, 3) and (3, 1) are different outcomes, so there are 8 pairs.</li>
+        <li data-if="0.222;0.2222">Right to a few decimal places, but the question asks for a fraction in its simplest form.</li>
+      </ul>
+      <div class="solution"><p>8 of the 36 pairs have a difference of 2, so {m:P(G=2)=frac(8, 36)=frac(2, 9)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/12" data-mode="value">
+      <p class="qtext">Two fair dice are rolled. {m:R} is the product of the two scores. Find {m:P(R=4)}, as a fraction. Type the number only.</p>
+      <ol class="ladder"><li>Which pairs multiply to make 4?</li><li>(1, 4), (4, 1) and (2, 2).</li></ol>
+      <ul class="wrong">
+        <li data-if="1/18">That counts (1, 4) and (4, 1) only. (2, 2) also has a product of 4.</li>
+        <li data-if="0.0833;0.083">That is right to a few decimal places, but the question asks for an exact fraction.</li>
+      </ul>
+      <div class="solution"><p>3 of the 36 pairs have a product of 4, so {m:P(R=4)=frac(3, 36)=frac(1, 12)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.09" data-mode="value">
+      <p class="qtext">A biased coin lands heads with probability 0.7 on each toss, independently. It is tossed until it lands heads, or until it has been tossed 3 times, whichever comes first. {m:X} is the number of tosses. Find {m:P(X=3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The third toss happens only if the first two are both tails.</li><li>Once the third toss happens, the tossing stops whatever it shows.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.063">That is tail, tail, head. The tossing also stops after tail, tail, tail, so add that case: {m:X=3} only needs the first two to be tails.</li>
+        <li data-if="0.027">That is three tails. The third toss can be a head or a tail: either way {m:X=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:X=3} when the first two tosses are tails: {m:P(X=3)=0.3*0.3=0.09}. Check: {m:P(X=1)=0.7} and {m:P(X=2)=0.3*0.7=0.21}, and {m:0.7+0.21+0.09=1}.</p></div>
+    </div>
+    <p>The next two questions use <a href="data-set.html">the practice data set</a>. Its column airfrost_days is the number of days of air frost in the month: days on which the lowest air temperature was below 0&nbsp;&deg;C. The table gives it for every November at Tiree, 1991 to 2020. (In the 2020 row the Met Office marks a value as estimated.) {m:A} is the number of days of air frost in a November at Tiree.</p>
+    <div class="data-region" role="region" aria-label="Days of air frost at Tiree in November, 1991 to 2020" tabindex="0">
+    <table class="data-table" id="tiree-november-frost">
+      <caption>Days of air frost at Tiree in November, 1991 to 2020</caption>
+      <thead><tr><th scope="col">Year</th><th scope="col">Days of air frost</th><th scope="col">Year</th><th scope="col">Days of air frost</th></tr></thead>
+      <tbody>
+        <tr><td>1991</td><td>0</td><td>2006</td><td>0</td></tr>
+        <tr><td>1992</td><td>0</td><td>2007</td><td>0</td></tr>
+        <tr><td>1993</td><td>0</td><td>2008</td><td>2</td></tr>
+        <tr><td>1994</td><td>0</td><td>2009</td><td>0</td></tr>
+        <tr><td>1995</td><td>0</td><td>2010</td><td>2</td></tr>
+        <tr><td>1996</td><td>3</td><td>2011</td><td>0</td></tr>
+        <tr><td>1997</td><td>0</td><td>2012</td><td>0</td></tr>
+        <tr><td>1998</td><td>1</td><td>2013</td><td>0</td></tr>
+        <tr><td>1999</td><td>0</td><td>2014</td><td>0</td></tr>
+        <tr><td>2000</td><td>0</td><td>2015</td><td>0</td></tr>
+        <tr><td>2001</td><td>0</td><td>2016</td><td>2</td></tr>
+        <tr><td>2002</td><td>1</td><td>2017</td><td>0</td></tr>
+        <tr><td>2003</td><td>0</td><td>2018</td><td>0</td></tr>
+        <tr><td>2004</td><td>0</td><td>2019</td><td>3</td></tr>
+        <tr><td>2005</td><td>0</td><td>2020</td><td>0</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-answers="0.233" data-mode="value">
+      <p class="qtext">Use the 30 Novembers in the table to estimate {m:P(A>=1)}, the probability that a November at Tiree has at least one day of air frost. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Count the Novembers with 1 or more days of air frost.</li><li>Divide the count by 30, the number of Novembers.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.767">That is the estimate of {m:P(A=0)}, Novembers with no air frost. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>7 Novembers have at least one day of air frost (two with 1, three with 2, two with 3), so the estimate is {m:frac(7, 30)=0.23333}, which is 0.233 to 3 significant figures. The full estimated distribution is {m:P(A=0)=frac(23, 30)}, {m:P(A=1)=frac(2, 30)}, {m:P(A=2)=frac(3, 30)} and {m:P(A=3)=frac(2, 30)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why might the distribution of {m:A} estimated from 1991 to 2020 be a poor model for Novembers at Tiree in the 2030s?</p>
+      <ul class="options">
+        <li data-correct>The climate may change, so air frost may become more or less common than it was from 1991 to 2020</li>
+        <li data-why="That is about the days inside one November. A counts whole Novembers, and the estimates are counts of Novembers, so they do not need the days to be independent.">Frost on one November day makes frost on the next day more likely</li>
+        <li data-why="One value marked estimated out of 30 changes the estimates very little. It is a reason to take care, not a reason the model fails in the 2030s.">The 2020 value is marked estimated, so none of the table can be used</li>
+      </ul>
+      <ol class="ladder"><li>The estimates describe the past 30 years.</li><li>What could make a future November different from those years?</li></ol>
+      <div class="solution"><p>Estimates from data describe the years they came from. If the climate changes, the probabilities of frost change too, and the old estimates no longer fit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from cumulative probabilities back to the table</h2>
+    <p>So far you have used a table to find cumulative probabilities. Now turn it round: you are given cumulative probabilities, or a fact about a range, and you find the probabilities in the table.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the table to a cumulative probability: add the probabilities up to {m:x}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From cumulative probabilities to the table: take each one away from the next. {m:P(X=x)} is {m:P(X<=x)} minus the cumulative probability of the value before {m:x}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: undoing the adding</h3>
+      <p>{m:X} takes the values 1 to 4. {m:P(X<=1)=0.15}, {m:P(X<=2)=0.4}, {m:P(X<=3)=0.8} and {m:P(X<=4)=1}. Find the distribution of {m:X}.</p>
+      <ol class="steps"><li>{m:P(X=1)=P(X<=1)=0.15}: there is no value below 1.</li><li>{m:P(X=2)=P(X<=2)-P(X<=1)=0.4-0.15=0.25}.</li><li>{m:P(X=3)=0.8-0.4=0.4} and {m:P(X=4)=1-0.8=0.2}.</li></ol>
+      <p>Check: {m:0.15+0.25+0.4+0.2=1}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two unknowns</h3>
+      <p>{m:X} takes the values 0 to 3, with {m:P(X=0)=0.2}, {m:P(X=1)=c}, {m:P(X=2)=d} and {m:P(X=3)=0.15}. Also {m:P(X<=1)=0.45}. Find {m:c} and {m:d}.</p>
+      <ol class="steps"><li>{m:P(X<=1)=0.2+c=0.45}, so {m:c=0.25}.</li><li>The probabilities add up to 1: {m:0.2+0.25+d+0.15=1}, so {m:d=0.4}.</li></ol>
+      <p>Two unknowns need two facts: here, a cumulative probability and the total of 1.</p>
+    </div>
+    <p><b>A range from cumulative probabilities.</b> The same idea works for a range. In lesson 4 the cumulative probabilities were 0.12, 0.32, 0.63, 0.86 and 1. The range {m:1<X<=4} is the values 2, 3 and 4: that is &ldquo;at most 4&rdquo; with &ldquo;at most 1&rdquo; taken away. So {m:P(1<X<=4)=P(X<=4)-P(X<=1)=0.86-0.12=0.74}, the same as adding {m:0.2+0.31+0.23}.</p>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} takes the values 0 to 3. {m:P(X<=0)=0.3}, {m:P(X<=1)=0.49}, {m:P(X<=2)=0.93} and {m:P(X<=3)=1}. Find the distribution of {m:X}.</p>
+      <ol class="steps"><li>{m:P(X=0)=0.3}, and {m:P(X=1)=0.49-0.3=}<span class="blank" data-answers="0.19">___</span>.</li><li>{m:P(X=2)=}<span class="blank" data-answers="0.44">___</span>.</li><li>{m:P(X=3)=}<span class="blank" data-answers="0.07">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(X=2)=0.93-0.49=0.44} and {m:P(X=3)=1-0.93=0.07}. Check: {m:0.3+0.19+0.44+0.07=1}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.36" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1 to 4. {m:P(X<=1)=0.12}, {m:P(X<=2)=0.47} and {m:P(X<=3)=0.83}. Find {m:P(X=3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X=3)=P(X<=3)-P(X<=2)}.</li><li>{m:0.83-0.47}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.83">That is {m:P(X<=3)}, which also counts 1 and 2. Take away {m:P(X<=2)}.</li>
+        <li data-if="0.35">That is {m:P(X<=2)-P(X<=1)}, which is {m:P(X=2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=3)=0.83-0.47=0.36}.</p></div>
+    </div>
+    <div class="q" data-answers="0.39" data-mode="value">
+      <p class="qtext">{m:X} takes the values 3 to 6, with {m:P(X=3)=c}, {m:P(X=4)=0.3}, {m:P(X=5)=d} and {m:P(X=6)=0.19}. Also {m:P(X<=4)=0.42}. Find {m:d}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X<=4)=c+0.3}, which gives {m:c}. Or use {m:P(X>=5)=1-0.42}.</li><li>{m:P(X>=5)=d+0.19}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.58">That is {m:1-0.42}, which is {m:P(X>=5)=d+0.19}. Take away 0.19.</li>
+        <li data-if="0.12">That is {m:c}. The question asks for {m:d}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=5)=1-0.42=0.58}, so {m:d=0.58-0.19=0.39}. Check: {m:c=0.12}, and {m:0.12+0.3+0.39+0.19=1}.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on the whole numbers from 1 to {m:n}, and {m:P(X<=6)=0.4}. Find {m:n}. Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>{m:X<=6} is 6 of the {m:n} values, so {m:P(X<=6)=frac(6, n)}.</li><li>Solve {m:frac(6, n)=0.4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.4">That is {m:6*0.4}. Solve {m:frac(6, n)=0.4} instead: {m:n=frac(6, 0.4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(6, n)=0.4}, so {m:n=frac(6, 0.4)=15}. Check: {m:frac(6, 15)=0.4}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:P(X=x)=kx} for {m:x=1, 2, "..."~, n}, and {m:k=frac(1, 28)}. Find {m:n}. Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>The probabilities add up to {m:k(1+2+"..."+n)=1}, so {m:1+2+"..."+n=28}.</li><li>Add 1, 2, 3, &hellip; until the total reaches 28.</li></ol>
+      <ul class="wrong">
+        <li data-if="28">28 is the total {m:1+2+"..."+n}, not {m:n}. Add whole numbers from 1 until you reach 28.</li>
+      </ul>
+      <div class="solution"><p>{m:1+2+3+4+5+6+7=28}, so {m:n=7}.</p></div>
+    </div>
+    <div class="q" data-answers="0.56" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1 to 4, with {m:P(X=1)=0.13}, {m:P(X=2)=c}, {m:P(X=3)=d} and {m:P(X=4)=0.1}. Also {m:P(X>=3)=0.31}. Find {m:c}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The probabilities add up to 1, and {m:d+0.1=0.31}.</li><li>So {m:0.13+c+0.31=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.69">That is {m:1-0.31}, which is {m:P(X<=2)=0.13+c}. Take away 0.13.</li>
+        <li data-if="0.21">That is {m:d}. The question asks for {m:c}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=2)=1-0.31=0.69}, so {m:c=0.69-0.13=0.56}. Check: {m:d=0.21}, and {m:0.13+0.56+0.21+0.1=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>When this model fails</h2>
+    <p>A probability distribution is a model. It is only as good as the assumptions used to build it. Check them in the context before you use it.</p>
+    <ul class="tick">
+      <li><b>Equally likely may not be true.</b> A uniform model, or a table built from equally likely outcomes, needs fair dice, coins or spinners. A spinner drawn by hand may have sectors of different sizes, so some scores turn up more often than the model says.</li>
+      <li><b>Independence may not be true.</b> Multiplying probabilities needs the events to be independent. Rain on Saturday makes rain on Sunday more likely, because weather systems last for days. So a table for the number of wet days in a weekend, built by multiplying, gives the wrong probabilities.</li>
+      <li><b>Estimates from data may not carry over.</b> A distribution estimated from one time or place describes that time or place. Ice cream sales counted in August would make a poor model for December.</li>
+      <li><b>The probabilities may change.</b> Using the same probabilities on every trial assumes that nothing changes from one trial to the next. A darts player who gets tired hits the target less often late in a long session than at the start, so a model that uses one hit probability for every throw is wrong.</li>
+      <li><b>A value may be missing.</b> A table gives probability 0 to every value it leaves out. If a value outside the table can happen, the model is wrong about it.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> when you are asked to criticise a distribution, name the assumption that fails and say <em>why</em> it fails in the context.</p>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A small aircraft has two engines, and both are fed from the same fuel tank. A model for the number of engines that fail on a flight multiplies the two engines&rsquo; failure probabilities. Why may this model be poor?</p>
+      <ul class="options">
+        <li data-correct>A fuel problem could stop both engines at once, so their failures are not independent</li>
+        <li data-why="A small probability can still be used in a model. The problem is that one cause could stop both engines.">Engine failures are too rare to model with probabilities</li>
+        <li data-why="The engines need not fail with the same probability for the model to work; multiplying needs independence, not equal probabilities.">The two engines may have different failure probabilities</li>
+      </ul>
+      <ol class="ladder"><li>Multiplying probabilities needs one assumption. Which?</li><li>Could one cause stop both engines?</li></ol>
+      <div class="solution"><p>The engines share a fuel tank, so dirty or empty fuel would affect both. One failing makes the other more likely to fail: they are not independent, and multiplying gives the wrong probability of both failing.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">At a fair, people guess the number of sweets in a jar. A student models the last digit of a guess as uniform on 0 to 9. Why may this model be poor?</p>
+      <ul class="options">
+        <li data-correct>People tend to guess round numbers, so guesses ending in 0 or 5 are likely to be more common</li>
+        <li data-why="The number in the jar is fixed, but the guesses vary from person to person, so the last digit of a guess is still a random variable.">The jar holds a fixed number of sweets, so a guess is not random</li>
+        <li data-why="Guesses close to the true number are more likely, but that is about the size of a guess. It does not say which last digits people choose.">Guesses near the true number are more likely than guesses far from it</li>
+      </ul>
+      <ol class="ladder"><li>A uniform model says every digit is equally likely.</li><li>When people make a guess, do they choose every last digit equally often?</li></ol>
+      <div class="solution"><p>People often choose round numbers, such as 250 or 175. So 0 and 5 are likely to turn up more often than 0.1 of the time, and the digits are not equally likely.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A bakery in a city estimates the distribution of the number of birthday cakes ordered in a week from a year of its records. It opens a second shop in a small village, and uses the same distribution to plan how many cakes the village shop will make. Why may the model be poor?</p>
+      <ul class="options">
+        <li data-correct>Far fewer people live in the village, so fewer cakes are likely to be ordered there than the city records suggest</li>
+        <li data-why="Independent weeks would not help: the estimates still describe the city shop&rsquo;s customers, not the village&rsquo;s.">Orders in one week do not affect the next week, so the model is fine</li>
+        <li data-why="A year of records is 52 weeks, which is enough to estimate the distribution for the city shop. The problem is using it somewhere else.">A year of records is too short to estimate any distribution</li>
+      </ul>
+      <ol class="ladder"><li>The estimates describe the shop and the weeks they came from.</li><li>Is the village shop like the city shop?</li></ol>
+      <div class="solution"><p>The estimates come from the city shop&rsquo;s customers. The village has far fewer people, so fewer cakes are likely to be ordered, and the city distribution does not fit the village shop.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Asha says:</b> a table gives {m:X} the probabilities 0.25, 0.3, 0.35 and 0.2. Every probability is between 0 and 1, so the table is a probability distribution. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The probabilities add up to 1.1, not 1, so it is not a distribution</li>
+        <li data-why="Each probability is between 0 and 1, so that part of her check is right. The slip is the other condition.">One of the probabilities is more than 1</li>
+        <li data-why="A table is a common way to give a distribution. The slip is in the numbers.">A distribution cannot be given as a table</li>
+      </ul>
+      <ol class="ladder"><li>A distribution has two conditions. Which did Asha check?</li><li>Add the four probabilities.</li></ol>
+      <div class="solution"><p>{m:0.25+0.3+0.35+0.2=1.1}. The probabilities of a distribution add up to exactly 1, so this table is not one.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Bilal says:</b> {m:P(X=x)=k(x+6)} for {m:x=1}, 2 and 3. There are 3 values, so {m:3k=1} and {m:k=frac(1, 3)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The probabilities are 7k, 8k and 9k, which add up to 24k, so k is one twenty-fourth</li>
+        <li data-why="Setting the total equal to 1 is right. The slip is in the total.">The total should be set equal to 3, not 1</li>
+        <li data-why="With k = 1/3 the probabilities would be 7/3, 8/3 and 3, which add up to 8. So 1/3 is wrong.">Nothing went wrong: k is one third</li>
+      </ul>
+      <ol class="ladder"><li>Put each value into the formula. What are the three probabilities?</li><li>{m:k(1+6)}, {m:k(2+6)} and {m:k(3+6)}.</li></ol>
+      <div class="solution"><p>The probabilities are {m:7k}, {m:8k} and {m:9k}. {m:24k=1}, so {m:k=frac(1, 24)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chloe says:</b> {m:X} takes the values 1 to 6, so {m:P(X<5)} is {m:P(X=1)+P(X=2)+"..."+P(X=5)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Less than 5 leaves out 5, so the sum stops at P(X = 4)</li>
+        <li data-why="Adding is right: the values cannot happen together. The slip is which values to add.">She should multiply the probabilities</li>
+        <li data-why="One minus at most 4 is the probability of 5 or 6, the opposite of what she wants.">It should be one minus the probability that X is at most 4</li>
+      </ul>
+      <ol class="ladder"><li>Which values of {m:X} are less than 5?</li><li>Is 5 less than 5?</li></ol>
+      <div class="solution"><p>{m:X<5} is the values 1, 2, 3 and 4. Her sum is {m:P(X<=5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dmitri says:</b> {m:X} takes the values 1 to 6, so {m:P(X>=4)=1-P(X<=4)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The complement of at least 4 is at most 3, so it is one minus the probability that X is at most 3</li>
+        <li data-why="Taking away from 1 is right: all the probabilities add up to 1. The slip is where the complement ends.">He should take it away from 6, not from 1</li>
+        <li data-why="The complement is a good method here. The slip is the 4.">He should not use the complement</li>
+      </ul>
+      <ol class="ladder"><li>Which values are in {m:X>=4}? Which are left?</li><li>1, 2 and 3 are left.</li></ol>
+      <div class="solution"><p>{m:P(X>=4)=1-P(X<=3)}. His version also removes {m:X=4}, so it gives {m:P(X>=5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Elif says:</b> two fair spinners are each numbered 1 to 3. The total is one of the 5 values 2 to 6, so the probability of a total of 6 is {m:frac(1, 5)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The 5 totals are not equally likely: 6 comes from 1 of the 9 equally likely pairs, so its probability is 1/9</li>
+        <li data-why="From 2 to 6 there are 6 minus 2, plus 1, which is 5 totals. The slip is treating them as equally likely.">There are 6 possible totals, not 5</li>
+        <li data-why="A total of 6 can happen, with a 3 on both spinners.">A total of 6 is impossible</li>
+      </ul>
+      <ol class="ladder"><li>Which outcomes are equally likely when two spinners are spun?</li><li>The {m:3*3=9} pairs. How many give a total of 6?</li></ol>
+      <div class="solution"><p>Only (3, 3) gives 6, so the probability is {m:frac(1, 9)}. A total in the middle, such as 4, can be made in more ways, so the totals are not uniform.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The bar chart shows the distribution of {m:X}. Which formula gives it?</p>
+      <figure class="qfig-lg">{fig:discrete-distributions-which-formula}</figure>
+      <ul class="options">
+        <li data-correct>P(X = x) is 5 minus x, all over 10, for x = 1, 2, 3, 4</li>
+        <li data-why="With x over 10 the bars would get taller from left to right.">P(X = x) is x over 10, for x = 1, 2, 3, 4</li>
+        <li data-why="A uniform distribution has bars of equal height.">P(X = x) is one quarter, for x = 1, 2, 3, 4</li>
+      </ul>
+      <ol class="ladder"><li>Read the heights of the bars from left to right.</li><li>Which formula gives 0.4 when {m:x=1}?</li></ol>
+      <div class="solution"><p>The heights are 0.4, 0.3, 0.2 and 0.1. {m:frac(5-x, 10)} gives {m:frac(4, 10)}, {m:frac(3, 10)}, {m:frac(2, 10)} and {m:frac(1, 10)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.52" data-mode="value">
+      <p class="qtext">{m:P(X=x)=k(x+2)} for {m:x=1}, 2, 3, 4 and 5. Find {m:P(X>3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The probabilities are {m:3k, 4k, 5k, 6k, 7k}, which add up to {m:25k}.</li><li>{m:X>3} is 4 and 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.72">That is {m:P(X>=3)}, which includes 3. &ldquo;More than 3&rdquo; leaves it out.</li>
+        <li data-if="0.48">That is {m:P(X<=3)}. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:25k=1}, so {m:k=0.04}. {m:P(X>3)=6k+7k=13k=0.52}.</p></div>
+    </div>
+    <div class="q" data-answers="0.38" data-mode="value">
+      <p class="qtext">A raffle has tickets numbered 1 to 50, and one is drawn at random. Find the probability that the number drawn is at least 32. Give the exact value as a decimal. Type the number only.</p>
+      <ol class="ladder"><li>Each of the 50 numbers is equally likely.</li><li>How many whole numbers are there from 32 to 50?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.36">That counts 33 to 50. &ldquo;At least 32&rdquo; includes 32: there are {m:50-32+1=19} numbers.</li>
+      </ul>
+      <div class="solution"><p>{m:50-32+1=19} numbers, so the probability is {m:frac(19, 50)=0.38}.</p></div>
+    </div>
+    <div class="q" data-answers="1/3" data-mode="value">
+      <p class="qtext">Spinner A has three equal sectors, numbered 1 to 3. Spinner B has two equal sectors, numbered 1 and 2. Both are spun, and {m:S} is the total of the two scores. Find {m:P(S=3)}, as a fraction. Type the number only.</p>
+      <ol class="ladder"><li>There are {m:3*2=6} equally likely pairs.</li><li>Which pairs, (A, B), give a total of 3?</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4">That treats the four totals 2, 3, 4 and 5 as equally likely. Count the pairs instead.</li>
+        <li data-if="0.333;0.3333">That is right to a few decimal places, but the question asks for an exact fraction.</li>
+      </ul>
+      <div class="solution"><p>(1, 2) and (2, 1) give 3: 2 of the 6 pairs, so {m:P(S=3)=frac(2, 6)=frac(1, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.27" data-mode="value">
+      <p class="qtext">{m:X} takes the values 10 to 13, with {m:P(X=10)=0.46}, {m:P(X=11)=3k}, {m:P(X=12)=2k} and {m:P(X=13)=k}. Find {m:P(X>=12)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:0.46+6k=1}, so find {m:k} first.</li><li>{m:X>=12} is 12 and 13: {m:2k+k=3k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.09">That is {m:k}. The question asks for {m:P(X>=12)=3k}.</li>
+        <li data-if="0.18">That is {m:P(X=12)} only. &ldquo;At least 12&rdquo; includes 13.</li>
+      </ul>
+      <div class="solution"><p>{m:6k=0.54}, so {m:k=0.09} and {m:P(X>=12)=3k=0.27}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} takes the whole numbers 0 to 9. Which of these is equal to {m:P(3<X<=7)}?</p>
+      <ul class="options">
+        <li data-correct>The probability that X is at most 7, minus the probability that X is at most 3</li>
+        <li data-why="Taking away at most 2 keeps X = 3, but X more than 3 leaves out 3.">The probability that X is at most 7, minus the probability that X is at most 2</li>
+        <li data-why="Taking away at most 4 also removes X = 4, which is in the range.">The probability that X is at most 7, minus the probability that X is at most 4</li>
+      </ul>
+      <ol class="ladder"><li>List the values in {m:3<X<=7}.</li><li>4, 5, 6 and 7. What do you take away from &ldquo;at most 7&rdquo; to leave them?</li></ol>
+      <div class="solution"><p>{m:3<X<=7} is 4, 5, 6 and 7. &ldquo;At most 7&rdquo; is 0 to 7; take away 0 to 3, which is &ldquo;at most 3&rdquo;.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
+    <h3>Question 1 (4 marks)</h3>
+    <p>The discrete random variable {m:X} has {m:P(X=x)=kx(x+1)} for {m:x=1, 2, 3, 4}.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that {m:k=frac(1, 40)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put each value of {m:x} into {m:kx(x+1)}.</li><li>Add the four probabilities and set the total equal to 1.</li></ol>
+      <div class="solution">
+        <p>The probabilities are {m:2k}, {m:6k}, {m:12k} and {m:20k}. They add up to {m:40k}, and {m:40k=1} gives {m:k=frac(1, 40)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the four probabilities {m:2k}, {m:6k}, {m:12k}, {m:20k}, added and set equal to 1</li><li><b>A1</b> for {m:40k=1}, so {m:k=frac(1, 40)}, with no errors seen</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.95" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:P(X>=2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The complement of {m:X>=2} is {m:X=1}.</li><li>{m:P(X=1)=2k=frac(2, 40)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.05">That is {m:P(X=1)}. Take it away from 1.</li>
+        <li data-if="0.8">That is {m:P(X>=3)}, which leaves out 2. &ldquo;At least 2&rdquo; includes 2.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X>=2)=1-P(X=1)=1-frac(2, 40)=frac(38, 40)=0.95}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-P(X=1)}, or {m:frac(6+12+20, 40)}</li><li><b>A1</b> for 0.95</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>A spinner lands on 1 with probability 0.5, on 2 with probability 0.3 and on 3 with probability 0.2. It is spun twice. {m:S} is the total of the two scores.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:P(S=4)=0.29}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which pairs of scores give a total of 4?</li><li>(1, 3), (3, 1) and (2, 2). Multiply along each, then add.</li></ol>
+      <div class="solution">
+        <p>The pairs are (1, 3), (3, 1) and (2, 2). {m:P(S=4)=0.5*0.2+0.2*0.5+0.3*0.3=0.1+0.1+0.09=0.29}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the three pairs (1, 3), (3, 1) and (2, 2)</li><li><b>M1</b> for multiplying the probabilities in each pair and adding</li><li><b>A1</b> for 0.29 from correct working</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.84" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:P(S<=4)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:S<=4} is the totals 2, 3 and 4.</li><li>{m:P(S=2)=0.5*0.5} and {m:P(S=3)=0.5*0.3+0.3*0.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.55">That is {m:P(S<=3)}. &ldquo;At most 4&rdquo; includes 4.</li>
+        <li data-if="0.16">That is {m:P(S>=5)}, the complement. Take it away from 1.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(S=2)=0.25} and {m:P(S=3)=0.15+0.15=0.3}. So {m:P(S<=4)=0.25+0.3+0.29=0.84}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:P(S=2)=0.25}</li><li><b>B1</b> for {m:P(S=3)=0.3}</li><li><b>A1</b> for 0.84</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] State two assumptions, in the context of the spinner, that you used in your working. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Why could you multiply the probabilities of the two spins?</li><li>Why could you use the same probabilities for the second spin as for the first?</li></ol>
+      <div class="solution">
+        <p>The two spins are independent: the first spin does not affect the second. The spinner has the same probabilities (0.5, 0.3, 0.2) on both spins.</p>
+        <ul class="markscheme"><li><b>B1</b> for &ldquo;the spins are independent&rdquo;, in context</li><li><b>B1</b> for &ldquo;the probabilities are the same on each spin&rdquo;, in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks)</h3>
+    <p>A computer program chooses a whole number from 1 to 30, each equally likely. {m:X} is the number chosen.</p>
+    <div class="q" data-answers="1/30" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Write down {m:P(X=17)}, as a fraction. Type the number only.</p>
+      <ol class="ladder"><li>{m:X} has a discrete uniform distribution.</li><li>How many values are there?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0333;0.033">That is right to a few decimal places, but the question asks for an exact fraction.</li>
+      </ul>
+      <div class="solution">
+        <p>30 equally likely values, so {m:P(X=17)=frac(1, 30)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:frac(1, 30)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4/15" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that {m:X} is a factor of 30, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>List the factors of 30 in pairs that multiply to make 30: 1 and 30, 2 and 15, and so on.</li><li>Count them, then divide by the 30 equally likely values.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/30">Right value, but it can be simplified: divide the numerator and denominator by 2.</li>
+        <li data-if="7/30">That misses a factor. 1 and 30 are factors of 30 as well.</li>
+        <li data-if="6/30">That misses two factors. 1 and 30 are factors of 30 as well.</li>
+      </ul>
+      <div class="solution">
+        <p>The factors are 1, 2, 3, 5, 6, 10, 15 and 30: 8 of the 30 values. {m:frac(8, 30)=frac(4, 15)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for 8 factors of 30 out of 30</li><li><b>A1</b> for {m:frac(4, 15)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1/25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The program is run twice, independently. Find the probability that both numbers chosen are more than 24, as a fraction. Type the number only.</p>
+      <ol class="ladder"><li>One number is more than 24 when it is 25, 26, 27, 28, 29 or 30.</li><li>The two runs are independent, so multiply.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/5">That is the probability for one run. Both runs must give more than 24, so multiply two of them.</li>
+        <li data-if="2/5">You added the two probabilities. &ldquo;Both&rdquo; for independent events means multiply.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X>24)=frac(6, 30)=frac(1, 5)}, so the probability that both are more than 24 is {m:frac(1, 5)*frac(1, 5)=frac(1, 25)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(frac(6, 30))^2}</li><li><b>A1</b> for {m:frac(1, 25)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the probabilities add up to 1.</b> On any one trial, {m:X} takes exactly one value. So the events {m:X=x} are mutually exclusive, and you can add their probabilities. Between them they cover every outcome, so the total is the probability that something happens, which is 1.</li>
+      <li><b>Why you add for a range.</b> &ldquo;{m:X} is at most 3&rdquo; means {m:X=1} or {m:X=2} or {m:X=3}. These are mutually exclusive, so the probability of the &ldquo;or&rdquo; is the sum.</li>
+      <li><b>Why the complement works.</b> Every value of {m:X} is either at least {m:a} or less than {m:a}, never both. So {m:P(X>=a)+P(X<a)=1}.</li>
+      <li><b>Why each uniform probability is {m:frac(1, n)}.</b> The {m:n} values have the same probability, and the {m:n} probabilities add up to 1. So each one is 1 divided by {m:n}.</li>
+      <li><b>Why each pair of dice has probability {m:frac(1, 36)}.</b> The two dice are independent, so the probability of a pair is {m:frac(1, 6)*frac(1, 6)}. That is why you can count pairs in the table of 36.</li>
+      <li><b>Why cumulative probabilities can be undone.</b> {m:P(X<=x)} is {m:P(X=x)} plus the cumulative probability of the value before. Taking one away from the other leaves {m:P(X=x)}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Checking only that each probability is between 0 and 1, and not that they add up to 1 (or the other way round).</li>
+      <li>Writing {m:nk=1} for {m:n} values when the probabilities are {m:k}, {m:2k}, {m:3k} and so on. Add what the formula gives.</li>
+      <li>Giving {m:k} when the question asks for a probability such as {m:5k}.</li>
+      <li>Treating &ldquo;less than&rdquo; or &ldquo;more than&rdquo; as if the end value were included.</li>
+      <li>Writing {m:P(X>=a)=1-P(X<=a)}. The complement of {m:X>=a} is {m:X<a}.</li>
+      <li>Counting values from {m:a} to {m:b} as {m:b-a}. There are {m:b-a+1}.</li>
+      <li>Treating totals of two dice as equally likely. Count the 36 equally likely pairs instead.</li>
+      <li>Forgetting that (1, 3) and (3, 1) are different outcomes.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="discrete-distributions">
+      <li><label><input type="checkbox"> say what a discrete random variable is, and read {m:P(X=x)}</label></li>
+      <li><label><input type="checkbox"> write a probability distribution as a table, and check that it is one</label></li>
+      <li><label><input type="checkbox"> find a missing probability, or an unknown {m:k}, from a table or a formula</label></li>
+      <li><label><input type="checkbox"> find {m:P(X<=x)}, {m:P(X<x)}, {m:P(X>=x)} and the probability of a range</label></li>
+      <li><label><input type="checkbox"> use the discrete uniform distribution</label></li>
+      <li><label><input type="checkbox"> build a distribution from an experiment such as two dice, or estimate one from data</label></li>
+      <li><label><input type="checkbox"> find the table from cumulative probabilities</label></li>
+      <li><label><input type="checkbox"> say, in context, why a distribution may be a poor model</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

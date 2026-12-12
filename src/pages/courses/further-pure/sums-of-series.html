@@ -5,7 +5,7 @@
       <span class="eyebrow">Algebra, series and graphs &middot; Part 1</span>
       <h1>Standard sums</h1>
       <p class="lead">Adding up the first {m:n} terms of a series one by one is slow, and a formula for the total is faster. This page gives you the standard results for the sum of the whole numbers, of their squares and of their cubes, and shows how to build the sum of almost any polynomial series from them. It also shows how to write the answer as a factorised formula and how to find the number of terms from a given total.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the next topics, Proof by induction, where these results are the first things you prove, and Method of differences. It comes back in De Moivre&rsquo;s theorem, in Maclaurin series, and in probability and statistics at university, where sums of squares are everywhere.</p>
+      <p class="where-use"><b>Where you will use this:</b> in later topics: Proof by induction, where these results are the first things you prove, and Method of differences. It also comes back in probability and statistics at university, where sums of squares are everywhere.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -17,7 +17,7 @@
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/series-arithmetic.html">Arithmetic sequences and series</a> and <a href="../a-level/polynomials.html">Polynomials</a>. You need sigma notation, the sum of an arithmetic series, and how to multiply out and factorise algebraic expressions. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-sigma-notation-and-the-whole-numbers">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is AS content for AQA, Edexcel and OCR MEI. OCR A teaches it in the second year. You must learn the sum of the whole numbers. The sums of squares and of cubes are given in the formula booklets of AQA, OCR A and OCR MEI. Check your own board&rsquo;s booklet, and learn them if they are not there. This page writes the sums as {m:sum(r=1, n)r^2} with the counter {m:r}, as all the boards do.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is AS content for AQA, Edexcel and OCR MEI. OCR A teaches it in the second year. You must learn the sum of the whole numbers. The sums of squares and of cubes are in most boards&rsquo; formula booklets. Check your own, and learn them if they are not there. This page writes the sums as {m:sum(r=1, n)r^2} with the counter {m:r}, as all the boards do.</p>
     <p><b>Calculator or by hand?</b> Your calculator may have a sigma key that adds a series. Use it to check an answer, but exam questions often say &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, and they ask for a formula in {m:n}, which a calculator cannot give. So every question here is meant to be done by hand. Series that cancel in pairs, and proofs by induction, are later topics.</p></div>
   </div>
 </section>
@@ -44,10 +44,13 @@
       </ul>
       <div class="solution"><p>{m:S_20=frac(20, 2)(1+20)=10*21=210}.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">{m:r(r+3)} expands to {m:r^2+kr}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Multiply each term in the bracket by {m:r}.</li><li>{m:r*r=r^2}, and {m:r*3} is the other term.</li></ol>
-      <div class="solution"><p>{m:r(r+3)=r*r+r*3=r^2+3r}, so {m:k=3}.</p></div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:2r(r+3)} expands to {m:2r^2+kr}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply each term in the bracket by {m:2r}.</li><li>{m:2r*r=2r^2}, and {m:2r*3} is the other term.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the 3 in the bracket. The multiplier {m:2r} multiplies it too, so the other term is {m:2r*3}.</li>
+      </ul>
+      <div class="solution"><p>{m:2r(r+3)=2r*r+2r*3=2r^2+6r}, so {m:k=6}.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="7" data-mode="value">
@@ -85,7 +88,7 @@
     <h2>1. Sigma notation and the whole numbers</h2>
     <p>The Greek capital letter sigma, &Sigma;, means &ldquo;add up&rdquo;. The number below it is the first value of the counter {m:r}, the number above is the last, and the expression after it says what to add. So {m:sum(r=1, 4)r^2=1+4+9+16=30}. The letter {m:r} is only a counter and does not appear in the answer.</p>
     <p>This topic is about adding up the first {m:n} terms of a series <em>in one formula</em>, without adding the terms one by one. That needs three standard results, and two rules for combining them. This lesson has the first result and the rules.</p>
-    <p><b>Two rules.</b> A sum of terms is the sum of the separate sums: {m:sum(r=1, n)(f(r)+g(r))=sum(r=1, n)f(r)+sum(r=1, n)g(r)}. A number multiplying every term comes outside: {m:sum(r=1, n)k f(r)=ksum(r=1, n)f(r)}.</p>
+    <p><b>Two rules.</b> A sum of terms is the sum of the separate sums: {m:sum(r=1, n)(f(r)+g(r))=sum(r=1, n)f(r)+sum(r=1, n)g(r)}. A number multiplying every term comes outside: {m:sum(r=1, n)c f(r)=csum(r=1, n)f(r)}.</p>
     <p><b>A constant.</b> A term that does not contain {m:r} is the same in every one of the {m:n} terms, so {m:sum(r=1, n)c=nc}. In particular {m:sum(r=1, n)1=n}.</p>
     <p><b>The whole numbers.</b> {m:sum(r=1, n)r=1+2+3+"..."+n=frac(n(n+1), 2)}. This is the sum of an arithmetic series from Arithmetic sequences and series, and you need to know it.</p>
     <div class="key">
@@ -192,7 +195,7 @@
     <h2>2. The sum of the squares</h2>
     <p>The sum of the squares of the first {m:n} whole numbers is</p>
     <p>{m:sum(r=1, n)r^2=1^2+2^2+3^2+"..."+n^2=frac(n(n+1)(2n+1), 6)}.</p>
-    <p>Try it with {m:n=4}: {m:1+4+9+16=30}, and {m:frac(4*5*9, 6)=frac(180, 6)=30}. The result is not obvious, and the page ends with a derivation in Why it works. In an exam you use the result, and it is in the formula booklets of AQA, OCR A and OCR MEI. Check your own board&rsquo;s booklet, and learn it if it is not there.</p>
+    <p>Try it with {m:n=4}: {m:1+4+9+16=30}, and {m:frac(4*5*9, 6)=frac(180, 6)=30}. The result is not obvious, and the page ends with a derivation in Why it works. In an exam you use the result. It is in most boards&rsquo; formula booklets. Check your own, and learn it if it is not there.</p>
     <p>The formula has three factors in the numerator: {m:n}, {m:n+1} and {m:2n+1}. Always check a formula you have written from memory with {m:n=1}. A single term must give {m:1^2=1}: {m:frac(1*2*3, 6)=1}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:sum(r=1, n)r^2=frac(n(n+1)(2n+1), 6)}. Put your value of {m:n} in all three factors, multiply, then divide by 6.</p>
@@ -248,13 +251,13 @@
       </ul>
       <div class="solution"><p>{m:frac(12*13*25, 6)=650}.</p></div>
     </div>
-    <div class="q" data-answers="1140" data-mode="value">
-      <p class="qtext">Work out {m:sum(r=1, 9)4r^2}. Type only the number.</p>
-      <ol class="ladder"><li>Take the 4 outside the sum.</li><li>{m:sum(r=1, 9)r^2=285}.</li></ol>
+    <div class="q" data-answers="560" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 7)4r^2}. Type only the number.</p>
+      <ol class="ladder"><li>Take the 4 outside the sum.</li><li>{m:sum(r=1, 7)r^2=140}.</li></ol>
       <ul class="wrong">
-        <li data-if="285">That is {m:sum(r=1, 9)r^2}. Every term has a factor 4, so multiply the sum by 4.</li>
+        <li data-if="140">That is {m:sum(r=1, 7)r^2}. Every term has a factor 4, so multiply the sum by 4.</li>
       </ul>
-      <div class="solution"><p>{m:4*285=1140}.</p></div>
+      <div class="solution"><p>{m:4*140=560}.</p></div>
     </div>
     <div class="q" data-answers="9455" data-mode="value">
       <p class="qtext">Find the sum of the squares of the first 30 positive whole numbers. Type only the number.</p>
@@ -278,7 +281,7 @@
       <p class="qtext">Which of these is the sum {m:sum(r=1, n)r^2}?</p>
       <ul class="options">
         <li data-correct>It is {m:frac(n(n+1)(2n+1), 6)}</li>
-        <li data-why="This is twice the right answer. Test n = 1: it gives 2, but the sum is just 1 squared = 1.">It is {m:frac(n(n+1)(2n+1), 3)}</li>
+        <li data-why="This is twice the right answer. Test n = 1: it gives 2, but the sum is 1 squared = 1.">It is {m:frac(n(n+1)(2n+1), 3)}</li>
         <li data-why="That is the sum of the numbers, the sum from r = 1 to n of r. Test n = 2: it gives 3, but 1+4 = 5.">It is {m:frac(n(n+1), 2)}</li>
       </ul>
       <ol class="ladder"><li>Test each choice with {m:n=1} and {m:n=2}.</li><li>The sum is 1 for {m:n=1} and 5 for {m:n=2}.</li></ol>
@@ -302,7 +305,7 @@
     <p>The sum of the cubes of the first {m:n} whole numbers is</p>
     <p>{m:sum(r=1, n)r^3=1^3+2^3+3^3+"..."+n^3=frac(n^2(n+1)^2, 4)=(frac(n(n+1), 2))^2}.</p>
     <p>The last form says that the sum of the cubes is the <em>square of the sum of the numbers</em>: {m:sum(r=1, n)r^3=(sum(r=1, n)r)^2}. Try it with {m:n=3}: {m:1+8+27=36} and {m:(1+2+3)^2=6^2=36}. It is the easiest of the three results to remember and to use, because you only need {m:frac(n(n+1), 2)}, then square it.</p>
-    <p>It is in the formula booklets of AQA, OCR A and OCR MEI. Check your own board&rsquo;s booklet, and learn it if it is not there. As before, test a remembered formula with {m:n=1}: {m:frac(1^2*2^2, 4)=1}.</p>
+    <p>It is in most boards&rsquo; formula booklets. Check your own, and learn it if it is not there. As before, test a remembered formula with {m:n=1}: {m:frac(1^2*2^2, 4)=1}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:sum(r=1, n)r^3=(frac(n(n+1), 2))^2}. Work out {m:frac(n(n+1), 2)}, then square it.</p>
     </div>
@@ -373,13 +376,13 @@
       </ul>
       <div class="solution"><p>{m:28^2=784}.</p></div>
     </div>
-    <div class="q" data-answers="729" data-mode="value">
-      <p class="qtext">Work out {m:sum(r=1, 9)r^3-sum(r=1, 8)r^3}. Type only the number.</p>
+    <div class="q" data-answers="6859" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 19)r^3-sum(r=1, 18)r^3}. Type only the number.</p>
       <ol class="ladder"><li>The first sum is the second sum plus one more term.</li><li>Which term is it?</li></ol>
       <ul class="wrong">
-        <li data-if="2025">That is the first sum only. Subtract the second.</li>
+        <li data-if="36100">That is the first sum only. Subtract the second.</li>
       </ul>
-      <div class="solution"><p>{m:sum(r=1, 9)r^3=45^2=2025} and {m:sum(r=1, 8)r^3=36^2=1296}, so the difference is {m:2025-1296=729}. It is the ninth term, {m:9^3=729}.</p></div>
+      <div class="solution"><p>{m:sum(r=1, 19)r^3=190^2=36100} and {m:sum(r=1, 18)r^3=171^2=29241}, so the difference is {m:36100-29241=6859}. It is the 19th term, {m:19^3=6859}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these is the sum {m:sum(r=1, n)r^3}?</p>
@@ -428,7 +431,7 @@
     <div class="worked">
       <h3>Worked example: in terms of n</h3>
       <p>Show that {m:sum(r=1, n)r(r+1)=frac(n(n+1)(n+2), 3)}.</p>
-      <ol class="steps"><li>{m:r(r+1)=r^2+r}, so the sum is {m:sum(r=1, n)r^2+sum(r=1, n)r}.</li><li>{m:=frac(n(n+1)(2n+1), 6)+frac(n(n+1), 2)}. Put them over 6 and take out {m:n(n+1)}: {m:=frac(n(n+1)(2n+1+3), 6)}.</li><li>{m:(2n+1)+3=2n+4=2(n+2)}, so the sum is {m:frac(n(n+1)*2(n+2), 6)}.</li></ol>
+      <ol class="steps"><li>{m:r(r+1)=r^2+r}, so the sum is {m:sum(r=1, n)r^2+sum(r=1, n)r}.</li><li>{m:=frac(n(n+1)(2n+1), 6)+frac(n(n+1), 2)}. Write the second fraction over 6: {m:frac(n(n+1), 2)=frac(3n(n+1), 6)}. Both numerators now have the factor {m:n(n+1)}. Take it out: {m:=frac(n(n+1)(2n+1+3), 6)}.</li><li>{m:(2n+1)+3=2n+4=2(n+2)}, so the sum is {m:frac(n(n+1)*2(n+2), 6)}.</li></ol>
       <p>Cancelling the 2 against the 6 gives {m:frac(n(n+1)(n+2), 3)}.</p>
     </div>
     <div class="worked faded">
@@ -493,23 +496,23 @@
       </ul>
       <div class="solution"><p>{m:3*285+45-2*9=855+45-18=882}.</p></div>
     </div>
-    <div class="q" data-answers="85" data-mode="value">
-      <p class="qtext">Work out {m:sum(r=1, 5)r(r+2)}. Type only the number.</p>
-      <ol class="ladder"><li>Multiply out first: {m:r(r+2)=r^2+2r}.</li><li>The sum of {m:2r} is {m:2*15}.</li></ol>
+    <div class="q" data-answers="196" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 7)r(r+2)}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply out first: {m:r(r+2)=r^2+2r}.</li><li>The sum of {m:2r} is {m:2*28}.</li></ol>
       <ul class="wrong">
-        <li data-if="70">The second part is {m:2r}, so its sum is {m:2*15=30}, not 15.</li>
+        <li data-if="168">The second part is {m:2r}, so its sum is {m:2*28=56}, not 28.</li>
       </ul>
-      <div class="solution"><p>{m:55+2*15=85}.</p></div>
+      <div class="solution"><p>{m:140+2*28=196}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these is {m:sum(r=1, n)(r^2+r)}?</p>
+      <p class="qtext">Which of these is {m:sum(r=1, n)(3r^2+r)}?</p>
       <ul class="options">
-        <li data-correct>It is {m:frac(n(n+1)(n+2), 3)}</li>
-        <li data-why="That is the sum from r = 1 to n of r squared only. The sum of r has not been added.">It is {m:frac(n(n+1)(2n+1), 6)}</li>
-        <li data-why="The two sums are added, not multiplied. Test n = 1: this gives 1, but the sum is 1 + 1 = 2.">It is {m:frac(n(n+1)(2n+1), 6)*frac(n(n+1), 2)}</li>
+        <li data-correct>It is {m:n(n+1)^2}</li>
+        <li data-why="That is the sum of 3r squared only. The sum of r has not been added. Test n = 1: this gives 3, but the sum is 3 + 1 = 4.">It is {m:frac(n(n+1)(2n+1), 2)}</li>
+        <li data-why="That is the sum of r squared plus r. Each r squared has a multiplier 3, so the squares need tripling. Test n = 1: this gives 2, but the sum is 4.">It is {m:frac(n(n+1)(n+2), 3)}</li>
       </ul>
-      <ol class="ladder"><li>Test each choice with {m:n=1}: the sum is {m:1^2+1=2}.</li><li>Then test the survivor with {m:n=2}: the sum is {m:2+6=8}.</li></ol>
-      <div class="solution"><p>{m:frac(n(n+1)(2n+1), 6)+frac(n(n+1), 2)=frac(n(n+1)(n+2), 3)}, which gives 2 for {m:n=1} and {m:frac(2*3*4, 3)=8} for {m:n=2}.</p></div>
+      <ol class="ladder"><li>Test each choice with {m:n=1}: the sum is {m:3*1^2+1=4}.</li><li>Then test the survivor with {m:n=2}: the sum is {m:4+14=18}.</li></ol>
+      <div class="solution"><p>{m:3*frac(n(n+1)(2n+1), 6)=frac(n(n+1)(2n+1), 2)}. Add {m:frac(n(n+1), 2)}: {m:frac(n(n+1)(2n+2), 2)=n(n+1)^2}. This gives 4 for {m:n=1} and {m:2*3^2=18} for {m:n=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">How should {m:sum(r=1, n)r(r+1)} be started?</p>
@@ -552,9 +555,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Work out {m:sum(r=5, 12)r^2}.</p>
-      <ol class="steps"><li>Up to 12: {m:sum(r=1, 12)r^2=650}.</li><li>Up to 4: {m:sum(r=1, 4)r^2=}<span class="blank" data-answers="30">___</span>.</li><li>The difference is <span class="blank" data-answers="620">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:650-30=620}.</p></details>
+      <p>Work out {m:sum(r=7, 12)r^2}.</p>
+      <ol class="steps"><li>Up to 12: {m:sum(r=1, 12)r^2=650}.</li><li>Up to 6: {m:sum(r=1, 6)r^2=}<span class="blank" data-answers="91">___</span>.</li><li>The difference is <span class="blank" data-answers="559">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:650-91=559}.</p></details>
     </div>
   </div>
 </section>
@@ -635,7 +638,7 @@
     <h2>6. Reading a series: finding the general term</h2>
     <p>Sometimes the series is written out, not in sigma notation. To sum it, find the formula for the {m:r}th term, then write the series as a sum. Look at how each term changes with its position {m:r}.</p>
     <p>The series {m:1*2+2*3+3*4+"..."} has {m:r}th term {m:r(r+1)}. The series {m:2^2+4^2+6^2+"..."} has {m:r}th term {m:(2r)^2=4r^2}. The odd numbers {m:1+3+5+"..."} have {m:r}th term {m:2r-1}. Test your formula with {m:r=1} and {m:r=2} against the first terms.</p>
-    <p>The last term tells you the top limit. If the last term is {m:(2n)^2}, the counter {m:r} runs to {m:n}. If a sum is up to {m:2n} terms, write {m:2n} wherever the formula has {m:n}.</p>
+    <p>The last term tells you the top limit. If the last term is {m:(2n)^2}, the counter {m:r} runs to {m:n}. If a sum is up to {m:2n} terms, write {m:2n} wherever the formula has {m:n}. For example, with {m:n=3}, {m:sum(r=1, 2n)r} is {m:1+2+3+4+5+6=21}. The formula with 6 in place of {m:n} gives {m:frac(6*7, 2)=21}. In letters: {m:sum(r=1, 2n)r=frac(2n(2n+1), 2)}.</p>
     <div class="key">
       <p><b>Key idea:</b> Find the {m:r}th term, check it against the first two terms, write the series as {m:sum(r=1, n)u_r} and use the standard sums.</p>
     </div>
@@ -669,14 +672,14 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: reading a series</h2>
     <div class="q" data-type="mc">
-      <p class="qtext">What is the {m:r}th term of {m:1*2+2*3+3*4+"..."}?</p>
+      <p class="qtext">What is the {m:r}th term of {m:1*5+2*6+3*7+"..."}?</p>
       <ul class="options">
-        <li data-correct>It is {m:r(r+1)}</li>
-        <li data-why="That is the second factor only. Each term is the product of two numbers: r and r+1.">It is {m:r+1}</li>
-        <li data-why="That is 1, 4, 9, but the terms are 2, 6, 12.">It is {m:r^2}</li>
+        <li data-correct>It is {m:r(r+4)}</li>
+        <li data-why="That is the second factor only. Each term is the product of two numbers: r and r+4.">It is {m:r+4}</li>
+        <li data-why="That is 5, 10, 15, but the terms are 5, 12, 21.">It is {m:5r}</li>
       </ul>
-      <ol class="ladder"><li>Each term is a product of two consecutive whole numbers.</li><li>The first term is {m:1*2}, the second is {m:2*3}.</li></ol>
-      <div class="solution"><p>Position {m:r} gives {m:r*(r+1)}. Check: {m:r=1} gives 2, and {m:r=3} gives 12.</p></div>
+      <ol class="ladder"><li>Each term is a product of two numbers. The first is {m:r}.</li><li>The first term is {m:1*5}, the second is {m:2*6}.</li></ol>
+      <div class="solution"><p>Position {m:r} gives {m:r*(r+4)}. Check: {m:r=1} gives 5, and {m:r=3} gives 21.</p></div>
     </div>
     <div class="q" data-answers="112" data-mode="value">
       <p class="qtext">Work out {m:1*2+2*3+3*4+"..."+6*7}. Type only the number.</p>
@@ -695,13 +698,14 @@
       </ul>
       <div class="solution"><p>{m:4*204=816}.</p></div>
     </div>
-    <div class="q" data-answers="144" data-mode="value">
-      <p class="qtext">Work out the sum of the first 12 odd numbers, {m:1+3+5+"..."}. Type only the number.</p>
-      <ol class="ladder"><li>The {m:r}th odd number is {m:2r-1}.</li><li>{m:sum(r=1, 12)r=78}.</li></ol>
+    <div class="q" data-answers="195" data-mode="value">
+      <p class="qtext">Work out the sum of the first 13 terms of {m:3+5+7+"..."}. Type only the number.</p>
+      <ol class="ladder"><li>The {m:r}th term is {m:2r+1}: it gives 3, 5, 7 for {m:r=1, 2, 3}.</li><li>{m:sum(r=1, 13)r=91}.</li></ol>
       <ul class="wrong">
-        <li data-if="156">That is {m:2*78}. Each term is {m:2r-1}, so take away {m:1*12=12}.</li>
+        <li data-if="182">That is {m:2*91}. Each term is {m:2r+1}, so add {m:1*13=13}.</li>
+        <li data-if="169">That is {m:13^2}, the sum of the first 13 odd numbers. This series starts at 3, not at 1.</li>
       </ul>
-      <div class="solution"><p>{m:sum(r=1, 12)(2r-1)=2*78-12=144}, which is {m:12^2}.</p></div>
+      <div class="solution"><p>{m:sum(r=1, 13)(2r+1)=2*91+13=195}.</p></div>
     </div>
     <div class="q" data-answers="2025" data-mode="value">
       <p class="qtext">Work out {m:1^3+2^3+3^3+"..."+9^3}. Type only the number.</p>
@@ -743,7 +747,7 @@
   <div class="wrap narrow">
     <h2>7. Factorising results and solving for n</h2>
     <p>Exam questions often ask you to <b>show that</b> a sum equals a factorised formula, or to <b>find</b> {m:n} for a given total. Both use the same standard sums.</p>
-    <p><b>To show a factorised result:</b> split the sum, put each standard sum over a common denominator, take out the common factor {m:n(n+1)}, and simplify what is left. Finish on the form the question gives.</p>
+    <p><b>To show a factorised result:</b> split the sum, put each standard sum over a common denominator, take out the common factor {m:n(n+1)} (or only {m:n} if the sum has a constant term), and simplify what is left. Finish on the form the question gives.</p>
     <p><b>To find n for a given total:</b> write the sum as a formula in {m:n} and make it equal to the total. If it gives a quadratic, factorise it, and reject any negative or fractional {m:n}: the number of terms is a positive whole number. If it gives a cubic or more, try whole numbers: the sums grow quickly, so only a few tries are needed.</p>
     <div class="key">
       <p><b>Key idea:</b> Put each standard sum over a common denominator and take out {m:n(n+1)}. To find {m:n}, equate the formula to the total and reject any {m:n} that is not a positive whole number.</p>
@@ -751,13 +755,13 @@
     <div class="worked">
       <h3>Worked example: show that</h3>
       <p>Show that {m:sum(r=1, n)r(r+3)=frac(n(n+1)(n+5), 3)}.</p>
-      <ol class="steps"><li>{m:r(r+3)=r^2+3r}, so the sum is {m:sum(r=1, n)r^2+3sum(r=1, n)r}.</li><li>{m:=frac(n(n+1)(2n+1), 6)+frac(3n(n+1), 2)=frac(n(n+1)(2n+1+9), 6)}.</li><li>{m:(2n+1)+9=2n+10=2(n+5)}, so the sum is {m:frac(n(n+1)*2(n+5), 6)}.</li></ol>
+      <ol class="steps"><li>{m:r(r+3)=r^2+3r}, so the sum is {m:sum(r=1, n)r^2+3sum(r=1, n)r}.</li><li>{m:=frac(n(n+1)(2n+1), 6)+frac(3n(n+1), 2)}. Over 6: {m:frac(3n(n+1), 2)=frac(9n(n+1), 6)}. Take out {m:n(n+1)}: {m:=frac(n(n+1)(2n+1+9), 6)}.</li><li>{m:(2n+1)+9=2n+10=2(n+5)}, so the sum is {m:frac(n(n+1)*2(n+5), 6)}.</li></ol>
       <p>Cancelling the 2 against the 6 gives {m:frac(n(n+1)(n+5), 3)}. Check with {m:n=2}: {m:1*4+2*5=14} and {m:frac(2*3*7, 3)=14}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a quadratic</h3>
       <p>Find {m:n} when {m:sum(r=1, n)(2r+1)=143}.</p>
-      <ol class="steps"><li>From lesson 1, {m:sum(r=1, n)(2r+1)=n(n+2)}.</li><li>{m:n^2+2n=143}, so {m:n^2+2n-143=0}.</li><li>Factorise: {m:(n-11)(n+13)=0}.</li></ol>
+      <ol class="steps"><li>Split the sum: {m:sum(r=1, n)(2r+1)=2*frac(n(n+1), 2)+n}.</li><li>{m:=n(n+1)+n=n^2+2n}, so the equation is {m:n^2+2n=143}, or {m:n^2+2n-143=0}.</li><li>Factorise: {m:(n-11)(n+13)=0}.</li></ol>
       <p>So {m:n=11} (the root {m:n=-13} is rejected, since n is a positive whole number). Check: {m:11*13=143}.</p>
     </div>
     <div class="worked">
@@ -777,32 +781,33 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: factorising results and solving for n</h2>
-    <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">{m:sum(r=1, n)r=55}. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>{m:frac(n(n+1), 2)=55}, so {m:n(n+1)=110}.</li><li>Two consecutive whole numbers with product 110.</li></ol>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">{m:sum(r=1, n)r=435}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(n(n+1), 2)=435}, so {m:n(n+1)=870}.</li><li>Two consecutive whole numbers with product 870.</li></ol>
       <ul class="wrong">
-        <li data-if="11">That is {m:n+1}. The two consecutive numbers are 10 and 11, and {m:n} is the smaller.</li>
-        <li data-if="55">That is the total. The question asks for the number of terms {m:n}.</li>
+        <li data-if="30">That is {m:n+1}. The two consecutive numbers are 29 and 30, and {m:n} is the smaller.</li>
+        <li data-if="435">That is the total. The question asks for the number of terms {m:n}.</li>
       </ul>
-      <div class="solution"><p>{m:n(n+1)=110}, so {m:n=10}.</p></div>
+      <div class="solution"><p>{m:n(n+1)=870} and {m:29*30=870}, so {m:n=29}.</p></div>
     </div>
     <div class="q" data-answers="17" data-mode="value">
       <p class="qtext">{m:sum(r=1, n)r=153}. Find {m:n}. Type only the number.</p>
       <ol class="ladder"><li>{m:n(n+1)=306}.</li><li>Two consecutive whole numbers with product 306. Try numbers near {m:sqrt(306)}, about 17.</li></ol>
       <div class="solution"><p>{m:n(n+1)=306} and {m:17*18=306}, so {m:n=17}.</p></div>
     </div>
-    <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">{m:sum(r=1, n)r^2=140}. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>This gives a cubic, so try whole numbers.</li><li>The sum of squares for {m:n=5} is 55 and for {m:n=6} is 91.</li></ol>
-      <div class="solution"><p>{m:n=7} gives {m:frac(7*8*15, 6)=140}.</p></div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">{m:sum(r=1, n)r^2=819}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>This gives a cubic, so try whole numbers.</li><li>The sum of squares for {m:n=12} is 650.</li></ol>
+      <div class="solution"><p>{m:n=13} gives {m:frac(13*14*27, 6)=819}.</p></div>
     </div>
-    <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">{m:sum(r=1, n)r^3=3025}. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>{m:(frac(n(n+1), 2))^2=3025}, so {m:frac(n(n+1), 2)=sqrt(3025)=55}.</li><li>{m:n(n+1)=110}.</li></ol>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">{m:sum(r=1, n)r^3=11025}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(frac(n(n+1), 2))^2=11025}, so {m:frac(n(n+1), 2)=sqrt(11025)=105}.</li><li>{m:n(n+1)=210}.</li></ol>
       <ul class="wrong">
-        <li data-if="55">That is {m:frac(n(n+1), 2)}, not {m:n}. Solve {m:n(n+1)=110}.</li>
+        <li data-if="105">That is {m:frac(n(n+1), 2)}, not {m:n}. Solve {m:n(n+1)=210}.</li>
+        <li data-if="15">That is {m:n+1}. The two consecutive numbers are 14 and 15, and {m:n} is the smaller.</li>
       </ul>
-      <div class="solution"><p>{m:frac(n(n+1), 2)=55}, so {m:n(n+1)=110} and {m:n=10}.</p></div>
+      <div class="solution"><p>{m:frac(n(n+1), 2)=105}, so {m:n(n+1)=210} and {m:n=14}.</p></div>
     </div>
     <div class="q" data-answers="12" data-mode="value">
       <p class="qtext">{m:sum(r=1, n)2r=156}. Find {m:n}. Type only the number.</p>
@@ -812,13 +817,13 @@
       </ul>
       <div class="solution"><p>{m:n(n+1)=156} and {m:12*13=156}, so {m:n=12}.</p></div>
     </div>
-    <div class="q" data-answers="884" data-mode="value">
-      <p class="qtext">Using {m:sum(r=1, n)r(r+3)=frac(n(n+1)(n+5), 3)}, work out {m:sum(r=1, 12)r(r+3)}. Type only the number.</p>
-      <ol class="ladder"><li>Put {m:n=12} into the formula.</li><li>The factors are 12, 13 and 17.</li></ol>
+    <div class="q" data-answers="550" data-mode="value">
+      <p class="qtext">Using {m:sum(r=1, n)r(r+3)=frac(n(n+1)(n+5), 3)}, work out {m:sum(r=1, 10)r(r+3)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:n=10} into the formula.</li><li>The factors are 10, 11 and 15.</li></ol>
       <ul class="wrong">
-        <li data-if="2652">That is the numerator of the fraction. Divide it by 3.</li>
+        <li data-if="1650">That is the numerator of the fraction. Divide it by 3.</li>
       </ul>
-      <div class="solution"><p>{m:frac(12*13*17, 3)=884}.</p></div>
+      <div class="solution"><p>{m:frac(10*11*15, 3)=550}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these is {m:sum(r=1, n)(r^2-r)}?</p>
@@ -872,26 +877,29 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="30" data-mode="value">
-      <p class="qtext">{m:sum(r=1, n)r=465}. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>{m:n(n+1)=930}.</li><li>Two consecutive whole numbers with product 930, close to {m:sqrt(930)}.</li></ol>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">{m:sum(r=1, n)r=351}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:n(n+1)=702}.</li><li>Two consecutive whole numbers with product 702, close to {m:sqrt(702)}.</li></ol>
       <ul class="wrong">
-        <li data-if="31">That is {m:n+1}. The consecutive numbers are 30 and 31, and {m:n} is the smaller.</li>
+        <li data-if="27">That is {m:n+1}. The consecutive numbers are 26 and 27, and {m:n} is the smaller.</li>
       </ul>
-      <div class="solution"><p>{m:n(n+1)=930} and {m:30*31=930}, so {m:n=30}.</p></div>
+      <div class="solution"><p>{m:n(n+1)=702} and {m:26*27=702}, so {m:n=26}.</p></div>
     </div>
-    <div class="q" data-answers="9" data-mode="value">
-      <p class="qtext">{m:sum(r=1, n)r^2=285}. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>Try whole numbers. The sum is 204 for {m:n=8}.</li><li>{m:frac(9*10*19, 6)}.</li></ol>
-      <div class="solution"><p>{m:frac(9*10*19, 6)=285}, so {m:n=9}.</p></div>
-    </div>
-    <div class="q" data-answers="110" data-mode="value">
-      <p class="qtext">{m:S_n=frac(n(n+1)(n+2), 3)} is the sum of the first {m:n} terms. Find the 10th term. Type only the number.</p>
-      <ol class="ladder"><li>The 10th term is {m:S_10-S_9}.</li><li>{m:S_10=frac(10*11*12, 3)=440}.</li></ol>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">{m:sum(r=1, n)r^2=1496}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>This gives a cubic, so try whole numbers. The sum is 1240 for {m:n=15}.</li><li>Is {m:n=15} too small or too big? Try the next whole number.</li></ol>
       <ul class="wrong">
-        <li data-if="440">That is {m:S_10}, the sum of ten terms. The 10th term is {m:S_10-S_9}.</li>
+        <li data-if="15">With {m:n=15} the sum is {m:frac(15*16*31, 6)=1240}, which is less than 1496. Try the next whole number.</li>
       </ul>
-      <div class="solution"><p>{m:S_10=440} and {m:S_9=frac(9*10*11, 3)=330}, so the 10th term is 110, which is {m:10*11}.</p></div>
+      <div class="solution"><p>{m:frac(16*17*33, 6)=1496}, so {m:n=16}.</p></div>
+    </div>
+    <div class="q" data-answers="640" data-mode="value">
+      <p class="qtext">{m:S_n=n(n+1)(2n+3)} is the sum of the first {m:n} terms. Find the 10th term. Type only the number.</p>
+      <ol class="ladder"><li>The 10th term is {m:S_10-S_9}.</li><li>{m:S_10=10*11*23=2530}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2530">That is {m:S_10}, the sum of ten terms. The 10th term is {m:S_10-S_9}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_10=10*11*23=2530} and {m:S_9=9*10*21=1890}, so the 10th term is {m:2530-1890=640}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">The series {m:sum(r=1, n)(ar+b)} has {m:S_1=7} and {m:S_2=17}. Find {m:a}. Type only the number.</p>
@@ -954,14 +962,14 @@
       <div class="solution"><p>The sum has {m:n} terms, each containing a 3, so {m:sum(r=1, n)3=3n}. For {m:n=2}: {m:5+6=11}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cara says:</b> {m:sum(r=1, n)r(r+1)=(sum(r=1, n)r)(sum(r=1, n)(r+1))}. What went wrong?</p>
+      <p class="qtext"><b>Cara says:</b> {m:sum(r=1, n)r(r+2)=(sum(r=1, n)r)(sum(r=1, n)(r+2))}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>A sum of products is not a product of sums. The terms must be multiplied out first, to {m:r^2+r}</li>
-        <li data-why="Adding would give the sum of r plus the sum of r + 1, which is not the sum of r(r + 1) either. Multiply out first.">She should have added the two sums, not multiplied them</li>
-        <li data-why="There is no such rule. For n = 2 the left side is 2 + 6 = 8, but the right side is 3 times 5 = 15.">Nothing: it is the product rule for sums</li>
+        <li data-correct>A sum of products is not a product of sums. The terms must be multiplied out first, to {m:r^2+2r}</li>
+        <li data-why="Adding would give the sum of r plus the sum of r + 2, which is not the sum of r(r + 2) either. Multiply out first.">She should have added the two sums, not multiplied them</li>
+        <li data-why="There is no such rule. For n = 3 the left side is 3 + 8 + 15 = 26, but the right side is 6 times 12 = 72.">Nothing: it is the product rule for sums</li>
       </ul>
-      <ol class="ladder"><li>Test with {m:n=2}.</li><li>The left side is {m:1*2+2*3=8}.</li></ol>
-      <div class="solution"><p>For {m:n=2} the right side is {m:3*5=15}, not 8. Write {m:r(r+1)=r^2+r} first, then use the two standard sums.</p></div>
+      <ol class="ladder"><li>Test with {m:n=3}.</li><li>The left side is {m:1*3+2*4+3*5=26}.</li></ol>
+      <div class="solution"><p>For {m:n=3} the right side is {m:6*12=72}, not 26. Write {m:r(r+2)=r^2+2r} first, then use the two standard sums.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dev says:</b> {m:sum(r=5, n)r^2=frac(n(n+1)(2n+1), 6)-frac(5*6*11, 6)}. What went wrong?</p>
@@ -984,14 +992,14 @@
       <div class="solution"><p>{m:(2r)^2=4r^2}, so the factor is 4. For {m:n=2}: {m:4+16=20=4*5}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Faye says:</b> {m:sum(r=1, 2n)r=frac(n(n+1), 2)*2}, the sum up to {m:n}, doubled. What went wrong?</p>
+      <p class="qtext"><b>Faye says:</b> {m:sum(r=1, 2n)r^2=frac(n(n+1)(2n+1), 6)*2}, the sum of the squares up to {m:n}, doubled. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The sum up to {m:2n} has {m:2n} terms. She should put {m:2n} into the formula, to get {m:n(2n+1)}</li>
-        <li data-why="The sum up to 2n is not a multiple of the sum up to n. For n = 2: 1 + 2 + 3 + 4 = 10, but double the sum up to 2 is 6.">Doubling is right, but the factor is {m:n}</li>
-        <li data-why="The extra terms are bigger than the early ones, so the sum more than doubles. For n = 2 it goes from 3 to 10.">Nothing: twice as many terms gives twice the sum</li>
+        <li data-correct>The sum up to {m:2n} has {m:2n} terms. She should put {m:2n} into the formula, to get {m:frac(n(2n+1)(4n+1), 3)}</li>
+        <li data-why="The sum up to 2n is not a multiple of the sum up to n. For n = 2: 1 + 4 + 9 + 16 = 30, but 4 times the sum up to 2 is 20.">She should multiply by 4, not by 2</li>
+        <li data-why="The extra terms are bigger than the early ones, so the sum more than doubles. For n = 2 it goes from 5 to 30.">Nothing: twice as many terms gives twice the sum</li>
       </ul>
-      <ol class="ladder"><li>Test with {m:n=2}.</li><li>{m:1+2+3+4=10}.</li></ol>
-      <div class="solution"><p>Put {m:2n} in place of {m:n}: {m:frac(2n(2n+1), 2)=n(2n+1)}. For {m:n=2}, {m:2*5=10}.</p></div>
+      <ol class="ladder"><li>Test with {m:n=2}.</li><li>{m:1+4+9+16=30}.</li></ol>
+      <div class="solution"><p>Put {m:2n} in place of {m:n}: {m:frac(2n(2n+1)(4n+1), 6)=frac(n(2n+1)(4n+1), 3)}. For {m:n=2}, {m:frac(2*5*9, 3)=30}. Her formula gives only {m:2*5=10}.</p></div>
     </div>
   </div>
 </section>
@@ -1110,29 +1118,30 @@
       </ul>
       <div class="solution"><p>{m:5525-385=5140}.</p><ul class="markscheme"><li><b>M1</b> for taking away a sum up to {m:10}</li><li><b>A1</b> for {m:385}</li><li><b>A1</b> for 5140</li></ul></div>
     </div>
-    <div class="q" data-answers="5" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] {m:sum(r=1, n)r(r+3)=frac(n(n+1)(n+k), 3)} for every positive whole number {m:n}. Find the value of {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Multiply out: {m:r(r+3)=r^2+3r}. Use {m:n=1} to test.</li><li>With {m:n=1} the sum is {m:1*4=4}, and the formula gives {m:frac(1*2*(1+k), 3)}.</li></ol>
+    <div class="q" data-answers="13" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] {m:sum(r=1, n)r(r+4)=frac(n(n+1)(2n+k), 6)} for every positive whole number {m:n}. Find the value of {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply out: {m:r(r+4)=r^2+4r}. Use {m:n=1} to test.</li><li>With {m:n=1} the sum is {m:1*5=5}, and the formula gives {m:frac(1*2*(2+k), 6)}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">That is the 3 in the bracket of the series. Put {m:n=1} in: {m:4=frac(2(1+k), 3)}.</li>
+        <li data-if="4">That is the 4 in the bracket of the series. Put {m:n=1} in: {m:5=frac(2(2+k), 6)}.</li>
+        <li data-if="15">That is {m:2+k}. The bracket is {m:2n+k}, which is {m:2+k} when {m:n=1}, so take away the 2.</li>
       </ul>
-      <div class="solution"><p>With {m:n=1}: {m:4=frac(1*2*(1+k), 3)}, so {m:2(1+k)=12}, {m:1+k=6} and {m:k=5}. This agrees with the formula {m:frac(n(n+1)(n+5), 3)} derived in lesson 7.</p><ul class="markscheme"><li><b>M1</b> for a correct method to find {m:k}</li><li><b>M1</b> for forming a correct equation in {m:k}</li><li><b>A1</b> for {m:k=5}</li></ul></div>
+      <div class="solution"><p>With {m:n=1}: {m:5=frac(1*2*(2+k), 6)}, so {m:2(2+k)=30}, {m:2+k=15} and {m:k=13}. Check: the standard sums give {m:frac(n(n+1)(2n+1+12), 6)}, which is the same.</p><ul class="markscheme"><li><b>M1</b> for a correct method to find {m:k}</li><li><b>M1</b> for forming a correct equation in {m:k}</li><li><b>A1</b> for {m:k=13}</li></ul></div>
     </div>
-    <div class="q" data-answers="884" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Hence work out {m:sum(r=1, 12)r(r+3)}. Type only the number.</p>
-      <ol class="ladder"><li>Put {m:n=12} into {m:frac(n(n+1)(n+5), 3)}.</li><li>The factors are 12, 13 and 17.</li></ol>
+    <div class="q" data-answers="962" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Hence work out {m:sum(r=1, 12)r(r+4)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:n=12} into {m:frac(n(n+1)(2n+13), 6)}.</li><li>The factors are 12, 13 and 37.</li></ol>
       <ul class="wrong">
-        <li data-if="2652">That is the numerator of the fraction. Divide it by 3.</li>
+        <li data-if="5772">That is the numerator of the fraction. Divide it by 6.</li>
       </ul>
-      <div class="solution"><p>{m:frac(12*13*17, 3)=884}.</p><ul class="markscheme"><li><b>M1</b> for putting {m:n=12} into the result of part (a)</li><li><b>A1</b> for 884</li></ul></div>
+      <div class="solution"><p>{m:frac(12*13*37, 6)=962}.</p><ul class="markscheme"><li><b>M1</b> for putting {m:n=12} into the result of part (a)</li><li><b>A1</b> for 962</li></ul></div>
     </div>
-    <div class="q" data-answers="6" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] {m:sum(r=1, n)r(r+3)=154}. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>{m:n(n+1)(n+5)=462}. Try whole numbers.</li><li>Try {m:n=6}.</li></ol>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] {m:sum(r=1, n)r(r+4)=348}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:n(n+1)(2n+13)=2088}. Try whole numbers.</li><li>The sum is 252 for {m:n=7}, which is too small.</li></ol>
       <ul class="wrong">
-        <li data-if="5">With {m:n=5} the sum is {m:frac(5*6*10, 3)=100}, not 154.</li>
+        <li data-if="7">With {m:n=7} the sum is {m:frac(7*8*27, 6)=252}, not 348.</li>
       </ul>
-      <div class="solution"><p>{m:6*7*11=462} and {m:462/3=154}, so {m:n=6}.</p><ul class="markscheme"><li><b>M1</b> for equating {m:frac(n(n+1)(n+5), 3)} to 154</li><li><b>A1</b> for {m:n=6}</li></ul></div>
+      <div class="solution"><p>{m:8*9*29=2088} and {m:2088/6=348}, so {m:n=8}.</p><ul class="markscheme"><li><b>M1</b> for equating {m:frac(n(n+1)(2n+13), 6)} to 348</li><li><b>A1</b> for {m:n=8}</li></ul></div>
     </div>
     <div class="q" data-answers="215760" data-mode="value" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] Work out {m:sum(r=1, 30)(r^3-r)}. Type only the number.</p>
@@ -1166,21 +1175,21 @@
       </ul>
       <div class="solution"><p>{m:4*2870=11480}.</p><ul class="markscheme"><li><b>B1</b> for {m:4r^2} and the limit {m:r=20}</li><li><b>M1</b> for {m:4sum(r=1, 20)r^2}</li><li><b>A1</b> for 11480</li></ul></div>
     </div>
-    <div class="q" data-answers="42" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] The sum of the first {m:n} terms of a series is {m:S_n=frac(n(n+1)(n+2), 3)}. Find the 6th term. Type only the number.</p>
-      <ol class="ladder"><li>The 6th term is {m:S_6-S_5}.</li><li>{m:S_6=frac(6*7*8, 3)=112}.</li></ol>
+    <div class="q" data-answers="102" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The sum of the first {m:n} terms of a series is {m:S_n=n^2(n+1)}. Find the 6th term. Type only the number.</p>
+      <ol class="ladder"><li>The 6th term is {m:S_6-S_5}.</li><li>{m:S_6=6^2*7=252}.</li></ol>
       <ul class="wrong">
-        <li data-if="112">That is {m:S_6}, the sum of six terms. The 6th term is {m:S_6-S_5}.</li>
+        <li data-if="252">That is {m:S_6}, the sum of six terms. The 6th term is {m:S_6-S_5}.</li>
       </ul>
-      <div class="solution"><p>{m:S_6=112} and {m:S_5=frac(5*6*7, 3)=70}, so the 6th term is {m:112-70=42}.</p><ul class="markscheme"><li><b>M1</b> for {m:S_6-S_5}</li><li><b>A1</b> for 42</li></ul></div>
+      <div class="solution"><p>{m:S_6=6^2*7=252} and {m:S_5=5^2*6=150}, so the 6th term is {m:252-150=102}.</p><ul class="markscheme"><li><b>M1</b> for {m:S_6-S_5}</li><li><b>A1</b> for 102</li></ul></div>
     </div>
-    <div class="q" data-answers="420" data-mode="value" data-marks="2">
+    <div class="q" data-answers="1064" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Find the sum of the 4th to the 10th terms. Type only the number.</p>
-      <ol class="ladder"><li>Take the sum of the first 3 terms away from the sum of the first 10 terms.</li><li>{m:S_10=440} and {m:S_3=frac(3*4*5, 3)=20}.</li></ol>
+      <ol class="ladder"><li>Take the sum of the first 3 terms away from the sum of the first 10 terms.</li><li>{m:S_10=10^2*11=1100} and {m:S_3=3^2*4=36}.</li></ol>
       <ul class="wrong">
-        <li data-if="400">That took away {m:S_4=40}, but the 4th term is wanted. Take away {m:S_3}.</li>
+        <li data-if="1020">That took away {m:S_4=4^2*5=80}, but the 4th term is wanted. Take away {m:S_3}.</li>
       </ul>
-      <div class="solution"><p>{m:S_10-S_3=440-20=420}.</p><ul class="markscheme"><li><b>M1</b> for {m:S_10-S_3}</li><li><b>A1</b> for 420</li></ul></div>
+      <div class="solution"><p>{m:S_10-S_3=1100-36=1064}.</p><ul class="markscheme"><li><b>M1</b> for {m:S_10-S_3}</li><li><b>A1</b> for 1064</li></ul></div>
     </div>
   </div>
 </section>
@@ -1190,9 +1199,9 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why a constant is added {m:n} times.</b> {m:sum(r=1, n)c=c+c+"..."+c} has {m:n} terms, all equal to {m:c}. It is the sum of an arithmetic series with common difference 0.</li>
-      <li><b>Why the sum of squares has that formula.</b> Expand {m:(r+1)^3-r^3=3r^2+3r+1}. Add this for {m:r=1} up to {m:n}. On the left, each cube cancels the one before it, and only {m:(n+1)^3-1} is left. So {m:(n+1)^3-1=3sum(r=1, n)r^2+3sum(r=1, n)r+n}. Put in {m:sum(r=1, n)r=frac(n(n+1), 2)} and solve for {m:sum(r=1, n)r^2}. The algebra gives {m:frac(n(n+1)(2n+1), 6)}. This cancelling is the method of differences, a later topic.</li>
-      <li><b>Why the sum of cubes has that formula.</b> The same idea with {m:(r+1)^4-r^4=4r^3+6r^2+4r+1} gives {m:(n+1)^4-1=4sum(r=1, n)r^3+6sum(r=1, n)r^2+4sum(r=1, n)r+n}. Putting in the two results already found leaves {m:sum(r=1, n)r^3=frac(n^2(n+1)^2, 4)}.</li>
-      <li><b>Why you can check a formula with {m:n=1} and {m:n=2}.</b> A polynomial formula in {m:n} of the right degree is settled by enough values, so a wrong remembered formula nearly always fails one of these tests. It is a check, and not a proof. Proof by induction proves a formula for every {m:n}, and is the next topic.</li>
+      <li><b>Why the sum of squares has that formula.</b> Expand {m:(r+1)^3-r^3=3r^2+3r+1}. Add this for {m:r=1} up to {m:n}. Write the left side for {m:n=3}: {m:(2^3-1^3)}, then {m:(3^3-2^3)}, then {m:(4^3-3^3)}, added together. The {m:2^3} and {m:3^3} each appear once with a plus and once with a minus, so only {m:4^3-1^3} is left. For any {m:n}, only {m:(n+1)^3-1} is left. So {m:(n+1)^3-1=3sum(r=1, n)r^2+3sum(r=1, n)r+n}. Put in {m:sum(r=1, n)r=frac(n(n+1), 2)} and solve for {m:sum(r=1, n)r^2}. The algebra gives {m:frac(n(n+1)(2n+1), 6)}. This cancelling is the method of differences, a later topic.</li>
+      <li><b>Why the sum of cubes has that formula.</b> The same idea with {m:(r+1)^4-r^4=4r^3+6r^2+4r+1} (multiply {m:r^2+2r+1} by itself to get {m:(r+1)^4}) gives {m:(n+1)^4-1=4sum(r=1, n)r^3+6sum(r=1, n)r^2+4sum(r=1, n)r+n}. Putting in the two results already found leaves {m:sum(r=1, n)r^3=frac(n^2(n+1)^2, 4)}.</li>
+      <li><b>Why you can check a formula with {m:n=1} and {m:n=2}.</b> A polynomial formula in {m:n} of the right degree is settled by enough values, so a wrong remembered formula nearly always fails one of these tests. It is a check, and not a proof. Proof by induction proves a formula for every {m:n}, and is a later topic.</li>
       <li><b>Why a sum from {m:k} subtracts the sum to {m:k-1}.</b> The sum to {m:n} is the terms before {m:k} plus the terms from {m:k} to {m:n}. Take away the first part, which ends at {m:k-1}.</li>
       <li><b>Why {m:(2r)^2} gives a 4.</b> The 2 is inside the bracket, so it is squared with {m:r}: {m:(2r)^2=4r^2}. The sum of a multiple of {m:r^2} is that multiple of the sum.</li>
       <li><b>Why a sum of products is not a product of sums.</b> {m:(sum(r=1, n)a_r)(sum(r=1, n)b_r)} multiplies every {m:a} by every {m:b}, but {m:sum(r=1, n)a_r b_r} multiplies only the ones in the same position.</li>

@@ -109,8 +109,9 @@ test.describe('the Statistics hub', () => {
     // A topic is a link only when its page exists, and every other one says so.
     await expect(page.locator('.year-list li a')).toHaveCount(STATS_TOPICS.length);
     await expect(page.locator('.year-list li .soon')).toHaveCount(STATS_TOPIC_DATA.length - STATS_TOPICS.length);
-    if (STATS_TOPICS.length === 0) await expect(page.locator('.hero')).toContainText('no topic has been written yet');
-    else await expect(page.locator('.hero')).not.toContainText(/no topic has been written|nothing to read/);
+    // The hero's wording is true whatever number of topics is live: it never states a count.
+    await expect(page.locator('.hero')).toContainText('A topic below is a link once it is ready');
+    await expect(page.locator('.hero')).not.toContainText(/no topic has been written|nothing to read|\b(?:one|two|three|four|five|six|\d+) topics? (?:is|are) ready/);
   });
 
   test('the pyramid names the GCSE and A-level topics a topic builds on, and the legend names every strand', async ({ page }) => {

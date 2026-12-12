@@ -15,10 +15,10 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>De Moivre's theorem</span></nav>
     {prereqs}
-    <div class="key"><p>This page builds on the topic <a href="complex-exponential-form.html">Euler&rsquo;s formula</a>, on <a href="induction.html">Proof by induction</a>, and on two A-level topics: <a href="../a-level/binomial-positive.html">Binomial expansion: positive integer powers</a> and <a href="../a-level/trig-compound.html">Compound angle formulae</a>. You need to write a number as {m:r e^(i theta)}, to multiply numbers in that form, to know {m:cos theta=frac(e^(i theta)+e^(-i theta), 2)}, to expand {m:(a+b)^n} with the binomial theorem, and to follow the four parts of an induction proof. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on the topic <a href="complex-exponential-form.html">Euler&rsquo;s formula</a>, on <a href="induction.html">Proof by induction</a>, and on three A-level topics: <a href="../a-level/binomial-positive.html">Binomial expansion: positive integer powers</a>, <a href="../a-level/trig-compound.html">Compound angle formulae</a> and <a href="../a-level/series-geometric.html">Geometric sequences and series</a>. You need to write a number as {m:r e^(i theta)}, to multiply numbers in that form, to know {m:cos theta=frac(e^(i theta)+e^(-i theta), 2)}, to expand {m:(a+b)^n} with the binomial theorem, to use the sum formulae for a geometric series, and to follow the four parts of an induction proof. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-de-moivre-s-theorem">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. All four expect you to use de Moivre&rsquo;s theorem to find powers of complex numbers, to find expressions for {m:cos n theta} and {m:sin n theta} in terms of powers of {m:cos theta} and {m:sin theta}, and to write powers of {m:cos theta} and {m:sin theta} using multiple angles. The theorem is printed in the formulae booklet of AQA, OCR A and OCR MEI. Check what your own board gives you, and learn the theorem anyway: it takes a line to remember. Every board&rsquo;s content includes using the theorem to add up a series, so this page includes those too. MEI names a proof of the theorem by induction, and it is good practice for every board, so the proof is here. The roots of unity are in the next topic.</p>
-    <p><b>Calculator or by hand?</b> Nearly every question here is exact, so do it by hand: the answers come out in surds and multiples of {m:pi}, and an exam will say &ldquo;show that&rdquo; or &ldquo;exact&rdquo;. A calculator that handles complex numbers is useful to check a power such as {m:(1+i)^8} once you have finished. The angle in {m:cos n theta} is always in radians.</p></div>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. All four expect you to use de Moivre&rsquo;s theorem to find powers of complex numbers, to find expressions for {m:cos n theta} and {m:sin n theta} in terms of powers of {m:cos theta} and {m:sin theta}, and to write powers of {m:cos theta} and {m:sin theta} using multiple angles. Most boards print the theorem. Check what your own board gives you, and learn the theorem anyway: it takes a line to remember. Every board&rsquo;s content includes using the theorem to add up a series, so this page includes those too. A proof of the theorem by induction is good practice for every board, so the proof is here. The roots of unity are in the next topic.</p>
+    <p><b>Calculator or by hand?</b> Nearly every question here is exact, so do it by hand: the answers come out in surds and multiples of {m:pi}, and many questions say &ldquo;show that&rdquo; or &ldquo;exact&rdquo;. A calculator that handles complex numbers is useful to check a power such as {m:(1+i)^8} once you have finished. The angle in {m:cos n theta} is always in radians.</p></div>
   </div>
 </section>
 
@@ -38,12 +38,12 @@
     </div>
     <div class="q" data-answers="(2, 2pi/3)" data-mode="modarg">
       <p class="qtext">{m:z=-1+sqrt(3)i}. Write {m:z} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
-      <ol class="ladder"><li>{m:r=sqrt((-1)^2+(sqrt(3))^2)}.</li><li>The number is in the second quarter: {m:theta=pi-alpha}, where {m:alpha} is the acute angle.</li></ol>
+      <ol class="ladder"><li>{m:r=sqrt((-1)^2+(sqrt(3))^2)}.</li><li>The number is in the second quarter: {m:theta=pi-phi}, where {m:phi} is the acute angle.</li></ol>
       <ul class="wrong">
-        <li data-if="(2, pi/3)">That is the acute angle only. In the second quarter {m:theta=pi-alpha}: {m:pi-frac(pi, 3)=frac(2pi, 3)}.</li>
+        <li data-if="(2, pi/3)">That is the acute angle only. In the second quarter {m:theta=pi-phi}: {m:pi-frac(pi, 3)=frac(2pi, 3)}.</li>
         <li data-if="(2, -pi/3)">That is what a calculator gives for {m:arctan(frac(sqrt(3), -1))}. The number is in the second quarter, so the calculator is out by {m:pi}: {m:-frac(pi, 3)+pi=frac(2pi, 3)}.</li>
       </ul>
-      <div class="solution"><p>{m:r=sqrt(1+3)=2}. The acute angle is {m:alpha=arctan(sqrt(3))=frac(pi, 3)}. Second quarter: {m:theta=pi-frac(pi, 3)=frac(2pi, 3)}. So {m:z=2e^(i frac(2pi, 3))}.</p></div>
+      <div class="solution"><p>{m:r=sqrt(1+3)=2}. The acute angle is {m:phi=arctan(sqrt(3))=frac(pi, 3)}. Second quarter: {m:theta=pi-frac(pi, 3)=frac(2pi, 3)}. So {m:z=2e^(i frac(2pi, 3))}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">Work out {m:nCr(4, 2)}. Type only the number.</p>
@@ -145,7 +145,7 @@
       <h3>Now you finish it</h3>
       <p>Find {m:(cos frac(pi, 8)+i sin frac(pi, 8))^4}.</p>
       <ol class="steps">
-        <li>The angle is {m:4*frac(pi, 8)=frac(pi, k)}, so {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>The angle is {m:4*frac(pi, 8)=frac(pi, q)}, so {m:q=}<span class="blank" data-answers="2">___</span>.</li>
         <li>{m:cos(frac(pi, 2))=0} and {m:sin(frac(pi, 2))=m}, so {m:m=}<span class="blank" data-answers="1">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:(cos frac(pi, 8)+i sin frac(pi, 8))^4=cos(frac(pi, 2))+i sin(frac(pi, 2))=i}.</p></details>
@@ -189,13 +189,13 @@
       <div class="solution"><p>The angle is {m:-frac(2pi, 3)}. {m:cos(-frac(2pi, 3))=-frac(1, 2)} and {m:sin(-frac(2pi, 3))=-frac(sqrt(3), 2)}, so the answer is {m:-frac(1, 2)-frac(sqrt(3), 2)i}.</p></div>
     </div>
     <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">{m:(cos 2theta+i sin 2theta)^5=cos k theta+i sin k theta}. Find {m:k}. Type only the number.</p>
+      <p class="qtext">{m:(cos 2theta+i sin 2theta)^5=cos q theta+i sin q theta}. Find {m:q}. Type only the number.</p>
       <ol class="ladder"><li>The angle is multiplied by the power.</li><li>The angle is {m:2theta} and the power is 5.</li></ol>
       <ul class="wrong">
         <li data-if="7">You added the power to the angle. De Moivre&rsquo;s theorem multiplies: {m:5*2theta=10theta}.</li>
         <li data-if="32">That is {m:2^5}. The power multiplies the angle, it is not an index on the 2: {m:5*2=10}.</li>
       </ul>
-      <div class="solution"><p>{m:(cos 2theta+i sin 2theta)^5=cos(5*2theta)+i sin(5*2theta)=cos 10theta+i sin 10theta}, so {m:k=10}.</p></div>
+      <div class="solution"><p>{m:(cos 2theta+i sin 2theta)^5=cos(5*2theta)+i sin(5*2theta)=cos 10theta+i sin 10theta}, so {m:q=10}.</p></div>
     </div>
     <div class="q" data-answers="-1" data-mode="complex">
       <p class="qtext">Find {m:(e^(i frac(pi, 3)))^3}. Type only the number.</p>
@@ -244,7 +244,7 @@
     <h2>2. Powers of complex numbers</h2>
     <p>De Moivre&rsquo;s theorem is the quick way to raise a number to a high power. Multiplying {m:(1+i)} by itself eight times is slow and easy to get wrong, but in exponential form it is one step. The method has three stages.</p>
     <ol>
-      <li>Write {m:z} as {m:r e^(i theta)}: find {m:r} and {m:theta} as in the last two topics.</li>
+      <li>Write {m:z} as {m:r e^(i theta)}: find {m:r} and {m:theta} as in <a href="argand-modulus-argument.html">Argand diagram and modulus-argument form</a> and <a href="complex-exponential-form.html">Euler&rsquo;s formula</a>.</li>
       <li>Raise the modulus to the power {m:n}, and multiply the argument by {m:n}: {m:z^n=r^n e^(i n theta)}.</li>
       <li>Bring the angle into the range you are asked for (add or subtract {m:2pi}), and if the question wants {m:a+bi}, use {m:a=r^n cos n theta} and {m:b=r^n sin n theta}.</li>
     </ol>
@@ -298,7 +298,7 @@
       <p>Find {m:(1+sqrt(3)i)^3}.</p>
       <ol class="steps">
         <li>{m:abs(1+sqrt(3)i)=2}, so the modulus of the answer is {m:2^3=}<span class="blank" data-answers="8">___</span>.</li>
-        <li>The argument is {m:frac(pi, 3)}, so the new angle is {m:3*frac(pi, 3)=k pi}, where {m:k=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>The argument is {m:frac(pi, 3)}, so the new angle is {m:3*frac(pi, 3)=q pi}, where {m:q=}<span class="blank" data-answers="1">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:(1+sqrt(3)i)^3=8e^(i pi)=-8}.</p></details>
     </div>
@@ -326,13 +326,13 @@
       </ul>
       <div class="solution"><p>{m:z=2e^(i frac(pi, 6))}, so {m:z^4=2^4 e^(i*4*frac(pi, 6))=16e^(i frac(2pi, 3))}. The modulus is {m:2^4=16}. The angle {m:frac(2pi, 3)} is in the range.</p></div>
     </div>
-    <div class="q" data-answers="-4" data-mode="complex">
-      <p class="qtext">Find {m:(1+i)^4}. Type only the number.</p>
-      <ol class="ladder"><li>{m:1+i=sqrt(2)e^(i frac(pi, 4))}. The modulus is {m:(sqrt(2))^4=4}.</li><li>The angle is {m:4*frac(pi, 4)=pi}.</li></ol>
+    <div class="q" data-answers="8i" data-mode="complex">
+      <p class="qtext">Find {m:(1-i)^6}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:1-i=sqrt(2)e^(-i frac(pi, 4))}. The modulus is {m:(sqrt(2))^6=8}.</li><li>The angle is {m:6*(-frac(pi, 4))=-frac(3pi, 2)}. Where is that on the unit circle?</li></ol>
       <ul class="wrong">
-        <li data-if="4">The modulus is right, but the angle is {m:pi}, a half turn, and {m:cos pi=-1}. The number points the other way, to {m:-4}.</li>
+        <li data-if="-8i">The modulus is right, but you used {m:+frac(pi, 4)} for the argument of {m:1-i}. The number is below the real axis, so its argument is negative, {m:-frac(pi, 4)}, and the angle {m:-frac(3pi, 2)} points straight up.</li>
       </ul>
-      <div class="solution"><p>{m:(1+i)^4=4e^(i pi)=4(cos pi+i sin pi)=4(-1+0i)=-4}. Check: {m:(1+i)^2=1+2i+i^2=2i}, and {m:(2i)^2=-4}.</p></div>
+      <div class="solution"><p>{m:(1-i)^6=(sqrt(2))^6 e^(-i frac(3pi, 2))=8(cos(-frac(3pi, 2))+i sin(-frac(3pi, 2)))=8(0+i)=8i}. Check: {m:(1-i)^2=1-2i+i^2=-2i}, and {m:(-2i)^3=-8i^3=8i}.</p></div>
     </div>
     <div class="q" data-answers="-64" data-mode="complex">
       <p class="qtext">Find {m:(sqrt(3)+i)^6}. Type only the number.</p>
@@ -403,9 +403,9 @@
     <h2>3. Multiple angles</h2>
     <p>De Moivre&rsquo;s theorem says that {m:cos n theta+i sin n theta} is the same number as {m:(cos theta+i sin theta)^n}. Expand the right side with the binomial theorem, and you can read off its real part and its imaginary part. The real part is {m:cos n theta} and the imaginary part is {m:sin n theta}, so you have written both in terms of {m:cos theta} and {m:sin theta}.</p>
     <p>To keep the working short, write {m:c=cos theta} and {m:s=sin theta}. Then {m:(cos theta+i sin theta)^n=(c+i s)^n}, and the binomial theorem gives {m:(c+i s)^n=c^n+nCr(n, 1)c^(n-1)(i s)+nCr(n, 2)c^(n-2)(i s)^2+"..."}. The powers of {m:i} go round in a cycle, {m:i, -1, -i, 1}: {m:i^2=-1}, {m:i^3=-i} and {m:i^4=1}. So the terms with an even power of {m:i s} are real, and the terms with an odd power are imaginary.</p>
-    <p>Because {m:c^2+s^2=1}, you can then swap {m:s^2} for {m:1-c^2} to leave an expression in {m:c} alone, or {m:c^2} for {m:1-s^2} to leave one in {m:s} alone. Take care: an expression that mixes the two is correct, but the question may ask for just one.</p>
+    <p>Because {m:c^2+s^2=1}, you can then swap {m:s^2} for {m:1-c^2} to leave an expression in {m:c} alone, or {m:c^2} for {m:1-s^2} to leave one in {m:s} alone. Take care: an expression that mixes the two is correct, but the question may ask for one only.</p>
     <div class="key">
-      <p><b>Key idea:</b> expand {m:(c+i s)^n} with the binomial theorem. The real part is {m:cos n theta} and the imaginary part is {m:sin n theta}. Use {m:i^2=-1} and {m:i^3=-i}, and use {m:c^2+s^2=1} to tidy up. For the tangent, {m:tan n theta=frac("Im", "Re")}, and dividing the numerator and the denominator by {m:c^n} gives an expression in {m:t=tan theta}.</p>
+      <p><b>Key idea:</b> expand {m:(c+i s)^n} with the binomial theorem. The real part is {m:cos n theta} and the imaginary part is {m:sin n theta}. Use {m:i^2=-1} and {m:i^3=-i}, and use {m:c^2+s^2=1} to tidy up. For the tangent, {m:tan n theta=frac(sin n theta, cos n theta)}, the imaginary part over the real part, and dividing the numerator and the denominator by {m:c^n} gives an expression in {m:t=tan theta}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: {m:cos 3theta} and {m:sin 3theta}</h3>
@@ -445,16 +445,16 @@
         <li>{m:cos 3theta=4c^3-3c} with {m:c=frac(3, 5)}.</li>
         <li>{m:4*(frac(3, 5))^3-3*frac(3, 5)=frac(108, 125)-frac(225, 125)=-frac(117, 125)}.</li>
       </ol>
-      <p>A check: {m:sin theta=frac(4, 5)}, and {m:cos 3theta=cos theta cos 2theta-sin theta sin 2theta=frac(3, 5)*(-frac(7, 25))-frac(4, 5)*frac(24, 25)=-frac(117, 125)}.</p>
+      <p>A check. Take {m:theta} acute, so {m:sin theta=frac(4, 5)}. Then {m:cos 2theta=2*frac(9, 25)-1=-frac(7, 25)} and {m:sin 2theta=2*frac(4, 5)*frac(3, 5)=frac(24, 25)}, and {m:cos 3theta=cos theta cos 2theta-sin theta sin 2theta=frac(3, 5)*(-frac(7, 25))-frac(4, 5)*frac(24, 25)=-frac(117, 125)}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Write {m:sin 3theta} in terms of {m:s}.</p>
+      <p>Write {m:cos 4theta} in terms of {m:s}.</p>
       <ol class="steps">
-        <li>The imaginary part of {m:(c+i s)^3} is {m:3c^2 s-s^3}. Put {m:c^2=1-s^2}: {m:3(1-s^2)s-s^3=3s-}<span class="blank" data-answers="3">___</span>{m:s^3-s^3}.</li>
-        <li>Collect the {m:s^3} terms: {m:3s-k s^3}, so {m:k=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>The real part of {m:(c+i s)^4} is {m:c^4-6c^2 s^2+s^4}. Put {m:c^2=1-s^2}: {m:(1-s^2)^2-6(1-s^2)s^2+s^4=1-2s^2+s^4-6s^2+}<span class="blank" data-answers="6">___</span>{m:s^4+s^4}.</li>
+        <li>Collect the {m:s^4} terms: {m:1+6+1=q}, so {m:q=}<span class="blank" data-answers="8">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:sin 3theta=3s-4s^3=3sin theta-4sin^3 theta}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:cos 4theta=1-8s^2+8s^4=8sin^4 theta-8sin^2 theta+1}.</p></details>
     </div>
   </div>
 </section>
@@ -462,63 +462,67 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: multiple angles</h2>
-    <div class="q" data-answers="c^3-3cs^2" data-mode="exact">
-      <p class="qtext">Find the real part of {m:(c+i s)^3}, in terms of {m:c} and {m:s}. Type it like <span class="typed">4sc^3</span>.</p>
-      <ol class="ladder"><li>Expand with the binomial theorem: {m:c^3+3c^2(i s)+3c(i s)^2+(i s)^3}.</li><li>The real terms are the ones with an even power of {m:i}.</li></ol>
+    <div class="q" data-answers="c^5-10c^3s^2+5cs^4" data-mode="exact">
+      <p class="qtext">Find the real part of {m:(c+i s)^5}, in terms of {m:c} and {m:s}. Type it like <span class="typed">4sc^3</span>.</p>
+      <ol class="ladder"><li>The binomial coefficients for the power 5 are 1, 5, 10, 10, 5, 1.</li><li>The real terms are the ones with an even power of {m:i s}. Use {m:(i s)^2=-s^2} and {m:(i s)^4=s^4}.</li></ol>
       <ul class="wrong">
-        <li data-if="c^3+3cs^2">You used {m:i^2=1}. It is {m:i^2=-1}, so the term {m:3c(i s)^2} is {m:-3c s^2}.</li>
-        <li data-if="c^3-3c^2s">The second real term is {m:3c(i s)^2=-3c s^2}: one {m:c} and two {m:s}. The term {m:3c^2 s} belongs to the imaginary part.</li>
+        <li data-if="c^5+10c^3s^2+5cs^4">You used {m:i^2=1}. It is {m:i^2=-1}, so the term {m:10c^3(i s)^2} is {m:-10c^3 s^2}.</li>
+        <li data-if="c^5-10c^3s^2-5cs^4">You used {m:i^4=-1}. It is {m:i^4=(i^2)^2=1}, so the term {m:5c(i s)^4} is {m:+5c s^4}.</li>
       </ul>
-      <div class="solution"><p>{m:(c+i s)^3=c^3+3c^2(i s)+3c(i s)^2+(i s)^3=c^3+3i c^2 s-3c s^2-i s^3}. The real part is {m:c^3-3c s^2}.</p></div>
+      <div class="solution"><p>{m:(c+i s)^5=c^5+5c^4(i s)+10c^3(i s)^2+10c^2(i s)^3+5c(i s)^4+(i s)^5}. The real terms are {m:c^5+10c^3(i s)^2+5c(i s)^4=c^5-10c^3 s^2+5c s^4}.</p></div>
     </div>
-    <div class="q" data-answers="3c^2s-s^3" data-mode="exact">
-      <p class="qtext">Find the imaginary part of {m:(c+i s)^3}, in terms of {m:c} and {m:s}. The imaginary part does not include the {m:i}. Type it like <span class="typed">4sc^3</span>.</p>
-      <ol class="ladder"><li>The imaginary terms are the ones with an odd power of {m:i s}: {m:3c^2(i s)} and {m:(i s)^3}.</li><li>{m:i^3=-i}.</li></ol>
+    <div class="q" data-answers="5c^4s-10c^2s^3+s^5" data-mode="exact">
+      <p class="qtext">Find the imaginary part of {m:(c+i s)^5}, in terms of {m:c} and {m:s}. The imaginary part does not include the {m:i}. Type it like <span class="typed">4sc^3</span>.</p>
+      <ol class="ladder"><li>The imaginary terms are the ones with an odd power of {m:i s}: {m:5c^4(i s)}, {m:10c^2(i s)^3} and {m:(i s)^5}.</li><li>{m:i^3=-i} and {m:i^5=i}.</li></ol>
       <ul class="wrong">
-        <li data-if="3c^2s+s^3">You used {m:i^3=i}. It is {m:i^3=i^2*i=-i}, so the last term is {m:-i s^3}.</li>
+        <li data-if="5c^4s+10c^2s^3+s^5">You used {m:i^3=i}. It is {m:i^3=i^2*i=-i}, so the term {m:10c^2(i s)^3} is {m:-10i c^2 s^3}.</li>
+        <li data-if="5c^4s-10c^2s^3-s^5">You used {m:i^5=-i}. It is {m:i^5=i^4*i=i}, so the last term is {m:+i s^5}.</li>
       </ul>
-      <div class="solution"><p>{m:(c+i s)^3=c^3-3c s^2+i(3c^2 s-s^3)}. The imaginary part is {m:3c^2 s-s^3}.</p></div>
+      <div class="solution"><p>The imaginary terms are {m:5c^4(i s)+10c^2(i s)^3+(i s)^5=5i c^4 s-10i c^2 s^3+i s^5}. The imaginary part is {m:5c^4 s-10c^2 s^3+s^5}.</p></div>
     </div>
-    <div class="q" data-answers="4c^3-3c" data-mode="exact">
-      <p class="qtext">Use {m:cos 3theta=c^3-3c s^2} and {m:s^2=1-c^2} to write {m:cos 3theta} in terms of {m:c} only. Type it like <span class="typed">4c^3-3c</span>.</p>
-      <ol class="ladder"><li>Replace {m:s^2} by {m:1-c^2}, and multiply out the bracket.</li><li>Collect the {m:c^3} terms.</li></ol>
+    <div class="q" data-answers="c^6-15c^4s^2+15c^2s^4-s^6" data-mode="exact">
+      <p class="qtext">Find the real part of {m:(c+i s)^6}, in terms of {m:c} and {m:s}. Type it like <span class="typed">4sc^3</span>.</p>
+      <ol class="ladder"><li>The binomial coefficients for the power 6 are 1, 6, 15, 20, 15, 6, 1.</li><li>The real terms have an even power of {m:i s}. {m:(i s)^2=-s^2}, {m:(i s)^4=s^4} and {m:(i s)^6=-s^6}.</li></ol>
       <ul class="wrong">
-        <li data-if="-2c^3+3c">You used {m:s^2=c^2-1}. The identity is {m:s^2=1-c^2}, since {m:c^2+s^2=1}. Then {m:-3c(1-c^2)=-3c+3c^3}.</li>
+        <li data-if="c^6-15c^4s^2+15c^2s^4+s^6">You used {m:i^6=1}. It is {m:i^6=(i^2)^3=-1}, so the last term is {m:-s^6}.</li>
+        <li data-if="c^6+15c^4s^2+15c^2s^4+s^6">You used {m:i^2=1}. It is {m:i^2=-1}, so the signs go {m:+, -, +, -}: {m:(i s)^2=-s^2} and {m:(i s)^6=-s^6}.</li>
       </ul>
-      <div class="solution"><p>{m:cos 3theta=c^3-3c(1-c^2)=c^3-3c+3c^3=4c^3-3c}.</p></div>
+      <div class="solution"><p>The real terms of {m:(c+i s)^6} are {m:c^6+15c^4(i s)^2+15c^2(i s)^4+(i s)^6=c^6-15c^4 s^2+15c^2 s^4-s^6}.</p></div>
     </div>
-    <div class="q" data-answers="3s-4s^3" data-mode="exact">
-      <p class="qtext">Use {m:sin 3theta=3c^2 s-s^3} and {m:c^2=1-s^2} to write {m:sin 3theta} in terms of {m:s} only. Type it like <span class="typed">3s-4s^3</span>.</p>
-      <ol class="ladder"><li>Replace {m:c^2} by {m:1-s^2}.</li><li>Do not lose the {m:-s^3} that is already there.</li></ol>
+    <div class="q" data-answers="6c^5s-20c^3s^3+6cs^5" data-mode="exact">
+      <p class="qtext">Find the imaginary part of {m:(c+i s)^6}, in terms of {m:c} and {m:s}. Type it like <span class="typed">4sc^3</span>.</p>
+      <ol class="ladder"><li>The imaginary terms are {m:6c^5(i s)}, {m:20c^3(i s)^3} and {m:6c(i s)^5}.</li><li>{m:i^3=-i} and {m:i^5=i}.</li></ol>
       <ul class="wrong">
-        <li data-if="3s-3s^3">You dropped the term {m:-s^3} that was already in the expression. {m:3(1-s^2)s-s^3=3s-3s^3-s^3}.</li>
+        <li data-if="6c^5s+20c^3s^3+6cs^5">You used {m:i^3=i}. It is {m:i^3=-i}, so the middle term is {m:20c^3(i s)^3=-20i c^3 s^3}.</li>
+        <li data-if="6c^5s-20c^3s^3-6cs^5">You used {m:i^5=-i}. It is {m:i^5=i^4*i=i}, so the last term is {m:+6i c s^5}.</li>
       </ul>
-      <div class="solution"><p>{m:sin 3theta=3(1-s^2)s-s^3=3s-3s^3-s^3=3s-4s^3}.</p></div>
+      <div class="solution"><p>The imaginary terms are {m:6c^5(i s)+20c^3(i s)^3+6c(i s)^5=6i c^5 s-20i c^3 s^3+6i c s^5}. The imaginary part is {m:6c^5 s-20c^3 s^3+6c s^5}.</p></div>
     </div>
-    <div class="q" data-answers="8c^4-8c^2+1" data-mode="exact">
-      <p class="qtext">The real part of {m:(c+i s)^4} is {m:c^4-6c^2 s^2+s^4}. Write {m:cos 4theta} in terms of {m:c} only. Type it like <span class="typed">4c^3-3c</span>.</p>
-      <ol class="ladder"><li>Replace {m:s^2} by {m:1-c^2}, and {m:s^4} by {m:(1-c^2)^2}.</li><li>{m:(1-c^2)^2=1-2c^2+c^4}.</li></ol>
+    <div class="q" data-answers="32c^6-48c^4+18c^2-1" data-mode="exact">
+      <p class="qtext">The real part of {m:(c+i s)^6} is {m:c^6-15c^4 s^2+15c^2 s^4-s^6}. Write {m:cos 6theta} in terms of {m:c} only. Type it like <span class="typed">2c^2-1</span>.</p>
+      <ol class="ladder"><li>Replace {m:s^2} by {m:1-c^2}, {m:s^4} by {m:(1-c^2)^2} and {m:s^6} by {m:(1-c^2)^3}.</li><li>{m:(1-c^2)^3=1-3c^2+3c^4-c^6}. Take care with the minus sign in front of {m:s^6}.</li></ol>
       <ul class="wrong">
-        <li data-if="6c^4-6c^2+1">You squared the bracket as {m:(1-c^2)^2=1-c^4}. There is a middle term: {m:(1-c^2)^2=1-2c^2+c^4}.</li>
+        <li data-if="32c^6-45c^4+15c^2-1">You cubed the bracket as {m:(1-c^2)^3=1-c^6}. There are middle terms: {m:(1-c^2)^3=1-3c^2+3c^4-c^6}.</li>
       </ul>
-      <div class="solution"><p>{m:cos 4theta=c^4-6c^2(1-c^2)+(1-c^2)^2=c^4-6c^2+6c^4+1-2c^2+c^4=8c^4-8c^2+1}.</p></div>
+      <div class="solution"><p>{m:cos 6theta=c^6-15c^4(1-c^2)+15c^2(1-c^2)^2-(1-c^2)^3}. This is {m:c^6-15c^4+15c^6+15c^2-30c^4+15c^6-1+3c^2-3c^4+c^6=32c^6-48c^4+18c^2-1}.</p></div>
     </div>
-    <div class="q" data-answers="4sc^3-4s^3c;4c^3s-4cs^3" data-mode="exact">
-      <p class="qtext">Find {m:sin 4theta} in terms of {m:s} and {m:c}, using the imaginary part of {m:(c+i s)^4}. Type it like <span class="typed">4sc^3</span>.</p>
-      <ol class="ladder"><li>The imaginary terms of {m:(c+i s)^4} are {m:4c^3(i s)} and {m:4c(i s)^3}.</li><li>{m:(i s)^3=-i s^3}.</li></ol>
+    <div class="q" data-answers="(4t-4t^3)/(1-6t^2+t^4)" data-mode="exact">
+      <p class="qtext">Write {m:tan 4theta} in terms of {m:t}, where {m:t=tan theta}. Use {m:tan 4theta=frac(4c^3 s-4c s^3, c^4-6c^2 s^2+s^4)}. Type it like <span class="typed">(3t-t^3)/(1-3t^2)</span>.</p>
+      <ol class="ladder"><li>Divide the numerator and the denominator by {m:c^4}.</li><li>{m:frac(s, c)=t}, {m:frac(s^2, c^2)=t^2}, {m:frac(s^3, c^3)=t^3} and {m:frac(s^4, c^4)=t^4}.</li></ol>
       <ul class="wrong">
-        <li data-if="4sc^3+4s^3c">You used {m:i^3=i}. It is {m:i^3=-i}, so the second imaginary term is {m:4c(i s)^3=-4i c s^3}, with a minus sign.</li>
+        <li data-if="(4t+4t^3)/(1+6t^2+t^4)">You used {m:i^2=1}. With {m:i^2=-1} the minus signs stay: the numerator is {m:4c^3 s-4c s^3} and the denominator is {m:c^4-6c^2 s^2+s^4}.</li>
+        <li data-if="(4t-4t^3)/(1-6t^2)">You dropped the last term of the denominator. Dividing {m:s^4} by {m:c^4} gives {m:t^4}.</li>
       </ul>
-      <div class="solution"><p>The imaginary part of {m:c^4+4c^3(i s)+6c^2(i s)^2+4c(i s)^3+(i s)^4} is {m:4c^3 s-4c s^3}. So {m:sin 4theta=4s c^3-4s^3c}.</p></div>
+      <div class="solution"><p>{m:tan 4theta=frac(4c^3 s-4c s^3, c^4-6c^2 s^2+s^4)=frac(4t-4t^3, 1-6t^2+t^4)}, after dividing the numerator and the denominator by {m:c^4}.</p></div>
     </div>
-    <div class="q" data-answers="(3t-t^3)/(1-3t^2)" data-mode="exact">
-      <p class="qtext">Write {m:tan 3theta} in terms of {m:t}, where {m:t=tan theta}. Use {m:tan 3theta=frac(3c^2 s-s^3, c^3-3c s^2)}. Type it like <span class="typed">(3t-t^3)/(1-3t^2)</span>.</p>
-      <ol class="ladder"><li>Divide the numerator and the denominator by {m:c^3}.</li><li>{m:frac(s, c)=t}, {m:frac(s^2, c^2)=t^2} and {m:frac(s^3, c^3)=t^3}.</li></ol>
+    <div class="q" data-answers="(5t-10t^3+t^5)/(1-10t^2+5t^4)" data-mode="exact">
+      <p class="qtext">Write {m:tan 5theta} in terms of {m:t}, where {m:t=tan theta}. Use {m:tan 5theta=frac(5c^4 s-10c^2 s^3+s^5, c^5-10c^3 s^2+5c s^4)}. Type it like <span class="typed">(3t-t^3)/(1-3t^2)</span>.</p>
+      <ol class="ladder"><li>Divide the numerator and the denominator by {m:c^5}.</li><li>{m:frac(s, c)=t}, {m:frac(s^2, c^2)=t^2}, and so on up to {m:frac(s^5, c^5)=t^5}.</li></ol>
       <ul class="wrong">
-        <li data-if="(3t+t^3)/(1+3t^2)">You used {m:i^2=1}. With {m:i^2=-1} the minus signs stay: the numerator is {m:3c^2 s-s^3} and the denominator is {m:c^3-3c s^2}.</li>
-        <li data-if="(3t-t^3)/(3t^2-1)">The denominator is the wrong way round. The real part is {m:c^3-3c s^2}, so after dividing by {m:c^3} the denominator is {m:1-3t^2}, not {m:3t^2-1}.</li>
+        <li data-if="(5t+10t^3+t^5)/(1+10t^2+5t^4)">You used {m:i^2=1}. With {m:i^2=-1} the minus signs stay: the numerator is {m:5c^4 s-10c^2 s^3+s^5} and the denominator is {m:c^5-10c^3 s^2+5c s^4}.</li>
+        <li data-if="(5t-10t^3+t^5)/(1-10t^2)">You dropped the last term of the denominator. Dividing {m:5c s^4} by {m:c^5} gives {m:5t^4}.</li>
       </ul>
-      <div class="solution"><p>{m:tan 3theta=frac(3c^2 s-s^3, c^3-3c s^2)=frac(3t-t^3, 1-3t^2)}, after dividing the numerator and the denominator by {m:c^3}.</p></div>
+      <div class="solution"><p>{m:tan 5theta=frac(5c^4 s-10c^2 s^3+s^5, c^5-10c^3 s^2+5c s^4)=frac(5t-10t^3+t^5, 1-10t^2+5t^4)}, after dividing the numerator and the denominator by {m:c^5}.</p></div>
     </div>
     <div class="q" data-answers="20" data-mode="value">
       <p class="qtext">{m:cos 5theta=16c^5-a c^3+5c}. Find {m:a}. The real part of {m:(c+i s)^5} is {m:c^5-10c^3 s^2+5c s^4}. Type only the number.</p>
@@ -528,22 +532,22 @@
       </ul>
       <div class="solution"><p>{m:c^5-10c^3(1-c^2)+5c(1-c^2)^2=c^5-10c^3+10c^5+5c-10c^3+5c^5=16c^5-20c^3+5c}. So {m:a=20}.</p></div>
     </div>
-    <div class="q" data-answers="-6" data-mode="value">
-      <p class="qtext">Find the coefficient of {m:c^2 s^2} in the real part of {m:(c+i s)^4}. Type only the number.</p>
-      <ol class="ladder"><li>The term is {m:nCr(4, 2)c^2(i s)^2}.</li><li>{m:nCr(4, 2)=6} and {m:i^2=-1}.</li></ol>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">Find the coefficient of {m:c^3 s^4} in the real part of {m:(c+i s)^7}. Type only the number.</p>
+      <ol class="ladder"><li>The term is {m:nCr(7, 4)c^3(i s)^4}.</li><li>{m:nCr(7, 4)=35} and {m:i^4=1}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">The coefficient {m:nCr(4, 2)=6} is right, but {m:(i s)^2=i^2 s^2=-s^2}, so the term is {m:-6c^2 s^2}.</li>
+        <li data-if="-35">The coefficient {m:nCr(7, 4)=35} is right, but you used {m:i^4=-1}. It is {m:i^4=(i^2)^2=1}, so the term is {m:+35c^3 s^4}.</li>
       </ul>
-      <div class="solution"><p>The term is {m:nCr(4, 2)c^2(i s)^2=6c^2*(-s^2)=-6c^2 s^2}. The coefficient is {m:-6}.</p></div>
+      <div class="solution"><p>The term is {m:nCr(7, 4)c^3(i s)^4=35c^3 s^4}. The coefficient is {m:35}.</p></div>
     </div>
-    <div class="q" data-answers="-117/125" data-mode="value">
-      <p class="qtext">{m:cos theta=frac(3, 5)}. Find {m:cos 3theta}, using {m:cos 3theta=4c^3-3c}. Type it as a fraction, like <span class="typed">-3/8</span>.</p>
-      <ol class="ladder"><li>Put {m:c=frac(3, 5)} into {m:4c^3-3c}.</li><li>{m:(frac(3, 5))^3=frac(27, 125)}.</li></ol>
+    <div class="q" data-answers="-23/27" data-mode="value">
+      <p class="qtext">{m:cos theta=frac(1, 3)}. Find {m:cos 3theta}, using {m:cos 3theta=4c^3-3c}. Type it as a fraction, like <span class="typed">-3/8</span>.</p>
+      <ol class="ladder"><li>Put {m:c=frac(1, 3)} into {m:4c^3-3c}.</li><li>{m:(frac(1, 3))^3=frac(1, 27)}.</li></ol>
       <ul class="wrong">
-        <li data-if="117/125">The sign is negative. {m:4c^3=frac(108, 125)} is smaller than {m:3c=frac(225, 125)}, so {m:frac(108, 125)-frac(225, 125)=-frac(117, 125)}.</li>
-        <li data-if="1503/125">You cubed {m:4c}. The formula is {m:4c^3}: only the {m:c} is cubed, and {m:4*frac(27, 125)=frac(108, 125)}.</li>
+        <li data-if="23/27">The sign is negative. {m:4c^3=frac(4, 27)} is smaller than {m:3c=frac(27, 27)}, so {m:frac(4, 27)-frac(27, 27)=-frac(23, 27)}.</li>
+        <li data-if="37/27">You cubed {m:4c}. The formula is {m:4c^3}: only the {m:c} is cubed, and {m:4*frac(1, 27)=frac(4, 27)}.</li>
       </ul>
-      <div class="solution"><p>{m:cos 3theta=4*(frac(3, 5))^3-3*frac(3, 5)=frac(108, 125)-frac(225, 125)=-frac(117, 125)}.</p></div>
+      <div class="solution"><p>{m:cos 3theta=4*(frac(1, 3))^3-3*frac(1, 3)=frac(4, 27)-frac(27, 27)=-frac(23, 27)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">You expand {m:(cos theta+i sin theta)^5} with the binomial theorem. Which part of the result is {m:sin 5theta}?</p>
@@ -562,7 +566,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Powers of cos and sin</h2>
-    <p>The last section wrote {m:cos n theta} using powers of {m:cos theta}. Now go the other way: write a power such as {m:cos^4 theta} using {m:cos 4theta}, {m:cos 2theta} and numbers. This is what you need to integrate a power of cosine or sine, because a sum of {m:cos k theta} terms is easy to integrate.</p>
+    <p>The last section wrote {m:cos n theta} using powers of {m:cos theta}. Now go the other way: write a power such as {m:cos^4 theta} using {m:cos 4theta}, {m:cos 2theta} and numbers. You will use this later to integrate a power of cosine or sine, because a sum of {m:cos k theta} terms is easy to integrate.</p>
     <p>Take {m:z=e^(i theta)}, which has modulus 1. De Moivre&rsquo;s theorem gives {m:z^n=cos n theta+i sin n theta}, and the same theorem with {m:-n} gives {m:z^(-n)=cos n theta-i sin n theta}. Add them and subtract them, as in the topic on Euler&rsquo;s formula:</p>
     <p>{m:z^n+frac(1, z^n)=2cos n theta} and {m:z^n-frac(1, z^n)=2i sin n theta}</p>
     <p>The method for {m:cos^n theta} has four steps.</p>
@@ -572,7 +576,7 @@
       <li>Replace each pair {m:z^k+z^(-k)} by {m:2cos k theta}. A middle term with no {m:z} stays as it is, and is not doubled.</li>
       <li>Divide by {m:2^n} to get {m:cos^n theta}.</li>
     </ol>
-    <p>For {m:sin^n theta} use {m:(2i sin theta)^n=(z-frac(1, z))^n} instead. Now the terms alternate in sign, and {m:i^n} must be dealt with at the end: for {m:n=2} it is {m:-1}, for {m:n=3} it is {m:-i}, and for {m:n=4} it is {m:1}. When {m:n} is odd, the pairs are {m:z^k-z^(-k)=2i sin k theta}, so the answer is a sum of sines. When {m:n} is even, you get cosines.</p>
+    <p>For {m:sin^n theta} use {m:(2i sin theta)^n=(z-frac(1, z))^n} instead. Now the terms alternate in sign, and {m:i^n} must be dealt with at the end: for {m:n=2} it is {m:-1}, for {m:n=3} it is {m:-i}, and for {m:n=4} it is {m:1}. When {m:n} is odd, the two terms of each pair have opposite signs, as in {m:z^3-3z+frac(3, z)-frac(1, z^3)} in the next example but one, so each pair is {m:z^k-z^(-k)=2i sin k theta} and the answer is a sum of sines. When {m:n} is even, you get cosines.</p>
     <div class="key">
       <p><b>Key idea:</b> with {m:z=e^(i theta)}, {m:z^n+z^(-n)=2cos n theta} and {m:z^n-z^(-n)=2i sin n theta}. To write {m:cos^n theta} or {m:sin^n theta} with multiple angles, expand {m:(z+frac(1, z))^n=(2cos theta)^n} or {m:(z-frac(1, z))^n=(2i sin theta)^n}, and pair the terms.</p>
     </div>
@@ -603,7 +607,7 @@
       <ol class="steps">
         <li>{m:(z+frac(1, z))^4=z^4+4z^2+6+frac(4, z^2)+frac(1, z^4)=(z^4+z^(-4))+4(z^2+z^(-2))+6=2cos 4theta+8cos 2theta+6}.</li>
         <li>The left side is {m:(2cos theta)^4=16cos^4 theta}, so {m:cos^4 theta=frac(cos 4theta+4cos 2theta+3, 8)}.</li>
-        <li>{m:(z-frac(1, z))^4=z^4-4z^2+6-frac(4, z^2)+frac(1, z^4)=2cos 4theta-8cos 2theta+6}. Here the middle term {m:6} has no sign change, and the others alternate.</li>
+        <li>{m:(z-frac(1, z))^4=z^4-4z^2+6-frac(4, z^2)+frac(1, z^4)}. The signs alternate: plus, minus, plus, minus, plus. Pair the terms: {m:(z^4+z^(-4))-4(z^2+z^(-2))+6=2cos 4theta-8cos 2theta+6}.</li>
         <li>The left side is {m:(2i sin theta)^4=16sin^4 theta}, because {m:i^4=1}. So {m:sin^4 theta=frac(cos 4theta-4cos 2theta+3, 8)}.</li>
       </ol>
     </div>
@@ -621,7 +625,7 @@
       <p>Write {m:cos^2 theta} in terms of {m:cos 2theta}.</p>
       <ol class="steps">
         <li>{m:(z+frac(1, z))^2=z^2+2+frac(1, z^2)=2cos 2theta+}<span class="blank" data-answers="2">___</span>.</li>
-        <li>The left side is {m:4cos^2 theta}, so {m:cos^2 theta=frac(cos 2theta+1, k)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>The left side is {m:4cos^2 theta}, so {m:cos^2 theta=frac(cos 2theta+1, q)}, where {m:q=}<span class="blank" data-answers="2">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:cos^2 theta=frac(1+cos 2theta, 2)}, the double-angle formula you know from A-level.</p></details>
     </div>
@@ -649,37 +653,38 @@
       </ul>
       <div class="solution"><p>{m:z^4-frac(1, z^4)=2i sin(frac(2pi, 3))=2i*frac(sqrt(3), 2)=sqrt(3)i}.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">{m:cos^3 theta=frac(cos 3theta+a cos theta, 4)}. Find {m:a}. Type only the number.</p>
-      <ol class="ladder"><li>{m:(z+frac(1, z))^3=z^3+3z+frac(3, z)+frac(1, z^3)}.</li><li>{m:3z+frac(3, z)=3(z+frac(1, z))=3*2cos theta}, and then divide by {m:2}.</li></ol>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:cos^5 theta=frac(cos 5theta+a cos 3theta+10cos theta, 16)}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(z+frac(1, z))^5=z^5+5z^3+10z+frac(10, z)+frac(5, z^3)+frac(1, z^5)}.</li><li>{m:5z^3+frac(5, z^3)=5(z^3+z^(-3))=5*2cos 3theta}. Then divide the whole line by 2.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You did not divide by 2. {m:8cos^3 theta=2cos 3theta+6cos theta}, and dividing the whole line by 2 gives {m:4cos^3 theta=cos 3theta+3cos theta}.</li>
+        <li data-if="10">You did not divide by 2. {m:32cos^5 theta=2cos 5theta+10cos 3theta+20cos theta}, and dividing the whole line by 2 gives {m:16cos^5 theta=cos 5theta+5cos 3theta+10cos theta}.</li>
       </ul>
-      <div class="solution"><p>{m:8cos^3 theta=2cos 3theta+6cos theta}, so {m:cos^3 theta=frac(cos 3theta+3cos theta, 4)} and {m:a=3}.</p></div>
+      <div class="solution"><p>{m:(z+frac(1, z))^5=(z^5+z^(-5))+5(z^3+z^(-3))+10(z+z^(-1))=2cos 5theta+10cos 3theta+20cos theta}. The left side is {m:32cos^5 theta}. Divide by 2: {m:16cos^5 theta=cos 5theta+5cos 3theta+10cos theta}, so {m:a=5}.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">{m:sin^3 theta=frac(a sin theta-sin 3theta, 4)}. Find {m:a}. Type only the number.</p>
-      <ol class="ladder"><li>{m:(z-frac(1, z))^3=z^3-3z+frac(3, z)-frac(1, z^3)=(z^3-z^(-3))-3(z-z^(-1))}.</li><li>The left side is {m:(2i sin theta)^3=-8i sin^3 theta}.</li></ol>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">{m:sin^5 theta=frac(sin 5theta-5sin 3theta+a sin theta, 16)}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(z-frac(1, z))^5=(z^5-z^(-5))-5(z^3-z^(-3))+10(z-z^(-1))}.</li><li>The left side is {m:(2i sin theta)^5=32i sin^5 theta}, because {m:i^5=i}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You did not divide by 2. {m:-8i sin^3 theta=2i sin 3theta-6i sin theta}, and dividing the whole line by {m:-2i} gives {m:4sin^3 theta=-sin 3theta+3sin theta}.</li>
+        <li data-if="20">You did not divide by 2. {m:32i sin^5 theta=2i sin 5theta-10i sin 3theta+20i sin theta}, and dividing the whole line by {m:2i} gives {m:16sin^5 theta=sin 5theta-5sin 3theta+10sin theta}.</li>
       </ul>
-      <div class="solution"><p>{m:-8i sin^3 theta=2i sin 3theta-6i sin theta}. Divide by {m:-2i}: {m:4sin^3 theta=3sin theta-sin 3theta}. So {m:a=3}.</p></div>
+      <div class="solution"><p>{m:(z-frac(1, z))^5=2i sin 5theta-10i sin 3theta+20i sin theta}, and the left side is {m:(2i sin theta)^5=32i sin^5 theta}. Divide by {m:2i}: {m:16sin^5 theta=sin 5theta-5sin 3theta+10sin theta}. So {m:a=10}.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">{m:cos^4 theta=frac(cos 4theta+a cos 2theta+3, 8)}. Find {m:a}. Type only the number.</p>
-      <ol class="ladder"><li>{m:(z+frac(1, z))^4=z^4+4z^2+6+frac(4, z^2)+frac(1, z^4)}.</li><li>{m:4z^2+frac(4, z^2)=4(z^2+z^(-2))=4*2cos 2theta}. Then divide the whole line by 2.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:sin^6 theta=frac(10-15cos 2theta+q cos 4theta-cos 6theta, 32)}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(z-frac(1, z))^6=z^6-6z^4+15z^2-20+frac(15, z^2)-frac(6, z^4)+frac(1, z^6)}.</li><li>The left side is {m:(2i sin theta)^6=64i^6 sin^6 theta=-64sin^6 theta}. The terms in {m:z^4} and {m:z^(-4)} give {m:-6*2cos 4theta}.</li></ol>
       <ul class="wrong">
-        <li data-if="8">You did not divide by 2. {m:16cos^4 theta=2cos 4theta+8cos 2theta+6}, and dividing the whole line by 2 gives {m:8cos^4 theta=cos 4theta+4cos 2theta+3}.</li>
+        <li data-if="-6">That is the coefficient in the expansion, before dividing. The left side is {m:-64sin^6 theta}, so divide the whole line by {m:-2}: {m:frac(-12, -2)=6}.</li>
       </ul>
-      <div class="solution"><p>{m:16cos^4 theta=2cos 4theta+8cos 2theta+6}, so {m:cos^4 theta=frac(cos 4theta+4cos 2theta+3, 8)} and {m:a=4}.</p></div>
+      <div class="solution"><p>{m:(z-frac(1, z))^6=(z^6+z^(-6))-6(z^4+z^(-4))+15(z^2+z^(-2))-20=2cos 6theta-12cos 4theta+30cos 2theta-20}. The left side is {m:-64sin^6 theta}. Divide by {m:-2}: {m:32sin^6 theta=-cos 6theta+6cos 4theta-15cos 2theta+10}. So {m:q=6}.</p></div>
     </div>
-    <div class="q" data-answers="-4" data-mode="value">
-      <p class="qtext">{m:8sin^4 theta=cos 4theta+k cos 2theta+3}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:(z-frac(1, z))^4=z^4-4z^2+6-frac(4, z^2)+frac(1, z^4)}.</li><li>The terms with {m:z^2} and {m:z^(-2)} have the coefficient {m:-4}.</li></ol>
+    <div class="q" data-answers="9sqrt(3)/32" data-mode="complex">
+      <p class="qtext">Use {m:sin^5 theta=frac(10sin theta-5sin 3theta+sin 5theta, 16)} to find the exact value of {m:sin^5(frac(pi, 3))}. Type it like <span class="typed">sqrt(3)/4</span>.</p>
+      <ol class="ladder"><li>{m:sin(frac(pi, 3))=frac(sqrt(3), 2)}, {m:sin(pi)=0} and {m:sin(frac(5pi, 3))=-frac(sqrt(3), 2)}.</li><li>Put these into the numerator, then divide by 16.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That is the coefficient in {m:cos^4 theta}. For the sine, {m:(z-frac(1, z))^4} has alternating signs, and the {m:z^2} terms are {m:-4z^2-frac(4, z^2)}.</li>
+        <li data-if="9sqrt(3)/2">You forgot to divide by 16. The numerator is {m:5sqrt(3)-0-frac(sqrt(3), 2)=frac(9sqrt(3), 2)}, and then the formula divides it by 16.</li>
+        <li data-if="11sqrt(3)/32">The angle {m:frac(5pi, 3)} is in the fourth quarter, so its sine is negative: {m:sin(frac(5pi, 3))=-frac(sqrt(3), 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:(2i sin theta)^4=16sin^4 theta=2cos 4theta-8cos 2theta+6}. Divide by 2: {m:8sin^4 theta=cos 4theta-4cos 2theta+3}. So {m:k=-4}.</p></div>
+      <div class="solution"><p>{m:frac(10sin(frac(pi, 3))-5sin(pi)+sin(frac(5pi, 3)), 16)=frac(5sqrt(3)-0-frac(sqrt(3), 2), 16)=frac(frac(9sqrt(3), 2), 16)=frac(9sqrt(3), 32)}. Check: {m:(frac(sqrt(3), 2))^5=frac(9sqrt(3), 32)}.</p></div>
     </div>
     <div class="q" data-answers="3sqrt(3)/8" data-mode="complex">
       <p class="qtext">Use {m:cos^3 theta=frac(cos 3theta+3cos theta, 4)} to find the exact value of {m:cos^3(frac(pi, 6))}. Type it like <span class="typed">sqrt(3)/4</span>.</p>
@@ -690,12 +695,12 @@
       <div class="solution"><p>{m:cos^3(frac(pi, 6))=frac(cos(frac(pi, 2))+3cos(frac(pi, 6)), 4)=frac(0+frac(3sqrt(3), 2), 4)=frac(3sqrt(3), 8)}. Check: {m:(frac(sqrt(3), 2))^3=frac(3sqrt(3), 8)}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:sin^2 theta=frac(1-cos 2theta, k)}. Find {m:k}, by expanding {m:(z-frac(1, z))^2}. Type only the number.</p>
+      <p class="qtext">{m:sin^2 theta=frac(1-cos 2theta, q)}. Find {m:q}, by expanding {m:(z-frac(1, z))^2}. Type only the number.</p>
       <ol class="ladder"><li>{m:(z-frac(1, z))^2=z^2-2+frac(1, z^2)=2cos 2theta-2}.</li><li>The left side is {m:(2i sin theta)^2=-4sin^2 theta}.</li></ol>
       <ul class="wrong">
         <li data-if="4">That is the {m:4} from {m:-4sin^2 theta}, but you have lost a factor of 2 on the right. {m:2cos 2theta-2=-2(1-cos 2theta)}, so dividing {m:-2(1-cos 2theta)} by {m:-4} gives {m:frac(1-cos 2theta, 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:-4sin^2 theta=2cos 2theta-2}, so {m:sin^2 theta=frac(2-2cos 2theta, 4)=frac(1-cos 2theta, 2)}, and {m:k=2}.</p></div>
+      <div class="solution"><p>{m:-4sin^2 theta=2cos 2theta-2}, so {m:sin^2 theta=frac(2-2cos 2theta, 4)=frac(1-cos 2theta, 2)}, and {m:q=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">{m:z=e^(i theta)} and {m:n} is a positive whole number. Which of these is equal to {m:2i sin n theta}?</p>
@@ -717,9 +722,9 @@
     <p>Exam questions can ask you to add up a series of sines or cosines, such as {m:1+cos theta+cos 2theta+cos 3theta+"..."}. De Moivre&rsquo;s theorem turns this into a geometric series. The idea is to add up the <i>complex</i> series, and then take its real part or its imaginary part.</p>
     <p>Take {m:z=e^(i theta)}. Then {m:z^k=e^(i k theta)=cos k theta+i sin k theta}, so</p>
     <p>{m:sum(k=0, n-1)z^k=sum(k=0, n-1)cos k theta+i sum(k=0, n-1)sin k theta}</p>
-    <p>The real part of a sum of complex numbers is the sum of the real parts, so the sum of the cosines is the real part of the geometric series, and the sum of the sines is its imaginary part. A geometric series with first term 1 and common ratio {m:z} has</p>
+    <p>The real part of a sum of complex numbers is the sum of the real parts, so the sum of the cosines is the real part of the geometric series, and the sum of the sines is its imaginary part. A geometric series with first term 1 and common ratio {m:z} (from A-level <a href="../a-level/series-geometric.html">Geometric sequences and series</a>) has</p>
     <p>{m:sum(k=0, n-1)z^k=frac(1-z^n, 1-z)} for {m:n} terms, and {m:sum(k=0, infinity)z^k=frac(1, 1-z)} for an infinite series when {m:abs(z)<1}.</p>
-    <p>The formulae work for a complex ratio in just the same way as for a real one. An infinite series needs {m:abs(z)<1}: if {m:abs(z)=1}, the terms do not shrink, so a series such as {m:1+e^(i theta)+e^(2i theta)+"..."} does not converge. That is why the infinite examples have a ratio such as {m:frac(1, 2)e^(i theta)}, whose modulus is {m:frac(1, 2)}.</p>
+    <p>The formulae work for a complex ratio in the same way as for a real one, because the cancelling that gives them never needs {m:z} to be real (see Why it works, at the end of the page). An infinite series needs {m:abs(z)<1}: if {m:abs(z)=1}, the terms do not shrink, so a series such as {m:1+e^(i theta)+e^(2i theta)+"..."} does not converge. That is why the infinite examples have a ratio such as {m:frac(1, 2)e^(i theta)}, whose modulus is {m:frac(1, 2)}.</p>
     <p>For a finite sum, the answer from {m:frac(1-z^n, 1-z)} is not in a form you can read the real part from. The trick is to take out the half-angle from the numerator and from the denominator, as in the topic on Euler&rsquo;s formula. The next worked example does it once for every {m:n} and {m:theta}.</p>
     <div class="key">
       <p><b>Key idea:</b> to sum {m:cos k theta} or {m:sin k theta}, add the geometric series in {m:z=e^(i theta)} (or {m:r e^(i theta)}), then take the real part (cosines) or the imaginary part (sines). For a finite sum use {m:frac(1-z^n, 1-z)}. For an infinite sum use {m:frac(1, 1-z)}, and check {m:abs(z)<1}.</p>
@@ -762,7 +767,7 @@
       <p>Find {m:1+i+i^2+i^3}.</p>
       <ol class="steps">
         <li>{m:frac(1-i^4, 1-i)}. Since {m:i^4=}<span class="blank" data-answers="1">___</span>, the numerator is {m:1-i^4=0}.</li>
-        <li>The sum is {m:frac(0, 1-i)=k}, so {m:k=}<span class="blank" data-answers="0">___</span>.</li>
+        <li>The sum is {m:frac(0, 1-i)=q}, so {m:q=}<span class="blank" data-answers="0">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:1+i+i^2+i^3=1+i-1-i=0}.</p></details>
     </div>
@@ -772,13 +777,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: sums of series</h2>
-    <div class="q" data-answers="4/5+2i/5" data-mode="complex">
-      <p class="qtext">Find the sum to infinity of {m:1+z+z^2+"..."}, where {m:z=frac(i, 2)}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
-      <ol class="ladder"><li>The sum to infinity is {m:frac(1, 1-z)}, and {m:abs(z)=frac(1, 2)<1}.</li><li>Multiply the numerator and the denominator of {m:frac(2, 2-i)} by the conjugate of the denominator.</li></ol>
+    <div class="q" data-answers="16/25+12i/25" data-mode="complex">
+      <p class="qtext">Find the sum to infinity of {m:1+z+z^2+"..."}, where {m:z=frac(3i, 4)}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
+      <ol class="ladder"><li>The sum to infinity is {m:frac(1, 1-z)}, and {m:abs(z)=frac(3, 4)<1}.</li><li>Multiply the numerator and the denominator of {m:frac(4, 4-3i)} by the conjugate of the denominator.</li></ol>
       <ul class="wrong">
-        <li data-if="4/5-2i/5">The sign of the imaginary part is wrong. The conjugate of {m:2-i} is {m:2+i}, and {m:frac(2(2+i), (2-i)(2+i))=frac(4+2i, 5)}.</li>
+        <li data-if="16/25-12i/25">The sign of the imaginary part is wrong. The conjugate of {m:4-3i} is {m:4+3i}, and {m:frac(4(4+3i), (4-3i)(4+3i))=frac(16+12i, 25)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 1-frac(i, 2))=frac(2, 2-i)=frac(2(2+i), (2-i)(2+i))=frac(4+2i, 5)=frac(4, 5)+frac(2, 5)i}.</p></div>
+      <div class="solution"><p>{m:frac(1, 1-frac(3i, 4))=frac(4, 4-3i)=frac(4(4+3i), (4-3i)(4+3i))=frac(16+12i, 25)=frac(16, 25)+frac(12, 25)i}.</p></div>
     </div>
     <div class="q" data-answers="sqrt(3)i" data-mode="complex">
       <p class="qtext">{m:z=e^(i frac(pi, 3))}. Find {m:1+z+z^2+z^3}. Type it like <span class="typed">3-2i</span>.</p>
@@ -796,14 +801,14 @@
       </ul>
       <div class="solution"><p>{m:frac(cos(frac(pi, 3))sin(frac(pi, 2)), sin(frac(pi, 6)))=frac(frac(1, 2)*1, frac(1, 2))=1}. Check: {m:1+frac(1, 2)-frac(1, 2)=1}.</p></div>
     </div>
-    <div class="q" data-answers="4/5" data-mode="value">
-      <p class="qtext">{m:C=1+frac(1, 2)cos theta+frac(1, 4)cos 2theta+"..."=frac(2(2-cos theta), 5-4cos theta)}. Find the sum when {m:theta=frac(pi, 2)}. Type it as a fraction, like <span class="typed">3/8</span>.</p>
-      <ol class="ladder"><li>{m:cos(frac(pi, 2))=0}.</li><li>Put it into the numerator and into the denominator.</li></ol>
+    <div class="q" data-answers="2/3" data-mode="value">
+      <p class="qtext">{m:C=1+frac(1, 2)cos theta+frac(1, 4)cos 2theta+"..."=frac(2(2-cos theta), 5-4cos theta)}. Find the sum when {m:theta=pi}. Type it as a fraction, like <span class="typed">3/8</span>.</p>
+      <ol class="ladder"><li>{m:cos pi=-1}.</li><li>Put it into the numerator and into the denominator.</li></ol>
       <ul class="wrong">
-        <li data-if="4">You found the numerator, {m:2(2-0)=4}, but did not divide by the denominator. The denominator is {m:5-4*0=5}.</li>
-        <li data-if="2/5">That is the sum of the sines, {m:S}. The question asks for the cosines, {m:C}.</li>
+        <li data-if="6">You found the numerator, {m:2(2+1)=6}, but did not divide by the denominator. The denominator is {m:5+4=9}.</li>
+        <li data-if="2">You used {m:cos pi=1}. It is {m:cos pi=-1}, so the numerator is {m:2(2+1)=6} and the denominator is {m:5+4=9}.</li>
       </ul>
-      <div class="solution"><p>{m:C=frac(2(2-0), 5-4*0)=frac(4, 5)}. Check: {m:1+0-frac(1, 4)+0+frac(1, 16)-"..."=frac(1, 1+frac(1, 4))=frac(4, 5)}.</p></div>
+      <div class="solution"><p>{m:C=frac(2(2-(-1)), 5-4(-1))=frac(6, 9)=frac(2, 3)}. Check: {m:1-frac(1, 2)+frac(1, 4)-"..."=frac(1, 1+frac(1, 2))=frac(2, 3)}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">Find {m:sin 0+sin(frac(pi, 2))+sin(pi)}, which is {m:sum(k=0, 2)sin k theta} with {m:theta=frac(pi, 2)}. Use the imaginary part of {m:frac(1-z^3, 1-z)}, with {m:z=i}. Type only the number.</p>
@@ -835,7 +840,7 @@
       <h3>Worked proof: de Moivre&rsquo;s theorem for positive integers</h3>
       <p>Prove by induction that {m:(cos theta+i sin theta)^n=cos n theta+i sin n theta} for every positive integer {m:n}.</p>
       <ol class="steps">
-        <li><b>Statement.</b> Let {m:P(n)} be the statement {m:(cos theta+i sin theta)^n=cos n theta+i sin n theta}.</li>
+        <li>Let {m:P(n)} be the statement {m:(cos theta+i sin theta)^n=cos n theta+i sin n theta}.</li>
         <li><b>Basis.</b> For {m:n=1}, the left side is {m:cos theta+i sin theta} and the right side is {m:cos theta+i sin theta}. They are equal, so {m:P(1)} is true.</li>
         <li><b>Assumption.</b> Assume {m:P(k)} is true for some positive integer {m:k}: {m:(cos theta+i sin theta)^k=cos k theta+i sin k theta}.</li>
         <li><b>Step.</b> Write {m:w=cos theta+i sin theta}. Then {m:w^(k+1)=w^k w}. By the assumption, {m:w^k=cos k theta+i sin k theta}, so {m:w^(k+1)} is {m:(cos k theta+i sin k theta)w}.</li>
@@ -863,19 +868,19 @@
     <h2>Check your knowledge: prove it</h2>
     <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] Given that {m:(cos theta+i sin theta)^n=cos n theta+i sin n theta} for every positive integer {m:n}, show that {m:(cos theta+i sin theta)^(-n)=cos n theta-i sin n theta}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write the left side as one over the positive power.</li><li>Multiply the numerator and the denominator by the conjugate of the denominator.</li></ol>
-      <div class="solution"><p>{m:(cos theta+i sin theta)^(-n)=frac(1, (cos theta+i sin theta)^n)=frac(1, cos n theta+i sin n theta)}. Multiplying the numerator and the denominator by {m:cos n theta-i sin n theta}, the denominator is {m:cos^2 n theta+sin^2 n theta=1}, so the result is {m:cos n theta-i sin n theta}.</p><ul class="markscheme"><li><b>B1</b> for {m:frac(1, cos n theta+i sin n theta)}, using the theorem for the positive power</li><li><b>M1</b> for multiplying the numerator and the denominator by the conjugate {m:cos n theta-i sin n theta}</li><li><b>A1</b> for the denominator {m:cos^2 n theta+sin^2 n theta=1}, and the result</li></ul></div>
+      <p class="qtext">[3 marks] Given that {m:(cos theta+i sin theta)^n=cos n theta+i sin n theta} for every positive integer {m:n}, show that {m:(cos theta-i sin theta)^n=cos n theta-i sin n theta}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:cos theta-i sin theta} as {m:cos(-theta)+i sin(-theta)}.</li><li>Use the theorem with the angle {m:-theta}.</li></ol>
+      <div class="solution"><p>{m:cos(-theta)=cos theta} and {m:sin(-theta)=-sin theta}, so {m:cos theta-i sin theta=cos(-theta)+i sin(-theta)}. By the theorem with the angle {m:-theta}, {m:(cos theta-i sin theta)^n=cos(-n theta)+i sin(-n theta)}. Using the same two facts again, this is {m:cos n theta-i sin n theta}.</p><ul class="markscheme"><li><b>B1</b> for {m:cos theta-i sin theta=cos(-theta)+i sin(-theta)}, using {m:cos(-x)=cos x} and {m:sin(-x)=-sin x}</li><li><b>M1</b> for applying the theorem with the angle {m:-theta}</li><li><b>A1</b> for {m:cos(-n theta)+i sin(-n theta)=cos n theta-i sin n theta}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] Use de Moivre&rsquo;s theorem to show that {m:cos 3theta=4cos^3 theta-3cos theta}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>{m:cos 3theta} is the real part of {m:(cos theta+i sin theta)^3}.</li><li>Expand the cube, take the real part, and use {m:sin^2 theta=1-cos^2 theta}.</li></ol>
-      <div class="solution"><p>By de Moivre&rsquo;s theorem, {m:cos 3theta+i sin 3theta=(c+i s)^3=c^3+3c^2(i s)+3c(i s)^2+(i s)^3=c^3+3i c^2 s-3c s^2-i s^3}, with {m:c=cos theta} and {m:s=sin theta}. The real part is {m:cos 3theta=c^3-3c s^2}. Then {m:s^2=1-c^2}, so {m:cos 3theta=c^3-3c(1-c^2)=4c^3-3c}.</p><ul class="markscheme"><li><b>B1</b> for {m:cos 3theta+i sin 3theta=(cos theta+i sin theta)^3}</li><li><b>M1</b> for expanding with the binomial theorem, with coefficients 1, 3, 3, 1</li><li><b>A1</b> for the real part {m:c^3-3c s^2}, using {m:i^2=-1}</li><li><b>A1</b> for {m:s^2=1-c^2} and the result {m:4c^3-3c}</li></ul></div>
+      <p class="qtext">[4 marks] Use de Moivre&rsquo;s theorem to show that {m:sin 5theta=16sin^5 theta-20sin^3 theta+5sin theta}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:sin 5theta} is the imaginary part of {m:(cos theta+i sin theta)^5}.</li><li>Expand the fifth power, take the imaginary part, and use {m:c^2=1-s^2}.</li></ol>
+      <div class="solution"><p>By de Moivre&rsquo;s theorem, {m:cos 5theta+i sin 5theta=(c+i s)^5}, with {m:c=cos theta} and {m:s=sin theta}. The imaginary terms are {m:5c^4(i s)+10c^2(i s)^3+(i s)^5=i(5c^4 s-10c^2 s^3+s^5)}, so {m:sin 5theta=5c^4 s-10c^2 s^3+s^5}. Then {m:c^2=1-s^2}, so {m:sin 5theta=5(1-s^2)^2 s-10(1-s^2)s^3+s^5=5s-10s^3+5s^5-10s^3+10s^5+s^5=16s^5-20s^3+5s}.</p><ul class="markscheme"><li><b>B1</b> for {m:cos 5theta+i sin 5theta=(cos theta+i sin theta)^5}</li><li><b>M1</b> for expanding with the binomial theorem, with coefficients 1, 5, 10, 10, 5, 1</li><li><b>A1</b> for the imaginary part {m:5c^4 s-10c^2 s^3+s^5}, using {m:i^3=-i} and {m:i^5=i}</li><li><b>A1</b> for {m:c^2=1-s^2} and the result {m:16s^5-20s^3+5s}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="5">
-      <p class="qtext">[5 marks] Let {m:z=cos theta+i sin theta}. Show that {m:sin^4 theta=frac(cos 4theta-4cos 2theta+3, 8)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>{m:z-frac(1, z)=2i sin theta}, so {m:(z-frac(1, z))^4=16sin^4 theta}.</li><li>Expand the fourth power, and pair {m:z^4} with {m:z^(-4)} and {m:z^2} with {m:z^(-2)}.</li></ol>
-      <div class="solution"><p>{m:z-frac(1, z)=2i sin theta}, so {m:(z-frac(1, z))^4=(2i)^4 sin^4 theta=16sin^4 theta}. Expanding, {m:(z-frac(1, z))^4=z^4-4z^2+6-frac(4, z^2)+frac(1, z^4)=(z^4+z^(-4))-4(z^2+z^(-2))+6}. Using {m:z^n+z^(-n)=2cos n theta}, this is {m:2cos 4theta-8cos 2theta+6}. So {m:16sin^4 theta=2cos 4theta-8cos 2theta+6}, and dividing by 16, {m:sin^4 theta=frac(cos 4theta-4cos 2theta+3, 8)}.</p><ul class="markscheme"><li><b>B1</b> for {m:z-frac(1, z)=2i sin theta} and {m:(2i)^4=16}</li><li><b>M1</b> for expanding with coefficients 1, 4, 6, 4, 1 and alternating signs</li><li><b>M1</b> for pairing the terms as {m:z^4+z^(-4)} and {m:z^2+z^(-2)}</li><li><b>A1</b> for {m:2cos 4theta-8cos 2theta+6}</li><li><b>A1</b> for dividing by 16 to reach the result</li></ul></div>
+      <p class="qtext">[5 marks] Let {m:z=cos theta+i sin theta}. Show that {m:cos^2 theta sin^2 theta=frac(1-cos 4theta, 8)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:(z+frac(1, z))^2(z-frac(1, z))^2=(2cos theta)^2(2i sin theta)^2}.</li><li>Also write it as {m:((z+frac(1, z))(z-frac(1, z)))^2=(z^2-z^(-2))^2}, and expand.</li></ol>
+      <div class="solution"><p>{m:(z+frac(1, z))^2(z-frac(1, z))^2=(2cos theta)^2(2i sin theta)^2=-16cos^2 theta sin^2 theta}. Also {m:(z+frac(1, z))(z-frac(1, z))=z^2-z^(-2)}, so the product is {m:(z^2-z^(-2))^2=z^4-2+z^(-4)=2cos 4theta-2}. So {m:-16cos^2 theta sin^2 theta=2cos 4theta-2}, and dividing by {m:-16}, {m:cos^2 theta sin^2 theta=frac(1-cos 4theta, 8)}.</p><ul class="markscheme"><li><b>B1</b> for {m:z+frac(1, z)=2cos theta} and {m:z-frac(1, z)=2i sin theta}, so the product of the squares is {m:-16cos^2 theta sin^2 theta}</li><li><b>M1</b> for writing the product as {m:(z^2-z^(-2))^2}</li><li><b>M1</b> for expanding it as {m:z^4-2+z^(-4)}</li><li><b>A1</b> for {m:2cos 4theta-2}</li><li><b>A1</b> for dividing by {m:-16} to reach the result</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] Prove by induction that {m:(1+i)^(4n)=(-4)^n} for every positive integer {m:n}. Write your answer on paper, then open the mark scheme.</p>
@@ -905,7 +910,7 @@
       <h3>Worked example: finding a number from its power</h3>
       <p>{m:z^4=-4}, and the argument of {m:z} is {m:frac(pi, 4)}. Find {m:z} in the form {m:a+bi}.</p>
       <ol class="steps">
-        <li>The moduli: {m:abs(z)^4=abs(-4)=4}. A modulus is positive, so {m:abs(z)=4^(frac(1, 4))=sqrt(2)}.</li>
+        <li>The moduli: {m:abs(z)^4=abs(-4)=4}, so {m:(abs(z)^2)^2=4} and {m:abs(z)^2=2}. A modulus is positive, so {m:abs(z)=sqrt(2)}.</li>
         <li>The argument is given, {m:frac(pi, 4)}. (Check: {m:4*frac(pi, 4)=pi}, the argument of {m:-4}.)</li>
         <li>{m:z=sqrt(2)e^(i frac(pi, 4))=sqrt(2)(frac(sqrt(2), 2)+frac(sqrt(2), 2)i)=1+i}.</li>
       </ol>
@@ -916,7 +921,7 @@
       <p>Solve {m:4c^3-3c=0}, where {m:c=cos theta}, for {m:0<=theta<=pi}.</p>
       <ol class="steps">
         <li>{m:4c^3-3c=cos 3theta}, so the equation is {m:cos 3theta=0}.</li>
-        <li>The cosine is 0 at {m:frac(pi, 2)}, {m:frac(3pi, 2)} and {m:frac(5pi, 2)}, and so on, so {m:3theta=frac(pi, 2), frac(3pi, 2), frac(5pi, 2)} (the next one, {m:frac(7pi, 2)}, gives {m:theta} bigger than {m:pi}).</li>
+        <li>Since {m:0<=theta<=pi}, the angle {m:3theta} runs from 0 to {m:3pi}. The cosine is 0 at {m:frac(pi, 2)}, {m:frac(3pi, 2)} and {m:frac(5pi, 2)}, and so on, so {m:3theta=frac(pi, 2), frac(3pi, 2), frac(5pi, 2)} (the next one, {m:frac(7pi, 2)}, gives {m:theta} bigger than {m:pi}).</li>
         <li>Divide by 3: {m:theta=frac(pi, 6), frac(pi, 2), frac(5pi, 6)}.</li>
       </ol>
       <p>Check: {m:cos(frac(pi, 2))=0}, and {m:cos(frac(pi, 6))=frac(sqrt(3), 2)} and {m:cos(frac(5pi, 6))=-frac(sqrt(3), 2)} satisfy {m:c^2=frac(3, 4)}, which is {m:4c^2-3=0}.</p>
@@ -943,13 +948,13 @@
       </ul>
       <div class="solution"><p>{m:frac(n pi, 7)=2k pi} gives {m:n=14k}. The smallest positive value is {m:n=14}.</p></div>
     </div>
-    <div class="q" data-answers="1+i" data-mode="complex">
-      <p class="qtext">{m:z^4=-4}, and the argument of {m:z} is {m:frac(pi, 4)}. Find {m:z}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>{m:abs(z)^4=abs(-4)=4}. Find {m:abs(z)}, which is positive.</li><li>{m:z=abs(z)e^(i frac(pi, 4))}.</li></ol>
+    <div class="q" data-answers="3/2+3sqrt(3)i/2" data-mode="complex">
+      <p class="qtext">{m:z^3=-27}, and the argument of {m:z} is {m:frac(pi, 3)}. Find {m:z}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:abs(z)^3=abs(-27)=27}. Find {m:abs(z)}, which is positive.</li><li>{m:z=abs(z)e^(i frac(pi, 3))}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1-i">That number also has a fourth power of {m:-4}, but its argument is {m:-frac(3pi, 4)}. The question says the argument is {m:frac(pi, 4)}, which is in the first quarter.</li>
+        <li data-if="3/2-3sqrt(3)i/2">That number also has a cube of {m:-27}, but its argument is {m:-frac(pi, 3)}. The question says the argument is {m:frac(pi, 3)}, which is in the first quarter.</li>
       </ul>
-      <div class="solution"><p>{m:abs(z)=4^(frac(1, 4))=sqrt(2)}, so {m:z=sqrt(2)e^(i frac(pi, 4))=sqrt(2)(frac(sqrt(2), 2)+frac(sqrt(2), 2)i)=1+i}. Check: {m:(1+i)^4=-4}.</p></div>
+      <div class="solution"><p>{m:abs(z)=27^(frac(1, 3))=3}, so {m:z=3e^(i frac(pi, 3))=3(frac(1, 2)+frac(sqrt(3), 2)i)=frac(3, 2)+frac(3sqrt(3), 2)i}. Check: {m:z^3=27e^(i pi)=-27}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">{m:abs(z^5)=32}. Find {m:abs(z)}. Type only the number.</p>
@@ -960,20 +965,20 @@
       <div class="solution"><p>{m:abs(z)^5=32=2^5}, so {m:abs(z)=2}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">{m:cos 3theta=frac(1, 2)}, so {m:4c^3-3c=frac(1, 2)}, where {m:c=cos theta}. This rearranges to {m:8c^3-6c-k=0}. Find {m:k}. Type only the number.</p>
+      <p class="qtext">{m:cos 3theta=frac(1, 2)}, so {m:4c^3-3c=frac(1, 2)}, where {m:c=cos theta}. This rearranges to {m:8c^3-6c-q=0}. Find {m:q}. Type only the number.</p>
       <ol class="ladder"><li>Multiply both sides of {m:4c^3-3c=frac(1, 2)} by 2.</li><li>Then take everything to the left side.</li></ol>
       <ul class="wrong">
         <li data-if="1/2">You multiplied the left side by 2 but not the right side. Both sides are multiplied: {m:2*frac(1, 2)=1}.</li>
       </ul>
-      <div class="solution"><p>{m:2(4c^3-3c)=2*frac(1, 2)} gives {m:8c^3-6c=1}, so {m:8c^3-6c-1=0} and {m:k=1}.</p></div>
+      <div class="solution"><p>{m:2(4c^3-3c)=2*frac(1, 2)} gives {m:8c^3-6c=1}, so {m:8c^3-6c-1=0} and {m:q=1}.</p></div>
     </div>
-    <div class="q" data-answers="pi/6" data-mode="modarg" data-asks="argument">
-      <p class="qtext">{m:cos 3theta=0}, and {m:theta} is the smallest positive angle that satisfies it. Find {m:theta}. Type it like <span class="typed">pi/3</span>.</p>
-      <ol class="ladder"><li>The smallest positive angle with cosine 0 is {m:frac(pi, 2)}. That is the value of {m:3theta}.</li><li>Divide by 3.</li></ol>
+    <div class="q" data-answers="pi/10" data-mode="modarg" data-asks="argument">
+      <p class="qtext">{m:cos 5theta=0}, and {m:theta} is the smallest positive angle that satisfies it. Find {m:theta}. Type it like <span class="typed">pi/3</span>.</p>
+      <ol class="ladder"><li>The smallest positive angle with cosine 0 is {m:frac(pi, 2)}. That is the value of {m:5theta}.</li><li>Divide by 5.</li></ol>
       <ul class="wrong">
-        <li data-if="pi/2">That is {m:3theta}, the angle whose cosine is 0. The equation is {m:cos 3theta=0}, so {m:3theta=frac(pi, 2)} and {m:theta=frac(pi, 6)}.</li>
+        <li data-if="pi/2">That is {m:5theta}, the angle whose cosine is 0. The equation is {m:cos 5theta=0}, so {m:5theta=frac(pi, 2)} and {m:theta=frac(pi, 10)}.</li>
       </ul>
-      <div class="solution"><p>{m:3theta=frac(pi, 2)}, the smallest positive angle with cosine 0, so {m:theta=frac(pi, 6)}.</p></div>
+      <div class="solution"><p>{m:5theta=frac(pi, 2)}, the smallest positive angle with cosine 0, so {m:theta=frac(pi, 10)}.</p></div>
     </div>
   </div>
 </section>
@@ -996,11 +1001,11 @@
       <p class="qtext"><b>Ben says:</b> {m:(cos theta+i sin theta)^2=cos^2 theta+i sin^2 theta}. What went wrong?</p>
       <ul class="options">
         <li data-correct>Squaring a sum is not squaring each part. By de Moivre&rsquo;s theorem the answer is {m:cos 2theta+i sin 2theta}</li>
-        <li data-why="The square of a number with an i in it is not a case of keeping the i. Multiplying out the brackets gives three terms: cosine squared, then two cosine sine i, then minus sine squared. Squaring only the parts loses the middle term and the minus sign.">Nothing: that is how a square works</li>
+        <li data-why="The square of a number with an i in it is not a case of keeping the i. Multiplying out the brackets gives three terms, one of them a middle term with an i in it. Squaring only the parts loses the middle term and the minus sign.">Nothing: that is how a square works</li>
         <li data-why="The i does not square to i. It squares to minus 1, and there is also a middle term from multiplying out the brackets, which his answer has lost.">The {m:i} should also be squared, giving {m:i^2 sin^2 theta}, and nothing else changes</li>
       </ul>
       <ol class="ladder"><li>Multiply out {m:(cos theta+i sin theta)(cos theta+i sin theta)}: how many terms?</li><li>Or use de Moivre&rsquo;s theorem with {m:n=2}.</li></ol>
-      <div class="solution"><p>{m:(cos theta+i sin theta)^2=cos^2 theta-sin^2 theta+2i sin theta cos theta=cos 2theta+i sin 2theta}.</p></div>
+      <div class="solution"><p>{m:(cos theta+i sin theta)^2=cos 2theta+i sin 2theta} by de Moivre&rsquo;s theorem. Multiplying out gives the same number, with a middle term that Ben&rsquo;s answer has lost.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cleo says:</b> {m:(1+i)^4=(sqrt(2))^4(cos frac(pi, 4)+i sin frac(pi, 4))=2sqrt(2)+2sqrt(2)i}. What went wrong?</p>
@@ -1017,7 +1022,7 @@
       <ul class="options">
         <li data-correct>He left out the middle terms. {m:(z+frac(1, z))^3=z^3+3z+frac(3, z)+frac(1, z^3)}</li>
         <li data-why="For z equal to e to the i theta, z plus 1 over z is twice the cosine of theta, and z cubed plus 1 over z cubed is twice the cosine of 3 theta. Those facts are right. The mistake is expanding the cube.">{m:z+frac(1, z)} is not {m:2cos theta}</li>
-        <li data-why="The binomial theorem gives four terms for a cube, with coefficients 1, 3, 3, 1. Taking the cube of a sum cannot lose terms: its expansion is not just the cube of each part.">A cube has only two terms</li>
+        <li data-why="The binomial theorem gives four terms for a cube, with coefficients 1, 3, 3, 1. Taking the cube of a sum cannot lose terms: its expansion is more than the cube of each part.">A cube has only two terms</li>
       </ul>
       <ol class="ladder"><li>Expand {m:(a+b)^3} with the binomial theorem: how many terms?</li><li>Here {m:a=z} and {m:b=frac(1, z)}.</li></ol>
       <div class="solution"><p>{m:(z+frac(1, z))^3=z^3+3z^2*frac(1, z)+3z*frac(1, z^2)+frac(1, z^3)=z^3+3z+frac(3, z)+frac(1, z^3)=2cos 3theta+6cos theta}.</p></div>
@@ -1092,7 +1097,7 @@
       <div class="solution"><p>{m:cos frac(pi, 5)-i sin frac(pi, 5)=cos(-frac(pi, 5))+i sin(-frac(pi, 5))}, so the fifth power is {m:cos(-pi)+i sin(-pi)=-1+0i=-1}.</p></div>
     </div>
     <div class="q" data-answers="2sc;2cs" data-mode="exact">
-      <p class="qtext">Use {m:(c+i s)^2} to write {m:sin 2theta} in terms of {m:s} and {m:c}. Type it like <span class="typed">4sc^3</span>.</p>
+      <p class="qtext">Use {m:(c+i s)^2} to express {m:sin 2theta} in terms of {m:s} and {m:c}. Type it like <span class="typed">4sc^3</span>.</p>
       <ol class="ladder"><li>{m:(c+i s)^2=c^2+2c(i s)+(i s)^2}.</li><li>{m:sin 2theta} is the imaginary part, without the {m:i}.</li></ol>
       <ul class="wrong">
         <li data-if="c^2-s^2">That is the real part, {m:cos 2theta}. The imaginary part is the term with the {m:i}: {m:2c(i s)=2i s c}, which gives {m:sin 2theta=2s c}.</li>
@@ -1155,64 +1160,64 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;show that&rdquo; would need.</p>
     <h3>Question 1 (11 marks)</h3>
-    <div class="q" data-answers="(2, pi/3)" data-mode="modarg" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] {m:z=1+sqrt(3)i}. Write {m:z} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/6)</span>.</p>
-      <ol class="ladder"><li>{m:r=sqrt(1+3)}.</li><li>First quarter: {m:theta=arctan(frac(b, a))}.</li></ol>
+    <div class="q" data-answers="(4, -2pi/3)" data-mode="modarg" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] {m:z=-2-2sqrt(3)i}. Write {m:z} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/6)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt((-2)^2+(-2sqrt(3))^2)}.</li><li>Third quarter: {m:theta=-pi+phi}, where {m:phi=arctan(sqrt(3))} is the acute angle.</li></ol>
       <ul class="wrong">
-        <li data-if="(2, pi/6)">You divided the real part by the imaginary part. {m:tan theta=frac(b, a)}, the imaginary part over the real part: {m:arctan(sqrt(3))=frac(pi, 3)}.</li>
-        <li data-if="(4, pi/3)">That is {m:r^2}. Take the square root: {m:sqrt(4)=2}.</li>
+        <li data-if="(4, pi/3)">That is what a calculator gives for {m:arctan(frac(-2sqrt(3), -2))}. The number is in the third quarter, so the calculator is out by {m:pi}: {m:frac(pi, 3)-pi=-frac(2pi, 3)}.</li>
+        <li data-if="(4, -pi/3)">That is the acute angle with a minus sign. In the third quarter {m:theta=-pi+phi}: {m:-pi+frac(pi, 3)=-frac(2pi, 3)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:r=sqrt(1+3)=2} and {m:theta=arctan(sqrt(3))=frac(pi, 3)}. So {m:z=2e^(i frac(pi, 3))}.</p>
+        <p>{m:r=sqrt(4+12)=4}. The acute angle is {m:phi=arctan(sqrt(3))=frac(pi, 3)}. Third quarter: {m:theta=-pi+frac(pi, 3)=-frac(2pi, 3)}. So {m:z=4e^(-i frac(2pi, 3))}.</p>
         <ul class="markscheme">
-          <li><b>B1</b> for the modulus 2</li>
-          <li><b>M1</b> for {m:arctan(frac(sqrt(3), 1))}, or a right-angled triangle with sides 1 and {m:sqrt(3)}</li>
-          <li><b>A1</b> for {m:2e^(i frac(pi, 3))}</li>
+          <li><b>B1</b> for the modulus 4</li>
+          <li><b>M1</b> for {m:arctan(frac(2sqrt(3), 2))}, or a right-angled triangle with sides 2 and {m:2sqrt(3)}</li>
+          <li><b>A1</b> for {m:4e^(-i frac(2pi, 3))}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="64" data-mode="complex" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Find {m:z^6}, giving your answer in the form {m:a+bi}. Type only the number.</p>
-      <ol class="ladder"><li>Use your answer to part (a): raise the modulus to the power 6.</li><li>Multiply the argument by 6.</li></ol>
+    <div class="q" data-answers="-512+512sqrt(3)i" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:z^5}, giving your answer in the form {m:a+bi}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Use your answer to part (a): raise the modulus to the power 5.</li><li>Multiply the argument by 5, and add whole turns until the angle is easy to use.</li></ol>
       <ul class="wrong">
-        <li data-if="-64">You took the angle {m:6*frac(pi, 3)=2pi} as a half turn. {m:2pi} is a whole turn, and {m:e^(2pi i)=1}, so the sign is positive.</li>
-        <li data-if="12">You multiplied the modulus by 6. The modulus is raised to the power 6: {m:2^6=64}.</li>
+        <li data-if="-512-512sqrt(3)i">You used {m:+frac(2pi, 3)} for the argument of {m:z}. The number is below the real axis, so its argument is negative, {m:-frac(2pi, 3)}.</li>
+        <li data-if="-10+10sqrt(3)i">You multiplied the modulus by 5. The modulus is raised to the power 5: {m:4^5=1024}.</li>
       </ul>
       <div class="solution">
-        <p>{m:z^6=2^6 e^(i*6*frac(pi, 3))=64e^(2pi i)=64(cos(2pi)+i sin(2pi))=64}.</p>
+        <p>{m:z^5=4^5 e^(-i*5*frac(2pi, 3))=1024e^(-i frac(10pi, 3))}. Add two turns: {m:-frac(10pi, 3)+4pi=frac(2pi, 3)}, so {m:z^5=1024(cos frac(2pi, 3)+i sin frac(2pi, 3))=1024(-frac(1, 2)+frac(sqrt(3), 2)i)=-512+512sqrt(3)i}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:2^6=64}, the modulus</li>
-          <li><b>M1</b> for the angle {m:6*frac(pi, 3)=2pi}</li>
-          <li><b>A1</b> for 64</li>
+          <li><b>M1</b> for {m:4^5=1024}, the modulus</li>
+          <li><b>M1</b> for the angle {m:5*(-frac(2pi, 3))=-frac(10pi, 3)}, and a whole number of turns added</li>
+          <li><b>A1</b> for {m:-512+512sqrt(3)i}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="-1/8" data-mode="complex" data-marks="3">
+    <div class="q" data-answers="1/64" data-mode="complex" data-marks="3">
       <p class="qtext"><b>(c)</b> [3 marks] Find {m:z^(-3)}, giving your answer in the form {m:a+bi}. Type only the number as a fraction, like <span class="typed">-3/8</span>.</p>
-      <ol class="ladder"><li>The modulus is {m:2^(-3)}. The angle is {m:-3*frac(pi, 3)}.</li><li>{m:cos(-pi)} and {m:sin(-pi)}: what are they?</li></ol>
+      <ol class="ladder"><li>The modulus is {m:4^(-3)}. The angle is {m:-3*(-frac(2pi, 3))}.</li><li>{m:cos(2pi)} and {m:sin(2pi)}: what are they?</li></ol>
       <ul class="wrong">
-        <li data-if="1/8">The modulus {m:2^(-3)=frac(1, 8)} is right, but the angle is {m:-pi}, a half turn, and {m:cos(-pi)=-1}. The number is negative.</li>
-        <li data-if="-6">You multiplied the modulus by {m:-3}. The modulus is raised to the power {m:-3}: {m:2^(-3)=frac(1, 8)}.</li>
+        <li data-if="-1/64">The modulus {m:4^(-3)=frac(1, 64)} is right, but the angle is {m:2pi}, a whole turn, not a half turn. {m:cos(2pi)=1}, so the number is positive.</li>
+        <li data-if="-12">You multiplied the modulus by {m:-3}. The modulus is raised to the power {m:-3}: {m:4^(-3)=frac(1, 64)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:z^(-3)=2^(-3)e^(-i*3*frac(pi, 3))=frac(1, 8)e^(-i pi)=frac(1, 8)(cos pi-i sin pi)=-frac(1, 8)}.</p>
+        <p>{m:z^(-3)=4^(-3)e^(i*3*frac(2pi, 3))=frac(1, 64)e^(2pi i)=frac(1, 64)(cos(2pi)+i sin(2pi))=frac(1, 64)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for the modulus {m:2^(-3)=frac(1, 8)}</li>
-          <li><b>M1</b> for the angle {m:-3*frac(pi, 3)=-pi}</li>
-          <li><b>A1</b> for {m:-frac(1, 8)}</li>
+          <li><b>M1</b> for the modulus {m:4^(-3)=frac(1, 64)}</li>
+          <li><b>M1</b> for the angle {m:-3*(-frac(2pi, 3))=2pi}</li>
+          <li><b>A1</b> for {m:frac(1, 64)}</li>
         </ul>
       </div>
     </div>
     <div class="q" data-answers="3" data-mode="value" data-marks="2">
       <p class="qtext"><b>(d)</b> [2 marks] Find the smallest positive integer {m:n} for which {m:z^n} is real. Type only the number.</p>
-      <ol class="ladder"><li>The angle of {m:z^n} is {m:n*frac(pi, 3)}.</li><li>A number is real when its angle is a whole number of half turns.</li></ol>
+      <ol class="ladder"><li>The angle of {m:z^n} is {m:-n*frac(2pi, 3)}.</li><li>A number is real when its angle is a whole number of half turns. Try {m:n=1}, {m:2} and {m:3}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">At {m:n=6} the number is real and positive, but it is not the first. At {m:n=3} the angle is {m:pi}, a half turn, and the number is already real: {m:z^3=-8}.</li>
+        <li data-if="6">At {m:n=6} the angle is {m:-4pi} and the number is real, but it is not the first. At {m:n=3} the angle is {m:-2pi}, a whole turn, and the number is already real: {m:z^3=64}.</li>
       </ul>
       <div class="solution">
-        <p>{m:n*frac(pi, 3)=k pi} gives {m:n=3k}. The smallest positive value is {m:n=3}, and {m:z^3=8e^(i pi)=-8}, which is real.</p>
+        <p>{m:n*frac(2pi, 3)=k pi} gives {m:n=frac(3k, 2)}, which is a whole number when {m:k} is even. The smallest positive value is {m:n=3}, and {m:z^3=64e^(-2pi i)=64}, which is real.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:n*frac(pi, 3)} equal to a whole number of {m:pi}</li>
+          <li><b>M1</b> for {m:n*frac(2pi, 3)} equal to a whole number of {m:pi}</li>
           <li><b>A1</b> for {m:n=3}</li>
         </ul>
       </div>
@@ -1276,30 +1281,31 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext"><b>(b)</b> [4 marks] By expanding {m:(z+frac(1, z))^4}, show that {m:cos^4 theta=frac(cos 4theta+4cos 2theta+3, 8)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>{m:z+frac(1, z)=2cos theta}, so the fourth power is {m:16cos^4 theta}.</li><li>Pair {m:z^4} with {m:z^(-4)} and {m:z^2} with {m:z^(-2)}, using part (a).</li></ol>
+      <p class="qtext"><b>(b)</b> [4 marks] By expanding {m:(z+frac(1, z))^6}, show that {m:cos^6 theta=frac(cos 6theta+6cos 4theta+15cos 2theta+10, 32)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:z+frac(1, z)=2cos theta}, so the sixth power is {m:64cos^6 theta}.</li><li>Pair {m:z^6} with {m:z^(-6)}, {m:z^4} with {m:z^(-4)} and {m:z^2} with {m:z^(-2)}, using part (a). The middle term {m:20} has no partner.</li></ol>
       <div class="solution">
-        <p>{m:(z+frac(1, z))^4=(2cos theta)^4=16cos^4 theta}. Expanding, {m:(z+frac(1, z))^4=z^4+4z^2+6+frac(4, z^2)+frac(1, z^4)=(z^4+z^(-4))+4(z^2+z^(-2))+6=2cos 4theta+8cos 2theta+6}. So {m:16cos^4 theta=2cos 4theta+8cos 2theta+6}, and dividing by 16, {m:cos^4 theta=frac(cos 4theta+4cos 2theta+3, 8)}.</p>
+        <p>{m:(z+frac(1, z))^6=(2cos theta)^6=64cos^6 theta}. Expanding, {m:(z+frac(1, z))^6=z^6+6z^4+15z^2+20+frac(15, z^2)+frac(6, z^4)+frac(1, z^6)=(z^6+z^(-6))+6(z^4+z^(-4))+15(z^2+z^(-2))+20=2cos 6theta+12cos 4theta+30cos 2theta+20}. So {m:64cos^6 theta=2cos 6theta+12cos 4theta+30cos 2theta+20}, and dividing by 64, {m:cos^6 theta=frac(cos 6theta+6cos 4theta+15cos 2theta+10, 32)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:(z+frac(1, z))^4=(2cos theta)^4=16cos^4 theta}</li>
-          <li><b>M1</b> for expanding with coefficients 1, 4, 6, 4, 1</li>
+          <li><b>M1</b> for {m:(z+frac(1, z))^6=(2cos theta)^6=64cos^6 theta}</li>
+          <li><b>M1</b> for expanding with coefficients 1, 6, 15, 20, 15, 6, 1</li>
           <li><b>M1</b> for pairing the terms and using part (a)</li>
-          <li><b>A1</b> for {m:2cos 4theta+8cos 2theta+6}, and dividing by 16 to reach the result</li>
+          <li><b>A1</b> for {m:2cos 6theta+12cos 4theta+30cos 2theta+20}, and dividing by 64 to reach the result</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="3pi/16" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Hence find the exact value of {m:int(0, frac(pi, 2))cos^4 theta d theta}. Type it like <span class="typed">5pi/32</span>.</p>
-      <ol class="ladder"><li>Replace {m:cos^4 theta} by the result of part (b), and integrate each term.</li><li>{m:int cos k theta d theta=frac(sin k theta, k)}. At the limits {m:0} and {m:frac(pi, 2)}, the sine terms are 0.</li></ol>
+    <div class="q" data-answers="(10+7sqrt(2))/32" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Hence find the exact value of {m:cos^6(frac(pi, 8))}. Type it like <span class="typed">5sqrt(2)/16</span>.</p>
+      <ol class="ladder"><li>Put {m:theta=frac(pi, 8)} into the result of part (b).</li><li>{m:cos(frac(3pi, 4))=-frac(sqrt(2), 2)}, {m:cos(frac(pi, 2))=0} and {m:cos(frac(pi, 4))=frac(sqrt(2), 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="3pi/2">You forgot to divide by 8. The integral of {m:frac(3, 8)} over {m:0} to {m:frac(pi, 2)} is {m:frac(3, 8)*frac(pi, 2)=frac(3pi, 16)}.</li>
+        <li data-if="(5+4sqrt(2))/16">The angle {m:frac(3pi, 4)} is in the second quarter, so its cosine is negative: {m:cos(frac(3pi, 4))=-frac(sqrt(2), 2)}.</li>
+        <li data-if="10+7sqrt(2)">You forgot to divide by 32. The numerator is {m:-frac(sqrt(2), 2)+0+frac(15sqrt(2), 2)+10=7sqrt(2)+10}, and then the result of part (b) divides it by 32.</li>
       </ul>
       <div class="solution">
-        <p>{m:int(0, frac(pi, 2))cos^4 theta d theta=frac(1, 8)int(0, frac(pi, 2))(cos 4theta+4cos 2theta+3)d theta=frac(1, 8)(frac(sin 4theta, 4)+2sin 2theta+3theta)}, taken between {m:theta=0} and {m:theta=frac(pi, 2)}. At {m:frac(pi, 2)}: {m:sin(2pi)=0} and {m:sin pi=0}, so the value is {m:frac(1, 8)*3*frac(pi, 2)=frac(3pi, 16)}. At 0 every term is 0.</p>
+        <p>{m:cos^6(frac(pi, 8))=frac(cos(frac(3pi, 4))+6cos(frac(pi, 2))+15cos(frac(pi, 4))+10, 32)=frac(-frac(sqrt(2), 2)+0+frac(15sqrt(2), 2)+10, 32)=frac(7sqrt(2)+10, 32)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for using part (b) to write the integrand as {m:frac(1, 8)(cos 4theta+4cos 2theta+3)}</li>
-          <li><b>M1</b> for integrating: {m:frac(sin 4theta, 4)+2sin 2theta+3theta}</li>
-          <li><b>A1</b> for {m:frac(3pi, 16)}</li>
+          <li><b>M1</b> for substituting {m:theta=frac(pi, 8)} into part (b)</li>
+          <li><b>M1</b> for {m:cos(frac(3pi, 4))=-frac(sqrt(2), 2)}, {m:cos(frac(pi, 2))=0} and {m:cos(frac(pi, 4))=frac(sqrt(2), 2)}</li>
+          <li><b>A1</b> for {m:frac(10+7sqrt(2), 32)}</li>
         </ul>
       </div>
     </div>
