@@ -224,8 +224,8 @@ const PATTERNS = {
   rAtAngle: /^The curve is \{m:r=(.+?)\}\. Find \{m:r\} when \{m:theta=(.+?)\}\. Type only the number\.$/,
   firstPole: /^The curve \{m:r=(.+?)\} first reaches the pole at \{m:theta=frac\(pi, k\)\}, for \{m:theta>0\}\. Find \{m:k\}\. Type only the number\.$/,
   poleTwoPi: /^The curve \{m:r=(.+?)\} passes through the pole at \{m:theta=frac\(2pi, k\)\}, for \{m:0<theta<pi\}\. Find \{m:k\}\. Type only the number\.$/,
-  meet: /^The curves \{m:r=(.+?)\} and \{m:r=(.+?)\} meet at a point with \{m:0<theta<(frac\(pi, 2\)|pi)\}\. Then \{m:theta=frac\(pi, k\)\}\. Find \{m:k\}\. Type only the number\.$/,
-  negativeStretch: /^For the curve \{m:r=(.+?)\}, \{m:r\} is negative when \{m:frac\(2pi, 3\)<theta<frac\(k pi, 3\)\}\. Find \{m:k\}\. Type only the number\.$/,
+  meet: /^The curves \{m:r=(.+?)\} and \{m:r=(.+?)\} meet at a point with \{m:0<theta<(frac\(pi, 2\)|pi)\}\. Then \{m:theta=frac\((\d*)pi, k\)\}\. Find \{m:k\}\. Type only the number\.$/,
+  negativeStretch: /^For the curve \{m:r=(.+?)\}, \{m:r\} is negative when \{m:frac\((\d+)pi, (\d+)\)<theta<frac\(k pi, \3\)\}\. Find \{m:k\}\. Type only the number\.$/,
   petalCount: /^How many petals does the curve \{m:r=(.+?)\} have, for \{m:r>=0\}\? Type only the number\.$/,
   bounded: new RegExp(`^Find the area of the region bounded by the curve \\{m:r=(.+?)\\} and the half-lines \\{m:theta=(.+?)\\} and \\{m:theta=(.+?)\\}\\.${END}`),
   whole: new RegExp(`^Find the area enclosed by the curve \\{m:r=(.+?)\\}, drawn for \\{m:r>=0\\}\\.${END}`),
@@ -235,8 +235,8 @@ const PATTERNS = {
   innerLoop: new RegExp(`^Find the area of the inner loop of the curve \\{m:r=(.+?)\\}\\.${END}`),
   betweenLoops: new RegExp(`^Find the area of the region between the outer loop and the inner loop of the curve \\{m:r=(.+?)\\}\\.${END}`),
   lune: /^The picture shows the cardioid \{m:r=(.+?)\} and the circle \{m:r=(.+?)\}\. Find the area of the shaded region\. It equals \{m:k pi\}\./,
-  lineCut: new RegExp(`^Find the area of the region inside the circle \\{m:r=2cos\\(theta\\)\\} and to the right of the line \\{m:x=frac\\(1, 2\\)\\}\\.${END}`),
-  exactInnerLoop: /^The area of the inner loop of the curve \{m:r=1\+2cos\(theta\)\} is \{m:pi-frac\(k sqrt\(3\), 2\)\}\. Find \{m:k\}\. Type only the number\.$/,
+  lineCut: new RegExp(`^Find the area of the region inside the circle \\{m:r=(\\d+)cos\\(theta\\)\\} and to the right of the line \\{m:x=(\\d+)\\}\\.${END}`),
+  exactInnerLoop: /^The area of the inner loop of the curve \{m:r=(.+?)\} is \{m:(.+?)-frac\(k sqrt\(3\), 2\)\}\. Find \{m:k\}\. Type only the number\.$/,
   spiralScale: /^The area of the region bounded by the curve \{m:r=a theta\} and the half-lines \{m:theta=0\} and \{m:theta=(.+?)\} is \{m:(.+?)\}\. Find \{m:a\}, where \{m:a>0\}\. Type only the number\.$/,
   spiralLimit: /^The area of the region bounded by the curve \{m:r=theta\} and the half-lines \{m:theta=0\} and \{m:theta=beta\} is \{m:(.+?)\}\. Find \{m:beta\}\. Type only the number\.$/,
   sectorAngle: /^The area of the region bounded by the curve \{m:r=(\d+)\} and the half-lines \{m:theta=0\} and \{m:theta=frac\(pi, k\)\} is \{m:(.+?)\}\. Find \{m:k\}\. Type only the number\.$/,
@@ -362,12 +362,17 @@ test('the picture question and the line question have the exact areas the page g
   areaQuestion(lune, outsideArea(circle, cardioid), [bothArea(circle, cardioid), wholeArea(circle)]);
   assert.ok(close(outsideArea(circle, cardioid), Math.PI, 1e-6), 'the shaded region is pi');
   assert.ok(close(bothArea(circle, cardioid), (5 * Math.PI) / 4, 1e-6), 'the region inside both is 5 pi over 4');
-  // the circle r = 2cos(theta) to the right of x = 1/2: a Cartesian integral, with x = 1 + sin(u) so that the root disappears
+  // the circle r = D cos(theta) (centre (D/2, 0), radius D/2) to the right of x = c: a Cartesian integral,
+  // with x = D/2 + (D/2) sin(u) so that the root disappears
   const [line] = ofKind('lineCut');
-  const cartesian = simpson((u) => 2 * Math.cos(u) ** 2, Math.asin(-0.5), Math.PI / 2);
-  const triangle = 0.5 * 0.5 * (2 * Math.sqrt(1 - 0.25));
+  const [diameter, lineX] = kindOf.get(line).found.slice(1, 3).map(Number);
+  const half = diameter / 2;
+  const cartesian = simpson((u) => 2 * half ** 2 * Math.cos(u) ** 2, Math.asin((lineX - half) / half), Math.PI / 2);
+  const triangle = lineX * Math.sqrt(lineX * (diameter - lineX));
   areaQuestion(line, cartesian, [2 * cartesian, cartesian + triangle]);
-  assert.ok(close(cartesian, (2 * Math.PI) / 3 + Math.sqrt(3) / 4, 1e-8));
+  assert.ok(close(cartesian, (4 * Math.PI) / 3 - Math.sqrt(3), 1e-8));
+  // the worked example's circle r = 2cos(theta) to the right of x = 1/2
+  assert.ok(close(simpson((u) => 2 * Math.cos(u) ** 2, Math.asin(-0.5), Math.PI / 2), (2 * Math.PI) / 3 + Math.sqrt(3) / 4, 1e-8));
   note(line, [triangle]);
 });
 
@@ -430,26 +435,30 @@ test('every angle where a curve reaches the pole or two curves meet is found by 
     ['2sin(theta)|1', [Math.asin(Math.sqrt(3) / 2), Math.asin(1)]],
     ['3(1+cos(theta))|3', [Math.acos(0.5), Math.PI]],
     ['2(1+cos(theta))|3', [Math.acos(0), Math.acos(Math.sqrt(3) / 2)]],
-    ['3(1+cos(theta))|frac(9, 2)', [Math.acos(0), Math.acos(Math.sqrt(3) / 2)]],
+    ['5(1+cos(theta))|frac(5, 2)', [Math.acos(0.5), Math.PI]],
   ]);
   const meets = ofKind('meet');
   assert.equal(meets.length, 5);
   for (const question of meets) {
-    const [, firstText, secondText, boundText] = kindOf.get(question).found;
+    const [, firstText, secondText, boundText, multipleText] = kindOf.get(question).found;
+    const multiple = Number(multipleText || 1) * Math.PI;
     const [first, second] = [curveOf(firstText), curveOf(secondText)];
     const bound = boundText === 'pi' ? Math.PI : Math.PI / 2;
     const roots = rootsOf((theta) => first(theta) - second(theta), 1e-6, bound - 1e-6);
     assert.equal(roots.length, 1, `${firstText} meets ${secondText} once in the range`);
-    assert.ok(close(Math.PI / roots[0], onlyKey(question), 1e-6), readableText(question));
+    assert.ok(close(multiple / roots[0], onlyKey(question), 1e-6), readableText(question));
     const angles = slipAngles.get(`${firstText}|${secondText}`);
     assert.ok(angles, `slips known for ${firstText} and ${secondText}`);
-    note(question, angles.map((angle) => Math.PI / angle));
+    note(question, angles.map((angle) => multiple / angle));
   }
   const [negative] = ofKind('negativeStretch');
-  const curve = curveOf(kindOf.get(negative).found[1]);
+  const [, negativeText, startMultiple, divisorText] = kindOf.get(negative).found;
+  const curve = curveOf(negativeText);
+  const divisor = Number(divisorText);
   const [[from, to]] = stretchesOf(curve, -1);
-  assert.ok(close(from, (2 * Math.PI) / 3, 1e-6) && close(to / (Math.PI / 3), onlyKey(negative), 1e-6), 'r is negative from 2 pi over 3 to 4 pi over 3');
-  note(negative, [Math.PI / (Math.PI / 3)]);
+  assert.ok(close(from, (Number(startMultiple) * Math.PI) / divisor, 1e-6) && close(to / (Math.PI / divisor), onlyKey(negative), 1e-6), 'r is negative between the printed angle and k pi over the printed divisor');
+  // the slip: stopping at pi, where the cosine is -1
+  note(negative, [divisor]);
 });
 
 test('every number of petals is the number of stretches of a turn where r is positive', () => {
@@ -493,16 +502,19 @@ test('the sector, the integrals and the identity questions are worked out numeri
     assert.ok(close(curve(constant(angleText)), onlyKey(question), 1e-9), readableText(question));
     note(question, [curve(0)]);
   }
-  note(find('{m:r=3(1+cos(theta))}. Find {m:r} when'), [3 * Math.cos(Math.PI / 3)]);
+  note(find('{m:r=5(1+cos(theta))}. Find {m:r} when'), [5 * Math.cos(Math.PI / 3)]);
 });
 
 test('the exact inner-loop k and the extra slips of the area questions are the values the named mistakes give', () => {
   const [question] = ofKind('exactInnerLoop');
-  const curve = curveOf('1+2cos(theta)');
-  const kOf = (area) => (2 * (Math.PI - area)) / Math.sqrt(3);
+  const [, loopCurveText, leadingText] = kindOf.get(question).found;
+  const curve = curveOf(loopCurveText);
+  const leading = constant(leadingText);
+  const kOf = (area) => (2 * (leading - area)) / Math.sqrt(3);
   assert.ok(close(kOf(negativeLoop(curve)), onlyKey(question), 1e-6));
   const [from, to] = stretchesOf(curve, -1)[0];
-  note(question, [kOf(0.5 * simpson((theta) => 3 + 4 * Math.cos(theta), from, to, 20000)), 2 * onlyKey(question)]);
+  // the slip: dropping the 2cos(2 theta) term of r squared
+  note(question, [kOf(0.5 * simpson((theta) => curve(theta) ** 2 - 2 * Math.cos(2 * theta), from, to, 20000)), 2 * onlyKey(question)]);
   const pi = Math.PI;
   const decimal = (fragments, slips) => { const target = find(...fragments); const unit = unitOf(target); note(target, slips.map((slip) => (unit === Math.PI ? slip / Math.PI : slip))); };
   decimal(['{m:r=3+sin(theta)}'], [0.5 * simpson((theta) => 9 + Math.sin(theta) ** 2, 0, pi / 2)]);

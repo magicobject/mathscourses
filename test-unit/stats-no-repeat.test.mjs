@@ -20,12 +20,7 @@ const pagesFolder = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', '
 
 // { page, question: a piece of the question's (or, for a blank, the step's) text,
 //   rule: 'repeat' | 'answer-in-question' | 'blank-answer-shown' | 'choice-printed-earlier', reason }
-// Pilot findings (12 Dec 2026), pinned until their authors fix the pages in their own worktrees; the guard test at the
-// end fails as soon as a fix makes an entry unnecessary, so it is then removed.
-const ALLOWED_REUSE = [
-  { page: 'sampling', question: 'so one bag in every 75 is in the sample', rule: 'blank-answer-shown', reason: 'Pilot finding: the step prints 75, the blank\'s answer, straight after the blank. The sampling page\'s author is rewording the step (claude/stats-sampling).' },
-  { page: 'binomial', question: 'Why may {m:B(6, p)} be a poor model for {m:X}?', rule: 'choice-printed-earlier', reason: 'Pilot finding: the right option is the sentence the Key idea just above quotes as its model answer. The binomial page\'s author is changing the question or the Key idea (claude/stats-binomial).' },
-];
+const ALLOWED_REUSE = [];
 
 const TAG = /<\/?[a-z][a-z0-9]*(?:\s[^<>]*)?>/gi;
 const textOf = (html) => html.replace(TAG, ' ').replace(/&hellip;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -135,7 +130,8 @@ export function blankAnswersShownLater(html) {
     for (const step of steps.matchAll(/<(li|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
       const blanks = [...step[2].matchAll(/<span class="blank" data-answers="([^"]*)">[\s\S]*?<\/span>/g)];
       for (const blank of blanks) {
-        const after = step[2].slice(blank.index + blank[0].length).replace(/<span class="blank"[^>]*>[\s\S]*?<\/span>/g, ' ');
+        const after = step[2].slice(blank.index + blank[0].length).replace(/<span class="blank"[^>]*>[\s\S]*?<\/span>/g, ' ')
+          .replace(/\(type [^()]* or [^()]*\)/g, ' '); // an instruction listing the choices, such as (type are or are not)
         const afterText = textOf(after);
         const shown = blank[1].split(';').filter(Boolean).find((answer) => (/^-?\d+(?:\.\d+)?$/.test(answer.trim())
           ? numbersIn(afterText).includes(String(Number(answer)))
@@ -229,6 +225,8 @@ test('the detector flags a faded blank whose answer is printed later in the same
   assert.equal(noRepeatProblems('t', page(faded([`The sample is a ${blank('census')}, a census of every member.`]))).length, 1, 'a word answer');
   // Printed before the blank, in another step, or in the check-line: not this rule.
   assert.deepEqual(noRepeatProblems('t', page(faded([`There are 15 questions, so {m:n=}${blank('15')}.`, `And {m:p=}${blank('0.25')}.`, 'One in 4 is 0.25.']))), []);
+  // An instruction that lists the choices, such as (type are or are not), gives nothing away.
+  assert.deepEqual(noRepeatProblems('t', page(faded([`So A and B ${blank('are')} mutually exclusive (type are or are not).`]))), []);
   // Another blank's answer later in the step is not printed text.
   assert.deepEqual(noRepeatProblems('t', page(faded([`{m:n=}${blank('15')} and {m:15p=}${blank('3.75')}.`]))), ['t:1 a faded blank\'s answer 15 is printed later in the same step: "{m:n=} ___ and {m:15p=} ___ ."']);
 });

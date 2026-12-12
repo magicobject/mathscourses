@@ -166,3 +166,14 @@ test('"sim" is "is distributed as": drawn as \u223c, an operator, read in full i
   assert.equal(toLinear('xsim'), 'xsim');
   assert.doesNotMatch(toMathML('xsim'), /\u223c/);
 });
+
+test('"given" is the conditional bar: drawn as \u2223, an operator, read "given", typed "|"', () => {
+  const math = toMathML('P(A given B)');
+  assert.match(math, /<mi>A<\/mi><mo>\u2223<\/mo><mi>B<\/mi>/);
+  assert.match(math, /alttext="P\(A given B\)"/);
+  assert.equal(toLinear('P(A given B)'), 'P(A | B)', 'answer keys and search show the bar');
+  assert.equal(toLinear('P(B given A)=0.3'), 'P(B | A) = 0.3');
+  // only the whole word: a run of letters that contains it is still single variables
+  assert.equal(toLinear('xgiven'), 'xgiven');
+  assert.doesNotMatch(toMathML('xgiven'), /\u2223/);
+});
