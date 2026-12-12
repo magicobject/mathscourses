@@ -134,14 +134,14 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: invariant points</h2>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:M=mat(2, -1; 1, 0)}. Which of these points is invariant under M?</p>
+      <p class="qtext">{m:M=mat(4, -3; 1, 0)}. Which of these points is invariant under M?</p>
       <ul class="options">
         <li data-correct>{m:(1, 1)}</li>
-        <li data-why="The image of (1, 0) is the first column of M, (2, 1), so the point moves.">{m:(1, 0)}</li>
-        <li data-why="The image of (0, 1) is the second column of M, (-1, 0), so the point moves.">{m:(0, 1)}</li>
+        <li data-why="The image of (1, 0) is the first column of M, (4, 1), so the point moves.">{m:(1, 0)}</li>
+        <li data-why="The image of (0, 1) is the second column of M, (-3, 0), so the point moves.">{m:(0, 1)}</li>
       </ul>
-      <ol class="ladder"><li>Find the image of each point and see whether it is the same point.</li><li>{m:mat(2, -1; 1, 0)mat(1; 1)}.</li></ol>
-      <div class="solution"><p>{m:mat(2, -1; 1, 0)mat(1; 1)=mat(2*1+(-1)*1; 1*1+0*1)=mat(1; 1)}, so {m:(1, 1)} is invariant. The images of the other two points are their columns, {m:(2, 1)} and {m:(-1, 0)}.</p></div>
+      <ol class="ladder"><li>Find the image of each point and see whether it is the same point.</li><li>{m:mat(4, -3; 1, 0)mat(1; 1)}.</li></ol>
+      <div class="solution"><p>{m:mat(4, -3; 1, 0)mat(1; 1)=mat(4*1+(-3)*1; 1*1+0*1)=mat(1; 1)}, so {m:(1, 1)} is invariant. The images of the other two points are the columns of M, {m:(4, 1)} and {m:(-3, 0)}.</p></div>
     </div>
 
     <div class="q" data-answers="-1" data-mode="value">
@@ -200,8 +200,13 @@
   <div class="wrap narrow">
     <h2>2. Lines of invariant points</h2>
     <p>Sometimes the two equations {m:(a-1)x+b y=0} and {m:c x+(d-1)y=0} say the same thing. One is a multiple of the other, so there is really only one equation, and it has a whole line of solutions. Every point of that line is invariant: a <b>line of invariant points</b>. Every point of the line stays exactly where it is.</p>
-    <p>The line always goes through the origin, because the origin is invariant. So its equation is {m:y=mx}, or {m:x=0}. You find it from either equation, using whichever one is not just zero.</p>
-    <p>The equations are repeats of each other exactly when the number {m:(a-1)(d-1)-b c} is zero.</p>
+    <p>The line always goes through the origin, because the origin is invariant. So its equation is {m:y=mx}, or {m:x=0}. You find it from either equation, using whichever one is not {m:0=0}.</p>
+    <p>When do the two equations say the same thing? Start with numbers. Take {m:M=mat(3, 2; 3, 4)}. Subtract 1 from each diagonal number: the equations are {m:2x+2y=0} and {m:3x+3y=0}. The first gives {m:y=-x}. The second gives {m:3y=-3x}, which is {m:y=-x} again. Both are lines through the origin with gradient {m:-1}, so they are the same line.</p>
+    <p>Now the same in letters. If {m:b} is not 0, the first equation, {m:(a-1)x+b y=0}, rearranges to {m:y=frac(1-a, b)x}. If {m:d-1} is not 0, the second equation, {m:c x+(d-1)y=0}, rearranges to {m:y=frac(-c, d-1)x}. Both lines go through the origin, so they are the same line exactly when their gradients are equal:</p>
+    <p>{m:frac(1-a, b)=frac(-c, d-1)}.</p>
+    <p>Multiply both sides by {m:b(d-1)}: {m:(1-a)(d-1)=-b c}. Multiply both sides by {m:-1}: {m:(a-1)(d-1)=b c}, which is {m:(a-1)(d-1)-b c=0}. For the matrix above, {m:(3-1)(4-1)-2*3=6-6=0}.</p>
+    <p>So the equations are repeats of each other exactly when the number {m:(a-1)(d-1)-b c} is zero. If {m:b} or {m:d-1} is 0, you cannot divide by it, so there is no gradient to compare. That equation may be a vertical line, such as {m:x=0}, or it may say nothing at all: when {m:b=0} and {m:a=1}, the first equation is {m:0x+0y=0}, which is true for every point. Write the two equations out and compare them. The same number test still gives the right answer.</p>
+    <p>The figure shows a new kind of transformation, called a <b>shear</b>. The points of one line stay where they are, and every other point slides parallel to that line. Here the x-axis stays put, and the point {m:(x, y)} slides along to {m:(x+2y, y)}: the higher the point, the further it slides.</p>
     <figure class="figure-lg">{fig:invariant-points-lines-shear}<figcaption>The matrix {m:mat(1, 2; 0, 1)} sends the unit square (dashed) to the shaded parallelogram. The corners on the x-axis, {m:(0, 0)} and {m:(1, 0)}, do not move: the x-axis is a line of invariant points. The corners {m:(1, 1)} and {m:(0, 1)} go to {m:(3, 1)} and {m:(2, 1)}.</figcaption></figure>
     <p>Reflections are the standard examples. The mirror line is a line of invariant points, because a point on the mirror is its own image. The reflection in the x-axis has the x-axis, the reflection in {m:y=x} has the line {m:y=x}, and so on.</p>
     <div class="key">
@@ -360,14 +365,14 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">{m:M=mat(3, 0; 0, 1)}. Which of these lines is invariant under M?</p>
+      <p class="qtext">{m:M=mat(5, 0; 0, 1)}. Which of these lines is invariant under M?</p>
       <ul class="options">
-        <li data-correct>{m:y=2}</li>
-        <li data-why="The point (2, 0) goes to (6, 0), which is not on the line x = 2.">{m:x=2}</li>
-        <li data-why="The point (1, 1) goes to (3, 1), which is not on the line y = x.">{m:y=x}</li>
+        <li data-correct>{m:y=4}</li>
+        <li data-why="The point (4, 0) goes to (20, 0), which is not on the line x = 4.">{m:x=4}</li>
+        <li data-why="The point (1, 1) goes to (5, 1), which is not on the line y = x.">{m:y=x}</li>
       </ul>
-      <ol class="ladder"><li>Choose a point on each line and find its image.</li><li>The point {m:(5, 2)} is on the line {m:y=2}.</li></ol>
-      <div class="solution"><p>{m:mat(3, 0; 0, 1)mat(x; 2)=mat(3x; 2)}, which has {m:y=2}, so it is on the line.</p></div>
+      <ol class="ladder"><li>Choose a point on each line and find its image.</li><li>The point {m:(x, 4)} is on the line {m:y=4}.</li></ol>
+      <div class="solution"><p>{m:mat(5, 0; 0, 1)mat(x; 4)=mat(5x; 4)}, which has {m:y=4}, so it is on the line.</p></div>
     </div>
 
     <div class="q" data-answers="5" data-mode="value">
@@ -466,14 +471,14 @@
         <li>Do not type commas, brackets or bars in a box.</li>
       </ul>
     </div>
-    <div class="q" data-answers="1, 3;3, 1;1 or 3;3 or 1" data-mode="value">
-      <p class="qtext">Find the gradients of the invariant lines through the origin of {m:M=mat(1, 1; -3, 5)}. Type your answers like <span class="typed">2, 5</span>.</p>
-      <ol class="ladder"><li>Use {m:b m^2+(a-d)m-c=0} with {m:a=1}, {m:b=1}, {m:c=-3}, {m:d=5}.</li><li>{m:m^2+(1-5)m-(-3)=0}.</li></ol>
+    <div class="q" data-answers="1, 2;2, 1;1 or 2;2 or 1" data-mode="value">
+      <p class="qtext">Find the gradients of the invariant lines through the origin of {m:M=mat(2, 1; -2, 5)}. Type your answers like <span class="typed">2, 5</span>.</p>
+      <ol class="ladder"><li>Use {m:b m^2+(a-d)m-c=0} with {m:a=2}, {m:b=1}, {m:c=-2}, {m:d=5}.</li><li>{m:m^2+(2-5)m-(-2)=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1, -3;-3, -1">You reversed the subtraction and used {m:d-a=4}. The middle number is {m:a-d=1-5=-4}, so the equation is {m:m^2-4m+3=0}.</li>
-        <li data-if="1, 1/3;1/3, 1">The gradient of the line {m:y=mx} is {m:m}, which is y over x. {m:m=3} is the line {m:y=3x}; {m:frac(1, 3)} would be the line {m:x=3y}.</li>
+        <li data-if="-1, -2;-2, -1">You reversed the subtraction and used {m:d-a=3}. The middle number is {m:a-d=2-5=-3}, so the equation is {m:m^2-3m+2=0}.</li>
+        <li data-if="1, 1/2;1/2, 1">The gradient of the line {m:y=mx} is {m:m}, which is y over x. {m:m=2} is the line {m:y=2x}; {m:frac(1, 2)} would be the line {m:x=2y}.</li>
       </ul>
-      <div class="solution"><p>{m:m^2-4m+3=0} gives {m:(m-1)(m-3)=0}, so {m:m=1} or {m:m=3}. The lines are {m:y=x} and {m:y=3x}.</p></div>
+      <div class="solution"><p>{m:m^2-3m+2=0} gives {m:(m-1)(m-2)=0}, so {m:m=1} or {m:m=2}. The lines are {m:y=x} and {m:y=2x}.</p></div>
     </div>
 
     <div class="q" data-answers="3, -1/2;-1/2, 3;3, -0.5;-0.5, 3;3 or -1/2;-1/2 or 3" data-mode="value">
@@ -486,23 +491,23 @@
       <div class="solution"><p>{m:2m^2+(0-5)m-3=2m^2-5m-3=(2m+1)(m-3)=0}, so {m:m=-frac(1, 2)} or {m:m=3}. The lines are {m:y=-frac(1, 2)x} and {m:y=3x}.</p></div>
     </div>
 
-    <div class="q" data-answers="-1" data-mode="value">
-      <p class="qtext">Find the gradient of the only invariant line through the origin of {m:M=mat(3, 1; -1, 1)}. Type only the number.</p>
-      <ol class="ladder"><li>Here {m:b=1}, {m:a-d=2} and {m:c=-1}.</li><li>The equation is {m:m^2+2m+1=0}, a perfect square.</li></ol>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Find the gradient of the only invariant line through the origin of {m:M=mat(5, 1; -4, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Here {m:b=1}, {m:a-d=4} and {m:c=-4}.</li><li>The equation is {m:m^2+4m+4=0}, a perfect square.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You reversed the subtraction and used {m:d-a=-2}. The middle number is {m:a-d=3-1=2}, so the equation is {m:m^2+2m+1=0}, and {m:m=-1}.</li>
+        <li data-if="2">You reversed the subtraction and used {m:d-a=-4}. The middle number is {m:a-d=5-1=4}, so the equation is {m:m^2+4m+4=0}, and {m:m=-2}.</li>
       </ul>
-      <div class="solution"><p>{m:m^2+2m+1=(m+1)^2=0}, so {m:m=-1}. The line is {m:y=-x}. Check: {m:mat(3, 1; -1, 1)mat(1; -1)=mat(2; -2)}, on the line.</p></div>
+      <div class="solution"><p>{m:m^2+4m+4=(m+2)^2=0}, so {m:m=-2}. The line is {m:y=-2x}. Check: {m:mat(5, 1; -4, 1)mat(1; -2)=mat(3; -6)}, on the line.</p></div>
     </div>
 
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">{m:M=mat(2, 0; 3, 1)} has two invariant lines through the origin. One is the y-axis. Find the gradient of the other. Type only the number.</p>
-      <ol class="ladder"><li>Here {m:b=0}, so the equation is {m:(a-d)m-c=0}.</li><li>{m:(2-1)m-3=0}.</li></ol>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:M=mat(3, 0; 4, 1)} has two invariant lines through the origin. One is the y-axis. Find the gradient of the other. Type only the number.</p>
+      <ol class="ladder"><li>Here {m:b=0}, so the equation is {m:(a-d)m-c=0}.</li><li>{m:(3-1)m-4=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="-3">You reversed the subtraction and used {m:d-a=-1}. The equation is {m:(a-d)m-c=0}, which is {m:m-3=0}.</li>
-        <li data-if="1/3">The gradient is y over x. {m:m=3} is the line {m:y=3x}, through {m:(1, 3)}.</li>
+        <li data-if="-2">You reversed the subtraction and used {m:d-a=-2}. The equation is {m:(a-d)m-c=0}, which is {m:2m-4=0}.</li>
+        <li data-if="1/2">The gradient is y over x. {m:m=2} is the line {m:y=2x}, through {m:(1, 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:(2-1)m-3=0} gives {m:m=3}. The other invariant line is {m:y=3x}.</p></div>
+      <div class="solution"><p>{m:(3-1)m-4=0} gives {m:2m=4} and {m:m=2}. The other invariant line is {m:y=2x}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -535,13 +540,13 @@
       <div class="solution"><p>{m:mat(1, k; 6, 2)mat(1; 2)=mat(1+2k; 10)}. On the line {m:y=2x} we need {m:10=2(1+2k)=2+4k}, so {m:4k=8} and {m:k=2}. (The equation {m:b m^2+(a-d)m-c=0} gives the same: {m:4k-8=0}.)</p></div>
     </div>
 
-    <div class="q" data-answers="4 | 8" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">{m:M=mat(2, 1; 2, 3)}. Find the image of the point {m:(1, 2)}, which is on the invariant line {m:y=2x}.</p>
-      <ol class="ladder"><li>Multiply M by the column of the point.</li><li>Top number: {m:2*1+1*2}.</li></ol>
+    <div class="q" data-answers="8 | 12" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">{m:M=mat(1, 2; 3, 2)}. Find the image of the point {m:(2, 3)}, which is on the invariant line {m:y=frac(3, 2)x}.</p>
+      <ol class="ladder"><li>Multiply M by the column of the point.</li><li>Top number: {m:1*2+2*3}.</li></ol>
       <ul class="wrong">
-        <li data-if="6 | 7">You used the columns of M in place of its rows. The top number is row 1 of M, {m:2, 1}, with the point.</li>
+        <li data-if="11 | 10">You used the columns of M in place of its rows. The top number is row 1 of M, {m:1, 2}, with the point.</li>
       </ul>
-      <div class="solution"><p>{m:mat(2, 1; 2, 3)mat(1; 2)=mat(2*1+1*2; 2*1+3*2)=mat(4; 8)}. The image {m:(4, 8)} is on the line {m:y=2x}: it is four times as far from the origin.</p></div>
+      <div class="solution"><p>{m:mat(1, 2; 3, 2)mat(2; 3)=mat(1*2+2*3; 3*2+2*3)=mat(8; 12)}. The image {m:(8, 12)} is on the line {m:y=frac(3, 2)x}: it is four times as far from the origin.</p></div>
     </div>
 
   </div>
@@ -549,7 +554,11 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Invariant lines not through the origin</h2>
-    <p>An invariant line does not have to pass through the origin. The line {m:y=mx+k} has the point {m:(x, mx+k)}, whose image is {m:mat(a, b; c, d)mat(x; mx+k)=mat((a+b m)x+b k; (c+d m)x+d k)}. For this to be on the line, the new y must be {m:m} times the new x, plus {m:k}. Comparing the parts with {m:x} and the plain numbers gives two conditions:</p>
+    <p>An invariant line does not have to pass through the origin. Start with numbers. Take {m:M=mat(2, 1; 2, 3)} and the line {m:y=2x+3}. A point of the line is {m:(x, 2x+3)}. Its image is {m:mat(2, 1; 2, 3)mat(x; 2x+3)}, which is {m:mat(4x+3; 8x+9)}. On the line, the point with x-coordinate {m:4x+3} has y-coordinate {m:2(4x+3)+3}, which is {m:8x+9}. That is the y-coordinate of the image, so the image is on the line, whatever {m:x} is. The line {m:y=2x+3} is invariant.</p>
+    <p>Now try the line {m:y=-x+3}. The point {m:(x, -x+3)} goes to {m:mat(x+3; -x+9)}. On the line, the point with x-coordinate {m:x+3} has y-coordinate {m:-(x+3)+3}, which is {m:-x}. The image has y-coordinate {m:-x+9}, and {m:-x+9} is never equal to {m:-x}. So the image is off the line, and {m:y=-x+3} is not invariant.</p>
+    <p>Now do the same with letters. The line {m:y=mx+k} has the point {m:(x, mx+k)}. Its image is {m:mat(a, b; c, d)mat(x; mx+k)}, which is {m:mat((a+b m)x+b k; (c+d m)x+d k)}. For the image to be on the line, its y-coordinate must be {m:m} times its x-coordinate, plus {m:k}. So</p>
+    <p>{m:(c+d m)x+d k} must equal {m:m((a+b m)x+b k)+k},</p>
+    <p>which is {m:m(a+b m)x+m b k+k}. This must be true for every {m:x}, because every point of the line has to land on the line. So the numbers in front of {m:x} must match, and the plain numbers must match. That gives two conditions:</p>
     <ul class="tick">
       <li>{m:c+d m=m(a+b m)}. This is the same quadratic as before, so <b>the gradient {m:m} must be the gradient of an invariant line through the origin</b>.</li>
       <li>{m:d k=m b k+k}, which is {m:k(d-1-b m)=0}. Either {m:k=0}, which is the line through the origin, or {m:d-1-b m=0}, and then <b>every</b> value of {m:k} works.</li>
@@ -570,7 +579,7 @@
       <h3>Worked example: some lines and not others</h3>
       <p>{m:M=mat(2, 1; 2, 3)}. Find the invariant lines of the form {m:y=mx+k}.</p>
       <ol class="steps"><li>From lesson 4 the gradients are {m:m=2} and {m:m=-1}.</li><li>For {m:m=2}: {m:d-1-b m=3-1-1*2=0}, so {m:y=2x+k} is invariant for every {m:k}.</li><li>For {m:m=-1}: {m:d-1-b m=3-1-1*(-1)=3}, which is not 0, so only {m:k=0}.</li></ol>
-      <p>The invariant lines are {m:y=2x+k} for every {m:k}, and {m:y=-x}. Check: {m:(0, 3)} is on {m:y=2x+3}, and {m:mat(2, 1; 2, 3)mat(0; 3)=mat(3; 9)} is on the line since {m:9=2*3+3}.</p>
+      <p>The invariant lines are {m:y=2x+k} for every {m:k}, and {m:y=-x}. Check: {m:(0, -1)} is on {m:y=2x-1}, and {m:mat(2, 1; 2, 3)mat(0; -1)=mat(-1; -3)} is on the line, since {m:-3=2*(-1)-1}.</p>
     </div>
 
     <div class="worked">
@@ -592,41 +601,41 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: invariant lines not through the origin</h2>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:M=mat(1, 2; 0, 1)}. Which of these lines is invariant under M?</p>
+      <p class="qtext">{m:M=mat(1, -2; 0, 1)}. Which of these lines is invariant under M?</p>
       <ul class="options">
         <li data-correct>{m:y=3}</li>
-        <li data-why="The point (0, 3) is on the line and goes to (6, 3), which is not on the line y = x + 3.">{m:y=x+3}</li>
-        <li data-why="The point (3, 1) is on the line and goes to (5, 1), which is not on the line x = 3.">{m:x=3}</li>
+        <li data-why="The point (0, 3) is on the line and goes to (-6, 3), which is not on the line y = x + 3.">{m:y=x+3}</li>
+        <li data-why="The point (3, 1) is on the line and goes to (1, 1), which is not on the line x = 3.">{m:x=3}</li>
       </ul>
       <ol class="ladder"><li>Choose a point on each line and find its image.</li><li>The point {m:(x, 3)} is on {m:y=3}.</li></ol>
-      <div class="solution"><p>{m:mat(1, 2; 0, 1)mat(x; 3)=mat(x+6; 3)}, which has {m:y=3}, so it is on the line. The other two fail with the points {m:(0, 3)} and {m:(3, 1)}.</p></div>
+      <div class="solution"><p>{m:mat(1, -2; 0, 1)mat(x; 3)=mat(x-6; 3)}, which has {m:y=3}, so it is on the line. The other two fail with the points {m:(0, 3)} and {m:(3, 1)}.</p></div>
     </div>
 
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:M=mat(2, 1; 2, 3)} has an invariant line {m:y=mx+k} for every value of {m:k}. Find {m:m}. Type only the number.</p>
-      <ol class="ladder"><li>The gradients to try are {m:m=2} and {m:m=-1}. Work out {m:d-1-b m} for each.</li><li>For {m:m=2}: {m:3-1-1*2}.</li></ol>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:M=mat(3, 1; 6, 4)} has an invariant line {m:y=mx+k} for every value of {m:k}. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>The gradients to try are the roots of {m:m^2-m-6=0}, which are {m:m=3} and {m:m=-2}. Work out {m:d-1-b m} for each.</li><li>For {m:m=3}: {m:4-1-1*3}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1">For {m:m=-1} the number {m:d-1-b m=3-1-1*(-1)=3} is not 0, so only the line through the origin, {m:y=-x}, is invariant.</li>
+        <li data-if="-2">For {m:m=-2} the number {m:d-1-b m=4-1-1*(-2)=5} is not 0, so only the line through the origin, {m:y=-2x}, is invariant.</li>
       </ul>
-      <div class="solution"><p>For {m:m=2}: {m:d-1-b m=3-1-2=0}. For {m:m=-1}: {m:3-1+1=3}. So {m:m=2}.</p></div>
+      <div class="solution"><p>For {m:m=3}: {m:d-1-b m=4-1-3=0}. For {m:m=-2}: {m:4-1+2=5}. So {m:m=3}.</p></div>
     </div>
 
     <div class="q" data-answers="1/2;0.5" data-mode="value">
-      <p class="qtext">{m:M=mat(3, 2; 1, 2)} has an invariant line {m:y=mx+k} for every value of {m:k}. Find {m:m}. Type only the number.</p>
-      <ol class="ladder"><li>The gradients of its invariant lines through the origin are {m:frac(1, 2)} and {m:-1}.</li><li>Work out {m:d-1-b m} for each.</li></ol>
+      <p class="qtext">{m:M=mat(5, 2; 2, 2)} has an invariant line {m:y=mx+k} for every value of {m:k}. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>The gradients of its invariant lines through the origin are {m:frac(1, 2)} and {m:-2}.</li><li>Work out {m:d-1-b m} for each.</li></ol>
       <ul class="wrong">
-        <li data-if="-1">For {m:m=-1} the number {m:d-1-b m=2-1-2*(-1)=3} is not 0, so only {m:y=-x} is invariant.</li>
+        <li data-if="-2">For {m:m=-2} the number {m:d-1-b m=2-1-2*(-2)=5} is not 0, so only {m:y=-2x} is invariant.</li>
       </ul>
-      <div class="solution"><p>For {m:m=frac(1, 2)}: {m:d-1-b m=2-1-2*frac(1, 2)=0}. For {m:m=-1}: {m:2-1+2=3}. So {m:m=frac(1, 2)}.</p></div>
+      <div class="solution"><p>For {m:m=frac(1, 2)}: {m:d-1-b m=2-1-2*frac(1, 2)=0}. For {m:m=-2}: {m:2-1+4=5}. So {m:m=frac(1, 2)}.</p></div>
     </div>
 
-    <div class="q" data-answers="3 | 9" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">{m:M=mat(2, 1; 2, 3)}. The point {m:(0, 3)} is on the line {m:y=2x+3}. Find its image.</p>
-      <ol class="ladder"><li>Multiply M by the column of the point.</li><li>Top number: {m:2*0+1*3}.</li></ol>
+    <div class="q" data-answers="2 | 8" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">{m:M=mat(3, 1; 6, 4)}. The point {m:(0, 2)} is on the line {m:y=3x+2}. Find its image.</p>
+      <ol class="ladder"><li>Multiply M by the column of the point.</li><li>Top number: {m:3*0+1*2}.</li></ol>
       <ul class="wrong">
-        <li data-if="6 | 9">You used the columns of M in place of its rows. The top number is row 1 of M, {m:2, 1}, with the point.</li>
+        <li data-if="12 | 8">You used the columns of M in place of its rows. The top number is row 1 of M, {m:3, 1}, with the point.</li>
       </ul>
-      <div class="solution"><p>{m:mat(2, 1; 2, 3)mat(0; 3)=mat(2*0+1*3; 2*0+3*3)=mat(3; 9)}. The image {m:(3, 9)} is on the line, because {m:2*3+3=9}.</p></div>
+      <div class="solution"><p>{m:mat(3, 1; 6, 4)mat(0; 2)=mat(3*0+1*2; 6*0+4*2)=mat(2; 8)}. The image {m:(2, 8)} is on the line, because {m:3*2+2=8}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -640,25 +649,25 @@
       <div class="solution"><p>A line {m:y=mx+k} is invariant only if {m:m} is the gradient of an invariant line through the origin. Lines with the same gradient are parallel. (A vertical line {m:x=h} is parallel to the y-axis, which is invariant then too.)</p></div>
     </div>
 
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">{m:M=mat(2, 1; 2, 3)}. Work out {m:d-1-b m} for {m:m=-1}. Type only the number.</p>
-      <ol class="ladder"><li>Here {m:b=1} and {m:d=3}.</li><li>{m:3-1-1*(-1)}.</li></ol>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:M=mat(3, 1; 6, 4)}. Work out {m:d-1-b m} for {m:m=-2}. Type only the number.</p>
+      <ol class="ladder"><li>Here {m:b=1} and {m:d=4}.</li><li>{m:4-1-1*(-2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You took {m:-b m} as {m:-1}. It is {m:-1*(-1)=+1}, so the sum is {m:3-1+1=3}.</li>
-        <li data-if="4">You forgot the {m:-1}. The number is {m:d-1-b m}, not {m:d-b m}.</li>
+        <li data-if="1">You took {m:-b m} as {m:-2}. It is {m:-1*(-2)=+2}, so the sum is {m:4-1+2=5}.</li>
+        <li data-if="6">You forgot the {m:-1}. The number is {m:d-1-b m}, not {m:d-b m}.</li>
       </ul>
-      <div class="solution"><p>{m:d-1-b m=3-1-1*(-1)=3-1+1=3}. It is not 0, so for this gradient only {m:k=0}, the line {m:y=-x}, is invariant.</p></div>
+      <div class="solution"><p>{m:d-1-b m=4-1-1*(-2)=4-1+2=5}. It is not 0, so for this gradient only {m:k=0}, the line {m:y=-2x}, is invariant.</p></div>
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">{m:M=mat(1, 0; 5, 1)}. Which vertical lines {m:x=h} are invariant under M?</p>
+      <p class="qtext">{m:M=mat(1, 0; -2, 1)}. Which vertical lines {m:x=h} are invariant under M?</p>
       <ul class="options">
         <li data-correct>Every vertical line</li>
-        <li data-why="The point (3, 0) goes to (3, 15), which is still on the line x = 3. Here a = 1 and b = 0, so every line x = h is invariant.">Only the y-axis</li>
+        <li data-why="The point (3, 0) goes to (3, -6), which is still on the line x = 3. Here a = 1 and b = 0, so every line x = h is invariant.">Only the y-axis</li>
         <li data-why="The y-axis is invariant: (0, y) goes to (0, y).">None</li>
       </ul>
-      <ol class="ladder"><li>The point {m:(h, y)} goes to {m:(a h+b y, c h+d y)}.</li><li>Here that is {m:(h, 5h+y)}.</li></ol>
-      <div class="solution"><p>{m:mat(1, 0; 5, 1)mat(h; y)=mat(h; 5h+y)}. The x-coordinate is still {m:h}, so the image is on the line {m:x=h} for every {m:h}. (Here {m:b=0} and {m:a=1}.)</p></div>
+      <ol class="ladder"><li>The point {m:(h, y)} goes to {m:(a h+b y, c h+d y)}.</li><li>Here that is {m:(h, -2h+y)}.</li></ol>
+      <div class="solution"><p>{m:mat(1, 0; -2, 1)mat(h; y)=mat(h; -2h+y)}. The x-coordinate is still {m:h}, so the image is on the line {m:x=h} for every {m:h}. (Here {m:b=0} and {m:a=1}.)</p></div>
     </div>
 
   </div>
@@ -731,35 +740,35 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">{m:M=mat(0, 1; 1, 0)} is the reflection in the line {m:y=x}. Which of these lines is invariant under M?</p>
+      <p class="qtext">{m:M=mat(-1, 0; 0, 1)} reflects every point in the y-axis. Which of these lines, none of them through the origin, is invariant under M?</p>
       <ul class="options">
-        <li data-correct>{m:y=-x+3}</li>
-        <li data-why="The point (0, 3) goes to (3, 0), which is not on the line y = x + 3.">{m:y=x+3}</li>
-        <li data-why="The point (0, 3) goes to (3, 0), which is not on the line y = 3.">{m:y=3}</li>
+        <li data-correct>{m:y=3}</li>
+        <li data-why="The point (3, 0) goes to (-3, 0), which is not on the line x = 3.">{m:x=3}</li>
+        <li data-why="The point (1, 4) goes to (-1, 4), which is not on the line y = x + 3.">{m:y=x+3}</li>
       </ul>
-      <ol class="ladder"><li>A line perpendicular to the mirror is invariant. What is the gradient of a line perpendicular to {m:y=x}?</li><li>A perpendicular line has gradient {m:-1}.</li></ol>
-      <div class="solution"><p>The point {m:(x, -x+3)} goes to {m:(-x+3, x)}, and {m:-(-x+3)+3=x}, so the image is on the line {m:y=-x+3}. The other two lines fail with the point {m:(0, 3)}, which goes to {m:(3, 0)}.</p></div>
+      <ol class="ladder"><li>A line perpendicular to the mirror is invariant. Which lines are perpendicular to the y-axis?</li><li>The horizontal lines {m:y=k} are perpendicular to the y-axis.</li></ol>
+      <div class="solution"><p>The point {m:(x, 3)} goes to {m:(-x, 3)}, which has {m:y=3}, so the image is on the line {m:y=3}. The other two lines fail: {m:(3, 0)} goes to {m:(-3, 0)}, and {m:(1, 4)} goes to {m:(-1, 4)}.</p></div>
     </div>
 
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:M=mat(3, 0; 0, 1)} is a stretch. How many invariant lines through the origin does it have? Type only the number.</p>
-      <ol class="ladder"><li>Here {m:b=0}, so the y-axis is invariant. Then solve the equation {m:(a-d)m-c=0}.</li><li>{m:(3-1)m-0=0} gives {m:m=0}.</li></ol>
+      <p class="qtext">{m:M=mat(1, 0; 0, 3)} is a stretch. How many invariant lines through the origin does it have? Type only the number.</p>
+      <ol class="ladder"><li>Here {m:b=0}, so the y-axis is invariant. Then solve the equation {m:(a-d)m-c=0}.</li><li>{m:(1-3)m-0=0} gives {m:m=0}.</li></ol>
       <ul class="wrong">
         <li data-if="1">You found the x-axis, {m:y=0}. The y-axis is invariant too, because {m:b=0}.</li>
       </ul>
-      <div class="solution"><p>The y-axis is invariant because {m:b=0}. The equation {m:2m=0} gives {m:m=0}, the x-axis. So there are two: the x-axis and the y-axis.</p></div>
+      <div class="solution"><p>The y-axis is invariant because {m:b=0}. The equation {m:-2m=0} gives {m:m=0}, the x-axis. So there are two: the x-axis and the y-axis.</p></div>
     </div>
 
     <div class="q" data-type="mc">
       <p class="qtext">Which of these matrices has no invariant line through the origin?</p>
       <ul class="options">
-        <li data-correct>{m:mat(0, -1; 1, 0)}</li>
-        <li data-why="This reflection has the invariant lines y=x and y=-x.">{m:mat(0, 1; 1, 0)}</li>
-        <li data-why="An enlargement has every line through the origin invariant.">{m:mat(2, 0; 0, 2)}</li>
-        <li data-why="This stretch has the x-axis and the y-axis invariant.">{m:mat(3, 0; 0, 1)}</li>
+        <li data-correct>{m:mat(0, -2; 2, 0)}</li>
+        <li data-why="This reflection in the y-axis has the invariant lines x = 0 and y = 0.">{m:mat(-1, 0; 0, 1)}</li>
+        <li data-why="An enlargement has every line through the origin invariant.">{m:mat(4, 0; 0, 4)}</li>
+        <li data-why="This stretch has the x-axis and the y-axis invariant.">{m:mat(1, 0; 0, 2)}</li>
       </ul>
       <ol class="ladder"><li>Think about which transformation turns every line through the origin.</li><li>A reflection, an enlargement and a stretch each keep some line through the origin in place.</li></ol>
-      <div class="solution"><p>{m:mat(0, -1; 1, 0)} is the quarter turn, which turns every line through the origin by {m:90deg}. The equation {m:-m^2-1=0} has no real solution. The other three each have invariant lines.</p></div>
+      <div class="solution"><p>{m:mat(0, -2; 2, 0)} is a quarter turn combined with an enlargement with scale factor 2, so it turns every line through the origin by {m:90deg}. The equation {m:-2m^2-2=0} has no real solution, and {m:b=-2} is not 0. The other three each have invariant lines.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -868,13 +877,13 @@
       <div class="solution"><p>An invariant point has {m:M P=P}: its image is itself. Write out the two rows and solve for {m:k}.</p></div>
     </div>
 
-    <div class="q" data-answers="2 | 5" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">{m:M=mat(-2, 2; 0, 1)}. Find the image of the point {m:(4, 5)}.</p>
-      <ol class="ladder"><li>Multiply M by the column of the point.</li><li>Top number: {m:-2*4+2*5}.</li></ol>
+    <div class="q" data-answers="7 | 13" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">{m:M=mat(3, -1; 2, 1)}. Find the image of the point {m:(4, 5)}.</p>
+      <ol class="ladder"><li>Multiply M by the column of the point.</li><li>Top number: {m:3*4+(-1)*5}.</li></ol>
       <ul class="wrong">
-        <li data-if="-8 | 13">You used the columns of M in place of its rows. The top number is row 1 of M, {m:-2, 2}, with the point.</li>
+        <li data-if="22 | 1">You used the columns of M in place of its rows. The top number is row 1 of M, {m:3, -1}, with the point.</li>
       </ul>
-      <div class="solution"><p>{m:mat(-2, 2; 0, 1)mat(4; 5)=mat(-2*4+2*5; 0*4+1*5)=mat(2; 5)}. The image is {m:(2, 5)}.</p></div>
+      <div class="solution"><p>{m:mat(3, -1; 2, 1)mat(4; 5)=mat(3*4+(-1)*5; 2*4+1*5)=mat(7; 13)}. The image is {m:(7, 13)}.</p></div>
     </div>
 
   </div>
@@ -940,33 +949,35 @@
       <div class="solution"><p>The image of {m:(0, 1)} is {m:(1, 1)-(3, 1)=(-2, 0)}. The columns are {m:(3, 1)} and {m:(-2, 0)}, so the matrix is {m:mat(3, -2; 1, 0)}. Check: {m:mat(3, -2; 1, 0)mat(1; 1)=mat(1; 1)}.</p></div>
     </div>
 
-    <div class="q" data-answers="-3" data-mode="value">
-      <p class="qtext">{m:M=mat(a, 1; c, d)} has the invariant lines {m:y=x} and {m:y=3x}. Find {m:c}. Type only the number.</p>
-      <ol class="ladder"><li>The gradients 1 and 3 are the roots of {m:b m^2+(a-d)m-c=0}.</li><li>The equation is {m:(m-1)(m-3)=m^2-4m+3=0}, and {m:b=1}.</li></ol>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">{m:M=mat(a, 2; c, d)} has the invariant lines {m:y=x} and {m:y=3x}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The gradients 1 and 3 are the roots of {m:b m^2+(a-d)m-c=0}, and here {m:b=2}.</li><li>The equation is {m:2(m-1)(m-3)=0}, which is {m:2m^2-8m+6=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You took {m:c} as the last number of the equation. The last number is {m:-c=3}, so {m:c=-3}.</li>
+        <li data-if="6">You took {m:c} as the last number of the equation. The last number is {m:-c=6}, so {m:c=-6}.</li>
+        <li data-if="-3">You used {m:(m-1)(m-3)=m^2-4m+3}, but the number in front of {m:m^2} is {m:b=2}. The equation is {m:2m^2-8m+6=0}, so {m:-c=6}.</li>
       </ul>
-      <div class="solution"><p>{m:(m-1)(m-3)=m^2-4m+3}. Compare with {m:m^2+(a-d)m-c}: {m:-c=3}, so {m:c=-3}, and {m:a-d=-4}.</p></div>
+      <div class="solution"><p>{m:2(m-1)(m-3)=2m^2-8m+6}. Compare with {m:2m^2+(a-d)m-c}: {m:-c=6}, so {m:c=-6}, and {m:a-d=-8}.</p></div>
     </div>
 
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">{m:M=mat(a, 1; c, d)} has the invariant lines {m:y=x} and {m:y=3x}. Find {m:d-a}. Type only the number.</p>
-      <ol class="ladder"><li>The equation is {m:m^2+(a-d)m-c=0} and its roots are 1 and 3.</li><li>{m:(m-1)(m-3)=m^2-4m+3}.</li></ol>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:M=mat(a, 2; c, d)} has the invariant lines {m:y=x} and {m:y=3x}. Find {m:d-a}. Type only the number.</p>
+      <ol class="ladder"><li>The equation is {m:2m^2+(a-d)m-c=0} and its roots are 1 and 3.</li><li>{m:2(m-1)(m-3)=2m^2-8m+6}.</li></ol>
       <ul class="wrong">
-        <li data-if="-4">That is {m:a-d}, the middle number of the equation. The question asks for {m:d-a}, which is the opposite.</li>
+        <li data-if="-8">That is {m:a-d}, the middle number of the equation. The question asks for {m:d-a}, which is the opposite.</li>
+        <li data-if="4">You used {m:(m-1)(m-3)=m^2-4m+3}, but the number in front of {m:m^2} is {m:b=2}. The middle number is {m:2*(-4)=-8}.</li>
       </ul>
-      <div class="solution"><p>{m:(m-1)(m-3)=m^2-4m+3}. The middle numbers give {m:a-d=-4}, so {m:d-a=4}.</p></div>
+      <div class="solution"><p>{m:2(m-1)(m-3)=2m^2-8m+6}. The middle numbers give {m:a-d=-8}, so {m:d-a=8}. Check with {m:a=1}, {m:c=-6} and {m:d=9}: {m:mat(1, 2; -6, 9)mat(1; 3)=mat(7; 21)}, on {m:y=3x}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
       <p class="qtext">Which of these matrices has a line of invariant points that is the line {m:y=x}?</p>
       <ul class="options">
-        <li data-correct>{m:mat(2, -1; 1, 0)}</li>
+        <li data-correct>{m:mat(-1, 2; -2, 3)}</li>
         <li data-why="The point (1, 1) goes to (3, 3), so it moves. This matrix has the line of invariant points y = -x.">{m:mat(2, 1; 1, 2)}</li>
         <li data-why="The point (1, 1) goes to (3, 1), so it moves. This matrix has the y-axis as its line of invariant points.">{m:mat(3, 0; 0, 1)}</li>
       </ul>
       <ol class="ladder"><li>The point {m:(1, 1)} is on the line {m:y=x}. Which matrices leave it where it is?</li><li>Find the image of {m:(1, 1)} under each one.</li></ol>
-      <div class="solution"><p>{m:mat(2, -1; 1, 0)mat(1; 1)=mat(1; 1)}. Its equations are {m:x-y=0} and {m:x-y=0}, the line {m:y=x}. The other two move the point {m:(1, 1)}.</p></div>
+      <div class="solution"><p>{m:mat(-1, 2; -2, 3)mat(1; 1)=mat(1; 1)}. Its equations are {m:-2x+2y=0} and {m:-2x+2y=0}, the line {m:y=x}. The other two move the point {m:(1, 1)}.</p></div>
     </div>
 
   </div>
@@ -987,25 +998,25 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ben says:</b> the invariant lines through the origin of {m:M=mat(2, 1; 2, 3)} satisfy {m:b m^2+(d-a)m-c=0}, which is {m:m^2+m-2=0}, so {m:m=1} or {m:m=-2}. What went wrong?</p>
+      <p class="qtext"><b>Ben says:</b> the invariant lines through the origin of {m:M=mat(4, 1; 6, 3)} satisfy {m:b m^2+(d-a)m-c=0}, which is {m:m^2-m-6=0}, so {m:m=3} or {m:m=-2}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The middle number is {m:a-d=2-3=-1}, not {m:d-a}. The equation is {m:m^2-m-2=0}, so {m:m=2} or {m:m=-1}</li>
-        <li data-why="The last number is -c=-2, which is what Ben has. The mistake is in the middle number.">The last number should be {m:+c}</li>
-        <li data-why="The line y = x is not invariant: the point (1, 1) goes to (3, 5).">Nothing: the equation and the answers are right</li>
+        <li data-correct>The middle number is {m:a-d=4-3=1}, not {m:d-a}. The equation is {m:m^2+m-6=0}, so {m:m=2} or {m:m=-3}</li>
+        <li data-why="The last number is -c=-6, which is what Ben has. The mistake is in the middle number.">The last number should be {m:+c}</li>
+        <li data-why="The line y = 3x is not invariant: the point (1, 3) goes to (7, 15).">Nothing: the equation and the answers are right</li>
       </ul>
-      <ol class="ladder"><li>Check one of his answers: is {m:y=x} invariant? Find the image of {m:(1, 1)}.</li><li>{m:mat(2, 1; 2, 3)mat(1; 1)=mat(3; 5)}.</li></ol>
-      <div class="solution"><p>The image of {m:(1, 1)} is {m:(3, 5)}, which is not on {m:y=x}, so {m:m=1} is wrong. The middle number is {m:a-d=-1}, giving {m:m^2-m-2=(m-2)(m+1)=0}.</p></div>
+      <ol class="ladder"><li>Check one of his answers: is {m:y=3x} invariant? Find the image of {m:(1, 3)}.</li><li>{m:mat(4, 1; 6, 3)mat(1; 3)=mat(7; 15)}.</li></ol>
+      <div class="solution"><p>The image of {m:(1, 3)} is {m:(7, 15)}, which is not on {m:y=3x}, so {m:m=3} is wrong. The middle number is {m:a-d=1}, giving {m:m^2+m-6=(m+3)(m-2)=0}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cara says:</b> the line {m:y=2x} is invariant under {m:M=mat(2, 1; 2, 3)}, so the point {m:(1, 2)} on it stays where it is. What went wrong?</p>
+      <p class="qtext"><b>Cara says:</b> the line {m:y=2x} is invariant under {m:M=mat(3, 1; 4, 3)}, so the point {m:(1, 2)} on it stays where it is. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The points of an invariant line may move along it. {m:(1, 2)} goes to {m:(4, 8)}, which is on the line but is a different point</li>
-        <li data-why="The point (x, 2x) goes to (4x, 8x), which is on the line, so the line is invariant.">The line {m:y=2x} is not invariant</li>
+        <li data-correct>The points of an invariant line may move along it. {m:(1, 2)} goes to {m:(5, 10)}, which is on the line but is a different point</li>
+        <li data-why="The point (x, 2x) goes to (5x, 10x), which is on the line, so the line is invariant.">The line {m:y=2x} is not invariant</li>
         <li data-why="The point (1, 2) has y = 2 times x, so it is on the line.">The point {m:(1, 2)} is not on the line</li>
       </ul>
-      <ol class="ladder"><li>Find the image of {m:(1, 2)}.</li><li>{m:mat(2, 1; 2, 3)mat(1; 2)}.</li></ol>
-      <div class="solution"><p>{m:mat(2, 1; 2, 3)mat(1; 2)=mat(4; 8)}. The image is on the line, so the line is invariant, but the point has moved. An invariant line is not necessarily a line of invariant points.</p></div>
+      <ol class="ladder"><li>Find the image of {m:(1, 2)}.</li><li>{m:mat(3, 1; 4, 3)mat(1; 2)}.</li></ol>
+      <div class="solution"><p>{m:mat(3, 1; 4, 3)mat(1; 2)=mat(5; 10)}. The image is on the line, so the line is invariant, but the point has moved. An invariant line is not necessarily a line of invariant points.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -1020,36 +1031,36 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> the y-axis is invariant under {m:M=mat(1, 2; 0, 1)} because the second row has a 0 in it. What went wrong?</p>
+      <p class="qtext"><b>Eve says:</b> the y-axis is invariant under {m:M=mat(1, 3; 0, 1)} because the second row has a 0 in it. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The y-axis is invariant when {m:b=0}, where {m:b} is the top right entry, which is {m:2}. The point {m:(0, 1)} goes to {m:(2, 1)}, which is off the y-axis</li>
-        <li data-why="The point (0, 1) is sent to the second column, (2, 1), which is not on the y-axis.">The y-axis is invariant, and her reason is right</li>
+        <li data-correct>The y-axis is invariant when {m:b=0}, where {m:b} is the top right entry, which is {m:3}. The point {m:(0, 1)} goes to {m:(3, 1)}, which is off the y-axis</li>
+        <li data-why="The point (0, 1) is sent to the second column, (3, 1), which is not on the y-axis.">The y-axis is invariant, and her reason is right</li>
         <li data-why="The bottom right entry has nothing to do with it. The image of (0, 1) is the second column, (b, d), and it is on the y-axis when b = 0.">The test is that the bottom right entry is 0</li>
       </ul>
       <ol class="ladder"><li>Find the image of the point {m:(0, 1)}, which is on the y-axis.</li><li>The image of {m:(0, 1)} is the second column of the matrix.</li></ol>
-      <div class="solution"><p>{m:mat(1, 2; 0, 1)mat(0; 1)=mat(2; 1)}, which is not on the y-axis. The y-axis is invariant exactly when the top right entry {m:b} is 0.</p></div>
+      <div class="solution"><p>{m:mat(1, 3; 0, 1)mat(0; 1)=mat(3; 1)}, which is not on the y-axis. The y-axis is invariant exactly when the top right entry {m:b} is 0.</p></div>
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Finn says:</b> the reflection {m:M=mat(0, 1; 1, 0)} in the line {m:y=x} leaves {m:y=x} invariant, so the parallel line {m:y=x+3} is invariant too. What went wrong?</p>
+      <p class="qtext"><b>Finn says:</b> the reflection in the x-axis leaves the x-axis invariant, so the parallel line {m:y=3} is invariant too. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The invariant lines not through the origin are perpendicular to the mirror, {m:y=-x+k}. The point {m:(0, 3)} goes to {m:(3, 0)}, which is not on {m:y=x+3}</li>
-        <li data-why="Every point of the mirror line stays where it is, so the mirror line is invariant.">The line {m:y=x} is not invariant</li>
-        <li data-why="It has the lines y = -x + k for every k: the point (0, 3) goes to (3, 0), on y = -x + 3.">A reflection has no invariant lines other than the mirror</li>
+        <li data-correct>The invariant lines not through the origin are perpendicular to the mirror, the vertical lines {m:x=k}. The point {m:(0, 3)} goes to {m:(0, -3)}, which is not on {m:y=3}</li>
+        <li data-why="Every point of the mirror line stays where it is, so the mirror line is invariant.">The x-axis is not invariant</li>
+        <li data-why="It has the lines x = k for every k: the point (2, 5) goes to (2, -5), on x = 2.">A reflection has no invariant lines other than the mirror</li>
       </ul>
-      <ol class="ladder"><li>Find the image of the point {m:(0, 3)}, which is on {m:y=x+3}.</li><li>A reflection swaps the coordinates.</li></ol>
-      <div class="solution"><p>{m:(0, 3)} goes to {m:(3, 0)}, and {m:0} is not {m:3+3}, so the image is not on {m:y=x+3}. Parallel to the mirror is not enough: the lines perpendicular to it are the invariant ones.</p></div>
+      <ol class="ladder"><li>Find the image of the point {m:(0, 3)}, which is on {m:y=3}.</li><li>A reflection in the x-axis changes the sign of y.</li></ol>
+      <div class="solution"><p>{m:(0, 3)} goes to {m:(0, -3)}, and {m:-3} is not {m:3}, so the image is not on {m:y=3}. Parallel to the mirror is not enough: the lines perpendicular to it are the invariant ones.</p></div>
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Gina says:</b> for {m:M=mat(2, 1; 1, 1)}, {m:(a-1)(d-1)-b c=1*0-1*1=-1}, which is not 0, so there is a line of invariant points. What went wrong?</p>
+      <p class="qtext"><b>Gina says:</b> for {m:M=mat(3, 1; 1, 2)}, {m:(a-1)(d-1)-b c=2*1-1*1=1}, which is not 0, so there is a line of invariant points. What went wrong?</p>
       <ul class="options">
-        <li data-correct>A line of invariant points needs {m:(a-1)(d-1)-b c} to be 0. Here it is {m:-1}, so the only invariant point is the origin</li>
-        <li data-why="(2-1)(1-1)-1*1=0-1=-1, so her arithmetic is right.">The sum is wrong: it should be 1</li>
-        <li data-why="The point (1, 1) goes to (3, 2), so it is not invariant.">There is a line, but it passes through (1, 1)</li>
+        <li data-correct>A line of invariant points needs {m:(a-1)(d-1)-b c} to be 0. Here it is {m:1}, so the only invariant point is the origin</li>
+        <li data-why="(3-1)(2-1)-1*1=2-1=1, so her arithmetic is right.">The sum is wrong: it should be 0</li>
+        <li data-why="The point (1, 1) goes to (4, 3), so it is not invariant.">There is a line, but it passes through (1, 1)</li>
       </ul>
-      <ol class="ladder"><li>When are the equations {m:(a-1)x+b y=0} and {m:c x+(d-1)y=0} the same line?</li><li>Solve them for this matrix: {m:x+y=0} and {m:x=0}.</li></ol>
-      <div class="solution"><p>The equations are {m:x+y=0} and {m:x=0}, which give only {m:x=0, y=0}. The sum has to be 0 for there to be a line.</p></div>
+      <ol class="ladder"><li>When are the equations {m:(a-1)x+b y=0} and {m:c x+(d-1)y=0} the same line?</li><li>Solve them for this matrix: {m:2x+y=0} and {m:x+y=0}.</li></ol>
+      <div class="solution"><p>The equations are {m:2x+y=0} and {m:x+y=0}. Taking the second from the first gives {m:x=0}, and then {m:y=0}. The number has to be 0 for there to be a line.</p></div>
     </div>
 
   </div>
@@ -1058,14 +1069,14 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:M=mat(1, 2; 0, 1)}. Which statement describes the invariant points of M?</p>
+      <p class="qtext">{m:M=mat(1, 0; -4, 1)}. Which statement describes the invariant points of M?</p>
       <ul class="options">
         <li data-correct>Every point on one line through the origin</li>
-        <li data-why="The point (1, 0) goes to (1, 0), so it stays, and it is not the origin.">Only the origin</li>
-        <li data-why="The point (0, 1) goes to (2, 1), so it moves.">Every point of the plane</li>
+        <li data-why="The point (0, 1) goes to (0, 1), so it stays, and it is not the origin.">Only the origin</li>
+        <li data-why="The point (1, 0) goes to (1, -4), so it moves.">Every point of the plane</li>
       </ul>
-      <ol class="ladder"><li>Subtract 1 from each diagonal number.</li><li>{m:0x+2y=0} and {m:0x+0y=0}.</li></ol>
-      <div class="solution"><p>{m:(1-1)x+2y=0} and {m:0x+(1-1)y=0} give {m:y=0}: the x-axis, a line through the origin.</p></div>
+      <ol class="ladder"><li>Subtract 1 from each diagonal number.</li><li>{m:0x+0y=0} and {m:-4x+0y=0}.</li></ol>
+      <div class="solution"><p>{m:(1-1)x+0y=0} and {m:-4x+(1-1)y=0} give {m:x=0}: the y-axis, a line through the origin.</p></div>
     </div>
 
     <div class="q" data-answers="1/2;0.5" data-mode="value">
@@ -1087,14 +1098,14 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">{m:M=mat(2, 1; 2, 3)}. Which of these lines is invariant under M?</p>
+      <p class="qtext">{m:M=mat(2, 1; 4, 5)}. Which of these lines is invariant under M?</p>
       <ul class="options">
-        <li data-correct>{m:y=2x+5}</li>
-        <li data-why="The point (0, 5) goes to (5, 15), which is not on the line y = -x + 5.">{m:y=-x+5}</li>
-        <li data-why="The point (1, 1) goes to (3, 5), which is not on the line y = x.">{m:y=x}</li>
+        <li data-correct>{m:y=4x+1}</li>
+        <li data-why="The point (0, 1) goes to (1, 5), which is not on the line y = -x + 1.">{m:y=-x+1}</li>
+        <li data-why="The point (1, 1) goes to (3, 9), which is not on the line y = x.">{m:y=x}</li>
       </ul>
-      <ol class="ladder"><li>Choose a point on each line and find its image.</li><li>The point {m:(0, 5)} is on {m:y=2x+5} and on {m:y=-x+5}.</li></ol>
-      <div class="solution"><p>{m:mat(2, 1; 2, 3)mat(0; 5)=mat(5; 15)}, and {m:15=2*5+5}, so the image is on {m:y=2x+5}. The other lines fail.</p></div>
+      <ol class="ladder"><li>Choose a point on each line and find its image.</li><li>The point {m:(0, 1)} is on {m:y=4x+1} and on {m:y=-x+1}.</li></ol>
+      <div class="solution"><p>A point of {m:y=4x+1} is {m:(x, 4x+1)}, and {m:mat(2, 1; 4, 5)mat(x; 4x+1)=mat(6x+1; 24x+5)}. Since {m:4(6x+1)+1=24x+5}, the image is on {m:y=4x+1} for every {m:x}. The other two lines fail with the points {m:(0, 1)} and {m:(1, 1)}.</p></div>
     </div>
 
     <div class="q" data-answers="1, 3 | 0, 2" data-mode="matrix" data-rows="2" data-cols="2">
@@ -1181,48 +1192,48 @@
   <div class="wrap narrow">
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
-    <p><b>Question 1.</b> The matrix {m:M=mat(3, 2; 1, 2)} represents a transformation of the plane.</p>
+    <p><b>Question 1.</b> The matrix {m:M=mat(4, 3; 2, 3)} represents a transformation of the plane.</p>
     <div class="q" data-answers="0" data-mode="value" data-marks="1">
       <p class="qtext"><b>(a)</b> [1 mark] Work out {m:(a-1)(d-1)-b c} for the matrix {m:M=mat(a, b; c, d)} above. Type only the number.</p>
-      <ol class="ladder"><li>Put in {m:a=3}, {m:b=2}, {m:c=1} and {m:d=2}.</li><li>{m:(3-1)(2-1)} is 2.</li></ol>
+      <ol class="ladder"><li>Put in {m:a=4}, {m:b=3}, {m:c=2} and {m:d=3}.</li><li>{m:(4-1)(3-1)} is 6.</li></ol>
       <ul class="wrong">
-        <li data-if="4">You added {m:b c=2} instead of taking it away. The number is {m:(a-1)(d-1)-b c=2-2}.</li>
+        <li data-if="12">You added {m:b c=6} instead of taking it away. The number is {m:(a-1)(d-1)-b c=6-6}.</li>
       </ul>
-      <div class="solution"><p>{m:(3-1)(2-1)-2*1=2-2=0}. So M has a line of invariant points.</p><ul class="markscheme"><li><b>B1</b> for {m:0}</li></ul></div>
+      <div class="solution"><p>{m:(4-1)(3-1)-3*2=6-6=0}. So M has a line of invariant points.</p><ul class="markscheme"><li><b>B1</b> for {m:0}</li></ul></div>
     </div>
 
     <div class="q" data-answers="-1" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] The matrix M has a line of invariant points through the origin. Find its gradient. Type only the number.</p>
-      <ol class="ladder"><li>Write the top equation by subtracting 1 from the diagonal number {m:3}.</li><li>{m:(3-1)x+2y=0}.</li></ol>
+      <ol class="ladder"><li>Write the top equation by subtracting 1 from the diagonal number {m:4}.</li><li>{m:(4-1)x+3y=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You moved {m:2x} across without changing its sign. {m:2x+2y=0} gives {m:2y=-2x}.</li>
+        <li data-if="1">You moved {m:3x} across without changing its sign. {m:3x+3y=0} gives {m:3y=-3x}.</li>
       </ul>
-      <div class="solution"><p>{m:(3-1)x+2y=0} gives {m:2x+2y=0}, so {m:y=-x}. The gradient is {m:-1}.</p><ul class="markscheme"><li><b>M1</b> for the equation {m:(3-1)x+2y=0} or equivalent</li><li><b>A1</b> for {m:-1}</li></ul></div>
+      <div class="solution"><p>{m:(4-1)x+3y=0} gives {m:3x+3y=0}, so {m:y=-x}. The gradient is {m:-1}.</p><ul class="markscheme"><li><b>M1</b> for the equation {m:(4-1)x+3y=0} or equivalent</li><li><b>A1</b> for {m:-1}</li></ul></div>
     </div>
 
-    <div class="q" data-answers="1/2, -1;-1, 1/2;0.5, -1;-1, 0.5;1/2 or -1;-1 or 1/2" data-mode="value" data-marks="3">
+    <div class="q" data-answers="2/3, -1;-1, 2/3;2/3 or -1;-1 or 2/3" data-mode="value" data-marks="3">
       <p class="qtext"><b>(c)</b> [3 marks] Find the gradients of the invariant lines of M that pass through the origin. Type your answers like <span class="typed">2, 5</span>.</p>
-      <ol class="ladder"><li>Use {m:b m^2+(a-d)m-c=0} with {m:a=3}, {m:b=2}, {m:c=1}, {m:d=2}.</li><li>The equation is {m:2m^2+m-1=0}.</li></ol>
+      <ol class="ladder"><li>Use {m:b m^2+(a-d)m-c=0} with {m:a=4}, {m:b=3}, {m:c=2}, {m:d=3}.</li><li>The equation is {m:3m^2+m-2=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1/2, 1;1, -1/2">You reversed the subtraction and used {m:d-a=-1}. The middle number is {m:a-d=3-2=1}, so the equation is {m:2m^2+m-1=0}.</li>
-        <li data-if="2, -1;-1, 2">That is {m:m=frac(1, 2)} upside down. The gradient is y over x.</li>
+        <li data-if="-2/3, 1;1, -2/3">You reversed the subtraction and used {m:d-a=-1}. The middle number is {m:a-d=4-3=1}, so the equation is {m:3m^2+m-2=0}.</li>
+        <li data-if="3/2, -1;-1, 3/2">That is {m:m=frac(2, 3)} upside down. The gradient is y over x.</li>
       </ul>
-      <div class="solution"><p>{m:2m^2+(3-2)m-1=2m^2+m-1=(2m-1)(m+1)=0}, so {m:m=frac(1, 2)} or {m:m=-1}.</p><ul class="markscheme"><li><b>M1</b> for the equation {m:2m^2+m-1=0}</li><li><b>A1</b> for {m:m=frac(1, 2)}</li><li><b>A1</b> for {m:m=-1}</li></ul></div>
+      <div class="solution"><p>{m:3m^2+(4-3)m-2=3m^2+m-2}, and {m:3m^2+m-2=(3m-2)(m+1)=0}, so {m:m=frac(2, 3)} or {m:m=-1}.</p><ul class="markscheme"><li><b>M1</b> for the equation {m:3m^2+m-2=0}</li><li><b>A1</b> for {m:m=frac(2, 3)}</li><li><b>A1</b> for {m:m=-1}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] Show that the line {m:y=frac(1, 2)x+3} is an invariant line of M. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>A general point of the line is {m:(x, frac(1, 2)x+3)}. Find its image.</li><li>Top number: {m:3x+2(frac(1, 2)x+3)}.</li></ol>
-      <div class="solution"><p>{m:mat(3, 2; 1, 2)mat(x; frac(1, 2)x+3)=mat(3x+x+6; x+x+6)=mat(4x+6; 2x+6)}. For the line {m:y=frac(1, 2)x+3}, a point with x-coordinate {m:4x+6} should have y-coordinate {m:frac(1, 2)(4x+6)+3=2x+3+3=2x+6}. That is the y-coordinate of the image, so the image is on the line for every {m:x}.</p><ul class="markscheme"><li><b>M1</b> for the image of a general point, {m:(4x+6, 2x+6)}</li><li><b>A1</b> for showing that {m:2x+6=frac(1, 2)(4x+6)+3}, so the image is on the line</li></ul></div>
+      <p class="qtext"><b>(d)</b> [2 marks] Show that the line {m:y=frac(2, 3)x+3} is an invariant line of M. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>A general point of the line is {m:(x, frac(2, 3)x+3)}. Find its image.</li><li>Top number: {m:4x+3(frac(2, 3)x+3)}.</li></ol>
+      <div class="solution"><p>{m:mat(4, 3; 2, 3)mat(x; frac(2, 3)x+3)} is {m:mat(4x+2x+9; 2x+2x+9)}, which is {m:mat(6x+9; 4x+9)}. For the line {m:y=frac(2, 3)x+3}, a point with x-coordinate {m:6x+9} should have y-coordinate {m:frac(2, 3)(6x+9)+3=4x+6+3=4x+9}. That is the y-coordinate of the image, so the image is on the line for every {m:x}.</p><ul class="markscheme"><li><b>M1</b> for the image of a general point, {m:(6x+9, 4x+9)}</li><li><b>A1</b> for showing that {m:4x+9=frac(2, 3)(6x+9)+3}, so the image is on the line</li></ul></div>
     </div>
 
     <div class="q" data-answers="0" data-mode="value" data-marks="2">
       <p class="qtext"><b>(e)</b> [2 marks] The line {m:y=-x+k} is invariant for one value of {m:k} only. Find it. Type only the number.</p>
-      <ol class="ladder"><li>The gradient {m:-1} is not the one with {m:d-1-b m=0}. Work out {m:d-1-b m} for {m:m=-1}.</li><li>{m:2-1-2*(-1)=3}, so {m:k(d-1-b m)=3k=0}.</li></ol>
+      <ol class="ladder"><li>The gradient {m:-1} is not the one with {m:d-1-b m=0}. Work out {m:d-1-b m} for {m:m=-1}.</li><li>{m:3-1-3*(-1)=5}, so {m:k(d-1-b m)=5k=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">That is {m:d-1-b m=3}, not {m:k}. The condition is {m:k(d-1-b m)=0}, so {m:3k=0}.</li>
+        <li data-if="5">That is {m:d-1-b m=5}, not {m:k}. The condition is {m:k(d-1-b m)=0}, so {m:5k=0}.</li>
       </ul>
-      <div class="solution"><p>{m:d-1-b m=2-1-2*(-1)=3}, which is not 0, so {m:k(d-1-b m)=3k=0} and {m:k=0}. The line is {m:y=-x}, the line of invariant points.</p><ul class="markscheme"><li><b>M1</b> for {m:3k=0} or for finding that {m:d-1-b m} is not zero</li><li><b>A1</b> for {m:k=0}</li></ul></div>
+      <div class="solution"><p>{m:d-1-b m=3-1-3*(-1)=5}, which is not 0, so {m:k(d-1-b m)=5k=0} and {m:k=0}. The line is {m:y=-x}, the line of invariant points.</p><ul class="markscheme"><li><b>M1</b> for {m:5k=0} or for finding that {m:d-1-b m} is not zero</li><li><b>A1</b> for {m:k=0}</li></ul></div>
     </div>
 
     <p><b>Question 2.</b> The matrix {m:N=mat(s, 1; t, 3)} has the invariant point {m:(1, 2)}.</p>
@@ -1282,30 +1293,30 @@
 
     <p><b>Question 4.</b> Some matrices keep vertical lines in place.</p>
     <div class="q" data-type="mc" data-marks="1">
-      <p class="qtext"><b>(l)</b> [1 mark] {m:P=mat(2, 0; 5, 1)}. Which vertical lines {m:x=h} are invariant under P?</p>
+      <p class="qtext"><b>(l)</b> [1 mark] {m:A=mat(3, 0; -2, 1)}. Which vertical lines {m:x=h} are invariant under A?</p>
       <ul class="options">
         <li data-correct>Only the y-axis</li>
-        <li data-why="The point (1, 0) goes to (2, 5), which is not on the line x = 1.">Every vertical line</li>
+        <li data-why="The point (1, 0) goes to (3, -2), which is not on the line x = 1.">Every vertical line</li>
         <li data-why="The y-axis is invariant: (0, y) goes to (0, y).">None</li>
       </ul>
-      <ol class="ladder"><li>The point {m:(h, y)} goes to {m:(2h, 5h+y)}.</li><li>When is {m:2h=h}?</li></ol>
-      <div class="solution"><p>The image of {m:(h, y)} has x-coordinate {m:2h}, which equals {m:h} only when {m:h=0}. Only the y-axis is invariant.</p><ul class="markscheme"><li><b>B1</b> for the y-axis only</li></ul></div>
+      <ol class="ladder"><li>The point {m:(h, y)} goes to {m:(3h, -2h+y)}.</li><li>When is {m:3h=h}?</li></ol>
+      <div class="solution"><p>The image of {m:(h, y)} has x-coordinate {m:3h}, which equals {m:h} only when {m:h=0}. Only the y-axis is invariant.</p><ul class="markscheme"><li><b>B1</b> for the y-axis only</li></ul></div>
     </div>
 
-    <div class="q" data-answers="2" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(m)</b> [2 marks] {m:Q=mat(3, 1; k, 4)}. The line {m:y=2x} is invariant under Q. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The point {m:(1, 2)} is on the line. Find its image.</li><li>The image is {m:(5, k+8)}.</li></ol>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(m)</b> [2 marks] {m:Q=mat(1, 2; k, 5)}. The line {m:y=3x} is invariant under Q. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The point {m:(1, 3)} is on the line. Find its image.</li><li>The image is {m:(7, k+15)}.</li></ol>
       <ul class="wrong">
-        <li data-if="10">That is the y-coordinate that the image must have, {m:2*5}. The y-coordinate is {m:k+8}, so {m:k=10-8}.</li>
-        <li data-if="18">You wrote {m:k=10+8}. The equation is {m:k+8=10}, so {m:k=10-8=2}.</li>
+        <li data-if="21">That is the y-coordinate that the image must have, {m:3*7}. The y-coordinate is {m:k+15}, so {m:k=21-15}.</li>
+        <li data-if="36">You wrote {m:k=21+15}. The equation is {m:k+15=21}, so {m:k=21-15=6}.</li>
       </ul>
-      <div class="solution"><p>{m:mat(3, 1; k, 4)mat(1; 2)=mat(5; k+8)}. On the line {m:y=2x} we need {m:k+8=2*5=10}, so {m:k=2}.</p><ul class="markscheme"><li><b>M1</b> for {m:k+8=10}</li><li><b>A1</b> for {m:k=2}</li></ul></div>
+      <div class="solution"><p>{m:mat(1, 2; k, 5)mat(1; 3)=mat(7; k+15)}. On the line {m:y=3x} we need {m:k+15=3*7=21}, so {m:k=6}.</p><ul class="markscheme"><li><b>M1</b> for {m:k+15=21}</li><li><b>A1</b> for {m:k=6}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(n)</b> [2 marks] {m:R=mat(0, -1; 1, 0)} is the rotation through {m:90deg} anticlockwise about the origin. Explain why R has no invariant line through the origin. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Use {m:b m^2+(a-d)m-c=0}, and remember the y-axis.</li><li>Here {m:b=-1}, {m:a-d=0} and {m:c=1}.</li></ol>
-      <div class="solution"><p>The equation {m:b m^2+(a-d)m-c=0} is {m:-m^2-1=0}, so {m:m^2=-1}, which has no real solution. The y-axis is not invariant, because {m:b=-1} is not 0 (the point {m:(0, 1)} goes to {m:(-1, 0)}). So there is no invariant line through the origin. (A quarter turn turns every line through the origin by {m:90deg}.)</p><ul class="markscheme"><li><b>M1</b> for {m:-m^2-1=0} or for saying that each line turns by {m:90deg}</li><li><b>A1</b> for no real gradient and the y-axis checked, or a clear geometric argument</li></ul></div>
+      <p class="qtext"><b>(n)</b> [2 marks] {m:R=mat(0, 1; -1, 0)} is the rotation through {m:90deg} clockwise about the origin. Explain why R has no invariant line through the origin. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:b m^2+(a-d)m-c=0}, and remember the y-axis.</li><li>Here {m:b=1}, {m:a-d=0} and {m:c=-1}.</li></ol>
+      <div class="solution"><p>The equation {m:b m^2+(a-d)m-c=0} is {m:m^2+1=0}, so {m:m^2=-1}, which has no real solution. The y-axis is not invariant, because {m:b=1} is not 0 (the point {m:(0, 1)} goes to {m:(1, 0)}). So there is no invariant line through the origin. (A quarter turn turns every line through the origin by {m:90deg}.)</p><ul class="markscheme"><li><b>M1</b> for {m:m^2+1=0} or for saying that each line turns by {m:90deg}</li><li><b>A1</b> for no real gradient and the y-axis checked, or a clear geometric argument</li></ul></div>
     </div>
 
   </div>
@@ -1314,7 +1325,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why you subtract 1 from the diagonal.</b> The point {m:P} is invariant when {m:M P=P}. Move {m:P} to the left and write {m:P} as {m:I P}, where {m:I} is the identity matrix, and you get {m:(M-I)P=0}. The matrix {m:M-I} is {m:M} with 1 taken from each number on the main diagonal, which gives the two equations {m:(a-1)x+b y=0} and {m:c x+(d-1)y=0}.</li>
+      <li><b>Why you subtract 1 from the diagonal.</b> The point {m:P} is invariant when {m:M P=P}. Move {m:P} to the left and write {m:P} as {m:I P}, where {m:I} is the identity matrix, and you get {m:(M-I)P=0}. The matrix {m:M-I} is {m:M} with 1 taken from each number on the main diagonal, which gives the two equations {m:(a-1)x+b y=0} and {m:c x+(d-1)y=0}. The number {m:(a-1)(d-1)-b c} from lesson 2 is the determinant of {m:M-I}, which you meet in the next topic.</li>
       <li><b>Why the origin is always invariant.</b> {m:M mat(0; 0)} is a sum of products with zero, so it is the zero column, which is the origin again.</li>
       <li><b>Why a line of invariant points goes through the origin.</b> If {m:P} is invariant, so is every multiple of it, because {m:M(k P)=k M P=k P}. So the invariant points come in whole lines through the origin and {m:P}, never in a line that misses the origin.</li>
       <li><b>Why the quadratic for {m:m} appears.</b> The image of {m:(1, m)} is {m:(a+b m, c+d m)}. It is on the line {m:y=mx} when its y-coordinate is {m:m} times its x-coordinate: {m:c+d m=m(a+b m)}. That is a quadratic in {m:m}, so there are at most two answers. (They are the same as the eigenvector directions you will meet later.)</li>

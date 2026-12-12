@@ -51,11 +51,11 @@ test.describe('the Determinants page marks answers as it promises', () => {
   });
 
   test('an unknown is marked, and taking the wrong number away gets its message', async ({ page }) => {
-    const q = page.locator('.q[data-answers="5"]', { hasText: 'has determinant 14' }).first();
-    await q.getByLabel('Your answer').fill('2');
+    const q = page.locator('.q[data-answers="4"]', { hasText: 'has determinant 14' }).first();
+    await q.getByLabel('Your answer').fill('1.6');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q.locator('.q-feedback')).toContainText('took 6 away');
-    await q.getByLabel('Your answer').fill('5');
+    await q.getByLabel('Your answer').fill('4');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).toHaveClass(/q-correct/);
   });

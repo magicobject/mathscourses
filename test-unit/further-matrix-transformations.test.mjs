@@ -196,13 +196,15 @@ test('lesson 2: the four reflections', () => {
 });
 
 test('lesson 3: rotations', () => {
-  expectMatrix(find('Write down the matrix of the rotation through {m:90deg} anticlockwise about the origin.'), rotation(90), [rotation(-90), reflectionIn(45)]);
+  expectMatrix(find('Write down the matrix of the rotation through {m:270deg} anticlockwise about the origin.'), rotation(270), [rotation(90), reflectionIn(45)]);
   expectMatrix(find('Write down the matrix of the rotation through {m:180deg} about the origin.'), rotation(180), [reflectionIn(135)]);
-  expectMatrix(find('Write down the matrix of the rotation through {m:90deg} clockwise about the origin.'), rotation(-90), [rotation(90)]);
+  const clockwise45 = find('Write down the matrix of the rotation through {m:45deg} clockwise about the origin.');
+  expectMatrix(clockwise45, rotation(-45), [rotation(45)]);
+  assert.equal(clockwise45.keys.length, 2, 'both forms of the root');
   expectMatrix(find('Find the image of the point {m:(4, 1)} under the rotation'), mul(rotation(90), point(4, 1)), [mul(rotation(-90), point(4, 1))]);
-  const sixty = find('rotation through {m:60deg} anticlockwise about the origin.');
-  expectMatrix(sixty, rotation(60), [rotation(-60), rotation(30)]);
-  assert.equal(sixty.keys.length, 2, 'the fractions as written and the decimals');
+  const thirty = find('rotation through {m:30deg} clockwise about the origin.');
+  expectMatrix(thirty, rotation(-30), [rotation(30), rotation(-60)]);
+  assert.equal(thirty.keys.length, 2, 'the fractions as written and the decimals');
   const fortyFive = find('rotation through {m:45deg} anticlockwise about the origin.');
   expectMatrix(fortyFive, rotation(45), [rotation(-45)]);
   assert.equal(fortyFive.keys.length, 2, 'both forms of the root');
@@ -219,6 +221,12 @@ test('lesson 3: rotations', () => {
   assert.ok(!sameMatrix(rotation(-270), rotation(270)));
   // the worked rotation by 60 degrees and the general matrix in the lesson
   assert.ok(near(Math.cos(radians(60)), 1 / 2) && near(Math.sin(radians(60)), Math.sqrt(3) / 2));
+  // the lesson's quarter-turn rule and the turn through 30 degrees: j is i turned a quarter turn more
+  for (const [x, y] of [[1, 0], [0, 1], [3, 2], [-1, 4]]) assert.ok(sameMatrix(mul(rotation(90), point(x, y)), point(-y, x)));
+  const iAt30 = mul(rotation(30), point(1, 0)).flat();
+  assert.deepEqual(iAt30.map((x) => Math.round(x * 100) / 100), [0.87, 0.5]);
+  assert.ok(sameMatrix(mul(rotation(30), point(0, 1)), mul(rotation(90), asColumn(iAt30))));
+  assert.deepEqual(mul(rotation(30), point(0, 1)).flat().map((x) => Math.round(x * 100) / 100), [-0.5, 0.87]);
   assert.ok(near(Math.cos(radians(45)), Math.sqrt(2) / 2) && near(Math.sin(radians(45)), 1 / Math.sqrt(2)));
   // the figure: the triangle T and its image under a quarter turn
   const figure = FIGURES['matrix-transformations-rotate']();
@@ -243,10 +251,10 @@ test('lesson 4: enlargements and stretches', () => {
   expectNumber(find('sends the point {m:(4, -6)} to the point {m:(-2, 3)}'), factor, [-2, 0.5]);
   assert.ok(!sameMatrix(mul(enlargement(-2), point(4, -6)), point(-2, 3)));
   assert.ok(!sameMatrix(mul(enlargement(0.5), point(4, -6)), point(-2, 3)));
-  // stretch x by 3 sends (2, k) to (6, 5)
-  expectNumber(find('sends the point {m:(2, k)} to the point {m:(6, 5)}'), 5, [15]);
-  assert.ok(sameMatrix(mul(stretchX(3), point(2, 5)), point(6, 5)));
-  assert.ok(!sameMatrix(mul(stretchX(3), point(2, 15)), point(6, 5)));
+  // stretch x by 3 sends (4, k) to (12, -2)
+  expectNumber(find('sends the point {m:(4, k)} to the point {m:(12, -2)}'), -2, [-2 / 3]);
+  assert.ok(sameMatrix(mul(stretchX(3), point(4, -2)), point(12, -2)));
+  assert.ok(!sameMatrix(mul(stretchX(3), point(4, -2 / 3)), point(12, -2)));
   // the worked examples
   assert.ok(sameMatrix(mul(enlargement(3), point(2, -1)), point(6, -3)));
   assert.ok(sameMatrix(mul(stretchY(0.5), point(4, 6)), point(4, 3)));
@@ -263,20 +271,22 @@ test('lesson 5: one transformation after another (the first goes on the right)',
   const reflectY = reflectionIn(90);
   const quarter = rotation(90);
   expectMatrix(find('reflection in the x-axis followed by the reflection in the y-axis.'), then(reflectX, reflectY));
-  expectMatrix(find('rotation through {m:90deg} anticlockwise followed by the reflection in the x-axis.'), then(quarter, reflectX), [then(reflectX, quarter)]);
-  expectMatrix(find('Find the single matrix for the reflection in the x-axis followed by the rotation through {m:90deg} anticlockwise.'), then(reflectX, quarter), [then(quarter, reflectX)]);
-  const stretchAndTurn = find('is a stretch and {m:B=mat(0, -1; 1, 0)} is the rotation');
-  const { A, B } = namedIn(stretchAndTurn.text);
-  assert.ok(sameMatrix(B, quarter) && sameMatrix(A, stretchX(2)));
+  expectMatrix(find('rotation through {m:90deg} anticlockwise followed by the reflection in the y-axis.'), then(quarter, reflectY), [then(reflectY, quarter)]);
+  expectMatrix(find('Find the single matrix for the reflection in the y-axis followed by the rotation through {m:90deg} anticlockwise.'), then(reflectY, quarter), [then(quarter, reflectY)]);
+  assert.ok(sameMatrix(then(quarter, reflectY), reflectionIn(45)) && sameMatrix(then(reflectY, quarter), reflectionIn(135)), 'the two lines the solutions name');
+  const stretchAndTurn = find('A is the stretch parallel to the y-axis with scale factor 4, and B is the rotation');
+  const { A, B } = namedIn(stretchAndTurn.block);
+  assert.ok(sameMatrix(B, quarter) && sameMatrix(A, stretchY(4)), 'the hint gives the two matrices the question names');
   expectMatrix(stretchAndTurn, then(A, B), [then(B, A)]);
   // the rotation done n times: the least n that brings every point back
   const turnsToReturn = [1, 2, 3, 4, 5, 6].find((n) => sameMatrix(Array.from({ length: n }).reduce((total) => mul(quarter, total), identity(2)), identity(2)));
   expectNumber(find('How many times must the rotation through {m:90deg} anticlockwise be done'), turnsToReturn, [2]);
   // the point (2, 1): rotation first, then the reflection
   expectMatrix(find('Find the image of the point {m:(2, 1)} under the rotation through {m:90deg} anticlockwise about the origin, followed by'), mul(then(quarter, reflectX), point(2, 1)), [mul(then(reflectX, quarter), point(2, 1))]);
-  // the two orders in the worked examples differ, and a rotation done twice is a half turn
+  // the two orders in the worked examples differ, and a rotation done twice, either way round, is a half turn
   assert.ok(sameMatrix(then(reflectX, quarter), reflectionIn(45)) && sameMatrix(then(quarter, reflectX), reflectionIn(135)));
   assert.ok(sameMatrix(then(quarter, quarter), rotation(180)));
+  assert.ok(sameMatrix(then(rotation(-90), rotation(-90)), rotation(180)));
   const faded = then(stretchX(2), reflectionIn(45));
   assert.ok(SOURCE.includes(`{m:PA=mat(${faded.map((row) => row.join(', ')).join('; ')})}`) || SOURCE.includes('{m:PA=mat(0, 1; 2, 0)}'));
   assert.ok(sameMatrix(faded, [[0, 1], [2, 0]]));
@@ -304,20 +314,24 @@ test('lesson 6: reading a matrix', () => {
   // k times the point (2, -3) is (-8, 12)
   expectNumber(find('sends the point {m:(2, -3)} to the point {m:(-8, 12)}'), -4, [4]);
   assert.ok(sameMatrix(mul(enlargement(-4), point(2, -3)), point(-8, 12)));
-  // the angle of the matrix with 0.6 and 0.8
+  // the angle of the matrix with 0.8 and 0.6
   const turn = find('is a rotation about the origin through an angle');
   const [[c, minusS], [s, c2]] = theMatrixOf(turn);
   assert.ok(near(c, c2) && near(s, -minusS) && near(c * c + s * s, 1), 'the matrix has the pattern of a rotation');
   const angle = (Math.atan2(s, c) * 180) / Math.PI;
-  assert.equal(Math.round(angle * 10) / 10, 53.1);
-  expectNumber(turn, 53.1, [Math.round(((Math.asin(0.6) * 180) / Math.PI) * 10) / 10]);
-  assert.equal(Math.round(((Math.asin(0.6) * 180) / Math.PI) * 10) / 10, 36.9);
+  assert.equal(Math.round(angle * 10) / 10, 36.9);
+  expectNumber(turn, 36.9, [Math.round(((Math.asin(0.8) * 180) / Math.PI) * 10) / 10]);
+  assert.equal(Math.round(((Math.asin(0.8) * 180) / Math.PI) * 10) / 10, 53.1);
   assert.ok(sameMatrix(theMatrixOf(turn), rotation(angle)));
-  // A squared, for A = reflection in y = x
+  // A squared, for A = (1, 2; 0, -1): it is the identity
   const A = namedIn(find('Work out {m:A^2}.').text).A;
-  assert.ok(sameMatrix(A, reflectionIn(45)));
+  assert.ok(sameMatrix(A, [[1, 2], [0, -1]]));
   expectMatrix(find('Work out {m:A^2}.'), mul(A, A), [A.map((row) => row.map((x) => x * x))]);
-  assert.ok(sameMatrix(mul(reflectionIn(0), reflectionIn(0)), identity(2)));
+  assert.ok(sameMatrix(mul(A, A), identity(2)), 'doing A twice puts every point back');
+  // the two stretches parallel to the y-axis: one undoes the other; they differ; the first done twice multiplies y by 9
+  assert.ok(sameMatrix(mul(stretchY(3), stretchY(1 / 3)), identity(2)));
+  assert.ok(!sameMatrix(stretchY(3), stretchY(1 / 3)));
+  assert.ok(sameMatrix(mul(stretchY(3), stretchY(3)), stretchY(9)) && !sameMatrix(mul(stretchY(1 / 3), stretchY(1 / 3)), identity(2)));
   // the worked examples: -3 times the identity, and 3 times the quarter turn
   assert.ok(sameMatrix(enlargement(-3), [[-3, 0], [0, -3]]));
   assert.ok(sameMatrix(scaleBy(3, rotation(90)), [[0, -3], [3, 0]]));
@@ -330,9 +344,10 @@ test('lesson 6: what each matrix in the multiple-choice questions is', () => {
   const matrices = [...rotationQuestion.block.matchAll(/<li data-(?:correct|why="[^"]*")>\{m:mat\(([^)]*)\)\}<\/li>/g)].map((found) => found[1].split(';').map((row) => row.split(',').map(Number)));
   assert.ok(sameMatrix(matrices[0], rotation(90)) && sameMatrix(matrices[1], reflectionIn(45)) && sameMatrix(matrices[2], enlargement(2)));
   assert.ok(sameMatrix(rotation(180), [[-1, 0], [0, -1]]));
-  // mat(-1, 0; 0, -1): the reflection in y = -x has zeros on the diagonal; the reflection in the x-axis changes only y
-  assert.deepEqual([reflectionIn(135)[0][0], reflectionIn(135)[1][1]], [0, 0]);
-  assert.ok(sameMatrix(mul(reflectionIn(0), point(3, 4)), point(3, -4)));
+  // mat(0, 2; 2, 0): the reflection in y = -x has -1 off the diagonal; a stretch keeps i on the x-axis, but this sends it to (0, 2)
+  assert.deepEqual([reflectionIn(135)[0][1], reflectionIn(135)[1][0]], [-1, -1]);
+  assert.ok(sameMatrix(mul([[0, 2], [2, 0]], point(1, 0)), point(0, 2)));
+  assert.ok(sameMatrix(mul(then(stretchX(2), stretchY(2)), point(1, 0)), point(2, 0)));
   // mat(0, -5; 5, 0): i goes up, so the quarter turn is anticlockwise
   assert.ok(sameMatrix(mul([[0, -5], [5, 0]], point(1, 0)), point(0, 5)));
   // the reflection in y = x has no minus sign; the reflection in the y-axis has a different matrix
@@ -372,15 +387,23 @@ test('lesson 2 and 3: the claims in the multiple-choice questions about reflecti
   assert.match(reflect, /data-points="0,1 0,3 1,3"/);
   // the matrix (0, 1; -1, 0): i goes to (0, -1), straight down
   assert.ok(sameMatrix(mul([[0, 1], [-1, 0]], point(1, 0)), point(0, -1)));
+  // which transformation has the matrix (1/2, sqrt(3)/2; -sqrt(3)/2, 1/2): the turn through 60 degrees clockwise, not 60 anticlockwise or 30 clockwise
+  const sixtyClockwise = [[1 / 2, Math.sqrt(3) / 2], [-Math.sqrt(3) / 2, 1 / 2]];
+  assert.ok(sameMatrix(sixtyClockwise, rotation(-60)) && !sameMatrix(sixtyClockwise, rotation(60)) && !sameMatrix(sixtyClockwise, rotation(-30)));
+  assert.ok(mul(sixtyClockwise, point(1, 0))[1][0] < 0, 'i goes below the x-axis');
+  const whichTurn = find('Which transformation has matrix {m:mat(frac(1, 2), frac(sqrt(3), 2); -frac(sqrt(3), 2), frac(1, 2))}?');
+  assert.match(/<li data-correct>([^<]*)<\/li>/.exec(whichTurn.block)[1], /60 degrees clockwise/);
 });
 
 test('lesson 7: three dimensions', () => {
   expectMatrix(find('matrix of the reflection in the plane {m:z=0}.'), reflectionInPlane(2), [rotationAbout(Z_AXIS, 180)]);
   expectMatrix(find('Write down the matrix of the reflection in the plane {m:x=0}.'), reflectionInPlane(0), [rotationAbout(X_AXIS, 180)]);
   expectMatrix(find('Find the image of the point {m:(2, -1, 4)} under the reflection in the plane {m:y=0}.'), mul(reflectionInPlane(1), point(2, -1, 4)), [mul(reflectionInPlane(0), point(2, -1, 4))]);
-  expectMatrix(find('rotation through {m:90deg} about the z-axis, in the direction where i turns towards j.'), rotationAbout(Z_AXIS, 90), [rotationAbout(Z_AXIS, -90)]);
-  expectMatrix(find('rotation through {m:180deg} about the x-axis.'), rotationAbout(X_AXIS, 180), [scaleBy(-1, identity(3))]);
-  expectMatrix(find('rotation through {m:90deg} about the x-axis, in the direction where j turns towards k.'), rotationAbout(X_AXIS, 90), [rotationAbout(X_AXIS, -90)]);
+  expectMatrix(find('rotation through {m:90deg} about the z-axis, in the direction where j turns towards i.'), rotationAbout(Z_AXIS, -90), [rotationAbout(Z_AXIS, 90)]);
+  assert.ok(sameMatrix(mul(rotationAbout(Z_AXIS, -90), point(0, 1, 0)), point(1, 0, 0)), 'j turns towards i');
+  expectMatrix(find('rotation through {m:180deg} about the y-axis.'), rotationAbout(Y_AXIS, 180), [scaleBy(-1, identity(3))]);
+  expectMatrix(find('rotation through {m:90deg} about the x-axis, in the direction where k turns towards j.'), rotationAbout(X_AXIS, -90), [rotationAbout(X_AXIS, 90)]);
+  assert.ok(sameMatrix(mul(rotationAbout(X_AXIS, -90), point(0, 0, 1)), point(0, 1, 0)), 'k turns towards j');
   const aboutY = find('rotation through {m:90deg} about the y-axis, in the direction where k turns towards i, has matrix');
   const printed = theMatrixOf(aboutY);
   assert.ok(sameMatrix(printed, rotationAbout(Y_AXIS, 90)), 'the matrix printed in the question is the rotation about the y-axis');
@@ -398,14 +421,15 @@ test('lesson 7: three dimensions', () => {
   // the axis a matrix fixes, and the claims about the other two columns
   const axisQuestion = find('is a rotation. About which axis?');
   const M = theMatrixOf(axisQuestion);
-  assert.ok(sameMatrix(M, rotationAbout(Z_AXIS, 90)));
-  assert.ok(sameMatrix(mul(M, point(0, 0, 1)), point(0, 0, 1)), 'the z-axis stays');
-  assert.ok(sameMatrix(mul(M, point(1, 0, 0)), point(0, 1, 0)) && sameMatrix(mul(M, point(0, 1, 0)), point(-1, 0, 0)));
-  // Z followed by X
-  const successive = find('Find the single matrix for Z followed by X.');
-  const { Z, X } = namedIn(successive.text);
-  assert.ok(sameMatrix(Z, rotationAbout(Z_AXIS, 90)) && sameMatrix(X, rotationAbout(X_AXIS, 90)));
-  expectMatrix(successive, then(Z, X), [then(X, Z)]);
+  assert.ok(sameMatrix(M, rotationAbout(Y_AXIS, -90)));
+  assert.ok(sameMatrix(mul(M, point(0, 1, 0)), point(0, 1, 0)), 'the y-axis stays');
+  assert.ok(sameMatrix(mul(M, point(1, 0, 0)), point(0, 0, 1)) && sameMatrix(mul(M, point(0, 0, 1)), point(-1, 0, 0)));
+  // the reflection in the plane z = 0 followed by the quarter turn about the x-axis
+  const successive = find('Find the single matrix for the reflection in the plane {m:z=0} followed by the rotation');
+  const { H, X } = namedIn(successive.block);
+  assert.ok(sameMatrix(H, reflectionInPlane(2)) && sameMatrix(X, rotationAbout(X_AXIS, 90)), 'the hint gives the two matrices the question names');
+  expectMatrix(successive, then(H, X), [then(X, H)]);
+  assert.ok(sameMatrix(mul(then(H, X), point(0, 0, 1)), point(0, 1, 0)), 'the check with k in the solution');
   // the worked examples
   assert.ok(sameMatrix(mul(reflectionInPlane(2), point(2, -1, 4)), point(2, -1, -4)));
   assert.ok(sameMatrix(mul(rotationAbout(Z_AXIS, 90), point(2, -1, 4)), point(1, 2, 4)));
@@ -416,21 +440,21 @@ test('lesson 7: three dimensions', () => {
 });
 
 test('lesson 8: moving shapes and finding unknown entries', () => {
-  const rotated = find('Work out its image under the rotation through {m:90deg} anticlockwise, with matrix');
+  const rotated = find('Work out its image under the rotation through {m:90deg} anticlockwise about the origin, as one matrix.');
   const triangle = matsIn(rotated.text)[0];
-  assert.ok(sameMatrix(matsIn(rotated.text)[1], rotation(90)), 'the matrix printed in the question is the quarter turn');
+  assert.ok(matsIn(rotated.block).some((matrix) => sameMatrix(matrix, rotation(90))), 'the hint gives the quarter turn');
   expectMatrix(rotated, mul(rotation(90), triangle), [mul(rotation(-90), triangle)]);
   const stretched = find('Work out its image under the stretch parallel to the y-axis with scale factor 2.');
   expectMatrix(stretched, mul(stretchY(2), theMatrixOf(stretched)), [mul(stretchX(2), theMatrixOf(stretched))]);
   const square = find('Work out its image under the reflection in the line {m:y=-x}');
-  assert.ok(sameMatrix(matsIn(square.text)[1], reflectionIn(135)), 'the matrix printed in the question is the reflection');
+  assert.ok(matsIn(square.block).some((matrix) => sameMatrix(matrix, reflectionIn(135))), 'the hint gives the reflection');
   expectMatrix(square, mul(reflectionIn(135), theMatrixOf(square)), [mul(reflectionIn(45), theMatrixOf(square))]);
-  // a and b: M = (a, 1; b, 2) sends (1, 1) to (5, 4)
+  // a and b: M = (a, 2; b, 3) sends (1, 1) to (7, 4)
   const found = [];
-  for (let a = -10; a <= 10; a += 1) for (let b = -10; b <= 10; b += 1) if (sameMatrix(mul([[a, 1], [b, 2]], point(1, 1)), point(5, 4))) found.push([a, b]);
-  assert.deepEqual(found, [[4, 2]]);
-  expectNumber(find('sends the point {m:(1, 1)} to the point {m:(5, 4)}. Find {m:a}'), 4, [5]);
-  expectNumber(find('sends the point {m:(1, 1)} to the point {m:(5, 4)}. Find {m:b}'), 2, [4]);
+  for (let a = -10; a <= 10; a += 1) for (let b = -10; b <= 10; b += 1) if (sameMatrix(mul([[a, 2], [b, 3]], point(1, 1)), point(7, 4))) found.push([a, b]);
+  assert.deepEqual(found, [[5, 1]]);
+  expectNumber(find('sends the point {m:(1, 1)} to the point {m:(7, 4)}. Find {m:a}'), 5, [7]);
+  expectNumber(find('sends the point {m:(1, 1)} to the point {m:(7, 4)}. Find {m:b}'), 1, [4]);
   // k: (2, k; 1, 3) sends (1, 2) to (8, 7)
   const kValues = Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => sameMatrix(mul([[2, k], [1, 3]], point(1, 2)), point(8, 7)));
   assert.deepEqual(kValues, [3]);
@@ -457,11 +481,12 @@ test('flip it, mixed review: every answer is worked out again', () => {
   // a stretch parallel to the x-axis sends (4, 7) to (10, 7)
   expectNumber(find('sends the point {m:(4, 7)} to the point {m:(10, 7)}'), 10 / 4, [10 - 4, 4 / 10]);
   assert.ok(sameMatrix(mul(stretchX(10 / 4), point(4, 7)), point(10, 7)));
-  // the point sent to (-3, 2) by the reflection in y = x
-  const start = [2, -3];
-  assert.ok(sameMatrix(mul(reflectionIn(45), asColumn(start)), point(-3, 2)));
-  expectMatrix(find('Which point is sent to {m:(-3, 2)}'), asColumn(start), [point(-3, 2), point(3, -2)]);
-  for (const slip of [point(-3, 2), point(3, -2)]) assert.ok(!sameMatrix(mul(reflectionIn(45), slip), point(-3, 2)), 'a slip is not a point sent to (-3, 2)');
+  // the point sent to (4, -1) by the reflection in y = -x
+  const start = [1, -4];
+  assert.ok(sameMatrix(mul(reflectionIn(135), asColumn(start)), point(4, -1)));
+  expectMatrix(find('Which point is sent to {m:(4, -1)}'), asColumn(start), [point(4, -1), point(-1, 4)]);
+  for (const slip of [point(4, -1), point(-1, 4)]) assert.ok(!sameMatrix(mul(reflectionIn(135), slip), point(4, -1)), 'a slip is not a point sent to (4, -1)');
+  assert.ok(sameMatrix(mul(reflectionIn(45), point(4, -1)), point(-1, 4)), 'the second slip is the swap of the reflection in y = x');
   // the angle whose first column is (0, 1)
   const angles = Array.from({ length: 361 }, (_, i) => i).filter((degrees) => sameMatrix(mul(rotation(degrees), point(1, 0)), point(0, 1)));
   assert.deepEqual(angles, [90]);
@@ -487,29 +512,33 @@ test('flip it, mixed review: every answer is worked out again', () => {
 });
 
 test('flip it and spot the mistake: the claims in the multiple-choice questions', () => {
-  // (3, 1) to (1, 3) and (2, 5) to (5, 2)
-  for (const [from, to] of [[[3, 1], [1, 3]], [[2, 5], [5, 2]]]) assert.deepEqual(mul(reflectionIn(45), asColumn(from)).flat(), to);
-  assert.deepEqual(mul(rotation(90), point(3, 1)).flat(), [-1, 3]);
-  assert.deepEqual(mul(reflectionIn(0), point(3, 1)).flat(), [3, -1]);
-  // the reflection in the x-axis second, a half turn overall: the first is the reflection in the y-axis
+  // (4, 1) to (-1, 4) and (2, 3) to (-3, 2): the quarter turn anticlockwise, and not the other two
+  for (const [from, to] of [[[4, 1], [-1, 4]], [[2, 3], [-3, 2]]]) assert.deepEqual(mul(rotation(90), asColumn(from)).flat(), to);
+  assert.deepEqual(mul(reflectionIn(45), point(4, 1)).flat(), [1, 4]);
+  assert.deepEqual(mul(rotation(-90), point(4, 1)).flat(), [1, -4]);
+  // the reflection in the y-axis second, a half turn overall: the first is the reflection in the x-axis
   const candidates = { x: reflectionIn(0), y: reflectionIn(90), diagonal: reflectionIn(45) };
-  const works = Object.entries(candidates).filter(([, first]) => sameMatrix(then(first, reflectionIn(0)), rotation(180))).map(([name]) => name);
-  assert.deepEqual(works, ['y']);
-  assert.ok(sameMatrix(then(candidates.x, reflectionIn(0)), identity(2)));
-  assert.ok(sameMatrix(then(candidates.diagonal, reflectionIn(0)), rotation(-90)));
-  // Ana: her matrix sends i to (0, -1); the right matrix is the quarter turn
-  assert.deepEqual(mul([[0, 1], [-1, 0]], point(1, 0)).flat(), [0, -1]);
-  assert.deepEqual(mul(rotation(90), point(1, 0)).flat(), [0, 1]);
-  assert.ok(sameMatrix([[0, 1], [-1, 0]], rotation(-90)));
+  const works = Object.entries(candidates).filter(([, first]) => sameMatrix(then(first, reflectionIn(90)), rotation(180))).map(([name]) => name);
+  assert.deepEqual(works, ['x']);
+  assert.ok(sameMatrix(then(candidates.y, reflectionIn(90)), identity(2)));
+  assert.ok(sameMatrix(then(candidates.diagonal, reflectionIn(90)), rotation(90)));
+  // Ana: her matrix sends i to (0, -2); the right matrix has the images (0, 2) and (-2, 0) as columns
+  const turnAndDouble = then(rotation(90), enlargement(2));
+  assert.deepEqual(mul([[0, 2], [-2, 0]], point(1, 0)).flat(), [0, -2]);
+  assert.deepEqual(mul(turnAndDouble, point(1, 0)).flat(), [0, 2]);
+  assert.deepEqual(mul(turnAndDouble, point(0, 1)).flat(), [-2, 0]);
+  assert.ok(sameMatrix([[0, -2], [2, 0]], turnAndDouble));
   // Ben: i is on the x-axis, so it stays; (-1, 0; 0, 1) is the reflection in the y-axis
   assert.ok(sameMatrix(mul(reflectionIn(0), point(1, 0)), point(1, 0)));
   assert.ok(sameMatrix([[-1, 0], [0, 1]], reflectionIn(90)));
-  // Cara: RX against XR, and where i goes
+  // Cara: RS against SR, and where j goes
   const R = rotation(90);
-  const X = reflectionIn(0);
-  assert.ok(sameMatrix(mul(R, X), [[0, 1], [1, 0]]) && sameMatrix(mul(X, R), [[0, -1], [-1, 0]]));
-  assert.deepEqual(mul(X, mul(R, point(1, 0))).flat(), [0, -1]);
-  assert.deepEqual(mul(mul(R, X), point(1, 0)).flat(), [0, 1]);
+  const S = stretchX(2);
+  assert.ok(sameMatrix(mul(R, S), [[0, -1], [2, 0]]) && sameMatrix(mul(S, R), [[0, -2], [1, 0]]));
+  assert.ok(sameMatrix(mul(S, R), then(R, S)), 'the rotation first, so SR');
+  assert.deepEqual(mul(R, point(0, 1)).flat(), [-1, 0]);
+  assert.deepEqual(mul(S, mul(R, point(0, 1))).flat(), [-2, 0]);
+  assert.deepEqual(mul(mul(R, S), point(0, 1)).flat(), [-1, 0]);
   // Dev: scale factor -2 sends j to (0, -2)
   assert.deepEqual(mul(enlargement(-2), point(0, 1)).flat(), [0, -2]);
   assert.deepEqual(mul([[-2, 0], [0, 1]], point(0, 1)).flat(), [0, 1]);
@@ -517,9 +546,10 @@ test('flip it and spot the mistake: the claims in the multiple-choice questions'
   assert.deepEqual(mul(stretchY(3), point(2, 1)).flat(), [2, 3]);
   assert.deepEqual(mul(stretchX(3), point(2, 1)).flat(), [6, 1]);
   assert.deepEqual(mul(enlargement(3), point(2, 1)).flat(), [6, 3]);
-  // Finn: his matrix is the rotation about the z-axis, and its third column stays put
-  const finn = [[0, -1, 0], [1, 0, 0], [0, 0, 1]];
-  assert.ok(sameMatrix(finn, rotationAbout(Z_AXIS, 90)));
+  // Finn: his matrix is the rotation about the y-axis, and its second column stays put
+  const finn = [[0, 0, 1], [0, 1, 0], [-1, 0, 0]];
+  assert.ok(sameMatrix(finn, rotationAbout(Y_AXIS, 90)));
+  assert.ok(sameMatrix(mul(finn, point(0, 1, 0)), point(0, 1, 0)));
   assert.ok(sameMatrix(rotationAbout(X_AXIS, 90), [[1, 0, 0], [0, 0, -1], [0, 1, 0]]));
   // the flip-it worked example: a half turn after a reflection in the y-axis, and the point swapping back
   assert.ok(sameMatrix(mul(reflectionIn(0), reflectionIn(90)), rotation(180)));
@@ -547,14 +577,16 @@ test('the exam parts: every answer is worked out again, and every slip is what i
   assert.ok(sameMatrix(then(rotation(90), reflectionIn(45)), reflectionIn(0)));
   const triangle = part('Work out {m:MP}.');
   const [corners, stretchMatrix] = matsIn(triangle.text);
-  assert.ok(sameMatrix(stretchMatrix, stretchX(3)));
-  expectMatrix(triangle, mul(stretchX(3), corners), [mul(stretchY(3), corners)]);
+  assert.ok(sameMatrix(stretchMatrix, stretchY(2)));
+  expectMatrix(triangle, mul(stretchY(2), corners), [mul(stretchX(2), corners)]);
   expectMatrix(part('reflection in the plane {m:y=0}.'), reflectionInPlane(1), [reflectionInPlane(0)]);
   expectMatrix(part('rotation through {m:90deg} about the y-axis, in the direction where k turns towards i.'), rotationAbout(Y_AXIS, 90), [rotationAbout(Y_AXIS, -90)]);
-  const threeD = part('Find the single matrix for Z followed by F.');
-  const { Z, F } = namedIn(threeD.text);
-  assert.ok(sameMatrix(Z, rotationAbout(Z_AXIS, 90)) && sameMatrix(F, reflectionInPlane(0)));
-  expectMatrix(threeD, then(Z, F), [then(F, Z)]);
+  const threeD = part('Find the single matrix for Y followed by F.');
+  const { F } = namedIn(threeD.text);
+  const Y = rotationAbout(Y_AXIS, 90);
+  assert.ok(sameMatrix(F, reflectionInPlane(0)));
+  assert.ok(matsIn(threeD.block).some((matrix) => sameMatrix(matrix, Y)), 'the solution uses the rotation of part (b)');
+  expectMatrix(threeD, then(Y, F), [then(F, Y)]);
   // k, a and T
   const kValues = Array.from({ length: 41 }, (_, i) => i - 20).filter((k) => sameMatrix(mul([[2, k], [-1, 4]], point(3, 1)), point(10, 1)));
   assert.deepEqual(kValues, [4]);
@@ -691,6 +723,7 @@ test('every equation of numbers or matrices written anywhere on the page is true
 test('the two values that need an inverse trig function are right', () => {
   assert.equal(((Math.acos(0.6) * 180) / Math.PI).toFixed(2), '53.13');
   assert.equal(((Math.asin(0.8) * 180) / Math.PI).toFixed(2), '53.13');
+  assert.equal(((Math.acos(0.8) * 180) / Math.PI).toFixed(2), '36.87');
   assert.ok(near(0.6 ** 2 + 0.8 ** 2, 1));
 });
 
@@ -741,12 +774,15 @@ test('the matrix keys are readable, the right size, within the box limit, and no
 });
 
 test('the surd and decimal forms of a rotation matrix are accepted, and so is an equal fraction (2/4 for 1/2); wrong signs are not', () => {
-  const sixty = find('rotation through {m:60deg} anticlockwise about the origin.');
-  assert.ok(matches('1/2, -sqrt(3)/2 | sqrt(3)/2, 1/2', sixty.keys, 'matrix'));
-  assert.ok(matches('0.5, -sqrt(3)/2 | sqrt(3)/2, 0.5', sixty.keys, 'matrix'));
-  assert.ok(!matches('1/2, sqrt(3)/2 | -sqrt(3)/2, 1/2', sixty.keys, 'matrix'));
-  assert.ok(matches('1/2, -sqrt(3)/2 | sqrt(3)/2, 2/4', sixty.keys, 'matrix'));
-  assert.ok(!matches('0.5, -sqrt(3)/2 | sqrt(3)/2, 0.51', sixty.keys, 'matrix'));
+  const thirty = find('rotation through {m:30deg} clockwise about the origin.');
+  assert.ok(matches('sqrt(3)/2, 1/2 | -1/2, sqrt(3)/2', thirty.keys, 'matrix'));
+  assert.ok(matches('sqrt(3)/2, 0.5 | -0.5, sqrt(3)/2', thirty.keys, 'matrix'));
+  assert.ok(!matches('sqrt(3)/2, -1/2 | 1/2, sqrt(3)/2', thirty.keys, 'matrix'));
+  assert.ok(matches('sqrt(3)/2, 2/4 | -1/2, sqrt(3)/2', thirty.keys, 'matrix'));
+  assert.ok(!matches('sqrt(3)/2, 0.51 | -0.5, sqrt(3)/2', thirty.keys, 'matrix'));
+  const clockwise45 = find('rotation through {m:45deg} clockwise about the origin.');
+  assert.ok(matches('1/sqrt(2), 1/sqrt(2) | -1/sqrt(2), 1/sqrt(2)', clockwise45.keys, 'matrix'));
+  assert.ok(!matches('sqrt(2)/2, -sqrt(2)/2 | sqrt(2)/2, sqrt(2)/2', clockwise45.keys, 'matrix'));
   const fortyFive = find('rotation through {m:45deg} anticlockwise about the origin.');
   assert.ok(matches('1/sqrt(2), -1/sqrt(2) | 1/sqrt(2), 1/sqrt(2)', fortyFive.keys, 'matrix'));
   assert.ok(matches('sqrt(2)/2, -sqrt(2)/2 | sqrt(2)/2, sqrt(2)/2', fortyFive.keys, 'matrix'));

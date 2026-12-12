@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Matrices &middot; Part 1</span>
       <h1>Solving equations with matrices</h1>
-      <p class="lead">Two or three equations with two or three unknowns can be written as one matrix equation, and the inverse matrix solves it in one step. If {m:A x=b}, then {m:x=A^(-1) b}. This page shows you how to write the equations as a matrix equation, how to solve them with the inverse (for two equations and for three), and what it means when the matrix has no inverse: the equations then have no solution at all, or infinitely many.</p>
+      <p class="lead">Two or three equations with two or three unknowns can be written as one matrix equation, and the inverse matrix solves it in one step. If {m:A}<b>x</b> = <b>c</b>, then <b>x</b> = {m:A^(-1)}<b>c</b>. This page shows you how to write the equations as a matrix equation, how to solve them with the inverse (for two equations and for three), and what it means when the matrix has no inverse: the equations then have no solution at all, or infinitely many.</p>
       <p class="where-use"><b>Where you will use this:</b> in the next topics on lines and planes in three dimensions, and in three planes, where a matrix with no inverse tells you how three planes meet. It also feeds eigenvalues, where you ask when a matrix equation has a solution other than zero.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -82,7 +82,8 @@
     <h2>1. From equations to a matrix equation</h2>
     <p>Two equations can be packed into one matrix equation. Take {m:2x+3y=7} and {m:x-y=1}. Put the numbers in front of {m:x} and {m:y} into a matrix, the unknowns into a column, and the right-hand sides into another column:</p>
     <p>{m:mat(2, 3; 1, -1)mat(x; y)=mat(7; 1)}.</p>
-    <p>Multiply out the left-hand side and you get a column with {m:2x+3y} on top and {m:x-y} underneath. The equation says that column equals {m:mat(7; 1)}, which is exactly the two original equations. This is written {m:A x=b}. {m:A} is the <b>matrix of coefficients</b>, {m:x} is the column of unknowns and {m:b} is the column of right-hand sides.</p>
+    <p>Multiply out the left-hand side and you get a column with {m:2x+3y} on top and {m:x-y} underneath. The equation says that column equals {m:mat(7; 1)}, which is exactly the two original equations. This is written {m:A}<b>x</b> = <b>c</b> for short. {m:A} is the <b>matrix of coefficients</b>. <b>x</b> is the whole column of unknowns, {m:mat(x; y)}, and <b>c</b> is the column of right-hand sides, here {m:mat(7; 1)}.</p>
+    <p>In print a column is named with a bold small letter, so the bold <b>x</b> is the whole column and the plain {m:x} is the single unknown at its top. By hand, underline a column letter instead.</p>
     <p>Three things to get right every time:</p>
     <ul class="tick">
       <li><b>One row for each equation, and one column for each unknown.</b> The unknowns stay in the same order in every row, with {m:x} in the first column.</li>
@@ -90,7 +91,7 @@
       <li><b>Unknowns on the left and numbers on the right.</b> Rearrange first. The equation {m:y=2x-1} becomes {m:-2x+y=-1}.</li>
     </ul>
     <div class="key">
-      <p><b>Key idea:</b> {m:A x=b} has one row of {m:A} for each equation, one column of {m:A} for each unknown, and the right-hand sides in {m:b}. Rearrange so that the unknowns are on the left, and write 0 for a missing unknown.</p>
+      <p><b>Key idea:</b> {m:A}<b>x</b> = <b>c</b> has one row of {m:A} for each equation, one column of {m:A} for each unknown, and the right-hand sides in <b>c</b>. Rearrange so that the unknowns are on the left, and write 0 for a missing unknown.</p>
     </div>
 
     <div class="worked">
@@ -104,7 +105,7 @@
     <div class="worked">
       <h3>Worked example: rearranging, and a missing unknown</h3>
       <p>Write {m:y=2x-1} and {m:x+3y=7} as a matrix equation. Then write {m:x+2y=3} and {m:y=5} as one.</p>
-      <ol class="steps"><li>{m:y=2x-1} is {m:-2x+y=-1}, after moving {m:2x} to the left. The second equation is already in order. So {m:A=mat(-2, 1; 1, 3)} and {m:b=mat(-1; 7)}.</li><li>In {m:y=5} there is no {m:x}, so its coefficient is 0: {m:0x+1y=5}. So {m:A=mat(1, 2; 0, 1)} and {m:b=mat(3; 5)}.</li></ol>
+      <ol class="steps"><li>{m:y=2x-1} is {m:-2x+y=-1}, after moving {m:2x} to the left. The second equation is already in order. So {m:A=mat(-2, 1; 1, 3)} and <b>c</b> = {m:mat(-1; 7)}.</li><li>In {m:y=5} there is no {m:x}, so its coefficient is 0: {m:0x+1y=5}. So {m:A=mat(1, 2; 0, 1)} and <b>c</b> = {m:mat(3; 5)}.</li></ol>
       <p>{m:mat(-2, 1; 1, 3)mat(x; y)=mat(-1; 7)} and {m:mat(1, 2; 0, 1)mat(x; y)=mat(3; 5)}.</p>
     </div>
 
@@ -131,7 +132,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: writing a matrix equation</h2>
     <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">The equations {m:2y+x=5} and {m:3x-y=4} are written as {m:A mat(x; y)=b}, with {m:x} in the first column of {m:A} and {m:y} in the second. Find the top left entry of {m:A}. Type only the number.</p>
+      <p class="qtext">The equations {m:2y+x=5} and {m:3x-y=4} are written as {m:A mat(x; y)} = <b>c</b>, with {m:x} in the first column of {m:A} and {m:y} in the second. Find the top left entry of {m:A}. Type only the number.</p>
       <ol class="ladder"><li>Each column of {m:A} belongs to one unknown. The first column is for {m:x}.</li><li>In {m:2y+x=5} the number in front of {m:x} is 1, because {m:x} means {m:1x}.</li></ol>
       <ul class="wrong">
         <li data-if="2">That is the coefficient of {m:y}, the first number you meet in the equation. The top left entry belongs to {m:x}, which has coefficient 1.</li>
@@ -152,22 +153,22 @@
     </div>
 
     <div class="q" data-answers="3, 2 | 1, -4" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">Write {m:3x+2y=5} and {m:x-4y=9} as {m:A mat(x; y)=b}. Type {m:A} in the grid.</p>
+      <p class="qtext">Write {m:3x+2y=5} and {m:x-4y=9} as {m:A mat(x; y)} = <b>c</b>. Type {m:A} in the grid.</p>
       <ol class="ladder"><li>Row 1 is the first equation and row 2 is the second.</li><li>The first column holds the coefficients of {m:x}.</li></ol>
       <ul class="wrong">
         <li data-if="3, 1 | 2, -4">You wrote the columns as rows. Each row of {m:A} is one equation: row 1 is the numbers of the first equation.</li>
         <li data-if="3, 2 | 1, 4">You lost the minus sign of {m:-4y}. Its coefficient is {m:-4}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(3, 2; 1, -4)} and {m:b=mat(5; 9)}.</p></div>
+      <div class="solution"><p>{m:A=mat(3, 2; 1, -4)} and <b>c</b> = {m:mat(5; 9)}.</p></div>
     </div>
 
     <div class="q" data-answers="6 | 3" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">Write {m:x+2y=6} and {m:5x-y=3} as {m:A mat(x; y)=b}. Type {m:b}, the column of right-hand sides, in the grid.</p>
-      <ol class="ladder"><li>{m:b} holds the numbers on the right of the equals signs.</li><li>The first equation ends in {m:6}.</li></ol>
+      <p class="qtext">Write {m:x+2y=6} and {m:5x-y=3} as {m:A mat(x; y)} = <b>c</b>. Type <b>c</b>, the column of right-hand sides, in the grid.</p>
+      <ol class="ladder"><li><b>c</b> holds the numbers on the right of the equals signs.</li><li>The first equation ends in {m:6}.</li></ol>
       <ul class="wrong">
         <li data-if="3 | 6">You wrote the right-hand sides in the wrong order. The first equation gives the top entry.</li>
       </ul>
-      <div class="solution"><p>{m:b=mat(6; 3)}.</p></div>
+      <div class="solution"><p><b>c</b> = {m:mat(6; 3)}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -182,26 +183,26 @@
     </div>
 
     <div class="q" data-answers="-2, 1 | 3, 1" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">Rearrange {m:y=2x-1} and {m:3x+y=9} so that the unknowns are on the left, then write them as {m:A mat(x; y)=b}. Type {m:A} in the grid.</p>
+      <p class="qtext">Rearrange {m:y=2x-1} and {m:3x+y=9} so that the unknowns are on the left, then write them as {m:A mat(x; y)} = <b>c</b>. Type {m:A} in the grid.</p>
       <ol class="ladder"><li>Move the {m:2x} to the left side of the first equation.</li><li>{m:y=2x-1} becomes {m:-2x+y=-1}.</li></ol>
       <ul class="wrong">
         <li data-if="2, 1 | 3, 1">You did not change the sign of {m:2x} when you moved it to the left. {m:y=2x-1} becomes {m:-2x+y=-1}.</li>
         <li data-if="1, -2 | 1, 3">You put the {m:y} column first. Keep {m:x} in the first column of every row.</li>
       </ul>
-      <div class="solution"><p>{m:y=2x-1} is {m:-2x+y=-1}. So {m:A=mat(-2, 1; 3, 1)} and {m:b=mat(-1; 9)}.</p></div>
+      <div class="solution"><p>{m:y=2x-1} is {m:-2x+y=-1}. So {m:A=mat(-2, 1; 3, 1)} and <b>c</b> = {m:mat(-1; 9)}.</p></div>
     </div>
 
-    <div class="q" data-answers="1, 2 | 0, 1" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">Write {m:x+2y=3} and {m:y=5} as {m:A mat(x; y)=b}. Type {m:A} in the grid.</p>
+    <div class="q" data-answers="2, 1 | 0, 1" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Write {m:2x+y=4} and {m:y=3} as {m:A mat(x; y)} = <b>c</b>. Type {m:A} in the grid.</p>
       <ol class="ladder"><li>The second equation has no {m:x}.</li><li>A missing unknown has coefficient 0.</li></ol>
       <ul class="wrong">
-        <li data-if="1, 2 | 1, 1">You gave the missing {m:x} a coefficient of 1. If {m:x} does not appear, its coefficient is 0.</li>
+        <li data-if="2, 1 | 1, 1">You gave the missing {m:x} a coefficient of 1. If {m:x} does not appear, its coefficient is 0.</li>
       </ul>
-      <div class="solution"><p>{m:y=5} is {m:0x+1y=5}, so row 2 is {m:0, 1}. {m:A=mat(1, 2; 0, 1)}.</p></div>
+      <div class="solution"><p>{m:y=3} is {m:0x+1y=3}, so row 2 is {m:0, 1}. {m:A=mat(2, 1; 0, 1)}.</p></div>
     </div>
 
     <div class="q" data-answers="1, 1, 1 | 0, 2, -1 | 1, 0, -3" data-mode="matrix" data-rows="3" data-cols="3">
-      <p class="qtext">Write {m:x+y+z=6}, {m:2y-z=1} and {m:x-3z=-4} as {m:A mat(x; y; z)=b}. Type {m:A} in the grid.</p>
+      <p class="qtext">Write {m:x+y+z=6}, {m:2y-z=1} and {m:x-3z=-4} as {m:A mat(x; y; z)} = <b>c</b>. Type {m:A} in the grid.</p>
       <ol class="ladder"><li>There is no {m:x} in the second equation and no {m:y} in the third.</li><li>Write 0 for each missing unknown.</li></ol>
       <ul class="wrong">
         <li data-if="1, 1, 1 | 1, 2, -1 | 1, 1, -3">You gave each missing unknown a coefficient of 1. A missing unknown has coefficient 0.</li>
@@ -225,17 +226,17 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Solving two equations when the determinant is 1</h2>
-    <p>Now you have {m:A x=b}. To find {m:x} you need to get rid of {m:A}, and you cannot divide by a matrix. The inverse does the job. Multiply <b>both sides on the left</b> by {m:A^(-1)}:</p>
-    <p>{m:A^(-1) A x=A^(-1) b}. Since {m:A^(-1) A=I} and {m:I x=x}, this is {m:x=A^(-1) b}.</p>
-    <p>The side matters. {m:A^(-1)} goes on the left of {m:A x} and so on the left of {m:b}. The product {m:b A^(-1)} is not even defined, because {m:b} is a column and {m:A^(-1)} is a 2 by 2 matrix. In this lesson the determinant is 1, so the inverse needs no division. Lesson 3 does the rest.</p>
+    <p>Now you have {m:A}<b>x</b> = <b>c</b>. To find <b>x</b> you need to get rid of {m:A}, and you cannot divide by a matrix. The inverse does the job. Multiply <b>both sides on the left</b> by {m:A^(-1)}:</p>
+    <p>{m:A^(-1) A}<b>x</b> = {m:A^(-1)}<b>c</b>. Since {m:A^(-1) A=I} and {m:I}<b>x</b> = <b>x</b>, this is <b>x</b> = {m:A^(-1)}<b>c</b>.</p>
+    <p>The side matters. {m:A^(-1)} goes on the left of {m:A}<b>x</b> and so on the left of <b>c</b>. The product <b>c</b>{m:A^(-1)} is not even defined, because <b>c</b> is a column and {m:A^(-1)} is a 2 by 2 matrix. In this lesson the determinant is 1, so the inverse needs no division. Lesson 3 does the rest.</p>
     <div class="key">
-      <p><b>Key idea:</b> If {m:A x=b} and {m:A} has an inverse, then {m:x=A^(-1) b}. Find the determinant, make the inverse, multiply it by the column of right-hand sides, and read off {m:x} and {m:y}. Check in the original equations.</p>
+      <p><b>Key idea:</b> If {m:A}<b>x</b> = <b>c</b> and {m:A} has an inverse, then <b>x</b> = {m:A^(-1)}<b>c</b>. Find the determinant, make the inverse, multiply it by the column of right-hand sides, and read off {m:x} and {m:y}. Check in the original equations.</p>
     </div>
 
     <div class="worked">
       <h3>Worked example: a first solution</h3>
       <p>Solve {m:3x+y=5} and {m:5x+2y=9}.</p>
-      <ol class="steps"><li>In matrix form {m:mat(3, 1; 5, 2)mat(x; y)=mat(5; 9)}. The determinant is {m:dmat(3, 1; 5, 2)=3*2-1*5=6-5=1}.</li><li>{m:A^(-1)=mat(2, -1; -5, 3)}.</li><li>{m:x=A^(-1) b=mat(2, -1; -5, 3)mat(5; 9)=mat(1; 2)}.</li></ol>
+      <ol class="steps"><li>In matrix form {m:mat(3, 1; 5, 2)mat(x; y)=mat(5; 9)}. The determinant is {m:dmat(3, 1; 5, 2)=3*2-1*5=6-5=1}.</li><li>The inverse is {m:mat(3, 1; 5, 2)^(-1)=mat(2, -1; -5, 3)}.</li><li><b>x</b> = {m:A^(-1)}<b>c</b>, so {m:mat(x; y)=mat(2, -1; -5, 3)mat(5; 9)=mat(1; 2)}.</li></ol>
       <p>{m:x=1} and {m:y=2}. Check: {m:3*1+1*2=5} and {m:5*1+2*2=9}.</p>
     </div>
 
@@ -243,7 +244,7 @@
     <div class="worked">
       <h3>Worked example: negative entries</h3>
       <p>Solve {m:2x-3y=11} and {m:-x+2y=-6}.</p>
-      <ol class="steps"><li>In matrix form {m:mat(2, -3; -1, 2)mat(x; y)=mat(11; -6)}. The determinant is {m:dmat(2, -3; -1, 2)=2*2-(-3)*(-1)=4-3=1}.</li><li>{m:A^(-1)=mat(2, 3; 1, 2)}.</li><li>{m:x=A^(-1) b=mat(2, 3; 1, 2)mat(11; -6)=mat(4; -1)}.</li></ol>
+      <ol class="steps"><li>In matrix form {m:mat(2, -3; -1, 2)mat(x; y)=mat(11; -6)}. The determinant is {m:dmat(2, -3; -1, 2)=2*2-(-3)*(-1)=4-3=1}.</li><li>The inverse is {m:mat(2, -3; -1, 2)^(-1)=mat(2, 3; 1, 2)}.</li><li>{m:mat(x; y)=mat(2, 3; 1, 2)mat(11; -6)=mat(4; -1)}.</li></ol>
       <p>{m:x=4} and {m:y=-1}. Check: {m:2*4+(-3)*(-1)=11} and {m:(-1)*4+2*(-1)=-6}.</p>
     </div>
 
@@ -251,7 +252,7 @@
     <div class="worked">
       <h3>Worked example: a matrix with a zero</h3>
       <p>Solve {m:x=2} and {m:5x+y=13}.</p>
-      <ol class="steps"><li>In matrix form {m:mat(1, 0; 5, 1)mat(x; y)=mat(2; 13)}. The determinant is {m:dmat(1, 0; 5, 1)=1*1-0*5=1-0=1}.</li><li>{m:A^(-1)=mat(1, 0; -5, 1)}.</li><li>{m:x=A^(-1) b=mat(1, 0; -5, 1)mat(2; 13)=mat(2; 3)}.</li></ol>
+      <ol class="steps"><li>In matrix form {m:mat(1, 0; 5, 1)mat(x; y)=mat(2; 13)}. The determinant is {m:dmat(1, 0; 5, 1)=1*1-0*5=1-0=1}.</li><li>The inverse is {m:mat(1, 0; 5, 1)^(-1)=mat(1, 0; -5, 1)}.</li><li>{m:mat(x; y)=mat(1, 0; -5, 1)mat(2; 13)=mat(2; 3)}.</li></ol>
       <p>{m:x=2} and {m:y=3}. Check: {m:1*2+0*3=2} and {m:5*2+1*3=13}.</p>
     </div>
 
@@ -271,56 +272,56 @@
     <h2>Check your knowledge: solving with the inverse</h2>
     <div class="q" data-answers="3 | -4" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">Use matrices to solve {m:5x+2y=7} and {m:7x+3y=9}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(5, 2; 7, 3)} is {m:dmat(5, 2; 7, 3)=1}, so {m:A^(-1)=mat(3, -2; -7, 5)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(5, 2; 7, 3)} is {m:dmat(5, 2; 7, 3)=1}, so {m:A^(-1)=mat(3, -2; -7, 5)}.</li></ol>
       <ul class="wrong">
-        <li data-if="53 | 76">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="53 | 76">You multiplied the right-hand column by {m:A} itself. The solution is the inverse of {m:A} times the right-hand column, so use the inverse, not {m:A}.</li>
         <li data-if="39 | 94">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
         <li data-if="-4 | 3">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(5, 2; 7, 3)}, {m:b=mat(7; 9)}. {m:dmat(5, 2; 7, 3)=5*3-2*7=15-14=1}. {m:A^(-1)=mat(3, -2; -7, 5)}. {m:x=A^(-1) b=mat(3, -2; -7, 5)mat(7; 9)=mat(3; -4)}. So {m:x=3} and {m:y=-4}. Check: {m:5*3+2*(-4)=7}, {m:7*3+3*(-4)=9}.</p></div>
+      <div class="solution"><p>{m:A=mat(5, 2; 7, 3)}, <b>c</b> = {m:mat(7; 9)}. {m:dmat(5, 2; 7, 3)=5*3-2*7=15-14=1}. {m:A^(-1)=mat(3, -2; -7, 5)}. {m:mat(x; y)=mat(3, -2; -7, 5)mat(7; 9)=mat(3; -4)}. So {m:x=3} and {m:y=-4}. Check: {m:5*3+2*(-4)=7}, {m:7*3+3*(-4)=9}.</p></div>
     </div>
 
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Use matrices to solve {m:3x+5y=7} and {m:x+2y=2}. Find {m:x}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(3, 5; 1, 2)} is {m:dmat(3, 5; 1, 2)=1}, so {m:A^(-1)=mat(2, -5; -1, 3)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(3, 5; 1, 2)} is {m:dmat(3, 5; 1, 2)=1}, so {m:A^(-1)=mat(2, -5; -1, 3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="31">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="31">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="11">You did not swap the two numbers on the main diagonal of {m:A} when you made the inverse. The inverse swaps them.</li>
         <li data-if="-1">That is the value of another unknown. You were asked for {m:x}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(3, 5; 1, 2)}, {m:b=mat(7; 2)}. {m:dmat(3, 5; 1, 2)=3*2-5*1=6-5=1}. {m:A^(-1)=mat(2, -5; -1, 3)}. {m:x=A^(-1) b=mat(2, -5; -1, 3)mat(7; 2)=mat(4; -1)}. So {m:x=4} and {m:y=-1}. Check: {m:3*4+5*(-1)=7}, {m:1*4+2*(-1)=2}.</p></div>
+      <div class="solution"><p>{m:A=mat(3, 5; 1, 2)}, <b>c</b> = {m:mat(7; 2)}. {m:dmat(3, 5; 1, 2)=3*2-5*1=6-5=1}. {m:A^(-1)=mat(2, -5; -1, 3)}. {m:mat(x; y)=mat(2, -5; -1, 3)mat(7; 2)=mat(4; -1)}. So {m:x=4} and {m:y=-1}. Check: {m:3*4+5*(-1)=7}, {m:1*4+2*(-1)=2}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">The equations are written as {m:A x=b}, and {m:A} has an inverse. Which line gives {m:x}?</p>
+      <p class="qtext">The equations are written as {m:A}<b>x</b> = <b>c</b>, and {m:A} has an inverse. Which line gives <b>x</b>?</p>
       <ul class="options">
-        <li data-correct>{m:x=A^(-1) b}</li>
-        <li data-why="The inverse goes on the left, next to A. Also b is a column, so b times a 2 by 2 matrix is not defined.">{m:x=b A^(-1)}</li>
-        <li data-why="You cannot divide by a matrix. You multiply by its inverse instead.">{m:x=frac(b, A)}</li>
+        <li data-correct><b>x</b> = {m:A^(-1)}<b>c</b></li>
+        <li data-why="The inverse goes on the left, next to A. Also c is a column, so c times a 2 by 2 matrix is not defined."><b>x</b> = <b>c</b>{m:A^(-1)}</li>
+        <li data-why="You cannot divide by a matrix. You multiply by its inverse instead."><b>x</b> = <b>c</b> &divide; {m:A}</li>
       </ul>
-      <ol class="ladder"><li>Which side is {m:A} on in {m:A x}?</li><li>You must multiply both sides by {m:A^(-1)} on that same side.</li></ol>
-      <div class="solution"><p>Multiply both sides on the left by {m:A^(-1)}: {m:A^(-1) A x=A^(-1) b}, so {m:x=A^(-1) b}.</p></div>
+      <ol class="ladder"><li>Which side is {m:A} on in {m:A}<b>x</b>?</li><li>You must multiply both sides by {m:A^(-1)} on that same side.</li></ol>
+      <div class="solution"><p>Multiply both sides on the left by {m:A^(-1)}: {m:A^(-1) A}<b>x</b> = {m:A^(-1)}<b>c</b>, so <b>x</b> = {m:A^(-1)}<b>c</b>.</p></div>
     </div>
 
-    <div class="q" data-answers="-2 | 5" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">Use matrices to solve {m:2x-3y=-19} and {m:-x+2y=12}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(2, -3; -1, 2)} is {m:dmat(2, -3; -1, 2)=1}, so {m:A^(-1)=mat(2, 3; 1, 2)}.</li></ol>
+    <div class="q" data-answers="-1 | 4" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">Use matrices to solve {m:3x-2y=-11} and {m:-4x+3y=16}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(3, -2; -4, 3)} is {m:dmat(3, -2; -4, 3)=1}, so {m:A^(-1)=mat(3, 2; 4, 3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="-74 | 43">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
-        <li data-if="2 | -5">You took the determinant the wrong way round, as {m:-1} in place of {m:1}, so every entry of the solution has the wrong sign.</li>
-        <li data-if="5 | -2">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
+        <li data-if="-65 | 92">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="1 | -4">You took the determinant the wrong way round, as {m:-1} in place of {m:1}, so every entry of the solution has the wrong sign.</li>
+        <li data-if="4 | -1">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(2, -3; -1, 2)}, {m:b=mat(-19; 12)}. {m:dmat(2, -3; -1, 2)=2*2-(-3)*(-1)=4-3=1}. {m:A^(-1)=mat(2, 3; 1, 2)}. {m:x=A^(-1) b=mat(2, 3; 1, 2)mat(-19; 12)=mat(-2; 5)}. So {m:x=-2} and {m:y=5}. Check: {m:2*(-2)+(-3)*5=-19}, {m:(-1)*(-2)+2*5=12}.</p></div>
+      <div class="solution"><p>{m:A=mat(3, -2; -4, 3)}, <b>c</b> = {m:mat(-11; 16)}. {m:dmat(3, -2; -4, 3)=3*3-(-2)*(-4)=9-8=1}. {m:A^(-1)=mat(3, 2; 4, 3)}. {m:mat(x; y)=mat(3, 2; 4, 3)mat(-11; 16)=mat(-1; 4)}. So {m:x=-1} and {m:y=4}. Check: {m:3*(-1)+(-2)*4=-11}, {m:(-4)*(-1)+3*4=16}.</p></div>
     </div>
 
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Use matrices to solve {m:x=2} and {m:5x+y=13}. Find {m:y}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(1, 0; 5, 1)} is {m:dmat(1, 0; 5, 1)=1}, so {m:A^(-1)=mat(1, 0; -5, 1)}.</li></ol>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Use matrices to solve {m:x=3} and {m:4x+y=10}. Find {m:y}. Type only the number.</p>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(1, 0; 4, 1)} is {m:dmat(1, 0; 4, 1)=1}, so {m:A^(-1)=mat(1, 0; -4, 1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="23">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
-        <li data-if="2">That is the value of another unknown. You were asked for {m:y}.</li>
+        <li data-if="22">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="3">That is the value of another unknown. You were asked for {m:y}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(1, 0; 5, 1)}, {m:b=mat(2; 13)}. {m:dmat(1, 0; 5, 1)=1*1-0*5=1-0=1}. {m:A^(-1)=mat(1, 0; -5, 1)}. {m:x=A^(-1) b=mat(1, 0; -5, 1)mat(2; 13)=mat(2; 3)}. So {m:x=2} and {m:y=3}. Check: {m:1*2+0*3=2}, {m:5*2+1*3=13}.</p></div>
+      <div class="solution"><p>{m:A=mat(1, 0; 4, 1)}, <b>c</b> = {m:mat(3; 10)}. {m:dmat(1, 0; 4, 1)=1*1-0*4=1-0=1}. {m:A^(-1)=mat(1, 0; -4, 1)}. {m:mat(x; y)=mat(1, 0; -4, 1)mat(3; 10)=mat(3; -2)}. So {m:x=3} and {m:y=-2}. Check: {m:1*3+0*(-2)=3}, {m:4*3+1*(-2)=10}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -331,28 +332,28 @@
         <li data-why="It fits the first equation, 2*1+5=7, but not the second: 3*1+2*5=13, not 12.">{m:x=1}, {m:y=5}</li>
       </ul>
       <ol class="ladder"><li>Solve with the inverse, or put each option into both equations.</li><li>The matrix of coefficients is {m:mat(2, 1; 3, 2)}, with determinant 1.</li></ol>
-      <div class="solution"><p>{m:A^(-1)=mat(2, -1; -3, 2)}, so {m:x=mat(2, -1; -3, 2)mat(7; 12)=mat(2*7+(-1)*12; (-3)*7+2*12)=mat(2; 3)}. Check: {m:2*2+3=7} and {m:3*2+2*3=12}.</p></div>
+      <div class="solution"><p>{m:A^(-1)=mat(2, -1; -3, 2)}, so {m:mat(x; y)=mat(2, -1; -3, 2)mat(7; 12)=mat(2*7+(-1)*12; (-3)*7+2*12)=mat(2; 3)}. Check: {m:2*2+3=7} and {m:3*2+2*3=12}.</p></div>
     </div>
 
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">The first equation needs rearranging before you use a matrix. Use matrices to solve {m:y=2x-5} and {m:3x-y=9}. Find {m:x}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(-2, 1; 3, -1)} is {m:dmat(-2, 1; 3, -1)=-1}, so {m:A^(-1)=mat(1, 1; 3, 2)}.</li><li>Rearrange {m:y=2x-5} first, to {m:-2x+y=-5}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(-2, 1; 3, -1)} is {m:dmat(-2, 1; 3, -1)=-1}, so {m:A^(-1)=mat(1, 1; 3, 2)}.</li><li>Rearrange {m:y=2x-5} first, to {m:-2x+y=-5}.</li></ol>
       <ul class="wrong">
-        <li data-if="19">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="19">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="-4">You took the determinant the wrong way round, as {m:1} in place of {m:-1}, so every entry of the solution has the wrong sign.</li>
         <li data-if="3">That is the value of another unknown. You were asked for {m:x}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(-2, 1; 3, -1)}, {m:b=mat(-5; 9)}. {m:dmat(-2, 1; 3, -1)=(-2)*(-1)-1*3=2-3=-1}. {m:A^(-1)=mat(1, 1; 3, 2)}. {m:x=A^(-1) b=mat(1, 1; 3, 2)mat(-5; 9)=mat(4; 3)}. So {m:x=4} and {m:y=3}. Check: {m:(-2)*4+1*3=-5}, {m:3*4+(-1)*3=9}.</p></div>
+      <div class="solution"><p>{m:A=mat(-2, 1; 3, -1)}, <b>c</b> = {m:mat(-5; 9)}. {m:dmat(-2, 1; 3, -1)=(-2)*(-1)-1*3=2-3=-1}. {m:A^(-1)=mat(1, 1; 3, 2)}. {m:mat(x; y)=mat(1, 1; 3, 2)mat(-5; 9)=mat(4; 3)}. So {m:x=4} and {m:y=3}. Check: {m:(-2)*4+1*3=-5}, {m:3*4+(-1)*3=9}.</p></div>
     </div>
 
     <div class="q" data-answers="-5 | 3" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">Use matrices to solve {m:x+2y=1} and {m:3x+7y=6}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(1, 2; 3, 7)} is {m:dmat(1, 2; 3, 7)=1}, so {m:A^(-1)=mat(7, -2; -3, 1)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(1, 2; 3, 7)} is {m:dmat(1, 2; 3, 7)=1}, so {m:A^(-1)=mat(7, -2; -3, 1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="13 | 45">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="13 | 45">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="-11 | 39">You did not swap the two numbers on the main diagonal of {m:A} when you made the inverse. The inverse swaps them.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(1, 2; 3, 7)}, {m:b=mat(1; 6)}. {m:dmat(1, 2; 3, 7)=1*7-2*3=7-6=1}. {m:A^(-1)=mat(7, -2; -3, 1)}. {m:x=A^(-1) b=mat(7, -2; -3, 1)mat(1; 6)=mat(-5; 3)}. So {m:x=-5} and {m:y=3}. Check: {m:1*(-5)+2*3=1}, {m:3*(-5)+7*3=6}.</p></div>
+      <div class="solution"><p>{m:A=mat(1, 2; 3, 7)}, <b>c</b> = {m:mat(1; 6)}. {m:dmat(1, 2; 3, 7)=1*7-2*3=7-6=1}. {m:A^(-1)=mat(7, -2; -3, 1)}. {m:mat(x; y)=mat(7, -2; -3, 1)mat(1; 6)=mat(-5; 3)}. So {m:x=-5} and {m:y=3}. Check: {m:1*(-5)+2*3=1}, {m:3*(-5)+7*3=6}.</p></div>
     </div>
   </div>
 </section>
@@ -360,16 +361,17 @@
   <div class="wrap narrow">
     <h2>3. Solving two equations when the determinant is not 1</h2>
     <p>When the determinant is not 1, the inverse is {m:frac(1, det A)} times the swapped matrix, so it has fractions in it, or a minus sign when the determinant is negative. The easiest way to keep the arithmetic clean is to leave the fraction at the front. Multiply the whole numbers first, then divide the result by the determinant:</p>
-    <p>{m:x=frac(1, det A)mat(d, -b; -c, a)mat(p; q)}, where {m:p} and {m:q} are the two right-hand sides.</p>
-    <p>Do not be put off by a negative determinant. It is a perfectly good number to divide by, and it just changes the signs. The equations have one solution whenever the determinant is not 0, and the solution can be a fraction.</p>
+    <p>If {m:A=mat(a, b; c, d)} and the right-hand sides are {m:e} and {m:f}, then</p>
+    <p>{m:mat(x; y)=frac(1, det A)mat(d, -b; -c, a)mat(e; f)}.</p>
+    <p>Do not be put off by a negative determinant. It is a perfectly good number to divide by, and it only changes the signs. The equations have one solution whenever the determinant is not 0, and the solution can be a fraction.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:x=frac(1, det A)mat(d, -b; -c, a)b}. Multiply the whole numbers first, then divide by the determinant. A negative determinant is fine. Only a determinant of 0 stops the method.</p>
+      <p><b>Key idea:</b> for {m:A=mat(a, b; c, d)} and right-hand sides {m:e} and {m:f}, {m:mat(x; y)=frac(1, det A)mat(d, -b; -c, a)mat(e; f)}. Multiply the whole numbers first, then divide by the determinant. A negative determinant is fine. Only a determinant of 0 stops the method.</p>
     </div>
 
     <div class="worked">
       <h3>Worked example: a determinant of 2</h3>
       <p>Solve {m:3x+y=5} and {m:4x+2y=6}.</p>
-      <ol class="steps"><li>The determinant is {m:dmat(3, 1; 4, 2)=3*2-1*4=6-4=2}, so {m:A^(-1)=frac(1, 2)mat(2, -1; -4, 3)}.</li><li>{m:x=A^(-1) b=frac(1, 2)mat(2, -1; -4, 3)mat(5; 6)=frac(1, 2)mat(4; -2)=mat(2; -1)}.</li></ol>
+      <ol class="steps"><li>The determinant is {m:dmat(3, 1; 4, 2)=3*2-1*4=6-4=2}, so {m:A^(-1)=frac(1, 2)mat(2, -1; -4, 3)}.</li><li>{m:mat(x; y)=frac(1, 2)mat(2, -1; -4, 3)mat(5; 6)=frac(1, 2)mat(4; -2)=mat(2; -1)}.</li></ol>
       <p>{m:x=2} and {m:y=-1}. Check: {m:3*2+1*(-1)=5} and {m:4*2+2*(-1)=6}.</p>
     </div>
 
@@ -377,7 +379,7 @@
     <div class="worked">
       <h3>Worked example: a negative determinant</h3>
       <p>Solve {m:x+2y=3} and {m:3x+4y=5}.</p>
-      <ol class="steps"><li>The determinant is {m:dmat(1, 2; 3, 4)=1*4-2*3=4-6=-2}, so {m:A^(-1)=-frac(1, 2)mat(4, -2; -3, 1)}.</li><li>{m:x=A^(-1) b=-frac(1, 2)mat(4, -2; -3, 1)mat(3; 5)=-frac(1, 2)mat(2; -4)=mat(-1; 2)}.</li></ol>
+      <ol class="steps"><li>The determinant is {m:dmat(1, 2; 3, 4)=1*4-2*3=4-6=-2}, so {m:A^(-1)=-frac(1, 2)mat(4, -2; -3, 1)}.</li><li>{m:mat(x; y)=-frac(1, 2)mat(4, -2; -3, 1)mat(3; 5)=-frac(1, 2)mat(2; -4)=mat(-1; 2)}.</li></ol>
       <p>{m:x=-1} and {m:y=2}. Check: {m:1*(-1)+2*2=3} and {m:3*(-1)+4*2=5}.</p>
     </div>
 
@@ -385,7 +387,7 @@
     <div class="worked">
       <h3>Worked example: a solution with fractions</h3>
       <p>Solve {m:2x+y=1} and {m:3x+4y=2}.</p>
-      <ol class="steps"><li>The determinant is {m:dmat(2, 1; 3, 4)=2*4-1*3=8-3=5}, so {m:A^(-1)=frac(1, 5)mat(4, -1; -3, 2)}.</li><li>{m:x=frac(1, 5)mat(4, -1; -3, 2)mat(1; 2)=frac(1, 5)mat(2; 1)=mat(frac(2, 5); frac(1, 5))}.</li></ol>
+      <ol class="steps"><li>The determinant is {m:dmat(2, 1; 3, 4)=2*4-1*3=8-3=5}, so {m:A^(-1)=frac(1, 5)mat(4, -1; -3, 2)}.</li><li>{m:mat(x; y)=frac(1, 5)mat(4, -1; -3, 2)mat(1; 2)=frac(1, 5)mat(2; 1)=mat(frac(2, 5); frac(1, 5))}.</li></ol>
       <p>{m:x=frac(2, 5)} and {m:y=frac(1, 5)}. Check: {m:2*frac(2, 5)+frac(1, 5)=1} and {m:3*frac(2, 5)+4*frac(1, 5)=2}.</p>
     </div>
 
@@ -393,7 +395,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Solve {m:2x+3y=7} and {m:x+4y=6}.</p>
-      <ol class="steps"><li>The determinant is {m:2*4-3*1=}<span class="blank" data-answers="5">___</span>.</li><li>So {m:x=frac(1, 5)mat(4, -3; -1, 2)mat(7; 6)}. The top number is {m:4*7+(-3)*6=}<span class="blank" data-answers="10">___</span>.</li><li>The bottom number is {m:(-1)*7+2*6=}<span class="blank" data-answers="5">___</span>.</li></ol>
+      <ol class="steps"><li>The determinant is {m:2*4-3*1=}<span class="blank" data-answers="5">___</span>.</li><li>So {m:mat(x; y)=frac(1, 5)mat(4, -3; -1, 2)mat(7; 6)}. The top number is {m:4*7+(-3)*6=}<span class="blank" data-answers="10">___</span>.</li><li>The bottom number is {m:(-1)*7+2*6=}<span class="blank" data-answers="5">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:x=frac(10, 5)=2} and {m:y=frac(5, 5)=1}. Check: {m:2*2+3*1=7} and {m:2+4*1=6}.</p></details>
     </div>
 
@@ -405,24 +407,24 @@
     <h2>Check your knowledge: any non-zero determinant</h2>
     <div class="q" data-answers="3 | -2" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">Use matrices to solve {m:2x+y=4} and {m:4x+3y=6}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(2, 1; 4, 3)} is {m:dmat(2, 1; 4, 3)=2}, so {m:A^(-1)=frac(1, 2)mat(3, -1; -4, 2)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(2, 1; 4, 3)} is {m:dmat(2, 1; 4, 3)=2}, so {m:A^(-1)=frac(1, 2)mat(3, -1; -4, 2)}.</li></ol>
       <ul class="wrong">
         <li data-if="6 | -4">You left out the division by the determinant, {m:2}. Divide every entry of the product by {m:2}.</li>
         <li data-if="-3 | 2">You took the determinant the wrong way round, as {m:-2} in place of {m:2}, so every entry of the solution has the wrong sign.</li>
         <li data-if="9 | 14">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(2, 1; 4, 3)}, {m:b=mat(4; 6)}. {m:dmat(2, 1; 4, 3)=2*3-1*4=6-4=2}. {m:A^(-1)=frac(1, 2)mat(3, -1; -4, 2)}. {m:x=A^(-1) b=frac(1, 2)mat(3, -1; -4, 2)mat(4; 6)=frac(1, 2)mat(6; -4)=mat(3; -2)}. So {m:x=3} and {m:y=-2}. Check: {m:2*3+1*(-2)=4}, {m:4*3+3*(-2)=6}.</p></div>
+      <div class="solution"><p>{m:A=mat(2, 1; 4, 3)}, <b>c</b> = {m:mat(4; 6)}. {m:dmat(2, 1; 4, 3)=2*3-1*4=6-4=2}. {m:A^(-1)=frac(1, 2)mat(3, -1; -4, 2)}. {m:mat(x; y)=frac(1, 2)mat(3, -1; -4, 2)mat(4; 6)=frac(1, 2)mat(6; -4)=mat(3; -2)}. So {m:x=3} and {m:y=-2}. Check: {m:2*3+1*(-2)=4}, {m:4*3+3*(-2)=6}.</p></div>
     </div>
 
     <div class="q" data-answers="-2" data-mode="value">
       <p class="qtext">Use matrices to solve {m:2x+3y=2} and {m:x+y=2}. Find {m:y}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(2, 3; 1, 1)} is {m:dmat(2, 3; 1, 1)=-1}, so {m:A^(-1)=mat(-1, 3; 1, -2)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(2, 3; 1, 1)} is {m:dmat(2, 3; 1, 1)=-1}, so {m:A^(-1)=mat(-1, 3; 1, -2)}.</li></ol>
       <ul class="wrong">
         <li data-if="2">You took the determinant the wrong way round, as {m:1} in place of {m:-1}, so every entry of the solution has the wrong sign.</li>
-        <li data-if="4">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="4">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="0">You did not swap the two numbers on the main diagonal of {m:A} when you made the inverse. The inverse swaps them.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(2, 3; 1, 1)}, {m:b=mat(2; 2)}. {m:dmat(2, 3; 1, 1)=2*1-3*1=2-3=-1}. {m:A^(-1)=mat(-1, 3; 1, -2)}. {m:x=A^(-1) b=mat(-1, 3; 1, -2)mat(2; 2)=mat(4; -2)}. So {m:x=4} and {m:y=-2}. Check: {m:2*4+3*(-2)=2}, {m:1*4+1*(-2)=2}.</p></div>
+      <div class="solution"><p>{m:A=mat(2, 3; 1, 1)}, <b>c</b> = {m:mat(2; 2)}. {m:dmat(2, 3; 1, 1)=2*1-3*1=2-3=-1}. {m:A^(-1)=mat(-1, 3; 1, -2)}. {m:mat(x; y)=mat(-1, 3; 1, -2)mat(2; 2)=mat(4; -2)}. So {m:x=4} and {m:y=-2}. Check: {m:2*4+3*(-2)=2}, {m:1*4+1*(-2)=2}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -436,48 +438,48 @@
       <div class="solution"><p>{m:frac(1, 5)mat(3, -1; -1, 2)mat(4; 7)=frac(1, 5)mat(3*4+(-1)*7; (-1)*4+2*7)=frac(1, 5)mat(5; 10)=mat(1; 2)}.</p></div>
     </div>
 
-    <div class="q" data-answers="2/5 | 1/5" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">Use matrices to solve {m:2x+y=1} and {m:3x+4y=2}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(2, 1; 3, 4)} is {m:dmat(2, 1; 3, 4)=5}, so {m:A^(-1)=frac(1, 5)mat(4, -1; -3, 2)}.</li></ol>
+    <div class="q" data-answers="1/10 | 7/10" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">Use matrices to solve {m:3x+y=1} and {m:2x+4y=3}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(3, 1; 2, 4)} is {m:dmat(3, 1; 2, 4)=10}, so {m:A^(-1)=frac(1, 10)mat(4, -1; -2, 3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="2 | 1">You left out the division by the determinant, {m:5}. Divide every entry of the product by {m:5}.</li>
-        <li data-if="6/5 | 7/5">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
-        <li data-if="-2/5 | -1/5">You took the determinant the wrong way round, as {m:-5} in place of {m:5}, so every entry of the solution has the wrong sign.</li>
+        <li data-if="1 | 7">You left out the division by the determinant, {m:10}. Divide every entry of the product by {m:10}.</li>
+        <li data-if="7/10 | 11/10">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
+        <li data-if="-1/10 | -7/10">You took the determinant the wrong way round, as {m:-10} in place of {m:10}, so every entry of the solution has the wrong sign.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(2, 1; 3, 4)}, {m:b=mat(1; 2)}. {m:dmat(2, 1; 3, 4)=2*4-1*3=8-3=5}. {m:A^(-1)=frac(1, 5)mat(4, -1; -3, 2)}. {m:x=A^(-1) b=frac(1, 5)mat(4, -1; -3, 2)mat(1; 2)=frac(1, 5)mat(2; 1)=mat(frac(2, 5); frac(1, 5))}. So {m:x=frac(2, 5)} and {m:y=frac(1, 5)}. Check: {m:2*frac(2, 5)+1*frac(1, 5)=1}, {m:3*frac(2, 5)+4*frac(1, 5)=2}.</p></div>
+      <div class="solution"><p>{m:A=mat(3, 1; 2, 4)}, <b>c</b> = {m:mat(1; 3)}. {m:dmat(3, 1; 2, 4)=3*4-1*2=12-2=10}. {m:A^(-1)=frac(1, 10)mat(4, -1; -2, 3)}. {m:mat(x; y)=frac(1, 10)mat(4, -1; -2, 3)mat(1; 3)=frac(1, 10)mat(1; 7)=mat(frac(1, 10); frac(7, 10))}. So {m:x=frac(1, 10)} and {m:y=frac(7, 10)}. Check: {m:3*frac(1, 10)+1*frac(7, 10)=1}, {m:2*frac(1, 10)+4*frac(7, 10)=3}.</p></div>
     </div>
 
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">Use matrices to solve {m:4x+y=9} and {m:3x+2y=8}. Find {m:y}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(4, 1; 3, 2)} is {m:dmat(4, 1; 3, 2)=5}, so {m:A^(-1)=frac(1, 5)mat(2, -1; -3, 4)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(4, 1; 3, 2)} is {m:dmat(4, 1; 3, 2)=5}, so {m:A^(-1)=frac(1, 5)mat(2, -1; -3, 4)}.</li></ol>
       <ul class="wrong">
         <li data-if="5">You left out the division by the determinant, {m:5}. Divide every entry of the product by {m:5}.</li>
         <li data-if="-1">You took the determinant the wrong way round, as {m:-5} in place of {m:5}, so every entry of the solution has the wrong sign.</li>
-        <li data-if="43">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="43">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(4, 1; 3, 2)}, {m:b=mat(9; 8)}. {m:dmat(4, 1; 3, 2)=4*2-1*3=8-3=5}. {m:A^(-1)=frac(1, 5)mat(2, -1; -3, 4)}. {m:x=A^(-1) b=frac(1, 5)mat(2, -1; -3, 4)mat(9; 8)=frac(1, 5)mat(10; 5)=mat(2; 1)}. So {m:x=2} and {m:y=1}. Check: {m:4*2+1*1=9}, {m:3*2+2*1=8}.</p></div>
+      <div class="solution"><p>{m:A=mat(4, 1; 3, 2)}, <b>c</b> = {m:mat(9; 8)}. {m:dmat(4, 1; 3, 2)=4*2-1*3=8-3=5}. {m:A^(-1)=frac(1, 5)mat(2, -1; -3, 4)}. {m:mat(x; y)=frac(1, 5)mat(2, -1; -3, 4)mat(9; 8)=frac(1, 5)mat(10; 5)=mat(2; 1)}. So {m:x=2} and {m:y=1}. Check: {m:4*2+1*1=9}, {m:3*2+2*1=8}.</p></div>
     </div>
 
     <div class="q" data-answers="7/5 | 2/5" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">Use matrices to solve {m:3x+2y=5} and {m:x+4y=3}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(3, 2; 1, 4)} is {m:dmat(3, 2; 1, 4)=10}, so {m:A^(-1)=frac(1, 10)mat(4, -2; -1, 3)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(3, 2; 1, 4)} is {m:dmat(3, 2; 1, 4)=10}, so {m:A^(-1)=frac(1, 10)mat(4, -2; -1, 3)}.</li></ol>
       <ul class="wrong">
         <li data-if="14 | 4">You left out the division by the determinant, {m:10}. Divide every entry of the product by {m:10}.</li>
         <li data-if="2/5 | 7/5">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
         <li data-if="-7/5 | -2/5">You took the determinant the wrong way round, as {m:-10} in place of {m:10}, so every entry of the solution has the wrong sign.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(3, 2; 1, 4)}, {m:b=mat(5; 3)}. {m:dmat(3, 2; 1, 4)=3*4-2*1=12-2=10}. {m:A^(-1)=frac(1, 10)mat(4, -2; -1, 3)}. {m:x=A^(-1) b=frac(1, 10)mat(4, -2; -1, 3)mat(5; 3)=frac(1, 10)mat(14; 4)=mat(frac(7, 5); frac(2, 5))}. So {m:x=frac(7, 5)} and {m:y=frac(2, 5)}. Check: {m:3*frac(7, 5)+2*frac(2, 5)=5}, {m:1*frac(7, 5)+4*frac(2, 5)=3}.</p></div>
+      <div class="solution"><p>{m:A=mat(3, 2; 1, 4)}, <b>c</b> = {m:mat(5; 3)}. {m:dmat(3, 2; 1, 4)=3*4-2*1=12-2=10}. {m:A^(-1)=frac(1, 10)mat(4, -2; -1, 3)}. {m:mat(x; y)=frac(1, 10)mat(4, -2; -1, 3)mat(5; 3)=frac(1, 10)mat(14; 4)=mat(frac(7, 5); frac(2, 5))}. So {m:x=frac(7, 5)} and {m:y=frac(2, 5)}. Check: {m:3*frac(7, 5)+2*frac(2, 5)=5}, {m:1*frac(7, 5)+4*frac(2, 5)=3}.</p></div>
     </div>
 
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">Use matrices to solve {m:2x+y=5} and {m:x-y=1}. Find {m:x}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(2, 1; 1, -1)} is {m:dmat(2, 1; 1, -1)=-3}, so {m:A^(-1)=-frac(1, 3)mat(-1, -1; -1, 2)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(2, 1; 1, -1)} is {m:dmat(2, 1; 1, -1)=-3}, so {m:A^(-1)=-frac(1, 3)mat(-1, -1; -1, 2)}.</li></ol>
       <ul class="wrong">
         <li data-if="-2">You took the determinant the wrong way round, as {m:3} in place of {m:-3}, so every entry of the solution has the wrong sign.</li>
         <li data-if="-6">You left out the division by the determinant, {m:-3}. Divide every entry of the product by {m:-3}.</li>
-        <li data-if="11">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="11">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(2, 1; 1, -1)}, {m:b=mat(5; 1)}. {m:dmat(2, 1; 1, -1)=2*(-1)-1*1=-2-1=-3}. {m:A^(-1)=-frac(1, 3)mat(-1, -1; -1, 2)}. {m:x=A^(-1) b=-frac(1, 3)mat(-1, -1; -1, 2)mat(5; 1)=-frac(1, 3)mat(-6; -3)=mat(2; 1)}. So {m:x=2} and {m:y=1}. Check: {m:2*2+1*1=5}, {m:1*2+(-1)*1=1}.</p></div>
+      <div class="solution"><p>{m:A=mat(2, 1; 1, -1)}, <b>c</b> = {m:mat(5; 1)}. {m:dmat(2, 1; 1, -1)=2*(-1)-1*1=-2-1=-3}. {m:A^(-1)=-frac(1, 3)mat(-1, -1; -1, 2)}. {m:mat(x; y)=-frac(1, 3)mat(-1, -1; -1, 2)mat(5; 1)=-frac(1, 3)mat(-6; -3)=mat(2; 1)}. So {m:x=2} and {m:y=1}. Check: {m:2*2+1*1=5}, {m:1*2+(-1)*1=1}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -488,23 +490,23 @@
         <li data-why="The determinant tells you at once. A determinant that is not 0 means the matrix has an inverse, so there is one solution.">There is no way to tell without solving the equations</li>
       </ul>
       <ol class="ladder"><li>When does a matrix have an inverse?</li><li>The inverse exists when the determinant is not 0.</li></ol>
-      <div class="solution"><p>The determinant {m:-3} is not 0, so {m:A^(-1)} exists and {m:x=A^(-1) b} is the one solution.</p></div>
+      <div class="solution"><p>The determinant {m:-3} is not 0, so {m:A^(-1)} exists and <b>x</b> = {m:A^(-1)}<b>c</b> is the one solution.</p></div>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap narrow">
     <h2>4. A given inverse, and new right-hand sides</h2>
-    <p>The inverse is found once, and then it works for any right-hand side. Suppose a question gives you {m:A^(-1)}, or you have already found it. Then every set of equations with the same left-hand sides is one multiplication away from its solution. Only the column {m:b} changes.</p>
-    <p>You can even solve for two right-hand sides at once, by putting the two columns of {m:b} side by side in a 2 by 2 matrix {m:B}. Then {m:A X=B} gives {m:X=A^(-1) B}, and each column of {m:X} is the solution for the matching column of {m:B}.</p>
+    <p>The inverse is found once, and then it works for any right-hand side. Suppose a question gives you {m:A^(-1)}, or you have already found it. Then every set of equations with the same left-hand sides is one multiplication away from its solution. Only the column <b>c</b> changes.</p>
+    <p>You can even solve for two right-hand sides at once, by putting the two right-hand columns side by side in a 2 by 2 matrix {m:B}. Then {m:A X=B} gives {m:X=A^(-1) B}, and each column of {m:X} is the solution for the matching column of {m:B}.</p>
     <div class="key">
-      <p><b>Key idea:</b> When {m:A^(-1)} is given, do not find it again. Write {m:x=A^(-1) b} and multiply. The same inverse solves every set of equations with the same matrix of coefficients.</p>
+      <p><b>Key idea:</b> When {m:A^(-1)} is given, do not find it again. Write <b>x</b> = {m:A^(-1)}<b>c</b> and multiply. The same inverse solves every set of equations with the same matrix of coefficients.</p>
     </div>
 
     <div class="worked">
       <h3>Worked example: using a given inverse</h3>
       <p>The inverse of {m:mat(3, 2; 4, 3)} is {m:mat(3, -2; -4, 3)}. Solve {m:3x+2y=1} and {m:4x+3y=2}.</p>
-      <ol class="steps"><li>The right-hand column is {m:b=mat(1; 2)}.</li><li>{m:x=A^(-1) b=mat(3, -2; -4, 3)mat(1; 2)=mat(3*1+(-2)*2; (-4)*1+3*2)=mat(-1; 2)}.</li></ol>
+      <ol class="steps"><li>The right-hand column is <b>c</b> = {m:mat(1; 2)}.</li><li>{m:mat(x; y)=mat(3, -2; -4, 3)mat(1; 2)=mat(3*1+(-2)*2; (-4)*1+3*2)=mat(-1; 2)}.</li></ol>
       <p>{m:x=-1} and {m:y=2}. Check: {m:3*(-1)+2*2=1} and {m:4*(-1)+3*2=2}.</p>
     </div>
 
@@ -512,7 +514,7 @@
     <div class="worked">
       <h3>Worked example: the same matrix, new right-hand sides</h3>
       <p>Use the same inverse to solve {m:3x+2y=0} and {m:4x+3y=1}.</p>
-      <ol class="steps"><li>Only {m:b} changes. Now {m:b=mat(0; 1)}.</li><li>{m:x=mat(3, -2; -4, 3)mat(0; 1)=mat(3*0+(-2)*1; (-4)*0+3*1)=mat(-2; 3)}.</li></ol>
+      <ol class="steps"><li>Only <b>c</b> changes. Now <b>c</b> = {m:mat(0; 1)}.</li><li>{m:mat(x; y)=mat(3, -2; -4, 3)mat(0; 1)=mat(3*0+(-2)*1; (-4)*0+3*1)=mat(-2; 3)}.</li></ol>
       <p>{m:x=-2} and {m:y=3}. Check: {m:3*(-2)+2*3=0} and {m:4*(-2)+3*3=1}.</p>
     </div>
 
@@ -540,85 +542,85 @@
     <h2>Check your knowledge: using a given inverse</h2>
     <div class="q" data-answers="1 | 2" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=mat(4, -3; -5, 4)}. Use matrices to solve {m:4x+3y=10} and {m:5x+4y=13}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The column of right-hand sides is {m:b=mat(10; 13)}. Multiply the inverse by it.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The column of right-hand sides is <b>c</b> = {m:mat(10; 13)}. Multiply the inverse by it.</li></ol>
       <ul class="wrong">
-        <li data-if="79 | 102">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="79 | 102">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="-25 | 22">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
         <li data-if="2 | 1">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(4, 3; 5, 4)}, {m:b=mat(10; 13)}. {m:x=A^(-1) b=mat(4, -3; -5, 4)mat(10; 13)=mat(1; 2)}. So {m:x=1} and {m:y=2}. Check: {m:4*1+3*2=10}, {m:5*1+4*2=13}.</p></div>
+      <div class="solution"><p>{m:A=mat(4, 3; 5, 4)}, <b>c</b> = {m:mat(10; 13)}. {m:mat(x; y)=mat(4, -3; -5, 4)mat(10; 13)=mat(1; 2)}. So {m:x=1} and {m:y=2}. Check: {m:4*1+3*2=10}, {m:5*1+4*2=13}.</p></div>
     </div>
 
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=mat(3, -5; -1, 2)}. Use matrices to solve {m:2x+5y=6} and {m:x+3y=5}. Find {m:y}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The column of right-hand sides is {m:b=mat(6; 5)}. Multiply the inverse by it.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The column of right-hand sides is <b>c</b> = {m:mat(6; 5)}. Multiply the inverse by it.</li></ol>
       <ul class="wrong">
-        <li data-if="21">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="21">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="-20">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
         <li data-if="-7">That is the value of another unknown. You were asked for {m:y}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(2, 5; 1, 3)}, {m:b=mat(6; 5)}. {m:x=A^(-1) b=mat(3, -5; -1, 2)mat(6; 5)=mat(-7; 4)}. So {m:x=-7} and {m:y=4}. Check: {m:2*(-7)+5*4=6}, {m:1*(-7)+3*4=5}.</p></div>
+      <div class="solution"><p>{m:A=mat(2, 5; 1, 3)}, <b>c</b> = {m:mat(6; 5)}. {m:mat(x; y)=mat(3, -5; -1, 2)mat(6; 5)=mat(-7; 4)}. So {m:x=-7} and {m:y=4}. Check: {m:2*(-7)+5*4=6}, {m:1*(-7)+3*4=5}.</p></div>
     </div>
 
     <div class="q" data-answers="4 | -5" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">The matrix of coefficients is the same as in the first question of this set, but the right-hand sides are now {m:1} and {m:0}. The inverse of the matrix of coefficients is {m:A^(-1)=mat(4, -3; -5, 4)}. Use matrices to solve {m:4x+3y=1} and {m:5x+4y=0}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The column of right-hand sides is {m:b=mat(1; 0)}. Multiply the inverse by it.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The column of right-hand sides is <b>c</b> = {m:mat(1; 0)}. Multiply the inverse by it.</li></ol>
       <ul class="wrong">
-        <li data-if="4 | 5">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="4 | 5">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="4 | -3">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
         <li data-if="-5 | 4">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(4, 3; 5, 4)}, {m:b=mat(1; 0)}. {m:x=A^(-1) b=mat(4, -3; -5, 4)mat(1; 0)=mat(4; -5)}. So {m:x=4} and {m:y=-5}. Check: {m:4*4+3*(-5)=1}, {m:5*4+4*(-5)=0}.</p></div>
+      <div class="solution"><p>{m:A=mat(4, 3; 5, 4)}, <b>c</b> = {m:mat(1; 0)}. {m:mat(x; y)=mat(4, -3; -5, 4)mat(1; 0)=mat(4; -5)}. So {m:x=4} and {m:y=-5}. Check: {m:4*4+3*(-5)=1}, {m:5*4+4*(-5)=0}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">A teacher has one matrix {m:A} and wants the solutions of {m:A x=b} for twenty different columns {m:b}. Why does the inverse method suit this?</p>
+      <p class="qtext">A teacher has one matrix {m:A} and wants the solutions of {m:A}<b>x</b> = <b>c</b> for twenty different columns <b>c</b>. Why does the inverse method suit this?</p>
       <ul class="options">
-        <li data-correct>{m:A^(-1)} is found once and then used for every {m:b}</li>
+        <li data-correct>{m:A^(-1)} is found once and then used for every <b>c</b></li>
         <li data-why="No method can solve equations that have no solution. If the determinant is 0 there is no inverse at all.">The inverse method can solve equations that have no solution</li>
-        <li data-why="The inverse does not depend on b. It depends only on A, so it is found once.">Each {m:b} needs a new inverse, but the inverse is quicker to find than a solution</li>
+        <li data-why="The inverse does not depend on the right-hand sides. It depends only on A, so it is found once.">Each <b>c</b> needs a new inverse, but the inverse is quicker to find than a solution</li>
       </ul>
-      <ol class="ladder"><li>Does {m:A^(-1)} depend on {m:b}?</li><li>Only {m:A} goes into the inverse.</li></ol>
-      <div class="solution"><p>{m:A^(-1)} depends only on {m:A}. After finding it once, each new {m:b} costs one matrix multiplication, {m:x=A^(-1) b}.</p></div>
+      <ol class="ladder"><li>Does {m:A^(-1)} depend on <b>c</b>?</li><li>Only {m:A} goes into the inverse.</li></ol>
+      <div class="solution"><p>{m:A^(-1)} depends only on {m:A}. After finding it once, each new <b>c</b> costs one matrix multiplication, <b>x</b> = {m:A^(-1)}<b>c</b>.</p></div>
     </div>
 
     <div class="q" data-answers="1/2" data-mode="value">
       <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=frac(1, 2)mat(2, -3; -2, 4)}. Use matrices to solve {m:4x+3y=5} and {m:2x+2y=3}. Find {m:x}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The column of right-hand sides is {m:b=mat(5; 3)}. Multiply the inverse by it.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The column of right-hand sides is <b>c</b> = {m:mat(5; 3)}. Multiply the inverse by it.</li></ol>
       <ul class="wrong">
         <li data-if="1">You left out the division by the determinant, {m:2}. Divide every entry of the product by {m:2}.</li>
-        <li data-if="29">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="29">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="-1/2">You took the determinant the wrong way round, as {m:-2} in place of {m:2}, so every entry of the solution has the wrong sign.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(4, 3; 2, 2)}, {m:b=mat(5; 3)}. {m:x=A^(-1) b=frac(1, 2)mat(2, -3; -2, 4)mat(5; 3)=frac(1, 2)mat(1; 2)=mat(frac(1, 2); 1)}. So {m:x=frac(1, 2)} and {m:y=1}. Check: {m:4*frac(1, 2)+3*1=5}, {m:2*frac(1, 2)+2*1=3}.</p></div>
+      <div class="solution"><p>{m:A=mat(4, 3; 2, 2)}, <b>c</b> = {m:mat(5; 3)}. {m:mat(x; y)=frac(1, 2)mat(2, -3; -2, 4)mat(5; 3)=frac(1, 2)mat(1; 2)=mat(frac(1, 2); 1)}. So {m:x=frac(1, 2)} and {m:y=1}. Check: {m:4*frac(1, 2)+3*1=5}, {m:2*frac(1, 2)+2*1=3}.</p></div>
     </div>
 
     <div class="q" data-answers="-3 | 2" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">Use matrices to solve {m:x+2y=1} and {m:2x+5y=4}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(1, 2; 2, 5)} is {m:dmat(1, 2; 2, 5)=1}, so {m:A^(-1)=mat(5, -2; -2, 1)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(1, 2; 2, 5)} is {m:dmat(1, 2; 2, 5)=1}, so {m:A^(-1)=mat(5, -2; -2, 1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="9 | 22">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="9 | 22">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="13 | 6">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(1, 2; 2, 5)}, {m:b=mat(1; 4)}. {m:dmat(1, 2; 2, 5)=1*5-2*2=5-4=1}. {m:A^(-1)=mat(5, -2; -2, 1)}. {m:x=A^(-1) b=mat(5, -2; -2, 1)mat(1; 4)=mat(-3; 2)}. So {m:x=-3} and {m:y=2}. Check: {m:1*(-3)+2*2=1}, {m:2*(-3)+5*2=4}.</p></div>
+      <div class="solution"><p>{m:A=mat(1, 2; 2, 5)}, <b>c</b> = {m:mat(1; 4)}. {m:dmat(1, 2; 2, 5)=1*5-2*2=5-4=1}. {m:A^(-1)=mat(5, -2; -2, 1)}. {m:mat(x; y)=mat(5, -2; -2, 1)mat(1; 4)=mat(-3; 2)}. So {m:x=-3} and {m:y=2}. Check: {m:1*(-3)+2*2=1}, {m:2*(-3)+5*2=4}.</p></div>
     </div>
 
     <div class="q" data-answers="-1" data-mode="value">
       <p class="qtext">Use matrices to solve {m:x+3y=5} and {m:2x+5y=8}. Find {m:x}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(1, 3; 2, 5)} is {m:dmat(1, 3; 2, 5)=-1}, so {m:A^(-1)=mat(-5, 3; 2, -1)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(1, 3; 2, 5)} is {m:dmat(1, 3; 2, 5)=-1}, so {m:A^(-1)=mat(-5, 3; 2, -1)}.</li></ol>
       <ul class="wrong">
         <li data-if="1">You took the determinant the wrong way round, as {m:1} in place of {m:-1}, so every entry of the solution has the wrong sign.</li>
-        <li data-if="29">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="29">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="-49">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(1, 3; 2, 5)}, {m:b=mat(5; 8)}. {m:dmat(1, 3; 2, 5)=1*5-3*2=5-6=-1}. {m:A^(-1)=mat(-5, 3; 2, -1)}. {m:x=A^(-1) b=mat(-5, 3; 2, -1)mat(5; 8)=mat(-1; 2)}. So {m:x=-1} and {m:y=2}. Check: {m:1*(-1)+3*2=5}, {m:2*(-1)+5*2=8}.</p></div>
+      <div class="solution"><p>{m:A=mat(1, 3; 2, 5)}, <b>c</b> = {m:mat(5; 8)}. {m:dmat(1, 3; 2, 5)=1*5-3*2=5-6=-1}. {m:A^(-1)=mat(-5, 3; 2, -1)}. {m:mat(x; y)=mat(-5, 3; 2, -1)mat(5; 8)=mat(-1; 2)}. So {m:x=-1} and {m:y=2}. Check: {m:1*(-1)+3*2=5}, {m:2*(-1)+5*2=8}.</p></div>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap narrow">
     <h2>5. When the matrix has no inverse</h2>
-    <p>When {m:det A=0}, the matrix has no inverse and {m:x=A^(-1) b} cannot be used. Look at what two equations in two unknowns mean on a graph. Each equation is a straight line, and a solution is a point on both lines. Usually the lines cross at one point. But if the matrix is singular the two lines have the same gradient. Then there are two cases:</p>
+    <p>When {m:det A=0}, the matrix has no inverse and <b>x</b> = {m:A^(-1)}<b>c</b> cannot be used. Look at what two equations in two unknowns mean on a graph. Each equation is a straight line, and a solution is a point on both lines. Usually the lines cross at one point. But if the matrix is singular the two lines have the same gradient. Then there are two cases:</p>
     <ul class="tick">
       <li><b>The lines are parallel and different.</b> They never meet, so there is <b>no solution</b>. The equations are <b>inconsistent</b>. For example {m:x+2y=3} and {m:x+2y=5}.</li>
       <li><b>The two equations describe the same line.</b> Every point of the line is a solution, so there are <b>infinitely many solutions</b>. For example {m:x+2y=3} and {m:2x+4y=6}.</li>
@@ -688,14 +690,14 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">How many solutions do {m:x+2y=3} and {m:x+2y=5} have?</p>
+      <p class="qtext">How many solutions do {m:3x+y=2} and {m:3x+y=7} have?</p>
       <ul class="options">
         <li data-correct>None</li>
         <li data-why="The left-hand sides are the same but the right-hand sides are different, so the lines are parallel and never meet.">Infinitely many</li>
-        <li data-why="The determinant is 1*2-2*1=0, so there is no unique solution.">Exactly one</li>
+        <li data-why="The determinant is 3*1-1*3=0, so there is no unique solution.">Exactly one</li>
       </ul>
-      <ol class="ladder"><li>The left-hand sides are the same.</li><li>Can {m:x+2y} equal 3 and 5 at the same time?</li></ol>
-      <div class="solution"><p>{m:dmat(1, 2; 1, 2)=1*2-2*1=0}. {m:x+2y} cannot be both {m:3} and {m:5}, so the lines are parallel and different, and there is no solution.</p></div>
+      <ol class="ladder"><li>The left-hand sides are the same.</li><li>Can {m:3x+y} equal 2 and 7 at the same time?</li></ol>
+      <div class="solution"><p>{m:dmat(3, 1; 3, 1)=3*1-1*3=0}. {m:3x+y} cannot be both {m:2} and {m:7}, so the lines are parallel and different, and there is no solution.</p></div>
     </div>
 
     <div class="q" data-answers="2" data-mode="value">
@@ -716,13 +718,13 @@
       <div class="solution"><p>{m:k*k-3*12=k^2-36}. {m:k^2-36=0} gives {m:(k-6)(k+6)=0}, so {m:k=6} or {m:k=-6}. Check: {m:dmat(6, 3; 12, 6)=6*6-3*12=36-36=0}.</p></div>
     </div>
 
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">Find {m:k} so that {m:x+2y=3} and {m:2x+4y=k} have infinitely many solutions. Type only the number.</p>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find {m:k} so that {m:3x-y=4} and {m:6x-2y=k} have infinitely many solutions. Type only the number.</p>
       <ol class="ladder"><li>For the same line, the second equation must be a multiple of the first.</li><li>The second equation is the first one times 2.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You copied the {m:3} from the first equation. The second equation must be twice the first, right-hand side included, so {m:k=2*3}.</li>
+        <li data-if="4">You copied the {m:4} from the first equation. The second equation must be twice the first, right-hand side included, so {m:k=2*4}.</li>
       </ul>
-      <div class="solution"><p>The matrix has determinant {m:1*4-2*2=0}. Twice the first equation is {m:2x+4y=6}, so {m:k=6}.</p></div>
+      <div class="solution"><p>The matrix has determinant {m:3*(-2)-(-1)*6=0}. Twice the first equation is {m:6x-2y=8}, so {m:k=8}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -748,29 +750,29 @@
 
     <div class="q" data-answers="-1/3 | 1/2" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">Take the first equation as {m:kx+4y=1} with {m:k=3}. This is not the value that gives no unique solution, so the pair has one solution. Use matrices to solve {m:3x+4y=1} and {m:3x+6y=2}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(3, 4; 3, 6)} is {m:dmat(3, 4; 3, 6)=6}, so {m:A^(-1)=frac(1, 6)mat(6, -4; -3, 3)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(3, 4; 3, 6)} is {m:dmat(3, 4; 3, 6)=6}, so {m:A^(-1)=frac(1, 6)mat(6, -4; -3, 3)}.</li></ol>
       <ul class="wrong">
         <li data-if="-2 | 3">You left out the division by the determinant, {m:6}. Divide every entry of the product by {m:6}.</li>
         <li data-if="7/3 | 3/2">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
-        <li data-if="11 | 15">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="11 | 15">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(3, 4; 3, 6)}, {m:b=mat(1; 2)}. {m:dmat(3, 4; 3, 6)=3*6-4*3=18-12=6}. {m:A^(-1)=frac(1, 6)mat(6, -4; -3, 3)}. {m:x=A^(-1) b=frac(1, 6)mat(6, -4; -3, 3)mat(1; 2)=frac(1, 6)mat(-2; 3)=mat(-frac(1, 3); frac(1, 2))}. So {m:x=-frac(1, 3)} and {m:y=frac(1, 2)}. Check: {m:3*(-frac(1, 3))+4*frac(1, 2)=1}, {m:3*(-frac(1, 3))+6*frac(1, 2)=2}.</p></div>
+      <div class="solution"><p>{m:A=mat(3, 4; 3, 6)}, <b>c</b> = {m:mat(1; 2)}. {m:dmat(3, 4; 3, 6)=3*6-4*3=18-12=6}. {m:A^(-1)=frac(1, 6)mat(6, -4; -3, 3)}. {m:mat(x; y)=frac(1, 6)mat(6, -4; -3, 3)mat(1; 2)=frac(1, 6)mat(-2; 3)=mat(-frac(1, 3); frac(1, 2))}. So {m:x=-frac(1, 3)} and {m:y=frac(1, 2)}. Check: {m:3*(-frac(1, 3))+4*frac(1, 2)=1}, {m:3*(-frac(1, 3))+6*frac(1, 2)=2}.</p></div>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap narrow">
     <h2>6. Three equations in three unknowns</h2>
-    <p>Three equations in three unknowns work exactly the same way. Write {m:A x=b}, with {m:A} a 3 by 3 matrix, {m:x} the column of {m:x}, {m:y}, {m:z} and {m:b} the column of right-hand sides. If {m:det A} is not 0, then {m:x=A^(-1) b}.</p>
+    <p>Three equations in three unknowns work exactly the same way. Write {m:A}<b>x</b> = <b>c</b>, with {m:A} a 3 by 3 matrix, <b>x</b> the column {m:mat(x; y; z)} and <b>c</b> the column of right-hand sides. If {m:det A} is not 0, then <b>x</b> = {m:A^(-1)}<b>c</b>.</p>
     <p>Finding a 3 by 3 inverse by hand takes a while (minors, cofactors, transpose, divide), so many questions give you the inverse, or a matrix that is easy to invert, or let you use a calculator. Even so, you must be able to set the equations up, multiply a 3 by 3 matrix by a column, and work out a 3 by 3 determinant. A determinant of 0 means there is no inverse and no unique solution. Whether there are then no solutions or infinitely many needs more work, which is the job of the topic on three planes.</p>
     <div class="key">
-      <p><b>Key idea:</b> For three equations, {m:x=A^(-1) b}, with {m:A^(-1)} on the left and a 3 by 3 inverse. The equations have exactly one solution when {m:det A} is not 0. When {m:det A=0} there is no unique solution.</p>
+      <p><b>Key idea:</b> For three equations, <b>x</b> = {m:A^(-1)}<b>c</b>, with {m:A^(-1)} on the left and a 3 by 3 inverse. The equations have exactly one solution when {m:det A} is not 0. When {m:det A=0} there is no unique solution.</p>
     </div>
 
     <div class="worked">
       <h3>Worked example: a given inverse</h3>
       <p>The inverse of {m:A=mat(1, 2, 3; 0, 1, 4; 5, 6, 0)} is {m:A^(-1)=mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)}. Solve {m:x+2y+3z=5}, {m:y+4z=7}, {m:5x+6y=-1}.</p>
-      <ol class="steps"><li>{m:b=mat(5; 7; -1)}.</li><li>{m:x=A^(-1) b}. The matrix {m:mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)} times the column {m:mat(5; 7; -1)} gives {m:mat(1; -1; 2)}.</li></ol>
+      <ol class="steps"><li><b>c</b> = {m:mat(5; 7; -1)}.</li><li><b>x</b> = {m:A^(-1)}<b>c</b>. The matrix {m:mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)} times the column {m:mat(5; 7; -1)} gives {m:mat(1; -1; 2)}.</li></ol>
       <p>{m:x=1}, {m:y=-1} and {m:z=2}. Check: {m:1*1+2*(-1)+3*2=5}, {m:0*1+1*(-1)+4*2=7}, {m:5*1+6*(-1)+0*2=-1}.</p>
     </div>
 
@@ -778,7 +780,7 @@
     <div class="worked">
       <h3>Worked example: a second matrix</h3>
       <p>The inverse of {m:A=mat(1, 1, 1; 1, 2, 3; 1, 3, 6)} is {m:A^(-1)=mat(3, -3, 1; -3, 5, -2; 1, -2, 1)}. Solve {m:x+y+z=6}, {m:x+2y+3z=14}, {m:x+3y+6z=25}.</p>
-      <ol class="steps"><li>{m:b=mat(6; 14; 25)}.</li><li>{m:x=A^(-1) b}. The matrix {m:mat(3, -3, 1; -3, 5, -2; 1, -2, 1)} times the column {m:mat(6; 14; 25)} gives {m:mat(1; 2; 3)}.</li></ol>
+      <ol class="steps"><li><b>c</b> = {m:mat(6; 14; 25)}.</li><li><b>x</b> = {m:A^(-1)}<b>c</b>. The matrix {m:mat(3, -3, 1; -3, 5, -2; 1, -2, 1)} times the column {m:mat(6; 14; 25)} gives {m:mat(1; 2; 3)}.</li></ol>
       <p>{m:x=1}, {m:y=2} and {m:z=3}. Check: {m:1*1+1*2+1*3=6}, {m:1*1+2*2+3*3=14}, {m:1*1+3*2+6*3=25}.</p>
     </div>
 
@@ -804,35 +806,35 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: three equations</h2>
-    <div class="q" data-answers="2 | 0 | -1" data-mode="matrix" data-rows="3" data-cols="1">
-      <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)}. Use matrices to solve {m:x+2y+3z=-1}, {m:y+4z=-4} and {m:5x+6y=10}. Type {m:mat(x; y; z)} in the grid, with {m:x}, {m:y} and {m:z} in the boxes from top to bottom.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The column of right-hand sides is {m:b=mat(-1; -4; 10)}. Multiply the inverse by it.</li></ol>
+    <div class="q" data-answers="1 | 2 | -1" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=mat(-1, 4, -6; 1, -3, 5; 2, -6, 9)}. Use matrices to solve {m:3x+2z=1}, {m:x+3y-z=8} and {m:2y-z=5}. Type {m:mat(x; y; z)} in the grid, with {m:x}, {m:y} and {m:z} in the boxes from top to bottom.</p>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The column of right-hand sides is <b>c</b> = {m:mat(1; 8; 5)}. Multiply the inverse by it.</li></ol>
       <ul class="wrong">
-        <li data-if="21 | 36 | -29">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
-        <li data-if="-106 | 82 | 21">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
-        <li data-if="-1 | 0 | 2">You wrote the solution the wrong way round. {m:x} is the top entry, {m:y} is the middle entry and {m:z} is the bottom entry.</li>
+        <li data-if="13 | 20 | 11">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="17 | -50 | 79">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
+        <li data-if="-1 | 2 | 1">You wrote the solution the wrong way round. {m:x} is the top entry, {m:y} is the middle entry and {m:z} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:b=mat(-1; -4; 10)}. {m:x=A^(-1) b}. The matrix {m:mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)} times the column {m:mat(-1; -4; 10)} gives {m:mat(2; 0; -1)}. So {m:x=2}, {m:y=0} and {m:z=-1}. Check: {m:1*2+2*0+3*(-1)=-1}, {m:0*2+1*0+4*(-1)=-4}, {m:5*2+6*0+0*(-1)=10}.</p></div>
+      <div class="solution"><p><b>c</b> = {m:mat(1; 8; 5)}. <b>x</b> = {m:A^(-1)}<b>c</b>. The matrix {m:mat(-1, 4, -6; 1, -3, 5; 2, -6, 9)} times the column {m:mat(1; 8; 5)} gives {m:mat(1; 2; -1)}. So {m:x=1}, {m:y=2} and {m:z=-1}. Check: {m:3*1+0*2+2*(-1)=1}, {m:1*1+3*2+(-1)*(-1)=8}, {m:0*1+2*2+(-1)*(-1)=5}.</p></div>
     </div>
 
-    <div class="q" data-answers="-2" data-mode="value">
-      <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)}. Use matrices to solve {m:x+2y+3z=2}, {m:y+4z=2} and {m:5x+6y=3}. Find {m:y}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The column of right-hand sides is {m:b=mat(2; 2; 3)}. Multiply the inverse by it.</li></ol>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=mat(-1, 4, -6; 1, -3, 5; 2, -6, 9)}. Use matrices to solve {m:3x+2z=5}, {m:x+3y-z=2} and {m:2y-z=0}. Find {m:y}. Type only the number.</p>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The column of right-hand sides is <b>c</b> = {m:mat(5; 2; 0)}. Multiply the inverse by it.</li></ol>
       <ul class="wrong">
-        <li data-if="14">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
-        <li data-if="18">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
+        <li data-if="11">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="14">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
       </ul>
-      <div class="solution"><p>{m:b=mat(2; 2; 3)}. {m:x=A^(-1) b}. The matrix {m:mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)} times the column {m:mat(2; 2; 3)} gives {m:mat(3; -2; 1)}. So {m:x=3}, {m:y=-2} and {m:z=1}. Check: {m:1*3+2*(-2)+3*1=2}, {m:0*3+1*(-2)+4*1=2}, {m:5*3+6*(-2)+0*1=3}.</p></div>
+      <div class="solution"><p><b>c</b> = {m:mat(5; 2; 0)}. <b>x</b> = {m:A^(-1)}<b>c</b>. The matrix {m:mat(-1, 4, -6; 1, -3, 5; 2, -6, 9)} times the column {m:mat(5; 2; 0)} gives {m:mat(3; -1; -2)}. So {m:x=3}, {m:y=-1} and {m:z=-2}. Check: {m:3*3+0*(-1)+2*(-2)=5}, {m:1*3+3*(-1)+(-1)*(-2)=2}, {m:0*3+2*(-1)+(-1)*(-2)=0}.</p></div>
     </div>
 
     <div class="q" data-answers="2 | -1 | 1" data-mode="matrix" data-rows="3" data-cols="1">
-      <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=mat(3, -3, 1; -3, 5, -2; 1, -2, 1)}. Use matrices to solve {m:x+y+z=2}, {m:x+2y+3z=3} and {m:x+3y+6z=5}. Type {m:mat(x; y; z)} in the grid, with {m:x}, {m:y} and {m:z} in the boxes from top to bottom.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The column of right-hand sides is {m:b=mat(2; 3; 5)}. Multiply the inverse by it.</li></ol>
+      <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=mat(2, -5, 4; -2, 6, -5; -1, 3, -2)}. Use matrices to solve {m:3x+2y+z=5}, {m:x+2z=4} and {m:-y+2z=3}. Type {m:mat(x; y; z)} in the grid, with {m:x}, {m:y} and {m:z} in the boxes from top to bottom.</p>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The column of right-hand sides is <b>c</b> = {m:mat(5; 4; 3)}. Multiply the inverse by it.</li></ol>
       <ul class="wrong">
-        <li data-if="10 | 23 | 41">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="26 | 11 | 2">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="1 | -1 | 2">You wrote the solution the wrong way round. {m:x} is the top entry, {m:y} is the middle entry and {m:z} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:b=mat(2; 3; 5)}. {m:x=A^(-1) b}. The matrix {m:mat(3, -3, 1; -3, 5, -2; 1, -2, 1)} times the column {m:mat(2; 3; 5)} gives {m:mat(2; -1; 1)}. So {m:x=2}, {m:y=-1} and {m:z=1}. Check: {m:1*2+1*(-1)+1*1=2}, {m:1*2+2*(-1)+3*1=3}, {m:1*2+3*(-1)+6*1=5}.</p></div>
+      <div class="solution"><p><b>c</b> = {m:mat(5; 4; 3)}. <b>x</b> = {m:A^(-1)}<b>c</b>. The matrix {m:mat(2, -5, 4; -2, 6, -5; -1, 3, -2)} times the column {m:mat(5; 4; 3)} gives {m:mat(2; -1; 1)}. So {m:x=2}, {m:y=-1} and {m:z=1}. Check: {m:3*2+2*(-1)+1*1=5}, {m:1*2+0*(-1)+2*1=4}, {m:0*2+(-1)*(-1)+2*1=3}.</p></div>
     </div>
 
     <div class="q" data-answers="18" data-mode="value">
@@ -852,38 +854,38 @@
         <li data-why="A zero determinant means the matrix has no inverse, and the transpose has determinant 0 as well, so it has no inverse either.">The solution is found by using the inverse of the transpose</li>
       </ul>
       <ol class="ladder"><li>When does a matrix have an inverse?</li><li>A matrix with determinant 0 has no inverse.</li></ol>
-      <div class="solution"><p>{m:dmat(1, 2, 3; 4, 5, 6; 7, 8, 9)=1*(5*9-6*8)-2*(4*9-6*7)+3*(4*8-5*7)=-3+12-9=0}. With no inverse, {m:x=A^(-1) b} cannot be used, and there is no unique solution.</p></div>
+      <div class="solution"><p>{m:dmat(1, 2, 3; 4, 5, 6; 7, 8, 9)=1*(5*9-6*8)-2*(4*9-6*7)+3*(4*8-5*7)=-3+12-9=0}. With no inverse, <b>x</b> = {m:A^(-1)}<b>c</b> cannot be used, and there is no unique solution.</p></div>
     </div>
 
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The matrix {m:mat(1, 2, k; 0, 1, 1; 1, 0, 1)} has no inverse. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Expand the determinant along the top row.</li><li>The determinant is {m:1*(1*1-1*0)-2*(0*1-1*1)+k*(0*0-1*1)=3-k}.</li></ol>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The matrix {m:mat(1, k, 2; 0, 1, 1; 1, 0, 3)} has no inverse. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Expand the determinant along the top row.</li><li>The determinant is {m:1*(1*3-1*0)-k*(0*3-1*1)+2*(0*0-1*1)=k+1}.</li></ol>
       <ul class="wrong">
-        <li data-if="-3">You wrote {m:3+k=0}. The determinant is {m:3-k}, and {m:3-k=0} gives {m:k=3}.</li>
+        <li data-if="1">You added the middle term. The signs along the top row go plus, minus, plus, so the middle term is {m:-k*(0*3-1*1)=k}, and the determinant is {m:3+k-2=k+1}.</li>
       </ul>
-      <div class="solution"><p>{m:1*(1*1-1*0)-2*(0*1-1*1)=1-(-2)=3}, and the last term is {m:-k}. So the determinant is {m:3-k}. {m:3-k=0} gives {m:k=3}.</p></div>
+      <div class="solution"><p>{m:1*(1*3-1*0)=3}, the middle term is {m:-k*(0*3-1*1)=k} and the last term is {m:2*(0*0-1*1)=-2}. So the determinant is {m:3+k-2=k+1}. {m:k+1=0} gives {m:k=-1}.</p></div>
     </div>
 
     <div class="q" data-answers="3 | 1 | 1" data-mode="matrix" data-rows="3" data-cols="1">
       <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=mat(1, -2, 6; 0, 1, -3; 0, 0, 1)}. Use matrices to solve {m:x+2y=5}, {m:y+3z=4} and {m:z=1}. Type {m:mat(x; y; z)} in the grid, with {m:x}, {m:y} and {m:z} in the boxes from top to bottom.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The column of right-hand sides is {m:b=mat(5; 4; 1)}. Multiply the inverse by it.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The column of right-hand sides is <b>c</b> = {m:mat(5; 4; 1)}. Multiply the inverse by it.</li></ol>
       <ul class="wrong">
-        <li data-if="13 | 7 | 1">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="13 | 7 | 1">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="5 | -6 | 19">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
         <li data-if="1 | 1 | 3">You wrote the solution the wrong way round. {m:x} is the top entry, {m:y} is the middle entry and {m:z} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:b=mat(5; 4; 1)}. {m:x=A^(-1) b}. The matrix {m:mat(1, -2, 6; 0, 1, -3; 0, 0, 1)} times the column {m:mat(5; 4; 1)} gives {m:mat(3; 1; 1)}. So {m:x=3}, {m:y=1} and {m:z=1}. Check: {m:1*3+2*1+0*1=5}, {m:0*3+1*1+3*1=4}, {m:0*3+0*1+1*1=1}.</p></div>
+      <div class="solution"><p><b>c</b> = {m:mat(5; 4; 1)}. <b>x</b> = {m:A^(-1)}<b>c</b>. The matrix {m:mat(1, -2, 6; 0, 1, -3; 0, 0, 1)} times the column {m:mat(5; 4; 1)} gives {m:mat(3; 1; 1)}. So {m:x=3}, {m:y=1} and {m:z=1}. Check: {m:1*3+2*1+0*1=5}, {m:0*3+1*1+3*1=4}, {m:0*3+0*1+1*1=1}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
       <p class="qtext">Three equations have a matrix of coefficients with determinant {m:-4}. How many solutions do they have?</p>
       <ul class="options">
         <li data-correct>Exactly one</li>
-        <li data-why="A determinant of -4 is not 0, so the matrix has an inverse and x = A inverse times b gives a solution.">None</li>
-        <li data-why="A matrix with an inverse gives one solution, found by multiplying the inverse by b.">Infinitely many</li>
+        <li data-why="A determinant of -4 is not 0, so the matrix has an inverse, and the inverse times the column of right-hand sides gives the solution.">None</li>
+        <li data-why="A matrix with an inverse gives one solution, found by multiplying the inverse by the column of right-hand sides.">Infinitely many</li>
       </ul>
       <ol class="ladder"><li>Is the determinant 0?</li><li>A non-zero determinant means the inverse exists.</li></ol>
-      <div class="solution"><p>{m:det A=-4} is not 0, so {m:A^(-1)} exists and {m:x=A^(-1) b} is the one solution. The determinant being negative does not matter.</p></div>
+      <div class="solution"><p>{m:det A=-4} is not 0, so {m:A^(-1)} exists and <b>x</b> = {m:A^(-1)}<b>c</b> is the one solution. The determinant being negative does not matter.</p></div>
     </div>
   </div>
 </section>
@@ -893,19 +895,19 @@
     <p>Questions rarely say &ldquo;solve with matrices&rdquo; in so many words. You are more likely to meet the same idea inside a problem. Here are the common settings.</p>
     <ul class="tick">
       <li><b>A word problem.</b> Call the unknown prices or amounts {m:x} and {m:y}, write the equations, then solve them with the inverse.</li>
-      <li><b>Two lines meeting.</b> The point where two lines cross is the solution of their two equations. Rearrange each into the form {m:a x+b y=c} first.</li>
+      <li><b>Two lines meeting.</b> The point where two lines cross is the solution of their two equations. Rearrange each one first, so that the {m:x} and {m:y} terms are on the left and the number is on the right.</li>
       <li><b>A point sent to a known image.</b> If {m:M} sends {m:P} to {m:Q}, then {m:M P=Q}, so {m:P=M^(-1) Q}.</li>
       <li><b>An unknown inside the equations.</b> If you are told a solution, put it in and solve for the unknown.</li>
       <li><b>A curve through given points.</b> Putting each point into {m:y=a x^2+b x+c} gives three equations in {m:a}, {m:b} and {m:c}.</li>
     </ul>
     <div class="key">
-      <p><b>Key idea:</b> Turn the problem into {m:A x=b}, check that {m:det A} is not 0, and use {m:x=A^(-1) b}. Check in the original problem, not just in the matrix equation.</p>
+      <p><b>Key idea:</b> Turn the problem into {m:A}<b>x</b> = <b>c</b>, check that {m:det A} is not 0, and use <b>x</b> = {m:A^(-1)}<b>c</b>. Check in the original problem, not only in the matrix equation.</p>
     </div>
 
     <div class="worked">
       <h3>Worked example: a word problem</h3>
       <p>One pen and two rulers cost 8 pence. Two pens and three rulers cost 13 pence. Find the price of a pen.</p>
-      <ol class="steps"><li>Let a pen cost {m:x} and a ruler {m:y}. Then {m:x+2y=8} and {m:2x+3y=13}.</li><li>{m:dmat(1, 2; 2, 3)=1*3-2*2=3-4=-1}, so {m:A^(-1)=mat(-3, 2; 2, -1)}. Then {m:x=mat(-3, 2; 2, -1)mat(8; 13)=mat(2; 3)}.</li></ol>
+      <ol class="steps"><li>Let a pen cost {m:x} and a ruler {m:y}. Then {m:x+2y=8} and {m:2x+3y=13}.</li><li>{m:dmat(1, 2; 2, 3)=1*3-2*2=3-4=-1}, so {m:A^(-1)=mat(-3, 2; 2, -1)}. Then {m:mat(x; y)=mat(-3, 2; 2, -1)mat(8; 13)=mat(2; 3)}.</li></ol>
       <p>A pen costs 2 pence and a ruler 3 pence. Check: {m:2+2*3=8} and {m:2*2+3*3=13}.</p>
     </div>
 
@@ -913,7 +915,7 @@
     <div class="worked">
       <h3>Worked example: two lines meeting</h3>
       <p>Find where the lines {m:y=2x+1} and {m:x+y=7} meet.</p>
-      <ol class="steps"><li>Rearrange: {m:-2x+y=1} and {m:x+y=7}. The determinant is {m:dmat(-2, 1; 1, 1)=(-2)*1-1*1=-2-1=-3}.</li><li>{m:x=-frac(1, 3)mat(1, -1; -1, -2)mat(1; 7)=-frac(1, 3)mat(-6; -15)=mat(2; 5)}.</li></ol>
+      <ol class="steps"><li>Rearrange: {m:-2x+y=1} and {m:x+y=7}. The determinant is {m:dmat(-2, 1; 1, 1)=(-2)*1-1*1=-2-1=-3}.</li><li>{m:mat(x; y)=-frac(1, 3)mat(1, -1; -1, -2)mat(1; 7)=-frac(1, 3)mat(-6; -15)=mat(2; 5)}.</li></ol>
       <p>The lines meet at {m:(2, 5)}. Check: {m:2*2+1=5} and {m:2+5=7}.</p>
     </div>
 
@@ -940,53 +942,53 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: putting it together</h2>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">One coffee and two cakes cost 8 pounds. Two coffees and three cakes cost 13 pounds. A coffee costs {m:x} pounds and a cake costs {m:y} pounds. Use matrices to solve {m:x+2y=8} and {m:2x+3y=13}. Find {m:x}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(1, 2; 2, 3)} is {m:dmat(1, 2; 2, 3)=-1}, so {m:A^(-1)=mat(-3, 2; 2, -1)}.</li></ol>
+      <p class="qtext">One coffee and three cakes cost 11 pounds. Two coffees and five cakes cost 19 pounds. A coffee costs {m:x} pounds and a cake costs {m:y} pounds. Use matrices to solve {m:x+3y=11} and {m:2x+5y=19}. Find {m:x}. Type only the number.</p>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(1, 3; 2, 5)} is {m:dmat(1, 3; 2, 5)=-1}, so {m:A^(-1)=mat(-5, 3; 2, -1)}.</li></ol>
       <ul class="wrong">
         <li data-if="-2">You took the determinant the wrong way round, as {m:1} in place of {m:-1}, so every entry of the solution has the wrong sign.</li>
-        <li data-if="34">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="68">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="3">That is the value of another unknown. You were asked for {m:x}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(1, 2; 2, 3)}, {m:b=mat(8; 13)}. {m:dmat(1, 2; 2, 3)=1*3-2*2=3-4=-1}. {m:A^(-1)=mat(-3, 2; 2, -1)}. {m:x=A^(-1) b=mat(-3, 2; 2, -1)mat(8; 13)=mat(2; 3)}. So {m:x=2} and {m:y=3}. Check: {m:1*2+2*3=8}, {m:2*2+3*3=13}.</p></div>
+      <div class="solution"><p>{m:A=mat(1, 3; 2, 5)}, <b>c</b> = {m:mat(11; 19)}. {m:dmat(1, 3; 2, 5)=1*5-3*2=5-6=-1}. {m:A^(-1)=mat(-5, 3; 2, -1)}. {m:mat(x; y)=mat(-5, 3; 2, -1)mat(11; 19)=mat(2; 3)}. So {m:x=2} and {m:y=3}. Check: {m:1*2+3*3=11}, {m:2*2+5*3=19}.</p></div>
     </div>
 
-    <div class="q" data-answers="2 | 5" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">The lines meet at one point. Use matrices to solve {m:y=2x+1} and {m:x+y=7}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(-2, 1; 1, 1)} is {m:dmat(-2, 1; 1, 1)=-3}, so {m:A^(-1)=-frac(1, 3)mat(1, -1; -1, -2)}.</li></ol>
+    <div class="q" data-answers="2 | 3" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The lines meet at one point. Use matrices to solve {m:y=3x-3} and {m:x+y=5}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>Rearrange {m:y=3x-3} first, to {m:-3x+y=-3}. The determinant of {m:mat(-3, 1; 1, 1)} is {m:dmat(-3, 1; 1, 1)=-4}, so {m:A^(-1)=-frac(1, 4)mat(1, -1; -1, -3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="-6 | -15">You left out the division by the determinant, {m:-3}. Divide every entry of the product by {m:-3}.</li>
-        <li data-if="-2 | -5">You took the determinant the wrong way round, as {m:3} in place of {m:-3}, so every entry of the solution has the wrong sign.</li>
-        <li data-if="5 | 2">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
-        <li data-if="5 | 8">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="-8 | -12">You left out the division by the determinant, {m:-4}. Divide every entry of the product by {m:-4}.</li>
+        <li data-if="-2 | -3">You took the determinant the wrong way round, as {m:4} in place of {m:-4}, so every entry of the solution has the wrong sign.</li>
+        <li data-if="3 | 2">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
+        <li data-if="14 | 2">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(-2, 1; 1, 1)}, {m:b=mat(1; 7)}. {m:dmat(-2, 1; 1, 1)=(-2)*1-1*1=-2-1=-3}. {m:A^(-1)=-frac(1, 3)mat(1, -1; -1, -2)}. {m:x=A^(-1) b=-frac(1, 3)mat(1, -1; -1, -2)mat(1; 7)=-frac(1, 3)mat(-6; -15)=mat(2; 5)}. So {m:x=2} and {m:y=5}. Check: {m:(-2)*2+1*5=1}, {m:1*2+1*5=7}.</p></div>
+      <div class="solution"><p>{m:y=3x-3} is {m:-3x+y=-3}. {m:A=mat(-3, 1; 1, 1)}, <b>c</b> = {m:mat(-3; 5)}. {m:dmat(-3, 1; 1, 1)=(-3)*1-1*1=-3-1=-4}. {m:A^(-1)=-frac(1, 4)mat(1, -1; -1, -3)}. {m:mat(x; y)=-frac(1, 4)mat(1, -1; -1, -3)mat(-3; 5)=-frac(1, 4)mat(-8; -12)=mat(2; 3)}. So {m:x=2} and {m:y=3}. Check: {m:(-3)*2+1*3=-3}, {m:1*2+1*3=5}.</p></div>
     </div>
 
-    <div class="q" data-answers="2 | 1" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">The matrix {m:M=mat(3, 1; 5, 2)} sends the point {m:P(x, y)} to {m:(7, 12)}, so these are the equations for {m:P}. Use matrices to solve {m:3x+y=7} and {m:5x+2y=12}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(3, 1; 5, 2)} is {m:dmat(3, 1; 5, 2)=1}, so {m:A^(-1)=mat(2, -1; -5, 3)}.</li></ol>
+    <div class="q" data-answers="1 | 3" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The matrix {m:M=mat(4, 1; 7, 2)} sends the point {m:P(x, y)} to {m:(7, 13)}, so these are the equations for {m:P}. Use matrices to solve {m:4x+y=7} and {m:7x+2y=13}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(4, 1; 7, 2)} is {m:dmat(4, 1; 7, 2)=1}, so {m:A^(-1)=mat(2, -1; -7, 4)}.</li></ol>
       <ul class="wrong">
-        <li data-if="33 | 59">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
-        <li data-if="26 | 71">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
-        <li data-if="1 | 2">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
+        <li data-if="41 | 75">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="27 | 101">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
+        <li data-if="3 | 1">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(3, 1; 5, 2)}, {m:b=mat(7; 12)}. {m:dmat(3, 1; 5, 2)=3*2-1*5=6-5=1}. {m:A^(-1)=mat(2, -1; -5, 3)}. {m:x=A^(-1) b=mat(2, -1; -5, 3)mat(7; 12)=mat(2; 1)}. So {m:x=2} and {m:y=1}. Check: {m:3*2+1*1=7}, {m:5*2+2*1=12}.</p></div>
+      <div class="solution"><p>{m:A=mat(4, 1; 7, 2)}, <b>c</b> = {m:mat(7; 13)}. {m:dmat(4, 1; 7, 2)=4*2-1*7=8-7=1}. {m:A^(-1)=mat(2, -1; -7, 4)}. {m:mat(x; y)=mat(2, -1; -7, 4)mat(7; 13)=mat(1; 3)}. So {m:x=1} and {m:y=3}. Check: {m:4*1+1*3=7}, {m:7*1+2*3=13}.</p></div>
     </div>
 
-    <div class="q" data-answers="3 | -3" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">The solution of {m:a x+2y=7} and {m:x+b y=6} is {m:x=3}, {m:y=-1}. Find {m:a} and {m:b}. Type {m:mat(a; b)} in the grid, with {m:a} in the top box and {m:b} in the bottom box.</p>
-      <ol class="ladder"><li>Put {m:x=3} and {m:y=-1} into each equation.</li><li>The first equation becomes {m:3a+2*(-1)=7}.</li></ol>
+    <div class="q" data-answers="4 | -4" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The solution of {m:a x+3y=5} and {m:2x+b y=8} is {m:x=2}, {m:y=-1}. Find {m:a} and {m:b}. Type {m:mat(a; b)} in the grid, with {m:a} in the top box and {m:b} in the bottom box.</p>
+      <ol class="ladder"><li>Put {m:x=2} and {m:y=-1} into each equation.</li><li>The first equation becomes {m:2a+3*(-1)=5}.</li></ol>
       <ul class="wrong">
-        <li data-if="5/3 | 3">You used {m:y=1} in place of {m:y=-1}. Then {m:3a+2=7} gives {m:a=frac(5, 3)}, and {m:3+b=6} gives {m:b=3}.</li>
+        <li data-if="1 | 4">You used {m:y=1} in place of {m:y=-1}. Then {m:2a+3=5} gives {m:a=1}, and {m:4+b=8} gives {m:b=4}.</li>
       </ul>
-      <div class="solution"><p>{m:3a+2*(-1)=7} gives {m:3a=9}, so {m:a=3}. {m:3+b*(-1)=6} gives {m:-b=3}, so {m:b=-3}.</p></div>
+      <div class="solution"><p>{m:2a+3*(-1)=5} gives {m:2a=8}, so {m:a=4}. {m:2*2+b*(-1)=8} gives {m:-b=4}, so {m:b=-4}.</p></div>
     </div>
 
     <div class="q" data-answers="1 | 2 | 3" data-mode="matrix" data-rows="3" data-cols="1">
       <p class="qtext">The curve {m:y=a x^2+b x+c} passes through {m:(1, 6)}, {m:(2, 11)} and {m:(3, 18)}. Putting each point in gives three equations. The inverse of the matrix of coefficients is {m:A^(-1)=-frac(1, 2)mat(-1, 2, -1; 5, -8, 3; -6, 6, -2)}. Use matrices to solve {m:a+b+c=6}, {m:4a+2b+c=11} and {m:9a+3b+c=18}. Type {m:mat(a; b; c)} in the grid, with {m:a}, {m:b} and {m:c} in the boxes from top to bottom.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The column of right-hand sides is {m:b=mat(6; 11; 18)}. Multiply the inverse by it.</li></ol>
+      <ol class="ladder"><li>Put {m:(1, 6)} in: {m:a*1^2+b*1+c=6}, so {m:a+b+c=6}. The unknowns are {m:a}, {m:b} and {m:c}, so the column of unknowns is {m:mat(a; b; c)}.</li><li>The right-hand column is {m:mat(6; 11; 18)}. Multiply the inverse by it, with the inverse on the left.</li></ol>
       <ul class="wrong">
-        <li data-if="35 | 64 | 105">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="35 | 64 | 105">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="59/2 | -16 | 9/2">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
         <li data-if="3 | 2 | 1">You wrote the solution the wrong way round. {m:a} is the top entry, {m:b} is the middle entry and {m:c} is the bottom entry.</li>
       </ul>
@@ -1006,29 +1008,29 @@
 
     <div class="q" data-answers="9/5" data-mode="value">
       <p class="qtext">Two straight lines meet at the point P. Use matrices to solve {m:3x+2y=12} and {m:x-y=1}. Find {m:y}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(3, 2; 1, -1)} is {m:dmat(3, 2; 1, -1)=-5}, so {m:A^(-1)=-frac(1, 5)mat(-1, -2; -1, 3)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(3, 2; 1, -1)} is {m:dmat(3, 2; 1, -1)=-5}, so {m:A^(-1)=-frac(1, 5)mat(-1, -2; -1, 3)}.</li></ol>
       <ul class="wrong">
         <li data-if="-9">You left out the division by the determinant, {m:-5}. Divide every entry of the product by {m:-5}.</li>
         <li data-if="-9/5">You took the determinant the wrong way round, as {m:5} in place of {m:-5}, so every entry of the solution has the wrong sign.</li>
         <li data-if="14/5">That is the value of another unknown. You were asked for {m:y}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(3, 2; 1, -1)}, {m:b=mat(12; 1)}. {m:dmat(3, 2; 1, -1)=3*(-1)-2*1=-3-2=-5}. {m:A^(-1)=-frac(1, 5)mat(-1, -2; -1, 3)}. {m:x=A^(-1) b=-frac(1, 5)mat(-1, -2; -1, 3)mat(12; 1)=-frac(1, 5)mat(-14; -9)=mat(frac(14, 5); frac(9, 5))}. So {m:x=frac(14, 5)} and {m:y=frac(9, 5)}. Check: {m:3*frac(14, 5)+2*frac(9, 5)=12}, {m:1*frac(14, 5)+(-1)*frac(9, 5)=1}.</p></div>
+      <div class="solution"><p>{m:A=mat(3, 2; 1, -1)}, <b>c</b> = {m:mat(12; 1)}. {m:dmat(3, 2; 1, -1)=3*(-1)-2*1=-3-2=-5}. {m:A^(-1)=-frac(1, 5)mat(-1, -2; -1, 3)}. {m:mat(x; y)=-frac(1, 5)mat(-1, -2; -1, 3)mat(12; 1)=-frac(1, 5)mat(-14; -9)=mat(frac(14, 5); frac(9, 5))}. So {m:x=frac(14, 5)} and {m:y=frac(9, 5)}. Check: {m:3*frac(14, 5)+2*frac(9, 5)=12}, {m:1*frac(14, 5)+(-1)*frac(9, 5)=1}.</p></div>
     </div>
   </div>
 </section>
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from the solution back to the equations</h2>
-    <p>So far you started with the equations and found the solution. You can also go the other way. You are given the solution, and you work out the right-hand side, or an unknown coefficient, or the equations themselves. The key fact is that a solution makes every equation true, so {m:b=A x}: multiply the matrix by the solution to get the right-hand side.</p>
+    <p>So far you started with the equations and found the solution. You can also go the other way. You are given the solution, and you work out the right-hand side, or an unknown coefficient, or the equations themselves. The key fact is that a solution makes every equation true, so <b>c</b> = {m:A}<b>x</b>: multiply the matrix by the solution to get the right-hand side.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the equations to the solution. Find the inverse and multiply: {m:x=A^(-1) b}.</p><p>{m:mat(3, 1; 5, 2)mat(x; y)=mat(5; 9)} gives {m:mat(x; y)=mat(1; 2)}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the solution back to the right-hand side. Multiply the matrix by the solution: {m:b=A x}. Or put the solution into an equation to find an unknown.</p><p>{m:mat(3, 1; 5, 2)mat(1; 2)=mat(5; 9)}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the equations to the solution. Find the inverse and multiply: <b>x</b> = {m:A^(-1)}<b>c</b>.</p><p>{m:mat(3, 1; 5, 2)mat(x; y)=mat(5; 9)} gives {m:mat(x; y)=mat(1; 2)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the solution back to the right-hand side. Multiply the matrix by the solution: <b>c</b> = {m:A}<b>x</b>. Or put the solution into an equation to find an unknown.</p><p>{m:mat(3, 1; 5, 2)mat(1; 2)=mat(5; 9)}.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: from the solution to the right-hand side</h3>
-      <p>The solution of {m:A x=b} is {m:x=(2, -1)}, where {m:A=mat(3, 1; 2, 4)}. Find {m:b}.</p>
-      <ol class="steps"><li>Multiply: {m:b=A x=mat(3, 1; 2, 4)mat(2; -1)}.</li><li>{m:mat(3*2+1*(-1); 2*2+4*(-1))=mat(5; 0)}.</li></ol>
-      <p>{m:b=mat(5; 0)}, so the equations were {m:3x+y=5} and {m:2x+4y=0}.</p>
+      <p>The solution of {m:A}<b>x</b> = <b>c</b> is {m:x=2}, {m:y=-1}, where {m:A=mat(3, 1; 2, 4)}. Find <b>c</b>.</p>
+      <ol class="steps"><li>Multiply: <b>c</b> = {m:A}<b>x</b> = {m:mat(3, 1; 2, 4)mat(2; -1)}.</li><li>{m:mat(3*2+1*(-1); 2*2+4*(-1))=mat(5; 0)}.</li></ol>
+      <p><b>c</b> = {m:mat(5; 0)}, so the equations were {m:3x+y=5} and {m:2x+4y=0}.</p>
     </div>
 
 
@@ -1042,9 +1044,9 @@
 
     <div class="worked">
       <h3>Worked example: from the inverse and the solution</h3>
-      <p>The inverse of {m:A} is {m:mat(2, -1; -5, 3)} and the solution of {m:A x=b} is {m:x=(1, 2)}. Find {m:b}.</p>
-      <ol class="steps"><li>{m:A} is the inverse of the matrix you were given: {m:A=mat(3, 1; 5, 2)}, because {m:dmat(2, -1; -5, 3)=2*3-(-1)*(-5)=6-5=1}.</li><li>{m:b=A x=mat(3, 1; 5, 2)mat(1; 2)=mat(3*1+1*2; 5*1+2*2)=mat(5; 9)}.</li></ol>
-      <p>{m:b=mat(5; 9)}. Check by going forwards: {m:mat(2, -1; -5, 3)mat(5; 9)=mat(1; 2)}.</p>
+      <p>The inverse of {m:A} is {m:mat(2, -1; -5, 3)} and the solution of {m:A}<b>x</b> = <b>c</b> is {m:x=1}, {m:y=2}. Find <b>c</b>.</p>
+      <ol class="steps"><li>{m:A} is the inverse of the matrix you were given: {m:A=mat(3, 1; 5, 2)}, because {m:dmat(2, -1; -5, 3)=2*3-(-1)*(-5)=6-5=1}.</li><li><b>c</b> = {m:A}<b>x</b> = {m:mat(3, 1; 5, 2)mat(1; 2)=mat(3*1+1*2; 5*1+2*2)=mat(5; 9)}.</li></ol>
+      <p><b>c</b> = {m:mat(5; 9)}. Check by going forwards: {m:mat(2, -1; -5, 3)mat(5; 9)=mat(1; 2)}.</p>
     </div>
 
 
@@ -1053,18 +1055,18 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="5 | 0" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">The solution of {m:A x=b} is {m:x=2}, {m:y=-1}, where {m:A=mat(3, 1; 2, 4)}. Find {m:b}. Type {m:b} in the grid.</p>
-      <ol class="ladder"><li>Multiply {m:A} by the column {m:mat(2; -1)}.</li><li>Row 1 is {m:3, 1} and the column is {m:2, -1}.</li></ol>
+    <div class="q" data-answers="7 | 6" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The solution of {m:A}<b>x</b> = <b>c</b> is {m:x=2}, {m:y=1}, where {m:A=mat(2, 3; 1, 4)}. Find <b>c</b>. Type <b>c</b> in the grid.</p>
+      <ol class="ladder"><li>Multiply {m:A} by the column {m:mat(2; 1)}.</li><li>Row 1 is {m:2, 3} and the column is {m:2, 1}.</li></ol>
       <ul class="wrong">
-        <li data-if="7 | 8">You treated {m:-1} as {m:1}. The top entry is {m:3*2+1*(-1)=6-1}, not {m:6+1}.</li>
-        <li data-if="-1 | 6">You put {m:x=-1} and {m:y=2}, the solution the wrong way round. {m:x} is {m:2} and {m:y} is {m:-1}.</li>
+        <li data-if="5 | 10">You used the columns of {m:A} in place of its rows. The top entry is row 1, {m:2, 3}, with the column: {m:2*2+3*1=7}.</li>
+        <li data-if="8 | 9">You put {m:x=1} and {m:y=2}, the solution the wrong way round. {m:x} is {m:2} and {m:y} is {m:1}.</li>
       </ul>
-      <div class="solution"><p>{m:b=A x=mat(3, 1; 2, 4)mat(2; -1)=mat(3*2+1*(-1); 2*2+4*(-1))=mat(5; 0)}.</p></div>
+      <div class="solution"><p><b>c</b> = {m:A}<b>x</b> = {m:mat(2, 3; 1, 4)mat(2; 1)}. Top: {m:2*2+3*1=7}. Bottom: {m:1*2+4*1=6}. So <b>c</b> = {m:mat(7; 6)}.</p></div>
     </div>
 
     <div class="q" data-answers="11" data-mode="value">
-      <p class="qtext">The solution of {m:4x-3y=p} and {m:x+y=1} is {m:x=2}, {m:y=-1}. Find {m:p}. Type only the number.</p>
+      <p class="qtext">The solution of {m:4x-3y=h} and {m:x+y=1} is {m:x=2}, {m:y=-1}. Find {m:h}. Type only the number.</p>
       <ol class="ladder"><li>Put {m:x=2} and {m:y=-1} into {m:4x-3y}.</li><li>{m:4*2=8} and {m:-3*(-1)=3}.</li></ol>
       <ul class="wrong">
         <li data-if="5">You treated {m:y=-1} as {m:y=1}. Then {m:4*2-3*1=5}. Taking away {m:-3} adds {m:3}.</li>
@@ -1092,23 +1094,23 @@
       <div class="solution"><p>{m:1+2=3} and {m:2*1-2=0}, so the first pair works. In the second pair {m:2*1-2=0} is not {m:4}. In the third pair {m:1-2=-1} is not {m:3}.</p></div>
     </div>
 
-    <div class="q" data-answers="5 | 9" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">The inverse of {m:A} is {m:mat(2, -1; -5, 3)}, and the solution of {m:A x=b} is {m:x=1}, {m:y=2}. Find {m:b}. Type {m:b} in the grid.</p>
-      <ol class="ladder"><li>{m:b=A x}, and you are given {m:A^(-1)}, not {m:A}.</li><li>Find {m:A} by inverting {m:mat(2, -1; -5, 3)}. Its determinant is {m:1}.</li></ol>
+    <div class="q" data-answers="5 | 14" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The inverse of {m:A} is {m:mat(3, -1; -5, 2)}, and the solution of {m:A}<b>x</b> = <b>c</b> is {m:x=1}, {m:y=3}. Find <b>c</b>. Type <b>c</b> in the grid.</p>
+      <ol class="ladder"><li><b>c</b> = {m:A}<b>x</b>, and you are given {m:A^(-1)}, not {m:A}.</li><li>Find {m:A} by inverting {m:mat(3, -1; -5, 2)}. Its determinant is {m:1}.</li></ol>
       <ul class="wrong">
-        <li data-if="0 | 1">You multiplied the solution by the inverse you were given. {m:b} is {m:A x}, and {m:A} is the inverse of that matrix.</li>
+        <li data-if="0 | 1">You multiplied the solution by the inverse you were given. <b>c</b> is {m:A}<b>x</b>, and {m:A} is the inverse of that matrix.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(3, 1; 5, 2)}, so {m:b=mat(3, 1; 5, 2)mat(1; 2)=mat(3*1+1*2; 5*1+2*2)=mat(5; 9)}.</p></div>
+      <div class="solution"><p>{m:dmat(3, -1; -5, 2)=3*2-(-1)*(-5)=6-5=1}, so {m:A=mat(2, 1; 5, 3)}. Then <b>c</b> = {m:mat(2, 1; 5, 3)mat(1; 3)=mat(2*1+1*3; 5*1+3*3)=mat(5; 14)}.</p></div>
     </div>
 
-    <div class="q" data-answers="2 | 3 | 5" data-mode="matrix" data-rows="3" data-cols="1">
-      <p class="qtext">The solution of {m:A x=b} is {m:x=2}, {m:y=-1}, {m:z=1}, where {m:A=mat(1, 1, 1; 1, 2, 3; 1, 3, 6)}. Find {m:b}. Type {m:b} in the grid.</p>
-      <ol class="ladder"><li>Multiply {m:A} by the column {m:mat(2; -1; 1)}.</li><li>Row 1 is {m:1, 1, 1}.</li></ol>
+    <div class="q" data-answers="0 | 2 | 5" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The solution of {m:A}<b>x</b> = <b>c</b> is {m:x=2}, {m:y=-1}, {m:z=1}, where {m:A=mat(1, 2, 0; 0, 1, 3; 2, 0, 1)}. Find <b>c</b>. Type <b>c</b> in the grid.</p>
+      <ol class="ladder"><li>Multiply {m:A} by the column {m:mat(2; -1; 1)}.</li><li>Row 1 is {m:1, 2, 0}.</li></ol>
       <ul class="wrong">
-        <li data-if="4 | 7 | 11">You treated {m:y=-1} as {m:1}. Each row has {m:-1} times its {m:y} coefficient, which is taken away.</li>
-        <li data-if="2 | 5 | 10">You used {m:x=1}, {m:y=-1}, {m:z=2}, the solution the wrong way round. {m:x} is the top entry.</li>
+        <li data-if="4 | 4 | 5">You treated {m:y=-1} as {m:1}. Each row has {m:-1} times its {m:y} coefficient, which is taken away.</li>
+        <li data-if="-1 | 5 | 4">You used {m:x=1}, {m:y=-1}, {m:z=2}, the solution the wrong way round. {m:x} is the top entry.</li>
       </ul>
-      <div class="solution"><p>{m:b=mat(1*2+1*(-1)+1*1; 1*2+2*(-1)+3*1; 1*2+3*(-1)+6*1)=mat(2; 3; 5)}.</p></div>
+      <div class="solution"><p><b>c</b> = {m:mat(1*2+2*(-1)+0*1; 0*2+1*(-1)+3*1; 2*2+0*(-1)+1*1)=mat(0; 2; 5)}.</p></div>
     </div>
   </div>
 </section>
@@ -1120,7 +1122,7 @@
       <p class="qtext"><b>Ana says:</b> {m:2x+3y=7} and {m:x-y=1} are the matrix equation {m:mat(2, 1; 3, -1)mat(x; y)=mat(7; 1)}. What went wrong?</p>
       <ul class="options">
         <li data-correct>She wrote the columns as rows. Row 1 is the first equation, so {m:A=mat(2, 3; 1, -1)}</li>
-        <li data-why="The right-hand sides go in their own column, b, on the other side of the equals sign.">She should have put the right-hand sides inside {m:A}</li>
+        <li data-why="The right-hand sides go in their own column, c, on the other side of the equals sign.">She should have put the right-hand sides inside {m:A}</li>
         <li data-why="The column of unknowns is x above y. The problem is the matrix: its first row should be the numbers of the first equation, 2 and 3.">The column of unknowns should be written as {m:y} above {m:x}</li>
       </ul>
       <ol class="ladder"><li>Multiply out the top row of her matrix.</li><li>Her top row gives {m:2x+y}, which is not the first equation.</li></ol>
@@ -1128,14 +1130,14 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ben says:</b> {m:A x=b}, so I multiply both sides by {m:A^(-1)} and get {m:x=b A^(-1)}. What went wrong?</p>
+      <p class="qtext"><b>Ben says:</b> {m:A}<b>x</b> = <b>c</b>, so I multiply both sides by {m:A^(-1)} and get <b>x</b> = <b>c</b>{m:A^(-1)}. What went wrong?</p>
       <ul class="options">
-        <li data-why="Matrix multiplication depends on the order. Also b is a column, so b times a 2 by 2 matrix is not even defined.">He is right, because matrices can be multiplied in either order</li>
-        <li data-correct>{m:A^(-1)} goes on the left of both sides, so {m:x=A^(-1) b}</li>
-        <li data-why="You cannot divide by a matrix. You multiply by its inverse, on the correct side.">He should have divided {m:b} by {m:A}</li>
+        <li data-why="Matrix multiplication depends on the order. Also c is a column, so c times a 2 by 2 matrix is not even defined.">He is right, because matrices can be multiplied in either order</li>
+        <li data-correct>{m:A^(-1)} goes on the left of both sides, so <b>x</b> = {m:A^(-1)}<b>c</b></li>
+        <li data-why="You cannot divide by a matrix. You multiply by its inverse, on the correct side.">He should have divided <b>c</b> by {m:A}</li>
       </ul>
-      <ol class="ladder"><li>Where is {m:A} in {m:A x}?</li><li>{m:A^(-1) A=I} only if the two are side by side.</li></ol>
-      <div class="solution"><p>In {m:A x}, {m:A} is on the left of {m:x}, so multiply on the left: {m:A^(-1) A x=A^(-1) b} gives {m:x=A^(-1) b}.</p></div>
+      <ol class="ladder"><li>Where is {m:A} in {m:A}<b>x</b>?</li><li>{m:A^(-1) A=I} only if the two are side by side.</li></ol>
+      <div class="solution"><p>In {m:A}<b>x</b>, {m:A} is on the left of <b>x</b>, so multiply on the left: {m:A^(-1) A}<b>x</b> = {m:A^(-1)}<b>c</b> gives <b>x</b> = {m:A^(-1)}<b>c</b>.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -1164,7 +1166,7 @@
       <p class="qtext"><b>Finn says:</b> the determinant of the matrix of coefficients is {m:-3}, which is negative, so the equations have no solution. What went wrong?</p>
       <ul class="options">
         <li data-correct>A negative determinant is fine. Only a determinant of 0 stops the method, and the solution is then found as usual</li>
-        <li data-why="You can divide by a negative number. Dividing by -3 just changes the signs.">He is right: you cannot divide by a negative number</li>
+        <li data-why="You can divide by a negative number. Dividing by -3 only changes the signs.">He is right: you cannot divide by a negative number</li>
         <li data-why="The determinant is -3 and you must keep its sign. Using 3 would give every entry of the solution the wrong sign.">He should have used {m:3} in place of {m:-3}</li>
       </ul>
       <ol class="ladder"><li>When does a matrix have an inverse?</li><li>It has an inverse when its determinant is not 0.</li></ol>
@@ -1179,7 +1181,7 @@
         <li data-why="Nothing needs swapping. x is the top entry and y the bottom. The error is that the entries were not divided by the determinant.">She should have swapped the {m:x} and {m:y} values</li>
       </ul>
       <ol class="ladder"><li>Check her answer in the first equation.</li><li>{m:3*14+2*9=60}, which is not 12.</li></ol>
-      <div class="solution"><p>{m:dmat(3, 2; 1, -1)=3*(-1)-2*1=-5}. {m:x=-frac(1, 5)mat(-1, -2; -1, 3)mat(12; 1)=-frac(1, 5)mat(-14; -9)=mat(frac(14, 5); frac(9, 5))}. Gina kept the minus sign, giving {m:mat(14; 9)}, but did not divide by 5.</p></div>
+      <div class="solution"><p>{m:dmat(3, 2; 1, -1)=3*(-1)-2*1=-5}. {m:mat(x; y)=-frac(1, 5)mat(-1, -2; -1, 3)mat(12; 1)=-frac(1, 5)mat(-14; -9)=mat(frac(14, 5); frac(9, 5))}. Gina kept the minus sign, giving {m:mat(14; 9)}, but did not divide by 5.</p></div>
     </div>
 
   </div>
@@ -1188,45 +1190,45 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="-3, 1 | 1, 4" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">Rearrange {m:y=3x-2} and {m:x+4y=11} so that the unknowns are on the left, then write them as {m:A mat(x; y)=b}. Type {m:A} in the grid.</p>
+      <p class="qtext">Rearrange {m:y=3x-2} and {m:x+4y=11} so that the unknowns are on the left, then write them as {m:A mat(x; y)} = <b>c</b>. Type {m:A} in the grid.</p>
       <ol class="ladder"><li>Move the {m:3x} to the left side of the first equation.</li><li>{m:y=3x-2} becomes {m:-3x+y=-2}.</li></ol>
       <ul class="wrong">
         <li data-if="3, 1 | 1, 4">You did not change the sign of {m:3x} when you moved it to the left. {m:y=3x-2} becomes {m:-3x+y=-2}.</li>
         <li data-if="1, -3 | 4, 1">You put the {m:y} column first. Keep {m:x} in the first column of every row.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(-3, 1; 1, 4)} and {m:b=mat(-2; 11)}.</p></div>
+      <div class="solution"><p>{m:A=mat(-3, 1; 1, 4)} and <b>c</b> = {m:mat(-2; 11)}.</p></div>
     </div>
 
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Use matrices to solve {m:2x+5y=3} and {m:x+3y=1}. Find {m:x}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(2, 5; 1, 3)} is {m:dmat(2, 5; 1, 3)=1}, so {m:A^(-1)=mat(3, -5; -1, 2)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(2, 5; 1, 3)} is {m:dmat(2, 5; 1, 3)=1}, so {m:A^(-1)=mat(3, -5; -1, 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="11">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="11">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="1">You did not swap the two numbers on the main diagonal of {m:A} when you made the inverse. The inverse swaps them.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(2, 5; 1, 3)}, {m:b=mat(3; 1)}. {m:dmat(2, 5; 1, 3)=2*3-5*1=6-5=1}. {m:A^(-1)=mat(3, -5; -1, 2)}. {m:x=A^(-1) b=mat(3, -5; -1, 2)mat(3; 1)=mat(4; -1)}. So {m:x=4} and {m:y=-1}. Check: {m:2*4+5*(-1)=3}, {m:1*4+3*(-1)=1}.</p></div>
+      <div class="solution"><p>{m:A=mat(2, 5; 1, 3)}, <b>c</b> = {m:mat(3; 1)}. {m:dmat(2, 5; 1, 3)=2*3-5*1=6-5=1}. {m:A^(-1)=mat(3, -5; -1, 2)}. {m:mat(x; y)=mat(3, -5; -1, 2)mat(3; 1)=mat(4; -1)}. So {m:x=4} and {m:y=-1}. Check: {m:2*4+5*(-1)=3}, {m:1*4+3*(-1)=1}.</p></div>
     </div>
 
     <div class="q" data-answers="-1/2 | 7/4" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">Use matrices to solve {m:5x+2y=1} and {m:3x+2y=2}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(5, 2; 3, 2)} is {m:dmat(5, 2; 3, 2)=4}, so {m:A^(-1)=frac(1, 4)mat(2, -2; -3, 5)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(5, 2; 3, 2)} is {m:dmat(5, 2; 3, 2)=4}, so {m:A^(-1)=frac(1, 4)mat(2, -2; -3, 5)}.</li></ol>
       <ul class="wrong">
         <li data-if="-2 | 7">You left out the division by the determinant, {m:4}. Divide every entry of the product by {m:4}.</li>
         <li data-if="3/2 | 13/4">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
         <li data-if="1/2 | -7/4">You took the determinant the wrong way round, as {m:-4} in place of {m:4}, so every entry of the solution has the wrong sign.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(5, 2; 3, 2)}, {m:b=mat(1; 2)}. {m:dmat(5, 2; 3, 2)=5*2-2*3=10-6=4}. {m:A^(-1)=frac(1, 4)mat(2, -2; -3, 5)}. {m:x=A^(-1) b=frac(1, 4)mat(2, -2; -3, 5)mat(1; 2)=frac(1, 4)mat(-2; 7)=mat(-frac(1, 2); frac(7, 4))}. So {m:x=-frac(1, 2)} and {m:y=frac(7, 4)}. Check: {m:5*(-frac(1, 2))+2*frac(7, 4)=1}, {m:3*(-frac(1, 2))+2*frac(7, 4)=2}.</p></div>
+      <div class="solution"><p>{m:A=mat(5, 2; 3, 2)}, <b>c</b> = {m:mat(1; 2)}. {m:dmat(5, 2; 3, 2)=5*2-2*3=10-6=4}. {m:A^(-1)=frac(1, 4)mat(2, -2; -3, 5)}. {m:mat(x; y)=frac(1, 4)mat(2, -2; -3, 5)mat(1; 2)=frac(1, 4)mat(-2; 7)=mat(-frac(1, 2); frac(7, 4))}. So {m:x=-frac(1, 2)} and {m:y=frac(7, 4)}. Check: {m:5*(-frac(1, 2))+2*frac(7, 4)=1}, {m:3*(-frac(1, 2))+2*frac(7, 4)=2}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">How many solutions do {m:3x+6y=9} and {m:x+2y=4} have?</p>
+      <p class="qtext">How many solutions do {m:2x-4y=6} and {m:x-2y=5} have?</p>
       <ul class="options">
         <li data-correct>None</li>
-        <li data-why="Three times the second equation is 3x+6y=12, not 9. The left-hand sides match but the right-hand sides do not, so the lines are parallel and different.">Infinitely many</li>
-        <li data-why="The determinant is 3*2-6*1=0, so there is no unique solution.">Exactly one</li>
+        <li data-why="Twice the second equation is 2x-4y=10, not 6. The left-hand sides match but the right-hand sides do not, so the lines are parallel and different.">Infinitely many</li>
+        <li data-why="The determinant is 2*(-2)-(-4)*1=0, so there is no unique solution.">Exactly one</li>
       </ul>
-      <ol class="ladder"><li>Find the determinant.</li><li>Multiply the second equation by 3 and compare with the first.</li></ol>
-      <div class="solution"><p>{m:dmat(3, 6; 1, 2)=3*2-6*1=0}. Three times the second equation is {m:3x+6y=12}. The first says {m:3x+6y=9}, so the lines are parallel and different: no solution.</p></div>
+      <ol class="ladder"><li>Find the determinant.</li><li>Multiply the second equation by 2 and compare with the first.</li></ol>
+      <div class="solution"><p>{m:dmat(2, -4; 1, -2)=2*(-2)-(-4)*1=0}. Twice the second equation is {m:2x-4y=10}. The first says {m:2x-4y=6}, so the lines are parallel and different: no solution.</p></div>
     </div>
 
     <div class="q" data-answers="4" data-mode="value">
@@ -1238,19 +1240,19 @@
       <div class="solution"><p>{m:k*3-6*2=3k-12}. {m:3k-12=0} gives {m:k=4}. Check: {m:dmat(4, 6; 2, 3)=4*3-6*2=12-12=0}.</p></div>
     </div>
 
-    <div class="q" data-answers="1 | 0 | 2" data-mode="matrix" data-rows="3" data-cols="1">
-      <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)}. Use matrices to solve {m:x+2y+3z=7}, {m:y+4z=8} and {m:5x+6y=5}. Type {m:mat(x; y; z)} in the grid, with {m:x}, {m:y} and {m:z} in the boxes from top to bottom.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The column of right-hand sides is {m:b=mat(7; 8; 5)}. Multiply the inverse by it.</li></ol>
+    <div class="q" data-answers="2 | 1 | -1" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The inverse of the matrix of coefficients is {m:A^(-1)=mat(3, -2, 3; -2, 2, -3; -1, 1, -1)}. Use matrices to solve {m:x+y=3}, {m:x+3z=-1} and {m:-y+2z=-3}. Type {m:mat(x; y; z)} in the grid, with {m:x}, {m:y} and {m:z} in the boxes from top to bottom.</p>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The column of right-hand sides is <b>c</b> = {m:mat(3; -1; -3)}. Multiply the inverse by it.</li></ol>
       <ul class="wrong">
-        <li data-if="38 | 28 | 83">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
-        <li data-if="-33 | 26 | 8">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
-        <li data-if="2 | 0 | 1">You wrote the solution the wrong way round. {m:x} is the top entry, {m:y} is the middle entry and {m:z} is the bottom entry.</li>
+        <li data-if="2 | -6 | -5">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="14 | -11 | 15">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
+        <li data-if="-1 | 1 | 2">You wrote the solution the wrong way round. {m:x} is the top entry, {m:y} is the middle entry and {m:z} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:b=mat(7; 8; 5)}. {m:x=A^(-1) b}. The matrix {m:mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)} times the column {m:mat(7; 8; 5)} gives {m:mat(1; 0; 2)}. So {m:x=1}, {m:y=0} and {m:z=2}. Check: {m:1*1+2*0+3*2=7}, {m:0*1+1*0+4*2=8}, {m:5*1+6*0+0*2=5}.</p></div>
+      <div class="solution"><p><b>c</b> = {m:mat(3; -1; -3)}. <b>x</b> = {m:A^(-1)}<b>c</b>. The matrix {m:mat(3, -2, 3; -2, 2, -3; -1, 1, -1)} times the column {m:mat(3; -1; -3)} gives {m:mat(2; 1; -1)}. So {m:x=2}, {m:y=1} and {m:z=-1}. Check: {m:1*2+1*1+0*(-1)=3}, {m:1*2+0*1+3*(-1)=-1}, {m:0*2+(-1)*1+2*(-1)=-3}.</p></div>
     </div>
 
     <div class="q" data-answers="23" data-mode="value">
-      <p class="qtext">The solution of {m:5x-2y=p} and {m:x+y=-1} is {m:x=3}, {m:y=-4}. Find {m:p}. Type only the number.</p>
+      <p class="qtext">The solution of {m:5x-2y=h} and {m:x+y=-1} is {m:x=3}, {m:y=-4}. Find {m:h}. Type only the number.</p>
       <ol class="ladder"><li>Put {m:x=3} and {m:y=-4} into {m:5x-2y}.</li><li>{m:5*3=15} and {m:-2*(-4)=8}.</li></ol>
       <ul class="wrong">
         <li data-if="7">You lost the sign of {m:-4}. Taking away {m:-2*(-4)} adds {m:8}, so {m:15+8=23}, not {m:15-8}.</li>
@@ -1259,36 +1261,36 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">{m:x+3z=4}, {m:2y-z=5} and {m:x+y+z=0} are written as {m:A mat(x; y; z)=b}. Which is {m:A}?</p>
+      <p class="qtext">{m:x+3z=4}, {m:2y-z=5} and {m:x+y+z=0} are written as {m:A mat(x; y; z)} = <b>c</b>. Which is {m:A}?</p>
       <ul class="options">
         <li data-correct>{m:mat(1, 0, 3; 0, 2, -1; 1, 1, 1)}</li>
         <li data-why="Each missing unknown has been given a coefficient of 1. A missing unknown has coefficient 0.">{m:mat(1, 1, 3; 1, 2, -1; 1, 1, 1)}</li>
         <li data-why="The columns have been written as rows. Each row of A is one equation, so row 1 is 1, 0, 3.">{m:mat(1, 0, 1; 0, 2, 1; 3, -1, 1)}</li>
       </ul>
-      <ol class="ladder"><li>Row 1 is the first equation, with {m:0} for the missing {m:y}.</li><li>Write each equation as {m:a x+b y+c z=d}.</li></ol>
+      <ol class="ladder"><li>Row 1 is the first equation, with {m:0} for the missing {m:y}.</li><li>Write each equation with all three unknowns in order, as in {m:1x+0y+3z=4}.</li></ol>
       <div class="solution"><p>{m:x+3z=4} is {m:1x+0y+3z=4}. {m:2y-z=5} is {m:0x+2y-1z=5}. {m:x+y+z=0} is {m:1x+1y+1z=0}. So {m:A=mat(1, 0, 3; 0, 2, -1; 1, 1, 1)}.</p></div>
     </div>
 
     <div class="q" data-answers="2 | 5" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">Find where two straight lines meet. Use matrices to solve {m:y=x+3} and {m:2x+y=9}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(-1, 1; 2, 1)} is {m:dmat(-1, 1; 2, 1)=-3}, so {m:A^(-1)=-frac(1, 3)mat(1, -1; -2, -1)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(-1, 1; 2, 1)} is {m:dmat(-1, 1; 2, 1)=-3}, so {m:A^(-1)=-frac(1, 3)mat(1, -1; -2, -1)}.</li></ol>
       <ul class="wrong">
         <li data-if="-6 | -15">You left out the division by the determinant, {m:-3}. Divide every entry of the product by {m:-3}.</li>
         <li data-if="-2 | -5">You took the determinant the wrong way round, as {m:3} in place of {m:-3}, so every entry of the solution has the wrong sign.</li>
         <li data-if="5 | 2">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(-1, 1; 2, 1)}, {m:b=mat(3; 9)}. {m:dmat(-1, 1; 2, 1)=(-1)*1-1*2=-1-2=-3}. {m:A^(-1)=-frac(1, 3)mat(1, -1; -2, -1)}. {m:x=A^(-1) b=-frac(1, 3)mat(1, -1; -2, -1)mat(3; 9)=-frac(1, 3)mat(-6; -15)=mat(2; 5)}. So {m:x=2} and {m:y=5}. Check: {m:(-1)*2+1*5=3}, {m:2*2+1*5=9}.</p></div>
+      <div class="solution"><p>{m:A=mat(-1, 1; 2, 1)}, <b>c</b> = {m:mat(3; 9)}. {m:dmat(-1, 1; 2, 1)=(-1)*1-1*2=-1-2=-3}. {m:A^(-1)=-frac(1, 3)mat(1, -1; -2, -1)}. {m:mat(x; y)=-frac(1, 3)mat(1, -1; -2, -1)mat(3; 9)=-frac(1, 3)mat(-6; -15)=mat(2; 5)}. So {m:x=2} and {m:y=5}. Check: {m:(-1)*2+1*5=3}, {m:2*2+1*5=9}.</p></div>
     </div>
 
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">Three pens and two rulers cost 13 pence. One pen and one ruler cost 5 pence. A pen costs {m:x} pence and a ruler costs {m:y} pence. Use matrices to solve {m:3x+2y=13} and {m:x+y=5}. Find {m:x}. Type only the number.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(3, 2; 1, 1)} is {m:dmat(3, 2; 1, 1)=1}, so {m:A^(-1)=mat(1, -2; -1, 3)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(3, 2; 1, 1)} is {m:dmat(3, 2; 1, 1)=1}, so {m:A^(-1)=mat(1, -2; -1, 3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="49">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="49">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="23">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
         <li data-if="2">That is the value of another unknown. You were asked for {m:x}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(3, 2; 1, 1)}, {m:b=mat(13; 5)}. {m:dmat(3, 2; 1, 1)=3*1-2*1=3-2=1}. {m:A^(-1)=mat(1, -2; -1, 3)}. {m:x=A^(-1) b=mat(1, -2; -1, 3)mat(13; 5)=mat(3; 2)}. So {m:x=3} and {m:y=2}. Check: {m:3*3+2*2=13}, {m:1*3+1*2=5}.</p></div>
+      <div class="solution"><p>{m:A=mat(3, 2; 1, 1)}, <b>c</b> = {m:mat(13; 5)}. {m:dmat(3, 2; 1, 1)=3*1-2*1=3-2=1}. {m:A^(-1)=mat(1, -2; -1, 3)}. {m:mat(x; y)=mat(1, -2; -1, 3)mat(13; 5)=mat(3; 2)}. So {m:x=3} and {m:y=2}. Check: {m:3*3+2*2=13}, {m:1*3+1*2=5}.</p></div>
     </div>
 
     <div class="q" data-answers="2, -2;-2, 2;2 or -2;-2 or 2" data-mode="value">
@@ -1314,7 +1316,7 @@
   <div class="wrap narrow">
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
-    <p><b>Question 1.</b> {m:3x+2y=4} and {m:7x+5y=9}. These equations are written as {m:A mat(x; y)=b}, where {m:A=mat(3, 2; 7, 5)}.</p>
+    <p><b>Question 1.</b> {m:3x+2y=4} and {m:7x+5y=9}. These equations are written as {m:A mat(x; y)} = <b>c</b>, where {m:A=mat(3, 2; 7, 5)}.</p>
     <div class="q" data-answers="1" data-mode="value" data-marks="1">
       <p class="qtext"><b>(a)</b> [1 mark] Find {m:det A}. Type only the number.</p>
       <ol class="ladder"><li>{m:a d=3*5} and {m:b c=2*7}.</li><li>Take {m:b c} away from {m:a d}.</li></ol>
@@ -1337,12 +1339,12 @@
 
     <div class="q" data-answers="2 | -1" data-mode="matrix" data-rows="2" data-cols="1" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] Use matrices to solve {m:3x+2y=4} and {m:7x+5y=9}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(3, 2; 7, 5)} is {m:dmat(3, 2; 7, 5)=1}, so {m:A^(-1)=mat(5, -2; -7, 3)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(3, 2; 7, 5)} is {m:dmat(3, 2; 7, 5)=1}, so {m:A^(-1)=mat(5, -2; -7, 3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="30 | 73">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="30 | 73">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
         <li data-if="-1 | 2">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(3, 2; 7, 5)}, {m:b=mat(4; 9)}. {m:dmat(3, 2; 7, 5)=3*5-2*7=15-14=1}. {m:A^(-1)=mat(5, -2; -7, 3)}. {m:x=A^(-1) b=mat(5, -2; -7, 3)mat(4; 9)=mat(2; -1)}. So {m:x=2} and {m:y=-1}. Check: {m:3*2+2*(-1)=4}, {m:7*2+5*(-1)=9}.</p><ul class="markscheme"><li><b>M1</b> for {m:x=A^(-1) b} with {m:A^(-1)} on the left of {m:b}</li><li><b>A1</b> for {m:x=2} and {m:y=-1}</li></ul></div>
+      <div class="solution"><p>{m:A=mat(3, 2; 7, 5)}, <b>c</b> = {m:mat(4; 9)}. {m:dmat(3, 2; 7, 5)=3*5-2*7=15-14=1}. {m:A^(-1)=mat(5, -2; -7, 3)}. {m:mat(x; y)=mat(5, -2; -7, 3)mat(4; 9)=mat(2; -1)}. So {m:x=2} and {m:y=-1}. Check: {m:3*2+2*(-1)=4}, {m:7*2+5*(-1)=9}.</p><ul class="markscheme"><li><b>M1</b> for <b>x</b> = {m:A^(-1)}<b>c</b> with {m:A^(-1)} on the left of <b>c</b></li><li><b>A1</b> for {m:x=2} and {m:y=-1}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="2">
@@ -1363,13 +1365,13 @@
 
     <div class="q" data-answers="4/5 | 7/5" data-mode="matrix" data-rows="2" data-cols="1" data-marks="2">
       <p class="qtext"><b>(f)</b> [2 marks] Now {m:k=1}, so the equations have the matrix of coefficients below. Use matrices to solve {m:x+3y=5} and {m:4x+2y=6}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(1, 3; 4, 2)} is {m:dmat(1, 3; 4, 2)=-10}, so {m:A^(-1)=-frac(1, 10)mat(2, -3; -4, 1)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(1, 3; 4, 2)} is {m:dmat(1, 3; 4, 2)=-10}, so {m:A^(-1)=-frac(1, 10)mat(2, -3; -4, 1)}.</li></ol>
       <ul class="wrong">
         <li data-if="-8 | -14">You left out the division by the determinant, {m:-10}. Divide every entry of the product by {m:-10}.</li>
         <li data-if="-4/5 | -7/5">You took the determinant the wrong way round, as {m:10} in place of {m:-10}, so every entry of the solution has the wrong sign.</li>
         <li data-if="-14/5 | -13/5">You swapped the main diagonal but did not change the signs of the other two entries of {m:A} when you made the inverse.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(1, 3; 4, 2)}, {m:b=mat(5; 6)}. {m:dmat(1, 3; 4, 2)=1*2-3*4=2-12=-10}. {m:A^(-1)=-frac(1, 10)mat(2, -3; -4, 1)}. {m:x=A^(-1) b=-frac(1, 10)mat(2, -3; -4, 1)mat(5; 6)=-frac(1, 10)mat(-8; -14)=mat(frac(4, 5); frac(7, 5))}. So {m:x=frac(4, 5)} and {m:y=frac(7, 5)}. Check: {m:1*frac(4, 5)+3*frac(7, 5)=5}, {m:4*frac(4, 5)+2*frac(7, 5)=6}.</p><ul class="markscheme"><li><b>M1</b> for the determinant {m:-10} and a method that uses the inverse</li><li><b>A1</b> for {m:x=frac(4, 5)} and {m:y=frac(7, 5)}</li></ul></div>
+      <div class="solution"><p>{m:A=mat(1, 3; 4, 2)}, <b>c</b> = {m:mat(5; 6)}. {m:dmat(1, 3; 4, 2)=1*2-3*4=2-12=-10}. {m:A^(-1)=-frac(1, 10)mat(2, -3; -4, 1)}. {m:mat(x; y)=-frac(1, 10)mat(2, -3; -4, 1)mat(5; 6)=-frac(1, 10)mat(-8; -14)=mat(frac(4, 5); frac(7, 5))}. So {m:x=frac(4, 5)} and {m:y=frac(7, 5)}. Check: {m:1*frac(4, 5)+3*frac(7, 5)=5}, {m:4*frac(4, 5)+2*frac(7, 5)=6}.</p><ul class="markscheme"><li><b>M1</b> for the determinant {m:-10} and a method that uses the inverse</li><li><b>A1</b> for {m:x=frac(4, 5)} and {m:y=frac(7, 5)}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="2">
@@ -1379,40 +1381,40 @@
     </div>
 
     <div class="q" data-answers="8" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(h)</b> [2 marks] The equations are now {m:3x+3y=6} and {m:4x+4y=c}. Find the value of {m:c} for which they have infinitely many solutions. Type only the number.</p>
+      <p class="qtext"><b>(h)</b> [2 marks] The equations are now {m:3x+3y=6} and {m:4x+4y=h}. Find the value of {m:h} for which they have infinitely many solutions. Type only the number.</p>
       <ol class="ladder"><li>The two equations must describe the same line.</li><li>The first equation is {m:x+y=2} when divided by 3.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You copied the {m:6} from the first equation. {m:4x+4y} is four times {m:x+y}, so {m:c} is four times {m:2}.</li>
+        <li data-if="6">You copied the {m:6} from the first equation. {m:4x+4y} is four times {m:x+y}, so {m:h} is four times {m:2}.</li>
       </ul>
-      <div class="solution"><p>{m:3x+3y=6} is {m:x+y=2}. {m:4x+4y=c} is {m:x+y=frac(c, 4)}. They are the same line when {m:frac(c, 4)=2}, so {m:c=8}.</p><ul class="markscheme"><li><b>M1</b> for writing both equations as {m:x+y} equals a number</li><li><b>A1</b> for {m:c=8}</li></ul></div>
+      <div class="solution"><p>{m:3x+3y=6} is {m:x+y=2}. {m:4x+4y=h} is {m:x+y=frac(h, 4)}. They are the same line when {m:frac(h, 4)=2}, so {m:h=8}.</p><ul class="markscheme"><li><b>M1</b> for writing both equations as {m:x+y} equals a number</li><li><b>A1</b> for {m:h=8}</li></ul></div>
     </div>
 
-    <p><b>Question 3.</b> {m:A=mat(1, 2, 3; 0, 1, 4; 5, 6, 0)} has inverse {m:A^(-1)=mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)}.</p>
-    <div class="q" data-answers="3 | -2 | 1" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
-      <p class="qtext"><b>(i)</b> [2 marks] The inverse of the matrix of coefficients is {m:A^(-1)=mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)}. Use matrices to solve {m:x+2y+3z=2}, {m:y+4z=2} and {m:5x+6y=3}. Type {m:mat(x; y; z)} in the grid, with {m:x}, {m:y} and {m:z} in the boxes from top to bottom.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The column of right-hand sides is {m:b=mat(2; 2; 3)}. Multiply the inverse by it.</li></ol>
+    <p><b>Question 3.</b> {m:A=mat(1, 0, 3; 0, 1, 2; -1, 1, 0)} has inverse {m:A^(-1)=mat(-2, 3, -3; -2, 3, -2; 1, -1, 1)}.</p>
+    <div class="q" data-answers="1 | 3 | -1" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(i)</b> [2 marks] The inverse of the matrix of coefficients is {m:A^(-1)=mat(-2, 3, -3; -2, 3, -2; 1, -1, 1)}. Use matrices to solve {m:x+3z=-2}, {m:y+2z=1} and {m:-x+y=2}. Type {m:mat(x; y; z)} in the grid, with {m:x}, {m:y} and {m:z} in the boxes from top to bottom.</p>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The column of right-hand sides is <b>c</b> = {m:mat(-2; 1; 2)}. Multiply the inverse by it.</li></ol>
       <ul class="wrong">
-        <li data-if="15 | 14 | 22">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1) b}, so use the inverse of {m:A}, not {m:A}.</li>
-        <li data-if="-23 | 18 | 5">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
-        <li data-if="1 | -2 | 3">You wrote the solution the wrong way round. {m:x} is the top entry, {m:y} is the middle entry and {m:z} is the bottom entry.</li>
+        <li data-if="4 | 5 | 3">You multiplied the right-hand column by {m:A} itself. The solution is {m:A^(-1)}<b>c</b>, so use the inverse of {m:A}, not {m:A}.</li>
+        <li data-if="4 | -5 | 6">You used the transpose of the inverse, with its rows and columns swapped. The first row of the inverse gives the first entry of the solution.</li>
+        <li data-if="-1 | 3 | 1">You wrote the solution the wrong way round. {m:x} is the top entry, {m:y} is the middle entry and {m:z} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:b=mat(2; 2; 3)}. {m:x=A^(-1) b}. The matrix {m:mat(-24, 18, 5; 20, -15, -4; -5, 4, 1)} times the column {m:mat(2; 2; 3)} gives {m:mat(3; -2; 1)}. So {m:x=3}, {m:y=-2} and {m:z=1}. Check: {m:1*3+2*(-2)+3*1=2}, {m:0*3+1*(-2)+4*1=2}, {m:5*3+6*(-2)+0*1=3}.</p><ul class="markscheme"><li><b>M1</b> for {m:x=A^(-1) b} with {m:A^(-1)} on the left</li><li><b>A1</b> for {m:x=3}, {m:y=-2} and {m:z=1}</li></ul></div>
+      <div class="solution"><p><b>c</b> = {m:mat(-2; 1; 2)}. <b>x</b> = {m:A^(-1)}<b>c</b>. The matrix {m:mat(-2, 3, -3; -2, 3, -2; 1, -1, 1)} times the column {m:mat(-2; 1; 2)} gives {m:mat(1; 3; -1)}. So {m:x=1}, {m:y=3} and {m:z=-1}. Check: {m:1*1+0*3+3*(-1)=-2}, {m:0*1+1*3+2*(-1)=1}, {m:(-1)*1+1*3+0*(-1)=2}.</p><ul class="markscheme"><li><b>M1</b> for <b>x</b> = {m:A^(-1)}<b>c</b> with {m:A^(-1)} on the left</li><li><b>A1</b> for {m:x=1}, {m:y=3} and {m:z=-1}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(j)</b> [2 marks] The matrix {m:B=mat(1, 2, 3; 4, 5, 6; 7, 8, 9)} is the matrix of coefficients of another set of three equations. Show that these equations do not have a unique solution. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(j)</b> [2 marks] The matrix {m:B=mat(1, 2, 1; 2, 1, 3; 3, 3, 4)} is the matrix of coefficients of another set of three equations. Show that these equations do not have a unique solution. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>A unique solution needs an inverse.</li><li>Work out the determinant.</li></ol>
-      <div class="solution"><p>{m:dmat(1, 2, 3; 4, 5, 6; 7, 8, 9)=1*(5*9-6*8)-2*(4*9-6*7)+3*(4*8-5*7)=1*(-3)-2*(-6)+3*(-3)=-3+12-9=0}. The determinant is 0, so {m:B} has no inverse and the equations have no unique solution.</p><ul class="markscheme"><li><b>M1</b> for a correct expansion of the determinant</li><li><b>A1</b> for {m:det B=0}, with the conclusion that there is no unique solution</li></ul></div>
+      <div class="solution"><p>{m:dmat(1, 2, 1; 2, 1, 3; 3, 3, 4)=1*(1*4-3*3)-2*(2*4-3*3)+1*(2*3-1*3)}, which is {m:1*(-5)-2*(-1)+1*3=-5+2+3=0}. The determinant is 0, so {m:B} has no inverse and the equations have no unique solution.</p><ul class="markscheme"><li><b>M1</b> for a correct expansion of the determinant</li><li><b>A1</b> for {m:det B=0}, with the conclusion that there is no unique solution</li></ul></div>
     </div>
 
     <p><b>Question 4.</b> The lines {m:y=3x-1} and {m:2x+y=9}.</p>
     <div class="q" data-answers="-3, 1 | 2, 1" data-mode="matrix" data-rows="2" data-cols="2" data-marks="1">
-      <p class="qtext"><b>(k)</b> [1 mark] Write the equations as {m:A mat(x; y)=b}. Type {m:A} in the grid.</p>
+      <p class="qtext"><b>(k)</b> [1 mark] Write the equations as {m:A mat(x; y)} = <b>c</b>. Type {m:A} in the grid.</p>
       <ol class="ladder"><li>Rearrange {m:y=3x-1} so that the unknowns are on the left.</li><li>{m:y=3x-1} becomes {m:-3x+y=-1}.</li></ol>
       <ul class="wrong">
         <li data-if="3, 1 | 2, 1">You did not change the sign of {m:3x} when you moved it to the left. {m:y=3x-1} becomes {m:-3x+y=-1}.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(-3, 1; 2, 1)} and {m:b=mat(-1; 9)}.</p><ul class="markscheme"><li><b>B1</b> for {m:mat(-3, 1; 2, 1)}</li></ul></div>
+      <div class="solution"><p>{m:A=mat(-3, 1; 2, 1)} and <b>c</b> = {m:mat(-1; 9)}.</p><ul class="markscheme"><li><b>B1</b> for {m:mat(-3, 1; 2, 1)}</li></ul></div>
     </div>
 
     <div class="q" data-answers="-5" data-mode="value" data-marks="1">
@@ -1427,19 +1429,19 @@
 
     <div class="q" data-answers="2 | 5" data-mode="matrix" data-rows="2" data-cols="1" data-marks="2">
       <p class="qtext"><b>(m)</b> [2 marks] Two straight lines meet at one point. Use matrices to solve {m:-3x+y=-1} and {m:2x+y=9}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
-      <ol class="ladder"><li>Write the equations as {m:A x=b}. The solution is {m:x=A^(-1) b}, with the inverse on the left.</li><li>The determinant of {m:mat(-3, 1; 2, 1)} is {m:dmat(-3, 1; 2, 1)=-5}, so {m:A^(-1)=-frac(1, 5)mat(1, -1; -2, -3)}.</li></ol>
+      <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(-3, 1; 2, 1)} is {m:dmat(-3, 1; 2, 1)=-5}, so {m:A^(-1)=-frac(1, 5)mat(1, -1; -2, -3)}.</li></ol>
       <ul class="wrong">
         <li data-if="-10 | -25">You left out the division by the determinant, {m:-5}. Divide every entry of the product by {m:-5}.</li>
         <li data-if="-2 | -5">You took the determinant the wrong way round, as {m:5} in place of {m:-5}, so every entry of the solution has the wrong sign.</li>
         <li data-if="5 | 2">You wrote the solution the wrong way round. {m:x} is the top entry and {m:y} is the bottom entry.</li>
       </ul>
-      <div class="solution"><p>{m:A=mat(-3, 1; 2, 1)}, {m:b=mat(-1; 9)}. {m:dmat(-3, 1; 2, 1)=(-3)*1-1*2=-3-2=-5}. {m:A^(-1)=-frac(1, 5)mat(1, -1; -2, -3)}. {m:x=A^(-1) b=-frac(1, 5)mat(1, -1; -2, -3)mat(-1; 9)=-frac(1, 5)mat(-10; -25)=mat(2; 5)}. So {m:x=2} and {m:y=5}. Check: {m:(-3)*2+1*5=-1}, {m:2*2+1*5=9}.</p><ul class="markscheme"><li><b>M1</b> for {m:x=A^(-1) b} with the inverse {m:-frac(1, 5)mat(1, -1; -2, -3)}</li><li><b>A1</b> for {m:x=2} and {m:y=5}</li></ul></div>
+      <div class="solution"><p>{m:A=mat(-3, 1; 2, 1)}, <b>c</b> = {m:mat(-1; 9)}. {m:dmat(-3, 1; 2, 1)=(-3)*1-1*2=-3-2=-5}. {m:A^(-1)=-frac(1, 5)mat(1, -1; -2, -3)}. {m:mat(x; y)=-frac(1, 5)mat(1, -1; -2, -3)mat(-1; 9)=-frac(1, 5)mat(-10; -25)=mat(2; 5)}. So {m:x=2} and {m:y=5}. Check: {m:(-3)*2+1*5=-1}, {m:2*2+1*5=9}.</p><ul class="markscheme"><li><b>M1</b> for <b>x</b> = {m:A^(-1)}<b>c</b> with the inverse {m:-frac(1, 5)mat(1, -1; -2, -3)}</li><li><b>A1</b> for {m:x=2} and {m:y=5}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(n)</b> [2 marks] Without solving them, explain why the equations have exactly one solution. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>When does a matrix have an inverse?</li><li>Use your answer to part (l).</li></ol>
-      <div class="solution"><p>{m:det A=-5}, which is not 0, so {m:A} has an inverse and {m:x=A^(-1) b} gives exactly one solution. (The gradients {m:3} and {m:-2} are different, so the lines cross at exactly one point.)</p><ul class="markscheme"><li><b>B1</b> for the determinant {m:-5} not being 0, so {m:A} has an inverse</li><li><b>B1</b> for the conclusion that there is exactly one solution</li></ul></div>
+      <div class="solution"><p>{m:det A=-5}, which is not 0, so {m:A} has an inverse and <b>x</b> = {m:A^(-1)}<b>c</b> gives exactly one solution. (The gradients {m:3} and {m:-2} are different, so the lines cross at exactly one point.)</p><ul class="markscheme"><li><b>B1</b> for the determinant {m:-5} not being 0, so {m:A} has an inverse</li><li><b>B1</b> for the conclusion that there is exactly one solution</li></ul></div>
     </div>
 
   </div>
@@ -1448,18 +1450,18 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why {m:x=A^(-1) b}.</b> Start with {m:A x=b}. Multiply both sides on the left by {m:A^(-1)}. The left side becomes {m:A^(-1) A x=I x=x}, and the right side is {m:A^(-1) b}. Every step is reversible, so this {m:x} really does solve the equations, and it is the only solution.</li>
-      <li><b>Why the side matters.</b> Matrices do not commute. {m:A^(-1) A=I} only works when the two are side by side, and in {m:A x} the matrix {m:A} is on the left. Also {m:b} is a column, so {m:b A^(-1)} is not even defined.</li>
-      <li><b>Why a zero determinant means no unique solution.</b> The solution {m:x=A^(-1) b} needs an inverse. A matrix with determinant 0 squashes the plane onto a line, so different points are sent to the same place. If {m:b} lies on that line, a whole line of points is sent to it, and there are infinitely many solutions. If {m:b} is off the line, no point is sent to it, and there is no solution.</li>
-      <li><b>Why the picture is two lines.</b> Each equation {m:a x+b y=c} is a straight line, and a solution is a point on both. Lines with different gradients cross once. Lines with the same gradient are either the same line or parallel. The determinant {m:a d-b c} is 0 exactly when the gradients match.</li>
-      <li><b>Why three equations work the same.</b> Nothing in the argument depends on the size. For {m:A} 3 by 3, {m:A^(-1) A=I} and {m:I x=x} still hold. Only the arithmetic of finding {m:A^(-1)} is longer.</li>
+      <li><b>Why the inverse gives the solution.</b> Start with {m:A}<b>x</b> = <b>c</b>. Multiply both sides on the left by {m:A^(-1)}. The left side becomes {m:A^(-1) A}<b>x</b> = {m:I}<b>x</b> = <b>x</b>, and the right side is {m:A^(-1)}<b>c</b>. Every step is reversible, so this <b>x</b> really does solve the equations, and it is the only solution.</li>
+      <li><b>Why the side matters.</b> Matrices do not commute. {m:A^(-1) A=I} only works when the two are side by side, and in {m:A}<b>x</b> the matrix {m:A} is on the left. Also <b>c</b> is a column, so <b>c</b>{m:A^(-1)} is not even defined.</li>
+      <li><b>Why a zero determinant means no unique solution.</b> The solution <b>x</b> = {m:A^(-1)}<b>c</b> needs an inverse. A matrix with determinant 0 squashes the plane onto a line, so different points are sent to the same place. If <b>c</b> lies on that line, a whole line of points is sent to it, and there are infinitely many solutions. If <b>c</b> is off the line, no point is sent to it, and there is no solution.</li>
+      <li><b>Why the picture is two lines.</b> Each of the equations {m:a x+b y=e} and {m:c x+d y=f} is a straight line, and a solution is a point on both. Lines with different gradients cross once. Lines with the same gradient are either the same line or parallel. The determinant {m:a d-b c} is 0 exactly when the gradients match.</li>
+      <li><b>Why three equations work the same.</b> Nothing in the argument depends on the size. For {m:A} 3 by 3, {m:A^(-1) A=I} and {m:I}<b>x</b> = <b>x</b> still hold. Only the arithmetic of finding {m:A^(-1)} is longer.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Writing the columns of the coefficients as rows. Each row of {m:A} is one equation.</li>
       <li>Forgetting that a missing unknown has coefficient 0, or leaving the unknowns in a different order in different rows.</li>
       <li>Not rearranging first, so that a term on the right-hand side is read with the wrong sign.</li>
-      <li>Writing {m:x=b A^(-1)}, or multiplying by {m:A} instead of by {m:A^(-1)}.</li>
+      <li>Writing <b>x</b> = <b>c</b>{m:A^(-1)}, or multiplying by {m:A} instead of by {m:A^(-1)}.</li>
       <li>Leaving out the division by the determinant, or dividing by its opposite. Keep the sign of the determinant.</li>
       <li>Thinking a negative determinant stops the method. Only a determinant of 0 does.</li>
       <li>Saying that a zero determinant means no solution. It means no unique solution: there may be none or infinitely many.</li>
@@ -1473,8 +1475,8 @@
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="simultaneous-equations-matrices">
-      <li><label><input type="checkbox"> write two or three linear equations as a matrix equation {m:A x=b}, rearranging first and writing 0 for a missing unknown</label></li>
-      <li><label><input type="checkbox"> solve two equations with {m:x=A^(-1) b} when the determinant is 1, and when it is not 1</label></li>
+      <li><label><input type="checkbox"> write two or three linear equations as a matrix equation {m:A}<b>x</b> = <b>c</b>, rearranging first and writing 0 for a missing unknown</label></li>
+      <li><label><input type="checkbox"> solve two equations with <b>x</b> = {m:A^(-1)}<b>c</b> when the determinant is 1, and when it is not 1</label></li>
       <li><label><input type="checkbox"> use a given inverse to solve equations, and solve with several right-hand sides</label></li>
       <li><label><input type="checkbox"> say that a determinant of 0 means no unique solution, and decide between no solution and infinitely many</label></li>
       <li><label><input type="checkbox"> find the unknown in the equations that makes the determinant 0</label></li>

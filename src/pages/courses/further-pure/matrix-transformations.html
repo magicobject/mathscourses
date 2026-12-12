@@ -315,7 +315,7 @@
       <ul class="options">
         <li data-correct>Exactly the points on the x-axis</li>
         <li data-why="A point on the y-axis, such as (0, 2), moves to (0, -2). Only the origin does not move.">Exactly the points on the y-axis</li>
-        <li data-why="Every point on the x-axis is on the mirror line, so every one stays where it is, not just the origin.">Only the origin</li>
+        <li data-why="Every point on the x-axis is on the mirror line, so every one stays where it is, not only the origin.">Only the origin</li>
       </ul>
       <ol class="ladder"><li>A point on the mirror line is its own mirror image.</li><li>The mirror line here is the x-axis.</li></ol>
       <div class="solution"><p>{m:mat(1, 0; 0, -1)mat(x; 0)=mat(x; 0)}, so every point of the x-axis stays where it is. A point {m:(x, y)} with {m:y != 0} moves to {m:(x, -y)}.</p></div>
@@ -337,7 +337,9 @@
   <div class="wrap narrow">
     <h2>3. Rotations about the origin</h2>
     <p>A <b>rotation</b> turns every point about a fixed point, the <b>centre</b>, through an angle. Here the centre is the origin. An angle is positive when the turn is <b>anticlockwise</b>, and a clockwise turn through {m:theta} is an anticlockwise turn through {m:-theta}.</p>
-    <p>To find the matrix of the rotation through {m:theta}, find where i and j go. Turn the point {m:(1, 0)} about the origin through {m:theta}. It stays on the circle of radius 1, and the new point is {m:(cos theta, sin theta)}. The point j is {m:90deg} further round, so it goes to the point at angle {m:theta+90deg}, which is {m:(-sin theta, cos theta)}. These are the columns:</p>
+    <p>To find the matrix of the rotation through {m:theta}, find where i and j go. Start with a quarter turn, {m:90deg} anticlockwise. The point i, {m:(1, 0)}, turns straight up to {m:(0, 1)}. The point j, {m:(0, 1)}, turns to the left, to {m:(-1, 0)}. A quarter turn sends any point {m:(x, y)} to {m:(-y, x)}. To see why, draw the right-angled triangle with corners at the origin, {m:(x, 0)} and {m:(x, y)}, and turn it. The side along the x-axis now points up the y-axis, so {m:(x, 0)} goes to {m:(0, x)}. The side that went up {m:y} now points to the left, so the corner {m:(x, y)} goes to {m:(-y, x)}.</p>
+    <p>Now turn through {m:30deg}. The point i stays on the circle of radius 1, so it goes to {m:(cos 30deg, sin 30deg)}, which is about {m:(0.87, 0.5)}. The point j starts a quarter turn ahead of i, and it stays a quarter turn ahead as they turn. So the image of j is the image of i turned a quarter turn more: {m:(0.87, 0.5)} goes to {m:(-0.5, 0.87)}.</p>
+    <p>The same works for any angle {m:theta}. The point i goes to {m:(cos theta, sin theta)}, and j goes to that point turned a quarter turn, which is {m:(-sin theta, cos theta)}. These are the columns:</p>
     <p>{m:mat(cos theta, -sin theta; sin theta, cos theta)}</p>
     <p>The special cases come from the exact values of sine and cosine. Rotation through {m:90deg} anticlockwise is {m:mat(0, -1; 1, 0)}. Rotation through {m:180deg} is {m:mat(-1, 0; 0, -1)}. Rotation through {m:270deg} anticlockwise, which is the same as {m:90deg} clockwise, is {m:mat(0, 1; -1, 0)}.</p>
     <figure class="figure-lg">{fig:matrix-transformations-rotate}<figcaption>The triangle T has corners {m:(1, 1)}, {m:(3, 1)} and {m:(3, 2)}. Its image T&prime; under the rotation through {m:90deg} anticlockwise about the origin has corners {m:(-1, 1)}, {m:(-1, 3)} and {m:(-2, 3)}.</figcaption></figure>
@@ -363,23 +365,23 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Find the image of {m:(2, 5)} under the rotation through {m:180deg} about the origin, which has matrix {m:mat(-1, 0; 0, -1)}.</p>
-      <ol class="steps"><li>Top number: {m:(-1)*2+0*5=}<span class="blank" data-answers="-2">___</span>.</li><li>Bottom number: {m:0*2+(-1)*5=}<span class="blank" data-answers="-5">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The image is {m:(-2, -5)}. A half turn changes the sign of both coordinates.</p></details>
+      <p>Find the image of {m:(2, 5)} under the rotation through {m:90deg} clockwise about the origin, which has matrix {m:mat(0, 1; -1, 0)}.</p>
+      <ol class="steps"><li>Top number: {m:0*2+1*5=}<span class="blank" data-answers="5">___</span>.</li><li>Bottom number: {m:(-1)*2+0*5=}<span class="blank" data-answers="-2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The image is {m:(5, -2)}. The point started above the x-axis, and a quarter turn clockwise has taken it below.</p></details>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: rotations about the origin</h2>
-    <div class="q" data-answers="0, -1 | 1, 0" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">Write down the matrix of the rotation through {m:90deg} anticlockwise about the origin.</p>
-      <ol class="ladder"><li>Where does i, the point {m:(1, 0)}, go when you turn it a quarter turn anticlockwise?</li><li>It goes straight up. j goes to the left.</li></ol>
+    <div class="q" data-answers="0, 1 | -1, 0" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Write down the matrix of the rotation through {m:270deg} anticlockwise about the origin.</p>
+      <ol class="ladder"><li>Turn i, the point {m:(1, 0)}, three quarter turns anticlockwise. Where does it end up?</li><li>It goes up, then left, then down, and ends at {m:(0, -1)}. Turn j the same way.</li></ol>
       <ul class="wrong">
-        <li data-if="0, 1 | -1, 0">That is the rotation through {m:90deg} clockwise. Anticlockwise, i goes up to {m:(0, 1)}, and that is the first column.</li>
-        <li data-if="0, 1 | 1, 0">That is the reflection in the line y = x. In a rotation, j goes to {m:(-1, 0)}, so the top right entry is {m:-1}.</li>
+        <li data-if="0, -1 | 1, 0">That is the rotation through {m:90deg} anticlockwise, one quarter turn. After three quarter turns, i is straight down at {m:(0, -1)}, and that is the first column.</li>
+        <li data-if="0, 1 | 1, 0">That is the reflection in the line y = x. After three quarter turns, i is at {m:(0, -1)}, so the bottom left entry is {m:-1}.</li>
       </ul>
-      <div class="solution"><p>i goes to {m:(0, 1)} and j goes to {m:(-1, 0)}, so the matrix is {m:mat(0, -1; 1, 0)}.</p></div>
+      <div class="solution"><p>i goes to {m:(0, -1)} and j goes to {m:(1, 0)}, so the matrix is {m:mat(0, 1; -1, 0)}. Check with the formula: {m:cos 270deg=0} and {m:sin 270deg=-1}.</p></div>
     </div>
     <div class="q" data-answers="-1, 0 | 0, -1" data-mode="matrix" data-rows="2" data-cols="2">
       <p class="qtext">Write down the matrix of the rotation through {m:180deg} about the origin.</p>
@@ -389,13 +391,13 @@
       </ul>
       <div class="solution"><p>i goes to {m:(-1, 0)} and j goes to {m:(0, -1)}, so the matrix is {m:mat(-1, 0; 0, -1)}. This is the same as {m:cos 180deg=-1} and {m:sin 180deg=0} in the general matrix.</p></div>
     </div>
-    <div class="q" data-answers="0, 1 | -1, 0" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">Write down the matrix of the rotation through {m:90deg} clockwise about the origin.</p>
-      <ol class="ladder"><li>Where does i go when you turn it a quarter turn clockwise?</li><li>It goes straight down.</li></ol>
+    <div class="q" data-answers="sqrt(2)/2, sqrt(2)/2 | -sqrt(2)/2, sqrt(2)/2;1/sqrt(2), 1/sqrt(2) | -1/sqrt(2), 1/sqrt(2)" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Write down the matrix of the rotation through {m:45deg} clockwise about the origin. Type a square root as <span class="typed">sqrt(2)</span>.</p>
+      <ol class="ladder"><li>A clockwise turn of {m:45deg} is an anticlockwise turn of {m:-45deg}. Use the matrix {m:mat(cos theta, -sin theta; sin theta, cos theta)} with {m:theta=-45deg}.</li><li>{m:cos(-45deg)=frac(sqrt(2), 2)}, and {m:sin(-45deg)=-frac(sqrt(2), 2)} because i turns down, below the x-axis.</li></ol>
       <ul class="wrong">
-        <li data-if="0, -1 | 1, 0">That is the rotation through {m:90deg} anticlockwise. Clockwise, i goes down to {m:(0, -1)}, and that is the first column.</li>
+        <li data-if="sqrt(2)/2, -sqrt(2)/2 | sqrt(2)/2, sqrt(2)/2">That is the rotation through {m:45deg} anticlockwise. Clockwise, i goes down below the x-axis, so the bottom left entry, {m:sin(-45deg)}, is negative.</li>
       </ul>
-      <div class="solution"><p>i goes to {m:(0, -1)} and j goes to {m:(1, 0)}, so the matrix is {m:mat(0, 1; -1, 0)}.</p></div>
+      <div class="solution"><p>i goes to {m:(frac(sqrt(2), 2), -frac(sqrt(2), 2))}, down and to the right, and j goes to {m:(frac(sqrt(2), 2), frac(sqrt(2), 2))}. The matrix is {m:mat(frac(sqrt(2), 2), frac(sqrt(2), 2); -frac(sqrt(2), 2), frac(sqrt(2), 2))}. The value {m:frac(1, sqrt(2))} is the same number, and is also accepted.</p></div>
     </div>
     <div class="q" data-answers="-1 | 4" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">Find the image of the point {m:(4, 1)} under the rotation through {m:90deg} anticlockwise about the origin.</p>
@@ -405,14 +407,14 @@
       </ul>
       <div class="solution"><p>{m:mat(0, -1; 1, 0)mat(4; 1)=mat(0*4+(-1)*1; 1*4+0*1)=mat(-1; 4)}. The image is {m:(-1, 4)}.</p></div>
     </div>
-    <div class="q" data-answers="1/2, -sqrt(3)/2 | sqrt(3)/2, 1/2;0.5, -sqrt(3)/2 | sqrt(3)/2, 0.5" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">Write down the matrix of the rotation through {m:60deg} anticlockwise about the origin. Type a square root as <span class="typed">sqrt(3)</span>.</p>
-      <ol class="ladder"><li>Use the matrix {m:mat(cos theta, -sin theta; sin theta, cos theta)} with {m:theta=60deg}.</li><li>{m:cos 60deg=frac(1, 2)} and {m:sin 60deg=frac(sqrt(3), 2)}.</li></ol>
+    <div class="q" data-answers="sqrt(3)/2, 1/2 | -1/2, sqrt(3)/2;sqrt(3)/2, 0.5 | -0.5, sqrt(3)/2" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Write down the matrix of the rotation through {m:30deg} clockwise about the origin. Type a square root as <span class="typed">sqrt(3)</span>.</p>
+      <ol class="ladder"><li>A clockwise turn of {m:30deg} is an anticlockwise turn of {m:-30deg}. Use the matrix {m:mat(cos theta, -sin theta; sin theta, cos theta)} with {m:theta=-30deg}.</li><li>{m:cos(-30deg)=frac(sqrt(3), 2)} and {m:sin(-30deg)=-frac(1, 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/2, sqrt(3)/2 | -sqrt(3)/2, 1/2">That is the rotation through {m:60deg} clockwise. The minus sign belongs in row 1, with the sine.</li>
-        <li data-if="sqrt(3)/2, -1/2 | 1/2, sqrt(3)/2">That is the rotation through {m:30deg}. You swapped the values of {m:cos 60deg} and {m:sin 60deg}: cosine is the one that is {m:frac(1, 2)}.</li>
+        <li data-if="sqrt(3)/2, -1/2 | 1/2, sqrt(3)/2">That is the rotation through {m:30deg} anticlockwise. Clockwise, i goes down below the x-axis, so the bottom left entry, {m:sin(-30deg)}, is {m:-frac(1, 2)}.</li>
+        <li data-if="1/2, sqrt(3)/2 | -sqrt(3)/2, 1/2">That is the rotation through {m:60deg} clockwise. You swapped the values of cosine and sine: {m:cos 30deg} is the one that is {m:frac(sqrt(3), 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:cos 60deg=frac(1, 2)} and {m:sin 60deg=frac(sqrt(3), 2)}, so the matrix is {m:mat(frac(1, 2), -frac(sqrt(3), 2); frac(sqrt(3), 2), frac(1, 2))}.</p></div>
+      <div class="solution"><p>{m:cos(-30deg)=frac(sqrt(3), 2)} and {m:sin(-30deg)=-frac(1, 2)}, so the matrix is {m:mat(frac(sqrt(3), 2), frac(1, 2); -frac(1, 2), frac(sqrt(3), 2))}.</p></div>
     </div>
     <div class="q" data-answers="sqrt(2)/2, -sqrt(2)/2 | sqrt(2)/2, sqrt(2)/2;1/sqrt(2), -1/sqrt(2) | 1/sqrt(2), 1/sqrt(2)" data-mode="matrix" data-rows="2" data-cols="2">
       <p class="qtext">Write down the matrix of the rotation through {m:45deg} anticlockwise about the origin. Type a square root as <span class="typed">sqrt(2)</span>.</p>
@@ -431,14 +433,14 @@
       <div class="solution"><p>{m:mat(0, -1; 1, 0)mat(a; 2)=mat(-2; a)}. The top number {m:-2} agrees with the question. The bottom number is {m:a=5}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which transformation has matrix {m:mat(0, 1; -1, 0)}?</p>
+      <p class="qtext">Which transformation has matrix {m:mat(frac(1, 2), frac(sqrt(3), 2); -frac(sqrt(3), 2), frac(1, 2))}?</p>
       <ul class="options">
-        <li data-correct>Rotation through 90 degrees clockwise about the origin</li>
-        <li data-why="Here i goes to (0, -1), which is straight down. A quarter turn that takes i downwards is clockwise.">Rotation through 90 degrees anticlockwise about the origin</li>
-        <li data-why="A reflection in y = x has 1 in both of the places off the diagonal. Here one of them is -1.">Reflection in the line y = x</li>
+        <li data-correct>Rotation through 60 degrees clockwise about the origin</li>
+        <li data-why="Here i goes to a point with a negative y-coordinate, below the x-axis. A turn that takes i downwards is clockwise.">Rotation through 60 degrees anticlockwise about the origin</li>
+        <li data-why="The top left entry is the cosine of the angle, and it is 1/2. The cosine of 30 degrees is not 1/2: the cosine of 60 degrees is.">Rotation through 30 degrees clockwise about the origin</li>
       </ul>
-      <ol class="ladder"><li>Find where i and j go.</li><li>i goes to {m:(0, -1)} and j goes to {m:(1, 0)}. Which way round is that?</li></ol>
-      <div class="solution"><p>i goes down to {m:(0, -1)} and j goes to {m:(1, 0)}. That is a quarter turn clockwise, matching the matrix for {m:-90deg}.</p></div>
+      <ol class="ladder"><li>Find where i goes: it is the first column.</li><li>i goes to {m:(frac(1, 2), -frac(sqrt(3), 2))}. Which angle has cosine {m:frac(1, 2)}, and does i turn up or down?</li></ol>
+      <div class="solution"><p>i goes to {m:(cos theta, sin theta)}, which is {m:(frac(1, 2), -frac(sqrt(3), 2))}. {m:cos 60deg=frac(1, 2)}, and i is below the x-axis, so {m:theta=-60deg}. That is the rotation through {m:60deg} clockwise.</p></div>
     </div>
     <div class="q" data-answers="90" data-mode="value">
       <p class="qtext">A rotation through {m:270deg} anticlockwise is the same as a rotation through how many degrees clockwise? Type only the number.</p>
@@ -560,13 +562,13 @@
       <ol class="ladder"><li>An enlargement sends i to {m:(k, 0)} and j to {m:(0, k)} for the same number {m:k}.</li><li>Look for a matrix with the same number twice on the diagonal and zeros elsewhere.</li></ol>
       <div class="solution"><p>{m:mat(2, 0; 0, 2)} sends i to {m:(2, 0)} and j to {m:(0, 2)}, so every distance from the origin doubles.</p></div>
     </div>
-    <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">A stretch parallel to the x-axis with scale factor 3 sends the point {m:(2, k)} to the point {m:(6, 5)}. Find {m:k}. Type only the number.</p>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">A stretch parallel to the x-axis with scale factor 3 sends the point {m:(4, k)} to the point {m:(12, -2)}. Find {m:k}. Type only the number.</p>
       <ol class="ladder"><li>Which coordinate does a stretch parallel to the x-axis change?</li><li>The y-coordinate stays the same.</li></ol>
       <ul class="wrong">
-        <li data-if="15">Only the x-coordinate is multiplied by 3. The y-coordinate stays the same.</li>
+        <li data-if="-2/3">You divided {m:-2} by 3. Only the x-coordinate is multiplied by 3. The y-coordinate stays the same, so {m:k} is the y-coordinate of the image.</li>
       </ul>
-      <div class="solution"><p>{m:mat(3, 0; 0, 1)mat(2; k)=mat(6; k)}. The top number {m:6} agrees, and the bottom number gives {m:k=5}.</p></div>
+      <div class="solution"><p>{m:mat(3, 0; 0, 1)mat(4; k)=mat(12; k)}. The top number {m:12} agrees, and the bottom number gives {m:k=-2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Under which transformation does every point on the y-axis stay where it is?</p>
@@ -632,39 +634,39 @@
       <ol class="ladder"><li>The reflection in the x-axis comes first, so its matrix {m:mat(1, 0; 0, -1)} goes on the right.</li><li>Multiply {m:mat(-1, 0; 0, 1)mat(1, 0; 0, -1)}.</li></ol>
       <div class="solution"><p>{m:mat(-1, 0; 0, 1)mat(1, 0; 0, -1)=mat((-1)*1+0*0, (-1)*0+0*(-1); 0*1+1*0, 0*0+1*(-1))=mat(-1, 0; 0, -1)}. This is the rotation through {m:180deg}.</p></div>
     </div>
-    <div class="q" data-answers="0, -1 | -1, 0" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">Find the single matrix for the rotation through {m:90deg} anticlockwise followed by the reflection in the x-axis.</p>
-      <ol class="ladder"><li>The rotation comes first, so its matrix goes on the right.</li><li>Multiply {m:mat(1, 0; 0, -1)mat(0, -1; 1, 0)}.</li></ol>
-      <ul class="wrong">
-        <li data-if="0, 1 | 1, 0">That is the other order: the reflection first, then the rotation. The matrix of the first transformation goes on the right, next to the point.</li>
-      </ul>
-      <div class="solution"><p>{m:mat(1, 0; 0, -1)mat(0, -1; 1, 0)=mat(0, -1; -1, 0)}.</p></div>
-    </div>
     <div class="q" data-answers="0, 1 | 1, 0" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">Find the single matrix for the reflection in the x-axis followed by the rotation through {m:90deg} anticlockwise.</p>
-      <ol class="ladder"><li>The reflection comes first, so its matrix goes on the right.</li><li>Multiply {m:mat(0, -1; 1, 0)mat(1, 0; 0, -1)}.</li></ol>
+      <p class="qtext">Find the single matrix for the rotation through {m:90deg} anticlockwise followed by the reflection in the y-axis.</p>
+      <ol class="ladder"><li>The rotation comes first, so its matrix goes on the right.</li><li>Multiply {m:mat(-1, 0; 0, 1)mat(0, -1; 1, 0)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0, -1 | -1, 0">That is the other order: the rotation first, then the reflection. The matrix of the first transformation goes on the right, next to the point.</li>
+        <li data-if="0, -1 | -1, 0">That is the other order: the reflection first, then the rotation. The matrix of the first transformation goes on the right, next to the point.</li>
       </ul>
-      <div class="solution"><p>{m:mat(0, -1; 1, 0)mat(1, 0; 0, -1)=mat(0, 1; 1, 0)}.</p></div>
+      <div class="solution"><p>{m:mat(-1, 0; 0, 1)mat(0, -1; 1, 0)=mat(0, 1; 1, 0)}. This is the reflection in the line {m:y=x}.</p></div>
     </div>
-    <div class="q" data-answers="0, -1 | 2, 0" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">{m:A=mat(2, 0; 0, 1)} is a stretch and {m:B=mat(0, -1; 1, 0)} is the rotation through {m:90deg} anticlockwise. Find the single matrix for A followed by B.</p>
-      <ol class="ladder"><li>A comes first, so it goes on the right: you need {m:BA}.</li><li>Row 1 of B is {m:0, -1} and column 1 of A is {m:2, 0}.</li></ol>
+    <div class="q" data-answers="0, -1 | -1, 0" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Find the single matrix for the reflection in the y-axis followed by the rotation through {m:90deg} anticlockwise.</p>
+      <ol class="ladder"><li>The reflection comes first, so its matrix goes on the right.</li><li>Multiply {m:mat(0, -1; 1, 0)mat(-1, 0; 0, 1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0, -2 | 1, 0">That is {m:AB}, which does B first and then A. The first transformation, A, goes on the right: {m:BA}.</li>
+        <li data-if="0, 1 | 1, 0">That is the other order: the rotation first, then the reflection. The matrix of the first transformation goes on the right, next to the point.</li>
       </ul>
-      <div class="solution"><p>{m:BA=mat(0, -1; 1, 0)mat(2, 0; 0, 1)=mat(0*2+(-1)*0, 0*0+(-1)*1; 1*2+0*0, 1*0+0*1)=mat(0, -1; 2, 0)}.</p></div>
+      <div class="solution"><p>{m:mat(0, -1; 1, 0)mat(-1, 0; 0, 1)=mat(0, -1; -1, 0)}. This is the reflection in the line {m:y=-x}.</p></div>
+    </div>
+    <div class="q" data-answers="0, -4 | 1, 0" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">A is the stretch parallel to the y-axis with scale factor 4, and B is the rotation through {m:90deg} anticlockwise. Find the single matrix for A followed by B.</p>
+      <ol class="ladder"><li>{m:A=mat(1, 0; 0, 4)} and {m:B=mat(0, -1; 1, 0)}. A comes first, so it goes on the right: you need {m:BA}.</li><li>Row 1 of B is {m:0, -1} and column 2 of A is {m:0, 4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0, -1 | 4, 0">That is {m:AB}, which does B first and then A. The first transformation, A, goes on the right: {m:BA}.</li>
+      </ul>
+      <div class="solution"><p>{m:BA=mat(0, -1; 1, 0)mat(1, 0; 0, 4)}, which is {m:mat(0, -4; 1, 0)}. Top row: {m:0*1+(-1)*0=0} and {m:0*0+(-1)*4=-4}. Bottom row: {m:1*1+0*0=1} and {m:1*0+0*4=0}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The rotation through {m:90deg} anticlockwise about the origin is done twice. What single transformation is this?</p>
+      <p class="qtext">The rotation through {m:90deg} clockwise about the origin is done twice. What single transformation is this?</p>
       <ul class="options">
         <li data-correct>Rotation through 180 degrees about the origin</li>
-        <li data-why="Doing a quarter turn twice gives a half turn. The angles add.">Rotation through 90 degrees anticlockwise about the origin</li>
+        <li data-why="Doing a quarter turn twice gives a half turn. The angles add.">Rotation through 90 degrees clockwise about the origin</li>
         <li data-why="The product of the matrix with itself has -1 on the diagonal and 0 elsewhere. A reflection in y = x has 0 on the diagonal.">Reflection in the line y = x</li>
       </ul>
-      <ol class="ladder"><li>Two quarter turns make how many degrees?</li><li>Or multiply {m:mat(0, -1; 1, 0)} by itself.</li></ol>
-      <div class="solution"><p>{m:mat(0, -1; 1, 0)mat(0, -1; 1, 0)=mat(-1, 0; 0, -1)}, the rotation through {m:180deg}.</p></div>
+      <ol class="ladder"><li>Two quarter turns clockwise make how many degrees?</li><li>Or multiply {m:mat(0, 1; -1, 0)} by itself.</li></ol>
+      <div class="solution"><p>{m:mat(0, 1; -1, 0)mat(0, 1; -1, 0)=mat(-1, 0; 0, -1)}, the rotation through {m:180deg}. A half turn is the same whichever way round you turn.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">How many times must the rotation through {m:90deg} anticlockwise be done, at least, to return every point to where it started? Type only the number.</p>
@@ -765,14 +767,14 @@
       <div class="solution"><p>{m:mat(0, -5; 5, 0)=5mat(0, -1; 1, 0)}. The matrix {m:mat(0, -1; 1, 0)} is the rotation through {m:90deg} anticlockwise, and the 5 is an enlargement with scale factor 5.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Describe the transformation with matrix {m:mat(-1, 0; 0, -1)}.</p>
+      <p class="qtext">Describe the transformation with matrix {m:mat(0, 2; 2, 0)}.</p>
       <ul class="options">
-        <li data-correct>A rotation through 180 degrees about the origin, which is also an enlargement with scale factor -1</li>
-        <li data-why="The matrix of that reflection has zeros on the diagonal and -1 in the other two places.">The reflection in the line y = -x</li>
-        <li data-why="That changes only the sign of y. This matrix changes the sign of both coordinates.">The reflection in the x-axis</li>
+        <li data-correct>An enlargement with scale factor 2 and the reflection in the line y = x, in either order</li>
+        <li data-why="The reflection in y = -x has -1 in both places off the diagonal. This matrix has no minus sign.">An enlargement with scale factor 2 and the reflection in the line y = -x, in either order</li>
+        <li data-why="A stretch keeps i on the x-axis. Here i goes to (0, 2), on the y-axis.">A stretch parallel to both axes with scale factor 2</li>
       </ul>
-      <ol class="ladder"><li>Find where i and j go.</li><li>i goes to {m:(-1, 0)} and j goes to {m:(0, -1)}. Both coordinates change sign.</li></ol>
-      <div class="solution"><p>Every point {m:(x, y)} goes to {m:(-x, -y)}, the point on the other side of the origin the same distance away. That is a half turn, and also the enlargement with scale factor {m:-1}.</p></div>
+      <ol class="ladder"><li>Divide every entry by 2 to find the pattern.</li><li>{m:frac(1, 2)mat(0, 2; 2, 0)=mat(0, 1; 1, 0)}.</li></ol>
+      <div class="solution"><p>{m:mat(0, 2; 2, 0)=2mat(0, 1; 1, 0)}. The matrix {m:mat(0, 1; 1, 0)} is the reflection in the line {m:y=x}, and the 2 is an enlargement with scale factor 2. Each column is 2 from the origin, so every length is doubled.</p></div>
     </div>
     <div class="q" data-answers="-4" data-mode="value">
       <p class="qtext">The matrix {m:mat(k, 0; 0, k)} sends the point {m:(2, -3)} to the point {m:(-8, 12)}. Find {m:k}. Type only the number.</p>
@@ -782,31 +784,31 @@
       </ul>
       <div class="solution"><p>{m:mat(k, 0; 0, k)mat(2; -3)=mat(2k; -3k)}. So {m:2k=-8}, giving {m:k=-4}. Check: {m:-3*(-4)=12}.</p></div>
     </div>
-    <div class="q" data-answers="53.1" data-mode="value">
-      <p class="qtext">{m:M=mat(0.6, -0.8; 0.8, 0.6)} is a rotation about the origin through an angle {m:theta} anticlockwise, with {m:theta} between {m:0deg} and {m:90deg}. Find {m:theta} in degrees to 1 decimal place. Type only the number.</p>
-      <ol class="ladder"><li>The top left entry of a rotation matrix is {m:cos theta}.</li><li>{m:cos theta=0.6}. Use the inverse cosine on your calculator in degree mode.</li></ol>
+    <div class="q" data-answers="36.9" data-mode="value">
+      <p class="qtext">{m:M=mat(0.8, -0.6; 0.6, 0.8)} is a rotation about the origin through an angle {m:theta} anticlockwise, with {m:theta} between {m:0deg} and {m:90deg}. Find {m:theta} in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The top left entry of a rotation matrix is {m:cos theta}.</li><li>{m:cos theta=0.8}. Use the inverse cosine on your calculator in degree mode.</li></ol>
       <ul class="wrong">
-        <li data-if="36.9">That is the angle whose sine is 0.6. In the rotation matrix the top left entry is the cosine, {m:cos theta=0.6}, and the sine is 0.8.</li>
+        <li data-if="53.1">That is the angle whose sine is 0.8. In the rotation matrix the top left entry is the cosine, {m:cos theta=0.8}, and the sine is 0.6.</li>
       </ul>
-      <div class="solution"><p>{m:cos theta=0.6} gives {m:theta=53.13deg}, which is {m:53.1deg} to 1 decimal place. The sine of this angle is 0.8, which is the bottom left entry, so the matrix is consistent.</p></div>
+      <div class="solution"><p>{m:cos theta=0.8} gives {m:theta=36.87deg}, which is {m:36.9deg} to 1 decimal place. The sine of this angle is 0.6, which is the bottom left entry, so the matrix is consistent.</p></div>
     </div>
     <div class="q" data-answers="1, 0 | 0, 1" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">{m:A=mat(0, 1; 1, 0)}. Work out {m:A^2}.</p>
-      <ol class="ladder"><li>{m:A^2=AA}. Each entry is a row of A times a column of A.</li><li>Top left: {m:0*0+1*1}.</li></ol>
+      <p class="qtext">{m:A=mat(1, 2; 0, -1)}. Work out {m:A^2}.</p>
+      <ol class="ladder"><li>{m:A^2=AA}. Each entry is a row of A times a column of A.</li><li>Top right: row 1 of A is {m:1, 2} and column 2 of A is {m:2, -1}, so work out {m:1*2+2*(-1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0, 1 | 1, 0">You squared each entry. {m:A^2=AA} is a row times a column in each place, and the top left entry is {m:0*0+1*1=1}.</li>
+        <li data-if="1, 4 | 0, 1">You squared each entry. {m:A^2=AA} is a row times a column in each place, and the top right entry is {m:1*2+2*(-1)=0}.</li>
       </ul>
-      <div class="solution"><p>{m:AA=mat(0*0+1*1, 0*1+1*0; 1*0+0*1, 1*1+0*0)=mat(1, 0; 0, 1)}. Reflecting twice in the line {m:y=x} puts every point back where it started.</p></div>
+      <div class="solution"><p>{m:AA=mat(1, 0; 0, 1)}. Top row: {m:1*1+2*0=1} and {m:1*2+2*(-1)=0}. Bottom row: {m:0*1+(-1)*0=0} and {m:0*2+(-1)*(-1)=1}. So doing A twice puts every point back where it started.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:mat(1, 0; 0, -1)mat(1, 0; 0, -1)=mat(1, 0; 0, 1)}. What does this say about the reflection in the x-axis?</p>
+      <p class="qtext">The product {m:mat(1, 0; 0, 3)mat(1, 0; 0, frac(1, 3))} is the identity matrix. What does this say about these two stretches parallel to the y-axis?</p>
       <ul class="options">
-        <li data-correct>Doing it twice puts every point back where it started</li>
-        <li data-why="The reflection in the y-axis has a different matrix, with -1 in the top left and 1 in the bottom right.">It is the same transformation as the reflection in the y-axis</li>
-        <li data-why="A reflection is not a rotation. The product of the reflection with itself is the identity, which does nothing.">It is the same as a rotation</li>
+        <li data-correct>The stretch with scale factor 3 undoes the stretch with scale factor 1/3, so every point ends where it started</li>
+        <li data-why="They multiply the y-coordinates by different numbers, 3 and 1/3, so they move points to different places.">The two stretches are the same transformation</li>
+        <li data-why="The stretch with scale factor 3, done twice, multiplies every y-coordinate by 9, so it does not put points back.">Doing either stretch twice puts every point back where it started</li>
       </ul>
-      <ol class="ladder"><li>The matrix on the right is the identity matrix.</li><li>What does the identity matrix do to every point?</li></ol>
-      <div class="solution"><p>The product is the identity matrix, which leaves every point alone. So reflecting twice in the same line undoes the first reflection.</p></div>
+      <ol class="ladder"><li>What does the identity matrix do to every point?</li><li>The matrix on the right acts first: it multiplies every y-coordinate by {m:frac(1, 3)}. Then the other one multiplies it by 3.</li></ol>
+      <div class="solution"><p>{m:mat(1, 0; 0, 3)mat(1, 0; 0, frac(1, 3))=mat(1, 0; 0, 1)}, the identity, which leaves every point alone. Each y-coordinate is divided by 3 and then multiplied by 3, so the second stretch undoes the first.</p></div>
     </div>
   </div>
 </section>
@@ -883,29 +885,29 @@
       </ul>
       <div class="solution"><p>{m:mat(1, 0, 0; 0, -1, 0; 0, 0, 1)mat(2; -1; 4)=mat(2; 1; 4)}. The image is {m:(2, 1, 4)}.</p></div>
     </div>
-    <div class="q" data-answers="0, -1, 0 | 1, 0, 0 | 0, 0, 1" data-mode="matrix" data-rows="3" data-cols="3">
-      <p class="qtext">Write down the matrix of the rotation through {m:90deg} about the z-axis, in the direction where i turns towards j.</p>
-      <ol class="ladder"><li>The z-axis stays fixed, so k stays at {m:(0, 0, 1)}.</li><li>i turns towards j, so i goes to {m:(0, 1, 0)}.</li></ol>
+    <div class="q" data-answers="0, 1, 0 | -1, 0, 0 | 0, 0, 1" data-mode="matrix" data-rows="3" data-cols="3">
+      <p class="qtext">Write down the matrix of the rotation through {m:90deg} about the z-axis, in the direction where j turns towards i.</p>
+      <ol class="ladder"><li>The z-axis stays fixed, so k stays at {m:(0, 0, 1)}.</li><li>j turns towards i, so j goes to {m:(1, 0, 0)}. Then i turns on, to {m:(0, -1, 0)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0, 1, 0 | -1, 0, 0 | 0, 0, 1">That turns the other way, with i going to {m:(0, -1, 0)}. The question says i turns towards j, so i goes to {m:(0, 1, 0)}, the first column.</li>
+        <li data-if="0, -1, 0 | 1, 0, 0 | 0, 0, 1">That turns the other way, with i going to {m:(0, 1, 0)}, towards j. The question says j turns towards i, so j goes to {m:(1, 0, 0)}, the second column.</li>
       </ul>
-      <div class="solution"><p>i goes to {m:(0, 1, 0)}, j goes to {m:(-1, 0, 0)} and k stays at {m:(0, 0, 1)}. The matrix is {m:mat(0, -1, 0; 1, 0, 0; 0, 0, 1)}.</p></div>
+      <div class="solution"><p>i goes to {m:(0, -1, 0)}, j goes to {m:(1, 0, 0)} and k stays at {m:(0, 0, 1)}. The matrix is {m:mat(0, 1, 0; -1, 0, 0; 0, 0, 1)}.</p></div>
     </div>
-    <div class="q" data-answers="1, 0, 0 | 0, -1, 0 | 0, 0, -1" data-mode="matrix" data-rows="3" data-cols="3">
-      <p class="qtext">Write down the matrix of the rotation through {m:180deg} about the x-axis.</p>
-      <ol class="ladder"><li>The points on the x-axis do not move, so i stays at {m:(1, 0, 0)}.</li><li>A half turn about the x-axis changes the signs of y and z.</li></ol>
+    <div class="q" data-answers="-1, 0, 0 | 0, 1, 0 | 0, 0, -1" data-mode="matrix" data-rows="3" data-cols="3">
+      <p class="qtext">Write down the matrix of the rotation through {m:180deg} about the y-axis.</p>
+      <ol class="ladder"><li>The points on the y-axis do not move, so j stays at {m:(0, 1, 0)}.</li><li>A half turn about the y-axis changes the signs of x and z.</li></ol>
       <ul class="wrong">
-        <li data-if="-1, 0, 0 | 0, -1, 0 | 0, 0, -1">That changes all three signs, so it moves the points on the x-axis. In a rotation about the x-axis they stay where they are, so the top left entry is 1.</li>
+        <li data-if="-1, 0, 0 | 0, -1, 0 | 0, 0, -1">That changes all three signs, so it moves the points on the y-axis. In a rotation about the y-axis they stay where they are, so the middle entry is 1.</li>
       </ul>
-      <div class="solution"><p>i stays at {m:(1, 0, 0)}, j goes to {m:(0, -1, 0)} and k goes to {m:(0, 0, -1)}. The matrix is {m:mat(1, 0, 0; 0, -1, 0; 0, 0, -1)}.</p></div>
+      <div class="solution"><p>j stays at {m:(0, 1, 0)}, i goes to {m:(-1, 0, 0)} and k goes to {m:(0, 0, -1)}. The matrix is {m:mat(-1, 0, 0; 0, 1, 0; 0, 0, -1)}.</p></div>
     </div>
-    <div class="q" data-answers="1, 0, 0 | 0, 0, -1 | 0, 1, 0" data-mode="matrix" data-rows="3" data-cols="3">
-      <p class="qtext">Write down the matrix of the rotation through {m:90deg} about the x-axis, in the direction where j turns towards k.</p>
-      <ol class="ladder"><li>The x-axis stays fixed, so i stays at {m:(1, 0, 0)}.</li><li>j turns towards k, so j goes to {m:(0, 0, 1)}.</li></ol>
+    <div class="q" data-answers="1, 0, 0 | 0, 0, 1 | 0, -1, 0" data-mode="matrix" data-rows="3" data-cols="3">
+      <p class="qtext">Write down the matrix of the rotation through {m:90deg} about the x-axis, in the direction where k turns towards j.</p>
+      <ol class="ladder"><li>The x-axis stays fixed, so i stays at {m:(1, 0, 0)}.</li><li>k turns towards j, so k goes to {m:(0, 1, 0)}. Then j turns on, to {m:(0, 0, -1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1, 0, 0 | 0, 0, 1 | 0, -1, 0">That turns the other way, with j going to {m:(0, 0, -1)}. The question says j turns towards k, so j goes to {m:(0, 0, 1)}, the second column.</li>
+        <li data-if="1, 0, 0 | 0, 0, -1 | 0, 1, 0">That turns the other way, with j going to {m:(0, 0, 1)}, towards k. The question says k turns towards j, so k goes to {m:(0, 1, 0)}, the third column.</li>
       </ul>
-      <div class="solution"><p>i stays put, j goes to {m:(0, 0, 1)} and k goes to {m:(0, -1, 0)}, which is the next step round. The matrix is {m:mat(1, 0, 0; 0, 0, -1; 0, 1, 0)}.</p></div>
+      <div class="solution"><p>i stays put, k goes to {m:(0, 1, 0)} and j goes to {m:(0, 0, -1)}. The matrix is {m:mat(1, 0, 0; 0, 0, 1; 0, -1, 0)}.</p></div>
     </div>
     <div class="q" data-answers="3 | 2 | -1" data-mode="matrix" data-rows="3" data-cols="1">
       <p class="qtext">The rotation through {m:90deg} about the y-axis, in the direction where k turns towards i, has matrix {m:mat(0, 0, 1; 0, 1, 0; -1, 0, 0)}. Find the image of the point {m:(1, 2, 3)}.</p>
@@ -916,22 +918,22 @@
       <div class="solution"><p>{m:mat(0, 0, 1; 0, 1, 0; -1, 0, 0)mat(1; 2; 3)=mat(0*1+0*2+1*3; 0*1+1*2+0*3; (-1)*1+0*2+0*3)=mat(3; 2; -1)}. The image is {m:(3, 2, -1)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:M=mat(0, -1, 0; 1, 0, 0; 0, 0, 1)} is a rotation. About which axis?</p>
+      <p class="qtext">{m:M=mat(0, 0, -1; 0, 1, 0; 1, 0, 0)} is a rotation. About which axis?</p>
       <ul class="options">
-        <li data-correct>The z-axis</li>
-        <li data-why="In a rotation about the x-axis the points of the x-axis stay where they are. Here i goes to (0, 1, 0), so it moves.">The x-axis</li>
-        <li data-why="In a rotation about the y-axis the points of the y-axis stay where they are. Here j goes to (-1, 0, 0), so it moves.">The y-axis</li>
+        <li data-correct>The y-axis</li>
+        <li data-why="In a rotation about the x-axis the points of the x-axis stay where they are. Here i goes to (0, 0, 1), so it moves.">The x-axis</li>
+        <li data-why="In a rotation about the z-axis the points of the z-axis stay where they are. Here k goes to (-1, 0, 0), so it moves.">The z-axis</li>
       </ul>
       <ol class="ladder"><li>The axis of the rotation is the one whose points do not move.</li><li>Find the images of i, j and k: they are the columns.</li></ol>
-      <div class="solution"><p>The third column is {m:(0, 0, 1)}, so k stays where it is. The other two columns move. The axis is the z-axis.</p></div>
+      <div class="solution"><p>The second column is {m:(0, 1, 0)}, so j stays where it is. The other two columns move. The axis is the y-axis.</p></div>
     </div>
-    <div class="q" data-answers="0, -1, 0 | 0, 0, -1 | 1, 0, 0" data-mode="matrix" data-rows="3" data-cols="3">
-      <p class="qtext">{m:Z=mat(0, -1, 0; 1, 0, 0; 0, 0, 1)} is the rotation through {m:90deg} about the z-axis and {m:X=mat(1, 0, 0; 0, 0, -1; 0, 1, 0)} is the rotation through {m:90deg} about the x-axis. Find the single matrix for Z followed by X.</p>
-      <ol class="ladder"><li>Z comes first, so it goes on the right: you need {m:XZ}.</li><li>Row 1 of X is {m:1, 0, 0}. The first row of {m:XZ} is the first row of Z.</li></ol>
+    <div class="q" data-answers="1, 0, 0 | 0, 0, 1 | 0, 1, 0" data-mode="matrix" data-rows="3" data-cols="3">
+      <p class="qtext">Find the single matrix for the reflection in the plane {m:z=0} followed by the rotation through {m:90deg} about the x-axis, in the direction where j turns towards k.</p>
+      <ol class="ladder"><li>The reflection is {m:H=mat(1, 0, 0; 0, 1, 0; 0, 0, -1)} and the rotation is {m:X=mat(1, 0, 0; 0, 0, -1; 0, 1, 0)}. The reflection comes first, so it goes on the right: you need {m:XH}.</li><li>H only changes the sign of the third column of X.</li></ol>
       <ul class="wrong">
-        <li data-if="0, 0, 1 | 1, 0, 0 | 0, 1, 0">That is {m:ZX}, which does X first and then Z. The first transformation, Z, goes on the right: {m:XZ}.</li>
+        <li data-if="1, 0, 0 | 0, 0, -1 | 0, -1, 0">That is {m:HX}, which does the rotation first and then the reflection. The first transformation, the reflection, goes on the right: {m:XH}.</li>
       </ul>
-      <div class="solution"><p>{m:XZ=mat(1*0+0*1+0*0, 1*(-1)+0*0+0*0, 1*0+0*0+0*1; 0*0+0*1+(-1)*0, 0*(-1)+0*0+(-1)*0, 0*0+0*0+(-1)*1; 0*0+1*1+0*0, 0*(-1)+1*0+0*0, 0*0+1*0+0*1)=mat(0, -1, 0; 0, 0, -1; 1, 0, 0)}.</p></div>
+      <div class="solution"><p>{m:XH=mat(1, 0, 0; 0, 0, -1; 0, 1, 0)mat(1, 0, 0; 0, 1, 0; 0, 0, -1)}, which is {m:mat(1, 0, 0; 0, 0, 1; 0, 1, 0)}. Check with k: the reflection sends it to {m:(0, 0, -1)}, and the rotation then sends that to {m:(0, 1, 0)}, which is the third column.</p></div>
     </div>
   </div>
 </section>
@@ -973,10 +975,10 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: moving shapes and finding unknown entries</h2>
     <div class="q" data-answers="-1, -1, -3 | 2, 4, 2" data-mode="matrix" data-rows="2" data-cols="3">
-      <p class="qtext">The triangle with corners {m:(2, 1)}, {m:(4, 1)} and {m:(2, 3)} has corner matrix {m:P=mat(2, 4, 2; 1, 1, 3)}. Work out its image under the rotation through {m:90deg} anticlockwise, with matrix {m:mat(0, -1; 1, 0)}, as one matrix.</p>
-      <ol class="ladder"><li>Multiply the rotation matrix by P.</li><li>The first row of the answer is {m:0, -1} times each column of P.</li></ol>
+      <p class="qtext">The triangle with corners {m:(2, 1)}, {m:(4, 1)} and {m:(2, 3)} has corner matrix {m:P=mat(2, 4, 2; 1, 1, 3)}. Work out its image under the rotation through {m:90deg} anticlockwise about the origin, as one matrix.</p>
+      <ol class="ladder"><li>The rotation has matrix {m:mat(0, -1; 1, 0)}. Multiply it by P.</li><li>The first row of the answer is {m:0, -1} times each column of P.</li></ol>
       <ul class="wrong">
-        <li data-if="1, 1, 3 | -2, -4, -2">That is the image under the rotation through {m:90deg} clockwise. Use the matrix in the question, {m:mat(0, -1; 1, 0)}.</li>
+        <li data-if="1, 1, 3 | -2, -4, -2">That is the image under the rotation through {m:90deg} clockwise. The rotation anticlockwise has matrix {m:mat(0, -1; 1, 0)}.</li>
       </ul>
       <div class="solution"><p>{m:mat(0, -1; 1, 0)mat(2, 4, 2; 1, 1, 3)=mat(0*2+(-1)*1, 0*4+(-1)*1, 0*2+(-1)*3; 1*2+0*1, 1*4+0*1, 1*2+0*3)=mat(-1, -1, -3; 2, 4, 2)}.</p></div>
     </div>
@@ -989,28 +991,28 @@
       <div class="solution"><p>{m:mat(1, 0; 0, 2)mat(1, 2, 0; 1, 0, 2)=mat(1*1+0*1, 1*2+0*0, 1*0+0*2; 0*1+2*1, 0*2+2*0, 0*0+2*2)=mat(1, 2, 0; 2, 0, 4)}.</p></div>
     </div>
     <div class="q" data-answers="-1, -1, -3, -3 | -1, -3, -3, -1" data-mode="matrix" data-rows="2" data-cols="4">
-      <p class="qtext">A square has corner matrix {m:P=mat(1, 3, 3, 1; 1, 1, 3, 3)}. Work out its image under the reflection in the line {m:y=-x}, which has matrix {m:mat(0, -1; -1, 0)}.</p>
-      <ol class="ladder"><li>Multiply the reflection matrix by P. Each point {m:(x, y)} goes to {m:(-y, -x)}.</li><li>The first corner {m:(1, 1)} goes to {m:(-1, -1)}.</li></ol>
+      <p class="qtext">A square has corner matrix {m:P=mat(1, 3, 3, 1; 1, 1, 3, 3)}. Work out its image under the reflection in the line {m:y=-x}.</p>
+      <ol class="ladder"><li>The reflection has matrix {m:mat(0, -1; -1, 0)}. Multiply it by P. Each point {m:(x, y)} goes to {m:(-y, -x)}.</li><li>The first corner {m:(1, 1)} goes to {m:(-1, -1)}.</li></ol>
       <ul class="wrong">
         <li data-if="1, 1, 3, 3 | 1, 3, 3, 1">That is the reflection in the line y = x. For the line {m:y=-x}, each point {m:(x, y)} goes to {m:(-y, -x)}, with both signs changed.</li>
       </ul>
       <div class="solution"><p>{m:mat(0, -1; -1, 0)mat(1, 3, 3, 1; 1, 1, 3, 3)=mat(0*1+(-1)*1, 0*3+(-1)*1, 0*3+(-1)*3, 0*1+(-1)*3; (-1)*1+0*1, (-1)*3+0*1, (-1)*3+0*3, (-1)*1+0*3)=mat(-1, -1, -3, -3; -1, -3, -3, -1)}.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">{m:M=mat(a, 1; b, 2)} sends the point {m:(1, 1)} to the point {m:(5, 4)}. Find {m:a}. Type only the number.</p>
-      <ol class="ladder"><li>The top number of the image is {m:a*1+1*1}.</li><li>It equals 5.</li></ol>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:M=mat(a, 2; b, 3)} sends the point {m:(1, 1)} to the point {m:(7, 4)}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>The top number of the image is {m:a*1+2*1}.</li><li>It equals 7.</li></ol>
       <ul class="wrong">
-        <li data-if="5">That is the x-coordinate of the image, which is {m:a+1}. Solve {m:a+1=5}.</li>
+        <li data-if="7">That is the x-coordinate of the image, which is {m:a+2}. Solve {m:a+2=7}.</li>
       </ul>
-      <div class="solution"><p>{m:a+1=5}, so {m:a=4}.</p></div>
+      <div class="solution"><p>{m:a+2=7}, so {m:a=5}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">The same matrix {m:M=mat(a, 1; b, 2)} sends the point {m:(1, 1)} to the point {m:(5, 4)}. Find {m:b}. Type only the number.</p>
-      <ol class="ladder"><li>The bottom number of the image is {m:b*1+2*1}.</li><li>It equals 4.</li></ol>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The same matrix {m:M=mat(a, 2; b, 3)} sends the point {m:(1, 1)} to the point {m:(7, 4)}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>The bottom number of the image is {m:b*1+3*1}.</li><li>It equals 4.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That is the y-coordinate of the image, which is {m:b+2}. Solve {m:b+2=4}.</li>
+        <li data-if="4">That is the y-coordinate of the image, which is {m:b+3}. Solve {m:b+3=4}.</li>
       </ul>
-      <div class="solution"><p>{m:b+2=4}, so {m:b=2}.</p></div>
+      <div class="solution"><p>{m:b+3=4}, so {m:b=1}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">{m:M=mat(2, k; 1, 3)} sends the point {m:(1, 2)} to the point {m:(8, 7)}. Find {m:k}. Type only the number.</p>
@@ -1080,14 +1082,14 @@
       <div class="solution"><p>The first column is {m:(0, -2)} and the second column is {m:(3, 0)}. The matrix is {m:mat(0, 3; -2, 0)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A transformation sends the point {m:(3, 1)} to {m:(1, 3)} and the point {m:(2, 5)} to {m:(5, 2)}. Which transformation could it be?</p>
+      <p class="qtext">A transformation sends the point {m:(4, 1)} to {m:(-1, 4)} and the point {m:(2, 3)} to {m:(-3, 2)}. Which transformation could it be?</p>
       <ul class="options">
-        <li data-correct>Reflection in the line y = x</li>
-        <li data-why="That sends (3, 1) to (-1, 3), not to (1, 3).">Rotation through 90 degrees anticlockwise about the origin</li>
-        <li data-why="That sends (3, 1) to (3, -1), not to (1, 3).">Reflection in the x-axis</li>
+        <li data-correct>Rotation through 90 degrees anticlockwise about the origin</li>
+        <li data-why="That sends (4, 1) to (1, 4), not to (-1, 4).">Reflection in the line y = x</li>
+        <li data-why="That sends (4, 1) to (1, -4), not to (-1, 4).">Rotation through 90 degrees clockwise about the origin</li>
       </ul>
-      <ol class="ladder"><li>Compare each point with its image.</li><li>What has happened to the two coordinates of {m:(3, 1)}?</li></ol>
-      <div class="solution"><p>The coordinates swap: {m:(3, 1)} goes to {m:(1, 3)} and {m:(2, 5)} goes to {m:(5, 2)}. That is the reflection in the line {m:y=x}.</p></div>
+      <ol class="ladder"><li>Compare each point with its image.</li><li>The coordinates of {m:(4, 1)} have swapped places, and one of them has changed sign. Which one?</li></ol>
+      <div class="solution"><p>Each point {m:(x, y)} goes to {m:(-y, x)}: {m:(4, 1)} goes to {m:(-1, 4)} and {m:(2, 3)} goes to {m:(-3, 2)}. That is the rotation through {m:90deg} anticlockwise, with matrix {m:mat(0, -1; 1, 0)}.</p></div>
     </div>
     <div class="q" data-answers="5/2" data-mode="value">
       <p class="qtext">A stretch parallel to the x-axis sends the point {m:(4, 7)} to the point {m:(10, 7)}. Find its scale factor. Type only the number.</p>
@@ -1099,23 +1101,23 @@
       <div class="solution"><p>{m:frac(10, 4)=frac(5, 2)}. Check: {m:frac(5, 2)*4=10}. The matrix is {m:mat(frac(5, 2), 0; 0, 1)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The reflection in the x-axis is done second. The result of the two transformations is the rotation through 180 degrees about the origin. What was the first transformation?</p>
+      <p class="qtext">The reflection in the y-axis is done second. The result of the two transformations is the rotation through 180 degrees about the origin. What was the first transformation?</p>
       <ul class="options">
-        <li data-correct>The reflection in the y-axis</li>
-        <li data-why="Reflecting twice in the same line leaves every point where it started, which is not a half turn.">The reflection in the x-axis</li>
-        <li data-why="The reflection in y = x followed by the reflection in the x-axis is the rotation through 90 degrees clockwise, not 180 degrees.">The reflection in the line y = x</li>
+        <li data-correct>The reflection in the x-axis</li>
+        <li data-why="Reflecting twice in the same line leaves every point where it started, which is not a half turn.">The reflection in the y-axis</li>
+        <li data-why="The reflection in y = x followed by the reflection in the y-axis is the rotation through 90 degrees anticlockwise, not 180 degrees.">The reflection in the line y = x</li>
       </ul>
-      <ol class="ladder"><li>Try each choice as the first transformation, and multiply the matrices, with the first one on the right.</li><li>The reflection in the x-axis has matrix {m:mat(1, 0; 0, -1)}.</li></ol>
-      <div class="solution"><p>{m:mat(1, 0; 0, -1)mat(-1, 0; 0, 1)=mat(-1, 0; 0, -1)}, the half turn, so the first transformation is the reflection in the y-axis. For the third choice, {m:mat(1, 0; 0, -1)mat(0, 1; 1, 0)=mat(0, 1; -1, 0)}, which is the rotation through {m:90deg} clockwise.</p></div>
+      <ol class="ladder"><li>Try each choice as the first transformation, and multiply the matrices, with the first one on the right.</li><li>The reflection in the y-axis has matrix {m:mat(-1, 0; 0, 1)}.</li></ol>
+      <div class="solution"><p>{m:mat(-1, 0; 0, 1)mat(1, 0; 0, -1)=mat(-1, 0; 0, -1)}, the half turn, so the first transformation is the reflection in the x-axis. For the third choice, {m:mat(-1, 0; 0, 1)mat(0, 1; 1, 0)=mat(0, -1; 1, 0)}, which is the rotation through {m:90deg} anticlockwise.</p></div>
     </div>
-    <div class="q" data-answers="2 | -3" data-mode="matrix" data-rows="2" data-cols="1">
-      <p class="qtext">Which point is sent to {m:(-3, 2)} by the reflection in the line {m:y=x}? Write it as a column.</p>
-      <ol class="ladder"><li>Reflecting in {m:y=x} swaps the coordinates, so reflecting back is the same swap.</li><li>Swap the two coordinates of {m:(-3, 2)}.</li></ol>
+    <div class="q" data-answers="1 | -4" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">Which point is sent to {m:(4, -1)} by the reflection in the line {m:y=-x}? Write it as a column.</p>
+      <ol class="ladder"><li>The reflection in {m:y=-x} sends {m:(x, y)} to {m:(-y, -x)}. Reflecting a second time puts every point back, so the same rule works backwards.</li><li>Swap the two coordinates of {m:(4, -1)} and change both signs.</li></ol>
       <ul class="wrong">
-        <li data-if="-3 | 2">That is the image itself. You need the point that the reflection moves to {m:(-3, 2)}.</li>
-        <li data-if="3 | -2">That has both signs changed, which is the rotation through {m:180deg}. The reflection in {m:y=x} swaps the coordinates and changes no signs.</li>
+        <li data-if="4 | -1">That is the image itself. You need the point that the reflection moves to {m:(4, -1)}.</li>
+        <li data-if="-1 | 4">You swapped the coordinates but kept their signs, which is the reflection in {m:y=x}. The reflection in {m:y=-x} swaps them and changes both signs.</li>
       </ul>
-      <div class="solution"><p>{m:mat(0, 1; 1, 0)mat(2; -3)=mat(-3; 2)}, so the point is {m:(2, -3)}.</p></div>
+      <div class="solution"><p>{m:mat(0, -1; -1, 0)mat(1; -4)=mat(4; -1)}, so the point is {m:(1, -4)}.</p></div>
     </div>
     <div class="q" data-answers="90" data-mode="value">
       <p class="qtext">{m:R=mat(cos theta, -sin theta; sin theta, cos theta)} is a rotation with {m:theta} between {m:0deg} and {m:360deg}. The rotation sends the point {m:(1, 0)} to the point {m:(0, 1)}. Find {m:theta} in degrees. Type only the number.</p>
@@ -1132,14 +1134,14 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ana says:</b> the rotation through {m:90deg} anticlockwise sends i to {m:(0, 1)} and j to {m:(-1, 0)}, so its matrix is {m:mat(0, 1; -1, 0)}. What went wrong?</p>
+      <p class="qtext"><b>Ana says:</b> the rotation through {m:90deg} anticlockwise followed by the enlargement with scale factor 2 sends i to {m:(0, 2)} and j to {m:(-2, 0)}, so its matrix is {m:mat(0, 2; -2, 0)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>She wrote the images as rows. They are the columns, so the matrix is {m:mat(0, -1; 1, 0)}</li>
-        <li data-why="A quarter turn anticlockwise takes i, on the right, up to the point (0, 1). Her images are right.">The images are wrong: i goes to {m:(0, -1)}</li>
-        <li data-why="The matrix she wrote is the rotation through 90 degrees clockwise. The images of i and j must be the columns.">Nothing: the matrix is right</li>
+        <li data-correct>She wrote the images as rows. They are the columns, so the matrix is {m:mat(0, -2; 2, 0)}</li>
+        <li data-why="A quarter turn anticlockwise takes i up to (0, 1), and the enlargement doubles that to (0, 2). Her images are right.">The images are wrong: i goes to {m:(0, -2)}</li>
+        <li data-why="Her matrix sends i to (0, -2), its first column. The images of i and j must be the columns.">Nothing: the matrix is right</li>
       </ul>
-      <ol class="ladder"><li>What does her matrix do to the point i, {m:(1, 0)}?</li><li>Multiply {m:mat(0, 1; -1, 0)mat(1; 0)}.</li></ol>
-      <div class="solution"><p>{m:mat(0, 1; -1, 0)mat(1; 0)=mat(0; -1)}, but i should go to {m:(0, 1)}. The images are columns, so the correct matrix is {m:mat(0, -1; 1, 0)}.</p></div>
+      <ol class="ladder"><li>What does her matrix do to the point i, {m:(1, 0)}?</li><li>Multiply {m:mat(0, 2; -2, 0)mat(1; 0)}.</li></ol>
+      <div class="solution"><p>{m:mat(0, 2; -2, 0)mat(1; 0)=mat(0; -2)}, but i should go to {m:(0, 2)}. The images are columns, so the correct matrix is {m:mat(0, -2; 2, 0)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> the reflection in the x-axis sends i to {m:(-1, 0)}, so its matrix is {m:mat(-1, 0; 0, 1)}. What went wrong?</p>
@@ -1152,14 +1154,14 @@
       <div class="solution"><p>The point {m:(1, 0)} is on the x-axis, so it stays where it is. The matrix {m:mat(-1, 0; 0, 1)} is the reflection in the y-axis. The reflection in the x-axis is {m:mat(1, 0; 0, -1)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cara says:</b> the rotation through {m:90deg} anticlockwise, {m:R=mat(0, -1; 1, 0)}, followed by the reflection in the x-axis, {m:X=mat(1, 0; 0, -1)}, has matrix {m:RX=mat(0, 1; 1, 0)}. What went wrong?</p>
+      <p class="qtext"><b>Cara says:</b> the rotation through {m:90deg} anticlockwise, R, followed by the stretch parallel to the x-axis with scale factor 2, S, has matrix {m:RS=mat(0, -1; 2, 0)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The first transformation goes on the right, so the matrix is {m:XR=mat(0, -1; -1, 0)}</li>
-        <li data-why="Adding matrices does not combine transformations. They are multiplied.">{m:RX} should have been {m:R+X}</li>
+        <li data-correct>The first transformation goes on the right, so the matrix is {m:SR=mat(0, -2; 1, 0)}</li>
+        <li data-why="Adding matrices does not combine transformations. They are multiplied.">{m:RS} should have been {m:R+S}</li>
         <li data-why="The matrix next to the point, on the right, acts on it first. So the matrix on the left is done last.">Nothing: the matrix on the left is done first</li>
       </ul>
-      <ol class="ladder"><li>Which matrix acts on the point first: the one on the left or the one on the right?</li><li>Take the point i and follow it through the rotation, then the reflection.</li></ol>
-      <div class="solution"><p>i goes to {m:(0, 1)} by the rotation, and then to {m:(0, -1)} by the reflection. The first column of the answer must be {m:(0, -1)}. {m:XR=mat(0, -1; -1, 0)} fits, but {m:RX} does not.</p></div>
+      <ol class="ladder"><li>Which matrix acts on the point first: the one on the left or the one on the right?</li><li>Take the point j and follow it through the rotation, then the stretch.</li></ol>
+      <div class="solution"><p>j goes to {m:(-1, 0)} by the rotation, and then to {m:(-2, 0)} by the stretch. The second column of the answer must be {m:(-2, 0)}. {m:SR=mat(0, -2; 1, 0)} fits, but {m:RS} does not.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dev says:</b> the enlargement with centre the origin and scale factor {m:-2} has matrix {m:mat(-2, 0; 0, 1)}. What went wrong?</p>
@@ -1182,14 +1184,14 @@
       <div class="solution"><p>{m:mat(1, 0; 0, 3)mat(2; 1)=mat(2; 3)}. Her answer, {m:(6, 1)}, is the image under the stretch parallel to the x-axis.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Finn says:</b> the rotation through {m:90deg} about the x-axis has matrix {m:mat(0, -1, 0; 1, 0, 0; 0, 0, 1)}. What went wrong?</p>
+      <p class="qtext"><b>Finn says:</b> the rotation through {m:90deg} about the x-axis has matrix {m:mat(0, 0, 1; 0, 1, 0; -1, 0, 0)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>That matrix leaves the z-axis fixed, so it is the rotation about the z-axis. About the x-axis it is {m:mat(1, 0, 0; 0, 0, -1; 0, 1, 0)}</li>
-        <li data-why="The entries 0 and 1 are the right ones for 90 degrees. The axis is wrong: the third column shows it.">The matrix is right, but the angle is wrong</li>
+        <li data-correct>That matrix leaves the y-axis fixed, so it is a rotation about the y-axis. About the x-axis it is {m:mat(1, 0, 0; 0, 0, -1; 0, 1, 0)}</li>
+        <li data-why="The entries 0 and 1 are the right ones for 90 degrees. The axis is wrong: the second column shows it.">The matrix is right, but the angle is wrong</li>
         <li data-why="A rotation in three dimensions moves points with three coordinates, so it needs a 3 by 3 matrix.">A rotation about an axis needs a matrix of size 2 by 2</li>
       </ul>
-      <ol class="ladder"><li>Which of i, j and k stays where it is under his matrix?</li><li>The third column is {m:(0, 0, 1)}.</li></ol>
-      <div class="solution"><p>The third column is {m:(0, 0, 1)}, so k does not move: the axis of this rotation is the z-axis. In a rotation about the x-axis, i is the point that stays where it is: its column is {m:(1, 0, 0)}.</p></div>
+      <ol class="ladder"><li>Which of i, j and k stays where it is under his matrix?</li><li>The second column is {m:(0, 1, 0)}.</li></ol>
+      <div class="solution"><p>The second column is {m:(0, 1, 0)}, so j does not move: the axis of this rotation is the y-axis. In a rotation about the x-axis, i is the point that stays where it is: its column is {m:(1, 0, 0)}.</p></div>
     </div>
   </div>
 </section>
@@ -1300,18 +1302,18 @@
       </ul>
       <div class="solution"><p>{m:SR=mat(0, 1; 1, 0)mat(0, -1; 1, 0)=mat(0*0+1*1, 0*(-1)+1*0; 1*0+0*1, 1*(-1)+0*0)=mat(1, 0; 0, -1)}. This is not the matrix from part (c), so the order matters.</p><ul class="markscheme"><li><b>M1</b> for multiplying S and R with R on the right</li><li><b>A1</b> for {m:mat(1, 0; 0, -1)}</li></ul></div>
     </div>
-    <div class="q" data-answers="3, 12, 3 | 1, 1, 3" data-mode="matrix" data-rows="2" data-cols="3" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] A triangle has corners {m:(1, 1)}, {m:(4, 1)} and {m:(1, 3)}, so its corner matrix is {m:P=mat(1, 4, 1; 1, 1, 3)}. The matrix {m:M=mat(3, 0; 0, 1)} sends the triangle to its image. Work out {m:MP}.</p>
-      <ol class="ladder"><li>Multiply M by P. The first row of M is {m:3, 0}.</li><li>The first row of the answer is 3 times the first row of P.</li></ol>
+    <div class="q" data-answers="1, 4, 1 | 2, 2, 6" data-mode="matrix" data-rows="2" data-cols="3" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] A triangle has corners {m:(1, 1)}, {m:(4, 1)} and {m:(1, 3)}, so its corner matrix is {m:P=mat(1, 4, 1; 1, 1, 3)}. The matrix {m:M=mat(1, 0; 0, 2)} sends the triangle to its image. Work out {m:MP}.</p>
+      <ol class="ladder"><li>Multiply M by P. The first row of M is {m:1, 0}.</li><li>The first row of the answer is the first row of P. The second row is 2 times the second row of P.</li></ol>
       <ul class="wrong">
-        <li data-if="1, 4, 1 | 3, 3, 9">That multiplies the y-coordinates by 3. The 3 is in the top left of M, so it multiplies the x-coordinates.</li>
+        <li data-if="2, 8, 2 | 1, 1, 3">That multiplies the x-coordinates by 2. The 2 is in the bottom right of M, so it multiplies the y-coordinates.</li>
       </ul>
-      <div class="solution"><p>{m:mat(3, 0; 0, 1)mat(1, 4, 1; 1, 1, 3)=mat(3*1+0*1, 3*4+0*1, 3*1+0*3; 0*1+1*1, 0*4+1*1, 0*1+1*3)=mat(3, 12, 3; 1, 1, 3)}.</p><ul class="markscheme"><li><b>M1</b> for multiplying M by P</li><li><b>A1</b> for {m:mat(3, 12, 3; 1, 1, 3)}</li></ul></div>
+      <div class="solution"><p>{m:mat(1, 0; 0, 2)mat(1, 4, 1; 1, 1, 3)=mat(1, 4, 1; 2, 2, 6)}. Row 1 of M is 1, 0, so row 1 of the answer is row 1 of P: {m:1*1+0*1=1}, {m:1*4+0*1=4}, {m:1*1+0*3=1}. Row 2 of M is 0, 2, so row 2 of the answer is twice row 2 of P: {m:0*1+2*1=2}, {m:0*4+2*1=2}, {m:0*1+2*3=6}.</p><ul class="markscheme"><li><b>M1</b> for multiplying M by P</li><li><b>A1</b> for {m:mat(1, 4, 1; 2, 2, 6)}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Describe fully the single transformation with matrix {m:M}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Where do i and j go?</li><li>i goes to {m:(3, 0)} and j stays at {m:(0, 1)}.</li></ol>
-      <div class="solution"><p>i goes to {m:(3, 0)} and j stays at {m:(0, 1)}, so the x-coordinates are multiplied by 3 and the y-coordinates do not change. The transformation is a stretch parallel to the x-axis with scale factor 3.</p><ul class="markscheme"><li><b>B1</b> for a stretch parallel to the x-axis</li><li><b>B1</b> for scale factor 3</li></ul></div>
+      <ol class="ladder"><li>Where do i and j go?</li><li>i stays at {m:(1, 0)} and j goes to {m:(0, 2)}.</li></ol>
+      <div class="solution"><p>i stays at {m:(1, 0)} and j goes to {m:(0, 2)}, so the y-coordinates are multiplied by 2 and the x-coordinates do not change. The transformation is a stretch parallel to the y-axis with scale factor 2.</p><ul class="markscheme"><li><b>B1</b> for a stretch parallel to the y-axis</li><li><b>B1</b> for scale factor 2</li></ul></div>
     </div>
     <div class="q" data-answers="1, 0, 0 | 0, -1, 0 | 0, 0, 1" data-mode="matrix" data-rows="3" data-cols="3" data-marks="1">
       <p class="qtext"><b>(a)</b> [1 mark] Write down the 3 by 3 matrix of the reflection in the plane {m:y=0}.</p>
@@ -1329,13 +1331,13 @@
       </ul>
       <div class="solution"><p>k goes to {m:(1, 0, 0)}, i goes to {m:(0, 0, -1)} and j stays at {m:(0, 1, 0)}. The matrix is {m:mat(0, 0, 1; 0, 1, 0; -1, 0, 0)}.</p><ul class="markscheme"><li><b>B1</b> for j staying at {m:(0, 1, 0)} in the second column</li><li><b>A1</b> for {m:mat(0, 0, 1; 0, 1, 0; -1, 0, 0)}</li></ul></div>
     </div>
-    <div class="q" data-answers="0, 1, 0 | 1, 0, 0 | 0, 0, 1" data-mode="matrix" data-rows="3" data-cols="3" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] {m:Z=mat(0, -1, 0; 1, 0, 0; 0, 0, 1)} is the rotation through {m:90deg} about the z-axis and {m:F=mat(-1, 0, 0; 0, 1, 0; 0, 0, 1)} is the reflection in the plane {m:x=0}. Find the single matrix for Z followed by F.</p>
-      <ol class="ladder"><li>Z comes first, so it goes on the right: you need {m:FZ}.</li><li>F only changes the sign of the first row of Z.</li></ol>
+    <div class="q" data-answers="0, 0, -1 | 0, 1, 0 | -1, 0, 0" data-mode="matrix" data-rows="3" data-cols="3" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Y is the rotation in part (b), and {m:F=mat(-1, 0, 0; 0, 1, 0; 0, 0, 1)} is the reflection in the plane {m:x=0}. Find the single matrix for Y followed by F.</p>
+      <ol class="ladder"><li>Y comes first, so it goes on the right: you need {m:FY}.</li><li>F only changes the sign of the first row of Y.</li></ol>
       <ul class="wrong">
-        <li data-if="0, -1, 0 | -1, 0, 0 | 0, 0, 1">That is {m:ZF}, which does F first and then Z. Z comes first, so it goes on the right: {m:FZ}.</li>
+        <li data-if="0, 0, 1 | 0, 1, 0 | 1, 0, 0">That is {m:YF}, which does F first and then Y. Y comes first, so it goes on the right: {m:FY}.</li>
       </ul>
-      <div class="solution"><p>{m:FZ=mat(-1, 0, 0; 0, 1, 0; 0, 0, 1)mat(0, -1, 0; 1, 0, 0; 0, 0, 1)=mat(0, 1, 0; 1, 0, 0; 0, 0, 1)}.</p><ul class="markscheme"><li><b>M1</b> for the product with Z on the right</li><li><b>M1</b> for a correct method of multiplying 3 by 3 matrices</li><li><b>A1</b> for {m:mat(0, 1, 0; 1, 0, 0; 0, 0, 1)}</li></ul></div>
+      <div class="solution"><p>{m:FY=mat(-1, 0, 0; 0, 1, 0; 0, 0, 1)mat(0, 0, 1; 0, 1, 0; -1, 0, 0)}, which is {m:mat(0, 0, -1; 0, 1, 0; -1, 0, 0)}.</p><ul class="markscheme"><li><b>M1</b> for the product with Y on the right</li><li><b>M1</b> for a correct method of multiplying 3 by 3 matrices</li><li><b>A1</b> for {m:mat(0, 0, -1; 0, 1, 0; -1, 0, 0)}</li></ul></div>
     </div>
     <div class="q" data-answers="4" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] {m:M=mat(2, k; -1, 4)} sends the point {m:(3, 1)} to the point {m:(10, 1)}. Find {m:k}. Type only the number.</p>
@@ -1377,7 +1379,7 @@
     <ul class="tick">
       <li><b>Why the columns are the images of i and j.</b> Multiply {m:mat(a, b; c, d)} by {m:mat(1; 0)} and you pick out the first column, {m:(a, c)}. Multiply by {m:mat(0; 1)} and you pick out the second, {m:(b, d)}. Every point is {m:x} lots of i plus {m:y} lots of j, and the matrix multiplication respects sums and multiples, so {m:M mat(x; y)=x(M i)+y(M j)}. That is why knowing the images of i and j is enough.</li>
       <li><b>Why every matrix fixes the origin.</b> {m:M mat(0; 0)} is a sum of products with zero, so it is zero. A transformation that moves the origin, such as a translation, cannot be written as a 2 by 2 matrix. Translations are not in this topic for that reason.</li>
-      <li><b>Why the rotation matrix has cosines and sines.</b> The point {m:(1, 0)} is on the circle of radius 1. Turning it through {m:theta} puts it at {m:(cos theta, sin theta)} by the definition of cosine and sine. The point {m:(0, 1)} is a quarter turn ahead, so it goes to the point at {m:theta+90deg}, which is {m:(-sin theta, cos theta)}.</li>
+      <li><b>Why the rotation matrix has cosines and sines.</b> The point {m:(1, 0)} is on the circle of radius 1. Turning it through {m:theta} puts it at {m:(cos theta, sin theta)} by the definition of cosine and sine. A quarter turn sends any point {m:(x, y)} to {m:(-y, x)}: the part along the x-axis turns to point up, and the part going up turns to point left. The point {m:(0, 1)} starts a quarter turn ahead of {m:(1, 0)} and stays a quarter turn ahead, so its image is {m:(cos theta, sin theta)} turned a quarter turn, which is {m:(-sin theta, cos theta)}.</li>
       <li><b>Why the first transformation goes on the right.</b> The point is written on the right of a matrix, and the matrix touches it first. In {m:B(A P)} the matrix A acts on P before B does. By associativity, {m:B(A P)=(B A)P}, so the single matrix is {m:BA}.</li>
       <li><b>Why the order matters.</b> Reflecting in the x-axis and then turning through {m:90deg} sends {m:(1, 0)} to {m:(0, 1)}. Turning first and then reflecting sends {m:(1, 0)} to {m:(0, 1)} and then to {m:(0, -1)}. The images are different, so the matrices are different.</li>
       <li><b>Why a rotation about an axis has a 1 on its diagonal.</b> The axis points do not move. For the z-axis, k goes to k, so the third column is {m:(0, 0, 1)}, and the other two columns turn in the flat plane of x and y exactly like the two-dimensional rotation.</li>

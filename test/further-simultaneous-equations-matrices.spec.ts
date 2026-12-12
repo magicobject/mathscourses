@@ -28,10 +28,10 @@ async function fillAndCheck(q: Locator, rows: string[][]) {
 
 // the values of k that make kx+3y=1 and 12x+ky=2 have no unique solution (6 and -6)
 const TWO_VALUES = '.q[data-answers="6, -6;-6, 6;6 or -6;-6 or 6"]';
-// the solution of 2x+y=1 and 3x+4y=2, a column of two fractions
-const FRACTION_COLUMN = '.q[data-answers="2/5 | 1/5"]';
+// the solution of 3x+y=1 and 2x+4y=3, a column of two fractions
+const FRACTION_COLUMN = '.q[data-answers="1/10 | 7/10"]';
 // the solution of three equations, a column of three numbers
-const THREE_COLUMN = '.q[data-answers="3 | -2 | 1"]';
+const THREE_COLUMN = '.q[data-answers="1 | 3 | -1"]';
 // the 3 by 3 matrix of coefficients of x+y+z=6, 2y-z=1 and x-3z=-4
 const THREE_BY_THREE = '.q[data-answers="1, 1, 1 | 0, 2, -1 | 1, 0, -3"]';
 // the 2 by 2 matrix of coefficients after rearranging y=2x-1 and 3x+y=9
@@ -60,10 +60,10 @@ test.describe('the Simultaneous equations page marks answers as it promises', ()
   test('a column of fractions is marked, and leaving out the division by the determinant gets its message', async ({ page }) => {
     const q = page.locator(FRACTION_COLUMN).first();
     await expect(q.locator('input.mx-cell')).toHaveCount(2);
-    await fillAndCheck(q, [['2'], ['1']]);
+    await fillAndCheck(q, [['1'], ['7']]);
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('left out the division by the determinant');
-    await fillAndCheck(q, [['2/5'], ['1/5']]);
+    await fillAndCheck(q, [['1/10'], ['7/10']]);
     await expect(q).toHaveClass(/q-correct/);
     await expect(q.locator('.mx-cell.mx-right')).toHaveCount(2);
   });
@@ -71,10 +71,10 @@ test.describe('the Simultaneous equations page marks answers as it promises', ()
   test('a column of three numbers is marked, and using the matrix in place of its inverse gets its message', async ({ page }) => {
     const q = page.locator(THREE_COLUMN).first();
     await expect(q.locator('input.mx-cell')).toHaveCount(3);
-    await fillAndCheck(q, [['15'], ['14'], ['22']]);
+    await fillAndCheck(q, [['4'], ['5'], ['3']]);
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('use the inverse of');
-    await fillAndCheck(q, [['3'], ['-2'], ['1']]);
+    await fillAndCheck(q, [['1'], ['3'], ['-1']]);
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -242,9 +242,9 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator(FRACTION_COLUMN).first();
-      await fillAndCheck(q, [['2'], ['1']]);
+      await fillAndCheck(q, [['1'], ['7']]);
       expect(await violations(page), `${scheme}: wrong column answer`).toEqual([]);
-      await fillAndCheck(q, [['2/5'], ['1/5']]);
+      await fillAndCheck(q, [['1/10'], ['7/10']]);
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right column answer`).toEqual([]);
     }
