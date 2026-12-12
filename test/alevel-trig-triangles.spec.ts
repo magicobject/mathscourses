@@ -31,8 +31,9 @@ const int = (x: number) => Math.round(x);
 type Case = { find: string; answer: number | number[]; round: (x: number) => number; wrongs?: (number | [number, (x: number) => number])[] };
 const R = (find: string, value: number | number[], round: (x: number) => number, wrongs: (number | [number, (x: number) => number])[] = []): Case => ({ find, answer: value, round, wrongs });
 
-// The angle at B in the ambiguous case A = 30, a = 7, b = 10, and the two values of c.
+// The angle at B in the ambiguous case A = 30, a = 7, b = 10 (the lesson), and in the questions' case A = 22, a = 6, b = 11.
 const B1 = asin((10 * sin(30)) / 7);
+const B22 = asin((11 * sin(22)) / 6);
 const PQR100 = 220 - 120; // the angle PQR in the walk: bearing of P from Q, minus the bearing of R from Q
 const PR_WALK = cosSide(8, 10, PQR100);
 const PR_SHIP = cosSide(20, 14, 95);
@@ -49,14 +50,14 @@ const CASES: Case[] = [
   R('find {m:cos(120deg)}', cos(120), (x) => Math.round(x * 10) / 10, [0.5]),
   // 1 the sine rule
   R('{m:A=35deg}, {m:B=80deg} and {m:a=6} cm', sineSide(6, 35, 80), sf3, [sineSide(6, 80, 35)]),
-  R('{m:a=14} cm, {m:A=62deg} and {m:b=11} cm. Find angle B', sineAngle(11, 62, 14), dp1, [180 - sineAngle(11, 62, 14)]),
+  R('{m:a=15} cm, {m:A=57deg} and {m:b=12} cm. Find angle B', sineAngle(12, 57, 15), dp1, [180 - sineAngle(12, 57, 15)]),
   R('{m:A=52deg}, {m:B=61deg} and {m:a=7.5} cm', sineSide(7.5, 52, 180 - 52 - 61), sf3, [sineSide(7.5, 67, 52)]),
   R('{m:a=9} cm, {m:c=12.5} cm and {m:C=75deg}', sineAngle(9, 75, 12.5), dp1, [[(9 * sin(75)) / 12.5, sf3]]),
   // 2 the cosine rule
   R('{m:b=8} cm, {m:c=11} cm and {m:A=40deg}', cosSide(8, 11, 40), sf3, [64 + 121 - 176 * cos(40)]),
   R('{m:a=5}, {m:b=7} and {m:c=9}. Find angle C', cosAngle(9, 5, 7), dp1, [180 - cosAngle(9, 5, 7)]),
-  R('{m:b=6}, {m:c=10} and {m:A=120deg}', cosSide(6, 10, 120), int, [[Math.sqrt(36 + 100 - 120 * cos(60)), sf3]]),
-  R('sides {m:a=6}, {m:b=7} and {m:c=10}', cosAngle(6, 7, 10), dp1, [[113 / 140, sf3]]),
+  R('{m:b=5} cm, {m:c=8} cm and {m:A=120deg}', cosSide(5, 8, 120), sf3, [[Math.sqrt(25 + 64 - 80 * cos(60)), sf3]]),
+  R('sides {m:a=6} cm, {m:b=7} cm and {m:c=10} cm', cosAngle(6, 7, 10), dp1, [[113 / 140, sf3]]),
   // 3 choosing
   R('{m:A=44deg}, {m:C=71deg} and {m:b=10} cm', sineSide(10, 65, 71), sf3, [sineSide(10, 44, 71)]),
   R('{m:a=6}, {m:c=8} and {m:B=58deg}', cosSide(6, 8, 58), sf3, [36 + 64 - 96 * cos(58)]),
@@ -66,18 +67,18 @@ const CASES: Case[] = [
   R('8 cm and 11 cm and an area of 35', asin(35 / 44), dp1, [180 - asin(35 / 44)]),
   R('area 30 cm&sup2;, {m:a=12} cm and {m:C=40deg}', 60 / (12 * sin(40)), sf3, [30 / (12 * sin(40))]),
   // 5 the ambiguous case
-  R('{m:A=30deg}, {m:a=7} and {m:b=10}. Find the two possible values of angle B', [B1, 180 - B1], dp1),
-  R('{m:A=55deg}, {m:a=10} and {m:b=7}', asin((7 * sin(55)) / 10), dp1, [180 - asin((7 * sin(55)) / 10)]),
-  R('There are two possible values of side <em>c</em>', [(7 * sin(180 - 30 - B1)) / sin(30), (7 * sin(B1 - 30)) / sin(30)], sf3),
+  R('{m:A=22deg}, {m:a=6} and {m:b=11}. Find the two possible values of angle B', [B22, 180 - B22], dp1),
+  R('{m:A=47deg}, {m:a=12} and {m:b=9}', asin((9 * sin(47)) / 12), dp1, [180 - asin((9 * sin(47)) / 12)]),
+  R('There are two possible values of side <em>c</em>', [(6 * sin(180 - 22 - B22)) / sin(22), (6 * sin(B22 - 22)) / sin(22)], sf3),
   R('{m:A=30deg}, {m:a=5} and {m:b=10}', asin((10 * sin(30)) / 5), int, [0]),
   // 6 bearings
-  R('bearing of B from A is 072', 72 + 180, int, [108]),
+  R('bearing of B from A is 125', 125 + 180, int, [55]),
   R('bearing of B from A is 245', 245 - 180, int, [425]),
   R('8 km from P to Q on a bearing of 040', PR_WALK, sf3, [cosSide(8, 10, 80)]),
   R('In the walk above', 40 + asin((10 * sin(PQR100)) / PR_WALK), int, [asin((10 * sin(PQR100)) / PR_WALK)]),
   // flip it
-  R('{m:a=9.5} cm, {m:A=38deg} and {m:B=71deg}', sineSide(9.5, 38, 71), sf3, [sineSide(9.5, 71, 38)]),
-  R('sides {m:a=5}, {m:b=8} and {m:c=10}', cosAngle(10, 5, 8), dp1, [180 - cosAngle(10, 5, 8)]),
+  R('{m:a=8.4} cm, {m:A=43deg} and {m:B=68deg}', sineSide(8.4, 43, 68), sf3, [sineSide(8.4, 68, 43)]),
+  R('sides {m:a=6}, {m:b=9} and {m:c=12}', cosAngle(12, 6, 9), dp1, [180 - cosAngle(12, 6, 9)]),
   R('sides of 8 cm and 10 cm and an area of 28', 180 - asin(28 / 40), dp1, [asin(28 / 40)]),
   R('{m:sin(B)=0.62}', [asin(0.62), 180 - asin(0.62)], dp1),
   // mixed review
@@ -148,14 +149,14 @@ test('the worked examples state values that recompute', () => {
     ['{m:a=8.51}', sineSide(12, 65, 40), sf3],
     ['{m:B=sin^(-1)(0.7048)=44.8deg}', sineAngle(9, 70, 12), dp1],
     ['sin(38deg))=11.3}', sineSide(7, 38, 82), sf3],
-    ['{m:a=sqrt(52.42)=7.24}', cosSide(7, 9, 52), sf3],
+    ['{m:a=sqrt(52.43)=7.24}', cosSide(7, 9, 52), sf3],
     ['{m:C=cos^(-1)(-0.1111)=96.4deg}', cosAngle(12, 7, 9), dp1],
     ['{m:a=14}', cosSide(6, 10, 120), int],
     ['is 27.1 cm&sup2;', area(11, 8, 38), (x) => Number(x.toPrecision(3))],
     ['is 22.1 cm&sup2;', area(9, 6, 125), (x) => Number(x.toPrecision(3))],
     ['{m:C=sin^(-1)(0.6857)=43.3deg}', asin(24 / 35), dp1],
     ['{m:"Area"=frac(1, 2)*8*9*sin(80.4deg)=36 sin(80.4deg)=35.5}', area(8, 9, cosAngle(11, 8, 9)), (x) => Number(x.toPrecision(3))],
-    ['{m:B=sin^(-1)(0.7143)=45.6deg}', B1, dp1],
+    ['{m:alpha=sin^(-1)(0.7143)=45.6deg}', B1, dp1],
     ['{m:30+134.4=164.4}', 30 + (180 - dp1(B1)), dp1],
     ['{m:c=frac(7 sin(104.4deg), sin(30deg))=13.6}', (7 * sin(180 - 30 - B1)) / sin(30), sf3],
     ['{m:c=frac(7 sin(15.6deg), sin(30deg))=3.76}', (7 * sin(B1 - 30)) / sin(30), sf3],
@@ -165,7 +166,7 @@ test('the worked examples state values that recompute', () => {
     ['{m:QPR=29.3deg}', asin((9 * sin(110)) / cosSide(12, 9, 110)), dp1],
     ['{m:AC=sqrt(153.94)=12.4}', cosSide(6, 9, 110), sf3],
     ['{m:D=cos^(-1)(-0.3655)=111.4deg}', cosAngle(cosSide(6, 9, 110), 8, 7), dp1],
-    ['{m:C=sin^(-1)(0.7407)=47.8deg}', asin(40 / 54), dp1],
+    ['{m:alpha=sin^(-1)(0.7407)=47.8deg}', asin(40 / 54), dp1],
     ['{m:b=frac(9.5 sin(71deg), sin(38deg))=14.6}', sineSide(9.5, 38, 71), sf3],
     ['so {m:C=97.9deg}', cosAngle(10, 5, 8), dp1],
   ];
@@ -222,7 +223,8 @@ test('every figure is drawn to the measurements it states: lengths, angles and a
     }
     // every stated measurement is written on the picture
     const labels = textOf(g.svg).join(' | ');
-    for (const l of lengths) if (!labels.includes(`${l.value} cm`)) problems.push(`${id}: the label "${l.value} cm" is missing`);
+    const unit = id === 'trig-triangles-field' ? 'm' : 'cm'; // the field is measured in metres, every other figure in centimetres
+    for (const l of lengths) if (!labels.includes(`${l.value} ${unit}`)) problems.push(`${id}: the label "${l.value} ${unit}" is missing`);
     for (const a of g.angles ?? []) if (!labels.includes(`${a.value}°`)) problems.push(`${id}: the label "${a.value}°" is missing`);
   }
   expect(measured).toBeGreaterThan(60);

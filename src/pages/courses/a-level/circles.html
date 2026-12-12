@@ -35,8 +35,8 @@
       <div class="solution"><p>{m:sqrt(3^2+4^2)=sqrt(25)=5}.</p></div>
     </div>
     <div class="q" data-answers="(x-3)^2-9;-9+(x-3)^2" data-mode="exact" data-form="squared-bracket">
-      <p class="qtext">Complete the square: write {m:x^2-6x} in the form {m:(x-p)^2+q}. Type it like (x-1)^2+4.</p>
-      <ol class="ladder"><li>Halve the number in front of x. That gives p.</li><li>Half of {m:-6} is {m:-3}, so the bracket is {m:(x-3)^2}.</li><li>Expanding {m:(x-3)^2} gives {m:x^2-6x+9}. What must you subtract to get back to {m:x^2-6x}?</li></ol>
+      <p class="qtext">Complete the square: write {m:x^2-6x} in the form {m:(x+h)^2+k}. Type it like (x+1)^2+4.</p>
+      <ol class="ladder"><li>Halve the number in front of x. That gives h.</li><li>Half of {m:-6} is {m:-3}, so {m:h=-3} and the bracket is {m:(x-3)^2}.</li><li>Expanding {m:(x-3)^2} gives {m:x^2-6x+9}. What must you subtract to get back to {m:x^2-6x}?</li></ol>
       <ul class="wrong">
         <li data-if="(x-3)^2+9;9+(x-3)^2">{m:(x-3)^2} is {m:x^2-6x+9}. That has an extra 9, so subtract 9, not add it.</li>
         <li data-if="(x+3)^2-9;-9+(x+3)^2">Half of {m:-6} is {m:-3}, so the bracket is {m:(x-3)}. Keep the sign.</li>
@@ -93,6 +93,7 @@
     <p>A {term:circle} is every point that is the same distance from one fixed point. The fixed point is the {term:centre}. The distance is the {term:radius}, written r.</p>
     <p>Take a circle with centre {m:(2, 1)}. Let P be any point {m:(x, y)} on the circle. The distance from the centre to P is r. The distance between two points comes from Pythagoras&rsquo; theorem, as in <a href="straight-lines.html">Straight lines</a>.</p>
     <figure class="figure-lg">{fig:circles-standard}<figcaption>Look at the dashed triangle. Its short sides are {m:x-2} and {m:y-1}. Its longest side is r. Pythagoras gives {m:(x-2)^2+(y-1)^2=r^2}.</figcaption></figure>
+    <p>For a point to the left of the centre, {m:x-2} is negative. The side of the triangle is then {m:2-x}, and its square is the same. The same is true below the centre. So the equation holds all the way round.</p>
     <div class="key">
       <p><b>Key idea:</b> the circle with centre {m:(a, b)} and radius r has the equation {m:(x-a)^2+(y-b)^2=r^2}. This is the {term:circle-equation|equation of a circle}. The signs in the brackets are the opposite of the signs of the centre. The number on the right is {m:r^2}, not r.</p>
     </div>
@@ -207,14 +208,14 @@
       <div class="solution"><p>{m:r^2=36}, so {m:r=sqrt(36)=6}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these points is on the circle {m:(x-1)^2+(y+2)^2=25}?</p>
+      <p class="qtext">Which of these points is on the circle {m:(x+3)^2+(y-1)^2=25}?</p>
       <ul class="options">
-        <li data-why="(2 &minus; 1)&sup2; + (2 + 2)&sup2; = 1 + 16 = 17. This is less than 25, so the point is inside the circle.">The point {m:(2, 2)}</li>
-        <li data-correct>The point {m:(4, 2)}</li>
-        <li data-why="(5 &minus; 1)&sup2; + (&minus;2 + 2)&sup2; = 16 + 0 = 16. This is less than 25, so the point is inside the circle.">The point {m:(5, -2)}</li>
+        <li data-why="(0 + 3)&sup2; + (3 &minus; 1)&sup2; = 9 + 4 = 13. This is less than 25, so the point is inside the circle.">The point {m:(0, 3)}</li>
+        <li data-correct>The point {m:(2, 1)}</li>
+        <li data-why="(1 + 3)&sup2; + (5 &minus; 1)&sup2; = 16 + 16 = 32. This is more than 25, so the point is outside the circle.">The point {m:(1, 5)}</li>
       </ul>
       <ol class="ladder"><li>Put the x and y values of the point into the left side.</li><li>The point is on the circle when you get 25.</li></ol>
-      <div class="solution"><p>For {m:(4, 2)}: {m:(4-1)^2+(2+2)^2=9+16=25}. So {m:(4, 2)} is on the circle.</p></div>
+      <div class="solution"><p>For {m:(2, 1)}: {m:(2+3)^2+(1-1)^2=25+0=25}. So {m:(2, 1)} is on the circle.</p></div>
     </div>
     <div class="q" data-answers="(x+1)^2+(y-2)^2=25;(y-2)^2+(x+1)^2=25" data-mode="exact">
       <p class="qtext">The diagram shows a circle with centre C and a point P on the circle. Write the equation of the circle in the form {m:(x-a)^2+(y-b)^2=r^2}. Type it like (x-1)^2+(y-2)^2=16.</p>
@@ -236,14 +237,14 @@
       <ol class="ladder"><li>Work out {m:x^2+y^2} for the point.</li><li>Compare the answer with {m:r^2=36}.</li></ol>
       <div class="solution"><p>{m:4^2+5^2=41}, which is more than 36. The distance from the centre is more than the radius, so the point is outside.</p></div>
     </div>
-    <div class="q" data-answers="(x-1)^2+(y-4)^2=20;(y-4)^2+(x-1)^2=20" data-mode="exact">
-      <p class="qtext">A circle has a diameter with ends {m:(-3, 2)} and {m:(5, 6)}. Write its equation in the form {m:(x-a)^2+(y-b)^2=r^2}. Type it like (x-1)^2+(y-2)^2=16.</p>
-      <ol class="ladder"><li>The centre is the midpoint of the two ends.</li><li>The midpoint is {m:(1, 4)}. Find the distance squared from the centre to the end {m:(5, 6)}.</li></ol>
+    <div class="q" data-answers="(x-1)^2+(y-3)^2=13;(y-3)^2+(x-1)^2=13" data-mode="exact">
+      <p class="qtext">A circle has a diameter with ends {m:(-2, 1)} and {m:(4, 5)}. Write its equation in the form {m:(x-a)^2+(y-b)^2=r^2}. Type it like (x-1)^2+(y-2)^2=16.</p>
+      <ol class="ladder"><li>The centre is the midpoint of the two ends.</li><li>The midpoint is {m:(1, 3)}. Find the distance squared from the centre to the end {m:(4, 5)}.</li></ol>
       <ul class="wrong">
-        <li data-if="(x-1)^2+(y-4)^2=80;(y-4)^2+(x-1)^2=80">You used the whole diameter. {m:r^2} is a quarter of 80, because the radius is half the diameter.</li>
-        <li data-if="(x+1)^2+(y+4)^2=20;(y+4)^2+(x+1)^2=20">The signs in the brackets are the opposite of the signs of the centre. The centre is {m:(1, 4)}.</li>
+        <li data-if="(x-1)^2+(y-3)^2=52;(y-3)^2+(x-1)^2=52">You used the whole diameter. {m:r^2} is a quarter of 52, because the radius is half the diameter.</li>
+        <li data-if="(x+1)^2+(y+3)^2=13;(y+3)^2+(x+1)^2=13">The signs in the brackets are the opposite of the signs of the centre. The centre is {m:(1, 3)}.</li>
       </ul>
-      <div class="solution"><p>The centre is {m:(1, 4)}. {m:r^2=(5-1)^2+(6-4)^2=16+4=20}. The equation is {m:(x-1)^2+(y-4)^2=20}.</p></div>
+      <div class="solution"><p>The centre is {m:(1, 3)}. {m:r^2=(4-1)^2+(5-3)^2=9+4=13}. The equation is {m:(x-1)^2+(y-3)^2=13}.</p></div>
     </div>
   </div>
 </section>
@@ -254,15 +255,16 @@
     <p>Multiply out the brackets of a circle equation and move everything to one side. This gives the {term:circle-general-form|general form}. Here is an example.</p>
     <div class="worked">
       <h3>Worked example: from the brackets to the general form</h3>
-      <p>Write {m:(x-2)^2+(y+1)^2=9} with no brackets, in the form {m:x^2+y^2+ax+by+c=0}.</p>
+      <p>Write {m:(x-2)^2+(y+1)^2=9} with no brackets and with 0 on the right.</p>
       <ol class="steps">
         <li>Expand {m:(x-2)^2=x^2-4x+4} and {m:(y+1)^2=y^2+2y+1}.</li>
         <li>The equation is {m:x^2-4x+4+y^2+2y+1=9}.</li>
         <li>Subtract 9 from both sides and collect the numbers: {m:x^2+y^2-4x+2y-4=0}.</li>
       </ol>
+      <p>Take care. The numbers in front of x and y are not the centre. The centre of this circle is {m:(2, -1)}, but the x term is {m:-4x} and the y term is {m:+2y}.</p>
     </div>
     <div class="key">
-      <p><b>Key idea:</b> in the general form {m:x^2+y^2+2gx+2fy+c=0}, {m:x^2} and {m:y^2} both have coefficient 1. There is no xy term. The letters g, f and c stand for numbers. The centre is {m:(-g, -f)} and the radius squared is {m:r^2=g^2+f^2-c}. Some papers write {m:x^2+y^2+ax+by+c=0} instead. The method below works for both.</p>
+      <p><b>Key idea:</b> in the general form {m:x^2+y^2+2gx+2fy+c=0}, {m:x^2} and {m:y^2} both have coefficient 1. There is no xy term. The letters g, f and c stand for numbers. The number in front of x is {m:2g} and the number in front of y is {m:2f}. The letters g and f are new here, and they are not the centre. The centre is {m:(-g, -f)} and the radius squared is {m:r^2=g^2+f^2-c}. Some papers use other letters for the numbers in front of x and y. The method below works whatever the letters are.</p>
     </div>
     <p>Do not rely on remembering the formulas. Complete the square on the x terms and on the y terms, as in <a href="quadratics.html">Quadratics</a>. This turns the general form back into the brackets form, and it always works.</p>
     <figure class="figure-lg">{fig:circles-general}<figcaption>Look at the circle. Completing the square shows its centre is {m:(3, -2)} and its radius is 5.</figcaption></figure>
@@ -276,7 +278,8 @@
         <li>Put these in: {m:(x-3)^2-9+(y+2)^2-4=12}. Add 9 and 4 to both sides.</li>
         <li>{m:(x-3)^2+(y+2)^2=25}.</li>
       </ol>
-      <p>The centre is {m:(3, -2)} and the radius is {m:sqrt(25)=5}. Check with the formulas: {m:g=-3}, {m:f=2} and {m:c=-12}. So {m:r^2=9+4+12=25}.</p>
+      <p>The centre is {m:(3, -2)} and the radius is {m:sqrt(25)=5}.</p>
+      <p>Now compare {m:x^2+y^2-6x+4y-12=0} with {m:x^2+y^2+2gx+2fy+c=0}. The x term gives {m:2g=-6}, so {m:g=-3}. The y term gives {m:2f=4}, so {m:f=2}. The number is {m:c=-12}. Completing the square put {m:-g=3} and {m:-f=-2} in the centre: {m:(3, -2)}. It moved {m:g^2}, {m:f^2} and {m:-c} to the right side: {m:r^2=9+4+12=25}. That is where the formulas in the key idea come from.</p>
     </div>
     <p>Sometimes {m:x^2} and {m:y^2} have the same coefficient, but it is not 1. Divide every term by that coefficient first.</p>
     <div class="worked">
@@ -324,7 +327,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: the general form</h2>
     <div class="q" data-answers="x^2+y^2-6x-2y+6=0;x^2+y^2-6x+6-2y=0;x^2+y^2-2y-6x+6=0;x^2+y^2-2y+6-6x=0;x^2+y^2+6-6x-2y=0;x^2+y^2+6-2y-6x=0;x^2-6x+y^2-2y+6=0;x^2-6x+y^2+6-2y=0;x^2-6x-2y+y^2+6=0;x^2-6x-2y+6+y^2=0;x^2-6x+6+y^2-2y=0;x^2-6x+6-2y+y^2=0;x^2-2y+y^2-6x+6=0;x^2-2y+y^2+6-6x=0;x^2-2y-6x+y^2+6=0;x^2-2y-6x+6+y^2=0;x^2-2y+6+y^2-6x=0;x^2-2y+6-6x+y^2=0;x^2+6+y^2-6x-2y=0;x^2+6+y^2-2y-6x=0;x^2+6-6x+y^2-2y=0;x^2+6-6x-2y+y^2=0;x^2+6-2y+y^2-6x=0;x^2+6-2y-6x+y^2=0;y^2+x^2-6x-2y+6=0;y^2+x^2-6x+6-2y=0;y^2+x^2-2y-6x+6=0;y^2+x^2-2y+6-6x=0;y^2+x^2+6-6x-2y=0;y^2+x^2+6-2y-6x=0;y^2-6x+x^2-2y+6=0;y^2-6x+x^2+6-2y=0;y^2-6x-2y+x^2+6=0;y^2-6x-2y+6+x^2=0;y^2-6x+6+x^2-2y=0;y^2-6x+6-2y+x^2=0;y^2-2y+x^2-6x+6=0;y^2-2y+x^2+6-6x=0;y^2-2y-6x+x^2+6=0;y^2-2y-6x+6+x^2=0;y^2-2y+6+x^2-6x=0;y^2-2y+6-6x+x^2=0;y^2+6+x^2-6x-2y=0;y^2+6+x^2-2y-6x=0;y^2+6-6x+x^2-2y=0;y^2+6-6x-2y+x^2=0;y^2+6-2y+x^2-6x=0;y^2+6-2y-6x+x^2=0;-6x+x^2+y^2-2y+6=0;-6x+x^2+y^2+6-2y=0;-6x+x^2-2y+y^2+6=0;-6x+x^2-2y+6+y^2=0;-6x+x^2+6+y^2-2y=0;-6x+x^2+6-2y+y^2=0;-6x+y^2+x^2-2y+6=0;-6x+y^2+x^2+6-2y=0;-6x+y^2-2y+x^2+6=0;-6x+y^2-2y+6+x^2=0;-6x+y^2+6+x^2-2y=0;-6x+y^2+6-2y+x^2=0;-6x-2y+x^2+y^2+6=0;-6x-2y+x^2+6+y^2=0;-6x-2y+y^2+x^2+6=0;-6x-2y+y^2+6+x^2=0;-6x-2y+6+x^2+y^2=0;-6x-2y+6+y^2+x^2=0;-6x+6+x^2+y^2-2y=0;-6x+6+x^2-2y+y^2=0;-6x+6+y^2+x^2-2y=0;-6x+6+y^2-2y+x^2=0;-6x+6-2y+x^2+y^2=0;-6x+6-2y+y^2+x^2=0;-2y+x^2+y^2-6x+6=0;-2y+x^2+y^2+6-6x=0;-2y+x^2-6x+y^2+6=0;-2y+x^2-6x+6+y^2=0;-2y+x^2+6+y^2-6x=0;-2y+x^2+6-6x+y^2=0;-2y+y^2+x^2-6x+6=0;-2y+y^2+x^2+6-6x=0;-2y+y^2-6x+x^2+6=0;-2y+y^2-6x+6+x^2=0;-2y+y^2+6+x^2-6x=0;-2y+y^2+6-6x+x^2=0;-2y-6x+x^2+y^2+6=0;-2y-6x+x^2+6+y^2=0;-2y-6x+y^2+x^2+6=0;-2y-6x+y^2+6+x^2=0;-2y-6x+6+x^2+y^2=0;-2y-6x+6+y^2+x^2=0;-2y+6+x^2+y^2-6x=0;-2y+6+x^2-6x+y^2=0;-2y+6+y^2+x^2-6x=0;-2y+6+y^2-6x+x^2=0;-2y+6-6x+x^2+y^2=0;-2y+6-6x+y^2+x^2=0;6+x^2+y^2-6x-2y=0;6+x^2+y^2-2y-6x=0;6+x^2-6x+y^2-2y=0;6+x^2-6x-2y+y^2=0;6+x^2-2y+y^2-6x=0;6+x^2-2y-6x+y^2=0;6+y^2+x^2-6x-2y=0;6+y^2+x^2-2y-6x=0;6+y^2-6x+x^2-2y=0;6+y^2-6x-2y+x^2=0;6+y^2-2y+x^2-6x=0;6+y^2-2y-6x+x^2=0;6-6x+x^2+y^2-2y=0;6-6x+x^2-2y+y^2=0;6-6x+y^2+x^2-2y=0;6-6x+y^2-2y+x^2=0;6-6x-2y+x^2+y^2=0;6-6x-2y+y^2+x^2=0;6-2y+x^2+y^2-6x=0;6-2y+x^2-6x+y^2=0;6-2y+y^2+x^2-6x=0;6-2y+y^2-6x+x^2=0;6-2y-6x+x^2+y^2=0;6-2y-6x+y^2+x^2=0" data-mode="exact">
-      <p class="qtext">Expand the equation {m:(x-3)^2+(y-1)^2=4} and move every term to the left. Write it in the form {m:x^2+y^2+ax+by+c=0}. Type it like x^2+y^2+2x-3y-5=0.</p>
+      <p class="qtext">Expand the equation {m:(x-3)^2+(y-1)^2=4} and move every term to the left, so that the right side is 0. Type it like x^2+y^2+2x-3y-5=0.</p>
       <ol class="ladder"><li>Expand each bracket. {m:(x-3)^2=x^2-6x+9}.</li><li>Expand {m:(y-1)^2} in the same way.</li><li>Subtract 4 from both sides. Add up all the plain numbers.</li></ol>
       <ul class="wrong">
         <li data-if="x^2+y^2-6x-2y-4=0;y^2+x^2-6x-2y-4=0;x^2+y^2-2y-6x-4=0;y^2+x^2-2y-6x-4=0;x^2-6x+y^2-2y-4=0;x^2-6x-2y+y^2-4=0">You used {m:c=-4}, the radius squared with a minus sign. Add the squares from the brackets too: {m:9+1-4=6}.</li>
@@ -370,14 +373,14 @@
       <div class="solution"><p>Dividing by 2: {m:x^2+y^2-6x+2y-3=0}. Then {m:(x-3)^2-9+(y+1)^2-1=3}, so {m:(x-3)^2+(y+1)^2=13}. The centre is {m:(3, -1)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which statement is true about {m:x^2+y^2-2x+4y+9=0}?</p>
+      <p class="qtext">Which statement is true about {m:x^2+y^2+4x-2y+7=0}?</p>
       <ul class="options">
-        <li data-why="Completing the square gives (x &minus; 1)&sup2; + (y + 2)&sup2; = &minus;4. The right side is negative, not 4, so there is no circle of radius 2.">It is a circle of radius 2, with centre {m:(1, -2)}</li>
-        <li data-correct>There are no points, because the right side is {m:-4}</li>
-        <li data-why="A single point needs the right side to be 0. Here it is &minus;4, which is negative, so no point fits at all.">It is the single point {m:(1, -2)}, where both squares are 0</li>
+        <li data-why="Completing the square gives (x + 2)&sup2; + (y &minus; 1)&sup2; = &minus;2. A circle needs the right side to be positive, and &minus;2 is negative, so there is no circle.">It is a circle with centre {m:(-2, 1)}</li>
+        <li data-correct>There are no points, because the right side is {m:-2}</li>
+        <li data-why="A single point needs the right side to be 0. Here it is &minus;2, which is negative, so no point fits at all.">It is the single point {m:(-2, 1)}, where both squares are 0</li>
       </ul>
       <ol class="ladder"><li>Complete the square on x and on y.</li><li>Look at the sign of the number on the right.</li></ol>
-      <div class="solution"><p>{m:(x-1)^2-1+(y+2)^2-4=-9}, so {m:(x-1)^2+(y+2)^2=-4}. A sum of squares cannot be negative, so no points fit.</p></div>
+      <div class="solution"><p>{m:(x+2)^2-4+(y-1)^2-1+7=0}, so {m:(x+2)^2+(y-1)^2=-2}. A sum of squares cannot be negative, so no points fit.</p></div>
     </div>
     <div class="q" data-answers="-3" data-mode="value">
       <p class="qtext">The circle {m:x^2+y^2-4x+6y+c=0} passes through the point {m:(2, 1)}. Find c. Type only the number.</p>
@@ -399,7 +402,7 @@
     <p>A semicircle is half a circle, cut off by a diameter. Take a diameter AB and any other point P on the circle. Draw the lines PA and PB.</p>
     <figure class="figure-lg">{fig:circles-semicircle}<figcaption>Look at the angle at P. The lines PA and PB meet at a right angle. This is true for every point P on the circle.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> the {term:angle-in-semicircle|angle in a semicircle} is a right angle. Let AB be a diameter and P be on the circle. Then angle APB is {m:90deg}. It also works backwards. If angle APB is {m:90deg}, then P is on the circle with diameter AB. With coordinates, test it with gradients. The gradient of AP times the gradient of PB is {m:-1}. If AP is vertical, it has no gradient. Then PB is horizontal, and the two lines are still at a right angle.</p>
+      <p><b>Key idea:</b> the {term:angle-in-semicircle|angle in a semicircle} is a right angle. Let AB be a diameter and P be on the circle. Then angle APB is {m:90deg}. It also works backwards. If angle APB is {m:90deg}, then P is on the circle with diameter AB. You met this at GCSE, where it is stated without proof, and you may use it the same way here. With coordinates, test it with gradients. The gradient of AP times the gradient of PB is {m:-1}. If AP is vertical, it has no gradient. Then PB is horizontal, and the two lines are still at a right angle.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the angle in a semicircle</h3>
@@ -439,9 +442,9 @@
     </div>
     <div class="worked">
       <h3>Worked example: the length of a chord</h3>
-      <p>A circle has radius 13. A chord is 5 away from the centre. Find the length of the chord.</p>
+      <p>A circle has radius 13. The perpendicular from the centre to a chord has length 5. Find the length of the chord.</p>
       <ol class="steps">
-        <li>Draw the radius to one end of the chord. With the distance 5 and half the chord, it makes a right-angled triangle.</li>
+        <li>The perpendicular meets the chord at its midpoint (Fact 2). Draw the radius to one end of the chord. The perpendicular, half the chord and the radius make a right-angled triangle.</li>
         <li>The radius 13 is the longest side. Half the chord squared is {m:13^2-5^2=169-25=144}.</li>
         <li>Half the chord is {m:sqrt(144)=12}, so the chord is {m:2*12=24}.</li>
       </ol>
@@ -450,7 +453,7 @@
     <p>A {term:tangent} is a line that touches a circle at one point. The point is the {term:point-of-contact}.</p>
     <figure class="figure-lg">{fig:circles-tangent-radius}<figcaption>Look at the point P where the line touches the circle. The tangent and the dashed radius CP meet at a right angle.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> a tangent is perpendicular to the radius at the point of contact. This is the {term:tangent-radius-property|tangent and radius property}. So the gradient of the tangent times the gradient of the radius is {m:-1}. A line at a right angle to a radius, at its end, is a tangent.</p>
+      <p><b>Key idea:</b> a tangent is perpendicular to the radius at the point of contact. This is the {term:tangent-radius-property|tangent and radius property}. So the gradient of the tangent times the gradient of the radius is {m:-1}. A line at a right angle to a radius, at its end P, is a tangent. Here is why. Take any other point Q on the line. In triangle CPQ the angle at P is a right angle, so CQ is the longest side. So CQ is more than r, and Q is outside the circle. The line meets the circle only at P.</p>
     </div>
     <div class="worked">
       <h3>Worked example: is it a tangent?</h3>
@@ -461,6 +464,7 @@
         <li>The line is {m:3y=4x-25}, so its gradient is {m:frac(4, 3)}.</li>
         <li>{m:-frac(3, 4)*frac(4, 3)=-1}. The line is at a right angle to the radius, so it is a tangent.</li>
       </ol>
+      <p>Section 5 shows a second way to test for a tangent.</p>
     </div>
   </div>
 </section>
@@ -715,7 +719,7 @@
         <li>For a tangent, {m:16-4k^2=0}. So {m:k^2=4}.</li>
         <li>Take the square root. {m:k=2} or {m:k=-2}.</li>
       </ol>
-      <p>For two points of contact you need {m:16-4k^2>0}, which gives {m:-2<k<2}.</p>
+      <p>For the line to cross the circle at two points you need {m:16-4k^2>0}. So {m:k^2<4}. A square is below 4 only for numbers between {m:-2} and 2. So {m:-2<k<2}. Check: {m:k=0} gives {m:16>0}, and {m:k=3} gives {m:16-36<0}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -769,7 +773,7 @@
         <li data-if="6">{m:k^2=36} has two solutions. As well as {m:k=6}, there is {m:k=-6}.</li>
         <li data-if="36 or -36">Those are values of {m:k^2}. Take the square root: {m:k=6} or {m:k=-6}.</li>
       </ul>
-      <div class="solution"><p>{m:144-4k^2=0} gives {m:k^2=36}, so {m:k=6} or {m:k=-6}. Check: the line {m:y=x+6} is {m:frac(6, sqrt(2))=3sqrt(2)} from the origin, and the radius is {m:sqrt(18)=3sqrt(2)}.</p></div>
+      <div class="solution"><p>{m:144-4k^2=0} gives {m:k^2=36}, so {m:k=6} or {m:k=-6}. Check {m:k=6}: the quadratic is {m:2x^2+12x+18=0}. Divide by 2: {m:x^2+6x+9=0}. This is {m:(x+3)^2=0}, one repeated solution, so the line touches the circle.</p></div>
     </div>
     <div class="q" data-answers="sqrt(2);sqrt2;&radic;2" data-mode="exact">
       <p class="qtext">The line {m:y=7-x} meets the circle {m:x^2+y^2=25} at the points A and B. Find the exact length of the chord AB. Type it like 3sqrt(5).</p>
@@ -797,8 +801,8 @@
         <li data-why="This is where the line misses the circle. For k less than &minus;4 or more than 4, the discriminant 64 &minus; 4k&sup2; is negative.">k is less than {m:-4} or more than 4</li>
         <li data-why="The discriminant is 0 only at k = 4 and k = &minus;4. Those are the two tangents, which touch at one point.">k is exactly 4 or exactly {m:-4}</li>
       </ul>
-      <ol class="ladder"><li>Two points need a positive discriminant.</li><li>Solve {m:64-4k^2>0}. Rearrange to {m:k^2<16}.</li></ol>
-      <div class="solution"><p>{m:64-4k^2>0} gives {m:k^2<16}, so {m:-4<k<4}.</p></div>
+      <ol class="ladder"><li>Two points need a positive discriminant.</li><li>Solve {m:64-4k^2>0}. Rearrange to {m:k^2<16}.</li><li>A square is below 16 only for numbers between {m:-4} and 4.</li></ol>
+      <div class="solution"><p>{m:64-4k^2>0} gives {m:k^2<16}. A square is below 16 only for numbers between {m:-4} and 4. So {m:-4<k<4}.</p></div>
     </div>
   </div>
 </section>
@@ -806,48 +810,48 @@
 <section>
   <div class="wrap narrow">
     <h2>6. The circle through three points [Edx]</h2>
-    <p><b>[Edx]</b> This section is needed for Pearson Edexcel only. It is not needed for the other boards.</p>
+    <p><b>[Edx]</b> Pearson Edexcel names this section in its specification. It uses only Fact 1, Fact 2 and perpendicular bisectors from earlier on this page, so it is worth reading even if your board does not name it.</p>
     <p>Three points that are not on one straight line are the corners of a triangle. There is exactly one circle through all three. It is the {term:circumcircle} of the triangle. Each side of the triangle is a chord of this circle.</p>
     <p>Fact 2 says that the perpendicular bisector of a chord passes through the centre. So the perpendicular bisectors of two sides both pass through the centre. The centre is where they cross.</p>
     <figure class="figure-lg">{fig:circles-circumcircle}<figcaption>Look at the two dashed lines. Each cuts a side of the triangle in half at a right angle. They cross at the centre of the circle.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> the centre is where two perpendicular bisectors of the sides cross. Use the bisectors of AB and BC. Solve their equations together to find the centre. The radius is the distance from the centre to any corner. If the triangle has a right angle, the longest side is a diameter. Then you can skip the bisectors. If a side is horizontal, its bisector is vertical, with equation {m:x=k}. If a side is vertical, its bisector is horizontal.</p>
+      <p><b>Key idea:</b> the centre is where two perpendicular bisectors of the sides cross. Use the bisectors of PQ and QR. Solve their equations together to find the centre. The radius is the distance from the centre to any corner. If the triangle has a right angle, the longest side is a diameter. Then you can skip the bisectors. If a side is horizontal, its bisector is vertical, with equation {m:x=k}. If a side is vertical, its bisector is horizontal.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the circle through three points</h3>
-      <p>Find the equation of the circle through {m:A(-2, 4)}, {m:B(5, 5)} and {m:C(6, -2)}.</p>
+      <p>Find the equation of the circle through {m:P(-2, 4)}, {m:Q(5, 5)} and {m:R(6, -2)}.</p>
       <ol class="steps">
-        <li>AB: the midpoint is {m:(frac(3, 2), frac(9, 2))}. The gradient is {m:frac(5-4, 5-(-2))=frac(1, 7)}, so the perpendicular gradient is {m:-7}.</li>
-        <li>The bisector of AB is {m:y-frac(9, 2)=-7(x-frac(3, 2))}, which simplifies to {m:7x+y=15}.</li>
-        <li>BC: the midpoint is {m:(frac(11, 2), frac(3, 2))}. The gradient is {m:frac(-2-5, 6-5)=-7}, so the perpendicular gradient is {m:frac(1, 7)}.</li>
-        <li>The bisector of BC is {m:y-frac(3, 2)=frac(1, 7)(x-frac(11, 2))}, which simplifies to {m:x-7y+5=0}.</li>
+        <li>PQ: the midpoint is {m:(frac(3, 2), frac(9, 2))}. The gradient is {m:frac(5-4, 5-(-2))=frac(1, 7)}, so the perpendicular gradient is {m:-7}.</li>
+        <li>The bisector of PQ is {m:y-frac(9, 2)=-7(x-frac(3, 2))}. Expand: {m:y-frac(9, 2)=-7x+frac(21, 2)}. Add {m:frac(9, 2)}: {m:y=-7x+15}, so {m:7x+y=15}.</li>
+        <li>QR: the midpoint is {m:(frac(11, 2), frac(3, 2))}. The gradient is {m:frac(-2-5, 6-5)=-7}, so the perpendicular gradient is {m:frac(1, 7)}.</li>
+        <li>The bisector of QR is {m:y-frac(3, 2)=frac(1, 7)(x-frac(11, 2))}. Multiply by 7: {m:7y-frac(21, 2)=x-frac(11, 2)}. Move every term to one side: {m:x-7y+5=0}.</li>
         <li>Solve the two bisectors. From {m:7x+y=15}, {m:y=15-7x}. Put this in the second: {m:x-7(15-7x)+5=0}, so {m:50x=100}.</li>
         <li>{m:x=2} and {m:y=15-14=1}. The centre is {m:(2, 1)}.</li>
-        <li>{m:r^2} is the distance squared to A: {m:(-2-2)^2+(4-1)^2=16+9=25}.</li>
+        <li>{m:r^2} is the distance squared to P: {m:(-2-2)^2+(4-1)^2=16+9=25}.</li>
       </ol>
-      <p>The circle is {m:(x-2)^2+(y-1)^2=25}. Check with B: {m:(5-2)^2+(5-1)^2=9+16=25}.</p>
+      <p>The circle is {m:(x-2)^2+(y-1)^2=25}. Check with Q: {m:(5-2)^2+(5-1)^2=9+16=25}.</p>
     </div>
     <p>Check for a right angle first. It saves a lot of work. If two sides of the triangle are perpendicular, the third side is a diameter.</p>
     <div class="worked">
       <h3>Worked example: a right-angled triangle</h3>
-      <p>Find the equation of the circle through {m:A(1, 1)}, {m:B(5, 3)} and {m:C(3, -3)}.</p>
+      <p>Find the equation of the circle through {m:P(1, 1)}, {m:Q(5, 3)} and {m:R(3, -3)}.</p>
       <ol class="steps">
-        <li>The gradient of AB is {m:frac(3-1, 5-1)=frac(1, 2)}. The gradient of AC is {m:frac(-3-1, 3-1)=-2}.</li>
-        <li>{m:frac(1, 2)*(-2)=-1}, so the angle at A is a right angle.</li>
-        <li>The side BC is opposite the right angle, so it is a diameter. The centre is its midpoint: {m:(frac(5+3, 2), frac(3+(-3), 2))=(4, 0)}.</li>
-        <li>{m:r^2} is the distance squared from the centre to B: {m:(5-4)^2+(3-0)^2=1+9=10}.</li>
+        <li>The gradient of PQ is {m:frac(3-1, 5-1)=frac(1, 2)}. The gradient of PR is {m:frac(-3-1, 3-1)=-2}.</li>
+        <li>{m:frac(1, 2)*(-2)=-1}, so the angle at P is a right angle.</li>
+        <li>The side QR is opposite the right angle, so it is a diameter. The centre is its midpoint: {m:(frac(5+3, 2), frac(3+(-3), 2))=(4, 0)}.</li>
+        <li>{m:r^2} is the distance squared from the centre to Q: {m:(5-4)^2+(3-0)^2=1+9=10}.</li>
       </ol>
-      <p>The circle is {m:(x-4)^2+y^2=10}. Check with A: {m:(1-4)^2+1^2=9+1=10}.</p>
+      <p>The circle is {m:(x-4)^2+y^2=10}. Check with P: {m:(1-4)^2+1^2=9+1=10}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>The corners of a triangle are {m:A(0, 0)}, {m:B(12, 0)} and {m:C(0, 16)}. The angle at A is a right angle. Find the equation of the circle through all three corners.</p>
+      <p>The corners of a triangle are {m:P(0, 0)}, {m:Q(12, 0)} and {m:R(0, 16)}. The angle at P is a right angle. Find the equation of the circle through all three corners.</p>
       <ol class="steps">
-        <li>The side BC is a diameter. Its midpoint is the centre. The midpoint is (<span class="blank" data-answers="6">___</span>, <span class="blank" data-answers="8">___</span>).</li>
-        <li>{m:r^2} is the distance squared from the centre to A: {m:6^2+8^2=}<span class="blank" data-answers="100">___</span>.</li>
+        <li>The side QR is a diameter. Its midpoint is the centre. The midpoint is (<span class="blank" data-answers="6">___</span>, <span class="blank" data-answers="8">___</span>).</li>
+        <li>{m:r^2} is the distance squared from the centre to P: {m:6^2+8^2=}<span class="blank" data-answers="100">___</span>.</li>
         <li>The equation is {m:(x-6)^2+(y-8)^2=100}.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>Check B: {m:(12-6)^2+(0-8)^2=36+64=100}. Check C: {m:(0-6)^2+(16-8)^2=36+64=100}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>Check Q: {m:(12-6)^2+(0-8)^2=36+64=100}. Check R: {m:(0-6)^2+(16-8)^2=36+64=100}.</p></details>
     </div>
   </div>
 </section>
@@ -855,7 +859,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: the circle through three points [Edx]</h2>
-    <p class="muted">[Edx] These questions are needed for Pearson Edexcel only.</p>
+    <p class="muted">[Edx] Pearson Edexcel names this topic in its specification. The questions use only ideas from earlier on this page.</p>
     <div class="q" data-answers="(5,12);5,12" data-mode="exact">
       <p class="qtext">A triangle has corners {m:P(0, 0)}, {m:Q(10, 0)} and {m:R(0, 24)}. The angle at P is a right angle. Find the centre of the circle through P, Q and R. Type it like (1,2).</p>
       <ol class="ladder"><li>The angle at P is a right angle. Which side is opposite it?</li><li>The side QR is a diameter. The centre is its midpoint.</li></ol>
@@ -875,19 +879,19 @@
       <div class="solution"><p>{m:QR=sqrt(10^2+24^2)=sqrt(676)=26}. The radius is half of this, which is 13.</p></div>
     </div>
     <div class="q" data-answers="(x-4)^2+(y-3)^2=25;(y-3)^2+(x-4)^2=25" data-mode="exact">
-      <p class="qtext">The diagram shows triangle ABC with a right angle at A. Find the equation of the circle through A, B and C, in the form {m:(x-a)^2+(y-b)^2=r^2}. Type it like (x-1)^2+(y-2)^2=16.</p>
+      <p class="qtext">The diagram shows triangle PQR with a right angle at P. Find the equation of the circle through P, Q and R, in the form {m:(x-a)^2+(y-b)^2=r^2}. Type it like (x-1)^2+(y-2)^2=16.</p>
       <figure class="qfig-lg">{fig:circles-q-triangle}</figure>
-      <ol class="ladder"><li>The side BC is a diameter, because the right angle is at A.</li><li>The centre is the midpoint of BC. Then find {m:r^2} from the centre to any corner.</li></ol>
+      <ol class="ladder"><li>The side QR is a diameter, because the right angle is at P.</li><li>The centre is the midpoint of QR. Then find {m:r^2} from the centre to any corner.</li></ol>
       <ul class="wrong">
         <li data-if="(x-4)^2+(y-3)^2=5;(y-3)^2+(x-4)^2=5">You found the radius, 5. The right side is {m:r^2}, which is 25.</li>
         <li data-if="(x+4)^2+(y+3)^2=25;(y+3)^2+(x+4)^2=25">The signs in the brackets are the opposite of the signs of the centre. The centre is {m:(4, 3)}.</li>
       </ul>
-      <div class="solution"><p>The centre is the midpoint of {m:B(8, 0)} and {m:C(0, 6)}, which is {m:(4, 3)}. {m:r^2=(0-4)^2+(0-3)^2=25}. The circle is {m:(x-4)^2+(y-3)^2=25}.</p></div>
+      <div class="solution"><p>The centre is the midpoint of {m:Q(8, 0)} and {m:R(0, 6)}, which is {m:(4, 3)}. {m:r^2=(0-4)^2+(0-3)^2=25}. The circle is {m:(x-4)^2+(y-3)^2=25}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A circle passes through the corners A, B and C of a triangle. Which two lines cross at the centre of the circle?</p>
+      <p class="qtext">A circle passes through the corners P, Q and R of a triangle. Which two lines cross at the centre of the circle?</p>
       <ul class="options">
-        <li data-why="The sides AB and BC meet at the corner B. The corners are on the circle. The centre is somewhere else.">Two sides of the triangle, such as AB and BC</li>
+        <li data-why="The sides PQ and QR meet at the corner Q. The corners are on the circle. The centre is somewhere else.">Two sides of the triangle, such as PQ and QR</li>
         <li data-correct>The perpendicular bisectors of two sides of the triangle</li>
         <li data-why="Lines through the corners, parallel to the opposite sides, miss the centre. They form a bigger triangle round the first one.">The lines through each corner that are parallel to the opposite side</li>
       </ul>
@@ -918,7 +922,7 @@
 <section>
   <div class="wrap narrow">
     <h2>7. Do two circles meet? [OCR]</h2>
-    <p><b>[OCR]</b> This section is needed for OCR only. It is not needed for the other boards.</p>
+    <p><b>[OCR]</b> OCR names this section in its specification. It uses only the distance between two points and the radii, so it is worth reading even if your board does not name it.</p>
     <p>Two circles have centres {m:C_1} and {m:C_2} and radii r and s. Take r as the larger radius. Let d be the distance between the centres. Find d with the distance formula from <a href="straight-lines.html">Straight lines</a>. Compare d with the sum {m:r+s} and the difference {m:r-s}. This decides how the circles meet.</p>
     <figure class="figure-lg">{fig:circles-two-cross}<figcaption>Look at the two circles. The centres are 6 apart. The radii are 5 and 3. The sum is 8 and the difference is 2. The distance 6 is between 2 and 8, so the circles cross twice.</figcaption></figure>
     <div class="key">
@@ -968,7 +972,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: do two circles meet? [OCR]</h2>
-    <p class="muted">[OCR] These questions are needed for OCR only.</p>
+    <p class="muted">[OCR] OCR names this topic in its specification. The questions use only ideas from earlier on this page.</p>
     <div class="q" data-answers="10" data-mode="value">
       <p class="qtext">Find the distance between the centres of the circles {m:(x-1)^2+(y+2)^2=9} and {m:(x-7)^2+(y-6)^2=16}. Type only the number.</p>
       <ol class="ladder"><li>Read the centre of each circle from its equation.</li><li>The centres are {m:(1, -2)} and {m:(7, 6)}. Use the distance formula.</li></ol>
@@ -1017,13 +1021,13 @@
       <div class="solution"><p>The difference is 2 and the sum is 10. Only the distance 3 is between 2 and 10. Only that pair crosses twice.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">The circle {m:x^2+y^2=9} and the circle {m:(x-4)^2+(y-3)^2=r^2} touch at one point, from outside. The radius r is positive. Find r. Type only the number.</p>
-      <ol class="ladder"><li>The centres are {m:(0, 0)} and {m:(4, 3)}. Find d.</li><li>Touching from outside means {m:d=3+r}.</li></ol>
+      <p class="qtext">The circle {m:x^2+y^2=9} and the circle {m:(x-4)^2+(y-3)^2=k^2} touch at one point, from outside. The number k is positive. Find k. Type only the number.</p>
+      <ol class="ladder"><li>The centres are {m:(0, 0)} and {m:(4, 3)}. Find d.</li><li>Touching from outside means d equals the sum of the radii, {m:3+k}.</li></ol>
       <ul class="wrong">
-        <li data-if="8">You added d and the radius 3. Touching from outside means {m:d=3+r}, so {m:r=d-3}.</li>
-        <li data-if="4">That is {m:r^2}. The question asks for r.</li>
+        <li data-if="8">You added d and the radius 3. Touching from outside means {m:d=3+k}, so {m:k=d-3}.</li>
+        <li data-if="4">That is {m:k^2}. The question asks for k.</li>
       </ul>
-      <div class="solution"><p>{m:d=sqrt(4^2+3^2)=5}. For touching from outside, {m:5=3+r}, so {m:r=2}.</p></div>
+      <div class="solution"><p>{m:d=sqrt(4^2+3^2)=5}. For touching from outside, {m:5=3+k}, so {m:k=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Circle A is {m:x^2+y^2=25}. Circle B is {m:(x-1)^2+(y+1)^2=4}. What do the two circles do?</p>
@@ -1200,7 +1204,7 @@
       <div class="solution"><p>{m:b^2-4ac=36-40=-4}. It is negative, so the line misses the circle.</p></div>
     </div>
     <div class="q" data-answers="x^2+y^2-2x+4y-20=0;x^2+y^2-2x-20+4y=0;x^2+y^2+4y-2x-20=0;x^2+y^2+4y-20-2x=0;x^2+y^2-20-2x+4y=0;x^2+y^2-20+4y-2x=0;x^2-2x+y^2+4y-20=0;x^2-2x+y^2-20+4y=0;x^2-2x+4y+y^2-20=0;x^2-2x+4y-20+y^2=0;x^2-2x-20+y^2+4y=0;x^2-2x-20+4y+y^2=0;x^2+4y+y^2-2x-20=0;x^2+4y+y^2-20-2x=0;x^2+4y-2x+y^2-20=0;x^2+4y-2x-20+y^2=0;x^2+4y-20+y^2-2x=0;x^2+4y-20-2x+y^2=0;x^2-20+y^2-2x+4y=0;x^2-20+y^2+4y-2x=0;x^2-20-2x+y^2+4y=0;x^2-20-2x+4y+y^2=0;x^2-20+4y+y^2-2x=0;x^2-20+4y-2x+y^2=0;y^2+x^2-2x+4y-20=0;y^2+x^2-2x-20+4y=0;y^2+x^2+4y-2x-20=0;y^2+x^2+4y-20-2x=0;y^2+x^2-20-2x+4y=0;y^2+x^2-20+4y-2x=0;y^2-2x+x^2+4y-20=0;y^2-2x+x^2-20+4y=0;y^2-2x+4y+x^2-20=0;y^2-2x+4y-20+x^2=0;y^2-2x-20+x^2+4y=0;y^2-2x-20+4y+x^2=0;y^2+4y+x^2-2x-20=0;y^2+4y+x^2-20-2x=0;y^2+4y-2x+x^2-20=0;y^2+4y-2x-20+x^2=0;y^2+4y-20+x^2-2x=0;y^2+4y-20-2x+x^2=0;y^2-20+x^2-2x+4y=0;y^2-20+x^2+4y-2x=0;y^2-20-2x+x^2+4y=0;y^2-20-2x+4y+x^2=0;y^2-20+4y+x^2-2x=0;y^2-20+4y-2x+x^2=0;-2x+x^2+y^2+4y-20=0;-2x+x^2+y^2-20+4y=0;-2x+x^2+4y+y^2-20=0;-2x+x^2+4y-20+y^2=0;-2x+x^2-20+y^2+4y=0;-2x+x^2-20+4y+y^2=0;-2x+y^2+x^2+4y-20=0;-2x+y^2+x^2-20+4y=0;-2x+y^2+4y+x^2-20=0;-2x+y^2+4y-20+x^2=0;-2x+y^2-20+x^2+4y=0;-2x+y^2-20+4y+x^2=0;-2x+4y+x^2+y^2-20=0;-2x+4y+x^2-20+y^2=0;-2x+4y+y^2+x^2-20=0;-2x+4y+y^2-20+x^2=0;-2x+4y-20+x^2+y^2=0;-2x+4y-20+y^2+x^2=0;-2x-20+x^2+y^2+4y=0;-2x-20+x^2+4y+y^2=0;-2x-20+y^2+x^2+4y=0;-2x-20+y^2+4y+x^2=0;-2x-20+4y+x^2+y^2=0;-2x-20+4y+y^2+x^2=0;4y+x^2+y^2-2x-20=0;4y+x^2+y^2-20-2x=0;4y+x^2-2x+y^2-20=0;4y+x^2-2x-20+y^2=0;4y+x^2-20+y^2-2x=0;4y+x^2-20-2x+y^2=0;4y+y^2+x^2-2x-20=0;4y+y^2+x^2-20-2x=0;4y+y^2-2x+x^2-20=0;4y+y^2-2x-20+x^2=0;4y+y^2-20+x^2-2x=0;4y+y^2-20-2x+x^2=0;4y-2x+x^2+y^2-20=0;4y-2x+x^2-20+y^2=0;4y-2x+y^2+x^2-20=0;4y-2x+y^2-20+x^2=0;4y-2x-20+x^2+y^2=0;4y-2x-20+y^2+x^2=0;4y-20+x^2+y^2-2x=0;4y-20+x^2-2x+y^2=0;4y-20+y^2+x^2-2x=0;4y-20+y^2-2x+x^2=0;4y-20-2x+x^2+y^2=0;4y-20-2x+y^2+x^2=0;-20+x^2+y^2-2x+4y=0;-20+x^2+y^2+4y-2x=0;-20+x^2-2x+y^2+4y=0;-20+x^2-2x+4y+y^2=0;-20+x^2+4y+y^2-2x=0;-20+x^2+4y-2x+y^2=0;-20+y^2+x^2-2x+4y=0;-20+y^2+x^2+4y-2x=0;-20+y^2-2x+x^2+4y=0;-20+y^2-2x+4y+x^2=0;-20+y^2+4y+x^2-2x=0;-20+y^2+4y-2x+x^2=0;-20-2x+x^2+y^2+4y=0;-20-2x+x^2+4y+y^2=0;-20-2x+y^2+x^2+4y=0;-20-2x+y^2+4y+x^2=0;-20-2x+4y+x^2+y^2=0;-20-2x+4y+y^2+x^2=0;-20+4y+x^2+y^2-2x=0;-20+4y+x^2-2x+y^2=0;-20+4y+y^2+x^2-2x=0;-20+4y+y^2-2x+x^2=0;-20+4y-2x+x^2+y^2=0;-20+4y-2x+y^2+x^2=0" data-mode="exact">
-      <p class="qtext">A circle has centre {m:(1, -2)} and passes through the point {m:(4, 2)}. Write its equation in the form {m:x^2+y^2+ax+by+c=0}. Type it like x^2+y^2+2x-3y-5=0.</p>
+      <p class="qtext">A circle has centre {m:(1, -2)} and passes through the point {m:(4, 2)}. Write its equation with no brackets and with 0 on the right. Type it like x^2+y^2+2x-3y-5=0.</p>
       <ol class="ladder"><li>Find {m:r^2} from the centre to the point. The changes are 3 and 4.</li><li>Write {m:(x-1)^2+(y+2)^2=25}. Expand both brackets.</li><li>Move 25 to the left and add up the plain numbers.</li></ol>
       <ul class="wrong"><li data-if="x^2+y^2-2x+4y-25=0;y^2+x^2-2x+4y-25=0;x^2+y^2+4y-2x-25=0;y^2+x^2+4y-2x-25=0;x^2-2x+y^2+4y-25=0;x^2-2x+4y+y^2-25=0">You forgot the 1 and the 4 from the brackets. {m:1+4-25=-20}.</li></ul>
       <div class="solution"><p>{m:r^2=3^2+4^2=25}. {m:(x-1)^2+(y+2)^2=25} gives {m:x^2-2x+1+y^2+4y+4-25=0}, so {m:x^2+y^2-2x+4y-20=0}.</p></div>
@@ -1303,14 +1307,14 @@
       </div>
     </div>
     <div class="q" data-answers="(x-3)^2+(y+1)^2=25;(y+1)^2+(x-3)^2=25" data-mode="exact" data-marks="5">
-      <p class="qtext">[5 marks] [Edx] The points {m:A(0, 3)}, {m:B(7, 2)} and {m:C(3, -6)} are on a circle. Find the equation of the circle in the form {m:(x-a)^2+(y-b)^2=r^2}. Type it like (x-1)^2+(y-2)^2=16.</p>
-      <ol class="ladder"><li>Find the perpendicular bisector of AB and of BC.</li><li>The gradient of AB is {m:-frac(1, 7)}. So the bisector has gradient 7 and passes through {m:(frac(7, 2), frac(5, 2))}.</li><li>Solve the two bisector equations to find the centre. Then find {m:r^2}.</li></ol>
+      <p class="qtext">[5 marks] [Edx] The points {m:P(0, 3)}, {m:Q(7, 2)} and {m:R(3, -6)} are on a circle. Find the equation of the circle in the form {m:(x-a)^2+(y-b)^2=r^2}. Type it like (x-1)^2+(y-2)^2=16.</p>
+      <ol class="ladder"><li>Find the perpendicular bisector of PQ and of QR.</li><li>The gradient of PQ is {m:-frac(1, 7)}. So the bisector has gradient 7 and passes through {m:(frac(7, 2), frac(5, 2))}.</li><li>The midpoint of QR is {m:(5, -2)} and its gradient is {m:2}. Use the same steps.</li><li>Solve the two bisector equations to find the centre. Then find {m:r^2}.</li></ol>
       <ul class="wrong">
         <li data-if="(x-3)^2+(y+1)^2=5;(y+1)^2+(x-3)^2=5">You found the radius, 5. The right side is {m:r^2}, which is 25.</li>
         <li data-if="(x+3)^2+(y-1)^2=25;(y-1)^2+(x+3)^2=25">The signs in the brackets are the opposite of the signs of the centre. The centre is {m:(3, -1)}.</li>
       </ul>
       <div class="solution">
-        <p>The bisector of AB is {m:7x-y=22}. The bisector of BC is {m:x+2y=1}. From the second, {m:x=1-2y}. Then {m:7-14y-y=22}, so {m:y=-1} and {m:x=3}. The centre is {m:(3, -1)}. {m:r^2=(0-3)^2+(3+1)^2=25}.</p>
+        <p>PQ: the midpoint is {m:(frac(7, 2), frac(5, 2))} and the gradient is {m:-frac(1, 7)}, so the bisector has gradient 7. {m:y-frac(5, 2)=7(x-frac(7, 2))} gives {m:7x-y=22}. QR: the midpoint is {m:(5, -2)} and the gradient is {m:frac(-6-2, 3-7)=2}, so the bisector has gradient {m:-frac(1, 2)}. {m:y+2=-frac(1, 2)(x-5)} gives {m:x+2y=1}. From the second, {m:x=1-2y}. Then {m:7-14y-y=22}, so {m:y=-1} and {m:x=3}. The centre is {m:(3, -1)}. {m:r^2=(0-3)^2+(3+1)^2=25}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for a perpendicular gradient and a midpoint</li>
           <li><b>A1</b> for one correct bisector equation</li>
@@ -1361,10 +1365,10 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>The equation of a circle.</b> A point {m:(x, y)} is on the circle when it is r from the centre {m:(a, b)}. The distance squared is {m:(x-a)^2+(y-b)^2}, by Pythagoras. So the point is on the circle when this equals {m:r^2}.</li>
-      <li><b>The general form.</b> Multiply out {m:(x-a)^2+(y-b)^2=r^2}. The x and y terms are {m:-2ax} and {m:-2by}, and the number is {m:a^2+b^2-r^2}. Completing the square reverses the multiplying out.</li>
-      <li><b>The angle in a semicircle.</b> Join P to the centre C. The triangles APC and BPC each have two equal sides, which are radii. In an isosceles triangle the two base angles are equal. Call them a at A and b at B. The angles of triangle APB add to {m:180deg}, so {m:a+b+(a+b)=180deg}. So {m:a+b=90deg}, and that is the angle at P.</li>
+      <li><b>The general form.</b> Multiply out {m:(x-a)^2+(y-b)^2=r^2}. The x and y terms are {m:-2ax} and {m:-2by}, and the number is {m:a^2+b^2-r^2}. Compare these with {m:2gx}, {m:2fy} and {m:c}. So {m:2g=-2a} and {m:2f=-2b}. That is why the centre is {m:(-g, -f)}. Also {m:c=a^2+b^2-r^2}, so {m:r^2=g^2+f^2-c}. Completing the square reverses the multiplying out.</li>
+      <li><b>The angle in a semicircle.</b> Join P to the centre C. The lines CA, CB and CP are radii, so they are equal. Triangle APC has two equal sides, CA and CP, so its angles at A and at P are equal. Call each one u. Triangle BPC has two equal sides, CB and CP, so its angles at B and at P are equal. Call each one v. The angle APB is {m:u+v}. The angles of triangle APB add to {m:180deg}: {m:u+v+(u+v)=180deg}. So {m:u+v=90deg}, and that is the angle at P.</li>
       <li><b>A line from the centre to a chord.</b> Triangles CAM and CBM share the side CM. Their sides CA and CB are radii, so they are equal. Each has a right angle at M. So they are the same shape and size, and AM equals MB.</li>
-      <li><b>The tangent and the radius.</b> Suppose the tangent at P is not at a right angle to CP. Then some point on the line is closer to C than P is. That point is inside the circle. So the line enters the circle and meets it again. A tangent meets the circle once. So it must be at a right angle to CP.</li>
+      <li><b>The tangent and the radius.</b> Suppose the tangent at P is not at a right angle to CP. Draw the perpendicular from C to the line. It meets the line at a point Q that is not P. In the right-angled triangle CQP, CP is the longest side, so Q is closer to C than P is. That point is inside the circle. So the line enters the circle and meets it again. A tangent meets the circle once. So it must be at a right angle to CP.</li>
       <li><b>A line and a circle.</b> The solutions of the quadratic are the x-coordinates of the common points. The discriminant counts the solutions: two, one repeated, or none.</li>
       <li><b>The circle through three points.</b> The centre is as far from A as from B. So it is on the perpendicular bisector of AB. The same holds for BC. The two bisectors cross at only one point, so there is one circle.</li>
       <li><b>Two circles.</b> A common point P and the two centres make a triangle. Its sides are r, s and d. In a triangle, each side is less than the sum of the other two. It is more than their difference. If d equals the sum or the difference, the triangle is flat. Then P is on the line of centres.</li>

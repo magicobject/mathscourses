@@ -130,7 +130,7 @@ const CHECKS: Check[] = [
   // ----- 1. measuring an angle with the circle -----
   { find: 'Write 120\u00b0 in radians', answer: 120 * (PI / 180), slips: [{ typed: '3pi/2', calc: (180 / 120) * PI, says: /used frac\(180, 120\)/ }, { typed: '120pi', calc: 120 * PI, says: /did not divide by 180/ }] },
   { find: 'Write frac(5*pi, 6) radians in degrees', answer: ((5 * PI) / 6) * (180 / PI), slips: [{ typed: '2.62', calc: (5 * PI) / 6, says: /still in radians/ }] },
-  { find: 'Write 2 radians in degrees', answer: dp(2 * (180 / PI), 1), slips: [{ typed: '0.0349', calc: 2 * (PI / 180), says: /multiplied by frac\(pi, 180\)/ }] },
+  { find: 'Write 3 radians in degrees', answer: dp(3 * (180 / PI), 1), slips: [{ typed: '0.0524', calc: 3 * (PI / 180), says: /multiplied by frac\(pi, 180\)/ }] },
   // ----- 2. exact values in radians -----
   { find: 'exact value of tan(frac(pi, 3))', answer: Math.tan(PI / 3), slips: [{ typed: '1/sqrt(3)', calc: Math.tan(PI / 6), says: /tan\(frac\(pi, 6\)\)/ }] },
   { find: 'exact value of cos(frac(2*pi, 3))', answer: Math.cos((2 * PI) / 3), slips: [{ typed: '1/2', calc: 0.5, says: /size but not the sign/ }] },
@@ -159,7 +159,7 @@ const CHECKS: Check[] = [
   { find: 'Solve cos(x)=frac(1, 2)', answer: sols((x) => Math.cos(x) - 0.5, 0, 2 * PI), slips: [{ typed: 'pi/3', calc: PI / 3, says: /one solution/ }, { typed: 'pi/3 or 2pi/3', calc: [PI / 3, PI - PI / 3], says: /pair for sine/ }] },
   { find: 'Solve sin(x)=0.8', answer: sols((x) => Math.sin(x) - 0.8, 0, 2 * PI).map((v) => sf(v)), slips: [{ typed: '0.927', calc: acute, says: /one solution/ }, { typed: '0.927 or 5.36', calc: [acute, 2 * PI - acute], says: /pair for cosine/ }, { typed: '53.1 or 126.9', calc: [acute / RAD, 180 - acute / RAD], says: /degree mode/ }] },
   { find: 'Solve tan(x)=-1', answer: sols((x) => Math.sin(x) + Math.cos(x), 0.1, 2 * PI - 0.1), slips: [{ typed: '-pi/4 or 3pi/4', calc: [-PI / 4, (3 * PI) / 4], says: /not in the interval/ }] },
-  { find: 'Solve sin(2x)=frac(1, 2)', answer: sols((x) => Math.sin(2 * x) - 0.5, 0, PI), slips: [{ typed: 'pi/6 or 5pi/6', calc: [PI / 6, (5 * PI) / 6], says: /values of 2x/ }] },
+  { find: 'Solve sin(2x)=frac(sqrt(3), 2)', answer: sols((x) => Math.sin(2 * x) - sqrt3 / 2, 0, PI), slips: [{ typed: 'pi/3 or 2pi/3', calc: [PI / 3, (2 * PI) / 3], says: /values of 2x/ }] },
   // ----- 7. small angles -----
   { find: 'estimate cos(0.05)', answer: dp(1 - 0.05 ** 2 / 2, 5), slips: [{ typed: '0.9975', calc: 1 - 0.05 ** 2, says: /did not halve/ }, { typed: '0.975', calc: 1 - 0.05 / 2, says: /halved theta/ }] },
   { find: 'estimate sin(6deg)', answer: sf(6 * RAD), slips: [{ typed: '6', calc: 6, says: /used 6 as the angle/ }] },
@@ -167,7 +167,7 @@ const CHECKS: Check[] = [
   { find: 'frac(tan(2*theta), sin(3*theta))', answer: 2 / 3, slips: [{ typed: '3/2', calc: 3 / 2, says: /upside down/ }] },
   // ----- flip it -----
   { find: 'exactly as long as the radius', answer: dp(1 * (180 / PI), 1), slips: [{ typed: '1', calc: 1, says: /angle in radians/ }] },
-  { find: 'An arc of length 4*pi cm', answer: ((4 * PI) / 6) * (180 / PI), slips: [{ typed: '2.09', calc: (4 * PI) / 6, says: /angle in radians/ }] },
+  { find: 'An arc of length 7*pi cm', answer: ((7 * PI) / 10) * (180 / PI), slips: [{ typed: '2.2', calc: (7 * PI) / 10, says: /angle in radians/ }] },
   { find: 'Write 1.5 radians in degrees', answer: dp(1.5 * (180 / PI), 1), slips: [{ typed: '0.0262', calc: 1.5 * (PI / 180), says: /multiplied by frac\(pi, 180\)/ }] },
   { find: 'Write 112.5\u00b0 in radians', answer: 112.5 * (PI / 180), slips: [{ typed: '112.5pi', calc: 112.5 * PI, says: /did not divide by 180/ }] },
   // ----- mixed review -----

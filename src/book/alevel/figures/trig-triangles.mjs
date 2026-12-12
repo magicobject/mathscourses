@@ -170,7 +170,8 @@ const SPECS = {
   'trig-triangles-choose': { given: { A: 38, B: 60, a: 7 }, unknown: 'c', base: ['A', 'B'], title: 'Triangle ABC with two angles and one side', desc: 'Triangle ABC with angle A equal to 38 degrees, angle B equal to 60 degrees and side a equal to 7 centimetres. The side c, opposite C, is the one to find and is labelled c.' },
   'trig-triangles-cos-side': { given: { b: 7, c: 9, A: 52 }, unknown: 'a', base: ['B', 'C'], title: 'Triangle ABC with two sides and the angle between them', desc: 'Triangle ABC with side b equal to 7 centimetres, side c equal to 9 centimetres and angle A, between them, equal to 52 degrees. The side a, opposite A, is the one to find and is labelled a.' },
   'trig-triangles-cos-angle': { given: { a: 7, b: 9, c: 12 }, unknown: 'C', base: ['A', 'B'], title: 'Triangle ABC with all three sides', desc: 'Triangle ABC with side a equal to 7 centimetres, side b equal to 9 centimetres and side c equal to 12 centimetres. The angle at C, opposite the longest side, is the one to find and is marked with a question mark.' },
-  'trig-triangles-area': { given: { a: 11, b: 8, C: 38 }, base: ['B', 'A'], shade: true, mirror: true, title: 'A triangle with two sides and the angle between them', desc: 'Triangle ABC, shaded. Side a equals 11 centimetres and side b equals 8 centimetres. The angle C between them equals 38 degrees.' },
+  'trig-triangles-area': { given: { a: 11, b: 8, C: 38 }, base: ['B', 'C'], shade: true, height: { from: 'A', onto: ['B', 'C'], label: 'h' }, title: 'A triangle with two sides and the angle between them, and its height', desc: 'Triangle ABC, shaded, with side a, BC, equal to 11 centimetres along the bottom and side b equal to 8 centimetres. The angle C between them equals 38 degrees. A dashed line labelled h runs from corner A straight down to BC, at a right angle: it is the height of the triangle on the base BC.' },
+  'trig-triangles-cos-proof': { given: { a: 6, b: 8, c: 5 }, base: ['A', 'C'], schematic: true, height: { from: 'B', onto: ['A', 'C'], label: 'h', foot: 'N' }, title: 'A triangle with a perpendicular from B to the side AC', desc: 'Triangle ABC with the side AC, labelled b, along the bottom. A dashed line labelled h runs from corner B straight down to a point N on AC, at a right angle. Angle A is acute.' },
   'trig-triangles-area-obtuse': { given: { a: 9, b: 6, C: 125 }, base: ['B', 'A'], shade: true, title: 'A triangle with two sides and an obtuse angle between them', desc: 'Triangle ABC, shaded. Side a equals 9 centimetres and side b equals 6 centimetres. The angle C between them equals 125 degrees, which is more than a right angle.' },
   'trig-triangles-area-angle': { given: { a: 10, b: 7 }, hidden: { C: asin(24 / 35) }, unknown: 'C', area: 24, base: ['B', 'A'], shade: true, title: 'A triangle with two sides and its area', desc: 'Triangle ABC, shaded, with area 24 square centimetres. Side a equals 10 centimetres and side b equals 7 centimetres. The angle C between them is the one to find and is marked with a question mark.' },
   'trig-triangles-area-sss': { given: { a: 8, b: 9, c: 11 }, base: ['B', 'C'], shade: true, title: 'A triangle with three sides', desc: 'Triangle ABC, shaded. Side a equals 8 centimetres, side b equals 9 centimetres and side c equals 11 centimetres. No angle is given.' },
@@ -195,6 +196,7 @@ function buildSingle(id) {
   if (spec.shade) p.raw(`<polygon class="shade" points="${ANGLES.map((K) => `${corners[K][0].toFixed(1)},${(H - corners[K][1]).toFixed(1)}`).join(' ')}"/>`);
   for (const [P, Q] of [['A', 'B'], ['B', 'C'], ['C', 'A']]) p.line(...corners[P], ...corners[Q], { cls: 'line', clip: false });
   for (const K of ANGLES) labelCorner(p, corners[K], c, K);
+  const foot = spec.height ? drawHeight(p, corners, spec.height, c) : null;
   const lengths = [];
   const angles = [];
   for (const k of SIDES) {
@@ -219,12 +221,40 @@ function buildSingle(id) {
       ? { kind: 'length', from: SIDE_ENDS[spec.unknown][0], to: SIDE_ENDS[spec.unknown][1] }
       : { kind: 'angle', at: spec.unknown, from: ANGLES.filter((o) => o !== spec.unknown)[0], to: ANGLES.filter((o) => o !== spec.unknown)[1] };
   }
-  return { svg: finish(p, { id, title: spec.title, desc: spec.desc }), corners, ...facts(lengths, angles, areas), unknown, kind: 'shape', edges: p.edges, sideLabels: p.sideLabels };
+  return { svg: finish(p, { id, title: spec.title, desc: spec.desc }), corners: foot ? { ...corners, [foot.name]: foot.point } : corners, ...facts(lengths, angles, areas), unknown, kind: 'shape', edges: p.edges, sideLabels: p.sideLabels };
+}
+
+/** A dashed height from one corner to the foot of the perpendicular on a side, with its right-angle mark and label (and the foot's letter if it has one). */
+function drawHeight(p, corners, { from, onto: [P, Q], label, foot }, centre) {
+  const top = corners[from];
+  const along = unit(sub(corners[Q], corners[P]));
+  const reach = (top[0] - corners[P][0]) * along[0] + (top[1] - corners[P][1]) * along[1];
+  const point = [corners[P][0] + along[0] * reach, corners[P][1] + along[1] * reach];
+  p.line(...top, ...point, { cls: 'curve-b', clip: false });
+  const towardFarEnd = reach < Math.hypot(...sub(corners[Q], corners[P])) / 2 ? along : [-along[0], -along[1]];
+  drawRightAngle(p, point, towardFarEnd, unit(sub(top, point)), 22);
+  const [mx, my] = mid(top, point);
+  p.text(mx + towardFarEnd[0] * 22, my + towardFarEnd[1] * 22, label, { dy: 8 });
+  if (foot) labelCorner(p, point, centre, foot, 24);
+  return { name: foot ?? 'H', point };
 }
 
 // ---- the ambiguous case: two triangles that share the corners A and C ----
-// Angle A = 30 degrees, side b = AC = 10 cm and side a = BC = 7 cm. A circle of radius 7 round C meets the line from A in two places.
+// Angle A = 30 degrees, side b = AC = 10 cm and side a = BC = 7 cm. A circle of radius 7 round C meets the line from A in two places;
+// the part of the circle between those two places is drawn dotted.
 const AMBIGUOUS = { A: 30, a: 7, b: 10 };
+
+/** The part of the circle round `centre` that runs from `start` to `end` the short way round, dotted (not an edge of the triangles). */
+function drawCircleBetween(p, centre, start, end) {
+  const radius = Math.hypot(...sub(start, centre));
+  const a1 = Math.atan2(start[1] - centre[1], start[0] - centre[0]);
+  let sweep = Math.atan2(end[1] - centre[1], end[0] - centre[0]) - a1;
+  while (sweep > Math.PI) sweep -= 2 * Math.PI;
+  while (sweep < -Math.PI) sweep += 2 * Math.PI;
+  const pts = [];
+  for (let i = 0; i <= 36; i += 1) { const a = a1 + (sweep * i) / 36; pts.push(`${(centre[0] + radius * Math.cos(a)).toFixed(1)} ${(H - (centre[1] + radius * Math.sin(a))).toFixed(1)}`); }
+  p.raw(`<path class="guide-dot" d="M${pts.join(' L')}"/>`);
+}
 
 function buildAmbiguous(id) {
   const far = solve(AMBIGUOUS); // B acute
@@ -236,6 +266,7 @@ function buildAmbiguous(id) {
   p.line(...k.A, ...k.C, { cls: 'line', clip: false });
   p.line(...k.C, ...k.B_1, { cls: 'line', clip: false });
   p.line(...k.C, ...k.B_2, { cls: 'curve-b', clip: false });
+  drawCircleBetween(p, k.C, k.B_2, k.B_1);
   drawArc(p, k.A, [1, 0], unit(sub(k.C, k.A)), 40);
   p.text(k.A[0] + 104, k.A[1] + 20, `30${DEG}`, { dy: 8 });
   p.text(k.A[0] - 30, k.A[1] - 6, 'A', { cls: 'alt', anchor: 'end', dy: 8 });
@@ -252,7 +283,7 @@ function buildAmbiguous(id) {
   p.text(m2[0] + 18, m2[1] - 6, '7 cm', { anchor: 'start', dy: 8 });
   tagSide(p, '7 cm', 'C', 'B_2');
   return {
-    svg: finish(p, { id, title: 'Two different triangles that fit the same measurements', desc: 'Corner A at the left and corner C above and to the right of it. The side AC is 10 centimetres and the angle at A, between AC and the bottom line, is 30 degrees. Two lines each 7 centimetres long run from C down to the bottom line: a solid line to B sub 1, farther from A, and a dashed line to B sub 2, nearer to A. Triangle A B sub 1 C and triangle A B sub 2 C both fit the measurements.' }),
+    svg: finish(p, { id, title: 'Two different triangles that fit the same measurements', desc: 'Corner A at the left and corner C above and to the right of it. The side AC is 10 centimetres and the angle at A, between AC and the bottom line, is 30 degrees. Two lines each 7 centimetres long run from C down to the bottom line: a solid line to B sub 1, farther from A, and a dashed line to B sub 2, nearer to A. A dotted curve, part of the circle of radius 7 centimetres round C, runs below the bottom line from B sub 2 to B sub 1. Triangle A B sub 1 C and triangle A B sub 2 C both fit the measurements.' }),
     corners: k,
     ...facts(
       [{ from: 'A', to: 'C', value: 10 }, { from: 'C', to: 'B_1', value: 7 }, { from: 'C', to: 'B_2', value: 7 }],
@@ -331,13 +362,14 @@ function buildField(id) {
   p.line(...k.A, ...k.C, { cls: 'curve-b', clip: false });
   for (const [P, Q] of [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A']]) p.line(...k[P], ...k[Q], { cls: 'line', clip: false });
   for (const K of ['A', 'B', 'C', 'D']) labelCorner(p, k[K], c, K);
-  labelSide(p, k.A, k.B, c, '6 cm', ['A', 'B']);
-  labelSide(p, k.B, k.C, c, '9 cm', ['B', 'C']);
-  labelSide(p, k.C, k.D, c, '7 cm', ['C', 'D']);
-  labelSide(p, k.D, k.A, c, '8 cm', ['D', 'A']);
+  labelSide(p, k.A, k.B, c, '6 m', ['A', 'B']);
+  labelSide(p, k.B, k.C, c, '9 m', ['B', 'C']);
+  labelSide(p, k.C, k.D, c, '7 m', ['C', 'D']);
+  labelSide(p, k.D, k.A, c, '8 m', ['D', 'A']);
   markAngle(p, k.B, k.A, k.C, FIELD.b, `110${DEG}`);
+  markAngle(p, k.D, k.A, k.C, acos((FIELD.da ** 2 + FIELD.cd ** 2 - ac ** 2) / (2 * FIELD.da * FIELD.cd)), '?');
   return {
-    svg: finish(p, { id, title: 'A four-sided field ABCD with the diagonal AC', desc: 'A four-sided shape ABCD. AB is 6 centimetres, BC is 9 centimetres, CD is 7 centimetres and DA is 8 centimetres. The angle at B, between AB and BC, is 110 degrees. A dashed line joins A to C and splits the shape into two triangles.' }),
+    svg: finish(p, { id, title: 'A four-sided field ABCD with the diagonal AC', desc: 'A four-sided shape ABCD. AB is 6 metres, BC is 9 metres, CD is 7 metres and DA is 8 metres. The angle at B, between AB and BC, is 110 degrees. A dashed line joins A to C and splits the shape into two triangles. The angle at D, angle ADC, is the one to find and is marked with a question mark.' }),
     corners: k,
     ...facts(
       [{ from: 'A', to: 'B', value: 6 }, { from: 'B', to: 'C', value: 9 }, { from: 'C', to: 'D', value: 7 }, { from: 'D', to: 'A', value: 8 }],
@@ -365,22 +397,23 @@ const BEARINGS = {
     start: 'P', legs: [{ to: 'Q', km: 12, bearing: 60 }, { to: 'R', km: 9, bearing: 130 }], north: ['P', 'Q'],
     arcs: [{ at: 'P', bearing: 60, text: `060${DEG}` }, { at: 'Q', bearing: 130, text: `130${DEG}` }],
     legLabels: true,
+    marksInsideAngle: true,
     title: 'A ship sails from P to Q and then to R',
-    desc: 'A ship leaves P and sails 12 kilometres to Q, on a bearing of 060 degrees. It then sails 9 kilometres to R, on a bearing of 130 degrees. North arrows point up from P and from Q, and arcs mark the two bearings from north.',
+    desc: 'A ship leaves P and sails 12 kilometres to Q, on a bearing of 060 degrees. It then sails 9 kilometres to R, on a bearing of 130 degrees. North arrows point up from P and from Q, and arcs mark the two bearings from north. A dashed line labelled PR joins P to R and closes the triangle. The angle PQR, inside the triangle at Q, is marked 110 degrees.',
   },
   'trig-triangles-q-bearing': {
     start: 'P', legs: [{ to: 'Q', km: 8, bearing: 40 }, { to: 'R', km: 10, bearing: 120 }], north: ['P', 'Q'],
     arcs: [{ at: 'P', bearing: 40, text: `040${DEG}` }, { at: 'Q', bearing: 120, text: `120${DEG}` }],
     legLabels: true,
     title: 'A walk from P to Q and then to R',
-    desc: 'A walker leaves P and walks 8 kilometres to Q, on a bearing of 040 degrees. The walker then goes 10 kilometres to R, on a bearing of 120 degrees. North arrows point up from P and from Q, and arcs mark the two bearings from north.',
+    desc: 'A walker leaves P and walks 8 kilometres to Q, on a bearing of 040 degrees. The walker then goes 10 kilometres to R, on a bearing of 120 degrees. North arrows point up from P and from Q, and arcs mark the two bearings from north. A dashed line labelled PR joins P to R and closes the triangle.',
   },
   'trig-triangles-e-bearing': {
     start: 'P', legs: [{ to: 'Q', km: 20, bearing: 75 }, { to: 'R', km: 14, bearing: 160 }], north: ['P', 'Q'],
     arcs: [{ at: 'P', bearing: 75, text: `075${DEG}` }, { at: 'Q', bearing: 160, text: `160${DEG}` }],
     legLabels: true,
     title: 'A ship sails from P to Q and then to R',
-    desc: 'A ship leaves port P and sails 20 kilometres to Q, on a bearing of 075 degrees. It then sails 14 kilometres to R, on a bearing of 160 degrees. North arrows point up from P and from Q, and arcs mark the two bearings from north.',
+    desc: 'A ship leaves port P and sails 20 kilometres to Q, on a bearing of 075 degrees. It then sails 14 kilometres to R, on a bearing of 160 degrees. North arrows point up from P and from Q, and arcs mark the two bearings from north. A dashed line labelled PR joins P to R and closes the triangle.',
   },
 };
 
@@ -421,6 +454,24 @@ function buildBearing(id) {
       p.text(m[0] + normal[0] * off, m[1] + normal[1] * off, text, { dy: 8 });
     }
     prev = leg.to;
+  }
+  if (spec.legs.length === 2) {
+    // close the triangle: the third side, from R back to P, dashed and labelled with its own name
+    const [P, Q, R] = names;
+    p.line(...pos[R], ...pos[P], { cls: 'curve-b', clip: false });
+    const m = mid(pos[P], pos[R]);
+    const side = unit(sub(pos[R], pos[P]));
+    const perp = [side[1], -side[0]];
+    const awayFromQ = perp[0] * (m[0] - pos[Q][0]) + perp[1] * (m[1] - pos[Q][1]) >= 0 ? perp : [-perp[0], -perp[1]];
+    p.text(m[0] + awayFromQ[0] * (22 + 13 * Math.abs(awayFromQ[0])), m[1] + awayFromQ[1] * (22 + 12 * Math.abs(awayFromQ[1])), 'PR', { dy: 8 });
+    if (spec.marksInsideAngle) {
+      // the angle PQR inside the triangle, in a smaller arc than the bearing arc so the two never run together
+      const towardP = unit(sub(pos[P], pos[Q]));
+      const towardR = unit(sub(pos[R], pos[Q]));
+      drawArc(p, pos[Q], towardP, towardR, 26);
+      const bis = unit([towardP[0] + towardR[0], towardP[1] + towardR[1]]);
+      p.text(pos[Q][0] + bis[0] * 66, pos[Q][1] + bis[1] * 66, `${Math.round(spec.legs[0].bearing + 180 - spec.legs[1].bearing)}${DEG}`, { dy: 8 });
+    }
   }
   for (const n of spec.north) {
     const v = pos[n];

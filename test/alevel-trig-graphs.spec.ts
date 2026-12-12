@@ -117,53 +117,52 @@ const CASES: Case[] = [
   C('hypotenuse of 2 and one short side of 1', Math.sqrt(2 ** 2 - 1 ** 2), sf3, [[3, 'square root']]),
   C('find {m:cos(120deg)}. Type', cos(120), dp1, [[0.5, 'minus']]),
   // 1 angles of any size
-  C('Its x-coordinate is 0.5', -Math.sqrt(1 - 0.5 ** 2), dp3, [[0.866, 'below'], [0.5, 'x-coordinate']]),
+  C('Its first coordinate, how far across it is, is 0.5', -Math.sqrt(1 - 0.5 ** 2), dp3, [[0.866, 'below'], [0.5, 'first coordinate']]),
   C('Find {m:cos(-60deg)}', cos(-60), dp1, [[-0.5, 'quadrant 4']]),
   C('Find {m:cos(480deg)}', cos(480), dp1, [[0.5, 'quadrant 2']]),
   C('Find {m:sin(225deg)} to 3', sin(225), dp3, [[0.707, 'quadrant 3']]),
   // 2 exact values (numeric ones)
-  C('{m:sin(60deg) cos(30deg)}. Type it like', sin(60) * cos(30), dp2, [[1.5, 'denominators']]),
-  C('hypotenuse of 12 cm and an angle of', 12 * sin(60), sf3, [[sf3(12 * cos(60)), 'next to the angle']]),
+  C('{m:sin(45deg) cos(45deg)}. Type it like', sin(45) * cos(45), dp2, [[1, 'denominators']]),
+  C('hypotenuse of 9 cm and an angle of', 9 * sin(60), sf3, [[sf3(9 * cos(60)), 'next to the angle']]),
   // 3 sine and cosine
   C('does {m:sin(x)=0} have', sol(sin, 0, 0, 360).length, id, [[2, 'both ends']]),
   C('does {m:y=cos(x)} take its lowest value', argMin(cos, 0, 360), id, [[270, 'sine']]),
   C('Find {m:sin(-30deg)}', sin(-30), dp1, [[0.5, 'negative angle']]),
-  C('find {m:sin(160deg)}', sin(160), sf3, [[-sf3(sin(160)), 'quadrant 2'], [sf3(cos(20)), 'question is about sine']]),
-  C('find {m:cos(325deg)}', cos(325), sf3, [[-sf3(cos(325)), 'quadrant 4']]),
+  C('find {m:sin(155deg)}', sin(155), sf3, [[-sf3(sin(155)), 'quadrant 2'], [sf3(cos(25)), 'question is about sine']]),
+  C('find {m:cos(320deg)}', cos(320), sf3, [[-sf3(cos(320)), 'quadrant 4']]),
   C('Find {m:sin(450deg)}', sin(450), int, [[0, 'highest point']]),
   // 4 tangent
   C('What is the period of {m:y=tan(x)}', period(tan), int, [[360, 'sine and cosine']]),
   C('has an asymptote', sol(cos, 0, 0, 360), int, [[90, 'next asymptote']]),
   C('Find {m:tan(135deg)}', tan(135), dp1, [[1, 'quadrant 2']]),
-  C('Find {m:tan(225deg)}', tan(225), dp1, [[-1, 'quadrant 3']]),
+  C('Find {m:tan(315deg)}', tan(315), dp1, [[1, 'quadrant 4']]),
   // 5 finding every angle
   C('Solve {m:sin(x)=0.8} for', sol(sin, 0.8, 0, 360), dp1, [[53.1, 'second']]),
   C('Solve {m:cos(x)=0.3} for', sol(cos, 0.3, 0, 360), dp1, [[[72.5, 180 - 72.5], 'sine']]),
   C('Solve {m:tan(x)=2} for', sol(tan, 2, 0, 360), dp1, [[[63.4, 180 - 63.4], 'gives an angle with tangent']]),
-  C('Solve {m:sin(x)=-0.6} for', sol(sin, -0.6, 0, 360), dp1, [[-36.9, 'outside the range'], [[36.9, 180 - 36.9], 'quadrants 3 and 4']]),
-  C('Solve {m:cos(x)=-0.4} for {m:-180', sol(cos, -0.4, -180, 180), dp1, [[113.6, 'by symmetry'], [[113.6, 246.4], 'outside the range']]),
+  C('Solve {m:sin(x)=-0.6} for', sol(sin, -0.6, 0, 360), dp1, [[-36.9, 'outside the range'], [[36.9, 180 - 36.9], 'minus sign']]),
+  C('Solve {m:cos(x)=-0.7} for {m:-180', sol(cos, -0.7, -180, 180), dp1, [[134.4, 'by symmetry'], [[134.4, 225.6], 'outside the range']]),
   C('does {m:tan(x)=1} have', sol(tan, 1, 0, 720).length, id, [[2, 'two full turns']]),
   C('Solve {m:cos(x)=frac(sqrt(3),2)}', sol(cos, Math.sqrt(3) / 2, 0, 360), int, [[[30, 150], 'sine']]),
   // 6 period and amplitude
   C('amplitude of {m:y=-3 cos(x)}', maxOf((x) => -3 * cos(x)), int, [[-3, 'distance']]),
   C('period of {m:y=sin(4x)}', period((x) => sin(4 * x)), int, [[1440, 'multiplied']]),
-  C('period of {m:y=tan(3x)}', period((x) => tan(3 * x)), int, [[540, 'multiplied'], [120, '360']]),
-  C('period of {m:y=cos(frac(x,2))}', period((x) => cos(x / 2)), int, [[180, 'stretched']]),
+  C('period of {m:y=tan(5x)}', period((x) => tan(5 * x)), int, [[900, 'multiplied'], [72, '360']]),
+  C('period of {m:y=cos(frac(x,3))}', period((x) => cos(x / 3)), int, [[120, 'stretched']]),
   C('does {m:sin(3x)=0} have', sol((x) => sin(3 * x), 0, 0, 360).length, id, [[6, 'both ends'], [3, 'number of cycles']]),
   // flip it
   C('One solution of {m:cos(x)=0.5} is', sol(cos, 0.5, 0, 360).find((v) => Math.abs(v - 60) > 1)!, int, [[120, 'sine']]),
-  C('Write down the exact value of {m:sin(210deg)}', sin(210), dp1, [[0.5, 'sign']]),
-  C('Solve {m:sin(x)=-frac(sqrt(3),2)}', sol(sin, -Math.sqrt(3) / 2, 0, 360), int, [[[60, 120], 'quadrants 3 and 4']]),
-  C('Solve {m:tan(x)=-sqrt(3)} for', sol(tan, -Math.sqrt(3), 0, 180), int, [[60, 'quadrant 2']]),
+  C('Solve {m:sin(x)=-frac(sqrt(2),2)}', sol(sin, -Math.SQRT1_2, -180, 180), int, [[-45, 'one solution'], [[-45, 225], 'outside the range'], [[45, 135], 'minus sign']]),
+  C('Solve {m:tan(x)=-sqrt(3)} for', sol(tan, -Math.sqrt(3), 0, 180), int, [[60, 'into the range']]),
   // mixed review
-  C('Find {m:cos(240deg)}', cos(240), dp1, [[0.5, 'sign'], [dp3(sin(240)), 'question asks for the cosine']]),
+  C('Find {m:cos(330deg)}', cos(330), dp3, [[-0.866, 'sign'], [dp3(sin(330)), 'question asks for the cosine']]),
   C('Solve {m:sin(x)=0.35}', sol(sin, 0.35, 0, 360), dp1, [[20.5, 'second']]),
   C('Solve {m:tan(x)=0.5}', sol(tan, 0.5, 0, 360), dp1, [[[26.6, 180 - 26.6], 'gives an angle with tangent']]),
   C('greatest value of {m:y=4 sin(3x)}', maxOf((x) => 4 * sin(3 * x)), int, [[12, 'multiplied'], [3, 'period']]),
   // exam style
   C('Solve {m:sin(x)=-0.7} for', sol(sin, -0.7, 0, 360), dp1, [[-44.4, 'outside the range']]),
   C('has period {m:90deg}. Find b', [1, 2, 3, 4, 5, 6, 8].find((b) => Math.abs(period((x) => 3 * sin(b * x)) - 90) < 1e-9)!, id, [[270, 'subtracted']]),
-  C('How many solutions does {m:3 sin(4x)=1.5}', sol((x) => 3 * sin(4 * x), 1.5, 0, 360).length, id, [[2, 'several cycles'], [4, 'cycles']]),
+  C('How many solutions does {m:3 sin(bx)=1.5}', sol((x) => 3 * sin(4 * x), 1.5, 0, 360).length, id, [[2, 'several cycles'], [4, 'cycles']]),
   C('Solve {m:tan(x)=-2} for', sol(tan, -2, -180, 180), dp1, [[-63.4, '180'], [[63.4, -116.6], 'value is negative']]),
   C('Solve {m:cos(x)=-0.2} for {m:0deg<=x<=720deg}', sol(cos, -0.2, 0, 720), dp1, [[[101.5, 258.5], 'two more']]),
 ];
@@ -174,8 +173,9 @@ const EXACT: Exact[] = [
   { find: 'Write {m:sqrt(12)} in the form', value: 2 * Math.sqrt(3), accept: ['2sqrt(3)', '2sqrt3', '2*sqrt(3)', '2\u221a3'], reject: ['4sqrt(3)', '3sqrt(2)', '6', 'sqrt(12)'] },
   { find: 'Rationalise the denominator', value: 1 / Math.sqrt(3), accept: ['(1/3)sqrt(3)', 'sqrt(3)/3', 'sqrt3/3', '\u221a3/3'], reject: ['1/3sqrt(3)', 'sqrt(3)', '1/3', 'sqrt(3)/2', '1/sqrt(3)'] },
   { find: 'exact value of {m:sin(60deg)}. Type', value: sin(60), accept: ['(1/2)sqrt(3)', '0.5sqrt(3)', '\u00bdsqrt(3)', 'root 3 over 2', 'sqrt(3)/2', 'sqrt3/2', '\u221a3/2', '(\u221a3)/2', 'sqrt(3) / 2', '(sqrt(3))/2'], reject: ['1/2sqrt(3)', '1/2', '0.5', 'sqrt(2)/2', 'sqrt(3)/3', '-sqrt(3)/2'] },
-  { find: 'exact value of {m:cos(150deg)}. Type', value: cos(150), accept: ['-(1/2)sqrt(3)', '-0.5sqrt(3)', '-\u00bdsqrt(3)', 'minus root 3 over 2', '-sqrt(3)/2', '-sqrt3/2', '-\u221a3/2', '\u2212\u221a3/2', '-(sqrt(3)/2)', '-(sqrt3)/2'], reject: ['-1/2sqrt(3)', 'sqrt(3)/2', '-1/2', '-sqrt(2)/2', '-sqrt(3)/3'] },
-  { find: 'exact value of {m:tan(300deg)}', value: tan(300), accept: ['-sqrt(3)', '-sqrt3', '-\u221a3', '\u2212\u221a3'], reject: ['sqrt(3)', '-sqrt(3)/3', '-1/sqrt(3)', '-1'] },
+  { find: 'exact value of {m:cos(135deg)}. Type', value: cos(135), accept: ['-(1/2)sqrt(2)', '-0.5sqrt(2)', '-sqrt(2)/2', '-sqrt2/2', '-\u221a2/2', '\u2212\u221a2/2', '-1/sqrt(2)', '-(sqrt(2)/2)', '-(sqrt2)/2', 'minus root 2 over 2'], reject: ['-1/2sqrt(2)', 'sqrt(2)/2', '-1/2', '-sqrt(3)/2', '-sqrt(2)'] },
+  { find: 'exact value of {m:cos(225deg)}. Type', value: cos(225), accept: ['-(1/2)sqrt(2)', '-0.5sqrt(2)', '-sqrt(2)/2', '-sqrt2/2', '-\u221a2/2', '\u2212\u221a2/2', '-1/sqrt(2)', '-(sqrt(2)/2)', '-(sqrt2)/2', 'minus root 2 over 2'], reject: ['-1/2sqrt(2)', 'sqrt(2)/2', '-1/2', '-sqrt(3)/2', '-sqrt(2)'] },
+  { find: 'exact value of {m:tan(330deg)}', value: tan(330), accept: ['-(1/3)sqrt(3)', '-sqrt(3)/3', '-sqrt3/3', '-\u221a3/3', '-1/sqrt(3)', '-1/sqrt3', '-1/\u221a3', '-(sqrt(3)/3)', '-(1/sqrt(3))', '-(sqrt3)/3'], reject: ['-1/3sqrt(3)', 'sqrt(3)/3', '1/sqrt(3)', '-sqrt(3)', '-1/3'] },
   { find: 'exact value of {m:sin(315deg)}', value: sin(315), accept: ['-(1/2)sqrt(2)', '-0.5sqrt(2)', '-sqrt(2)/2', '-sqrt2/2', '-\u221a2/2', '-1/sqrt(2)', '-1/\u221a2', '-(sqrt(2)/2)', '-(1/sqrt(2))', '-(sqrt2)/2'], reject: ['-1/2sqrt(2)', 'sqrt(2)/2', '1/sqrt(2)', '-sqrt(3)/2', '-1/2'] },
   { find: 'exact value of {m:tan(150deg)}', value: tan(150), accept: ['-(1/3)sqrt(3)', '-sqrt(3)/3', '-sqrt3/3', '-\u221a3/3', '-1/sqrt(3)', '-1/sqrt3', '-1/\u221a3', '-(sqrt(3)/3)', '-(1/sqrt(3))', '-(sqrt3)/3'], reject: ['-1/3sqrt(3)', 'sqrt(3)/3', '1/sqrt(3)', '-sqrt(3)', '-1/3'] },
 ];
@@ -257,9 +257,9 @@ test('typical equivalent ways of typing a list of angles are accepted, and a par
   const key = ['53.1 or 126.9'];
   for (const ok of ['53.1 or 126.9', '126.9 or 53.1', '53.1, 126.9', '53.1 and 126.9', '53.1 126.9', 'x = 53.1 or x = 126.9', '53.1\u00b0 or 126.9\u00b0']) expect(matches(ok, key, 'value'), ok).toBe(true);
   for (const bad of ['53.1', '126.9', '53.1 or 126.8', '53.1 or 53.1 or 126.9']) expect(matches(bad, key, 'value'), bad).toBe(false);
-  const neg = questions(SOURCE).find((q) => q.raw.includes('Solve {m:cos(x)=-0.4} for {m:-180'))!.answers;
-  for (const ok of ['-113.6 or 113.6', '113.6 or -113.6', '-113.6, 113.6', '-113.6 and 113.6', '\u00b1113.6', '+-113.6', '+/-113.6']) expect(matches(ok, neg, 'value'), ok).toBe(true);
-  for (const bad of ['113.6', '-113.6', '113.6 or 246.4']) expect(matches(bad, neg, 'value'), bad).toBe(false);
+  const neg = questions(SOURCE).find((q) => q.raw.includes('Solve {m:cos(x)=-0.7} for {m:-180'))!.answers;
+  for (const ok of ['-134.4 or 134.4', '134.4 or -134.4', '-134.4, 134.4', '-134.4 and 134.4', '\u00b1134.4', '+-134.4', '+/-134.4']) expect(matches(ok, neg, 'value'), ok).toBe(true);
+  for (const bad of ['134.4', '-134.4', '134.4 or 225.6']) expect(matches(bad, neg, 'value'), bad).toBe(false);
   const four = ['101.5 or 258.5 or 461.5 or 618.5'];
   expect(matches('618.5, 461.5, 258.5, 101.5', four, 'value')).toBe(true);
   expect(matches('101.5 or 258.5', four, 'value')).toBe(false);
@@ -291,21 +291,27 @@ test('the worked examples state trigonometric values that recompute', () => {
     ['{m:tan(200deg)=0.364}', tan(200), dp3],
     ['{m:sin(405deg)=sin(45deg)=0.707}', sin(405), dp3],
     ['{m:cos(240deg)=-0.5}', cos(240), dp1],
-    ['{m:12 sin(60deg)=12*0.8660=10.39}', 12 * sin(60), dp2],
+    ['{m:9 sin(60deg)=9*0.8660=7.794}', 9 * sin(60), dp3],
     ['which is about 10.4 cm', 6 * Math.sqrt(3), dp1],
     ['{m:sin^(-1)(0.5)=30deg}', asinD(0.5), int],
     ['{m:cos^(-1)(-0.4)=113.6deg}', Math.acos(-0.4) / RAD, dp1],
-    ['{m:sin^(-1)(0.3)=17.5deg}', asinD(0.3), dp1],
+    ['{m:sin^(-1)(-0.3)=-17.5deg}', asinD(-0.3), dp1],
+    ['{m:cos^(-1)(-0.5)=120deg}', Math.acos(-0.5) / RAD, int],
+    ['{m:tan^(-1)(-1)=-45deg}', Math.atan(-1) / RAD, int],
+    ['{m:cos^(-1)(-0.7)=134.4deg}', Math.acos(-0.7) / RAD, dp1],
+    ['{m:tan(130deg)=-1.192}', tan(130), dp3],
+    ['{m:tan(89deg)=57.3}', tan(89), dp1],
+    ['{m:tan(91deg)=-57.3}', tan(91), dp1],
     ['{m:sin^(-1)(0.8)=53.1deg}', asinD(0.8), dp1],
     ['{m:cos^(-1)(0.3)=72.5deg}', Math.acos(0.3) / RAD, dp1],
     ['{m:tan^(-1)(2)=63.4deg}', Math.atan(2) / RAD, dp1],
-    ['{m:sin^(-1)(0.6)=36.9deg}', asinD(0.6), dp1],
-    ['{m:sin^(-1)(0.7)=44.4deg}', asinD(0.7), dp1],
+    ['{m:sin^(-1)(-0.6)=-36.9deg}', asinD(-0.6), dp1],
+    ['{m:sin^(-1)(-0.7)=-44.4deg}', asinD(-0.7), dp1],
     ['{m:tan^(-1)(-2)=-63.4deg}', Math.atan(-2) / RAD, dp1],
     ['{m:cos^(-1)(-0.2)=101.5deg}', Math.acos(-0.2) / RAD, dp1],
     ['{m:sin^(-1)(0.35)=20.5deg}', asinD(0.35), dp1],
     ['{m:tan^(-1)(0.5)=26.6deg}', Math.atan(0.5) / RAD, dp1],
-    ['{m:cos(60deg)=0.5}', cos(60), dp1],
+    ['{m:cos(30deg)=0.866}', cos(30), dp3],
   ];
   const problems: string[] = [];
   for (const [text, value, round] of checks) {
@@ -588,7 +594,7 @@ test('the unit circle figures put P at the stated angle, and the quadrant figure
   const unit = geo('trig-graphs-unit-circle');
   const note = textsOf(unit.svg).find((t) => /coordinates/.test(t.attrs))!.text.replace('\u2212', '-');
   expect(note).toBe(`P = (${dp3(cos(150))}, ${dp1(sin(150))})`);
-  expect(textsOf(geo('trig-graphs-q-circle').svg).find((t) => /x-coordinate/.test(t.attrs))!.text).toBe(`P has x = ${dp1(cos(300))}`);
+  expect(textsOf(geo('trig-graphs-q-circle').svg).find((t) => /across/.test(t.attrs))!.text).toBe(`P is ${dp1(cos(300))} across`);
   // the CAST labels
   const q = geo('trig-graphs-quadrants');
   const labels = [...q.svg.matchAll(/data-quadrant="(\w+)" data-at="([\d.-]+),([\d.-]+)"/g)];

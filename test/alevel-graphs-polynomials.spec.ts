@@ -110,10 +110,11 @@ const cubicB = [X(-1), X(2), X(4)]; // 3(x-1)(x+2)(x+4)
 const cubicC = [X(-5), X(2, 2)]; // (x-5)(x+2)^2
 const quarticD = [X(1), X(-2), X(3), X(5)]; // (x+1)(x-2)(x+3)(x+5)
 const quarticE = [X(-2, 2), X(3, 2)]; // (x-2)^2(x+3)^2
-const pw6 = horner([1, -1, -6, 0]); // x^3 - x^2 - 6x
+const pw6 = horner([1, -1, -6, 0]); // x^3 - x^2 - 6x (the worked example)
+const pwL = horner([1, 4, -12, 0]); // x^3 + 4x^2 - 12x (the question)
 const pw9 = horner([1, 0, -9, 0, 0]); // x^4 - 9x^2
 const pw4 = horner([1, -3, -4, 0]); // x^3 - 3x^2 - 4x
-const pwQ = horner([1, 0, -5, 0, 4]); // x^4 - 5x^2 + 4
+const pwQ = horner([1, 0, -20, 0, 64]); // x^4 - 20x^2 + 64
 
 // the question that asks for the equation of the cubic in the first picture of the flip set
 const qCubicK = -18 / yInt(1, [X(2), X(-3, 2)]); // the marked point (0, -18) gives k
@@ -136,7 +137,7 @@ const CHECKS: Check[] = [
   { find: 'y=(x-4)(x+1)(x+5) meets the x-axis', answer: typedList(rootsOf([X(-4), X(1), X(5)])), slips: [{ value: typedList(rootsOf([X(-4), X(1), X(5)]).map((r) => -r)), says: /copied the numbers/ }] },
   { find: 'How many different points does y=(x-2)^2(x+1) have', answer: String(rootsOf([X(-2, 2), X(1)]).length), slips: [{ value: String(sumMult([X(-2, 2), X(1)])), says: /counted the squared bracket twice/ }] },
   { find: 'y=(x-5)(x+2)^2 meets the y-axis', answer: String(yInt(1, cubicC)), slips: [{ value: String(Math.abs(yInt(1, cubicC))), says: /5 instead of -5/ }, { value: String(-5 * 2), says: /did not square/ }] },
-  { find: 'largest x-coordinate of a point where y=x^3-x^2-6x', answer: String(Math.max(...solve(pw6))), slips: [{ value: String(Math.min(...solve(pw6))), says: /smallest root/ }] },
+  { find: 'largest x-coordinate of a point where y=x^3+4x^2-12x', answer: String(Math.max(...solve(pwL))), slips: [{ value: String(Math.min(...solve(pwL))), says: /smallest root/ }] },
   // 3. quartics
   { find: 'How many different points does y=(x+1)^2(x-3)^2', answer: String(rootsOf([X(1, 2), X(-3, 2)]).length), slips: [{ value: String(sumMult([X(1, 2), X(-3, 2)])), says: /twice/ }] },
   { find: 'y=(x+1)(x-2)(x+3)(x+5) meets the y-axis', answer: String(yInt(1, quarticD)), slips: [{ value: String(Math.abs(yInt(1, quarticD))), says: /2 instead of -2/ }, { value: String(1 - 2 + 3 + 5), says: /added/ }] },
@@ -155,7 +156,7 @@ const CHECKS: Check[] = [
   { find: 'y=frac(12, x) and y=7-x meet', answer: (() => { const x = Math.min(...meetX((v) => 12 / v, (v) => 7 - v)); return pair(x, 7 - x); })(), slips: [{ value: (() => { const x = Math.max(...meetX((v) => 12 / v, (v) => 7 - v)); return pair(x, 7 - x); })(), says: /larger x-coordinate/ }] },
   { find: 'Sketch y=x^3 and y=frac(1, x)', answer: String(meetX((x) => x ** 3, (x) => 1 / x).length), slips: [{ value: String(meetX((x) => x ** 3, (x) => 1 / x).filter((v) => v > 0).length), says: /x=-1 works too/ }] },
   // 6. proportion
-  { find: 'y is proportional to x^2. When x=2, y=20', answer: String((20 / 2 ** 2) * 4 ** 2), slips: [{ value: String((20 / 2) * 4), says: /treated y as proportional to x\./ }] },
+  { find: 'y is proportional to x^2. When x=2, y=12', answer: String((12 / 2 ** 2) * 4 ** 2), slips: [{ value: String((12 / 2) * 4), says: /treated y as proportional to x\./ }] },
   { find: 'y is inversely proportional to x. When x=3, y=8', answer: String((8 * 3) / 8), slips: [{ value: String((8 / 3) * 8), says: /directly proportional/ }] },
   { find: 'y is proportional to sqrt(x). When x=4, y=12', answer: String((12 / Math.sqrt(4)) * Math.sqrt(25)), slips: [{ value: String((12 / 4) * 25), says: /treated y as proportional to x\./ }] },
   { find: 'y=k*sqrt(x) passes through the point (9, 15)', answer: String(15 / Math.sqrt(9)), slips: [{ value: String(15 * 9), says: /multiplied 15 by 9/ }, { value: String(15 / 9), says: /divided by 9/ }] },
@@ -173,7 +174,7 @@ const CHECKS: Check[] = [
   { find: 'y=frac(3, x) and the line y=x+2', answer: (() => { const x = meetX((v) => 3 / v, (v) => v + 2).find((v) => v > 0)!; return pair(x, x + 2); })(), slips: [{ value: pair(3, 1), says: /y-value first/ }, { value: (() => { const x = meetX((v) => 3 / v, (v) => v + 2).find((v) => v < 0)!; return pair(x, x + 2); })(), says: /other point/ }] },
   { find: 'passes through the point (0, 6). Find the value of k', answer: String(6 / yInt(1, [X(2), X(-1, 2)])), slips: [{ value: String(6 / (2 * -1)), says: /A square is positive/ }, { value: String(6 * 2), says: /multiplied 6 by 2/ }] },
   { find: 'passes through the point (3, 4). Find the value of y when x=-6', answer: (() => { const a = 4 * 3 ** 2; return String(a / (-6) ** 2); })(), slips: [{ value: String(36 / -6), says: /did not square x/ }, { value: String(36 / -(6 ** 2)), says: /negative number squared is positive/ }] },
-  { find: 'y=x^4-5x^2+4 meets the x-axis', answer: typedList(solve(pwQ)), slips: [{ value: typedList([1, 4]), says: /values of x\^2/ }, { value: typedList([-2, 2]), says: /x\^2=4 only/ }] },
+  { find: 'y=x^4-20x^2+64 meets the x-axis', answer: typedList(solve(pwQ)), slips: [{ value: typedList([4, 16]), says: /values of x\^2/ }, { value: typedList([-2, 2]), says: /x\^2=4 only/ }] },
 ];
 
 test('every typed key is recomputed, and every wrong-answer value is tied to the slip its message names', async () => {
@@ -249,11 +250,11 @@ test('multiple-choice keys: each correct option is the one the function gives, a
   const eq = options('A cubic crosses the x-axis at x = -2').map((o) => ({ ...o, f: alg(/= (.*)$/.exec(o.text)![1]) }));
   expect(eq.map((o) => crosses(o.f, -2) && !crosses(o.f, 3) && o.f(BIG) > 0)).toEqual(eq.map((o) => o.correct));
   expect(eq.filter((o) => o.correct)).toHaveLength(1);
-  // y = (x - 1)^3
-  const cube = fn(1, [X(-1, 3)]);
-  expect(crosses(cube, 1)).toBe(true);
-  expect(Math.abs(cube(1.01))).toBeLessThan(2e-6); // gradient 0: the value is tiny a little way from the root
-  expect(correctText('What does the graph of y=(x-1)^3 do')).toBe('It crosses the x-axis, with gradient 0 there');
+  // y = (x + 2)^3
+  const cube = fn(1, [X(2, 3)]);
+  expect(crosses(cube, -2)).toBe(true);
+  expect(Math.abs(cube(-1.99))).toBeLessThan(2e-6); // gradient 0: the value is tiny a little way from the root
+  expect(correctText('What does the graph of y=(x+2)^3 do')).toBe('It crosses the x-axis, with gradient 0 there');
   // four brackets, each once: four crossings, both ends up
   const four = fn(1, [X(-1), X(-2), X(-3), X(-4)]);
   expect([1, 2, 3, 4].every((r) => crosses(four, r))).toBe(true);
@@ -266,9 +267,9 @@ test('multiple-choice keys: each correct option is the one the function gives, a
   // y = -3/x^2 is negative everywhere except x = 0
   expect(SAMPLES.every((x) => -3 / x ** 2 < 0)).toBe(true);
   expect(correctText('graph of y=frac(-3, x^2)')).toBe('Both branches are below the x-axis');
-  // how many meeting points: 4/x^2 = 1
-  expect(meetX((x) => 4 / x ** 2, () => 1)).toHaveLength(2);
-  expect(correctText('points of intersection do y=frac(4, x^2) and y=1 have')).toBe('Two');
+  // how many meeting points: 9/x^2 = 1
+  expect(meetX((x) => 9 / x ** 2, () => 1)).toHaveLength(2);
+  expect(correctText('points of intersection do y=frac(9, x^2) and y=1 have')).toBe('Two');
   // the equation to solve
   expect(correctText('Which equation do you solve to find where')).toContain('5/x = x - 4');
   expect(Math.min(...SAMPLES.map((x) => Math.abs(5 / x)))).toBeGreaterThan(0); // 5/x is never 0
@@ -292,7 +293,7 @@ test('multiple-choice keys: each correct option is the one the function gives, a
   expect(prod).toBe(-24);
   expect(-2 + 3 + 4).toBe(5); // what Meera added
   expect(correctText('Meera says')).toContain(`(-2)*3*4=${prod}`);
-  expect(SAMPLES.every((x) => -3 / x ** 2 < 0)).toBe(true);
+  expect(SAMPLES.every((x) => -5 / x ** 2 < 0)).toBe(true);
   expect(correctText('Sam says')).toContain('x squared is never negative');
   expect(correctText('Sam says')).toContain('both branches are below the x-axis');
 });

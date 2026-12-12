@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Trigonometry in triangles</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page needs only GCSE work: {term:sine|sine}, {term:cosine|cosine} and tangent in a right-angled triangle, Pythagoras&rsquo; theorem, and the fact that the angles of a triangle add to {m:180deg}. The warm-up checks them. Set your calculator to <b>degrees</b> for every question on this page.</p></div>
+    <div class="key"><p>This page needs only GCSE work: {term:sine|sine}, {term:cosine|cosine} and tangent in a right-angled triangle, Pythagoras&rsquo; theorem, and the fact that the angles of a triangle add to {m:180deg}. It also uses two facts from the GCSE sine and cosine graphs. An obtuse angle (between {m:90deg} and {m:180deg}) has the same sine as {m:180deg} minus it, so {m:sin(150deg)=sin(30deg)}. An obtuse angle has a negative cosine, so {m:cos(120deg)=-cos(60deg)}. The warm-up checks them. Set your calculator to <b>degrees</b> for every question on this page.</p></div>
   </div>
 </section>
 
@@ -77,6 +77,12 @@
       <ul class="wrong"><li data-if="0.5">The cosine of an obtuse angle is negative. Cosine of {m:120deg} is {m:-0.5}.</li></ul>
       <div class="solution"><p>{m:cos(120deg)=-0.5}. You need this later: the cosine of an obtuse angle is negative.</p></div>
     </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">Use your calculator, in degrees, to find {m:sin(150deg)}. Type only the number.</p>
+      <ol class="ladder"><li>Now find {m:sin(30deg)} as well. What do you notice?</li><li>The GCSE sine graph is a mirror image on either side of {m:90deg}. So an obtuse angle has the same sine as {m:180deg} minus it.</li></ol>
+      <ul class="wrong"><li data-if="-0.5">The sine of an obtuse angle is positive. It is the cosine that is negative.</li></ul>
+      <div class="solution"><p>{m:sin(150deg)=0.5}, the same as {m:sin(30deg)}, because {m:180deg-150deg=30deg}. You need this later: an obtuse angle has the same sine as {m:180deg} minus it.</p></div>
+    </div>
     </details>
   </div>
 </section>
@@ -85,14 +91,16 @@
   <div class="wrap narrow">
     <h2>1. Labelling a triangle, and the sine rule</h2>
     <p>The rules in this topic work in <em>any</em> triangle, not only a right-angled one. They need an agreed way of naming the parts.</p>
-    <p>Name the corners with capital letters: A, B and C. Name each side with the small letter of the corner <b>opposite</b> it. So side <em>a</em> is opposite angle A, side <em>b</em> is opposite angle B, and side <em>c</em> is opposite angle C.</p>
+    <p>Name the corners with capital letters: A, B and C. The same capital letter also stands for the angle at that corner. Name each side with the small letter of the corner <b>opposite</b> it. So side <em>a</em> is opposite angle A, side <em>b</em> is opposite angle B, and side <em>c</em> is opposite angle C.</p>
     <figure class="figure-lg">{fig:trig-triangles-labels}<figcaption>Look at side <em>a</em>. It is the side that does not touch corner A. Each small letter sits across the triangle from its capital letter.</figcaption></figure>
     <p>Take the side <em>a</em> and the angle A opposite it. Call them a <b>matching pair</b>. The {term:sine-rule} says that the ratio of a side to the sine of its matching angle is the same for all three pairs.</p>
     <div class="key">
       <p><b>Key idea:</b> in any triangle ABC,</p>
       <p>{md:frac(a, sin(A))=frac(b, sin(B))=frac(c, sin(C))}</p>
       <p>This is the {term:sine-rule|sine rule}. To find an <b>angle</b>, use the upside-down form {m:frac(sin(A), a)=frac(sin(B), b)=frac(sin(C), c)}. It needs one matching pair, and one other side or angle.</p>
+      <p>There is a reason for it in Why it works at the end of the page.</p>
     </div>
+    <p>Why does the rule work? Draw the height from C down to the side <em>c</em>. Working from the left end, it is {m:b sin(A)}. Working from the right end, it is {m:a sin(B)}. It is the same height, so {m:b sin(A)=a sin(B)}. Divide both sides by {m:sin(A) sin(B)}: {m:frac(a, sin(A))=frac(b, sin(B))}. This picture has A and B acute, but the rule holds in every triangle.</p>
     <p>Here is a first example. You know two angles and a side that is not opposite either of them.</p>
     <figure class="figure-lg">{fig:trig-triangles-sine-side}<figcaption>Look at the 12 cm side. It is opposite the {m:65deg} angle, so they are a matching pair. The side <em>a</em> is opposite the {m:40deg} angle, so they are the other matching pair.</figcaption></figure>
     <div class="worked">
@@ -117,9 +125,10 @@
         <li>{m:sin(B)=frac(9 sin(70deg), 12)=0.7048}.</li>
         <li>{m:B=sin^(-1)(0.7048)=44.8deg} to 1 decimal place.</li>
       </ol>
-      <p>Side <em>b</em> is shorter than side <em>a</em>, so B must be smaller than A. The answer {m:44.8deg} is smaller than {m:70deg}. A sine can also come from an obtuse angle, but here {m:180deg-44.8deg=135.2deg} is too big: with A it would make more than {m:180deg}. So there is one answer.</p>
+      <p>Side <em>b</em> is shorter than side <em>a</em>, so B must be smaller than A. The answer {m:44.8deg} is smaller than {m:70deg}. The calculator&rsquo;s answer is called the {term:principal-value|principal value}. Call it {m:alpha}, so here {m:alpha=44.8deg}. The sine graph is a mirror image about {m:90deg}, so the angle {m:180deg-alpha=135.2deg} has the same sine. It is too big: with A it would make more than {m:180deg}. So there is one answer.</p>
     </div>
     <p>When you are given two angles, you can find the third. The angles add to {m:180deg}. This lets you make a matching pair.</p>
+    <figure class="figure-lg">{fig:trig-triangles-choose}<figcaption>Look at the 7 cm side. It is opposite the {m:38deg} angle. The side <em>c</em> is opposite the third angle, which is not marked, so you find that angle first.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: find the third angle first</h3>
       <p>In triangle ABC, {m:A=38deg}, {m:B=60deg} and {m:a=7} cm. Find side <em>c</em>, to 3 significant figures.</p>
@@ -129,7 +138,6 @@
         <li>{m:c=frac(7 sin(82deg), sin(38deg))=11.3} cm to 3 significant figures.</li>
       </ol>
     </div>
-    <figure class="figure-lg">{fig:trig-triangles-choose}<figcaption>Look at the 7 cm side. It is opposite the {m:38deg} angle. The side <em>c</em> is opposite the third angle, which is not marked, so find it first.</figcaption></figure>
     <p>Keep the full calculator value between steps and round only at the end. A rounded value in the middle can change the last digit.</p>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -164,11 +172,11 @@
       <ol class="ladder"><li>Side <em>c</em> and angle C are a matching pair. Side <em>b</em> and angle B are the other.</li><li>{m:frac(b, sin(B))=frac(c, sin(C))}. Multiply both sides by {m:sin(B)}.</li></ol>
       <div class="solution"><p>{m:frac(b, sin(71deg))=frac(9, sin(48deg))}, so {m:b=frac(9 sin(71deg), sin(48deg))}.</p></div>
     </div>
-    <div class="q" data-answers="43.9" data-mode="value">
-      <p class="qtext">In triangle ABC, {m:a=14} cm, {m:A=62deg} and {m:b=11} cm. Find angle B in degrees, to 1 decimal place. Type only the number.</p>
-      <ol class="ladder"><li>Put the sines in the numerator: {m:frac(sin(B), 11)=frac(sin(62deg), 14)}.</li><li>Find {m:sin(B)}, then use the inverse sine.</li><li>Side <em>b</em> is shorter than side <em>a</em>, so B is smaller than A.</li></ol>
-      <ul class="wrong"><li data-if="136.1">That is {m:180-43.9}. Angle B is smaller than A, so it is the acute angle.</li></ul>
-      <div class="solution"><p>{m:sin(B)=frac(11 sin(62deg), 14)=0.6937}, so {m:B=sin^(-1)(0.6937)=43.9deg}.</p></div>
+    <div class="q" data-answers="42.1" data-mode="value">
+      <p class="qtext">In triangle ABC, {m:a=15} cm, {m:A=57deg} and {m:b=12} cm. Find angle B in degrees, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Put the sines in the numerator: {m:frac(sin(B), 12)=frac(sin(57deg), 15)}.</li><li>Find {m:sin(B)}, then use the inverse sine.</li><li>Side <em>b</em> is shorter than side <em>a</em>, so B is smaller than A.</li></ol>
+      <ul class="wrong"><li data-if="137.9">That is {m:180-42.1}. Angle B is smaller than A, so it is the acute angle.</li></ul>
+      <div class="solution"><p>{m:sin(B)=frac(12 sin(57deg), 15)=0.6709}, so {m:B=sin^(-1)(0.6709)=42.1deg}.</p></div>
     </div>
     <div class="q" data-answers="8.76" data-mode="value">
       <p class="qtext">In triangle ABC, {m:A=52deg}, {m:B=61deg} and {m:a=7.5} cm. Find side <em>c</em> to 3 significant figures. Type only the number.</p>
@@ -195,7 +203,9 @@
       <p><b>Key idea:</b> in any triangle ABC,</p>
       <p>{md:a^2=b^2+c^2-2bc cos(A)}</p>
       <p>The side on the left, <em>a</em>, is opposite the angle A. The angle A is between the sides <em>b</em> and <em>c</em>. This is the {term:cosine-rule|cosine rule}. To find an angle, rearrange it: {m:cos(A)=frac(b^2+c^2-a^2, 2bc)}.</p>
+      <p>There is a proof of the rule in Why it works at the end of the page.</p>
     </div>
+    <p>Here is where the rearranged form comes from. Start with {m:a^2=b^2+c^2-2bc cos(A)}. Add {m:2bc cos(A)} to both sides and take away {m:a^2} from both sides: {m:2bc cos(A)=b^2+c^2-a^2}. Divide both sides by {m:2bc}: {m:cos(A)=frac(b^2+c^2-a^2, 2bc)}. The side opposite the angle is the one you subtract. The other two sides are added in the numerator and multiplied in the denominator.</p>
     <p>If A is a right angle, {m:cos(A)=0} and the rule becomes Pythagoras&rsquo; theorem. The extra term {m:-2bc cos(A)} corrects it for other angles.</p>
     <figure class="figure-lg">{fig:trig-triangles-cos-side}<figcaption>Look at the {m:52deg} angle. It is between the 7 cm and 9 cm sides. The side <em>a</em> is opposite it. There is no matching pair, so the sine rule cannot start.</figcaption></figure>
     <div class="worked">
@@ -204,18 +214,18 @@
       <ol class="steps">
         <li>The angle A is between <em>b</em> and <em>c</em>, so use {m:a^2=b^2+c^2-2bc cos(A)}.</li>
         <li>{m:a^2=7^2+9^2-2*7*9*cos(52deg)}.</li>
-        <li>{m:a^2=49+81-126 cos(52deg)=130-77.58=52.42}.</li>
-        <li>Take the square root: {m:a=sqrt(52.42)=7.24} cm to 3 significant figures.</li>
+        <li>{m:a^2=49+81-126 cos(52deg)=130-77.57=52.43}.</li>
+        <li>Take the square root: {m:a=sqrt(52.43)=7.24} cm to 3 significant figures.</li>
       </ol>
       <p>Do not forget the square root. The calculation gives {m:a^2}, not <em>a</em>.</p>
     </div>
-    <p>To find an angle from three sides, use the rearranged form. A negative answer for the cosine means the angle is obtuse.</p>
+    <p>To find an angle from three sides, use the rearranged form. A negative answer for the cosine means the angle is obtuse. The inverse cosine key gives an angle from {m:0deg} to {m:180deg}, which is every angle a triangle can have, so there is only one answer.</p>
     <figure class="figure-lg">{fig:trig-triangles-cos-angle}<figcaption>Look at angle C, the angle marked with a question mark. It is opposite the longest side, 12 cm, so it is the largest angle.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: finding an angle</h3>
-      <p>In triangle ABC, {m:a=7}, {m:b=9} and {m:c=12}. Find angle C, to 1 decimal place.</p>
+      <p>In triangle ABC, {m:a=7} cm, {m:b=9} cm and {m:c=12} cm. Find angle C, to 1 decimal place.</p>
       <ol class="steps">
-        <li>Angle C is opposite side <em>c</em>, so put {m:c^2} on the left: {m:cos(C)=frac(a^2+b^2-c^2, 2ab)}.</li>
+        <li>Angle C is opposite side <em>c</em>, so {m:c^2} is the one you subtract: {m:cos(C)=frac(a^2+b^2-c^2, 2ab)}.</li>
         <li>{m:cos(C)=frac(49+81-144, 2*7*9)=frac(-14, 126)=-0.1111}.</li>
         <li>{m:C=cos^(-1)(-0.1111)=96.4deg} to 1 decimal place.</li>
       </ol>
@@ -248,7 +258,7 @@
     </div>
     <div class="q" data-answers="95.7" data-mode="value">
       <p class="qtext">In triangle ABC, {m:a=5}, {m:b=7} and {m:c=9}. Find angle C in degrees, to 1 decimal place. Type only the number.</p>
-      <ol class="ladder"><li>Put {m:c^2} first: {m:cos(C)=frac(a^2+b^2-c^2, 2ab)}.</li><li>{m:cos(C)=frac(25+49-81, 70)}. Is it positive or negative?</li></ol>
+      <ol class="ladder"><li>The side opposite C is <em>c</em>, so subtract {m:c^2}: {m:cos(C)=frac(a^2+b^2-c^2, 2ab)}.</li><li>{m:cos(C)=frac(25+49-81, 70)}. Is it positive or negative?</li></ol>
       <ul class="wrong"><li data-if="84.3">That is {m:180-95.7}. The cosine is negative, so C is obtuse. Use the inverse cosine of {m:-0.1}.</li></ul>
       <div class="solution"><p>{m:cos(C)=frac(25+49-81, 70)=-0.1}, so {m:C=cos^(-1)(-0.1)=95.7deg}.</p></div>
     </div>
@@ -263,13 +273,13 @@
       <div class="solution"><p>The side on the left is c, so the angle is C, the one opposite it. The other sides are <em>a</em> and <em>b</em>: {m:c^2=a^2+b^2-2ab cos(C)}.</p></div>
     </div>
     <div class="q" data-answers="14" data-mode="value">
-      <p class="qtext">In triangle ABC, {m:b=6}, {m:c=10} and {m:A=120deg}. Find side <em>a</em>. Type only the number.</p>
-      <ol class="ladder"><li>{m:a^2=b^2+c^2-2bc cos(A)=36+100-120 cos(120deg)}.</li><li>{m:cos(120deg)=-0.5}. Subtracting a negative adds.</li></ol>
-      <ul class="wrong"><li data-if="8.72">You used {m:cos(120deg)=+0.5}. The cosine of an obtuse angle is negative, so the term adds 60, not subtracts it.</li></ul>
-      <div class="solution"><p>{m:a^2=136-120*(-0.5)=136+60=196}, so {m:a=14}.</p></div>
+      <p>In triangle ABC, {m:b=5} cm, {m:c=8} cm and {m:A=120deg}. Find side <em>a</em> to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>{m:a^2=b^2+c^2-2bc cos(A)=25+64-80 cos(120deg)}.</li><li>{m:cos(120deg)=-0.5}. Subtracting a negative adds.</li></ol>
+      <ul class="wrong"><li data-if="7">You used {m:cos(120deg)=+0.5}. The cosine of an obtuse angle is negative, so the term adds 40, not subtracts it.</li></ul>
+      <div class="solution"><p>{m:a^2=89-80*(-0.5)=89+40=129}, so {m:a=11.4} cm to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="36.2" data-mode="value">
-      <p class="qtext">Triangle ABC has sides {m:a=6}, {m:b=7} and {m:c=10}. Find the smallest angle, in degrees to 1 decimal place. Type only the number.</p>
+      <p class="qtext">Triangle ABC has sides {m:a=6} cm, {m:b=7} cm and {m:c=10} cm. Find the smallest angle, in degrees to 1 decimal place. Type only the number.</p>
       <figure class="qfig-lg">{fig:trig-triangles-q-cos-angle}</figure>
       <ol class="ladder"><li>The smallest angle is opposite the shortest side, <em>a</em>. That is angle A.</li><li>{m:cos(A)=frac(b^2+c^2-a^2, 2bc)=frac(49+100-36, 140)}.</li></ol>
       <ul class="wrong"><li data-if="0.807">That is {m:cos(A)}. Use the inverse cosine to find the angle.</li></ul>
@@ -292,15 +302,15 @@
       </ul>
       <p>With two sides and an angle that is <em>not</em> between them, use the sine rule, but read the section on the ambiguous case first.</p>
     </div>
-    <p>After you find a missing side with the cosine rule, you have a matching pair. The sine rule is then a quick way to find another angle. Find the <em>smaller</em> of the two remaining angles with the sine rule: a smaller angle is never obtuse, so there is one answer.</p>
+    <p>After you find a missing side with the cosine rule, you have a matching pair. The sine rule is then a quick way to find another angle. Find the <em>smaller</em> of the two remaining angles with the sine rule. A triangle can have only one obtuse angle, and it is the largest angle, opposite the longest side. So the angle opposite the shorter of the two remaining sides is acute, and the inverse sine gives it directly. There is one answer.</p>
     <div class="worked">
       <h3>Worked example: which rule?</h3>
       <p>Say which rule you would use first.</p>
       <ol class="steps">
-        <li>{m:A=50deg}, {m:B=60deg}, {m:a=8}: find <em>b</em>. The pairs are <em>a</em> with A and <em>b</em> with B, so use the <b>sine rule</b>.</li>
-        <li>{m:a=5}, {m:b=6}, {m:C=70deg}: find <em>c</em>. The angle C is between <em>a</em> and <em>b</em>, so use the <b>cosine rule</b>.</li>
-        <li>{m:a=4}, {m:b=5}, {m:c=7}: find the largest angle. All three sides, so use the <b>cosine rule</b>, rearranged.</li>
-        <li>{m:A=44deg}, {m:C=71deg}, {m:b=10}: find <em>c</em>. Side <em>b</em> has no matching angle yet. Find B, {m:180-44-71=65deg}, then use the <b>sine rule</b>.</li>
+        <li>{m:A=45deg}, {m:B=70deg}, {m:a=9}: find <em>b</em>. The pairs are <em>a</em> with A and <em>b</em> with B, so use the <b>sine rule</b>.</li>
+        <li>{m:a=4}, {m:b=7}, {m:C=55deg}: find <em>c</em>. The angle C is between <em>a</em> and <em>b</em>, so use the <b>cosine rule</b>.</li>
+        <li>{m:a=6}, {m:b=8}, {m:c=11}: find the largest angle. All three sides, so use the <b>cosine rule</b>, rearranged.</li>
+        <li>{m:A=52deg}, {m:C=56deg}, {m:b=12}: find <em>c</em>. Side <em>b</em> has no matching angle yet. Find B, {m:180-52-56=72deg}, then use the <b>sine rule</b>.</li>
       </ol>
     </div>
     <div class="worked faded">
@@ -369,8 +379,8 @@
   <div class="wrap narrow">
     <h2>4. The area of a triangle</h2>
     <p>The area of a triangle is half the base times the perpendicular height. Often you are not given the height. Trigonometry finds it from a side and an angle.</p>
-    <figure class="figure-lg">{fig:trig-triangles-area}<figcaption>Look at the {m:38deg} angle. It is between the 11 cm and 8 cm sides. The area, shaded, needs these two sides and that angle.</figcaption></figure>
-    <p>Take the side <em>a</em> as the base. The height from A to this base is {m:b sin(C)}, because it is the side opposite {m:C} in a right-angled triangle with hypotenuse <em>b</em>. So the area is half the base times the height.</p>
+    <figure class="figure-lg">{fig:trig-triangles-area}<figcaption>Look at the {m:38deg} angle. It is between the 11 cm and 8 cm sides. The area, shaded, needs these two sides and that angle. The dashed line is a height of the triangle.</figcaption></figure>
+    <p>Take the 11 cm side, <em>a</em>, as the base. The dashed line is the height <em>h</em>. It is opposite the {m:38deg} angle C in a right-angled triangle whose hypotenuse is the 8 cm side, <em>b</em>. So {m:h=b sin(C)}. The area is half the base times the height: {m:frac(1, 2)*a*h=frac(1, 2)*a*b sin(C)}.</p>
     <div class="key">
       <p><b>Key idea:</b> the area of triangle ABC is</p>
       <p>{md:"Area"=frac(1, 2)ab sin(C)}</p>
@@ -394,7 +404,7 @@
         <li>{m:"Area"=frac(1, 2)*9*6*sin(125deg)=27 sin(125deg)}.</li>
         <li>{m:sin(125deg)=0.8192}, so the area is 22.1 cm&sup2;.</li>
       </ol>
-      <p>The sine of an obtuse angle equals the sine of {m:180deg} minus it: {m:sin(125deg)=sin(55deg)}.</p>
+      <p>The sine graph is a mirror image about {m:90deg}, so the sine of an obtuse angle equals the sine of {m:180deg} minus it: {m:sin(125deg)=sin(55deg)}.</p>
     </div>
     <p>You can run the formula backwards. If you know the area and two sides, you can find the angle between them.</p>
     <figure class="figure-lg">{fig:trig-triangles-area-angle}<figcaption>Look at the shaded triangle. Its area is 24 cm&sup2; and two sides are 10 cm and 7 cm. The angle between them, angle C, is marked with a question mark.</figcaption></figure>
@@ -406,13 +416,13 @@
         <li>{m:sin(C)=frac(24, 35)=0.6857}.</li>
         <li>{m:C=sin^(-1)(0.6857)=43.3deg}.</li>
       </ol>
-      <p>If the question did not say acute, there would be a second angle, {m:180deg-43.3deg=136.7deg}. Both give the same area.</p>
+      <p>If the question did not say acute, there would be a second angle. The calculator&rsquo;s answer {m:alpha=43.3deg} is the principal value. The sine graph is a mirror image about {m:90deg}, so {m:180deg-alpha=136.7deg} has the same sine and gives the same area.</p>
     </div>
     <p>When you know all three sides but no angle, find an angle with the cosine rule. Then use the area formula.</p>
     <figure class="figure-lg">{fig:trig-triangles-area-sss}<figcaption>Look at the three sides: 8 cm, 9 cm and 11 cm. No angle is given. Find one angle first.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the area from three sides</h3>
-      <p>Triangle ABC has {m:a=8}, {m:b=9} and {m:c=11}. Find its area to 3 significant figures.</p>
+      <p>Triangle ABC has {m:a=8} cm, {m:b=9} cm and {m:c=11} cm. Find its area to 3 significant figures.</p>
       <ol class="steps">
         <li>Find C with the cosine rule: {m:cos(C)=frac(64+81-121, 2*8*9)=frac(24, 144)=frac(1, 6)}.</li>
         <li>{m:C=cos^(-1)(frac(1, 6))=80.4deg}.</li>
@@ -456,7 +466,7 @@
       <div class="solution"><p>{m:sin(C)=frac(35, 44)=0.7955}, so {m:C=sin^(-1)(0.7955)=52.7deg}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">In triangle ABC, {m:AB=7} cm, {m:BC=10} cm and {m:ABC=40deg}. Which line gives its area?</p>
+      <p class="qtext">In triangle ABC, {m:AB=7} cm, {m:BC=10} cm and angle ABC is {m:40deg}. AB is the side from A to B, and angle ABC is the angle at B. Which line gives the area?</p>
       <figure class="qfig-lg">{fig:trig-triangles-q-mc-area}</figure>
       <ul class="options">
         <li data-correct>The area is {m:frac(1, 2)*7*10*sin(40deg)}</li>
@@ -478,16 +488,17 @@
 <section>
   <div class="wrap narrow">
     <h2>5. The ambiguous case [OCR]</h2>
-    <p>This section is needed for OCR. It is not needed for the other boards, but it explains an error many students make.</p>
+    <p>OCR names this case in its specification. Everyone should read it, because the sine rule can give two answers, and some questions further down this page use it.</p>
     <p>Two sides and the angle <em>between</em> them fix a triangle. Two sides and an angle that is <em>not</em> between them may not. This is the {term:ambiguous-case}.</p>
-    <p>The reason is that two angles have the same sine: {m:sin(theta)=sin(180deg-theta)}. For example, {m:sin(30deg)} and {m:sin(150deg)} are both 0.5. Your calculator gives only the smaller one, and you must decide whether the other also fits.</p>
-    <figure class="figure-lg">{fig:trig-triangles-ambiguous}<figcaption>Look at the point C. A circle of radius 7 cm round C meets the line from A in two places. These give two triangles, A B<sub>1</sub> C and A B<sub>2</sub> C. Both have {m:A=30deg}, {m:b=10} and {m:a=7}.</figcaption></figure>
+    <p>The reason is that two angles have the same sine. The calculator gives only the principal value, {m:alpha}. The sine graph is a mirror image about {m:90deg}, so {m:180deg-alpha} has the same sine: {m:sin(alpha)=sin(180deg-alpha)}. For example, {m:sin(30deg)} and {m:sin(150deg)} are both 0.5. You met this in section 1. You must decide whether the second angle also fits.</p>
+    <figure class="figure-lg">{fig:trig-triangles-ambiguous}<figcaption>Look at the point C. A circle of radius 7 cm round C meets the line from A in two places. The dotted curve is part of that circle. These give two triangles, A B<sub>1</sub> C and A B<sub>2</sub> C. Both have {m:A=30deg}, {m:b=10} and {m:a=7}.</figcaption></figure>
+    <p>Triangle C B<sub>1</sub> B<sub>2</sub> has two sides of 7 cm, so it is isosceles. Its angles at B<sub>1</sub> and B<sub>2</sub> are equal. The angle A B<sub>2</sub> C is on a straight line with the angle C B<sub>2</sub> B<sub>1</sub>, so it is {m:180deg} minus the angle A B<sub>1</sub> C. That is why the two answers for B add to {m:180deg}.</p>
     <div class="key">
       <p><b>Key idea:</b> you are given the angle A and the sides <em>a</em> and <em>b</em>. The sine rule gives {m:sin(B)=frac(b sin(A), a)}. Then:</p>
       <ul class="tick">
         <li>If {m:sin(B)} is more than 1, there is <b>no</b> triangle.</li>
-        <li>Otherwise, B is {m:sin^(-1)} of the value, or {m:180deg} minus that angle. Keep the second angle only if {m:A+B} is less than {m:180deg}. Then there are <b>two</b> triangles.</li>
-        <li>If <em>a</em> is at least as long as <em>b</em>, the second angle never fits. There is one triangle.</li>
+        <li>Otherwise, the calculator gives the principal value {m:alpha}. The other angle with the same sine is {m:180deg-alpha}. Keep the second angle only if {m:A+B} is less than {m:180deg}. Then there are <b>two</b> triangles.</li>
+        <li>If <em>a</em> is at least as long as <em>b</em>, the second angle never fits. Side <em>b</em> is not longer than <em>a</em>, so B is not bigger than A. If B were obtuse, A would be obtuse too, and two obtuse angles add to more than {m:180deg}. There is one triangle.</li>
       </ul>
     </div>
     <div class="worked">
@@ -495,10 +506,10 @@
       <p>Triangle ABC has {m:A=30deg}, {m:a=7} and {m:b=10}. Find the possible values of angle B, and of side <em>c</em>.</p>
       <ol class="steps">
         <li>{m:sin(B)=frac(10 sin(30deg), 7)=frac(5, 7)=0.7143}.</li>
-        <li>{m:B=sin^(-1)(0.7143)=45.6deg}, or {m:B=180-45.6=134.4deg}.</li>
+        <li>{m:alpha=sin^(-1)(0.7143)=45.6deg}. By the symmetry of the sine graph, the other angle is {m:180-45.6=134.4deg}. So B is {m:45.6deg} or {m:134.4deg}.</li>
         <li>Check both: {m:30+45.6=75.6} and {m:30+134.4=164.4} are both less than 180. Both triangles exist.</li>
-        <li>For {m:B=45.6deg}: {m:C=104.4deg} and {m:c=frac(7 sin(104.4deg), sin(30deg))=13.6}.</li>
-        <li>For {m:B=134.4deg}: {m:C=15.6deg} and {m:c=frac(7 sin(15.6deg), sin(30deg))=3.76}.</li>
+        <li>For {m:B=45.6deg}, the triangle A B<sub>1</sub> C: {m:C=104.4deg} and {m:c=frac(7 sin(104.4deg), sin(30deg))=13.6}.</li>
+        <li>For {m:B=134.4deg}, the triangle A B<sub>2</sub> C: {m:C=15.6deg} and {m:c=frac(7 sin(15.6deg), sin(30deg))=3.76}.</li>
       </ol>
       <p>The two triangles have the same {m:A}, <em>a</em> and <em>b</em>. They are different triangles, with different third sides.</p>
     </div>
@@ -509,17 +520,17 @@
         <li>{m:sin(B)=frac(9 sin(40deg), 5)=1.157}.</li>
         <li>A sine is never more than 1. So there is no angle B, and no triangle.</li>
       </ol>
-      <p>The short side <em>a</em> is too short to reach the base line from C.</p>
+      <p>The side <em>a</em> is too short to reach the line from A. The shortest distance from C to that line is {m:9 sin(40deg)=5.79}, and <em>a</em> is only 5.</p>
     </div>
     <div class="worked">
       <h3>Worked example: only one triangle</h3>
       <p>Triangle ABC has {m:A=55deg}, {m:a=10} and {m:b=7}. Find angle B.</p>
       <ol class="steps">
         <li>{m:sin(B)=frac(7 sin(55deg), 10)=0.5734}.</li>
-        <li>{m:B=sin^(-1)(0.5734)=35.0deg}, or {m:B=180-35.0=145.0deg}.</li>
+        <li>{m:alpha=sin^(-1)(0.5734)=35.0deg}. The other angle is {m:180-35.0=145.0deg}.</li>
         <li>The second angle fails: {m:55+145=200} is more than 180.</li>
       </ol>
-      <p>So {m:B=35.0deg}. Here <em>a</em> is longer than <em>b</em>, so the second angle never fits.</p>
+      <p>So {m:B=35.0deg}. Here <em>a</em> is longer than <em>b</em>, so B is smaller than A and cannot be obtuse. The second angle never fits.</p>
     </div>
     <p>One special case sits between. If {m:sin(B)=1}, then B is exactly {m:90deg}, and the two triangles become one right-angled triangle.</p>
     <div class="worked faded">
@@ -527,8 +538,8 @@
       <p>Triangle ABC has {m:A=25deg}, {m:a=8} and {m:b=15}. Find the possible values of angle B, to 1 decimal place.</p>
       <ol class="steps">
         <li>{m:sin(B)=frac(15 sin(25deg), 8)=}<span class="blank" data-answers="0.792">___</span> (3 decimal places).</li>
-        <li>The first angle is {m:B=}<span class="blank" data-answers="52.4">___</span>.</li>
-        <li>The second is {m:180-52.4=}<span class="blank" data-answers="127.6">___</span>. It fits, because {m:25+127.6} is less than 180.</li>
+        <li>The principal value is {m:alpha=}<span class="blank" data-answers="52.4">___</span>.</li>
+        <li>By the symmetry of the sine graph, the second angle is {m:180-52.4=}<span class="blank" data-answers="127.6">___</span>. It fits, because {m:25+127.6} is less than 180.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:sin(B)=0.7924}, so B is {m:52.4deg} or {m:127.6deg}. There are two triangles.</p></details>
     </div>
@@ -538,11 +549,11 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: the ambiguous case [OCR]</h2>
-    <div class="q" data-answers="45.6 or 134.4" data-mode="value">
-      <p class="qtext">Triangle ABC has {m:A=30deg}, {m:a=7} and {m:b=10}. Find the two possible values of angle B, in degrees to 1 decimal place. Type your answers like 1.5 or 2.5.</p>
-      <ol class="ladder"><li>{m:sin(B)=frac(10 sin(30deg), 7)=0.7143}.</li><li>One angle is the inverse sine. The other is {m:180deg} minus it.</li></ol>
-      <ul class="wrong"><li data-if="45.6">That is one of two answers. The second angle is {m:180-45.6}, and it fits because {m:30+134.4} is less than 180.</li></ul>
-      <div class="solution"><p>{m:B=45.6deg} or {m:B=180-45.6=134.4deg}. Both fit.</p></div>
+    <div class="q" data-answers="43.4 or 136.6" data-mode="value">
+      <p class="qtext">Triangle ABC has {m:A=22deg}, {m:a=6} and {m:b=11}. Find the two possible values of angle B, in degrees to 1 decimal place. Type your answers like 1.5 or 2.5.</p>
+      <ol class="ladder"><li>{m:sin(B)=frac(11 sin(22deg), 6)=0.6868}.</li><li>The calculator gives the principal value. The other angle is {m:180deg} minus it, by the symmetry of the sine graph.</li></ol>
+      <ul class="wrong"><li data-if="43.4">That is one of two answers. The second angle is {m:180-43.4}, and it fits because {m:22+136.6} is less than 180.</li></ul>
+      <div class="solution"><p>{m:alpha=43.4deg}, so {m:B=43.4deg} or {m:B=180-43.4=136.6deg}. Both fit.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Triangle ABC has {m:A=35deg}, {m:a=5} and {m:b=8}. How many different triangles fit?</p>
@@ -554,17 +565,17 @@
       <ol class="ladder"><li>Find {m:sin(B)}. If it is less than 1, find the two angles.</li><li>Check each with {m:A+B<180}.</li></ol>
       <div class="solution"><p>{m:sin(B)=frac(8 sin(35deg), 5)=0.9177}. So B is {m:66.6deg} or {m:113.4deg}. Both add to less than {m:180deg} with {m:35deg}.</p></div>
     </div>
-    <div class="q" data-answers="35" data-mode="value">
-      <p class="qtext">Triangle ABC has {m:A=55deg}, {m:a=10} and {m:b=7}. Find angle B in degrees, to 1 decimal place. Type only the number.</p>
-      <ol class="ladder"><li>{m:sin(B)=frac(7 sin(55deg), 10)}. Find the first angle.</li><li>Check the second angle with {m:A+B<180}.</li></ol>
-      <ul class="wrong"><li data-if="145">That is the second angle, {m:180-35}. With {m:55deg} it makes more than {m:180deg}, so it does not fit.</li></ul>
-      <div class="solution"><p>{m:B=35.0deg}. The second angle, {m:145deg}, fails, because {m:55+145=200}.</p></div>
+    <div class="q" data-answers="33.3" data-mode="value">
+      <p class="qtext">Triangle ABC has {m:A=47deg}, {m:a=12} and {m:b=9}. Find angle B in degrees, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>{m:sin(B)=frac(9 sin(47deg), 12)}. Find the principal value first.</li><li>Check the second angle with {m:A+B<180}.</li></ol>
+      <ul class="wrong"><li data-if="146.7">That is the second angle, {m:180-33.3}. With {m:47deg} it makes more than {m:180deg}, so it does not fit.</li></ul>
+      <div class="solution"><p>{m:B=33.3deg}. The second angle, {m:146.7deg}, fails, because {m:47+146.7=193.7}.</p></div>
     </div>
-    <div class="q" data-answers="13.6 or 3.76" data-mode="value">
-      <p class="qtext">Triangle ABC has {m:A=30deg}, {m:a=7} and {m:b=10}. There are two possible values of side <em>c</em>. Find both to 3 significant figures. Type your answers like 1.5 or 2.5.</p>
-      <ol class="ladder"><li>The two values of B are {m:45.6deg} and {m:134.4deg}.</li><li>Find C each time, then use {m:frac(c, sin(C))=frac(a, sin(A))}.</li></ol>
-      <ul class="wrong"><li data-if="13.6">That is one of the two. The other triangle has {m:C=15.6deg}.</li></ul>
-      <div class="solution"><p>{m:C=104.4deg} gives {m:c=frac(7 sin(104.4deg), sin(30deg))=13.6}. {m:C=15.6deg} gives {m:c=frac(7 sin(15.6deg), sin(30deg))=3.76}.</p></div>
+    <div class="q" data-answers="14.6 or 5.84" data-mode="value">
+      <p class="qtext">Triangle ABC has {m:A=22deg}, {m:a=6} and {m:b=11}. There are two possible values of side <em>c</em>. Find both to 3 significant figures. Type your answers like 1.5 or 2.5.</p>
+      <ol class="ladder"><li>The two values of B are {m:43.4deg} and {m:136.6deg}.</li><li>Find C each time, then use {m:frac(c, sin(C))=frac(a, sin(A))}.</li></ol>
+      <ul class="wrong"><li data-if="14.6">That is one of the two. The other triangle has {m:C=21.4deg}.</li></ul>
+      <div class="solution"><p>{m:C=114.6deg} gives {m:c=frac(6 sin(114.6deg), sin(22deg))=14.6}. {m:C=21.4deg} gives {m:c=frac(6 sin(21.4deg), sin(22deg))=5.84}.</p></div>
     </div>
     <div class="q" data-answers="90" data-mode="value">
       <p class="qtext">Triangle ABC has {m:A=30deg}, {m:a=5} and {m:b=10}. Find angle B in degrees. Type only the number.</p>
@@ -593,8 +604,8 @@
     <div class="key">
       <p><b>Key idea:</b> to find the bearing of A from B, add {m:180deg} to the bearing of B from A if it is less than {m:180deg}. Subtract {m:180deg} if it is {m:180deg} or more. Always draw a north line at each point you start from.</p>
     </div>
-    <p>For a journey in two legs, draw the path and a north line at each turning point. Then work out the angle inside the triangle between the two legs. Use the cosine rule and the sine rule as before.</p>
-    <figure class="figure-lg">{fig:trig-triangles-bearing-legs}<figcaption>Look at the north arrow at Q. The bearing from Q to R is 130&deg;. The line from Q back to P has bearing 240&deg;. The angle PQR is the difference, {m:240-130=110deg}.</figcaption></figure>
+    <p>For a journey in two legs, draw the path and a north line at each turning point. Then work out the angle inside the triangle between the two legs. The third side of the triangle joins the start to the end. Use the cosine rule and the sine rule as before.</p>
+    <figure class="figure-lg">{fig:trig-triangles-bearing-legs}<figcaption>Look at the north arrow at Q. The bearing from Q to R is 130&deg;. The line from Q back to P has bearing 240&deg;. The angle PQR is the difference, {m:240-130=110deg}. The dashed line PR is the third side of the triangle.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a ship in two legs</h3>
       <p>A ship sails 12 km from P to Q on a bearing of 060&deg;. It then sails 9 km to R on a bearing of 130&deg;. Find PR, to 3 significant figures, and the bearing of R from P to the nearest degree.</p>
@@ -603,12 +614,12 @@
         <li>Two sides, 12 and 9, and the angle between them: the cosine rule. {m:PR^2=12^2+9^2-2*12*9*cos(110deg)=225+73.88=298.88}.</li>
         <li>{m:PR=sqrt(298.88)=17.3} km.</li>
         <li>Now use the sine rule to find angle QPR: {m:frac(sin(QPR), 9)=frac(sin(110deg), 17.29)}, so {m:sin(QPR)=0.4892}, and {m:QPR=29.3deg}.</li>
-        <li>The bearing of R from P is {m:60+29.3=89.3deg}, which is 089&deg; to the nearest degree.</li>
+        <li>Seen from P, R is further round clockwise than Q, so add the angle QPR to the bearing of Q: {m:60+29.3=89.3deg}, which is 089&deg; to the nearest degree.</li>
       </ol>
-      <p>The angle at P is the smaller of the two unknown angles, so the inverse sine gives the right one.</p>
+      <p>The angle at P is opposite QR, which is 9 km. That is shorter than PQ, 12 km. So the angle at P is the smaller of the two unknown angles, it is acute, and the inverse sine gives the right one.</p>
     </div>
     <p>Many problems have two triangles that share a side. Find the shared side in one triangle. Then use it in the other.</p>
-    <figure class="figure-lg">{fig:trig-triangles-field}<figcaption>Look at the dashed line AC. It is a side of both triangles ABC and ACD. The triangle ABC has two sides and the angle between them, so start there.</figcaption></figure>
+    <figure class="figure-lg">{fig:trig-triangles-field}<figcaption>Look at the dashed line AC. It is a side of both triangles ABC and ACD. The triangle ABC has two sides and the angle between them, so start there. The question mark is the angle at D.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: two triangles</h3>
       <p>In the field ABCD, {m:AB=6}, {m:BC=9}, {m:CD=7} and {m:DA=8} metres, and angle ABC is {m:110deg}. Find AC, then angle ADC.</p>
@@ -621,12 +632,12 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>The bearing of B from A is 245&deg;. Find the bearing of A from B.</p>
+      <p>The bearing of B from A is 205&deg;. Find the bearing of A from B.</p>
       <ol class="steps">
-        <li>245&deg; is more than 180&deg;, so subtract: {m:245-180=}<span class="blank" data-answers="65">___</span>.</li>
-        <li>Written with three digits, the bearing is 0<span class="blank" data-answers="65">___</span>&deg;.</li>
+        <li>205&deg; is more than 180&deg;, so subtract: {m:205-180=}<span class="blank" data-answers="25">___</span>.</li>
+        <li>Written with three digits, the bearing is 0<span class="blank" data-answers="25">___</span>&deg;.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:245-180=65}, so the bearing of A from B is 065&deg;.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:205-180=25}, so the bearing of A from B is 025&deg;.</p></details>
     </div>
   </div>
 </section>
@@ -634,11 +645,11 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: bearings and problems</h2>
-    <div class="q" data-answers="252" data-mode="value">
-      <p class="qtext">The bearing of B from A is 072&deg;. Find the bearing of A from B, in degrees. Type only the number.</p>
-      <ol class="ladder"><li>The two bearings are 180&deg; apart.</li><li>072&deg; is less than 180&deg;, so add 180&deg;.</li></ol>
-      <ul class="wrong"><li data-if="108">That is {m:180-72}. Add 180 to the bearing instead.</li></ul>
-      <div class="solution"><p>{m:72+180=252}, so the bearing of A from B is 252&deg;.</p></div>
+    <div class="q" data-answers="305" data-mode="value">
+      <p class="qtext">The bearing of B from A is 125&deg;. Find the bearing of A from B, in degrees. Type only the number.</p>
+      <ol class="ladder"><li>The two bearings are 180&deg; apart.</li><li>125&deg; is less than 180&deg;, so add 180&deg;.</li></ol>
+      <ul class="wrong"><li data-if="55">That is {m:180-125}. Add 180 to the bearing instead.</li></ul>
+      <div class="solution"><p>{m:125+180=305}, so the bearing of A from B is 305&deg;.</p></div>
     </div>
     <div class="q" data-answers="65" data-mode="value">
       <p class="qtext">The bearing of B from A is 245&deg;. Find the bearing of A from B, in degrees. Type only the number (leave out a leading zero).</p>
@@ -665,7 +676,7 @@
     </div>
     <div class="q" data-answers="85" data-mode="value">
       <p class="qtext">In the walk above (8 km on 040&deg;, then 10 km on 120&deg;), find the bearing of R from P, to the nearest degree. Type only the number (leave out a leading zero).</p>
-      <ol class="ladder"><li>Use the sine rule in triangle PQR to find angle QPR: {m:frac(sin(QPR), 10)=frac(sin(100deg), 13.85)}.</li><li>Add the angle QPR to 040&deg;.</li></ol>
+      <ol class="ladder"><li>Use the sine rule in triangle PQR to find angle QPR: {m:frac(sin(QPR), 10)=frac(sin(100deg), 13.85)}.</li><li>The angle at Q is {m:100deg}, which is obtuse, so the other two angles are acute and the inverse sine is safe.</li><li>Add the angle QPR to 040&deg;.</li></ol>
       <ul class="wrong"><li data-if="45">That is the angle QPR. A bearing is measured from north, so add the 40&deg;.</li></ul>
       <div class="solution"><p>{m:sin(QPR)=frac(10 sin(100deg), 13.85)=0.7111}, so {m:QPR=45.3deg}. The bearing of R from P is {m:40+45.3=85.3}, which is 085&deg; to the nearest degree.</p></div>
     </div>
@@ -682,16 +693,16 @@
     </div>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From two sides and the angle between them to the area: {m:frac(1, 2)ab sin(C)}. One answer.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the area and two sides to the angle between them: {m:sin(C)=frac(2*"Area", ab)}. There are two angles: the acute one, and {m:180deg} minus it. Both give the same area.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the area and two sides to the angle between them: {m:sin(C)=frac(2*"Area", ab)}. There are two angles. The calculator gives the principal value, {m:alpha}, which is acute. The other angle is {m:180deg-alpha}. Both give the same area.</p></div>
     </div>
     <figure class="figure-lg">{fig:trig-triangles-flip-area}<figcaption>Look at the two triangles. They share the base AC of 12 cm. Each has a 9 cm side from A. The angle at A is {m:47.8deg} in one and {m:132.2deg} in the other. Both have area 40 cm&sup2;.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: from an area to the angle</h3>
       <p>A triangle has sides of 9 cm and 12 cm and an area of 40 cm&sup2;. Find the possible values of the angle between them, to 1 decimal place.</p>
       <ol class="steps">
-        <li>{m:frac(1, 2)*9*12*sin(C)=40}, so {m:54 sin(C)=40}.</li>
-        <li>{m:sin(C)=frac(40, 54)=0.7407}.</li>
-        <li>{m:C=sin^(-1)(0.7407)=47.8deg}, or {m:C=180-47.8=132.2deg}.</li>
+        <li>{m:frac(1, 2)*9*12*sin(A)=40}, so {m:54 sin(A)=40}.</li>
+        <li>{m:sin(A)=frac(40, 54)=0.7407}.</li>
+        <li>{m:alpha=sin^(-1)(0.7407)=47.8deg}. By the symmetry of the sine graph, the other angle is {m:180-47.8=132.2deg}. So A is {m:47.8deg} or {m:132.2deg}.</li>
       </ol>
       <p>Both angles give the same area, because {m:sin(47.8deg)=sin(132.2deg)}. Unless the question says acute or obtuse, there are two triangles.</p>
     </div>
@@ -701,27 +712,27 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="14.6" data-mode="value">
-      <p class="qtext">In triangle ABC, {m:a=9.5} cm, {m:A=38deg} and {m:B=71deg}. Find side <em>b</em> to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>The pairs are <em>a</em> with A, and <em>b</em> with B.</li><li>{m:b=frac(9.5 sin(71deg), sin(38deg))}.</li></ol>
-      <ul class="wrong"><li data-if="6.19">You turned the rule upside down. Side <em>b</em> goes with {m:sin(B)}, and <em>a</em> with {m:sin(A)}.</li></ul>
-      <div class="solution"><p>{m:b=frac(9.5 sin(71deg), sin(38deg))=14.59}, so 14.6 cm.</p></div>
+    <div class="q" data-answers="11.4" data-mode="value">
+      <p class="qtext">In triangle ABC, {m:a=8.4} cm, {m:A=43deg} and {m:B=68deg}. Find side <em>b</em> to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>The pairs are <em>a</em> with A, and <em>b</em> with B.</li><li>{m:b=frac(8.4 sin(68deg), sin(43deg))}.</li></ol>
+      <ul class="wrong"><li data-if="6.18">You turned the rule upside down. Side <em>b</em> goes with {m:sin(B)}, and <em>a</em> with {m:sin(A)}.</li></ul>
+      <div class="solution"><p>{m:b=frac(8.4 sin(68deg), sin(43deg))=11.42}, so 11.4 cm.</p></div>
     </div>
-    <div class="q" data-answers="97.9" data-mode="value">
-      <p class="qtext">Triangle ABC has sides {m:a=5}, {m:b=8} and {m:c=10}. Find angle C in degrees, to 1 decimal place. Type only the number.</p>
-      <ol class="ladder"><li>Put {m:c^2} first: {m:cos(C)=frac(a^2+b^2-c^2, 2ab)}.</li><li>{m:cos(C)=frac(25+64-100, 80)}. It is negative.</li></ol>
-      <ul class="wrong"><li data-if="82.1">That is {m:180-97.9}. The cosine is negative, so C is obtuse. Use the inverse cosine of the negative value.</li></ul>
-      <div class="solution"><p>{m:cos(C)=frac(-11, 80)=-0.1375}, so {m:C=97.9deg}.</p></div>
+    <div class="q" data-answers="104.5" data-mode="value">
+      <p class="qtext">Triangle ABC has sides {m:a=6}, {m:b=9} and {m:c=12}. Find angle C in degrees, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The side opposite C is <em>c</em>, so subtract {m:c^2}: {m:cos(C)=frac(a^2+b^2-c^2, 2ab)}.</li><li>{m:cos(C)=frac(36+81-144, 108)}. It is negative.</li></ol>
+      <ul class="wrong"><li data-if="75.5">That is {m:180-104.5}. The cosine is negative, so C is obtuse. Use the inverse cosine of the negative value.</li></ul>
+      <div class="solution"><p>{m:cos(C)=frac(-27, 108)=-0.25}, so {m:C=104.5deg}.</p></div>
     </div>
     <div class="q" data-answers="135.6" data-mode="value">
       <p class="qtext">A triangle has sides of 8 cm and 10 cm and an area of 28 cm&sup2;. The angle between the sides is obtuse. Find it in degrees, to 1 decimal place. Type only the number.</p>
-      <ol class="ladder"><li>{m:frac(1, 2)*8*10*sin(C)=28}, so {m:40 sin(C)=28}.</li><li>{m:sin(C)=0.7}. The calculator gives the acute angle. The obtuse angle is {m:180deg} minus it.</li></ol>
+      <ol class="ladder"><li>{m:frac(1, 2)*8*10*sin(C)=28}, so {m:40 sin(C)=28}.</li><li>{m:sin(C)=0.7}. The calculator gives the principal value, which is acute. The sine graph is a mirror image about {m:90deg}, so the obtuse angle is {m:180deg} minus it.</li></ol>
       <ul class="wrong"><li data-if="44.4">That is the acute angle. The question says obtuse, so subtract it from 180.</li></ul>
       <div class="solution"><p>{m:sin(C)=0.7}, so {m:C=44.4deg} or {m:180-44.4=135.6deg}. The question wants the obtuse one: {m:135.6deg}.</p></div>
     </div>
     <div class="q" data-answers="38.3 or 141.7" data-mode="value">
       <p class="qtext">In a triangle, {m:sin(B)=0.62}. Find the two possible values of B in degrees, to 1 decimal place. Type your answers like 1.5 or 2.5.</p>
-      <ol class="ladder"><li>The calculator gives one angle.</li><li>The other has the same sine: {m:180deg} minus the first.</li></ol>
+      <ol class="ladder"><li>The calculator gives the principal value.</li><li>By the symmetry of the sine graph, the other angle is {m:180deg} minus the first.</li></ol>
       <ul class="wrong"><li data-if="38.3">That is one answer. A sine of 0.62 also belongs to the angle {m:180-38.3}.</li></ul>
       <div class="solution"><p>{m:B=sin^(-1)(0.62)=38.3deg} or {m:B=180-38.3=141.7deg}.</p></div>
     </div>
@@ -769,7 +780,7 @@
         <li data-correct>He missed the second angle, {m:180-55.7=124.3deg}, which also fits</li>
         <li data-why="A sine of 0.8264 is less than 1, so a triangle exists. The problem is that there is a second one.">There is no triangle, because the sine is too large</li>
       </ul>
-      <ol class="ladder"><li>Two angles have the same sine.</li><li>Does {m:40+124.3} come to less than 180?</li></ol>
+      <ol class="ladder"><li>The calculator gives the principal value. By the symmetry of the sine graph, {m:180deg} minus it has the same sine.</li><li>Does {m:40+124.3} come to less than 180?</li></ol>
       <div class="solution"><p>{m:40+124.3=164.3} is less than 180, so B can also be {m:124.3deg}. There are two triangles.</p></div>
     </div>
   </div>
@@ -783,7 +794,7 @@
       <p class="qtext">In triangle ABC, {m:a=9} cm, {m:A=48deg} and {m:B=67deg}. Find side <em>b</em> to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>The pairs are <em>a</em> with A, and <em>b</em> with B.</li><li>{m:b=frac(9 sin(67deg), sin(48deg))}.</li></ol>
       <ul class="wrong"><li data-if="7.27">You turned the fraction upside down. Side <em>b</em> goes with {m:sin(67deg)}.</li></ul>
-      <div class="solution"><p>{m:b=frac(9 sin(67deg), sin(48deg))=11.15}, so 11.1 cm to 3 significant figures.</p></div>
+      <div class="solution"><p>{m:b=frac(9 sin(67deg), sin(48deg))=11.148}, so 11.1 cm to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="117.3" data-mode="value">
       <p class="qtext">A triangle has sides 6, 8 and 12. Find its largest angle in degrees, to 1 decimal place. Type only the number.</p>
@@ -792,14 +803,14 @@
       <div class="solution"><p>{m:cos(C)=frac(-44, 96)=-0.4583}, so {m:C=117.3deg}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Triangle ABC has {m:A=35deg}, {m:a=5} and {m:b=8}. How many triangles fit these facts?</p>
+      <p class="qtext">Triangle ABC has {m:A=28deg}, {m:a=6} and {m:b=11}. How many triangles fit these facts?</p>
       <ul class="options">
-        <li data-why="Here sin(B) is 0.918, which is less than 1, so a triangle exists.">No triangle</li>
-        <li data-why="The second angle, 113.4 degrees, fits with 35 degrees, because they add to less than 180.">One triangle</li>
+        <li data-why="Here sin(B) is 0.861, which is less than 1, so a triangle exists.">No triangle</li>
+        <li data-why="The second angle, 120.6 degrees, fits with 28 degrees, because they add to less than 180.">One triangle</li>
         <li data-correct>Two triangles</li>
       </ul>
-      <ol class="ladder"><li>Find {m:sin(B)=frac(8 sin(35deg), 5)}.</li><li>Check whether the second angle fits.</li></ol>
-      <div class="solution"><p>{m:sin(B)=0.9177}, so B is {m:66.6deg} or {m:113.4deg}. Both fit with {m:35deg}, so there are two triangles.</p></div>
+      <ol class="ladder"><li>Find {m:sin(B)=frac(11 sin(28deg), 6)}.</li><li>Check whether the second angle fits.</li></ol>
+      <div class="solution"><p>{m:sin(B)=0.8607}, so B is {m:59.4deg} or {m:120.6deg}. Both fit with {m:28deg}, so there are two triangles.</p></div>
     </div>
     <div class="q" data-answers="59.2" data-mode="value">
       <p class="qtext">In triangle ABC, {m:A=70deg}, {m:b=9} cm and {m:c=14} cm. Find the area in cm&sup2;, to 3 significant figures. Type only the number.</p>
@@ -868,7 +879,7 @@
     </div>
     <div class="q" data-answers="52.1 or 127.9" data-mode="value" data-marks="4">
       <p class="qtext">[4 marks] [OCR] Triangle ABC has {m:A=35deg}, {m:a=8} cm and {m:b=11} cm. Find the two possible values of angle B, in degrees to 1 decimal place. Type your answers like 1.5 or 2.5.</p>
-      <ol class="ladder"><li>{m:sin(B)=frac(11 sin(35deg), 8)}.</li><li>The second angle is {m:180deg} minus the first. Check that it fits with A.</li></ol>
+      <ol class="ladder"><li>{m:sin(B)=frac(11 sin(35deg), 8)}.</li><li>The calculator gives the principal value. The second angle is {m:180deg} minus it. Check that it fits with A.</li></ol>
       <ul class="wrong"><li data-if="52.1">That is one answer. The other is {m:180-52.1}, and {m:35+127.9} is less than 180, so it fits.</li></ul>
       <div class="solution">
         <p>{m:sin(B)=frac(11 sin(35deg), 8)=0.7887}. {m:B=52.1deg} or {m:B=127.9deg}. Both fit, because {m:35+127.9=162.9}.</p>
@@ -943,8 +954,10 @@
     <ul class="tick">
       <li><b>The area formula.</b> Take side <em>a</em> as the base. Drop a perpendicular from A. The height is {m:b sin(C)}, because it is the side opposite {m:C} in a right-angled triangle with hypotenuse <em>b</em>. The area is {m:frac(1, 2)*a*b sin(C)}. If C is obtuse, the height is {m:b sin(180deg-C)}, which equals {m:b sin(C)}.</li>
       <li><b>The sine rule.</b> The area is {m:frac(1, 2)bc sin(A)}, {m:frac(1, 2)ac sin(B)} and {m:frac(1, 2)ab sin(C)}. They are all the same number. Set the first two equal and divide by {m:frac(1, 2)c}: {m:b sin(A)=a sin(B)}, so {m:frac(a, sin(A))=frac(b, sin(B))}.</li>
-      <li><b>The cosine rule.</b> Drop the perpendicular of height <em>h</em> from B to side <em>b</em>. It splits <em>b</em> into {m:c cos(A)} and {m:b-c cos(A)}, and {m:h=c sin(A)}. Pythagoras on the right-hand triangle gives {m:a^2=h^2+(b-c cos(A))^2=c^2 sin^2(A)+b^2-2bc cos(A)+c^2 cos^2(A)}. Since {m:sin^2(A)+cos^2(A)=1}, this is {m:a^2=b^2+c^2-2bc cos(A)}.</li>
-      <li><b>The ambiguous case.</b> A circle of radius <em>a</em> round C can cut the line from A in two points, one point, or none. That is two triangles, one triangle, or none. It is the sine rule that cannot tell the two points apart, because {m:sin(B)=sin(180deg-B)}.</li>
+      <li><b>The cosine rule.</b> Drop the perpendicular of height <em>h</em> from B to side <em>b</em>, and call its foot N. This picture has A acute. The rule also holds when A is obtuse.
+        <figure class="figure-lg">{fig:trig-triangles-cos-proof}<figcaption>Look at the dashed line <em>h</em>. It splits <em>b</em> into AN and NC.</figcaption></figure>
+        In triangle ABN, {m:AN=c cos(A)} and {m:h^2=c^2-AN^2}. So {m:NC=b-AN}. In triangle BNC, {m:a^2=h^2+NC^2}. Put in the first two results: {m:a^2=c^2-AN^2+(b-AN)^2}. Expand the bracket: {m:a^2=c^2-AN^2+b^2-2b*AN+AN^2}. The {m:AN^2} terms cancel: {m:a^2=b^2+c^2-2b*AN}. Put {m:AN=c cos(A)} back: {m:a^2=b^2+c^2-2bc cos(A)}.</li>
+      <li><b>The ambiguous case.</b> A circle of radius <em>a</em> round C can cut the line from A in two points, one point, or none. That is two triangles, one triangle, or none. It is the sine rule that cannot tell the two points apart, because the sine graph is a mirror image about {m:90deg}, so {m:sin(B)=sin(180deg-B)}.</li>
       <li><b>Bearings.</b> North lines at different points are parallel. The bearing from A to B and the bearing from B to A are the two ends of one line, so they differ by {m:180deg}.</li>
     </ul>
     <h2>Common traps</h2>
@@ -957,7 +970,7 @@
       <li>Rounding in the middle of a calculation. Keep the full value and round at the end.</li>
       <li>Giving only one angle from the sine rule when the question could have two, or giving a second angle that does not fit.</li>
       <li>Reading a bearing from the wrong point. The bearing of A from B is measured at B.</li>
-      <li>Using the cosine rule for an angle with the wrong side on the left. The side opposite the angle goes first.</li>
+      <li>Using the cosine rule for an angle with the wrong side subtracted. The side opposite the angle is the one you subtract.</li>
     </ul>
   </div>
 </section>
