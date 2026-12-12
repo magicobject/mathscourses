@@ -235,7 +235,7 @@ test('lesson 3: quartiles from a list, and interpolation for grouped data', () =
   expectHint(p90, n, ...fishTable.map((row, i) => total(fishTable.slice(0, i + 1).map(([, , f]) => f))));
   assert.ok(p90.wrongs.some((w) => Number(w.value) === (90 * n) / 100));
   const q1 = expectKey('lower quartile of the fish', sf(interpolate(fishTable, n / 4), 3));
-  expectWrong(q1, n / 4, 'the position'); expectWrong(q1, n / 4, 'the position, again');
+  expectWrong(q1, n / 4, 'the position'); expectWrong(q1, 35, 'the class end');
   const sixteenth = expectKey('estimate the 16th value', exact(interpolate([[0, 10, 14], [10, 20, 8]], 16)));
   expectWrong(sixteenth, 15, 'midpoint'); expectWrong(sixteenth, ((16 - 14) / 8) * 10, 'no boundary'); expectWrong(sixteenth, 10 + (16 / 8) * 10, 'no b');
   // The worked and faded examples.
