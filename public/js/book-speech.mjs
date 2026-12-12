@@ -94,6 +94,28 @@ const UNITS = [
   }],
 ];
 
+// A unit with no number before it is said in full after "in", "many", "pi", "per" or "nearest" (decision, 12 Dec 2026):
+// "in m?" is "in metres?", "how many km" is "how many kilometres", "per m squared" is "per metre squared", and
+// "g per cm cubed" is "grams per centimetre cubed". A one-letter unit (m, g, s, l) only counts when a stop, "squared",
+// "cubed", "per", "to", "or" or "and" follows, so "in m ways" and "in t seconds" stay algebra. "the cm is a unit" is
+// left alone: no word before it asks for a unit.
+const BARE_UNIT_NAMES = { ...UNIT_NAMES, s: ['second', 'seconds'], l: ['litre', 'litres'] };
+const BARE_UNIT = String.raw`(mm|cm|km|kg|ml|m|g|s|l)\b(?!['’])`;
+// "and" or "or" then a single letter is algebra: "in m and n".
+const ONE_LETTER_UNIT_ENDS = /^\s*(?:[.,;:?!)]|$|(?:squared|cubed|per|to)\b|(?:or|and)\b(?!\s+[A-Za-z]\b))/;
+const isBareUnit = (unit, after) => unit.length > 1 || ONE_LETTER_UNIT_ENDS.test(after);
+const sayBareUnit = (wordBefore, unit, form, match, offset, whole) => {
+  if (!isBareUnit(unit, whole.slice(offset + match.length))) return match;
+  return `${wordBefore}${BARE_UNIT_NAMES[unit][form]}`;
+};
+const BARE_UNITS = [
+  [new RegExp(String.raw`(?<![\w'’])${BARE_UNIT}(?=\s+per\s+(?:mm|cm|km|kg|ml|m|g|s|l)\b)`, 'g'), (match, unit) => BARE_UNIT_NAMES[unit][1]],
+  [new RegExp(String.raw`(\b(?:in|many|pi)\s+)${BARE_UNIT}`, 'g'), (match, before, unit, offset, whole) => sayBareUnit(before, unit, 1, match, offset, whole)],
+  [new RegExp(String.raw`(\b(?:per|nearest)\s+)${BARE_UNIT}`, 'g'), (match, before, unit, offset, whole) => sayBareUnit(before, unit, 0, match, offset, whole)],
+  // A second unit joined to one said in full: "in m or cm" is "in metres or centimetres", and "cm squared or m squared" too.
+  [new RegExp(String.raw`(\b(?:milli|centi|kilo)?(?:metre|gram|litre|second)s(?:\s+(?:squared|cubed))?\s+(?:or|and)\s+)${BARE_UNIT}`, 'g'), (match, before, unit, offset, whole) => sayBareUnit(before, unit, 1, match, offset, whole)],
+];
+
 const SMALL = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
   'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
@@ -209,6 +231,32 @@ export function sayLetterA(text) {
   });
 }
 
+// Names made of capital letters (points, lines, angles, shapes, vectors: VABCD, ABC, PQ) are said letter by letter
+// separated by spaces, with no pause, like "G C S E" (owner decision, 12 Dec 2026: commas blurred lists such as
+// "HH, HT, TH and TT"). Piper reads "VABCD" as a word, "vab'd". The letter A in
+// a name is "eigh", as everywhere. Capitals that are words, abbreviations said as words, and Roman numerals stay as
+// written; a Roman-looking name straight after "equals" is algebra ("P equals IV"). Initialisms (HCF, LCM) are spelled
+// the same way. "AP : PB" is a ratio of two names, "eigh P to P B".
+const SAID_AS_WORDS = new Set([
+  'NOT', 'IS', 'UP', 'ALL', 'ONE', 'LEFT', 'RIGHT', 'SAME', 'BEFORE', 'AFTER', 'FIRST', 'SHIFT', 'LENGTH', 'SQUARE',
+  'PERPENDICULAR', 'RADIUS', 'PERIMETER', 'PROBABILITY', 'AND', 'OR', 'NO', 'YES', 'ONLY', 'NEVER', 'ALWAYS', 'BOTH',
+  'EACH', 'EVERY', 'DOWN', 'MORE', 'LESS', 'NOW', 'THEN', 'NEXT', 'LAST', 'OK', 'VAT', 'PIN', 'SOH', 'CAH', 'TOA',
+  'SOHCAHTOA', 'PEMDAS', 'BIDMAS', 'BODMAS', 'EXP', 'DEG', 'RAD', 'GRAD', 'MW', 'CAST', 'ANS',
+]);
+const ROMAN_NUMERAL = /^X{0,3}(?:IX|IV|V?I{0,3})$/;
+const CAPITALS_NAME = /(?<![\w'’])[A-Z]{2,}(?![\w'’])/g;
+const NAMES_RATIO = /(?<![\w'’])([A-Z]{2,})(?: : |:)([A-Z]{2,})(?![\w'’])/g;
+
+export function sayLetterNames(text) {
+  return String(text)
+    .replace(NAMES_RATIO, '$1 to $2')
+    .replace(CAPITALS_NAME, (name, offset, whole) => {
+      if (SAID_AS_WORDS.has(name)) return name;
+      if (ROMAN_NUMERAL.test(name) && !/\bequals\s+$/.test(whole.slice(0, offset))) return name;
+      return [...name].map((letter) => (letter === 'A' ? LETTER_A : letter)).join(' ');
+    });
+}
+
 /**
  * Plain text in, text for a voice out. A "?" is kept as a "?": voices raise their
  * pitch for it, and saying the words "question mark" is never wanted.
@@ -237,7 +285,8 @@ export function toSpoken(text) {
   });
   out = ratiosToWords(coordinatesToWords(out));
   // The pronunciation table runs twice so a function inside a function, f(g(x)), is reached from the inside out.
-  for (const [pattern, say] of [...PRONOUNCE, ...PRONOUNCE, ...SYMBOLS, ...UNITS]) out = out.replace(pattern, say);
+  for (const [pattern, say] of [...PRONOUNCE, ...PRONOUNCE, ...SYMBOLS, ...UNITS, ...BARE_UNITS]) out = out.replace(pattern, say);
+  out = sayLetterNames(out);
   out = out.replace(/(?<=[A-Za-z)])-(?=\d)/g, ' minus '); // "3k-7", "x^2-4" and "(x+1)^2-5" are subtractions, not hyphens
   out = out
     .replace(/\bx0\b/g, 'x nought') // iteration: x0, x1, xn, x(n+1)

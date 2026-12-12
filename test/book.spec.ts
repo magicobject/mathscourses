@@ -1493,7 +1493,7 @@ test.describe('what the voice reads', () => {
     expect(spoken.midSentence).toBe('Find x. [two marks]');
     expect(spoken.part).toBe('Find z.');
     expect(spoken.numberBracket).toBe('Expand three times (x plus four).');
-    expect(spoken.letters).toBe('Find eigh. OA equals eigh and OB equals b. The side eigh along the bottom. On a plan, d equals eigh bee.');
+    expect(spoken.letters).toBe('Find eigh. O eigh equals eigh and O B equals b. The side eigh along the bottom. On a plan, d equals eigh bee.');
     expect(spoken.iteration).toBe('x nought equals four and x n plus one equals two x n minus one. Find x three.');
     expect(spoken.stdForm).toBe('Type it like three point two times ten to the power of minus five.');
     expect(spoken.brackets).toBe('x squared minus nine equals (x plus three) times (x minus three)');
