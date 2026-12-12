@@ -152,26 +152,26 @@ test('wording fixes from the whole-course review hold', () => {
   expect(text('exp-modelling')).not.toContain('Find the gradient function of');
 });
 
-test('the rationalising exam question is 14 over 3 minus root 2, its key is 6 + 2 root 2, and every slip matches its message', () => {
-  const q = /<div class="q"[^>]*data-answers="([^"]*)"[^>]*>\s*<p class="qtext">\[3 marks\] Write \{m:frac\(14, 3-sqrt\(2\)\)\}[\s\S]*?<ul class="wrong">([\s\S]*?)<\/ul>/.exec(source('indices-surds'));
+test('the rationalising exam question is 46 over 5 minus root 2, its key is 10 + 2 root 2, and every slip matches its message', () => {
+  const q = /<div class="q"[^>]*data-answers="([^"]*)"[^>]*>\s*<p class="qtext">\[3 marks\] Write \{m:frac\(46, 5-sqrt\(2\)\)\}[\s\S]*?<ul class="wrong">([\s\S]*?)<\/ul>/.exec(source('indices-surds'));
   expect(q, 'the question is on the page').not.toBeNull();
-  // read a typed form such as 2(3+sqrt(2)), (42+14sqrt2)/7 or 6+&radic;8 as a number
+  // read a typed form such as 2(5+sqrt(2)), (230+46sqrt2)/23 or 10+&radic;8 as a number
   const value = (e: string) => {
     const t = e.replace(/\s+/g, '').replace(/&radic;/g, 'sqrt').replace(/sqrt(?:\((\d+)\)|(\d+))/g, (_m, n, k) => `*${Math.sqrt(Number(n ?? k))}`)
       .replace(/\+\*/g, '+').replace(/-\*/g, '-').replace(/\(\*/g, '(').replace(/(\d|\))\(/g, '$1*(').replace(/\*\*/g, '*');
     try { return Function(`"use strict"; return (${t})`)() as number; } catch { throw new Error(`cannot read "${e}" (${t})`); }
   };
-  const right = 14 / (3 - Math.SQRT2);
-  expect(right).toBeCloseTo(6 + 2 * Math.SQRT2, 12);
+  const right = 46 / (5 - Math.SQRT2);
+  expect(right).toBeCloseTo(10 + 2 * Math.SQRT2, 12);
   for (const a of q![1].split(';')) expect(value(a), a).toBeCloseTo(right, 9);
   const slips = [...q![2].matchAll(/<li data-if="([^"]*)">([\s\S]*?)<\/li>/g)].map((m) => ({ forms: m[1].replace(/&radic;/g, 'sqrt').split(';'), msg: m[2] }));
   expect(slips.length).toBe(6);
   const kinds: { name: RegExp; equal: boolean; want?: number }[] = [
-    { name: /^That is the right number, but divide the numerator and the denominator by 7/, equal: true },
-    { name: /conjugate has the opposite sign/, equal: false, want: 14 / (3 + Math.SQRT2) },
+    { name: /^That is the right number, but divide the numerator and the denominator by 23/, equal: true },
+    { name: /conjugate has the opposite sign/, equal: false, want: 46 / (5 + Math.SQRT2) },
     { name: /but the question asks for the form[\s\S]*Expand the bracket/, equal: true },
-    { name: /^That is the right number\. Divide 14 by 7 first/, equal: true },
-    { name: /^You left out the 14/, equal: false, want: right / 2 },
+    { name: /^That is the right number\. Divide 46 by 23 first/, equal: true },
+    { name: /^You left out the 46/, equal: false, want: right / 2 },
     { name: /not fully simplified[\s\S]*sqrt\(8\)=2sqrt\(2\)/, equal: true },
   ];
   slips.forEach((slip, i) => {

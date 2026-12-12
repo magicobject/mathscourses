@@ -57,15 +57,15 @@ const EXPECTED: [string, (x: number) => number][] = [
   ['Factorise {m:x^3-3x^2-4x+12} completely', (x) => x ** 3 - 3 * x ** 2 - 4 * x + 12],
   ['Now take {m:a=1}, so {m:f(x)=2x^3+x^2-7x-6}. Factorise', (x) => 2 * x ** 3 + x ** 2 - 7 * x - 6],
   // flip it: building from the roots
-  ['roots 1, 2 and 3. Write it in expanded form', (x) => (x - 1) * (x - 2) * (x - 3)],
+  ['roots 1, 3 and 4. Write it in expanded form', (x) => (x - 1) * (x - 3) * (x - 4)],
   ['roots {m:-1}, 1 and 4. Write it in expanded form', (x) => (x + 1) * (x - 1) * (x - 4)],
   ['roots 0, 2 and {m:-5}. Write it in expanded form', (x) => x * (x - 2) * (x + 5)],
-  ['repeated root at {m:x=1} and a root at {m:x=-2}', (x) => (x - 1) ** 2 * (x + 2)],
+  ['repeated root at {m:x=-1} and a root at {m:x=3}', (x) => (x + 1) ** 2 * (x - 3)],
   // mixed review and exam style
   ['Expand and simplify {m:(x+1)(x-4)(x+3)}', (x) => (x + 1) * (x - 4) * (x + 3)],
   ['Divide {m:2x^3+x^2-8x-4} by {m:(x+2)}', (x) => (2 * x ** 3 + x ** 2 - 8 * x - 4) / (x + 2)],
   ['Find the quotient when {m:x^3-2x^2+3} is divided by {m:(x+1)}', (x) => (x ** 3 - 2 * x * x + 3) / (x + 1)],
-  ['crosses the x-axis at {m:x=-2}, {m:x=1} and {m:x=3}. It crosses the y-axis at {m:(0, -12)}', (x) => -2 * (x + 2) * (x - 1) * (x - 3)],
+  ['crosses the x-axis at {m:x=-1}, {m:x=2} and {m:x=4}. It crosses the y-axis at {m:(0, -16)}', (x) => -2 * (x + 1) * (x - 2) * (x - 4)],
 ];
 
 test('the typed answer of every polynomial question equals the polynomial the question describes', () => {
@@ -83,10 +83,10 @@ test('the typed answer of every polynomial question equals the polynomial the qu
 
 // ---- the integer solutions of each "solve" question, found by trying every whole number ----
 const SOLVE: [string, (x: number) => number][] = [
-  ['Find the whole numbers p from {m:-3} to 3', (x) => x ** 3 - 2 * x ** 2 - 5 * x + 6],
+  ['Find the whole numbers p from {m:-3} to 3', (x) => x ** 3 - 2 * x ** 2 - 9 * x + 18],
   ['Solve {m:x^3+x^2-14x-24=0}', (x) => x ** 3 + x * x - 14 * x - 24],
   ['Solve {m:x^3-5x^2+8x-4=0}', (x) => x ** 3 - 5 * x ** 2 + 8 * x - 4],
-  ['Solve the quartic equation {m:x^4+x^3-7x^2-x+6=0}', (x) => x ** 4 + x ** 3 - 7 * x ** 2 - x + 6],
+  ['Solve the quartic equation {m:x^4+2x^3-13x^2-14x+24=0}', (x) => x ** 4 + 2 * x ** 3 - 13 * x ** 2 - 14 * x + 24],
   ['Solve {m:x^3-4x^2-11x+30=0}', (x) => x ** 3 - 4 * x ** 2 - 11 * x + 30],
   ['Given that {m:(x-3)} is a factor of {m:f(x)}, solve', (x) => x ** 3 + 4 * x ** 2 - 11 * x - 30],
   ['Show that {m:(x+2)} is a factor of {m:f(x)}. Hence solve', (x) => x ** 3 - 5 * x ** 2 - 2 * x + 24],
@@ -140,10 +140,10 @@ test('the unknown coefficient in every factor question makes the bracket a facto
 });
 
 test('the two-unknown questions have a and b that make both given brackets factors', () => {
-  const one = find('{m:(x-1)} and {m:(x+2)} are factors of {m:x^3+ax^2+bx-6}');
+  const one = find('{m:(x-1)} and {m:(x-3)} are factors of {m:x^3+ax^2+bx-3}');
   const [a1, b1] = one.answers[0].replace(/[()]/g, '').split(',').map(Number);
-  const f1 = (x: number) => x ** 3 + a1 * x * x + b1 * x - 6;
-  expect([f1(1), f1(-2)]).toEqual([0, 0]);
+  const f1 = (x: number) => x ** 3 + a1 * x * x + b1 * x - 3;
+  expect([f1(1), f1(3)]).toEqual([0, 0]);
   const two = find('{m:(x-2)} and {m:(x+3)} are both factors of {m:x^3+ax^2+bx+12}');
   const [a2, b2] = two.answers[0].replace(/[()]/g, '').split(',').map(Number);
   const f2 = (x: number) => x ** 3 + a2 * x * x + b2 * x + 12;
@@ -159,11 +159,11 @@ test('every remainder, value and discriminant on the page is right', () => {
   expect(Number(find('Work out {m:2x^3-x+4} when {m:x=-2}').answers[0])).toBe(2 * -8 + 2 + 4);
   expect(Number(find('Work out {m:f(-frac(1, 2))}').answers[0])).toBeCloseTo(2 * (-1 / 8) - 1 / 4 + 7 / 2 - 3, 12);
   const disc = (a: number, b: number) => a * a - 4 * b;
-  expect(Number(find('Find the value of its discriminant').answers[0])).toBe(disc(2, 3));
+  expect(Number(find('find the value of the discriminant of the quotient').answers[0])).toBe(disc(2, 3));
   expect(find('How many different real solutions does {m:x^3-x^2-x-2=0} have').answers).toEqual(['1']);
   expect(disc(1, 1)).toBeLessThan(0); // x^2 + x + 1, the quadratic left after dividing by (x - 2)
   expect(Number(find('Find the coefficient of {m:x^2}').answers[0])).toBe(-3); // (x-1)^3 = x^3 - 3x^2 + 3x - 1
-  expect(Number(find('passes through the point {m:(0, 12)}').answers[0])).toBe(12 / ((0 + 1) * (0 - 2) * (0 - 3)));
+  expect(Number(find('passes through the point {m:(0, 30)}').answers[0])).toBe(30 / ((0 + 2) * (0 - 1) * (0 - 5)));
 });
 
 // ---- no wrong-answer message is attached to a value that is also a right answer ----
