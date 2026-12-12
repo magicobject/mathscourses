@@ -174,8 +174,8 @@ test('the Higher sections and the Higher questions carry the Higher chip, and th
 test('a Foundation section does not point at the Higher sections that the Foundation print book cuts', () => {
   const foundationText = html.slice(NEW_SECTIONS_START, HIGHER_START);
   assert.ok(!/\b(?:next|following) sections?\b|\bsection below\b/i.test(foundationText));
-  const flipAddition = /The same idea runs backwards for recurring decimals\.[^\r\n]*/.exec(html)[0];
-  assert.match(flipAddition, /<span data-tier="H">Higher: the algebra for that is near the end of this page\.<\/span>/);
+  const flipAddition = /Some decimals never stop: their digits repeat for ever[^\r\n]*/.exec(html)[0];
+  assert.match(flipAddition, /<span data-tier="H">Higher: the method is near the end of this page\.<\/span>/);
 });
 
 test('every recurring decimal on the page is a picture-role span with spoken words, and the dot is a combining dot', () => {
@@ -219,10 +219,11 @@ test('every faded gap on the new sections is a typed-gap span with its answer, a
   assert.equal(fadedBoxes.length, 5);
   const gapsOf = (box) => [...box.matchAll(/<span class="blank" data-answers="([^"]*)">___<\/span>/g)].map((m) => m[1]);
   for (const box of fadedBoxes) assert.ok(!box.replace(/<span class="blank"[^>]*>___<\/span>/g, '').includes('___'));
-  assert.deepEqual(fadedBoxes.map(gapsOf), [['2', '36'], ['3', '8', '2'], ['27', '3', '11'], ['900', '375', '5', '12'], ['45', '2']]);
-  // the numbers in the gaps, recomputed: 0.2727... = 27/99 = 3/11, 0.41666... = 375/900 = 5/12, 0.4999... = 45/90 = 1/2, 9/24 = 3/8
-  assert.deepEqual(algebraFraction('', '27'), { numerator: 27n, denominator: 99n });
-  assert.ok(new Fraction(27n, 99n).equals(new Fraction(3n, 11n)) && new Fraction(375n, 900n).equals(new Fraction(5n, 12n)));
+  assert.deepEqual(fadedBoxes.map(gapsOf), [['2', '36'], ['3', '8', '2'], ['45', '5', '11'], ['900', '825', '11', '12'], ['45', '2']]);
+  // the numbers in the gaps, recomputed: 0.4545... = 45/99 = 5/11, 0.91666... = 825/900 = 11/12, 0.4999... = 45/90 = 1/2, 9/24 = 3/8
+  assert.deepEqual(algebraFraction('', '45'), { numerator: 45n, denominator: 99n });
+  assert.deepEqual(algebraFraction('91', '6'), { numerator: 825n, denominator: 900n });
+  assert.ok(new Fraction(45n, 99n).equals(new Fraction(5n, 11n)) && new Fraction(825n, 900n).equals(new Fraction(11n, 12n)));
   assert.deepEqual(algebraFraction('4', '9'), { numerator: 45n, denominator: 90n });
   assert.ok(new Fraction(9n, 24n).equals(new Fraction(3n, 8n)) && new Fraction(9n, 24n).isTerminating());
   assert.equal(new Fraction(4n, 11n).truncated(6), '0.363636');
@@ -238,24 +239,24 @@ test('fractions to decimals: keys and slips are recomputed by long division', ()
   question = findQuestion('Write 7/80 as a decimal.');
   assert.deepEqual(answerTokens(question), [new Fraction(7n, 80n).truncated(4)]);
   assert.deepEqual(sorted(slipTokens(question)), sorted([new Fraction(7n, 8n).truncated(3), new Fraction(80n, 7n).rounded(2), new Fraction(80n, 7n).rounded(3)]));
-  // 0.272727: first six places of the block "27"; 0.277777 reads only the 7 as recurring; shorter answers have the wrong number of places
-  question = findQuestion('has a dot over the 2 and a dot over the 7');
+  // 0.545454: first six places of the block "54"; 0.544444 reads only the 4 as recurring; shorter answers have the wrong number of places
+  question = findQuestion('has a dot over the 5 and a dot over the 4');
   const [notation] = notationsIn(question);
-  assert.deepEqual(notation, { preDigits: '', cycleDigits: '27' });
-  assert.deepEqual(answerTokens(question), [recurringValue('', '27').truncated(6)]);
-  assert.deepEqual(sorted(slipTokens(question)), sorted([recurringValue('2', '7').truncated(6), ...[4, 5, 7].map((places) => recurringValue('', '27').truncated(places))]));
+  assert.deepEqual(notation, { preDigits: '', cycleDigits: '54' });
+  assert.deepEqual(answerTokens(question), [recurringValue('', '54').truncated(6)]);
+  assert.deepEqual(sorted(slipTokens(question)), sorted([recurringValue('5', '4').truncated(6), ...[4, 5, 7].map((places) => recurringValue('', '54').truncated(places))]));
   // 0.16666: the 1 does not repeat
   question = findQuestion('has a dot over the 6 only');
   assert.deepEqual(notationsIn(question)[0], { preDigits: '1', cycleDigits: '6' });
   assert.deepEqual(answerTokens(question), [recurringValue('1', '6').truncated(5)]);
   assert.deepEqual(sorted(slipTokens(question)), sorted([recurringValue('', '16').truncated(5), recurringValue('1', '6').rounded(5), recurringValue('1', '6').truncated(4), recurringValue('1', '6').truncated(6)]));
-  // 5/6 to 3 d.p.
-  question = findQuestion('Write 5/6 as a decimal, correct to 3 decimal places.');
-  const fiveSixths = new Fraction(5n, 6n);
-  assert.deepEqual(answerTokens(question), [fiveSixths.rounded(3)]);
-  assert.deepEqual(sorted(slipTokens(question)), sorted([fiveSixths.rounded(2), '0.834', fiveSixths.truncated(4), fiveSixths.rounded(1)]));
-  assert.equal(fiveSixths.rounded(3), '0.833');
-  assert.notEqual(fiveSixths.rounded(3), '0.834');
+  // 7/12 to 3 d.p.
+  question = findQuestion('Write 7/12 as a decimal, correct to 3 decimal places.');
+  const sevenTwelfths = new Fraction(7n, 12n);
+  assert.deepEqual(answerTokens(question), [sevenTwelfths.rounded(3)]);
+  assert.deepEqual(sorted(slipTokens(question)), sorted([sevenTwelfths.rounded(2), '0.584', sevenTwelfths.truncated(4), sevenTwelfths.rounded(1)]));
+  assert.equal(sevenTwelfths.rounded(3), '0.583');
+  assert.notEqual(sevenTwelfths.rounded(3), '0.584');
   // 30th digit of 3/11
   question = findQuestion('What is the 30th digit after the decimal point?');
   const threeElevenths = new Fraction(3n, 11n);
@@ -282,24 +283,24 @@ test('which decimals stop: the multiple-choice options and the keys follow the p
       assert.equal(options.filter((option) => option[1] === 'correct').length, 1);
     }
   }
-  // the unsimplified fraction 6/15 is the trap: its denominator has a 3, but the fraction is 2/5
-  assert.ok(new Fraction(6n, 15n).isTerminating() && !new Fraction(7n, 15n).isTerminating());
-  // the prime factor that stops 7/12 terminating
-  let question = findQuestion('Which prime factor of 12 is the reason?');
+  // the unsimplified fraction 9/30 is the trap: its denominator has a 3, but the fraction is 3/10
+  assert.ok(new Fraction(9n, 30n).isTerminating() && !new Fraction(7n, 15n).isTerminating() && !new Fraction(5n, 22n).isTerminating());
+  // the prime factor that stops 5/18 terminating
+  let question = findQuestion('Which prime factor of 18 is the reason?');
   const primeFactors = (n) => { const found = []; for (let p = 2; n > 1; p++) while (n % p === 0) { found.push(p); n /= p; } return found; };
-  const blockers = [...new Set(primeFactors(12))].filter((p) => p !== 2 && p !== 5);
+  const blockers = [...new Set(primeFactors(18))].filter((p) => p !== 2 && p !== 5);
   assert.deepEqual(blockers, [3]);
   assert.deepEqual(answerTokens(question), blockers.map(String));
-  assert.deepEqual(sorted(slipTokens(question)), sorted(['2', '12', '6', '4']));
-  assert.ok(![2, 12, 6].every((slip) => blockers.includes(slip)) && ![12, 6].some((slip) => primeFactors(slip).length === 1));
-  // n/12 for n = 1 to 12: exactly the multiples of 3 terminate
-  question = findQuestion('Exactly four of them give a terminating decimal');
-  const stopping = Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => new Fraction(BigInt(n), 12n).isTerminating());
-  assert.deepEqual(stopping, [3, 6, 9, 12]);
-  assert.deepEqual(answerTokens(question), ['3']);
-  assert.ok(stopping.every((n) => n % 3 === 0));
-  assert.ok(![2, 4].some((n) => stopping.includes(n)) && stopping.filter((n) => n % 6 === 0).length < 4);
-  assert.deepEqual(sorted(slipTokens(question)), sorted(['2', '4', '6']));
+  assert.deepEqual(sorted(slipTokens(question)), sorted(['2', '18', '9', '6']));
+  assert.ok(![2, 18, 9, 6].every((slip) => blockers.includes(slip)) && ![18, 9, 6].some((slip) => primeFactors(slip).length === 1));
+  // n/14 for n = 1 to 14: exactly the multiples of 7 terminate
+  question = findQuestion('Exactly two of them give a terminating decimal');
+  const stopping = Array.from({ length: 14 }, (_, i) => i + 1).filter((n) => new Fraction(BigInt(n), 14n).isTerminating());
+  assert.deepEqual(stopping, [7, 14]);
+  assert.deepEqual(answerTokens(question), ['7']);
+  assert.ok(stopping.every((n) => n % 7 === 0));
+  assert.ok(![2].some((n) => stopping.includes(n)) && stopping.filter((n) => n % 14 === 0).length < 2);
+  assert.deepEqual(sorted(slipTokens(question)), sorted(['2', '14']));
   // decimals
   const fourFifteenths = new Fraction(4n, 15n);
   question = findQuestion('Write 4/15 as a decimal, correct to 4 decimal places.');
@@ -350,30 +351,31 @@ test('single and multi-digit blocks: keys come from the notation, and every slip
 });
 
 test('mixed recurring decimals: keys and slips, including all-digits-recur, stopping, wrong subtraction and unsimplified', () => {
-  // 0.8333...: 16/99-type slip is 83/99 (the 8 does not recur), 83/90 and 8/9 come from subtracting the wrong pair
-  let { value } = checkKeyAndSlips('Write 0.83 as a fraction', [...allRecurSlip('83'), ...stoppingSlip('83'), ...unsimplifiedSlip(75n, 90n), ...overSlip(83n, 90n), ...overSlip(8n, 9n)]);
-  assert.equal(value.toString(), '5/6');
+  // 0.4666...: 16/99-type slip is 46/99 (the 4 does not recur), 46/90 and 4/9 come from subtracting the wrong pair
+  let { value } = checkKeyAndSlips('Write 0.46 as a fraction', [...allRecurSlip('46'), ...stoppingSlip('46'), ...unsimplifiedSlip(42n, 90n), ...unsimplifiedSlip(21n, 45n), ...overSlip(46n, 90n), ...overSlip(4n, 9n)]);
+  assert.equal(value.toString(), '7/15');
   checkKeyAndSlips('Write 0.36 as a fraction', [...allRecurSlip('36'), ...stoppingSlip('36'), ...unsimplifiedSlip(33n, 90n), ...overSlip(3n, 9n), ...overSlip(33n, 99n)]);
   checkKeyAndSlips('Write 0.345 as a fraction', [...allRecurSlip('345'), ...stoppingSlip('345'), ...overSlip(311n, 999n), ...overSlip(345n, 900n)]);
   checkKeyAndSlips('Write 0.318 as a fraction', [...allRecurSlip('318'), ...stoppingSlip('318'), ...unsimplifiedSlip(315n, 990n), ...overSlip(315n, 999n)]);
-  // the slip 8/9 is exactly "0.8 recurring": the 3 was ignored
-  assert.ok(recurringValue('', '8').equals(new Fraction(8n, 9n)));
-  assert.ok(allRecurSlip('83').every((form) => form === '83/99'));
+  // the slip 4/9 is exactly "0.4 recurring": the 6 was ignored
+  assert.ok(recurringValue('', '4').equals(new Fraction(4n, 9n)));
+  assert.ok(allRecurSlip('46').every((form) => form === '46/99'));
   // 16/99 for 0.1666... is the same slip, and the right answer is 1/6 (the worked example)
   assert.ok(recurringValue('1', '6').equals(new Fraction(1n, 6n)));
   assert.ok(!recurringValue('', '16').equals(recurringValue('1', '6')));
   assert.deepEqual(formsOf(15n, 90n), ['15/90', '1/6']);
   assert.ok(new Fraction(15n, 90n).equals(recurringValue('1', '6')));
   assert.ok(html.includes('{frac:15/90} = {frac:1/6}'));
-  // faded worked example: 0.41666... = 375/900 = 5/12
+  // worked example 0.41666... = 5/12, and the faded worked example 0.91666... = 825/900 = 11/12
   assert.ok(recurringValue('41', '6').equals(new Fraction(5n, 12n)));
-  assert.deepEqual(algebraFraction('41', '6'), { numerator: 375n, denominator: 900n });
-  // 100x - 10x for x = 0.8333...
-  const x = recurringValue('8', '3');
-  const hundredMinusTen = findQuestion('Work out 100x - 10x');
+  assert.ok(recurringValue('91', '6').equals(new Fraction(11n, 12n)));
+  assert.deepEqual(algebraFraction('91', '6'), { numerator: 825n, denominator: 900n });
+  // 100x - 10x for x = 0.7333...
+  const x = recurringValue('7', '3');
+  const hundredMinusTen = findQuestion('x = 0.73. Work out 100x - 10x');
   assert.deepEqual(answerTokens(hundredMinusTen), [whole(100).times(x).minus(whole(10).times(x)).toString()]);
-  assert.deepEqual(sorted(slipTokens(hundredMinusTen)), sorted([whole(100).times(x).minus(x).rounded(1), '83', whole(100).times(x).truncated(3), whole(100).times(x).truncated(2)].map((form) => form.replace(/\.0$/, ''))));
-  assert.equal(whole(100).times(x).minus(x).rounded(1), '82.5');
+  assert.deepEqual(sorted(slipTokens(hundredMinusTen)), sorted([whole(100).times(x).minus(x).rounded(1), '73', whole(100).times(x).truncated(3), whole(100).times(x).truncated(2)].map((form) => form.replace(/\.0$/, ''))));
+  assert.equal(whole(100).times(x).minus(x).rounded(1), '72.6');
   // which subtraction cancels the tails for 0.3181818...?
   const choice = findQuestion('Which subtraction makes the repeating tails cancel exactly?');
   const choiceValue = keyOf(choice);
@@ -390,10 +392,13 @@ test('mixed recurring decimals: keys and slips, including all-digits-recur, stop
 test('0.999...: the proof, the mixed recurring-9 fraction, and the recurring sum are recomputed', () => {
   // x = 0.999...: 10x - x = 9, so 9x = 9 and x = 1 (the geometric series 9/10 + 9/100 + ... = 1)
   assert.ok(recurringValue('', '9').equals(whole(1)));
-  const tenMinusOne = findQuestion('Work out 10x - x');
-  assert.deepEqual(answerTokens(tenMinusOne), [whole(10).times(recurringValue('', '9')).minus(recurringValue('', '9')).toString()]);
-  assert.equal(answerTokens(tenMinusOne)[0], '9');
-  for (const slip of slipTokens(tenMinusOne)) assert.ok(/^9\.9+$|^0\.9+$/.test(slip), slip);
+  // x = 0.5999... = 0.6: 100x - 10x = 59.999... - 5.999... = 54
+  const nines = recurringValue('5', '9');
+  assert.ok(nines.equals(new Fraction(3n, 5n)));
+  const hundredMinusTenNines = findQuestion('x = 0.59. Work out 100x - 10x');
+  assert.deepEqual(answerTokens(hundredMinusTenNines), [whole(100).times(nines).minus(whole(10).times(nines)).toString()]);
+  assert.equal(answerTokens(hundredMinusTenNines)[0], '54');
+  for (const slip of slipTokens(hundredMinusTenNines)) assert.ok(/^59\.9+$/.test(slip) || slip === whole(100).times(nines).minus(nines).rounded(1), slip);
   // 0.2999... = 0.3
   const { value } = checkKeyAndSlips('Write 0.29 as a fraction', [...allRecurSlip('29'), ...stoppingSlip('29'), ...unsimplifiedSlip(27n, 90n), ...overSlip(29n, 90n), '0.3']);
   assert.equal(value.toString(), '3/10');
