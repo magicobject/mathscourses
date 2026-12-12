@@ -98,7 +98,9 @@ test.describe('the normal mean testing page marks answers as it promises', () =>
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
-    // a table user rounds z to -1.43 and gets 0.0764: also right
+    // a table user rounds z to -1.43 and gets 0.0764: also right (on a fresh load, as a right blank locks)
+    await page.reload();
+    await blanks.nth(0).fill('0.3');
     await blanks.nth(1).fill('0.0764');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);

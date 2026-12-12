@@ -158,7 +158,7 @@ test.describe('the figures and the notation are drawn', () => {
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
     await expect(page).toHaveURL(/#s-1-the-spread-of-a-binomial-distribution$/);
     await expect(page.locator('#s-1-the-spread-of-a-binomial-distribution')).toBeVisible();
-    await page.locator('a[href="#s-why-it-works"]').click();
+    await page.locator('a[href="#s-why-it-works"]:not(.toc a)').click(); // the in-text link, not the closed "On this page" list's copy
     await expect(page.locator('#s-why-it-works')).toBeVisible();
   });
 
