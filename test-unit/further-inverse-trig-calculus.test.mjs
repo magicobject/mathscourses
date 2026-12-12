@@ -371,9 +371,9 @@ test('the typed questions that do not follow a pattern are checked one by one', 
   const names = remaining.map((question) => readableText(question));
   const cosOfAngle = find('sin(y)=frac(3, 5)');
   assert.ok(close(Math.sqrt(1 - (3 / 5) ** 2), keyNumber(cosOfAngle.keys[0])));
-  // f'(x) = 1/(16+x^2), f(0) = 0, so f(4) is the integral from 0 to 4
-  const firstFlip = find("{m:f'(x)=frac(1, 16+x^2)} and {m:f(0)=0}");
-  assert.equal(roundTo3(simpson(asFunction('frac(1, 16+x^2)'), 0, 4)), Number(firstFlip.keys[0]));
+  // f'(x) = 1/(64+x^2), f(0) = 0, so f(8) is the integral from 0 to 8
+  const firstFlip = find("{m:f'(x)=frac(1, 64+x^2)} and {m:f(0)=0}");
+  assert.equal(roundTo3(simpson(asFunction('frac(1, 64+x^2)'), 0, 8)), Number(firstFlip.keys[0]));
   // f'(x) = 6/sqrt(1-36x^2), f(0) = 0, so f(1/12) is the integral from 0 to 1/12, and it is pi/k
   const secondFlip = find("{m:f'(x)=frac(6, sqrt(1-36x^2))} and {m:f(0)=0}");
   assert.ok(close(Math.PI / simpson(asFunction('frac(6, sqrt(1-36x^2))'), 0, 1 / 12), Number(secondFlip.keys[0]), 1e-4));
@@ -507,7 +507,7 @@ const NUMERIC_SLIPS = [
   ['{m:int(0, 3sqrt(3))frac(1, 9+x^2)dx} equals', '3', () => Math.PI / Math.atan(Math.sqrt(3))],
   ['{m:int(0, frac(1, 8))frac(1, sqrt(1-16x^2))dx}', '6', () => Math.PI / Math.asin(0.5)],
   ['{m:y=frac(1, 5)arctan(frac(x, 5))}', '1/5', () => derivativeAt(asFunction('arctan(frac(x, 5))'), 0)],
-  ['{m:f\'(x)=frac(1, 16+x^2)}', '0.785', () => Math.atan(1)],
+  ['{m:f\'(x)=frac(1, 64+x^2)}', '0.785', () => Math.atan(1)],
   ['{m:y=arctan(frac(1, x))}', '1/5', () => 1 / 5],
   ['{m:y=arctan(x^4)}', '4', () => 4],
   ['{m:y=arcsin(4x)}', '5/4', () => 1 / (4 / 5)],

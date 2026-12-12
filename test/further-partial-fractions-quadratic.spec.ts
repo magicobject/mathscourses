@@ -26,7 +26,7 @@ async function answer(page: Page, question: ReturnType<Page['locator']>, typed: 
 
 // Each of these keys is used by exactly one question on the page (the unit test checks every key and slip).
 const VALUE_AT_ONE = '.q[data-answers="9/5"]'; // put x = 1 into the left side of an identity; 18/5 forgets a bracket
-const LN_TWO = '.q[data-answers="1.609"]'; // a definite integral to 3 decimal places; 0.805 halves it by mistake
+const LN_FIVE = '.q[data-answers="1.609"]'; // a definite integral to 3 decimal places; 0.805 halves it by mistake
 const AREA_WITH_LN = '.q[data-answers="2.773"]'; // the integral of 4/(x+1) from 1 to 3; 4.394 puts the limits into the wrong place
 const RIGHT_CONSTANTS_CHOICE = '.q[data-type="mc"]';
 
@@ -47,7 +47,7 @@ test.describe('the Partial fractions with a quadratic factor page marks answers 
   });
 
   test('a decimal answer to 3 decimal places is marked, and the halved slip gets its own message', async ({ page }) => {
-    const q = page.locator(LN_TWO);
+    const q = page.locator(LN_FIVE);
     await expect(q).toHaveCount(1);
     await answer(page, q, '0.805');
     await expect(q).not.toHaveClass(/q-correct/);

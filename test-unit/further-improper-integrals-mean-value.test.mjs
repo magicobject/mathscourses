@@ -171,7 +171,7 @@ const CHECKS = [
   { find: ['{m:int(1, infinity) x^(-n) dx=frac(1, 3)}'], value: () => [2, 3, 4, 5].find((n) => close(integrate((x) => x ** -n, 1, Infinity), 1 / 3)), slips: [3] },
   { find: ['mean value of {m:2x+1} over'], value: () => [2, 4, 8, 9].find((b) => close(integrate((x) => 2 * x + 1, 0, b) / b, 9)), slips: [4] },
   // ---- mixed review ----
-  { find: ['Find {m:int(2, infinity) frac(1, (x-1)^2) dx}'], value: () => integrate((x) => (x - 1) ** -2, 2, Infinity), slips: [1 / 2] },
+  { find: ['Find {m:int(1, infinity) frac(6, (x+2)^2) dx}'], value: () => integrate((x) => 6 * (x + 2) ** -2, 1, Infinity), slips: [6 / 1] },
   { find: ['Find {m:int(0, infinity) e^(-x/2) dx}'], value: () => integrate((x) => Math.exp(-x / 2), 0, Infinity), slips: [1 / 2] },
   { find: ['Find {m:int(0, 16) x^(-3/4) dx}'], value: () => integrate((x) => x ** -0.75, 0, 16), slips: [16 ** 0.25] },
   { find: ['mean value of {m:x^2} over {m:1<=x<=4}'], value: () => integrate((x) => x * x, 1, 4) / 3, slips: [integrate((x) => x * x, 1, 4)] },
@@ -183,7 +183,7 @@ const CHECKS = [
   // ---- exam style ----
   { find: ['Hence find {m:int(0, infinity) (x+1) e^(-x) dx}'], value: () => integrate((x) => (x + 1) * Math.exp(-x), 0, Infinity), slips: [2 - 2] },
   { find: ['Hence find {m:int(1, infinity) (x+1) e^(-x) dx}'], decimalPlaces: 3, value: () => integrate((x) => (x + 1) * Math.exp(-x), 1, Infinity), slips: [roundTo(integrate((x) => (x + 1) * Math.exp(-x), 0, 1), 3)] },
-  { find: ['Find {m:int(0, 1) (x^(-2/3)+x^(-1/4)) dx}'], value: () => integrate((x) => x ** (-2 / 3) + x ** (-1 / 4), 0, 1), slips: [4 / 3] },
+  { find: ['Find {m:int(0, 1) (x^(-3/7)+x^(-1/6)) dx}'], value: () => integrate((x) => x ** (-3 / 7) + x ** (-1 / 6), 0, 1), slips: [6 / 5] },
   { find: ['Find the mean value of {m:e^(2x)} over'], decimalPlaces: 3, value: () => integrate((x) => Math.exp(2 * x), 0, ln(2)) / ln(2), slips: [1.5] },
   { find: ['does {m:e^(2x)} equal its mean value'], decimalPlaces: 3, value: () => ln(integrate((x) => Math.exp(2 * x), 0, ln(2)) / ln(2)) / 2, slips: [roundTo(ln(integrate((x) => Math.exp(2 * x), 0, ln(2)) / ln(2)), 3)] },
   { find: ['Work out the mean value in part (c)'], decimalPlaces: 3, value: () => integrate((x) => ln(x), 1, e ** 2) / (e ** 2 - 1), slips: [roundTo(integrate((x) => ln(x), 1, e ** 2) / e ** 2, 3)] },

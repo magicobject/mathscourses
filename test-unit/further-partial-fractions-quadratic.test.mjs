@@ -402,8 +402,8 @@ test('the counting, logarithm and flip-it questions have the right keys', () => 
   assert.ok(close(key('Put {m:x=1} into the left side'), value('frac(3x^2+4x+11, (x+1)(x^2+4))', { x: 1 })));
   // flip it
   const combined = (x) => value('frac(3, x-2)+frac(2x+1, x^2+5)', { x }) * (x - 2) * (x * x + 5);
-  const combinedTop = (x) => 5 * x * x - 3 * x + key('Find {m:c}');
-  for (const x of SAMPLE_X) assert.ok(close(combined(x), combinedTop(x)), 'the combined top is 5x^2-3x+c');
+  const combinedTop = (x) => 5 * x * x - 3 * x + key('What is the number term of {m:N(x)}');
+  for (const x of SAMPLE_X) assert.ok(close(combined(x), combinedTop(x)), 'the combined top is 5x^2-3x plus the number term');
   const k6 = key('frac(d, dx)(3 arctan'); // d/dx 3 arctan(x/2) = k/(x^2+4)
   for (const x of SAMPLE_X) assert.ok(close(derivative('3 arctan(frac(x, 2))', x), value('frac(k, x^2+4)', { k: k6, x }), 1e-6));
   const k10 = key('frac(d, dx)(5 ln'); // d/dx 5 ln(x^2+1) = k x/(x^2+1)
@@ -469,7 +469,7 @@ slip(['frac(4x, x^2+9)'], () => [['4', 4, 'did not halve'], ['8', 4 * 2, 'double
 slip(['frac(5, x^2+1) dx=k arctan x'], () => [['5/2', 5 / 2, 'halved the 5']]);
 slip(['frac(6, 2x^2+18)'], () => [['3', 6 / 2, 'forgot to divide by'], ['2', 6 / 3, 'forgot to take the 2 out']]);
 slip(['frac(6x, 3x^2+4)'], () => [['3', 6 / 2, 'did not use the 3'], ['2', 6 / 3, 'did not halve']]);
-slip(['Find {m:n}'], () => [['5', 5, 'forgot to divide by'], ['1/2', 1 / 2, 'That is {m:m}']]);
+slip(['Find {m:m}'], () => [['5', 5, 'forgot to divide by'], ['1/2', 1 / 2, 'That is {m:k}']]);
 slip(['int(0, 2) frac(2x, x^2+1)'], () => [['0.805', Math.log(5) / 2, 'You halved']]);
 slip(['int(0, 2) frac(6, x^2+4)'], () => [['4.712', 6 * Math.PI / 4, 'forgot the']]);
 slip(['int(1, 3) frac(4, x+1)'], () => [['4.394', 4 * Math.log(3), 'put the limits into']]);
@@ -486,7 +486,7 @@ cover(['frac(-x+C, x^2+9)'], (c) => [['3', 39 - 4 * c.q, 'left out the']]);
 slip(['int(0, 1) frac(2x^3+8x^2+9x+22'], () => [['-0.064', integrate('frac(2x^3+8x^2+9x+22, (x+3)(x^2+4))', 0, 1) - 2, 'left out the integral']]);
 slip(['How many unknown constants are there in {m:K+frac(A, x+1)'], () => [['3', 3, 'left out']]);
 // flip it
-slip(['frac(a x^2+b x+c'], () => [['15', 3 * 5, 'left out']]);
+slip(['What is the number term of {m:N(x)}'], () => [['15', 3 * 5, 'left out']]);
 slip(['frac(d, dx)(3 arctan'], () => [['3/2', 3 / 2, 'integration rule backwards'], ['3', 3, 'forgot the 2']]);
 slip(['frac(d, dx)(5 ln'], () => [['5', 5, 'forgot the']]);
 slip(['The integral of {m:f(x)} is'], () => [['7', 4 + 3, 'took']]);
@@ -505,7 +505,7 @@ slip(['Find the value of the integral in part (b)'], () => [['0.568', Math.log(3
 slip(['Hence find {m:int(2, 4) g(x) dx}'], () => [['3.432', integrate('frac(2x^3+2x^2+5x+6, (x-1)(x^2+4))', 2, 4) - 4, 'left out the integral']]);
 slip(['[2 marks] Find {m:A}'], () => [['10', 5 - 5 + 10, 'forgot to divide']]);
 slip(['[2 marks] Find {m:B}'], () => [['5', 5, 'whole {m:x^2} coefficient']]);
-slip(['Hence, or otherwise, find {m:int(0, 3 sqrt(3))'], () => [['7.639', 4 * Math.log(4) + (2 * Math.PI) / 3, 'did not halve']]);
+slip(['Hence, or otherwise, find {m:int(0, 3 sqrt(3))'], () => [['7.640', 4 * Math.log(4) + (2 * Math.PI) / 3, 'did not halve']]);
 
 test('every wrong-answer value is a real slip, its message names the slip, and none is also a right answer', () => {
   const problems = []; const seen = new Set();
@@ -532,8 +532,8 @@ test('every wrong-answer value is a real slip, its message names the slip, and n
     for (const [wrongValue, slipValue, phrase] of expected) {
       const wrong = question.wrongs.find((entry) => entry.value === wrongValue);
       const given = asNumber(wrongValue);
-      const tolerance = approximately(wrongValue) ? 6e-4 : 1e-9;
-      if (!(Math.abs(given - slipValue) <= tolerance * Math.max(1, Math.abs(slipValue)))) problems.push(`${plain(question.text).slice(0, 50)}: ${wrongValue} is not ${slipValue}`);
+      // a decimal slip is the slip's value rounded to the same 3 places the page asks for; any other slip is exact
+      if (approximately(wrongValue) ? wrongValue !== slipValue.toFixed(3) : !(Math.abs(given - slipValue) <= 1e-9 * Math.max(1, Math.abs(slipValue)))) problems.push(`${plain(question.text).slice(0, 50)}: ${wrongValue} is not ${slipValue}`);
       if (!decode(wrong.message).includes(decode(phrase))) problems.push(`${plain(question.text).slice(0, 50)}: the message for ${wrongValue} should name "${phrase}"`);
     }
   }

@@ -24,9 +24,9 @@ async function answer(page: Page, question: ReturnType<Page['locator']>, typed: 
   await question.getByRole('button', { name: 'Check' }).click();
 }
 
-// the smallest whole t with the area up to t more than 0.99 is 101; the mean of x^2 over 1 to 3 is 13/3; the mean of cos x over 0 to pi/3 is 0.827
+// the smallest whole t with the area up to t more than 0.99 is 101; the integral of x^(-3/7)+x^(-1/6) from 0 to 1 is 59/20 (6/5 is the second term only); the mean of cos x over 0 to pi/3 is 0.827
 const WHOLE_NUMBER = '.q[data-answers="101"]';
-const FRACTION = '.q[data-answers="13/3"]';
+const FRACTION = '.q[data-answers="59/20"]';
 const DECIMAL = '.q[data-answers="0.827"]';
 const CONVERGES_CHOICE = '.q[data-type="mc"]';
 
@@ -44,10 +44,10 @@ test.describe('the Improper integrals page marks answers as it promises', () => 
 
   test('a fraction is marked right however it is typed, and one term on its own gets its own message', async ({ page }) => {
     const q = page.locator(FRACTION);
-    await answer(page, q, '4/3');
+    await answer(page, q, '6/5');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('second term only');
-    for (const typed of ['13/3', '26/6']) {
+    for (const typed of ['59/20', '118/40']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
       await page.reload();
