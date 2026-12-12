@@ -36,15 +36,15 @@ export const TOPICS = [
   t('sampling', 'Populations and samples', 'st-data', 1, ['gcse:averages'], 'Choosing a sample from a population, and judging what a sample can tell you about it'),
   // L. Data presentation and interpretation
   t('single-variable', 'Diagrams for one variable', 'st-data', 1, ['sampling', 'gcse:histograms-cumulative-frequency'], 'Drawing a diagram from data, and reading the data back from a diagram'),
-  t('measures', 'Location and spread', 'st-data', 1, ['single-variable'], 'Working out an average and a spread from data, and finding missing data from them'),
+  t('measures', 'Location and spread', 'st-data', 1, ['single-variable', 'gcse:quadratic-equations'], 'Working out an average and a spread from data, and finding missing data from them'),
   t('outliers-cleaning', 'Outliers and cleaning data', 'st-data', 1, ['measures'], 'Spotting values that do not fit, and deciding what to do with them'),
   t('bivariate', 'Scatter diagrams and correlation', 'st-data', 1, ['single-variable', 'al:straight-lines'], 'Reading a pattern from a scatter diagram, and saying what the pattern does not show'),
   // M. Probability
-  t('probability-laws', 'Exclusive and independent events', 'st-probability', 1, ['gcse:probability-basics'], 'Combining the probabilities of two events, and testing whether one affects the other'),
+  t('probability-laws', 'Exclusive and independent events', 'st-probability', 1, ['gcse:probability-basics', 'gcse:solving-equations'], 'Combining the probabilities of two events, and testing whether one affects the other'),
   t('conditional', 'Conditional probability', 'st-probability', 2, ['probability-laws', 'gcse:conditional-probability'], 'The probability of A given B, and the probability of B given A'),
   t('probability-modelling', 'Modelling with probability', 'st-probability', 2, ['conditional'], 'Building a probability model, and asking where its assumptions break down'),
   // N. Statistical distributions
-  t('discrete-distributions', 'Discrete probability distributions', 'st-distributions', 1, ['probability-laws'], 'Writing a distribution as a table, and finding a missing probability from the table'),
+  t('discrete-distributions', 'Discrete probability distributions', 'st-distributions', 1, ['probability-laws', 'gcse:solving-equations'], 'Writing a distribution as a table, and finding a missing probability from the table'),
   t('binomial', 'The binomial distribution', 'st-distributions', 1, ['discrete-distributions', 'al:binomial-positive'], 'Finding binomial probabilities, and finding the number of trials from a probability'),
   t('normal', 'The normal distribution', 'st-distributions', 2, ['binomial', 'single-variable', 'measures', 'al:curve-sketching'], 'Finding a probability from a value, and a value from a probability'),
   t('normal-binomial', 'The normal approximation to the binomial', 'st-distributions', 2, ['normal'], 'Replacing a binomial model with a normal one, and checking when that is fair'),
