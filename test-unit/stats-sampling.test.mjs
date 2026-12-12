@@ -88,6 +88,25 @@ const exactShare = (stratum, population, sampleSize) => {
   assert.equal(numerator % denominator, 0, `${stratum}/${population} of ${sampleSize} is a whole number`);
   return numerator / denominator;
 };
+/**
+ * The page's rule for a rounded total that is one out: change the value nearest to halfway among those rounded the
+ * wrong way (rounded up when the total is too big, rounded down when it is too small). Counted with exact fractions.
+ */
+function fixedShares(strata, sampleSize) {
+  const population = strata.reduce((a, b) => a + b, 0);
+  const shares = strata.map((s) => share(s, population, sampleSize));
+  const rounded = shares.map(roundShare);
+  const total = rounded.reduce((a, b) => a + b, 0);
+  if (total === sampleSize) return rounded;
+  assert.equal(Math.abs(total - sampleSize), 1, 'the rounded total is one out');
+  const tooBig = total > sampleSize;
+  // Distance from halfway, as a fraction over 2 * population: |2 * remainder - population|.
+  const candidates = shares.map((x, i) => ({ i, up: 2 * (x.numerator % x.denominator) >= x.denominator, distance: Math.abs(2 * (x.numerator % x.denominator) - x.denominator) }))
+    .filter((c) => c.up === tooBig).sort((p, q) => p.distance - q.distance);
+  assert.ok(candidates.length > 1 ? candidates[0].distance < candidates[1].distance : candidates.length === 1, 'one value is clearly nearest to halfway');
+  rounded[candidates[0].i] += tooBig ? -1 : 1;
+  return rounded;
+}
 const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
 const simplest = (top, bottom) => `${top / gcd(top, bottom)}/${bottom / gcd(top, bottom)}`;
 
@@ -142,13 +161,14 @@ test('lesson 2: simple random samples from random digits, and the chance of one 
   assert.deepEqual(sheep.chosen, [16, 9, 27, 33]);
   const invoices = expectKey('15 is taken from 600 invoices', simplest(15, 600));
   expectWrong(invoices, '15/600', 'not simplified');
-  const rooms = readRandomDigits('30719 82446 01572 13008', 3, 250, 3);
+  const rooms = readRandomDigits('30719 82446 01572 91300 84213', 3, 250, 3);
   const roomsQ = expectKey('250 rooms in a hotel', rooms.read.length);
-  expectWrong(roomsQ, 3, 'the rooms only');
-  assert.equal(readRandomDigits('30719 82446 01572 13008', 3, 250, 2).read.length, 3, 'two rooms after three groups');
+  expectWrong(roomsQ, 3, 'the rooms only'); expectWrong(roomsQ, 5, 'two rooms after five groups'); expectWrong(roomsQ, 6, 'still two rooms after six');
+  assert.deepEqual(rooms.chosen, [198, 244, 8]);
+  assert.equal(readRandomDigits('30719 82446 01572 91300 84213', 3, 250, 2).read.length, 3, 'two rooms after three groups');
   // The worked and faded examples.
   assert.deepEqual(readRandomDigits('57204 12630 41198 40926', 3, 480, 4), { chosen: [41, 263, 198, 409], read: [572, 41, 263, 41, 198, 409] });
-  assert.deepEqual(readRandomDigits('39920 78539 64112', 2, 85, 3), { chosen: [39, 7, 85], read: [39, 92, 7, 85] });
+  assert.deepEqual(readRandomDigits('39920 76385 41128', 2, 85, 3), { chosen: [39, 7, 63], read: [39, 92, 7, 63] });
 });
 
 test('lesson 3: systematic samples, listed member by member', () => {
@@ -157,12 +177,19 @@ test('lesson 3: systematic samples, listed member by member', () => {
   const sixth = systematic(11, 25, 6);
   const sixthQ = expectKey('every 25th item', sixth[5]);
   expectWrong(sixthQ, 11 + 6 * 25, 'six steps'); expectWrong(sixthQ, 6 * 25, 'no start');
-  const trees = expectKey('list of 720 trees', 720 / 24);
-  expectWrong(trees, 24, 'the sample size');
-  const bottles = systematic(52, 3600 / 60, 60);
-  const bottlesQ = expectKey('3,600 bottles', bottles[59]);
-  expectWrong(bottlesQ, 52 + 60 * 60, 'sixty steps');
-  assert.ok(bottles[59] <= 3600 && bottles[59] + 60 > 3600);
+  const trees = expectKey('list of 650 trees', 650 / 25);
+  expectWrong(trees, 25, 'the sample size');
+  const bottles = systematic(23, 3600 / 90, 90);
+  const bottlesQ = expectKey('3,600 bottles', bottles[89]);
+  expectWrong(bottlesQ, 23 + 90 * 40, 'ninety steps'); expectWrong(bottlesQ, 23 + 89 * 90, 'the sample size as the interval');
+  assert.ok(bottles[89] <= 3600 && bottles[89] + 40 > 3600);
+  assert.notEqual(3600 / 90, 90, 'the interval differs from the sample size, so swapping them is caught');
+  const names = expectKey('list of 1,030 names', Math.floor(1030 / 40));
+  expectWrong(names, Math.ceil(1030 / 40), 'rounded up'); expectWrong(names, 1030 / 40, 'not a whole number');
+  assert.ok(systematic(Math.ceil(1030 / 40), Math.ceil(1030 / 40), 40)[39] > 1030, 'rounding up can run off the end');
+  assert.ok(systematic(25, 25, 40)[39] <= 1030, 'rounding down never runs off the end');
+  // The non-whole interval in the lesson text.
+  assert.equal(Math.floor(205 / 10), 20); assert.equal(systematic(20, 20, 10)[9], 200);
   // The worked and faded examples.
   assert.deepEqual(systematic(17, 1200 / 40, 40).slice(0, 4), [17, 47, 77, 107]);
   assert.equal(systematic(17, 30, 40)[39], 1187);
@@ -188,7 +215,13 @@ test('lesson 4: stratified shares, counted with whole numbers', () => {
   assert.equal(strataShares.reduce((a, b) => a + b, 0), 30);
   const strataQ = expectKey('sizes 245, 168 and 87', strataShares[0]);
   expectWrong(strataQ, Math.floor((245 * 30) / 500), 'cut off');
+  const fixQ = expectKey('sizes 100, 125 and 75', fixedShares([100, 125, 75], 25)[1]);
+  expectWrong(fixQ, roundShare(share(125, 300, 25)), 'before the fix');
+  assert.equal([100, 125, 75].map((x) => roundShare(share(x, 300, 25))).reduce((a, b) => a + b, 0), 24, 'the rounded total is 24, as printed');
   // The worked and faded examples.
+  assert.deepEqual([100, 110, 50].map((x) => roundShare(share(x, 260, 30))), [12, 13, 6]);
+  assert.deepEqual(fixedShares([100, 110, 50], 30), [11, 13, 6]);
+  assert.equal(roundedTo((100 * 30) / 260, 2), '11.54'); assert.equal(roundedTo((110 * 30) / 260, 2), '12.69'); assert.equal(roundedTo((50 * 30) / 260, 2), '5.77');
   assert.deepEqual([432, 336, 192].map((s) => exactShare(s, 960, 40)), [18, 14, 8]);
   const college = [517, 389, 224].map((s) => roundShare(share(s, 1130, 60)));
   assert.deepEqual(college, [27, 21, 12]);
@@ -232,7 +265,8 @@ test('lesson 8 and the exam: every value from the data set is read again from th
   const months = new Set(systematic(2, 15, 360 / 15).map((row) => ((row - 1) % 12) + 1));
   const monthsQ = expectKey('every 15th row, starting at row 2', months.size);
   expectWrong(monthsQ, 360 / 15, 'the sample size');
-  assert.deepEqual(systematic(7, 12, 30).map((row) => ((row - 1) % 12) + 1), Array(30).fill(7), 'every 12th row from row 7 is a July');
+  assert.deepEqual(systematic(10, 24, 15).map((row) => ((row - 1) % 12) + 1), Array(15).fill(10), 'every 24th row from row 10 is an October');
+  assert.ok(systematic(10, 24, 15)[14] <= 360);
   // Lerwick January air frost, every 5th year from 1993.
   const frostYears = [1993, 1998, 2003, 2008, 2013, 2018];
   const frost = frostYears.map((year) => valueIn('Lerwick', year, 1, 'airfrost_days'));
@@ -277,11 +311,12 @@ test('the worked and faded examples that use the data set match the CSV', () => 
 });
 
 test('the Flip it, mixed review and exam answers', () => {
-  const flip1 = expectKey('15 members from a stratum of 270', (270 * 40) / 15);
+  const flip1 = expectKey('15 pupils from Year 7', (270 * 40) / 15);
   expectWrong(flip1, (270 * 15) / 40, 'the fraction upside down');
   assert.equal(exactShare(270, (270 * 40) / 15, 40), 15);
-  const flip2 = expectKey('21 members from a stratum of 357', (357 * 56) / 21);
-  expectWrong(flip2, (357 * 21) / 56, 'the fraction upside down');
+  const flip2 = expectKey('firm with 952 staff', (952 * 21) / 56);
+  expectWrong(flip2, roundedTo((952 * 56) / 21, 2), 'the fraction upside down'); expectWrong(flip2, Math.round((952 * 56) / 21), 'the fraction upside down, rounded');
+  assert.equal(exactShare(357, 952, 56), 21);
   const interval = (141 - 61) / (7 - 3);
   const startQ = expectKey('the 3rd member chosen is number 61', 61 - 2 * interval);
   assert.deepEqual(systematic(61 - 2 * interval, interval, 7).filter((_, i) => i === 2 || i === 6), [61, 141]);
@@ -292,8 +327,9 @@ test('the Flip it, mixed review and exam answers', () => {
   assert.equal((50 - 14) * 25, 900);
   const mixed1 = expectKey('list of 1,620 trees', 1620 / 36);
   assert.ok(mixed1.wrongs.some((w) => Math.abs(Number(w.value) - 36 / 1620) < 0.001));
-  const garage = expectKey('1,050 cars', exactShare(525, 1050, 30));
-  expectWrong(garage, 30 / 3, 'equal split'); expectWrong(garage, exactShare(315, 1050, 30), 'petrol');
+  const garage = expectKey('1,050 cars', exactShare(525, 1050, 40));
+  expectWrong(garage, Math.floor(40 / 3), 'equal split'); expectWrong(garage, exactShare(315, 1050, 40), 'petrol');
+  assert.equal(exactShare(210, 1050, 40), 8);
   const sacks = expectKey('1,240 sacks', (246 * 1240) / 10);
   expectWrong(sacks, (246 * 50) / 10, 'the sample total');
   const under25 = expectKey('15% aged under 25', (15 * 120) / 100);
@@ -303,9 +339,13 @@ test('the Flip it, mixed review and exam answers', () => {
   const perennials = expectKey('2,400 plants', exactShare(840, 2400, 60));
   expectWrong(perennials, 60 / 3, 'equal split'); expectWrong(perennials, exactShare(1080, 2400, 60), 'shrubs');
   assert.equal(exactShare(480, 2400, 60), 12);
-  const library = expectKey('1,575 tools', 1575 / 45);
-  assert.ok(library.wrongs.some((w) => Math.abs(Number(w.value) - 45 / 1575) < 0.001));
-  assert.ok(library.markscheme[1].includes(String(1575 / 45)) && perennials.markscheme[1].includes('21'));
+  const tools = systematic(12, 1575 / 45, 45);
+  const library = expectKey('1,575 tools', tools[9]);
+  expectWrong(library, 12 + 10 * (1575 / 45), 'ten intervals'); expectWrong(library, 1575 / 45, 'the interval');
+  assert.ok(tools[44] <= 1575);
+  assert.ok(library.markscheme[0].includes(String(1575 / 45)) && library.markscheme[1].includes(String(tools[9])) && perennials.markscheme[1].includes('21'));
+  const rainfall = expectKey('8 rainfall totals', 24 / 8);
+  expectWrong(rainfall, 24, 'the change in the total');
 });
 
 // ---------- rules over every question ----------
@@ -335,6 +375,20 @@ test('every decimal key is written to exactly the accuracy its question states, 
   }
 });
 
+test('every typed question states its accuracy: decimal places, exactly, or a whole number', () => {
+  for (const q of typed) {
+    const key = q.keys[0];
+    if (/^\d+\.\d+$/.test(key)) continue; // checked above
+    if (key.includes('/')) {
+      assert.match(q.text, /Give your answer exactly, as a fraction in its simplest form\./, q.text.slice(0, 50));
+      assert.equal(q.mode, 'exact', `${q.text.slice(0, 50)}: simplest form is marked exactly`);
+      assert.ok(q.wrongs.some((w) => w.value.includes('/') && w.value !== key), `${q.text.slice(0, 50)}: a not-simplest wrong answer`);
+    } else {
+      assert.match(q.text, /Give your answer (exactly|as a whole number)\./, q.text.slice(0, 50));
+    }
+  }
+});
+
 test('every question with marks has a mark scheme with one line per mark, and every multiple-choice question three options with one right', () => {
   for (const q of QUESTIONS.filter((x) => x.marks > 0)) assert.equal(q.markscheme.length, q.marks, q.text.slice(0, 50));
   for (const q of QUESTIONS.filter((x) => x.type === 'mc')) {
@@ -348,7 +402,7 @@ test('the blanks in every "Now you finish it" example are right', () => {
   const blanks = [...SOURCE.matchAll(/<span class="blank" data-answers="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(blanks, [
     String((397 * 2250) / 10), String(2250 / 30),
-    '92', '85', '4',
+    '92', '63', '4',
     String(945 / 35), String(systematic(8, 27, 5)[4]),
     ...[330, 150, 120].map((s) => String(exactShare(s, 600, 20))),
     ...[45, 30, 25].map((p) => String((p * 140) / 100)),
