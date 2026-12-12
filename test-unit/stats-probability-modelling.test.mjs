@@ -488,6 +488,7 @@ test('every multiple-choice question has the right option, and the numbers its o
   assert.match(rightOption('how the 177 wet months fall'), /^The months are not independent/);
   assert.match(rightOption('A shop has 4 checkouts'), /within 2 of the expected 35/);
   assert.ok([37, 33, 34, 36].every((count) => Math.abs(count - 140 / 4) <= 2));
+  assert.match(findQuestion('A shop has 4 checkouts', choices).block, /not all 35/);
   assert.match(rightOption('What does your answer to the camera question show?'), /about twice 0\.06/);
   assert.match(rightOption('<b>Kai says:</b>'), /1 minus 0\.8 cubed, which is 0\.488$/);
   assert.match(rightOption('<b>Lena says:</b>'), /rare rather than impossible/);
@@ -651,7 +652,7 @@ test('the notation is defined before use, the board claim has its source, and th
     if (!found[1]) assert.match(found[2], /^ \{m:P\(A intersect B\)=P\(A\)\*P\(B\)\}/, found[0]);
   }
   // no example replayed from Exclusive and independent events
-  assert.doesNotMatch(SOURCE, /archer|neighbouring farms|people in a car|cards numbered 1 to 20|market stall/i);
+  assert.doesNotMatch(SOURCE, /archer|neighbouring farms|people in a car|cards numbered 1 to 20|market stall|pass could be|three tests|learner/i);
   // every board, Year 2: docs/alevel-statistics-syllabus.md section 4 tags the topic Y2 and [all]
   const syllabus = readFileSync(join(ROOT, 'docs', 'alevel-statistics-syllabus.md'), 'utf8');
   assert.match(syllabus, /\| `stats-probability-modelling` \| Modelling with probability \| Y2 \|[^\n]*\[all\]/);
