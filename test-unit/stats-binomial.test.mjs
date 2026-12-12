@@ -363,7 +363,7 @@ const findWorked = (fragment) => {
 // [a piece of the example, [n, p], other n it shows, other values it shows, the answers its blanks expect]
 const EXAMPLES = [
   ['A quiz has 15 questions', [15, 0.75], [], [], [3 / 4, 16]],
-  ['B(8, 0.35)}. Find {m:P(X=3)}', [8, 0.35], [], [], []],
+  ['B(8, 0.35)}. Find {m:P(X=3)}', [8, 0.35], [], [choose(8, 3) * 0.35 ** 3], []], // 56 x 0.042875 = 2.401, the first of two multiplications
   ['B(9, 0.15)}. Find {m:P(X=0)}', [9, 0.15], [], [], []],
   ['B(7, 0.4)}. Use the formula', [7, 0.4], [], [], () => [choose(7, 2), 0.6 ** 5, round(binomial(7, 0.4).eq(2), 4)]],
   ['B(15, 0.3)}. Find {m:P(X<=4)}', [15, 0.3], [], [], []],
