@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Vectors &middot; Part 2</span>
       <h1>Planes</h1>
-      <p class="lead">A plane is a flat sheet that goes on for ever. One point on it, and one direction at right angles to it, fix it completely: that direction is the <b>normal vector</b> {m:n}. This page writes a plane three ways, as {m:r"."n=k}, as {m:ax+by+cz=d}, and as {m:r=a+lambda b+mu c}. It finds a plane through three points, finds where a line meets a plane (or never does), and finds the angle between a line and a plane and between two planes.</p>
+      <p class="lead">A plane is a flat sheet that goes on for ever. One point on it, and one direction at right angles to it, fix it completely: that direction is the <b>normal vector</b> {m:n}. This page writes a plane three ways, as {m:r"."n=h}, as {m:n_1 x+n_2 y+n_3 z=h}, and as {m:r=a+lambda b+mu c}. It finds a plane through three points, finds where a line meets a plane (or never does), and finds the angle between a line and a plane and between two planes.</p>
       <p class="where-use"><b>Where you will use this:</b> in the next topics, where three planes are read as three simultaneous equations, where the vector product finds a normal in one step, and where the shortest distance from a point to a plane comes from the same equation. Mechanics also uses planes for the surface a body slides on.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -17,7 +17,7 @@
     {prereqs}
     <div class="key"><p>This page builds on lines in three dimensions (the vector equation of a line, and where two lines meet), and through them on the scalar product (the angle between two vectors, and a scalar product of 0 for perpendicular vectors). The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-a-plane-from-a-point-and-a-normal">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Planes are part of every Further Pure vectors course. Edexcel and MEI examine them in the first year of Further Maths (the AS), and AQA and OCR in the second year, so check when your own course reaches them. Edexcel&rsquo;s list of results to learn includes the plane in the form {m:(r-a)"."n=0}. OCR and MEI print the Cartesian equation of a plane in their formula booklets, so check your own booklet to see which forms you are given. The shortest distance from a point to a plane, and three planes together, are later topics and are not needed here.</p>
+    <p><b>Which exam boards need this?</b> Planes are part of every Further Pure vectors course. Which year they are taught in depends on your board, so check your own specification. Edexcel&rsquo;s list of results to learn includes the plane in the form {m:(r-a)"."n=0}. OCR and MEI print the Cartesian equation of a plane in their formula booklets, so check your own booklet to see which forms you are given. The shortest distance from a point to a plane, and three planes together, are later topics and are not needed here.</p>
     <p><b>Calculator or by hand?</b> Find the normal by solving two equations by hand: an exam question that says &ldquo;show that&rdquo; needs your working, and a later topic gives a faster way. A calculator is needed only to turn {m:sin theta} or {m:cos theta} into an angle, and it must be in <b>degrees</b> mode (the question says if it wants radians).</p></div>
   </div>
 </section>
@@ -56,14 +56,14 @@
     </div>
 
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
-    <div class="q" data-answers="63.6" data-mode="value">
-      <p class="qtext">{m:u=col(2, 1, 2)} and {m:v=col(1, -2, 2)}. Find the angle between them, in degrees to 1 decimal place. Type only the number.</p>
-      <ol class="ladder"><li>Use {m:cos theta=frac(u"."v, abs(u)abs(v))}.</li><li>{m:u"."v=2-2+4=4}, and each length is 3.</li></ol>
+    <div class="q" data-answers="79.0" data-mode="value">
+      <p class="qtext">{m:u=col(1, 2, 2)} and {m:v=col(6, 2, -3)}. Find the angle between them, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:cos theta=frac(u"."v, abs(u)abs(v))}.</li><li>{m:u"."v=6+4-6=4}, and the lengths are 3 and 7.</li></ol>
       <ul class="wrong">
-        <li data-if="1.1">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
-        <li data-if="26.4">You used {m:frac(4, 9)} as the sine. The formula for the angle between two vectors uses the cosine, so {m:theta=arccos(frac(4, 9))}.</li>
+        <li data-if="1.4">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+        <li data-if="11.0">You used {m:frac(4, 21)} as the sine. The formula for the angle between two vectors uses the cosine, so {m:theta=arccos(frac(4, 21))}.</li>
       </ul>
-      <div class="solution"><p>{m:u"."v=2*1+1*(-2)+2*2=2-2+4=4}. {m:abs(u)=sqrt(4+1+4)=3} and {m:abs(v)=sqrt(1+4+4)=3}. {m:cos theta=frac(4, 3*3)=frac(4, 9)}, so {m:theta=63.6deg}.</p></div>
+      <div class="solution"><p>{m:u"."v=1*6+2*2+2*(-3)=6+4-6=4}. {m:abs(u)=sqrt(1+4+4)=3} and {m:abs(v)=sqrt(36+4+9)=7}. {m:cos theta=frac(4, 3*7)=frac(4, 21)}, so {m:theta=79.0deg}.</p></div>
     </div>
 
     <div class="q" data-answers="2" data-mode="value">
@@ -82,29 +82,30 @@
 <section>
   <div class="wrap narrow">
     <h2>1. A plane from a point and a normal</h2>
-    <p>A plane is flat, and goes on for ever in every direction. A vector at right angles to it is called a <b>normal vector</b>, or just a <b>normal</b>, and it is the key to a plane. Every vector that lies in the plane is perpendicular to the normal. A plane is fixed by one point {m:A} on it, with position vector {m:a}, and one normal {m:n}.</p>
-    <p>Take any point {m:R} with position vector {m:r}. It is on the plane exactly when the vector {m:vec(AR)=r-a} lies in the plane, which means it is perpendicular to {m:n}, so its scalar product with {m:n} is 0:</p>
+    <p>A plane is flat, and goes on for ever in every direction. A vector at right angles to it is called a <b>normal vector</b>, or a <b>normal</b> for short, and it is the key to a plane. Every vector that lies in the plane is perpendicular to the normal. A plane is fixed by one point {m:A} on it, with position vector {m:a}, and one normal {m:n}.</p>
+    <p>Start with numbers. Take {m:A(2, 1, 2)} and {m:n=col(1, 2, 2)}. A point {m:R(x, y, z)} has {m:vec(AR)=col(x-2, y-1, z-2)}. Its scalar product with {m:n} is {m:(x-2)+2(y-1)+2(z-2)}. Put that equal to 0: {m:x+2y+2z=8}. The 8 is {m:a"."n=2+2+4}.</p>
+    <p>Now in general. Take any point {m:R} with position vector {m:r}. It is on the plane exactly when the vector {m:vec(AR)=r-a} lies in the plane, which means it is perpendicular to {m:n}, so its scalar product with {m:n} is 0:</p>
     <p>{m:(r-a)"."n=0}</p>
-    <p>Multiply out the brackets: {m:r"."n-a"."n=0}, so {m:r"."n=a"."n}. The right-hand side is a plain number, because {m:a} and {m:n} are both known. Call it {m:k}:</p>
-    <p>{m:r"."n=k}, where {m:k=a"."n}</p>
-    <p>This is the <b>scalar product form</b> of the equation of a plane. Write {m:r=xi+yj+zk} and {m:n=n_1 i+n_2 j+n_3 k}, and the left-hand side is {m:n_1 x+n_2 y+n_3 z}. That is the <b>Cartesian equation</b> of the plane: {m:n_1 x+n_2 y+n_3 z=k}. <b>The numbers in front of {m:x}, {m:y} and {m:z} are the entries of a normal.</b></p>
+    <p>Multiply out the brackets: {m:r"."n-a"."n=0}, so {m:r"."n=a"."n}. The right-hand side is a plain number, because {m:a} and {m:n} are both known. Call it {m:h}:</p>
+    <p>{m:r"."n=h}, where {m:h=a"."n}</p>
+    <p>This is the <b>scalar product form</b> of the equation of a plane. Write {m:r=col(x, y, z)} and {m:n=col(n_1, n_2, n_3)}. Multiply the matching entries and add: {m:r"."n=n_1 x+n_2 y+n_3 z}. So the plane is {m:n_1 x+n_2 y+n_3 z=h}, the <b>Cartesian equation</b> of the plane. <b>The numbers in front of {m:x}, {m:y} and {m:z} are the entries of a normal.</b></p>
     <figure class="figure-lg">{fig:vector-planes-normal}<figcaption>The plane {m:x+2y+2z=8}, drawn as a patch round the point {m:A(2, 1, 2)}. The dashed arrow {m:a} goes from the origin to {m:A}, and the arrow {m:n=col(1, 2, 2)} sticks out of the plane at {m:A}. The short arrow from {m:A} to {m:R} lies in the plane. A drawing of space is not to scale along the x-axis, so a right angle does not look like one.</figcaption></figure>
     <p>Four things to get right every time:</p>
     <ul class="tick">
       <li><b>The normal is not a point of the plane.</b> It is a direction, at right angles to the plane. A plane with normal {m:col(1, 2, 2)} is not a plane through the point {m:(1, 2, 2)}.</li>
       <li><b>Any non-zero multiple of a normal is also a normal.</b> {m:x+2y+2z=8} and {m:2x+4y+4z=16} are the same plane, and {m:col(2, 4, 4)} is a normal to it as well. Planes with normals that are multiples of each other are <b>parallel</b>.</li>
-      <li><b>{m:k} is {m:a"."n}, a dot product, not a sum of coordinates.</b> Multiply the matching entries of {m:a} and {m:n}, then add.</li>
-      <li><b>A point is on the plane when its coordinates make the equation true.</b> The plane passes through the origin exactly when {m:k=0}.</li>
+      <li><b>{m:h} is {m:a"."n}, a dot product, not a sum of coordinates.</b> Multiply the matching entries of {m:a} and {m:n}, then add.</li>
+      <li><b>A point is on the plane when its coordinates make the equation true.</b> The plane passes through the origin exactly when {m:h=0}.</li>
     </ul>
     <div class="key">
-      <p><b>Key idea:</b> a plane through {m:A} with normal {m:n} is {m:(r-a)"."n=0}, which is {m:r"."n=k} with {m:k=a"."n}. In Cartesian form the numbers in front of {m:x}, {m:y} and {m:z} are a normal. Any non-zero multiple of a normal will do.</p>
+      <p><b>Key idea:</b> a plane through {m:A} with normal {m:n} is {m:(r-a)"."n=0}, which is {m:r"."n=h} with {m:h=a"."n}. In Cartesian form the numbers in front of {m:x}, {m:y} and {m:z} are a normal. Any non-zero multiple of a normal will do.</p>
     </div>
 
 
     <div class="worked">
       <h3>Worked example: a plane from a point and a normal</h3>
       <p>Find the Cartesian equation of the plane through {m:A(2, 1, 3)} with normal {m:col(1, 2, -2)}.</p>
-      <ol class="steps"><li>{m:k=a"."n=col(2, 1, 3)"."col(1, 2, -2)=2*1+1*2+3*(-2)=2+2-6=-2}.</li><li>The coefficients are the entries of {m:n}.</li></ol>
+      <ol class="steps"><li>{m:h=a"."n=col(2, 1, 3)"."col(1, 2, -2)=2*1+1*2+3*(-2)=2+2-6=-2}.</li><li>The coefficients are the entries of {m:n}.</li></ol>
       <p>The plane is {m:x+2y-2z=-2}. Check {m:A}: {m:2+2*1-2*3=-2}.</p>
     </div>
 
@@ -120,7 +121,7 @@
     <div class="worked">
       <h3>Worked example: from the form with brackets</h3>
       <p>A plane has the equation {m:(r-col(1, 0, 2))"."col(2, -1, 3)=0}. Write it in Cartesian form.</p>
-      <ol class="steps"><li>This is {m:(r-a)"."n=0} with {m:a=col(1, 0, 2)} and {m:n=col(2, -1, 3)}.</li><li>{m:k=a"."n=1*2+0*(-1)+2*3=2+0+6=8}.</li></ol>
+      <ol class="steps"><li>This is {m:(r-a)"."n=0} with {m:a=col(1, 0, 2)} and {m:n=col(2, -1, 3)}.</li><li>{m:h=a"."n=1*2+0*(-1)+2*3=2+0+6=8}.</li></ol>
       <p>The plane is {m:2x-y+3z=8}.</p>
     </div>
 
@@ -128,8 +129,8 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find the Cartesian equation of the plane through {m:A(3, -1, 2)} with normal {m:col(2, 1, -1)}.</p>
-      <ol class="steps"><li>{m:k=a"."n}. The first product is {m:3*2}, which is <span class="blank" data-answers="6">___</span>.</li><li>The second is {m:(-1)*1}, which is <span class="blank" data-answers="-1">___</span>.</li><li>The third is {m:2*(-1)}, which is <span class="blank" data-answers="-2">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:k=6-1-2=3}, so the plane is {m:2x+y-z=3}. Check {m:A}: {m:2*3+(-1)-2=3}.</p></details>
+      <ol class="steps"><li>{m:h=a"."n}. The first product is {m:3*2}, which is <span class="blank" data-answers="6">___</span>.</li><li>The second is {m:(-1)*1}, which is <span class="blank" data-answers="-1">___</span>.</li><li>The third is {m:2*(-1)}, which is <span class="blank" data-answers="-2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:h=6-1-2=3}, so the plane is {m:2x+y-z=3}. Check {m:A}: {m:2*3+(-1)-2=3}.</p></details>
     </div>
 
   </div>
@@ -138,9 +139,9 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: a plane from a point and a normal</h2>
     <div class="key" id="how-to-type-matrix">
-      <p><b>How to type a matrix answer.</b></p>
+      <p><b>How to type a column vector answer.</b></p>
       <ul>
-        <li>The grid of boxes is the matrix, with one box for each entry and row 1 along the top. Its size is the size of the answer. A column vector is a grid with one column.</li>
+        <li>The grid of boxes is the column vector, a grid with one column. There is one box for each entry, and the top entry is in row 1. Its size is the size of the answer.</li>
         <li>Type one number in each box. Press Tab to move along a row, the Up and Down arrow keys to move between rows, and Enter to check.</li>
         <li>Work out every entry. Do not leave a sum inside a box.</li>
         <li>Type a negative number as <span class="typed">-3</span> and a fraction as <span class="typed">1/2</span> or <span class="typed">-3/2</span>, in its simplest form.</li>
@@ -154,29 +155,29 @@
       <ol class="ladder"><li>The normal has one entry for each of {m:x}, {m:y} and {m:z}.</li><li>The number in front of {m:y} is {m:-5}.</li></ol>
       <ul class="wrong">
         <li data-if="2 | 5 | 1">You lost the minus sign. The number in front of {m:y} is {m:-5}.</li>
-        <li data-if="2 | -5 | 9">The 9 is the number on the right-hand side, {m:k}. The last entry is the number in front of {m:z}, which is 1.</li>
+        <li data-if="2 | -5 | 9">The 9 is the number on the right-hand side, {m:h}. The last entry is the number in front of {m:z}, which is 1.</li>
       </ul>
       <div class="solution"><p>{m:n=col(2, -5, 1)}.</p></div>
     </div>
 
     <div class="q" data-answers="-1" data-mode="value">
-      <p class="qtext">A plane has normal {m:n=col(2, 3, 1)} and passes through {m:A(1, -2, 3)}. Its equation is {m:r"."n=k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:k=a"."n}: multiply the matching entries, then add.</li><li>The products are {m:1*2=2}, {m:(-2)*3=-6} and {m:3*1=3}.</li></ol>
+      <p class="qtext">A plane has normal {m:n=col(2, 3, 1)} and passes through {m:A(1, -2, 3)}. Its equation is {m:r"."n=h}. Find {m:h}. Type only the number.</p>
+      <ol class="ladder"><li>{m:h=a"."n}: multiply the matching entries, then add.</li><li>The products are {m:1*2=2}, {m:(-2)*3=-6} and {m:3*1=3}.</li></ol>
       <ul class="wrong">
-        <li data-if="11">You dropped the minus sign on the middle product. {m:(-2)*3=-6}, so {m:k=2-6+3}.</li>
-        <li data-if="8">You added the entries of {m:a} and {m:n} separately, {m:(1-2+3)+(2+3+1)}. {m:k} is the scalar product: multiply matching entries first.</li>
+        <li data-if="11">You dropped the minus sign on the middle product. {m:(-2)*3=-6}, so {m:h=2-6+3}.</li>
+        <li data-if="8">You added the entries of {m:a} and {m:n} separately, {m:(1-2+3)+(2+3+1)}. {m:h} is the scalar product: multiply matching entries first.</li>
       </ul>
-      <div class="solution"><p>{m:k=a"."n=1*2+(-2)*3+3*1=2-6+3=-1}. The plane is {m:2x+3y+z=-1}.</p></div>
+      <div class="solution"><p>{m:h=a"."n=1*2+(-2)*3+3*1=2-6+3=-1}. The plane is {m:2x+3y+z=-1}.</p></div>
     </div>
 
     <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">The point {m:(2, k, 2)} is on the plane {m:3x-y+2z=9}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Put {m:x=2}, {m:y=k} and {m:z=2} into the equation.</li><li>{m:3*2-k+2*2=10-k}.</li></ol>
+      <p class="qtext">The point {m:(2, m, 2)} is on the plane {m:3x-y+2z=9}. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=2}, {m:y=m} and {m:z=2} into the equation.</li><li>{m:3*2-m+2*2=10-m}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1">You turned {m:-k} into {m:+k}. {m:10-k=9} gives {m:k=1}, not {m:-1}.</li>
-        <li data-if="19">You added 9 to 10. {m:10-k=9} means {m:k=10-9}.</li>
+        <li data-if="-1">You turned {m:-m} into {m:+m}. {m:10-m=9} gives {m:m=1}, not {m:-1}.</li>
+        <li data-if="19">You added 9 to 10. {m:10-m=9} means {m:m=10-9}.</li>
       </ul>
-      <div class="solution"><p>{m:3*2-k+2*2=9} gives {m:10-k=9}, so {m:k=1}. Check: {m:6-1+4=9}.</p></div>
+      <div class="solution"><p>{m:3*2-m+2*2=9} gives {m:10-m=9}, so {m:m=1}. Check: {m:6-1+4=9}.</p></div>
     </div>
 
     <div class="q" data-answers="7" data-mode="value">
@@ -193,11 +194,11 @@
       <p class="qtext">Which is the Cartesian equation of the plane through {m:A(1, 2, 3)} with normal {m:col(2, -1, 4)}?</p>
       <ul class="options">
         <li data-correct>{m:2x-y+4z=12}</li>
-        <li data-why="This plane goes through the origin, because k is 0. Here k = a.n = 2 - 2 + 12 = 12, not 0.">{m:2x-y+4z=0}</li>
+        <li data-why="This plane goes through the origin, because h is 0. Here h = a.n = 2 - 2 + 12 = 12, not 0.">{m:2x-y+4z=0}</li>
         <li data-why="The point and the normal have been swapped: this plane has normal (1, 2, 3).">{m:x+2y+3z=12}</li>
       </ul>
-      <ol class="ladder"><li>The coefficients are the normal. {m:k=a"."n}.</li><li>{m:k=1*2+2*(-1)+3*4}.</li></ol>
-      <div class="solution"><p>{m:k=a"."n=1*2+2*(-1)+3*4=2-2+12=12}, so the plane is {m:2x-y+4z=12}. Check {m:A}: {m:2*1-2+4*3=12}.</p></div>
+      <ol class="ladder"><li>The coefficients are the normal. {m:h=a"."n}.</li><li>{m:h=1*2+2*(-1)+3*4}.</li></ol>
+      <div class="solution"><p>{m:h=a"."n=1*2+2*(-1)+3*4=2-2+12=12}, so the plane is {m:2x-y+4z=12}. Check {m:A}: {m:2*1-2+4*3=12}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -205,7 +206,7 @@
       <ul class="options">
         <li data-correct>No: {m:2+0-2=0}, which is not 1</li>
         <li data-why="The z term is minus 2z, and z = 1 gives -2. The left-hand side is 2 + 0 - 2 = 0, which is not 1.">Yes: the numbers add up to 1</li>
-        <li data-why="A zero coordinate is fine. The origin has three zero coordinates and lies on every plane with k = 0.">No: a point with a zero coordinate is never on a plane</li>
+        <li data-why="A zero coordinate is fine. The origin has three zero coordinates and lies on every plane with h = 0.">No: a point with a zero coordinate is never on a plane</li>
       </ul>
       <ol class="ladder"><li>Put {m:x=2}, {m:y=0} and {m:z=1} into the left-hand side.</li><li>{m:2+3*0-2*1}.</li></ol>
       <div class="solution"><p>{m:2+3*0-2*1=2+0-2=0}, but the equation needs 1. So {m:B} is not on the plane.</p></div>
@@ -230,17 +231,17 @@
     <p>{m:r=a+lambda b+mu c}</p>
     <p>This is the <b>vector equation</b> of the plane. It has two parameters, {m:lambda} and {m:mu}, where a line has one, because a plane has two independent directions to move in. If {m:b} and {m:c} were parallel, the points would all lie on one line.</p>
     <p><b>Through three points.</b> If {m:A}, {m:B} and {m:C} are three points that are not on one line, use {m:A} as the point and the two vectors {m:b=vec(AB)} and {m:c=vec(AC)} as the directions. Each is an end point minus the start point.</p>
-    <p><b>From vector form to Cartesian form.</b> The normal {m:n=col(p, q, s)} is perpendicular to both directions, so {m:n"."b=0} and {m:n"."c=0}. That is two equations for the three numbers {m:p}, {m:q} and {m:s}, which cannot fix all three, and should not: any multiple of a normal is a normal. So pick one entry to be a convenient number, solve for the other two, then find {m:k=a"."n}. A later topic, the vector product, does this in one step.</p>
+    <p><b>From vector form to Cartesian form.</b> The normal {m:n=col(p, q, s)} is perpendicular to both directions, so {m:n"."b=0} and {m:n"."c=0}. That is two equations for the three numbers {m:p}, {m:q} and {m:s}, which cannot fix all three, and should not: any multiple of a normal is a normal. So pick one entry to be a convenient number, solve for the other two, then find {m:h=a"."n}. A later topic, the vector product, does this in one step.</p>
     <p><b>From Cartesian form to vector form.</b> Find three points on the plane (put two of {m:x}, {m:y}, {m:z} equal to 0 and solve for the third, or choose any values that fit), then take {m:b} and {m:c} as the vectors between them.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:r=a+lambda b+mu c} is a point and two directions that are not parallel. The normal {m:n} satisfies {m:n"."b=0} and {m:n"."c=0}, and then {m:k=a"."n}. Through three points use {m:b=vec(AB)} and {m:c=vec(AC)}.</p>
+      <p><b>Key idea:</b> {m:r=a+lambda b+mu c} is a point and two directions that are not parallel. The normal {m:n} satisfies {m:n"."b=0} and {m:n"."c=0}, and then {m:h=a"."n}. Through three points use {m:b=vec(AB)} and {m:c=vec(AC)}.</p>
     </div>
 
 
     <div class="worked">
       <h3>Worked example: through three points</h3>
       <p>Find the vector and Cartesian equations of the plane through {m:A(1, 0, 2)}, {m:B(3, 1, 1)} and {m:C(2, 2, 4)}.</p>
-      <ol class="steps"><li>{m:b=vec(AB)=col(3, 1, 1)-col(1, 0, 2)=col(2, 1, -1)} and {m:c=vec(AC)=col(2, 2, 4)-col(1, 0, 2)=col(1, 2, 2)}. So {m:r=col(1, 0, 2)+lambda col(2, 1, -1)+mu col(1, 2, 2)}.</li><li>Let {m:n=col(p, q, s)}. {m:n"."b=0} gives {m:2p+q-s=0}, and {m:n"."c=0} gives {m:p+2q+2s=0}.</li><li>The first gives {m:s=2p+q}. Put that into the second: {m:p+2q+2(2p+q)=5p+4q=0}.</li><li>Choose {m:p=4}. Then {m:q=-5} and {m:s=2*4-5=3}, so {m:n=col(4, -5, 3)}. Check: {m:n"."b=8-5-3=0} and {m:n"."c=4-10+6=0}.</li><li>{m:k=a"."n=1*4+0*(-5)+2*3=4+0+6=10}.</li></ol>
+      <ol class="steps"><li>{m:b=vec(AB)=col(3, 1, 1)-col(1, 0, 2)=col(2, 1, -1)} and {m:c=vec(AC)=col(2, 2, 4)-col(1, 0, 2)=col(1, 2, 2)}. {m:b} and {m:c} are not multiples of each other, so the three points fix a plane: {m:r=col(1, 0, 2)+lambda col(2, 1, -1)+mu col(1, 2, 2)}.</li><li>Let {m:n=col(p, q, s)}. {m:n"."b=0} gives {m:2p+q-s=0}, and {m:n"."c=0} gives {m:p+2q+2s=0}.</li><li>The first gives {m:s=2p+q}. Put that into the second: {m:p+2q+2(2p+q)=5p+4q=0}.</li><li>Choose {m:p=4}, so that {m:q} and {m:s} are whole numbers. (Choosing 1 gives the same normal divided by 4.) Then {m:q=-5} and {m:s=2*4-5=3}, so {m:n=col(4, -5, 3)}. Check: {m:n"."b=8-5-3=0} and {m:n"."c=4-10+6=0}.</li><li>{m:h=a"."n=1*4+0*(-5)+2*3=4+0+6=10}.</li></ol>
       <p>The Cartesian equation is {m:4x-5y+3z=10}. Check {m:B}: {m:12-5+3=10}. Check {m:C}: {m:8-10+12=10}.</p>
     </div>
 
@@ -256,7 +257,7 @@
     <div class="worked">
       <h3>Worked example: a plane through a line and a point</h3>
       <p>Find the Cartesian equation of the plane that contains the line {m:r=col(1, 2, 0)+t col(1, -1, 2)} and the point {m:P(3, 1, 1)}.</p>
-      <ol class="steps"><li>One direction is the direction of the line, {m:b=col(1, -1, 2)}. A point of the line is {m:A(1, 2, 0)}, and the other direction is {m:vec(AP)=col(3, 1, 1)-col(1, 2, 0)=col(2, -1, 1)}.</li><li>With {m:n=col(p, q, s)}: {m:p-q+2s=0} and {m:2p-q+s=0}.</li><li>Take the first equation from the second: {m:p-s=0}, so {m:s=p}. Then the first gives {m:q=p+2s=3p}.</li><li>Choose {m:p=1}: {m:n=col(1, 3, 1)}. Then {m:k=a"."n=1*1+2*3+0*1=7}.</li></ol>
+      <ol class="steps"><li>One direction is the direction of the line, {m:b=col(1, -1, 2)}. A point of the line is {m:A(1, 2, 0)}, and the other direction is {m:vec(AP)=col(3, 1, 1)-col(1, 2, 0)=col(2, -1, 1)}.</li><li>With {m:n=col(p, q, s)}: {m:p-q+2s=0} and {m:2p-q+s=0}.</li><li>Take the first equation from the second: {m:p-s=0}, so {m:s=p}. Then the first gives {m:q=p+2s=3p}.</li><li>Choose {m:p=1}: {m:n=col(1, 3, 1)}. Then {m:h=a"."n=1*1+2*3+0*1=7}.</li></ol>
       <p>The plane is {m:x+3y+z=7}. Check {m:P}: {m:3+3+1=7}.</p>
     </div>
 
@@ -264,8 +265,8 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find the Cartesian equation of the plane through {m:A(0, 1, 2)} with directions {m:b=col(1, 1, 0)} and {m:c=col(0, 1, 1)}.</p>
-      <ol class="steps"><li>Let {m:n=col(p, q, s)}. {m:n"."b=0} gives {m:p+q=0}, and {m:n"."c=0} gives {m:q+s=0}. Choose {m:p=1}.</li><li>Then {m:q} is <span class="blank" data-answers="-1">___</span> and {m:s} is <span class="blank" data-answers="1">___</span>.</li><li>{m:k=a"."n=0*1+1*q+2*s}, which is <span class="blank" data-answers="1">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:n=col(1, -1, 1)} and {m:k=0-1+2=1}, so the plane is {m:x-y+z=1}. Check {m:A}: {m:0-1+2=1}. Check the directions: {m:1-1+0=0} and {m:0-1+1=0}.</p></details>
+      <ol class="steps"><li>Let {m:n=col(p, q, s)}. {m:n"."b=0} gives {m:p+q=0}, and {m:n"."c=0} gives {m:q+s=0}. Choose {m:p=1}.</li><li>Then {m:q} is <span class="blank" data-answers="-1">___</span> and {m:s} is <span class="blank" data-answers="1">___</span>.</li><li>{m:h=a"."n=0*1+1*q+2*s}, which is <span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:n=col(1, -1, 1)} and {m:h=0-1+2=1}, so the plane is {m:x-y+z=1}. Check {m:A}: {m:0-1+2=1}. Check the directions: {m:1-1+0=0} and {m:0-1+1=0}.</p></details>
     </div>
 
   </div>
@@ -273,14 +274,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: vector form and three points</h2>
-    <div class="q" data-answers="1 | 3 | 0" data-mode="matrix" data-rows="3" data-cols="1">
-      <p class="qtext">The plane {m:r=col(1, 0, 1)+lambda col(1, 2, 0)+mu col(2, 1, 1)} has a point with {m:lambda=2} and {m:mu=-1}. Find the position vector of that point. Type it in the grid.</p>
-      <ol class="ladder"><li>Work out {m:2b-c}, then add {m:a}.</li><li>{m:2col(1, 2, 0)=col(2, 4, 0)}.</li></ol>
+    <div class="q" data-answers="1 | 0 | 3" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The plane {m:r=col(2, 1, 0)+lambda col(1, 0, 2)+mu col(3, 1, 1)} has a point with {m:lambda=2} and {m:mu=-1}. Find the position vector of that point. Type it in the grid.</p>
+      <ol class="ladder"><li>Work out {m:2b-c}, then add {m:a}.</li><li>{m:2col(1, 0, 2)=col(2, 0, 4)}.</li></ol>
       <ul class="wrong">
-        <li data-if="4 | 0 | 3">You swapped the two numbers, using {m:lambda=-1} and {m:mu=2}. The number multiplying {m:b} is {m:lambda=2}.</li>
-        <li data-if="0 | 3 | -1">You gave only {m:2b-c}. Add the position vector {m:a} as well.</li>
+        <li data-if="7 | 3 | 0">You swapped the two numbers, using {m:lambda=-1} and {m:mu=2}. The number multiplying {m:b} is {m:lambda=2}.</li>
+        <li data-if="-1 | -1 | 3">You gave only {m:2b-c}. Add the position vector {m:a} as well.</li>
       </ul>
-      <div class="solution"><p>{m:r=col(1, 0, 1)+2col(1, 2, 0)-col(2, 1, 1)=col(1, 0, 1)+col(2, 4, 0)-col(2, 1, 1)=col(1, 3, 0)}.</p></div>
+      <div class="solution"><p>{m:r=col(2, 1, 0)+2col(1, 0, 2)-col(3, 1, 1)=col(2, 1, 0)+col(2, 0, 4)-col(3, 1, 1)=col(1, 0, 3)}.</p></div>
     </div>
 
     <div class="q" data-answers="1 | 1 | -1" data-mode="matrix" data-rows="3" data-cols="1">
@@ -293,14 +294,14 @@
       <div class="solution"><p>{m:n"."c=p-q=0} gives {m:q=p=1}. {m:n"."b=p+q+2s=2+2s=0} gives {m:s=-1}. So {m:n=col(1, 1, -1)}. Check: {m:1+1-2=0} and {m:1-1+0=0}.</p></div>
     </div>
 
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The plane {m:r=col(4, 1, 2)+lambda col(1, 1, 2)+mu col(1, -1, 0)} has normal {m:n=col(1, 1, -1)}. Its equation is {m:r"."n=k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:k=a"."n}, using the position vector {m:a=col(4, 1, 2)}.</li><li>{m:4*1+1*1+2*(-1)}.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The plane {m:r=col(4, 1, 2)+lambda col(2, 1, 0)+mu col(0, 1, 1)} has normal {m:n=col(1, -2, 2)}. Its equation is {m:r"."n=h}. Find {m:h}. Type only the number.</p>
+      <ol class="ladder"><li>{m:h=a"."n}, using the position vector {m:a=col(4, 1, 2)}.</li><li>{m:4*1+1*(-2)+2*2}.</li></ol>
       <ul class="wrong">
-        <li data-if="7">You made the last product {m:+2}. {m:2*(-1)=-2}, so {m:k=4+1-2}.</li>
-        <li data-if="0">You used the direction {m:b} instead of the point {m:a}. {m:k} comes from the position vector of a point of the plane: {m:a"."n}.</li>
+        <li data-if="10">You made the middle product {m:+2}. {m:1*(-2)=-2}, so {m:h=4-2+4}.</li>
+        <li data-if="0">You used the direction {m:b} instead of the point {m:a}. {m:h} comes from the position vector of a point of the plane: {m:a"."n}.</li>
       </ul>
-      <div class="solution"><p>{m:k=a"."n=4*1+1*1+2*(-1)=4+1-2=3}. The plane is {m:x+y-z=3}.</p></div>
+      <div class="solution"><p>{m:h=a"."n=4*1+1*(-2)+2*2=4-2+4=6}. The plane is {m:x-2y+2z=6}.</p></div>
     </div>
 
     <div class="q" data-answers="6" data-mode="value">
@@ -339,13 +340,13 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Where a line meets a plane</h2>
-    <p>A point of the line {m:r=a+t d} is {m:a+t d}. It is on the plane {m:r"."n=k} when {m:(a+t d)"."n=k}, which is</p>
-    <p>{m:a"."n+t(d"."n)=k}</p>
-    <p>This is an ordinary equation in the one unknown {m:t}. In Cartesian form, write {m:x}, {m:y} and {m:z} of the line in terms of {m:t} and put them into {m:n_1 x+n_2 y+n_3 z=k}. There are three cases:</p>
+    <p>The lines page writes a line as {m:r=a+lambda d}. On this page {m:lambda}, {m:mu}, {m:b} and {m:c} belong to the plane, so a line is written {m:r=a+t d}: {m:t} is the number and {m:d} the direction. A point of the line is {m:a+t d}. It is on the plane {m:r"."n=h} when {m:(a+t d)"."n=h}, which is</p>
+    <p>{m:a"."n+t(d"."n)=h}</p>
+    <p>This is an ordinary equation in the one unknown {m:t}. In Cartesian form, write {m:x}, {m:y} and {m:z} of the line in terms of {m:t} and put them into {m:n_1 x+n_2 y+n_3 z=h}. There are three cases:</p>
     <ul class="tick">
       <li><b>{m:d"."n} is not 0.</b> There is exactly one value of {m:t}, so the line meets the plane at exactly one point. Put that {m:t} back into the line to find the point.</li>
-      <li><b>{m:d"."n=0} and {m:a"."n} is not {m:k}.</b> The equation says something false, such as {m:5=9}, so there is no value of {m:t}. The direction of the line is perpendicular to the normal, so the line is parallel to the plane, and it never meets it.</li>
-      <li><b>{m:d"."n=0} and {m:a"."n=k}.</b> The equation is true for every {m:t}, so every point of the line is on the plane: the line lies in the plane.</li>
+      <li><b>{m:d"."n=0} and {m:a"."n} is not {m:h}.</b> The equation says something false, such as {m:5=9}, so there is no value of {m:t}. The direction of the line is perpendicular to the normal, so the line is parallel to the plane, and it never meets it.</li>
+      <li><b>{m:d"."n=0} and {m:a"."n=h}.</b> The equation is true for every {m:t}, so every point of the line is on the plane: the line lies in the plane.</li>
     </ul>
     <figure class="figure-lg">{fig:vector-planes-meet}<figcaption>The line {m:r=col(1, 2, 0)+t col(1, -1, 2)} crossing the plane {m:2x+y-z=2} at the point {m:P}, the first worked example below. The picture is not to scale along the x-axis.</figcaption></figure>
     <div class="key">
@@ -408,7 +409,7 @@
     </div>
 
     <div class="q" data-answers="2 | 3 | 0" data-mode="matrix" data-rows="3" data-cols="1">
-      <p class="qtext">The line {m:r=col(0, 1, 2)+t col(1, 1, -1)} meets the plane {m:x+2y+z=8} where {m:t=2}. Find the position vector of the point where they meet. Type it in the grid.</p>
+      <p class="qtext">The line {m:r=col(0, 1, 2)+t col(1, 1, -1)} meets the plane {m:x+2y+z=8}. Use the value of {m:t} where they meet, which you found in the last question. Find the position vector of the point where they meet. Type it in the grid.</p>
       <ol class="ladder"><li>Put {m:t=2} into the equation of the line.</li><li>{m:2col(1, 1, -1)=col(2, 2, -2)}.</li></ol>
       <ul class="wrong">
         <li data-if="2 | 2 | -2">You gave only {m:2d}, the steps along the line. Add the starting point {m:a} as well.</li>
@@ -434,8 +435,8 @@
         <li data-why="A parallel line misses the plane only when the numbers disagree. Here the point (1, 1, 0) of the line is on the plane: 2 - 1 + 0 = 1.">The line is parallel to the plane and does not meet it</li>
         <li data-why="One point needs d.n to be non-zero. Here d.n = 2 - 3 + 1 = 0.">The line meets the plane at exactly one point</li>
       </ul>
-      <ol class="ladder"><li>Work out {m:d"."n}, then {m:a"."n}, and compare {m:a"."n} with {m:k}.</li><li>{m:d"."n=col(1, 3, 1)"."col(2, -1, 1)}.</li></ol>
-      <div class="solution"><p>{m:d"."n=1*2+3*(-1)+1*1=0}, so the line is parallel to the plane. {m:a"."n=1*2+1*(-1)+0*1=1}, which equals {m:k=1}. So the point {m:(1, 1, 0)} is on the plane, and the whole line lies in it.</p></div>
+      <ol class="ladder"><li>Work out {m:d"."n}, then {m:a"."n}, and compare {m:a"."n} with {m:h}.</li><li>{m:d"."n=col(1, 3, 1)"."col(2, -1, 1)}.</li></ol>
+      <div class="solution"><p>{m:d"."n=1*2+3*(-1)+1*1=0}, so the line is parallel to the plane. {m:a"."n=1*2+1*(-1)+0*1=1}, which equals {m:h=1}. So the point {m:(1, 1, 0)} is on the plane, and the whole line lies in it.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -444,7 +445,7 @@
       <ul class="options">
         <li data-correct>The line is parallel to the plane and does not meet it</li>
         <li data-why="One point needs d.n to be non-zero. Here d.n = 1 - 3 + 2 = 0, so t disappears from the equation.">The line meets the plane at exactly one point</li>
-        <li data-why="A line lies in a plane only if a.n = k as well. Here a.n = 0 - 1 + 4 = 3, which is not 7.">The line lies in the plane</li>
+        <li data-why="A line lies in a plane only if a.n = h as well. Here a.n = 0 - 1 + 4 = 3, which is not 7.">The line lies in the plane</li>
       </ul>
       <ol class="ladder"><li>A picture cannot decide it. Work out {m:d"."n} first.</li><li>{m:col(1, 3, 1)"."col(1, -1, 2)=1-3+2}.</li></ol>
       <div class="solution"><p>{m:d"."n=1*1+3*(-1)+1*2=0}, so the line is parallel to the plane. {m:a"."n=0*1+1*(-1)+2*2=3}, which is not {m:7}. So the point {m:(0, 1, 2)} of the line is not on the plane, and the line never meets it.</p></div>
@@ -452,13 +453,13 @@
 
 
     <div class="q" data-answers="-5" data-mode="value">
-      <p class="qtext">The line {m:r=col(1, 0, 2)+t col(1, 1, 1)} is parallel to the plane {m:2x+ky+3z=5}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>A line parallel to a plane has {m:d"."n=0}.</li><li>{m:col(1, 1, 1)"."col(2, k, 3)=2+k+3}.</li></ol>
+      <p class="qtext">The line {m:r=col(1, 0, 2)+t col(1, 1, 1)} is parallel to the plane {m:2x+my+3z=5}. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>A line parallel to a plane has {m:d"."n=0}.</li><li>{m:col(1, 1, 1)"."col(2, m, 3)=2+m+3}.</li></ol>
       <ul class="wrong">
-        <li data-if="5">You lost the minus sign. {m:2+k+3=0} gives {m:k=-5}.</li>
-        <li data-if="-2">You left out the last pair. All three products count: {m:2+k+3=0}.</li>
+        <li data-if="5">You lost the minus sign. {m:2+m+3=0} gives {m:m=-5}.</li>
+        <li data-if="-2">You left out the last pair. All three products count: {m:2+m+3=0}.</li>
       </ul>
-      <div class="solution"><p>{m:d"."n=1*2+1*k+1*3=5+k}. For a parallel line, {m:5+k=0}, so {m:k=-5}.</p></div>
+      <div class="solution"><p>{m:d"."n=1*2+1*m+1*3=5+m}. For a parallel line, {m:5+m=0}, so {m:m=-5}.</p></div>
     </div>
 
     <div class="q" data-answers="-3" data-mode="value">
@@ -485,14 +486,14 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Angles with planes</h2>
-    <p><b>The angle between a line and a plane.</b> The angle {m:theta} between a line and a plane is the angle between the line and its shadow on the plane, between 0 and 90 degrees. The normal {m:n} is at right angles to the plane, so if {m:phi} is the angle between the direction {m:d} and the normal, then {m:theta=90deg-phi}. The scalar product gives {m:phi}, and the cosine of {m:phi} is the sine of {m:theta}:</p>
+    <p><b>The angle between a line and a plane.</b> The angle {m:theta} between a line and a plane is the angle between the line and its shadow on the plane, between 0 and 90 degrees. The normal {m:n} is at right angles to the plane, so if {m:phi} is the angle between the direction {m:d} and the normal, then {m:theta=90deg-phi}. The shadow is where the line would fall on the plane if a light shone straight down the normal. The line, its shadow and the normal make a right-angled triangle, with {m:theta} and {m:phi} as its other two angles, so {m:theta+phi=90deg}. The side opposite {m:theta} is the side next to {m:phi}, so {m:sin theta=cos phi}. For example, a line {m:30deg} from the normal is {m:60deg} from the plane, and {m:cos 30deg=sin 60deg}. The scalar product gives {m:cos phi}, which is {m:sin theta}:</p>
     <p>{m:sin theta=frac(abs(d"."n), abs(d)abs(n))}</p>
     <p>The modulus signs make the numerator positive, so that {m:theta} is the acute angle, however the normal points. If {m:d"."n=0}, then {m:theta=0deg} and the line is parallel to the plane. If {m:d} is a multiple of {m:n}, then {m:theta=90deg} and the line is perpendicular to the plane.</p>
     <figure class="figure-lg">{fig:vector-planes-line-angle}<figcaption>The line {m:r=col(2, 1, 1)+t col(1, 0, 2)} crossing the plane {m:x+2y+2z=6} at {m:P}, with the normal {m:n=col(1, 2, 2)} at {m:P}. The picture is not to scale along the x-axis.</figcaption></figure>
-    <p><b>The angle between two planes.</b> Two planes meet along a line. The angle between them is the angle between their normals, taken acute:</p>
+    <p><b>The angle between two planes.</b> Two planes that are not parallel meet along a line. The angle between them is the angle between their normals, taken acute, because tilting a plane tilts its normal by the same angle (see Why it works). Here {m:n_1} is a normal to the first plane and {m:n_2} a normal to the second:</p>
     <p>{m:cos theta=frac(abs(n_1"."n_2), abs(n_1)abs(n_2))}</p>
     <p>If {m:n_1"."n_2=0} the planes are perpendicular. If the normals are multiples of each other, the planes are parallel.</p>
-    <figure class="figure-lg">{fig:vector-planes-two-planes}<figcaption>The planes {m:2x-2y+z=4} and {m:2x-2y-z=0} crossing along a line, with a normal drawn for each plane, the second worked example below. The picture is not to scale along the x-axis.</figcaption></figure>
+    <figure class="figure-lg">{fig:vector-planes-two-planes}<figcaption>The planes {m:2x-2y+z=4} and {m:2x-2y-z=0} crossing along a line through the point {m:C}, with a normal drawn from {m:C} for each plane, the second worked example below. The picture is not to scale along the x-axis.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the angle between a line and a plane has {m:sin theta=frac(abs(d"."n), abs(d)abs(n))}, with a sine, because the normal is 90 degrees away from the plane. The angle between two planes has {m:cos theta=frac(abs(n_1"."n_2), abs(n_1)abs(n_2))}, the angle between the normals. Use the modulus of the numerator to get the acute angle.</p>
     </div>
@@ -524,9 +525,9 @@
 
     <div class="worked">
       <h3>Worked example: a line perpendicular to a plane</h3>
-      <p>For which {m:k} is the line {m:r=col(1, 0, 0)+t col(2, -4, k)} perpendicular to the plane {m:x-2y+3z=5}?</p>
-      <ol class="steps"><li>A line is perpendicular to a plane when its direction is a multiple of the normal. The normal is {m:col(1, -2, 3)}.</li><li>{m:col(2, -4, k)=2col(1, -2, 3)} needs {m:k=2*3=6}.</li></ol>
-      <p>So {m:k=6}. Check: {m:col(2, -4, 6)=2col(1, -2, 3)}.</p>
+      <p>For which {m:m} is the line {m:r=col(1, 0, 0)+t col(2, -4, m)} perpendicular to the plane {m:x-2y+3z=5}?</p>
+      <ol class="steps"><li>A line is perpendicular to a plane when its direction is a multiple of the normal. The normal is {m:col(1, -2, 3)}.</li><li>{m:col(2, -4, m)=2col(1, -2, 3)} needs {m:m=2*3=6}.</li></ol>
+      <p>So {m:m=6}. Check: {m:col(2, -4, 6)=2col(1, -2, 3)}.</p>
     </div>
 
 
@@ -583,23 +584,23 @@
       <div class="solution"><p>If {m:phi} is the angle between {m:d} and {m:n}, then {m:cos phi=frac(abs(d"."n), abs(d)abs(n))}. The line and the plane make {m:theta=90deg-phi}, and the cosine of {m:phi} is the sine of {m:theta}.</p></div>
     </div>
 
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">The line with direction {m:col(2, k, -4)} is perpendicular to the plane {m:x+3y-2z=5}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>A line is perpendicular to a plane when its direction is a multiple of the normal.</li><li>The normal is {m:col(1, 3, -2)}. What is the multiple?</li></ol>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">The line with direction {m:col(6, m, -3)} is perpendicular to the plane {m:2x+5y-z=4}. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>A line is perpendicular to a plane when its direction is a multiple of the normal.</li><li>The normal is {m:col(2, 5, -1)}. What is the multiple?</li></ol>
       <ul class="wrong">
-        <li data-if="3">That is the y-entry of the normal. The direction is twice the normal (the first entries are 1 and 2), so every entry doubles.</li>
+        <li data-if="5">That is the y-entry of the normal. The direction is 3 times the normal (the first entries are 2 and 6), so every entry is multiplied by 3.</li>
       </ul>
-      <div class="solution"><p>The normal is {m:col(1, 3, -2)}, and {m:col(2, k, -4)=2col(1, 3, -2)} needs {m:k=2*3=6}. Check the first and third entries: {m:2*1=2} and {m:2*(-2)=-4}.</p></div>
+      <div class="solution"><p>The normal is {m:col(2, 5, -1)}, and {m:col(6, m, -3)=3col(2, 5, -1)} needs {m:m=3*5=15}. Check the first and third entries: {m:3*2=6} and {m:3*(-1)=-3}.</p></div>
     </div>
 
     <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">The planes {m:2x+ky-z=1} and {m:x+y+3z=2} are perpendicular. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Perpendicular planes have perpendicular normals: {m:n_1"."n_2=0}.</li><li>{m:2*1+k*1+(-1)*3=k-1}.</li></ol>
+      <p class="qtext">The planes {m:2x+my-z=1} and {m:x+y+3z=2} are perpendicular. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>Perpendicular planes have perpendicular normals: {m:n_1"."n_2=0}.</li><li>{m:2*1+m*1+(-1)*3=m-1}.</li></ol>
       <ul class="wrong">
-        <li data-if="-5">You made {m:(-1)*3} into {m:+3}. The product is {m:-3}, so {m:2+k-3=0}.</li>
-        <li data-if="-2">You left out the last pair. All three products count: {m:2+k-3=0}.</li>
+        <li data-if="-5">You made {m:(-1)*3} into {m:+3}. The product is {m:-3}, so {m:2+m-3=0}.</li>
+        <li data-if="-2">You left out the last pair. All three products count: {m:2+m-3=0}.</li>
       </ul>
-      <div class="solution"><p>{m:n_1"."n_2=2*1+k*1+(-1)*3=2+k-3=k-1}. Put it equal to 0: {m:k=1}.</p></div>
+      <div class="solution"><p>{m:n_1"."n_2=2*1+m*1+(-1)*3=2+m-3=m-1}. Put it equal to 0: {m:m=1}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -619,13 +620,13 @@
     <h2>5. Putting it together</h2>
     <p>Longer questions chain the ideas of this page. A common order is:</p>
     <ul class="tick">
-      <li><b>Find a plane</b> from a point and a normal, or from three points (find {m:b} and {m:c}, solve for the normal, then {m:k}).</li>
+      <li><b>Find a plane</b> from a point and a normal, or from three points (find {m:b} and {m:c}, solve for the normal, then {m:h}).</li>
       <li><b>Find where a line meets it</b> by substituting the line, and test {m:d"."n} first if the question hints that the line might be parallel.</li>
       <li><b>Find an angle</b> with the sine (line and plane) or the cosine (two planes), and give the acute angle.</li>
     </ul>
-    <p>Always check an answer back in the equation of the plane. It takes a moment, and catches a slip in {m:k}, in a sign, or in the solution for {m:t}.</p>
+    <p>Always check an answer back in the equation of the plane. It takes a moment, and catches a slip in {m:h}, in a sign, or in the solution for {m:t}.</p>
     <div class="key">
-      <p><b>Key idea:</b> a plane problem is usually a normal, a value of {m:k}, a substitution for {m:t}, and a scalar product for an angle. Check every point you find in the equation of the plane.</p>
+      <p><b>Key idea:</b> a plane problem is usually a normal, a value of {m:h}, a substitution for {m:t}, and a scalar product for an angle. Check every point you find in the equation of the plane.</p>
     </div>
 
 
@@ -668,7 +669,7 @@
     </div>
 
     <div class="q" data-answers="4 | 3 | 7" data-mode="matrix" data-rows="3" data-cols="1">
-      <p class="qtext">The line {m:r=col(0, 1, 3)+t col(2, 1, 2)} meets the plane {m:x-2y+2z=12} where {m:t=2}. Find the position vector of the point where they meet. Type it in the grid.</p>
+      <p class="qtext">The line {m:r=col(0, 1, 3)+t col(2, 1, 2)} meets the plane {m:x-2y+2z=12}. Use the value of {m:t} where they meet, which you found in the last question. Find the position vector of the point where they meet. Type it in the grid.</p>
       <ol class="ladder"><li>Put {m:t=2} into the equation of the line.</li><li>{m:2col(2, 1, 2)=col(4, 2, 4)}.</li></ol>
       <ul class="wrong">
         <li data-if="4 | 2 | 4">You gave only {m:2d}, the steps along the line. Add the starting point {m:a} as well.</li>
@@ -713,7 +714,7 @@
     <h2>Flip it: from the plane back to its pieces</h2>
     <p>So far you started with a point and a normal and found the plane, or started with a plane and a line and found a point. You can go the other way. You are given the plane, or one of its pieces, and you recover the point, the normal or an unknown number. The tool is the same, read in reverse.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From a point and a normal to the equation: the point {m:col(1, 2, 3)} and the normal {m:col(2, 1, -1)} give {m:k=2+2-3=1}, so the plane is {m:2x+y-z=1}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From a point and a normal to the equation: the point {m:col(1, 2, 3)} and the normal {m:col(2, 1, -1)} give {m:h=2+2-3=1}, so the plane is {m:2x+y-z=1}.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From the equation to its pieces: {m:2x+y-z=1} has the normal {m:col(2, 1, -1)} from the coefficients. A point comes from choosing two coordinates: {m:x=0} and {m:y=0} give {m:z=-1}, so {m:(0, 0, -1)} is on the plane.</p></div>
     </div>
     <div class="worked">
@@ -727,7 +728,7 @@
     <div class="worked">
       <h3>Worked example: from the intercepts back to the equation</h3>
       <p>A plane meets the x-axis at {m:(2, 0, 0)}, the y-axis at {m:(0, 3, 0)} and the z-axis at {m:(0, 0, 6)}. Find its equation.</p>
-      <ol class="steps"><li>Write the plane as {m:px+qy+sz=k}. The three points give {m:2p=k}, {m:3q=k} and {m:6s=k}.</li><li>Choose {m:k=6}. Then {m:p=3}, {m:q=2} and {m:s=1}.</li></ol>
+      <ol class="steps"><li>Write the plane as {m:px+qy+sz=h}. The three points give {m:2p=h}, {m:3q=h} and {m:6s=h}.</li><li>Choose {m:h=6}. Then {m:p=3}, {m:q=2} and {m:s=1}.</li></ol>
       <p>The plane is {m:3x+2y+z=6}. Check: {m:3*2=6}, {m:2*3=6} and {m:6=6}.</p>
     </div>
 
@@ -735,7 +736,7 @@
     <div class="worked">
       <h3>Worked example: a parallel plane</h3>
       <p>Find the plane parallel to {m:2x-y+z=3} that passes through {m:(2, 1, 2)}.</p>
-      <ol class="steps"><li>Parallel planes have the same normal, {m:col(2, -1, 1)}, and differ only in {m:k}.</li><li>{m:k=2*2+(-1)*1+1*2=4-1+2=5}.</li></ol>
+      <ol class="steps"><li>Parallel planes have the same normal, {m:col(2, -1, 1)}, and differ only in {m:h}.</li><li>{m:h=2*2+(-1)*1+1*2=4-1+2=5}.</li></ol>
       <p>The plane is {m:2x-y+z=5}.</p>
     </div>
 
@@ -745,24 +746,24 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">The plane {m:3x-y+2z=6} meets the x-axis at {m:(p, 0, 0)}. Find {m:p}. Type only the number.</p>
-      <ol class="ladder"><li>On the x-axis, {m:y=0} and {m:z=0}.</li><li>{m:3p=6}.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The plane {m:4x-y+2z=12} meets the z-axis at {m:(0, 0, g)}. Find {m:g}. Type only the number.</p>
+      <ol class="ladder"><li>On the z-axis, {m:x=0} and {m:y=0}.</li><li>{m:2g=12}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You did not divide by 3. {m:3p=6} gives {m:p=2}.</li>
-        <li data-if="3">You divided by 2, the number in front of {m:z}. On the x-axis the equation is {m:3p=6}, so divide by the number in front of {m:x}.</li>
+        <li data-if="12">You did not divide by 2. {m:2g=12} gives {m:g=6}.</li>
+        <li data-if="3">You divided by 4, the number in front of {m:x}. On the z-axis the equation is {m:2g=12}, so divide by the number in front of {m:z}.</li>
       </ul>
-      <div class="solution"><p>{m:3p-0+2*0=6} gives {m:3p=6}, so {m:p=2}.</p></div>
+      <div class="solution"><p>{m:4*0-0+2g=12} gives {m:2g=12}, so {m:g=6}.</p></div>
     </div>
 
     <div class="q" data-answers="-7" data-mode="value">
-      <p class="qtext">The plane {m:2x+3y-z=k} passes through {m:(1, -2, 3)}. Find {m:k}. Type only the number.</p>
+      <p class="qtext">The plane {m:2x+3y-z=h} passes through {m:(1, -2, 3)}. Find {m:h}. Type only the number.</p>
       <ol class="ladder"><li>Put {m:x=1}, {m:y=-2} and {m:z=3} into the left-hand side.</li><li>{m:2*1+3*(-2)-3}.</li></ol>
       <ul class="wrong">
-        <li data-if="11">You dropped the minus signs. {m:3*(-2)=-6} and {m:-3} are negative, so {m:k=2-6-3}.</li>
-        <li data-if="7">The size is right, but the sign is wrong: {m:2-6-3} is negative, so {m:k=-7}.</li>
+        <li data-if="11">You dropped the minus signs. {m:3*(-2)=-6} and {m:-3} are negative, so {m:h=2-6-3}.</li>
+        <li data-if="7">The size is right, but the sign is wrong: {m:2-6-3} is negative, so {m:h=-7}.</li>
       </ul>
-      <div class="solution"><p>{m:k=2*1+3*(-2)-3=2-6-3=-7}.</p></div>
+      <div class="solution"><p>{m:h=2*1+3*(-2)-3=2-6-3=-7}.</p></div>
     </div>
 
     <div class="q" data-answers="-3" data-mode="value">
@@ -786,14 +787,14 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext">Which plane is parallel to {m:2x-y+z=3} and passes through {m:(2, 1, 2)}?</p>
+      <p class="qtext">Which plane is parallel to {m:3x+y-2z=4} and passes through {m:(1, 2, 1)}?</p>
       <ul class="options">
-        <li data-correct>{m:2x-y+z=5}</li>
-        <li data-why="That is the original plane. The point (2, 1, 2) gives 4 - 1 + 2 = 5, not 3, so it is not on that plane.">{m:2x-y+z=3}</li>
-        <li data-why="The position vector of the point has been used as the normal. A parallel plane has the same normal as the original, (2, -1, 1).">{m:2x+y+2z=9}</li>
+        <li data-correct>{m:3x+y-2z=3}</li>
+        <li data-why="That is the original plane. The point (1, 2, 1) gives 3 + 2 - 2 = 3, not 4, so it is not on that plane.">{m:3x+y-2z=4}</li>
+        <li data-why="The position vector of the point has been used as the normal. A parallel plane has the same normal as the original, (3, 1, -2).">{m:x+2y+z=6}</li>
       </ul>
-      <ol class="ladder"><li>Parallel planes have the same normal, so only {m:k} changes.</li><li>{m:k=2*2-1+2}.</li></ol>
-      <div class="solution"><p>{m:k=2*2+(-1)*1+1*2=5}, so the plane is {m:2x-y+z=5}.</p></div>
+      <ol class="ladder"><li>Parallel planes have the same normal, so only {m:h} changes.</li><li>{m:h=3*1+1*2-2*1}.</li></ol>
+      <div class="solution"><p>{m:h=3*1+1*2+(-2)*1=3}, so the plane is {m:3x+y-2z=3}.</p></div>
     </div>
   </div>
 </section>
@@ -804,18 +805,18 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ana says:</b> the plane through {m:A(1, 2, 3)} with normal {m:col(2, -1, 1)} is {m:2x-y+z=6}, because {m:1+2+3=6}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:k} is the scalar product {m:a"."n=2-2+3=3}, not the sum of the coordinates of {m:A}</li>
-        <li data-why="k is a.n, found by multiplying the matching entries of a and n. Adding the coordinates of A ignores the normal.">She is right: {m:k} is the sum of the coordinates of {m:A}</li>
+        <li data-correct>{m:h} is the scalar product {m:a"."n=2-2+3=3}, not the sum of the coordinates of {m:A}</li>
+        <li data-why="h is a.n, found by multiplying the matching entries of a and n. Adding the coordinates of A ignores the normal.">She is right: {m:h} is the sum of the coordinates of {m:A}</li>
         <li data-why="The normal is the (2, -1, 1) she was given, and the coefficients 2, -1, 1 are right. Only the right-hand side is wrong.">The normal should be (1, 2, 3)</li>
       </ul>
-      <ol class="ladder"><li>{m:k=a"."n}. Multiply matching entries.</li><li>{m:1*2+2*(-1)+3*1}.</li></ol>
-      <div class="solution"><p>{m:k=a"."n=1*2+2*(-1)+3*1=2-2+3=3}. The plane is {m:2x-y+z=3}. Check {m:A}: {m:2-2+3=3}.</p></div>
+      <ol class="ladder"><li>{m:h=a"."n}. Multiply matching entries.</li><li>{m:1*2+2*(-1)+3*1}.</li></ol>
+      <div class="solution"><p>{m:h=a"."n=1*2+2*(-1)+3*1=2-2+3=3}. The plane is {m:2x-y+z=3}. Check {m:A}: {m:2-2+3=3}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> the line {m:r=col(0, 1, 1)+t col(2, 1, 0)} and the plane {m:x-2y+z=3} have {m:d"."n=2-2+0=0}, so the line lies in the plane. What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:d"."n=0} only makes the line parallel to the plane. It lies in the plane only if {m:a"."n=k}, and here {m:a"."n=-1}, not 3: it is parallel and never meets the plane</li>
+        <li data-correct>{m:d"."n=0} only makes the line parallel to the plane. It lies in the plane only if {m:a"."n=h}, and here {m:a"."n=-1}, not 3: it is parallel and never meets the plane</li>
         <li data-why="d.n = 0 means the line is parallel to the plane. A parallel line may lie in the plane or may miss it, and the point on the line decides.">He is right: {m:d"."n=0} means the line lies in the plane</li>
         <li data-why="The scalar product is right: 2 - 2 + 0 = 0. The mistake is in what he concludes from it.">{m:d"."n} should not be 0, so he has made an arithmetic slip</li>
       </ul>
@@ -824,25 +825,25 @@
     </div>
 
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Chloe says:</b> the line with direction {m:col(1, 0, 2)} and the plane {m:x+2y+2z=6} have {m:cos theta=frac(5, sqrt(5)*3)}, so the angle between the line and the plane is {m:41.8deg}. What went wrong?</p>
+      <p class="qtext"><b>Chloe says:</b> the line with direction {m:col(2, 3, 6)} and the plane {m:4x+3z=2} have {m:cos theta=frac(26, 7*5)}, so the angle between the line and the plane is {m:42.0deg}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:41.8deg} is the angle between the line and the normal. The angle between the line and the plane is {m:90deg-41.8deg=48.2deg}</li>
-        <li data-why="The scalar product is right: 1 + 0 + 4 = 5. The slip is in which angle she has found.">The scalar product should be 4</li>
+        <li data-correct>{m:42.0deg} is the angle between the line and the normal. The angle between the line and the plane is {m:90deg-42.0deg=48.0deg}</li>
+        <li data-why="The scalar product is right: 8 + 0 + 18 = 26. The slip is in which angle she has found.">The scalar product should be 8</li>
         <li data-why="The angle depends only on the direction of the line and the normal of the plane. A position vector does not come into it.">She should have used the position vector of a point of the line</li>
       </ul>
       <ol class="ladder"><li>Which two vectors does the cosine formula compare?</li><li>The normal is at 90 degrees to the plane.</li></ol>
-      <div class="solution"><p>{m:cos phi=frac(5, 3sqrt(5))} is the cosine of the angle {m:phi} between {m:d} and {m:n}, and {m:phi=41.8deg}. The line makes {m:90deg-41.8deg=48.2deg} with the plane.</p></div>
+      <div class="solution"><p>{m:cos phi=frac(26, 7*5)=frac(26, 35)} is the cosine of the angle {m:phi} between {m:d} and {m:n}, and {m:phi=42.0deg}. The line makes {m:90deg-42.0deg=48.0deg} with the plane.</p></div>
     </div>
 
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dev says:</b> the planes {m:x+y+z=3} and {m:2x+2y+2z=7} are different, so they meet in a line. What went wrong?</p>
       <ul class="options">
         <li data-correct>The normals {m:col(1, 1, 1)} and {m:col(2, 2, 2)} are multiples of each other, so the planes are parallel. They are different planes, so they never meet</li>
-        <li data-why="Two planes meet in a line only if they are not parallel. Parallel planes with different k never meet.">He is right: two different planes always meet in a line</li>
+        <li data-why="Two planes meet in a line only if they are not parallel. Parallel planes with different h never meet.">He is right: two different planes always meet in a line</li>
         <li data-why="The right-hand sides differ. 2x + 2y + 2z = 7 is x + y + z = 3.5, which is not x + y + z = 3.">The planes are the same plane, because their left-hand sides match</li>
       </ul>
       <ol class="ladder"><li>Compare the two normals.</li><li>{m:col(2, 2, 2)=2col(1, 1, 1)}.</li></ol>
-      <div class="solution"><p>The second plane is {m:x+y+z=frac(7, 2)}, which has the same normal as {m:x+y+z=3} but a different {m:k}. Parallel planes with different {m:k} have no point in common.</p></div>
+      <div class="solution"><p>The second plane is {m:x+y+z=frac(7, 2)}, which has the same normal as {m:x+y+z=3} but a different {m:h}. Parallel planes with different {m:h} have no point in common.</p></div>
     </div>
   </div>
 </section>
@@ -859,24 +860,24 @@
       <div class="solution"><p>{m:a"."n=3*2+(-1)*5+2*(-4)=6-5-8=-7}.</p></div>
     </div>
 
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">The line through {m:A(1, 2, 0)} and {m:B(3, 1, 2)} is parallel to the plane {m:x+ky+z=6}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The direction of the line is {m:vec(AB)}. A parallel line has {m:d"."n=0}.</li><li>{m:vec(AB)=col(2, -1, 2)}.</li></ol>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The line through {m:A(2, 0, 1)} and {m:B(3, 2, 4)} is parallel to the plane {m:x+my+z=6}. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>The direction of the line is {m:vec(AB)}. A parallel line has {m:d"."n=0}.</li><li>{m:vec(AB)=col(1, 2, 3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="-4">You moved {m:k} the wrong way. {m:4-k=0} gives {m:k=4}, not {m:-4}.</li>
-        <li data-if="2">You left out the last pair. All three products count: {m:2-k+2=0}.</li>
+        <li data-if="2">You moved {m:4} the wrong way. {m:2m+4=0} gives {m:2m=-4}, so {m:m=-2}, not 2.</li>
+        <li data-if="-0.5">You left out the last pair. All three products count: {m:1+2m+3=0}.</li>
       </ul>
-      <div class="solution"><p>{m:vec(AB)=col(3, 1, 2)-col(1, 2, 0)=col(2, -1, 2)}. {m:d"."n=2*1+(-1)*k+2*1=4-k=0}, so {m:k=4}.</p></div>
+      <div class="solution"><p>{m:vec(AB)=col(3, 2, 4)-col(2, 0, 1)=col(1, 2, 3)}. {m:d"."n=1*1+2*m+3*1=2m+4=0}, so {m:m=-2}.</p></div>
     </div>
 
-    <div class="q" data-answers="63.6" data-mode="value">
-      <p class="qtext">Two lines have direction vectors {m:col(2, -1, 2)} and {m:col(1, 2, 2)}. Find the acute angle between the lines, in degrees to 1 decimal place. Type only the number.</p>
-      <ol class="ladder"><li>Use {m:cos theta=frac(d_1"."d_2, abs(d_1)abs(d_2))}.</li><li>{m:d_1"."d_2=2-2+4=4}, and both lengths are 3.</li></ol>
+    <div class="q" data-answers="51.8" data-mode="value">
+      <p class="qtext">Two lines have direction vectors {m:col(2, 3, 6)} and {m:col(2, -1, 2)}. Find the acute angle between the lines, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:cos theta=frac(d_1"."d_2, abs(d_1)abs(d_2))}.</li><li>{m:d_1"."d_2=4-3+12=13}, and the lengths are 7 and 3.</li></ol>
       <ul class="wrong">
-        <li data-if="26.4">You used the sine. The angle between two lines uses the cosine of the angle between the directions: {m:arccos(frac(4, 9))}.</li>
-        <li data-if="1.1">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+        <li data-if="38.2">You used the sine. The angle between two lines uses the cosine of the angle between the directions: {m:arccos(frac(13, 21))}.</li>
+        <li data-if="0.9">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
       </ul>
-      <div class="solution"><p>{m:d_1"."d_2=2*1+(-1)*2+2*2=2-2+4=4}. {m:abs(d_1)=3} and {m:abs(d_2)=3}. {m:cos theta=frac(4, 9)}, so {m:theta=63.6deg}.</p></div>
+      <div class="solution"><p>{m:d_1"."d_2=2*2+3*(-1)+6*2=4-3+12=13}. {m:abs(d_1)=sqrt(4+9+36)=7} and {m:abs(d_2)=3}. {m:cos theta=frac(13, 21)}, so {m:theta=51.8deg}.</p></div>
     </div>
 
     <div class="q" data-answers="1 | 2 | -1" data-mode="matrix" data-rows="3" data-cols="1">
@@ -900,27 +901,27 @@
     </div>
 
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">A plane passes through the origin and has normal {m:col(2, -3, 1)}. The point {m:(3, k, 3)} is on it. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>A plane through the origin has {m:k=0}, so its equation is {m:2x-3y+z=0}.</li><li>{m:2*3-3k+3=9-3k}.</li></ol>
+      <p class="qtext">A plane passes through the origin and has normal {m:col(2, -3, 1)}. The point {m:(3, m, 3)} is on it. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>A plane through the origin has {m:h=0}, so its equation is {m:2x-3y+z=0}.</li><li>{m:2*3-3m+3=9-3m}.</li></ol>
       <ul class="wrong">
-        <li data-if="9">You stopped at {m:3k=9}. Divide by 3 to find {m:k}.</li>
-        <li data-if="-3">You lost a sign. {m:9-3k=0} gives {m:3k=9}, so {m:k=3}.</li>
+        <li data-if="9">You stopped at {m:3m=9}. Divide by 3 to find {m:m}.</li>
+        <li data-if="-3">You lost a sign. {m:9-3m=0} gives {m:3m=9}, so {m:m=3}.</li>
       </ul>
-      <div class="solution"><p>{m:2*3-3k+1*3=9-3k=0} gives {m:k=3}.</p></div>
+      <div class="solution"><p>{m:2*3-3m+1*3=9-3m=0} gives {m:m=3}.</p></div>
     </div>
   </div>
 </section>
 <section class="exam-section">
   <div class="wrap narrow">
     <h2>Exam style</h2>
-    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, and use a calculator only to turn a cosine or a sine into an angle.</p>
     <p><b>Question 1.</b> The points {m:A(1, 2, 0)}, {m:B(3, 1, 2)} and {m:C(2, 4, 3)} lie on the plane {m:alpha}.</p>
 
     <div class="q" data-answers="2 | -1 | 2" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
       <p class="qtext"><b>(a)</b> [1 mark] Find {m:vec(AB)}. Type it in the grid.</p>
       <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:3-1}.</li></ol>
       <ul class="wrong">
-        <li data-if="-2 | 1 | -2">You worked out A minus B, which is the vector {m:vec(BA)}. Take the start point away from the end point: {m:vec(AB)=b-a}.</li>
+        <li data-if="-2 | 1 | -2">You worked out A minus B, which is the vector {m:vec(BA)}. Take the start point away from the end point: {m:vec(AB)=vec(OB)-vec(OA)}.</li>
       </ul>
       <div class="solution"><p>{m:vec(AB)=col(3, 1, 2)-col(1, 2, 0)=col(2, -1, 2)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(2, -1, 2)}</li></ul></div>
     </div>
@@ -941,12 +942,12 @@
     </div>
 
     <div class="q" data-answers="15" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] The plane {m:alpha} has equation {m:r"."col(7, 4, -5)=k}. Use the point {m:C} to find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:k=c"."n}, with {m:c=col(2, 4, 3)}.</li><li>{m:2*7+4*4+3*(-5)}.</li></ol>
+      <p class="qtext"><b>(d)</b> [2 marks] The plane {m:alpha} has equation {m:r"."col(7, 4, -5)=h}. Use the point {m:C} to find {m:h}. Type only the number.</p>
+      <ol class="ladder"><li>{m:h=col(2, 4, 3)"."n}, using the position vector of {m:C}.</li><li>{m:2*7+4*4+3*(-5)}.</li></ol>
       <ul class="wrong">
-        <li data-if="45">You made the last product {m:+15}. {m:3*(-5)=-15}, so {m:k=14+16-15}.</li>
+        <li data-if="45">You made the last product {m:+15}. {m:3*(-5)=-15}, so {m:h=14+16-15}.</li>
       </ul>
-      <div class="solution"><p>{m:k=c"."n=2*7+4*4+3*(-5)=14+16-15=15}.</p><ul class="markscheme"><li><b>M1</b> for the scalar product of the position vector of a point of the plane with {m:col(7, 4, -5)}</li><li><b>A1</b> for {m:k=15}</li></ul></div>
+      <div class="solution"><p>{m:h=col(2, 4, 3)"."col(7, 4, -5)=2*7+4*4+3*(-5)=14+16-15=15}.</p><ul class="markscheme"><li><b>M1</b> for the scalar product of the position vector of a point of the plane with {m:col(7, 4, -5)}</li><li><b>A1</b> for {m:h=15}</li></ul></div>
     </div>
 
     <p><b>Question 2.</b> The line {m:l} is {m:r=col(2, 0, 1)+t col(2, -2, 1)} and the plane {m:beta} is {m:2x-y+2z=22}.</p>
@@ -1021,18 +1022,18 @@
       <p class="qtext"><b>(l)</b> [2 marks] Find a normal {m:n=col(p, q, s)} to {m:alpha} whose first entry is 1. Type it in the grid.</p>
       <ol class="ladder"><li>{m:n} is perpendicular to both directions, {m:col(1, 2, 1)} and {m:col(2, 1, 0)}.</li><li>{m:2p+q=0} gives {m:q=-2p}.</li></ol>
       <ul class="wrong">
-        <li data-if="1 | -2 | -3">Check {m:n"."d_1}: {m:1-4-3=-6}, not 0. With {m:p=1} and {m:q=-2}, {m:p+2q+s=0} gives {m:s=3}.</li>
+        <li data-if="1 | -2 | -3">Check {m:n} against the direction of {m:l_1}: the scalar product is {m:1-4-3=-6}, not 0. With {m:p=1} and {m:q=-2}, {m:p+2q+s=0} gives {m:s=3}.</li>
       </ul>
       <div class="solution"><p>{m:n"."col(2, 1, 0)=2p+q=0} gives {m:q=-2p=-2}. {m:n"."col(1, 2, 1)=p+2q+s=1-4+s=0} gives {m:s=3}. So {m:n=col(1, -2, 3)}.</p><ul class="markscheme"><li><b>M1</b> for {m:2p+q=0} and {m:p+2q+s=0}</li><li><b>A1</b> for {m:col(1, -2, 3)}</li></ul></div>
     </div>
 
     <div class="q" data-answers="-1" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(m)</b> [2 marks] The plane {m:alpha} has equation {m:r"."col(1, -2, 3)=k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:alpha} contains {m:l_1}, so it contains the point {m:(1, 1, 0)}.</li><li>{m:k=1*1+1*(-2)+0*3}.</li></ol>
+      <p class="qtext"><b>(m)</b> [2 marks] Use your normal from part (l). The plane {m:alpha} has equation {m:r"."n=h}. Find {m:h}. Type only the number.</p>
+      <ol class="ladder"><li>{m:alpha} contains {m:l_1}, so it contains the point {m:(1, 1, 0)}.</li><li>{m:h=1*1+1*(-2)+0*3}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You made {m:1*(-2)} into {m:+2}. The product is {m:-2}, so {m:k=1-2+0}.</li>
+        <li data-if="3">You made {m:1*(-2)} into {m:+2}. The product is {m:-2}, so {m:h=1-2+0}.</li>
       </ul>
-      <div class="solution"><p>{m:k=a"."n=1*1+1*(-2)+0*3=1-2+0=-1}.</p><ul class="markscheme"><li><b>M1</b> for the scalar product of a point of {m:l_1} with {m:col(1, -2, 3)}</li><li><b>A1</b> for {m:k=-1}</li></ul></div>
+      <div class="solution"><p>{m:h=a"."n=1*1+1*(-2)+0*3=1-2+0=-1}.</p><ul class="markscheme"><li><b>M1</b> for the scalar product of a point of {m:l_1} with {m:col(1, -2, 3)}</li><li><b>A1</b> for {m:h=-1}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="3">
@@ -1083,12 +1084,12 @@
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Using the position vector of a point as the normal, or the normal as a point.</li>
-      <li>Finding {m:k} by adding the coordinates of the point. It is the scalar product {m:a"."n}.</li>
+      <li>Finding {m:h} by adding the coordinates of the point. It is the scalar product {m:a"."n}.</li>
       <li>Losing a minus sign in a coefficient, such as {m:-5y}, when writing the normal.</li>
       <li>Forgetting that any multiple of a normal is a normal, and so thinking planes with different-looking equations are different.</li>
       <li>Using {m:b} and {m:c} as position vectors instead of vectors in the plane (end point minus start point).</li>
       <li>Choosing two parallel directions for a vector equation of a plane. They give a line.</li>
-      <li>Saying a line lies in a plane because {m:d"."n=0}. It is parallel to the plane, and lies in it only if {m:a"."n=k} as well.</li>
+      <li>Saying a line lies in a plane because {m:d"."n=0}. It is parallel to the plane, and lies in it only if {m:a"."n=h} as well.</li>
       <li>Using the cosine for the angle between a line and a plane. The angle with the plane has the sine.</li>
       <li>Giving the obtuse angle. The angle between two planes, or a line and a plane, is acute: use the modulus of the scalar product.</li>
       <li>Working with the calculator in radians. Check the mode.</li>
@@ -1100,7 +1101,7 @@
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="vector-planes">
-      <li><label><input type="checkbox"> write the equation of a plane from a point and a normal, in the forms {m:(r-a)"."n=0}, {m:r"."n=k} and {m:ax+by+cz=d}</label></li>
+      <li><label><input type="checkbox"> write the equation of a plane from a point and a normal, in the forms {m:(r-a)"."n=0}, {m:r"."n=h} and {m:n_1 x+n_2 y+n_3 z=h}</label></li>
       <li><label><input type="checkbox"> read a normal from a Cartesian equation, and test whether a point is on a plane</label></li>
       <li><label><input type="checkbox"> write a vector equation {m:r=a+lambda b+mu c}, and find a plane through three points</label></li>
       <li><label><input type="checkbox"> move between vector form and Cartesian form, finding a normal from two equations</label></li>
