@@ -551,10 +551,11 @@ test('lesson 3: every corner, side and area is worked out, and each wrong answer
 
 test('lesson 3: the figures, and the question that reads a picture', () => {
   const [A, B, C, D] = readPoints(FIGURES['complex-roots-choose-vertex']());
-  const roots = [A, B, C, D].map((point) => equalsNumber(powerOf(point, 3), c(-8)));
-  assert.deepEqual(roots, [true, false, false, false], 'only A is a root of z^3 = -8');
+  const roots = [A, B, C, D].map((point) => equalsNumber(powerOf(point, 2), c(2, 2 * Math.sqrt(3))));
+  assert.deepEqual(roots, [false, true, false, false], 'only B is a root of z^2 = 2 + 2 root 3 i');
   for (const point of [A, B, C, D]) assert.ok(near(Math.hypot(point.re, point.im), 2));
-  assert.deepEqual([B, C, D].map((point) => [powerOf(point, 3).re, powerOf(point, 3).im].map((x) => Math.round(x * 1e6) / 1e6 + 0)), [[0, 8], [0, -8], [0, 8]], 'the cubes the reasons name');
+  const R3 = Math.round(2 * Math.sqrt(3) * 1e6) / 1e6;
+  assert.deepEqual([A, C, D].map((point) => [powerOf(point, 2).re, powerOf(point, 2).im].map((x) => Math.round(x * 1e6) / 1e6 + 0)), [[-2, R3], [-4, 0], [2, -R3]], 'the squares the reasons name');
   const multipleChoice = QUESTIONS.find((question) => question.type === 'mc' && plain(question.text).includes('four points on the circle'));
   const options = [...multipleChoice.block.matchAll(/<li data-(correct|why="[^"]*")>([^<]*)<\/li>/g)];
   assert.deepEqual(options.map((option) => option[2]), ['Point A', 'Point B', 'Point C', 'Point D']);
@@ -580,15 +581,15 @@ test('lesson 4: every equation is solved by an independent method, and each wron
   // the slip's numbers are fourth roots of -1, not of -4
   fourthsOfMinus4.map((root) => scale(1 / SQRT2, root)).forEach((root) => assert.ok(equalsNumber(powerOf(root, 4), c(-1))));
   // z^6 + 7 z^3 - 8 = 0, by putting each answer back in
-  const sextic = (z) => add(add(powerOf(z, 6), scale(-7, powerOf(z, 3))), c(-8));
-  const sexticRoots = [...rootsOf(c(8), 3), ...rootsOf(c(-1), 3)];
+  const sextic = (z) => add(add(powerOf(z, 6), scale(-9, powerOf(z, 3))), c(8));
+  const sexticRoots = [...rootsOf(c(8), 3), ...rootsOf(c(1), 3)];
   sexticRoots.forEach((root) => assert.ok(same(sextic(root), c(0), 1e-9), `${JSON.stringify(root)} is a root`));
-  listCase('Solve {m:z^6-7z^3-8=0}', sexticRoots, [
-    { roots: [c(2), c(-1)], says: /two real roots/ },
-    { roots: [...rootsOf(c(1), 3), ...rootsOf(c(-8), 3)], says: /swapped the signs of the factors/ },
+  listCase('Solve {m:z^6-9z^3+8=0}', sexticRoots, [
+    { roots: [c(2), c(1)], says: /two real roots/ },
+    { roots: [...rootsOf(c(-8), 3), ...rootsOf(c(-1), 3)], says: /took the wrong signs/ },
   ], (root) => same(sextic(root), c(0), 1e-9));
   // the slip is the roots of (u - 8)(u + 1) = u^2 - 7u - 8, so z^6 - 7 z^3 - 8 is zero there and z^6 + 7 z^3 - 8 is not
-  [...rootsOf(c(1), 3), ...rootsOf(c(-8), 3)].forEach((root) => assert.ok(!same(sextic(root), c(0), 1e-6)));
+  [...rootsOf(c(-8), 3), ...rootsOf(c(-1), 3)].forEach((root) => assert.ok(!same(sextic(root), c(0), 1e-6)));
   // cos(2 pi / 5): the quadratic in w, and z + 1/z
   const fifthRoot = unit(TURN / 5);
   const quartic = [0, 1, 2, 3, 4].reduce((total, k) => add(total, powerOf(fifthRoot, k)), c(0));
@@ -598,7 +599,8 @@ test('lesson 4: every equation is solved by an independent method, and each wron
   const otherW = 2 * Math.cos((2 * TURN) / 5);
   assert.ok(near(otherW * otherW + otherW - 1, 0));
   assert.ok(near(Math.cos(TURN / 5), (Math.sqrt(5) - 1) / 4) && near(Math.cos((2 * TURN) / 5), -(Math.sqrt(5) + 1) / 4));
-  numberCase('Use this to find {m:cos frac(4pi, 5)}', Math.cos((2 * TURN) / 5), [{ value: otherW, says: /The cosine is half of it/ }, { value: Math.cos(TURN / 5), says: /cos frac\(2pi, 5\)/ }], { rounding: 0.0006 });
+  assert.ok(near(Math.cos(TURN / 10), -Math.cos((2 * TURN) / 5)), 'cos(pi/5) = -cos(4pi/5)');
+  numberCase('to find {m:cos frac(pi, 5)}', Math.cos(TURN / 10), [{ value: Math.cos((2 * TURN) / 5), says: /That is \{m:cos frac\(4pi, 5\)\}/ }, { value: -otherW, says: /did not halve/ }], { rounding: 0.0006 });
   // the quadratic with the roots e^(+-i pi/3)
   polynomialCase('whose roots are {m:2e^(i frac(pi, 3))} and {m:2e^(-i frac(pi, 3))}', (z) => z * z - 2 * z + 4, [
     { value: 'z^2-z+4', gives: (z) => z * z - z + 4, says: /left out the modulus 2/ },

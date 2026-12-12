@@ -578,12 +578,11 @@ test('spot the mistake: each slip is the one the right option names', () => {
   assert.equal(dotProduct(ben.line.point, ben.plane.normal), -1);
   assert.equal(meeting(ben.line, ben.plane).kind, 'parallel');
   checkChoice('<b>Ben says:</b>', /only makes the line parallel/);
-  // Chloe: 48.2 is the angle with the normal, 41.8 the angle with the plane
-  const [dChloe, nChloe] = [[1, 2, 2], [4, 0, 3]];
-  assert.equal(dotProduct(dChloe, nChloe), 10);
-  assert.equal(oneDecimal(angleBetween(dChloe, nChloe)), 48.2);
-  assert.equal(oneDecimal(lineToPlane(dChloe, nChloe)), 41.8);
-  assert.equal(90 - 41.8, 48.2);
+  // Chloe: 42.0 is the angle with the normal, 48.0 the angle with the plane
+  const [dChloe, nChloe] = [[2, 3, 6], [4, 0, 3]];
+  assert.equal(dotProduct(dChloe, nChloe), 26);
+  assert.equal(oneDecimal(angleBetween(dChloe, nChloe)), 42);
+  assert.equal(oneDecimal(lineToPlane(dChloe, nChloe)), 48);
   checkChoice('<b>Dev says:</b>', /multiples of each other, so the planes are parallel/);
   checkChoice('<b>Chloe says:</b>', /angle between the line and the normal/);
   // Dev: the planes x + y + z = 3 and 2x + 2y + 2z = 7 are parallel and different

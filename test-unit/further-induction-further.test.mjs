@@ -110,7 +110,7 @@ test('every typed number answer is worked out again from the question, and each 
   const factorialBeatsTwoPower = (n) => factorial(n) > 2 ** n;
   const factorialBeatsSquare = (n) => factorial(n) > n * n;
   worksFrom(factorialBeatsSquare, [3, 1]);
-  expectNumber('for {m:n=1}, {m:n=2} and {m:n=3}. Type the smallest', smallestStart(factorialBeatsSquare), [3, 1]);
+  expectNumber('{m:n!>n^2} is false for {m:n=1}. Type the smallest', smallestStart(factorialBeatsSquare), [3, 1]);
   expectNumber('Work out {m:6*2^5}', 6 * 2 ** 5, [2 ** 6, 6 * 2]);
   expectNumber('Work out {m:(n+1)!-1} when {m:n=5}', factorial(6) - 1, [factorial(6), factorial(5) - 1]);
   // lesson 3: values from the derivative engine

@@ -275,8 +275,8 @@ test('1. a line from a point and a direction: every answer and slip', () => {
 });
 
 test('2. the Cartesian form: every answer and slip', () => {
-  const l1 = lineOf([3, -1, 4], [2, 5, 3]);
-  assert.equal(cartesian(l1.point, l1.direction), 'frac(x-3, 2)=frac(y+1, 5)=frac(z-4, 3)');
+  const l1 = lineOf([3, -1, 4], [4, 3, 2]);
+  assert.equal(cartesian(l1.point, l1.direction), 'frac(x-3, 4)=frac(y+1, 3)=frac(z-4, 2)');
   check('Find its direction vector. Type it in the grid', l1.direction, [[/That is a point on the line/, l1.point]]);
   check('Find the position vector of one point on it', l1.point, [[/each number with the sign/, l1.point.map((value) => -value)], [/y and z numbers with the signs/, l1.point.map((value, axis) => axis === 0 ? value : -value)]]);
   const l2 = lineOf([2, -1, 4], [3, 2, 6]);
