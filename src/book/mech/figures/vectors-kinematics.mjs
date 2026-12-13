@@ -115,7 +115,7 @@ export const PATHS = {
   cubicWorked: { fx: (t) => t ** 3 + 3 * t, fy: (t) => 2 * t * t },
   forceWorked: { fx: (t) => 2 * t ** 3, fy: (t) => t * t - 4 * t },
   parabolaWorked: { fx: (t) => 3 * t, fy: (t) => t * t - 1 },
-  parabolaFaded: { fx: (t) => t + 1, fy: (t) => 2 * t * t },
+  parabolaFaded: { fx: (t) => t + 1, fy: (t) => 3 * t * t },
   questionCubic: { fx: (t) => t ** 3 + 5, fy: (t) => 4 * t * t },
   questionStraight: { fx: (t) => 4 + 2 * t, fy: (t) => -1 + 3 * t },
 };
@@ -305,7 +305,7 @@ export const FIGURES = {
     desc: 'A graph of y against x, in metres, with equal scales. A curve starts at a point just below the x-axis, on the y-axis, and rises to the right, getting steeper. A dot at its start is labelled t = 0.',
   }),
   'vectors-kinematics-faded-curve': xy({
-    id: 'vectors-kinematics-faded-curve', x: [0, 10, 2], y: [0, 10, 2], path: { ...PATHS.parabolaFaded, from: 0, to: 2 },
+    id: 'vectors-kinematics-faded-curve', x: [0, 10, 2], y: [0, 12, 2], path: { ...PATHS.parabolaFaded, from: 0, to: 2 },
     points: [{ x: 1, y: 0, label: 't = 0', dx: 12, dy: 24 }],
     title: 'The path of a particle that starts on the x-axis and curves steeply upwards to the right',
     desc: 'A graph of y against x, in metres, with equal scales. A curve starts at a point on the x-axis and rises to the right, getting steeper. A dot at its start is labelled t = 0.',
