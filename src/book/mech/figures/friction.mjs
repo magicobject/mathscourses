@@ -91,7 +91,7 @@ export const FIGURES = {
     desc: 'A block labelled 20 kilograms on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 50 N points to the right and upwards at 30 degrees above the horizontal, with the angle marked. An arrow labelled F, the friction, points to the left.',
     bodyLabel: '20 kg',
     forces: [weight, reaction, { label: '50 N', angle: 30 }, frictionLeft],
-    marks: [{ from: 0, to: 30, label: '30°' }],
+    marks: [{ from: 0, to: 30, label: '30\u00b0' }],
   }),
   'friction-q-block-pushed': () => onFloor('q-block-pushed', {
     title: 'A block pushed along a rough floor',
@@ -112,11 +112,10 @@ export const FIGURES = {
     forces: [weight, reaction, frictionLeft, velocity('u = 8 m s^-1')],
   }),
   'friction-q-box-shoved': () => onFloor('q-box-shoved', {
-    title: 'A box pushed by a force above the floor, aimed downwards',
-    desc: 'A block labelled 12 kilograms on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 50 N points to the right and downwards at 30 degrees below the horizontal, with the angle marked. An arrow labelled F, the friction, points to the left.',
+    title: 'A box pushed along and pressed down',
+    desc: 'A block labelled 12 kilograms on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 50 N points to the right and an arrow labelled 25 N points down. An arrow labelled F, the friction, points to the left.',
     bodyLabel: '12 kg',
-    forces: [weight, unknownReaction, { label: '50 N', angle: 330, length: 0.6 }, frictionLeft],
-    marks: [{ from: 330, to: 360, label: '30°' }],
+    forces: [{ ...weight, labelSide: 'left' }, unknownReaction, push('50 N'), { label: '25 N', angle: DOWN, labelSide: 'right' }, frictionLeft],
   }),
   'friction-q-sled': () => onFloor('q-sled', {
     title: 'A sled pulled at a steady speed',
@@ -291,7 +290,7 @@ export const FIGURES = {
     desc: 'A block labelled 30 kilograms on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T points to the right and upwards at 25 degrees above the horizontal, with the angle marked. An arrow labelled F, the friction, points to the left.',
     bodyLabel: '30 kg',
     forces: [weight, unknownReaction, { label: 'T', angle: 25, unknown: true }, frictionLeft],
-    marks: [{ from: 0, to: 25, label: '25°' }],
+    marks: [{ from: 0, to: 25, label: '25\u00b0' }],
   }),
   'friction-exam-parcel': () => onSlope('exam-parcel', {
     title: 'A parcel on a rough slope',

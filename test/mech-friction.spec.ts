@@ -125,7 +125,7 @@ test.describe('the Friction page marks answers as it promises', () => {
 test.describe('the figures are drawn from their forces and fit the screen', () => {
   const FORCE_COUNTS: Record<string, number> = {
     'crate-pushed': 4, 'box-limiting': 4, 'q-block': 4, 'q-suitcase': 4, 'q-box-pushed': 4, 'trolley-pushed': 5, 'box-sliding': 4, 'sack-pulled': 4,
-    'q-block-pushed': 5, 'q-puck': 4, 'q-crate-stopping': 4, 'q-box-shoved': 4, 'q-sled': 5, 'block-slope': 3, 'box-ramp': 3, 'slope-limiting': 3,
+    'q-block-pushed': 5, 'q-puck': 4, 'q-crate-stopping': 4, 'q-box-shoved': 5, 'q-sled': 5, 'block-slope': 3, 'box-ramp': 3, 'slope-limiting': 3,
     'q-slope-skier': 3, 'q-slope-tray': 3, 'q-slope-limiting': 3, 'q-slope-suitcase': 3, 'block-sliding-down': 4, 'parcel-pulled-up': 5,
     'particle-up-slows': 4, 'q-down-40': 4, 'q-hauled-up': 5, 'q-down-35': 4, 'q-up-20': 4, 'q-released': 3, 'block-components': 4, 'block-contact': 3,
     'block-slope-35': 3, 'q-block-rest': 4, 'model-smooth': 4, 'model-rough': 5, 'model-slope': 3, 'trolley-flip': 4, 'block-pulled-flip': 4,

@@ -55,7 +55,7 @@ test('the helpers here are right: hand-worked values', () => {
 
 // ---------- reading the page ----------
 
-const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-', nbsp: ' ', rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', divide: '/', times: '*', deg: '°' };
+const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-', nbsp: ' ', rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', divide: '/', times: '*', deg: '\u00b0' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);
 const plain = (text) => decode(text.replace(/\{m:([^{}]*)\}/g, '$1').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
@@ -98,7 +98,7 @@ const EXPECTED = [
   { find: 'block of mass 8 kg is pushed along a rough horizontal floor', key: () => (40 - greatestFriction(0.3, weightOf(8))) / 8, accuracy: 3, figure: 'friction-q-block-pushed', wrong: () => ({ 5: 40 / 8, 4.7: (40 - 0.3 * 8) / 8 }) },
   { find: 'puck of mass 0.4 kg', key: () => 0.15 * G, accuracy: 3, figure: 'friction-q-puck', wrong: () => ({ 0.15: 0.15, 1.5: 0.15 * 10 }) },
   { find: 'crate of mass 8 kg moves at 8 metres per second', key: () => distanceToStop(8, -0.25 * G), accuracy: 3, figure: 'friction-q-crate-stopping', wrong: () => ({ 12.8: distanceToStop(8, -0.25 * 10), 26.1: 64 / (0.25 * G) }) },
-  { find: 'A person pushes it with a force of 50 N', key: () => weightOf(12) + 50 * sin(30), accuracy: 3, figure: 'friction-q-box-shoved', wrong: () => ({ 92.6: weightOf(12) - 50 * sin(30), 118: weightOf(12) }) },
+  { find: 'A person pushes it along with a force that has a horizontal part of 50 N', key: () => weightOf(12) + 25, accuracy: 3, figure: 'friction-q-box-shoved', wrong: () => ({ 92.6: weightOf(12) - 25, 118: weightOf(12) }) },
   { find: 'Why is the friction smaller the second time' },
   { find: 'sled of mass 40 kg', key: () => 66 / weightOf(40), accuracy: 3, figure: 'friction-q-sled', wrong: () => ({ 5.94: weightOf(40) / 66, 0.673: 66 / 98 }) },
   // 3. rough slopes: will the body slip?
