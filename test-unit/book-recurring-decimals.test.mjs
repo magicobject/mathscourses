@@ -78,10 +78,10 @@ const unsimplifiedSlip = (numerator, denominator) => [`${numerator}/${denominato
 const overSlip = (numerator, denominator) => formsOf(numerator, denominator);
 
 // ---------- the page, split into questions ----------
-const NEW_SECTIONS_START = html.indexOf('<h2>4. Fractions as decimals</h2>');
+const NEW_SECTIONS_START = html.indexOf('<h2>4. Turning a fraction into a decimal</h2>');
 const NEW_SECTIONS_END = html.indexOf('<h2>I can&hellip;</h2>');
 const ORIGINAL_QUESTION_COUNT = 49; // questions before the new sections: their numbered ids must never shift
-const HIGHER_START = html.indexOf('<h2>6. Recurring decimals as fractions');
+const HIGHER_START = html.indexOf('<h2>6. Turning a recurring decimal into a fraction');
 const questionBlocks = (text) => {
   const openings = [...text.matchAll(/<div class="q"([^>]*)>/g)];
   return openings.map((opening, index) => ({ attributes: opening[1], markup: text.slice(opening.index, index + 1 < openings.length ? openings[index + 1].index : text.length) }));

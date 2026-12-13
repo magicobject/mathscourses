@@ -14,13 +14,15 @@ const isKs3 = (f) => /^(src\/book\/ks3\/|src\/pages\/courses\/ks3\/|scripts\/bui
 const isFurther = (f) => /^(src\/book\/further\/|src\/pages\/courses\/further-pure\/|scripts\/build-further\.mjs$|public\/css\/book-further\.css$|test\/further-|test\/support\/further-pages\.ts$|test-unit\/further)/.test(f);
 const isStats = (f) => /^(src\/book\/stats\/|src\/pages\/courses\/a-level-statistics\/|scripts\/build-stats\.mjs$|scripts\/stats-[a-z-]+\.mjs$|public\/css\/book-stats\.css$|test\/stats-|test\/support\/stats-pages\.ts$|test-unit\/stats)/.test(f);
 const isMech = (f) => /^(src\/book\/mech\/|src\/pages\/courses\/a-level-mechanics\/|scripts\/build-mech\.mjs$|public\/css\/book-mech\.css$|test\/mech-|test\/support\/mech-|test-unit\/mech)/.test(f);
+// The lesson starters (docs/starters.md): their content, build, script, style and tests.
+const isStarters = (f) => /^(src\/starters\/|scripts\/build-starters\.mjs$|public\/css\/starters\.css$|public\/js\/starters\.mjs$|test\/starters\.spec\.ts$|test-unit\/starters\.test\.mjs$)/.test(f);
 const alevelTopicOf = (f) => f.match(/^(?:src\/pages\/courses\/a-level\/|test\/alevel-)([a-z0-9-]+)\.(?:html|spec\.ts)$/)?.[1];
 const sharedAlevelSpecs = ['alevel-book', 'alevel-structure', 'alevel-layout', 'alevel-language', 'alevel-mc', 'alevel-key', 'alevel-math-fit'];
 const isGcsePage = (f) => /^src\/pages\/courses\/gcse\/[a-z0-9-]+\.html$/.test(f);
 
 /**
  * @param {string[]} changedFiles paths relative to the repo root
- * @returns {{ course: 'docs' | 'ks2' | 'ks3' | 'alevel' | 'further' | 'stats' | 'mech' | 'gcse' | 'all', unitTests: string, playwrightFilters: string[] | 'all' | 'none' }}
+ * @returns {{ course: 'docs' | 'ks2' | 'ks3' | 'alevel' | 'further' | 'stats' | 'gcse' | 'starters' | 'mech' | 'all', unitTests: string, playwrightFilters: string[] | 'all' | 'none' }}
  */
 export function testScopeFor(changedFiles) {
   const files = changedFiles.map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
@@ -36,6 +38,9 @@ export function testScopeFor(changedFiles) {
   }
   if (code.length && code.every(isMech)) {
     return { course: 'mech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/mech-'] };
+  }
+  if (code.length && code.every(isStarters)) {
+    return { course: 'starters', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/starters.spec.ts'] };
   }
   if (code.length && code.every((f) => alevelTopicOf(f))) {
     const topicSpecs = [...new Set(code.map(alevelTopicOf))]

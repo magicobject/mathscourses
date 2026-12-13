@@ -76,6 +76,28 @@ export function buildGraph(topics, { hasPage = null, resolveExternal = null } = 
   return byId;
 }
 
+/**
+ * Replace {roadmap} with a linked list of the page's numbered lesson sections ("<h2 id=...>3. Name</h2>"), in page
+ * order. A section may have one optional line under its heading, <p class="aim">...</p>, which the roadmap repeats.
+ * The name comes first: write an aim only where the name alone can't say what the section is for. Run after addHeadingIds.
+ */
+export function renderRoadmap(html, slug) {
+  if (!html.includes('{roadmap}')) return html;
+  const sections = [...html.matchAll(/<h2 id="([^"]+)">\s*\d+\.\s*([\s\S]*?)<\/h2>(\s*<p class="aim">([\s\S]*?)<\/p>)?/g)]
+    .map((m) => ({ id: m[1], name: m[2].trim(), aim: m[4]?.trim() }));
+  if (sections.length < 2) throw new Error(`${slug}: {roadmap} needs at least two numbered sections ("<h2>1. Name</h2>")`);
+  const items = sections.map((s) => `<li><a href="#${s.id}">${s.name}</a>${s.aim ? `<span class="roadmap-aim">${s.aim}</span>` : ''}</li>`);
+  // The practice and review sections (Flip it, Spot the mistake, Exam style ...) on one line under the plan, so nothing the
+  // old "On this page" box listed is lost. Not the warm-up or the many "Check your knowledge" sets.
+  const firstLesson = html.indexOf(`<h2 id="${sections[0].id}"`);
+  const extras = [...html.slice(firstLesson).matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)]
+    .filter((m) => !/^\s*\d+\./.test(m[2]) && !/^\s*(Check your knowledge|Warm-up)/.test(m[2]))
+    .map((m) => `<a href="#${m[1]}">${m[2].replace(/<[^>]+>/g, '').trim()}</a>`);
+  const alsoLine = extras.length ? `<p class="roadmap-also"><b>Also on this page:</b> ${extras.join(' &middot; ')}</p>` : '';
+  const nav = `<nav class="roadmap" aria-labelledby="roadmap-title"><h2 id="roadmap-title">The plan for this page</h2><ol>${items.join('')}</ol>${alsoLine}</nav>`;
+  return html.replace('{roadmap}', () => nav);
+}
+
 // Give every <h2> and <h3> without an id a stable one ("s-measuring-turns") so "On this page" links work with no script.
 export function addHeadingIds(html) {
   const used = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));

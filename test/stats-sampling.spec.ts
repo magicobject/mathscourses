@@ -133,8 +133,8 @@ test.describe('the figures and the data-set table carry their data', () => {
   test('"Skip to the lesson" goes to the first lesson heading, and no id is used twice', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-populations-censuses-and-samples$/);
-    await expect(page.locator('#s-1-populations-censuses-and-samples')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-why-sample-populations-censuses-and-sa$/);
+    await expect(page.locator('#s-1-why-sample-populations-censuses-and-sa')).toBeVisible();
     const seen = new Map<string, number>();
     for (const found of BUILT.matchAll(/\sid="([^"]+)"/g)) seen.set(found[1], (seen.get(found[1]) ?? 0) + 1);
     expect([...seen].filter(([, count]) => count > 1)).toEqual([]);

@@ -103,3 +103,11 @@ test('Mechanics files with shared engine files or another course run everything'
 test('an empty change list runs everything', () => {
   assert.equal(testScopeFor([]).playwrightFilters, 'all');
 });
+
+test('lesson starter files alone run the starters spec; with a shared file they run everything', () => {
+  const scope = testScopeFor(['src/starters/content/nature.mjs', 'src/starters/calendar.mjs', 'public/js/starters.mjs', 'test/starters.spec.ts']);
+  assert.equal(scope.course, 'starters');
+  assert.deepEqual(scope.playwrightFilters, ['test/starters.spec.ts']);
+  assert.equal(testScopeFor(['src/starters/calendar.mjs', 'scripts/page-shell.mjs']).playwrightFilters, 'all');
+  assert.equal(testScopeFor(['src/starters/calendar.mjs', 'src/pages/teachers.html']).playwrightFilters, 'all');
+});
