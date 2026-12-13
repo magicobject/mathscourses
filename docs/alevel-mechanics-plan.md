@@ -43,7 +43,7 @@ No change to the shared build or to any other book.
 
 1. **Build:** `scripts/build-mech.mjs`, a config for `buildTopicBook`, run by `scripts/build.mjs` after the Statistics build.
 2. **Parallel authoring.** A topic's author touches only files named after the topic, so branches never conflict (section 6).
-3. **Glossary.** `src/book/mech/glossary.mjs` reads every file in `src/book/mech/glossary/`; one file per topic, named by the topic id. It stays empty until the book has a glossary page (the build refuses a term before then).
+3. **Glossary.** `src/book/mech/glossary.mjs` reads every file in `src/book/mech/glossary/`; one file per topic, named by the topic id. Each term has one owner topic and is linked once, as `{term:id|...}`, in that topic's teaching text; the page is `glossary.html` ("The language of A-level mechanics").
 4. **Figures:** `src/book/mech/figure-lib.mjs` (section 8).
 5. **Test scope:** a `mech` course in `scripts/test-scope.mjs`, with a unit test.
 6. **Answers:** `value` and `exact` modes are enough. The Statistics book's per-topic check of stated accuracy applies: read the accuracy from the question text, check each key is written to exactly that accuracy, recompute independently, and refuse a key whose unrounded value is within about 1e-6 of a rounding boundary. A question that uses g gives the value of g in its text unless it is the default 9.8.
