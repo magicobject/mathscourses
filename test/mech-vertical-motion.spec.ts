@@ -117,12 +117,13 @@ test.describe('the figures and the links are drawn', () => {
     await expect(dropped.locator('circle.pt[data-t="3"][data-y="29.4"]')).toHaveCount(1);
   });
 
-  test('the sketch of a ball on its way up has an upward velocity arrow and a downward acceleration arrow, both dashed', async ({ page }) => {
+  test('the sketch of a ball on its way up has an upward dashed velocity arrow and a downward dotted double-headed acceleration arrow', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const figure = page.locator('svg[aria-labelledby="vertical-motion-going-up-t vertical-motion-going-up-d"]');
-    await expect(figure.locator('[data-force="v (up)"][data-angle="90"][data-kind="motion"]')).toHaveCount(1);
-    await expect(figure.locator('[data-force="a (down)"][data-angle="270"][data-kind="motion"]')).toHaveCount(1);
-    await expect(figure.locator('line.motion-arrow')).toHaveCount(2);
+    await expect(figure.locator('[data-force="v (up)"][data-angle="90"][data-kind="velocity"]')).toHaveCount(1);
+    await expect(figure.locator('[data-force="a (down)"][data-angle="270"][data-kind="acceleration"]')).toHaveCount(1);
+    await expect(figure.locator('g[data-force] line.velocity-arrow')).toHaveCount(1);
+    await expect(figure.locator('g[data-force] line.acceleration-arrow')).toHaveCount(1);
   });
 
   test('the weight of a falling apple is a solid force arrow pointing down, not a dashed motion arrow', async ({ page }) => {
