@@ -84,10 +84,10 @@ A rule that the reviews keep finding belongs in a test, not only in a guide:
   - `test-unit/markscheme-keys.test.mjs` (GCSE, A-level, Further Pure): a mark scheme's final number equals the key.
   - `test-unit/further-asked-letter.test.mjs` (Further Pure): every asked-for letter is in its question.
   - Course-specific checks: worked steps say "because" and figure titles and descs never name the right option (KS3, `test-unit/support/ks3-lints.mjs`); expressions don't break across lines (KS2, KS3 and some Further pages); math-fit at 320px (`test/alevel-math-fit.spec.ts` and the Further per-topic specs); axe on every page and state. **A new course must register its pages for each** (`test/support/pages.ts`, `test/support/book-pages.ts`) or add its own.
+  - `test-unit/course-lessons-sweep.test.mjs` (every course, found by folder, so a new course is covered at once): banned words, a "Type it like" sample never the answer, no figure title or description saying a typed or multiple-choice answer, no external link in a course page's main content. Existing faults are in pinned lists (the wording counts in `test-unit/fixtures/course-lessons-known-wording.json`, the rest in the test file), so new ones fail.
 - **Not yet built (to add):**
   - the repeat check for questions on every course, comparing numbers, expressions and equations as well as matrices;
-  - a "Type it like" check: a sample never equals the question's answer;
-  - an answer-in-question check: no key equals a number or expression printed in its own question.
+  - an answer-in-question check on every course: no key equals a number or expression printed in its own question (`test-unit/stats-no-repeat.test.mjs` does it for Statistics only; a plain "key appears in the question" scan gave about a thousand hits elsewhere, mostly honest ones such as the median of a list that is in the list, so it needs a smarter rule).
 
 ## 6. Working on many pages at once
 
@@ -116,3 +116,45 @@ A rule that the reviews keep finding belongs in a test, not only in a guide:
 - The voice says the letter A as "eigh". Decided 12 Dec 2026, and in the code once the speech-rules PR merges (until then `book-speech.mjs` only respells the letter A): names made of several capitals are spelled letter by letter with spaces and no pauses ("V eigh B C D"), and a unit after "in" is said in full ("in metres").
 - Never put an answer in text that is read aloud before the student has tried.
 - After a speech-rule change, re-record every clip whose spoken text changes, and check them with `scripts/audio-check.py`. The owner listens to a sample.
+
+## 9. Which rule is enforced by which test (audit, 13 Dec 2026)
+
+"Honour system" means only a reviewer can catch it. A check that covers some courses is marked so, and the courses it leaves out are where the next check should be widened. Judgement rules (clarity, tone) stay with the reviews and are marked "not yet: needs review"; they are not meant to be automated.
+
+Narration and recordings: the owner decided (13 Dec 2026) that there will be no recordings for A-level and beyond. The listening rules (row 29) therefore apply to GCSE, KS2 and KS3 only.
+
+| # | Rule | Enforced by | Courses covered |
+|---|------|-------------|-----------------|
+| 1 | A question repeats no worked or faded example, Key idea or earlier question (section 1) | `faded-no-repeat`; `further-no-repeat`; `stats-no-repeat`; the KS3 check-question rule in `ks3.test.mjs` | Faded vs worked: all courses. Questions vs worked examples: Further Pure (listed pages), Statistics, KS3 only. GCSE, A-level Pure, KS2: not yet |
+| 2 | No answer printed in a Key idea | not yet | none |
+| 3 | A "Type it like" sample is never the answer | `course-lessons-sweep` (new); `stats-no-repeat` | All courses. 8 existing questions are pinned |
+| 4 | No answer in a figure title, desc or label | `course-lessons-sweep` (new: typed and multiple-choice answers in title and desc); `ks3.test` and `ks3-lints` (KS3, clue and figure text) | All courses for title and desc. Text drawn inside a figure: not yet. 13 existing figures are pinned |
+| 5 | No answer given as data in its own question | `stats-no-repeat` | Statistics only |
+| 6 | Show every step; never assert one | not yet: needs review (KS3 only checks that worked steps say "because", `ks3-lints`) | KS3 partly |
+| 7 | A number example before the letters | not yet: needs review | none |
+| 8 | A reason for every rule within reach | not yet: needs review | none |
+| 9 | Only what the prerequisites teach | The build fails on an unknown prerequisite, a cycle or an unknown term (`topics.mjs`, `glossary.mjs`). What a page actually uses: not yet, needs review | Graph: every course with a topic graph. Content: none |
+| 10 | Define before use | not yet: needs review | none |
+| 11 | One meaning per letter on a page | `figure-letter-labels` (triangle figures against their text); `alevel-letter-keys` (ordered letter answers) | Triangles: all courses. Letter keys: A-level. Rest: not yet |
+| 12 | Easier before harder; nothing used before it is taught | not yet: needs review | none |
+| 13 | No claims that depend on topic order ("the next topic") | not yet: 44 pages say "next topic", "later topic" or similar; a check would compare each claim with the topic graph | none |
+| 14 | No overclaims or unsourced exam-board claims | not yet: needs review (`spec-refs.mjs` is the source for GCSE claims, used in some GCSE tests) | none |
+| 15 | Figures agree with the text | `figure-letter-labels`; `diagram-labels.spec` (label size); the per-topic figure tests (`further-figures`, `stats-figures`, `alevel-figure-ux`) | Triangles: all. Label size: GCSE. Per-topic figure tests: A-level, Further, Statistics. Otherwise needs review |
+| 16 | Lesson text never gives away a later answer | not yet: needs review | none |
+| 17 | Banned words: just, simply, easy, easily, obviously, clearly | `course-lessons-sweep` (new, a ceiling per page); per-page checks in many `further-*` and `stats-*` tests; `ks2.test`, `ks3.test` | All courses. 80 pages still use one (pinned counts) |
+| 18 | Numerator and denominator, never top and bottom | `numerator-denominator` | A-level, Further Pure, Statistics (the rule is for those) |
+| 19 | Plain, short sentences | `ks3-lints` (35-word ceiling) | KS3 only. A word count over every course was not cheap to pin (about 440 long sentences), so: not yet elsewhere |
+| 20 | Formulas fit 320px; no sideways scroll | Playwright: `alevel-math-fit`, `alevel-layout`, the Further and Statistics per-topic specs, `ks2-layout`, `accessibility` (site pages and lesson plans at 320px) | A-level, Further Pure, Statistics, KS2. GCSE and KS3 topic pages: not yet |
+| 21 | The notation decisions of section 3 | `further-asked-letter` (asked letters); `markscheme-keys`; `alevel-letter-keys`. The letter conventions (p, q, roots, k as the unit vector, lines as a + lambda d) | Asked letters: Further only. Conventions: not yet |
+| 22 | A mark scheme's final answer equals the key | `markscheme-keys` | GCSE, A-level, Further Pure (Statistics and KS2, KS3: not yet) |
+| 23 | Every letter a question asks for appears in the question | `further-asked-letter` | Further Pure only |
+| 24 | Each topic has its required parts: check sets, Flip it, "Help, I'm stuck!", wrong-answer messages, exam questions | Playwright `book.spec` and the per-course structure specs; `exam-section-size` | All courses (counts differ by course); exam size: Further Pure |
+| 25 | Every keyed answer is accepted by the checker, and no wrong value is | `book-answer-sweep`, `book-answer-pages`, `book-content`, `book-blanks` and the per-topic tests | All courses |
+| 26 | Zero axe violations on every page, light and dark | `accessibility.spec` (pages registered in `test/support/pages.ts` and `book-pages.ts`) | All registered pages. A new course must register |
+| 27 | No third-party script, font, image or frame | `no-third-party-assets`, `no-third-party.spec` | All courses |
+| 28 | No external links in a course | `course-lessons-sweep` (new: built pages, main content) | All courses |
+| 29 | Listening: letter A as "eigh", spelled capitals, units in full, no answer read before trying; recordings redone and checked | `book-speech`, `book-audio`, `book-voice`, `audio-check.py` | GCSE, KS2, KS3 only (no recordings for A-level and beyond) |
+
+Counts (29 rules): before this audit 18 had some check and 11 had none; now 19 have a check and 10 have none (rows 2, 6 to 10, 12, 13, 14 and 16 need review or a new design). Many of the 19 are partial: the Courses column says where.
+
+The process rules in sections 4, 6 and 7 (independent reviews, one worktree per batch, one Playwright run at a time) are about how the work is done, not about a page, so they are not in the table; CI and the auto-merge gate carry what can be machine-checked.
