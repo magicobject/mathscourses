@@ -178,3 +178,12 @@ Every course here follows England's National Curriculum (KS1 to KS3) and the Eng
 - **A Welsh-language version:** is it worthwhile? Weigh demand (Welsh-medium schools and learners), the cost of translating and keeping two versions in step, recordings (Listen would need Welsh voices, on-device only, under the book's privacy rules), the answer checker's words (units, "and", "or"), glossary and search, and whether a partial version (for example the GCSE book or the KS2 missions first) would be more useful than none. Any translation needs a fluent checker; machine translation alone is not enough for children's maths.
 - **Output:** a short report in `docs/` with a recommendation per nation and a yes, no or "pilot first" on Welsh, for the owner to decide. Facts about each syllabus must come from the official specification documents, with no invented content (the usual rule).
 - **Constraint:** the site stays anonymous. Nothing in the report or any new page may name the owner or link to the owner's other sites.
+
+## Idea: a Discrete / Decision Maths book for A-level Further Maths (owner, 13 Dec 2026; low priority)
+
+Low priority: pick up only after the clarity review and the open priority items. Since the 2017 reform, discrete maths is not in A Level Maths; it is an optional applied module in Further Maths only (Edexcel Decision 1 and 2, AQA Discrete, OCR A Discrete Mathematics, MEI Modelling with Algorithms). The audience is narrower than statistics: only students whose school picks that option.
+
+- **Likely content (to confirm against each board's specification, no invented content):** graphs and networks (Prim, Kruskal, Dijkstra, route inspection, travelling salesperson bounds); algorithms (sorting, bin packing, complexity); critical path analysis; linear programming (graphical and simplex); flows, matchings and allocation, the transportation problem, game theory, dynamic programming, recurrence relations, counting.
+- **Overlap:** proof by induction and recurrence relations are already in Further Pure; link rather than repeat.
+- **Interactives worth having:** step-through algorithm players on a network, a critical path builder, a feasible-region plotter. All on-device, no third-party requests.
+- **First step when started:** a syllabus check across the four boards (like `ks3-syllabus-check.md`), then a one-topic pilot (for example Kruskal and Prim) before committing to a book. Stop and ask the owner before starting, as for section 7.
