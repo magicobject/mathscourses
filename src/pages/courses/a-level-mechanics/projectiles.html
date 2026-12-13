@@ -1,0 +1,763 @@
+<main class="book strand-me-motion" data-calc="scientific" data-book-page="topic" data-topic="projectiles">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Motion &middot; Part 2</span>
+      <h1>Projectiles</h1>
+      <p class="lead">A football is kicked. It rises, curves over and comes down some way off. A diver runs off the end of a board and lands in the water out in front of it. In each case the object moves sideways and up and down at the same time, and the only thing that changes its motion is gravity. This page shows you how to split the motion into two separate straight-line motions, solve each with the formulae you already know, and join them with the one thing they share: the time. You find how long a flight lasts, how far it goes, how high it climbs, where it is at a given moment, and how fast and in which direction it is moving.</p>
+      <p class="where-use"><b>Where you will use this:</b> in The path of a projectile, the next topic in this strand, where you remove the time to get the equation of the whole path.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Projectiles</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on Motion under gravity in this course, for the up-and-down motion of a ball, on Kinematics with vectors, for <b>i</b> and <b>j</b> notation and the speed and direction of a velocity, and on <a href="../gcse/trigonometry.html">GCSE trigonometry</a>, for sine, cosine and tangent in a right-angled triangle. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-launch-velocity-and-its-two-parts">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Projectile motion is part of the A-level Mathematics content set by the Department for Education, so every board covers it. Boards differ on whether you must derive formulae for the range and the greatest height, which the next topic does. Check your own board&rsquo;s specification for its exact wording.</p>
+    <p><b>Calculator or by hand?</b> The calculator on this page is a scientific one. Use it for sine, cosine, tangent and square roots, and check that it is in degrees. Keep the full values while you work, and round only the final answer.</p>
+    <p><b>Accuracy.</b> Take {m:g=9.8} metres per second squared unless a question says otherwise. Every question that asks for a number says how accurately to give it. &ldquo;Exactly&rdquo; is used when the numbers in the question are exact and {m:g} is not needed. Any answer that uses {m:g=9.8} is asked to 3 significant figures, because {m:g=9.8} is itself rounded. Type the number only, with no units. Type a negative answer with a minus sign.</p>
+    <p><b>Letters and directions.</b> Every flight on this page is in one vertical plane, with <b>i</b> pointing across (to the right) and <b>j</b> pointing up. The launch velocity is {m:p}<b>i</b> + {m:q}<b>j</b> metres per second: {m:p} is its across part and {m:q} is its up part. The launch speed is {m:u} metres per second, and {m:theta} is the angle above the horizontal. Time {m:t} is in seconds. {m:x} is the horizontal distance from the launch point, and {m:y} is the height above the launch point, both in metres, so a point below the launch point has a negative {m:y}. {m:w} is the up velocity at time {m:t}, in metres per second, with up as positive. A height written {m:h} in a figure is the height of that point above the ground. The units in a figure are written m s<sup>&minus;1</sup> for metres per second, as in Units and modelling.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="9.19" data-mode="value">
+      <p class="qtext">A right-angled triangle has a longest side of 12 centimetres, and an angle of {m:40deg} between that side and another side. Find the length of that other side, in centimetres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The other side is next to the angle, and the longest side is the hypotenuse.</li><li>Next to the angle and the hypotenuse: that is the cosine.</li></ol>
+        <ul class="wrong">
+          <li data-if="7.71">That is {m:12*sin 40deg}, the side opposite the angle. The side next to the angle uses the cosine.</li>
+        </ul>
+      <div class="solution"><p>The side next to the angle is the hypotenuse times the cosine: {m:12*cos 40deg=9.19} centimetres, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.56" data-mode="value">
+      <p class="qtext">Solve {m:5t^2-12t-2=0}. Give the positive solution to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the quadratic formula with {m:a=5}, {m:b=-12} and {m:c=-2}.</li><li>One solution is positive and one is negative. Give the positive one.</li></ol>
+        <ul class="wrong">
+          <li data-if="-0.156">That is the negative solution, {m:frac(12-sqrt(184), 10)}. The question asks for the positive one.</li>
+        </ul>
+      <div class="solution"><p>{m:t=frac(12+-sqrt(144+40), 10)=frac(12+-13.565, 10)}. The positive solution is {m:frac(25.565, 10)=2.56} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">A skater glides in a straight line at a steady 7.5 metres per second, with nothing speeding her up or slowing her down. How far does she go in 4 seconds, in metres, exactly? Type the number only.</p>
+      <ol class="ladder"><li>With no acceleration the speed stays the same.</li><li>Distance is speed times time.</li></ol>
+        <ul class="wrong">
+          <li data-if="11.5">You added the speed and the time. The distance travelled is the speed multiplied by the time.</li>
+        </ul>
+      <div class="solution"><p>{m:7.5*4=30} metres.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="-2.72" data-mode="value">
+      <p class="qtext">A ball is thrown straight up at 11 metres per second. Take up as positive. Find its velocity 1.4 seconds later, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:v=u+at} with {m:a=-9.8}.</li><li>The acceleration is downwards, so it is negative when up is positive.</li></ol>
+        <ul class="wrong">
+          <li data-if="24.72">You used {m:+9.8} for the acceleration. With up as positive, gravity gives {m:-9.8}.</li>
+        </ul>
+      <div class="solution"><p>{m:v=11+(-9.8)*1.4=11-13.72=-2.72}. The ball is already coming down, at 2.72 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3.6" data-mode="value">
+      <p class="qtext">A ball is thrown straight up at 8.4 metres per second. Find the greatest height it reaches above its starting point, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest height the velocity is 0.</li><li>Use {m:v^2=u^2+2as} with {m:a=-9.8}.</li></ol>
+        <ul class="wrong">
+          <li data-if="7.2">You used {m:2*9.8} as if it were {m:9.8}. The formula is {m:0=8.4^2+2*(-9.8)s}, so {m:19.6s=8.4^2}.</li>
+        </ul>
+      <div class="solution"><p>{m:0=8.4^2+2*(-9.8)s}, so {m:19.6s=70.56} and {m:s=3.6} metres.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The launch velocity and its two parts</h2>
+    <p><b>An example first.</b> A ball is kicked from level ground with a velocity of 6<b>i</b> + 8<b>j</b> metres per second. Every second, at the start, the ball moves 6 metres across and 8 metres up. Its launch speed is {m:sqrt(6^2+8^2)=sqrt(100)=10} metres per second, and the angle above the horizontal has {m:tan theta=frac(8, 6)}, so {m:theta=tan^(-1)(frac(8, 6))=53.1deg}.</p>
+    <figure class="figure-lg">{fig:projectiles-intro-kick}<figcaption>The path of the ball, drawn to scale. The long arrow is the launch velocity. The dashed arrows are its two parts, 6 across and 8 up. The curve is a parabola, which you will meet again in the next topic.</figcaption></figure>
+    <p>The across part and the up part are the two short sides of a right-angled triangle, and the launch velocity is the long side. That is why trigonometry is the tool for moving between a speed and an angle on one side, and the two parts on the other.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>A launch velocity {m:p}<b>i</b> + {m:q}<b>j</b> has an <b>across part</b> {m:p} and an <b>up part</b> {m:q}. They are the short sides of a right-angled triangle whose long side is the launch speed {m:u}.</li>
+        <li>From a speed {m:u} and an angle {m:theta} above the horizontal: {m:p=u cos theta} and {m:q=u sin theta}. The cosine goes with the side next to the angle, and the sine with the side opposite it.</li>
+        <li>From the two parts: {m:u=sqrt(p^2+q^2)} and {m:tan theta=frac(q, p)}.</li>
+        <li>A launch <b>horizontally</b> has {m:theta=0deg}, so {m:q=0}. A launch <b>below</b> the horizontal has a negative {m:q}.</li>
+        <li>A <b>projectile</b> is an object that is launched and then moves with nothing but gravity acting on it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a speed and an angle to the two parts</h3>
+      <p>A ball is hit at 18 metres per second at {m:50deg} above the horizontal. Find the across and up parts of its launch velocity, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectiles-worked-resolve}<figcaption>The launch velocity and its two parts.</figcaption></figure>
+      <ol class="steps"><li>The across part is next to the angle: {m:p=18 cos 50deg=11.57}, which is 11.6 to 3 significant figures.</li><li>The up part is opposite the angle: {m:q=18 sin 50deg=13.79}, which is 13.8 to 3 significant figures.</li><li>Check with Pythagoras: {m:sqrt(11.57^2+13.79^2)=sqrt(133.9+190.2)=18.0}, the launch speed.</li></ol>
+      <p>The launch velocity is 11.6<b>i</b> + 13.8<b>j</b> metres per second.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the two parts to a speed and an angle</h3>
+      <p>A ball is launched with a velocity of 8<b>i</b> + 15<b>j</b> metres per second. Find the launch speed, and the angle above the horizontal to 1 decimal place.</p>
+      <figure class="figure-lg">{fig:projectiles-worked-components}<figcaption>The launch velocity and its two parts.</figcaption></figure>
+      <ol class="steps"><li>The speed is the long side: {m:u=sqrt(8^2+15^2)=sqrt(64+225)=sqrt(289)=17}.</li><li>The angle has the up part opposite it and the across part next to it: {m:tan theta=frac(15, 8)}.</li><li>So {m:theta=tan^(-1)(frac(15, 8))=61.93deg}, which is {m:61.9deg} to 1 decimal place.</li></ol>
+      <p>The launch speed is 17 metres per second, at {m:61.9deg} above the horizontal.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball is thrown at 30 metres per second at {m:20deg} above the horizontal. Find the across and up parts of its launch velocity, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectiles-faded-resolve}<figcaption>The launch velocity and its two parts, as letters.</figcaption></figure>
+      <ol class="steps"><li>The across part is {m:p=30 cos 20deg=}<span class="blank" data-answers="28.2">___</span>.</li><li>The up part is {m:q=30 sin 20deg=}<span class="blank" data-answers="10.3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:30 cos 20deg=28.19}, which is 28.2, and {m:30 sin 20deg=10.26}, which is 10.3. The launch velocity is 28.2<b>i</b> + 10.3<b>j</b> metres per second.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the launch velocity and its two parts</h2>
+    <div class="q" data-answers="23.7" data-mode="value">
+      <p class="qtext">A javelin leaves the hand at 28 metres per second, {m:32deg} above the horizontal. Find the across part {m:p} of its launch velocity, in metres per second, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-javelin}</figure>
+      <ol class="ladder"><li>The across part is the side next to the angle.</li><li>Multiply the speed by the cosine of the angle.</li></ol>
+        <ul class="wrong">
+          <li data-if="14.8">That is {m:28 sin 32deg}, the up part. The across part is next to the angle, so it uses the cosine.</li>
+        </ul>
+      <div class="solution"><p>{m:p=28 cos 32deg=23.75}, which is 23.7 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="7.78" data-mode="value">
+      <p class="qtext">Water leaves a hose at 9.5 metres per second, {m:55deg} above the horizontal. Find the up part {m:q} of its launch velocity, in metres per second, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-hose}</figure>
+      <ol class="ladder"><li>The up part is the side opposite the angle.</li><li>Multiply the speed by the sine of the angle.</li></ol>
+        <ul class="wrong">
+          <li data-if="5.45">That is {m:9.5 cos 55deg}, the across part. The up part is opposite the angle, so it uses the sine.</li>
+        </ul>
+      <div class="solution"><p>{m:q=9.5 sin 55deg=7.78} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">A ball is launched with a velocity of 20<b>i</b> + 21<b>j</b> metres per second. Find its launch speed, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The two parts are the short sides of a right-angled triangle. The speed is the long side.</li><li>Square each part, add, then take the square root.</li></ol>
+        <ul class="wrong">
+          <li data-if="41">You added the two parts. The speed is {m:sqrt(20^2+21^2)}, from Pythagoras&rsquo; theorem.</li>
+        </ul>
+      <div class="solution"><p>{m:sqrt(20^2+21^2)=sqrt(400+441)=sqrt(841)=29} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="29.1" data-mode="value">
+      <p class="qtext">A ball is launched with a velocity of 18<b>i</b> + 10<b>j</b> metres per second. Find the angle above the horizontal, in degrees, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>The up part is opposite the angle and the across part is next to it.</li><li>{m:tan theta=frac(q, p)}. Use the inverse tangent.</li></ol>
+        <ul class="wrong">
+          <li data-if="60.9">That is the angle from the vertical, {m:tan^(-1)(frac(18, 10))}. The up part, 10, goes on the top: {m:tan theta=frac(10, 18)}.</li>
+        </ul>
+      <div class="solution"><p>{m:tan theta=frac(10, 18)}, so {m:theta=tan^(-1)(frac(10, 18))=29.05deg}, which is {m:29.1deg} to 1 decimal place.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Flights that return to the launch level</h2>
+    <p><b>An example first.</b> A ball leaves level ground with a velocity of 14<b>i</b> + 24.5<b>j</b> metres per second. Look at the two parts of the motion separately. Across, nothing pushes the ball sideways, so the across velocity stays at 14 for the whole flight. Up, gravity slows the ball by 9.8 metres per second every second. The graph shows both. The up velocity falls from 24.5 to 0, then carries on to negative values as the ball comes down.</p>
+    <figure class="figure-lg">{fig:projectiles-two-lines}<figcaption>The two parts of the velocity against time. The dashed line is the across part and it is flat. The solid line is the up part and it falls steadily.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li><b>Across:</b> there is no acceleration, so the velocity stays {m:p} and the distance is {m:x=pt}.</li>
+        <li><b>Up:</b> the acceleration is {m:-9.8}, so {m:w=q-9.8t} and {m:y=qt-4.9t^2}. These are the formulae {m:v=u+at} and {m:s=ut+frac(1, 2)a t^2} with {m:q} as the starting up velocity.</li>
+        <li>The two parts <b>share the time</b> {m:t}. That is the only link between them. Find {m:t} from the up motion, then use it in the across motion.</li>
+        <li>Back at the launch level, {m:y=0}. This gives the <b>time of flight</b>. The distance across in that time is the <b>range</b>.</li>
+        <li>At the highest point the up velocity is 0, and the ball is still moving across at {m:p}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: time of flight, range and greatest height</h3>
+      <p>A ball leaves level ground with a velocity of 14<b>i</b> + 24.5<b>j</b> metres per second. Find the time of flight, the range and the greatest height, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectiles-worked-level}<figcaption>The path. The range is the distance {m:x}, and the greatest height is {m:h}.</figcaption></figure>
+      <ol class="steps"><li>The ball is back on the ground when {m:y=0}: {m:24.5t-4.9t^2=0}, so {m:t(24.5-4.9t)=0}.</li><li>The solution {m:t=0} is the launch. The other is {m:24.5-4.9t=0}, so {m:t=frac(24.5, 4.9)=5}. The time of flight is 5 seconds.</li><li>The range is the across distance in that time: {m:x=14*5=70} metres.</li><li>At the greatest height the up velocity is 0: {m:0=24.5-9.8t}, so {m:t=2.5}. Half the flight, as the path is the same shape both sides.</li><li>The height then is {m:y=24.5*2.5-4.9*2.5^2=61.25-30.625=30.625}.</li></ol>
+      <p>The time of flight is 5.00 seconds, the range is 70.0 metres and the greatest height is 30.6 metres.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: starting from a speed and an angle</h3>
+      <p>A cricket ball is hit from level ground at 22 metres per second, {m:35deg} above the horizontal. Find the time of flight and the range, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectiles-worked-angle}<figcaption>The path, with the two parts of the launch velocity as letters.</figcaption></figure>
+      <ol class="steps"><li>Find the two parts first: {m:p=22 cos 35deg=18.02} and {m:q=22 sin 35deg=12.62}.</li><li>Back on the ground, {m:y=0}: {m:qt-4.9t^2=0}, so {m:t=frac(q, 4.9)=frac(2q, 9.8)}.</li><li>{m:t=frac(2*12.62, 9.8)=2.575}, which is 2.58 seconds to 3 significant figures.</li><li>The range is {m:x=pt=18.02*2.575=46.4} metres.</li></ol>
+      <p>The time of flight is 2.58 seconds and the range is 46.4 metres.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A stone is thrown from level ground with a velocity of 16<b>i</b> + 19.6<b>j</b> metres per second. Find the time of flight and the range, exactly.</p>
+      <figure class="figure-lg">{fig:projectiles-faded-level}<figcaption>The path of the stone.</figcaption></figure>
+      <ol class="steps"><li>The up velocity is 0 at the top: {m:19.6-9.8t=0}, so the time to the highest point is {m:t=}<span class="blank" data-answers="2">___</span> seconds.</li><li>The time of flight is twice that: <span class="blank" data-answers="4">___</span> seconds.</li><li>The range is {m:16*4=}<span class="blank" data-answers="64">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The time to the highest point is {m:frac(19.6, 9.8)=2} seconds, the time of flight is {m:2*2=4} seconds and the range is {m:16*4=64} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flights that return to the launch level</h2>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">A golf ball leaves level ground with a velocity of 20<b>i</b> + 12.25<b>j</b> metres per second. Find its range, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-range}</figure>
+      <ol class="ladder"><li>First find the time of flight from the up motion: back on the ground, {m:y=0}.</li><li>Then multiply the across velocity by that time.</li></ol>
+        <ul class="wrong">
+          <li data-if="25">That uses the time to the top, 1.25 seconds, instead of the whole flight. The ball is in the air for twice as long.</li>
+        </ul>
+      <div class="solution"><p>{m:12.25t-4.9t^2=0} gives {m:t=frac(12.25, 4.9)=2.5} seconds. The range is {m:20*2.5=50} metres.</p></div>
+    </div>
+    <div class="q" data-answers="11.5" data-mode="value">
+      <p class="qtext">A ball leaves level ground with a velocity of 9<b>i</b> + 15<b>j</b> metres per second. Find the greatest height it reaches above the ground, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-height}</figure>
+      <ol class="ladder"><li>Only the up part decides the height.</li><li>At the top the up velocity is 0. Use {m:v^2=u^2+2as} with {m:u=15} and {m:a=-9.8}.</li></ol>
+        <ul class="wrong">
+          <li data-if="23">You divided by 9.8 instead of by {m:2*9.8}. The formula {m:0=15^2+2*(-9.8)y} gives {m:19.6y=225}.</li>
+        </ul>
+      <div class="solution"><p>{m:0=15^2-19.6y}, so {m:y=frac(225, 19.6)=11.48}, which is 11.5 metres to 3 significant figures. The across part, 9, plays no part.</p></div>
+    </div>
+    <div class="q" data-answers="3.01" data-mode="value">
+      <p class="qtext">A football is kicked from level ground at 18 metres per second, {m:55deg} above the horizontal. Find the time it is in the air, in seconds, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-time}</figure>
+      <ol class="ladder"><li>Find the up part of the launch velocity first.</li><li>The time of flight is {m:frac(2q, 9.8)}.</li></ol>
+        <ul class="wrong">
+          <li data-if="1.50">That is the time to the highest point. The ball takes as long to come down again, so double it.</li>
+          <li data-if="2.11">You used the across part, {m:18 cos 55deg}, for {m:q}. The time in the air depends on the up part, {m:18 sin 55deg}.</li>
+        </ul>
+      <div class="solution"><p>{m:q=18 sin 55deg=14.74}. Then {m:t=frac(2*14.74, 9.8)=3.01} seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">At the highest point of its flight, a ball launched at an angle is moving. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>Its up velocity is 0, and its speed is the across part of the launch velocity</li>
+        <li data-why="Gravity changes only the up velocity. Nothing acts across, so the across velocity never changes and the ball keeps moving sideways.">Its speed is 0</li>
+        <li data-why="Gravity acts the whole time, at the top as well. The up velocity is 0 for an instant, but the acceleration is still 9.8 downwards.">Its acceleration is 0</li>
+      </ul>
+      <ol class="ladder"><li>Which part of the velocity does gravity change?</li><li>What happens to the other part?</li></ol>
+      <div class="solution"><p>At the top the up velocity is 0, and the across velocity is still {m:p}, so the ball is moving at speed {m:p}. The acceleration is {m:9.8} downwards throughout.</p></div>
+    </div>
+    <div class="q" data-answers="47.8" data-mode="value">
+      <p class="qtext">A ball is struck from level ground at 27 metres per second, {m:20deg} above the horizontal. Find the range, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-long}</figure>
+      <ol class="ladder"><li>Find {m:p} and {m:q} first, then the time of flight from {m:q}.</li><li>The range is {m:p} times the time of flight.</li></ol>
+        <ul class="wrong">
+          <li data-if="23.9">That uses the time to the top, not the whole flight. Double it.</li>
+        </ul>
+      <div class="solution"><p>{m:p=27 cos 20deg=25.37} and {m:q=27 sin 20deg=9.234}. The time of flight is {m:frac(2*9.234, 9.8)=1.885} seconds. The range is {m:25.37*1.885=47.8} metres.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Launching from a height, and launching horizontally</h2>
+    <p><b>An example first.</b> A parcel is dropped from a plane that is flying level. At the moment of release the parcel has the plane&rsquo;s velocity, so it is launched horizontally. Its up part {m:q} is 0, so it starts falling from rest in the up direction, while the across part carries it forward at a steady speed. The parcel does not drop straight down: it keeps going forward and lands ahead of the point below the plane.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>Measure {m:y} up from the launch point. The ground is then <b>below</b> the start, at minus the launch height.</li>
+        <li>The ball lands when {m:y} equals minus the launch height. This is a quadratic equation in {m:t}. Take the positive solution: a negative time is before the launch.</li>
+        <li>A horizontal launch has {m:q=0}, so {m:y=-4.9t^2}. The time to fall depends only on the height, not on the across speed.</li>
+        <li>A launch below the horizontal has a negative {m:q}. Write the minus sign in the equation.</li>
+        <li>Then find the range as before: {m:x=pt}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: launched horizontally</h3>
+      <p>A rescue pack is released from a helicopter moving horizontally at 35 metres per second, 122.5 metres above flat ground. Find the time it takes to reach the ground, and how far it travels horizontally, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectiles-worked-horizontal}<figcaption>The pack is released horizontally, and the ground is 122.5 metres below.</figcaption></figure>
+      <ol class="steps"><li>The launch is horizontal, so {m:q=0} and {m:p=35}. Take up as positive.</li><li>The pack lands when {m:y=-122.5}: {m:-122.5=0*t-4.9t^2}, so {m:t^2=frac(122.5, 4.9)=25}.</li><li>The positive solution is {m:t=5} seconds.</li><li>The across distance is {m:x=35*5=175} metres.</li></ol>
+      <p>The pack takes 5.00 seconds and lands 175 metres ahead of the release point.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: launched upwards from a height</h3>
+      <p>A shot is released 2 metres above level ground at 13 metres per second, {m:38deg} above the horizontal. Find the time before it lands and the horizontal distance it travels, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectiles-worked-shot}<figcaption>The shot is released 2 metres up and lands on the ground.</figcaption></figure>
+      <ol class="steps"><li>The two parts: {m:p=13 cos 38deg=10.24} and {m:q=13 sin 38deg=8.004}.</li><li>The ground is 2 metres below the release point, so {m:y=-2}: {m:-2=8.004t-4.9t^2}, which is {m:4.9t^2-8.004t-2=0}.</li><li>In this equation the number in front of {m:t^2} is 4.9. The discriminant is {m:8.004^2+4*4.9*2=64.06+39.2=103.26}, so {m:t=frac(8.004+-sqrt(103.26), 2*4.9)=frac(8.004+-10.162, 9.8)}. (The 9.8 here is {m:2*4.9}. It only happens to equal {m:g}.)</li><li>The positive solution is {m:t=frac(18.166, 9.8)=1.854} seconds.</li><li>The across distance is {m:x=10.24*1.854=19.0} metres.</li></ol>
+      <p>The shot is in the air for 1.85 seconds and lands 19.0 metres from the release point.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A diver runs off the end of a diving board 10 metres above the water, leaving it horizontally at 3 metres per second. How far from the end of the board does she land, horizontally, to 3 significant figures?</p>
+      <figure class="figure-lg">{fig:projectiles-faded-diver}<figcaption>The diver leaves the board horizontally.</figcaption></figure>
+      <ol class="steps"><li>She lands when {m:y=-10}: {m:-10=-4.9t^2}, so {m:t^2=frac(10, 4.9)=}<span class="blank" data-answers="2.04">___</span>.</li><li>So {m:t=}<span class="blank" data-answers="1.43">___</span> seconds.</li><li>The across distance is {m:x=3*1.4286=}<span class="blank" data-answers="4.29">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:t^2=frac(10, 4.9)=2.04}, {m:t=1.43} seconds, and {m:x=3*1.4286=4.29} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: launching from a height</h2>
+    <div class="q" data-answers="17.9" data-mode="value">
+      <p class="qtext">A ball is thrown horizontally at 7 metres per second from the top of a wall 32 metres above flat ground. Find how far from the foot of the wall it lands, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-castle}</figure>
+      <ol class="ladder"><li>The ball lands when {m:y=-32}. For a horizontal launch, {m:y=-4.9t^2}.</li><li>Find {m:t}, then multiply by 7.</li></ol>
+        <ul class="wrong">
+          <li data-if="12.6">You solved {m:32=9.8t^2}, which leaves out the one half. The fall is {m:4.9t^2}, so {m:t^2=frac(32, 4.9)}.</li>
+        </ul>
+      <div class="solution"><p>{m:32=4.9t^2} gives {m:t^2=frac(32, 4.9)=6.531}, so {m:t=2.556} seconds. The distance is {m:7*2.556=17.9} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2.11" data-mode="value">
+      <p class="qtext">An arrow is shot from a platform 4 metres above level ground at 20 metres per second, {m:25deg} above the horizontal. Find the time before it hits the ground, in seconds, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-arrow}</figure>
+      <ol class="ladder"><li>Find the up part {m:q}. The ground is at {m:y=-4}.</li><li>Solve {m:4.9t^2-qt-4=0} and take the positive solution.</li></ol>
+        <ul class="wrong">
+          <li data-if="1.72">That is the time for an arrow launched from the ground. The platform adds to the flight: the ground is 4 metres below the launch point, not level with it.</li>
+        </ul>
+      <div class="solution"><p>{m:q=20 sin 25deg=8.452}. Then {m:-4=8.452t-4.9t^2}, so {m:4.9t^2-8.452t-4=0}. The discriminant is {m:8.452^2+4*4.9*4=71.44+78.4=149.84}, so {m:t=frac(8.452+sqrt(149.84), 9.8)=frac(8.452+12.241, 9.8)=2.11} seconds.</p></div>
+    </div>
+    <div class="q" data-answers="0.596" data-mode="value">
+      <p class="qtext">A ball is thrown from a bank 5 metres above a river at 16 metres per second, {m:20deg} <b>below</b> the horizontal. Find the time before it reaches the water, in seconds, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-below}</figure>
+      <ol class="ladder"><li>The up part {m:q} is negative: {m:q=-16 sin 20deg}.</li><li>The water is at {m:y=-5}. Write {m:-5=qt-4.9t^2} and solve for the positive {m:t}.</li></ol>
+        <ul class="wrong">
+          <li data-if="1.71">You used a positive {m:q}, as if the ball were thrown upwards. Below the horizontal, {m:q} is negative.</li>
+        </ul>
+      <div class="solution"><p>{m:q=-16 sin 20deg=-5.472}. Then {m:-5=-5.472t-4.9t^2}, so {m:4.9t^2+5.472t-5=0}. The discriminant is {m:5.472^2+4*4.9*5=29.94+98=127.94}, so {m:t=frac(-5.472+sqrt(127.94), 9.8)=frac(-5.472+11.311, 9.8)=0.596} seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two balls leave the same height at the same moment. One is dropped from rest. The other is thrown horizontally. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>They reach the ground at the same time</li>
+        <li data-why="The across speed does not change how fast the ball falls. The up motion is the same for both, because both start with an up velocity of 0.">The dropped ball reaches the ground first</li>
+        <li data-why="The thrown ball travels further, but not faster downwards. Falling depends on the height and gravity only.">The thrown ball reaches the ground first</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:q} for each ball.</li><li>The time of the fall comes from the up motion alone.</li></ol>
+      <div class="solution"><p>Both have {m:q=0}, the same height and the same {m:g}, so {m:y=-4.9t^2} gives the same time for both. The thrown ball also moves across, so it lands further away.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Where is the projectile at a given moment?</h2>
+    <p><b>An example first.</b> A football is kicked towards a wall. To know whether it clears the wall, you need its height at the moment it is level with the wall. The wall tells you a <em>horizontal distance</em>. The across motion turns that distance into a time. The up motion then turns the time into a height.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>Given a horizontal distance {m:x}: find the time from {m:t=frac(x, p)}, then the height from {m:y=qt-4.9t^2}.</li>
+        <li>Given a height {m:y}: solve {m:y=qt-4.9t^2} for {m:t}, then find {m:x=pt}.</li>
+        <li>A height below the greatest height is reached <b>twice</b>, once on the way up and once on the way down. The quadratic gives both times.</li>
+        <li>Check that a time is inside the flight: it must be positive and no more than the time of flight.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: does it clear a wall?</h3>
+      <p>A ball is kicked from level ground with a velocity of 18<b>i</b> + 8<b>j</b> metres per second. A wall 2.4 metres high stands 10.8 metres away across the ground. By how much does the ball clear the wall?</p>
+      <figure class="figure-lg">{fig:projectiles-worked-wall}<figcaption>The path of the ball. The wall stands 10.8 metres from the kick.</figcaption></figure>
+      <ol class="steps"><li>The ball is level with the wall when {m:x=10.8}: {m:18t=10.8}, so {m:t=0.6} seconds.</li><li>Its height then is {m:y=8*0.6-4.9*0.6^2=4.8-1.764=3.036} metres.</li><li>The wall is 2.4 metres high, and {m:3.036-2.4=0.636}.</li></ol>
+      <p>The ball clears the wall by 0.636 metres.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: at a given height</h3>
+      <p>A ball is kicked from level ground with a velocity of 10<b>i</b> + 14<b>j</b> metres per second. Find the times when it is 3 metres above the ground, and how far across it is each time, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectiles-worked-twice}<figcaption>Height against time. The dashed line is the height of 3 metres, and it meets the curve twice.</figcaption></figure>
+      <ol class="steps"><li>Put {m:y=3}: {m:3=14t-4.9t^2}, so {m:4.9t^2-14t+3=0}.</li><li>The discriminant is {m:14^2-4*4.9*3=196-58.8=137.2}, so {m:t=frac(14+-sqrt(137.2), 9.8)=frac(14+-11.713, 9.8)}.</li><li>The two times are {m:t=frac(2.287, 9.8)=0.233} and {m:t=frac(25.713, 9.8)=2.62} seconds. The flight lasts {m:frac(2*14, 9.8)=2.857} seconds, so both are inside it.</li><li>The across distances are {m:x=10*0.2333=2.33} and {m:x=10*2.624=26.2} metres.</li></ol>
+      <p>The ball is 3 metres up after 0.233 seconds, when it is 2.33 metres across, and again after 2.62 seconds, when it is 26.2 metres across.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A rugby ball is kicked from level ground with a velocity of 20<b>i</b> + 9<b>j</b> metres per second towards a crossbar 3 metres high, 25 metres away. Find the height of the ball when it is level with the crossbar, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectiles-faded-crossbar}<figcaption>The path of the ball. The crossbar is 25 metres from the kick.</figcaption></figure>
+      <ol class="steps"><li>The ball is level with the crossbar when {m:20t=25}, so {m:t=}<span class="blank" data-answers="1.25">___</span> seconds.</li><li>The up part: {m:9*1.25=}<span class="blank" data-answers="11.25">___</span>.</li><li>The height is {m:11.25-4.9*1.25^2=}<span class="blank" data-answers="3.59">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:t=frac(25, 20)=1.25}. {m:y=9*1.25-4.9*1.25^2=11.25-7.656=3.59} metres, which is above the crossbar&rsquo;s 3 metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: where is the projectile?</h2>
+    <div class="q" data-answers="4.24" data-mode="value">
+      <p class="qtext">A ball is hit from level ground with a velocity of 24<b>i</b> + 10<b>j</b> metres per second. A fence 3.6 metres high stands 14.4 metres away. Find the height of the ball above the ground as it passes the fence, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-fence}</figure>
+      <ol class="ladder"><li>Use the across motion to find the time: {m:24t=14.4}.</li><li>Then put that time in {m:y=10t-4.9t^2}.</li></ol>
+        <ul class="wrong">
+          <li data-if="3.06">You used {m:4.9t} instead of {m:4.9t^2}. The time is squared in the distance fallen.</li>
+          <li data-if="6">That is {m:10*0.6}, the height with gravity left out. Gravity pulls the ball down by {m:4.9t^2}.</li>
+        </ul>
+      <div class="solution"><p>{m:t=frac(14.4, 24)=0.6}. {m:y=10*0.6-4.9*0.6^2=6-1.764=4.236}, which is 4.24 metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.05" data-mode="value">
+      <p class="qtext">A ball is kicked from level ground with a velocity of 8<b>i</b> + 11<b>j</b> metres per second. It is 2 metres above the ground twice. Find the later of the two times, in seconds, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-twice}</figure>
+      <ol class="ladder"><li>Put {m:y=2} in {m:y=11t-4.9t^2} and rearrange.</li><li>Use the quadratic formula. The later time uses the plus sign.</li></ol>
+        <ul class="wrong">
+          <li data-if="0.2">That is the earlier time, on the way up. The question asks for the later one, on the way down.</li>
+        </ul>
+      <div class="solution"><p>{m:4.9t^2-11t+2=0}. The discriminant is {m:11^2-4*4.9*2=121-39.2=81.8}, so {m:t=frac(11+-sqrt(81.8), 9.8)=frac(11+-9.044, 9.8)}. The later time is {m:frac(20.044, 9.8)=2.05} seconds.</p></div>
+    </div>
+    <div class="q" data-answers="16.8" data-mode="value">
+      <p class="qtext">A ball is kicked from level ground with a velocity of 14<b>i</b> + 11.76<b>j</b> metres per second. Find how far across it is when it is at its greatest height, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-top}</figure>
+      <ol class="ladder"><li>At the greatest height the up velocity is 0. Find the time.</li><li>Then multiply that time by the across velocity.</li></ol>
+        <ul class="wrong">
+          <li data-if="33.6">That is the whole range. The greatest height is reached halfway through the flight, at half the range.</li>
+        </ul>
+      <div class="solution"><p>{m:0=11.76-9.8t} gives {m:t=1.2} seconds. The ball is {m:14*1.2=16.8} metres across.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. The velocity at a given moment</h2>
+    <p><b>An example first.</b> Look at a ball in flight at one instant. Its across velocity is the same as at the start. Its up velocity has changed, because gravity has been acting. The velocity at that moment is the two parts together, a vector, and you can find its size (the speed) and its direction like any other velocity vector.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>At time {m:t} the velocity is {m:p}<b>i</b> + ({m:q-9.8t})<b>j</b>.</li>
+        <li>The speed is {m:sqrt(p^2+w^2)}, with {m:w=q-9.8t}.</li>
+        <li>The direction is {m:tan theta=frac(w, p)} with the sign of {m:w} ignored: the angle is above the horizontal when {m:w} is positive, and below it when {m:w} is negative. A positive {m:w} means rising and a negative {m:w} means falling.</li>
+        <li>When a flight lands at the height it started from, the landing speed equals the launch speed, and the angle below the horizontal equals the launch angle above it.</li>
+        <li>To find the up velocity at a point whose height you know without finding the time, use {m:w^2=q^2-19.6y}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: speed and direction after a time</h3>
+      <p>A ball is launched with a velocity of 13<b>i</b> + 20<b>j</b> metres per second. Find its speed, and the direction of its motion, after 3 seconds. Give the angle to 1 decimal place and the speed to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectiles-worked-velocity}<figcaption>The velocity after 3 seconds, drawn to scale with its two parts.</figcaption></figure>
+      <ol class="steps"><li>The across part is still 13. The up part is {m:w=20-9.8*3=20-29.4=-9.4}.</li><li>The velocity is 13<b>i</b> &minus; 9.4<b>j</b>. The ball is falling, since {m:w} is negative.</li><li>The speed is {m:sqrt(13^2+9.4^2)=sqrt(169+88.36)=16.04}.</li><li>The angle below the horizontal has {m:tan theta=frac(9.4, 13)}, so {m:theta=tan^(-1)(frac(9.4, 13))=35.89deg}.</li></ol>
+      <p>The speed is 16.0 metres per second, in a direction {m:35.9deg} below the horizontal.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when the ball lands</h3>
+      <p>A ball leaves level ground with a velocity of 8<b>i</b> + 14.7<b>j</b> metres per second. Find its speed and direction as it lands, to 3 significant figures for the speed and 1 decimal place for the angle.</p>
+      <figure class="figure-lg">{fig:projectiles-worked-landing}<figcaption>The ball lands at the level it started from.</figcaption></figure>
+      <ol class="steps"><li>The time of flight is {m:t=frac(2*14.7, 9.8)=3} seconds.</li><li>The up part at landing is {m:w=14.7-9.8*3=-14.7}. The velocity is 8<b>i</b> &minus; 14.7<b>j</b>.</li><li>The speed is {m:sqrt(8^2+14.7^2)=sqrt(64+216.09)=16.7}.</li><li>The angle below the horizontal is {m:tan^(-1)(frac(14.7, 8))=61.4deg}.</li></ol>
+      <p>The speed is 16.7 metres per second, {m:61.4deg} below the horizontal. The launch speed was also 16.7, at {m:61.4deg} above. Only the sign of the up part has changed.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball is launched with a velocity of 7<b>i</b> + 16<b>j</b> metres per second. Find its speed and its angle below the horizontal after 2 seconds. Give the speed to 3 significant figures and the angle to 1 decimal place.</p>
+      <figure class="figure-lg">{fig:projectiles-faded-velocity}<figcaption>The path of the ball.</figcaption></figure>
+      <ol class="steps"><li>The up part is {m:w=16-9.8*2=}<span class="blank" data-answers="-3.6">___</span>.</li><li>The speed is {m:sqrt(7^2+3.6^2)=}<span class="blank" data-answers="7.87">___</span> metres per second.</li><li>The angle is {m:tan^(-1)(frac(3.6, 7))=}<span class="blank" data-answers="27.2">___</span> degrees below the horizontal.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:w=16-19.6=-3.6}. The speed is {m:sqrt(49+12.96)=7.87}, and the angle is {m:tan^(-1)(frac(3.6, 7))=27.2deg}, below the horizontal because {m:w} is negative.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the velocity at a given moment</h2>
+    <div class="q" data-answers="12.4" data-mode="value">
+      <p class="qtext">A ball is launched with a velocity of 10<b>i</b> + 22<b>j</b> metres per second. Find its speed 1.5 seconds later, in metres per second, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-speed}</figure>
+      <ol class="ladder"><li>The up part is {m:w=22-9.8*1.5}.</li><li>The speed is the size of 10<b>i</b> + {m:w}<b>j</b>.</li></ol>
+        <ul class="wrong">
+          <li data-if="24.2">That is the launch speed, {m:sqrt(10^2+22^2)}. Gravity has changed the up part since then.</li>
+        </ul>
+      <div class="solution"><p>{m:w=22-14.7=7.3}. The speed is {m:sqrt(10^2+7.3^2)=sqrt(153.29)=12.4} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="59.6" data-mode="value">
+      <p class="qtext">A ball is thrown horizontally at 9 metres per second from a point 12 metres above flat ground. Find the angle below the horizontal at which it hits the ground, in degrees, to 1 decimal place. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-question-landing-angle}</figure>
+      <ol class="ladder"><li>The up velocity at the ground is given by {m:w^2=0-19.6*(-12)}, so it is {m:-sqrt(235.2)}.</li><li>{m:tan theta=frac(w, p)}, ignoring the sign of {m:w}.</li></ol>
+        <ul class="wrong">
+          <li data-if="30.4">That is the angle from the vertical, {m:tan^(-1)(frac(9, 15.34))}. The up part goes on the top for the angle below the horizontal.</li>
+        </ul>
+      <div class="solution"><p>{m:w^2=0^2+2*9.8*12=235.2}, so {m:w=15.34} in size. The angle is {m:tan^(-1)(frac(15.34, 9))=59.6deg} below the horizontal.</p></div>
+    </div>
+    <div class="q" data-answers="3.27" data-mode="value">
+      <p class="qtext">A ball is launched from level ground with a velocity of 12<b>i</b> + 20<b>j</b> metres per second. Find the time at which it is moving at {m:45deg} <b>below</b> the horizontal, in seconds, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At 45 degrees below the horizontal, the up part is the negative of the across part: {m:w=-12}.</li><li>Solve {m:20-9.8t=-12}.</li></ol>
+        <ul class="wrong">
+          <li data-if="0.816">That is when the ball moves at 45 degrees <em>above</em> the horizontal, with {m:w=+12}. The question asks for below.</li>
+        </ul>
+      <div class="solution"><p>{m:20-9.8t=-12} gives {m:9.8t=32}, so {m:t=3.27} seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A ball is kicked from level ground and lands on level ground. How does its speed as it lands compare with its launch speed?</p>
+      <ul class="options">
+        <li data-correct>They are the same</li>
+        <li data-why="The ball loses speed going up, but it gains the same speed back coming down to the same level. Gravity does no net change over a return to the same height.">The landing speed is less</li>
+        <li data-why="The ball is moving across at the same speed, and its up speed is the same size as at the start. Nothing makes it faster.">The landing speed is greater</li>
+      </ul>
+      <ol class="ladder"><li>Compare the across parts, then the up parts.</li><li>At the same height the up part has the same size, with the opposite sign.</li></ol>
+      <div class="solution"><p>The across part is unchanged. The up part is {m:-q}, the same size as at the start. So the speed {m:sqrt(p^2+q^2)} is the same.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a flight back to the launch</h2>
+    <p>So far you were given the launch and found the flight. Now turn it round. You are told something about the flight, and you work back to the launch velocity. Use the same two motions, and use the time that they share.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the launch to the flight: {m:p=14} and {m:q=24.5} give a time of flight of {m:frac(2*24.5, 9.8)=5} seconds and a range of {m:14*5=70} metres.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the flight to the launch: a time of flight {m:T} gives {m:q=frac(9.8T, 2)}, and a range {m:x} gives {m:p=frac(x, T)}. Then find the speed and angle from {m:p} and {m:q}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the launch from the time and the range</h3>
+      <p>A ball is kicked from level ground. It lands 27 metres away, 1.5 seconds later. Find its launch speed and the angle above the horizontal, to 3 significant figures and 1 decimal place.</p>
+      <figure class="figure-lg">{fig:projectiles-flip-lands}<figcaption>The path, with the launch velocity as letters.</figcaption></figure>
+      <ol class="steps"><li>Across: {m:p=frac(27, 1.5)=18}.</li><li>Up: the ball is back at the launch level at 1.5 seconds, so {m:q*1.5-4.9*1.5^2=0}, and {m:q=4.9*1.5=7.35}.</li><li>The launch speed is {m:sqrt(18^2+7.35^2)=sqrt(324+54.02)=19.4}.</li><li>The angle is {m:tan^(-1)(frac(7.35, 18))=22.2deg}.</li></ol>
+      <p>The launch speed is 19.4 metres per second, at {m:22.2deg} above the horizontal.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the speed from a range</h3>
+      <p>A ball is thrown from level ground at {m:45deg} above the horizontal. It lands 22.5 metres away. Find the launch speed, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectiles-flip-forty-five}<figcaption>The path of the ball.</figcaption></figure>
+      <ol class="steps"><li>At {m:45deg} the two parts are equal. Call each {m:k}. The time of flight is {m:frac(2k, 9.8)}.</li><li>The range is {m:k*frac(2k, 9.8)=22.5}, so {m:2k^2=22.5*9.8=220.5} and {m:k^2=110.25}.</li><li>So {m:k=10.5}, and the speed is {m:sqrt(10.5^2+10.5^2)=10.5*sqrt(2)=14.85}.</li></ol>
+      <p>The launch speed is 14.8 metres per second.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball is thrown horizontally at 12 metres per second from the top of a tower. It lands 30 metres from the foot of the tower. Find the height of the tower, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectiles-flip-faded-tower}<figcaption>The path of the ball, with the height as a letter.</figcaption></figure>
+      <ol class="steps"><li>The time of flight is {m:t=frac(30, 12)=}<span class="blank" data-answers="2.5">___</span> seconds.</li><li>{m:t^2=}<span class="blank" data-answers="6.25">___</span>.</li><li>The height is {m:4.9*6.25=}<span class="blank" data-answers="30.6">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:t=frac(30, 12)=2.5}, {m:t^2=6.25}, and the height is {m:4.9*6.25=30.625}, which is 30.6 metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="17.2" data-mode="value">
+      <p class="qtext">A ball is kicked from level ground. It lands 30 metres away after 2.4 seconds. Find its launch speed, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:p} from the range and the time, and {m:q} from the time of flight.</li><li>Then the speed is {m:sqrt(p^2+q^2)}.</li></ol>
+        <ul class="wrong">
+          <li data-if="24.3">You added the two parts. The speed is the long side of the right-angled triangle, {m:sqrt(p^2+q^2)}.</li>
+        </ul>
+      <div class="solution"><p>{m:p=frac(30, 2.4)=12.5} and {m:q=4.9*2.4=11.76}. The speed is {m:sqrt(12.5^2+11.76^2)=sqrt(294.55)=17.2} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.76" data-mode="value">
+      <p class="qtext">A marble rolls off the edge of a table at 3 metres per second and lands 1.8 metres from the table, measured horizontally. Find the height of the table, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-flip-table}</figure>
+      <ol class="ladder"><li>The time of the fall comes from the across motion: {m:1.8=3t}.</li><li>The fall is {m:4.9t^2}.</li></ol>
+        <ul class="wrong">
+          <li data-if="2.94">You used {m:4.9t} with {m:t=0.6}. The distance fallen is {m:4.9t^2}, with the time squared.</li>
+        </ul>
+      <div class="solution"><p>{m:t=frac(1.8, 3)=0.6} seconds. The height is {m:4.9*0.6^2=1.764}, which is 1.76 metres.</p></div>
+    </div>
+    <div class="q" data-answers="2.45" data-mode="value">
+      <p class="qtext">A ball is hit from level ground at 15 metres per second. The across part of its launch velocity is 9 metres per second. Find the time it is in the air, in seconds, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the up part from the speed and the across part: Pythagoras.</li><li>Then the time of flight is {m:frac(2q, 9.8)}.</li></ol>
+        <ul class="wrong">
+          <li data-if="1.22">That is the time to the highest point. The whole flight is twice as long.</li>
+        </ul>
+      <div class="solution"><p>{m:q=sqrt(15^2-9^2)=sqrt(144)=12}. The time of flight is {m:frac(2*12, 9.8)=2.45} seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every rule on this page is a model of real motion. A model leaves things out, and it is only as good as what it leaves out. These are the assumptions made here, and what changes when they fail.</p>
+    <figure class="figure-lg">{fig:projectiles-model-weight}<figcaption>The model: only the weight acts on the ball. The dashed arrow is its velocity, which is not a force.</figcaption></figure>
+    <ul class="tick">
+      <li><b>The object is a particle.</b> A particle is an object that we treat as a single point, so it has a position but no size, shape or spin. This is a fair model for a shot or a stone. It is a poor model for a spinning ball, which can swerve, or a javelin that tumbles.</li>
+      <li><b>Only gravity acts.</b> Air resistance and wind are ignored. A real ball also has a force of air resistance pushing against its motion, as in the next figure. It slows the ball, so a real flight is shorter and lower than the model says, most of all for a light ball moving fast.</li>
+      <li><b>The acceleration is constant: {m:g=9.8} downwards.</b> Near the ground {m:g} hardly changes. For a flight that climbs very high, or on another planet, the value changes.</li>
+      <li><b>The ground is flat and level.</b> The range and the landing point are measured on level ground, or at a stated height below the launch point. A hillside would need its own equation.</li>
+      <li><b>The ball is a point in the air.</b> The model does not stop the ball when it hits a wall or the ground. It says where the ball would be if nothing were in the way.</li>
+    </ul>
+    <figure class="figure-lg">{fig:projectiles-model-drag}<figcaption>A real flight. The extra force <b>D</b> is the air resistance. It acts opposite to the velocity and is left out of the model.</figcaption></figure>
+    <figure class="figure-lg">{fig:projectiles-model-path}<figcaption>The path the model gives: the same shape on the way up as on the way down. A real path falls more steeply on the way down.</figcaption></figure>
+    <p>Models for strings, pulleys and light or inextensible parts are not needed here. Smooth and rough surfaces do not come in either, because the ball is in the air.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> &ldquo;A ball is thrown at 20 metres per second, {m:30deg} above the horizontal. The time to the highest point is {m:t=frac(20, 9.8)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used the launch speed. The up velocity at the start is {m:20 sin 30deg=10}, so the time is {m:frac(10, 9.8)}</li>
+        <li data-why="The up velocity is 0 at the highest point, and Dev did use that idea. His mistake is in the starting value.">The up velocity at the highest point is not 0</li>
+        <li data-why="Gravity is 9.8, and he used it correctly. The slip is in the number he divided.">He should have used 10 instead of 9.8</li>
+      </ul>
+      <ol class="ladder"><li>Which part of the launch velocity does gravity change?</li><li>What is that part for a launch at an angle?</li></ol>
+      <div class="solution"><p>Only the up part matters for the time to the top. {m:q=20 sin 30deg=10}, so {m:t=frac(10, 9.8)=1.02} seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ella says:</b> &ldquo;A ball is thrown horizontally from a high window. Gravity slows its across velocity down, so it travels less far than {m:x=pt} says.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Gravity acts downwards, so it does not change the across velocity. In the model, {m:x=pt} is right</li>
+        <li data-why="The time does come from the fall. That part of the rule is fine, and the slip is about what gravity does across.">The time should not come from the fall</li>
+        <li data-why="Air resistance would slow the ball, but the model ignores it, and Ella blamed gravity.">Gravity is replaced by air resistance in the model</li>
+      </ul>
+      <ol class="ladder"><li>In which direction does gravity act?</li><li>What happens to a velocity at right angles to the acceleration?</li></ol>
+      <div class="solution"><p>The acceleration is downwards only, so the across velocity stays constant. Only air resistance, which the model leaves out, would slow it.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Farid says:</b> &ldquo;A ball is thrown horizontally at 6 metres per second from a point 10 metres above the ground. It lands after {m:t=frac(10, 6)} seconds.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He divided the height by the across speed. The time comes from the fall, {m:10=4.9t^2}</li>
+        <li data-why="The across speed is 6, as the question says, and it is the right number for the distance. It does not give the time.">The across speed should be 5</li>
+        <li data-why="The ball is thrown horizontally, so the up part of its launch velocity is 0 and a fall from rest is correct.">The ball is not falling from rest in the up direction</li>
+      </ul>
+      <ol class="ladder"><li>Distance divided by speed has units of time only if the distance and the speed are in the same direction.</li><li>Which motion has the 10 metres in it?</li></ol>
+      <div class="solution"><p>The 10 metres is vertical, and the 6 metres per second is horizontal, so they cannot be divided. {m:10=4.9t^2} gives {m:t=1.43} seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="24.7" data-mode="value">
+      <p class="qtext">A javelin is released 1.8 metres above level ground at 24 metres per second, {m:30deg} above the horizontal. Find its speed as it lands, in metres per second, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-review-javelin}</figure>
+      <ol class="ladder"><li>The across part stays at {m:24 cos 30deg}. Find the up velocity at the ground from {m:w^2=q^2-19.6y}, with {m:y=-1.8}.</li><li>Then the speed is {m:sqrt(p^2+w^2)}.</li></ol>
+        <ul class="wrong">
+          <li data-if="24">That is the launch speed. The javelin lands 1.8 metres lower than it started, so it is moving faster.</li>
+        </ul>
+      <div class="solution"><p>{m:p=24 cos 30deg=20.78} and {m:q=24 sin 30deg=12}. {m:w^2=12^2+19.6*1.8=144+35.28=179.28}. The speed is {m:sqrt(20.78^2+179.28)=sqrt(432+179.28)=24.7} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3.75" data-mode="value">
+      <p class="qtext">A ball is thrown horizontally at 6 metres per second from a height. It hits the level ground at {m:55deg} below the horizontal. Find the height it was thrown from, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the ground {m:tan 55deg=frac(w, 6)}, ignoring the sign of {m:w}. Find {m:w}.</li><li>The fall is {m:y=frac(w^2, 19.6)}.</li></ol>
+        <ul class="wrong">
+          <li data-if="0.9">You used {m:frac(6, tan 55deg)}, which turns the triangle round. The up part is {m:6 tan 55deg}.</li>
+        </ul>
+      <div class="solution"><p>{m:w=6 tan 55deg=8.569} in size. {m:w^2=2*9.8*h} gives {m:h=frac(8.569^2, 19.6)=3.75} metres.</p></div>
+    </div>
+    <div class="q" data-answers="15.4" data-mode="value">
+      <p class="qtext">A ball is thrown from a point 1.2 metres above level ground with a velocity of 11<b>i</b> + 6<b>j</b> metres per second. Find the horizontal distance from the throw to where it lands, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-review-window}</figure>
+      <ol class="ladder"><li>The ball lands when {m:y=-1.2}. Solve {m:4.9t^2-6t-1.2=0}.</li><li>Then {m:x=11t}.</li></ol>
+        <ul class="wrong">
+          <li data-if="13.5">That treats the ground as level with the launch point, with time {m:frac(2*6, 9.8)}. The ball starts 1.2 metres up, so it stays up longer.</li>
+        </ul>
+      <div class="solution"><p>The discriminant is {m:6^2+4*4.9*1.2=36+23.52=59.52}, so {m:t=frac(6+sqrt(59.52), 9.8)=frac(6+7.715, 9.8)=1.3995}. Then {m:x=11*1.3995=15.4} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A ball kicked on a windless day lands nearer to the kicker than the model predicts. Which assumption of the model explains this best?</p>
+      <ul class="options">
+        <li data-correct>Air resistance is ignored in the model, but it slows a real ball</li>
+        <li data-why="g is almost the same everywhere near the ground, and a change would be far too small to see in a kick.">The value of g is different in a kick</li>
+        <li data-why="The across velocity of the model never changes, and that is a result of the model, not an error that makes the real ball land short.">The ball should have been given a smaller across speed</li>
+      </ul>
+      <ol class="ladder"><li>What force acts on a real ball that the model leaves out?</li><li>Which way does that force act relative to the motion?</li></ol>
+      <div class="solution"><p>Air resistance acts opposite to the velocity, so it reduces both the across and the up velocity, and the real ball travels less far than the model says.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give any answer that uses {m:g} to 3 significant figures, unless the question says otherwise.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>A ball is kicked from a point O on level ground with a speed of 25 metres per second, at an angle {m:alpha} above the horizontal, where {m:tan alpha=frac(3, 4)}. The ball is modelled as a particle moving freely under gravity.</p>
+    <div class="q" data-answers="20" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the horizontal component of the launch velocity, in metres per second, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-exam-kick}</figure>
+      <ol class="ladder"><li>Draw a right-angled triangle with {m:tan alpha=frac(3, 4)}. Find the third side.</li><li>The across part is the speed times {m:cos alpha}.</li></ol>
+        <ul class="wrong">
+          <li data-if="15">That is the up part, {m:25 sin alpha}. The horizontal part is next to the angle, so it uses the cosine.</li>
+        </ul>
+      <div class="solution">
+        <p>The sides of the triangle are 3, 4 and {m:sqrt(3^2+4^2)=5}, so {m:cos alpha=frac(4, 5)} and {m:sin alpha=frac(3, 5)}. The across part is {m:25*frac(4, 5)=20}.</p>
+        <ul class="markscheme"><li><b>M1</b> for finding {m:cos alpha=frac(4, 5)} or using a 3, 4, 5 triangle</li><li><b>A1</b> for 20</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.53" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the time the ball takes to reach its greatest height, in seconds, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The up part is {m:25 sin alpha=15}.</li><li>At the greatest height the up velocity is 0.</li></ol>
+        <ul class="wrong">
+          <li data-if="2.04">That uses the across part, 20, for the up motion. Only the up part, 15, is changed by gravity.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:0=15-9.8t} gives {m:t=frac(15, 9.8)=1.53} seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:0=15-9.8t}</li><li><b>A1</b> for 1.53</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="61.2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the distance from O to the point where the ball lands, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The time of flight is twice the time to the greatest height.</li><li>The distance is the across part times the time of flight.</li></ol>
+        <ul class="wrong">
+          <li data-if="30.6">That is half of the distance. You used the time to the top instead of the whole flight.</li>
+        </ul>
+      <div class="solution">
+        <p>The time of flight is {m:2*frac(15, 9.8)=3.061} seconds. The distance is {m:20*3.061=61.2} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for the time of flight, twice the time to the top, or from {m:15t-4.9t^2=0}</li><li><b>M1</b> for the across part times that time</li><li><b>A1</b> for 61.2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="20.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Find the speed of the ball 2 seconds after it is kicked, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the up velocity at 2 seconds. It can be negative.</li><li>The speed is the size of the velocity with both parts.</li></ol>
+        <ul class="wrong">
+          <li data-if="4.6">That is the size of the up part only. The ball is still moving across at 20, so the speed includes that.</li>
+        </ul>
+      <div class="solution">
+        <p>The up velocity is {m:w=15-9.8*2=-4.6}. The speed is {m:sqrt(20^2+4.6^2)=sqrt(421.16)=20.5} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for the up velocity {m:15-9.8*2}</li><li><b>M1</b> for {m:sqrt(20^2+w^2)}</li><li><b>A1</b> for 20.5</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>A ball is projected from a point 3.5 metres above horizontal ground with a velocity of 12.5<b>i</b> + 9<b>j</b> metres per second, where <b>i</b> is horizontal and <b>j</b> is vertically upwards. The ball is modelled as a particle moving freely under gravity.</p>
+    <div class="q" data-answers="2.17" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the time before the ball hits the ground, in seconds, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectiles-exam-height}</figure>
+      <ol class="ladder"><li>The ground is at {m:y=-3.5}.</li><li>Solve {m:4.9t^2-9t-3.5=0} and take the positive solution.</li></ol>
+        <ul class="wrong">
+          <li data-if="1.84">That is the time for a ball launched from level ground, {m:frac(2*9, 9.8)}. The ball starts 3.5 metres up.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:-3.5=9t-4.9t^2}, so {m:4.9t^2-9t-3.5=0}. The discriminant is {m:81+4*4.9*3.5=149.6}, so {m:t=frac(9+sqrt(149.6), 9.8)=frac(9+12.231, 9.8)=2.17} seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y=-3.5} in {m:y=9t-4.9t^2}</li><li><b>M1</b> for solving the quadratic equation</li><li><b>A1</b> for 2.17</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="27.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the horizontal distance of the landing point from the starting point, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The across velocity is constant.</li><li>Use the exact time from part (a).</li></ol>
+        <ul class="wrong">
+          <li data-if="23">That uses the time for a launch from level ground, 1.84 seconds. The ball starts 3.5 metres up, so it stays in the air longer.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:x=12.5*2.1664=27.1} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for the across velocity times the time</li><li><b>A1</b> for 27.1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="17.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the speed of the ball as it hits the ground, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The up velocity at landing is {m:w=9-9.8t}.</li><li>The speed is the size of the velocity with both parts.</li></ol>
+        <ul class="wrong">
+          <li data-if="15.4">That is the launch speed, {m:sqrt(12.5^2+9^2)}. The ball lands 3.5 metres lower, so it is faster.</li>
+        </ul>
+      <div class="solution">
+        <p>The up velocity is {m:w=9-9.8*2.1664=-12.23}. The speed is {m:sqrt(12.5^2+12.23^2)=sqrt(156.25+149.6)=17.5} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:w=9-9.8t} with the time from part (a)</li><li><b>M1</b> for the size of the velocity</li><li><b>A1</b> for 17.5</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the across and up motions can be solved separately.</b> <b>i</b> and <b>j</b> are at right angles, so a force in one direction changes nothing in the other. Gravity acts only along <b>j</b>, so the across velocity is never changed, and the up motion is exactly the motion of a ball thrown straight up.</li>
+      <li><b>Why time is the link.</b> Both motions are going on at once, on the same clock. The time of flight found from the up motion is the time that the across motion has to use.</li>
+      <li><b>Why the across velocity stays constant.</b> The acceleration is {m:-9.8}<b>j</b>, with no <b>i</b> part. A constant velocity is what no acceleration means.</li>
+      <li><b>Why the path is the same shape on the way up as on the way down.</b> The up velocity falls by the same amount each second, so the ball spends as long climbing the first part of its height as it does falling the same part back.</li>
+      <li><b>Why the landing speed equals the launch speed on level ground.</b> The across part is unchanged, and the up part comes back to the same size with the opposite sign.</li>
+      <li><b>Why a fall depends only on the height.</b> For a horizontal launch the up motion is a fall from rest, {m:y=-4.9t^2}, which has no across speed in it.</li>
+      <li><b>Why the time for a launch from a height is the positive solution.</b> The quadratic has two solutions, and the negative one is a time before the launch, when the model does not apply.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the whole launch speed, {m:u}, as the up velocity or as the across velocity. Resolve it first, with the cosine for across and the sine for up.</li>
+      <li>Swapping sine and cosine. The across part is next to the angle, so it uses the cosine.</li>
+      <li>Putting gravity into the across motion. Nothing accelerates the ball across.</li>
+      <li>Forgetting that gravity is {m:-9.8} when up is positive, and so using {m:+9.8}.</li>
+      <li>Giving only the time to the highest point as the time of flight, instead of doubling it (for a launch from level ground).</li>
+      <li>Dividing a vertical height by an across speed to get a time.</li>
+      <li>Forgetting that a launch below the horizontal has a negative up part, and a launch from a height has the ground at a negative {m:y}.</li>
+      <li>Using {m:g=10}, or rounding the time before using it to find the distance.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="projectiles">
+      <li><label><input type="checkbox"> split a launch velocity into its across and up parts, and find the speed and angle from the parts</label></li>
+      <li><label><input type="checkbox"> treat the across and up motions separately and join them by the time</label></li>
+      <li><label><input type="checkbox"> find the time of flight, the range and the greatest height for a launch from level ground</label></li>
+      <li><label><input type="checkbox"> solve a launch from a height, a horizontal launch and a launch below the horizontal</label></li>
+      <li><label><input type="checkbox"> find where the projectile is at a given time or a given distance, and when it is at a given height</label></li>
+      <li><label><input type="checkbox"> find the speed and direction of the velocity at a given moment</label></li>
+      <li><label><input type="checkbox"> work back from a flight to the launch velocity</label></li>
+      <li><label><input type="checkbox"> say what the projectile model leaves out, and how that changes a real flight</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
