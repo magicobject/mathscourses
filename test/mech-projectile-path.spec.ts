@@ -27,11 +27,11 @@ async function answer(page: Page, key: string, questionText: string, typed: stri
   return q;
 }
 
-// the smaller of two launch angles for a target (35.4); a height from the equation of the path (6.37); a range (46.4); a
+// the smaller of two launch angles for a target (35.4); a height from the equation of the path (6.37); a range (52.4); a
 // landing distance from a bridge (34.8)
 const SMALLER_ANGLE = ['35.4', 'hit at 17 metres per second towards a target'] as const;
 const PATH_HEIGHT = ['6.37', 'hit from level ground at 25 metres per second'] as const;
-const RANGE = ['46.4', 'hit from level ground at 22 metres per second'] as const;
+const RANGE = ['52.4', 'hit from level ground at 23 metres per second'] as const;
 const BRIDGE = ['34.8', 'bridge 12 metres above a river'] as const;
 
 test.describe('the page marks answers as it promises', () => {
@@ -58,7 +58,7 @@ test.describe('the page marks answers as it promises', () => {
   });
 
   test('giving the greatest range for an angle that is not 45 degrees says why that is wrong', async ({ page }) => {
-    const q = await answer(page, ...RANGE, '49.4');
+    const q = await answer(page, ...RANGE, '54.0');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('greatest range');
   });
@@ -70,8 +70,8 @@ test.describe('the page marks answers as it promises', () => {
   });
 
   test('an answer rounded to a different accuracy is not marked right', async ({ page }) => {
-    await expect(await answer(page, ...RANGE, '46.41')).not.toHaveClass(/q-correct/);
-    await expect(await answer(page, ...RANGE, '46.4')).toHaveClass(/q-correct/);
+    await expect(await answer(page, ...RANGE, '52.41')).not.toHaveClass(/q-correct/);
+    await expect(await answer(page, ...RANGE, '52.4')).toHaveClass(/q-correct/);
   });
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
@@ -83,16 +83,16 @@ test.describe('the page marks answers as it promises', () => {
   });
 
   test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
-    const faded = page.locator('.worked.faded', { hasText: 'A ball is hit at 21 metres per second' });
+    const faded = page.locator('.worked.faded', { hasText: 'A ball is hit at 23 metres per second' });
     const blanks = faded.locator('input.blank-input');
-    await blanks.nth(0).fill('14');
-    await blanks.nth(1).fill('18.4');
+    await blanks.nth(0).fill('10');
+    await blanks.nth(1).fill('15.71');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-wrong/);
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);
-    await blanks.nth(0).fill('14.4');
-    await blanks.nth(2).fill('60.7');
-    await blanks.nth(3).fill('35.6');
+    await blanks.nth(0).fill('10.71');
+    await blanks.nth(2).fill('69.1');
+    await blanks.nth(3).fill('29.3');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
