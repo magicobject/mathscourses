@@ -44,9 +44,9 @@ export const FIGURES = {
     desc: 'A curve that starts at the origin and falls more and more steeply, because the stone speeds up downwards. The displacement is measured upwards from the release point, so it is negative. The end of the curve is marked where the stone reaches the water.',
   }),
   'vertical-motion-weight-bag': () => forceDiagram({
-    body: 'block', bodyLabel: '6 kg', forces: [{ label: 'weight', angle: 270 }],
-    id: 'vertical-motion-weight-bag', title: 'A bag of mass 6 kilograms, with its weight',
-    desc: 'A block labelled 6 kilograms, with one solid arrow pointing straight down for its weight. The size of the weight is the unknown.',
+    body: 'block', bodyLabel: '6.5 kg', forces: [{ label: 'weight', angle: 270 }],
+    id: 'vertical-motion-weight-bag', title: 'A bag of mass 6.5 kilograms, with its weight',
+    desc: 'A block labelled 6.5 kilograms, with one solid arrow pointing straight down for its weight. The size of the weight is the unknown.',
   }),
   // ---- lesson 2: thrown or dropped downwards ----
   'vertical-motion-thrown-down': () => velocityGraph({
@@ -82,7 +82,7 @@ export const FIGURES = {
   // ---- lesson 4: landing below the start ----
   'vertical-motion-balcony': () => displacementGraph({
     id: 'vertical-motion-balcony', curve: (t) => 7 * t - 0.5 * GRAVITY * t * t, domain: [0, (7 + Math.sqrt(49 + 2 * GRAVITY * 12)) / GRAVITY], x: [0, 3, 1], y: [-15, 5, 5],
-    marks: [{ t: (7 + Math.sqrt(49 + 2 * GRAVITY * 12)) / GRAVITY, y: -12, label: 'ground', ...BEFORE }],
+    marks: [{ t: (7 + Math.sqrt(49 + 2 * GRAVITY * 12)) / GRAVITY, y: -12, label: 'ground, s = -12', ...BEFORE }],
     title: 'A displacement-time graph: a ball thrown up from a balcony and landing below it',
     desc: 'A curve that starts at the origin, rises a little, then falls through the time axis down to minus 12 metres, which is the ground 12 metres below the balcony. The end of the curve is marked ground.',
   }),
@@ -104,7 +104,7 @@ export const FIGURES = {
   // ---- lesson 6: two objects ----
   'vertical-motion-meeting': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 50 - 0.5 * GRAVITY * t * t, domain: [0, Math.sqrt(100 / GRAVITY)], lineLabel: 'dropped', labelAt: { dx: 8, dy: 4 },
-    second: { curve: (t) => 25 * t - 0.5 * GRAVITY * t * t, domain: [0, 5], label: 'thrown up', labelAt: { dx: -6, dy: -16, anchor: 'end' } },
+    second: { curve: (t) => 25 * t - 0.5 * GRAVITY * t * t, domain: [0, 25 / 4.9], label: 'thrown up', labelAt: { dx: -6, dy: -16, anchor: 'end' } },
     x: [0, 6, 1], y: [0, 55, 10], yName: 'height',
     marks: [{ t: 2, y: 30.4, label: 'meet', dx: 14, dy: -12 }], tickHalo: true,
     id: 'vertical-motion-meeting', title: 'A graph of the heights of a dropped stone and a stone thrown up from the ground',
@@ -113,6 +113,7 @@ export const FIGURES = {
   // ---- flip it ----
   'vertical-motion-flip-speed': () => velocityGraph({
     id: 'vertical-motion-flip-speed', points: [[0, Math.sqrt(2 * GRAVITY * 20)], [Math.sqrt(2 * GRAVITY * 20) / GRAVITY, 0]], x: [0, 3, 1], y: [0, 25, 5],
+    shade: { from: 0, to: Math.sqrt(2 * GRAVITY * 20) / GRAVITY },
     marks: [{ t: 0, y: Math.sqrt(2 * GRAVITY * 20), label: 'u', dx: 14, dy: -8 }, { t: Math.sqrt(2 * GRAVITY * 20) / GRAVITY, y: 0, label: 'top', dx: 12, dy: -14 }],
     title: 'A velocity-time graph: a ball thrown up to a highest point 20 metres above the hand',
     desc: 'A straight line sloping downwards from the throw speed, u, at time 0 to 0 at the highest point, which is marked top. The area under the line is the 20 metres the ball rises.',
@@ -125,9 +126,9 @@ export const FIGURES = {
   }),
   // ---- figures for questions: given values only ----
   'vertical-motion-q-up': () => thrownUpSketch({
-    id: 'vertical-motion-q-up', velocityLabel: 'u = 17.5 m s^-1', accelerationLabel: 'g (down)', bodyLabel: 'ball',
+    id: 'vertical-motion-q-up', velocityLabel: 'u = 16.5 m s^-1', accelerationLabel: 'g (down)', bodyLabel: 'ball',
     title: 'A motion sketch of a ball thrown straight up',
-    desc: 'A dot labelled ball, with a dashed arrow pointing up for the throw velocity, u = 17.5 metres per second, and a dotted arrow with a double head pointing down for the acceleration due to gravity. The greatest height is the unknown.',
+    desc: 'A dot labelled ball, with a dashed arrow pointing up for the throw velocity, u = 16.5 metres per second, and a dotted arrow with a double head pointing down for the acceleration due to gravity. The greatest height is the unknown.',
   }),
   'vertical-motion-q-balcony': () => thrownUpSketch({
     id: 'vertical-motion-q-balcony', velocityLabel: 'u = 10 m s^-1', accelerationLabel: 'g (down)', bodyLabel: 'ball',
