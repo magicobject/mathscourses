@@ -62,7 +62,7 @@ export const FIGURES = {
     title: 'A lorry with an unknown driving force',
     desc: 'A block labelled 6000 kilograms on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled P points to the right and an arrow labelled 1500 N points to the left. A dotted arrow to the right is labelled a equals 0.4 metres per second squared.',
     bodyLabel: '6000 kg',
-    forces: [weight, reaction, unknownForce('P', RIGHT), resistance('1500 N'), acceleration('a = 0.4 m s^-2', RIGHT)],
+    forces: [weight, reaction, unknownForce('P', RIGHT), resistance('1500 N', 0.6), acceleration('a = 0.4 m s^-2', RIGHT)],
   }),
   'newton-second-box-sliding': () => onSurface('box-sliding', {
     title: 'A box sliding along a rough floor',
@@ -97,9 +97,9 @@ export const FIGURES = {
   // ---- lesson 3: vertical motion ----
   'newton-second-crate-cable': () => inAir('crate-cable', {
     title: 'A crate on a cable, accelerating upwards',
-    desc: 'A block labelled 150 kilograms. An arrow labelled W points down and an arrow labelled T points up, along the cable. A dotted arrow beside them, labelled a equals 0.6 metres per second squared, shows the acceleration upwards.',
-    bodyLabel: '150 kg',
-    forces: [weight, unknownForce('T', UP), acceleration('a = 0.6 m s^-2', UP)],
+    desc: 'A block labelled 180 kilograms. An arrow labelled W points down and an arrow labelled T points up, along the cable. A dotted arrow beside them, labelled a equals 0.6 metres per second squared, shows the acceleration upwards.',
+    bodyLabel: '180 kg',
+    forces: [{ ...weight, length: 0.6 }, unknownForce('T', UP), acceleration('a = 0.6 m s^-2', UP)],
   }),
   'newton-second-woman-lift': () => onSurface('woman-lift', {
     title: 'A woman standing on the floor of a lift',
@@ -117,13 +117,13 @@ export const FIGURES = {
     title: 'A load pulled up by a cable',
     desc: 'A block labelled 12 kilograms. An arrow labelled W points down and an arrow labelled 141.6 N points up, along the cable.',
     bodyLabel: '12 kg',
-    forces: [weight, { label: '141.6 N', angle: UP }],
+    forces: [weight, { label: '141.6 N', angle: UP, length: 1.2 }],
   }),
   'newton-second-q-bucket': () => inAir('q-bucket', {
     title: 'A bucket pulled up by a rope',
     desc: 'A block labelled 25 kilograms. An arrow labelled W points down and an arrow labelled T points up, along the rope. A dotted arrow beside them, labelled a equals 0.4 metres per second squared, shows the acceleration upwards.',
     bodyLabel: '25 kg',
-    forces: [weight, unknownForce('T', UP), acceleration('a = 0.4 m s^-2', UP)],
+    forces: [{ ...weight, length: 0.6 }, unknownForce('T', UP), acceleration('a = 0.4 m s^-2', UP)],
   }),
   'newton-second-q-cage': () => inAir('q-cage', {
     title: 'A lift cage lowered on a cable',
@@ -140,15 +140,15 @@ export const FIGURES = {
   }),
   'newton-second-sledge-slowing': () => onSurface('sledge-slowing', {
     title: 'A sledge sliding across ice',
-    desc: 'A block labelled 40 kilograms on level ice. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled D points to the left. A dashed arrow to the right is labelled v equals 6 metres per second.',
+    desc: 'A block labelled 40 kilograms on level ice. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled D points to the left. A dashed arrow to the right is labelled u equals 6 metres per second.',
     bodyLabel: '40 kg',
-    forces: [weight, reaction, unknownForce('D', LEFT), velocity('v = 6 m s^-1', RIGHT)],
+    forces: [weight, reaction, unknownForce('D', LEFT), velocity('u = 6 m s^-1', RIGHT)],
   }),
   'newton-second-lift-from-rest': () => inAir('lift-from-rest', {
     title: 'A lift raised by a cable',
     desc: 'A block labelled 900 kilograms. An arrow labelled W points down and an arrow labelled T points up, along the cable.',
     bodyLabel: '900 kg',
-    forces: [weight, unknownForce('T', UP)],
+    forces: [{ ...weight, length: 0.6 }, unknownForce('T', UP)],
   }),
   'newton-second-q-box-from-rest': () => onSurface('q-box-from-rest', {
     title: 'A box pushed along a smooth floor',
@@ -224,7 +224,7 @@ export const FIGURES = {
     title: 'A whole train treated as one particle',
     desc: 'A block labelled train, of mass 50000 kilograms, on level track. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled P points to the right and an arrow labelled 4000 N points to the left. A dotted arrow to the right is labelled a equals 0.2 metres per second squared.',
     bodyLabel: 'train',
-    forces: [weight, reaction, unknownForce('P', RIGHT), resistance('4000 N'), acceleration('a = 0.2 m s^-2', RIGHT)],
+    forces: [weight, reaction, unknownForce('P', RIGHT), resistance('4000 N', 0.6), acceleration('a = 0.2 m s^-2', RIGHT)],
   }),
   'newton-second-q-caravan': () => onSurface('q-caravan', {
     title: 'A caravan on a tow-bar',
@@ -249,6 +249,6 @@ export const FIGURES = {
     title: 'A trailer on a light rigid tow-bar',
     desc: 'A block labelled trailer on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T points to the right, along the tow-bar, and an arrow labelled D points to the left. A dotted arrow labelled a shows the acceleration to the right.',
     bodyLabel: 'trailer',
-    forces: [weight, reaction, unknownForce('T', RIGHT), unknownForce('D', LEFT), acceleration('a', RIGHT)],
+    forces: [weight, reaction, unknownForce('T', RIGHT), resistance('D', 0.6), acceleration('a', RIGHT)],
   }),
 };

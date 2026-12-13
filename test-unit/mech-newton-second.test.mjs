@@ -86,7 +86,7 @@ const EXPECTED = [
   { find: '50 N to the right, 18 N to the left and 12 N to the left', key: () => 50 - 18 - 12, accuracy: 'exactly', wrong: () => ({ 80: 50 + 18 + 12, 44: 50 - 18 + 12 }) },
   { find: 'acceleration of 3 metres per second squared for 4 seconds', key: () => speedAfter(0, 3, 4), accuracy: 'exactly', wrong: () => ({ 7: 3 + 4, 0.75: 3 / 4 }) },
   { find: 'Solve 5x-9=2x+12', key: () => (12 + 9) / (5 - 2), accuracy: 'exactly', wrong: () => ({ 1: (12 - 9) / (5 - 2), 3: (12 + 9) / (5 + 2) }) },
-  { find: 'magnitude of the vector 3i-4j', key: () => magnitude([3, -4]), accuracy: 'exactly', wrong: () => ({ 7: 3 + 4 }) },
+  { find: 'magnitude of the vector 12i-5j', key: () => magnitude([12, -5]), accuracy: 'exactly', wrong: () => ({ 17: 12 + 5 }) },
   // 1. force, mass and acceleration
   { find: 'resultant force of 36 N acts on a body of mass 9 kg', key: () => accelerationFrom(36, 9), accuracy: 'exactly', wrong: () => ({ 324: 36 * 9, 0.25: 9 / 36 }) },
   { find: 'car of mass 900 kg an acceleration of 1.2', key: () => resultantFrom(900, 1.2), accuracy: 'exactly', wrong: () => ({ 750: 900 / 1.2 }) },
@@ -103,13 +103,13 @@ const EXPECTED = [
   { find: 'bucket of mass 25 kg', key: () => weightOf(25) + resultantFrom(25, 0.4), accuracy: 3, figure: 'newton-second-q-bucket', wrong: () => ({ 235: weightOf(25) - resultantFrom(25, 0.4), 245: weightOf(25) }) },
   { find: 'lift cage of mass 450 kg', key: () => weightOf(450) + resultantFrom(450, -0.8), accuracy: 3, figure: 'newton-second-q-cage', wrong: () => ({ 4770: weightOf(450) + resultantFrom(450, 0.8), 4410: weightOf(450) }) },
   { find: 'boy of mass 48 kg', key: () => BOY_WEIGHT + resultantFrom(48, 1.2), accuracy: 3, wrong: () => ({ 470: BOY_WEIGHT, 413: BOY_WEIGHT - resultantFrom(48, 1.2) }) },
-  { find: 'load of mass 400 kg is pulled up by a light cable', key: () => accelerationFrom(4320 - weightOf(400), 400), accuracy: 3, wrong: () => ({ 10.8: accelerationFrom(4320, 400) }) },
+  { find: 'load of mass 400 kg is pulled up by a light cable', key: () => accelerationFrom(4120 - weightOf(400), 400), accuracy: 3, wrong: () => ({ 10.3: accelerationFrom(4120, 400) }) },
   { find: 'moving upwards and slowing down, held by a light cable' },
   { find: 'bathroom scales in a lift' },
   // 4. the second law and constant acceleration
   { find: 'box of mass 20 kg is at rest', key: () => distanceAfter(0, accelerationFrom(35, 20), 6), accuracy: 'exactly', figure: 'newton-second-q-box-from-rest', wrong: () => ({ 10.5: speedAfter(0, accelerationFrom(35, 20), 6), 63: clean(accelerationFrom(35, 20) * 36) }) },
   { find: 'truck of mass 3000 kg', key: () => distanceBetweenSpeeds(12, 0, accelerationFrom(-4500, 3000)), accuracy: 'exactly', figure: 'newton-second-q-truck-braking', wrong: () => ({ 96: clean(144 / 1.5) }) },
-  { find: 'car of mass 1200 kg speeds up from 5 metres per second', key: () => resultantFrom(1200, (17 - 5) / 8) + 400, accuracy: 'exactly', figure: 'newton-second-q-car-speeding', wrong: () => ({ 1800: resultantFrom(1200, (17 - 5) / 8), 1400: resultantFrom(1200, (17 - 5) / 8) - 400 }) },
+  { find: 'car of mass 1200 kg speeds up from 6 metres per second', key: () => resultantFrom(1200, (20 - 6) / 8) + 400, accuracy: 'exactly', figure: 'newton-second-q-car-speeding', wrong: () => ({ 2100: resultantFrom(1200, (20 - 6) / 8), 1700: resultantFrom(1200, (20 - 6) / 8) - 400 }) },
   { find: 'hoist raises a load of mass 300 kg', key: () => weightOf(300) + resultantFrom(300, 2 * 5 / 4), accuracy: 3, wrong: () => ({ 2190: weightOf(300) - resultantFrom(300, 2.5), 2940: weightOf(300) }) },
   { find: 'resultant force of 150 N acts on a body that starts from rest', key: () => clean(150 / ((12 - 0) / 8)), accuracy: 'exactly', wrong: () => ({ 12.5: 150 / 12, 1200: 150 * 8 }) },
   // 5. the second law with vectors
@@ -123,9 +123,9 @@ const EXPECTED = [
   { find: 'tractor of mass 2400 kg', key: () => accelerationFrom(5200 - 600 - 400, 2400 + 1600), accuracy: 'exactly', wrong: () => ({ 1.75: accelerationFrom(4200, 2400), 1.3: accelerationFrom(5200, 4000) }) },
   { find: 'caravan of mass 600 kg', key: () => resultantFrom(600, 0.8) + 250, accuracy: 'exactly', figure: 'newton-second-q-caravan', wrong: () => ({ 230: resultantFrom(600, 0.8) - 250, 480: resultantFrom(600, 0.8) }) },
   { find: 'you want the tension in the tow-bar' },
-  { find: 'mass of the trailer', key: () => clean((2800 - 700) / 1.4) - 1000, accuracy: 'exactly', wrong: () => ({ 1500: clean((2800 - 700) / 1.4) }) },
+  { find: 'mass of the trailer', key: () => clean((2880 - 500) / 1.4) - 1150, accuracy: 'exactly', wrong: () => ({ 1700: clean((2880 - 500) / 1.4) }) },
   // flip it
-  { find: 'tension in the cable is 3060 N', key: () => clean(3060 / (G + 0.4)), accuracy: 3, wrong: () => ({ 312: sigFigs(3060 / G, 3), 326: sigFigs(3060 / (G - 0.4), 3) }) },
+  { find: 'tension in the cable is 2550 N', key: () => clean(2550 / (G + 0.4)), accuracy: 3, wrong: () => ({ 260: sigFigs(2550 / G, 3), 271: sigFigs(2550 / (G - 0.4), 3) }) },
   { find: 'halved and the mass is doubled', key: () => 3 * (1 / 2) / 2, accuracy: 'exactly', wrong: () => ({ 1.5: 3 / 2, 6: 3 * 2 }) },
   { find: 'constant driving force of 2400 N moves it 75 metres', key: () => 2400 - resultantFrom(1000, clean(15 * 15 / (2 * 75))), accuracy: 'exactly', wrong: () => ({ 3900: 2400 + 1500, 1500: resultantFrom(1000, 1.5) }) },
   // spot the mistake
@@ -143,7 +143,7 @@ const EXPECTED = [
   { find: 'tension in the cable during the first 5 seconds', key: () => weightOf(680) + resultantFrom(680, 0.6), accuracy: 3, marks: 3, wrong: () => ({ 6660: sigFigs(weightOf(680), 3), 6260: sigFigs(weightOf(680) - resultantFrom(680, 0.6), 3) }) },
   { find: 'speed of the lift at the end of the first 5 seconds', key: () => speedAfter(0, 0.6, 5), accuracy: 'exactly', marks: 2, wrong: () => ({ 1.5: clean(0.5 * 0.6 * 5) }) },
   { find: 'lift moves at constant velocity. Find the tension', key: () => weightOf(680), accuracy: 3, marks: 2, wrong: () => ({ 7070: sigFigs(weightOf(680) + resultantFrom(680, 0.6), 3) }) },
-  { find: 'Find the acceleration of the particle, in metres per second squared, in the form', key: () => scaled(1 / 2.5, sumVectors([12, -7], [3, 15])), vector: true, marks: 2, wrong: () => ({ '15i+8j': asTyped(sumVectors([12, -7], [3, 15])) }) },
+  { find: 'Find the acceleration of the particle, in metres per second squared. Give it with', key: () => scaled(1 / 2.5, sumVectors([12, -7], [3, 15])), vector: true, marks: 2, wrong: () => ({ '15i+8j': asTyped(sumVectors([12, -7], [3, 15])) }) },
   { find: 'Find the magnitude of the acceleration, in metres per second squared, exactly', key: () => magnitude(sumVectors([12, -7], [3, 15])) / 2.5, accuracy: 'exactly', marks: 2, wrong: () => ({ 17: magnitude(sumVectors([12, -7], [3, 15])), 9.2: 6 + 3.2 }) },
   { find: 'third horizontal force X N is now added', key: () => sumVectors(scaled(2.5, [2, 2]), scaled(-1, sumVectors([12, -7], [3, 15]))), vector: true, marks: 3, wrong: () => ({ '5i+5j': asTyped(scaled(2.5, [2, 2])) }) },
 ];
@@ -292,7 +292,7 @@ test('the worked examples and lesson examples give the numbers the page says', (
   assert.equal(weightOf(300), 2940);
   assert.equal(3234 - weightOf(300), 294);
   assert.equal(accelerationFrom(294, 300), 0.98);
-  assert.equal(weightOf(150) + resultantFrom(150, 0.6), 1560);
+  assert.equal(weightOf(180) + resultantFrom(180, 0.6), 1872);
   assert.equal(weightOf(60) + resultantFrom(60, -0.8), 540);
   assert.equal(accelerationFrom(weightOf(3), 3), G, 'the stone falls with acceleration g');
   assert.equal(weightOf(800) + resultantFrom(800, 0.25), 8040);
@@ -376,7 +376,7 @@ test('each figure draws the forces the page says, each labelled, with velocity a
     'q-bucket': [['W', 270, FORCE], ['T', 90, FORCE], ['a = 0.4 m s^-2', 90, ACCELERATION]],
     'q-cage': [['W', 270, FORCE], ['T', 90, FORCE], ['a = 0.8 m s^-2', 270, ACCELERATION]],
     minibus: [['W', 270, FORCE], ['R', 90, FORCE], ['2700 N', 0, FORCE], ['1100 N', 180, FORCE]],
-    'sledge-slowing': [['W', 270, FORCE], ['R', 90, FORCE], ['D', 180, FORCE], ['v = 6 m s^-1', 0, VELOCITY]],
+    'sledge-slowing': [['W', 270, FORCE], ['R', 90, FORCE], ['D', 180, FORCE], ['u = 6 m s^-1', 0, VELOCITY]],
     'lift-from-rest': [['W', 270, FORCE], ['T', 90, FORCE]],
     'q-box-from-rest': [['W', 270, FORCE], ['R', 90, FORCE], ['35 N', 0, FORCE]],
     'q-truck-braking': [['W', 270, FORCE], ['R', 90, FORCE], ['4500 N', 180, FORCE], ['u = 12 m s^-1', 0, VELOCITY]],
@@ -438,14 +438,14 @@ test('a figure shows the numbers on the page, and a question figure never shows 
   assert.match(figureText('newton-second-crate-pushed'), /20 N/);
   assert.doesNotMatch(figureText('newton-second-crate-pushed'), /2\.5/, 'the crate figure does not show the acceleration it asks for');
   assert.doesNotMatch(figureText('newton-second-lorry-driving'), /3900/);
-  assert.doesNotMatch(figureText('newton-second-crate-cable'), /1560/);
+  assert.doesNotMatch(figureText('newton-second-crate-cable'), /1872/);
   assert.doesNotMatch(figureText('newton-second-woman-lift'), /540/);
   assert.doesNotMatch(figureText('newton-second-sledge-slowing'), /48/);
   assert.doesNotMatch(figureText('newton-second-lift-from-rest'), /9720/);
   assert.doesNotMatch(figureText('newton-second-car-and-trailer'), /1\.8|740/);
   assert.doesNotMatch(figureText('newton-second-train'), /14000|5600/);
   assert.doesNotMatch(figureText('newton-second-load-winched'), /\b2\b.*m s/, 'the winch figure does not show the acceleration');
-  for (const [figure, kg] of [['crate-cable', '150 kg'], ['woman-lift', '60 kg'], ['stone-falling', '3 kg'], ['load-winched', '12 kg'], ['minibus', '1600 kg'], ['sledge-slowing', '40 kg'], ['lift-from-rest', '900 kg'], ['car-and-trailer', '1500 kg'], ['trailer-alone', '300 kg'], ['train', '50000 kilograms']]) {
+  for (const [figure, kg] of [['crate-cable', '180 kg'], ['woman-lift', '60 kg'], ['stone-falling', '3 kg'], ['load-winched', '12 kg'], ['minibus', '1600 kg'], ['sledge-slowing', '40 kg'], ['lift-from-rest', '900 kg'], ['car-and-trailer', '1500 kg'], ['trailer-alone', '300 kg'], ['train', '50000 kilograms']]) {
     assert.match(figureText(`newton-second-${figure}`), new RegExp(kg), `${figure} shows ${kg}`);
   }
 });
