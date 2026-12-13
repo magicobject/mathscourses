@@ -101,9 +101,9 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
     'hold-30': 3, 'hold-20': 3, 'ratio-37': 3, 'faded-hold-55': 3, 'faded-mass-30': 3, 'q-hold-40': 3, 'q-hold-55': 3, 'q-hold-28': 3, 'q-mass-40': 3,
     'slide-30': 3, 'slide-40': 3, 'pull-up-30': 4, 'pull-up-35': 4, 'faded-slide-32': 3, 'faded-push-20': 4, 'q-slide-55': 3, 'q-pull-40': 4,
     'q-slide-36': 3, 'q-push-30': 4, 'horizontal-parts': 3, 'horizontal-hold': 3, 'rope-angle': 3, 'horizontal-push': 4, 'about-to-leave': 2,
-    'faded-horizontal-35': 3, 'faded-rope-15': 4, 'q-horizontal-25': 3, 'q-horizontal-40': 3, 'q-rope-30': 3, 'q-push-20': 4, 'q-leave-40': 2,
+    'faded-horizontal-31': 3, 'faded-rope-15': 4, 'q-horizontal-25': 3, 'q-horizontal-40': 3, 'q-rope-24': 3, 'q-push-20': 4, 'q-leave-40': 2,
     'slide-20': 3, 'up-30': 4, 'faded-slide-35': 3, 'faded-up-25': 4, 'q-slide-15': 3, 'q-slide-22': 3, 'q-up-40': 4, 'q-slide-28': 3, 'q-up-32': 4,
-    'model-smooth': 2, 'model-rough': 3, 'model-rope': 3, 'q-slope-12': 3, 'q-pull-38': 3, 'exam-rope-26': 3, 'exam-horizontal': 3,
+    'model-smooth': 2, 'model-rough': 3, 'model-rope': 3, 'q-slope-12': 3, 'q-pull-38': 4, 'exam-rope-26': 3, 'exam-horizontal': 3,
   };
 
   test('each figure is on the page with one arrow for each force, a title and a description', async ({ page }) => {
