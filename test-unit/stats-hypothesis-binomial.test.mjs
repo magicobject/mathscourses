@@ -629,7 +629,7 @@ test('every figure is the distribution it names, its hatched bars are exactly th
   for (const [id, [n, p, testOf]] of Object.entries(expected)) {
     const svg = FIGURES[id]();
     const b = binomial(n, p);
-    const bars = [...svg.matchAll(/<rect class="bar(?:-hatch)?"([^>]*)>/g)].map((found) => ({ critical: /data-highlight="true"/.test(found[1]), x: Number(/data-x="(\d+)"/.exec(found[1])[1]), height: Number(/data-p="([\d.e-]+)"/.exec(found[1])[1]) }));
+    const bars = [...svg.matchAll(/<rect class="(?:stat-bar|bar-hatch)"([^>]*)>/g)].map((found) => ({ critical: /data-highlight="true"/.test(found[1]), x: Number(/data-x="(\d+)"/.exec(found[1])[1]), height: Number(/data-p="([\d.e-]+)"/.exec(found[1])[1]) }));
     assert.deepEqual(bars.map((bar) => bar.x), Array.from({ length: n + 1 }, (_, x) => x), `${id}: one bar for each x`);
     for (const bar of bars) assert.ok(Math.abs(bar.height - b.eq(bar.x)) < 1e-6, `${id}: bar ${bar.x}`);
     const region = criticalRegion(b, testOf);

@@ -116,7 +116,7 @@ test.describe('the figures and tables are drawn', () => {
     for (const [id, bars] of charts) {
       const figure = page.locator(`svg[aria-labelledby="${id}-t ${id}-d"]`);
       await expect(figure, id).toHaveCount(1);
-      await expect(figure.locator('rect.bar[data-x][data-p]'), id).toHaveCount(bars);
+      await expect(figure.locator('rect.stat-bar[data-x][data-p]'), id).toHaveCount(bars);
       expect(await figure.locator('desc').textContent(), id).toMatch(/P\([XD] = 1\) is/);
     }
     // the question chart sits inside its question, after the question text

@@ -19,7 +19,7 @@ test('the histogram plots frequency density, so each bar\'s area is its frequenc
   assert.deepEqual(numbers(svg, 'data-fd'), [0.5, 2.4, 0.6]);
   assert.deepEqual(numbers(svg, 'data-f'), [5, 12, 9]);
   assert.deepEqual(numbers(svg, 'data-tick-x'), [0, 10, 15, 30]);
-  const bars = [...svg.matchAll(/<rect class="bar"[^>]*width="([\d.]+)" height="([\d.]+)"/g)].map((m) => Number(m[1]) * Number(m[2]));
+  const bars = [...svg.matchAll(/<rect class="stat-bar"[^>]*width="([\d.]+)" height="([\d.]+)"/g)].map((m) => Number(m[1]) * Number(m[2]));
   assert.ok(Math.abs(bars[0] / 5 - bars[1] / 12) < 0.5 && Math.abs(bars[1] / 12 - bars[2] / 9) < 0.5, 'area is proportional to frequency');
   assert.match(svg, /data-axis="x"[^>]*>Time \(minutes\)</);
   assert.match(svg, /data-axis="y"[^>]*>Frequency density</);
@@ -61,7 +61,7 @@ test('the scatter diagram plots each point and a given line only', () => {
 test('distribution bars are visibly separate, and the probabilities must add up to 1', () => {
   const svg = SAMPLES.distributionBars();
   assert.deepEqual(numbers(svg, 'data-p'), [0.2, 0.5, 0.3]);
-  const bars = [...svg.matchAll(/<rect class="bar"[^>]* x="([\d.]+)"[^>]* width="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[1]) + Number(m[2])]);
+  const bars = [...svg.matchAll(/<rect class="stat-bar"[^>]* x="([\d.]+)"[^>]* width="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[1]) + Number(m[2])]);
   for (let i = 1; i < bars.length; i += 1) assert.ok(bars[i][0] - bars[i - 1][1] > 40, 'a clear gap between bars');
   assert.throws(() => distributionBars({ table: [[0, 0.2], [1, 0.5]], xlabel: 'x', ...meta('d') }), /add up to 0.7/);
 });
@@ -119,7 +119,7 @@ test('distribution bars can highlight some values: hatched, marked with data-hig
   }
   assert.deepEqual([...svg.matchAll(/data-highlight="true" data-x="([^"]*)"/g)].map((m) => Number(m[1])), [0, 1]);
   assert.match(svg, /<pattern id="dh-hatch"/);
-  assert.equal([...svg.matchAll(/<rect class="bar" /g)].length, 2, 'the others are plain bars');
+  assert.equal([...svg.matchAll(/<rect class="stat-bar" /g)].length, 2, 'the others are plain bars');
   assert.doesNotMatch(SAMPLES.distributionBars(), /data-highlight|hatch/, 'no highlight: the output is unchanged');
   assert.throws(() => distributionBars({ table: [[0, 0.5], [1, 0.5]], highlight: [2], xlabel: 'x', ...meta('d') }), /highlight 2 is not one of the values/);
   // The stylesheet outlines a hatched bar in the strand colour and leaves its fill to the pattern.
@@ -186,15 +186,15 @@ test('every figure refuses an empty title or desc, has its title and desc linked
 
 // Pinned output: a change here is a deliberate change to how a figure is drawn. Re-pin with the value the test prints.
 const PINNED = {
-  histogram: '73cdbfb2c270f425',
+  histogram: 'cf693e142540e713',
   boxPlot: 'fa47f2c104930df0',
   cumulativeFrequency: '68d8bf0a361df75a',
   scatter: 'd99bc3db37ad16e7',
-  distributionBars: 'fb2c4abb4dbe6b13',
+  distributionBars: 'c7df1da9b3475476',
   normalCurve: '9d1a5e9f3e03a60d',
   tree: 'bee5a7422115396c',
   venn: '75b3e11945c2b9d3',
-  distributionBarsHighlight: 'd382f30b3b2bb26e',
+  distributionBarsHighlight: 'd27cfdeadd7f9d68',
   populationGrid: 'd47e6a984e3e729e',
   populationGridStrata: 'fa032326e5ce5803',
   populationGridClusters: '62eb6decf1773f92',

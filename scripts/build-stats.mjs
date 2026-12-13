@@ -44,12 +44,13 @@ const dataTokens = {
   'data-columns': () => `<div class="data-region" role="region" aria-label="The columns of the data set" tabindex="0">\n<table class="data-table columns-table">\n<caption>The columns of the clean file</caption>\n<thead><tr><th scope="col">Column</th><th scope="col">What it holds</th><th scope="col">Unit</th></tr></thead>\n<tbody>\n${
     DATA_SET.clean.columns.map((c) => `<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.description)}</td><td>${escapeHtml(c.unit ?? '')}</td></tr>`).join('\n')
   }\n</tbody>\n</table>\n</div>\n<p>The raw file has the first ${DATA_SET.raw.columns.length} of these columns, with the Met Office's own markers left in: &ldquo;${escapeHtml(DATA_SET.raw.markers.missing)}&rdquo; for a missing value, &ldquo;*&rdquo; after an estimate and &ldquo;#&rdquo; after a sunshine value from the automatic sensor.</p>`,
-  'data-download': () => `<ul class="data-downloads">\n${[files.clean, files.raw].map(({ schema, bytes }) => `<li><a href="${schema.fileName}" download>${escapeHtml(schema.label)}: ${schema.fileName}</a> (CSV, ${describeFileSize(bytes.length)}, all ${DATA_SET.rowCount} rows)</li>`).join('\n')}\n</ul>`,
+  // A short link (what it is, its type and size); the file name follows it as plain text, and may break anywhere at 320px.
+  'data-download': () => `<ul class="data-downloads">\n${[files.clean, files.raw].map(({ schema, bytes }) => `<li><a href="${schema.fileName}" download>Download ${escapeHtml(schema.label)} (CSV, ${describeFileSize(bytes.length)})</a> ${schema.fileName}: all ${DATA_SET.rowCount} rows${schema.detail ? `, ${escapeHtml(schema.detail)}` : ''}.</li>`).join('\n')}\n</ul>`,
   'data-table': () => `<p>The table shows the ${sampleRows.length} rows for ${SAMPLE_YEAR} from the clean file. The download has all ${DATA_SET.rowCount} rows.</p>\n<div class="data-region" role="region" aria-label="The ${SAMPLE_YEAR} rows of the data set" tabindex="0">\n${renderDataTable(sampleRows, DATA_SET.clean, { caption: `Monthly weather in ${SAMPLE_YEAR} at Lerwick, Tiree and Oxford` })}\n</div>`,
   'data-issues': () => `<ul>\n${DATA_SET.knownIssues.map((issue) => `<li>${escapeHtml(issue)}</li>`).join('\n')}\n</ul>`,
   'data-credit': () => [
     `<p>${escapeHtml(DATA_SET.attribution)}</p>`,
-    `<p class="data-credit">Source: ${escapeHtml(DATA_SET.sourceName)}, at <span class="address">${escapeHtml(DATA_SET.sourceAddress)}</span> (retrieved ${escapeHtml(DATA_SET.retrieved)}). This course took three of the Met Office's stations (Lerwick, Tiree and Oxford) and the years 1991 to 2020, and put them together in one table. In the clean file the markers are moved into their own columns.</p>`,
+    `<p class="data-credit">Source: ${escapeHtml(DATA_SET.sourceName)}, retrieved ${escapeHtml(DATA_SET.retrieved)} from <span class="address">${escapeHtml(DATA_SET.sourceAddress)}</span>. This course took three of the Met Office's stations (Lerwick, Tiree and Oxford) and the years 1991 to 2020, and put them together in one table. In the clean file the markers are moved into their own columns.</p>`,
     `<p class="data-credit">Licence: the ${escapeHtml(DATA_SET.licenceName)}, at <span class="address">${escapeHtml(DATA_SET.licenceAddress)}</span>.</p>`,
   ].join('\n'),
 };
@@ -70,4 +71,5 @@ await buildTopicBook({
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-stats.css'],
   externalBooks: STATS_EXTERNAL_BOOKS,
   extraTokens: dataTokens,
+  partListLabel: (part) => `Year ${part} topics`, // Part 1 is Year 1 (AS) and Part 2 is Year 2, as the hub says
 });

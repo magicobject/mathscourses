@@ -149,6 +149,8 @@ test('renderPartList lists one part\'s topics, linking live ones and marking the
   assert.match(html, /<li>c <span class="chip chip-fp-proof">Proof<\/span> <span class="soon">coming soon<\/span>/);
   assert.doesNotMatch(html, />b</);
   assert.match(html, /aria-label="Part 1 topics"/);
+  // a book whose parts are school years names the list that way (the Statistics hub)
+  assert.match(renderPartList(1, graph, (part) => `Year ${part} topics`), /<ul class="year-list" aria-label="Year 1 topics">/);
 });
 
 // ---------- closed answer modes and question types ----------

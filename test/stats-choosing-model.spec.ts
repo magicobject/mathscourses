@@ -152,8 +152,8 @@ test.describe('the figures and the notation are drawn', () => {
     await expect(curve).toHaveAttribute('data-mu', '38');
     await expect(curve).toHaveAttribute('data-sigma', '2.5');
     const histogram = page.locator('svg[aria-labelledby="choosing-model-oxford-november-t choosing-model-oxford-november-d"]');
-    await expect(histogram.locator('rect.bar[data-lo][data-hi][data-f][data-fd]')).toHaveCount(6);
-    await expect(histogram.locator('rect.bar[data-lo="11"][data-hi="12"][data-f="8"]')).toHaveCount(1);
+    await expect(histogram.locator('rect.stat-bar[data-lo][data-hi][data-f][data-fd]')).toHaveCount(6);
+    await expect(histogram.locator('rect.stat-bar[data-lo="11"][data-hi="12"][data-f="8"]')).toHaveCount(1);
   });
 
   test('X ~ B(n, p) and Y ~ N(mu, sigma squared) are drawn as maths and read out as "is distributed as"', async ({ page }) => {

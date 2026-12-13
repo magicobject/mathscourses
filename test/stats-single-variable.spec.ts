@@ -104,7 +104,7 @@ test.describe('the Diagrams for one variable page marks answers as it promises',
 test.describe('the figures carry their data', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
-  const barsOf = (page: Page, id: string) => page.locator(`svg[aria-labelledby^="${id}-t"] rect.bar`).evaluateAll((nodes) => nodes.map((n) => ['lo', 'hi', 'f', 'fd'].map((name) => Number(n.getAttribute(`data-${name}`)))));
+  const barsOf = (page: Page, id: string) => page.locator(`svg[aria-labelledby^="${id}-t"] rect.stat-bar`).evaluateAll((nodes) => nodes.map((n) => ['lo', 'hi', 'f', 'fd'].map((name) => Number(n.getAttribute(`data-${name}`)))));
 
   test('the seedlings histogram starts and ends at the class boundaries of rounded data, with area equal to frequency', async ({ page }) => {
     const bars = await barsOf(page, 'single-variable-seedlings');

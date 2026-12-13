@@ -109,7 +109,7 @@ export function histogram({ classes, xlabel, ylabel = 'Frequency density', yStep
   const bounds = [...new Set(bars.flatMap((b) => [b.lo, b.hi]))].sort((a, b) => a - b);
   const p = frame('histogram', { xmin: bounds[0], xmax: bounds[bounds.length - 1], ymax, xticks: bounds, yticks: stepsOf(step, ymax, step), xlabel, ylabel });
   for (const b of bars) {
-    p.raw(`<rect class="bar" data-lo="${num(b.lo)}" data-hi="${num(b.hi)}" data-f="${num(b.f)}" data-fd="${num(b.fd)}" x="${fmt(p.X(b.lo))}" y="${fmt(p.Y(b.fd))}" width="${fmt(p.X(b.hi) - p.X(b.lo))}" height="${fmt(p.Y(0) - p.Y(b.fd))}"/>`);
+    p.raw(`<rect class="stat-bar" data-lo="${num(b.lo)}" data-hi="${num(b.hi)}" data-f="${num(b.f)}" data-fd="${num(b.fd)}" x="${fmt(p.X(b.lo))}" y="${fmt(p.Y(b.fd))}" width="${fmt(p.X(b.hi) - p.X(b.lo))}" height="${fmt(p.Y(0) - p.Y(b.fd))}"/>`);
   }
   return finish('histogram', p, { id, title, desc });
 }
@@ -203,7 +203,7 @@ export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X 
   const halfWidth = gap * 0.2; // bars 40% of the gap wide: always visibly separate
   for (const [x, prob] of table) {
     // A hatched bar's fill is an attribute (the pattern's id is per picture, so a stylesheet cannot name it).
-    const look = highlight.includes(x) ? 'class="bar-hatch" fill="url(#hatch)" data-highlight="true"' : 'class="bar"';
+    const look = highlight.includes(x) ? 'class="bar-hatch" fill="url(#hatch)" data-highlight="true"' : 'class="stat-bar"';
     p.raw(`<rect ${look} data-x="${num(x)}" data-p="${num(prob)}" x="${fmt(p.X(x - halfWidth))}" y="${fmt(p.Y(prob))}" width="${fmt(p.X(x + halfWidth) - p.X(x - halfWidth))}" height="${fmt(p.Y(0) - p.Y(prob))}"/>`);
   }
   return finish('distributionBars', p, { id, title, desc });

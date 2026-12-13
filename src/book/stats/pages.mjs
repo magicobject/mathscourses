@@ -13,7 +13,7 @@ export const STATS_PAGES = [
     searchWords: 'home hub contents pyramid map statistics probability sampling data distributions binomial normal hypothesis testing',
     book: 'hub',
     title: `A-level Statistics, topic by topic | ${TITLE_TAIL}`,
-    description: 'An online course for the statistics in A-level Mathematics: sampling, data, probability, the binomial and normal distributions and hypothesis testing. The topics are being written.',
+    description: 'An online course for the statistics in A-level Mathematics: sampling, data, probability, the binomial and normal distributions and hypothesis testing, for Years 1 and 2.',
     canonicalPath: 'courses/a-level-statistics/',
   },
   {

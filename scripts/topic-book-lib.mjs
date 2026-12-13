@@ -111,13 +111,14 @@ export function makeExternalResolver(books) {
  * A plain list of one part's topics for the hub (it works without the pyramid and without JavaScript).
  * @param {number} part
  * @param {Map<string, { id: string, title: string, part: number, strand: string, strandName: string, status: string }>} graph
+ * @param {(part: number) => string} [listLabel] the list's accessible name; "Part N topics" unless the book says otherwise
  */
-export function renderPartList(part, graph) {
+export function renderPartList(part, graph, listLabel = (n) => `Part ${n} topics`) {
   const items = [...graph.values()].filter((topic) => topic.part === part).map((topic) => {
     const chip = `<span class="chip chip-${topic.strand}">${topic.strandName}</span>`;
     return topic.status === 'live'
       ? `<li><a href="${topic.id}.html">${topic.title}</a> ${chip}</li>`
       : `<li>${topic.title} ${chip} <span class="soon">coming soon</span></li>`;
   }).join('\n        ');
-  return `<ul class="year-list" aria-label="Part ${part} topics">\n        ${items}\n      </ul>`;
+  return `<ul class="year-list" aria-label="${listLabel(part)}">\n        ${items}\n      </ul>`;
 }

@@ -1,6 +1,6 @@
 // The A-level Statistics book (/courses/a-level-statistics/). Like the Further Pure book (further-pages.ts) it is kept
-// out of pages.ts. Until the topics are written it is linked from nowhere and not in the sitemap (decision, 12 Dec 2026:
-// the links are added last).
+// out of pages.ts. It was linked last (decision, 12 Dec 2026), from the home, Courses and A-level Pure pages, and its hub
+// and data page are in the sitemap (test/stats-book.spec.ts).
 //
 // Live topic pages are DERIVED, never listed by hand: a topic is live when src/pages/courses/a-level-statistics/<id>.html
 // exists (the same rule scripts/build-stats.mjs uses), so a topic's PR needs no edit here. The expected title and

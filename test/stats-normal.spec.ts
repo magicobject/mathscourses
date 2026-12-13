@@ -118,7 +118,7 @@ test.describe('the figures and the notation are drawn', () => {
     for (const [id, bars] of [['normal-rice-histogram', 12], ['normal-leaves-histogram', 6], ['normal-oxford-rain', 9]] as const) {
       const figure = page.locator(`svg[aria-labelledby="${id}-t ${id}-d"]`);
       await expect(figure, id).toHaveCount(1);
-      await expect(figure.locator('rect.bar[data-lo][data-hi][data-f]'), id).toHaveCount(bars);
+      await expect(figure.locator('rect.stat-bar[data-lo][data-hi][data-f]'), id).toHaveCount(bars);
       expect(await figure.locator('desc').textContent(), id).toContain('The frequencies are');
     }
     // the question histogram sits inside its question, after the question text

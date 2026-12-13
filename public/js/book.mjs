@@ -858,6 +858,7 @@ function initReadingTools() {
   if (firstSection) firstSection.after(details); else main.prepend(details);
   markContentColumn(main, details);
   initToc(main, details);
+  markWideTables(main);
 
   const ruler = el('div', { class: 'read-ruler', 'aria-hidden': 'true' });
   document.body.append(ruler);
@@ -913,12 +914,12 @@ function initToc(main, after) {
   });
   document.body.append(top);
   if (calcRoot) addPageCalculator(calcRoot, toc);
-  // On a phone, fade the button while it would sit on top of a clue or a message, so no text is ever hidden by it.
+  // On a phone, fade the button while it would sit on top of a clue, a message or a table, so no text is ever hidden by it.
   // (The calculator icon never fades: a student needs it most when stuck.)
   const dodge = () => {
     if (top.hidden || !window.matchMedia('(max-width: 640px)').matches) { top.classList.remove('top-fade'); return; }
     const t = top.getBoundingClientRect();
-    const covers = [...document.querySelectorAll('.rungs li, .q-feedback.oops, .q-feedback.nearly')].some((n) => {
+    const covers = [...document.querySelectorAll('.rungs li, .q-feedback.oops, .q-feedback.nearly, .data-region')].some((n) => {
       const r = n.getBoundingClientRect();
       return r.width > 0 && r.bottom > t.top && r.top < t.bottom && r.right > t.left && r.left < t.right;
     });
@@ -930,6 +931,20 @@ function initToc(main, after) {
   document.addEventListener('click', () => setTimeout(queueDodge, 60));
   document.addEventListener('focusin', (e) => { top.classList.toggle('top-away', Boolean(e.target.matches?.('.q-input, .mx-cell, .duck-text, .timed-filter'))); });
   document.addEventListener('focusout', () => top.classList.remove('top-away'));
+}
+
+// A table that scrolls sideways in its own box (.data-region, the Statistics book) says so in a line above it, but only
+// while it is wider than the box: that depends on the screen, so it is checked again when the window changes size.
+function markWideTables(main) {
+  const pairs = [...main.querySelectorAll('.data-region')].map((region) => {
+    const hint = el('p', { class: 'scroll-hint', text: 'Scroll sideways to see all columns' });
+    region.before(hint);
+    return { region, hint };
+  });
+  if (pairs.length === 0) return;
+  const update = () => pairs.forEach(({ region, hint }) => { hint.hidden = region.scrollWidth <= region.clientWidth + 1; });
+  update();
+  window.addEventListener('resize', update);
 }
 
 // Place the A-level page's one calculator (see createCalculator in book-calc.mjs).

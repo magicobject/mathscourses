@@ -112,7 +112,7 @@ test.describe('the figures and the notation are drawn', () => {
     for (const [id, bars] of [['binomial-eight-trials', 9], ['binomial-five-trials', 6], ['binomial-ten-trials', 11], ['binomial-which-p', 7]] as const) {
       const figure = page.locator(`svg[aria-labelledby="${id}-t ${id}-d"]`);
       await expect(figure, id).toHaveCount(1);
-      await expect(figure.locator('rect.bar[data-x][data-p]'), id).toHaveCount(bars);
+      await expect(figure.locator('rect.stat-bar[data-x][data-p]'), id).toHaveCount(bars);
       expect(await figure.locator('desc').textContent(), id).toContain('P(X = 0) is');
     }
     // the question chart sits inside its question, after the question text

@@ -42,6 +42,7 @@ import { loadShell, renderShell } from './page-shell.mjs';
  * @property {string[]} extraCss
  * @property {Record<string, { topics: { id: string, title: string }[], isLive: (id: string) => boolean, hrefBase: string, label: string }>} externalBooks
  * @property {Record<string, () => string>} [extraTokens] `{name}` tokens this book's pages may use, e.g. { 'data-table': () => html }
+ * @property {(part: number) => string} [partListLabel] the accessible name of a part's topic list on the hub (default "Part N topics")
  */
 
 /** @param {TopicBookConfig} config */
@@ -142,7 +143,7 @@ export async function buildTopicBook(config) {
       .replaceAll('{strand-legend}', () => renderStrandLegend())
       .replace(/\{part-(\d+)-list\}/g, (whole, part) => {
         if (!(part in PARTS)) throw new Error(`${page.slug}: ${whole} is not a part of this book`);
-        return renderPartList(Number(part), graph);
+        return renderPartList(Number(part), graph, config.partListLabel);
       })
       .replace(/\{qcount:([a-z0-9-]+)\}/g, (_, id) => {
         if (!questionCounts.has(id)) throw new Error(`qcount: "${id}" is not a live topic`);

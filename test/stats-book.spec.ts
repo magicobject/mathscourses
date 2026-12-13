@@ -5,9 +5,10 @@ import { test, expect } from './support/fixtures';
 import { ALL_PAGES } from './support/pages';
 import { STATS_BOOK_PATH, STATS_PAGES, STATS_TOPICS, STATS_TOPIC_DATA } from './support/stats-pages';
 
-// The A-level Statistics book (docs/alevel-statistics-engine-design.md, section 6). Until its topics are written it is
-// linked from nowhere and is not in the sitemap (decision, 12 Dec 2026: the links come last). Its pages are indexable
-// like the other books', its teacher answer keys are noindex, and nothing is sent anywhere.
+// The A-level Statistics book (docs/alevel-statistics-engine-design.md, section 6). Its links came last (decision, 12 Dec
+// 2026), as Further Pure's did: the home page, the Courses page and the A-level Pure home page link to it once each, and
+// its hub and data page are in the sitemap. Its pages are indexable like the other books', its teacher answer keys are
+// noindex and out of the sitemap, and nothing is sent anywhere.
 const PUBLIC = join(__dirname, '..', 'public');
 const BOOK_FOLDER = join(PUBLIC, 'courses', 'a-level-statistics');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -17,14 +18,31 @@ async function violations(page: import('@playwright/test').Page) {
   return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`);
 }
 
-test.describe('the Statistics book is not linked yet, its pages can be indexed and its answer keys stay noindex', () => {
-  test('no page on the site links to it, and the sitemap does not list it', async ({ page }) => {
+test.describe('the Statistics book is public: linked from the home, Courses and A-level Pure pages only, indexed, answer keys stay noindex', () => {
+  test('only the home page, the Courses page and the A-level Pure home page link to it, once each, to its hub; the sitemap lists its hub and data page but no answer key', async ({ page }) => {
+    const toBook = 'a[href*="a-level-statistics"], a[href*="statistics"][href*="courses"]';
+    const linkedFrom: Record<string, string> = { '/index.html': 'courses/a-level-statistics/', '/courses/': 'a-level-statistics/', '/courses/a-level/': '../a-level-statistics/' };
     const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/further-pure/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
     for (const path of [...ALL_PAGES.map((p) => p.path), ...otherHubs]) {
       await page.goto(path);
-      await expect(page.locator('a[href*="a-level-statistics"]'), `${path} links to the Statistics book`).toHaveCount(0);
+      const expected = linkedFrom[path];
+      await expect(page.locator(toBook), `${path} links to the Statistics book`).toHaveCount(expected ? 1 : 0);
+      if (expected) await expect(page.locator(toBook)).toHaveAttribute('href', expected);
     }
-    expect(readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8')).not.toContain('a-level-statistics');
+    await page.goto('/courses/');
+    const card = page.locator('.card', { hasText: 'A-level Statistics, Years 1 and 2' });
+    await expect(card.getByRole('link')).toHaveCount(1);
+    await expect(card.getByRole('link', { name: /Open the Statistics topics/ })).toHaveAttribute('href', 'a-level-statistics/');
+    await card.getByRole('link').click();
+    await expect(page).toHaveURL(/\/courses\/a-level-statistics\/$/);
+    const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
+    expect(sitemap).toContain('<loc>https://mathscourses.uk/courses/a-level-statistics/</loc>');
+    expect(sitemap).toContain('<loc>https://mathscourses.uk/courses/a-level-statistics/data-set.html</loc>');
+    const listed = [...sitemap.matchAll(/<loc>([^<]*a-level-statistics[^<]*)<\/loc>/g)].map((found) => found[1]);
+    expect(listed, 'only the hub pages, like the other books: no topic page and no answer key').toEqual([
+      'https://mathscourses.uk/courses/a-level-statistics/', 'https://mathscourses.uk/courses/a-level-statistics/data-set.html',
+    ]);
+    expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);
   });
 
   test('the teacher answer keys stay noindex', async ({ page }) => {
@@ -100,17 +118,22 @@ test.describe('the Statistics book sends nothing anywhere', () => {
 });
 
 test.describe('the Statistics hub', () => {
-  test('lists every topic in two parts, with a pyramid node for each, and says honestly how many are ready', async ({ page }) => {
+  test('lists every topic in its year, with a pyramid node for each, and its hero says what the course is', async ({ page }) => {
     await page.goto(STATS_BOOK_PATH);
     await expect(page.locator('.year-list')).toHaveCount(2);
+    await expect(page.locator('.year-list').nth(0)).toHaveAttribute('aria-label', 'Year 1 topics');
+    await expect(page.locator('.year-list').nth(1)).toHaveAttribute('aria-label', 'Year 2 topics');
     await expect(page.locator('.year-list').nth(0).locator('li')).toHaveCount(STATS_TOPIC_DATA.filter((t) => t.part === 1).length);
     await expect(page.locator('.year-list').nth(1).locator('li')).toHaveCount(STATS_TOPIC_DATA.filter((t) => t.part === 2).length);
     await expect(page.locator('.pyr-node')).toHaveCount(STATS_TOPIC_DATA.length);
     // A topic is a link only when its page exists, and every other one says so.
     await expect(page.locator('.year-list li a')).toHaveCount(STATS_TOPICS.length);
     await expect(page.locator('.year-list li .soon')).toHaveCount(STATS_TOPIC_DATA.length - STATS_TOPICS.length);
-    // The hero's wording is true whatever number of topics is live: it never states a count.
-    await expect(page.locator('.hero')).toContainText('A topic below is a link once it is ready');
+    // The hero's wording is true whatever number of topics is live: it never states a count, and the course is no longer
+    // described as being written.
+    await expect(page.locator('.hero .eyebrow')).toHaveText('A-level Statistics \u00b7 Years 1 and 2 \u00b7 Free');
+    await expect(page.locator('.hero')).not.toContainText(/being written|coming soon|once it is ready/);
+    await expect(page.locator('#part-1 .section-head')).toContainText('each page says which, and links to them');
     await expect(page.locator('.hero')).not.toContainText(/no topic has been written|nothing to read|\b(?:one|two|three|four|five|six|\d+) topics? (?:is|are) ready/);
   });
 
@@ -122,12 +145,16 @@ test.describe('the Statistics hub', () => {
     await expect(page.locator('ul.legend')).toContainText(/Data[\s\S]*Probability[\s\S]*Distributions[\s\S]*Hypothesis tests/i);
   });
 
-  test('the part links jump to their sections', async ({ page }) => {
+  test('the hero buttons jump to the Year 1 and Year 2 topics and the pyramid, and open the practice data set', async ({ page }) => {
     await page.goto(STATS_BOOK_PATH);
-    for (const [name, id] of [['See the Part 1 topics', 'part-1'], ['Part 2', 'part-2'], ['Open the pyramid', 'pyramid']]) {
-      await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', `#${id}`);
+    for (const [name, id] of [['See the Year 1 topics', 'part-1'], ['See the Year 2 topics', 'part-2'], ['Open the pyramid', 'pyramid']]) {
+      await expect(page.locator('.hero-actions').getByRole('link', { name, exact: true })).toHaveAttribute('href', `#${id}`);
       await expect(page.locator(`section#${id}`)).toHaveCount(1);
     }
+    await page.locator('.hero-actions').getByRole('link', { name: 'Practice data set', exact: true }).click();
+    await expect(page).toHaveURL(/\/courses\/a-level-statistics\/data-set(\.html)?$/);
+    await page.getByRole('link', { name: 'Back to A-level Statistics', exact: true }).click();
+    await expect(page).toHaveURL(/\/courses\/a-level-statistics\/(index\.html)?$/);
   });
 
   test('the search index covers the hub and has no entry for a topic that is not live', async () => {
@@ -147,10 +174,13 @@ test.describe('the practice data set page', () => {
     await page.goto(DATA_PAGE);
     const links = page.locator('.data-downloads a[download]');
     await expect(links).toHaveCount(2);
-    for (const name of ['met-office-stations-v1.csv', 'met-office-stations-raw-v1.csv']) {
+    for (const [name, which] of [['met-office-stations-v1.csv', 'clean'], ['met-office-stations-raw-v1.csv', 'raw']]) {
       const link = page.locator(`.data-downloads a[href="${name}"]`);
       await expect(link).toHaveCount(1);
       const committed = readFileSync(join(__dirname, '..', 'src', 'book', 'stats', 'data-set', name));
+      // a short link (what it is, its type and size), with the file name written after it
+      await expect(link).toHaveText(`Download the ${which} file (CSV, ${Math.round(committed.length / 1024)} KB)`);
+      expect(await link.locator('xpath=..').textContent()).toContain(`KB) ${name}`);
       const response = await request.get(`${STATS_BOOK_PATH}${name}`);
       expect(response.status(), name).toBe(200);
       expect(response.headers()['content-type'], name).toMatch(/^text\/csv/);
@@ -172,10 +202,12 @@ test.describe('the practice data set page', () => {
     await expect(page.locator('main')).toContainText('The download has all 1080 rows.');
   });
 
-  test('a row header in a topic page\'s table does not stick: only column headers do', async ({ page }) => {
+  test('a row header in a topic page\'s table does not stick to the top: only column headers do', async ({ page }) => {
     await page.goto('/courses/a-level-statistics/probability-laws.html');
     const rowHeader = page.locator('.data-table tbody th[scope="row"]').first();
-    await expect(rowHeader).toHaveCSS('position', 'static');
+    // it is the first column, so it stays at the left while the table scrolls sideways, but it scrolls up with its row
+    await expect(rowHeader).toHaveCSS('top', 'auto');
+    await expect(page.locator('.data-table thead th').first()).toHaveCSS('top', '0px');
   });
 
   test('credits the source and licence as plain text, with no link to another website', async ({ page }) => {
@@ -184,7 +216,8 @@ test.describe('the practice data set page', () => {
     await expect(credit).toContainText('Contains public sector information licensed under the Open Government Licence v3.0. Source: Met Office.');
     await expect(credit).toContainText('https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data');
     await expect(credit).toContainText('https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/');
-    await expect(credit).toContainText('retrieved 12 December 2026');
+    await expect(credit).toContainText('Source: Met Office historic station data, retrieved 12 December 2026 from https://www.metoffice.gov.uk/');
+    await expect(credit.locator('.address').first()).toHaveCSS('overflow-wrap', 'anywhere');
     await expect(credit.locator('a')).toHaveCount(0);
   });
 
@@ -192,6 +225,95 @@ test.describe('the practice data set page', () => {
     const index: { u: string }[] = JSON.parse(readFileSync(join(BOOK_FOLDER, 'search-index.json'), 'utf8'));
     expect(index.some((entry) => entry.u === 'data-set.html')).toBe(true);
     expect(index.some((entry) => entry.u.endsWith('.csv'))).toBe(false);
+  });
+});
+
+test.describe('a table wider than its box (the Statistics book\'s scrolling tables)', () => {
+  const HINT = 'Scroll sideways to see all columns';
+
+  test('says so above it, but only while it is wider than its box', async ({ page }) => {
+    for (const path of [`${STATS_BOOK_PATH}data-set.html`, `${STATS_BOOK_PATH}hypothesis-correlation.html`, `${STATS_BOOK_PATH}probability-laws.html`]) {
+      for (const width of [1280, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(path);
+        const regions = await page.locator('.data-region').evaluateAll((nodes) => nodes
+          .filter((region) => region.getClientRects().length > 0)
+          .map((region) => {
+            const hint = region.previousElementSibling;
+            const isHint = hint?.classList.contains('scroll-hint') ?? false;
+            return {
+              label: region.getAttribute('aria-label'),
+              isWider: region.scrollWidth > region.clientWidth + 1,
+              hintShown: isHint && !(hint as HTMLElement).hidden && hint!.getClientRects().length > 0,
+              hintText: isHint ? hint!.textContent : '',
+            };
+          }));
+        expect(regions.length, path).toBeGreaterThan(0);
+        for (const region of regions) {
+          expect(region.hintShown, `${path} at ${width}px: ${region.label}`).toBe(region.isWider);
+          if (region.isWider) expect(region.hintText).toBe(HINT);
+        }
+      }
+    }
+  });
+
+  test('the hint appears when the window narrows', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${STATS_BOOK_PATH}hypothesis-correlation.html`);
+    const hint = page.locator('.data-region:has(#critical-values)').locator('xpath=preceding-sibling::*[1]');
+    await expect(hint).toHaveClass('scroll-hint');
+    await expect(hint).toBeHidden();
+    await page.setViewportSize({ width: 320, height: 640 });
+    await expect(hint).toBeVisible();
+    await expect(hint).toHaveText(HINT);
+  });
+
+  test('at 320px its caption wraps inside the box, its first column stays in view, and its text is smaller', async ({ page }) => {
+    await page.goto(`${STATS_BOOK_PATH}data-set.html`);
+    const wideTable = page.locator('.data-region table:not(.columns-table)').first();
+    const fontAt1280 = await wideTable.locator('td').first().evaluate((cell) => parseFloat(getComputedStyle(cell).fontSize));
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(`${STATS_BOOK_PATH}data-set.html`);
+    const region = page.locator('.data-region:has(table:not(.columns-table))').first();
+    await region.scrollIntoViewIfNeeded();
+    const before = await region.evaluate((box) => {
+      const first = box.querySelector('tbody td, tbody th')!.getBoundingClientRect();
+      return { left: first.left, regionLeft: box.getBoundingClientRect().left };
+    });
+    await region.evaluate((box) => { box.scrollLeft = 400; });
+    const after = await region.evaluate((box) => {
+      const caption = box.querySelector('caption')!.getBoundingClientRect();
+      const first = box.querySelector('tbody td, tbody th')!.getBoundingClientRect();
+      const header = box.querySelector('thead th')!.getBoundingClientRect();
+      const frame = box.getBoundingClientRect();
+      return { scrolled: box.scrollLeft, captionLeft: caption.left, captionRight: caption.right, firstLeft: first.left, headerLeft: header.left, left: frame.left, right: frame.right };
+    });
+    expect(after.scrolled).toBeGreaterThan(300);
+    expect(after.firstLeft, 'the first column stays put').toBeCloseTo(before.left, 0);
+    expect(after.headerLeft, 'and so does its header').toBeCloseTo(before.left, 0);
+    expect(after.captionLeft, 'the caption stays in the box').toBeGreaterThanOrEqual(after.left - 1);
+    expect(after.captionRight, 'and wraps inside it').toBeLessThanOrEqual(after.right + 1);
+    const fontAt320 = await region.locator('td').first().evaluate((cell) => parseFloat(getComputedStyle(cell).fontSize));
+    expect(fontAt320).toBeLessThan(fontAt1280);
+  });
+
+  test('the Top button gets out of the way of a table on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(`${STATS_BOOK_PATH}hypothesis-correlation.html`);
+    const region = page.locator('.data-region:has(#critical-values)');
+    await region.evaluate((box) => {
+      // put the middle of the table where the button sits (150px up from the bottom on a phone)
+      const middle = box.getBoundingClientRect().top + window.scrollY + box.getBoundingClientRect().height / 2;
+      window.scrollTo({ top: Math.max(1300, middle - (window.innerHeight - 170)), behavior: 'instant' });
+    });
+    await expect(page.locator('.to-top')).toBeVisible();
+    const overlaps = await page.evaluate(() => {
+      const button = document.querySelector('.to-top')!.getBoundingClientRect();
+      const box = document.querySelector('.data-region:has(#critical-values)')!.getBoundingClientRect();
+      return box.top < button.bottom && box.bottom > button.top;
+    });
+    expect(overlaps, 'the scroll put the table behind the button').toBe(true);
+    await expect(page.locator('.to-top')).toHaveClass(/top-fade/);
   });
 });
 
@@ -231,6 +353,27 @@ test.describe('the Statistics pages are well formed', () => {
     }
     expect(problems).toEqual([]);
   });
+});
+
+test.describe('the Statistics figures are drawn as built', () => {
+  // A site-wide class (book.css's progress .bar, 160px by 12px) once overrode the figures' bar rectangles, so every
+  // bar drew the same size. The width and height a rectangle is drawn with must be the ones the build gave it.
+  for (const bookPage of STATS_PAGES) {
+    test(`${bookPage.path}: every figure rectangle is drawn at the width and height it was built with`, async ({ page }) => {
+      for (const width of [1280, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(bookPage.path);
+        const mismatches = await page.locator('svg.graph-svg rect[width][height]').evaluateAll((rects) => rects
+          .map((rect) => {
+            const drawn = getComputedStyle(rect);
+            const built = [Number(rect.getAttribute('width')), Number(rect.getAttribute('height'))];
+            return { cls: rect.getAttribute('class'), built, drawn: [parseFloat(drawn.width), parseFloat(drawn.height)] };
+          })
+          .filter(({ built, drawn }) => Math.abs(built[0] - drawn[0]) > 0.01 || Math.abs(built[1] - drawn[1]) > 0.01));
+        expect(mismatches, `${bookPage.path} at ${width}px`).toEqual([]);
+      }
+    });
+  }
 });
 
 test.describe('the Statistics pages are accessible and fit a phone', () => {

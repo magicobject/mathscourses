@@ -43,7 +43,7 @@ export const DATA_SET = {
   ],
   clean: {
     fileName: 'met-office-stations-v1.csv',
-    label: 'Clean file',
+    label: 'the clean file',
     columns: [
       ...KEYS,
       ...MEASUREMENTS,
@@ -53,7 +53,8 @@ export const DATA_SET = {
   },
   raw: {
     fileName: 'met-office-stations-raw-v1.csv',
-    label: 'Raw file, with the Met Office markers',
+    label: 'the raw file',
+    detail: 'with the Met Office markers left in',
     columns: [...KEYS, ...MEASUREMENTS],
     // Only the raw file may hold these in a numeric column.
     markers: { missing: '---', after: ['*', '#'] },

@@ -29,7 +29,7 @@ const fmt = (n) => (Math.round(n * 100) / 100).toString();
 /** The position of every bar, hatched or not, read back from the drawn svg: x -> { left, top, width, bottom }. */
 function barBoxes(svg) {
   const boxes = new Map();
-  for (const found of svg.matchAll(/<rect class="bar(?:-hatch)?"[^>]* data-x="(\d+)" data-p="[^"]*" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"\/>/g)) {
+  for (const found of svg.matchAll(/<rect class="(?:stat-bar|bar-hatch)"[^>]* data-x="(\d+)" data-p="[^"]*" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"\/>/g)) {
     const [left, top, width, height] = found.slice(2).map(Number);
     boxes.set(Number(found[1]), { left, top, width, bottom: top + height });
   }

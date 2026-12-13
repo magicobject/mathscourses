@@ -275,7 +275,7 @@ test('lesson 6 and the exam: every value from the data set is read again from th
 });
 
 test('the data-set figures carry exactly the classes and five numbers worked out here from the CSV', () => {
-  const barsOf = (svg) => [...svg.matchAll(/<rect class="bar" data-lo="([^"]+)" data-hi="([^"]+)" data-f="([^"]+)" data-fd="([^"]+)"/g)].map((m) => m.slice(1).map(Number));
+  const barsOf = (svg) => [...svg.matchAll(/<rect class="stat-bar" data-lo="([^"]+)" data-hi="([^"]+)" data-f="([^"]+)" data-fd="([^"]+)"/g)].map((m) => m.slice(1).map(Number));
   const expected = (classes) => classes.map((c) => [c.lo, c.hi, c.f, Math.round(c.fd * 1e6) / 1e6]);
   assert.deepEqual(barsOf(FIGURES['single-variable-lerwick-sunshine']()), expected(classesOf(valuesOf('Lerwick', 'sun_hours'), LERWICK_SUN_BOUNDS)));
   assert.deepEqual(barsOf(FIGURES['single-variable-oxford-rain']()), expected(classesOf(valuesOf('Oxford', 'rain_mm'), OXFORD_RAIN_BOUNDS)));

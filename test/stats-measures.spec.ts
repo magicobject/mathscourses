@@ -113,7 +113,7 @@ test.describe('the figures and the notation are drawn', () => {
     for (const [id, bars] of [['measures-calls', 4], ['measures-parcels', 5]] as const) {
       const figure = page.locator(`svg[aria-labelledby="${id}-t ${id}-d"]`);
       await expect(figure, id).toHaveCount(1);
-      await expect(figure.locator('rect.bar[data-lo][data-hi][data-f][data-fd]'), id).toHaveCount(bars);
+      await expect(figure.locator('rect.stat-bar[data-lo][data-hi][data-f][data-fd]'), id).toHaveCount(bars);
       expect(await figure.locator('desc').textContent(), id).toContain('The classes and frequencies are');
     }
     const box = page.locator('svg[aria-labelledby="measures-bus-box-t measures-bus-box-d"]');
