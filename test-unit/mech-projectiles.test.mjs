@@ -370,6 +370,8 @@ test('each path figure draws the launch the page gives (speed, angle, height) an
   launch('worked-wall', ...parts(18, 8));
   launch('faded-crossbar', ...parts(20, 9));
   launch('question-fence', ...parts(24, 10));
+  launch('question-below', 16, -20, 5);
+  launch('worked-below', 10, -30, 12);
   launch('question-top', ...parts(14, 11.76));
   launch('worked-landing', ...parts(8, 14.7));
   launch('faded-velocity', ...parts(7, 16));
@@ -391,10 +393,15 @@ test('each path figure draws the launch the page gives (speed, angle, height) an
   assert.ok(Math.abs(dataOf(fig('worked-landing'), 'flight-time') - 3) < 1e-6);
 });
 
+test('the walls stand where the page puts them', () => {
+  const walls = (name) => [...FIGURES[`projectiles-${name}`]().matchAll(/data-wall-x="([^"]*)" data-wall-height="([^"]*)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(walls('worked-wall'), [[10.8, 2.4]]);
+  assert.deepEqual(walls('faded-crossbar'), [[25, 3]]);
+  assert.deepEqual(walls('question-fence'), [[18, 3.6]]);
+});
+
 test('the force sketches draw the arrows the page gives', () => {
   const arrows = (svg) => [...svg.matchAll(/data-force="([^"]*)" data-angle="([^"]*)" data-kind="([^"]*)"/g)].map((m) => [m[1], Number(m[2]), m[3]]);
-  const below = arrows(FIGURES['projectiles-question-below']());
-  assert.deepEqual(below, [['16 m s^-1', 340, 'velocity'], ['g', 270, 'acceleration']]);
   const velocity = arrows(FIGURES['projectiles-worked-velocity']());
   assert.deepEqual(velocity.map(([label]) => label), ['13', '9.4', 'velocity']);
   assert.ok(Math.abs(velocity[2][1] - (360 - degrees(Math.atan(9.4 / 13)))) < 0.01);
