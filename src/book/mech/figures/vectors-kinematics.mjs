@@ -319,13 +319,13 @@ export const FIGURES = {
 
   // ---- flip it and mixed review ----
   'vectors-kinematics-flip-speed': xy({
-    id: 'vectors-kinematics-flip-speed', x: [-2, 12, 2], y: [0, 10, 2], path: { fx: (t) => t * t, fy: (t) => 3 * t, from: 0, to: 3 },
-    points: [{ x: 4, y: 6, label: 't = 2', dx: 12, dy: 28 }],
+    id: 'vectors-kinematics-flip-speed', x: [0, 20, 4], y: [0, 20, 4], path: { fx: (t) => 2 * t * t, fy: (t) => 6 * t, from: 0, to: 3 },
+    points: [{ x: 8, y: 12, label: 't = 2', dx: 12, dy: 28 }],
     title: 'The path of a particle that starts at the origin and moves up and to the right, with its position at 2 seconds marked',
     desc: 'A graph of y against x, in metres, with equal scales. A curve starts at the origin and rises to the right, getting flatter. A dot on the curve is labelled t = 2.',
   }),
   'vectors-kinematics-flip-forces': forceFigure({
-    id: 'vectors-kinematics-flip-forces', bodyLabel: '2 kg', forces: [{ label: 'F_1', angle: angleOf(1, 2), length: 1.1 }, { label: 'F_2', angle: angleOf(4, -7), length: 1.1 }],
+    id: 'vectors-kinematics-flip-forces', bodyLabel: '2 kg', forces: [{ label: 'F_1', angle: angleOf(2, 5), length: 1.1 }, { label: 'F_2', angle: angleOf(4, -7), length: 1.1 }],
     title: 'A 2 kilogram particle with two forces on it, one pointing up and to the right and one pointing down and to the right',
     desc: 'A block labelled 2 kg. A solid arrow labelled F sub 1 points up and to the right. A solid arrow labelled F sub 2 points steeply down and to the right.',
   }),
