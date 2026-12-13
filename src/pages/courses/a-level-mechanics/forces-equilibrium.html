@@ -1,0 +1,903 @@
+<main class="book strand-me-forces" data-calc="scientific" data-book-page="topic" data-topic="forces-equilibrium">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Forces and Newton&rsquo;s laws &middot; Part 1</span>
+      <h1>Forces and equilibrium</h1>
+      <p class="lead">A laptop rests on a table. A lamp hangs from a chain. A cyclist rides along at a steady speed. In each case several forces act, and they cancel out. This page shows how to draw every force on a body, how to say when the forces cancel, and how to find a missing force from the ones you know. You will work with forces along a line, in two perpendicular directions, and written with i and j.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Newton&rsquo;s second law, the next topic in this strand, where the forces do not cancel and the body speeds up or slows down. Every later page about forces also starts from a force diagram drawn the way this page teaches.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Forces and equilibrium</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Before you write an equation, say which direction is positive. On this page, to the right and upwards are positive unless a question says otherwise. A negative answer means the {term:force|force} points the other way.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">Work out (2<b>i</b> + 5<b>j</b>) + (3<b>i</b> &minus; 9<b>j</b>). Give the number in front of <b>j</b>. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add the <b>i</b> components together, and the <b>j</b> components together.</li><li>The <b>j</b> components are 5<b>j</b> and &minus;9<b>j</b>.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is {m:5+9}. The second <b>j</b> component is negative: {m:5+(-9)}.</li>
+        <li data-if="5">That is the number in front of <b>i</b>. The question asks for the number in front of <b>j</b>.</li>
+      </ul>
+      <div class="solution"><p>(2<b>i</b> + 5<b>j</b>) + (3<b>i</b> &minus; 9<b>j</b>) = (2 + 3)<b>i</b> + (5 &minus; 9)<b>j</b> = 5<b>i</b> &minus; 4<b>j</b>. The number in front of <b>j</b> is {m:-4}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Find the magnitude of the vector 5<b>i</b> + 12<b>j</b>. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The magnitude is the length of the arrow. Use Pythagoras&rsquo; theorem on the two components.</li><li>{m:sqrt(5^2+12^2)=sqrt(25+144)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">That is {m:5+12}. Square each component, add, then take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(25+144)=sqrt(169)=13}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is the SI unit of mass?</p>
+      <ul class="options">
+        <li data-correct>the kilogram</li>
+        <li data-why="The newton is the unit of force, not mass.">the newton</li>
+        <li data-why="Metres per second measures speed, not mass.">the metre per second</li>
+      </ul>
+      <ol class="ladder"><li>Mass is how much matter a body has. Which unit is for that?</li><li>The other two units measure a force and a speed.</li></ol>
+      <div class="solution"><p>Mass is measured in kilograms (kg).</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Solve {m:3x-18=0}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add 18 to both sides.</li><li>Then divide both sides by 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">Add 18 to both sides, not take it away: {m:3x=18}.</li>
+        <li data-if="18">That is {m:3x}. Divide both sides by 3.</li>
+      </ul>
+      <div class="solution"><p>{m:3x=18}, so {m:x=6}. Check: {m:3*6-18=0}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Write down &minus;(&minus;4<b>i</b> + 9<b>j</b>). Give the number in front of <b>i</b>. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>A minus sign in front of a bracket changes the sign of every part inside.</li><li>&minus;(&minus;4<b>i</b>) is + 4<b>i</b>.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">The minus sign outside the bracket reverses the sign of &minus;4<b>i</b>, so it becomes positive.</li>
+      </ul>
+      <div class="solution"><p>&minus;(&minus;4<b>i</b> + 9<b>j</b>) = 4<b>i</b> &minus; 9<b>j</b>. The number in front of <b>i</b> is 4.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Forces and the resultant force</h2>
+    <p><b>What a force is.</b> A force is a push or a pull on a body. Its size is measured in <em>newtons</em>, written N. A force also has a direction, so a force is a vector. Two forces of the same size that point in different directions are different forces.</p>
+    <p><b>The particle.</b> To keep the mathematics clear, we usually treat a body as a <em>particle</em>: all of its mass sits at one point, so its size and shape do not matter. A car, a laptop and a bucket can each be a particle for the questions on this page.</p>
+    <p><b>An example first.</b> Two people push a trolley along a straight corridor. One pushes to the right with 30 N and the other pushes to the left with 20 N. The two pushes work against each other, so the trolley feels the difference: 10 N to the right.</p>
+    <figure class="figure-lg">{fig:forces-equilibrium-two-pushes}<figcaption>The particle has a 30 N force to the right and a 20 N force to the left. Each arrow starts on the particle and points the way the force acts.</figcaption></figure>
+    <p>To do this with signs, choose a positive direction, here to the right. Then the forces are {m:+30} and {m:-20}, and their total is {m:30-20=10}. The answer is positive, so it points to the right. The total of all the forces on a body is the <em>{term:resultant-force|resultant force}</em>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the resultant force on a body is the single force that has the same effect as all the forces on it together.</p>
+      <ul class="tick">
+        <li>For forces along one line, choose a positive direction, give each force a sign, and add. A positive total points the positive way. A negative total points the other way.</li>
+        <li>The weight of a body of mass {m:m} kilograms is {m:W=mg} newtons, straight down. On this page {m:g=9.8}.</li>
+      </ul>
+    </div>
+    <p><b>Why {m:W=mg}.</b> Mass is the amount of matter in a body, in kilograms, and it is the same everywhere. Weight is the pull of gravity on that mass, in newtons. Near the Earth&rsquo;s surface gravity pulls with 9.8 newtons on each kilogram, so a body of mass {m:m} is pulled with {m:9.8*m} newtons. On the Moon, where gravity is weaker, the same body has the same mass and a smaller weight. Units and modelling showed that {m:g} is also the acceleration of a falling object. Newton&rsquo;s second law, the next topic, explains why the two are the same number.</p>
+    <div class="worked">
+      <h3>Worked example: the resultant of two forces</h3>
+      <p>A sledge is pulled to the right by a rope with a force of 85 N. The wind pushes it to the left with a force of 62 N. Find the resultant force.</p>
+      <figure class="figure-lg">{fig:forces-equilibrium-sledge}<figcaption>The sledge, with the rope&rsquo;s pull to the right and the wind&rsquo;s push to the left.</figcaption></figure>
+      <ol class="steps"><li>Take right as positive. The rope&rsquo;s force is {m:+85}. The wind&rsquo;s force is {m:-62}, because it points left.</li><li>The resultant is {m:85-62=23}.</li><li>The answer is positive, so the resultant points to the right.</li></ol>
+      <p>The resultant is 23 N to the right.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the weight of a body</h3>
+      <p>Find the weight of a bag of mass 4 kg. Take {m:g=9.8}.</p>
+      <figure class="figure-lg">{fig:forces-equilibrium-bag-weight}<figcaption>The bag, with its weight acting straight down.</figcaption></figure>
+      <ol class="steps"><li>{m:W=mg}, with {m:m=4}.</li><li>{m:W=4*9.8=39.2}.</li></ol>
+      <p>The weight is 39.2 N, straight down.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A trolley is pulled to the right by a force of 73 N. Forces of 56 N and 29 N act on it to the left. Take right as positive.</p>
+      <ol class="steps"><li>The forces are {m:+73}, {m:-56} and {m:-29}. Their total is <span class="blank" data-answers="-12">___</span>.</li><li>The total is negative, so the resultant points to the <span class="blank" data-answers="left">___</span> (type left or right).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:73-56-29=-12}. The resultant is 12 N to the left.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the weight of a box of mass 2.5 kg. Take {m:g=9.8}.</p>
+      <ol class="steps"><li>{m:W=mg=2.5*9.8=} <span class="blank" data-answers="24.5">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2.5*9.8=24.5}. The weight is 24.5 N, straight down.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the resultant force and weight</h2>
+    <div class="q" data-answers="245" data-mode="value">
+      <p class="qtext">Find the weight of a parcel of mass 25 kg, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:forces-equilibrium-q-parcel-weight}</figure>
+      <ol class="ladder"><li>Use {m:W=mg}.</li><li>{m:W=25*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="250">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+        <li data-if="2.55">That is {m:25/9.8}. Weight is the mass multiplied by {m:g}, not divided.</li>
+      </ul>
+      <div class="solution"><p>{m:W=mg=25*9.8=245}. The weight is 245 N.</p></div>
+    </div>
+    <div class="q" data-answers="-41" data-mode="value">
+      <p class="qtext">Three forces act along a horizontal line on a particle: 64 N to the right, 90 N to the left and 15 N to the left. Take right as positive. Find the resultant force in newtons. A negative answer means it points left. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write each force with its sign: right is positive, so the forces to the left are negative.</li><li>{m:64-90-15}.</li></ol>
+      <ul class="wrong">
+        <li data-if="41">The size is right, but the sign matters. The resultant points to the left, so it is negative.</li>
+        <li data-if="-11">That treats the 15 N as pointing right. Both 90 N and 15 N point left, so both are negative.</li>
+      </ul>
+      <div class="solution"><p>{m:64-90-15=-41}. The resultant is 41 N to the left.</p></div>
+    </div>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">A crate has a weight of 343 N. Find its mass in kilograms, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:W=mg}, so the mass is the weight divided by {m:g}.</li><li>{m:m=frac(343, 9.8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3361.4">That is {m:343*9.8}. To get the mass, divide the weight by {m:g}.</li>
+        <li data-if="34.3">That divides by 10. Use {m:g=9.8}.</li>
+      </ul>
+      <div class="solution"><p>{m:m=frac(W, g)=frac(343, 9.8)=35}. The mass is 35 kg.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A bag of mass 5 kg is taken from the Earth to the Moon, where gravity is weaker. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>Its mass is still 5 kg, and its weight is smaller</li>
+        <li data-why="Weight is the pull of gravity on the mass. If gravity is weaker the weight is smaller.">Its mass and its weight are both the same as on the Earth</li>
+        <li data-why="Mass is the amount of matter in the bag, and that does not change when the bag moves.">Its mass is smaller, and its weight is the same</li>
+      </ul>
+      <ol class="ladder"><li>Which of mass and weight depends on the strength of gravity?</li><li>Weight is the pull of gravity. Mass is the amount of matter.</li></ol>
+      <div class="solution"><p>The amount of matter does not change, so the mass is 5 kg everywhere. Weight is {m:mg}, and {m:g} is smaller on the Moon, so the weight is smaller.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two forces, of 10 N and 6 N, act on a particle along the same straight line. Which gives the two possible sizes of the resultant force?</p>
+      <ul class="options">
+        <li data-correct>16 N and 4 N</li>
+        <li data-why="16 N is right if the forces point the same way. They could also point in opposite ways.">16 N only</li>
+        <li data-why="The resultant is the total of both forces, so it is not the size of either force alone.">10 N and 6 N</li>
+      </ul>
+      <ol class="ladder"><li>The forces may point the same way, or opposite ways.</li><li>Same way: add. Opposite ways: subtract.</li></ol>
+      <div class="solution"><p>Same direction: {m:10+6=16}. Opposite directions: {m:10-6=4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Drawing the forces on a body</h2>
+    <p>Every problem about forces starts with a <em>{term:force-diagram|force diagram}</em>: a picture of one body with an arrow for every force on it. A good diagram makes the equations almost write themselves.</p>
+    <p><b>The forces you will meet.</b></p>
+    <ul class="tick">
+      <li><b>Weight, {m:W}.</b> The pull of gravity. It acts straight down.</li>
+      <li><b>{term:normal-reaction|Normal reaction}, {m:R}.</b> The push of a surface on a body resting on it. &ldquo;Normal&rdquo; means at right angles, so it acts at right angles to the surface, away from it. A surface only ever pushes (see &ldquo;Why it works&rdquo;, at the end).</li>
+      <li><b>{term:tension|Tension}, {m:T}.</b> The pull of a string, rope or chain that is tight. It acts along the string, away from the body it pulls. A string only ever pulls (see &ldquo;Why it works&rdquo;, at the end).</li>
+      <li><b>{term:thrust|Thrust}, or driving force.</b> A push forward, such as from an engine or from a cyclist&rsquo;s pedalling. A rod can also push along its length.</li>
+      <li><b>{term:resistance|Resistance}, {m:D}.</b> A force that acts against the motion, such as air resistance. Friction, which you met in Units and modelling, is one kind of resistance. The Friction topic shows how to calculate it.</li>
+    </ul>
+    <p>A <em>light</em> string is one whose mass is so small that we ignore it. A light string has the same tension all along its length.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to draw a force diagram</p>
+      <ul class="tick">
+        <li>Draw the body as a dot (a particle) or a box.</li>
+        <li>Draw only the forces acting <em>on</em> that body, not the forces it exerts on other things.</li>
+        <li>Each force is an arrow that <em>starts on the body</em> and points the way the force acts. Label it with its name or its size.</li>
+        <li>Motion is not a force. If you show the direction of motion, draw it as a dashed arrow, apart from the forces.</li>
+      </ul>
+    </div>
+    <p><b>How to know which forces to draw.</b> Start with the weight, which is always there. Then walk round the body and ask what touches it. Every string, rod or surface that touches the body is exerting a force. Gravity is the only force you draw that does not need contact.</p>
+    <div class="worked">
+      <h3>Worked example: a laptop on a table</h3>
+      <p>A laptop rests on a horizontal table. Draw the forces on the laptop.</p>
+      <ol class="steps"><li>The laptop is the body. Its weight {m:W} acts straight down, from the laptop.</li><li>The laptop touches the table. The table pushes it, at right angles to the table, so the normal reaction {m:R} acts straight up.</li><li>Nothing else touches the laptop, so there are two forces.</li></ol>
+      <figure class="figure-lg">{fig:forces-equilibrium-laptop-table}<figcaption>The laptop with its weight down and the table&rsquo;s normal reaction up. The table is not drawn: {m:R} is the table&rsquo;s push on the bottom of the laptop.</figcaption></figure>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a lamp on a chain</h3>
+      <p>A lamp hangs at rest from a light chain fixed to a ceiling. Draw the forces on the lamp.</p>
+      <ol class="steps"><li>The weight {m:W} acts straight down.</li><li>The lamp touches the chain. The chain is tight, so it pulls the lamp up along the chain: the tension {m:T}, straight up.</li><li>The ceiling does not touch the lamp, so it does not act on the lamp directly. The chain carries its force.</li></ol>
+      <figure class="figure-lg">{fig:forces-equilibrium-lamp}<figcaption>The lamp with its weight down and the chain&rsquo;s tension up. The chain is not drawn: {m:T} acts along it.</figcaption></figure>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a car on a level road</h3>
+      <p>A car is driven to the right along a straight, level road at a steady speed. Draw the forces on the car.</p>
+      <ol class="steps"><li>The weight {m:W} acts down and the road&rsquo;s normal reaction {m:R} acts up.</li><li>The engine drives the car forward: a thrust to the right.</li><li>Air and the road resist the motion, so a resistance acts to the left, against the direction the car moves.</li><li>The car&rsquo;s speed is not a force, so there is no arrow for it.</li></ol>
+      <figure class="figure-lg">{fig:forces-equilibrium-car}<figcaption>The car, which is moving to the right. Four forces act on it. The dashed arrow {m:v} is its velocity, not a force.</figcaption></figure>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A crate is dragged to the right along a rough horizontal floor by a horizontal rope. Draw the diagram on paper, then fill in the directions of the four forces.</p>
+      <ol class="steps"><li>The weight acts <span class="blank" data-answers="down">___</span> (type up, down, left or right).</li><li>The normal reaction acts <span class="blank" data-answers="up">___</span>.</li><li>The tension in the rope acts <span class="blank" data-answers="right">___</span>.</li><li>The resistance of the floor acts <span class="blank" data-answers="left">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Weight down, normal reaction up, tension to the right (the rope pulls the crate the way it is moving), and resistance to the left, against the motion.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: force diagrams</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A ball has been thrown upwards and has left the thrower&rsquo;s hand. It is still rising. Ignore air resistance. How many forces act on the ball? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Once the ball has left the hand, what is touching it? Ignore the air.</li><li>Gravity does not need contact.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You may have counted a force for the upward motion. Motion is not a force. Once the ball has left the hand, only its weight acts.</li>
+        <li data-if="0">The ball is moving upwards, but gravity is still pulling on it. Its weight acts all the time.</li>
+      </ul>
+      <div class="solution"><p>Only the weight acts. The upward motion is left over from the throw, and nothing is pushing the ball up now.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sack rests on a horizontal floor. Which statement about the normal reaction {m:R} on the sack is correct?</p>
+      <ul class="options">
+        <li data-correct>R acts straight up, at right angles to the floor</li>
+        <li data-why="A surface can only push. It pushes the sack away from the floor, not into it.">R acts straight down, into the floor</li>
+        <li data-why="Along the floor is the direction of a resistance. The normal reaction is at right angles to the surface.">R acts along the floor</li>
+      </ul>
+      <ol class="ladder"><li>Normal means at right angles to the surface.</li><li>Does the floor push the sack or pull it?</li></ol>
+      <div class="solution"><p>The floor pushes the sack up, at right angles to the floor.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A mug has been pushed and now slides to the left across a rough table. Nothing touches it except the table. The diagram shows two of the forces on the mug. Which force is missing?</p>
+      <figure class="qfig-lg">{fig:forces-equilibrium-q-mug-sliding}</figure>
+      <ul class="options">
+        <li data-correct>A resistance from the table, acting to the right</li>
+        <li data-why="The mug is moving to the left, but motion is not a force, and the hand no longer touches the mug.">A force to the left, because the mug is moving to the left</li>
+        <li data-why="A tension needs a string, and no string touches the mug.">A tension, acting to the left</li>
+      </ul>
+      <ol class="ladder"><li>The table is rough. Which way is the mug sliding?</li><li>A resistance acts against the motion.</li></ol>
+      <div class="solution"><p>A rough table resists the sliding, so a resistance acts to the right, against the way the mug moves.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A woman stands in a lift that is rising at a steady speed. Which forces act on her?</p>
+      <ul class="options">
+        <li data-correct>Her weight, down, and the normal reaction of the floor, up</li>
+        <li data-why="The lift is moving up, but motion is not a force. Nothing else touches her except the floor.">Her weight, the normal reaction and an upward force because the lift is rising</li>
+        <li data-why="The floor of the lift touches her, so it pushes her. The normal reaction acts as well as the weight.">Her weight only</li>
+      </ul>
+      <ol class="ladder"><li>List what touches the woman, then add gravity.</li><li>Does moving up add a force?</li></ol>
+      <div class="solution"><p>The floor touches her, so there is a normal reaction up. Gravity gives the weight down. Rising does not add another force.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A parcel hangs at rest from two light strings. The strings are fixed to different points on a ceiling. How many forces act on the parcel? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Count the weight first.</li><li>Each string pulls the parcel, so each string gives a tension.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">There are two strings, but there is also the weight. Count the strings and the weight.</li>
+      </ul>
+      <div class="solution"><p>Weight, the tension in one string and the tension in the other string: 3 forces.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Newton&rsquo;s first law and equilibrium in a line</h2>
+    <p>A hockey puck on smooth ice keeps sliding at the same speed in a straight line. Nothing is pushing it along. The only reason everyday objects slow down is that resistance acts against them. This is <em>Newton&rsquo;s first law</em>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {term:newtons-first-law|Newton&rsquo;s first law}. A body stays at rest, or keeps moving at constant velocity in a straight line, unless a resultant force acts on it.</p>
+      <p>So a body at rest, or moving at constant velocity, has a resultant force of zero. We say it is in <em>{term:equilibrium|equilibrium}</em>. The forces balance: the total in one direction equals the total in the opposite direction.</p>
+    </div>
+    <p><b>Why constant velocity counts as equilibrium.</b> The law works both ways. With no resultant force, a body keeps the velocity it has: at rest it stays at rest, and at 5 metres per second it keeps moving at 5 metres per second in the same direction. And a resultant force always changes the velocity (Newton&rsquo;s second law, the next topic, says by how much). So if the velocity is not changing, there cannot be a resultant force.</p>
+    <p><b>An example first.</b> A sack of mass 5 kg hangs at rest from a light rope. Its weight is {m:5*9.8=49} newtons, straight down. The sack is at rest, so the resultant force is zero. The rope must pull up with a force that cancels the weight: {m:T=49}.</p>
+    <p><b>The method.</b> Draw the force diagram. Choose a positive direction. Write &ldquo;the total of the forces is zero&rdquo; as an equation. Solve it.</p>
+    <div class="worked">
+      <h3>Worked example: a bucket at rest</h3>
+      <p>A bucket of mass 3 kg hangs at rest from a light rope. Find the tension {m:T} in the rope.</p>
+      <figure class="figure-lg">{fig:forces-equilibrium-bucket}<figcaption>The bucket: its weight down and the rope&rsquo;s tension up.</figcaption></figure>
+      <ol class="steps"><li>The weight is {m:W=3*9.8=29.4}.</li><li>The bucket is at rest, so the resultant force is zero. Take up as positive: {m:T-W=0}.</li><li>So {m:T=W=29.4}.</li></ol>
+      <p>The tension is 29.4 N.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a block pressed down</h3>
+      <p>A block of mass 6 kg rests on a horizontal table. A vertical force of 20 N presses down on the block from above. Find the normal reaction {m:R} of the table.</p>
+      <figure class="figure-lg">{fig:forces-equilibrium-block-pressed}<figcaption>The block with {m:R} up, and its weight {m:W} and the 20 N push both down.</figcaption></figure>
+      <ol class="steps"><li>The forces on the block are the weight {m:W=6*9.8=58.8} down, the push of 20 N down, and {m:R} up.</li><li>The block is at rest, so the resultant is zero. Take up as positive: {m:R-58.8-20=0}.</li><li>So {m:R=58.8+20=78.8}.</li></ol>
+      <p>The normal reaction is 78.8 N. It is larger than the weight, because the table supports the weight and the extra push.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: constant velocity</h3>
+      <p>A cyclist rides along a straight, level road at constant velocity. The resistance to the motion is 38 N. Find the driving force {m:P}.</p>
+      <figure class="figure-lg">{fig:forces-equilibrium-cyclist}<figcaption>The cyclist, who is moving to the right. The weight and the normal reaction act vertically. The driving force and the resistance act horizontally.</figcaption></figure>
+      <ol class="steps"><li>The velocity is constant, so the resultant force is zero.</li><li>The weight and normal reaction are vertical and do not affect the horizontal forces. Take right as positive: {m:P-38=0}.</li><li>So {m:P=38}.</li></ol>
+      <p>The driving force is 38 N. It balances the resistance, so the velocity stays the same.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A lift of mass 250 kg hangs from a light cable. It is moving downwards at constant velocity.</p>
+      <figure class="figure-lg">{fig:forces-equilibrium-lift}<figcaption>The lift, with the cable&rsquo;s tension up and its weight down.</figcaption></figure>
+      <ol class="steps"><li>The velocity is constant, so the resultant force is <span class="blank" data-answers="0;zero">___</span>.</li><li>Take up as positive: {m:T-W=0}, so {m:T=W=250*9.8=} <span class="blank" data-answers="2450">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Moving down at constant velocity is still equilibrium, so {m:T=W}. {m:250*9.8=2450}, so the tension is 2450 N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: equilibrium in a line</h2>
+    <div class="q" data-answers="68.6" data-mode="value">
+      <p class="qtext">A lantern of mass 7 kg hangs at rest from a light chain. Find the tension in the chain, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:forces-equilibrium-q-lantern}</figure>
+      <ol class="ladder"><li>The lantern is at rest, so the resultant force is zero.</li><li>{m:T=W=7*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="70">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+        <li data-if="0.714">That is {m:7/9.8}. Multiply the mass by {m:g} to get the weight.</li>
+      </ul>
+      <div class="solution"><p>{m:T-W=0}, so {m:T=W=7*9.8=68.6}. The tension is 68.6 N.</p></div>
+    </div>
+    <div class="q" data-answers="58" data-mode="value">
+      <p class="qtext">A box of mass 10 kg rests on the ground. A vertical rope fixed to the box pulls it upwards with a tension of 40 N, but the box stays on the ground. Find the normal reaction of the ground on the box, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tension and the normal reaction both point up. The weight points down.</li><li>{m:R+40-W=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="138">That adds the 40 N to the weight. The rope pulls up, so it helps the ground to support the box.</li>
+        <li data-if="98">That is the weight alone. The rope takes some of the load, so the ground pushes less.</li>
+      </ul>
+      <div class="solution"><p>{m:W=10*9.8=98}. Take up as positive: {m:R+40-98=0}, so {m:R=58}. The normal reaction is 58 N.</p></div>
+    </div>
+    <div class="q" data-answers="725" data-mode="value">
+      <p class="qtext">A boat moves along a straight canal at constant velocity. The engine gives a forward thrust of 640 N and the wind, from behind, gives a forward push of 85 N. Find the resistance of the water, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Constant velocity means the resultant force is zero.</li><li>The forward forces are balanced by the water&rsquo;s resistance.</li></ol>
+      <ul class="wrong">
+        <li data-if="555">That is {m:640-85}. The wind pushes the boat forward, so it is added to the thrust, not taken away.</li>
+      </ul>
+      <div class="solution"><p>Take forward as positive: {m:640+85-D=0}, so {m:D=725}. The resistance of the water is 725 N.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A sign of weight 36 N hangs at rest from two vertical light chains. The tension is the same, {m:T}, in both chains. Treat the sign as a particle. Find {m:T}, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Both chains pull upwards. Together they balance the weight.</li><li>{m:T+T-36=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is the weight. There are two chains, and each carries half of it.</li>
+        <li data-if="72">That is {m:2*36}. Two chains share the weight, so each pulls with less than the weight, not more.</li>
+      </ul>
+      <div class="solution"><p>Take up as positive: {m:2T-36=0}, so {m:T=18}. The tension in each chain is 18 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A parachutist falls at a constant speed. How does the air resistance compare with the parachutist&rsquo;s weight?</p>
+      <ul class="options">
+        <li data-correct>They are equal in size</li>
+        <li data-why="If the weight were bigger, there would be a resultant force downwards and the speed would change. The speed is constant.">The weight is bigger, because the parachutist is moving down</li>
+        <li data-why="If the resistance were bigger, there would be a resultant force upwards and the speed would change. The speed is constant.">The resistance is bigger, because the parachute is open</li>
+      </ul>
+      <ol class="ladder"><li>Constant speed in a straight line means the resultant force is zero.</li><li>The two forces are the only vertical ones.</li></ol>
+      <div class="solution"><p>Constant velocity is equilibrium, so the upward resistance equals the downward weight.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A space probe is far from any star or planet. Its engine is switched off and it moves at constant velocity. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>The resultant force on the probe is zero, and it keeps moving</li>
+        <li data-why="This is a common belief, but a force is not needed to keep a body moving at constant velocity. A force would change the velocity.">A force in the direction of motion keeps the probe moving</li>
+        <li data-why="A body slows down only when a resistance acts, and nothing touches the probe.">With the engine off the probe must be slowing down</li>
+      </ul>
+      <ol class="ladder"><li>The velocity is constant, so what is the resultant force?</li><li>Nothing touches the probe, so nothing resists it.</li></ol>
+      <div class="solution"><p>The velocity does not change, so the resultant is zero. No resistance acts, so nothing slows the probe, and nothing pushes it forward either.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Forces in two perpendicular directions</h2>
+    <p>Many bodies have forces acting both sideways and up and down. A forward pull does not help a body to stay up, and an upward pull does not help it stay put sideways. So we treat the two directions one at a time.</p>
+    <p><b>An example first.</b> A particle is in equilibrium under four forces: 8 N to the right, {m:P} to the left, 6 N up and {m:Q} down.</p>
+    <figure class="figure-lg">{fig:forces-equilibrium-two-directions}<figcaption>A particle in equilibrium. The two horizontal forces are a pair, and the two vertical forces are a pair.</figcaption></figure>
+    <p>Horizontally (right positive): {m:8-P=0}, so {m:P=8}. Vertically (up positive): {m:6-Q=0}, so {m:Q=6}. Each direction gives its own equation.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a body in equilibrium, the resultant force is zero in every direction.</p>
+      <ul class="tick">
+        <li>Choose two perpendicular directions, usually horizontal and vertical, with a positive way for each.</li>
+        <li>Write one equation for each: the total of the forces in that direction is zero.</li>
+        <li>Solve each equation on its own.</li>
+      </ul>
+    </div>
+    <p><b>Why separate equations.</b> If the horizontal forces did not cancel, the body would move sideways, however well the vertical forces cancelled. So both totals must be zero, and each one is a different equation.</p>
+    <div class="worked">
+      <h3>Worked example: a crate pulled at constant velocity</h3>
+      <p>A crate of mass 20 kg is pulled along a horizontal floor at constant velocity by a horizontal rope. The tension in the rope is 90 N. Find the resistance {m:D} of the floor and the normal reaction {m:R}.</p>
+      <figure class="figure-lg">{fig:forces-equilibrium-crate-steady}<figcaption>The crate, which is moving to the right. Two forces are horizontal and two are vertical.</figcaption></figure>
+      <ol class="steps"><li>The velocity is constant, so the resultant is zero in both directions.</li><li>Horizontally, right positive: {m:90-D=0}, so {m:D=90}.</li><li>Vertically, up positive: {m:R-W=0}, with {m:W=20*9.8=196}. So {m:R=196}.</li></ol>
+      <p>The resistance is 90 N and the normal reaction is 196 N.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: several forces in each direction</h3>
+      <p>A particle of mass 2 kg is in equilibrium on a horizontal table. Two horizontal forces of 9 N and 4 N act on it to the right, and a horizontal force {m:P} acts to the left. A string pulls it vertically upwards with a force of 5 N. The table exerts a normal reaction {m:R}. Find {m:P} and {m:R}.</p>
+      <figure class="figure-lg">{fig:forces-equilibrium-two-rights}<figcaption>Two forces to the right and {m:P} to the left, and {m:R} and the string&rsquo;s 5 N up and {m:W} down. The block stands for the particle.</figcaption></figure>
+      <ol class="steps"><li>Horizontally, right positive: {m:9+4-P=0}, so {m:P=13}.</li><li>The weight is {m:W=2*9.8=19.6}.</li><li>Vertically, up positive: {m:R+5-19.6=0}, so {m:R=14.6}.</li></ol>
+      <p>{m:P=13} N and {m:R=14.6} N.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 1.5 kg is in equilibrium. Horizontal forces of 7 N to the right and 3 N to the left act on it, and a horizontal force {m:P} acts to the left. A vertical downward push of 6 N and a vertical upward force {m:Q} also act on it.</p>
+      <ol class="steps"><li>Horizontally, right positive: {m:7-3-P=0}, so {m:P=} <span class="blank" data-answers="4">___</span>.</li><li>The weight is {m:1.5*9.8=14.7}. Vertically, up positive: {m:Q-14.7-6=0}, so {m:Q=} <span class="blank" data-answers="20.7">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P=7-3=4}. {m:Q=14.7+6=20.7}. Both are in newtons.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two directions</h2>
+    <div class="q" data-answers="157" data-mode="value">
+      <p class="qtext">A sled of mass 16 kg is pulled along level snow at constant velocity by a horizontal rope. The tension in the rope is 48 N and the resistance of the snow is {m:D}. Find the normal reaction {m:R} of the snow on the sled, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:forces-equilibrium-q-sled}</figure>
+      <ol class="ladder"><li>Which direction gives an equation with {m:R} in it?</li><li>Vertically: {m:R-W=0}, with {m:W=16*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="48">That is the horizontal answer for {m:D}, not for {m:R}. The normal reaction is a vertical force, so use the vertical forces.</li>
+        <li data-if="205">That adds the 48 N rope tension to the weight. The rope is horizontal, so it does not enter the vertical equation.</li>
+      </ul>
+      <div class="solution"><p>The rope is horizontal, so only {m:W} and {m:R} act vertically. {m:R-W=0}, with {m:W=16*9.8=156.8}. So {m:R=156.8}, which is 157 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="34.3" data-mode="value">
+      <p class="qtext">A particle of mass 3.5 kg is in equilibrium under four forces: a horizontal 14 N force to the right, a horizontal force {m:P} to the left, a vertical force {m:Q} upwards and its weight. Find {m:Q}, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:forces-equilibrium-q-weight-and-pull}</figure>
+      <ol class="ladder"><li>Only {m:Q} and the weight act vertically.</li><li>{m:Q-W=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is the horizontal force. The vertical forces are {m:Q} and the weight.</li>
+        <li data-if="0.357">That is {m:3.5/9.8}. The weight is the mass times {m:g}.</li>
+      </ul>
+      <div class="solution"><p>{m:W=3.5*9.8=34.3}. Vertically, up positive: {m:Q-34.3=0}, so {m:Q=34.3}. The horizontal forces give {m:P=14}, which is not needed here.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A particle is in equilibrium under three horizontal forces: 23 N to the right, 12 N to the left, and {m:P} to the left. Find {m:P}, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take right as positive. The forces to the left are negative.</li><li>{m:23-12-P=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="35">That is {m:23+12}. The 12 N force points left, so it works against the 23 N.</li>
+        <li data-if="-11">The equation gives {m:P=11}. {m:P} was already named as a force to the left, so a positive answer is right.</li>
+      </ul>
+      <div class="solution"><p>{m:23-12-P=0}, so {m:P=11}. The force {m:P} is 11 N, to the left.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The only forces on a particle are 4 N to the right, 4 N to the left, 6 N up and 3 N down. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>The particle is not in equilibrium, because the vertical forces do not cancel</li>
+        <li data-why="The horizontal forces do cancel, but equilibrium needs both directions to cancel.">The particle is in equilibrium, because the horizontal forces cancel</li>
+        <li data-why="The question lists every force on the particle, so any weight is already one of them. No mass is needed.">It cannot be decided without knowing the mass of the particle</li>
+      </ul>
+      <ol class="ladder"><li>Check the horizontal forces, then the vertical forces.</li><li>Vertically, up positive: {m:6-3}.</li></ol>
+      <div class="solution"><p>Horizontally {m:4-4=0}. Vertically {m:6-3=3}, which is not zero. The resultant is 3 N upwards, so the particle is not in equilibrium.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Forces written as vectors</h2>
+    <p>A force is a vector, so it can be written with <b>i</b> and <b>j</b>. In this course <b>i</b> is a vector of length 1 pointing to the right, and <b>j</b> is a vector of length 1 pointing up. The force 3<b>i</b> + 4<b>j</b> newtons means 3 N to the right and 4 N up, together. Each of the two, 3 N to the right and 4 N up, is called a component of the force.</p>
+    <figure class="figure-lg">{fig:forces-equilibrium-components}<figcaption>The force 3<b>i</b> + 4<b>j</b> (solid arrow) and its two components (dashed arrows), which are at right angles. The dashed arrows show the components of the force. They are not extra forces. In the rules above a dashed arrow means motion, but here the two dashed arrows are components of a force, as their labels say.</figcaption></figure>
+    <p><b>Adding forces.</b> To add forces, add the <b>i</b> components and add the <b>j</b> components, as you did with vectors in Pure. For example, (2<b>i</b> + <b>j</b>) + (4<b>i</b> &minus; 5<b>j</b>) = 6<b>i</b> &minus; 4<b>j</b>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> forces written with <b>i</b> and <b>j</b></p>
+      <ul class="tick">
+        <li>The resultant of forces is their vector sum: add the <b>i</b> components, add the <b>j</b> components.</li>
+        <li>A body is in equilibrium when the resultant is the zero vector, 0<b>i</b> + 0<b>j</b>. The total of the <b>i</b> components is zero, and the total of the <b>j</b> components is zero. These are the same two equations as horizontal and vertical.</li>
+        <li>The size of a force a<b>i</b> + b<b>j</b> is its magnitude, {m:sqrt(a^2+b^2)}, by Pythagoras&rsquo; theorem.</li>
+        <li>Weight is &minus;mg<b>j</b>: the minus sign shows that it points down. For example, a particle of mass 0.5 kg has weight {m:0.5*9.8=4.9} newtons straight down, which is &minus;4.9<b>j</b>.</li>
+      </ul>
+    </div>
+    <p>When a question lists the forces on a particle and gives no mass, the list is complete. Do not add a weight to it.</p>
+    <div class="worked">
+      <h3>Worked example: the force that holds a particle still</h3>
+      <p>Two forces (4<b>i</b> &minus; 3<b>j</b>) N and (&minus;7<b>i</b> + 5<b>j</b>) N act on a particle. A third force <b>X</b> N acts so that the particle is in equilibrium. Find <b>X</b>.</p>
+      <ol class="steps"><li>The resultant of the first two forces is (4<b>i</b> &minus; 3<b>j</b>) + (&minus;7<b>i</b> + 5<b>j</b>) = &minus;3<b>i</b> + 2<b>j</b>.</li><li>All three forces together make 0<b>i</b> + 0<b>j</b>: (&minus;3<b>i</b> + 2<b>j</b>) + <b>X</b> = 0<b>i</b> + 0<b>j</b>.</li><li>So <b>X</b> = &minus;(&minus;3<b>i</b> + 2<b>j</b>) = 3<b>i</b> &minus; 2<b>j</b>.</li></ol>
+      <p><b>X</b> = 3<b>i</b> &minus; 2<b>j</b> newtons. It is the resultant of the other two forces, reversed.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding unknown numbers</h3>
+      <p>A particle is in equilibrium under the forces (5<b>i</b> &minus; 2<b>j</b>) N, (a<b>i</b> + 7<b>j</b>) N and (&minus;8<b>i</b> + b<b>j</b>) N. Find the numbers {m:a} and {m:b}.</p>
+      <ol class="steps"><li>The <b>i</b> components add to zero: {m:5+a-8=0}, so {m:a=3}.</li><li>The <b>j</b> components add to zero: {m:-2+7+b=0}, so {m:b=-5}.</li></ol>
+      <p>{m:a=3} and {m:b=-5}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a weight in a vector equation</h3>
+      <p>A particle of mass 0.5 kg is in equilibrium under its weight and the forces (2<b>i</b> + 6<b>j</b>) N and (&minus;2<b>i</b> + s<b>j</b>) N. Find the number {m:s}.</p>
+      <ol class="steps"><li>The weight is {m:0.5*9.8=4.9} N straight down, which is &minus;4.9<b>j</b>.</li><li>The <b>j</b> components add to zero: {m:6+s-4.9=0}, so {m:s=-1.1}.</li><li>Check the <b>i</b> components: {m:2-2=0}.</li></ol>
+      <p>{m:s=-1.1}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the size of a resultant</h3>
+      <p>Forces (2<b>i</b> + 9<b>j</b>) N and (7<b>i</b> + 3<b>j</b>) N act on a particle. Find the magnitude of the resultant force.</p>
+      <ol class="steps"><li>The resultant is (2<b>i</b> + 9<b>j</b>) + (7<b>i</b> + 3<b>j</b>) = 9<b>i</b> + 12<b>j</b>.</li><li>Its magnitude is {m:sqrt(9^2+12^2)=sqrt(81+144)=sqrt(225)}.</li><li>{m:sqrt(225)=15}.</li></ol>
+      <p>The resultant is a force of 15 N.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two forces (8<b>i</b> + <b>j</b>) N and (&minus;3<b>i</b> + 6<b>j</b>) N act on a particle. A third force <b>X</b> N keeps it in equilibrium. Find <b>X</b>.</p>
+      <ol class="steps"><li>The resultant of the first two forces is (8<b>i</b> + <b>j</b>) + (&minus;3<b>i</b> + 6<b>j</b>) = <span class="blank" data-answers="5">___</span><b>i</b> + <span class="blank" data-answers="7">___</span><b>j</b>.</li><li><b>X</b> is that resultant reversed: <b>X</b> = <span class="blank" data-answers="-5">___</span><b>i</b> + <span class="blank" data-answers="-7">___</span><b>j</b>, where each blank is a number that may be negative.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>(8 &minus; 3)<b>i</b> + (1 + 6)<b>j</b> = 5<b>i</b> + 7<b>j</b>, so <b>X</b> = &minus;5<b>i</b> &minus; 7<b>j</b>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: forces as vectors</h2>
+    <div class="q" data-answers="-7i+7j" data-mode="exact">
+      <p class="qtext">Forces (9<b>i</b> + 4<b>j</b>) N and (&minus;2<b>i</b> &minus; 11<b>j</b>) N act on a particle. A third force <b>X</b> N keeps it in equilibrium. Find <b>X</b> in the form a<b>i</b> + b<b>j</b>. Give the answer exactly. Type it like <span class="typed">3i+5j</span>.</p>
+      <ol class="ladder"><li><b>X</b> is the resultant of the first two forces, reversed.</li><li>The resultant is (9 &minus; 2)<b>i</b> + (4 &minus; 11)<b>j</b>.</li></ol>
+      <ul class="wrong">
+        <li data-if="7i-7j">That is the resultant of the first two forces. {m:P} must cancel it, so it has the opposite sign.</li>
+      </ul>
+      <div class="solution"><p>The first two forces add to 7<b>i</b> &minus; 7<b>j</b>. For equilibrium <b>X</b> = &minus;(7<b>i</b> &minus; 7<b>j</b>) = &minus;7<b>i</b> + 7<b>j</b>.</p></div>
+    </div>
+    <div class="q" data-answers="-9" data-mode="value">
+      <p class="qtext">A particle is in equilibrium under the forces (6<b>i</b> + k<b>j</b>) N, (c<b>i</b> &minus; 2<b>j</b>) N and (&minus;8<b>i</b> + 11<b>j</b>) N. Find the number {m:k}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The <b>j</b> components must add to zero.</li><li>{m:k-2+11=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That has the wrong sign. {m:k+9=0} gives {m:k=-9}.</li>
+        <li data-if="-11">That leaves out the &minus;2<b>j</b> force. All three <b>j</b> components add up: {m:k-2+11=0}.</li>
+      </ul>
+      <div class="solution"><p>The <b>j</b> components: {m:k-2+11=0}, so {m:k=-9}. (The <b>i</b> components give {m:6+c-8=0}, so {m:c=2}.)</p></div>
+    </div>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">Forces (11<b>i</b> &minus; 3<b>j</b>) N and (4<b>i</b> &minus; 5<b>j</b>) N act on a particle. Find the magnitude of the resultant force, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add the forces first, then find the magnitude of the total.</li><li>The resultant is 15<b>i</b> &minus; 8<b>j</b>. Use Pythagoras.</li></ol>
+      <ul class="wrong">
+        <li data-if="23">That is {m:15+8}. Square each component, add, then take the square root.</li>
+        <li data-if="7">That is {m:15-8}. The size comes from Pythagoras, not from subtracting the parts.</li>
+      </ul>
+      <div class="solution"><p>(11<b>i</b> &minus; 3<b>j</b>) + (4<b>i</b> &minus; 5<b>j</b>) = 15<b>i</b> &minus; 8<b>j</b>. The magnitude is {m:sqrt(15^2+8^2)=sqrt(225+64)=sqrt(289)=17}. The resultant is 17 N.</p></div>
+    </div>
+    <div class="q" data-answers="65.5" data-mode="value">
+      <p class="qtext">A particle of mass 7.5 kg is in equilibrium under its weight and two other forces, (4<b>i</b> + 8<b>j</b>) N and (&minus;4<b>i</b> + d<b>j</b>) N. Find the number {m:d}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The weight is &minus;mg<b>j</b>, so it is a force in the <b>j</b> direction.</li><li>The <b>j</b> components add to zero: {m:8+d-W=0}, with {m:W=7.5*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="81.5">That is {m:73.5+8}. The 8 is another upward force, so it helps to balance the weight and {m:d} is smaller than the weight.</li>
+        <li data-if="73.5">That is the weight alone. The 8<b>j</b> force also holds the particle up, so {m:d} is smaller.</li>
+      </ul>
+      <div class="solution"><p>{m:W=7.5*9.8=73.5}. The <b>j</b> components: {m:8+d-73.5=0}, so {m:d=65.5}. (The <b>i</b> components, {m:4-4=0}, already cancel.)</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Newton&rsquo;s third law</h2>
+    <p>If you push a wall, you can feel the wall push back on your hands. If you step off a small boat onto a jetty, the boat moves away behind you. These are examples of <em>Newton&rsquo;s third law</em>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {term:newtons-third-law|Newton&rsquo;s third law}. If body A exerts a force on body B, then B exerts a force on A that is equal in size and opposite in direction.</p>
+      <ul class="tick">
+        <li>The two forces of a pair are the same kind of force: both contact forces, or both gravity.</li>
+        <li>They act on <em>different bodies</em>, one on each. So they never cancel each other on one body.</li>
+      </ul>
+    </div>
+    <p><b>Do not confuse a pair with two forces that happen to be equal.</b> Take a laptop resting on a table. The weight {m:W} and the normal reaction {m:R} on the laptop are equal in size and opposite, but they are not a third-law pair: both act on the laptop. They are equal because the laptop is at rest, so the resultant force on the laptop is zero. That is the first law, not the third.</p>
+    <div class="worked">
+      <h3>Worked example: finding the pairs</h3>
+      <p>A laptop rests on a table. Name the third-law pair of each of the forces {m:R} and {m:W} on the laptop.</p>
+      <ol class="steps"><li>{m:R} is the push of the table on the laptop. Its pair is the push of the laptop on the table: equal in size, straight down, acting on the table.</li><li>{m:W} is the pull of the Earth on the laptop (gravity). Its pair is the pull of the laptop on the Earth: equal in size, straight up, acting on the Earth.</li></ol>
+      <p>Each pair acts on two different bodies.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: bathroom scales</h3>
+      <p>A person of mass 62 kg stands at rest on bathroom scales. Find the force that the person exerts on the scales.</p>
+      <ol class="steps"><li>The scales push up on the person with the normal reaction {m:R}. The person is at rest, so {m:R-W=0}.</li><li>{m:W=62*9.8=607.6}, so {m:R=607.6}.</li><li>By Newton&rsquo;s third law, the person pushes down on the scales with a force equal to {m:R}.</li></ol>
+      <p>The person exerts a force of 607.6 N on the scales. This is the force the scales measure.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A boy of mass 45 kg stands at rest on a platform. Find the force he exerts on the platform.</p>
+      <ol class="steps"><li>The boy is at rest, so the normal reaction {m:R} equals his weight {m:W=45*9.8=} <span class="blank" data-answers="441">___</span> newtons.</li><li>The third law says he pushes down on the platform with a force equal to {m:R}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:45*9.8=441}. The boy pushes down on the platform with a force of 441 N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: Newton&rsquo;s third law</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A vase stands on a shelf. Which force is the Newton&rsquo;s third law pair of the normal reaction of the shelf on the vase?</p>
+      <ul class="options">
+        <li data-correct>The push of the vase down on the shelf</li>
+        <li data-why="The weight acts on the vase, the same body as the normal reaction. A third-law pair acts on two different bodies.">The weight of the vase</li>
+        <li data-why="A pair has the same kind of force on each body. Gravity on the vase pairs with the vase pulling the Earth.">The pull of the Earth on the shelf</li>
+      </ul>
+      <ol class="ladder"><li>A pair acts on two different bodies. Which bodies are in the normal reaction?</li><li>The shelf acts on the vase. So the pair is the vase acting on the shelf.</li></ol>
+      <div class="solution"><p>The shelf pushes the vase up. By the third law, the vase pushes the shelf down with a force of the same size.</p></div>
+    </div>
+    <div class="q" data-answers="647" data-mode="value">
+      <p class="qtext">A woman of mass 66 kg stands at rest on a platform. Find the size of the force she exerts on the platform, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the normal reaction of the platform on her first.</li><li>{m:R=W=66*9.8}. The third law gives the force she exerts.</li></ol>
+      <ul class="wrong">
+        <li data-if="66">That is her mass. A force is in newtons, so multiply by {m:g}.</li>
+        <li data-if="6.73">That is {m:66/9.8}. Multiply the mass by {m:g} to get the weight.</li>
+      </ul>
+      <div class="solution"><p>She is at rest, so {m:R=W=66*9.8=646.8}. By the third law she pushes down on the platform with 646.8 N, which is 647 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about the two forces of a Newton&rsquo;s third law pair is correct?</p>
+      <ul class="options">
+        <li data-correct>They are equal in size, opposite in direction, and act on two different bodies</li>
+        <li data-why="Forces on the same body can cancel, but the two forces of a third-law pair act on different bodies, so they cannot cancel each other.">They act on the same body and cancel out</li>
+        <li data-why="The two forces are always equal in size, even when one body is much heavier than the other.">The force is larger on the heavier body</li>
+      </ul>
+      <ol class="ladder"><li>Think of the wall and your hand. Who is acted on by each force?</li><li>The two forces have the same size.</li></ol>
+      <div class="solution"><p>The pair is equal and opposite, and one force acts on each body.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. The model works well when its assumptions are close to true, so you should know what each one says and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> All the mass is at one point, so the size, the shape and any turning of the body are ignored. This fails when the size matters. A ladder leaning on a wall turns as well as slides, so it is not a particle (the topic on moments deals with it).</li>
+      <li><b>Light string, rope or chain.</b> Its mass is so small that its weight is ignored, so the tension is the same all along it. For a heavy chain this fails: the tension at the top, which holds up the whole chain, is greater than at the bottom.</li>
+      <li><b>Inextensible string.</b> It does not stretch, so its length is fixed. A bungee rope stretches a lot, so this assumption fails for it.</li>
+      <li><b>Smooth surface.</b> It exerts no resistance along the surface. It exerts only the normal reaction. The block in the first picture below is pulled to the right and nothing resists it, so it is not in equilibrium: it speeds up (the next topic shows how fast).</li>
+      <li><b>Rough surface.</b> It also exerts a resistance (friction) along the surface, against the sliding. The second picture shows the same block with this extra force.</li>
+      <li><b>No air resistance, and constant {m:g}.</b> Unless a question says so, ignore the air, and take {m:g=9.8} everywhere. For a fast-falling object the air resistance matters. For a rocket far from the Earth, {m:g} is smaller.</li>
+    </ul>
+    <figure class="figure-lg">{fig:forces-equilibrium-model-smooth}<figcaption>A smooth surface: only the weight, the normal reaction and the 15 N pull act on the block.</figcaption></figure>
+    <figure class="figure-lg">{fig:forces-equilibrium-model-rough}<figcaption>A rough surface: the same forces, and a resistance {m:D} acting to the left. {m:D} is smaller than the 15 N pull, so the block still speeds up.</figcaption></figure>
+    <p>If an assumption fails badly, the answer from the model is wrong. In an exam, state the assumptions the question tells you to use, and do not add resistance forces that the question does not mention.</p>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the forces to the missing force</h2>
+    <p>In lessons 3 to 5 you found a missing force. Here you go one step further back: from the force to the mass, and from a total to the single unknown that makes it.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the forces to the resultant: add them, using signs or <b>i</b> and <b>j</b>. The forces (5<b>i</b> + 2<b>j</b>) and (3<b>i</b> &minus; 6<b>j</b>) have the resultant 8<b>i</b> &minus; 4<b>j</b>.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From &ldquo;the body is in equilibrium&rdquo; to the missing force: it is the resultant of the others, reversed. The force that keeps those two forces still is &minus;8<b>i</b> + 4<b>j</b>. This is called the force that balances them.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the mass from the tension</h3>
+      <p>A crate hangs at rest from a light cable. The tension in the cable is 539 N. Find the mass of the crate.</p>
+      <ol class="steps"><li>The crate is at rest, so the weight equals the tension: {m:W=539}.</li><li>{m:W=mg}, so {m:m=frac(539, 9.8)}.</li><li>{m:m=55}.</li></ol>
+      <p>The mass of the crate is 55 kg.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A lamp hangs at rest from a light chain. The tension in the chain is 117.6 N. Find the mass of the lamp.</p>
+      <ol class="steps"><li>The lamp is at rest, so {m:W=T=117.6}. Then {m:m=frac(117.6, 9.8)=} <span class="blank" data-answers="12">___</span> kilograms.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:117.6/9.8=12}, so the lamp has a mass of 12 kg.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="8i-9j" data-mode="exact">
+      <p class="qtext">Forces (3<b>i</b> + 7<b>j</b>) N and (&minus;11<b>i</b> + 2<b>j</b>) N act on a particle. Find the extra force that keeps the particle in equilibrium, in the form a<b>i</b> + b<b>j</b>. Give the answer exactly. Type it like <span class="typed">2i+5j</span>.</p>
+      <ol class="ladder"><li>Add the two forces first.</li><li>The extra force is that total, reversed.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8i+9j">That is the resultant of the two forces. The extra force must cancel it, so it has the opposite sign.</li>
+      </ul>
+      <div class="solution"><p>(3<b>i</b> + 7<b>j</b>) + (&minus;11<b>i</b> + 2<b>j</b>) = &minus;8<b>i</b> + 9<b>j</b>. The extra force is &minus;(&minus;8<b>i</b> + 9<b>j</b>) = 8<b>i</b> &minus; 9<b>j</b>.</p></div>
+    </div>
+    <div class="q" data-answers="70" data-mode="value">
+      <p class="qtext">A load hangs at rest from a light rope. The tension in the rope is 686 N. Find the mass of the load, in kilograms, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The load is at rest, so the weight equals the tension.</li><li>{m:m=frac(W, g)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6722.8">That is {m:686*9.8}. To find the mass from the weight, divide by {m:g}.</li>
+        <li data-if="68.6">That divides by 10. Use {m:g=9.8}.</li>
+      </ul>
+      <div class="solution"><p>{m:W=T=686}, so {m:m=frac(686, 9.8)=70}. The mass is 70 kg.</p></div>
+    </div>
+    <div class="q" data-answers="16.25" data-mode="value">
+      <p class="qtext">A cyclist rides along a level road at constant velocity. The driving force is 65 N. The air resistance is 3 times the resistance from the road. Find the resistance from the road, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Constant velocity means the driving force equals the total resistance.</li><li>Call the resistance from the road {m:S}. The air resistance is {m:3S}.</li></ol>
+      <ul class="wrong">
+        <li data-if="21.67">That is {m:65/3}. The total resistance is {m:S+3S=4S}, so divide by 4.</li>
+        <li data-if="48.75">That is the air resistance, {m:3S}. The question asks for the resistance from the road, {m:S}.</li>
+      </ul>
+      <div class="solution"><p>{m:65-S-3S=0}, so {m:4S=65} and {m:S=16.25}. The resistance from the road is 16.25 N.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> a man pushes a wall with a force of 50 N, and the wall pushes back on him with 50 N. These two forces cancel, so the resultant force on the man is zero. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The two forces act on different bodies, one on the wall and one on the man, so they cannot be added together</li>
+        <li data-why="The two forces of a pair are always equal in size.">The wall pushes back with less than 50 N</li>
+        <li data-why="You can feel a wall push on your hands, so a wall does exert a force.">A wall cannot exert a force, because it does not move</li>
+      </ul>
+      <ol class="ladder"><li>Which body does each of the two forces act on?</li><li>To find the resultant force on the man, add only the forces on the man.</li></ol>
+      <div class="solution"><p>Only the wall&rsquo;s push acts on the man. To find the resultant force on him, add the forces on him: the wall&rsquo;s push, his weight and the forces from the floor.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> a lift is rising at a steady speed, so the tension in its cable must be greater than the weight of the lift, because the lift is moving upwards. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Constant velocity means the resultant force is zero, so the tension equals the weight</li>
+        <li data-why="Moving upwards at a steady speed does not need extra force. A larger tension would make the velocity change.">The tension should be less than the weight</li>
+        <li data-why="The tension and the weight are the forces on the lift, so they must be compared. The problem is the idea that motion needs a bigger force.">The weight should not be used in this problem</li>
+      </ul>
+      <ol class="ladder"><li>Is the velocity changing?</li><li>No change in velocity means the forces balance.</li></ol>
+      <div class="solution"><p>The velocity is constant, so by the first law the resultant force is zero. The tension equals the weight. Only a change of velocity needs a resultant force.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> a particle is in equilibrium under forces of 12 N to the right, 5 N to the left, and {m:P} to the left. She writes {m:12-5+P=0}, so {m:P=-7}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The force {m:P} points left, so it should be {m:-P}: the equation is {m:12-5-P=0}</li>
+        <li data-why="The 5 N force points to the left, so it is correctly negative. The slip is in the sign of the unknown force.">The 5 N should be positive</li>
+        <li data-why="Equilibrium means the total is zero, so the equation is the right shape. It is the sign of one term that is wrong.">The total of the forces should not be zero</li>
+      </ul>
+      <ol class="ladder"><li>Which way does {m:P} point? Which way is positive?</li><li>If right is positive, a force to the left is negative.</li></ol>
+      <div class="solution"><p>{m:12-5-P=0} gives {m:P=7}, a force of 7 N to the left. Cara&rsquo;s {m:P=-7} would mean 7 N to the right, which contradicts the question: it says {m:P} acts to the left.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">A particle is in equilibrium under the forces (2<b>i</b> + 5<b>j</b>) N, (&minus;7<b>i</b> + <b>j</b>) N and (5<b>i</b> + h<b>j</b>) N. Find the number {m:h}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The <b>j</b> components add to zero.</li><li>{m:5+1+h=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That has the wrong sign. {m:6+h=0} gives {m:h=-6}.</li>
+        <li data-if="-5">That leaves out the <b>j</b> component of the second force. All three <b>j</b> components count.</li>
+      </ul>
+      <div class="solution"><p>The <b>j</b> components: {m:5+1+h=0}, so {m:h=-6}. (The <b>i</b> components, {m:2-7+5=0}, already cancel.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is not a force?</p>
+      <ul class="options">
+        <li data-correct>The velocity of a moving object</li>
+        <li data-why="Tension is a force: the pull of a tight string.">The tension in a string</li>
+        <li data-why="The normal reaction is a force: the push of a surface.">The normal reaction of a table</li>
+      </ul>
+      <ol class="ladder"><li>A force is a push or a pull, measured in newtons.</li><li>Velocity measures how fast and which way a body moves.</li></ol>
+      <div class="solution"><p>Velocity describes motion. It is measured in metres per second, not newtons, and it is not a push or a pull.</p></div>
+    </div>
+    <div class="q" data-answers="23.5" data-mode="value">
+      <p class="qtext">A drone of mass 2.4 kg hovers at rest. Treat it as a particle. The rotors give an upward force {m:Q}, and the wind and a stabiliser give equal and opposite horizontal forces. Find {m:Q}, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The drone is at rest, so the resultant is zero. Which forces are vertical?</li><li>{m:Q-W=0}, with {m:W=2.4*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.245">That is {m:2.4/9.8}. The weight is the mass times {m:g}.</li>
+        <li data-if="24">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+      </ul>
+      <div class="solution"><p>{m:W=2.4*9.8=23.52}. Vertically, up positive: {m:Q-23.52=0}, so {m:Q=23.52}, which is 23.5 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A lamp hangs at rest from a light chain. Which statement about the tension {m:T} in the chain is correct?</p>
+      <ul class="options">
+        <li data-correct>T equals the weight of the lamp, because the resultant force on the lamp is zero</li>
+        <li data-why="Both T and the weight act on the lamp, but a third-law pair acts on two different bodies. They are equal because of the first law.">T and the weight are a third-law pair</li>
+        <li data-why="The chain is light, so its own weight is ignored. It carries only the lamp&rsquo;s weight.">T is greater than the weight, because the chain is holding the lamp up</li>
+      </ul>
+      <ol class="ladder"><li>The lamp is at rest, so what is the resultant force on it?</li><li>The only forces on the lamp are its weight and the tension.</li></ol>
+      <div class="solution"><p>The lamp is in equilibrium, so {m:T-W=0}. The two forces are equal because of the first law. They are not a third-law pair, since both act on the lamp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method, A1 for a correct answer and B1 for a correct fact or diagram. Take {m:g=9.8}.</p>
+    <h3>Question 1 (8 marks)</h3>
+    <p>A girder of mass 600 kg hangs from the cable of a crane. The cable is light. Model the girder as a particle.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The girder is being raised at a constant velocity. Describe the forces on the girder in a force diagram: say what each force is, which way it acts, and what exerts it. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Start with the weight. Then ask what touches the girder.</li><li>The cable is the only thing that touches it.</li></ol>
+      <div class="solution">
+        <p>There are two forces. The weight acts straight down from the girder, and it is the pull of gravity. The tension acts straight up from the girder, and it is the pull of the cable.</p>
+        <ul class="markscheme"><li><b>B1</b> for the weight, acting down from the girder</li><li><b>B1</b> for the tension, acting up from the girder, and no other force</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5880" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the tension in the cable while the girder is being raised at constant velocity, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Constant velocity means the resultant force is zero.</li><li>{m:T=W=600*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="600">That is the mass. The tension is a force, so find the weight using {m:g}.</li>
+      </ul>
+      <div class="solution">
+        <p>The velocity is constant, so {m:T-W=0} with {m:W=600*9.8=5880}. The tension is 5880 N.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:T=W}, with {m:W=600*9.8}</li><li><b>A1</b> for 5880</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The girder is now held at rest. Explain why the tension in the cable is the same as in part (b). Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Name the law that links forces and motion for a body at rest or at constant velocity.</li><li>What is the resultant force in each case?</li></ol>
+      <div class="solution">
+        <p>By Newton&rsquo;s first law, a body at rest, or moving at constant velocity, has zero resultant force. In both cases the forces are the same two, the tension and the weight, so the tension equals the weight each time.</p>
+        <ul class="markscheme"><li><b>B1</b> for the resultant force being zero in both cases (first law, or equilibrium)</li><li><b>B1</b> for the tension equalling the weight, which does not change</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7350" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] A crate of mass 150 kg is placed on the girder, and the girder with the crate is raised at constant velocity. Find the tension in the cable, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The cable now supports the girder and the crate together.</li><li>The total mass is {m:600+150}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1470">That is the crate&rsquo;s weight alone. The cable also supports the girder.</li>
+        <li data-if="5880">That is the tension for the girder alone. The crate adds to the weight the cable supports.</li>
+      </ul>
+      <div class="solution">
+        <p>Total mass {m:600+150=750} kg. {m:T=W=750*9.8=7350}. The tension is 7350 N.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(600+150)*9.8}, or {m:5880+1470}</li><li><b>A1</b> for 7350</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>Three forces act on a particle: (3<b>i</b> &minus; 2<b>j</b>) N, (a<b>i</b> + 6<b>j</b>) N and (&minus;7<b>i</b> + b<b>j</b>) N, where {m:a} and {m:b} are numbers. The particle is in equilibrium.</p>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:a}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>In equilibrium the resultant is the zero vector.</li><li>The <b>i</b> components add to zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That has the wrong sign. {m:3+a-7=0} gives {m:a=4}.</li>
+        <li data-if="10">That is {m:3+7}. The &minus;7<b>i</b> component is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>The <b>i</b> components: {m:3+a-7=0}, so {m:a=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3+a-7=0}, the <b>i</b> components adding to zero</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:b}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The <b>j</b> components also add to zero.</li><li>{m:-2+6+b=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That has the wrong sign. {m:4+b=0} gives {m:b=-4}.</li>
+        <li data-if="-8">That is {m:-2-6}. The 6<b>j</b> component is positive.</li>
+      </ul>
+      <div class="solution">
+        <p>The <b>j</b> components: {m:-2+6+b=0}, so {m:b=-4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:-2+6+b=0}, the <b>j</b> components adding to zero</li><li><b>A1</b> for {m:-4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8.06" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The force (&minus;7<b>i</b> + b<b>j</b>) N is removed. Find the magnitude of the resultant of the other two forces, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The resultant of the other two forces is the removed force, reversed.</li><li>With {m:a=4} and {m:b=-4}, the resultant is (3<b>i</b> &minus; 2<b>j</b>) + (4<b>i</b> + 6<b>j</b>).</li></ol>
+      <ul class="wrong">
+        <li data-if="65">That is the square of the magnitude. Take the square root as well.</li>
+        <li data-if="7">That is the <b>i</b> component alone. The <b>j</b> component counts in the magnitude too.</li>
+      </ul>
+      <div class="solution">
+        <p>(3<b>i</b> &minus; 2<b>j</b>) + (4<b>i</b> + 6<b>j</b>) = 7<b>i</b> + 4<b>j</b>. The magnitude is {m:sqrt(7^2+4^2)=sqrt(65)}, which is 8.06 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for adding the two forces, using {m:a=4}</li><li><b>A1</b> for 7<b>i</b> + 4<b>j</b></li><li><b>A1</b> for 8.06</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why forces are added with signs.</b> A force is a vector, and the effect of several forces together is the same as the effect of their vector sum. Along a line the sum is the total with signs: a force the positive way adds, and a force the other way takes away.</li>
+      <li><b>Why {m:W=mg}.</b> Gravity pulls with the same force on each kilogram, about 9.8 newtons. Two kilograms feel twice as much pull as one, so the pull is {m:9.8} times the mass.</li>
+      <li><b>Why constant velocity means zero resultant.</b> Newton&rsquo;s first law says a body keeps its velocity unless a resultant force acts. A resultant force always changes the velocity (the next topic says by how much). So when the velocity is not changing, there is no resultant force. Everyday objects slow down because resistance is acting on them.</li>
+      <li><b>Why the two directions are separate.</b> A force to the right cannot make up for a missing force upwards. The two directions are independent, so the totals must both be zero.</li>
+      <li><b>Why a surface only pushes and a string only pulls.</b> A surface cannot hold a body to itself, and a string goes slack when pushed. So the normal reaction points away from the surface, and tension points along the string, away from the body it pulls on.</li>
+      <li><b>Why {m:R} and {m:W} on a resting laptop are not a third-law pair.</b> A pair acts on two different bodies. {m:R} and {m:W} both act on the laptop, so they are equal because the laptop is in equilibrium, not because of the third law.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Forgetting a force, usually the weight or the normal reaction. List what touches the body, then add gravity.</li>
+      <li>Drawing the motion as a force. Motion is dashed and separate, or not drawn.</li>
+      <li>Drawing forces the body exerts on other things, instead of the forces on the body.</li>
+      <li>Using {m:g=10} when the question says {m:g=9.8}, or multiplying when you should divide to find a mass.</li>
+      <li>Mixing up mass (kilograms) and weight (newtons).</li>
+      <li>Believing a force is needed to keep a body moving at constant velocity.</li>
+      <li>Putting a force to the left as positive when right is positive, or leaving out the minus sign.</li>
+      <li>Treating the weight and the normal reaction as a third-law pair.</li>
+      <li>Adding horizontal and vertical forces in one equation, instead of one equation for each direction.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="forces-equilibrium">
+      <li><label><input type="checkbox"> add forces along a line with signs to find the resultant</label></li>
+      <li><label><input type="checkbox"> find the weight from the mass with {m:W=mg}, and the mass from the weight</label></li>
+      <li><label><input type="checkbox"> draw a force diagram with weight, normal reaction, tension, thrust and resistance</label></li>
+      <li><label><input type="checkbox"> state Newton&rsquo;s first law and say what equilibrium means</label></li>
+      <li><label><input type="checkbox"> find an unknown force for a body in equilibrium in a line</label></li>
+      <li><label><input type="checkbox"> use horizontal and vertical equations for equilibrium in two directions</label></li>
+      <li><label><input type="checkbox"> add forces written with <b>i</b> and <b>j</b>, and find an unknown force or number</label></li>
+      <li><label><input type="checkbox"> find the magnitude of a force written as a<b>i</b> + b<b>j</b></label></li>
+      <li><label><input type="checkbox"> state Newton&rsquo;s third law, and say why the weight and normal reaction are not a pair</label></li>
+      <li><label><input type="checkbox"> say what each modelling assumption means and what changes if it fails</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

@@ -1,0 +1,82 @@
+/* The A-level Mechanics book (public/courses/a-level-mechanics/). Hand-maintained, like book.css. Loaded after
+   book.css and book-alevel.css (which holds the maths and figure styles every advanced book shares, and the
+   .chip-other-book style for a prerequisite in another book).
+
+   COLOUR TOKENS: the four strands reuse four of the A-level colour pairs, which were computed against WCAG AA (text
+   colour on white, paper, paper-dim and its own tint; see the table at the top of book-alevel.css):
+     me-models   = algebra           #6a3aa2   7.66 / 7.04 / 6.33 / 6.23
+     me-motion   = coordinate        #1a5bb0   6.63 / 6.09 / 5.48 / 5.46
+     me-forces   = trigonometry      #1c7338   5.90 / 5.42 / 4.87 / 4.90
+     me-statics  = differentiation   #ad1f5c   6.71 / 6.17 / 5.55 / 5.41
+   Nothing new is invented here, so there is nothing new to measure. Colour is never the only signal: every chip,
+   node and legend entry carries the strand's name. */
+
+:root{
+  --c-me-models:var(--c-al-algebra);          --t-me-models:var(--t-al-algebra);
+  --c-me-motion:var(--c-al-coordinate);       --t-me-motion:var(--t-al-coordinate);
+  --c-me-forces:var(--c-al-trigonometry);     --t-me-forces:var(--t-al-trigonometry);
+  --c-me-statics:var(--c-al-differentiation); --t-me-statics:var(--t-al-differentiation);
+}
+
+.book.strand-me-models,.pyr-node.strand-me-models,.g-entry.strand-me-models{--strand:var(--c-me-models);--tint:var(--t-me-models);}
+.book.strand-me-motion,.pyr-node.strand-me-motion,.g-entry.strand-me-motion{--strand:var(--c-me-motion);--tint:var(--t-me-motion);}
+.book.strand-me-forces,.pyr-node.strand-me-forces,.g-entry.strand-me-forces{--strand:var(--c-me-forces);--tint:var(--t-me-forces);}
+.book.strand-me-statics,.pyr-node.strand-me-statics,.g-entry.strand-me-statics{--strand:var(--c-me-statics);--tint:var(--t-me-statics);}
+
+.chip-me-models{background:var(--t-me-models);color:var(--c-me-models);}
+.chip-me-motion{background:var(--t-me-motion);color:var(--c-me-motion);}
+.chip-me-forces{background:var(--t-me-forces);color:var(--c-me-forces);}
+.chip-me-statics{background:var(--t-me-statics);color:var(--c-me-statics);}
+
+/* ---------- mechanics figures (src/book/mech/figure-lib.mjs) ----------
+   Arrows and outlines are ink (graphics need 3:1; ink on white 15.65:1, on the paper well over that). A FORCE arrow is
+   solid ink; a MOTION or ACCELERATION arrow is dashed in the strand colour (on the paper 5.42:1 or better), so a
+   dash pattern, not a colour, tells them apart. A particle is a solid ink dot; a block is the strand tint with a strand
+   outline (the outline on the tint 4.90:1 or better), with its name in ink. The ground is ink with ink hatching. A
+   hatched region (a shaded area under a graph) is the A-level hatch pattern (stripes #5f7299 on the fill #e4eefb
+   4.12:1, on the paper 4.43:1), so a pattern marks it. Angle arcs are ink. */
+.graph-svg .force-arrow{stroke:var(--ink);stroke-width:4.5;fill:none;stroke-linecap:butt;}
+.graph-svg .force-head{fill:var(--ink);}
+.graph-svg .motion-arrow{stroke:var(--strand,var(--navy));stroke-width:4;fill:none;stroke-dasharray:12 7;}
+.graph-svg .motion-head{fill:var(--strand,var(--navy));}
+.graph-svg .acceleration-arrow{stroke-dasharray:2 8;stroke-linecap:round;} /* an acceleration is DOTTED with a double head, a velocity dashed, a force solid */
+.graph-svg .shade-split{stroke:var(--ink);stroke-width:3;fill:none;}
+.graph-svg .mark-cross{stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round;}
+.graph-svg .svg-t.halo{paint-order:stroke;stroke:var(--paper,#f8f5ee);stroke-width:8px;stroke-linejoin:round;}
+.graph-svg .body-particle{fill:var(--ink);stroke:var(--white);stroke-width:2.5;}
+.graph-svg .body-block{fill:var(--tint,#e4eefb);stroke:var(--strand,var(--navy));stroke-width:3;}
+.graph-svg .angle-mark{fill:none;stroke:var(--ink);stroke-width:2.5;}
+.graph-svg .ground{stroke:var(--ink);stroke-width:4;fill:none;}
+.graph-svg .ground-hatch{stroke:var(--ink-soft);stroke-width:2.5;}
+.graph-svg .wedge{fill:var(--paper-dim,#efe9db);stroke:var(--ink);stroke-width:4;stroke-linejoin:round;}
+.graph-svg .cliff{fill:var(--paper-dim,#efe9db);stroke:var(--ink);stroke-width:4;}
+.graph-svg .string{stroke:var(--ink);stroke-width:3;fill:none;}
+.graph-svg .support{stroke:var(--ink);stroke-width:3;fill:none;}
+.graph-svg .pulley{fill:var(--white);stroke:var(--ink);stroke-width:4;}
+.graph-svg .pulley-axle{fill:var(--ink);}
+.graph-svg .beam-bar{fill:var(--tint,#e4eefb);stroke:var(--strand,var(--navy));stroke-width:3;}
+.graph-svg .support-triangle{fill:var(--paper-dim,#efe9db);stroke:var(--ink);stroke-width:3;stroke-linejoin:round;}
+.graph-svg .support-wheel{fill:var(--white);stroke:var(--ink);stroke-width:3;}
+/* Every label in a mechanics figure has a halo in the page colour (paint-order draws the stroke first, under the letters), so a
+   label that touches a line or a hatch stays readable. */
+.graph-svg.mech-fig .svg-t{paint-order:stroke;stroke:var(--paper,#f8f5ee);stroke-width:7px;stroke-linejoin:round;}
+/* A worked example's box and a question's box pad their figure in by 20 to 22px each side, which on a phone costs a sixth of the
+   picture's width. The figure bleeds back out to the box's border, so it is as wide as a figure in the open page. */
+@media (max-width:480px){
+  .book .worked > :is(.figure-lg,.qfig-lg),.book .q > :is(.figure-lg,.qfig-lg){margin-left:-18px;margin-right:-18px;}
+}
+/* On a phone the whole 720-wide figure shrinks to the screen (0.37 at 320px, where a figure fills its column), so the text is
+   raised again here: a label that is 24 units high is only 9px tall at 320px; at 29 it is 10.7px and the small labels (20 units on
+   a desktop) are at 26, 9.6px. Only the mechanics figures (.mech-fig), and not the graphs: a graph's axis names and top tick numbers sit
+   too close for the larger size (they overlap on the Kinematics pages), so graphs keep the A-level 27/23. */
+@media (max-width:480px){
+  .graph-svg.mech-fig:not([data-figure="motionGraph"]) .svg-t{font-size:29px;}
+  .graph-svg.mech-fig:not([data-figure="motionGraph"]) .svg-t.small{font-size:26px;}
+}
+@media (forced-colors:active){
+  .graph-svg .force-arrow,.graph-svg .angle-mark,.graph-svg .ground,.graph-svg .string,.graph-svg .support,.graph-svg .motion-arrow{stroke:CanvasText;}
+  .graph-svg .shade-split,.graph-svg .mark-cross{stroke:CanvasText;}
+  .graph-svg .svg-t.halo,.graph-svg.mech-fig .svg-t{stroke:Canvas;}
+  .graph-svg .force-head,.graph-svg .motion-head,.graph-svg .body-particle,.graph-svg .pulley-axle{fill:CanvasText;stroke:CanvasText;}
+  .graph-svg .body-block,.graph-svg .beam-bar,.graph-svg .wedge,.graph-svg .cliff,.graph-svg .pulley,.graph-svg .support-triangle,.graph-svg .support-wheel{fill:Canvas;stroke:CanvasText;}
+}

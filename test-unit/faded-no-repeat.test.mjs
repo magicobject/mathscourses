@@ -30,16 +30,16 @@ test('the detector leaves different numbers, different expressions and different
 
 test('the faded examples on every course are found (a guard against the scan silently finding none)', () => {
   const coursesWithPages = new Set(coursePageFiles().map((page) => page.file.split('/')[0]));
-  assert.deepEqual([...coursesWithPages].sort(), ['a-level', 'a-level-statistics', 'further-pure', 'gcse', 'ks2', 'ks3']);
+  assert.deepEqual([...coursesWithPages].sort(), ['a-level', 'a-level-mechanics', 'a-level-statistics', 'further-pure', 'gcse', 'ks2', 'ks3']);
   const fadedPerCourse = new Map();
   for (const { file, path } of coursePageFiles()) {
     const course = file.split('/')[0];
     const fadedCount = (readFileSync(path, 'utf8').match(/class="worked faded"/g) ?? []).length;
     fadedPerCourse.set(course, (fadedPerCourse.get(course) ?? 0) + fadedCount);
   }
-  // The Statistics book is being written: until it has 50 topic pages it needs at least two faded examples on each one.
-  const statsTopicPages = coursePageFiles().filter(({ file }) => file.startsWith('a-level-statistics/') && !/\/(index|data-set)\.html$/.test(file)).length;
-  const minimumFor = (course) => (course === 'a-level-statistics' ? Math.min(100, 2 * statsTopicPages) : 100);
+  // The Statistics and Mechanics books are being written: until a book has 50 topic pages it needs at least two faded examples on each one.
+  const topicPagesIn = (course) => coursePageFiles().filter(({ file }) => file.startsWith(`${course}/`) && !/\/(index|data-set)\.html$/.test(file)).length;
+  const minimumFor = (course) => (course === 'a-level-statistics' || course === 'a-level-mechanics' ? Math.min(100, 2 * topicPagesIn(course)) : 100);
   for (const [course, fadedCount] of fadedPerCourse) assert.ok(fadedCount >= minimumFor(course), `${course} has ${fadedCount} faded examples`);
 });
 

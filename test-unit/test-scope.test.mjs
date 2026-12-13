@@ -81,6 +81,25 @@ test('Statistics files with shared engine files or another course run everything
   }
 });
 
+test('Mechanics-only changes run the Mechanics specs and nothing else', () => {
+  for (const files of [
+    ['src/book/mech/topics.mjs'],
+    ['src/book/mech/figure-lib.mjs', 'src/book/mech/figures/suvat.mjs', 'src/book/mech/glossary/suvat.mjs'],
+    ['src/pages/courses/a-level-mechanics/index.html', 'src/pages/courses/a-level-mechanics/suvat.html'],
+    ['scripts/build-mech.mjs'],
+    ['public/css/book-mech.css', 'test/mech-book.spec.ts', 'test/support/mech-pages.ts', 'test/support/mech-figure-samples.mjs', 'test-unit/mech.test.mjs', 'test-unit/mech-figures.test.mjs'],
+    ['src/book/mech/glossary.mjs', 'docs/alevel-mechanics-plan.md'],
+  ]) {
+    assert.deepEqual(testScopeFor(files), { course: 'mech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/mech-'] }, files.join(', '));
+  }
+});
+
+test('Mechanics files with shared engine files or another course run everything', () => {
+  for (const other of ['scripts/topic-book-lib.mjs', 'scripts/build-topic-book.mjs', 'scripts/book-lib.mjs', 'public/css/book-alevel.css', 'src/book/stats/topics.mjs', 'src/book/topics.mjs', 'src/pages/courses/a-level/binomial-positive.html', 'src/pages/courses/a-level-statistics/binomial.html']) {
+    assert.equal(testScopeFor(['src/book/mech/topics.mjs', other]).playwrightFilters, 'all', other);
+  }
+});
+
 test('an empty change list runs everything', () => {
   assert.equal(testScopeFor([]).playwrightFilters, 'all');
 });
