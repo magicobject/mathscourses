@@ -25,36 +25,36 @@ async function answer(page: Page, selector: string, typed: string) {
   return q;
 }
 
-// a 50 N force at 60 degrees (vertical component 43.3), the horizontal total of two forces (2.66), the traffic light wire (76.8)
+// a 45 N force at 60 degrees (vertical component 39.0), the horizontal total of two forces (7.69), the traffic light wire (115)
 // and the stage light (76.2)
-const VERTICAL_COMPONENT = '.q[data-answers="43.3"]';
-const HORIZONTAL_TOTAL = '.q[data-answers="2.66"]';
-const TRAFFIC_LIGHT = '.q[data-answers="76.8"]';
+const VERTICAL_COMPONENT = '.q[data-answers="39.0"]';
+const HORIZONTAL_TOTAL = '.q[data-answers="7.69"]';
+const TRAFFIC_LIGHT = '.q[data-answers="115"]';
 const STAGE_LIGHT = '.q[data-answers="76.2"]';
 
 test.describe('the resolving forces page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
   test('the vertical component is marked right, and the cosine slip gets its own message', async ({ page }) => {
-    const q = await answer(page, VERTICAL_COMPONENT, '25');
+    const q = await answer(page, VERTICAL_COMPONENT, '22.5');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('horizontal component');
-    await answer(page, VERTICAL_COMPONENT, '43.3');
+    await answer(page, VERTICAL_COMPONENT, '39.0');
     await expect(q).toHaveClass(/q-correct/);
   });
 
   test('the horizontal total with the wrong sign gets its own message', async ({ page }) => {
-    const q = await answer(page, HORIZONTAL_TOTAL, '14.7');
+    const q = await answer(page, HORIZONTAL_TOTAL, '17.7');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('points left');
-    await answer(page, HORIZONTAL_TOTAL, '2.66');
+    await answer(page, HORIZONTAL_TOTAL, '7.69');
     await expect(q).toHaveClass(/q-correct/);
   });
 
   test('g = 10 gets its own message on the traffic light', async ({ page }) => {
-    const q = await answer(page, TRAFFIC_LIGHT, '78.3');
+    const q = await answer(page, TRAFFIC_LIGHT, '117');
     await expect(q.locator('.q-feedback')).toContainText('g');
-    await answer(page, TRAFFIC_LIGHT, '76.8');
+    await answer(page, TRAFFIC_LIGHT, '115');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -192,10 +192,10 @@ test.describe('the page is accessible in the states a student sees', () => {
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
-      const q = await answer(page, HORIZONTAL_TOTAL, '14.7');
+      const q = await answer(page, HORIZONTAL_TOTAL, '17.7');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await answer(page, HORIZONTAL_TOTAL, '2.66');
+      await answer(page, HORIZONTAL_TOTAL, '7.69');
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }

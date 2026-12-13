@@ -162,8 +162,7 @@ export const FIGURES = {
   }),
   'resolving-forces-q-roller': () => diagram('q-roller', {
     title: 'A roller pushed at an angle and held at rest',
-    desc: 'A particle of mass 25 kilograms drawn as a dot, with no ground drawn. A force of 80 newtons points down and to the right, at 30 degrees below the horizontal, which is marked with an arc. The weight labelled W points straight down, the normal reaction labelled R points straight up and the friction, labelled friction, points to the left.',
-    bodyLabel: '25 kg',
+    desc: 'A particle drawn as a dot, with no ground drawn. A force of 80 newtons points down and to the right, at 30 degrees below the horizontal, which is marked with an arc. The weight labelled W points straight down, the normal reaction labelled R points straight up and the friction, labelled friction, points to the left.',
     forces: [['80 N', 330, 0.5], ['W', DOWN, 0.7], unknown('R', UP), unknown('friction', LEFT)],
     marks: [arc(RIGHT, 330, '30')],
   }),
