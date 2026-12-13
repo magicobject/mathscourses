@@ -39,9 +39,9 @@ export const FIGURES = {
   }),
   'projectiles-worked-resolve': () => flight({
     id: 'projectiles-worked-resolve', speed: 18, angle: 50,
-    labels: { speed: `18 ${SPEED_UNIT}`, angle: `50${DEGREE}` }, components: { across: '18 cos 50' + DEGREE, up: '18 sin 50' + DEGREE },
+    labels: { speed: `18 ${SPEED_UNIT}`, angle: `50${DEGREE}`, range: 'x' }, components: { across: '18 cos 50' + DEGREE, up: '18 sin 50' + DEGREE },
     title: 'A launch at 18 metres per second and 50 degrees, with its two parts',
-    desc: 'The path of a ball launched at 18 metres per second at 50 degrees above the horizontal, drawn to scale. The launch velocity is a long arrow with the 50 degree angle marked. Its two parts are dashed arrows: the across part, labelled 18 cos 50 degrees, and the up part, labelled 18 sin 50 degrees.',
+    desc: 'The path of a ball launched at 18 metres per second at 50 degrees above the horizontal, drawn to scale. The launch velocity is a long arrow with the 50 degree angle marked. Its two parts are dashed arrows: the across part, labelled 18 cos 50 degrees, and the up part, labelled 18 sin 50 degrees. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
   }),
   'projectiles-worked-components': () => flight({
     id: 'projectiles-worked-components', across: 8, up: 15,
@@ -51,21 +51,21 @@ export const FIGURES = {
   }),
   'projectiles-faded-resolve': () => flight({
     id: 'projectiles-faded-resolve', speed: 30, angle: 20,
-    labels: { speed: `30 ${SPEED_UNIT}`, angle: `20${DEGREE}` }, components: { across: 'p', up: 'q' },
+    labels: { speed: `30 ${SPEED_UNIT}`, angle: `20${DEGREE}`, range: 'x' }, components: { across: 'p', up: 'q' },
     title: 'A launch at 30 metres per second and 20 degrees, with its two parts as letters',
-    desc: 'The path of a ball launched at 30 metres per second at 20 degrees above the horizontal, drawn to scale, with the angle marked. The launch velocity is a long arrow. Its two parts are dashed arrows labelled p across and q up, which are the unknowns.',
+    desc: 'The path of a ball launched at 30 metres per second at 20 degrees above the horizontal, drawn to scale, with the angle marked. The launch velocity is a long arrow. Its two parts are dashed arrows labelled p across and q up, which are the unknowns. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
   }),
   'projectiles-question-javelin': () => flight({
     id: 'projectiles-question-javelin', speed: 28, angle: 32, asked: true,
-    labels: { speed: `28 ${SPEED_UNIT}`, angle: `32${DEGREE}` }, components: { across: 'p', up: 'q' },
+    labels: { speed: `28 ${SPEED_UNIT}`, angle: `32${DEGREE}`, range: 'x' }, components: { across: 'p', up: 'q' },
     title: 'A javelin leaving the hand at 28 metres per second and 32 degrees',
-    desc: 'The path of a javelin launched at 28 metres per second at 32 degrees above the horizontal, drawn to scale. The launch velocity is a long arrow with the angle marked. Its two parts are dashed arrows labelled p across and q up.',
+    desc: 'The path of a javelin launched at 28 metres per second at 32 degrees above the horizontal, drawn to scale. The launch velocity is a long arrow with the angle marked. Its two parts are dashed arrows labelled p across and q up. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
   }),
   'projectiles-question-hose': () => flight({
     id: 'projectiles-question-hose', speed: 9.5, angle: 55, asked: true,
-    labels: { speed: `9.5 ${SPEED_UNIT}`, angle: `55${DEGREE}` }, components: { across: 'p', up: 'q' },
+    labels: { speed: `9.5 ${SPEED_UNIT}`, angle: `55${DEGREE}` },
     title: 'Water leaving a hose at 9.5 metres per second and 55 degrees',
-    desc: 'The path of a jet of water launched at 9.5 metres per second at 55 degrees above the horizontal, drawn to scale. The launch velocity is a long arrow with the angle marked. Its two parts are dashed arrows labelled p across and q up.',
+    desc: 'The path of a jet of water launched at 9.5 metres per second at 55 degrees above the horizontal, drawn to scale. The launch velocity is a long arrow with the angle marked. The up part of the launch velocity, q, is the unknown.',
   }),
 
   // ---- lesson 2: level ground ----
@@ -221,15 +221,15 @@ export const FIGURES = {
   }),
   'projectiles-faded-velocity': () => flight({
     id: 'projectiles-faded-velocity', across: 7, up: 16,
-    labels: { speed: 'u', angle: THETA , range: 'x' }, components: { across: '7', up: '16' },
+    labels: { speed: 'u', range: 'x' }, components: { across: '7', up: '16' },
     title: 'A ball launched with parts 7 across and 16 up',
-    desc: 'The path of a ball launched from level ground with a velocity whose parts are 7 metres per second across and 16 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
+    desc: 'The path of a ball launched from level ground with a velocity whose parts are 7 metres per second across and 16 metres per second up, drawn to scale. The launch velocity u is marked, with the angle above the horizontal shown by an arc. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
   }),
   'projectiles-question-speed': () => flight({
     id: 'projectiles-question-speed', across: 10, up: 22, asked: true,
-    labels: { speed: 'u', angle: THETA , range: 'x' }, components: { across: '10', up: '22' },
+    labels: { speed: 'u', range: 'x' }, components: { across: '10', up: '22' },
     title: 'A ball launched with parts 10 across and 22 up',
-    desc: 'The path of a ball launched from level ground with a velocity whose parts are 10 metres per second across and 22 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
+    desc: 'The path of a ball launched from level ground with a velocity whose parts are 10 metres per second across and 22 metres per second up, drawn to scale. The launch velocity u is marked, with the angle above the horizontal shown by an arc. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
   }),
   'projectiles-question-landing-angle': () => flight({
     id: 'projectiles-question-landing-angle', speed: 9, angle: 0, height: 12, asked: true,
