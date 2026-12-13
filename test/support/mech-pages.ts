@@ -15,6 +15,7 @@ export const MECH_BOOK_PATH = '/courses/a-level-mechanics/';
 
 export const MECH_HUB_PAGES: BookPage[] = [
   { path: MECH_BOOK_PATH, titleContains: 'A-level Mechanics, topic by topic', heading: /^A-level Mechanics, topic by topic$/ },
+  { path: `${MECH_BOOK_PATH}glossary.html`, titleContains: 'Mechanics Glossary, Years 1 and 2', heading: /^The language of A-level mechanics$/ },
 ];
 
 const escapeForRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[-\\u2013]');

@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches, splitList } from '../public/js/book-answer.mjs';
 import { FIGURES, RULES } from '../src/book/mech/figures/kinematics-calculus.mjs';
-import { GLOSSARY_ENTRIES, PLANNED_ENTRIES } from '../src/book/mech/glossary/kinematics-calculus.mjs';
+import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/kinematics-calculus.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'kinematics-calculus.html');
 const SOURCE = readFileSync(PAGE, 'utf8');
@@ -478,14 +478,13 @@ test('the page links only to pages it builds on, and the lessons come in the ord
   ]);
 });
 
-test('the glossary entries are well formed and wait until the Mechanics glossary page exists', () => {
-  assert.deepEqual(GLOSSARY_ENTRIES, []);
-  assert.ok(PLANNED_ENTRIES.length >= 3);
-  for (const entry of PLANNED_ENTRIES) {
+test('the glossary entries are well formed and are complete', () => {
+  assert.ok(GLOSSARY_ENTRIES.length >= 3);
+  for (const entry of GLOSSARY_ENTRIES) {
     for (const field of ['id', 'term', 'strand', 'def', 'example']) assert.ok(entry[field] && entry[field].length > 5, `${entry.id} has ${field}`);
     assert.equal(entry.strand, 'me-motion');
   }
-  assert.equal(new Set(PLANNED_ENTRIES.map((entry) => entry.id)).size, PLANNED_ENTRIES.length);
+  assert.equal(new Set(GLOSSARY_ENTRIES.map((entry) => entry.id)).size, GLOSSARY_ENTRIES.length);
 });
 
 test('the page title is the topic title', () => {

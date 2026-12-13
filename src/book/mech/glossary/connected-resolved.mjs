@@ -1,14 +1,6 @@
-// Glossary terms for the Connected particles on slopes and rough surfaces topic page
-// (src/pages/courses/a-level-mechanics/connected-resolved.html).
-//
-// GLOSSARY_ENTRIES is empty on purpose: the build refuses a glossary term until the book has a glossary page (phase 3 of
-// docs/alevel-mechanics-plan.md), and test-unit/mech.test.mjs pins the glossary as empty until then. The entries are
-// written now and kept in PENDING_GLOSSARY_ENTRIES (nothing reads that name), so phase 3 moves them across by renaming the
-// export. The page uses no {term:...} link until then. Terms other topics teach (tension, light, inextensible, smooth,
-// rough, friction, normal reaction) are left to those topics, so two files never define the same id.
-export const GLOSSARY_ENTRIES = [];
-
-export const PENDING_GLOSSARY_ENTRIES = [
+// Glossary entries owned by the connected-resolved topic (src/pages/courses/a-level-mechanics/connected-resolved.html).
+// A term taught by two topics is defined once, in the earlier topic; later topics link to it with {term:id}.
+export const GLOSSARY_ENTRIES = [
   {
     id: 'taut-string',
     term: 'taut',

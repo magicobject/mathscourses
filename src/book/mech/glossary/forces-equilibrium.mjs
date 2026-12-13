@@ -1,30 +1,14 @@
-// Glossary terms for the Forces and equilibrium topic page (src/pages/courses/a-level-mechanics/forces-equilibrium.html).
-//
-// GLOSSARY_ENTRIES is empty on purpose: the build refuses a glossary term until the book has a glossary page (phase 3 of
-// docs/alevel-mechanics-plan.md), and test-unit/mech.test.mjs pins the glossary as empty until then. The entries are
-// written now and kept in PENDING_GLOSSARY_ENTRIES (nothing reads that name), so phase 3 moves them across by renaming the
-// export. The page uses no {term:...} link until then. Terms that other topics also teach (weight, mass, particle, light,
-// inextensible, smooth, rough) are left to those topics, so two files never define the same id.
-export const GLOSSARY_ENTRIES = [];
-
-export const PENDING_GLOSSARY_ENTRIES = [
+// Glossary entries owned by the forces-equilibrium topic (src/pages/courses/a-level-mechanics/forces-equilibrium.html).
+// A term taught by two topics is defined once, in the earlier topic; later topics link to it with {term:id}.
+export const GLOSSARY_ENTRIES = [
   {
     id: 'force',
     term: 'force',
     strand: 'me-forces',
     def: 'A push or a pull on an object. A force has a size, measured in newtons, and a direction, so it is a vector.',
     example: 'A rope pulls a sledge to the right with a force of 85 newtons.',
-    watch: 'A moving object does not need a force to keep it moving at constant velocity (Newton’s first law).',
-    see: ['newton-unit', 'resultant-force'],
-  },
-  {
-    id: 'newton-unit',
-    term: 'newton',
-    strand: 'me-forces',
-    def: 'The unit of force, written N. Gravity pulls on each kilogram of mass with a force of about 9.8 newtons.',
-    example: 'A mass of 5 kg has a weight of 5 × 9.8 = 49 newtons.',
-    watch: 'Kilograms measure mass and newtons measure force. Weight is a force, so it is in newtons.',
-    see: ['force'],
+    watch: 'A moving object does not need a force to keep it moving at constant velocity (Newton\u2019s first law).',
+    see: ['newton', 'resultant-force'],
   },
   {
     id: 'normal-reaction',
@@ -90,7 +74,7 @@ export const PENDING_GLOSSARY_ENTRIES = [
   },
   {
     id: 'newtons-first-law',
-    term: 'Newton’s first law',
+    term: 'Newton\u2019s first law',
     strand: 'me-forces',
     def: 'A body stays at rest, or keeps moving at constant velocity in a straight line, unless a resultant force acts on it.',
     example: 'A puck sliding on smooth ice keeps its velocity because no horizontal force acts on it.',
@@ -98,7 +82,7 @@ export const PENDING_GLOSSARY_ENTRIES = [
   },
   {
     id: 'newtons-third-law',
-    term: 'Newton’s third law',
+    term: 'Newton\u2019s third law',
     strand: 'me-forces',
     def: 'When one body exerts a force on a second body, the second exerts an equal force in the opposite direction on the first.',
     example: 'The table pushes up on a laptop with a force R, and the laptop pushes down on the table with a force of the same size.',

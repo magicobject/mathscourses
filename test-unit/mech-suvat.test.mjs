@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FIGURES } from '../src/book/mech/figures/suvat.mjs';
 import { TOPIC_EXTRAS } from '../src/book/mech/topics/suvat.mjs';
-import { GLOSSARY_ENTRIES, PENDING_GLOSSARY_ENTRIES } from '../src/book/mech/glossary/suvat.mjs';
+import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/suvat.mjs';
 import { STRANDS } from '../src/book/mech/topics.mjs';
 import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
 
@@ -309,13 +309,12 @@ test('a question figure carries no answer: its title, desc and labels never cont
   }
 });
 
-test('the search words are text, and the glossary entries are well formed and held back until the glossary page exists', () => {
+test('the search words are text, and the glossary entries are well formed', () => {
   assert.equal(typeof TOPIC_EXTRAS.aka, 'string');
   assert.ok(TOPIC_EXTRAS.aka.includes('suvat'));
-  assert.deepEqual(GLOSSARY_ENTRIES, [], 'the build refuses a glossary term before the glossary page exists');
-  assert.ok(PENDING_GLOSSARY_ENTRIES.length >= 4);
+  assert.ok(GLOSSARY_ENTRIES.length >= 4);
   const ids = new Set();
-  for (const entry of PENDING_GLOSSARY_ENTRIES) {
+  for (const entry of GLOSSARY_ENTRIES) {
     assert.ok(/^[a-z]+(?:-[a-z]+)*$/.test(entry.id) && !ids.has(entry.id), 'unique id ' + entry.id);
     ids.add(entry.id);
     assert.ok(entry.term && entry.def && entry.def.length > 20 && !/[{}<>]/.test(entry.def), entry.id + ' has a plain definition');

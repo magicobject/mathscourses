@@ -15,7 +15,8 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/connected-particles.mjs';
 import { TOPIC_EXTRAS } from '../src/book/mech/topics/connected-particles.mjs';
-import { GLOSSARY_ENTRIES, PENDING_GLOSSARY_ENTRIES } from '../src/book/mech/glossary/connected-particles.mjs';
+import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/connected-particles.mjs';
+import { GLOSSARY } from '../src/book/mech/glossary.mjs';
 import { STRANDS } from '../src/book/mech/topics.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'connected-particles.html');
@@ -420,18 +421,17 @@ test('the page states its positive direction, and its exam-board claim names its
   assert.match(SOURCE, /Check your own board&rsquo;s specification/);
 });
 
-test('the search words are text, and the glossary entries are well formed and held back until the glossary page exists', () => {
+test('the search words are text, and the glossary entries are well formed', () => {
   assert.equal(typeof TOPIC_EXTRAS.aka, 'string');
   assert.ok(TOPIC_EXTRAS.aka.includes('pulley'));
-  assert.deepEqual(GLOSSARY_ENTRIES, [], 'the build refuses a glossary term before the glossary page exists');
-  assert.ok(PENDING_GLOSSARY_ENTRIES.length >= 4);
+  assert.ok(GLOSSARY_ENTRIES.length >= 2);
   const ids = new Set();
-  for (const entry of PENDING_GLOSSARY_ENTRIES) {
+  for (const entry of GLOSSARY_ENTRIES) {
     assert.ok(/^[a-z]+(?:-[a-z]+)*$/.test(entry.id) && !ids.has(entry.id), `unique id ${entry.id}`);
     ids.add(entry.id);
     assert.ok(entry.term && entry.def && entry.def.length > 20 && !/[{}<>]/.test(entry.def), `${entry.id} has a plain definition`);
     assert.ok(entry.strand in STRANDS, `${entry.id} has a strand of this book`);
     assert.ok(!/\bjust\b/i.test(JSON.stringify(entry)));
   }
-  for (const entry of PENDING_GLOSSARY_ENTRIES) for (const see of entry.see ?? []) assert.ok(ids.has(see) || see === 'tension', `${entry.id} points to a known term, ${see}`);
+  for (const entry of GLOSSARY_ENTRIES) for (const see of entry.see ?? []) assert.ok(GLOSSARY.some((g) => g.id === see),`${entry.id} points to a known term, ${see}`);
 });

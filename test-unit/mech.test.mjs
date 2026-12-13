@@ -70,14 +70,14 @@ test('the resolver only links a GCSE or A-level page that is live in that book',
   }
 });
 
-test('the hub is the one non-topic page, and every page file in the book folder belongs to a topic or to it', () => {
+test('the hub and the glossary are the only non-topic pages, and every page file in the book folder belongs to a topic or to it', () => {
   const hubIds = MECH_PAGES.map((p) => p.slug.replace('courses/a-level-mechanics/', ''));
-  assert.deepEqual(hubIds, ['index']);
+  assert.deepEqual(hubIds, ['index', 'glossary']);
   const pageIds = readdirSync(join(root, 'src/pages/courses/a-level-mechanics')).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, ''));
   assert.doesNotThrow(() => checkEveryPageHasATopic(pageIds, TOPICS.map((t) => t.id), hubIds, MECH));
 });
 
-test('the book is linked from the Courses page, the home page and the A-level Pure home page, and its home page is in the sitemap', () => {
+test('the book is linked from the Courses page, the home page and the A-level Pure home page, and its home page and glossary are in the sitemap', () => {
   const links = {
     'src/pages/index.html': 'courses/a-level-mechanics/',
     'src/pages/courses/index.html': 'a-level-mechanics/',
@@ -88,7 +88,8 @@ test('the book is linked from the Courses page, the home page and the A-level Pu
     assert.equal(html.split(`href="${href}"`).length - 1, 1, `${file} links to the Mechanics home page exactly once`);
   }
   const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
-  assert.ok(sitemap.includes('<loc>https://mathscourses.uk/courses/a-level-mechanics/</loc>'), 'the sitemap lists the Mechanics home page');
+  for (const loc of ['courses/a-level-mechanics/', 'courses/a-level-mechanics/glossary.html']) assert.ok(sitemap.includes(`<loc>https://mathscourses.uk/${loc}</loc>`), `the sitemap lists ${loc}`);
+  assert.match(readFileSync(join(root, 'src/pages/courses/a-level-mechanics/index.html'), 'utf8'), /href="glossary\.html"/, 'the home page links to the glossary');
   assert.doesNotMatch(sitemap, /a-level-mechanics\/[^<]*(key|audio-review)/, 'no teacher answer key in the sitemap');
   assert.equal(readFileSync(join(root, 'src/pages.config.mjs'), 'utf8').includes('a-level-mechanics'), false, 'the page list for the feedback form still does not know the book (its pages have no feedback form)');
 });
@@ -109,7 +110,23 @@ test('the glossary is gathered from one file per topic: its entries have a known
     assert.ok(TOPICS.some((t) => t.id === topicId), `glossary/${topicId}.mjs belongs to a topic`);
     for (const entry of entries) assert.ok(entry.strand in STRANDS, `${entry.id} has a known strand`);
   }
-  assert.deepEqual(GLOSSARY, [], 'empty until the book has a glossary page (the build refuses a term before then)');
+  assert.ok(GLOSSARY.length >= 60, 'the glossary is written');
+});
+
+test('every glossary term has a plain definition, an example, valid see-also links, and is linked in teaching text on its own topic page', async () => {
+  const ids = new Set(GLOSSARY.map((g) => g.id));
+  for (const { topicId, entries } of GLOSSARY_BY_TOPIC) {
+    const page = readFileSync(join(root, 'src/pages/courses/a-level-mechanics', `${topicId}.html`), 'utf8');
+    const { TOPIC_EXTRAS } = await import(`../src/book/mech/topics/${topicId}.mjs`);
+    assert.deepEqual(TOPIC_EXTRAS.words ?? [], entries.map((g) => g.id), `${topicId}: its words list is exactly its glossary entries`);
+    for (const g of entries) {
+      assert.ok(g.term && g.def.length > 20 && g.example, `${g.id}: has a term, a definition and an example`);
+      assert.doesNotMatch(g.def, /[{}<>]/, `${g.id}: the definition is plain text (it is also the pop-up)`);
+      assert.doesNotMatch(`${g.def} ${g.example} ${g.watch ?? ''}`, /\bjust\b/i, `${g.id}: no "just"`);
+      for (const see of g.see ?? []) assert.ok(ids.has(see), `${g.id}: see-also ${see} is a term`);
+      assert.ok(page.includes(`{term:${g.id}|`) || page.includes(`{term:${g.id}}`), `${g.id}: used as a {term:...} link on ${topicId}`);
+    }
+  }
 });
 
 test('a topic page is live only when its page file exists, and the prerequisites of a planned topic are named, not linked', () => {

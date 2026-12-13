@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches, splitList } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/projectile-path.mjs';
-import { GLOSSARY_ENTRIES, PLANNED_ENTRIES } from '../src/book/mech/glossary/projectile-path.mjs';
+import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/projectile-path.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'projectile-path.html');
 const SOURCE = readFileSync(PAGE, 'utf8');
@@ -455,10 +455,9 @@ test('the faded examples\' figures show no answer: a faded figure has no derived
   }
 });
 
-test('the glossary entries wait for the glossary page, and are complete', () => {
-  assert.deepEqual(GLOSSARY_ENTRIES, []);
-  assert.ok(PLANNED_ENTRIES.length >= 3);
-  for (const entry of PLANNED_ENTRIES) {
+test('the glossary entries are complete', () => {
+  assert.ok(GLOSSARY_ENTRIES.length >= 3);
+  for (const entry of GLOSSARY_ENTRIES) {
     for (const field of ['id', 'term', 'strand', 'def', 'example', 'watch']) assert.ok(entry[field] && entry[field].length > 5, `${entry.id}: ${field}`);
     assert.ok(!/\bjust\b/i.test(`${entry.def} ${entry.example} ${entry.watch}`), `${entry.id}: no "just"`);
   }

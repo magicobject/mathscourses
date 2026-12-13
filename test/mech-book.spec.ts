@@ -18,7 +18,7 @@ async function violations(page: import('@playwright/test').Page) {
 }
 
 test.describe('the Mechanics book is linked in, is indexable, and its answer keys stay noindex', () => {
-  test('only the Courses page, the home page and the A-level Pure home page link to it, and the sitemap lists its home page', async ({ page }) => {
+  test('only the Courses page, the home page and the A-level Pure home page link to it, and the sitemap lists its home page and glossary', async ({ page }) => {
     const toBook = 'a[href*="a-level-mechanics"]';
     const linkingPaths = ['/index.html', '/courses/', '/courses/a-level/'];
     const otherHubs = ['/courses/gcse/', '/courses/a-level-statistics/', '/courses/further-pure/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
@@ -35,7 +35,7 @@ test.describe('the Mechanics book is linked in, is indexable, and its answer key
       }
     }
     const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
-    expect(sitemap).toContain('<loc>https://mathscourses.uk/courses/a-level-mechanics/</loc>');
+    for (const loc of ['courses/a-level-mechanics/', 'courses/a-level-mechanics/glossary.html']) expect(sitemap, loc).toContain(`<loc>https://mathscourses.uk/${loc}</loc>`);
     expect(sitemap, 'no teacher answer key in the sitemap').not.toMatch(/a-level-mechanics\/[^<]*(key|audio-review)/);
     expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);
   });
@@ -262,4 +262,38 @@ test.describe('the Mechanics pages are accessible and fit a phone', () => {
       }
     });
   }
+});
+
+test.describe('the Mechanics glossary', () => {
+  test('shows each term with its area, and filtering by area shows only that area', async ({ page }) => {
+    await page.goto(`${MECH_BOOK_PATH}glossary.html`);
+    const entries = page.locator('.g-entry');
+    expect(await entries.count()).toBeGreaterThan(50);
+    for (const entry of await entries.all()) await expect(entry.locator('.chip'), 'every term shows its area').toHaveCount(1);
+    await page.locator('[data-glossary-filter]').selectOption('me-statics');
+    const visible = page.locator('.g-entry:visible');
+    expect(await visible.count()).toBeGreaterThan(0);
+    for (const entry of await visible.all()) await expect(entry).toHaveAttribute('data-strand', 'me-statics');
+  });
+
+  test('every term link on a topic page points at a glossary entry, and every entry says where it is taught', async ({ page }) => {
+    await page.goto(`${MECH_BOOK_PATH}glossary.html`);
+    const entryIds = new Set(await page.locator('.g-entry').evaluateAll((nodes) => nodes.map((node) => node.id)));
+    expect(await page.locator('.g-entry .g-used').count(), 'each entry lists the topic that teaches it').toBeGreaterThan(50);
+    for (const topic of MECH_TOPICS) {
+      await page.goto(topic.path);
+      const links = page.locator('a.term');
+      expect(await links.count(), `${topic.path} links its terms`).toBeGreaterThan(0);
+      for (const termId of await links.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-term') ?? ''))) {
+        expect(entryIds.has(termId), `${topic.path}: ${termId} is in the glossary`).toBe(true);
+      }
+    }
+  });
+
+  test('a term link on a topic page is not inside a question or an answer', async ({ page }) => {
+    for (const topic of MECH_TOPICS) {
+      await page.goto(topic.path);
+      await expect(page.locator('.q a.term, .solution a.term, details a.term, .worked.faded a.term'), topic.path).toHaveCount(0);
+    }
+  });
 });

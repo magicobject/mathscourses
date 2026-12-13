@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/connected-resolved.mjs';
 import { TOPIC_EXTRAS } from '../src/book/mech/topics/connected-resolved.mjs';
-import { GLOSSARY_ENTRIES, PENDING_GLOSSARY_ENTRIES } from '../src/book/mech/glossary/connected-resolved.mjs';
+import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/connected-resolved.mjs';
 import { STRANDS } from '../src/book/mech/topics.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'connected-resolved.html');
@@ -492,20 +492,19 @@ test('the letters keep one meaning: F is friction (never the resultant), R a nor
   assert.match(SOURCE, /{m:F} is the friction on {m:A}, and it is never the resultant force/);
 });
 
-test('the search words are text, and the glossary entries are well formed and held back until the glossary page exists', () => {
+test('the search words are text, and the glossary entries are well formed', () => {
   assert.equal(typeof TOPIC_EXTRAS.aka, 'string');
   assert.ok(TOPIC_EXTRAS.aka.includes('pulley'));
-  assert.deepEqual(GLOSSARY_ENTRIES, [], 'the build refuses a glossary term before the glossary page exists');
-  assert.ok(PENDING_GLOSSARY_ENTRIES.length >= 2);
+  assert.ok(GLOSSARY_ENTRIES.length >= 2);
   const ids = new Set();
-  for (const entry of PENDING_GLOSSARY_ENTRIES) {
+  for (const entry of GLOSSARY_ENTRIES) {
     assert.ok(/^[a-z]+(?:-[a-z]+)*$/.test(entry.id) && !ids.has(entry.id), `unique id ${entry.id}`);
     ids.add(entry.id);
     assert.ok(entry.term && entry.def && entry.def.length > 20 && !/[{}<>]/.test(entry.def), `${entry.id} has a plain definition`);
     assert.ok(entry.strand in STRANDS, `${entry.id} has a strand of this book`);
     assert.ok(!/\bjust\b/i.test(JSON.stringify(entry)));
   }
-  for (const entry of PENDING_GLOSSARY_ENTRIES) for (const see of entry.see ?? []) assert.ok(ids.has(see), `${entry.id} points to a known term, ${see}`);
+  for (const entry of GLOSSARY_ENTRIES) for (const see of entry.see ?? []) assert.ok(ids.has(see), `${entry.id} points to a known term, ${see}`);
 });
 
 test('a table figure on a question or an example to finish does not say whether the system moves', () => {

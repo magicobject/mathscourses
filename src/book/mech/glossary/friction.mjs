@@ -1,13 +1,6 @@
-// Glossary terms for the Friction topic page (src/pages/courses/a-level-mechanics/friction.html).
-//
-// GLOSSARY_ENTRIES is empty on purpose: the build refuses a glossary term until the book has a glossary page (phase 3 of
-// docs/alevel-mechanics-plan.md), and test-unit/mech.test.mjs pins the glossary as empty until then. The entries are
-// written now and kept in PENDING_GLOSSARY_ENTRIES (nothing reads that name), so phase 3 moves them across by renaming the
-// export. The page uses no {term:...} link until then. Terms other topics teach (force, normal reaction, resistance,
-// weight, smooth, rough, resultant force, equilibrium) are left to those topics, so two files never define the same id.
-export const GLOSSARY_ENTRIES = [];
-
-export const PENDING_GLOSSARY_ENTRIES = [
+// Glossary entries owned by the friction topic (src/pages/courses/a-level-mechanics/friction.html).
+// A term taught by two topics is defined once, in the earlier topic; later topics link to it with {term:id}.
+export const GLOSSARY_ENTRIES = [
   {
     id: 'friction',
     term: 'friction',
@@ -39,7 +32,7 @@ export const PENDING_GLOSSARY_ENTRIES = [
     id: 'contact-force',
     term: 'contact force',
     strand: 'me-statics',
-    def: 'The single force a surface exerts on a body, made of two parts at right angles: the normal reaction R, perpendicular to the surface, and the friction F, along it. Its magnitude is the square root of F\u00b2 + R\u00b2.',
+    def: 'The single force a surface exerts on a body, made of two parts at right angles: the normal reaction R, perpendicular to the surface, and the friction F, along it. Its size is the square root of F\u00b2 + R\u00b2.',
     example: 'A friction of 12 newtons and a normal reaction of 5 newtons give a contact force of 13 newtons.',
     watch: 'The contact force is the total of R and F. Do not draw it as well as R and F on one force diagram.',
     see: ['friction'],

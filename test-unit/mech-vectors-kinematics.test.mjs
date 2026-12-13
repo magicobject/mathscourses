@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches, splitList } from '../public/js/book-answer.mjs';
 import { FIGURES, xyFigure } from '../src/book/mech/figures/vectors-kinematics.mjs';
-import { GLOSSARY_ENTRIES, PLANNED_ENTRIES } from '../src/book/mech/glossary/vectors-kinematics.mjs';
+import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/vectors-kinematics.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'vectors-kinematics.html');
 const SOURCE = readFileSync(PAGE, 'utf8');
@@ -567,10 +567,9 @@ test('no figure on a question shows the answer, and each question figure is the 
   });
 });
 
-test('the glossary entries wait for the glossary page, and are complete', () => {
-  assert.deepEqual(GLOSSARY_ENTRIES, []);
-  assert.ok(PLANNED_ENTRIES.length >= 3);
-  for (const entry of PLANNED_ENTRIES) {
+test('the glossary entries are complete', () => {
+  assert.ok(GLOSSARY_ENTRIES.length >= 2);
+  for (const entry of GLOSSARY_ENTRIES) {
     for (const field of ['id', 'term', 'strand', 'def', 'example', 'watch']) assert.ok(entry[field] && entry[field].length > 5, `${entry.id}: ${field}`);
     assert.ok(!/\bjust\b/i.test(`${entry.def} ${entry.example} ${entry.watch}`), `${entry.id}: no "just"`);
   }

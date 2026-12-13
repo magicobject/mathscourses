@@ -14,7 +14,7 @@ import { NAV } from '../src/pages.config.mjs';
 import {
   buildGraph, expandInline, addQuestionIds, countQuestions, checkClosedAttributes,
   renderPrereqs, renderUnlocks, renderPyramid, renderWords,
-  renderAnswerKey, plainText, addHeadingIds,
+  renderAnswerKey, plainText, addHeadingIds, renderGlossaryPage, buildAutoPatterns,
 } from './book-lib.mjs';
 import {
   validateTopics, checkEveryPageHasATopic, checkEveryExtrasFileHasATopic, checkGlossaryHasAPage, parseTopicExtras,
@@ -187,8 +187,13 @@ export async function buildTopicBook(config) {
     extraModuleScripts: ['js/book.mjs', 'js/book-search-ui.mjs'],
   };
 
+  // Glossary last: it needs the term usage collected from every other page.
+  const allPages = [...hubPages, ...bookTopicPages, ...keyPages];
+  const orderedPages = [...allPages.filter((p) => p.book !== 'glossary'), ...allPages.filter((p) => p.book === 'glossary')];
+  const glossaryPatterns = buildAutoPatterns(GLOSSARY);
+
   const searchPages = [];
-  for (const page of [...hubPages, ...bookTopicPages, ...keyPages]) {
+  for (const page of orderedPages) {
     const merged = { ...pageDefaults, ...page };
     let content = merged.keyTopic
       ? renderAnswerKey(graph.get(merged.keyTopic), expandFigures(read(`${SRC}/${merged.keyTopic}.html`), merged.slug), {
@@ -197,6 +202,14 @@ export async function buildTopicBook(config) {
       : read(`src/pages/${merged.slug}.html`).trimEnd();
     if (!merged.keyTopic) {
       content = renderBookContent(merged, content);
+      if (merged.book === 'glossary') {
+        const { jump, groups, count } = renderGlossaryPage(GLOSSARY, usage, graph, STRANDS, {}, glossaryPatterns);
+        content = content
+          .replace('{glossary-jump}', () => jump)
+          .replace('{glossary-entries}', () => expandInline(groups, { glossaryById, page: 'glossary' }))
+          .replaceAll('{glossary-count}', () => String(count));
+        if (/\{glossary-/.test(content)) throw new Error(`${label} glossary page: unexpanded glossary token`);
+      }
       // No voice output anywhere in this course: every page says so, and book.mjs skips all of it.
       content = content.replace('<main class="book', `<main id="main" tabindex="-1" data-book-id="${BOOK_ID}" data-audio="off" class="book`);
       const topic = merged.bookTopic ? graph.get(merged.bookTopic) : null;
