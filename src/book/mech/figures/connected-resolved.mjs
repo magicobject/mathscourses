@@ -210,7 +210,7 @@ export const FIGURES = {
   }),
   'connected-resolved-s1-f1-system': () => slopeSystem('s1-f1-system', { angle: 36.87, angleText: THETA, a: 'A, 20 kg', b: 'B, 5 kg' }),
   'connected-resolved-s1-f2-system': () => slopeSystem('s1-f2-system', { angle: 53.13, angleText: THETA, a: 'A, 5 kg', b: 'B, 15 kg' }),
-  'connected-resolved-s1-q1-system': () => slopeSystem('s1-q1-system', { angle: 44, a: 'A, 12 kg', b: 'B, 14 kg' }),
+  'connected-resolved-s1-q1-system': () => slopeSystem('s1-q1-system', { angle: 44, a: 'A, 12 kg', b: 'B, 15 kg' }),
   'connected-resolved-s1-q2-system': () => slopeSystem('s1-q2-system', { angle: 48, a: 'A, 3 kg', b: 'B, 2 kg' }),
   'connected-resolved-s1-q3-system': () => slopeSystem('s1-q3-system', { angle: 18, a: 'A, 5.5 kg', b: 'B, 6 kg' }),
   'connected-resolved-s1-q5-system': () => slopeSystem('s1-q5-system', { angle: 22.62, angleText: THETA, a: 'A, 13 kg', b: 'B, 9 kg' }),
@@ -248,7 +248,7 @@ export const FIGURES = {
   'connected-resolved-s3-f2-system': () => slopeSystem('s3-f2-system', { angle: 53.13, angleText: THETA, a: 'A, 10 kg', b: 'B, 2 kg', friction: '0.25' }),
   'connected-resolved-s3-q1-system': () => slopeSystem('s3-q1-system', { angle: 33, a: 'A, 7 kg', b: 'B, 9 kg', friction: '0.15' }),
   'connected-resolved-s3-q2-system': () => slopeSystem('s3-q2-system', { angle: 54, a: 'A, 9 kg', b: 'B, 3 kg', friction: '0.3' }),
-  'connected-resolved-s3-q3-system': () => slopeSystem('s3-q3-system', { angle: 19, a: 'A, 8 kg', b: 'B, 3 kg', friction: '0.5' }),
+  'connected-resolved-s3-q3-system': () => slopeSystem('s3-q3-system', { angle: 19, a: 'A, 10 kg', b: 'B, 4.5 kg', friction: '0.5' }),
   'connected-resolved-s3-q5-system': () => slopeSystem('s3-q5-system', { angle: 52, a: 'A, 5 kg', b: 'B, 8 kg', friction: '0.1' }),
 
   // ---- lesson 4: the hanging particle reaches the floor and the string goes slack ----
@@ -277,10 +277,10 @@ export const FIGURES = {
   'connected-resolved-flip-f-system': () => slopeSystem('flip-f-system', { angle: 36.87, angleText: THETA, a: 'A, 10 kg', b: 'B, M kg', friction: '0.3' }),
   'connected-resolved-flip-q1-system': () => table('flip-q1-system', { a: 'A, 7 kg', b: 'B, 5 kg' }),
   'connected-resolved-flip-q2-system': () => slopeSystem('flip-q2-system', { angle: 58, a: 'A, 4 kg', b: 'B, M kg', friction: '0.2' }),
-  'connected-resolved-flip-q3-system': () => slopeSystem('flip-q3-system', { angle: 40, a: 'A, 5 kg', b: 'B, M kg', friction: '0.35' }),
+  'connected-resolved-flip-q3-system': () => slopeSystem('flip-q3-system', { angle: 42, a: 'A, 5 kg', b: 'B, M kg', friction: '0.3' }),
 
   // ---- mixed review ----
-  'connected-resolved-mix-q1-system': () => table('mix-q1-system', { a: 'A, 8.5 kg', b: 'B, 4 kg' }),
+  'connected-resolved-mix-q1-system': () => table('mix-q1-system', { a: 'A, 9 kg', b: 'B, 4 kg' }),
   'connected-resolved-mix-q2-system': () => slopeSystem('mix-q2-system', { angle: 29, a: 'A, 9 kg', b: 'B, 3.5 kg' }),
   'connected-resolved-mix-q4-after': () => onSlope('mix-q4-after', {
     title: 'A particle sliding up a rough slope with a slack string',
