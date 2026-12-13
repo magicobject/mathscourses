@@ -7,8 +7,8 @@
 import { motionGraph } from '../figure-lib.mjs';
 
 const QUANTITY = {
-  'displacement-time': { word: 'displacement', unit: 'metres', abbreviation: 'm' },
-  'velocity-time': { word: 'velocity', unit: 'metres per second', abbreviation: 'm/s' },
+  'displacement-time': { word: 'displacement', unit: 'metres', abbreviation: 'metres' },
+  'velocity-time': { word: 'velocity', unit: 'metres per second', abbreviation: 'metres per second' },
 };
 
 /** "(0 s, 0 m), (6 s, 30 m), ..." for a description. */
@@ -96,7 +96,7 @@ export const FIGURES = {
   'kinematics-graphs-three-sections': displacement(
     'kinematics-graphs-three-sections', 'Displacement against time for a particle that moves away from O, rests, then moves back past O',
     'A graph with time in seconds across and displacement in metres up. The line rises, then runs level, then falls below the time axis.',
-    [[0, 0], [4, 12], [7, 12], [12, -8]], [0, 14, 2], [-10, 15, 5],
+    [[0, 0], [4, 12], [7, 12], [12, -8]], [0, 13, 1], [-8, 16, 4],
   ),
   'kinematics-graphs-curve-speeding-up': () => motionGraph({
     kind: 'displacement-time', curve: (t) => (t * t) / 2, domain: [0, 6], x: [0, 7, 1], y: [0, 20, 4],
@@ -127,7 +127,7 @@ export const FIGURES = {
   'kinematics-graphs-passes-through-o': displacement(
     'kinematics-graphs-passes-through-o', 'Displacement against time for a particle that starts to the right of O and ends to the left of it',
     'A graph with time in seconds across and displacement in metres up. The line starts high and falls below the time axis, then runs level.',
-    [[0, 12], [8, -4], [12, -4]], [0, 14, 2], [-6, 14, 4],
+    [[0, 12], [8, -4], [12, -4]], [0, 14, 4], [-6, 14, 4],
   ),
   'kinematics-graphs-curve-chord': () => motionGraph({
     kind: 'displacement-time', curve: (t) => (t * t) / 4, domain: [0, 8], x: [0, 9, 1], y: [0, 16, 4],
@@ -200,7 +200,7 @@ export const FIGURES = {
   'kinematics-graphs-velocity-zero': velocity(
     'kinematics-graphs-velocity-zero', 'Velocity against time for a particle whose velocity falls steadily from positive to negative',
     'A graph with time in seconds across and velocity in metres per second up. A straight line starts high above the time axis and slopes down to below it.',
-    [[0, 16], [12, -8]], [0, 14, 2], [-8, 16, 4],
+    [[0, 16], [12, -8]], [0, 15, 3], [-8, 16, 4],
   ),
 
   // ---- lesson 5: the graphs side by side ----
@@ -291,8 +291,8 @@ export const FIGURES = {
     [[0, 12], [8, 12]], [0, 10, 2], [0, 14, 2],
   ),
   'kinematics-graphs-spot-sloping-down': velocity(
-    'kinematics-graphs-spot-sloping-down', 'Velocity against time: a rise, then a fall that stays above the time axis',
-    'A graph with time in seconds across and velocity in metres per second up. The line rises, then slopes down but stays above the time axis.',
+    'kinematics-graphs-spot-sloping-down', 'Velocity against time: a rise, then a fall',
+    'A graph with time in seconds across and velocity in metres per second up. The line rises, then slopes down.',
     [[0, 2], [3, 10], [7, 4]], [0, 8, 1], [0, 12, 2],
   ),
 
