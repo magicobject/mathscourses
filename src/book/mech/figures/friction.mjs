@@ -285,7 +285,7 @@ export const FIGURES = {
     title: 'A sledge pulled up a slope',
     desc: 'A block on a slope at 25 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down and an arrow labelled R points away from the slope at a right angle to it. An arrow labelled 40 N points up the slope and an arrow labelled F, the friction, points down the slope. A dotted arrow labelled a equals 1.5 metres per second squared, up the slope, shows the acceleration.',
     angle: 25,
-    others: [alongSlope('40 N', 'up', { length: 0.9 }), frictionDownSlope, alongSlope('a = 1.5 m s^-2', 'up', { kind: 'acceleration', length: 0.6, labelSide: 'above' })],
+    others: [alongSlope('40 N', 'up', { length: 0.9, labelSide: 'below' }), frictionDownSlope, alongSlope('a = 1.5 m s^-2', 'up', { kind: 'acceleration', length: 0.6, labelSide: 'above' })],
   }),
   // ---- more question figures: the angle is a question mark, or the slope is given ----
   'friction-q-steepest': () => onSlope('q-steepest', {
