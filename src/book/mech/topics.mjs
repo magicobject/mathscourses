@@ -48,7 +48,7 @@ export const TOPICS = [
   t('connected-resolved', 'Connected particles on slopes and rough surfaces', 'me-forces', 2, ['connected-particles', 'friction'], 'Joining the pulley method to resolving and friction'),
   t('vectors-kinematics', 'Kinematics with vectors', 'me-motion', 2, ['suvat', 'kinematics-calculus', 'newton-second', 'al:vectors-2d'], 'Following a particle in a plane, and finding its speed and direction'),
   t('projectiles', 'Projectiles', 'me-motion', 2, ['vertical-motion', 'vectors-kinematics', 'gcse:trigonometry'], 'Treating sideways and up-and-down motion separately, and joining them by time'),
-  t('projectile-path', 'The path of a projectile', 'me-motion', 2, ['projectiles', 'al:trig-identities', 'al:quadratics'], 'Finding the equation of the path, and the speed and angle that made it'),
+  t('projectile-path', 'The path of a projectile', 'me-motion', 2, ['projectiles', 'al:trig-identities', 'al:trig-reciprocal-inverse', 'al:quadratics'], 'Finding the equation of the path, and the speed and angle that made it'),
   // S. Moments
   t('moments', 'Moments and rigid bodies', 'me-statics', 2, ['resolving-forces'], 'Finding the turning effect of a force, and what keeps a beam level'),
 ];
