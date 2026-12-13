@@ -79,7 +79,7 @@ test.describe('the page marks answers as it promises', () => {
     const q = await answer(page, ...EXPRESSION, '2t^2-3t');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('constant');
-    await answer(page, ...EXPRESSION, '2-3t+2t^2');
+    await answer(page, ...EXPRESSION, '5-3t+2t^2');
     await expect(q).toHaveClass(/q-correct/);
   });
 
