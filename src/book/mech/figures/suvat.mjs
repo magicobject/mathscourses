@@ -15,13 +15,15 @@ const slowingSketch = ({ id, title, desc, bodyLabel, velocity, acceleration }) =
 });
 
 const START = { dx: 14, dy: -14 };
+// a rising line would strike through a label above-right of its start, so the label goes below the line
+const START_BELOW = { dx: 14, dy: 26 };
 const END = { dx: -14, dy: -14, anchor: 'end' };
 
 export const FIGURES = {
   // ---- lesson 1 ----
   'suvat-cyclist': () => velocityGraph({
     id: 'suvat-cyclist', points: [[0, 3], [4, 11]], x: [0, 5, 1], y: [0, 12, 2],
-    marks: [{ t: 0, y: 3, label: 'u = 3', ...START }, { t: 4, y: 11, label: 'v = 11', ...END }],
+    marks: [{ t: 0, y: 3, label: 'u = 3', ...START_BELOW }, { t: 4, y: 11, label: 'v = 11', ...END }],
     title: 'A velocity-time graph: a cyclist speeding up steadily',
     desc: 'A straight line sloping upwards from 3 metres per second at time 0 to 11 metres per second at 4 seconds. The starting point is labelled u = 3 and the end point v = 11. The velocity rises by the same amount every second.',
   }),
@@ -33,57 +35,57 @@ export const FIGURES = {
   // ---- lesson 2 ----
   'suvat-motorbike': () => velocityGraph({
     id: 'suvat-motorbike', points: [[0, 6], [8, 18]], x: [0, 10, 2], y: [0, 20, 4],
-    marks: [{ t: 0, y: 6, label: 'u = 6', ...START }, { t: 8, y: 18, label: 'v', ...END }],
+    marks: [{ t: 0, y: 6, label: 'u = 6', ...START_BELOW }, { t: 8, y: 18, label: 'v', ...END }],
     title: 'A velocity-time graph: a motorbike speeding up',
     desc: 'A straight line sloping upwards from 6 metres per second at time 0 to 18 metres per second at 8 seconds. The starting point is labelled u = 6 and the end point v.',
   }),
   'suvat-tram': () => velocityGraph({
     id: 'suvat-tram', points: [[0, 4], [10, 12]], x: [0, 12, 2], y: [0, 14, 2],
-    marks: [{ t: 0, y: 4, label: 'u = 4', ...START }, { t: 10, y: 12, label: 'v = 12', ...END }],
+    marks: [{ t: 0, y: 4, label: 'u = 4', ...START_BELOW }, { t: 10, y: 12, label: 'v = 12', ...END }],
     title: 'A velocity-time graph: a tram speeding up',
     desc: 'A straight line sloping upwards from 4 metres per second at time 0 to 12 metres per second at 10 seconds. The starting point is labelled u = 4 and the end point v = 12.',
   }),
   // ---- lesson 3 ----
   'suvat-trapezium': () => velocityGraph({
     id: 'suvat-trapezium', points: [[0, 3], [4, 11]], x: [0, 5, 1], y: [0, 12, 2], shade: { from: 0, to: 4 },
-    marks: [{ t: 0, y: 3, label: 'u', ...START }, { t: 4, y: 11, label: 'v', ...END }, { t: 4, y: 0, label: 't', dx: 12, dy: 28 }],
+    marks: [{ t: 0, y: 3, label: 'u', ...START_BELOW }, { t: 4, y: 11, label: 'v', ...END }, { t: 4, y: 0, label: 't', dx: 12, dy: 28 }],
     title: 'The area under a velocity-time graph is a trapezium',
     desc: 'The straight line from 3 metres per second at time 0 to 11 metres per second at 4 seconds, with the region between the line and the time axis hatched. The hatched region is a trapezium. Its parallel sides are the initial velocity u and the final velocity v, and its width is the time t.',
   }),
   'suvat-car-speeds-up': () => velocityGraph({
     id: 'suvat-car-speeds-up', points: [[0, 10], [7, 18]], x: [0, 8, 1], y: [0, 20, 5], shade: { from: 0, to: 7 },
-    marks: [{ t: 0, y: 10, label: 'u = 10', ...START }, { t: 7, y: 18, label: 'v = 18', ...END }],
+    marks: [{ t: 0, y: 10, label: 'u = 10', ...START_BELOW }, { t: 7, y: 18, label: 'v = 18', ...END }],
     title: 'A velocity-time graph: a car speeding up, with the distance hatched',
     desc: 'A straight line sloping upwards from 10 metres per second at time 0 to 18 metres per second at 7 seconds, with the area under it hatched. That area is the distance travelled.',
   }),
   'suvat-runner': () => velocityGraph({
     id: 'suvat-runner', points: [[0, 3], [18, 7]], x: [0, 20, 5], y: [0, 8, 2], shade: { from: 0, to: 18 },
-    marks: [{ t: 0, y: 3, label: 'u = 3', ...START }, { t: 18, y: 7, label: 'v = 7', ...END }],
+    marks: [{ t: 0, y: 3, label: 'u = 3', ...START_BELOW }, { t: 18, y: 7, label: 'v = 7', ...END }],
     title: 'A velocity-time graph: a runner speeding up, with the distance hatched',
     desc: 'A straight line sloping upwards from 3 metres per second at time 0 to 7 metres per second, with the area under it hatched. The hatched area is 90 metres. The time at the end of the line is the unknown.',
   }),
   // ---- lesson 4 ----
   'suvat-two-parts': () => velocityGraph({
     id: 'suvat-two-parts', points: [[0, 3], [4, 11]], x: [0, 5, 1], y: [0, 12, 2], shade: { from: 0, to: 4 },
-    marks: [{ t: 0, y: 3, label: 'u', ...START }, { t: 2, y: 1.5, label: 'rectangle: ut', dx: 0, dy: -14, anchor: 'middle' }, { t: 3, y: 6, label: 'triangle', dx: 0, dy: -14, anchor: 'middle' }, { t: 4, y: 11, label: 'u + at', ...END }],
+    marks: [{ t: 0, y: 3, label: 'u', ...START_BELOW }, { t: 2, y: 1.5, label: 'rectangle: ut', dx: 0, dy: -14, anchor: 'middle' }, { t: 3, y: 6, label: 'triangle', dx: 0, dy: -14, anchor: 'middle' }, { t: 4, y: 11, label: 'u + at', ...END }],
     title: 'The area under the graph is a rectangle plus a triangle',
     desc: 'The straight line from 3 metres per second at time 0 to 11 metres per second at 4 seconds, with the region under it hatched. The part below the starting velocity u is a rectangle of area ut, and the part above it is a triangle, each labelled. The velocity at the end is u + at.',
   }),
   'suvat-worked-displacement': () => velocityGraph({
     id: 'suvat-worked-displacement', points: [[0, 5], [6, 17]], x: [0, 8, 2], y: [0, 20, 5], shade: { from: 0, to: 6 },
-    marks: [{ t: 0, y: 5, label: 'u = 5', ...START }, { t: 6, y: 17, label: 'v', ...END }],
+    marks: [{ t: 0, y: 5, label: 'u = 5', ...START_BELOW }, { t: 6, y: 17, label: 'v', ...END }],
     title: 'A velocity-time graph: a car with initial velocity 5 and acceleration 2',
     desc: 'A straight line sloping upwards from 5 metres per second at time 0, rising 2 metres per second every second for 6 seconds. The area under it is hatched, and the end point is labelled v.',
   }),
   'suvat-worked-square': () => velocityGraph({
     id: 'suvat-worked-square', points: [[0, 7], [3, 13]], x: [0, 4, 1], y: [0, 14, 2],
-    marks: [{ t: 0, y: 7, label: 'u = 7', ...START }, { t: 3, y: 13, label: 'v', ...END }],
+    marks: [{ t: 0, y: 7, label: 'u = 7', ...START_BELOW }, { t: 3, y: 13, label: 'v', ...END }],
     title: 'A velocity-time graph: a trolley with initial velocity 7 and acceleration 2',
     desc: 'A straight line sloping upwards from 7 metres per second at time 0, rising 2 metres per second every second. The starting point is labelled u = 7 and the end point v. The distance travelled is 30 metres.',
   }),
   'suvat-worked-last-velocity': () => velocityGraph({
     id: 'suvat-worked-last-velocity', points: [[0, 8], [20, 18]], x: [0, 25, 5], y: [0, 20, 5], shade: { from: 0, to: 20 },
-    marks: [{ t: 0, y: 8, label: 'u', ...START }, { t: 20, y: 18, label: 'v = 18', ...END }],
+    marks: [{ t: 0, y: 8, label: 'u', ...START_BELOW }, { t: 20, y: 18, label: 'v = 18', ...END }],
     title: 'A velocity-time graph: a train whose initial velocity is not given',
     desc: 'A straight line sloping upwards to 18 metres per second at 20 seconds, with the area under it hatched. The starting velocity is labelled u, because the question does not give it.',
   }),
@@ -109,7 +111,7 @@ export const FIGURES = {
   }),
   'suvat-quadratic-car': () => velocityGraph({
     id: 'suvat-quadratic-car', points: [[0, 5], [4.3426, 18.0278]], x: [0, 5, 1], y: [0, 20, 4],
-    marks: [{ t: 0, y: 5, label: 'u = 5', ...START }, { t: 4.3426, y: 18.0278, label: 'v', ...END }],
+    marks: [{ t: 0, y: 5, label: 'u = 5', ...START_BELOW }, { t: 4.3426, y: 18.0278, label: 'v', ...END }],
     title: 'A velocity-time graph: a car with initial velocity 5 and acceleration 3',
     desc: 'A straight line sloping upwards from 5 metres per second at time 0, rising 3 metres per second every second, for a little over 4 seconds. The starting point is labelled u = 5 and the end point v.',
   }),
@@ -137,13 +139,13 @@ export const FIGURES = {
   'suvat-real-braking': () => motionGraph({
     kind: 'velocity-time', curve: (t) => 20 - 0.3 * t * t, domain: [0, 8], x: [0, 10, 2], y: [0, 24, 4],
     id: 'suvat-real-braking', title: 'A velocity-time graph that is a curve',
-    desc: 'A curve that starts at 20 metres per second and falls, getting steeper as time goes on, to just under 1 metre per second at 8 seconds. Because the gradient changes, the acceleration is not constant.',
+    desc: 'A curve that starts at 20 metres per second and falls, getting steeper as time goes on, to a little under 1 metre per second at 8 seconds. Because the gradient changes, the acceleration is not constant.',
   }),
   // ---- figures for questions: given values only ----
   'suvat-q-car-stopping': () => slowingSketch({
-    id: 'suvat-q-car-stopping', bodyLabel: 'car', velocity: 'u = 30 m s^-1', acceleration: 'a = -5 m s^-2',
+    id: 'suvat-q-car-stopping', bodyLabel: 'car', velocity: 'u = 30 m s^-1', acceleration: '5 m s^-2',
     title: 'A motion sketch of a car braking to a stop',
-    desc: 'A block labelled car, with a dashed arrow pointing forwards for its velocity, u = 30 metres per second, and a dashed arrow pointing backwards for its acceleration, a = minus 5 metres per second squared. The distance travelled while braking is the unknown.',
+    desc: 'A block labelled car, with a dashed arrow pointing forwards for its velocity, u = 30 metres per second, and a dashed arrow pointing backwards for its acceleration, 5 metres per second squared, and it slows the car. The distance travelled while braking is the unknown.',
   }),
   'suvat-q-van': () => slowingSketch({
     id: 'suvat-q-van', bodyLabel: 'van', velocity: 'u = 18 m s^-1', acceleration: 'a (slowing)',
@@ -152,8 +154,8 @@ export const FIGURES = {
   }),
   'suvat-q-toy-car': () => inclinedPlane({
     angle: 25,
-    forces: [{ label: 'u = 9', angle: 0, frame: 'slope', kind: 'motion' }, { label: 'a = -2', angle: 180, frame: 'slope', kind: 'motion' }],
+    forces: [{ label: 'u = 9', angle: 0, frame: 'slope', kind: 'motion' }, { label: '2 m s^-2', angle: 180, frame: 'slope', kind: 'motion' }],
     id: 'suvat-q-toy-car', title: 'A toy car pushed up a slope',
-    desc: 'A block on a slope that rises to the right. A dashed arrow points up the slope for the velocity, u = 9 metres per second, and a dashed arrow points down the slope for the acceleration, a = minus 2 metres per second squared. Up the slope is positive. Forces are not drawn.',
+    desc: 'A block on a slope that rises to the right. A dashed arrow points up the slope for the velocity, u = 9 metres per second, and a dashed arrow points down the slope for the acceleration, 2 metres per second squared. Up the slope is positive. The angle of the slope is not needed. Forces are not drawn.',
   }),
 };
