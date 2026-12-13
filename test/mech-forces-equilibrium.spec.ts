@@ -25,8 +25,8 @@ async function answer(page: Page, selector: string, typed: string) {
   return q;
 }
 
-// a 15 kg parcel (weight 147), forces 64, 90 and 15 along a line (-41), the girder (5880), a vector (-7i+7j)
-const WEIGHT = '.q[data-answers="147"]';
+// a 25 kg parcel (weight 245), forces 64, 90 and 15 along a line (-41), the girder (5880), a vector (-7i+7j)
+const WEIGHT = '.q[data-answers="245"]';
 const RESULTANT = '.q[data-answers="-41"]';
 const GIRDER = '.q[data-answers="5880"]';
 const THIRD_FORCE = '.q[data-answers="-7i+7j"]';
@@ -35,10 +35,10 @@ test.describe('the forces page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
   test('the right weight is marked right, and g = 10 gets its own message', async ({ page }) => {
-    const q = await answer(page, WEIGHT, '150');
+    const q = await answer(page, WEIGHT, '250');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('g');
-    await answer(page, WEIGHT, '147');
+    await answer(page, WEIGHT, '245');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -67,9 +67,9 @@ test.describe('the forces page marks answers as it promises', () => {
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Ana says:' });
-    await q.getByRole('button', { name: /They are not equal in size/ }).click();
-    await expect(q.locator('.q-feedback.oops')).toContainText('first law');
-    await q.getByRole('button', { name: /Both forces act on the laptop/ }).click();
+    await q.getByRole('button', { name: /The wall pushes back with less than 50 N/ }).click();
+    await expect(q.locator('.q-feedback.oops')).toContainText('always equal');
+    await q.getByRole('button', { name: /The two forces act on different bodies/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -96,7 +96,7 @@ test.describe('the forces page marks answers as it promises', () => {
 
 test.describe('the figures are drawn from their forces and fit the screen', () => {
   const FORCE_COUNTS: Record<string, number> = {
-    'two-pushes': 2, sledge: 2, 'bag-weight': 1, 'q-parcel-weight': 1, 'laptop-table': 2, lamp: 2, car: 4, 'q-box-dragged': 3, bucket: 2, cyclist: 4,
+    'two-pushes': 2, sledge: 2, 'bag-weight': 1, 'q-parcel-weight': 1, 'laptop-table': 2, lamp: 2, car: 4, 'q-mug-sliding': 2, bucket: 2, cyclist: 4,
     'crate-steady': 4, lift: 2, 'q-lantern': 2, 'q-sled': 4, 'two-directions': 4, 'q-weight-and-pull': 4, components: 3, 'model-smooth': 3, 'model-rough': 4,
   };
 
@@ -110,7 +110,7 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
       expect((await figure.locator('desc').textContent())?.length ?? 0, id).toBeGreaterThan(40);
     }
     // a question figure sits inside its question, after the question text
-    await expect(page.locator('.q', { hasText: 'sled of mass 14 kg' }).locator('.qtext + figure.qfig-lg svg')).toHaveCount(1);
+    await expect(page.locator('.q', { hasText: 'sled of mass 16 kg' }).locator('.qtext + figure.qfig-lg svg')).toHaveCount(1);
   });
 
   for (const width of [320, 390, 1280]) {

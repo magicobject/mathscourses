@@ -34,7 +34,7 @@ const asTyped = ([x, y]) => `${x}i${y < 0 ? '-' : '+'}${Math.abs(y)}j`;
 
 test('the helpers here are right: hand-worked values', () => {
   assert.equal(weightOf(4), 39.2);
-  assert.equal(weightOf(14), 137.2);
+  assert.equal(weightOf(16), 156.8);
   assert.equal(massOf(343), 35);
   assert.deepEqual(sumVectors([2, 9], [7, 3]), [9, 12]);
   assert.equal(magnitude([9, 12]), 15);
@@ -47,7 +47,7 @@ test('the helpers here are right: hand-worked values', () => {
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-', nbsp: ' ', rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);
-const plain = (text) => decode(text.replace(/\{m:([^{}]*)\}/g, '$1').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const plain = (text) => decode(text.replace(/\{m:([^{}]*)\}/g, '$1').replace(/<b>([ijX])<\/b>/g, '$1').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 const QUESTIONS = SOURCE.split(/(?=<div class="q")/).filter((block) => block.startsWith('<div class="q"')).map((raw) => {
   const block = raw.split(/<\/section>/)[0];
@@ -79,7 +79,7 @@ const EXPECTED = [
   { find: 'Solve 3x-18=0', key: () => 18 / 3, wrong: () => ({ '-6': -18 / 3, 18: 18 }) },
   { find: 'Write down -(-4i+9j)', key: () => reversed([-4, 9])[0], wrong: () => ({ '-4': -4 }) },
   // 1. the resultant force and weight
-  { find: 'weight of a parcel of mass 15 kg', key: () => weightOf(15), accuracy: 'exactly', wrong: () => ({ 150: 15 * 10, 1.53: rounded(15 / G, 2) }) },
+  { find: 'weight of a parcel of mass 25 kg', key: () => weightOf(25), accuracy: 'exactly', wrong: () => ({ 250: 25 * 10, 2.55: rounded(25 / G, 2) }) },
   { find: '64 N to the right, 90 N to the left and 15 N to the left', key: () => 64 - 90 - 15, wrong: () => ({ 41: Math.abs(64 - 90 - 15), '-11': 64 - 90 + 15 }) },
   { find: 'weight of 343 N', key: () => massOf(343), wrong: () => ({ 3361.4: weightOf(343), 34.3: 343 / 10 }) },
   { find: 'taken from the Earth to the Moon' },
@@ -87,7 +87,7 @@ const EXPECTED = [
   // 2. force diagrams
   { find: 'How many forces act on the ball', key: () => 1, wrong: () => ({ 2: 2, 0: 0 }) },
   { find: 'normal reaction R on the sack' },
-  { find: 'Which force is missing', figure: 'forces-equilibrium-q-box-dragged' },
+  { find: 'Which force is missing', figure: 'forces-equilibrium-q-mug-sliding' },
   { find: 'woman stands in a lift' },
   { find: 'hangs at rest from two light strings', key: () => 3, wrong: () => ({ 2: 2 }) },
   // 3. Newton's first law and equilibrium in a line
@@ -96,12 +96,12 @@ const EXPECTED = [
   { find: 'thrust of 640 N', key: () => 640 + 85, wrong: () => ({ 555: 640 - 85 }) },
   { find: 'sign of weight 36 N', key: () => 36 / 2, wrong: () => ({ 36: 36, 72: 2 * 36 }) },
   { find: 'parachutist falls at a constant speed' },
-  { find: 'puck slides across smooth ice' },
+  { find: 'space probe is far from any star' },
   // 4. two perpendicular directions
-  { find: 'sled of mass 14 kg', key: () => weightOf(14), accuracy: 'exactly', figure: 'forces-equilibrium-q-sled', wrong: () => ({ 48: 48, 185.2: weightOf(14) + 48 }) },
+  { find: 'sled of mass 16 kg', key: () => weightOf(16), accuracy: 3, figure: 'forces-equilibrium-q-sled', wrong: () => ({ 48: 48, 205: sigFigs(weightOf(16) + 48, 3) }) },
   { find: 'particle of mass 3.5 kg', key: () => weightOf(3.5), accuracy: 'exactly', figure: 'forces-equilibrium-q-weight-and-pull', wrong: () => ({ 14: 14, 0.357: rounded(3.5 / G, 3) }) },
-  { find: '17 N to the right, 9 N to the left, and P to the left', key: () => 17 - 9, wrong: () => ({ 26: 17 + 9, '-8': -(17 - 9) }) },
-  { find: '4 N to the right, 4 N to the left, 6 N up and 3 N down' },
+  { find: '23 N to the right, 12 N to the left, and P to the left', key: () => 23 - 12, wrong: () => ({ 35: 23 + 12, '-11': -(23 - 12) }) },
+  { find: 'only forces on a particle are 4 N to the right' },
   // 5. forces as vectors
   { find: 'Forces (9i+4j) N and (-2i-11j) N', key: () => reversed(sumVectors([9, 4], [-2, -11])), vector: true, wrong: () => ({ '7i-7j': asTyped(sumVectors([9, 4], [-2, -11])) }) },
   { find: '(6i+kj) N', key: () => -(-2 + 11), wrong: () => ({ 9: -2 + 11, '-11': -11 }) },
@@ -109,7 +109,7 @@ const EXPECTED = [
   { find: 'mass 7.5 kg', key: () => weightOf(7.5) - 8, accuracy: 'exactly', wrong: () => ({ 81.5: weightOf(7.5) + 8, 73.5: weightOf(7.5) }) },
   // 6. Newton's third law
   { find: 'vase stands on a shelf' },
-  { find: 'woman of mass 74 kg', key: () => weightOf(74), accuracy: 'exactly', wrong: () => ({ 74: 74, 7.55: rounded(74 / G, 2) }) },
+  { find: 'woman of mass 66 kg', key: () => weightOf(66), accuracy: 3, wrong: () => ({ 66: 66, 6.73: rounded(66 / G, 2) }) },
   { find: 'two forces of a Newton' },
   // flip it
   { find: 'Forces (3i+7j) N and (-11i+2j) N', key: () => reversed(sumVectors([3, 7], [-11, 2])), vector: true, wrong: () => ({ '-8i+9j': asTyped(sumVectors([3, 7], [-11, 2])) }) },
@@ -134,12 +134,14 @@ const EXPECTED = [
   { find: 'magnitude of the resultant of the other two forces', key: () => magnitude(sumVectors([3, -2], [4, 6])), accuracy: 3, marks: 3, wrong: () => ({ 65: 7 * 7 + 4 * 4, 7: 7 }) },
 ];
 
+/** The page spaces out + and - around bold i and j; the finds here are written without those spaces. */
+const tight = (text) => text.replace(/\s*([+-])\s*/g, '$1');
 const keyText = (value) => String(value);
 
 test('the page has exactly the questions this test knows, in order (a guard against a question being added or moved unchecked)', () => {
   assert.equal(QUESTIONS.length, EXPECTED.length, `the page has ${QUESTIONS.length} questions, this test lists ${EXPECTED.length}`);
   QUESTIONS.forEach((question, index) => {
-    assert.ok(question.text.includes(EXPECTED[index].find), `question ${index + 1} should contain "${EXPECTED[index].find}": ${question.text.slice(0, 80)}`);
+    assert.ok(tight(question.text).includes(tight(EXPECTED[index].find)), `question ${index + 1} should contain "${EXPECTED[index].find}": ${question.text.slice(0, 80)}`);
   });
   assert.ok(QUESTIONS.length >= 30, 'at least 30 questions');
 });
@@ -242,12 +244,13 @@ test('every arithmetic chain in a {m:...} on the page is right on both sides', (
 test('the vector sums on the page are right', () => {
   assert.deepEqual(sumVectors([4, -3], [-7, 5]), [-3, 2]);
   assert.deepEqual(reversed([-3, 2]), [3, -2]);
-  assert.ok(SOURCE.includes('{m:P=-(-3i+2j)=3i-2j}'));
+  assert.ok(SOURCE.includes('<b>X</b> = &minus;(&minus;3<b>i</b> + 2<b>j</b>) = 3<b>i</b> &minus; 2<b>j</b>'));
   assert.deepEqual(sumVectors([5, -2], [3, 7], [-8, -5]), [0, 0], 'a = 3 and b = -5 make the forces cancel');
   assert.deepEqual(sumVectors([8, 1], [-3, 6]), [5, 7]);
-  assert.ok(SOURCE.includes('{m:P=-5i-7j}'));
+  assert.ok(SOURCE.includes('X</b> = &minus;5<b>i</b> &minus; 7<b>j</b>'));
   assert.deepEqual(sumVectors([2, 9], [7, 3]), [9, 12]);
   assert.deepEqual(sumVectors([5, 2], [3, -6]), [8, -4]);
+  assert.deepEqual(sumVectors([2, 6], [-2, -1.1], [0, -weightOf(0.5)]), [0, 0], 'the 0.5 kg particle: s = -1.1');
   assert.deepEqual(sumVectors([3, -2], [4, 6], [-7, -4]), [0, 0], 'Question 2: a = 4 and b = -4 give equilibrium');
   assert.deepEqual(sumVectors([2, 5], [-7, 1], [5, -6]), [0, 0]);
   assert.deepEqual(sumVectors([6, -9], [2, -2], [-8, 11]), [0, 0], 'k = -9 and m = 2');
@@ -299,7 +302,7 @@ test('each figure draws the forces the page says, each starting on the body and 
     'laptop-table': [['W', 270], ['R', 90]],
     lamp: [['W', 270], ['T', 90]],
     car: [['W', 270], ['R', 90], ['thrust', 0], ['resistance', 180]],
-    'q-box-dragged': [['W', 270], ['R', 90], ['T', 0]],
+    'q-mug-sliding': [['W', 270], ['R', 90]],
     bucket: [['W', 270], ['T', 90]],
     cyclist: [['W', 270], ['R', 90], ['P', 0], ['38 N', 180]],
     'crate-steady': [['W', 270], ['R', 90], ['90 N', 0], ['F', 180]],
@@ -324,6 +327,12 @@ test('each figure draws the forces the page says, each starting on the body and 
   const drawn = forcesOf(FIGURES['forces-equilibrium-components']());
   assert.deepEqual(drawn.map(({ kind }) => kind), ['force', 'motion', 'motion']);
   assert.ok(Math.abs(drawn[0].angle - (Math.atan2(4, 3) * 180) / Math.PI) < 0.01);
+  // the dashed arrows are drawn to scale: the solid arrow is 5 long, so 3i is 3/5 and 4j is 4/5 of it
+  const figureSource = readFileSync(join(import.meta.dirname, '..', 'src', 'book', 'mech', 'figures', 'forces-equilibrium.mjs'), 'utf8');
+  const lengths = /\['3i', RIGHT, ([\d.]+), 'motion'\], \['4j', UP, ([\d.]+), 'motion'\]/.exec(figureSource);
+  assert.ok(lengths, 'the dashed component arrows have lengths');
+  assert.equal(Number(lengths[1]), 3 / 5);
+  assert.equal(Number(lengths[2]), 4 / 5);
   // a weight is always straight down, a normal reaction and a tension straight up
   for (const [id, build] of Object.entries(FIGURES)) {
     for (const force of forcesOf(build())) {
@@ -349,7 +358,7 @@ test('the numbers in a figure are the numbers on the page, and a question figure
   assert.match(figureText('forces-equilibrium-q-weight-and-pull'), /14 N/);
   assert.match(QUESTIONS.find((q) => q.figure === 'forces-equilibrium-q-weight-and-pull').text, /14 N/);
   assert.match(figureText('forces-equilibrium-q-lantern'), /7 kg/);
-  assert.match(figureText('forces-equilibrium-q-parcel-weight'), /15 kg/);
+  assert.match(figureText('forces-equilibrium-q-parcel-weight'), /25 kg/);
   // the worked-example figures show the numbers in their worked examples
   assert.match(figureText('forces-equilibrium-crate-steady'), /20 kg/);
   assert.match(figureText('forces-equilibrium-lift'), /250 kg/);

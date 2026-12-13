@@ -44,8 +44,8 @@ export const FIGURES = {
   }),
   'forces-equilibrium-q-parcel-weight': () => diagram('q-parcel-weight', {
     title: 'A parcel and its weight',
-    desc: 'A block labelled 15 kilograms with one arrow pointing straight down from it, labelled W for its weight.',
-    bodyLabel: '15 kg',
+    desc: 'A block labelled 25 kilograms with one arrow pointing straight down from it, labelled W for its weight.',
+    bodyLabel: '25 kg',
     forces: [['W', DOWN]],
   }),
   // Lesson 2: force diagrams
@@ -67,11 +67,11 @@ export const FIGURES = {
     bodyLabel: 'car',
     forces: [['W', DOWN], ['R', UP], ['thrust', RIGHT], ['resistance', LEFT]],
   }),
-  'forces-equilibrium-q-box-dragged': () => diagram('q-box-dragged', {
-    title: 'A box dragged along the floor, with one force missing',
-    desc: 'A block labelled box, dragged to the right by a horizontal rope. Three arrows are drawn: W pointing down, R pointing up and T pointing to the right.',
-    bodyLabel: 'box',
-    forces: [['W', DOWN], ['R', UP], ['T', RIGHT]],
+  'forces-equilibrium-q-mug-sliding': () => diagram('q-mug-sliding', {
+    title: 'A mug sliding to the left on a rough table, with one force missing',
+    desc: 'A block labelled mug, sliding to the left. Two arrows are drawn: W pointing down and R pointing up.',
+    bodyLabel: 'mug',
+    forces: [['W', DOWN], ['R', UP]],
   }),
   // Lesson 3: Newton's first law
   'forces-equilibrium-bucket': () => diagram('bucket', {
@@ -94,7 +94,7 @@ export const FIGURES = {
   }),
   'forces-equilibrium-lift': () => diagram('lift', {
     title: 'A lift hanging from its cable',
-    desc: 'A block labelled lift, 250 kilograms. An arrow labelled T points straight up along the cable and an arrow labelled W points straight down.',
+    desc: 'A block labelled 250 kilograms. An arrow labelled T points straight up along the cable and an arrow labelled W points straight down.',
     bodyLabel: '250 kg',
     forces: [['W', DOWN], ['T', UP]],
   }),
@@ -106,8 +106,8 @@ export const FIGURES = {
   }),
   'forces-equilibrium-q-sled': () => diagram('q-sled', {
     title: 'A sled pulled along the snow at constant velocity',
-    desc: 'A block labelled 14 kilograms. A force of 48 newtons points to the right along the rope. An arrow labelled F points to the left. Arrows labelled W and R point down and up.',
-    bodyLabel: '14 kg',
+    desc: 'A block labelled 16 kilograms. A force of 48 newtons points to the right along the rope. An arrow labelled F points to the left. Arrows labelled W and R point down and up.',
+    bodyLabel: '16 kg',
     forces: [['W', DOWN], ['R', UP], ['48 N', RIGHT], ['F', LEFT]],
   }),
   // Lesson 4: two perpendicular directions
@@ -116,7 +116,7 @@ export const FIGURES = {
     desc: 'A particle drawn as a dot. A force of 8 newtons points to the right and a force labelled P points to the left. A force of 6 newtons points up and a force labelled Q points down.',
     body: 'particle',
     bodyLabel: 'particle',
-    forces: [['8 N', RIGHT], ['P', LEFT], ['6 N', UP], ['Q', DOWN]],
+    forces: [['8 N', RIGHT, 1], ['P', LEFT, 1], ['6 N', UP, 0.75], ['Q', DOWN, 0.75]],
   }),
   'forces-equilibrium-q-weight-and-pull': () => diagram('q-weight-and-pull', {
     title: 'A particle held in equilibrium by four forces',
@@ -131,7 +131,7 @@ export const FIGURES = {
     desc: 'A particle drawn as a dot. A solid arrow labelled 3i + 4j points up and to the right. A dashed arrow labelled 3i points to the right and a dashed arrow labelled 4j points straight up. A square mark shows that the two dashed arrows are at right angles.',
     body: 'particle',
     bodyLabel: 'particle',
-    forces: [['3i + 4j', 53.13], ['3i', RIGHT, 0.8, 'motion'], ['4j', UP, 1, 'motion']],
+    forces: [['3i + 4j', 53.13], ['3i', RIGHT, 0.6, 'motion'], ['4j', UP, 0.8, 'motion']],
     marks: [{ from: RIGHT, to: UP, label: '', right: true }],
   }),
   // Modelling assumptions
