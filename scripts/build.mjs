@@ -285,6 +285,7 @@ await import('./build-further.mjs');
 await import('./build-stats.mjs');
 await import('./build-ks2.mjs');
 await import('./build-ks3.mjs');
+await import('./build-starters.mjs');
 
 // The list of pages that have the feedback form, for the Worker (bundled into it, never served).
 writeFeedbackPageList(root);

@@ -86,7 +86,9 @@ test('the helper tells the course from a real book', () => {
 
 test('no built page says "book" where it means the course', { skip: needsBuild }, () => {
   const hits = [];
-  for (const path of filesUnder(PUBLIC, '.html')) {
+  // The lesson starters (public/starters/, docs/starters.md) are stories about real books (Euclid's Elements, the Domesday
+  // Book, Liber Abaci) and never refer to a course, so their "book" is always a real book. Every other page is scanned.
+  for (const path of filesUnder(PUBLIC, '.html').filter((file) => !shown(file).startsWith('public/starters/'))) {
     for (const piece of readableTextOf(readFileSync(path, 'utf8'))) {
       for (const around of courseUsesOfBook(piece)) hits.push(`${shown(path)}: ...${around}...`);
     }
