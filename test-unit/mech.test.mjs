@@ -77,10 +77,20 @@ test('the hub is the one non-topic page, and every page file in the book folder 
   assert.doesNotThrow(() => checkEveryPageHasATopic(pageIds, TOPICS.map((t) => t.id), hubIds, MECH));
 });
 
-test('the book is not linked from anywhere and not in the sitemap yet (links come last)', () => {
-  for (const file of ['public/sitemap.xml', 'src/pages/index.html', 'src/pages/courses/index.html', 'src/pages/courses/a-level/index.html', 'src/pages.config.mjs']) {
-    assert.doesNotMatch(readFileSync(join(root, file), 'utf8'), /a-level-mechanics/, file);
+test('the book is linked from the Courses page, the home page and the A-level Pure home page, and its home page is in the sitemap', () => {
+  const links = {
+    'src/pages/index.html': 'courses/a-level-mechanics/',
+    'src/pages/courses/index.html': 'a-level-mechanics/',
+    'src/pages/courses/a-level/index.html': '../a-level-mechanics/',
+  };
+  for (const [file, href] of Object.entries(links)) {
+    const html = readFileSync(join(root, file), 'utf8');
+    assert.equal(html.split(`href="${href}"`).length - 1, 1, `${file} links to the Mechanics home page exactly once`);
   }
+  const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
+  assert.ok(sitemap.includes('<loc>https://mathscourses.uk/courses/a-level-mechanics/</loc>'), 'the sitemap lists the Mechanics home page');
+  assert.doesNotMatch(sitemap, /a-level-mechanics\/[^<]*(key|audio-review)/, 'no teacher answer key in the sitemap');
+  assert.equal(readFileSync(join(root, 'src/pages.config.mjs'), 'utf8').includes('a-level-mechanics'), false, 'the page list for the feedback form still does not know the book (its pages have no feedback form)');
 });
 
 // ---------- the per-topic files that let topics be written in parallel ----------

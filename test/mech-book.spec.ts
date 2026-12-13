@@ -5,9 +5,9 @@ import { test, expect } from './support/fixtures';
 import { ALL_PAGES } from './support/pages';
 import { MECH_BOOK_PATH, MECH_PAGES, MECH_TOPICS, MECH_TOPIC_DATA } from './support/mech-pages';
 
-// The A-level Mechanics book (docs/alevel-mechanics-plan.md). In phase 1 (the skeleton) its hub lists every topic as coming soon, and the book is NOT
-// linked from any other page and NOT in the sitemap: the links come last. Its pages are indexable like the other books'
-// (the hub has no noindex), its teacher answer keys are noindex, and nothing is sent anywhere.
+// The A-level Mechanics book (docs/alevel-mechanics-plan.md). It is linked in (phase 3) the way the Statistics book is: from the Courses page, the
+// home page's course list and the A-level Pure home page, and its home page is in the sitemap. Its pages are indexable like the other books'
+// (no noindex, no title that says preview or pilot), its teacher answer keys are noindex and out of the sitemap, and nothing is sent anywhere.
 const PUBLIC = join(__dirname, '..', 'public');
 const BOOK_FOLDER = join(PUBLIC, 'courses', 'a-level-mechanics');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -17,15 +17,26 @@ async function violations(page: import('@playwright/test').Page) {
   return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`);
 }
 
-test.describe('the Mechanics book is not linked yet, is indexable, and its answer keys stay noindex', () => {
-  test('no other page links to it, and the sitemap does not list it', async ({ page }) => {
+test.describe('the Mechanics book is linked in, is indexable, and its answer keys stay noindex', () => {
+  test('only the Courses page, the home page and the A-level Pure home page link to it, and the sitemap lists its home page', async ({ page }) => {
     const toBook = 'a[href*="a-level-mechanics"]';
-    const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/a-level-statistics/', '/courses/further-pure/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
-    for (const path of [...ALL_PAGES.map((p) => p.path), ...otherHubs]) {
+    const linkingPaths = ['/index.html', '/courses/', '/courses/a-level/'];
+    const otherHubs = ['/courses/gcse/', '/courses/a-level-statistics/', '/courses/further-pure/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
+    for (const path of [...ALL_PAGES.map((p) => p.path), ...linkingPaths, ...otherHubs]) {
       await page.goto(path);
-      await expect(page.locator(toBook), `${path} links to the Mechanics book`).toHaveCount(0);
+      const mustLink = linkingPaths.includes(path);
+      const links = page.locator(toBook + ':not(header a):not(footer a)');
+      if (mustLink) {
+        await expect(links, `${path} links to the Mechanics home page once`).toHaveCount(1);
+        await expect(links).toHaveAttribute('href', /a-level-mechanics\/$/);
+        await expect(links).toBeVisible();
+      } else {
+        await expect(page.locator(toBook), `${path} links to the Mechanics book`).toHaveCount(0);
+      }
     }
-    expect(readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8')).not.toContain('a-level-mechanics');
+    const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
+    expect(sitemap).toContain('<loc>https://mathscourses.uk/courses/a-level-mechanics/</loc>');
+    expect(sitemap, 'no teacher answer key in the sitemap').not.toMatch(/a-level-mechanics\/[^<]*(key|audio-review)/);
     expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);
   });
 
