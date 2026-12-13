@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/forces-equilibrium.mjs';
+import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'forces-equilibrium.html');
 const SOURCE = readFileSync(PAGE, 'utf8');
@@ -79,9 +80,9 @@ const EXPECTED = [
   { find: 'Solve 3x-18=0', key: () => 18 / 3, wrong: () => ({ '-6': -18 / 3, 18: 18 }) },
   { find: 'Write down -(-4i+9j)', key: () => reversed([-4, 9])[0], wrong: () => ({ '-4': -4 }) },
   // 1. the resultant force and weight
-  { find: 'weight of a parcel of mass 25 kg', key: () => weightOf(25), accuracy: 'exactly', wrong: () => ({ 250: 25 * 10, 2.55: rounded(25 / G, 2) }) },
+  { find: 'weight of a parcel of mass 25 kg', key: () => weightOf(25), accuracy: 3, wrong: () => ({ 250: 25 * 10, 2.55: rounded(25 / G, 2) }) },
   { find: '64 N to the right, 90 N to the left and 15 N to the left', key: () => 64 - 90 - 15, wrong: () => ({ 41: Math.abs(64 - 90 - 15), '-11': 64 - 90 + 15 }) },
-  { find: 'weight of 343 N', key: () => massOf(343), wrong: () => ({ 3361.4: weightOf(343), 34.3: 343 / 10 }) },
+  { find: 'weight of 343 N', key: () => massOf(343), accuracy: 3, wrong: () => ({ 3361.4: weightOf(343), 34.3: 343 / 10 }) },
   { find: 'taken from the Earth to the Moon' },
   { find: '10 N and 6 N' },
   // 2. force diagrams
@@ -91,29 +92,29 @@ const EXPECTED = [
   { find: 'woman stands in a lift' },
   { find: 'hangs at rest from two light strings', key: () => 3, wrong: () => ({ 2: 2 }) },
   // 3. Newton's first law and equilibrium in a line
-  { find: 'lantern of mass 7 kg', key: () => weightOf(7), accuracy: 'exactly', figure: 'forces-equilibrium-q-lantern', wrong: () => ({ 70: 7 * 10, 0.714: rounded(7 / G, 3) }) },
-  { find: 'box of mass 10 kg rests on the ground', key: () => weightOf(10) - 40, accuracy: 'exactly', wrong: () => ({ 138: weightOf(10) + 40, 98: weightOf(10) }) },
+  { find: 'lantern of mass 7 kg', key: () => weightOf(7), accuracy: 3, figure: 'forces-equilibrium-q-lantern', wrong: () => ({ 70: 7 * 10, 0.714: rounded(7 / G, 3) }) },
+  { find: 'box of mass 10 kg rests on the ground', key: () => weightOf(10) - 40, accuracy: 3, wrong: () => ({ 138: weightOf(10) + 40, 98: weightOf(10) }) },
   { find: 'thrust of 640 N', key: () => 640 + 85, wrong: () => ({ 555: 640 - 85 }) },
   { find: 'sign of weight 36 N', key: () => 36 / 2, wrong: () => ({ 36: 36, 72: 2 * 36 }) },
   { find: 'parachutist falls at a constant speed' },
   { find: 'space probe is far from any star' },
   // 4. two perpendicular directions
   { find: 'sled of mass 16 kg', key: () => weightOf(16), accuracy: 3, figure: 'forces-equilibrium-q-sled', wrong: () => ({ 48: 48, 205: sigFigs(weightOf(16) + 48, 3) }) },
-  { find: 'particle of mass 3.5 kg', key: () => weightOf(3.5), accuracy: 'exactly', figure: 'forces-equilibrium-q-weight-and-pull', wrong: () => ({ 14: 14, 0.357: rounded(3.5 / G, 3) }) },
+  { find: 'particle of mass 3.5 kg', key: () => weightOf(3.5), accuracy: 3, figure: 'forces-equilibrium-q-weight-and-pull', wrong: () => ({ 14: 14, 0.357: rounded(3.5 / G, 3) }) },
   { find: '23 N to the right, 12 N to the left, and P to the left', key: () => 23 - 12, wrong: () => ({ 35: 23 + 12, '-11': -(23 - 12) }) },
   { find: 'only forces on a particle are 4 N to the right' },
   // 5. forces as vectors
   { find: 'Forces (9i+4j) N and (-2i-11j) N', key: () => reversed(sumVectors([9, 4], [-2, -11])), vector: true, wrong: () => ({ '7i-7j': asTyped(sumVectors([9, 4], [-2, -11])) }) },
   { find: '(6i+kj) N', key: () => -(-2 + 11), wrong: () => ({ 9: -2 + 11, '-11': -11 }) },
   { find: 'magnitude of the resultant force, in newtons', key: () => magnitude(sumVectors([11, -3], [4, -5])), wrong: () => ({ 23: 15 + 8, 7: 15 - 8 }) },
-  { find: 'mass 7.5 kg', key: () => weightOf(7.5) - 8, accuracy: 'exactly', wrong: () => ({ 81.5: weightOf(7.5) + 8, 73.5: weightOf(7.5) }) },
+  { find: 'mass 7.5 kg', key: () => weightOf(7.5) - 8, accuracy: 3, wrong: () => ({ 81.5: weightOf(7.5) + 8, 73.5: weightOf(7.5) }) },
   // 6. Newton's third law
   { find: 'vase stands on a shelf' },
   { find: 'woman of mass 66 kg', key: () => weightOf(66), accuracy: 3, wrong: () => ({ 66: 66, 6.73: rounded(66 / G, 2) }) },
   { find: 'two forces of a Newton' },
   // flip it
   { find: 'Forces (3i+7j) N and (-11i+2j) N', key: () => reversed(sumVectors([3, 7], [-11, 2])), vector: true, wrong: () => ({ '-8i+9j': asTyped(sumVectors([3, 7], [-11, 2])) }) },
-  { find: 'tension in the rope is 686 N', key: () => massOf(686), wrong: () => ({ 6722.8: weightOf(686), 68.6: 686 / 10 }) },
+  { find: 'tension in the rope is 686 N', key: () => massOf(686), accuracy: 3, wrong: () => ({ 6722.8: weightOf(686), 68.6: 686 / 10 }) },
   { find: 'driving force is 65 N', key: () => 65 / 4, accuracy: 'exactly', wrong: () => ({ 21.67: rounded(65 / 3, 2), 48.75: 3 * (65 / 4) }) },
   // spot the mistake
   { find: 'Ana says' },
@@ -126,9 +127,9 @@ const EXPECTED = [
   { find: 'tension T in the chain is correct' },
   // exam style
   { find: 'Describe the forces on the girder', type: 'show', marks: 2 },
-  { find: 'tension in the cable while the girder is being raised', key: () => weightOf(600), marks: 2, wrong: () => ({ 600: 600 }) },
+  { find: 'tension in the cable while the girder is being raised', key: () => weightOf(600), accuracy: 3, marks: 2, wrong: () => ({ 600: 600 }) },
   { find: 'Explain why the tension', type: 'show', marks: 2 },
-  { find: 'crate of mass 150 kg', key: () => weightOf(600 + 150), marks: 2, wrong: () => ({ 1470: weightOf(150), 5880: weightOf(600) }) },
+  { find: 'crate of mass 150 kg', key: () => weightOf(600 + 150), accuracy: 3, marks: 2, wrong: () => ({ 1470: weightOf(150), 5880: weightOf(600) }) },
   { find: 'Find a.', key: () => -(3 - 7), marks: 2, wrong: () => ({ '-4': 3 - 7, 10: 3 + 7 }) },
   { find: 'Find b.', key: () => -(-2 + 6), marks: 2, wrong: () => ({ 4: -2 + 6, '-8': -2 - 6 }) },
   { find: 'magnitude of the resultant of the other two forces', key: () => magnitude(sumVectors([3, -2], [4, 6])), accuracy: 3, marks: 3, wrong: () => ({ 65: 7 * 7 + 4 * 4, 7: 7 }) },
@@ -174,7 +175,7 @@ test('every typed answer key is the answer worked out here, to the accuracy the 
       assert.match(question.text, new RegExp(`to ${accuracy} significant figures`), `question ${index + 1} states ${accuracy} significant figures`);
       const rightlyRounded = sigFigs(truth, accuracy);
       if (rightlyRounded !== Number(question.answers)) problems.push(`question ${index + 1}: key ${question.answers} but ${truth} to ${accuracy} significant figures is ${rightlyRounded}`);
-      assert.equal(question.answers, rightlyRounded.toPrecision(accuracy), `question ${index + 1}: the key is written to exactly ${accuracy} significant figures`);
+      assert.equal(question.answers, String(Number(rightlyRounded.toPrecision(accuracy))), `question ${index + 1}: the key is the answer to ${accuracy} significant figures, written without a trailing zero`);
       const step = 10 ** (Math.floor(Math.log10(Math.abs(truth))) - accuracy + 1);
       const fromBoundary = Math.abs(((Math.abs(truth) / step) % 1) - 0.5) * step;
       assert.ok(fromBoundary > 1e-6, `question ${index + 1}: ${truth} is within 1e-6 of a rounding boundary`);
@@ -305,17 +306,17 @@ test('each figure draws the forces the page says, each starting on the body and 
     'q-mug-sliding': [['W', 270], ['R', 90], ['v', 180]],
     bucket: [['W', 270], ['T', 90]],
     cyclist: [['W', 270], ['R', 90], ['P', 0], ['38 N', 180]],
-    'crate-steady': [['W', 270], ['R', 90], ['90 N', 0], ['F', 180]],
+    'crate-steady': [['W', 270], ['R', 90], ['90 N', 0], ['D', 180]],
     lift: [['W', 270], ['T', 90]],
     'q-lantern': [['W', 270], ['T', 90]],
-    'q-sled': [['W', 270], ['R', 90], ['48 N', 0], ['F', 180]],
+    'q-sled': [['W', 270], ['R', 90], ['48 N', 0], ['D', 180]],
     'two-directions': [['8 N', 0], ['P', 180], ['6 N', 90], ['Q', 270]],
     'q-weight-and-pull': [['14 N', 0], ['P', 180], ['Q', 90], ['W', 270]],
     components: [['3i + 4j', 53.13], ['3i', 0], ['4j', 90]],
     'block-pressed': [['R', 90], ['W', 270], ['20 N', 270]],
     'two-rights': [['9 N', 0], ['4 N', 0], ['P', 180], ['R', 90], ['5 N', 90], ['W', 270]],
     'model-smooth': [['W', 270], ['R', 90], ['15 N', 0]],
-    'model-rough': [['W', 270], ['R', 90], ['15 N', 0], ['F', 180]],
+    'model-rough': [['W', 270], ['R', 90], ['15 N', 0], ['D', 180]],
   };
   assert.deepEqual(Object.keys(expected).map((name) => `forces-equilibrium-${name}`).sort(), Object.keys(FIGURES).sort());
   for (const [name, forces] of Object.entries(expected)) {
@@ -378,4 +379,8 @@ test('the page keeps the mechanics conventions: modelling section, g = 9.8, no "
   assert.doesNotMatch(SOURCE, /\bjust\b|\bsimply\b|\bobviously\b|\bclearly\b|\beasy\b|\beasily\b/i);
   assert.match(SOURCE, /<section class="flip-section">/);
   assert.doesNotMatch(SOURCE, /@|https?:\/\//, 'no email address and no external link');
+});
+
+test('the page follows the book-wide accuracy convention (plan section 7a)', () => {
+  assertAccuracyConvention(SOURCE);
 });

@@ -19,7 +19,7 @@ export const FIGURES = {
   'units-modelling-ball-in-flight': () => forceDiagram({
     body: 'particle',
     bodyLabel: 'ball',
-    forces: [{ label: 'W', angle: 270 }, { label: 'v', angle: 50, kind: 'motion', length: 1.1 }],
+    forces: [{ label: 'W', angle: 270 }, { label: 'v', angle: 50, kind: 'velocity', length: 1.1 }],
     id: 'units-modelling-ball-in-flight',
     title: 'A ball in flight, drawn as a dot with only its weight acting',
     desc: 'A filled dot labelled ball. A solid arrow labelled W points straight down from the dot. A dashed arrow labelled v points up and to the right from the dot, to show the way the ball is moving. There is no other force arrow.',
@@ -35,7 +35,7 @@ export const FIGURES = {
     proportional: true,
     id: 'units-modelling-light-string',
     title: 'Two particles joined by a light inextensible string over a smooth pulley',
-    desc: 'A pulley fixed to a support, with a string over it. Particle A hangs on the left and particle B on the right. Each particle has an arrow labelled T pointing up along the string and an arrow pointing down, labelled W with a small A or B, for that particle\u2019s own weight. The arrows are drawn in proportion to the forces: T is longer than W_A and shorter than W_B. A dashed arrow labelled a shows A moving up and B moving down.',
+    desc: 'A pulley fixed to a support, with a string over it. Particle A hangs on the left and particle B on the right. Each particle has an arrow labelled T pointing up along the string and an arrow pointing down, labelled W with a small A or B, for that particle\u2019s own weight. The arrows are drawn in proportion to the forces: T is longer than W_A and shorter than W_B. A dotted arrow with a double head, labelled a, shows the acceleration of each: A\u2019s points up and B\u2019s points down.',
   }),
 
   // ---- lesson 5: the same slope, smooth and then rough ----
