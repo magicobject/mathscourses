@@ -1,0 +1,912 @@
+<main class="book strand-me-statics" data-calc="scientific" data-book-page="topic" data-topic="moments">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Statics &middot; Part 2</span>
+      <h1>Moments and rigid bodies</h1>
+      <p class="lead">A seesaw stays level when a heavy child sits close to the middle and a light child sits far out. A plank over a stream carries you safely until you step too far past the bank, and then it tips. In both cases forces are making the body turn as well as pushing it. This page shows how to measure that turning effect, called a moment, and how to use it to find the forces on beams, rods and ladders that stay still.</p>
+      <p class="where-use"><b>Where you will use this:</b> in any problem about a beam, a plank, a bridge or a ladder, and later in your Mechanics papers wherever a body is large enough that the place where a force acts matters.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Moments and rigid bodies</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on <a href="resolving-forces.html">Resolving forces</a>, for splitting a force into a horizontal part and a vertical part with sine and cosine, and on <a href="forces-equilibrium.html">Forces and equilibrium</a>, for force diagrams and weight. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-moment-of-a-force">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Moments are part of the Department for Education&rsquo;s AS and A-level Mathematics subject content. Boards differ in how far they go: some include ladders and forces that are not at right angles to a rod, and some do not. Lessons 1 to 4 are needed everywhere. Lesson 5 is the part to check, so look at your board&rsquo;s specification before you rely on it.</p>
+    <p><b>Which way is positive?</b> Before you add moments, say which turning direction is positive. On this page clockwise is positive unless a question says otherwise. For forces, up is positive.</p>
+    <p><b>Accuracy and units.</b> Take {m:g=9.8} metres per second squared unless a question says otherwise. Every question that asks for a number says how accurately to give it. &ldquo;Exactly&rdquo; is used when the numbers in the question are exact and {m:g} is not needed. Any answer that uses {m:g=9.8} is asked to 3 significant figures, because {m:g=9.8} is itself rounded. Forces are in newtons, distances in metres, and moments in newton metres (N m). Type the number only, with no units.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">A force of 26 N acts at 30&deg; above the horizontal. Find its vertical component, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The angle is from the horizontal, so the vertical component is opposite the angle.</li><li>Opposite the angle means sine.</li></ol>
+      <ul class="wrong">
+        <li data-if="22.5">That is {m:26*cos(30deg)}, the horizontal component. The vertical component is opposite the angle, so it uses sine.</li>
+      </ul>
+      <div class="solution"><p>{m:26*sin(30deg)=26*0.5=13}. The vertical component is 13 N.</p></div>
+    </div>
+    <div class="q" data-answers="58.8" data-mode="value">
+      <p class="qtext">Find the weight of a mass of 6 kg, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Weight is mass times {m:g}.</li><li>Use {m:g=9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="60">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+      </ul>
+      <div class="solution"><p>{m:6*9.8=58.8}. The weight is 58.8 N.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Solve {m:4x=3*5+9}, giving {m:x} exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out the right-hand side first.</li><li>{m:x} is multiplied by 4, so divide both sides by 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is the right-hand side, {m:3*5+9}. {m:x} is multiplied by 4, so divide both sides by 4 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:4x=15+9=24}, so {m:x=frac(24, 4)=6}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A right-angled triangle has a hypotenuse of 5 m and an angle of 60&deg;. Find the length of the side next to the 60&deg; angle, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The side next to the angle uses cosine.</li><li>{m:"next to"="hypotenuse"*cos(theta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.33">That is {m:5*sin(60deg)}, the side opposite the angle. The side next to the angle uses cosine.</li>
+      </ul>
+      <div class="solution"><p>{m:5*cos(60deg)=5*0.5=2.5}. The side is 2.5 m long.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Solve {m:3(x-2)=2x+1}, giving {m:x} exactly. Type the number only.</p>
+      <ol class="ladder"><li>Multiply out the bracket first.</li><li>{m:3x-6=2x+1}. Collect the {m:x} terms on one side.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the answer to {m:3x-2=2x+1}, which only multiplies the first term of the bracket. Multiply both terms by 3.</li>
+      </ul>
+      <div class="solution"><p>{m:3x-6=2x+1}, so {m:x=7}. Check: {m:3*(7-2)=15} and {m:2*7+1=15}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The moment of a force</h2>
+    <p><b>The idea.</b> A force can make a body turn as well as move it. A door turns about its hinges, and a spanner turns a nut. How much turning a force causes is its <em>moment</em>. Push a door close to its hinges and it is hard to move. Push it at the handle, far from the hinges, and it swings with little effort. The same force has a bigger moment when it acts further from the point the body turns about.</p>
+    <p><b>An example first.</b> A 20 N push acts at right angles to a spanner, 0.3 m from the nut. Its moment about the nut is {m:20*0.3=6} newton metres.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the moment of a force about a point O</p>
+      <ul class="tick">
+        <li>The moment is the force times the <b>perpendicular distance</b> from O to the line along which the force acts: {m:"moment"="force"*"distance"}. It is measured in newton metres, written N m.</li>
+        <li>A moment turns the body clockwise or anticlockwise. Say which, or give it a sign.</li>
+        <li>A force whose line of action passes through O has distance 0, so its moment about O is 0.</li>
+        <li>A force at right angles to a rod, acting a distance {m:d} along the rod from O, has moment {m:"force"*d}.</li>
+      </ul>
+    </div>
+    <p><b>Why it works.</b> A longer spanner turns a nut with less effort, so the distance must count as well as the force. Why it is the perpendicular distance, and not any distance, is explained at the end (&ldquo;Why it works&rdquo;).</p>
+    <p>A <em>light</em> rod has no weight to count. The pictures show a rod as a bar, a pivot as a triangle and a force as an arrow, and a dimension line shows each distance.</p>
+    <div class="worked">
+      <h3>Worked example: one force on a rod</h3>
+      <p>A light rod is pivoted at C. A force of 15 N acts downwards at right angles to the rod, 0.8 m to the right of C. Find the moment of the force about C, and say which way it turns the rod.</p>
+      <figure class="figure-lg">{fig:moments-spanner}<figcaption>The rod, with the pivot C and the 15 N force. The dimension line shows the distance from C to the force.</figcaption></figure>
+      <ol class="steps"><li>The force is at right angles to the rod, so the perpendicular distance is the distance along the rod: 0.8 m.</li><li>The moment is {m:15*0.8=12} N m.</li><li>The force pushes down on the right of the pivot, so it turns the rod clockwise.</li></ol>
+      <p>The moment about C is 12 N m clockwise.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three forces, one resultant moment</h3>
+      <p>A light rod AB is 3 m long and pivoted at C, 1 m from A. Forces of 24 N, 6 N and 10 N act downwards at A, at the middle of the rod and at B. Taking clockwise as positive, find the resultant moment about C.</p>
+      <figure class="figure-lg">{fig:moments-three-forces}<figcaption>The rod AB with the pivot C. A is the left end and B the right end. The dimension lines show the distances from C.</figcaption></figure>
+      <ol class="steps"><li>The 24 N force is 1 m to the left of C, so it turns the rod anticlockwise: {m:24*1=24}, which is {m:-24} with clockwise positive.</li><li>The 6 N force is {m:1.5-1=0.5} m to the right of C, so it is clockwise: {m:6*0.5=3}.</li><li>The 10 N force is {m:3-1=2} m to the right of C, so it is clockwise: {m:10*2=20}.</li><li>Add the three moments: {m:-24+3+20=-1}.</li></ol>
+      <p>The resultant moment is &minus;1 N m, which means 1 N m anticlockwise. The rod would start to turn anticlockwise.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A force of 40 N acts at right angles to a rod, 0.35 m from a pivot. Find its moment about the pivot, in newton metres.</p>
+      <ol class="steps"><li>The moment is force times perpendicular distance: {m:40*0.35=} <span class="blank" data-answers="14">___</span> newton metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:40*0.35=14}. The moment is 14 N m.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A light rod AB is 3 m long and pivoted at C, 0.5 m from A. A force of 18 N acts downwards at A and a force of 7 N acts downwards at B. Taking clockwise as positive, find the resultant moment about C.</p>
+      <ol class="steps"><li>The 18 N force is 0.5 m to the left, so it is anticlockwise, with size {m:18*0.5=} <span class="blank" data-answers="9">___</span> newton metres.</li><li>The 7 N force is {m:3-0.5=2.5} m to the right, so it is clockwise, with size {m:7*2.5=} <span class="blank" data-answers="17.5">___</span> newton metres.</li><li>The resultant moment is {m:17.5-9=} <span class="blank" data-answers="8.5">___</span> newton metres, clockwise.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:18*0.5=9}, {m:7*2.5=17.5} and {m:17.5-9=8.5}. The positive sign means the rod would turn clockwise.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the moment of a force</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A force of 30 N acts at right angles to a rod, 0.4 m from a pivot. Find its moment about the pivot, in newton metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The moment is force times perpendicular distance.</li><li>Multiply 30 by 0.4.</li></ol>
+      <ul class="wrong">
+        <li data-if="75">That is {m:frac(30, 0.4)}. A moment is the force <em>times</em> the distance, not divided by it.</li>
+      </ul>
+      <div class="solution"><p>{m:30*0.4=12}. The moment is 12 N m.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Each force below acts at right angles to a rod, at the distance from the pivot shown. Which has the biggest moment about the pivot?</p>
+      <ul class="options">
+        <li data-correct>A force of 10 N at 0.9 m</li>
+        <li data-why="This moment is 18 &times; 0.4 = 7.2 N m, which is less than 10 &times; 0.9 = 9 N m. The biggest force does not always give the biggest moment, because the distance counts as well.">A force of 18 N at 0.4 m</li>
+        <li data-why="This moment is 25 &times; 0.3 = 7.5 N m, which is less than 10 &times; 0.9 = 9 N m. Work out force times distance for each one.">A force of 25 N at 0.3 m</li>
+      </ul>
+      <ol class="ladder"><li>Work out force times distance for each option.</li><li>Compare the three answers.</li></ol>
+      <div class="solution"><p>The moments are {m:10*0.9=9}, {m:18*0.4=7.2} and {m:25*0.3=7.5} newton metres, so the first is the biggest.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A light rod AB is pivoted at C, as in the diagram. Forces of 12 N and 6 N act downwards at A and at B. Taking clockwise as positive, find the resultant moment about C, in newton metres, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-two-forces}</figure>
+      <ol class="ladder"><li>The 12 N force is to the left of C, so it turns the rod anticlockwise. The 5 N force is to the right, so it turns it clockwise.</li><li>Clockwise moments are positive and anticlockwise moments are negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">The size is right, but the sign is not. The larger moment, {m:6*1.5=9}, is the clockwise one from the 6 N force, and clockwise is positive.</li>
+        <li data-if="15">That adds the two sizes, {m:12*0.5+6*1.5}. The two forces turn the rod in opposite directions, so one moment takes away from the other.</li>
+      </ul>
+      <div class="solution"><p>The 12 N force: {m:12*0.5=6} anticlockwise, so {m:-6}. The 6 N force: {m:6*1.5=9} clockwise. The total is {m:9-6=3}.</p></div>
+    </div>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">A force of 15 N acts at right angles to a rod and has a moment of 9 N m about a pivot. Find the distance from the pivot to the force, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Moment equals force times distance. Write it with the numbers you know.</li><li>{m:15*d=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="135">That is {m:15*9}. The moment is the force <em>times</em> the distance, so the distance is the moment divided by the force.</li>
+      </ul>
+      <div class="solution"><p>{m:15*d=9}, so {m:d=frac(9, 15)=0.6}. The distance is 0.6 m.</p></div>
+    </div>
+    <div class="q" data-answers="441" data-mode="value">
+      <p class="qtext">A child of mass 30 kg sits 1.5 m from the pivot of a seesaw. Find the moment of her weight about the pivot, in newton metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The weight acts straight down, at right angles to the seesaw.</li><li>First find the weight in newtons, then multiply by the distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="450">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+        <li data-if="294">That is the weight, {m:30*9.8}. The moment is the weight times the distance, 1.5 m.</li>
+      </ul>
+      <div class="solution"><p>The weight is {m:30*9.8=294}. The moment is {m:294*1.5=441}. It is 441 N m.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. A rod or beam on two supports</h2>
+    <p>A beam is a long, thin body that does not bend, and a <em>rigid body</em> is any body that keeps its shape. A rigid body at rest needs two things, because forces can move it and forces can turn it. The forces must cancel, and the moments must cancel.</p>
+    <p><b>An example first.</b> A seesaw has its pivot at the middle. A 40 N child sits 1.5 m to the left of the pivot and a 60 N child sits 1 m to the right. About the pivot, the left child gives {m:40*1.5=60} N m anticlockwise and the right child gives {m:60*1=60} N m clockwise. The two are equal, so the seesaw stays level.</p>
+    <div class="key">
+      <p><b>Key idea:</b> equilibrium of a rigid body</p>
+      <ul class="tick">
+        <li>The resultant force is zero: the forces up equal the forces down, and the forces left equal the forces right.</li>
+        <li>The resultant moment about <b>any</b> point is zero: the clockwise moments add up to the same as the anticlockwise moments.</li>
+        <li>A <em>uniform</em> rod is the same all along its length, so its weight {m:W} acts at its midpoint. A <em>light</em> rod has no weight to count.</li>
+        <li>Method: draw every force as an arrow. Take moments about a point where an unknown force acts, because that force then has no moment and drops out. Then use the vertical forces to find the other unknown.</li>
+      </ul>
+    </div>
+    <p><b>Why it works.</b> If the moments did not cancel, the body would start to turn, so it would not be at rest. The moments must cancel about every point, so you may choose the point that makes the working shortest. (&ldquo;Why it works&rdquo;, at the end, says why the weight of a uniform rod acts at its midpoint.)</p>
+    <div class="worked">
+      <h3>Worked example: a light rod with one load</h3>
+      <p>A light rod AB is 4 m long and rests horizontally on supports at A and B. A load of 60 N hangs on the rod 1 m from A. Find the reactions {m:R_A} and {m:R_B} of the supports.</p>
+      <figure class="figure-lg">{fig:moments-light-rod}<figcaption>The rod, with the load and the reaction at each end. {m:R_A} acts at A, the left end, and {m:R_B} at B, the right end.</figcaption></figure>
+      <ol class="steps"><li>Take moments about A. {m:R_A} acts at A, so it has no moment about A and drops out.</li><li>{m:R_B} is 4 m from A and turns the rod anticlockwise. The load is 1 m from A and turns it clockwise. The two cancel: {m:R_B*4=60*1}.</li><li>So {m:R_B=frac(60*1, 4)=15}.</li><li>Now use the vertical forces. The reactions hold up the load: {m:R_A+R_B=60}, so {m:R_A=60-15=45}.</li><li>Check by taking moments about B: {m:R_A*4=60*3}, which is {m:45*4=60*3=180}.</li></ol>
+      <p>The reactions are 45 N at A and 15 N at B. The support nearer the load carries more of it.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a uniform beam, supports not at the ends</h3>
+      <p>A uniform beam AB of mass 30 kg and length 6 m rests horizontally on supports at C and D. C is 1 m from A and D is 4 m from A. Find the reactions {m:R_C} and {m:R_D}, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:moments-uniform-beam}<figcaption>The beam, with the weight {m:W} at its middle and the reactions at C and D. The dimension lines show the distances along the beam.</figcaption></figure>
+      <ol class="steps"><li>The weight is {m:W=30*9.8=294}. It acts at the midpoint, 3 m from A. That is 2 m from C and 1 m from D.</li><li>Take moments about C, so that {m:R_C} drops out. {m:R_D} is 3 m from C and turns the beam anticlockwise. The weight is 2 m from C and turns it clockwise: {m:R_D*3=294*2}.</li><li>So {m:R_D=frac(294*2, 3)=196}.</li><li>Vertically: {m:R_C+R_D=294}, so {m:R_C=294-196=98}.</li><li>Check by taking moments about D: {m:R_C*3=294*1}, which is {m:98*3=294*1=294}.</li></ol>
+      <p>The reaction at C is 98.0 N and the reaction at D is 196 N. D is nearer the middle, so it carries more.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a plank with its own weight and a load</h3>
+      <p>A uniform plank AB has weight 120 N and length 5 m. It rests on supports at both ends, and a load of 90 N hangs on it 1 m from A. Find {m:R_A} and {m:R_B}.</p>
+      <figure class="figure-lg">{fig:moments-plank-two-loads}<figcaption>The plank, with its weight {m:W} at the middle and the 90 N load. The dimension lines are all measured from A.</figcaption></figure>
+      <ol class="steps"><li>Take moments about A. The weight is 2.5 m from A and the load is 1 m from A. Both turn the plank clockwise, and {m:R_B} turns it anticlockwise.</li><li>Add the clockwise moments: {m:R_B*5=120*2.5+90*1}.</li><li>So {m:R_B*5=300+90=390}, and {m:R_B=frac(390, 5)=78}.</li><li>Vertically: {m:R_A+R_B=120+90=210}, so {m:R_A=210-78=132}.</li></ol>
+      <p>The reaction at A is 132 N and the reaction at B is 78 N. When there are several loads, add the moments of all of them.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A light rod AB is 5 m long and rests on supports at A and B. A load of 100 N hangs on it 2 m from A. Find the two reactions.</p>
+      <ol class="steps"><li>Moments about A: {m:R_B*5=100*2}, so {m:R_B=} <span class="blank" data-answers="40">___</span> newtons.</li><li>Vertically: {m:R_A=100-R_B=} <span class="blank" data-answers="60">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:R_B=frac(200, 5)=40} and {m:R_A=100-40=60}.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform beam AB has weight 150 N and length 4 m. It rests on a support at A and a support at C, 3 m from A. A load of 30 N hangs at B. Find {m:R_C} and {m:R_A}.</p>
+      <ol class="steps"><li>Moments about A: {m:R_C*3=150*2+30*4}, so {m:R_C*3=} <span class="blank" data-answers="420">___</span> and {m:R_C=} <span class="blank" data-answers="140">___</span> newtons.</li><li>Vertically: {m:R_A=150+30-R_C=} <span class="blank" data-answers="40">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:150*2+30*4=420}, {m:R_C=frac(420, 3)=140} and {m:R_A=180-140=40}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a rod or beam on two supports</h2>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">A light rod AB is 6 m long and rests on supports at both ends, as in the diagram. A load of 48 N hangs on it 2 m from A. Find the reaction {m:R_B} at B, in newtons, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-light-rod}</figure>
+      <ol class="ladder"><li>Take moments about A, so that {m:R_A} drops out.</li><li>{m:R_B*6=48*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32">That is {m:R_A}, the reaction at A. The question asks for the reaction at B.</li>
+        <li data-if="96">That is {m:48*2}, the moment of the load. The moment of {m:R_B} is {m:R_B*6}, so divide by 6.</li>
+      </ul>
+      <div class="solution"><p>{m:R_B*6=48*2=96}, so {m:R_B=frac(96, 6)=16}. The reaction at B is 16 N.</p></div>
+    </div>
+    <div class="q" data-answers="125" data-mode="value">
+      <p class="qtext">A uniform beam AB of weight 200 N and length 10 m rests on supports at A and at C, where AC is 8 m, as in the diagram. Find the reaction {m:R_C} at C, in newtons, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-beam-ten}</figure>
+      <ol class="ladder"><li>Take moments about A. The weight acts at the midpoint of the beam.</li><li>{m:R_C*8=200*5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="100">That is {m:frac(200*5, 10)}. {m:R_C} is 8 m from A, not 10 m, so divide by 8.</li>
+        <li data-if="75">That is {m:R_A}, the reaction at A. The question asks for the reaction at C.</li>
+      </ul>
+      <div class="solution"><p>{m:R_C*8=200*5=1000}, so {m:R_C=frac(1000, 8)=125}. The reaction at C is 125 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform beam AB of length 6 m and weight {m:W} rests on supports at A and at C, where AC is 4 m, as in the diagram. Which equation comes from taking moments about A?</p>
+      <figure class="qfig-lg">{fig:moments-q-which-equation}</figure>
+      <ul class="options">
+        <li data-correct>{m:4*R_C=3*W}</li>
+        <li data-why="The reaction R_C acts at C, which is 4 m from A, not 6 m. The 6 m is the length of the whole beam.">{m:6*R_C=3*W}</li>
+        <li data-why="The weight of a uniform beam acts at its midpoint, 3 m from A. It does not act at B.">{m:4*R_C=6*W}</li>
+      </ul>
+      <ol class="ladder"><li>How far from A is C? How far from A is the midpoint of the beam?</li><li>Each moment is a force times its distance from A.</li></ol>
+      <div class="solution"><p>{m:R_C} is 4 m from A. The weight acts at the midpoint, 3 m from A. The moments are equal: {m:4*R_C=3*W}.</p></div>
+    </div>
+    <div class="q" data-answers="198" data-mode="value">
+      <p class="qtext">A uniform plank AB of mass 24 kg and length 4 m rests on supports at both ends, as in the diagram. A child exerts a downward force of 320 N on the plank 1 m from A. Find the reaction {m:R_B} at B, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-plank-child}</figure>
+      <ol class="ladder"><li>Find the weight of the plank in newtons first. It acts at the midpoint.</li><li>Moments about A: {m:R_B*4=W*2+320*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="200">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+        <li data-if="80">That leaves out the weight of the plank. The plank is not light, so its weight turns it as well as the child does.</li>
+      </ul>
+      <div class="solution"><p>The weight is {m:W=24*9.8=235.2}. Moments about A: {m:R_B*4=235.2*2+320*1=790.4}, so {m:R_B=frac(790.4, 4)=197.6}. The reaction at B is 198 N.</p></div>
+    </div>
+    <div class="q" data-answers="1.2" data-mode="value">
+      <p class="qtext">A uniform plank is balanced on a pivot at its middle. A girl of mass 30 kg sits 1.8 m from the pivot. A boy of mass 45 kg sits on the other side of the pivot so that the plank stays horizontal. Find his distance from the pivot, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The weight of the plank acts at the pivot, so it has no moment about it.</li><li>The moments of the two children are equal. Write each as mass times {m:g} times distance, and see what cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.7">That is {m:frac(45*1.8, 30)}, which has the masses the wrong way round. The heavier child must sit nearer the pivot, so the distance is less than 1.8 m.</li>
+      </ul>
+      <div class="solution"><p>The moments are equal: {m:30*g*1.8=45*g*x}. The {m:g} cancels, so {m:x=frac(30*1.8, 45)=1.2}. He sits 1.2 m from the pivot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Tilting</h2>
+    <p>A beam on two supports can tip over. Think of a seesaw with a very heavy child on one end: the light child&rsquo;s end lifts off the ground, and the ground stops pushing on it. At the moment the beam is <em>about to tilt</em> it is still in equilibrium, but it is only touching the support it is about to leave.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the point of tilting</p>
+      <ul class="tick">
+        <li>If a beam is about to tilt about the support at C, the reaction at its other support is {m:0}. All the weight is carried at C.</li>
+        <li>Take moments about C. The reaction at C has no moment, and the other reaction is zero, so only the weights and loads are left.</li>
+        <li>To find the greatest load, or the furthest a person can stand, make the clockwise moments equal to the anticlockwise moments about C and solve.</li>
+        <li>A reaction can push but cannot pull. If working gives a negative reaction, the beam would have lifted off that support.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: how far can a man walk?</h3>
+      <p>A uniform plank AB has weight 200 N and length 4 m. It rests on a support at A and a support at C, 3 m from A. A man of weight 800 N walks from A towards B. How far from A is he when the plank is about to tilt about C?</p>
+      <figure class="figure-lg">{fig:moments-tilt-plank}<figcaption>The plank at the point of tilting. There is no reaction at A, because the plank is leaving it.</figcaption></figure>
+      <ol class="steps"><li>The plank is about to tilt about C, so the reaction at A is 0. Take moments about C.</li><li>The weight acts at the middle, 2 m from A, which is 1 m to the left of C. It turns the plank anticlockwise: {m:200*1=200}.</li><li>The man is {m:x} m from A, so he is {m:x-3} m beyond C. He turns the plank clockwise: {m:800*(x-3)}.</li><li>The moments are equal: {m:800*(x-3)=200}, so {m:x-3=frac(200, 800)=0.25}.</li><li>So {m:x=3+0.25=3.25}.</li></ol>
+      <p>The plank tilts when the man is 3.25 m from A, which is 0.25 m past C. That is on the plank, because the plank is 4 m long.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the greatest load, with g left as a letter</h3>
+      <p>A uniform beam AB of length 5 m and mass 40 kg rests horizontally on supports at C and D, where AC is 1 m and AD is 4 m. A block of mass {m:m} kg hangs from B. Find the greatest value of {m:m} for which the beam stays resting on both supports.</p>
+      <figure class="figure-lg">{fig:moments-tilt-load}<figcaption>The beam at the point of tilting about D. The reaction at C is zero, so only {m:R_D} is drawn. The weight of the block is {m:mg}.</figcaption></figure>
+      <ol class="steps"><li>The greatest {m:m} is the one that makes the beam about to tilt about D, so the reaction at C is 0. Take moments about D.</li><li>The weight of the beam is {m:40g}, at the middle, 2.5 m from A, which is {m:4-2.5=1.5} m to the left of D. It is anticlockwise: {m:40g*1.5=60g}.</li><li>The block is {m:5-4=1} m to the right of D, so it is clockwise: {m:mg*1}.</li><li>The moments are equal: {m:mg=60g}. The {m:g} cancels, so {m:m=60}.</li></ol>
+      <p>The greatest mass is 60 kg. Here {m:g} cancels, so the answer is exact and 9.8 is not needed.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform diving board AB has length 3 m and weight 120 N. It rests on supports at A and at C, 2 m from A. A child of weight 240 N walks along the board from A. How far from A is the child when the board is about to tilt about C?</p>
+      <ol class="steps"><li>The weight acts 1.5 m from A, which is 0.5 m to the left of C. Its moment about C is {m:120*0.5=} <span class="blank" data-answers="60">___</span> newton metres.</li><li>The child is {m:x} m from A, so {m:240*(x-2)=60}. Then {m:x=2+frac(60, 240)=} <span class="blank" data-answers="2.25">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:120*0.5=60}, {m:x-2=frac(60, 240)=0.25} and {m:x=2.25}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tilting</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform beam AB rests on a support at its left end A and a support at C, to the right of its middle. A heavy load is hung at B until the beam is about to tilt about C. Which statement is true at that moment?</p>
+      <ul class="options">
+        <li data-correct>The reaction at A is zero</li>
+        <li data-why="C is the support the beam is turning about, so it is carrying the whole weight at that moment. The support that is being left, A, has no reaction.">The reaction at C is zero</li>
+        <li data-why="The two reactions are equal only when the weight is shared evenly. Here the beam is leaving A, so the reaction at A has dropped to zero.">The two reactions are equal</li>
+      </ul>
+      <ol class="ladder"><li>Which end of the beam is lifting off its support?</li><li>A support that the beam is leaving no longer pushes on it.</li></ol>
+      <div class="solution"><p>The beam is leaving the support at A, so the reaction there is 0 and the whole weight is carried at C.</p></div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">A uniform rod AB of weight 90 N and length 5 m rests on supports at A and at C, where AC is 3.5 m. A load of weight {m:P} hangs from B, as in the diagram, and the rod is about to tilt about C. Find {m:P}, in newtons, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-tilt-end}</figure>
+      <ol class="ladder"><li>Take moments about C. The weight acts at the middle of the rod. How far is that from C?</li><li>{m:90*1=P*1.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="135">That is {m:frac(90*1.5, 1)}, which swaps the two distances. The weight is 1 m from C and the load is 1.5 m from C.</li>
+        <li data-if="90">That leaves out the distances. The two forces are at different distances from C, so they are not equal when the rod tilts.</li>
+      </ul>
+      <div class="solution"><p>The weight acts 2.5 m from A, which is {m:3.5-2.5=1} m to the left of C. {m:P} is {m:5-3.5=1.5} m to the right of C. Moments about C: {m:90*1=P*1.5}, so {m:P=frac(90, 1.5)=60}. The load is 60 N.</p></div>
+    </div>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">A uniform plank AB of mass 20 kg and length 4 m rests on supports at A and at C, where AC is 3 m. A woman of mass 50 kg walks along the plank beyond C, as in the diagram. How far beyond C is she when the plank is about to tilt about C? Find {m:d}, in metres, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-tilt-woman}</figure>
+      <ol class="ladder"><li>The plank&rsquo;s weight acts at its middle. How far is that from C?</li><li>The {m:g} cancels, so work with the masses: {m:20*1=50*d}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is {m:frac(50, 20)}, with the masses the wrong way round. The woman is heavier than the plank, so she balances it from a shorter distance.</li>
+      </ul>
+      <div class="solution"><p>The plank&rsquo;s weight is 2 m from A, so it is 1 m to the left of C. Moments about C: {m:20*g*1=50*g*d}. The {m:g} cancels, so {m:d=frac(20, 50)=0.4}. She is 0.4 m beyond C.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A uniform beam AB of weight 100 N and length 6 m rests on supports at A and at D, where AD is 4 m, as in the diagram. A load of 30 N hangs from B. Find the reaction {m:R_A} at A, in newtons, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-beam-six}</figure>
+      <ol class="ladder"><li>Take moments about A to find {m:R_D} first.</li><li>{m:R_D*4=100*3+30*6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="120">That is {m:R_D}, the reaction at D. The question asks for the reaction at A, which is the total downward force minus {m:R_D}.</li>
+      </ul>
+      <div class="solution"><p>Moments about A: {m:R_D*4=100*3+30*6=480}, so {m:R_D=120}. Vertically: {m:R_A+R_D=100+30=130}, so {m:R_A=130-120=10}. The reaction at A is 10 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Working out the reaction at a support of a beam gives a negative number. What does that tell you?</p>
+      <ul class="options">
+        <li data-correct>The beam would have to be pulled down at that support, which a support cannot do, so the beam would lift off it</li>
+        <li data-why="A negative reaction is not a mistake in the sign convention. A support can only push, so a negative value means the beam is no longer touching it.">The reaction acts downwards, and the beam stays in equilibrium</li>
+        <li data-why="Equilibrium does not make every reaction positive. Check the moments: a beam with a large load beyond a support can lift off the other one.">The working must be wrong, because reactions are always positive</li>
+      </ul>
+      <ol class="ladder"><li>Can a support pull a beam downwards?</li><li>Think of the end of the seesaw that lifts off the ground.</li></ol>
+      <div class="solution"><p>A support can push up but cannot pull down. A negative reaction means the beam is lifting off that support, so it is not resting on it as drawn.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. A non-uniform rod: finding the centre of mass</h2>
+    <p>A rod that is heavier at one end than the other is <em>non-uniform</em>. Its weight still acts at one point, called the <em>centre of mass</em> {m:G}, but {m:G} is no longer at the midpoint. When a question does not give where {m:G} is, you find it with moments.</p>
+    <p><b>An example first.</b> A 1 m ruler with a lump of metal at one end balances on a finger placed 0.4 m from the light end. The ruler does not turn, so its weight must act straight above the finger, and the centre of mass is 0.4 m from the end. It is not at the midpoint, 0.5 m.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the centre of mass of a non-uniform rod</p>
+      <ul class="tick">
+        <li>The weight {m:W} acts at {m:G}. Call the distance from A to {m:G} the letter {m:x}, and draw {m:W} at that place.</li>
+        <li>Take moments about a support or the end of the rod, and write {m:x} in the equation like any other distance. Solve for {m:x}.</li>
+        <li>A rod that rests on one support with nothing else on it has {m:G} directly above that support, because the weight must have no moment about it.</li>
+        <li>Check the answer: {m:G} is nearer the end whose support has the bigger reaction.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the reactions</h3>
+      <p>A non-uniform rod AB has weight 80 N and length 4 m. It rests horizontally on supports at both ends, and the reaction at A is 50 N. Find the distance {m:x} from A to the centre of mass.</p>
+      <figure class="figure-lg">{fig:moments-centre-reactions}<figcaption>The rod, with its weight {m:W} at the centre of mass, a distance {m:x} from A.</figcaption></figure>
+      <ol class="steps"><li>Vertically, the reactions hold up the weight: {m:50+R_B=80}, so {m:R_B=30}.</li><li>Take moments about A. {m:R_B} is 4 m from A and turns the rod anticlockwise. {m:W} is {m:x} from A and turns it clockwise: {m:30*4=80*x}.</li><li>So {m:x=frac(120, 80)=1.5}.</li></ol>
+      <p>The centre of mass is 1.5 m from A. It is nearer A than the midpoint, 2 m, so the reaction at A is the bigger one: 50 N, against 30 N at B.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a balance</h3>
+      <p>A non-uniform rod AB has weight 40 N and length 3 m. A load of 20 N hangs from A, and the rod balances horizontally on a pivot at C, 1.2 m from A. Find the distance {m:x} from A to the centre of mass.</p>
+      <figure class="figure-lg">{fig:moments-centre-balance}<figcaption>The rod balanced on the pivot C. The distance {m:x} is measured from A to the weight.</figcaption></figure>
+      <ol class="steps"><li>Take moments about C, so that the reaction at C drops out.</li><li>The 20 N load is 1.2 m to the left of C. It turns the rod anticlockwise: {m:20*1.2=24}.</li><li>The weight is {m:x-1.2} to the right of C. It turns the rod clockwise: {m:40*(x-1.2)}.</li><li>The moments are equal: {m:40*(x-1.2)=24}, so {m:x-1.2=frac(24, 40)=0.6}.</li><li>So {m:x=1.2+0.6=1.8}.</li></ol>
+      <p>The centre of mass is 1.8 m from A. It is 0.3 m beyond the midpoint, 1.5 m, towards B.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A non-uniform rod AB has weight 120 N and length 5 m. It rests horizontally on supports at both ends, and the reaction at B is 48 N. Find the distance from A to the centre of mass.</p>
+      <ol class="steps"><li>Moments about A: {m:48*5=120*x}. The left side is {m:48*5=} <span class="blank" data-answers="240">___</span>.</li><li>So {m:x=frac(240, 120)=} <span class="blank" data-answers="2">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:48*5=240} and {m:x=frac(240, 120)=2}. The centre of mass is 2 m from A, which is nearer A than the midpoint, 2.5 m, so the reaction at A should be the larger one: {m:120-48=72} N.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A non-uniform rod AB has weight 36 N and length 2.4 m. A load of 18 N hangs from A, and the rod balances horizontally on a pivot at C, 0.9 m from A. Find the distance from A to the centre of mass.</p>
+      <ol class="steps"><li>The load is 0.9 m to the left of C, so its moment is {m:18*0.9=} <span class="blank" data-answers="16.2">___</span> newton metres, anticlockwise.</li><li>The weight is {m:x-0.9} to the right of C: {m:36*(x-0.9)=16.2}, so {m:x=0.9+frac(16.2, 36)=} <span class="blank" data-answers="1.35">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:18*0.9=16.2}, {m:frac(16.2, 36)=0.45} and {m:x=0.9+0.45=1.35}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a non-uniform rod</h2>
+    <div class="q" data-answers="2.4" data-mode="value">
+      <p class="qtext">A non-uniform rod AB has weight 100 N and length 6 m. It rests horizontally on supports at both ends, as in the diagram, and the reaction at B is 40 N. Find the distance {m:x} from A to the centre of mass, in metres, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-centre-rod}</figure>
+      <ol class="ladder"><li>Take moments about A, so that the reaction at A drops out.</li><li>{m:40*6=100*x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.6">That is the distance from B, {m:6-2.4}. The question asks for the distance from A.</li>
+      </ul>
+      <div class="solution"><p>{m:40*6=100*x=240}, so {m:x=frac(240, 100)=2.4}. The centre of mass is 2.4 m from A.</p></div>
+    </div>
+    <div class="q" data-answers="3.5" data-mode="value">
+      <p class="qtext">A non-uniform rod AB of weight 60 N and length 5 m is balanced horizontally on a pivot at C, 1 m from B, with a load of 30 N hanging from B, as in the diagram. G is the centre of mass. Find the distance AG, in metres, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-centre-load}</figure>
+      <ol class="ladder"><li>Take moments about C. Find how far G is from C first.</li><li>{m:30*1=60*"CG"}. Then use {m:"AC"=5-1=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That is the distance CG, from the pivot. The question asks for AG, from the end A.</li>
+        <li data-if="4.5">That adds CG to AC. G is on the same side of C as A, so it is nearer to A: subtract.</li>
+      </ul>
+      <div class="solution"><p>Moments about C: {m:30*1=60*"CG"}, so {m:"CG"=0.5}. G is on the A side of C, and {m:"AC"=4}, so {m:"AG"=4-0.5=3.5}. The distance AG is 3.5 m.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A non-uniform rod AB rests horizontally on supports at A and B. Its centre of mass is closer to B than to A. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>The reaction at B is greater than the reaction at A</li>
+        <li data-why="The support nearer the centre of mass carries more of the weight, and that is B. Check with moments about A: the weight is more than half way along, so R_B must be more than half the weight.">The reaction at A is greater than the reaction at B</li>
+        <li data-why="The reactions are equal only when the centre of mass is at the midpoint. This rod is non-uniform, and G is not at the midpoint.">The two reactions are equal</li>
+      </ul>
+      <ol class="ladder"><li>Take moments about A. Is the weight less than half way along the rod, or more?</li><li>The reactions add up to the weight, so one bigger means the other smaller.</li></ol>
+      <div class="solution"><p>Moments about A: {m:R_B*"length"=W*x}. Here {m:x} is more than half the length, so {m:R_B} is more than half of {m:W}. The reaction at B is the larger.</p></div>
+    </div>
+    <div class="q" data-answers="1.20" data-mode="value">
+      <p class="qtext">A non-uniform plank AB of mass 10 kg and length 3 m rests on supports at both ends, as in the diagram. The reaction at A is 58.8 N. Find the distance AG from A to the centre of mass G, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-centre-plank}</figure>
+      <ol class="ladder"><li>Find the weight, then {m:R_B}, from the vertical forces.</li><li>Take moments about A: {m:R_B*3=W*"AG"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.80">That is the distance BG, from B. The question asks for AG, from A.</li>
+      </ul>
+      <div class="solution"><p>The weight is {m:W=10*9.8=98}, so {m:R_B=98-58.8=39.2}. Moments about A: {m:39.2*3=98*"AG"}, so {m:"AG"=frac(117.6, 98)=1.20}. The distance AG is 1.20 m.</p></div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">A non-uniform rod AB has length 3 m. Its centre of mass is 1.2 m from A. It rests horizontally on supports at both ends, as in the diagram, and the reaction at B is 20 N. Find the weight {m:W} of the rod, in newtons, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-centre-weight}</figure>
+      <ol class="ladder"><li>Take moments about A, so that the reaction at A drops out.</li><li>{m:20*3=W*1.2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:frac(20*1.2, 3)}, which puts the distances the wrong way round. {m:R_B} is 3 m from A and the weight is 1.2 m from A.</li>
+      </ul>
+      <div class="solution"><p>{m:20*3=W*1.2}, so {m:W=frac(60, 1.2)=50}. The weight of the rod is 50 N.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Forces at an angle, and ladders</h2>
+    <p><b>Check your board&rsquo;s specification.</b> Some boards include forces that are not at right angles to a rod, and ladders against a wall, and some do not. If yours does not, you can skip this lesson. If it does, the ideas here are the same as before: moments, and the horizontal and vertical forces.</p>
+    <h3>Forces at an angle to a rod</h3>
+    <p><b>An example first.</b> A force of 10 N acts on a horizontal rod, 2 m from the pivot, at 30&deg; to the rod. Only the part of the force at right angles to the rod can turn it: that part is {m:10*sin(30deg)=5} N. The part along the rod, {m:10*cos(30deg)=8.66} N, pushes straight through the pivot and has no moment. So the moment is {m:5*2=10} N m.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a force at an angle to the rod</p>
+      <ul class="tick">
+        <li>A force acts a distance {m:d} along a rod from the pivot, at an angle {m:theta} to the rod. Its moment is {m:"force"*sin(theta)*d}.</li>
+        <li>If the angle {m:alpha} is measured from the perpendicular to the rod, the moment is {m:"force"*cos(alpha)*d}.</li>
+        <li>Method: split the force into a part along the rod, which has no moment, and a part at right angles to the rod, which has the moment.</li>
+        <li>A rod hinged to a wall has an unknown force from the hinge. Take moments about the hinge so that this force drops out. Then write the horizontal and the vertical forces to find its two parts, called {m:H} (horizontal) and {m:V} (vertical).</li>
+      </ul>
+    </div>
+    <p><b>Why it works.</b> The part of a force along the rod has a line of action through the pivot, so its perpendicular distance is 0. (&ldquo;Why it works&rdquo;, at the end, says more.)</p>
+    <div class="worked">
+      <h3>Worked example: a rod held by a string</h3>
+      <p>A uniform rod AB of weight 60 N and length 2 m is hinged to a vertical wall at A. A load of 20 N hangs from B. The rod is held horizontal by a light string from B to a point on the wall above A, and the string makes 40&deg; with the rod. Find the tension {m:T} in the string, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:moments-string-rod}<figcaption>The rod and the string, with the 40&deg; angle marked at B. The tension {m:T} acts along the string, away from B. The hinge force is left out of the picture because it has no moment about A.</figcaption></figure>
+      <ol class="steps"><li>Take moments about A, so that the unknown hinge force drops out.</li><li>The part of {m:T} at right angles to the rod is {m:T*sin(40deg)}. It acts at B, 2 m from A, and turns the rod anticlockwise: {m:T*sin(40deg)*2}.</li><li>The weight, 60 N, is 1 m from A, and the 20 N load is 2 m from A. Both turn the rod clockwise: {m:60*1+20*2=100}.</li><li>The moments are equal: {m:T*sin(40deg)*2=100}, so {m:T=frac(100, 2*sin(40deg))=77.8}.</li></ol>
+      <p>The tension is 77.8 N. The string is at a shallow angle to the rod, so only part of its pull turns the rod, and the tension is bigger than the 50 N a vertical string would need.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the force from the hinge</h3>
+      <p>The rod in the last example is in equilibrium. Find the horizontal part {m:H} and the vertical part {m:V} of the force of the hinge on the rod, and the size and direction of that force, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:moments-hinge-components}<figcaption>The same rod, with the hinge force drawn as its two parts {m:H} and {m:V}.</figcaption></figure>
+      <ol class="steps"><li>Keep the full value of {m:T}, which is 77.786&hellip; N, and do not use the rounded 77.8.</li><li>Vertically, up is positive: {m:V+T*sin(40deg)=60+20}. Here {m:T*sin(40deg)=50}, so {m:V=80-50=30}.</li><li>Horizontally, the string pulls towards the wall, so the hinge must push away from it: {m:H=T*cos(40deg)=59.6}.</li><li>The size of the hinge force is {m:sqrt(59.6^2+30^2)=66.7}.</li><li>Its direction is {m:arctan(frac(30, 59.6))=26.7deg} above the horizontal, pointing away from the wall.</li></ol>
+      <p>The hinge pushes on the rod with 66.7 N, at 26.7&deg; above the horizontal and away from the wall. It is not vertical, which is why you need both parts.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A force of 12 N acts on a rod 0.6 m from its pivot, at 25&deg; to the rod. Find its moment about the pivot, to 3 significant figures.</p>
+      <ol class="steps"><li>The part at right angles to the rod is {m:12*sin(25deg)}. The moment is {m:12*sin(25deg)*0.6=} <span class="blank" data-answers="3.04">___</span> newton metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:12*sin(25deg)*0.6=3.04}. The part along the rod, {m:12*cos(25deg)}, has no moment.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A light rod AB is 1.5 m long and hinged to a wall at A. A load of 45 N hangs from B, and a light string from B to the wall above A makes 55&deg; with the rod. Find the tension {m:T}, and the horizontal part {m:H} of the hinge force, to 3 significant figures.</p>
+      <ol class="steps"><li>Moments about A: {m:T*sin(55deg)*1.5=45*1.5}, so {m:T=frac(45, sin(55deg))=} <span class="blank" data-answers="54.9">___</span> newtons.</li><li>Horizontally: {m:H=T*cos(55deg)=} <span class="blank" data-answers="31.5">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:T=frac(45, sin(55deg))=54.9} and {m:H=54.93*cos(55deg)=31.5}. Keeping the full value of {m:T} gives the same 31.5.</p></details>
+    </div>
+    <h3>Ladders</h3>
+    <p>A ladder leans against a wall, with its foot on the ground. It is a rod, so everything above still applies. A <em>smooth</em> wall can push on the ladder only at right angles to the wall, which is horizontal. The <em>rough</em> ground can push up and can also pull the foot towards the wall with friction. The foot tends to slide away from the wall, so friction acts towards the wall. Here friction {m:F} is an unknown force found from the equations. The Friction topic shows how large it can be.</p>
+    <p><b>An example first.</b> A uniform ladder leans against a smooth wall. Four forces act on it: its weight {m:W} at the middle, the wall&rsquo;s push {m:S} (horizontal, away from the wall), the ground&rsquo;s push {m:R} (up) and friction {m:F} (towards the wall). The unknowns {m:R} and {m:F} both act at the foot, so take moments about the foot and they drop out.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a ladder against a smooth wall</p>
+      <ul class="tick">
+        <li>Take moments about the foot A. {m:R} and {m:F} act at A, so they have no moment.</li>
+        <li>The wall&rsquo;s push {m:S} is horizontal, so its distance from A is the <b>height</b> of the top of the ladder. The weight is vertical, so its distance from A is the <b>horizontal</b> distance from A to the middle, which is half the distance from the foot to the wall. A load on the ladder uses its own horizontal distance from A.</li>
+        <li>Then horizontally {m:F=S}, and vertically {m:R} equals the total of the weights.</li>
+        <li>If the ladder is at an angle {m:theta} to the ground and has length {m:L}, the height of B is {m:L*sin(theta)} and the horizontal distance of a point {m:s} along it is {m:s*cos(theta)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a ladder with its measurements</h3>
+      <p>A uniform ladder AB of length 5 m and weight 200 N rests with A on rough horizontal ground and B against a smooth vertical wall. A is 3 m from the wall and B is 4 m above the ground. Find the wall&rsquo;s push {m:S}, the normal reaction {m:R} of the ground and the friction {m:F}.</p>
+      <figure class="figure-lg">{fig:moments-ladder-smooth}<figcaption>The ladder, with the four forces. Friction {m:F} points towards the wall. The dimension lines show the distances used for the moments about A.</figcaption></figure>
+      <ol class="steps"><li>Take moments about A. The weight acts at the middle, which is {m:frac(3, 2)=1.5} m horizontally from A, and turns the ladder clockwise: {m:200*1.5=300}.</li><li>{m:S} acts at B, which is 4 m above A, and turns the ladder anticlockwise: {m:S*4}.</li><li>So {m:S*4=300}, and {m:S=75}.</li><li>Horizontally, the forces balance: {m:F=S=75}.</li><li>Vertically: {m:R=200}.</li></ol>
+      <p>The wall pushes with 75 N, the ground pushes up with 200 N, and friction is 75 N, towards the wall.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a ladder at an angle, with a person on it</h3>
+      <p>A uniform ladder AB of length 6 m and weight 240 N rests with A on rough horizontal ground and B against a smooth vertical wall, at 60&deg; to the ground. A person of weight 600 N stands on the ladder 2 m from A, measured along it. Find {m:S}, to 3 significant figures, and then {m:R} and {m:F}.</p>
+      <figure class="figure-lg">{fig:moments-ladder-person}<figcaption>The ladder at 60&deg;, with the person&rsquo;s weight drawn at their place on the ladder.</figcaption></figure>
+      <ol class="steps"><li>Height of the top: {m:6*sin(60deg)=5.196}. That is the distance of {m:S} from A.</li><li>The weight is 3 m along the ladder, so its horizontal distance from A is {m:3*cos(60deg)=1.5}. The person is 2 m along, so their horizontal distance is {m:2*cos(60deg)=1}.</li><li>Moments about A: {m:S*5.196=240*1.5+600*1=960}.</li><li>So {m:S=frac(960, 6*sin(60deg))=185}.</li><li>Horizontally: {m:F=S=185}. Vertically: {m:R=240+600=840}.</li></ol>
+      <p>The wall pushes with 185 N, friction is 185 N and the ground pushes up with 840 N.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform ladder of weight 150 N rests with its foot on rough horizontal ground, 4 m from a smooth vertical wall, and its top 3 m above the ground. Find {m:S} and {m:F}.</p>
+      <ol class="steps"><li>The weight acts at the middle, which is 2 m horizontally from the foot. Moments about the foot: {m:S*3=150*2}, so {m:S=} <span class="blank" data-answers="100">___</span> newtons.</li><li>Horizontally, {m:F=S=} <span class="blank" data-answers="100">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:S=frac(150*2, 3)=100}, and {m:F=S}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: forces at an angle, and ladders</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A force of 20 N acts on a light rod, 0.8 m from the pivot O, at 30&deg; to the rod, as in the diagram. Find its moment about O, in newton metres, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-angled-force}</figure>
+      <ol class="ladder"><li>Only the part of the force at right angles to the rod has a moment.</li><li>The angle is to the rod, so that part is the force times sine.</li></ol>
+      <ul class="wrong">
+        <li data-if="13.9">That is {m:20*cos(30deg)*0.8}, which uses the part along the rod. That part passes through the pivot and has no moment. The part at right angles uses sine.</li>
+      </ul>
+      <div class="solution"><p>{m:20*sin(30deg)*0.8=20*0.5*0.8=8}. The moment is 8 N m.</p></div>
+    </div>
+    <div class="q" data-answers="132" data-mode="value">
+      <p class="qtext">A uniform rod AB of weight 90 N and length 3 m is hinged to a wall at A and held horizontal by a light string from B to the wall above A, as in the diagram. The string makes 20&deg; with the rod. Find the tension {m:T}, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-string-rod}</figure>
+      <ol class="ladder"><li>Take moments about A. The weight acts at the middle of the rod.</li><li>{m:T*sin(20deg)*3=90*1.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="47.9">That is {m:frac(135, 3*cos(20deg))}, which uses cosine. The angle is between the string and the rod, so the part of the tension at right angles to the rod uses sine.</li>
+        <li data-if="263">That puts the weight at B, 3 m from A. The weight of a uniform rod acts at its middle, 1.5 m from A.</li>
+      </ul>
+      <div class="solution"><p>{m:T*sin(20deg)*3=90*1.5=135}, so {m:T=frac(135, 3*sin(20deg))=132}. The tension is 132 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A force {m:Q} acts on a horizontal rod, a distance {m:d} from a pivot O, as in the diagram. The force makes an angle {m:alpha} with the upward vertical. Which expression gives its moment about O?</p>
+      <figure class="qfig-lg">{fig:moments-q-vertical-angle}</figure>
+      <ul class="options">
+        <li data-correct>{m:Q*d*cos(alpha)}</li>
+        <li data-why="Q sin(alpha) is the part of the force along the rod, because the angle is from the vertical. That part passes through the pivot and has no moment.">{m:Q*d*sin(alpha)}</li>
+        <li data-why="Only the part of the force at right angles to the rod has a moment. The whole force is not at right angles to the rod.">{m:Q*d}</li>
+      </ul>
+      <ol class="ladder"><li>The part at right angles to a horizontal rod is vertical. Is it next to the angle {m:alpha} or opposite it?</li><li>Next to the angle means cosine.</li></ol>
+      <div class="solution"><p>The vertical part of the force is next to the angle {m:alpha}, so it is {m:Q*cos(alpha)}. Its moment is {m:Q*cos(alpha)*d}.</p></div>
+    </div>
+    <div class="q" data-answers="109" data-mode="value">
+      <p class="qtext">A light rod AB of length 2 m is hinged to a wall at A. A load of 70 N hangs from B, and a light string from B to the wall above A makes 40&deg; with the rod, as in the diagram. Find the tension {m:T}, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-light-string}</figure>
+      <ol class="ladder"><li>The rod is light, so only the load has a clockwise moment about A.</li><li>{m:T*sin(40deg)*2=70*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="91.4">That is {m:frac(70, cos(40deg))}, which uses cosine. The angle is between the string and the rod, so the part of the tension at right angles to the rod uses sine.</li>
+        <li data-if="70">That says the tension equals the load, as if the string were vertical. The string slopes, so only {m:T*sin(40deg)} of it acts at right angles to the rod.</li>
+      </ul>
+      <div class="solution"><p>{m:T*sin(40deg)*2=70*2=140}, so {m:T=frac(70, sin(40deg))=109}. The tension is 109 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform ladder leans against a smooth vertical wall. In what direction does the wall push on the ladder?</p>
+      <ul class="options">
+        <li data-correct>Horizontally, away from the wall</li>
+        <li data-why="A smooth wall has no friction, so it cannot push or drag the ladder up the wall. Its force is at right angles to the wall.">Up the wall</li>
+        <li data-why="The wall pushes at right angles to the wall, whatever the angle of the ladder. It does not push along the ladder.">Along the ladder</li>
+      </ul>
+      <ol class="ladder"><li>What does smooth tell you about friction at the wall?</li><li>With no friction, the push is at right angles to the surface.</li></ol>
+      <div class="solution"><p>A smooth wall exerts no friction, so its push is at right angles to the wall: horizontal, and away from the wall.</p></div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">A uniform ladder of weight 288 N rests with its foot on rough horizontal ground, 5 m from a smooth vertical wall, and its top 12 m above the ground, as in the diagram. Find the push {m:S} of the wall on the ladder, in newtons, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-ladder-wall}</figure>
+      <ol class="ladder"><li>Take moments about the foot. How far is the weight from the foot, horizontally?</li><li>{m:S*12=288*2.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="156">That is {m:frac(288*6.5, 12)}, which uses 6.5 m, half the length of the ladder along the slope. The distance for a moment is at right angles to the force, so for the weight it is the horizontal distance, 2.5 m.</li>
+        <li data-if="120">That is {m:frac(288*5, 12)}, which uses the whole 5 m. The weight acts at the middle of the ladder, which is 2.5 m from the foot horizontally.</li>
+      </ul>
+      <div class="solution"><p>The weight is {m:frac(5, 2)=2.5} m horizontally from the foot. Moments about the foot: {m:S*12=288*2.5=720}, so {m:S=frac(720, 12)=60}. The wall pushes with 60 N.</p></div>
+    </div>
+    <div class="q" data-answers="35.0" data-mode="value">
+      <p class="qtext">A uniform ladder of weight 150 N rests against a smooth vertical wall, at 65&deg; to the horizontal ground, as in the diagram. Find the friction {m:F} at the foot, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-ladder-angle}</figure>
+      <ol class="ladder"><li>Friction equals the wall&rsquo;s push {m:S}, so find {m:S}. Call the length of the ladder {m:L}.</li><li>Moments about the foot: {m:S*L*sin(65deg)=150*frac(L, 2)*cos(65deg)}. The {m:L} cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="161">That uses {m:tan(25deg)}, which comes from taking the 65&deg; angle from the wrong line. The angle is with the ground, so B is at height {m:L*sin(65deg)}.</li>
+        <li data-if="75">That is {m:frac(150, 2)}, which leaves out the {m:tan(65deg)}. The height of the top and the horizontal distance of the weight both depend on the angle.</li>
+      </ul>
+      <div class="solution"><p>{m:S*sin(65deg)=frac(150, 2)*cos(65deg)}, so {m:S=frac(150, 2*tan(65deg))=35.0}. Friction equals {m:S}, so it is 35.0 N.</p></div>
+    </div>
+    <div class="q" data-answers="137" data-mode="value">
+      <p class="qtext">A uniform ladder AB of length 8 m and weight 100 N rests with A on rough horizontal ground and B against a smooth vertical wall, at 60&deg; to the ground, as in the diagram. A person of weight 500 N stands on the ladder 3 m from A, measured along it. Find the push {m:S} of the wall, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-ladder-person}</figure>
+      <ol class="ladder"><li>The weight of the ladder is 4 m along it. The person is 3 m along it. Find the horizontal distance of each from A.</li><li>{m:S*8*sin(60deg)=100*4*cos(60deg)+500*3*cos(60deg)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="28.9">That leaves out the person. The person&rsquo;s weight turns the ladder as well, so add its moment.</li>
+      </ul>
+      <div class="solution"><p>The height of B is {m:8*sin(60deg)=6.928}. Moments about A: {m:S*6.928=100*2+500*1.5=950}, so {m:S=frac(950, 8*sin(60deg))=137}. The wall pushes with 137 N.</p></div>
+    </div>
+    <div class="q" data-answers="718" data-mode="value">
+      <p class="qtext">A uniform ladder of mass 12 kg, with a person of weight 600 N standing on it, rests with its foot on rough horizontal ground and its top against a smooth vertical wall. Find the normal reaction {m:R} of the ground on the ladder, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The ground is the only thing that pushes the ladder up.</li><li>Vertically: {m:R=12*9.8+600}.</li></ol>
+      <ul class="wrong">
+        <li data-if="118">That is the weight of the ladder alone. The person&rsquo;s weight is also held up by the ground.</li>
+        <li data-if="720">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+      </ul>
+      <div class="solution"><p>The wall is smooth, so it pushes horizontally and holds up nothing. Vertically: {m:R=12*9.8+600=717.6}. The reaction is 718 N.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. The model works well when its assumptions are close to true, so you should know what each one says and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Rigid body, rod and beam.</b> The body keeps its shape and is thin enough to be drawn as a line. A real plank bends under a load, and then the distances and angles in the diagram change a little. This model is not a particle: a particle has no size, so it cannot turn, and this topic is about turning.</li>
+      <li><b>Uniform.</b> The rod is the same all along, so its weight acts at the midpoint. If it is heavier at one end, the weight acts nearer that end, and the rod is non-uniform.</li>
+      <li><b>Light.</b> The rod&rsquo;s own weight is so small that it is ignored. A real rod always has some weight, which would add a moment about every point.</li>
+      <li><b>Point supports and loads.</b> Each reaction and each load acts at one point. A real support touches the beam along a short length, and a real person is not at one point.</li>
+      <li><b>Light, inextensible string.</b> The string has no weight and does not stretch, so its tension is the same all along it and the angle it makes does not change under load.</li>
+      <li><b>Smooth wall.</b> There is no friction at the wall, so its push is at right angles to the wall. A rough wall would also pull the ladder up or down along the wall.</li>
+      <li><b>Rough ground.</b> There is friction at the foot of the ladder, along the ground, against the way the foot would slide. Its size is whatever keeps the ladder at rest, up to a limit that the Friction topic explains.</li>
+      <li><b>One plane.</b> All the forces lie in one flat plane, here the plane of the page, so only the turning about one axis matters.</li>
+    </ul>
+    <p>If an assumption fails badly, the answer from the model is wrong. In an exam, use the assumptions the question tells you to use, and do not add forces the question does not mention.</p>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the loads to the reactions, and back</h2>
+    <p>In lessons 2 to 4 you usually knew the loads and found the reactions. Now go the other way: from the reactions, which a pair of scales could measure, find the load and where it is.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the loads and their places to the reactions: take moments about one support, then use the vertical forces. A 60 N load 1 m along a 4 m light rod gives reactions of 45 N and 15 N.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the reactions to the load and its place: add the reactions to get the load, then take moments about one end to get its distance. Reactions of 45 N and 15 N give a load of 60 N, and {m:15*4=60*x} gives {m:x=1}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one load, found from the reactions</h3>
+      <p>A light rod AB is 5 m long and rests on supports at both ends. The reaction at A is 36 N and the reaction at B is 24 N. A single load {m:P} hangs on the rod, a distance {m:x} from A. Find {m:P} and {m:x}.</p>
+      <figure class="figure-lg">{fig:moments-flip-load}<figcaption>The rod with the two measured reactions and the load {m:P} at the distance {m:x} from A.</figcaption></figure>
+      <ol class="steps"><li>Vertically, the load equals the reactions added: {m:P=36+24=60}.</li><li>Take moments about A: {m:P*x=24*5}, so {m:60*x=120}.</li><li>So {m:x=frac(120, 60)=2}.</li></ol>
+      <p>The load is 60 N, and it hangs 2 m from A.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A light rod AB is 4 m long and rests on supports at both ends. The reaction at A is 18 N and the reaction at B is 12 N. A single load {m:P} hangs on the rod. Find {m:P} and its distance {m:x} from A.</p>
+      <ol class="steps"><li>{m:P=18+12=} <span class="blank" data-answers="30">___</span> newtons.</li><li>Moments about A: {m:P*x=12*4}, so {m:x=frac(48, 30)=} <span class="blank" data-answers="1.6">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P=30} and {m:x=frac(48, 30)=1.6}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">A light rod AB is 7 m long and rests on supports at both ends. The reaction at A is 15 N and the reaction at B is 20 N. A single load hangs on the rod. Find the weight of the load, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The two reactions hold up the load.</li><li>Add the reactions.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:20-15}. Both reactions push up, so they add.</li>
+      </ul>
+      <div class="solution"><p>{m:15+20=35}. The load is 35 N.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The rod in the last question has the single load of 35 N. Find the distance of the load from A, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about A, so that the reaction at A drops out.</li><li>{m:35*x=20*7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the distance from B, {m:7-4}. The question asks for the distance from A.</li>
+      </ul>
+      <div class="solution"><p>{m:35*x=20*7=140}, so {m:x=frac(140, 35)=4}. The load is 4 m from A.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A uniform plank AB of weight 120 N and length 5 m rests on supports at A and at C. The reaction at C is 100 N, as in the diagram. Find the distance AC, in metres, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:moments-q-flip-plank}</figure>
+      <ol class="ladder"><li>Take moments about A. The weight acts at the middle of the plank.</li><li>{m:100*"AC"=120*2.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is {m:frac(120*2.5, 120)}, which divides by the weight of the plank. Divide by {m:R_C}, the reaction at C, because that is the force whose distance is wanted.</li>
+      </ul>
+      <div class="solution"><p>{m:100*"AC"=120*2.5=300}, so {m:"AC"=3}. The distance AC is 3 m.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> a uniform beam AB of weight 80 N and length 4 m rests on supports at A and B. Taking moments about A, {m:R_B*4=80*4}, so {m:R_B=80}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The weight of a uniform beam acts at its midpoint, 2 m from A, not at B, 4 m from A</li>
+        <li data-why="Taking moments about A is a good choice, because the reaction at A then drops out. The mistake is the distance used for the weight.">The moments should be taken about B instead</li>
+        <li data-why="R_B is 4 m from A, so that side is right. The mistake is on the right-hand side of the equation.">{m:R_B} should be multiplied by 2</li>
+      </ul>
+      <ol class="ladder"><li>Where does the weight of a uniform beam act?</li><li>How far is that from A?</li></ol>
+      <div class="solution"><p>The weight acts at the midpoint, 2 m from A. The equation should be {m:R_B*4=80*2}, so {m:R_B=40}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> a uniform ladder rests against a smooth wall and on rough ground. The wall pushes with a force {m:S}, and the weight is {m:W}. Resolving vertically, {m:S=W}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The wall&rsquo;s push is horizontal, so it is in the horizontal equation. Vertically, the ground&rsquo;s push {m:R} equals {m:W}</li>
+        <li data-why="The wall is smooth, so its push is horizontal whatever the ladder&rsquo;s angle. A force at right angles to the wall has no vertical part.">The wall&rsquo;s push is at right angles to the ladder, so it has a vertical part</li>
+        <li data-why="The weight acts straight down and the ground pushes straight up, so they are in the vertical equation. The friction is horizontal.">The vertical equation should have the friction in it</li>
+      </ul>
+      <ol class="ladder"><li>Which direction does a smooth wall push in?</li><li>Which forces have a vertical part?</li></ol>
+      <div class="solution"><p>The wall&rsquo;s push is horizontal, so it balances the friction: {m:F=S}. The vertical forces are the weight and the ground&rsquo;s push: {m:R=W}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> a beam rests on supports at C and D, and it is about to tilt about D. So the reaction at D is zero. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The beam is turning about D, so D is carrying the weight. It is the reaction at C, the support being left, that is zero</li>
+        <li data-why="If the reaction at D were zero, the beam would not be touching D, and it could not turn about D.">Nothing is wrong, because the reaction is always zero at the point of tilting</li>
+        <li data-why="Both reactions cannot be zero, because then nothing would hold up the beam. At least one support carries the weight.">Both reactions are zero</li>
+      </ul>
+      <ol class="ladder"><li>Which end of the beam is lifting off its support?</li><li>A support the beam has left no longer pushes on it.</li></ol>
+      <div class="solution"><p>The beam tilts about D, so it is lifting off C. The reaction at C is 0, and D carries the whole weight.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">A uniform plank AB of length 3 m and weight 90 N rests with its end A on rough horizontal ground. The end B is held up by a vertical rope, so that the plank is horizontal. Find the tension {m:T} in the rope, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about A, so that the ground&rsquo;s push drops out.</li><li>{m:T*3=90*1.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="90">That says {m:T=W}, which would be true if the rope held the plank at its middle. The rope is at the end, and the weight acts at the middle, so the rope carries only half of it.</li>
+      </ul>
+      <div class="solution"><p>{m:T*3=90*1.5=135}, so {m:T=frac(135, 3)=45}. The tension is 45 N.</p></div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">A non-uniform rod AB of weight 60 N and length 3 m rests horizontally on supports at both ends. Its centre of mass is 1 m from A. Find the reaction {m:R_A} at A, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about B, so that {m:R_B} drops out.</li><li>The weight is {m:3-1=2} m from B.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is {m:R_B}, the reaction at B. The centre of mass is nearer A, so A carries more of the weight, not less.</li>
+      </ul>
+      <div class="solution"><p>Moments about B: {m:R_A*3=60*2=120}, so {m:R_A=40}. The reaction at A is 40 N.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method, A1 for a correct answer and B1 for a correct fact or equation. Take {m:g=9.8}.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A uniform plank AB has weight 240 N and length 6 m. It rests horizontally on supports at C and D, where AC = 1 m and DB = 1 m. A boy of weight 600 N stands on the plank 2 m from A, as in the diagram. Model the plank as a rod and the boy as a particle.</p>
+    <figure class="qfig-lg">{fig:moments-q-exam-plank}</figure>
+    <div class="q" data-answers="270" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the reaction {m:R_D} at D, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about C, so that {m:R_C} drops out.</li><li>The weight is 2 m from C and the boy is 1 m from C. D is {m:5-1=4} m from C.</li></ol>
+      <ul class="wrong">
+        <li data-if="420">That is {m:frac(240*2+600*2, 4)}, which uses 2 m, the boy&rsquo;s distance from A, as his distance from C. He is 1 m from C.</li>
+      </ul>
+      <div class="solution">
+        <p>Moments about C: {m:R_D*4=240*2+600*1=1080}, so {m:R_D=270}.</p>
+        <ul class="markscheme"><li><b>M1</b> for taking moments about C with the weight 2 m and the boy 1 m from C</li><li><b>B1</b> for {m:R_D} at 4 m from C, with {m:R_D*4=1080}</li><li><b>A1</b> for 270</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.8" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The boy now walks along the plank towards B. When he is {m:x} metres to the right of D, the plank is about to tilt about D. Find {m:x}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>About to tilt about D means the reaction at C is 0. Take moments about D.</li><li>The weight of the plank is 2 m to the left of D.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.25">That is {m:frac(600, 480)}, with the two numbers the wrong way round. The boy is heavier than the plank, so he balances it at a distance less than 2 m.</li>
+      </ul>
+      <div class="solution">
+        <p>The reaction at C is 0. Moments about D: {m:600*x=240*2}, so {m:x=frac(480, 600)=0.8}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the reaction at C being 0</li><li><b>M1</b> for moments about D: {m:600*x=240*2}</li><li><b>A1</b> for 0.8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] State what the model &ldquo;uniform plank&rdquo; tells you about the weight of the plank. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Think about where the weight of a uniform rod acts.</li><li>It is the same all along the plank.</li></ol>
+      <div class="solution">
+        <p>The weight of the plank acts at its midpoint.</p>
+        <ul class="markscheme"><li><b>B1</b> for the weight acting at the midpoint of the plank</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>A uniform ladder AB has length 6.5 m and weight 240 N. It rests with A on rough horizontal ground and B against a smooth vertical wall. A is 2.5 m from the wall and B is 6 m above the ground, as in the diagram.</p>
+    <figure class="qfig-lg">{fig:moments-q-exam-ladder}</figure>
+    <div class="q" data-answers="50" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the push {m:S} of the wall on the ladder, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about A. How far is the weight from A, horizontally?</li><li>The weight acts at the middle, so its horizontal distance is half of 2.5 m.</li></ol>
+      <ul class="wrong">
+        <li data-if="130">That is {m:frac(240*3.25, 6)}, which uses 3.25 m, half the length of the ladder. A moment uses the distance at right angles to the force, which for the weight is the horizontal distance, 1.25 m.</li>
+      </ul>
+      <div class="solution">
+        <p>Moments about A: {m:S*6=240*1.25=300}, so {m:S=50}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the horizontal distance of the weight from A being 1.25 m</li><li><b>M1</b> for moments about A with {m:S} at a distance of 6 m</li><li><b>A1</b> for 50</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="70" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] A child of weight 120 N now stands on the ladder 2.6 m from A, measured along the ladder. The ladder stays at rest. Find the new push {m:S} of the wall, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The child is {m:frac(2.6, 6.5)=0.4} of the way up, so their horizontal distance is 0.4 of 2.5 m.</li><li>Add the child&rsquo;s moment to the one from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="102">That is {m:frac(300+120*2.6, 6)}, which uses 2.6 m, the distance along the ladder. A moment needs the horizontal distance: the child is 0.4 of the way up, so 1 m horizontally.</li>
+      </ul>
+      <div class="solution">
+        <p>The child&rsquo;s horizontal distance from A is {m:2.6*frac(2.5, 6.5)=1}. Moments about A: {m:S*6=240*1.25+120*1=420}, so {m:S=70}.</p>
+        <ul class="markscheme"><li><b>M1</b> for finding the child&rsquo;s horizontal distance using the ratio 2.5 to 6.5</li><li><b>B1</b> for the child&rsquo;s distance being 1 m</li><li><b>M1</b> for adding the child&rsquo;s moment to the clockwise side</li><li><b>A1</b> for 70</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] The wall is described as smooth. State what this tells you about the direction of the force of the wall on the ladder. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What force would a rough wall add?</li><li>With no friction, the push is at right angles to the surface.</li></ol>
+      <div class="solution">
+        <p>The force of the wall is at right angles to the wall, so it is horizontal.</p>
+        <ul class="markscheme"><li><b>B1</b> for the force being at right angles to the wall (horizontal)</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A uniform rod AB has weight 80 N and length 2.4 m. It is hinged to a vertical wall at A and held horizontal by a light string from B to a point on the wall above A. The string makes 50&deg; with the rod. A load of 30 N hangs from B, as in the diagram. The hinge exerts a horizontal force {m:H}, away from the wall, and a vertical force {m:V}, upwards, on the rod.</p>
+    <figure class="qfig-lg">{fig:moments-q-exam-hinge}</figure>
+    <div class="q" data-answers="91.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the tension {m:T} in the string, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about A, so that {m:H} and {m:V} drop out.</li><li>The weight is 1.2 m from A and the load is 2.4 m from A.</li></ol>
+      <ul class="wrong">
+        <li data-if="109">That is {m:frac(70, cos(50deg))}, which uses cosine. The angle is between the string and the rod, so the part of the tension at right angles to the rod uses sine.</li>
+      </ul>
+      <div class="solution">
+        <p>Moments about A: {m:T*sin(50deg)*2.4=80*1.2+30*2.4=168}, so {m:T*sin(50deg)=70} and {m:T=frac(70, sin(50deg))=91.4}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the part of {m:T} at right angles to the rod being {m:T*sin(50deg)}</li><li><b>M1</b> for moments about A with the weight and the load</li><li><b>A1</b> for 91.4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the vertical force {m:V}, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the vertical forces, with up as positive.</li><li>{m:T*sin(50deg)} from part (a) is exactly 70.</li></ol>
+      <ul class="wrong">
+        <li data-if="110">That is {m:80+30}, the total weight. The string also pulls upwards, with {m:T*sin(50deg)=70}, so the hinge needs to hold up less.</li>
+      </ul>
+      <div class="solution">
+        <p>Vertically: {m:V+T*sin(50deg)=80+30}. The part {m:T*sin(50deg)} is 70, so {m:V=110-70=40}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the vertical equation with {m:V}, the vertical part of {m:T}, the weight and the load</li><li><b>A1</b> for 40</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="58.7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the horizontal force {m:H}, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write the horizontal forces. The string pulls towards the wall.</li><li>Use the full value of {m:T}, not the rounded 91.4.</li></ol>
+      <ul class="wrong">
+        <li data-if="70">That is {m:T*sin(50deg)}, the vertical part of the tension. The horizontal part uses cosine.</li>
+      </ul>
+      <div class="solution">
+        <p>Horizontally: {m:H=T*cos(50deg)=frac(70, tan(50deg))=58.7}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:H=T*cos(50deg)}, using the string&rsquo;s horizontal part</li><li><b>A1</b> for 58.7</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the distance is the perpendicular one.</b> A force can only turn a body through the part of it that acts across the line from the pivot. A force pointing straight at the pivot, or straight away from it, squeezes or stretches the body and does not turn it. Moving a force along its own line of action changes nothing, so the distance that matters is the shortest one, from the pivot to that line.</li>
+      <li><b>Why the moments of a body at rest cancel.</b> A body that is not turning has no resultant turning effect. A body at rest also has no resultant force. Both must hold, which is why you use the moments equation and the vertical equation together.</li>
+      <li><b>Why the weight of a uniform rod acts at its midpoint.</b> Split the rod into very short pieces of equal weight. Each piece on one side of the midpoint has a matching piece the same distance on the other side, and their moments about the midpoint cancel. So the rod would balance on a pivot at its midpoint, and all its weight can be replaced by one force there.</li>
+      <li><b>Why you may take moments about any point.</b> If a body is at rest, it is not turning about any point, so the moments cancel about every point. Choosing a point where an unknown force acts makes that force drop out.</li>
+      <li><b>Why the other reaction is zero at the point of tilting.</b> Immediately before tilting, the beam is lifting off one support and is still resting on the other. A support can only push, and a beam that is leaving it is no longer pushing on it, so its reaction has dropped to zero.</li>
+      <li><b>Why only the perpendicular part of an angled force counts.</b> Split the force into a part along the rod and a part at right angles to it. The part along the rod has a line of action through the pivot, so its distance is zero. All the moment comes from the other part.</li>
+      <li><b>Why a smooth wall pushes at right angles.</b> Friction is the only way a surface can push along itself. With none, the wall can push only straight out from its surface.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the distance along a sloping rod, or the length of the whole rod, when the distance for a moment should be the perpendicular one.</li>
+      <li>Putting the weight of a uniform rod at the end instead of the midpoint, or forgetting the weight of a rod that is not light.</li>
+      <li>Taking moments about a point and then leaving out a force that acts away from it. Every force that does not pass through the point has a moment.</li>
+      <li>Adding clockwise and anticlockwise moments together. They must be subtracted, or given opposite signs.</li>
+      <li>Forgetting that a negative reaction means the beam has lifted off the support.</li>
+      <li>Using sine for the perpendicular part of a force when the angle is from the perpendicular. Ask which part is next to the angle.</li>
+      <li>In a ladder problem, using the length along the ladder, not the horizontal or vertical distance, for the moment of the weight or the wall&rsquo;s push.</li>
+      <li>Using {m:g=10} when the question says {m:g=9.8}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="moments">
+      <li><label><input type="checkbox"> find the moment of a force about a point, and say whether it is clockwise or anticlockwise</label></li>
+      <li><label><input type="checkbox"> add the moments of several forces to get a resultant moment</label></li>
+      <li><label><input type="checkbox"> use equilibrium (no resultant force, no resultant moment) to find the reactions on a beam</label></li>
+      <li><label><input type="checkbox"> place the weight of a uniform rod at its midpoint</label></li>
+      <li><label><input type="checkbox"> find the greatest load or distance before a beam tilts</label></li>
+      <li><label><input type="checkbox"> find the centre of mass of a non-uniform rod from moments</label></li>
+      <li><label><input type="checkbox"> find the moment of a force at an angle to a rod</label></li>
+      <li><label><input type="checkbox"> find the force from a hinge, with its two parts, size and direction</label></li>
+      <li><label><input type="checkbox"> solve a ladder problem against a smooth wall, if my board needs it</label></li>
+      <li><label><input type="checkbox"> say what each modelling assumption means and what changes if it fails</label></li>
+    </ul>
+  </div>
+</section>
+</main>
