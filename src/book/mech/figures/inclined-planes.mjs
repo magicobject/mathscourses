@@ -74,7 +74,7 @@ export const FIGURES = {
     'A slope at 30 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and T up the slope along the rope.'),
   'inclined-planes-hold-20': () => slope('hold-20', 20, [weight(1.4), reaction(drawn(1.4 * cosOf(20))), alongSlope('P', UP_SLOPE, drawn(1.4 * sinOf(20)))],
     'A block held at rest on a smooth slope at 20 degrees by a force up the slope',
-    'A slope at 20 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and P up the slope.', { angleLabel: '\u03b8' }),
+    'A slope at 20 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and P up the slope.'),
   'inclined-planes-faded-hold-55': () => slope('faded-hold-55', 55, [weight(1.2), reaction(drawn(1.2 * cosOf(55))), alongSlope('P', UP_SLOPE, drawn(1.2 * sinOf(55)))],
     'A block held at rest on a smooth slope at 55 degrees by a force up the slope',
     'A slope at 55 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and P up the slope.'),
