@@ -384,6 +384,15 @@ body nav.mainnav a{display:inline-flex;align-items:center;min-height:44px;}
 .toc a{display:inline-block;padding:4px 0;min-height:32px;color:var(--navy);}
 .to-top{position:fixed;right:14px;bottom:14px;z-index:70;min-height:44px;min-width:44px;padding:0 16px;border:2px solid var(--navy);border-radius:999px;background:var(--white);color:var(--navy);font:inherit;font-weight:700;box-shadow:var(--shadow);cursor:pointer;}
 @media (max-width:640px){.to-top{bottom:150px;}}
+/* A phone (480px and under): Top and the calculator are compact round icons at the screen edge, so each covers as little
+   text as possible (Top shows only the arrow; its name stays "Back to top"; the word shows again from 481px up). Top
+   shows only after three screens of scrolling (book.mjs). scroll-padding-bottom clears the whole stack (the calculator
+   icon's top edge is 246px up), so a focused control or an anchor jump is never left under either button (WCAG 2.2 2.4.11). */
+@media (max-width:480px){
+  html{scroll-padding-bottom:268px;}
+  .to-top{right:6px;box-sizing:border-box;width:44px;padding:0;}
+  .to-top-word{display:none;}
+}
 .q-feedback.ok::before{content:"\2713\00a0 ";}
 .q-feedback.oops::before{content:none;}
 .q-feedback.nearly::before{content:"\2248\00a0Nearly: ";font-weight:700;}
@@ -454,7 +463,10 @@ footer li a{display:inline-block;padding:.45rem .25rem;}
 .g-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:16px 0;}
 .g-tools select,.g-tools input{font:inherit;padding:8px 10px;border:2px solid var(--navy-mid);border-radius:8px;background:var(--white);color:var(--ink);}
 .g-count{margin:0;color:var(--ink-soft);flex-basis:100%;}
+.g-results-h{font-size:1.5rem;color:var(--navy);margin:0 0 10px;}
 .g-jump a{display:inline-block;padding:2px 8px;font-weight:700;}
+/* A letter with nothing showing while a filter or search is on: plain grey text, not a link (ink-soft, as other quiet text). */
+.g-jump a[aria-disabled="true"]{color:var(--ink-soft);font-weight:400;text-decoration:none;cursor:default;}
 [hidden]{display:none !important;}
 
 /* ---------- calculator (only inside questions where one is allowed) ---------- */
@@ -523,7 +535,7 @@ body:has(.calc:not([hidden]):not(.calc-floating)) .to-top{display:none;}
 /* On a phone the panel is a sheet across the bottom of the screen (it covers the buttons and has its own Close key), with
    smaller keys so the question being worked on stays in view above it. */
 @media (max-width:640px){
-  .calc-fab{bottom:208px;}
+  .calc-fab{bottom:202px;}
   .calc.calc-floating{left:8px;right:8px;bottom:8px;width:auto;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);}
   .calc-floating .calc-key{min-height:40px;}
   .calc-floating .calc-pad{gap:4px;}
@@ -533,6 +545,7 @@ body:has(.calc:not([hidden]):not(.calc-floating)) .to-top{display:none;}
   .calc-floating .calc-dismiss{min-height:44px;}
   body:has(.calc-floating:not([hidden])) .to-top{display:none;}
 }
+@media (max-width:480px){.calc-fab{right:6px;width:44px;height:44px;}}
 /* ---------- print: everything open, no controls ---------- */
 @media print{
   .qtable-wide{overflow:visible;}

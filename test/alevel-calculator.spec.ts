@@ -114,7 +114,7 @@ test.describe('where the icon sits', () => {
     await page.reload();
     await page.locator('.q').first().scrollIntoViewIfNeeded();
     await expect(fab(page)).toBeVisible();
-    expect((await fab(page).boundingBox())!.width).toBe(48);
+    expect((await fab(page).boundingBox())!.width).toBe(44);
   });
 
   test('on a phone it never covers a Check button', async ({ page }) => {

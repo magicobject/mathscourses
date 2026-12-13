@@ -706,23 +706,75 @@ function enhanceGlossary() {
     finderRequested = true;
     import('./book-search.mjs').then((m) => { find = m.searchIndex; apply(); }, () => {});
   };
+  // Each entry's own letter section, so a search can lift the matches into one ranked list and put them back after.
+  const homes = entries.map((entry) => ({ entry, section: entry.parentElement }));
+  const firstSection = document.querySelector('.g-letter');
+  const resultsHeading = el('h2', { class: 'g-results-h', text: 'Best matches first' }); // keeps the heading outline whole while the letter headings are hidden
+  const results = el('div', { class: 'g-results' }, resultsHeading);
+  results.hidden = true;
+  firstSection?.before(results);
+  const jumpLinks = [...document.querySelectorAll('.g-jump a[href^="#letter-"]')];
+  for (const link of jumpLinks) link.dataset.letterHref = link.getAttribute('href');
+  // 0 the name is the query; 1 the name starts with it; 2 the name has it inside; 3 a near miss on the name (a typo, a plural);
+  // 4 the words are only in the definition or notes.
+  const matchRank = (name, query, entry, isNearMiss) => {
+    const lowerName = name.toLowerCase();
+    if (lowerName === query) return 0;
+    if (lowerName.startsWith(query)) return 1;
+    if (lowerName.includes(query)) return 2;
+    if (isNearMiss) return 3;
+    return entry.textContent.toLowerCase().includes(query) ? 4 : -1;
+  };
   const apply = () => {
     const strand = filter.value;
     const query = search.value.trim().toLowerCase();
     if (query) loadFinder();
     const similar = find && query ? new Set(find(query, terms, terms.length).map((t) => t.u)) : null;
-    let shown = 0;
-    for (const entry of entries) {
+    const visibleEntries = [];
+    entries.forEach((entry, index) => {
       const okStrand = strand === 'all' || entry.dataset.strand === strand;
-      const okText = query === '' || entry.textContent.toLowerCase().includes(query) || (similar?.has(entry.id) ?? false);
-      const visible = okStrand && okText;
-      entry.hidden = !visible;
-      if (visible) shown += 1;
+      const rank = query === '' ? 0 : matchRank(terms[index].t, query, entry, similar?.has(entry.id) ?? false);
+      entry.hidden = !(okStrand && rank >= 0);
+      if (!entry.hidden) visibleEntries.push({ entry, rank, index });
+    });
+    const searching = query !== '';
+    if (searching) {
+      // Name matches first (stable, so each rank stays in A to Z order), then terms that only mention the word.
+      visibleEntries.sort((x, y) => x.rank - y.rank || x.index - y.index);
+      for (const { entry } of visibleEntries) results.append(entry);
+      for (const { entry, section } of homes) if (entry.hidden) section.append(entry); // a non-match goes back to its letter
+    } else {
+      for (const { entry, section } of homes) section.append(entry);
     }
+    results.hidden = !searching;
     for (const group of document.querySelectorAll('.g-letter')) {
-      group.hidden = ![...group.querySelectorAll('.g-entry')].some((e) => !e.hidden);
+      group.hidden = searching || ![...group.querySelectorAll('.g-entry')].some((e) => !e.hidden);
     }
-    status.textContent = `Showing ${shown} of ${entries.length} terms.`;
+    markJumpLetters(visibleEntries.map(({ entry }) => entry), searching, strand !== 'all');
+    status.textContent = `Showing ${visibleEntries.length} of ${entries.length} terms.`;
+  };
+  // While a filter or search is on, a letter with nothing showing is greyed and dropped from the Tab order; a letter with
+  // results jumps to its first visible entry (the letter sections themselves are hidden while a search lists by rank).
+  const markJumpLetters = (visible, isSearching, isFilteringByStrand) => {
+    const isFiltering = isSearching || isFilteringByStrand;
+    const firstEntryByLetter = new Map();
+    for (const entry of visible) {
+      const letter = homes.find((h) => h.entry === entry)?.section.id.replace('letter-', '');
+      if (letter && !firstEntryByLetter.has(letter)) firstEntryByLetter.set(letter, entry);
+    }
+    for (const link of jumpLinks) {
+      const letter = link.dataset.letterHref.replace('#letter-', '');
+      const hasResults = !isFiltering || firstEntryByLetter.has(letter);
+      if (hasResults) {
+        link.removeAttribute('aria-disabled');
+        link.setAttribute('href', isSearching ? `#${firstEntryByLetter.get(letter).id}` : link.dataset.letterHref);
+        link.removeAttribute('tabindex');
+      } else {
+        link.setAttribute('aria-disabled', 'true');
+        link.removeAttribute('href');
+        link.setAttribute('tabindex', '-1');
+      }
+    }
   };
   filter.addEventListener('change', apply);
   search.addEventListener('input', apply);
@@ -908,7 +960,8 @@ function initToc(main, after) {
   }
   if (kind === 'topic') addFastRoute(main, toc);
 
-  const top = el('button', { type: 'button', class: 'to-top', 'aria-label': 'Back to top', text: 'Top \u2191' });
+  const top = el('button', { type: 'button', class: 'to-top', 'aria-label': 'Back to top' });
+  top.append(el('span', { class: 'to-top-word', text: 'Top ' }), document.createTextNode('\u2191')); // a phone shows the arrow alone (CSS)
   top.hidden = true;
   // The A-level course's one calculator: an icon button stacked above Top, opening a floating keypad.
   const calcRoot = usesPageCalculator(main) ? createCalculator(layoutFor(main), { floating: true }) : null;
@@ -932,10 +985,15 @@ function initToc(main, after) {
   };
   let dodgeQueued = false;
   const queueDodge = () => { if (!dodgeQueued) { dodgeQueued = true; window.requestAnimationFrame(() => { dodgeQueued = false; dodge(); }); } };
-  window.addEventListener('scroll', () => { top.hidden = window.scrollY < 1200; queueDodge(); }, { passive: true });
+  window.addEventListener('scroll', () => { top.hidden = window.scrollY < topShowsAfterPx(); queueDodge(); }, { passive: true });
   document.addEventListener('click', () => setTimeout(queueDodge, 60));
   document.addEventListener('focusin', (e) => { top.classList.toggle('top-away', Boolean(e.target.matches?.('.q-input, .mx-cell, .duck-text, .timed-filter'))); });
   document.addEventListener('focusout', () => top.classList.remove('top-away'));
+}
+
+// How far down the page the Top button first shows: a screenful or two, or three screens on a phone, where it is least wanted.
+function topShowsAfterPx() {
+  return window.matchMedia('(max-width: 480px)').matches ? Math.max(1200, window.innerHeight * 3) : 1200;
 }
 
 // A table that scrolls sideways in its own box (.data-region, the Statistics book) says so in a line above it, but only
