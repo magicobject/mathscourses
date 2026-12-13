@@ -209,7 +209,7 @@ export const FIGURES = {
     desc: 'A graph with time in seconds across and the parts of the velocity in metres per second up. A solid line labelled i part starts at 8 and rises to 18 at 5 seconds. A dashed line labelled j part starts at 12 and falls below the time axis to minus 8 at 5 seconds.',
   }),
   'vectors-kinematics-worked-position': xy({
-    id: 'vectors-kinematics-worked-position', x: [12, 24, 2], y: [0, 8, 2], points: [{ x: 18, y: 1, label: 't = 0', dx: 12, dy: -14 }],
+    id: 'vectors-kinematics-worked-position', x: [11, 24, 2], y: [0, 8, 2], points: [{ x: 18, y: 1, label: 't = 0', dx: 12, dy: -14 }],
     vectors: [{ at: [18, 1], by: [4, 2], kind: 'velocity', label: 'u', labelAt: { dy: -4 } }, { at: [18, 1], by: [-1, 1], kind: 'acceleration', label: 'a', labelAt: { dx: -6 } }], key: true,
     title: 'A particle that starts near the x-axis, far to the right of the origin, with an initial velocity and an acceleration',
     desc: 'A graph of y against x, in metres, with equal scales. A dot at the point where x is 18 and y is 1 is labelled t = 0. From the dot, a dashed arrow labelled u points up and to the right, and a dotted arrow with a double head, labelled a, points up and to the left.',

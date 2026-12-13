@@ -49,7 +49,7 @@ export const FIGURES = {
     title: 'The weight and its two parts, with the angle theta between the weight and the part into the slope',
     desc: 'A dot with a solid arrow labelled W pointing straight down. Two dashed arrows leave the dot at a right angle to each other: one labelled W sin theta points down and to the left, along a slope, and one labelled W cos theta points down and to the right, into the slope. A small square marks their right angle, and an arc labelled theta marks the angle between the weight and the arrow labelled W cos theta.',
   }),
-  'inclined-planes-parts-35': () => slope('parts-35', 35, [weight(1.3), reaction(drawn(1.3 * cosOf(35))), ...partsOfWeight(35, 1.3)],
+  'inclined-planes-parts-35': () => slope('parts-35', 35, [weight(1.3, 'W', { labelSide: 'left' }), reaction(drawn(1.3 * cosOf(35))), ...partsOfWeight(35, 1.3).map((part) => (part.angle === INTO_SLOPE ? { ...part, labelSide: 'below' } : part))], // the cos label goes below its tip: to the right it would touch the slope's upright edge
     'A box on a smooth slope at 35 degrees, with the two parts of its weight',
     'A slope at 35 degrees with a box on it. Solid arrows: W straight down, and R away from the slope at a right angle. Dashed arrows for the parts of the weight: W sin 35 degrees down the slope and W cos 35 degrees into the slope.'),
   'inclined-planes-gentle-25': () => slope('gentle-25', 25, [weight(1.4, '30 N'), reaction(drawn(1.4 * cosOf(25))), ...partsOfWeight(25, 1.4, '30')],
