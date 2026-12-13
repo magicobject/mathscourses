@@ -107,12 +107,16 @@ test.describe('the figures and the links are drawn', () => {
     await expect(cyclist.locator('circle.pt[data-t="4"][data-y="11"]')).toHaveCount(1);
   });
 
-  test('the sketch of the braking car has a forward velocity arrow and a backward acceleration arrow, both dashed', async ({ page }) => {
+  test('the sketch of the braking car has a forward velocity arrow and a backward acceleration arrow, the velocity dashed and the acceleration dotted', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const figure = page.locator('svg[aria-labelledby="suvat-braking-car-t suvat-braking-car-d"]');
-    await expect(figure.locator('[data-force="u = 20 m s^-1"][data-angle="0"][data-kind="motion"]')).toHaveCount(1);
-    await expect(figure.locator('[data-force="a = -4 m s^-2"][data-angle="180"][data-kind="motion"]')).toHaveCount(1);
-    await expect(figure.locator('line.motion-arrow')).toHaveCount(2);
+    await expect(figure.locator('[data-force="u = 20 m s^-1"][data-angle="0"][data-kind="velocity"]')).toHaveCount(1);
+    await expect(figure.locator('[data-force="a = -4 m s^-2"][data-angle="180"][data-kind="acceleration"]')).toHaveCount(1);
+    await expect(figure.locator('.motion-arrow-group[data-force] line.velocity-arrow')).toHaveCount(1);
+    await expect(figure.locator('.motion-arrow-group[data-force] line.acceleration-arrow')).toHaveCount(1);
+    // the key names both styles, so a student can tell them apart without colour
+    await expect(figure.locator('line.velocity-arrow')).toHaveCount(2);
+    await expect(figure.locator('line.acceleration-arrow')).toHaveCount(2);
   });
 
   test('a question figure sits inside its question, after the question text', async ({ page }) => {
