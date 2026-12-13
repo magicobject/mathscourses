@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { forceDiagram, inclinedPlane, pulleySystem, beam, motionGraph, projectilePath } from '../src/book/mech/figure-lib.mjs';
+import { forceDiagram, inclinedPlane, pulleySystem, beam, motionGraph, motionLine, projectilePath } from '../src/book/mech/figure-lib.mjs';
 import { SAMPLES } from '../test/support/mech-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -17,7 +17,7 @@ const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'pu
 
 /** The first arrow drawn for the force with this label: its start (the shaft's first end) and tip (the head's first point). */
 function arrowOf(svg, forceLabel) {
-  const group = new RegExp(`<g class="force-arrow-group" data-force="${forceLabel}"[^>]*><line class="force-arrow" x1="([\\d.-]+)" y1="([\\d.-]+)" x2="([\\d.-]+)" y2="([\\d.-]+)"/><polygon class="arrowhead force-head" points="([\\d.-]+),([\\d.-]+)`).exec(svg);
+  const group = new RegExp(`<g class="(?:force|motion)-arrow-group" data-force="${forceLabel}"[^>]*><line class="(?:force|motion)-arrow" x1="([\\d.-]+)" y1="([\\d.-]+)" x2="([\\d.-]+)" y2="([\\d.-]+)"/><polygon class="arrowhead (?:force|motion)-head" points="([\\d.-]+),([\\d.-]+)`).exec(svg);
   assert.ok(group, `an arrow labelled ${forceLabel}`);
   const [startX, startY, , , tipX, tipY] = group.slice(1).map(Number);
   return { startX, startY, tipX, tipY, directionDegrees: (Math.atan2(startY - tipY, tipX - startX) * 180) / Math.PI };
@@ -180,6 +180,180 @@ test('a projectile path is the true parabola, drawn at equal scales, with its qu
   assert.throws(draw({ angle: 0 }), /never flies/);
 });
 
+test('a surface is drawn touching the block, hatched on the far side, below or above, and only when asked for', () => {
+  const below = SAMPLES.forceDiagramSurface();
+  assert.match(below, /data-surface="below"/);
+  const ground = /<g class="surface" data-surface="below"><line class="ground" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/.exec(below);
+  assert.equal(Number(ground[2]), 230 + 28, 'the ground line is level with the block\'s lower edge');
+  assert.ok([...below.matchAll(/<line class="ground-hatch" [^>]*y1="([\d.]+)"/g)].every((m) => Number(m[1]) > 258), 'the hatching is under the ground');
+  const above = SAMPLES.forceDiagramCeiling();
+  assert.equal(Number(/data-surface="above"><line class="ground" [^>]*y1="([\d.]+)"/.exec(above)[1]), 230 - 28, 'the ceiling is level with the block\'s upper edge');
+  assert.ok([...above.matchAll(/<line class="ground-hatch" [^>]*y1="([\d.]+)"/g)].every((m) => Number(m[1]) < 202), 'the hatching is over the ceiling');
+  assert.doesNotMatch(SAMPLES.forceDiagramBlock(), /surface/, 'no surface unless asked for');
+  const particle = forceDiagram({ forces: [{ label: 'W', angle: 270 }], surface: 'below', bodyLabel: 'P', ...meta('fd-ps') });
+  assert.match(particle, /<line class="ground" [^>]*y1="241"/, 'a particle rests on the ground with its lowest point on the line');
+  assert.throws(() => forceDiagram({ forces: [{ label: 'W', angle: 270 }], surface: 'side', ...meta('x') }), /"below" or "above"/);
+});
+
+test('a right-angle square is drawn where a force meets the surface, and only for a force perpendicular to it', () => {
+  const svg = SAMPLES.forceDiagramSurface();
+  const [square] = [...svg.matchAll(/<polyline class="angle-mark right-angle-mark" data-right-angle="R" points="([\d.-]+),([\d.-]+) ([\d.-]+),([\d.-]+) ([\d.-]+),([\d.-]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.ok(square, 'R has a right-angle mark');
+  assert.equal(square[1], 258, 'one arm lies along the ground, at the foot of the perpendicular');
+  assert.equal(square[5], 244, 'the other arm runs up the force\'s line, into the block');
+  assert.equal(square[0], 374, 'the foot is under the force\'s line (the centre, 360)');
+  const slope = SAMPLES.inclinedPlaneRightAngle();
+  assert.match(slope, /data-right-angle="R"/);
+  const [aX, aY, cornerX, cornerY, bX, bY] = /data-right-angle="R" points="([\d.-]+),([\d.-]+) ([\d.-]+),([\d.-]+) ([\d.-]+),([\d.-]+)"/.exec(slope).slice(1).map(Number);
+  const dot = (aX - cornerX) * (bX - cornerX) + (aY - cornerY) * (bY - cornerY);
+  assert.ok(Math.abs(dot) < 0.5, 'the two arms of the square are at right angles');
+  assert.equal(attrs(SAMPLES.inclinedPlane(), 'data-right-angle').length, 0, 'no mark unless asked for');
+  const draw = (extra, surface = 'below') => () => forceDiagram({ body: 'block', surface, forces: [{ label: 'R', angle: 90, ...extra }], ...meta('x') });
+  assert.throws(draw({ rightAngle: true }, null), /no surface/);
+  assert.throws(draw({ rightAngle: true, angle: 45 }), /not perpendicular/);
+  assert.throws(() => inclinedPlane({ angle: 30, forces: [{ label: 'W', angle: 270, rightAngle: true }], ...meta('x') }), /not perpendicular/);
+});
+
+test('forces that share a line are offset sideways so each is seen and labelled', () => {
+  const shared = SAMPLES.forceDiagramSharedLine();
+  const starts = ['R', 'T', 'a'].map((name) => arrowOf(shared, name).startX);
+  assert.deepEqual([...starts].sort((a, b) => a - b).map((x) => Math.round(x - 360)), [-38, 0, 38], 'three arrows up, spread evenly about the centre');
+  assert.equal(new Set(starts).size, 3);
+  assert.ok(Math.abs(arrowOf(shared, '4g').startX - 360) < 0.01, 'the lone weight is not moved');
+  assert.deepEqual(attrs(shared, 'data-offset'), ['-38', '38'], 'an arrow that has moved says by how much; the middle one has not moved');
+  const explicit = SAMPLES.forceDiagramOffsets();
+  assert.equal(arrowOf(explicit, 'T').startX, 384, 'a negative offset moves an upward arrow to the right (positive is to the left of its direction)');
+  assert.equal(arrowOf(explicit, 'N').startX, 336);
+  assert.equal(arrowOf(explicit, 'T').startY, 230 - 28, 'an offset arrow still starts on the block\'s outline');
+  assert.doesNotMatch(SAMPLES.forceDiagramBlock(), /data-offset/);
+  assert.match(SAMPLES.inclinedPlaneRightAngle(), /data-force="a"[^>]*data-offset="/, 'a dashed acceleration is moved off a force along the slope');
+  const draw = (extra) => () => forceDiagram({ body: 'block', forces: [{ label: 'T', angle: 90, ...extra }], ...meta('x') });
+  assert.throws(draw({ offset: 60 }), /off the body/);
+  assert.throws(draw({ offset: 'left' }), /offset of T must be a number/);
+  assert.throws(() => forceDiagram({ forces: [{ label: 'T', angle: 90, offset: 5 }], ...meta('x') }), /off the body/, 'a dot is too small to offset an arrow');
+  assert.throws(() => forceDiagram({ body: 'block', spreadParallel: true, forces: ['A', 'B', 'C', 'D'].map((name) => ({ label: name, angle: 90 })), ...meta('x') }), /no room to spread 4 arrows/);
+});
+
+test('a motion line is drawn to scale with an origin, a positive-direction arrow, marked positions and bodies with arrows', () => {
+  const svg = SAMPLES.motionLineCatchUp();
+  assert.match(svg, /data-figure="motionLine" data-range="0,60"/);
+  assert.match(svg, /<text class="svg-t alt" data-axis="x"[^>]*>x \(m\)</, 'the track is named with its unit');
+  assert.match(svg, /data-positive="right"/);
+  assert.match(svg, /<g class="mark-origin" data-at="0">[^]*?>O</);
+  assert.deepEqual(attrs(svg, 'data-at'), ['0', '30', '60', '0', '30'], 'the origin, two marked positions, then each body');
+  assert.deepEqual(attrs(svg, 'data-body'), ['A', 'B']);
+  assert.deepEqual(attrs(svg, 'data-force'), ['8 m s^-1', '5 m s^-1', 'a']);
+  assert.deepEqual(attrs(svg, 'data-kind'), ['velocity', 'velocity', 'acceleration'], 'a velocity is dashed and an acceleration dotted with a double head');
+  const centres = [...svg.matchAll(/<circle class="body-particle" cx="([\d.]+)"/g)].map((m) => Number(m[1]));
+  const ticks = [...svg.matchAll(/<g class="mark-(?:origin|position)" data-at="([\d.]+)"[^>]*><line class="tick" x1="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  const scale = (ticks[2][1] - ticks[0][1]) / 60;
+  assert.ok(Math.abs((centres[1] - centres[0]) - 30 * scale) < 0.01, 'bodies are placed to the same scale as the ticks');
+  assert.ok(Math.abs(centres[0] - ticks[0][1]) < 0.01, 'a body at 0 is over the origin');
+  assert.match(SAMPLES.motionLineOneBody(), /data-range="-10,40"/);
+  const draw = (extra) => () => motionLine({ range: [0, 10], ...meta('m'), ...extra });
+  assert.throws(draw({ range: [1, 10] }), /include 0/);
+  assert.throws(draw({ range: 5 }), /range as \[min, max\]/);
+  assert.throws(draw({ positions: [{ at: 12, label: 'x' }] }), /off the track/);
+  assert.throws(draw({ positions: [{ at: 0, label: 'x' }] }), /marked twice/);
+  assert.throws(draw({ positions: [{ at: 3, label: '' }] }), /position needs a label/);
+  assert.throws(draw({ bodies: [{ label: 'A', at: 1 }, { label: 'A', at: 2 }] }), /both labelled "A"/);
+  assert.throws(draw({ bodies: [{ label: 'A', at: 1, velocity: { label: 'v', direction: 'up' } }] }), /points right or left/);
+  assert.throws(draw({ bodies: [{ label: 'A', at: 0, velocity: { label: 'v', direction: 'left' } }] }), /run off the picture/);
+  assert.throws(draw({ axisLabel: '' }), /track needs a label/);
+  assert.throws(draw({ title: '' }), /title must not be empty/);
+});
+
+test('a motion graph can carry a second line: solid and dashed, each named at its end, both inside the axes', () => {
+  const svg = SAMPLES.velocityTimeTwoLines();
+  const lines = svg.match(/<polyline class="curve[^"]*"[^>]*>/g);
+  assert.equal(lines.length, 2);
+  assert.match(lines[0], /^<polyline class="curve" data-kind="velocity-time" data-points="0,0 6,12 12,12"/);
+  assert.match(lines[1], /^<polyline class="curve curve-b" data-kind="velocity-time" data-line="second" data-points="0,4 12,4"/);
+  assert.match(css + readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'css', 'book-alevel.css'), 'utf8'), /\.curve-b\{[^}]*stroke-dasharray/, 'the second line is dashed in CSS, not only coloured differently');
+  assert.deepEqual(attrs(svg, 'data-line-label'), ['A', 'B']);
+  const curves = SAMPLES.displacementTimeTwoCurves();
+  assert.equal(curves.match(/<polyline class="curve[^"]*"/g).length, 2);
+  assert.doesNotMatch(SAMPLES.velocityTime(), /data-line|curve-b/, 'one line is drawn as before');
+  const draw = (extra) => () => motionGraph({ kind: 'velocity-time', points: [[0, 0], [2, 4]], lineLabel: 'A', x: [0, 4, 1], y: [0, 5, 1], second: { points: [[0, 1], [3, 2]], label: 'B' }, ...meta('g'), ...extra });
+  assert.doesNotThrow(draw({}));
+  assert.throws(draw({ second: { points: [[0, 1], [3, 9]], label: 'B' } }), /second line\): the point \(3, 9\) is outside the axes/);
+  assert.throws(draw({ second: { points: [[0, 1], [3, 2]], label: '' } }), /second line needs a label/);
+  assert.throws(draw({ lineLabel: '' }), /first line.*needs a label/);
+  assert.throws(draw({ lineLabel: 'B' }), /both lines are labelled "B"/);
+  assert.throws(draw({ second: { label: 'B' } }), /second line\): give either points or a curve/);
+});
+
+test('pulley arrows can be given a length, drawn in proportion to a value, or drawn at one neutral length for an unknown', () => {
+  const length = (svg, name, section) => {
+    const group = svg.slice(svg.indexOf(`data-particle="${section}"`));
+    const [x0, y0, x1, y1] = new RegExp(`data-force="${name}"[^>]*><line class="force-arrow" x1="([\\d.-]+)" y1="([\\d.-]+)" x2="([\\d.-]+)" y2="([\\d.-]+)"`).exec(group).slice(1).map(Number);
+    return Math.hypot(x1 - x0, y1 - y0) + 20; // plus the head
+  };
+  const equal = SAMPLES.pulleyHanging();
+  assert.equal(length(equal, '3g', 'left'), length(equal, '5g', 'right'), 'without options every arrow is as long as the next, as always');
+  const scaled = SAMPLES.pulleyProportional();
+  const [light, heavy] = [length(scaled, '3g', 'left'), length(scaled, '5g', 'right')];
+  assert.ok(Math.abs(light / heavy - 29.4 / 49) < 0.01, `the weights are in the ratio of their values (${light} to ${heavy})`);
+  assert.ok(Math.abs(heavy - 1.2 * 110) < 0.5, 'the largest force is drawn at 1.2 times the base length');
+  const unknowns = [length(scaled, 'T', 'left'), length(scaled, 'T', 'right')];
+  assert.equal(unknowns[0], unknowns[1], 'every unknown is drawn at the same length, so its length tells nothing');
+  assert.ok(Math.abs(unknowns[0] - 0.8 * 110) < 0.5, 'the neutral length');
+  assert.deepEqual(attrs(scaled, 'data-unknown'), ['true', 'true']);
+  assert.doesNotMatch(equal, /data-unknown/);
+  const draw = (left, extra = {}) => () => pulleySystem({ left: { label: 'A', forces: left }, right: { label: 'B' }, ...meta('p'), ...extra });
+  const own = pulleySystem({ left: { label: 'A', forces: [{ label: 'T', direction: 'up', length: 1.2 }, { label: 'W', direction: 'down', length: 0.5 }] }, right: { label: 'B' }, ...meta('p') });
+  assert.ok(length(own, 'T', 'left') > 2 * length(own, 'W', 'left') - 20, 'a force given its own length is drawn at it');
+  assert.throws(draw([{ label: 'T', direction: 'up', length: 3 }]), /between 0.5 and 1.4/);
+  assert.throws(draw([{ label: 'T', direction: 'up', unknown: true, length: 1 }]), /unknown, so it has no length or value/);
+  assert.throws(draw([{ label: 'T', direction: 'up' }], { proportional: true }), /needs a value above 0/);
+  assert.throws(draw([{ label: 'T', direction: 'up', value: 100 }, { label: 'W', direction: 'down', value: 1 }], { proportional: true }), /too small/);
+  const unknownDiagram = SAMPLES.forceDiagramUnknown();
+  const lengths = ['R', 'P'].map((name) => { const a = arrowOf(unknownDiagram, name); return Math.hypot(a.tipX - a.startX, a.tipY - a.startY); });
+  assert.ok(Math.abs(lengths[0] - 0.8 * 110) < 0.5 && Math.abs(lengths[1] - 0.8 * 110) < 0.5, 'a force diagram draws an unknown at the neutral length too');
+  assert.throws(() => forceDiagram({ forces: [{ label: 'R', angle: 90, unknown: true, length: 1 }], ...meta('x') }), /unknown, so it has no length/);
+});
+
+test('a velocity, an acceleration and a force are three different line styles, with a key naming them', () => {
+  const svg = SAMPLES.forceDiagramMotionKinds();
+  assert.match(svg, /<g class="motion-arrow-group" data-force="v"[^>]*data-kind="velocity"[^>]*><line class="motion-arrow velocity-arrow"[^>]*\/><polygon class="arrowhead motion-head"[^>]*\/><\/g>/, 'a velocity is dashed with one head');
+  const acceleration = /<g class="motion-arrow-group" data-force="a"[^>]*data-kind="acceleration"[^>]*><line class="motion-arrow acceleration-arrow"[^>]*\/>((?:<polygon[^>]*\/>)+)<\/g>/.exec(svg);
+  assert.equal(acceleration[1].match(/<polygon/g).length, 2, 'an acceleration has a double head');
+  assert.match(css, /\.acceleration-arrow\{[^}]*stroke-dasharray:2 8/, 'and is dotted');
+  assert.match(css, /\.motion-arrow\{[^}]*stroke-dasharray:12 7/, 'where a velocity is dashed');
+  assert.match(svg, /<g class="force-arrow-group" data-force="P"[^>]*><line class="force-arrow"[^>]*\/><polygon class="arrowhead force-head"[^>]*\/><\/g>/, 'and a force is solid');
+  assert.deepEqual(attrs(svg, 'data-key'), ['force', 'velocity', 'acceleration'], 'the key lists each kind drawn, in a fixed order');
+  assert.ok([...svg.matchAll(/<text class="svg-t small" x="[\d.]+" y="[\d.]+" text-anchor="start">(force|velocity|acceleration)</g)].length === 3, 'with its name');
+  assert.doesNotMatch(SAMPLES.forceDiagramSurface(), /class="key"/, 'no key unless asked for');
+  const line = SAMPLES.motionLineKey();
+  assert.deepEqual(attrs(line, 'data-kind'), ['velocity', 'acceleration']);
+  assert.deepEqual(attrs(line, 'data-key'), ['velocity', 'acceleration']);
+  assert.throws(() => forceDiagram({ forces: [{ label: 'v', angle: 0, kind: 'speed' }], ...meta('x') }), /neither "force" nor "motion"/);
+});
+
+test('a motion graph can keep its line off the numbers, hide what a worked example should not show, split a shaded area and mark with a cross', () => {
+  const aids = SAMPLES.velocityTimeReadingAids();
+  const plain = SAMPLES.velocityTime();
+  const index = (svg, text) => svg.indexOf(text);
+  assert.ok(index(aids, 'data-tick-x="2"') > index(aids, '<polyline class="curve"'), 'with a halo the numbers are drawn after the line, so it cannot strike through them');
+  assert.ok(index(plain, 'data-tick-x="2"') < index(plain, '<polyline class="curve"'), 'and without it they are drawn before, as always');
+  assert.match(aids, /class="svg-t small halo" data-tick-x="2"/);
+  assert.match(css, /\.svg-t\.halo\{[^}]*paint-order:stroke/);
+  assert.deepEqual(numbers(aids, 'data-tick-y'), [2, 4, 6, 10], 'the hidden tick number is not in the figure at all');
+  assert.equal([...aids.matchAll(/<line class="tick"/g)].length, [...plain.matchAll(/<line class="tick"/g)].length, 'but its tick is');
+  assert.doesNotMatch(aids, /hidden/, 'a hidden mark leaves no trace');
+  assert.match(aids, /<line class="shade-split" data-t="4"/, 'the shaded area is split at t = 4');
+  assert.doesNotMatch(aids, /<circle class="pt"/, 'a cross is not a plotted point');
+  assert.match(aids, /<path class="mark-cross" data-label-at="4,8"/);
+  assert.doesNotMatch(aids, /data-t="4" data-y/);
+  assert.doesNotMatch(plain, /halo|shade-split|mark-cross/);
+  const draw = (extra) => () => motionGraph({ kind: 'velocity-time', points: [[0, 0], [4, 8], [10, 8]], x: [0, 12, 2], y: [0, 10, 2], shade: { from: 0, to: 10 }, ...meta('g'), ...extra });
+  assert.throws(draw({ shade: { from: 0, to: 10, split: 12 } }), /split \(12\) must lie inside/);
+  assert.throws(draw({ shade: { from: 0, to: 10, split: 0 } }), /split \(0\) must lie inside/);
+  assert.doesNotThrow(draw({ shade: { from: 0, to: 10, split: [4, 6] } }));
+  assert.throws(draw({ marks: [{ t: 4, y: 8, style: 'star' }] }), /point, cross or none/);
+  assert.doesNotMatch(draw({ marks: [{ t: 4, y: 8, label: 'A', style: 'none' }] })(), /<circle class="pt"|mark-cross/);
+});
+
 test('every figure refuses an empty title or desc, has its title and desc linked, and fits a 720-wide viewBox', () => {
   for (const [name, draw] of Object.entries(SAMPLES)) {
     const svg = draw();
@@ -194,14 +368,28 @@ test('every figure refuses an empty title or desc, has its title and desc linked
 const PINNED = {
   forceDiagramParticle: '3a22b17fb021041b',
   forceDiagramBlock: 'b2cd9cb86743cf55',
+  forceDiagramSurface: '74a1ed7894c5cb93',
+  forceDiagramCeiling: 'f1b6d369b86ab3bd',
+  forceDiagramSharedLine: 'e14b9efae52bf009',
+  forceDiagramOffsets: '47713d6d569a7f0e',
+  forceDiagramMotionKinds: '9fcb775cbf078d3a',
+  forceDiagramUnknown: '4b8d1075f3db5c9f',
   inclinedPlane: '1c793e7ff50f0c30',
   inclinedPlaneShallow: '50fcd27f092c2e04',
+  inclinedPlaneRightAngle: 'a209d59ed3956aa8',
   pulleyHanging: '861efeb3f8903551',
   pulleyTable: 'f3500e5beebfb921',
+  pulleyProportional: 'c926e0f8810573d8',
   beam: 'b13aed560f29ab75',
   beamReactions: 'b7662a8ff45c3aed',
   velocityTime: '6042012ce64ac533',
   displacementTime: '3ef081f1ee127b94',
+  velocityTimeTwoLines: '3d665ae2720f8c90',
+  displacementTimeTwoCurves: '7fc3ddc89ed7707d',
+  motionLineOneBody: '5572cc2f165c5dff',
+  motionLineCatchUp: 'c34481c416c0353b',
+  velocityTimeReadingAids: '3378d658baeb85de',
+  motionLineKey: '76cd0ec4084653f8',
   projectileLevel: '15aa6f57b73d25a9',
   projectileCliff: '0bcb366f7650965e',
 };
