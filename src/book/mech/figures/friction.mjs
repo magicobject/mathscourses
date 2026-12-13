@@ -157,8 +157,8 @@ export const FIGURES = {
   }),
   'friction-q-slope-limiting': () => onSlope('q-slope-limiting', {
     title: 'A block on the point of slipping down a slope',
-    desc: 'A block on a slope at 35 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down. An arrow labelled R points away from the slope, at a right angle to it. An arrow labelled F, the friction, points up the slope.',
-    angle: 35,
+    desc: 'A block on a slope at 38 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down. An arrow labelled R points away from the slope, at a right angle to it. An arrow labelled F, the friction, points up the slope.',
+    angle: 38,
     forces: [weight, unknownNormalReaction, frictionUpSlope],
   }),
   'friction-q-slope-suitcase': () => onSlope('q-slope-suitcase', {
@@ -229,6 +229,12 @@ export const FIGURES = {
     bodyLabel: '5 kg',
     forces: [weight, push('12 N'), { label: 'C', angle: 104, unknown: true }],
   }),
+  'friction-block-slope-35': () => onSlope('block-slope-35', {
+    title: 'A block at rest on a rough slope, with the reaction and the friction',
+    desc: 'A block on a slope at 35 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the slope at a right angle to it, and an arrow labelled F, the friction, points up the slope.',
+    angle: 35,
+    forces: [weight, unknownNormalReaction, frictionUpSlope],
+  }),
   'friction-q-block-rest': () => onFloor('q-block-rest', {
     title: 'A block pushed gently along a rough floor',
     desc: 'A block labelled 6 kilograms on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 15 N points to the right and an arrow labelled F, the friction, points to the left.',
@@ -275,9 +281,9 @@ export const FIGURES = {
   }),
   'friction-q-sledge-flip': () => onSlope('q-sledge-flip', {
     title: 'A sledge pulled up a slope',
-    desc: 'A block on a slope at 25 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down and an arrow labelled R points away from the slope at a right angle to it. An arrow labelled 20 N points up the slope and an arrow labelled F, the friction, points down the slope. A dotted arrow labelled a equals 1.5 metres per second squared, up the slope, shows the acceleration.',
+    desc: 'A block on a slope at 25 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down and an arrow labelled R points away from the slope at a right angle to it. An arrow labelled 40 N points up the slope and an arrow labelled F, the friction, points down the slope. A dotted arrow labelled a equals 1.5 metres per second squared, up the slope, shows the acceleration.',
     angle: 25,
-    forces: [weight, normalReaction, alongSlope('20 N', 'up'), frictionDownSlope, alongSlope('a = 1.5 m s^-2', 'up', { kind: 'acceleration', length: 0.8 })],
+    forces: [weight, normalReaction, alongSlope('40 N', 'up'), frictionDownSlope, alongSlope('a = 1.5 m s^-2', 'up', { kind: 'acceleration', length: 0.8 })],
   }),
   // ---- exam style ----
   'friction-exam-crate': () => onFloor('exam-crate', {
