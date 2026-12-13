@@ -16,7 +16,8 @@ const listPoints = (kind, points) => points.map(([time, value]) => `(${time} s, 
 
 /** A graph of straight sections: `shape` says in words what the picture looks like, and the points follow. */
 const straight = (kind, id, title, shape, points, x, y, extra = {}) => () => motionGraph({
-  kind, points, x, y, id, title,
+    tickHalo: true,
+  kind, points, x, y, id, title, tickHalo: true,
   desc: `${shape} Straight sections join these points, given as time and ${QUANTITY[kind].word} in ${QUANTITY[kind].unit}: ${listPoints(kind, points)}.`,
   ...extra,
 });
@@ -99,6 +100,7 @@ export const FIGURES = {
     [[0, 0], [4, 12], [7, 12], [12, -8]], [0, 13, 1], [-8, 16, 4],
   ),
   'kinematics-graphs-curve-speeding-up': () => motionGraph({
+    tickHalo: true,
     kind: 'displacement-time', curve: (t) => (t * t) / 2, domain: [0, 6], x: [0, 7, 1], y: [0, 20, 4],
     marks: [{ t: 2, y: 2, label: '(2, 2)', dx: 14, dy: 22 }, { t: 6, y: 18, label: '(6, 18)', dx: -14, dy: 6, anchor: 'end' }],
     id: 'kinematics-graphs-curve-speeding-up', title: 'Displacement against time for a particle that moves away from O faster and faster',
@@ -130,12 +132,14 @@ export const FIGURES = {
     [[0, 12], [8, -4], [12, -4]], [0, 14, 4], [-6, 14, 4],
   ),
   'kinematics-graphs-curve-chord': () => motionGraph({
+    tickHalo: true,
     kind: 'displacement-time', curve: (t) => (t * t) / 4, domain: [0, 8], x: [0, 9, 1], y: [0, 16, 4],
     marks: [{ t: 4, y: 4, label: 'P', dx: 12, dy: 22 }, { t: 8, y: 16, label: 'Q', dx: -14, dy: 6, anchor: 'end' }],
     id: 'kinematics-graphs-curve-chord', title: 'Displacement against time for a particle, with two points P and Q on the curve',
     desc: 'A graph with time in seconds across and displacement in metres up. A curve starts at the origin, nearly flat, and gets steeper. Point P is on the curve where the time is 4 seconds and point Q where the time is 8 seconds.',
   }),
   'kinematics-graphs-curve-flattening': () => motionGraph({
+    tickHalo: true,
     kind: 'displacement-time', curve: (t) => 10 * t - t * t, domain: [0, 5], x: [0, 6, 1], y: [0, 30, 5],
     id: 'kinematics-graphs-curve-flattening', title: 'Displacement against time for a particle, drawn as a curve',
     desc: 'A graph with time in seconds across and displacement in metres up. A curve starts at the origin, rises steeply, and bends over until it is level at the right-hand end.',
@@ -210,6 +214,7 @@ export const FIGURES = {
     [[0, 0], [6, 9], [16, 9], [20, 0]], [0, 22, 2], [0, 10, 2], { shade: { from: 0, to: 20 } },
   ),
   'kinematics-graphs-tram-displacement': () => motionGraph({
+    tickHalo: true,
     kind: 'displacement-time', curve: tramDisplacement, domain: [0, 20], x: [0, 22, 2], y: [0, 140, 20],
     id: 'kinematics-graphs-tram-displacement', title: 'Displacement against time for the same tram: a curve, then a straight line, then a curve',
     desc: 'A graph with time in seconds across and displacement in metres up. A curve starts at the origin, nearly flat, and gets steeper. It then becomes a straight sloping line. At the right it bends over and gets flatter, ending level.',
@@ -254,12 +259,18 @@ export const FIGURES = {
   'kinematics-graphs-flip-find-v': velocity(
     'kinematics-graphs-flip-find-v', 'Velocity against time for a car that speeds up from rest and then keeps a steady velocity V',
     'A graph with time in seconds across and velocity in metres per second up. The line rises from the origin to a velocity called V, then runs level. The velocity V is where the line first becomes level.',
-    [[0, 0], [5, 12], [15, 12]], [0, 16, 2], [0, 14, 2], { shade: { from: 0, to: 15 }, marks: [{ t: 5, y: 12, label: 'V', dy: -14 }] },
+    [[0, 0], [5, 12], [15, 12]], [0, 16, 2], [0, 16, 4], {
+      shade: { from: 0, to: 15 }, hideTickLabels: { y: [12] }, marks: [{ t: 5, y: 12, label: 'V', style: 'cross', dy: -14 }],
+      desc: 'A graph with time in seconds across and velocity in metres per second up. The line rises from the origin to a velocity called V, then runs level until 15 seconds. The area under the line is hatched.',
+    },
   ),
   'kinematics-graphs-flip-braking': velocity(
     'kinematics-graphs-flip-braking', 'Velocity against time for a car braking steadily to rest',
     'A graph with time in seconds across and velocity in metres per second up. A straight line falls from a high start on the velocity axis to the time axis, and the triangle under it is hatched.',
-    [[0, 20], [5, 0]], [0, 6, 1], [0, 24, 4], { shade: { from: 0, to: 5 } },
+    [[0, 20], [5, 0]], [0, 7, 2], [0, 24, 4], {
+      shade: { from: 0, to: 5 }, marks: [{ t: 5, y: 0, label: 'T', style: 'cross', dy: -14 }],
+      desc: 'A graph with time in seconds across and velocity in metres per second up. A straight line falls from 20 metres per second on the velocity axis to the time axis, at a time called T, and the triangle under it is hatched.',
+    },
   ),
   'kinematics-graphs-flip-which-story': velocity(
     'kinematics-graphs-flip-which-story', 'Velocity against time: a rise from the origin, a level section, then a fall to the time axis',
