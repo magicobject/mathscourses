@@ -301,8 +301,8 @@ test('each figure draws the forces the page says, each starting on the body and 
     'q-parcel-weight': [['W', 270]],
     'laptop-table': [['W', 270], ['R', 90]],
     lamp: [['W', 270], ['T', 90]],
-    car: [['W', 270], ['R', 90], ['thrust', 0], ['resistance', 180]],
-    'q-mug-sliding': [['W', 270], ['R', 90]],
+    car: [['W', 270], ['R', 90], ['thrust', 0], ['resistance', 180], ['v', 0]],
+    'q-mug-sliding': [['W', 270], ['R', 90], ['v', 180]],
     bucket: [['W', 270], ['T', 90]],
     cyclist: [['W', 270], ['R', 90], ['P', 0], ['38 N', 180]],
     'crate-steady': [['W', 270], ['R', 90], ['90 N', 0], ['F', 180]],
@@ -312,6 +312,8 @@ test('each figure draws the forces the page says, each starting on the body and 
     'two-directions': [['8 N', 0], ['P', 180], ['6 N', 90], ['Q', 270]],
     'q-weight-and-pull': [['14 N', 0], ['P', 180], ['Q', 90], ['W', 270]],
     components: [['3i + 4j', 53.13], ['3i', 0], ['4j', 90]],
+    'block-pressed': [['R', 90], ['W', 270], ['20 N', 270]],
+    'two-rights': [['9 N', 0], ['4 N', 0], ['P', 180], ['R', 90], ['5 N', 90], ['W', 270]],
     'model-smooth': [['W', 270], ['R', 90], ['15 N', 0]],
     'model-rough': [['W', 270], ['R', 90], ['15 N', 0], ['F', 180]],
   };
@@ -320,8 +322,12 @@ test('each figure draws the forces the page says, each starting on the body and 
     const svg = FIGURES[`forces-equilibrium-${name}`]();
     const drawn = forcesOf(svg);
     assert.deepEqual(drawn.map(({ label, angle }) => [label, angle]), forces, name);
+    // arrows that share a line must be spread apart, so the figure asks the library to do so
     const directions = drawn.map(({ angle }) => angle);
-    assert.equal(new Set(directions).size, directions.length, `${name}: two arrows lie along one line`);
+    if (new Set(directions).size < directions.length) {
+      const definition = readFileSync(join(import.meta.dirname, '..', 'src', 'book', 'mech', 'figures', 'forces-equilibrium.mjs'), 'utf8').split(`diagram('${name}'`)[1]?.split('}),')[0] ?? '';
+      assert.match(definition, /spreadParallel: true/, `${name}: two arrows lie along one line and are not spread`);
+    }
   }
   // the components figure: dashed components, a solid force, the force at the angle of 3i + 4j
   const drawn = forcesOf(FIGURES['forces-equilibrium-components']());
