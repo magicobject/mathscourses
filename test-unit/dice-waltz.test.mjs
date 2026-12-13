@@ -61,3 +61,16 @@ test('the bars play as the printed repeats ask: first half twice (two endings), 
   assert.equal(order[15].bass, 'bassSecondEnding');
   assert.ok(order.filter((step) => step.bass === 'bassSecondEnding').length === 1);
 });
+
+test('the nine bars corrected against two other transcriptions keep their corrections', () => {
+  const pitches = (bar, hand) => WALTZ.bars[bar][hand].map(([midiNote]) => midiNote);
+  assert.equal(pitches(4, 'bass').at(-1), 47);
+  assert.deepEqual(pitches(23, 'bass'), [53, 52, 50, 52, 53, 55]);
+  assert.equal(pitches(39, 'bass')[4], 47);
+  assert.deepEqual(pitches(44, 'treble').slice(-2), [69, 71]);
+  assert.deepEqual(pitches(103, 'bass'), [52, 55]);
+  assert.equal(pitches(122, 'bass')[4], 50);
+  assert.equal(pitches(132, 'treble')[3], 71);
+  assert.equal(pitches(138, 'bass')[4], 48);
+  assert.deepEqual(pitches(158, 'bass'), [43]);
+});
