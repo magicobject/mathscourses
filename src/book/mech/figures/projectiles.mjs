@@ -172,7 +172,7 @@ export const FIGURES = {
   // ---- lesson 4: where is it at a given moment ----
   'projectiles-worked-wall': () => flight({
     id: 'projectiles-worked-wall', across: 18, up: 8,
-    labels: { speed: 'u', angle: THETA }, components: { across: '18', up: '8' },
+    labels: { speed: 'u', angle: THETA, range: 'range' }, components: { across: '18', up: '8' },
     title: 'A ball kicked from level ground with parts 18 across and 8 up',
     desc: 'The path of a ball launched from level ground with a velocity whose parts are 18 metres per second across and 8 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The wall in the question stands between the launch point and the landing point, and is not drawn.',
   }),
@@ -185,13 +185,13 @@ export const FIGURES = {
   }),
   'projectiles-faded-crossbar': () => flight({
     id: 'projectiles-faded-crossbar', across: 20, up: 9,
-    labels: { speed: 'u', angle: THETA }, components: { across: '20', up: '9' },
+    labels: { speed: 'u', angle: THETA, range: 'range' }, components: { across: '20', up: '9' },
     title: 'A rugby ball kicked from level ground with parts 20 across and 9 up',
     desc: 'The path of a rugby ball launched from level ground with a velocity whose parts are 20 metres per second across and 9 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The crossbar in the question is 25 metres from the kick, and is not drawn.',
   }),
   'projectiles-question-fence': () => flight({
     id: 'projectiles-question-fence', across: 24, up: 10, asked: true,
-    labels: { speed: 'u', angle: THETA  }, components: { across: '24', up: '10' },
+    labels: { speed: 'u', angle: THETA , range: 'range' }, components: { across: '24', up: '10' },
     title: 'A ball hit from level ground with parts 24 across and 10 up',
     desc: 'The path of a ball launched from level ground with a velocity whose parts are 24 metres per second across and 10 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The fence in the question stands between the launch point and the landing point, and is not drawn.',
   }),
@@ -204,7 +204,7 @@ export const FIGURES = {
   }),
   'projectiles-question-top': () => flight({
     id: 'projectiles-question-top', across: 14, up: 11.76, asked: true,
-    labels: { speed: 'u', angle: THETA, maxHeight: 'h'  }, components: { across: '14', up: '11.76' },
+    labels: { speed: 'u', angle: THETA, maxHeight: 'h' , range: 'range' }, components: { across: '14', up: '11.76' },
     title: 'A ball launched with parts 14 across and 11.76 up',
     desc: 'The path of a ball launched from level ground with a velocity whose parts are 14 metres per second across and 11.76 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The greatest height is a dimension line labelled h, drawn at the highest point of the path.',
   }),

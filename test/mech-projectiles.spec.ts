@@ -54,9 +54,9 @@ test.describe('the page marks answers as it promises', () => {
   });
 
   test('leaving gravity out of the height gives its own message, and a time that is not squared another', async ({ page }) => {
-    const left = await answer(page, ...FENCE_HEIGHT, '6');
+    const left = await answer(page, ...FENCE_HEIGHT, '7.5');
     await expect(left.locator('.q-feedback')).toContainText('Gravity');
-    const squared = await answer(page, ...FENCE_HEIGHT, '3.06');
+    const squared = await answer(page, ...FENCE_HEIGHT, '3.825');
     await expect(squared.locator('.q-feedback')).toContainText('squared');
     await expect(await answer(page, ...FENCE_HEIGHT, '4.74')).toHaveClass(/q-correct/);
   });
