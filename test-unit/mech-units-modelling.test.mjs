@@ -157,7 +157,7 @@ const FORCES = {
   'units-modelling-smooth-slope': ['W', 'R'],
   'units-modelling-rough-slope': ['W', 'R', 'F'],
   'units-modelling-uniform-beam': [],
-  'units-modelling-question-string': ['30 N', '?'],
+  'units-modelling-question-string': ['30 N'],
   'units-modelling-question-table': ['W', 'R', 'P', '?'],
 };
 
@@ -176,7 +176,8 @@ test('each figure is drawn the same way every time, carries the forces the page 
 test('the question figures give only the values the question gives, and never an answer', () => {
   const string = FIGURES['units-modelling-question-string']();
   assert.match(string, /data-force="30 N"/);
-  assert.match(string, /data-force="\?"/);
+  assert.doesNotMatch(string, /data-force="\?"/);
+  // K has no arrow at all, so no arrow length can show that the two pulls are equal.
   // The right option (the pull on Q equals the pull on P) must not be readable from the figure: no 30 N on Q's side.
   assert.equal((string.match(/data-force="30 N"/g) ?? []).length, 1);
   const table = FIGURES['units-modelling-question-table']();

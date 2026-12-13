@@ -113,7 +113,7 @@ test.describe('the figures are drawn', () => {
       'units-modelling-smooth-slope': ['W', 'R'],
       'units-modelling-rough-slope': ['W', 'R', 'F'],
       'units-modelling-uniform-beam': [],
-      'units-modelling-question-string': ['30 N', '?'],
+      'units-modelling-question-string': ['30 N'],
       'units-modelling-question-table': ['W', 'R', 'P', '?'],
     };
     for (const [id, labels] of Object.entries(figures)) {

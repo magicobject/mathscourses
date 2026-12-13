@@ -67,12 +67,12 @@ export const FIGURES = {
   'units-modelling-question-string': () => pulleySystem({
     variant: 'hanging',
     left: { label: 'E', forces: [{ label: '30 N', direction: 'up' }] },
-    right: { label: 'F', forces: [{ label: '?', direction: 'up' }] },
+    right: { label: 'K', forces: [] },
     leftDrop: 0.4,
     rightDrop: 0.6,
     id: 'units-modelling-question-string',
-    title: 'Two particles on a string over a pulley, with the pull on one side marked 30 newtons and on the other marked with a question mark',
-    desc: 'A pulley fixed to a support with a string over it. Particle E hangs on the left with an upward arrow labelled 30 N. Particle F hangs on the right with an upward arrow labelled with a question mark.',
+    title: 'Two particles on a string over a pulley, with the pull on one side marked 30 newtons and on the other not marked',
+    desc: 'A pulley fixed to a support with a string over it. Particle E hangs on the left with an upward arrow labelled 30 N. Particle K hangs on the right with no arrow drawn, because the pull on it is the thing to find.',
   }),
 
   // ---- a question: the forces on a box pushed along a table, modelled as a particle ----
