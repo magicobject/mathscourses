@@ -565,7 +565,7 @@ export const STARTERS = [
     discuss: 'There are billions of billions of grids, but a puzzle setter has to make sure that only one grid fits the clues. How could you check?',
     notes: 'The 6.7 \u00d7 10<sup>21</sup> grids include ones that are the same apart from relabelling the digits, turning or reflecting; the number that are really different is about 5.5 billion. The 12 completions in (b) can be checked by hand if there is time.',
     sources: [
-      'B. Felgenhauer and F. Jarvis, Mathematics of Sudoku I, Mathematical Spectrum 39 (2006)',
+      'B. Felgenhauer and F. Jarvis, Mathematics of Sudoku I (University of Sheffield, January 2006)',
       'J.-P. Delahaye, The Science behind Sudoku, Scientific American, June 2006',
     ],
   },

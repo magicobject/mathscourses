@@ -61,7 +61,7 @@ export const STARTERS = [
     story: [
       "The Alhambra is a palace and fortress in Granada, Spain. Most of what visitors see was built in the 1200s and 1300s, when the Nasrid dynasty ruled the area. Its walls, floors and ceilings are covered with tiles, plaster and carved wood in beautiful geometric patterns.",
       "Patterns like these were drawn with only a compass and a straight edge. A circle is divided into equal parts to give a star with 6, 8, 10 or 12 points, and the star is repeated across the wall.",
-      "In 1944 it was claimed that the Alhambra contains all seventeen possible types of repeating wallpaper pattern. Later mathematicians looked closely at the walls, and the claim is now disputed.",
+      "There are seventeen possible types of repeating wallpaper pattern. In 1944 a researcher reported finding 11 of them in the Alhambra; later writers claimed that all seventeen are there. That claim is now disputed.",
     ],
     task: {
       prompt: "An Alhambra-style star has 8 equal points. How many lines of symmetry does it have? What is the smallest angle you can turn it so that it looks the same? How many different turns (counting the full 360&deg; turn) bring it back onto itself?",
@@ -135,7 +135,7 @@ export const STARTERS = [
     story: [
       "Jackson Pollock (1912 to 1956) was an American painter. In the late 1940s he laid huge canvases on the floor and dripped and poured paint onto them as he moved around. Some critics said it was just a mess.",
       "In 1999 a physicist, Richard Taylor, and his team published a study in the journal <em>Nature</em>. They found that Pollock's paint patterns are <em>fractals</em>: the pattern looks similar when you zoom in, like a coastline or a tree.",
-      "A fractal has a <em>dimension</em> that need not be a whole number. A line has dimension 1 and a flat surface has dimension 2. The team reported that the dimension of Pollock's drip paintings grew from about 1.1 in his early ones to about 1.7 in his later ones, so the later patterns filled space more fully.",
+      "A fractal has a <em>dimension</em> that need not be a whole number. A line has dimension 1 and a flat surface has dimension 2. The team reported that the dimension of Pollock's drip paintings grew from close to 1 in his early ones (1943) to about 1.7 in his later ones (1952), so the later patterns filled space more fully.",
     ],
     task: {
       prompt: "Double the size of a line and it needs 2 copies of the original. Double a square and it needs 4. Double a cube and it needs 8. Write these as powers of 2 and spot the link with the dimension (1, 2 and 3).",
@@ -241,7 +241,7 @@ export const STARTERS = [
     discuss: "Bach wrote music in the form of puzzles. Does knowing about the hidden structure make a piece more beautiful to you, or less?",
     notes: "In the real piece the two voices play the same line, one forwards and one backwards. The tune is not simply a palindrome: in a palindrome the two voices would have the same notes at the same moment. This starter is about counting. Douglas Hofstadter explores the crab canon in his book <em>G&ouml;del, Escher, Bach</em>.",
     sources: [
-      "Christoph Wolff, Johann Sebastian Bach: The Learned Musician (Oxford University Press, 2000)",
+      "Christoph Wolff, Johann Sebastian Bach: The Learned Musician (W. W. Norton, 2000)",
       "Douglas Hofstadter, Gödel, Escher, Bach: An Eternal Golden Braid (Basic Books, 1979)",
     ],
   },
@@ -342,29 +342,6 @@ export const STARTERS = [
     ],
   },
   {
-    slug: 'kente-cloth-stripe-ratios',
-    title: "Kente cloth: colours in proportion",
-    hook: "A weaver has a pattern with colour stripes in a fixed ratio. How much of each colour is in the cloth?",
-    theme: 'arts',
-    topics: ['ratio', 'number'],
-    level: 'ks3',
-    story: [
-      "Kente is a woven cloth from Ghana, in West Africa. It is made by the Asante and the Ewe peoples. Weavers, mostly men, make long narrow strips on a loom about 10 cm wide, then sew the strips side by side to make a large cloth.",
-      "Each pattern has a name, and the colours carry meanings. Historically kente was worn by royalty and on important occasions. Today it is worn at graduations, weddings and festivals in Ghana and around the world.",
-      "Because the cloth is built from strips, a weaver plans the pattern as a repeating sequence of coloured bands along the strip, and the ratios between the bands decide how the cloth looks.",
-    ],
-    task: {
-      prompt: "A pattern repeats every 30 cm along a strip. It has gold, red, green and black bands in the ratio 1 : 2 : 3 : 4. How wide is each band?",
-      parts: ["A strip is 2.4 m long. How many complete repeats does it hold?", "A cloth has 24 strips side by side, each 10 cm wide and 2.4 m long. What fraction and what area of the cloth is green?"],
-      answer: "The ratio parts add to 1 + 2 + 3 + 4 = 10, so one part is 30 &divide; 10 = 3 cm. Gold 3 cm, red 6 cm, green 9 cm, black 12 cm (total 30 cm). A 2.4 m strip is 240 cm, and 240 &divide; 30 = 8 complete repeats. Green is 3/10 of the cloth, which is 30%. The cloth is 24 &times; 10 = 240 cm = 2.4 m wide and 2.4 m long, so its area is 5.76 m<sup>2</sup>. Green covers 0.3 &times; 5.76 = 1.728 m<sup>2</sup>.",
-    },
-    discuss: "Patterns that repeat can still feel different depending on the ratios. What would you change to make the same colours look calmer, or bolder?",
-    notes: "The pattern in the task is made up to practise ratio; real kente patterns are far more varied. Squared paper and coloured pencils make a good follow-up: design a strip using a ratio of your choice.",
-    sources: [
-      "Doran H. Ross, Wrapped in Pride: Ghanaian Kente and African American Identity (UCLA Fowler Museum of Cultural History, 1998)",
-    ],
-  },
-  {
     slug: 'gees-bend-log-cabin-quilt',
     title: "Quilts, logs and square numbers",
     hook: "Add strips around a square, round and round. What numbers do you get?",
@@ -373,7 +350,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       "Gee's Bend is a small community on a bend of the Alabama River in the USA. For generations its women have made quilts, often from worn work clothes and scraps of cloth. Their designs are bold and surprising.",
-      "In 2002 the quilts were shown at museums in the USA, and many people compared them with modern abstract paintings.",
+      "In 2002 an exhibition of about seventy of the quilts opened at the Museum of Fine Arts, Houston, then toured other American museums. Many people compared them with modern abstract paintings.",
       "One traditional quilt design is called <em>log cabin</em>. It starts with a small square in the middle and builds outwards, adding one strip of fabric at a time, like the logs of a cabin. It is a good way to see numbers grow.",
     ],
     task: {
@@ -384,7 +361,7 @@ export const STARTERS = [
     discuss: "Quilters often make designs without a drawn plan, choosing as they go. When is it best to plan everything, and when is it better to improvise?",
     notes: "The log cabin block in the task is simplified: real log cabin blocks use strips of mixed width and colour. It is easy to try with squared paper, or by cutting strips of coloured paper.",
     sources: [
-      "John Beardsley, William Arnett, Paul Arnett, Jane Livingston and Alvia Wardlaw, The Quilts of Gee's Bend (Tinwood Books, 2002)",
+      "John Beardsley, William Arnett, Paul Arnett and Jane Livingston, introduction by Alvia Wardlaw, The Quilts of Gee's Bend (Tinwood Books, 2002)",
       "Museum of Fine Arts, Houston: The Quilts of Gee's Bend exhibition, 2002",
     ],
   },
@@ -445,7 +422,7 @@ export const STARTERS = [
     level: 'gcse',
     story: [
       "Antoni Gaud&iacute; (1852 to 1926) was a Catalan architect who worked in Barcelona. To plan the arches and vaults of a church, he made models from strings and little bags of weights, hung upside down from the ceiling. The strings fell into the shapes that carry the weight best.",
-      "A chain hanging between two points takes a shape called a <em>catenary</em>. In 1675 the scientist Robert Hooke wrote down that the same shape turned upside down is the ideal shape for a stone arch, since a hanging chain is pulled and an upside-down arch is pressed by the same forces.",
+      "A chain hanging between two points takes a shape called a <em>catenary</em>. In 1675 the scientist Robert Hooke published, as a coded puzzle, the idea that the same shape turned upside down is the ideal shape for a stone arch, since a hanging chain is pulled and an upside-down arch is pressed by the same forces.",
       "Gaud&iacute; photographed his hanging models and turned the pictures upside down to see the finished arches. His great church, the Sagrada Fam&iacute;lia in Barcelona, was begun in 1882 and building work has gone on for more than 140 years.",
     ],
     task: {
@@ -545,7 +522,7 @@ export const STARTERS = [
     story: [
       "In 1960 in Paris, the writer Raymond Queneau and the mathematician Fran&ccedil;ois Le Lionnais started a group called <em>Oulipo</em>. Its members were writers and mathematicians who liked to write under strict rules, just as a chess player plays under strict rules.",
       "In 1961 Queneau published <em>Cent mille milliards de po&egrave;mes</em>, or &ldquo;A Hundred Thousand Billion Poems&rdquo;. It has ten sonnets, each with 14 lines. Each line is on its own strip of the page, so a reader can turn the strips one by one. All the sonnets rhyme in the same way, so any first line can go with any second line.",
-      "That means every line has 10 choices. Queneau explained in his preface how many poems that gives.",
+      "That means every line has 10 choices. Queneau explained in the book how many poems that gives.",
     ],
     task: {
       prompt: "Each of the 14 lines can come from any of the 10 sonnets. How many different poems can be made? Write it as a power of 10.",
@@ -553,9 +530,9 @@ export const STARTERS = [
       answer: "10 choices for each of 14 lines: 10 &times; 10 &times; &hellip; (14 times) = 10<sup>14</sup> = 100,000,000,000,000, which is one hundred thousand billion. Minutes in a year: 60 &times; 24 &times; 365 = 525,600. Years = 10<sup>14</sup> &divide; 525,600 &asymp; 190 million. Queneau gave 190,258,751 years. Compared with the Earth's age of 4,500 million years: 190 &divide; 4,500 &asymp; 0.04, so it would take about 1/24 of the Earth's age.",
     },
     discuss: "Is a poem made by turning strips still the writer's work, or the reader's? Who is the author?",
-    notes: "Queneau's own calculation, in his preface, uses 45 seconds to read a sonnet and 15 seconds to change the strips, giving one minute for each poem. If a class wants a smaller version, ask: with 3 sonnets of 4 lines, how many poems? (3<sup>4</sup> = 81.)",
+    notes: "Queneau's figure of 190,258,751 years matches one minute for each poem, reading day and night. If a class wants a smaller version, ask: with 3 sonnets of 4 lines, how many poems? (3<sup>4</sup> = 81.)",
     sources: [
-      "Raymond Queneau, Cent mille milliards de poèmes (Gallimard, 1961), preface",
+      "Raymond Queneau, Cent mille milliards de poèmes (Gallimard, 1961)",
       "Warren Motte (editor), Oulipo: A Primer of Potential Literature (University of Nebraska Press, 1986)",
       "Harry Mathews and Alastair Brotchie (editors), Oulipo Compendium (Atlas Press, 1998)",
     ],
@@ -569,7 +546,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       "Photographers, painters and film-makers often use the <em>rule of thirds</em>. Imagine two lines across and two lines down the picture, dividing it into nine equal boxes. Put something important on one of the lines, or where two lines cross, rather than in the middle.",
-      "The name was used by the English artist John Thomas Smith in a book about landscape painting in 1797, though the idea was older. Many phone cameras can show this grid on the screen.",
+      "The name first appears in a 1797 book about country scenery by the English artist John Thomas Smith, though he used it for balancing light and dark areas, not for a grid. Many phone cameras can show this grid on the screen.",
       "The rule is a guideline, not a law. Many great photographs break it. But it is a good way to start thinking about balance.",
     ],
     task: {
@@ -690,7 +667,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       "The LEGO company is from Denmark. Its name comes from the Danish words <em>leg godt</em>, which mean &ldquo;play well&rdquo;. The stud-and-tube brick that we know was patented in 1958, and LEGO says bricks from then still fit together with those made today.",
-      "How many ways can bricks fit together? Two standard 2 &times; 4 bricks can be joined in 24 different ways. In 2005 the Danish mathematician S&oslash;ren Eilers counted the ways six bricks of this kind can be joined, and found there are 915,103,765, about 915 million.",
+      "How many ways can bricks fit together? Two standard 2 &times; 4 bricks can be joined in 24 different ways. In 2004 the Danish mathematician S&oslash;ren Eilers counted the ways six bricks of this kind can be joined, and found there are 915,103,765, about 915 million.",
       "The number grows so fast because each new brick can go in so many places.",
     ],
     task: {
@@ -701,7 +678,7 @@ export const STARTERS = [
     discuss: "A box of bricks has millions of possible models. Does the huge choice make building easier or harder?",
     notes: "The six-brick figure is for six identical 2 by 4 bricks, counted as different shapes. The class can check the two-brick figure of 24 by building models with real bricks. Without bricks, coloured counters or sticky notes work for the tower task.",
     sources: [
-      "Soren Eilers, A LEGO counting problem, American Mathematical Monthly (2016)",
+      "Soren Eilers, The LEGO counting problem, American Mathematical Monthly 123(5), 2016",
       "The LEGO Group: company history, the 1958 stud-and-tube brick",
     ],
   },
@@ -809,7 +786,7 @@ export const STARTERS = [
     topics: ['number', 'probability'],
     level: 'ks3',
     story: [
-      "In 1861 the Scottish scientist James Clerk Maxwell showed what is thought to be the first colour photograph: a tartan ribbon. His colleague Thomas Sutton took three black and white photographs of it, through red, green and blue filters. Maxwell then shone each photograph through the matching colour and layered the images on a screen. Together they made a picture in full colour.",
+      "In 1861 the Scottish scientist James Clerk Maxwell showed what is thought to be the first colour photograph: a tartan ribbon. The photographer Thomas Sutton took three black and white photographs of it, through red, green and blue filters. Maxwell then shone each photograph through the matching colour and layered the images on a screen. Together they made a picture in full colour.",
       "Screens still work this way. Each tiny dot of a screen, a <em>pixel</em>, has three lights: red, green and blue. Each is set to a level from 0 (off) to 255 (full), which makes 256 levels.",
       "So a colour is just three numbers. Pure red is (255, 0, 0). White is (255, 255, 255). Black is (0, 0, 0).",
     ],
@@ -880,7 +857,7 @@ export const STARTERS = [
     topics: ['probability'],
     level: 'ks3',
     story: [
-      "In 1792, the year after Mozart died, a publisher printed a game for composing waltzes using dice. A player rolled two dice, sixteen times. Each total, from 2 to 12, pointed to a bar of music in a table. Joined in order, the sixteen bars made a waltz.",
+      "In the 1790s, soon after Mozart died in 1791, publishers printed a game for composing waltzes using dice. A player rolled two dice, sixteen times. Each total, from 2 to 12, pointed to a bar of music in a table. Joined in order, the sixteen bars made a waltz.",
       "The game was published under Mozart's name, but historians doubt that he wrote it, so we can only say it was <em>attributed</em> to him. Whoever made it, the game is a famous early example of music made partly by chance.",
       "The bars fit together whichever ones are picked, because the composer wrote them to match. But are all the bars equally likely to be chosen?",
     ],
@@ -894,31 +871,6 @@ export const STARTERS = [
     sources: [
       "Stephen A. Hedges, Dice Music in the Eighteenth Century, Music and Letters 59(2), 1978",
       "Grove Music Online: Musikalisches Würfelspiel (musical dice game)",
-    ],
-  },
-  {
-    slug: 'hokusai-great-wave-blue-mix',
-    title: "Hokusai and the blue that came from Berlin",
-    hook: "How would you make a paler or a darker blue from the same paints?",
-    theme: 'arts',
-    topics: ['ratio', 'number'],
-    level: 'ks3',
-    story: [
-      "Katsushika Hokusai (1760 to 1849) was a Japanese artist. Around 1831 he published <em>The Great Wave off Kanagawa</em>, one of a series of views of Mount Fuji. It was a woodblock print: a carver cut a block of wood for each colour, and these were inked and pressed onto paper, so thousands of copies could be made.",
-      "The print is famous for its deep blue, which came from a new pigment called Prussian blue. It was made by accident in Berlin in the early 1700s, and by Hokusai's time it was imported into Japan.",
-      "A painter can make paler blues by adding white to the blue, and darker ones by adding more blue. What matters is the ratio of blue to white.",
-    ],
-    task: {
-      prompt: "A painter mixes blue and white paint in the ratio 1 : 3. How much of each is in 2 litres of the mix?",
-      parts: ["She has 1 litre of the 1 : 3 mix and wants a paler 1 : 5 mix. How much white must she add?", "Instead she wants a stronger 1 : 1 mix from the same 1 litre. How much blue must she add?"],
-      answer: "1 : 3 has 4 parts, so in 2 litres each part is 0.5 litre: 0.5 litre blue and 1.5 litres white. In 1 litre of the 1 : 3 mix there is 0.25 litre blue and 0.75 litre white. For 1 : 5 she needs 5 &times; 0.25 = 1.25 litres white, and she has 0.75, so she adds 0.5 litre. For 1 : 1 she needs 0.75 litre blue, and she has 0.25, so she adds 0.5 litre blue. In the 1 : 5 mix, the blue is 1/6 of the total, about 17%.",
-    },
-    discuss: "A new colour could change how an artist worked. Can you think of other times a new material changed art, music or design?",
-    notes: "The mixing recipes are for practice, not Hokusai's real ones. The series called Thirty-six Views of Mount Fuji grew to forty-six prints. Prussian blue was in use in Japan from the 1820s, and the Great Wave was one of the first widely known prints to use it.",
-    sources: [
-      "British Museum: Katsushika Hokusai, Under the Wave off Kanagawa (The Great Wave)",
-      "Metropolitan Museum of Art: Hokusai, Under the Wave off Kanagawa",
-      "Victoria Finlay, Colour: Travels Through the Paintbox (Hodder and Stoughton, 2002)",
     ],
   },
 ];

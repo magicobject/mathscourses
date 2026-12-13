@@ -86,7 +86,7 @@ export const STARTERS = [
     story: [
       'In the 1930s the German armed forces sent secret messages using the Enigma machine. It looked like a typewriter in a wooden box. You pressed a letter, and a different letter lit up.',
       'Inside were rotors, wheels that turned after each key press, so the same letter was scrambled differently each time. The person receiving the message needed an identical machine set up in exactly the same way. The settings were changed every day.',
-      'The Germans thought Enigma was unbreakable. But in 1932 a Polish mathematician, Marian Rejewski, used pure maths to work out how it was wired, with his colleagues Henryk Zygalski and Jerzy Różycki. In 1939 they passed their methods to Britain and France. At Bletchley Park in England, thousands of people went on breaking Enigma messages through the war.',
+      'The Germans thought Enigma was unbreakable. But at the end of 1932 a Polish mathematician, Marian Rejewski, used pure maths, with help from documents obtained by French intelligence, to work out how it was wired. With his colleagues Henryk Zygalski and Jerzy Różycki he went on to read Enigma messages for years. In July 1939 they passed their methods to Britain and France. At Bletchley Park in England, thousands of people went on breaking Enigma messages through the war.',
     ],
     task: {
       prompt: 'The army’s Enigma had three rotors, chosen from a box of five and put into the machine in any order. Each rotor could start at any of its 26 positions. (a) In how many different orders can three rotors be chosen from five? (b) How many starting positions are there for the three rotors? (c) How many set-ups is that in all? (d) If a codebreaker picked one set-up at random, what would the chance of being right be?',
@@ -155,7 +155,7 @@ export const STARTERS = [
     topics: ['number', 'sequences'],
     level: 'ks3',
     story: [
-      'Gottfried Leibniz (1646 to 1716), a German mathematician, built one of the first calculating machines that could multiply. In 1703 he published a paper on a number system with just two digits, 0 and 1. He loved that every number could be written with only two symbols.',
+      'Gottfried Leibniz (1646 to 1716), a German mathematician, built one of the first calculating machines that could multiply. In a paper for the Paris Academy of Sciences, dated 1703, he explained a number system with just two digits, 0 and 1. He loved that every number could be written with only two symbols.',
       'Today every computer uses it. A tiny switch is either off (0) or on (1), so two digits fit it perfectly. This is <em>binary</em>. Each place is worth double the one to its right: 1, 2, 4, 8, 16 and so on.',
       'You can use your fingers as switches: a finger up is 1, and a finger down is 0.',
     ],
@@ -168,7 +168,7 @@ export const STARTERS = [
     notes: 'Try it live: ask a volunteer to show 5, 12, 21, 100. Take care with the finger worth 4: choose another ordering if you prefer. Leibniz’s paper is Explication de l’arithmétique binaire.',
     sources: [
       'MacTutor History of Mathematics archive, University of St Andrews: Gottfried Leibniz biography',
-      'G. W. Leibniz, Explication de l’arithmétique binaire, Histoire de l’Académie Royale des Sciences, Paris, 1703',
+      'G. W. Leibniz, Explication de l’arithmétique binaire, Mémoires de l’Académie Royale des Sciences, Paris, volume for 1703 (printed 1705)',
     ],
   },
   {
@@ -179,7 +179,7 @@ export const STARTERS = [
     topics: ['number', 'logic'],
     level: 'ks3',
     story: [
-      'On 26 June 1974, in a supermarket in Troy, Ohio, a cashier scanned a pack of chewing gum. The till beeped. It was the first time a product had been sold using a barcode scanner. The pack is now in the Smithsonian museum in Washington.',
+      'On 26 June 1974, in a supermarket in Troy, Ohio, a cashier scanned a pack of chewing gum. The till beeped. It was the first time a product had been sold using a barcode scanner. The Smithsonian museum in Washington now keeps the scanner from that store.',
       'A scanner reads black and white stripes as numbers. But a crease or smudge could make it misread a digit, and you could be charged for the wrong thing. So the last digit of a barcode is a <em>check digit</em>, worked out from all the others. If the numbers do not agree, the till refuses the code.',
       'Here is the rule for a 13-digit barcode. Multiply the first 12 digits by 1, 3, 1, 3 and so on, starting at the left. Add the results. The check digit is what you must add to reach the next multiple of 10.',
     ],
@@ -190,7 +190,7 @@ export const STARTERS = [
     discuss: 'Check digits catch accidents but not cheating. Could someone make up a barcode that passes the check? What does that tell you about what check digits are for?',
     notes: 'Swapping two neighbouring digits is caught unless the two digits differ by exactly 5 (for example 1 and 6), because the total then changes by a multiple of 10. The twelve digits used here are a standard teaching example of a valid code.',
     sources: [
-      'Smithsonian National Museum of American History: the first product scanned with a barcode, Troy, Ohio, 26 June 1974',
+      'Smithsonian National Museum of American History: Supermarket Scanner (object record), Marsh Supermarket, Troy, Ohio, 26 June 1974',
       'GS1: how the check digit of an EAN-13 barcode is calculated',
     ],
   },
@@ -352,10 +352,11 @@ export const STARTERS = [
       answer: '(a) You are on the line halfway between the towers, x = 3, because the distances to A and B are equal. The triangle from the midpoint (3, 0) to A has sides 3 and 5, so the height is 4 (a 3-4-5 triangle). So you are at <strong>(3, 4) or (3, &minus;4)</strong>. (b) Tower C at (3, 10) is 6 km from (3, 4) but 14 km from (3, &minus;4), so you are at <strong>(3, 4)</strong>. Time: 20,200 &divide; 300,000 = about <strong>0.067 seconds</strong>, one fifteenth of a second. Clock error: 300,000 km/s &times; 0.000001 s = 0.3 km = <strong>300 metres</strong>.',
     },
     discuss: 'GPS can tell your phone where you are, and tell others too. What are the good and bad sides of being easy to locate?',
-    notes: 'Without allowing for relativity, the satellite clocks would drift by about 38 millionths of a second a day, which would put positions out by roughly 10 km a day. That is a good fact for the board: tiny errors in time become big errors in distance.',
+    notes: 'Without allowing for relativity, the satellite clocks would drift by about 38 millionths of a second a day, which would put positions out by more than 10 km a day. That is a good fact for the board: tiny errors in time become big errors in distance.',
     sources: [
       'GPS.gov: how GPS works, and the space segment',
       'Neil Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity, 2003',
+      'Neil Ashby, Relativity and the Global Positioning System, Physics Today, May 2002',
     ],
   },
   {
@@ -460,7 +461,7 @@ export const STARTERS = [
     topics: ['probability', 'number'],
     level: 'ks3',
     story: [
-      'Have you ever picked all the squares with traffic lights, or typed in some wobbly letters? That is a CAPTCHA. The name stands for “Completely Automated Public Turing test to tell Computers and Humans Apart”. It was coined in 2000 by Luis von Ahn and colleagues at Carnegie Mellon University in the USA.',
+      'Have you ever picked all the squares with traffic lights, or typed in some wobbly letters? That is a CAPTCHA. The name stands for “Completely Automated Public Turing test to tell Computers and Humans Apart”. The idea came from Luis von Ahn, Manuel Blum and colleagues at Carnegie Mellon University in the USA around 2000, and their paper on it appeared in 2003.',
       'Early ones showed stretched words that people could read and software could not. Later, a version called reCAPTCHA showed words from old scanned books and newspapers. Millions of people’s answers helped to turn them into text that computers could search. Google bought reCAPTCHA in 2009.',
       'A CAPTCHA only works if a robot is very unlikely to pass by luck. That is a question about probability.',
     ],
@@ -554,7 +555,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'Every time a sat-nav plans a journey, it solves a puzzle: of all the ways to get from here to there, which is shortest? In 1956 the Dutch computer scientist Edsger Dijkstra found a method.',
-      'He said that he worked it out in about twenty minutes, while shopping in Amsterdam with his fiancée and resting at a caf&eacute;, without pencil or paper. He wanted a good demonstration for a new computer: finding the shortest route between two Dutch cities. His method was published in 1959, and versions of it still run inside route planners.',
+      'He said that it was a twenty-minute invention, worked out over a cup of coffee at a caf&eacute; in Amsterdam with his fiancée. He wanted a good demonstration for a new computer: finding the shortest route between two Dutch cities. His method was published in 1959, and versions of it still run inside route planners.',
       'The method: write 0 beside the start. Then keep taking the place with the smallest distance not yet settled. Make that distance final, and see if going through it gives its neighbours a shorter distance.',
     ],
     task: {

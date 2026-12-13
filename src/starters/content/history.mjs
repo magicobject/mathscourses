@@ -5,12 +5,12 @@ export const STARTERS = [
   {
     slug: 'lebombo-bone-29-notches',
     title: 'The Lebombo bone: 29 notches',
-    hook: 'A 43,000-year-old bone has 29 notches cut into it. Why 29?',
+    hook: 'A bone more than 40,000 years old has 29 notches cut into it. Why 29?',
     theme: 'history',
     topics: ['number', 'ratio'],
     level: 'ks3',
     story: [
-      'In the Lebombo mountains, on the border between South Africa and Eswatini, there is a place called Border Cave. Archaeologists digging there found the leg bone of a baboon with 29 neat notches cut along it. It is about 43,000 years old, one of the oldest things ever found that looks like a counting tool.',
+      'In the Lebombo mountains, on the border between South Africa and Eswatini, there is a place called Border Cave. Archaeologists digging there found the leg bone of a baboon with 29 neat notches cut along it. It is more than 40,000 years old, one of the oldest things ever found that looks like a counting tool.',
       'The bone may have a piece missing, so there could once have been more notches. Nobody knows what they meant. One idea is that someone was counting the days of a month, from one new Moon to the next, which takes about 29 and a half days.',
       'If so, it would be a calendar, made tens of thousands of years before writing.',
     ],
@@ -153,7 +153,7 @@ export const STARTERS = [
     notes: 'Some historians point out that 12 (the number of finger joints counted with the thumb) times 5 (fingers on the other hand) also makes 60, but this is only a suggestion. Our 24-hour day comes separately, from the Egyptians.',
     sources: [
       'MacTutor History of Mathematics archive, University of St Andrews: Babylonian numerals',
-      'O. Neugebauer, The Exact Sciences in Antiquity, 1952',
+      'O. Neugebauer, The Exact Sciences in Antiquity, 1951',
       'Eleanor Robson, Mathematics in Ancient Iraq: A Social History, 2008',
     ],
   },
@@ -395,31 +395,6 @@ export const STARTERS = [
       'Gary Urton, Signs of the Inka Khipu, 2003',
       'Harvard University Khipu Database Project',
       'Encyclopaedia Britannica: quipu',
-    ],
-  },
-  {
-    slug: 'soroban-and-suanpan-beads',
-    title: 'How many beads on the abacus?',
-    hook: 'A skilled abacus user can add faster than someone with a calculator. How does an abacus store a number?',
-    theme: 'history',
-    topics: ['number', 'logic'],
-    level: 'ks3',
-    story: [
-      'The abacus came to Japan from China in the 1500s and became the <em>soroban</em>. Today each rod of a soroban has one bead above the bar, worth 5, and four beads below, each worth 1. Push beads to the bar to make a digit.',
-      'The Chinese <em>suanpan</em> has two beads above the bar and five below. It was used for centuries before pocket calculators. People who train on the soroban learn to picture the beads in their mind, and then do sums without touching it at all.',
-      'In 1946 a Tokyo newspaper ran a contest between a soroban expert and an American soldier with an electric calculator. The soroban won four of the five events; the calculator won only the multiplication.',
-    ],
-    task: {
-      prompt: 'What is the biggest digit one soroban rod can show? How many different digits can it show? Then: a soroban has 13 rods. What is the biggest number it can show, and how many beads has it?',
-      parts: ['The suanpan has 2 beads of 5 above the bar and 5 beads of 1 below. What is the biggest number one rod can show? Why might that be useful in old China?'],
-      answer: 'One rod: 5 + 4 = 9, and the digits 0 to 9 give 10 possibilities. 13 rods: 9,999,999,999,999, almost 10 trillion. Beads: 5 per rod × 13 = 65. Suanpan rod: 2 × 5 + 5 = 15, so it can show 16 values (0 to 15). This helped because in old China 16 <em>liang</em> made 1 <em>jin</em> (a unit of weight), so one rod could show any number of liang up to 15 before carrying 1 jin.',
-    },
-    discuss: 'Is it better to be quick at mental arithmetic or to be good at understanding why the answer works? Can you be both?',
-    notes: 'The 1946 contest (12 November) was run by the American forces newspaper Stars and Stripes: Kiyoshi Matsuzaki, on the soroban, against Private Thomas Nathan Wood. Old suanpan beads allowed more than 9 per rod, which was handy for weights but not needed for decimal numbers; the 1+4 soroban form is the modern standard.',
-    sources: [
-      'Encyclopaedia Britannica: abacus',
-      'Lam Lay Yong and Ang Tian Se, Fleeting Footsteps, 1992',
-      'Takashi Kojima, The Japanese Abacus: Its Use and Theory, 1954 (with the record of the 1946 contest)',
     ],
   },
   {
@@ -988,31 +963,6 @@ export const STARTERS = [
     ],
   },
   {
-    slug: 'silk-road-caravan-journey',
-    title: 'The Silk Road: how long to cross Asia?',
-    hook: 'Silk, paper, spices and ideas travelled thousands of kilometres by camel. How long did that take?',
-    theme: 'history',
-    topics: ['ratio', 'number'],
-    level: 'ks3',
-    story: [
-      'For about 1,500 years, trading routes linked China, India, the Middle East and Europe. In 1877 a German geographer, Ferdinand von Richthofen, named them the <em>Silk Road</em> after the most famous product. Together they ran for roughly 6,400 kilometres.',
-      'Hardly anyone travelled the whole way. Goods passed from trader to trader, and the price rose at every stop. Silk, spices, glass and metals moved west and east. So did ideas: paper-making spread west from China, and Indian numbers and Chinese inventions travelled along the same routes.',
-      'Towns that grew rich on the trade became centres of learning.',
-    ],
-    task: {
-      prompt: 'Suppose a camel caravan travels 25 km a day and rests for one day in every five. How many travelling days would it take to cover 6,400 km? How many days in all, including rests?',
-      parts: ['A modern plane flies at 800 km per hour. How long would the same journey take? How many times faster is the plane?'],
-      answer: 'Travelling days: 6,400 ÷ 25 = 256. A rest day for every 4 travelling days: 256 ÷ 4 = 64 rest days. Total 256 + 64 = 320 days, about 10½ months. Plane: 6,400 ÷ 800 = 8 hours. 320 days = 320 × 24 = 7,680 hours, and 7,680 ÷ 8 = 960, so the plane is 960 times faster.',
-    },
-    discuss: 'What is the most important thing that has travelled along trade routes: goods, ideas or people? Does it matter which?',
-    notes: 'The 25 km a day is a made-up round number for the exercise. Real caravans varied with the terrain and the season.',
-    sources: [
-      'Valerie Hansen, The Silk Road: A New History, 2012',
-      'British Library: the Silk Road',
-      'Encyclopaedia Britannica: Silk Road',
-    ],
-  },
-  {
     slug: 'liber-abaci-rabbits',
     title: 'The book that taught merchants our numbers',
     hook: 'In 1202 a book about trade began with the numbers 0 to 9. It also asked a puzzle about rabbits.',
@@ -1030,7 +980,7 @@ export const STARTERS = [
       answer: 'Months 1 to 5: 2, 3, 5, 8, 13. Each term is the sum of the two before it (5 + 8 = 13). Continuing: 21, 34, 55, 89, 144, 233, 377. After 12 months there are 377 pairs. Ratios: 233 ÷ 144 = 1.6181 and 377 ÷ 233 = 1.6180. They settle near 1.618, the golden ratio.',
     },
     discuss: 'The rabbit rule is unrealistic: no real rabbits breed so neatly. Why do mathematicians still like such models?',
-    notes: 'Leonardo’s nickname Fibonacci was only used from the 1800s. The sequence was known in India centuries earlier. Rabbit pairs: start with 1 adult pair; each month, every pair that is at least one month old has a new pair.',
+    notes: 'The nickname Fibonacci seems to have become common only in the 1800s. The sequence was known in India centuries earlier. Rabbit pairs: start with 1 adult pair; each month, every pair that is at least one month old has a new pair.',
     sources: [
       'Leonardo of Pisa, Liber Abaci, translated by L. E. Sigler, 2002',
       'MacTutor History of Mathematics archive: Leonardo Pisano Fibonacci',
@@ -1063,34 +1013,6 @@ export const STARTERS = [
       'Robert Recorde, The Whetstone of Witte, 1557',
       'MacTutor History of Mathematics archive: Robert Recorde',
       'Encyclopaedia Britannica: equals sign',
-    ],
-  },
-  {
-    slug: 'widmann-plus-minus-barrels',
-    title: 'Plus and minus on the merchant’s barrels',
-    hook: 'The first + and − signs in print marked barrels that were too heavy or too light.',
-    theme: 'history',
-    topics: ['number', 'statistics'],
-    level: 'ks3',
-    story: [
-      'The signs + and − are not very old. They appeared in print in 1489, in an arithmetic book for merchants by Johannes Widmann, a mathematician who taught at the University of Leipzig in Germany.',
-      'Historians think merchants had already been using the marks on goods. A − on a barrel or crate meant it was lighter than it should be, and a + meant it was heavier. They were a handy shorthand for “a bit over” and “a bit under”.',
-      'Only later did + and − become signs for adding and subtracting. Some historians think the + began as a quick way of writing the Latin word <em>et</em>, meaning “and”, but nobody is sure.',
-    ],
-    task: {
-      prompt: 'Five barrels should each weigh 50 kg. The marks on them are −2, +1, +3, −4 and +1 (in kg). What does each barrel weigh? What is the total weight?',
-      parts: [
-        'What is the total difference from the standard? What is the mean difference?',
-        'Any barrel more than 2 kg away from 50 kg is sent back. Which ones? What is the range of the differences?',
-      ],
-      answer: 'Weights: 48, 51, 53, 46 and 51 kg. Total: 48 + 51 + 53 + 46 + 51 = 249 kg, which is 250 − 1. Total difference: −2 + 1 + 3 − 4 + 1 = −1 kg. Mean difference −1 ÷ 5 = −0.2 kg. Sent back: +3 and −4 (more than 2 kg away). Range: 3 − (−4) = 7 kg.',
-    },
-    discuss: 'Why do you think negative numbers took so long to be accepted? Do they make sense for something like a barrel’s weight?',
-    notes: 'Widmann’s book is Behende und hüpsche Rechenung auff allen Kauffmanschafft (1489). Even after printing, negative numbers were treated with suspicion by many mathematicians until the 1600s.',
-    sources: [
-      'Florian Cajori, A History of Mathematical Notations, 1928',
-      'MacTutor History of Mathematics archive: Johannes Widmann',
-      'Encyclopaedia Britannica: plus sign and minus sign',
     ],
   },
   {

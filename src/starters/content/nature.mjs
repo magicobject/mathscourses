@@ -225,30 +225,6 @@ export const STARTERS = [
     ],
   },
   {
-    slug: 'nautilus-not-golden',
-    title: 'The nautilus shell and a myth',
-    hook: 'You have seen the picture: a nautilus shell drawn as a perfect golden spiral. Is it true?',
-    theme: 'nature',
-    topics: ['ratio', 'sequences'],
-    level: 'ks3',
-    story: [
-      'The chambered nautilus is a sea animal that lives in a shell. As it grows it adds a bigger chamber and moves in, so its shell is a spiral that gets wider but keeps the same shape. Mathematicians call this an <em>equiangular</em> or <em>logarithmic</em> spiral. The Swiss mathematician Jacob Bernoulli loved it so much that he asked for one on his gravestone in Basel, with the words &ldquo;Though changed, I shall arise the same&rdquo;.',
-      'You will often see the nautilus described as a <em>golden spiral</em>, which grows wider by the golden ratio, 1.618, every quarter turn. The idea is in many books and posters.',
-      'But when people measure real nautilus shells, they do not match. The shell is a spiral, but not the golden one.',
-    ],
-    task: {
-      prompt: 'A golden spiral gets 1.618 times wider every quarter turn. How many times wider does it get in a whole turn? A shell is a spiral where the width <em>triples</em> every whole turn. How much does it widen in a quarter turn? Which is more tightly wound?',
-      answer: 'In a whole turn there are four quarter turns, so a golden spiral widens by 1.618<sup>4</sup> = 1.618 &times; 1.618 &times; 1.618 &times; 1.618 &asymp; 6.85 times. A spiral that triples every turn widens by 3<sup>1/4</sup> &asymp; 1.32 times each quarter turn (since 1.316 &times; 1.316 &times; 1.316 &times; 1.316 &asymp; 3). Tripling is much gentler than 6.85 times, so the shell is more tightly wound than a golden spiral.',
-    },
-    discuss: 'Why do you think the golden spiral picture became so popular, even though it is not true? What should you ask before you believe a claim like this?',
-    notes: 'Shell-growth studies report a widening factor per turn that varies from shell to shell. A figure of about 3 is often quoted for the chambered nautilus, but you should say it is approximate and that measurements vary. The golden ratio does appear in nature, for example in the angle at which sunflower seeds are placed (see the golden angle starter), but it is claimed far more often than it is found.',
-    sources: [
-      'M. Livio, The Golden Ratio, Broadway Books, 2002',
-      'D. M. Raup, Geometric analysis of shell coiling: general problems, Journal of Paleontology 40, 1966',
-      'MacTutor History of Mathematics archive, University of St Andrews: Jacob Bernoulli biography',
-    ],
-  },
-  {
     slug: 'starling-murmuration-seven-neighbours',
     title: 'How a murmuration turns without a leader',
     hook: 'Thousands of starlings twist and turn as one, with no leader. How does the news travel so fast?',
