@@ -186,10 +186,10 @@ export const FIGURES = {
   // Questions in the mixed review and the exam
   'resolving-forces-q-picture': () => diagram('q-picture', {
     title: 'A picture hanging from two strings',
-    desc: 'A particle of mass 2.5 kilograms drawn as a dot. Two forces point up and outwards along the strings, one labelled T to the right and one labelled S to the left. Each string makes 60 degrees with the upward vertical, marked with arcs. The weight labelled W points straight down.',
+    desc: 'A particle of mass 2.5 kilograms drawn as a dot. Two forces point up and outwards along the strings, one labelled T to the right and one labelled S to the left. Each string makes 50 degrees with the upward vertical, marked with arcs. The weight labelled W points straight down.',
     bodyLabel: '2.5 kg',
-    forces: [unknown('T', 30), unknown('S', 150), ['W', DOWN, 1]],
-    marks: [arc(UP, 30, '60'), arc(UP, 150, '60')],
+    forces: [unknown('T', 40), unknown('S', 140), ['W', DOWN, 1]],
+    marks: [arc(UP, 40, '50'), arc(UP, 140, '50')],
   }),
   'resolving-forces-q-stage-light': () => diagram('q-stage-light', {
     title: 'A stage light hanging from two cables',
