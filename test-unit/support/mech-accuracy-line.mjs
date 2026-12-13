@@ -21,7 +21,7 @@ function numberQuestions(source) {
 
 /** Fails if the page's key box lacks the standard accuracy line, or a number question's accuracy is missing or wrong. */
 export function assertAccuracyConvention(source) {
-  assert.ok(source.includes(`<p><b>Accuracy.</b> ${ACCURACY_LINE}`), 'the key box has the standard accuracy line, word for word');
+  assert.ok(source.includes(`<p><b>Accuracy and units.</b> ${ACCURACY_LINE}`), 'the key box has the standard accuracy line, word for word');
   const questions = numberQuestions(source);
   assert.ok(questions.length > 0, 'the page has number questions to check');
   for (const { text, usesGravity } of questions) {

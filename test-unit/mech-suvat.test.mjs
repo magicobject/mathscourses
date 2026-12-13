@@ -18,9 +18,10 @@ import { TOPIC_EXTRAS } from '../src/book/mech/topics/suvat.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/suvat.mjs';
 import { STRANDS } from '../src/book/mech/topics.mjs';
 import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
+import { expandedMechPageSource } from './support/mech-page-source.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'suvat.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = await expandedMechPageSource('suvat'); // the page with its {page-facts} block written out, as the build does
 
 // ---------- this file's own solvers for motion with constant acceleration ----------
 const finalVelocity = (u, a, t) => u + a * t;

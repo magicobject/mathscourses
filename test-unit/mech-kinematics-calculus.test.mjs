@@ -11,12 +11,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { expandedMechPageSource } from './support/mech-page-source.mjs';
 import { matches, splitList } from '../public/js/book-answer.mjs';
 import { FIGURES, RULES } from '../src/book/mech/figures/kinematics-calculus.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/kinematics-calculus.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'kinematics-calculus.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = await expandedMechPageSource('kinematics-calculus'); // the page with its {page-facts} block written out, as the build does
 
 // ---------- this file's own calculus ----------
 // A rule in t is { power: coefficient }, so 3t^2 - 18t + 15 is { 2: 3, 1: -18, 0: 15 }.
@@ -467,7 +468,8 @@ test('the page keeps the mechanics conventions: modelling section, a Flip it sec
 });
 
 test('the page links only to pages it builds on, and the lessons come in the order the topic data promises', () => {
-  const links = [...SOURCE.matchAll(/<a href="([^"#]+)"/g)].map((m) => m[1]);
+  const withoutBuildsOnAside = SOURCE.replace(/<aside class="bys"[\s\S]*?<\/aside>/, ''); // the build writes that box from `needs`; the note below it is the page's own
+  const links = [...new Set([...withoutBuildsOnAside.matchAll(/<a href="([^"#]+)"/g)].map((m) => m[1]))];
   assert.deepEqual(links.sort(), ['../a-level/definite-integrals.html', '../a-level/differentiation-basics.html', 'index.html'].sort());
   const lessons = [...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)<\/h2>/g)].map((m) => `${m[1]}. ${m[2]}`);
   assert.deepEqual(lessons, [

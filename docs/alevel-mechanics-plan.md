@@ -63,6 +63,27 @@ A topic `<id>` is written by touching only these files, so topics can be written
 
 The topic's row in `topics.mjs` is fixed in phase 1 and is not edited by an author. A topic is live when its page exists (no status field); the hub, the test lists and the specs derive everything from that.
 
+### 6a. Page facts (the top of every topic page is generated)
+
+A change to the layout of a page's opening blocks is one edit to the template in `scripts/page-facts.mjs`, not an edit to 16 pages. A topic page declares **facts**; the build writes the blocks. Opt-in: only a page that contains `{page-facts}` ... `{/page-facts}` uses it, and no other course's page goes through the code (a fixed `WM_BUILD_ID` build of every other page is byte-identical).
+
+Where the facts live: `TOPIC_EXTRAS.facts` in the topic's own file `src/book/mech/topics/<id>.mjs` (section 6), so the one-file-per-topic layout is kept.
+
+| Fact | Required | What it makes |
+|---|---|---|
+| `buildsOn` | yes | "This page builds on ..." One phrase for every need in `topics.mjs`, no more and no fewer, completing "..., for <phrase>". Which topics are needed is not repeated here: the list comes from `needs`, the titles and links from the topic list, and a cross-book need is named "A-level Pure" or "GCSE" and linked when live. |
+| `examBoards` | yes | The text after "Which exam boards need this?" |
+| `calculator` | yes | `{ byHand: true }` or `{ use: '...' }`: "Calculator or by hand?" |
+| `accuracyNotes` | no | A page's own sentences added to the accuracy line (units, angles, how to type a negative answer). |
+| `usesGravity` | no, default true | `false` for a page where g never appears: the g sentences are left out (`ACCURACY_WITHOUT_GRAVITY`). Variable acceleration is the one such page today. |
+| `lessonAims` | no | `{ 2: 'one line' }`: a line under lesson 2's name in the roadmap. A page's own `<p class="aim">` wins. |
+
+What the build writes, in this order: the roadmap ("The plan for this page", from the numbered lesson headings), the "Before you start: what this stands on" box, the "builds on" note, then one key box: "Before you start. Skip to the lesson" (to the first numbered heading), exam boards, calculator, the page's own notes, and "Accuracy and units." with the standard line of section 7a word for word.
+
+What stays in the page, between the two markers: the paragraphs that are about that page alone (which way is positive, the letters, how to read the figures, units on graphs). They are placed above the accuracy line.
+
+Checks: `test-unit/mech-page-facts.test.mjs` fails if a topic lacks a required fact, a need has no phrase or a phrase names something that is not a need, a page does not use `{page-facts}`, or a page still writes one of the generated blocks by hand (the build refuses that too). Tests that read a page's text use `test-unit/support/mech-page-source.mjs`, which writes the block out as the build does.
+
 ## 7. Clarity standard and gates (what the reviews of the other books found)
 
 - Show every step; a number example before letters; the reason for each rule within reach; no hint needing an untaught method; only prerequisites.
@@ -76,7 +97,7 @@ The topic's row in `topics.mjs` is fixed in phase 1 and is not edited by an auth
 
 ### 7a. Book-wide conventions (settled 13 Dec 2026, after the batch 2 reviews)
 
-- **Accuracy line (every page uses this wording in its key box):** "Take g = 9.8 metres per second squared unless a question says otherwise. Every question that asks for a number says how accurately to give it. “Exactly” is used when the numbers in the question are exact and g is not needed. Any answer that uses g = 9.8 is asked to 3 significant figures, because g = 9.8 is itself rounded." Each page follows it.
+- **Accuracy line (generated from the page facts, section 6a, on every page that uses g):** "Take g = 9.8 metres per second squared unless a question says otherwise. Every question that asks for a number says how accurately to give it. “Exactly” is used when the numbers in the question are exact and g is not needed. Any answer that uses g = 9.8 is asked to 3 significant figures, because g = 9.8 is itself rounded." Each page follows it.
 - **Letters:** R is a normal reaction; T a tension or thrust in a string or rod; W a weight (W_A, W_B when there are two bodies); P a driving or applied force; D a resistance to motion; F the resultant force in F = ma, and friction from the Friction topic on (where the resultant is written out in words or as "resultant"); μ the coefficient of friction. Unknown numbers use k, h, c, but never d beside dt.
 - **Tow-bars and couplings** are light rigid rods (they can push or pull); strings only pull.
 - **Arrow styles:** forces solid; velocity dashed; acceleration dotted with a double head (figure-lib `kind`). Page text says "dotted" for acceleration.

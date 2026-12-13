@@ -15,9 +15,10 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/forces-equilibrium.mjs';
 import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
+import { expandedMechPageSource } from './support/mech-page-source.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'forces-equilibrium.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = await expandedMechPageSource('forces-equilibrium'); // the page with its {page-facts} block written out, as the build does
 const G = 9.8;
 
 // ---------- this file's own mechanics ----------

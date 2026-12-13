@@ -12,11 +12,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { expandedMechPageSource } from './support/mech-page-source.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/moments.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'moments.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = await expandedMechPageSource('moments'); // the page with its {page-facts} block written out, as the build does
 const G = 9.8;
 
 // ---------- this file's own mechanics ----------

@@ -14,8 +14,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FIGURES } from '../src/book/mech/figures/units-modelling.mjs';
 import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
+import { expandedMechPageSource } from './support/mech-page-source.mjs';
 
-const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'units-modelling.html'), 'utf8');
+const SOURCE = await expandedMechPageSource('units-modelling'); // the page with its {page-facts} block written out, as the build does
 const G = 9.8;
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
 const questions = SOURCE.split(/(?=<div class="q[" ])/).slice(1).map((block) => ({

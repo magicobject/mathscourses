@@ -15,9 +15,10 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/kinematics-graphs.mjs';
 import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
+import { expandedMechPageSource } from './support/mech-page-source.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'kinematics-graphs.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = await expandedMechPageSource('kinematics-graphs'); // the page with its {page-facts} block written out, as the build does
 
 // ---------- this file's own working ----------
 

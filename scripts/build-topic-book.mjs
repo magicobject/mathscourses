@@ -16,6 +16,7 @@ import {
   renderPrereqs, renderUnlocks, renderPyramid, renderWords,
   renderAnswerKey, plainText, addHeadingIds, renderGlossaryPage, buildAutoPatterns, renderRoadmap,
 } from './book-lib.mjs';
+import { expandPageFacts } from './page-facts.mjs';
 import {
   validateTopics, checkEveryPageHasATopic, checkEveryExtrasFileHasATopic, checkGlossaryHasAPage, parseTopicExtras,
   makeExternalResolver, renderPartList,
@@ -42,6 +43,7 @@ import { loadShell, renderShell } from './page-shell.mjs';
  * @property {string[]} extraCss
  * @property {Record<string, { topics: { id: string, title: string }[], isLive: (id: string) => boolean, hrefBase: string, label: string }>} externalBooks
  * @property {Record<string, () => string>} [extraTokens] `{name}` tokens this book's pages may use, e.g. { 'data-table': () => html }
+ * @property {{ externalBookNames?: Record<string, string> }} [pageFacts] opt in to {page-facts} on this book's topic pages (scripts/page-facts.mjs); externalBookNames: how a cross-book prerequisite names its book, by prefix
  * @property {(part: number) => string} [partListLabel] the accessible name of a part's topic list on the hub (default "Part N topics")
  */
 
@@ -154,7 +156,10 @@ export async function buildTopicBook(config) {
     const inAttribute = html.match(/[\w-]+="[^"]*\{md?:[^"]*"/);
     if (inAttribute) throw new Error(`${page.slug}: maths shorthand inside an attribute (use plain text and entities there): ${inAttribute[0].slice(0, 80)}`);
     html = expandFigures(html, page.slug);
-    html = renderRoadmap(addHeadingIds(html), page.slug);
+    html = addHeadingIds(html);
+    if (html.includes('{page-facts}') && !config.pageFacts) throw new Error(`${page.slug}: {page-facts} is not switched on for this book`);
+    if (config.pageFacts) html = expandPageFacts(html, { slug: page.slug, topic, graph, externalBookNames: config.pageFacts.externalBookNames });
+    html = renderRoadmap(html, page.slug, topic?.facts?.lessonAims);
     html = expandInline(html, { glossaryById, usage: topic ? usage : undefined, page: topic?.id ?? page.slug });
     const leftover = html.match(leftoverPattern);
     if (leftover) throw new Error(`${page.slug}: unexpanded shorthand ${leftover[0]}`);

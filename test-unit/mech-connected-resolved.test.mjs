@@ -12,6 +12,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { expandedMechPageSource } from './support/mech-page-source.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/connected-resolved.mjs';
 import { TOPIC_EXTRAS } from '../src/book/mech/topics/connected-resolved.mjs';
@@ -19,7 +20,7 @@ import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/connected-resolved.m
 import { STRANDS } from '../src/book/mech/topics.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'connected-resolved.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = await expandedMechPageSource('connected-resolved'); // the page with its {page-facts} block written out, as the build does
 const G = 9.8;
 
 // ---------- this file's own solvers ----------

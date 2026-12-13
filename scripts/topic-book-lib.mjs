@@ -58,12 +58,13 @@ export function parseTopicExtras(id, value, { label }) {
   if (value === undefined) return {};
   if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new Error(`${label} topics/${id}.mjs: TOPIC_EXTRAS must be an object`);
   for (const key of Object.keys(value)) {
-    if (key !== 'words' && key !== 'aka') throw new Error(`${label} topics/${id}.mjs: TOPIC_EXTRAS has unknown key "${key}" (only words and aka)`);
+    if (key !== 'words' && key !== 'aka' && key !== 'facts') throw new Error(`${label} topics/${id}.mjs: TOPIC_EXTRAS has unknown key "${key}" (only words, aka and facts)`);
   }
-  const { words, aka } = /** @type {{ words?: unknown, aka?: unknown }} */ (value);
+  const { words, aka, facts } = /** @type {{ words?: unknown, aka?: unknown, facts?: unknown }} */ (value);
+  if (facts !== undefined && (typeof facts !== 'object' || facts === null || Array.isArray(facts))) throw new Error(`${label} topics/${id}.mjs: facts must be an object`);
   if (words !== undefined && !(Array.isArray(words) && words.every((w) => typeof w === 'string'))) throw new Error(`${label} topics/${id}.mjs: words must be an array of strings`);
   if (aka !== undefined && typeof aka !== 'string') throw new Error(`${label} topics/${id}.mjs: aka must be a string`);
-  return { ...(words !== undefined ? { words } : {}), ...(aka !== undefined ? { aka } : {}) };
+  return { ...(words !== undefined ? { words } : {}), ...(aka !== undefined ? { aka } : {}), ...(facts !== undefined ? { facts } : {}) };
 }
 
 /**

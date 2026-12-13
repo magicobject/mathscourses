@@ -33,5 +33,6 @@ await buildTopicBook({
   courseName: 'A-level Mechanics Course',
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-mech.css'],
   externalBooks: MECH_EXTERNAL_BOOKS,
+  pageFacts: { externalBookNames: { al: 'A-level Pure', gcse: 'GCSE' } }, // the opening blocks of a page come from its facts (scripts/page-facts.mjs)
   partListLabel: (part) => `Year ${part} topics`, // Part 1 is Year 1 (AS) and Part 2 is Year 2, as the hub says
 });
