@@ -57,7 +57,7 @@ export const PENDING_GLOSSARY_ENTRIES = [
     id: 'about-to-tilt',
     term: 'about to tilt',
     strand: 'me-statics',
-    def: 'A beam on two supports is about to tilt about one of them when it is just leaving the other. It is still in equilibrium, and the reaction at the support it is leaving is zero.',
+    def: 'A beam on two supports is about to tilt about one of them when it is lifting off the other. It is still in equilibrium, and the reaction at the support it is leaving is zero.',
     example: 'A plank on two supports tilts about the nearer support when a heavy load is placed beyond it. At the moment of tilting, the reaction at the far support is zero.',
     watch: 'Take moments about the support the beam is turning about, not the one it is leaving.',
     see: ['moment'],

@@ -127,8 +127,6 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
         }
         return found;
       });
-      expect(problems).toEqual([]);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth), 'no sideways scroll').toBeLessThanOrEqual(width);
       if (process.env.WM_FIGURE_SHOTS) {
         const figures = page.locator('svg.mech-fig');
         for (let index = 0; index < await figures.count(); index += 1) {
@@ -137,6 +135,8 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
         }
         void testInfo;
       }
+      expect(problems).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), 'no sideways scroll').toBeLessThanOrEqual(width);
     });
   }
 });

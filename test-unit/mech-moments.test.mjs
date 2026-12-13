@@ -97,7 +97,7 @@ const EXPECTED = [
   // 3. tilting
   { find: 'about to tilt about C. Which statement is true' },
   { find: 'weight 90 N and length 5 m rests on supports at A and at C', key: () => (90 * (3.5 - 2.5)) / (5 - 3.5), accuracy: 'exactly', figure: 'moments-q-tilt-end', wrong: () => ({ 135: (90 * 1.5) / 1, 90: 90 }) },
-  { find: 'woman of mass 50 kg', key: () => (20 * (3 - 2)) / 50, accuracy: 'exactly', figure: 'moments-q-tilt-woman', wrong: () => ({ 2.5: 50 / 20 }) },
+  { find: 'woman of mass 80 kg', key: () => (32 * (4 - 3)) / 80, accuracy: 'exactly', figure: 'moments-q-tilt-woman', wrong: () => ({ 2.5: 80 / 32 }) },
   { find: 'Find the reaction R_A at A', key: () => 100 + 30 - reactionAt(4, [{ at: 3, force: 100 }, { at: 6, force: 30 }]), accuracy: 'exactly', figure: 'moments-q-beam-six', wrong: () => ({ 120: reactionAt(4, [{ at: 3, force: 100 }, { at: 6, force: 30 }]) }) },
   { find: 'gives a negative number' },
   // 4. a non-uniform rod
@@ -105,12 +105,12 @@ const EXPECTED = [
   { find: 'weight 60 N and length 5 m is balanced', key: () => 4 - (30 * 1) / 60, accuracy: 'exactly', figure: 'moments-q-centre-load', wrong: () => ({ 0.5: (30 * 1) / 60, 4.5: 4 + (30 * 1) / 60 }) },
   { find: 'centre of mass is closer to B than to A' },
   { find: 'non-uniform plank AB of mass 10 kg', key: () => ((weightOf(10) - 58.8) * 3) / weightOf(10), accuracy: 3, figure: 'moments-q-centre-plank', wrong: () => ({ '1.80': 3 - ((weightOf(10) - 58.8) * 3) / weightOf(10) }) },
-  { find: 'Find the weight W of the rod', key: () => (20 * 3) / 1.2, accuracy: 'exactly', figure: 'moments-q-centre-weight', wrong: () => ({ 8: (20 * 1.2) / 3 }) },
+  { find: 'Find the weight W of the rod', key: () => (26 * 4) / 1.6, accuracy: 'exactly', figure: 'moments-q-centre-weight', wrong: () => ({ 10.4: (26 * 1.6) / 4 }) },
   // 5. forces at an angle, and ladders
   { find: 'force of 20 N acts on a light rod', key: () => 20 * sin(30) * 0.8, accuracy: 'exactly', figure: 'moments-q-angled-force', wrong: () => ({ 13.9: sigFigs(20 * cos(30) * 0.8, 3) }) },
   { find: 'weight 90 N and length 3 m is hinged', key: () => stringTension(20, 3, [{ at: 1.5, force: 90 }]), accuracy: 3, figure: 'moments-q-string-rod', wrong: () => ({ 47.9: sigFigs(135 / (3 * cos(20)), 3), 263: sigFigs(stringTension(20, 3, [{ at: 3, force: 90 }]), 3) }) },
   { find: 'Which expression gives its moment about O', figure: 'moments-q-vertical-angle' },
-  { find: 'A load of 70 N hangs from B', key: () => stringTension(40, 2, [{ at: 2, force: 70 }]), accuracy: 3, figure: 'moments-q-light-string', wrong: () => ({ 91.4: sigFigs(70 / cos(40), 3), 70: 70 }) },
+  { find: 'A load of 56 N hangs from B', key: () => stringTension(35, 1.8, [{ at: 1.8, force: 56 }]), accuracy: 3, figure: 'moments-q-light-string', wrong: () => ({ 68.4: sigFigs(56 / cos(35), 3), 56: 56 }) },
   { find: 'In what direction does the wall push on the ladder' },
   { find: 'ladder of weight 288 N', key: () => wallPush(degrees(Math.atan2(12, 5)), 13, [{ along: 6.5, force: 288 }]), accuracy: 'exactly', figure: 'moments-q-ladder-wall', wrong: () => ({ 156: (288 * 6.5) / 12, 120: (288 * 5) / 12 }) },
   { find: 'ladder of weight 150 N rests against a smooth vertical wall', key: () => wallPush(65, 1, [{ along: 0.5, force: 150 }]), accuracy: 3, figure: 'moments-q-ladder-angle', wrong: () => ({ 161: sigFigs(wallPush(25, 1, [{ along: 0.5, force: 150 }]), 3), 75: 150 / 2 }) },
@@ -118,21 +118,21 @@ const EXPECTED = [
   { find: 'ladder of mass 12 kg', key: () => weightOf(12) + 600, accuracy: 3, weight: true, wrong: () => ({ 118: sigFigs(weightOf(12), 3), 720: 12 * 10 + 600 }) },
   // flip it
   { find: 'Find the weight of the load', key: () => 15 + 20, accuracy: 'exactly', wrong: () => ({ 5: 20 - 15 }) },
-  { find: 'distance of the load from A', key: () => (20 * 7) / 35, accuracy: 'exactly', wrong: () => ({ 3: 7 - (20 * 7) / 35 }) },
-  { find: 'Find the distance AC', key: () => (120 * 2.5) / 100, accuracy: 'exactly', figure: 'moments-q-flip-plank', wrong: () => ({ 2.5: (120 * 2.5) / 120 }) },
+  { find: 'distance of the load from A', key: () => (14 * 6) / 42, accuracy: 'exactly', wrong: () => ({ 4: 6 - (14 * 6) / 42 }) },
+  { find: 'Find the distance AC', key: () => (84 * 3) / 56, accuracy: 'exactly', figure: 'moments-q-flip-plank', wrong: () => ({ 3: (84 * 3) / 84 }) },
   // spot the mistake
   { find: 'Ana says' },
   { find: 'Ben says' },
   { find: 'Cara says' },
   // mixed review
-  { find: 'plank AB of length 3 m and weight 90 N', key: () => (90 * 1.5) / 3, accuracy: 'exactly', wrong: () => ({ 90: 90 }) },
+  { find: 'plank AB of length 5 m and weight 110 N', key: () => (110 * 2.5) / 5, accuracy: 'exactly', wrong: () => ({ 110: 110 }) },
   { find: 'non-uniform rod AB of weight 60 N and length 3 m', key: () => (60 * (3 - 1)) / 3, accuracy: 'exactly', wrong: () => ({ 20: 60 - (60 * 2) / 3 }) },
   // exam style
   { find: 'Find the reaction R_D at D', key: () => reactionAt(4, [{ at: 2, force: 240 }, { at: 1, force: 600 }]), accuracy: 'exactly', marks: 3, wrong: () => ({ 420: (240 * 2 + 600 * 2) / 4 }) },
   { find: 'about to tilt about D', key: () => (240 * 2) / 600, accuracy: 'exactly', marks: 3, wrong: () => ({ 1.25: 600 / (240 * 2) }) },
   { find: 'uniform plank', type: 'show', marks: 1 },
-  { find: 'Find the push S of the wall on the ladder', key: () => (240 * 1.25) / 6, accuracy: 'exactly', marks: 3, wrong: () => ({ 130: (240 * 3.25) / 6 }) },
-  { find: 'Find the new push S', key: () => (240 * 1.25 + 120 * 2.6 * (2.5 / 6.5)) / 6, accuracy: 'exactly', marks: 4, wrong: () => ({ 102: (240 * 1.25 + 120 * 2.6) / 6 }) },
+  { find: 'Find the push R_w of the wall on the ladder', key: () => (240 * 1.25) / 6, accuracy: 'exactly', marks: 3, wrong: () => ({ 130: (240 * 3.25) / 6 }) },
+  { find: 'Find the new push R_w', key: () => (240 * 1.25 + 120 * 2.6 * (2.5 / 6.5)) / 6, accuracy: 'exactly', marks: 4, wrong: () => ({ 102: (240 * 1.25 + 120 * 2.6) / 6 }) },
   { find: 'smooth', type: 'show', marks: 1 },
   { find: 'Find the tension T in the string', key: () => stringTension(50, 2.4, [{ at: 1.2, force: 80 }, { at: 2.4, force: 30 }]), accuracy: 3, marks: 3, wrong: () => ({ 109: sigFigs(70 / cos(50), 3) }) },
   { find: 'Find the vertical force V', key: () => 110 - stringTension(50, 2.4, [{ at: 1.2, force: 80 }, { at: 2.4, force: 30 }]) * sin(50), accuracy: 'exactly', marks: 2, wrong: () => ({ 110: 80 + 30 }) },
@@ -317,12 +317,12 @@ test('every dimension line on a beam figure joins the two positions its label sa
     const svg = build();
     if (!svg.includes('data-figure="beam"')) continue;
     const length = Number(/data-length="([^"]*)"/.exec(svg)[1]);
-    for (const [, from, to, text] of svg.matchAll(/<g class="dimension" data-from="([^"]*)" data-to="([^"]*)" data-label="([^"]*)"/g)) {
+    for (const [, from, to, text] of svg.matchAll(/<g class="dimension" data-from="([^"]*)" data-to="([^"]*)" data-label="([^"]*)"/g)) { // a dimension with an unknown end has no data-from or data-to, so it is not read here
       assert.ok(Number(to) > Number(from) && Number(to) <= length, `${id}: the dimension ${text} is on the beam`);
       const metres = /^([\d.]+) m$/.exec(text);
       if (metres) assert.ok(Math.abs(Number(to) - Number(from) - Number(metres[1])) < 1e-9, `${id}: the dimension "${text}" joins ${from} and ${to}`);
     }
-    for (const [, at] of svg.matchAll(/<g class="(?:load|beam-support)" data-at="([^"]*)"/g)) assert.ok(Number(at) >= 0 && Number(at) <= length, `${id}: a load or support is on the beam`);
+    for (const [, at] of svg.matchAll(/<g class="(?:load|beam-support|beam-point)" data-at="([^"]*)"/g)) assert.ok(Number(at) >= 0 && Number(at) <= length, `${id}: a load or support is on the beam`);
   }
 });
 
@@ -357,18 +357,18 @@ test('the hand-drawn figures draw the forces the page says, in the directions it
     'q-angled-force': [['20 N', 330]],
     'q-string-rod': [['90 N', 270], ['T', 160]],
     'q-vertical-angle': [['Q', 60]],
-    'q-light-string': [['70 N', 270], ['T', 140]],
+    'q-light-string': [['56 N', 270], ['T', 145]],
     'q-exam-hinge': [['80 N', 270], ['30 N', 270], ['T', 130], ['V', 90], ['H', 0]],
-    'ladder-smooth': [['W', 270], ['S', 180], ['R', 90], ['F', 0]],
-    'ladder-person': [['W', 270], ['600 N', 270], ['S', 180], ['R', 90], ['F', 0]],
-    'q-ladder-wall': [['W', 270], ['S', 180], ['R', 90], ['F', 0]],
-    'q-ladder-angle': [['W', 270], ['S', 180], ['R', 90], ['F', 0]],
-    'q-ladder-person': [['W', 270], ['500 N', 270], ['S', 180], ['R', 90], ['F', 0]],
-    'q-exam-ladder': [['W', 270], ['S', 180], ['R', 90], ['F', 0]],
+    'ladder-smooth': [['W', 270], ['R_w', 180], ['R', 90], ['F', 0]],
+    'ladder-person': [['W', 270], ['600 N', 270], ['R_w', 180], ['R', 90], ['F', 0]],
+    'q-ladder-wall': [['W', 270], ['R_w', 180], ['R', 90], ['F', 0]],
+    'q-ladder-angle': [['W', 270], ['R_w', 180], ['R', 90], ['F', 0]],
+    'q-ladder-person': [['W', 270], ['500 N', 270], ['R_w', 180], ['R', 90], ['F', 0]],
+    'q-exam-ladder': [['W', 270], ['R_w', 180], ['R', 90], ['F', 0]],
   };
   for (const [name, forces] of Object.entries(expected)) assert.deepEqual(arrowsOf(FIGURES[`moments-${name}`]()), forces, name);
   // the angle on a string figure is the angle the page says: the string arrow is 180 minus it
-  const angles = { 'string-rod': 40, 'hinge-components': 40, 'q-string-rod': 20, 'q-light-string': 40, 'q-exam-hinge': 50 };
+  const angles = { 'string-rod': 40, 'hinge-components': 40, 'q-string-rod': 20, 'q-light-string': 35, 'q-exam-hinge': 50 };
   for (const [name, angle] of Object.entries(angles)) {
     const svg = FIGURES[`moments-${name}`]();
     assert.ok(arrowsOf(svg).some(([label, direction]) => label === 'T' && direction === 180 - angle), `${name}: T makes ${angle} degrees with the rod`);
@@ -420,4 +420,93 @@ test('the page keeps the mechanics conventions: modelling section, g = 9.8, no b
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'the page source is plain ASCII');
   assert.doesNotMatch(SOURCE, /\bm\/s\b/, 'units are written in words');
   assert.match(SOURCE, /Take \{m:g=9\.8\} metres per second squared unless a question says otherwise\. Every question that asks for a number says how accurately to give it\./, 'the accuracy line of plan section 7a');
+});
+
+// ---------- the review fixes: arrows in proportion, no answer in a figure's data, the lettered beam ----------
+
+/** Every arrow of a figure: its label, whether it is an unknown, and its length in pixels (the line plus the head). */
+function arrowsWithLength(svg) {
+  return [...svg.matchAll(/<g class="force-arrow-group" data-force="([^"]*)" data-angle="[^"]*" data-kind="force"( data-unknown="true")?><line class="force-arrow" x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)"/g)]
+    .map(([, name, unknown, x1, y1, x2, y2]) => ({ name, unknown: Boolean(unknown), length: Math.round(Math.hypot(Number(x2) - Number(x1), Number(y2) - Number(y1))) + 20 }));
+}
+
+test('arrows are in proportion: a known force is as long as its size says, and an unknown is never shorter than a known one', () => {
+  const lengthsOf = (id) => Object.fromEntries(arrowsWithLength(FIGURES[id]()).map((arrow) => [arrow.name, arrow.length]));
+  assert.deepEqual(lengthsOf('moments-three-forces'), { '24 N': 110, '6 N': 36, '10 N': 46 });
+  assert.deepEqual(lengthsOf('moments-q-two-forces'), { '12 N': 110, '6 N': 55 });
+  assert.deepEqual(lengthsOf('moments-q-exam-plank'), { '600 N': 110, '240 N': 44, R_C: 130, R_D: 130 });
+  assert.deepEqual(lengthsOf('moments-ladder-person'), { W: 44, '600 N': 110, R_w: 130, R: 150, F: 130 });
+  assert.deepEqual(lengthsOf('moments-q-ladder-person'), { W: 36, '500 N': 110, R_w: 130, R: 150, F: 130 });
+  assert.deepEqual(lengthsOf('moments-string-rod'), { '60 N': 110, '20 N': 37, T: 150 });
+  for (const [id, build] of Object.entries(FIGURES)) {
+    const arrows = arrowsWithLength(build());
+    const known = arrows.filter((arrow) => !arrow.unknown);
+    const unknown = arrows.filter((arrow) => arrow.unknown);
+    assert.ok(Math.max(0, ...known.map((arrow) => arrow.length)) <= 110, `${id}: the longest known arrow is 110`);
+    for (const arrow of unknown) {
+      assert.ok(arrow.length >= Math.max(0, ...known.map((other) => other.length)), `${id}: the unknown ${arrow.name} is shorter than a known force`);
+    }
+  }
+  // the ladders' R is the biggest arrow on the picture, as the ground pushes up with the weights of everything on it
+  for (const id of ['moments-ladder-smooth', 'moments-ladder-person', 'moments-q-ladder-wall', 'moments-q-ladder-angle', 'moments-q-ladder-person', 'moments-q-exam-ladder']) {
+    const arrows = arrowsWithLength(FIGURES[id]());
+    assert.equal(arrows.find((arrow) => arrow.name === 'R').length, Math.max(...arrows.map((arrow) => arrow.length)), id);
+  }
+});
+
+test('no figure on a question holds its answer in its data: not a position, a length, a height or an angle', () => {
+  QUESTIONS.forEach((question, index) => {
+    if (!question.figure || !EXPECTED[index].key) return;
+    const key = Number(question.answers);
+    const svg = FIGURES[question.figure]();
+    const held = [...svg.matchAll(/ data-(?!label|force|kind|unknown|figure|angle)([a-z-]+)="(-?[\d.]+)"/g)].filter(([, , value]) => Math.abs(Number(value) - key) < 1e-9);
+    assert.deepEqual(held.map(([whole]) => whole.trim()), [], `question ${index + 1}: the figure's data holds the answer ${key}`);
+  });
+  for (const [figure, answers] of [['moments-q-exam-plank', [270, 0.8]], ['moments-q-exam-ladder', [50, 70]], ['moments-q-exam-hinge', [91.4, 40, 58.7]]]) {
+    const svg = FIGURES[figure]();
+    for (const answer of answers) assert.ok(![...svg.matchAll(/ data-(?!label|force|kind|unknown|figure|angle)([a-z-]+)="(-?[\d.]+)"/g)].some(([, , value]) => Math.abs(Number(value) - answer) < 1e-9), `${figure} holds ${answer}`);
+  }
+});
+
+test('where a question asks for a position, the figure draws it somewhere else, says so, and has no data-at, data-from or data-to for it', () => {
+  const unknownPositions = {
+    'moments-q-tilt-woman': { drawnAt: 5.2, answerAt: 4.4 },
+    'moments-q-centre-rod': { drawnAt: 4, answerAt: 2.4 },
+    'moments-q-centre-load': { drawnAt: 2, answerAt: 3.5 },
+    'moments-q-centre-plank': { drawnAt: 2.1, answerAt: 1.2 },
+    'moments-q-flip-plank': { drawnAt: 5, answerAt: 4.5 },
+  };
+  for (const [id, { drawnAt, answerAt }] of Object.entries(unknownPositions)) {
+    const svg = FIGURES[id]();
+    assert.match(svg, /The figure is not drawn to scale\./, `${id} says it is not to scale`);
+    assert.notEqual(drawnAt, answerAt);
+    assert.ok(!svg.includes(`data-at="${drawnAt}"`) && !svg.includes(`data-to="${drawnAt}"`), `${id} records the unknown position it draws`);
+  }
+  assert.equal((SOURCE.match(/<figcaption>Not to scale\.<\/figcaption>/g) ?? []).length, Object.keys(unknownPositions).length, 'each of those figures says "Not to scale." in its caption');
+});
+
+test('the beams have their ends lettered A and B, and the centre of mass G is marked where a question uses it', () => {
+  for (const [id, build] of Object.entries(FIGURES)) {
+    const svg = build();
+    if (!svg.includes('data-figure="beam"')) continue;
+    assert.match(svg, /data-end="A"[^>]*>A<\/text>/, `${id}: A`);
+    assert.match(svg, /data-end="B"[^>]*>B<\/text>/, `${id}: B`);
+  }
+  for (const id of ['moments-q-centre-load', 'moments-q-centre-plank', 'moments-q-centre-weight']) assert.match(FIGURES[id](), /<g class="beam-point"[^>]*data-label="G"/, `${id}: G is on the bar`);
+});
+
+test('the wall\'s push is R_w, the page says why, and no {m:...} uses S for it', () => {
+  assert.doesNotMatch(SOURCE, /\{m:[^{}]*\bS\b[^{}]*\}/, 'a stray S');
+  assert.match(SOURCE, /calls the wall&rsquo;s push \{m:R_w\}, with w for wall/);
+  assert.match(SOURCE, /centre of mass of laminas/, 'the laminas line is under the key box');
+  assert.doesNotMatch(SOURCE, /tan\(\d+deg\)/, 'tan is not used as sine over cosine');
+});
+
+test('every force a question figure labels is one the question gives (its distances may be given by the diagram alone)', () => {
+  QUESTIONS.forEach((question, index) => {
+    if (!question.figure || question.marks) return; // an exam figure serves a whole question, not one part
+    const svg = FIGURES[question.figure]();
+    const labels = [...svg.matchAll(/data-(?:label|force)="([\d.]+ N)"/g)].map((m) => m[1]);
+    for (const text of new Set(labels)) assert.ok(question.text.includes(text), `question ${index + 1}: its figure shows ${text}, which the question does not give`);
+  });
 });
