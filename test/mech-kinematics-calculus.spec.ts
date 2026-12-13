@@ -28,13 +28,13 @@ async function answer(page: Page, key: string, questionText: string, typed: stri
 }
 
 // the velocity of a particle with displacement 3t^2 + 2t at 4 s (26); the position after a velocity 3t^2 + 8 and a start
-// 5 metres out (29); the distance when the velocity changes sign (54); a velocity after two stages (3); the velocity
+// 7 metres out (31); the distance when the velocity changes sign (54); a velocity after two stages (3); the velocity
 // from an acceleration 4t - 3 (an expression)
 const VELOCITY = ['26', 'Find its velocity when'] as const;
-const POSITION = ['29', 'Find its displacement from'] as const;
+const POSITION = ['31', 'Find its displacement from'] as const;
 const DISTANCE = ['54', 'Find the distance it travels'] as const;
 const TWO_STAGES = ['3', 'onwards'] as const;
-const EXPRESSION = ['2t^2-3t+2', 'Find its velocity'] as const;
+const EXPRESSION = ['2t^2-3t+5', 'Find its velocity'] as const;
 
 test.describe('the page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
@@ -55,7 +55,7 @@ test.describe('the page marks answers as it promises', () => {
     const q = await answer(page, ...POSITION, '24');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('starting position');
-    await answer(page, ...POSITION, '29');
+    await answer(page, ...POSITION, '31');
     await expect(q).toHaveClass(/q-correct/);
   });
 
