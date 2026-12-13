@@ -17,6 +17,7 @@ import { FIGURES } from '../src/book/mech/figures/suvat.mjs';
 import { TOPIC_EXTRAS } from '../src/book/mech/topics/suvat.mjs';
 import { GLOSSARY_ENTRIES, PENDING_GLOSSARY_ENTRIES } from '../src/book/mech/glossary/suvat.mjs';
 import { STRANDS } from '../src/book/mech/topics.mjs';
+import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'suvat.html');
 const SOURCE = readFileSync(PAGE, 'utf8');
@@ -337,4 +338,8 @@ test('the worked head-start example is right: the van is 36 metres ahead and the
   assert.equal(9 * 4, 36);
   assert.equal(later * later, 36 + 9 * later);
   assert.equal((later - 12) * (later + 3), later * later - 9 * later - 36);
+});
+
+test('the page follows the book-wide accuracy convention (plan section 7a)', () => {
+  assertAccuracyConvention(SOURCE);
 });

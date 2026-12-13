@@ -98,10 +98,10 @@ export const FIGURES = {
   }),
   'forces-equilibrium-crate-steady': () => diagram('crate-steady', {
     title: 'A crate pulled along the floor at constant velocity',
-    desc: 'A block labelled 20 kilograms. A force of 90 newtons points to the right along the rope. An arrow labelled F points to the left, and arrows labelled W and R point down and up.',
+    desc: 'A block labelled 20 kilograms. A force of 90 newtons points to the right along the rope. An arrow labelled D points to the left, and arrows labelled W and R point down and up.',
     bodyLabel: '20 kg',
     ...FLOOR,
-    forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['90 N', RIGHT], ['F', LEFT]],
+    forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['90 N', RIGHT, 0.5], ['D', LEFT, 0.5]],
   }),
   'forces-equilibrium-lift': () => diagram('lift', {
     title: 'A lift hanging from its cable',
@@ -117,10 +117,10 @@ export const FIGURES = {
   }),
   'forces-equilibrium-q-sled': () => diagram('q-sled', {
     title: 'A sled pulled along the snow at constant velocity',
-    desc: 'A block labelled 16 kilograms. A force of 48 newtons points to the right along the rope. An arrow labelled F points to the left. Arrows labelled W and R point down and up.',
+    desc: 'A block labelled 16 kilograms. A force of 48 newtons points to the right along the rope. An arrow labelled D points to the left. Arrows labelled W and R point down and up.',
     bodyLabel: '16 kg',
     ...FLOOR,
-    forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['48 N', RIGHT], ['F', LEFT]],
+    forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['48 N', RIGHT, 0.5], ['D', LEFT, 0.5]],
   }),
   // Lesson 4: two perpendicular directions
   'forces-equilibrium-two-directions': () => diagram('two-directions', {
@@ -135,7 +135,7 @@ export const FIGURES = {
     desc: 'A particle of mass 3.5 kilograms drawn as a dot. A force of 14 newtons points to the right and a force labelled P points to the left. A force labelled Q points up and the weight labelled W points down.',
     body: 'particle',
     bodyLabel: '3.5 kg',
-    forces: [['14 N', RIGHT], ['P', LEFT], ['Q', UP], ['W', DOWN]],
+    forces: [['14 N', RIGHT, 0.5], ['P', LEFT, 0.5], ['Q', UP], ['W', DOWN]],
   }),
   // Lesson 5: forces as vectors
   'forces-equilibrium-components': () => diagram('components', {
@@ -152,7 +152,7 @@ export const FIGURES = {
     bodyLabel: '6 kg',
     ...FLOOR,
     spreadParallel: true,
-    forces: [['R', UP, 0, 'force', SQUARE], ['W', DOWN], ['20 N', DOWN]],
+    forces: [['R', UP, 1.3, 'force', SQUARE], ['W', DOWN], ['20 N', DOWN, 0.5]],
   }),
   'forces-equilibrium-two-rights': () => diagram('two-rights', {
     title: 'A particle in equilibrium on a table with several forces on each line',
@@ -172,9 +172,9 @@ export const FIGURES = {
   }),
   'forces-equilibrium-model-rough': () => diagram('model-rough', {
     title: 'The same block on a rough surface',
-    desc: 'The same block, now on a rough surface. An arrow labelled W points down, an arrow labelled R points up and a force of 15 newtons points to the right. A new arrow labelled F points to the left.',
+    desc: 'The same block, now on a rough surface. An arrow labelled W points down, an arrow labelled R points up and a force of 15 newtons points to the right. A new arrow labelled D points to the left.',
     bodyLabel: 'block',
     ...FLOOR,
-    forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['15 N', RIGHT], ['F', LEFT, 0.8]],
+    forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['15 N', RIGHT], ['D', LEFT, 0.8]],
   }),
 };

@@ -1,8 +1,8 @@
 // Figures for the Constant acceleration topic page (src/pages/courses/a-level-mechanics/suvat.html), all drawn by
 // src/book/mech/figure-lib.mjs from the numbers they show, so a picture cannot disagree with the working on the page.
 // A figure for a question carries only the question's given values: an unknown is written as a letter, never a number.
-// Velocity-time graphs show the velocity as a straight line (constant acceleration); a motion sketch shows velocity
-// and acceleration as dashed arrows, which point the way each one acts, so a slowing body has them pointing opposite ways.
+// Velocity-time graphs show the velocity as a straight line (constant acceleration); a motion sketch shows velocity as a dashed arrow
+// and acceleration as a dotted arrow with a double head, each pointing the way it acts, so a slowing body has them pointing opposite ways.
 import { motionGraph, forceDiagram, inclinedPlane } from '../figure-lib.mjs';
 
 /** A velocity-time graph through `points` (time in seconds, velocity in metres per second), with the given axes. */

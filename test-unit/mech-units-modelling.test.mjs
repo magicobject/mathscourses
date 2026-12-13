@@ -13,6 +13,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FIGURES } from '../src/book/mech/figures/units-modelling.mjs';
+import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
 
 const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'units-modelling.html'), 'utf8');
 const G = 9.8;
@@ -52,21 +53,21 @@ const CASES = [
   { find: 'boat travels at 15', key: 15 * 3.6, slips: [15 / 3.6] },
   { find: '100 metres in 16 seconds', key: (100 / 16) * 3.6, slips: [100 / 16, 100 / 16 / 3.6] },
   { find: 'cheetah runs at 29', key: 29 * 3.6, figures: 3, slips: [29 / 3.6, 29 * 3.6] },
-  { find: 'girl has a mass of 40', key: 40 * G, slips: [400, 40 / G] },
-  { find: 'bag of sugar', key: 0.6 * G, slips: [600 * G, 0.6] },
-  { find: 'weight of 196', key: 196 / G, slips: [196 * G] },
-  { find: 'mass of 1.5 tonnes', key: 1500 * G, slips: [1.5 * G] },
+  { find: 'girl has a mass of 40', key: 40 * G, figures: 3, slips: [400, 40 / G] },
+  { find: 'bag of sugar', key: 0.6 * G, figures: 3, slips: [600 * G, 0.6] },
+  { find: 'weight of 196', key: 196 / G, figures: 3, slips: [196 * G] },
+  { find: 'mass of 1.5 tonnes', key: 1500 * G, figures: 3, slips: [1.5 * G] },
   { find: 'uniform rod XY has a length of 5', key: 5 / 2, slips: [5, 10] },
   { find: 'rock of mass 6 kilograms', key: 9.6 / 6, slips: [9.6 * 6, 6 / 9.6] },
-  { find: 'skier has a mass of 65', key: 65 * G, slips: [650, 65 / G] },
+  { find: 'skier has a mass of 65', key: 65 * G, figures: 3, slips: [650, 65 / G] },
   { find: 'steady 45 km', key: (45 / 3.6) * 20, slips: [45 * 20, 45 / 3.6 / 20] },
   { find: 'mass of 620 grams', key: 0.62 * G, figures: 3, slips: [620 * G, 0.62 * G] },
   { find: 'from rest to 117', key: 117 / 3.6 / 5, slips: [117 / 5, 117 / 3.6] },
   { find: 'Write the mass of the van in kilograms', key: 2.6 * 1000, slips: [2.6 / 1000] },
   { find: 'Write the speed of the van', key: 126 / 3.6, slips: [126 * 3.6] },
   { find: 'Find the weight of the van', key: 2600 * G, figures: 3, slips: [2.6 * G, 2600 * G] },
-  { find: 'Find the weight of C', key: 4 * G, slips: [40, 4 / G] },
-  { find: 'Find the weight of the crate', key: 70 * G, slips: [700, 70 / G] },
+  { find: 'Find the weight of C', key: 4 * G, figures: 3, slips: [40, 4 / G] },
+  { find: 'Find the weight of the crate', key: 70 * G, figures: 3, slips: [700, 70 / G] },
 ];
 
 const numericQuestions = questions.filter((q) => q.answers !== undefined && /^-?\d+(?:\.\d+)?$/.test(q.answers.split(';')[0].trim()));
@@ -198,4 +199,8 @@ test('a key with more than 3 significant figures is only asked for with its accu
     const digits = q.answers.split(';')[0].replace(/^-?0*\.?0*/, '').replace('.', '').replace(/0+$/, '');
     if (digits.length > 3) assert.ok(/significant figures|exact/.test(q.text), q.text.slice(0, 60));
   }
+});
+
+test('the page follows the book-wide accuracy convention (plan section 7a)', () => {
+  assertAccuracyConvention(SOURCE);
 });

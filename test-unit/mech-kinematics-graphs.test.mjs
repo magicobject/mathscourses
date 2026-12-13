@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/kinematics-graphs.mjs';
+import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'kinematics-graphs.html');
 const SOURCE = readFileSync(PAGE, 'utf8');
@@ -306,6 +307,6 @@ test('the page keeps the book\'s rules for its own words: no "just", no outside 
   assert.ok([...SOURCE].every((character) => character.charCodeAt(0) < 128), 'the page source is ASCII');
 });
 
-test('g is not used on this page (no gravity yet), so the 9.8 convention has nothing to check here', () => {
-  assert.equal(SOURCE.match(/\bg\b\s*=|9\.8|\{m:g\}/)?.[0], undefined);
+test('the page follows the book-wide accuracy convention (plan section 7a)', () => {
+  assertAccuracyConvention(SOURCE);
 });
