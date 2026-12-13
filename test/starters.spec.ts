@@ -1,0 +1,118 @@
+import AxeBuilder from '@axe-core/playwright';
+import { test, expect } from './support/fixtures';
+
+// The lesson starters (docs/starters.md): today's starter, a chosen number, previous and next (wrapping round), arrow
+// keys, a random starter, the filters, presenting, accessibility and no request to any other host.
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+const COUNT = 365;
+
+async function axeViolations(page: import('@playwright/test').Page) {
+  const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  return results.violations.map((v) => `${v.id}: ${v.help} ${v.nodes[0]?.target.join(' ')}`);
+}
+
+test('the Teachers page links to the starters', async ({ page }) => {
+  await page.goto('/teachers.html');
+  await page.getByRole('link', { name: /See the lesson starters/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maths lesson starters');
+});
+
+test('the front page shows today’s starter and every starter', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 1, 3, 9, 0)); // 3 February: day 34
+  await page.goto('/starters/');
+  const today = page.locator('.st-today-box');
+  await expect(today).toBeVisible();
+  await expect(today.getByRole('link')).toHaveAttribute('href', '34.html');
+  await expect(page.locator('.st-card')).toHaveCount(COUNT);
+  await expect(page.locator('.st-today').first()).toHaveAttribute('href', '34.html');
+});
+
+test('a number in the address or the number box goes to that starter; a bad one stays on the front page', async ({ page }) => {
+  await page.goto('/starters/?n=42');
+  await expect(page).toHaveURL(/\/starters\/42\.html$/);
+  await expect(page.locator('.eyebrow')).toHaveText(`Starter 42 of ${COUNT}`);
+  await page.getByLabel('Starter number').fill('100');
+  await page.getByRole('button', { name: 'Go' }).click();
+  await expect(page).toHaveURL(/\/starters\/100\.html$/);
+  await page.goto('/starters/?n=9999');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maths lesson starters');
+});
+
+test('previous and next wrap round, and the arrow keys follow them', async ({ page }) => {
+  await page.goto('/starters/1.html');
+  await expect(page.getByRole('link', { name: /Previous/ })).toHaveAttribute('href', `${COUNT}.html`);
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/\/starters\/2\.html$/);
+  await page.keyboard.press('ArrowLeft');
+  await expect(page).toHaveURL(/\/starters\/1\.html$/);
+  await page.goto(`/starters/${COUNT}.html`);
+  await expect(page.getByRole('link', { name: /Next/ })).toHaveAttribute('href', '1.html');
+  // Typing in the number box does not move the page.
+  await page.getByLabel('Starter number').press('ArrowLeft');
+  await expect(page).toHaveURL(new RegExp(`/starters/${COUNT}\\.html$`));
+});
+
+test('the random button goes to a different starter', async ({ page }) => {
+  await page.goto('/starters/5.html');
+  await page.getByRole('button', { name: 'Random starter' }).click();
+  await expect(page).toHaveURL(/\/starters\/\d+\.html$/);
+  expect(page.url()).not.toMatch(/\/5\.html$/);
+});
+
+test('the filters narrow the list by topic, theme and stage', async ({ page }) => {
+  await page.goto('/starters/');
+  await page.getByLabel('Maths topic').selectOption('statistics');
+  const visible = page.locator('.st-card:visible');
+  const statsCount = await visible.count();
+  expect(statsCount).toBeGreaterThanOrEqual(10);
+  expect(statsCount).toBeLessThan(COUNT);
+  await expect(page.locator('.st-shown')).toHaveText(`${statsCount} starters`);
+  for (const topics of await visible.evaluateAll((cards) => cards.map((card) => (card as HTMLElement).dataset.topics ?? ''))) {
+    expect(topics.split(' ')).toContain('statistics');
+  }
+  await page.getByLabel('Theme').selectOption('science');
+  await page.getByLabel('Suits').selectOption('ks3');
+  for (const card of await visible.evaluateAll((cards) => cards.map((c) => ({ ...(c as HTMLElement).dataset })))) {
+    expect(card.theme).toBe('science');
+    expect(card.level).toBe('ks3');
+  }
+});
+
+test('presenting hides the site’s header and footer and the teacher notes, and can be stopped', async ({ page }) => {
+  await page.goto('/starters/1.html');
+  const present = page.getByRole('button', { name: 'Present full screen' });
+  await present.click();
+  await expect(page.locator('header.site-header')).toBeHidden();
+  await expect(page.locator('.st-teacher')).toBeHidden();
+  await expect(page.locator('.st-story')).toBeVisible();
+  await page.getByRole('button', { name: 'Stop presenting' }).click();
+  await expect(page.locator('header.site-header')).toBeVisible();
+});
+
+for (const path of ['/starters/', '/starters/1.html', `/starters/${COUNT}.html`]) {
+  test(`${path} has no axe violations, light and dark, at 320px and with the answer and notes open`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto(path);
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+      expect(await axeViolations(page), `${path} ${scheme}`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), 'no sideways scroll').toBeLessThanOrEqual(320);
+    }
+  });
+}
+
+test('starter pages link only inside the site and ask no other host for anything', async ({ page, baseURL }) => {
+  const ownHost = new URL(baseURL ?? 'http://localhost').host;
+  const otherHosts: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (/^https?:$/.test(url.protocol) && url.host !== ownHost) otherHosts.push(url.host);
+  });
+  for (const path of ['/starters/', '/starters/1.html', '/starters/200.html']) {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    const outside = await page.locator('main a[href^="http"]').count();
+    expect(outside, path).toBe(0);
+  }
+  expect(otherHosts).toEqual([]);
+});
