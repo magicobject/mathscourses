@@ -49,7 +49,7 @@ const flight = ({ id, title, desc, speed, angle, across, up, height = 0, labels 
 const pathGraph = ({ id, title, desc, speed, tangents, names = ['', ''], x, y, marks = [], labelAt = {}, secondLabelAt = {} }) => {
   const [firstTangent, secondTangent] = tangents;
   const first = { curve: pathHeight(speed, firstTangent), domain: [0, levelRange(speed, firstTangent)] };
-  const second = secondTangent === undefined ? null : { curve: pathHeight(speed, secondTangent), domain: [0, levelRange(speed, secondTangent)], label: names[1], labelAt: secondLabelAt };
+  const second = secondTangent === undefined ? null : { curve: pathHeight(speed, secondTangent), domain: [0, levelRange(speed, secondTangent)], label: names[1], labelAt: { dx: -10, dy: -12, anchor: 'end', ...secondLabelAt } };
   return motionGraph({ kind: 'displacement-time', ...first, second, lineLabel: second ? names[0] : '', labelAt, xName: 'x', xUnit: 'm', yName: 'y', yUnit: 'm', x, y, marks, tickHalo: true, id, title, desc });
 };
 
@@ -87,7 +87,7 @@ export const FIGURES = {
   }),
   'projectile-path-question-parts': () => flight({
     id: 'projectile-path-question-parts', across: 5, up: 12, asked: true,
-    labels: { speed: 'u', angle: THETA, range: 'x' }, components: { across: '5', up: '12' },
+    labels: { speed: 'u', range: 'x' }, components: { across: '5', up: '12' },
     title: 'A ball launched with parts 5 across and 12 up',
     desc: 'The path of a ball launched from level ground with a velocity whose parts are 5 metres per second across and 12 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked, and the two parts are dashed arrows. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
   }),
@@ -107,7 +107,7 @@ export const FIGURES = {
   }),
   'projectile-path-worked-level': () => pathGraph({
     id: 'projectile-path-worked-level', speed: 20, tangents: tangentsThrough(20, 30, 0), names: ['flat', 'steep'],
-    x: [0, 40, 10], y: [0, 20, 5], marks: [{ t: 30, y: 0, label: 'target', dx: 0, dy: -14, anchor: 'middle' }],
+    x: [0, 40, 10], y: [0, 20, 5], marks: [{ t: 30, y: 0, label: 'target', dx: 0, dy: -48, anchor: 'middle' }],
     title: 'Two paths at 20 metres per second to a target on the ground 30 metres away',
     desc: 'Height y in metres against distance across x in metres, not drawn at equal scales. Two curves leave the launch point at the origin and both come down at the target on the ground 30 metres away. The solid curve is low and flat, and the dashed curve rises higher and is steep.',
   }),
@@ -130,7 +130,7 @@ export const FIGURES = {
   // ---- section 3: greatest range and the 45 degree result ----
   'projectile-path-intro-range': () => motionGraph({
     kind: 'displacement-time', curve: (angle) => ((20 * 20) / GRAVITY) * Math.sin(2 * radians(angle)), domain: [0, 90],
-    xName: '\u03b8', xUnit: 'degrees', yName: 'X', yUnit: 'm', x: [0, 90, 15], y: [0, 45, 10], tickHalo: true,
+    xName: '\u03b8', xUnit: '\u00b0', yName: 'X', yUnit: 'm', x: [0, 90, 15], y: [0, 45, 10], tickHalo: true,
     marks: [{ t: 30, y: ((20 * 20) / GRAVITY) * Math.sin(radians(60)), label: '30\u00b0', dx: -12, dy: -14, anchor: 'end' }, { t: 45, y: (20 * 20) / GRAVITY, label: '45\u00b0', dx: 0, dy: -14, anchor: 'middle' }, { t: 60, y: ((20 * 20) / GRAVITY) * Math.sin(radians(120)), label: '60\u00b0', dx: 12, dy: -14 }],
     id: 'projectile-path-intro-range',
     title: 'The range of a launch at 20 metres per second, for every angle from 0 to 90 degrees',
@@ -150,7 +150,7 @@ export const FIGURES = {
   }),
   'projectile-path-worked-same-range': () => pathGraph({
     id: 'projectile-path-worked-same-range', speed: 18, tangents: [Math.tan(radians(20)), Math.tan(radians(70))], names: ['20\u00b0', '70\u00b0'],
-    x: [0, 25, 5], y: [0, 20, 5], marks: [{ t: levelRange(18, Math.tan(radians(20))), y: 0, label: 'lands', dx: 0, dy: -14, anchor: 'middle' }],
+    x: [0, 25, 5], y: [0, 20, 5], marks: [{ t: levelRange(18, Math.tan(radians(20))), y: 0, label: 'lands', dx: 0, dy: -48, anchor: 'middle' }],
     title: 'Two launches at 18 metres per second, at 20 degrees and at 70 degrees, landing in the same place',
     desc: 'Height y in metres against distance across x in metres, not drawn at equal scales. Two curves leave the launch point at the origin and both come down at the same point on the ground. The solid curve is the 20 degree launch, low and flat. The dashed curve is the 70 degree launch, high and steep.',
   }),
