@@ -116,7 +116,7 @@ const TYPED = [
   { find: 'A trolley starts from rest', value: () => displacement(0, 3, 4), wrongs: { 48: () => 3 * 4 ** 2, 12: () => 3 * 4 }, shows: [16] },
   { find: 'A cyclist is moving at 12', value: () => (0 - 144) / (2 * -2), wrongs: { 72: () => 144 / 2 }, shows: [144] },
   { find: 'A lift is moving downwards', value: () => -3, wrongs: { 3: () => 3 }, shows: [] },
-  { find: '72 kilometres per hour', value: () => (72 * 1000) / 3600, wrongs: { 259.2: () => 72 * 3.6 }, shows: [72000] },
+  { find: '90 kilometres per hour', value: () => (90 * 1000) / 3600, wrongs: { 324: () => 90 * 3.6 }, shows: [90000] },
   // lessons 1 and 2: falling
   { find: 'A coin is dropped', value: () => finalVelocity(0, G, 0.8), wrongs: { 10.6: () => G + 0.8 }, shows: [7.84] },
   { find: 'A box has a mass of 7.5', value: () => 7.5 * G, wrongs: { 0.765: () => 7.5 / G }, shows: [] },
@@ -129,7 +129,7 @@ const TYPED = [
   { find: 'at 16.8 metres per second', value: () => 16.8 / G, wrongs: { 165: () => 16.8 * G }, shows: [1.714] },
   { find: 'at 12 metres per second from a hand', value: () => timesAtDisplacement(12, -G, 0)[1], wrongs: { 1.22: () => 12 / G }, shows: [2.449] },
   { find: 'at 9 metres per second. Take up', value: () => finalVelocity(9, -G, 1.5), wrongs: { 23.7: () => 9 + G * 1.5, 5.7: () => 5.7 }, shows: [-5.7, 14.7] },
-  { find: 'edge of a platform', value: () => up(4, -25), wrongs: { 22.1: () => up(0, -25) }, shows: [506] },
+  { find: 'edge of a platform', value: () => up(4, -28), wrongs: { 23.4: () => up(0, -28) }, shows: [564.8] },
   { find: 'point that is 15 metres above the ground', value: () => timesAtDisplacement(10, -G, -15)[1], wrongs: { '-1.01': () => timesAtDisplacement(10, -G, -15)[0] }, shows: [394] },
   { find: 'more than 10 metres above', value: () => { const [early, late] = timesAtDisplacement(20, -G, 10); return late - early; }, wrongs: { 3.5: () => timesAtDisplacement(20, -G, 10)[1] }, shows: [204, 0.583] },
   // lessons 5 and 6: other g, letters, two objects
@@ -138,9 +138,9 @@ const TYPED = [
   { find: 'One second later', value: () => displacement(0, G, 3) - displacement(0, G, 2), wrongs: { 4.9: () => displacement(0, G, 1) }, shows: [44.1, 19.6] },
   { find: 'Ball A is dropped from rest', value: () => 24 / 15, wrongs: { 0.625: () => 15 / 24 }, shows: [2.21] },
   // flip it
-  { find: 'reaches a highest point 25 metres', value: () => Math.sqrt(2 * G * 25), wrongs: { 490: () => 2 * G * 25 }, shows: [490] },
-  { find: 'after 6 seconds', value: () => { const u = G * (6 / 2); return u * u / (2 * G); }, wrongs: { 176: () => { const u = G * 6; return u * u / (2 * G); } }, shows: [29.4, 3] },
-  { find: 'A pupil drops a ball from rest from a height of 2.4', value: () => (2 * 2.4) / 0.7 ** 2, wrongs: { 4.9: () => 2.4 / 0.7 ** 2 }, shows: [0.245] },
+  { find: 'reaches a highest point 35 metres', value: () => Math.sqrt(2 * G * 35), wrongs: { 686: () => 2 * G * 35 }, shows: [686] },
+  { find: 'after 5.6 seconds', value: () => { const u = G * (5.6 / 2); return u * u / (2 * G); }, wrongs: { 154: () => { const u = G * 5.6; return u * u / (2 * G); } }, shows: [27.44, 2.8] },
+  { find: 'A pupil drops a ball from rest from a height of 2 metres', value: () => (2 * 2) / 0.65 ** 2, wrongs: { 4.73: () => 2 / 0.65 ** 2 }, shows: [0.21125] },
   // mixed review
   { find: 'passes a point 8 metres above', value: () => up(16, 8), wrongs: { 99.2: () => finalVelocitySquared(16, -G, 8) }, shows: [99.2] },
   { find: 'weight of 98 newtons', value: () => 98 / G, wrongs: { 960: () => 98 * G }, shows: [] },
@@ -323,5 +323,18 @@ test('the search words are text, and the glossary entries are well formed and he
     assert.ok(entry.term && entry.def && entry.def.length > 20 && !/[{}<>]/.test(entry.def), entry.id + ' has a plain definition');
     assert.ok(entry.strand in STRANDS, entry.id + ' has a strand of this book');
     assert.ok(!/\bjust\b/i.test(JSON.stringify(entry)));
+  }
+});
+
+test('every number on a question figure (in its labels) is printed in the question it sits in (or in its exam stem)', () => {
+  for (const question of QUESTIONS.filter((candidate) => /\{fig:/.test(candidate.block))) {
+    const stem = plain(SOURCE.slice(Math.max(0, SOURCE.indexOf(question.block) - 900), SOURCE.indexOf(question.block))); // an exam part's stem sits just above it
+    const questionText = stem + ' ' + plain(question.text);
+    for (const id of [...question.block.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1])) {
+      const labels = [...FIGURES[id]().matchAll(/<text[^>]*>([^<]*)</g)].map((found) => found[1]);
+      for (const number of labels.join(' ').replace(/m s\^?-?\S*/g, ' ').match(/\d+(?:\.\d+)?/g) ?? []) {
+        assert.ok(questionText.includes(number), 'figure ' + id + ' labels ' + number + ', which the question does not give');
+      }
+    }
   }
 });
