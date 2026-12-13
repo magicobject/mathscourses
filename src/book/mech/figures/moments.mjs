@@ -38,7 +38,7 @@ function wrapFigure(name, { id, title, desc }, width, height, body, extra = '') 
 }
 
 /** A force arrow from (x, y) in direction `angle`, `length` pixels long, labelled beyond its tip. */
-function forceArrow(x, y, angle, length, text, { unknown = false } = {}) {
+function forceArrow(x, y, angle, length, text, { unknown = false, labelAbove = false, labelSide = null } = {}) {
   const [tipX, tipY] = polar(x, y, length, angle);
   const [baseX, baseY] = polar(tipX, tipY, ARROWHEAD_LENGTH, angle + 180);
   const [leftX, leftY] = polar(baseX, baseY, ARROWHEAD_HALF_WIDTH, angle + 90);
@@ -47,11 +47,17 @@ function forceArrow(x, y, angle, length, text, { unknown = false } = {}) {
   const sin = Math.sin(radians(angle));
   const [labelBaseX, labelBaseY] = polar(tipX, tipY, 20, angle);
   const labelY = labelBaseY + (sin > 0.3 ? -6 : sin < -0.3 ? 24 : 8);
-  const anchor = cos > 0.3 ? 'start' : cos < -0.3 ? 'end' : 'middle';
+  let anchor = cos > 0.3 ? 'start' : cos < -0.3 ? 'end' : 'middle';
+  let [textX, textY] = [labelBaseX, labelY];
+  if (labelAbove) [textX, textY, anchor] = [x, y - 12, 'middle']; // a load that points down onto a body is labelled above its tail
+  if (labelSide === 'tail-left') [textX, textY, anchor] = [x - 6, y - 12, 'end']; // beside the tail of a load hung from a sloping body
+  else if (labelSide === 'tip') [textX, textY, anchor] = [tipX + 10, tipY - 4, 'start']; // a string pulling up and to the left: label above and to the right of its tip, off the string
+  else if (labelSide === 'left-low') [textX, textY, anchor] = [tipX - 12, tipY + 20, 'end']; // an upward push drawn beside a crowded sloping body
+  else if (labelSide) [textX, textY, anchor] = [tipX + (labelSide === 'left' ? -12 : 12), tipY - 24, labelSide === 'left' ? 'end' : 'start'];
   return `<g class="force-arrow-group" data-force="${esc(text)}" data-angle="${fmt(((angle % 360) + 360) % 360)}" data-kind="force"${unknown ? ' data-unknown="true"' : ''}>`
     + `<line class="force-arrow" x1="${fmt(x)}" y1="${fmt(y)}" x2="${fmt(baseX)}" y2="${fmt(baseY)}"/>`
     + `<polygon class="arrowhead force-head" points="${fmt(tipX)},${fmt(tipY)} ${fmt(leftX)},${fmt(leftY)} ${fmt(rightX)},${fmt(rightY)}"/>`
-    + `<text class="svg-t" x="${fmt(labelBaseX)}" y="${fmt(labelY)}" text-anchor="${anchor}">${label(text)}</text></g>`;
+    + `<text class="svg-t" x="${fmt(textX)}" y="${fmt(textY)}" text-anchor="${anchor}">${label(text)}</text></g>`;
 }
 
 /** An arc about (cx, cy) from direction `from` to direction `to`, labelled beyond its middle. */
@@ -114,10 +120,10 @@ function rodFigure(meta, { length, rodPixels = 380, wall = false, string = null,
     const startX = x(arrow.at);
     // a load that points down onto the rod has its tail above it and its tip on the rod; every other force starts on the rod
     if (arrow.angle === 270 && arrow.onto) {
-      parts.push(forceArrow(startX, rodY - ROD_THICKNESS / 2 - length_, 270, length_, arrow.text, { unknown: arrow.unknown }));
+      parts.push(forceArrow(startX, rodY - ROD_THICKNESS / 2 - length_, 270, length_, arrow.text, { unknown: arrow.unknown, labelAbove: true }));
     } else {
       const [, tipY] = polar(startX, rodY + (arrow.dy ?? 0), length_, arrow.angle);
-      parts.push(forceArrow(startX, rodY + (arrow.dy ?? 0), arrow.angle, length_, arrow.text, { unknown: arrow.unknown }));
+      parts.push(forceArrow(startX, rodY + (arrow.dy ?? 0), arrow.angle, length_, arrow.text, { unknown: arrow.unknown, labelSide: arrow.labelSide ?? null }));
       lowest = Math.max(lowest, tipY + 34);
     }
   }
@@ -144,7 +150,7 @@ const WALL_X = 560;
  * angle at A between the ground and the ladder. `middleDistance`: label the horizontal distance from A to below the middle.
  */
 function ladderFigure(meta, { footToWall, height, forces = ['W', 'S', 'R', 'F'], person = null, angleText = null, middleDistance = null, heightText, footText }) {
-  const scale = Math.min(70, 200 / height, 360 / footToWall);
+  const scale = Math.min(70, 290 / height, 400 / footToWall);
   const footX = WALL_X - footToWall * scale;
   const topY = GROUND_Y - height * scale;
   const ladderAngle = (Math.atan2(height, footToWall) * 180) / Math.PI;
@@ -154,13 +160,13 @@ function ladderFigure(meta, { footToWall, height, forces = ['W', 'S', 'R', 'F'],
   const parts = [hatchedLine(40, GROUND_Y, WALL_X + 20, GROUND_Y, [-12, 14]), hatchedLine(WALL_X, topY - 30, WALL_X, GROUND_Y, [16, 12])];
   parts.push(`<line class="ladder-rail" x1="${fmt(footX)}" y1="${GROUND_Y}" x2="${WALL_X}" y2="${fmt(topY)}" stroke-linecap="butt" style="stroke:var(--strand,var(--navy));stroke-width:10"/>`);
   const arrowLength = (available) => Math.max(50, Math.min(NEUTRAL_LENGTH, available));
-  if (forces.includes('W')) parts.push(forceArrow(middleX, middleY, 270, arrowLength(GROUND_Y - middleY - 60), 'W'));
+  if (forces.includes('W')) parts.push(forceArrow(middleX, middleY, 270, arrowLength(GROUND_Y - middleY - 60), 'W', { labelSide: 'right' }));
   if (person) {
     const [personX, personY] = along(person.along / ladderLength);
-    parts.push(forceArrow(personX, personY, 270, arrowLength(GROUND_Y - personY - 60), person.text));
+    parts.push(forceArrow(personX, personY, 270, arrowLength(GROUND_Y - personY - 60), person.text, { labelSide: 'tail-left' }));
   }
   if (forces.includes('S')) parts.push(forceArrow(WALL_X, topY, 180, NEUTRAL_LENGTH, 'S', { unknown: true }));
-  if (forces.includes('R')) parts.push(forceArrow(footX, GROUND_Y, 90, NEUTRAL_LENGTH, 'R', { unknown: true }));
+  if (forces.includes('R')) parts.push(forceArrow(footX, GROUND_Y, 90, NEUTRAL_LENGTH, 'R', { unknown: true, labelSide: person ? 'left-low' : null }));
   if (forces.includes('F')) parts.push(forceArrow(footX + 14 / Math.tan(radians(ladderAngle)), GROUND_Y - 14, 0, 90, 'F', { unknown: true }));
   if (angleText) parts.push(angleArc(footX, GROUND_Y, 0, ladderAngle, angleText, 70));
   const rowY = GROUND_Y + 62;
@@ -395,7 +401,7 @@ export const FIGURES = {
     arrows: [
       { at: 1, angle: DOWN, onto: true, length: 80, text: '60 N' },
       { at: 2, angle: DOWN, onto: true, length: 80, text: '20 N' },
-      { at: 2, angle: 180 - 40, length: 100, text: 'T' },
+      { at: 2, angle: 180 - 40, length: 100, labelSide: 'tip', text: 'T' },
     ],
     marks: [{ at: 2, from: LEFT, to: 140, text: `40${DEGREE}`, radius: 70 }],
     distances: [{ from: 0, to: 1, text: '1 m' }, { from: 0, to: 2, text: '2 m' }],
@@ -408,7 +414,7 @@ export const FIGURES = {
     arrows: [
       { at: 1, angle: DOWN, onto: true, length: 80, text: '60 N' },
       { at: 2, angle: DOWN, onto: true, length: 80, text: '20 N' },
-      { at: 2, angle: 180 - 40, length: 100, text: 'T' },
+      { at: 2, angle: 180 - 40, length: 100, labelSide: 'tip', text: 'T' },
       { at: 0.12, angle: UP, length: 80, text: 'V', unknown: true },
       { at: 0, angle: RIGHT, length: 80, text: 'H', unknown: true, dy: 36 },
     ],
@@ -429,7 +435,7 @@ export const FIGURES = {
     rodPixels: 330,
     arrows: [
       { at: 1.5, angle: DOWN, onto: true, length: 80, text: '90 N' },
-      { at: 3, angle: 180 - 20, length: 100, text: 'T', unknown: true },
+      { at: 3, angle: 180 - 20, length: 100, labelSide: 'tip', text: 'T', unknown: true },
     ],
     marks: [{ at: 3, from: LEFT, to: 160, text: `20${DEGREE}`, radius: 90 }],
     distances: [{ from: 0, to: 1.5, text: '1.5 m' }, { from: 0, to: 3, text: '3 m' }],
@@ -449,7 +455,7 @@ export const FIGURES = {
     rodPixels: 270,
     arrows: [
       { at: 2, angle: DOWN, onto: true, length: 80, text: '70 N' },
-      { at: 2, angle: 180 - 40, length: 100, text: 'T', unknown: true },
+      { at: 2, angle: 180 - 40, length: 100, labelSide: 'tip', text: 'T', unknown: true },
     ],
     marks: [{ at: 2, from: LEFT, to: 140, text: `40${DEGREE}`, radius: 70 }],
     distances: [{ from: 0, to: 2, text: '2 m' }],
@@ -462,7 +468,7 @@ export const FIGURES = {
     arrows: [
       { at: 1.2, angle: DOWN, onto: true, length: 80, text: '80 N' },
       { at: 2.4, angle: DOWN, onto: true, length: 80, text: '30 N' },
-      { at: 2.4, angle: 180 - 50, length: 100, text: 'T', unknown: true },
+      { at: 2.4, angle: 180 - 50, length: 100, labelSide: 'tip', text: 'T', unknown: true },
       { at: 0.12, angle: UP, length: 80, text: 'V', unknown: true },
       { at: 0, angle: RIGHT, length: 80, text: 'H', unknown: true, dy: 36 },
     ],
