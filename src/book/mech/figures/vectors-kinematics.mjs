@@ -62,7 +62,7 @@ function arcSvg(cx, cy, { from, to, label: text, radius = 56 }) {
  * in the plane's own units. `guides`: [[x1, y1, x2, y2]] dashed lines (components, a path's extension). `angle`: { at,
  * from, to, label }. `key: true` adds a key of the arrow styles drawn.
  */
-export function xyFigure({ x, y, path = null, points = [], vectors = [], guides = [], angle = null, key = false, id, title, desc }) {
+export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vectors = [], guides = [], angle = null, key = false, id, title, desc }) {
   const [xmin, xmax, xstep] = x;
   const [ymin, ymax, ystep] = y;
   const shape = (ymax - ymin) / (xmax - xmin);
@@ -70,8 +70,8 @@ export function xyFigure({ x, y, path = null, points = [], vectors = [], guides 
   if (!title?.trim() || !desc?.trim()) throw new Error(`xyFigure "${id}": give a title and a desc`);
   const [bottom, plotWidth] = [key ? 104 : 56, WIDTH - LEFT - RIGHT];
   const height = TOP + bottom + plotWidth * shape;
-  const p = plane({ xmin, xmax, ymin, ymax, xstep, ystep, width: WIDTH, height, left: LEFT, right: RIGHT, top: TOP, bottom, xlabel: 'x (m)', ylabel: '' });
-  p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(p.X(Math.min(Math.max(0, xmin), xmax)) + 14)}" y="${fmt(p.Y(ymax) + 4)}" text-anchor="start">y (m)</text>`);
+  const p = plane({ xmin, xmax, ymin, ymax, xstep, ystep, width: WIDTH, height, left: LEFT, right: RIGHT, top: TOP, bottom, xlabel: axisUnit ? `x (${axisUnit})` : 'x', ylabel: '' });
+  p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(p.X(Math.min(Math.max(0, xmin), xmax)) + 14)}" y="${fmt(p.Y(ymax) + 4)}" text-anchor="start">${axisUnit ? `y (${axisUnit})` : 'y'}</text>`);
   for (const [x1, y1, x2, y2] of guides) p.line(x1, y1, x2, y2, { cls: 'guide', clip: false });
   if (path) {
     const { fx, fy, from, to } = path;
@@ -127,7 +127,19 @@ const componentGraph = ({ id, kind, first, second, x, y, title, desc, yName, yUn
 });
 
 /** The forces on a body, as the library's forceDiagram. */
-const forceFigure = ({ id, body = 'block', bodyLabel = '', forces, key = false, title, desc }) => () => forceDiagram({ forces, body, bodyLabel, spreadParallel: true, key, id, title, desc });
+const forceFigure = ({ id, body = 'block', bodyLabel = '', forces, marks = [], key = false, title, desc }) => () => withDirections(forceDiagram({ forces, marks, body, bodyLabel, spreadParallel: true, key, id, title, desc }));
+
+/** Two small reference arrows, i to the right and j upwards, in the bottom left corner of a picture, so the directions the page's vectors are measured in are on it. */
+function withDirections(svg) {
+  const height = Number(/viewBox="0 0 [\d.]+ ([\d.]+)"/.exec(svg)[1]);
+  const [x, y] = [34, height - 34];
+  const marks = `<g class="direction-marks" data-directions="i j">`
+    + `<line class="axis" x1="${x}" y1="${y}" x2="${x + 46}" y2="${y}"/><polygon class="arrowhead" points="${x + 46},${y} ${x + 36},${y - 5} ${x + 36},${y + 5}"/>`
+    + `<text class="svg-t alt" x="${x + 62}" y="${y + 8}" text-anchor="middle" font-weight="700">i</text>`
+    + `<line class="axis" x1="${x}" y1="${y}" x2="${x}" y2="${y - 46}"/><polygon class="arrowhead" points="${x},${y - 46} ${x - 5},${y - 36} ${x + 5},${y - 36}"/>`
+    + `<text class="svg-t alt" x="${x}" y="${y - 56}" text-anchor="middle" font-weight="700">j</text></g>`;
+  return svg.replace('</svg>', `${marks}</svg>`);
+}
 
 const xy = (spec) => () => xyFigure(spec);
 const angleOf = (across, up) => Math.round(degreesOf(across, up) * 100) / 100;
@@ -135,11 +147,11 @@ const angleOf = (across, up) => Math.round(degreesOf(across, up) * 100) / 100;
 export const FIGURES = {
   // ---- lesson 1: position, velocity and speed ----
   'vectors-kinematics-intro-drone': xy({
-    id: 'vectors-kinematics-intro-drone', x: [0, 12, 2], y: [0, 14, 2], path: { ...PATHS.droneWorked, from: 0, to: 3 },
+    id: 'vectors-kinematics-intro-drone', x: [0, 12, 2], y: [0, 14, 2], path: { ...PATHS.droneWorked, from: 1, to: 3 },
     points: [{ x: 3, y: 4, label: '1 s', dx: 12, dy: 22 }, { x: 6, y: 8, label: '2 s', dx: 12, dy: 22 }, { x: 9, y: 12, label: '3 s', dx: 12, dy: 22 }],
     vectors: [{ at: [0, 0], by: [3, 4], kind: 'velocity', label: 'v', labelAt: { dx: -34, dy: -10 } }], key: true,
     title: 'The path of a drone that starts at the origin and moves with a constant velocity, with its position marked each second',
-    desc: 'A graph of north against east, in metres, with equal scales on both axes. A straight line rises from the origin to the right. Dots on the line mark where the drone is after 1, 2 and 3 seconds. A dashed arrow from the origin along the line is labelled v.',
+    desc: 'A graph of y against x, in metres, with equal scales on both axes. A straight line rises to the right from the point where the drone is after 1 second. Dots mark where the drone is after 1, 2 and 3 seconds. A dashed arrow from the origin towards the first dot is labelled v.',
   }),
   'vectors-kinematics-worked-start': xy({
     id: 'vectors-kinematics-worked-start', x: [0, 16, 2], y: [-4, 10, 2], points: [{ x: 2, y: 7, label: 't = 0', dx: -12, dy: -14, anchor: 'end' }],
@@ -148,13 +160,13 @@ export const FIGURES = {
     desc: 'A graph of y against x, in metres, with equal scales. A dot at the point where x is 2 and y is 7 is labelled t = 0. A dashed arrow from the dot points to the right and down. It is labelled v.',
   }),
   'vectors-kinematics-worked-direction': xy({
-    id: 'vectors-kinematics-worked-direction', x: [-8, 4, 2], y: [0, 14, 2], guides: [[-5, 0, -5, 12], [0, 12, -5, 12]],
+    id: 'vectors-kinematics-worked-direction', axisUnit: '', x: [-8, 4, 2], y: [0, 14, 2], guides: [[-5, 0, -5, 12], [0, 12, -5, 12]],
     vectors: [{ at: [0, 0], by: [-5, 12], kind: 'velocity', label: 'v', labelAt: { dx: -8, dy: -2 } }], angle: { at: [0, 0], from: 0, to: angleOf(-5, 12), label: 'θ', radius: 48 }, key: true,
     title: 'A velocity vector that points up and to the left, with its components marked by dashed guide lines and the angle from the positive x-axis marked',
-    desc: 'A graph of y against x with equal scales. A dashed arrow from the origin points up and to the left. Dashed lines drop from its tip to the y-axis and along to the origin, showing 5 to the left and 12 up. An arc from the positive x-axis to the arrow is labelled theta.',
+    desc: 'A graph of y against x with equal scales. A dashed arrow from the origin points up and to the left. A dashed line drops from its tip to the x-axis, 12 up, and another runs from its tip across to the y-axis, 5 to the left. An arc from the positive x-axis to the arrow is labelled theta.',
   }),
   'vectors-kinematics-worked-crossing': xy({
-    id: 'vectors-kinematics-worked-crossing', x: [-2, 12, 2], y: [0, 12, 2], guides: [[9, 1, 0, 7], [0, 7, -2, 9]], points: [{ x: 9, y: 1, label: 'start', dx: 12, dy: 24 }],
+    id: 'vectors-kinematics-worked-crossing', x: [-2, 12, 2], y: [0, 12, 2], guides: [[9, 1, 0, 7], [0, 7, -2, 25 / 3]], points: [{ x: 9, y: 1, label: 'start', dx: 12, dy: 24 }],
     vectors: [{ at: [9, 1], by: [-3, 2], kind: 'velocity', label: 'v', labelAt: { dx: -6, dy: -6 } }], key: true,
     title: 'A particle that starts at the point 9 across and 1 up and moves up and to the left towards the y-axis',
     desc: 'A graph of y against x, in metres, with equal scales. A dot at the point where x is 9 and y is 1 is labelled start. A dashed arrow from it points up and to the left. A dashed guide line continues the same direction across the y-axis.',
@@ -173,19 +185,19 @@ export const FIGURES = {
   }),
   // ---- lesson 2: constant acceleration ----
   'vectors-kinematics-intro-accelerating': xy({
-    id: 'vectors-kinematics-intro-accelerating', x: [-2, 10, 2], y: [-6, 6, 2],
+    id: 'vectors-kinematics-intro-accelerating', axisUnit: '', x: [-2, 10, 2], y: [-6, 6, 2],
     vectors: [{ at: [0, 0], by: [3, 2], kind: 'velocity', label: 'u', labelAt: { dy: -4 } }, { at: [0, 0], by: [1, -2], kind: 'acceleration', label: 'a', labelAt: { dx: 8 } }], key: true,
     title: 'A particle at the origin with an initial velocity that points up and to the right and an acceleration that points down and slightly right',
     desc: 'A graph of y against x with equal scales. From the origin, a dashed arrow labelled u points up and to the right. A dotted arrow with a double head, labelled a, points down and slightly to the right.',
   }),
   'vectors-kinematics-worked-two-vectors': xy({
-    id: 'vectors-kinematics-worked-two-vectors', x: [-4, 10, 2], y: [-6, 6, 2],
+    id: 'vectors-kinematics-worked-two-vectors', axisUnit: '', x: [-4, 10, 2], y: [-6, 6, 2],
     vectors: [{ at: [0, 0], by: [6, -4], kind: 'velocity', label: 'u', labelAt: { dy: 6 } }, { at: [0, 0], by: [-2, 3], kind: 'acceleration', label: 'a', labelAt: { dx: -6 } }], key: true,
     title: 'A particle at the origin with an initial velocity that points down and to the right and an acceleration that points up and to the left',
     desc: 'A graph of y against x with equal scales. From the origin, a dashed arrow labelled u points down and to the right. A dotted arrow with a double head, labelled a, points up and to the left.',
   }),
   'vectors-kinematics-worked-change': xy({
-    id: 'vectors-kinematics-worked-change', x: [0, 16, 2], y: [-8, 4, 2],
+    id: 'vectors-kinematics-worked-change', axisUnit: '', x: [0, 16, 2], y: [-8, 4, 2],
     vectors: [{ at: [0, 0], by: [2, -7], kind: 'velocity', label: 'u', labelAt: { dx: 10, dy: 4 } }, { at: [0, 0], by: [14, 2], kind: 'velocity', label: 'v', labelAt: { dy: -6 } }], key: true,
     title: 'Two velocity arrows from the origin: the velocity at the start, which points steeply down, and the velocity 3 seconds later, which points to the right',
     desc: 'A graph of y against x with equal scales. From the origin a short dashed arrow labelled u points down and slightly right, and a long dashed arrow labelled v points almost along the x-axis to the right and a little up.',
@@ -197,25 +209,25 @@ export const FIGURES = {
     desc: 'A graph with time in seconds across and the parts of the velocity in metres per second up. A solid line labelled i part starts at 8 and rises to 18 at 5 seconds. A dashed line labelled j part starts at 12 and falls below the time axis to minus 8 at 5 seconds.',
   }),
   'vectors-kinematics-worked-position': xy({
-    id: 'vectors-kinematics-worked-position', x: [0, 28, 4], y: [0, 16, 4], points: [{ x: 18, y: 1, label: 't = 0', dx: 12, dy: -14 }],
+    id: 'vectors-kinematics-worked-position', x: [12, 24, 2], y: [0, 8, 2], points: [{ x: 18, y: 1, label: 't = 0', dx: 12, dy: -14 }],
     vectors: [{ at: [18, 1], by: [4, 2], kind: 'velocity', label: 'u', labelAt: { dy: -4 } }, { at: [18, 1], by: [-1, 1], kind: 'acceleration', label: 'a', labelAt: { dx: -6 } }], key: true,
     title: 'A particle that starts near the x-axis, far to the right of the origin, with an initial velocity and an acceleration',
     desc: 'A graph of y against x, in metres, with equal scales. A dot at the point where x is 18 and y is 1 is labelled t = 0. From the dot, a dashed arrow labelled u points up and to the right, and a dotted arrow with a double head, labelled a, points up and to the left.',
   }),
   'vectors-kinematics-faded-accelerating': xy({
-    id: 'vectors-kinematics-faded-accelerating', x: [-4, 12, 2], y: [-6, 8, 2],
+    id: 'vectors-kinematics-faded-accelerating', axisUnit: '', x: [-4, 12, 2], y: [-6, 8, 2],
     vectors: [{ at: [0, 0], by: [10, -4], kind: 'velocity', label: 'u', labelAt: { dy: 6 } }, { at: [0, 0], by: [-2, 6], kind: 'acceleration', label: 'a', labelAt: { dx: -6 } }], key: true,
     title: 'A particle at the origin with an initial velocity that points right and down and an acceleration that points up and to the left',
     desc: 'A graph of y against x with equal scales. From the origin, a dashed arrow labelled u points to the right and down. A dotted arrow with a double head, labelled a, points steeply up and to the left.',
   }),
   'vectors-kinematics-question-velocity': xy({
-    id: 'vectors-kinematics-question-velocity', x: [-2, 10, 2], y: [-4, 6, 2],
+    id: 'vectors-kinematics-question-velocity', axisUnit: '', x: [-2, 10, 2], y: [-4, 6, 2],
     vectors: [{ at: [0, 0], by: [5, 4], kind: 'velocity', label: 'u', labelAt: { dy: -4 } }, { at: [0, 0], by: [2, -1], kind: 'acceleration', label: 'a', labelAt: { dx: 8 } }], key: true,
     title: 'A particle at the origin with an initial velocity that points up and to the right and an acceleration that points right and slightly down',
     desc: 'A graph of y against x with equal scales. From the origin, a dashed arrow labelled u points up and to the right. A dotted arrow with a double head, labelled a, points to the right and slightly down.',
   }),
   'vectors-kinematics-question-displacement': xy({
-    id: 'vectors-kinematics-question-displacement', x: [-2, 10, 2], y: [-6, 6, 2],
+    id: 'vectors-kinematics-question-displacement', axisUnit: '', x: [-2, 10, 2], y: [-6, 6, 2],
     vectors: [{ at: [0, 0], by: [2, -3], kind: 'velocity', label: 'u', labelAt: { dx: 8 } }, { at: [0, 0], by: [1, 2], kind: 'acceleration', label: 'a', labelAt: { dx: 8 } }], key: true,
     title: 'A particle at the origin with an initial velocity that points down and right and an acceleration that points up and right',
     desc: 'A graph of y against x with equal scales. From the origin, a dashed arrow labelled u points down and to the right. A dotted arrow with a double head, labelled a, points up and to the right.',
@@ -267,36 +279,33 @@ export const FIGURES = {
 
   // ---- lesson 4: force and acceleration ----
   'vectors-kinematics-intro-force': forceFigure({
-    id: 'vectors-kinematics-intro-force', bodyLabel: '3 kg', forces: [{ label: 'F', angle: angleOf(12, -6) }, { label: 'a', angle: angleOf(12, -6), kind: 'acceleration' }], key: true,
-    title: 'A 3 kilogram puck with the resultant force on it and its acceleration, drawn side by side along the same direction',
-    desc: 'A block labelled 3 kg. A solid arrow labelled F and a dotted arrow with a double head labelled a both point down and to the right, in the same direction, side by side.',
-  }),
-  'vectors-kinematics-worked-two-forces': forceFigure({
-    id: 'vectors-kinematics-worked-two-forces', bodyLabel: '4 kg', forces: [{ label: 'F_1', angle: angleOf(7, -3), length: 0.8 }, { label: 'F_2', angle: angleOf(5, 11), length: 1.2 }],
-    title: 'A 4 kilogram particle with two forces on it, one pointing right and slightly down and one pointing up and to the right',
-    desc: 'A block labelled 4 kg. A solid arrow labelled F sub 1 points to the right and slightly down. A longer solid arrow labelled F sub 2 points steeply up and to the right.',
+    id: 'vectors-kinematics-intro-force', bodyLabel: '2 kg', forces: [{ label: 'F', angle: angleOf(12, -6) }, { label: 'a', angle: angleOf(12, -6), kind: 'acceleration' }], marks: [{ from: -angleOf(12, 6), to: 0, label: 'θ' }], key: true,
+    title: 'A 2 kilogram puck with the resultant force on it and its acceleration, drawn side by side along the same direction',
+    desc: 'A block labelled 2 kg. A solid arrow labelled F and a dotted arrow with a double head labelled a both point down and to the right, in the same direction, side by side. An arc marks the angle between them and the direction of i, and small arrows in the corner show the directions of i and j.',
   }),
   'vectors-kinematics-worked-force-path': xy({
     id: 'vectors-kinematics-worked-force-path', x: [0, 36, 4], y: [-8, 4, 4], path: { ...PATHS.forceWorked, from: 0, to: 2.5 },
     points: [{ x: 16, y: -4, label: 't = 2', dx: 0, dy: 34, anchor: 'middle' }],
     title: 'The path of a particle that dips below the x-axis and then moves faster and faster to the right, with its position at 2 seconds marked',
-    desc: 'A graph of y against x, in metres, with equal scales. A curve starts at the origin, dips just below the x-axis and then runs to the right, getting steeper. A dot on the curve is labelled t = 2.',
+    desc: 'A graph of y against x, in metres, with equal scales. A curve starts at the origin, falls below the x-axis and runs to the right, almost flat, with its lowest point at the dot labelled t = 2.',
   }),
   'vectors-kinematics-worked-constant-force': forceFigure({
-    id: 'vectors-kinematics-worked-constant-force', bodyLabel: '5 kg', forces: [{ label: 'F', angle: angleOf(3, -4) }],
+    id: 'vectors-kinematics-worked-constant-force', bodyLabel: '5 kg', forces: [{ label: 'F', angle: angleOf(3, -4) }], marks: [{ from: -angleOf(3, 4), to: 0, label: 'θ' }],
     title: 'A 5 kilogram particle with one force on it, pointing down and to the right',
-    desc: 'A block labelled 5 kg. A solid arrow labelled F points down and to the right.',
+    desc: 'A block labelled 5 kg. A solid arrow labelled F points down and to the right, with an arc marking its angle below the direction of i. Small arrows in the corner show the directions of i and j.',
   }),
   'vectors-kinematics-faded-forces': forceFigure({
-    id: 'vectors-kinematics-faded-forces', bodyLabel: '6 kg', forces: [{ label: 'F_1', angle: angleOf(11, 4), length: 1.2 }, { label: 'F_2', angle: angleOf(7, -10), length: 1.2 }],
+    id: 'vectors-kinematics-faded-forces', bodyLabel: '6 kg', forces: [{ label: 'P', angle: angleOf(11, 4), length: 1.2 }, { label: 'Q', angle: angleOf(7, -10), length: 1.2 }], marks: [{ from: 0, to: angleOf(11, 4), label: 'α' }, { from: -angleOf(7, 10), to: 0, label: 'β' }],
     title: 'A 6 kilogram particle with two forces on it, one pointing right and slightly up and one pointing down and to the right',
-    desc: 'A block labelled 6 kg. A solid arrow labelled F sub 1 points to the right and slightly up. A solid arrow labelled F sub 2 points down and to the right.',
+    desc: 'A block labelled 6 kg. A solid arrow labelled P points to the right and slightly up. A solid arrow labelled Q points down and to the right. Arcs mark the angle each makes with the direction of i. Small arrows in the corner show the directions of i and j.',
   }),
-  'vectors-kinematics-question-force': forceFigure({
-    id: 'vectors-kinematics-question-force', bodyLabel: '2 kg', forces: [{ label: 'F', angle: angleOf(-9, 12) }],
-    title: 'A 2 kilogram particle with a force on it that points up and to the left',
-    desc: 'A block labelled 2 kg. A solid arrow labelled F points up and to the left.',
+  'vectors-kinematics-question-force': xy({
+    id: 'vectors-kinematics-question-force', x: [-12, 4, 4], y: [0, 14, 2], axisUnit: '',
+    vectors: [{ at: [0, 0], by: [-9, 12], kind: 'force', label: 'F' }], key: true,
+    title: 'A force drawn from the origin that points up and to the left, with the x-axis and the y-axis',
+    desc: 'A graph of y against x with equal scales. A solid arrow labelled F starts at the origin and points up and to the left: 9 to the left and 12 up.',
   }),
+
 
   // ---- lesson 5: the path ----
   'vectors-kinematics-worked-curve': xy({
@@ -312,7 +321,7 @@ export const FIGURES = {
     desc: 'A graph of y against x, in metres, with equal scales. A curve starts at a point on the x-axis and rises to the right, getting steeper. A dot marks its start.',
   }),
   'vectors-kinematics-question-curve': xy({
-    id: 'vectors-kinematics-question-curve', x: [0, 16, 2], y: [-6, 12, 2], path: { fx: (t) => t + 3, fy: (t) => t * t - 5, from: 0, to: 4 },
+    id: 'vectors-kinematics-question-curve', x: [0, 16, 2], y: [-6, 12, 2], path: { fx: (t) => t + 3, fy: (t) => t * t - 5, from: 0, to: 3 },
     points: [{ x: 3, y: -5, label: 't = 0', dx: 12, dy: 24 }],
     title: 'The path of a particle that starts below the x-axis and curves upwards to the right',
     desc: 'A graph of y against x, in metres, with equal scales. A curve starts at a point below the x-axis and rises to the right, getting steeper. A dot at its start is labelled t = 0.',
@@ -326,10 +335,11 @@ export const FIGURES = {
     desc: 'A graph of y against x, in metres, with equal scales. A curve starts at the origin and rises to the right, getting flatter. A dot on the curve is labelled t = 2.',
   }),
   'vectors-kinematics-flip-forces': forceFigure({
-    id: 'vectors-kinematics-flip-forces', bodyLabel: '2 kg', forces: [{ label: 'F_1', angle: angleOf(2, 5), length: 1.1 }, { label: 'F_2', angle: angleOf(4, -7), length: 1.1 }],
-    title: 'A 2 kilogram particle with two forces on it, one pointing up and to the right and one pointing down and to the right',
-    desc: 'A block labelled 2 kg. A solid arrow labelled F sub 1 points up and to the right. A solid arrow labelled F sub 2 points steeply down and to the right.',
+    id: 'vectors-kinematics-flip-forces', bodyLabel: '2 kg', forces: [{ label: 'Q', angle: angleOf(4, -7), length: 1.1 }, { label: 'a', angle: angleOf(3, -1), kind: 'acceleration', length: 0.8 }], marks: [{ from: -angleOf(4, 7), to: 0, label: 'β' }], key: true,
+    title: 'A 2 kilogram particle with one known force on it and its acceleration',
+    desc: 'A block labelled 2 kg. A solid arrow labelled Q points steeply down and to the right, with an arc marking its angle below the direction of i. A dotted arrow with a double head labelled a points down and to the right, at a shallower angle. Small arrows in the corner show the directions of i and j.',
   }),
+
   'vectors-kinematics-review-journey': xy({
     id: 'vectors-kinematics-review-journey', x: [0, 24, 4], y: [-4, 24, 4], points: [{ x: 4, y: -2, label: 'A', dx: 12, dy: -14 }, { x: 20, y: 22, label: 'B', dx: 12, dy: 8 }], guides: [[4, -2, 20, 22]],
     title: 'A particle that moves in a straight line from the point A, low and to the left, to the point B, high and to the right',
