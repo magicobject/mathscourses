@@ -91,7 +91,7 @@ test('a pulley system draws both particles with their labelled forces, and the a
   const hanging = SAMPLES.pulleyHanging();
   assert.deepEqual(attrs(hanging, 'data-particle'), ['left', 'right']);
   assert.deepEqual(attrs(hanging, 'data-force'), ['T', '3g', 'a', 'T', '5g', 'a']);
-  assert.equal([...hanging.matchAll(/data-kind="motion"/g)].length, 2);
+  assert.equal([...hanging.matchAll(/data-kind="acceleration"/g)].length, 2, 'both accelerations are the acceleration kind');
   assert.match(hanging, /data-variant="hanging"/);
   const left = /<rect class="body-block" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/.exec(hanging.slice(hanging.indexOf('data-particle="left"')));
   const right = /<rect class="body-block" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/.exec(hanging.slice(hanging.indexOf('data-particle="right"')));
@@ -354,6 +354,61 @@ test('a motion graph can keep its line off the numbers, hide what a worked examp
   assert.doesNotMatch(draw({ marks: [{ t: 4, y: 8, label: 'A', style: 'none' }] })(), /<circle class="pt"|mark-cross/);
 });
 
+test('a pulley system draws an acceleration dotted with a double head, as a force diagram does, and clear of every force', () => {
+  const svg = SAMPLES.pulleyTableAcceleration();
+  const accelerations = svg.match(/<g class="motion-arrow-group" data-force="a"[^>]*data-kind="acceleration"[^>]*>(?:(?!<\/g>).)*<\/g>/g);
+  assert.equal(accelerations.length, 2);
+  for (const group of accelerations) {
+    assert.match(group, /<line class="motion-arrow acceleration-arrow"/);
+    assert.equal(group.match(/<polygon/g).length, 2, 'a double head');
+  }
+  assert.doesNotMatch(svg, /data-kind="motion"/, 'no pulley arrow is still the plain dashed kind');
+  // The table block's acceleration runs sideways above it; the upward R must stay clear of it by 16 or more.
+  const table = svg.slice(svg.indexOf('data-particle="onTable"'), svg.indexOf('data-particle="hanging"'));
+  const R = arrowOf(table, 'R');
+  const [accelerationStart] = [...table.matchAll(/<g class="motion-arrow-group" data-force="a"[^>]*><line class="motion-arrow acceleration-arrow" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)"/g)].map((m) => m.slice(1).map(Number));
+  const [startX, accelerationY, baseX] = accelerationStart;
+  const [left, right] = [Math.min(startX, baseX), Math.max(startX, baseX)];
+  assert.ok(R.tipY < accelerationY, 'R rises past the height of the acceleration arrow, so the two could meet');
+  assert.ok(R.startX <= left - 16 || R.startX >= right + 16, `R at x = ${R.startX} is clear of the acceleration arrow (${left} to ${right})`);
+  const noForce = pulleySystem({ variant: 'table', onTable: { label: 'A', acceleration: { label: 'a', direction: 'right' } }, hanging: { label: 'B' }, ...meta('p') });
+  assert.match(noForce, /data-force="a"/, 'a particle with no forces still gets its acceleration');
+});
+
+test('a pulley figure grows taller when a downward arrow is long, so its label stays inside the picture', () => {
+  const tableWith = (hangingWeightLength) => pulleySystem({
+    variant: 'table', onTable: { label: 'A', forces: [{ label: 'T', direction: 'right' }] },
+    hanging: { label: 'B', forces: [{ label: 'T', direction: 'up' }, { label: 'W', direction: 'down', length: hangingWeightLength }] }, ...meta('p'),
+  });
+  const heightOf = (svg) => Number(/viewBox="0 0 720 ([\d.]+)"/.exec(svg)[1]);
+  const labelBaseline = (svg) => Number(/<text class="svg-t " x="[\d.]+" y="([\d.]+)" text-anchor="\w+">W<\/text>/.exec(svg)[1]);
+  assert.equal(heightOf(SAMPLES.pulleyTable()), 500, 'a figure whose arrows fit keeps its height');
+  assert.equal(heightOf(tableWith(0.7)), 500);
+  const long = tableWith(1);
+  assert.ok(heightOf(long) > 500, 'the picture grows');
+  assert.ok(labelBaseline(long) + 8 <= heightOf(long), `the label of W at length 1 (baseline ${labelBaseline(long)}) is inside a picture ${heightOf(long)} tall`);
+  const tallest = tableWith(1.4);
+  assert.ok(labelBaseline(tallest) + 8 <= heightOf(tallest), 'and at the longest length');
+  const hangingLong = pulleySystem({ left: { label: 'A', forces: [{ label: 'W', direction: 'down', length: 1.4 }] }, right: { label: 'B' }, leftDrop: 1, ...meta('p') });
+  assert.ok(labelBaseline(hangingLong) + 8 <= heightOf(hangingLong), 'the same for a hanging pair');
+});
+
+test('an inclined plane can label its angle with a letter or a question mark, and name its block, and still says what it always did', () => {
+  assert.match(SAMPLES.inclinedPlane(), /data-label="35°"/, 'by default the angle is its size in degrees');
+  assert.doesNotMatch(SAMPLES.inclinedPlane(), /<text[^>]*>[^<]*kg|data-label=""/, 'and the block has no name');
+  const letter = SAMPLES.inclinedPlaneLabelled();
+  assert.match(letter, /data-label="θ"/);
+  assert.match(letter, /<text class="svg-t small"[^>]*>θ<\/text>/, 'the letter is written at the angle mark');
+  assert.doesNotMatch(letter, /40°/, 'the degrees are not printed');
+  assert.match(letter, /data-angle="40"/, 'but the slope is still drawn at 40 degrees');
+  assert.match(letter, /<g transform="rotate\([\d.-]+ [\d.]+ [\d.]+\)"><rect class="body-block"[^>]*\/><text class="svg-t small"[^>]*>5 kg<\/text>/, 'the block carries its label, turned with the block');
+  const unknown = SAMPLES.inclinedPlaneUnknownAngle();
+  assert.match(unknown, /data-label="\?"/);
+  assert.doesNotMatch(unknown, /25°/, 'an unknown angle shows no number');
+  assert.match(unknown, />A<\/text><\/g>/, 'a block named A');
+  assert.throws(() => inclinedPlane({ angle: 30, angleLabel: ' ', forces: [{ label: 'W', angle: 270 }], ...meta('i') }), /angle needs a label/);
+});
+
 test('every figure refuses an empty title or desc, has its title and desc linked, and fits a 720-wide viewBox', () => {
   for (const [name, draw] of Object.entries(SAMPLES)) {
     const svg = draw();
@@ -376,10 +431,14 @@ const PINNED = {
   forceDiagramUnknown: '4b8d1075f3db5c9f',
   inclinedPlane: '1c793e7ff50f0c30',
   inclinedPlaneShallow: '50fcd27f092c2e04',
+  inclinedPlaneLabelled: '71f26b8e189484f2',
+  inclinedPlaneUnknownAngle: '46f7ab74ff694940',
   inclinedPlaneRightAngle: 'a209d59ed3956aa8',
-  pulleyHanging: '861efeb3f8903551',
+  pulleyHanging: '2e06fd003b134368',
   pulleyTable: 'f3500e5beebfb921',
-  pulleyProportional: 'c926e0f8810573d8',
+  pulleyTableAcceleration: '05fc7105ebfc12c1',
+  pulleyTableLongWeight: 'ba2c282ab28375fe',
+  pulleyProportional: '18c24457834e5916',
   beam: 'b13aed560f29ab75',
   beamReactions: 'b7662a8ff45c3aed',
   velocityTime: '6042012ce64ac533',

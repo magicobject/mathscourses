@@ -51,6 +51,16 @@ export const SAMPLES = {
     ...meta('ip'),
   }),
   inclinedPlaneShallow: () => inclinedPlane({ angle: 10, forces: [{ label: 'W', angle: 270 }, { label: 'R', angle: 90, frame: 'slope' }, { label: 'F', angle: 180, frame: 'slope', length: 0.7 }], ...meta('ip-s') }),
+  inclinedPlaneLabelled: () => inclinedPlane({
+    angle: 40, angleLabel: '\u03b8', bodyLabel: '5 kg',
+    forces: [{ label: 'W', angle: 270 }, { label: 'R', angle: 90, frame: 'slope' }, { label: 'F', angle: 180, frame: 'slope', length: 0.8 }],
+    ...meta('ip-l'),
+  }),
+  inclinedPlaneUnknownAngle: () => inclinedPlane({
+    angle: 25, angleLabel: '?', bodyLabel: 'A',
+    forces: [{ label: 'W', angle: 270 }, { label: 'R', angle: 90, frame: 'slope' }],
+    ...meta('ip-u'),
+  }),
   inclinedPlaneRightAngle: () => inclinedPlane({
     angle: 30, spreadParallel: true,
     forces: [{ label: 'W', angle: 270 }, { label: 'R', angle: 90, frame: 'slope', rightAngle: true }, { label: 'T', angle: 0, frame: 'slope' }, { label: 'a', angle: 0, frame: 'slope', kind: 'motion', length: 0.7 }],
@@ -66,6 +76,18 @@ export const SAMPLES = {
     onTable: { label: 'A', forces: [{ label: 'T', direction: 'right' }, { label: 'F', direction: 'left' }] },
     hanging: { label: 'B', forces: [{ label: 'T', direction: 'up' }, { label: 'W', direction: 'down' }] },
     ...meta('pu-t'),
+  }),
+  pulleyTableAcceleration: () => pulleySystem({
+    variant: 'table',
+    onTable: { label: 'A', forces: [{ label: 'R', direction: 'up' }, { label: 'T', direction: 'right' }, { label: 'F', direction: 'left' }], acceleration: { label: 'a', direction: 'right' } },
+    hanging: { label: 'B', forces: [{ label: 'T', direction: 'up' }, { label: 'W', direction: 'down' }], acceleration: { label: 'a', direction: 'down' } },
+    ...meta('pu-ta'),
+  }),
+  pulleyTableLongWeight: () => pulleySystem({
+    variant: 'table',
+    onTable: { label: 'A', forces: [{ label: 'T', direction: 'right' }, { label: 'R', direction: 'up' }], acceleration: { label: 'a', direction: 'right' } },
+    hanging: { label: 'B', forces: [{ label: 'T', direction: 'up', unknown: true }, { label: 'W', direction: 'down', length: 1 }], acceleration: { label: 'a', direction: 'down' } },
+    ...meta('pu-tl'),
   }),
   pulleyProportional: () => pulleySystem({
     proportional: true,
