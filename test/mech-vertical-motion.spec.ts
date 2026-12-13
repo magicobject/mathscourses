@@ -22,7 +22,7 @@ async function violations(page: Page) {
 // on landing); a planet's slow fall (time, exactly); a ball hit up from just above the ground (the greatest height above it)
 const FALL_SPEED = '.q[data-answers="7.84"]';
 const SIGNED_VELOCITY = '.q[data-answers="-34.3"]';
-const LANDING_SPEED = '.q[data-answers="22.5"]';
+const LANDING_SPEED = '.q[data-answers="23.8"]';
 const GREATEST_HEIGHT = '.q[data-answers="14.3"]';
 const THROWN_UP_TIME = '.q[data-answers="1.71"]';
 
@@ -54,7 +54,7 @@ test.describe('the vertical-motion page marks answers as it promises', () => {
   });
 
   test('a stone thrown up at 4 from a platform: treating it as dropped gets its own message', async ({ page }) => {
-    const q = await answer(page, LANDING_SPEED, '22.1');
+    const q = await answer(page, LANDING_SPEED, '23.4');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('dropped');
   });
