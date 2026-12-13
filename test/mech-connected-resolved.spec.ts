@@ -60,21 +60,24 @@ test.describe('the connected particles on slopes page marks answers as it promis
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Which condition makes A move up the slope' });
-    await q.getByRole('button', { name: /The weight of B is greater than the weight of A/ }).click().catch(() => undefined);
-    await expect(q.locator('.q-feedback.oops')).toHaveCount(await q.locator('.q-feedback.oops').count());
+    await q.getByRole('button', { name: /The mass of B is greater than the mass of A/ }).click();
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).not.toBeEmpty();
     await q.getByRole('button', { name: /The weight of B is greater than the part of the weight of A that acts down the slope/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
 
-  test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
+  test('a "Now you finish it" box marks a right and a wrong entry, and "Check my answer" opens when all are right', async ({ page }) => {
     const faded = page.locator('.worked.faded').first();
     const blanks = faded.locator('input.blank-input');
+    const keys = [...(/<div class="worked faded">([\s\S]*?)<\/details>/.exec(BUILT)?.[1] ?? '').matchAll(/class="blank" data-answers="([^"]*)"/g)].map((m) => m[1]);
+    expect(keys.length).toBe(await blanks.count());
     await blanks.nth(0).fill('1');
-    await blanks.nth(1).fill('49');
+    for (let index = 1; index < keys.length; index += 1) await blanks.nth(index).fill(keys[index]);
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-wrong/);
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);
-    await blanks.nth(0).fill('117.6');
+    await blanks.nth(0).fill(keys[0]);
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
