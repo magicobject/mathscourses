@@ -98,7 +98,7 @@ test.describe('the page marks answers as it promises', () => {
     await blanks.nth(0).fill('12');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
-    for (const [index, entry] of ['12', '30', '9', '34'].entries()) await blanks.nth(index).fill(entry);
+    for (const [index, entry] of [['2', '9'], ['3', '34']]) await blanks.nth(Number(index)).fill(entry);
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
   });
