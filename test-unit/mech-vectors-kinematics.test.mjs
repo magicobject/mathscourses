@@ -116,7 +116,7 @@ const R_FORCE = { i: { 4: 1 }, j: { 2: 3 } }; // r = t^4 i + 3t^2 j
 const EXPECTED = [
   // warm-up and recap
   { find: '2(3i-j)+(i+4j)', ij: add(scale(2, [3, -1]), [1, 4]), wrongText: () => ({ '4i+3j;3j+4i': ijText(add([3, -1], [1, 4])) }) },
-  { find: 'magnitude of the vector 8i+6j', key: () => size([8, 6]), wrong: () => ({ 14: 8 + 6, 100: 8 ** 2 + 6 ** 2 }) },
+  { find: 'magnitude of the vector 10i-24j', key: () => size([10, -24]), wrong: () => ({ 34: 10 + 24, 676: 10 ** 2 + 24 ** 2 }) },
   { find: 'Differentiate 3t^2-5t+2', text: () => typed(derivative({ 2: 3, 1: -5, 0: 2 })), wrongText: () => ({ '6t-3': typed({ 1: 6, 0: -5 + 2 }), '3t-5': typed({ 1: 3, 0: -5 }) }) },
   { find: 'u=3 metres per second and a constant acceleration a=2', key: () => 3 + 2 * 4, wrong: () => ({ 20: (3 + 2) * 4 }) },
   { find: 'tan theta=frac(3,4)', key: () => rounded(degrees(Math.atan(3 / 4)), 1), round: () => degrees(Math.atan(3 / 4)), places: 1, wrong: () => ({ 53.1: degrees(Math.atan(4 / 3)), '0.6;0.64': Math.atan(3 / 4) }) },
@@ -132,7 +132,7 @@ const EXPECTED = [
   { find: 'changes from 5i+2j to -7i+14j', pair: () => scale(1 / 3, subtract([-7, 14], [5, 2])), wrong: () => ({ '-12,12': subtract([-7, 14], [5, 2]), '4,-4': scale(1 / 3, subtract([5, 2], [-7, 14])) }) },
   { find: '15i-2j metres per second and constant acceleration -3i+2j', key: () => 15 / 3, wrong: () => ({ 1: 2 / 2 }) },
   { find: 'A student tries to use the formula' },
-  { find: '2i+5j. Its initial velocity is 6i+4j', key: () => size(add([2, 5], displacement([6, 4], [3, 4], 2))), wrong: () => ({ '24.1;24.08': size(displacement([6, 4], [3, 4], 2)) }) },
+  { find: '2i+5j metres. Its initial velocity is 6i+4j', key: () => size(add([2, 5], displacement([6, 4], [3, 4], 2))), wrong: () => ({ '24.1;24.08': size(displacement([6, 4], [3, 4], 2)) }) },
   // 3. variable acceleration
   { find: 'r=(4t^3-t)i+(5t^2+2)j', pair: () => at(differentiate(R1), 1), figure: 'vectors-kinematics-question-differentiate', wrong: () => ({ '3,7': at(R1, 1), '11,5': [at(differentiate(R1), 1)[0], 5 * 1] }) },
   { find: 'v=(t^3-2t)i+(4t-t^2)j', pair: () => at(differentiate(V3), 3), wrong: () => ({ '21,3': at(V3, 3) }) },
@@ -143,35 +143,35 @@ const EXPECTED = [
   { find: 'the i part of a particle' },
   // 4. force and acceleration
   { find: 'mass 5 kilograms is 20i-35j newtons', pair: () => scale(1 / 5, [20, -35]), wrong: () => ({ '100,-175': scale(5, [20, -35]) }) },
-  { find: '13i+3j newtons and 11i-10j newtons', key: () => size(add([13, 3], [11, -10])), wrong: () => ({ 31: 24 + 7, 625: 24 ** 2 + 7 ** 2 }) },
+  { find: '14i+9j newtons and -2i+26j newtons', key: () => size(add([14, 9], [-2, 26])), wrong: () => ({ 47: 12 + 35, 1369: 12 ** 2 + 35 ** 2 }) },
   { find: 'mass 3 kilograms has acceleration 2i-5j', pair: () => scale(3, [2, -5]), wrong: () => ({ '2/3,-5/3': scale(1 / 3, [2, -5]) }) },
   { find: 'only force on a particle of mass 2 kilograms is -9i+12j', key: () => rounded(direction([-9, 12]), 1), round: () => direction([-9, 12]), places: 1, figure: 'vectors-kinematics-question-force', wrong: () => ({ 53.1: degrees(Math.atan(12 / 9)), 233.1: 180 + degrees(Math.atan(12 / 9)) }) },
   { find: 'mass 2 kilograms starts from rest. The only force on it is a constant 6i-4j', pair: () => displacement([0, 0], scale(1 / 2, [6, -4]), 4), wrong: () => ({ '48,-32': scale(16, scale(1 / 2, [6, -4])) }) },
   { find: 'vector j points vertically upwards' },
   // 5. the path
-  { find: 'r=(t+3)i+(t^2-5)j', key: () => (7 - 3) ** 2 - 5, figure: 'vectors-kinematics-question-curve', wrong: () => ({ 4: 7 - 3 }) },
+  { find: 'r=(t+3)i+(t^2-5)j', key: () => (9 - 3) ** 2 - 5, figure: 'vectors-kinematics-question-curve', wrong: () => ({ 6: 9 - 3 }) },
   { find: 'r=(t+2)i+(3t-7)j', text: () => typed({ 1: 3, 0: -3 * 2 - 7 }, 'x'), wrongText: () => ({ '3x-7': typed({ 1: 3, 0: -7 }, 'x'), '3x-1': typed({ 1: 3, 0: 3 * 2 - 7 }, 'x') }) },
   // flip it
   { find: '3i+9j metres per second and constant acceleration ki-2j', key: () => (23 - 3) / 4, wrong: () => ({ 20: 23 - 3 }) },
   { find: 'r=(t^2+kt)i+8tj', key: () => -2 * 3, wrong: () => ({ 6: 2 * 3 }) },
-  { find: 'mass 3 kilograms, where p is a constant', key: () => 3 * 6 - 2, wrong: () => ({ 18: 3 * 6 }) },
+  { find: 'mass 3 kilograms, where k is a constant', key: () => 3 * 6 - 2, wrong: () => ({ 18: 3 * 6 }) },
   // spot the mistake
   { find: 'Ana says' },
   { find: 'Ben says' },
   { find: 'Cara says' },
   // mixed review
-  { find: 'from A, with position vector 4i-2j, to B', pair: () => scale(1 / 4, subtract([20, 22], [4, -2])), figure: 'vectors-kinematics-review-journey', wrong: () => ({ '16,24': subtract([20, 22], [4, -2]) }) },
+  { find: 'from A, with position vector 4i-2j metres, to B', pair: () => scale(1 / 4, subtract([20, 22], [4, -2])), figure: 'vectors-kinematics-review-journey', wrong: () => ({ '16,24': subtract([20, 22], [4, -2]) }) },
   { find: 'v=(3t-12)i+(t^2+1)j', key: () => linearRoot({ 1: 3, 0: -12 }), wrong: () => ({ 12: 12 }) },
   { find: 'a=8ti+6j', pair: () => at(integrate(integrate(A_MIXED, [0, 0]), [0, 0]), 3), wrong: () => ({ '36,54': [evaluate(integral(integral(A_MIXED.i)), 3), 6 * 9] }) },
   { find: 'mass 2 kilograms has position vector r=t^4i+3t^2j', pair: () => scale(2, at(differentiate(differentiate(R_FORCE)), 1)), wrong: () => ({ '12,6': at(differentiate(differentiate(R_FORCE)), 1) }) },
   { find: 'moves under several forces' },
   { find: 'initial velocity 6i metres per second and constant acceleration -2i+4j', key: () => rounded(size(finalVelocity([6, 0], [-2, 4], 4)), 1), round: () => size(finalVelocity([6, 0], [-2, 4], 4)), places: 1, wrong: () => ({ 18: 2 + 16, 16: 16 }) },
-  { find: 'r=(18-6t)i+(2t+1)j', key: () => 2 * linearRoot({ 0: 18, 1: -6 }) + 1, wrong: () => ({ 3: linearRoot({ 0: 18, 1: -6 }) }) },
-  // exam style: question 1 (a = -2i+3j, r0 = -10i+2j, u = 8i-4j)
-  { find: 'Find the velocity of P when t=3', pair: () => finalVelocity([8, -4], [-2, 3], 3), marks: 2, wrong: () => ({ '6,-1': add([8, -4], [-2, 3]) }) },
-  { find: 'P is moving parallel to j at one moment', key: () => linearRoot({ 0: 8, 1: -2 }), marks: 2, wrong: () => ({ 3: 3 }) },
-  { find: 'position vector of P at the time found in part (b)', pair: () => add([-10, 2], displacement([8, -4], [-2, 3], 4)), marks: 3, wrong: () => ({ '16,8': displacement([8, -4], [-2, 3], 4) }) },
-  { find: 'distance of P from O at that time', key: () => rounded(size(add([-10, 2], displacement([8, -4], [-2, 3], 4))), 1), round: () => size(add([-10, 2], displacement([8, -4], [-2, 3], 4))), places: 1, marks: 3, wrong: () => ({ 16: 6 + 10, 136: 6 ** 2 + 10 ** 2 }) },
+  { find: 'r=(30-6t)i+(4t+3)j', key: () => 4 * linearRoot({ 0: 30, 1: -6 }) + 3, wrong: () => ({ 5: linearRoot({ 0: 30, 1: -6 }) }) },
+  // exam style: question 1 (a = -3i+4j, r0 = -14i+3j, u = 12i-5j)
+  { find: 'Find the velocity of P when t=3', pair: () => finalVelocity([12, -5], [-3, 4], 3), marks: 2, wrong: () => ({ '9,-1': add([12, -5], [-3, 4]) }) },
+  { find: 'P is moving parallel to j at one moment', key: () => linearRoot({ 0: 12, 1: -3 }), marks: 2, wrong: () => ({ 3: 3 }) },
+  { find: 'position vector of P at the time found in part (b)', pair: () => add([-14, 3], displacement([12, -5], [-3, 4], 4)), marks: 3, wrong: () => ({ '24,12': displacement([12, -5], [-3, 4], 4) }) },
+  { find: 'distance of P from O at that time', key: () => rounded(size(add([-14, 3], displacement([12, -5], [-3, 4], 4))), 1), round: () => size(add([-14, 3], displacement([12, -5], [-3, 4], 4))), places: 1, marks: 3, wrong: () => ({ 25: 10 + 15, 325: 10 ** 2 + 15 ** 2 }) },
   // exam style: question 2 (r = (t^3 - 6t^2) i + (3t^2 - 18t) j)
   { find: 'Find the velocity of P when t=1', pair: () => at(differentiate(RE), 1), marks: 2, wrong: () => ({ '-5,-15': at(RE, 1) }) },
   { find: 'P is moving parallel to i at time t', key: () => linearRoot(derivative(RE.j)), marks: 2, wrong: () => ({ 4: quadraticRoots(derivative(RE.i))[1] }) },
@@ -499,19 +499,45 @@ test('each xy figure draws the vectors, points and angles the page gives', () =>
   assert.deepEqual(pointsOf(fig('review-journey')), [[4, -2], [20, 22]]);
 });
 
-test('each force figure draws the forces and the acceleration in the directions the page gives', () => {
-  const angles = (name) => forceAnglesOf(FIGURES[`vectors-kinematics-${name}`]());
+test('each force figure draws the forces and the acceleration in the directions the page gives, with an angle arc and the directions of i and j', () => {
+  const svgOf = (name) => FIGURES[`vectors-kinematics-${name}`]();
+  const angles = (name) => forceAnglesOf(svgOf(name));
   const near = (found, expected) => { assert.equal(found.length, expected.length); found.forEach(([label, angle, kind], index) => { assert.equal(label, expected[index][0]); assert.equal(kind, expected[index][2]); assert.ok(Math.abs(angle - direction(expected[index][1])) < 0.01, `${label}: ${angle}`); }); };
-  near(angles('intro-force'), [['F', [12, -6], 'force'], ['a', scale(1 / 3, [12, -6]), 'acceleration']]);
-  near(angles('worked-two-forces'), [['F_1', [7, -3], 'force'], ['F_2', [5, 11], 'force']]);
+  near(angles('intro-force'), [['F', [12, -6], 'force'], ['a', scale(1 / 2, [12, -6]), 'acceleration']]);
   near(angles('worked-constant-force'), [['F', [15, -20], 'force']]);
-  near(angles('faded-forces'), [['F_1', [11, 4], 'force'], ['F_2', [7, -10], 'force']]);
-  near(angles('question-force'), [['F', [-9, 12], 'force']]);
-  near(angles('flip-forces'), [['F_1', [2, 5], 'force'], ['F_2', [4, -7], 'force']]);
-  // the body labels are the masses the page gives
-  for (const [name, mass] of [['intro-force', '3 kg'], ['worked-two-forces', '4 kg'], ['worked-constant-force', '5 kg'], ['faded-forces', '6 kg'], ['question-force', '2 kg'], ['flip-forces', '2 kg']]) {
-    assert.ok(FIGURES[`vectors-kinematics-${name}`]().includes(`>${mass}<`), `${name}: ${mass}`);
+  near(angles('faded-forces'), [['P', [11, 4], 'force'], ['Q', [7, -10], 'force']]);
+  near(angles('flip-forces'), [['Q', [4, -7], 'force'], ['a', [3, -1], 'acceleration']]);
+  // the lesson 4 recap example: 2 kg and 12i - 6j give 6i - 3j
+  assert.deepEqual(scale(1 / 2, [12, -6]), [6, -3]);
+  assert.deepEqual(scale(3, [6, -3]), [18, -9]);
+  // every force figure has an angle arc for each force that is not along an axis, and the i and j arrows
+  for (const name of ['intro-force', 'worked-constant-force', 'faded-forces', 'flip-forces']) {
+    assert.match(svgOf(name), /class="direction-marks" data-directions="i j"/, `${name}: i and j are marked`);
+    assert.match(svgOf(name), /class="angle-mark/, `${name}: an angle is marked`);
   }
+  assert.equal((svgOf('faded-forces').match(/class="angle-mark/g) ?? []).length, 2, 'each of the two forces has its own arc');
+  // the body labels are the masses the page gives
+  for (const [name, mass] of [['intro-force', '2 kg'], ['worked-constant-force', '5 kg'], ['faded-forces', '6 kg'], ['flip-forces', '2 kg']]) {
+    assert.ok(svgOf(name).includes(`>${mass}<`), `${name}: ${mass}`);
+  }
+});
+
+test('the question figures keep their answers out of every attribute, and a path does not stop at its answer', () => {
+  const force = FIGURES['vectors-kinematics-question-force']();
+  assert.deepEqual(vectorsOf(force), [['F', 'force', -9, 12]], 'the force is drawn from its given parts');
+  assert.ok(!/data-angle|126\.[89]|53\.1/.test(force), 'the direction of the force, the answer, is in no attribute');
+  assert.ok(!/class="angle-group"/.test(force), 'no angle is marked on the question');
+  const curve = FIGURES['vectors-kinematics-question-curve']();
+  assert.ok(SOURCE.includes('The path for the first 3 seconds.'), 'the caption says how far the path is drawn');
+  assert.ok(SOURCE.includes('coordinate is 9'), 'the question asks beyond the drawn path (the path ends at x = 6)');
+  assert.ok(!/data-to="[^"]*"/.test(curve) || !/data-to="(6|9|4)"/.test(curve), 'no attribute names the time asked for');
+});
+
+test('the continuation guide in the crossing figure is in line with the velocity', () => {
+  const lines = [...FIGURES['vectors-kinematics-worked-crossing']().matchAll(/<line class="guide"[^>]*x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.equal(lines.length, 2);
+  const [first, second] = lines.map(([x1, y1, x2, y2]) => [x2 - x1, y2 - y1]);
+  assert.ok(Math.abs(first[0] * second[1] - first[1] * second[0]) < 5, 'the two guide lines are one straight line');
 });
 
 test('the component graphs draw the two parts of the velocity or acceleration the page gives', () => {

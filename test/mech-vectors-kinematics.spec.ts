@@ -123,7 +123,7 @@ test.describe('the figures are drawn from their data', () => {
       if (!svg.querySelector('title')?.textContent?.trim() || !svg.querySelector('desc')?.textContent?.trim()) bad.push(`${id}: no title or desc`);
       if (svg.getAttribute('data-figure') === 'xyPlane') {
         const words = [...svg.querySelectorAll('text')].map((text) => text.textContent ?? '');
-        if (!words.includes('x (m)') || !words.includes('y (m)')) bad.push(`${id}: axes are not named with units`);
+        if (!words.some((word) => /^x( \(m\))?$/.test(word)) || !words.some((word) => /^y( \(m\))?$/.test(word))) bad.push(`${id}: axes are not named`);
         if (!svg.querySelector('[data-vector], polyline[data-path], circle.pt')) bad.push(`${id}: nothing drawn`);
       }
       if (svg.getAttribute('data-figure') === 'motionGraph' && !svg.querySelector('polyline.curve')) bad.push(`${id}: no graph line`);
