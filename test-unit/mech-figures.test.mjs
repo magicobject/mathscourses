@@ -173,8 +173,9 @@ test('a projectile path is the true parabola, drawn at equal scales, with its qu
   assert.ok(Math.abs(numbers(cliff, 'data-flight-time')[0] - Math.sqrt((2 * 25) / 9.8)) < 1e-5, 'a horizontal launch from 25 m falls for sqrt(2h/g)');
   assert.doesNotMatch(cliff, /angle-group/, 'a horizontal launch has no angle to mark');
   const draw = (extra) => () => projectilePath({ speed: 10, angle: 30, ...meta('p'), ...extra });
-  assert.throws(draw({ angle: 90 }), /from 0 up to/);
-  assert.throws(draw({ angle: -5 }), /from 0 up to/);
+  assert.throws(draw({ angle: 90 }), /below 90 degrees/);
+  assert.throws(draw({ angle: -90, height: 5 }), /above -90/);
+  assert.throws(draw({ angle: -5 }), /thrown below the horizontal needs a launch height/);
   assert.throws(draw({ speed: 0 }), /above 0/);
   assert.throws(draw({ height: -1 }), /below the ground/);
   assert.throws(draw({ angle: 0 }), /never flies/);
@@ -409,6 +410,65 @@ test('an inclined plane can label its angle with a letter or a question mark, an
   assert.throws(() => inclinedPlane({ angle: 30, angleLabel: ' ', forces: [{ label: 'W', angle: 270 }], ...meta('i') }), /angle needs a label/);
 });
 
+test('when a slope\'s weight arrow is shortened at the ground, every arrow shrinks with it, so R and the parts stay in proportion to W', () => {
+  const drawnLength = (svg, name) => { const a = arrowOf(svg, name); return Math.hypot(a.tipX - a.startX, a.tipY - a.startY); };
+  for (let angle = 10; angle <= 65; angle += 5) {
+    const radiansOf = (angle * Math.PI) / 180;
+    const forces = [
+      { label: 'W', angle: 270, length: 1.4 },
+      { label: 'R', angle: 90, frame: 'slope', length: Number((1.4 * Math.cos(radiansOf)).toFixed(3)) },
+      { label: 'W cos', angle: 270 + angle, kind: 'motion', length: Number((1.4 * Math.cos(radiansOf)).toFixed(3)) },
+    ];
+    const svg = inclinedPlane({ angle, forces, ...meta('prop') });
+    const [whole, reaction, part] = ['W', 'R', 'W cos'].map((name) => drawnLength(svg, name));
+    assert.ok(reaction <= whole + 0.01, `at ${angle} degrees R (${reaction}) is no longer than W (${whole})`);
+    assert.ok(part <= whole + 0.01, `at ${angle} degrees a part (${part}) is no longer than W (${whole})`);
+    assert.ok(Math.abs(reaction / whole - Math.cos(radiansOf)) < 0.01, `at ${angle} degrees R is W cos(theta) as drawn`);
+    assert.ok(Math.abs(part / whole - Math.cos(radiansOf)) < 0.01, `and so is the part`);
+    assert.ok(arrowOf(svg, 'W').tipY <= 440 - 14 + 0.5, 'W still stops above the ground');
+  }
+  const steep = SAMPLES.inclinedPlaneSteep();
+  assert.ok(arrowOf(steep, 'R').tipX > 40, 'on a steep slope a long R and its label stay inside the picture');
+  assert.equal(Number(/<polyline class="angle-mark" data-corner="right" points="([\d.]+)/.exec(steep)[1]) > 100, true, 'the steep slope is drawn further right');
+});
+
+test('an inclined plane can mark the angle between a force and the slope', () => {
+  const svg = SAMPLES.inclinedPlaneMarked();
+  const groups = svg.match(/<g class="angle-group" data-from="([\d.-]+)" data-to="([\d.-]+)" data-label="([^"]*)"/g);
+  assert.deepEqual(groups.map((g) => /data-from="([\d.-]+)" data-to="([\d.-]+)" data-label="([^"]*)"/.exec(g).slice(1)), [['0', '30', '30°'], ['30', '60', 'φ']], 'the foot of the slope, then phi from the slope (30) to the rope (60 on the page)');
+  assert.equal(Number(svg.match(/data-force="T" data-angle="([\d.]+)"/)[1]), 60);
+  assert.deepEqual(attrs(SAMPLES.inclinedPlane(), 'data-from'), ['0'], 'no extra arc unless asked for');
+  const onPage = inclinedPlane({ angle: 30, forces: [{ label: 'P', angle: 0 }], marks: [{ from: 0, to: 30, label: 'x', frame: 'page' }], ...meta('m') });
+  assert.deepEqual(attrs(onPage, 'data-from'), ['0', '0']);
+  assert.throws(() => inclinedPlane({ angle: 30, forces: [{ label: 'P', angle: 0 }], marks: [{ from: 'a', to: 3 }], ...meta('m') }), /from must be a number/);
+});
+
+test('a projectile can have a wall, a downward launch, a dashed launch velocity and no derived data', () => {
+  const wall = SAMPLES.projectileWall();
+  assert.match(wall, /<g class="wall-group" data-wall-x="14" data-wall-height="3" data-label="post"><rect class="cliff wall"/);
+  assert.match(wall, />post<\/text><\/g>/);
+  const [scale] = [(() => { const rect = /<rect class="cliff wall" x="([\d.]+)" y="([\d.]+)" width="14" height="([\d.]+)"/.exec(wall); return Number(rect[3]) / 3; })()];
+  const landX = Number(/data-landing="true" cx="([\d.]+)"/.exec(wall)[1]);
+  assert.ok(Math.abs((landX - 110) / scale - numbers(wall, 'data-range')[0]) < 0.5, 'the wall is drawn at the same scale as the path');
+  assert.doesNotMatch(SAMPLES.projectileLevel(), /wall/);
+  assert.throws(() => projectilePath({ speed: 10, angle: 30, walls: [{ x: 500, height: 2 }], ...meta('p') }), /not between the launch point and the landing point/);
+  assert.throws(() => projectilePath({ speed: 10, angle: 30, walls: [{ x: 3, height: 0 }], ...meta('p') }), /taller than 0/);
+  const below = SAMPLES.projectileBelow();
+  assert.match(below, /data-angle="-25"/);
+  const drop = Math.sqrt(15 ** 2 * Math.sin((25 * Math.PI) / 180) ** 2 + 2 * 9.8 * 30);
+  assert.ok(Math.abs(numbers(below, 'data-flight-time')[0] - (drop - 15 * Math.sin((25 * Math.PI) / 180)) / 9.8) < 1e-4, 'thrown down, it lands sooner than one dropped');
+  assert.equal(numbers(below, 'data-max-height')[0], 30, 'the highest point is the launch point');
+  assert.match(below, /data-from="0" data-to="-25"/, 'the angle below the horizontal is marked');
+  const arrow = /<g class="motion-arrow-group" data-force="launch velocity" data-angle="-25"[^>]*><line class="motion-arrow velocity-arrow"/;
+  assert.match(below, arrow, 'the launch velocity is a dashed velocity arrow');
+  assert.match(SAMPLES.projectileLevel(), /data-force="launch velocity" data-angle="40" data-kind="velocity"|<g class="motion-arrow-group" data-force="launch velocity"/);
+  assert.doesNotMatch(SAMPLES.projectileLevel(), /force-arrow-group" data-force="launch velocity"/);
+  const hidden = SAMPLES.projectileHidden();
+  assert.doesNotMatch(hidden, /data-(flight-time|range|max-height|launch-height)/);
+  assert.match(hidden, /data-speed="20" data-angle="30" data-g="9.8"/, 'the given values stay');
+  assert.match(SAMPLES.projectileLevel(), /data-flight-time/, 'and without the option they are there');
+});
+
 test('every figure refuses an empty title or desc, has its title and desc linked, and fits a 720-wide viewBox', () => {
   for (const [name, draw] of Object.entries(SAMPLES)) {
     const svg = draw();
@@ -430,9 +490,12 @@ const PINNED = {
   forceDiagramMotionKinds: '9fcb775cbf078d3a',
   forceDiagramUnknown: '4b8d1075f3db5c9f',
   inclinedPlane: '1c793e7ff50f0c30',
-  inclinedPlaneShallow: '50fcd27f092c2e04',
+  inclinedPlaneShallow: '7ed4285c590cbc68',
   inclinedPlaneLabelled: '71f26b8e189484f2',
-  inclinedPlaneUnknownAngle: '46f7ab74ff694940',
+  inclinedPlaneUnknownAngle: 'c407f8198b7df764',
+  inclinedPlaneSteep: '08c12208ca7cee8e',
+  inclinedPlaneVerySteep: '08b63c2b6a1517cd',
+  inclinedPlaneMarked: 'c343a4758a10a76c',
   inclinedPlaneRightAngle: 'a209d59ed3956aa8',
   pulleyHanging: '2e06fd003b134368',
   pulleyTable: 'f3500e5beebfb921',
@@ -449,8 +512,11 @@ const PINNED = {
   motionLineCatchUp: 'c34481c416c0353b',
   velocityTimeReadingAids: '3378d658baeb85de',
   motionLineKey: '76cd0ec4084653f8',
-  projectileLevel: '15aa6f57b73d25a9',
-  projectileCliff: '0bcb366f7650965e',
+  projectileLevel: '99655e9d8c4df894',
+  projectileWall: 'ba4757dea35a7b6f',
+  projectileBelow: '38f8523281341fdb',
+  projectileHidden: 'c932574f79da11e0',
+  projectileCliff: '8a15ad75fb215c3c',
 };
 
 test('every figure is deterministic and its output is pinned', () => {

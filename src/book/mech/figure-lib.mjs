@@ -82,20 +82,44 @@ function arrowSvg(x0, y0, x1, y1, { kind = 'force', data = '' } = {}) {
   return `<g class="${cls}-group"${data}><line class="${cls}${extra}" x1="${fmt(x0)}" y1="${fmt(y0)}" x2="${fmt(back.baseX)}" y2="${fmt(back.baseY)}"/>${isDouble ? back.svg : ''}${front.svg}</g>`;
 }
 
-/** A text label beyond the tip (x, y) of an arrow that points in direction `angle`. `side` ('above', 'below', 'left' or
- * 'right' of the tip) overrides that, for an arrow that lies along a string the label would otherwise sit on. */
-function labelBeyond(x, y, angle, text, { cls = '', side = null } = {}) {
+/** Where a label goes beyond the tip (x, y) of an arrow that points in direction `angle`: [x, y, text-anchor]. `side`
+ * ('above', 'below', 'left' or 'right' of the tip) overrides the default, for an arrow that lies along a string the
+ * label would otherwise sit on. */
+function labelPlacement(x, y, angle, side = null) {
   const placed = {
     above: [x, y - 14, 'middle'], below: [x, y + 30, 'middle'], left: [x - 14, y + 8, 'end'], right: [x + 14, y + 8, 'start'],
   };
   if (side !== null && !(side in placed)) throw new Error(`a label side is above, below, left or right, not "${side}"`);
-  const [lx, ly, anchor] = side !== null ? placed[side] : (() => {
-    const [bx, by] = polar(x, y, LABEL_GAP, angle);
-    const cos = Math.cos(radians(angle));
-    const sin = Math.sin(radians(angle));
-    return [bx, by + (sin > 0.3 ? -6 : sin < -0.3 ? 24 : 8), cos > 0.3 ? 'start' : cos < -0.3 ? 'end' : 'middle'];
-  })();
+  if (side !== null) return placed[side];
+  const [bx, by] = polar(x, y, LABEL_GAP, angle);
+  const cos = Math.cos(radians(angle));
+  const sin = Math.sin(radians(angle));
+  return [bx, by + (sin > 0.3 ? -6 : sin < -0.3 ? 24 : 8), cos > 0.3 ? 'start' : cos < -0.3 ? 'end' : 'middle'];
+}
+
+/** A text label beyond the tip (x, y) of an arrow that points in direction `angle`. */
+function labelBeyond(x, y, angle, text, { cls = '', side = null } = {}) {
+  const [lx, ly, anchor] = labelPlacement(x, y, angle, side);
   return `<text class="svg-t ${cls}" x="${fmt(lx)}" y="${fmt(ly)}" text-anchor="${anchor}">${label(text)}</text>`;
+}
+
+const LABEL_CHARACTER_WIDTH = 15; // an estimate, in drawing units, of one bold character of an arrow's label
+const LABEL_BOX_HEIGHT = 30;
+
+/** An estimate of the box a label at [x, y, anchor] fills, as [left, top, right, bottom]. */
+function labelBox([x, y, anchor], text) {
+  const width = String(text).replace(/[\^_]/g, '').length * LABEL_CHARACTER_WIDTH;
+  const left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
+  return [left, y - 22, left + width, y - 22 + LABEL_BOX_HEIGHT];
+}
+
+const boxesOverlap = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+
+/** The estimated box of the label angleMarkSvg writes for the same arguments, so arrow labels can keep clear of it. */
+function angleLabelBox(cx, cy, { from, to, label: text = '', radius = 64, labelOffset = 28, right = false }) {
+  const turn = ((((to - from) % 360) + 540) % 360) - 180;
+  const [tx, ty] = polar(cx, cy, (right ? 30 : radius) + labelOffset, from + turn / 2);
+  return labelBox([tx, ty + 7, 'middle'], text);
 }
 
 /** An arc about (cx, cy) from direction `from` to direction `to`, with its label beyond the middle of the arc. A right
@@ -133,6 +157,7 @@ function edgeDistance(shape, angle) {
 const ARROW_SPREAD = 48; // the sideways gap between arrows that share a direction, when they are spread
 const OFFSET_MARGIN = 8; // an offset arrow still starts this far inside the body's outline
 const RIGHT_ANGLE_SIZE = 14;
+const MIN_SHRUNK_ARROW_LENGTH = 30; // an arrow shortened to fit above the ground is never drawn shorter than its head and a little shaft
 const UNKNOWN_LENGTH = 0.8; // the one length every unknown force is drawn at, whatever its size, so its length gives nothing away
 
 /** The page's angle, in [0, 360), of an angle given in the slope's frame when `frame` is 'slope', else as it stands. */
@@ -212,20 +237,28 @@ function layoutForces(name, cx, cy, shape, forces, { frameAngle = 0, floorY = In
   }
   const angles = forces.map((force) => pageAngle(force, frameAngle));
   const offsets = arrowOffsets(name, shape, angles, forces, spread);
-  return forces.map((force, index) => {
+  const plans = forces.map((force, index) => {
     if (force.unknown && force.length !== undefined) throw new Error(`${name}: ${force.label} is unknown, so it has no length of its own (a given length would show how big it is)`);
-    let factor = force.length ?? (force.unknown ? UNKNOWN_LENGTH : 1);
+    const factor = force.length ?? (force.unknown ? UNKNOWN_LENGTH : 1);
     if (!(factor >= 0.5 && factor <= 1.4)) throw new Error(`${name}: the length of ${force.label} must be between 0.5 and 1.4`);
     const kind = force.kind ?? 'force';
     if (!ARROW_KINDS.includes(kind)) throw new Error(`${name}: ${force.label} has kind "${kind}", which is neither "force" nor "motion" (nor "velocity" or "acceleration")`);
     const [angle, offset] = [angles[index], offsets[index]];
     const [startX, startY] = outlinePoint(cx, cy, shape, angle, offset);
-    let [tipX, tipY] = polar(startX, startY, BASE_ARROW_LENGTH * factor, angle);
-    if (tipY > floorY) {
-      factor = ((floorY - startY) / -Math.sin(radians(angle))) / BASE_ARROW_LENGTH;
-      if (!(factor >= 0.35)) throw new Error(`${name}: there is no room above the ground for the arrow ${force.label}`);
-      [tipX, tipY] = polar(startX, startY, BASE_ARROW_LENGTH * factor, angle);
-    }
+    return { factor, kind, angle, offset, startX, startY };
+  });
+  // An arrow that would end below the ground is shortened, and EVERY arrow is shortened by the same fraction, so the
+  // drawn lengths stay in proportion (a reaction never longer than the weight it balances part of, a part never longer
+  // than the whole).
+  const shrink = Math.min(1, ...plans.map(({ factor, angle, startY }) => {
+    const tipY = startY - Math.sin(radians(angle)) * BASE_ARROW_LENGTH * factor;
+    return tipY > floorY ? (floorY - startY) / -Math.sin(radians(angle)) / (BASE_ARROW_LENGTH * factor) : 1;
+  }));
+  return forces.map((force, index) => {
+    const { kind, angle, offset, startX, startY } = plans[index];
+    const factor = plans[index].factor * shrink;
+    if (shrink < 1 && BASE_ARROW_LENGTH * factor < MIN_SHRUNK_ARROW_LENGTH) throw new Error(`${name}: there is no room above the ground for the arrow ${force.label}`);
+    const [tipX, tipY] = polar(startX, startY, BASE_ARROW_LENGTH * factor, angle);
     let rightAngle = '';
     if (force.rightAngle) {
       if (surfaceAngle === null) throw new Error(`${name}: ${force.label} has a right-angle mark but there is no surface (give a surface)`);
@@ -240,18 +273,27 @@ function layoutForces(name, cx, cy, shape, forces, { frameAngle = 0, floorY = In
 }
 
 /** The SVG for laid-out arrows: each arrow with its label beyond the tip, then any right-angle marks. */
-function arrowsSvg(laidOut) {
+function arrowsSvg(laidOut, avoidBoxes = []) {
+  const placedBoxes = [...avoidBoxes];
   const arrows = laidOut.map(({ force, kind, angle, offset, startX, startY, tipX, tipY, floorY, unknown }) => {
     const data = ` data-force="${esc(force.label)}" data-angle="${num(angle)}" data-kind="${kind}"${offset ? ` data-offset="${num(offset)}"` : ''}${unknown ? ' data-unknown="true"' : ''}`;
     // A label below a downward arrow's tip would sit on the ground line, so beside the tip instead.
     const isLowDownwardArrow = Math.sin(radians(angle)) < -0.3 && tipY > floorY - 56;
     const side = force.labelSide ?? (isLowDownwardArrow ? 'right' : null);
-    return arrowSvg(startX, startY, tipX, tipY, { kind, data }) + labelBeyond(tipX, tipY, angle, force.label, { cls: kind === 'force' ? '' : 'alt', side });
+    // A label that would land on one already placed moves to the first free side of its tip (an author's labelSide stays).
+    const sides = force.labelSide ? [side] : [side, 'right', 'left', 'above', 'below'];
+    const chosen = sides.find((candidate) => {
+      const box = labelBox(labelPlacement(tipX, tipY, angle, candidate), force.label);
+      return placedBoxes.every((other) => !boxesOverlap(box, other));
+    });
+    const finalSide = chosen === undefined ? side : chosen;
+    placedBoxes.push(labelBox(labelPlacement(tipX, tipY, angle, finalSide), force.label));
+    return arrowSvg(startX, startY, tipX, tipY, { kind, data }) + labelBeyond(tipX, tipY, angle, force.label, { cls: kind === 'force' ? '' : 'alt', side: finalSide });
   });
   return arrows.join('') + laidOut.map(({ rightAngle }) => rightAngle).join('');
 }
 
-const forceArrowsSvg = (name, cx, cy, shape, forces, frameAngle = 0, floorY = Infinity, options = {}) => arrowsSvg(layoutForces(name, cx, cy, shape, forces, { frameAngle, floorY, ...options }));
+const forceArrowsSvg = (name, cx, cy, shape, forces, frameAngle = 0, floorY = Infinity, { avoid = [], ...options } = {}) => arrowsSvg(layoutForces(name, cx, cy, shape, forces, { frameAngle, floorY, ...options }), avoid);
 
 const bodySvg = (cx, cy, shape, name) => {
   const text = name ? `<text class="svg-t small" x="${fmt(cx)}" y="${fmt(cy + 7)}" text-anchor="middle">${label(name)}</text>` : '';
@@ -339,18 +381,23 @@ export function forceDiagram({ forces, marks = [], body = 'particle', bodyLabel 
  * perpendicular to the slope, away from it, and 180 is down the slope); with frame 'page' (the default) from the right.
  * A force's `rightAngle: true` (it must be perpendicular to the slope) marks a small square where its line meets the
  * slope, as for the normal reaction; `offset` and `spreadParallel` work as for forceDiagram.
+ * `marks`: [{ from, to, label, frame?, radius? }] an angle arc with its label drawn at the block, between two directions,
+ * such as a rope's and the slope (`{ from: 0, to: 30, label: 'φ' }`: from up the slope to a force 30 degrees above it).
+ * `from` and `to` are in the slope's frame unless `frame: 'page'`. When an arrow would end below the ground, every arrow
+ * is shortened by the same fraction, so a reaction or a part of the weight stays in proportion to the weight.
  * `angleLabel` is the text at the angle mark: a letter such as θ, or "?" for an unknown (the slope is still drawn at
  * `angle`; the default label is the angle in degrees). `bodyLabel` writes a name or mass in the block, such as "A" or "5 kg".
  */
-export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabel = null, bodyLabel = '', id, title, desc }) {
+export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabel = null, bodyLabel = '', marks = [], id, title, desc }) {
   requireNumbers('inclinedPlane', { angle });
   if (angleLabel !== null) requireLabel('inclinedPlane', 'the angle', angleLabel);
   if (!(angle >= 10 && angle <= 75)) throw new Error('inclinedPlane: the angle must be between 10 and 75 degrees');
-  const [height, groundY, footX] = [480, 440, 60];
+  const [height, groundY] = [480, 440];
+  const footX = angle >= 50 ? 150 : 60; // a steep slope sits further right, so a long reaction and its label stay inside the picture
   const slopeLength = Math.min(520, 270 / Math.sin(radians(angle)));
   const [topX, topY] = polar(footX, groundY, slopeLength, angle);
   const cornerX = topX;
-  const blockCentre = polar(footX, groundY, slopeLength * (angle < 25 ? 0.8 : 0.55), angle); // higher up a shallow slope, so the weight has room
+  const blockCentre = polar(footX, groundY, slopeLength * (angle < 25 ? 0.8 : angle >= 50 ? 0.7 : 0.55), angle); // higher up a shallow or a steep slope, so the weight and its parts have room
   // The block's centre lies half its height out from the slope, along the slope's normal (up and to the left).
   const [cx, cy] = [blockCentre[0] - BLOCK.halfHeight * Math.sin(radians(angle)), blockCentre[1] - BLOCK.halfHeight * Math.cos(radians(angle))];
   const shape = { ...BLOCK, tilt: angle };
@@ -365,7 +412,12 @@ export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabe
     `<polyline class="angle-mark" data-corner="right" points="${fmt(cornerX - 26)},${groundY} ${fmt(cornerX - 26)},${groundY - 26} ${fmt(cornerX)},${groundY - 26}"/>`,
     angleMarkSvg(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : 100 }),
     bodySvg(cx, cy, shape, bodyLabel),
-    forceArrowsSvg('inclinedPlane', cx, cy, shape, forces, angle, groundY - 14, { spread: spreadParallel, surfaceAngle: angle }), // an arrow stops short of the ground line
+    forceArrowsSvg('inclinedPlane', cx, cy, shape, forces, angle, groundY - 14, { spread: spreadParallel, surfaceAngle: angle, avoid: [angleLabelBox(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : 100 })] }), // an arrow stops short of the ground line
+    ...marks.map((mark) => {
+      requireNumbers('inclinedPlane', { 'a mark’s from': mark.from, 'a mark’s to': mark.to });
+      const turn = (mark.frame ?? 'slope') === 'slope' ? angle : 0; // an angle in the slope's frame is measured from up the slope
+      return angleMarkSvg(cx, cy, { ...mark, from: mark.from + turn, to: mark.to + turn, radius: mark.radius ?? 78 });
+    }),
   ];
   return wrap('inclinedPlane', { id, title, desc }, WIDTH, height, body.join(''), ` data-angle="${num(angle)}"`);
 }
@@ -818,24 +870,35 @@ export function motionLine({ range, positions = [], bodies = [], axisLabel = 'x 
 
 /**
  * The path of a projectile launched at `speed` m/s, `angle` degrees above the horizontal (0 to 89), from `height` metres
- * above level ground, under gravity `g`. Drawn at equal scales so the angle looks like the angle. `labels` may name the
+ * above level ground, under gravity `g` (the angle runs from -90 to 90 exclusive). Drawn at equal scales so the angle looks like the angle. `labels` may name the
  * launch speed (`speed`), the angle (`angle`), the greatest height (`maxHeight`), the range (`range`) and the launch
  * height (`height`); each named quantity gets a mark. `components` ({ across, up }) draws the launch velocity's parts
  * dashed, with those labels.
+ *
+ * Also: the launch velocity is drawn DASHED (a velocity, not a force). `angle` may be negative (thrown below the
+ * horizontal, from a `height` above 0). `walls`: [{ x, height, label? }] a vertical post or wall `x` metres along from the
+ * launch point and `height` metres tall, with its label above. `hideDerived: true` leaves out data-launch-height,
+ * data-flight-time, data-range and data-max-height, so a question figure does not carry what is asked.
  */
-export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {}, components = null, id, title, desc }) {
+export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {}, components = null, walls = [], hideDerived = false, id, title, desc }) {
   requireNumbers('projectilePath', { speed, angle, height, g });
   if (!(speed > 0 && g > 0)) throw new Error('projectilePath: the speed and g must be above 0');
-  if (!(angle >= 0 && angle < 90)) throw new Error('projectilePath: the angle must be from 0 up to (not including) 90 degrees');
+  if (!(angle > -90 && angle < 90)) throw new Error('projectilePath: the angle must be above -90 and below 90 degrees');
   if (!(height >= 0)) throw new Error('projectilePath: the launch height must not be below the ground');
+  if (angle < 0 && !(height > 0)) throw new Error('projectilePath: a projectile thrown below the horizontal needs a launch height above the ground');
   const verticalSpeed = speed * Math.sin(radians(angle));
   const horizontalSpeed = speed * Math.cos(radians(angle));
   if (!(verticalSpeed > 0 || height > 0)) throw new Error('projectilePath: a projectile launched level from the ground never flies');
   const flightTime = (verticalSpeed + Math.sqrt(verticalSpeed ** 2 + 2 * g * height)) / g;
   const range = horizontalSpeed * flightTime;
-  const maxHeight = height + verticalSpeed ** 2 / (2 * g);
+  const maxHeight = height + (verticalSpeed > 0 ? verticalSpeed ** 2 / (2 * g) : 0); // thrown downwards, the launch point is the highest
   const [left, groundY, drawWidth, drawHeight] = [110, 400, 480, 260];
-  const scale = Math.min(drawWidth / range, drawHeight / maxHeight);
+  for (const wall of walls) {
+    requireNumbers('projectilePath', { 'a wall’s x': wall.x, 'a wall’s height': wall.height });
+    if (!(wall.x > 0 && wall.x <= range)) throw new Error(`projectilePath: a wall at x = ${wall.x} is not between the launch point and the landing point (${num(range)} away)`);
+    if (!(wall.height > 0)) throw new Error('projectilePath: a wall must be taller than 0');
+  }
+  const scale = Math.min(drawWidth / range, drawHeight / Math.max(maxHeight, ...walls.map((wall) => wall.height)));
   const [startX, startY] = [left, groundY - height * scale];
   const at = (t) => [startX + horizontalSpeed * t * scale, groundY - (height + verticalSpeed * t - 0.5 * g * t * t) * scale];
   const path = Array.from({ length: 81 }, (_, i) => at((flightTime * i) / 80)).map(([px, py], i) => `${i ? 'L' : 'M'}${fmt(px)} ${fmt(py)}`).join(' ');
@@ -845,19 +908,25 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     parts.push(`<rect class="cliff" x="30" y="${fmt(startY)}" width="${left - 30}" height="${fmt(groundY - startY)}"/>`);
     if (labels.height) parts.push(`<g class="dimension" data-label="${esc(labels.height)}"><line class="guide" x1="${left - 22}" y1="${fmt(startY)}" x2="${left - 22}" y2="${groundY}"/><text class="svg-t small" x="${left - 30}" y="${fmt((startY + groundY) / 2 + 7)}" text-anchor="end">${label(labels.height)}</text></g>`);
   }
+  for (const wall of walls) {
+    const [wallX, wallTop] = [startX + wall.x * scale, groundY - wall.height * scale];
+    const name = wall.label ? `<text class="svg-t small" x="${fmt(wallX)}" y="${fmt(wallTop - 12)}" text-anchor="middle">${label(wall.label)}</text>` : '';
+    parts.push(`<g class="wall-group" data-wall-x="${num(wall.x)}" data-wall-height="${num(wall.height)}" data-label="${esc(wall.label ?? '')}"><rect class="cliff wall" x="${fmt(wallX - 7)}" y="${fmt(wallTop)}" width="14" height="${fmt(wall.height * scale)}"/>${name}</g>`);
+  }
   parts.push(`<path class="curve" d="${path}"/>`);
   const arrowLength = 96;
   const [tipX, tipY] = polar(startX, startY, arrowLength, angle);
-  parts.push(arrowSvg(startX, startY, tipX, tipY, { data: ` data-force="launch velocity" data-angle="${num(angle)}"` }));
-  if (labels.speed) parts.push(labelBeyond(tipX, tipY, angle === 0 ? 30 : angle, labels.speed));
-  if (angle > 0) parts.push(angleMarkSvg(startX, startY, { from: 0, to: angle, label: labels.angle ?? '', radius: components ? 40 : 54, labelOffset: components ? 22 : 28 }));
+  parts.push(arrowSvg(startX, startY, tipX, tipY, { kind: 'velocity', data: ` data-force="launch velocity" data-angle="${num(angle)}"` })); // dashed: a velocity, not a force
+  if (labels.speed) parts.push(labelBeyond(tipX, tipY, angle === 0 ? 30 : angle, labels.speed, { cls: 'alt' }));
+  if (angle !== 0) parts.push(angleMarkSvg(startX, startY, { from: 0, to: angle, label: labels.angle ?? '', radius: components ? 40 : 54, labelOffset: components ? 22 : 28 }));
   if (components) {
     // The launch velocity is the long side of a right-angled triangle: its horizontal part runs just below the start,
     // its vertical part rises from the foot of the triangle's corner.
     const acrossX = startX + arrowLength * Math.cos(radians(angle));
-    parts.push(arrowSvg(startX, startY + 22, acrossX, startY + 22, { kind: 'motion', data: ' data-component="across"' }));
-    if (components.across) parts.push(`<text class="svg-t small alt" x="${fmt((startX + acrossX) / 2)}" y="${fmt(startY + 56)}" text-anchor="middle">${label(components.across)}</text>`);
-    if (angle > 0) {
+    const acrossY = startY + (angle < 0 ? -22 : 22); // the horizontal part runs on the side away from the vertical part
+    parts.push(arrowSvg(startX, acrossY, acrossX, acrossY, { kind: 'motion', data: ' data-component="across"' }));
+    if (components.across) parts.push(`<text class="svg-t small alt" x="${fmt((startX + acrossX) / 2)}" y="${fmt(angle < 0 ? startY - 30 : startY + 56)}" text-anchor="middle">${label(components.across)}</text>`);
+    if (angle !== 0) {
       parts.push(arrowSvg(acrossX, startY, acrossX, tipY, { kind: 'motion', data: ' data-component="up"' }));
       if (components.up) parts.push(`<text class="svg-t small alt" x="${fmt(acrossX + 14)}" y="${fmt((startY + tipY) / 2 + 14)}" text-anchor="start">${label(components.up)}</text>`);
     }
@@ -871,6 +940,7 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     const rangeY = groundY + 40 + (components && height === 0 ? 70 : 0); // below the horizontal component's label, if that is there
     parts.push(`<g class="dimension" data-label="${esc(labels.range)}"><line class="axis" x1="${fmt(startX)}" y1="${rangeY}" x2="${fmt(landX)}" y2="${rangeY}"/><line class="tick" x1="${fmt(startX)}" y1="${rangeY - 8}" x2="${fmt(startX)}" y2="${rangeY + 8}"/><line class="tick" x1="${fmt(landX)}" y1="${rangeY - 8}" x2="${fmt(landX)}" y2="${rangeY + 8}"/><text class="svg-t small" x="${fmt((startX + landX) / 2)}" y="${rangeY + 36}" text-anchor="middle">${label(labels.range)}</text></g>`);
   }
-  const extra = ` data-speed="${num(speed)}" data-angle="${num(angle)}" data-g="${num(g)}" data-launch-height="${num(height)}" data-flight-time="${num(flightTime)}" data-range="${num(range)}" data-max-height="${num(maxHeight)}"`;
+  const derived = hideDerived ? '' : ` data-launch-height="${num(height)}" data-flight-time="${num(flightTime)}" data-range="${num(range)}" data-max-height="${num(maxHeight)}"`;
+  const extra = ` data-speed="${num(speed)}" data-angle="${num(angle)}" data-g="${num(g)}"${derived}`;
   return wrap('projectilePath', { id, title, desc }, WIDTH, groundY + (labels.range ? 100 : 40) + (components && height === 0 && labels.range ? 70 : 0), parts.join(''), extra);
 }
