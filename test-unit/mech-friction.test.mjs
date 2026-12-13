@@ -103,7 +103,7 @@ const EXPECTED = [
   { find: 'sled of mass 40 kg', key: () => 66 / weightOf(40), accuracy: 3, figure: 'friction-q-sled', wrong: () => ({ 5.94: weightOf(40) / 66, 0.673: 66 / 98 }) },
   // 3. rough slopes: will the body slip?
   { find: 'toboggan of mass 3 kg', key: () => weightAlongSlope(3, 40), accuracy: 3, figure: 'friction-q-slope-skier', wrong: () => ({ 20.3: greatestFriction(0.9, reactionOnSlope(3, 40)), 22.5: reactionOnSlope(3, 40) }) },
-  { find: 'book is on a tray tilted at 25', figure: 'friction-q-slope-tray' },
+  { find: 'tile is on a tray tilted at 25', figure: 'friction-q-slope-tray' },
   { find: 'block of mass 4 kg is on the point of slipping down a rough slope at 38', key: () => reactionOnSlope(4, 38), accuracy: 3, figure: 'friction-q-slope-limiting', wrong: () => ({ 24.1: weightAlongSlope(4, 38), 39.2: weightOf(4) }) },
   { find: 'suitcase is at rest on a ramp at 18', figure: 'friction-q-slope-suitcase' },
   { find: 'light block stays at rest on a rough slope' },
