@@ -74,6 +74,14 @@ The topic's row in `topics.mjs` is fixed in phase 1 and is not edited by an auth
 - Plain words; "just" is banned; every formula fits 320px; axe-core passes in every state.
 - Gates: an independent clarity review (Fable) of every page, every HIGH and MEDIUM fixed; the maths accuracy gate (a separate tester recomputes every answer, wrong-answer message, hint, solution and mark scheme); `ux-designer` on a sample of pages at 320px and desktop, light and dark; **a diagram review** by someone other than the author of every figure against section 8. No agent checks its own work.
 
+### 7a. Book-wide conventions (settled 13 Dec 2026, after the batch 2 reviews)
+
+- **Accuracy line (every page uses this wording in its key box):** "Take g = 9.8 metres per second squared unless a question says otherwise. Every question that asks for a number says how accurately to give it. “Exactly” is used when the numbers in the question are exact and g is not needed. Any answer that uses g = 9.8 is asked to 3 significant figures, because g = 9.8 is itself rounded." Each page follows it.
+- **Letters:** R is a normal reaction; T a tension or thrust in a string or rod; W a weight (W_A, W_B when there are two bodies); P a driving or applied force; D a resistance to motion; F the resultant force in F = ma, and friction from the Friction topic on (where the resultant is written out in words or as "resultant"); μ the coefficient of friction. Unknown numbers use k, h, c, but never d beside dt.
+- **Tow-bars and couplings** are light rigid rods (they can push or pull); strings only pull.
+- **Arrow styles:** forces solid; velocity dashed; acceleration dotted with a double head (figure-lib `kind`). Page text says "dotted" for acceleration.
+- **Arrow lengths:** where one figure shows forces of different sizes, longer means bigger. An unknown force drawn at the neutral length must not look smaller than a force it beats: shorten the known opposing arrow instead.
+
 ## 8. Diagram standard
 
 Every mechanics page is built round figures, and a figure that is vague teaches the wrong habit. Every figure on a mechanics page is drawn by `src/book/mech/figure-lib.mjs` from its data, so the picture cannot disagree with the numbers, and meets all of these.
