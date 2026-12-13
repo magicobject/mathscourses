@@ -32,15 +32,21 @@ const NAMED_ENTITIES = {
   ouml: 'ö', uuml: 'ü', auml: 'ä', odblac: 'ő', ccedil: 'ç', aring: 'å', oslash: 'ø', times: '×', divide: '÷',
 };
 
+/** One character reference, decoded once (so "&amp;lt;" becomes "&lt;", never "<"). Unknown names fail the build. */
+function decodeReference(_whole, body) {
+  if (body[0] === '#') return String.fromCodePoint(body[1] === 'x' || body[1] === 'X' ? parseInt(body.slice(2), 16) : Number(body.slice(1)));
+  if (body === 'amp') return '&';
+  const decoded = NAMED_ENTITIES[body];
+  if (decoded === undefined) throw new Error(`feedback: a page title uses "&${body};", which feedbackTitleFor does not know: add it to NAMED_ENTITIES`);
+  return decoded;
+}
+
 /** The page's short title: the part of the <title> before the first " | ", as plain single-line text. */
 export function feedbackTitleFor(fullTitle) {
   return fullTitle
     .split(' | ')[0]
     .replace(/<[^>]*>/g, '')
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, decimal) => String.fromCodePoint(Number(decimal)))
-    .replace(/&([A-Za-z]+);/g, (whole, name) => (name === 'amp' ? whole : NAMED_ENTITIES[name] ?? whole))
-    .replaceAll('&amp;', '&')
+    .replace(/&(#x[0-9a-f]+|#\d+|[A-Za-z]+);/gi, decodeReference)
     .replace(/[\u0000-\u001F\u007F-\u009F؜‎‏‪-‮⁦-⁩]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -54,7 +60,6 @@ export function renderFeedback({ template, slug, fullTitle, base, buildId }) {
   if (!found) return '';
   const path = `/${slug}.html`;
   const title = feedbackTitleFor(fullTitle);
-  if (/&[#A-Za-z0-9]+;/.test(title)) throw new Error(`feedback: "${path}" has a title with an undecoded character reference: ${title}`);
   if (registry.has(path)) throw new Error(`feedback: "${path}" is built twice`);
   registry.set(path, { path, title, course: found.course });
   return template

@@ -52,6 +52,23 @@ test('previous and next wrap round, and the arrow keys follow them', async ({ pa
   await expect(page).toHaveURL(new RegExp(`/starters/${COUNT}\\.html$`));
 });
 
+test('the search box finds starters by any word in the title, hook or story, with other filters', async ({ page }) => {
+  await page.goto('/starters/');
+  const search = page.getByRole('searchbox', { name: 'Search' });
+  await search.fill('football');
+  const shown = page.locator('.st-card:visible');
+  expect(await shown.count()).toBeGreaterThanOrEqual(6);
+  await expect(page.locator('.st-card:visible', { hasText: 'Telstar' })).toHaveCount(1);
+  await search.fill('nightingale rose');
+  await expect(page.locator('.st-card:visible').first()).toContainText(/Nightingale/);
+  await search.fill('poincare'); // no accent typed still finds Poincaré
+  await expect(page.locator('.st-card:visible', { hasText: /Poincar/ }).first()).toBeVisible();
+  await search.fill('zzzqqq');
+  await expect(page.locator('.st-shown')).toHaveText('0 starters');
+  await search.fill('');
+  await expect(page.locator('.st-shown')).toHaveText(`${COUNT} starters`);
+});
+
 test('the random button goes to a different starter', async ({ page }) => {
   await page.goto('/starters/5.html');
   await page.getByRole('button', { name: 'Random starter' }).click();

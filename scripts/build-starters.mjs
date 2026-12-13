@@ -102,7 +102,7 @@ function renderStarterPage(starter) {
 
 function renderIndex() {
   const options = (record) => Object.entries(record).map(([id, label]) => `<option value="${id}">${label}</option>`).join('');
-  const cards = starters.map((starter) => `<li class="st-card" data-theme="${starter.theme}" data-topics="${starter.topics.join(' ')}" data-level="${starter.level}">
+  const cards = starters.map((starter) => `<li class="st-card" data-words="${searchWords(starter)}" data-theme="${starter.theme}" data-topics="${starter.topics.join(' ')}" data-level="${starter.level}">
         <a href="${starter.number}.html"><span class="st-num">${starter.number}</span> ${starter.title}</a>
         <p>${starter.hook}</p>
         <p class="st-chips">${chips(starter)}</p>
@@ -126,7 +126,8 @@ function renderIndex() {
     </div>
     ${renderControls(null)}
     <h2 id="st-all">Every starter</h2>
-    <form class="st-filters" aria-labelledby="st-all">
+    <form class="st-filters" aria-labelledby="st-all" role="search">
+      <label class="st-search">Search <input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="for example football, Nightingale, pi"></label>
       <label>Maths topic <select name="topic"><option value="">Any topic</option>${options(MATHS_TOPICS)}</select></label>
       <label>Theme <select name="theme"><option value="">Any theme</option>${options(THEMES)}</select></label>
       <label>Suits <select name="level"><option value="">Any class</option><option value="ks3">Key Stage 3</option><option value="gcse">GCSE</option><option value="alevel">A level</option></select></label>
@@ -150,12 +151,31 @@ function renderInteractive(name) {
         <p class="dw-buttons"><button type="button" class="btn dw-roll">Roll the dice</button> <button type="button" class="btn dw-play" aria-pressed="false" disabled>Play the waltz</button></p>
         <p class="dw-status" role="status"></p>
         <ol class="dw-bars"></ol>
-        <p class="dw-credit"><small>Music: the game's bars and table as transcribed by Justine Leon A. Uro (the mdg2abc project), shared under the Creative Commons licence CC BY 4.0, and changed into a form this page can play. Trills and slurs are left out.</small></p>
+        <p class="dw-credit"><small>Music: the game's bars and table as transcribed by Justine Leon A. Uro (the mdg2abc project), shared under the Creative Commons licence CC BY 4.0 (creativecommons.org/licenses/by/4.0), and changed into a form this page can play. Trills and slurs are left out.</small></p>
         <p class="dw-share" hidden><a class="dw-link" href="#">A link to this waltz</a>, to play it again or compare it with someone else's.</p>
       </section>`;
     default:
       throw new Error(`build-starters: no box for interactive "${name}"`);
   }
+}
+
+/**
+ * The words the front page's search box looks in: the title, hook, story and topic and theme names, as plain lower-case
+ * words with accents removed, each once. Kept in the card so the search needs no extra file and sends nothing.
+ */
+function searchWords(starter) {
+  const text = [starter.title, starter.hook, ...starter.story, ...starter.topics.map((topic) => MATHS_TOPICS[topic]), THEMES[starter.theme]].join(' ');
+  const plainText = text.replace(/<[^>]*>/g, ' ').replace(/&[#A-Za-z0-9]+;/g, (reference) => decodeForSearch(reference));
+  const words = plainText.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return [...new Set(words)].join(' ');
+}
+
+/** Enough decoding for search: accented letters become their base letter, anything else becomes a space. */
+function decodeForSearch(reference) {
+  const named = /^&([a-zA-Z])(acute|grave|circ|uml|tilde|cedil|ring|slash|dblac);$/.exec(reference);
+  if (named) return named[1];
+  const numeric = /^&#(\d+);$/.exec(reference);
+  return numeric ? String.fromCodePoint(Number(numeric[1])) : ' ';
 }
 
 const common = {

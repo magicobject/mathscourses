@@ -118,7 +118,9 @@ test('page titles are made single-line plain text (AC34)', () => {
   assert.equal(feedbackCourseFor('starters/index'), null);
   assert.equal(feedbackTitleFor('Poincar&eacute; and the baker: Maths Starter 123 | Maths Courses'), 'Poincaré and the baker: Maths Starter 123');
   assert.equal(feedbackTitleFor('Paul Erd&#337;s &amp;lt; x'), 'Paul Erdős &lt; x');
-  for (const entry of pageList.pages) assert.ok(!/&[#A-Za-z0-9]+;/.test(entry.title), `${entry.path}: no character reference in "${entry.title}"`);
+  assert.equal(feedbackTitleFor('A &#38;lt; B | x'), 'A &lt; B', 'decoded once, never twice');
+  assert.throws(() => feedbackTitleFor('A &nosuchname; B'), /does not know/);
+  for (const entry of pageList.pages.filter((page) => page.course === 'Lesson starters')) assert.ok(!/&[#A-Za-z0-9]+;/.test(entry.title), `${entry.path}: no character reference in "${entry.title}"`);
 });
 
 // ---------- the recipient is never in git, a page or a reply (AC18) ----------
