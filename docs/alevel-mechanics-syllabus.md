@@ -30,6 +30,7 @@ From the A-level Pure book (the ids exist in `src/book/alevel/topics.mjs`):
 - `differentiation-basics` and `definite-integrals` (Y1): calculus in kinematics at the level of Pure Year 1
 - `vectors-2d` (Y1): i, j and column vectors, magnitude and direction
 - `trig-identities` (Y1): for the path of a projectile (sec&sup2; or the double use of sin and cos)
+- `trig-reciprocal-inverse` (Y2): for sec&sup2; θ = 1 + tan&sup2; θ, used to find the launch angle for a target on the path of a projectile
 
 ## 4. The topics (16)
 
@@ -53,7 +54,7 @@ Strands: `me-models` (Units and models), `me-motion` (Motion), `me-forces` (Forc
 | `connected-resolved` | Connected particles on slopes and rough surfaces | 2 | forces | `connected-particles`, `friction` | Particles on a slope or a rough table joined to another over a pulley; connected-particle problems where forces must be resolved | R4, R6 |
 | `vectors-kinematics` | Kinematics with vectors | 2 | motion | `suvat`, `kinematics-calculus`, `al:vectors-2d` | The constant-acceleration formulae and calculus for motion in a plane with i, j or column vectors; position vector, velocity and acceleration vectors; speed and direction; acceleration vector gives the direction of the resultant force; dynamics in a plane (F = ma with vectors) | Q3, Q4, R5 |
 | `projectiles` | Projectiles | 2 | motion | `vertical-motion`, `vectors-kinematics`, `gcse:trigonometry` | Model a projectile as a particle with constant acceleration g; horizontal and vertical motion treated separately; time of flight, range, greatest height; speed and direction at a given time; the model's limits (air resistance, constant g) | Q5 |
-| `projectile-path` | The path of a projectile | 2 | motion | `projectiles`, `al:trig-identities`, `al:quadratics` | Eliminating time to get the equation of the path; deriving the time of flight, range and greatest height as formulae; finding the speed or angle of projection from a path | Q5 |
+| `projectile-path` | The path of a projectile | 2 | motion | `projectiles`, `al:trig-identities`, `al:trig-reciprocal-inverse`, `al:quadratics` | Eliminating time to get the equation of the path; deriving the time of flight, range and greatest height as formulae; finding the speed or angle of projection from a path | Q5 |
 | `moments` | Moments and rigid bodies | 2 | statics | `resolving-forces` | The moment of a force about a point; a rigid body in equilibrium (resultant force and resultant moment both zero); beams and rods, uniform and non-uniform, weight at the centre; laminas; ladders against a wall and non-parallel forces (where the board asks) | S1, P1 (moment) |
 
 Part 1 has 8 topics and Part 2 has 8. DfE items checked off: P1 (units, `units-modelling`; moment as a unit in `moments`); Q1 and Q2 (`kinematics-graphs`); Q3 (`suvat`, `vectors-kinematics`); Q4 (`kinematics-calculus`, `vectors-kinematics`); Q5 (`projectiles`, `projectile-path`); R1 (`forces-equilibrium`); R2 (`newton-second`, `inclined-planes`); R3 (`vertical-motion`, `newton-second`); R4 (`forces-equilibrium`, `connected-particles`, `resolving-forces`, `connected-resolved`); R5 (`resolving-forces`, `vectors-kinematics`); R6 (`friction`, `connected-resolved`); S1 (`moments`).

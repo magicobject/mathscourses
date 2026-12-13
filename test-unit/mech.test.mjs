@@ -43,7 +43,7 @@ test('the cross-book needs are exactly the ones the syllabus names, and every on
   const graph = buildGraph(TOPICS.map(asPlanned), { resolveExternal });
   const refs = [...new Set([...graph.values()].flatMap((t) => t.externalNeeds.map((e) => e.ref)))].sort();
   assert.deepEqual(refs, [
-    'al:definite-integrals', 'al:differentiation-basics', 'al:quadratics', 'al:straight-lines', 'al:trig-identities', 'al:vectors-2d',
+    'al:definite-integrals', 'al:differentiation-basics', 'al:quadratics', 'al:straight-lines', 'al:trig-identities', 'al:trig-reciprocal-inverse', 'al:vectors-2d',
     'gcse:compound-measures', 'gcse:simultaneous-equations', 'gcse:trigonometry',
   ]);
   assert.equal(graph.get('units-modelling').layer, 0);
