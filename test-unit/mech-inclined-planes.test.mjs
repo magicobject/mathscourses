@@ -78,7 +78,7 @@ const EXPECTED = [
   { find: 'weight 50 N is on a smooth slope', key: degreesOf(Math.asin(15 / 50)), places: 1 },
   { find: 'mass 16 kg is on a smooth slope at 20', key: weightOf(16) * cosD(20) },
   { find: 'mass 15 kg is held at rest on a smooth slope at 40', key: weightOf(15) * sinD(40) },
-  { find: 'mass 2 kg is held at rest on a smooth slope at 65', key: weightOf(2) * sinD(65) },
+  { find: 'mass 2.4 kg is held at rest on a smooth slope at 55', key: weightOf(2.4) * sinD(55) },
   { find: 'mass 3.2 kg is held at rest on a smooth slope at 28', key: weightOf(3.2) * cosD(28) },
   { find: 'force of 24.5 N acts up the line of greatest slope', key: 24.5 / (G * sinD(40)) },
   { find: 'released from rest on a smooth slope at 55', key: downSlopeAcceleration(55) },
