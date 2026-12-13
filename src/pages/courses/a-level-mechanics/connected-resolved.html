@@ -1,0 +1,794 @@
+<main class="book strand-me-forces" data-calc="scientific" data-book-page="topic" data-topic="connected-resolved">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Forces and Newton&rsquo;s laws &middot; Part 2</span>
+      <h1>Connected particles on slopes and rough surfaces</h1>
+      <p class="lead">A crate is hauled up a ramp by a rope that runs over a pulley to a weight hanging at the top. A box on a rough table is dragged along by a falling bucket. In both, two particles are joined by a string, and there is also a slope, or friction, or both. This page puts together three things you have met separately: one equation for each particle, the part of a weight that acts along a slope, and the friction on a rough surface. You will find the acceleration and the tension, decide which way the particles move, and follow them after the hanging particle reaches the floor.</p>
+      <p class="where-use"><b>Where you will use this:</b> in exam questions that join a pulley to a slope or to a rough surface. They are common, and they use everything earlier in the forces strand.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Connected particles on slopes and rough surfaces</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on Connected particles and pulleys in this course, for one equation for each particle and the tension in the string. It builds on Smooth inclined planes, for the part of a weight along a slope and the part into it, and on Friction, for {m:F <= mu R}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-a-smooth-slope-and-a-hanging-particle">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> It is part of the Department for Education content for A-level Mathematics: connected particles, including a particle on a slope or on a rough surface joined to another over a pulley. The boards follow that content, but the wording and the marks differ, so check your own board&rsquo;s specification for the details.</p>
+    <p><b>The letters on this page.</b> {m:A} is the particle on the slope or the table. {m:B} is the particle that hangs. {m:T} is the tension in the string. {m:R} is the normal reaction of the slope or the table on {m:A}. {m:F} is the friction on {m:A}, and it is never the resultant force: the resultant is written out in words, or as mass times acceleration. {m:mu} is the coefficient of friction, {m:theta} is the angle of the slope and {m:a} is the acceleration. {m:W_A} and {m:W_B} are the weights, {m:m_A} and {m:m_B} the masses, and {m:v} a speed. In a few questions the mass of {m:B} is an unknown {m:M} kilograms.</p>
+    <p><b>Which way is positive?</b> Before you write an equation, say which direction is positive for each particle. Take the direction that particle moves in. If {m:A} moves up the slope, up the slope is positive for {m:A} and down is positive for {m:B}. If {m:A} moves down the slope, take down the slope for {m:A} and up for {m:B}. A negative answer means you chose the wrong way.</p>
+    <p><b>Accuracy and units.</b> Take {m:g=9.8} metres per second squared unless a question says otherwise. Every question that asks for a number says how accurately to give it. &ldquo;Exactly&rdquo; is used when the numbers in the question are exact and {m:g} is not needed. Any answer that uses {m:g=9.8} is asked to 3 significant figures, because {m:g=9.8} is itself rounded. In a worked step a number may be shown to 4 significant figures, but the next step uses the unrounded value from the calculator, so round only your final answer. Forces are in newtons, masses in kilograms and accelerations in metres per second squared. The coefficient of friction has no units. Type the number only, with no units.</p>
+    <p><b>Reading the figures.</b> The first picture of a problem shows both particles, the string, the pulley and the angle. The forces on {m:A} are drawn in a second picture, because there are too many to fit on the first. A force arrow starts on its particle. A dashed arrow is a velocity and a dotted arrow with a double head is an acceleration; neither is a force. A force whose size is the thing to find, such as {m:T} or {m:F}, is drawn at one neutral length, so its length does not show its size. On a slope the normal reaction {m:R} is drawn shorter than the weight {m:W}, because {m:R} is {m:W} times the cosine of the angle.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="43.8" data-mode="value">
+      <p class="qtext">A block of mass 8 kg is on a smooth slope at 34&deg; to the horizontal. Find the component of its weight down the slope, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The part of the weight along the slope is {m:mg sin theta}, where {m:theta} is the angle of the slope.</li><li>{m:8*9.8*sin(34deg)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="65">That is {m:8*9.8*cos(34deg)}, the part of the weight into the slope. The part along the slope uses sine.</li>
+        <li data-if="44.7">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+      </ul>
+      <div class="solution"><p>{m:mg sin theta=8*9.8*sin(34deg)~=43.84}. The component down the slope is 43.8 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="27.4" data-mode="value">
+      <p class="qtext">A box of mass 14 kg is on a rough horizontal floor. The coefficient of friction is 0.2. Find the greatest friction the floor can give, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The greatest friction is {m:mu R}. Find {m:R} first: the weight and the normal reaction balance on a level floor.</li><li>{m:R=14*9.8=137.2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.8">That is {m:0.2*14}. The normal reaction is the weight, {m:14*9.8}, not the mass.</li>
+        <li data-if="686">That is {m:frac(137.2, 0.2)}. The greatest friction is {m:mu} multiplied by {m:R}, not divided.</li>
+      </ul>
+      <div class="solution"><p>{m:R=14*9.8=137.2} and {m:F=mu R=0.2*137.2=27.44}. The greatest friction is 27.4 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.94" data-mode="value">
+      <p class="qtext">Particle A, of mass 7 kg, rests on a smooth horizontal table. A light inextensible string joins A to particle B, of mass 3 kg, over a smooth pulley at the edge of the table. B hangs vertically. The system is released from rest. Find the acceleration of A, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>For A, only the tension acts along the table. For B, the weight acts down and the tension acts up.</li><li>Write {m:T=7a} and {m:3*9.8-T=3a}, then add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.8">That is {m:g}, the acceleration of a body falling freely. Here the string also has to pull A along, so the acceleration is less.</li>
+        <li data-if="4.2">That is {m:frac(3*9.8, 7)}. The tension pulls B back, and the whole mass {m:7+3} has to be accelerated, so divide by 10.</li>
+      </ul>
+      <div class="solution"><p>For A: {m:T=7a}. For B: {m:29.4-T=3a}. Adding gives {m:29.4=10a}, so {m:a=2.94}. The acceleration is 2.94 metres per second squared.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.8" data-mode="value">
+      <p class="qtext">Particles A and B are joined by a string, with {m:T-11=2a} for A and {m:15-T=3a} for B. Find {m:a}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add the two equations to remove {m:T}.</li><li>{m:T-11+15-T=2a+3a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:15-11}. The right-hand side is also added: {m:2a+3a=5a}, so divide by 5.</li>
+        <li data-if="5.2">That is {m:frac(11+15, 5)}. Adding the equations gives {m:15-11}, because the {m:T} terms cancel with the signs they have.</li>
+      </ul>
+      <div class="solution"><p>{m:(T-11)+(15-T)=2a+3a}, so {m:4=5a} and {m:a=frac(4, 5)=0.8}.</p></div>
+    </div>
+    <div class="q" data-answers="49.3" data-mode="value">
+      <p class="qtext">A block of mass 6 kg is on a smooth slope at 33&deg; to the horizontal. Find the normal reaction of the slope on the block, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Across the slope the forces balance. The part of the weight into the slope is {m:mg cos theta}.</li><li>{m:6*9.8*cos(33deg)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32">That is {m:6*9.8*sin(33deg)}, the part of the weight along the slope. The part into the slope uses cosine.</li>
+        <li data-if="58.8">That is the weight, {m:6*9.8}. On a slope the normal reaction is smaller than the weight.</li>
+      </ul>
+      <div class="solution"><p>{m:R=mg cos theta=6*9.8*cos(33deg)~=49.31}. The normal reaction is 49.3 N to 3 significant figures.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. A smooth slope and a hanging particle</h2>
+    <p><b>An example first.</b> A box, A, sits on a smooth slope. A light inextensible string runs from A, parallel to the slope, up to a smooth pulley fixed at the top, and then down to a second box, B, that hangs beside the slope. (Light means the string has no mass. Inextensible means it does not stretch. A smooth pulley has no friction, so the tension is the same on both sides of it.) Release the boxes. Which way do they go? It depends on a contest between two forces along the slope: the weight of B, which pulls A up the slope, and the part of the weight of A that pulls it down the slope. You met both of these separately. Here they act together.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a particle on a smooth slope, joined over a pulley to a hanging particle</p>
+      <ul class="tick">
+        <li>For {m:A}, along the slope: the tension {m:T} acts up the slope, and the part of the weight, {m:m_A g sin theta}, acts down it. Across the slope the normal reaction {m:R} balances the part {m:m_A g cos theta}, so neither appears in the equation along the slope.</li>
+        <li>For {m:B}: the weight {m:m_B g} acts down and the tension {m:T} acts up.</li>
+        <li>The tension is the same at both ends, because the string is light and the pulley is smooth. {m:A} and {m:B} have the same size of acceleration {m:a}, because the string is inextensible and stays taut.</li>
+        <li><b>Which way do they move?</b> Compare {m:m_B g} with {m:m_A g sin theta}. If {m:m_B g} is larger, {m:B} goes down and {m:A} goes up the slope. If {m:m_A g sin theta} is larger, {m:A} goes down the slope and {m:B} goes up. If they are equal, nothing moves.</li>
+        <li>Take the direction each particle moves as positive. When {m:A} goes up: {m:T-m_A g sin theta=m_A a} for {m:A}, and {m:m_B g-T=m_B a} for {m:B}. Adding the two equations removes {m:T}: {m:m_B g-m_A g sin theta=(m_A+m_B)a}.</li>
+      </ul>
+    </div>
+    <p><b>Why adding works.</b> The string pulls {m:A} one way with {m:T} and pulls {m:B} the other way with {m:T}, so the two tensions cancel when the equations are added. This is the same as treating {m:A} and {m:B} as one system, as on Connected particles and pulleys. The tension is found afterwards, from either equation.</p>
+    <div class="worked">
+      <h3>Worked example: B pulls A up the slope</h3>
+      <p>Particle A, of mass 10 kg, is on a smooth slope at 24&deg; to the horizontal. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 7 kg, which hangs vertically. The system is released from rest. Find the acceleration and the tension in the string.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s1-w1-system}<figcaption>The two particles, the string over the pulley at the top of the slope, and the angle of the slope.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-resolved-s1-w1-a}<figcaption>The forces on A: the weight, the normal reaction, which is shorter than the weight because it is the weight times the cosine of the angle, and the tension up the slope. The acceleration is dotted.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-resolved-s1-w1-b}<figcaption>The forces on B: the weight, which is longer than the tension, because B accelerates downwards.</figcaption></figure>
+      <ol class="steps"><li>The weight of B is {m:7*9.8=68.6} newtons. The part of the weight of A down the slope is {m:10*9.8*sin(24deg)~=39.86} newtons.</li><li>{m:68.6} is larger than {m:39.86}, so B goes down and A goes up the slope. Take up the slope as positive for A, and down as positive for B.</li><li>For A: {m:T-39.86=10a}. For B: {m:68.6-T=7a}.</li><li>Add the two equations: {m:68.6-39.86=17a}, so {m:a=frac(28.74, 17)~=1.691}.</li><li>From the equation for B: {m:T=68.6-7a=68.6-7*1.691~=56.77}.</li></ol>
+      <p>The acceleration is 1.69 metres per second squared and the tension is 56.8 newtons. The tension is less than the weight of B, 68.6 N, because B is accelerating downwards. Check with the equation for A: {m:56.77-39.86=16.91}, and {m:10*1.691~=16.91}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: A slides down the slope</h3>
+      <p>Particle A, of mass 8 kg, is on a smooth slope at 50&deg; to the horizontal. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 3 kg, which hangs vertically. The system is released from rest. Find the acceleration and the tension in the string.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s1-w2-system}<figcaption>A on the steep slope and the light particle B hanging.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-resolved-s1-w2-a}<figcaption>The forces on A. This time the acceleration is down the slope, so the tension is not the larger force along the slope.</figcaption></figure>
+      <ol class="steps"><li>The weight of B is {m:3*9.8=29.4} newtons. The part of the weight of A down the slope is {m:8*9.8*sin(50deg)~=60.06} newtons.</li><li>{m:60.06} is larger than {m:29.4}, so A goes down the slope and B goes up. Take down the slope as positive for A, and up as positive for B.</li><li>For A: {m:60.06-T=8a}. For B: {m:T-29.4=3a}.</li><li>Add: {m:60.06-29.4=11a}, so {m:a=frac(30.66, 11)~=2.787}.</li><li>From the equation for B: {m:T=29.4+3a=29.4+3*2.787~=37.76}.</li></ol>
+      <p>The acceleration is 2.79 metres per second squared and the tension is 37.8 newtons. This time the tension is more than the weight of B, 29.4 N, because B accelerates upwards. Check with the equation for A: {m:60.06-37.76=22.3}, and {m:8*2.787~=22.3}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 20 kg, is on a smooth slope at an angle {m:theta}, where {m:sin theta=0.6}. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top to particle B, of mass 5 kg, which hangs vertically. The system is released from rest. Find the acceleration and the tension.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s1-f1-system}</figure>
+      <ol class="steps"><li>The part of the weight of A down the slope is {m:20*9.8*0.6=} <span class="blank" data-answers="117.6">___</span> newtons. The weight of B is {m:5*9.8=} <span class="blank" data-answers="49">___</span> newtons.</li><li>The part of the weight of A is larger, so A goes down the slope and B goes up. For A, with down the slope positive: {m:117.6-T=20a}. For B, with up positive: {m:T-49=5a}.</li><li>Adding gives {m:68.6=25a}, so {m:a=} <span class="blank" data-answers="2.744">___</span> metres per second squared.</li><li>From the equation for B, the tension is {m:T=49+5a=} <span class="blank" data-answers="62.72">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(68.6, 25)=2.744} and {m:T=49+5*2.744=62.72}. Check with A: {m:117.6-62.72=54.88}, and {m:20*2.744=54.88}.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 5 kg, is on a smooth slope at an angle {m:theta}, where {m:sin theta=0.8}. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top to particle B, of mass 15 kg, which hangs vertically. The system is released from rest. Find the acceleration and the tension.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s1-f2-system}</figure>
+      <ol class="steps"><li>The part of the weight of A down the slope is {m:5*9.8*0.8=} <span class="blank" data-answers="39.2">___</span> newtons. The weight of B is {m:15*9.8=} <span class="blank" data-answers="147">___</span> newtons.</li><li>The weight of B is larger, so B goes down and A goes up the slope. For A, with up the slope positive: {m:T-39.2=5a}. For B, with down positive: {m:147-T=15a}.</li><li>Adding gives {m:107.8=20a}, so {m:a=} <span class="blank" data-answers="5.39">___</span> metres per second squared.</li><li>From the equation for B, the tension is {m:T=147-15a=} <span class="blank" data-answers="66.15">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(107.8, 20)=5.39} and {m:T=147-15*5.39=66.15}. Check with A: {m:66.15-39.2=26.95}, and {m:5*5.39=26.95}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a smooth slope and a hanging particle</h2>
+    <div class="q" data-answers="2.42" data-mode="value">
+      <p class="qtext">Particle A, of mass 12 kg, is on a smooth slope at 44&deg; to the horizontal. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 15 kg, which hangs vertically. The system is released from rest. Find the acceleration of A, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s1-q1-system}</figure>
+      <ol class="ladder"><li>Compare the weight of B with the part of the weight of A down the slope, to decide which way A moves.</li><li>For A: {m:T-12*9.8*sin(44deg)=12a}. For B: {m:15*9.8-T=15a}. Add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.44">That is {m:frac(15*9.8, 27)}. The part of the weight of A down the slope also acts along the string and takes away from the pull of B.</li>
+        <li data-if="2.31">That uses {m:12*9.8*cos(44deg)}. The part of the weight along the slope uses sine; cosine gives the part into the slope.</li>
+      </ul>
+      <div class="solution"><p>The part of the weight of A down the slope is {m:12*9.8*sin(44deg)~=81.69}, and the weight of B is {m:147}, so B goes down. {m:T-81.69=12a} and {m:147-T=15a}. Adding gives {m:65.31=27a}, so {m:a~=2.419}. The acceleration is 2.42 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="20.5" data-mode="value">
+      <p class="qtext">Particle A, of mass 3 kg, is on a smooth slope at 48&deg; to the horizontal. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 2 kg, which hangs vertically. The system is released from rest. Find the tension in the string, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s1-q2-system}</figure>
+      <ol class="ladder"><li>First find which way A moves: compare {m:2*9.8} with {m:3*9.8*sin(48deg)}.</li><li>If A goes down the slope, B goes up, so for B the tension is larger than its weight.</li></ol>
+      <ul class="wrong">
+        <li data-if="19.6">That is the weight of B, {m:2*9.8}. B is accelerating, so the tension is not equal to its weight.</li>
+        <li data-if="18.7">That treats B as going down, {m:T=2(9.8-a)}. A goes down the slope here, because its weight component is larger than the weight of B, so B goes up and {m:T=2(9.8+a)}.</li>
+      </ul>
+      <div class="solution"><p>The part of the weight of A down the slope is {m:3*9.8*sin(48deg)~=21.85}, which is more than the weight of B, {m:19.6}, so A goes down and B goes up. {m:21.85-T=3a} and {m:T-19.6=2a}. Adding gives {m:2.248=5a}, so {m:a~=0.4497}. Then {m:T=19.6+2*0.4497~=20.5}. The tension is 20.5 newtons.</p></div>
+    </div>
+    <div class="q" data-answers="2.97" data-mode="value">
+      <p class="qtext">Particle A, of mass 5.5 kg, is on a smooth slope at 18&deg; to the horizontal. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 6 kg, which hangs vertically. The system is released from rest with B at a height of 1.2 m above the floor. Find the speed of B as it reaches the floor, in metres per second, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s1-q3-system}</figure>
+      <ol class="ladder"><li>Find the acceleration first, then use {m:v^2=u^2+2as} with {m:u=0}.</li><li>For A: {m:T-5.5*9.8*sin(18deg)=5.5a}. For B: {m:6*9.8-T=6a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.85">That is {m:sqrt(2*9.8*1.2)}, the speed of a body that falls freely. B is held back by the string, so the acceleration is less than {m:g}.</li>
+        <li data-if="3.5">That leaves out the part of the weight of A down the slope. It also pulls on the string, so the acceleration is smaller.</li>
+      </ul>
+      <div class="solution"><p>{m:5.5*9.8*sin(18deg)~=16.66} is less than {m:58.8}, so B goes down. Adding the equations gives {m:58.8-16.66=11.5a}, so {m:a~=3.665}. Then {m:v^2=0+2*3.665*1.2~=8.795}, so {m:v~=2.966}. The speed is 2.97 metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Particle A is on a smooth slope at an angle {m:theta} to the horizontal. A light inextensible string joins it, parallel to the slope, over a smooth pulley at the top to a hanging particle B. They are released from rest. Which condition makes A move up the slope?</p>
+      <ul class="options">
+        <li data-correct>The weight of B is greater than the part of the weight of A that acts down the slope</li>
+        <li data-why="The part of the weight of A down the slope is less than its whole weight, because it is the weight times sin theta. So B can be lighter than A and still pull A up the slope.">The mass of B is greater than the mass of A</li>
+        <li data-why="The normal reaction acts at right angles to the slope. It does not act along the slope, so it is not what the string pulls against.">The weight of B is greater than the normal reaction of the slope on A</li>
+      </ul>
+      <ol class="ladder"><li>The string pulls A along the slope. What else acts on A along the slope?</li><li>Only the part of the weight along the slope acts along it. The normal reaction acts across it.</li></ol>
+      <div class="solution"><p>Along the slope, the tension pulls A up and the part of the weight, {m:m_A g sin theta}, pulls it down. If the weight of B is bigger than that, A goes up.</p></div>
+    </div>
+    <div class="q" data-answers="1.78" data-mode="value">
+      <p class="qtext">Particle A, of mass 13 kg, is on a smooth slope at an angle {m:theta} to the horizontal, where {m:sin theta=frac(5, 13)}. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top to particle B, of mass 9 kg, which hangs vertically. The system is released from rest. Find the acceleration of A, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s1-q5-system}</figure>
+      <ol class="ladder"><li>The part of the weight of A down the slope is {m:13*9.8*sin theta}, and {m:sin theta=frac(5, 13)}, so the 13 cancels.</li><li>Compare it with the weight of B, {m:9*9.8}, then add the two equations.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.01">That is {m:frac(9*9.8, 22)}. The part of the weight of A down the slope is not zero, and it takes away from the pull of B.</li>
+        <li data-if="-1.34">That uses {m:cos theta} for the part along the slope. The part along the slope uses {m:sin theta}, which is {m:frac(5, 13)}.</li>
+      </ul>
+      <div class="solution"><p>{m:13*9.8*frac(5, 13)=49} and {m:9*9.8=88.2}, so B goes down. {m:T-49=13a} and {m:88.2-T=9a}. Adding gives {m:39.2=22a}, so {m:a~=1.782}. The acceleration is 1.78 metres per second squared.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. A rough table and a hanging particle</h2>
+    <p><b>An example first.</b> On Connected particles and pulleys the table was smooth, so the only force along it on A was the tension. Now make the table rough, with coefficient of friction {m:mu}. A rough surface gives a friction along the table, against the motion, so on A it points away from the pulley. (Rough means the surface gives friction, up to a greatest value.) Friction is only as large as it needs to be, so before you write an equation, check whether A moves at all.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a particle on a rough horizontal table, joined over a pulley to a hanging particle</p>
+      <ul class="tick">
+        <li>The only vertical forces on {m:A} are its weight and the normal reaction, so {m:R=m_A g}. The greatest friction is {m:mu R=mu m_A g}.</li>
+        <li><b>Does {m:A} move?</b> Compare the weight of {m:B}, {m:m_B g}, with the greatest friction {m:mu m_A g}. If {m:m_B g <= mu m_A g}, the friction can hold {m:A}. Nothing moves, so {m:a=0}, the tension is {m:T=m_B g}, and the friction is {m:F=T=m_B g}. It is not {m:mu R}, which is only the greatest it could be.</li>
+        <li>If {m:m_B g > mu m_A g}, {m:A} slides towards the pulley and the friction has its greatest value, {m:F=mu m_A g}, acting away from the pulley.</li>
+        <li>Taking the way each particle moves as positive: {m:T-mu m_A g=m_A a} for {m:A}, and {m:m_B g-T=m_B a} for {m:B}. Adding: {m:m_B g-mu m_A g=(m_A+m_B)a}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: A slides along the rough table</h3>
+      <p>Particle A, of mass 11 kg, rests on a rough horizontal table. The coefficient of friction between A and the table is 0.18. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 7 kg, which hangs vertically. The system is released from rest. Find the acceleration and the tension in the string.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s2-w1-system}<figcaption>A on the rough table and B hanging. The friction F on A points away from the pulley. The weight and the normal reaction of A are drawn equal, because they cancel.</figcaption></figure>
+      <ol class="steps"><li>The vertical forces on A balance, so {m:R=11*9.8=107.8}. The greatest friction is {m:mu R=0.18*107.8=19.4}. The weight of B is {m:7*9.8=68.6}.</li><li>{m:68.6} is larger than {m:19.4}, so A moves, and the friction has its greatest value, {m:F=19.4}, away from the pulley. Take towards the pulley as positive for A, and down for B.</li><li>For A: {m:T-19.4=11a}. For B: {m:68.6-T=7a}.</li><li>Add: {m:68.6-19.4=18a}, so {m:a=frac(49.2, 18)~=2.733}.</li><li>From the equation for B: {m:T=68.6-7*2.733~=49.47}.</li></ol>
+      <p>The acceleration is 2.73 metres per second squared and the tension is 49.5 newtons. Check with the equation for A: {m:49.47-19.4=30.06}, and {m:11*2.733~=30.06}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: does A move at all?</h3>
+      <p>Particle A, of mass 14 kg, rests on a rough horizontal table. The coefficient of friction between A and the table is 0.28. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 3 kg, which hangs vertically. The system is released from rest. Find the tension in the string and the friction on A.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s2-w2-system}<figcaption>A on the rough table and B hanging. No acceleration arrows are drawn, because the particles do not move.</figcaption></figure>
+      <ol class="steps"><li>The vertical forces on A balance, so {m:R=14*9.8=137.2}. The greatest friction is {m:mu R=0.28*137.2=38.42}.</li><li>The weight of B is {m:3*9.8=29.4}. This is less than {m:38.42}, so the friction can hold A, and nothing moves.</li><li>B is at rest, so the tension equals its weight: {m:T=29.4}.</li><li>A is at rest, so the friction balances the tension: {m:F=T=29.4}.</li></ol>
+      <p>The tension is 29.4 N and the friction on A is 29.4 N, not 38.42 N. The friction is only as large as it needs to be.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 15 kg, rests on a rough horizontal table, with coefficient of friction 0.2. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 5 kg, which hangs vertically. The system is released from rest. Find the acceleration and the tension.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s2-f1-system}</figure>
+      <ol class="steps"><li>The vertical forces on A balance, so {m:R=15*9.8=} <span class="blank" data-answers="147">___</span> newtons.</li><li>The greatest friction is {m:mu R=0.2*147=} <span class="blank" data-answers="29.4">___</span> newtons. The weight of B is {m:5*9.8=49}, which is larger, so A moves and {m:F=29.4}.</li><li>For A, towards the pulley: {m:T-29.4=15a}. For B, down: {m:49-T=5a}. Adding gives {m:19.6=20a}, so {m:a=} <span class="blank" data-answers="0.98">___</span> metres per second squared.</li><li>From the equation for A, the tension is {m:T=15a+29.4=} <span class="blank" data-answers="44.1">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(19.6, 20)=0.98} and {m:T=15*0.98+29.4=44.1}. Check with B: {m:49-44.1=4.9}, and {m:5*0.98=4.9}.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 12 kg, rests on a rough horizontal table, with coefficient of friction 0.55. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 6 kg, which hangs vertically. The system is released from rest. Find the friction on A.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s2-f2-system}</figure>
+      <ol class="steps"><li>The vertical forces on A balance, so {m:R=12*9.8=} <span class="blank" data-answers="117.6">___</span> newtons.</li><li>The greatest friction is {m:mu R=0.55*117.6=} <span class="blank" data-answers="64.68">___</span> newtons.</li><li>The weight of B is {m:6*9.8=58.8}, which is less than the greatest friction, so A <span class="blank" data-answers="stays">___</span> at rest (type stays or moves).</li><li>A is at rest, so the friction equals the tension, which equals the weight of B. The friction is <span class="blank" data-answers="58.8">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:12*9.8=117.6} and {m:0.55*117.6=64.68}. The weight of B, 58.8 N, is less than 64.68 N, so A stays at rest and the friction is 58.8 N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a rough table and a hanging particle</h2>
+    <div class="q" data-answers="2.40" data-mode="value">
+      <p class="qtext">Particle A, of mass 13 kg, rests on a rough horizontal table, with coefficient of friction 0.22. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 8 kg, which hangs vertically. The system is released from rest. Find the acceleration of A, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s2-q1-system}</figure>
+      <ol class="ladder"><li>Find {m:R} for A first, then the friction {m:mu R}. Check that the weight of B is larger, so A moves.</li><li>For A: {m:T-F=13a}. For B: {m:8*9.8-T=8a}. Add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.73">That is {m:frac(8*9.8, 21)}. The friction on A acts against the motion, so it takes away from the pull of B.</li>
+        <li data-if="2.91">That finds the friction from the weight of B, {m:0.22*8*9.8}. The friction acts on A, so it uses the normal reaction of A, {m:13*9.8}.</li>
+      </ul>
+      <div class="solution"><p>{m:R=13*9.8=127.4} and {m:F=0.22*127.4=28.03}. This is less than {m:78.4}, so A moves. {m:T-28.03=13a} and {m:78.4-T=8a}. Adding gives {m:50.37=21a}, so {m:a~=2.399}. The acceleration is 2.40 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="29.0" data-mode="value">
+      <p class="qtext">Particle A, of mass 6.5 kg, rests on a rough horizontal table, with coefficient of friction 0.3. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 3.5 kg, which hangs vertically. The system is released from rest. Find the tension in the string, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s2-q2-system}</figure>
+      <ol class="ladder"><li>Check the weight of B against the greatest friction first. Then write one equation for A and one for B.</li><li>For B: {m:T=3.5*9.8-3.5a}. For A: {m:T=6.5a+F}.</li></ol>
+      <ul class="wrong">
+        <li data-if="34.3">That is the weight of B. B is accelerating downwards, so the tension is less than its weight.</li>
+        <li data-if="19.1">That is the friction, {m:0.3*6.5*9.8}. The tension also has to accelerate A, so it is larger than the friction.</li>
+      </ul>
+      <div class="solution"><p>{m:R=6.5*9.8=63.7} and {m:F=0.3*63.7=19.11}, less than {m:34.3}, so A moves. {m:T-19.11=6.5a} and {m:34.3-T=3.5a}. Adding gives {m:15.19=10a}, so {m:a=1.519}. Then {m:T=34.3-3.5*1.519~=28.98}. The tension is 29.0 newtons.</p></div>
+    </div>
+    <div class="q" data-answers="24.5" data-mode="value">
+      <p class="qtext">Particle A, of mass 10 kg, rests on a rough horizontal table, with coefficient of friction 0.5. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 2.5 kg, which hangs vertically. The system is released from rest. Find the friction on A, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s2-q3-system}</figure>
+      <ol class="ladder"><li>Find the greatest friction, {m:mu R}, and compare it with the weight of B. Does A move?</li><li>If A does not move, the friction balances the tension.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">That is the greatest friction, {m:mu R=0.5*10*9.8}. A does not slide, so the friction is only as large as it needs to be.</li>
+      </ul>
+      <div class="solution"><p>The greatest friction is {m:0.5*10*9.8=49}. The weight of B is {m:2.5*9.8=24.5}, which is less, so nothing moves. The tension is {m:T=24.5} and the friction balances it: {m:F=24.5}. The friction is 24.5 N.</p></div>
+    </div>
+    <div class="q" data-answers="2.27" data-mode="value">
+      <p class="qtext">Particle A, of mass 7.5 kg, rests on a rough horizontal table, with coefficient of friction 0.12. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 5 kg, which hangs vertically. The system is released from rest with B at a height of 0.8 m above the floor. Find the speed of B as it reaches the floor, in metres per second, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s2-q4-system}</figure>
+      <ol class="ladder"><li>Find the acceleration of the particles first, with the friction on A.</li><li>Then use {m:v^2=u^2+2as} with {m:u=0} and {m:s=0.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That leaves out the friction. The friction on A takes away from the pull of B, so the acceleration is smaller.</li>
+        <li data-if="3.21">That is the acceleration. The speed comes from {m:v^2=u^2+2as}, with the distance 0.8 m.</li>
+      </ul>
+      <div class="solution"><p>{m:R=7.5*9.8=73.5} and {m:F=0.12*73.5=8.82}. Adding the equations gives {m:49-8.82=12.5a}, so {m:a~=3.214}. Then {m:v^2=0+2*3.214*0.8~=5.143}, so {m:v~=2.268}. The speed is 2.27 metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Particle A slides along a rough table towards the pulley. A light inextensible string joins it to a hanging particle B. The tension is {m:T}, the friction on A is {m:F} and the mass of A is {m:m_A}. Take towards the pulley as positive. Which statement gives the equation of motion of A?</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s2-q5-system}</figure>
+      <ul class="options">
+        <li data-correct>The tension minus the friction equals the mass of A times its acceleration</li>
+        <li data-why="The friction acts away from the pulley, against the motion, so it is negative when towards the pulley is positive. It is subtracted, not added.">The tension plus the friction equals the mass of A times its acceleration</li>
+        <li data-why="The tension is the larger force along the table, because A is accelerating towards the pulley. This equation would give a negative acceleration.">The friction minus the tension equals the mass of A times its acceleration</li>
+      </ul>
+      <ol class="ladder"><li>Which forces act along the table on A? Which way does each point?</li><li>The tension points towards the pulley. The friction points the other way.</li></ol>
+      <div class="solution"><p>The resultant towards the pulley is the tension, which points that way, minus the friction, which points the other way. So {m:T-F=m_A a}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. A rough slope and a hanging particle</h2>
+    <p><b>An example first.</b> Now put friction on the slope. A is on a rough slope, with coefficient of friction {m:mu}, joined over a pulley at the top to B. Two things change from the smooth slope. The normal reaction {m:R} now matters, because the friction is {m:mu R}, and {m:R} on a slope is the part of the weight into the slope, {m:m_A g cos theta}. And the friction acts along the slope against the way A moves, or would move, so its direction depends on which way A goes.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a particle on a rough slope, joined over a pulley to a hanging particle</p>
+      <ul class="tick">
+        <li>Across the slope the forces balance, so {m:R=m_A g cos theta}. The greatest friction is {m:mu R=mu m_A g cos theta}.</li>
+        <li><b>Which way does {m:A} move?</b> {m:A} goes up the slope if {m:m_B g > m_A g sin theta + mu m_A g cos theta}. {m:A} goes down the slope if {m:m_A g sin theta > m_B g + mu m_A g cos theta}. Otherwise it stays at rest.</li>
+        <li><b>{m:A} moving up:</b> the friction {m:F=mu R} acts down the slope. {m:T-m_A g sin theta-mu m_A g cos theta=m_A a} for {m:A}, and {m:m_B g-T=m_B a} for {m:B}.</li>
+        <li><b>{m:A} moving down:</b> the friction acts up the slope. {m:m_A g sin theta-mu m_A g cos theta-T=m_A a} for {m:A}, and {m:T-m_B g=m_B a} for {m:B}.</li>
+        <li><b>{m:A} at rest:</b> the friction is whatever balances the other forces along the slope, up or down, and it is no more than {m:mu R}. It is not {m:mu R}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: A is pulled up the rough slope</h3>
+      <p>Particle A, of mass 12 kg, is on a rough slope at 26&deg; to the horizontal. The coefficient of friction between A and the slope is 0.3. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 10 kg, which hangs vertically. The system is released from rest. Find the acceleration and the tension in the string.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s3-w1-system}<figcaption>A on the rough slope and B hanging.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-resolved-s3-w1-a}<figcaption>The forces on A. A moves up the slope, so the friction F points down the slope. The normal reaction is shorter than the weight.</figcaption></figure>
+      <ol class="steps"><li>Across the slope: {m:R=12*9.8*cos(26deg)~=105.7}. The greatest friction is {m:mu R=0.3*105.7~=31.71}. The part of the weight of A down the slope is {m:12*9.8*sin(26deg)~=51.55}.</li><li>The weight of B is {m:10*9.8=98}. This is larger than {m:51.55+31.71=83.26}, so A moves up the slope and the friction acts down it, with its greatest value. Take up the slope as positive for A, and down for B.</li><li>For A: {m:T-51.55-31.71=12a}. For B: {m:98-T=10a}.</li><li>Add: {m:98-51.55-31.71=22a}, so {m:a=frac(14.74, 22)~=0.6699}.</li><li>From the equation for B: {m:T=98-10*0.6699~=91.3}.</li></ol>
+      <p>The acceleration is 0.670 metres per second squared and the tension is 91.3 newtons.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: A slides down the rough slope</h3>
+      <p>Particle A, of mass 15 kg, is on a rough slope at 48&deg; to the horizontal. The coefficient of friction between A and the slope is 0.2. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 4 kg, which hangs vertically. The system is released from rest. Find the acceleration and the tension in the string.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s3-w2-system}<figcaption>A on the steep rough slope and the light particle B hanging.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-resolved-s3-w2-a}<figcaption>The forces on A. A moves down the slope, so the friction F points up the slope, the same way as the tension.</figcaption></figure>
+      <ol class="steps"><li>Across the slope: {m:R=15*9.8*cos(48deg)~=98.36}, so the greatest friction is {m:0.2*98.36~=19.67}. The part of the weight of A down the slope is {m:15*9.8*sin(48deg)~=109.2}. The weight of B is {m:4*9.8=39.2}.</li><li>{m:109.2} is larger than {m:39.2+19.67=58.87}, so A goes down the slope and the friction acts up it. Take down the slope as positive for A, and up for B.</li><li>For A: {m:109.2-19.67-T=15a}. For B: {m:T-39.2=4a}.</li><li>Add: {m:109.2-19.67-39.2=19a}, so {m:a=frac(50.37, 19)~=2.651}.</li><li>From the equation for B: {m:T=39.2+4*2.651~=49.8}.</li></ol>
+      <p>The acceleration is 2.65 metres per second squared and the tension is 49.8 newtons.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: A stays at rest on the rough slope</h3>
+      <p>Particle A, of mass 10 kg, is on a rough slope at 21&deg; to the horizontal. The coefficient of friction between A and the slope is 0.4. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 2 kg, which hangs vertically. The system is released from rest. Find the friction on A, and say which way it acts.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s3-w3-system}<figcaption>A on the rough slope and the light particle B hanging.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-resolved-s3-w3-a}<figcaption>The forces on A, with the friction drawn up the slope. The next steps show that this is the direction it needs.</figcaption></figure>
+      <ol class="steps"><li>Across the slope: {m:R=10*9.8*cos(21deg)~=91.49}, so the greatest friction is {m:0.4*91.49~=36.6}.</li><li>The part of the weight of A down the slope is {m:10*9.8*sin(21deg)~=35.12}. The weight of B is {m:2*9.8=19.6}. With no friction, {m:35.12} is more than {m:19.6}, so A would slide down the slope. The friction acts up the slope.</li><li>If A stays at rest, the forces along the slope balance. B is at rest, so {m:T=19.6}. For A: {m:T+F=35.12}, so {m:F=35.12-19.6=15.52}.</li><li>The friction needed, {m:15.52}, is less than the greatest friction, {m:36.6}, so the friction can supply it, and A stays at rest.</li></ol>
+      <p>The friction on A is 15.5 N, acting up the slope. It is not 36.6 N.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 15 kg, is on a rough slope at an angle {m:theta}, where {m:sin theta=0.6} and {m:cos theta=0.8}. The coefficient of friction is 0.5. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top to particle B, of mass 25 kg, which hangs vertically. The system is released from rest. Find the acceleration and the tension.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s3-f1-system}</figure>
+      <ol class="steps"><li>Across the slope: {m:R=15*9.8*0.8=} <span class="blank" data-answers="117.6">___</span> newtons, so the greatest friction is {m:0.5*117.6=} <span class="blank" data-answers="58.8">___</span> newtons.</li><li>The part of the weight of A down the slope is {m:15*9.8*0.6=88.2}. The weight of B is {m:25*9.8=245}, which is more than {m:88.2+58.8=147}. So A goes up the slope and the friction acts down it.</li><li>For A: {m:T-88.2-58.8=15a}. For B: {m:245-T=25a}. Adding gives {m:98=40a}, so {m:a=} <span class="blank" data-answers="2.45">___</span> metres per second squared.</li><li>From the equation for B, the tension is {m:T=245-25a=} <span class="blank" data-answers="183.75">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(98, 40)=2.45} and {m:T=245-25*2.45=183.75}. Check with A: {m:183.75-147=36.75}, and {m:15*2.45=36.75}.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 10 kg, is on a rough slope at an angle {m:theta}, where {m:sin theta=0.8} and {m:cos theta=0.6}. The coefficient of friction is 0.25. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top to particle B, of mass 2 kg, which hangs vertically. The system is released from rest. Find the acceleration and the tension.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s3-f2-system}</figure>
+      <ol class="steps"><li>Across the slope: {m:R=10*9.8*0.6=} <span class="blank" data-answers="58.8">___</span> newtons, so the greatest friction is {m:0.25*58.8=} <span class="blank" data-answers="14.7">___</span> newtons.</li><li>The part of the weight of A down the slope is {m:10*9.8*0.8=78.4}. The weight of B is {m:2*9.8=19.6}, and {m:19.6+14.7=34.3} is less than {m:78.4}. So A goes down the slope and the friction acts up it.</li><li>For A, down the slope: {m:78.4-14.7-T=10a}. For B, up: {m:T-19.6=2a}. Adding gives {m:44.1=12a}, so {m:a=} <span class="blank" data-answers="3.675">___</span> metres per second squared.</li><li>From the equation for B, the tension is {m:T=19.6+2a=} <span class="blank" data-answers="26.95">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(44.1, 12)=3.675} and {m:T=19.6+2*3.675=26.95}. Check with A: {m:78.4-14.7-26.95=36.75}, and {m:10*3.675=36.75}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a rough slope and a hanging particle</h2>
+    <div class="q" data-answers="2.64" data-mode="value">
+      <p class="qtext">Particle A, of mass 7 kg, is on a rough slope at 33&deg; to the horizontal, with coefficient of friction 0.15. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 9 kg, which hangs vertically. The system is released from rest. Find the acceleration of A, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s3-q1-system}</figure>
+      <ol class="ladder"><li>Find {m:R} first, from the forces across the slope, then the friction {m:mu R}.</li><li>Check that {m:9*9.8} is more than the part of the weight of A down the slope plus the friction, so A goes up.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.18">That leaves out the friction. A rough slope gives a friction down the slope, which takes away from the pull of B.</li>
+        <li data-if="2.53">That uses {m:R=mg} for the friction. On a slope the normal reaction is {m:mg cos theta}, which is less than the weight.</li>
+      </ul>
+      <div class="solution"><p>{m:R=7*9.8*cos(33deg)~=57.53} and {m:F=0.15*57.53~=8.63}. The part of the weight of A down the slope is {m:7*9.8*sin(33deg)~=37.36}. B goes down, because {m:88.2} is more than {m:45.99}. Adding gives {m:88.2-37.36-8.63=16a}, so {m:a~=2.638}. The acceleration is 2.64 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="36.0" data-mode="value">
+      <p class="qtext">Particle A, of mass 9 kg, is on a rough slope at 54&deg; to the horizontal, with coefficient of friction 0.3. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 3 kg, which hangs vertically. The system is released from rest. Find the tension in the string, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s3-q2-system}</figure>
+      <ol class="ladder"><li>Compare the part of the weight of A down the slope with the weight of B plus the greatest friction. Which way does A go?</li><li>If A goes down the slope, the friction acts up the slope, and for B the tension is larger than its weight.</li></ol>
+      <ul class="wrong">
+        <li data-if="29.4">That is the weight of B. B is accelerating, so the tension is not equal to its weight.</li>
+        <li data-if="22.8">That treats B as going down. A goes down the slope here, so B goes up and {m:T=3(9.8+a)}.</li>
+      </ul>
+      <div class="solution"><p>{m:R=9*9.8*cos(54deg)~=51.84}, {m:F=0.3*51.84~=15.55} and the part of the weight of A down the slope is {m:9*9.8*sin(54deg)~=71.36}. This is more than {m:29.4+15.55}, so A goes down. {m:71.36-15.55-T=9a} and {m:T-29.4=3a}. Adding gives {m:26.4=12a}, so {m:a~=2.2}. Then {m:T=29.4+3*2.2~=36}. The tension is 36.0 newtons.</p></div>
+    </div>
+    <div class="q" data-answers="3.88" data-mode="value">
+      <p class="qtext">Particle A, of mass 8 kg, is on a rough slope at 19&deg; to the horizontal, with coefficient of friction 0.5. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 3 kg, which hangs vertically. The system is released from rest and A stays at rest. Find the friction on A, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s3-q3-system}</figure>
+      <ol class="ladder"><li>A is at rest, so the forces along the slope balance. Which is larger: the weight of B, or the part of the weight of A down the slope?</li><li>The friction makes up the difference between them.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.1">That is the greatest friction, {m:mu R}. A does not slide, so the friction is only as large as it needs to be.</li>
+        <li data-if="29.4">That is the weight of B. The part of the weight of A down the slope also acts along the slope, so the friction is the difference.</li>
+      </ul>
+      <div class="solution"><p>The tension is {m:T=29.4}. The part of the weight of A down the slope is {m:8*9.8*sin(19deg)~=25.52}, less than {m:29.4}, so A would be pulled up the slope and the friction acts down it: {m:T=25.52+F}, so {m:F=29.4-25.52~=3.875}. The greatest friction is {m:0.5*8*9.8*cos(19deg)~=37.06}, which is larger, so A does stay at rest. The friction is 3.88 newtons.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle A is pulled up a rough slope by a string over a pulley at the top, because the hanging particle B is heavy. In which direction does the friction on A act?</p>
+      <ul class="options">
+        <li data-correct>Down the slope, against the motion of A</li>
+        <li data-why="Friction acts against the motion. A is moving up the slope, so the friction acts down it.">Up the slope, the same way as the tension in the string</li>
+        <li data-why="A taut string does not stop the surface giving friction. A rough slope gives a friction whenever A slides over it.">There is no friction, because the string is taut</li>
+      </ul>
+      <ol class="ladder"><li>Friction acts against the way a body slides.</li><li>Which way is A sliding?</li></ol>
+      <div class="solution"><p>A slides up the slope, so the friction acts the opposite way, down the slope. If A slid down, the friction would act up the slope.</p></div>
+    </div>
+    <div class="q" data-answers="4.24" data-mode="value">
+      <p class="qtext">Particle A, of mass 5 kg, is on a rough slope at 52&deg; to the horizontal, with coefficient of friction 0.1. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 8 kg, which hangs vertically. The system is released from rest. Find the speed of A after 1.5 seconds, in metres per second, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s3-q5-system}</figure>
+      <ol class="ladder"><li>Find the acceleration first, then use {m:v=u+at} with {m:u=0}.</li><li>The weight of B is more than the part of the weight of A down the slope plus the friction, so A goes up.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.83">That is the acceleration. The speed is {m:v=u+at}, with {m:t=1.5}.</li>
+        <li data-if="4.59">That leaves out the friction. The friction acts down the slope, so the acceleration is a little smaller.</li>
+      </ul>
+      <div class="solution"><p>{m:R=5*9.8*cos(52deg)~=30.17}, {m:F=0.1*30.17~=3.017}, and the part of the weight of A down the slope is {m:5*9.8*sin(52deg)~=38.61}. Adding the equations gives {m:78.4-38.61-3.017=13a}, so {m:a~=2.829}. Then {m:v=0+2.829*1.5~=4.243}. The speed is 4.24 metres per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. When the hanging particle reaches the floor</h2>
+    <p><b>An example first.</b> So far the string has stayed taut. Now let B fall a height {m:h} and hit the floor, where it stops dead. A is still moving, so it runs on towards the pulley, and the string is no longer stretched: it goes <em>slack</em>. A string can only pull, so a slack string pulls with no force at all, and the tension is zero. A problem like this has two stages. In the first, A and B are joined, and you find the acceleration and the speed when B lands. In the second, A is on its own.</p>
+    <div class="key">
+      <p><b>Key idea:</b> two stages</p>
+      <ul class="tick">
+        <li><b>Stage 1</b>, the string taut: find {m:a} as before. B starts from rest and falls {m:h}, so {m:v^2=0+2ah}. A has the same speed {m:v} when B lands.</li>
+        <li><b>Stage 2</b>, the string slack: {m:T=0}. Only the weight, the normal reaction and the friction act on A. On a <em>smooth</em> surface nothing acts along it, so A moves on at the constant speed {m:v}.</li>
+        <li>On a <em>rough</em> table the friction {m:mu m_A g} acts against the motion, so the acceleration is {m:-mu g} (negative, because A is slowing). The mass cancels. On a rough slope with A moving up, the friction and the part of the weight both act down the slope, so the acceleration is {m:-(g sin theta + mu g cos theta)}.</li>
+        <li>To find how far A goes before it stops, use {m:0=v^2+2as} with the acceleration from stage 2, and {m:v} from stage 1.</li>
+      </ul>
+    </div>
+    <p>Assume B stops at once and does not bounce, and that A does not reach the pulley.</p>
+    <div class="worked">
+      <h3>Worked example: how far does A slide after B lands?</h3>
+      <p>Particle A, of mass 3.5 kg, rests on a rough horizontal table, with coefficient of friction 0.25. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 2 kg, which hangs vertically. The system is released from rest with B at a height of 0.9 m above the floor. B does not bounce. Find how far A slides after B reaches the floor.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s4-w1-system}<figcaption>A on the rough table and B hanging 0.9 m above the floor. This is stage 1.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-resolved-s4-w1-after}<figcaption>The forces on A in stage 2: no tension, because the string is slack. The friction acts against the velocity.</figcaption></figure>
+      <ol class="steps"><li><b>Stage 1.</b> {m:R=3.5*9.8=34.3} and {m:F=0.25*34.3=8.575}. For A: {m:T-8.575=3.5a}. For B: {m:19.6-T=2a}. Adding gives {m:11.03=5.5a}, so {m:a~=2.005}.</li><li>When B has fallen 0.9 m: {m:v^2=0+2*2.005*0.9~=3.608}. A has this speed too.</li><li><b>Stage 2.</b> B has stopped and the string is slack, so {m:T=0}. The only force along the table is the friction, {m:F=8.575}, against the motion. Taking the direction of motion as positive: {m:-8.575=3.5a}, so {m:a=-0.25*9.8=-2.45}.</li><li>A stops when {m:0=v^2+2as}: {m:0=3.608+2*(-2.45)*s}, so {m:s=frac(3.608, 4.9)~=0.7364}.</li></ol>
+      <p>A slides 0.736 m after B reaches the floor.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: up a rough slope after B lands</h3>
+      <p>Particle A, of mass 4 kg, is on a rough slope at 46&deg; to the horizontal, with coefficient of friction 0.2. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 5 kg, which hangs vertically 0.8 m above the floor. The system is released from rest. B does not bounce. Find how much further up the slope A goes after B reaches the floor.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s4-w2-system}<figcaption>A on the rough slope and B hanging 0.8 m above the floor. This is stage 1.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-resolved-s4-w2-after}<figcaption>The forces on A in stage 2: no tension. A is still moving up the slope, so the friction acts down it.</figcaption></figure>
+      <ol class="steps"><li><b>Stage 1.</b> {m:R=4*9.8*cos(46deg)~=27.23}, {m:F=0.2*27.23~=5.446}, and the part of the weight of A down the slope is {m:4*9.8*sin(46deg)~=28.2}. The weight of B is {m:49}, which is more, so A goes up.</li><li>For A: {m:T-28.2-5.446=4a}. For B: {m:49-T=5a}. Adding gives {m:15.36=9a}, so {m:a~=1.706}.</li><li>When B lands: {m:v^2=0+2*1.706*0.8~=2.73}.</li><li><b>Stage 2.</b> {m:T=0}. A is still moving up, so the friction and the part of the weight both act down the slope: {m:-(28.2+5.446)=4a}, so {m:a~=-8.411}.</li><li>A stops when {m:0=v^2+2as}: {m:s=frac(2.73, 2*8.411)~=0.1623}.</li></ol>
+      <p>A goes 0.162 m further up the slope.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 3 kg, rests on a rough horizontal table, with coefficient of friction 0.4. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 2 kg, which hangs vertically 1 m above the floor. The system is released from rest. B does not bounce. Find how far A slides after B reaches the floor.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s4-f1-system}</figure>
+      <ol class="steps"><li><b>Stage 1.</b> The friction is {m:F=0.4*3*9.8=} <span class="blank" data-answers="11.76">___</span> newtons.</li><li>For A: {m:T-11.76=3a}. For B: {m:19.6-T=2a}. Adding gives {m:7.84=5a}, so {m:a=} <span class="blank" data-answers="1.568">___</span> metres per second squared.</li><li>When B lands: {m:v^2=2*1.568*1=} <span class="blank" data-answers="3.136">___</span>.</li><li><b>Stage 2.</b> The acceleration is {m:-0.4*9.8=-3.92}. A stops when {m:0=v^2+2as}, so {m:s=frac(v^2, 2*3.92)=} <span class="blank" data-answers="0.4">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(7.84, 5)=1.568}, {m:v^2=2*1.568*1=3.136} and {m:s=frac(3.136, 7.84)=0.4}. A slides 0.4 m after B lands.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 9 kg, rests on a smooth horizontal table. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 1 kg, which hangs vertically 1 m above the floor. The system is released from rest. B does not bounce. Find the time A takes to move a further 2.8 m along the table after B reaches the floor.</p>
+      <figure class="figure-lg">{fig:connected-resolved-s4-f2-system}</figure>
+      <ol class="steps"><li><b>Stage 1.</b> For A: {m:T=9a}. For B: {m:9.8-T=a}. Adding gives {m:9.8=10a}, so {m:a=} <span class="blank" data-answers="0.98">___</span> metres per second squared.</li><li>When B lands: {m:v^2=2*0.98*1=1.96}, so the speed is {m:v=} <span class="blank" data-answers="1.4">___</span> metres per second.</li><li><b>Stage 2.</b> The string is slack and the table is smooth, so nothing acts on A along the table. A moves at the constant speed {m:v}. The time for 2.8 m is {m:t=frac(2.8, 1.4)=} <span class="blank" data-answers="2">___</span> seconds.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(9.8, 10)=0.98}, {m:v^2=1.96} so {m:v=1.4}, and A then moves at 1.4 metres per second, so {m:t=frac(2.8, 1.4)=2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: when the hanging particle reaches the floor</h2>
+    <div class="q" data-answers="0.306" data-mode="value">
+      <p class="qtext">Particle A, of mass 6.5 kg, rests on a rough horizontal table, with coefficient of friction 0.3. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 2.5 kg, which hangs vertically 1.5 m above the floor. The system is released from rest. B does not bounce. Find how far A slides after B reaches the floor, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s4-q1-system}</figure>
+      <ol class="ladder"><li>Stage 1 gives the speed when B lands. Stage 2 has no tension, only friction.</li><li>In stage 2 the acceleration is {m:-mu g}. Use {m:0=v^2+2as}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.611">That is {m:frac(v^2, mu g)}. In {m:0=v^2+2as} the {m:2} multiplies the acceleration, so the denominator is {m:2*mu g}.</li>
+        <li data-if="0.228">That divides the speed {m:v}, not {m:v^2}, by {m:2 mu g}. The formula is {m:0=v^2+2as}.</li>
+      </ul>
+      <div class="solution"><p><b>Stage 1.</b> {m:F=0.3*6.5*9.8=19.11}. Adding the equations gives {m:24.5-19.11=9a}, so {m:a~=0.5989} and {m:v^2=2*0.5989*1.5~=1.797}. <b>Stage 2.</b> The acceleration is {m:-0.3*9.8=-2.94}, so {m:s=frac(1.797, 5.88)~=0.3056}. A slides 0.306 m.</p></div>
+    </div>
+    <div class="q" data-answers="1.43" data-mode="value">
+      <p class="qtext">Particle A, of mass 4.5 kg, rests on a smooth horizontal table. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 1.5 kg, which hangs vertically 0.9 m above the floor. The system is released from rest. B does not bounce. Find the time A takes to move a further 3 m along the table after B reaches the floor, in seconds, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s4-q2-system}</figure>
+      <ol class="ladder"><li>Stage 1 gives the speed when B lands. After that the table is smooth and the string is slack.</li><li>Nothing acts on A along the table, so it moves at constant speed: {m:t=frac(3, v)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.86">That includes the 0.9 m that A moved in stage 1. The question asks for the time to move a further 3 m, at the constant speed.</li>
+        <li data-if="1.56">That uses the stage 1 acceleration for the further 3 m. After B lands the string is slack, so the acceleration is zero.</li>
+      </ul>
+      <div class="solution"><p><b>Stage 1.</b> {m:T=4.5a} and {m:14.7-T=1.5a}, so {m:a=frac(14.7, 6)=2.45}. Then {m:v^2=2*2.45*0.9=4.41}, so {m:v=2.1}. <b>Stage 2.</b> The string is slack and the table is smooth, so A moves at a constant 2.1 metres per second, and {m:t=frac(3, 2.1)~=1.429}. The time is 1.43 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="0.139" data-mode="value">
+      <p class="qtext">Particle A, of mass 2 kg, is on a rough slope at 57&deg; to the horizontal, with coefficient of friction 0.3. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 3 kg, which hangs vertically 0.7 m above the floor. The system is released from rest. B does not bounce. Find how much further up the slope A goes after B reaches the floor, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-s4-q3-system}</figure>
+      <ol class="ladder"><li>Stage 1: find {m:a}, then {m:v^2=2ah}. Check that A goes up the slope.</li><li>Stage 2: the friction and the part of the weight both act down the slope, and the acceleration is {m:-(g sin theta+mu g cos theta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.166">That leaves out the friction in stage 2. The friction still acts down the slope, with {m:mu R}, so the slowing is larger.</li>
+        <li data-if="0.853">That uses the friction alone. The part of the weight along the slope also slows A, so it must be added.</li>
+      </ul>
+      <div class="solution"><p><b>Stage 1.</b> {m:R=2*9.8*cos(57deg)~=10.67}, {m:F=0.3*10.67~=3.202} and the part of the weight along the slope is {m:2*9.8*sin(57deg)~=16.44}. Adding the equations gives {m:29.4-16.44-3.202=5a}, so {m:a~=1.952} and {m:v^2=2*1.952*0.7~=2.733}. <b>Stage 2.</b> The acceleration is {m:-(9.8*sin(57deg)+0.3*9.8*cos(57deg))~=-9.82}, so {m:s=frac(2.733, 2*9.82)~=0.1391}. A goes 0.139 m further.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle A on a table is joined over a pulley to a hanging particle B. B falls to the floor and stops, and A is still moving towards the pulley. What is the tension in the string just after B stops?</p>
+      <ul class="options">
+        <li data-correct>Zero, because the string goes slack</li>
+        <li data-why="B is resting on the floor, so the floor supports it and the string is not holding it up. The string is slack and does not pull.">Equal to the weight of B, because B is at rest</li>
+        <li data-why="The friction acts on A and slows it. The string is slack, so it takes no part in this: the friction alone slows A.">Equal to the friction on A, because A is slowing down</li>
+      </ul>
+      <ol class="ladder"><li>A string can only pull. Is it still being stretched?</li><li>A keeps moving towards the pulley, but B has stopped.</li></ol>
+      <div class="solution"><p>A runs on towards the pulley while B has stopped, so the string between them is no longer stretched. A slack string cannot push or pull, so the tension is zero.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> All the mass is at one point, so the size and shape of each body are ignored and it cannot tip over or turn. A box on a slope is treated as a particle. If the box is tall and the slope is steep, it may topple before it slides.</li>
+      <li><b>Light.</b> The string has no mass, so the tension is the same along its whole length. If the string has mass, its weight and its own acceleration make the tension different at the two ends.</li>
+      <li><b>Inextensible.</b> The string does not stretch, so while it is taut the two particles have the same speed and the same size of acceleration. An elastic string stretches, and the particles then move differently.</li>
+      <li><b>Smooth pulley.</b> The pulley has no friction and no mass, so the string passes over it without the tension changing. A real pulley turns, and it takes some force to turn it, so the tensions on the two sides differ a little.</li>
+      <li><b>Smooth.</b> A smooth surface gives no friction, only a normal reaction. The first picture below shows a smooth slope. A real surface that is not smooth enough gives a friction that the model leaves out, and the real acceleration is smaller.</li>
+      <li><b>Rough.</b> A rough surface gives a friction along the surface, up to {m:mu R}, against the sliding. The second picture shows a rough table, where the friction takes some of the pull away, so the acceleration is smaller. In real life the friction can be a little different when a body is at rest and when it slides.</li>
+      <li><b>Parallel string.</b> The string runs parallel to the slope, or along the table. If it did not, part of the tension would act into or away from the surface and change the normal reaction.</li>
+      <li><b>No bounce, and no air resistance.</b> B stops at once when it lands, so the string goes slack. The third picture shows A afterwards. In real life B may bounce, and a fast body feels air resistance.</li>
+    </ul>
+    <figure class="figure-lg">{fig:connected-resolved-model-smooth}<figcaption>A smooth slope: the particles are joined by a light inextensible string over a smooth pulley, and the slope gives no friction.</figcaption></figure>
+    <figure class="figure-lg">{fig:connected-resolved-model-rough}<figcaption>A rough table: the friction F on A points away from the pulley and takes some of the pull of B away.</figcaption></figure>
+    <figure class="figure-lg">{fig:connected-resolved-model-slack}<figcaption>After B reaches the floor: the string is slack, so there is no tension, and the friction slows A.</figcaption></figure>
+    <p>If an assumption fails badly, the answer from the model is wrong. In an exam, use the assumptions the question tells you to use, and do not add forces that the question does not mention.</p>
+  </div>
+</section>
+
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the motion back to a mass or a coefficient</h2>
+    <p>Most of this page has gone from the masses, the angle and the friction to what happens: the acceleration and the tension. Here you go the other way. You are told how A moves, or that it is on the point of moving, and you find a mass or a coefficient of friction.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the masses and the surface to the motion: find {m:R} and the friction {m:mu R}, compare the forces along the slope or table, then write one equation for each particle.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the motion to an unknown: write the same equations, but put the known acceleration in, and solve for the unknown mass or {m:mu}. For a particle <em>on the point of slipping</em>, the friction has its greatest value, {m:mu R}, and {m:a=0}, so the forces along the slope balance.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the least mass of B that holds A</h3>
+      <p>Particle A, of mass 8 kg, is on a rough slope at 37&deg; to the horizontal. The coefficient of friction is 0.45. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass {m:M} kg, which hangs vertically. A is on the point of sliding down the slope. Find {m:M}.</p>
+      <figure class="figure-lg">{fig:connected-resolved-flip-w-system}<figcaption>A on the rough slope, with B of unknown mass hanging.</figcaption></figure>
+      <ol class="steps"><li>A is on the point of sliding down the slope, so the friction acts up the slope with its greatest value. Across the slope: {m:R=8*9.8*cos(37deg)~=62.61}, so {m:F=0.45*62.61~=28.18}.</li><li>Nothing is accelerating, so the forces along the slope balance for A: {m:T+F=8*9.8*sin(37deg)}, so {m:T=47.18-28.18~=19.01}.</li><li>B is at rest, so its weight equals the tension: {m:M*9.8=19.01}, so {m:M=frac(19.01, 9.8)~=1.939}.</li></ol>
+      <p>The mass of B is 1.94 kg. A heavier B would hold A, because B and the friction together would balance the weight component. A lighter B would not.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 10 kg, is on a rough slope at an angle {m:theta}, where {m:sin theta=0.6} and {m:cos theta=0.8}. The coefficient of friction is 0.3. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top to particle B, of mass {m:M} kg, which hangs vertically. A is on the point of sliding up the slope. Find {m:M}.</p>
+      <figure class="figure-lg">{fig:connected-resolved-flip-f-system}</figure>
+      <ol class="steps"><li>Across the slope: {m:R=10*9.8*0.8=} <span class="blank" data-answers="78.4">___</span> newtons, so the greatest friction is {m:0.3*78.4=} <span class="blank" data-answers="23.52">___</span> newtons.</li><li>A is about to slide up, so the friction acts down the slope. The part of the weight of A down the slope is {m:10*9.8*0.6=58.8}.</li><li>The forces along the slope balance, so {m:T=58.8+23.52=} <span class="blank" data-answers="82.32">___</span> newtons.</li><li>B is at rest, so {m:M*9.8=82.32}, and {m:M=} <span class="blank" data-answers="8.4">___</span> kilograms.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:T=58.8+23.52=82.32} and {m:M=frac(82.32, 9.8)=8.4}. The mass of B is 8.4 kg. Any larger mass pulls A up the slope.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.286" data-mode="value">
+      <p class="qtext">Particle A, of mass 7 kg, rests on a rough horizontal table. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 5 kg, which hangs vertically. The system is released from rest and the acceleration of A is 2.45 metres per second squared. Find the coefficient of friction between A and the table, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-flip-q1-system}</figure>
+      <ol class="ladder"><li>Write the equation for B first, to find {m:T}. Then write the equation for A with the friction {m:F=mu*7*9.8}.</li><li>For B: {m:49-T=5*2.45}. For A: {m:T-F=7*2.45}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.464">That takes the friction as {m:49-7*2.45}. B also has to be accelerated, so the acceleration times the total mass, {m:12*2.45}, is taken from {m:49}.</li>
+        <li data-if="0.4">That divides by the weight of B. The friction acts on A, so {m:R} is the weight of A, {m:7*9.8}.</li>
+      </ul>
+      <div class="solution"><p>For B: {m:49-T=5*2.45=12.25}, so {m:T=36.75}. For A: {m:36.75-F=7*2.45=17.15}, so {m:F=19.6}. Then {m:mu=frac(19.6, 7*9.8)~=0.2857}. The coefficient of friction is 0.286.</p></div>
+    </div>
+    <div class="q" data-answers="4.91" data-mode="value">
+      <p class="qtext">Particle A, of mass 4 kg, is on a rough slope at 58&deg; to the horizontal, with coefficient of friction 0.2. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass {m:M} kg, which hangs vertically. The system is released from rest and A accelerates up the slope at 1.2 metres per second squared. Find {m:M}, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-flip-q2-system}</figure>
+      <ol class="ladder"><li>For A: {m:T-4*9.8*sin(58deg)-F=4*1.2}. For B: {m:M*9.8-T=M*1.2}.</li><li>Find {m:T} from the equation for A, then put it in the equation for B.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.42">That leaves out the friction on A. A rough slope gives a friction down the slope, so {m:T} is larger.</li>
+        <li data-if="48.1">That is the weight of B in newtons. The question asks for the mass, in kilograms, so divide by {m:9.8}.</li>
+      </ul>
+      <div class="solution"><p>{m:R=4*9.8*cos(58deg)~=20.77} and {m:F=0.2*20.77~=4.155}. For A: {m:T=4*9.8*sin(58deg)+F+4.8~=42.2}. For B: {m:M(9.8-1.2)=T}, so {m:M=frac(42.2, 8.6)~=4.907}. The mass is 4.91 kg.</p></div>
+    </div>
+    <div class="q" data-answers="4.55" data-mode="value">
+      <p class="qtext">Particle A, of mass 5 kg, is on a rough slope at 40&deg; to the horizontal, with coefficient of friction 0.35. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass {m:M} kg, which hangs vertically. A stays at rest. Find the greatest possible value of {m:M}, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-flip-q3-system}</figure>
+      <ol class="ladder"><li>The greatest {m:M} is when A is on the point of sliding up the slope, so the friction acts down the slope with its greatest value.</li><li>The forces along the slope balance: {m:T=5*9.8*sin(40deg)+mu R}, and {m:T=M*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.87">That is the least mass, when A is on the point of sliding down and the friction acts up the slope. The greatest mass needs the friction down the slope.</li>
+        <li data-if="3.21">That leaves out the friction. When A is about to slide up the slope, the friction helps hold it back, so a larger B is possible.</li>
+      </ul>
+      <div class="solution"><p>{m:R=5*9.8*cos(40deg)~=37.54} and {m:mu R~=13.14}. On the point of sliding up: {m:M*9.8=5*9.8*sin(40deg)+13.14}, so {m:M=5*sin(40deg)+0.35*5*cos(40deg)~=4.555}. The greatest mass is 4.55 kg.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> particle A, of mass 12 kg, is on a rough horizontal table with coefficient of friction 0.2. A string joins it over a pulley at the edge to particle B, of mass 8 kg, which hangs. A moves, and Dev writes: for A, {m:T=12a}; for B, {m:8*9.8-T=8a}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Dev left out the friction on A, which acts against its motion</li>
+        <li data-why="The string is inextensible and stays taut, so A and B have the same size of acceleration. Using a for both is correct.">Dev should have used a different acceleration for B</li>
+        <li data-why="The weight of A acts down and is balanced by the normal reaction. Neither acts along the table, so neither appears in the equation along it.">Dev should have used the weight of A in the equation for A</li>
+      </ul>
+      <ol class="ladder"><li>List the forces along the table on A. Which way does each act?</li><li>The table is rough.</li></ol>
+      <div class="solution"><p>The table is rough, so there is a friction on A, {m:F=0.2*12*9.8}, against its motion. The equation for A should be {m:T-0.2*12*9.8=12a}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> particle A, of mass 6 kg, is on a rough slope at 40&deg; to the horizontal, with coefficient of friction 0.3. A moves, and Eli writes the greatest friction as {m:0.3*6*9.8}, because the normal reaction is the weight. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The normal reaction on a slope is {m:6*9.8*cos(40deg)}, less than the weight</li>
+        <li data-why="The friction is the coefficient multiplied by the normal reaction. It is never added.">The coefficient of friction should be added, not multiplied</li>
+        <li data-why="A body that is sliding does have the greatest friction, the coefficient times the normal reaction. The mistake is in the normal reaction.">The friction on a moving body is not the greatest value</li>
+      </ul>
+      <ol class="ladder"><li>The normal reaction balances the part of the weight into the slope.</li><li>Which of sine or cosine gives that part?</li></ol>
+      <div class="solution"><p>Across the slope, the normal reaction balances the part of the weight into the slope, {m:6*9.8*cos(40deg)}. So {m:R} is less than the weight, and the friction is {m:0.3*6*9.8*cos(40deg)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> particle A, of mass 6 kg, is at rest on a rough slope at 30&deg; to the horizontal, held by a string to a hanging particle B, of mass 2 kg. The coefficient of friction is 0.5. Fay says the friction is {m:0.5*6*9.8*cos(30deg)}, because friction is {m:mu R}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A is at rest, so the friction is only as large as it needs to be, found by balancing the forces along the slope</li>
+        <li data-why="The normal reaction does use the cosine of the slope angle. The mistake is that the coefficient times the normal reaction is only the greatest friction, not the friction that acts.">The friction should use {m:sin(30deg)}, not {m:cos(30deg)}</li>
+        <li data-why="The tension is a separate force along the slope. It is part of the balance that finds the friction, but it is not added to the coefficient times the normal reaction.">The tension should be added to the friction</li>
+      </ul>
+      <ol class="ladder"><li>{m:F=mu R} only when the body is sliding or about to slide.</li><li>Is A moving?</li></ol>
+      <div class="solution"><p>A is at rest, so the friction is whatever balances the forces along the slope, with {m:F <= mu R}. Here {m:T=19.6}, the part of the weight is {m:6*9.8*sin(30deg)=29.4}, so {m:F=29.4-19.6=9.8}, much less than {m:mu R}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="30.7" data-mode="value">
+      <p class="qtext">Particle A, of mass 8.5 kg, rests on a rough horizontal table, with coefficient of friction 0.15. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 4 kg, which hangs vertically. The system is released from rest. Find the tension in the string, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-mix-q1-system}</figure>
+      <ol class="ladder"><li>Find the friction {m:mu R} on A first. Then add the two equations of motion to find {m:a}.</li><li>Put {m:a} in the equation for B to find {m:T}.</li></ol>
+      <ul class="wrong">
+        <li data-if="39.2">That is the weight of B. B is accelerating downwards, so the tension is less than its weight.</li>
+        <li data-if="12.5">That is the friction. The tension also has to give A its acceleration, so it is larger than the friction.</li>
+      </ul>
+      <div class="solution"><p>{m:F=0.15*8.5*9.8=12.49}. Adding the equations gives {m:39.2-12.49=12.5a}, so {m:a~=2.136}. Then {m:T=39.2-4*2.136~=30.65}. The tension is 30.7 newtons.</p></div>
+    </div>
+    <div class="q" data-answers="2.43" data-mode="value">
+      <p class="qtext">Particle A, of mass 9 kg, is on a smooth slope at 29&deg; to the horizontal. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 3.5 kg, which hangs vertically. The system is released from rest. Find the time A takes to move 2 m down the slope, in seconds, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-mix-q2-system}</figure>
+      <ol class="ladder"><li>First find which way A moves, then its acceleration. Then use {m:s=ut+frac(1, 2)a t^2} with {m:u=0}.</li><li>The part of the weight of A down the slope is {m:9*9.8*sin(29deg)}, and the weight of B is {m:3.5*9.8=34.3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.918">That uses the acceleration of a body on a smooth slope with no string, {m:g sin theta}. B is also pulled up by A, so the acceleration is smaller.</li>
+        <li data-if="1.72">That is {m:sqrt(frac(s, a))}. The formula is {m:s=frac(1, 2)a t^2}, so {m:t^2=frac(2s, a)}.</li>
+      </ul>
+      <div class="solution"><p>{m:9*9.8*sin(29deg)~=42.76} is more than {m:34.3}, so A goes down. Adding the equations gives {m:42.76-34.3=12.5a}, so {m:a~=0.6768}. Then {m:2=frac(1, 2)*0.6768*t^2}, so {m:t^2~=5.91} and {m:t~=2.431}. The time is 2.43 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle A is on a rough slope, joined over a pulley at the top to a hanging particle B. A moves up the slope. The slope is made steeper, with the same A and B. What happens to the greatest friction on A?</p>
+      <ul class="options">
+        <li data-correct>It decreases, because the normal reaction {m:mg cos theta} decreases</li>
+        <li data-why="A steeper slope pulls A down harder along the slope, but the friction depends on how hard A presses into the slope. That is less on a steeper slope.">It increases, because the slope is steeper</li>
+        <li data-why="The coefficient is unchanged, but the normal reaction is not. The greatest friction is the coefficient times the normal reaction, and the normal reaction changes with the angle.">It stays the same, because the coefficient of friction is unchanged</li>
+      </ul>
+      <ol class="ladder"><li>The friction is {m:mu R}. What does {m:R} depend on?</li><li>{m:R=mg cos theta}. What happens to the cosine as the angle grows?</li></ol>
+      <div class="solution"><p>The greatest friction is {m:mu m_A g cos theta}. The cosine of an angle between 0 and 90 degrees gets smaller as the angle grows, so the greatest friction decreases.</p></div>
+    </div>
+    <div class="q" data-answers="7.54" data-mode="value">
+      <p class="qtext">Particle A is moving up a rough slope at 41&deg; to the horizontal, with coefficient of friction 0.15. The string that was joined to it has gone slack. Find the magnitude of the acceleration of A, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-resolved-mix-q4-after}</figure>
+      <ol class="ladder"><li>With the string slack, the only forces along the slope are the friction and the part of the weight. Which way does each act?</li><li>Both act down the slope. The mass cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.43">That leaves out the friction. A rough slope also gives a friction down the slope while A moves up.</li>
+        <li data-if="1.11">That is the friction alone. The part of the weight along the slope also slows A.</li>
+      </ul>
+      <div class="solution"><p>{m:ma=mg sin(41deg)+mu mg cos(41deg)}, so {m:a=9.8*sin(41deg)+0.15*9.8*cos(41deg)~=7.539}. The acceleration is 7.54 metres per second squared, down the slope.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method, A1 for a correct answer and B1 for a correct fact or diagram. Take {m:g=9.8}.</p>
+<h3>Question 1 (10 marks)</h3>
+    <p>Particle A, of mass 7 kg, is on a rough slope at 27&deg; to the horizontal. The coefficient of friction between A and the slope is 0.2. A light inextensible string joins A, parallel to the slope, over a smooth pulley at the top of the slope to particle B, of mass 6 kg, which hangs vertically 0.9 m above the floor. The system is released from rest with the string taut. Model both particles as particles.</p>
+    <figure class="figure-lg">{fig:connected-resolved-ex1-system}<figcaption>A on the rough slope and B hanging. The forces and the sizes of the acceleration and the tension are for you to find.</figcaption></figure>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that the normal reaction of the slope on A is 61.1 newtons, to 3 significant figures. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Resolve at right angles to the slope. A does not move in that direction.</li><li>The part of the weight into the slope is {m:mg cos theta}.</li></ol>
+      <div class="solution">
+        <p>A does not move across the slope, so the forces across it balance: {m:R=7*9.8*cos(27deg)~=61.12}, which is 61.1 N to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for resolving across the slope, with {m:R=7*9.8*cos(27deg)}</li><li><b>A1</b> for {m:R~=61.12}, which is 61.1 to 3 significant figures</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.19" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Find the acceleration of A, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the friction from {m:mu R}. Decide which way A moves: compare {m:6*9.8} with the part of the weight of A along the slope plus the friction.</li><li>Write an equation of motion for each particle and add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.13">That leaves out the friction. The slope is rough, so a friction of {m:mu R} acts down the slope as A moves up it.</li>
+        <li data-if="-0.658">That swaps sine and cosine. The part of the weight along the slope is {m:mg sin theta}, and the normal reaction uses {m:mg cos theta}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F=0.2*61.12~=12.22} and the part of the weight along the slope is {m:7*9.8*sin(27deg)~=31.14}. B goes down, because {m:58.8} is larger than {m:43.37}. {m:T-31.14-12.22=7a} and {m:58.8-T=6a}. Adding gives {m:15.43=13a}, so {m:a~=1.187}.</p>
+        <ul class="markscheme"><li><b>M1</b> for an equation of motion for A with the weight component and the friction</li><li><b>M1</b> for an equation of motion for B</li><li><b>M1</b> for eliminating {m:T}</li><li><b>A1</b> for 1.19</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="51.7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the tension in the string, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put the acceleration into the equation for B.</li><li>For B: {m:58.8-T=6a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="58.8">That is the weight of B. B is accelerating downwards, so the tension is less than its weight.</li>
+      </ul>
+      <div class="solution">
+        <p>From the equation for B: {m:T=58.8-6*1.187~=51.68}. The tension is 51.7 newtons.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:a} into the equation for B or for A</li><li><b>A1</b> for 51.7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.46" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the speed of B as it reaches the floor, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>B starts from rest and falls 0.9 m with the acceleration you found.</li><li>{m:v^2=u^2+2as}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.19">That is the acceleration. The speed comes from {m:v^2=u^2+2as}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v^2=0+2*1.187*0.9~=2.137}, so {m:v~=1.462}. The speed is 1.46 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=u^2+2as} with {m:u=0}, {m:s=0.9} and the acceleration from part (b)</li><li><b>A1</b> for 1.46</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>Particle A, of mass 3 kg, rests on a rough horizontal table. The coefficient of friction between A and the table is 0.3. A light inextensible string joins A, over a smooth pulley at the edge of the table, to particle B, of mass 2 kg, which hangs vertically 0.6 m above the floor. The system is released from rest with the string taut. B does not bounce, and A does not reach the pulley.</p>
+    <figure class="figure-lg">{fig:connected-resolved-ex2-system}<figcaption>A on the rough table and B hanging 0.6 m above the floor.</figcaption></figure>
+    <div class="q" data-answers="2.16" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the acceleration of the particles before B reaches the floor, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:R} and the friction {m:mu R} for A. Check that A moves.</li><li>Write one equation for A and one for B, and add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.92">That leaves out the friction on A. The table is rough, so the friction takes away from the pull of B.</li>
+        <li data-if="2.74">That finds the friction from the weight of B. The friction acts on A, so use the weight of A.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:R=3*9.8=29.4} and {m:F=0.3*29.4=8.82}, less than {m:19.6}, so A moves. {m:T-8.82=3a} and {m:19.6-T=2a}. Adding gives {m:10.78=5a}, so {m:a=2.156}. The acceleration is 2.16 metres per second squared.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:R=3*9.8} and the friction {m:F=0.3*R=8.82}</li><li><b>M1</b> for an equation of motion for A</li><li><b>M1</b> for an equation of motion for B, and adding to remove {m:T}</li><li><b>A1</b> for 2.16</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="15.3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the tension in the string before B reaches the floor, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put the acceleration into the equation for B, or for A.</li><li>For B: {m:19.6-T=2a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19.6">That is the weight of B. B is accelerating downwards, so the tension is less than its weight.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:T=19.6-2*2.156=15.288}. The tension is 15.3 newtons.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:a} into an equation of motion</li><li><b>A1</b> for 15.3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.440" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the distance A moves after B reaches the floor, before it comes to rest, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the speed when B lands, from {m:v^2=u^2+2as}. After that the string is slack.</li><li>The friction alone slows A, with acceleration {m:-mu g}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.88">That is {m:frac(v^2, mu g)}. In {m:0=v^2+2as} the {m:2} multiplies the acceleration, so divide by {m:2*mu g}.</li>
+        <li data-if="0.6">That is the distance B fell. A moves further than that after B lands, because it is still moving.</li>
+      </ul>
+      <div class="solution">
+        <p>When B lands: {m:v^2=2*2.156*0.6=2.5872}. Then the friction alone acts, so {m:a=-0.3*9.8=-2.94}, and {m:0=2.5872+2*(-2.94)*s}, so {m:s=frac(2.5872, 5.88)=0.44}. A moves 0.440 m.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=2as} for the fall of B, using the acceleration from part (a)</li><li><b>M1</b> for the acceleration {m:-mu g} after B lands, with no tension</li><li><b>A1</b> for 0.440</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] State the assumption about the pulley that lets you use the same tension for A and for B. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Think about what the pulley does to the string.</li><li>A pulley that has friction would change the tension.</li></ol>
+      <div class="solution">
+        <p>The pulley is smooth, so it has no friction and the tension is the same on both sides of it.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying that the pulley is smooth (or has no friction)</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the two accelerations have the same size.</b> The string does not stretch, so if A moves 1 metre along its path, B moves 1 metre along its own. They cover equal distances in equal times, so their speeds and accelerations have the same size.</li>
+      <li><b>Why the tension is the same on both sides.</b> A smooth pulley has no friction and no mass, so no force is needed to turn it. Without that, the string would pull more on one side than the other, and the pulley would speed up or slow down with no cause.</li>
+      <li><b>Why you compare the forces before writing the equations.</b> The direction of the friction depends on the direction of the motion, and the equations depend on the friction. If you guess the direction wrong, you get a negative acceleration or a tension that is less than zero, which is not possible, so you know to start again with the other direction.</li>
+      <li><b>Why the friction on a table does not depend on the string.</b> The friction is {m:mu R}, and {m:R} comes only from the forces across the surface. A string along the table does not push into the table, so it does not change {m:R}.</li>
+      <li><b>Why the friction can be less than {m:mu R}.</b> The surface pushes back only as hard as it needs to, up to the limit. When the other forces along the surface are smaller than the limit, the friction matches them and nothing moves.</li>
+      <li><b>Why the string goes slack.</b> A string can only pull. Once B has stopped, A moves towards the pulley, so the two ends come closer together and the string is no longer stretched. It then pulls with no force.</li>
+      <li><b>Why the mass of A cancels in stage 2.</b> The friction {m:mu m_A g} and the mass {m:m_A} in {m:F=ma} both contain {m:m_A}, so dividing leaves {m:-mu g}, the same for every mass.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Writing {m:R=mg} on a slope. Across a slope, {m:R=mg cos theta}.</li>
+      <li>Swapping sine and cosine: the part of the weight along the slope uses sine, and the part into it uses cosine.</li>
+      <li>Putting the friction in the wrong direction. It acts against the sliding, or the way the body would slide, so it changes direction when A changes direction.</li>
+      <li>Using {m:F=mu R} when the body is at rest. Below the limit, the friction comes from balancing the forces.</li>
+      <li>Taking the tension to be the weight of B when B is accelerating. The tension is less than the weight if B goes down, and more if B goes up.</li>
+      <li>Leaving out the part of the weight of A along the slope, or the friction, when comparing with the weight of B to decide which way A goes.</li>
+      <li>Using the stage 1 acceleration after B has landed, when the string is slack and the tension is zero.</li>
+      <li>Using {m:g=10} when the question says {m:g=9.8}, or rounding in the middle of a calculation.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="connected-resolved">
+      <li><label><input type="checkbox"> write one equation for each particle when one is on a smooth slope, and solve them for the acceleration and the tension</label></li>
+      <li><label><input type="checkbox"> decide which way the particles move by comparing the forces along the slope or the table</label></li>
+      <li><label><input type="checkbox"> find the acceleration and the tension when A is on a rough table or a rough slope</label></li>
+      <li><label><input type="checkbox"> find the friction on A when it stays at rest, and say which way it acts</label></li>
+      <li><label><input type="checkbox"> treat the motion after the hanging particle lands as a second stage with the string slack</label></li>
+      <li><label><input type="checkbox"> find an unknown mass or coefficient of friction from the motion, or from a body on the point of slipping</label></li>
+      <li><label><input type="checkbox"> say what each modelling assumption means and what changes if it fails</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
