@@ -181,6 +181,23 @@ test('a projectile path is the true parabola, drawn at equal scales, with its qu
   assert.throws(draw({ angle: 0 }), /never flies/);
 });
 
+test('a projectile picture is cropped to what it draws, and its launch arrow and labels keep clear of the path', () => {
+  const level = projectilePath({ speed: 18, angle: 40, labels: { speed: '18 m s^-1', angle: '40\u00b0', range: 'X' }, ...meta('p-clear') });
+  const [, viewTop, viewHeight] = /viewBox="0 ([\d.]+) 720 ([\d.]+)"/.exec(level);
+  assert.ok(Number(viewTop) > 150, `the empty sky above the path is cropped (the picture starts at ${viewTop})`);
+  assert.ok(Number(viewHeight) < 260, `and the picture is short (${viewHeight} tall)`);
+  const [startX, startY] = [110, 400];
+  const arrow = /<line class="motion-arrow velocity-arrow" x1="([\d.]+)" y1="([\d.]+)"/.exec(level);
+  assert.ok(Math.hypot(Number(arrow[1]) - startX, Number(arrow[2]) - startY) > 15, 'the launch arrow is drawn beside the path, not on it');
+  const speedLabel = /<text class="svg-t alt halo" x="([\d.]+)" y="([\d.]+)" text-anchor="(\w+)">18/.exec(level);
+  assert.ok(speedLabel, 'the speed label has a halo');
+  assert.equal(speedLabel[3], 'end', 'and is drawn to the left of the arrow tip, away from the path that curves to the right');
+  const cliff = projectilePath({ speed: 12, angle: 30, height: 20, labels: { height: '20 m' }, ...meta('p-cliff') });
+  const cliffLeft = Number(/<rect class="cliff" x="([\d.]+)"/.exec(cliff)[1]);
+  const heightLabelX = Number(/data-label="20 m"><line[^>]*\/><text class="svg-t small halo" x="([\d.]+)"/.exec(cliff)[1]);
+  assert.ok(heightLabelX < cliffLeft, 'the cliff height label is left of the cliff, so it never crosses its edge');
+});
+
 test('a surface is drawn touching the block, hatched on the far side, below or above, and only when asked for', () => {
   const below = SAMPLES.forceDiagramSurface();
   assert.match(below, /data-surface="below"/);
@@ -474,7 +491,7 @@ test('every figure refuses an empty title or desc, has its title and desc linked
     const svg = draw();
     assert.match(svg, /^<svg class="graph-svg mech-fig"/, name);
     assert.match(svg, /role="img" aria-labelledby="([a-z-]+)-t \1-d"/, name);
-    assert.ok(Number(/viewBox="0 0 ([\d.]+)/.exec(svg)[1]) <= 720, name);
+    assert.ok(Number(/viewBox="0 [\d.]+ ([\d.]+)/.exec(svg)[1]) <= 720, name);
     assert.match(svg, /<title id="[a-z-]+-t">A figure<\/title><desc id="[a-z-]+-d">What it shows, in words\.<\/desc>/, name);
   }
 });
@@ -489,14 +506,14 @@ const PINNED = {
   forceDiagramOffsets: '47713d6d569a7f0e',
   forceDiagramMotionKinds: '9fcb775cbf078d3a',
   forceDiagramUnknown: '4b8d1075f3db5c9f',
-  inclinedPlane: '1c793e7ff50f0c30',
-  inclinedPlaneShallow: '7ed4285c590cbc68',
-  inclinedPlaneLabelled: '71f26b8e189484f2',
-  inclinedPlaneUnknownAngle: 'c407f8198b7df764',
-  inclinedPlaneSteep: '08c12208ca7cee8e',
-  inclinedPlaneVerySteep: '08b63c2b6a1517cd',
-  inclinedPlaneMarked: 'c343a4758a10a76c',
-  inclinedPlaneRightAngle: 'a209d59ed3956aa8',
+  inclinedPlane: 'a68d967f7a467542',
+  inclinedPlaneShallow: 'ea3c4f1500e75cb7',
+  inclinedPlaneLabelled: '9508077c6431b852',
+  inclinedPlaneUnknownAngle: '1481bf6c3ceb91a1',
+  inclinedPlaneSteep: '2ba7f39335e62046',
+  inclinedPlaneVerySteep: 'fc7ba0bedcf27efb',
+  inclinedPlaneMarked: 'c4084a07930ae99d',
+  inclinedPlaneRightAngle: 'd8cba862d069dcd5',
   pulleyHanging: '2e06fd003b134368',
   pulleyTable: 'f3500e5beebfb921',
   pulleyTableAcceleration: '05fc7105ebfc12c1',
@@ -512,11 +529,11 @@ const PINNED = {
   motionLineCatchUp: 'c34481c416c0353b',
   velocityTimeReadingAids: '3378d658baeb85de',
   motionLineKey: '76cd0ec4084653f8',
-  projectileLevel: '99655e9d8c4df894',
-  projectileWall: 'ba4757dea35a7b6f',
-  projectileBelow: '38f8523281341fdb',
-  projectileHidden: 'c932574f79da11e0',
-  projectileCliff: '8a15ad75fb215c3c',
+  projectileLevel: '7b08585e4a8414e2',
+  projectileWall: '0996130a2d84c10a',
+  projectileBelow: 'abf9782c2a5b3f17',
+  projectileHidden: '4fbfc27f8739db2d',
+  projectileCliff: '54166a1c6c050836',
 };
 
 test('every figure is deterministic and its output is pinned', () => {
