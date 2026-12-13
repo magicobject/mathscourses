@@ -144,7 +144,7 @@ export const FIGURES = {
     body: 'block',
     bodyLabel: '8 kg',
     ...FLOOR,
-    forces: [['50 N', 30, lengthOf(50, 78.4)], ['W', DOWN, 1.4], ['R', UP, lengthOf(53.4, 78.4), 'force', SQUARE], ['F', LEFT, lengthOf(43.3, 78.4)]],
+        forces: [['50 N', 30, 0.64], ['W', DOWN, 1], ['R', UP, 0.68, 'force', SQUARE], ['F', LEFT, 0.55]],
     marks: [arc(RIGHT, 30, '30')],
   }),
   'resolving-forces-q-three-forces': () => diagram('q-three-forces', {
