@@ -1,0 +1,819 @@
+<main class="book strand-me-forces" data-calc="scientific" data-book-page="topic" data-topic="connected-particles">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Forces and Newton&rsquo;s laws &middot; Part 1</span>
+      <h1>Connected particles and pulleys</h1>
+      <p class="lead">A car tows a caravan. A bucket and its counterweight hang on either side of a pulley. A crane lifts one load while a second load hangs below it. In each case two bodies are joined by a string, so they move together, and the string pulls on both of them. This page shows how to write one equation for each body, solve the pair of equations, and find the acceleration and the tension in the string. You will also see how to treat the joined bodies as one system.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Connected particles on slopes and rough surfaces, later in this course, where the same method meets resolving forces and friction.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Connected particles and pulleys</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on Newton&rsquo;s second law in this course, for {m:F=ma} on one body and for the constant-acceleration formulae, and on GCSE <a href="../gcse/simultaneous-equations.html">Simultaneous equations</a>, for solving two equations with two unknowns. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-particles-joined-along-a-line">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> The Department for Education content for AS and A-level Mathematics includes problems with smooth pulleys and connected particles (item R4 of its mechanics content). Edexcel&rsquo;s specification names lift problems (8.4), and OCR A names trains, cars, lifts and cranes (3.03c and 3.03k). Check your own board&rsquo;s specification for the details.</p>
+    <p><b>Which way is positive?</b> Before you write an equation, say which direction is positive. For each particle on this page, the direction in which it accelerates is positive. If you choose the wrong way, the acceleration comes out negative.</p>
+    <p><b>Accuracy and units.</b> Take {m:g=9.8} metres per second squared unless a question says otherwise. Every question that asks for a number says how accurately to give it. &ldquo;Exactly&rdquo; means the full value that the numbers in the question give. In an exam, give 2 or 3 significant figures unless told otherwise, because {m:g=9.8} is itself rounded. Forces are in newtons and accelerations are in metres per second squared. Type the number only, with no units.</p>
+    <p><b>Reading the figures.</b> Each arrow starts on its particle. A dashed arrow labelled {m:a} shows the acceleration and is not a force. A force whose size is given is drawn to scale against the other given forces along the same line. A force whose size is the thing to find, such as {m:T}, is drawn at one neutral length, so its length does not show its size.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A resultant force of 36 newtons acts on a particle of mass 9 kilograms. Find its acceleration, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:F=ma}.</li><li>Divide both sides of {m:36=9a} by 9.</li></ol>
+      <ul class="wrong">
+        <li data-if="324">That is {m:36*9}. The acceleration is the force divided by the mass.</li>
+        <li data-if="0.25">That is {m:frac(9, 36)}. Divide the force by the mass, not the mass by the force.</li>
+      </ul>
+      <div class="solution"><p>{m:F=ma} gives {m:36=9a}, so {m:a=frac(36, 9)=4}. The acceleration is 4 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Solve the simultaneous equations {m:p+q=11} and {m:p-q=3}. Give the value of {m:p}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add the two equations, so that {m:q} cancels.</li><li>{m:2p=14}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:q}. Adding the equations gives {m:p}: {m:2p=14}.</li>
+        <li data-if="14">That is {m:2p}. Divide by 2 to get {m:p}.</li>
+      </ul>
+      <div class="solution"><p>Adding: {m:(p+q)+(p-q)=11+3}, so {m:2p=14} and {m:p=7}. Then {m:q=11-7=4}. Check: {m:7-4=3}.</p></div>
+    </div>
+    <div class="q" data-answers="68.6" data-mode="value">
+      <p class="qtext">Find the weight of a particle of mass 7 kilograms, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Weight is mass times {m:g}.</li><li>{m:7*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="70">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+        <li data-if="0.714">That is {m:7/9.8}. Weight is the mass multiplied by {m:g}, not divided.</li>
+      </ul>
+      <div class="solution"><p>{m:W=mg=7*9.8=68.6}. The weight is 68.6 N.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Find {m:T}, exactly, if {m:T-12=3a} and {m:a=2}. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:a=2} into the right-hand side first.</li><li>{m:T-12=6}. Add 12 to both sides.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the right-hand side, {m:3a}. Add 12 to both sides to get {m:T}.</li>
+        <li data-if="-6">That takes 12 away from 6. The 12 is taken from {m:T} on the left, so add it to both sides.</li>
+      </ul>
+      <div class="solution"><p>{m:T-12=3*2=6}, so {m:T=6+12=18}.</p></div>
+    </div>
+    <div class="q" data-answers="49" data-mode="value">
+      <p class="qtext">A particle of mass 5 kilograms hangs at rest from a light string. Find the tension in the string, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>At rest, the resultant force is zero. Which two forces act on the particle?</li><li>The tension equals the weight, {m:5*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the mass in kilograms. The tension is a force, so find the weight first.</li>
+        <li data-if="50">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+      </ul>
+      <div class="solution"><p>The particle is at rest, so {m:T-W=0}. With {m:W=5*9.8=49}, the tension is 49 N.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Particles joined along a line</h2>
+    <p><b>An example first.</b> A car tows a caravan along a level road. The car and the caravan are two bodies, and the tow-bar joins them. The forces on the car are not the forces on the caravan, so each needs its own equation. What links the two equations is the tow-bar. In this topic the bodies are particles, and the tow-bar, rope or string is a <em>light inextensible string</em>. Light means it has no mass. Inextensible means it does not stretch.</p>
+    <div class="key">
+      <p><b>Key idea:</b> two particles joined by a light inextensible string that stays taut</p>
+      <ul class="tick">
+        <li><b>They have the same acceleration.</b> The string does not stretch, so one particle cannot speed up faster than the other.</li>
+        <li><b>The tension {m:T} is the same at both ends of the string.</b> The string has no mass, so nothing is left to change the tension along it.</li>
+        <li><b>The string pulls each particle towards the other.</b> The pull on the particle in front points backwards. The pull on the particle behind points forwards.</li>
+      </ul>
+      <p>Why these three facts hold is explained in &ldquo;Why it works&rdquo;, at the end.</p>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the method for two connected particles</p>
+      <ol class="steps"><li>Draw a force diagram for each particle.</li><li>For each particle, choose the direction it accelerates as positive.</li><li>Write {m:F=ma} for each particle: the resultant force in that direction equals the mass times {m:a}.</li><li>Solve the two equations together. Adding them removes {m:T}, which gives {m:a}. Then put {m:a} back to find {m:T}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two particles on a smooth table</h3>
+      <p>Particle A has a mass of 6 kg and particle B has a mass of 4 kg. They lie on a smooth horizontal table, joined by a light inextensible string. A horizontal force of 30 N pulls A directly away from B, along the line of the string. Find the acceleration and the tension in the string.</p>
+      <figure class="figure-lg">{fig:connected-particles-table-a}<figcaption>The forces on A. The 30 N force and the tension {m:T} are along the table, and the weight and the normal reaction are at right angles to it.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-particles-table-b}<figcaption>The forces on B. The string pulls it towards A.</figcaption></figure>
+      <ol class="steps"><li>The weight and the normal reaction on each particle cancel, because neither particle accelerates up or down. Only the forces along the table matter. Both particles accelerate to the right, so take right as positive for both.</li><li>For B, the only force along the table is {m:T}, to the right: {m:T=4a}.</li><li>For A, 30 N acts to the right and {m:T} acts to the left: {m:30-T=6a}.</li><li>Add the two equations. The {m:T} terms cancel: {m:30=10a}, so {m:a=3}.</li><li>Put {m:a=3} into the equation for B: {m:T=4*3=12}.</li></ol>
+      <p>The acceleration is 3 metres per second squared and the tension is 12 N. Check with A: {m:30-12=18}, and {m:6*3=18}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a lorry and a trailer</h3>
+      <p>A lorry of mass 800 kg pulls a trailer of mass 400 kg along a straight horizontal road, by a light inextensible tow-bar. The lorry&rsquo;s driving force is 2400 N. A resistance of 240 N acts on the trailer. The resistance to the lorry is small, so ignore it. Find the acceleration and the tension in the tow-bar.</p>
+      <figure class="figure-lg">{fig:connected-particles-lorry}<figcaption>The forces on the lorry.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-particles-trailer}<figcaption>The forces on the trailer.</figcaption></figure>
+      <ol class="steps"><li>Both accelerate forwards, so take forwards as positive for both.</li><li>For the trailer, the tension pulls it forwards and the resistance acts backwards: {m:T-240=400a}.</li><li>For the lorry, the driving force acts forwards and the tension pulls it backwards: {m:2400-T=800a}.</li><li>Add: {m:2160=1200a}, so {m:a=1.8}.</li><li>From the trailer: {m:T=240+400*1.8=240+720=960}.</li></ol>
+      <p>The acceleration is 1.8 metres per second squared and the tension is 960 N. Check with the lorry: {m:2400-960=1440}, and {m:800*1.8=1440}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A box A of mass 5 kg and a box B of mass 3 kg lie on smooth ice, joined by a light inextensible string. A horizontal force of 40 N pulls A directly away from B, along the string. Take the direction of the force as positive.</p>
+      <ol class="steps"><li>For B: {m:T=3a}. For A: {m:40-T=5a}. Adding gives {m:40=8a}, so {m:a=} <span class="blank" data-answers="5">___</span> metres per second squared.</li><li>Use {m:T=3a}. The tension is <span class="blank" data-answers="15">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(40, 8)=5}, and {m:T=3*5=15}. Check with A: {m:40-15=25}, and {m:5*5=25}.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A van of mass 700 kg pulls a trailer of mass 300 kg along a straight horizontal road, by a light inextensible tow-bar. The van&rsquo;s driving force is 3000 N. A resistance of 100 N acts on the trailer, and the resistance to the van is ignored. Take forwards as positive.</p>
+      <ol class="steps"><li>For the trailer: {m:T-100=300a}. For the van: {m:3000-T=700a}. Adding gives {m:2900=1000a}, so {m:a=} <span class="blank" data-answers="2.9">___</span> metres per second squared.</li><li>From the trailer, {m:T=100+300a}. The tension is <span class="blank" data-answers="970">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=2900/1000=2.9}, and {m:T=100+300*2.9=100+870=970}. Check with the van: {m:3000-970=2030}, and {m:700*2.9=2030}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: particles joined along a line</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Particle A has a mass of 12 kg and particle B has a mass of 3 kg. They lie on a smooth horizontal table, joined by a light inextensible string. A horizontal force of 60 N pulls A directly away from B, along the string. Find the acceleration of the particles, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:F=ma} for each particle, with the direction of the pull as positive. The tension is the same in both equations.</li><li>For B: {m:T=3a}. For A: {m:60-T=12a}. Add the two equations.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:frac(60, 12)}, which uses only the mass of A. The force moves both particles, so the mass is {m:12+3}.</li>
+        <li data-if="20">That is {m:frac(60, 3)}, which uses only the mass of B. The force moves both particles, so the mass is {m:12+3}.</li>
+      </ul>
+      <div class="solution"><p>For B: {m:T=3a}. For A: {m:60-T=12a}. Adding: {m:60=15a}, so {m:a=4}. The acceleration is 4 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="42" data-mode="value">
+      <p class="qtext">Two trolleys, A of mass 2 kg and B of mass 6 kg, are joined by a light inextensible string on a smooth horizontal floor. A horizontal force of 56 N pulls A directly away from B, along the string. Find the tension in the string, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the acceleration first: write {m:F=ma} for each trolley and add.</li><li>The only horizontal force on B is the tension, so {m:T=6a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="56">That is the pulling force on A. The tension is the force on B, which is smaller, because some of the 56 N is needed to accelerate A.</li>
+        <li data-if="14">That is {m:2*7}, the mass of A times the acceleration. The tension is the only force on B, so it is {m:6a}.</li>
+      </ul>
+      <div class="solution"><p>For B: {m:T=6a}. For A: {m:56-T=2a}. Adding: {m:56=8a}, so {m:a=7}. Then {m:T=6*7=42}. The tension is 42 N.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A speedboat of mass 500 kg tows a dinghy of mass 300 kg along a straight line by a light inextensible rope. The boat&rsquo;s engine gives a forward force of 1700 N. A water resistance of 100 N acts on the dinghy. The resistance to the boat is ignored. Find the acceleration of the boat, in metres per second squared, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-particles-q-dinghy}</figure>
+      <ol class="ladder"><li>Write {m:F=ma} for the dinghy and for the boat, with forwards positive, and add the two equations.</li><li>Dinghy: {m:T-100=300a}. Boat: {m:1700-T=500a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.125">That is {m:frac(1700, 800)}. It leaves out the 100 N resistance on the dinghy, which takes away from the force that accelerates the pair.</li>
+        <li data-if="3.2">That is {m:frac(1600, 500)}, which uses only the mass of the boat. The same acceleration belongs to the boat and the dinghy, so the mass is {m:500+300}.</li>
+      </ul>
+      <div class="solution"><p>Adding the equations: {m:1700-100=800a}, so {m:a=frac(1600, 800)=2}. The acceleration is 2 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two particles move in a straight line, joined by a light inextensible string that stays taut. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>Both particles have the same acceleration, and the string pulls with the same force at each end</li>
+        <li data-why="The string does not stretch, so both particles keep the same speed as each other. A lighter particle does not get ahead.">The lighter particle has the greater acceleration, because the same pull moves less mass</li>
+        <li data-why="A light string has no mass, so the pull at one end must equal the pull at the other. A heavier particle does not get a larger pull.">The string pulls the heavier particle with the larger force</li>
+      </ul>
+      <ol class="ladder"><li>Think about what would happen to the string if one particle moved faster than the other.</li><li>A string with no mass cannot have a tension that changes along its length.</li></ol>
+      <div class="solution"><p>The string does not stretch, so the particles share an acceleration. The string has no mass, so its tension is the same at both ends.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. One particle hanging below another</h2>
+    <p><b>An example first.</b> A crane lifts a block with a cable. A second block hangs from the first by a rope. The blocks go up together, so they have the same acceleration. The cable and the rope are two different strings, so they have different tensions. Call the tension in the rope between the blocks {m:T}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> one particle hanging below another</p>
+      <ul class="tick">
+        <li>The lower particle has two forces on it: its weight, downwards, and the tension {m:T} in the string above it, upwards.</li>
+        <li>The upper particle has three forces: the pull of the cable, upwards, its own weight, downwards, and the tension {m:T}, also downwards, because the string pulls the upper particle towards the lower one.</li>
+        <li>Both accelerate the same way. If they go up, take up as positive. If they go down, take down as positive.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: lifting two blocks</h3>
+      <p>A cable pulls a block A of mass 8 kg upwards with a force of 120 N. A block B of mass 2 kg hangs below A, joined to it by a light inextensible string. The blocks accelerate upwards. Find the acceleration and the tension in the string.</p>
+      <figure class="figure-lg">{fig:connected-particles-lift-a}<figcaption>The forces on A. The weight and the string&rsquo;s tension both point down, so they are drawn side by side.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-particles-lift-b}<figcaption>The forces on B.</figcaption></figure>
+      <ol class="steps"><li>Take up as positive. The weights are {m:8*9.8=78.4} N for A and {m:2*9.8=19.6} N for B.</li><li>For B, the tension acts up and the weight acts down: {m:T-19.6=2a}.</li><li>For A, the cable acts up, and the weight and the tension act down: {m:120-T-78.4=8a}, which is {m:41.6-T=8a}.</li><li>Add the two equations: {m:22=10a}, so {m:a=2.2}.</li><li>From the equation for B: {m:T=19.6+2*2.2=19.6+4.4=24}.</li></ol>
+      <p>The acceleration is 2.2 metres per second squared and the tension is 24 N. Check with A: {m:120-24-78.4=17.6}, and {m:8*2.2=17.6}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: lowering two blocks</h3>
+      <p>A cable pulls up on a block A of mass 30 kg with a force of 400 N. A block B of mass 20 kg hangs below A, joined to it by a light inextensible string. The blocks accelerate downwards. Find the acceleration and the tension in the string.</p>
+      <figure class="figure-lg">{fig:connected-particles-lower-a}<figcaption>The forces on A.</figcaption></figure>
+      <figure class="figure-lg">{fig:connected-particles-lower-b}<figcaption>The forces on B.</figcaption></figure>
+      <ol class="steps"><li>The blocks accelerate downwards, so take down as positive. The weights are {m:30*9.8=294} N for A and {m:20*9.8=196} N for B.</li><li>For B, the weight acts down and the tension acts up: {m:196-T=20a}.</li><li>For A, the weight and the tension act down, and the cable acts up: {m:294+T-400=30a}, which is {m:T-106=30a}.</li><li>Add: {m:90=50a}, so {m:a=1.8}.</li><li>From the equation for B: {m:T=196-20*1.8=196-36=160}.</li></ol>
+      <p>The acceleration is 1.8 metres per second squared, downwards, and the tension is 160 N. Check with A: {m:294+160-400=54}, and {m:30*1.8=54}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A cable pulls a box A of mass 12 kg upwards with a force of 195 N. A box B of mass 3 kg hangs below A, joined to it by a light inextensible string. The boxes accelerate upwards. Take up as positive.</p>
+      <ol class="steps"><li>The weights are {m:12*9.8=117.6} N and {m:3*9.8=29.4} N. For B: {m:T-29.4=3a}. For A: {m:195-T-117.6=12a}.</li><li>Adding gives <span class="blank" data-answers="48">___</span> {m:=15a}, so {m:a=} <span class="blank" data-answers="3.2">___</span> metres per second squared.</li><li>From the equation for B, the tension is <span class="blank" data-answers="39">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:195-117.6-29.4=48}, so {m:48=15a} and {m:a=3.2}. Then {m:T=29.4+3*3.2=29.4+9.6=39}. Check with A: {m:195-39-117.6=38.4}, and {m:12*3.2=38.4}.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A cable pulls up on a crate A of mass 25 kg with a force of 332 N. A crate B of mass 15 kg hangs below A, joined to it by a light inextensible string. The crates accelerate downwards. Take down as positive.</p>
+      <ol class="steps"><li>The weights are {m:25*9.8=245} N and {m:15*9.8=147} N. For B: {m:147-T=15a}. For A: {m:245+T-332=25a}, which is {m:T-87=25a}.</li><li>Adding gives {m:60=40a}, so {m:a=} <span class="blank" data-answers="1.5">___</span> metres per second squared.</li><li>From the equation for B, the tension is <span class="blank" data-answers="124.5">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(60, 40)=1.5}, and {m:T=147-15*1.5=147-22.5=124.5}. Check with A: {m:245+124.5-332=37.5}, and {m:25*1.5=37.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: one particle hanging below another</h2>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A rope pulls a bucket of mass 4 kg upwards with a force of 55 N. A pot of mass 1 kg hangs below the bucket, joined to it by a light inextensible string. The bucket and the pot accelerate upwards. Find the tension in the string, in newtons, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-particles-q-pot}</figure>
+      <ol class="ladder"><li>Write {m:F=ma} for the pot and for the bucket, with up as positive, and find the acceleration first.</li><li>Pot: {m:T-9.8=a}. Bucket: {m:55-T-39.2=4a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.8">That is the weight of the pot. The pot is accelerating upwards, so the string must pull with more than its weight.</li>
+        <li data-if="8.6">That is {m:9.8-1.2}. The pot accelerates upwards, so the acceleration adds to the weight in the tension: {m:T=9.8+1.2}.</li>
+      </ul>
+      <div class="solution"><p>Pot: {m:T-9.8=a}. Bucket: {m:55-T-39.2=4a}, which is {m:15.8-T=4a}. Adding: {m:6=5a}, so {m:a=1.2}. Then {m:T=9.8+1.2=11}. The tension is 11 N.</p></div>
+    </div>
+    <div class="q" data-answers="1.7" data-mode="value">
+      <p class="qtext">A cable pulls up on a block A of mass 14 kg with a force of 230 N. A block B of mass 6 kg hangs below A, joined to it by a light inextensible string. The blocks accelerate upwards. Find the acceleration, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:F=ma} for each block with up positive, and add the two equations.</li><li>Adding removes {m:T}: {m:230-(14+6)*9.8=(14+6)a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.5">That is {m:frac(230, 20)}. It leaves out the weights, which act downwards against the pull of the cable.</li>
+        <li data-if="1.5">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+      </ul>
+      <div class="solution"><p>For B: {m:T-58.8=6a}. For A: {m:230-T-137.2=14a}. Adding: {m:230-196=20a}, so {m:34=20a} and {m:a=1.7}. The acceleration is 1.7 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A cable lifts a block A. A block B of mass 5 kg hangs below A on a light inextensible string. The blocks accelerate upwards with acceleration {m:a}, and the tension in the string is {m:T}. Which equation is correct for B, with up as positive?</p>
+      <ul class="options">
+        <li data-correct>{m:T-49=5a}</li>
+        <li data-why="With up as positive and the acceleration upwards, the tension, which acts up, comes first. This equation is for a body that accelerates downwards.">{m:49-T=5a}</li>
+        <li data-why="The weight acts on B too. The resultant force is the tension minus the weight, and it is not zero because B accelerates.">{m:T=5a}</li>
+      </ul>
+      <ol class="ladder"><li>List the forces on B and say which way each acts.</li><li>The resultant upwards is the upward force minus the downward force.</li></ol>
+      <div class="solution"><p>B has its weight, {m:5*9.8=49} N, acting down, and the tension acting up. With up as positive, the resultant is {m:T-49}, and it equals {m:5a}.</p></div>
+    </div>
+    <div class="q" data-answers="2.3" data-mode="value">
+      <p class="qtext">A cable pulls up on a block A of mass 9 kg with a force of 90 N. A block B of mass 3 kg hangs below A, joined to it by a light inextensible string. The blocks accelerate downwards. Take down as positive. Find the acceleration, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:F=ma} for each block with down as positive, and add the two equations.</li><li>The weights act in the positive direction and the pull of the cable acts against it.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That is {m:frac(90, 12)}. It leaves out the weights, which are the forces that make the blocks go down.</li>
+        <li data-if="17.3">That is {m:frac(117.6+90, 12)}. The pull of the cable acts upwards, against the positive direction, so subtract it.</li>
+      </ul>
+      <div class="solution"><p>For B: {m:29.4-T=3a}. For A: {m:88.2+T-90=9a}. Adding: {m:29.4+88.2-90=12a}, so {m:27.6=12a} and {m:a=2.3}. The acceleration is 2.3 metres per second squared.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Two particles over a smooth pulley</h2>
+    <p><b>An example first.</b> A string runs over a pulley, and a particle hangs from each end. The heavier one goes down and pulls the lighter one up. The pulley is <em>smooth</em>, which means it has no friction, and it is fixed in place. The string slides over it freely and its tension does not change.</p>
+    <div class="key">
+      <p><b>Key idea:</b> two particles hanging over a smooth pulley</p>
+      <ul class="tick">
+        <li>The tension is the same on both sides of the pulley, because the pulley has no friction and only changes the direction of the string.</li>
+        <li>The particles have the same size of acceleration: when one goes up a distance, the other comes down the same distance, so the speeds match.</li>
+        <li>Take the direction each particle moves as positive for its own equation: down for the heavier particle and up for the lighter. Then {m:a} is the same positive number in both equations.</li>
+        <li>The tension is less than the weight of the heavier particle, and more than the weight of the lighter one. Use this to check an answer.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a 4 kilogram and a 3 kilogram particle</h3>
+      <p>Two particles, of masses 4 kg and 3 kg, hang at the ends of a light inextensible string that passes over a smooth fixed pulley. They are released from rest. Find the acceleration and the tension in the string.</p>
+      <figure class="figure-lg">{fig:connected-particles-pulley-hanging}<figcaption>The two particles. The weight arrows are drawn to scale, and the tension arrows are at one neutral length.</figcaption></figure>
+      <ol class="steps"><li>The 4 kg particle is heavier, so it goes down and the 3 kg particle goes up. The weights are {m:4*9.8=39.2} N and {m:3*9.8=29.4} N.</li><li>For the 4 kg particle, with down as positive: {m:39.2-T=4a}.</li><li>For the 3 kg particle, with up as positive: {m:T-29.4=3a}.</li><li>Add the two equations: {m:9.8=7a}, so {m:a=1.4}.</li><li>From the equation for the 3 kg particle: {m:T=29.4+3*1.4=29.4+4.2=33.6}.</li></ol>
+      <p>The acceleration is 1.4 metres per second squared and the tension is 33.6 N. This is between the two weights, 29.4 N and 39.2 N, as it should be. Check with the 4 kg particle: {m:39.2-33.6=5.6}, and {m:4*1.4=5.6}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the speed after a time</h3>
+      <p>Two particles, of masses 9 kg and 5 kg, hang at the ends of a light inextensible string that passes over a smooth fixed pulley. They are released from rest. Find the acceleration, the tension, and the speed of the particles 1.5 seconds after release.</p>
+      <figure class="figure-lg">{fig:connected-particles-pulley-hanging-second}<figcaption>The two particles, with the 9 kg particle going down.</figcaption></figure>
+      <ol class="steps"><li>The weights are {m:9*9.8=88.2} N and {m:5*9.8=49} N. The 9 kg particle goes down and the 5 kg particle goes up.</li><li>For the 9 kg particle: {m:88.2-T=9a}. For the 5 kg particle: {m:T-49=5a}.</li><li>Add: {m:39.2=14a}, so {m:a=2.8}.</li><li>From the 5 kg particle: {m:T=49+5*2.8=49+14=63}.</li><li>The acceleration is constant, and the particles start from rest, so {m:u=0}. Then {m:v=u+at=0+2.8*1.5=4.2}.</li></ol>
+      <p>The acceleration is 2.8 metres per second squared, the tension is 63 N, and the speed after 1.5 seconds is 4.2 metres per second.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two particles, of masses 5 kg and 2 kg, hang at the ends of a light inextensible string over a smooth fixed pulley. They are released from rest.</p>
+      <ol class="steps"><li>The weights are {m:5*9.8=49} N and {m:2*9.8=19.6} N. The 5 kg particle goes down. For it: {m:49-T=5a}. For the 2 kg particle, going up: {m:T-19.6=2a}.</li><li>Adding gives <span class="blank" data-answers="29.4">___</span> {m:=7a}, so {m:a=} <span class="blank" data-answers="4.2">___</span> metres per second squared.</li><li>From the 2 kg particle, the tension is <span class="blank" data-answers="28">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:49-19.6=29.4}, so {m:29.4=7a} and {m:a=4.2}. Then {m:T=19.6+2*4.2=19.6+8.4=28}, which is between 19.6 and 49.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two particles, of masses 11 kg and 3 kg, hang at the ends of a light inextensible string over a smooth fixed pulley. They are released from rest. Find the time the 11 kg particle takes to fall 2.8 m.</p>
+      <ol class="steps"><li>The weights are {m:11*9.8=107.8} N and {m:3*9.8=29.4} N. For the 11 kg particle, going down: {m:107.8-T=11a}. For the 3 kg particle, going up: {m:T-29.4=3a}.</li><li>Adding gives {m:78.4=14a}, so {m:a=} <span class="blank" data-answers="5.6">___</span> metres per second squared.</li><li>For the fall, {m:u=0}, so {m:s=frac(1, 2)at^2} gives {m:t^2=frac(2*2.8, a)}. The time is <span class="blank" data-answers="1">___</span> seconds.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(78.4, 14)=5.6}. Then {m:t^2=frac(5.6, 5.6)=1}, so {m:t=1}. The 11 kg particle takes 1 second.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two particles over a smooth pulley</h2>
+    <div class="q" data-answers="3.92" data-mode="value">
+      <p class="qtext">Particles of masses 7 kg and 3 kg hang at the ends of a light inextensible string over a smooth fixed pulley. They are released from rest. Find the acceleration of the particles, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-particles-q-pulley-hanging}</figure>
+      <ol class="ladder"><li>The 7 kg particle goes down, so write {m:F=ma} for it with down as positive. Write one for the 3 kg particle with up as positive.</li><li>{m:68.6-T=7a} and {m:T-29.4=3a}. Add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="39.2">That is {m:68.6-29.4}, the resultant force. Divide it by the total mass to get the acceleration.</li>
+        <li data-if="5.6">That is {m:frac(39.2, 7)}, which uses only the mass of the heavier particle. Both particles accelerate, so divide by {m:7+3}.</li>
+      </ul>
+      <div class="solution"><p>Adding {m:68.6-T=7a} and {m:T-29.4=3a}: {m:39.2=10a}, so {m:a=3.92}. The acceleration is 3.92 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="31.4" data-mode="value">
+      <p class="qtext">Parcels of masses 8 kg and 2 kg hang at the ends of a light inextensible string over a smooth fixed pulley. They are released from rest. Find the tension in the string, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the acceleration first, from the two equations. Then use the equation for the lighter parcel.</li><li>{m:78.4-T=8a} and {m:T-19.6=2a}. Adding gives {m:58.8=10a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="78.4">That is the weight of the 8 kg parcel. The tension is less than that, because the heavier parcel accelerates downwards.</li>
+        <li data-if="19.6">That is the weight of the 2 kg parcel. The tension is more than that, because the lighter parcel accelerates upwards.</li>
+      </ul>
+      <div class="solution"><p>Adding: {m:58.8=10a}, so {m:a=5.88}. Then {m:T=19.6+2*5.88=19.6+11.76=31.36}, which is 31.4 to 3 significant figures. It lies between 19.6 and 78.4.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A light string passes over a smooth fixed pulley with a particle at each end, and the particles are accelerating. Which statement about the tension is correct?</p>
+      <ul class="options">
+        <li data-correct>It is the same on both sides, because a smooth pulley only turns the string and exerts no force along it</li>
+        <li data-why="A smooth pulley has no friction to take any of the tension away, so the tension on both sides is equal.">It is larger on the side of the heavier particle</li>
+        <li data-why="If the tension equalled the weight of the heavier particle, its resultant force would be zero and it would not accelerate.">It is equal to the weight of the heavier particle</li>
+      </ul>
+      <ol class="ladder"><li>What would friction at the pulley do to the tension?</li><li>If the resultant force on the heavier particle is not zero, its tension and weight are not equal.</li></ol>
+      <div class="solution"><p>The pulley has no friction, so it does not change the size of the tension. The heavier particle accelerates, so its weight is greater than the tension.</p></div>
+    </div>
+    <div class="q" data-answers="58.8" data-mode="value">
+      <p class="qtext">Two particles, each of mass 6 kg, hang at the ends of a light inextensible string over a smooth fixed pulley. They are released from rest. Find the tension in the string, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The masses are equal. Will either particle accelerate?</li><li>If {m:a=0}, then for each particle the tension equals the weight.</li></ol>
+      <ul class="wrong">
+        <li data-if="117.6">That is the two weights added together. Each particle is pulled up by the tension, which is the same on both sides, and equals the weight of one particle.</li>
+        <li data-if="0">That would mean the string pulls with no force. The particles do not accelerate, but the string still holds each one up.</li>
+      </ul>
+      <div class="solution"><p>The weights are equal, so there is no resultant force and {m:a=0}. For one particle, {m:T-58.8=0}, so {m:T=58.8}. The tension is 58.8 N.</p></div>
+    </div>
+    <div class="q" data-answers="4.9" data-mode="value">
+      <p class="qtext">Particles of masses 10 kg and 6 kg hang at the ends of a light inextensible string over a smooth fixed pulley. They are released from rest. Find the speed of the particles 2 seconds after release, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the acceleration first, from {m:F=ma} for each particle. Then use {m:v=u+at}.</li><li>The total mass is {m:10+6}, and the resultant force is the difference of the weights.</li></ol>
+      <ul class="wrong">
+        <li data-if="19.6">That is {m:9.8*2}, which treats the particles as falling freely. The string holds them back, so the acceleration is less than {m:g}.</li>
+        <li data-if="2.45">That is the acceleration. The question asks for the speed after 2 seconds: {m:v=at}.</li>
+      </ul>
+      <div class="solution"><p>{m:98-T=10a} and {m:T-58.8=6a}. Adding: {m:39.2=16a}, so {m:a=2.45}. Then {m:v=0+2.45*2=4.9}. The speed is 4.9 metres per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. A particle on a table joined to a hanging particle</h2>
+    <p><b>An example first.</b> A particle rests on a smooth horizontal table. A string runs from it, along the table, over a smooth pulley at the edge, and down to a second particle that hangs beside the table. When you release it, the hanging particle goes down and pulls the first along the table. One particle moves sideways and the other moves down, but they have the same speed and the same acceleration, because the string stays taut.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a particle on a smooth table, joined over a pulley to a hanging particle</p>
+      <ul class="tick">
+        <li>For the particle on the table, the weight and the normal reaction cancel. The only force along the table is the tension {m:T}.</li>
+        <li>For the hanging particle, the weight acts down and the tension acts up. It accelerates down, so take down as positive for it.</li>
+        <li>The tension is the same on both sides of a smooth pulley, and both particles have the same size of acceleration.</li>
+        <li>If the hanging particle reaches the floor, the string goes slack. The tension becomes zero, so no force acts along the table, and the first particle then moves on at a constant speed.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a table and a hanging particle</h3>
+      <p>Particle A, of mass 4 kg, rests on a smooth horizontal table. A light inextensible string joins A to particle B, of mass 3 kg, and passes over a smooth pulley at the edge of the table. B hangs vertically. The system is released from rest. Find the acceleration and the tension in the string.</p>
+      <figure class="figure-lg">{fig:connected-particles-pulley-table}<figcaption>A on the table and B hanging. The weight and normal reaction of A are drawn to scale against the weight of B, and the tension arrows are at one neutral length.</figcaption></figure>
+      <ol class="steps"><li>The weight of B is {m:3*9.8=29.4} N. For A, the weight and the normal reaction cancel, so only {m:T} acts along the table, towards the pulley.</li><li>For A, taking towards the pulley as positive: {m:T=4a}.</li><li>For B, taking down as positive: {m:29.4-T=3a}.</li><li>Add: {m:29.4=7a}, so {m:a=4.2}.</li><li>From the equation for A: {m:T=4*4.2=16.8}.</li></ol>
+      <p>The acceleration is 4.2 metres per second squared and the tension is 16.8 N, which is less than the weight of B, 29.4 N. Check with B: {m:29.4-16.8=12.6}, and {m:3*4.2=12.6}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: B reaches the floor</h3>
+      <p>Particle A, of mass 6 kg, rests on a smooth horizontal table. A light inextensible string joins A to particle B, of mass 8 kg, over a smooth pulley at the edge of the table. B hangs 0.7 m above the floor. The system is released from rest. Find the speed of B as it reaches the floor, and say what happens to A after that.</p>
+      <figure class="figure-lg">{fig:connected-particles-pulley-table-second}<figcaption>A on the table and B hanging.</figcaption></figure>
+      <ol class="steps"><li>For A: {m:T=6a}. For B, with down as positive: {m:78.4-T=8a}, because {m:8*9.8=78.4}.</li><li>Add: {m:78.4=14a}, so {m:a=5.6}. (The tension is {m:T=6*5.6=33.6}.)</li><li>B starts from rest and falls 0.7 m: {m:v^2=u^2+2as=0+2*5.6*0.7=7.84}, so {m:v=2.8}.</li><li>When B reaches the floor, the string goes slack, so {m:T=0}. Nothing now acts on A along the smooth table, so A has no resultant force and moves on at constant speed.</li></ol>
+      <p>B reaches the floor at 2.8 metres per second. A then moves along the table at the constant speed of 2.8 metres per second.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 3 kg, rests on a smooth horizontal table. A light inextensible string joins A to particle B, of mass 1 kg, over a smooth pulley at the edge of the table. B hangs vertically. The system is released from rest.</p>
+      <ol class="steps"><li>For A: {m:T=3a}. For B, with down as positive: {m:9.8-T=a}.</li><li>Adding gives {m:9.8=4a}, so {m:a=} <span class="blank" data-answers="2.45">___</span> metres per second squared.</li><li>From the equation for A, the tension is <span class="blank" data-answers="7.35">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(9.8, 4)=2.45}, and {m:T=3*2.45=7.35}. Check with B: {m:9.8-7.35=2.45}, and {m:1*2.45=2.45}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a table and a hanging particle</h2>
+    <div class="q" data-answers="3.5" data-mode="value">
+      <p class="qtext">Particle A, of mass 9 kg, rests on a smooth horizontal table. A light inextensible string joins A to particle B, of mass 5 kg, over a smooth pulley at the edge of the table. B hangs vertically. The system is released from rest. Find the acceleration, in metres per second squared, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-particles-q-pulley-table}</figure>
+      <ol class="ladder"><li>Write {m:F=ma} for A along the table and for B downwards, then add the two equations.</li><li>{m:T=9a} and {m:49-T=5a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.8">That is {m:g}, the acceleration of B if nothing held it back. The string is also moving A, so the acceleration is less than {m:g}.</li>
+        <li data-if="17.64">That is {m:frac(9*9.8, 5)}, which swaps the masses. The force that makes the system move is the weight of B, and the mass moved is {m:9+5}.</li>
+      </ul>
+      <div class="solution"><p>{m:T=9a} and {m:49-T=5a}. Adding: {m:49=14a}, so {m:a=3.5}. The acceleration is 3.5 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="35.3" data-mode="value">
+      <p class="qtext">A block of mass 9 kg rests on a smooth horizontal table. A light inextensible string joins it to a ball of mass 6 kg, over a smooth pulley at the edge of the table. The ball hangs vertically. The system is released from rest. Find the tension in the string, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the acceleration first. Then the tension is the only force along the table on the block.</li><li>{m:T=9a} and {m:58.8-T=6a}. Adding gives {m:58.8=15a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="58.8">That is the weight of the ball. The ball accelerates downwards, so the tension holding it up is less than its weight.</li>
+        <li data-if="23.52">That is {m:6*3.92}, the mass of the ball times the acceleration. The tension is the force on the block, so it is {m:9a}.</li>
+      </ul>
+      <div class="solution"><p>Adding {m:T=9a} and {m:58.8-T=6a}: {m:58.8=15a}, so {m:a=3.92}. Then {m:T=9*3.92=35.28}, which is 35.3 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Particle A, of mass 3 kg, rests on a smooth horizontal table and is joined by a light inextensible string over a smooth pulley to particle B, of mass 6 kg, which hangs. The tension is {m:T} and the acceleration is {m:a}. Which pair of equations is correct?</p>
+      <figure class="qfig-lg">{fig:connected-particles-q-pulley-equations}</figure>
+      <ul class="options">
+        <li data-correct>{m:T=3a} for A, and {m:58.8-T=6a} for B</li>
+        <li data-why="B accelerates downwards, so its weight is greater than the tension and the resultant downwards is 58.8-T.">{m:T=3a} for A, and {m:T-58.8=6a} for B</li>
+        <li data-why="The weight of A acts down and is cancelled by the normal reaction. It does not appear in the equation along the table.">{m:T-29.4=3a} for A, and {m:58.8-T=6a} for B</li>
+      </ul>
+      <ol class="ladder"><li>For A, which forces act along the table?</li><li>For B, which is larger, the weight or the tension, when B accelerates down?</li></ol>
+      <div class="solution"><p>Along the table, A has only {m:T}, so {m:T=3a}. B has its weight, {m:6*9.8=58.8} N, down and the tension up, and it accelerates down, so {m:58.8-T=6a}.</p></div>
+    </div>
+    <div class="q" data-answers="3.43" data-mode="value">
+      <p class="qtext">A block of mass 6 kg rests on a smooth horizontal table. A light inextensible string joins it to a ball of mass 4 kg, over a smooth pulley at the edge of the table. The ball hangs vertically, and is released from rest. Find the speed of the ball after it has fallen 1.5 m, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the acceleration first, then use {m:v^2=u^2+2as}.</li><li>{m:T=6a} and {m:39.2-T=4a}, so {m:a=3.92}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.42">That is {m:sqrt(2*9.8*1.5)}, which treats the ball as falling freely. The string holds it back, so the acceleration is less than {m:g}.</li>
+        <li data-if="11.76">That is {m:v^2}. Take the square root to get the speed.</li>
+      </ul>
+      <div class="solution"><p>Adding {m:T=6a} and {m:39.2-T=4a}: {m:39.2=10a}, so {m:a=3.92}. Then {m:v^2=0+2*3.92*1.5=11.76}, so {m:v=3.43} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="6.3" data-mode="value">
+      <p class="qtext">A block of mass 12 kg rests on a smooth horizontal table. A light inextensible string joins it to a ball of mass 9 kg, over a smooth pulley at the edge of the table. The ball hangs 2.1 m above the floor and is released from rest. It lands without bouncing. The table is long enough for the block to keep moving. Find the distance the block moves in the 1.5 seconds after the ball lands, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>First find the acceleration, then the speed when the ball lands. Then ask what force acts on the block afterwards.</li><li>{m:a=4.2} and {m:v^2=2*4.2*2.1=17.64}, so {m:v=4.2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.725">That is {m:frac(1, 2)*4.2*1.5^2}, which keeps the acceleration going. Once the ball lands, the string is slack, so the block has no resultant force.</li>
+        <li data-if="0">The block does not stop. The table is smooth, and once the string is slack nothing slows the block.</li>
+      </ul>
+      <div class="solution"><p>{m:T=12a} and {m:88.2-T=9a}, so {m:88.2=21a} and {m:a=4.2}. When the ball lands, {m:v^2=0+2*4.2*2.1=17.64}, so {m:v=4.2}. The string then goes slack, so the block moves at constant speed: {m:4.2*1.5=6.3}. It moves 6.3 m.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Treating the particles as one system</h2>
+    <p><b>An example first.</b> Three sledges are joined in a line by ropes, and a child pulls the first one. To find the acceleration, you do not need the tensions in the ropes. You can treat the three sledges as one particle whose mass is the total, and write {m:F=ma} once. This is the quickest way to find an acceleration when the particles all share it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the whole system as one particle</p>
+      <ul class="tick">
+        <li>The mass is the total of the masses.</li>
+        <li>Only <em>external</em> forces go in the equation: forces from outside the system, such as a pull, a driving force, a resistance or a weight. Count the ones that act along the direction of motion.</li>
+        <li>The tension is an <em>internal</em> force. The string pulls one particle one way and the other particle the opposite way, with equal size, so the two cancel when you add. The tension does not appear in the equation for the whole system.</li>
+        <li>The whole-system equation gives {m:a}. To find a tension, write {m:F=ma} for one particle or for one group of particles.</li>
+        <li>This works only when every particle has the same acceleration, so the string must stay taut. Over a pulley, &ldquo;the direction of motion&rdquo; follows the string.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three sledges</h3>
+      <p>A child pulls three sledges in a line over smooth ice, with a horizontal force of 72 N on the first sledge, which has a mass of 12 kg. The sledges behind it have masses 8 kg and 4 kg. They are joined by light inextensible ropes. Find the acceleration, and the tension {m:X} in the rope between the 12 kg and 8 kg sledges, and the tension {m:Y} in the rope between the 8 kg and 4 kg sledges.</p>
+      <figure class="figure-lg">{fig:connected-particles-sledges}<figcaption>The three sledges as one particle. The ropes are inside the system, so no tension is drawn.</figcaption></figure>
+      <ol class="steps"><li>The whole system has mass {m:12+8+4=24} kg. The only external force along the ice is the 72 N pull: {m:72=24a}, so {m:a=3}.</li><li>The rope with tension {m:Y} is the only horizontal force on the 4 kg sledge: {m:Y=4*3=12}.</li><li>The rope with tension {m:X} pulls the 8 kg and 4 kg sledges together, and they have mass {m:8+4=12} kg: {m:X=12*3=36}.</li></ol>
+      <p>The acceleration is 3 metres per second squared, and the tensions are 36 N and 12 N. Check with the first sledge: {m:72-36=36}, and {m:12*3=36}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a table and a hanging particle, as one system</h3>
+      <p>Particle A, of mass 4 kg, rests on a smooth horizontal table. A light inextensible string joins A to particle B, of mass 1 kg, over a smooth pulley at the edge of the table. B hangs vertically. The system is released from rest. Find the acceleration and the tension in the string.</p>
+      <figure class="figure-lg">{fig:connected-particles-system-table}<figcaption>The two particles as one system along the string. The weight of the hanging particle is the only external force along the direction of motion.</figcaption></figure>
+      <ol class="steps"><li>The mass of the system is {m:4+1=5} kg. The weight of A is cancelled by the normal reaction, at right angles to the motion. The weight of B, {m:1*9.8=9.8} N, acts along the direction of motion, which follows the string.</li><li>For the whole system: {m:9.8=5a}, so {m:a=1.96}.</li><li>The tension is the only force along the table on A: {m:T=4*1.96=7.84}.</li></ol>
+      <p>The acceleration is 1.96 metres per second squared and the tension is 7.84 N. Check with B: {m:9.8-7.84=1.96}, and {m:1*1.96=1.96}.</p>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the whole-system result in letters</p>
+      <ul class="tick">
+        <li>A particle of mass {m:M} hangs and a particle of mass {m:m} is on a smooth table. The only external force along the motion is the weight {m:Mg}, so {m:Mg=(M+m)a}. Then {m:a=frac(Mg, M+m)}, and the tension is {m:T=ma=frac(mMg, M+m)}.</li>
+        <li>Both particles hang, with {m:M} the heavier. The weights act in opposite ways along the string, so {m:(M-m)g=(M+m)a} and {m:a=frac((M-m)g, M+m)}.</li>
+        <li>Check the pattern with the first worked example of lesson 3: {m:M=4}, {m:m=3} gives {m:a=frac(1*9.8, 7)=1.4}.</li>
+        <li>These are results to recognise. In an exam, the method (one equation for each particle) is the safer way to show your working.</li>
+      </ul>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A tractor of mass 1200 kg pulls two trailers, of masses 400 kg and 200 kg, in a line along a straight horizontal road. They are joined by light inextensible tow-bars. The tractor&rsquo;s driving force is 1800 N, and all resistances are ignored. Find the acceleration, and the tension {m:X} in the tow-bar between the tractor and the first trailer.</p>
+      <ol class="steps"><li>For the whole system: {m:1800=(1200+400+200)a}, so {m:a=} <span class="blank" data-answers="1">___</span> metre per second squared.</li><li>The tow-bar with tension {m:X} pulls both trailers, which have a total mass of 600 kg. The tension is <span class="blank" data-answers="600">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(1800, 1800)=1}, and {m:X=(400+200)*1=600}. Check with the tractor: {m:1800-600=1200}, and {m:1200*1=1200}.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two particles, of masses 8 kg and 6 kg, hang at the ends of a light inextensible string over a smooth fixed pulley. They are released from rest. Find the acceleration and the tension.</p>
+      <ol class="steps"><li>Along the string, the weight of the 8 kg particle acts forwards and the weight of the 6 kg particle acts backwards: {m:(8-6)*9.8=(8+6)a}, so {m:a=} <span class="blank" data-answers="1.4">___</span> metres per second squared.</li><li>For the 6 kg particle, going up, {m:T-58.8=6a}. The tension is <span class="blank" data-answers="67.2">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(19.6, 14)=1.4}, and {m:T=58.8+6*1.4=58.8+8.4=67.2}, which is between 58.8 and 78.4.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the whole system</h2>
+    <div class="q" data-answers="1.7" data-mode="value">
+      <p class="qtext">A car of mass 1000 kg tows a caravan of mass 600 kg along a straight horizontal road, by a light inextensible tow-bar. The car&rsquo;s driving force is 3200 N. The total resistance to the motion of the car and the caravan together is 480 N. Find the acceleration, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Treat the car and the caravan as one particle. Which forces act on the system from outside, along the road?</li><li>{m:3200-480=(1000+600)a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:frac(3200, 1600)}. It leaves out the 480 N resistance, which acts against the driving force.</li>
+        <li data-if="2.72">That is {m:frac(3200-480, 1000)}, which uses only the mass of the car. The caravan moves too, so the mass is {m:1000+600}.</li>
+      </ul>
+      <div class="solution"><p>For the whole system: {m:3200-480=1600a}, so {m:2720=1600a} and {m:a=1.7}. The acceleration is 1.7 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="3000" data-mode="value">
+      <p class="qtext">An engine of mass 20000 kg pulls two trucks, of masses 8000 kg and 2000 kg, in a line along a straight horizontal track. They are joined by light inextensible couplings. The engine&rsquo;s driving force is 9000 N, and all resistances are ignored. Find the tension in the coupling between the engine and the first truck, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the acceleration of the whole train first.</li><li>That coupling pulls both trucks, so use their total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="9000">That is the driving force. Some of it accelerates the engine itself, so the tension in the coupling is smaller.</li>
+        <li data-if="2400">That is {m:8000*0.3}, which uses only the first truck. The coupling pulls both trucks, so the mass is {m:8000+2000}.</li>
+      </ul>
+      <div class="solution"><p>For the whole train: {m:9000=30000a}, so {m:a=0.3}. The coupling next to the engine pulls both trucks, which have mass {m:8000+2000=10000}: {m:T=10000*0.3=3000}. The tension is 3000 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two particles A and B are joined by a light inextensible string and move along a smooth horizontal table, pulled by a force on A. You write one equation for the system of A and B together. Why does the tension not appear in it?</p>
+      <ul class="options">
+        <li data-correct>The string pulls A and B with equal and opposite forces, so the tension is internal and the two cancel</li>
+        <li data-why="The tension is not zero. Each particle still feels it. It is left out of the whole-system equation only because the two pulls cancel.">The tension is zero when the particles move together</li>
+        <li data-why="The tension is a real force, and it appears in the equation for each particle separately. Its absence in the system equation has another reason.">The tension is too small to matter</li>
+      </ul>
+      <ol class="ladder"><li>What does the string do to A, and what does it do to B?</li><li>Add the two forces, taking the positive direction as the direction of motion.</li></ol>
+      <div class="solution"><p>The string pulls A backwards with {m:T} and B forwards with {m:T}. Added together, they give zero, so the tension does not appear in the equation for the whole system.</p></div>
+    </div>
+    <div class="q" data-answers="44.1" data-mode="value">
+      <p class="qtext">Particles of masses 9 kg and 3 kg hang at the ends of a light inextensible string over a smooth fixed pulley. They are released from rest. Find the tension in the string, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use one equation for the whole system to find the acceleration. Then use the equation for the lighter particle.</li><li>{m:(9-3)*9.8=(9+3)a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="88.2">That is the weight of the 9 kg particle. The tension is less than that, because the heavier particle accelerates downwards.</li>
+        <li data-if="29.4">That is the weight of the 3 kg particle. The tension is more than that, because the lighter particle accelerates upwards.</li>
+      </ul>
+      <div class="solution"><p>For the system: {m:58.8=12a}, so {m:a=4.9}. For the 3 kg particle, going up: {m:T-29.4=3*4.9}, so {m:T=29.4+14.7=44.1}. The tension is 44.1 N.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. The model works well when its assumptions are close to true, so you should know what each one says and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> Each body is treated as one point, so its size, its shape and any turning are ignored. This fails for a long object that turns, such as a ladder.</li>
+      <li><b>Light string, rope or tow-bar.</b> It has no mass, so the tension is the same all along it. For a heavy chain, the tension is larger at the top, where the chain holds up its own weight, than at the bottom.</li>
+      <li><b>Inextensible string.</b> It does not stretch, so both particles move the same distance in the same time and have the same acceleration. A bungee rope stretches a lot, so the two particles could then have different accelerations.</li>
+      <li><b>Taut string.</b> The string stays tight. It can only pull, never push. If the string goes slack, as when a hanging particle lands, the tension is zero and the particles move separately.</li>
+      <li><b>Smooth pulley.</b> It is fixed, has no friction and has no mass, so it only changes the direction of the string and the tension is the same on both sides. For a rough pulley, or a pulley with mass, the two tensions differ.</li>
+      <li><b>Smooth table.</b> It exerts only a normal reaction and no friction along the table. A rough table adds a resistance on the particle that moves along it (the Friction topic shows how to include it).</li>
+      <li><b>No air resistance, and constant {m:g}.</b> Unless a question says so, ignore the air and take {m:g=9.8}. For a fast-moving load, the air resistance would matter.</li>
+    </ul>
+    <p>If an assumption fails badly, the answer from the model is wrong. In an exam, name the assumptions the question tells you to use, and do not add forces that the question does not mention.</p>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the motion to the unknown mass or force</h2>
+    <p>So far you knew the masses and the pulling forces, and found the acceleration and the tension. Now turn it round: you know the acceleration or the tension, and the unknown is a mass or a force.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the masses and the forces to the acceleration and the tension: write one equation for each particle and add them to remove {m:T}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the acceleration or the tension to a mass or a force. With {m:a} known, an equation for one particle gives {m:T}. The equation for the other particle then has only the unknown mass or force in it.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the unknown mass</h3>
+      <p>A particle of mass 3 kg and a heavier particle of mass {m:M} kg hang at the ends of a light inextensible string over a smooth fixed pulley. The heavier particle goes down with an acceleration of 1.4 metres per second squared. Find {m:M}.</p>
+      <figure class="figure-lg">{fig:connected-particles-flip-pulley}<figcaption>The 3 kg particle goes up and the heavier particle goes down. The tension arrows are at one neutral length.</figcaption></figure>
+      <ol class="steps"><li>The 3 kg particle goes up, so {m:T-29.4=3*1.4=4.2}. Then {m:T=29.4+4.2=33.6}.</li><li>The heavier particle goes down, so its weight {m:9.8M} acts down and the tension acts up: {m:9.8M-33.6=1.4M}.</li><li>Collect the {m:M} terms: {m:8.4M=33.6}, so {m:M=4}.</li></ol>
+      <p>The heavier particle has a mass of 4 kg.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 6 kg, rests on a smooth horizontal table. A light inextensible string joins A to particle B, of mass {m:M} kg, over a smooth pulley at the edge of the table. B hangs vertically, and the particles accelerate at 4.2 metres per second squared. Find {m:M}.</p>
+      <ol class="steps"><li>For A: {m:T=6a}, with {m:a=4.2}. The tension is <span class="blank" data-answers="25.2">___</span> newtons.</li><li>For B, with down as positive: {m:9.8M-T=4.2M}, so {m:5.6M=T}. Then {m:M=frac(T, 5.6)=} <span class="blank" data-answers="4.5">___</span> kilograms.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:T=6*4.2=25.2}, and {m:M=frac(25.2, 5.6)=4.5}. Check: {m:a=frac(4.5*9.8, 10.5)=4.2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Particle A, of mass 5 kg, rests on a smooth horizontal table. A light inextensible string joins A to particle B, of mass {m:M} kg, over a smooth pulley at the edge of the table. B hangs vertically. The tension in the string is 14 N. Find {m:M}, in kilograms, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:connected-particles-q-flip-table}</figure>
+      <ol class="ladder"><li>The tension is the only force on A along the table, so find the acceleration first.</li><li>{m:14=5a}. Then write {m:F=ma} for B.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.8">That is the acceleration, {m:a=frac(14, 5)}. You still need to find the mass of B from its equation.</li>
+        <li data-if="1.43">That is {m:frac(14, 9.8)}, which treats B as hanging at rest with the tension equal to its weight. B accelerates downwards, so its weight is more than 14 N.</li>
+      </ul>
+      <div class="solution"><p>For A: {m:14=5a}, so {m:a=2.8}. For B, down as positive: {m:9.8M-14=2.8M}, so {m:7M=14} and {m:M=2}. The mass of B is 2 kg.</p></div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">Particle A, of mass 7 kg, and particle B, of mass 3 kg, lie on a smooth horizontal table, joined by a light inextensible string. A horizontal force of {m:P} newtons pulls A directly away from B, along the string. The tension in the string is 15 N. Find {m:P}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The tension is the only horizontal force on B, so find the acceleration from B first.</li><li>{m:15=3a}. Then write {m:F=ma} for A.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is the tension. The force on A has to pull A as well as supply the tension, so it is larger.</li>
+        <li data-if="35">That is {m:7*5}, the mass of A times the acceleration. The force {m:P} also has to overcome the tension pulling A back, so add 15.</li>
+      </ul>
+      <div class="solution"><p>For B: {m:15=3a}, so {m:a=5}. For A: {m:P-15=7*5}, so {m:P=35+15=50}. The force is 50 N.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A particle of mass 5 kg and a heavier particle of mass {m:M} kg hang at the ends of a light inextensible string over a smooth fixed pulley. The heavier particle goes down with an acceleration of 4.9 metres per second squared. Find {m:M}, in kilograms, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use the lighter particle first, which accelerates upwards. Find the tension.</li><li>{m:T-49=5*4.9}. Then write {m:F=ma} for the heavier particle.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That sets the tension equal to the weight of the lighter particle, 49 N. The lighter particle accelerates upwards, so the tension is larger than its weight.</li>
+      </ul>
+      <div class="solution"><p>For the 5 kg particle, going up: {m:T-49=24.5}, so {m:T=73.5}. For the heavier one, going down: {m:9.8M-73.5=4.9M}, so {m:4.9M=73.5} and {m:M=15}. The mass is 15 kg.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> a particle of mass 8 kg rests on a smooth table and is joined, over a smooth pulley at the edge, to a hanging particle of mass 2 kg. The hanging particle weighs 19.6 N, so the tension in the string is 19.6 N. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The hanging particle is accelerating downwards, so the tension is less than its weight</li>
+        <li data-why="The weight of the 8 kg particle is cancelled by the normal reaction. It does not pull on the string.">The tension should equal the weight of the 8 kg particle</li>
+        <li data-why="The table is smooth, which means no friction on the particle. The string is still taut and pulls the particle along the table.">The tension should be zero, because the table is smooth</li>
+      </ul>
+      <ol class="ladder"><li>Does the hanging particle stay at rest, or does it accelerate?</li><li>If it accelerates downwards, is its weight greater than the tension, or less?</li></ol>
+      <div class="solution"><p>The tension equals the weight only if the hanging particle is not accelerating. Here {m:19.6=10a}, so {m:a=1.96}, and the tension is {m:T=8*1.96=15.68}, which is less than 19.6 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> particles of masses 6 kg and 4 kg hang over a smooth pulley, and I take up as positive for both. For the 6 kg particle I write {m:T-58.8=6a}, and for the 4 kg particle I write {m:T-39.2=4a}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The 6 kg particle accelerates downwards, so with up as positive its acceleration is {m:-a}</li>
+        <li data-why="The string is light and the pulley is smooth, so the tension is the same in both equations.">The tension should be different in the two equations</li>
+        <li data-why="Both weights act on the particles, so they belong in the equations. The slip is in the direction of the acceleration.">The weights should be left out</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the 6 kg particle accelerate?</li><li>If up is positive, a downward acceleration is negative.</li></ol>
+      <div class="solution"><p>With up as positive, the 6 kg particle has acceleration {m:-a}, so its equation is {m:T-58.8=-6a}, which is {m:58.8-T=6a}. Choosing down as positive for it, as the page does, gives the same equation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> particles A, of mass 9 kg, and B, of mass 3 kg, lie on a smooth table, joined by a light inextensible string. A force of 48 N pulls A directly away from B. For the whole system I write {m:48-T=12a}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The tension is an internal force and cancels, so the equation for the whole system is {m:48=12a}</li>
+        <li data-why="The force pulls both particles along, because the string joins them, so the mass is 9+3.">The mass should be 9 kg, because the force acts on A</li>
+        <li data-why="The tension is inside the system, so it is not added to the 48 N. It cancels between the two particles.">The force should be {m:48+T}, because the string also pulls</li>
+      </ul>
+      <ol class="ladder"><li>Does the tension come from outside the system, or from inside?</li><li>The string pulls A backwards and B forwards, with the same size.</li></ol>
+      <div class="solution"><p>The tension acts on A and on B, with equal size and opposite directions, so the two cancel in the equation for the system. The equation is {m:48=12a}, which gives {m:a=4}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="1.96" data-mode="value">
+      <p class="qtext">Particles of masses 3 kg and 5 kg hang at the ends of a light inextensible string over a smooth fixed pulley. They are released from rest. Find the speed of the particles 0.8 seconds after release, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the acceleration first, then use {m:v=u+at}.</li><li>The resultant force is {m:(5-3)*9.8} and the total mass is {m:5+3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.84">That is {m:9.8*0.8}, which treats the particles as falling freely. The string holds them back.</li>
+        <li data-if="2.45">That is the acceleration. The question asks for the speed after 0.8 seconds: {m:v=at}.</li>
+      </ul>
+      <div class="solution"><p>{m:(5-3)*9.8=(5+3)a}, so {m:a=2.45}. Then {m:v=0+2.45*0.8=1.96}. The speed is 1.96 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="210" data-mode="value">
+      <p class="qtext">A cable pulls up on a container A of mass 50 kg with a force of 735 N. A container B of mass 20 kg hangs below A on a light inextensible chain. The containers accelerate upwards. Find the tension in the chain, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the acceleration of the pair first, then use the equation for B.</li><li>{m:735-(50+20)*9.8=(50+20)a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="196">That is the weight of B. B accelerates upwards, so the chain must pull with more than its weight.</li>
+        <li data-if="14">That is {m:20*0.7}, the mass of B times the acceleration. The tension also has to support the weight of B.</li>
+      </ul>
+      <div class="solution"><p>{m:735-686=70a}, so {m:a=0.7}. For B: {m:T-196=20*0.7}, so {m:T=196+14=210}. The tension is 210 N.</p></div>
+    </div>
+    <div class="q" data-answers="24.5" data-mode="value">
+      <p class="qtext">Two identical particles, each of mass 5 kg, are joined by a light inextensible string. One rests on a smooth horizontal table and the other hangs over the edge of the table, over a smooth pulley. They are released from rest. Find the tension in the string, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The masses are equal, but the forces on them are not. Write {m:F=ma} for each.</li><li>{m:T=5a} and {m:49-T=5a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">That is the weight of the hanging particle. It accelerates downwards, so the tension is less than its weight.</li>
+        <li data-if="4.9">That is the acceleration. The question asks for the tension, which is {m:5a}.</li>
+      </ul>
+      <div class="solution"><p>{m:T=5a} and {m:49-T=5a}. Adding: {m:49=10a}, so {m:a=4.9}. Then {m:T=5*4.9=24.5}. The tension is 24.5 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A light inextensible string joining two particles is replaced by a light elastic string, which stretches. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>The two particles can have different accelerations, because the string can stretch</li>
+        <li data-why="A light elastic string still has no mass, so its tension is the same at both ends. What has changed is that the string can stretch.">The tension is no longer the same at both ends</li>
+        <li data-why="Weight depends on mass and g, and neither changes when the string is replaced.">The weights of the particles change</li>
+      </ul>
+      <ol class="ladder"><li>Which of the two properties, light or inextensible, has been removed?</li><li>One of them is why both particles have the same acceleration.</li></ol>
+      <div class="solution"><p>Inextensible means the string cannot stretch, and that is why the particles share an acceleration. An elastic string can stretch, so that assumption no longer holds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method, A1 for a correct answer and B1 for a correct fact or diagram. Take {m:g=9.8}.</p>
+    <h3>Question 1 (8 marks)</h3>
+    <p>Particle A, of mass 2 kg, lies on a smooth horizontal table. A light inextensible string joins A to particle B, of mass 3 kg, and passes over a smooth pulley fixed at the edge of the table. B hangs vertically, 0.9 m above the floor. The system is released from rest with the string taut.</p>
+    <div class="q" data-answers="5.88" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the acceleration of A, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:F=ma} for A along the table, and for B downwards.</li><li>A: {m:T=2a}. B: {m:29.4-T=3a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.8">That is {m:g}, the acceleration of B if nothing held it back. The string is also moving A, so the acceleration is less than {m:g}.</li>
+        <li data-if="14.7">That is {m:frac(29.4, 2)}, which uses only the mass of A. Both particles accelerate, so the mass is {m:2+3}.</li>
+      </ul>
+      <div class="solution">
+        <p>For A: {m:T=2a}. For B, with down as positive: {m:29.4-T=3a}. Adding: {m:29.4=5a}, so {m:a=5.88}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:T=2a}, the equation of motion for A</li><li><b>M1</b> for {m:29.4-T=3a}, the equation of motion for B</li><li><b>A1</b> for 5.88</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="11.8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the tension in the string, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tension is the only force along the table on A.</li><li>{m:T=2*5.88}.</li></ol>
+      <ul class="wrong">
+        <li data-if="29.4">That is the weight of B. B accelerates downwards, so the tension is less than its weight.</li>
+        <li data-if="17.64">That is {m:3*5.88}, the mass of B times the acceleration. The tension is the force on A, so it is {m:2a}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:T=2a=2*5.88=11.76}, which is 11.8 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:T=2*5.88}, using the acceleration from part (a)</li><li><b>A1</b> for 11.8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the speed of B as it reaches the floor, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>B starts from rest and moves with constant acceleration over 0.9 m.</li><li>{m:v^2=u^2+2as}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.6">That is {m:v^2}. Take the square root to get the speed.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v^2=0+2*5.88*0.9=10.584}, so {m:v=3.25} to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=2*5.88*0.9}</li><li><b>A1</b> for 3.25</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] B lands on the floor without bouncing. Describe the motion of A after that, and give the reason. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What happens to the string when B stops?</li><li>What force then acts on A along the table?</li></ol>
+      <div class="solution">
+        <p>The string goes slack, so the tension is zero. The table is smooth, so no force acts on A along it, and A moves on at constant speed.</p>
+        <ul class="markscheme"><li><b>B1</b> for A moving at constant speed, because the string is slack and no force acts on A along the smooth table</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A crane lifts a block A, of mass 30 kg, with a vertical cable. A second block B, of mass 20 kg, hangs below A, joined to it by a light inextensible rope. The cable pulls A upwards with a force of 520 N, and both blocks accelerate upwards.</p>
+    <div class="q" data-answers="0.6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the acceleration of the blocks, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Treat A and B together as one system. Which forces act on it from outside?</li><li>{m:520-(30+20)*9.8=(30+20)a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.4">That is {m:frac(520, 50)}. It leaves out the weights, which act downwards against the pull of the cable.</li>
+        <li data-if="0.4">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+      </ul>
+      <div class="solution">
+        <p>For the whole system: {m:520-490=50a}, so {m:a=0.6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:520-(30+20)*9.8=(30+20)a}, or an equation for each block that is then solved</li><li><b>A1</b> for 0.6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="208" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the tension in the rope, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:F=ma} for B alone, with up as positive.</li><li>B has the tension up and its weight down.</li></ol>
+      <ul class="wrong">
+        <li data-if="196">That is the weight of B. B accelerates upwards, so the rope must pull with more than its weight.</li>
+        <li data-if="12">That is {m:20*0.6}, the mass of B times the acceleration. The rope also has to support the weight of B.</li>
+      </ul>
+      <div class="solution">
+        <p>For B: {m:T-196=20*0.6=12}, so {m:T=208}. The tension is 208 N.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:T-20*9.8=20*0.6}</li><li><b>A1</b> for 208</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] State three modelling assumptions that you made about the blocks and the rope, and say what each allows you to assume. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>One is about the blocks, and two are about the rope.</li><li>Think about the words &ldquo;light&rdquo; and &ldquo;inextensible&rdquo;.</li></ol>
+      <div class="solution">
+        <p>The blocks are particles, so their size can be ignored. The rope is light, so its mass is ignored and the tension is the same all along it. The rope is inextensible, so the two blocks have the same acceleration.</p>
+        <ul class="markscheme"><li><b>B1</b> for the blocks as particles, so size and shape are ignored</li><li><b>B1</b> for the rope being light, so the tension is the same at both ends</li><li><b>B1</b> for the rope being inextensible, so both blocks have the same acceleration</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the particles have the same acceleration.</b> A string that does not stretch has a fixed length. While it is taut, any distance one particle moves along it, the other moves too. So the two speeds match at every moment, and so do the accelerations.</li>
+      <li><b>Why a light string has the same tension at both ends.</b> Take a piece of the string. It has two forces on it, one at each end. Its mass is zero, so {m:F=ma} gives {m:F=0*a=0}. So the two pulls are equal.</li>
+      <li><b>Why the tension is the same on both sides of a smooth pulley.</b> The pulley has no friction, so it exerts no force along the string. It pushes at right angles to the string, to turn it, and that does not change the tension along the string.</li>
+      <li><b>Why the string pulls each particle towards the other.</b> A string can only pull. The pull on a particle points along the string, away from the particle, towards the rest of the string and so towards the other particle.</li>
+      <li><b>Why adding the two equations removes {m:T}.</b> {m:T} appears with a plus sign in one equation and a minus sign in the other, because the string pulls the two particles in opposite directions along the path. Adding gives the equation for the whole system.</li>
+      <li><b>Why the tension is between the two weights.</b> The heavier particle accelerates downwards, so its weight is more than the tension. The lighter one accelerates upwards, so its weight is less than the tension.</li>
+      <li><b>Why the tension is internal for the whole system.</b> By Newton&rsquo;s third law the forces the particles exert on each other through the string are equal and opposite. When you add the equations of motion, these pairs cancel.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Writing one equation for the whole system and then using it to find a tension. The tension is internal, so it needs the equation for one particle.</li>
+      <li>Taking the same direction as positive for both particles over a pulley, so the sign of {m:a} is wrong in one of the equations.</li>
+      <li>Saying the tension equals the weight of a hanging particle that is accelerating. It does so only when the particle is not accelerating.</li>
+      <li>Leaving the weight out of the equation for a hanging or lifted particle, or using {m:g=10}.</li>
+      <li>Putting the weight of a particle that rests on a smooth table into its horizontal equation. It cancels with the normal reaction.</li>
+      <li>Using only one mass in the whole-system equation, rather than the total.</li>
+      <li>Forgetting that the string goes slack when a hanging particle lands, so the tension becomes zero.</li>
+      <li>Using the tension of one string in the equation for another string. Each string has its own tension.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="connected-particles">
+      <li><label><input type="checkbox"> say what the assumptions &ldquo;light&rdquo;, &ldquo;inextensible&rdquo; and &ldquo;smooth pulley&rdquo; allow me to assume</label></li>
+      <li><label><input type="checkbox"> draw a force diagram for each of two joined particles</label></li>
+      <li><label><input type="checkbox"> write {m:F=ma} for each particle and solve the pair of equations</label></li>
+      <li><label><input type="checkbox"> find the acceleration and the tension for particles joined along a line</label></li>
+      <li><label><input type="checkbox"> solve problems with one particle hanging below another</label></li>
+      <li><label><input type="checkbox"> solve problems with two particles over a smooth pulley</label></li>
+      <li><label><input type="checkbox"> solve problems with one particle on a smooth table and one hanging</label></li>
+      <li><label><input type="checkbox"> treat joined particles as one system, and say why the tension is internal</label></li>
+      <li><label><input type="checkbox"> use constant-acceleration formulae with the acceleration I found</label></li>
+      <li><label><input type="checkbox"> find an unknown mass or force from a given acceleration or tension</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
