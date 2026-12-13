@@ -234,12 +234,6 @@ export const FIGURES = {
     angle: 35,
     forces: [weight, unknownNormalReaction, frictionUpSlope],
   }),
-  'friction-q-block-rest': () => onFloor('q-block-rest', {
-    title: 'A block pushed gently along a rough floor',
-    desc: 'A block labelled 6 kilograms on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 15 N points to the right and an arrow labelled F, the friction, points to the left.',
-    bodyLabel: '6 kg',
-    forces: [weight, unknownReaction, push('15 N'), frictionLeft],
-  }),
   // ---- modelling assumptions ----
   'friction-model-smooth': () => onFloor('model-smooth', {
     title: 'A block on a smooth surface',

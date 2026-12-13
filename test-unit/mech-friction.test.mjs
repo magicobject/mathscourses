@@ -83,8 +83,8 @@ const QUESTIONS = SOURCE.split(/(?=<div class="q")/).filter((block) => block.sta
 
 const EXPECTED = [
   // warm-up and recap
-  { find: 'rests on a horizontal table', key: () => weightOf(6), accuracy: 3, wrong: () => ({ 6: 6, 60: 6 * 10 }) },
-  { find: 'smooth slope at 20', key: () => weightAlongSlope(8, 20), accuracy: 3, wrong: () => ({ 73.7: reactionOnSlope(8, 20) }) },
+  { find: 'rests on a horizontal table', key: () => weightOf(11), accuracy: 3, wrong: () => ({ 11: 11, 110: 11 * 10 }) },
+  { find: 'smooth slope at 22', key: () => weightAlongSlope(5, 22), accuracy: 3, wrong: () => ({ 45.4: reactionOnSlope(5, 22) }) },
   { find: 'resultant force on a body of mass 4.5 kg is 18 N', key: () => 18 / 4.5, accuracy: 'exactly', wrong: () => ({ 81: 18 * 4.5 }) },
   { find: 'Solve 0.35R=12.6', key: () => 12.6 / 0.35, accuracy: 'exactly', wrong: () => ({ 4.41: 12.6 * 0.35 }) },
   { find: 'has tan theta=0.6', key: () => Math.round(degreesOf(Math.atan(0.6))), accuracy: 'nearest degree', wrong: () => ({ 37: Math.round(degreesOf(Math.asin(0.6))) }) },
@@ -116,7 +116,7 @@ const EXPECTED = [
   { find: 'released from rest on a rough slope at 30', key: () => Math.sqrt(2 * accelerationDownRoughSlope(30, 0.3) * 3), accuracy: 3, figure: 'friction-q-released', wrong: () => ({ 5.42: Math.sqrt(2 * G * sin(30) * 3), 2.35: accelerationDownRoughSlope(30, 0.3) }) },
   // 5. the contact force
   { find: 'normal reaction of 70 N and a friction of 24 N', key: () => contactForce(24, 70), accuracy: 'exactly', wrong: () => ({ 94: 70 + 24 }) },
-  { find: 'block of mass 6 kg is on a rough horizontal floor. A horizontal force of 15 N', key: () => contactForce(15, weightOf(6)), accuracy: 3, figure: 'friction-q-block-rest', wrong: () => ({ 73.8: 15 + weightOf(6), 58.8: weightOf(6) }) },
+  { find: 'contact force of the surface on the body is 61 N', key: () => Math.sqrt(61 * 61 - 60 * 60), accuracy: 'exactly', wrong: () => ({ 1: 61 - 60, 85.6: Math.hypot(61, 60) }) },
   { find: 'contact force of the slope on the body is correct' },
   { find: 'coefficient of friction 0.75. The magnitude of the contact force', key: () => 65 / Math.hypot(0.75, 1), accuracy: 'exactly', wrong: () => ({ 48.75: 65 * 0.75, 37.1: 65 / 1.75 }) },
   // flip it
