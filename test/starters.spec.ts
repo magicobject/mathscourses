@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './support/fixtures';
 
@@ -157,7 +159,21 @@ test('only the dice-waltz starter has the box', async ({ page }) => {
   await expect(page.locator('[data-dice-waltz]')).toHaveCount(0);
 });
 
-for (const path of ['/starters/', '/starters/1.html', `/starters/${COUNT}.html`, `${WALTZ_PAGE}?waltz=7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7`]) {
+test('a starter diagram is a labelled image under the question, and a photo loads with its credit', async ({ page }) => {
+  await page.goto('/starters/2.html');
+  const diagram = page.locator('.st-task figure svg[role="img"]');
+  await expect(diagram).toHaveCount(1);
+  await expect(diagram).toHaveAccessibleName(/stick and the pyramid/);
+  expect(await diagram.evaluate((svg) => getComputedStyle(svg.querySelector('text')!).fontSize)).not.toBe('14px');
+  await page.goto('/starters/5.html');
+  const photo = page.locator('.st-task figure img');
+  await expect(photo).toHaveAttribute('alt', /.+/);
+  await photo.scrollIntoViewIfNeeded();
+  await expect.poll(() => photo.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('.st-task figure figcaption')).toContainText('CC BY-SA');
+});
+
+for (const path of ['/starters/', '/starters/1.html', '/starters/2.html', '/starters/5.html', '/starters/7.html', `/starters/${COUNT}.html`, `${WALTZ_PAGE}?waltz=7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7`]) {
   test(`${path} has no axe violations, light and dark, at 320px and with the answer and notes open`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     for (const scheme of ['light', 'dark'] as const) {
@@ -169,6 +185,20 @@ for (const path of ['/starters/', '/starters/1.html', `/starters/${COUNT}.html`,
     }
   });
 }
+
+// Every starter with a diagram or photo: it fits a 320px phone without sideways scrolling and passes axe.
+const FIGURE_PAGES = readdirSync(join(__dirname, '..', 'public', 'starters'))
+  .filter((name) => /^\d+\.html$/.test(name) && readFileSync(join(__dirname, '..', 'public', 'starters', name), 'utf8').includes('st-figure'));
+test('every starter with a figure fits 320px and has no axe violations', async ({ page }) => {
+  test.setTimeout(300_000);
+  expect(FIGURE_PAGES.length).toBeGreaterThan(50);
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const name of FIGURE_PAGES) {
+    await page.goto(`/starters/${name}`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${name}: no sideways scroll`).toBeLessThanOrEqual(320);
+    expect(await axeViolations(page), name).toEqual([]);
+  }
+});
 
 test('starter pages link only inside the site and ask no other host for anything', async ({ page, baseURL }) => {
   const ownHost = new URL(baseURL ?? 'http://localhost').host;

@@ -123,7 +123,15 @@ export const STARTERS = [
       parts: [
         "Use trigonometry to find the angle between the lines from the spot to the two posts.",
       ],
-      answer: "Half the goal is 7.32 &divide; 2 = 3.66 m. Distance = &radic;(11² + 3.66²) = &radic;(121 + 13.3956) = &radic;134.3956 &approx; 11.59 m. Each half-angle: tan&theta; = 3.66 &divide; 11, &theta; &approx; 18.4&deg;, so the whole goal fills an angle of about 36.8&deg; from the spot.",
+      answer: "Half the goal is 7.32 &divide; 2 = 3.66 m. Distance = &radic;(11² + 3.66²) = &radic;(121 + 13.3956) = &radic;134.3956 &approx; 11.59 m. The dashed line splits &theta; into two equal halves. For each half, tan = 3.66 &divide; 11, so each half is about 18.4&deg;. So &theta; &approx; 36.8&deg;: the whole goal fills an angle of about 36.8&deg; from the spot.",
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 340',
+      title: 'The penalty spot and the two posts',
+      body: '<line x1="40" y1="40" x2="520" y2="40" stroke="currentColor" stroke-width="2"/><text x="520" y="30" text-anchor="end" font-size="20">goal line</text><circle cx="199.5" cy="40" r="6" fill="currentColor"/><circle cx="360.5" cy="40" r="6" fill="currentColor"/><text x="187.5" y="64" text-anchor="end" font-size="20">post</text><text x="372.5" y="64" text-anchor="start" font-size="20">post</text><line x1="199.5" y1="18" x2="360.5" y2="18" stroke="currentColor" stroke-width="1"/><text x="280" y="12" text-anchor="middle" font-size="20">7.32 m</text><line x1="280" y1="40" x2="280" y2="282" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5"/><text x="288" y="161" text-anchor="start" font-size="20">11 m</text><line x1="199.5" y1="40" x2="280" y2="282" class="st-accent" stroke="currentColor" stroke-width="3"/><line x1="360.5" y1="40" x2="280" y2="282" stroke="currentColor" stroke-width="3"/><text x="229.5" y="161" text-anchor="end" font-size="20">?</text><circle cx="280" cy="282" r="7" fill="currentColor"/><text x="280" y="310" text-anchor="middle" font-size="20">penalty spot</text><path d="M267,244 A40,40 0 0 1 293,244" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="310" y="236" text-anchor="start" font-size="20">&#952;</text><rect x="274" y="40" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1"/>',
+      desc: 'Seen from above: the goal line runs across the top with two posts 7.32 m apart. A dashed line goes from the midpoint between the posts straight out, at a right angle, to the penalty spot 11 m away. Lines join the spot to each post; the one to the left post is marked with a question mark. The angle at the spot between the two lines is marked &#952;.',
+      caption: 'Not to scale.',
     },
     discuss: "Is a penalty from 11 m too easy or too hard? What would change if the spot were 12 m away?",
     notes: "The Pythagoras part suits KS3 students who have met it; the angle needs trigonometry. A practical version: measure the angle on a scale drawing, 1 cm for 1 m.",

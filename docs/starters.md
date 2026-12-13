@@ -36,6 +36,25 @@ it on the board; students can browse it too. Linked from the Teachers page.
 Text may use `<em>`, `<strong>`, `<sup>`, `<sub>` and `<br>`, and HTML entities. Nothing else; the build refuses links
 and web addresses.
 
+## Diagrams and photos
+
+A starter may have one `figure`, shown under the question. It must help students understand or attempt the task, and it
+must never give the answer away: label unknowns `?` or with a letter, and use only numbers that are in the task.
+
+- **Diagram** (`kind: 'svg'`): `viewBox` (`'0 0 width height'`, about 560 wide), `title`, `desc` (a full description
+  for screen-reader users, every label included, no answer), `body` (the SVG inside the outer `<svg>`) and an optional
+  `caption` (for example "Not to scale."). The body may use only drawing elements (`line`, `rect`, `circle`, `path`,
+  `polygon`, `text` and so on) with plain attributes: no `style`, scripts, images or links out, and no web address.
+  Draw in `currentColor`, use `class="st-accent"` or `class="st-accent-fill"` for the one highlight colour and
+  `class="st-soft"` for a light shaded area with no text on it. The colours and their contrast are in
+  `public/css/starters.css`. Keep labels large enough to read on a phone at 320px.
+- **Photo** (`kind: 'photo'`): the file goes in `public/images/starters/` (about 900px wide, small), with `width`,
+  `height`, `alt`, an optional `caption`, a `credit` (author and source, no web address) and a `licence`: `CC0`,
+  `public domain`, `CC BY` or `CC BY-SA`. Confirm the licence on the source's own page before adding a photo, and
+  put the licence name and version in the credit for CC BY and CC BY-SA. The page shows the credit under the photo.
+
+`src/starters/load.mjs` checks all of this at build time.
+
 ## Writing rules
 1. **Suits Key Stage 3** (owner decision, 13 Dec 2026). Every story, whatever the task's level, is fit for an
    11-year-old. Hard parts of history are told plainly and briefly, without detail: "Turing was prosecuted for being

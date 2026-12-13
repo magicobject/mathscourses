@@ -3,7 +3,7 @@
 // order: a starter's number (and its page, /starters/<number>.html) is its place in that list, so numbers never move
 // when new starters are written. The build fails on anything this file rejects.
 
-import { readdirSync } from 'node:fs';
+import { readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 import { MATHS_TOPICS, THEMES, LEVELS, INTERACTIVES } from './taxonomy.mjs';
@@ -25,9 +25,13 @@ import { CALENDAR } from './calendar.mjs';
  * @property {string[]} story    Two to four short paragraphs.
  * @property {StarterTask} task
  * @property {string} discuss    One question to talk about, with no single right answer.
+ * @property {StarterFigure} [figure] A diagram (inline SVG) or a photo, shown with the task. See docs/starters.md.
  * @property {string} [interactive] A box from INTERACTIVES in taxonomy.mjs, shown after the task.
  * @property {string} [notes]    For the teacher: background, myths, how to run it.
  * @property {string[]} sources  Where the facts were checked (titles, not links: the site has no outside links).
+ *
+ * @typedef {{ kind: 'svg', viewBox: string, body: string, title: string, desc: string, caption?: string }
+ *   | { kind: 'photo', src: string, width: number, height: number, alt: string, caption?: string, credit: string, licence: 'CC0' | 'public domain' | 'CC BY' | 'CC BY-SA' }} StarterFigure
  *
  * @typedef {Starter & { number: number }} NumberedStarter
  */
@@ -37,6 +41,51 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Plain text with a few inline tags. No links (the site has no outside links) and no scripts.
 const ALLOWED_TAGS = new Set(['em', 'strong', 'sup', 'sub', 'br']);
 const MAX_STORY_WORDS = 240;
+// What a starter diagram may contain: drawing elements only. No scripts, links, images, styles or foreign objects.
+const SVG_ELEMENTS = new Set(['g', 'line', 'rect', 'circle', 'ellipse', 'path', 'polygon', 'polyline', 'text', 'tspan', 'defs', 'marker', 'use', 'clippath']);
+const SVG_ATTRIBUTES = new Set(['x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'd', 'points', 'fill', 'stroke',
+  'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'fill-opacity', 'stroke-opacity', 'opacity', 'transform', 'class',
+  'text-anchor', 'dominant-baseline', 'font-size', 'font-style', 'font-weight', 'id', 'marker-end', 'marker-start', 'markerwidth', 'markerheight',
+  'refx', 'refy', 'orient', 'viewbox', 'markerunits', 'clip-path', 'fill-rule', 'baseline-shift', 'dx', 'dy', 'href']);
+const PHOTO_LICENCES = new Set(['CC0', 'public domain', 'CC BY', 'CC BY-SA']);
+
+/** A diagram's SVG body: only drawing elements and plain attributes; links may only point inside the diagram. */
+function checkSvgBody(where, body) {
+  if (typeof body !== 'string' || !body.trim()) throw new Error(`${where}: missing SVG body`);
+  for (const [, tag, attributes] of body.matchAll(/<\/?([a-zA-Z][a-zA-Z0-9]*)([^>]*)>/g)) {
+    if (!SVG_ELEMENTS.has(tag.toLowerCase())) throw new Error(`${where}: <${tag}> is not allowed in a starter diagram`);
+    for (const [, name, value] of attributes.matchAll(/([a-zA-Z:-]+)\s*=\s*"([^"]*)"/g)) {
+      if (!SVG_ATTRIBUTES.has(name.toLowerCase())) throw new Error(`${where}: attribute ${name} is not allowed in a starter diagram`);
+      if (name.toLowerCase() === 'href' && !/^#[a-z0-9-]+$/i.test(value)) throw new Error(`${where}: href may only point inside the diagram`);
+      if (/url\((?!#)/i.test(value) || /javascript:/i.test(value)) throw new Error(`${where}: ${name} may not point outside the diagram`);
+    }
+  }
+  if (/https?:|www\./i.test(body)) throw new Error(`${where}: no web addresses`);
+}
+
+/** @param {string} where @param {StarterFigure} figure */
+function checkFigure(where, figure) {
+  if (figure.caption !== undefined) checkText(`${where}.caption`, figure.caption);
+  switch (figure.kind) {
+    case 'svg':
+      if (!/^0 0 \d+(\.\d+)? \d+(\.\d+)?$/.test(figure.viewBox ?? '')) throw new Error(`${where}: viewBox must be "0 0 width height"`);
+      checkText(`${where}.title`, figure.title);
+      checkText(`${where}.desc`, figure.desc);
+      checkSvgBody(`${where}.body`, figure.body);
+      return;
+    case 'photo':
+      if (!/^[a-z0-9-]+\.(jpg|png|webp)$/.test(figure.src ?? '')) throw new Error(`${where}: src must be a file name in public/images/starters/`);
+      if (!existsSync(join(here, '../../public/images/starters', figure.src))) throw new Error(`${where}: public/images/starters/${figure.src} is missing`);
+      if (!Number.isInteger(figure.width) || !Number.isInteger(figure.height)) throw new Error(`${where}: give the photo's width and height`);
+      checkText(`${where}.alt`, figure.alt);
+      checkText(`${where}.credit`, figure.credit);
+      if (!PHOTO_LICENCES.has(figure.licence)) throw new Error(`${where}: licence must be one of ${[...PHOTO_LICENCES].join(', ')}`);
+      if (!figure.credit.toLowerCase().includes(figure.licence.toLowerCase())) throw new Error(`${where}: the credit must name the licence (${figure.licence}), as it is shown under the photo`);
+      return;
+    default:
+      throw new Error(`${where}: figure kind must be svg or photo`);
+  }
+}
 
 /** @param {string} where @param {string} text */
 function checkText(where, text) {
@@ -55,6 +104,7 @@ export function checkStarter(raw, file) {
   if (!s || typeof s.slug !== 'string' || !SLUG.test(s.slug)) throw new Error(`${where}: bad slug`);
   for (const key of ['title', 'hook', 'discuss']) checkText(`${where}.${key}`, /** @type {any} */ (s)[key]);
   if (s.notes !== undefined) checkText(`${where}.notes`, s.notes);
+  if (s.figure !== undefined) checkFigure(`${where}.figure`, s.figure);
   if (s.interactive !== undefined && !(s.interactive in INTERACTIVES)) throw new Error(`${where}: unknown interactive "${s.interactive}"`);
   if (!(s.theme in THEMES)) throw new Error(`${where}: unknown theme "${s.theme}"`);
   if (!(s.level in LEVELS)) throw new Error(`${where}: unknown level "${s.level}"`);

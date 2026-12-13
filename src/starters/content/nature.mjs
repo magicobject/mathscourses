@@ -18,6 +18,16 @@ export const STARTERS = [
       prompt: 'Continue the Fibonacci sequence from 1, 1, 2, 3, 5 until you reach 144. Then divide each term by the one before it, starting with 21 &divide; 13. Give each answer to 3 decimal places. What do you notice?',
       answer: 'The sequence is 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. The divisions give 21 &divide; 13 = 1.615, 34 &divide; 21 = 1.619, 55 &divide; 34 = 1.618, 89 &divide; 55 = 1.618 and 144 &divide; 89 = 1.618. The answers wobble above and below, then settle down at about 1.618, the golden ratio. (Earlier ones wobble more: 2 &divide; 1 = 2, 3 &divide; 2 = 1.5, 5 &divide; 3 = 1.667, 8 &divide; 5 = 1.6, 13 &divide; 8 = 1.625.)',
     },
+    figure: {
+      kind: 'photo',
+      src: 'sunflower-spirals.jpg',
+      width: 500,
+      height: 375,
+      alt: 'Close-up of the centre of a yellow sunflower, seen face-on. The small florets in the middle are packed in curving rows that spiral out from the centre, some curling clockwise and some anticlockwise.',
+      caption: 'Look for two sets of spirals, one curling each way.',
+      credit: 'L. Shyamal, via Wikimedia Commons (File:Helianthus whorl.jpg), resized from 640 by 480 pixels, licensed CC BY-SA 2.5, creativecommons.org/licenses/by-sa/2.5',
+      licence: 'CC BY-SA',
+    },
     discuss: 'A plant has no brain, yet it ends up with Fibonacci numbers. How could that happen without the plant &ldquo;knowing&rdquo; any maths?',
     notes: 'Indian mathematicians described the same numbers long before Fibonacci (Virahanka and, later, Hemachandra, in work on poetry rhythms). Two sets of spirals always have counts that are neighbours in the sequence, such as 34 and 55, never 34 and 89. A physical experiment in 1992 (Douady and Couder) showed that if each new seed is pushed into the biggest gap at the edge of a growing centre, Fibonacci spiral counts appear by themselves. Practical version: count the spirals on a photograph of a sunflower head, or on a pine cone.',
     sources: [
@@ -142,6 +152,13 @@ export const STARTERS = [
       parts: ['The perimeter grows by the same factor every step. What is it? Roughly how many steps until the perimeter is over 100 m?'],
       answer: 'Step 0: 3 sides of 1 m, perimeter 3 m. Step 1: 12 sides of 1/3 m, perimeter 4 m. Step 2: 48 sides of 1/9 m, perimeter 5.33 m. Step 3: 192 sides of 1/27 m, perimeter 7.11 m. Each step multiplies the perimeter by 4/3, so after n steps it is 3 &times; (4/3)<sup>n</sup>. After 12 steps it is about 94.7 m, which is not enough; after 13 steps it is about 126 m. So 13 steps. The perimeter keeps growing without limit.',
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 340',
+      title: 'The Koch snowflake at step 0 and step 1',
+      desc: 'Step 0 is an equilateral triangle with sides 1 m long. Step 1 is the same triangle with a smaller equilateral triangle built outwards on the middle third of every side, making a six-pointed star outline.',
+      body: '<polygon points="40,269.5 230,269.5 135,105" class="st-soft" stroke="currentColor" stroke-width="2.5"/><polygon points="310,269.5 373.3,269.5 405,324.4 436.7,269.5 500,269.5 468.3,214.7 500,159.8 436.7,159.8 405,105 373.3,159.8 310,159.8 341.7,214.7" class="st-soft" stroke="currentColor" stroke-width="2.5"/><text x="135" y="295.5" text-anchor="middle">1 m</text><text x="135" y="30" text-anchor="middle">step 0</text><text x="405" y="30" text-anchor="middle">step 1</text>',
+    },
     discuss: 'The area stays small but the edge is endless. Does that seem possible? Can you think of anything real that is like this, such as a coastline?',
     notes: 'The area of the finished Koch snowflake is exactly 8/5 of the starting triangle. Real snowflakes and coasts do not go on for ever: nature only repeats the pattern for a few steps.',
     sources: [
@@ -216,6 +233,13 @@ export const STARTERS = [
       prompt: 'A small web has 24 spokes, each 20 cm long, and 10 sticky rings (to keep the sums simple, take them as circles) at radii 2 cm, 4 cm, 6 cm, up to 20 cm. Find the length of the smallest ring and the largest ring. Then find the total length of all 10 rings.',
       parts: ['What is the angle between neighbouring spokes? How much thread is in the spokes altogether?'],
       answer: 'Smallest ring: 2&pi; &times; 2 = 12.6 cm. Largest ring: 2&pi; &times; 20 = 125.7 cm. For the total, add the radii first: 2 + 4 + &hellip; + 20 = 110 cm, so the rings use 2&pi; &times; 110 = 691 cm, about 6.9 m. Part 2: 360&deg; &divide; 24 = 15&deg;. The spokes use 24 &times; 20 = 480 cm, so the whole web is about 691 + 480 = 1,171 cm, or 11.7 m of thread.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 640 400',
+      title: 'An orb web with 24 spokes and 10 rings',
+      desc: 'A web with 24 straight spokes, each 20 cm long, coming out from the centre, and 10 circular rings. The smallest ring has radius 2 cm and the largest has radius 20 cm; the rings in between go up in steps of 2 cm.',
+      body: '<line x1="210" y1="200" x2="390" y2="200" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="383.9" y2="153.4" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="365.9" y2="110" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="337.3" y2="72.7" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="300" y2="44.1" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="256.6" y2="26.1" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="210" y2="20" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="163.4" y2="26.1" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="120" y2="44.1" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="82.7" y2="72.7" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="54.1" y2="110" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="36.1" y2="153.4" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="30" y2="200" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="36.1" y2="246.6" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="54.1" y2="290" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="82.7" y2="327.3" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="120" y2="355.9" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="163.4" y2="373.9" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="210" y2="380" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="256.6" y2="373.9" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="300" y2="355.9" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="337.3" y2="327.3" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="365.9" y2="290" stroke="currentColor" stroke-width="1"/><line x1="210" y1="200" x2="383.9" y2="246.6" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="200" r="18" fill="none" stroke="currentColor" stroke-width="2.5" class="st-accent"/><circle cx="210" cy="200" r="36" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="200" r="54" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="200" r="72" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="200" r="90" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="200" r="108" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="200" r="126" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="200" r="144" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="200" r="162" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="200" r="180" fill="none" stroke="currentColor" stroke-width="2.5" class="st-accent"/><line x1="228" y1="200" x2="440" y2="120" stroke="currentColor" stroke-width="1"/><text x="446" y="124">smallest ring: radius 2 cm</text><line x1="379.1" y1="261.6" x2="440" y2="300" stroke="currentColor" stroke-width="1"/><text x="446" y="304">largest ring: radius 20 cm</text>',
     },
     discuss: 'The real sticky thread is a spiral, not rings. Would a spiral use more or less thread than separate rings? How could you check?',
     notes: 'Real orb webs have a different number of spokes and the sticky thread is one long spiral, so this is a model. A good extension is to compare the rings with a spiral of the same spacing.',
@@ -312,6 +336,14 @@ export const STARTERS = [
       parts: ['A student 1.6 m tall has a shadow 2 m long. At that moment a lamp post has a shadow 7.5 m long. How tall is the lamp post?', 'Why must both shadows be measured at the same time?'],
       answer: 'The ratio of height to shadow is the same for both: 1.5 &divide; 1.2 = 1.25, so the tree is 14 &times; 1.25 = 17.5 m tall. Part 2: 1.6 &divide; 2 = 0.8, so the lamp post is 7.5 &times; 0.8 = 6 m. Part 3: the Sun moves across the sky, so the shadow lengths change during the day. Only at the same moment is the ratio the same for both.',
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 280',
+      title: 'The pole, the tree and their shadows',
+      desc: 'On the left, a pole 1.5 m tall casts a shadow 1.2 m long. On the right, a tree of unknown height, marked with a question mark, casts a shadow 14 m long. Parallel dashed sun rays go from the top of each to the end of its shadow.',
+      body: '<line x1="10" y1="230" x2="550" y2="230" stroke="currentColor" stroke-width="2"/><line x1="50" y1="230" x2="50" y2="170" stroke="currentColor" class="st-accent" stroke-width="4"/><line x1="50" y1="170" x2="98" y2="230" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="50" y1="240" x2="98" y2="240" stroke="currentColor" class="st-accent" stroke-width="4"/><text x="42" y="206" text-anchor="end">1.5 m</text><text x="74" y="264" text-anchor="middle">1.2 m</text><line x1="250" y1="230" x2="250" y2="20" stroke="currentColor" stroke-width="5"/><circle cx="250" cy="55" r="35" class="st-soft" stroke="currentColor" stroke-width="2"/><line x1="250" y1="20" x2="418" y2="230" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="250" y1="240" x2="418" y2="240" stroke="currentColor" class="st-accent" stroke-width="4"/><text x="238" y="140" text-anchor="end">?</text><text x="334" y="264" text-anchor="middle">14 m</text>',
+      caption: 'Not to scale.',
+    },
     discuss: 'Would this work on a cloudy day? At night? What other tall things could you measure this way, and what other methods could you use?',
     notes: 'The story is told by the Greek writer Diogenes La&euml;rtius, who lived some 800 years after Thales, quoting an earlier writer called Hieronymus, and by Plutarch. Thales is also credited with several geometry results, but little of his own writing survives. Practical version: use a metre stick on a sunny day.',
     sources: [
@@ -357,6 +389,14 @@ export const STARTERS = [
     task: {
       prompt: 'The Sun is on a compass bearing of 150&deg; (south-east). A bee waggles at 40&deg; clockwise from straight up. On what bearing should the other bees fly? Then find the bearing if the waggle is 30&deg; anticlockwise from straight up, and if she waggles straight down.',
       answer: 'Clockwise from the vertical means to the right of the Sun, so add: 150&deg; + 40&deg; = 190&deg;. Anticlockwise means to the left, so subtract: 150&deg; &minus; 30&deg; = 120&deg;. Straight down means directly away from the Sun, so add 180&deg;: 150&deg; + 180&deg; = 330&deg;. (Straight up would be 150&deg;, towards the Sun.)',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 290',
+      title: 'The waggle run on the comb, and the compass',
+      desc: 'On the left, the upright honeycomb. A dashed line points straight up. The bee&#8217;s waggle run is a line turned 40 degrees clockwise from straight up. On the right, a compass with north at the top. A line from the centre points to the Sun on a bearing of 150 degrees.',
+      body: '<rect x="20" y="20" width="220" height="250" rx="8" class="st-soft" stroke="currentColor" stroke-width="1.5"/><text x="130" y="262" text-anchor="middle">honeycomb</text><line x1="130" y1="150" x2="130" y2="60" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><text x="130" y="54" text-anchor="middle">up</text><line x1="130" y1="150" x2="187.9" y2="81.1" stroke="currentColor" class="st-accent" stroke-width="4"/><path d="M162.1 111.7 A50 50 0 0 0 130 100" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="144" y="92">40°</text><circle cx="420" cy="150" r="95" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="420" y1="150" x2="420" y2="55" stroke="currentColor" stroke-width="1"/><text x="420" y="47" text-anchor="middle">N</text><line x1="420" y1="150" x2="467.5" y2="232.3" stroke="currentColor" stroke-width="2"/><circle cx="467.5" cy="232.3" r="12" class="st-accent-fill" fill="currentColor"/><text x="485.5" y="252.3">Sun 150°</text>',
+      caption: 'Not to scale.',
     },
     discuss: 'The bees turn a direction outside the hive into an angle inside it. How else could you pass on directions without writing them down?',
     notes: 'The Sun moves across the sky during the day, and the bees change the angle of their dance to keep up. The distance is also in the dance: roughly, the waggle lasts longer for farther flowers. Von Frisch&rsquo;s idea was doubted for many years, then confirmed by later experiments, including tracking bees with radar.',
@@ -429,6 +469,14 @@ export const STARTERS = [
       parts: ['A river is a chain of semicircles, each with a diameter of 1 km along the straight line. What is its sinuosity?'],
       answer: 'A: 31.4 &divide; 10 = 3.14. B: 24 &divide; 16 = 1.5. C: 9 &divide; 3 = 3. River A is the most winding. Part 2: each semicircle has length &pi; &times; 1 &divide; 2 = 1.57 km for a straight distance of 1 km, so the sinuosity is &pi; &divide; 2 = 1.57, about the same as River B.',
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 320',
+      title: 'River A, along its bends and in a straight line',
+      desc: 'A winding river with many loops runs from one end to the other. Its length along the bends is 31.4 km. A dashed straight line joins the two ends: it is 10 km long.',
+      body: '<path d="M40 170 C50 60, 126 60, 88 170 S126 280, 136 170 C146 60, 222 60, 184 170 S222 280, 232 170 C242 60, 318 60, 280 170 S318 280, 328 170 C338 60, 414 60, 376 170 S414 280, 424 170 C434 60, 510 60, 472 170 S510 280, 520 170" fill="none" class="st-accent" stroke="currentColor" stroke-width="4"/><line x1="40" y1="170" x2="520" y2="170" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="40" cy="170" r="6" fill="currentColor"/><circle cx="520" cy="170" r="6" fill="currentColor"/><text x="280" y="36" text-anchor="middle">31.4 km along the river</text><line x1="40" y1="300" x2="520" y2="300" stroke="currentColor" stroke-width="1"/><line x1="40" y1="292" x2="40" y2="308" stroke="currentColor" stroke-width="1"/><line x1="520" y1="292" x2="520" y2="308" stroke="currentColor" stroke-width="1"/><text x="280" y="292" text-anchor="middle">10 km in a straight line</text>',
+      caption: 'Not to scale.',
+    },
     discuss: 'Rivers wind because small bumps get bigger. Where else does a small effect grow because of itself?',
     notes: 'A popular claim says that, on average, meandering rivers have a sinuosity of about 3.14, which is &pi;. One study (St&oslash;lum, 1996) found a pattern close to this in some rivers, but it was an average of particular rivers, and many rivers are very different. Treat it as a curiosity, not a law. Einstein&rsquo;s explanation is a secondary flow across the river, and is real.',
     sources: [
@@ -446,7 +494,7 @@ export const STARTERS = [
     story: [
       'A bolt of lightning heats the air around it to roughly 30,000 &deg;C, several times hotter than the surface of the Sun. The air swells outwards faster than sound, then a rumble follows: thunder.',
       'Light travels almost a million times faster than sound, so you see the flash at once but hear the thunder later. Sound travels about 343 metres each second in air, which is roughly 1 kilometre every 3 seconds.',
-      'So if you count the seconds from the flash to the bang and divide by three, you get the distance in kilometres. Count 15 seconds and the strike was about 5 km away.',
+      'So if you count the seconds from the flash to the bang and divide by three, you get the distance in kilometres. Count 9 seconds and the strike was about 3 km away.',
     ],
     task: {
       prompt: 'Use 1 km for every 3 seconds. A flash is followed by thunder 15 seconds later. Ten minutes later, a flash is followed by thunder after 6 seconds. (a) How far was the storm each time? (b) How fast is it coming towards you, in km/h, if it is heading straight at you? (c) How long until it is overhead?',
@@ -475,6 +523,13 @@ export const STARTERS = [
     task: {
       prompt: 'The cross-section of a quartz crystal is usually a six-sided shape in which every interior angle is 120&deg;, even when the sides are unequal. (a) Check that the interior angles of a six-sided shape can all be 120&deg;. (b) A shape has n sides and all its interior angles are 120&deg;. Use the fact that the interior angles of an n-sided polygon add to (n &minus; 2) &times; 180&deg; to show that n must be 6.',
       answer: '(a) The angles in a hexagon add to (6 &minus; 2) &times; 180 = 720&deg;, and 6 &times; 120 = 720&deg;. (b) All n angles are 120&deg;, so the total is 120n. This must equal 180(n &minus; 2) = 180n &minus; 360. So 120n = 180n &minus; 360, which gives 60n = 360, so n = 6. A shape with all angles 120&deg; must have exactly 6 sides. For example, 5 sides would give 5 &times; 120 = 600&deg;, but the angles of a pentagon add to 540&deg;.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 300',
+      title: 'A lopsided six-sided cross-section of a quartz crystal',
+      desc: 'A six-sided shape with sides of different lengths, some long and some short. Every interior angle is marked 120 degrees.',
+      body: '<polygon points="130,270 364,270 403,202.5 338,89.9 182,89.9 104,225" class="st-soft" stroke="currentColor" stroke-width="2.5"/><text x="160.3" y="255.6" text-anchor="middle">120°</text><text x="334.7" y="254.1" text-anchor="middle">120°</text><text x="367.1" y="204.7" text-anchor="middle">120°</text><text x="314.9" y="122.5" text-anchor="middle">120°</text><text x="202.8" y="124.3" text-anchor="middle">120°</text><text x="139.1" y="222" text-anchor="middle">120°</text>',
     },
     discuss: 'Crystals grow in many sizes but keep the same angles. What other things in nature keep their shape while changing their size?',
     notes: 'Steno&rsquo;s observation is called the law of constant angles. It was later checked on many more crystals. Practical version: draw a lopsided hexagon with every angle 120&deg; using a protractor.',
@@ -619,6 +674,14 @@ export const STARTERS = [
       prompt: 'The Earth turns once in 24 hours. (a) What is the speed in km/h of a person on the equator, where the circle is 40,075 km round? (b) London is at latitude 51.5&deg; N. A person there travels round a circle whose radius is R &times; cos 51.5&deg;, where R = 6,378 km is the Earth&rsquo;s radius. Find the radius, the circle&rsquo;s circumference and the speed in km/h. (c) What happens at the North Pole?',
       answer: '(a) 40,075 &divide; 24 = 1,670 km/h. (b) cos 51.5&deg; = 0.6225, so the radius is 6,378 &times; 0.6225 = 3,970 km. The circumference is 2&pi; &times; 3,970 = 24,950 km, and 24,950 &divide; 24 = 1,040 km/h. (As a check, 1,670 &times; 0.6225 = 1,040.) (c) At the pole, cos 90&deg; = 0, so the circle has no size and the person just turns on the spot: speed 0 km/h, though one full turn in a day.',
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 320',
+      title: 'The circle London travels round',
+      desc: 'A cross-section of the Earth with the North Pole at the top and the equator as a dashed line across the middle. A line of length R goes from the centre to London, at 51.5 degrees above the equator. From London a horizontal line goes across to the Earth&#8217;s axis: it is the radius of London&#8217;s circle, marked with a question mark.',
+      body: '<circle cx="200" cy="160" r="130" fill="none" stroke="currentColor" stroke-width="2"/><line x1="200" y1="16" x2="200" y2="304" stroke="currentColor" stroke-width="1"/><text x="200" y="10" text-anchor="middle">North Pole</text><line x1="70" y1="160" x2="330" y2="160" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><text x="338" y="165">equator</text><line x1="200" y1="160" x2="280.9" y2="58.3" stroke="currentColor" stroke-width="2"/><text x="250.5" y="125.1">R</text><line x1="200" y1="58.3" x2="280.9" y2="58.3" stroke="currentColor" class="st-accent" stroke-width="3"/><text x="240.5" y="48.3" text-anchor="middle">?</text><circle cx="280.9" cy="58.3" r="6" fill="currentColor"/><text x="292.9" y="52.3">London</text><path d="M240 160 A40 40 0 0 0 224.9 128.7" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="246" y="146">51.5°</text>',
+      caption: 'Not to scale.',
+    },
     discuss: 'How could you prove to a friend that the Earth is spinning, without a satellite or a photograph from space?',
     notes: 'A full day (one turn relative to the stars) is 23 hours 56 minutes, not 24; using 24 keeps the numbers clean and changes the answers by under 0.3%. Foucault&rsquo;s pendulum at Paris turns a full circle about every 32 hours; at the poles it would take 24 hours, and at the equator it would not turn at all.',
     sources: [
@@ -676,18 +739,26 @@ export const STARTERS = [
   {
     slug: 'eclipse-sun-and-moon-same-size',
     title: 'The Sun and Moon look the same size',
-    hook: 'The Sun is about 400 times wider than the Moon. So why do they look the same size in the sky?',
+    hook: 'The Sun is far wider than the Moon. So why do they look the same size in the sky?',
     theme: 'nature',
     topics: ['ratio', 'number'],
     level: 'ks3',
     story: [
       'In a total solar eclipse the Moon slides exactly across the face of the Sun, hiding it completely. The sky goes dark in the day, stars appear and the Sun&rsquo;s glowing outer layer, the corona, shines round the black disc. The last total solar eclipse seen from the British mainland was on 11 August 1999, in Cornwall and Devon.',
-      'It works only because of a lucky match. The Sun is about 400 times wider than the Moon, but it is also about 400 times farther away, so they look nearly the same size in the sky.',
+      'It works only because of a lucky match. The Sun is hundreds of times wider than the Moon, but it is also hundreds of times farther away, so they look nearly the same size in the sky.',
       'The match will not last. The Moon is drifting away from the Earth, by about 3.8 centimetres a year. In the far future it will look too small to cover the Sun completely.',
     ],
     task: {
       prompt: 'The Sun is 1,391,000 km across and 149,600,000 km from us. The Moon is 3,474 km across and 384,400 km from us. (a) How many times wider is the Sun? (b) How many times farther away? (c) For each, divide the distance by the width. What do the two answers tell you?',
       answer: '(a) 1,391,000 &divide; 3,474 = 400.4. (b) 149,600,000 &divide; 384,400 = 389.2. So the Sun is about 400 times wider and about 389 times farther away. (c) Moon: 384,400 &divide; 3,474 = 110.7. Sun: 149,600,000 &divide; 1,391,000 = 107.5. They are close, so they look nearly the same size, about half a degree across. The Moon&rsquo;s orbit is not a perfect circle, so sometimes it is a little farther away and looks smaller than the Sun. Then it leaves a bright ring round the edge, an annular eclipse.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 300',
+      title: 'The Moon in front of the Sun, seen from the Earth',
+      desc: 'An eye on the Earth on the left. Two straight lines go from the eye past the top and bottom of the small Moon and just reach the top and bottom of the much bigger Sun, far away on the right. The Moon is 3,474 km across and 384,400 km away. The Sun is 1,391,000 km across and 149,600,000 km away.',
+      body: '<circle cx="30" cy="150" r="6" fill="currentColor"/><text x="30" y="178" text-anchor="middle">you</text><line x1="30" y1="150" x2="470" y2="91.3" stroke="currentColor" stroke-width="1"/><line x1="30" y1="150" x2="470" y2="208.7" stroke="currentColor" stroke-width="1"/><circle cx="120" cy="150" r="12" fill="currentColor"/><circle cx="470" cy="150" r="58.7" class="st-accent-fill" fill="currentColor"/><text x="120" y="120" text-anchor="middle">Moon</text><text x="120" y="94" text-anchor="middle">3,474 km across</text><text x="470" y="77.3" text-anchor="middle">Sun: 1,391,000 km across</text><line x1="30" y1="228.7" x2="120" y2="228.7" stroke="currentColor" stroke-width="1"/><text x="126" y="233.7">384,400 km</text><line x1="30" y1="260.7" x2="470" y2="260.7" stroke="currentColor" stroke-width="1"/><text x="250" y="252.7" text-anchor="middle">149,600,000 km</text>',
+      caption: 'Not to scale.',
     },
     discuss: 'Is this a coincidence? Do you think there are other planets where an eclipse like this could happen?',
     notes: 'The Moon&rsquo;s drift has been measured since 1969 by firing lasers at mirrors left on the Moon by the Apollo astronauts. Never look at the Sun without proper eclipse glasses.',
@@ -758,6 +829,14 @@ export const STARTERS = [
     task: {
       prompt: 'A cone-shaped heap of dry sand on a building site is 6 m across at the base and 2 m high. (a) Find the angle between its side and the ground, to 1 decimal place. Is it a sensible angle for dry sand? (b) Find the volume of sand. The volume of a cone is 1/3 &times; &pi; &times; r<sup>2</sup> &times; h.',
       answer: '(a) The radius is 3 m and the height 2 m, so tan(angle) = 2 &divide; 3 and the angle is tan<sup>&minus;1</sup>(0.667) = 33.7&deg;. That is in the usual range for dry sand, so the heap is realistic. (b) Volume = 1/3 &times; &pi; &times; 3<sup>2</sup> &times; 2 = 6&pi; = 18.8 m<sup>3</sup>.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 260',
+      title: 'A cone of sand, seen from the side',
+      desc: 'A side view of a cone of sand: a triangle with a base 6 m across and a height of 2 m, shown by a dashed line from the top straight down to the middle of the base. The angle between the sloping side and the ground is marked with a question mark.',
+      body: '<polygon points="70,200 280,60 490,200" class="st-soft" stroke="currentColor" stroke-width="2.5"/><line x1="20" y1="200" x2="540" y2="200" stroke="currentColor" stroke-width="2"/><line x1="280" y1="60" x2="280" y2="200" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><text x="290" y="140">2 m</text><line x1="70" y1="228" x2="490" y2="228" stroke="currentColor" stroke-width="1"/><line x1="70" y1="220" x2="70" y2="236" stroke="currentColor" stroke-width="1"/><line x1="490" y1="220" x2="490" y2="236" stroke="currentColor" stroke-width="1"/><text x="280" y="250" text-anchor="middle">6 m across</text><path d="M130 200 A60 60 0 0 0 119.9 166.7" fill="none" stroke="currentColor" stroke-width="1.5" class="st-accent"/><text x="140" y="190">?</text>',
+      caption: 'Not to scale.',
     },
     discuss: 'Wet sand holds steeper slopes, which is how sandcastles stand up. Why does very wet sand slump again?',
     notes: 'The angle of repose depends on the sand, the grain shape and how wet it is, and is usually quoted as a range. Practical version: pour dry sand or rice from a funnel onto a tray and measure the slope with a protractor.',

@@ -75,6 +75,7 @@ function renderStarterPage(starter) {
       <section class="st-panel st-task" aria-labelledby="st-task-h">
         <h2 id="st-task-h">Have a go</h2>
         <p>${starter.task.prompt}</p>
+        ${starter.figure ? renderFigure(starter) : ''}
         ${parts ? `<ul>${parts}</ul>` : ''}
         <details class="st-answer">
           <summary>Show the answer</summary>
@@ -139,6 +140,28 @@ function renderIndex() {
   </div>
 </section>
 </main>`;
+}
+
+/** A starter's diagram or photo, after the question. Its title and description say what is drawn, never the answer. */
+function renderFigure(starter) {
+  const figure = starter.figure;
+  const caption = figure.caption ? `<figcaption>${figure.caption}</figcaption>` : '';
+  switch (figure.kind) {
+    case 'svg': {
+      const id = `st-fig-${starter.number}`;
+      return `<figure class="figure qfig st-figure">
+          <svg class="st-diagram" viewBox="${figure.viewBox}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${figure.title}</title><desc id="${id}-d">${figure.desc}</desc>${figure.body}</svg>
+          ${caption}
+        </figure>`;
+    }
+    case 'photo':
+      return `<figure class="figure qfig st-figure st-photo">
+          <img src="../images/starters/${figure.src}" width="${figure.width}" height="${figure.height}" alt="${figure.alt}" loading="lazy" decoding="async">
+          <figcaption>${figure.caption ? `${figure.caption} ` : ''}<small>Photo: ${figure.credit}.</small></figcaption>
+        </figure>`;
+    default:
+      throw new Error(`build-starters: unknown figure kind on starter ${starter.number}`);
+  }
 }
 
 /** The box a starter asks for with `interactive`. Hidden until its script runs, so it never shows without working. */

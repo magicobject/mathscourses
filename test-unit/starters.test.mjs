@@ -30,6 +30,21 @@ test('the validator refuses links, unknown tags, unknown topics and a story that
   assert.throws(() => checkStarter({ ...good, topics: ['cooking'] }, 'test'), /unknown topic/);
   assert.throws(() => checkStarter({ ...good, story: [good.story[0], 'word '.repeat(300)] }, 'test'), /words/);
   assert.throws(() => checkStarter({ ...good, sources: [] }, 'test'), /source/);
+  // Diagrams: drawing elements only, nothing that runs, loads or links out.
+  const diagram = { kind: 'svg', viewBox: '0 0 100 50', title: 'A line', desc: 'One line.', body: '<line x1="0" y1="0" x2="10" y2="10" stroke="currentColor"/>' };
+  assert.doesNotThrow(() => checkStarter({ ...good, figure: diagram }, 'test'));
+  assert.throws(() => checkStarter({ ...good, figure: { ...diagram, body: '<script>alert(1)</script>' } }, 'test'), /not allowed/);
+  assert.throws(() => checkStarter({ ...good, figure: { ...diagram, body: '<image href="x.png"/>' } }, 'test'), /not allowed/);
+  assert.throws(() => checkStarter({ ...good, figure: { ...diagram, body: '<line onclick="x()"/>' } }, 'test'), /not allowed/);
+  assert.throws(() => checkStarter({ ...good, figure: { ...diagram, body: '<use href="https://example.com/a.svg#x"/>' } }, 'test'), /inside the diagram|web addresses/);
+  assert.throws(() => checkStarter({ ...good, figure: { ...diagram, body: '<rect fill="url(https://x)"/>' } }, 'test'), /outside|web addresses/);
+  assert.throws(() => checkStarter({ ...good, figure: { ...diagram, viewBox: '0 0 x y' } }, 'test'), /viewBox/);
+  assert.throws(() => checkStarter({ ...good, figure: { ...diagram, desc: '' } }, 'test'), /missing/);
+  // Photos: a file in public/images/starters/ with a size, alt text, a credit and an open licence.
+  const photo = { kind: 'photo', src: 'no-such-photo.jpg', width: 10, height: 10, alt: 'A thing', credit: 'Someone', licence: 'CC0' };
+  assert.throws(() => checkStarter({ ...good, figure: photo }, 'test'), /missing/);
+  assert.throws(() => checkStarter({ ...good, figure: { ...photo, src: '../secret.jpg' } }, 'test'), /file name/);
+  assert.throws(() => checkStarter({ ...good, figure: { ...photo, licence: 'all rights reserved' } }, 'test'), /missing|licence/);
 });
 
 test('today’s starter is the day of a 365-day year, so dated starters keep their date in leap years', () => {
