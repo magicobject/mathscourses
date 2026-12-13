@@ -377,26 +377,51 @@ function directionAngle(name, direction) {
 const SMALL_BLOCK = Object.freeze({ halfWidth: 38, halfHeight: 25, tilt: 0 });
 const ACCELERATION_LENGTH = 64;
 
+/** The distance between the segments (a to b) and (c to d), each given as [[x, y], [x, y]]: 0 where they cross. */
+function segmentGap([[ax, ay], [bx, by]], [[cx, cy], [dx, dy]]) {
+  const side = (px, py, qx, qy, rx, ry) => Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px));
+  if (side(ax, ay, bx, by, cx, cy) * side(ax, ay, bx, by, dx, dy) < 0 && side(cx, cy, dx, dy, ax, ay) * side(cx, cy, dx, dy, bx, by) < 0) return 0;
+  const toSegment = (px, py, [[sx, sy], [ex, ey]]) => {
+    const length2 = (ex - sx) ** 2 + (ey - sy) ** 2;
+    const along = length2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - sx) * (ex - sx) + (py - sy) * (ey - sy)) / length2));
+    return Math.hypot(px - (sx + along * (ex - sx)), py - (sy + along * (ey - sy)));
+  };
+  return Math.min(toSegment(ax, ay, [[cx, cy], [dx, dy]]), toSegment(bx, by, [[cx, cy], [dx, dy]]), toSegment(cx, cy, [[ax, ay], [bx, by]]), toSegment(dx, dy, [[ax, ay], [bx, by]]));
+}
+
+const ACCELERATION_CLEARANCE = 16; // an acceleration arrow stays at least this far from every force arrow on its body
+const ACCELERATION_SLIDES = Object.freeze([0, 24, -24, 48, -48, 72, -72, 96, -96]);
+
 /**
  * The arrows on one particle of a pulley system: its forces (short arrows, each labelled on `labelSide`, so a label never
- * sits on the string), and its acceleration, drawn dashed BESIDE the particle (on `side`, 'left' or 'right', for an
- * up or down acceleration; above it for a sideways one) so it never lies on a force.
+ * sits on the string), and its acceleration, drawn as an ACCELERATION arrow (dotted, with a double head, as on a force
+ * diagram) BESIDE the particle (on `side`, 'left' or 'right', for an up or down acceleration; above it for a sideways
+ * one). It is slid along its own line, in steps, until it is clear of every force arrow on the particle, so it never
+ * crosses or touches one (a sideways acceleration above a block that has an upward force starts clear of that force).
  */
 function particleArrows(name, cx, cy, shape, particle, side, lengthOf) {
   const forces = (particle.forces ?? []).map((force) => ({
     label: force.label, angle: directionAngle(name, force.direction), length: lengthOf(force), unknown: force.unknown === true, labelSide: force.labelSide ?? (force.direction === 'left' || force.direction === 'right' ? 'above' : side),
   }));
-  const drawn = forces.length ? forceArrowsSvg(name, cx, cy, shape, forces) : '';
+  const laidOut = forces.length ? layoutForces(name, cx, cy, shape, forces) : [];
+  const drawn = arrowsSvg(laidOut);
   const acceleration = particle.acceleration;
   if (!acceleration) return drawn;
   requireLabel(name, 'an acceleration', acceleration.label);
   const angle = directionAngle(name, acceleration.direction);
   const sign = side === 'left' ? -1 : 1;
-  const [startX, startY] = angle === 90 || angle === 270 ? [cx + sign * (shape.halfWidth + 28), cy + (angle === 90 ? 1 : -1) * ACCELERATION_LENGTH / 2] : [cx - Math.cos(radians(angle)) * ACCELERATION_LENGTH / 2, cy - shape.halfHeight - 30];
-  const [tipX, tipY] = polar(startX, startY, ACCELERATION_LENGTH, angle);
-  const data = ` data-force="${esc(acceleration.label)}" data-angle="${num(angle)}" data-kind="motion"`;
-  return drawn + arrowSvg(startX, startY, tipX, tipY, { kind: 'motion', data })
-    + labelBeyond(tipX, tipY, angle, acceleration.label, { cls: 'alt', side: angle === 90 || angle === 270 ? (side === 'left' ? 'left' : 'right') : 'above' });
+  const isVertical = angle === 90 || angle === 270;
+  const [firstX, firstY] = isVertical ? [cx + sign * (shape.halfWidth + 28), cy + (angle === 90 ? 1 : -1) * ACCELERATION_LENGTH / 2] : [cx - Math.cos(radians(angle)) * ACCELERATION_LENGTH / 2, cy - shape.halfHeight - 30];
+  const forceSegments = laidOut.map(({ startX, startY, tipX, tipY }) => [[startX, startY], [tipX, tipY]]);
+  const placed = ACCELERATION_SLIDES.map((slide) => {
+    const [startX, startY] = isVertical ? [firstX, firstY + slide] : [firstX + slide, firstY];
+    return { startX, startY, tip: polar(startX, startY, ACCELERATION_LENGTH, angle) };
+  }).find(({ startX, startY, tip }) => forceSegments.every((segment) => segmentGap([[startX, startY], tip], segment) >= ACCELERATION_CLEARANCE));
+  if (!placed) throw new Error(`${name}: there is no room to draw the acceleration ${acceleration.label} clear of the forces on ${particle.label}`);
+  const { startX, startY, tip: [tipX, tipY] } = placed;
+  const data = ` data-force="${esc(acceleration.label)}" data-angle="${num(angle)}" data-kind="acceleration"`;
+  return drawn + arrowSvg(startX, startY, tipX, tipY, { kind: 'acceleration', data })
+    + labelBeyond(tipX, tipY, angle, acceleration.label, { cls: 'alt', side: isVertical ? (side === 'left' ? 'left' : 'right') : 'above' });
 }
 
 const PULLEY_ARROW_LENGTH = 0.7; // the length (a fraction of a force diagram's arrow) of a pulley arrow with no length of its own

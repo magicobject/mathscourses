@@ -23,7 +23,7 @@ test('there is a sample of every figure', () => {
     'beam', 'beamReactions', 'displacementTime', 'displacementTimeTwoCurves', 'forceDiagramBlock', 'forceDiagramCeiling', 'forceDiagramMotionKinds',
     'forceDiagramOffsets', 'forceDiagramParticle', 'forceDiagramSharedLine', 'forceDiagramSurface', 'forceDiagramUnknown', 'inclinedPlane',
     'inclinedPlaneRightAngle', 'inclinedPlaneShallow', 'motionLineCatchUp', 'motionLineKey', 'motionLineOneBody', 'projectileCliff', 'projectileLevel',
-    'pulleyHanging', 'pulleyProportional', 'pulleyTable', 'velocityTime', 'velocityTimeReadingAids', 'velocityTimeTwoLines',
+    'pulleyHanging', 'pulleyProportional', 'pulleyTable', 'pulleyTableAcceleration', 'velocityTime', 'velocityTimeReadingAids', 'velocityTimeTwoLines',
   ]);
 });
 

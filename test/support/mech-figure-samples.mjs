@@ -67,6 +67,12 @@ export const SAMPLES = {
     hanging: { label: 'B', forces: [{ label: 'T', direction: 'up' }, { label: 'W', direction: 'down' }] },
     ...meta('pu-t'),
   }),
+  pulleyTableAcceleration: () => pulleySystem({
+    variant: 'table',
+    onTable: { label: 'A', forces: [{ label: 'R', direction: 'up' }, { label: 'T', direction: 'right' }, { label: 'F', direction: 'left' }], acceleration: { label: 'a', direction: 'right' } },
+    hanging: { label: 'B', forces: [{ label: 'T', direction: 'up' }, { label: 'W', direction: 'down' }], acceleration: { label: 'a', direction: 'down' } },
+    ...meta('pu-ta'),
+  }),
   pulleyProportional: () => pulleySystem({
     proportional: true,
     left: { label: '3 kg', forces: [{ label: 'T', direction: 'up', unknown: true }, { label: '3g', direction: 'down', value: 29.4 }], acceleration: { label: 'a', direction: 'up' } },

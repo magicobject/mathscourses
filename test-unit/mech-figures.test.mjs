@@ -91,7 +91,7 @@ test('a pulley system draws both particles with their labelled forces, and the a
   const hanging = SAMPLES.pulleyHanging();
   assert.deepEqual(attrs(hanging, 'data-particle'), ['left', 'right']);
   assert.deepEqual(attrs(hanging, 'data-force'), ['T', '3g', 'a', 'T', '5g', 'a']);
-  assert.equal([...hanging.matchAll(/data-kind="motion"/g)].length, 2);
+  assert.equal([...hanging.matchAll(/data-kind="acceleration"/g)].length, 2, 'both accelerations are the acceleration kind');
   assert.match(hanging, /data-variant="hanging"/);
   const left = /<rect class="body-block" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/.exec(hanging.slice(hanging.indexOf('data-particle="left"')));
   const right = /<rect class="body-block" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/.exec(hanging.slice(hanging.indexOf('data-particle="right"')));
@@ -354,6 +354,27 @@ test('a motion graph can keep its line off the numbers, hide what a worked examp
   assert.doesNotMatch(draw({ marks: [{ t: 4, y: 8, label: 'A', style: 'none' }] })(), /<circle class="pt"|mark-cross/);
 });
 
+test('a pulley system draws an acceleration dotted with a double head, as a force diagram does, and clear of every force', () => {
+  const svg = SAMPLES.pulleyTableAcceleration();
+  const accelerations = svg.match(/<g class="motion-arrow-group" data-force="a"[^>]*data-kind="acceleration"[^>]*>(?:(?!<\/g>).)*<\/g>/g);
+  assert.equal(accelerations.length, 2);
+  for (const group of accelerations) {
+    assert.match(group, /<line class="motion-arrow acceleration-arrow"/);
+    assert.equal(group.match(/<polygon/g).length, 2, 'a double head');
+  }
+  assert.doesNotMatch(svg, /data-kind="motion"/, 'no pulley arrow is still the plain dashed kind');
+  // The table block's acceleration runs sideways above it; the upward R must stay clear of it by 16 or more.
+  const table = svg.slice(svg.indexOf('data-particle="onTable"'), svg.indexOf('data-particle="hanging"'));
+  const R = arrowOf(table, 'R');
+  const [accelerationStart] = [...table.matchAll(/<g class="motion-arrow-group" data-force="a"[^>]*><line class="motion-arrow acceleration-arrow" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)"/g)].map((m) => m.slice(1).map(Number));
+  const [startX, accelerationY, baseX] = accelerationStart;
+  const [left, right] = [Math.min(startX, baseX), Math.max(startX, baseX)];
+  assert.ok(R.tipY < accelerationY, 'R rises past the height of the acceleration arrow, so the two could meet');
+  assert.ok(R.startX <= left - 16 || R.startX >= right + 16, `R at x = ${R.startX} is clear of the acceleration arrow (${left} to ${right})`);
+  const noForce = pulleySystem({ variant: 'table', onTable: { label: 'A', acceleration: { label: 'a', direction: 'right' } }, hanging: { label: 'B' }, ...meta('p') });
+  assert.match(noForce, /data-force="a"/, 'a particle with no forces still gets its acceleration');
+});
+
 test('every figure refuses an empty title or desc, has its title and desc linked, and fits a 720-wide viewBox', () => {
   for (const [name, draw] of Object.entries(SAMPLES)) {
     const svg = draw();
@@ -377,9 +398,10 @@ const PINNED = {
   inclinedPlane: '1c793e7ff50f0c30',
   inclinedPlaneShallow: '50fcd27f092c2e04',
   inclinedPlaneRightAngle: 'a209d59ed3956aa8',
-  pulleyHanging: '861efeb3f8903551',
+  pulleyHanging: '2e06fd003b134368',
   pulleyTable: 'f3500e5beebfb921',
-  pulleyProportional: 'c926e0f8810573d8',
+  pulleyTableAcceleration: '05fc7105ebfc12c1',
+  pulleyProportional: '18c24457834e5916',
   beam: 'b13aed560f29ab75',
   beamReactions: 'b7662a8ff45c3aed',
   velocityTime: '6042012ce64ac533',
