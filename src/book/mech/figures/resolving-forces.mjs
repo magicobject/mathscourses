@@ -14,6 +14,7 @@ const LEFT = 180;
 const DOWN = 270;
 const DEGREE = String.fromCharCode(176);
 const THETA = String.fromCharCode(952);
+const ALPHA = String.fromCharCode(945);
 const FLOOR = { surface: 'below' };
 const SQUARE = { rightAngle: true };
 const LONGEST = 1.4; // the longest arrow the library draws
@@ -90,9 +91,9 @@ export const FIGURES = {
   }),
   'resolving-forces-q-angle-to-vertical': () => diagram('q-angle-to-vertical', {
     title: 'A force at an angle to the vertical',
-    desc: `A particle drawn as a dot. A force, labelled with the word force, points up and to the right, at an angle ${THETA} to the upward vertical, which is marked with an arc.`,
+    desc: `A particle drawn as a dot. A force, labelled with the word force, points up and to the right, at an angle ${ALPHA} to the upward vertical, which is marked with an arc.`,
     forces: [['force', 60]],
-    marks: [{ from: UP, to: 60, label: THETA }],
+    marks: [{ from: UP, to: 60, label: ALPHA }],
   }),
   'resolving-forces-q-down-right': () => diagram('q-down-right', {
     title: 'A force pointing down and to the right',
