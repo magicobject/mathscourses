@@ -1,0 +1,795 @@
+<main class="book strand-me-motion" data-calc="scientific" data-book-page="topic" data-topic="kinematics-calculus">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Motion &middot; Part 1</span>
+      <h1>Variable acceleration</h1>
+      <p class="lead">A car pulls away from traffic lights, and the driver presses the pedal harder and harder. Its acceleration is not a fixed number, so the constant-acceleration formulae cannot describe it. This page shows how to use calculus instead. Differentiating takes you from displacement to velocity to acceleration. Integrating takes you back again, and a condition in the question tells you which constant to add. You will also find the displacement between two times, and the distance travelled when a particle turns round.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Kinematics with vectors, the next topic in this strand, where the same ideas work in two directions at once.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Variable acceleration</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on Constant acceleration in this course, for the letters {m:s}, {m:u}, {m:v}, {m:a} and {m:t} and the constant-acceleration formulae. It also builds on two A-level Pure topics: <a href="../a-level/differentiation-basics.html">Differentiation basics</a>, for the derivative of a power of {m:t}, and <a href="../a-level/definite-integrals.html">Definite integrals</a>, for integrating powers and for upper minus lower. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-from-displacement-to-velocity-to-accel">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Calculus in kinematics, for motion in a straight line, is part of the A-level Mathematics content set by the Department for Education, so every board covers it. AQA&rsquo;s list of formulae to know includes {m:v=frac(dr, dt)}, {m:a=frac(dv, dt)}, and finding {m:r} and {m:v} by integration. Check your own board&rsquo;s specification for its exact wording.</p>
+    <p><b>Calculator or by hand?</b> Everything on this page can be done by hand. The calculator on this page is a scientific one: use it to check your arithmetic.</p>
+    <p><b>Letters and units.</b> This page uses {m:s} for displacement from the origin {m:O}, in metres. Some books write {m:x} or {m:r} instead. {m:v} is the velocity at time {m:t}, in metres per second, and {m:a} is the acceleration at time {m:t}, in metres per second squared. The time {m:t} is in seconds, and the positive direction is to the right unless a question says otherwise. In the questions, type the number only, without the unit. Type a negative answer with a minus sign, as in -4. Every answer on this page is a whole number or a short decimal, and is exact.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="10t-4" data-mode="exact">
+      <p class="qtext">Differentiate {m:s=5t^2-4t+7} with respect to {m:t}. Type it like <span class="typed">6t^2+2</span>.</p>
+      <ol class="ladder"><li>Differentiate each term on its own. Multiply by the power, then take 1 off the power.</li><li>{m:t} is {m:t^1}. A number on its own has derivative 0.</li></ol>
+        <ul class="wrong">
+          <li data-if="10t-4+7;10t+3">The constant 7 does not change as {m:t} changes, so its derivative is 0. It does not stay in the answer.</li>
+          <li data-if="5t-4">You took 1 off the power but did not multiply by it. The derivative of {m:5t^2} is {m:2*5t=10t}.</li>
+        </ul>
+      <div class="solution"><p>{m:frac(d, dt)(5t^2)=10t}, {m:frac(d, dt)(-4t)=-4} and {m:frac(d, dt)(7)=0}. So the derivative is {m:10t-4}.</p></div>
+    </div>
+    <div class="q" data-answers="2t^3+4t+c;c+2t^3+4t;4t+2t^3+c" data-mode="exact">
+      <p class="qtext">Find {m:int() (6t^2+4) dt}. Use the letter c for the constant. Type it like <span class="typed">t^4+5t+c</span>.</p>
+      <ol class="ladder"><li>Integrate each term on its own. Add 1 to the power, then divide by the new power.</li><li>The integral of a number {m:k} is {m:kt}. Write {m:+c} at the end.</li></ol>
+        <ul class="wrong">
+          <li data-if="2t^3+4t">Right, but you need {m:+c}. The answer is a whole family of functions.</li>
+          <li data-if="12t+c">That is differentiating. Integrating adds 1 to the power.</li>
+        </ul>
+      <div class="solution"><p>{m:6t^2} becomes {m:frac(6t^3, 3)=2t^3} and {m:4} becomes {m:4t}. So {m:int() (6t^2+4) dt=2t^3+4t+c}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Solve {m:t^2-7t+12=0}. Give the larger root. Type the number only.</p>
+      <ol class="ladder"><li>Find two numbers that multiply to 12 and add to {m:-7}.</li><li>Write the equation as a product of two brackets, each equal to 0 when {m:t} is a root.</li></ol>
+        <ul class="wrong">
+          <li data-if="3">That is the smaller root. The question asks for the larger one.</li>
+          <li data-if="-4">You changed the sign of the root. The brackets are {m:(t-3)(t-4)}, so the roots are positive.</li>
+        </ul>
+      <div class="solution"><p>{m:t^2-7t+12=(t-3)(t-4)=0}, so {m:t=3} or {m:t=4}. The larger root is 4.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">Work out {m:3t^2-2t} when {m:t=4}. Type the number only.</p>
+      <ol class="ladder"><li>Square the {m:t} first, then multiply by 3.</li><li>{m:4^2=16}.</li></ol>
+        <ul class="wrong">
+          <li data-if="144">You multiplied 3 by 4 before squaring. Only the {m:t} is squared: {m:3*4^2=3*16}.</li>
+        </ul>
+      <div class="solution"><p>{m:3*4^2-2*4=48-8=40}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Work out {m:int(1, 3) 2t dt}. Type the number only.</p>
+      <ol class="ladder"><li>Integrate {m:2t} first. Leave out the {m:+c}.</li><li>Put in the upper limit, then the lower limit, and subtract.</li></ol>
+        <ul class="wrong">
+          <li data-if="9">That is the value at the upper limit only. Subtract the value at the lower limit, 1.</li>
+          <li data-if="10">You added the two values. The integral is the upper value minus the lower value.</li>
+        </ul>
+      <div class="solution"><p>{m:int() 2t dt=t^2}. {m:3^2-1^2=9-1=8}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. From displacement to velocity to acceleration</h2>
+    <p><b>An example first.</b> A particle moves along a straight line through {m:O}. Its displacement from {m:O} after {m:t} seconds is {m:s=2t^2+3t} metres. After 1, 2 and 3 seconds it is 5, 14 and 27 metres from {m:O}.</p>
+    <figure class="figure-lg">{fig:kinematics-calculus-intro-displacement}<figcaption>The particle&rsquo;s displacement against time. The curve gets steeper, so the velocity is increasing.</figcaption></figure>
+    <p>In Motion in a straight line you found an <em>average</em> velocity from the gradient of a chord. Between 1 and 2 seconds the particle moves {m:14-5=9} metres, so its average velocity is 9 metres per second. Between 2 and 3 seconds it moves {m:27-14=13} metres, so the average is 13 metres per second. The velocity at exactly 2 seconds should lie between these two. The gradient of a curve at one point is its derivative, so the velocity at that instant is the derivative of {m:s}.</p>
+    <p>Differentiate {m:2t^2+3t}: {m:frac(d, dt)(2t^2)=4t} and {m:frac(d, dt)(3t)=3}, so {m:v=frac(ds, dt)=4t+3}. When {m:t=2}, {m:v=4*2+3=11} metres per second, which is between 9 and 13, as it should be. The velocity is {m:4t+3}, so it also changes with time. Its rate of change is the acceleration: {m:a=frac(dv, dt)=4}. This particle has a constant acceleration of 4 metres per second squared. Check it against the constant-acceleration formula {m:s=ut+frac(1, 2)a t^2}: with {m:u=3} and {m:a=4} it gives {m:3t+frac(1, 2)*4*t^2=3t+2t^2}, the same as {m:s}.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>Velocity is the rate of change of displacement: {m:v=frac(ds, dt)}. It is the derivative of {m:s} with respect to {m:t}.</li>
+        <li>Acceleration is the rate of change of velocity: {m:a=frac(dv, dt)}. It is the derivative of the derivative, the second derivative of {m:s}: {m:a=frac(d^2s, dt^2)}.</li>
+        <li>Differentiate a power of {m:t} term by term: multiply by the power, then take 1 off the power. A number on its own becomes 0.</li>
+        <li>To find a value at a given time, differentiate first, then put the time into the result. Putting the time in first leaves a number, and a number has derivative 0.</li>
+        <li>When {m:v=0}, the particle is <em>instantaneously at rest</em>: not moving at that instant. It is then usually about to change direction.</li>
+      </ul>
+    </div>
+    <p><b>Why a particle at rest can still be accelerating.</b> The acceleration is about how fast the velocity <em>changes</em>, not about how big it is. A ball thrown straight up has velocity 0 at the top of its flight, but its velocity is changing every second.</p>
+    <div class="worked">
+      <h3>Worked example: velocity and acceleration at a time</h3>
+      <p>A particle moves along a straight line. Its displacement from {m:O} is {m:s=t^3-6t^2+9t} metres, where {m:t} is the time in seconds. Find its velocity and its acceleration when {m:t=4}.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-cubic-displacement}<figcaption>The particle&rsquo;s displacement against time. The point at 4 seconds is marked.</figcaption></figure>
+      <ol class="steps"><li>Differentiate each term for the velocity: {m:frac(d, dt)(t^3)=3t^2}, {m:frac(d, dt)(-6t^2)=-12t} and {m:frac(d, dt)(9t)=9}. So {m:v=frac(ds, dt)=3t^2-12t+9}.</li><li>Differentiate again for the acceleration: {m:a=frac(dv, dt)=6t-12}.</li><li>Put {m:t=4} into the velocity: {m:v=3*4^2-12*4+9=48-48+9=9}.</li><li>Put {m:t=4} into the acceleration: {m:a=6*4-12=12}.</li></ol>
+      <p>When {m:t=4}, the velocity is 9 metres per second and the acceleration is 12 metres per second squared. Both are positive, so the particle is moving in the positive direction and speeding up.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when is the particle at rest, and where?</h3>
+      <p>A particle moves along a straight line. Its displacement from {m:O} is {m:s=2t^3-15t^2+24t} metres, for {m:t} from 0 to 5 seconds. Find the times at which it is instantaneously at rest, and its displacement from {m:O} at each of those times.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-resting-displacement}<figcaption>The particle&rsquo;s displacement against time for the first 5 seconds.</figcaption></figure>
+      <ol class="steps"><li>Differentiate: {m:v=frac(ds, dt)=6t^2-30t+24}.</li><li>At rest means {m:v=0}, so {m:6t^2-30t+24=0}. Divide every term by 6: {m:t^2-5t+4=0}.</li><li>Factorise: {m:(t-1)(t-4)=0}, so {m:t=1} or {m:t=4}.</li><li>Put {m:t=1} into {m:s}: {m:s=2-15+24=11}.</li><li>Put {m:t=4} into {m:s}: {m:s=2*64-15*16+24*4=128-240+96=-16}.</li></ol>
+      <p>The particle is at rest after 1 second, 11 metres to the right of {m:O}, and again after 4 seconds, 16 metres to the left of {m:O}. Check the sign of the velocity either side: at {m:t=0} it is {m:v=24}, at {m:t=2} it is {m:v=24-60+24=-12}, and at {m:t=5} it is {m:v=150-150+24=24}. So the particle turns round at both times.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves along a straight line. Its displacement from {m:O} is {m:s=4t^3-3t^2+5} metres, where {m:t} is the time in seconds. Find its velocity and its acceleration when {m:t=2}.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-faded-displacement}<figcaption>The particle&rsquo;s displacement against time. It starts 5 metres from {m:O}.</figcaption></figure>
+      <ol class="steps"><li>Differentiate for the velocity: {m:v=12t^2-}<span class="blank" data-answers="6">___</span>{m:t}.</li><li>Put {m:t=2} into the velocity: {m:v=12*4-6*2=}<span class="blank" data-answers="36">___</span>.</li><li>Differentiate again for the acceleration: {m:a=}<span class="blank" data-answers="24">___</span>{m:t-6}.</li><li>Put {m:t=2} into the acceleration: {m:a=24*2-6=}<span class="blank" data-answers="42">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The constant 5 has derivative 0. {m:frac(d, dt)(4t^3)=12t^2} and {m:frac(d, dt)(-3t^2)=-6t}, so {m:v=12t^2-6t}, which is {m:48-12=36} when {m:t=2}. Then {m:a=24t-6}, which is {m:48-6=42} when {m:t=2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from displacement to velocity to acceleration</h2>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">A particle moves along a straight line. Its displacement from {m:O} is {m:s=3t^2+2t} metres at time {m:t} seconds. Find its velocity when {m:t=4}, in metres per second. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-calculus-question-displacement}</figure>
+      <ol class="ladder"><li>The velocity is the derivative of {m:s}. Differentiate first, then put in the time.</li><li>{m:frac(d, dt)(2t)=2}.</li></ol>
+        <ul class="wrong">
+          <li data-if="56">That is the displacement at 4 seconds, {m:3*4^2+2*4}. The velocity is the derivative of the displacement.</li>
+          <li data-if="24">You differentiated {m:3t^2} correctly but lost the {m:2t} term. Its derivative is 2, so {m:v=6t+2}.</li>
+        </ul>
+      <div class="solution"><p>{m:v=frac(ds, dt)=6t+2}. When {m:t=4}, {m:v=6*4+2=26} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="12t^2-12t;12t^2-12*t" data-mode="exact">
+      <p class="qtext">A particle moves along a straight line. Its displacement from {m:O} is {m:s=t^4-2t^3} metres at time {m:t} seconds. Find its acceleration {m:a} in terms of {m:t}. Type it like <span class="typed">5t^2+1</span>.</p>
+      <ol class="ladder"><li>Differentiate once to get the velocity.</li><li>Differentiate the velocity to get the acceleration.</li></ol>
+        <ul class="wrong">
+          <li data-if="4t^3-6t^2">That is the velocity, after differentiating once. The acceleration is the derivative of the velocity.</li>
+          <li data-if="12t^2-12">The second term should be {m:-12t}: the derivative of {m:-6t^2} is {m:-12t}, not {m:-12}.</li>
+        </ul>
+      <div class="solution"><p>{m:v=frac(ds, dt)=4t^3-6t^2}. {m:a=frac(dv, dt)=12t^2-12t}.</p></div>
+    </div>
+    <div class="q" data-answers="28" data-mode="value">
+      <p class="qtext">The velocity of a particle is {m:v=5t^2-2t} metres per second at time {m:t} seconds. Find its acceleration when {m:t=3}, in metres per second squared. Type the number only.</p>
+      <ol class="ladder"><li>The acceleration is the derivative of the velocity.</li><li>Differentiate {m:5t^2-2t}, then put {m:t=3} into the result.</li></ol>
+        <ul class="wrong">
+          <li data-if="39">That is the velocity when {m:t=3}, {m:5*9-2*3}. The acceleration is the derivative of the velocity.</li>
+          <li data-if="10t;10t-2">That is the acceleration as a function of {m:t}. The question asks for its value when {m:t=3}, so put 3 in for {m:t}.</li>
+        </ul>
+      <div class="solution"><p>{m:a=frac(dv, dt)=10t-2}. When {m:t=3}, {m:a=10*3-2=28} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle moves along a straight line. Its displacement from {m:O} is {m:s=2t^3-21t^2+60t} metres at time {m:t} seconds. The particle is instantaneously at rest at two different times. Find the later of the two times, in seconds. Type the number only.</p>
+      <ol class="ladder"><li>At rest means the velocity is 0. Find the velocity first.</li><li>Divide the equation {m:v=0} by 6 so the {m:t^2} term has no number in front. Then factorise.</li></ol>
+        <ul class="wrong">
+          <li data-if="2">That is the earlier of the two times. The question asks for the later one.</li>
+          <li data-if="60;21">Those are numbers from the displacement. The times come from solving {m:v=0}, where {m:v} is the derivative of {m:s}.</li>
+        </ul>
+      <div class="solution"><p>{m:v=frac(ds, dt)=6t^2-42t+60}. Setting {m:v=0} and dividing by 6 gives {m:t^2-7t+10=0}, which is {m:(t-2)(t-5)=0}. So {m:t=2} or {m:t=5}. The later time is 5 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has velocity {m:v=6-2t} metres per second at time {m:t} seconds. Which statement is right when {m:t=3}?</p>
+      <ul class="options">
+        <li data-correct>The velocity is 0, and the acceleration is not 0</li>
+        <li data-why="The acceleration is the derivative of the velocity, which is -2, and it is not 0. The velocity is about to become negative, so the particle does not stay at rest.">The particle has stopped, and it stays at rest</li>
+        <li data-why="The acceleration is the rate of change of the velocity, which is -2 all the time. It does not depend on whether the velocity itself is 0.">The velocity is 0, so the acceleration is 0 too</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:t=3} into the velocity.</li><li>Differentiate the velocity to get the acceleration.</li></ol>
+      <div class="solution"><p>{m:v=6-2*3=0}, and {m:a=frac(dv, dt)=-2}. The particle is instantaneously at rest and its acceleration is {m:-2}, so its velocity goes on to become negative.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. From acceleration to velocity to displacement</h2>
+    <p><b>An example first.</b> A particle moves along a straight line with acceleration {m:a=2t} metres per second squared. Which velocity has derivative {m:2t}? Try {m:t^2}: its derivative is {m:2t}. But {m:t^2+5} has derivative {m:2t} too, and so does {m:t^2-7}. The derivative of a constant is 0, so every one of them fits. We write {m:v=t^2+c}, where {m:c} is a constant that the question must fix.</p>
+    <figure class="figure-lg">{fig:kinematics-calculus-intro-acceleration}<figcaption>The particle&rsquo;s acceleration against time. It starts at 0 and grows steadily.</figcaption></figure>
+    <p>Suppose the particle is moving at 3 metres per second when {m:t=0}. Put {m:t=0} into {m:v=t^2+c}: {m:3=0+c}, so {m:c=3}. Then {m:v=t^2+3}. Integrate again for the displacement: {m:s=int() (t^2+3) dt=frac(t^3, 3)+3t+d}. If the particle is at {m:O} when {m:t=0}, then {m:0=0+0+d}, so {m:d=0}. The displacement is {m:s=frac(t^3, 3)+3t}. After 3 seconds, {m:v=9+3=12} metres per second and {m:s=9+9=18} metres.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>Velocity is the integral of acceleration: {m:v=int() a dt}. Displacement is the integral of velocity: {m:s=int() v dt}.</li>
+        <li>Each integral has a constant: {m:c} for the first, {m:d} for the second. A condition given in the question fixes it.</li>
+        <li>&ldquo;Starts from rest&rdquo; means {m:v=0} when {m:t=0}. &ldquo;Starts at {m:O}&rdquo; means {m:s=0} when {m:t=0}. A condition may also be given at another time, such as {m:v=5} when {m:t=1}.</li>
+        <li>Integrate the acceleration and find {m:c} before you integrate again, so that each constant is found on its own.</li>
+        <li>Check by differentiating: the derivative of your {m:s} should be your {m:v}, and the derivative of your {m:v} should be the {m:a} you started with.</li>
+      </ul>
+    </div>
+    <p><b>Why there is a constant.</b> Differentiating loses any number added on the end, so going backwards cannot tell what the number was. The graph of {m:v} could be moved up or down and its gradient would not change. The question has to give one point on the graph, and that fixes the constant.</p>
+    <div class="worked">
+      <h3>Worked example: starting from rest at O</h3>
+      <p>A particle starts from rest at {m:O} and moves along a straight line. Its acceleration is {m:a=12t^2-6t} metres per second squared at time {m:t} seconds. Find its velocity and its displacement from {m:O} when {m:t=2}.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-worked-acceleration}<figcaption>The particle&rsquo;s acceleration against time for the first 2 seconds.</figcaption></figure>
+      <ol class="steps"><li>Integrate the acceleration: {m:v=int() (12t^2-6t) dt=4t^3-3t^2+c}.</li><li>The particle starts from rest, so {m:v=0} when {m:t=0}: {m:0=0-0+c}, so {m:c=0}. Then {m:v=4t^3-3t^2}.</li><li>Integrate the velocity: {m:s=int() (4t^3-3t^2) dt=t^4-t^3+d}.</li><li>The particle starts at {m:O}, so {m:s=0} when {m:t=0}: {m:d=0}. Then {m:s=t^4-t^3}.</li><li>Put {m:t=2} into {m:v}: {m:v=4*8-3*4=32-12=20}. Put {m:t=2} into {m:s}: {m:s=16-8=8}.</li></ol>
+      <p>When {m:t=2}, the velocity is 20 metres per second and the displacement is 8 metres. Check by differentiating: the derivative of {m:t^4-t^3} is {m:4t^3-3t^2}, and the derivative of that is {m:12t^2-6t}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a starting velocity and a starting position</h3>
+      <p>A particle moves along a straight line. When {m:t=0} it is 5 metres from {m:O}, on the positive side, and its velocity is {m:-4} metres per second. Its acceleration is {m:a=6t-2} metres per second squared. Find its displacement from {m:O} when {m:t=3}.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-start-acceleration}<figcaption>The particle&rsquo;s acceleration against time for the first 3 seconds.</figcaption></figure>
+      <ol class="steps"><li>Integrate the acceleration: {m:v=int() (6t-2) dt=3t^2-2t+c}.</li><li>When {m:t=0}, {m:v=-4}: {m:-4=0-0+c}, so {m:c=-4}. Then {m:v=3t^2-2t-4}.</li><li>Integrate the velocity: {m:s=int() (3t^2-2t-4) dt=t^3-t^2-4t+d}.</li><li>When {m:t=0}, {m:s=5}: {m:5=0-0-0+d}, so {m:d=5}. Then {m:s=t^3-t^2-4t+5}.</li><li>Put {m:t=3} into {m:s}: {m:s=27-9-12+5=11}.</li></ol>
+      <p>After 3 seconds the particle is 11 metres from {m:O}, on the positive side.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a condition at a later time</h3>
+      <p>A particle moves along a straight line. Its acceleration is {m:a=4-6t} metres per second squared at time {m:t} seconds. When {m:t=1}, its velocity is 5 metres per second. Find its velocity when {m:t=3}, and say which way it is moving.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-falling-acceleration}<figcaption>The particle&rsquo;s acceleration against time for the first 3 seconds.</figcaption></figure>
+      <ol class="steps"><li>Integrate the acceleration: {m:v=int() (4-6t) dt=4t-3t^2+c}.</li><li>When {m:t=1}, {m:v=5}. Put these in: {m:5=4*1-3*1^2+c=1+c}, so {m:c=4}.</li><li>So {m:v=4t-3t^2+4}.</li><li>Put {m:t=3} into {m:v}: {m:v=12-27+4=-11}.</li></ol>
+      <p>The velocity is {m:-11} metres per second, so the particle is moving in the negative direction at a speed of 11 metres per second. The condition was given at {m:t=1}, so {m:c} is not the velocity at {m:t=0}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves along a straight line. When {m:t=0}, it is 1 metre from {m:O} on the positive side, and its velocity is 2 metres per second. Its acceleration is {m:a=18t+4} metres per second squared. Find its displacement from {m:O} when {m:t=2}.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-faded-acceleration}<figcaption>The particle&rsquo;s acceleration against time for the first 2 seconds.</figcaption></figure>
+      <ol class="steps"><li>Integrate the acceleration: {m:v=9t^2+4t+c}. When {m:t=0}, {m:v=2}, so {m:v=9t^2+4t+}<span class="blank" data-answers="2">___</span>.</li><li>Integrate the velocity: {m:s=3t^3+2t^2+2t+d}. When {m:t=0}, {m:s=1}, so {m:d=}<span class="blank" data-answers="1">___</span>.</li><li>Put {m:t=2} into {m:s}: {m:s=3*8+2*4+2*2+1=}<span class="blank" data-answers="37">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:c=2} because the velocity is 2 when {m:t=0}. {m:d=1} because the displacement is 1 when {m:t=0}. Then {m:s=24+8+4+1=37}. Check by differentiating: {m:frac(d, dt)(3t^3+2t^2+2t+1)=9t^2+4t+2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from acceleration to velocity to displacement</h2>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">A particle starts from rest. Its acceleration is {m:a=8t} metres per second squared at time {m:t} seconds. Find its velocity when {m:t=3}, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the acceleration, and add {m:+c}.</li><li>&ldquo;Starts from rest&rdquo; means {m:v=0} when {m:t=0}. Use it to find {m:c}.</li></ol>
+        <ul class="wrong">
+          <li data-if="24">That is the acceleration when {m:t=3}. The velocity is the integral of the acceleration.</li>
+          <li data-if="72">You added 1 to the power but did not divide by the new power. {m:int() 8t dt=frac(8t^2, 2)=4t^2}.</li>
+        </ul>
+      <div class="solution"><p>{m:v=int() 8t dt=4t^2+c}. From rest, {m:c=0}. When {m:t=3}, {m:v=4*9=36} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2t^2-3t+2" data-mode="exact">
+      <p class="qtext">A particle moves along a straight line. Its acceleration is {m:a=4t-3} metres per second squared at time {m:t} seconds. Its velocity is 2 metres per second when {m:t=0}. Find its velocity {m:v} in terms of {m:t}. Type it like <span class="typed">t^3+5t-1</span>.</p>
+      <ol class="ladder"><li>Integrate {m:4t-3}, and add {m:+c}.</li><li>Put {m:t=0} and {m:v=2} into your answer to find {m:c}.</li></ol>
+        <ul class="wrong">
+          <li data-if="2t^2-3t">You have left out the constant. The velocity is 2 when {m:t=0}, so {m:c=2}.</li>
+          <li data-if="4t^2-3t+2">You added 1 to the power but did not divide by the new power. {m:int() 4t dt=frac(4t^2, 2)=2t^2}.</li>
+        </ul>
+      <div class="solution"><p>{m:v=int() (4t-3) dt=2t^2-3t+c}. When {m:t=0}, {m:v=2}, so {m:c=2}. Then {m:v=2t^2-3t+2}.</p></div>
+    </div>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">A particle moves along a straight line. Its velocity is {m:v=3t^2+8} metres per second at time {m:t} seconds. When {m:t=0} it is 5 metres from {m:O}, on the positive side. Find its displacement from {m:O} when {m:t=2}, in metres. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the velocity, and add {m:+d}.</li><li>Put {m:t=0} and {m:s=5} into your answer to find {m:d}.</li></ol>
+        <ul class="wrong">
+          <li data-if="24">You left out the starting position. When {m:t=0} the particle is 5 metres from {m:O}, so {m:d=5}.</li>
+          <li data-if="20">That is the velocity when {m:t=2}. The displacement is the integral of the velocity.</li>
+        </ul>
+      <div class="solution"><p>{m:s=int() (3t^2+8) dt=t^3+8t+d}. When {m:t=0}, {m:s=5}, so {m:d=5}. When {m:t=2}, {m:s=8+16+5=29} metres.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A particle moves along a straight line. Its acceleration is {m:a=3-4t} metres per second squared at time {m:t} seconds. When {m:t=2}, its velocity is 7 metres per second. Find its velocity when {m:t=0}, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the acceleration, and add {m:+c}.</li><li>Put {m:t=2} and {m:v=7} into your answer to find {m:c}. Then put {m:t=0} in.</li></ol>
+        <ul class="wrong">
+          <li data-if="5">You made a slip finding {m:c}. The integral part is {m:3*2-2*4=-2} when {m:t=2}, so {m:7=-2+c} and {m:c=7-(-2)}.</li>
+          <li data-if="7">That is the velocity when {m:t=2}, which the question gives you. You need the velocity when {m:t=0}.</li>
+        </ul>
+      <div class="solution"><p>{m:v=int() (3-4t) dt=3t-2t^2+c}. When {m:t=2}: {m:7=6-8+c}, so {m:c=9}. When {m:t=0}, {m:v=c=9} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A question says that a particle &ldquo;starts from {m:O}&rdquo;. Which condition does this give?</p>
+      <ul class="options">
+        <li data-correct>{m:s=0} when {m:t=0}</li>
+        <li data-why="That is what &ldquo;starts from rest&rdquo; means. &ldquo;Starts from O&rdquo; is about position, not velocity.">{m:v=0} when {m:t=0}</li>
+        <li data-why="Nothing in the words says anything about the acceleration. O is a position.">{m:a=0} when {m:t=0}</li>
+      </ul>
+      <ol class="ladder"><li>{m:O} is the origin: the point where the displacement is 0.</li><li>&ldquo;Starts&rdquo; means the time {m:t=0}.</li></ol>
+      <div class="solution"><p>{m:O} is the origin, where the displacement is 0, and the start is {m:t=0}. So {m:s=0} when {m:t=0}. It gives the constant {m:d} in {m:s=int() v dt}.</p></div>
+    </div>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">A particle starts from rest. Its acceleration is {m:a=3t^(1/2)} metres per second squared at time {m:t} seconds. Find its velocity when {m:t=9}, in metres per second. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-calculus-question-root}</figure>
+      <ol class="ladder"><li>Add 1 to the power: {m:frac(1, 2)+1=frac(3, 2)}. Divide by the new power.</li><li>Dividing by {m:frac(3, 2)} is the same as multiplying by {m:frac(2, 3)}.</li></ol>
+        <ul class="wrong">
+          <li data-if="81">You added 1 to the power but did not divide by the new power. {m:int() 3t^(1/2) dt=3*frac(t^(3/2), 3/2)=2t^(3/2)}.</li>
+          <li data-if="2">That is the coefficient of the velocity, not its value. Put {m:t=9} into {m:2t^(3/2)}.</li>
+        </ul>
+      <div class="solution"><p>{m:v=int() 3t^(1/2) dt=3*frac(t^(3/2), 3/2)+c=2t^(3/2)+c}. From rest, {m:c=0}. When {m:t=9}, {m:t^(3/2)=9*3=27}, so {m:v=2*27=54} metres per second.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Displacement between two times, and distance travelled</h2>
+    <p><b>An example first.</b> A particle moves along a straight line with velocity {m:v=2t+1} metres per second at time {m:t} seconds. How far does it move between {m:t=1} and {m:t=4}? On a velocity&ndash;time graph the displacement is the area under the graph. Between 1 and 4 seconds that area is a trapezium. Its parallel sides are the velocities at those times, {m:2*1+1=3} and {m:2*4+1=9}, and its width is {m:4-1=3}, so its area is {m:frac(1, 2)*(3+9)*3=18}.</p>
+    <figure class="figure-lg">{fig:kinematics-calculus-intro-velocity}<figcaption>The particle&rsquo;s velocity against time. The hatched area runs from 1 second to 4 seconds.</figcaption></figure>
+    <p>Integration gives the same number without needing the picture. An integral of {m:2t+1} is {m:F(t)=t^2+t}. Then {m:int(1, 4) (2t+1) dt=F(4)-F(1)=(16+4)-(1+1)=20-2=18}. The displacement is 18 metres.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>The displacement between two times is the definite integral of the velocity: from time {m:p} to time {m:q} it is {m:int(p, q) v dt=F(q)-F(p)}, where {m:F} is an integral of {m:v}. Leave out the {m:+c}: it cancels.</li>
+        <li>In the same way, {m:int(p, q) a dt} is the change in velocity between the two times.</li>
+        <li>The position at time {m:q} is the position at time {m:p} plus the displacement between them.</li>
+        <li>A positive integral means a displacement in the positive direction. A negative integral means one in the negative direction. If the velocity changes sign between the two times, the positive and negative parts cancel, so the integral is the displacement, not the distance travelled.</li>
+        <li>To find the distance travelled, find the times when {m:v=0}, integrate over each part separately, and add up the <em>sizes</em> of the results.</li>
+      </ul>
+    </div>
+    <p><b>Why the constant is not needed.</b> Add {m:c} to {m:F} and the working is {m:(F(q)+c)-(F(p)+c)}. The {m:c} is added once and taken away once, so it cancels. This is the rule from Definite integrals, now with {m:v} in place of the function.</p>
+    <div class="worked">
+      <h3>Worked example: displacement and distance when the velocity changes sign</h3>
+      <p>A particle moves along a straight line. Its velocity is {m:v=3t^2-18t+15} metres per second at time {m:t} seconds, for {m:t} from 0 to 6. Find its displacement and the distance it travels in these 6 seconds.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-crossing-velocity}<figcaption>The particle&rsquo;s velocity against time. The regions between the graph and the time axis are hatched.</figcaption></figure>
+      <ol class="steps"><li>Integrate the velocity without the constant: {m:F(t)=t^3-9t^2+15t}.</li><li>Displacement: {m:F(6)-F(0)=(216-324+90)-0=-18}. The displacement is 18 metres in the negative direction.</li><li>Does the velocity change sign? Set {m:v=0}: {m:3t^2-18t+15=0}. Divide by 3: {m:t^2-6t+5=0}, which is {m:(t-1)(t-5)=0}. So {m:t=1} or {m:t=5}, both inside the 6 seconds.</li><li>Find the displacement over each part. From 0 to 1: {m:F(1)-F(0)=7-0=7}. From 1 to 5: {m:F(5)-F(1)=-25-7=-32}. From 5 to 6: {m:F(6)-F(5)=-18-(-25)=7}.</li><li>Add the sizes: {m:7+32+7=46}.</li></ol>
+      <p>The displacement is {m:-18} metres, and the distance travelled is 46 metres. They differ because the particle turns round twice. Check the signs: {m:v=15} when {m:t=0}, {m:v=-12} when {m:t=3} and {m:v=15} when {m:t=6}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves along a straight line. Its velocity is {m:v=3t^2-24t+36} metres per second at time {m:t} seconds, for {m:t} from 0 to 7. Find the distance it travels in these 7 seconds.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-faded-velocity}<figcaption>The particle&rsquo;s velocity against time. The regions between the graph and the time axis are hatched.</figcaption></figure>
+      <ol class="steps"><li>Set {m:v=0} and divide by 3: {m:t^2-8t+12=0}, which factorises as two brackets. The roots are {m:t=2} and {m:t=}<span class="blank" data-answers="6">___</span>.</li><li>Integrate: {m:F(t)=t^3-12t^2+36t}. Then {m:F(2)=8-48+72=}<span class="blank" data-answers="32">___</span>.</li><li>{m:F(6)=216-432+216=}<span class="blank" data-answers="0">___</span>.</li><li>{m:F(7)=343-588+252=}<span class="blank" data-answers="7">___</span>.</li><li>The three parts have displacements {m:32-0=32}, {m:0-32=-32} and {m:7-0=7}. Add their sizes: <span class="blank" data-answers="71">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The velocity is 0 at {m:t=2} and {m:t=6}. The three displacements are 32, &minus;32 and 7. The distance ignores the signs: {m:32+32+7=71} metres. The displacement over the 7 seconds is {m:32-32+7=7}, which is {m:F(7)-F(0)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: displacement between two times, and distance travelled</h2>
+    <div class="q" data-answers="51" data-mode="value">
+      <p class="qtext">A particle moves along a straight line with velocity {m:v=4t+3} metres per second at time {m:t} seconds. Find its displacement between {m:t=2} and {m:t=5}, in metres. Type the number only.</p>
+      <ol class="ladder"><li>Integrate {m:4t+3} without the constant.</li><li>Put in the upper limit, then the lower limit, and subtract.</li></ol>
+        <ul class="wrong">
+          <li data-if="65">That is the value at {m:t=5} only. Subtract the value at the lower limit, {m:t=2}.</li>
+          <li data-if="79">You added the two values. The displacement is the upper value minus the lower value.</li>
+        </ul>
+      <div class="solution"><p>{m:F(t)=2t^2+3t}. {m:F(5)=50+15=65} and {m:F(2)=8+6=14}. The displacement is {m:65-14=51} metres.</p></div>
+    </div>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">A particle moves along a straight line with velocity {m:v=t^2-9} metres per second at time {m:t} seconds, for {m:t} from 0 to 6. Find the distance it travels in these 6 seconds, in metres. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-calculus-question-velocity}</figure>
+      <ol class="ladder"><li>Does the velocity change sign? Solve {m:v=0}.</li><li>Find the displacement over each part, and add up the sizes.</li></ol>
+        <ul class="wrong">
+          <li data-if="18">That is the displacement over the 6 seconds. The particle goes backwards at first, and the distance counts that part as positive.</li>
+          <li data-if="-18">That is the displacement over the 6 seconds, and a distance is never negative. Split the motion where the velocity is 0 and add up the sizes.</li>
+        </ul>
+      <div class="solution"><p>{m:v=0} when {m:t=3}. {m:F(t)=frac(t^3, 3)-9t}. {m:F(3)=9-27=-18}, so the first part has displacement {m:-18}. {m:F(6)=72-54=18}, so the second part has displacement {m:18-(-18)=36}. The distance is {m:18+36=54} metres.</p></div>
+    </div>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">A particle moves along a straight line with acceleration {m:a=8t-3} metres per second squared at time {m:t} seconds. Find the change in its velocity between {m:t=1} and {m:t=3}, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>The integral of the acceleration is the velocity. A definite integral gives the change in velocity.</li><li>Integrate {m:8t-3}, then use upper minus lower.</li></ol>
+        <ul class="wrong">
+          <li data-if="27">That is the value at {m:t=3} only. Subtract the value at {m:t=1}, which is 1.</li>
+          <li data-if="21">That is the acceleration at {m:t=3}, {m:8*3-3}. The change in velocity is the integral of the acceleration.</li>
+        </ul>
+      <div class="solution"><p>{m:F(t)=4t^2-3t}. {m:F(3)=36-9=27} and {m:F(1)=4-3=1}. The change is {m:27-1=26} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle&rsquo;s velocity changes from positive to negative during a journey. Which method gives the total distance travelled?</p>
+      <ul class="options">
+        <li data-correct>Find when the velocity is 0, integrate over each part, and add the sizes of the answers</li>
+        <li data-why="That gives the displacement. The part with negative velocity takes away from the part with positive velocity, so the total can be smaller than the distance, or even 0.">Integrate the velocity once, from the start time to the end time</li>
+        <li data-why="Integrating the acceleration gives the change in velocity, not a length.">Integrate the acceleration between the two times</li>
+      </ul>
+      <ol class="ladder"><li>What does one integral over the whole time give when the parts have opposite signs?</li><li>A distance can never be reduced by a part of the journey.</li></ol>
+      <div class="solution"><p>One integral over the whole time adds the signed displacements, so they cancel. Splitting where {m:v=0} and adding the sizes counts every part as a length.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">A particle moves along a straight line. When {m:t=0} it is at the position {m:s=4}, in metres. Its velocity is {m:v=2t-6} metres per second at time {m:t} seconds. Find its position when {m:t=5}, in metres. Type the number only.</p>
+      <ol class="ladder"><li>Find the displacement between {m:t=0} and {m:t=5}.</li><li>The new position is the starting position plus the displacement.</li></ol>
+        <ul class="wrong">
+          <li data-if="-5">That is the displacement from {m:t=0} to {m:t=5}. The position also depends on where the particle started, which is 4.</li>
+          <li data-if="9">You took the displacement away from the starting position. The new position is 4 plus the displacement, which is negative.</li>
+        </ul>
+      <div class="solution"><p>{m:F(t)=t^2-6t}. The displacement is {m:F(5)-F(0)=(25-30)-0=-5}. The position is {m:4+(-5)=-1} metres.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. When the constant-acceleration formulae stop working</h2>
+    <p><b>An example first.</b> A particle starts at {m:O} with a velocity of 2 metres per second and has a constant acceleration of 3 metres per second squared. Integrate the acceleration: {m:v=int() 3 dt=3t+c}. When {m:t=0}, {m:v=2}, so {m:c=2} and {m:v=3t+2}. Integrate again: {m:s=int() (3t+2) dt=frac(3, 2)t^2+2t+d}. The particle starts at {m:O}, so {m:d=0}. After 4 seconds, {m:v=3*4+2=14} and {m:s=frac(3, 2)*16+2*4=24+8=32}.</p>
+    <figure class="figure-lg">{fig:kinematics-calculus-constant-velocity}<figcaption>The particle&rsquo;s velocity against time. It starts at 2 metres per second and rises steadily.</figcaption></figure>
+    <p>The constant-acceleration formulae give the same answers. With {m:u=2} and {m:a=3}: {m:v=u+at=2+3*4=14} and {m:s=ut+frac(1, 2)a t^2=2*4+frac(1, 2)*3*16=8+24=32}. This is not an accident. For any constant acceleration {m:a}, integrating gives {m:v=at+c}, and {m:v=u} when {m:t=0}, so {m:c=u}. Integrating again gives {m:s=ut+frac(1, 2)a t^2} when {m:s=0} at the start. The formulae in Constant acceleration are what calculus gives when {m:a} is a number.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>{m:v=u+at} and {m:s=ut+frac(1, 2)a t^2} work only when the acceleration {m:a} is one fixed number for the whole time.</li>
+        <li>If the question gives the acceleration as a rule in {m:t}, such as {m:a=6-2t}, it changes with time. Integrate it.</li>
+        <li>If the motion has stages, with a different rule for each, find the velocity and the displacement at the end of one stage. They are the starting values for the next stage, because a particle&rsquo;s velocity and position do not jump.</li>
+        <li>Use whichever method the stage needs: constant acceleration for a stage with a fixed {m:a}, and integration for a stage where {m:a} depends on {m:t}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an acceleration that changes</h3>
+      <p>A particle starts from rest at {m:O} and moves along a straight line. Its acceleration is {m:a=6-2t} metres per second squared at time {m:t} seconds. Find its velocity and its displacement from {m:O} when {m:t=3}.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-falling-to-zero}<figcaption>The particle&rsquo;s acceleration against time for the first 3 seconds. It falls steadily.</figcaption></figure>
+      <ol class="steps"><li>Integrate the acceleration: {m:v=int() (6-2t) dt=6t-t^2+c}. From rest, {m:c=0}, so {m:v=6t-t^2}.</li><li>Integrate the velocity: {m:s=int() (6t-t^2) dt=3t^2-frac(t^3, 3)+d}. Starting at {m:O}, {m:d=0}.</li><li>Put {m:t=3} into {m:v}: {m:v=18-9=9}.</li><li>Put {m:t=3} into {m:s}: {m:s=3*9-frac(27, 3)=27-9=18}.</li></ol>
+      <p>When {m:t=3}, the velocity is 9 metres per second and the displacement is 18 metres. Using {m:v=u+at} with {m:a=6}, the value of the acceleration at the start, would give {m:v=18}, which is wrong. The acceleration is 6 only at {m:t=0}, and it falls to 0 by {m:t=3}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two stages</h3>
+      <p>A particle starts from rest at {m:O} and moves along a straight line. For {m:t} from 0 to 4 its acceleration is a constant 2 metres per second squared. For {m:t} from 4 onwards its acceleration is {m:a=10-2t} metres per second squared. Find the time at which the particle is next at rest after {m:t=4}.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-two-stage-acceleration}<figcaption>The particle&rsquo;s acceleration against time. The two stages join at 4 seconds, where both rules give the same acceleration.</figcaption></figure>
+      <ol class="steps"><li>First stage: the acceleration is constant, so {m:v=u+at=0+2*4=8} when {m:t=4}.</li><li>Second stage: integrate the acceleration: {m:v=int() (10-2t) dt=10t-t^2+c}.</li><li>The velocity does not jump at {m:t=4}, so {m:v=8} there: {m:8=40-16+c}, so {m:c=-16}. Then {m:v=10t-t^2-16}.</li><li>At rest means {m:v=0}: {m:10t-t^2-16=0}, which is {m:t^2-10t+16=0}, or {m:(t-2)(t-8)=0}. So {m:t=2} or {m:t=8}.</li><li>The second rule applies only from {m:t=4}, so {m:t=2} is not a time in this stage. The answer is {m:t=8}.</li></ol>
+      <p>The particle is next at rest after 8 seconds. The two rules agree at the join: {m:10-2*4=2}, the same as the constant acceleration of the first stage.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle starts from rest at {m:O} and moves along a straight line. Its acceleration is {m:a=4+3t^2} metres per second squared at time {m:t} seconds. Find its velocity and its displacement from {m:O} when {m:t=2}.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-faded-quadratic-acceleration}<figcaption>The particle&rsquo;s acceleration against time for the first 2 seconds.</figcaption></figure>
+      <ol class="steps"><li>Integrate the acceleration: {m:v=4t+}<span class="blank" data-mode="exact" data-answers="t^3">___</span>{m:+c}.</li><li>The particle starts from rest, so {m:c=}<span class="blank" data-answers="0">___</span>.</li><li>Put {m:t=2} into the velocity: {m:v=4*2+2^3=}<span class="blank" data-answers="16">___</span>.</li><li>Integrate the velocity: {m:s=2t^2+}<span class="blank" data-mode="exact" data-answers="t^4/4;(1/4)t^4;0.25t^4">___</span>{m:+d}, and {m:d=0}.</li><li>Put {m:t=2} into the displacement: {m:s=2*4+frac(16, 4)=}<span class="blank" data-answers="12">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() 3t^2 dt=t^3}, so {m:v=4t+t^3}, which is {m:8+8=16} when {m:t=2}. Then {m:int() (4t+t^3) dt=2t^2+frac(t^4, 4)}, which is {m:8+4=12} when {m:t=2}. Check by differentiating: the derivative of {m:2t^2+frac(t^4, 4)} is {m:4t+t^3}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: when the constant-acceleration formulae stop working</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">In which situation can you use {m:v=u+at} directly?</p>
+      <ul class="options">
+        <li data-correct>A car speeds up with a constant acceleration of 2.5 metres per second squared</li>
+        <li data-why="The acceleration 4t depends on the time, so it is not a fixed number. Integrate it instead.">A ball has an acceleration of {m:4t} metres per second squared</li>
+        <li data-why="A velocity of 3t&sup2; means the acceleration is its derivative, 6t, which changes with time.">A particle has a velocity of {m:3t^2} metres per second</li>
+      </ul>
+      <ol class="ladder"><li>The formula needs an acceleration that is one fixed number.</li><li>Does the acceleration depend on {m:t} in each case?</li></ol>
+      <div class="solution"><p>Only the car has a fixed acceleration. The other two accelerations change with time ({m:4t} and, after differentiating, {m:6t}), so the formula would give a wrong answer.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A particle starts from rest at {m:O}. Its acceleration is {m:a=10-4t} metres per second squared at time {m:t} seconds. Find its velocity when {m:t=2}, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>The acceleration depends on {m:t}, so integrate it.</li><li>&ldquo;Starts from rest&rdquo; gives {m:c=0}.</li></ol>
+        <ul class="wrong">
+          <li data-if="20">You used {m:v=u+at} with {m:a=10}. The acceleration is 10 only at {m:t=0}. It changes, so integrate.</li>
+          <li data-if="2">That is the acceleration when {m:t=2}, {m:10-4*2}. The velocity is the integral of the acceleration.</li>
+        </ul>
+      <div class="solution"><p>{m:v=int() (10-4t) dt=10t-2t^2+c}, and {m:c=0}. When {m:t=2}, {m:v=20-8=12} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A particle starts from rest. For {m:t} from 0 to 2 its acceleration is a constant 4 metres per second squared. From {m:t=2} onwards its acceleration is {m:a=8-2t} metres per second squared. Find its velocity when {m:t=7}, in metres per second. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-calculus-question-two-stage}</figure>
+      <ol class="ladder"><li>Find the velocity at the end of the first stage. It is the starting value for the second stage.</li><li>Integrate the second rule, and use the velocity at {m:t=2} to find {m:c}.</li></ol>
+        <ul class="wrong">
+          <li data-if="7">You left out the constant. The velocity is not 0 at {m:t=2}: it is the velocity the first stage reached, so {m:c} is not 0.</li>
+          <li data-if="28">You used the constant acceleration of the first stage for the whole 7 seconds. The acceleration changes at {m:t=2}.</li>
+        </ul>
+      <div class="solution"><p>First stage: {m:v=4*2=8} when {m:t=2}. Second stage: {m:v=int() (8-2t) dt=8t-t^2+c}. Using {m:v=8} at {m:t=2}: {m:8=16-4+c}, so {m:c=-4}. Then {m:v=8t-t^2-4}, and when {m:t=7}, {m:v=56-49-4=3} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">The velocity of a particle is {m:v=12t-2t^2} metres per second at time {m:t} seconds. Find its velocity at the moment when its acceleration is 0, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>Differentiate the velocity to get the acceleration, then solve {m:a=0}.</li><li>Put the time you find back into the velocity.</li></ol>
+        <ul class="wrong">
+          <li data-if="3">That is the time when the acceleration is 0. The question asks for the velocity at that time.</li>
+          <li data-if="0">An acceleration of 0 does not mean the velocity is 0. The velocity is 0 at a different time.</li>
+        </ul>
+      <div class="solution"><p>{m:a=frac(dv, dt)=12-4t}. {m:a=0} when {m:t=3}. Then {m:v=12*3-2*3^2=36-18=18} metres per second.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a value back to the rule</h2>
+    <p>So far the rule was complete, and you found values from it. Now turn it round. The rule has an unknown number in it, and you are given a value that the rule produces. Put the value in, solve for the unknown, then carry on as before.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the rule to a value: a particle starts from rest with {m:a=3t}. Then {m:v=frac(3t^2, 2)}, and when {m:t=2} the velocity is {m:frac(3*4, 2)=6} metres per second.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a value back to the unknown in the rule: put the value in to get an equation in the unknown, and solve it. The unknown may be a number in the acceleration, in the velocity or in the displacement.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a number in the acceleration</h3>
+      <p>A particle starts from rest and moves along a straight line. Its acceleration is {m:a=kt} metres per second squared at time {m:t} seconds, where {m:k} is a constant. When {m:t=3}, its velocity is 18 metres per second. Find {m:k}, and the velocity when {m:t=5}.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-flip-velocity}<figcaption>The particle&rsquo;s velocity against time. The point at 3 seconds is marked.</figcaption></figure>
+      <ol class="steps"><li>Integrate the acceleration: {m:v=int() kt dt=frac(k t^2, 2)+c}. From rest, {m:c=0}.</li><li>Put in the given value: {m:v=18} when {m:t=3}, so {m:frac(k*9, 2)=18}.</li><li>Solve: {m:9k=36}, so {m:k=4}.</li><li>The velocity is {m:v=frac(4t^2, 2)=2t^2}. When {m:t=5}, {m:v=2*25=50}.</li></ol>
+      <p>So {m:k=4}, and the velocity when {m:t=5} is 50 metres per second. Check with the given value: {m:2*3^2=18}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a number in the displacement</h3>
+      <p>A particle moves along a straight line. Its displacement from {m:O} is {m:s=t^3+bt^2} metres at time {m:t} seconds, where {m:b} is a constant. The particle is instantaneously at rest when {m:t=2}. Find {m:b}, and the acceleration when {m:t=2}.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-flip-displacement}<figcaption>The particle&rsquo;s displacement against time. The particle is at rest at 2 seconds.</figcaption></figure>
+      <ol class="steps"><li>Differentiate for the velocity: {m:v=frac(ds, dt)=3t^2+2bt}.</li><li>At rest when {m:t=2}, so {m:v=0}: {m:3*4+2b*2=0}, which is {m:12+4b=0}.</li><li>Solve: {m:4b=-12}, so {m:b=-3}.</li><li>The acceleration is {m:a=frac(dv, dt)=6t+2b=6t-6}. When {m:t=2}, {m:a=12-6=6}.</li></ol>
+      <p>So {m:b=-3}, and the acceleration when {m:t=2} is 6 metres per second squared. The particle is at rest, but its acceleration is not 0, so it moves off again.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves along a straight line. Its velocity is {m:v=kt-3t^2} metres per second at time {m:t} seconds, where {m:k} is a constant. The particle is instantaneously at rest when {m:t=4}. Find {m:k}, and the acceleration when {m:t=3}.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-flip-faded-velocity}<figcaption>The particle&rsquo;s velocity against time. It is at rest again at 4 seconds.</figcaption></figure>
+      <ol class="steps"><li>At rest when {m:t=4}, so {m:v=0}: {m:0=4k-3*16=4k-}<span class="blank" data-answers="48">___</span>.</li><li>So {m:k=}<span class="blank" data-answers="12">___</span>.</li><li>Differentiate the velocity: {m:a=frac(dv, dt)=12-}<span class="blank" data-answers="6">___</span>{m:t}.</li><li>Put {m:t=3} into the acceleration: {m:a=12-6*3=}<span class="blank" data-answers="-6">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4k=48}, so {m:k=12} and {m:v=12t-3t^2}. Its derivative is {m:a=12-6t}, which is {m:12-18=-6} when {m:t=3}. The acceleration is negative, so the velocity is falling, as the graph shows.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle starts from rest. Its acceleration is {m:a=kt^2} metres per second squared at time {m:t} seconds, where {m:k} is a constant. When {m:t=3}, its velocity is 45 metres per second. Find {m:k}. Type the number only.</p>
+      <ol class="ladder"><li>Integrate {m:kt^2}. Add 1 to the power and divide by the new power.</li><li>From rest, {m:c=0}. Put {m:t=3} and {m:v=45} into the velocity and solve for {m:k}.</li></ol>
+        <ul class="wrong">
+          <li data-if="1.67;1.667;1.6667;5/3">You did not divide by the new power when you integrated. {m:int() kt^2 dt=frac(k t^3, 3)}, so {m:v=frac(k*27, 3)=9k}.</li>
+          <li data-if="15">You divided 45 by 3, but the equation is {m:9k=45}. Divide by 9.</li>
+        </ul>
+      <div class="solution"><p>{m:v=int() kt^2 dt=frac(k t^3, 3)+c}, and {m:c=0}. When {m:t=3}, {m:frac(27k, 3)=9k=45}, so {m:k=5}.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">A particle moves along a straight line. Its displacement from {m:O} is {m:s=t^3+bt^2+12} metres at time {m:t} seconds, where {m:b} is a constant. The particle is instantaneously at rest when {m:t=4}. Find {m:b}. Type the number only.</p>
+      <ol class="ladder"><li>Differentiate {m:s} to get the velocity. The derivative of {m:bt^2} is {m:2bt}.</li><li>At rest means {m:v=0}. Put {m:t=4} into the velocity and solve for {m:b}.</li></ol>
+        <ul class="wrong">
+          <li data-if="6">The sign is wrong. {m:48+8b=0} gives {m:8b=-48}, so {m:b} is negative.</li>
+          <li data-if="-12">You differentiated {m:bt^2} as {m:bt}, losing the 2. The derivative is {m:2bt}.</li>
+        </ul>
+      <div class="solution"><p>{m:v=frac(ds, dt)=3t^2+2bt}. At {m:t=4}: {m:3*16+2b*4=0}, so {m:48+8b=0}, {m:8b=-48} and {m:b=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The velocity of a particle is {m:v=4t^2-6t} metres per second at time {m:t} seconds. At what time is the acceleration 18 metres per second squared? Type the number only.</p>
+      <ol class="ladder"><li>Differentiate the velocity to get the acceleration.</li><li>Put the acceleration equal to 18 and solve for {m:t}.</li></ol>
+        <ul class="wrong">
+          <li data-if="2.25">You dropped the {m:-6} from the acceleration. The derivative of {m:4t^2-6t} is {m:8t-6}, so {m:8t-6=18}.</li>
+          <li data-if="24">You reached {m:8t=24}. Divide both sides by 8 to find {m:t}.</li>
+        </ul>
+      <div class="solution"><p>{m:a=frac(dv, dt)=8t-6}. Set {m:8t-6=18}: {m:8t=24}, so {m:t=3} seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every rule on this page is a model of real motion. A model leaves things out, and it is only as good as what it leaves out. These are the assumptions made here, and what changes when they fail.</p>
+    <ul class="tick">
+      <li><b>The object is a particle.</b> A particle is an object that we treat as a single point, so it has a position but no size, shape or spin. This is a fair model for a car on a long journey, because the length of the car is tiny compared with the road. It is a poor model for a car that is turning or reversing into a narrow space, where the size of the car matters.</li>
+      <li><b>The motion is along a straight line.</b> The rules give the position along one line, with one direction positive. A car going round a bend is not moving along a straight line, and these rules do not describe it directly.</li>
+      <li><b>The rule is a model, and it holds for a stated time.</b> A rule such as {m:a=6-2t} is chosen to fit the real motion. It is not a law of nature. It is only claimed to hold for the times the question gives, such as {m:t} from 0 to 5. Outside those times the model may say something silly: an acceleration that keeps falling would eventually push a car backwards for ever.</li>
+      <li><b>Air resistance and friction are either ignored or already inside the rule.</b> The acceleration {m:a} is whatever the model says it is. Where the forces are known, Newton&rsquo;s second law, later in this course, connects them to the acceleration.</li>
+      <li><b>The velocity and the position change smoothly.</b> To differentiate, we assume the velocity and the displacement have no sudden jumps. When the motion has stages, we make the velocity at the end of one stage the starting value for the next. A real car&rsquo;s acceleration can change sharply at a gear change. The model smooths this over, and it is a good model when the change takes much less time than the stages either side.</li>
+    </ul>
+    <p>Models for strings, pulleys and surfaces, with words such as &ldquo;light&rdquo;, &ldquo;inextensible&rdquo;, &ldquo;smooth&rdquo; and &ldquo;rough&rdquo;, are not needed here. They appear when forces arrive.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;A particle has displacement {m:s=t^3+t} metres. To find its acceleration when {m:t=2}, I differentiate: {m:frac(ds, dt)=3t^2+1}, which is 13 when {m:t=2}. So the acceleration is 13 metres per second squared.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She differentiated once, which gives the velocity. The acceleration needs a second differentiation</li>
+        <li data-why="Going from displacement to acceleration means differentiating, twice. Integrating goes the other way.">She should have integrated, not differentiated</li>
+        <li data-why="She did put in t = 2, and that is fine. The slip is earlier: one differentiation gives the velocity, not the acceleration.">She should have put {m:t=2} in before differentiating</li>
+      </ul>
+      <ol class="ladder"><li>Which quantity is the derivative of displacement?</li><li>Which quantity is the derivative of velocity?</li></ol>
+      <div class="solution"><p>The first derivative of displacement is the velocity, so 13 metres per second is the velocity when {m:t=2}. The acceleration is the derivative of the velocity: {m:frac(d, dt)(3t^2+1)=6t}, which is 12 when {m:t=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;A particle has acceleration {m:a=6t} metres per second squared, and its velocity is 4 metres per second when {m:t=0}. I integrate: {m:v=3t^2}. So when {m:t=2}, the velocity is {m:3*4=12} metres per second.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He left out the constant of integration. The velocity is 4 when {m:t=0}, so {m:v=3t^2+4}</li>
+        <li data-why="The integral of 6t is 3t&sup2;: add 1 to the power to make 2, then divide by 2. That step is right.">He integrated wrongly: {m:int() 6t dt} is not {m:3t^2}</li>
+        <li data-why="The question gives the acceleration, so the velocity comes from integrating it. Differentiating would give the rate of change of the acceleration.">He should have differentiated the acceleration</li>
+      </ul>
+      <ol class="ladder"><li>Check his integral by differentiating {m:3t^2}.</li><li>Does his {m:v=3t^2} give 4 when {m:t=0}?</li></ol>
+      <div class="solution"><p>His {m:v=3t^2} is 0 when {m:t=0}, but the question says 4. With the constant, {m:v=3t^2+c}, and {m:4=0+c} gives {m:c=4}. So {m:v=3t^2+4}, which is 16 when {m:t=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> &ldquo;A particle starts from rest, and its acceleration is {m:a=2t} metres per second squared. I use {m:v=u+at}: {m:v=0+2t*t=2t^2}. So when {m:t=3}, the velocity is 18 metres per second.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:v=u+at} works only when the acceleration is constant, and {m:2t} changes with time</li>
+        <li data-why="The particle starts from rest, so u = 0. That part is right.">The starting velocity should not be 0</li>
+        <li data-why="18 is wrong. Integrating 2t gives t&sup2;, so the velocity when t = 3 is 9.">Nothing: the velocity is 18 metres per second</li>
+      </ul>
+      <ol class="ladder"><li>Is the acceleration {m:2t} the same number at every moment?</li><li>When the acceleration changes, which method do you use?</li></ol>
+      <div class="solution"><p>The acceleration is 0 at the start and 6 at {m:t=3}, so it is not constant. Integrate: {m:v=int() 2t dt=t^2+c}, with {m:c=0} from rest. When {m:t=3}, {m:v=9} metres per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="96" data-mode="value">
+      <p class="qtext">A particle moves along a straight line. Its displacement from {m:O} is {m:s=2t^4-5t} metres at time {m:t} seconds. Find its acceleration when {m:t=2}, in metres per second squared. Type the number only.</p>
+      <ol class="ladder"><li>Differentiate twice. The derivative of {m:-5t} is {m:-5}, and that becomes 0 the second time.</li><li>Put {m:t=2} into the second derivative.</li></ol>
+        <ul class="wrong">
+          <li data-if="59">That is the velocity when {m:t=2}, {m:8*8-5}. The acceleration is the derivative of the velocity.</li>
+          <li data-if="24t^2">That is the acceleration as a function of {m:t}. Put {m:t=2} in to get a number.</li>
+        </ul>
+      <div class="solution"><p>{m:v=frac(ds, dt)=8t^3-5}. {m:a=frac(dv, dt)=24t^2}. When {m:t=2}, {m:a=24*4=96} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="100" data-mode="value">
+      <p class="qtext">A cyclist sets off from rest. For the first 10 seconds her velocity is {m:v=0.3t^2} metres per second at time {m:t} seconds. Find the distance she rides in these 10 seconds, in metres. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-calculus-cyclist-velocity}</figure>
+      <ol class="ladder"><li>The distance is the area under the velocity&ndash;time graph, which is a definite integral.</li><li>She never goes backwards, so the distance equals the displacement.</li></ol>
+        <ul class="wrong">
+          <li data-if="30">That is her velocity at the end of the 10 seconds. The distance is the integral of the velocity.</li>
+          <li data-if="3">That is 0.3 times 10. The distance is not found by multiplying a number in the formula by the time. Integrate {m:0.3t^2}, then use the limits.</li>
+        </ul>
+      <div class="solution"><p>{m:F(t)=int() 0.3t^2 dt=0.1t^3}. The distance is {m:F(10)-F(0)=0.1*1000-0=100} metres.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A particle moves along a straight line. Its velocity is {m:v=2t^2-14t+20} metres per second at time {m:t} seconds. It is instantaneously at rest twice. Find its acceleration at the later of these two times, in metres per second squared. Type the number only.</p>
+      <ol class="ladder"><li>Solve {m:v=0} to find the two times, and choose the later one.</li><li>Differentiate the velocity to get the acceleration, then put the later time in.</li></ol>
+        <ul class="wrong">
+          <li data-if="-6">That is the acceleration at the earlier time. The question asks for the later one.</li>
+          <li data-if="0">The velocity is 0 at that time, but the acceleration is not. The acceleration is the derivative of the velocity.</li>
+        </ul>
+      <div class="solution"><p>{m:2t^2-14t+20=0} gives {m:t^2-7t+10=0}, which is {m:(t-2)(t-5)=0}, so {m:t=2} or {m:t=5}. The acceleration is {m:a=frac(dv, dt)=4t-14}. At {m:t=5}, {m:a=20-14=6} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="38" data-mode="value">
+      <p class="qtext">A particle moves along a straight line. Its velocity is {m:v=6t^2-4t} metres per second at time {m:t} seconds. When {m:t=0} it is at the position {m:s=2}, in metres. Find its position when {m:t=3}, in metres. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the velocity, and add {m:+d}.</li><li>Use the position when {m:t=0} to find {m:d}.</li></ol>
+        <ul class="wrong">
+          <li data-if="36">You left out the starting position. The constant {m:d} is 2, because {m:s=2} when {m:t=0}.</li>
+          <li data-if="42">That is the velocity when {m:t=3}, {m:6*9-4*3}. The position is the integral of the velocity.</li>
+        </ul>
+      <div class="solution"><p>{m:s=int() (6t^2-4t) dt=2t^3-2t^2+d}. When {m:t=0}, {m:s=2}, so {m:d=2}. When {m:t=3}, {m:s=54-18+2=38} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has acceleration {m:a} metres per second squared at time {m:t} seconds. What does {m:int(2, 5) a dt} mean?</p>
+      <ul class="options">
+        <li data-correct>The change in the particle&rsquo;s velocity between 2 seconds and 5 seconds</li>
+        <li data-why="The displacement comes from integrating the velocity, not the acceleration.">The displacement of the particle between 2 seconds and 5 seconds</li>
+        <li data-why="The integral is a change over a period. The velocity at one time needs the constant of integration, found from a condition.">The velocity of the particle at 5 seconds</li>
+      </ul>
+      <ol class="ladder"><li>Integrating the acceleration gives which quantity?</li><li>A definite integral is an upper value minus a lower value.</li></ol>
+      <div class="solution"><p>An integral of {m:a} is the velocity. Upper minus lower is the velocity at 5 seconds minus the velocity at 2 seconds: the change in velocity.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A particle moves along a straight line. Its velocity is {m:v=3t^2+2} metres per second at time {m:t} seconds. Find its average velocity between {m:t=0} and {m:t=4}, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>Average velocity is displacement divided by time taken.</li><li>Find the displacement with a definite integral, then divide by 4.</li></ol>
+        <ul class="wrong">
+          <li data-if="72">That is the displacement. Divide it by the 4 seconds to get the average velocity.</li>
+          <li data-if="50">That is the velocity at {m:t=4}, the end of the 4 seconds. The average velocity is the displacement divided by the time.</li>
+        </ul>
+      <div class="solution"><p>{m:F(t)=t^3+2t}. The displacement is {m:F(4)-F(0)=64+8=72} metres. The average velocity is {m:frac(72, 4)=18} metres per second.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Where a question gives no accuracy, give an exact answer.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>A particle P moves along a straight line. At time {m:t} seconds, where {m:t} is from 0 to 5, the displacement of P from a fixed point {m:O} is {m:s=2t^3-21t^2+72t} metres.</p>
+    <div class="q" data-answers="4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] P is instantaneously at rest twice. Find the later of the two times, in seconds. Type the number only.</p>
+      <ol class="ladder"><li>The velocity is the derivative of the displacement.</li><li>At rest means the velocity is 0. Divide the equation by 6 before you factorise.</li></ol>
+        <ul class="wrong">
+          <li data-if="3">That is the earlier of the two times. The question asks for the later one.</li>
+          <li data-if="-4">The brackets are {m:(t-3)(t-4)}, so the roots are positive.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:v=frac(ds, dt)=6t^2-42t+72}. Setting {m:v=0} and dividing by 6 gives {m:t^2-7t+12=0}, which is {m:(t-3)(t-4)=0}. So {m:t=3} or {m:t=4}. The later time is 4 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating: {m:6t^2-42t+72}</li><li><b>M1</b> for putting the velocity equal to 0 and solving a quadratic</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the acceleration of P when {m:t=4}, in metres per second squared. Type the number only.</p>
+      <ol class="ladder"><li>The acceleration is the derivative of the velocity.</li><li>Differentiate your velocity from part (a), then put {m:t=4} into the result.</li></ol>
+        <ul class="wrong">
+          <li data-if="0">The velocity is 0 when {m:t=4}, but the acceleration is not. The acceleration is the derivative of the velocity.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:a=frac(dv, dt)=12t-42}. When {m:t=4}, {m:a=48-42=6} metres per second squared.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating the velocity: {m:12t-42}</li><li><b>A1</b> for 6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="80" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the displacement of P from {m:O} when {m:t=4}, in metres. Type the number only.</p>
+      <ol class="ladder"><li>The displacement is given by the formula for {m:s}.</li><li>Put {m:t=4} into it. Work out each power on its own first.</li></ol>
+        <ul class="wrong">
+          <li data-if="6">That is the acceleration when {m:t=4}, from part (b). The displacement comes from the formula for {m:s}.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:s=2*64-21*16+72*4=128-336+288=80} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for putting {m:t=4} into {m:s}</li><li><b>A1</b> for 80</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="87" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Find the total distance travelled by P in the 5 seconds. Type the number only.</p>
+      <ol class="ladder"><li>P turns round at the two times when it is at rest. Find P&rsquo;s displacement from {m:O} at {m:t=0}, 3, 4 and 5.</li><li>Find the length of each part of the journey, and add them.</li></ol>
+        <ul class="wrong">
+          <li data-if="85">That is the displacement of P from {m:O} at the end. P turns round, so the distance is bigger. Add up the length of each part.</li>
+          <li data-if="5">That is the displacement from {m:t=4} to {m:t=5}, the last part only. Add up every part.</li>
+        </ul>
+      <div class="solution">
+        <p>The displacements from {m:O} are {m:s=0} at {m:t=0}, {m:s=54-189+216=81} at {m:t=3}, {m:s=80} at {m:t=4} and {m:s=250-525+360=85} at {m:t=5}. The parts are {m:81-0=81}, {m:80-81=-1} and {m:85-80=5}. The distance is {m:81+1+5=87} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for splitting the motion at the times when {m:v=0}, {m:t=3} and {m:t=4}</li><li><b>A1</b> for two of the three parts correct: 81, 1 and 5</li><li><b>A1</b> for 87</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>A particle P moves along a straight line. At time {m:t} seconds, the acceleration of P is {m:a=6t-30} metres per second squared. When {m:t=0}, P is at the point {m:O} and its velocity is 72 metres per second.</p>
+    <figure class="qfig-lg">{fig:kinematics-calculus-exam-acceleration}</figure>
+    <div class="q" data-answers="3t^2-30t+72" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the velocity {m:v} of P in terms of {m:t}. Type it like <span class="typed">2t^2+7t-1</span>.</p>
+      <ol class="ladder"><li>Integrate the acceleration, and add {m:+c}.</li><li>Put {m:t=0} and {m:v=72} into your answer to find {m:c}.</li></ol>
+        <ul class="wrong">
+          <li data-if="3t^2-30t">You have left out the constant. The velocity is 72 when {m:t=0}, so {m:c=72}.</li>
+          <li data-if="6t^2-30t+72">You added 1 to the power but did not divide by the new power. {m:int() 6t dt=3t^2}.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:v=int() (6t-30) dt=3t^2-30t+c}. When {m:t=0}, {m:v=72}, so {m:c=72}. Then {m:v=3t^2-30t+72}.</p>
+        <ul class="markscheme"><li><b>M1</b> for integrating the acceleration: {m:3t^2-30t}</li><li><b>M1</b> for using {m:v=72} when {m:t=0} to find {m:c}</li><li><b>A1</b> for {m:3t^2-30t+72}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] P is instantaneously at rest twice. Find the smaller of the two times, in seconds. Type the number only.</p>
+      <ol class="ladder"><li>At rest means the velocity is 0. Use your velocity from part (a).</li><li>Divide the equation by 3 before you factorise.</li></ol>
+        <ul class="wrong">
+          <li data-if="6">That is the larger of the two times. The question asks for the smaller one.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:3t^2-30t+72=0} gives {m:t^2-10t+24=0}, which is {m:(t-4)(t-6)=0}. The smaller time is 4 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for putting the velocity equal to 0 and solving a quadratic: {m:(t-4)(t-6)=0}</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="108" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the displacement of P from {m:O} when {m:t=6}, in metres. Type the number only.</p>
+      <ol class="ladder"><li>Integrate your velocity from part (a), and add {m:+d}.</li><li>P is at {m:O} when {m:t=0}. Use this to find {m:d}.</li></ol>
+        <ul class="wrong">
+          <li data-if="0">The velocity is 0 when {m:t=6}, but the displacement is not. Integrate the velocity, then put {m:t=6} in.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:s=int() (3t^2-30t+72) dt=t^3-15t^2+72t+d}. P is at {m:O} when {m:t=0}, so {m:d=0}. When {m:t=6}, {m:s=216-540+432=108} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for integrating the velocity: {m:t^3-15t^2+72t}</li><li><b>A1</b> for {m:d=0}, from {m:s=0} when {m:t=0}</li><li><b>A1</b> for 108</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks)</h3>
+    <p>A particle P moves along a straight line. At time {m:t} seconds, the velocity of P is {m:v=kt^2-12t} metres per second, where {m:k} is a constant. P is instantaneously at rest when {m:t=4}.</p>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the value of {m:k}. Type the number only.</p>
+      <ol class="ladder"><li>At rest means {m:v=0}.</li><li>Put {m:t=4} and {m:v=0} into the velocity, and solve for {m:k}.</li></ol>
+        <ul class="wrong">
+          <li data-if="12">The equation is {m:16k-48=0}. You divided 48 by 4, but {m:k} is multiplied by 16, so divide 48 by 16.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:0=k*16-12*4=16k-48}, so {m:16k=48} and {m:k=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for putting {m:v=0} and {m:t=4} into the velocity: {m:16k-48=0}</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the acceleration of P when {m:t=3}, in metres per second squared. Type the number only.</p>
+      <ol class="ladder"><li>Use your value of {m:k}. The velocity is then {m:3t^2-12t}.</li><li>Differentiate the velocity, then put {m:t=3} into the result.</li></ol>
+        <ul class="wrong">
+          <li data-if="-9">That is the velocity when {m:t=3}, {m:27-36}. The acceleration is the derivative of the velocity.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:a=frac(dv, dt)=6t-12}. When {m:t=3}, {m:a=18-12=6} metres per second squared.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating the velocity: {m:6t-12}</li><li><b>A1</b> for 6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="39" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(c)</b> [4 marks] Find the total distance travelled by P in the first 5 seconds, in metres. Type the number only.</p>
+      <ol class="ladder"><li>Find when {m:v=0} between {m:t=0} and {m:t=5}. The velocity changes sign there.</li><li>Integrate the velocity, find the displacement over each part, and add their sizes.</li></ol>
+        <ul class="wrong">
+          <li data-if="-25">That is the displacement over the 5 seconds. P turns round, and a distance is never negative.</li>
+          <li data-if="25">That is the size of the displacement over the 5 seconds. P turns round, so the distance is bigger than that.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:v=3t^2-12t=3t(t-4)}, so {m:v=0} when {m:t=4}. An integral of {m:v} is {m:F(t)=t^3-6t^2}. From 0 to 4: {m:F(4)-F(0)=(64-96)-0=-32}. From 4 to 5: {m:F(5)-F(4)=(125-150)-(-32)=7}. The distance is {m:32+7=39} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for integrating the velocity: {m:t^3-6t^2}</li><li><b>M1</b> for splitting the motion at {m:t=4}, where {m:v=0}</li><li><b>A1</b> for the two parts, {m:-32} and 7</li><li><b>A1</b> for 39</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the velocity is the derivative of the displacement.</b> Over a short time {m:Delta t}, the particle&rsquo;s displacement changes by {m:Delta s}, and its average velocity is {m:frac(Delta s, Delta t)}. That is the gradient of a chord on the displacement&ndash;time graph. As the time shortens to nothing, the chord becomes the tangent, and the gradient of the tangent is the derivative. The same argument turns the velocity into the acceleration.</li>
+      <li><b>Why integrating takes you back.</b> Integrating undoes differentiating. This is the fundamental theorem of calculus from Definite integrals. If {m:F} has derivative {m:v}, then integrating {m:v} gives {m:F} back, up to a constant.</li>
+      <li><b>Why there is a constant, and why a condition fixes it.</b> Two graphs that differ only by a fixed amount, one higher than the other, have the same gradient everywhere. Differentiating cannot tell them apart, so going backwards leaves the constant open. A given value, such as {m:v=3} when {m:t=0}, picks the one graph that passes through it.</li>
+      <li><b>Why the displacement between two times is a definite integral.</b> On a velocity&ndash;time graph, the displacement is the area under the graph. Cut the time into thin pieces in which the velocity hardly changes. Each piece is a thin rectangle of area velocity times time, and the definite integral is the total of these areas as the pieces get thinner.</li>
+      <li><b>Why the distance needs splitting.</b> Where the velocity is negative the integral is negative, because the area is below the axis. A distance counts every part of the journey as a length, so the negative parts are made positive before you add.</li>
+      <li><b>Why the constant-acceleration formulae are a special case.</b> When {m:a} is a fixed number, integrating gives {m:v=at+c}, and integrating again gives {m:s=frac(1, 2)a t^2+ct+d}. With {m:c=u} and {m:d=0}, these are {m:v=u+at} and {m:s=ut+frac(1, 2)a t^2}. When {m:a} depends on {m:t}, the integrals are different, so the formulae no longer hold.</li>
+      <li><b>Why the velocity at the end of one stage starts the next.</b> A real particle cannot change its velocity in no time, because that would need an infinite acceleration. The same goes for its position. So the two rules for the two stages must agree at the join.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Differentiating once when the question asks for the acceleration. One derivative gives the velocity, and two give the acceleration.</li>
+      <li>Putting the time into the formula before differentiating. That leaves a number, and its derivative is 0.</li>
+      <li>Leaving out {m:+c}, or finding it only after integrating twice.</li>
+      <li>Using a condition from the wrong time. If {m:v=5} when {m:t=1}, the constant is not 5.</li>
+      <li>Using {m:v=u+at} or {m:s=ut+frac(1, 2)a t^2} when the acceleration depends on {m:t}.</li>
+      <li>Thinking that {m:v=0} means {m:a=0}. The particle may be at rest for an instant and still accelerating.</li>
+      <li>Giving the displacement when the question asks for the distance, without splitting where the velocity is 0.</li>
+      <li>Using a time that is outside the stage the rule applies to.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="kinematics-calculus">
+      <li><label><input type="checkbox"> differentiate a displacement to find a velocity, and a velocity to find an acceleration</label></li>
+      <li><label><input type="checkbox"> find when a particle is instantaneously at rest, and where it is</label></li>
+      <li><label><input type="checkbox"> integrate an acceleration to find a velocity, and a velocity to find a displacement</label></li>
+      <li><label><input type="checkbox"> find a constant of integration from a condition given in the question</label></li>
+      <li><label><input type="checkbox"> find the displacement between two times with a definite integral</label></li>
+      <li><label><input type="checkbox"> find the distance travelled when the velocity changes sign</label></li>
+      <li><label><input type="checkbox"> say when the constant-acceleration formulae can be used and when they cannot</label></li>
+      <li><label><input type="checkbox"> solve a motion in stages, and find an unknown number in a rule from a given value</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
