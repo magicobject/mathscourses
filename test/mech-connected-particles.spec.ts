@@ -26,11 +26,11 @@ async function answer(page: Page, selector: string, typed: string) {
 }
 
 // block A of 14 kg lifted by 230 N with a 6 kg block below (acceleration 1.7), the 8 kg and 2 kg parcels over a pulley
-// (tension 31.4), and the 7 kg and 3 kg particles over a pulley (acceleration 3.92)
-const LIFT = '.q[data-answers="1.7"]:has-text("block A of mass 14 kg")';
+// (tension 31.4), and the 23 kg and 17 kg particles over a pulley (acceleration 1.47)
+const LIFT = '.q[data-answers="1.70"]:has-text("block A of mass 14 kg")';
 const PARCELS = '.q[data-answers="31.4"]';
-const PULLEY_ACCELERATION = '.q[data-answers="3.92"]';
-const EXAM_ACCELERATION = '.q[data-answers="5.88"]';
+const PULLEY_ACCELERATION = '.q[data-answers="1.47"]';
+const EXAM_ACCELERATION = '.q[data-answers="7.00"]';
 
 test.describe('the connected particles page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
@@ -59,17 +59,17 @@ test.describe('the connected particles page marks answers as it promises', () =>
   });
 
   test('dividing by only the heavier mass gets its own message, and the right answer is accepted', async ({ page }) => {
-    const q = await answer(page, PULLEY_ACCELERATION, '5.6');
+    const q = await answer(page, PULLEY_ACCELERATION, '2.56');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('only the mass');
-    await answer(page, PULLEY_ACCELERATION, '3.92');
+    await answer(page, PULLEY_ACCELERATION, '1.47');
     await expect(q).toHaveClass(/q-correct/);
   });
 
-  test('the first exam part gives the weight-of-B slip its own message, then accepts 5.88', async ({ page }) => {
+  test('the first exam part gives the free-fall slip its own message, then accepts 7', async ({ page }) => {
     const q = await answer(page, EXAM_ACCELERATION, '9.8');
     await expect(q.locator('.q-feedback')).toContainText('less than');
-    await answer(page, EXAM_ACCELERATION, '5.88');
+    await answer(page, EXAM_ACCELERATION, '7');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -106,7 +106,7 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
   const ARROW_COUNTS: Record<string, number> = {
     'table-a': 5, 'table-b': 4, lorry: 5, trailer: 5, 'q-dinghy': 5, 'lift-a': 4, 'lift-b': 3, 'lower-a': 4, 'lower-b': 3, 'q-pot': 4,
     'pulley-hanging': 6, 'pulley-hanging-second': 6, 'q-pulley-hanging': 4, 'pulley-table': 7, 'pulley-table-second': 7, 'q-pulley-table': 7,
-    'q-pulley-equations': 7, sledges: 4, 'system-table': 4, 'flip-pulley': 4, 'q-flip-table': 4,
+    'q-pulley-equations': 7, sledges: 4, 'system-table': 2, 'flip-pulley': 4, 'q-flip-table': 4,
   };
 
   test('each figure is on the page with one arrow for each force and acceleration, a title and a description', async ({ page }) => {
@@ -203,10 +203,10 @@ test.describe('the page is accessible in the states a student sees', () => {
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
-      const q = await answer(page, PULLEY_ACCELERATION, '5.6');
+      const q = await answer(page, PULLEY_ACCELERATION, '2.56');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await answer(page, PULLEY_ACCELERATION, '3.92');
+      await answer(page, PULLEY_ACCELERATION, '1.47');
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }
