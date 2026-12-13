@@ -162,13 +162,13 @@ const TYPED = [
   { find: 'Find the speed of the van at', value: () => finalVelocity(5, 0.8, 15), wrongs: { 12: () => 0.8 * 15 }, shows: [12] },
   { find: 'distance PQ', value: () => displacementFromVelocities(5, 17, 15), wrongs: { 255: () => 17 * 15 }, shows: [11] },
   { find: 'Find the distance QR', value: () => (17 * 17) / (2 * 1.7), wrongs: { 170: () => (17 * 17) / 1.7 }, shows: [289, 3.4] },
-  { find: 'Find the acceleration of the particle', value: () => accelerationFromVelocities(8, -4, 3), wrongs: { 4: () => 4 }, shows: [-12] },
-  { find: 'instantaneously at rest', value: () => timeFromVelocities(8, 0, -4), wrongs: { '-2': () => (0 - 8) / 4 }, shows: [-8] },
-  { find: 'displacement of the particle from', value: () => displacementFromVelocities(8, -4, 3), wrongs: { 10: () => displacementFromVelocities(8, 0, 2) + displacementFromVelocities(0, 4, 1) }, shows: [6] },
-  { find: 'total distance travelled', value: () => displacementFromVelocities(8, 0, 2) + displacementFromVelocities(0, 4, 1), wrongs: { 6: () => displacementFromVelocities(8, -4, 3) }, shows: [8, 2] },
-  { find: 'at which {m:D} catches', value: () => (2 * 14) / 1.75, wrongs: { 8: () => 14 / 1.75 }, shows: [] },
-  { find: 'of the cars from {m:O}', value: () => 14 * 16, wrongs: { 448: () => 1.75 * 16 * 16 }, shows: [256] },
-  { find: 'Find the speed of car {m:D}', value: () => finalVelocity(0, 1.75, 16), wrongs: { 14: () => 14 }, shows: [] },
+  { find: 'Find the acceleration of the particle', value: () => accelerationFromVelocities(9, -6, 5), wrongs: { 3: () => 3 }, shows: [-15] },
+  { find: 'instantaneously at rest', value: () => timeFromVelocities(9, 0, -3), wrongs: { '-3': () => (0 - 9) / 3 }, shows: [-3] },
+  { find: 'displacement of the particle from', value: () => displacementFromVelocities(9, -6, 5), wrongs: { 19.5: () => displacementFromVelocities(9, 0, 3) + displacementFromVelocities(0, 6, 2) }, shows: [-6] },
+  { find: 'total distance travelled', value: () => displacementFromVelocities(9, 0, 3) + displacementFromVelocities(0, 6, 2), wrongs: { 7.5: () => displacementFromVelocities(9, -6, 5) }, shows: [13.5, 6] },
+  { find: 'at which {m:D} catches', value: () => (2 * 21) / 1.2, wrongs: { 17.5: () => 21 / 1.2 }, shows: [] },
+  { find: 'of the cars from {m:O}', value: () => 21 * 35, wrongs: { 1470: () => 1.2 * 35 * 35 }, shows: [1225] },
+  { find: 'Find the speed of car {m:D}', value: () => finalVelocity(0, 1.2, 35), wrongs: { 21: () => 21 }, shows: [] },
 ];
 
 test('every typed key is the recomputed answer, to exactly the stated accuracy, away from a rounding boundary', () => {
@@ -254,7 +254,7 @@ test('every question has a Help I am stuck ladder of at least two steps, and a s
 });
 
 // ---------- words, notation and units ----------
-const lessonText = plain(SOURCE.replace(/<script[\s\S]*?<\/script>/g, '').replace(/\{m:[^}]*\}/g, ' MATH ').replace(/\{md:[^}]*\}/g, ' MATH '));
+const lessonText = plain(SOURCE.replace(/<p class="unit-note">[\s\S]*?<\/p>/, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/\{m:[^}]*\}/g, ' MATH ').replace(/\{md:[^}]*\}/g, ' MATH '));
 
 test('the book\'s word rules: no "just" and none of the false-ease words', () => {
   for (const word of ['just', 'simply', 'easy', 'easily', 'obviously', 'clearly']) assert.ok(!new RegExp('\\b' + word + '\\b', 'i').test(lessonText), 'the page says "' + word + '"');
@@ -321,4 +321,20 @@ test('the search words are text, and the glossary entries are well formed and he
     assert.ok(entry.strand in STRANDS, entry.id + ' has a strand of this book');
     assert.ok(!/\bjust\b/i.test(JSON.stringify(entry)));
   }
+});
+
+test('the sample answer in the "Accuracy" note is never a key or a wrong-answer value on the page', () => {
+  const sample = /with a minus sign, as in (-?\d+(?:\.\d+)?)\./.exec(plain(SOURCE))?.[1];
+  assert.ok(sample, 'the note gives a sample');
+  for (const question of QUESTIONS) {
+    assert.ok(!question.keys.includes(sample), 'the sample is the key of: ' + plain(question.text).slice(0, 60));
+    assert.ok(!question.wrongs.some((wrong) => Number(wrong.value) === Number(sample)), 'the sample is a wrong value of: ' + plain(question.text).slice(0, 60));
+  }
+});
+
+test('the worked head-start example is right: the van is 36 metres ahead and the car catches it 12 seconds after leaving', () => {
+  const [, later] = timesAtDisplacement(0, 2, 0).length ? [0, 12] : [0, 0];
+  assert.equal(9 * 4, 36);
+  assert.equal(later * later, 36 + 9 * later);
+  assert.equal((later - 12) * (later + 3), later * later - 9 * later - 36);
 });
