@@ -376,6 +376,43 @@ test.describe('the Statistics figures are drawn as built', () => {
   }
 });
 
+test.describe('the Statistics figures keep their words readable', () => {
+  // Every label lies inside its picture (an SVG clips what falls outside it), and no two labels sit on top of each other,
+  // at a phone's width, a larger phone's and a laptop's. Figures in closed boxes are opened first.
+  for (const bookPage of STATS_PAGES) {
+    test(`${bookPage.path}: no figure label is cut off or overlaps another, at 320, 390 and 1280px`, async ({ page }) => {
+      test.setTimeout(120_000);
+      for (const width of [320, 390, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(bookPage.path);
+        const problems = await page.evaluate(() => {
+          document.querySelectorAll('details').forEach((box) => { box.open = true; });
+          const found: string[] = [];
+          for (const svg of document.querySelectorAll('svg.graph-svg')) {
+            const frame = svg.getBoundingClientRect();
+            if (frame.width === 0) continue;
+            const name = (svg.getAttribute('aria-labelledby') ?? '').split(' ')[0];
+            const texts = [...svg.querySelectorAll('text')].filter((text) => text.textContent!.trim() !== '');
+            const boxes = texts.map((text) => text.getBoundingClientRect());
+            boxes.forEach((box, i) => {
+              const outside = Math.max(frame.left - box.left, box.right - frame.right, frame.top - box.top, box.bottom - frame.bottom);
+              if (outside > 0.5) found.push(`${name}: "${texts[i].textContent}" is ${outside.toFixed(1)}px outside the picture`);
+              for (let j = i + 1; j < boxes.length; j += 1) {
+                const other = boxes[j];
+                const across = Math.min(box.right, other.right) - Math.max(box.left, other.left);
+                const down = Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top);
+                if (across > 1 && down > 3) found.push(`${name}: "${texts[i].textContent}" overlaps "${texts[j].textContent}"`);
+              }
+            });
+          }
+          return found;
+        });
+        expect(problems, `${bookPage.path} at ${width}px`).toEqual([]);
+      }
+    });
+  }
+});
+
 test.describe('the Statistics pages are accessible and fit a phone', () => {
   for (const bookPage of STATS_PAGES) {
     test(`${bookPage.path} has no axe violations, light and dark, at 320px wide, and does not scroll sideways`, async ({ page }) => {

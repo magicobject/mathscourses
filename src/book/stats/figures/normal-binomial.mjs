@@ -26,11 +26,12 @@ export function binomialTable(n, p) {
 /** "P(X = 0) is 0.0000, P(X = 1) is 0.0002, ..." for a description. */
 const listBars = (table) => table.map(([x, probability]) => `P(X = ${x}) is ${probability.toFixed(4)}`).join(', ');
 
-const bars = (n, p, { id, title, descStart, highlight = [] }) => {
+const bars = (n, p, { id, title, descStart, highlight = [], xTickStep = 1 }) => {
   const table = binomialTable(n, p);
   return distributionBars({
     table,
     highlight,
+    xTickStep,
     xlabel: 'Number of successes, x',
     id,
     title,
@@ -78,6 +79,7 @@ export const FIGURES = {
   // ---- lesson 2 question: is a normal curve a good model for this distribution? (the shape is not described) ----
   'normal-binomial-which-fit': () => bars(24, 0.1, {
     id: 'normal-binomial-which-fit',
+    xTickStep: 2, // 25 values: labelling every one would make the numbers overlap on a phone
     title: 'A bar chart of a binomial distribution with 24 trials',
     descStart: 'Twenty-five thin bars, one for each number of successes from 0 to 24, with P(X = x) on the vertical axis.',
   }),

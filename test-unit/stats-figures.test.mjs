@@ -192,7 +192,7 @@ const PINNED = {
   scatter: 'd99bc3db37ad16e7',
   distributionBars: 'c7df1da9b3475476',
   normalCurve: '9d1a5e9f3e03a60d',
-  tree: 'bee5a7422115396c',
+  tree: '6df7a02843cb59d5',
   venn: '75b3e11945c2b9d3',
   distributionBarsHighlight: 'd27cfdeadd7f9d68',
   populationGrid: 'd47e6a984e3e729e',
@@ -207,4 +207,14 @@ test('every figure is deterministic and its output is pinned', () => {
     const digest = createHash('sha256').update(first).digest('hex').slice(0, 16);
     assert.equal(digest, PINNED[name], `${name} digest`);
   }
+});
+
+test('distributionBars can label every other value (xTickStep), so a long axis stays readable; every bar is still drawn', () => {
+  const table = Array.from({ length: 11 }, (_, x) => [x, 1 / 11]);
+  const every = distributionBars({ table, xlabel: 'x', id: 'every', title: 't', desc: 'd' });
+  assert.deepEqual(numbers(every, 'data-tick-x'), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'by default every value has a tick');
+  const second = distributionBars({ table, xTickStep: 2, xlabel: 'x', id: 'second', title: 't', desc: 'd' });
+  assert.deepEqual(numbers(second, 'data-tick-x'), [0, 2, 4, 6, 8, 10]);
+  assert.equal([...second.matchAll(/<rect class="stat-bar"/g)].length, 11);
+  assert.throws(() => distributionBars({ table, xTickStep: 0, xlabel: 'x', id: 'z', title: 't', desc: 'd' }), /xTickStep/);
 });

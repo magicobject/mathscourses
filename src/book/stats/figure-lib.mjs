@@ -183,7 +183,9 @@ export function scatter({ points, line = null, x: [xmin, xmax, xstep], y: [ymin,
 /** A discrete distribution as thin bars, visibly separate (a discrete variable takes only these values). The bars at
  * the values in `highlight` (for example the x in P(X <= 1)) are hatched and carry data-highlight="true": a pattern,
  * not a colour, marks them. */
-export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X = x)', yStep, id, title, desc }) {
+// xTickStep: label every value (1, the default) or every 2nd, 3rd... counting from the smallest, for a long axis.
+export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X = x)', yStep, xTickStep = 1, id, title, desc }) {
+  if (!Number.isInteger(xTickStep) || xTickStep < 1) throw new Error('distributionBars: xTickStep must be a whole number, 1 or more');
   if (!Array.isArray(table) || table.length === 0) throw new Error('distributionBars: give at least one value');
   for (const [x, prob] of table) {
     requireNumbers('distributionBars', { x, p: prob });
@@ -199,7 +201,8 @@ export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X 
   const top = Math.max(...table.map(([, prob]) => prob));
   const step = yStep ?? niceStep(top, 5);
   const ymax = Math.ceil((top * 1.1) / step) * step;
-  const p = frame('distributionBars', { xmin: xs[0] - gap, xmax: xs[xs.length - 1] + gap, ymax, xticks: xs, yticks: stepsOf(step, ymax, step), xlabel, ylabel });
+  const xticks = xs.filter((_, i) => i % xTickStep === 0);
+  const p = frame('distributionBars', { xmin: xs[0] - gap, xmax: xs[xs.length - 1] + gap, ymax, xticks, yticks: stepsOf(step, ymax, step), xlabel, ylabel });
   const halfWidth = gap * 0.2; // bars 40% of the gap wide: always visibly separate
   for (const [x, prob] of table) {
     // A hatched bar's fill is an attribute (the pattern's id is per picture, so a stylesheet cannot name it).
@@ -234,6 +237,11 @@ export function normalCurve({ mu, sigma, shade = [], inflection = false, xlabel 
 }
 
 const sumsToOne = (branches) => Math.abs(branches.reduce((total, b) => total + b.p, 0) - 1) < 1e-9;
+// A rough width for a branch label, in the picture's units, so the tree can make room for it. The label font is at most
+// 27 units (book-alevel.css, below 480px) and a bold Source Sans character is about 0.55em wide on average: 15 units a
+// character leaves a margin. test/stats-book.spec.ts checks every label lies inside its picture in a real browser.
+const LABEL_UNITS_PER_CHARACTER = 15;
+const widestLabel = (branches) => Math.max(...branches.map((b) => String(b.label).length * LABEL_UNITS_PER_CHARACTER));
 const probabilityText = (b) => b.text ?? num(b.p);
 
 /** A probability tree of one or two stages. `second[i]` holds the branches after `first[i]`. `text` may replace a
@@ -251,7 +259,12 @@ export function tree({ first, second = [], id, title, desc }) {
   const twoStages = second.length > 0;
   const rows = twoStages ? second.reduce((n, s) => n + s.length, 0) : first.length;
   const height = Math.max(260, rows * 64 + 40);
-  const xs = twoStages ? [40, 300, 600] : [40, 360];
+  // The second stage starts clear of the widest first-stage label, and the picture is wide enough for the widest end label.
+  const firstLabels = widestLabel(first);
+  const secondStart = 300 + Math.max(70, 10 + firstLabels + 8);
+  const xs = twoStages ? [40, 300, secondStart + 230] : [40, 360];
+  const endLabels = twoStages ? widestLabel(second.flat()) : firstLabels;
+  const width = Math.max(twoStages ? 720 : 520, xs[xs.length - 1] + 10 + endLabels + 10);
   const parts = [];
   const rowY = (i) => 30 + ((i + 0.5) * (height - 60)) / rows;
   let row = 0;
@@ -261,11 +274,10 @@ export function tree({ first, second = [], id, title, desc }) {
     const y0 = height / 2;
     parts.push(branchSvg(xs[0], y0, xs[1], y1, b1, `${i + 1}`));
     children.forEach((b2, j) => {
-      parts.push(branchSvg(xs[1] + 70, y1, xs[2], rowY(row), b2, `${i + 1}.${j + 1}`));
+      parts.push(branchSvg(secondStart, y1, xs[2], rowY(row), b2, `${i + 1}.${j + 1}`));
       row += 1;
     });
   });
-  const width = twoStages ? 720 : 520;
   requireMeta('tree', { id, title, desc });
   return `<svg class="graph-svg stats-fig" data-figure="tree" viewBox="0 0 ${width} ${fmt(height)}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>${parts.join('')}</svg>`;
 }

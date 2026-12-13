@@ -48,7 +48,7 @@ const januaryBox = (station) => {
   return boxPlot({
     ...five,
     scale: { from: 4, to: 11, step: 1 },
-    xlabel: `${station}, January: mean daily maximum (degrees Celsius)`,
+    xlabel: 'Mean daily maximum in January (degrees Celsius)',
     id,
     title: `Box plot of the mean daily maximum temperature in January at ${station}, 1991 to 2020`,
     desc: `A box plot of 30 values on a scale from 4 to 11 degrees Celsius. Smallest ${five.min}, lower quartile ${five.q1}, median ${five.median}, upper quartile ${five.q3}, largest ${five.max}.`,
