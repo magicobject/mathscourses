@@ -201,9 +201,9 @@ export const FIGURES = {
   'inclined-planes-q-slide-28': () => slope('q-slide-28', 28, [weight(1.4), reaction(drawn(1.4 * cosOf(28))), acceleration(DOWN_SLOPE)],
     'A block released from rest on a smooth slope at 28 degrees',
     'A slope at 28 degrees with a block on it. Solid arrows: W straight down and R away from the slope at a right angle. A dotted arrow with two heads, labelled a, points down the slope.'),
-  'inclined-planes-q-up-35': () => slope('q-up-35', 35, [weight(1.4), reaction(drawn(1.4 * cosOf(35))), velocity(UP_SLOPE, 'u = 5 m s^-1'), acceleration(DOWN_SLOPE)],
-    'A ball rolled up a smooth slope at 35 degrees with a speed of 5 metres per second',
-    'A slope at 35 degrees with a ball on it. Solid arrows: W straight down and R away from the slope at a right angle. A dashed arrow labelled u = 5 m s to the minus 1 points up the slope, and a dotted arrow with two heads, labelled a, points down the slope.'),
+  'inclined-planes-q-up-32': () => slope('q-up-32', 32, [weight(1.4), reaction(drawn(1.4 * cosOf(32))), velocity(UP_SLOPE, 'u = 6 m s^-1'), acceleration(DOWN_SLOPE)],
+    'A ball rolled up a smooth slope at 32 degrees with a speed of 6 metres per second',
+    'A slope at 32 degrees with a ball on it. Solid arrows: W straight down and R away from the slope at a right angle. A dashed arrow labelled u = 6 m s to the minus 1 points up the slope, and a dotted arrow with two heads, labelled a, points down the slope.'),
 
   // ---- the modelling assumptions ----
   'inclined-planes-model-smooth': () => slope('model-smooth', 30, [weight(1.4), reaction(drawn(1.4 * cosOf(30)))],
