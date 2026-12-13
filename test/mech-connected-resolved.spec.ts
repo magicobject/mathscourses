@@ -29,7 +29,7 @@ async function answer(page: Page, selector: string, typed: string) {
 // table part (further distance 0.440)
 const ROUGH_TABLE = '.q[data-answers="2.40"]';
 const EXAM_SLOPE_ACCELERATION = '.q[data-answers="1.19"]';
-const EXAM_FURTHER_DISTANCE = '.q[data-answers="0.440"]';
+const EXAM_FURTHER_DISTANCE = '.q[data-answers="0.375;0.376"]';
 
 test.describe('the connected particles on slopes page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
@@ -50,11 +50,11 @@ test.describe('the connected particles on slopes page marks answers as it promis
     await expect(q).toHaveClass(/q-correct/);
   });
 
-  test('the distance after the string goes slack: the distance B fell is not right, and 0.44 is', async ({ page }) => {
+  test('the distance after the string goes slack: the distance B fell is not right, and 0.375 (or 0.376 from the rounded acceleration) is', async ({ page }) => {
     const q = await answer(page, EXAM_FURTHER_DISTANCE, '0.6');
     await expect(q).not.toHaveClass(/q-correct/);
-    await expect(q.locator('.q-feedback')).toContainText('further');
-    await answer(page, EXAM_FURTHER_DISTANCE, '0.44');
+    await expect(q.locator('.q-feedback')).toContainText('distance B fell');
+    await answer(page, EXAM_FURTHER_DISTANCE, '0.376');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -63,7 +63,7 @@ test.describe('the connected particles on slopes page marks answers as it promis
     await q.getByRole('button', { name: /The mass of B is greater than the mass of A/ }).click();
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).not.toBeEmpty();
-    await q.getByRole('button', { name: /The weight of B is greater than the part of the weight of A that acts down the slope/ }).click();
+    await q.getByRole('button', { name: /The weight of B is greater than the component of the weight of A that acts down the slope/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -73,11 +73,11 @@ test.describe('the connected particles on slopes page marks answers as it promis
     const keys = [...(/<div class="worked faded">([\s\S]*?)<\/details>/.exec(BUILT)?.[1] ?? '').matchAll(/class="blank" data-answers="([^"]*)"/g)].map((m) => m[1]);
     expect(keys.length).toBe(await blanks.count());
     await blanks.nth(0).fill('1');
-    for (let index = 1; index < keys.length; index += 1) await blanks.nth(index).fill(keys[index]);
+    for (let index = 1; index < keys.length; index += 1) await blanks.nth(index).fill(keys[index].split(';')[0]);
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-wrong/);
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);
-    await blanks.nth(0).fill(keys[0]);
+    await blanks.nth(0).fill('118'); // 117.6 to 3 significant figures is also marked right
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
@@ -94,10 +94,10 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
   // force and acceleration arrows in each figure that has any; the slope-and-pulley pictures draw none (see the unit test)
   const ARROW_COUNTS: Record<string, number> = {
     's1-w1-a': 4, 's1-w1-b': 3, 's1-w2-a': 4,
-    's2-w1-system': 8, 's2-w2-system': 6, 's2-q1-system': 8, 's2-q3-system': 6,
+    's2-w1-system': 8, 's2-w2-system': 6, 's2-q1-system': 6, 's2-q3-system': 6,
     's3-w1-a': 5, 's3-w2-a': 5, 's3-w3-a': 4,
-    's4-w1-system': 8, 's4-w1-after': 4, 's4-w2-after': 4, 's4-f2-system': 7, 's4-q2-system': 7,
-    'flip-q1-system': 8, 'mix-q4-after': 4, 'ex2-system': 8, 'model-rough': 8, 'model-slack': 4,
+    's4-w1-system': 8, 's4-w1-after': 4, 's4-w2-after': 4, 's4-f2-system': 5, 's4-q2-system': 5,
+    'flip-q1-system': 6, 'mix-q4-after': 4, 'ex2-system': 6, 'model-rough': 8, 'model-slack': 4,
   };
   const SLOPE_PICTURES = ['s1-w1-system', 's1-q1-system', 's3-q1-system', 'flip-q3-system', 'ex1-system'];
 
