@@ -22,3 +22,8 @@ test('leaves a page without {roadmap} alone, and refuses one with too few sectio
   assert.equal(renderRoadmap('<h2 id="x">1. A</h2>', 'demo'), '<h2 id="x">1. A</h2>');
   assert.throws(() => renderRoadmap('{roadmap}<h2 id="x">1. A</h2>', 'demo'), /at least two numbered sections/);
 });
+
+test('lists the practice and review sections after the lessons on one line, but not the warm-up or the check sets', () => {
+  const html = renderRoadmap(`${page}<h2 id="s-exam">Exam style</h2>`, 'demo');
+  assert.match(html, /<p class="roadmap-also"><b>Also on this page:<\/b> <a href="#s-exam">Exam style<\/a><\/p>/);
+});

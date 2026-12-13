@@ -10,16 +10,21 @@ for (const path of PILOTS) {
     await page.goto(path);
     const numbered = await page.locator('main section h2').evaluateAll((hs) =>
       hs.filter((h) => /^\d+\.\s/.test(h.textContent!.trim())).map((h) => `#${h.id}`));
-    const links = await page.locator('.roadmap a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    const links = await page.locator('.roadmap ol a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     expect(links).toEqual(numbered);
     expect(links.length).toBeGreaterThanOrEqual(4);
     await expect(page.locator('details.toc')).toHaveCount(0);
+    // What the old "On this page" box also listed: the practice and review sections, on one line under the plan.
+    const also = await page.locator('.roadmap-also a').evaluateAll((as) => as.map((a) => a.textContent));
+    expect(also).toContain('Exam style');
+    expect(also).toContain('Spot the mistake');
+    expect(also.some((t) => /^(Check your knowledge|Warm-up)/.test(t!))).toBe(false);
     const roadmapFirst = await page.evaluate(() => {
       const warm = [...document.querySelectorAll('main h2')].find((h) => /^Warm-up/.test(h.textContent!.trim()))!;
       return Boolean(document.querySelector('.roadmap')!.compareDocumentPosition(warm) & Node.DOCUMENT_POSITION_FOLLOWING);
     });
     expect(roadmapFirst).toBe(true);
-    await page.locator('.roadmap a').nth(1).click();
+    await page.locator('.roadmap ol a').nth(1).click();
     await expect(page).toHaveURL(new RegExp(`${links[1]}$`));
   });
 

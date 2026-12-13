@@ -74,7 +74,7 @@ export const LESSONS = {
     },
     {
       title: 'Adding and subtracting fractions',
-      sections: ['s-2-adding-and-subtracting', 's-check-your-knowledge-add-and-subtract'],
+      sections: ['s-2-adding-and-subtracting-fractions', 's-check-your-knowledge-add-and-subtract'],
       questions: '9-12',
       can: [3],
       hook: `A pizza is cut into 8 equal slices. You eat half of it and a friend eats a quarter of it. Is that 2 sixths altogether? Ask why 1 half + 1 quarter cannot be 2 sixths, then show with the slices that you have eaten 6 eighths, which is 3 quarters.`,
@@ -82,7 +82,7 @@ export const LESSONS = {
     },
     {
       title: 'Multiplying and dividing fractions',
-      sections: ['s-3-multiplying-and-dividing', 's-check-your-knowledge-multiply-and-divide'],
+      sections: ['s-3-multiplying-and-dividing-fractions', 's-check-your-knowledge-multiply-and-divide'],
       questions: '13-19',
       can: [4],
       hook: `How many halves fit into 3? Draw 3 bars, split each into halves and count them: there are 6. So 3 divided by 1 half is 6. Ask what students notice about this answer and 3 times 2.`,
@@ -90,7 +90,7 @@ export const LESSONS = {
     },
     {
       title: 'Working backwards, and fractions as decimals',
-      sections: ['s-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it', 's-4-fractions-as-decimals', 's-check-your-knowledge-fractions-as-decima', 's-5-will-the-decimal-stop', 's-check-your-knowledge-will-the-decimal-st'],
+      sections: ['s-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it', 's-4-turning-a-fraction-into-a-decimal', 's-check-your-knowledge-fractions-as-decima', 's-5-will-the-decimal-stop-or-recur', 's-check-your-knowledge-will-the-decimal-st'],
       questions: '20-24,50-62',
       can: [5, 6, 7],
       hook: `Use a calculator, or long division, on 1 quarter and on 1 third. One decimal stops and the other goes on for ever. What is different about 4 and 3?`,
@@ -106,7 +106,7 @@ export const LESSONS = {
     },
     {
       title: 'Higher: recurring decimals as fractions',
-      sections: ['s-6-recurring-decimals-as-fractions-higher', 's-check-your-knowledge-recurring-decimals-', 's-7-when-only-some-digits-repeat-higher', 's-check-your-knowledge-mixed-recurring-dec', 's-is-0-999-equal-to-1-higher', 's-check-your-knowledge-is-0-999-equal-to-1'],
+      sections: ['s-6-turning-a-recurring-decimal-into-a-fra', 's-check-your-knowledge-recurring-decimals-', 's-7-when-only-some-digits-repeat-higher', 's-check-your-knowledge-mixed-recurring-dec', 's-is-0-999-equal-to-1-higher', 's-check-your-knowledge-is-0-999-equal-to-1'],
       questions: '63-81',
       can: [8, 9],
       hook: `What is 0.999... with the 9s going on for ever? Take a vote: is it less than 1, or equal to 1? Ask what number you could add to 0.999... to make 1, and what that suggests.`,
