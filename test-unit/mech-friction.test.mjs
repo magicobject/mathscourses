@@ -85,7 +85,7 @@ const EXPECTED = [
   // warm-up and recap
   { find: 'rests on a horizontal table', key: () => weightOf(11), accuracy: 3, wrong: () => ({ 11: 11, 110: 11 * 10 }) },
   { find: 'smooth slope at 22', key: () => weightAlongSlope(5, 22), accuracy: 3, wrong: () => ({ 45.4: reactionOnSlope(5, 22) }) },
-  { find: 'resultant force on a body of mass 4.5 kg is 18 N', key: () => 18 / 4.5, accuracy: 'exactly', wrong: () => ({ 81: 18 * 4.5 }) },
+  { find: 'resultant force on a body of mass 2.5 kg is 20 N', key: () => 20 / 2.5, accuracy: 'exactly', wrong: () => ({ 50: 20 * 2.5 }) },
   { find: 'Solve 0.35R=12.6', key: () => 12.6 / 0.35, accuracy: 'exactly', wrong: () => ({ 4.41: 12.6 * 0.35 }) },
   { find: 'has tan theta=0.6', key: () => Math.round(degreesOf(Math.atan(0.6))), accuracy: 'nearest degree', wrong: () => ({ 37: Math.round(degreesOf(Math.asin(0.6))) }) },
   // 1. friction and the limit
@@ -98,9 +98,9 @@ const EXPECTED = [
   { find: 'block of mass 8 kg is pushed along a rough horizontal floor', key: () => (40 - greatestFriction(0.3, weightOf(8))) / 8, accuracy: 3, figure: 'friction-q-block-pushed', wrong: () => ({ 5: 40 / 8, 4.7: (40 - 0.3 * 8) / 8 }) },
   { find: 'puck of mass 0.4 kg', key: () => 0.15 * G, accuracy: 3, figure: 'friction-q-puck', wrong: () => ({ 0.15: 0.15, 1.5: 0.15 * 10 }) },
   { find: 'crate of mass 8 kg moves at 8 metres per second', key: () => distanceToStop(8, -0.25 * G), accuracy: 3, figure: 'friction-q-crate-stopping', wrong: () => ({ 12.8: distanceToStop(8, -0.25 * 10), 26.1: 64 / (0.25 * G) }) },
-  { find: 'A person pushes it along with a force that has a horizontal part of 50 N', key: () => weightOf(12) + 25, accuracy: 3, figure: 'friction-q-box-shoved', wrong: () => ({ 92.6: weightOf(12) - 25, 118: weightOf(12) }) },
+  { find: 'One person pushes it along with a horizontal force of 50 N', key: () => weightOf(12) + 25, accuracy: 3, figure: 'friction-q-box-shoved', wrong: () => ({ 92.6: weightOf(12) - 25, 118: weightOf(12) }) },
   { find: 'Why is the friction smaller the second time' },
-  { find: 'sled of mass 40 kg', key: () => 66 / weightOf(40), accuracy: 3, figure: 'friction-q-sled', wrong: () => ({ 5.94: weightOf(40) / 66, 0.673: 66 / 98 }) },
+  { find: 'sled of mass 35 kg', key: () => 56 / weightOf(35), accuracy: 3, figure: 'friction-q-sled', wrong: () => ({ 6.13: weightOf(35) / 56, 5.71: 56 / 9.8 }) },
   // 3. rough slopes: will the body slip?
   { find: 'toboggan of mass 3 kg', key: () => weightAlongSlope(3, 40), accuracy: 3, figure: 'friction-q-slope-skier', wrong: () => ({ 20.3: greatestFriction(0.9, reactionOnSlope(3, 40)), 22.5: reactionOnSlope(3, 40) }) },
   { find: 'tile is on a tray tilted at 25', figure: 'friction-q-slope-tray' },
@@ -108,19 +108,19 @@ const EXPECTED = [
   { find: 'suitcase is at rest on a ramp at 18', figure: 'friction-q-slope-suitcase' },
   { find: 'light block stays at rest on a rough slope' },
   // 4. rough slopes: sliding
-  { find: 'block of mass 3 kg slides down a rough slope at 40', key: () => accelerationDownRoughSlope(40, 0.15), accuracy: 3, figure: 'friction-q-down-40', wrong: () => ({ '6.30': G * sin(40), 4.83: G * sin(40) - 0.15 * G }) },
+  { find: 'block of mass 2.5 kg slides down a rough slope at 42', key: () => accelerationDownRoughSlope(42, 0.2), accuracy: 3, figure: 'friction-q-down-42', wrong: () => ({ 6.56: G * sin(42), '4.60': G * sin(42) - 0.2 * G }) },
   { find: 'sledge of mass 20 kg is hauled up', key: () => (150 - weightAlongSlope(20, 25) - 0.1 * reactionOnSlope(20, 25)) / 20, accuracy: 3, figure: 'friction-q-hauled-up', wrong: () => ({ 4.25: (150 - weightAlongSlope(20, 25) + 0.1 * reactionOnSlope(20, 25)) / 20 }) },
   { find: 'slides down a rough slope at 35', key: () => (G * sin(35) - 2.5) / (G * cos(35)), accuracy: 3, figure: 'friction-q-down-35', wrong: () => ({ '0.700': tan(35) }) },
   { find: 'slides up a rough slope. In which direction' },
   { find: 'projected up a rough slope at 20', key: () => distanceToStop(6, accelerationUpRoughSlope(20, 0.4)), accuracy: 3, figure: 'friction-q-up-20', wrong: () => ({ 5.37: distanceToStop(6, -G * sin(20)), 4.89: distanceToStop(6, -0.4 * G * cos(20)) }) },
-  { find: 'released from rest on a rough slope at 30', key: () => Math.sqrt(2 * accelerationDownRoughSlope(30, 0.3) * 3), accuracy: 3, figure: 'friction-q-released', wrong: () => ({ 5.42: Math.sqrt(2 * G * sin(30) * 3), 2.35: accelerationDownRoughSlope(30, 0.3) }) },
+  { find: 'released from rest on a rough slope at 32', key: () => Math.sqrt(2 * accelerationDownRoughSlope(32, 0.35) * 3), accuracy: 3, figure: 'friction-q-released', wrong: () => ({ 5.58: Math.sqrt(2 * G * sin(32) * 3), 2.28: accelerationDownRoughSlope(32, 0.35) }) },
   // 5. the contact force
   { find: 'normal reaction of 70 N and a friction of 24 N', key: () => contactForce(24, 70), accuracy: 'exactly', wrong: () => ({ 94: 70 + 24 }) },
   { find: 'contact force of the surface on the body is 61 N', key: () => Math.sqrt(61 * 61 - 60 * 60), accuracy: 'exactly', wrong: () => ({ 1: 61 - 60, 85.6: Math.hypot(61, 60) }) },
   { find: 'contact force of the slope on the body is correct' },
   { find: 'coefficient of friction 0.75. The magnitude of the contact force', key: () => 65 / Math.hypot(0.75, 1), accuracy: 'exactly', wrong: () => ({ 48.75: 65 * 0.75, 37.1: 65 / 1.75 }) },
   // flip it
-  { find: 'steepest angle the slope can have', key: () => degreesOf(Math.atan(0.45)), accuracy: { places: 1 }, wrong: () => ({ 26.7: degreesOf(Math.asin(0.45)), 65.8: degreesOf(Math.atan(1 / 0.45)) }) },
+  { find: 'steepest angle the slope can have', figure: 'friction-q-steepest', key: () => degreesOf(Math.atan(0.45)), accuracy: { places: 1 }, wrong: () => ({ 26.7: degreesOf(Math.asin(0.45)), 65.8: degreesOf(Math.atan(1 / 0.45)) }) },
   { find: 'on the point of sliding when a horizontal force of 36 N', key: () => (36 / 0.3) / G, accuracy: 3, figure: 'friction-q-box-flip', wrong: () => ({ 120: 36 / 0.3, 10.8: 36 * 0.3 }) },
   { find: 'sledge of mass 4 kg is pulled up a rough slope', key: () => (40 - weightAlongSlope(4, 25) - 4 * 1.5) / reactionOnSlope(4, 25), accuracy: 3, figure: 'friction-q-sledge-flip', wrong: () => ({ 0.957: (40 - 4 * 1.5) / reactionOnSlope(4, 25), 0.445: (40 - weightAlongSlope(4, 25) - 4 * 1.5) / weightOf(4) }) },
   // spot the mistake
@@ -130,15 +130,15 @@ const EXPECTED = [
   // mixed review
   { find: 'box of mass 20 kg is at rest on a rough horizontal floor', key: () => ((90 - greatestFriction(0.25, weightOf(20))) / 20) * 4, accuracy: 3, wrong: () => ({ 18: (90 / 20) * 4 }) },
   { find: 'units of the coefficient of friction' },
-  { find: 'slides 2.4 metres down the slope in 2 seconds', key: () => (G * sin(30) - (2 * 2.4) / 4) / (G * cos(30)), accuracy: 3, wrong: () => ({ 0.577: tan(30) }) },
+  { find: 'slides 2.4 metres down the slope in 2 seconds', figure: 'friction-q-slide-time', key: () => (G * sin(30) - (2 * 2.4) / 4) / (G * cos(30)), accuracy: 3, wrong: () => ({ 0.577: tan(30) }) },
   { find: 'block of mass 10 kg is on a rough horizontal floor with coefficient of friction 0.3', key: () => greatestFriction(0.3, weightOf(10)), accuracy: 3, wrong: () => ({ 98: weightOf(10), 40: 40 }) },
   // exam style
   { find: 'Show that the normal reaction of the floor on the crate', type: 'show', marks: 2 },
-  { find: 'crate moves at a constant speed. Find', key: () => (0.2 * weightOf(30)) / (cos(25) + 0.2 * sin(25)), accuracy: 3, marks: 4, wrong: () => ({ 58.8: 0.2 * weightOf(30), 64.9: (0.2 * weightOf(30)) / cos(25) }) },
-  { find: 'tension is now increased to 80 N', key: () => (80 * cos(25) - 0.2 * (weightOf(30) - 80 * sin(25))) / 30, accuracy: 3, marks: 3, wrong: () => ({ 2.42: (80 * cos(25)) / 30, 0.457: (80 * cos(25) - 0.2 * weightOf(30)) / 30 }) },
-  { find: 'Find the normal reaction of the plane on the parcel', key: () => reactionOnSlope(6, 28), accuracy: 3, marks: 2, wrong: () => ({ 58.8: weightOf(6), 27.6: weightAlongSlope(6, 28) }) },
-  { find: 'Find the acceleration of the parcel', key: () => accelerationDownRoughSlope(28, 0.45), accuracy: 3, marks: 3, wrong: () => ({ '4.60': G * sin(28) }) },
-  { find: 'time the parcel takes to slide the first 5 metres', key: () => Math.sqrt((2 * 5) / accelerationDownRoughSlope(28, 0.45)), accuracy: 3, marks: 2, wrong: () => ({ 14.1: (2 * 5) / accelerationDownRoughSlope(28, 0.45) }) },
+  { find: 'crate moves at a constant speed. Find', key: () => (0.12 * weightOf(28)) / (cos(25) + 0.12 * sin(25)), accuracy: 3, marks: 4, wrong: () => ({ 32.9: 0.12 * weightOf(28), 36.3: (0.12 * weightOf(28)) / cos(25) }) },
+  { find: 'tension is now increased to 50 N', key: () => (50 * cos(25) - 0.12 * (weightOf(28) - 50 * sin(25))) / 28, accuracy: 3, marks: 3, wrong: () => ({ 1.62: (50 * cos(25)) / 28, 0.442: (50 * cos(25) - 0.12 * weightOf(28)) / 28 }) },
+  { find: 'Find the normal reaction of the plane on the parcel', key: () => reactionOnSlope(7, 26), accuracy: 3, marks: 2, wrong: () => ({ 68.6: weightOf(7), 30.1: weightAlongSlope(7, 26) }) },
+  { find: 'Find the acceleration of the parcel', key: () => accelerationDownRoughSlope(26, 0.45), accuracy: 3, marks: 3, wrong: () => ({ '4.30': G * sin(26) }) },
+  { find: 'time the parcel takes to slide the first 6 metres', key: () => Math.sqrt((2 * 6) / accelerationDownRoughSlope(26, 0.45)), accuracy: 3, marks: 2, wrong: () => ({ 36.1: (2 * 6) / accelerationDownRoughSlope(26, 0.45) }) },
   { find: 'Show that the parcel would then stay at rest', type: 'show', marks: 2 },
 ];
 
@@ -281,12 +281,15 @@ test('the worked examples and lesson examples give the numbers the page says', (
   // 2. rough horizontal surfaces
   assert.equal(clean((60 - 49) / 10), 1.1);
   assert.equal(clean((150 - greatestFriction(0.2, weightOf(30))) / 30), 3.04);
-  assert.equal(clean(0.3 * weightOf(5)), 14.7);
-  near(-0.3 * G, -2.94);
-  const sackReaction = weightOf(20) - 50 * sin(30);
-  assert.ok(Math.abs(sackReaction - 171) < 1e-9);
-  near(0.2 * sackReaction, 34.2, 1);
-  near((50 * cos(30) - 0.2 * sackReaction) / 20, 0.455, 3);
+  assert.equal(clean(weightOf(1.5)), 14.7);
+  assert.equal(clean(0.4 * weightOf(1.5)), 5.88);
+  near(-0.4 * G, -3.92);
+  const sackReaction = weightOf(20) - 60 * sin(40);
+  near(60 * sin(40), 38.57);
+  near(sackReaction, 157.4, 1);
+  near(0.2 * sackReaction, 31.49);
+  near(60 * cos(40), 45.96);
+  near((60 * cos(40) - 0.2 * sackReaction) / 20, 0.724, 3);
   assert.equal(clean((150 - greatestFriction(0.25, weightOf(40))) / 40), 1.3);
   assert.ok(Math.abs(weightOf(10) - 40 * sin(30) - 78) < 1e-9);
   // 3. rough slopes at rest
@@ -310,7 +313,8 @@ test('the worked examples and lesson examples give the numbers the page says', (
   assert.equal(weightOf(4.5), 44.1);
   near(44.1 * sin(24), 17.9, 1);
   // 4. rough slopes sliding
-  near(accelerationDownRoughSlope(30, 0.3) * 2, 4.71);
+  near(accelerationDownRoughSlope(30, 0.3) * 2, 4.708, 3);
+  near(accelerationDownRoughSlope(30, 0.3), 2.35);
   near(reactionOnSlope(4, 30), 33.9, 1);
   near(0.2 * reactionOnSlope(4, 30), 6.79);
   near(accelerationDownRoughSlope(30, 0.2), 3.20);
@@ -369,7 +373,7 @@ test('each figure draws its forces the right way: weight down, reaction at right
         const alongSurface = [theta, theta + 180].some((angle) => Math.abs(arrow.angle - angle) < 0.01);
         assert.ok(alongSurface, `${id}: F lies along the surface`);
         assert.equal(arrow.kind, 'force');
-        if (!id.startsWith('friction-model-')) assert.equal(arrow.unknown, true, `${id}: the size of F is never drawn`);
+        if (!id.startsWith('friction-model-') && id !== 'friction-block-components') assert.equal(arrow.unknown, true, `${id}: the size of F is never drawn`);
       }
       if (arrow.kind !== 'force') assert.ok(/^(a|v|u)\b/.test(arrow.label), `${id}: ${arrow.label} is a motion arrow, so it is named a, v or u`);
     }
@@ -378,6 +382,40 @@ test('each figure draws its forces the right way: weight down, reaction at right
     const velocity = arrows.find((arrow) => arrow.kind === 'velocity');
     if (friction && velocity) assert.ok(Math.abs((((friction.angle - velocity.angle) % 360) + 360) % 360 - 180) < 0.01, `${id}: friction points against the velocity`);
   }
+});
+
+/** The length of the arrow labelled `label`: from where it starts on the body to the tip of its head, in picture units. */
+const lengthOf = (svg, label) => {
+  const found = new RegExp(`data-force="${label}"[^>]*><line class="force-arrow" x1="([^"]*)" y1="([^"]*)"[^>]*/><polygon[^>]*points="([^,]*),([^ ]*)`).exec(svg);
+  assert.ok(found, `no arrow labelled ${label}`);
+  return Math.hypot(Number(found[3]) - Number(found[1]), Number(found[4]) - Number(found[2]));
+};
+
+test('arrow lengths agree with the sizes: on a slope R is cos(theta) times W and W is not cut short; balanced forces are drawn equal', () => {
+  for (const [id, build] of Object.entries(FIGURES)) {
+    const svg = build();
+    if (svg.includes('data-figure="inclinedPlane"')) {
+      const theta = slopeAngleOf(svg);
+      const weightLength = lengthOf(svg, 'W');
+      assert.ok(weightLength >= 87, `${id}: W is cut short (${weightLength})`);
+      if (!/data-force="R"[^>]*data-unknown="true"/.test(svg)) {
+        assert.ok(Math.abs(lengthOf(svg, 'R') - weightLength * cos(theta)) < 1.5, `${id}: R is cos(theta) times W`);
+      }
+      assert.ok(lengthOf(svg, 'R') < weightLength, `${id}: R is shorter than W on a slope`);
+    }
+  }
+  // a push that balances the friction is drawn as long as the friction
+  for (const id of ['crate-pushed', 'q-box-pushed', 'q-sled', 'trolley-flip', 'q-box-flip']) {
+    const svg = FIGURES[`friction-${id}`]();
+    const pushLabel = arrowsOf(svg).find((arrow) => /N$/.test(arrow.label)).label;
+    assert.ok(Math.abs(lengthOf(svg, pushLabel) - lengthOf(svg, 'F')) < 1, `${id}: the push and the friction balance, so they are the same length`);
+  }
+  // the lengths in the contact-force pair
+  const components = FIGURES['friction-block-components']();
+  assert.ok(Math.abs(lengthOf(components, 'W') - lengthOf(components, 'R')) < 1);
+  assert.ok(Math.abs(lengthOf(components, '12 N') - lengthOf(components, 'F')) < 1);
+  const contact = FIGURES['friction-block-contact']();
+  assert.ok(lengthOf(contact, 'C') > lengthOf(contact, 'W'), 'C is a little longer than W (50.4 N against 49 N)');
 });
 
 test('a figure shows the numbers on the page, and a question figure never shows its own answer', () => {
@@ -403,11 +441,11 @@ test('a figure shows the numbers on the page, and a question figure never shows 
   assert.doesNotMatch(figureText('friction-block-sliding-down'), /3\.20/);
   assert.doesNotMatch(figureText('friction-block-contact'), /50\.4/);
   assert.doesNotMatch(figureText('friction-slope-limiting'), /0\.532/);
-  for (const [figure, kg] of [['crate-pushed', '25 kg'], ['box-limiting', '15 kg'], ['trolley-pushed', '30 kg'], ['box-sliding', '5 kg'], ['sack-pulled', '20 kg'], ['trolley-flip', '50 kg'], ['block-components', '5 kg'], ['exam-crate', '30 kg']]) {
+  for (const [figure, kg] of [['crate-pushed', '25 kg'], ['box-limiting', '15 kg'], ['trolley-pushed', '30 kg'], ['box-sliding', '1.5 kg'], ['sack-pulled', '20 kg'], ['trolley-flip', '50 kg'], ['block-components', '5 kg'], ['exam-crate', '28 kg']]) {
     assert.match(figureText(`friction-${figure}`), new RegExp(kg), `${figure} shows ${kg}`);
   }
   // slope figures carry the slope's own angle
-  for (const [figure, angle] of [['block-slope', 30], ['box-ramp', 20], ['slope-limiting', 28], ['block-sliding-down', 30], ['parcel-pulled-up', 15], ['particle-up-slows', 25], ['q-slope-limiting', 38], ['q-down-35', 35], ['exam-parcel', 28], ['block-slope-35', 35]]) {
+  for (const [figure, angle] of [['block-slope', 30], ['box-ramp', 20], ['slope-limiting', 28], ['block-sliding-down', 30], ['parcel-pulled-up', 15], ['particle-up-slows', 25], ['q-slope-limiting', 38], ['q-down-35', 35], ['exam-parcel', 26], ['block-slope-35', 35], ['q-down-42', 42], ['q-released', 32], ['q-slide-time', 30], ['q-steepest', 30]]) {
     assert.equal(slopeAngleOf(FIGURES[`friction-${figure}`]()), angle, `${figure} is drawn at ${angle} degrees`);
   }
 });

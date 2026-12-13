@@ -25,12 +25,12 @@ async function answer(page: Page, selector: string, typed: string) {
   return q;
 }
 
-// the greatest friction on a 7 kg block (41.2), the acceleration down a slope (5.17), the coefficient of friction from a
-// slope (0.389), the exam's constant-speed tension (59.3), the contact force from R and F (74)
+// the greatest friction on a 7 kg block (41.2), the acceleration down a slope (5.1), the coefficient of friction from a
+// slope (0.389), the exam's constant-speed tension (34.4), the contact force from R and F (74)
 const GREATEST_FRICTION = '.q[data-answers="41.2"]';
-const SLIDING_DOWN = '.q[data-answers="5.17"]';
+const SLIDING_DOWN = '.q[data-answers="5.1"]';
 const COEFFICIENT_FROM_SLOPE = '.q[data-answers="0.389"]';
-const ROPE_TENSION = '.q[data-answers="59.3"]';
+const ROPE_TENSION = '.q[data-answers="34.4"]';
 const CONTACT_FORCE = '.q[data-answers="74"]';
 
 test.describe('the Friction page marks answers as it promises', () => {
@@ -45,10 +45,10 @@ test.describe('the Friction page marks answers as it promises', () => {
   });
 
   test('leaving the friction out on a slope gets its own message', async ({ page }) => {
-    const q = await answer(page, SLIDING_DOWN, '6.30');
+    const q = await answer(page, SLIDING_DOWN, '6.56');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('friction must be taken away');
-    await answer(page, SLIDING_DOWN, '5.17');
+    await answer(page, SLIDING_DOWN, '5.1');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -61,9 +61,9 @@ test.describe('the Friction page marks answers as it promises', () => {
   });
 
   test('ignoring the angle of the rope gets its own message in the exam part', async ({ page }) => {
-    const q = await answer(page, ROPE_TENSION, '58.8');
+    const q = await answer(page, ROPE_TENSION, '32.9');
     await expect(q.locator('.q-feedback')).toContainText('ignores the angle');
-    await answer(page, ROPE_TENSION, '59.3');
+    await answer(page, ROPE_TENSION, '34.4');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -127,9 +127,9 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
     'crate-pushed': 4, 'box-limiting': 4, 'q-block': 4, 'q-suitcase': 4, 'q-box-pushed': 4, 'trolley-pushed': 5, 'box-sliding': 4, 'sack-pulled': 4,
     'q-block-pushed': 5, 'q-puck': 4, 'q-crate-stopping': 4, 'q-box-shoved': 5, 'q-sled': 5, 'block-slope': 3, 'box-ramp': 3, 'slope-limiting': 3,
     'q-slope-skier': 3, 'q-slope-tray': 3, 'q-slope-limiting': 3, 'q-slope-suitcase': 3, 'block-sliding-down': 4, 'parcel-pulled-up': 5,
-    'particle-up-slows': 4, 'q-down-40': 4, 'q-hauled-up': 5, 'q-down-35': 4, 'q-up-20': 4, 'q-released': 3, 'block-components': 4, 'block-contact': 3,
+    'particle-up-slows': 4, 'q-down-42': 4, 'q-hauled-up': 5, 'q-down-35': 4, 'q-up-20': 4, 'q-released': 3, 'block-components': 4, 'block-contact': 3,
     'block-slope-35': 3, 'model-smooth': 4, 'model-rough': 5, 'model-slope': 3, 'trolley-flip': 4, 'block-pulled-flip': 4,
-    'q-box-flip': 4, 'q-sledge-flip': 5, 'exam-crate': 4, 'exam-parcel': 3,
+    'q-box-flip': 4, 'q-sledge-flip': 5, 'exam-crate': 4, 'exam-parcel': 3, 'q-steepest': 3, 'q-slide-time': 3,
   };
 
   test('each figure is on the page with one arrow for each force, a title and a description', async ({ page }) => {
