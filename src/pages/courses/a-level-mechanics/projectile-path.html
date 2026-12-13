@@ -1,0 +1,727 @@
+<main class="book strand-me-motion" data-calc="scientific" data-book-page="topic" data-topic="projectile-path">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Motion &middot; Part 2</span>
+      <h1>The path of a projectile</h1>
+      <p class="lead">A goalkeeper wants a clearance to land at a team-mate. A stone must pass over a wall and hit a target behind it. Neither problem asks <em>when</em>. Both ask <em>where</em>: how high is the ball when it is this far across, and what angle sends it through that point? This page removes the time from the two motions you already know, to leave one equation that links the height to the distance across. You use it to find the launch angle for a target (there are two), to see why 45&deg; gives the greatest range, to derive formulae instead of memorising them, and to solve harder problems about hitting a target and clearing a wall.</p>
+      <p class="where-use"><b>Where you will use this:</b> in exam questions that give you the equation of a path, a target to hit or an obstacle to clear, and in any later work that joins trigonometry and quadratics.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>The path of a projectile</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on Projectiles in this course, for splitting a launch into an across motion and an up motion, on <a href="../a-level/trig-identities.html">Trigonometric identities and equations</a>, for {m:tan theta=frac(sin theta, cos theta)} and {m:sin^2 theta+cos^2 theta=1}, and on <a href="../a-level/quadratics.html">Quadratics</a>, for solving a quadratic equation with the formula and for what the discriminant tells you. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-from-two-motions-to-one-equation">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Projectile motion is part of the A-level Mathematics content set by the Department for Education, so every board covers it. Boards differ on whether you must derive the equation of the path and the formulae for the range and the greatest height. Check your own board&rsquo;s specification for its exact wording.</p>
+    <p><b>Calculator or by hand?</b> The calculator on this page is a scientific one. Use it for sine, cosine, tangent, inverse tangent and square roots, and check that it is in degrees. Keep the full values while you work, and round only the final answer.</p>
+    <p><b>Accuracy.</b> Take {m:g=9.8} metres per second squared unless a question says otherwise. Every question that asks for a number says how accurately to give it. &ldquo;Exactly&rdquo; is used when the numbers in the question are exact and {m:g} is not needed. Any answer that uses {m:g=9.8} is asked to 3 significant figures, because {m:g=9.8} is itself rounded. Type the number only, with no units. Type a negative answer with a minus sign.</p>
+    <p><b>Letters and directions.</b> Every flight on this page is in one vertical plane. The launch speed is {m:u} metres per second, and {m:theta} is the angle above the horizontal. {m:x} is the horizontal distance from the launch point, and {m:y} is the height above the launch point, both in metres, so a point below the launch point has a negative {m:y}. A launch velocity {m:p}<b>i</b> + {m:q}<b>j</b> has an across part {m:p} and an up part {m:q}, in metres per second, with <b>i</b> across and <b>j</b> up. Time {m:t} is in seconds. {m:X} is the range (the value of {m:x} where the projectile comes back to the launch level) and {m:H} is the greatest height above the launch point. From section 2 on, {m:k} stands for the number {m:tan theta}. The graphs of a path show {m:y} against {m:x} and are not drawn with equal scales on the two axes, so the angle on a graph is not the launch angle. The path figures that show a launch arrow are drawn to equal scales. The units in a figure are written m s<sup>&minus;1</sup> for metres per second, as in Units and modelling.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.75" data-mode="value">
+      <p class="qtext">An acute angle {m:theta} has {m:sin theta=0.6} and {m:cos theta=0.8}. Find {m:tan theta}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:tan theta=frac(sin theta, cos theta)}.</li><li>Put the sine in the numerator and the cosine in the denominator.</li></ol>
+        <ul class="wrong">
+          <li data-if="1.33">That is {m:frac(0.8, 0.6)}, which turns the fraction upside down. The tangent is the sine divided by the cosine.</li>
+        </ul>
+      <div class="solution"><p>{m:tan theta=frac(0.6, 0.8)=0.75}.</p></div>
+    </div>
+    <div class="q" data-answers="1.25" data-mode="value">
+      <p class="qtext">Solve {m:4k^2-13k+10=0}. Give the smaller solution, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use the quadratic formula with {m:a=4}, {m:b=-13} and {m:c=10}.</li><li>The discriminant is {m:13^2-4*4*10}. It is a perfect square, so both solutions are exact.</li></ol>
+        <ul class="wrong">
+          <li data-if="2">That is the larger solution. The question asks for the smaller one.</li>
+        </ul>
+      <div class="solution"><p>{m:k=frac(13+-sqrt(169-160), 8)=frac(13+-3, 8)}. The solutions are {m:frac(16, 8)=2} and {m:frac(10, 8)=1.25}. The smaller is 1.25.</p></div>
+    </div>
+    <div class="q" data-answers="-0.625" data-mode="value">
+      <p class="qtext">A ball is launched so that its distance across is {m:x=8t} and its height is {m:y=12t-4.9t^2}, with {m:t} in seconds. Find the height {m:y} when {m:x=20}, in metres, exactly. Type the number only. Type a negative answer with a minus sign.</p>
+      <ol class="ladder"><li>Find the time at which {m:x=20}.</li><li>Put that time into {m:y=12t-4.9t^2}.</li></ol>
+        <ul class="wrong">
+          <li data-if="17.75">You left out the square on the time. It is {m:4.9t^2}, and {m:t=2.5} gives {m:4.9*2.5^2}.</li>
+        </ul>
+      <div class="solution"><p>{m:t=frac(20, 8)=2.5}. Then {m:y=12*2.5-4.9*2.5^2=30-30.625=-0.625}. The ball is 0.625 metres below the launch point.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. From two motions to one equation</h2>
+    <p><b>An example first.</b> A ball is launched from level ground with a velocity of 10<b>i</b> + 14<b>j</b> metres per second. Across, nothing changes the velocity, so {m:x=10t}. Up, gravity acts, so {m:y=14t-4.9t^2}. Both equations share the time. Solve the first for the time, {m:t=frac(x, 10)}, and put that into the second:</p>
+    <p>{m:y=14*frac(x, 10)-4.9*(frac(x, 10))^2=1.4x-0.049x^2}</p>
+    <p>That is one equation that links the height to the distance across, with no time in it. Check it at {m:t=2}. Then {m:x=20}, and the up motion gives {m:y=28-19.6=8.4}. The new equation at {m:x=20} gives {m:1.4*20-0.049*400=28-19.6=8.4}. The same.</p>
+    <figure class="figure-lg">{fig:projectile-path-intro}<figcaption>The ball. Its path has the equation {m:y=1.4x-0.049x^2}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>Across, {m:x=pt}, so {m:t=frac(x, p)}. Up, {m:y=qt-frac(g, 2)t^2}. Put the first time into the second: {m:y=frac(q, p)x-frac(g x^2, 2p^2)}.</li>
+        <li>For a launch at speed {m:u} and angle {m:theta}, {m:p=u cos theta} and {m:q=u sin theta}, so {m:frac(q, p)=tan theta}. This gives the <b>Cartesian equation of the path</b>: {m:y=x tan theta-frac(g x^2, 2u^2 cos^2 theta)}.</li>
+        <li>It is a quadratic in {m:x} with a negative {m:x^2} term, so the path is a parabola.</li>
+        <li>{m:x} is the distance across from the launch point and {m:y} is the height above it. A point below the launch point has a negative {m:y}.</li>
+        <li>The time has gone. Use this equation when a question is about <em>where</em> (a point, a height at a distance) and not <em>when</em>.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the two parts to the equation</h3>
+      <p>A ball is launched from level ground with a velocity of 7<b>i</b> + 10.5<b>j</b> metres per second. Find the equation of its path, and its height above the launch point when it is 4 metres across.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-parts}<figcaption>The launch velocity and its two parts.</figcaption></figure>
+      <ol class="steps"><li>Across: {m:x=7t}, so {m:t=frac(x, 7)}.</li><li>Up: {m:y=10.5t-4.9t^2}.</li><li>Put in the time: {m:y=10.5*frac(x, 7)-4.9*frac(x^2, 49)=1.5x-0.1x^2}.</li><li>At {m:x=4}: {m:y=1.5*4-0.1*16=6-1.6=4.4}.</li><li>Check with the time {m:t=frac(4, 7)=0.5714}: {m:y=10.5*0.5714-4.9*0.5714^2=6-1.6=4.4}.</li></ol>
+      <p>The path is {m:y=1.5x-0.1x^2}, and the ball is 4.4 metres above the launch point when it is 4 metres across.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a speed and an angle</h3>
+      <p>A ball is launched from level ground at 18 metres per second, {m:40deg} above the horizontal. Find its height above the launch point when it is 15 metres across, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-angle}<figcaption>The path of the ball.</figcaption></figure>
+      <ol class="steps"><li>The first term is {m:tan 40deg=0.8391}.</li><li>The number multiplying {m:x^2} is {m:frac(g, 2u^2 cos^2 theta)=frac(9.8, 2*18^2*cos^2 40deg)=frac(9.8, 380.3)=0.02577}.</li><li>The path is {m:y=0.8391x-0.02577x^2}.</li><li>At {m:x=15}: {m:y=0.8391*15-0.02577*225=12.59-5.80=6.79}.</li></ol>
+      <p>The ball is 6.79 metres above the launch point. Keep the full values in the calculator, and round only at the end.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball is launched from level ground at 24 metres per second, {m:25deg} above the horizontal. Find its height above the launch point when it is 20 metres across, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-faded-height}<figcaption>The path of the ball.</figcaption></figure>
+      <ol class="steps"><li>The first term is {m:x tan 25deg=20*0.4663=}<span class="blank" data-answers="9.326">___</span>.</li><li>The second term is {m:frac(g x^2, 2u^2 cos^2 theta)=frac(9.8*400, 2*576*cos^2 25deg)=}<span class="blank" data-answers="4.143">___</span>.</li><li>The height is {m:y=9.326-4.143=}<span class="blank" data-answers="5.18">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:20*0.4663=9.326}. The second term is {m:frac(3920, 946.2)=4.143}. So {m:y=9.326-4.143=5.183}, which is 5.18 metres to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from two motions to one equation</h2>
+    <div class="q" data-answers="0.196" data-mode="value">
+      <p class="qtext">A ball is launched from level ground with a velocity of 5<b>i</b> + 12<b>j</b> metres per second. The equation of its path is {m:y=2.4x-cx^2}. Find the number {m:c}, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectile-path-question-parts}</figure>
+      <ol class="ladder"><li>The number multiplying {m:x^2} is {m:frac(g, 2p^2)}, where {m:p} is the across part.</li><li>The across part is 5.</li></ol>
+        <ul class="wrong">
+          <li data-if="0.392">That is {m:frac(9.8, 5^2)}. It leaves out the 2 in the denominator of {m:frac(g, 2p^2)}.</li>
+          <li data-if="0.98">That is {m:frac(9.8, 2*5)}. The across part is squared: {m:2p^2=2*5^2}.</li>
+        </ul>
+      <div class="solution"><p>{m:c=frac(9.8, 2*5^2)=frac(9.8, 50)=0.196}.</p></div>
+    </div>
+    <div class="q" data-answers="19.2" data-mode="value">
+      <p class="qtext">A path has the equation {m:y=1.6x-0.032x^2}. Find the height {m:y} when {m:x=30}, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=30} into the equation.</li><li>Square the 30 first, then multiply by 0.032.</li></ol>
+        <ul class="wrong">
+          <li data-if="47.04">You did not square the 30. The term is {m:0.032*30^2}, not {m:0.032*30}.</li>
+          <li data-if="76.8">You added the two terms. The {m:x^2} term is taken away: {m:48-28.8}.</li>
+        </ul>
+      <div class="solution"><p>{m:y=1.6*30-0.032*30^2=48-28.8=19.2}.</p></div>
+    </div>
+    <div class="q" data-answers="6.37" data-mode="value">
+      <p class="qtext">A ball is hit from level ground at 25 metres per second, {m:30deg} above the horizontal. Find its height above the launch point when it is 40 metres across, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectile-path-question-height}</figure>
+      <ol class="ladder"><li>Use {m:y=x tan theta-frac(g x^2, 2u^2 cos^2 theta)} with {m:x=40}.</li><li>The cosine is squared: {m:cos^2 30deg=0.75}.</li></ol>
+        <ul class="wrong">
+          <li data-if="8.61">You used {m:cos 30deg} where the equation has {m:cos^2 theta}. The cosine is squared.</li>
+          <li data-if="6.03">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+        </ul>
+      <div class="solution"><p>{m:x tan theta=40*0.5774=23.09}. The second term is {m:frac(9.8*1600, 2*625*0.75)=frac(15680, 937.5)=16.72}. So {m:y=23.09-16.72=6.37}.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">A path has the equation {m:y=1.8x-0.06x^2}. At what value of {m:x}, other than {m:x=0}, is {m:y=0}? Give {m:x} in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:y=0}, and take {m:x} out as a common factor.</li><li>One factor is {m:x}, which gives the launch point. The other factor is 0 at the answer.</li></ol>
+        <ul class="wrong">
+          <li data-if="0">That is the launch point, where the ball starts. The question asks for the other place where {m:y=0}.</li>
+          <li data-if="15">That is half way, where the ball is highest. It comes back to {m:y=0} twice as far across.</li>
+        </ul>
+      <div class="solution"><p>{m:0=1.8x-0.06x^2=x(1.8-0.06x)}. So {m:x=0} (the launch) or {m:1.8-0.06x=0}, which gives {m:x=frac(1.8, 0.06)=30}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A ball is launched with an across part of 3.5 metres per second and an up part of 7 metres per second. Which is the equation of its path?</p>
+      <ul class="options">
+        <li data-correct>{m:y=2x-0.4x^2}</li>
+        <li data-why="The first number is the up part divided by the across part, 7 divided by 3.5, not the across part divided by the up part.">{m:y=0.5x-0.4x^2}</li>
+        <li data-why="The first number is right. The number on x squared is g divided by 2p squared, which is 9.8 divided by 24.5, which has the 2 in the denominator.">{m:y=2x-0.8x^2}</li>
+      </ul>
+      <ol class="ladder"><li>The number on {m:x} is {m:frac(q, p)}.</li><li>The number on {m:x^2} is {m:frac(g, 2p^2)}.</li></ol>
+      <div class="solution"><p>{m:frac(q, p)=frac(7, 3.5)=2} and {m:frac(g, 2p^2)=frac(9.8, 2*3.5^2)=frac(9.8, 24.5)=0.4}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. The launch angle for a target</h2>
+    <p><b>An example first.</b> The equation of the path has {m:frac(1, cos^2 theta)} in it. A fact from the identities topic turns this into a tangent. Test it at {m:60deg}. The cosine is 0.5, so {m:frac(1, cos^2 60deg)=frac(1, 0.25)=4}. The tangent is {m:sqrt(3)}, so {m:1+tan^2 60deg=1+3=4}. The two are the same. Test it at {m:45deg}: {m:frac(1, cos^2 45deg)=frac(1, 0.5)=2} and {m:1+tan^2 45deg=1+1=2}.</p>
+    <p>That is not luck. Take {m:sin^2 theta+cos^2 theta=1} and divide every term by {m:cos^2 theta}. You get {m:tan^2 theta+1=frac(1, cos^2 theta)}. The number {m:frac(1, cos theta)} has its own name, {m:sec theta}, so this is also written {m:sec^2 theta=1+tan^2 theta}. This page only needs the form with the tangent.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>{m:frac(1, cos^2 theta)=1+tan^2 theta}, for every angle. Write {m:k=tan theta}.</li>
+        <li>The path becomes {m:y=kx-frac(g x^2, 2u^2)(1+k^2)}. For a target at a given point {m:(x, y)} and a given speed {m:u}, every number in it is known except {m:k}.</li>
+        <li>Rearranged, it is a quadratic in {m:k}: {m:frac(g x^2, 2u^2)k^2-xk+(y+frac(g x^2, 2u^2))=0}.</li>
+        <li>Solve it with the quadratic formula. Each solution {m:k} gives an angle {m:theta=tan^(-1)(k)}. There are <b>two</b> launch angles, one flat and one steep.</li>
+        <li>If the discriminant is 0 there is one angle, and if it is negative there is none: the target is out of reach at that speed.</li>
+        <li>A negative {m:k} is an angle below the horizontal.</li>
+        <li>For a target at the launch level, {m:y=0}. The two solutions multiply to the number term divided by the {m:k^2} term, which is 1, so {m:tan theta_1 * tan theta_2=1} and the two angles add up to {m:90deg}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two angles for a target</h3>
+      <p>A ball is hit at 28 metres per second. Find the angles above the horizontal that send it through a target 48 metres across and 10 metres above the launch point, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-two-angles}<figcaption>Two paths, a flat one and a steep one, through the same target.</figcaption></figure>
+      <ol class="steps"><li>The number {m:frac(g x^2, 2u^2)=frac(9.8*48^2, 2*28^2)=frac(22579.2, 1568)=14.4}.</li><li>The path is {m:y=kx-14.4(1+k^2)}. At the target, {m:10=48k-14.4-14.4k^2}.</li><li>Rearrange: {m:14.4k^2-48k+24.4=0}. Divide by 0.4 to get {m:36k^2-120k+61=0}.</li><li>{m:k=frac(120+-sqrt(120^2-4*36*61), 2*36)=frac(120+-sqrt(5616), 72)=frac(120+-74.94, 72)}.</li><li>So {m:k=0.6258} or {m:k=2.707}.</li><li>The angles are {m:tan^(-1)(0.6258)=32.0deg} and {m:tan^(-1)(2.707)=69.7deg}.</li></ol>
+      <p>The ball goes through the target at {m:32.0deg} (a flat path) or at {m:69.7deg} (a steep path).</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a target on the ground</h3>
+      <p>A ball is hit at 20 metres per second towards a target on the ground 30 metres away. Find the two angles, to 3 significant figures, and show that they add up to {m:90deg}.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-level}<figcaption>Two paths to a target on the ground.</figcaption></figure>
+      <ol class="steps"><li>The number {m:frac(g x^2, 2u^2)=frac(9.8*30^2, 2*20^2)=frac(8820, 800)=11.025}.</li><li>The target is at the launch level, so {m:y=0}: {m:0=30k-11.025-11.025k^2}, which is {m:11.025k^2-30k+11.025=0}.</li><li>{m:k=frac(30+-sqrt(900-4*11.025^2), 2*11.025)=frac(30+-sqrt(413.8), 22.05)=frac(30+-20.34, 22.05)}.</li><li>So {m:k=0.4380} or {m:k=2.283}.</li><li>The angles are {m:tan^(-1)(0.4380)=23.7deg} and {m:tan^(-1)(2.283)=66.3deg}.</li><li>The two values of {m:k} multiply to {m:0.4380*2.283=1.000}, and {m:23.7+66.3=90}.</li></ol>
+      <p>The angles are {m:23.7deg} and {m:66.3deg}. They add up to {m:90deg}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball is hit at 21 metres per second. Find the angles above the horizontal that send it through a target 36 metres across and 4 metres above the launch point, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-faded-target}<figcaption>Where the target is. The straight line is only a guide, not the path.</figcaption></figure>
+      <ol class="steps"><li>The number {m:frac(g x^2, 2u^2)=frac(9.8*36^2, 2*21^2)=}<span class="blank" data-answers="14.4">___</span>.</li><li>At the target, {m:4=36k-14.4-14.4k^2}, so {m:14.4k^2-36k+(14.4+4)=0}. The number term is {m:14.4+4=}<span class="blank" data-answers="18.4">___</span>.</li><li>The larger angle is {m:theta=}<span class="blank" data-answers="60.7">___</span> degrees.</li><li>The smaller angle is {m:theta=}<span class="blank" data-answers="35.6">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The discriminant is {m:36^2-4*14.4*18.4=1296-1059.84=236.16}, and its square root is 15.37. So {m:k=frac(36+-15.37, 28.8)}, which is 1.784 or 0.7164. The angles are {m:tan^(-1)(1.784)=60.7deg} and {m:tan^(-1)(0.7164)=35.6deg}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the launch angle for a target</h2>
+    <div class="q" data-answers="35.4" data-mode="value">
+      <p class="qtext">A ball is hit at 17 metres per second towards a target 20 metres across and 4 metres above the launch point. Find the smaller of the two launch angles, in degrees above the horizontal, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectile-path-question-target}</figure>
+      <ol class="ladder"><li>The number {m:frac(g x^2, 2u^2)} is {m:frac(9.8*20^2, 2*17^2)}. Then {m:4=20k-(that number)(1+k^2)}.</li><li>Solve the quadratic in {m:k}, take the smaller {m:k}, and use the inverse tangent.</li></ol>
+        <ul class="wrong">
+          <li data-if="65.9">That is the larger angle. The question asks for the smaller one.</li>
+          <li data-if="0.710">That is the value of {m:k=tan theta}. The question asks for the angle, so use {m:tan^(-1)(k)}.</li>
+        </ul>
+      <div class="solution"><p>The number is {m:frac(3920, 578)=6.782}. {m:4=20k-6.782-6.782k^2} gives {m:6.782k^2-20k+10.782=0}. The discriminant is {m:400-4*6.782*10.782=107.5}, so {m:k=frac(20+-10.37, 13.564)}, which is 0.7101 or 2.239. The smaller angle is {m:tan^(-1)(0.7101)=35.4deg}.</p></div>
+    </div>
+    <div class="q" data-answers="65.1" data-mode="value">
+      <p class="qtext">A ball is hit at 19 metres per second towards a target 25 metres across and 6 metres above the launch point. Find the larger of the two launch angles, in degrees above the horizontal, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The number {m:frac(g x^2, 2u^2)} is {m:frac(9.8*25^2, 2*19^2)}.</li><li>The target is 6 metres up, so {m:y=6}, not 0.</li></ol>
+        <ul class="wrong">
+          <li data-if="38.4">That is the smaller angle. The question asks for the larger one.</li>
+          <li data-if="68.6">That treats the target as on the ground, with {m:y=0}. The target is 6 metres above the launch point.</li>
+        </ul>
+      <div class="solution"><p>The number is {m:frac(6125, 722)=8.483}. {m:6=25k-8.483-8.483k^2} gives {m:8.483k^2-25k+14.483=0}. The discriminant is {m:625-4*8.483*14.483=133.5}, so {m:k=frac(25+-11.55, 16.966)}, which is 0.7924 or 2.155. The larger angle is {m:tan^(-1)(2.155)=65.1deg}.</p></div>
+    </div>
+    <div class="q" data-answers="3.59" data-mode="value">
+      <p class="qtext">A ball is thrown at 15 metres per second towards a target 20 metres across and 10 metres <em>below</em> the launch point. One of the two launch angles is below the horizontal. Find the size of that angle, in degrees below the horizontal, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectile-path-question-below}</figure>
+      <ol class="ladder"><li>The target is below the launch point, so {m:y=-10}.</li><li>One value of {m:k} is negative. Use the negative one, and give the angle as a positive number of degrees below the horizontal.</li></ol>
+        <ul class="wrong">
+          <li data-if="67.0">That is the other angle, above the horizontal. The question asks for the one below the horizontal.</li>
+        </ul>
+      <div class="solution"><p>The number is {m:frac(9.8*400, 2*225)=8.711}. {m:-10=20k-8.711-8.711k^2} gives {m:8.711k^2-20k-1.289=0}. The discriminant is {m:400+4*8.711*1.289=444.9}, so {m:k=frac(20+-21.09, 17.42)}, which is 2.359 or {m:-0.06273}. The negative value gives {m:tan^(-1)(-0.06273)=-3.59deg}, which is 3.59 degrees below the horizontal.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For one target, the equation for {m:k=tan theta} is {m:4k^2-12k+9=0}. How many launch angles send the ball through the target?</p>
+      <ul class="options">
+        <li data-correct>One, because the discriminant is 0</li>
+        <li data-why="A quadratic has two different solutions only when its discriminant is above 0. Work out 12 squared minus 4 times 4 times 9 first.">Two, because every quadratic has two solutions</li>
+        <li data-why="There are no launch angles only when the discriminant is negative. Here it is not.">None, because the target is out of reach</li>
+      </ul>
+      <ol class="ladder"><li>Work out the discriminant {m:b^2-4ac}.</li><li>What does 0 tell you about the two solutions?</li></ol>
+      <div class="solution"><p>{m:12^2-4*4*9=144-144=0}, so there is one repeated solution, {m:k=frac(12, 8)=1.5}. This target is exactly on the edge of what the ball can reach.</p></div>
+    </div>
+    <div class="q" data-answers="6.76" data-mode="value">
+      <p class="qtext">An angle has {m:tan theta=2.4}. Find {m:frac(1, cos^2 theta)}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:frac(1, cos^2 theta)=1+tan^2 theta}.</li><li>Square 2.4 first.</li></ol>
+        <ul class="wrong">
+          <li data-if="5.76">That is {m:tan^2 theta}. The identity is {m:1+tan^2 theta}, so add the 1.</li>
+        </ul>
+      <div class="solution"><p>{m:frac(1, cos^2 theta)=1+2.4^2=1+5.76=6.76}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. The greatest range, and formulae you can derive</h2>
+    <p><b>An example first.</b> A ball is hit from level ground at 20 metres per second. Find the range at three angles, by the method of the Projectiles topic. At {m:30deg}, {m:p=20 cos 30deg=17.32} and {m:q=20 sin 30deg=10}. The time of flight is {m:frac(2*10, 9.8)=2.041} seconds, so the range is {m:17.32*2.041=35.3} metres. At {m:60deg}, {m:p=10} and {m:q=17.32}. The time of flight is {m:frac(2*17.32, 9.8)=3.535}, so the range is {m:10*3.535=35.3} metres. At {m:45deg}, {m:p=q=14.14}. The time is {m:frac(2*14.14, 9.8)=2.886}, so the range is {m:14.14*2.886=40.8} metres.</p>
+    <p>Two angles that add up to 90&deg; gave the same range, and 45&deg; gave the longest. The graph shows every angle. This section shows why, with a formula for the range that you derive yourself.</p>
+    <figure class="figure-lg">{fig:projectile-path-intro-range}<figcaption>The range against the launch angle, for 20 metres per second. The three angles above are marked.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>On level ground the ball is back at the launch level when {m:y=0}, with {m:x} not 0. In {m:y=kx-frac(g x^2, 2u^2)(1+k^2)} this gives <b>the range</b>: {m:X=frac(2u^2 k, g(1+k^2))}.</li>
+        <li>Since {m:frac(1, 1+k^2)=cos^2 theta} and {m:k=frac(sin theta, cos theta)}, this is {m:X=frac(u^2, g)*2 sin theta cos theta}.</li>
+        <li><b>Greatest range:</b> {m:frac(2k, 1+k^2)=frac(2, k+frac(1, k))}, and for {m:k>0}, {m:k+frac(1, k)-2=frac((k-1)^2, k)} is never negative. So {m:k+frac(1, k)} is smallest, 2, when {m:k=1}. That is {m:theta=45deg}, and the greatest range is {m:frac(u^2, g)}.</li>
+        <li><b>Two angles, one range:</b> {m:theta} and {m:90deg-theta} have {m:tan(90deg-theta)=frac(1, tan theta)}, and the range formula gives the same value for both.</li>
+        <li><b>Time of flight and greatest height</b> come from the up part {m:q=u sin theta}: the time of flight is {m:frac(2u sin theta, g)}, and from {m:0=q^2-2gH} the greatest height is {m:H=frac(u^2 sin^2 theta, 2g)}.</li>
+        <li><b>The path in terms of the range:</b> since {m:frac(g(1+k^2), 2u^2)=frac(k, X)}, the path is {m:y=kx(1-frac(x, X))}, and its highest point is at {m:x=frac(X, 2)}, where {m:H=frac(kX, 4)}.</li>
+      </ul>
+      <p>The formula {m:2 sin theta cos theta} is {m:sin 2 theta}, if you have met the double angle formula, so a book may print the range as {m:frac(u^2 sin 2 theta, g)}. Check your board&rsquo;s specification for which forms it expects.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: deriving the range, the time and the height</h3>
+      <p>A ball is launched from level ground with speed {m:u} at an angle {m:theta} above the horizontal. Derive the range {m:X}, the time of flight and the greatest height {m:H}.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-derive}<figcaption>A launch at speed {m:u} and angle {m:theta}, with its range {m:X} and greatest height {m:H}.</figcaption></figure>
+      <ol class="steps"><li>The path is {m:y=kx-frac(g x^2, 2u^2)(1+k^2)}, with {m:k=tan theta}.</li><li>On the ground, {m:y=0}: {m:x(k-frac(g x, 2u^2)(1+k^2))=0}. The solution {m:x=0} is the launch.</li><li>The other solution has {m:k=frac(g X, 2u^2)(1+k^2)}, so {m:X=frac(2u^2 k, g(1+k^2))}.</li><li>Use {m:frac(1, 1+k^2)=cos^2 theta} and {m:k=frac(sin theta, cos theta)}: {m:X=frac(2u^2, g)*frac(sin theta, cos theta)*cos^2 theta=frac(u^2, g)*2 sin theta cos theta}.</li><li>Up: the up part is {m:q=u sin theta}. The ball is back at the launch level when {m:qt-frac(g, 2)t^2=0}, so the time of flight is {m:frac(2q, g)=frac(2u sin theta, g)}.</li><li>At the top the up velocity is 0: {m:0=q^2-2gH}, so {m:H=frac(q^2, 2g)=frac(u^2 sin^2 theta, 2g)}.</li><li>Check: the range is also the across part times the time, {m:u cos theta*frac(2u sin theta, g)=frac(u^2, g)*2 sin theta cos theta}. The same.</li></ol>
+      <p>{m:X=frac(u^2, g)*2 sin theta cos theta}, the time of flight is {m:frac(2u sin theta, g)} and {m:H=frac(u^2 sin^2 theta, 2g)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the greatest range</h3>
+      <p>The greatest range of a ball hit at 24 metres per second from level ground. Find it, to 3 significant figures, and say at what angle it is reached.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-greatest}<figcaption>The launch at the angle that gives the greatest range.</figcaption></figure>
+      <ol class="steps"><li>The range is largest when {m:2 sin theta cos theta} is largest, which is at {m:theta=45deg}, where it is {m:2*0.7071*0.7071=1.00}.</li><li>So the greatest range is {m:X=frac(u^2, g)=frac(24^2, 9.8)=frac(576, 9.8)=58.78}.</li></ol>
+      <p>The greatest range is 58.8 metres, reached at {m:45deg}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two angles, one range</h3>
+      <p>A ball is hit at 18 metres per second at {m:20deg}. At what other angle, with the same speed, does it have the same range? Find the range, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-same-range}<figcaption>The two launches, landing at the same place.</figcaption></figure>
+      <ol class="steps"><li>The two angles add up to {m:90deg}, so the other angle is {m:90deg-20deg=70deg}.</li><li>The range is {m:X=frac(18^2, 9.8)*2 sin 20deg cos 20deg=33.06*0.6428=21.25}.</li><li>Check with {m:70deg}: {m:2 sin 70deg cos 70deg=2*0.9397*0.3420=0.6428}. The same.</li></ol>
+      <p>The other angle is {m:70deg}, and the range is 21.3 metres.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball is hit at 25 metres per second, {m:20deg} above the horizontal, from level ground. Find its range, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-faded-range}<figcaption>The path of the ball.</figcaption></figure>
+      <ol class="steps"><li>{m:2 sin 20deg cos 20deg=}<span class="blank" data-answers="0.6428">___</span>.</li><li>{m:frac(u^2, g)=frac(25^2, 9.8)=}<span class="blank" data-answers="63.78">___</span>.</li><li>The range is {m:X=63.78*0.6428=}<span class="blank" data-answers="41.0">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2*0.3420*0.9397=0.6428}, {m:frac(625, 9.8)=63.78}, and {m:63.78*0.6428=40.99}, which is 41.0 metres to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the greatest range and the formulae</h2>
+    <div class="q" data-answers="91.8" data-mode="value">
+      <p class="qtext">The greatest range of a ball hit at 30 metres per second from level ground. Find it, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The greatest range is {m:frac(u^2, g)}.</li><li>Square the speed first.</li></ol>
+        <ul class="wrong">
+          <li data-if="90">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+          <li data-if="3.06">That is {m:frac(30, 9.8)}. The speed is squared: {m:frac(30^2, 9.8)}.</li>
+        </ul>
+      <div class="solution"><p>{m:X=frac(30^2, 9.8)=frac(900, 9.8)=91.84}, which is 91.8 metres.</p></div>
+    </div>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">A ball can be hit a greatest range of 45 metres on level ground. Find its launch speed, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The greatest range is {m:frac(u^2, g)=45}.</li><li>Find {m:u^2}, then take the square root.</li></ol>
+        <ul class="wrong">
+          <li data-if="441">That is {m:u^2}. The speed is the square root of it.</li>
+          <li data-if="2.14">That is {m:sqrt(frac(45, 9.8))}, which divides by {m:g}. The equation is {m:frac(u^2, 9.8)=45}, so {m:u^2=45*9.8}: multiply.</li>
+        </ul>
+      <div class="solution"><p>{m:u^2=45*9.8=441}, so {m:u=sqrt(441)=21}.</p></div>
+    </div>
+    <div class="q" data-answers="46.4" data-mode="value">
+      <p class="qtext">A ball is hit from level ground at 22 metres per second, {m:35deg} above the horizontal. Find its range, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectile-path-question-range}</figure>
+      <ol class="ladder"><li>The range is {m:frac(u^2, g)*2 sin theta cos theta}.</li><li>Work out {m:2 sin 35deg cos 35deg} first.</li></ol>
+        <ul class="wrong">
+          <li data-if="49.4">That is {m:frac(22^2, 9.8)}, the greatest range, which is only reached at {m:45deg}. At {m:35deg} the factor {m:2 sin theta cos theta} is smaller than 1.</li>
+          <li data-if="23.2">You left out the 2. The factor is {m:2 sin theta cos theta}.</li>
+        </ul>
+      <div class="solution"><p>{m:X=frac(22^2, 9.8)*2 sin 35deg cos 35deg=49.39*0.9397=46.4}.</p></div>
+    </div>
+    <div class="q" data-answers="62" data-mode="value">
+      <p class="qtext">A ball is hit from level ground at 17 metres per second, {m:28deg} above the horizontal. A second ball, hit at the same speed from the same place at a different angle, lands in the same place. Find the angle of the second launch, in degrees above the horizontal, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Two angles that give the same range add up to a fixed number of degrees.</li><li>The fixed number is the angle of a right angle.</li></ol>
+        <ul class="wrong">
+          <li data-if="152">That is {m:180deg-28deg}. Here the angles add up to {m:90deg}, not {m:180deg}, and a launch at {m:152deg} would point backwards.</li>
+        </ul>
+      <div class="solution"><p>The two angles add up to {m:90deg}, so the second is {m:90deg-28deg=62deg}.</p></div>
+    </div>
+    <div class="q" data-answers="20.2" data-mode="value">
+      <p class="qtext">A ball is launched from level ground at 26 metres per second, {m:50deg} above the horizontal. Find its greatest height above the ground, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectile-path-question-greatest-height}</figure>
+      <ol class="ladder"><li>The greatest height is {m:H=frac(u^2 sin^2 theta, 2g)}.</li><li>Square the sine of the angle, not only the speed.</li></ol>
+        <ul class="wrong">
+          <li data-if="40.5">You left out the 2 in {m:2g}. The height is {m:frac(u^2 sin^2 theta, 2g)=frac(u^2 sin^2 theta, 19.6)}.</li>
+          <li data-if="34.5">That is {m:frac(u^2, 2g)}, the greatest height for a launch straight up. At {m:50deg}, {m:sin^2 theta} is below 1.</li>
+        </ul>
+      <div class="solution"><p>{m:H=frac(26^2*sin^2 50deg, 2*9.8)=frac(676*0.5868, 19.6)=20.2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is the range of a launch from level ground greatest at {m:45deg}?</p>
+      <ul class="options">
+        <li data-correct>The range is {m:frac(u^2, g)*frac(2, k+frac(1, k))}, and {m:k+frac(1, k)} has its smallest value, 2, when {m:k=tan theta=1}</li>
+        <li data-why="The ball is in the air longest for a launch straight up, not at 45 degrees. The range depends on the time and on the across velocity together.">At {m:45deg} the ball is in the air for the longest time</li>
+        <li data-why="The up and across parts are equal at 45 degrees, but that alone does not prove the range is greatest there. The proof is in the formula for the range.">The up part and the across part are equal</li>
+      </ul>
+      <ol class="ladder"><li>Write the range with {m:k=tan theta} in it.</li><li>Which value of {m:k} makes the denominator of the fraction smallest?</li></ol>
+      <div class="solution"><p>The range is largest when {m:k+frac(1, k)} is smallest. That sum is never below 2, and it equals 2 only when {m:k=1}, which is {m:theta=45deg}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Hitting a target and clearing a wall</h2>
+    <p><b>An example first.</b> A wall is a target you can pass over. If the path goes exactly through the top of the wall, the ball <b>grazes</b> the wall: it passes with no room to spare. If the path is higher than that at the wall, it clears it with room to spare. The path is a quadratic, so the same method as in section 2 finds the launch angles that take it exactly through the top of the wall. You can also fix the angle and find the speed, or fix the target and find where a ball thrown from a height lands.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li><b>Grazes a wall:</b> the path passes through the top of the wall, at {m:(x, y)}. Use the quadratic in {m:k} from section 2, with {m:y} equal to the height of the top of the wall above the launch point.</li>
+        <li><b>Which angles clear it:</b> the height of the path at the wall, {m:y=kx-frac(g x^2, 2u^2)(1+k^2)}, is a quadratic in {m:k} with a negative {m:k^2} term, so it is above the wall between the two solutions. Any launch angle <em>between</em> the two angles clears the wall.</li>
+        <li><b>The speed for a given angle:</b> rearrange the path {m:y=x tan theta-frac(g x^2, 2u^2 cos^2 theta)} to {m:u^2=frac(g x^2, 2cos^2 theta(x tan theta-y))}.</li>
+        <li><b>The landing point from a height:</b> put the landing level, {m:y=-h} below the launch point, into the path. It is a quadratic in {m:x}: solve it for the positive value of {m:x}.</li>
+        <li>A wall or target is treated as a single point or a line in the model. A real ball has a size, so a real ball needs to clear the wall by more than zero.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which angles clear a wall</h3>
+      <p>A ball is hit from level ground at 21 metres per second towards a wall 2.5 metres high, which stands 30 metres away. Find the angles at which the ball grazes the top of the wall, and say which angles clear it.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-wall}<figcaption>Two paths that touch the top of the wall. The wall stands 30 metres across, and its top is the marked point.</figcaption></figure>
+      <ol class="steps"><li>The number {m:frac(g x^2, 2u^2)=frac(9.8*30^2, 2*21^2)=frac(8820, 882)=10}.</li><li>At the top of the wall, {m:2.5=30k-10(1+k^2)}, so {m:10k^2-30k+12.5=0}. Divide by 2.5: {m:4k^2-12k+5=0}.</li><li>Factorise: {m:(2k-1)(2k-5)=0}, so {m:k=0.5} or {m:k=2.5}.</li><li>The angles are {m:tan^(-1)(0.5)=26.6deg} and {m:tan^(-1)(2.5)=68.2deg}.</li><li>The height of the path at the wall is {m:30k-10-10k^2}. It is above 2.5 between the two solutions. Test the middle, {m:k=1}: {m:30-10-10=10}, which is above 2.5.</li></ol>
+      <p>The ball grazes the wall at {m:26.6deg} and at {m:68.2deg}. Any launch angle between them clears it.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the speed for a given angle</h3>
+      <p>A ball is hit from level ground at {m:40deg} above the horizontal and grazes the top of a wall 3 metres high, which stands 25 metres away. Find the launch speed, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-speed}<figcaption>The path. The wall stands 25 metres across, and the ball passes exactly through its top.</figcaption></figure>
+      <ol class="steps"><li>The path through the top of the wall: {m:3=25 tan 40deg-frac(9.8*25^2, 2u^2 cos^2 40deg)}.</li><li>Rearrange: {m:frac(9.8*25^2, 2u^2 cos^2 40deg)=25 tan 40deg-3=20.98-3=17.98}.</li><li>So {m:u^2=frac(9.8*625, 2 cos^2 40deg*17.98)=frac(6125, 1.1736*17.98)=frac(6125, 21.10)=290.3}.</li><li>{m:u=sqrt(290.3)=17.04}.</li></ol>
+      <p>The launch speed is 17.0 metres per second.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: landing below the launch point</h3>
+      <p>A stone is thrown from the top of a cliff 20 metres above the sea, at 12 metres per second and {m:30deg} above the horizontal. Find how far from the foot of the cliff it lands, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-cliff}<figcaption>The path of the stone. The height of the cliff is 20 metres.</figcaption></figure>
+      <ol class="steps"><li>The sea is 20 metres below the launch point, so {m:y=-20}.</li><li>The path: {m:y=x tan 30deg-frac(9.8 x^2, 2*12^2*cos^2 30deg)=0.5774x-0.04537x^2}.</li><li>Put in {m:y=-20}: {m:0.04537x^2-0.5774x-20=0}.</li><li>The discriminant is {m:0.5774^2+4*0.04537*20=0.3334+3.630=3.963}.</li><li>{m:x=frac(0.5774+sqrt(3.963), 2*0.04537)=frac(0.5774+1.991, 0.09074)=28.3}.</li><li>The other solution is negative, which is a point behind the cliff, so it is not used.</li></ol>
+      <p>The stone lands 28.3 metres from the foot of the cliff.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball is hit from level ground at {m:35deg} above the horizontal and grazes the top of a wall 1.8 metres high, which stands 20 metres away. Find the launch speed, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-faded-wall}<figcaption>Where the top of the wall is. The straight line is only a guide, not the path.</figcaption></figure>
+      <ol class="steps"><li>{m:x tan 35deg-1.8=20*0.7002-1.8=}<span class="blank" data-answers="12.2">___</span>.</li><li>{m:u^2=frac(9.8*20^2, 2 cos^2 35deg*12.2)=frac(3920, 1.342*12.2)=}<span class="blank" data-answers="239">___</span>.</li><li>The launch speed is {m:u=}<span class="blank" data-answers="15.5">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:20*0.7002-1.8=14.00-1.8=12.2}. {m:frac(3920, 1.342*12.2)=frac(3920, 16.37)=239.4}. {m:u=sqrt(239.4)=15.5} metres per second to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: hitting a target and clearing a wall</h2>
+    <div class="q" data-answers="18.1" data-mode="value">
+      <p class="qtext">A ball is hit from level ground at 28 metres per second towards a wall 2 metres high, which stands 40 metres away. Find the smaller launch angle at which the ball grazes the top of the wall, in degrees above the horizontal, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectile-path-question-wall}</figure>
+      <ol class="ladder"><li>Find {m:frac(g x^2, 2u^2)}, then solve {m:2=40k-(that number)(1+k^2)}.</li><li>Take the smaller {m:k} and use the inverse tangent.</li></ol>
+        <ul class="wrong">
+          <li data-if="74.8">That is the larger angle. The question asks for the smaller one.</li>
+          <li data-if="0.327">That is {m:k=tan theta}. The question asks for the angle in degrees.</li>
+        </ul>
+      <div class="solution"><p>The number is {m:frac(9.8*1600, 2*784)=10}. {m:2=40k-10-10k^2} gives {m:10k^2-40k+12=0}, so {m:5k^2-20k+6=0}. {m:k=frac(20+-sqrt(400-120), 10)=frac(20+-16.73, 10)}, which is 0.3267 or 3.673. The smaller angle is {m:tan^(-1)(0.3267)=18.1deg}.</p></div>
+    </div>
+    <div class="q" data-answers="15.9" data-mode="value">
+      <p class="qtext">A ball is hit from level ground at {m:30deg} above the horizontal and grazes the top of a wall 2 metres high, which stands 18 metres away. Find the launch speed, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:u^2=frac(g x^2, 2cos^2 theta(x tan theta-y))}.</li><li>{m:cos^2 30deg=0.75}.</li></ol>
+        <ul class="wrong">
+          <li data-if="13.8">You left out the {m:cos^2 theta}. It is in the denominator of the formula, {m:2cos^2 theta}.</li>
+          <li data-if="16.0">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+        </ul>
+      <div class="solution"><p>{m:x tan theta-y=18*0.5774-2=8.392}. {m:u^2=frac(9.8*324, 2*0.75*8.392)=frac(3175.2, 12.59)=252.2}, so {m:u=15.9}.</p></div>
+    </div>
+    <div class="q" data-answers="34.8" data-mode="value">
+      <p class="qtext">A stone is thrown from a bridge 12 metres above a river, at 16 metres per second and {m:25deg} above the horizontal. Find the horizontal distance from the bridge to where the stone lands, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectile-path-question-bridge}</figure>
+      <ol class="ladder"><li>The river is 12 metres below the launch point, so {m:y=-12}.</li><li>Put it into the path. You get a quadratic in {m:x}. Take the positive solution.</li></ol>
+        <ul class="wrong">
+          <li data-if="20.0">That is the range back at the launch level, {m:y=0}. The stone lands 12 metres lower, so it goes further.</li>
+        </ul>
+      <div class="solution"><p>The path is {m:y=0.4663x-0.02330x^2}. Put in {m:y=-12}: {m:0.02330x^2-0.4663x-12=0}. {m:x=frac(0.4663+sqrt(0.2174+1.118), 0.0466)=frac(0.4663+1.1556, 0.0466)=34.8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two launch angles, {m:24deg} and {m:70deg}, both make a ball graze the top of a wall at the same launch speed. Which other angle, at that speed, clears the wall?</p>
+      <ul class="options">
+        <li data-correct>{m:45deg}, because it is between the two angles</li>
+        <li data-why="At the wall the path is lower than the top of the wall for an angle below 24 degrees. The height at the wall is above the wall only between the two angles.">{m:15deg}, because a flatter launch is lower and so is safer</li>
+        <li data-why="At the wall the path is lower than the top of the wall for an angle above 70 degrees. A very steep launch goes up, but it comes down before the wall.">{m:80deg}, because a steeper launch goes higher</li>
+      </ul>
+      <ol class="ladder"><li>The height at the wall is a quadratic in {m:k} with a negative {m:k^2} term.</li><li>Where is such a quadratic above its value at the two solutions?</li></ol>
+      <div class="solution"><p>The height at the wall is above the top of the wall between the two solutions, so any angle between {m:24deg} and {m:70deg} clears it, and {m:45deg} is between them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a path back to the launch</h2>
+    <p>So far you were given the launch and found a point on the path, or the angle for a point. Now turn it round. You are given the path, or some points on it, and you work back to the launch speed and angle.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the launch to the path: a launch at speed {m:u} and angle {m:theta} gives {m:y=kx-frac(g(1+k^2), 2u^2)x^2}, with {m:k=tan theta}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the path {m:y=kx-cx^2} to the launch: the number on {m:x} is {m:k=tan theta}, and the number {m:c=frac(g(1+k^2), 2u^2)} gives {m:u^2=frac(g(1+k^2), 2c)}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the launch from the equation</h3>
+      <p>A ball launched from level ground has the path {m:y=2x-0.05x^2}. Find its launch angle and its launch speed, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-flip-worked-equation}<figcaption>The path. The curve is drawn from the equation, with different scales on the two axes.</figcaption></figure>
+      <ol class="steps"><li>The number on {m:x} is {m:k=tan theta=2}, so {m:theta=tan^(-1)(2)=63.4deg}.</li><li>The number on {m:x^2} is {m:c=0.05=frac(g(1+k^2), 2u^2)}.</li><li>So {m:u^2=frac(g(1+k^2), 2c)=frac(9.8*5, 2*0.05)=frac(49, 0.1)=490}.</li><li>{m:u=sqrt(490)=22.14}.</li></ol>
+      <p>The launch angle is {m:63.4deg} and the launch speed is 22.1 metres per second.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the launch from two points</h3>
+      <p>A ball launched from level ground passes through the points {m:(10, 7)} and {m:(20, 10)}, with {m:x} across and {m:y} up, in metres. Find its launch angle and its launch speed, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-flip-worked-points}<figcaption>The path through the two points.</figcaption></figure>
+      <ol class="steps"><li>The path is {m:y=kx-cx^2}, with two numbers {m:k} and {m:c} to find.</li><li>At {m:(10, 7)}: {m:7=10k-100c}. At {m:(20, 10)}: {m:10=20k-400c}.</li><li>Double the first: {m:14=20k-200c}. Take the second from it: {m:14-10=-200c+400c}, so {m:200c=4} and {m:c=0.02}.</li><li>Then {m:7=10k-2}, so {m:k=0.9}, and {m:theta=tan^(-1)(0.9)=42.0deg}.</li><li>{m:u^2=frac(g(1+k^2), 2c)=frac(9.8*1.81, 0.04)=443.5}, so {m:u=21.06}.</li></ol>
+      <p>The launch angle is {m:42.0deg} and the launch speed is 21.1 metres per second.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball launched from level ground lands 50 metres away, and its greatest height is 8 metres. Find its launch angle, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-flip-faded-peak}<figcaption>The path, from its two given values.</figcaption></figure>
+      <ol class="steps"><li>The greatest height is {m:H=frac(kX, 4)}, so {m:k=frac(4H, X)=frac(4*8, 50)=}<span class="blank" data-answers="0.64">___</span>.</li><li>The launch angle is {m:theta=tan^(-1)(0.64)=}<span class="blank" data-answers="32.6">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:k=frac(32, 50)=0.64}, and {m:tan^(-1)(0.64)=32.62deg}, which is 32.6 degrees to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="23.6" data-mode="value">
+      <p class="qtext">A ball launched from level ground has the path {m:y=0.6x-0.012x^2}. Find its launch speed, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The number on {m:x} is {m:k=0.6}. The number on {m:x^2} is {m:c=0.012}.</li><li>{m:u^2=frac(g(1+k^2), 2c)}. Take the square root at the end.</li></ol>
+        <ul class="wrong">
+          <li data-if="20.2">You left out the {m:(1+k^2)}. The number on {m:x^2} is {m:frac(g(1+k^2), 2u^2)}, not {m:frac(g, 2u^2)}.</li>
+          <li data-if="555">That is {m:u^2}. The speed is the square root of it.</li>
+        </ul>
+      <div class="solution"><p>{m:u^2=frac(9.8*(1+0.6^2), 2*0.012)=frac(9.8*1.36, 0.024)=555.3}, so {m:u=23.57}, which is 23.6 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="39.1" data-mode="value">
+      <p class="qtext">A ball launched from level ground passes through the points {m:(8, 5)} and {m:(16, 7)}, with {m:x} across and {m:y} up, in metres. Find its launch angle, in degrees above the horizontal, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The path is {m:y=kx-cx^2}. Put each point in, to get two equations for {m:k} and {m:c}.</li><li>Double the first equation so that the {m:k} terms match, then take one from the other.</li></ol>
+        <ul class="wrong">
+          <li data-if="0.813">That is {m:k=tan theta}. The question asks for the angle, so use {m:tan^(-1)(k)}.</li>
+        </ul>
+      <div class="solution"><p>{m:5=8k-64c} and {m:7=16k-256c}. Double the first: {m:10=16k-128c}. Take the second from it: {m:3=128c}, so {m:c=0.02344}. Then {m:5=8k-1.5}, so {m:k=0.8125} and {m:theta=tan^(-1)(0.8125)=39.1deg}.</p></div>
+    </div>
+    <div class="q" data-answers="36.9" data-mode="value">
+      <p class="qtext">A ball launched from level ground lands 40 metres away, and its greatest height is 7.5 metres. Find its launch angle, in degrees above the horizontal, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectile-path-flip-question-peak}</figure>
+      <ol class="ladder"><li>The greatest height is {m:H=frac(kX, 4)}.</li><li>Find {m:k=tan theta}, then the angle.</li></ol>
+        <ul class="wrong">
+          <li data-if="20.6">That uses {m:k=frac(H, frac(X, 2))}, which is half the right value. The formula is {m:H=frac(kX, 4)}, so {m:k=frac(4H, X)}.</li>
+        </ul>
+      <div class="solution"><p>{m:k=frac(4*7.5, 40)=0.75}, so {m:theta=tan^(-1)(0.75)=36.87deg}, which is 36.9 degrees.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every result on this page is a model of real motion. A model leaves things out, and it is only as good as what it leaves out. These are the assumptions made here, and what changes when they fail.</p>
+    <figure class="figure-lg">{fig:projectile-path-model-weight}<figcaption>The model: only the weight acts on the ball. The dashed arrow is its velocity, which is not a force.</figcaption></figure>
+    <ul class="tick">
+      <li><b>The object is a particle.</b> A particle is an object that we treat as a single point, so it has a position but no size, shape or spin. A real ball has a size, so a real ball that the model says grazes a wall would hit it. This is why a real clearance needs a margin.</li>
+      <li><b>Only gravity acts.</b> Air resistance and wind are ignored. A real ball is slowed by air resistance, as in the next figure, so it does not reach as far or as high as the equation of the path says.</li>
+      <li><b>The acceleration is constant: {m:g=9.8} downwards.</b> The equation of the path depends on this. Over the height of a normal throw it is a very good model, but it is not exact for a flight that climbs very high.</li>
+      <li><b>A target or a wall is a point or a line.</b> The model gives where the path is, and it does not stop the ball. A wall is a thin vertical line, not a thick one, and a target is a point.</li>
+      <li><b>The ground is flat and level.</b> The greatest range of {m:frac(u^2, g)} is for a launch from level ground, and the two angles for one range add up to {m:90deg} only on level ground.</li>
+    </ul>
+    <figure class="figure-lg">{fig:projectile-path-model-drag}<figcaption>A real flight. The extra force <b>D</b> is the air resistance. It acts opposite to the velocity and is left out of the model.</figcaption></figure>
+    <figure class="figure-lg">{fig:projectile-path-model-path}<figcaption>The path the model gives: the same shape on the way up as on the way down, symmetrical about its highest point. A real path falls more steeply on the way down.</figcaption></figure>
+    <p>Models for strings, pulleys and light or inextensible parts are not needed here. Smooth and rough surfaces do not come in either, because the ball is in the air.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Sam says:</b> &ldquo;A ball is launched at 20 metres per second and {m:30deg}. At {m:x=10}, the path gives {m:y=10 tan 30deg-frac(9.8*10^2, 2*20^2*cos 30deg)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used {m:cos 30deg}. The equation has {m:cos^2 theta}</li>
+        <li data-why="The first term, x tan theta, is right as Sam wrote it.">He should have used {m:sin 30deg} in the first term</li>
+        <li data-why="The 2 in the denominator is part of the equation. It is 2u squared cos squared theta, and Sam has it.">He should not have the 2 in the denominator</li>
+      </ul>
+      <ol class="ladder"><li>Look at the denominator of the second term in the equation of the path.</li><li>Which power of the cosine is there?</li></ol>
+      <div class="solution"><p>The path is {m:y=x tan theta-frac(g x^2, 2u^2 cos^2 theta)}. The cosine is squared, so the denominator is {m:2*20^2*cos^2 30deg}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Tia says:</b> &ldquo;A ball hit at {m:40deg} reaches a greater height than a ball hit at the same speed at {m:50deg}, so it must also go further.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The {m:50deg} ball goes higher, not the {m:40deg} one. Angles that add up to {m:90deg} give the same range</li>
+        <li data-why="The range is not greatest at 40 degrees. The greatest range is at 45 degrees, and 40 degrees and 50 degrees are the same distance from it, so they tie.">The {m:40deg} ball goes further because it is nearer {m:45deg}</li>
+        <li data-why="The ranges are not found by how high a ball goes. The two angles here add up to 90 degrees, and that settles it.">A higher ball always goes further</li>
+      </ul>
+      <ol class="ladder"><li>Do {m:40deg} and {m:50deg} add up to a special number?</li><li>What does that tell you about the two ranges?</li></ol>
+      <div class="solution"><p>{m:40deg+50deg=90deg}, so the two launches have the same range. The steeper one, {m:50deg}, goes higher. Tia has the heights the wrong way round, and she is also wrong that height makes the range longer.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ravi says:</b> &ldquo;For a target, {m:5k^2-12k+4=0} gives {m:k=2} and {m:k=0.4}, so the launch angles are {m:2deg} and {m:0.4deg}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:k} is {m:tan theta}, so the angles are {m:tan^(-1)(2)} and {m:tan^(-1)(0.4)}, which are {m:63.4deg} and {m:21.8deg}</li>
+        <li data-why="The quadratic does have two solutions, and they are right. The slip comes after.">The quadratic should have one solution</li>
+        <li data-why="Both values of k are positive, so both angles are above the horizontal. The problem is that Ravi did not turn k into an angle.">Both angles should be below the horizontal</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:k} stand for?</li><li>How do you get an angle from a tangent?</li></ol>
+      <div class="solution"><p>{m:k=tan theta}, so {m:theta=tan^(-1)(k)}. {m:tan^(-1)(2)=63.4deg} and {m:tan^(-1)(0.4)=21.8deg}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="16.6" data-mode="value">
+      <p class="qtext">A ball is hit from level ground at 30 metres per second, {m:40deg} above the horizontal, towards a fence 2.4 metres high that stands 45 metres away. By how many metres does the ball clear the top of the fence, to 3 significant figures? Type the number only.</p>
+      <figure class="qfig-lg">{fig:projectile-path-review-fence}</figure>
+      <ol class="ladder"><li>Find the height of the path above the launch point at {m:x=45}.</li><li>Then take away the height of the fence.</li></ol>
+        <ul class="wrong">
+          <li data-if="19.0">That is the height of the path above the launch point. The question asks how far it is above the top of the fence, so take 2.4 away.</li>
+        </ul>
+      <div class="solution"><p>{m:y=45 tan 40deg-frac(9.8*45^2, 2*30^2*cos^2 40deg)=37.76-18.79=18.97}. The fence is 2.4 metres high, so the ball clears it by {m:18.97-2.4=16.57}, which is 16.6 metres.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">A ball launched from level ground has the path {m:y=1.2x-0.015x^2}. Find its greatest height above the ground, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find where the path comes back to {m:y=0}, to get the range {m:X}.</li><li>Use {m:H=frac(kX, 4)}, where {m:k} is the number on {m:x}.</li></ol>
+        <ul class="wrong">
+          <li data-if="96">That is {m:kX}. The greatest height is {m:frac(kX, 4)}.</li>
+          <li data-if="48">That is {m:frac(kX, 2)}. The greatest height is {m:frac(kX, 4)}.</li>
+        </ul>
+      <div class="solution"><p>{m:0=x(1.2-0.015x)} gives {m:X=frac(1.2, 0.015)=80}. Then {m:H=frac(1.2*80, 4)=24}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The model says a ball grazes a wall, with no room to spare. Which assumption of the model best explains why a real ball would hit the wall?</p>
+      <ul class="options">
+        <li data-correct>The ball is modelled as a particle, but a real ball has a size</li>
+        <li data-why="The ground being level does not change the height of the path at the wall.">The ground is modelled as level</li>
+        <li data-why="The model does have a value for g, and the path does not change shape when the ball goes close to a wall.">The model has no value for gravity</li>
+      </ul>
+      <ol class="ladder"><li>Where on the ball does the model put the path?</li><li>Which part of a real ball reaches the wall first?</li></ol>
+      <div class="solution"><p>The path is the path of one point, the centre. A real ball has a size, and its edge reaches the wall before the centre does.</p></div>
+    </div>
+    <div class="q" data-answers="23.2" data-mode="value">
+      <p class="qtext">A stone is thrown from level ground at {m:25deg} above the horizontal, and reaches exactly the edge of a ledge that is 30 metres across and 4 metres above the launch point. Find its launch speed, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:u^2=frac(g x^2, 2cos^2 theta(x tan theta-y))}.</li><li>The ledge is 4 metres up, so {m:y=4}.</li></ol>
+        <ul class="wrong">
+          <li data-if="19.6">That treats the ledge as on the ground, with {m:y=0}. The ledge is 4 metres above the launch point, so the stone has to go faster.</li>
+        </ul>
+      <div class="solution"><p>{m:x tan theta-y=30*0.4663-4=9.989}. {m:u^2=frac(9.8*900, 2*0.8214*9.989)=frac(8820, 16.41)=537.5}, so {m:u=23.2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give any answer that uses {m:g} to 3 significant figures, unless the question says otherwise.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>A golf ball is hit from a point O on level ground with a speed of 35 metres per second, at an angle {m:theta} above the horizontal. The ball passes exactly through the top of a tree that is 10 metres high and stands 50 metres from O, measured along the ground. The ball is modelled as a particle moving freely under gravity.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:k=tan theta} satisfies {m:k^2-5k+2=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the path as {m:y=kx-frac(g x^2, 2u^2)(1+k^2)}.</li><li>Put in {m:u=35}, {m:x=50} and {m:y=10}, then collect the terms.</li></ol>
+      <div class="solution">
+        <p>{m:frac(g x^2, 2u^2)=frac(9.8*50^2, 2*35^2)=frac(24500, 2450)=10}. At the top of the tree, {m:10=50k-10(1+k^2)}, so {m:10k^2-50k+20=0}. Divide by 10: {m:k^2-5k+2=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the path through a point, {m:y=kx-frac(g x^2, 2u^2)(1+k^2)}, with {m:sec^2 theta=1+tan^2 theta} used</li><li><b>M1</b> for {m:10=50k-10(1+k^2)}, with {m:frac(g x^2, 2u^2)=10}</li><li><b>A1</b> for rearranging to {m:k^2-5k+2=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="23.7" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the smaller possible value of {m:theta}, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Solve {m:k^2-5k+2=0} with the quadratic formula.</li><li>Take the smaller {m:k}, then use the inverse tangent.</li></ol>
+        <ul class="wrong">
+          <li data-if="77.6">That is the larger angle. The question asks for the smaller one.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:k=frac(5+-sqrt(25-8), 2)=frac(5+-4.123, 2)}, which is 0.4384 or 4.562. The smaller angle is {m:tan^(-1)(0.4384)=23.7deg}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using the quadratic formula on {m:k^2-5k+2=0}</li><li><b>M1</b> for taking the smaller value, 0.4384</li><li><b>A1</b> for 23.7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="125" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The same ball is hit again at 35 metres per second, with the tree taken away, at the angle that gives the greatest range. Find that range, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The greatest range is reached at one particular angle.</li><li>The greatest range is {m:frac(u^2, g)}.</li></ol>
+        <ul class="wrong">
+          <li data-if="62.5">That is {m:frac(u^2, 2g)}, with an extra 2. The greatest range is {m:frac(u^2, g)}.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:X=frac(u^2, g)=frac(35^2, 9.8)=frac(1225, 9.8)=125}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(u^2, g)}</li><li><b>A1</b> for 125</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] For the launch at the smaller angle from part (b), find the greatest height of the ball above the ground, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The greatest height is {m:H=frac(u^2 sin^2 theta, 2g)}.</li><li>Use the angle from part (b), without rounding it too early.</li></ol>
+        <ul class="wrong">
+          <li data-if="59.6">That is the greatest height for the larger angle, {m:77.6deg}. The question asks for the smaller angle.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:H=frac(35^2*sin^2 23.67deg, 2*9.8)=frac(1225*0.1613, 19.6)=10.08}. The ball goes a little over 10 metres high, which is a little above the height of the tree.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(u^2 sin^2 theta, 2g)} with {m:theta=23.7deg}</li><li><b>A1</b> for 10.1</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>A ball is hit from level ground with a speed of 18 metres per second towards a target on the ground 25 metres away. The ball can reach the target with two different launch angles. The ball is modelled as a particle moving freely under gravity.</p>
+    <div class="q" data-answers="24.6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the smaller launch angle, in degrees above the horizontal, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The target is on the ground, so {m:y=0}. Find {m:frac(g x^2, 2u^2)}.</li><li>Solve the quadratic in {m:k} and take the smaller solution.</li></ol>
+        <ul class="wrong">
+          <li data-if="65.4">That is the larger angle. The question asks for the smaller one.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:frac(g x^2, 2u^2)=frac(9.8*625, 648)=9.452}. {m:0=25k-9.452(1+k^2)} gives {m:9.452k^2-25k+9.452=0}. {m:k=frac(25+-sqrt(625-357.4), 18.90)=frac(25+-16.36, 18.90)}, which is 0.4571 or 2.188. The smaller angle is {m:tan^(-1)(0.4571)=24.6deg}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0=25k-9.452(1+k^2)}</li><li><b>M1</b> for solving the quadratic in {m:k}</li><li><b>A1</b> for 24.6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="65.4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Write down the larger launch angle, in degrees above the horizontal, to 3 significant figures, and give a reason. Type the number only.</p>
+      <ol class="ladder"><li>The target is on the ground, so the two angles add up to a fixed number of degrees.</li><li>Use the unrounded angle from part (a).</li></ol>
+        <ul class="wrong">
+          <li data-if="24.6">That is the angle from part (a). The larger angle is the other one, {m:90deg} minus it.</li>
+        </ul>
+      <div class="solution">
+        <p>The target is on level ground, so the two angles add up to {m:90deg}: {m:90deg-24.56deg=65.4deg}.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying the angles add up to {m:90deg}, on level ground</li><li><b>A1</b> for 65.4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="13.7" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the greatest height above the ground reached on the path with the larger launch angle, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The greatest height is {m:H=frac(u^2 sin^2 theta, 2g)}.</li><li>Use the larger angle, {m:90deg} minus the smaller one.</li></ol>
+        <ul class="wrong">
+          <li data-if="2.86">That is the greatest height for the smaller angle. The question asks for the larger angle.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:H=frac(18^2*sin^2 65.44deg, 2*9.8)=frac(324*0.8276, 19.6)=13.7}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:H=frac(u^2 sin^2 theta, 2g)}</li><li><b>M1</b> for using the larger angle</li><li><b>A1</b> for 13.7</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the time can be removed.</b> The across motion {m:x=pt} tells you the time for any distance across. Put that time into the up motion, and the height depends on the distance across alone. Nothing else about the flight is lost: the equation still holds every point of the path.</li>
+      <li><b>Why the path is a parabola.</b> Once the time is gone, {m:y} is a quadratic in {m:x}: a term in {m:x} and a term in {m:x^2}. A quadratic with a negative {m:x^2} term is a parabola that opens downwards.</li>
+      <li><b>Why {m:sec^2 theta=1+tan^2 theta}.</b> The Pythagoras result {m:sin^2 theta+cos^2 theta=1} divided by {m:cos^2 theta} gives {m:tan^2 theta+1=frac(1, cos^2 theta)}. It lets the equation of the path use only {m:tan theta}, so the angle is the only unknown, and the equation is a quadratic in it.</li>
+      <li><b>Why a target usually has two launch angles.</b> The equation is a quadratic in {m:tan theta}, and a quadratic usually has two solutions. A flat fast path and a high lobbed path can both pass through the same point.</li>
+      <li><b>Why two angles that add up to {m:90deg} have the same range.</b> On level ground the two solutions multiply to 1, so one is {m:tan theta} and the other is {m:frac(1, tan theta)}, which is {m:tan(90deg-theta)}.</li>
+      <li><b>Why the greatest range is at {m:45deg}.</b> The range depends on {m:frac(2k, 1+k^2)=frac(2, k+frac(1, k))}, and a number plus its reciprocal is never less than 2 for a positive number. It equals 2 only when the number is 1.</li>
+      <li><b>Why a wall is cleared between the two angles.</b> The height of the path at the wall is a quadratic in {m:k} that opens downwards, so it is above the top of the wall between its two solutions.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using {m:cos theta} where the path has {m:cos^2 theta}, or forgetting that it is only in the denominator of the second term.</li>
+      <li>Forgetting the {m:(1+k^2)} when you turn the path into a quadratic in {m:k}.</li>
+      <li>Giving {m:k} as the answer when the question asks for the angle. Use the inverse tangent.</li>
+      <li>Stopping at one angle. A target usually has two.</li>
+      <li>Treating a target that is above or below the launch point as on the ground. {m:y} is the height above the launch point, and it is negative below.</li>
+      <li>Using the range formula {m:frac(u^2 sin 2 theta, g)} for a launch from a height or a target at another level. The formulae for the range and the greatest range are for level ground only.</li>
+      <li>Using {m:g=10}, or rounding the angle before using it again.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="projectile-path">
+      <li><label><input type="checkbox"> remove the time from the two motions to get the equation of the path</label></li>
+      <li><label><input type="checkbox"> use {m:sec^2 theta=1+tan^2 theta} to turn the path into a quadratic in {m:tan theta}</label></li>
+      <li><label><input type="checkbox"> find the two launch angles for a target, and say when there is one or none</label></li>
+      <li><label><input type="checkbox"> derive the range, the time of flight and the greatest height as formulae, and use them</label></li>
+      <li><label><input type="checkbox"> show that 45&deg; gives the greatest range, and that two angles adding to 90&deg; share a range</label></li>
+      <li><label><input type="checkbox"> solve problems about hitting a target and clearing a wall, including a landing below the launch point</label></li>
+      <li><label><input type="checkbox"> work back from a path, or points on it, to the launch speed and angle</label></li>
+      <li><label><input type="checkbox"> say what the model leaves out, and how that changes a real flight</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
