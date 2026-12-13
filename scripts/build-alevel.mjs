@@ -20,7 +20,7 @@ import {
   buildGraph, expandInline, addQuestionIds, countQuestions, checkClosedAttributes, checkLearnEarlyFlags, renderLearnEarly,
   renderPrereqs, renderUnlocks, renderPyramid, renderGlossaryPage, renderWords,
   buildAutoPatterns, autoLinkQuestionTerms, NEVER_AUTO,
-  renderAnswerKey, plainText, addHeadingIds,
+  renderAnswerKey, plainText, addHeadingIds, renderRoadmap,
 } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
@@ -126,7 +126,7 @@ function renderBookContent(page, raw) {
   const inAttribute = html.match(/[\w-]+="[^"]*\{md?:[^"]*"/);
   if (inAttribute) throw new Error(`${page.slug}: maths shorthand inside an attribute (use plain text and entities there): ${inAttribute[0].slice(0, 80)}`);
   html = expandFigures(html, page.slug);
-  html = addHeadingIds(html);
+  html = renderRoadmap(addHeadingIds(html), page.slug);
   if (topic) html = autoLinkQuestionTerms(html, autoPatterns);
   html = expandInline(html, { glossaryById, usage: topic ? usage : undefined, page: topic?.id ?? page.slug });
   const usedTerms = [...html.matchAll(/data-term="([a-z0-9-]+)"/g)].map((m) => m[1]);

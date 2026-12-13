@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const workflow = readFileSync(new URL('../.github/workflows/claude-pr-automerge.yml', import.meta.url), 'utf8');
+const workflow = readFileSync(new URL('../.github/workflows/claude-pr-automerge.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n'); // CRLF on a Windows checkout
 const jobBlock = (name) => workflow.split(/\n  (?=[a-z-]+:\n)/).find((block) => block.startsWith(`${name}:`)) ?? '';
 
 test('the gate job runs for every PR, whatever the branch name', () => {

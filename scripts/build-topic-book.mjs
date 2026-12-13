@@ -14,7 +14,7 @@ import { NAV } from '../src/pages.config.mjs';
 import {
   buildGraph, expandInline, addQuestionIds, countQuestions, checkClosedAttributes,
   renderPrereqs, renderUnlocks, renderPyramid, renderWords,
-  renderAnswerKey, plainText, addHeadingIds,
+  renderAnswerKey, plainText, addHeadingIds, renderRoadmap,
 } from './book-lib.mjs';
 import {
   validateTopics, checkEveryPageHasATopic, checkEveryExtrasFileHasATopic, checkGlossaryHasAPage, parseTopicExtras,
@@ -154,7 +154,7 @@ export async function buildTopicBook(config) {
     const inAttribute = html.match(/[\w-]+="[^"]*\{md?:[^"]*"/);
     if (inAttribute) throw new Error(`${page.slug}: maths shorthand inside an attribute (use plain text and entities there): ${inAttribute[0].slice(0, 80)}`);
     html = expandFigures(html, page.slug);
-    html = addHeadingIds(html);
+    html = renderRoadmap(addHeadingIds(html), page.slug);
     html = expandInline(html, { glossaryById, usage: topic ? usage : undefined, page: topic?.id ?? page.slug });
     const leftover = html.match(leftoverPattern);
     if (leftover) throw new Error(`${page.slug}: unexpanded shorthand ${leftover[0]}`);

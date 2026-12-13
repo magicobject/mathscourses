@@ -78,10 +78,10 @@ const unsimplifiedSlip = (numerator, denominator) => [`${numerator}/${denominato
 const overSlip = (numerator, denominator) => formsOf(numerator, denominator);
 
 // ---------- the page, split into questions ----------
-const NEW_SECTIONS_START = html.indexOf('<h2>4. Fractions as decimals</h2>');
+const NEW_SECTIONS_START = html.indexOf('<h2 id="s-4-fractions-as-decimals">4. Turning a fraction into a decimal</h2>');
 const NEW_SECTIONS_END = html.indexOf('<h2>I can&hellip;</h2>');
 const ORIGINAL_QUESTION_COUNT = 49; // questions before the new sections: their numbered ids must never shift
-const HIGHER_START = html.indexOf('<h2>6. Recurring decimals as fractions');
+const HIGHER_START = html.indexOf('<h2 id="s-6-recurring-decimals-as-fractions-higher">6. Turning a recurring decimal into a fraction');
 const questionBlocks = (text) => {
   const openings = [...text.matchAll(/<div class="q"([^>]*)>/g)];
   return openings.map((opening, index) => ({ attributes: opening[1], markup: text.slice(opening.index, index + 1 < openings.length ? openings[index + 1].index : text.length) }));
@@ -159,7 +159,7 @@ test('every new question has two or more hint rungs, a solution, a key, wrong-an
 
 test('the Higher sections and the Higher questions carry the Higher chip, and the headings do not skip a level', () => {
   const higherMarkup = html.slice(HIGHER_START, NEW_SECTIONS_END);
-  const headings = [...html.slice(NEW_SECTIONS_START, NEW_SECTIONS_END).matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]);
+  const headings = [...html.slice(NEW_SECTIONS_START, NEW_SECTIONS_END).matchAll(/<h2(?: id="[^"]+")?>(.*?)<\/h2>/g)].map((m) => m[1]);
   assert.equal(headings.length, 10);
   for (const heading of headings.slice(0, 4)) assert.ok(!/chip-higher/.test(heading), `Foundation heading: ${heading}`);
   for (const heading of headings.slice(4)) assert.match(heading, /chip-higher/, `Higher chip missing in "${heading}"`);

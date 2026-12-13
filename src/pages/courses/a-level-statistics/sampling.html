@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Populations and samples</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on GCSE <a href="../gcse/averages.html">Averages and spread</a>, in its lesson on sampling and bias: what a population, a sample and a random sample are, what makes a sample biased, and how to scale up from a sample to the whole population. You also need the mean, and a probability written as a fraction, which that GCSE lesson uses too. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-populations-censuses-and-samples">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -82,7 +83,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>1. Populations, censuses and samples</h2>
+    <h2 id="s-1-populations-censuses-and-samples">1. Why sample? Populations, censuses and samples</h2>
     <p>A bakery makes 600 loaves a day and wants to know their mean mass. Weighing all 600 loaves would give the exact answer. Weighing 20 of them is quicker, and gives an estimate.</p>
     <p>The whole group you want to know about is the <b>population</b>. Here it is the 600 loaves made that day. A population can be people, but also objects, places or times: every bolt a machine makes, every tree in a wood, every day of a year.</p>
     <ul class="tick">
@@ -182,7 +183,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>2. Simple random sampling</h2>
+    <h2 id="s-2-simple-random-sampling">2. Simple random sampling: let chance choose</h2>
     <p>A sample is <b>random</b> when chance decides who is in it, not a person. Take a simple random sample of 20 of the 600 loaves: every possible group of 20 loaves has the same chance of being the sample. No loaf is favoured, so each loaf has the same chance of being chosen, 20 out of 600, which is {m:frac(20, 600)=frac(1, 30)}.</p>
     <p>In general, in a <b>simple random sample</b> of size {m:n}, every possible group of {m:n} members has the same chance of being the sample, so every member has a chance of {m:n} out of {m:N}. (Why it works, at the end of the page, shows the reason.)</p>
     <p><b>How to choose one.</b></p>
@@ -280,7 +281,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Systematic sampling</h2>
+    <h2 id="s-3-systematic-sampling">3. Systematic sampling: equal steps through a list</h2>
     <p>A list has 200 names, and you want a sample of 10. Take every 20th name, because {m:200/10=20}. Choose a start at random from 1 to 20, say 7. The sample is names 7, 27, 47, and so on up to 187.</p>
     <p>That is a <b>systematic sample</b>: members are taken at regular intervals from an ordered list.</p>
     <ol>
@@ -379,7 +380,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Stratified sampling</h2>
+    <h2 id="s-4-stratified-sampling">4. Stratified sampling: a fair share for each group</h2>
     <p>A population of 200 has 120 people in group A and 80 in group B. A sample of 10 should have the same split: group A is {m:frac(120, 200)} of the population, so it gets {m:frac(120, 200)*10=6} places, and group B gets 4.</p>
     <p>Groups like these, which do not overlap and together make up the whole population, are <b>strata</b> (one of them is a <b>stratum</b>). In a <b>stratified sample</b>, each stratum gets its share of the sample in proportion to its size. Then a simple random sample of that size is taken inside each stratum.</p>
     <p>The number taken from a stratum is {m:frac("size of stratum", N)*n}.</p>
@@ -485,7 +486,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. Quota, opportunity and self-selected samples</h2>
+    <h2 id="s-5-quota-opportunity-and-self-selected-sa">5. Quota, opportunity and self-selected samples: a person chooses</h2>
     <p>In the three methods on this page so far, chance chooses the members, or the start. In the three below, a person does. They are quicker and cheaper, but they are not random, so they can be biased.</p>
     <ul class="tick">
       <li><b>Opportunity sample</b> (also called a convenience sample): use whoever is available at the time and place you collect the data, for example the first 25 shoppers to walk past.</li>
@@ -566,7 +567,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>6. Cluster sampling</h2>
+    <h2 id="s-6-cluster-sampling">6. Cluster sampling: a few whole groups</h2>
     <p>A delivery firm has 48 depots, with 25 vans at each. To check the vans&rsquo; tyres, it chooses 6 depots at random and checks every van at them. That is a sample of {m:6*25=150} vans, but the inspectors visit only 6 places.</p>
     <p>That is a <b>cluster sample</b>. The population is split into <b>clusters</b>: natural groups such as depots, streets, boxes or classes. Some clusters are chosen at random. Then every member of each chosen cluster is in the sample (a one-stage cluster sample), or a simple random sample is taken inside each chosen cluster (two-stage).</p>
     <p><b>Clusters and strata.</b> In a stratified sample, <em>every</em> stratum is sampled, and the strata are groups that differ from each other. In a cluster sample, only <em>some</em> clusters are sampled, so each cluster should be like a small copy of the population.</p>
@@ -643,7 +644,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>7. Choosing and criticising a method</h2>
+    <h2 id="s-7-choosing-and-criticising-a-method">7. Choosing a method, and criticising one</h2>
     <p>This table compares the seven methods. &ldquo;Random&rdquo; means chance chooses the members.</p>
     <div class="data-region" role="region" aria-label="The sampling methods compared" tabindex="0">
     <table class="data-table columns-table">
@@ -745,6 +746,7 @@
 <section>
   <div class="wrap narrow">
     <h2>8. Different samples, different conclusions</h2>
+    <p class="aim">Why one sample can only suggest something about the population, not prove it.</p>
     <p>Two random samples from the same population almost never give the same mean. Which members happen to be chosen changes the result. This is <b>sampling variation</b>. So one sample can point to one conclusion, and another sample to a different one.</p>
     <p>Using a sample to say something about the population is called <b>inference</b>. Done informally, it goes like this:</p>
     <ul class="tick">

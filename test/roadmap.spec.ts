@@ -1,0 +1,37 @@
+// The roadmap pilot (owner, 13 Dec 2026): a list of the lesson sections near the top of the page, linked, replacing the
+// "On this page" box. Each pilot page is checked against its own numbered headings, light and dark, and at 320px.
+import { test, expect } from './support/fixtures';
+import AxeBuilder from '@axe-core/playwright';
+
+const PILOTS = ['/courses/a-level-statistics/sampling.html', '/courses/gcse/fractions.html', '/courses/a-level/trig-compound.html'];
+
+for (const path of PILOTS) {
+  test(`${path}: the roadmap links every numbered section, before the warm-up, and replaces On this page`, async ({ page }) => {
+    await page.goto(path);
+    const numbered = await page.locator('main section h2').evaluateAll((hs) =>
+      hs.filter((h) => /^\d+\.\s/.test(h.textContent!.trim())).map((h) => `#${h.id}`));
+    const links = await page.locator('.roadmap a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(links).toEqual(numbered);
+    expect(links.length).toBeGreaterThanOrEqual(4);
+    await expect(page.locator('details.toc')).toHaveCount(0);
+    const roadmapFirst = await page.evaluate(() => {
+      const warm = [...document.querySelectorAll('main h2')].find((h) => /^Warm-up/.test(h.textContent!.trim()))!;
+      return Boolean(document.querySelector('.roadmap')!.compareDocumentPosition(warm) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    expect(roadmapFirst).toBe(true);
+    await page.locator('.roadmap a').nth(1).click();
+    await expect(page).toHaveURL(new RegExp(`${links[1]}$`));
+  });
+
+  test(`${path}: the roadmap has no axe violations, light and dark, and fits 320px`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto(path);
+      const results = await new AxeBuilder({ page }).include('.roadmap').analyze();
+      expect(results.violations, scheme).toEqual([]);
+      const overflow = await page.locator('.roadmap').evaluate((n) => n.scrollWidth - n.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    }
+  });
+}
