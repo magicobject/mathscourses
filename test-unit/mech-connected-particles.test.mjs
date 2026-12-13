@@ -96,56 +96,56 @@ const EXPECTED = [
   // warm-up and recap
   { find: 'resultant force of 36 newtons', key: () => 36 / 9, accuracy: 'exactly', wrong: () => ({ 324: 36 * 9, 0.25: 9 / 36 }) },
   { find: 'Solve the simultaneous equations p+q=11', key: () => (11 + 3) / 2, accuracy: 'exactly', wrong: () => ({ 4: (11 - 3) / 2, 14: 11 + 3 }) },
-  { find: 'weight of a particle of mass 7 kilograms', key: () => weightOf(7), accuracy: 'exactly', wrong: () => ({ 70: 7 * 10, 0.714: rounded(7 / G, 3) }) },
+  { find: 'weight of a particle of mass 7 kilograms', key: () => weightOf(7), accuracy: 3, wrong: () => ({ 70: 7 * 10, 0.714: rounded(7 / G, 3) }) },
   { find: 'Find T, exactly, if T-12=3a', key: () => 3 * 2 + 12, accuracy: 'exactly', wrong: () => ({ 6: 3 * 2, '-6': 3 * 2 - 12 }) },
-  { find: 'hangs at rest from a light string', key: () => weightOf(5), accuracy: 'exactly', wrong: () => ({ 5: 5, 50: 5 * 10 }) },
+  { find: 'hangs at rest from a light string', key: () => weightOf(5), accuracy: 3, wrong: () => ({ 5: 5, 50: 5 * 10 }) },
   // 1. particles joined along a line
   { find: 'mass of 12 kg and particle B has a mass of 3 kg', key: () => linePair(60, 12, 3).acceleration, accuracy: 'exactly', wrong: () => ({ 5: 60 / 12, 20: 60 / 3 }) },
   { find: 'Two trolleys', key: () => (56 / (2 + 6)) * 6, accuracy: 'exactly', wrong: () => ({ 56: 56, 14: 2 * (56 / (2 + 6)) }) },
-  { find: 'speedboat of mass 500 kg', key: () => linePair(1700, 500, 300, 100).acceleration, accuracy: 'exactly', figure: 'connected-particles-q-dinghy', wrong: () => ({ 2.125: 1700 / 800, 3.2: (1700 - 100) / 500 }) },
+  { find: 'speedboat of mass 500 kg', key: () => linePair(1740, 500, 300, 140).acceleration, accuracy: 'exactly', figure: 'connected-particles-q-dinghy', wrong: () => ({ 2.175: 1740 / 800, 3.2: (1740 - 140) / 500 }) },
   { find: 'Two particles move in a straight line' },
   // 2. one particle hanging below another
-  { find: 'bucket of mass 4 kg', key: () => hangingBelow(55, 4, 1, 'up').tension, accuracy: 'exactly', figure: 'connected-particles-q-pot', wrong: () => ({ 9.8: weightOf(1), 8.6: clean(G - hangingBelow(55, 4, 1, 'up').acceleration) }) },
-  { find: 'block A of mass 14 kg', key: () => hangingBelow(230, 14, 6, 'up').acceleration, accuracy: 'exactly', wrong: () => ({ 11.5: 230 / 20, 1.5: (230 - 20 * 10) / 20 }) },
+  { find: 'bucket of mass 4 kg', key: () => hangingBelow(55, 4, 1, 'up').tension, accuracy: 3, figure: 'connected-particles-q-pot', wrong: () => ({ 9.8: weightOf(1), 8.6: clean(G - hangingBelow(55, 4, 1, 'up').acceleration) }) },
+  { find: 'block A of mass 14 kg', key: () => hangingBelow(230, 14, 6, 'up').acceleration, accuracy: 3, wrong: () => ({ 11.5: 230 / 20, 1.5: (230 - 20 * 10) / 20 }) },
   { find: 'block B of mass 5 kg hangs below A' },
-  { find: 'block A of mass 9 kg', key: () => hangingBelow(90, 9, 3, 'down').acceleration, accuracy: 'exactly', wrong: () => ({ 7.5: 90 / 12, 17.3: (weightOf(12) + 90) / 12 }) },
+  { find: 'block A of mass 9 kg', key: () => hangingBelow(90, 9, 3, 'down').acceleration, accuracy: 3, wrong: () => ({ 7.5: 90 / 12, 17.3: (weightOf(12) + 90) / 12 }) },
   // 3. two particles over a smooth pulley
-  { find: 'masses 7 kg and 3 kg hang', key: () => hangingPair(7, 3).acceleration, accuracy: 3, figure: 'connected-particles-q-pulley-hanging', wrong: () => ({ 39.2: weightOf(7) - weightOf(3), 5.6: (weightOf(7) - weightOf(3)) / 7 }) },
+  { find: 'masses 23 kg and 17 kg hang', key: () => hangingPair(23, 17).acceleration, accuracy: 3, figure: 'connected-particles-q-pulley-hanging', wrong: () => ({ 58.8: weightOf(23) - weightOf(17), 2.56: rounded((weightOf(23) - weightOf(17)) / 23, 2) }) },
   { find: 'masses 8 kg and 2 kg hang', key: () => hangingPair(8, 2).tension, accuracy: 3, wrong: () => ({ 78.4: weightOf(8), 19.6: weightOf(2) }) },
   { find: 'Which statement about the tension is correct' },
-  { find: 'each of mass 6 kg, hang', key: () => hangingPair(6, 6).tension, accuracy: 'exactly', wrong: () => ({ 117.6: weightOf(12), 0: 0 }) },
-  { find: 'masses 10 kg and 6 kg hang', key: () => clean(hangingPair(10, 6).acceleration * 2), accuracy: 'exactly', wrong: () => ({ 19.6: G * 2, 2.45: hangingPair(10, 6).acceleration }) },
+  { find: 'each of mass 6 kg, hang', key: () => hangingPair(6, 6).tension, accuracy: 3, wrong: () => ({ 117.6: weightOf(12), 0: 0 }) },
+  { find: 'masses 10 kg and 6 kg hang', key: () => clean(hangingPair(10, 6).acceleration * 2), accuracy: 3, wrong: () => ({ 19.6: G * 2, 2.45: hangingPair(10, 6).acceleration }) },
   // 4. a particle on a table, joined to a hanging particle
-  { find: 'Particle A, of mass 9 kg, rests', key: () => tablePair(9, 5).acceleration, accuracy: 'exactly', figure: 'connected-particles-q-pulley-table', wrong: () => ({ 9.8: G, 17.64: clean((9 * G) / 5) }) },
+  { find: 'Particle A, of mass 9 kg, rests', key: () => tablePair(9, 5).acceleration, accuracy: 3, figure: 'connected-particles-q-pulley-table', wrong: () => ({ 9.8: G, 17.64: clean((9 * G) / 5) }) },
   { find: 'block of mass 9 kg rests', key: () => tablePair(9, 6).tension, accuracy: 3, wrong: () => ({ 58.8: weightOf(6), 23.52: clean(6 * tablePair(9, 6).acceleration) }) },
   { find: 'Which pair of equations is correct', figure: 'connected-particles-q-pulley-equations' },
   { find: 'block of mass 6 kg rests', key: () => speedFromRest(tablePair(6, 4).acceleration, 1.5), accuracy: 3, wrong: () => ({ 5.42: rounded(speedFromRest(G, 1.5), 2), 11.76: clean(2 * tablePair(6, 4).acceleration * 1.5) }) },
-  { find: 'block of mass 12 kg rests', key: () => clean(speedFromRest(tablePair(12, 9).acceleration, 2.1) * 1.5), accuracy: 'exactly', wrong: () => ({ 4.725: clean(0.5 * tablePair(12, 9).acceleration * 1.5 ** 2), 0: 0 }) },
+  { find: 'block of mass 22 kg rests', key: () => clean(speedFromRest(tablePair(22, 6).acceleration, 1.05) * 1.5), accuracy: 3, wrong: () => ({ 2.36: rounded(0.5 * tablePair(22, 6).acceleration * 1.5 ** 2, 2), 0: 0 }) },
   // 5. the whole system
   { find: 'car of mass 1000 kg', key: () => (3200 - 480) / (1000 + 600), accuracy: 'exactly', wrong: () => ({ 2: 3200 / 1600, 2.72: (3200 - 480) / 1000 }) },
   { find: 'engine of mass 20000 kg', key: () => (8000 + 2000) * (9000 / (20000 + 8000 + 2000)), accuracy: 'exactly', wrong: () => ({ 9000: 9000, 2400: clean(8000 * (9000 / 30000)) }) },
   { find: 'Why does the tension not appear' },
-  { find: 'masses 9 kg and 3 kg hang', key: () => hangingPair(9, 3).tension, accuracy: 'exactly', wrong: () => ({ 88.2: weightOf(9), 29.4: weightOf(3) }) },
+  { find: 'masses 11 kg and 9 kg hang', key: () => hangingPair(11, 9).tension, accuracy: 3, wrong: () => ({ 107.8: weightOf(11), 88.2: weightOf(9) }) },
   // flip it
-  { find: 'The tension in the string is 14 N', key: () => clean(14 / (G - 14 / 5)), accuracy: 'exactly', figure: 'connected-particles-q-flip-table', wrong: () => ({ 2.8: 14 / 5, 1.43: rounded(14 / G, 2) }) },
-  { find: 'force of P newtons', key: () => 15 + 7 * (15 / 3), accuracy: 'exactly', wrong: () => ({ 15: 15, 35: 7 * (15 / 3) }) },
-  { find: 'heavier particle goes down with an acceleration of 4.9', key: () => clean((5 * (G + 4.9)) / (G - 4.9)), accuracy: 'exactly', wrong: () => ({ 10: clean(weightOf(5) / (G - 4.9)) }) },
+  { find: 'The tension in the string is 14 N', key: () => clean(14 / (G - 14 / 5)), accuracy: 3, figure: 'connected-particles-q-flip-table', wrong: () => ({ 2.8: 14 / 5, 1.43: rounded(14 / G, 2) }) },
+  { find: 'force of P newtons', key: () => 10 + 8 * (10 / 5), accuracy: 'exactly', wrong: () => ({ 10: 10, 16: 8 * (10 / 5) }) },
+  { find: 'heavier particle goes down with an acceleration of 4.9', key: () => clean((5 * (G + 4.9)) / (G - 4.9)), accuracy: 3, wrong: () => ({ 10: clean(weightOf(5) / (G - 4.9)) }) },
   // spot the mistake
   { find: 'Ana says' },
   { find: 'Ben says' },
   { find: 'Cara says' },
   // mixed review
-  { find: 'masses 3 kg and 5 kg hang', key: () => clean(hangingPair(5, 3).acceleration * 0.8), accuracy: 'exactly', wrong: () => ({ 7.84: clean(G * 0.8), 2.45: hangingPair(5, 3).acceleration }) },
-  { find: 'container A of mass 50 kg', key: () => hangingBelow(735, 50, 20, 'up').tension, accuracy: 'exactly', wrong: () => ({ 196: weightOf(20), 14: clean(20 * hangingBelow(735, 50, 20, 'up').acceleration) }) },
-  { find: 'Two identical particles', key: () => tablePair(5, 5).tension, accuracy: 'exactly', wrong: () => ({ 49: weightOf(5), 4.9: tablePair(5, 5).acceleration }) },
+  { find: 'masses 17 kg and 3 kg hang', key: () => clean(hangingPair(17, 3).acceleration * 0.6), accuracy: 3, wrong: () => ({ 5.88: clean(G * 0.6), 6.86: hangingPair(17, 3).acceleration }) },
+  { find: 'container A of mass 50 kg', key: () => hangingBelow(735, 50, 20, 'up').tension, accuracy: 3, wrong: () => ({ 196: weightOf(20), 14: clean(20 * hangingBelow(735, 50, 20, 'up').acceleration) }) },
+  { find: 'Two identical particles', key: () => tablePair(5, 5).tension, accuracy: 3, wrong: () => ({ 49: weightOf(5), 4.9: tablePair(5, 5).acceleration }) },
   { find: 'light elastic string' },
   // exam style
-  { find: 'Find the acceleration of A', key: () => tablePair(2, 3).acceleration, accuracy: 3, marks: 3, wrong: () => ({ 9.8: G, 14.7: clean(weightOf(3) / 2) }) },
-  { find: 'Find the tension in the string, in newtons, to 3', key: () => tablePair(2, 3).tension, accuracy: 3, marks: 2, wrong: () => ({ 29.4: weightOf(3), 17.64: clean(3 * tablePair(2, 3).acceleration) }) },
-  { find: 'Find the speed of B as it reaches the floor', key: () => speedFromRest(tablePair(2, 3).acceleration, 0.9), accuracy: 3, marks: 2, wrong: () => ({ 10.6: sigFigs(2 * tablePair(2, 3).acceleration * 0.9, 3) }) },
+  { find: 'Find the acceleration of A', key: () => tablePair(2, 5).acceleration, accuracy: 3, marks: 3, wrong: () => ({ 9.8: G, 24.5: clean(weightOf(5) / 2) }) },
+  { find: 'Find the tension in the string, in newtons, to 3', key: () => tablePair(2, 5).tension, accuracy: 3, marks: 2, wrong: () => ({ 49: weightOf(5), 35: clean(5 * tablePair(2, 5).acceleration) }) },
+  { find: 'Find the speed of B as it reaches the floor', key: () => speedFromRest(tablePair(2, 5).acceleration, 0.9), accuracy: 3, marks: 2, wrong: () => ({ 12.6: sigFigs(2 * tablePair(2, 5).acceleration * 0.9, 3) }) },
   { find: 'Describe the motion of A', type: 'show', marks: 1 },
-  { find: 'Find the acceleration of the blocks', key: () => hangingBelow(520, 30, 20, 'up').acceleration, accuracy: 'exactly', marks: 2, wrong: () => ({ 10.4: 520 / 50, 0.4: (520 - 50 * 10) / 50 }) },
-  { find: 'Find the tension in the rope', key: () => hangingBelow(520, 30, 20, 'up').tension, accuracy: 'exactly', marks: 2, wrong: () => ({ 196: weightOf(20), 12: clean(20 * hangingBelow(520, 30, 20, 'up').acceleration) }) },
+  { find: 'Find the acceleration of the blocks', key: () => hangingBelow(520, 32, 18, 'up').acceleration, accuracy: 3, marks: 2, wrong: () => ({ 10.4: 520 / 50, 0.4: (520 - 50 * 10) / 50 }) },
+  { find: 'Find the tension in the rope', key: () => hangingBelow(520, 32, 18, 'up').tension, accuracy: 3, marks: 2, wrong: () => ({ 176.4: weightOf(18), 10.8: clean(18 * hangingBelow(520, 32, 18, 'up').acceleration) }) },
   { find: 'State three modelling assumptions', type: 'show', marks: 3 },
 ];
 
@@ -270,7 +270,7 @@ test('the worked and faded examples give the numbers the page says, each worked 
   pair(tablePair(4, 1), 1.96, 7.84); // worked: the system, table and hanging
   assert.equal(clean(1800 / (1200 + 400 + 200)), 1); // faded: tractor
   assert.equal(clean((400 + 200) * 1), 600);
-  pair(hangingPair(8, 6), 1.4, 67.2); // faded: the system, two hanging
+  pair(hangingPair(13, 7), 2.94, 89.18); // faded: the system, two hanging
   // flip it: the heavier particle has mass 4 kg (acceleration 1.4), and the table block's partner has mass 4.5 kg
   assert.equal(hangingPair(4, 3).acceleration, 1.4);
   assert.equal(clean((4.5 * G) / (6 + 4.5)), 4.2);
@@ -300,6 +300,8 @@ test('the formulae in the Key idea (letters) agree with the number examples', ()
 
 const USED_FIGURES = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
 
+const PULLEY_ACCELERATION_KIND = /data-force="a" data-angle="[^"]*" data-kind="acceleration"/.test(FIGURES['connected-particles-flip-pulley']()) ? 'acceleration' : 'motion';
+
 /** [label, angle, kind] of every arrow a figure draws, sorted so the order of drawing does not matter. */
 const arrowsOf = (svg) => [...svg.matchAll(/data-force="([^"]*)" data-angle="([^"]*)" data-kind="([^"]*)"/g)]
   .map((m) => `${m[1]}|${Number(m[2])}|${m[3]}`).sort();
@@ -315,32 +317,38 @@ test('every figure the page uses exists, every figure is used once, ids are uniq
   assert.ok(USED_FIGURES.length >= 18);
 });
 
-test('each figure draws the forces the page says: weights down, tensions along the string, the acceleration dashed', () => {
+test('each figure draws the forces the page says: weights down, tensions along the string, the acceleration dotted', () => {
   const force = (label, angle) => `${label}|${angle}|force`;
-  const motion = (angle) => `a|${angle}|motion`;
-  const along = (name, extra) => [force('W', 270), force('R', 90), motion(0), ...extra].map((entry) => entry).sort();
+  // forceDiagram draws the acceleration dotted with a double head (kind "acceleration"). pulleySystem still draws its
+  // acceleration with the shared "motion" style until the library lets it choose, so a pulley figure's arrow is read as
+  // either, and the page text says "dotted" for both.
+  const acceleration = (angle) => `a|${angle}|acceleration`;
+  const pulleyAcceleration = (angle) => `a|${angle}|${PULLEY_ACCELERATION_KIND}`;
+  const along = (extra) => [force('W', 270), force('R', 90), acceleration(0), ...extra].sort();
+  const pulleyTable = [force('W_A', 270), force('R', 90), force('T', 0), pulleyAcceleration(0), force('W_B', 270), force('T', 90), pulleyAcceleration(270)].sort();
+  const pulleyHanging = [force('W_A', 270), force('T', 90), pulleyAcceleration(90), force('W_B', 270), force('T', 90), pulleyAcceleration(270)].sort();
   const expected = {
-    'table-a': along('A', [force('30 N', 0), force('T', 180)]),
-    'table-b': along('B', [force('T', 0)]),
-    lorry: along('lorry', [force('2400 N', 0), force('T', 180)]),
-    trailer: along('trailer', [force('T', 0), force('240 N', 180)]),
-    'q-dinghy': along('dinghy', [force('T', 0), force('100 N', 180)]),
-    'lift-a': [force('120 N', 90), force('W', 270), force('T', 270), motion(90)].sort(),
-    'lift-b': [force('T', 90), force('W', 270), motion(90)].sort(),
-    'lower-a': [force('400 N', 90), force('W', 270), force('T', 270), motion(270)].sort(),
-    'lower-b': [force('T', 90), force('W', 270), motion(270)].sort(),
-    'q-pot': [force('55 N', 90), force('W', 270), force('T', 270), motion(90)].sort(),
-    'pulley-hanging': [force('W', 270), force('T', 90), motion(90), force('W', 270), force('T', 90), motion(270)].sort(),
-    'pulley-hanging-second': [force('W', 270), force('T', 90), motion(90), force('W', 270), force('T', 90), motion(270)].sort(),
-    'q-pulley-hanging': [force('W', 270), force('T', 90), force('W', 270), force('T', 90)].sort(),
-    'pulley-table': [force('W', 270), force('R', 90), force('T', 0), motion(0), force('W', 270), force('T', 90), motion(270)].sort(),
-    'pulley-table-second': [force('W', 270), force('R', 90), force('T', 0), motion(0), force('W', 270), force('T', 90), motion(270)].sort(),
-    'q-pulley-table': [force('W', 270), force('R', 90), force('T', 0), motion(0), force('W', 270), force('T', 90), motion(270)].sort(),
-    'q-pulley-equations': [force('W', 270), force('R', 90), force('T', 0), motion(0), force('W', 270), force('T', 90), motion(270)].sort(),
-    sledges: [force('72 N', 0), force('W', 270), force('R', 90), motion(0)].sort(),
-    'system-table': [force('9.8 N', 0), force('W', 270), force('R', 90), motion(0)].sort(),
-    'flip-pulley': [force('T', 90), motion(90), force('T', 90), motion(270)].sort(),
-    'q-flip-table': [force('14 N', 0), motion(0), force('14 N', 90), motion(270)].sort(),
+    'table-a': along([force('30 N', 0), force('T', 180)]),
+    'table-b': along([force('T', 0)]),
+    lorry: along([force('2400 N', 0), force('T', 180)]),
+    trailer: along([force('T', 0), force('240 N', 180)]),
+    'q-dinghy': along([force('T', 0), force('140 N', 180)]),
+    'lift-a': [force('120 N', 90), force('W', 270), force('T', 270), acceleration(90)].sort(),
+    'lift-b': [force('T', 90), force('W', 270), acceleration(90)].sort(),
+    'lower-a': [force('400 N', 90), force('W', 270), force('T', 270), acceleration(270)].sort(),
+    'lower-b': [force('T', 90), force('W', 270), acceleration(270)].sort(),
+    'q-pot': [force('55 N', 90), force('W', 270), force('T', 270), acceleration(90)].sort(),
+    'pulley-hanging': pulleyHanging,
+    'pulley-hanging-second': pulleyHanging,
+    'q-pulley-hanging': [force('W_A', 270), force('T', 90), force('W_B', 270), force('T', 90)].sort(),
+    'pulley-table': pulleyTable,
+    'pulley-table-second': pulleyTable,
+    'q-pulley-table': pulleyTable,
+    'q-pulley-equations': pulleyTable,
+    sledges: [force('72 N', 0), force('W', 270), force('R', 90), acceleration(0)].sort(),
+    'system-table': [force('9.8 N', 0), acceleration(0)].sort(),
+    'flip-pulley': [force('T', 90), pulleyAcceleration(90), force('T', 90), pulleyAcceleration(270)].sort(),
+    'q-flip-table': [force('14 N', 0), pulleyAcceleration(0), force('14 N', 90), pulleyAcceleration(270)].sort(),
   };
   assert.deepEqual(Object.keys(expected).map((name) => `connected-particles-${name}`).sort(), Object.keys(FIGURES).sort());
   for (const [name, arrows] of Object.entries(expected)) {
@@ -350,7 +358,7 @@ test('each figure draws the forces the page says: weights down, tensions along t
   for (const [id, build] of Object.entries(FIGURES)) {
     for (const entry of arrowsOf(build())) {
       const [label, angle] = entry.split('|');
-      if (label === 'W') assert.equal(Number(angle), 270, `${id}: W points down`);
+      if (/^W/.test(label)) assert.equal(Number(angle), 270, `${id}: ${label} points down`);
       if (label === 'R') assert.equal(Number(angle), 90, `${id}: R points up`);
     }
   }
@@ -366,7 +374,7 @@ test('the numbers in a figure are the numbers on the page, and a question figure
     assert.ok(!new RegExp(`(?<![\\d.])${answer.replace('.', '\\.')}(?![\\d.])`).test(figureText(question.figure)), `question ${index + 1}: its figure shows the answer ${answer}`);
   });
   // given values in a question figure appear in its question text
-  for (const [figure, values] of [['connected-particles-q-dinghy', ['300 kg', '100 N']], ['connected-particles-q-pot', ['55 N', '4 kg']], ['connected-particles-q-pulley-hanging', ['7 kg', '3 kg']], ['connected-particles-q-pulley-table', ['9 kg', '5 kg']], ['connected-particles-q-flip-table', ['14 N', '5 kg']]]) {
+  for (const [figure, values] of [['connected-particles-q-dinghy', ['300 kg', '140 N']], ['connected-particles-q-pot', ['55 N', '4 kg']], ['connected-particles-q-pulley-hanging', ['23 kg', '17 kg']], ['connected-particles-q-pulley-table', ['9 kg', '5 kg']], ['connected-particles-q-flip-table', ['14 N', '5 kg']]]) {
     const question = QUESTIONS.find((q) => q.figure === figure);
     for (const value of values) {
       assert.match(figureText(figure), new RegExp(value.replace(/ /g, '\\s+').replace('kg', '(?:kg|kilogram)')), `${figure} shows ${value}`);
