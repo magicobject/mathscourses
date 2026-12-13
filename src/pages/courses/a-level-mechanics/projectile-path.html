@@ -206,7 +206,7 @@
       <ol class="ladder"><li>The number {m:frac(g x^2, 2u^2)} is {m:frac(9.8*25^2, 2*19^2)}.</li><li>The target is 6 metres up, so {m:y=6}, not 0.</li></ol>
         <ul class="wrong">
           <li data-if="38.4">That is the smaller angle. The question asks for the larger one.</li>
-          <li data-if="68.7">That treats the target as on the ground, with {m:y=0}. The target is 6 metres above the launch point.</li>
+          <li data-if="68.6">That treats the target as on the ground, with {m:y=0}. The target is 6 metres above the launch point.</li>
         </ul>
       <div class="solution"><p>The number is {m:frac(6125, 722)=8.483}. {m:6=25k-8.483-8.483k^2} gives {m:8.483k^2-25k+14.483=0}. The discriminant is {m:625-4*8.483*14.483=133.5}, so {m:k=frac(25+-11.55, 16.966)}, which is 0.7924 or 2.155. The larger angle is {m:tan^(-1)(2.155)=65.1deg}.</p></div>
     </div>
@@ -227,7 +227,7 @@
         <li data-why="There are no launch angles only when the discriminant is negative. Here it is not.">None, because the target is out of reach</li>
       </ul>
       <ol class="ladder"><li>Work out the discriminant {m:b^2-4ac}.</li><li>What does 0 tell you about the two solutions?</li></ol>
-      <div class="solution"><p>{m:12^2-4*4*9=144-144=0}, so there is one repeated solution, {m:k=frac(12, 8)=1.5}. This target is just on the edge of what the ball can reach.</p></div>
+      <div class="solution"><p>{m:12^2-4*4*9=144-144=0}, so there is one repeated solution, {m:k=frac(12, 8)=1.5}. This target is exactly on the edge of what the ball can reach.</p></div>
     </div>
     <div class="q" data-answers="6.76" data-mode="value">
       <p class="qtext">An angle has {m:tan theta=2.4}. Find {m:frac(1, cos^2 theta)}, exactly. Type the number only.</p>
@@ -268,7 +268,7 @@
       <h3>Worked example: the greatest range</h3>
       <p>The greatest range of a ball hit at 24 metres per second from level ground. Find it, to 3 significant figures, and say at what angle it is reached.</p>
       <figure class="figure-lg">{fig:projectile-path-worked-greatest}<figcaption>The launch at the angle that gives the greatest range.</figcaption></figure>
-      <ol class="steps"><li>The range is largest when {m:2 sin theta cos theta} is largest, which is at {m:theta=45deg}, where it is {m:2*0.7071*0.7071=1}.</li><li>So the greatest range is {m:X=frac(u^2, g)=frac(24^2, 9.8)=frac(576, 9.8)=58.78}.</li></ol>
+      <ol class="steps"><li>The range is largest when {m:2 sin theta cos theta} is largest, which is at {m:theta=45deg}, where it is {m:2*0.7071*0.7071=1.00}.</li><li>So the greatest range is {m:X=frac(u^2, g)=frac(24^2, 9.8)=frac(576, 9.8)=58.78}.</li></ol>
       <p>The greatest range is 58.8 metres, reached at {m:45deg}.</p>
     </div>
     <div class="worked">
@@ -351,11 +351,11 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Hitting a target and clearing a wall</h2>
-    <p><b>An example first.</b> A wall is a target you can pass over. If the path goes through the top of the wall, the ball just clears it. If the path is higher than that at the wall, it clears it with room to spare. The path is a quadratic, so the same method as in section 2 finds the launch angles that take it exactly through the top of the wall. You can also fix the angle and find the speed, or fix the target and find where a ball thrown from a height lands.</p>
+    <p><b>An example first.</b> A wall is a target you can pass over. If the path goes exactly through the top of the wall, the ball <b>grazes</b> the wall: it passes with no room to spare. If the path is higher than that at the wall, it clears it with room to spare. The path is a quadratic, so the same method as in section 2 finds the launch angles that take it exactly through the top of the wall. You can also fix the angle and find the speed, or fix the target and find where a ball thrown from a height lands.</p>
     <div class="key">
       <p><b>Key idea:</b></p>
       <ul class="tick">
-        <li><b>Just clears a wall:</b> the path passes through the top of the wall, at {m:(x, y)}. Use the quadratic in {m:k} from section 2, with {m:y} equal to the height of the top of the wall above the launch point.</li>
+        <li><b>Grazes a wall:</b> the path passes through the top of the wall, at {m:(x, y)}. Use the quadratic in {m:k} from section 2, with {m:y} equal to the height of the top of the wall above the launch point.</li>
         <li><b>Which angles clear it:</b> the height of the path at the wall, {m:y=kx-frac(g x^2, 2u^2)(1+k^2)}, is a quadratic in {m:k} with a negative {m:k^2} term, so it is above the wall between the two solutions. Any launch angle <em>between</em> the two angles clears the wall.</li>
         <li><b>The speed for a given angle:</b> rearrange the path {m:y=x tan theta-frac(g x^2, 2u^2 cos^2 theta)} to {m:u^2=frac(g x^2, 2cos^2 theta(x tan theta-y))}.</li>
         <li><b>The landing point from a height:</b> put the landing level, {m:y=-h} below the launch point, into the path. It is a quadratic in {m:x}: solve it for the positive value of {m:x}.</li>
@@ -364,15 +364,15 @@
     </div>
     <div class="worked">
       <h3>Worked example: which angles clear a wall</h3>
-      <p>A ball is hit from level ground at 21 metres per second towards a wall 2.5 metres high, which stands 30 metres away. Find the angles at which the ball just clears the top of the wall, and say which angles clear it.</p>
-      <figure class="figure-lg">{fig:projectile-path-worked-wall}<figcaption>Two paths that just touch the top of the wall. The wall stands 30 metres across, and its top is the marked point.</figcaption></figure>
+      <p>A ball is hit from level ground at 21 metres per second towards a wall 2.5 metres high, which stands 30 metres away. Find the angles at which the ball grazes the top of the wall, and say which angles clear it.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-wall}<figcaption>Two paths that touch the top of the wall. The wall stands 30 metres across, and its top is the marked point.</figcaption></figure>
       <ol class="steps"><li>The number {m:frac(g x^2, 2u^2)=frac(9.8*30^2, 2*21^2)=frac(8820, 882)=10}.</li><li>At the top of the wall, {m:2.5=30k-10(1+k^2)}, so {m:10k^2-30k+12.5=0}. Divide by 2.5: {m:4k^2-12k+5=0}.</li><li>Factorise: {m:(2k-1)(2k-5)=0}, so {m:k=0.5} or {m:k=2.5}.</li><li>The angles are {m:tan^(-1)(0.5)=26.6deg} and {m:tan^(-1)(2.5)=68.2deg}.</li><li>The height of the path at the wall is {m:30k-10-10k^2}. It is above 2.5 between the two solutions. Test the middle, {m:k=1}: {m:30-10-10=10}, which is above 2.5.</li></ol>
-      <p>The ball just clears the wall at {m:26.6deg} and at {m:68.2deg}. Any launch angle between them clears it.</p>
+      <p>The ball grazes the wall at {m:26.6deg} and at {m:68.2deg}. Any launch angle between them clears it.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the speed for a given angle</h3>
-      <p>A ball is hit from level ground at {m:40deg} above the horizontal and just clears a wall 3 metres high, which stands 25 metres away. Find the launch speed, to 3 significant figures.</p>
-      <figure class="figure-lg">{fig:projectile-path-worked-speed}<figcaption>The path. The wall stands 25 metres across, and the ball passes just over its top.</figcaption></figure>
+      <p>A ball is hit from level ground at {m:40deg} above the horizontal and grazes the top of a wall 3 metres high, which stands 25 metres away. Find the launch speed, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-speed}<figcaption>The path. The wall stands 25 metres across, and the ball passes exactly through its top.</figcaption></figure>
       <ol class="steps"><li>The path through the top of the wall: {m:3=25 tan 40deg-frac(9.8*25^2, 2u^2 cos^2 40deg)}.</li><li>Rearrange: {m:frac(9.8*25^2, 2u^2 cos^2 40deg)=25 tan 40deg-3=20.98-3=17.98}.</li><li>So {m:u^2=frac(9.8*625, 2 cos^2 40deg*17.98)=frac(6125, 1.1736*17.98)=frac(6125, 21.10)=290.3}.</li><li>{m:u=sqrt(290.3)=17.04}.</li></ol>
       <p>The launch speed is 17.0 metres per second.</p>
     </div>
@@ -385,10 +385,10 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A ball is hit from level ground at {m:35deg} above the horizontal and just clears a wall 1.8 metres high, which stands 20 metres away. Find the launch speed, to 3 significant figures.</p>
+      <p>A ball is hit from level ground at {m:35deg} above the horizontal and grazes the top of a wall 1.8 metres high, which stands 20 metres away. Find the launch speed, to 3 significant figures.</p>
       <figure class="figure-lg">{fig:projectile-path-faded-wall}<figcaption>Where the top of the wall is. The straight line is only a guide, not the path.</figcaption></figure>
       <ol class="steps"><li>{m:x tan 35deg-1.8=20*0.7002-1.8=}<span class="blank" data-answers="12.2">___</span>.</li><li>{m:u^2=frac(9.8*20^2, 2 cos^2 35deg*12.2)=frac(3920, 1.342*12.2)=}<span class="blank" data-answers="239">___</span>.</li><li>The launch speed is {m:u=}<span class="blank" data-answers="15.5">___</span> metres per second.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:20*0.7002-1.8=14.00-1.8=12.2}. {m:frac(3920, 1.342*12.2)=frac(3920, 16.37)=239}. {m:u=sqrt(239.3)=15.5} metres per second to 3 significant figures.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:20*0.7002-1.8=14.00-1.8=12.2}. {m:frac(3920, 1.342*12.2)=frac(3920, 16.37)=239.4}. {m:u=sqrt(239.4)=15.5} metres per second to 3 significant figures.</p></details>
     </div>
   </div>
 </section>
@@ -396,7 +396,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: hitting a target and clearing a wall</h2>
     <div class="q" data-answers="18.1" data-mode="value">
-      <p class="qtext">A ball is hit from level ground at 28 metres per second towards a wall 2 metres high, which stands 40 metres away. Find the smaller launch angle at which the ball just clears the top of the wall, in degrees above the horizontal, to 3 significant figures. Type the number only.</p>
+      <p class="qtext">A ball is hit from level ground at 28 metres per second towards a wall 2 metres high, which stands 40 metres away. Find the smaller launch angle at which the ball grazes the top of the wall, in degrees above the horizontal, to 3 significant figures. Type the number only.</p>
       <figure class="qfig-lg">{fig:projectile-path-question-wall}</figure>
       <ol class="ladder"><li>Find {m:frac(g x^2, 2u^2)}, then solve {m:2=40k-(that number)(1+k^2)}.</li><li>Take the smaller {m:k} and use the inverse tangent.</li></ol>
         <ul class="wrong">
@@ -406,7 +406,7 @@
       <div class="solution"><p>The number is {m:frac(9.8*1600, 2*784)=10}. {m:2=40k-10-10k^2} gives {m:10k^2-40k+12=0}, so {m:5k^2-20k+6=0}. {m:k=frac(20+-sqrt(400-120), 10)=frac(20+-16.73, 10)}, which is 0.3267 or 3.673. The smaller angle is {m:tan^(-1)(0.3267)=18.1deg}.</p></div>
     </div>
     <div class="q" data-answers="15.9" data-mode="value">
-      <p class="qtext">A ball is hit from level ground at {m:30deg} above the horizontal and just clears a wall 2 metres high, which stands 18 metres away. Find the launch speed, in metres per second, to 3 significant figures. Type the number only.</p>
+      <p class="qtext">A ball is hit from level ground at {m:30deg} above the horizontal and grazes the top of a wall 2 metres high, which stands 18 metres away. Find the launch speed, in metres per second, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Use {m:u^2=frac(g x^2, 2cos^2 theta(x tan theta-y))}.</li><li>{m:cos^2 30deg=0.75}.</li></ol>
         <ul class="wrong">
           <li data-if="13.8">You left out the {m:cos^2 theta}. It is in the denominator of the formula, {m:2cos^2 theta}.</li>
@@ -424,7 +424,7 @@
       <div class="solution"><p>The path is {m:y=0.4663x-0.02330x^2}. Put in {m:y=-12}: {m:0.02330x^2-0.4663x-12=0}. {m:x=frac(0.4663+sqrt(0.2174+1.118), 0.0466)=frac(0.4663+1.1556, 0.0466)=34.8}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Two launch angles, {m:24deg} and {m:70deg}, both make a ball just touch the top of a wall at the same launch speed. Which other angle, at that speed, clears the wall?</p>
+      <p class="qtext">Two launch angles, {m:24deg} and {m:70deg}, both make a ball graze the top of a wall at the same launch speed. Which other angle, at that speed, clears the wall?</p>
       <ul class="options">
         <li data-correct>{m:45deg}, because it is between the two angles</li>
         <li data-why="At the wall the path is lower than the top of the wall for an angle below 24 degrees. The height at the wall is above the wall only between the two angles.">{m:15deg}, because a flatter launch is lower and so is safer</li>
@@ -505,7 +505,7 @@
     <p>Every result on this page is a model of real motion. A model leaves things out, and it is only as good as what it leaves out. These are the assumptions made here, and what changes when they fail.</p>
     <figure class="figure-lg">{fig:projectile-path-model-weight}<figcaption>The model: only the weight acts on the ball. The dashed arrow is its velocity, which is not a force.</figcaption></figure>
     <ul class="tick">
-      <li><b>The object is a particle.</b> A particle is an object that we treat as a single point, so it has a position but no size, shape or spin. A real ball has a size, so a real ball that the model says just clears a wall would touch it. This is why a real clearance needs a margin.</li>
+      <li><b>The object is a particle.</b> A particle is an object that we treat as a single point, so it has a position but no size, shape or spin. A real ball has a size, so a real ball that the model says grazes a wall would hit it. This is why a real clearance needs a margin.</li>
       <li><b>Only gravity acts.</b> Air resistance and wind are ignored. A real ball is slowed by air resistance, as in the next figure, so it does not reach as far or as high as the equation of the path says.</li>
       <li><b>The acceleration is constant: {m:g=9.8} downwards.</b> The equation of the path depends on this. Over the height of a normal throw it is a very good model, but it is not exact for a flight that climbs very high.</li>
       <li><b>A target or a wall is a point or a line.</b> The model gives where the path is, and it does not stop the ball. A wall is a thin vertical line, not a thick one, and a target is a point.</li>
@@ -576,7 +576,7 @@
       <div class="solution"><p>{m:0=x(1.2-0.015x)} gives {m:X=frac(1.2, 0.015)=80}. Then {m:H=frac(1.2*80, 4)=24}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The model says a ball just clears a wall, with no room to spare. Which assumption of the model best explains why a real ball would hit the wall?</p>
+      <p class="qtext">The model says a ball grazes a wall, with no room to spare. Which assumption of the model best explains why a real ball would hit the wall?</p>
       <ul class="options">
         <li data-correct>The ball is modelled as a particle, but a real ball has a size</li>
         <li data-why="The ground being level does not change the height of the path at the wall.">The ground is modelled as level</li>
@@ -586,7 +586,7 @@
       <div class="solution"><p>The path is the path of one point, the centre. A real ball has a size, and its edge reaches the wall before the centre does.</p></div>
     </div>
     <div class="q" data-answers="23.2" data-mode="value">
-      <p class="qtext">A stone is thrown from level ground at {m:25deg} above the horizontal, and just reaches the edge of a ledge that is 30 metres across and 4 metres above the launch point. Find its launch speed, in metres per second, to 3 significant figures. Type the number only.</p>
+      <p class="qtext">A stone is thrown from level ground at {m:25deg} above the horizontal, and reaches exactly the edge of a ledge that is 30 metres across and 4 metres above the launch point. Find its launch speed, in metres per second, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Use {m:u^2=frac(g x^2, 2cos^2 theta(x tan theta-y))}.</li><li>The ledge is 4 metres up, so {m:y=4}.</li></ol>
         <ul class="wrong">
           <li data-if="19.6">That treats the ledge as on the ground, with {m:y=0}. The ledge is 4 metres above the launch point, so the stone has to go faster.</li>
@@ -601,7 +601,7 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give any answer that uses {m:g} to 3 significant figures, unless the question says otherwise.</p>
     <h3>Question 1 (10 marks)</h3>
-    <p>A golf ball is hit from a point O on level ground with a speed of 35 metres per second, at an angle {m:theta} above the horizontal. The ball just passes over the top of a tree that is 10 metres high and stands 50 metres from O, measured along the ground. The ball is modelled as a particle moving freely under gravity.</p>
+    <p>A golf ball is hit from a point O on level ground with a speed of 35 metres per second, at an angle {m:theta} above the horizontal. The ball passes exactly through the top of a tree that is 10 metres high and stands 50 metres from O, measured along the ground. The ball is modelled as a particle moving freely under gravity.</p>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] Show that {m:k=tan theta} satisfies {m:k^2-5k+2=0}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Write the path as {m:y=kx-frac(g x^2, 2u^2)(1+k^2)}.</li><li>Put in {m:u=35}, {m:x=50} and {m:y=10}, then collect the terms.</li></ol>
@@ -639,7 +639,7 @@
           <li data-if="59.6">That is the greatest height for the larger angle, {m:77.6deg}. The question asks for the smaller angle.</li>
         </ul>
       <div class="solution">
-        <p>{m:H=frac(35^2*sin^2 23.67deg, 2*9.8)=frac(1225*0.1613, 19.6)=10.08}. The ball goes just over 10 metres high, which is a little above the height of the tree.</p>
+        <p>{m:H=frac(35^2*sin^2 23.67deg, 2*9.8)=frac(1225*0.1613, 19.6)=10.08}. The ball goes a little over 10 metres high, which is a little above the height of the tree.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:frac(u^2 sin^2 theta, 2g)} with {m:theta=23.7deg}</li><li><b>A1</b> for 10.1</li></ul>
       </div>
     </div>

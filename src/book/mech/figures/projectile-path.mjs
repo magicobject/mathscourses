@@ -177,14 +177,14 @@ export const FIGURES = {
   'projectile-path-worked-wall': () => pathGraph({
     id: 'projectile-path-worked-wall', speed: 21, tangents: [0.5, 2.5], names: ['flat', 'steep'],
     x: [0, 50, 10], y: [0, 20, 5], marks: [{ t: 30, y: 2.5, label: 'top of wall', dx: 14, dy: -16 }],
-    title: 'Two paths at 21 metres per second that just touch the top of a wall 30 metres away',
+    title: 'Two paths at 21 metres per second that touch the top of a wall 30 metres away',
     desc: 'Height y in metres against distance across x in metres, not drawn at equal scales. Two curves leave the launch point at the origin and both pass through the marked point, the top of a wall that stands 30 metres across with its top 2.5 metres up. The solid curve is flat and the dashed curve is steep. The wall itself is not drawn.',
   }),
   'projectile-path-worked-speed': () => flight({
     id: 'projectile-path-worked-speed', speed: speedToClear(40, 25, 3), angle: 40,
     labels: { speed: 'u', angle: `40${DEGREE}`, range: 'x' },
-    title: 'A ball launched at 40 degrees that just clears a wall',
-    desc: 'The path of a ball launched from level ground at an angle of 40 degrees above the horizontal, drawn to scale, with the launch speed u unknown. The launch velocity is a long arrow with the 40 degree angle marked. The ball just clears the top of a wall 25 metres across and 3 metres high; the wall itself is not drawn. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
+    title: 'A ball launched at 40 degrees that grazes a wall',
+    desc: 'The path of a ball launched from level ground at an angle of 40 degrees above the horizontal, drawn to scale, with the launch speed u unknown. The launch velocity is a long arrow with the 40 degree angle marked. The ball passes exactly through the top of a wall 25 metres across and 3 metres high; the wall itself is not drawn. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
   }),
   'projectile-path-worked-cliff': () => flight({
     id: 'projectile-path-worked-cliff', speed: 12, angle: 30, height: 20,
