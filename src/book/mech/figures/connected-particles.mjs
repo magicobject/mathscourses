@@ -101,7 +101,7 @@ export const FIGURES = {
     desc: 'A block labelled bucket, 4 kg. A force of 55 newtons points up from the block, the pull of the rope. Two arrows point down from the block, side by side: a weight arrow W and an arrow labelled T, the pull of the string to the pot. A dashed arrow labelled a points up.',
     bodyLabel: 'bucket, 4 kg',
     spread: true,
-    forces: [force('55 N', UP, 1.2), force('W', DOWN, 1.0), unknown('T', DOWN), acceleration(UP)],
+    forces: [force('55 N', UP, 1.2), force('W', DOWN, 0.86), unknown('T', DOWN), acceleration(UP)],
   }),
 
   // ---- lesson 3: both particles hang over a smooth pulley ----
@@ -142,39 +142,35 @@ export const FIGURES = {
   // ---- lesson 4: one particle on a smooth table, one hanging ----
   'connected-particles-pulley-table': () => pulleySystem({
     variant: 'table',
-    proportional: true,
-    onTable: { label: 'A, 4 kg', forces: [{ label: 'W', direction: 'down', value: 39.2 }, { label: 'R', direction: 'up', value: 39.2 }, { label: 'T', direction: 'right', unknown: true }], acceleration: { label: 'a', direction: 'right' } },
-    hanging: { label: 'B, 3 kg', forces: [{ label: 'W', direction: 'down', value: 29.4 }, { label: 'T', direction: 'up', unknown: true }], acceleration: { label: 'a', direction: 'down' } },
+    onTable: { label: 'A, 4 kg', forces: [{ label: 'W', direction: 'down', length: 0.88 }, { label: 'R', direction: 'up', length: 0.88 }, { label: 'T', direction: 'right', unknown: true }], acceleration: { label: 'a', direction: 'right' } },
+    hanging: { label: 'B, 3 kg', forces: [{ label: 'W', direction: 'down', length: 0.66 }, { label: 'T', direction: 'up', unknown: true }], acceleration: { label: 'a', direction: 'down' } },
     id: 'connected-particles-pulley-table',
     title: 'A 4 kilogram particle on a smooth table joined to a 3 kilogram particle hanging over the edge',
     desc: 'A table with a pulley at its edge and a string over the pulley. Particle A, 4 kilograms, rests on the table with a weight arrow W down, a normal reaction R up and an arrow labelled T to the right along the string. Particle B, 3 kilograms, hangs over the edge with a weight arrow W down, shorter than the weight of A, and an arrow labelled T up. Dashed arrows labelled a show A moving to the right and B moving down.',
   }),
   'connected-particles-pulley-table-second': () => pulleySystem({
     variant: 'table',
-    proportional: true,
-    onTable: { label: 'A, 6 kg', forces: [{ label: 'W', direction: 'down', value: 58.8 }, { label: 'R', direction: 'up', value: 58.8 }, { label: 'T', direction: 'right', unknown: true }], acceleration: { label: 'a', direction: 'right' } },
-    hanging: { label: 'B, 8 kg', forces: [{ label: 'W', direction: 'down', value: 78.4 }, { label: 'T', direction: 'up', unknown: true }], acceleration: { label: 'a', direction: 'down' } },
+    onTable: { label: 'A, 6 kg', forces: [{ label: 'W', direction: 'down', length: 0.5 }, { label: 'R', direction: 'up', length: 0.5 }, { label: 'T', direction: 'right', unknown: true }], acceleration: { label: 'a', direction: 'right' } },
+    hanging: { label: 'B, 8 kg', forces: [{ label: 'W', direction: 'down', length: 0.66 }, { label: 'T', direction: 'up', unknown: true }], acceleration: { label: 'a', direction: 'down' } },
     id: 'connected-particles-pulley-table-second',
     title: 'A 6 kilogram particle on a smooth table joined to an 8 kilogram particle hanging over the edge',
     desc: 'A table with a pulley at its edge and a string over the pulley. Particle A, 6 kilograms, rests on the table with a weight arrow W down, a normal reaction R up and an arrow labelled T to the right along the string. Particle B, 8 kilograms, hangs over the edge with a weight arrow W down, longer than the weight of A, and an arrow labelled T up. Dashed arrows labelled a show A moving to the right and B moving down.',
   }),
   'connected-particles-q-pulley-table': () => pulleySystem({
     variant: 'table',
-    proportional: true,
-    onTable: { label: 'A, 9 kg', forces: [{ label: 'W', direction: 'down', value: 88.2 }, { label: 'R', direction: 'up', value: 88.2 }, { label: 'T', direction: 'right', unknown: true }], acceleration: { label: 'a', direction: 'right' } },
-    hanging: { label: 'B, 5 kg', forces: [{ label: 'W', direction: 'down', value: 49 }, { label: 'T', direction: 'up', unknown: true }], acceleration: { label: 'a', direction: 'down' } },
+    onTable: { label: 'A, 9 kg', forces: [{ label: 'W', direction: 'down', length: 1.19 }, { label: 'R', direction: 'up', length: 1.19 }, { label: 'T', direction: 'right', unknown: true }], acceleration: { label: 'a', direction: 'right' } },
+    hanging: { label: 'B, 5 kg', forces: [{ label: 'W', direction: 'down', length: 0.66 }, { label: 'T', direction: 'up', unknown: true }], acceleration: { label: 'a', direction: 'down' } },
     id: 'connected-particles-q-pulley-table',
     title: 'A 9 kilogram particle on a smooth table joined to a 5 kilogram particle hanging over the edge',
     desc: 'A table with a pulley at its edge and a string over the pulley. Particle A, 9 kilograms, rests on the table with a weight arrow W down, a normal reaction R up and an arrow labelled T to the right along the string. Particle B, 5 kilograms, hangs over the edge with a weight arrow W down, shorter than the weight of A, and an arrow labelled T up. Dashed arrows labelled a show A moving to the right and B moving down.',
   }),
   'connected-particles-q-pulley-equations': () => pulleySystem({
     variant: 'table',
-    proportional: true,
-    onTable: { label: 'A, 3 kg', forces: [{ label: 'W', direction: 'down', value: 29.4 }, { label: 'R', direction: 'up', value: 29.4 }, { label: 'T', direction: 'right', unknown: true }], acceleration: { label: 'a', direction: 'right' } },
-    hanging: { label: 'B, 6 kg', forces: [{ label: 'W', direction: 'down', value: 58.8 }, { label: 'T', direction: 'up', unknown: true }], acceleration: { label: 'a', direction: 'down' } },
+    onTable: { label: 'A, 5 kg', forces: [{ label: 'W', direction: 'down', length: 0.55 }, { label: 'R', direction: 'up', length: 0.55 }, { label: 'T', direction: 'right', unknown: true }], acceleration: { label: 'a', direction: 'right' } },
+    hanging: { label: 'B, 6 kg', forces: [{ label: 'W', direction: 'down', length: 0.66 }, { label: 'T', direction: 'up', unknown: true }], acceleration: { label: 'a', direction: 'down' } },
     id: 'connected-particles-q-pulley-equations',
-    title: 'A 3 kilogram particle on a smooth table joined to a 6 kilogram particle hanging over the edge',
-    desc: 'A table with a pulley at its edge and a string over the pulley. Particle A, 3 kilograms, rests on the table with a weight arrow W down, a normal reaction R up and an arrow labelled T to the right along the string. Particle B, 6 kilograms, hangs over the edge with a weight arrow W down, longer than the weight of A, and an arrow labelled T up. Dashed arrows labelled a show A moving to the right and B moving down.',
+    title: 'A 5 kilogram particle on a smooth table joined to a 6 kilogram particle hanging over the edge',
+    desc: 'A table with a pulley at its edge and a string over the pulley. Particle A, 5 kilograms, rests on the table with a weight arrow W down, a normal reaction R up and an arrow labelled T to the right along the string. Particle B, 6 kilograms, hangs over the edge with a weight arrow W down, longer than the weight of A, and an arrow labelled T up. Dashed arrows labelled a show A moving to the right and B moving down.',
   }),
 
   // ---- lesson 5: the whole system ----
