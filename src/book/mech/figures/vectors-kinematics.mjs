@@ -70,7 +70,8 @@ export function xyFigure({ x, y, path = null, points = [], vectors = [], guides 
   if (!title?.trim() || !desc?.trim()) throw new Error(`xyFigure "${id}": give a title and a desc`);
   const [bottom, plotWidth] = [key ? 104 : 56, WIDTH - LEFT - RIGHT];
   const height = TOP + bottom + plotWidth * shape;
-  const p = plane({ xmin, xmax, ymin, ymax, xstep, ystep, width: WIDTH, height, left: LEFT, right: RIGHT, top: TOP, bottom, xlabel: 'x (m)', ylabel: 'y (m)' });
+  const p = plane({ xmin, xmax, ymin, ymax, xstep, ystep, width: WIDTH, height, left: LEFT, right: RIGHT, top: TOP, bottom, xlabel: 'x (m)', ylabel: '' });
+  p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(p.X(Math.min(Math.max(0, xmin), xmax)) + 14)}" y="${fmt(p.Y(ymax) + 4)}" text-anchor="start">y (m)</text>`);
   for (const [x1, y1, x2, y2] of guides) p.line(x1, y1, x2, y2, { cls: 'guide', clip: false });
   if (path) {
     const { fx, fy, from, to } = path;
@@ -160,7 +161,7 @@ export const FIGURES = {
   }),
   'vectors-kinematics-faded-start': xy({
     id: 'vectors-kinematics-faded-start', x: [-6, 8, 2], y: [-2, 12, 2], points: [{ x: -3, y: 4, label: 't = 0', dx: -12, dy: -14, anchor: 'end' }],
-    vectors: [{ at: [-3, 4], by: [2, 5], kind: 'velocity', label: 'v', labelAt: { dx: -6, dy: -4 } }], key: true,
+    vectors: [{ at: [-3, 4], by: [2, 5], kind: 'velocity', label: 'v', labelAt: { dx: -34, dy: 130, anchor: 'end' } }], key: true,
     title: 'A particle at the point 3 to the left of the y-axis and 4 up, moving up and to the right',
     desc: 'A graph of y against x with equal scales. A dot at the point where x is minus 3 and y is 4 is labelled t = 0. A dashed arrow from the dot points steeply up and to the right. It is labelled v.',
   }),
@@ -235,7 +236,7 @@ export const FIGURES = {
   }),
   'vectors-kinematics-worked-acceleration': componentGraph({
     id: 'vectors-kinematics-worked-acceleration', kind: 'acceleration-time', first: { label: 'i part', points: [[0, 0], [2, 12]] }, second: { label: 'j part', points: [[0, -4], [2, -4]] },
-    x: [0, 3, 1], y: [-6, 14, 2], yName: 'a', yUnit: 'm s^-2',
+    x: [0, 3, 1], y: [-8, 16, 4], yName: 'a', yUnit: 'm s^-2',
     title: 'The two parts of a particle’s acceleration against time: the i part grows steadily from zero and the j part stays the same, below the axis',
     desc: 'A graph with time in seconds across and the parts of the acceleration in metres per second squared up. A solid line labelled i part starts at 0 and rises. A dashed horizontal line labelled j part stays at minus 4.',
   }),
@@ -276,8 +277,8 @@ export const FIGURES = {
     desc: 'A block labelled 4 kg. A solid arrow labelled F sub 1 points to the right and slightly down. A longer solid arrow labelled F sub 2 points steeply up and to the right.',
   }),
   'vectors-kinematics-worked-force-path': xy({
-    id: 'vectors-kinematics-worked-force-path', x: [0, 36, 4], y: [-8, 4, 2], path: { ...PATHS.forceWorked, from: 0, to: 2.5 },
-    points: [{ x: 16, y: -4, label: 't = 2', dx: -12, dy: -14, anchor: 'end' }],
+    id: 'vectors-kinematics-worked-force-path', x: [0, 36, 4], y: [-8, 4, 4], path: { ...PATHS.forceWorked, from: 0, to: 2.5 },
+    points: [{ x: 16, y: -4, label: 't = 2', dx: 0, dy: 34, anchor: 'middle' }],
     title: 'The path of a particle that dips below the x-axis and then moves faster and faster to the right, with its position at 2 seconds marked',
     desc: 'A graph of y against x, in metres, with equal scales. A curve starts at the origin, dips just below the x-axis and then runs to the right, getting steeper. A dot on the curve is labelled t = 2.',
   }),
@@ -306,9 +307,9 @@ export const FIGURES = {
   }),
   'vectors-kinematics-faded-curve': xy({
     id: 'vectors-kinematics-faded-curve', x: [0, 10, 2], y: [0, 12, 2], path: { ...PATHS.parabolaFaded, from: 0, to: 2 },
-    points: [{ x: 1, y: 0, label: 't = 0', dx: 12, dy: 24 }],
+    points: [{ x: 1, y: 0 }],
     title: 'The path of a particle that starts on the x-axis and curves steeply upwards to the right',
-    desc: 'A graph of y against x, in metres, with equal scales. A curve starts at a point on the x-axis and rises to the right, getting steeper. A dot at its start is labelled t = 0.',
+    desc: 'A graph of y against x, in metres, with equal scales. A curve starts at a point on the x-axis and rises to the right, getting steeper. A dot marks its start.',
   }),
   'vectors-kinematics-question-curve': xy({
     id: 'vectors-kinematics-question-curve', x: [0, 16, 2], y: [-6, 12, 2], path: { fx: (t) => t + 3, fy: (t) => t * t - 5, from: 0, to: 4 },
