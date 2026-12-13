@@ -55,18 +55,18 @@ const CASES = [
   { find: 'girl has a mass of 40', key: 40 * G, slips: [400, 40 / G] },
   { find: 'bag of sugar', key: 0.6 * G, slips: [600 * G, 0.6] },
   { find: 'weight of 196', key: 196 / G, slips: [196 * G] },
-  { find: 'mass of 1.2 tonnes', key: 1200 * G, slips: [1.2 * G] },
-  { find: 'uniform rod AB has a length of 5', key: 5 / 2, slips: [5, 10] },
-  { find: 'rock of mass 6 kg', key: 9.6 / 6, slips: [9.6 * 6, 6 / 9.6] },
+  { find: 'mass of 1.5 tonnes', key: 1500 * G, slips: [1.5 * G] },
+  { find: 'uniform rod XY has a length of 5', key: 5 / 2, slips: [5, 10] },
+  { find: 'rock of mass 6 kilograms', key: 9.6 / 6, slips: [9.6 * 6, 6 / 9.6] },
   { find: 'skier has a mass of 65', key: 65 * G, slips: [650, 65 / G] },
   { find: 'steady 45 km', key: (45 / 3.6) * 20, slips: [45 * 20, 45 / 3.6 / 20] },
   { find: 'mass of 620 grams', key: 0.62 * G, figures: 3, slips: [620 * G, 0.62 * G] },
-  { find: 'from rest to 54', key: 54 / 3.6 / 7.5, slips: [54 / 7.5, 54 / 3.6] },
-  { find: 'Write the mass of the van in kilograms', key: 1.8 * 1000, slips: [1.8 / 1000] },
-  { find: 'Write the speed of the van', key: 90 / 3.6, slips: [90 * 3.6] },
-  { find: 'Find the weight of the van', key: 1800 * G, figures: 3, slips: [1.8 * G, 1800 * G] },
-  { find: 'Find the weight of B', key: 4 * G, slips: [40, 4 / G] },
-  { find: 'weight of the parachutist', key: 70 * G, slips: [700, 70 / G] },
+  { find: 'from rest to 117', key: 117 / 3.6 / 5, slips: [117 / 5, 117 / 3.6] },
+  { find: 'Write the mass of the van in kilograms', key: 2.6 * 1000, slips: [2.6 / 1000] },
+  { find: 'Write the speed of the van', key: 126 / 3.6, slips: [126 * 3.6] },
+  { find: 'Find the weight of the van', key: 2600 * G, figures: 3, slips: [2.6 * G, 2600 * G] },
+  { find: 'Find the weight of C', key: 4 * G, slips: [40, 4 / G] },
+  { find: 'Find the weight of the crate', key: 70 * G, slips: [700, 70 / G] },
 ];
 
 const numericQuestions = questions.filter((q) => q.answers !== undefined && /^-?\d+(?:\.\d+)?$/.test(q.answers.split(';')[0].trim()));
@@ -111,9 +111,9 @@ test('the typed algebra answer, and the faded blanks, are worked out again', () 
     String(75 / 100), String(1800 / 1000), String(3 * 60), // lesson 1: the rod
     String(21 - 6), String(15 / 5), // lesson 2: the scooter
     String(99 * 1000), String(99000 / 3600), // lesson 3: the car
-    clean(14 * G), // lesson 4: the suitcase
-    'weight;W', 'air resistance;the air', // lesson 5: the stone
-    'm;metres', // the flip: d = vt
+    String(Math.round(14 * G)), // lesson 4: the suitcase, to 3 significant figures
+    'weight;W', 'size;shape', // lesson 5: the stone
+    String(-2 + 1), // the flip: v = at, the powers of s
   ]);
 });
 
@@ -153,7 +153,7 @@ const IDS = Object.keys(FIGURES);
 const FORCES = {
   'units-modelling-block-on-table': ['W', 'R'],
   'units-modelling-ball-in-flight': ['W', 'v'],
-  'units-modelling-light-string': ['T', 'W', 'a'],
+  'units-modelling-light-string': ['T', 'W_A', 'W_B', 'a'],
   'units-modelling-smooth-slope': ['W', 'R'],
   'units-modelling-rough-slope': ['W', 'R', 'F'],
   'units-modelling-uniform-beam': [],
@@ -190,4 +190,11 @@ test('the slope figures differ only by the friction arrow, at the same angle', (
   assert.match(rough, /data-angle="30"/);
   assert.equal((rough.match(/data-force="F"/g) ?? []).length, 1);
   assert.equal((smooth.match(/data-force="F"/g) ?? []).length, 0);
+});
+
+test('a key with more than 3 significant figures is only asked for with its accuracy stated (g = 9.8 is only good to 2 or 3)', () => {
+  for (const q of numericQuestions) {
+    const digits = q.answers.split(';')[0].replace(/^-?0*\.?0*/, '').replace('.', '').replace(/0+$/, '');
+    if (digits.length > 3) assert.ok(/significant figures|exact/.test(q.text), q.text.slice(0, 60));
+  }
 });

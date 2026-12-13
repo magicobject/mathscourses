@@ -109,7 +109,7 @@ test.describe('the figures are drawn', () => {
     const figures: Record<string, string[]> = {
       'units-modelling-block-on-table': ['W', 'R'],
       'units-modelling-ball-in-flight': ['W', 'v'],
-      'units-modelling-light-string': ['T', 'W', 'a'],
+      'units-modelling-light-string': ['T', 'W_A', 'W_B', 'a'],
       'units-modelling-smooth-slope': ['W', 'R'],
       'units-modelling-rough-slope': ['W', 'R', 'F'],
       'units-modelling-uniform-beam': [],

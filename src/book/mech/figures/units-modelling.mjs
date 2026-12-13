@@ -10,7 +10,7 @@ export const FIGURES = {
     bodyLabel: '5 kg',
     forces: [{ label: 'W', angle: 270 }, { label: 'R', angle: 90 }],
     id: 'units-modelling-block-on-table',
-    title: 'A 5 kilogram block at rest on a table, with its weight and the table’s push on it',
+    title: 'A 5 kilogram block at rest on a table, with its weight and the table\u2019s push on it',
     desc: 'A rectangle labelled 5 kg. An arrow labelled W points straight down from the block, and an arrow labelled R points straight up from the block.',
   }),
 
@@ -27,13 +27,13 @@ export const FIGURES = {
   // ---- lesson 5: two particles on a light inextensible string over a smooth pulley ----
   'units-modelling-light-string': () => pulleySystem({
     variant: 'hanging',
-    left: { label: 'A', forces: [{ label: 'T', direction: 'up' }, { label: 'W', direction: 'down' }], acceleration: { label: 'a', direction: 'up' } },
-    right: { label: 'B', forces: [{ label: 'T', direction: 'up' }, { label: 'W', direction: 'down' }], acceleration: { label: 'a', direction: 'down' } },
+    left: { label: 'A', forces: [{ label: 'T', direction: 'up' }, { label: 'W_A', direction: 'down' }], acceleration: { label: 'a', direction: 'up' } },
+    right: { label: 'B', forces: [{ label: 'T', direction: 'up' }, { label: 'W_B', direction: 'down' }], acceleration: { label: 'a', direction: 'down' } },
     leftDrop: 0.3,
     rightDrop: 0.7,
     id: 'units-modelling-light-string',
     title: 'Two particles joined by a light inextensible string over a smooth pulley',
-    desc: 'A pulley fixed to a support, with a string over it. Particle A hangs on the left and particle B on the right. Each particle has an arrow labelled T pointing up along the string and an arrow labelled W pointing down. A dashed arrow labelled a shows A moving up and B moving down.',
+    desc: 'A pulley fixed to a support, with a string over it. Particle A hangs on the left and particle B on the right. Each particle has an arrow labelled T pointing up along the string and an arrow pointing down, labelled W with a small A or B, for that particle\u2019s own weight. A dashed arrow labelled a shows A moving up and B moving down.',
   }),
 
   // ---- lesson 5: the same slope, smooth and then rough ----
@@ -66,13 +66,13 @@ export const FIGURES = {
   // ---- a question: what can be said about the tension on the other side of a light string over a smooth pulley ----
   'units-modelling-question-string': () => pulleySystem({
     variant: 'hanging',
-    left: { label: 'P', forces: [{ label: '30 N', direction: 'up' }] },
-    right: { label: 'Q', forces: [{ label: '?', direction: 'up' }] },
+    left: { label: 'E', forces: [{ label: '30 N', direction: 'up' }] },
+    right: { label: 'F', forces: [{ label: '?', direction: 'up' }] },
     leftDrop: 0.4,
     rightDrop: 0.6,
     id: 'units-modelling-question-string',
     title: 'Two particles on a string over a pulley, with the pull on one side marked 30 newtons and on the other marked with a question mark',
-    desc: 'A pulley fixed to a support with a string over it. Particle P hangs on the left with an upward arrow labelled 30 N. Particle Q hangs on the right with an upward arrow labelled with a question mark.',
+    desc: 'A pulley fixed to a support with a string over it. Particle E hangs on the left with an upward arrow labelled 30 N. Particle F hangs on the right with an upward arrow labelled with a question mark.',
   }),
 
   // ---- a question: the forces on a box pushed along a table, modelled as a particle ----
