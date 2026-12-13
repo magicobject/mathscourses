@@ -113,7 +113,7 @@ const slopeSystem = (name, { angle, angleText = `${angle}${DEGREES}`, a, b, fric
 // ---------------------------------------------------------------------------------------------------------------------
 // Force diagrams
 // ---------------------------------------------------------------------------------------------------------------------
-const weight = { label: 'W', angle: DOWN };
+const weight = { label: 'W_A', angle: DOWN };
 const unknownTension = (direction) => ({ label: 'T', angle: direction, unknown: true });
 const acceleration = (angle, extra = {}) => ({ label: 'a', angle, kind: 'acceleration', ...extra });
 const velocity = (angle, extra = {}) => ({ label: 'v', angle, kind: 'velocity', ...extra });
@@ -156,7 +156,7 @@ const block = (name, { title, desc, bodyLabel, forces, surface = null }) => forc
 const tableSystem = (name, { a, b, friction, motion, title, desc }) => pulleySystem({
   variant: 'table',
   onTable: {
-    label: a,
+    label: a.split(',')[0],
     forces: [
       { label: 'W_A', direction: 'down', length: 0.6 },
       { label: 'R', direction: 'up', length: 0.6 },
@@ -166,8 +166,10 @@ const tableSystem = (name, { a, b, friction, motion, title, desc }) => pulleySys
     ...(motion === 'moving' ? { acceleration: { label: 'a', direction: 'right' } } : {}),
   },
   hanging: {
-    label: b,
-    forces: [{ label: 'W_B', direction: 'down', length: 1.0 }, { label: 'T', direction: 'up', unknown: true }],
+    label: b.split(',')[0],
+    // W_B is drawn longer than T only for a worked example that has already shown the particles move; otherwise the two
+    // arrows are the same length, so the picture does not say whether the system moves
+    forces: [{ label: 'W_B', direction: 'down', length: motion === 'moving' ? 1.0 : 0.8 }, { label: 'T', direction: 'up', unknown: true }],
     ...(motion === 'moving' ? { acceleration: { label: 'a', direction: 'down' } } : {}),
   },
   id: `connected-resolved-${name}`,
@@ -177,7 +179,10 @@ const tableSystem = (name, { a, b, friction, motion, title, desc }) => pulleySys
 
 const tableTitle = (rough) => `A particle on a ${rough ? 'rough' : 'smooth'} table joined over a pulley at the edge to a hanging particle`;
 /** The words of a table figure's description, from its labels. */
-const tableDesc = (a, b, { friction, motion, surface }) => `A table with a pulley at its edge and a string over the pulley. Particle ${a} rests on the ${surface} table with a weight arrow W_A down, a normal reaction R up, drawn equal because they cancel, an arrow labelled T to the right along the string${friction ? ' and an arrow labelled F to the left, the friction' : ''}. Particle ${b} hangs over the edge with a weight arrow W_B down, longer than the tension arrow, and an arrow labelled T up.${motion === 'moving' ? ' A dotted arrow labelled a points to the right beside A and another points down beside B.' : ' Neither particle has an acceleration arrow, because neither moves.'}`;
+const tableDesc = (a, b, { friction, motion, surface }) => `A table with a pulley at its edge and a string over the pulley. Particle ${a} rests on the ${surface} table with a weight arrow W_A down, a normal reaction R up, drawn equal because they cancel, an arrow labelled T to the right along the string${friction ? ' and an arrow labelled F to the left, the friction' : ''}. Particle ${b} hangs over the edge with a weight arrow W_B down${motion === 'moving' ? ', longer than the tension arrow,' : ' and'} an arrow labelled T up.${motion === 'moving' ? ' A dotted arrow labelled a points to the right beside A and another points down beside B.' : ' The arrows show directions only.'}`;
+
+/** "A, 11 kg" as "A (11 kg)", for a description that is read aloud. */
+const inWords = (label) => label.replace(/^(\w), ([^\n]*)$/, '$1 ($2)');
 
 const table = (name, { a, b, rough = true, motion = 'moving' }) => tableSystem(name, {
   a,
@@ -185,7 +190,7 @@ const table = (name, { a, b, rough = true, motion = 'moving' }) => tableSystem(n
   friction: rough,
   motion,
   title: tableTitle(rough),
-  desc: tableDesc(a, b, { friction: rough, motion, surface: rough ? 'rough' : 'smooth' }),
+  desc: tableDesc(inWords(a), inWords(b), { friction: rough, motion, surface: rough ? 'rough' : 'smooth' }),
 });
 
 export const FIGURES = {
@@ -193,19 +198,19 @@ export const FIGURES = {
   'connected-resolved-s1-w1-system': () => slopeSystem('s1-w1-system', { angle: 24, a: 'A, 10 kg', b: 'B, 7 kg' }),
   'connected-resolved-s1-w1-a': () => onSlope('s1-w1-a', {
     title: 'The forces on A, pulled up a smooth slope by the string',
-    desc: 'A block labelled A on a slope at 24 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the slope at a right angle to it and an arrow labelled T points up the slope along the string. A dotted arrow labelled a points up the slope.',
+    desc: 'A block labelled A on a slope at 24 degrees to the horizontal, the angle marked at the foot. An arrow labelled W_A points straight down, an arrow labelled R points away from the slope at a right angle to it and an arrow labelled T points up the slope along the string. A dotted arrow labelled a points up the slope.',
     angle: 24, tension: 'up', motion: { kind: 'acceleration', direction: 'up' },
   }),
   'connected-resolved-s1-w1-b': () => block('s1-w1-b', {
     title: 'The forces on B, hanging from the string',
-    desc: 'A block labelled B. A weight arrow W points down, longer than the arrow labelled T that points up. A dotted arrow labelled a points down.',
+    desc: 'A block labelled B. A weight arrow W_B points down, longer than the arrow labelled T that points up. A dotted arrow labelled a points down.',
     bodyLabel: 'B, 7 kg',
-    forces: [{ ...weight, length: 1.0 }, unknownTension(UP), acceleration(DOWN)],
+    forces: [{ ...weight, label: 'W_B', length: 1.0 }, unknownTension(UP), acceleration(DOWN)],
   }),
   'connected-resolved-s1-w2-system': () => slopeSystem('s1-w2-system', { angle: 50, a: 'A, 8 kg', b: 'B, 3 kg' }),
   'connected-resolved-s1-w2-a': () => onSlope('s1-w2-a', {
     title: 'The forces on A, sliding down a smooth slope against the pull of the string',
-    desc: 'A block labelled A on a slope at 50 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the slope at a right angle to it and an arrow labelled T points up the slope along the string. A dotted arrow labelled a points down the slope.',
+    desc: 'A block labelled A on a slope at 50 degrees to the horizontal, the angle marked at the foot. An arrow labelled W_A points straight down, an arrow labelled R points away from the slope at a right angle to it and an arrow labelled T points up the slope along the string. A dotted arrow labelled a points down the slope.',
     angle: 50, tension: 'up', motion: { kind: 'acceleration', direction: 'down' },
   }),
   'connected-resolved-s1-f1-system': () => slopeSystem('s1-f1-system', { angle: 36.87, angleText: THETA, a: 'A, 20 kg', b: 'B, 5 kg' }),
@@ -216,32 +221,32 @@ export const FIGURES = {
   'connected-resolved-s1-q5-system': () => slopeSystem('s1-q5-system', { angle: 22.62, angleText: THETA, a: 'A, 13 kg', b: 'B, 9 kg' }),
 
   // ---- lesson 2: a rough table, a pulley at the edge, a hanging particle ----
-  'connected-resolved-s2-w1-system': () => table('s2-w1-system', { a: 'A, 11 kg', b: 'B, 7 kg' }),
-  'connected-resolved-s2-w2-system': () => table('s2-w2-system', { a: 'A, 14 kg', b: 'B, 3 kg', motion: 'rest' }),
-  'connected-resolved-s2-f1-system': () => table('s2-f1-system', { a: 'A, 15 kg', b: 'B, 5 kg' }),
-  'connected-resolved-s2-f2-system': () => table('s2-f2-system', { a: 'A, 12 kg', b: 'B, 6 kg', motion: 'rest' }),
-  'connected-resolved-s2-q1-system': () => table('s2-q1-system', { a: 'A, 13 kg', b: 'B, 8 kg' }),
-  'connected-resolved-s2-q2-system': () => table('s2-q2-system', { a: 'A, 6.5 kg', b: 'B, 3.5 kg' }),
-  'connected-resolved-s2-q3-system': () => table('s2-q3-system', { a: 'A, 10 kg', b: 'B, 2.5 kg', motion: 'rest' }),
-  'connected-resolved-s2-q4-system': () => table('s2-q4-system', { a: 'A, 7.5 kg', b: 'B, 5 kg' }),
-  'connected-resolved-s2-q5-system': () => table('s2-q5-system', { a: 'A, 4 kg', b: 'B, 3 kg' }),
+  'connected-resolved-s2-w1-system': () => table('s2-w1-system', { a: 'A, 11 kg', b: 'B, 7 kg', motion: 'moving' }),
+  'connected-resolved-s2-w2-system': () => table('s2-w2-system', { a: 'A, 14 kg', b: 'B, 3 kg', motion: 'plain' }),
+  'connected-resolved-s2-f1-system': () => table('s2-f1-system', { a: 'A, 15 kg', b: 'B, 5 kg', motion: 'plain' }),
+  'connected-resolved-s2-f2-system': () => table('s2-f2-system', { a: 'A, 12 kg', b: 'B, 6 kg', motion: 'plain' }),
+  'connected-resolved-s2-q1-system': () => table('s2-q1-system', { a: 'A, 13 kg', b: 'B, 8 kg', motion: 'plain' }),
+  'connected-resolved-s2-q2-system': () => table('s2-q2-system', { a: 'A, 6.5 kg', b: 'B, 3.5 kg', motion: 'plain' }),
+  'connected-resolved-s2-q3-system': () => table('s2-q3-system', { a: 'A, 10 kg', b: 'B, 2.5 kg', motion: 'plain' }),
+  'connected-resolved-s2-q4-system': () => table('s2-q4-system', { a: 'A, 7.5 kg', b: 'B, 5 kg', motion: 'plain' }),
+  'connected-resolved-s2-q5-system': () => table('s2-q5-system', { a: 'A, 4 kg', b: 'B, 3 kg', motion: 'plain' }),
   // ---- lesson 3: a rough slope, a pulley at the top, a hanging particle ----
   'connected-resolved-s3-w1-system': () => slopeSystem('s3-w1-system', { angle: 26, a: 'A, 12 kg', b: 'B, 10 kg', friction: '0.3' }),
   'connected-resolved-s3-w1-a': () => onSlope('s3-w1-a', {
     title: 'The forces on A, pulled up a rough slope by the string',
-    desc: 'A block labelled A on a slope at 26 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the slope at a right angle to it, an arrow labelled T points up the slope along the string and an arrow labelled F, the friction, points down the slope. A dotted arrow labelled a points up the slope.',
+    desc: 'A block labelled A on a slope at 26 degrees to the horizontal, the angle marked at the foot. An arrow labelled W_A points straight down, an arrow labelled R points away from the slope at a right angle to it, an arrow labelled T points up the slope along the string and an arrow labelled F, the friction, points down the slope. A dotted arrow labelled a points up the slope.',
     angle: 26, tension: 'up', friction: 'down', motion: { kind: 'acceleration', direction: 'up' },
   }),
   'connected-resolved-s3-w2-system': () => slopeSystem('s3-w2-system', { angle: 48, a: 'A, 15 kg', b: 'B, 4 kg', friction: '0.2' }),
   'connected-resolved-s3-w2-a': () => onSlope('s3-w2-a', {
     title: 'The forces on A, sliding down a rough slope against the pull of the string',
-    desc: 'A block labelled A on a slope at 48 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the slope at a right angle to it, an arrow labelled T points up the slope along the string and an arrow labelled F, the friction, points up the slope too. A dotted arrow labelled a points down the slope.',
+    desc: 'A block labelled A on a slope at 48 degrees to the horizontal, the angle marked at the foot. An arrow labelled W_A points straight down, an arrow labelled R points away from the slope at a right angle to it, an arrow labelled T points up the slope along the string and an arrow labelled F, the friction, points up the slope too. A dotted arrow labelled a points down the slope.',
     angle: 48, tension: 'up', friction: 'up', motion: { kind: 'acceleration', direction: 'down' },
   }),
   'connected-resolved-s3-w3-system': () => slopeSystem('s3-w3-system', { angle: 21, a: 'A, 10 kg', b: 'B, 2 kg', friction: '0.4' }),
   'connected-resolved-s3-w3-a': () => onSlope('s3-w3-a', {
     title: 'The forces on A, at rest on a rough slope held by the string',
-    desc: 'A block labelled A on a slope at 21 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the slope at a right angle to it, an arrow labelled T points up the slope along the string and an arrow labelled F, the friction, points up the slope too. There is no acceleration arrow, because A is at rest.',
+    desc: 'A block labelled A on a slope at 21 degrees to the horizontal, the angle marked at the foot. An arrow labelled W_A points straight down, an arrow labelled R points away from the slope at a right angle to it, an arrow labelled T points up the slope along the string and an arrow labelled F, the friction, points up the slope too. There is no acceleration arrow, because A is at rest.',
     angle: 21, tension: 'up', friction: 'up',
   }),
   'connected-resolved-s3-f1-system': () => slopeSystem('s3-f1-system', { angle: 36.87, angleText: THETA, a: 'A, 15 kg', b: 'B, 25 kg', friction: '0.5' }),
@@ -252,10 +257,10 @@ export const FIGURES = {
   'connected-resolved-s3-q5-system': () => slopeSystem('s3-q5-system', { angle: 52, a: 'A, 5 kg', b: 'B, 8 kg', friction: '0.1' }),
 
   // ---- lesson 4: the hanging particle reaches the floor and the string goes slack ----
-  'connected-resolved-s4-w1-system': () => table('s4-w1-system', { a: 'A, 3.5 kg', b: 'B, 2 kg' }),
+  'connected-resolved-s4-w1-system': () => table('s4-w1-system', { a: 'A, 3.5 kg', b: 'B, 2 kg', motion: 'moving' }),
   'connected-resolved-s4-w1-after': () => block('s4-w1-after', {
     title: 'The forces on A after B has reached the floor',
-    desc: 'A block labelled A on a level table. A weight arrow W points down and a normal reaction R points up. An arrow labelled F, the friction, points to the left. A dashed arrow labelled v points to the right. There is no arrow for the tension, because the string is slack.',
+    desc: 'A block labelled A on a level table. A weight arrow W_A points down and a normal reaction R points up. An arrow labelled F, the friction, points to the left. A dashed arrow labelled v points to the right. There is no arrow for the tension, because the string is slack.',
     bodyLabel: 'A, 3.5 kg',
     surface: 'below',
     forces: [{ ...weight, length: 0.6 }, { label: 'R', angle: UP, length: 0.6, rightAngle: true }, { label: 'F', angle: LEFT, unknown: true }, velocity(RIGHT)],
@@ -263,41 +268,41 @@ export const FIGURES = {
   'connected-resolved-s4-w2-system': () => slopeSystem('s4-w2-system', { angle: 46, a: 'A, 4 kg', b: 'B, 5 kg', friction: '0.2' }),
   'connected-resolved-s4-w2-after': () => onSlope('s4-w2-after', {
     title: 'The forces on A after B has reached the floor',
-    desc: 'A block labelled A on a slope at 46 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the slope at a right angle to it and an arrow labelled F, the friction, points down the slope. A dashed arrow labelled v points up the slope. There is no arrow for the tension, because the string is slack.',
+    desc: 'A block labelled A on a slope at 46 degrees to the horizontal, the angle marked at the foot. An arrow labelled W_A points straight down, an arrow labelled R points away from the slope at a right angle to it and an arrow labelled F, the friction, points down the slope. A dashed arrow labelled v points up the slope. There is no arrow for the tension, because the string is slack.',
     angle: 46, friction: 'down', motion: { kind: 'velocity', direction: 'up' },
   }),
-  'connected-resolved-s4-f1-system': () => table('s4-f1-system', { a: 'A, 3 kg', b: 'B, 2 kg' }),
-  'connected-resolved-s4-f2-system': () => table('s4-f2-system', { a: 'A, 9 kg', b: 'B, 1 kg', rough: false }),
-  'connected-resolved-s4-q1-system': () => table('s4-q1-system', { a: 'A, 6.5 kg', b: 'B, 2.5 kg' }),
-  'connected-resolved-s4-q2-system': () => table('s4-q2-system', { a: 'A, 4.5 kg', b: 'B, 1.5 kg', rough: false }),
+  'connected-resolved-s4-f1-system': () => table('s4-f1-system', { a: 'A, 3 kg', b: 'B, 2 kg', motion: 'plain' }),
+  'connected-resolved-s4-f2-system': () => table('s4-f2-system', { a: 'A, 9 kg', b: 'B, 1 kg', rough: false, motion: 'plain' }),
+  'connected-resolved-s4-q1-system': () => table('s4-q1-system', { a: 'A, 5.5 kg', b: 'B, 2.5 kg', motion: 'plain' }),
+  'connected-resolved-s4-q2-system': () => table('s4-q2-system', { a: 'A, 4.5 kg', b: 'B, 1.5 kg', rough: false, motion: 'plain' }),
   'connected-resolved-s4-q3-system': () => slopeSystem('s4-q3-system', { angle: 57, a: 'A, 2 kg', b: 'B, 3 kg', friction: '0.3' }),
 
   // ---- flip it: from the motion back to a mass or a coefficient ----
   'connected-resolved-flip-w-system': () => slopeSystem('flip-w-system', { angle: 37, a: 'A, 8 kg', b: 'B, M kg', friction: '0.45' }),
   'connected-resolved-flip-f-system': () => slopeSystem('flip-f-system', { angle: 36.87, angleText: THETA, a: 'A, 10 kg', b: 'B, M kg', friction: '0.3' }),
-  'connected-resolved-flip-q1-system': () => table('flip-q1-system', { a: 'A, 7 kg', b: 'B, 5 kg' }),
+  'connected-resolved-flip-q1-system': () => table('flip-q1-system', { a: 'A, 7 kg', b: 'B, 5 kg', motion: 'plain' }),
   'connected-resolved-flip-q2-system': () => slopeSystem('flip-q2-system', { angle: 58, a: 'A, 4 kg', b: 'B, M kg', friction: '0.2' }),
   'connected-resolved-flip-q3-system': () => slopeSystem('flip-q3-system', { angle: 42, a: 'A, 5 kg', b: 'B, M kg', friction: '0.3' }),
 
   // ---- mixed review ----
-  'connected-resolved-mix-q1-system': () => table('mix-q1-system', { a: 'A, 9 kg', b: 'B, 4 kg' }),
+  'connected-resolved-mix-q1-system': () => table('mix-q1-system', { a: 'A, 9 kg', b: 'B, 4 kg', motion: 'plain' }),
   'connected-resolved-mix-q2-system': () => slopeSystem('mix-q2-system', { angle: 29, a: 'A, 9 kg', b: 'B, 3.5 kg' }),
   'connected-resolved-mix-q4-after': () => onSlope('mix-q4-after', {
     title: 'A particle sliding up a rough slope with a slack string',
-    desc: 'A block labelled A on a slope at 41 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the slope at a right angle to it and an arrow labelled F, the friction, points down the slope. A dashed arrow labelled v points up the slope. There is no arrow for the tension, because the string is slack.',
+    desc: 'A block labelled A on a slope at 41 degrees to the horizontal, the angle marked at the foot. An arrow labelled W_A points straight down, an arrow labelled R points away from the slope at a right angle to it and an arrow labelled F, the friction, points down the slope. A dashed arrow labelled v points up the slope. There is no arrow for the tension, because the string is slack.',
     angle: 41, friction: 'down', motion: { kind: 'velocity', direction: 'up' },
   }),
 
   // ---- exam style ----
   'connected-resolved-ex1-system': () => slopeSystem('ex1-system', { angle: 27, a: 'A, 7 kg', b: 'B, 6 kg', friction: '0.2' }),
-  'connected-resolved-ex2-system': () => table('ex2-system', { a: 'A, 3 kg', b: 'B, 2 kg' }),
+  'connected-resolved-ex2-system': () => table('ex2-system', { a: 'A, 5 kg', b: 'B, 3 kg', motion: 'plain' }),
 
   // ---- modelling assumptions ----
   'connected-resolved-model-smooth': () => slopeSystem('model-smooth', { angle: 30, a: 'A, 6 kg', b: 'B, 4 kg' }),
-  'connected-resolved-model-rough': () => table('model-rough', { a: 'A, 5 kg', b: 'B, 3 kg' }),
+  'connected-resolved-model-rough': () => table('model-rough', { a: 'A, 5 kg', b: 'B, 3 kg', motion: 'moving' }),
   'connected-resolved-model-slack': () => block('model-slack', {
     title: 'A particle sliding along a rough table with a slack string',
-    desc: 'A block labelled A on a level table. A weight arrow W points down and a normal reaction R points up. An arrow labelled F, the friction, points to the left. A dashed arrow labelled v points to the right. There is no arrow for the tension, because the string is slack.',
+    desc: 'A block labelled A on a level table. A weight arrow W_A points down and a normal reaction R points up. An arrow labelled F, the friction, points to the left. A dashed arrow labelled v points to the right. There is no arrow for the tension, because the string is slack.',
     bodyLabel: 'A',
     surface: 'below',
     forces: [{ ...weight, length: 0.6 }, { label: 'R', angle: UP, length: 0.6, rightAngle: true }, { label: 'F', angle: LEFT, unknown: true }, velocity(RIGHT)],
