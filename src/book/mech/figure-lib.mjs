@@ -339,9 +339,12 @@ export function forceDiagram({ forces, marks = [], body = 'particle', bodyLabel 
  * perpendicular to the slope, away from it, and 180 is down the slope); with frame 'page' (the default) from the right.
  * A force's `rightAngle: true` (it must be perpendicular to the slope) marks a small square where its line meets the
  * slope, as for the normal reaction; `offset` and `spreadParallel` work as for forceDiagram.
+ * `angleLabel` is the text at the angle mark: a letter such as θ, or "?" for an unknown (the slope is still drawn at
+ * `angle`; the default label is the angle in degrees). `bodyLabel` writes a name or mass in the block, such as "A" or "5 kg".
  */
-export function inclinedPlane({ angle, forces, spreadParallel = false, id, title, desc }) {
+export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabel = null, bodyLabel = '', id, title, desc }) {
   requireNumbers('inclinedPlane', { angle });
+  if (angleLabel !== null) requireLabel('inclinedPlane', 'the angle', angleLabel);
   if (!(angle >= 10 && angle <= 75)) throw new Error('inclinedPlane: the angle must be between 10 and 75 degrees');
   const [height, groundY, footX] = [480, 440, 60];
   const slopeLength = Math.min(520, 270 / Math.sin(radians(angle)));
@@ -360,8 +363,8 @@ export function inclinedPlane({ angle, forces, spreadParallel = false, id, title
     `<line class="ground" x1="${footX - 40}" y1="${groundY}" x2="${fmt(cornerX + 40)}" y2="${groundY}"/>`,
     hatch,
     `<polyline class="angle-mark" data-corner="right" points="${fmt(cornerX - 26)},${groundY} ${fmt(cornerX - 26)},${groundY - 26} ${fmt(cornerX)},${groundY - 26}"/>`,
-    angleMarkSvg(footX, groundY, { from: 0, to: angle, label: `${num(angle)}°`, radius: angle < 30 ? 150 : 100 }),
-    bodySvg(cx, cy, shape, ''),
+    angleMarkSvg(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : 100 }),
+    bodySvg(cx, cy, shape, bodyLabel),
     forceArrowsSvg('inclinedPlane', cx, cy, shape, forces, angle, groundY - 14, { spread: spreadParallel, surfaceAngle: angle }), // an arrow stops short of the ground line
   ];
   return wrap('inclinedPlane', { id, title, desc }, WIDTH, height, body.join(''), ` data-angle="${num(angle)}"`);
@@ -426,6 +429,7 @@ function particleArrows(name, cx, cy, shape, particle, side, lengthOf) {
 
 const PULLEY_ARROW_LENGTH = 0.7; // the length (a fraction of a force diagram's arrow) of a pulley arrow with no length of its own
 const LONGEST_PROPORTIONAL_LENGTH = 1.2;
+const PULLEY_LABEL_ROOM = 22; // below the tip of a downward arrow: its label sits beside the tip (baseline 8 below it), plus its descent
 
 /**
  * How long each force on a pulley system is drawn: its own `length` when given; with `proportional`, in proportion to
@@ -467,9 +471,9 @@ function forceLength(particles, proportional) {
 export function pulleySystem({ variant = 'hanging', left, right, onTable, hanging, leftDrop = 0.5, rightDrop = 0.5, proportional = false, id, title, desc }) {
   if (variant !== 'hanging' && variant !== 'table') throw new Error(`pulleySystem: variant must be "hanging" or "table", not "${variant}"`);
   const lengthOf = forceLength([left, right, onTable, hanging], proportional);
-  const height = 500;
   const shape = SMALL_BLOCK;
   const parts = [];
+  let lowestBlockBottom = 0; // the lowest point of a block that has a downward arrow, to make room for that arrow
   if (variant === 'hanging') {
     for (const [side, particle] of [['left', left], ['right', right]]) {
       if (!particle) throw new Error(`pulleySystem: give the ${side} particle`);
@@ -482,6 +486,7 @@ export function pulleySystem({ variant = 'hanging', left, right, onTable, hangin
     parts.push(`<circle class="pulley" cx="${pulleyX}" cy="${pulleyY}" r="${pulleyRadius}"/><circle class="pulley-axle" cx="${pulleyX}" cy="${pulleyY}" r="5"/>`);
     for (const [particle, x, drop, side] of [[left, pulleyX - pulleyRadius, leftDrop, 'left'], [right, pulleyX + pulleyRadius, rightDrop, 'right']]) {
       const centreY = pulleyY + 90 + drop * 130 + shape.halfHeight;
+      lowestBlockBottom = Math.max(lowestBlockBottom, centreY + shape.halfHeight);
       parts.push(`<line class="string" x1="${x}" y1="${pulleyY}" x2="${x}" y2="${fmt(centreY - shape.halfHeight)}"/>`);
       parts.push(`<g data-particle="${side}">${bodySvg(x, centreY, shape, particle.label)}${particleArrows('pulleySystem', x, centreY, shape, particle, side, lengthOf)}</g>`);
     }
@@ -496,6 +501,7 @@ export function pulleySystem({ variant = 'hanging', left, right, onTable, hangin
     const [pulleyX, pulleyY] = [edgeX + 22, blockCentreY + pulleyRadius]; // the top of the pulley is level with the string
     const hangingX = pulleyX + pulleyRadius;
     const hangingY = 372;
+    lowestBlockBottom = hangingY + shape.halfHeight;
     parts.push(`<rect class="wedge" x="40" y="${tableY}" width="${edgeX - 40}" height="70"/>`);
     parts.push(`<line class="support" x1="${edgeX}" y1="${tableY}" x2="${pulleyX}" y2="${pulleyY}"/>`);
     parts.push(`<circle class="pulley" cx="${pulleyX}" cy="${pulleyY}" r="${pulleyRadius}"/><circle class="pulley-axle" cx="${pulleyX}" cy="${pulleyY}" r="5"/>`);
@@ -503,6 +509,9 @@ export function pulleySystem({ variant = 'hanging', left, right, onTable, hangin
     parts.push(`<g data-particle="onTable">${bodySvg(blockX, blockCentreY, shape, onTable.label)}${particleArrows('pulleySystem', blockX, blockCentreY, shape, onTable, 'left', lengthOf)}</g>`);
     parts.push(`<g data-particle="hanging">${bodySvg(hangingX, hangingY, shape, hanging.label)}${particleArrows('pulleySystem', hangingX, hangingY, shape, hanging, 'right', lengthOf)}</g>`);
   }
+  // The picture is 500 tall, and grows when the longest downward arrow (and its label, beside the tip) would not fit.
+  const downwardLengths = [left, right, onTable, hanging].filter(Boolean).flatMap((particle) => (particle.forces ?? []).filter((force) => force.direction === 'down').map((force) => (force.unknown ? UNKNOWN_LENGTH : lengthOf(force))));
+  const height = Math.max(500, Math.ceil(lowestBlockBottom + Math.max(0, ...downwardLengths) * BASE_ARROW_LENGTH + PULLEY_LABEL_ROOM));
   return wrap('pulleySystem', { id, title, desc }, WIDTH, height, parts.join(''), ` data-variant="${variant}"`);
 }
 

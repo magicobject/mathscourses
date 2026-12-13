@@ -318,6 +318,7 @@ test('every figure the page uses exists, every figure is used once, ids are uniq
 test('each figure draws the forces the page says: weights down, tensions along the string, the acceleration dashed', () => {
   const force = (label, angle) => `${label}|${angle}|force`;
   const motion = (angle) => `a|${angle}|motion`;
+  const acceleration = (angle) => `a|${angle}|acceleration`; // a pulley figure's acceleration is the dotted, double-headed kind
   const along = (name, extra) => [force('W', 270), force('R', 90), motion(0), ...extra].map((entry) => entry).sort();
   const expected = {
     'table-a': along('A', [force('30 N', 0), force('T', 180)]),
@@ -330,17 +331,17 @@ test('each figure draws the forces the page says: weights down, tensions along t
     'lower-a': [force('400 N', 90), force('W', 270), force('T', 270), motion(270)].sort(),
     'lower-b': [force('T', 90), force('W', 270), motion(270)].sort(),
     'q-pot': [force('55 N', 90), force('W', 270), force('T', 270), motion(90)].sort(),
-    'pulley-hanging': [force('W', 270), force('T', 90), motion(90), force('W', 270), force('T', 90), motion(270)].sort(),
-    'pulley-hanging-second': [force('W', 270), force('T', 90), motion(90), force('W', 270), force('T', 90), motion(270)].sort(),
+    'pulley-hanging': [force('W', 270), force('T', 90), acceleration(90), force('W', 270), force('T', 90), acceleration(270)].sort(),
+    'pulley-hanging-second': [force('W', 270), force('T', 90), acceleration(90), force('W', 270), force('T', 90), acceleration(270)].sort(),
     'q-pulley-hanging': [force('W', 270), force('T', 90), force('W', 270), force('T', 90)].sort(),
-    'pulley-table': [force('W', 270), force('R', 90), force('T', 0), motion(0), force('W', 270), force('T', 90), motion(270)].sort(),
-    'pulley-table-second': [force('W', 270), force('R', 90), force('T', 0), motion(0), force('W', 270), force('T', 90), motion(270)].sort(),
-    'q-pulley-table': [force('W', 270), force('R', 90), force('T', 0), motion(0), force('W', 270), force('T', 90), motion(270)].sort(),
-    'q-pulley-equations': [force('W', 270), force('R', 90), force('T', 0), motion(0), force('W', 270), force('T', 90), motion(270)].sort(),
+    'pulley-table': [force('W', 270), force('R', 90), force('T', 0), acceleration(0), force('W', 270), force('T', 90), acceleration(270)].sort(),
+    'pulley-table-second': [force('W', 270), force('R', 90), force('T', 0), acceleration(0), force('W', 270), force('T', 90), acceleration(270)].sort(),
+    'q-pulley-table': [force('W', 270), force('R', 90), force('T', 0), acceleration(0), force('W', 270), force('T', 90), acceleration(270)].sort(),
+    'q-pulley-equations': [force('W', 270), force('R', 90), force('T', 0), acceleration(0), force('W', 270), force('T', 90), acceleration(270)].sort(),
     sledges: [force('72 N', 0), force('W', 270), force('R', 90), motion(0)].sort(),
     'system-table': [force('9.8 N', 0), force('W', 270), force('R', 90), motion(0)].sort(),
-    'flip-pulley': [force('T', 90), motion(90), force('T', 90), motion(270)].sort(),
-    'q-flip-table': [force('14 N', 0), motion(0), force('14 N', 90), motion(270)].sort(),
+    'flip-pulley': [force('T', 90), acceleration(90), force('T', 90), acceleration(270)].sort(),
+    'q-flip-table': [force('14 N', 0), acceleration(0), force('14 N', 90), acceleration(270)].sort(),
   };
   assert.deepEqual(Object.keys(expected).map((name) => `connected-particles-${name}`).sort(), Object.keys(FIGURES).sort());
   for (const [name, arrows] of Object.entries(expected)) {
