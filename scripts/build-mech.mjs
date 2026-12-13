@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+// Builds the A-level Mechanics course (public/courses/a-level-mechanics/) from src/book/mech/ (topic graph, glossary,
+// pages, figures) and src/pages/courses/a-level-mechanics/*.html. scripts/build.mjs runs this after the Statistics
+// build, so `npm run build` builds every book; it can also be run on its own.
+// Design: docs/alevel-mechanics-plan.md (it follows docs/alevel-statistics-engine-design.md).
+//
+// The build itself is shared with Further Pure and Statistics (scripts/build-topic-book.mjs); this file is the config.
+// Prerequisites written "gcse:<id>" or "al:<id>" point into the GCSE or A-level Pure course (src/book/mech/external-books.mjs).
+// There is no practice data set and so no extra tokens.
+
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { STRANDS, PARTS, TOPICS } from '../src/book/mech/topics.mjs';
+import { GLOSSARY } from '../src/book/mech/glossary.mjs';
+import { MECH_PAGES, mechTopicTitle, mechTopicDescription } from '../src/book/mech/pages.mjs';
+import { MECH_EXTERNAL_BOOKS } from '../src/book/mech/external-books.mjs';
+import { buildTopicBook } from './build-topic-book.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+await buildTopicBook({
+  root,
+  book: 'a-level-mechanics',
+  bookId: 'mech',
+  dataDir: 'src/book/mech',
+  topics: TOPICS,
+  strands: STRANDS,
+  parts: PARTS,
+  glossary: GLOSSARY,
+  hubPages: MECH_PAGES,
+  topicTitle: mechTopicTitle,
+  topicDescription: mechTopicDescription,
+  courseName: 'A-level Mechanics Course',
+  extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-mech.css'],
+  externalBooks: MECH_EXTERNAL_BOOKS,
+  partListLabel: (part) => `Year ${part} topics`, // Part 1 is Year 1 (AS) and Part 2 is Year 2, as the hub says
+});
