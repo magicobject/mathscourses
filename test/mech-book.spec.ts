@@ -132,7 +132,7 @@ test.describe('the Mechanics hub', () => {
     await expect(page.locator('.pyr-node:has(.node-title:text-is("Units and modelling"))')).toContainText('builds on GCSE');
     await expect(page.locator('.pyr-node:has(.node-title:text-is("Motion in a straight line: language and graphs"))')).toContainText('A-level Straight lines');
     await expect(page.locator('ul.legend li')).toHaveCount(4);
-    await expect(page.locator('ul.legend')).toContainText(/Models[\s\S]*Motion[\s\S]*Forces[\s\S]*Resolving/i);
+    await expect(page.locator('ul.legend')).toContainText(/Modelling[\s\S]*Motion[\s\S]*Forces[\s\S]*Resolving/i);
   });
 
   test('the hero buttons jump to the Year 1 and Year 2 topics and the pyramid', async ({ page }) => {
