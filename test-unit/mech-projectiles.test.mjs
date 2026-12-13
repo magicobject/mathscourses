@@ -75,7 +75,7 @@ const QUESTIONS = SOURCE.split(/(?=<div class="q")/).filter((block) => block.sta
 // sf / dp: the significant figures or decimal places the question asks for (the unrounded value is kept clear of a boundary).
 // wrong: the wrong-answer values and the slip each is, worked out here.
 
-const SPEED_OF_KICK = { p: 20, q: 25 * (3 / 5) }; // exam 1: 25 m/s, tan alpha = 3/4, so p = 20 and q = 15
+const SPEED_OF_KICK = { p: 20, q: 25 * (3 / 5) }; // exam 1: 25 m/s, tan beta = 3/4, so p = 20 and q = 15
 const EXAM_TWO_TIME = timeToDrop(9, 3.5);
 
 const EXPECTED = [
@@ -83,7 +83,7 @@ const EXPECTED = [
   { find: 'longest side of 12 centimetres', key: () => 12 * Math.cos(radians(40)), sf: 3, wrong: () => ({ 7.71: 12 * Math.sin(radians(40)) }) },
   { find: '5t^2-12t-2=0', key: () => (12 + Math.sqrt(144 + 40)) / 10, sf: 3, wrong: () => ({ '-0.156': (12 - Math.sqrt(184)) / 10 }) },
   { find: 'skater glides', key: () => 7.5 * 4, wrong: () => ({ 11.5: 7.5 + 4 }) },
-  { find: 'thrown straight up at 11 metres per second', key: () => 11 - G * 1.4, wrong: () => ({ 24.72: 11 + G * 1.4 }) },
+  { find: 'thrown straight up at 11 metres per second', key: () => 11 - G * 1.4, sf: 3, wrong: () => ({ 24.72: 11 + G * 1.4 }) },
   { find: 'thrown straight up at 8.4 metres per second', key: () => greatestHeight(8.4), sf: 3, wrong: () => ({ 7.2: 8.4 ** 2 / G }) },
   // 1. the launch velocity and its two parts
   { find: 'javelin leaves the hand at 28', key: () => across(28, 32), sf: 3, figure: 'projectiles-question-javelin', wrong: () => ({ 14.8: up(28, 32) }) },
@@ -102,7 +102,7 @@ const EXPECTED = [
   { find: '20deg below the horizontal', key: () => timeToDrop(-up(16, 20), 5), sf: 3, figure: 'projectiles-question-below', wrong: () => ({ 1.71: timeToDrop(up(16, 20), 5) }) },
   { find: 'Two balls leave the same height' },
   // 4. where is the projectile
-  { find: '24i+10j metres per second. A fence 3.6', key: () => heightAt(10, 14.4 / 24), sf: 3, figure: 'projectiles-question-fence', wrong: () => ({ 3.06: 10 * 0.6 - 4.9 * 0.6, 6: 10 * 0.6 }) },
+  { find: '24i+10j metres per second. A fence 3.6', key: () => heightAt(10, 18 / 24), sf: 3, figure: 'projectiles-question-fence', wrong: () => ({ 3.825: 10 * 0.75 - 4.9 * 0.75, 7.5: 10 * 0.75 }) },
   { find: '8i+11j metres per second. It is 2 metres above the ground twice', key: () => timesAtHeight(11, 2)[1], sf: 3, figure: 'projectiles-question-twice', wrong: () => ({ 0.2: timesAtHeight(11, 2)[0] }) },
   { find: '14i+11.76j metres per second. Find how far across', key: () => 14 * (11.76 / G), sf: 3, figure: 'projectiles-question-top', wrong: () => ({ 33.6: 14 * timeLevel(11.76) }) },
   // 5. the velocity at a given moment
@@ -112,7 +112,7 @@ const EXPECTED = [
   { find: 'How does its speed as it lands compare' },
   // flip it
   { find: 'lands 30 metres away after 2.4 seconds', key: () => Math.hypot(30 / 2.4, (G * 2.4) / 2), sf: 3, wrong: () => ({ 24.3: 30 / 2.4 + (G * 2.4) / 2 }) },
-  { find: 'marble rolls off the edge of a table at 3', key: () => 0.5 * G * (1.8 / 3) ** 2, sf: 3, figure: 'projectiles-flip-table', wrong: () => ({ 2.94: 4.9 * 0.6 }) },
+  { find: 'marble rolls off the edge of a table at 2.5', key: () => 0.5 * G * (1.1 / 2.5) ** 2, sf: 3, figure: 'projectiles-flip-table', wrong: () => ({ 2.16: 4.9 * 0.44 }) },
   { find: 'hit from level ground at 15 metres per second', key: () => timeLevel(Math.sqrt(15 ** 2 - 9 ** 2)), sf: 3, wrong: () => ({ 1.22: Math.sqrt(15 ** 2 - 9 ** 2) / G }) },
   // spot the mistake
   { find: 'Dev says' },
@@ -120,10 +120,10 @@ const EXPECTED = [
   { find: 'Farid says' },
   // mixed review
   { find: 'javelin is released 1.8 metres above', key: () => Math.hypot(across(24, 30), Math.sqrt(up(24, 30) ** 2 + 2 * G * 1.8)), sf: 3, figure: 'projectiles-review-javelin', wrong: () => ({ 24: 24 }) },
-  { find: 'thrown horizontally at 6 metres per second from a height', key: () => (6 * Math.tan(radians(55))) ** 2 / (2 * G), sf: 3, wrong: () => ({ 0.9: (6 / Math.tan(radians(55))) ** 2 / (2 * G) }) },
+  { find: 'thrown horizontally at 6 metres per second from a height', key: () => (6 * Math.tan(radians(55))) ** 2 / (2 * G), sf: 3, wrong: () => ({ 0.901: (6 / Math.tan(radians(55))) ** 2 / (2 * G) }) },
   { find: 'point 1.2 metres above level ground with a velocity of 11i+6j', key: () => 11 * timeToDrop(6, 1.2), sf: 3, figure: 'projectiles-review-window', wrong: () => ({ 13.5: 11 * timeLevel(6) }) },
   { find: 'lands nearer to the kicker' },
-  // exam style: question 1 (25 m/s, tan alpha = 3/4)
+  // exam style: question 1 (25 m/s, tan beta = 3/4)
   { find: 'horizontal component of the launch velocity', key: () => SPEED_OF_KICK.p, marks: 2, figure: 'projectiles-exam-kick', wrong: () => ({ 15: SPEED_OF_KICK.q }) },
   { find: 'reach its greatest height, in seconds', key: () => SPEED_OF_KICK.q / G, sf: 3, marks: 2, wrong: () => ({ 2.04: SPEED_OF_KICK.p / G }) },
   { find: 'distance from O to the point where the ball lands', key: () => SPEED_OF_KICK.p * timeLevel(SPEED_OF_KICK.q), sf: 3, marks: 3, wrong: () => ({ 30.6: SPEED_OF_KICK.p * (SPEED_OF_KICK.q / G) }) },
@@ -303,13 +303,18 @@ test('the worked examples give the numbers the page says', () => {
   assert.equal(clean(16 - G * 2), -3.6);
   assert.equal(sig(Math.hypot(7, 3.6), 3), 7.87);
   assert.equal(places(degrees(Math.atan(3.6 / 7)), 1), 27.2);
+  // worked: launched below the horizontal (10 m/s, 30 below, 12 m up) and the up velocity at a known height
+  const belowTime = (-5 + Math.sqrt(25 + 4 * 4.9 * 12)) / (2 * 4.9);
+  assert.deepEqual([sig(belowTime, 3), sig(10 * Math.cos(radians(30)) * belowTime, 3)], [1.14, 9.84]);
+  assert.equal(sig(-Math.sqrt(25 + 19.6 * 3), 3), -9.15);
+  assert.equal(sig(Math.atan(9.4 / 13) * 180 / Math.PI, 4), 35.87);
   // flip it
   assert.deepEqual([27 / 1.5, clean(4.9 * 1.5)], [18, 7.35]);
   assert.equal(sig(Math.hypot(18, 7.35), 3), 19.4);
   assert.equal(places(degrees(Math.atan(7.35 / 18)), 1), 22.2);
   assert.equal(Math.sqrt(22.5 * G / 2), 10.5);
   assert.equal(sig(10.5 * Math.SQRT2, 3), 14.8);
-  assert.equal(sig(4.9 * (30 / 12) ** 2, 3), 30.6);
+  assert.equal(sig(4.9 * (22 / 10) ** 2, 3), 23.7);
   // the model: the same flight with g
   assert.equal(sig(12 * Math.cos(radians(40)), 3), 9.19);
 });
@@ -372,7 +377,7 @@ test('each path figure draws the launch the page gives (speed, angle, height) an
   launch('question-landing-angle', 9, 0, 12);
   launch('flip-lands', ...parts(18, 7.35));
   launch('flip-forty-five', 10.5 * Math.SQRT2, 45);
-  launch('flip-faded-tower', 12, 0, 4.9 * 2.5 ** 2);
+  launch('flip-faded-tower', 10, 0, 4.9 * 2.2 ** 2);
   launch('review-javelin', 24, 30, 1.8);
   launch('review-window', ...parts(11, 6), 1.2);
   launch('exam-kick', 25, degrees(Math.atan(3 / 4)));

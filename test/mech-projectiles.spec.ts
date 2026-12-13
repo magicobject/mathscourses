@@ -28,10 +28,10 @@ async function answer(page: Page, key: string, questionText: string, typed: stri
 }
 
 // the across part of a javelin throw (23.7); the time a ball takes to hit the ground from a platform (2.11); the height of a
-// ball passing a fence (4.24); the speed of a javelin as it lands (24.7)
+// ball passing a fence (4.74); the speed of a javelin as it lands (24.7)
 const ACROSS_PART = ['23.7', 'javelin leaves the hand'] as const;
 const PLATFORM_TIME = ['2.11', 'arrow is shot from a platform'] as const;
-const FENCE_HEIGHT = ['4.24', 'A fence 3.6 metres high'] as const;
+const FENCE_HEIGHT = ['4.74', 'A fence 3.6 metres high'] as const;
 const LANDING_SPEED = ['24.7', 'javelin is released'] as const;
 
 test.describe('the page marks answers as it promises', () => {
@@ -54,11 +54,11 @@ test.describe('the page marks answers as it promises', () => {
   });
 
   test('leaving gravity out of the height gives its own message, and a time that is not squared another', async ({ page }) => {
-    const left = await answer(page, ...FENCE_HEIGHT, '6');
+    const left = await answer(page, ...FENCE_HEIGHT, '7.5');
     await expect(left.locator('.q-feedback')).toContainText('Gravity');
-    const squared = await answer(page, ...FENCE_HEIGHT, '3.06');
+    const squared = await answer(page, ...FENCE_HEIGHT, '3.825');
     await expect(squared.locator('.q-feedback')).toContainText('squared');
-    await expect(await answer(page, ...FENCE_HEIGHT, '4.24')).toHaveClass(/q-correct/);
+    await expect(await answer(page, ...FENCE_HEIGHT, '4.74')).toHaveClass(/q-correct/);
   });
 
   test('the landing speed of a javelin released above the ground is not the launch speed', async ({ page }) => {

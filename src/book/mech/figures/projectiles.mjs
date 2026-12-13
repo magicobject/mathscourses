@@ -9,7 +9,7 @@ import { projectilePath, motionGraph, forceDiagram } from '../figure-lib.mjs';
 const GRAVITY = 9.8;
 const DEGREE = '°';
 const THETA = 'θ';
-const ALPHA = 'α';
+const BETA = 'β';
 
 const degrees = (radians) => (radians * 180) / Math.PI;
 const SPEED_UNIT = 'm s^-1';
@@ -90,7 +90,7 @@ export const FIGURES = {
     desc: 'The path of a cricket ball launched from level ground at 22 metres per second at 35 degrees above the horizontal, drawn to scale. Its two parts are dashed arrows labelled p across and q up. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
   }),
   'projectiles-faded-level': () => flight({
-    id: 'projectiles-faded-level', across: 16, up: 19.6,
+    id: 'projectiles-faded-level', asked: true, across: 16, up: 19.6,
     labels: { speed: 'u', angle: THETA, range: 'x' }, components: { across: '16', up: '19.6' },
     title: 'A stone thrown from level ground with parts 16 across and 19.6 up',
     desc: 'The path of a stone launched from level ground with a velocity whose parts are 16 metres per second across and 19.6 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
@@ -134,7 +134,7 @@ export const FIGURES = {
     desc: 'The path of a shot released from a point 2 metres above level ground at 13 metres per second at 38 degrees above the horizontal, drawn to scale. Its two parts are dashed arrows labelled p across and q up. The release height is a dimension line labelled 2 m, and the horizontal distance to the landing point is a dimension line labelled x.',
   }),
   'projectiles-faded-diver': () => flight({
-    id: 'projectiles-faded-diver', speed: 3, angle: 0, height: 10,
+    id: 'projectiles-faded-diver', asked: true, speed: 3, angle: 0, height: 10,
     labels: { speed: `3 ${SPEED_UNIT}`, height: '10 m', range: 'x' },
     title: 'A diver leaving a 10 metre board horizontally at 3 metres per second',
     desc: 'The path of a diver who leaves the end of a board 10 metres above the water with a horizontal velocity of 3 metres per second, drawn to scale. The path curves steeply down to the water. The height is a dimension line labelled 10 m, and the horizontal distance from the board to the landing point is a dimension line labelled x.',
@@ -152,20 +152,29 @@ export const FIGURES = {
     desc: 'The path of an arrow launched from a platform 4 metres above level ground at 20 metres per second at 25 degrees above the horizontal, drawn to scale. The launch velocity is a long arrow with the angle marked. The height of the platform is a dimension line labelled 4 m.',
   }),
   'projectiles-question-below': () => forceDiagram({
-    body: 'particle', bodyLabel: 'ball', key: true,
+    body: 'particle', key: true,
     forces: [{ label: `16 ${SPEED_UNIT}`, angle: 340, kind: 'velocity' }, { label: 'g', angle: 270, kind: 'acceleration' }],
     marks: [{ from: 340, to: 360, label: `20${DEGREE}` }],
     id: 'projectiles-question-below',
     title: 'A ball thrown from a bank at 16 metres per second, 20 degrees below the horizontal',
-    desc: 'A dot labelled ball with a dashed velocity arrow of 16 metres per second pointing down and to the right, and an arc marking an angle of 20 degrees between that arrow and the horizontal. A dotted, double-headed arrow pointing straight down is the acceleration g. The ball starts 5 metres above the water.',
+    desc: 'A dot with a dashed velocity arrow of 16 metres per second pointing down and to the right, and an arc marking an angle of 20 degrees between that arrow and the horizontal. A dotted, double-headed arrow pointing straight down is the acceleration g. The ball starts 5 metres above the water.',
+  }),
+
+  'projectiles-worked-below': () => forceDiagram({
+    body: 'particle', key: true,
+    forces: [{ label: `10 ${SPEED_UNIT}`, angle: 330, kind: 'velocity' }, { label: 'g', angle: 270, kind: 'acceleration' }],
+    marks: [{ from: 330, to: 360, label: `30${DEGREE}` }],
+    id: 'projectiles-worked-below',
+    title: 'A stone thrown from a platform at 10 metres per second, 30 degrees below the horizontal',
+    desc: 'A dot with a dashed velocity arrow of 10 metres per second pointing down and to the right, and an arc marking an angle of 30 degrees between that arrow and the horizontal. A dotted, double-headed arrow pointing straight down is the acceleration g. The stone starts 12 metres above the ground.',
   }),
 
   // ---- lesson 4: where is it at a given moment ----
   'projectiles-worked-wall': () => flight({
     id: 'projectiles-worked-wall', across: 18, up: 8,
-    labels: { speed: 'u', angle: THETA, range: 'x' }, components: { across: '18', up: '8' },
+    labels: { speed: 'u', angle: THETA, range: 'range' }, components: { across: '18', up: '8' },
     title: 'A ball kicked from level ground with parts 18 across and 8 up',
-    desc: 'The path of a ball launched from level ground with a velocity whose parts are 18 metres per second across and 8 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The horizontal distance from the launch point to the landing point is a dimension line labelled x. The wall in the question stands between the launch point and the landing point.',
+    desc: 'The path of a ball launched from level ground with a velocity whose parts are 18 metres per second across and 8 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The wall in the question stands between the launch point and the landing point, and is not drawn.',
   }),
   'projectiles-worked-twice': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 14 * t - 0.5 * GRAVITY * t * t, domain: [0, 28 / GRAVITY], lineLabel: 'height', second: { points: [[0, 3], [3, 3]], label: '3 m' },
@@ -176,15 +185,15 @@ export const FIGURES = {
   }),
   'projectiles-faded-crossbar': () => flight({
     id: 'projectiles-faded-crossbar', across: 20, up: 9,
-    labels: { speed: 'u', angle: THETA, range: 'x' }, components: { across: '20', up: '9' },
+    labels: { speed: 'u', angle: THETA, range: 'range' }, components: { across: '20', up: '9' },
     title: 'A rugby ball kicked from level ground with parts 20 across and 9 up',
-    desc: 'The path of a rugby ball launched from level ground with a velocity whose parts are 20 metres per second across and 9 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The horizontal distance from the launch point to the landing point is a dimension line labelled x. The crossbar in the question is 25 metres from the kick.',
+    desc: 'The path of a rugby ball launched from level ground with a velocity whose parts are 20 metres per second across and 9 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The crossbar in the question is 25 metres from the kick, and is not drawn.',
   }),
   'projectiles-question-fence': () => flight({
     id: 'projectiles-question-fence', across: 24, up: 10, asked: true,
-    labels: { speed: 'u', angle: THETA , range: 'x' }, components: { across: '24', up: '10' },
+    labels: { speed: 'u', angle: THETA , range: 'range' }, components: { across: '24', up: '10' },
     title: 'A ball hit from level ground with parts 24 across and 10 up',
-    desc: 'The path of a ball launched from level ground with a velocity whose parts are 24 metres per second across and 10 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The fence in the question stands between the launch point and the landing point. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
+    desc: 'The path of a ball launched from level ground with a velocity whose parts are 24 metres per second across and 10 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The fence in the question stands between the launch point and the landing point, and is not drawn.',
   }),
   'projectiles-question-twice': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 11 * t - 0.5 * GRAVITY * t * t, domain: [0, 22 / GRAVITY], lineLabel: 'height', second: { points: [[0, 2], [3, 2]], label: '2 m' },
@@ -195,9 +204,9 @@ export const FIGURES = {
   }),
   'projectiles-question-top': () => flight({
     id: 'projectiles-question-top', across: 14, up: 11.76, asked: true,
-    labels: { speed: 'u', angle: THETA, maxHeight: 'h' , range: 'x' }, components: { across: '14', up: '11.76' },
+    labels: { speed: 'u', angle: THETA, maxHeight: 'h' , range: 'range' }, components: { across: '14', up: '11.76' },
     title: 'A ball launched with parts 14 across and 11.76 up',
-    desc: 'The path of a ball launched from level ground with a velocity whose parts are 14 metres per second across and 11.76 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The greatest height is a dimension line labelled h, drawn at the highest point of the path. The horizontal distance from the launch point to the landing point is a dimension line labelled x.',
+    desc: 'The path of a ball launched from level ground with a velocity whose parts are 14 metres per second across and 11.76 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The greatest height is a dimension line labelled h, drawn at the highest point of the path.',
   }),
 
   // ---- lesson 5: the velocity at a given moment ----
@@ -211,13 +220,19 @@ export const FIGURES = {
     marks: [{ from: 360 - degrees(Math.atan(9.4 / 13)), to: 360, label: `35.9${DEGREE}` }],
     id: 'projectiles-worked-velocity',
     title: 'The velocity of a ball 3 seconds after launch, with its two parts',
-    desc: 'A dot labelled ball with three dashed velocity arrows drawn to the same scale. One points right and is labelled 13, the across part. One points straight down and is a little shorter, labelled 9.4, the downward part. The third, labelled v, points down and to the right between them, and an arc marks its angle below the horizontal, labelled 35.9 degrees.',
+    desc: 'A dot with three dashed velocity arrows drawn to the same scale. One points right and is labelled 13, the across part. One points straight down and is a little shorter, labelled 9.4, the downward part. The third, labelled velocity, points down and to the right between them, and an arc marks its angle below the horizontal, labelled 35.9 degrees.',
   }),
   'projectiles-worked-landing': () => flight({
     id: 'projectiles-worked-landing', across: 8, up: 14.7,
     labels: { speed: 'u', angle: THETA, range: 'x' }, components: { across: '8', up: '14.7' },
     title: 'A ball launched from level ground with parts 8 across and 14.7 up',
     desc: 'The path of a ball launched from level ground with a velocity whose parts are 8 metres per second across and 14.7 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The horizontal distance from the launch point to the landing point is a dimension line labelled x. The ball lands on the same level it started from.',
+  }),
+  'projectiles-worked-ledge': () => flight({
+    id: 'projectiles-worked-ledge', across: 4, up: 5, height: 3,
+    labels: { speed: 'u', height: '3 m', range: 'x' }, components: { across: '4', up: '5' },
+    title: 'A ball leaving a ledge 3 metres above the ground with parts 4 across and 5 up',
+    desc: 'The path of a ball launched from a ledge 3 metres above level ground with a velocity whose parts are 4 metres per second across and 5 metres per second up, drawn to scale. The launch velocity u is a long arrow, and its two parts are dashed arrows. The ledge height is a dimension line labelled 3 m, and the horizontal distance from the launch point to the landing point is a dimension line labelled x.',
   }),
   'projectiles-faded-velocity': () => flight({
     id: 'projectiles-faded-velocity', across: 7, up: 16,
@@ -252,16 +267,16 @@ export const FIGURES = {
     desc: 'The path of a ball launched from level ground at 45 degrees above the horizontal, drawn to scale. The launch velocity u is a long arrow with the 45 degree angle marked. The horizontal distance from the launch point to the landing point is a dimension line labelled 22.5 m.',
   }),
   'projectiles-flip-faded-tower': () => flight({
-    id: 'projectiles-flip-faded-tower', speed: 12, angle: 0, height: 4.9 * 2.5 * 2.5,
-    labels: { speed: `12 ${SPEED_UNIT}`, height: 'h', range: '30 m' },
-    title: 'A ball thrown horizontally at 12 metres per second that lands 30 metres from the foot of a tower',
-    desc: 'The path of a ball thrown horizontally from the top of a tower, drawn to scale, with a horizontal launch velocity of 12 metres per second shown as an arrow. The height of the tower is a dimension line labelled h, and the horizontal distance from its foot to the landing point is a dimension line labelled 30 m.',
+    id: 'projectiles-flip-faded-tower', speed: 10, angle: 0, height: 4.9 * 2.2 * 2.2, asked: true, alsoHide: ['launch-height'],
+    labels: { speed: `10 ${SPEED_UNIT}`, height: 'h', range: '22 m' },
+    title: 'A ball thrown horizontally at 10 metres per second that lands 22 metres from the foot of a tower',
+    desc: 'The path of a ball thrown horizontally from the top of a tower, drawn to scale, with a horizontal launch velocity of 10 metres per second shown as an arrow. The height of the tower is a dimension line labelled h, and the horizontal distance from its foot to the landing point is a dimension line labelled 22 m.',
   }),
   'projectiles-flip-table': () => flight({
-    id: 'projectiles-flip-table', speed: 3, angle: 0, height: 4.9 * 0.6 * 0.6, asked: true, alsoHide: ['launch-height'],
-    labels: { speed: `3 ${SPEED_UNIT}`, height: 'h', range: '1.8 m' },
-    title: 'A marble rolling off a table at 3 metres per second and landing 1.8 metres from it',
-    desc: 'The path of a marble that leaves the edge of a table horizontally at 3 metres per second, shown as an arrow, and curves down to the floor. The height of the table is a dimension line labelled h, the unknown, and the horizontal distance from the table to the landing point is a dimension line labelled 1.8 m.',
+    id: 'projectiles-flip-table', speed: 2.5, angle: 0, height: 4.9 * 0.44 * 0.44, asked: true, alsoHide: ['launch-height'],
+    labels: { speed: `2.5 ${SPEED_UNIT}`, height: 'h', range: '1.1 m' },
+    title: 'A marble rolling off a table at 2.5 metres per second and landing 1.1 metres from it',
+    desc: 'The path of a marble that leaves the edge of a table horizontally at 2.5 metres per second, shown as an arrow, and curves down to the floor. The height of the table is a dimension line labelled h, the unknown, and the horizontal distance from the table to the landing point is a dimension line labelled 1.1 m.',
   }),
 
   // ---- mixed review and exam style ----
@@ -279,9 +294,9 @@ export const FIGURES = {
   }),
   'projectiles-exam-kick': () => flight({
     id: 'projectiles-exam-kick', speed: 25, angle: degrees(Math.atan(3 / 4)), asked: true,
-    labels: { speed: `25 ${SPEED_UNIT}`, angle: ALPHA },
-    title: 'A ball kicked from the point O at 25 metres per second at an angle alpha',
-    desc: 'The path of a ball kicked from the point O on level ground at 25 metres per second, drawn to scale. The angle alpha above the horizontal is marked by an arc, and tan alpha is 3 over 4.',
+    labels: { speed: `25 ${SPEED_UNIT}`, angle: BETA },
+    title: 'A ball kicked from the point O at 25 metres per second at an angle beta',
+    desc: 'The path of a ball kicked from the point O on level ground at 25 metres per second, drawn to scale. The angle beta above the horizontal is marked by an arc, and tan beta is 3 over 4.',
   }),
   'projectiles-exam-height': () => flight({
     id: 'projectiles-exam-height', across: 12.5, up: 9, height: 3.5, asked: true,
