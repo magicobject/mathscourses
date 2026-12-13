@@ -898,9 +898,14 @@ function initToc(main, after) {
     li.append(el('a', { href: `#${h.id}`, text: h.textContent.replace(/^\u270E\s*/, '').trim() }));
     list.append(li);
   });
-  const toc = el('details', { class: 'toc' });
-  toc.append(el('summary', { text: 'On this page' }), list);
-  after.after(toc);
+  // A page with a roadmap ({roadmap}: the lesson sections, linked, near the top) needs no "On this page" box as well;
+  // the fast-route bar and the calculator then sit straight after Reading options.
+  let toc = after;
+  if (!main.querySelector('.roadmap')) {
+    toc = el('details', { class: 'toc' });
+    toc.append(el('summary', { text: 'On this page' }), list);
+    after.after(toc);
+  }
   if (kind === 'topic') addFastRoute(main, toc);
 
   const top = el('button', { type: 'button', class: 'to-top', 'aria-label': 'Back to top', text: 'Top \u2191' });
