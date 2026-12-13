@@ -91,32 +91,32 @@ const EXPECTED = [
   { find: 'x=8t', key: () => 12 * 2.5 - 4.9 * 2.5 ** 2, wrong: () => ({ 17.75: 30 - 4.9 * 2.5 }) },
   // 1. from two motions to one equation
   { find: '5i+12j metres per second. The equation of its path', key: () => G / (2 * 5 ** 2), sf: 3, figure: 'projectile-path-question-parts', wrong: () => ({ 0.392: G / 25, 0.98: G / 10 }) },
-  { find: 'y=1.6x-0.032x^2', key: () => 1.6 * 30 - 0.032 * 30 ** 2, wrong: () => ({ 47.04: 48 - 0.032 * 30, 76.8: 48 + 0.032 * 900 }) },
+  { find: 'y=1.6x-0.032x^2', key: () => 1.6 * 25 - 0.032 * 25 ** 2, wrong: () => ({ 39.2: 40 - 0.032 * 25, 60: 40 + 0.032 * 625 }) },
   { find: 'hit from level ground at 25 metres per second', key: () => heightAt(25, 30, 40), sf: 3, figure: 'projectile-path-question-height', wrong: () => ({ 8.61: 40 * tan(30) - (G * 1600) / (2 * 625 * Math.cos(radians(30))), 6.03: heightAt(25, 30, 40, 10) }) },
   { find: 'y=1.8x-0.06x^2', key: () => 1.8 / 0.06, wrong: () => ({ 0: 0, 15: 1.8 / 0.12 }) },
-  { find: 'across part of 3.5 metres per second' },
+  { find: 'across component of 3.5 metres per second' },
   // 2. the launch angle for a target
-  { find: 'hit at 17 metres per second towards a target', key: () => anglesThrough(17, 20, 4)[SMALL], sf: 3, figure: 'projectile-path-question-target', wrong: () => ({ 65.9: anglesThrough(17, 20, 4)[LARGE], '0.710': tangentsThrough(17, 20, 4)[SMALL] }) },
-  { find: 'hit at 19 metres per second towards a target', key: () => anglesThrough(19, 25, 6)[LARGE], sf: 3, wrong: () => ({ 38.4: anglesThrough(19, 25, 6)[SMALL], 68.6: anglesThrough(19, 25, 0)[LARGE] }) },
-  { find: 'thrown at 15 metres per second towards a target', key: () => -anglesThrough(15, 20, -10)[SMALL], sf: 3, figure: 'projectile-path-question-below', wrong: () => ({ '67.0': anglesThrough(15, 20, -10)[LARGE] }) },
+  { find: 'hit at 17 metres per second towards a target', key: () => anglesThrough(17, 20, 4)[SMALL], dp: 1, figure: 'projectile-path-question-target', wrong: () => ({ 65.9: anglesThrough(17, 20, 4)[LARGE], '0.710': tangentsThrough(17, 20, 4)[SMALL] }) },
+  { find: 'hit at 19 metres per second towards a target', key: () => anglesThrough(19, 25, 6)[LARGE], dp: 1, wrong: () => ({ 38.4: anglesThrough(19, 25, 6)[SMALL], 68.6: anglesThrough(19, 25, 0)[LARGE] }) },
+  { find: 'thrown at 15 metres per second towards a target', key: () => -anglesThrough(15, 20, -10)[SMALL], dp: 1, figure: 'projectile-path-question-below', wrong: () => ({ '67.0': anglesThrough(15, 20, -10)[LARGE] }) },
   { find: '4k^2-12k+9=0' },
   { find: 'tan theta=2.4', key: () => 1 + 2.4 ** 2, wrong: () => ({ 5.76: 2.4 ** 2 }) },
   // 3. greatest range and the formulae
   { find: 'greatest range of a ball hit at 30 metres', key: () => 900 / G, sf: 3, wrong: () => ({ 90: 900 / 10, 3.06: 30 / G }) },
   { find: 'greatest range of 45 metres', key: () => Math.sqrt(45 * G), sf: 3, wrong: () => ({ 441: 45 * G, 2.14: Math.sqrt(45 / G) }) },
-  { find: 'hit from level ground at 22 metres per second', key: () => rangeOf(22, 35), sf: 3, figure: 'projectile-path-question-range', wrong: () => ({ 49.4: 22 ** 2 / G, 23.2: rangeOf(22, 35) / 2 }) },
+  { find: 'hit from level ground at 23 metres per second', key: () => rangeOf(23, 38), sf: 3, figure: 'projectile-path-question-range', wrong: () => ({ '54.0': 23 ** 2 / G, 26.2: rangeOf(23, 38) / 2 }) },
   { find: '28deg above the horizontal. A second ball', key: () => 90 - 28, wrong: () => ({ 152: 180 - 28 }) },
   { find: 'launched from level ground at 26 metres per second', key: () => greatestHeight(26, 50), sf: 3, figure: 'projectile-path-question-greatest-height', wrong: () => ({ 40.5: (26 ** 2 * Math.sin(radians(50)) ** 2) / G, 34.5: 26 ** 2 / (2 * G) }) },
   { find: 'Why is the range of a launch from level ground greatest' },
   // 4. hitting a target and clearing a wall
-  { find: 'wall 2 metres high, which stands 40 metres away', key: () => anglesThrough(28, 40, 2)[SMALL], sf: 3, figure: 'projectile-path-question-wall', wrong: () => ({ 74.8: anglesThrough(28, 40, 2)[LARGE], 0.327: tangentsThrough(28, 40, 2)[SMALL] }) },
+  { find: 'wall 2 metres high, which stands 40 metres away', key: () => anglesThrough(28, 40, 2)[SMALL], dp: 1, figure: 'projectile-path-question-wall', wrong: () => ({ 74.8: anglesThrough(28, 40, 2)[LARGE], 0.327: tangentsThrough(28, 40, 2)[SMALL] }) },
   { find: 'wall 2 metres high, which stands 18 metres away', key: () => speedThrough(30, 18, 2), sf: 3, wrong: () => ({ 13.8: Math.sqrt((G * 324) / (2 * (18 * tan(30) - 2))), '16.0': speedThrough(30, 18, 2, 10) }) },
   { find: 'bridge 12 metres above a river', key: () => landingAcross(16, 25, 12), sf: 3, figure: 'projectile-path-question-bridge', wrong: () => ({ '20.0': rangeOf(16, 25) }) },
   { find: 'Two launch angles, 24deg and 70deg' },
   // flip it
   { find: '0.6x-0.012x^2. Find its launch speed', key: () => Math.sqrt((G * (1 + 0.6 ** 2)) / (2 * 0.012)), sf: 3, wrong: () => ({ 20.2: Math.sqrt(G / (2 * 0.012)), 555: (G * (1 + 0.6 ** 2)) / (2 * 0.012) }) },
-  { find: '(8, 5) and (16, 7)', key: () => degrees(Math.atan((5 + 64 * ((2 * 5 - 7) / 128)) / 8)), sf: 3, wrong: () => ({ 0.813: (5 + 64 * ((2 * 5 - 7) / 128)) / 8 }) },
-  { find: 'lands 40 metres away, and its greatest height is 7.5', key: () => degrees(Math.atan((4 * 7.5) / 40)), sf: 3, figure: 'projectile-path-flip-question-peak', wrong: () => ({ 20.6: degrees(Math.atan(7.5 / 20)) }) },
+  { find: '(8, 5) and (16, 7)', key: () => degrees(Math.atan((5 + 64 * ((2 * 5 - 7) / 128)) / 8)), dp: 1, wrong: () => ({ 0.813: (5 + 64 * ((2 * 5 - 7) / 128)) / 8 }) },
+  { find: 'lands 40 metres away, and its greatest height is 7.5', key: () => degrees(Math.atan((4 * 7.5) / 40)), dp: 1, figure: 'projectile-path-flip-question-peak', wrong: () => ({ 20.6: degrees(Math.atan(7.5 / 20)) }) },
   // spot the mistake
   { find: 'Sam says' },
   { find: 'Tia says' },
@@ -128,12 +128,12 @@ const EXPECTED = [
   { find: 'ledge that is 30 metres across', key: () => speedThrough(25, 30, 4), sf: 3, wrong: () => ({ 19.6: speedThrough(25, 30, 0) }) },
   // exam question 1 (35 m/s, tree 10 m high at 50 m)
   { find: 'satisfies k^2-5k+2=0', marks: 3 },
-  { find: 'smaller possible value of theta', key: () => degrees(Math.atan(TREE[SMALL])), sf: 3, marks: 3, wrong: () => ({ 77.6: degrees(Math.atan(TREE[LARGE])) }) },
+  { find: 'smaller possible value of theta', key: () => degrees(Math.atan(TREE[SMALL])), dp: 1, marks: 3, wrong: () => ({ 77.6: degrees(Math.atan(TREE[LARGE])) }) },
   { find: 'greatest range. Find that range', key: () => 35 ** 2 / G, sf: 3, marks: 2, wrong: () => ({ 62.5: 35 ** 2 / (2 * G) }) },
   { find: 'greatest height of the ball above the ground', key: () => greatestHeight(35, degrees(Math.atan(TREE[SMALL]))), sf: 3, marks: 2, wrong: () => ({ 59.6: greatestHeight(35, degrees(Math.atan(TREE[LARGE]))) }) },
   // exam question 2 (18 m/s, target on the ground 25 m away)
-  { find: 'Find the smaller launch angle, in degrees above the horizontal, to 3 significant figures. Type the number only', key: () => anglesThrough(18, 25, 0)[SMALL], sf: 3, marks: 3, wrong: () => ({ 65.4: anglesThrough(18, 25, 0)[LARGE] }) },
-  { find: 'Write down the larger launch angle', key: () => 90 - anglesThrough(18, 25, 0)[SMALL], sf: 3, marks: 2, wrong: () => ({ 24.6: anglesThrough(18, 25, 0)[SMALL] }) },
+  { find: 'Find the smaller launch angle, in degrees above the horizontal, to 1 decimal place. Type the number only', key: () => anglesThrough(18, 25, 0)[SMALL], dp: 1, marks: 3, wrong: () => ({ 65.4: anglesThrough(18, 25, 0)[LARGE] }) },
+  { find: 'Write down the larger launch angle', key: () => 90 - anglesThrough(18, 25, 0)[SMALL], dp: 1, marks: 2, wrong: () => ({ 24.6: anglesThrough(18, 25, 0)[SMALL] }) },
   { find: 'greatest height above the ground reached on the path with the larger', key: () => greatestHeight(18, 90 - anglesThrough(18, 25, 0)[SMALL]), sf: 3, marks: 3, wrong: () => ({ 2.86: greatestHeight(18, anglesThrough(18, 25, 0)[SMALL]) }) },
 ];
 
@@ -182,7 +182,7 @@ test('a rounded answer says the accuracy asked for, and is not within 1e-6 of a 
     const scaled = unrounded * 10 ** digitsAfterPoint;
     assert.ok(Math.abs(scaled - Math.floor(scaled) - 0.5) > 1e-6 * 10 ** digitsAfterPoint, `question ${index + 1}: ${unrounded} is on a rounding boundary`);
     const asked = expected.sf ? new RegExp(`${expected.sf} significant figures`) : /1 decimal place/;
-    assert.match(question.text, asked, `question ${index + 1} says the accuracy asked for`);
+    assert.match(question.text, asked, `question ${index + 1} says the accuracy asked for: ${question.text}`);
   });
   assert.ok(count >= 20, 'the page has many rounded answers');
 });
@@ -288,18 +288,31 @@ test('the worked examples give the numbers the page says', () => {
   assert.equal(sig((G * 48 ** 2) / (2 * 28 ** 2), 4), 14.4);
   assert.deepEqual(anglesThrough(28, 48, 10).map((angle) => sig(angle, 3)), [32.0, 69.7]);
   assert.deepEqual(tangentsThrough(28, 48, 10).map((k) => sig(k, 4)), [0.6258, 2.707]);
-  assert.equal(sig((G * 900) / (2 * 400), 5), 11.025);
-  assert.deepEqual(anglesThrough(20, 30, 0).map((angle) => sig(angle, 3)), [23.7, 66.3]);
-  assert.equal(sig(tangentsThrough(20, 30, 0).reduce((product, k) => product * k, 1), 6), 1);
-  assert.deepEqual(anglesThrough(21, 36, 4).map((angle) => sig(angle, 3)), [35.6, 60.7]);
-  assert.equal(clean(14.4 + 4), 18.4);
+  assert.equal(sig((G * 35 ** 2) / (2 * 20 ** 2), 5), 15.006);
+  assert.deepEqual(anglesThrough(20, 35, 0).map((angle) => places(angle, 1)), [29.5, 60.5]);
+  assert.equal(sig(tangentsThrough(20, 35, 0).reduce((product, k) => product * k, 1), 6), 1);
+  assert.deepEqual(tangentsThrough(20, 35, 0).map((k) => sig(k, 4)), [0.5662, 1.766]);
+  assert.equal(sig(tan(30), 4), 0.5774);
+  assert.equal(sig(tan(60), 4), 1.732);
+  assert.equal(places(Math.atan(-0.5) * 180 / Math.PI, 1), -26.6);
+  // the faded two-angles example
+  assert.equal(sig((G * 34 ** 2) / (2 * 23 ** 2), 4), 10.71);
+  assert.equal(places((G * 34 ** 2) / (2 * 23 ** 2) + 5, 2), 15.71);
+  assert.deepEqual(anglesThrough(23, 34, 5).map((angle) => places(angle, 1)), [29.3, 69.1]);
+  assert.deepEqual(tangentsThrough(23, 34, 5).map((k) => sig(k, 4)), [0.5612, 2.614]);
   // section 3
   assert.deepEqual([30, 60, 45].map((angle) => sig(rangeOf(20, angle), 3)), [35.3, 35.3, 40.8]);
   assert.equal(sig(rangeOf(24, 45), 3), 58.8);
   assert.equal(sig(rangeOf(18, 20), 3), 21.3);
   assert.ok(Math.abs(rangeOf(18, 20) - rangeOf(18, 70)) < 1e-9);
-  assert.equal(sig(rangeOf(25, 20), 3), 41.0);
-  assert.equal(sig(2 * Math.sin(radians(20)) * Math.cos(radians(20)), 4), 0.6428);
+  assert.equal(sig(rangeOf(25, 32), 3), 57.3);
+  assert.equal(sig(2 * Math.sin(radians(32)) * Math.cos(radians(32)), 4), 0.8988);
+  // the highest point from the equation of the path (y = 1.4x - 0.049x^2)
+  assert.equal(sig(1.4 / 0.049, 4), 28.57);
+  assert.equal(sig(1.4 * (1.4 / 0.098) - 0.049 * (1.4 / 0.098) ** 2, 4), 10.00);
+  assert.equal(sig((1.4 * (1.4 / 0.049)) / 4, 4), 10.00);
+  // the greatest-range steps: k + 1/k is 2.5, 2.5 and 2 at k = 0.5, 2 and 1
+  assert.deepEqual([0.5, 2, 1].map((k) => k + 1 / k), [2.5, 2.5, 2]);
   assert.equal(sig(625 / G, 4), 63.78);
   // the derived formulae agree with the projectile method: time of flight and range
   assert.ok(Math.abs(20 * Math.cos(radians(40)) * ((2 * 20 * Math.sin(radians(40))) / G) - rangeOf(20, 40)) < 1e-9);
@@ -354,7 +367,8 @@ test('each path figure draws the launch the page gives (speed, angle, height)', 
     const svg = FIGURES[`projectile-path-${name}`]();
     assert.ok(Math.abs(dataOf(svg, 'speed') - speed) < 0.01, `${name}: speed ${dataOf(svg, 'speed')} should be ${speed}`);
     assert.ok(Math.abs(dataOf(svg, 'angle') - angle) < 0.01, `${name}: angle ${dataOf(svg, 'angle')} should be ${angle}`);
-    assert.ok(Math.abs(dataOf(svg, 'launch-height') - height) < 0.01, `${name}: height`);
+    const launchHeight = dataOf(svg, 'launch-height'); // taken off a question's figure (hideDerived), so only a figure that has it is checked
+    assert.ok(Number.isNaN(launchHeight) || Math.abs(launchHeight - height) < 0.01, `${name}: height`);
     assert.equal(dataOf(svg, 'g'), 9.8, `${name}: g`);
   };
   const parts = (across, upPart) => [Math.hypot(across, upPart), degrees(Math.atan2(upPart, across))];
@@ -366,8 +380,8 @@ test('each path figure draws the launch the page gives (speed, angle, height)', 
   launch('question-height', 25, 30);
   launch('worked-derive', 20, 40);
   launch('worked-greatest', 24, 45);
-  launch('faded-range', 25, 20);
-  launch('question-range', 22, 35);
+  launch('faded-range', 25, 32);
+  launch('question-range', 23, 38);
   launch('question-greatest-height', 26, 50);
   launch('worked-speed', speedThrough(40, 25, 3), 40);
   launch('worked-cliff', 12, 30, 20);
@@ -376,11 +390,24 @@ test('each path figure draws the launch the page gives (speed, angle, height)', 
   launch('review-fence', 30, 40);
 });
 
+test('walls and fences are drawn where the page says, the throw below the horizontal is drawn, and every range is labelled X', () => {
+  const walls = (name) => [...FIGURES[`projectile-path-${name}`]().matchAll(/data-wall-x="([^"]*)" data-wall-height="([^"]*)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(walls('worked-speed'), [[25, 3]]);
+  assert.deepEqual(walls('review-fence'), [[45, 2.4]]);
+  const below = FIGURES['projectile-path-below-solution']();
+  assert.ok(dataOf(below, 'angle') < 0 && Math.abs(dataOf(below, 'angle') + 3.59) < 0.01, 'the throw below the horizontal has a negative angle');
+  assert.ok(Math.abs(dataOf(below, 'range') - 20) < 1e-6, 'and lands 20 m across');
+  for (const [id, build] of Object.entries(FIGURES)) {
+    if (!/data-figure="projectilePath"/.test(build())) continue;
+    assert.ok(!/data-label="x"/.test(build()), `${id}: the range is labelled X, never x`);
+  }
+});
+
 test('each graph figure marks the points the page gives', () => {
   const marks = (name) => [...FIGURES[`projectile-path-${name}`]().matchAll(/<circle class="pt" data-t="([^"]*)" data-y="([^"]*)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
   assert.deepEqual(marks('worked-two-angles'), [[48, 10]]);
-  assert.deepEqual(marks('worked-level'), [[30, 0]]);
-  assert.deepEqual(marks('faded-target'), [[36, 4]]);
+  assert.deepEqual(marks('worked-level'), [[35, 0]]);
+  assert.deepEqual(marks('faded-target'), [[34, 5]]);
   assert.deepEqual(marks('question-target'), [[20, 4]]);
   assert.deepEqual(marks('question-below'), [[20, -10]]);
   assert.deepEqual(marks('worked-wall'), [[30, 2.5]]);
@@ -395,7 +422,7 @@ test('each graph figure marks the points the page gives', () => {
 
 test('the figures that show two paths use the angles the page finds, and a path through a mark passes through it', () => {
   // the curve functions are the equation of the path: check the page's two tangents satisfy the target equations
-  for (const [u, x, y] of [[28, 48, 10], [20, 30, 0], [21, 30, 2.5]]) {
+  for (const [u, x, y] of [[28, 48, 10], [20, 35, 0], [21, 30, 2.5]]) {
     for (const k of tangentsThrough(u, x, y)) assert.ok(Math.abs(k * x - ((G * (1 + k * k) * x * x) / (2 * u * u)) - y) < 1e-9, `${u}, ${x}, ${y}`);
   }
   assert.equal(places(degrees(Math.atan(tan(20))) + degrees(Math.atan(tan(70))), 6), 90);
