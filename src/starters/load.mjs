@@ -6,7 +6,7 @@
 import { readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
-import { MATHS_TOPICS, THEMES, LEVELS } from './taxonomy.mjs';
+import { MATHS_TOPICS, THEMES, LEVELS, INTERACTIVES } from './taxonomy.mjs';
 import { CALENDAR } from './calendar.mjs';
 
 /**
@@ -25,6 +25,7 @@ import { CALENDAR } from './calendar.mjs';
  * @property {string[]} story    Two to four short paragraphs.
  * @property {StarterTask} task
  * @property {string} discuss    One question to talk about, with no single right answer.
+ * @property {string} [interactive] A box from INTERACTIVES in taxonomy.mjs, shown after the task.
  * @property {string} [notes]    For the teacher: background, myths, how to run it.
  * @property {string[]} sources  Where the facts were checked (titles, not links: the site has no outside links).
  *
@@ -54,6 +55,7 @@ export function checkStarter(raw, file) {
   if (!s || typeof s.slug !== 'string' || !SLUG.test(s.slug)) throw new Error(`${where}: bad slug`);
   for (const key of ['title', 'hook', 'discuss']) checkText(`${where}.${key}`, /** @type {any} */ (s)[key]);
   if (s.notes !== undefined) checkText(`${where}.notes`, s.notes);
+  if (s.interactive !== undefined && !(s.interactive in INTERACTIVES)) throw new Error(`${where}: unknown interactive "${s.interactive}"`);
   if (!(s.theme in THEMES)) throw new Error(`${where}: unknown theme "${s.theme}"`);
   if (!(s.level in LEVELS)) throw new Error(`${where}: unknown level "${s.level}"`);
   if (!Array.isArray(s.topics) || s.topics.length < 1 || s.topics.length > 3) throw new Error(`${where}: give one to three topics`);

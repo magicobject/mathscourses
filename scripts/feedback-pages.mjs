@@ -9,11 +9,13 @@ import { MAX_BOX_CODE_POINTS, RATING_STORAGE_KEY, TICKET_CLIENT_WAIT_MS } from '
 const COURSE_NAMES = { gcse: 'GCSE', 'a-level': 'A-level', ks3: 'KS3', ks2: 'KS2' };
 
 /**
- * The form is on every page of the four courses, except the teacher answer keys and the recordings review page.
+ * The form is on every page of the four courses and on every lesson starter page, except the teacher answer keys and the recordings review page.
  * Those are not pages a learner or parent reads (spec Q6, not yet decided: the safe answer is "leave them off").
  * @returns {{ course: string } | null}
  */
 export function feedbackCourseFor(slug) {
+  // Each lesson starter page (starters/1 to starters/365) gets it too; the starters index does not.
+  if (/^starters\/\d+$/.test(slug)) return { course: 'Lesson starters' };
   const match = /^courses\/(gcse|a-level|ks3|ks2)\/(.+)$/.exec(slug);
   if (!match) return null;
   const [, courseId, rest] = match;
@@ -23,12 +25,22 @@ export function feedbackCourseFor(slug) {
 
 const escapeAttribute = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
+/** The named character references that page titles use (the starters' titles have accents, quotes, pi and pounds). */
+const NAMED_ENTITIES = {
+  lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', pi: 'π', pound: '£', ndash: '–', mdash: '—', hellip: '…',
+  lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', eacute: 'é', Eacute: 'É', egrave: 'è', acirc: 'â', oacute: 'ó',
+  ouml: 'ö', uuml: 'ü', auml: 'ä', odblac: 'ő', ccedil: 'ç', aring: 'å', oslash: 'ø', times: '×', divide: '÷',
+};
+
 /** The page's short title: the part of the <title> before the first " | ", as plain single-line text. */
 export function feedbackTitleFor(fullTitle) {
   return fullTitle
     .split(' | ')[0]
     .replace(/<[^>]*>/g, '')
-    .replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, decimal) => String.fromCodePoint(Number(decimal)))
+    .replace(/&([A-Za-z]+);/g, (whole, name) => (name === 'amp' ? whole : NAMED_ENTITIES[name] ?? whole))
+    .replaceAll('&amp;', '&')
     .replace(/[\u0000-\u001F\u007F-\u009F؜‎‏‪-‮⁦-⁩]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -42,6 +54,7 @@ export function renderFeedback({ template, slug, fullTitle, base, buildId }) {
   if (!found) return '';
   const path = `/${slug}.html`;
   const title = feedbackTitleFor(fullTitle);
+  if (/&[#A-Za-z0-9]+;/.test(title)) throw new Error(`feedback: "${path}" has a title with an undecoded character reference: ${title}`);
   if (registry.has(path)) throw new Error(`feedback: "${path}" is built twice`);
   registry.set(path, { path, title, course: found.course });
   return template

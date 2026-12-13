@@ -65,11 +65,12 @@ function setUp() {
     setUpFilters();
   }
 
-  // Arrow keys move between starters, except while typing in a box.
+  // Arrow keys move between starters, except while typing in a box or anywhere in the feedback form (so a half-written
+  // note is never lost).
   document.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target;
-    if (target instanceof HTMLElement && target.closest('input, select, textarea, [contenteditable]')) return;
+    if (target instanceof HTMLElement && target.closest('input, select, textarea, [contenteditable], [data-page-feedback]')) return;
     const link = document.querySelector(`[data-st-key="${event.key}"]`);
     if (link instanceof HTMLAnchorElement) link.click();
   });

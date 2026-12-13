@@ -56,6 +56,8 @@ const MUST_CATCH = [
   ['self-naming with a combining mark', 'my na\u0301me is Sam', 'self'],
   ['a school name', 'We go to Oakfield School and it is fine', 'school'],
   ['an academy name', 'St Mary\u2019s Academy is where', 'school'],
+  // Accepted false alarm (security-architect, 13 Dec 2026): starters name historical colleges; a note quoting one is refused.
+  ['a historical college named in a starter', 'The Girton College date is wrong', 'school'],
   ['a college name', 'Hill College', 'school'],
   ['a school name after a generic word', 'The Greenacre Primary School teaches this', 'school'],
 ];

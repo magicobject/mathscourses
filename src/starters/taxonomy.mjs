@@ -35,3 +35,11 @@ export const LEVELS = /** @type {const} */ ({
   gcse: 'GCSE and up',
   alevel: 'A level',
 });
+
+/**
+ * Interactive boxes a starter can ask for with `interactive: '<name>'`. scripts/build-starters.mjs renders the box after
+ * "Have a go" and loads its script; the script must send nothing anywhere and fetch nothing from another site.
+ */
+export const INTERACTIVES = /** @type {const} */ ({
+  'dice-waltz': { script: 'js/dice-waltz.mjs', css: 'css/dice-waltz.css' },
+});

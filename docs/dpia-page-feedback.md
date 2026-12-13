@@ -55,7 +55,7 @@ Decision: do the DPIA (proposed; confirmed by the owner's signature in section 1
 - Data protection officer: **[Owner to decide: question 4]**.
 
 ### 2.2 What happens, step by step
-1. A visitor on a course page opens a small box called "Tell us about this page" and types in up to three free-text boxes (what they like, what is wrong or confusing, how to improve). They can also say whether they are a student, parent, teacher or "rather not say".
+1. A visitor on a course page or a lesson starter page opens a small box called "Tell us about this page" and types in up to three free-text boxes (what they like, what is wrong or confusing, how to improve). They can also say whether they are a student, parent, teacher or "rather not say".
 2. (rating) Before or instead of that, they can click one of three buttons, Happy, Not sure or Unhappy. That click sends only the page's path and the rating. A click never opens the form by itself; a "Tell us more" button does, if the person chooses (owner decision, 3 Dec 2026, spec Q25 and R16).
 3. The browser sends the note to the site's own server (a Cloudflare Worker). The browser sends only the page path, never a page title or full address.
 4. The Worker checks the request, uses the sender's internet (IP) address for a moment to count bursts (see 2.4), and emails the note to the owner. The email goes from `feedback@mathscourses.uk` to an address held as a secret, so the owner's address is not in the repo (owner decisions R1 and R2, 3 Dec 2026).
@@ -84,7 +84,7 @@ An IP address is personal data. We use it only to stop one place flooding the fo
 Collected directly from the visitor, one note at a time. Not combined with any other data. No profiling, no automated decisions, no tracking across pages or visits. The note is read by one person, the owner (privacy page: "the person who writes this site"). No notes are published or shared.
 
 ### 2.6 Scope
-- Who: anyone on the internet who uses a course page: students (including under 13), parents, teachers.
+- Who: anyone on the internet who uses a course page or a lesson starter page: students (including under 13), parents, teachers.
 - How many: unknown. **[Owner to decide: question 6]**. The worldwide cap limits it to 60 notes an hour and 200 a day. One address can send one note every 10 seconds (owner decision, Q18, 3 Dec 2026; `worker/limits.mjs`, `wrangler.json`). Known effect: pupils sharing one school address can send only one note per 10 seconds between them; the others are asked to wait and their text stays in the box.
 - Special category data (such as health) or data about criminal matters: **not collected on purpose**, but a free-text box cannot rule it out, which is why the delete-as-soon-as-read rule matters.
 - Geography: UK mainly is an assumption. **[Owner to decide: question 6]**. Cloudflare may process data outside the UK (see risk 5).
@@ -338,3 +338,6 @@ Lawful basis: Article 6(1)(c) for a request about the sender's own information (
   - Reply only when a reply is needed (a rights request, a real question). Most notes need none.
   - The first reply contains no personal data (section 12), and assumes a stranger may read it.
   - Revisit if replies become frequent, or if a reply is ever misused: a Gmail "Send mail as" alias for `contact@mathscourses.uk` through a free SMTP relay would fix it without a mailbox.
+
+## 14. Addendum: lesson starter pages (13 Dec 2026)
+The faces and the "Tell us about this page" box are added to each lesson starter page (`/starters/1.html` to `/starters/365.html`; not the starters index), labelled "Lesson starters" in the email and digest. Starters are shown by teachers to a class and browsed by students aged 11 to 14, an audience this assessment already covers. Nothing else changes: the same fields, Worker, screen, worldwide caps (still at most 200 notes a day), recipient, processor and retention. None of the section 10 review triggers is met. Classroom use: the form is collapsed by default and hidden while a starter is presented full screen, and the arrow keys that move between starters do nothing inside the form. Some starters name historical colleges and academies (for example Girton College, the Norwegian Academy); a note that repeats such a name is refused as a school name and the pupil is asked to reword. This is accepted, and no exception is added, because an exception for a college name would let a real school's name through (pinned in `test-unit/personal-details.test.mjs`). Security-architect design PASS, 13 Dec 2026.

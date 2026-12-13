@@ -851,6 +851,7 @@ export const STARTERS = [
   },
   {
     slug: 'mozart-dice-waltz-probability',
+    interactive: 'dice-waltz',
     title: "The dice game that writes waltzes",
     hook: "Roll two dice to write a piece of music. Which bars come up most?",
     theme: 'arts',

@@ -85,11 +85,62 @@ test('presenting hides the site’s header and footer and the teacher notes, and
   await expect(page.locator('header.site-header')).toBeHidden();
   await expect(page.locator('.st-teacher')).toBeHidden();
   await expect(page.locator('.st-story')).toBeVisible();
+  await expect(page.locator('[data-page-feedback]')).toBeHidden();
   await page.getByRole('button', { name: 'Stop presenting' }).click();
   await expect(page.locator('header.site-header')).toBeVisible();
 });
 
-for (const path of ['/starters/', '/starters/1.html', `/starters/${COUNT}.html`]) {
+test('the arrow keys do nothing inside the feedback form, so a half-written note is kept', async ({ page }) => {
+  await page.goto('/starters/5.html');
+  await page.locator('.page-feedback summary').click();
+  const liked = page.locator('#pf-liked');
+  await liked.fill('A good story');
+  await liked.press('ArrowRight');
+  await page.locator('#pf-send').focus();
+  await page.keyboard.press('ArrowRight');
+  await page.locator('.pf-face').first().focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page).toHaveURL(/\/starters\/5\.html$/);
+  await expect(liked).toHaveValue('A good story');
+});
+
+// The dice-waltz box on the Mozart dice-game starter (public/js/dice-waltz.mjs).
+const WALTZ_PAGE = '/starters/347.html';
+
+test('the dice waltz rolls sixteen bars, plays and stops, and its link brings the same waltz back', async ({ page }) => {
+  await page.goto(WALTZ_PAGE);
+  const box = page.locator('[data-dice-waltz]');
+  await expect(box.getByRole('heading', { name: 'Roll and play' })).toBeVisible();
+  const play = box.getByRole('button', { name: 'Play the waltz' });
+  await expect(play).toBeDisabled();
+  await box.getByRole('button', { name: 'Roll the dice' }).click();
+  await expect(box.locator('.dw-bars li')).toHaveCount(16);
+  await expect(box.locator('.dw-status')).toContainText('Rolled sixteen times');
+  await play.click();
+  const stop = box.getByRole('button', { name: 'Stop' });
+  await expect(stop).toHaveAttribute('aria-pressed', 'true');
+  await expect(box.locator('.dw-bars li.dw-now')).toHaveCount(1);
+  await stop.click();
+  await expect(box.getByRole('button', { name: 'Play the waltz' })).toHaveAttribute('aria-pressed', 'false');
+  const bars = await box.locator('.dw-bars li').allTextContents();
+  const href = await box.locator('.dw-link').getAttribute('href');
+  expect(href).toMatch(/^347\.html\?waltz=(\d{1,2},){15}\d{1,2}$/);
+  await page.goto(`/starters/${href}`);
+  await expect(page.locator('[data-dice-waltz] .dw-bars li')).toHaveText(bars);
+});
+
+test('a broken waltz in the address is ignored', async ({ page }) => {
+  await page.goto(`${WALTZ_PAGE}?waltz=1,2,3`);
+  await expect(page.locator('[data-dice-waltz] .dw-bars li')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Play the waltz' })).toBeDisabled();
+});
+
+test('only the dice-waltz starter has the box', async ({ page }) => {
+  await page.goto('/starters/1.html');
+  await expect(page.locator('[data-dice-waltz]')).toHaveCount(0);
+});
+
+for (const path of ['/starters/', '/starters/1.html', `/starters/${COUNT}.html`, `${WALTZ_PAGE}?waltz=7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7`]) {
   test(`${path} has no axe violations, light and dark, at 320px and with the answer and notes open`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     for (const scheme of ['light', 'dark'] as const) {
@@ -109,7 +160,7 @@ test('starter pages link only inside the site and ask no other host for anything
     const url = new URL(request.url());
     if (/^https?:$/.test(url.protocol) && url.host !== ownHost) otherHosts.push(url.host);
   });
-  for (const path of ['/starters/', '/starters/1.html', '/starters/200.html']) {
+  for (const path of ['/starters/', '/starters/1.html', '/starters/200.html', WALTZ_PAGE]) {
     await page.goto(path, { waitUntil: 'networkidle' });
     const outside = await page.locator('main a[href^="http"]').count();
     expect(outside, path).toBe(0);

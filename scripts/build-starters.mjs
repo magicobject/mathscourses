@@ -7,7 +7,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
-import { MATHS_TOPICS, THEMES, LEVELS } from '../src/starters/taxonomy.mjs';
+import { MATHS_TOPICS, THEMES, LEVELS, INTERACTIVES } from '../src/starters/taxonomy.mjs';
 import { loadStarters } from '../src/starters/load.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
 
@@ -81,6 +81,7 @@ function renderStarterPage(starter) {
           <p>${starter.task.answer}</p>
         </details>
       </section>
+      ${starter.interactive ? renderInteractive(starter.interactive) : ''}
       <section class="st-panel st-discuss" aria-labelledby="st-discuss-h">
         <h2 id="st-discuss-h">Talk about it</h2>
         <p>${starter.discuss}</p>
@@ -139,6 +140,24 @@ function renderIndex() {
 </main>`;
 }
 
+/** The box a starter asks for with `interactive`. Hidden until its script runs, so it never shows without working. */
+function renderInteractive(name) {
+  switch (name) {
+    case 'dice-waltz':
+      return `<section class="st-panel dw-box" aria-labelledby="dw-h" data-dice-waltz hidden>
+        <h2 id="dw-h">Roll and play</h2>
+        <p>Roll two dice sixteen times. Each total picks one bar from the game's table, and the sixteen bars make a waltz. Press play to hear it (turn your sound on).</p>
+        <p class="dw-buttons"><button type="button" class="btn dw-roll">Roll the dice</button> <button type="button" class="btn dw-play" aria-pressed="false" disabled>Play the waltz</button></p>
+        <p class="dw-status" role="status"></p>
+        <ol class="dw-bars"></ol>
+        <p class="dw-credit"><small>Music: the game's bars and table as transcribed by Justine Leon A. Uro (the mdg2abc project), shared under the Creative Commons licence CC BY 4.0, and changed into a form this page can play. Trills and slurs are left out.</small></p>
+        <p class="dw-share" hidden><a class="dw-link" href="#">A link to this waltz</a>, to play it again or compare it with someone else's.</p>
+      </section>`;
+    default:
+      throw new Error(`build-starters: no box for interactive "${name}"`);
+  }
+}
+
 const common = {
   base: '../',
   active: null,
@@ -164,6 +183,10 @@ for (const starter of starters) {
     slug: `starters/${starter.number}`,
     title: `${plain(starter.title)}: Maths Starter ${starter.number} | Maths Courses`,
     description: plain(`${starter.hook} A maths lesson starter: ${starter.title}.`),
+    ...(starter.interactive ? {
+      extraCss: [...common.extraCss, INTERACTIVES[starter.interactive].css],
+      extraModuleScripts: [...common.extraModuleScripts, INTERACTIVES[starter.interactive].script],
+    } : {}),
   }, renderStarterPage(starter));
 }
 console.log(`built public/starters/ (${count} starters)`);
