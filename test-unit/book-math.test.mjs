@@ -155,3 +155,33 @@ test('inverse hyperbolic function names are upright words, in both spellings', (
   }
   assert.match(toMathML('arsinh(x)=ln(x+sqrt(x^2+1))'), /<mi mathvariant="normal">arsinh<\/mi>/);
 });
+
+test('"sim" is "is distributed as": drawn as \u223c, an operator, read in full in the text alternative', () => {
+  const math = toMathML('X sim B(10, 0.3)');
+  assert.match(math, /<mi>X<\/mi><mo>\u223c<\/mo><mi>B<\/mi>/);
+  assert.match(math, /alttext="X is distributed as B\(10, 0\.3\)"/);
+  assert.equal(toLinear('X sim B(n, p)'), 'X ~ B(n, p)', 'answer keys and search keep the plain tilde');
+  assert.equal(toLinear('X sim N(mu, sigma^2)'), 'X ~ N(mu, sigma^2)');
+  // only the whole word: letters that happen to contain it are still single variables
+  assert.equal(toLinear('xsim'), 'xsim');
+  assert.doesNotMatch(toMathML('xsim'), /\u223c/);
+});
+
+test('"given" is the conditional bar: drawn as \u2223, an operator, read "given", typed "|"', () => {
+  const math = toMathML('P(A given B)');
+  assert.match(math, /<mi>A<\/mi><mo>\u2223<\/mo><mi>B<\/mi>/);
+  assert.match(math, /alttext="P\(A given B\)"/);
+  assert.equal(toLinear('P(A given B)'), 'P(A | B)', 'answer keys and search show the bar');
+  assert.equal(toLinear('P(B given A)=0.3'), 'P(B | A) = 0.3');
+  // only the whole word: a run of letters that contains it is still single variables
+  assert.equal(toLinear('xgiven'), 'xgiven');
+  assert.doesNotMatch(toMathML('xgiven'), /\u2223/);
+});
+
+test('bar(x) is a mean: x with a macron accent over it, read "x bar"', () => {
+  assert.equal(toMathML('bar(x)'), '<math alttext="x bar"><mover accent="true"><mrow><mi>x</mi></mrow><mo>\u00af</mo></mover></math>');
+  assert.match(toMathML('bar(X)=5.2'), /alttext="X bar = 5\.2"/);
+  assert.equal(toLinear('bar(x)'), 'x bar', 'answer keys and search say it in words');
+  assert.match(toMathML('frac(sum x, n)=bar(x)'), /<mover accent="true"><mrow><mi>x<\/mi><\/mrow><mo>\u00af<\/mo><\/mover>/);
+  assert.throws(() => toMathML('bar(x, y)'), /bar\(\.\.\.\) needs 1 part/);
+});

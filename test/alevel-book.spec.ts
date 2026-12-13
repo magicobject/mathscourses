@@ -8,7 +8,8 @@ const PUBLIC = join(__dirname, '..', 'public');
 
 test.describe('the A-level book is public (decision, 9 Dec 2026): linked from the Courses and home pages, indexed, answer keys stay noindex', () => {
   test('only the Courses page links to it, once, to its home page; the sitemap lists its home page and glossary but no answer key', async ({ page }) => {
-    const toBook = 'a:not([href^="http"])[href*="a-level"], a:not([href^="http"])[href*="alevel"]';
+    // a-level/ (with the slash), so a link to the Statistics book (a-level-statistics/) is not counted as one to this book
+    const toBook = 'a:not([href^="http"])[href*="a-level/"], a:not([href^="http"])[href*="alevel"]';
     for (const sitePage of [...ALL_PAGES, { path: '/404.html' }]) {
       // the Courses page and (the owner's decision, 6 Dec 2026) the home page's course list each link to it once
       if (['/courses/', '/courses', '/index.html'].includes(sitePage.path)) continue;
@@ -90,6 +91,8 @@ test.describe('the A-level hub', () => {
     await expect(page.locator('.book-year', { hasText: 'Further Pure' })).toContainText('Complete');
     await expect(page.locator('.book-year', { hasText: 'Further Pure' })).not.toContainText(/in progress|first topics/i);
     await expect(page.locator('.book-year a[href="../further-pure/"]')).toHaveCount(1);
+    // the statistics half of A-level Mathematics: one link to its own book
+    await expect(page.locator('#statistics .book-year a[href="../a-level-statistics/"]')).toHaveCount(1);
   });
 
   test('Year 2 is a section like Year 1: all 26 topics are ready and every one is a link', async ({ page }) => {

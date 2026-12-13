@@ -10,10 +10,13 @@
 //   brackets           ( ) [ ]
 //   fraction           frac(a, b)             square root   sqrt(x)         nth root   root(3, x)
 //   modulus            abs(x)                 vector        vec(a)          unit hat  hat(a)
+//   mean (bar)         bar(x)                 (x with a macron over it, read "x bar")
 //   matrix             mat(1, 2; 3, 4)   (rows split on ;  entries on ,  1 to 4 by 1 to 4)   determinant   dmat(1, 2; 3, 4)
 //   integral           int(a, b)  or  int()   then write the rest after it:   int(0, 2) x^2 dx
 //   sum                sum(r=1, n)  or  sum(r=1, infinity)
 //   limit              lim(x -> 0)
+//   distributed as     X sim B(n, p)          (drawn as a tilde operator, read "is distributed as")
+//   given              P(A given B)           (the conditional bar, an operator, read "given"; plain text "P(A | B)")
 //   text               "for all x"            spacing       ~   (a gap)      infinity   infinity
 //   degrees            30deg
 //   a derivative       frac(dy, dx)   frac(d^2y, dx^2)   (d and the letter are drawn as separate pieces)
@@ -26,7 +29,7 @@ const GREEK = {
   pi: 'π', theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ',
   lambda: 'λ', mu: 'μ', sigma: 'σ', phi: 'φ', omega: 'ω', epsilon: 'ε', rho: 'ρ', tau: 'τ',
 };
-const FUNCS = new Set(['frac', 'sqrt', 'root', 'abs', 'vec', 'hat', 'int', 'sum', 'lim', 'col', 'nCr', 'mat', 'dmat']);
+const FUNCS = new Set(['frac', 'sqrt', 'root', 'abs', 'vec', 'hat', 'int', 'sum', 'lim', 'col', 'nCr', 'mat', 'dmat', 'bar']);
 const MAX_MATRIX_SIDE = 4;
 // Named symbols: written as a word, drawn as the sign. kind 'set' is a double-struck letter, 'op' an operator sign.
 const SYMS = {
@@ -34,6 +37,8 @@ const SYMS = {
   elementof: ['∈', 'in', 'op'], notelementof: ['∉', 'not in', 'op'], union: ['∪', 'union', 'op'], intersect: ['∩', 'intersect', 'op'],
   implies: ['⇒', '=>', 'op'], iff: ['⇔', '<=>', 'op'], mapsto: ['↦', '->', 'op'], therefore: ['∴', 'therefore', 'op'], prop: ['∝', 'prop', 'op'],
   plusminus: ['±', '+-', 'op'],
+  sim: ['\u223c', '~', 'op'], // X sim B(n, p): 'is distributed as'
+  given: ['\u2223', '|', 'op'], // P(A given B): the conditional bar, read 'given'
 };
 // What a screen reader should say for a sign that is typed as characters (the alttext only; toLinear keeps the typed form).
 // A comparison gets "is" in front of it unless it is part of a chain such as 0 <= t <= 2, where "is" would repeat.
@@ -41,7 +46,7 @@ const SPOKEN_SIGNS = {
   '->': 'tends to', '<=': 'less than or equal to', '>=': 'greater than or equal to', '!=': 'is not equal to',
   '=>': 'implies', '<=>': 'if and only if', '+-': 'plus or minus', '/': 'over',
 };
-const SPOKEN_NAMED = { mapsto: 'maps to', implies: 'implies', iff: 'if and only if', plusminus: 'plus or minus' };
+const SPOKEN_NAMED = { mapsto: 'maps to', implies: 'implies', iff: 'if and only if', plusminus: 'plus or minus', sim: 'is distributed as', given: 'given' };
 const IS_COMPARISON = new Set(['<=', '>=']);
 const IS_INEQUALITY = new Set(['<', '>', '<=', '>=']);
 const OPS = [['<=>', '⇔', '<=>'], ['=>', '⇒', '=>'], ['+-', '±', '+-'], ['<=', '≤', '<='], ['>=', '≥', '>='], ['!=', '≠', '!='], ['~=', '≈', '≈'], ['->', '→', '->'], ['+', '+', '+'], ['-', '−', '-'], ['*', '×', '*'], ['=', '=', '='], ['<', '&lt;', '<'], ['>', '&gt;', '>'], [',', ',', ','], [';', ';', ';'], [':', ':', ':'], ['/', '/', '/'], ['!', '!', '!']];
@@ -183,7 +188,7 @@ function parse(src) {
     if (peek()?.t !== ')') fail(src, `${name}( is never closed`);
     take();
     if (current.length || args.length) args.push(current);
-    const need = { frac: 2, sqrt: 1, root: 2, abs: 1, vec: 1, hat: 1 }[name];
+    const need = { frac: 2, sqrt: 1, root: 2, abs: 1, vec: 1, hat: 1, bar: 1 }[name];
     if (need && args.length !== need) fail(src, `${name}(...) needs ${need} part${need > 1 ? 's' : ''} separated by commas`);
     if (name === 'int' && args.length !== 0 && args.length !== 2) fail(src, 'int() needs no limits, or int(lower, upper)');
     if (name === 'sum' && args.length !== 2) fail(src, 'sum(start, end) needs two parts, for example sum(r=1, n)');
@@ -278,6 +283,7 @@ function mlFunc({ name, args }) {
     case 'abs': return `<mrow><mo>|</mo>${mlSeq(args[0])}<mo>|</mo></mrow>`;
     case 'vec': return `<mover><mrow>${mlSeq(args[0])}</mrow><mo>→</mo></mover>`;
     case 'hat': return `<mover><mrow>${mlSeq(args[0])}</mrow><mo>^</mo></mover>`;
+    case 'bar': return `<mover accent="true"><mrow>${mlSeq(args[0])}</mrow><mo>\u00af</mo></mover>`;
     case 'int': return args.length ? `<msubsup><mo>∫</mo>${a(0)}${a(1)}</msubsup>` : '<mo>∫</mo>';
     case 'sum': return `<munderover><mo>∑</mo>${a(0)}${a(1)}</munderover>`;
     case 'col': return `<mrow><mo>(</mo><mtable>${args.map((row) => `<mtr><mtd>${mlSeq(row)}</mtd></mtr>`).join('')}</mtable><mo>)</mo></mrow>`;
@@ -407,6 +413,7 @@ function linFunc({ name, args }) {
     case 'abs': return `|${t(0)}|`;
     case 'vec': return `vector ${t(0)}`;
     case 'hat': return `${t(0)}-hat`;
+    case 'bar': return `${t(0)} bar`;
     case 'int': return args.length ? `integral from ${t(0)} to ${t(1)} of` : 'integral of';
     case 'sum': return `sum from ${t(0)} to ${t(1)} of`;
     case 'col': return `column vector (${args.map((_, i) => t(i)).join(', ')})`;

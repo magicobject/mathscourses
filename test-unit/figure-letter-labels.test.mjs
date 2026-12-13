@@ -29,7 +29,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const COURSES = join(import.meta.dirname, '..', 'public', 'courses');
-const COURSE_NAMES = ['ks2', 'ks3', 'gcse', 'a-level', 'further-pure'];
+const COURSE_NAMES = ['ks2', 'ks3', 'gcse', 'a-level', 'further-pure', 'a-level-statistics'];
 
 const ENTITIES = { '&theta;': 'θ', '&alpha;': 'α', '&beta;': 'β', '&phi;': 'φ', '&sup2;': '²', '&minus;': '−', '&times;': '×', '&nbsp;': ' ' };
 const decode = (text) => text.replace(/&[a-z]+;/g, (entity) => ENTITIES[entity] ?? ' ').replace(/&#?[a-z0-9]+;/gi, ' ');

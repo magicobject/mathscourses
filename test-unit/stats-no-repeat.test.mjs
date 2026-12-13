@@ -1,0 +1,299 @@
+// The A-level Statistics book's no-repeat rules (docs/alevel-statistics-plan.md section 7, docs/course-lessons.md
+// sections 1 and 5), checked on every Statistics topic page from the first one:
+//  1. no question repeats the data of a worked example, a faded example, a Key idea or an earlier question on the page
+//     (the same numbers in the same order, the same expression, or the same problem text);
+//  2. no question's answer is a number printed in the question itself;
+//  3. no "Type it like" sample is the answer.
+//  4. no faded example's blank has its answer printed later in the same step;
+//  5. no multiple-choice question's right option is, word for word, a sentence or expression printed earlier on the page
+//     outside the questions.
+// A repeat that is intended (a running example asked something genuinely new) goes in ALLOWED_REUSE with its reason.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { TOPICS } from '../src/book/stats/topics.mjs';
+import { problemTextOf, setupOfProblem } from './support/faded-examples.mjs';
+
+const pagesFolder = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'pages', 'courses', 'a-level-statistics');
+
+// { page, question: a piece of the question's (or, for a blank, the step's) text,
+//   rule: 'repeat' | 'answer-in-question' | 'blank-answer-shown' | 'choice-printed-earlier', reason }
+// Found 12 Dec 2026 when the marks label and the accuracy phrase stopped counting as data (they had kept these apart):
+const ALLOWED_REUSE = [
+  { page: 'outliers-cleaning', question: 'By how much does the mean of the 8 values above go down', rule: 'repeat', reason: 'The same 8 values as the median question just above it, on purpose: removing 14.2 moves the mean far more than the median, which is the point of the pair. Author to confirm.' },
+  { page: 'outliers-cleaning', question: 'Find the upper limit of the mean &plusmn; 2 standard deviations rule', rule: 'repeat', reason: 'Shares only the name of the rule (mean plus or minus 2 standard deviations, divisor n) with the earlier question; the data are different.' },
+  { page: 'single-variable', question: 'One of the 360 months is chosen at random', rule: 'repeat', reason: 'Shares only the size of the data set (360 months) and a 30 with the Lerwick question; this one is about the Oxford histogram, different data.' },
+];
+
+const TAG = /<\/?[a-z][a-z0-9]*(?:\s[^<>]*)?>/gi;
+const textOf = (html) => html.replace(TAG, ' ').replace(/&hellip;/g, ' ').replace(/\s+/g, ' ').trim();
+const withoutTypedSample = (html) => html.replace(/Type it like <span class="typed">[\s\S]*?<\/span>\.?/g, ' ');
+// The marks label ("[2 marks]") and the accuracy asked for ("to 3 significant figures", "to 4 decimal places") are not
+// data: two exam parts that share only them are not repeats, and an answer of 3 is not printed by them.
+const withoutMarksAndAccuracy = (text) => text.replace(/\[\d+ marks?\]/gi, ' ').replace(/\bto (?:\d+|one|two|three|four) (?:significant figures?|decimal places?|s\.f\.|d\.p\.)/gi, ' ');
+
+/** The numbers a text prints, in order, as strings ("1,200" and "&minus;3" read as 1200 and -3). */
+export function numbersIn(text) {
+  const plain = text.replace(/&minus;|−/g, '-').replace(/(\d),(\d{3})(?!\d)/g, '$1$2');
+  return (plain.match(/-?\d+(?:\.\d+)?/g) ?? []).map((n) => String(Number(n)));
+}
+
+const containsRun = (haystack, needle) => {
+  for (let start = 0; start + needle.length <= haystack.length; start += 1) {
+    if (needle.every((value, i) => haystack[start + i] === value)) return true;
+  }
+  return false;
+};
+
+/** Everything that sets data on a page, in page order: examples, Key ideas and questions. */
+export function settersOn(html) {
+  const setters = [];
+  const pattern = /<div class="(worked(?: faded)?|key|q)"[^>]*>([\s\S]*?)(?=<div class="(?:worked|key|q)[" ]|<\/section>)/g;
+  for (const match of html.matchAll(pattern)) {
+    const [, kind, body] = match;
+    const line = html.slice(0, match.index).split('\n').length;
+    if (kind === 'q') {
+      const qtext = /<p class="qtext">([\s\S]*?)<\/p>/.exec(body)?.[1] ?? '';
+      const answers = (/data-answers="([^"]*)"/.exec(match[0].slice(0, match[0].indexOf('>') + 1))?.[1] ?? '').split(';').filter(Boolean);
+      const typed = [...qtext.matchAll(/<span class="typed">([\s\S]*?)<\/span>/g)].map((m) => textOf(m[1]));
+      const problem = textOf(withoutTypedSample(qtext));
+      const data = withoutMarksAndAccuracy(problem);
+      setters.push({ kind, line, problem, setup: setupOfProblem(data), numbers: numbersIn(data), answers, typed });
+    } else {
+      const problem = kind === 'key' ? textOf(body) : problemTextOf(body);
+      const data = withoutMarksAndAccuracy(problem);
+      setters.push({ kind, line, problem, setup: setupOfProblem(data), numbers: numbersIn(data) });
+    }
+  }
+  return setters;
+}
+
+/** A question repeats an earlier setter when it sets the same problem, the same expressions and numbers in the same
+ * order, an expression holding two or more numbers (such as B(20, 0.3)) set again, or a run of three or more of the same
+ * numbers in the same order (a data set copied from above). */
+export function repeatsEarlier(question, earlier) {
+  if (question.problem && question.problem === earlier.problem) return true;
+  // One expression on its own is data only when it holds a number (B(20, 0.3)); a lone {m:X} or {m:r} is a name.
+  const isOneExpression = question.setup.length === 1 && question.setup[0].startsWith('{') && numbersIn(question.setup[0]).length > 0;
+  if ((question.setup.length >= 2 || isOneExpression) && question.setup.join(' ') === earlier.setup.join(' ')) return true;
+  // A distribution or other expression with two or more numbers in it, such as B(20, 0.3), set again.
+  const expressionsWithData = question.setup.filter((part) => part.startsWith('{') && numbersIn(part).length >= 2);
+  if (expressionsWithData.some((part) => earlier.setup.includes(part))) return true;
+  return question.numbers.length >= 3 && containsRun(earlier.numbers, question.numbers);
+}
+
+const sameValue = (a, b) => a.replace(/\s+/g, '') === b.replace(/\s+/g, '');
+
+/** Every broken rule on one page, as readable lines. */
+export function noRepeatProblems(page, html, allowed = ALLOWED_REUSE) {
+  const isAllowed = (question, rule) => allowed.some((entry) => entry.page === page && entry.rule === rule && question.problem.includes(entry.question));
+  const problems = [];
+  const setters = settersOn(html);
+  setters.forEach((setter, index) => {
+    if (setter.kind !== 'q') return;
+    const where = `${page}:${setter.line}`;
+    const repeated = setters.slice(0, index).find((earlier) => repeatsEarlier(setter, earlier));
+    if (repeated && !isAllowed(setter, 'repeat')) problems.push(`${where} repeats the ${repeated.kind === 'q' ? 'question' : repeated.kind} at line ${repeated.line}: "${setter.problem.slice(0, 70)}"`);
+    const numericAnswers = setter.answers.filter((answer) => /^-?\d+(?:\.\d+)?$/.test(answer.trim()));
+    const printed = numericAnswers.find((answer) => setter.numbers.includes(String(Number(answer))));
+    if (printed !== undefined && !isAllowed(setter, 'answer-in-question')) problems.push(`${where} prints its own answer ${printed}: "${setter.problem.slice(0, 70)}"`);
+    const typedAnswer = setter.typed.find((sample) => setter.answers.some((answer) => sameValue(sample, answer)));
+    if (typedAnswer !== undefined) problems.push(`${where} has the answer as its "Type it like" sample (${typedAnswer})`);
+  });
+  for (const { line, step, answer } of blankAnswersShownLater(html)) {
+    if (!isAllowed({ problem: step }, 'blank-answer-shown')) problems.push(`${page}:${line} a faded blank's answer ${answer} is printed later in the same step: "${step.slice(0, 70)}"`);
+  }
+  for (const { line, problem, option } of choicesPrintedEarlier(html)) {
+    if (!isAllowed({ problem }, 'choice-printed-earlier')) problems.push(`${page}:${line} the right option is printed earlier on the page: "${option.slice(0, 70)}"`);
+  }
+  return problems;
+}
+
+// ---------- answers shown before the student gives them ----------
+// (a) A faded example's blank whose answer is printed later in the same step ("n = ___ because there are 15 trials").
+// (b) A multiple-choice question whose right option is, word for word, a sentence or expression printed earlier on the
+//     page outside the questions (in a lesson, a Key idea, a worked or faded example or a caption).
+
+const ENTITIES = { '&ldquo;': '"', '&rdquo;': '"', '&lsquo;': "'", '&rsquo;': "'", '&amp;': '&', '&nbsp;': ' ', '&ndash;': '-', '&mdash;': '-', '&minus;': '-' };
+const QUESTION_BLOCK = /<div class="q"[^>]*>[\s\S]*?(?=<div class="(?:worked|key|q)[" ]|<\/section>)/g;
+const lineAt = (html, index) => html.slice(0, index).split('\n').length;
+
+/** Text compared word for word: tags dropped, entities read, maths written without spaces, words in lower case
+ * (maths keeps its case: P and p differ), no full stop at the end, no "It is" in front. */
+export function normalisedStatement(html) {
+  const pieces = textOf(html.replace(/&[a-z]+;/g, (entity) => ENTITIES[entity] ?? entity)).split(/(\{md?:[^{}]*\})/);
+  return pieces
+    .map((piece) => (piece.startsWith('{') ? `{m:${piece.replace(/^\{md?:/, '').replace(/\s+/g, '')}` : piece.toLowerCase()))
+    .join('')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\s*[.,;:!?]+$/, '')
+    .replace(/^(?:it is|it's|they are) /, '');
+}
+
+/** The blanks of each faded example whose answer is printed after the blank in the same step. */
+export function blankAnswersShownLater(html) {
+  const found = [];
+  for (const block of html.matchAll(/<div class="worked faded"[^>]*>([\s\S]*?)(?=<div class="(?:worked|key|q)[" ]|<\/section>)/g)) {
+    const steps = block[1].replace(/<details[\s\S]*?<\/details>/g, '');
+    for (const step of steps.matchAll(/<(li|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+      const blanks = [...step[2].matchAll(/<span class="blank" data-answers="([^"]*)">[\s\S]*?<\/span>/g)];
+      for (const blank of blanks) {
+        const after = step[2].slice(blank.index + blank[0].length).replace(/<span class="blank"[^>]*>[\s\S]*?<\/span>/g, ' ')
+          .replace(/\(type [^()]* or [^()]*\)/g, ' '); // an instruction listing the choices, such as (type are or are not)
+        const afterText = textOf(after);
+        const shown = blank[1].split(';').filter(Boolean).find((answer) => (/^-?\d+(?:\.\d+)?$/.test(answer.trim())
+          ? numbersIn(afterText).includes(String(Number(answer)))
+          : answer.trim().length >= 2 && afterText.replace(/\s+/g, '').toLowerCase().includes(answer.replace(/\s+/g, '').toLowerCase())));
+        if (shown !== undefined) found.push({ line: lineAt(html, block.index + block[0].indexOf(step[0])), step: textOf(step[2]), answer: shown });
+      }
+    }
+  }
+  return found;
+}
+
+/** Every sentence, quoted sentence, whole line and maths expression printed outside the question blocks, normalised. */
+function statementsOutsideQuestions(html) {
+  const outside = html.replace(QUESTION_BLOCK, ' ');
+  const lines = outside.replace(/<(?:p|li|h[1-6]|figcaption|summary|td|th|dt|dd)\b[^>]*>|<\/(?:p|li|h[1-6]|figcaption|summary|td|th|dt|dd)>|<br\s*\/?>/g, '\n').split('\n');
+  const statements = new Set();
+  for (const line of lines) {
+    const text = textOf(line);
+    if (!text) continue;
+    statements.add(normalisedStatement(text));
+    for (const sentence of text.split(/(?<=[.!?])\s+(?=[A-Z{"])/)) statements.add(normalisedStatement(sentence));
+    for (const expression of text.match(/\{md?:[^{}]*\}/g) ?? []) statements.add(normalisedStatement(expression));
+    for (const quoted of text.matchAll(/&ldquo;([\s\S]*?)&rdquo;/g)) statements.add(normalisedStatement(quoted[1])); // a sentence quoted in a sentence
+  }
+  statements.delete('');
+  return statements;
+}
+
+/** The multiple-choice questions whose right option is printed earlier on the page outside the questions. */
+export function choicesPrintedEarlier(html) {
+  const found = [];
+  for (const question of html.matchAll(QUESTION_BLOCK)) {
+    if (!/^<div class="q"[^>]*data-type="mc"/.test(question[0])) continue;
+    // The closing tag ends the last question block above, which would otherwise run to the end of the slice.
+    const earlier = statementsOutsideQuestions(`${html.slice(0, question.index)}</section>`);
+    for (const option of question[0].matchAll(/<li data-correct[^>]*>([\s\S]*?)<\/li>/g)) {
+      const statement = normalisedStatement(option[1]);
+      if (earlier.has(statement)) {
+        const qtext = /<p class="qtext">([\s\S]*?)<\/p>/.exec(question[0])?.[1] ?? '';
+        found.push({ line: lineAt(html, question.index), problem: textOf(qtext), option: textOf(option[1]) });
+      }
+    }
+  }
+  return found;
+}
+
+// ---------- the detector ----------
+
+const page = (...blocks) => `<section>${blocks.join('\n')}</section>`;
+const worked = (problem) => `<div class="worked"><h3>Worked example</h3><p>${problem}</p><ol class="steps"><li>a</li></ol></div>`;
+const key = (text) => `<div class="key"><p>${text}</p></div>`;
+const question = (qtext, answers = '0.5') => `<div class="q" data-answers="${answers}" data-mode="value"><p class="qtext">${qtext}</p><ol class="ladder"><li>h</li></ol></div>`;
+
+test('the detector flags a data set, an expression or a problem copied from above', () => {
+  const data = 'The masses, in grams, are 12, 15, 15, 18 and 21. Find the mean.';
+  assert.equal(noRepeatProblems('t', page(worked(data), question('Find the median of the masses 12, 15, 15, 18 and 21.', '15.5'))).length, 1);
+  assert.equal(noRepeatProblems('t', page(key('{m:X~B(20, 0.3)} has mean 6.'), question('{m:X~B(20, 0.3)}. Find the variance.', '4.2'))).length, 1);
+  assert.equal(noRepeatProblems('t', page(question('Find P(A) when P(A or B) is 0.7.', '0.25'), question('Find P(A) when P(A or B) is 0.7.', '0.25'))).length, 1);
+});
+
+test('the detector leaves new data alone, and does not count the "Type it like" sample as data', () => {
+  const data = 'The masses, in grams, are 12, 15, 15, 18 and 21. Find the mean.';
+  assert.deepEqual(noRepeatProblems('t', page(worked(data), question('The masses, in grams, are 11, 14, 17, 19 and 26. Find the mean. Type it like <span class="typed">2.5</span>.', '17.4'))), []);
+});
+
+test('the detector flags an answer printed in its own question and a "Type it like" sample that is the answer', () => {
+  assert.deepEqual(noRepeatProblems('t', page(question('A bag has 3 red and 4 blue counters. How many red counters are there?', '3'))), [
+    't:1 prints its own answer 3: "A bag has 3 red and 4 blue counters. How many red counters are there?"',
+  ]);
+  assert.deepEqual(noRepeatProblems('t', page(question('Find P(X = 2) when X ~ B(6, 0.5). Type it like <span class="typed">0.234</span>.', '0.234'))), [
+    't:1 has the answer as its "Type it like" sample (0.234)',
+  ]);
+});
+
+test('an allowed reuse is accepted only for its own page, rule and question', () => {
+  const html = page(question('A bag has 3 red and 4 blue counters. How many red counters are there?', '3'));
+  const allowed = [{ page: 't', question: 'How many red counters', rule: 'answer-in-question', reason: 'test' }];
+  assert.deepEqual(noRepeatProblems('t', html, allowed), []);
+  assert.equal(noRepeatProblems('u', html, allowed).length, 1);
+});
+
+const faded = (steps) => `<div class="worked faded"><h3>Now you finish it</h3><p>A dice is rolled.</p><ol class="steps">${steps.map((step) => `<li>${step}</li>`).join('')}</ol><details class="check-line"><summary>Check my answer</summary><p>So n = 15.</p></details></div>`;
+const blank = (answers) => `<span class="blank" data-answers="${answers}">___</span>`;
+const choice = (qtext, right, wrong = 'Something else') => `<div class="q" data-type="mc"><p class="qtext">${qtext}</p><ul class="options"><li data-correct>${right}</li><li data-why="w">${wrong}</li></ul></div>`;
+
+test('the detector flags a faded blank whose answer is printed later in the same step, and only later in that step', () => {
+  assert.deepEqual(noRepeatProblems('t', page(faded([`The number of trials is {m:n=}${blank('15')}, one for each of the 15 questions.`]))), [
+    't:1 a faded blank\'s answer 15 is printed later in the same step: "The number of trials is {m:n=} ___ , one for each of the 15 questions."',
+  ]);
+  assert.equal(noRepeatProblems('t', page(faded([`A success has probability {m:p=}${blank('0.25')}, so {m:1-p=0.75}. The probability is {m:0.25}.`]))).length, 1);
+  assert.equal(noRepeatProblems('t', page(faded([`The sample is a ${blank('census')}, a census of every member.`]))).length, 1, 'a word answer');
+  // Printed before the blank, in another step, or in the check-line: not this rule.
+  assert.deepEqual(noRepeatProblems('t', page(faded([`There are 15 questions, so {m:n=}${blank('15')}.`, `And {m:p=}${blank('0.25')}.`, 'One in 4 is 0.25.']))), []);
+  // An instruction that lists the choices, such as (type are or are not), gives nothing away.
+  assert.deepEqual(noRepeatProblems('t', page(faded([`So A and B ${blank('are')} mutually exclusive (type are or are not).`]))), []);
+  // Another blank's answer later in the step is not printed text.
+  assert.deepEqual(noRepeatProblems('t', page(faded([`{m:n=}${blank('15')} and {m:15p=}${blank('3.75')}.`]))), ['t:1 a faded blank\'s answer 15 is printed later in the same step: "{m:n=} ___ and {m:15p=} ___ ."']);
+});
+
+test('the detector flags a multiple-choice right option printed word for word earlier on the page outside the questions', () => {
+  const lesson = '<p>A census is when every member of the population is included. A sample is part of it.</p>';
+  assert.deepEqual(noRepeatProblems('t', page(lesson, choice('What is a census?', 'When every member of the population is included'))), []);
+  assert.deepEqual(noRepeatProblems('t', page(lesson, choice('What is a census?', 'A census is when every member of the population is included.'))), [
+    't:2 the right option is printed earlier on the page: "A census is when every member of the population is included."',
+  ]);
+  // An expression: maths spacing does not matter, its letter case does, and "It is" in front is ignored.
+  const key = '<div class="key"><p>{m:P(X=3)=nCr(7, 3)*0.2^3*0.8^4}, and the mean is {m:np}.</p></div>';
+  assert.equal(noRepeatProblems('t', page(key, choice('Which is the mean?', 'It is {m:n p}'))).length, 1);
+  // A sentence quoted inside another sentence counts as printed.
+  const quoting = '<p>&ldquo;Not independent&rdquo; is not enough. &ldquo;People share colds, so the trials are not independent&rdquo; says why.</p>';
+  assert.equal(noRepeatProblems('t', page(quoting, choice('Criticise the model.', 'People share colds, so the trials are not independent'))).length, 1);
+  assert.deepEqual(noRepeatProblems('t', page(key, choice('Which is the mean?', 'It is {m:nP}'))), []);
+  // Text inside an earlier question (its options, hints, solutions) is not counted, nor text after the question.
+  assert.deepEqual(noRepeatProblems('t', page(choice('Pick one.', 'A simple random sample'), choice('Pick another.', 'A simple random sample', 'A census'))), []);
+  assert.deepEqual(noRepeatProblems('t', page(choice('What is a census?', 'Every member is included'), '<p>Every member is included.</p>')), []);
+});
+
+test('normalisedStatement reads entities, drops tags and a closing full stop, and keeps the case of maths', () => {
+  assert.equal(normalisedStatement('It is <b>the &ldquo;whole&rdquo; list</b>.'), 'the "whole" list');
+  assert.equal(normalisedStatement('{md:X sim B(10,  0.3)}'), '{m:XsimB(10,0.3)}');
+  assert.notEqual(normalisedStatement('{m:P}'), normalisedStatement('{m:p}'));
+});
+
+test('the marks label and the accuracy asked for are not data: exam parts that share only them are not repeats', () => {
+  const part = (letter, task) => question(`<b>(${letter})</b> [2 marks] ${task}, to 3 significant figures. Type the number only.`, '0.123');
+  assert.deepEqual(noRepeatProblems('t', page(part('a', 'Find the mean of X'), part('b', 'Find the variance of X'))), []);
+  assert.deepEqual(noRepeatProblems('t', page(question('[1 mark] Find P(A), to 4 decimal places.', '0.5'), question('[1 mark] Find P(B), to 4 decimal places.', '0.5'))), []);
+  // The answer 3 is not "printed in the question" by "to 3 significant figures" or "[3 marks]".
+  assert.deepEqual(noRepeatProblems('t', page(question('[3 marks] How many values lie above the mean? Give your answer as a whole number, to 3 significant figures.', '3'))), []);
+  // A lone letter such as {m:X} or {m:r} is a name, not data: two questions that share only it are not repeats.
+  assert.deepEqual(noRepeatProblems('t', page(question('[2 marks] State two conditions for a binomial model of {m:X}.', '0'), question('[1 mark] Find the mean of {m:X}, exactly.', '6'))), []);
+  // Real data is still compared: the same distribution, or the same data set, is still a repeat.
+  assert.equal(noRepeatProblems('t', page(part('a', 'For {m:X sim B(20, 0.3)}, find P(X=4)'), part('b', 'For {m:X sim B(20, 0.3)}, find P(X=5)'))).length, 1);
+  assert.equal(noRepeatProblems('t', page(worked('The times are 12, 15, 18 and 21 minutes, to 2 decimal places.'), question('[2 marks] The times are 12, 15, 18 and 21. Find the median.', '16.5'))).length, 1);
+});
+
+// ---------- the real pages ----------
+
+const topicIds = new Set(TOPICS.map((t) => t.id));
+const livePages = existsSync(pagesFolder) ? readdirSync(pagesFolder).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, '')).filter((id) => topicIds.has(id)) : [];
+
+test('every live Statistics topic page keeps the no-repeat rules', () => {
+  const problems = livePages.flatMap((id) => noRepeatProblems(id, readFileSync(join(pagesFolder, `${id}.html`), 'utf8')));
+  assert.deepEqual(problems, [], problems.join('\n'));
+});
+
+test('every allowed reuse is still needed (an entry that no longer matches anything is removed)', () => {
+  for (const entry of ALLOWED_REUSE) {
+    assert.ok(entry.reason, `${entry.page}: an allowed reuse needs a reason`);
+    const html = readFileSync(join(pagesFolder, `${entry.page}.html`), 'utf8');
+    const withoutIt = noRepeatProblems(entry.page, html, ALLOWED_REUSE.filter((other) => other !== entry));
+    assert.ok(withoutIt.length > noRepeatProblems(entry.page, html).length, `${entry.page}: "${entry.question}" is no longer needed`);
+  }
+});

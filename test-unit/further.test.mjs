@@ -9,13 +9,15 @@ import { STRANDS, PARTS, BOARDS, TOPICS } from '../src/book/further/topics.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import { buildGraph, MANIP_MODES, renderPrereqs, renderPyramid, renderUnlocks, checkClosedAttributes, ANSWER_MODES, QUESTION_TYPES } from '../scripts/book-lib.mjs';
 import {
-  validateFurtherTopics, checkEveryPageHasATopic, checkEveryExtrasFileHasATopic, checkGlossaryHasAPage, parseTopicExtras, makeExternalResolver, renderPartList,
-} from '../scripts/further-lib.mjs';
+  validateTopics, checkEveryPageHasATopic, checkEveryExtrasFileHasATopic, checkGlossaryHasAPage, parseTopicExtras, makeExternalResolver, renderPartList,
+} from '../scripts/topic-book-lib.mjs';
 import { feedbackCourseFor } from '../scripts/feedback-pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const vocabulary = { strands: STRANDS, parts: PARTS, boards: BOARDS };
-const resolveExternal = makeExternalResolver(ALEVEL_TOPICS, (id) => ALEVEL_TOPICS.find((t) => t.id === id)?.status === 'live');
+const FURTHER = { label: 'further', topicsPath: 'src/book/further/topics.mjs' };
+const vocabulary = { label: 'further', strands: STRANDS, parts: PARTS, boards: BOARDS, boardParts: [3] };
+const alevelBook = (topics, isLive) => ({ al: { topics, isLive, hrefBase: '../a-level/', label: 'A-level' } });
+const resolveExternal = makeExternalResolver(alevelBook(ALEVEL_TOPICS, (id) => ALEVEL_TOPICS.find((t) => t.id === id)?.status === 'live'));
 const withDefaults = (t) => ({ title: t.id, strand: 'fp-proof', part: 1, flip: 'f', needs: [], status: 'planned', strandName: 'Proof', ...t });
 
 // ---------- the real topic list ----------
@@ -28,7 +30,7 @@ test('the Further Pure topic list is the 62 topics of the syllabus: 15 + 24 + 23
 });
 
 test('the real topics pass every check, and every "al:" prerequisite is a real A-level topic', () => {
-  validateFurtherTopics(TOPICS, vocabulary);
+  validateTopics(TOPICS, vocabulary);
   const graph = buildGraph(TOPICS.map(withDefaultsFromReal), { resolveExternal });
   assert.equal(graph.size, 62);
   const externalRefs = [...graph.values()].flatMap((t) => t.externalNeeds.map((e) => e.ref));
@@ -47,7 +49,7 @@ test('the real topics have no status field: a topic is live when its page exists
 test('every page file in the book folder belongs to a topic or to the hub', () => {
   const folder = join(root, 'src/pages/courses/further-pure');
   const pageIds = existsSync(folder) ? readdirSync(folder).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, '')) : [];
-  assert.doesNotThrow(() => checkEveryPageHasATopic(pageIds, TOPICS.map((t) => t.id), ['index']));
+  assert.doesNotThrow(() => checkEveryPageHasATopic(pageIds, TOPICS.map((t) => t.id), ['index'], FURTHER));
 });
 
 test('every Part 3 topic names its boards, and every board is used by some topic', () => {
@@ -76,7 +78,7 @@ test('an "al:" prerequisite is resolved, kept apart from needs, and left out of 
 
 test('an unknown "al:" id, or an "al:" need with no resolver, throws', () => {
   assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: ['al:no-such-topic'] })], { resolveExternal }), /unknown topic "al:no-such-topic"/);
-  assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: ['xx:quadratics'] })], { resolveExternal }), /malformed cross-book need "xx:quadratics"/);
+  assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: ['xx:quadratics'] })], { resolveExternal }), /needs "xx:quadratics" in an unknown book "xx" \(known: al\)/);
   for (const bad of ['al:', 'al:Quadratics', 'al:a:b', ':quadratics', 'al:quad ratics']) {
     assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: [bad] })], { resolveExternal }), /malformed cross-book need/, bad);
   }
@@ -94,7 +96,7 @@ test('other books are unchanged: a graph with no "al:" needs has no external nee
 });
 
 test('the resolver links an A-level page only when it is live, and names the A-level book', () => {
-  const resolve = makeExternalResolver([{ id: 'x', title: 'X' }, { id: 'y', title: 'Y' }], (id) => id === 'x');
+  const resolve = makeExternalResolver(alevelBook([{ id: 'x', title: 'X' }, { id: 'y', title: 'Y' }], (id) => id === 'x'));
   assert.deepEqual(resolve('al', 'x'), { title: 'X', bookLabel: 'A-level', href: '../a-level/x.html' });
   assert.deepEqual(resolve('al', 'y'), { title: 'Y', bookLabel: 'A-level' });
   assert.equal(resolve('al', 'z'), undefined);
@@ -102,7 +104,7 @@ test('the resolver links an A-level page only when it is live, and names the A-l
 });
 
 test('renderPrereqs lists an A-level prerequisite with an "A-level" chip, and never says "base of the pyramid" for it', () => {
-  const resolve = makeExternalResolver([{ id: 'x', title: 'Quad X' }, { id: 'y', title: 'Quad Y' }], (id) => id === 'x');
+  const resolve = makeExternalResolver(alevelBook([{ id: 'x', title: 'Quad X' }, { id: 'y', title: 'Quad Y' }], (id) => id === 'x'));
   const graph = buildGraph([withDefaults({ id: 'a', needs: ['al:x', 'al:y'] }), withDefaults({ id: 'b' })], { resolveExternal: resolve });
   const html = renderPrereqs('a', graph);
   assert.match(html, /<a href="\.\.\/a-level\/x\.html">Quad X<\/a> <span class="chip chip-other-book">A-level<\/span>/);
@@ -119,23 +121,23 @@ test('the pyramid says what a topic builds on in the A-level book, and the unloc
 
 // ---------- topic checks ----------
 
-test('validateFurtherTopics rejects an unknown strand, a part outside 1 to 3, and bad board tags', () => {
+test('validateTopics rejects an unknown strand, a part outside 1 to 3, and bad board tags', () => {
   const ok = { id: 't', strand: 'fp-proof', part: 1, flip: 'f', needs: [] };
-  assert.doesNotThrow(() => validateFurtherTopics([ok], vocabulary));
-  assert.throws(() => validateFurtherTopics([{ ...ok, strand: 'nope' }], vocabulary), /unknown strand "nope"/);
-  assert.throws(() => validateFurtherTopics([{ ...ok, part: 4 }], vocabulary), /part 4/);
-  assert.throws(() => validateFurtherTopics([{ ...ok, part: 0 }], vocabulary), /part 0/);
-  assert.throws(() => validateFurtherTopics([{ ...ok, flip: '' }], vocabulary), /no flip/);
-  assert.throws(() => validateFurtherTopics([{ ...ok, part: 3 }], vocabulary), /Part 3 topic "t" needs boards/);
-  assert.throws(() => validateFurtherTopics([{ ...ok, part: 3, boards: [] }], vocabulary), /needs boards/);
-  assert.throws(() => validateFurtherTopics([{ ...ok, part: 3, boards: ['aqa', 'zzz'] }], vocabulary), /unknown board "zzz"/);
-  assert.throws(() => validateFurtherTopics([{ ...ok, boards: ['aqa'] }], vocabulary), /not in Part 3/);
-  assert.doesNotThrow(() => validateFurtherTopics([{ ...ok, part: 3, boards: ['aqa'] }], vocabulary));
+  assert.doesNotThrow(() => validateTopics([ok], vocabulary));
+  assert.throws(() => validateTopics([{ ...ok, strand: 'nope' }], vocabulary), /unknown strand "nope"/);
+  assert.throws(() => validateTopics([{ ...ok, part: 4 }], vocabulary), /part 4/);
+  assert.throws(() => validateTopics([{ ...ok, part: 0 }], vocabulary), /part 0/);
+  assert.throws(() => validateTopics([{ ...ok, flip: '' }], vocabulary), /no flip/);
+  assert.throws(() => validateTopics([{ ...ok, part: 3 }], vocabulary), /Part 3 topic "t" needs boards/);
+  assert.throws(() => validateTopics([{ ...ok, part: 3, boards: [] }], vocabulary), /needs boards/);
+  assert.throws(() => validateTopics([{ ...ok, part: 3, boards: ['aqa', 'zzz'] }], vocabulary), /unknown board "zzz"/);
+  assert.throws(() => validateTopics([{ ...ok, boards: ['aqa'] }], vocabulary), /not in Part 3/);
+  assert.doesNotThrow(() => validateTopics([{ ...ok, part: 3, boards: ['aqa'] }], vocabulary));
 });
 
 test('checkEveryPageHasATopic fails on a page with no topic, and allows the hub', () => {
-  assert.doesNotThrow(() => checkEveryPageHasATopic(['index', 'a'], ['a', 'b'], ['index']));
-  assert.throws(() => checkEveryPageHasATopic(['a', 'compex-numbers'], ['a'], ['index']), /"compex-numbers\.html" has no topic/);
+  assert.doesNotThrow(() => checkEveryPageHasATopic(['index', 'a'], ['a', 'b'], ['index'], FURTHER));
+  assert.throws(() => checkEveryPageHasATopic(['a', 'compex-numbers'], ['a'], ['index'], FURTHER), /"compex-numbers\.html" has no topic/);
 });
 
 test('renderPartList lists one part\'s topics, linking live ones and marking the rest "coming soon"', () => {
@@ -147,6 +149,8 @@ test('renderPartList lists one part\'s topics, linking live ones and marking the
   assert.match(html, /<li>c <span class="chip chip-fp-proof">Proof<\/span> <span class="soon">coming soon<\/span>/);
   assert.doesNotMatch(html, />b</);
   assert.match(html, /aria-label="Part 1 topics"/);
+  // a book whose parts are school years names the list that way (the Statistics hub)
+  assert.match(renderPartList(1, graph, (part) => `Year ${part} topics`), /<ul class="year-list" aria-label="Year 1 topics">/);
 });
 
 // ---------- closed answer modes and question types ----------
@@ -185,28 +189,28 @@ test('checkClosedAttributes is quote-aware: a ">" inside another attribute does 
 });
 
 test('parseTopicExtras accepts only words (strings) and aka (a string), and returns only those keys', () => {
-  assert.deepEqual(parseTopicExtras('t', undefined), {});
-  assert.deepEqual(parseTopicExtras('t', {}), {});
-  assert.deepEqual(parseTopicExtras('t', { words: ['a', 'b'], aka: 'x y' }), { words: ['a', 'b'], aka: 'x y' });
-  assert.throws(() => parseTopicExtras('t', { title: 'Hijack' }), /unknown key "title"/);
-  assert.throws(() => parseTopicExtras('t', { needs: [] }), /unknown key "needs"/);
-  assert.throws(() => parseTopicExtras('t', { words: 'a' }), /words must be an array of strings/);
-  assert.throws(() => parseTopicExtras('t', { words: [1] }), /words must be an array of strings/);
-  assert.throws(() => parseTopicExtras('t', { aka: ['x'] }), /aka must be a string/);
-  assert.throws(() => parseTopicExtras('t', 'words'), /must be an object/);
-  assert.throws(() => parseTopicExtras('t', null), /must be an object/);
-  assert.throws(() => parseTopicExtras('t', ['words']), /must be an object/);
+  assert.deepEqual(parseTopicExtras('t', undefined, FURTHER), {});
+  assert.deepEqual(parseTopicExtras('t', {}, FURTHER), {});
+  assert.deepEqual(parseTopicExtras('t', { words: ['a', 'b'], aka: 'x y' }, FURTHER), { words: ['a', 'b'], aka: 'x y' });
+  assert.throws(() => parseTopicExtras('t', { title: 'Hijack' }, FURTHER), /unknown key "title"/);
+  assert.throws(() => parseTopicExtras('t', { needs: [] }, FURTHER), /unknown key "needs"/);
+  assert.throws(() => parseTopicExtras('t', { words: 'a' }, FURTHER), /words must be an array of strings/);
+  assert.throws(() => parseTopicExtras('t', { words: [1] }, FURTHER), /words must be an array of strings/);
+  assert.throws(() => parseTopicExtras('t', { aka: ['x'] }, FURTHER), /aka must be a string/);
+  assert.throws(() => parseTopicExtras('t', 'words', FURTHER), /must be an object/);
+  assert.throws(() => parseTopicExtras('t', null, FURTHER), /must be an object/);
+  assert.throws(() => parseTopicExtras('t', ['words'], FURTHER), /must be an object/);
 });
 
 test('checkEveryExtrasFileHasATopic fails on an extras file for no topic', () => {
-  assert.doesNotThrow(() => checkEveryExtrasFileHasATopic(['a'], ['a', 'b']));
-  assert.throws(() => checkEveryExtrasFileHasATopic(['a', 'compex-numbers'], ['a']), /"compex-numbers\.mjs" has no topic/);
+  assert.doesNotThrow(() => checkEveryExtrasFileHasATopic(['a'], ['a', 'b'], FURTHER));
+  assert.throws(() => checkEveryExtrasFileHasATopic(['a', 'compex-numbers'], ['a'], FURTHER), /"compex-numbers\.mjs" has no topic/);
 });
 
 test('a glossary term is refused until a glossary page exists', () => {
-  assert.doesNotThrow(() => checkGlossaryHasAPage([], false));
-  assert.doesNotThrow(() => checkGlossaryHasAPage([{ id: 'x' }], true));
-  assert.throws(() => checkGlossaryHasAPage([{ id: 'x' }], false), /build the glossary page before the first term/);
+  assert.doesNotThrow(() => checkGlossaryHasAPage([], false, FURTHER));
+  assert.doesNotThrow(() => checkGlossaryHasAPage([{ id: 'x' }], true, FURTHER));
+  assert.throws(() => checkGlossaryHasAPage([{ id: 'x' }], false, FURTHER), /build the glossary page before the first term/);
 });
 
 test('no Further page gets the feedback form, so none can reach the Worker\'s page list', () => {

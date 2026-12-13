@@ -39,7 +39,7 @@ test('Further Pure-only changes run the Further Pure book spec and nothing else'
   for (const files of [
     ['src/book/further/topics.mjs'],
     ['src/pages/courses/further-pure/index.html', 'src/pages/courses/further-pure/complex-arithmetic.html'],
-    ['scripts/build-further.mjs', 'scripts/further-lib.mjs'],
+    ['scripts/build-further.mjs'],
     ['public/css/book-further.css', 'test/further-book.spec.ts', 'test/support/further-pages.ts', 'test-unit/further.test.mjs'],
     ['src/book/further/glossary.mjs', 'docs/further-pure-plan.md'],
   ]) {
@@ -52,7 +52,7 @@ test('every Further Pure spec is in scope, not only the book spec', () => {
 });
 
 test('shared engine files, even with Further Pure files beside them, run everything', () => {
-  for (const shared of ['scripts/book-lib.mjs', 'scripts/build.mjs', 'scripts/test-scope.mjs', 'public/js/book.mjs', 'public/css/book.css', 'public/css/book-alevel.css']) {
+  for (const shared of ['scripts/book-lib.mjs', 'scripts/topic-book-lib.mjs', 'scripts/build-topic-book.mjs', 'scripts/build.mjs', 'scripts/test-scope.mjs', 'public/js/book.mjs', 'public/css/book.css', 'public/css/book-alevel.css']) {
     assert.equal(testScopeFor([shared, 'src/book/further/topics.mjs']).playwrightFilters, 'all', shared);
   }
 });
@@ -60,6 +60,25 @@ test('shared engine files, even with Further Pure files beside them, run everyth
 test('Further Pure files mixed with another course run everything', () => {
   assert.equal(testScopeFor(['src/book/further/topics.mjs', 'src/book/ks2/load.mjs']).playwrightFilters, 'all');
   assert.equal(testScopeFor(['src/book/further/topics.mjs', 'src/pages/courses/a-level/quadratics.html']).playwrightFilters, 'all');
+});
+
+test('Statistics-only changes run the Statistics specs and nothing else', () => {
+  for (const files of [
+    ['src/book/stats/topics.mjs'],
+    ['src/book/stats/data-set/met-office-stations-v1.csv', 'src/book/stats/figure-lib.mjs'],
+    ['src/pages/courses/a-level-statistics/index.html', 'src/pages/courses/a-level-statistics/binomial.html'],
+    ['scripts/build-stats.mjs', 'scripts/stats-data-set.mjs'],
+    ['public/css/book-stats.css', 'test/stats-book.spec.ts', 'test/support/stats-pages.ts', 'test-unit/stats.test.mjs', 'test-unit/stats-figures.test.mjs'],
+    ['src/book/stats/glossary.mjs', 'docs/alevel-statistics-plan.md'],
+  ]) {
+    assert.deepEqual(testScopeFor(files), { course: 'stats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/stats-'] }, files.join(', '));
+  }
+});
+
+test('Statistics files with shared engine files or another course run everything', () => {
+  for (const other of ['scripts/topic-book-lib.mjs', 'scripts/build-topic-book.mjs', 'scripts/book-lib.mjs', 'public/css/book-alevel.css', 'src/book/further/topics.mjs', 'src/book/topics.mjs', 'src/pages/courses/a-level/binomial-positive.html']) {
+    assert.equal(testScopeFor(['src/book/stats/topics.mjs', other]).playwrightFilters, 'all', other);
+  }
 });
 
 test('an empty change list runs everything', () => {

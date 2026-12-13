@@ -28,7 +28,7 @@ function escapeDefAttr(text) {
 /**
  * Validate the topic list and derive `layer` (depth in the pyramid) and `unlocks`.
  *
- * A need written "book:id" (for example "al:quadratics") is a prerequisite in another book. `resolveExternal(book, id)`
+ * A need written "book:id" (for example "al:quadratics" or "gcse:averages") is a prerequisite in another book. `resolveExternal(book, id)`
  * checks it: it returns { title, bookLabel, href? } or undefined for an unknown id (which throws). It is kept in
  * `externalNeeds` and takes no part in layers, unlocks or cycle checks, which only follow this course's own topics.
  * Without a resolver a prefixed need throws, so a book that has no such links behaves exactly as before.
@@ -39,8 +39,10 @@ export function buildGraph(topics, { hasPage = null, resolveExternal = null } = 
     if (byId.has(t.id)) throw new Error(`topics: duplicate id "${t.id}"`);
     const externalNeeds = t.needs.filter((need) => need.includes(':')).map((need) => {
       if (!resolveExternal) throw new Error(`topics: "${t.id}" needs "${need}" in another book, but this course has no cross-book prerequisites`);
-      const parts = /^(al):([a-z0-9-]+)$/.exec(need);
-      if (!parts) throw new Error(`topics: "${t.id}" has a malformed cross-book need "${need}" (it must look like "al:<topic-id>")`);
+      const parts = /^([a-z]+):([a-z0-9-]+)$/.exec(need);
+      if (!parts) throw new Error(`topics: "${t.id}" has a malformed cross-book need "${need}" (it must look like "<book>:<topic-id>", for example "al:quadratics")`);
+      const knownBooks = resolveExternal.prefixes;
+      if (knownBooks && !knownBooks.includes(parts[1])) throw new Error(`topics: "${t.id}" needs "${need}" in an unknown book "${parts[1]}" (known: ${knownBooks.join(', ')})`);
       const found = resolveExternal(parts[1], parts[2]);
       if (!found) throw new Error(`topics: "${t.id}" needs unknown topic "${need}"`);
       return { ref: need, ...found };

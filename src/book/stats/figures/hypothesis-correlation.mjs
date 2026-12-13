@@ -1,0 +1,111 @@
+// Figures for the "Testing correlation" topic page (src/pages/courses/a-level-statistics/hypothesis-correlation.html).
+// Every figure is a scatter diagram drawn from the pairs listed here (or, for the data-set figure, read from the
+// practice data set at build time), and every description lists every pair, so a reader who cannot see the picture has
+// the same data. A question figure's title and description describe the data, never the answer. The only line drawn
+// is a GIVEN regression line, written on the page with the same intercept and gradient.
+// test-unit/stats-hypothesis-correlation.test.mjs keeps its own copy of these pairs and recomputes every value of r and
+// the regression line from them.
+import { readFileSync } from 'node:fs';
+import { scatter } from '../figure-lib.mjs';
+
+const CSV = new URL('../data-set/met-office-stations-v1.csv', import.meta.url);
+
+const pairs = (xs, ys) => xs.map((x, i) => [x, ys[i]]);
+const listPairs = (points) => points.map(([x, y]) => `(${x}, ${y})`).join(', ');
+/** Pairs written to exactly 3 decimal places, trailing zeros kept, as the description promises. */
+const listPairsTo3dp = (points) => points.map(([x, y]) => `(${x.toFixed(3)}, ${y.toFixed(3)})`).join(', ');
+const log10 = (value) => Math.round(Math.log10(value) * 1000) / 1000;
+
+/** The made-up data sets on the page, as [x, y] pairs. */
+export const DATA = {
+  // Lessons 1 to 3: hours of training a week and the time for a 5 km run (minutes), 10 runners.
+  runners: pairs([2, 3, 4, 5, 6, 7, 8, 9, 10, 12], [29.5, 31, 27, 28, 30.5, 25, 27.5, 24.5, 29.5, 24.5]),
+  // Lesson 6: the length (centimetres) and the mass (grams) of 7 fish.
+  fish: pairs([12, 15, 18, 21, 24, 27, 30], [23, 39, 73, 109, 173, 226, 328]),
+  // When the test misleads: the surface area of 12 ponds (square metres) and the number of dragonfly species seen.
+  ponds: pairs([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 24], [14, 9, 12, 8, 13, 10, 15, 9, 12, 11, 10, 24]),
+};
+
+/** The fish's regression line of log y on log x, as the page gives it: log y = -1.82 + 2.92 log x. */
+export const FISH_LINE = [-1.82, 2.92];
+
+/** The clean data set's rows as objects, with the numbers as numbers. */
+function readRows() {
+  const [header, ...lines] = readFileSync(CSV, 'utf8').trim().split(/\r?\n/);
+  const names = header.split(',');
+  return lines.map((line) => Object.fromEntries(line.split(',').map((cell, i) => [names[i], /^-?\d+(\.\d+)?$/.test(cell) ? Number(cell) : cell])));
+}
+
+/** October (rainfall, sunshine) pairs at Lerwick, in year order. */
+export function lerwickOctoberPairs() {
+  return readRows().filter((row) => row.station === 'Lerwick' && row.month === 10).sort((a, b) => a.year - b.year).map((row) => [row.rain_mm, row.sun_hours]);
+}
+
+const fishLogPoints = () => DATA.fish.map(([x, y]) => [log10(x), log10(y)]);
+
+export const FIGURES = {
+  // ---- lesson 1: the running example ----
+  'hypothesis-correlation-runners': () => scatter({
+    points: DATA.runners,
+    x: [0, 14, 2],
+    y: [22, 32, 2],
+    xlabel: 'Hours of training a week',
+    ylabel: 'Time for 5 km (minutes)',
+    id: 'hypothesis-correlation-runners',
+    title: 'Time for a 5 km run against hours of training a week, for 10 runners',
+    desc: `A scatter diagram with one point for each of 10 runners. The horizontal axis is the hours of training a week, from 0 to 14. The vertical axis is the time for a 5 km run, in minutes, from 22 to 32. The points, as (hours, minutes), are ${listPairs(DATA.runners)}. They drift downwards from left to right, with a lot of scatter.`,
+  }),
+
+  // ---- lesson 5: the data set ----
+  'hypothesis-correlation-lerwick-october': () => {
+    const points = lerwickOctoberPairs();
+    return scatter({
+      points,
+      x: [40, 240, 40],
+      y: [40, 130, 10],
+      xlabel: 'Total rainfall (millimetres)',
+      ylabel: 'Total sunshine (hours)',
+      id: 'hypothesis-correlation-lerwick-october',
+      title: 'Total sunshine against total rainfall, for the 30 Octobers at Lerwick, 1991 to 2020',
+      desc: `A scatter diagram with one point for each October at Lerwick from 1991 to 2020. The horizontal axis is the total rainfall in the month, in millimetres, from 40 to 240. The vertical axis is the total sunshine in the month, in hours, from 40 to 130. The points, as (rainfall, sunshine) in year order, are ${listPairs(points)}. They form a loose cloud that drifts downwards from left to right.`,
+    });
+  },
+
+  // ---- lesson 6: a power law, before and after taking logarithms ----
+  'hypothesis-correlation-fish-curve': () => scatter({
+    points: DATA.fish,
+    x: [10, 30, 5],
+    y: [0, 350, 50],
+    xlabel: 'Length (centimetres)',
+    ylabel: 'Mass (grams)',
+    id: 'hypothesis-correlation-fish-curve',
+    title: 'Mass against length, for 7 fish',
+    desc: `A scatter diagram with one point for each of 7 fish. The horizontal axis is the length, in centimetres, from 10 to 30. The vertical axis is the mass, in grams, from 0 to 350. The points, as (length, mass), are ${listPairs(DATA.fish)}. They rise from left to right along a curve that is steeper on the right than on the left.`,
+  }),
+  'hypothesis-correlation-fish-logs': () => {
+    const points = fishLogPoints();
+    return scatter({
+      points,
+      line: FISH_LINE,
+      x: [1, 1.5, 0.1],
+      y: [1, 2.6, 0.2],
+      xlabel: 'log x, where x is the length (centimetres)',
+      ylabel: 'log y, where y is the mass (grams)',
+      id: 'hypothesis-correlation-fish-logs',
+      title: 'log y against log x for the 7 fish, with the given regression line',
+      desc: `A scatter diagram of the same 7 fish after taking logarithms to base 10. The horizontal axis is log x, from 1 to 1.5, where x is the length in centimetres. The vertical axis is log y, from 1 to 2.6, where y is the mass in grams. The points, as (log x, log y) to 3 decimal places, are ${listPairsTo3dp(points)}. They lie very close to the dashed straight line log y = -1.82 + 2.92 log x.`,
+    });
+  },
+
+  // ---- When the test misleads: a question figure ----
+  'hypothesis-correlation-ponds': () => scatter({
+    points: DATA.ponds,
+    x: [0, 25, 5],
+    y: [0, 25, 5],
+    xlabel: 'Surface area (square metres)',
+    ylabel: 'Dragonfly species seen',
+    id: 'hypothesis-correlation-ponds',
+    title: 'Dragonfly species seen against surface area, for 12 ponds',
+    desc: `A scatter diagram with one point for each of 12 ponds. The horizontal axis is the surface area, in square metres, from 0 to 25. The vertical axis is the number of dragonfly species seen, from 0 to 25. The points, as (area, species), are ${listPairs(DATA.ponds)}.`,
+  }),
+};

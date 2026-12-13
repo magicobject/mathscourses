@@ -41,7 +41,7 @@ export const ALLOWLIST = [
 
 const SCANNED = ['src', 'templates', 'docs', 'scripts', 'worker', 'test', 'test-unit', 'public', '.github'];
 const ROOT_FILES = ['package.json', 'wrangler.json', 'site.config.mjs', 'README.md', 'CLAUDE.md', 'playwright.config.ts', 'tsconfig.json'];
-const TEXT_EXTENSIONS = new Set(['.md', '.mjs', '.js', '.ts', '.html', '.css', '.json', '.yml', '.yaml', '.xml', '.txt', '.py', '.svg', '.template']);
+const TEXT_EXTENSIONS = new Set(['.md', '.mjs', '.js', '.ts', '.html', '.css', '.json', '.yml', '.yaml', '.xml', '.txt', '.py', '.svg', '.template', '.csv']);
 
 function* textFilesUnder(dir) {
   for (const name of readdirSync(dir)) {
