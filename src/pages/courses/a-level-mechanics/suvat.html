@@ -1,0 +1,955 @@
+<main class="book strand-me-motion" data-calc="scientific" data-book-page="topic" data-topic="suvat">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Motion &middot; Part 1</span>
+      <h1>Constant acceleration</h1>
+      <p class="lead">A car pulls away from traffic lights. A train brakes into a station. A ball rolls up a slope and back down. In each, the velocity changes at a steady rate, and you want to know how far, how fast or how long. Five formulae answer these questions. This page shows where they come from, so you can rebuild one you forget, and how to choose the right one from what you know. It also shows what to do when the answer is a quadratic equation, and when a journey has more than one stage.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Motion under gravity, where the acceleration is the pull of the Earth, in Newton&rsquo;s second law, where forces give you the acceleration, and in Variable acceleration, where you see when these formulae stop working.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Constant acceleration</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on Motion in a straight line: language and graphs in this course, for displacement, velocity, acceleration and the velocity&ndash;time graph, and on A-level Pure <a href="../a-level/quadratics.html">Quadratics</a>, for solving a quadratic equation. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-five-quantities-and-their-signs">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is AS content. The specifications of all four say that you may be asked to derive the formulae, and lessons 3 and 4 do that. AQA&rsquo;s list of formulae you are given does not include them, so learn all five. Check your own board&rsquo;s specification and formulae booklet.</p>
+    <p><b>Calculator or by hand?</b> The calculator on this page is a scientific one. Use it for products, squares and square roots. Keep the full values while you work, and round only the final answer.</p>
+    <p><b>Accuracy.</b> Every question says how accurately to give the answer: &ldquo;exactly&rdquo; or &ldquo;to 3 significant figures&rdquo;. Type the number only, with no units. Type a negative answer with a minus sign, as in -1.6.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A car&rsquo;s velocity rises steadily from 5 metres per second to 17 metres per second in 4 seconds. Find its acceleration, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Acceleration is the gradient of the velocity&ndash;time graph: the change in velocity divided by the time taken.</li><li>The change in velocity is {m:17-5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the change in velocity, {m:17-5}. Divide it by the time, 4 seconds, to get the change in each second.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(17-5, 4)=frac(12, 4)=3}. The velocity goes up by 3 metres per second every second.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">A cyclist&rsquo;s velocity rises uniformly from 2 metres per second to 8 metres per second in 5 seconds. Find the distance travelled in those 5 seconds, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The distance is the area under the velocity&ndash;time graph. The shape is a trapezium.</li><li>Area of a trapezium: half of (the sum of the two parallel sides) times the width. Here the parallel sides are 2 and 8, and the width is 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="50">That is {m:(2+8)*5}, with no half. The area of a trapezium is half of that.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)(2+8)*5=frac(1, 2)*10*5=25}.</p></div>
+    </div>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">Solve {m:2t^2+t-6=0}. Give the positive solution, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Try factorising: {m:2t^2+t-6=(2t-3)(t+2)}. Or use the quadratic formula.</li><li>Each bracket is zero in turn.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That is the negative solution, from {m:t+2=0}. The question asks for the positive one.</li>
+      </ul>
+      <div class="solution"><p>{m:(2t-3)(t+2)=0}, so {m:t=frac(3, 2)=1.5} or {m:t=-2}. The positive solution is 1.5. Check with the formula: the discriminant is {m:1+4*2*6=49}, and {m:sqrt(49)=7}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Change 54 kilometres per hour into metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>1 kilometre is 1000 metres, and 1 hour is 3600 seconds.</li><li>Multiply by 1000, then divide by 3600.</li></ol>
+      <ul class="wrong">
+        <li data-if="194.4">That is {m:54*3.6}. Going from kilometres per hour to metres per second makes the number smaller, so divide by 3.6.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(54*1000, 3600)=frac(54000, 3600)=15}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A car moves in a straight line and slows down. Its direction of motion is taken as positive. Is its acceleration positive or negative?</p>
+      <ul class="options">
+        <li data-correct>Negative, because the velocity is getting smaller in the positive direction</li>
+        <li data-why="Positive acceleration would make the velocity larger in the positive direction. The car is slowing down.">Positive, because the car is still moving forwards</li>
+        <li data-why="A slowing car does have an acceleration. Only a car moving at a constant velocity has none.">Zero, because the car does not change direction</li>
+      </ul>
+      <ol class="ladder"><li>Acceleration is the rate of change of velocity.</li><li>Is the velocity going up or down?</li></ol>
+      <div class="solution"><p>The velocity falls, so the change in velocity is negative, and so is the acceleration. People say &ldquo;deceleration&rdquo; for a slowing down, and the number for the acceleration is negative.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The five quantities and their signs</h2>
+    <p><b>An example first.</b> A cyclist is riding along a straight road at 3 metres per second. She speeds up steadily, so that her velocity goes up by 2 metres per second every second, for 4 seconds. After 1 second her velocity is 5 metres per second, after 2 seconds it is 7, after 3 seconds it is 9 and after 4 seconds it is 11 metres per second. Figure 1 draws this as a velocity&ndash;time graph.</p>
+    <figure class="figure-lg">{fig:suvat-cyclist}<figcaption>Figure 1. The cyclist&rsquo;s velocity rises by the same amount every second, so the graph is a straight line.</figcaption></figure>
+    <p>Motion like this has five quantities. Each one has a letter, and the letters are fixed for the whole page.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for motion in a straight line, with the same acceleration all the way:</p>
+      <ul class="tick">
+        <li>{m:s} is the <em>displacement</em> from the starting point, in metres. The cyclist&rsquo;s {m:s} is how far she has gone from where she started.</li>
+        <li>{m:u} is the <em>initial velocity</em>, the velocity at the start, in metres per second. For the cyclist, {m:u=3}.</li>
+        <li>{m:v} is the <em>final velocity</em>, the velocity at the end of the time you are looking at, in metres per second. For the cyclist, {m:v=11}.</li>
+        <li>{m:a} is the <em>acceleration</em>, in metres per second squared (metres per second, every second). For the cyclist, {m:a=2}.</li>
+        <li>{m:t} is the <em>time</em> from the start, in seconds.</li>
+      </ul>
+      <p>The acceleration is <em>constant</em>: it has the same value for the whole time. The formulae in this topic work only when that is true. They are called the constant-acceleration formulae, or the &ldquo;suvat&rdquo; formulae after their five letters.</p>
+    </div>
+    <p>To avoid confusion on this page, {m:s} always means displacement and never seconds. Time is written &ldquo;seconds&rdquo; in full, and {m:t} is the number of them.</p>
+    <p><b>Signs matter.</b> Displacement, velocity and acceleration all have a direction along the line. Before you write any equation, choose which way is <em>positive</em>, and say so. A quantity in that direction is positive, and one in the opposite direction is negative. A car moving in the positive direction and slowing down has a positive {m:v} and a negative {m:a}. A &ldquo;deceleration of 4&rdquo; means {m:a=-4}.</p>
+    <p><b>From words to letters.</b> Questions hide numbers in everyday phrases. These are the common ones:</p>
+    <ul class="tick">
+      <li>&ldquo;starts from rest&rdquo;, or &ldquo;is released from rest&rdquo;: {m:u=0}.</li>
+      <li>&ldquo;comes to rest&rdquo;, or &ldquo;stops&rdquo;: {m:v=0}.</li>
+      <li>&ldquo;uniformly&rdquo;, &ldquo;steadily&rdquo; or &ldquo;constant acceleration&rdquo;: {m:a} does not change, so the formulae work.</li>
+      <li>&ldquo;decelerates&rdquo; or &ldquo;slows down&rdquo; while moving in the positive direction: {m:a} is negative.</li>
+      <li>&ldquo;passes the point {m:O}&rdquo;: measure {m:s} from {m:O}, so {m:s=0} there.</li>
+    </ul>
+    <div class="worked">
+      <h3>Worked example: writing down what you know</h3>
+      <p>A car is travelling at 20 metres per second. The driver brakes, and the car slows with a constant deceleration of 4 metres per second squared until it stops. Write down the five quantities. Do not solve it yet.</p>
+      <ol class="steps"><li>Take the direction the car is moving as positive.</li><li>It starts at 20 metres per second: {m:u=20}.</li><li>It stops, so its final velocity is {m:v=0}.</li><li>It is slowing down while moving in the positive direction, so the acceleration is negative: {m:a=-4}.</li><li>The question will ask for how far the car goes, so {m:s} is unknown. The time is not mentioned, so {m:t} is unknown too.</li></ol>
+      <p>Figure 2 shows the same information. You will solve this one in lesson 5.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-braking-car}<figcaption>Figure 2. The velocity points forwards. The acceleration points backwards, so it is negative.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A boat is moving at 9 metres per second. It slows down uniformly and comes to rest, with a deceleration of 1.5 metres per second squared. Take the direction of motion as positive.</p>
+      <ol class="steps"><li>It comes to rest, so {m:v=}<span class="blank" data-answers="0">___</span>.</li><li>It is slowing down, so {m:a=}<span class="blank" data-answers="-1.5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:u=9}, {m:v=0} and {m:a=-1.5}. The acceleration is negative because the boat slows down while moving in the positive direction.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The first formula: velocity from time</h2>
+    <p><b>An example first.</b> In the cyclist&rsquo;s example the velocity goes up by {m:a=2} every second. After {m:t=4} seconds it has gone up by {m:2*4=8}. So {m:v=3+8=11}, as Figure 1 shows.</p>
+    <p>This works for any numbers. The acceleration is the change in velocity in each second. After {m:t} seconds the velocity has changed by {m:a} multiplied by {m:t}. It started at {m:u}, so it is now {m:u+at}. The gradient of the graph tells the same story: the gradient is {m:frac(v-u, t)}, and that equals {m:a}. Multiply both sides by {m:t} and add {m:u}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:v=u+at}.</p>
+      <ul class="tick">
+        <li>It has no {m:s}: use it when displacement is neither given nor wanted.</li>
+        <li>Rearranged: {m:a=frac(v-u, t)}, {m:t=frac(v-u, a)} and {m:u=v-at}.</li>
+        <li>If the object slows down while moving in the positive direction, {m:a} is negative, and {m:at} takes velocity away.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the final velocity</h3>
+      <p>A motorbike is moving at 6 metres per second and accelerates at 1.5 metres per second squared for 8 seconds, in a straight line. Find its velocity at the end.</p>
+      <ol class="steps"><li>Take the direction of travel as positive. {m:u=6}, {m:a=1.5} and {m:t=8}. We want {m:v}, and {m:s} is not mentioned.</li><li>The formula with {m:u}, {m:a}, {m:t} and {m:v} is {m:v=u+at}.</li><li>{m:v=6+1.5*8=6+12=18}.</li></ol>
+      <p>So the velocity is 18 metres per second. It is bigger than 6, which fits a motorbike that is speeding up.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-motorbike}<figcaption>Figure 3. The motorbike&rsquo;s velocity rises by 1.5 metres per second every second for 8 seconds.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: finding the time</h3>
+      <p>A tram is moving at 4 metres per second and accelerates uniformly at 0.8 metres per second squared until its velocity is 12 metres per second. How long does this take?</p>
+      <ol class="steps"><li>Take the direction of travel as positive. {m:u=4}, {m:v=12} and {m:a=0.8}. We want {m:t}.</li><li>Use {m:v=u+at}: {m:12=4+0.8t}.</li><li>Take 4 from both sides: {m:8=0.8t}. Then {m:t=frac(8, 0.8)=10}.</li></ol>
+      <p>So it takes 10 seconds.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-tram}<figcaption>Figure 4. The tram&rsquo;s velocity rises from 4 to 12 metres per second.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A lorry slows from 22 metres per second to 10 metres per second with a constant deceleration of 1.5 metres per second squared. How long does this take? Take the direction of travel as positive.</p>
+      <ol class="steps"><li>The lorry slows down, so {m:a=}<span class="blank" data-answers="-1.5">___</span>.</li><li>{m:10=22+(-1.5)t}, so {m:-12=-1.5t}, and {m:t=}<span class="blank" data-answers="8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=-1.5}. Then {m:t=frac(10-22, -1.5)=frac(-12, -1.5)=8}. A negative divided by a negative is positive, as a time should be.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the quantities and the first formula</h2>
+    <p class="intro">In every question, the direction of motion is taken as positive.</p>
+    <div class="q" data-answers="5.5" data-mode="value">
+      <p class="qtext">A skater is moving at 2 metres per second and speeds up at 0.7 metres per second squared for 5 seconds. Find her final velocity, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:u=2}, {m:a=0.7} and {m:t=5}. Use the formula with these and {m:v}.</li><li>{m:v=u+at}. First work out {m:at}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.7">That is {m:2+0.7}. The acceleration is for 5 seconds, so multiply it by {m:t=5} before you add.</li>
+      </ul>
+      <div class="solution"><p>{m:v=2+0.7*5=2+3.5=5.5}.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">An express train is moving at 30 metres per second. It brakes with a constant deceleration of 0.6 metres per second squared for 20 seconds. Find its velocity at the end, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The train is slowing down while moving in the positive direction, so {m:a=-0.6}.</li><li>{m:v=u+at=30+(-0.6)*20}.</li></ol>
+      <ul class="wrong">
+        <li data-if="42">That adds {m:0.6*20=12}. A deceleration takes velocity away: {m:a=-0.6}.</li>
+      </ul>
+      <div class="solution"><p>{m:v=30+(-0.6)*20=30-12=18}.</p></div>
+    </div>
+    <div class="q" data-answers="1.75" data-mode="value">
+      <p class="qtext">A car accelerates uniformly from 8 metres per second to 29 metres per second in 12 seconds. Find its acceleration, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:a=frac(v-u, t)}. Which number is {m:u} and which is {m:v}?</li><li>{m:v-u=29-8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.75">That is {m:frac(8-29, 12)}. The change in velocity is the final velocity take away the initial one: {m:29-8}. The car is speeding up, so the acceleration is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:a=frac(29-8, 12)=frac(21, 12)=1.75}.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A rolling ball moves with constant acceleration of 0.75 metres per second squared. After 6 seconds its velocity is 7 metres per second. Find its initial velocity, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>You want {m:u}. Rearrange {m:v=u+at} to get {m:u} on its own.</li><li>{m:u=v-at}, and {m:at=0.75*6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.5">That is {m:7+0.75*6}. The velocity was smaller at the start, so take {m:at} away from {m:v}.</li>
+      </ul>
+      <div class="solution"><p>{m:u=7-0.75*6=7-4.5=2.5}.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A boat is moving at 11 metres per second and slows with a constant deceleration of 0.6 metres per second squared until its velocity is 2 metres per second. How long does this take, in seconds, exactly? Type the number only.</p>
+      <ol class="ladder"><li>{m:u=11}, {m:v=2} and {m:a=-0.6}, because the boat slows down.</li><li>{m:t=frac(v-u, a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-15">A time cannot be negative. You used {m:a=0.6}, but the boat slows down, so {m:a=-0.6}.</li>
+      </ul>
+      <div class="solution"><p>{m:t=frac(2-11, -0.6)=frac(-9, -0.6)=15}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which phrase tells you that the initial velocity {m:u} is zero?</p>
+      <ul class="options">
+        <li data-correct>&ldquo;A ball is released from rest.&rdquo;</li>
+        <li data-why="Coming to rest is the end of the motion. It tells you the final velocity, v, is zero.">&ldquo;A ball comes to rest.&rdquo;</li>
+        <li data-why="A constant velocity is not zero. It tells you the acceleration is zero, not the velocity.">&ldquo;A ball moves at a constant velocity.&rdquo;</li>
+      </ul>
+      <ol class="ladder"><li>Initial means at the start. Which phrase is about the start?</li><li>Rest means not moving.</li></ol>
+      <div class="solution"><p>&ldquo;Released from rest&rdquo; describes the start of the motion, so {m:u=0}. &ldquo;Comes to rest&rdquo; describes the end: {m:v=0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The second formula: distance from the graph</h2>
+    <p><b>An example first.</b> Back to the cyclist, with {m:u=3}, {m:v=11} and {m:t=4}. The displacement is the area under the velocity&ndash;time graph, shaded in Figure 5. The shape is a trapezium. Its two parallel sides are 3 and 11, and its width is 4 seconds. Area of a trapezium is half of (the sum of the parallel sides) times the width:</p>
+    <p>{m:frac(1, 2)(3+11)*4=frac(1, 2)*14*4=28}.</p>
+    <p>So the cyclist travels 28 metres. Another way to see it: the velocity rises steadily, so her average velocity is halfway between 3 and 11, which is 7. Seven metres per second for 4 seconds is 28 metres.</p>
+    <figure class="figure-lg">{fig:suvat-trapezium}<figcaption>Figure 5. The hatched trapezium is the cyclist&rsquo;s displacement. Its parallel sides are the initial and final velocities.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:s=frac(1, 2)(u+v)t}.</p>
+      <ul class="tick">
+        <li>{m:frac(1, 2)(u+v)} is the average velocity. Multiplying it by the time gives the displacement.</li>
+        <li>It has no {m:a}: use it when acceleration is neither given nor wanted.</li>
+        <li>It needs the velocity to change steadily. If the acceleration were not constant, the graph would not be a straight line and the average would not be halfway.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the distance</h3>
+      <p>A car speeds up uniformly from 10 metres per second to 18 metres per second in 7 seconds. How far does it travel in that time?</p>
+      <ol class="steps"><li>Take the direction of travel as positive. {m:u=10}, {m:v=18} and {m:t=7}. We want {m:s}. The acceleration is neither given nor wanted.</li><li>Use {m:s=frac(1, 2)(u+v)t}.</li><li>{m:s=frac(1, 2)(10+18)*7=frac(1, 2)*28*7=14*7=98}.</li></ol>
+      <p>So the car travels 98 metres.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-car-speeds-up}<figcaption>Figure 6. The area under the graph from 10 to 18 metres per second, over 7 seconds, is the distance.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: finding the time</h3>
+      <p>A runner&rsquo;s velocity rises uniformly from 3 metres per second to 7 metres per second while she runs 90 metres. How long does this take?</p>
+      <ol class="steps"><li>Take the direction of travel as positive. {m:u=3}, {m:v=7} and {m:s=90}. We want {m:t}.</li><li>{m:90=frac(1, 2)(3+7)t=5t}.</li><li>{m:t=frac(90, 5)=18}.</li></ol>
+      <p>So it takes 18 seconds. Check: an average velocity of 5 for 18 seconds is 90 metres.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-runner}<figcaption>Figure 7. The hatched area is 90 metres. The time at the end of the graph is what we want.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A cyclist slows uniformly from 12 metres per second to 6 metres per second while she rides 63 metres. How long does this take?</p>
+      <ol class="steps"><li>The average velocity is {m:frac(1, 2)(12+6)=}<span class="blank" data-answers="9">___</span>.</li><li>{m:63=9t}, so {m:t=}<span class="blank" data-answers="7">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 2)(12+6)=9}, and {m:t=frac(63, 9)=7}. Seven seconds at 9 metres per second is 63 metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: distance from the velocities</h2>
+    <p class="intro">In every question, the direction of motion is taken as positive.</p>
+    <div class="q" data-answers="195" data-mode="value">
+      <p class="qtext">A train speeds up uniformly from 6 metres per second to 20 metres per second in 15 seconds. Find the distance it travels, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>You know both velocities and the time, and you want {m:s}. The acceleration is not needed.</li><li>{m:s=frac(1, 2)(u+v)t}, and {m:u+v=26}.</li></ol>
+      <ul class="wrong">
+        <li data-if="390">That is {m:(6+20)*15}, with no half. The average velocity is half of {m:u+v}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=frac(1, 2)(6+20)*15=13*15=195}.</p></div>
+    </div>
+    <div class="q" data-answers="80" data-mode="value">
+      <p class="qtext">A particle moving in a straight line slows uniformly from 24 metres per second to 8 metres per second in 5 seconds. Find the distance it moves in that time, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:u=24}, {m:v=8} and {m:t=5}. The particle is slowing down but its velocity stays positive, so the displacement is positive.</li><li>{m:u+v=32}.</li></ol>
+      <ul class="wrong">
+        <li data-if="160">That is {m:(24+8)*5}. Take half of {m:u+v} first: the average velocity is 16.</li>
+      </ul>
+      <div class="solution"><p>{m:s=frac(1, 2)(24+8)*5=16*5=80}.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A lorry passes a marker at 9 metres per second and accelerates uniformly. It travels 120 metres in the next 10 seconds. Find its velocity at the end of the 10 seconds, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Here {m:u=9}, {m:s=120} and {m:t=10}. Put them into {m:s=frac(1, 2)(u+v)t} and solve for {m:v}.</li><li>{m:120=5(9+v)}, so {m:9+v=24}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is {m:u+v}. Take away {m:u=9} to get {m:v}.</li>
+        <li data-if="3">That is {m:frac(120, 10)-9}. The 12 is the average velocity, which is half of {m:u+v}. So {m:u+v=24}, not 12.</li>
+      </ul>
+      <div class="solution"><p>{m:120=frac(1, 2)(9+v)*10=5(9+v)}, so {m:9+v=24} and {m:v=15}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">A bus slows uniformly from 15 metres per second to 5 metres per second while it travels 130 metres. How long does this take, in seconds, exactly? Type the number only.</p>
+      <ol class="ladder"><li>{m:130=frac(1, 2)(15+5)t}.</li><li>{m:frac(1, 2)(15+5)=10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.5">That is {m:frac(130, 20)}. The average velocity is {m:frac(1, 2)*20=10}, so divide by 10, not by 20.</li>
+      </ul>
+      <div class="solution"><p>{m:130=10t}, so {m:t=13}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Three more formulae, by substitution</h2>
+    <p>The two formulae so far use {m:v=u+at} and {m:s=frac(1, 2)(u+v)t}. Putting one into the other gives three more. Each one leaves out a different letter, which is what makes them useful. The check below each one uses the cyclist: {m:u=3}, {m:a=2}, {m:t=4}, {m:v=11} and {m:s=28}.</p>
+    <p><b>Leaving out {m:v}.</b> Start with {m:s=frac(1, 2)(u+v)t} and replace {m:v} by {m:u+at}:</p>
+    <p>{m:s=frac(1, 2)(u+u+at)t=frac(1, 2)(2u+at)t=ut+frac(1, 2)at^2}.</p>
+    <p>Check: {m:3*4+frac(1, 2)*2*4^2=12+16=28}. In the graph, {m:ut} is the rectangle below the starting velocity, and {m:frac(1, 2)at^2} is the triangle above it: the triangle is half of {m:t} times the rise {m:at}.</p>
+    <figure class="figure-lg">{fig:suvat-two-parts}<figcaption>Figure 8. The area under the line is a rectangle of height {m:u} and width {m:t}, plus a triangle on top of it.</figcaption></figure>
+    <p><b>Leaving out {m:t}.</b> Rearrange {m:v=u+at} to {m:t=frac(v-u, a)}, and put it into {m:s=frac(1, 2)(u+v)t}:</p>
+    <p>{m:s=frac(1, 2)(u+v)*frac(v-u, a)=frac((u+v)(v-u), 2a)=frac(v^2-u^2, 2a)}.</p>
+    <p>The last step uses {m:(u+v)(v-u)=v^2-u^2}, the difference of two squares. Multiply by {m:2a} to get {m:2as=v^2-u^2}.</p>
+    <p>Check: {m:v^2=121}, and {m:u^2+2as=9+2*2*28=9+112=121}.</p>
+    <p><b>Leaving out {m:u}.</b> Rearrange {m:v=u+at} to {m:u=v-at}, and put it into {m:s=ut+frac(1, 2)at^2}:</p>
+    <p>{m:s=(v-at)t+frac(1, 2)at^2=vt-at^2+frac(1, 2)at^2=vt-frac(1, 2)at^2}.</p>
+    <p>Check: {m:11*4-frac(1, 2)*2*4^2=44-16=28}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> there are five constant-acceleration formulae. Each one leaves out one of the five letters:</p>
+      <ul class="tick">
+        <li>{m:v=u+at} has no {m:s}.</li>
+        <li>{m:s=frac(1, 2)(u+v)t} has no {m:a}.</li>
+        <li>{m:s=ut+frac(1, 2)at^2} has no {m:v}.</li>
+        <li>{m:v^2=u^2+2as} has no {m:t}.</li>
+        <li>{m:s=vt-frac(1, 2)at^2} has no {m:u}.</li>
+      </ul>
+      <p>Any three of the five letters let you find the other two. You do not need to learn the last formula by heart if you can rebuild it, but it saves time when {m:u} is unknown.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: displacement with {m:s=ut+frac(1, 2)at^2}</h3>
+      <p>A car is moving at 5 metres per second and accelerates at 2 metres per second squared for 6 seconds. How far does it travel?</p>
+      <ol class="steps"><li>Take the direction of travel as positive. {m:u=5}, {m:a=2} and {m:t=6}. We want {m:s}. The final velocity is neither given nor wanted.</li><li>{m:s=ut+frac(1, 2)at^2=5*6+frac(1, 2)*2*6^2}.</li><li>{m:6^2=36}, so {m:s=30+36=66}.</li></ol>
+      <p>So the car travels 66 metres.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-worked-displacement}<figcaption>Figure 9. The area under the graph is 30 metres from the rectangle and 36 metres from the triangle.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: velocity with {m:v^2=u^2+2as}</h3>
+      <p>A trolley is moving at 7 metres per second and accelerates uniformly at 2 metres per second squared over a distance of 30 metres. Find its velocity at the end.</p>
+      <ol class="steps"><li>Take the direction of travel as positive. {m:u=7}, {m:a=2} and {m:s=30}. We want {m:v}. The time is neither given nor wanted.</li><li>{m:v^2=u^2+2as=7^2+2*2*30=49+120=169}.</li><li>{m:v=sqrt(169)=13} or {m:v=-13}. The trolley is speeding up in the positive direction, so {m:v} is positive: {m:v=13}.</li></ol>
+      <p>So the velocity is 13 metres per second. Taking a square root always gives two possible signs, so decide the sign from the story.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-worked-square}<figcaption>Figure 10. The trolley&rsquo;s velocity rises from 7 to 13 metres per second.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: displacement with {m:s=vt-frac(1, 2)at^2}</h3>
+      <p>A train accelerates uniformly at 0.5 metres per second squared for 20 seconds, and ends with a velocity of 18 metres per second. How far does it travel?</p>
+      <ol class="steps"><li>Take the direction of travel as positive. {m:a=0.5}, {m:t=20} and {m:v=18}. We want {m:s}. The initial velocity is neither given nor wanted.</li><li>{m:s=vt-frac(1, 2)at^2=18*20-frac(1, 2)*0.5*20^2}.</li><li>{m:18*20=360} and {m:frac(1, 2)*0.5*400=100}, so {m:s=360-100=260}.</li></ol>
+      <p>So the train travels 260 metres. Check with the initial velocity: {m:u=18-0.5*20=8}, and {m:frac(1, 2)(8+18)*20=260}.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-worked-last-velocity}<figcaption>Figure 11. The velocity rises from 8 to 18 metres per second in 20 seconds. The initial velocity was not given.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A wagon is moving at 3 metres per second and accelerates uniformly at 4.5 metres per second squared over a distance of 8 metres. Find its velocity at the end. Take the direction of travel as positive.</p>
+      <ol class="steps"><li>Use {m:v^2=u^2+2as}. {m:2as=2*4.5*8=}<span class="blank" data-answers="72">___</span>.</li><li>{m:v^2=9+72=81}, so {m:v=}<span class="blank" data-answers="9">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2*4.5*8=72}, then {m:v^2=3^2+72=81}. The wagon is speeding up in the positive direction, so {m:v=9}, not {m:-9}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the other three formulae</h2>
+    <p class="intro">In every question, the direction of motion is taken as positive.</p>
+    <div class="q" data-answers="70" data-mode="value">
+      <p class="qtext">A cyclist at 4 metres per second accelerates uniformly at 0.6 metres per second squared for 10 seconds. Find the distance she travels, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>You know {m:u}, {m:a} and {m:t}, and want {m:s}. The final velocity is not needed.</li><li>{m:s=ut+frac(1, 2)at^2}. Work out {m:10^2} first.</li></ol>
+      <ul class="wrong">
+        <li data-if="100">That is {m:4*10+0.6*10^2}, with no half on the second part. It is {m:frac(1, 2)at^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=4*10+frac(1, 2)*0.6*10^2=40+30=70}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A car increases its velocity uniformly from 12 metres per second to 20 metres per second over a distance of 64 metres. Find its acceleration, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The time is not given or wanted, so use {m:v^2=u^2+2as}.</li><li>{m:v^2-u^2=400-144}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:frac(256, 64)}. The formula has {m:2as}, so divide by {m:2*64=128}.</li>
+      </ul>
+      <div class="solution"><p>{m:400=144+2a*64}, so {m:256=128a} and {m:a=2}.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A tram decelerates at a constant 1.6 metres per second squared and stops after travelling 45 metres. Find its initial velocity, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The tram slows down while moving in the positive direction, so {m:a=-1.6}. It stops, so {m:v=0}.</li><li>{m:0=u^2+2*(-1.6)*45}.</li></ol>
+      <ul class="wrong">
+        <li data-if="144">That is {m:u^2}. Take the square root to get {m:u}.</li>
+      </ul>
+      <div class="solution"><p>{m:0=u^2-144}, so {m:u^2=144} and {m:u=12}. The tram was moving in the positive direction, so {m:u} is positive.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A particle moving at 2 metres per second accelerates uniformly at 3 metres per second squared over a distance of 16 metres. Find its velocity at the end, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The time is not given or wanted: use {m:v^2=u^2+2as}.</li><li>{m:v^2=4+2*3*16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="100">That is {m:v^2}. The question asks for {m:v}, so take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=2^2+2*3*16=4+96=100}, so {m:v=10}. The particle is speeding up in the positive direction, so {m:v} is positive.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Choosing the formula</h2>
+    <p><b>An example first.</b> The braking car from lesson 1 has {m:u=20}, {m:v=0} and {m:a=-4}, and we want {m:s}. The time {m:t} is neither given nor wanted. The formula with no {m:t} is {m:v^2=u^2+2as}, so {m:0=20^2+2*(-4)*s}. That is {m:0=400-8s}, so {m:8s=400} and {m:s=50}.</p>
+    <p>You did not need to work out the time first. Choosing the formula that leaves out the letter you do not need saves a step and avoids passing on a rounding error.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to choose the formula:</p>
+      <ul class="tick">
+        <li>Draw a sketch, and say which direction is positive.</li>
+        <li>Write {m:s}, {m:u}, {m:v}, {m:a} and {m:t} in a list. Fill in each one you know, and put a question mark by the one you want.</li>
+        <li>One letter is left, neither given nor wanted. Pick the formula that has no such letter.</li>
+        <li>Put in the numbers, solve, and check that the sign and size of the answer make sense.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the braking car</h3>
+      <p>A car is travelling at 20 metres per second. The driver brakes, and the car slows with a constant deceleration of 4 metres per second squared until it stops. How far does it travel while braking?</p>
+      <ol class="steps"><li>Take the direction of travel as positive. {m:u=20}, {m:v=0} and {m:a=-4}, and we want {m:s}. The time is neither given nor wanted.</li><li>The formula without {m:t} is {m:v^2=u^2+2as}.</li><li>{m:0=400+2*(-4)s=400-8s}, so {m:s=frac(400, 8)=50}.</li></ol>
+      <p>So the car travels 50 metres. As a check, {m:t=frac(v-u, a)=frac(-20, -4)=5} seconds, and {m:frac(1, 2)(20+0)*5=50}.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-braking-graph}<figcaption>Figure 12. The braking car&rsquo;s velocity falls steadily to zero. The area under the graph is the stopping distance.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: two unknowns, one at a time</h3>
+      <p>A sprinter starts from rest and accelerates uniformly. After 20 metres her velocity is 8 metres per second. Find her acceleration, and then the time taken.</p>
+      <ol class="steps"><li>Take the direction she runs as positive. {m:u=0}, {m:v=8} and {m:s=20}.</li><li>For {m:a}, the time is not wanted, so use {m:v^2=u^2+2as}: {m:64=0+2a*20=40a}, so {m:a=frac(64, 40)=1.6}.</li><li>For {m:t}, use {m:v=u+at}: {m:8=0+1.6t}, so {m:t=frac(8, 1.6)=5}.</li></ol>
+      <p>So the acceleration is 1.6 metres per second squared, and the time is 5 seconds. Check: {m:frac(1, 2)(0+8)*5=20}.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-sprinter}<figcaption>Figure 13. The sprinter&rsquo;s velocity rises from 0 to 8 metres per second. The area under the line is 20 metres.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A lorry is moving at 5 metres per second and accelerates uniformly at 0.4 metres per second squared until its velocity is 13 metres per second. How far does it travel while it does this? Take the direction of travel as positive.</p>
+      <ol class="steps"><li>The time is neither given nor wanted, so use {m:v^2=u^2+2as}. {m:13^2=}<span class="blank" data-answers="169">___</span>.</li><li>{m:169=25+0.8s}, so {m:0.8s=144} and {m:s=}<span class="blank" data-answers="180">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:169-25=144}, and {m:s=frac(144, 0.8)=180}. Check with the time: {m:t=frac(13-5, 0.4)=20}, and {m:frac(1, 2)(5+13)*20=180}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: choosing the formula</h2>
+    <p class="intro">In every question, the direction of motion is taken as positive.</p>
+    <div class="q" data-answers="90" data-mode="value">
+      <p class="qtext">A car moving at 30 metres per second brakes with a constant deceleration of 5 metres per second squared until it stops. Find the distance it travels while braking, in metres, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:suvat-q-car-stopping}</figure>
+      <ol class="ladder"><li>{m:u=30}, {m:v=0} and {m:a=-5}. You want {m:s}. Which letter is not mentioned?</li><li>No {m:t}: use {m:v^2=u^2+2as}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-90">A distance in the direction of travel is positive. You took the acceleration as {m:+5}. A deceleration is {m:a=-5}, and then {m:0=900+2*(-5)s} gives a positive {m:s}.</li>
+      </ul>
+      <div class="solution"><p>{m:0=30^2+2*(-5)s=900-10s}, so {m:s=frac(900, 10)=90}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A cyclist&rsquo;s initial velocity, acceleration and displacement are known, and you want the time. Which letter is left out of the formula you choose?</p>
+      <ul class="options">
+        <li data-correct>{m:v}, the final velocity, because it is neither given nor wanted</li>
+        <li data-why="The displacement is known, and the formula uses it. The letter left out is the one that is neither given nor wanted.">{m:s}, the displacement</li>
+        <li data-why="You want the time, so the formula must contain it. The letter left out is the one that is neither given nor wanted.">{m:t}, the time</li>
+      </ul>
+      <ol class="ladder"><li>The known letters are {m:u}, {m:a} and {m:s}. The wanted letter is {m:t}.</li><li>Which of the five letters is not in that list?</li></ol>
+      <div class="solution"><p>The letter that is neither given nor wanted is {m:v}. The formula that leaves out {m:v} is the one with {m:s}, {m:u}, {m:a} and {m:t}. Putting in the numbers gives a quadratic equation in {m:t}, which lesson 6 shows how to solve.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A go-kart starts from rest and accelerates uniformly at 2.5 metres per second squared over a distance of 45 metres. Find its velocity at the end, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;Starts from rest&rdquo; means {m:u=0}. Which letter is not mentioned?</li><li>No {m:t}: use {m:v^2=u^2+2as}.</li></ol>
+      <ul class="wrong">
+        <li data-if="225">That is {m:v^2}. The question asks for {m:v}, so take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=0+2*2.5*45=225}, so {m:v=15}.</p></div>
+    </div>
+    <div class="q" data-answers="2.25" data-mode="value">
+      <p class="qtext">A car starts from rest and covers 72 metres in 8 seconds with constant acceleration. Find its acceleration, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:u=0}, {m:s=72} and {m:t=8}. The final velocity is not given or wanted.</li><li>{m:s=ut+frac(1, 2)at^2} becomes {m:72=frac(1, 2)a*64}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.125">That is {m:frac(72, 64)}. The formula has a half, so {m:72=32a}, not {m:72=64a}.</li>
+        <li data-if="9">That is {m:frac(72, 8)}, the average velocity. Acceleration is not distance divided by time.</li>
+      </ul>
+      <div class="solution"><p>{m:72=frac(1, 2)*a*8^2=32a}, so {m:a=frac(72, 32)=2.25}.</p></div>
+    </div>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">A skier is moving at 3 metres per second down a straight slope and speeds up uniformly. She travels 60 metres in 6 seconds. Find her velocity at the end of the 6 seconds, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:u=3}, {m:s=60} and {m:t=6}. You want {m:v}, and the acceleration is not given or wanted.</li><li>{m:60=frac(1, 2)(3+v)*6=3(3+v)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is {m:frac(60, 6)-3}. The 10 is the average velocity, which is half of {m:u+v}. So {m:u+v=20}, not 10.</li>
+      </ul>
+      <div class="solution"><p>{m:60=3(3+v)}, so {m:3+v=20} and {m:v=17}.</p></div>
+    </div>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">A van is moving at 18 metres per second. The driver brakes, and the van slows uniformly and stops after 6 seconds. Find the distance it travels while braking, in metres, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:suvat-q-van}</figure>
+      <ol class="ladder"><li>{m:u=18}, {m:v=0} and {m:t=6}. The acceleration is not given or wanted.</li><li>{m:s=frac(1, 2)(u+v)t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="108">That is {m:(18+0)*6}. Half of the sum {m:u+v} is the average velocity: {m:frac(1, 2)(18+0)=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=frac(1, 2)(18+0)*6=9*6=54}.</p></div>
+    </div>
+    <div class="q" data-answers="110" data-mode="value">
+      <p class="qtext">A motor boat is moving at 3 metres per second and accelerates uniformly at 0.25 metres per second squared until its velocity is 8 metres per second. Find the distance it travels during this time, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:u=3}, {m:v=8} and {m:a=0.25}. The time is not given or wanted.</li><li>{m:v^2=u^2+2as}, so {m:64=9+0.5s}.</li></ol>
+      <ul class="wrong">
+        <li data-if="220">That is {m:frac(55, 0.25)}. The formula has {m:2as}, so divide by {m:2*0.25=0.5}.</li>
+      </ul>
+      <div class="solution"><p>{m:64=9+2*0.25*s=9+0.5s}, so {m:0.5s=55} and {m:s=110}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. When the time is the unknown: quadratic equations</h2>
+    <p>When you want {m:t} and you know {m:s}, {m:u} and {m:a}, the formula {m:s=ut+frac(1, 2)at^2} has {m:t} in two places, one of them squared. That is a quadratic equation in {m:t}. A quadratic usually has two solutions, so you have to decide which ones fit the story.</p>
+    <p><b>An example first.</b> A ball is rolled up a long slope at 8 metres per second. Along the slope its acceleration is {m:a=-2}, all the time: it slows down, stops, and rolls back. When is the ball 12 metres up the slope? Positive is up the slope.</p>
+    <p>{m:12=8t+frac(1, 2)*(-2)t^2=8t-t^2}, so {m:t^2-8t+12=0}. This factorises: {m:(t-2)(t-6)=0}, so {m:t=2} or {m:t=6}.</p>
+    <p>Both are true. At {m:t=2}, the velocity is {m:8-2*2=4} (up the slope): the ball passes the 12 metre mark on the way up. At {m:t=6}, the velocity is {m:8-2*6=-4}: it passes the mark again on the way back.</p>
+    <figure class="figure-lg">{fig:suvat-slope-ball}<figcaption>Figure 14. The ball is rolled up the slope. The velocity points up the slope and the acceleration points down it.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> when you solve a quadratic for {m:t}, check each solution against the story.</p>
+      <ul class="tick">
+        <li>A negative {m:t} is before the motion began. It is usually thrown out.</li>
+        <li>If the object turns round, the same displacement can happen twice, and both times are valid.</li>
+        <li>Write down which solution you keep, and why.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one solution is thrown out</h3>
+      <p>A car is moving at 5 metres per second and accelerates uniformly at 3 metres per second squared. How long does it take to travel 50 metres? Give the answer to 3 significant figures.</p>
+      <ol class="steps"><li>Take the direction of travel as positive. {m:u=5}, {m:a=3} and {m:s=50}.</li><li>{m:50=5t+frac(1, 2)*3t^2}, so {m:3t^2+10t-100=0}. (Multiply by 2 and bring everything to one side.)</li><li>By the quadratic formula, {m:t=frac(-10+-sqrt(100+1200), 6)=frac(-10+-sqrt(1300), 6)}. The discriminant is {m:10^2-4*3*(-100)=1300}.</li><li>{m:sqrt(1300)=36.0555} to 4 decimal places, so {m:t=4.3426} or {m:t=-7.6759}, both to 4 decimal places.</li></ol>
+      <p>A negative time is before the car began to accelerate, so it is thrown out. The time is 4.34 seconds, to 3 significant figures.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-quadratic-car}<figcaption>Figure 15. The car&rsquo;s velocity rises from 5 metres per second. Only the part from time 0 onwards is the motion.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A car is moving at 2 metres per second and accelerates uniformly at 1.5 metres per second squared. How long does it take to travel 40 metres? Give the answer to 3 significant figures.</p>
+      <ol class="steps"><li>{m:40=2t+0.75t^2}. Multiply by 4: {m:160=8t+}<span class="blank" data-answers="3">___</span>{m:t^2}.</li><li>So {m:3t^2+8t-160=0}. By the formula, {m:t=frac(-8+sqrt(1984), 6)=}<span class="blank" data-answers="6.09">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4*0.75=3}. The discriminant is {m:8^2+4*3*160=1984}, {m:sqrt(1984)=44.54} to 2 decimal places, and {m:t=frac(-8+44.54, 6)=6.09} to 3 significant figures. The other solution, about {m:-8.76}, is negative.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: quadratic equations for time</h2>
+    <p class="intro">In every question, the direction of motion is taken as positive.</p>
+    <div class="q" data-answers="31.6" data-mode="value">
+      <p class="qtext">A freight train starts from rest and accelerates uniformly at 0.4 metres per second squared. How long does it take to travel 200 metres? Give the answer in seconds, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:u=0}, so {m:s=ut+frac(1, 2)at^2} becomes {m:s=frac(1, 2)at^2}.</li><li>{m:200=0.2t^2}, so {m:t^2=1000}.</li></ol>
+      <ul class="wrong">
+        <li data-if="22.4">That is {m:sqrt(500)}, from {m:t^2=frac(200, 0.4)}. The formula has a half: {m:200=0.2t^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:t^2=frac(200, 0.2)=1000}, so {m:t=sqrt(1000)=31.62}, which is 31.6 to 3 significant figures. The negative root of {m:t^2=1000} is before the start, so it is not used.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">A cyclist at 3 metres per second accelerates uniformly at 0.5 metres per second squared. How long does it take her to travel 160 metres? Give the answer in seconds, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:160=3t+frac(1, 2)*0.5t^2=3t+0.25t^2}.</li><li>Multiply by 4 and rearrange: {m:t^2+12t-640=0}. Factorise it: you need two numbers that multiply to {m:-640} and add to 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="-32">That is the other solution, from {m:t+32=0}. A time cannot be negative here, so keep {m:t-20=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:t^2+12t-640=(t+32)(t-20)=0}, so {m:t=-32} or {m:t=20}. A time before the start is not possible, so {m:t=20}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A toy car is pushed up a straight slope at 9 metres per second. Its acceleration is 2 metres per second squared down the slope all the time, so take up the slope as positive. The car is 14 metres up the slope at two different times. Find the later of the two times, in seconds, exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:suvat-q-toy-car}</figure>
+      <ol class="ladder"><li>{m:u=9}, {m:a=-2} and {m:s=14}. The equation is {m:14=9t-t^2}.</li><li>Rearrange to {m:t^2-9t+14=0} and factorise.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the earlier time, when the car passes the mark on the way up. The later time is the other solution.</li>
+      </ul>
+      <div class="solution"><p>{m:t^2-9t+14=(t-2)(t-7)=0}, so {m:t=2} or {m:t=7}. The later time is 7 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A car is accelerating from the moment {m:t=0}. Solving a quadratic gives {m:t=-3} or {m:t=5}. Which statement is right?</p>
+      <ul class="options">
+        <li data-correct>The time is 5 seconds, because {m:t=-3} is before the motion began</li>
+        <li data-why="A time is measured from the start. A negative value would be before the start, so it cannot be used here.">The time is 3 seconds, because the sign of a time does not matter</li>
+        <li data-why="There is no reason to add the two. Each solution is a possible time, and you choose the one that fits the story.">The time is 2 seconds, the sum of the two solutions</li>
+      </ul>
+      <ol class="ladder"><li>Time is measured from the moment the motion starts.</li><li>Is a time of {m:-3} possible after the start?</li></ol>
+      <div class="solution"><p>The motion starts at {m:t=0}, and a time of {m:-3} is before that. Only {m:t=5} fits.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Journeys in stages, and catching up</h2>
+    <p><b>Journeys in stages.</b> The formulae need a constant acceleration, so a journey in which the acceleration changes is split into stages. Each stage has its own {m:s}, {m:u}, {m:v}, {m:a} and {m:t}, and the final velocity of one stage is the initial velocity of the next. The total distance is the sum of the stage distances. A velocity&ndash;time graph helps: the distance is the area under the whole graph.</p>
+    <p>A stage at constant velocity has {m:a=0}, so {m:s=ut+frac(1, 2)at^2} becomes {m:s=ut}: distance equals velocity times time.</p>
+    <div class="worked">
+      <h3>Worked example: a train in three stages</h3>
+      <p>A train starts from rest and accelerates uniformly at 0.5 metres per second squared for 30 seconds. It then travels at constant velocity for 60 seconds, and then brakes uniformly and stops after 25 seconds. Find the total distance it travels.</p>
+      <ol class="steps"><li>Stage 1: {m:u=0}, {m:a=0.5} and {m:t=30}. The final velocity is {m:v=0+0.5*30=15}. The distance is {m:s=frac(1, 2)(0+15)*30=225}.</li><li>Stage 2: constant velocity 15 for 60 seconds: {m:s=15*60=900}.</li><li>Stage 3: {m:u=15}, {m:v=0} and {m:t=25}. The distance is {m:s=frac(1, 2)(15+0)*25=187.5}.</li><li>Total: {m:225+900+187.5=1312.5}.</li></ol>
+      <p>So the train travels 1312.5 metres. In Figure 16 these are the three parts of the area under the graph: a triangle, a rectangle and another triangle.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-train-journey}<figcaption>Figure 16. The velocity&ndash;time graph for the three stages. The velocity at the end of stage 1 is the starting velocity of stage 2.</figcaption></figure>
+    <p><b>Catching up.</b> When two things start from the same place, one catches the other when they have gone the <em>same distance</em> from that place, at the <em>same time</em>. Write each distance in terms of {m:t}, set them equal, and solve. If one has a head start, add it to that one&rsquo;s distance.</p>
+    <div class="worked">
+      <h3>Worked example: a motorbike catches a car</h3>
+      <p>A car passes the point {m:O} at a constant velocity of 12 metres per second. At that moment a motorbike at {m:O} starts from rest in the same direction, accelerating at 1.5 metres per second squared. When does the motorbike catch the car, and how far from {m:O} is that?</p>
+      <ol class="steps"><li>Take the direction of travel as positive, with time measured from the moment the car passes {m:O}. The car has {m:a=0}, so its distance is {m:s=12t}.</li><li>The motorbike has {m:u=0} and {m:a=1.5}, so {m:s=frac(1, 2)*1.5t^2=0.75t^2}.</li><li>They are together when the distances are equal: {m:0.75t^2=12t}, so {m:0.75t^2-12t=0}, and {m:t(0.75t-12)=0}.</li><li>So {m:t=0} or {m:t=frac(12, 0.75)=16}. At {m:t=0} both are at {m:O}: that is the start, not a catch-up. So the motorbike catches the car at {m:t=16}.</li><li>The distance from {m:O} is {m:12*16=192}.</li></ol>
+      <p>So the motorbike catches the car after 16 seconds, 192 metres from {m:O}.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-catch-up}<figcaption>Figure 17. The motorbike&rsquo;s displacement curve. The car&rsquo;s displacement is a straight line from the origin, and the two meet at the point marked.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A lorry passes the point {m:O} at a constant velocity of 10 metres per second. At that moment a car at {m:O} starts from rest in the same direction, accelerating at 2.5 metres per second squared. When does the car catch the lorry?</p>
+      <ol class="steps"><li>The lorry&rsquo;s distance is {m:10t}. The car&rsquo;s is {m:frac(1, 2)*2.5t^2=}<span class="blank" data-answers="1.25">___</span>{m:t^2}.</li><li>{m:1.25t^2=10t}, so {m:t(1.25t-10)=0}. The catch-up is at {m:t=}<span class="blank" data-answers="8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 2)*2.5=1.25}. Then {m:t=frac(10, 1.25)=8} (the other solution, {m:t=0}, is the start). Check: {m:10*8=80} and {m:1.25*64=80}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: stages and catching up</h2>
+    <p class="intro">In every question, the direction of motion is taken as positive.</p>
+    <div class="q" data-answers="495" data-mode="value">
+      <p class="qtext">A minibus starts from rest and accelerates uniformly at 1.2 metres per second squared for 15 seconds. It then travels at constant velocity for 20 seconds. Find the total distance it travels, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Stage 1: {m:v=0+1.2*15}. Find the velocity at its end, and the distance.</li><li>Stage 2 has constant velocity: distance is that velocity times 20.</li></ol>
+      <ul class="wrong">
+        <li data-if="360">That is stage 2 only. Add the distance of stage 1 as well.</li>
+        <li data-if="135">That is stage 1 only. The minibus also travels for 20 seconds at constant velocity: add that distance.</li>
+      </ul>
+      <div class="solution"><p>Stage 1: {m:v=1.2*15=18}, and {m:s=frac(1, 2)(0+18)*15=135}. Stage 2: {m:s=18*20=360}. Total {m:135+360=495}.</p></div>
+    </div>
+    <div class="q" data-answers="17.9" data-mode="value">
+      <p class="qtext">A car passes the point {m:O} at a constant 14 metres per second. A second car sets off from {m:O} from rest 5 seconds later, in the same direction, accelerating at 2 metres per second squared. How many seconds after the second car sets off does it catch the first car? Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>When the second car sets off, the first has gone {m:14*5=70} metres. So at {m:t} seconds later the first car is {m:70+14t} metres from {m:O}. The second car is {m:frac(1, 2)*2*t^2=t^2} metres from {m:O}.</li><li>Set them equal: {m:t^2=70+14t}, so {m:t^2-14t-70=0}. Use the quadratic formula.</li></ol>
+      <ul class="wrong">
+        <li data-if="22.9">That adds 5 seconds. The question asks for the time after the second car starts.</li>
+      </ul>
+      <div class="solution"><p>{m:t^2-14t-70=0}. The discriminant is {m:14^2+4*70=476}, and {m:sqrt(476)=21.82}. So {m:t=frac(14+21.82, 2)=17.9} to 3 significant figures. The other solution is negative.</p></div>
+    </div>
+    <div class="q" data-answers="89" data-mode="value">
+      <p class="qtext">A cyclist moving at 6 metres per second accelerates uniformly to 10 metres per second over 8 seconds. She then brakes uniformly and stops 5 seconds later. Find the total distance she travels, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Stage 1: {m:u=6}, {m:v=10} and {m:t=8}. Stage 2: {m:u=10}, {m:v=0} and {m:t=5}.</li><li>For each stage use {m:s=frac(1, 2)(u+v)t}, then add.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That is stage 1 only. Add the braking stage.</li>
+        <li data-if="25">That is the braking stage only. Add the first stage.</li>
+      </ul>
+      <div class="solution"><p>Stage 1: {m:s=frac(1, 2)(6+10)*8=64}. Stage 2: {m:s=frac(1, 2)(10+0)*5=25}. Total {m:64+25=89}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the result back to the motion</h2>
+    <p>So far you have been given the motion and have found a distance, a velocity or a time. Now turn it round: you are given the result, or a formula for it, and you work out what the motion was.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the starting facts to a result: choose the formula that leaves out the letter you do not need, and put the numbers in. With {m:u=3}, {m:a=2} and {m:t=4}, {m:s=3*4+frac(1, 2)*2*4^2=28}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a result to the motion that made it: compare a given formula with {m:s=ut+frac(1, 2)at^2} to read off {m:u} and {m:a}, or turn a stopping distance into the acceleration needed. If {m:s=28} and {m:t=4} are both known, with {m:u=3}, then {m:28=12+8a} gives {m:a=2}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reading the motion from a formula</h3>
+      <p>A particle moves in a straight line. Its displacement from its starting point after {m:t} seconds is {m:s=4t+1.5t^2}, in metres. What are its initial velocity and acceleration, and what is its velocity after 2 seconds?</p>
+      <ol class="steps"><li>Write the general formula underneath: {m:s=ut+frac(1, 2)at^2}.</li><li>Compare the two: the number multiplying {m:t} is {m:u}, so {m:u=4}.</li><li>The number multiplying {m:t^2} is {m:frac(1, 2)a}, so {m:frac(1, 2)a=1.5} and {m:a=3}.</li><li>Then {m:v=u+at=4+3*2=10}.</li></ol>
+      <p>So the particle starts at 4 metres per second, has acceleration 3 metres per second squared, and has a velocity of 10 metres per second after 2 seconds. The formula holds only for a constant acceleration, which the form {m:ut+frac(1, 2)at^2} shows.</p>
+    </div>
+    <figure class="figure-lg">{fig:suvat-flip-curve}<figcaption>Figure 18. The displacement&ndash;time graph of {m:s=4t+1.5t^2}. It curves upwards because the velocity keeps increasing.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the acceleration needed</h3>
+      <p>A lorry is moving at 18 metres per second. What constant deceleration is needed to stop it in 36 metres?</p>
+      <ol class="steps"><li>Take the direction of travel as positive. {m:u=18}, {m:v=0} and {m:s=36}. We want {m:a}.</li><li>The time is not needed, so use {m:v^2=u^2+2as}: {m:0=324+72a}.</li><li>{m:72a=-324}, so {m:a=-4.5}.</li></ol>
+      <p>The deceleration is 4.5 metres per second squared. Any smaller deceleration would take more than 36 metres.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves in a straight line with displacement {m:s=6t-2t^2} metres after {m:t} seconds. When is it momentarily at rest?</p>
+      <ol class="steps"><li>Comparing with {m:s=ut+frac(1, 2)at^2}: {m:u=}<span class="blank" data-answers="6">___</span> and {m:frac(1, 2)a=-2}, so {m:a=}<span class="blank" data-answers="-4">___</span>.</li><li>At rest means {m:v=0}: {m:0=6-4t}, so {m:t=}<span class="blank" data-answers="1.5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:u=6} and {m:a=-4}. Then {m:0=6+(-4)t} gives {m:t=frac(6, 4)=1.5}. At that moment the particle is about to turn round.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <p class="intro">In every question, the direction of motion is taken as positive.</p>
+    <div class="q" data-answers="0.8" data-mode="value">
+      <p class="qtext">A particle moves in a straight line, and its displacement in metres after {m:t} seconds is {m:s=7t+0.4t^2}. The acceleration is constant. Find the value of the constant acceleration, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Compare {m:s=7t+0.4t^2} with {m:s=ut+frac(1, 2)at^2}.</li><li>The number multiplying {m:t^2} is {m:frac(1, 2)a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">That is {m:frac(1, 2)a}, the number multiplying {m:t^2}. Double it to get {m:a}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)a=0.4}, so {m:a=0.8}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A particle moves in a straight line, and its displacement in metres after {m:t} seconds is {m:s=10t-1.5t^2}. Find its velocity when {m:t=2}, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Read off {m:u} and {m:a} from the formula. Remember {m:frac(1, 2)a} is the number multiplying {m:t^2}.</li><li>{m:frac(1, 2)a=-1.5}, so {m:a=-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That used {m:a=-1.5}. The number multiplying {m:t^2} is {m:frac(1, 2)a}, so {m:a=-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:u=10} and {m:a=-3}. Then {m:v=10+(-3)*2=4}.</p></div>
+    </div>
+    <div class="q" data-answers="0.7" data-mode="value">
+      <p class="qtext">A train is moving at 28 metres per second and brakes with a constant deceleration to stop in 560 metres. Find the size of the deceleration, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:u=28}, {m:v=0} and {m:s=560}. The time is not needed.</li><li>{m:0=28^2+2a*560}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.4">That is {m:frac(784, 560)}. The formula has {m:2as}, so divide by {m:2*560=1120}.</li>
+      </ul>
+      <div class="solution"><p>{m:0=784+1120a}, so {m:a=-0.7}. The deceleration is 0.7 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A scooter accelerates uniformly at 2 metres per second squared and travels 60 metres in 5 seconds. Find its initial velocity, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:a=2}, {m:s=60} and {m:t=5}. The final velocity is not given or wanted.</li><li>{m:60=5u+frac(1, 2)*2*5^2=5u+25}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is {m:frac(60, 5)}, the average velocity. The scooter was speeding up, so it started slower than that.</li>
+        <li data-if="2">That leaves out the half: {m:frac(1, 2)at^2=25}, not 50.</li>
+      </ul>
+      <div class="solution"><p>{m:60=5u+25}, so {m:5u=35} and {m:u=7}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every formula on this page comes from a model. Its assumptions are what let you use the formulae, and what you check when someone asks whether the answer is realistic.</p>
+    <ul class="tick">
+      <li><b>The object is a particle.</b> A particle is an object whose size does not matter, so all of it is treated as one point and moves as one. It is fine to treat a car on a long road as a particle. It is less fine for a long train going round a short loop, where different parts move differently. If the size matters, the model leaves something out.</li>
+      <li><b>The acceleration is constant.</b> In real life, the engine and brakes change the force on a vehicle while it moves, and the acceleration changes. The model treats it as the same all the way. The graph would be a straight line. When the acceleration varies, the five formulae no longer work, and you need the methods in Variable acceleration. Figure 19 shows a velocity graph that is not a straight line.</li>
+      <li><b>The motion is in a straight line.</b> The formulae in this topic are for motion along one line, so a road that bends needs more work. Motion in a plane comes in a later topic.</li>
+      <li><b>Nothing else changes the motion.</b> The model does not say where the acceleration comes from. In a real journey the air pushes back, the road surface changes and the road may slope. Assuming a constant acceleration means assuming that all these combine to give the same push throughout.</li>
+    </ul>
+    <p>Words such as &ldquo;light&rdquo;, &ldquo;inextensible&rdquo;, &ldquo;smooth&rdquo; and &ldquo;rough&rdquo; are not needed on this page. They come with the topics on forces.</p>
+    <figure class="figure-lg">{fig:suvat-real-braking}<figcaption>Figure 19. A velocity&ndash;time graph that curves. Its gradient, the acceleration, changes, so the constant-acceleration formulae do not apply to it.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> when you are asked whether a model is realistic, name the assumption and say what would change if it failed. &ldquo;The acceleration is constant&rdquo; is not enough on its own. &ldquo;A driver brakes harder as the car slows, so the acceleration is not constant, and the stopping distance would be different&rdquo; says what happens.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> a car is moving at 12 metres per second and brakes with a deceleration of 3 metres per second squared for 2 seconds. She writes {m:v=u+at=12+3*2=18}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The car is slowing down in the positive direction, so {m:a=-3}, and the velocity is {m:12-6=6}</li>
+        <li data-why="The formula is right for finding a final velocity from u, a and t. The slip is the sign of the acceleration.">She should have used {m:s=ut+frac(1, 2)at^2}</li>
+        <li data-why="The time is given as 2 seconds, and 3 times 2 is 6, which is fine. The slip is the sign.">She should have divided by 2, not multiplied</li>
+      </ul>
+      <ol class="ladder"><li>Is the car speeding up or slowing down?</li><li>A slowing car, moving in the positive direction, has a negative acceleration.</li></ol>
+      <div class="solution"><p>{m:v=12+(-3)*2=12-6=6}. Ana&rsquo;s 18 is bigger than the starting velocity, which cannot be right for a car that is braking.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:u=4}, {m:a=2} and {m:t=3}, so {m:s=ut+frac(1, 2)at^2=4*3+2*3^2=30}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He left out the half in {m:frac(1, 2)at^2}. It should be {m:12+frac(1, 2)*2*9=21}</li>
+        <li data-why="The 3 squared is 9, and that part of the working is right.">He should not have squared the time</li>
+        <li data-why="The formula to use with u, a and t is correct. The slip is a missing half.">He should have used {m:v=u+at}</li>
+      </ul>
+      <ol class="ladder"><li>Compare his second term with {m:frac(1, 2)at^2}.</li><li>What is {m:frac(1, 2)*2*3^2}?</li></ol>
+      <div class="solution"><p>{m:s=12+frac(1, 2)*2*9=12+9=21}. Ben&rsquo;s second term, {m:2*9=18}, is double what it should be.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> {m:u=6}, {m:a=2} and {m:s=20}, so {m:v^2=u^2+2as=36+80=116}, and so {m:v=116}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The 116 is {m:v^2}. She needs the square root: {m:v=sqrt(116)}, which is about 10.8</li>
+        <li data-why="The formula is correct for u, a and s with no time, and 36 + 80 is 116.">She should have used {m:s=ut+frac(1, 2)at^2}</li>
+        <li data-why="The 2as is 2 times 2 times 20, which is 80. That part is right.">{m:2as} should have been 40</li>
+      </ul>
+      <ol class="ladder"><li>What does the left-hand side of the formula say?</li><li>It is {m:v^2}, not {m:v}.</li></ol>
+      <div class="solution"><p>{m:v^2=116}, so {m:v=sqrt(116)=10.77}. The velocity is about 10.8 metres per second, in the positive direction because the object is speeding up.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <p class="intro">In every question, the direction of motion is taken as positive.</p>
+    <div class="q" data-answers="-1.6" data-mode="value">
+      <p class="qtext">A puck slides in a straight line. Its velocity is 12 metres per second at one point, and 8 metres per second when it has gone a further 25 metres. Its acceleration is constant. Find the acceleration, in metres per second squared, exactly. Type the number only, with a minus sign if it is negative.</p>
+      <ol class="ladder"><li>The time is not given or wanted: use {m:v^2=u^2+2as}.</li><li>{m:64=144+50a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.6">The puck is slowing down, so its acceleration is negative. The question asks for the acceleration, not the size of the deceleration.</li>
+      </ul>
+      <div class="solution"><p>{m:64=144+2a*25=144+50a}, so {m:50a=-80} and {m:a=-1.6}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A motorbike accelerates uniformly at 2.5 metres per second squared from 4 metres per second to 19 metres per second. How long does this take, in seconds, exactly? Type the number only.</p>
+      <ol class="ladder"><li>{m:u=4}, {m:v=19} and {m:a=2.5}.</li><li>{m:t=frac(v-u, a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.5">That is {m:(19-4)*2.5}. Divide the change in velocity by {m:a}, not multiply.</li>
+      </ul>
+      <div class="solution"><p>{m:t=frac(19-4, 2.5)=frac(15, 2.5)=6}.</p></div>
+    </div>
+    <div class="q" data-answers="82.5" data-mode="value">
+      <p class="qtext">A hatchback is moving at 24 metres per second and brakes with a constant deceleration of 3 metres per second squared for 5 seconds. Find the distance it travels in those 5 seconds, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:u=24}, {m:a=-3} and {m:t=5}. The final velocity is neither given nor wanted.</li><li>{m:s=ut+frac(1, 2)at^2=24*5+frac(1, 2)*(-3)*25}.</li></ol>
+      <ul class="wrong">
+        <li data-if="157.5">That uses {m:a=+3}. A car that is braking has a negative acceleration, which takes away from {m:ut}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=120-37.5=82.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An object moves with constant acceleration. Its initial velocity, final velocity and distance travelled are known, and you want the acceleration. Which letter is left out of the formula you choose?</p>
+      <ul class="options">
+        <li data-correct>{m:t}, the time, because it is neither given nor wanted</li>
+        <li data-why="The final velocity is known, and the formula uses it. The letter left out is the one that is neither given nor wanted.">{m:v}, the final velocity</li>
+        <li data-why="You want the acceleration, so the formula must contain it. The letter left out is the one that is neither given nor wanted.">{m:a}, the acceleration</li>
+      </ul>
+      <ol class="ladder"><li>The known letters are {m:u}, {m:v} and {m:s}. The wanted letter is {m:a}.</li><li>Which of the five letters is not in that list?</li></ol>
+      <div class="solution"><p>The time {m:t} is neither given nor wanted. The formula without {m:t} is {m:v^2=u^2+2as}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Say which direction is positive, and write the formula before you use it.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A van travels along a straight road. It passes the point {m:P} at 5 metres per second and accelerates uniformly at 0.8 metres per second squared for 15 seconds, until it reaches the point {m:Q}. The driver then brakes, and the van slows with a constant deceleration of 1.7 metres per second squared until it stops at the point {m:R}. Take the direction of travel as positive.</p>
+    <div class="q" data-answers="17" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the speed of the van at {m:Q}, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:u=5}, {m:a=0.8} and {m:t=15}. You want {m:v}.</li><li>{m:v=u+at}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is {m:0.8*15}, the increase in velocity. Add the starting velocity, 5.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v=5+0.8*15=5+12=17}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v=5+0.8*15}</li><li><b>A1</b> for 17</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="165" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the distance PQ, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>You now know {m:u=5}, {m:v=17} and {m:t=15}, or you can use {m:a=0.8}.</li><li>{m:s=frac(1, 2)(u+v)t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="255">That is {m:17*15}. The velocity was 5 at the start, not 17 all the way. Use the average of 5 and 17.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s=frac(1, 2)(5+17)*15=11*15=165}.</p>
+        <ul class="markscheme"><li><b>M1</b> for a correct formula with {m:u=5}, {m:v=17} and {m:t=15}, or {m:s=5*15+frac(1, 2)*0.8*15^2}</li><li><b>A1</b> for 165</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="85" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the distance QR, in metres, exactly. The van stops at {m:R}. Type the number only.</p>
+      <ol class="ladder"><li>Now {m:u=17} (the velocity at {m:Q}), {m:v=0} and {m:a=-1.7}.</li><li>The time is not needed: {m:v^2=u^2+2as}.</li></ol>
+      <ul class="wrong">
+        <li data-if="170">That is {m:frac(289, 1.7)}. The formula has {m:2as}, so divide by {m:2*1.7=3.4}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0=17^2+2*(-1.7)s=289-3.4s}, so {m:s=frac(289, 3.4)=85}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=u^2+2as} with {m:u=17} and {m:v=0}</li><li><b>A1</b> for {m:a=-1.7}, with the sign, used correctly</li><li><b>A1</b> for 85</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (9 marks)</h3>
+    <p>A particle moves along a straight line with constant acceleration. At time {m:t=0} it passes through the point {m:O} with velocity 8 metres per second in the positive direction. When {m:t=3} seconds, its velocity is {m:-4} metres per second, so it is then moving in the negative direction.</p>
+    <div class="q" data-answers="-4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the acceleration of the particle, in metres per second squared, exactly. Type the number only, with a minus sign if it is negative.</p>
+      <ol class="ladder"><li>{m:u=8}, {m:v=-4} and {m:t=3}.</li><li>{m:a=frac(v-u, t)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That has the wrong sign. {m:v-u=-4-8=-12}, so the acceleration is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:a=frac(-4-8, 3)=frac(-12, 3)=-4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:a=frac(-4-8, 3)}</li><li><b>A1</b> for -4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the time at which the particle is instantaneously at rest, in seconds, exactly. Type the number only.</p>
+      <ol class="ladder"><li>At rest means {m:v=0}. Use {m:a=-4}.</li><li>{m:0=8+(-4)t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">A time cannot be negative. In {m:0=8-4t} move {m:4t} across: {m:4t=8}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0=8-4t}, so {m:t=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0=8+(-4)t}</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the displacement of the particle from {m:O} when {m:t=3}, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>You know {m:u}, {m:v} and {m:t}.</li><li>{m:s=frac(1, 2)(u+v)t}, and {m:u+v=8+(-4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the total distance travelled, found in part (d). The displacement is where the particle is, measured from {m:O}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s=frac(1, 2)(8-4)*3=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:s=frac(1, 2)(8+(-4))*3}</li><li><b>A1</b> for 6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Find the total distance travelled by the particle in the first 3 seconds, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The particle moves in the positive direction until it stops at {m:t=2}, and then back. The two parts are separate distances.</li><li>From {m:t=0} to {m:t=2}: {m:u=8} and {m:v=0}. From {m:t=2} to {m:t=3}: {m:u=0} and {m:v=-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the displacement, which takes the distance back away. A total distance counts both parts as positive.</li>
+      </ul>
+      <div class="solution">
+        <p>The particle goes out for 2 seconds: {m:frac(1, 2)(8+0)*2=8} metres. Then it comes back for 1 second: {m:frac(1, 2)(0+4)*1=2} metres (a distance, so taken as positive). Total {m:8+2=10}.</p>
+        <ul class="markscheme"><li><b>M1</b> for finding the distance out, to the point where {m:v=0}</li><li><b>M1</b> for finding the distance back</li><li><b>A1</b> for 10</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>Car {m:C} passes the point {m:O} at a constant velocity of 14 metres per second. At that moment, car {m:D} leaves {m:O} from rest, in the same direction, and accelerates uniformly at 1.75 metres per second squared. Car {m:D} catches car {m:C} at a later time.</p>
+    <div class="q" data-answers="16" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the time at which {m:D} catches {m:C}, measured from the moment they are at {m:O}, in seconds, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the distance from {m:O} for each car in terms of {m:t}, and make them equal.</li><li>{m:C}: {m:14t}. {m:D}: {m:frac(1, 2)*1.75t^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:frac(14, 1.75)}, when {m:D} first reaches the velocity of {m:C}. The cars are together later, when {m:D} has gone the same distance.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:14t=0.875t^2}, so {m:t(0.875t-14)=0}. Then {m:t=0} (the start) or {m:t=frac(14, 0.875)=16}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the two distances equal: {m:14t=frac(1, 2)*1.75t^2}</li><li><b>M1</b> for solving, rejecting {m:t=0}</li><li><b>A1</b> for 16</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="224" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the distance of the cars from {m:O} when {m:D} catches {m:C}, in metres, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use the time from part (a), 16 seconds, with either car.</li><li>Car {m:C} has a constant velocity: distance is velocity times time.</li></ol>
+      <ul class="wrong">
+        <li data-if="448">That is {m:1.75*16^2}, with no half in {m:frac(1, 2)at^2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s=14*16=224}. Check with car {m:D}: {m:frac(1, 2)*1.75*16^2=0.875*256=224}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:14*16} or {m:frac(1, 2)*1.75*16^2}</li><li><b>A1</b> for 224</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="28" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the speed of car {m:D} when it catches car {m:C}, in metres per second, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Car {m:D} has {m:u=0}, {m:a=1.75} and {m:t=16}.</li><li>{m:v=u+at}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is the speed of car {m:C}. Car {m:D} has been speeding up, so it is going faster than {m:C} when it catches up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v=0+1.75*16=28}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v=0+1.75*16}</li><li><b>A1</b> for 28</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the acceleration is the gradient.</b> Acceleration is the change in velocity divided by the time taken. On a velocity&ndash;time graph that is the rise divided by the run, which is the gradient. A constant acceleration means a constant gradient, so the graph is a straight line.</li>
+      <li><b>Why distance is the area.</b> In a very short moment, the velocity hardly changes, and distance is velocity times time: a thin rectangle. Adding the rectangles up gives the area under the graph. For a straight-line graph, that area is a trapezium, which gives {m:s=frac(1, 2)(u+v)t}.</li>
+      <li><b>Why the average works.</b> With a constant acceleration the velocity goes up by the same amount every second, so the average of the velocities over the whole time is halfway between {m:u} and {m:v}. This is true only when the graph is a straight line. A curved graph has a different average.</li>
+      <li><b>Why {m:v^2=u^2+2as} has no time.</b> It comes from taking {m:t} out of two equations that both have it (lesson 4), so it works when the time is neither given nor wanted.</li>
+      <li><b>Why there can be two answers for {m:t}.</b> The equation {m:s=ut+frac(1, 2)at^2} is a quadratic. If the acceleration is against the velocity, the object goes out, stops and comes back, so it can be at the same place twice.</li>
+      <li><b>Why the sign matters.</b> {m:s}, {m:u}, {m:v} and {m:a} have directions. The formulae are equations about these signed quantities, so they give the right answer only if the signs are right. A negative {m:v} means the object moves in the negative direction, and a negative {m:s} means it is on the negative side of the start.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the formulae when the acceleration is not constant.</li>
+      <li>Giving a deceleration a positive sign, so that {m:v=u+at} adds instead of takes away.</li>
+      <li>Leaving out the half in {m:s=frac(1, 2)(u+v)t} or {m:s=ut+frac(1, 2)at^2}.</li>
+      <li>Forgetting the 2 in {m:v^2=u^2+2as}, or forgetting to take a square root to get {m:v}.</li>
+      <li>Mixing up the initial and final velocities, or the signs of velocities in two directions.</li>
+      <li>Using {m:s} for seconds, or for a distance that is not measured from the start.</li>
+      <li>Keeping a negative time without checking it against the story, or throwing out a second time that is valid because the object returned.</li>
+      <li>Confusing displacement with distance when the object turns round.</li>
+      <li>Rounding in the middle of a calculation. Keep the full values, and round the final answer.</li>
+      <li>Forgetting to start the second stage of a journey with the final velocity of the first.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="suvat">
+      <li><label><input type="checkbox"> name {m:s}, {m:u}, {m:v}, {m:a} and {m:t}, say which direction is positive, and give each quantity its sign</label></li>
+      <li><label><input type="checkbox"> write the five quantities from a story, such as &ldquo;starts from rest&rdquo; or &ldquo;stops&rdquo;</label></li>
+      <li><label><input type="checkbox"> use {m:v=u+at} and {m:s=frac(1, 2)(u+v)t}</label></li>
+      <li><label><input type="checkbox"> derive {m:s=ut+frac(1, 2)at^2}, {m:v^2=u^2+2as} and {m:s=vt-frac(1, 2)at^2}, and say when to use each</label></li>
+      <li><label><input type="checkbox"> choose the formula that leaves out the letter I do not need</label></li>
+      <li><label><input type="checkbox"> solve a quadratic equation for time, and keep only the solutions that fit the story</label></li>
+      <li><label><input type="checkbox"> split a journey into stages, and set up a catching-up problem</label></li>
+      <li><label><input type="checkbox"> read the initial velocity and acceleration from a formula for displacement</label></li>
+      <li><label><input type="checkbox"> say which assumptions the model makes, and what changes if they fail</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
