@@ -10,7 +10,7 @@ export const STARTERS = [
     topics: ['ratio', 'number'],
     level: 'ks3',
     story: [
-      "In the 1992 Cricket World Cup semi-final, South Africa needed 22 runs from 13 balls to win. Rain stopped play. The rule then in use removed the overs the batting side had scored least in, and the scoreboard showed a new target of 22 runs from just 1 ball (the true figure was 21). Either way it was impossible, and many people felt cheated.",
+      "In the 1992 Cricket World Cup semi-final, South Africa needed 22 runs from 13 balls to win. Rain stopped play. The rule then in use took away the overs in which England, who batted first, had scored least, and the scoreboard showed a new target of 22 runs from just 1 ball (the true figure was 21). Either way it was impossible, and many people felt cheated.",
       "Two Englishmen, the statistician Frank Duckworth and the mathematician Tony Lewis, worked out a fairer way. Their idea is that a team has <em>resources</em> to score runs: the overs it has left and the wickets it has in hand. When rain takes resources away, the target is changed to match.",
       "The Duckworth-Lewis method was first used in an international match in January 1997, and the International Cricket Council adopted it in 1999. Since 2014 it has been called Duckworth-Lewis-Stern, after Steven Stern, who took over its upkeep.",
     ],
@@ -275,7 +275,7 @@ export const STARTERS = [
     story: [
       "Banks pay <em>interest</em>: a percentage added to your savings each year. With <em>simple</em> interest you are paid only on the money you first put in. With <em>compound</em> interest, last year's interest earns interest too, so the money grows faster and faster.",
       "In 1683 the Swiss mathematician Jacob Bernoulli (1654 to 1705) asked a question about compound interest. Suppose a bank pays 100% interest a year. If it pays all at once, &pound;1 becomes &pound;2. But if it pays 50% twice a year, or 1/12 each month, or even smaller amounts more often, you get a bit more each time.",
-      "Bernoulli found that however often you are paid, the &pound;1 never grows beyond a limit, about &pound;2.718. This number is now called <em>e</em>, and it turns up all over maths and science.",
+      "Bernoulli showed that however often you are paid, the &pound;1 never grows beyond &pound;3. The exact limit, about &pound;2.718, was worked out later; the number is now called <em>e</em>, and it turns up all over maths and science.",
     ],
     task: {
       prompt: "You save &pound;100 at 5% interest a year. How much do you have after 10 years with simple interest, and with compound interest?",
@@ -367,7 +367,7 @@ export const STARTERS = [
     discuss: "Should shops be allowed to advertise 'up to 70% off' when only a few items are reduced that much?",
     notes: "In the UK the rules on misleading price claims were in the Consumer Protection from Unfair Trading Regulations 2008 and moved to the Digital Markets, Competition and Consumers Act 2024.",
     sources: [
-      "Merriam-Webster: Black Friday, origin of the term (Philadelphia police, 1960s)",
+      "Public Relations News, 1961, on Philadelphia police and 'Black Friday', as discussed by B. Zimmer, Language Log, University of Pennsylvania, 2011",
       "Competition and Markets Authority and Chartered Trading Standards Institute: guidance on pricing practices and misleading price claims",
     ],
   },
@@ -406,7 +406,7 @@ export const STARTERS = [
     topics: ['ratio', 'number'],
     level: 'ks3',
     story: [
-      "The first call on a handheld mobile phone was made on 3 April 1973 by Martin Cooper of Motorola, in New York. The first text message was sent on 3 December 1992 by Neil Papworth, an engineer, to a colleague at Vodafone. It said 'Merry Christmas'.",
+      "The first call on a handheld mobile phone was made on 3 April 1973 by Martin Cooper of Motorola, in New York. The first text message was sent on 3 December 1992 by Neil Papworth, a young engineer, to Richard Jarvis of Vodafone. It said 'Merry Christmas'.",
       "A text is limited to 160 characters. The engineer Friedhelm Hillebrand chose that number in the 1980s. He typed out sentences and looked at postcards and telex messages, and found that most of them fitted into 160 characters.",
       "Today we use phones for much more than texts. Data on a phone is measured in megabytes (MB) and gigabytes (GB): 1 GB = 1000 MB. Streaming video uses a lot more data than text.",
     ],

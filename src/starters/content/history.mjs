@@ -5,12 +5,12 @@ export const STARTERS = [
   {
     slug: 'lebombo-bone-29-notches',
     title: 'The Lebombo bone: 29 notches',
-    hook: 'A 44,000-year-old bone has 29 notches cut into it. Why 29?',
+    hook: 'A 43,000-year-old bone has 29 notches cut into it. Why 29?',
     theme: 'history',
     topics: ['number', 'ratio'],
     level: 'ks3',
     story: [
-      'In the Lebombo mountains, on the border between South Africa and Eswatini, there is a place called Border Cave. Archaeologists digging there found the leg bone of a baboon with 29 neat notches cut along it. It is about 44,000 years old, one of the oldest things ever found that looks like a counting tool.',
+      'In the Lebombo mountains, on the border between South Africa and Eswatini, there is a place called Border Cave. Archaeologists digging there found the leg bone of a baboon with 29 neat notches cut along it. It is about 43,000 years old, one of the oldest things ever found that looks like a counting tool.',
       'The bone may have a piece missing, so there could once have been more notches. Nobody knows what they meant. One idea is that someone was counting the days of a month, from one new Moon to the next, which takes about 29 and a half days.',
       'If so, it would be a calendar, made tens of thousands of years before writing.',
     ],
@@ -59,7 +59,7 @@ export const STARTERS = [
     topics: ['geometry', 'ratio'],
     level: 'ks3',
     story: [
-      'Stonehenge, on Salisbury Plain in England, was built in stages. The first ditch and bank date from about 3000 BC, and the great upright stones were raised around 2500 BC. The smaller bluestones were carried about 240 kilometres from the Preseli hills in Wales.',
+      'Stonehenge, on Salisbury Plain in England, was built in stages. The first ditch and bank date from about 3000 BC, and the great upright stones were raised around 2500 BC. The smaller bluestones were carried more than 200 kilometres from the Preseli hills in Wales.',
       'The main line of the monument points to the midsummer sunrise and the opposite midwinter sunset. People were watching the sky carefully, and gathering there for the longest and shortest days.',
       'Around the edge is a ring of 56 pits called the Aubrey holes, named after the seventeenth-century writer John Aubrey, who noticed them. The ring is about 87 metres across.',
     ],
@@ -165,7 +165,7 @@ export const STARTERS = [
     topics: ['number'],
     level: 'ks3',
     story: [
-      'The Rhind papyrus is a scroll about five metres long, copied in Egypt around 1550 BC by a scribe called Ahmes. It was bought in Luxor in 1858 by a Scottish lawyer, Alexander Henry Rhind, and is now in the British Museum.',
+      'The Rhind papyrus is a scroll about five metres long, copied in Egypt around 1550 BC by a scribe called Ahmes. It is usually said to have been bought in Luxor in 1858 by a Scottish lawyer, Alexander Henry Rhind. It is now in the British Museum.',
       'It is a collection of maths problems with answers: shares of bread, areas of fields, sizes of grain stores.',
       'The Egyptians wrote most fractions as a sum of different <em>unit fractions</em>, which have 1 on top: ½, ⅓, ¼, and so on. The only exception was ⅔. The first part of the scroll is a table giving 2 divided by each odd number from 5 to 101, written in this way.',
     ],
@@ -185,7 +185,7 @@ export const STARTERS = [
   {
     slug: 'eratosthenes-measures-earth',
     title: 'Measuring the whole Earth with a stick',
-    hook: 'How can you measure the size of the Earth without leaving home? An Egyptian librarian did it 2,200 years ago.',
+    hook: 'How can you measure the size of the Earth without leaving home? A Greek scholar working in Egypt did it 2,200 years ago.',
     theme: 'history',
     topics: ['ratio', 'geometry'],
     level: 'ks3',
@@ -246,7 +246,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'In 1900 Greek sponge divers working off the island of Antikythera found a shipwreck about 2,000 years old. Among the statues and other finds brought up in 1901 was a corroded lump of bronze. Inside it were dozens of toothed gears.',
-      'Modern X-ray scans have shown 30 surviving gears that worked together. Turning a handle moved dials that showed the position of the Sun and Moon, the phases of the Moon, the dates of eclipses and even the years of the Olympic Games. Nothing so complicated is known for over a thousand years afterwards.',
+      'Modern X-ray scans have shown about 30 surviving gears that worked together. Turning a handle moved dials that showed the position of the Sun and Moon, the phases of the Moon, the dates of eclipses and even the years of the Olympic Games. Nothing so complicated is known for over a thousand years afterwards.',
       'Its makers built in an ancient cycle: 19 years is almost exactly 235 months, counted from one new Moon to the next. After 19 years, the Moon’s phases fall on the same dates of the year.',
     ],
     task: {
@@ -539,7 +539,7 @@ export const STARTERS = [
     topics: ['probability', 'statistics', 'ratio'],
     level: 'ks3',
     story: [
-      'In the 1600s, London parish clerks counted the christenings and burials every week and printed the totals as the <em>Bills of Mortality</em>. Nobody had used them for much until John Graunt, a London cloth merchant, studied them.',
+      'In the 1600s, London parish clerks counted the christenings and burials every week and printed the totals as the <em>Bills of Mortality</em>. Nobody had used them for much until John Graunt, a London haberdasher (a shopkeeper selling small goods such as ribbons and buttons), studied them.',
       'In 1662 he published a book, <em>Natural and Political Observations</em>, which is often called the start of statistics. He noticed that slightly more boys than girls were born, about 14 boys to every 13 girls. He also worked out a rough table of how many people survive to each age.',
       'Charles II admired the book, and Graunt was among the first Fellows of the Royal Society. His table was only an estimate, because the bills did not record people’s ages.',
     ],
@@ -555,7 +555,7 @@ export const STARTERS = [
     notes: 'The survival figures in this table are a rough reconstruction, not a count. Keep the discussion about how the data was gathered gentle: infant mortality was very high, and students may know families who have lost a child.',
     sources: [
       'John Graunt, Natural and Political Observations Mentioned in a Following Index, and Made upon the Bills of Mortality, 1662',
-      'Royal Society: Fellows of the Royal Society, John Graunt (elected 1662)',
+      'Royal Society: Fellows of the Royal Society, John Graunt',
       'MacTutor History of Mathematics archive: John Graunt',
     ],
   },
@@ -569,7 +569,7 @@ export const STARTERS = [
     story: [
       'At sea, sailors can find their north-south position (latitude) from the Sun. But east-west (longitude) was a hard problem. The Earth turns 15° every hour, so if you know the time at your home port when the Sun is highest over your ship, the difference in time tells you how far east or west you are. The trouble was a clock that would keep time on a rolling ship.',
       'In 1714 the British Parliament offered £20,000, a huge sum, to anyone who could find longitude to within half a degree. John Harrison, a Yorkshire clockmaker, spent most of his life building sea clocks. His fourth, H4, looked like an enormous pocket watch.',
-      'On a trial voyage to Jamaica in 1761 it lost only about 5 seconds in 81 days.',
+      'On a trial voyage to Jamaica in 1761 it is usually said to have lost only about 5 seconds in 81 days.',
     ],
     task: {
       prompt: 'The Earth turns 360° in 24 hours. How many degrees is that in one hour? So how many minutes of time is 1 degree of longitude? And half a degree?',
@@ -807,7 +807,7 @@ export const STARTERS = [
     topics: ['number', 'statistics', 'ratio'],
     level: 'ks3',
     story: [
-      'In 1851 London held the Great Exhibition, a huge show of inventions, machines and crafts from Britain and more than forty other countries. Prince Albert was one of its leaders. Around 15,000 exhibitors took part.',
+      'In 1851 London held the Great Exhibition, a huge show of inventions, machines and crafts from Britain and more than 30 other countries. Prince Albert was one of its leaders. About 14,000 exhibitors took part.',
       'It was housed in Hyde Park in a vast building of iron and glass designed by Joseph Paxton, a gardener who had built glasshouses for plants. People soon called it the Crystal Palace. It was about 1,851 feet long, a length that matched the year.',
       'Queen Victoria opened the exhibition on 1 May 1851, and it closed to the public on 11 October. It was shut on Sundays. There were just over six million visits, and the money it made helped buy the land in South Kensington where museums such as the Science Museum and the V&amp;A now stand.',
     ],
@@ -837,7 +837,7 @@ export const STARTERS = [
     story: [
       'In 1944 the Allies planned the biggest invasion by sea in history, to free France in the Second World War. It needed calm seas, low tide at dawn and a bright Moon the night before, and only a few days each month met all the conditions. The date was set for 5 June.',
       'The chief weather forecaster at the invasion headquarters was a Scottish meteorologist, Group Captain James Stagg. On 4 June he warned General Eisenhower of a storm. The invasion was put off by a day.',
-      'Then Stagg found a short break in the storm, forecast for 6 June. Eisenhower gave the order. The German forecasters had not found the break, and the defenders were less ready.',
+      'Then Stagg found a short break in the storm, forecast for 6 June. Eisenhower gave the order. It is often said that the German forecasters missed the break, so the defenders were less ready, though some historians now think the Germans saw it too.',
     ],
     task: {
       prompt: 'Suppose the chance that the weather is good enough on any single day is 1 in 5 (0.2), and each day is independent of the others. What is the chance that two days in a row are both good?',
@@ -980,7 +980,7 @@ export const STARTERS = [
       answer: '25⁄8 = 3.125, which is 0.0166 too small. 223⁄71 = 3.14085, which is about 0.0007 too small. 22⁄7 = 3.142857, which is about 0.0013 too big. 355⁄113 = 3.14159292, which is only 0.00000027 too big, so it is the closest by far. The pattern: write 1 1 3 3 5 5: the denominator is 113 and the numerator 355. These are the first three odd numbers, each written twice.',
     },
     discuss: 'π never ends and never repeats. Does it matter that we can only ever write down an approximation? How many digits does anyone really need?',
-    notes: 'For scale, NASA’s engineers use about 15 decimal places of π; with that, a circle as wide as the space probe Voyager 1’s distance from the Sun comes out only about the width of a finger wrong. 22⁄7 is called the Archimedes’ value but is just his upper bound.',
+    notes: 'For scale, NASA’s engineers use about 15 decimal places of π; with that, a circle whose radius is the space probe Voyager 1’s distance from the Sun comes out only about the width of a finger wrong. 22⁄7 is called the Archimedes’ value but is just his upper bound.',
     sources: [
       'Petr Beckmann, A History of Pi, 1971',
       'MacTutor History of Mathematics archive: A history of Pi',
@@ -1047,7 +1047,7 @@ export const STARTERS = [
     story: [
       'Until about 500 years ago, equations were written in words. A writer might have to repeat “is equal to” dozens of times on one page. In 1557 a Welsh doctor and teacher, Robert Recorde, published an algebra book in English called <em>The Whetstone of Witte</em>. To save effort he used a pair of short parallel lines instead.',
       'He explained why in the book: no two things could be more equal than two parallel lines of the same length. His lines were much longer than ours, more like =====.',
-      'Other symbols were also used for a long time, and the sign only became standard in the 1600s.',
+      'Other symbols were also used for a long time, and the sign only became standard in the 1600s and 1700s.',
     ],
     task: {
       prompt: 'Write each sentence as an equation with = and solve it. “Three times a number, plus four, is equal to nineteen.”',
@@ -1103,7 +1103,7 @@ export const STARTERS = [
     story: [
       'Euclid’s <em>Elements</em> was written in Alexandria around 300 BC. It has 13 books on geometry and number, and it showed how to build maths from a few simple ideas by careful proof. For about 1,800 years it was copied by hand, and was taught in schools right up to the last century.',
       'In 1482 the Venetian printer Erhard Ratdolt produced the first printed edition with diagrams in the margins. Printing the figures was hard, as they had to be cut and set alongside the type. It was based on a Latin translation from the Arabic.',
-      'After this, the <em>Elements</em> was printed in over a thousand editions and became one of the most reproduced books of all time.',
+      'After this, the <em>Elements</em> was printed in about a thousand editions and became one of the most reproduced books of all time.',
     ],
     task: {
       prompt: 'The very first proof in the <em>Elements</em> builds an equilateral triangle on a line AB. Draw a circle with centre A that passes through B, and a circle with centre B that passes through A. Call a point where they cross C. Explain why triangle ABC is equilateral.',
@@ -1180,7 +1180,7 @@ export const STARTERS = [
     level: 'gcse',
     story: [
       'When the 50p coin came into use in 1969, to replace the ten-shilling note, it had a new shape: seven curved sides. The 20p, which followed in 1982, has the same kind of shape.',
-      'The curves are arcs of circles, centred on the opposite corners. This makes the coin the same width measured across any pair of opposite points: 27.3 mm for the 50p. A shape with this property has a <em>constant width</em>.',
+      'The curves are arcs of circles, centred on the opposite corners. This makes the coin the same width measured across any pair of opposite points: 27.3 mm for today’s 50p (the first ones, before 1997, were 30 mm). A shape with this property has a <em>constant width</em>.',
       'That means the coin rolls smoothly like a round coin in a vending machine slot, but the corners make it easy to tell by feel from other coins. The simplest shape of this kind is a three-sided one, the Reuleaux triangle.',
     ],
     task: {

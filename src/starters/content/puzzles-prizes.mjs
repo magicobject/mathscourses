@@ -116,7 +116,7 @@ export const STARTERS = [
       answer: '(a) If the barber shaves himself, he is a man who shaves himself. But the rule says he shaves only men who do <em>not</em> shave themselves. That is a contradiction. (b) If he does not shave himself, he is a man who does not shave himself. The rule says the barber shaves every such man, so he must shave himself. Another contradiction. (c) Both possibilities are impossible, so no such barber can exist. This is a proof by contradiction: the village rule describes someone who cannot be. (d) Several fixes work. The barber could be a woman, so the rule does not cover her. Or the barber could shave only some of the men who do not shave themselves. Or the rule could say \u201cthe barber shaves every <em>other</em> man who does not shave himself\u201d.',
     },
     discuss: 'Is this a real paradox, or does it just show that such a barber cannot exist? What is the difference between a paradox and an impossible description?',
-    notes: 'Russell\u2019s version about sets cannot be escaped so easily, because the set cannot simply be \u201cnot allowed\u201d. Mathematicians had to change the rules for which sets are allowed. The barber is a popular way of explaining it and is often credited to Russell himself.',
+    notes: 'Russell\u2019s version about sets cannot be escaped so easily, because the set cannot simply be \u201cnot allowed\u201d. Mathematicians had to change the rules for which sets are allowed. The barber is a popular way of explaining it; who first thought of it is not known for certain.',
     sources: [
       'Stanford Encyclopedia of Philosophy: Russell\u2019s Paradox',
       'MacTutor History of Mathematics archive: Bertrand Russell biography',
@@ -132,7 +132,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'Pick any whole number. If it is even, halve it. If it is odd, multiply it by 3 and add 1. Then do the same to the answer, again and again. Start at 6 and you get 6, 3, 10, 5, 16, 8, 4, 2, 1. After 1 the numbers would repeat 4, 2, 1 for ever, so we stop there.',
-      'In 1937 the German mathematician Lothar Collatz asked whether <em>every</em> starting number ends up at 1. Nobody has found one that does not, and nobody has been able to prove that none exists. Computers have tested every starting number up to about 3 \u00d7 10<sup>20</sup>.',
+      'In 1937 the German mathematician Lothar Collatz asked whether <em>every</em> starting number ends up at 1. Nobody has found one that does not, and nobody has been able to prove that none exists. Computers have tested every starting number up to more than 10<sup>20</sup>.',
       'Some starting numbers behave wildly. Start at 27 and the numbers climb as high as 9,232 before they come back down. It takes 111 steps to reach 1. The puzzle is also called the 3<em>n</em> + 1 problem.',
     ],
     task: {
@@ -201,7 +201,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'A delivery driver has to visit several towns and then get home, and wants the shortest route. It sounds easy, and for a handful of towns it is. But the number of possible routes grows so fast that soon even the fastest computers cannot check them all.',
-      'This is the travelling salesman problem, and it has been studied since the 1930s. In 1954 three Americans, George Dantzig, Ray Fulkerson and Selmer Johnson, found the shortest tour through 49 American cities using pencil, paper and a clever method.',
+      'This is the travelling salesman problem, and it has been studied since the 1930s. In 1954 three Americans, George Dantzig, Ray Fulkerson and Selmer Johnson, found the shortest tour through 49 American cities, one in each of the 48 states and Washington DC. They did most of the work by hand, and a clever shortcut meant they only had to solve a 42-city version.',
       'Today computers can solve examples with tens of thousands of places, but nobody knows whether there is a quick method that always works. That question is part of one of the seven million-dollar Millennium Prize Problems.',
     ],
     task: {
@@ -260,7 +260,7 @@ export const STARTERS = [
     sources: [
       'T. Rokicki, H. Kociemba, M. Davidson and J. Dethridge, The Diameter of the Rubik\u2019s Cube Group Is Twenty, SIAM Review 56 (2014)',
       'D. Joyner, Adventures in Group Theory (Johns Hopkins University Press, 2nd edition 2008)',
-      'E. Rubik, Cubed: The Puzzle of Us All (Profile Books, 2020)',
+      'E. Rubik, Cubed: The Puzzle of Us All (Weidenfeld &amp; Nicolson, 2020)',
     ],
   },
   {
@@ -864,7 +864,7 @@ export const STARTERS = [
     topics: ['statistics', 'probability', 'number'],
     level: 'ks3',
     story: [
-      'Primes get rarer as numbers get bigger, but how quickly? About 1792, when he was fifteen, the German mathematician Carl Friedrich Gauss looked at tables of primes and spotted a pattern. For numbers with <em>d</em> digits, about 1 in every 2.3 \u00d7 <em>d</em> numbers is prime.',
+      'Primes get rarer as numbers get bigger, but how quickly? About 1792, when he was fifteen, the German mathematician Carl Friedrich Gauss looked at tables of primes and spotted a pattern in how they thin out. In modern terms it says that, among numbers with <em>d</em> digits, about 1 in every 2.3 \u00d7 <em>d</em> is prime.',
       'In 1859 Bernhard Riemann (1826 to 1866) wrote a short paper that explained how the primes are spread out, using a mysterious function. He guessed that the places where it equals zero all lie on one straight line. That guess is the Riemann hypothesis. Computers have checked trillions of its zeros and they all lie on the line, but nobody has a proof.',
       'It is one of the seven Millennium Prize Problems, with a prize of one million dollars. It is also on Hilbert\u2019s list from 1900.',
     ],
@@ -920,7 +920,7 @@ export const STARTERS = [
       answer: '(a) 8 + 8 = 16, and the bases are 2, 2, 2: common factor 2. (b) 27 + 216 = 243 = 3<sup>5</sup>, and the bases 3, 6, 3 share the factor 3. (c) 343 + 2401 = 2744 = 14<sup>3</sup>, and the bases 7, 7, 14 share the factor 7. (d) 32 + 49 = 81, so the sum is true, and 2, 7 and 3 share no prime factor. But it does not win the prize, because one of the powers is 2 and the conjecture only covers powers bigger than 2. A valid counterexample would need all three powers to be 3 or more.',
     },
     discuss: 'Beal offered a prize for a problem he loved. Would a very large prize help or harm? Who should pay for maths research?',
-    notes: 'Example (d) is real and well known; only a handful of such sums with no common factor are known, and every one of them uses a power of 2. A short rule of thumb: when the three numbers share a common factor, you can pull it out and the sum looks like a smaller sum.',
+    notes: 'Example (d) is real and well known; only a handful of such sums with no common factor are known, and every one of them has a square (a power of exponent 2) in it. A short rule of thumb: when the three numbers share a common factor, you can pull it out and the sum looks like a smaller sum.',
     sources: [
       'American Mathematical Society: the Beal Prize, rules and history',
       'R. D. Mauldin, A generalization of Fermat\u2019s Last Theorem: the Beal conjecture and prize problem, Notices of the American Mathematical Society 44 (1997)',

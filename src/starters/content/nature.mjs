@@ -108,7 +108,7 @@ export const STARTERS = [
     topics: ['ratio', 'sequences', 'number'],
     level: 'ks3',
     story: [
-      'The English scientist Lewis Fry Richardson noticed something odd. Reference books gave different lengths for the same border between two countries. The smaller country&rsquo;s books always gave a longer border than the bigger country&rsquo;s books.',
+      'The English scientist Lewis Fry Richardson noticed something odd. Reference books gave different lengths for the same border between two countries. Spain&rsquo;s figure for its border with Portugal was 1,214 km; Portugal&rsquo;s was 987 km.',
       'The reason is the ruler. Measure a coast with a ruler 100 km long and you step straight across bays and headlands. Use a ruler 1 km long and you follow every little bay, so the answer gets longer. With a ruler 1 cm long, you follow every pebble, and longer again.',
       'In 1967 the mathematician Benoit Mandelbrot wrote a famous paper called <em>How Long Is the Coast of Britain?</em> He said coastlines are rough in the same way at every size. Later he called such shapes <em>fractals</em>.',
     ],
@@ -327,7 +327,7 @@ export const STARTERS = [
     topics: ['ratio', 'geometry'],
     level: 'ks3',
     story: [
-      'About 2,600 years ago, the Greek thinker Thales of Miletus is said to have found the height of a great pyramid in Egypt without climbing it. The story goes that he waited until the shadow of a stick was exactly as long as the stick was tall. At that moment, he said, the pyramid&rsquo;s shadow must be as long as the pyramid is tall.',
+      'About 2,600 years ago, the Greek thinker Thales of Miletus is said to have found the height of a great pyramid in Egypt without climbing it. The story goes that he waited until his own shadow was exactly as long as he was tall. At that moment, he said, the pyramid&rsquo;s shadow must be as long as the pyramid is tall.',
       'We only know this story from writers who lived long after Thales, so we cannot be sure it is true. But the idea works. The Sun is so far away that its rays are almost parallel, so a stick and a tree make triangles of the same shape. They are <em>similar</em> triangles: the same angles, just a different size.',
       'Foresters and surveyors still use the same idea to find heights.',
     ],
@@ -360,7 +360,7 @@ export const STARTERS = [
       answer: '(a) 70,900 &divide; 40,075 = 1.77 times round the Earth. (b) 70,900 &times; 30 = 2,127,000 km, about 2.1 million km. (c) 2,127,000 &divide; 768,800 = 2.77. About 2.8 trips to the Moon and back. Spread over a year, 70,900 &divide; 365 is about 194 km a day.',
     },
     discuss: 'Why might the bird fly a long zigzag rather than the shortest route? What does that say about &ldquo;shortest&rdquo;?',
-    notes: 'The 70,900 km figure is the average for the birds in the study, and individuals ranged between about 59,000 and 82,000 km. Lifespan is an upper estimate. Calculators will show the answers to a few decimal places; round sensibly.',
+    notes: 'The 70,900 km figure is the average for the birds in the study, and some individuals flew more than 80,000 km. Only 11 tagged birds were recovered, so the figures are from a small sample. Lifespan is an upper estimate. Calculators will show the answers to a few decimal places; round sensibly.',
     sources: [
       'C. Egevang and others, Tracking of Arctic terns Sterna paradisaea reveals longest animal migration, Proceedings of the National Academy of Sciences 107, 2010',
       'Royal Society for the Protection of Birds: Arctic tern',
@@ -860,7 +860,8 @@ export const STARTERS = [
     notes: 'Wildlife trusts and forestry groups publish this rule for school tree surveys; some give different numbers for particular species, because oaks and beeches, for example, usually grow more slowly than 2.5 cm a year. Practical version: measure the girths of trees in the school grounds and compare with any planting records.',
     sources: [
       'Sussex Wildlife Trust: How old is your tree?',
-      'Royal Forestry Society: How old is my tree?',
+      'Royal Forestry Society: Tremendous Trees, tree age',
+      'J. White, Estimating the age of large and veteran trees in Britain, Forestry Commission Information Note 12, 1998',
       'A. Mitchell, A Field Guide to the Trees of Britain and Northern Europe, Collins, 1974',
     ],
   },

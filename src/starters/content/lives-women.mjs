@@ -10,7 +10,7 @@ export const STARTERS = [
     topics: ['number'],
     level: 'ks3',
     story: [
-      'Hypatia taught maths and astronomy in Alexandria, in Egypt, about 1600 years ago. The year of her birth is not certain, but it was in the 300s. Her father, Theon, was also a mathematician, and students travelled a long way to learn from her.',
+      'Hypatia taught maths and astronomy in Alexandria, in Egypt, about 1600 years ago. The year of her birth is not certain, but it was in the 300s. Her father, Theon, was also a mathematician, and students came from other cities to learn from her.',
       'Scholars think she helped Theon prepare a new edition of Ptolemy&rsquo;s <em>Almagest</em>, the great astronomy book of the ancient world. Astronomers there did their sums in sixties, as the Babylonians had before them. A degree is split into 60 minutes, and a minute into 60 seconds.',
       'We still use that system today for angles, for maps and for time.',
     ],
@@ -60,7 +60,7 @@ export const STARTERS = [
     topics: ['algebra', 'geometry'],
     level: 'ks3',
     story: [
-      'Maria Gaetana Agnesi (1718 to 1799) was born in Milan, Italy. She was a child prodigy who learned to speak several languages, and she took part in talks about science and philosophy at her father&rsquo;s house when she was still a teenager.',
+      'Maria Gaetana Agnesi (1718 to 1799) was born in Milan, Italy. She was a child prodigy who learned to speak several languages, and as a young woman she debated science and philosophy with visitors at her father&rsquo;s house.',
       'In 1748 she published <em>Instituzioni analitiche</em>, a long textbook that taught algebra, geometry and calculus together. It was widely read, and was later translated into French and English.',
       'It included a bell-shaped curve that she called <em>la versiera</em>, from a Latin word meaning &ldquo;to turn&rdquo;. An English translator mixed it up with a similar Italian word meaning &ldquo;witch&rdquo;. The curve has been called the <strong>witch of Agnesi</strong> ever since.',
     ],
@@ -86,7 +86,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'Sophie Germain (1776 to 1831) grew up in Paris during the French Revolution. The story goes that she stayed indoors teaching herself maths from books in her father&rsquo;s library, and that her family took away her candles to stop her studying at night. She carried on.',
-      'Women were not allowed to study at the &Eacute;cole Polytechnique, so she collected lecture notes and sent her answers to the teachers under the name <strong>Monsieur Le Blanc</strong>. The great mathematician Lagrange was so impressed that he asked to meet &ldquo;Le Blanc&rdquo;. When he found out who it really was, he supported her.',
+      'Women were not allowed to study at the &Eacute;cole Polytechnique, so she collected lecture notes and sent her answers to the teachers under the name <strong>Monsieur Le Blanc</strong>. The great mathematician Lagrange was so impressed that he tracked down &ldquo;Le Blanc&rdquo;. When he found out who it really was, he supported her.',
       'She also wrote to the German mathematician Carl Friedrich Gauss, and in 1816 won a prize from the French Academy of Sciences for her work on the vibrations of elastic surfaces. Today a prime number p is called a <strong>Germain prime</strong> if 2p + 1 is also prime.',
     ],
     task: {
@@ -110,7 +110,7 @@ export const STARTERS = [
     topics: ['ratio', 'number'],
     level: 'ks3',
     story: [
-      'Mary Somerville (1780 to 1872) grew up in Scotland at a time when girls had very little schooling. As a teenager she spotted algebra in a puzzle in a ladies&rsquo; magazine, and she was determined to find out what it meant.',
+      'Mary Somerville (1780 to 1872) grew up in Scotland at a time when girls had very little schooling. As a teenager she spotted some algebra in a ladies&rsquo; fashion magazine, and she was determined to find out what it meant.',
       'In 1831 she published <em>The Mechanism of the Heavens</em>, which explained a very difficult French book on gravity and the planets so that many more people could understand it. It was a great success. A few years later a reviewer of her next book wrote the word <strong>scientist</strong>, one of the first times it was ever printed.',
       'Somerville College in Oxford is named after her.',
     ],
@@ -162,7 +162,7 @@ export const STARTERS = [
     story: [
       'Mary Everest Boole (1832 to 1916) was a teacher and writer about maths. She was the niece of Sir George Everest, after whom Mount Everest is named, and the wife of the mathematician George Boole, whose algebra of true and false is at the heart of every computer.',
       'After her husband died she brought up five daughters and wrote books about teaching maths so that children would enjoy it.',
-      'She invented <strong>curve stitching</strong>. You mark evenly spaced points on two lines, then join them in order with straight lines or thread. The crossing lines seem to make a smooth curve, though not one of them is curved.',
+      'She is credited with inventing <strong>curve stitching</strong>. You mark evenly spaced points on two lines, then join them in order with straight lines or thread. The crossing lines seem to make a smooth curve, though not one of them is curved.',
     ],
     task: {
       prompt: 'Draw two lines at a right angle from a corner, each 10 cm long. Mark points 1 cm apart, numbered 1 to 10 outward from the corner on each line. Join point k on one line to point 11 &minus; k on the other (1 to 10, 2 to 9, 3 to 8, and so on). How many lines do you draw? Each one cuts off a right-angled triangle with the corner. Work out the area of each triangle, in order. What pattern do you see?',
@@ -210,7 +210,7 @@ export const STARTERS = [
     story: [
       'Charlotte Angas Scott (1858 to 1931) studied at Girton College, Cambridge, one of the first colleges for women. At that time women could sit the university&rsquo;s famous maths exam, but they could not be ranked on the list or given a degree.',
       'In 1880 she did so well that her marks matched the eighth-best man. The story goes that when the list was read out, and the eighth place was named as &ldquo;Scott of Girton&rdquo;, the students in the hall cheered loudly.',
-      'In 1885 she moved to the USA to help start the maths department of the new Bryn Mawr College, a college for women, and led it for nearly forty years. She was an expert on curves, and on how many times curves can cross.',
+      'In 1885 she moved to the USA to help start the maths department of the new Bryn Mawr College, a college for women, and led it for nearly forty years. She was an expert on the geometry of curves.',
     ],
     task: {
       prompt: 'Draw 2, 3, 4 and then 5 straight lines so that every pair crosses, and no three lines cross at the same point. How many crossing points does each drawing have? Find the rule, and use it to predict the answer for 10 lines.',
@@ -307,7 +307,7 @@ export const STARTERS = [
     topics: ['geometry', 'sequences'],
     level: 'ks3',
     story: [
-      'Emmy Noether (1882 to 1935) was born in Erlangen, Germany, the daughter of a maths professor. Women were not allowed to join the university as normal students, but she was allowed to attend lectures and take exams, and she got her doctorate in 1907. For years she taught and researched without a salary, at G&ouml;ttingen, one of the greatest centres of maths in the world.',
+      'Emmy Noether (1882 to 1935) was born in Erlangen, Germany, the daughter of a maths professor. At first women could only sit in on lectures at the university without being enrolled, but from 1904 she could enrol properly, and she got her doctorate in 1907. For years she taught and researched without a salary, at G&ouml;ttingen, one of the greatest centres of maths in the world.',
       'In 1915 she proved a result now called <strong>Noether&rsquo;s theorem</strong>, which links <em>symmetry</em> to things that stay the same, such as energy. For example, the laws of physics work the same today as tomorrow, and that symmetry goes with the conservation of energy.',
       'In 1933 she had to leave Germany and went to Bryn Mawr College in the USA, where she taught until 1935.',
     ],
@@ -369,7 +369,7 @@ export const STARTERS = [
     notes: 'This is the idea behind Banburismus, a method used in Hut 8, where Clarke was one of its leading experts. German text has common letters, so matches happen more often than chance when two messages are scrambled the same way. The 1/17 figure is the one usually quoted for German naval messages. Banburismus combined many such clues, each weighed by probability, to rule out most Enigma settings without trying them.',
     sources: [
       'Bletchley Park Trust: Joan Clarke, codebreaker in Hut 8',
-      'Tony Sale, Codes and Ciphers: The Breaking of German Naval Enigma (Banburismus)',
+      'Andrew Hodges, Alan Turing: The Enigma, Burnett Books, 1983',
       'I. J. Good, Studies in the History of Probability and Statistics XXXVII: A. M. Turing&rsquo;s statistical work in World War II, Biometrika, 1979',
     ],
   },
@@ -502,7 +502,7 @@ export const STARTERS = [
     topics: ['number', 'algebra'],
     level: 'ks3',
     story: [
-      'Julia Robinson (1919 to 1985) grew up in Arizona, USA, and became one of the leading logicians of her time. She worked on a problem posed by David Hilbert in 1900: is there a fixed method that can decide, for any equation that must be solved in whole numbers, whether it has an answer?',
+      'Julia Robinson (1919 to 1985) grew up in Arizona and California, USA, and became one of the leading logicians of her time. She worked on a problem posed by David Hilbert in 1900: is there a fixed method that can decide, for any equation that must be solved in whole numbers, whether it has an answer?',
       'She spent many years on it with two other mathematicians, Martin Davis and Hilary Putnam. In 1970 a young Russian, Yuri Matiyasevich, took the last step, building on their work. The answer was no: no such method exists.',
       'In 1983 she became the first woman president of the American Mathematical Society.',
     ],
@@ -638,7 +638,7 @@ export const STARTERS = [
     sources: [
       'Computer Conservation Society and Birkbeck, University of London: the Booths and the ARC computers',
       'Kathleen Booth, Programming for an Automatic Digital Calculator, Butterworths, 1958',
-      'Encyclopaedia Britannica: Kathleen Booth and Andrew Booth',
+      'A. D. Booth and K. H. V. Britten, Coding for A.R.C., Institute for Advanced Study, Princeton, 1947',
     ],
   },
   {
@@ -661,7 +661,7 @@ export const STARTERS = [
     discuss: 'Real businesses do not double every year. What things in real life grow by repeated doubling, and what stops them?',
     notes: 'This is an invented example to show doubling; it is not the company&rsquo;s actual growth. Shirley also supported research and schools for autism through her charity work.',
     sources: [
-      'Stephanie Shirley, Let It Go: The Story of the Entrepreneur Who Changed the Way Women Work, Andre Deutsch, 2012',
+      'Stephanie Shirley with Richard Askwith, Let It Go: My Extraordinary Story, Penguin, 2019',
       'Science Museum Group: Dame Stephanie Shirley and the founding of Freelance Programmers',
       'Oxford Dictionary of National Biography and the Honours list 2000: Stephanie Shirley',
     ],
@@ -674,7 +674,7 @@ export const STARTERS = [
     topics: ['ratio', 'number'],
     level: 'ks3',
     story: [
-      'Margaret Hamilton (born 1936) led the team at MIT, in the USA, that wrote the software for the Apollo spacecraft that carried astronauts to the Moon. At the time few people thought of writing code as engineering. She argued that it was, and is credited with making the term <strong>software engineering</strong> popular.',
+      'Margaret Hamilton (1936 to 2026) led the team at MIT, in the USA, that wrote the software for the Apollo spacecraft that carried astronauts to the Moon. At the time few people thought of writing code as engineering. She argued that it was, and is credited with making the term <strong>software engineering</strong> popular.',
       'On 20 July 1969, as Apollo 11&rsquo;s lunar module came down towards the Moon, the computer flashed an alarm that it was overloaded with jobs. Her team had designed the software to drop the less important jobs and keep the vital ones running, and the landing went ahead.',
       'The Apollo Guidance Computer had 2048 words of working memory and 36 864 words of fixed memory, each word made of 16 binary digits.',
     ],
@@ -698,8 +698,8 @@ export const STARTERS = [
     topics: ['geometry', 'number'],
     level: 'ks3',
     story: [
-      'Evelyn Boyd Granville was born in 1924 and grew up in Washington DC, USA. In 1949 she was one of the first two Black American women to be awarded a PhD in maths, at Yale University.',
-      'In the 1950s and 1960s she worked for IBM and for NASA, programming computers to calculate the paths of satellites and spacecraft, including for Project Vanguard and for Project Mercury, the first American crewed spaceflights.',
+      'Evelyn Boyd Granville (1924 to 2023) grew up in Washington DC, USA. In 1949 she was awarded a PhD in maths at Yale University, one of the first Black American women to gain a maths doctorate.',
+      'In the 1950s and 1960s she worked for IBM and other companies on NASA projects, programming computers to calculate the paths of satellites and spacecraft, including for Project Vanguard and for Project Mercury, the first American crewed spaceflights.',
       'A satellite travels in an oval shape called an <strong>ellipse</strong>, with the Earth at one of two special points called foci.',
     ],
     task: {
@@ -770,7 +770,7 @@ export const STARTERS = [
     topics: ['geometry', 'logic'],
     level: 'ks3',
     story: [
-      'Marjorie Rice (1923 to 2017) was a mother of five in San Antonio, Texas, USA, with no maths training beyond high school. In 1975 she read a magazine column by Martin Gardner about <strong>tiling</strong>: covering a flat surface with copies of a shape, with no gaps or overlaps.',
+      'Marjorie Rice (1923 to 2017) was a mother of five in San Diego, California, USA, with no maths training beyond high school. In 1975 she read a magazine column by Martin Gardner about <strong>tiling</strong>: covering a flat surface with copies of a shape, with no gaps or overlaps.',
       'It said that mathematicians had found only a few kinds of five-sided shape (pentagon) that tile the plane. She began to work on it at her kitchen table, inventing her own way of writing down the angles.',
       'In 1976 and 1977 she found four new kinds of pentagon that tile. A fifteenth kind was found in 2015.',
     ],
@@ -782,7 +782,7 @@ export const STARTERS = [
     discuss: 'Rice had no formal training, yet found something new. What does that say about who can make discoveries?',
     notes: 'Rice&rsquo;s pentagons are not regular: their sides and angles differ. The 2015 discovery was by Casey Mann, Jennifer McLoud-Mann and David Von Derau, and in 2017 Micha&euml;l Rao announced that there are no more convex pentagon types.',
     sources: [
-      'MacTutor History of Mathematics archive, University of St Andrews: Marjorie Rice',
+      'Doris Schattschneider, Tiling the Plane with Congruent Pentagons, Mathematics Magazine, 1978',
       'Doris Schattschneider, In Praise of Amateurs, in The Mathematical Gardner, Wadsworth, 1981',
       'Martin Gardner, Mathematical Games, Scientific American, July 1975',
     ],
@@ -819,7 +819,7 @@ export const STARTERS = [
     topics: ['statistics', 'number'],
     level: 'ks3',
     story: [
-      'Ingrid Daubechies (born 1954) grew up in Belgium. She became a mathematician and physicist, and in 1988 she found a new kind of <strong>wavelet</strong>: a small wave-shaped pattern that can describe pictures and sounds using very little data.',
+      'Ingrid Daubechies (born 1954) grew up in Belgium. She became a mathematician and physicist, and in the late 1980s she found a new kind of <strong>wavelet</strong>: a small wave-shaped pattern that can describe pictures and sounds using very little data.',
       'Wavelets are used to compress images, for example in the JPEG 2000 picture format, and to remove noise from signals. In 2011 she became the first woman president of the International Mathematical Union.',
     ],
     task: {
@@ -941,7 +941,7 @@ export const STARTERS = [
     topics: ['sequences', 'algebra', 'logic'],
     level: 'ks3',
     story: [
-      'R&oacute;zsa P&eacute;ter (1905 to 1977) grew up in Budapest, Hungary. She began a chemistry degree to please her father, but then switched to maths. She became one of the founders of the maths of <strong>recursion</strong>: rules that use their own earlier answers, such as &ldquo;each term is double the last, plus 1&rdquo;. She studied one famous rule that calls itself in two ways at once. Recursion is at the heart of computer programming.',
+      'R&oacute;zsa P&eacute;ter (1905 to 1977) grew up in Budapest, Hungary. She began by studying chemistry, but soon switched to maths. She became one of the founders of the maths of <strong>recursion</strong>: rules that use their own earlier answers, such as &ldquo;each term is double the last, plus 1&rdquo;. She studied one famous rule that calls itself in two ways at once. Recursion is at the heart of computer programming.',
       'She wrote a popular book, <em>Playing with Infinity</em>, to share the beauty of maths with everyone, not only mathematicians.',
     ],
     task: {
@@ -965,7 +965,7 @@ export const STARTERS = [
     topics: ['probability', 'statistics'],
     level: 'ks3',
     story: [
-      'Florence Nightingale David (1909 to 1993) was a British statistician. She was named after her godmother, the famous nurse Florence Nightingale, who was a friend of her parents.',
+      'Florence Nightingale David (1909 to 1993) was a British statistician. She was named after the famous nurse Florence Nightingale, who was a friend of her parents.',
       'She studied maths in London and worked with some of the leading statisticians of the day. In 1962 she wrote <em>Games, Gods and Gambling</em>, a history of how people first worked out the rules of chance.',
       'She showed that people in ancient times played games with knucklebones from sheep, using them as dice, thousands of years before anyone studied probability. Later in life she became a professor at the University of California.',
     ],
@@ -978,7 +978,7 @@ export const STARTERS = [
     sources: [
       'MacTutor History of Mathematics archive, University of St Andrews: Florence Nightingale David biography',
       'F. N. David, Games, Gods and Gambling: The Origins and History of Probability and Statistical Ideas from the Earliest Times to the Newtonian Era, Charles Griffin, 1962',
-      'Royal Statistical Society: obituary of Florence Nightingale David, 1993',
+      'Nan M. Laird, A Conversation with F. N. David, Statistical Science, 1989',
     ],
   },
 ];

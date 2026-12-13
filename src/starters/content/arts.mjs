@@ -254,7 +254,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       "In English church towers, teams of ringers pull ropes to swing heavy bells. In <em>change ringing</em> there is no tune. The ringers ring every bell once, then ring them again in a slightly different order, then again in another new order, without repeating.",
-      "Ringers follow patterns called methods, which they learn by heart; a conductor calls out the occasional change of pattern. In 1668 <em>Tintinnalogia</em>, one of the first books about ringing, was published in London by Fabian Stedman.",
+      "Ringers follow patterns called methods, which they learn by heart; a conductor calls out the occasional change of pattern. In 1668 <em>Tintinnalogia</em>, one of the first books about ringing, was published in London; it is usually credited to Richard Duckworth and Fabian Stedman.",
       "A <em>peal</em> is at least 5,000 different orders without a repeat, and usually takes around three hours. With seven bells there are exactly 5,040 possible orders, so a peal on seven bells rings through every one of them once.",
     ],
     task: {
@@ -315,7 +315,7 @@ export const STARTERS = [
     sources: [
       "Bernard Meehan, The Book of Kells (Thames and Hudson, 1994)",
       "Trinity College Dublin Library: The Book of Kells",
-      "Peter Cromwell, Celtic knotwork: mathematical art, The Mathematical Intelligencer",
+      "Peter Cromwell, Celtic knotwork: mathematical art, The Mathematical Intelligencer 15(1), 1993",
     ],
   },
   {
@@ -384,7 +384,7 @@ export const STARTERS = [
     discuss: "Quilters often make designs without a drawn plan, choosing as they go. When is it best to plan everything, and when is it better to improvise?",
     notes: "The log cabin block in the task is simplified: real log cabin blocks use strips of mixed width and colour. It is easy to try with squared paper, or by cutting strips of coloured paper.",
     sources: [
-      "William Arnett, Alvia Wardlaw, Jane Livingston and John Beardsley, The Quilts of Gee's Bend (Tinwood Books, 2002)",
+      "John Beardsley, William Arnett, Paul Arnett, Jane Livingston and Alvia Wardlaw, The Quilts of Gee's Bend (Tinwood Books, 2002)",
       "Museum of Fine Arts, Houston: The Quilts of Gee's Bend exhibition, 2002",
     ],
   },
@@ -434,7 +434,6 @@ export const STARTERS = [
     sources: [
       "Isaac Newton, Opticks: or, A Treatise of the Reflexions, Refractions, Inflexions and Colours of Light (1704), Book 1, Part 2",
       "Whipple Library, University of Cambridge: Isaac Newton's Opticks",
-      "The Royal Society: Newton's colour wheel",
     ],
   },
   {

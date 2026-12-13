@@ -125,15 +125,15 @@ export const STARTERS = [
     task: {
       prompt: 'Truncate each number to three decimal places, then round it to three decimal places: 4.1239, 7.5006, 3.9994, 0.5555. In which cases do the two methods give different answers?',
       parts: [
-        'On average, truncating to three decimal places loses 0.0005 each time. If the index is recalculated 2,800 times a day, how much is lost in one day? How much in a month of 20 trading days?',
+        'On average, truncating to three decimal places loses 0.0005 each time. If the index is recalculated about 3,000 times a day, how much is lost in one day? How much in a month of 20 trading days?',
       ],
-      answer: '4.1239: truncated 4.123, rounded 4.124. 7.5006: truncated 7.500, rounded 7.501. 3.9994: truncated 3.999, rounded 3.999 (the same). 0.5555: truncated 0.555, rounded 0.556. They differ for three of the four numbers. Rounding goes up or down so its errors cancel out; truncating always goes down. Loss per day: 2,800 &times; 0.0005 = 1.4 points. In 20 days: 28 points. The index was reported to lose about 25 points a month, so this simple sum is close.',
+      answer: '4.1239: truncated 4.123, rounded 4.124. 7.5006: truncated 7.500, rounded 7.501. 3.9994: truncated 3.999, rounded 3.999 (the same). 0.5555: truncated 0.555, rounded 0.556. They differ for three of the four numbers. Rounding goes up or down so its errors cancel out; truncating always goes down. Loss per day: 3,000 &times; 0.0005 = 1.5 points. In 20 days: 30 points. The index was reported to lose about 25 points a month, so this simple sum is close.',
     },
     discuss: 'Why do rounding errors cancel out when you round, but add up when you chop? Can you think of other times when always rounding down would be unfair?',
-    notes: 'The 0.0005 average assumes the digits chopped off are equally likely to be anything from 0 to 0.00099&hellip;. Try it with a spreadsheet: add up 1,000 random three-digit-chopped numbers.',
+    notes: 'The 0.0005 average assumes the digits chopped off are equally likely to be anything from 0 to 0.00099&hellip;. Try it with a spreadsheet: add up 1,000 random three-digit-chopped numbers. The figure of about 3,000 recalculations a day is the one usually quoted from press reports at the time; treat it as approximate.',
     sources: [
       'B. D. McCullough and H. D. Vinod, The Numerical Reliability of Econometric Software, Journal of Economic Literature, volume 37, 1999',
-      'Press reports of the Vancouver Stock Exchange index correction, November 1983',
+      'Kevin Quinn, Ever Had Problems Rounding Off Figures? This Stock Exchange Has, The Wall Street Journal, 8 November 1983',
     ],
   },
   {
@@ -184,7 +184,7 @@ export const STARTERS = [
       answer: 'Tacoma Narrows: 39 : 2,800 = 1 : 71.8, so about 1 : 72. Golden Gate: 90 : 4,200 = 1 : 46.7, so about 1 : 47. A bigger <em>n</em> means a more slender bridge, so Tacoma Narrows was the more slender: its deck was narrow for its length. Models: Tacoma 39 &divide; 2,800 = 0.0139 m, about 1.4 cm wide. Golden Gate: 90 &divide; 4,200 = 0.0214 m, about 2.1 cm wide.',
     },
     discuss: 'The designers made the bridge thinner to save money and make it look graceful. When should a good-looking design give way to a safer one?',
-    notes: 'Many textbooks said the bridge fell because of resonance, like a singer shattering a glass. Later research (Billah and Scanlan, 1991) showed that this was too simple: it was flutter, where the wind and the twisting deck feed each other. This is a good example of a popular explanation that was later corrected. The widths used here are the full deck widths including footpaths.',
+    notes: 'Many textbooks said the bridge fell because of resonance, like a singer shattering a glass. Later research (Billah and Scanlan, 1991) showed that this was too simple: it was flutter, where the wind and the twisting deck feed each other. This is a good example of a popular explanation that was later corrected. The 39 feet is the distance between the bridge&rsquo;s cables, close to the full deck width (the roadway itself was 26 feet); the Golden Gate&rsquo;s 90 feet is its full width. Washington State Department of Transportation also gives Tacoma&rsquo;s width to span as 1 : 72.',
     sources: [
       'Washington State Department of Transportation: Tacoma Narrows Bridge history pages',
       'K. Y. Billah and R. H. Scanlan, Resonance, Tacoma Narrows Bridge failure, and undergraduate physics textbooks, American Journal of Physics, volume 59, 1991',
@@ -230,15 +230,15 @@ export const STARTERS = [
       'Archaeologists found four wooden rulers on the wreck. Two were Swedish feet, with 12 inches. Two were Amsterdam feet, with 11 inches. Dutch shipbuilders were working in Sweden. The ship is not quite symmetrical, and different measuring sticks may be part of the reason.',
     ],
     task: {
-      prompt: 'A Swedish foot was about 29.6 cm. An Amsterdam foot was about 28.3 cm. A beam is ordered to be 40 feet long. How long is it, in metres, if it is measured in Swedish feet? In Amsterdam feet?',
+      prompt: 'A Swedish foot was about 29.7 cm. An Amsterdam foot was about 28.3 cm. A beam is ordered to be 40 feet long. How long is it, in metres, if it is measured in Swedish feet? In Amsterdam feet?',
       parts: [
         'What is the difference, and what percentage of the longer beam is it?',
         'Which has the longer <em>inch</em>: the Swedish foot of 12 inches or the Amsterdam foot of 11 inches?',
       ],
-      answer: 'Swedish: 40 &times; 29.6 = 1,184 cm = 11.84 m. Amsterdam: 40 &times; 28.3 = 1,132 cm = 11.32 m. Difference: 52 cm, and 52 &divide; 1,184 &asymp; 4.4%. Inches: Swedish 29.6 &divide; 12 &asymp; 2.47 cm; Amsterdam 28.3 &divide; 11 &asymp; 2.57 cm. So the Amsterdam inch is the longer one, even though its foot is shorter.',
+      answer: 'Swedish: 40 &times; 29.7 = 1,188 cm = 11.88 m. Amsterdam: 40 &times; 28.3 = 1,132 cm = 11.32 m. Difference: 56 cm, and 56 &divide; 1,188 &asymp; 4.7%. Inches: Swedish 29.7 &divide; 12 &asymp; 2.48 cm; Amsterdam 28.3 &divide; 11 &asymp; 2.57 cm. So the Amsterdam inch is the longer one, even though its foot is shorter.',
     },
     discuss: 'Why did people once have many different units for the same thing? What are the advantages of everyone using the same one?',
-    notes: 'The foot lengths are the approximate values given by the Vasa Museum. The unequal sides are well known, but the cause is still debated, so treat the rulers as one possible reason, not a proven one. Do not let the class conclude that this alone sank the ship: the main problem was stability.',
+    notes: 'The foot lengths are the usual historical values, rounded (the standard Swedish foot of the time was about 297 mm, the Amsterdam foot about 283 mm); the Vasa Museum notes that no two of the rulers on board are exactly the same length. The unequal sides are well known, but the cause is still debated, so treat the rulers as one possible reason, not a proven one. Do not let the class conclude that this alone sank the ship: the main problem was stability.',
     sources: [
       'Vasa Museum, Stockholm: information on the ship, its construction and the rulers found on board',
       'Fred Hocker, Vasa: A Swedish Warship, Medstroms Bokforlag, 2011',
@@ -253,7 +253,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'In 1954 an American writer called Darrell Huff published a short, funny book called <em>How to Lie with Statistics</em>. He was not a trained statistician, but the book sold in huge numbers, and it is still read today.',
-      'One of his best-known tricks is the &ldquo;gee-whiz graph&rdquo;. Take a bar chart, and chop off the bottom of the vertical axis so that it starts at, say, 96 instead of 0. Now the bars show only the top part, and a tiny difference looks enormous.',
+      'One of his best-known chapters is about the &ldquo;gee-whiz graph&rdquo;: chop off the bottom of the vertical axis so that it starts at, say, 96 instead of 0, and a tiny change looks enormous. Huff showed it with line graphs, and the same trick works even better on bar charts.',
       'Every number on the chart is true. It is the picture that is misleading.',
     ],
     task: {
@@ -294,7 +294,7 @@ export const STARTERS = [
     discuss: 'A number can sound very scientific and still be wrong. Who should check the maths when it is used to decide something serious?',
     notes: 'Handle with care: this is a real family&rsquo;s loss, so keep the focus on the sum rather than the details of the case. The Royal Statistical Society also pointed out a second error: even a very small chance of two natural deaths has to be compared with the small chance of the alternative. That is too much for this lesson, but it is a good one for later.',
     sources: [
-      'Royal Statistical Society, press release on the Sally Clark case, 23 October 2001',
+      'Royal Statistical Society, statement on the Sally Clark case, October 2001',
       'Ray Hill, Multiple sudden infant deaths: coincidence or beyond coincidence?, Paediatric and Perinatal Epidemiology, 2004',
       'Court of Appeal (Criminal Division), the second appeal of Sally Clark, January 2003',
     ],
@@ -389,8 +389,8 @@ export const STARTERS = [
     topics: ['geometry', 'number', 'ratio'],
     level: 'ks3',
     story: [
-      'In 1897 a doctor in Indiana, USA, called Edwin Goodwin believed he had solved a famous problem: how to draw a square with exactly the same area as a given circle. (We now know this is impossible.) He offered the state his discovery for free, and a politician brought a bill to the state government.',
-      'On 5 February 1897 the Indiana House of Representatives passed it by 67 votes to none. The wording was confused, but it contained the sentence that the ratio of the diameter to the circumference was &ldquo;as five-fourths to four&rdquo;.',
+      'In 1897 a doctor in Indiana, USA, called Edward Goodwin believed he had solved a famous problem: how to draw a square with exactly the same area as a given circle. (We now know this is impossible.) He offered the state his discovery for free, and a politician brought a bill to the state government.',
+      'In February 1897 the Indiana House of Representatives passed it without a single vote against. The wording was confused, but it contained the sentence that the ratio of the diameter to the circumference was &ldquo;as five-fourths to four&rdquo;.',
       'The bill was sent to the Senate. By lucky chance Professor C. A. Waldo, a mathematician from Purdue University, was visiting the State House and explained the problem. The Senate put the bill aside, and it never became law.',
     ],
     task: {
@@ -416,7 +416,7 @@ export const STARTERS = [
     topics: ['geometry', 'ratio'],
     level: 'ks3',
     story: [
-      'Building the bell tower of the cathedral in Pisa, Italy, began in 1173. When the builders reached the third floor, the tower began to sink on one side. The ground there is soft clay and sand, and the foundations are only about three metres deep.',
+      'Building the bell tower of the cathedral in Pisa, Italy, began in 1173. After only two or three storeys had been built, the tower began to sink on one side. The ground there is soft clay and sand, and the foundations are only about three metres deep.',
       'Wars then stopped work for about a hundred years, which probably saved the tower, because the ground had time to settle. When the builders began again, they made the upper floors slightly taller on the low side to make up for the lean. The tower was finished in the 14th century, and it still leans, with a gentle banana curve.',
       'By the 1990s it was leaning more and more and was in danger of falling. It was closed in 1990. Engineers carefully removed soil from under the high side, and the tower reopened in 2001. It is now stable and leans about four degrees from upright.',
     ],
@@ -503,10 +503,10 @@ export const STARTERS = [
     task: {
       prompt: 'Use a calculator to work out 4,195,835 &divide; 3,145,727. How far off was the faulty answer 1.333739, and what is that as a percentage of the true answer?',
       parts: [
-        'Intel said an ordinary user would meet the error once in about 9 billion divisions. How many days would it take to do that many divisions at 1,000 a day? How many years?',
+        'One published estimate was that about one random division in 9 billion would go wrong. How many days would it take to do that many divisions at 1,000 a day? How many years?',
         'Is a mistake this rare worth fixing?',
       ],
-      answer: 'The calculator gives about 1.333820. The difference is 1.333820 &minus; 1.333739 = 0.000081. As a percentage of the true answer: 0.000081 &divide; 1.33382 &asymp; 0.00006, which is about 0.006%. Intel&rsquo;s claim: 9,000,000,000 &divide; 1,000 = 9,000,000 days, and 9,000,000 &divide; 365 &asymp; 24,700 years. At that rate you would almost never meet it. But a chip in a computer doing millions of divisions a second would meet it quickly, and a tiny error is still a wrong answer, which is why people wanted it fixed.',
+      answer: 'The calculator gives about 1.333820. The difference is 1.333820 &minus; 1.333739 = 0.000081. As a percentage of the true answer: 0.000081 &divide; 1.33382 &asymp; 0.00006, which is about 0.006%. The estimate: 9,000,000,000 &divide; 1,000 = 9,000,000 days, and 9,000,000 &divide; 365 &asymp; 24,700 years. At that rate you would almost never meet it. But a chip in a computer doing millions of divisions a second would meet it quickly, and a tiny error is still a wrong answer, which is why people wanted it fixed.',
     },
     discuss: 'The error was tiny and rare, but customers still demanded a replacement. Were they right? When is &ldquo;nearly right&rdquo; not good enough?',
     notes: 'The fault was a few missing entries in a lookup table the chip used when dividing. IBM argued that heavy users would meet the error far more often than Intel said. This is a good place to talk about expected frequency: a tiny chance per use becomes likely when the uses are in the billions.',

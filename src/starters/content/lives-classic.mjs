@@ -10,7 +10,7 @@ export const STARTERS = [
     topics: ['ratio', 'geometry'],
     level: 'ks3',
     story: [
-      'Thales of Miletus (about 624 to 548 BC) lived in a Greek city on the coast of what is now Turkey. Later Greek writers called him one of the Seven Wise Men, and credited him as the first person to prove results in geometry rather than just use them.',
+      'Thales of Miletus (about 624 to 547 BC) lived in a Greek city on the coast of what is now Turkey. Later Greek writers called him one of the Seven Wise Men, and some credited him with being among the first to prove results in geometry rather than just use them, though historians are unsure how far he really did.',
       'The story goes that he visited Egypt and amazed everyone by measuring the height of a great pyramid. He stood a stick upright and waited until its shadow was exactly as long as the stick was tall. At that moment, he reasoned, the pyramid&rsquo;s shadow must be as long as the pyramid is tall.',
       'Nobody can be sure it happened. But the idea is sound, and it works at any time of day, not just that special moment, because the stick and the pyramid make similar triangles.',
     ],
@@ -37,7 +37,7 @@ export const STARTERS = [
     story: [
       'Pythagoras was born on the Greek island of Samos about 570 BC and later settled in Croton, a Greek city in southern Italy. He led a group of followers who shared their belongings and believed that numbers were the key to understanding the world.',
       'Most stories about him were written down centuries after his death, so it is hard to tell fact from legend. No writing by Pythagoras himself survives, and nobody knows whether he proved the theorem that carries his name.',
-      'What is certain is that the rule is much older than him. A clay tablet from Babylon called Plimpton 322, written about 1800 BC, lists sets of whole numbers that fit right-angled triangles. Builders and surveyors had used the rule long before anyone in Greece wrote a proof.',
+      'What is certain is that the rule is much older than him. A clay tablet from Babylon called Plimpton 322, written about 1800 BC, lists sets of whole numbers that fit right-angled triangles. Babylonian scribes knew the rule long before anyone in Greece wrote a proof.',
     ],
     task: {
       prompt: 'In a right-angled triangle, the square on the longest side equals the sum of the squares on the other two. (a) A 5 m ladder leans against a wall with its foot 1.4 m from the wall. How high up the wall does it reach? (b) Is a triangle with sides 20, 21 and 29 right-angled? (c) Is one with sides 6, 7 and 9?',
@@ -109,9 +109,9 @@ export const STARTERS = [
     topics: ['geometry', 'number'],
     level: 'ks3',
     story: [
-      'Liu Hui lived in China in the third century AD. In 263 he wrote a commentary on the <em>Nine Chapters on the Mathematical Art</em>, a book of practical problems about fields, grain, taxes and building that had been used for centuries.',
+      'Liu Hui lived in China in the third century AD. In about 263 he wrote a commentary on the <em>Nine Chapters on the Mathematical Art</em>, a book of practical problems about fields, grain, taxes and building that had been used for centuries.',
       'Liu Hui was not content to copy the book&rsquo;s rules. He explained why they worked. To measure a circle, he started with a regular hexagon inside it, then doubled the number of sides again and again: 12, 24, 48, 96 and beyond. Each time the polygon hugged the circle more closely.',
-      'With these polygons he found a value of about 3.14 for &pi;, and later writers credit him with 3.1416. He also saw that if you could carry on for ever, the polygon would eventually fill the circle exactly: an early idea of a limit.',
+      'With 96 sides he found a value of about 3.14 for &pi;, and with 3072 sides he reached about 3.14159. He also saw that if you could carry on for ever, the polygon would eventually fill the circle exactly: an early idea of a limit.',
     ],
     task: {
       prompt: 'A regular 12-sided polygon fits inside a circle of radius 10 cm. Split it into 12 identical triangles meeting at the centre. Each has two sides of 10 cm with a 30&deg; angle between them. The height of each triangle on one of its 10 cm sides is 5 cm (in a right-angled triangle with a 30&deg; angle, the shortest side is half the longest). Find the area of one triangle, then of the whole 12-sided shape, and compare with the circle&rsquo;s area, &pi; &times; 10<sup>2</sup>.',
@@ -133,7 +133,7 @@ export const STARTERS = [
     topics: ['number', 'ratio'],
     level: 'ks3',
     story: [
-      'Zu Chongzhi (429 to 500) was a Chinese mathematician, astronomer and engineer. He drew up a more accurate calendar than earlier ones, and he and his son studied the volume of the sphere.',
+      'Zu Chongzhi (429 to 501) was a Chinese mathematician, astronomer and engineer. He drew up a more accurate calendar than earlier ones, and he and his son studied the volume of the sphere.',
       'His most famous result is about &pi;. He showed that &pi; lies between 3.1415926 and 3.1415927, and gave two fractions for it: 22/7, which he called the rough ratio, and 355/113, which he called the close ratio.',
       'Nobody in Europe matched this accuracy for about a thousand years. His own book on the method is lost, and some historians think he may have used polygons with many thousands of sides, following the method of Liu Hui.',
     ],
@@ -207,8 +207,8 @@ export const STARTERS = [
     topics: ['algebra', 'geometry'],
     level: 'ks3',
     story: [
-      'Muhammad ibn Musa al-Khwarizmi (about 780 to 850) worked in Baghdad at the House of Wisdom, a great centre of learning. His name suggests his family came from Khwarazm, in what is now Uzbekistan.',
-      'Around 820 he wrote a short book on solving equations. Its title includes the word <em>al-jabr</em>, meaning something like &ldquo;completion&rdquo;: moving a subtracted term to the other side of an equation. That is where the word algebra comes from. His own name, turned into Latin as <em>Algoritmi</em>, gave us the word algorithm.',
+      'Muhammad ibn Musa al-Khwarizmi (about 780 to 850) worked in Baghdad at the House of Wisdom, a great centre of learning. His name suggests a link with Khwarazm, a region south of the Aral Sea in central Asia.',
+      'Some time between 813 and 833 he wrote a short book, dedicated to the Caliph al-Mamun, on solving equations. Its title includes the word <em>al-jabr</em>, meaning something like &ldquo;completion&rdquo;: moving a subtracted term to the other side of an equation. That is where the word algebra comes from. His own name, turned into Latin as <em>Algoritmi</em>, gave us the word algorithm.',
       'He explained everything in words and diagrams, with no letter x. One of his examples: a square and ten of its roots together make thirty-nine.',
     ],
     task: {
@@ -238,7 +238,7 @@ export const STARTERS = [
     ],
     task: {
       prompt: 'The true year is about 365.2422 days. The old Julian calendar has a leap year every 4 years. The Gregorian calendar has 97 leap years in every 400 years. (a) Show that the Gregorian calendar&rsquo;s average year is 365.2425 days. (b) By how much is each calendar&rsquo;s average year too long? (c) About how many years until each calendar is wrong by a whole day?',
-      answer: '(a) 365 + 97 &divide; 400 = 365 + 0.2425 = 365.2425. The Julian average is 365 + 1 &divide; 4 = 365.25. (b) The Julian year is too long by 365.25 &minus; 365.2422 = 0.0078 days. The Gregorian year is too long by 365.2425 &minus; 365.2422 = 0.0003 days. (c) Julian: 1 &divide; 0.0078 &asymp; 128 years. Gregorian: 1 &divide; 0.0003 &asymp; 3300 years. That is why the Julian calendar had slipped 10 days by 1582.',
+      answer: '(a) 365 + 97 &divide; 400 = 365 + 0.2425 = 365.2425. The Julian average is 365 + 1 &divide; 4 = 365.25. (b) The Julian year is too long by 365.25 &minus; 365.2422 = 0.0078 days. The Gregorian year is too long by 365.2425 &minus; 365.2422 = 0.0003 days. (c) Julian: 1 &divide; 0.0078 &asymp; 128 years. Gregorian: 1 &divide; 0.0003 &asymp; 3300 years. That is why, by 1582, the Julian calendar had drifted about 10 days from where it had been more than 1200 years earlier.',
     },
     discuss: 'No calendar can be perfect, because the year is not a whole number of days. How accurate does a calendar really need to be?',
     notes: 'The reform of 1582 dropped 10 days (4 October was followed by 15 October). How accurate Khayyam&rsquo;s calendar really was is debated by historians, which is why the story only says it was very accurate. The year length used is the mean tropical year.',
@@ -280,9 +280,9 @@ export const STARTERS = [
     topics: ['sequences', 'number'],
     level: 'ks3',
     story: [
-      'Madhava of Sangamagrama lived in Kerala, in southern India, from about 1340 to 1425. He founded a school of astronomers and mathematicians that kept going for around two hundred years.',
+      'Madhava of Sangamagrama lived in Kerala, in southern India, from about 1350 to 1425. He founded a school of astronomers and mathematicians that kept going for generations.',
       'He found that &pi; can be written as an endless sum, an <em>infinite series</em>: &pi; &divide; 4 = 1 &minus; 1/3 + 1/5 &minus; 1/7 + 1/9 &minus; &hellip; European mathematicians found the same series more than two centuries later, so it is now sometimes called the Madhava&ndash;Leibniz series.',
-      'None of Madhava&rsquo;s own books survive. We know his work because later members of his school, such as Nilakantha and Jyeshthadeva, wrote it down and credited him. Their book <em>Yuktibhasha</em>, from about 1530, explains the proofs.',
+      'None of Madhava&rsquo;s own books survive. We know his work because later members of his school, such as Nilakantha and Jyeshthadeva, wrote it down and credited him. The book <em>Yuktibhasha</em>, written by Jyeshthadeva in the 1500s, explains the proofs.',
     ],
     task: {
       prompt: 'Work out 4 &times; (1 &minus; 1/3 + 1/5 &minus; 1/7 + 1/9) one term at a time: after 1 term, 2 terms, 3 terms, 4 terms and 5 terms. Compare each total with &pi; = 3.14159&hellip; What do you notice?',
@@ -305,7 +305,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'Yang Hui lived in southern China in the 1200s, under the Song dynasty. Not much is known about his life, but he wrote several books on arithmetic and algebra for ordinary students, in about 1261 and 1275.',
-      'In his 1261 book he showed a triangle of numbers in which each number is the sum of the two above it. He credited it to an earlier writer, Jia Xian, who lived about 1050. It was used to find square roots and cube roots, and to expand brackets that are multiplied by themselves several times.',
+      'In his 1261 book he showed a triangle of numbers in which each number is the sum of the two above it. He credited it to an earlier writer, Jia Xian, who lived in the 1000s. It was used to find square roots and cube roots, and to expand brackets that are multiplied by themselves several times.',
       'In Europe it became known as Pascal&rsquo;s triangle, after Blaise Pascal wrote about it in the 1650s. But it also appears in Indian and Persian books from long before. Yang Hui also wrote about magic squares and showed how to build them.',
     ],
     task: {
@@ -376,7 +376,7 @@ export const STARTERS = [
     topics: ['number', 'algebra'],
     level: 'ks3',
     story: [
-      'John Napier (1550 to 1617) was a Scottish landowner who lived in Merchiston Castle in Edinburgh. He spent about twenty years finding a way to make long calculations easier for astronomers, who had to multiply and divide huge numbers by hand.',
+      'John Napier (1550 to 1617) was a Scottish landowner who lived in Merchiston Castle in Edinburgh. He spent many years finding a way to make long calculations easier for astronomers, who had to multiply and divide huge numbers by hand.',
       'In 1614 he published tables of what he called logarithms. The big idea: instead of multiplying numbers, look up their logarithms, add them, and look up the answer. Adding is much quicker than multiplying.',
       'The London professor Henry Briggs travelled to Edinburgh to meet Napier in 1615, and together they agreed to use tables based on powers of 10. Within a few years astronomers and sailors all over Europe were using logarithms. In 1617 Napier also published a calculating tool of numbered rods, called Napier&rsquo;s bones.',
     ],
@@ -423,7 +423,7 @@ export const STARTERS = [
     topics: ['number', 'sequences', 'logic'],
     level: 'ks3',
     story: [
-      'Pierre de Fermat (1607 to 1665) was a lawyer and government official in Toulouse, in France. He did maths in his spare time, hardly ever published, and shared his discoveries in letters to friends. He is still remembered as one of the finest number theorists in history.',
+      'Pierre de Fermat (born in the early 1600s; died 1665) was a lawyer and government official in Toulouse, in France. He did maths in his spare time, hardly ever published, and shared his discoveries in letters to friends. He is still remembered as one of the finest number theorists in history.',
       'Fermat noticed that 3, 5, 17, 257 and 65 537 are all prime, and each is 2 raised to a power of 2, plus 1: 2<sup>1</sup> + 1, 2<sup>2</sup> + 1, 2<sup>4</sup> + 1, 2<sup>8</sup> + 1 and 2<sup>16</sup> + 1. In a letter in 1640 he said he believed all numbers like this are prime.',
       'In 1732 the Swiss mathematician Leonhard Euler showed he was wrong. The next number, 2<sup>32</sup> + 1 = 4 294 967 297, has a factor of 641. Nobody has found another prime of this kind since 65 537.',
     ],
@@ -494,7 +494,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'By 1720 Isaac Newton was Master of the Royal Mint and England&rsquo;s most famous scientist. That year shares in the South Sea Company, which promised huge profits from trade with South America, rocketed in price as thousands of people rushed to buy.',
-      'Newton sold some shares early and made a profit. Then, as the price kept rising, he bought again at a much higher price. When the bubble burst, the price crashed. The historian Andrew Odlyzko studied his accounts: Newton&rsquo;s wealth fell from just over &pound;30,000 to about &pound;20,000. He lost all his early profits and more.',
+      'Newton sold some shares early and made a profit. Then, as the price kept rising, he bought again at a much higher price. When the bubble burst, the price crashed. The mathematician Andrew Odlyzko studied his accounts: Newton had been worth just over &pound;30,000 before the boom, and he lost all his early profits and a large part of his fortune.',
       'A remark about calculating the motion of the stars but not the madness of people is often credited to him, but nobody has found where he said it. The shares went from about &pound;130 in January to about &pound;1000 in the summer, then crashed to under &pound;200 by the autumn.',
     ],
     task: {
@@ -502,7 +502,7 @@ export const STARTERS = [
       answer: '(a) It rose by &pound;900, which is 900 &divide; 100 = 900%. (b) It fell by &pound;900 from &pound;1000, which is 900 &divide; 1000 = 90%. (c) A rise of 50% takes &pound;100 to &pound;150. A fall of 50% of &pound;150 is &pound;75, so the price ends at &pound;75, a 25% loss overall. The two percentages are measured from different starting amounts, so a rise and fall of the same percentage do not cancel.',
     },
     discuss: 'People bought because the price was rising, and the price rose because people bought. Where else have you seen this? How can you tell a boom from a bargain?',
-    notes: 'The often-quoted &ldquo;Newton lost &pound;20,000&rdquo; mixes up figures: in Odlyzko&rsquo;s study, about &pound;20,000 is roughly what Newton was left with, down from just over &pound;30,000. Share prices are approximate, so the task uses simpler round numbers.',
+    notes: 'The often-quoted &ldquo;Newton lost &pound;20,000&rdquo; is a rough figure: Odlyzko estimates Newton&rsquo;s wealth before the bubble at just over &pound;30,000 and stresses that the record of what he did in 1720 is incomplete, so exact losses are uncertain. Share prices are approximate, so the task uses simpler round numbers.',
     sources: [
       'Andrew Odlyzko, Newton&rsquo;s financial misadventures in the South Sea Bubble, Notes and Records of the Royal Society, 2019',
       'Andrew Odlyzko, Isaac Newton and the perils of the financial South Sea, Physics Today, 2020',
@@ -519,7 +519,7 @@ export const STARTERS = [
     level: 'gcse',
     story: [
       'Gottfried Wilhelm Leibniz (1646 to 1716) was born in Leipzig, in Germany, and worked as a diplomat, librarian and adviser to the rulers of Hanover. He built a calculating machine that could multiply, and wrote about the system of 0s and 1s that computers use today.',
-      'In the 1670s he worked out calculus, a way to find how fast things change and the area under curves. He published first, in 1684. Newton had done similar work in the 1660s, about ten years before Leibniz, but had published little of it. A bitter quarrel broke out about who deserved the credit. In 1712 the Royal Society, led by Newton, decided in his favour, and Newton had secretly helped write its report.',
+      'In the 1670s he worked out calculus, a way to find how fast things change and the area under curves. He published first, in 1684. Newton had done similar work in the 1660s, about ten years before Leibniz, but had published little of it. A bitter quarrel broke out about who deserved the credit. In 1712 a Royal Society committee, set up while Newton was its president, decided in his favour, and Newton had secretly written its report himself.',
       'Most historians now agree that each man found calculus on his own. We use Leibniz&rsquo;s notation, such as dy/dx, which proved easier to use than Newton&rsquo;s dots.',
     ],
     task: {
@@ -527,7 +527,7 @@ export const STARTERS = [
       answer: '(3, 9) to (4, 16): 7 &divide; 1 = 7. To (3.5, 12.25): 3.25 &divide; 0.5 = 6.5. To (3.1, 9.61): 0.61 &divide; 0.1 = 6.1. To (3.01, 9.0601): 0.0601 &divide; 0.01 = 6.01. The gradients are heading for 6. Why: take a point a small distance h to the right. Its height is (3 + h)<sup>2</sup> = 9 + 6h + h<sup>2</sup>, so the gradient is (6h + h<sup>2</sup>) &divide; h = 6 + h. As h shrinks towards 0, this gets closer and closer to 6. This is the idea at the heart of calculus.',
     },
     discuss: 'Does it matter who thought of an idea first if both thought of it on their own? How should credit for discoveries be decided?',
-    notes: 'The 1712 report, the Commercium Epistolicum, was written anonymously by Newton himself. Leibniz died in 1716 without an apology. The idea of a binary system was written up by Leibniz in 1703.',
+    notes: 'The committee&rsquo;s report, published early in 1713 as the Commercium Epistolicum, was written anonymously by Newton himself. Leibniz died in 1716 without an apology. The idea of a binary system was written up by Leibniz in 1703.',
     sources: [
       'MacTutor History of Mathematics archive, University of St Andrews: Gottfried Leibniz biography',
       'A. Rupert Hall, Philosophers at War: The Quarrel between Newton and Leibniz, Cambridge University Press, 1980',
@@ -587,7 +587,7 @@ export const STARTERS = [
     topics: ['algebra'],
     level: 'gcse',
     story: [
-      'Niels Henrik Abel (1802 to 1829) grew up in a poor family in Norway, a country that then had almost no mathematicians. A teacher, Bernt Holmboe, spotted his talent when Abel was about 16 and encouraged him.',
+      'Niels Henrik Abel (1802 to 1829) grew up in a poor family in Norway, a country that then had almost no mathematicians. A teacher, Bernt Holmboe, spotted his talent when Abel was about 15 and encouraged him.',
       'You know a formula for quadratic equations. Italian mathematicians in the 1500s found formulas for cubics (with x<sup>3</sup>) and quartics (with x<sup>4</sup>). For nearly 300 years people looked for a formula for quintics (with x<sup>5</sup>). In 1824, aged 22, Abel proved that no such formula exists. He paid to have it printed himself and squeezed it into six pages to save money.',
       'Abel travelled to Germany and France, but found it hard to get a job, and he died young in 1829, aged 26. Sadly, a letter offering him a job in Berlin arrived only after he had died. Since 2003 Norway has awarded the Abel Prize, one of the biggest prizes in maths, in his honour.',
     ],
@@ -613,7 +613,7 @@ export const STARTERS = [
     story: [
       '&Eacute;variste Galois was born in 1811 in a village near Paris. He was brilliant, stubborn and furious at unfairness. He twice failed the entrance exam to the top maths school in Paris, the &Eacute;cole Polytechnique.',
       'As a teenager he worked out a new way to understand why some equations can be solved by a formula and others cannot, by studying how the solutions can be swapped around. This became <em>group theory</em>, one of the main parts of modern maths. His papers were lost, or rejected by experts who did not follow them.',
-      'France was in political turmoil and Galois was sent to prison for his republican views. He died in 1832, aged 20. The night before, he wrote out summaries of his ideas in letters to a friend. In 1846 the mathematician Joseph Liouville published his work, and it changed algebra for ever.',
+      'France was in political turmoil and Galois was sent to prison for his republican views. He died in 1832, aged 20. The night before, he wrote a summary of his ideas in a letter to a friend. In 1846 the mathematician Joseph Liouville published his work, and it changed algebra for ever.',
     ],
     task: {
       prompt: 'Three cards lie in the order A B C. Move S swaps the first two cards. Move T swaps the last two cards. (a) Start with A B C and do S, then T. What order do you get? (b) Start with A B C again and do T, then S. (c) What does this show? (d) How many different orders can three cards be in? How many for four cards?',
@@ -659,8 +659,8 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'Charles Dodgson (1832 to 1898) taught maths at Christ Church, Oxford, for more than 25 years. Under the pen-name Lewis Carroll he wrote <em>Alice&rsquo;s Adventures in Wonderland</em> (1865) and <em>Through the Looking-Glass</em> (1871).',
-      'He made up the first Alice story on a boat trip in 1862, for the daughters of a friend, including a girl named Alice Liddell.',
-      'Dodgson also loved puzzles. He invented word ladders, which he called Doublets, and wrote books of logic puzzles for young people, including <em>The Game of Logic</em> (1886) and <em>Symbolic Logic</em> (1896). The puzzles often sound silly, but the reasoning is real.',
+      'He made up the first Alice story on a boat trip in 1862, for the three daughters of the head of his college, including a girl named Alice Liddell.',
+      'Dodgson also loved puzzles. He invented word ladders, which he called Doublets, and wrote books of logic puzzles for young people, including <em>The Game of Logic</em> (1887) and <em>Symbolic Logic</em> (1896). The puzzles often sound silly, but the reasoning is real.',
     ],
     task: {
       prompt: 'Here are three statements from Carroll. (1) Babies are illogical. (2) Nobody is despised who can manage a crocodile. (3) Illogical persons are despised. What can you conclude about babies and crocodiles?',
@@ -683,7 +683,7 @@ export const STARTERS = [
     topics: ['statistics', 'number'],
     level: 'ks3',
     story: [
-      'Henri Poincar&eacute; (1854 to 1912) was one of the greatest French mathematicians. He worked on numbers, shapes, the orbits of planets and the beginnings of what we now call chaos. In 1889 he found a mistake in his own prize-winning paper on the orbits of three bodies, put it right and paid for the wrong version to be thrown away.',
+      'Henri Poincar&eacute; (1854 to 1912) was one of the greatest French mathematicians. He worked on numbers, shapes, the orbits of planets and the beginnings of what we now call chaos. In 1889, after an editor&rsquo;s query, a serious mistake turned up in his prize-winning paper on the orbits of three bodies. He put it right and paid for the printed copies of the wrong version to be destroyed.',
       'A popular story, told in statistics classes, says he bought a loaf of bread from the same baker every day. The loaves were supposed to weigh 1 kg. After a year he found the average was about 950 g, and complained, so the baker gave him heavier loaves.',
       'But Poincar&eacute; went on weighing, and the story goes that he noticed something odd: the weights now averaged 1 kg, but none was lighter than 1 kg. An honest baker aiming at 1 kg would sometimes bake lighter loaves. This baker was handing him the heaviest loaves on the shelf. We cannot be sure it really happened.',
     ],
@@ -724,22 +724,22 @@ export const STARTERS = [
   },
   {
     slug: 'harriot-greater-and-less-than',
-    title: 'Thomas Harriot and the signs &lt; and &gt;',
-    hook: 'Who first wrote &lt; and &gt; for &ldquo;less than&rdquo; and &ldquo;greater than&rdquo;? An Elizabethan explorer and astronomer.',
+    title: 'Thomas Harriot and the book that printed &lt; and &gt;',
+    hook: 'The signs &lt; and &gt; first appeared in a book of an Elizabethan explorer&rsquo;s algebra. But did he invent them?',
     theme: 'lives',
     topics: ['algebra', 'number'],
     level: 'ks3',
     story: [
       'Thomas Harriot (about 1560 to 1621) was an English mathematician and astronomer. In 1585 his patron, Sir Walter Raleigh, sent him to the Roanoke colony in North America. He wrote one of the first English accounts of the area, and began to learn the local Algonquian language.',
       'On 26 July 1609 he drew the Moon as seen through a telescope, a few months before Galileo&rsquo;s famous drawings. But Harriot published almost nothing, so few people knew.',
-      'His algebra book, <em>Artis Analyticae Praxis</em>, was printed in 1631, ten years after his death. It uses the signs &lt; and &gt; for &ldquo;less than&rdquo; and &ldquo;greater than&rdquo;, the signs we still use today.',
+      'His algebra book, <em>Artis Analyticae Praxis</em>, was printed in 1631, ten years after his death. It uses the signs &lt; and &gt; for &ldquo;less than&rdquo; and &ldquo;greater than&rdquo;, the signs we still use today. Harriot&rsquo;s own notes used different signs, so these were probably chosen by the book&rsquo;s editor.',
     ],
     task: {
       prompt: 'Put &lt; or &gt; between each pair: (a) 0.7 and 0.65, (b) &minus;3 and &minus;5, (c) 3/4 and 5/7. Then (d) find all the whole numbers x that make 3x + 4 &lt; 19 true, and (e) all the whole numbers x with &minus;2 &lt; x &le; 3.',
       answer: '(a) 0.7 &gt; 0.65, because 0.70 &gt; 0.65. (b) &minus;3 &gt; &minus;5, because &minus;3 is further right on the number line. (c) 3/4 = 21/28 and 5/7 = 20/28, so 3/4 &gt; 5/7. (d) 3x &lt; 15, so x &lt; 5: the whole numbers 0, 1, 2, 3, 4 (and any negative whole numbers too, if they are allowed). (e) &minus;1, 0, 1, 2, 3.',
     },
     discuss: 'Harriot drew the Moon before Galileo but kept it to himself. Why are some discoverers remembered and others forgotten?',
-    notes: 'The book was put together from his papers by friends after his death. Harriot&rsquo;s papers survive in the British Library and at Petworth House. A common slip in (b) is to think &minus;5 is bigger because 5 is bigger than 3.',
+    notes: 'The book was put together from his papers by friends after his death; MacTutor says the &lt; and &gt; signs were the editor&rsquo;s, not Harriot&rsquo;s. Harriot&rsquo;s papers survive in the British Library and at Petworth House. A common slip in (b) is to think &minus;5 is bigger because 5 is bigger than 3.',
     sources: [
       'MacTutor History of Mathematics archive, University of St Andrews: Thomas Harriot biography',
       'Robyn Arianrhod, Thomas Harriot: A Life in Science, Oxford University Press, 2019',
@@ -808,11 +808,11 @@ export const STARTERS = [
       'In 1952 Turing was prosecuted for being gay, which was then a crime in Britain. He died in 1954, aged 41. He was given a royal pardon in 2013, and since 2021 his portrait has appeared on the Bank of England &pound;50 note.',
     ],
     task: {
-      prompt: 'A marathon is 42.195 km. Turing&rsquo;s best time was 2 h 46 min 3 s. (a) Write the time in minutes (as a decimal). (b) Find his average speed in km/h. (c) Find his pace in minutes and seconds per kilometre. (d) The 1948 Olympic winner took 2 h 34 min 51 s. How much faster was that?',
-      answer: '(a) 2 h 46 min 3 s = 120 + 46 + 3/60 = 166.05 minutes. (b) 166.05 &divide; 60 = 2.7675 hours, so speed = 42.195 &divide; 2.7675 &asymp; 15.2 km/h. (c) 166.05 &divide; 42.195 &asymp; 3.935 minutes per km, which is 3 min 56 s per km. (d) 2:46:03 &minus; 2:34:51 = 11 min 12 s.',
+      prompt: 'A marathon is 42.195 km. Turing&rsquo;s best time was 2 h 46 min 3 s. (a) Write the time in minutes (as a decimal). (b) Find his average speed in km/h. (c) Find his pace in minutes and seconds per kilometre. (d) The 1948 Olympic winner took 2 h 34 min 52 s. How much faster was that?',
+      answer: '(a) 2 h 46 min 3 s = 120 + 46 + 3/60 = 166.05 minutes. (b) 166.05 &divide; 60 = 2.7675 hours, so speed = 42.195 &divide; 2.7675 &asymp; 15.2 km/h. (c) 166.05 &divide; 42.195 &asymp; 3.935 minutes per km, which is 3 min 56 s per km. (d) 2:46:03 &minus; 2:34:52 = 11 min 11 s.',
     },
     discuss: 'Many people say they think better after exercise. Does that work for you? Why might it?',
-    notes: 'Turing&rsquo;s marathon time is from his biographer Andrew Hodges, and the Olympic winning time is the official record for 1948. The task uses decimals to practise converting units of time.',
+    notes: 'Turing&rsquo;s marathon time is from his biographer Andrew Hodges; he ran it in a championship race in the late 1940s (accounts differ on the year). The 1948 Olympic winning time was 2:34:51.6, rounded here. The task uses decimals to practise converting units of time.',
     sources: [
       'Andrew Hodges, Alan Turing: The Enigma, Burnett Books, 1983',
       'MacTutor History of Mathematics archive, University of St Andrews: Alan Turing biography',
@@ -830,7 +830,7 @@ export const STARTERS = [
     story: [
       'John von Neumann was born in Budapest in 1903. The story goes that as a child he could divide eight-digit numbers in his head. He became one of the greatest mathematicians of the 20th century. He helped found game theory, the maths of strategy, and in the 1940s helped decide how computers should store their programs. He died in 1957.',
       'He is the hero of a famous puzzle story. Two trains start 100 miles apart and head towards each other. A fly zips back and forth between them until they meet. How far does the fly travel? You could add up an endless list of shrinking journeys, or spot a shortcut.',
-      'The story goes that von Neumann gave the right answer at once. When someone said he must have seen the trick, he looked puzzled and said he had simply summed the endless series.',
+      'The story goes that von Neumann gave the right answer at once. When told that most people try to add up the endless list of journeys, he replied that this was exactly how he had done it.',
     ],
     task: {
       prompt: 'Two cyclists start 60 km apart and ride towards each other, each at 15 km/h. A bee flies back and forth between them at 40 km/h until they meet. How far does the bee fly?',
@@ -853,7 +853,7 @@ export const STARTERS = [
     topics: ['number', 'sequences'],
     level: 'ks3',
     story: [
-      'Paul Erd&#337;s (1913 to 1996) was born in Budapest, in Hungary, to parents who were both maths teachers. He wrote about 1500 papers with more than 500 different co-authors, more than any other mathematician.',
+      'Paul Erd&#337;s (1913 to 1996) was born in Budapest, in Hungary, to parents who were both maths teachers. He wrote about 1500 papers with more than 500 different co-authors, more papers than almost any other mathematician.',
       'For much of his adult life he had no home or regular job. He travelled the world with two suitcases, knocking on a colleague&rsquo;s door to announce that his brain was open. He worked on a problem with his host, then moved on to the next. He gave away most of the prize money he won.',
       'Mathematicians joke about &ldquo;Erd&#337;s numbers&rdquo;. Erd&#337;s has number 0; anyone who wrote a paper with him has number 1; anyone who wrote a paper with one of those has number 2, and so on.',
     ],
@@ -878,7 +878,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'Benjamin Banneker (1731 to 1806) was a free Black farmer in Maryland. Mostly self-taught, he borrowed books on astronomy from a neighbour, and worked out the positions of the Sun, Moon and planets by hand.',
-      'From 1792 to 1797 he published almanacs: yearly guides with calendars, tide tables and the times of eclipses. In 1791 he sent a handwritten copy of his first almanac to Thomas Jefferson, then US Secretary of State, with a letter asking him to work to end slavery. Jefferson replied politely.',
+      'He published almanacs for the years 1792 to 1797: yearly guides with calendars, tide tables and the times of eclipses. In 1791 he sent a handwritten copy of his first almanac to Thomas Jefferson, then US Secretary of State, with a letter asking him to work to end slavery. Jefferson replied politely.',
       'In 1791 Banneker also helped survey the land for the new capital, Washington, DC, as an assistant to Andrew Ellicott. The story goes that when he was young he built a clock with wooden parts after studying a borrowed pocket watch.',
     ],
     task: {
@@ -901,7 +901,7 @@ export const STARTERS = [
     level: 'gcse',
     story: [
       'David Blackwell was born in 1919 in Centralia, Illinois, in the USA. He went to university at 16 and earned his doctorate at the University of Illinois in 1941, aged 22.',
-      'At that time Black scholars were often kept out of top universities and jobs. Blackwell taught at Howard University in Washington for ten years. In 1955 he joined the University of California, Berkeley, later led its Statistics department, and in 1965 became the first Black member of the National Academy of Sciences.',
+      'At that time Black scholars were often kept out of top universities and jobs. Blackwell taught at Howard University in Washington for ten years. In 1954 he moved to the University of California, Berkeley, later led its Statistics department, and in 1965 became the first Black member of the National Academy of Sciences.',
       'He worked on probability, statistics and game theory, and became known for explaining hard ideas simply. He also helped develop Bayesian statistics, in which probabilities are updated when new evidence arrives.',
     ],
     task: {
@@ -1021,7 +1021,7 @@ export const STARTERS = [
     topics: ['sequences', 'number'],
     level: 'ks3',
     story: [
-      'Terence Tao was born in Adelaide, Australia, in 1975. At nine he began taking university maths classes, and at 13 he became the youngest person ever to win a gold medal at the International Mathematical Olympiad.',
+      'Terence Tao was born in Adelaide, Australia, in 1975. As a boy he was already taking university maths classes, and at 13 he became the youngest person ever to win a gold medal at the International Mathematical Olympiad.',
       'He earned his doctorate at Princeton in 1996, became a professor at the University of California, Los Angeles, at 24, and won the Fields Medal in 2006, one of the top honours in maths.',
       'In 2004, with Ben Green, he proved a great result about primes: there are lists of primes with the same gap between each number, of any length you like, however long. 3, 5, 7 is one such list, with a gap of 2. Lists like this are called arithmetic progressions. Tao often works with mathematicians around the world.',
     ],
@@ -1045,7 +1045,7 @@ export const STARTERS = [
     topics: ['number', 'logic'],
     level: 'ks3',
     story: [
-      'Shinichi Mochizuki was born in Tokyo in 1969 and moved with his family to New York as a child. He went to Phillips Exeter Academy and began at Princeton at 16, finishing his doctorate at 23. He is a professor at Kyoto University.',
+      'Shinichi Mochizuki was born in Tokyo in 1969 and moved with his family to the United States at the age of five. He went to Phillips Exeter Academy and began at Princeton at 16, finishing his doctorate at 23. He is a professor at Kyoto University.',
       'In 2012 he posted four papers online, more than 500 pages in all, setting out a brand-new theory that he called inter-universal Teichm&uuml;ller theory. He said it proved the abc conjecture, a famous question about how adding and multiplying numbers relate to their prime factors.',
       'The theory is so new and so different that very few people have been able to follow it. Some experts say they are convinced. Others, including leading mathematicians, say there is a gap that has not been closed. Mochizuki disagrees. At the time of writing, the maths world has not reached agreement. The conjecture itself can be explained with school maths.',
     ],
