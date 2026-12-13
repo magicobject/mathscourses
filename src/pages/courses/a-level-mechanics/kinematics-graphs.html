@@ -1,0 +1,999 @@
+<main class="book strand-me-motion" data-calc="scientific" data-book-page="topic" data-topic="kinematics-graphs">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Motion &middot; Part 1</span>
+      <h1>Motion in a straight line: language and graphs</h1>
+      <p class="lead">A runner sets off, stops to tie a lace, then jogs back. A graph can show that whole story at a glance. This page gives you the words for motion in a straight line: position, displacement, distance, speed, velocity and acceleration. It then shows how to read them from a displacement&ndash;time graph and from a velocity&ndash;time graph. You will find a velocity from a gradient and a displacement from an area, and you will turn a story into a graph and a graph back into a story.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Constant acceleration, the next topic in this strand, where the velocity&ndash;time graph gives you the formulae, and in every other motion topic after it.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Motion in a straight line: language and graphs</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on Units and modelling in this course, for metres, seconds and the units of velocity and acceleration, and on A-level Pure <a href="../a-level/straight-lines.html">Straight lines</a>, for the gradient of a line. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-position-displacement-and-distance">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Straight-line motion and its graphs are part of the A-level Mathematics content that every specification follows (the Department for Education&rsquo;s sections Q1 and Q2), and it is AS content. Check your own board&rsquo;s specification for its exact wording.</p>
+    <p><b>Calculator or by hand?</b> Everything on this page can be done by hand. The calculator on this page is a scientific one: use it to check your arithmetic.</p>
+    <p><b>Letters and units.</b> The slanted letters are quantities: {m:s} is displacement, {m:v} is velocity, {m:a} is acceleration and {m:t} is time. A letter written after a number is a unit, so 6 s means 6 seconds, and the velocity 5 m s<sup>&minus;1</sup> is 5 metres per second. In the questions, type the number only, without the unit.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A straight line passes through the points (2, 5) and (6, 17). Find its gradient. Type the number only.</p>
+      <ol class="ladder"><li>Gradient is {m:frac("rise", "run")}: how far the line goes up for each step along.</li><li>Rise: {m:17-5}. Run: {m:6-2}.</li></ol>
+        <ul class="wrong">
+          <li data-if="0.3333;0.33;1/3">You divided the run by the rise. The gradient is the rise divided by the run.</li>
+          <li data-if="12">That is the rise only. Divide it by the run, {m:6-2}.</li>
+        </ul>
+      <div class="solution"><p>{m:frac(17-5, 6-2)=frac(12, 4)=3}.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">Change a speed of 90 kilometres per hour into metres per second. Type the number only.</p>
+      <ol class="ladder"><li>1 kilometre is 1000 metres, and 1 hour is 3600 seconds.</li><li>Multiply by 1000, then divide by 3600.</li></ol>
+        <ul class="wrong">
+          <li data-if="324">You multiplied by 3.6. Going from kilometres per hour to metres per second, you divide by 3.6.</li>
+          <li data-if="90000">That changes kilometres into metres but leaves hours as they are. Divide by 3600 as well.</li>
+        </ul>
+      <div class="solution"><p>{m:frac(90*1000, 3600)=frac(90000, 3600)=25}.</p></div>
+    </div>
+    <div class="q" data-answers="12.5" data-mode="value">
+      <p class="qtext">A car travels 150 metres in 12 seconds at a steady speed. Find its speed in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>Speed is {m:frac("distance", "time")}.</li><li>Divide 150 by 12.</li></ol>
+        <ul class="wrong">
+          <li data-if="0.08;0.0800">You divided the time by the distance. Speed is distance divided by time.</li>
+          <li data-if="1800">You multiplied. To find a speed, divide the distance by the time.</li>
+        </ul>
+      <div class="solution"><p>{m:frac(150, 12)=12.5}, so the speed is 12.5 metres per second.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">A straight line passes through the points (1, 9) and (5, 1). Find its gradient. Type the number only.</p>
+      <ol class="ladder"><li>The line goes down as you move right, so the gradient is negative.</li><li>{m:frac(1-9, 5-1)}.</li></ol>
+        <ul class="wrong">
+          <li data-if="2">The line goes down from left to right, so the gradient is negative.</li>
+          <li data-if="-0.5">You divided the run by the rise. The gradient is the rise divided by the run.</li>
+        </ul>
+      <div class="solution"><p>{m:frac(1-9, 5-1)=frac(-8, 4)=-2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a unit of acceleration?</p>
+      <ul class="options">
+        <li data-correct>Metres per second squared</li>
+        <li data-why="That is a unit of velocity. Acceleration is how fast the velocity changes, so its unit has one more &ldquo;per second&rdquo;.">Metres per second</li>
+        <li data-why="That is a unit of distance or displacement.">Metres</li>
+      </ul>
+      <ol class="ladder"><li>Acceleration is the change in velocity divided by the time taken.</li><li>The unit is the unit of velocity divided by seconds.</li></ol>
+      <div class="solution"><p>Velocity is in metres per second. Dividing by a time in seconds gives metres per second per second, called metres per second squared, written m s<sup>&minus;2</sup>.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Position, displacement and distance</h2>
+    <p><b>An example first.</b> A runner is on a straight track. The start line is a point called {m:O}, and the positive direction is to the right. She runs 30 metres to the right, to the point A. That takes 6 seconds. She then turns round and runs 10 metres back to the point B, which takes 4 seconds more. The graph shows how far she is to the right of {m:O} at each time.</p>
+    <figure class="figure-lg">{fig:kinematics-graphs-runner}<figcaption>The runner&rsquo;s position against time. At A she is 30 metres to the right of {m:O}. At B she is 20 metres to the right of {m:O}.</figcaption></figure>
+    <p>At B she is 20 metres to the right of {m:O}. But she has run 30 metres out and 10 metres back, which is 40 metres. These are two different questions: &ldquo;where is she?&rdquo; and &ldquo;how far has she run?&rdquo;. Mechanics keeps them apart with three words.</p>
+    <p>Motion along a straight line is described from a fixed point {m:O}, called the <em>origin</em>, and one direction chosen as the <em>positive direction</em>. The other direction is negative. We treat the moving object as a <em>particle</em>: an object so small, compared with its journey, that we can treat it as a single point.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>The <em>position</em> of a particle is its displacement from {m:O}, written {m:s}. It is positive on the positive side of {m:O} and negative on the other side.</li>
+        <li>The <em>displacement</em> of a movement is the change in position: the final position minus the starting position. It has a sign, so it can be negative or zero.</li>
+        <li>The <em>distance travelled</em> is the total length of the path, however it twists and turns. It is never negative.</li>
+        <li>If the particle never turns round, the distance travelled is the size of the displacement. If it turns round, the distance travelled is bigger.</li>
+      </ul>
+    </div>
+    <p><b>Why displacement keeps its sign.</b> A displacement of +8 metres and one of &minus;8 metres are opposite movements. If they happen one after the other, the particle ends where it began, so the total displacement is 0. Distance cannot show that, because it only adds up lengths: it would be 16 metres.</p>
+    <div class="worked">
+      <h3>Worked example: three legs of a journey</h3>
+      <p>A particle moves along a straight line through {m:O}. Its position starts at &minus;3 metres, becomes +5 metres, and ends at +1 metre. Find its overall displacement and the total distance it travelled.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-three-legs}<figcaption>The particle&rsquo;s position against time. It starts below the time axis, at the position &minus;3 metres.</figcaption></figure>
+      <ol class="steps"><li>First leg: the position goes from {m:-3} to {m:5}. The displacement is {m:5-(-3)=8}, so it moves 8 metres in the positive direction. The distance for this leg is 8 metres.</li><li>Second leg: the position goes from {m:5} to {m:1}. The displacement is {m:1-5=-4}, so it moves 4 metres in the negative direction. The distance for this leg is 4 metres.</li><li>Overall displacement: final minus start, {m:1-(-3)=4}. Check by adding the legs: {m:8+(-4)=4}.</li><li>Total distance: add the lengths, {m:8+4=12}.</li></ol>
+      <p>So the overall displacement is 4 metres and the distance travelled is 12 metres. They are different because the particle turned round.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves along a straight line through {m:O}. Its position starts at +4 metres, becomes &minus;3 metres, and ends at +2 metres. Find its overall displacement and the total distance it travelled.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-three-legs-faded}<figcaption>The particle&rsquo;s position against time. It starts above the time axis, at the position +4 metres.</figcaption></figure>
+      <ol class="steps"><li>First leg: from {m:4} to {m:-3}. The displacement is {m:-3-4=}<span class="blank" data-answers="-7">___</span>.</li><li>Second leg: from {m:-3} to {m:2}. The displacement is {m:2-(-3)=}<span class="blank" data-answers="5">___</span>.</li><li>Overall displacement: final minus start, {m:2-4=}<span class="blank" data-answers="-2">___</span>.</li><li>The distances of the two legs are 7 metres and 5 metres, so the total distance is <span class="blank" data-answers="12">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The legs have displacements &minus;7 and +5, which add to &minus;2: the same as {m:2-4}. The distance ignores the signs: {m:7+5=12} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: position, displacement and distance</h2>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">A particle starts at position +2 metres, moves to position +9 metres, then moves to position &minus;1 metre. Find the total distance it travels, in metres. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-two-legs}</figure>
+      <ol class="ladder"><li>Split the journey into two legs. Find the length of each.</li><li>The lengths are positive numbers, whichever way the particle moves.</li></ol>
+        <ul class="wrong">
+          <li data-if="-3;3">That is the size of the overall displacement, {m:-1-2}. The distance adds up the length of each leg.</li>
+          <li data-if="7">That is the first leg only. The particle then moves on to &minus;1.</li>
+        </ul>
+      <div class="solution"><p>First leg: {m:9-2=7}. Second leg: from {m:9} to {m:-1} is {m:9-(-1)=10}. Total {m:7+10=17} metres.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A ball starts 1.5 metres to the left of {m:O} and ends 2.5 metres to the right of {m:O}. Take right as positive. Find the displacement of the ball, in metres. Type the number only.</p>
+      <ol class="ladder"><li>Write each position as a signed number. Left of {m:O} is negative.</li><li>Displacement is the final position minus the starting position.</li></ol>
+        <ul class="wrong">
+          <li data-if="1">You took 2.5 &minus; 1.5. The starting position is on the negative side, so it is &minus;1.5, and you subtract it.</li>
+          <li data-if="2.5">That is the final position, not the change in position.</li>
+        </ul>
+      <div class="solution"><p>Start {m:-1.5}, end {m:2.5}. Displacement {m:2.5-(-1.5)=4} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A cyclist rides 400 metres along a straight road, turns round and rides 400 metres back to where she started. Which statement is right?</p>
+      <ul class="options">
+        <li data-correct>Her displacement is 0 metres and the distance she travelled is 800 metres</li>
+        <li data-why="It is the other way round. She is back where she started, so her displacement is 0, but she has ridden 800 metres.">Her displacement is 800 metres and the distance she travelled is 0 metres</li>
+        <li data-why="She has ridden a long way, so the distance is not 0. Only the displacement is 0.">Her displacement and the distance she travelled are both 0 metres</li>
+      </ul>
+      <ol class="ladder"><li>Where does she finish, compared with where she started?</li><li>How many metres did her wheels cover?</li></ol>
+      <div class="solution"><p>Final position minus starting position is 0. The two legs are 400 metres each, so the distance is {m:400+400=800} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The displacement of a particle during a journey is &minus;6 metres. Which statement about the distance it travelled must be true?</p>
+      <ul class="options">
+        <li data-correct>It travelled at least 6 metres</li>
+        <li data-why="It could have gone further in one direction and then come back part of the way. The distance is at least 6, but it could be more.">It travelled exactly 6 metres</li>
+        <li data-why="A distance is never negative. The sign belongs to displacement.">It travelled &minus;6 metres</li>
+      </ul>
+      <ol class="ladder"><li>The particle ended 6 metres from where it started, on the negative side.</li><li>Could it have wandered about on the way?</li></ol>
+      <div class="solution"><p>The shortest way to a displacement of &minus;6 is a straight 6-metre move. Any turning round adds length, so the distance is 6 metres or more.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">A particle moves from position &minus;4 metres to position 3 metres, then to position &minus;2 metres, then to position 6 metres. Find the total distance it travels, in metres. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-four-positions}</figure>
+      <ol class="ladder"><li>There are three legs. Find the length of each one.</li><li>A leg from {m:p} to {m:r} has length {m:abs(r-p)}.</li></ol>
+        <ul class="wrong">
+          <li data-if="10">That is the overall displacement, {m:6-(-4)}. The distance adds up the lengths of all three legs.</li>
+          <li data-if="12">That adds only the first two legs. There is a third leg, from &minus;2 to 6.</li>
+        </ul>
+      <div class="solution"><p>Legs: {m:3-(-4)=7}, then {m:abs(-2-3)=5}, then {m:6-(-2)=8}. Total {m:7+5+8=20} metres.</p></div>
+    </div>
+    <div class="q" data-answers="-18" data-mode="value">
+      <p class="qtext">A runner is at position +12 metres. She runs 30 metres in the negative direction. Find her position after the run, in metres. Type the number only.</p>
+      <ol class="ladder"><li>Running in the negative direction decreases her position.</li><li>New position is the old position plus the displacement.</li></ol>
+        <ul class="wrong">
+          <li data-if="18">The runner ends on the negative side of {m:O}, so the position has a minus sign.</li>
+          <li data-if="42">You added 30. Moving in the negative direction means the displacement is &minus;30.</li>
+        </ul>
+      <div class="solution"><p>The displacement is {m:-30}. New position {m:12+(-30)=-18}, so she is 18 metres from {m:O}, on the negative side.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Speed, velocity and acceleration</h2>
+    <p><b>An example first.</b> Go back to the runner. She ran 40 metres in 10 seconds, but she finished 20 metres from {m:O}. Her <em>average speed</em> is the distance divided by the time: {m:frac(40, 10)=4} metres per second. Her <em>average velocity</em> is the displacement divided by the time: {m:frac(20, 10)=2} metres per second. They differ for the same reason distance and displacement differ.</p>
+    <p>Velocity has a sign, like displacement. If a particle moves in the negative direction, its velocity is negative. Speed is how fast it moves, with no direction, so it is the size of the velocity and is never negative. A velocity of &minus;3 metres per second and a velocity of +3 metres per second have the same speed, 3 metres per second, and opposite directions. The unit metres per second is written m s<sup>&minus;1</sup>.</p>
+    <p><b>Acceleration</b> is about how the velocity changes. A car that goes from 6 to 18 metres per second in 4 seconds gains 12 metres per second in 4 seconds, which is 3 metres per second every second. Its acceleration is 3 metres per second squared, written m s<sup>&minus;2</sup>. When the velocity changes by the same amount every second, we say the acceleration is <em>constant</em> (or <em>uniform</em>).</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>{m:"average speed"=frac("distance travelled", "time taken")}. It is never negative.</li>
+        <li>{m:"average velocity"=frac("displacement", "time taken")}. It has a sign.</li>
+        <li>Speed is the size of the velocity.</li>
+        <li>{m:"acceleration"=frac("change in velocity", "time taken")}. The change in velocity is the final velocity minus the starting velocity, so acceleration has a sign too.</li>
+        <li>If the velocity and the acceleration have the same sign, the speed is increasing. If they have opposite signs, the speed is decreasing.</li>
+      </ul>
+    </div>
+    <p><b>Slowing down.</b> A &ldquo;deceleration of 3 metres per second squared&rdquo; means the speed is dropping by 3 metres per second every second. If the particle is moving in the positive direction, that is an acceleration of {m:-3}. A negative acceleration does not always mean slowing down: it depends on the sign of the velocity too, as the last worked example shows. In a problem, read what the words say about the direction.</p>
+    <div class="worked">
+      <h3>Worked example: average speed and average velocity</h3>
+      <p>A particle moves along a straight line. In the first 3 seconds it moves 12 metres in the positive direction. In the next 5 seconds it moves 20 metres in the negative direction. Find its average speed and its average velocity over the 8 seconds.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-out-and-back}<figcaption>The particle&rsquo;s displacement from its starting point against time.</figcaption></figure>
+      <ol class="steps"><li>Distance travelled: {m:12+20=32} metres. Time taken: {m:3+5=8} seconds.</li><li>Average speed: {m:frac(32, 8)=4} metres per second.</li><li>Displacement: {m:12+(-20)=-8} metres.</li><li>Average velocity: {m:frac(-8, 8)=-1} metre per second.</li></ol>
+      <p>The average velocity is negative because, overall, the particle ended up on the negative side of where it started. The average speed is positive, because it only counts how far the particle moved.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding an acceleration</h3>
+      <p>The velocity of a cyclist changes from 3 metres per second to 11 metres per second in 4 seconds. Find the acceleration.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-cyclist-speeding-up}<figcaption>The cyclist&rsquo;s velocity against time.</figcaption></figure>
+      <ol class="steps"><li>Change in velocity: {m:11-3=8} metres per second.</li><li>Time taken: 4 seconds.</li><li>Acceleration: {m:a=frac(8, 4)=2}.</li></ol>
+      <p>The acceleration is 2 metres per second squared: the velocity goes up by 2 metres per second every second.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: slowing down</h3>
+      <p>A train moves in the positive direction. Its velocity changes from 15 metres per second to 3 metres per second in 6 seconds. Find its acceleration.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-train-slowing}<figcaption>The train&rsquo;s velocity against time. It falls, but stays positive.</figcaption></figure>
+      <ol class="steps"><li>Change in velocity: final minus start, {m:3-15=-12} metres per second.</li><li>Time taken: 6 seconds.</li><li>Acceleration: {m:a=frac(-12, 6)=-2}.</li></ol>
+      <p>The acceleration is &minus;2 metres per second squared. It is negative because the velocity is decreasing. Here the particle moves in the positive direction, so the speed decreases.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: negative velocity, negative acceleration</h3>
+      <p>A particle has velocity &minus;5 metres per second and acceleration &minus;2 metres per second squared. Find its velocity and its speed after 1 second and after 2 seconds.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-negative-speeding-up}<figcaption>The particle&rsquo;s velocity against time. It goes further below the time axis.</figcaption></figure>
+      <ol class="steps"><li>Each second, the velocity changes by {m:-2}.</li><li>After 1 second: {m:-5+(-2)=-7}. The speed is 7 metres per second.</li><li>After 2 seconds: {m:-7+(-2)=-9}. The speed is 9 metres per second.</li></ol>
+      <p>The speed went from 5 to 7 to 9, so the particle is speeding up even though the acceleration is negative. The velocity and the acceleration have the same sign, so it speeds up. The particle is moving in the negative direction and getting faster.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The velocity of a particle changes from 9 metres per second to &minus;3 metres per second in 4 seconds. Find its acceleration.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-changes-sign}<figcaption>The particle&rsquo;s velocity against time. It starts above the time axis and ends below it.</figcaption></figure>
+      <ol class="steps"><li>Change in velocity: final minus start, {m:-3-9=}<span class="blank" data-answers="-12">___</span> metres per second.</li><li>Divide by the time taken, 4 seconds: {m:a=}<span class="blank" data-answers="-3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The change is {m:-3-9=-12}, and {m:frac(-12, 4)=-3}. The acceleration is &minus;3 metres per second squared: the velocity falls by 3 every second, from positive, through 0, to negative.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: speed, velocity and acceleration</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A bus goes 150 metres along a straight road in 20 seconds. It then goes 90 metres back along the same road in 10 seconds. Find its average speed over the whole journey, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>Average speed is distance travelled divided by time taken.</li><li>Add the two distances, and add the two times.</li></ol>
+        <ul class="wrong">
+          <li data-if="2">That is the average velocity: displacement 60 over 30 seconds. Speed uses the total distance travelled.</li>
+          <li data-if="6">You found the displacement, {m:150-90}, and divided by 10. The total distance is {m:150+90}, and the total time is 30 seconds.</li>
+        </ul>
+      <div class="solution"><p>Distance {m:150+90=240} metres. Time {m:20+10=30} seconds. Average speed {m:frac(240, 30)=8} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-2.6" data-mode="value">
+      <p class="qtext">A skater is at position +14 metres. Five seconds later she is at position +1 metre. Find her average velocity, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>Find her displacement first: final position minus starting position.</li><li>Divide the displacement by the time.</li></ol>
+        <ul class="wrong">
+          <li data-if="2.6">She moved in the negative direction, so her average velocity is negative. Speed would be positive.</li>
+          <li data-if="-13">That is the displacement. Divide by the 5 seconds to get the velocity.</li>
+        </ul>
+      <div class="solution"><p>Displacement {m:1-14=-13} metres. Average velocity {m:frac(-13, 5)=-2.6} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The velocity of a car rises from 4 metres per second to 22 metres per second in 6 seconds. Find the acceleration, in metres per second squared. Type the number only.</p>
+      <ol class="ladder"><li>Find the change in velocity: final minus start.</li><li>Divide the change by the time taken.</li></ol>
+        <ul class="wrong">
+          <li data-if="18">That is the change in velocity. Divide by the 6 seconds.</li>
+          <li data-if="0.33;0.3333">You divided the time by the change in velocity. Acceleration is the change in velocity divided by the time.</li>
+        </ul>
+      <div class="solution"><p>Change {m:22-4=18}. Acceleration {m:frac(18, 6)=3} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has velocity +6 metres per second and acceleration &minus;2 metres per second squared. What happens to its speed?</p>
+      <ul class="options">
+        <li data-correct>It decreases</li>
+        <li data-why="An acceleration does not always speed a particle up. Here the velocity is positive and the acceleration is negative, so they pull against each other.">It increases, because the acceleration is not zero</li>
+        <li data-why="The velocity is changing by &minus;2 every second, so the speed changes too.">It stays the same</li>
+      </ul>
+      <ol class="ladder"><li>Compare the sign of the velocity with the sign of the acceleration.</li><li>After 1 second the velocity is {m:6+(-2)}.</li></ol>
+      <div class="solution"><p>The velocity and the acceleration have opposite signs, so the speed decreases: 6, then 4, then 2, and so on.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has velocity &minus;3 metres per second and acceleration &minus;4 metres per second squared. Which statement is right?</p>
+      <ul class="options">
+        <li data-correct>It is moving in the negative direction and speeding up</li>
+        <li data-why="The acceleration is negative too. After 1 second the velocity is -3 + (-4) = -7, which is a greater speed.">It is moving in the negative direction and slowing down</li>
+        <li data-why="The velocity is negative, so the particle is moving in the negative direction.">It is moving in the positive direction and slowing down</li>
+      </ul>
+      <ol class="ladder"><li>The sign of the velocity gives the direction of motion.</li><li>Do the velocity and the acceleration have the same sign?</li></ol>
+      <div class="solution"><p>Both are negative, so the speed increases, and the negative velocity means it moves in the negative direction.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A lift accelerates at 0.5 metres per second squared. Its velocity changes from 2 metres per second to 8 metres per second. How many seconds does this take? Type the number only.</p>
+      <ol class="ladder"><li>The velocity gains 0.5 metres per second every second.</li><li>How much must the velocity change in total? Divide that by 0.5.</li></ol>
+        <ul class="wrong">
+          <li data-if="3">You divided the change, 6, by 2. The velocity gains 0.5 each second, so divide the change by 0.5.</li>
+          <li data-if="0.0833;0.083">You divided 0.5 by the change in velocity. Divide the change in velocity by 0.5.</li>
+        </ul>
+      <div class="solution"><p>Change {m:8-2=6}. Time {m:frac(6, 0.5)=12} seconds.</p></div>
+    </div>
+    <div class="q" data-answers="-2.8" data-mode="value">
+      <p class="qtext">A runner moves in the positive direction at 7 metres per second and comes to rest in 2.5 seconds, with a constant acceleration. Find her acceleration, in metres per second squared. Type the number only.</p>
+      <ol class="ladder"><li>Coming to rest means the final velocity is 0.</li><li>Change in velocity is final minus start.</li></ol>
+        <ul class="wrong">
+          <li data-if="2.8">The velocity is falling, so the acceleration is negative.</li>
+          <li data-if="-17.5">You multiplied 7 by 2.5. Divide the change in velocity by the time.</li>
+        </ul>
+      <div class="solution"><p>Change {m:0-7=-7}. Acceleration {m:frac(-7, 2.5)=-2.8} metres per second squared.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Displacement&ndash;time graphs: the gradient is the velocity</h2>
+    <p><b>An example first.</b> A particle moves along a straight line at a steady velocity. It starts at {m:O}, and 4 seconds later it is 20 metres from {m:O} on the positive side. The graph shows its displacement {m:s} against the time {m:t}.</p>
+    <figure class="figure-lg">{fig:kinematics-graphs-steady-gradient}<figcaption>The graph is a straight line. It goes up 20 metres while the time goes along 4 seconds.</figcaption></figure>
+    <p>The gradient of the line is the rise divided by the run: {m:frac(20, 4)=5}. The rise is a change in displacement and the run is a time, so the gradient is a displacement divided by a time. That is a velocity, and its unit is metres per second. The particle moves 5 metres every second, so its velocity is 5 metres per second.</p>
+    <p><b>Why this always works.</b> The gradient between two points is {m:frac(Delta s, Delta t)}, where {m:Delta s} means the change in {m:s} and {m:Delta t} means the change in {m:t}. The change in displacement is the displacement between those two times, and the change in time is the time taken. So the gradient is the displacement divided by the time taken, which is the average velocity. On a straight section the gradient is the same everywhere, so the velocity is constant.</p>
+    <div class="key">
+      <p><b>Key idea:</b> on a displacement&ndash;time graph, the gradient is the velocity.</p>
+      <ul class="tick">
+        <li>A section sloping up has positive velocity: the particle moves in the positive direction.</li>
+        <li>A section sloping down has negative velocity: the particle moves in the negative direction.</li>
+        <li>A level section has gradient 0, so the velocity is 0: the particle is at rest.</li>
+        <li>The steeper the section, the greater the speed. The speed is the size of the gradient.</li>
+        <li>The height of the graph is the displacement from {m:O}, not a distance travelled. Where the graph crosses the time axis, the particle is at {m:O}.</li>
+      </ul>
+    </div>
+    <p><b>Curves.</b> When the graph is a curve, the gradient changes from point to point, so the velocity changes: the particle is accelerating. The steeper the curve, the greater the speed. The straight line joining two points of a curve is called a <em>chord</em>. Its gradient is the average velocity between those two times. The gradient of the curve at a single point is the gradient of the <em>tangent</em>, the straight line that touches the curve there without crossing it. You will find it exactly in Variable acceleration.</p>
+    <div class="worked">
+      <h3>Worked example: reading a graph in sections</h3>
+      <p>The graph shows the displacement of a particle from {m:O}. Find the velocity in each section, the displacement after 12 seconds, the total distance travelled, and the time at which the particle passes through {m:O} on its way back.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-three-sections}<figcaption>The particle moves away from {m:O}, rests, then moves back past {m:O}.</figcaption></figure>
+      <ol class="steps"><li>From 0 to 4 seconds: the gradient is {m:frac(12-0, 4-0)=3}. The velocity is 3 metres per second.</li><li>From 4 to 7 seconds: the line is level, so the gradient is 0. The particle is at rest.</li><li>From 7 to 12 seconds: the gradient is {m:frac(-8-12, 12-7)=frac(-20, 5)=-4}. The velocity is &minus;4 metres per second: the particle moves in the negative direction at 4 metres per second.</li><li>The displacement after 12 seconds is read from the graph: &minus;8 metres, which is 8 metres on the negative side of {m:O}.</li><li>Distance: it goes out 12 metres, rests, then comes back {m:12-(-8)=20} metres. The total is {m:12+20=32} metres.</li><li>It passes {m:O} where the displacement is 0. In the last section it falls 4 metres each second from 12 metres, so it needs {m:frac(12, 4)=3} seconds, which is from 7 to 10 seconds.</li></ol>
+      <p>So the velocities are 3, 0 and &minus;4 metres per second. The displacement at 12 seconds is &minus;8 metres, the distance is 32 metres, and the particle passes through {m:O} after 10 seconds.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curved graph</h3>
+      <p>The graph shows the displacement of a particle. It is at the point (2 seconds, 2 metres) and later at the point (6 seconds, 18 metres). Find its average velocity between these two times, and say whether it is speeding up or slowing down.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-curve-speeding-up}<figcaption>The curve gets steeper as time goes on.</figcaption></figure>
+      <ol class="steps"><li>The average velocity is the gradient of the chord: {m:frac(18-2, 6-2)=frac(16, 4)=4}. It is 4 metres per second.</li><li>The curve gets steeper as time goes on, so the gradient, which is the velocity, is increasing.</li></ol>
+      <p>The particle is speeding up. Its average velocity between 2 and 6 seconds is 4 metres per second, but that is only an average: it is moving more slowly than that at 2 seconds and faster at 6 seconds.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle is 10 metres from {m:O} on the positive side. The graph shows its displacement for 12 seconds. It reaches &minus;5 metres after 5 seconds, stays there until 8 seconds, then reaches +15 metres after 12 seconds. Find the velocity in each section.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-three-sections-faded}<figcaption>The particle moves towards {m:O} and past it, rests, then moves away on the positive side.</figcaption></figure>
+      <ol class="steps"><li>From 0 to 5 seconds: {m:frac(-5-10, 5-0)=}<span class="blank" data-answers="-3">___</span> metres per second.</li><li>From 5 to 8 seconds the line is level, so the velocity is <span class="blank" data-answers="0">___</span> metres per second.</li><li>From 8 to 12 seconds: {m:frac(15-(-5), 12-8)=}<span class="blank" data-answers="5">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The first section falls 15 metres in 5 seconds, which is &minus;3. The middle is level, so 0. The last rises {m:15-(-5)=20} metres in 4 seconds, which is 5.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: displacement&ndash;time graphs</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The graph shows the displacement of a particle. Find its velocity during the first 6 seconds, in metres per second. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-first-section}</figure>
+      <ol class="ladder"><li>The velocity is the gradient of that part of the graph.</li><li>Gradient is rise divided by run. Read the displacement at the end of the section.</li></ol>
+        <ul class="wrong">
+          <li data-if="42">That is the displacement at 6 seconds. The velocity is the gradient, so divide by the time, 6 seconds.</li>
+        </ul>
+      <div class="solution"><p>The line goes from {m:(0, 0)} to {m:(6, 42)}. Gradient {m:frac(42, 6)=7}, so the velocity is 7 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The graph shows the displacement of a particle. Find its speed between 4 seconds and 10 seconds, in metres per second. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-speed-in-last-section}</figure>
+      <ol class="ladder"><li>Find the gradient of the section from 4 to 10 seconds.</li><li>Speed is the size of the velocity.</li></ol>
+        <ul class="wrong">
+          <li data-if="-2">That is the velocity. The particle moves in the negative direction, but speed has no direction and is never negative.</li>
+        </ul>
+      <div class="solution"><p>The line goes from {m:(4, 8)} to {m:(10, -4)}. Gradient {m:frac(-4-8, 10-4)=frac(-12, 6)=-2}. The velocity is &minus;2 metres per second, so the speed is 2 metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these describes the motion shown by the graph?</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-which-story}</figure>
+      <ul class="options">
+        <li data-correct>It moves away from {m:O}, stays still for a while, then returns to {m:O}</li>
+        <li data-why="That is how you would read a velocity&ndash;time graph. On a displacement&ndash;time graph the height is the displacement, so a level section means the particle is not moving.">It speeds up, runs at a steady speed, then slows down to rest</li>
+        <li data-why="The level section has gradient 0, so the particle is at rest for that time. It does not keep moving away.">It moves away from {m:O} at a steady velocity all the time</li>
+      </ul>
+      <ol class="ladder"><li>A level section on this kind of graph has gradient 0.</li><li>Does the graph end where it started?</li></ol>
+      <div class="solution"><p>The graph rises (moving away), runs level (at rest), then falls back to the time axis (returning to {m:O}).</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The graph shows the displacement of a particle from {m:O}. At what time does the particle pass through {m:O}? Give your answer in seconds. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-passes-through-o}</figure>
+      <ol class="ladder"><li>The particle is at {m:O} when the displacement is zero, where the graph crosses the time axis.</li><li>Find the velocity on the sloping section, then how long it takes to lose the starting displacement.</li></ol>
+        <ul class="wrong">
+          <li data-if="8">At 8 seconds the particle is already 4 metres on the negative side of {m:O}. It passes {m:O} earlier, where the sloping line meets the time axis.</li>
+        </ul>
+      <div class="solution"><p>The sloping section goes from {m:(0, 12)} to {m:(8, -4)}, a gradient of {m:frac(-16, 8)=-2}. The displacement drops 2 metres each second, so it takes {m:frac(12, 2)=6} seconds to reach 0.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The graph shows the displacement of a particle. P is the point on the curve where the time is 4 seconds and Q is the point where the time is 8 seconds. Find the average velocity between P and Q, in metres per second. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-curve-chord}</figure>
+      <ol class="ladder"><li>The average velocity is the gradient of the chord PQ.</li><li>Read the displacement at P and at Q. Divide the change in displacement by the change in time.</li></ol>
+        <ul class="wrong">
+          <li data-if="12">That is the change in displacement from P to Q. Divide it by the time taken between them.</li>
+          <li data-if="2">That is the average velocity over the first 8 seconds, from the origin to Q. The question asks between P and Q.</li>
+        </ul>
+      <div class="solution"><p>At P the displacement is 4 metres, and at Q it is 16 metres. The average velocity is {m:frac(16-4, 8-4)=frac(12, 4)=3} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does this displacement&ndash;time graph show about the particle?</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-curve-flattening}</figure>
+      <ul class="options">
+        <li data-correct>It moves away from {m:O}, but slower and slower</li>
+        <li data-why="A steady velocity gives a straight line, but this graph is a curve whose gradient keeps falling.">It moves away from {m:O} at a steady velocity</li>
+        <li data-why="The displacement is increasing, so the particle moves away from O. A graph that falls shows movement back towards O.">It moves back towards {m:O}</li>
+      </ul>
+      <ol class="ladder"><li>Look at the gradient at the start and at the end.</li><li>Is the displacement getting bigger or smaller as time goes on?</li></ol>
+      <div class="solution"><p>The graph rises, so the velocity is positive. Its gradient falls to 0 at the right, so the velocity decreases: the speed gets smaller and smaller.</p></div>
+    </div>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">The graph shows the position of a particle against time. Find the total distance it travels in the 6 seconds, in metres. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-two-turns}</figure>
+      <ol class="ladder"><li>The graph is the position, not the distance, so work out each section separately.</li><li>The length of a section is the size of the change in position.</li></ol>
+        <ul class="wrong">
+          <li data-if="-3;3">That is the size of the displacement, {m:2-5}. The distance adds up the lengths of the two sections.</li>
+        </ul>
+      <div class="solution"><p>First section: from 5 to 14 is {m:14-5=9} metres. Second section: from 14 to 2 is {m:14-2=12} metres. Total {m:9+12=21} metres.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Velocity&ndash;time graphs: the gradient is the acceleration and the area is the displacement</h2>
+    <p><b>An example first.</b> A car moves at a steady 6 metres per second for 5 seconds. It travels {m:6*5=30} metres. On the velocity&ndash;time graph, the graph is a level line 6 high and 5 wide. The region under it is a rectangle of height 6 and width 5. Its area is also {m:6*5=30}.</p>
+    <figure class="figure-lg">{fig:kinematics-graphs-area-rectangle}<figcaption>The hatched rectangle is 6 high and 5 wide.</figcaption></figure>
+    <p>Now let the velocity rise steadily from 0 to 10 metres per second in 4 seconds. The velocity changes by the same amount each second, so the average velocity is halfway between 0 and 10, which is 5. The displacement is {m:5*4=20} metres. The region under the graph is a triangle with base 4 and height 10, and its area is {m:frac(1, 2)*4*10=20}. The same again.</p>
+    <figure class="figure-lg">{fig:kinematics-graphs-area-triangle}<figcaption>The hatched triangle has base 4 and height 10.</figcaption></figure>
+    <p>If the velocity rises steadily from 4 to 10 metres per second in 6 seconds, the average velocity is halfway between: {m:frac(4+10, 2)=7}. The displacement is {m:7*6=42} metres. The region is a trapezium, a shape with two parallel sides (here 4 and 10) and a width (6). Its area is the average of the parallel sides times the width: {m:frac(1, 2)*(4+10)*6=42}.</p>
+    <figure class="figure-lg">{fig:kinematics-graphs-area-trapezium}<figcaption>The hatched trapezium has parallel sides 4 and 10, and width 6.</figcaption></figure>
+    <p><b>Why the area gives the displacement.</b> For a short time the velocity hardly changes, so the displacement in that time is the velocity times the time, which is the area of a thin rectangle under the graph. Adding all the thin rectangles gives the area under the graph. When the graph is made of straight lines, the area is exact, because the shapes are rectangles, triangles and trapezia.</p>
+    <div class="key">
+      <p><b>Key idea:</b> on a velocity&ndash;time graph,</p>
+      <ul class="tick">
+        <li>the gradient is the acceleration: a straight section is a constant acceleration, and a level section has acceleration 0;</li>
+        <li>the area between the graph and the time axis is the displacement. Area above the axis is positive displacement. Area below the axis is negative displacement;</li>
+        <li>the distance travelled is the total of all the areas, each counted as a positive amount;</li>
+        <li>where the graph crosses the time axis, the velocity is 0 and the particle changes direction.</li>
+      </ul>
+    </div>
+    <p>The gradient is the acceleration because the gradient is {m:frac(Delta v, Delta t)}, the change in velocity divided by the change in time, and that is the definition of acceleration from lesson 2.</p>
+    <div class="worked">
+      <h3>Worked example: acceleration and distance</h3>
+      <p>A train&rsquo;s velocity&ndash;time graph is shown. Find its acceleration in the first 6 seconds, its acceleration in the last 4 seconds, and the total distance it travels.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-train-journey}<figcaption>The train speeds up, runs at a steady velocity, then slows to rest.</figcaption></figure>
+      <ol class="steps"><li>First 6 seconds: the velocity goes from 0 to 12. The acceleration is {m:frac(12-0, 6)=2} metres per second squared.</li><li>Last 4 seconds, from 14 to 18 seconds: the velocity goes from 12 to 0. The acceleration is {m:frac(0-12, 18-14)=-3} metres per second squared, so it is slowing down.</li><li>Distance, split into three pieces. First triangle: {m:frac(1, 2)*6*12=36}. Rectangle, with width {m:14-6=8}: {m:8*12=96}. Last triangle: {m:frac(1, 2)*4*12=24}.</li><li>Total: {m:36+96+24=156}.</li></ol>
+      <p>The train travels 156 metres. Check with the whole shape as a trapezium, with parallel sides 18 and 8 and height 12: {m:frac(1, 2)*(18+8)*12=156}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: turning round</h3>
+      <p>A particle&rsquo;s velocity&ndash;time graph is shown. Find the time at which it is momentarily at rest, its displacement from time 0 to time 10 seconds, and the distance travelled.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-turning-round}<figcaption>The velocity starts positive, falls through 0 to a negative value, then stays steady.</figcaption></figure>
+      <ol class="steps"><li>The first section falls from 8 to &minus;4 in 6 seconds, which is {m:frac(-4-8, 6)=-2} each second. From 8 it takes {m:frac(8, 2)=4} seconds to reach 0. So it is at rest at 4 seconds.</li><li>From 0 to 4 seconds the graph is above the axis. It is a triangle: {m:frac(1, 2)*4*8=16}. This is a displacement of +16.</li><li>From 4 to 6 seconds it is below the axis, a triangle: {m:frac(1, 2)*2*4=4}. From 6 to 10 seconds it is a rectangle: {m:4*4=16}. Together {m:4+16=20} below the axis, which is a displacement of &minus;20.</li><li>Displacement: {m:16-20=-4}. Distance: add the sizes, {m:16+20=36}.</li></ol>
+      <p>The particle is at rest at 4 seconds. It ends 4 metres on the negative side of where it started, having travelled 36 metres. The displacement is smaller than the distance, because part of the motion was in the negative direction.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle&rsquo;s velocity rises steadily from 0 to 9 metres per second in 3 seconds. It then stays at 9 metres per second for 5 seconds, and then falls steadily to 0 in 4 seconds. Find the distance it travels.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-three-pieces-faded}<figcaption>The velocity rises, runs level, then falls to 0.</figcaption></figure>
+      <ol class="steps"><li>First triangle, base 3 and height 9: {m:frac(1, 2)*3*9=}<span class="blank" data-answers="13.5">___</span>.</li><li>Rectangle, width 5 and height 9: {m:5*9=}<span class="blank" data-answers="45">___</span>.</li><li>Last triangle, base 4 and height 9: {m:frac(1, 2)*4*9=}<span class="blank" data-answers="18">___</span>.</li><li>Add the three areas to get the distance, in metres: <span class="blank" data-answers="76.5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The pieces are 13.5, 45 and 18, and {m:13.5+45+18=76.5}. Check by trapezium: parallel sides 12 and 5, height 9, area {m:frac(1, 2)*(12+5)*9=76.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: velocity&ndash;time graphs</h2>
+    <div class="q" data-answers="-3.5" data-mode="value">
+      <p class="qtext">The graph shows the velocity of a particle. Find its acceleration during the last 4 seconds, from 14 seconds to 18 seconds, in metres per second squared. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-last-section}</figure>
+      <ol class="ladder"><li>Acceleration is the gradient of that section.</li><li>The velocity falls, so the gradient is negative. Read the velocity at 14 seconds and at 18 seconds.</li></ol>
+        <ul class="wrong">
+          <li data-if="3.5">The velocity is decreasing, so the gradient and the acceleration are negative.</li>
+          <li data-if="-14">That is the change in velocity. Divide by the 4 seconds to get the acceleration.</li>
+        </ul>
+      <div class="solution"><p>The velocity goes from 20 to 6. Acceleration {m:frac(6-20, 18-14)=frac(-14, 4)=-3.5} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="80" data-mode="value">
+      <p class="qtext">The velocity of a particle rises steadily from 3 metres per second to 13 metres per second in 10 seconds. Find the distance it travels in these 10 seconds, in metres. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-steady-rise}</figure>
+      <ol class="ladder"><li>The distance is the area under the graph. The shape is a trapezium.</li><li>The area of a trapezium is half of the sum of the parallel sides, times the width.</li></ol>
+        <ul class="wrong">
+          <li data-if="130">You used the final velocity, 13, for all 10 seconds. The velocity was smaller than that for most of the time.</li>
+          <li data-if="65">That treats the shape as a triangle from 0. The graph starts at 3, so the shape is a trapezium.</li>
+        </ul>
+      <div class="solution"><p>Area {m:frac(1, 2)*(3+13)*10=80}. The particle travels 80 metres.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The graph shows the velocity of a particle for 9 seconds. Find its displacement over the 9 seconds, in metres. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-below-the-axis}</figure>
+      <ol class="ladder"><li>One area is above the time axis and one is below it. Find each.</li><li>An area below the axis is a negative displacement.</li></ol>
+        <ul class="wrong">
+          <li data-if="54">You added both areas. The area below the time axis is a negative displacement, so you subtract it.</li>
+        </ul>
+      <div class="solution"><p>Above the axis, from 0 to 5 seconds: {m:frac(1, 2)*5*12=30}. Below the axis, from 5 to 9 seconds: {m:frac(1, 2)*4*12=24}, a displacement of &minus;24. Displacement {m:30-24=6} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A velocity&ndash;time graph is a level straight line above the time axis. What does it show?</p>
+      <ul class="options">
+        <li data-correct>The particle moves with a constant velocity, so its acceleration is zero</li>
+        <li data-why="A particle at rest has velocity 0, so its graph lies on the time axis, not above it.">The particle is at rest</li>
+        <li data-why="The acceleration is the gradient. A level line has gradient 0, so the acceleration is 0.">The particle has a constant acceleration that is not zero</li>
+      </ul>
+      <ol class="ladder"><li>What is the height of a velocity&ndash;time graph?</li><li>What is its gradient?</li></ol>
+      <div class="solution"><p>The height is the velocity, and it does not change, so the velocity is constant. The gradient is 0, so the acceleration is 0.</p></div>
+    </div>
+    <div class="q" data-answers="144" data-mode="value">
+      <p class="qtext">The graph shows the velocity of a particle over 12 seconds. Find the distance it travels, in metres. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-distance-travelled}</figure>
+      <ol class="ladder"><li>Split the area into two triangles and a rectangle, or use one trapezium.</li><li>Read the times where the graph changes direction.</li></ol>
+        <ul class="wrong">
+          <li data-if="192">That is {m:12*16}, which treats the velocity as 16 for all 12 seconds. The velocity is smaller than 16 at the start and the end.</li>
+          <li data-if="96">That is {m:frac(1, 2)*12*16}, a triangle. The graph has a level section, so the shape is a trapezium.</li>
+        </ul>
+      <div class="solution"><p>First triangle {m:frac(1, 2)*4*16=32}. Rectangle {m:6*16=96}. Last triangle {m:frac(1, 2)*2*16=16}. Total {m:32+96+16=144} metres.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The graph shows the velocity of a particle. At what time is the particle momentarily at rest? Give your answer in seconds. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-velocity-zero}</figure>
+      <ol class="ladder"><li>At rest means the velocity is 0, where the graph crosses the time axis.</li><li>Find how much the velocity drops each second.</li></ol>
+        <ul class="wrong">
+          <li data-if="12">That is where the graph ends. The velocity is &minus;8 there. It is 0 earlier, where the line crosses the time axis.</li>
+        </ul>
+      <div class="solution"><p>The line goes from 16 to &minus;8 in 12 seconds, so it falls {m:frac(16-(-8), 12)=2} each second. It reaches 0 after {m:frac(16, 2)=8} seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which quantity is given by the gradient of a velocity&ndash;time graph?</p>
+      <ul class="options">
+        <li data-correct>Acceleration</li>
+        <li data-why="Displacement is the area between the graph and the time axis, not the gradient.">Displacement</li>
+        <li data-why="Velocity is the height of the graph at that time, not its gradient.">Velocity</li>
+      </ul>
+      <ol class="ladder"><li>Gradient is the change in the vertical quantity divided by the change in time.</li><li>What is velocity divided by time?</li></ol>
+      <div class="solution"><p>The gradient is {m:frac(Delta v, Delta t)}, the change in velocity divided by the time, and that is the acceleration.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Putting the graphs side by side, and drawing them from a story</h2>
+    <p><b>An example first.</b> A tram starts from rest and speeds up steadily for 6 seconds, until its velocity is 9 metres per second. It then runs at 9 metres per second for 10 seconds, and brakes steadily to rest in 4 seconds. The velocity&ndash;time graph is made of three straight lines.</p>
+    <figure class="figure-lg">{fig:kinematics-graphs-tram-velocity}<figcaption>The tram&rsquo;s velocity against time. The area under the graph is its displacement.</figcaption></figure>
+    <p>The distance is the area: {m:frac(1, 2)*6*9=27}, then {m:10*9=90}, then {m:frac(1, 2)*4*9=18}. The total is 135 metres, in a time of {m:6+10+4=20} seconds. The average speed is {m:frac(135, 20)=6.75} metres per second.</p>
+    <p>Now draw the displacement against time for the same tram. In the first 6 seconds the velocity rises steadily, so the gradient of the displacement graph rises steadily: a curve that gets steeper. In the middle the velocity is constant, so the displacement graph is a straight line. In the last 4 seconds the velocity falls to 0, so the curve flattens and ends level.</p>
+    <figure class="figure-lg">{fig:kinematics-graphs-tram-displacement}<figcaption>The same tram: displacement against time. Its height at 6 seconds is the area under the first triangle above.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the two graphs tell one story.</p>
+      <ul class="tick">
+        <li>A straight section of the velocity graph, with constant acceleration, gives a curved section of the displacement graph.</li>
+        <li>A level section of the velocity graph, with constant velocity, gives a straight sloping section of the displacement graph.</li>
+        <li>A velocity of 0 gives a level section of the displacement graph.</li>
+        <li>Where the velocity crosses the time axis, the displacement graph turns round, at a peak or a trough.</li>
+      </ul>
+    </div>
+    <p><b>To draw a velocity&ndash;time graph from a story:</b> find the time at which each stage ends, find the velocity at those times, mark those points, and join them with straight lines. &ldquo;Steadily&rdquo; or &ldquo;uniformly&rdquo; tells you to draw a straight line. Label both axes with their units.</p>
+    <div class="worked">
+      <h3>Worked example: drawing a velocity&ndash;time graph from words</h3>
+      <p>A cyclist starts from rest and speeds up steadily to 8 metres per second in 4 seconds. She then rides at 8 metres per second for 6 seconds and brakes steadily to rest in 2 seconds. Describe the graph, and find the distance she rides.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-cyclist-journey}<figcaption>The cyclist&rsquo;s velocity against time.</figcaption></figure>
+      <ol class="steps"><li>The stages end at {m:4}, then {m:4+6=10}, then {m:10+2=12} seconds.</li><li>The velocity at those times is 8, 8 and 0, and it starts at 0. The points are {m:(0, 0)}, {m:(4, 8)}, {m:(10, 8)} and {m:(12, 0)}.</li><li>Join the points with straight lines, because each change is steady.</li><li>Distance, from the areas: {m:frac(1, 2)*4*8=16}, then {m:6*8=48}, then {m:frac(1, 2)*2*8=8}. The total is {m:16+48+8=72}.</li></ol>
+      <p>The cyclist rides 72 metres.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: describing a displacement&ndash;time graph in words</h3>
+      <p>The graph shows the displacement of a cyclist from {m:O}. Describe her motion and find her velocity in each part, and her average speed over the 16 seconds.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-describe-in-words}<figcaption>The cyclist&rsquo;s displacement from {m:O} against time.</figcaption></figure>
+      <ol class="steps"><li>From 0 to 4 seconds the graph rises 24 metres in 4 seconds. Her velocity is {m:frac(24, 4)=6}.</li><li>From 4 to 10 seconds the graph is level. Her velocity is 0: she has stopped, 24 metres from {m:O}.</li><li>From 10 to 16 seconds the graph falls 24 metres in 6 seconds. Her velocity is {m:frac(-24, 6)=-4}.</li><li>Distance: 24 out and 24 back, {m:24+24=48} metres. Average speed {m:frac(48, 16)=3}.</li></ol>
+      <p>She rides away at 6 metres per second, stops for 6 seconds, then rides back to {m:O} at 4 metres per second. Her average speed is 3 metres per second, though her average velocity is 0, because she ends where she started.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The velocity of a particle falls steadily from 6 metres per second to &minus;2 metres per second in 4 seconds. It then stays at &minus;2 metres per second for 3 seconds. Find its displacement over the 7 seconds.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-turning-faded}<figcaption>The velocity starts positive, crosses the time axis, then stays steady below it.</figcaption></figure>
+      <ol class="steps"><li>The velocity falls 8 in 4 seconds, which is 2 each second. It reaches 0 after {m:frac(6, 2)=}<span class="blank" data-answers="3">___</span> seconds.</li><li>Area above the axis, a triangle with base 3 and height 6: {m:frac(1, 2)*3*6=}<span class="blank" data-answers="9">___</span>.</li><li>Area below the axis. A triangle with base 1 and height 2 has area 1. A rectangle with width 3 and height 2 has area 6. The total, counted as a positive number, is <span class="blank" data-answers="7">___</span>.</li><li>Displacement: above minus below, {m:9-7=}<span class="blank" data-answers="2">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The particle moves 9 metres in the positive direction and then 7 metres in the negative direction, so it ends 2 metres on the positive side of its start. The distance it travels is {m:9+7=16} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: graphs side by side</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The velocity&ndash;time graph of a particle is a straight line that slopes up from the origin. What does its displacement&ndash;time graph look like?</p>
+      <ul class="options">
+        <li data-correct>A curve that gets steeper</li>
+        <li data-why="A straight displacement&ndash;time graph means a constant velocity. Here the velocity is increasing, so the gradient keeps increasing.">A straight line that slopes up</li>
+        <li data-why="A curve that gets flatter means the velocity is decreasing. Here the velocity is increasing.">A curve that gets flatter</li>
+      </ul>
+      <ol class="ladder"><li>The gradient of the displacement graph is the velocity.</li><li>Is the velocity getting bigger or smaller?</li></ol>
+      <div class="solution"><p>The velocity increases steadily, so the gradient of the displacement graph increases: the graph is a curve that gets steeper.</p></div>
+    </div>
+    <div class="q" data-answers="8.25" data-mode="value">
+      <p class="qtext">A particle starts from rest. Its velocity rises steadily for 5 seconds to 12 metres per second, then stays at 12 metres per second for 3 seconds. Find its average speed over the 8 seconds, in metres per second. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-speed-then-steady}</figure>
+      <ol class="ladder"><li>Average speed is the total distance divided by the total time.</li><li>The distance is the area under the graph: a triangle and a rectangle.</li></ol>
+        <ul class="wrong">
+          <li data-if="6">That is half of 12, the average velocity during the first 5 seconds only. Use the total distance and the total time.</li>
+        </ul>
+      <div class="solution"><p>Distance {m:frac(1, 2)*5*12+3*12=30+36=66}. Average speed {m:frac(66, 8)=8.25} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">The velocity of a particle falls steadily from 10 metres per second to &minus;10 metres per second in 8 seconds. Find its displacement over the 8 seconds, in metres. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-returns}</figure>
+      <ol class="ladder"><li>The graph crosses the time axis halfway. Find the area on each side.</li><li>The area below the axis is a negative displacement.</li></ol>
+        <ul class="wrong">
+          <li data-if="40">That is the distance, {m:20+20}. The second half is a displacement of &minus;20, so subtract it.</li>
+          <li data-if="20">That is only the part above the time axis. The part below it must be subtracted.</li>
+        </ul>
+      <div class="solution"><p>The velocity changes by {m:frac(-20, 8)=-2.5} each second, so it is 0 after 4 seconds. Above the axis: {m:frac(1, 2)*4*10=20}. Below the axis: {m:frac(1, 2)*4*10=20}, a displacement of &minus;20. Displacement {m:20-20=0}: the particle is back at its start.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">This is the displacement&ndash;time graph of a particle. Which statement describes its velocity&ndash;time graph?</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-which-velocity-graph}</figure>
+      <ul class="options">
+        <li data-correct>It is above the time axis, then on the time axis, then below it</li>
+        <li data-why="Velocity is the gradient of this graph, not its height. In the last section the graph falls, so the velocity is negative.">It is above the time axis all the way, because the displacement is never negative</li>
+        <li data-why="That is the displacement graph itself. The velocity graph shows the gradient at each time: positive, then 0, then negative.">It has the same shape as this graph: rising, level, then falling</li>
+      </ul>
+      <ol class="ladder"><li>Find the sign of the gradient in each of the three sections.</li><li>A level section has gradient 0.</li></ol>
+      <div class="solution"><p>The first section slopes up (velocity positive), the second is level (velocity 0) and the third slopes down (velocity negative).</p></div>
+    </div>
+    <div class="q" data-answers="3.6" data-mode="value">
+      <p class="qtext">The graph shows the displacement of a particle from {m:O} over 10 seconds. Find the average speed of the particle, in metres per second. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-average-speed}</figure>
+      <ol class="ladder"><li>Average speed is the total distance travelled divided by the time taken.</li><li>The graph turns round once. Find the length of each section.</li></ol>
+        <ul class="wrong">
+          <li data-if="0.4">That is the average velocity, from the displacement. Average speed uses the total distance travelled.</li>
+        </ul>
+      <div class="solution"><p>First section: from &minus;8 to 12 is {m:12-(-8)=20} metres. Second: from 12 to &minus;4 is {m:12-(-4)=16} metres. Distance {m:20+16=36}. Average speed {m:frac(36, 10)=3.6} metres per second.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a total back to a velocity or a time</h2>
+    <p>So far you have used the graph to find a distance, an acceleration or a velocity. Now turn it round: you are given the total, and you find the velocity or the time that produced it.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the graph to a total: read the heights and widths, and add up the areas. A particle that moves at 4 metres per second for 3 seconds, then at 2 metres per second for 5 seconds, goes {m:4*3+2*5=22} metres.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a total back to an unknown height or width: write the area in terms of the unknown, put it equal to the total, and solve the equation. The unknown may be a velocity or a time.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a velocity from a distance</h3>
+      <p>A car starts from rest and speeds up steadily to a velocity {m:V} metres per second in 5 seconds. It then keeps that velocity for another 10 seconds. The total distance it travels is 150 metres. Find {m:V}.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-flip-find-v}<figcaption>The car&rsquo;s velocity against time, with the velocity {m:V} marked where the graph first levels off.</figcaption></figure>
+      <ol class="steps"><li>The area is a triangle (base 5, height {m:V}) and a rectangle (width 10, height {m:V}).</li><li>Triangle: {m:frac(1, 2)*5*V=2.5V}. Rectangle: {m:10*V}.</li><li>Total area: {m:2.5V+10V=12.5V}. This is the distance, so {m:12.5V=150}.</li><li>Divide both sides by 12.5: {m:V=frac(150, 12.5)=12}.</li></ol>
+      <p>So {m:V=12}: the car reaches 12 metres per second. Check: {m:frac(1, 2)*5*12=30}, {m:10*12=120}, and {m:30+120=150}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a time and an acceleration from a distance</h3>
+      <p>A car brakes steadily from 20 metres per second to rest, and travels 50 metres while doing so. Find how long it takes to stop, and its acceleration.</p>
+      <figure class="figure-lg">{fig:kinematics-graphs-flip-braking}<figcaption>The car&rsquo;s velocity against time. The time at which the line reaches the time axis is what we want.</figcaption></figure>
+      <ol class="steps"><li>Let the time to stop be {m:T} seconds. The area is a triangle with base {m:T} and height 20: {m:frac(1, 2)*T*20=10T}.</li><li>The distance is 50, so {m:10T=50} and {m:T=5}.</li><li>Acceleration: the velocity goes from 20 to 0 in 5 seconds, so {m:a=frac(0-20, 5)=-4}.</li></ol>
+      <p>The car takes 5 seconds to stop, and its acceleration is &minus;4 metres per second squared.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A cyclist starts from rest and speeds up steadily to a velocity {m:W} metres per second in 4 seconds. She then keeps that velocity for another 6 seconds. The total distance she travels is 80 metres. Find {m:W}.</p>
+      
+      <ol class="steps"><li>The triangle has area {m:frac(1, 2)*4*W=2W}. The rectangle has width 6 and height {m:W}, so its area is {m:6W}. Together the area is <span class="blank" data-answers="8">___</span> lots of {m:W}.</li><li>The area is the distance, so {m:8W=80} and {m:W=}<span class="blank" data-answers="10">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The triangle has area {m:2W} and the rectangle has area {m:6W}, so the total is {m:8W=80} and {m:W=10}. Check: {m:2*10+6*10=80}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A motorcycle starts from rest and speeds up steadily to a velocity of {m:V} metres per second in 6 seconds. It then keeps that velocity for 4 more seconds. The total distance it travels is 63 metres. Find {m:V}. Type the number only.</p>
+      <ol class="ladder"><li>Write the area in terms of {m:V}: a triangle and a rectangle.</li><li>Triangle {m:frac(1, 2)*6*V}. Rectangle {m:4*V}. Their total is 63.</li></ol>
+        <ul class="wrong">
+          <li data-if="6.3">You left out the half in the area of the triangle. It is {m:frac(1, 2)*6*V}, not {m:6V}.</li>
+          <li data-if="63">That is the distance. Write the area in terms of {m:V} and solve for {m:V}.</li>
+        </ul>
+      <div class="solution"><p>{m:frac(1, 2)*6*V+4V=3V+4V=7V}. So {m:7V=63} and {m:V=9}.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A train brakes steadily from 30 metres per second to rest, and travels 225 metres while doing so. How many seconds does it take to stop? Type the number only.</p>
+      <ol class="ladder"><li>The distance is the area of a triangle with height 30 and base equal to the time.</li><li>Let the time be {m:T}. Then {m:frac(1, 2)*T*30=225}.</li></ol>
+        <ul class="wrong">
+          <li data-if="7.5">You divided 225 by 30. The area of the triangle is half of base times height, {m:frac(1, 2)*T*30=15T}, so divide 225 by 15.</li>
+          <li data-if="-2">That is the acceleration. The question asks for the time.</li>
+        </ul>
+      <div class="solution"><p>{m:frac(1, 2)*T*30=15T}. So {m:15T=225} and {m:T=frac(225, 15)=15} seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">This is the velocity&ndash;time graph of a particle. Which story fits it?</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-flip-which-story}</figure>
+      <ul class="options">
+        <li data-correct>It starts from rest, speeds up steadily, runs at a steady velocity, then slows steadily to rest</li>
+        <li data-why="That is how you would read a displacement&ndash;time graph. On this graph the height is the velocity, not the displacement.">It moves away from {m:O} at a steady velocity, rests, then comes back to {m:O}</li>
+        <li data-why="The graph ends on the time axis, where the velocity is 0, so the particle comes to rest.">It speeds up, then runs at a steady velocity, and never comes to rest</li>
+      </ul>
+      <ol class="ladder"><li>The height of this graph is the velocity.</li><li>What happens to the velocity at the start, in the middle and at the end?</li></ol>
+      <div class="solution"><p>The velocity rises from 0 (speeding up), stays level (steady velocity), then falls back to 0 (slowing to rest).</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A lift starts from rest and accelerates at 1.5 metres per second squared for 4 seconds. It then rises at a constant velocity until it has risen 66 metres in total. For how many seconds does it rise at the constant velocity? Type the number only.</p>
+      <ol class="ladder"><li>First find the velocity after 4 seconds: it gains 1.5 each second.</li><li>Area for the first 4 seconds is a triangle. The rest of the 66 metres is a rectangle.</li></ol>
+        <ul class="wrong">
+          <li data-if="6">That is the velocity after 4 seconds, not a time. Use it as the height of the rectangle.</li>
+          <li data-if="16.5">You divided 66 by 4. The first 12 metres are covered while speeding up, so take them off before dividing by the velocity.</li>
+        </ul>
+      <div class="solution"><p>Velocity after 4 seconds {m:1.5*4=6}. Distance while speeding up {m:frac(1, 2)*4*6=12}. Distance at constant velocity {m:66-12=54}. Time {m:frac(54, 6)=9} seconds.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle moves in the positive direction at 4 metres per second for 6 seconds. It then moves in the negative direction at a steady speed for 3 seconds. It finishes 9 metres on the positive side of its starting point. Find its speed in the second part, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>The first part gives a displacement of {m:4*6=24} metres. The second part gives a negative displacement.</li><li>The two displacements add to 9, so the second part is {m:9-24}.</li></ol>
+        <ul class="wrong">
+          <li data-if="15">That is the distance in the second part. Divide by the 3 seconds to get the speed.</li>
+        </ul>
+      <div class="solution"><p>The second part has displacement {m:9-24=-15}, so it moves 15 metres in 3 seconds. Its speed is {m:frac(15, 3)=5} metres per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every graph on this page is a model of real motion. A model leaves things out, and it is only as good as what it leaves out. These are the assumptions made here, and what changes when they fail.</p>
+    <ul class="tick">
+      <li><b>The object is a particle.</b> A particle is an object that we treat as a single point, so it has a position but no size, shape or spin. This is a fair model for a car on a long journey, because the length of the car is tiny compared with the road. It is a poor model for a car manoeuvring into a narrow parking space, where the size of the car matters.</li>
+      <li><b>The motion is along a straight line.</b> The graphs describe movement along one line, with positive in one direction. A car going round a bend is not moving along a straight line, and these graphs do not describe it directly.</li>
+      <li><b>The graph is made of straight sections.</b> A straight section on a velocity&ndash;time graph means the velocity changes by the same amount every second. Real motion is smoother. A real car does not change from accelerating to cruising in an instant, so the sharp corners on a graph are an idealisation. They make the sums exact, and they are a good model when the real change takes much less time than the sections on either side.</li>
+      <li><b>Nothing else gets in the way.</b> A level velocity section assumes the velocity stays constant, as if friction and air resistance exactly balanced the engine. In real life the velocity wobbles. If the wobbles matter, you need more than straight lines.</li>
+    </ul>
+    <p>Models for strings, pulleys and surfaces, with words such as &ldquo;light&rdquo;, &ldquo;inextensible&rdquo;, &ldquo;smooth&rdquo; and &ldquo;rough&rdquo;, are not needed here. They appear when forces arrive.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> &ldquo;The displacement&ndash;time graph is a level line at 12 metres, so the particle is moving at 12 metres per second.&rdquo; What went wrong?</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-spot-level-line}</figure>
+      <ul class="options">
+        <li data-correct>A level line has gradient 0, so the velocity is 0: the particle is at rest, 12 metres from {m:O}</li>
+        <li data-why="The height of a displacement&ndash;time graph is the displacement. It is the gradient that gives the velocity.">Nothing: the height of the line is the velocity</li>
+        <li data-why="The line does not slope, so the velocity is not 12 in either direction.">The velocity is 12 metres per second, but in the negative direction</li>
+      </ul>
+      <ol class="ladder"><li>What does the vertical axis of this graph measure?</li><li>Which feature of the graph gives the velocity?</li></ol>
+      <div class="solution"><p>The velocity is the gradient. The line is level, so the gradient is 0 and the particle is at rest, 12 metres from {m:O} on the positive side.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;To find the distance a particle travels between 2 and 6 seconds, I find the area under its displacement&ndash;time graph.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The area under a velocity&ndash;time graph gives the displacement. The area under a displacement&ndash;time graph does not give the distance</li>
+        <li data-why="The gradient of a displacement&ndash;time graph gives the velocity, not the distance.">She should use the gradient of the graph, not the area</li>
+        <li data-why="The start time is not the problem. An area under a displacement&ndash;time graph has no meaning in this topic, however you choose the times.">She should take the area from 0 to 6 seconds, not from 2 to 6 seconds</li>
+      </ul>
+      <ol class="ladder"><li>What does the vertical axis measure?</li><li>Height times width: which quantity times which quantity?</li></ol>
+      <div class="solution"><p>On a displacement&ndash;time graph, height times width is metres times seconds, which is not a distance. On a velocity&ndash;time graph, metres per second times seconds is metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;The velocity&ndash;time graph slopes downwards from 3 seconds to 7 seconds, so the particle is moving backwards.&rdquo; What went wrong?</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-spot-sloping-down}</figure>
+      <ul class="options">
+        <li data-correct>The graph stays above the time axis, so the velocity is still positive: the particle is slowing down, not going backwards</li>
+        <li data-why="It has not stopped. The graph is still above the time axis, so the velocity is still positive.">The graph slopes down, so the particle is slowing down, and it has stopped</li>
+        <li data-why="A graph sloping down means the acceleration is negative. Moving backwards means the velocity is negative, which is when the graph is below the time axis.">Nothing: a graph that slopes down always means the particle is moving backwards</li>
+      </ul>
+      <ol class="ladder"><li>Backwards means a negative velocity. Where is the graph, compared with the time axis?</li><li>A downward slope tells you about acceleration.</li></ol>
+      <div class="solution"><p>The slope is negative, so the acceleration is negative. The graph is above the axis, so the velocity is positive. A positive velocity with a negative acceleration means slowing down.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="9.2" data-mode="value">
+      <p class="qtext">The graph shows the velocity of a particle for 10 seconds. Find its average speed over the 10 seconds, in metres per second. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-mixed-average}</figure>
+      <ol class="ladder"><li>Average speed is the total distance divided by the total time.</li><li>Split the area into a rectangle, a trapezium and a rectangle.</li></ol>
+        <ul class="wrong">
+          <li data-if="92">That is the total distance. Divide by the 10 seconds.</li>
+        </ul>
+      <div class="solution"><p>Distance: {m:6*4=24}, then {m:frac(1, 2)*(6+14)*4=40}, then {m:14*2=28}. Total {m:24+40+28=92}. Average speed {m:frac(92, 10)=9.2} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The graph shows the displacement of a particle from {m:O}. Find the speed of the particle in the last 2 seconds, in metres per second. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-mixed-last-two-seconds}</figure>
+      <ol class="ladder"><li>The velocity is the gradient of the last section.</li><li>Speed is the size of the velocity.</li></ol>
+        <ul class="wrong">
+          <li data-if="-6">That is the velocity. Speed is its size, so it is never negative.</li>
+        </ul>
+      <div class="solution"><p>The last section goes from {m:(8, 8)} to {m:(10, -4)}. Gradient {m:frac(-4-8, 10-8)=frac(-12, 2)=-6}. The speed is 6 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A car travelling at 28 metres per second brakes steadily and comes to rest after 7 seconds. Find the size of its deceleration, in metres per second squared. Type the number only.</p>
+      <ol class="ladder"><li>The velocity falls from 28 to 0.</li><li>The size of a deceleration is positive. Divide the loss in velocity by the time.</li></ol>
+        <ul class="wrong">
+          <li data-if="-4">The acceleration is &minus;4, but the question asks for the size of the deceleration, which is a positive number.</li>
+          <li data-if="196">You multiplied 28 by 7. Divide the change in velocity by the time.</li>
+        </ul>
+      <div class="solution"><p>Acceleration {m:frac(0-28, 7)=-4}. The size of the deceleration is 4 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">The graph shows the velocity of a particle for 5 seconds. Find its displacement over the 5 seconds, in metres. Type the number only.</p>
+      <figure class="qfig-lg">{fig:kinematics-graphs-mixed-turn}</figure>
+      <ol class="ladder"><li>The graph crosses the time axis. Find the area on each side.</li><li>The area below the time axis counts as negative.</li></ol>
+        <ul class="wrong">
+          <li data-if="13">That is the distance, {m:9+4}. For the displacement, the area below the axis is negative.</li>
+          <li data-if="5">The particle starts by moving in the negative direction and covers more distance there, so the displacement is negative.</li>
+        </ul>
+      <div class="solution"><p>Below the axis, from 0 to 3 seconds: {m:frac(1, 2)*3*6=9}, a displacement of &minus;9. Above it, from 3 to 5 seconds: {m:frac(1, 2)*2*4=4}. Displacement {m:4-9=-5} metres.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A particle is at position &minus;4 metres and moves with a constant velocity of 2 metres per second. Find its position after 5 seconds, in metres. Type the number only.</p>
+      <ol class="ladder"><li>Find its displacement in the 5 seconds: velocity times time.</li><li>New position is the old position plus the displacement.</li></ol>
+        <ul class="wrong">
+          <li data-if="10">That is the displacement in 5 seconds. The particle did not start at {m:O}, so add it to the starting position.</li>
+          <li data-if="-14">You subtracted the displacement. The velocity is positive, so the position increases.</li>
+        </ul>
+      <div class="solution"><p>Displacement {m:2*5=10}. Position {m:-4+10=6} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The velocity of a particle is &minus;3 metres per second. Which statement is right?</p>
+      <ul class="options">
+        <li data-correct>It is moving in the negative direction, with a speed of 3 metres per second</li>
+        <li data-why="A speed is never negative. The sign of the velocity gives the direction.">It is moving in the negative direction, with a speed of &minus;3 metres per second</li>
+        <li data-why="A particle at rest has velocity 0.">It is at rest</li>
+      </ul>
+      <ol class="ladder"><li>The sign of the velocity gives the direction.</li><li>Speed is the size of the velocity.</li></ol>
+      <div class="solution"><p>The negative sign means the negative direction. The speed is the size of the velocity: 3 metres per second.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Where a question gives no accuracy, give an exact answer.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>A train travels along a straight track between two stations. The graph shows the velocity of the train, in metres per second, against time, in seconds.</p>
+    <figure class="qfig-lg">{fig:kinematics-graphs-exam-train}</figure>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the acceleration of the train in the first 10 seconds, in metres per second squared. Type the number only.</p>
+      <ol class="ladder"><li>Acceleration is the gradient of the graph.</li><li>Read the velocity at the end of the first section.</li></ol>
+        <ul class="wrong">
+          <li data-if="20">That is the velocity after 10 seconds. Divide the change in velocity by the time.</li>
+        </ul>
+      <div class="solution">
+        <p>The velocity goes from 0 to 20 in 10 seconds, so the acceleration is {m:frac(20, 10)=2} metres per second squared.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(20, 10)}, the change in velocity divided by the time</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1100" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the total distance the train travels, in metres. Type the number only.</p>
+      <ol class="ladder"><li>The distance is the area under the graph.</li><li>Split it into a triangle, a rectangle and a triangle, or use one trapezium.</li></ol>
+        <ul class="wrong">
+          <li data-if="1400">That is {m:70*20}: the velocity 20 for the whole 70 seconds. The velocity is smaller than 20 at the start and the end.</li>
+          <li data-if="700">That treats the whole shape as one triangle. The graph has a long level section, so the shape is a trapezium.</li>
+        </ul>
+      <div class="solution">
+        <p>First triangle {m:frac(1, 2)*10*20=100}. Rectangle {m:40*20=800}. Last triangle {m:frac(1, 2)*20*20=200}. Total {m:100+800+200=1100} metres. Check by trapezium: {m:frac(1, 2)*(70+40)*20=1100}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the area under the graph, as three parts or as a trapezium</li><li><b>A1</b> for two of the three areas correct, such as 100 and 800</li><li><b>A1</b> for 1100</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="15.7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the average speed of the train for the whole journey, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Average speed is the total distance divided by the total time.</li><li>Use your answer to part (b).</li></ol>
+        <ul class="wrong">
+          <li data-if="1100">That is the distance. Divide by the time, 70 seconds.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:frac(1100, 70)} is 15.714 to 3 decimal places, which is 15.7 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1100, 70)}</li><li><b>A1</b> for 15.7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Explain why the displacement&ndash;time graph of the train for the first 10 seconds is a curve and not a straight line. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What does the gradient of a displacement&ndash;time graph give?</li><li>What is happening to the velocity during the first 10 seconds?</li></ol>
+      <div class="solution">
+        <p>The gradient of the displacement&ndash;time graph is the velocity. During the first 10 seconds the velocity is increasing, so the gradient keeps increasing, and the graph is a curve that gets steeper.</p>
+        <ul class="markscheme"><li><b>B1</b> for the gradient of a displacement&ndash;time graph is the velocity</li><li><b>B1</b> for the velocity is increasing, so the gradient increases and the graph is curved</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>A cyclist rides along a straight road. The graph shows her displacement from home, in metres, against time, in seconds. Her home is the origin {m:O} and east is the positive direction.</p>
+    <figure class="qfig-lg">{fig:kinematics-graphs-exam-cyclist}</figure>
+    <div class="q" data-answers="5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find her velocity during the first 6 seconds, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>The velocity is the gradient of this section.</li><li>Read the displacement at the end of the section.</li></ol>
+        <ul class="wrong">
+          <li data-if="30">That is her displacement at 6 seconds. Divide by the time to get the velocity.</li>
+        </ul>
+      <div class="solution">
+        <p>She goes 30 metres in 6 seconds. The velocity is {m:frac(30, 6)=5} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(30, 6)}</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="19" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] On her way back, she passes her home. Find the time at which she passes it, in seconds. Type the number only.</p>
+      <ol class="ladder"><li>Find her velocity in the last section first.</li><li>From her position at 14 seconds, how long does she need to cover the distance home?</li></ol>
+        <ul class="wrong">
+          <li data-if="20">At 20 seconds she is 6 metres past her home, on the negative side. She passed it before that.</li>
+        </ul>
+      <div class="solution">
+        <p>In the last section she goes from 30 to &minus;6 in 6 seconds: velocity {m:frac(-6-30, 6)=-6}. She needs {m:frac(30, 6)=5} seconds to cover the 30 metres home, starting at 14 seconds: {m:14+5=19} seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for her velocity in the last section is {m:-6}, or the time {m:frac(30, 6)=5} to reach home</li><li><b>A1</b> for 19</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="66" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the total distance she rides in the 20 seconds, in metres. Type the number only.</p>
+      <ol class="ladder"><li>She rides away from home, rests, then comes back. Find the length of each ride.</li><li>On the way back she goes past home.</li></ol>
+        <ul class="wrong">
+          <li data-if="-6">That is her displacement at the end. The distance adds up how far she actually rode.</li>
+          <li data-if="60">She rides 30 metres out and then 30 metres back, but she goes 6 metres past home.</li>
+        </ul>
+      <div class="solution">
+        <p>Out: 30 metres. Back: from 30 to &minus;6 is {m:30-(-6)=36} metres. Total {m:30+36=66} metres.</p>
+        <ul class="markscheme"><li><b>B1</b> for 30 for the ride out</li><li><b>B1</b> for 36 for the ride back</li><li><b>B1</b> for 66</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-0.3" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] Find her average velocity over the 20 seconds, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>Average velocity is displacement divided by time.</li><li>Her final position is her displacement from home.</li></ol>
+        <ul class="wrong">
+          <li data-if="0.3">Her final position is on the negative side of home, so her average velocity is negative.</li>
+          <li data-if="3.3">That is her average speed, {m:frac(66, 20)}. For the average velocity, use the displacement.</li>
+        </ul>
+      <div class="solution">
+        <p>{m:frac(-6, 20)=-0.3}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:-0.3}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks)</h3>
+    <p>A car starts from rest and accelerates steadily to 15 metres per second in 8 seconds. It then travels at 15 metres per second for 20 seconds. It then brakes steadily and comes to rest after a further 6 seconds.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Sketch a velocity&ndash;time graph for the whole journey. Mark the times and the velocity on your axes. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find the time at which each stage ends: 8 seconds, then 8 plus 20, then plus 6.</li><li>Steady changes are straight lines.</li></ol>
+      <div class="solution">
+        <p>The graph is a straight line from the origin to {m:(8, 15)}, then a level line to {m:(28, 15)}, then a straight line down to {m:(34, 0)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for a straight line from the origin to a velocity of 15 at 8 seconds</li><li><b>B1</b> for a level line at 15 until 28 seconds</li><li><b>B1</b> for a straight line down to the time axis at 34 seconds</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="405" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the total distance the car travels, in metres. Type the number only.</p>
+      <ol class="ladder"><li>The distance is the area under your graph.</li><li>The level section runs from 8 to 28 seconds.</li></ol>
+        <ul class="wrong">
+          <li data-if="510">That is {m:34*15}. The velocity is 15 only for the middle part of the journey.</li>
+          <li data-if="300">That is the rectangle only. Add the two triangles.</li>
+        </ul>
+      <div class="solution">
+        <p>First triangle {m:frac(1, 2)*8*15=60}. Rectangle {m:20*15=300}. Last triangle {m:frac(1, 2)*6*15=45}. Total {m:60+300+45=405} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for the area under the graph, as a trapezium or three parts</li><li><b>A1</b> for two of the three areas correct, such as 60 and 300</li><li><b>A1</b> for 405</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="11.9" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the average speed of the car for the whole journey, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Average speed is total distance divided by total time.</li><li>The total time is the sum of the three stages.</li></ol>
+        <ul class="wrong">
+          <li data-if="15">That is the speed in the middle part. The car is slower than that at the start and the end, so the average is smaller.</li>
+        </ul>
+      <div class="solution">
+        <p>Total time {m:8+20+6=34} seconds. Average speed {m:frac(405, 34)} is 11.912 to 3 decimal places, which is 11.9 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(405, 34)}</li><li><b>A1</b> for 11.9</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the gradient of a displacement&ndash;time graph is the velocity.</b> The gradient is the change in displacement divided by the change in time. That is the displacement divided by the time taken, which is the definition of average velocity. For a straight section it is the same over any stretch, so it is the velocity at every moment.</li>
+      <li><b>Why the area under a velocity&ndash;time graph is the displacement.</b> With a steady velocity, displacement is velocity times time, the area of a rectangle. When the velocity changes, cut the time into short pieces in which it hardly changes. Each piece is a thin rectangle, and the displacement is their total area.</li>
+      <li><b>Why a trapezium has area {m:frac(1, 2)*(a+b)*h}.</b> When the velocity changes steadily, the average velocity is halfway between the first and last values. Multiplying that average by the time gives the displacement.</li>
+      <li><b>Why an area below the axis is negative.</b> A negative velocity means moving in the negative direction, so its displacement is negative. Distance travelled ignores the direction, so it adds the sizes of all the areas.</li>
+      <li><b>Why average speed and average velocity differ.</b> One uses the distance and the other uses the displacement. They are equal only when the particle never turns round.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the gradient of a displacement&ndash;time graph as an acceleration. It is the velocity.</li>
+      <li>Reading the height of a velocity&ndash;time graph as a distance. It is the velocity.</li>
+      <li>Thinking a level line on a displacement&ndash;time graph means constant speed. It means rest.</li>
+      <li>Adding an area below the axis to the displacement instead of subtracting it.</li>
+      <li>Giving the displacement when the question asks for the distance, or the other way round.</li>
+      <li>Thinking a negative acceleration always means slowing down, or a negative velocity means a negative speed.</li>
+      <li>Forgetting to divide by the time when finding an average speed or an acceleration.</li>
+      <li>Treating a trapezium as a triangle, or using the final velocity for the whole time.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="kinematics-graphs">
+      <li><label><input type="checkbox"> say the difference between position, displacement and distance travelled, and find each</label></li>
+      <li><label><input type="checkbox"> find average speed and average velocity, and explain why they can differ</label></li>
+      <li><label><input type="checkbox"> find an acceleration from a change in velocity, and say whether the speed is rising or falling</label></li>
+      <li><label><input type="checkbox"> read a velocity from the gradient of a displacement&ndash;time graph</label></li>
+      <li><label><input type="checkbox"> read an acceleration from a velocity&ndash;time graph, and a displacement from its area</label></li>
+      <li><label><input type="checkbox"> find a distance from a velocity&ndash;time graph, including when it crosses the time axis</label></li>
+      <li><label><input type="checkbox"> draw a velocity&ndash;time graph from a story, and describe a graph in words</label></li>
+      <li><label><input type="checkbox"> find an unknown velocity or time from a given distance</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
