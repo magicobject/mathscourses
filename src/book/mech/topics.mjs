@@ -42,7 +42,7 @@ export const TOPICS = [
   t('forces-equilibrium', 'Forces and equilibrium', 'me-forces', 1, ['units-modelling', 'al:vectors-2d'], 'Drawing the forces on a body, and finding the force that keeps it still'),
   t('newton-second', 'Newton’s second law', 'me-forces', 1, ['forces-equilibrium', 'suvat'], 'Finding the acceleration from the forces, and the forces from the acceleration'),
   t('connected-particles', 'Connected particles and pulleys', 'me-forces', 1, ['newton-second', 'gcse:simultaneous-equations'], 'Treating joined particles as one system, or as separate particles'),
-  t('resolving-forces', 'Resolving forces', 'me-statics', 2, ['forces-equilibrium', 'gcse:trigonometry', 'al:vectors-2d'], 'Splitting a force into two directions, and combining forces into one'),
+  t('resolving-forces', 'Resolving forces', 'me-statics', 2, ['forces-equilibrium', 'gcse:trigonometry', 'gcse:simultaneous-equations', 'al:vectors-2d'], 'Splitting a force into two directions, and combining forces into one'),
   t('inclined-planes', 'Smooth inclined planes', 'me-statics', 2, ['resolving-forces', 'newton-second'], 'Choosing directions along and across a slope, and finding what holds a body on it'),
   t('friction', 'Friction', 'me-statics', 2, ['inclined-planes'], 'Saying how large friction can be, and whether a body will slip'),
   t('connected-resolved', 'Connected particles on slopes and rough surfaces', 'me-forces', 2, ['connected-particles', 'friction'], 'Joining the pulley method to resolving and friction'),
