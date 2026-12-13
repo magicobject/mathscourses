@@ -60,8 +60,8 @@ export const FIGURES = {
   // Lesson 1: components of a force
   'resolving-forces-general': () => diagram('general', {
     title: 'A force and its two components',
-    desc: `A particle drawn as a dot. A solid arrow labelled F points up and to the right, at an angle ${THETA} above the horizontal, which is marked with an arc. A dashed arrow labelled F cos ${THETA} points to the right and a dashed arrow labelled F sin ${THETA} points straight up. The dashed arrows are the parts of the solid arrow.`,
-    forces: withComponents('F', 35, 1.4, `F cos ${THETA}`, `F sin ${THETA}`),
+    desc: `A particle drawn as a dot. A solid arrow labelled force points up and to the right, at an angle ${THETA} above the horizontal, which is marked with an arc. A dashed arrow labelled force cos ${THETA} points to the right and a dashed arrow labelled force sin ${THETA} points straight up. The dashed arrows are the parts of the solid arrow.`,
+    forces: withComponents('force', 35, 1.4, `force cos ${THETA}`, `force sin ${THETA}`),
     marks: [{ from: RIGHT, to: 35, label: THETA }],
   }),
   'resolving-forces-trolley': () => diagram('trolley', {
@@ -90,8 +90,8 @@ export const FIGURES = {
   }),
   'resolving-forces-q-angle-to-vertical': () => diagram('q-angle-to-vertical', {
     title: 'A force at an angle to the vertical',
-    desc: `A particle drawn as a dot. A force labelled F points up and to the right, at an angle ${THETA} to the upward vertical, which is marked with an arc.`,
-    forces: [['F', 60]],
+    desc: `A particle drawn as a dot. A force, labelled with the word force, points up and to the right, at an angle ${THETA} to the upward vertical, which is marked with an arc.`,
+    forces: [['force', 60]],
     marks: [{ from: UP, to: 60, label: THETA }],
   }),
   'resolving-forces-q-down-right': () => diagram('q-down-right', {
@@ -204,3 +204,17 @@ export const FIGURES = {
     marks: [arc(RIGHT, 50, '50')],
   }),
 };
+
+// Two more worked-example figures: a force written with i and j, and three forces that close into a triangle.
+FIGURES['resolving-forces-ij-forces'] = () => diagram('ij-forces', {
+  title: 'A force at an angle and a force written with i and j',
+  desc: 'A particle drawn as a dot. A force of 12 newtons points up and to the left, at 30 degrees above the leftward horizontal, which is marked with an arc. A second force, labelled 7i minus 2j, points to the right and slightly down.',
+  forces: [['12 N', 150, 1.4], [`7i ${String.fromCharCode(8722)} 2j`, 360 - degrees(Math.atan(2 / 7)), lengthOf(Math.hypot(7, 2), 12)]],
+  marks: [arc(LEFT, 150, '30')],
+});
+FIGURES['resolving-forces-right-angled-three'] = () => diagram('right-angled-three', {
+  title: 'Three forces in equilibrium',
+  desc: 'A particle drawn as a dot. A force of 9 newtons points to the right and a force of 12 newtons points straight up. A force of 15 newtons points down and to the left, at 53.1 degrees below the leftward horizontal, which is marked with an arc.',
+  forces: [['9 N', RIGHT, lengthOf(9, 15)], ['12 N', UP, lengthOf(12, 15)], ['15 N', 180 + degrees(Math.atan(12 / 9)), 1.4]],
+  marks: [{ from: LEFT, to: 180 + degrees(Math.atan(12 / 9)), label: `53.1${DEGREE}` }],
+});
