@@ -142,7 +142,7 @@ export const FIGURES = {
     desc: 'A graph with time in seconds across and acceleration in metres per second squared up. A curve starts at an acceleration of 4 and gets steeper as time goes on, for 2 seconds.',
   }),
   'kinematics-calculus-question-two-stage': lineGraph({
-    id: 'kinematics-calculus-question-two-stage', kind: 'acceleration-time', points: [[0, 4], [2, 4], [8, -8]], x: [0, 9, 3], y: [-12, 8, 4],
+    id: 'kinematics-calculus-question-two-stage', kind: 'acceleration-time', points: [[0, 4], [2, 4], [8, -8]], x: [0, 9, 2], y: [-12, 8, 4],
     title: 'Acceleration against time for a particle: level for 2 seconds, then falling steadily',
     desc: 'A graph with time in seconds across and acceleration in metres per second squared up. A level line at an acceleration of 4 runs for 2 seconds. It then falls steadily, crossing the time axis, to an acceleration of -8 at 8 seconds.',
   }),

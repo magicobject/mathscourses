@@ -95,19 +95,19 @@ const EXPECTED = [
   // warm-up and recap
   { find: 'Differentiate s=5t^2-4t+7', text: () => typed(derivative({ 2: 5, 1: -4, 0: 7 })), wrongText: () => ({ '10t-4+7;10t+3': 'constant kept', '5t-4': 'power only' }) },
   { find: 'Find int() (6t^2+4) dt', text: () => `${typed(integral({ 2: 6, 0: 4 }))}+c`, wrongText: () => ({ '2t^3+4t': 'no constant', '12t+c': 'differentiated' }) },
-  { find: 'Solve t^2-7t+12=0', key: () => quadraticRoots({ 2: 1, 1: -7, 0: 12 })[1], wrong: () => ({ 3: quadraticRoots({ 2: 1, 1: -7, 0: 12 })[0], '-4': -4 }) },
+  { find: 'Solve t^2-9t+14=0', key: () => quadraticRoots({ 2: 1, 1: -9, 0: 14 })[1], wrong: () => ({ 2: quadraticRoots({ 2: 1, 1: -9, 0: 14 })[0], '-7': -7 }) },
   { find: 'Work out 3t^2-2t when t=4', key: () => evaluate({ 2: 3, 1: -2 }, 4), wrong: () => ({ 144: (3 * 4) ** 2 }) },
   { find: 'Work out int(1, 3) 2t dt', key: () => definite({ 1: 2 }, 1, 3), wrong: () => ({ 9: evaluate(integral({ 1: 2 }), 3), 10: evaluate(integral({ 1: 2 }), 3) + evaluate(integral({ 1: 2 }), 1) }) },
   // 1. differentiating
   { find: 's=3t^2+2t metres at time t seconds. Find its velocity', key: () => evaluate(derivative({ 2: 3, 1: 2 }), 4), figure: 'kinematics-calculus-question-displacement', wrong: () => ({ 56: evaluate({ 2: 3, 1: 2 }, 4), 24: evaluate({ 1: 6 }, 4) }) },
   { find: 's=t^4-2t^3', text: () => typed(derivative(derivative({ 4: 1, 3: -2 }))), wrongText: () => ({ '4t^3-6t^2': typed(derivative({ 4: 1, 3: -2 })), '12t^2-12': 'lost the t' }) },
   { find: 'v=5t^2-2t metres per second', key: () => evaluate(derivative({ 2: 5, 1: -2 }), 3), wrong: () => ({ 39: evaluate({ 2: 5, 1: -2 }, 3), '10t;10t-2': 'not evaluated' }) },
-  { find: 's=2t^3-21t^2+60t', key: () => quadraticRoots(derivative({ 3: 2, 2: -21, 1: 60 }))[1], wrong: () => ({ 2: quadraticRoots(derivative({ 3: 2, 2: -21, 1: 60 }))[0], '60;21': [60, 21] }) },
+  { find: 's=2t^3-24t^2+90t', key: () => quadraticRoots(derivative({ 3: 2, 2: -24, 1: 90 }))[1], wrong: () => ({ 3: quadraticRoots(derivative({ 3: 2, 2: -24, 1: 90 }))[0], '90;24': [90, 24] }) },
   { find: 'v=6-2t metres per second at time t seconds. Which statement' },
   // 2. integrating
   { find: 'a=8t metres per second squared at time t seconds. Find its velocity', key: () => evaluate(integral({ 1: 8 }), 3), wrong: () => ({ 24: evaluate({ 1: 8 }, 3), 72: 8 * 3 * 3 }) },
-  { find: 'a=4t-3', text: () => typed(withValueAt(integral({ 1: 4, 0: -3 }), 0, 2)), wrongText: () => ({ '2t^2-3t': 'no constant', '4t^2-3t+2': 'no division' }) },
-  { find: 'v=3t^2+8', key: () => evaluate(withValueAt(integral({ 2: 3, 0: 8 }), 0, 5), 2), wrong: () => ({ 24: evaluate(integral({ 2: 3, 0: 8 }), 2), 20: evaluate({ 2: 3, 0: 8 }, 2) }) },
+  { find: 'a=4t-3', text: () => typed(withValueAt(integral({ 1: 4, 0: -3 }), 0, 5)), wrongText: () => ({ '2t^2-3t': 'no constant', '4t^2-3t+5': 'no division' }) },
+  { find: 'v=3t^2+8', key: () => evaluate(withValueAt(integral({ 2: 3, 0: 8 }), 0, 7), 2), wrong: () => ({ 24: evaluate(integral({ 2: 3, 0: 8 }), 2), 20: evaluate({ 2: 3, 0: 8 }, 2) }) },
   { find: 'a=3-4t', key: () => evaluate(withValueAt(integral({ 0: 3, 1: -4 }), 2, 7), 0), wrong: () => ({ 7: 7, 5: 7 + evaluate(integral({ 0: 3, 1: -4 }), 2) }) },
   { find: 'starts from O' },
   { find: 'a=3t^(1/2)', key: () => evaluate(integral({ 0.5: 3 }), 9), figure: 'kinematics-calculus-question-root', wrong: () => ({ 81: 3 * 9 ** 1.5, 2: 2 }) },
@@ -124,7 +124,7 @@ const EXPECTED = [
   { find: 'v=12t-2t^2', key: () => evaluate({ 1: 12, 2: -2 }, linearRoot(derivative({ 1: 12, 2: -2 }))), wrong: () => ({ 3: linearRoot(derivative({ 1: 12, 2: -2 })), 0: 0 }) },
   // flip it
   { find: 'a=kt^2', key: () => 45 / (27 / 3), wrong: () => ({ '1.67;1.667;1.6667;5/3': 45 / 27, 15: 45 / 3 }) },
-  { find: 's=t^3+bt^2+12', key: () => -48 / 8, wrong: () => ({ 6: 48 / 8, '-12': -48 / 4 }) },
+  { find: 's=bt^3-18t^2+5', key: () => 108 / 27, wrong: () => ({ 12: 108 / 9, 2: 54 / 27 }) },
   { find: 'v=4t^2-6t', key: () => (18 + 6) / 8, wrong: () => ({ 2.25: 18 / 8, 24: 24 }) },
   // spot the mistake
   { find: 'Ana says' },
@@ -133,7 +133,7 @@ const EXPECTED = [
   // mixed review
   { find: 's=2t^4-5t', key: () => evaluate(derivative(derivative({ 4: 2, 1: -5 })), 2), wrong: () => ({ 59: evaluate(derivative({ 4: 2, 1: -5 }), 2), '24t^2': 'not evaluated' }) },
   { find: 'v=0.3t^2', key: () => definite({ 2: 0.3 }, 0, 10), figure: 'kinematics-calculus-cyclist-velocity', wrong: () => ({ 30: evaluate({ 2: 0.3 }, 10), 3: 0.3 * 10 }) },
-  { find: 'v=2t^2-14t+20', key: () => evaluate(derivative({ 2: 2, 1: -14, 0: 20 }), quadraticRoots({ 2: 2, 1: -14, 0: 20 })[1]), wrong: () => ({ '-6': evaluate(derivative({ 2: 2, 1: -14, 0: 20 }), quadraticRoots({ 2: 2, 1: -14, 0: 20 })[0]), 0: 0 }) },
+  { find: 'v=2t^2-16t+14', key: () => evaluate(derivative({ 2: 2, 1: -16, 0: 14 }), quadraticRoots({ 2: 2, 1: -16, 0: 14 })[1]), wrong: () => ({ '-12': evaluate(derivative({ 2: 2, 1: -16, 0: 14 }), quadraticRoots({ 2: 2, 1: -16, 0: 14 })[0]), 0: 0 }) },
   { find: 'v=6t^2-4t', key: () => evaluate(withValueAt(integral({ 2: 6, 1: -4 }), 0, 2), 3), wrong: () => ({ 36: evaluate(integral({ 2: 6, 1: -4 }), 3), 42: evaluate({ 2: 6, 1: -4 }, 3) }) },
   { find: 'What does int(2, 5) a dt mean' },
   { find: 'v=3t^2+2', key: () => definite({ 2: 3, 0: 2 }, 0, 4) / 4, wrong: () => ({ 72: definite({ 2: 3, 0: 2 }, 0, 4), 50: evaluate({ 2: 3, 0: 2 }, 4) }) },
@@ -146,10 +146,10 @@ const EXPECTED = [
   { find: 'Find the velocity v of P in terms of t', text: () => typed(withValueAt(integral({ 1: 6, 0: -30 }), 0, 72)), marks: 3, wrongText: () => ({ '3t^2-30t': 'no constant', '6t^2-30t+72': 'no division' }) },
   { find: 'Find the smaller of the two times', key: () => quadraticRoots(withValueAt(integral({ 1: 6, 0: -30 }), 0, 72))[0], marks: 2, wrong: () => ({ 6: quadraticRoots(withValueAt(integral({ 1: 6, 0: -30 }), 0, 72))[1] }) },
   { find: 'Find the displacement of P from O when t=6', key: () => evaluate(integral(withValueAt(integral({ 1: 6, 0: -30 }), 0, 72)), 6), marks: 3, wrong: () => ({ 0: 0 }) },
-  // exam style: question 3 (v = k t^2 - 12 t, at rest when t = 4)
-  { find: 'Find the value of k', key: () => 48 / 16, marks: 2, wrong: () => ({ 12: 48 / 4 }) },
-  { find: 'Find the acceleration of P when t=3', key: () => evaluate(derivative({ 2: 3, 1: -12 }), 3), marks: 2, wrong: () => ({ '-9': evaluate({ 2: 3, 1: -12 }, 3) }) },
-  { find: 'Find the total distance travelled by P in the first 5 seconds', key: () => distanceTravelled({ 2: 3, 1: -12 }, 0, 5), marks: 4, wrong: () => ({ '-25': definite({ 2: 3, 1: -12 }, 0, 5), 25: Math.abs(definite({ 2: 3, 1: -12 }, 0, 5)) }) },
+  // exam style: question 3 (v = 6 t^2 - k t, at rest when t = 3)
+  { find: 'Find the value of k', key: () => 54 / 3, marks: 2, wrong: () => ({ 54: 6 * 3 ** 2 }) },
+  { find: 'Find the acceleration of P when t=5', key: () => evaluate(derivative({ 2: 6, 1: -18 }), 5), marks: 2, wrong: () => ({ 60: evaluate({ 2: 6, 1: -18 }, 5) }) },
+  { find: 'Find the total distance travelled by P in the first 5 seconds', key: () => distanceTravelled({ 2: 6, 1: -18 }, 0, 5), marks: 4, wrong: () => ({ '-27': definite({ 2: 6, 1: -18 }, 0, 3), 25: definite({ 2: 6, 1: -18 }, 0, 5) }) },
 ];
 
 const tight = (text) => text.replace(/\s+/g, '');
