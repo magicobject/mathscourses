@@ -1,0 +1,910 @@
+<main class="book strand-me-motion" data-calc="scientific" data-book-page="topic" data-topic="vectors-kinematics">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Motion &middot; Part 2</span>
+      <h1>Kinematics with vectors</h1>
+      <p class="lead">A drone does not fly along a number line. It moves east and north at the same time, and its speed and direction are both part of how it moves. This page shows how to follow a particle in a plane. You write its position, velocity and acceleration as vectors in <b>i</b>, <b>j</b> notation. You use the constant-acceleration formulae and calculus on the two directions together. You find its speed and direction at any moment. And you see why the resultant force on a particle points the way its acceleration does, so you can use {m:F=ma} with vectors.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Projectiles, the next topic in this strand, where a ball flies sideways and up and down at once.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Kinematics with vectors</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on two Mechanics topics. Constant acceleration gives the formulae {m:v=u+at} and {m:s=ut+frac(1, 2)a t^2} for motion in a straight line. Variable acceleration gives the way to differentiate and integrate with respect to time. It also builds on <a href="../a-level/vectors-2d.html">Vectors in two dimensions</a> in A-level Pure, for adding vectors, multiplying a vector by a number, magnitude and direction. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-position-velocity-and-speed">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Motion in a plane with vectors, and force and acceleration as vectors, are part of the A-level Mathematics content set by the Department for Education, so every board covers them. Lesson 5, the equation of a path, is an extra that some boards ask for. Check your own board&rsquo;s specification for its exact wording.</p>
+    <p><b>Calculator or by hand?</b> Everything on this page can be done by hand. The calculator on this page is a scientific one: use it to check your arithmetic.</p>
+    <p><b>Letters and units.</b> The vector <b>i</b> has length 1 and points in the positive {m:x} direction, to the right on the page. The vector <b>j</b> has length 1 and points in the positive {m:y} direction, up the page. Distances are in metres and time {m:t} is in seconds. A letter in bold type is a vector. <b>r</b> is the position vector of a particle, from the fixed point {m:O} to the particle, in metres. <b>v</b> is its velocity in metres per second, <b>a</b> its acceleration in metres per second squared, <b>u</b> its velocity at {m:t=0} and <b>s</b> its displacement, the change in its position, in metres. The size of a vector is written |<b>v</b>|. Speed is a number, the size of the velocity, and is never negative. The mass of a particle is {m:m} kilograms, and a force <b>F</b> is in newtons. An angle {m:theta} is measured anticlockwise from <b>i</b>. In the questions, type a vector as a pair with the across number first, like (3, -2), or in i, j notation when the question says so, like 3i-2j. Type a number answer without its unit. Every answer on this page is exact unless the question gives an accuracy.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="7i+2j;2j+7i" data-mode="exact">
+      <p class="qtext">Work out {m:2}(3<b>i</b> &minus; <b>j</b>) + (<b>i</b> + 4<b>j</b>). Type it like <span class="typed">4i-5j</span>.</p>
+      <ol class="ladder"><li>Multiply each part of the first bracket by 2 first.</li><li>Then add the <b>i</b> parts together, and the <b>j</b> parts together.</li></ol>
+        <ul class="wrong">
+          <li data-if="4i+3j;3j+4i">You added the brackets without multiplying the first one by 2. The 2 multiplies both the {m:3}<b>i</b> and the &minus;<b>j</b>.</li>
+        </ul>
+      <div class="solution"><p>{m:2}(3<b>i</b> &minus; <b>j</b>) = 6<b>i</b> &minus; 2<b>j</b>. Adding <b>i</b> + 4<b>j</b>: the <b>i</b> parts give {m:6+1=7} and the <b>j</b> parts give {m:-2+4=2}. So the answer is 7<b>i</b> + 2<b>j</b>.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Find the magnitude of the vector 8<b>i</b> + 6<b>j</b>. Type the number only.</p>
+      <ol class="ladder"><li>The two parts are the short sides of a right-angled triangle. The vector is the longest side.</li><li>Use Pythagoras&rsquo; theorem: square each part, add, then take the square root.</li></ol>
+        <ul class="wrong">
+          <li data-if="14">You added the two parts. The magnitude comes from Pythagoras&rsquo; theorem, {m:sqrt(8^2+6^2)}.</li>
+          <li data-if="100">That is {m:8^2+6^2}. Take the square root to get the length.</li>
+        </ul>
+      <div class="solution"><p>{m:sqrt(8^2+6^2)=sqrt(64+36)=sqrt(100)=10}.</p></div>
+    </div>
+    <div class="q" data-answers="6t-5" data-mode="exact">
+      <p class="qtext">Differentiate {m:3t^2-5t+2} with respect to {m:t}. Type it like <span class="typed">4t+1</span>.</p>
+      <ol class="ladder"><li>Differentiate each term on its own. Multiply by the power, then take 1 off the power.</li><li>A number on its own has derivative 0.</li></ol>
+        <ul class="wrong">
+          <li data-if="6t-3">The constant 2 does not change as {m:t} changes, so its derivative is 0. It does not stay in the answer.</li>
+          <li data-if="3t-5">You took 1 off the power but did not multiply by it. The derivative of {m:3t^2} is {m:2*3t=6t}.</li>
+        </ul>
+      <div class="solution"><p>{m:frac(d, dt)(3t^2)=6t}, {m:frac(d, dt)(-5t)=-5} and {m:frac(d, dt)(2)=0}. So the derivative is {m:6t-5}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A particle has an initial velocity {m:u=3} metres per second and a constant acceleration {m:a=2} metres per second squared. Use {m:v=u+at} to find its velocity when {m:t=4}, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:a*t} first.</li><li>Then add {m:u}.</li></ol>
+        <ul class="wrong">
+          <li data-if="20">You added {m:u} and {m:a} first, then multiplied by {m:t}. Only {m:a} is multiplied by {m:t}: {m:v=3+2*4}.</li>
+        </ul>
+      <div class="solution"><p>{m:v=u+at=3+2*4=3+8=11} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="36.9" data-mode="value">
+      <p class="qtext">An acute angle {m:theta} has {m:tan theta=frac(3, 4)}. Find {m:theta} in degrees, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Use the inverse tangent button, {m:tan^(-1)}, on {m:frac(3, 4)}.</li><li>Check that your calculator is working in degrees.</li></ol>
+        <ul class="wrong">
+          <li data-if="53.1">That is the other acute angle, {m:tan^(-1)(frac(4, 3))}. The 3 is the side opposite {m:theta}, so it goes on top.</li>
+          <li data-if="0.6;0.64">Your calculator is in radians. Switch it to degrees.</li>
+        </ul>
+      <div class="solution"><p>{m:theta=tan^(-1)(frac(3, 4))=36.87deg}, which is {m:36.9deg} to 1 decimal place.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Position, velocity and speed</h2>
+    <p><b>An example first.</b> A drone starts at {m:O} and flies with a constant velocity of 3<b>i</b> + 4<b>j</b> metres per second. Every second it moves 3 metres in the <b>i</b> direction and 4 metres in the <b>j</b> direction. After 1 second its position vector is 3<b>i</b> + 4<b>j</b>. After 2 seconds it is 6<b>i</b> + 8<b>j</b>. After {m:t} seconds it is {m:t}(3<b>i</b> + 4<b>j</b>). After 5 seconds it is 15<b>i</b> + 20<b>j</b>.</p>
+    <figure class="figure-lg">{fig:vectors-kinematics-intro-drone}<figcaption>The drone&rsquo;s path. The dashed arrow is its velocity. The path is straight because the velocity is constant.</figcaption></figure>
+    <p>How fast is the drone going? Each second it moves 3 across and 4 up. The straight-line distance is {m:sqrt(3^2+4^2)=5} metres, so its speed is 5 metres per second. Speed is the size of the velocity vector.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>The position vector <b>r</b> = {m:x}<b>i</b> + {m:y}<b>j</b> goes from {m:O} to the particle. Its parts are the coordinates {m:x} and {m:y}.</li>
+        <li>The velocity <b>v</b> is a vector: it says how fast and which way. It is the rate at which <b>r</b> changes.</li>
+        <li>The speed is the size of the velocity, written |<b>v</b>|. For <b>v</b> = {m:p}<b>i</b> + {m:q}<b>j</b>, the speed is {m:sqrt(p^2+q^2)}. A speed is never negative.</li>
+        <li>The direction is the angle {m:theta} from <b>i</b>, found as in Vectors in two dimensions: find the acute angle {m:tan^(-1)} of the two sizes, then use the quadrant.</li>
+        <li>With a constant velocity <b>v</b>, the position at time {m:t} is <b>r</b> = <b>r</b><sub>0</sub> + <b>v</b>{m:t}, where <b>r</b><sub>0</sub> is the position at {m:t=0}.</li>
+      </ul>
+    </div>
+    <p><b>Why a vector works like two separate motions.</b> The <b>i</b> part of the velocity changes only the {m:x} coordinate, and the <b>j</b> part changes only the {m:y} coordinate. Each part is a straight-line motion with a constant speed, as in Motion in a straight line. The two together give the path.</p>
+    <div class="worked">
+      <h3>Worked example: where is the particle after a time?</h3>
+      <p>A particle starts at the point with position vector 2<b>i</b> + 7<b>j</b>. It moves with a constant velocity of 3<b>i</b> &minus; 2<b>j</b> metres per second. Find its position vector when {m:t=4}.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-start}<figcaption>The particle at {m:t=0}, with its velocity.</figcaption></figure>
+      <ol class="steps"><li>Use <b>r</b> = <b>r</b><sub>0</sub> + <b>v</b>{m:t}, with <b>r</b><sub>0</sub> = {m:col(2, 7)}, <b>v</b> = {m:col(3, -2)} and {m:t=4}.</li><li>Work out the movement: {m:4*col(3, -2)=col(12, -8)}.</li><li>Add it to the start: {m:col(2, 7)+col(12, -8)=col(14, -1)}.</li></ol>
+      <p>When {m:t=4}, the position vector is 14<b>i</b> &minus; <b>j</b>. The particle is 14 metres to the right of {m:O} and 1 metre below it.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: speed and direction</h3>
+      <p>A particle has velocity &minus;5<b>i</b> + 12<b>j</b> metres per second. Find its speed, and its direction as an angle {m:theta} from <b>i</b>, to 1 decimal place.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-direction}<figcaption>The velocity, with its two parts shown by dashed lines. The arc shows the angle {m:theta}, measured anticlockwise from the positive {m:x} direction.</figcaption></figure>
+      <ol class="steps"><li>The speed is the size of the velocity: {m:sqrt((-5)^2+12^2)=sqrt(25+144)=sqrt(169)=13}.</li><li>The velocity goes left and up, so {m:theta} is between {m:90deg} and {m:180deg}.</li><li>The acute angle with the {m:x}-axis uses the two sizes: {m:tan^(-1)(frac(12, 5))=67.38deg}.</li><li>The direction is {m:180deg-67.38deg=112.62deg}, which is {m:112.6deg} to 1 decimal place.</li></ol>
+      <p>The speed is 13 metres per second, in a direction {m:112.6deg} anticlockwise from <b>i</b>.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when does it reach the y-axis?</h3>
+      <p>A particle starts at 9<b>i</b> + <b>j</b> and moves with a constant velocity of &minus;3<b>i</b> + 2<b>j</b> metres per second. Find when it crosses the {m:y}-axis, and its position vector then.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-crossing}<figcaption>The particle at the start, with its velocity. The dashed line shows the way it is heading.</figcaption></figure>
+      <ol class="steps"><li>The position at time {m:t} is {m:col(9, 1)+t*col(-3, 2)=col(9-3t, 1+2t)}.</li><li>The particle is on the {m:y}-axis when its {m:x} coordinate is 0: {m:9-3t=0}, so {m:t=3}.</li><li>Put {m:t=3} into the {m:y} part: {m:1+2*3=7}.</li></ol>
+      <p>The particle crosses the {m:y}-axis after 3 seconds, at the position vector 7<b>j</b>.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle starts at &minus;3<b>i</b> + 4<b>j</b> and moves with a constant velocity of 2<b>i</b> + 5<b>j</b> metres per second. Find its position vector when {m:t=6}.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-faded-start}<figcaption>The particle at {m:t=0}, with its velocity.</figcaption></figure>
+      <ol class="steps"><li>The movement in 6 seconds is 6 times the velocity. Its <b>i</b> part is {m:6*2=}<span class="blank" data-answers="12">___</span> and its <b>j</b> part is {m:6*5=}<span class="blank" data-answers="30">___</span>.</li><li>The new {m:x} coordinate is {m:-3+12=}<span class="blank" data-answers="9">___</span>.</li><li>The new {m:y} coordinate is {m:4+30=}<span class="blank" data-answers="34">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The movement is {m:col(12, 30)}. Adding the start gives {m:col(-3, 4)+col(12, 30)=col(9, 34)}, so the position vector is 9<b>i</b> + 34<b>j</b>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: position, velocity and speed</h2>
+    <div class="q" data-answers="10,8" data-mode="exact">
+      <p class="qtext">A particle starts at the point with position vector 4<b>i</b> &minus; <b>j</b> and moves with a constant velocity of 2<b>i</b> + 3<b>j</b> metres per second. Find its position vector when {m:t=3}. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <figure class="qfig-lg">{fig:vectors-kinematics-question-start}</figure>
+      <ol class="ladder"><li>The position is the start plus the velocity times the time.</li><li>Work out {m:3*col(2, 3)} first, then add the start.</li></ol>
+        <ul class="wrong">
+          <li data-if="6,9">That is only the movement, {m:3*col(2, 3)}. The particle did not start at {m:O}: add its starting position.</li>
+          <li data-if="6,2">You added the velocity once, without multiplying by the time. The velocity is for each second, so multiply it by 3.</li>
+        </ul>
+      <div class="solution"><p>{m:col(4, -1)+3*col(2, 3)=col(4, -1)+col(6, 9)=col(10, 8)}. The position vector is 10<b>i</b> + 8<b>j</b>.</p></div>
+    </div>
+    <div class="q" data-answers="41" data-mode="value">
+      <p class="qtext">A particle has velocity 9<b>i</b> &minus; 40<b>j</b> metres per second. Find its speed, in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>The speed is the size of the velocity vector.</li><li>Square each part, add the squares, then take the square root. A negative part gives a positive square.</li></ol>
+        <ul class="wrong">
+          <li data-if="49">You added the sizes of the two parts. The size of the vector comes from Pythagoras&rsquo; theorem.</li>
+          <li data-if="1681">That is {m:9^2+40^2}. The speed is its square root.</li>
+        </ul>
+      <div class="solution"><p>{m:sqrt(9^2+(-40)^2)=sqrt(81+1600)=sqrt(1681)=41} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="22.6" data-mode="value">
+      <p class="qtext">A particle has velocity 12<b>i</b> + 5<b>j</b> metres per second. Find the angle between its direction of motion and <b>i</b>, in degrees, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>The velocity goes right and up, so the angle is the acute angle in the triangle of its two parts.</li><li>The tangent of the angle is the {m:j} part over the {m:i} part.</li></ol>
+        <ul class="wrong">
+          <li data-if="67.4">That is the angle with <b>j</b>, from {m:tan^(-1)(frac(12, 5))}. The angle with <b>i</b> has the {m:j} part, 5, on top.</li>
+          <li data-if="0.4;0.39">Your calculator is in radians. Switch it to degrees.</li>
+        </ul>
+      <div class="solution"><p>{m:tan theta=frac(5, 12)}, so {m:theta=tan^(-1)(frac(5, 12))=22.62deg}, which is {m:22.6deg} to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A particle starts at the point with position vector 3<b>i</b> + 20<b>j</b> and moves with a constant velocity of 6<b>i</b> &minus; 5<b>j</b> metres per second. It reaches the {m:x}-axis at time {m:t} seconds. Find {m:t}. Type the number only.</p>
+      <ol class="ladder"><li>The particle is on the {m:x}-axis when its {m:y} coordinate is 0.</li><li>The {m:y} coordinate at time {m:t} is the starting {m:y} plus the {m:j} part of the velocity times {m:t}.</li></ol>
+        <ul class="wrong">
+          <li data-if="3.3;3.33;10/3">You divided 20 by 6, which mixes the two parts. The {m:y} coordinate is {m:20-5t}: set that equal to 0.</li>
+        </ul>
+      <div class="solution"><p>The {m:y} coordinate at time {m:t} is {m:20-5t}. On the {m:x}-axis it is 0, so {m:20-5t=0}, {m:5t=20} and {m:t=4} seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has velocity &minus;7<b>j</b> metres per second. Which statement is right?</p>
+      <ul class="options">
+        <li data-correct>It moves down the page, in the negative <b>j</b> direction, at a speed of 7 metres per second</li>
+        <li data-why="A speed is the size of the velocity, so it is never negative. The minus sign tells you the direction, not the speed.">Its speed is &minus;7 metres per second</li>
+        <li data-why="There is no i part, so the particle does not move across at all. The velocity is entirely in the j direction.">It moves to the left at 7 metres per second</li>
+      </ul>
+      <ol class="ladder"><li>Which of <b>i</b> and <b>j</b> is in the velocity?</li><li>The sign gives the direction. The size gives the speed.</li></ol>
+      <div class="solution"><p>The velocity is entirely a <b>j</b> part, and it is negative, so the motion is down the page. The speed is the size, {m:abs(-7)=7}, which cannot be negative.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Constant acceleration in a plane</h2>
+    <p><b>An example first.</b> A particle starts at {m:O} with velocity {m:u=3}<b>i</b> + 2<b>j</b> and has a constant acceleration {m:a=}<b>i</b> &minus; 2<b>j</b> metres per second squared. Find its velocity and displacement after 4 seconds. Treat each direction as its own straight-line motion. In the <b>i</b> direction the initial velocity is 3 and the acceleration is 1, so the velocity is {m:3+1*4=7} and the displacement is {m:3*4+frac(1, 2)*1*4^2=12+8=20}. In the <b>j</b> direction the initial velocity is 2 and the acceleration is {m:-2}, so the velocity is {m:2+(-2)*4=-6} and the displacement is {m:2*4+frac(1, 2)*(-2)*4^2=8-16=-8}. Together, the velocity is 7<b>i</b> &minus; 6<b>j</b> and the displacement is 20<b>i</b> &minus; 8<b>j</b>.</p>
+    <figure class="figure-lg">{fig:vectors-kinematics-intro-accelerating}<figcaption>The particle at {m:O}, with its initial velocity (dashed) and its acceleration (dotted, with a double head).</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the constant-acceleration formulae work for vectors, in exactly the same form.</p>
+      <ul class="tick">
+        <li><b>v</b> = <b>u</b> + <b>a</b>{m:t}</li>
+        <li><b>s</b> = <b>u</b>{m:t} + {m:frac(1, 2)}<b>a</b>{m:t^2}</li>
+        <li><b>s</b> = {m:frac(1, 2)}(<b>u</b> + <b>v</b>){m:t}</li>
+        <li>The position at time {m:t} is <b>r</b> = <b>r</b><sub>0</sub> + <b>s</b>, where <b>r</b><sub>0</sub> is the position at {m:t=0}.</li>
+        <li>The formula {m:v^2=u^2+2as} is <em>not</em> used with vectors, because a vector cannot be squared in this way. To use it, take the <b>i</b> parts on their own, and then the <b>j</b> parts on their own.</li>
+        <li>The acceleration must be constant: the same vector for the whole time.</li>
+      </ul>
+    </div>
+    <p><b>Why the formulae work.</b> Each formula holds for the <b>i</b> parts on their own, and for the <b>j</b> parts on their own, because each part is a straight-line motion with a constant acceleration. Writing the two parts together as one vector equation gives the vector form, with nothing new to learn.</p>
+    <div class="worked">
+      <h3>Worked example: velocity and displacement after a time</h3>
+      <p>A particle has initial velocity 6<b>i</b> &minus; 4<b>j</b> metres per second and a constant acceleration &minus;2<b>i</b> + 3<b>j</b> metres per second squared. Find its velocity and its displacement from the starting point after 2 seconds.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-two-vectors}<figcaption>The particle at the start, with its initial velocity and its acceleration.</figcaption></figure>
+      <ol class="steps"><li>Velocity: <b>v</b> = <b>u</b> + <b>a</b>{m:t}, so {m:col(6, -4)+2*col(-2, 3)=col(6, -4)+col(-4, 6)=col(2, 2)}.</li><li>Displacement: <b>s</b> = <b>u</b>{m:t} + {m:frac(1, 2)}<b>a</b>{m:t^2}, so {m:2*col(6, -4)=col(12, -8)}, and {m:frac(1, 2)*4*col(-2, 3)=2*col(-2, 3)=col(-4, 6)}.</li><li>Add the two parts: {m:col(12, -8)+col(-4, 6)=col(8, -2)}.</li></ol>
+      <p>After 2 seconds the velocity is 2<b>i</b> + 2<b>j</b> metres per second and the displacement is 8<b>i</b> &minus; 2<b>j</b> metres.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the acceleration</h3>
+      <p>A particle&rsquo;s velocity changes from 2<b>i</b> &minus; 7<b>j</b> to 14<b>i</b> + 2<b>j</b> metres per second in 3 seconds. The acceleration is constant. Find the acceleration and its magnitude.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-change}<figcaption>The velocity at the start and the velocity 3 seconds later, both drawn from the origin.</figcaption></figure>
+      <ol class="steps"><li>Rearrange <b>v</b> = <b>u</b> + <b>a</b>{m:t} to {m:a=frac(v-u, t)}.</li><li>The change in velocity is {m:col(14, 2)-col(2, -7)=col(12, 9)}.</li><li>Divide by the time: {m:frac(1, 3)*col(12, 9)=col(4, 3)}.</li><li>The magnitude is {m:sqrt(4^2+3^2)=sqrt(25)=5}.</li></ol>
+      <p>The acceleration is 4<b>i</b> + 3<b>j</b> metres per second squared, and its magnitude is 5 metres per second squared.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: moving in the i direction only</h3>
+      <p>A particle has initial velocity 8<b>i</b> + 12<b>j</b> metres per second and a constant acceleration 2<b>i</b> &minus; 4<b>j</b> metres per second squared. Find the time at which the particle is moving parallel to <b>i</b>, and its speed then.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-components}<figcaption>The two parts of the velocity against time. The solid line is the <b>i</b> part and the dashed line is the <b>j</b> part.</figcaption></figure>
+      <ol class="steps"><li>Moving parallel to <b>i</b> means the <b>j</b> part of the velocity is 0.</li><li>The <b>j</b> part of the velocity at time {m:t} is {m:12+(-4)*t=12-4t}.</li><li>Set it to 0: {m:12-4t=0}, so {m:t=3}.</li><li>The <b>i</b> part then is {m:8+2*3=14}.</li></ol>
+      <p>After 3 seconds the velocity is 14<b>i</b>, so the particle is moving parallel to <b>i</b> at a speed of 14 metres per second.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: position and distance from O</h3>
+      <p>A particle starts at the point with position vector 18<b>i</b> + <b>j</b>, with initial velocity 4<b>i</b> + 2<b>j</b> metres per second and constant acceleration &minus;<b>i</b> + <b>j</b> metres per second squared. Find its position vector when {m:t=2}, and its distance from {m:O} then.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-position}<figcaption>The particle at {m:t=0}, with its initial velocity and its acceleration.</figcaption></figure>
+      <ol class="steps"><li>The displacement is <b>s</b> = <b>u</b>{m:t} + {m:frac(1, 2)}<b>a</b>{m:t^2}: {m:2*col(4, 2)=col(8, 4)}, and {m:2*col(-1, 1)=col(-2, 2)}. So {m:col(8, 4)+col(-2, 2)=col(6, 6)}.</li><li>The position is the start plus the displacement: {m:col(18, 1)+col(6, 6)=col(24, 7)}.</li><li>The distance from {m:O} is the size of the position vector: {m:sqrt(24^2+7^2)=sqrt(576+49)=sqrt(625)=25}.</li></ol>
+      <p>The position vector is 24<b>i</b> + 7<b>j</b>, and the particle is 25 metres from {m:O}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle has initial velocity 10<b>i</b> &minus; 4<b>j</b> metres per second and a constant acceleration &minus;2<b>i</b> + 6<b>j</b> metres per second squared. Find its velocity and its speed when {m:t=2}.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-faded-accelerating}<figcaption>The particle at the start, with its initial velocity and its acceleration.</figcaption></figure>
+      <ol class="steps"><li>The change in velocity in 2 seconds is 2 times the acceleration. Its <b>i</b> part is {m:2*(-2)=}<span class="blank" data-answers="-4">___</span> and its <b>j</b> part is {m:2*6=}<span class="blank" data-answers="12">___</span>.</li><li>The new velocity has <b>i</b> part {m:10+(-4)=}<span class="blank" data-answers="6">___</span> and <b>j</b> part {m:-4+12=}<span class="blank" data-answers="8">___</span>.</li><li>The speed is {m:sqrt(6^2+8^2)=sqrt(100)=}<span class="blank" data-answers="10">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The change in velocity is {m:col(-4, 12)}, so <b>v</b> = {m:col(6, 8)}, which is 6<b>i</b> + 8<b>j</b>. Its size is {m:sqrt(36+64)=10} metres per second.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: constant acceleration in a plane</h2>
+    <div class="q" data-answers="11,1" data-mode="exact">
+      <p class="qtext">A particle has initial velocity 5<b>i</b> + 4<b>j</b> metres per second and constant acceleration 2<b>i</b> &minus; <b>j</b> metres per second squared. Find its velocity when {m:t=3}. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <figure class="qfig-lg">{fig:vectors-kinematics-question-velocity}</figure>
+      <ol class="ladder"><li>Use <b>v</b> = <b>u</b> + <b>a</b>{m:t}.</li><li>Work out {m:3*col(2, -1)} first, then add <b>u</b>.</li></ol>
+        <ul class="wrong">
+          <li data-if="7,3">You added <b>u</b> and <b>a</b> without multiplying <b>a</b> by the time. The acceleration is for each second.</li>
+          <li data-if="11,7">Careful with the sign of the <b>j</b> part. The acceleration is &minus;<b>j</b>, so the <b>j</b> part falls by 3.</li>
+        </ul>
+      <div class="solution"><p>{m:col(5, 4)+3*col(2, -1)=col(5, 4)+col(6, -3)=col(11, 1)}. The velocity is 11<b>i</b> + <b>j</b> metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="16,4" data-mode="exact">
+      <p class="qtext">A particle has initial velocity 2<b>i</b> &minus; 3<b>j</b> metres per second and constant acceleration <b>i</b> + 2<b>j</b> metres per second squared. Find its displacement from its starting point after 4 seconds. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <figure class="qfig-lg">{fig:vectors-kinematics-question-displacement}</figure>
+      <ol class="ladder"><li>Use <b>s</b> = <b>u</b>{m:t} + {m:frac(1, 2)}<b>a</b>{m:t^2}.</li><li>Work out the two parts on their own, then add them.</li></ol>
+        <ul class="wrong">
+          <li data-if="24,20">You left out the {m:frac(1, 2)}. The second part is {m:frac(1, 2)*16*col(1, 2)}, not {m:16*col(1, 2)}.</li>
+          <li data-if="8,-12">That is only the <b>u</b>{m:t} part. The acceleration changes the displacement too: add {m:frac(1, 2)}<b>a</b>{m:t^2}.</li>
+        </ul>
+      <div class="solution"><p>{m:4*col(2, -3)=col(8, -12)} and {m:frac(1, 2)*16*col(1, 2)=col(8, 16)}. The sum is {m:col(16, 4)}, so the displacement is 16<b>i</b> + 4<b>j</b> metres.</p></div>
+    </div>
+    <div class="q" data-answers="-4,4" data-mode="exact">
+      <p class="qtext">The velocity of a particle changes from 5<b>i</b> + 2<b>j</b> to &minus;7<b>i</b> + 14<b>j</b> metres per second in 3 seconds. The acceleration is constant. Find the acceleration, in metres per second squared. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>Find the change in velocity: final minus initial.</li><li>Divide the change by the time.</li></ol>
+        <ul class="wrong">
+          <li data-if="-12,12">That is the change in velocity. The acceleration is the change in velocity for each second, so divide by 3.</li>
+          <li data-if="4,-4">You took the initial velocity minus the final velocity. The change is final minus initial.</li>
+        </ul>
+      <div class="solution"><p>The change is {m:col(-7, 14)-col(5, 2)=col(-12, 12)}. Dividing by 3 gives {m:col(-4, 4)}, so the acceleration is {m:-4}<b>i</b> + 4<b>j</b> metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle has initial velocity 15<b>i</b> &minus; 2<b>j</b> metres per second and constant acceleration &minus;3<b>i</b> + 2<b>j</b> metres per second squared. At time {m:t} seconds it is moving parallel to <b>j</b>. Find {m:t}. Type the number only.</p>
+      <ol class="ladder"><li>Moving parallel to <b>j</b> means one of the two parts of the velocity is 0. Which one?</li><li>Write that part of the velocity at time {m:t}, and set it equal to 0.</li></ol>
+        <ul class="wrong">
+          <li data-if="1">You set the <b>j</b> part to 0, which makes the particle move parallel to <b>i</b>. Parallel to <b>j</b> means the <b>i</b> part is 0.</li>
+        </ul>
+      <div class="solution"><p>Parallel to <b>j</b> means the <b>i</b> part is 0. It is {m:15-3t}, so {m:15-3t=0} and {m:t=5} seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student tries to use the formula that links the squares of the velocities to the acceleration and the displacement, putting whole vectors in. Why is this wrong?</p>
+      <ul class="options">
+        <li data-correct>A vector cannot be squared in this way. The formula must be used on the <b>i</b> parts and the <b>j</b> parts separately</li>
+        <li data-why="It does not matter whether the acceleration is constant: the formula needs it constant in any case. The problem is squaring a vector.">The acceleration is not constant in a plane</li>
+        <li data-why="Vectors can be added, and v = u + at is correct. It is the squares in this formula that cannot be used.">Vectors cannot be added in these formulae</li>
+      </ul>
+      <ol class="ladder"><li>Which of the three formulae in the Key idea has a square of a velocity in it?</li><li>What do you do instead?</li></ol>
+      <div class="solution"><p>{m:u^2} would need <b>u</b> multiplied by itself, which is not a vector in the way this formula needs. Use the formula for the <b>i</b> parts, and then for the <b>j</b> parts.</p></div>
+    </div>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">A particle starts at the point with position vector 2<b>i</b> + 5<b>j</b>. Its initial velocity is 6<b>i</b> + 4<b>j</b> metres per second and its constant acceleration is 3<b>i</b> + 4<b>j</b> metres per second squared. Find its distance from {m:O} when {m:t=2}, in metres. Type the number only.</p>
+      <ol class="ladder"><li>Find the displacement after 2 seconds, then add it to the starting position.</li><li>The distance from {m:O} is the size of the position vector.</li></ol>
+        <ul class="wrong">
+          <li data-if="24.1;24.08">That is the size of the displacement only. The distance from {m:O} uses the position vector, which includes the starting position.</li>
+        </ul>
+      <div class="solution"><p>{m:s=2*col(6, 4)+frac(1, 2)*4*col(3, 4)=col(12, 8)+col(6, 8)=col(18, 16)}. The position is {m:col(2, 5)+col(18, 16)=col(20, 21)}. The distance is {m:sqrt(20^2+21^2)=sqrt(841)=29} metres.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Variable acceleration with vectors</h2>
+    <p><b>An example first.</b> A particle has position vector <b>r</b> = {m:t^2}<b>i</b> + 4{m:t}<b>j</b> metres at time {m:t} seconds. To find its velocity, differentiate each part. The derivative of {m:t^2} is {m:2t}, and the derivative of {m:4t} is 4. So <b>v</b> = 2{m:t}<b>i</b> + 4<b>j</b> metres per second. Differentiate again: <b>a</b> = 2<b>i</b> metres per second squared. When {m:t=3}, the position is 9<b>i</b> + 12<b>j</b> and the velocity is 6<b>i</b> + 4<b>j</b>.</p>
+    <figure class="figure-lg">{fig:vectors-kinematics-intro-path}<figcaption>The path of the particle for the first 3 seconds.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> differentiate and integrate a vector one part at a time, as you did in Variable acceleration.</p>
+      <ul class="tick">
+        <li><b>v</b> = {m:frac(dr, dt)} and <b>a</b> = {m:frac(dv, dt)}. Differentiate the <b>i</b> part and the <b>j</b> part separately.</li>
+        <li>Integrating goes back: <b>v</b> = {m:int() a dt} and <b>r</b> = {m:int() v dt}. Integrate each part separately.</li>
+        <li>The constant of integration is a <em>vector</em>, <b>c</b> or <b>d</b>. It has an <b>i</b> part and a <b>j</b> part, and a condition in the question, such as <b>v</b> at {m:t=0}, fixes both.</li>
+        <li>The particle is <em>instantaneously at rest</em> when both parts of the velocity are 0 at the same time. A single part being 0 only means it is moving parallel to the other direction.</li>
+        <li>The constant-acceleration formulae do not apply when the acceleration changes with {m:t}. Use calculus.</li>
+      </ul>
+    </div>
+    <p><b>Why a vector can be differentiated one part at a time.</b> The velocity is the limit of {m:frac(Delta r, Delta t)}, the change in the position vector divided by a short time. The change in <b>r</b> is the change in its <b>i</b> part and the change in its <b>j</b> part, so the limit is found for each part on its own.</p>
+    <div class="worked">
+      <h3>Worked example: velocity and acceleration from the position</h3>
+      <p>A particle has position vector <b>r</b> = ({m:t^3+3t})<b>i</b> + 2{m:t^2}<b>j</b> metres at time {m:t} seconds. Find its velocity and acceleration when {m:t=2}, and its speed then.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-cubic}<figcaption>The path of the particle for the first 3 seconds. The point at 2 seconds is marked.</figcaption></figure>
+      <ol class="steps"><li>Differentiate each part for the velocity: <b>v</b> = ({m:3t^2+3})<b>i</b> + 4{m:t}<b>j</b>.</li><li>Differentiate again for the acceleration: <b>a</b> = 6{m:t}<b>i</b> + 4<b>j</b>.</li><li>Put {m:t=2} into the velocity: {m:3*4+3=15} and {m:4*2=8}, so <b>v</b> = 15<b>i</b> + 8<b>j</b>.</li><li>Put {m:t=2} into the acceleration: {m:6*2=12}, so <b>a</b> = 12<b>i</b> + 4<b>j</b>.</li><li>The speed is {m:sqrt(15^2+8^2)=sqrt(225+64)=sqrt(289)=17}.</li></ol>
+      <p>When {m:t=2}, the velocity is 15<b>i</b> + 8<b>j</b> metres per second, the acceleration is 12<b>i</b> + 4<b>j</b> metres per second squared and the speed is 17 metres per second.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the acceleration to the position</h3>
+      <p>A particle has acceleration <b>a</b> = 6{m:t}<b>i</b> &minus; 4<b>j</b> metres per second squared. When {m:t=0} its velocity is 2<b>i</b> + 5<b>j</b> metres per second and its position vector is 3<b>i</b> &minus; <b>j</b> metres. Find its position vector when {m:t=2}.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-acceleration}<figcaption>The two parts of the acceleration against time. The solid line is the <b>i</b> part and the dashed line is the <b>j</b> part.</figcaption></figure>
+      <ol class="steps"><li>Integrate the acceleration: <b>v</b> = {m:3t^2}<b>i</b> &minus; 4{m:t}<b>j</b> + <b>c</b>.</li><li>At {m:t=0}, <b>v</b> = 2<b>i</b> + 5<b>j</b>, so <b>c</b> = 2<b>i</b> + 5<b>j</b>. Then <b>v</b> = ({m:3t^2+2})<b>i</b> + ({m:5-4t})<b>j</b>.</li><li>Integrate the velocity: <b>r</b> = ({m:t^3+2t})<b>i</b> + ({m:5t-2t^2})<b>j</b> + <b>d</b>.</li><li>At {m:t=0}, <b>r</b> = 3<b>i</b> &minus; <b>j</b>, so <b>d</b> = 3<b>i</b> &minus; <b>j</b>. Then <b>r</b> = ({m:t^3+2t+3})<b>i</b> + ({m:5t-2t^2-1})<b>j</b>.</li><li>Put {m:t=2} in: {m:8+4+3=15} and {m:10-8-1=1}.</li></ol>
+      <p>When {m:t=2}, the position vector is 15<b>i</b> + <b>j</b> metres. Check by differentiating <b>r</b> twice: you get {m:6t} and &minus;4 again.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when is the particle at rest?</h3>
+      <p>A particle has velocity <b>v</b> = ({m:t^2-4t+3})<b>i</b> + ({m:2t-2})<b>j</b> metres per second. Find the time at which it is instantaneously at rest.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-rest}<figcaption>The two parts of the velocity against time. The solid line is the <b>i</b> part and the dashed line is the <b>j</b> part.</figcaption></figure>
+      <ol class="steps"><li>At rest means both parts are 0 at the same time.</li><li>The <b>i</b> part is 0 when {m:t^2-4t+3=(t-1)(t-3)=0}, so {m:t=1} or {m:t=3}.</li><li>The <b>j</b> part is 0 when {m:2t-2=0}, so {m:t=1}.</li><li>Only {m:t=1} makes both parts 0.</li></ol>
+      <p>The particle is instantaneously at rest after 1 second. At {m:t=3} the <b>i</b> part is 0 but the <b>j</b> part is {m:2*3-2=4}, so there it is moving parallel to <b>j</b> and is not at rest.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle has position vector <b>r</b> = ({m:t^2+2t})<b>i</b> + ({m:t^3-3t})<b>j</b> metres at time {m:t} seconds. Find its velocity when {m:t=2}.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-faded-path}<figcaption>The path of the particle. The point at 2 seconds is marked.</figcaption></figure>
+      <ol class="steps"><li>Differentiate the <b>i</b> part: {m:frac(d, dt)(t^2+2t)=2t+}<span class="blank" data-answers="2">___</span>.</li><li>Differentiate the <b>j</b> part: {m:frac(d, dt)(t^3-3t)=}<span class="blank" data-answers="3">___</span>{m:t^2-3}.</li><li>Put {m:t=2} into the <b>i</b> part: {m:2*2+2=}<span class="blank" data-answers="6">___</span>.</li><li>Put {m:t=2} into the <b>j</b> part: {m:3*4-3=}<span class="blank" data-answers="9">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v=(2t+2)}<b>i</b> + ({m:3t^2-3})<b>j</b>. At {m:t=2} that is {m:6}<b>i</b> + {m:9}<b>j</b> metres per second.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: variable acceleration with vectors</h2>
+    <div class="q" data-answers="11,10" data-mode="exact">
+      <p class="qtext">A particle has position vector <b>r</b> = ({m:4t^3-t})<b>i</b> + ({m:5t^2+2})<b>j</b> metres at time {m:t} seconds. Find its velocity when {m:t=1}, in metres per second. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <figure class="qfig-lg">{fig:vectors-kinematics-question-differentiate}</figure>
+      <ol class="ladder"><li>The velocity is the derivative of the position. Differentiate each part.</li><li>Differentiate first, then put {m:t=1} into the result.</li></ol>
+        <ul class="wrong">
+          <li data-if="3,7">That is the position when {m:t=1}. The velocity is the derivative of the position vector.</li>
+          <li data-if="11,5">You lost the 2 when you differentiated {m:5t^2}. Its derivative is {m:10t}.</li>
+        </ul>
+      <div class="solution"><p><b>v</b> = ({m:12t^2-1})<b>i</b> + {m:10t}<b>j</b>. When {m:t=1}, that is {m:11}<b>i</b> + {m:10}<b>j</b> metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="25,-2" data-mode="exact">
+      <p class="qtext">A particle has velocity <b>v</b> = ({m:t^3-2t})<b>i</b> + ({m:4t-t^2})<b>j</b> metres per second at time {m:t} seconds. Find its acceleration when {m:t=3}, in metres per second squared. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>The acceleration is the derivative of the velocity. Differentiate each part.</li><li>Put {m:t=3} into the result.</li></ol>
+        <ul class="wrong">
+          <li data-if="21,3">That is the velocity when {m:t=3}. The acceleration is the derivative of the velocity.</li>
+        </ul>
+      <div class="solution"><p><b>a</b> = ({m:3t^2-2})<b>i</b> + ({m:4-2t})<b>j</b>. When {m:t=3}, that is {m:25}<b>i</b> &minus; {m:2}<b>j</b>, so the acceleration is {m:col(25, -2)} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">A particle has position vector <b>r</b> = ({m:t^3+5})<b>i</b> + {m:4t^2}<b>j</b> metres at time {m:t} seconds. Find its speed when {m:t=2}, in metres per second. Type the number only.</p>
+      <figure class="qfig-lg">{fig:vectors-kinematics-question-cubic}</figure>
+      <ol class="ladder"><li>Differentiate the position to get the velocity, then put {m:t=2} in.</li><li>The speed is the size of the velocity.</li></ol>
+        <ul class="wrong">
+          <li data-if="28">You added the two parts of the velocity. The speed is {m:sqrt(12^2+16^2)}.</li>
+          <li data-if="400">That is {m:12^2+16^2}. The speed is its square root.</li>
+        </ul>
+      <div class="solution"><p><b>v</b> = {m:3t^2}<b>i</b> + {m:8t}<b>j</b>. When {m:t=2}, <b>v</b> = {m:12}<b>i</b> + {m:16}<b>j</b>, and the speed is {m:sqrt(12^2+16^2)=sqrt(144+256)=sqrt(400)=20} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="32,12" data-mode="exact">
+      <p class="qtext">A particle starts from rest. Its acceleration is <b>a</b> = {m:12t^2}<b>i</b> + {m:6t}<b>j</b> metres per second squared at time {m:t} seconds. Find its velocity when {m:t=2}, in metres per second. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>Integrate the acceleration, and add a vector constant.</li><li>&ldquo;Starts from rest&rdquo; means the velocity is {m:0} (both parts) when {m:t=0}.</li></ol>
+        <ul class="wrong">
+          <li data-if="48,12">That is the acceleration when {m:t=2}. The velocity is the integral of the acceleration.</li>
+        </ul>
+      <div class="solution"><p><b>v</b> = {m:4t^3}<b>i</b> + {m:3t^2}<b>j</b> + <b>c</b>, and from rest <b>c</b> = {m:0}. When {m:t=2}, {m:4*8=32} and {m:3*4=12}. So <b>v</b> = 32<b>i</b> + 12<b>j</b> metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="11,14" data-mode="exact">
+      <p class="qtext">A particle has velocity <b>v</b> = ({m:4t-3})<b>i</b> + {m:2t}<b>j</b> metres per second at time {m:t} seconds. When {m:t=0} its position vector is 2<b>i</b> + 5<b>j</b> metres. Find its position vector when {m:t=3}. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>Integrate the velocity, and add a vector constant.</li><li>Use the position at {m:t=0} to find the constant.</li></ol>
+        <ul class="wrong">
+          <li data-if="9,9">You left out the starting position. The constant is 2<b>i</b> + 5<b>j</b>, not 0.</li>
+        </ul>
+      <div class="solution"><p><b>r</b> = ({m:2t^2-3t})<b>i</b> + {m:t^2}<b>j</b> + <b>d</b>, and <b>d</b> = 2<b>i</b> + 5<b>j</b>. When {m:t=3}: {m:18-9+2=11} and {m:9+5=14}. So <b>r</b> = 11<b>i</b> + 14<b>j</b> metres.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A particle has velocity <b>v</b> = ({m:t^2-8t+15})<b>i</b> + ({m:2t-6})<b>j</b> metres per second at time {m:t} seconds. It is instantaneously at rest at one time. Find that time, in seconds. Type the number only.</p>
+      <ol class="ladder"><li>At rest means both parts of the velocity are 0 at the same time.</li><li>Find when each part is 0, and choose the time that is on both lists.</li></ol>
+        <ul class="wrong">
+          <li data-if="5">The <b>i</b> part is 0 at that time, but the <b>j</b> part is {m:2*5-6=4}, so the particle is moving there.</li>
+        </ul>
+      <div class="solution"><p>The <b>i</b> part is {m:(t-3)(t-5)}, which is 0 at {m:t=3} and {m:t=5}. The <b>j</b> part is 0 only at {m:t=3}. So the particle is at rest at {m:t=3} seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">At one moment, the <b>i</b> part of a particle&rsquo;s velocity is 0 and the <b>j</b> part is 4 metres per second. Which statement is right?</p>
+      <ul class="options">
+        <li data-correct>It is moving in the positive <b>j</b> direction at a speed of 4 metres per second</li>
+        <li data-why="Instantaneously at rest needs both parts to be 0. Here the j part is 4.">It is instantaneously at rest</li>
+        <li data-why="The i part is 0, so there is no motion in the i direction at that moment. All the motion is in the j direction.">It is moving in the <b>i</b> direction</li>
+      </ul>
+      <ol class="ladder"><li>Write the velocity as a vector with the two parts given.</li><li>Which direction does that vector point?</li></ol>
+      <div class="solution"><p>The velocity is 0<b>i</b> + 4<b>j</b> = 4<b>j</b>. It points in the positive <b>j</b> direction, and its size is 4.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Force and acceleration with vectors</h2>
+    <p><b>An example first.</b> A puck of mass 3 kilograms slides on smooth ice, so there is no friction on it. The resultant force on it is 12<b>i</b> &minus; 6<b>j</b> newtons. The resultant force is the single force that has the same effect as all the forces on it together. Newton&rsquo;s second law says the resultant force is the mass times the acceleration: {m:F=ma}. So {m:a=frac(F, m)} = {m:frac(1, 3)}(12<b>i</b> &minus; 6<b>j</b>) = 4<b>i</b> &minus; 2<b>j</b> metres per second squared. The acceleration is constant, so if the puck starts from rest, after 2 seconds <b>v</b> = {m:2}(4<b>i</b> &minus; 2<b>j</b>) = 8<b>i</b> &minus; 4<b>j</b> metres per second.</p>
+    <figure class="figure-lg">{fig:vectors-kinematics-intro-force}<figcaption>The puck with the resultant force (solid) and its acceleration (dotted, with a double head). They point the same way.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li><b>F</b> = {m:m}<b>a</b>. Here <b>F</b> is the <em>resultant</em> force: the vector sum of all the forces on the particle.</li>
+        <li>The acceleration is a vector in the <em>same direction</em> as the resultant force. Its size is the force&rsquo;s size divided by the mass: |<b>a</b>| is |<b>F</b>| divided by {m:m}.</li>
+        <li>To find a resultant, add the forces part by part. To find a force from the acceleration, multiply the acceleration by the mass.</li>
+        <li>If the forces are constant, the acceleration is constant, and the formulae of lesson 2 apply.</li>
+        <li>If <b>j</b> points vertically upwards, the weight of a particle of mass {m:m} is &minus;{m:mg}<b>j</b> newtons, with {m:g=9.8}. It points down, so its <b>j</b> part is negative.</li>
+      </ul>
+    </div>
+    <p><b>Why the acceleration points the same way as the force.</b> A force that pushes a particle to the right makes it speed up to the right. Newton&rsquo;s second law says the acceleration is the force divided by the mass. Dividing a vector by a positive number makes a shorter or longer vector in the same direction.</p>
+    <div class="worked">
+      <h3>Worked example: several forces</h3>
+      <p>Two forces act on a particle of mass 4 kilograms. They are 7<b>i</b> &minus; 3<b>j</b> newtons and 5<b>i</b> + 11<b>j</b> newtons. There are no other forces. Find the acceleration of the particle.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-two-forces}<figcaption>The particle with its two forces.</figcaption></figure>
+      <ol class="steps"><li>Add the forces to get the resultant: {m:col(7, -3)+col(5, 11)=col(12, 8)}.</li><li>Divide by the mass: {m:a=frac(F, m)=frac(1, 4)*col(12, 8)=col(3, 2)}.</li></ol>
+      <p>The acceleration is 3<b>i</b> + 2<b>j</b> metres per second squared. It points the same way as the resultant force.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the force from the motion</h3>
+      <p>A particle of mass 5 kilograms has position vector <b>r</b> = 2{m:t^3}<b>i</b> + ({m:t^2-4t})<b>j</b> metres at time {m:t} seconds. Find the resultant force on it when {m:t=2}.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-force-path}<figcaption>The path of the particle. The point at 2 seconds is marked.</figcaption></figure>
+      <ol class="steps"><li>Differentiate for the velocity: <b>v</b> = 6{m:t^2}<b>i</b> + ({m:2t-4})<b>j</b>.</li><li>Differentiate again for the acceleration: <b>a</b> = 12{m:t}<b>i</b> + 2<b>j</b>.</li><li>When {m:t=2}: <b>a</b> = {m:24}<b>i</b> + 2<b>j</b>.</li><li>Use {m:F=ma}: {m:5*col(24, 2)=col(120, 10)}.</li></ol>
+      <p>The resultant force is 120<b>i</b> + 10<b>j</b> newtons.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant force</h3>
+      <p>A particle of mass 5 kilograms starts from rest at {m:O}. The only force on it is a constant 15<b>i</b> &minus; 20<b>j</b> newtons. Find its speed and its displacement after 6 seconds.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-constant-force}<figcaption>The particle and the force on it.</figcaption></figure>
+      <ol class="steps"><li>The acceleration is {m:a=frac(F, m)=frac(1, 5)*col(15, -20)=col(3, -4)}.</li><li>It is constant, so use <b>v</b> = <b>u</b> + <b>a</b>{m:t} with <b>u</b> = {m:0}: {m:6*col(3, -4)=col(18, -24)}.</li><li>The speed is {m:sqrt(18^2+24^2)=sqrt(324+576)=sqrt(900)=30}.</li><li>The displacement is <b>s</b> = {m:frac(1, 2)}<b>a</b>{m:t^2}: {m:frac(1, 2)*36*col(3, -4)=18*col(3, -4)=col(54, -72)}.</li></ol>
+      <p>After 6 seconds the speed is 30 metres per second and the displacement is 54<b>i</b> &minus; 72<b>j</b> metres.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two forces, 11<b>i</b> + 4<b>j</b> newtons and 7<b>i</b> &minus; 10<b>j</b> newtons, act on a particle of mass 6 kilograms. There are no other forces. Find its acceleration.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-faded-forces}<figcaption>The particle with its two forces.</figcaption></figure>
+      <ol class="steps"><li>The <b>i</b> part of the resultant is {m:11+7=}<span class="blank" data-answers="18">___</span>.</li><li>The <b>j</b> part of the resultant is {m:4+(-10)=}<span class="blank" data-answers="-6">___</span>.</li><li>Divide by 6 for the <b>i</b> part of the acceleration: {m:frac(18, 6)=}<span class="blank" data-answers="3">___</span>.</li><li>Divide by 6 for the <b>j</b> part: {m:frac(-6, 6)=}<span class="blank" data-answers="-1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The resultant is {m:col(18, -6)}. Dividing by 6 gives {m:col(3, -1)}, so the acceleration is 3<b>i</b> &minus; <b>j</b> metres per second squared.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: force and acceleration with vectors</h2>
+    <div class="q" data-answers="4,-7" data-mode="exact">
+      <p class="qtext">The resultant force on a particle of mass 5 kilograms is 20<b>i</b> &minus; 35<b>j</b> newtons. Find its acceleration, in metres per second squared. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>Use {m:F=ma}, so {m:a=frac(F, m)}.</li><li>Divide both parts by the mass.</li></ol>
+        <ul class="wrong">
+          <li data-if="100,-175">You multiplied by the mass. The acceleration is the force <em>divided</em> by the mass.</li>
+        </ul>
+      <div class="solution"><p>{m:a=frac(1, 5)*col(20, -35)=col(4, -7)}. The acceleration is 4<b>i</b> &minus; 7<b>j</b> metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">Two forces, 13<b>i</b> + 3<b>j</b> newtons and 11<b>i</b> &minus; 10<b>j</b> newtons, act on a particle. Find the magnitude of the resultant force, in newtons. Type the number only.</p>
+      <ol class="ladder"><li>Add the forces part by part to get the resultant.</li><li>Then find the size of that vector.</li></ol>
+        <ul class="wrong">
+          <li data-if="31">You added the two parts of the resultant. The size comes from Pythagoras&rsquo; theorem: {m:sqrt(24^2+7^2)}.</li>
+          <li data-if="625">That is {m:24^2+7^2}. The magnitude is its square root.</li>
+        </ul>
+      <div class="solution"><p>The resultant is {m:col(13, 3)+col(11, -10)=col(24, -7)}. Its size is {m:sqrt(24^2+(-7)^2)=sqrt(576+49)=sqrt(625)=25} newtons.</p></div>
+    </div>
+    <div class="q" data-answers="6,-15" data-mode="exact">
+      <p class="qtext">A particle of mass 3 kilograms has acceleration 2<b>i</b> &minus; 5<b>j</b> metres per second squared. Find the resultant force on it, in newtons. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>Use {m:F=ma}.</li><li>Multiply both parts of the acceleration by the mass.</li></ol>
+        <ul class="wrong">
+          <li data-if="2/3,-5/3">You divided by the mass. The force is the mass <em>times</em> the acceleration.</li>
+        </ul>
+      <div class="solution"><p>{m:F=3*col(2, -5)=col(6, -15)}. The resultant force is 6<b>i</b> &minus; 15<b>j</b> newtons.</p></div>
+    </div>
+    <div class="q" data-answers="126.9" data-mode="value">
+      <p class="qtext">The only force on a particle of mass 2 kilograms is &minus;9<b>i</b> + 12<b>j</b> newtons. Find the direction of its acceleration as an angle from <b>i</b>, measured anticlockwise, in degrees to 1 decimal place. Type the number only.</p>
+      <figure class="qfig-lg">{fig:vectors-kinematics-question-force}</figure>
+      <ol class="ladder"><li>The acceleration points the same way as the force. Find the direction of the force.</li><li>The force goes left and up, so the angle is between {m:90deg} and {m:180deg}. Find the acute angle first.</li></ol>
+        <ul class="wrong">
+          <li data-if="53.1">That is the acute angle with the {m:x}-axis. The force points left and up, so take it away from {m:180deg}.</li>
+          <li data-if="233.1">You added the acute angle to {m:180deg}. That is for a vector that points down and to the left. This one points up.</li>
+        </ul>
+      <div class="solution"><p>The acceleration has the direction of the force. The acute angle is {m:tan^(-1)(frac(12, 9))=53.13deg}. The force points left and up, so {m:theta=180deg-53.13deg=126.87deg}, which is {m:126.9deg} to 1 decimal place. The mass does not change the direction.</p></div>
+    </div>
+    <div class="q" data-answers="24,-16" data-mode="exact">
+      <p class="qtext">A particle of mass 2 kilograms starts from rest. The only force on it is a constant 6<b>i</b> &minus; 4<b>j</b> newtons. Find its displacement after 4 seconds, in metres. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>Find the acceleration first, from {m:F=ma}.</li><li>The force is constant, so use <b>s</b> = <b>u</b>{m:t} + {m:frac(1, 2)}<b>a</b>{m:t^2} with <b>u</b> = {m:0}.</li></ol>
+        <ul class="wrong">
+          <li data-if="48,-32">You left out the {m:frac(1, 2)}. The displacement from rest is {m:frac(1, 2)}<b>a</b>{m:t^2}.</li>
+        </ul>
+      <div class="solution"><p>{m:a=frac(1, 2)*col(6, -4)=col(3, -2)}. Then {m:s=frac(1, 2)*16*col(3, -2)=8*col(3, -2)=col(24, -16)}. The displacement is 24<b>i</b> &minus; 16<b>j</b> metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The vector <b>j</b> points vertically upwards. Which vector is the weight of a particle of mass 5 kilograms, in newtons, with {m:g=9.8}?</p>
+      <ul class="options">
+        <li data-correct>{m:-49}<b>j</b></li>
+        <li data-why="This points upwards. The weight always acts downwards, so its j part is negative.">{m:49}<b>j</b></li>
+        <li data-why="This is the mass, not the weight. The weight is the mass times g, a force in newtons.">&minus;{m:5}<b>j</b></li>
+      </ul>
+      <ol class="ladder"><li>The weight has size {m:mg}.</li><li>Which way does it point, and what does that make the sign of its <b>j</b> part?</li></ol>
+      <div class="solution"><p>The size is {m:5*9.8=49} newtons, and it points down, so the weight is {m:-49}<b>j</b> newtons.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. The path of a particle (a board extra)</h2>
+    <p><b>An example first.</b> Some boards ask for the equation of the path of a particle: an equation joining {m:x} and {m:y}, with no {m:t}. Check your own board&rsquo;s specification to see whether you need this lesson. A particle has position vector <b>r</b> = 2{m:t}<b>i</b> + ({m:t^2})<b>j</b> metres. Its coordinates are {m:x=2t} and {m:y=t^2}. From {m:x=2t} we get {m:t=frac(x, 2)}. Put that into {m:y=t^2}: {m:y=(frac(x, 2))^2=frac(x^2, 4)}. This is the path of the particle.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find the equation of the path, write the {m:x} part and the {m:y} part of <b>r</b> as two equations. Rearrange one so that {m:t} is on its own, then put it into the other. The result is {m:y} in terms of {m:x}.</p>
+    </div>
+    <p><b>Why this works.</b> At every moment the particle is at the point {m:(x, y)} given by the two equations. Both coordinates depend on the same {m:t}. Removing {m:t} leaves the rule that links {m:x} and {m:y} at every moment, and that is the path.</p>
+    <div class="worked">
+      <h3>Worked example: eliminating t</h3>
+      <p>A particle has position vector <b>r</b> = 3{m:t}<b>i</b> + ({m:t^2-1})<b>j</b> metres. Find the equation of its path.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-curve}<figcaption>The path of the particle, starting at {m:t=0}.</figcaption></figure>
+      <ol class="steps"><li>The coordinates are {m:x=3t} and {m:y=t^2-1}.</li><li>Rearrange the first: {m:t=frac(x, 3)}.</li><li>Put it into the second: {m:y=(frac(x, 3))^2-1=frac(x^2, 9)-1}.</li></ol>
+      <p>The path is {m:y=frac(x^2, 9)-1}, a curve that opens upwards.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle has position vector <b>r</b> = ({m:t+1})<b>i</b> + 3{m:t^2}<b>j</b> metres. Find the equation of its path.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-faded-curve}<figcaption>The path of the particle, starting at {m:t=0}.</figcaption></figure>
+      <ol class="steps"><li>The coordinates are {m:x=t+1} and {m:y=3t^2}.</li><li>Rearrange the first: {m:t=x-}<span class="blank" data-answers="1">___</span>.</li><li>Put it into the second: {m:y=}<span class="blank" data-answers="3">___</span>{m:(x-1)^2}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:t=x-1}, so {m:y=3(x-1)^2}. Check: when {m:t=0}, {m:x=1} and {m:y=0}, and {m:3*(1-1)^2=0}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the path of a particle</h2>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A particle has position vector <b>r</b> = ({m:t+3})<b>i</b> + ({m:t^2-5})<b>j</b> metres. Find the {m:y} coordinate of the particle when its {m:x} coordinate is 7. Type the number only.</p>
+      <figure class="qfig-lg">{fig:vectors-kinematics-question-curve}</figure>
+      <ol class="ladder"><li>First find the time {m:t} at which {m:x=7}.</li><li>Then put that time into the {m:y} part.</li></ol>
+        <ul class="wrong">
+          <li data-if="4">That is the time, not the {m:y} coordinate. Put {m:t=4} into the {m:y} part, {m:t^2-5}.</li>
+        </ul>
+      <div class="solution"><p>{m:t+3=7} gives {m:t=4}. Then {m:y=4^2-5=16-5=11}.</p></div>
+    </div>
+    <div class="q" data-answers="3x-13" data-mode="exact">
+      <p class="qtext">A particle has position vector <b>r</b> = ({m:t+2})<b>i</b> + ({m:3t-7})<b>j</b> metres. Find the equation of its path, with {m:y} on its own. Type it like <span class="typed">5x+4</span>.</p>
+      <ol class="ladder"><li>The coordinates are {m:x=t+2} and {m:y=3t-7}. Rearrange the first for {m:t}.</li><li>Put your {m:t} into the second and simplify.</li></ol>
+        <ul class="wrong">
+          <li data-if="3x-7">You put {m:t=x} into {m:y}. But {m:x=t+2}, so {m:t=x-2}.</li>
+          <li data-if="3x-1">You wrote {m:t=x+2}. Taking 2 from both sides of {m:x=t+2} gives {m:t=x-2}.</li>
+        </ul>
+      <div class="solution"><p>{m:t=x-2}. So {m:y=3(x-2)-7=3x-6-7=3x-13}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a value back to the unknown</h2>
+    <p>So far every rule was complete, and you found values from it. Now turn it round. A rule has an unknown number in it, and you are told what the rule produces at some moment. Put the given value in, solve for the unknown, then carry on as before.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the rule to a value: <b>r</b> = 2{m:t^2}<b>i</b> + {m:t}<b>j</b>. Then <b>v</b> = 4{m:t}<b>i</b> + <b>j</b>, and when {m:t=3} the speed is {m:sqrt(12^2+1^2)=sqrt(145)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a value back to the unknown: put the given speed, direction or force in, and solve for the unknown number. Use both parts of the vector, and use the second one as a check.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a number in the position</h3>
+      <p>A particle has position vector <b>r</b> = {m:kt^2}<b>i</b> + 6{m:t}<b>j</b> metres at time {m:t} seconds, where {m:k} is a positive constant. When {m:t=2} its speed is 10 metres per second. Find {m:k}.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-flip-speed}<figcaption>The path of the particle. The point at 2 seconds is marked.</figcaption></figure>
+      <ol class="steps"><li>Differentiate for the velocity: <b>v</b> = 2{m:kt}<b>i</b> + 6<b>j</b>.</li><li>At {m:t=2}: <b>v</b> = 4{m:k}<b>i</b> + 6<b>j</b>, and the speed is {m:sqrt((4k)^2+6^2)=10}.</li><li>Square both sides: {m:16k^2+36=100}, so {m:16k^2=64} and {m:k^2=4}.</li><li>{m:k} is positive, so {m:k=2}.</li></ol>
+      <p>So {m:k=2}. Check: <b>v</b> = 8<b>i</b> + 6<b>j</b> has size {m:sqrt(64+36)=10}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding an unknown force</h3>
+      <p>Two forces act on a particle of mass 2 kilograms. They are {m:p}<b>i</b> + 5<b>j</b> newtons and 4<b>i</b> &minus; 7<b>j</b> newtons, where {m:p} is a constant. The acceleration of the particle is 3<b>i</b> &minus; <b>j</b> metres per second squared. Find {m:p}.</p>
+      <figure class="figure-lg">{fig:vectors-kinematics-flip-forces}<figcaption>The particle with its two forces.</figcaption></figure>
+      <ol class="steps"><li>The resultant force is {m:F=ma=2*col(3, -1)=col(6, -2)}.</li><li>Add the two forces: {m:col(p, 5)+col(4, -7)=col(p+4, -2)}.</li><li>Compare the <b>i</b> parts: {m:p+4=6}, so {m:p=2}.</li><li>Check with the <b>j</b> parts: {m:5-7=-2}, which agrees.</li></ol>
+      <p>So {m:p=2}. The forces are 2<b>i</b> + 5<b>j</b> and 4<b>i</b> &minus; 7<b>j</b> newtons.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle has initial velocity 2<b>i</b> &minus; <b>j</b> metres per second and constant acceleration {m:k}<b>i</b> + 3<b>j</b> metres per second squared. After 2 seconds its velocity is 8<b>i</b> + 5<b>j</b> metres per second. Find {m:k}.</p>
+      <ol class="steps"><li>The <b>i</b> parts of <b>v</b> = <b>u</b> + <b>a</b>{m:t} give {m:8=2+2k}, so {m:2k=}<span class="blank" data-answers="6">___</span>.</li><li>So {m:k=}<span class="blank" data-answers="3">___</span>.</li><li>Check with the <b>j</b> parts: {m:-1+3*2=}<span class="blank" data-answers="5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2k=8-2=6}, so {m:k=3}. The <b>j</b> parts give {m:-1+6=5}, as the question says.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle has initial velocity 3<b>i</b> + 9<b>j</b> metres per second and constant acceleration {m:k}<b>i</b> &minus; 2<b>j</b> metres per second squared. After 4 seconds its velocity is 23<b>i</b> + <b>j</b> metres per second. Find {m:k}. Type the number only.</p>
+      <ol class="ladder"><li>Use <b>v</b> = <b>u</b> + <b>a</b>{m:t} for the <b>i</b> parts.</li><li>Solve the equation for {m:k}, then check it with the <b>j</b> parts.</li></ol>
+        <ul class="wrong">
+          <li data-if="20">That is {m:4k}, the change in the <b>i</b> part. Take away the initial 3 first: {m:4k=23-3}, then divide by 4.</li>
+        </ul>
+      <div class="solution"><p>The <b>i</b> parts: {m:23=3+4k}, so {m:4k=20} and {m:k=5}. Check the <b>j</b> parts: {m:9+(-2)*4=1}, as given.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">A particle has position vector <b>r</b> = ({m:t^2+kt})<b>i</b> + 8{m:t}<b>j</b> metres at time {m:t} seconds, where {m:k} is a constant. When {m:t=3} the particle is moving parallel to <b>j</b>. Find {m:k}. Type the number only.</p>
+      <ol class="ladder"><li>Moving parallel to <b>j</b> means the <b>i</b> part of the velocity is 0.</li><li>Differentiate the <b>i</b> part of the position, put {m:t=3} in, and solve.</li></ol>
+        <ul class="wrong">
+          <li data-if="6">The sign is wrong. {m:2*3+k=0} gives {m:k=-6}.</li>
+        </ul>
+      <div class="solution"><p>The <b>i</b> part of <b>v</b> is {m:2t+k}. It is 0 when {m:t=3}, so {m:6+k=0} and {m:k=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Two forces, {m:p}<b>i</b> + 6<b>j</b> newtons and 2<b>i</b> &minus; 9<b>j</b> newtons, act on a particle of mass 3 kilograms, where {m:p} is a constant. Its acceleration is 6<b>i</b> &minus; <b>j</b> metres per second squared. Find {m:p}. Type the number only.</p>
+      <ol class="ladder"><li>Find the resultant force from {m:F=ma}.</li><li>Compare the <b>i</b> parts of the resultant and of the sum of the two forces.</li></ol>
+        <ul class="wrong">
+          <li data-if="18">That is the <b>i</b> part of the resultant. The two forces together make it, so take the 2 away: {m:p+2=18}.</li>
+        </ul>
+      <div class="solution"><p>The resultant is {m:3*col(6, -1)=col(18, -3)}. The <b>i</b> parts: {m:p+2=18}, so {m:p=16}. Check the <b>j</b> parts: {m:6-9=-3}, as it should be.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every rule on this page is a model of real motion. A model leaves things out, and it is only as good as what it leaves out. These are the assumptions made here, and what changes when they fail.</p>
+    <ul class="tick">
+      <li><b>The object is a particle.</b> A particle is an object that we treat as a single point, so it has a position but no size, shape or spin. This is a fair model for a drone crossing a field, because its width is tiny compared with the distances. It is a poor model for a drone doing a flip, where the turning matters.</li>
+      <li><b>The motion is in one plane.</b> The vectors <b>i</b> and <b>j</b> lie in one flat plane, and the particle never leaves it. A bird that climbs out of the plane needs a third direction, which this page does not use.</li>
+      <li><b>The acceleration is constant, or given by a rule.</b> Lesson 2 needs one fixed vector for the whole time. Lesson 3 allows a rule in {m:t}. A real motor does not give exactly constant acceleration, and the model is only claimed for the time stated.</li>
+      <li><b>The surface is smooth.</b> A smooth surface is a model of a surface with no friction. In lesson 4 the puck on smooth ice has only the forces the question names. A real puck slows down, and the model would then be wrong for long times.</li>
+      <li><b>Air resistance is ignored, or is inside the force.</b> Where the plane is vertical, the weight is a force of {m:-mg}<b>j</b> newtons and the model uses {m:g=9.8}, which is itself a rounded value. The resultant force must include every force on the particle.</li>
+    </ul>
+    <p>Models for strings, pulleys and light or inextensible parts are not needed here. They appear when forces act on connected particles.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;A particle has velocity 9<b>i</b> + 12<b>j</b> metres per second. Its speed is {m:9+12=21} metres per second.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She added the two parts. The speed is the size of the vector, from Pythagoras&rsquo; theorem</li>
+        <li data-why="A speed is a number and never has a direction. The slip is in how she found the number.">She should have given the speed as a vector</li>
+        <li data-why="The velocity is given in the question, and the speed comes from it with no calculus. Differentiating would give the acceleration.">She should have differentiated the velocity</li>
+      </ul>
+      <ol class="ladder"><li>The two parts are the short sides of a right-angled triangle.</li><li>The speed is the longest side.</li></ol>
+      <div class="solution"><p>The speed is {m:sqrt(9^2+12^2)=sqrt(225)=15} metres per second. Adding the two parts, 21, is the length of walking across and then up, not the straight-line distance.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;A particle has position vector <b>r</b> = 2{m:t^2}<b>i</b> + 3{m:t}<b>j</b>. I differentiate: the velocity is 4{m:t}<b>i</b> + 3<b>j</b>. Differentiating again, the acceleration is 4<b>i</b> + 3<b>j</b>.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He did not differentiate the <b>j</b> part the second time. The derivative of the number 3 is 0, so the acceleration is 4<b>i</b></li>
+        <li data-why="His first derivative is correct: the derivative of 2t&sup2; is 4t and the derivative of 3t is 3. The slip comes after.">The velocity should be {m:2t}<b>i</b> + 3<b>j</b></li>
+        <li data-why="A vector is differentiated part by part, and that is what he did for the i part. It works for the j part too.">You cannot differentiate a vector</li>
+      </ul>
+      <ol class="ladder"><li>Which parts did he differentiate the second time?</li><li>What is the derivative of a number on its own?</li></ol>
+      <div class="solution"><p>The velocity is 4{m:t}<b>i</b> + 3<b>j</b>. Differentiating each part: the <b>i</b> part gives 4, and the <b>j</b> part, 3, is a constant, so it gives 0. The acceleration is 4<b>i</b> metres per second squared.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> &ldquo;A particle of mass 4 kilograms has acceleration 2<b>i</b> + <b>j</b> metres per second squared. The resultant force is {m:frac(a, m)=frac(1, 4)}(2<b>i</b> + <b>j</b>) newtons.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She divided by the mass. The resultant force is the mass times the acceleration, {m:ma}</li>
+        <li data-why="Forces do have i and j parts. The slip is the operation, not the notation.">A force cannot be written with <b>i</b> and <b>j</b></li>
+        <li data-why="The mass is 4 kilograms and was used correctly as a number. It is the way it was used that is wrong.">She should not have used the mass</li>
+      </ul>
+      <ol class="ladder"><li>Write Newton&rsquo;s second law in words.</li><li>Is the force or the acceleration the one with the mass multiplied in?</li></ol>
+      <div class="solution"><p>{m:F=ma=4*col(2, 1)=col(8, 4)}. The resultant force is 8<b>i</b> + 4<b>j</b> newtons. Her answer divides instead of multiplying, which would be the formula for finding the acceleration from the force.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="4,6" data-mode="exact">
+      <p class="qtext">A particle moves with a constant velocity from A, with position vector 4<b>i</b> &minus; 2<b>j</b>, to B, with position vector 20<b>i</b> + 22<b>j</b>. It takes 4 seconds. Find its velocity, in metres per second. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <figure class="qfig-lg">{fig:vectors-kinematics-review-journey}</figure>
+      <ol class="ladder"><li>Find the displacement from A to B: B minus A.</li><li>The velocity is the displacement divided by the time.</li></ol>
+        <ul class="wrong">
+          <li data-if="16,24">That is the displacement from A to B. The velocity is the displacement for each second, so divide by the time taken.</li>
+        </ul>
+      <div class="solution"><p>The displacement is {m:col(20, 22)-col(4, -2)=col(16, 24)}. Dividing by 4 seconds gives {m:col(4, 6)}, so the velocity is 4<b>i</b> + 6<b>j</b> metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A particle has velocity <b>v</b> = ({m:3t-12})<b>i</b> + ({m:t^2+1})<b>j</b> metres per second at time {m:t} seconds. At time {m:t} it is moving parallel to <b>j</b>. Find {m:t}. Type the number only.</p>
+      <ol class="ladder"><li>Parallel to <b>j</b> means the <b>i</b> part of the velocity is 0.</li><li>Solve {m:3t-12=0}.</li></ol>
+        <ul class="wrong">
+          <li data-if="12">That is the number {m:3t} must equal. Divide by 3 to find {m:t}.</li>
+        </ul>
+      <div class="solution"><p>The <b>i</b> part is 0 when {m:3t-12=0}, so {m:3t=12} and {m:t=4} seconds. The <b>j</b> part is then {m:4^2+1=17}, so it is moving, in the <b>j</b> direction.</p></div>
+    </div>
+    <div class="q" data-answers="36,27" data-mode="exact">
+      <p class="qtext">A particle starts from rest at {m:O}. Its acceleration is <b>a</b> = {m:8t}<b>i</b> + 6<b>j</b> metres per second squared at time {m:t} seconds. Find its position vector when {m:t=3}. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>Integrate the acceleration for the velocity, and use the starting velocity to fix the constant.</li><li>Integrate the velocity for the position, and use the starting position.</li></ol>
+        <ul class="wrong">
+          <li data-if="36,54">The <b>j</b> part of the velocity is {m:6t}, and integrating {m:6t} gives {m:3t^2}, not {m:6t^2}. Divide by the new power.</li>
+        </ul>
+      <div class="solution"><p><b>v</b> = {m:4t^2}<b>i</b> + {m:6t}<b>j</b>, with no constant since it starts from rest. <b>r</b> = {m:frac(4, 3)t^3}<b>i</b> + {m:3t^2}<b>j</b>, with no constant since it starts at {m:O}. When {m:t=3}: {m:frac(4, 3)*27=36} and {m:3*9=27}. So <b>r</b> = 36<b>i</b> + 27<b>j</b> metres.</p></div>
+    </div>
+    <div class="q" data-answers="24,12" data-mode="exact">
+      <p class="qtext">A particle of mass 2 kilograms has position vector <b>r</b> = {m:t^4}<b>i</b> + 3{m:t^2}<b>j</b> metres at time {m:t} seconds. Find the resultant force on it when {m:t=1}, in newtons. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>Differentiate the position twice to get the acceleration.</li><li>The force is the mass times the acceleration.</li></ol>
+        <ul class="wrong">
+          <li data-if="12,6">That is the acceleration. The resultant force is the mass times the acceleration.</li>
+        </ul>
+      <div class="solution"><p><b>v</b> = 4{m:t^3}<b>i</b> + 6{m:t}<b>j</b>, and <b>a</b> = 12{m:t^2}<b>i</b> + 6<b>j</b>. When {m:t=1}, <b>a</b> = {m:col(12, 6)}. So {m:F=2*col(12, 6)=col(24, 12)} newtons.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle moves under several forces. Which statement is always true at any moment?</p>
+      <ul class="options">
+        <li data-correct>The acceleration points in the same direction as the resultant force</li>
+        <li data-why="A particle can be moving one way while the resultant force pushes it another way, such as a ball thrown upwards, which moves up while gravity acts down.">The acceleration points in the same direction as the velocity</li>
+        <li data-why="The position vector starts at O and has nothing to do with the force, so there is no such link.">The acceleration points in the same direction as the position vector</li>
+      </ul>
+      <ol class="ladder"><li>Use {m:F=ma}. What does dividing a vector by the mass do to its direction?</li><li>Can a particle move in a direction other than the one it is being pushed?</li></ol>
+      <div class="solution"><p>{m:a=frac(F, m)}, and dividing by a positive mass does not change direction. The velocity can point differently, because it depends on the earlier motion as well.</p></div>
+    </div>
+    <div class="q" data-answers="16.1" data-mode="value">
+      <p class="qtext">A particle has initial velocity 6<b>i</b> metres per second and constant acceleration &minus;2<b>i</b> + 4<b>j</b> metres per second squared. Find its speed when {m:t=4}, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the velocity first, with <b>v</b> = <b>u</b> + <b>a</b>{m:t}.</li><li>Then find its size.</li></ol>
+        <ul class="wrong">
+          <li data-if="18">You added the sizes of the two parts. The size of a vector comes from Pythagoras&rsquo; theorem.</li>
+          <li data-if="16">That is the <b>j</b> part alone. The <b>i</b> part is {m:6+4*(-2)=-2}, which still counts in the size.</li>
+        </ul>
+      <div class="solution"><p><b>v</b> = {m:col(6, 0)+4*col(-2, 4)=col(6, 0)+col(-8, 16)=col(-2, 16)}. The speed is {m:sqrt(4+256)=sqrt(260)=16.12}, which is 16.1 metres per second to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A particle has position vector <b>r</b> = ({m:18-6t})<b>i</b> + ({m:2t+1})<b>j</b> metres at time {m:t} seconds. At one moment it is due north of {m:O}, so its position vector is a multiple of <b>j</b>. Find its distance from {m:O} then, in metres. Type the number only.</p>
+      <ol class="ladder"><li>Due north of {m:O} means the <b>i</b> part of the position is 0. Find {m:t}.</li><li>Then put that time into the <b>j</b> part.</li></ol>
+        <ul class="wrong">
+          <li data-if="3">That is the time. The distance from {m:O} is the {m:j} part of the position at that time.</li>
+        </ul>
+      <div class="solution"><p>{m:18-6t=0} gives {m:t=3}. The <b>j</b> part is {m:2*3+1=7}, so <b>r</b> = 7<b>j</b> and the distance is 7 metres.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Where a question gives no accuracy, give an exact answer.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>A particle P moves in a plane with constant acceleration (&minus;2<b>i</b> + 3<b>j</b>) metres per second squared. At time {m:t=0}, P is at the point with position vector (&minus;10<b>i</b> + 2<b>j</b>) metres and has velocity (8<b>i</b> &minus; 4<b>j</b>) metres per second.</p>
+    <div class="q" data-answers="2,5" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the velocity of P when {m:t=3}, in metres per second. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>Use <b>v</b> = <b>u</b> + <b>a</b>{m:t}.</li><li>Work out {m:3*col(-2, 3)} first, then add the initial velocity.</li></ol>
+        <ul class="wrong">
+          <li data-if="6,-1">That is {m:u+a}, without the time. The acceleration is for each second, so multiply it by 3.</li>
+        </ul>
+      <div class="solution">
+        <p><b>v</b> = {m:col(8, -4)+3*col(-2, 3)=col(8, -4)+col(-6, 9)=col(2, 5)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using <b>v</b> = <b>u</b> + <b>a</b>{m:t}</li><li><b>A1</b> for {m:col(2, 5)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] P is moving parallel to <b>j</b> at one moment. Find the time at which this happens, in seconds. Type the number only.</p>
+      <ol class="ladder"><li>Parallel to <b>j</b> means the <b>i</b> part of the velocity is 0.</li><li>Write the <b>i</b> part of <b>v</b> at time {m:t}, and solve.</li></ol>
+        <ul class="wrong">
+          <li data-if="3">That is the time in part (a), not the time when the <b>i</b> part is 0.</li>
+        </ul>
+      <div class="solution">
+        <p>The <b>i</b> part of <b>v</b> is {m:8-2t}. It is 0 when {m:t=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for putting the <b>i</b> part of the velocity equal to 0: {m:8-2t=0}</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6,10" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the position vector of P at the time found in part (b), in metres. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>The displacement is <b>s</b> = <b>u</b>{m:t} + {m:frac(1, 2)}<b>a</b>{m:t^2}, with {m:t=4}.</li><li>The position is the starting position plus the displacement.</li></ol>
+        <ul class="wrong">
+          <li data-if="16,8">That is the displacement. The position vector also includes the starting position, &minus;10<b>i</b> + 2<b>j</b>.</li>
+        </ul>
+      <div class="solution">
+        <p><b>s</b> = {m:4*col(8, -4)+8*col(-2, 3)=col(32, -16)+col(-16, 24)=col(16, 8)}. <b>r</b> = {m:col(-10, 2)+col(16, 8)=col(6, 10)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using <b>s</b> = <b>u</b>{m:t} + {m:frac(1, 2)}<b>a</b>{m:t^2}</li><li><b>A1</b> for the displacement {m:col(16, 8)}</li><li><b>A1</b> for {m:col(6, 10)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="11.7" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Find the distance of P from {m:O} at that time, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The distance from {m:O} is the size of the position vector from part (c).</li><li>Use Pythagoras&rsquo; theorem, then round.</li></ol>
+        <ul class="wrong">
+          <li data-if="16">That is the sum of the two parts. The size of a vector comes from Pythagoras&rsquo; theorem.</li>
+          <li data-if="136">That is {m:6^2+10^2}. Take the square root to get the distance.</li>
+        </ul>
+      <div class="solution">
+        <p>The distance is {m:sqrt(6^2+10^2)=sqrt(136)=11.66}, which is 11.7 metres to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the size of the position vector</li><li><b>A1</b> for {m:sqrt(136)}</li><li><b>A1</b> for 11.7</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>A particle P moves in a plane. At time {m:t} seconds, the position vector of P is (({m:t^3-6t^2})<b>i</b> + ({m:3t^2-18t})<b>j</b>) metres, relative to a fixed point {m:O}.</p>
+    <div class="q" data-answers="-9,-12" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the velocity of P when {m:t=1}, in metres per second. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>The velocity is the derivative of the position vector.</li><li>Differentiate each part, then put {m:t=1} in.</li></ol>
+        <ul class="wrong">
+          <li data-if="-5,-15">That is the position when {m:t=1}. The velocity is the derivative of the position vector.</li>
+        </ul>
+      <div class="solution">
+        <p><b>v</b> = ({m:3t^2-12t})<b>i</b> + ({m:6t-18})<b>j</b>. When {m:t=1}: {m:3-12=-9} and {m:6-18=-12}.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating each part: {m:3t^2-12t} and {m:6t-18}</li><li><b>A1</b> for {m:col(-9, -12)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] P is moving parallel to <b>i</b> at time {m:t}. Find {m:t}, in seconds. Type the number only.</p>
+      <ol class="ladder"><li>Parallel to <b>i</b> means the <b>j</b> part of the velocity is 0.</li><li>Use your <b>j</b> part from part (a).</li></ol>
+        <ul class="wrong">
+          <li data-if="4">That is a time when the <b>i</b> part of the velocity is 0, so there P moves parallel to <b>j</b>. Parallel to <b>i</b> needs the <b>j</b> part to be 0.</li>
+        </ul>
+      <div class="solution">
+        <p>The <b>j</b> part is {m:6t-18}, which is 0 when {m:t=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for putting the <b>j</b> part of the velocity equal to 0</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12,6" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the acceleration of P when {m:t=4}, in metres per second squared. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>The acceleration is the derivative of the velocity vector.</li><li>Differentiate your velocity from part (a), then put {m:t=4} in.</li></ol>
+        <ul class="wrong">
+          <li data-if="0,6">The <b>i</b> part of the velocity is 0 when {m:t=4}, but the <b>i</b> part of the acceleration is not. Differentiate the velocity, then put {m:t=4} in.</li>
+        </ul>
+      <div class="solution">
+        <p><b>a</b> = ({m:6t-12})<b>i</b> + 6<b>j</b>. When {m:t=4}, {m:24-12=12}.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating the velocity: {m:6t-12} and 6</li><li><b>A1</b> for {m:col(12, 6)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="19.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the speed of P when {m:t=5}, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:t=5} into your velocity from part (a).</li><li>The speed is the size of that vector.</li></ol>
+        <ul class="wrong">
+          <li data-if="27">You added the two parts of the velocity. The speed comes from Pythagoras&rsquo; theorem.</li>
+        </ul>
+      <div class="solution">
+        <p>When {m:t=5}, {m:3*25-60=15} and {m:6*5-18=12}. The speed is {m:sqrt(15^2+12^2)=sqrt(369)=19.21}, which is 19.2 metres per second to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the size of the velocity: {m:sqrt(15^2+12^2)}</li><li><b>A1</b> for 19.2</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks)</h3>
+    <p>A particle P of mass 3 kilograms moves on a smooth horizontal plane. Three forces act on P, and these are the only forces in the plane: (10<b>i</b> &minus; 4<b>j</b>) newtons, (2<b>i</b> + 13<b>j</b>) newtons and (&minus;6<b>i</b> &minus; 6<b>j</b>) newtons. At time {m:t=0}, P is at rest at the point {m:O}.</p>
+    <div class="q" data-answers="2,1" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the acceleration of P, in metres per second squared. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>Add the three forces to get the resultant.</li><li>Use {m:F=ma}, so divide the resultant by the mass.</li></ol>
+        <ul class="wrong">
+          <li data-if="6,3">That is the resultant force. The acceleration is the resultant divided by the mass, 3.</li>
+        </ul>
+      <div class="solution">
+        <p>The resultant is {m:col(10, -4)+col(2, 13)+col(-6, -6)=col(6, 3)}. So {m:a=frac(1, 3)*col(6, 3)=col(2, 1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for adding the forces and using {m:F=ma}</li><li><b>A1</b> for {m:col(2, 1)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="36,18" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the position vector of P when {m:t=6}, in metres. Type it like <span class="typed">(1, 9)</span>, with the across number first.</p>
+      <ol class="ladder"><li>The acceleration is constant, and P starts from rest at {m:O}.</li><li>Use <b>s</b> = <b>u</b>{m:t} + {m:frac(1, 2)}<b>a</b>{m:t^2}, with <b>u</b> = {m:0}.</li></ol>
+        <ul class="wrong">
+          <li data-if="72,36">You left out the {m:frac(1, 2)}. From rest, <b>s</b> = {m:frac(1, 2)}<b>a</b>{m:t^2}.</li>
+        </ul>
+      <div class="solution">
+        <p>P starts at {m:O}, so the position is the displacement: {m:frac(1, 2)*36*col(2, 1)=18*col(2, 1)=col(36, 18)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:s=ut+frac(1, 2)a t^2} with <b>u</b> = {m:0}</li><li><b>A1</b> for {m:18}<b>a</b></li><li><b>A1</b> for {m:col(36, 18)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="13.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the speed of P after 6 seconds, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the velocity at {m:t=6}, with <b>v</b> = <b>u</b> + <b>a</b>{m:t}.</li><li>The speed is the size of the velocity.</li></ol>
+        <ul class="wrong">
+          <li data-if="18">You added the two parts of the velocity. The speed comes from Pythagoras&rsquo; theorem.</li>
+        </ul>
+      <div class="solution">
+        <p><b>v</b> = {m:6*col(2, 1)=col(12, 6)}. The speed is {m:sqrt(12^2+6^2)=sqrt(180)=13.42}, which is 13.4 metres per second to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for <b>v</b> = <b>u</b> + <b>a</b>{m:t}</li><li><b>M1</b> for the size of the velocity</li><li><b>A1</b> for 13.4</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why a vector is two motions at once.</b> <b>i</b> and <b>j</b> are at right angles, so a movement in one direction changes nothing in the other. A motion in a plane is a motion along the {m:x} direction and a motion along the {m:y} direction, run together on the same clock.</li>
+      <li><b>Why the constant-acceleration formulae carry over.</b> Each formula is true for the <b>i</b> parts alone and for the <b>j</b> parts alone. Writing the two as one vector equation is a shorthand for the pair.</li>
+      <li><b>Why the speed is the size of the velocity.</b> In one second the particle moves {m:p} across and {m:q} up. The straight-line distance is the longest side of the right-angled triangle, {m:sqrt(p^2+q^2)}.</li>
+      <li><b>Why calculus works part by part.</b> A change in a vector is a change in each part. The limit that defines the derivative is taken for each part on its own, so you differentiate the <b>i</b> part and the <b>j</b> part separately.</li>
+      <li><b>Why the constant of integration is a vector.</b> Integrating each part leaves a constant for each part. Together they make a vector, and two conditions (one for each part) fix it.</li>
+      <li><b>Why the acceleration points the way the force does.</b> {m:F=ma} says <b>a</b> is <b>F</b> divided by a positive number. That scales the vector but keeps its direction.</li>
+      <li><b>Why you remove t to find the path.</b> The path is the set of points the particle visits, with no mention of when. Both coordinates depend on {m:t}, so removing {m:t} leaves the link between {m:x} and {m:y}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Adding the parts of a velocity to find the speed. The speed is the size, {m:sqrt(p^2+q^2)}.</li>
+      <li>Giving a speed as a negative number or as a vector. A speed is the size of the velocity, never negative.</li>
+      <li>Using {m:v^2=u^2+2as} on whole vectors. Use it part by part.</li>
+      <li>Forgetting the starting position when asked for the position vector, so giving the displacement instead.</li>
+      <li>Leaving out a constant of integration, or giving it only an <b>i</b> part.</li>
+      <li>Saying a particle is at rest when only one part of its velocity is 0.</li>
+      <li>Dividing by the mass when you should multiply, or the other way round, in {m:F=ma}.</li>
+      <li>Forgetting that the weight is a force with a negative <b>j</b> part when <b>j</b> points upwards.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="vectors-kinematics">
+      <li><label><input type="checkbox"> write the position, velocity and acceleration of a particle as vectors</label></li>
+      <li><label><input type="checkbox"> find the speed and direction of a velocity vector</label></li>
+      <li><label><input type="checkbox"> use the constant-acceleration formulae with vectors</label></li>
+      <li><label><input type="checkbox"> differentiate and integrate a vector part by part, with vector constants</label></li>
+      <li><label><input type="checkbox"> say when a particle is instantaneously at rest, or moving parallel to <b>i</b> or <b>j</b></label></li>
+      <li><label><input type="checkbox"> use {m:F=ma} with vectors, and find a resultant force or an acceleration</label></li>
+      <li><label><input type="checkbox"> find the equation of a path by removing {m:t}</label></li>
+      <li><label><input type="checkbox"> find an unknown number in a rule from a given value</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
