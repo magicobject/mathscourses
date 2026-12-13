@@ -1,0 +1,878 @@
+<main class="book strand-me-models" data-calc="scientific" data-book-page="topic" data-topic="units-modelling">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Units and models &middot; Part 1</span>
+      <h1>Units and modelling</h1>
+      <p class="lead">Every answer in mechanics is a number with a unit, and every mechanics problem starts by deciding what to leave out. A speedometer reads in kilometres per hour, but a formula wants metres per second. A box is a lump of wood with a size and a shape, but the problem treats it as a dot. This page teaches the units that mechanics uses, how to change from one unit to another, the difference between mass and weight, and the words that describe a model: particle, light, inextensible, smooth, rough and uniform.</p>
+      <p class="where-use"><b>Where you will use this:</b> on every later page of this course. <em>Motion in a straight line: language and graphs</em> and <em>Forces and equilibrium</em> both start from it.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Units and modelling</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on GCSE <b>Compound measures</b>: speed is distance divided by time, and a speed such as metres per second has a unit made from two units. The warm-up shows you where to look if you have forgotten.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-three-base-units">Skip to the lesson</a> if you are confident with the warm-up.</p>
+    <p><b>Which exam boards need this?</b> Every board starts its mechanics here, and it is AS content. The boards do not all use exactly the same list of modelling words, so check your own board&rsquo;s specification for the words it expects.</p>
+    <p><b>Accuracy.</b> Take {m:g=9.8} metres per second squared unless a question says otherwise. Each question says how accurately to give its answer, for example &ldquo;to 3 significant figures&rdquo;. Keep the calculator&rsquo;s full value while you work, and round only the final answer. Type the number only, with no unit.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A cyclist rides 90 metres in 15 seconds at a steady speed. Find the speed in metres per second. Type the number only.</p>
+      <ol class="ladder"><li>Speed is distance divided by time.</li><li>Divide 90 by 15.</li></ol>
+      <ul class="wrong">
+        <li data-if="1350">That is {m:90*15}. Speed is distance <em>divided</em> by time.</li>
+        <li data-if="0.1667;0.17">That is the time divided by the distance. Put the distance first: {m:frac(90, 15)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(90, 15)=6}. The speed is 6 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3600" data-mode="value">
+      <p class="qtext">Change 3.6 kilometres to metres. Type the number only.</p>
+      <ol class="ladder"><li>There are 1000 metres in 1 kilometre.</li><li>Multiply 3.6 by 1000.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0036">You divided by 1000. Metres are smaller than kilometres, so there are more of them: multiply.</li>
+      </ul>
+      <div class="solution"><p>{m:3.6*1000=3600}.</p></div>
+    </div>
+    <div class="q" data-answers="255" data-mode="value">
+      <p class="qtext">A journey takes 4 hours 15 minutes. How many minutes is that? Type the number only.</p>
+      <ol class="ladder"><li>There are 60 minutes in 1 hour.</li><li>Change the 4 hours to minutes first, then add the 15.</li></ol>
+      <ul class="wrong">
+        <li data-if="415">You put the 4 and the 15 side by side. Change the hours to minutes first: {m:4*60}.</li>
+      </ul>
+      <div class="solution"><p>{m:4*60=240}, and {m:240+15=255}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">Change 2500 grams to kilograms. Type the number only.</p>
+      <ol class="ladder"><li>There are 1000 grams in 1 kilogram.</li><li>Divide 2500 by 1000.</li></ol>
+      <ul class="wrong">
+        <li data-if="2500000">You multiplied. A gram is smaller than a kilogram, so there are fewer kilograms than grams: divide.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2500, 1000)=2.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a unit of speed?</p>
+      <ul class="options">
+        <li data-correct>Metres per second</li>
+        <li data-why="A metre measures a length, not a speed. A speed also needs a time.">Metres</li>
+        <li data-why="A second measures a time. A speed needs a distance as well.">Seconds</li>
+      </ul>
+      <ol class="ladder"><li>Speed compares a distance with a time.</li><li>Which unit has a distance and a time in it?</li></ol>
+      <div class="solution"><p>Speed is distance divided by time, so its unit is a distance unit divided by a time unit: metres per second.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The three base units</h2>
+    <p><b>An example first.</b> A friend tells you a rope is &ldquo;80&rdquo; long and a stone is &ldquo;3&rdquo; heavy. You cannot use either number until you know the units: 80 centimetres, 80 metres or 80 inches? Every quantity in mechanics is a number and a unit together.</p>
+    <p>Mechanics uses the <em>SI units</em>, the standard set that scientists and engineers share. Three of them are the <em>base units</em>, and every other unit in this course is built from them.</p>
+    <ul class="tick">
+      <li><b>Length:</b> the metre, written m.</li>
+      <li><b>Mass:</b> the kilogram, written kg. Mass is how much matter an object is made of.</li>
+      <li><b>Time:</b> the second, written s.</li>
+    </ul>
+    <p>Other units are multiples or fractions of these. You need these:</p>
+    <ul class="tick">
+      <li>kilo means 1000: 1 kilometre is 1000 metres, and 1 kilogram is 1000 grams.</li>
+      <li>centi means one hundredth: 100 centimetres make 1 metre.</li>
+      <li>milli means one thousandth: 1000 millimetres make 1 metre.</li>
+      <li>1 tonne is 1000 kilograms.</li>
+      <li>1 minute is 60 seconds, and 1 hour is 3600 seconds ({m:60*60}).</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> before you put numbers into a mechanics formula, change every one of them into metres, kilograms and seconds. A smaller unit means more of them, so you multiply to change into a smaller unit and divide to change into a larger one.</p>
+    </div>
+    <p><b>Why bother?</b> The formulas in this course, such as the one for weight in lesson 4, are built so that they give the right answer only when the base units go in. A mass in grams in a formula that expects kilograms is wrong by a factor of 1000, and nothing on the page warns you.</p>
+    <div class="worked">
+      <h3>Worked example: three conversions at once</h3>
+      <p>A van has a mass of 2.4 tonnes. It drives for 12 minutes along a road 9 kilometres long. Write the mass, the time and the distance in base units.</p>
+      <ol class="steps"><li>Mass: 1 tonne is 1000 kilograms, and we are changing to a smaller unit, so multiply: {m:2.4*1000=2400} kilograms.</li><li>Time: 1 minute is 60 seconds, so {m:12*60=720} seconds.</li><li>Distance: 1 kilometre is 1000 metres, so {m:9*1000=9000} metres.</li></ol>
+      <p>In base units: 2400 kilograms, 720 seconds and 9000 metres.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: changing to a larger unit</h3>
+      <p>A bead has a mass of 35 grams, and it hangs on a thread 80 centimetres long. Write the mass and the length in base units.</p>
+      <ol class="steps"><li>Mass: 1000 grams make 1 kilogram, and a kilogram is the larger unit, so divide: {m:frac(35, 1000)=0.035} kilograms.</li><li>Length: 100 centimetres make 1 metre, so {m:frac(80, 100)=0.8} metres.</li></ol>
+      <p>The check: a gram is tiny, so 35 grams must be a small fraction of a kilogram, and 0.035 is.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A metal rod is 75 centimetres long and has a mass of 1800 grams. It is heated for 3 minutes. Write each in base units.</p>
+      <ol class="steps"><li>Length: {m:frac(75, 100)=}<span class="blank" data-answers="0.75">___</span> metres.</li><li>Mass: {m:frac(1800, 1000)=}<span class="blank" data-answers="1.8">___</span> kilograms.</li><li>Time: {m:3*60=}<span class="blank" data-answers="180">___</span> seconds.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The rod is 0.75 metres long and has a mass of 1.8 kilograms, and it is heated for 180 seconds. Centimetres and grams are the small units, so you divide to reach metres and kilograms; minutes are the large unit, so you multiply to reach seconds.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: base units</h2>
+    <div class="q" data-answers="0.64" data-mode="value">
+      <p class="qtext">A parcel has a mass of 640 grams. Write its mass in kilograms. Type the number only.</p>
+      <ol class="ladder"><li>Grams to kilograms: a kilogram is the larger unit.</li><li>Divide 640 by 1000.</li></ol>
+      <ul class="wrong">
+        <li data-if="640000">You multiplied. A kilogram is larger than a gram, so the number gets smaller: divide.</li>
+        <li data-if="6.4">You divided by 100. There are 1000 grams in a kilogram.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(640, 1000)=0.64} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="18000" data-mode="value">
+      <p class="qtext">A lorry has a mass of 18 tonnes. Write its mass in kilograms. Type the number only.</p>
+      <ol class="ladder"><li>1 tonne is 1000 kilograms.</li><li>A kilogram is the smaller unit, so multiply.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.018">You divided by 1000. A kilogram is smaller than a tonne, so there are more of them: multiply.</li>
+      </ul>
+      <div class="solution"><p>{m:18*1000=18000} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="6300" data-mode="value">
+      <p class="qtext">A film lasts 1 hour 45 minutes. Write its length in seconds. Type the number only.</p>
+      <ol class="ladder"><li>First change the whole time to minutes.</li><li>{m:60+45=105} minutes. Then multiply by 60.</li></ol>
+      <ul class="wrong">
+        <li data-if="105">That is the time in minutes. The question asks for seconds: multiply by 60 again.</li>
+      </ul>
+      <div class="solution"><p>1 hour 45 minutes is {m:60+45=105} minutes, and {m:105*60=6300} seconds.</p></div>
+    </div>
+    <div class="q" data-answers="0.065" data-mode="value">
+      <p class="qtext">A nail is 65 millimetres long. Write its length in metres. Type the number only.</p>
+      <ol class="ladder"><li>There are 1000 millimetres in 1 metre.</li><li>A metre is the larger unit, so divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.65">You divided by 100. That changes centimetres to metres. There are 1000 millimetres in a metre.</li>
+        <li data-if="65000">You multiplied. A metre is larger than a millimetre, so divide.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(65, 1000)=0.065} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a base unit in the SI system used in mechanics?</p>
+      <ul class="options">
+        <li data-correct>Kilogram</li>
+        <li data-why="A gram is one thousandth of a kilogram. The base unit of mass is the kilogram.">Gram</li>
+        <li data-why="A tonne is 1000 kilograms. The base unit of mass is the kilogram.">Tonne</li>
+      </ul>
+      <ol class="ladder"><li>The three base units measure length, mass and time.</li><li>Which of these three options is the base unit for mass?</li></ol>
+      <div class="solution"><p>The base unit of mass is the kilogram. The gram and the tonne are fractions and multiples of it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Derived units: speed, acceleration and force</h2>
+    <p><b>An example first.</b> A cyclist rides 20 metres in 4 seconds. The speed is {m:frac(20, 4)=5}, and the unit is &ldquo;metres per second&rdquo;. The word <em>per</em> means divide: metres divided by seconds.</p>
+    <p>A unit made from base units like this is a <em>derived unit</em>. You write &ldquo;metres per second&rdquo; as m s<sup>&minus;1</sup>. The reason is the index law you know from GCSE: a negative power means one over, so {m:s^(-1)} means {m:frac(1, s)}, and &ldquo;m divided by s&rdquo; is m s<sup>&minus;1</sup>. Later pages use the symbols, and say the words aloud as &ldquo;metres per second&rdquo;.</p>
+    <p><b>Acceleration</b> is how much the speed changes each second. Suppose a ball rolls faster, from 0 to 6 metres per second in 3 seconds, steadily. Its speed goes up by {m:frac(6, 3)=2} metres per second every second. The unit is &ldquo;metres per second, per second&rdquo;: m s<sup>&minus;1</sup> divided by s. Dividing by s means a power of s<sup>&minus;1</sup> again, and powers add when you multiply: {m:s^(-1)*s^(-1)=s^(-2)}. So the unit is m s<sup>&minus;2</sup>, &ldquo;metres per second squared&rdquo;.</p>
+    <p><b>Force</b> is a push or a pull. Its unit, the <em>newton</em> (N), is defined from the base units. One newton is the force that gives a mass of 1 kilogram an acceleration of 1 m s<sup>&minus;2</sup>. Written out in base units, 1 N is 1 kg m s<sup>&minus;2</sup>: a mass in kilograms times an acceleration in m s<sup>&minus;2</sup>. You will see why this is the right definition in <em>Newton&rsquo;s second law</em>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the units this course uses are:</p>
+      <ul class="tick">
+        <li>speed and velocity: m s<sup>&minus;1</sup> (velocity is speed with a direction, and has the same unit);</li>
+        <li>acceleration: m s<sup>&minus;2</sup>;</li>
+        <li>force, including weight: the newton, N, which is 1 kg m s<sup>&minus;2</sup>;</li>
+        <li>the turning effect of a force, its moment: N m (a force in newtons times a distance in metres).</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an acceleration</h3>
+      <p>A car&rsquo;s speed rises steadily from 4 m s<sup>&minus;1</sup> to 16 m s<sup>&minus;1</sup> in 6 seconds. Find its acceleration.</p>
+      <ol class="steps"><li>The speed changes by {m:16-4=12} m s<sup>&minus;1</sup>.</li><li>Divide by the time to get the change in each second: {m:frac(12, 6)=2}.</li><li>The unit is m s<sup>&minus;2</sup>.</li></ol>
+      <p>The acceleration is 2 m s<sup>&minus;2</sup>. In words: the car gains 2 metres per second of speed every second. In symbols: acceleration is the change in speed divided by the time taken.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the unit of a moment</h3>
+      <p>Write the unit N m using only the base units.</p>
+      <ol class="steps"><li>1 N is 1 kg m s<sup>&minus;2</sup>.</li><li>Multiply by the metre: kg m s<sup>&minus;2</sup> &times; m.</li><li>Two metres multiplied give m<sup>2</sup>.</li></ol>
+      <p>So 1 N m is 1 kg m<sup>2</sup> s<sup>&minus;2</sup>.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A scooter&rsquo;s speed rises steadily from 6 m s<sup>&minus;1</sup> to 21 m s<sup>&minus;1</sup> in 5 seconds. Find its acceleration.</p>
+      <ol class="steps"><li>The change in speed: {m:21-6=}<span class="blank" data-answers="15">___</span> m s<sup>&minus;1</sup>.</li><li>Divide by the time: {m:frac(15, 5)=}<span class="blank" data-answers="3">___</span> m s<sup>&minus;2</sup>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The speed changes by 15 m s<sup>&minus;1</sup> in 5 seconds, so it gains 3 m s<sup>&minus;1</sup> every second: an acceleration of 3 m s<sup>&minus;2</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: derived units</h2>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">A lift&rsquo;s speed increases steadily from 0 to 4.5 m s<sup>&minus;1</sup> in 3 seconds. Find its acceleration in m s<sup>&minus;2</sup>. Type the number only.</p>
+      <ol class="ladder"><li>Find the change in speed, then divide by the time.</li><li>The change is {m:4.5-0=4.5}. Divide by 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="13.5">You multiplied by the time. Acceleration is the speed gained <em>each second</em>, so divide.</li>
+        <li data-if="0.6667;0.67">You divided the time by the speed change. Put the change in speed first.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(4.5-0, 3)=1.5} m s<sup>&minus;2</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A trolley starts at rest, which means its speed is 0. It speeds up steadily and 2 seconds later it is moving at 5 m s<sup>&minus;1</sup>. Find its acceleration in m s<sup>&minus;2</sup>. Type the number only.</p>
+      <ol class="ladder"><li>It starts at 0, so the change in speed is the final speed.</li><li>Divide the change in speed by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You multiplied the speed by the time. Acceleration is a speed gained each second: divide.</li>
+        <li data-if="0.4">You divided the time by the speed. The change in speed is the numerator of the fraction, and the time is the denominator.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(5-0, 2)=2.5} m s<sup>&minus;2</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is the SI unit of acceleration?</p>
+      <ul class="options">
+        <li data-correct>m s<sup>&minus;2</sup>, metres per second squared</li>
+        <li data-why="That is metres per second, the unit of speed. Acceleration is the change of speed each second, so the unit has another seconds in it.">m s<sup>&minus;1</sup>, metres per second</li>
+        <li data-why="A newton measures a force, not an acceleration.">N, newtons</li>
+      </ul>
+      <ol class="ladder"><li>Acceleration is a speed divided by a time.</li><li>The unit of speed is m s<sup>&minus;1</sup>. Divide it by s.</li></ol>
+      <div class="solution"><p>The unit of speed is m s<sup>&minus;1</sup>, and dividing by a second gives m s<sup>&minus;2</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A force of 1 newton is the same as which of these?</p>
+      <ul class="options">
+        <li data-correct>1 kg m s<sup>&minus;2</sup></li>
+        <li data-why="That is a mass times a speed. A newton is a mass times an acceleration, which has s squared in it.">1 kg m s<sup>&minus;1</sup></li>
+        <li data-why="A newton has a distance in it too. It is a mass times an acceleration, which is m s^-2.">1 kg s<sup>&minus;2</sup></li>
+      </ul>
+      <ol class="ladder"><li>One newton gives 1 kilogram an acceleration of 1 m s<sup>&minus;2</sup>.</li><li>So a newton is a kilogram times an acceleration.</li></ol>
+      <div class="solution"><p>1 newton is kilograms times metres per second squared: 1 kg m s<sup>&minus;2</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="84" data-mode="value">
+      <p class="qtext">A cyclist rides at a steady 7 m s<sup>&minus;1</sup> for 12 seconds. How many metres does the cyclist travel? Type the number only.</p>
+      <ol class="ladder"><li>Check the units: m s<sup>&minus;1</sup> times s gives m.</li><li>Multiply the speed by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="19">You added the speed and the time. They have different units, so they cannot be added: multiply.</li>
+        <li data-if="0.5833;0.58">You divided the speed by the time. That gives a number with the unit m s<sup>&minus;2</sup>, not metres.</li>
+      </ul>
+      <div class="solution"><p>{m:7*12=84} metres. The units agree: m s<sup>&minus;1</sup> &times; s = m.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Changing between km/h and m/s</h2>
+    <p><b>An example first.</b> A train travels at 36 kilometres per hour. In 1 hour it goes 36 kilometres, which is {m:36*1000=36000} metres. There are 3600 seconds in an hour. So in 1 second it goes {m:frac(36000, 3600)=10} metres: 10 m s<sup>&minus;1</sup>.</p>
+    <p>The same steps work for any speed: multiply the number of kilometres by 1000, then divide by 3600. Doing both at once, you divide by {m:frac(3600, 1000)=3.6}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to change km h<sup>&minus;1</sup> into m s<sup>&minus;1</sup>, divide by 3.6. To change m s<sup>&minus;1</sup> into km h<sup>&minus;1</sup>, multiply by 3.6.</p>
+    </div>
+    <p><b>Why multiply for the other direction?</b> Take 1 metre per second. In 3600 seconds, which is 1 hour, it covers 3600 metres, which is 3.6 kilometres. So 1 m s<sup>&minus;1</sup> is 3.6 km h<sup>&minus;1</sup>. A speed in m s<sup>&minus;1</sup> always has the smaller number, so check which is which.</p>
+    <div class="worked">
+      <h3>Worked example: km/h to m/s</h3>
+      <p>A lorry travels at 63 km h<sup>&minus;1</sup>. Write this speed in m s<sup>&minus;1</sup>.</p>
+      <ol class="steps"><li>Kilometres to metres: {m:63*1000=63000} metres in each hour.</li><li>Hours to seconds: divide by 3600: {m:frac(63000, 3600)=17.5}.</li></ol>
+      <p>The speed is 17.5 m s<sup>&minus;1</sup>. As a check, 17.5 is smaller than 63, as it should be.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: m/s to km/h</h3>
+      <p>A runner has a speed of 8 m s<sup>&minus;1</sup>. Write this in km h<sup>&minus;1</sup>.</p>
+      <ol class="steps"><li>In 1 second the runner goes 8 metres. In 1 hour, which is 3600 seconds, the runner goes {m:8*3600=28800} metres.</li><li>Change metres to kilometres: {m:frac(28800, 1000)=28.8}.</li></ol>
+      <p>The speed is 28.8 km h<sup>&minus;1</sup>. This is the same as {m:8*3.6=28.8}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which is faster?</h3>
+      <p>A bus travels at 25 m s<sup>&minus;1</sup>. A coach travels at 85 km h<sup>&minus;1</sup>. Which is faster?</p>
+      <ol class="steps"><li>Put both in the same unit. Change the coach: {m:frac(85, 3.6)=23.6} m s<sup>&minus;1</sup>, to 3 significant figures.</li><li>Compare: 25 is greater than 23.6.</li></ol>
+      <p>The bus is faster. Changing the bus to km h<sup>&minus;1</sup> gives the same answer: {m:25*3.6=90}, and 90 is greater than 85.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A car travels at 99 km h<sup>&minus;1</sup>. Write this speed in m s<sup>&minus;1</sup>.</p>
+      <ol class="steps"><li>Kilometres to metres: {m:99*1000=}<span class="blank" data-answers="99000">___</span> metres in each hour.</li><li>Divide by 3600: {m:frac(99000, 3600)=}<span class="blank" data-answers="27.5">___</span> m s<sup>&minus;1</sup>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>99 kilometres is 99000 metres, and 99000 divided by 3600 is 27.5. The speed is 27.5 m s<sup>&minus;1</sup>. Dividing by 3.6 gives the same number.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: changing speed units</h2>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">A train travels at 108 km h<sup>&minus;1</sup>. Write its speed in m s<sup>&minus;1</sup>. Type the number only.</p>
+      <ol class="ladder"><li>You are going from km h<sup>&minus;1</sup> to m s<sup>&minus;1</sup>: the number gets smaller.</li><li>Divide 108 by 3.6.</li></ol>
+      <ul class="wrong">
+        <li data-if="388.8">You multiplied by 3.6. A speed in m s<sup>&minus;1</sup> is a smaller number than the same speed in km h<sup>&minus;1</sup>: divide.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(108, 3.6)=30} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">A boat travels at 15 m s<sup>&minus;1</sup>. Write its speed in km h<sup>&minus;1</sup>. Type the number only.</p>
+      <ol class="ladder"><li>You are going from m s<sup>&minus;1</sup> to km h<sup>&minus;1</sup>: the number gets bigger.</li><li>Multiply 15 by 3.6.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.1667;4.17">You divided by 3.6. That goes the other way, from km h<sup>&minus;1</sup> to m s<sup>&minus;1</sup>.</li>
+      </ul>
+      <div class="solution"><p>{m:15*3.6=54} km h<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="22.5" data-mode="value">
+      <p class="qtext">A runner covers 100 metres in 16 seconds at a steady speed. Find the speed in km h<sup>&minus;1</sup>. Type the number only.</p>
+      <ol class="ladder"><li>Find the speed in m s<sup>&minus;1</sup> first: distance divided by time.</li><li>{m:frac(100, 16)=6.25} m s<sup>&minus;1</sup>. Now change the unit.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.25">That is the speed in m s<sup>&minus;1</sup>. The question asks for km h<sup>&minus;1</sup>: multiply by 3.6.</li>
+        <li data-if="1.736">You divided by 3.6 where you should multiply.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(100, 16)=6.25} m s<sup>&minus;1</sup>, and {m:6.25*3.6=22.5} km h<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="104" data-mode="value">
+      <p class="qtext">A cheetah runs at 29 m s<sup>&minus;1</sup>. Write this in km h<sup>&minus;1</sup>, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>m s<sup>&minus;1</sup> to km h<sup>&minus;1</sup>: multiply by 3.6.</li><li>{m:29*3.6=104.4}. Round to 3 significant figures.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.06;8.0556">You divided by 3.6. To go from m s<sup>&minus;1</sup> to km h<sup>&minus;1</sup>, multiply.</li>
+        <li data-if="104.4">That is right but not rounded. Give 3 significant figures.</li>
+      </ul>
+      <div class="solution"><p>{m:29*3.6=104.4}, which is 104 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these three speeds is the greatest?</p>
+      <ul class="options">
+        <li data-correct>75 km h<sup>&minus;1</sup></li>
+        <li data-why="20 m/s is 72 km/h (20 times 3.6), which is less than 75 km/h.">20 m s<sup>&minus;1</sup></li>
+        <li data-why="70 km/h is about 19.4 m/s, which is less than 75 km/h (about 20.8 m/s).">70 km h<sup>&minus;1</sup></li>
+      </ul>
+      <ol class="ladder"><li>Compare speeds only when they are in the same unit.</li><li>Change 20 m s<sup>&minus;1</sup> into km h<sup>&minus;1</sup> by multiplying by 3.6.</li></ol>
+      <div class="solution"><p>In km h<sup>&minus;1</sup> the speeds are 72, 75 and 70. The greatest is 75 km h<sup>&minus;1</sup>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Mass and weight</h2>
+    <p>In everyday speech &ldquo;a 60 kilo person&rdquo; means a mass of 60 kilograms. In mechanics the two words mean different things.</p>
+    <ul class="tick">
+      <li><b>Mass</b> is how much matter an object has. Its unit is the kilogram. It is the same on Earth, on the Moon and in space.</li>
+      <li><b>Weight</b> is the force of gravity pulling the object towards the Earth. Its unit is the newton, because it is a force. It is smaller on the Moon, where gravity is weaker.</li>
+    </ul>
+    <p><b>An example first.</b> Gravity makes any falling object gain speed at the same rate when nothing else acts: 9.8 metres per second more every second. That rate is called <em>g</em>, so {m:g=9.8} m s<sup>&minus;2</sup>. A newton is the force that gives 1 kilogram an acceleration of 1 m s<sup>&minus;2</sup> (lesson 2). So the force that gives 1 kilogram an acceleration of 9.8 m s<sup>&minus;2</sup> is 9.8 newtons: a mass of 1 kilogram weighs 9.8 newtons. A mass of 3 kilograms weighs three times as much, {m:3*9.8=29.4} newtons.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the weight of an object is {m:W=mg}. Here {m:W} is the weight in newtons, {m:m} is the mass in kilograms, and {m:g} is 9.8 m s<sup>&minus;2</sup> unless the question says otherwise. (On this page the letter {m:m} always means a mass. A distance in metres is written with the word or inside a unit such as m s<sup>&minus;1</sup>.) The weight acts straight down.</p>
+    </div>
+    <p><b>How accurate?</b> The value 9.8 is accurate to only 2 significant figures (the true value changes a little from place to place), so an answer should not be given to more than 3 significant figures. If a question leaves {m:g} as a letter, leave it as a letter in the answer.</p>
+    <div class="worked">
+      <h3>Worked example: the weight of a block</h3>
+      <p>A block of mass 5 kg rests on a table. Find its weight.</p>
+      <ol class="steps"><li>The mass is in kilograms already.</li><li>{m:W=mg=5*9.8=49}.</li></ol>
+      <p>The weight is 49 newtons, acting straight down. The table pushes up on the block with a force R. The figure shows both.</p>
+    </div>
+    <figure class="figure-lg">{fig:units-modelling-block-on-table}<figcaption>The block is drawn as a rectangle. Its weight W acts down from the block, and the table&rsquo;s upward push R acts up from the block. Each arrow starts on the block and points the way its force acts.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: from the weight back to the mass</h3>
+      <p>A crate has a weight of 147 newtons. Find its mass.</p>
+      <ol class="steps"><li>{m:W=mg}, so {m:147=m*9.8}.</li><li>Divide both sides by 9.8: {m:m=frac(147, 9.8)=15}.</li></ol>
+      <p>The mass is 15 kilograms.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a mass in grams</h3>
+      <p>An apple has a mass of 300 grams. Find its weight, to 3 significant figures.</p>
+      <ol class="steps"><li>Change to kilograms first: {m:frac(300, 1000)=0.3}.</li><li>{m:W=0.3*9.8=2.94}.</li></ol>
+      <p>The weight is 2.94 newtons. If you had put 300 into the formula you would get 2940 newtons, about the weight of a car engine.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A suitcase has a mass of 14 kg. Find its weight in newtons.</p>
+      <ol class="steps"><li>The mass is in kilograms, so use it as it is.</li><li>{m:W=14*9.8=}<span class="blank" data-answers="137.2">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:14*9.8=137.2}. The weight is 137.2 newtons.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mass and weight</h2>
+    <div class="q" data-answers="392" data-mode="value">
+      <p class="qtext">A girl has a mass of 40 kg. Find her weight in newtons. Type the number only.</p>
+      <ol class="ladder"><li>Weight is mass times g, with g equal to 9.8.</li><li>Multiply 40 by 9.8.</li></ol>
+      <ul class="wrong">
+        <li data-if="400">You used g = 10. Use 9.8 unless the question says otherwise.</li>
+        <li data-if="4.08;4.0816">You divided by 9.8. Weight is the mass <em>times</em> g.</li>
+      </ul>
+      <div class="solution"><p>{m:W=40*9.8=392}. Her weight is 392 newtons.</p></div>
+    </div>
+    <div class="q" data-answers="5.88" data-mode="value">
+      <p class="qtext">A bag of sugar has a mass of 600 grams. Find its weight in newtons. Type the number only.</p>
+      <ol class="ladder"><li>Change the mass to kilograms first.</li><li>{m:frac(600, 1000)=0.6}. Now multiply by 9.8.</li></ol>
+      <ul class="wrong">
+        <li data-if="5880">You used 600 where the mass must be in kilograms. Change to kilograms first: 600 grams is 0.6 kilograms.</li>
+        <li data-if="0.6">That is the mass in kilograms. Multiply it by 9.8 to get the weight.</li>
+      </ul>
+      <div class="solution"><p>{m:600/1000=0.6} kilograms, and {m:W=0.6*9.8=5.88} newtons.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">A sack has a weight of 196 newtons. Find its mass in kilograms. Type the number only.</p>
+      <ol class="ladder"><li>{m:W=mg}, so the mass is the weight divided by g.</li><li>Divide 196 by 9.8.</li></ol>
+      <ul class="wrong">
+        <li data-if="1920.8">You multiplied by 9.8. You are going from the weight back to the mass, so divide.</li>
+      </ul>
+      <div class="solution"><p>{m:m=frac(196, 9.8)=20}. The mass is 20 kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="11760" data-mode="value">
+      <p class="qtext">A small bus has a mass of 1.2 tonnes. Find its weight in newtons. Type the number only.</p>
+      <ol class="ladder"><li>Change the mass to kilograms first.</li><li>1.2 tonnes is {m:1.2*1000=1200} kilograms. Then multiply by 9.8.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.76">You multiplied 1.2 by 9.8. The mass must be in kilograms: 1.2 tonnes is 1200 kilograms.</li>
+      </ul>
+      <div class="solution"><p>{m:W=1200*9.8=11760}. The weight is 11760 newtons.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An astronaut has a mass of 80 kg on Earth. On the Moon, where gravity is weaker, which statement is true?</p>
+      <ul class="options">
+        <li data-correct>The mass is still 80 kg, and the weight is less</li>
+        <li data-why="Mass is the amount of matter, and the astronaut has not lost any. Only the pull of gravity changes.">The mass is less, and the weight is the same</li>
+        <li data-why="Mass does not change with place. The astronaut is made of the same matter on the Moon.">Both the mass and the weight are less</li>
+      </ul>
+      <ol class="ladder"><li>Which of the two measures the amount of matter?</li><li>Which of the two is a force from gravity?</li></ol>
+      <div class="solution"><p>Mass is the amount of matter, so it stays 80 kg. Weight is the pull of gravity, which is smaller on the Moon.</p></div>
+    </div>
+    <div class="q" data-answers="7g;7*g" data-mode="exact">
+      <p class="qtext">A particle has a mass of 7 kg, and the question tells you to leave g as a letter. Write its weight in newtons in terms of g. Type it like <span class="typed">5g</span>.</p>
+      <ol class="ladder"><li>Weight is mass times g.</li><li>Write the number first, then g.</li></ol>
+      <ul class="wrong">
+        <li data-if="68.6">That is {m:7*9.8}. The question says to leave g as a letter.</li>
+      </ul>
+      <div class="solution"><p>{m:W=mg=7g}. The weight is 7g newtons.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Models and their words</h2>
+    <p><b>An example first.</b> A ball is thrown across a field. A full description would need its size, its spin, the wind, the grass and the air. You cannot solve that. Instead you write a <em>model</em>: a simpler version of the situation that you can solve, and that is close enough to the real thing for the question you are asking.</p>
+    <div class="key">
+      <p><b>Key idea:</b> every model leaves something out. A good mechanics answer says what has been left out, and what would change if it mattered.</p>
+    </div>
+    <p>Mechanics has a standard set of words for what is left out. Each word is a promise about the model.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> The object is treated as a single point with a mass. Its size, shape and any turning are ignored. <em>If it fails:</em> a long plank can tip or spin, and a point cannot, so you would have to take moments (see <em>Moments and rigid bodies</em>).</li>
+      <li><b>Rigid body.</b> The object has a size but does not bend, stretch or squash. <em>If it fails:</em> a bendy plank sags under a load.</li>
+      <li><b>Light.</b> The mass is so small it is taken as zero. <em>If it fails:</em> a heavy rope has weight of its own, so the pull is bigger at the top than at the bottom.</li>
+      <li><b>Inextensible.</b> A string cannot stretch, so its length stays the same. <em>If it fails:</em> a stretchy string lets the two ends move by different amounts.</li>
+      <li><b>Smooth.</b> There is no friction between the two surfaces, so the only force the surface gives is at a right angle to it. <em>If it fails:</em> a rough surface also drags along the surface.</li>
+      <li><b>Rough.</b> Friction acts between the two surfaces, along the surface.</li>
+      <li><b>Uniform.</b> The mass is spread evenly, so the weight acts at the centre, the middle of the object. <em>If it fails:</em> a hammer with a heavy head has its weight acting near the head.</li>
+      <li><b>Thin.</b> The thickness is ignored, so a rod is a line and a sheet is a flat shape.</li>
+      <li><b>No air resistance.</b> The air does not push against the object. <em>If it fails:</em> a feather falls much more slowly than a stone.</li>
+    </ul>
+    <div class="worked">
+      <h3>Worked example: a ball in flight</h3>
+      <p>A ball is thrown across a field. Model it as a particle, with no air resistance. Which forces act on it once it has left the hand?</p>
+      <ol class="steps"><li>As a particle, the ball is a dot. Its size, its spin and the way the air flows round it are ignored.</li><li>With no air resistance, the air gives no force.</li><li>Gravity still pulls on the ball, so its weight W acts straight down.</li><li>Nothing is touching it now, so there is no force from the hand.</li></ol>
+      <p>The only force is the weight. The dashed arrow shows the way the ball is moving. It is not a force.</p>
+    </div>
+    <figure class="figure-lg">{fig:units-modelling-ball-in-flight}<figcaption>The ball is a dot. The solid arrow W is the weight, and it points straight down. The dashed arrow v shows the direction of motion, which is not the same as the direction of the force.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a string over a pulley</h3>
+      <p>Two particles, A and B, hang from the ends of a string that passes over a pulley. The string is light and inextensible, and the pulley is smooth. What do these words let you say?</p>
+      <ol class="steps"><li>Light: the string has no mass. A string with mass would need a bigger pull near the top to hold up its own weight. So the pull in the string, called the <em>tension</em> T, is the same size along a straight piece of it.</li><li>Smooth pulley: there is no friction at the pulley, so nothing is lost as the string goes over it. The tension is the same size on both sides.</li><li>Inextensible: the string cannot stretch, so if A rises 1 metre, B falls 1 metre. The two particles have the same speed at every moment, and the accelerations are the same size.</li></ol>
+      <p>So the figure shows the same T on both sides and the same a for both.</p>
+    </div>
+    <figure class="figure-lg">{fig:units-modelling-light-string}<figcaption>A and B on a light inextensible string over a smooth pulley. T is the same on both sides. The dashed arrows show A moving up and B moving down, with accelerations of the same size.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a smooth slope and a rough slope</h3>
+      <p>A block rests on a slope at 30&deg; to the ground. Compare the forces on it when the slope is smooth and when it is rough.</p>
+      <ol class="steps"><li>Both ways, the weight W acts straight down.</li><li>Both ways, the slope pushes the block away from the slope at a right angle: the normal reaction R. &ldquo;Normal&rdquo; means at a right angle.</li><li>Smooth: there is no friction, so there are no other forces.</li><li>Rough: friction F also acts, along the slope. It acts the way that stops the block from sliding, which here is up the slope.</li></ol>
+      <p>Smooth means two forces on the block, and rough means three.</p>
+    </div>
+    <figure class="figure-lg">{fig:units-modelling-smooth-slope}<figcaption>The smooth slope. W points straight down, and R points away from the slope at a right angle to it.</figcaption></figure>
+    <figure class="figure-lg">{fig:units-modelling-rough-slope}<figcaption>The same slope when it is rough. There is now a third force, F, along the surface of the slope.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a uniform beam</h3>
+      <p>A uniform beam is 4 metres long. It is held up at two points near its ends. Where is its weight drawn?</p>
+      <ol class="steps"><li>Uniform: the mass is spread evenly, so the two halves of the beam weigh the same.</li><li>The two halves balance about the middle, so the single weight W is drawn there, 2 metres from each end.</li></ol>
+      <p>The beam is also treated as thin and rigid: a line that does not bend.</p>
+    </div>
+    <figure class="figure-lg">{fig:units-modelling-uniform-beam}<figcaption>The beam is held up by R and S. The weight W is one arrow at the middle, with each half marked as 2 metres.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A stone is dropped from a bridge. Model it as a particle with no air resistance.</p>
+      <ol class="steps"><li>The only force on the stone as it falls is its <span class="blank" data-answers="weight;W">___</span>.</li><li>A feather dropped at the same time in the real world falls more slowly, because the model leaves out <span class="blank" data-answers="air resistance;the air">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>With no air resistance, the only force is the stone&rsquo;s weight. A feather has a large surface for its weight, so the air matters a lot to it, and the &ldquo;no air resistance&rdquo; model does not describe a feather well.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: modelling words</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A rope in a problem is described as light. What does that mean?</p>
+      <ul class="options">
+        <li data-correct>Its mass is so small that it is taken as zero</li>
+        <li data-why="That describes an inextensible rope. Light is about the rope&rsquo;s mass.">It cannot stretch</li>
+        <li data-why="Light does not mean a little to carry. In a model it means the mass is taken as zero.">It is comfortable to carry</li>
+      </ul>
+      <ol class="ladder"><li>Look at the list of modelling words.</li><li>Light is about mass.</li></ol>
+      <div class="solution"><p>Light means the mass is so small that it is ignored. An inextensible rope is the one that cannot stretch.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these statements means that friction is ignored?</p>
+      <ul class="options">
+        <li data-correct>The surface is smooth</li>
+        <li data-why="Rough is the opposite: friction acts.">The surface is rough</li>
+        <li data-why="Uniform is about how the mass is spread out, not about friction.">The object is uniform</li>
+        <li data-why="Light is about a very small mass, not about friction.">The string is light</li>
+      </ul>
+      <ol class="ladder"><li>Think about a smooth floor.</li><li>Which two words are opposites?</li></ol>
+      <div class="solution"><p>On a smooth surface there is no friction, so the surface can only push at a right angle to itself.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A uniform rod AB has a length of 5 metres. How far from A is the point where its weight acts? Type the number only.</p>
+      <ol class="ladder"><li>Uniform means the weight acts at the middle.</li><li>Half of the length.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the whole length. The weight acts at the middle, which is halfway.</li>
+        <li data-if="10">You doubled the length. Halve it to find the middle.</li>
+      </ul>
+      <div class="solution"><p>The weight of a uniform rod acts at its middle: {m:frac(5, 2)=2.5} metres from A.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two particles P and Q are joined by a light inextensible string over a smooth pulley, as in the figure. The pull on P is marked, and the pull on Q is not known. What can you say about the pull on Q?</p>
+      <figure class="qfig-lg">{fig:units-modelling-question-string}</figure>
+      <ul class="options">
+        <li data-correct>It is the same size as the pull on P</li>
+        <li data-why="The string is light and the pulley is smooth, so the pull does not change over the pulley. The height of Q makes no difference.">It is bigger, because Q hangs lower</li>
+        <li data-why="A smooth pulley takes nothing from the pull, and a light string has no weight to take it away either.">It is smaller, because the string goes round the pulley</li>
+      </ul>
+      <ol class="ladder"><li>What does &ldquo;light&rdquo; tell you about the string?</li><li>What does &ldquo;smooth&rdquo; tell you about the pulley?</li></ol>
+      <div class="solution"><p>The string is light, so the pull is the same all along a straight piece, and the pulley is smooth, so the pull is the same either side of it. The two pulls are equal in size.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A box is pushed to the right along a rough table. It is modelled as a particle, as in the figure. The arrow marked with a question mark points the opposite way to the push. Which force is it most likely to be?</p>
+      <figure class="qfig-lg">{fig:units-modelling-question-table}</figure>
+      <ul class="options">
+        <li data-correct>Friction between the box and the table</li>
+        <li data-why="The weight acts straight down, and W is already on the figure.">The weight of the box</li>
+        <li data-why="The reaction R acts up at a right angle to the table, and it is already on the figure.">The normal reaction of the table</li>
+      </ul>
+      <ol class="ladder"><li>Which force acts along the surface of a rough table?</li><li>It acts against the way the box is being pushed.</li></ol>
+      <div class="solution"><p>A rough surface gives friction along the surface, and friction acts against the motion or the push. The weight and the normal reaction are the vertical arrows.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these statements tells you that two particles joined by one tight string have the same speed as each other?</p>
+      <ul class="options">
+        <li data-correct>The string is inextensible</li>
+        <li data-why="Light is about the string&rsquo;s mass. It tells you about the size of the tension, not the speeds.">The string is light</li>
+        <li data-why="Smooth is about friction. It does not link the speeds of the two particles.">The pulley is smooth</li>
+      </ul>
+      <ol class="ladder"><li>If one end of the string moves 1 metre, what must happen to the other end?</li><li>Which property stops the string from getting longer?</li></ol>
+      <div class="solution"><p>A string that cannot stretch keeps its length, so both ends move the same distance in the same time. They have the same speed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every number on this page comes from a model. Here are the assumptions it makes, and what changes if each one fails.</p>
+    <ul class="tick">
+      <li><b>g is 9.8 everywhere.</b> The pull of gravity changes a little with height and with place on the Earth. If you needed more than 3 significant figures, you would need the true value for the place.</li>
+      <li><b>Objects are particles.</b> The block, ball, crate and suitcase are dots with a mass. If the size mattered, for example when something could tip over, you would also need to know where each force acts (see <em>Moments and rigid bodies</em>).</li>
+      <li><b>There is no air resistance.</b> The ball and the stone feel only their weight. For a feather, a parachute or a car at speed, the air gives a large force against the motion, and the answers would be wrong without it.</li>
+      <li><b>Strings are light and inextensible, and pulleys are smooth.</b> Then the tension is the same on both sides of the pulley, and the particles move together. A heavy string would have a different pull at each point, and a stretchy one would let the particles move by different amounts.</li>
+      <li><b>Surfaces are smooth unless the question says rough.</b> A smooth surface gives only a push at a right angle to itself. Real surfaces always have some friction, so smooth is a model of a very slippery surface such as ice.</li>
+      <li><b>Beams are uniform, thin and rigid.</b> The weight is one arrow at the middle, and the beam does not bend. A tapered or bendy beam would break these.</li>
+      <li><b>Unit changes are exact.</b> 1 kilometre is exactly 1000 metres, and 1 hour is exactly 3600 seconds, so a unit change adds no error. Only a rounded value of g or a rounded measurement does.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a formula to its units, and from a failed prediction to the assumption</h2>
+    <p>So far you have started from a quantity and found its unit, and started from a situation and named the model. Now turn both round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From a quantity to its unit, and from a situation to the words of its model. A speed is in m s<sup>&minus;1</sup>, and a feather falling is modelled with no air resistance only if you accept the answer will be wrong.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a formula to its unit: if the units on the two sides do not match, the formula is wrong. And from a prediction that disagrees with an experiment back to the assumption that failed: find which modelling word the real object does not satisfy.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking a formula by its units</h3>
+      <p>A student writes that the weight of a block is {m:W=frac(m, g)}. Is this possible?</p>
+      <ol class="steps"><li>The unit of {m:m} is kg and the unit of {m:g} is m s<sup>&minus;2</sup>.</li><li>Dividing kg by m s<sup>&minus;2</sup> gives kg m<sup>&minus;1</sup> s<sup>2</sup>.</li><li>A weight is in newtons, which is kg m s<sup>&minus;2</sup>. These do not match.</li></ol>
+      <p>The formula is wrong. With {m:W=mg} the unit is kg &times; m s<sup>&minus;2</sup>, which is kg m s<sup>&minus;2</sup>, a newton. A unit check can show that a formula is wrong. It cannot show that one is right, because it cannot see a number such as a half.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which assumption failed?</h3>
+      <p>A sheet of paper and a coin are dropped from the same height. The model with no air resistance says they land together. The coin lands first. Which assumption does the paper break?</p>
+      <ol class="steps"><li>The model treats both as particles with only a weight acting.</li><li>The paper is wide and light, so the air pushes up on it with a force that is large compared with its weight.</li><li>The coin is small and heavy, so the same air hardly matters to it.</li></ol>
+      <p>The assumption that fails is &ldquo;no air resistance&rdquo;. To fix the model, add a force from the air that acts against the motion.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Check by units whether {m:d=vt} is possible for a distance {m:d} in metres, a speed {m:v} in m s<sup>&minus;1</sup> and a time {m:t} in seconds.</p>
+      <ol class="steps"><li>The unit of {m:vt} is m s<sup>&minus;1</sup> &times; s, and the seconds cancel to leave <span class="blank" data-answers="m;metres">___</span>.</li><li>That is the unit of a distance, so the formula passes the check.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>m s<sup>&minus;1</sup> times s is m, because s<sup>&minus;1</sup> times s is s<sup>0</sup>, which is 1. A distance is in metres, so the units on the two sides match.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student writes: speed = time &divide; distance. What does a unit check say about this?</p>
+      <ul class="options">
+        <li data-correct>It gives seconds per metre, which is not a unit of speed, so the formula is wrong</li>
+        <li data-why="The unit of time divided by distance is s per m, not m per s. It is the wrong way up.">It gives metres per second, so the formula is right</li>
+        <li data-why="The check is possible. Seconds divided by metres is a perfectly good unit, it just is not the unit of a speed.">A unit check cannot be done on this formula</li>
+      </ul>
+      <ol class="ladder"><li>Put the units into the formula: seconds divided by metres.</li><li>Compare with the unit of speed, m s<sup>&minus;1</sup>.</li></ol>
+      <div class="solution"><p>Seconds divided by metres is s m<sup>&minus;1</sup>, the wrong way up compared with metres per second. Speed is distance divided by time.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A model says a heavy load on a rope and a light load on the same rope always have accelerations of the same size. In an experiment the rope visibly stretches and the loads move by different amounts. Which assumption has failed?</p>
+      <ul class="options">
+        <li data-correct>The rope is inextensible</li>
+        <li data-why="The rope stretching has nothing to do with friction. Smooth is about friction between surfaces.">The surface is smooth</li>
+        <li data-why="The rope stretching is not about its mass. Light is about the rope&rsquo;s mass.">The rope is light</li>
+      </ul>
+      <ol class="ladder"><li>What does the rope do in the experiment that the model says it cannot?</li><li>Which modelling word says a string cannot stretch?</li></ol>
+      <div class="solution"><p>The model needs a rope that cannot stretch. A rope that stretches breaks the &ldquo;inextensible&rdquo; assumption.</p></div>
+    </div>
+    <div class="q" data-answers="1.6" data-mode="value">
+      <p class="qtext">On a small moon, a rock of mass 6 kg has a weight of 9.6 newtons. Find g on the moon, in m s<sup>&minus;2</sup>. Type the number only.</p>
+      <ol class="ladder"><li>{m:W=mg} on the moon, with g unknown.</li><li>Divide the weight by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="57.6">You multiplied the weight by the mass. To find g, divide the weight by the mass.</li>
+        <li data-if="0.625">You divided the mass by the weight. The weight goes on top.</li>
+      </ul>
+      <div class="solution"><p>{m:g=frac(W, m)=frac(9.6, 6)=1.6} m s<sup>&minus;2</sup>. The unit check: newtons divided by kilograms is kg m s<sup>&minus;2</sup> over kg, which is m s<sup>&minus;2</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A parachutist is modelled as a particle with no air resistance. In real life the parachutist falls much more slowly than the model says. What is the smallest change to the model that explains this?</p>
+      <ul class="options">
+        <li data-correct>Add an upward force from the air that acts against the motion</li>
+        <li data-why="Gravity is unchanged. The parachutist has the same mass, so the same weight.">Reduce the weight of the parachutist</li>
+        <li data-why="Making the parachutist rigid or light changes nothing about the air.">Say that the parachutist is light</li>
+      </ul>
+      <ol class="ladder"><li>Which assumption in the model is the one that is not true in real life?</li><li>Which force would the parachute give?</li></ol>
+      <div class="solution"><p>The model leaves out air resistance. Adding it as a force against the motion makes the model fall more slowly, as the parachutist does.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Dev changes 90 km h<sup>&minus;1</sup> to m s<sup>&minus;1</sup> by working out {m:90*3.6=324}. What has he done wrong?</p>
+      <ul class="options">
+        <li data-correct>He should have divided by 3.6, because m s<sup>&minus;1</sup> gives a smaller number than km h<sup>&minus;1</sup></li>
+        <li data-why="3.6 is the right number. It is the direction, multiply or divide, that is wrong.">He should have used 36 instead of 3.6</li>
+        <li data-why="Nothing needs adding. The mistake is in multiplying where the working should divide.">He should have added 3.6</li>
+      </ul>
+      <ol class="ladder"><li>Is a speed of 324 m s<sup>&minus;1</sup> believable for a vehicle going 90 kilometres in an hour?</li><li>Which way does the number move when you go from km h<sup>&minus;1</sup> to m s<sup>&minus;1</sup>?</li></ol>
+      <div class="solution"><p>He multiplied. To go to m s<sup>&minus;1</sup> you divide by 3.6: {m:frac(90, 3.6)=25}. The result of 324 was a warning, because 324 metres every second is faster than a jet.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ava says: &ldquo;A 3 kg bag has a weight of 3 kg.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>Weight is a force, so it is in newtons. The weight is {m:3*9.8=29.4} newtons</li>
+        <li data-why="Mass and weight are different quantities. The weight is not equal to the mass in kilograms.">Nothing is wrong, because weight and mass are the same</li>
+        <li data-why="The weight is bigger than the mass number, not smaller, because it is 9.8 times the mass.">The weight should be 3 divided by 9.8 newtons</li>
+      </ul>
+      <ol class="ladder"><li>What is the unit of a force?</li><li>Use {m:W=mg}.</li></ol>
+      <div class="solution"><p>Mass is in kilograms and weight is a force in newtons: {m:W=3*9.8=29.4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Mo says: &ldquo;The string is light, so the tension in the string is zero.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>A light string has no mass, but it can still pull on the things it joins, so the tension is not zero</li>
+        <li data-why="Light does not mean the string breaks. It means the mass is taken as zero.">A light string would break, so there is no tension</li>
+        <li data-why="Nothing is wrong would mean a string with no mass cannot pull. A string can pull without having mass.">Nothing is wrong</li>
+      </ul>
+      <ol class="ladder"><li>What does &ldquo;light&rdquo; say about the string: its mass, or its pull?</li><li>Can a string with no mass still be pulled tight by the particles on its ends?</li></ol>
+      <div class="solution"><p>Light is about the string&rsquo;s mass, not about the force in it. The two particles still pull on the string, so the tension is not zero.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="637" data-mode="value">
+      <p class="qtext">A skier has a mass of 65 kg. Find the skier&rsquo;s weight in newtons. Type the number only.</p>
+      <ol class="ladder"><li>Weight is mass times g.</li><li>Multiply 65 by 9.8.</li></ol>
+      <ul class="wrong">
+        <li data-if="650">You used g = 10. Use 9.8 unless the question says otherwise.</li>
+        <li data-if="6.63;6.6327">You divided by 9.8. Weight is mass <em>times</em> g.</li>
+      </ul>
+      <div class="solution"><p>{m:W=65*9.8=637}. The weight is 637 newtons.</p></div>
+    </div>
+    <div class="q" data-answers="250" data-mode="value">
+      <p class="qtext">A bus travels at a steady 45 km h<sup>&minus;1</sup>. How many metres does it travel in 20 seconds? Type the number only.</p>
+      <ol class="ladder"><li>Change the speed to m s<sup>&minus;1</sup> first.</li><li>{m:frac(45, 3.6)=12.5} m s<sup>&minus;1</sup>. Then multiply by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="900">You multiplied 45 by 20 without changing the speed to m s<sup>&minus;1</sup> first.</li>
+        <li data-if="0.625">You divided the speed in m s<sup>&minus;1</sup> by the time. Distance is speed times time.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(45, 3.6)=12.5} m s<sup>&minus;1</sup>, and {m:12.5*20=250} metres.</p></div>
+    </div>
+    <div class="q" data-answers="6.08" data-mode="value">
+      <p class="qtext">A tablet has a mass of 620 grams. Find its weight in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Change to kilograms first.</li><li>{m:frac(620, 1000)=0.62}. Multiply by 9.8, then round.</li></ol>
+      <ul class="wrong">
+        <li data-if="6076">You used 620 where the mass must be in kilograms. Divide by 1000 first.</li>
+        <li data-if="6.076">That is right but not rounded. Give 3 significant figures.</li>
+      </ul>
+      <div class="solution"><p>{m:0.62*9.8=6.076}, which is 6.08 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these quantities is measured in newtons?</p>
+      <ul class="options">
+        <li data-correct>The weight of a stone</li>
+        <li data-why="The mass of a stone is in kilograms.">The mass of a stone</li>
+        <li data-why="The speed of a stone is in metres per second.">The speed of a stone</li>
+      </ul>
+      <ol class="ladder"><li>A newton is the unit of force.</li><li>Which of the three is a force?</li></ol>
+      <div class="solution"><p>Weight is a force, so it is in newtons. Mass is in kilograms and speed is in metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A car speeds up steadily from rest to 54 km h<sup>&minus;1</sup> in 7.5 seconds. Find its acceleration in m s<sup>&minus;2</sup>. Type the number only.</p>
+      <ol class="ladder"><li>Change 54 km h<sup>&minus;1</sup> to m s<sup>&minus;1</sup> first.</li><li>{m:frac(54, 3.6)=15}. Then divide the change in speed by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.2">You divided 54 by 7.5 without changing to m s<sup>&minus;1</sup> first.</li>
+        <li data-if="15">That is the final speed in m s<sup>&minus;1</sup>. Divide it by the time to find the acceleration.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(54, 3.6)=15} m s<sup>&minus;1</sup>, and {m:frac(15-0, 7.5)=2} m s<sup>&minus;2</sup>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Take g as 9.8 m s<sup>&minus;2</sup>.</p>
+    <h3>Question 1 (5 marks)</h3>
+    <p>A van has a mass of 1.8 tonnes and is driven at a steady speed of 90 km h<sup>&minus;1</sup>.</p>
+    <div class="q" data-answers="1800" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Write the mass of the van in kilograms. Type the number only.</p>
+      <ol class="ladder"><li>1 tonne is 1000 kilograms.</li><li>Multiply 1.8 by 1000.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0018">You divided. A kilogram is the smaller unit, so there are more of them: multiply by 1000.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:1.8*1000=1800} kilograms.</p>
+        <ul class="markscheme"><li><b>B1</b> for 1800</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Write the speed of the van in m s<sup>&minus;1</sup>. Type the number only.</p>
+      <ol class="ladder"><li>Changing from km h<sup>&minus;1</sup> to m s<sup>&minus;1</sup> makes the number smaller.</li><li>Divide by 3.6.</li></ol>
+      <ul class="wrong">
+        <li data-if="324">You multiplied by 3.6. Divide to change to m s<sup>&minus;1</sup>.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(90, 3.6)=25} m s<sup>&minus;1</sup>.</p>
+        <ul class="markscheme"><li><b>M1</b> for dividing by 3.6, or for {m:frac(90*1000, 3600)}</li><li><b>A1</b> for 25</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="17600" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the weight of the van in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the mass in kilograms.</li><li>{m:W=mg=1800*9.8}. Then round to 3 significant figures.</li></ol>
+      <ul class="wrong">
+        <li data-if="17.64;17.6">You used 1.8 tonnes as if it were 1.8 kilograms. Use 1800 kilograms.</li>
+        <li data-if="17640">That is right but not rounded to 3 significant figures.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:W=1800*9.8=17640}, which is 17600 newtons to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1800*9.8}</li><li><b>A1</b> for 17600</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (5 marks)</h3>
+    <p>A block B of mass 4 kg rests on a table. A light inextensible string runs from B over a smooth pulley at the edge of the table, and a particle hangs from the other end.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The string is described as light and as inextensible. State what each word lets you say about the motion or the forces. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Light is about the mass of the string. What does that say about the pull at the two ends?</li><li>Inextensible is about the length of the string. What does that say about how B and the hanging particle move?</li></ol>
+      <div class="solution">
+        <p>Light: the string has no mass, so the tension is the same all along the string. Inextensible: the string cannot stretch, so B and the hanging particle move the same distance and have the same speed and the same size of acceleration.</p>
+        <ul class="markscheme"><li><b>B1</b> for light: the tension is the same all along the string</li><li><b>B1</b> for inextensible: B and the particle have the same speed or the same size of acceleration</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] The pulley is smooth. State what this tells you about the tension on the two sides of the pulley. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Smooth means no friction.</li><li>What could a rough pulley do to the pull in the string as it goes round?</li></ol>
+      <div class="solution">
+        <p>With a smooth pulley there is no friction, so the string goes over it without any change in the tension: it is the same on both sides.</p>
+        <ul class="markscheme"><li><b>B1</b> for the tension is the same on both sides of the pulley, because there is no friction</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="39.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the weight of B in newtons. Type the number only.</p>
+      <ol class="ladder"><li>The mass is 4 kilograms.</li><li>Weight is mass times g.</li></ol>
+      <ul class="wrong">
+        <li data-if="40">You used g = 10. Use 9.8.</li>
+        <li data-if="0.4082;0.41">You divided by 9.8. Weight is mass times g.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:W=4*9.8=39.2}. The weight of B is 39.2 newtons.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:4*9.8}</li><li><b>A1</b> for 39.2</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (4 marks)</h3>
+    <p>A parachutist of mass 70 kg falls vertically. A first model treats the parachutist as a particle with no air resistance.</p>
+    <div class="q" data-answers="686" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the weight of the parachutist in newtons. Type the number only.</p>
+      <ol class="ladder"><li>The mass is in kilograms already.</li><li>Multiply by 9.8.</li></ol>
+      <ul class="wrong">
+        <li data-if="700">You used g = 10. Use 9.8.</li>
+        <li data-if="7.14;7.1429">You divided by 9.8. Weight is mass times g.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:W=70*9.8=686}. The weight is 686 newtons.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:70*9.8}</li><li><b>A1</b> for 686</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] In real life, once the parachute opens, the parachutist falls more slowly than this model predicts. Say which assumption fails and what force the improved model needs. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which modelling word in the first model is not true of a parachute?</li><li>In which direction does the air push on a parachute that is falling?</li></ol>
+      <div class="solution">
+        <p>The assumption of no air resistance fails. The improved model needs a force from the air, acting upwards, against the motion.</p>
+        <ul class="markscheme"><li><b>B1</b> for the assumption of no air resistance fails</li><li><b>B1</b> for an upward force from the air, against the motion, is added</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why base units.</b> Mechanics formulas multiply and divide measurements. If every measurement is a multiple of the same three base units, the answer is automatically in the base units too. A mass in grams would give an answer in a unit nobody uses.</li>
+      <li><b>Why km h<sup>&minus;1</sup> and m s<sup>&minus;1</sup> differ by 3.6.</b> A kilometre is 1000 metres and an hour is 3600 seconds. Changing both at once divides by {m:frac(3600, 1000)=3.6}, because there are more seconds in an hour than metres in a kilometre.</li>
+      <li><b>Why weight is {m:mg}.</b> A newton is the force that gives 1 kilogram an acceleration of 1 m s<sup>&minus;2</sup>. A falling object gains 9.8 m s<sup>&minus;1</sup> of speed every second. So each kilogram needs 9.8 newtons of force to do that, and {m:m} kilograms need {m:m} times as much.</li>
+      <li><b>Why a uniform object&rsquo;s weight acts at its middle.</b> If the two halves have the same mass and are the same shape, they pull down with the same force, and the single force that does the same job as both is at the point where they balance, the middle.</li>
+      <li><b>Why a light string has the same tension all along.</b> A piece of string with no mass has no weight of its own. The two forces on it, one from each end, must be equal and opposite, because a piece with no mass cannot be accelerated by an unbalanced force. You will meet this idea in <em>Newton&rsquo;s second law</em>.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Putting a mass in grams or tonnes, or a time in minutes, into a formula without changing it first.</li>
+      <li>Multiplying by 3.6 when you should divide, or the other way round. Check which number should be bigger.</li>
+      <li>Using 10 instead of 9.8 for g.</li>
+      <li>Calling a weight a mass, or giving a weight in kilograms.</li>
+      <li>Putting a dashed motion arrow into a force diagram as if it were a force.</li>
+      <li>Saying a light string has no tension.</li>
+      <li>Giving an answer to more accuracy than g = 9.8 allows.</li>
+      <li>Forgetting that the modelling words are promises: if the question says smooth, there is no friction.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="units-modelling">
+      <li><label><input type="checkbox"> name the three base units, and write a mass, a length or a time in them</label></li>
+      <li><label><input type="checkbox"> give the units of speed, acceleration, force and moment, and write 1 newton in base units</label></li>
+      <li><label><input type="checkbox"> change km h<sup>&minus;1</sup> to m s<sup>&minus;1</sup> and back</label></li>
+      <li><label><input type="checkbox"> say the difference between mass and weight, and find a weight with {m:W=mg}</label></li>
+      <li><label><input type="checkbox"> say what particle, light, inextensible, smooth, rough and uniform mean, and what each leaves out</label></li>
+      <li><label><input type="checkbox"> check a formula by its units, and say which assumption fails when a prediction is wrong</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
