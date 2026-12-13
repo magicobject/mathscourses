@@ -1,0 +1,967 @@
+<main class="book strand-me-statics" data-calc="scientific" data-book-page="topic" data-topic="inclined-planes">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Resolving, friction and moments &middot; Part 2</span>
+      <h1>Smooth inclined planes</h1>
+      <p class="lead">A skier, a ramp, a loading chute and a ball on a hill all have the same problem: the weight points straight down, but the surface is tilted. Part of the weight pulls the body down the slope, and part presses it into the slope. This page shows you how to split the weight, and any other force, along and across a smooth slope, how to find the force that holds a body at rest on it, how to find its acceleration, and how to join the result to the constant acceleration formulae.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Friction, the next topic, where a rough slope adds one more force along the slope. Connected particles on slopes and rough surfaces then joins a slope to a pulley.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Smooth inclined planes</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on Resolving forces in this course, for splitting a force into two directions at right angles with cosine and sine, and on Newton&rsquo;s second law in this course, for {m:F=ma}, weight and the constant acceleration formulae. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-weight-along-and-across-a-slope">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> It is part of the Department for Education content for A-level Mathematics: Newton&rsquo;s second law, and equilibrium, with forces resolved on an inclined plane. It is Year 2 (A-level only) content. Boards follow that content, but check your own board&rsquo;s specification for the details.</p>
+    <p><b>Which way is positive?</b> Before you write an equation, say which direction is positive, and write it down. On a slope there are two pairs of directions to choose from: up or down the slope, and away from or into the slope. A good choice for the direction along the slope is the way the body accelerates, when you know it. Each worked example on this page says which way it takes as positive. A negative answer means the other way.</p>
+    <p><b>Accuracy and units.</b> Take {m:g=9.8} metres per second squared unless a question says otherwise. Every question that asks for a number says how accurately to give it: &ldquo;exactly&rdquo; when {m:g} is not needed, &ldquo;to 3 significant figures&rdquo; for an answer that uses {m:g=9.8}, which is itself rounded, and &ldquo;to 1 decimal place&rdquo; for an angle. Forces are in newtons, masses in kilograms and accelerations in metres per second squared. Set your calculator to degrees. Type the number only, with no units and no degree sign. Type a negative answer with a minus sign.</p></div>
+  </div>
+</section>
+
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="34.3" data-mode="value">
+      <p class="qtext">Find the weight of a bag of mass 3.5 kg, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Weight is the mass times {m:g}.</li><li>{m:W=mg=3.5*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="35">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+        <li data-if="0.357">That is {m:3.5/9.8}. Weight is the mass multiplied by {m:g}, not divided.</li>
+      </ul>
+      <div class="solution"><p>{m:W=mg=3.5*9.8=34.3}. The weight is 34.3 newtons.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A resultant force of 18 N acts on a trolley of mass 4.5 kg, along a straight line. Find the acceleration of the trolley, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:F=ma}, so the acceleration is the resultant force divided by the mass.</li><li>{m:a=frac(F, m)=frac(18, 4.5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="81">That is {m:18*4.5}. To find the acceleration, divide the force by the mass.</li>
+        <li data-if="0.25">That is {m:4.5/18}. The acceleration is the force divided by the mass, not the mass divided by the force.</li>
+      </ul>
+      <div class="solution"><p>{m:a=frac(F, m)=frac(18, 4.5)=4}. The acceleration is 4 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="17.3" data-mode="value">
+      <p class="qtext">A force of 20 N acts on a block at an angle of 30&deg; above the horizontal. Find the horizontal part of the force, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The part next to the angle is the cosine part: draw the right-angled triangle with the force as its longest side.</li><li>{m:20*cos 30deg}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is {m:20*sin 30deg}, the vertical part. The horizontal part is next to the 30&deg; angle, so it uses cosine.</li>
+        <li data-if="20">That is the whole force. Only part of it acts horizontally, so multiply by {m:cos 30deg}.</li>
+      </ul>
+      <div class="solution"><p>The horizontal part is {m:20*cos 30deg=17.3}, to 3 significant figures. It is 17.3 newtons.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.574" data-mode="value">
+      <p class="qtext">Use your calculator, set to degrees, to find {m:sin 35deg}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Check the calculator shows DEG (degrees) and not RAD (radians).</li><li>Type sin, then 35.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.428">That is the answer with the calculator set to radians. Change it to degrees.</li>
+        <li data-if="0.819">That is {m:cos 35deg}. The question asks for the sine.</li>
+      </ul>
+      <div class="solution"><p>{m:sin 35deg=0.574}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="53.1" data-mode="value">
+      <p class="qtext">Find the acute angle {m:theta} for which {m:sin theta=0.8}, in degrees, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Use the inverse sine key on your calculator, which is written {m:sin^(-1)} or arcsin.</li><li>{m:theta=sin^(-1)(0.8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36.9">That is {m:cos^(-1)(0.8)}. The question gives the sine, so use the inverse sine.</li>
+        <li data-if="0.8">That is the value of {m:sin theta}. The question asks for the angle.</li>
+      </ul>
+      <div class="solution"><p>{m:theta=sin^(-1)(0.8)=53.1}, to 1 decimal place. The angle is 53.1 degrees.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Weight along and across a slope</h2>
+    <p><b>An example first.</b> A block of mass 5 kg sits on a smooth slope at 30&deg; to the horizontal. Its weight is {m:5*9.8=49} newtons, straight down. The slope is tilted, so the weight does two jobs at once: one part pulls the block down the slope, and one part presses it into the slope. The part down the slope is {m:49*sin 30deg=24.5} newtons. The part into the slope is {m:49*cos 30deg=42.44} newtons, which is 42.4 to 3 significant figures.</p>
+    <figure class="figure-lg">{fig:inclined-planes-weight-parts}<figcaption>The block on the slope. The solid arrows are forces: the weight W and the normal reaction R. The dashed arrows are the two parts of the weight, not extra forces. The part into the slope is as long as R, because they cancel.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the weight on a slope. A body of mass {m:m} on a smooth slope at an angle {m:theta} to the horizontal has weight {m:W=mg}, straight down. Split the weight into two parts at right angles:</p>
+      <ul class="tick">
+        <li>the part <em>down the slope</em> is {m:W sin theta=mg sin theta};</li>
+        <li>the part <em>into the slope</em>, at right angles to it, is {m:W cos theta=mg cos theta}.</li>
+        <li>The normal reaction {m:R} acts at right angles to the slope, away from it. So {m:R} has no part along the slope. That is why we work along the slope and across it: along the slope, {m:R} does not appear.</li>
+        <li>A smooth slope has no friction. The only forces on a body that has nothing else touching it are {m:W} and {m:R}.</li>
+      </ul>
+    </div>
+    <p><b>Why the angle is {m:theta}, and why it is sine down the slope.</b> Picture the slope lying flat, with {m:theta=0}. The weight is then at right angles to it, and all of the weight is into it. Now tilt the slope up by {m:theta}. The line at right angles to the slope tilts by {m:theta} too, but the weight still points straight down. So the angle between the weight and the line into the slope is {m:theta}. The part into the slope is the side next to that angle, so it uses cosine. The part along the slope is the side opposite it, so it uses sine.</p>
+    <figure class="figure-lg">{fig:inclined-planes-angle-theta}<figcaption>The weight W, and its two parts at right angles, marked by the small square. The arc marks the angle {m:theta} between the weight and the part into the slope.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the two parts of a weight</h3>
+      <p>A box of mass 8 kg is on a smooth slope at 35&deg; to the horizontal. Find the part of its weight down the slope, and the part into the slope. Give each to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-parts-35}<figcaption>The box with W and R, and the two dashed parts of the weight: down the slope and into it.</figcaption></figure>
+      <ol class="steps"><li>The weight is {m:W=8*9.8=78.4} newtons, straight down.</li><li>The part down the slope is {m:W sin 35deg=78.4*sin 35deg=44.97}.</li><li>The part into the slope is {m:W cos 35deg=78.4*cos 35deg=64.22}.</li></ol>
+      <p>The part down the slope is 45 newtons. The part into the slope is 64.2 newtons.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a gentle slope and a steep slope</h3>
+      <p>A weight of 30 N is on a smooth slope. Find the parts of the weight down the slope and into it when the slope is at 25&deg;, and when it is at 65&deg;. Give each to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-gentle-25}<figcaption>The slope at 25&deg;: a short part down the slope and a long part into it.</figcaption></figure>
+      <figure class="figure-lg">{fig:inclined-planes-steep-65}<figcaption>The slope at 65&deg;: a long part down the slope and a short part into it.</figcaption></figure>
+      <ol class="steps"><li>At 25&deg;: down the slope {m:30*sin 25deg=12.68}, and into the slope {m:30*cos 25deg=27.19}.</li><li>At 65&deg;: down the slope {m:30*sin 65deg=27.19}, and into the slope {m:30*cos 65deg=12.68}.</li></ol>
+      <p>At 25&deg; the parts are 12.7 newtons down the slope and 27.2 newtons into it. At 65&deg; they are 27.2 and 12.7: the two numbers have swapped, because {m:25+65=90}. The steeper the slope, the more of the weight acts down it and the less presses into it. On a vertical wall all of the weight would act along it, and on level ground none.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A block of mass 6 kg is on a smooth slope at 50&deg; to the horizontal. Find the part of its weight down the slope, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-faded-parts-50}<figcaption>The block, with W, R and the two dashed parts of the weight.</figcaption></figure>
+      <ol class="steps"><li>The weight is {m:W=6*9.8=} <span class="blank" data-answers="58.8">___</span> newtons.</li><li>The part down the slope is {m:W sin 50deg=} <span class="blank" data-answers="45">___</span> newtons, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:6*9.8=58.8}, and {m:58.8*sin 50deg=45.04}. The part of the weight down the slope is 45 newtons.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A crate of mass 9 kg is on a smooth slope at 40&deg; to the horizontal. Find the part of its weight into the slope, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-faded-perp-40}<figcaption>The crate, with W, R and the two dashed parts of the weight.</figcaption></figure>
+      <ol class="steps"><li>The weight is {m:W=9*9.8=} <span class="blank" data-answers="88.2">___</span> newtons.</li><li>The part into the slope is {m:W cos 40deg=} <span class="blank" data-answers="67.6">___</span> newtons, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:9*9.8=88.2}, and {m:88.2*cos 40deg=67.57}. The part of the weight into the slope is 67.6 newtons.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: weight along and across a slope</h2>
+    <div class="q" data-answers="46.7" data-mode="value">
+      <p class="qtext">A block of mass 5.5 kg is on a smooth slope at 60&deg; to the horizontal. Find the part of its weight down the slope, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the weight first: mass times {m:g}.</li><li>{m:W sin 60deg}, where {m:W=5.5*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That is {m:W cos 60deg}, the part into the slope. The part down the slope uses sine.</li>
+        <li data-if="47.6">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+      </ul>
+      <div class="solution"><p>{m:W=5.5*9.8=53.9}, so the part down the slope is {m:53.9*sin 60deg=46.68}, which is 46.7 newtons to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="8.38" data-mode="value">
+      <p class="qtext">A box of mass 2.5 kg is on a smooth slope at 70&deg; to the horizontal. Find the part of its weight into the slope, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The part into the slope is the part next to the angle between the weight and the line into the slope, which is the slope angle.</li><li>{m:W cos 70deg}, where {m:W=2.5*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="23">That is {m:W sin 70deg}, the part down the slope. The part into the slope uses cosine.</li>
+        <li data-if="24.5">That is the whole weight. Only part of it presses into the slope, so multiply by {m:cos 70deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:W=2.5*9.8=24.5}, so the part into the slope is {m:24.5*cos 70deg=8.379}, which is 8.38 newtons to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="17.5" data-mode="value">
+      <p class="qtext">A body of weight 50 N is on a smooth slope. The part of the weight down the slope is 15 N. Find the angle of the slope to the horizontal, in degrees, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>The part down the slope is {m:W sin theta}.</li><li>{m:sin theta=frac(15, 50)}. Then use the inverse sine.</li></ol>
+      <ul class="wrong">
+        <li data-if="72.5">That is {m:cos^(-1)(0.3)}. The part down the slope is {m:W sin theta}, so use the inverse sine.</li>
+        <li data-if="0.3">That is the value of {m:sin theta}. Use the inverse sine to turn it into an angle.</li>
+      </ul>
+      <div class="solution"><p>{m:50 sin theta=15}, so {m:sin theta=0.3} and {m:theta=sin^(-1)(0.3)=17.5}, to 1 decimal place. The slope is at 17.5 degrees.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A block rests on a smooth slope. Which statement about the normal reaction {m:R} is correct?</p>
+      <ul class="options">
+        <li data-correct>{m:R} acts at right angles to the slope, so it has no part along the slope,</li>
+        <li data-why="A surface pushes at right angles to itself. A tilted slope is not horizontal, so its push is not vertical.">{m:R} acts vertically upwards, as a table pushes up on a book</li>
+        <li data-why="Along the slope would be friction, and a smooth slope has none. The normal reaction is at right angles to the surface.">{m:R} acts up the slope, because that is the way the surface goes</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;Normal&rdquo; means at right angles.</li><li>Think of a hand pressing on a surface: which way does the surface push back?</li></ol>
+      <div class="solution"><p>The normal reaction is at right angles to the slope, away from it. So it has no part along the slope. That is why a smooth slope does not hold a block up the slope: nothing balances the part of the weight down the slope.</p></div>
+    </div>
+    <div class="q" data-answers="147" data-mode="value">
+      <p class="qtext">A block of mass 16 kg is on a smooth slope at 20&deg; to the horizontal. Find the part of its weight into the slope, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-parts-20}</figure>
+      <ol class="ladder"><li>Find the weight first.</li><li>{m:W cos 20deg}, where {m:W=16*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="53.6">That is {m:W sin 20deg}, the part down the slope. The part into the slope uses cosine.</li>
+        <li data-if="157">That is the whole weight. Only part of it presses into the slope, so multiply by {m:cos 20deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:W=16*9.8=156.8}, so the part into the slope is {m:156.8*cos 20deg=147.3}, which is 147 newtons to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The slope under a block is made steeper, from 10&deg; to 80&deg;. The block stays on the slope. What happens to the part of its weight down the slope, and to the part into the slope?</p>
+      <ul class="options">
+        <li data-correct>The part down the slope gets larger, and the part into the slope gets smaller,</li>
+        <li data-why="The weight does not change, but how it is shared does. As the slope tilts, more goes along it and less presses into it. The two parts cannot both grow.">Both parts get larger, because the weight is not changing</li>
+        <li data-why="This is the wrong way round. On a steeper slope the block is more likely to slide, so the part down the slope is larger.">The part down the slope gets smaller, and the part into the slope gets larger</li>
+      </ul>
+      <ol class="ladder"><li>Think about the extremes: a flat slope and a vertical one.</li><li>{m:sin theta} grows as {m:theta} grows from 0 to 90 degrees, and {m:cos theta} shrinks.</li></ol>
+      <div class="solution"><p>The part down the slope is {m:mg sin theta}, and {m:sin theta} gets larger as {m:theta} increases. The part into the slope is {m:mg cos theta}, and {m:cos theta} gets smaller. A steeper slope pulls the block along it harder and presses it into the slope less.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. A body at rest on a smooth slope</h2>
+    <p><b>An example first.</b> The 5 kg block from lesson 1 is held at rest on the 30&deg; slope by a rope, which is light (it has no mass) and parallel to the slope. A straight line directly up or down a slope, the way a ball would roll, is called the <em>line of greatest slope</em>. The rope lies along it. The block is at rest, so it has no acceleration, and the resultant force on it is zero in every direction. Along the slope, the rope&rsquo;s tension {m:T} balances the part of the weight down the slope, so {m:T=24.5}. Across the slope, the normal reaction {m:R} balances the part of the weight into the slope, so {m:R=42.44}. The tension is 24.5 newtons, and the normal reaction is 42.4 newtons.</p>
+    <figure class="figure-lg">{fig:inclined-planes-hold-30}<figcaption>The block held by a rope up the slope. The arrows are all forces. The tension T is as long as the part of the weight down the slope, and R is as long as the part into it.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a body at rest on a smooth slope. The resultant force is zero, so the forces balance in each of two directions at right angles. Say which way is positive, then write one equation for each:</p>
+      <ul class="tick">
+        <li><b>Along the slope.</b> Take up the slope as positive. For a force {m:P} up the slope: {m:P-mg sin theta=0}. The normal reaction does not appear, because it has no part along the slope.</li>
+        <li><b>Across the slope.</b> Take away from the slope as positive: {m:R-mg cos theta=0}, so {m:R=mg cos theta}. If another force has a part across the slope, it appears here too (lesson 4).</li>
+        <li>Each equation has one unknown if you work along the slope first, because {m:R} drops out of that equation.</li>
+        <li>A body cannot be at rest on a smooth slope with only {m:W} and {m:R}. The part of the weight down the slope has nothing to balance it, so the body slides.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: held by a force up the slope</h3>
+      <p>A block of mass 10 kg is held at rest on a smooth slope at 20&deg; to the horizontal by a force {m:P} acting up the line of greatest slope. Find {m:P} and the normal reaction {m:R}. Give each to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-hold-20}<figcaption>The block with W, R and P. The force P is parallel to the slope.</figcaption></figure>
+      <ol class="steps"><li>Take up the slope, and away from the slope, as positive. The weight is {m:W=10*9.8=98} newtons.</li><li>Along the slope: {m:P-98 sin 20deg=0}.</li><li>So {m:P=98*sin 20deg=33.52}.</li><li>Across the slope: {m:R-98 cos 20deg=0}, so {m:R=98*cos 20deg=92.09}.</li></ol>
+      <p>The force is 33.5 newtons, and the normal reaction is 92.1 newtons.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a slope given by a ratio</h3>
+      <p>A body of weight 50 N is held at rest on a smooth slope by a force {m:P} up the line of greatest slope. The slope is at an angle {m:theta} to the horizontal, where {m:sin theta=frac(3, 5)}. Find {m:P} and the normal reaction {m:R}, exactly.</p>
+      <figure class="figure-lg">{fig:inclined-planes-ratio-37}<figcaption>The slope has {m:sin theta=frac(3, 5)}, which is about 36.9&deg;. The arrows are W (50 N), R and P.</figcaption></figure>
+      <ol class="steps"><li>Draw a right-angled triangle with the side opposite {m:theta} equal to 3 and the longest side equal to 5. The third side is {m:sqrt(5^2-3^2)=sqrt(16)=4}, so {m:cos theta=frac(4, 5)}.</li><li>Along the slope, taking up the slope as positive: {m:P-50*frac(3, 5)=0}, so {m:P=30}.</li><li>Across the slope, taking away from the slope as positive: {m:R-50*frac(4, 5)=0}, so {m:R=40}.</li></ol>
+      <p>The force is 30 newtons, and the normal reaction is 40 newtons. When the angle is given as a ratio, find the other ratio from a right-angled triangle and the answers are exact.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A block of mass 7 kg is held at rest on a smooth slope at 55&deg; to the horizontal by a force {m:P} up the line of greatest slope. Find {m:P} and the normal reaction {m:R}, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-faded-hold-55}<figcaption>The block with W, R and P.</figcaption></figure>
+      <ol class="steps"><li>The weight is {m:W=7*9.8=} <span class="blank" data-answers="68.6">___</span> newtons.</li><li>Along the slope: {m:P=W sin 55deg=} <span class="blank" data-answers="56.2">___</span> newtons.</li><li>Across the slope: {m:R=W cos 55deg=} <span class="blank" data-answers="39.3">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:W=7*9.8=68.6}. {m:P=68.6*sin 55deg=56.19} and {m:R=68.6*cos 55deg=39.35}. So {m:P} is 56.2 newtons and {m:R} is 39.3 newtons.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A block is held at rest on a smooth slope at 30&deg; to the horizontal by a force of 14.7 N up the line of greatest slope. Find the mass of the block, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-faded-mass-30}<figcaption>The block with W, R and the 14.7 N force. The weight is not known, so it is drawn at a neutral length.</figcaption></figure>
+      <ol class="steps"><li>Along the slope, taking up the slope as positive: {m:14.7-m*9.8*sin 30deg=0}.</li><li>The number that multiplies {m:m} is {m:9.8*sin 30deg=} <span class="blank" data-answers="4.9">___</span>.</li><li>So {m:m=frac(14.7, 4.9)=} <span class="blank" data-answers="3">___</span> kilograms.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:9.8*0.5=4.9}, so {m:14.7=4.9m} and {m:m=frac(14.7, 4.9)=3}. The block has a mass of 3 kg.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: at rest on a slope</h2>
+    <div class="q" data-answers="94.5" data-mode="value">
+      <p class="qtext">A block of mass 15 kg is held at rest on a smooth slope at 40&deg; to the horizontal by a force {m:P} up the line of greatest slope. Find {m:P}, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-hold-40}</figure>
+      <ol class="ladder"><li>Take up the slope as positive. The weight is {m:15*9.8}.</li><li>{m:P-W sin 40deg=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="113">That is {m:W cos 40deg}. Along the slope the part of the weight is {m:W sin 40deg}, and {m:W cos 40deg} is the part into the slope.</li>
+        <li data-if="147">That is the whole weight. Only the part {m:W sin 40deg} of it acts down the slope, so only that part needs balancing.</li>
+      </ul>
+      <div class="solution"><p>{m:W=15*9.8=147}. Along the slope: {m:P-147 sin 40deg=0}, so {m:P=147*sin 40deg=94.49}. The force is 94.5 newtons, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="17.8" data-mode="value">
+      <p class="qtext">A block of mass 2 kg is held at rest on a smooth slope at 65&deg; to the horizontal by a string along the slope. Find the tension {m:T} in the string, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-hold-65}</figure>
+      <ol class="ladder"><li>The string lies along the slope, so write the equation along the slope.</li><li>{m:T=mg sin 65deg}, with {m:m=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.28">That is {m:mg cos 65deg}, the part into the slope. The string balances the part down the slope, {m:mg sin 65deg}.</li>
+        <li data-if="19.6">That is the weight. On a slope the string only balances the part of the weight along the slope.</li>
+      </ul>
+      <div class="solution"><p>{m:T-2*9.8*sin 65deg=0}, so {m:T=19.6*sin 65deg=17.76}. The tension is 17.8 newtons, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="27.7" data-mode="value">
+      <p class="qtext">A block of mass 3.2 kg is held at rest on a smooth slope at 28&deg; to the horizontal by a rope along the slope. Find the normal reaction {m:R}, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-hold-28}</figure>
+      <ol class="ladder"><li>The normal reaction is at right angles to the slope, so write the equation across the slope.</li><li>{m:R=mg cos 28deg}, with {m:m=3.2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14.7">That is {m:mg sin 28deg}, the part along the slope. The normal reaction balances the part into the slope, {m:mg cos 28deg}.</li>
+        <li data-if="31.4">That is the weight. On a slope the normal reaction is less than the weight, because only part of the weight presses into the slope.</li>
+      </ul>
+      <div class="solution"><p>{m:R-3.2*9.8*cos 28deg=0}, so {m:R=31.36*cos 28deg=27.69}. The normal reaction is 27.7 newtons, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A block is at rest on a smooth slope. The only forces on it are its weight {m:W} and the normal reaction {m:R}. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>This cannot happen: nothing balances the part of the weight down the slope, so the block would slide,</li>
+        <li data-why="R is at right angles to the slope, and W is vertical. On a slope they do not point in opposite directions, so they cannot cancel.">This can happen: {m:R} balances the weight, so the resultant is zero</li>
+        <li data-why="A smooth slope has no friction. That is what the word smooth means in a model.">This can happen: friction holds the block, even though the slope is smooth</li>
+      </ul>
+      <ol class="ladder"><li>Add the forces along the slope. How many forces have a part along it?</li><li>The normal reaction has no part along the slope.</li></ol>
+      <div class="solution"><p>Along the slope only the weight has a part, {m:mg sin theta}, and nothing balances it. So the resultant along the slope is not zero and the block accelerates down the slope. To hold a block at rest on a smooth slope you need another force with a part along the slope.</p></div>
+    </div>
+    <div class="q" data-answers="3.89" data-mode="value">
+      <p class="qtext">A force of 24.5 N acts up the line of greatest slope and holds a block at rest on a smooth slope at 40&deg; to the horizontal. Find the mass of the block, in kilograms, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-mass-40}</figure>
+      <ol class="ladder"><li>Along the slope: {m:24.5=mg sin 40deg}.</li><li>Divide by {m:g sin 40deg}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is {m:frac(24.5, 9.8)}. It leaves out the {m:sin 40deg}: the force only balances the part of the weight along the slope.</li>
+        <li data-if="3.26">That is {m:frac(24.5, 9.8 cos 40deg)}. The force balances the part along the slope, which uses sine.</li>
+      </ul>
+      <div class="solution"><p>{m:24.5-m*9.8*sin 40deg=0}, so {m:m=frac(24.5, 9.8 sin 40deg)=3.889}. The mass is 3.89 kilograms, to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Acceleration on a smooth slope</h2>
+    <p><b>An example first.</b> Cut the rope in lesson 2. The 5 kg block on the 30&deg; slope now has only its weight and the normal reaction. Take down the slope as positive. The part of the weight down the slope, 24.5 newtons, is the whole resultant force along the slope. Newton&rsquo;s second law along the slope gives {m:24.5=5a}, so {m:a=4.9}. The block accelerates down the slope at 4.9 metres per second squared. Across the slope nothing accelerates the block, so {m:R} is still 42.4 newtons. Compare {m:a=4.9} with {m:g sin 30deg=9.8*0.5=4.9}: they are the same.</p>
+    <figure class="figure-lg">{fig:inclined-planes-slide-30}<figcaption>The block released on the slope. The dotted arrow with two heads is the acceleration, drawn beside the forces because it is not a force.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> Newton&rsquo;s second law on a slope. Write {m:F=ma} along the slope, and a force balance across it.</p>
+      <ul class="tick">
+        <li><b>Along the slope.</b> The resultant force along the slope equals {m:m} times the acceleration along the slope. Take the direction of the acceleration as positive when you know it.</li>
+        <li><b>Across the slope.</b> The body stays on the slope, so it has no acceleration across it. The forces across the slope balance: for a body with only {m:W} and {m:R}, {m:R=mg cos theta}.</li>
+        <li><b>Nothing but the weight along a smooth slope.</b> The equation along the slope is {m:mg sin theta=ma}. The mass {m:m} cancels, so {m:a=g sin theta}. The acceleration does not depend on the mass, the same as a body in free fall.</li>
+        <li>If another force acts along the slope, include it in the resultant, with its sign.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: released from rest</h3>
+      <p>A box of mass 12 kg is released from rest on a smooth slope at 40&deg; to the horizontal. Find its acceleration down the slope and the normal reaction on it. Give each to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-slide-40}<figcaption>The box with W, R and the acceleration a down the slope.</figcaption></figure>
+      <ol class="steps"><li>Take down the slope as positive, and away from the slope as positive. The weight is {m:W=12*9.8=117.6} newtons.</li><li>Along the slope the only force is the part of the weight: {m:117.6 sin 40deg=12a}.</li><li>So {m:a=frac(117.6 sin 40deg, 12)=9.8*sin 40deg=6.299}.</li><li>Across the slope there is no acceleration: {m:R-117.6 cos 40deg=0}, so {m:R=117.6*cos 40deg=90.09}.</li></ol>
+      <p>The acceleration is 6.3 metres per second squared down the slope, and the normal reaction is 90.1 newtons.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a rope that is not enough to hold the block</h3>
+      <p>A block of mass 4 kg is on a smooth slope at 30&deg; to the horizontal. A light rope parallel to the slope pulls it up the slope with a force of 10 N. The block slides down the slope. Find its acceleration, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-pull-up-30}<figcaption>The block with W, R, the 10 N pull up the slope, and the acceleration a down the slope.</figcaption></figure>
+      <ol class="steps"><li>Take down the slope as positive. The weight is {m:W=4*9.8=39.2} newtons, so its part down the slope is {m:39.2*sin 30deg=19.6}.</li><li>The pull of 10 N acts up the slope, which is the negative direction. The resultant down the slope is {m:19.6-10=9.6}.</li><li>{m:F=ma} gives {m:9.6=4a}, so {m:a=2.4}.</li></ol>
+      <p>The acceleration is 2.4 metres per second squared down the slope. The 10 N pull is smaller than 19.6 N, so the block still slides down.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: pushed up the slope</h3>
+      <p>A particle of mass 3 kg is on a smooth slope at 35&deg; to the horizontal. A force of 40 N, parallel to the slope, pushes it up the slope. Find its acceleration up the slope, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-pull-up-35}<figcaption>The particle with W, R, the 40 N force up the slope, and the acceleration a up the slope.</figcaption></figure>
+      <ol class="steps"><li>Take up the slope as positive. The weight is {m:W=3*9.8=29.4} newtons, so its part down the slope is {m:29.4*sin 35deg=16.86}.</li><li>The resultant up the slope is {m:40-29.4*sin 35deg=23.14}.</li><li>{m:F=ma} gives {m:23.14=3a}, so {m:a=7.712}.</li></ol>
+      <p>The acceleration is 7.71 metres per second squared up the slope.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sledge of mass 15 kg is released from rest on a smooth slope at 32&deg; to the horizontal. Find its acceleration down the slope and the normal reaction on it, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-faded-slide-32}<figcaption>The sledge with W, R and the acceleration a down the slope.</figcaption></figure>
+      <ol class="steps"><li>Take down the slope as positive. The weight is {m:15*9.8=147} newtons. Along the slope: {m:147 sin 32deg=15a}, so {m:a=} <span class="blank" data-answers="5.19">___</span> metres per second squared.</li><li>Across the slope: {m:R=147 cos 32deg=} <span class="blank" data-answers="125">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=9.8*sin 32deg=5.193} and {m:R=147*cos 32deg=124.7}. The acceleration is 5.19 metres per second squared and the reaction is 125 newtons.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A trolley of mass 8 kg is on a smooth slope at 20&deg; to the horizontal. A force of 50 N, parallel to the slope, pushes it up the slope. Find its acceleration up the slope, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-faded-push-20}<figcaption>The trolley with W, R, the 50 N force up the slope, and the acceleration a up the slope.</figcaption></figure>
+      <ol class="steps"><li>Take up the slope as positive. The part of the weight down the slope is {m:8*9.8*sin 20deg=} <span class="blank" data-answers="26.8">___</span> newtons, to 3 significant figures.</li><li>The resultant up the slope is {m:50-26.8=} <span class="blank" data-answers="23.2">___</span> newtons, so {m:a=frac(23.2, 8)=} <span class="blank" data-answers="2.9">___</span> metres per second squared.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:78.4*sin 20deg=26.81}. The resultant is {m:50-26.81=23.19}, and {m:a=frac(23.19, 8)=2.9}. The acceleration is 2.9 metres per second squared up the slope.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: acceleration on a slope</h2>
+    <div class="q" data-answers="8.03" data-mode="value">
+      <p class="qtext">A particle is released from rest on a smooth slope at 55&deg; to the horizontal. Find its acceleration down the slope, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-slide-55}</figure>
+      <ol class="ladder"><li>Only the weight acts along the slope, so {m:a=g sin theta}.</li><li>{m:a=9.8*sin 55deg}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.62">That is {m:9.8 cos 55deg}. The part of the weight along the slope uses sine.</li>
+        <li data-if="9.8">That is {m:g}, the acceleration of a body falling freely. A slope shares the weight, so the acceleration is {m:g sin theta}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=g sin theta=9.8*sin 55deg=8.028}. The acceleration is 8.03 metres per second squared, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two blocks, one of mass 3 kg and one of mass 9 kg, are released from rest at the same time on the same smooth slope. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>They have the same acceleration, {m:g sin theta},</li>
+        <li data-why="The larger weight has to accelerate a larger mass. In mg sin &theta;=ma the mass cancels, so the two accelerations are equal.">The 9 kg block accelerates faster, because its weight is larger</li>
+        <li data-why="A smaller mass is easier to accelerate, but it also has a smaller force on it. The mass cancels in mg sin &theta;=ma.">The 3 kg block accelerates faster, because it is lighter</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:F=ma} along the slope for a block of mass {m:m}.</li><li>The part of the weight along the slope is {m:mg sin theta}. What happens to the {m:m}?</li></ol>
+      <div class="solution"><p>{m:mg sin theta=ma} gives {m:a=g sin theta}. The mass has cancelled, so the answer is the same for every mass on a smooth slope at the same angle.</p></div>
+    </div>
+    <div class="q" data-answers="3.22" data-mode="value">
+      <p class="qtext">A block of mass 6.5 kg is on a smooth slope at 40&deg; to the horizontal. A light rope parallel to the slope pulls it up the slope with a force of 20 N, and the block slides down. Find its acceleration down the slope, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-pull-40}</figure>
+      <ol class="ladder"><li>Take down the slope as positive. The part of the weight down the slope is {m:6.5*9.8*sin 40deg}.</li><li>The resultant down the slope is that part minus 20, and it equals {m:6.5a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.3">That is {m:9.8 sin 40deg}, the acceleration with no rope. The 20 N pull also acts along the slope, so it is part of the resultant.</li>
+        <li data-if="20.9">That is the resultant force, {m:6.5*9.8*sin 40deg-20}. Divide it by the mass, 6.5, to get the acceleration.</li>
+      </ul>
+      <div class="solution"><p>{m:W=6.5*9.8=63.7}. Down the slope: {m:63.7*sin 40deg-20=6.5a}, so {m:20.95=6.5a} and {m:a=3.222}. The acceleration is 3.22 metres per second squared down the slope, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="-3.03" data-mode="value">
+      <p class="qtext">A ball of mass 2 kg is moving up a smooth slope at 18&deg; to the horizontal, and nothing but its weight and the normal reaction acts on it. Take up the slope as positive. Find its acceleration, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The only force along the slope is the part of the weight down the slope, and down the slope is the negative direction.</li><li>{m:-2*9.8*sin 18deg=2a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.03">That is the size of the acceleration, but the acceleration is down the slope, and up the slope is positive. It must be negative.</li>
+        <li data-if="-9.32">That is {m:-9.8 cos 18deg}. The part of the weight along the slope uses sine.</li>
+      </ul>
+      <div class="solution"><p>Up the slope is positive, so the part of the weight along the slope is negative: {m:-2*9.8*sin 18deg=2a}. So {m:a=-9.8*sin 18deg=-3.028}. The acceleration is -3.03 metres per second squared: down the slope, even though the ball is moving up it.</p></div>
+    </div>
+    <div class="q" data-answers="23.8" data-mode="value">
+      <p class="qtext">A box of mass 3 kg slides down a smooth slope at 36&deg; to the horizontal. Find the normal reaction of the slope on the box, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-slide-36}</figure>
+      <ol class="ladder"><li>The box does not accelerate across the slope, so the forces across the slope balance.</li><li>{m:R=mg cos 36deg}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17.3">That is {m:mg sin 36deg}, the part of the weight along the slope. The normal reaction balances the part into the slope.</li>
+        <li data-if="29.4">That is the weight. The normal reaction on a slope is smaller, because only part of the weight presses into the slope.</li>
+      </ul>
+      <div class="solution"><p>Across the slope: {m:R-3*9.8*cos 36deg=0}, so {m:R=29.4*cos 36deg=23.79}. The normal reaction is 23.8 newtons, to 3 significant figures. The acceleration down the slope does not change it.</p></div>
+    </div>
+    <div class="q" data-answers="11.1" data-mode="value">
+      <p class="qtext">A particle of mass 2.5 kg is on a smooth slope at 30&deg; to the horizontal. A force of 40 N, parallel to the slope, pushes it up the slope. Find its acceleration up the slope, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-push-30}</figure>
+      <ol class="ladder"><li>Take up the slope as positive. The part of the weight down the slope is {m:2.5*9.8*sin 30deg}.</li><li>The resultant up the slope is {m:40} minus that part, and it equals {m:2.5a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:frac(40, 2.5)}. The part of the weight along the slope also acts, down the slope, so take it from the 40 N.</li>
+        <li data-if="20.9">That adds the part of the weight to the 40 N. It acts down the slope, against the push, so it is taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:2.5*9.8*sin 30deg=12.25}. Up the slope: {m:40-12.25=2.5a}, so {m:27.75=2.5a} and {m:a=11.1}. The acceleration is 11.1 metres per second squared up the slope.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. A force that is not along the slope</h2>
+    <p><b>An example first.</b> A horizontal force of 20 N pushes a block towards a smooth slope at 30&deg;. The slope rises towards the force, so the force pushes the block into the slope and also up it. To find the two parts, find the angle between the force and the slope. A horizontal line and the slope make an angle of 30&deg;. The part along the slope is next to that angle, so it is {m:20*cos 30deg=17.32} newtons, up the slope. The part into the slope is opposite the angle, so it is {m:20*sin 30deg=10} newtons.</p>
+    <figure class="figure-lg">{fig:inclined-planes-horizontal-parts}<figcaption>A horizontal force X, with its two parts: along the slope and into it. The arc marks the angle {m:theta} between the force and the slope.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a force at an angle to the slope. Draw the angle between the force and the slope first, then choose sine or cosine.</p>
+      <ul class="tick">
+        <li>A force of {m:P} newtons at an angle {m:phi} above the slope (measured from the line up the slope, and pointing away from the slope) has a part {m:P cos phi} up the slope and a part {m:P sin phi} away from the slope.</li>
+        <li>A horizontal force {m:X} that points towards the slope makes an angle {m:theta} with it, so it has a part {m:X cos theta} up the slope and a part {m:X sin theta} into the slope.</li>
+        <li>The normal reaction changes. A force pushing into the slope adds to {m:R}: {m:R=mg cos theta+X sin theta}. A pull away from the slope takes from it: {m:R=mg cos theta-P sin phi}.</li>
+        <li>A surface can only push, so {m:R} cannot be negative. When a pull away from the slope makes {m:R=0}, the body is about to leave the slope.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: held by a horizontal force</h3>
+      <p>A block of mass 5 kg is held at rest on a smooth slope at 33&deg; to the horizontal by a horizontal force {m:X}. The force points towards the slope, in the vertical plane that contains the line of greatest slope. Find {m:X} and the normal reaction {m:R}. Give each to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-horizontal-hold}<figcaption>The block with W, R and the horizontal force X pointing towards the slope.</figcaption></figure>
+      <ol class="steps"><li>Take up the slope, and away from the slope, as positive. The weight is {m:W=5*9.8=49} newtons. The force {m:X} has a part {m:X cos 33deg} up the slope and {m:X sin 33deg} into it.</li><li>Along the slope: {m:X cos 33deg-49 sin 33deg=0}, so {m:X=frac(49 sin 33deg, cos 33deg)=31.82}.</li><li>Across the slope: {m:R-49 cos 33deg-X sin 33deg=0}, so {m:R=49*cos 33deg+31.82*sin 33deg=58.43}.</li><li>Check by resolving vertically. {m:R} has a vertical part {m:R cos 33deg} up, and {m:X} has no vertical part. So {m:R cos 33deg=49} and {m:R=frac(49, cos 33deg)=58.43}, the same.</li></ol>
+      <p>The horizontal force is 31.8 newtons, and the normal reaction is 58.4 newtons.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: held by a rope that pulls away from the slope</h3>
+      <p>A box of mass 6.5 kg is held at rest on a smooth slope at 20&deg; to the horizontal by a light rope. The rope is at 30&deg; above the slope, so it pulls up the slope and away from it. The tension is {m:T}. Find {m:T} and the normal reaction {m:R}. Give each to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-rope-angle}<figcaption>The box with W, R and the tension T. The rope is at 30&deg; to the slope.</figcaption></figure>
+      <ol class="steps"><li>Take up the slope, and away from the slope, as positive. The weight is {m:W=6.5*9.8=63.7} newtons. The tension has a part {m:T cos 30deg} up the slope and {m:T sin 30deg} away from it.</li><li>Along the slope: {m:T cos 30deg-63.7 sin 20deg=0}, so {m:T=frac(63.7 sin 20deg, cos 30deg)=25.16}.</li><li>Across the slope: {m:R+T sin 30deg-63.7 cos 20deg=0}, so {m:R=63.7*cos 20deg-25.16*sin 30deg=47.28}.</li></ol>
+      <p>The tension is 25.2 newtons, and the normal reaction is 47.3 newtons. The rope pulls the box away from the slope, so {m:R} is smaller than the part of the weight into the slope.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a horizontal force that makes a body accelerate</h3>
+      <p>A block of mass 4.5 kg is on a smooth slope at 30&deg; to the horizontal. A horizontal force of 50 N, in the vertical plane that contains the line of greatest slope, pushes it towards the slope. Find the acceleration of the block up the slope, and the normal reaction. Give each to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-horizontal-push}<figcaption>The block with W, R, the horizontal 50 N force, and the acceleration a up the slope.</figcaption></figure>
+      <ol class="steps"><li>Take up the slope, and away from the slope, as positive. The weight is {m:W=4.5*9.8=44.1} newtons. The 50 N force has parts {m:50 cos 30deg=43.3} up the slope and {m:50 sin 30deg=25} into it.</li><li>Along the slope: {m:43.3-44.1 sin 30deg=4.5a}, so {m:21.25=4.5a} and {m:a=4.723}.</li><li>Across the slope there is no acceleration: {m:R-25-44.1 cos 30deg=0}, so {m:R=25+38.19=63.19}.</li></ol>
+      <p>The acceleration is 4.72 metres per second squared up the slope, and the normal reaction is 63.2 newtons.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: about to leave the slope</h3>
+      <p>A particle of mass 3 kg is on a smooth slope at 30&deg; to the horizontal. A light rope, at 30&deg; above the slope, pulls it. Find the tension in the rope when the particle is about to leave the slope, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-about-to-leave}<figcaption>The particle with W and the tension T. There is no arrow R, because R is zero at this moment.</figcaption></figure>
+      <ol class="steps"><li>About to leave the slope means {m:R=0}. The weight is {m:W=3*9.8=29.4} newtons.</li><li>Across the slope, taking away from the slope as positive: {m:0+T sin 30deg-29.4 cos 30deg=0}.</li><li>So {m:T=frac(29.4 cos 30deg, sin 30deg)=50.92}.</li></ol>
+      <p>The tension is 50.9 newtons. If the tension were larger, the part of it away from the slope would be larger than the part of the weight into the slope, and the particle would leave the slope.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A block of mass 3 kg is held at rest on a smooth slope at 50&deg; to the horizontal by a horizontal force {m:X} that points towards the slope. Find {m:X} and the normal reaction {m:R}, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-faded-horizontal-50}<figcaption>The block with W, R and the horizontal force X.</figcaption></figure>
+      <ol class="steps"><li>The weight is {m:W=3*9.8=29.4} newtons. Along the slope: {m:X cos 50deg=29.4 sin 50deg}, so {m:X=} <span class="blank" data-answers="35">___</span> newtons.</li><li>Resolving vertically, {m:R cos 50deg=29.4}, so {m:R=} <span class="blank" data-answers="45.7">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:X=29.4*tan 50deg=35.04}, and {m:R=frac(29.4, cos 50deg)=45.74}. The force is 35 newtons and the reaction is 45.7 newtons.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sledge of mass 10 kg is on a smooth slope at 15&deg; to the horizontal. A rope at 20&deg; above the slope pulls it with a tension of 60 N. Find the acceleration of the sledge up the slope, and the normal reaction, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-faded-rope-15}<figcaption>The sledge with W, R, the 60 N rope at 20&deg; to the slope, and the acceleration a up the slope.</figcaption></figure>
+      <ol class="steps"><li>Take up the slope as positive. The weight is {m:98} newtons. Along the slope: {m:60 cos 20deg-98 sin 15deg=10a}, so {m:a=} <span class="blank" data-answers="3.1">___</span> metres per second squared.</li><li>Across the slope: {m:R+60 sin 20deg-98 cos 15deg=0}, so {m:R=} <span class="blank" data-answers="74.1">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:60 cos 20deg=56.38} and {m:98 sin 15deg=25.36}, so {m:a=frac(31.02, 10)=3.102}. {m:R=98 cos 15deg-60 sin 20deg=94.66-20.52=74.14}. The acceleration is 3.1 metres per second squared and the reaction is 74.1 newtons.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a force that is not along the slope</h2>
+    <div class="q" data-answers="27.4" data-mode="value">
+      <p class="qtext">A block of mass 6 kg is held at rest on a smooth slope at 25&deg; to the horizontal by a horizontal force {m:X} that points towards the slope. Find {m:X}, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-horizontal-25}</figure>
+      <ol class="ladder"><li>The horizontal force has a part {m:X cos 25deg} up the slope.</li><li>{m:X cos 25deg=58.8 sin 25deg}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24.8">That is {m:58.8 sin 25deg}, the part of the weight along the slope. The force {m:X} is horizontal, so only its part {m:X cos 25deg} acts up the slope, and {m:X} is larger.</li>
+        <li data-if="126">That is {m:frac(58.8, tan 25deg)}. Sine and cosine have been swapped: the part of {m:X} up the slope is {m:X cos 25deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:W=6*9.8=58.8}. Along the slope: {m:X cos 25deg-58.8 sin 25deg=0}, so {m:X=58.8*tan 25deg=27.42}. The force is 27.4 newtons, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="25.6" data-mode="value">
+      <p class="qtext">A block of mass 2 kg is held at rest on a smooth slope at 40&deg; to the horizontal by a horizontal force that points towards the slope. Find the normal reaction {m:R}, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-horizontal-40}</figure>
+      <ol class="ladder"><li>Resolve vertically. The horizontal force has no vertical part.</li><li>{m:R cos 40deg=2*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is {m:mg cos 40deg}, the reaction with no horizontal force. The horizontal force pushes into the slope as well, so {m:R} is larger.</li>
+        <li data-if="19.6">That is the weight. {m:R} is at an angle to the vertical, so its vertical part {m:R cos 40deg} equals the weight, and {m:R} is larger.</li>
+      </ul>
+      <div class="solution"><p>The vertical forces balance: {m:R cos 40deg-19.6=0}, so {m:R=frac(19.6, cos 40deg)=25.59}. The normal reaction is 25.6 newtons, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="21.6" data-mode="value">
+      <p class="qtext">A block of mass 4 kg is held at rest on a smooth slope at 30&deg; to the horizontal by a light rope that is at 25&deg; above the slope. Find the tension {m:T} in the rope, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-rope-30}</figure>
+      <ol class="ladder"><li>The part of the tension up the slope is {m:T cos 25deg}.</li><li>{m:T cos 25deg=4*9.8*sin 30deg}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19.6">That is {m:39.2 sin 30deg}, the part of the weight along the slope. The rope is at an angle to the slope, so only part of {m:T} acts along it, and {m:T} is larger.</li>
+        <li data-if="46.4">That is {m:frac(19.6, sin 25deg)}. Sine and cosine have been swapped: the part of {m:T} along the slope is {m:T cos 25deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:W=4*9.8=39.2}. Along the slope: {m:T cos 25deg-39.2 sin 30deg=0}, so {m:T=frac(19.6, cos 25deg)=21.63}. The tension is 21.6 newtons, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A horizontal force {m:X} pushes a block towards a smooth slope at an angle {m:theta} to the horizontal. Which expression gives the part of {m:X} up the slope?</p>
+      <ul class="options">
+        <li data-correct>{m:X cos theta},</li>
+        <li data-why="The angle between the horizontal and the slope is &theta;. The part next to that angle, along the slope, uses cosine. The part X sin &theta; is the part into the slope.">{m:X sin theta}</li>
+        <li data-why="The force is horizontal and the slope is tilted, so the force is not along the slope. Only part of it acts up the slope.">{m:X}</li>
+      </ul>
+      <ol class="ladder"><li>Draw the angle between the force and the slope.</li><li>The part along the slope is the side next to that angle.</li></ol>
+      <div class="solution"><p>The horizontal and the slope make an angle {m:theta}. The part of {m:X} along the slope is the side next to that angle, {m:X cos theta}, and the part into the slope is {m:X sin theta}.</p></div>
+    </div>
+    <div class="q" data-answers="8.39" data-mode="value">
+      <p class="qtext">A block of mass 2.4 kg is on a smooth slope at 20&deg; to the horizontal. A horizontal force of 30 N pushes it towards the slope. Find the acceleration of the block up the slope, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-push-20}</figure>
+      <ol class="ladder"><li>Take up the slope as positive. The 30 N force has a part {m:30 cos 20deg} up the slope.</li><li>{m:30 cos 20deg-2.4*9.8*sin 20deg=2.4a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.923">That uses {m:30 sin 20deg} for the part of the force up the slope. Sine and cosine have been swapped: the part up the slope is {m:30 cos 20deg}.</li>
+        <li data-if="12.5">That is {m:frac(30, 2.4)}. The 30 N force is horizontal, so only part of it acts up the slope, and the weight also has a part along the slope.</li>
+      </ul>
+      <div class="solution"><p>{m:2.4*9.8=23.52}. Up the slope: {m:30 cos 20deg-23.52 sin 20deg=2.4a}, so {m:28.19-8.044=2.4a} and {m:a=8.394}. The acceleration is 8.39 metres per second squared up the slope.</p></div>
+    </div>
+    <div class="q" data-answers="32.7" data-mode="value">
+      <p class="qtext">A particle of mass 2.5 kg is on a smooth slope at 40&deg; to the horizontal. A light rope, at 35&deg; above the slope, pulls it. Find the tension in the rope when the particle is about to leave the slope, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-leave-40}</figure>
+      <ol class="ladder"><li>About to leave the slope means {m:R=0}. Write the equation across the slope.</li><li>{m:T sin 35deg=2.5*9.8*cos 40deg}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19.2">That is {m:frac(24.5 sin 40deg, cos 35deg)}, the tension that holds the particle at rest along the slope. When it is about to leave the slope the equation across the slope, with {m:R=0}, gives the tension.</li>
+        <li data-if="18.8">That is {m:24.5 cos 40deg}, the part of the weight into the slope. The rope pulls at 35&deg; to the slope, so only part of {m:T} acts away from the slope, and {m:T} is larger.</li>
+      </ul>
+      <div class="solution"><p>{m:2.5*9.8=24.5}. With {m:R=0}, across the slope: {m:T sin 35deg-24.5 cos 40deg=0}, so {m:T=frac(24.5 cos 40deg, sin 35deg)=32.72}. The tension is 32.7 newtons, to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Sliding on a smooth slope</h2>
+    <p><b>An example first.</b> The 5 kg block on the 30&deg; slope has the constant acceleration {m:a=4.9} metres per second squared down the slope. Released from rest, after 2 seconds its speed is {m:v=0+4.9*2=9.8} metres per second, and it has moved {m:s=frac(1, 2)*4.9*2^2=9.8} metres along the slope. The constant acceleration formulae work along a slope exactly as they do along a level road.</p>
+    <div class="key">
+      <p><b>Key idea:</b> constant acceleration along a slope. On a smooth slope with only the weight and the normal reaction acting, the acceleration along the slope is constant, so the formulae from Constant acceleration can be used along the slope. Three of them are used on this page:</p>
+      <p>{m:v=u+at}, {m:s=ut+frac(1, 2)at^2} and {m:v^2=u^2+2as}.</p>
+      <ul class="tick">
+        <li>Here {m:u} is the starting speed along the slope, {m:v} the speed after a time {m:t} and {m:s} the displacement along the slope, all measured in the positive direction along the slope.</li>
+        <li>Find {m:a} first, from {m:F=ma} along the slope. For a body with only {m:W} and {m:R}, {m:a=g sin theta}, down the slope.</li>
+        <li>If you take up the slope as positive for a body moving up it, {m:a=-g sin theta}. A body projected up a smooth slope slows down, stops for a moment, and then slides back down. The acceleration is the same all the time.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sliding down from rest</h3>
+      <p>A box is released from rest at the top of a smooth slope that is 8 m long and is at 20&deg; to the horizontal. Find its speed when it reaches the bottom, and the time it takes. Give each to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-slide-20}<figcaption>The box at the top of the slope, with W, R and the acceleration a down the slope.</figcaption></figure>
+      <ol class="steps"><li>Take down the slope as positive. Only the weight acts along the slope, so {m:a=g sin 20deg=9.8*sin 20deg=3.352}.</li><li>The box starts from rest, so {m:u=0}, and {m:s=8}. Use {m:v^2=u^2+2as}: {m:v^2=0+2*3.352*8=53.63}, so {m:v=7.323}.</li><li>Use {m:s=ut+frac(1, 2)at^2}: {m:8=frac(1, 2)*3.352*t^2}, so {m:t^2=4.774} and {m:t=2.185}.</li></ol>
+      <p>The box reaches the bottom at 7.32 metres per second after 2.18 seconds.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: projected up the slope</h3>
+      <p>A particle is projected up a smooth slope at 30&deg; to the horizontal with a speed of 6 metres per second. Find how far up the slope it travels before it stops for a moment, and the time it takes to return to its starting point. Give each to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-up-30}<figcaption>The particle with W and R. The dashed arrow is the starting speed u up the slope, and the dotted arrow with two heads is the acceleration a down the slope.</figcaption></figure>
+      <ol class="steps"><li>Take up the slope as positive. Only the weight acts along the slope, so {m:a=-g sin 30deg=-4.9}, and {m:u=6}.</li><li>At its highest point {m:v=0}. Use {m:v^2=u^2+2as}: {m:0=36+2*(-4.9)s}, so {m:9.8s=36} and {m:s=3.673}.</li><li>It is back at its start when {m:s=0}. Use {m:s=ut+frac(1, 2)at^2}: {m:0=6t-2.45t^2=t(6-2.45t)}. So {m:t=0}, the start, or {m:t=frac(6, 2.45)=2.449}.</li></ol>
+      <p>The particle travels 3.67 metres up the slope and returns after 2.45 seconds.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A block is released from rest on a smooth slope at 35&deg; to the horizontal. Find its speed after it has slid 5 m down the slope, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-faded-slide-35}<figcaption>The block with W, R and the acceleration a down the slope.</figcaption></figure>
+      <ol class="steps"><li>Take down the slope as positive. {m:a=9.8*sin 35deg=} <span class="blank" data-answers="5.62">___</span> metres per second squared.</li><li>{m:v^2=u^2+2as=0+2*a*5}, so {m:v=} <span class="blank" data-answers="7.5">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=9.8*sin 35deg=5.621}, then {m:v^2=2*5.621*5=56.21} and {m:v=7.497}. The speed is 7.5 metres per second.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A puck is projected up a smooth slope at 25&deg; to the horizontal with a speed of 8 metres per second. Find how far up the slope it travels before it stops for a moment, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:inclined-planes-faded-up-25}<figcaption>The puck with W, R, the starting speed u up the slope, and the acceleration a down the slope.</figcaption></figure>
+      <ol class="steps"><li>Take up the slope as positive. {m:a=-9.8*sin 25deg=} <span class="blank" data-answers="-4.14">___</span> metres per second squared.</li><li>At the highest point {m:v=0}, so {m:0=64+2as} and {m:s=frac(-64, 2a)=} <span class="blank" data-answers="7.73">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=-9.8*sin 25deg=-4.142}, so {m:s=frac(-64, 2*-4.142)=7.726}. The puck travels 7.73 metres up the slope.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sliding on a slope</h2>
+    <div class="q" data-answers="7.12" data-mode="value">
+      <p class="qtext">A block is released from rest on a smooth slope at 15&deg; to the horizontal. Find its speed after it has slid 10 m down the slope, in metres per second, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-slide-15}</figure>
+      <ol class="ladder"><li>Find the acceleration first: {m:a=g sin 15deg}.</li><li>{m:v^2=u^2+2as}, with {m:u=0} and {m:s=10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That uses {m:a=g}, the acceleration of a body falling freely. On a slope the acceleration is {m:g sin 15deg}.</li>
+        <li data-if="13.8">That uses {m:a=g cos 15deg}. The acceleration along the slope is {m:g sin 15deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=9.8*sin 15deg=2.536}. {m:v^2=0+2*2.536*10=50.73}, so {m:v=7.122}. The speed is 7.12 metres per second, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.56" data-mode="value">
+      <p class="qtext">A crate is released from rest on a smooth slope at 22&deg; to the horizontal. Find the time it takes to slide 12 m down the slope, in seconds, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-slide-22}</figure>
+      <ol class="ladder"><li>Find the acceleration first: {m:a=g sin 22deg}.</li><li>{m:s=ut+frac(1, 2)at^2}, with {m:u=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.56">That uses {m:a=g}. On a slope the acceleration is {m:g sin 22deg}, which is smaller, so the time is longer.</li>
+        <li data-if="1.63">That uses {m:a=g cos 22deg}. The acceleration along the slope is {m:g sin 22deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=9.8*sin 22deg=3.671}. {m:12=frac(1, 2)*3.671*t^2}, so {m:t^2=6.537} and {m:t=2.557}. The time is 2.56 seconds, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="6.43" data-mode="value">
+      <p class="qtext">A puck is pushed up a smooth slope at 40&deg; to the horizontal with a speed of 9 metres per second. Find how far up the slope it travels before it stops for a moment, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-up-40}</figure>
+      <ol class="ladder"><li>Take up the slope as positive, so {m:a=-g sin 40deg}.</li><li>At the highest point {m:v=0}. Use {m:v^2=u^2+2as}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.13">That uses {m:a=g}. On a slope the deceleration is only {m:g sin 40deg}, so the puck travels further.</li>
+        <li data-if="5.39">That uses {m:g cos 40deg}. The acceleration along the slope is {m:g sin 40deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=-9.8*sin 40deg=-6.299}. {m:0=81+2*(-6.299)s}, so {m:s=frac(81, 2*6.299)=6.429}. The puck travels 6.43 metres up the slope, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="20.7" data-mode="value">
+      <p class="qtext">A block is released from rest on a smooth slope at 28&deg; to the horizontal. Find the distance it slides down the slope in the first 3 seconds, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-slide-28}</figure>
+      <ol class="ladder"><li>Find the acceleration first: {m:a=g sin 28deg}.</li><li>{m:s=ut+frac(1, 2)at^2}, with {m:u=0} and {m:t=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="44.1">That uses {m:a=g}. On a slope the acceleration is {m:g sin 28deg}.</li>
+        <li data-if="38.9">That uses {m:a=g cos 28deg}. The acceleration along the slope is {m:g sin 28deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=9.8*sin 28deg=4.601}. {m:s=frac(1, 2)*4.601*3^2=20.7}. The block slides 20.7 metres, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A ball is projected up a smooth slope, stops for a moment, and slides back to its starting point. How does its speed when it returns compare with its starting speed?</p>
+      <ul class="options">
+        <li data-correct>The two speeds are equal,</li>
+        <li data-why="The ball slowed down on the way up, but it speeds up again on the way down by the same amount. A smooth slope takes no energy away.">It is smaller, because the ball has slowed down</li>
+        <li data-why="The slope slows the ball on the way up by the same amount that it speeds it up on the way down. The speeds match.">It is larger, because the slope helps it on the way down</li>
+      </ul>
+      <ol class="ladder"><li>When it returns to its start, the displacement is {m:s=0}.</li><li>Put {m:s=0} in {m:v^2=u^2+2as}.</li></ol>
+      <div class="solution"><p>With {m:s=0}, {m:v^2=u^2+2a*0=u^2}, so {m:v} is {m:u} or {m:-u}. The speed on return is equal to the starting speed, in the opposite direction.</p></div>
+    </div>
+    <div class="q" data-answers="1.78" data-mode="value">
+      <p class="qtext">A ball is rolled up a smooth slope at 35&deg; to the horizontal with a speed of 5 metres per second. Find the time it takes to return to its starting point, in seconds, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-up-35}</figure>
+      <ol class="ladder"><li>Take up the slope as positive, so {m:a=-g sin 35deg}. The displacement is zero when the ball is back at its start.</li><li>{m:0=5t+frac(1, 2)(-g sin 35deg)t^2}, and one solution is {m:t=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.89">That is the time to reach the highest point, which is half of the whole journey. The question asks for the time to return to the start.</li>
+        <li data-if="1.02">That uses {m:a=g}. On a slope the acceleration is {m:g sin 35deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=-9.8*sin 35deg=-5.621}. {m:0=5t-2.811t^2=t(5-2.811t)}, so {m:t=frac(5, 2.811)=1.779}. The ball returns after 1.78 seconds, to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> All the mass is at one point, so the size and shape of the body, and any tipping or turning, are ignored. A box on a slope is a particle. This fails for a tall box that could tip over, or a wheel that could roll.</li>
+      <li><b>Smooth slope.</b> It exerts no friction, so the only force from the slope is the normal reaction {m:R}, at right angles to it. That is why a smooth slope cannot hold a body at rest without another force. A rough slope adds a friction force along the slope, the next topic. In the second picture below it is the arrow {m:F}.</li>
+      <li><b>Light string or rope.</b> Its mass is so small that it is ignored, so its tension is the same all along it and it adds nothing to the weight. A heavy chain on a steep slope would add weight along the slope.</li>
+      <li><b>Inextensible string or rope.</b> It does not stretch, so it stays straight and the body cannot move towards or away from the point where it is held. A stretchy rope would let the body move.</li>
+      <li><b>Rope parallel to the slope.</b> When a question says a rope or force is along the line of greatest slope, it has no part across the slope, so {m:R} is not changed by it.</li>
+      <li><b>A fixed, flat plane.</b> The slope does not move or bend, and it is a flat surface at one angle. A slope that gave way under the body, or a ramp that curved, would change the direction of {m:R}.</li>
+      <li><b>No air resistance, and constant {m:g}.</b> Unless a question says so, ignore the air and take {m:g=9.8} everywhere on the slope.</li>
+    </ul>
+    <figure class="figure-lg">{fig:inclined-planes-model-smooth}<figcaption>A smooth slope: only the weight and the normal reaction act on the block, so it would slide down.</figcaption></figure>
+    <figure class="figure-lg">{fig:inclined-planes-model-rough}<figcaption>A rough slope: the same block with a friction force F up the slope, against the sliding. The next topic shows how large F can be.</figcaption></figure>
+    <figure class="figure-lg">{fig:inclined-planes-model-rope}<figcaption>A light rope parallel to the slope: the tension T pulls up the slope. If T is as large as the part of the weight down the slope, the block can be held at rest.</figcaption></figure>
+    <p>If an assumption fails badly, the answer from the model is wrong. In an exam, use the assumptions the question tells you to use, and do not add friction that the question does not mention.</p>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the force or the motion back to the angle</h2>
+    <p>So far the angle of the slope has always been given. Here you find it, from the force that holds a body or the acceleration it has.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the angle to the force or the acceleration: a body of mass 2 kg on a slope at 30&deg; is held by a force of {m:2*9.8*sin 30deg=9.8} newtons, and it would accelerate at {m:9.8*sin 30deg=4.9} metres per second squared if released.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the force or the acceleration to the angle: find {m:sin theta}, as the force divided by the weight or the acceleration divided by {m:g}, then use the inverse sine. The mass is needed for a force and not for an acceleration.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the motion back to the angle</h3>
+      <p>A block is released from rest on a smooth slope and slides 5 m down it in 2 seconds. Find the angle of the slope to the horizontal, in degrees, to 1 decimal place.</p>
+      
+      <ol class="steps"><li>Take down the slope as positive. The block starts from rest, so {m:u=0}. Use {m:s=ut+frac(1, 2)at^2}: {m:5=frac(1, 2)*a*2^2=2a}, so {m:a=2.5}.</li><li>Along a smooth slope with nothing else acting, {m:a=g sin theta}. So {m:sin theta=frac(2.5, 9.8)=0.2551}.</li><li>Use the inverse sine: {m:theta=sin^(-1)(0.2551)=14.8}.</li></ol>
+      <p>The slope is at 14.8 degrees. The mass was not needed, because it cancels in {m:a=g sin theta}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A block of mass 4 kg is held at rest on a smooth slope by a force of 20 N up the line of greatest slope. Find the angle of the slope to the horizontal, in degrees, to 1 decimal place.</p>
+      
+      <ol class="steps"><li>Along the slope: {m:20-4*9.8*sin theta=0}, so {m:sin theta=frac(20, 39.2)=} <span class="blank" data-answers="0.5102">___</span>.</li><li>Use the inverse sine, to get {m:theta=} <span class="blank" data-answers="30.7">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sin theta=frac(20, 39.2)=0.5102}, so {m:theta=30.7}. The slope is at 30.7 degrees.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="24.1" data-mode="value">
+      <p class="qtext">A block of mass 6 kg is held at rest on a smooth slope by a force of 24 N acting up the line of greatest slope. Find the angle of the slope to the horizontal, in degrees, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>The force balances the part of the weight along the slope: {m:24=mg sin theta}.</li><li>{m:sin theta=frac(24, 6*9.8)}. Then use the inverse sine.</li></ol>
+      <ul class="wrong">
+        <li data-if="23.6">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+        <li data-if="65.9">That is {m:cos^(-1)(frac(24, 58.8))}. The force balances the part along the slope, {m:mg sin theta}, so use the inverse sine.</li>
+      </ul>
+      <div class="solution"><p>{m:24-6*9.8*sin theta=0}, so {m:sin theta=frac(24, 58.8)=0.4082} and {m:theta=24.1}. The slope is at 24.1 degrees, to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-answers="14.2" data-mode="value">
+      <p class="qtext">A block is released from rest on a smooth slope. After 3 seconds its speed is 7.2 metres per second. Find the angle of the slope to the horizontal, in degrees, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Find the acceleration first, from {m:v=u+at}.</li><li>{m:a=g sin theta}, so {m:sin theta=frac(a, 9.8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="75.8">That is {m:cos^(-1)(frac(2.4, 9.8))}. The acceleration is {m:g sin theta}, so use the inverse sine.</li>
+        <li data-if="0.245">That is {m:sin theta}. Use the inverse sine to turn it into an angle.</li>
+      </ul>
+      <div class="solution"><p>{m:7.2=0+3a}, so {m:a=2.4}. {m:a=g sin theta} gives {m:sin theta=frac(2.4, 9.8)=0.2449}, so {m:theta=14.2}. The slope is at 14.2 degrees, to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-answers="26.1" data-mode="value">
+      <p class="qtext">A block of mass 2.5 kg is held at rest on a smooth slope by a horizontal force of 12 N that points towards the slope. Find the angle of the slope to the horizontal, in degrees, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Along the slope: {m:12 cos theta=2.5*9.8*sin theta}.</li><li>Divide both sides by {m:cos theta}, to get {m:tan theta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="29.3">That treats the 12 N force as if it were along the slope: {m:sin theta=frac(12, 24.5)}. The force is horizontal, so only the part {m:12 cos theta} acts up the slope.</li>
+        <li data-if="63.9">That is {m:tan^(-1)(frac(24.5, 12))}, with the fraction upside down. The equation gives {m:tan theta=frac(12, 24.5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:12 cos theta=24.5 sin theta}, so {m:tan theta=frac(12, 24.5)=0.4898} and {m:theta=26.1}. The slope is at 26.1 degrees, to 1 decimal place.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> a block is held at rest on a smooth slope at 25&deg; by a rope along the slope. The rope holds the whole weight of the block, so the tension is {m:T=mg}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The rope only balances the part of the weight along the slope, {m:mg sin 25deg}. The normal reaction balances the rest,</li>
+        <li data-why="The part into the slope presses on the surface, and the normal reaction balances it. The rope lies along the slope, so it balances the part along the slope.">The tension should be {m:mg cos 25deg}, the part of the weight into the slope</li>
+        <li data-why="A tilted slope takes some of the weight, so the rope holds less than the whole weight, not more.">The tension should be larger than {m:mg}, because the slope is tilted</li>
+      </ul>
+      <ol class="ladder"><li>List which forces have a part along the slope.</li><li>The normal reaction is at right angles to the slope.</li></ol>
+      <div class="solution"><p>Along the slope, only the rope and the part of the weight have an effect: {m:T-mg sin 25deg=0}. So {m:T=mg sin 25deg}, which is less than {m:mg}. The normal reaction carries the rest of the weight, {m:R=mg cos 25deg}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> a block is held at rest on a smooth slope at angle {m:theta} by a horizontal force {m:X}. Along the slope, the forces are {m:X} up the slope and {m:mg sin theta} down it, so {m:X=mg sin theta}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:X} is horizontal, not along the slope, so only its part {m:X cos theta} acts up the slope,</li>
+        <li data-why="The part of the weight along the slope is mg sin &theta;. Ben has this part right.">The weight should be {m:mg cos theta}, not {m:mg sin theta}, along the slope</li>
+        <li data-why="The normal reaction is at right angles to the slope, so it has no part along it.">The normal reaction should be in the equation along the slope</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:X} along the slope?</li><li>Draw the angle between the horizontal and the slope.</li></ol>
+      <div class="solution"><p>The horizontal force makes an angle {m:theta} with the slope, so its part along the slope is {m:X cos theta}. The equation is {m:X cos theta=mg sin theta}, which gives {m:X=mg tan theta}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> a ball is projected up a smooth slope. At its highest point it is at rest for a moment, so its acceleration there is zero. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The force along the slope is still the part of the weight down the slope, so the acceleration is still {m:g sin theta}, down the slope,</li>
+        <li data-why="The ball cannot move through the slope, so only the part of the weight along the slope accelerates it. The acceleration is g sin &theta;, not g.">The acceleration there is {m:g}, straight down</li>
+        <li data-why="The ball only stops for an instant. The acceleration is not zero, so its velocity is changing, and it starts to slide back down.">The acceleration there is zero, but the ball is at rest for longer than a moment</li>
+      </ul>
+      <ol class="ladder"><li>What forces act on the ball at its highest point, and have they changed?</li><li>The acceleration depends on the forces, not on the speed.</li></ol>
+      <div class="solution"><p>Newton&rsquo;s second law says the acceleration is set by the resultant force. At the highest point the weight and the normal reaction have not changed, so the resultant along the slope is still {m:mg sin theta} down it. The velocity is momentarily zero, but it is still changing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="54.9" data-mode="value">
+      <p class="qtext">A particle of mass 7 kg is held at rest on a smooth slope by a rope along the slope. The angle {m:theta} of the slope to the horizontal has {m:sin theta=0.6}. Find the normal reaction, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:cos theta} from a right-angled triangle with sides 3, 4 and 5.</li><li>{m:R=mg cos theta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="41.2">That is {m:mg sin theta}, the part of the weight along the slope. The normal reaction balances the part into the slope, {m:mg cos theta}.</li>
+        <li data-if="68.6">That is the weight. {m:R} is smaller, because only part of the weight presses into the slope.</li>
+      </ul>
+      <div class="solution"><p>{m:sin theta=0.6=frac(3, 5)}, so the third side of the triangle is 4 and {m:cos theta=frac(4, 5)=0.8}. {m:R=7*9.8*0.8=54.88}, which is 54.9 newtons to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="16.3" data-mode="value">
+      <p class="qtext">A trolley is released from rest at the top of a smooth slope at 12&deg; to the horizontal. It reaches the bottom after 4 seconds. Find the length of the slope, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-slope-12}</figure>
+      <ol class="ladder"><li>Find the acceleration first: {m:a=g sin 12deg}.</li><li>{m:s=ut+frac(1, 2)at^2}, with {m:u=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="78.4">That uses {m:a=g}. On a slope the acceleration is {m:g sin 12deg}.</li>
+        <li data-if="76.7">That uses {m:a=g cos 12deg}. The acceleration along the slope is {m:g sin 12deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=9.8*sin 12deg=2.038}. {m:s=frac(1, 2)*2.038*4^2=16.3}. The slope is 16.3 metres long, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.72" data-mode="value">
+      <p class="qtext">A block of mass 8 kg is on a smooth slope at 38&deg; to the horizontal. A rope parallel to the slope pulls it up the slope with a force of 70 N. Find the acceleration of the block up the slope, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:inclined-planes-q-pull-38}</figure>
+      <ol class="ladder"><li>Take up the slope as positive. The part of the weight down the slope is {m:8*9.8*sin 38deg}.</li><li>The resultant up the slope is {m:70} minus that part.</li></ol>
+      <ul class="wrong">
+        <li data-if="14.8">That adds the part of the weight to the 70 N. The part of the weight acts down the slope, against the pull, so it is taken away.</li>
+        <li data-if="8.75">That is {m:frac(70, 8)}. The part of the weight along the slope also acts, so it must be taken from the 70 N.</li>
+      </ul>
+      <div class="solution"><p>{m:W=8*9.8=78.4}. Up the slope: {m:70-78.4 sin 38deg=8a}, so {m:21.73=8a} and {m:a=2.717}. The acceleration is 2.72 metres per second squared up the slope, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle of mass {m:m} is on a smooth slope at angle {m:theta} to the horizontal. A force {m:P} at an angle {m:phi} above the slope pulls it, and it accelerates up the slope with acceleration {m:a}. The normal reaction is {m:R}. Which pair of equations is correct, with up the slope and away from the slope as positive?</p>
+      <ul class="options">
+        <li data-correct>{m:P cos phi-mg sin theta=ma} and {m:R+P sin phi-mg cos theta=0},</li>
+        <li data-why="Sine and cosine have been swapped for the force P. The part of P along the slope is next to the angle &phi;, so it is P cos &phi;.">{m:P sin phi-mg sin theta=ma} and {m:R+P cos phi-mg cos theta=0}</li>
+        <li data-why="The part P sin &phi; pulls away from the slope, so it takes from R and goes on the same side as R, with a plus sign. It does not press the body into the slope.">{m:P cos phi-mg sin theta=ma} and {m:R-P sin phi-mg cos theta=0}</li>
+      </ul>
+      <ol class="ladder"><li>Find the parts of {m:P} along and across the slope, using the angle {m:phi}.</li><li>Along the slope, subtract the part of the weight down the slope. Across the slope, the forces balance.</li></ol>
+      <div class="solution"><p>{m:P} has parts {m:P cos phi} up the slope and {m:P sin phi} away from the slope. Along the slope the resultant is {m:P cos phi-mg sin theta}, and it equals {m:ma}. Across the slope there is no acceleration, so {m:R+P sin phi=mg cos theta}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method, A1 for a correct answer and B1 for a correct fact or diagram. Take {m:g=9.8}.</p>
+    <h3>Question 1 (11 marks)</h3>
+    <p>A box of mass 7.5 kg is held at rest on a smooth slope inclined at 26&deg; to the horizontal. It is held by a light rope parallel to the line of greatest slope. Model the box as a particle.</p>
+    <figure class="qfig-lg">{fig:inclined-planes-exam-rope-26}</figure>
+    <div class="q" data-answers="32.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the tension in the rope, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take up the slope as positive. The rope balances the part of the weight along the slope.</li><li>{m:T-7.5*9.8*sin 26deg=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="66.1">That is {m:73.5 cos 26deg}, the part of the weight into the slope. The rope lies along the slope, so it balances the part along it.</li>
+        <li data-if="73.5">That is the weight. The rope only balances the part of the weight along the slope.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:T=7.5*9.8*sin 26deg=32.22}. The tension is 32.2 newtons.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:T=7.5g sin 26deg}, resolving along the slope</li><li><b>A1</b> for 32.2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="66.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the normal reaction of the slope on the box, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Resolve across the slope. The rope has no part across the slope.</li><li>{m:R-7.5*9.8*cos 26deg=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32.2">That is the tension, {m:73.5 sin 26deg}. The normal reaction balances the part of the weight into the slope, which uses cosine.</li>
+        <li data-if="73.5">That is the weight. The normal reaction is smaller, because only part of the weight presses into the slope.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:R=7.5*9.8*cos 26deg=66.06}. The normal reaction is 66.1 newtons.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:R=7.5g cos 26deg}, resolving across the slope</li><li><b>A1</b> for 66.1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The rope is cut. Find the acceleration of the box down the slope, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>After the rope is cut, only the weight and the normal reaction act on the box.</li><li>{m:7.5*9.8*sin 26deg=7.5a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.81">That is {m:9.8 cos 26deg}. The acceleration along the slope uses {m:g sin 26deg}.</li>
+        <li data-if="9.8">That is {m:g}. The box is on a slope, so only the part {m:g sin 26deg} accelerates it down the slope.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:7.5*9.8*sin 26deg=7.5a}, so {m:a=9.8*sin 26deg=4.296}. The acceleration is 4.3 metres per second squared down the slope.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:7.5g sin 26deg=7.5a}, using {m:F=ma} along the slope</li><li><b>A1</b> for 4.3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6.22" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The box slides 4.5 m down the slope from rest after the rope is cut. Find its speed after sliding 4.5 m, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the acceleration from part (c).</li><li>{m:v^2=u^2+2as}, with {m:u=0} and {m:s=4.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.39">That uses {m:a=g}. The acceleration along the slope is {m:g sin 26deg}.</li>
+        <li data-if="38.7">That is {m:v^2}. Take the square root to find the speed {m:v}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v^2=0+2*4.296*4.5=38.66}, so {m:v=6.218}. The speed is 6.22 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for a constant acceleration equation with {m:u=0} and {m:s=4.5}</li><li><b>M1</b> for using {m:a=g sin 26deg}</li><li><b>A1</b> for 6.22</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(e)</b> [2 marks] In fact the slope is rough. State what effect this has on the acceleration found in part (c), and give a reason. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>A rough slope has a force along the slope that a smooth one does not.</li><li>Which way does that force act on a box sliding down?</li></ol>
+      <div class="solution">
+        <p>The acceleration would be smaller. A rough slope exerts a friction force up the slope, against the sliding, so the resultant force down the slope is smaller.</p>
+        <ul class="markscheme"><li><b>B1</b> for friction acting up the slope, against the sliding</li><li><b>B1</b> for the resultant force down the slope, and so the acceleration, being smaller</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (9 marks)</h3>
+    <p>A particle of mass 4.8 kg is held at rest on a smooth slope inclined at an angle {m:theta} to the horizontal, where {m:tan theta=frac(3, 4)}. It is held by a horizontal force of magnitude {m:X} newtons, which acts in the vertical plane that contains the line of greatest slope and points towards the slope.</p>
+    <figure class="qfig-lg">{fig:inclined-planes-exam-horizontal}</figure>
+    <div class="q" data-answers="35.3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find {m:X}, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Resolve along the slope. The horizontal force has a part {m:X cos theta} up the slope.</li><li>{m:X cos theta=4.8*9.8*sin theta}, which gives {m:X=4.8*9.8*tan theta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="28.2">That is {m:47.04 sin theta}, with {m:sin theta=0.6}. The force {m:X} is horizontal, so only the part {m:X cos theta} acts up the slope, and {m:X} is larger.</li>
+        <li data-if="47">That is the weight. {m:X} balances only the part of the weight along the slope.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:W=4.8*9.8=47.04}. Along the slope: {m:X cos theta-47.04 sin theta=0}, so {m:X=47.04 tan theta=47.04*frac(3, 4)=35.28}. The force is 35.3 newtons.</p>
+        <ul class="markscheme"><li><b>M1</b> for resolving along the slope, with {m:X cos theta}</li><li><b>M1</b> for {m:X=4.8g tan theta}, or for using {m:sin theta=frac(3, 5)} and {m:cos theta=frac(4, 5)}</li><li><b>A1</b> for 35.3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="58.8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the normal reaction of the slope on the particle, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Draw a right-angled triangle with sides 3 and 4 to find {m:cos theta}.</li><li>Resolve vertically: {m:R cos theta=47.04}.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.6">That is {m:47.04 cos theta}, the normal reaction with no horizontal force. The horizontal force also presses the particle into the slope, so {m:R} is larger.</li>
+        <li data-if="47">That is the weight. {m:R} is at an angle to the vertical, so its vertical part equals the weight and {m:R} is larger.</li>
+      </ul>
+      <div class="solution">
+        <p>The hypotenuse is {m:sqrt(3^2+4^2)=5}, so {m:cos theta=frac(4, 5)}. Resolving vertically: {m:R cos theta=47.04}, so {m:R=frac(47.04, 0.8)=58.8}. The normal reaction is 58.8 newtons.</p>
+        <ul class="markscheme"><li><b>M1</b> for resolving vertically, or across the slope, with {m:R}, {m:47.04} and {m:cos theta=frac(4, 5)}</li><li><b>A1</b> for 58.8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5.88" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The horizontal force is removed. Find the acceleration of the particle down the slope, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Only the weight and the normal reaction now act on the particle.</li><li>{m:a=g sin theta}, and {m:sin theta=frac(3, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.84">That is {m:9.8 cos theta}. The acceleration along the slope uses {m:g sin theta}.</li>
+        <li data-if="7.35">That is {m:9.8 tan theta}. The acceleration is {m:g sin theta}, and {m:sin theta=frac(3, 5)}, not {m:frac(3, 4)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:a=g sin theta=9.8*frac(3, 5)=5.88}. The acceleration is 5.88 metres per second squared down the slope.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:4.8g sin theta=4.8a}, or {m:a=g sin theta}</li><li><b>A1</b> for 5.88</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="23.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The particle then slides from rest. Find its speed after 4 seconds, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the acceleration from part (c).</li><li>{m:v=u+at}, with {m:u=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="47">That is {m:frac(1, 2)at^2}, the distance travelled. The speed comes from {m:v=u+at}.</li>
+        <li data-if="39.2">That uses {m:a=g}. The acceleration along the slope is {m:g sin theta}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v=u+at=0+5.88*4=23.52}. The speed is 23.5 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v=0+a*4} with the acceleration from part (c)</li><li><b>A1</b> for 23.5</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the parts of the weight are {m:mg sin theta} and {m:mg cos theta}.</b> The weight is vertical and the normal to the slope is tilted from the vertical by the slope&rsquo;s own angle {m:theta}. So the weight makes the angle {m:theta} with the line into the slope. A vector of size {m:W} at an angle {m:theta} to a line has the part {m:W cos theta} along that line and {m:W sin theta} at right angles to it. The line into the slope is one of the two lines, and the slope itself is the other.</li>
+      <li><b>Why the normal reaction is at right angles to a smooth slope.</b> A smooth surface cannot push or pull along itself, because that would be friction. So all of its force is at right angles to it. For a rough surface the total contact force has a part along the surface too, the subject of the next topic.</li>
+      <li><b>Why we work along the slope and across it.</b> The two directions are at right angles, so a force has no effect along one direction from its part in the other. The unknown {m:R} has no part along the slope, so the equation along the slope has one unknown less, and it can often be solved on its own.</li>
+      <li><b>Why the normal reaction is smaller than the weight.</b> The slope only has to balance the part of the weight pressing into it, {m:mg cos theta}. The rest of the weight is not balanced by the slope, and it is what makes the body slide.</li>
+      <li><b>Why the acceleration down a smooth slope does not depend on the mass.</b> The force that pulls the body down the slope is {m:mg sin theta}, and the mass that has to be accelerated is {m:m}. In {m:mg sin theta=ma} the mass cancels. This is the same reason that every falling body has the acceleration {m:g}.</li>
+      <li><b>Why a ball returns with its starting speed.</b> On a smooth slope the acceleration is constant, so the speed lost going up is gained coming down. Mathematically, {m:v^2=u^2+2as} with {m:s=0} gives {m:v^2=u^2}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Swapping sine and cosine. Draw the angle between the force and the line you are resolving along, then use cosine for the side next to it and sine for the side opposite.</li>
+      <li>Writing {m:R=mg} on a slope. The normal reaction is {m:mg cos theta} when only the weight and the normal reaction act across the slope, and it changes when another force has a part across the slope.</li>
+      <li>Forgetting the weight when it is not drawn along the slope. The weight is vertical, and it has a part along the slope and a part into it.</li>
+      <li>Treating a horizontal or vertical force as if it were along the slope. Resolve it with the angle between it and the slope.</li>
+      <li>Getting the sign of the part of the weight wrong. With up the slope as positive, the part of the weight along the slope is {m:-mg sin theta}.</li>
+      <li>Using {m:g=10}, or leaving a calculator set to radians.</li>
+      <li>Using {m:a=g sin theta} when another force also acts along the slope. The acceleration is the resultant force along the slope divided by the mass.</li>
+      <li>Adding a friction force to a slope that is smooth. If the question says smooth, there is no force along the slope but the parts of the other forces.</li>
+      <li>Giving a negative tension or normal reaction. A rope can only pull and a surface can only push, so if an equation gives a negative value the body has left the surface or the rope has gone slack.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="inclined-planes">
+      <li><label><input type="checkbox"> split the weight into the parts along a slope and across it, with the right sine and cosine</label></li>
+      <li><label><input type="checkbox"> say why the normal reaction acts at right angles to a smooth slope</label></li>
+      <li><label><input type="checkbox"> find the force that holds a body at rest on a smooth slope, and the normal reaction</label></li>
+      <li><label><input type="checkbox"> find the acceleration of a body on a smooth slope when it is released, pushed or pulled</label></li>
+      <li><label><input type="checkbox"> resolve a horizontal force, or a force at an angle to the slope, along and across the slope</label></li>
+      <li><label><input type="checkbox"> find when a body is about to leave a slope, from {m:R=0}</label></li>
+      <li><label><input type="checkbox"> use the constant acceleration formulae for a body moving up or down a slope</label></li>
+      <li><label><input type="checkbox"> work back from a force or an acceleration to the angle of the slope</label></li>
+      <li><label><input type="checkbox"> say what each modelling assumption means and what changes if it fails</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
