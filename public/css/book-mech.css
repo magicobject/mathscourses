@@ -39,6 +39,10 @@
 .graph-svg .force-head{fill:var(--ink);}
 .graph-svg .motion-arrow{stroke:var(--strand,var(--navy));stroke-width:4;fill:none;stroke-dasharray:12 7;}
 .graph-svg .motion-head{fill:var(--strand,var(--navy));}
+.graph-svg .acceleration-arrow{stroke-dasharray:2 8;stroke-linecap:round;} /* an acceleration is DOTTED with a double head, a velocity dashed, a force solid */
+.graph-svg .shade-split{stroke:var(--ink);stroke-width:3;fill:none;}
+.graph-svg .mark-cross{stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round;}
+.graph-svg .svg-t.halo{paint-order:stroke;stroke:var(--paper,#f8f5ee);stroke-width:8px;stroke-linejoin:round;}
 .graph-svg .body-particle{fill:var(--ink);stroke:var(--white);stroke-width:2.5;}
 .graph-svg .body-block{fill:var(--tint,#e4eefb);stroke:var(--strand,var(--navy));stroke-width:3;}
 .graph-svg .angle-mark{fill:none;stroke:var(--ink);stroke-width:2.5;}
@@ -53,8 +57,17 @@
 .graph-svg .beam-bar{fill:var(--tint,#e4eefb);stroke:var(--strand,var(--navy));stroke-width:3;}
 .graph-svg .support-triangle{fill:var(--paper-dim,#efe9db);stroke:var(--ink);stroke-width:3;stroke-linejoin:round;}
 .graph-svg .support-wheel{fill:var(--white);stroke:var(--ink);stroke-width:3;}
+/* On a phone the whole 720-wide figure shrinks to the screen (about 0.44 at 320px), so the text is raised again here: a label
+   that is 23 units high is only 10px tall at 320px; at 26 it is 11.5px. Only the mechanics figures (.mech-fig), and not the graphs: a graph's axis names and top tick numbers sit
+   too close for the larger size (they overlap on the Kinematics pages), so graphs keep the A-level 27/23. */
+@media (max-width:480px){
+  .graph-svg.mech-fig:not([data-figure="motionGraph"]) .svg-t{font-size:29px;}
+  .graph-svg.mech-fig:not([data-figure="motionGraph"]) .svg-t.small{font-size:26px;}
+}
 @media (forced-colors:active){
   .graph-svg .force-arrow,.graph-svg .angle-mark,.graph-svg .ground,.graph-svg .string,.graph-svg .support,.graph-svg .motion-arrow{stroke:CanvasText;}
+  .graph-svg .shade-split,.graph-svg .mark-cross{stroke:CanvasText;}
+  .graph-svg .svg-t.halo{stroke:Canvas;}
   .graph-svg .force-head,.graph-svg .motion-head,.graph-svg .body-particle,.graph-svg .pulley-axle{fill:CanvasText;stroke:CanvasText;}
   .graph-svg .body-block,.graph-svg .beam-bar,.graph-svg .wedge,.graph-svg .cliff,.graph-svg .pulley,.graph-svg .support-triangle,.graph-svg .support-wheel{fill:Canvas;stroke:CanvasText;}
 }
