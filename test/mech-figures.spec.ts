@@ -22,8 +22,10 @@ test('there is a sample of every figure', () => {
   expect(Object.keys(FIGURES).sort()).toEqual([
     'beam', 'beamReactions', 'displacementTime', 'displacementTimeTwoCurves', 'forceDiagramBlock', 'forceDiagramCeiling', 'forceDiagramMotionKinds',
     'forceDiagramOffsets', 'forceDiagramParticle', 'forceDiagramSharedLine', 'forceDiagramSurface', 'forceDiagramUnknown', 'inclinedPlane',
-    'inclinedPlaneLabelled', 'inclinedPlaneRightAngle', 'inclinedPlaneShallow', 'inclinedPlaneUnknownAngle', 'motionLineCatchUp', 'motionLineKey', 'motionLineOneBody', 'projectileCliff', 'projectileLevel',
-    'pulleyHanging', 'pulleyProportional', 'pulleyTable', 'pulleyTableAcceleration', 'pulleyTableLongWeight', 'velocityTime', 'velocityTimeReadingAids', 'velocityTimeTwoLines',
+    'inclinedPlaneLabelled', 'inclinedPlaneMarked', 'inclinedPlaneRightAngle', 'inclinedPlaneShallow', 'inclinedPlaneSteep', 'inclinedPlaneUnknownAngle',
+    'inclinedPlaneVerySteep', 'motionLineCatchUp', 'motionLineKey', 'motionLineOneBody', 'projectileBelow', 'projectileCliff', 'projectileHidden',
+    'projectileLevel', 'projectileWall', 'pulleyHanging', 'pulleyProportional', 'pulleyTable', 'pulleyTableAcceleration', 'pulleyTableLongWeight',
+    'velocityTime', 'velocityTimeReadingAids', 'velocityTimeTwoLines',
   ]);
 });
 

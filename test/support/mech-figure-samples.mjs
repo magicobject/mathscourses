@@ -61,6 +61,21 @@ export const SAMPLES = {
     forces: [{ label: 'W', angle: 270 }, { label: 'R', angle: 90, frame: 'slope' }],
     ...meta('ip-u'),
   }),
+  inclinedPlaneSteep: () => inclinedPlane({
+    angle: 60,
+    forces: [{ label: 'W', angle: 270 }, { label: 'R', angle: 90, frame: 'slope', length: 1.2, rightAngle: true }, { label: 'F', angle: 180, frame: 'slope' }, { label: 'T', angle: 0, frame: 'slope', length: 0.8 }],
+    ...meta('ip-st'),
+  }),
+  inclinedPlaneVerySteep: () => inclinedPlane({
+    angle: 70,
+    forces: [{ label: 'W', angle: 270 }, { label: 'R', angle: 90, frame: 'slope', length: 1.2 }, { label: 'F', angle: 180, frame: 'slope' }],
+    ...meta('ip-vs'),
+  }),
+  inclinedPlaneMarked: () => inclinedPlane({
+    angle: 30,
+    forces: [{ label: 'W', angle: 270 }, { label: 'R', angle: 90, frame: 'slope', rightAngle: true }, { label: 'T', angle: 30, frame: 'slope' }],
+    marks: [{ from: 0, to: 30, label: '\u03c6' }], ...meta('ip-m'),
+  }),
   inclinedPlaneRightAngle: () => inclinedPlane({
     angle: 30, spreadParallel: true,
     forces: [{ label: 'W', angle: 270 }, { label: 'R', angle: 90, frame: 'slope', rightAngle: true }, { label: 'T', angle: 0, frame: 'slope' }, { label: 'a', angle: 0, frame: 'slope', kind: 'motion', length: 0.7 }],
@@ -144,6 +159,15 @@ export const SAMPLES = {
   }),
   projectileLevel: () => projectilePath({
     speed: 20, angle: 40, labels: { speed: 'u', angle: '\u03b8', maxHeight: 'H', range: 'R' }, components: { across: 'u cos \u03b8', up: 'u sin \u03b8' }, ...meta('pj'),
+  }),
+  projectileWall: () => projectilePath({
+    speed: 18, angle: 40, labels: { angle: '\u03b8', range: 'R' }, walls: [{ x: 14, height: 3, label: 'post' }], ...meta('pj-w'),
+  }),
+  projectileBelow: () => projectilePath({
+    speed: 15, angle: -25, height: 30, labels: { speed: 'u', angle: '\u03b1', height: 'h' }, components: { across: 'u cos \u03b1', up: 'u sin \u03b1' }, ...meta('pj-b'),
+  }),
+  projectileHidden: () => projectilePath({
+    speed: 20, angle: 30, hideDerived: true, labels: { speed: 'u', angle: '\u03b8' }, ...meta('pj-h'),
   }),
   projectileCliff: () => projectilePath({ speed: 12, angle: 0, height: 25, labels: { speed: 'u', height: 'h', range: 'd' }, ...meta('pj-c') }),
 };
