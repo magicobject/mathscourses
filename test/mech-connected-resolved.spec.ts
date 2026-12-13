@@ -63,7 +63,7 @@ test.describe('the connected particles on slopes page marks answers as it promis
     await q.getByRole('button', { name: /The mass of B is greater than the mass of A/ }).click();
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).not.toBeEmpty();
-    await q.getByRole('button', { name: /The weight of B is greater than the part of the weight of A that acts down the slope/ }).click();
+    await q.getByRole('button', { name: /The weight of B is greater than the component of the weight of A that acts down the slope/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
 
