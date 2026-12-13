@@ -17,7 +17,7 @@
 // branches never touch the same file (docs/alevel-mechanics-plan.md, section 6).
 
 export const STRANDS = {
-  'me-models': { name: 'Units and models', short: 'Models' },
+  'me-models': { name: 'Units and models', short: 'Modelling' },
   'me-motion': { name: 'Motion', short: 'Motion' },
   'me-forces': { name: 'Forces and Newton’s laws', short: 'Forces' },
   'me-statics': { name: 'Resolving, friction and moments', short: 'Resolving' },
