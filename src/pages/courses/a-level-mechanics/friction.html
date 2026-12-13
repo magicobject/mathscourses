@@ -1,0 +1,880 @@
+<main class="book strand-me-statics" data-calc="scientific" data-book-page="topic" data-topic="friction">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Resolving, friction and moments &middot; Part 2</span>
+      <h1>Friction</h1>
+      <p class="lead">Push a heavy box gently and it stays where it is. Push harder and, at some point, it starts to slide. Something is holding it back, and that something has a limit. This page is about that force. You will learn the rule that says how large it can be, how to decide whether a body will slip, how to find the acceleration of a body that slides on a rough floor or a rough slope, and how a rough surface&rsquo;s push and friction join into one contact force.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Connected particles on slopes and rough surfaces, the next topic, where a particle on a rough table or slope is joined to another one by a string. Any exam question with a rough surface uses the rule on this page.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Mechanics</a> <span aria-hidden="true">/</span> <span>Friction</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:F} is the {term:friction|friction}. On the Newton&rsquo;s second law page {m:F} was the resultant force, but from here on it is the friction and never the resultant. {m:W} is the weight, {m:mg}. {m:R} is the normal reaction, {m:mu} (the Greek letter mu) is the {term:coefficient-of-friction|coefficient of friction}, {m:P} is a push or a pull, {m:T} is the tension in a rope, {m:C} is the {term:contact-force|contact force}, {m:theta} is the angle of a slope and {m:a} is the acceleration. The resultant force is written out in words, or as the mass times the acceleration, {m:ma}.</p>
+    <p><b>Which way is positive?</b> Before you write an equation, say which direction is positive. A good choice is the direction the body moves, or would move. A negative answer means the other way.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="108" data-mode="value">
+      <p class="qtext">A body of mass 11 kg rests on a horizontal table. Find the normal reaction of the table on the body, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The body is at rest, so the forces on it balance. The two vertical forces are the weight and the normal reaction.</li><li>The weight is {m:11*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That is the mass. The weight is the mass multiplied by {m:g}, and the reaction balances the weight.</li>
+        <li data-if="110">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+      </ul>
+      <div class="solution"><p>{m:R=mg=11*9.8=107.8}. The normal reaction is 108 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="18.4" data-mode="value">
+      <p class="qtext">A body of mass 5 kg is on a smooth slope at 22&deg; to the horizontal. Find the component of its weight down the slope, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The part of the weight along the slope is {m:mg sin theta}, where {m:theta} is the angle of the slope.</li><li>{m:5*9.8*sin(22deg)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="45.4">That is {m:5*9.8*cos(22deg)}, the part of the weight into the slope. The part along the slope uses sine.</li>
+      </ul>
+      <div class="solution"><p>{m:mg sin theta=5*9.8*sin(22deg)~=18.4}. The component down the slope is 18.4 N.</p></div>
+    </div>
+<div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The resultant force on a body of mass 2.5 kg is 20 N. Find its acceleration, in metres per second squared, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Newton&rsquo;s second law says the resultant force is the mass times the acceleration.</li><li>{m:20=2.5a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="50">That is {m:20*2.5}. The acceleration is the resultant force divided by the mass.</li>
+      </ul>
+      <div class="solution"><p>{m:20=2.5a}, so {m:a=frac(20, 2.5)=8}. The acceleration is 8 metres per second squared.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">Solve {m:0.35R=12.6}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Divide both sides by the number in front of {m:R}.</li><li>{m:R=frac(12.6, 0.35)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.41">That is {m:12.6*0.35}. The {m:R} is multiplied by 0.35, so divide both sides by 0.35.</li>
+      </ul>
+      <div class="solution"><p>{m:R=frac(12.6, 0.35)=36}. Check: {m:0.35*36=12.6}.</p></div>
+    </div>
+    <div class="q" data-answers="31" data-mode="value">
+      <p class="qtext">An angle {m:theta} between 0&deg; and 90&deg; has {m:tan theta=0.6}. Find {m:theta}, in degrees, to the nearest degree. Type the number only.</p>
+      <ol class="ladder"><li>Use the inverse tangent on the calculator, {m:tan^(-1)}. Check the calculator is in degrees.</li><li>{m:theta=tan^(-1)(0.6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="37">That is {m:sin^(-1)(0.6)}. The question gives the tangent, so use {m:tan^(-1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:theta=tan^(-1)(0.6)~=30.96}, which is 31 to the nearest degree.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Friction and the limit</h2>
+    <p><b>An example first.</b> A box of mass 10 kg sits on a rough floor. The floor pushes up on it with a normal reaction of {m:10*9.8=98} newtons. Push the box gently with 20 N, and it does not move: the floor must be pushing back with 20 N along the surface, so the friction is 20 N. Push with 40 N and it still does not move, so the friction is now 40 N. Friction is not a fixed number. It matches the push, because it only needs to be large enough to stop the box sliding. But there is a greatest value it can have. Experiments show that the greatest friction is a fixed fraction of the normal reaction. For these two surfaces the fraction is 0.5. This number is called the coefficient of friction, {m:mu}. So the greatest friction is {m:0.5*98=49} newtons. Push with 60 N and the friction cannot match it, so the box slides.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the model of friction</p>
+      <p>{m:F <= mu R}</p>
+      <ul class="tick">
+        <li>{m:F} is the friction, a force along the surface. {m:R} is the normal reaction, at right angles to the surface. {m:mu} is the <em>coefficient of friction</em>: a number with no units, larger for rougher surfaces.</li>
+        <li>Friction acts <em>against</em> the sliding, or against the way the body would slide if there were no friction.</li>
+        <li>The friction is only as large as it needs to be, up to the greatest value {m:mu R}. Below the limit, find {m:F} from the other forces, by resolving. At the limit, {m:F=mu R}.</li>
+        <li>The greatest value, {m:F=mu R}, is the <em>{term:limiting-friction|limiting friction}</em>. A body that is on the point of slipping is in <em>limiting equilibrium</em>. A body that is sliding also has {m:F=mu R}, acting against its motion.</li>
+      </ul>
+    </div>
+    <p><b>Why {m:R} and not the weight.</b> The more the surfaces are pressed together, the harder it is to slide one over the other. The pressing force is the normal reaction {m:R}, which is why the limit is {m:mu} times {m:R}. On a level floor {m:R} equals the weight when nothing else pushes up or down, but on a slope or with a rope pulling upwards it does not. Always find {m:R} first, by resolving at right angles to the surface.</p>
+    <div class="worked">
+      <h3>Worked example: will it move?</h3>
+      <p>A crate of mass 25 kg stands on a rough horizontal floor with coefficient of friction 0.4. A horizontal force of 80 N pushes it. Does the crate move? Find the friction on it.</p>
+      <figure class="figure-lg">{fig:friction-crate-pushed}<figcaption>The crate: weight and normal reaction vertically, the 80 N push to the right and the friction to the left. The size of the friction is for you to find.</figcaption></figure>
+      <ol class="steps"><li>The crate does not move up or down, so the normal reaction balances the weight: {m:R=25*9.8=245}.</li><li>The greatest friction is {m:mu R=0.4*245=98}.</li><li>The push, 80 N, is less than 98 N. The friction only needs to match the push, so it does, and the crate does not move.</li></ol>
+      <p>The crate stays at rest. The friction is 80 N, to the left, and not 98 N.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the push that makes it slide</h3>
+      <p>A box of mass 15 kg is on a rough horizontal floor, with coefficient of friction 0.3. A horizontal force {m:P} pushes the box. Find the least {m:P} that makes the box slide.</p>
+      <figure class="figure-lg">{fig:friction-box-limiting}<figcaption>The box on the point of sliding: the push {m:P} to the right and the limiting friction {m:F} to the left. Neither size is drawn, because they are for you to find.</figcaption></figure>
+      <ol class="steps"><li>Take right as positive. The vertical forces balance, so {m:R=15*9.8=147}.</li><li>The box is on the point of sliding when the friction has its greatest value: {m:F=mu R=0.3*147=44.1}.</li><li>At that moment the forces along the floor balance, so {m:P=F=44.1}.</li></ol>
+      <p>The least push is 44.1 N. Any larger push makes the box slide.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A trunk of mass 40 kg is on a rough horizontal floor, with coefficient of friction 0.35. Find the greatest friction the floor can give.</p>
+      <ol class="steps"><li>The vertical forces balance, so {m:R=40*9.8=} <span class="blank" data-answers="392">___</span> newtons.</li><li>The greatest friction is {m:mu R=0.35*R=} <span class="blank" data-answers="137.2">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:40*9.8=392} and {m:0.35*392=137.2}. The floor can give a friction of at most 137.2 N.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sled of mass 18 kg is on level snow, with coefficient of friction 0.2. A horizontal rope pulls it with a force of 30 N. Does the sled move?</p>
+      <ol class="steps"><li>The vertical forces balance, so {m:R=18*9.8=} <span class="blank" data-answers="176.4">___</span> newtons.</li><li>The greatest friction is {m:mu R=0.2*R=} <span class="blank" data-answers="35.28">___</span> newtons.</li><li>The pull of 30 N is smaller than the greatest friction, so the sled <span class="blank" data-answers="stays">___</span> (type stays or moves).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:18*9.8=176.4} and {m:0.2*176.4=35.28}. The pull of 30 N is less than 35.28 N, so the friction matches it and the sled stays at rest.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: friction and the limit</h2>
+    <div class="q" data-answers="41.2" data-mode="value">
+      <p class="qtext">A block of mass 7 kg is on a rough horizontal floor, with coefficient of friction 0.6. A horizontal force is slowly increased until the block is on the point of sliding. Find the friction at that moment, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-block}</figure>
+      <ol class="ladder"><li>The block is on the point of sliding, so the friction has its greatest value, {m:mu R}.</li><li>Find {m:R} first: the vertical forces balance.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.2">That is {m:7*0.6}. The normal reaction is the weight, {m:7*9.8}, not the mass.</li>
+        <li data-if="114">That is {m:frac(68.6, 0.6)}. The greatest friction is {m:mu} multiplied by {m:R}, not divided.</li>
+      </ul>
+      <div class="solution"><p>{m:R=7*9.8=68.6} and {m:F=mu R=0.6*68.6=41.16}. The friction is 41.2 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">A box of mass 12 kg is on a rough horizontal floor. It is on the point of sliding when a horizontal pull of 58.8 N is applied. Find the coefficient of friction, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>On the point of sliding, the friction equals the pull and also equals {m:mu R}.</li><li>{m:R=12*9.8}, and {m:58.8=mu R}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:frac(117.6, 58.8)}, the reaction divided by the friction. {m:mu} is the friction divided by the reaction.</li>
+        <li data-if="6">That is {m:frac(58.8, 9.8)}. The normal reaction is the weight, {m:12*9.8}, so divide by that.</li>
+      </ul>
+      <div class="solution"><p>{m:R=12*9.8=117.6}. {m:58.8=mu*117.6}, so {m:mu=frac(58.8, 117.6)=0.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A block is on a rough floor and the greatest friction the floor can give is 30 N. The block is pushed horizontally with a force of 12 N and does not move. What is the friction on the block?</p>
+      <ul class="options">
+        <li data-correct>12 N, to match the push</li>
+        <li data-why="The greatest friction is 30 N, but friction is only as large as it needs to be. It is 30 N only when the block is about to slide.">30 N, the greatest value</li>
+        <li data-why="A rough floor gives friction whenever the block is pushed along it. The block stays still because the friction balances the push, so the friction is not zero.">0 N, because the block is not moving</li>
+      </ul>
+      <ol class="ladder"><li>The block is at rest, so the forces along the floor balance.</li><li>The only two forces along the floor are the push and the friction.</li></ol>
+      <div class="solution"><p>The forces along the floor balance, so the friction equals the push, 12 N. It is less than the greatest value, 30 N, so the block stays at rest.</p></div>
+    </div>
+    <div class="q" data-answers="73.5" data-mode="value">
+      <p class="qtext">A suitcase of mass 30 kg is on a rough horizontal floor, with coefficient of friction 0.25. Find the least horizontal pull that makes the suitcase slide, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-suitcase}</figure>
+      <ol class="ladder"><li>The least pull is the one that matches the greatest friction.</li><li>{m:R=30*9.8}, then {m:P=mu R}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That is {m:30*0.25}. The normal reaction is the weight, {m:30*9.8}, not the mass.</li>
+        <li data-if="1176">That is {m:frac(294, 0.25)}. The greatest friction is {m:mu} multiplied by {m:R}, not divided.</li>
+      </ul>
+      <div class="solution"><p>{m:R=30*9.8=294} and {m:P=mu R=0.25*294=73.5}. The least pull is 73.5 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A box of mass 9 kg is on a rough horizontal floor with coefficient of friction 0.45. A horizontal force of 38 N pushes it. Which statement is correct?</p>
+      <figure class="qfig-lg">{fig:friction-q-box-pushed}</figure>
+      <ul class="options">
+        <li data-correct>The box stays at rest and the friction is 38 N</li>
+        <li data-why="The greatest friction is 39.69 N, so it is not 39.7 N unless the box is about to slide. The friction only needs to match the push, 38 N.">The box stays at rest and the friction is 39.7 N</li>
+        <li data-why="The greatest friction is 39.69 N. The push, 38 N, is smaller, so the friction can match it and the box does not slide.">The box slides, because it is pushed</li>
+      </ul>
+      <ol class="ladder"><li>Find the greatest friction, {m:mu R}, and compare it with the push.</li><li>{m:R=9*9.8}, then {m:0.45*R}.</li></ol>
+      <div class="solution"><p>{m:R=9*9.8=88.2} and the greatest friction is {m:0.45*88.2=39.69}. The push, 38 N, is smaller, so the box does not slide. The forces along the floor balance, so the friction is 38 N.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Rough horizontal surfaces: sliding, stopping and angled pulls</h2>
+    <p><b>An example first.</b> Go back to the 10 kg box on the rough floor, with greatest friction 49 N. Push it with 60 N. Now the push beats the friction, and the box slides. While it slides, the friction is {m:mu R=49} newtons, against the motion. The resultant force is {m:60-49=11} newtons, so the acceleration is {m:frac(11, 10)=1.1} metres per second squared. Once a body slides, friction is a known number, and the rest is Newton&rsquo;s second law, as in Newton&rsquo;s second law.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the method for a body on a rough surface</p>
+      <ol class="steps"><li>Draw the force diagram: the weight, the normal reaction, the friction against the motion (or the way it would move), and any push or pull. Show the direction of motion with a dashed arrow.</li><li>Say which direction is positive, and resolve at right angles to the surface to find {m:R}.</li><li>If the body slides, or is on the point of sliding, write {m:F=mu R}.</li><li>Resolve along the surface. Moving: the resultant force is {m:ma}. At rest: the forces balance.</li></ol>
+      <p>A rope that pulls upwards at an angle takes some of the weight off the surface, so {m:R} is smaller than the weight and the friction is smaller. A push that is aimed downwards adds to the weight, so {m:R} is larger.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the acceleration</h3>
+      <p>A trolley of mass 30 kg is pushed along a rough horizontal floor by a horizontal force of 150 N. The coefficient of friction is 0.2. Find the acceleration of the trolley.</p>
+      <figure class="figure-lg">{fig:friction-trolley-pushed}<figcaption>The trolley, with the 150 N push to the right and the friction to the left. The dotted arrow is the acceleration, drawn beside the forces because it is not a force.</figcaption></figure>
+      <ol class="steps"><li>Take right as positive. The vertical forces balance, so {m:R=30*9.8=294}.</li><li>The trolley slides, so {m:F=mu R=0.2*294=58.8}, to the left.</li><li>The resultant to the right is {m:150-58.8=91.2}, so {m:91.2=30a} and {m:a=frac(91.2, 30)=3.04}.</li></ol>
+      <p>The acceleration is 3.04 metres per second squared, to the right.</p>
+    </div>
+<div class="worked">
+      <h3>Worked example: sliding to a stop</h3>
+      <p>A plate of mass 1.5 kg slides to the right across a rough horizontal table with coefficient of friction 0.4. The friction is the only horizontal force on it. Find its acceleration.</p>
+      <figure class="figure-lg">{fig:friction-box-sliding}<figcaption>The plate slides to the right (dashed velocity arrow). The friction to the left is the only horizontal force. The acceleration is for you to find, so it is not drawn.</figcaption></figure>
+      <ol class="steps"><li>Take right, the direction of motion, as positive. {m:R=1.5*9.8=14.7}.</li><li>{m:F=mu R=0.4*14.7=5.88}, to the left, so the resultant is {m:-5.88}.</li><li>{m:-5.88=1.5a}, so {m:a=frac(-5.88, 1.5)=-3.92}.</li></ol>
+      <p>The acceleration is &minus;3.92 metres per second squared: the plate slows down at 3.92 metres per second squared. In letters, for any mass {m:m}: {m:-mu m g=ma}, so {m:a=-mu g=-0.4*9.8}. The mass cancels, so a heavy plate and a light one slow down at the same rate on the same table.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a rope pulling upwards at an angle</h3>
+      <p>A sack of mass 20 kg is pulled along a rough horizontal floor by a rope that pulls with a force of 60 N, at 40&deg; above the horizontal. The coefficient of friction is 0.2. Find the acceleration of the sack.</p>
+      <figure class="figure-lg">{fig:friction-sack-pulled}<figcaption>The sack, with the rope&rsquo;s pull at 40&deg; above the horizontal, the friction to the left, and the weight and the normal reaction vertically.</figcaption></figure>
+      <ol class="steps"><li>Take right as positive. Resolve upwards: the vertical part of the pull is {m:60*sin(40deg)~=38.57}, so {m:R+38.57=20*9.8=196} and {m:R~=157.4}.</li><li>The sack slides, so {m:F=mu R=0.2*157.43~=31.49}, to the left.</li><li>The horizontal part of the pull is {m:60*cos(40deg)~=45.96}. The resultant is {m:45.96-31.49~=14.48}, so {m:14.48=20a} and {m:a~=0.724}.</li></ol>
+      <p>The acceleration is 0.724 metres per second squared, to the right. The rope lifts the sack a little, so {m:R} is less than the weight 196 N.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A wagon of mass 40 kg is pushed along rough rails by a horizontal force of 150 N. The coefficient of friction is 0.25. Find the acceleration.</p>
+      <ol class="steps"><li>Take the direction of the push as positive. {m:R=40*9.8=} <span class="blank" data-answers="392">___</span> newtons.</li><li>The wagon slides, so {m:F=mu R=0.25*R=} <span class="blank" data-answers="98">___</span> newtons.</li><li>The resultant is {m:150-F} newtons, so {m:40a=150-F} and {m:a=} <span class="blank" data-answers="1.3">___</span> metres per second squared.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:40*9.8=392}, {m:0.25*392=98}, and {m:a=frac(150-98, 40)=1.3}. The wagon speeds up at 1.3 metres per second squared.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A box of mass 10 kg is dragged along a floor by a rope that pulls with a force of 40 N, at 30&deg; above the horizontal. Find the normal reaction on the box.</p>
+      <ol class="steps"><li>The vertical part of the pull is {m:40*sin(30deg)=} <span class="blank" data-answers="20">___</span> newtons, upwards.</li><li>The weight is {m:10*9.8=98}. Resolving upwards, the normal reaction and the vertical part of the pull together balance the weight, so {m:R=} <span class="blank" data-answers="78">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:40*sin(30deg)=20} and {m:R=98-20=78}. The normal reaction is 78 N, less than the weight, because the rope takes some of the load.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: rough horizontal surfaces</h2>
+    <div class="q" data-answers="2.06" data-mode="value">
+      <p class="qtext">A block of mass 8 kg is pushed along a rough horizontal floor by a horizontal force of 40 N. The coefficient of friction is 0.3. Find the acceleration of the block, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-block-pushed}</figure>
+      <ol class="ladder"><li>Find the friction first: {m:R=8*9.8}, then {m:F=mu R}.</li><li>{m:40-F=8a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:frac(40, 8)}. The friction also acts, so take it away from the push before you find the acceleration.</li>
+        <li data-if="4.7">That is {m:frac(40-0.3*8, 8)}. The normal reaction is the weight, {m:8*9.8}, not the mass.</li>
+      </ul>
+      <div class="solution"><p>{m:R=8*9.8=78.4} and {m:F=0.3*78.4=23.52}. {m:40-23.52=8a}, so {m:a=frac(16.48, 8)=2.06}. The acceleration is 2.06 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="1.47" data-mode="value">
+      <p class="qtext">A puck of mass 0.4 kg slides across a rough horizontal floor with coefficient of friction 0.15. The friction is the only horizontal force on it. Find the size of its deceleration, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-puck}</figure>
+      <ol class="ladder"><li>Use Newton&rsquo;s second law with the friction as the only horizontal force.</li><li>{m:mu*0.4*9.8=0.4a}. The mass appears on both sides.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.15">That is {m:mu}. The friction is {m:mu R}, and {m:R} is the weight, so the deceleration is {m:mu} multiplied by {m:g}.</li>
+        <li data-if="1.5">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+      </ul>
+      <div class="solution"><p>{m:F=mu R=0.15*0.4*9.8=0.588}, and {m:0.588=0.4a}, so {m:a=1.47}. The deceleration is 1.47 metres per second squared. (In letters, {m:a=mu g=0.15*9.8}, and the mass cancels.)</p></div>
+    </div>
+    <div class="q" data-answers="13.1" data-mode="value">
+      <p class="qtext">A crate of mass 8 kg moves at 8 metres per second across a rough horizontal floor, with coefficient of friction 0.25, and slides to rest. The friction is the only horizontal force on it. Find the distance the crate slides, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-crate-stopping}</figure>
+      <ol class="ladder"><li>Find the deceleration first, taking the direction of motion as positive. Then use {m:v^2=u^2+2as}.</li><li>{m:a=-mu g=-0.25*9.8}, then {m:0=8^2+2*a*s}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12.8">That uses {m:g=10}. This page uses {m:g=9.8}.</li>
+        <li data-if="26.1">That is {m:frac(64, 2.45)}. The formula is {m:v^2=u^2+2as}, so the distance is {m:frac(64, 2*2.45)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=-mu g=-0.25*9.8=-2.45}. {m:0=8^2+2*(-2.45)*s}, so {m:s=frac(64, 4.9)~=13.06}. The crate slides 13.1 metres.</p></div>
+    </div>
+    <div class="q" data-answers="143" data-mode="value">
+      <p class="qtext">A box of mass 12 kg is on a rough horizontal floor. One person pushes it along with a horizontal force of 50 N, and a second person presses down on it with a force of 25 N. Find the normal reaction of the floor on the box, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-box-shoved}</figure>
+      <ol class="ladder"><li>The downward force presses the box into the floor. It adds to the weight.</li><li>Resolving upwards, {m:R=12*9.8+25}.</li></ol>
+      <ul class="wrong">
+        <li data-if="92.6">That is {m:117.6-25}. The 25 N force acts downwards, so it presses the box into the floor and adds to {m:R}.</li>
+        <li data-if="118">That is the weight, {m:12*9.8}. The downward force of 25 N also presses on the floor.</li>
+      </ul>
+      <div class="solution"><p>Resolving upwards, {m:R=12*9.8+25=117.6+25=142.6}. The normal reaction is 143 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A box is pulled along a rough floor, first by a horizontal rope, then by a rope at the same tension pulling upwards at an angle. The box slides both times. Why is the friction smaller the second time?</p>
+      <ul class="options">
+        <li data-correct>The rope takes some of the weight, so the normal reaction is smaller</li>
+        <li data-why="The weight of the box does not change when it is pulled upwards. What changes is the normal reaction, which becomes smaller.">The weight of the box is smaller</li>
+        <li data-why="The coefficient of friction belongs to the two surfaces. A different rope direction does not change it.">The coefficient of friction becomes smaller</li>
+      </ul>
+      <ol class="ladder"><li>The friction is {m:mu R}. Which of these can change?</li><li>The upward part of the pull acts on the box as well as the floor.</li></ol>
+      <div class="solution"><p>{m:F=mu R}, and {m:mu} depends on the surfaces only. The upward part of the pull supports part of the weight, so the floor pushes up less: {m:R} is smaller, and so is the friction.</p></div>
+    </div>
+    <div class="q" data-answers="0.163" data-mode="value">
+      <p class="qtext">A sled of mass 35 kg is pulled along level snow by a horizontal rope with a force of 56 N, and moves at a constant speed. Find the coefficient of friction, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-sled}</figure>
+      <ol class="ladder"><li>A constant speed means no acceleration, so the forces along the snow balance.</li><li>{m:56=F=mu R}, with {m:R=35*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.13">That is {m:frac(343, 56)}. The coefficient of friction is the friction divided by the normal reaction.</li>
+        <li data-if="5.71">That is {m:frac(56, 9.8)}. The normal reaction is the weight, the mass times {m:g}: {m:35*9.8=343}, not {m:g} alone.</li>
+      </ul>
+      <div class="solution"><p>The speed is constant, so {m:F=56}. {m:R=35*9.8=343}, so {m:mu=frac(56, 343)~=0.1633}. The coefficient of friction is 0.163.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Rough slopes: will the body slip?</h2>
+    <p>A smooth slope has no friction, so a body on it, with nothing else holding it, always accelerates down. A rough slope can hold a body at rest, provided the slope is not too steep.</p>
+    <p><b>An example first.</b> A block of mass 2 kg is on a slope at 30&deg;. Its weight is {m:2*9.8=19.6} newtons. The part of the weight down the slope is {m:19.6 sin(30deg)=9.8} newtons, and the normal reaction is the part into the slope, {m:19.6 cos(30deg)~=16.97}. If the block stays at rest, the friction up the slope has to be 9.8 N. The most the surfaces can give is {m:mu*16.97}. So the block stays at rest only if {m:mu*16.97>=9.8}, which means {m:mu>=0.577}.</p>
+    <p><b>Why sine and cosine?</b> The weight points straight down. Split it into two parts at right angles: one along the slope and one into the slope. The angle between the weight and the line into the slope is the same as the angle {m:theta} of the slope, so the part into the slope is the weight times {m:cos theta}, and the part along the slope is the weight times {m:sin theta}. A steeper slope has a bigger {m:sin theta}, so more of the weight pulls the block down it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a body on a rough slope at angle {m:theta}</p>
+      <ul class="tick">
+        <li>Resolving at right angles to the slope, with no other force: {m:R=mg cos theta}. Resolving along the slope, a body that does not move has the friction up the slope equal to the part of the weight down it: {m:F=mg sin theta}.</li>
+        <li>It stays at rest while {m:F <= mu R}, that is {m:mg sin theta <= mu*mg cos theta}. Divide both sides by {m:mg cos theta}: the mass cancels and {m:frac(sin theta, cos theta) <= mu}. In a right-angled triangle {m:sin theta} is the opposite side over the hypotenuse and {m:cos theta} is the adjacent side over the hypotenuse, so dividing them gives the opposite over the adjacent, which is {m:tan theta}. So the condition is {m:tan theta <= mu}.</li>
+        <li>On the point of slipping, {m:tan theta=mu}. This is the way to find {m:mu} from the steepest slope a body will rest on.</li>
+        <li>If {m:tan theta > mu}, the friction cannot hold the body, and it slides down.</li>
+      </ul>
+    </div>
+    <p><b>Why the mass cancels.</b> Both {m:mg sin theta} and {m:mu mg cos theta} are proportional to the mass. A heavier block is pulled down harder, but it is also pressed harder against the slope, so it is held harder. Whether a block slips depends on the surfaces and the angle, not on how heavy it is.</p>
+    <div class="worked">
+      <h3>Worked example: does the block slip?</h3>
+      <p>A block of mass 6 kg is placed on a rough slope at 30&deg; to the horizontal. The coefficient of friction is 0.4. Does the block stay at rest?</p>
+      <figure class="figure-lg">{fig:friction-block-slope}<figcaption>The block on the slope: the weight vertically down, the normal reaction at right angles to the slope and the friction up the slope. The size of the friction is for you to find.</figcaption></figure>
+      <ol class="steps"><li>Take down the slope as positive. {m:R=6*9.8*cos(30deg)~=50.9}.</li><li>The greatest friction is {m:mu R=0.4*50.92~=20.4}.</li><li>The part of the weight down the slope is {m:6*9.8*sin(30deg)=29.4}. To stay at rest, the friction would need to be 29.4 N, and the most it can be is 20.4 N.</li></ol>
+      <p>The block does not stay at rest. It slides down the slope. (Check: {m:tan(30deg)~=0.577} is greater than {m:mu=0.4}.)</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the friction on a body at rest</h3>
+      <p>A box of mass 8 kg rests on a rough ramp at 20&deg; to the horizontal. The coefficient of friction is 0.5. Find the friction on the box.</p>
+      <figure class="figure-lg">{fig:friction-box-ramp}<figcaption>The box at rest on the ramp, with the friction up the ramp. Its size is for you to find.</figcaption></figure>
+      <ol class="steps"><li>The normal reaction is {m:R=8*9.8*cos(20deg)~=73.7}, so the greatest friction is {m:mu R=0.5*73.67~=36.8}.</li><li>The part of the weight down the ramp is {m:8*9.8*sin(20deg)~=26.8}.</li><li>26.8 N is less than 36.8 N, so the box stays at rest, and the friction only needs to balance the 26.8 N.</li></ol>
+      <p>The friction is 26.8 N, up the ramp, and not 36.8 N. (Check: {m:tan(20deg)~=0.364} is less than {m:mu=0.5}.)</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the coefficient of friction from the steepest slope</h3>
+      <p>A block is on the point of slipping down a rough slope at 28&deg; to the horizontal. Find the coefficient of friction.</p>
+      <figure class="figure-lg">{fig:friction-slope-limiting}<figcaption>The block on the point of slipping. The friction up the slope has its greatest value.</figcaption></figure>
+      <ol class="steps"><li>Let the mass be {m:m}. Resolving at right angles to the slope, {m:R=mg cos(28deg)}.</li><li>On the point of slipping, the friction has its greatest value and balances the part of the weight down the slope: {m:mu*mg cos(28deg)=mg sin(28deg)}.</li><li>Divide both sides by {m:mg cos(28deg)}: {m:mu=tan(28deg)~=0.532}.</li></ol>
+      <p>The coefficient of friction is 0.532. No mass was needed: it cancelled.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A crate of mass 10 kg is on a rough loading ramp at 15&deg; to the horizontal. The coefficient of friction is 0.3. Does the crate stay at rest? Give each value to 3 significant figures.</p>
+      <ol class="steps"><li>{m:R=10*9.8*cos(15deg)=} <span class="blank" data-answers="94.7;94.66">___</span> newtons.</li><li>The greatest friction is {m:mu R=0.3*R=} <span class="blank" data-answers="28.4;28.40">___</span> newtons.</li><li>The part of the weight down the ramp is {m:10*9.8*sin(15deg)=} <span class="blank" data-answers="25.4;25.36">___</span> newtons.</li><li>The friction needed is smaller than the greatest friction, so the crate <span class="blank" data-answers="stays">___</span> (type stays or slips).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:R~=94.7}, the greatest friction is 28.4 N and the part of the weight down the ramp is 25.4 N. Since 25.4 is less than 28.4, the crate stays at rest, held by a friction of 25.4 N.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A box of mass 4.5 kg rests on a rough ramp at 24&deg; to the horizontal, and does not move. Find the friction on the box, to 3 significant figures.</p>
+      <ol class="steps"><li>The weight is {m:W=4.5*9.8=} <span class="blank" data-answers="44.1">___</span> newtons.</li><li>The box is at rest, so the friction equals the part of the weight down the ramp: {m:F=W sin(24deg)=} <span class="blank" data-answers="17.9;17.94">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4.5*9.8=44.1} and {m:44.1*sin(24deg)~=17.94}. The friction is 17.9 N, up the ramp.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: will the body slip?</h2>
+    <div class="q" data-answers="18.9" data-mode="value">
+      <p class="qtext">A toboggan of mass 3 kg rests on a snowy slope at 40&deg; to the horizontal. The coefficient of friction is 0.9, and the toboggan does not move. Find the friction on the toboggan, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-slope-skier}</figure>
+      <ol class="ladder"><li>The toboggan is at rest, so the friction balances the part of the weight along the slope.</li><li>{m:F=3*9.8*sin(40deg)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20.3">That is {m:mu R}, the greatest friction. The toboggan is not about to slip, so the friction only needs to balance the weight down the slope.</li>
+        <li data-if="22.5">That is {m:3*9.8*cos(40deg)}, the normal reaction. The friction balances the part of the weight along the slope, which uses sine.</li>
+      </ul>
+      <div class="solution"><p>{m:F=mg sin theta=3*9.8*sin(40deg)~=18.90}. The friction is 18.9 N. (The greatest friction is {m:0.9*3*9.8*cos(40deg)~=20.27}, which is larger, so the toboggan does stay at rest.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A tile is on a tray tilted at 25&deg; to the horizontal. The coefficient of friction between the tile and the tray is 0.4. What happens?</p>
+      <figure class="qfig-lg">{fig:friction-q-slope-tray}</figure>
+      <ul class="options">
+        <li data-correct>The tile slides, because the tangent of 25&deg; is greater than 0.4</li>
+        <li data-why="The tile stays at rest only if the tangent of the angle is no more than the coefficient of friction. The tangent of 25 degrees is 0.466, which is more than 0.4.">The tile stays at rest, because the angle is small</li>
+        <li data-why="A rough surface does not hold a body at rest at every angle. Above the angle with tangent equal to the coefficient of friction, the body slides.">The tile stays at rest, because the surface is rough</li>
+      </ul>
+      <ol class="ladder"><li>A body stays at rest while {m:tan theta <= mu}.</li><li>Find {m:tan(25deg)} on your calculator.</li></ol>
+      <div class="solution"><p>{m:tan(25deg)~=0.466}, which is greater than 0.4. The friction cannot hold the tile, so it slides.</p></div>
+    </div>
+    <div class="q" data-answers="30.9" data-mode="value">
+      <p class="qtext">A block of mass 4 kg is on the point of slipping down a rough slope at 38&deg; to the horizontal. Find the normal reaction of the slope on the block, in newtons, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-slope-limiting}</figure>
+      <ol class="ladder"><li>The normal reaction balances the part of the weight at right angles to the slope.</li><li>{m:R=4*9.8*cos(38deg)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24.1">That is {m:4*9.8*sin(38deg)}, the part of the weight along the slope. The reaction balances the part at right angles to the slope, which uses cosine.</li>
+        <li data-if="39.2">That is the weight, {m:4*9.8}. On a slope, the reaction balances only the part of the weight at right angles to the slope.</li>
+      </ul>
+      <div class="solution"><p>{m:R=mg cos theta=4*9.8*cos(38deg)~=30.89}. The normal reaction is 30.9 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A suitcase is at rest on a ramp at 18&deg; to the horizontal. Which of these could be the coefficient of friction between the suitcase and the ramp?</p>
+      <figure class="qfig-lg">{fig:friction-q-slope-suitcase}</figure>
+      <ul class="options">
+        <li data-correct>0.35</li>
+        <li data-why="The tangent of 18 degrees is 0.325. A coefficient of friction of 0.30 is smaller than that, so the friction could not hold the suitcase.">0.30</li>
+        <li data-why="The tangent of 18 degrees is 0.325. A coefficient of friction of 0.25 is smaller than that, so the friction could not hold the suitcase.">0.25</li>
+      </ul>
+      <ol class="ladder"><li>A body at rest needs {m:mu >= tan theta}.</li><li>Find {m:tan(18deg)} on your calculator.</li></ol>
+      <div class="solution"><p>The suitcase stays at rest only if {m:mu >= tan(18deg)~=0.325}. Of the three values, only 0.35 is large enough.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A light block stays at rest on a rough slope. A heavy block, made of the same material, is placed on the same slope. What happens to the heavy block?</p>
+      <ul class="options">
+        <li data-correct>It also stays at rest, because the mass cancels in {m:tan theta <= mu}</li>
+        <li data-why="The heavy block is pulled down harder, but it is also pressed harder against the slope, so the greatest friction is larger too. The two effects cancel.">It slides, because it is heavier</li>
+        <li data-why="The coefficient of friction depends on the two surfaces only, and a heavier block does not change the surfaces.">It slides, because the coefficient of friction is smaller for a heavy block</li>
+      </ul>
+      <ol class="ladder"><li>Write the part of the weight down the slope and the greatest friction, both with the mass {m:m}.</li><li>{m:mg sin theta <= mu*mg cos theta}.</li></ol>
+      <div class="solution"><p>Dividing {m:mg sin theta <= mu*mg cos theta} by {m:mg cos theta} gives {m:tan theta <= mu}, with no mass in it. If the light block stays at rest, so does the heavy one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Rough slopes: sliding</h2>
+    <p>When the body does slide, the friction is {m:mu R}, and it acts against the sliding. That is the one new thing: the direction depends on the motion. For a body sliding down, the friction acts up the slope. For a body moving up, it acts down the slope.</p>
+    <p><b>An example first.</b> Take the 2 kg block on the 30&deg; slope from the last lesson. It slides down, and with {m:mu=0.3} the friction is {m:0.3*16.97~=5.09} newtons, up the slope. The resultant down the slope is {m:9.8-5.092~=4.708} newtons, so the acceleration is {m:frac(4.708, 2)~=2.35} metres per second squared, down the slope. Without friction it would have been 4.9.</p>
+    <div class="key">
+      <p><b>Key idea:</b> Newton&rsquo;s second law along a rough slope</p>
+      <ul class="tick">
+        <li>Sliding down a slope: take down the slope as positive. {m:mg sin theta-mu*mg cos theta=ma}, so {m:a=g(sin theta-mu cos theta)}.</li>
+        <li>Moving up a slope (pulled by a force {m:P} parallel to the slope): take up the slope as positive. The friction and the part of the weight both point down the slope: {m:P-mg sin theta-mu*mg cos theta=ma}.</li>
+        <li>Sliding up with no pull, slowing down (take up the slope as positive): {m:a=-g(sin theta+mu cos theta)}. Both the weight and the friction act down the slope, so both slow the body.</li>
+        <li>The mass cancels whenever no pull {m:P} is involved, so the acceleration depends on the angle and the surfaces only.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sliding down</h3>
+      <p>A block of mass 4 kg slides down a rough slope at 30&deg; to the horizontal. The coefficient of friction is 0.2. Find the acceleration of the block.</p>
+      <figure class="figure-lg">{fig:friction-block-sliding-down}<figcaption>The block slides down. The friction is up the slope. The dotted arrow is the acceleration, drawn beside the forces because it is not a force.</figcaption></figure>
+      <ol class="steps"><li>Take down the slope as positive. {m:R=4*9.8*cos(30deg)~=33.9}.</li><li>The block slides, so {m:F=mu R=0.2*33.95~=6.79}, up the slope.</li><li>The part of the weight down the slope is {m:4*9.8*sin(30deg)=19.6}. {m:19.6-6.79=4a}, so {m:a~=3.20}.</li></ol>
+      <p>The acceleration is 3.20 metres per second squared, down the slope.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: pulled up the slope</h3>
+      <p>A parcel of mass 10 kg is pulled up a rough ramp at 15&deg; to the horizontal by a rope parallel to the ramp, with a force of 70 N. The coefficient of friction is 0.25. Find the acceleration of the parcel.</p>
+      <figure class="figure-lg">{fig:friction-parcel-pulled-up}<figcaption>The parcel moves up the ramp, so the friction is down the ramp. The dotted arrow is the acceleration.</figcaption></figure>
+      <ol class="steps"><li>Take up the ramp as positive. {m:R=10*9.8*cos(15deg)}, so {m:R~=94.7}.</li><li>The friction is {m:F=mu R=0.25*94.66~=23.67}, down the ramp. The part of the weight down the ramp is {m:10*9.8*sin(15deg)~=25.4}.</li><li>The resultant up the ramp is {m:70-25.36-23.67~=20.97}, so {m:20.97~=10a} and {m:a~=2.10}.</li></ol>
+      <p>The acceleration is 2.10 metres per second squared, up the ramp.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sliding up and slowing down</h3>
+      <p>A particle of mass 2 kg is projected up a rough slope at 25&deg; to the horizontal, with a speed of 5 metres per second. The coefficient of friction is 0.3. Find how far up the slope it travels before it stops.</p>
+      <figure class="figure-lg">{fig:friction-particle-up-slows}<figcaption>The particle moves up the slope with velocity {m:v} (the dashed arrow), so the friction is down the slope.</figcaption></figure>
+      <ol class="steps"><li>Take up the slope as positive. The friction and the part of the weight both act down the slope.</li><li>{m:-mg sin(25deg)-mu*mg cos(25deg)=ma}. The mass cancels. Here {m:sin(25deg)+0.3 cos(25deg)~=0.6945}, so {m:a=-9.8*0.6945~=-6.81}.</li><li>The particle stops, so {m:0=5^2+2*(-6.81)*s}, and {m:s=frac(25, 13.61)~=1.84}.</li></ol>
+      <p>The particle travels 1.84 metres up the slope. It then stops. Whether it slides back down depends on whether {m:tan(25deg)} is less than {m:mu}. Here {m:tan(25deg)~=0.466} is more than 0.3, so it does slide back.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A crate of mass 15 kg slides down a rough slope at 20&deg; to the horizontal. The coefficient of friction is 0.1. Find the acceleration. Give each value to 3 significant figures.</p>
+      <ol class="steps"><li>Take down the slope as positive. {m:R=15*9.8*cos(20deg)=} <span class="blank" data-answers="138;138.1">___</span> newtons.</li><li>{m:F=mu R=0.1*R=} <span class="blank" data-answers="13.8;13.81">___</span> newtons, up the slope.</li><li>The part of the weight down the slope is {m:15*9.8*sin(20deg)~=50.28} newtons, so {m:50.28-F=15a} and {m:a=} <span class="blank" data-answers="2.43">___</span> metres per second squared.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:R=138.1}, {m:F=13.81}, and {m:a=frac(50.28-13.81, 15)~=2.43}. The crate accelerates down the slope at 2.43 metres per second squared.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A box slides down a rough slope at 33&deg; to the horizontal at a constant speed. Find the coefficient of friction, to 3 significant figures.</p>
+      <ol class="steps"><li>A constant speed means the acceleration is zero, so the part of the weight down the slope equals the friction: {m:mg sin(33deg)=mu*mg cos(33deg)}.</li><li>Divide both sides by {m:mg cos(33deg)}: {m:mu=tan(33deg)=} <span class="blank" data-answers="0.649;0.6494">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:tan(33deg)~=0.6494}. The coefficient of friction is 0.649. Sliding at a constant speed is the same condition as being on the point of slipping.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sliding on a slope</h2>
+    <div class="q" data-answers="5.1" data-mode="value">
+      <p class="qtext">A block of mass 2.5 kg slides down a rough slope at 42&deg; to the horizontal. The coefficient of friction is 0.2. Find the acceleration of the block, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-down-42}</figure>
+      <ol class="ladder"><li>Take down the slope as positive. The friction acts up the slope.</li><li>{m:2.5*9.8*sin(42deg)-0.2*2.5*9.8*cos(42deg)=2.5a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.56">That is {m:9.8*sin(42deg)}, the acceleration with no friction. The block is on a rough slope, so the friction must be taken away.</li>
+        <li data-if="4.60">That is {m:9.8*sin(42deg)-0.2*9.8}. The normal reaction is {m:mg cos theta}, not the full weight.</li>
+      </ul>
+      <div class="solution"><p>{m:R=2.5*9.8*cos(42deg)~=18.21} and {m:F=0.2*18.21~=3.641}. {m:2.5*9.8*sin(42deg)-3.641=2.5a}, so {m:16.39-3.641=2.5a} and {m:a~=5.10}. The acceleration is 5.10 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="2.47" data-mode="value">
+      <p class="qtext">A sledge of mass 20 kg is hauled up a snowy slope at 25&deg; to the horizontal by a rope parallel to the slope, with a force of 150 N. The coefficient of friction is 0.1. Find the acceleration of the sledge, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-hauled-up}</figure>
+      <ol class="ladder"><li>Take up the slope as positive. The sledge moves up, so the friction acts down the slope, with the part of the weight.</li><li>{m:150-20*9.8*sin(25deg)-0.1*20*9.8*cos(25deg)=20a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.25">That adds the friction to the pull. The sledge moves up the slope, so the friction acts down the slope and is taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:R=20*9.8*cos(25deg)~=177.6} and {m:F=0.1*177.64~=17.76}. The part of the weight down the slope is {m:20*9.8*sin(25deg)~=82.83}. {m:150-82.83-17.76=20a}, so {m:a=frac(49.40, 20)=2.47}. The acceleration is 2.47 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="0.389" data-mode="value">
+      <p class="qtext">A block slides down a rough slope at 35&deg; to the horizontal with an acceleration of 2.5 metres per second squared. Find the coefficient of friction, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-down-35}</figure>
+      <ol class="ladder"><li>Write Newton&rsquo;s second law down the slope for a block of mass {m:m}. The mass cancels.</li><li>{m:g sin(35deg)-mu*g cos(35deg)=2.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.700">That is {m:tan(35deg)}, the value of {m:mu} for a block that is on the point of slipping. This block accelerates, so the friction is smaller than that.</li>
+      </ul>
+      <div class="solution"><p>{m:9.8*sin(35deg)-mu*9.8*cos(35deg)=2.5}, so {m:5.621-8.028mu=2.5}. {m:mu=frac(3.121, 8.028)~=0.3888}. The coefficient of friction is 0.389.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A block slides up a rough slope. In which direction does the friction on it act?</p>
+      <ul class="options">
+        <li data-correct>Down the slope, against the motion</li>
+        <li data-why="Friction does not always act up a slope. It acts against the sliding, and this block is sliding up, so the friction acts down.">Up the slope, along the motion</li>
+        <li data-why="A block that slides over a rough surface has friction, mu times R, whatever its direction. The friction is only absent on a smooth surface.">There is no friction, because the block moves</li>
+      </ul>
+      <ol class="ladder"><li>Friction acts against the sliding.</li><li>Which way is the block sliding?</li></ol>
+      <div class="solution"><p>The block moves up the slope, and friction opposes the motion, so it acts down the slope. The part of the weight down the slope also acts that way, so the block slows down quickly.</p></div>
+    </div>
+    <div class="q" data-answers="2.56" data-mode="value">
+      <p class="qtext">A block is projected up a rough slope at 20&deg; to the horizontal with a speed of 6 metres per second. The coefficient of friction is 0.4. Find the distance the block travels up the slope before it stops, in metres, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-up-20}</figure>
+      <ol class="ladder"><li>Find the deceleration first. The weight and the friction both act down the slope.</li><li>{m:a=-9.8*(sin(20deg)+0.4*cos(20deg))}, then {m:0=6^2+2as}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.37">That leaves out the friction: {m:frac(36, 2*9.8*sin(20deg))}. The block is on a rough slope, so the friction slows it too.</li>
+        <li data-if="4.89">That leaves out the part of the weight along the slope: {m:frac(36, 2*0.4*9.8*cos(20deg))}. The weight slows the block as well as the friction.</li>
+      </ul>
+      <div class="solution"><p>{m:a=-9.8*(0.3420+0.4*0.9397)~=-7.035}. {m:0=36+2*(-7.035)*s}, so {m:s=frac(36, 14.07)~=2.558}. The block travels 2.56 metres.</p></div>
+    </div>
+    <div class="q" data-answers="3.7" data-mode="value">
+      <p class="qtext">A block is released from rest on a rough slope at 32&deg; to the horizontal, and slides 3 metres down the slope. The coefficient of friction is 0.35. Find its speed after the 3 metres, in metres per second, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-released}</figure>
+      <ol class="ladder"><li>Find the acceleration down the slope first, then use a constant acceleration formula.</li><li>{m:a=9.8*(sin(32deg)-0.35*cos(32deg))}, then {m:v^2=0+2as}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.58">That is the speed on a smooth slope, {m:sqrt(2*9.8*sin(32deg)*3)}. This slope is rough, so the friction takes some of the acceleration away.</li>
+        <li data-if="2.28">That is the acceleration, {m:a}. The question asks for the speed, so use {m:v^2=u^2+2as}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=9.8*(0.5299-0.35*0.8480)~=2.284}. {m:v^2=0+2*2.284*3~=13.71}, so {m:v~=3.702}. The speed is 3.70 metres per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The contact force</h2>
+    <p>A rough surface pushes on a body with two forces at once: the normal reaction {m:R}, at right angles to the surface, and the friction {m:F}, along the surface. They both come from the same contact, so together they make one force, the <em>contact force</em>, which this page calls {m:C}.</p>
+    <p><b>An example first.</b> Suppose {m:R=12} newtons and {m:F=5} newtons. Draw them at right angles. The contact force is the diagonal of the rectangle they make, and Pythagoras gives its size: {m:C=sqrt(12^2+5^2)=sqrt(169)=13} newtons.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the contact force</p>
+      <p>{m:C=sqrt(F^2+R^2)}</p>
+      <ul class="tick">
+        <li>{m:R} and {m:F} are the <em>components</em> of the contact force: {m:R} is its normal component and {m:F} its frictional component. A question may call it the &ldquo;magnitude of the contact force&rdquo; or the &ldquo;resultant of the normal reaction and the friction&rdquo;.</li>
+        <li>On a force diagram, draw either {m:R} and {m:F} or the single force {m:C}, never both. Drawing both counts the force twice.</li>
+        <li>When the body is on the point of slipping, {m:F=mu R}, so {m:C=R*sqrt(1+mu^2)}.</li>
+        <li>A body at rest on a slope, with no other force acting on it, has only two forces left: the weight and the contact force. So the contact force is equal and opposite to the weight.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the contact force from R and F</h3>
+      <p>A block of mass 5 kg is on a rough horizontal floor. A horizontal force of 12 N pushes it, and it does not move. Find the magnitude of the contact force of the floor on the block.</p>
+      <figure class="figure-lg">{fig:friction-block-components}<figcaption>The block with its normal reaction and its friction, which are the two components of the contact force. The normal reaction balances the weight, and the friction balances the push, so each pair is drawn the same length.</figcaption></figure>
+      <figure class="figure-lg">{fig:friction-block-contact}<figcaption>The same forces with the contact force {m:C} drawn in place of {m:R} and {m:F}. It points up and to the left, because it has an upward part and a leftward part. The angle {m:alpha} is between {m:C} and the line of the friction.</figcaption></figure>
+      <ol class="steps"><li>The block is at rest. Resolving upwards, {m:R=5*9.8=49}. Resolving along the floor, the friction balances the push, so {m:F=12}.</li><li>{m:C=sqrt(12^2+49^2)=sqrt(2545)~=50.4}.</li></ol>
+      <p>The contact force has magnitude 50.4 N. It is larger than {m:R} alone, because the friction adds to it.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: limiting friction</h3>
+      <p>A block of mass 4.5 kg is on the point of sliding along a rough horizontal floor, with coefficient of friction 0.5. Find the magnitude of the contact force of the floor on the block.</p>
+      <ol class="steps"><li>{m:R=4.5*9.8=44.1}.</li><li>The block is on the point of sliding, so {m:F=mu R=0.5*44.1=22.05}.</li><li>{m:C=sqrt(22.05^2+44.1^2)=44.1*sqrt(1.25)~=49.3}.</li></ol>
+      <p>The contact force has magnitude 49.3 N. In letters, {m:C=sqrt(mu^2 R^2+R^2)=R*sqrt(1+mu^2)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a body at rest on a slope</h3>
+      <p>A block of mass 6 kg is at rest on a rough slope at 35&deg; to the horizontal. Find the magnitude of the contact force of the slope on the block.</p>
+      <figure class="figure-lg">{fig:friction-block-slope-35}<figcaption>The block at rest on the slope, with its normal reaction and its friction. The sizes are for you to find.</figcaption></figure>
+      <ol class="steps"><li>The normal reaction is {m:R=6*9.8*cos(35deg)}, so {m:R~=48.17}. The block is at rest, so the friction is {m:F=6*9.8*sin(35deg)}, so {m:F~=33.73}.</li><li>{m:C=sqrt(33.73^2+48.17^2)=sqrt(3457.4)=58.8}.</li></ol>
+      <p>The contact force is 58.8 N, which is the weight {m:6*9.8}. This is no accident. Only the weight and the contact force act on the block, and a body at rest has balanced forces, so they are equal in size and opposite in direction. The contact force points straight up.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A block rests on a rough horizontal floor. The normal reaction is 8 N and the friction is 6 N. Find the magnitude of the contact force.</p>
+      <ol class="steps"><li>{m:C=sqrt(F^2+R^2)}, so {m:C^2=6^2+8^2=} <span class="blank" data-answers="100">___</span>.</li><li>The contact force has magnitude {m:C=sqrt(C^2)=} <span class="blank" data-answers="10">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:36+64=100} and {m:sqrt(100)=10}. The contact force is 10 N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the contact force</h2>
+    <div class="q" data-answers="74" data-mode="value">
+      <p class="qtext">A rough surface gives a body a normal reaction of 70 N and a friction of 24 N. Find the magnitude of the contact force, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The two forces are at right angles, so use Pythagoras.</li><li>{m:sqrt(24^2+70^2)=sqrt(576+4900)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="94">That is {m:70+24}. The two parts are at right angles, so use Pythagoras instead of adding.</li>
+      </ul>
+      <div class="solution"><p>{m:C=sqrt(24^2+70^2)=sqrt(576+4900)=sqrt(5476)=74}. The contact force is 74 N.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A body is on a rough surface. The magnitude of the contact force of the surface on the body is 61 N and the normal reaction is 60 N. Find the friction, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The contact force is the diagonal of the rectangle with sides {m:R} and {m:F}, so {m:C^2=F^2+R^2}.</li><li>{m:61^2=F^2+60^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:61-60}. The contact force comes from Pythagoras, so subtracting the lengths does not work.</li>
+        <li data-if="85.6">That is {m:sqrt(61^2+60^2)}. The contact force is the longest side of the right-angled triangle, so {m:F^2=C^2-R^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:F^2=61^2-60^2=3721-3600=121}, so {m:F=sqrt(121)=11}. The friction is 11 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A body is at rest on a rough slope, and the only forces on it are its weight and the contact force of the slope. Which statement about the contact force of the slope on the body is correct?</p>
+      <ul class="options">
+        <li data-correct>It is equal in size to the weight and acts straight up</li>
+        <li data-why="The normal reaction, mg cos theta, is only one component of the contact force. The friction is the other.">It is equal in size to the normal reaction</li>
+        <li data-why="The part of the weight down the slope, mg sin theta, equals the friction, which is only one component of the contact force.">It is equal in size to the part of the weight down the slope</li>
+      </ul>
+      <ol class="ladder"><li>The body is in equilibrium, so the two forces on it balance.</li><li>What must be true of two forces that balance?</li></ol>
+      <div class="solution"><p>Only the weight and the contact force act on the body. The body is at rest, so these two forces balance: the contact force is equal and opposite to the weight.</p></div>
+    </div>
+    <div class="q" data-answers="52" data-mode="value">
+      <p class="qtext">A block is on the point of sliding along a rough horizontal floor, with coefficient of friction 0.75. The magnitude of the contact force of the floor on the block is 65 N. Find the normal reaction, in newtons, exactly. Type the number only.</p>
+      <ol class="ladder"><li>On the point of sliding, {m:F=0.75R}. So {m:C=sqrt((0.75R)^2+R^2)}.</li><li>{m:C=R*sqrt(1+0.75^2)=1.25R}.</li></ol>
+      <ul class="wrong">
+        <li data-if="48.75">That is {m:0.75*65}, the friction if the contact force were the normal reaction. The normal reaction is smaller than the contact force, and it is {m:frac(C, 1.25)}.</li>
+        <li data-if="37.1">That is {m:frac(65, 1.75)}. The contact force is {m:R*sqrt(1+mu^2)}, not {m:R(1+mu)}.</li>
+      </ul>
+      <div class="solution"><p>{m:C=R*sqrt(1+0.75^2)=R*sqrt(1.5625)=1.25R}, so {m:65=1.25R} and {m:R=frac(65, 1.25)=52}. The normal reaction is 52 N.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> All the mass is at one point, so the size and shape of the body are ignored, and it cannot tip over or turn. A block on a slope is treated as a particle. This fails for a tall body on a steep slope, which may topple before it slides.</li>
+      <li><b>Smooth.</b> A smooth surface gives no friction, only a normal reaction. The first picture below shows a block on a smooth surface. If a real surface is not smooth enough, a friction acts that the model leaves out, and the real acceleration is smaller than the model says.</li>
+      <li><b>Rough.</b> A rough surface gives a friction along the surface, up to {m:mu R}, against the sliding. The second picture shows the same block on a rough surface, where the friction takes some of the push away, so the acceleration is smaller.</li>
+      <li><b>The coefficient of friction.</b> The model says {m:mu} is the same everywhere on the surface, the same whether the body is moving or about to move, and the same at every speed. In real life, friction is often a little larger shortly before sliding than during it, and the contact area and the speed can matter.</li>
+      <li><b>Light and inextensible.</b> A light rope has no mass, and an inextensible rope does not stretch, so the tension is the same all along it and the body it pulls has the acceleration of the rope. If the rope has mass or stretches, the tension is not the same at both ends.</li>
+      <li><b>Straight rope, level or sloped surface.</b> A rope that is said to be parallel to the slope pulls along it, and a surface is flat. In the third picture below, the slope is a straight plane at a fixed angle. If the rope is not parallel to the slope, its pull has a part into or away from the slope, and that changes the normal reaction.</li>
+      <li><b>No air resistance.</b> Only friction and the other forces named in a question act. In real life, a fast body feels air resistance as well.</li>
+    </ul>
+    <figure class="figure-lg">{fig:friction-model-smooth}<figcaption>A smooth surface: only the weight, the normal reaction and the 12 N push act. The acceleration is dotted.</figcaption></figure>
+    <figure class="figure-lg">{fig:friction-model-rough}<figcaption>A rough surface: the same block with friction to the left as well, so the resultant, and the acceleration, are smaller.</figcaption></figure>
+    <figure class="figure-lg">{fig:friction-model-slope}<figcaption>A block at rest on a rough slope: the friction is up the slope and the normal reaction is at right angles to it.</figcaption></figure>
+    <p>If an assumption fails badly, the answer from the model is wrong. In an exam, use the assumptions the question tells you to use, and do not add forces that the question does not mention.</p>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the point of slipping back to the surface</h2>
+    <p>Most of this page has gone from the surfaces to what happens: how large the friction can be, and whether the body slips. Here you go the other way: from a body that is on the point of slipping back to the coefficient of friction, the mass, or the force.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the coefficient of friction to what happens: find {m:R}, then the greatest friction {m:mu R}, and compare it with the force that is needed.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a body on the point of slipping to the surface: the friction is exactly {m:mu R}, and it balances the other forces along the surface. Put the numbers you know in {m:F=mu R} and solve for {m:mu}, for the mass in {m:R}, or for the angle.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the coefficient of friction from the pull</h3>
+      <p>A block of mass 12 kg is on a rough slope at 30&deg; to the horizontal. It is on the point of sliding up the slope when it is pulled by a force of 100 N parallel to the slope. Find the coefficient of friction.</p>
+      <figure class="figure-lg">{fig:friction-block-pulled-flip}<figcaption>The block on the point of sliding up. The friction is down the slope, with its greatest value.</figcaption></figure>
+      <ol class="steps"><li>Take up the slope as positive. {m:R=12*9.8*cos(30deg)}, so {m:R~=101.8}. The part of the weight down the slope is {m:12*9.8*sin(30deg)=58.8}.</li><li>The block is on the point of sliding up, so the friction is down the slope with its greatest value: {m:100-58.8-mu*101.84=0}.</li><li>{m:mu=frac(41.2, 101.84)=0.405}.</li></ol>
+      <p>The coefficient of friction is 0.405.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A trolley of mass 50 kg is on the point of moving along a rough horizontal floor when a horizontal force of 147 N pushes it. Find the coefficient of friction.</p>
+      <figure class="figure-lg">{fig:friction-trolley-flip}<figcaption>The trolley on the point of moving. The friction to the left has its greatest value.</figcaption></figure>
+      <ol class="steps"><li>The vertical forces balance, so {m:R=50*9.8=} <span class="blank" data-answers="490">___</span> newtons.</li><li>On the point of moving, {m:F=147=mu R}, so {m:mu=frac(147, R)=} <span class="blank" data-answers="0.3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:50*9.8=490} and {m:mu=frac(147, 490)=0.3}. The coefficient of friction is 0.3.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="24.2" data-mode="value">
+      <p class="qtext">A body rests on a rough slope. The coefficient of friction is 0.45. Find the steepest angle the slope can have if the body is to stay at rest, in degrees, to 1 decimal place. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-steepest}</figure>
+      <ol class="ladder"><li>On the steepest slope the body is on the point of slipping, so {m:tan theta=mu}.</li><li>{m:theta=tan^(-1)(0.45)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="26.7">That is {m:sin^(-1)(0.45)}. The relation is {m:tan theta=mu}, so use the inverse tangent.</li>
+        <li data-if="65.8">That is {m:tan^(-1)(frac(1, 0.45))}, the angle from the other side. The relation is {m:tan theta=mu}, with the coefficient of friction on the right.</li>
+      </ul>
+      <div class="solution"><p>{m:tan theta=0.45}, so {m:theta=tan^(-1)(0.45)~=24.23}. The steepest angle is 24.2&deg;.</p></div>
+    </div>
+    <div class="q" data-answers="12.2" data-mode="value">
+      <p class="qtext">A box is on a rough horizontal floor with coefficient of friction 0.3. It is on the point of sliding when a horizontal force of 36 N is applied. Find the mass of the box, in kilograms, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-box-flip}</figure>
+      <ol class="ladder"><li>On the point of sliding, the friction equals the force, and it equals {m:mu R}. Find {m:R} first.</li><li>{m:36=0.3R}, and {m:R=m*9.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="120">That is the normal reaction, {m:R=frac(36, 0.3)}. The mass is {m:R} divided by {m:g}.</li>
+        <li data-if="10.8">That is {m:36*0.3}. The friction is {m:mu} multiplied by {m:R}, so {m:R} is the force divided by {m:mu}.</li>
+      </ul>
+      <div class="solution"><p>{m:36=0.3R}, so {m:R=120}. {m:R=mg}, so {m:m=frac(120, 9.8)=12.24}. The mass is 12.2 kg.</p></div>
+    </div>
+    <div class="q" data-answers="0.491" data-mode="value">
+      <p class="qtext">A sledge of mass 4 kg is pulled up a rough slope at 25&deg; to the horizontal by a rope parallel to the slope, with a force of 40 N. The acceleration of the sledge is 1.5 metres per second squared up the slope. Find the coefficient of friction, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-sledge-flip}</figure>
+      <ol class="ladder"><li>Take up the slope as positive. The friction acts down the slope.</li><li>{m:40-4*9.8*sin(25deg)-mu*4*9.8*cos(25deg)=4*1.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.957">That leaves out the part of the weight down the slope. The weight acts down the slope as well as the friction.</li>
+        <li data-if="0.445">That uses {m:R=4*9.8}. On a slope the normal reaction is {m:mg cos theta}.</li>
+      </ul>
+      <div class="solution"><p>{m:40-16.57-mu*35.53=6}, so {m:mu*35.53=17.43} and {m:mu~=0.4907}. The coefficient of friction is 0.491.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> a box of mass 10 kg is on a rough floor with coefficient of friction 0.4. It is pushed with a horizontal force of 30 N and does not move. The normal reaction is 98 N, so the friction is {m:0.4*98=39.2} N. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The box is not moving, so the friction only has to balance the push: it is 30 N. The 39.2 N is the greatest it could be</li>
+        <li data-why="The normal reaction of a box on a level floor is its weight, 10 times 9.8, which is 98 N. That part of Dev's working is fine.">The normal reaction should be 10 N</li>
+        <li data-why="The coefficient of friction multiplies the normal reaction, but that gives only the greatest friction. The actual friction depends on the other forces.">The coefficient of friction should be multiplied by the push</li>
+      </ul>
+      <ol class="ladder"><li>The box is at rest, so the forces along the floor balance.</li><li>What are the forces along the floor?</li></ol>
+      <div class="solution"><p>The forces along the floor are the push and the friction. The box is at rest, so they balance and {m:F=30}. The value {m:mu R=39.2} is the greatest friction, which applies only when the box is about to slide. Since 30 is less than 39.2, the box stays at rest.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> a block is pulled up a rough slope by a rope. The friction acts up the slope, in the same direction as the pull, because friction helps the rope. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Friction acts against the sliding. The block moves up, so the friction acts down the slope</li>
+        <li data-why="The weight acts straight down and has a part down the slope. But the mistake is about the friction, which acts against the motion, down the slope.">The friction should act at right angles to the slope</li>
+        <li data-why="A rough slope does give friction on a body that is pulled up it. It acts down the slope, against the motion.">There is no friction on a body that is being pulled</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the block slide?</li><li>Friction acts against the sliding.</li></ol>
+      <div class="solution"><p>Friction always opposes the sliding, or the way the body would slide. The block moves up the slope, so the friction acts down the slope, with the part of the weight.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> a block of mass 5 kg rests on a rough slope at 25&deg;. The weight acts down, and the normal reaction acts up, so {m:R=5*9.8=49} N. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The normal reaction is at right angles to the slope, not vertical, so {m:R=mg cos theta}</li>
+        <li data-why="The weight of a 5 kg block is 5 times 9.8, which is 49 N. The mistake is saying the reaction balances all of it.">The weight should be 5 N</li>
+        <li data-why="The normal reaction does not depend on the coefficient of friction. It is found from the forces at right angles to the slope.">The normal reaction should be multiplied by the coefficient of friction</li>
+      </ul>
+      <ol class="ladder"><li>Which direction does the normal reaction act in?</li><li>Resolve at right angles to the slope. Only part of the weight acts that way.</li></ol>
+      <div class="solution"><p>The normal reaction is at right angles to the slope, and it balances the part of the weight that is at right angles to the slope: {m:R=5*9.8*cos(25deg)~=44.4}, not 49.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="8.2" data-mode="value">
+      <p class="qtext">A box of mass 20 kg is at rest on a rough horizontal floor with coefficient of friction 0.25. A horizontal force of 90 N pushes it. Find its speed after 4 seconds, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the friction, then the acceleration, then the speed.</li><li>{m:90-0.25*20*9.8=20a}, then {m:v=u+at}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That leaves out the friction: {m:frac(90, 20)*4}. The floor is rough, so the friction is taken away from the push first.</li>
+      </ul>
+      <div class="solution"><p>{m:F=0.25*20*9.8=49}, so {m:90-49=20a} and {m:a=frac(41, 20)=2.05}. {m:v=0+2.05*4=8.2}. The speed is 8.20 metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What are the units of the coefficient of friction?</p>
+      <ul class="options">
+        <li data-correct>It has no units, because it is the friction divided by the normal reaction, two forces</li>
+        <li data-why="Newtons are the units of a force. The coefficient of friction is a force divided by a force, so the units cancel.">Newtons</li>
+        <li data-why="Newtons per kilogram would be the units of the weight of 1 kilogram. The coefficient of friction divides one force by another force, so it has no units.">Newtons per kilogram</li>
+      </ul>
+      <ol class="ladder"><li>On the point of slipping, {m:mu=frac(F, R)}.</li><li>What are the units of {m:F} and {m:R}?</li></ol>
+      <div class="solution"><p>{m:mu=frac(F, R)}, and both {m:F} and {m:R} are in newtons, so the units cancel. It is a pure number.</p></div>
+    </div>
+    <div class="q" data-answers="0.436" data-mode="value">
+      <p class="qtext">A block is released from rest on a rough slope at 30&deg; to the horizontal, and slides 2.4 metres down the slope in 2 seconds. Find the coefficient of friction, to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:friction-q-slide-time}</figure>
+      <ol class="ladder"><li>Find the acceleration from the motion first, using {m:s=ut+frac(1, 2)at^2}.</li><li>Then {m:g sin(30deg)-mu*g cos(30deg)=a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.577">That is {m:tan(30deg)}, the value of {m:mu} for a block that is on the point of slipping. This block accelerates, so the friction is smaller than that.</li>
+      </ul>
+      <div class="solution"><p>{m:2.4=0+frac(1, 2)*a*2^2}, so {m:a=1.2}. {m:4.9-mu*8.487=1.2}, so {m:mu=frac(3.7, 8.487)~=0.4360}. The coefficient of friction is 0.436.</p></div>
+    </div>
+    <div class="q" data-answers="29.4" data-mode="value">
+      <p class="qtext">A block of mass 10 kg is on a rough horizontal floor with coefficient of friction 0.3. A horizontal force of 40 N pushes it. Find the friction on the block, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Compare the push with the greatest friction before deciding which friction acts.</li><li>{m:R=10*9.8}, and the greatest friction is {m:0.3*R}.</li></ol>
+      <ul class="wrong">
+        <li data-if="98">That is the normal reaction. The friction is the coefficient of friction times the reaction.</li>
+        <li data-if="40">That would be the friction if the block stayed at rest. The greatest friction is smaller than the push, so the block slides, and the friction is its greatest value.</li>
+      </ul>
+      <div class="solution"><p>{m:R=10*9.8=98}, and the greatest friction is {m:0.3*98=29.4}. The push, 40 N, is larger, so the block slides and the friction is 29.4 N.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method, A1 for a correct answer and B1 for a correct fact or diagram. Take {m:g=9.8}.</p>
+<h3>Question 1 (9 marks)</h3>
+    <p>A crate of mass 28 kg is pulled along a rough horizontal floor by a light rope. The rope is at 25&deg; above the horizontal, and the tension in the rope is {m:T} newtons. The coefficient of friction between the crate and the floor is 0.12. Model the crate as a particle.</p>
+    <figure class="figure-lg">{fig:friction-exam-crate}<figcaption>The crate, with the rope at 25&deg; above the horizontal. The sizes of the tension, the reaction and the friction are for you to find.</figcaption></figure>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that the normal reaction of the floor on the crate is {m:(274.4-T sin(25deg))} newtons. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Resolve vertically. The crate does not move up or down.</li><li>The upward forces are {m:R} and the vertical part of the tension.</li></ol>
+      <div class="solution">
+        <p>The crate does not move vertically, so the upward forces balance the downward force: {m:R+T sin(25deg)=28*9.8=274.4}, so {m:R=274.4-T sin(25deg)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the vertical part of the tension, {m:T sin(25deg)}, acting upwards</li><li><b>B1</b> for {m:R+T sin(25deg)=28*9.8} and the result {m:R=274.4-T sin(25deg)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="34.4" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] The crate moves at a constant speed. Find {m:T}, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>A constant speed means the forces along the floor balance.</li><li>{m:T cos(25deg)=F}, with {m:F=0.12*(274.4-T sin(25deg))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32.9">That is {m:0.12*274.4}. It ignores the angle of the rope. The rope&rsquo;s upward part lowers the normal reaction, and its horizontal part is {m:T cos(25deg)}, not {m:T}.</li>
+        <li data-if="36.3">That is {m:frac(0.12*274.4, cos(25deg))}. The normal reaction is {m:274.4-T sin(25deg)}, which is less than 274.4, and that lowers the friction.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:T cos(25deg)=0.12*(274.4-T sin(25deg))}, so {m:T(cos(25deg)+0.12 sin(25deg))=32.93}. {m:T=frac(32.93, 0.9570)~=34.41}, so {m:T=34.4} to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for resolving horizontally: {m:T cos(25deg)=F}</li><li><b>M1</b> for {m:F=mu R} with {m:R} from part (a)</li><li><b>M1</b> for collecting the terms in {m:T}</li><li><b>A1</b> for 34.4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.533" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The tension is now increased to 50 N. Find the acceleration of the crate, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:R} from part (a) with {m:T=50}, then the friction, then use Newton&rsquo;s second law along the floor.</li><li>{m:50 cos(25deg)-0.12*R=28a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.62">That is {m:frac(50 cos(25deg), 28)}, with no friction. The floor is rough, so take the friction away from the pull.</li>
+        <li data-if="0.442">That uses {m:R=274.4}. The rope pulls upwards, so {m:R} is smaller than the weight.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:R=274.4-50 sin(25deg)~=253.3}, so {m:F=0.12*253.27~=30.39}. {m:50 cos(25deg)-30.39=28a}, so {m:45.32-30.39=28a} and {m:a~=0.5330}. The acceleration is 0.533 metres per second squared.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:R=274.4-50 sin(25deg)} and {m:F=0.12R}</li><li><b>M1</b> for {m:50 cos(25deg)-F=28a}</li><li><b>A1</b> for 0.533</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (9 marks)</h3>
+    <p>A parcel of mass 7 kg is released from rest on a rough plane that is inclined at 26&deg; to the horizontal. The coefficient of friction between the parcel and the plane is 0.45. Model the parcel as a particle.</p>
+    <figure class="figure-lg">{fig:friction-exam-parcel}<figcaption>The parcel on the plane. The normal reaction and the friction are for you to find.</figcaption></figure>
+    <div class="q" data-answers="61.7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the normal reaction of the plane on the parcel, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Resolve at right angles to the plane.</li><li>{m:R=7*9.8*cos(26deg)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="68.6">That is the weight, {m:7*9.8}. On a slope the normal reaction balances only the part of the weight at right angles to the plane.</li>
+        <li data-if="30.1">That is {m:7*9.8*sin(26deg)}, the part of the weight along the plane. The reaction balances the part at right angles to it, which uses cosine.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:R=7*9.8*cos(26deg)~=61.66}. The normal reaction is 61.7 N.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:R=7*9.8*cos(26deg)}</li><li><b>A1</b> for 61.7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.332" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the acceleration of the parcel, in metres per second squared, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The parcel slides down, so the friction acts up the plane. Take down the plane as positive.</li><li>{m:7*9.8*sin(26deg)-F=7a}, with {m:F=0.45*61.66}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.30">That is {m:9.8*sin(26deg)}, the acceleration with no friction. The plane is rough, so the friction must be taken away.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F=0.45*61.66~=27.75}. {m:7*9.8*sin(26deg)-27.75=7a}, so {m:30.072-27.746=7a} and {m:a~=0.332}. The acceleration is 0.332 metres per second squared.</p>
+        <ul class="markscheme"><li><b>M1</b> for resolving along the plane, with the part of the weight and the friction in opposite directions</li><li><b>M1</b> for {m:F=mu R}</li><li><b>A1</b> for 0.332</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6.01" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the time the parcel takes to slide the first 6 metres, in seconds, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The parcel starts from rest with the acceleration from part (b). Use {m:s=ut+frac(1, 2)at^2}.</li><li>{m:6=frac(1, 2)*0.3324*t^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36.1">That is {m:t^2}. The question asks for the time, so take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:6=0+frac(1, 2)*0.3324*t^2}, so {m:t^2~=36.1} and {m:t~=6.01}. The time is 6.01 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:6=frac(1, 2)*a*t^2} with {m:a} from part (b)</li><li><b>A1</b> for 6.01</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] In dry conditions the coefficient of friction is 0.6. Show that the parcel would then stay at rest. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>A body stays at rest if the friction needed is no more than the greatest friction.</li><li>Compare {m:7*9.8*sin(26deg)} with {m:0.6*R}.</li></ol>
+      <div class="solution">
+        <p>The friction needed to keep the parcel at rest is the part of the weight along the plane, {m:7*9.8*sin(26deg)~=30.1}. The greatest friction is {m:0.6*61.66~=37.0}. Since 30.1 is less than 37.0, the friction can hold the parcel, so it stays at rest.</p>
+        <ul class="markscheme"><li><b>M1</b> for finding both the friction needed, 30.1 N, and the greatest friction, 37.0 N</li><li><b>A1</b> for comparing them and stating that the parcel stays at rest</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why friction is only as large as it needs to be.</b> The surfaces can only push back as much as is needed to stop the body sliding, up to a limit set by how hard they are pressed together. Below the limit, the friction is whatever balances the other forces along the surface.</li>
+      <li><b>Why the limit is {m:mu R}.</b> This is a model that fits experiments well: the greatest friction is proportional to the normal reaction. Twice the reaction gives twice the limit. The number {m:mu} is the constant of proportionality, found by experiment for the two surfaces.</li>
+      <li><b>Why {m:tan theta=mu} on the steepest slope.</b> A body on the point of slipping has {m:mg sin theta=mu mg cos theta}. Dividing both sides by {m:mg cos theta} gives {m:frac(sin theta, cos theta)=mu}, and that ratio is {m:tan theta}.</li>
+      <li><b>Why the mass cancels on a slope.</b> The part of the weight down the slope and the greatest friction both contain {m:m}. Dividing by it leaves a rule about the angle and the surfaces only.</li>
+      <li><b>Why friction acts against the motion.</b> It is a resistance to sliding. If it pointed along the motion it would speed the body up, and a body would speed itself up by sliding over a rough surface, which does not happen.</li>
+      <li><b>Why the contact force is a square root.</b> {m:R} and {m:F} are at right angles, so the force they make together is the diagonal of the rectangle with those sides. Pythagoras gives its length.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using {m:F=mu R} when the body is at rest and not about to slip. Below the limit, {m:F} comes from balancing the forces.</li>
+      <li>Writing {m:R=mg} on a slope, or when a rope pulls or pushes at an angle. Resolve at right angles to the surface.</li>
+      <li>Drawing the friction in the wrong direction. It acts against the sliding, or the way the body would slide.</li>
+      <li>Swapping sine and cosine: the part of the weight along the slope uses sine, and the part into the slope, which gives {m:R}, uses cosine.</li>
+      <li>Using {m:g=10} when the question says {m:g=9.8}, or multiplying when you should divide to find {m:mu}.</li>
+      <li>Using {m:F} for the resultant force, or leaving the friction out of the equation of motion along the surface.</li>
+      <li>Adding {m:R} and {m:F} to find the contact force, instead of using Pythagoras.</li>
+      <li>Rounding in the middle of a calculation, and then giving the final answer to the wrong number of significant figures.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="friction">
+      <li><label><input type="checkbox"> state the model {m:F <= mu R} and say what each letter means</label></li>
+      <li><label><input type="checkbox"> say which way friction acts, and when it equals {m:mu R}</label></li>
+      <li><label><input type="checkbox"> decide whether a body on a rough horizontal surface will slide, and find the friction on it</label></li>
+      <li><label><input type="checkbox"> find the acceleration of a body that slides on a rough horizontal surface, including with a rope at an angle</label></li>
+      <li><label><input type="checkbox"> decide whether a body on a rough slope will slip, and find the friction on it</label></li>
+      <li><label><input type="checkbox"> use {m:tan theta=mu} for a body on the point of slipping on a slope</label></li>
+      <li><label><input type="checkbox"> find the acceleration of a body that slides up or down a rough slope</label></li>
+      <li><label><input type="checkbox"> find the magnitude of the contact force, and say what it is for a body at rest on a slope</label></li>
+      <li><label><input type="checkbox"> say what each modelling assumption means and what changes if it fails</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

@@ -36,3 +36,10 @@ test('makeExternalResolver looks a need up in the named book, links it only when
   assert.equal(resolve('zz', 'x'), undefined);
   assert.deepEqual(resolve.prefixes, ['al', 'gcse']);
 });
+
+test('parseTopicExtras passes a topic\'s page facts through (an object), and refuses anything else', () => {
+  const facts = { examBoards: 'x' };
+  assert.deepEqual(parseTopicExtras('t', { words: ['a'], facts }, STATS), { words: ['a'], facts });
+  assert.throws(() => parseTopicExtras('t', { facts: 'x' }, STATS), /facts must be an object/);
+  assert.throws(() => parseTopicExtras('t', { facts: [] }, STATS), /facts must be an object/);
+});

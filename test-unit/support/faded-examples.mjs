@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 // Course pages: one html file per topic. KS2 and KS3 keep one page.html per mission or unit.
-const FLAT_COURSES = ['gcse', 'a-level', 'further-pure', 'a-level-statistics'];
+const FLAT_COURSES = ['gcse', 'a-level', 'further-pure', 'a-level-statistics', 'a-level-mechanics'];
 const FOLDER_COURSES = [
   { course: 'ks2', folder: join('src', 'book', 'ks2', 'missions') },
   { course: 'ks3', folder: join('src', 'book', 'ks3', 'units') },

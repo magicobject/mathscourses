@@ -27,3 +27,9 @@ test('lists the practice and review sections after the lessons on one line, but 
   const html = renderRoadmap(`${page}<h2 id="s-exam">Exam style</h2>`, 'demo');
   assert.match(html, /<p class="roadmap-also"><b>Also on this page:<\/b> <a href="#s-exam">Exam style<\/a><\/p>/);
 });
+
+test('takes an aim from the page facts (by lesson number) where the page has none, and the page\'s own aim wins', () => {
+  const html = renderRoadmap(page, 'demo', { 1: 'From the page.', 2: 'From the facts.' });
+  assert.match(html, /Adding fractions<\/a><span class="roadmap-aim">Same-sized parts first\.<\/span>/);
+  assert.match(html, /Multiplying fractions<\/a><span class="roadmap-aim">From the facts\.<\/span>/);
+});
