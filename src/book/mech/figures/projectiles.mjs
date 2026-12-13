@@ -162,10 +162,10 @@ export const FIGURES = {
 
   // ---- lesson 4: where is it at a given moment ----
   'projectiles-worked-wall': () => flight({
-    id: 'projectiles-worked-wall', across: 18, up: 8, walls: [{ x: 10.8, height: 2.4, label: 'x = 10.8 m' }],
+    id: 'projectiles-worked-wall', across: 18, up: 8, walls: [{ x: 10.8, height: 2.4, label: 'x' }],
     labels: { speed: 'u', angle: THETA, range: 'range' }, components: { across: '18', up: '8' },
     title: 'A ball kicked from level ground with parts 18 across and 8 up',
-    desc: 'The path of a ball launched from level ground with a velocity whose parts are 18 metres per second across and 8 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. A wall 2.4 metres high stands 10.8 metres along, labelled x = 10.8 m.',
+    desc: 'The path of a ball launched from level ground with a velocity whose parts are 18 metres per second across and 8 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. A wall 2.4 metres high stands 10.8 metres along, labelled x, its distance from the launch point.',
   }),
   'projectiles-worked-twice': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 14 * t - 0.5 * GRAVITY * t * t, domain: [0, 28 / GRAVITY], lineLabel: 'height', second: { points: [[0, 3], [3, 3]], label: '3 m' },
@@ -175,16 +175,16 @@ export const FIGURES = {
     desc: 'A curve of the height y in metres against the time t in seconds, rising from the ground to a peak and falling back to the ground. A flat dashed line at the height of 3 metres crosses the curve twice: once on the way up and once on the way down.',
   }),
   'projectiles-faded-crossbar': () => flight({
-    id: 'projectiles-faded-crossbar', across: 20, up: 9, walls: [{ x: 25, height: 3, label: 'x = 25 m' }],
+    id: 'projectiles-faded-crossbar', across: 20, up: 9, walls: [{ x: 25, height: 3, label: 'x' }],
     labels: { speed: 'u', angle: THETA, range: 'range' }, components: { across: '20', up: '9' },
     title: 'A rugby ball kicked from level ground with parts 20 across and 9 up',
-    desc: 'The path of a rugby ball launched from level ground with a velocity whose parts are 20 metres per second across and 9 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. A post 3 metres high, the height of the crossbar, stands 25 metres along, labelled x = 25 m.',
+    desc: 'The path of a rugby ball launched from level ground with a velocity whose parts are 20 metres per second across and 9 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. A post 3 metres high, the height of the crossbar, stands 25 metres along, labelled x, its distance from the launch point.',
   }),
   'projectiles-question-fence': () => flight({
-    id: 'projectiles-question-fence', across: 24, up: 10, asked: true, walls: [{ x: 18, height: 3.6, label: 'x = 18 m' }],
+    id: 'projectiles-question-fence', across: 24, up: 10, asked: true, walls: [{ x: 18, height: 3.6, label: 'x' }],
     labels: { speed: 'u', angle: THETA , range: 'range' }, components: { across: '24', up: '10' },
     title: 'A ball hit from level ground with parts 24 across and 10 up',
-    desc: 'The path of a ball launched from level ground with a velocity whose parts are 24 metres per second across and 10 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. A fence 3.6 metres high stands 18 metres along, labelled x = 18 m.',
+    desc: 'The path of a ball launched from level ground with a velocity whose parts are 24 metres per second across and 10 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. A fence 3.6 metres high stands 18 metres along, labelled x, its distance from the launch point.',
   }),
   'projectiles-question-twice': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 11 * t - 0.5 * GRAVITY * t * t, domain: [0, 22 / GRAVITY], lineLabel: 'height', second: { points: [[0, 2], [3, 2]], label: '2 m' },
