@@ -84,12 +84,12 @@ const QUESTIONS = SOURCE.split(/(?=<div class="q")/).filter((block) => block.sta
 const EXPECTED = [
   // warm-up and recap
   { find: 'Find the length of the side opposite the 30', key: () => 12 * sin(30), accuracy: 'exactly', wrong: () => ({ 10.4: rounded(12 * cos(30), 1) }) },
-  { find: 'magnitude of the vector 8 i + 6 j', key: () => hypotenuse(8, 6), wrong: () => ({ 14: 8 + 6 }) },
+  { find: 'magnitude of the vector 24 i + 10 j', key: () => hypotenuse(24, 10), accuracy: 'exactly', wrong: () => ({ 34: 24 + 10 }) },
   { find: 'Which statement must be true' },
   { find: 'Solve tan(theta)=0.75', key: () => degrees(Math.atan(0.75)), accuracy: { places: 1 }, wrong: () => ({ 53.1: rounded(degrees(Math.atan(1 / 0.75)), 1) }) },
   { find: 'Solve 0.8T=24', key: () => 24 / 0.8, wrong: () => ({ 19.2: 0.8 * 24 }) },
   // 1. components
-  { find: 'force of 50 N acts at 60', key: () => 50 * sin(60), accuracy: 3, figure: 'resolving-forces-q-sixty', wrong: () => ({ 25: 50 * cos(60) }) },
+  { find: 'force of 45 N acts at 60', key: () => 45 * sin(60), accuracy: 3, figure: 'resolving-forces-q-sixty', wrong: () => ({ 22.5: 45 * cos(60) }) },
   { find: 'force of 8 N acts at 70', key: () => 8 * cos(70), accuracy: 3, wrong: () => ({ 7.52: sigFigs(8 * sin(70), 3) }) },
   { find: 'Which expression gives its horizontal component', figure: 'resolving-forces-q-angle-to-vertical' },
   { find: 'force of 40 N acts at 15', key: () => 40 * cos(15), accuracy: 3, wrong: () => ({ 10.4: sigFigs(40 * sin(15), 3) }) },
@@ -97,16 +97,16 @@ const EXPECTED = [
   // 2. resultant
   { find: 'Forces of 7 N to the right and 24 N upwards', key: () => hypotenuse(7, 24), wrong: () => ({ 31: 7 + 24 }) },
   { find: 'Forces of 9 N to the right and 4 N upwards', key: () => degrees(Math.atan(4 / 9)), accuracy: 3, wrong: () => ({ '66.0': sigFigs(degrees(Math.atan(9 / 4)), 3) }) },
-  { find: 'Find the horizontal total of the two forces', key: () => 10 * cos(30) - 6, accuracy: 3, figure: 'resolving-forces-q-two-angled', wrong: () => ({ 14.7: sigFigs(10 * cos(30) + 6, 3), 4: 10 - 6 }) },
+  { find: 'Find the horizontal total of the two forces', key: () => 14 * cos(25) - 5, accuracy: 3, figure: 'resolving-forces-q-two-angled', wrong: () => ({ 17.7: sigFigs(14 * cos(25) + 5, 3), 9: 14 - 5 }) },
   { find: 'A force of 20 N acts at 60', key: () => hypotenuse(20 * cos(60) - 4, 20 * sin(60) - 7), accuracy: 3, wrong: () => ({ 17.5: sigFigs(hypotenuse(20 - 4, -7), 3) }) },
   { find: 'Which is the force written in terms of i and j' },
   { find: 'Find the angle it makes with the leftward horizontal', key: () => degrees(Math.atan(2 / 5)), accuracy: 3, wrong: () => ({ 68.2: sigFigs(degrees(Math.atan(5 / 2)), 3) }) },
   // 3. equilibrium
-  { find: 'Find P, in newtons, exactly', key: () => 12 / cos(60), accuracy: 'exactly', figure: 'resolving-forces-q-three-forces', wrong: () => ({ 6: 12 * cos(60), 13.9: sigFigs(12 / sin(60), 3) }) },
-  { find: 'traffic light of mass 6 kg', key: () => weightOf(6) / sin(50), accuracy: 3, figure: 'resolving-forces-q-traffic-light', wrong: () => ({ 49.3: sigFigs(twoStrings(weightOf(6), 0, 50).left * 0 + (weightOf(6) / sin(50)) * cos(50), 3), 91.5: sigFigs(weightOf(6) / cos(50), 3), 78.3: sigFigs(weightOf(6, 10) / sin(50), 3) }) },
+  { find: 'Find P, in newtons, exactly', key: () => 12 / sin(30), accuracy: 'exactly', figure: 'resolving-forces-q-three-forces', wrong: () => ({ 6: 12 * sin(30), 13.9: sigFigs(12 / cos(30), 3) }) },
+  { find: 'traffic light of mass 9 kg', key: () => weightOf(9) / sin(50), accuracy: 3, figure: 'resolving-forces-q-traffic-light', wrong: () => ({ '74.0': sigFigs((weightOf(9) / sin(50)) * cos(50), 3), 137: sigFigs(weightOf(9) / cos(50), 3), 117: sigFigs(weightOf(9, 10) / sin(50), 3) }) },
   { find: 'garden roller of mass 25 kg', key: () => weightOf(25) + 80 * sin(30), accuracy: 3, figure: 'resolving-forces-q-roller', wrong: () => ({ 205: weightOf(25) - 40, 325: weightOf(25) + 80, 290: weightOf(25, 10) + 40 }) },
   { find: 'Which equation is correct for the horizontal forces', figure: 'resolving-forces-q-which-equation' },
-  { find: 'basket of mass 4 kg', key: () => twoStrings(weightOf(4), 20, 45).right, accuracy: 3, figure: 'resolving-forces-q-basket', wrong: () => ({ 30.6: sigFigs(twoStrings(weightOf(4), 20, 45).left, 3), 55.4: sigFigs(weightOf(4) / sin(45), 3), 41.5: sigFigs(twoStrings(weightOf(4, 10), 20, 45).right, 3) }) },
+  { find: 'basket of mass 5 kg', key: () => twoStrings(weightOf(5), 20, 45).right, accuracy: 3, figure: 'resolving-forces-q-basket', wrong: () => ({ 38.2: sigFigs(twoStrings(weightOf(5), 20, 45).left, 3), 69.3: sigFigs(weightOf(5) / sin(45), 3), 51.8: sigFigs(twoStrings(weightOf(5, 10), 20, 45).right, 3) }) },
   // 4. triangle of forces
   { find: 'Which set of three forces could keep a particle in equilibrium' },
   { find: 'Two forces of 20 N and 21 N', key: () => hypotenuse(20, 21), wrong: () => ({ 41: 20 + 21 }) },
@@ -120,15 +120,15 @@ const EXPECTED = [
   { find: 'Cara says' },
   // mixed review
   { find: 'forces of 36 N and 49 N', key: () => degrees(Math.atan(36 / 49)), accuracy: 3, wrong: () => ({ 53.7: sigFigs(degrees(Math.atan(49 / 36)), 3) }) },
-  { find: 'picture of mass 2.5 kg', key: () => weightOf(2.5) / (2 * cos(50)), accuracy: 3, figure: 'resolving-forces-q-picture', wrong: () => ({ '16.0': sigFigs(weightOf(2.5) / (2 * sin(50)), 3), 12.25: weightOf(2.5) / 2, 24.5: weightOf(2.5), 19.4: sigFigs(weightOf(2.5, 10) / (2 * cos(50)), 3) }) },
+  { find: 'mirror of mass 2.5 kg', key: () => weightOf(2.5) / (2 * cos(50)), accuracy: 3, figure: 'resolving-forces-q-picture', wrong: () => ({ '16.0': sigFigs(weightOf(2.5) / (2 * sin(50)), 3), 12.25: weightOf(2.5) / 2, 24.5: weightOf(2.5), 19.4: sigFigs(weightOf(2.5, 10) / (2 * cos(50)), 3) }) },
   { find: 'bookcase of mass 40 kg', key: () => 120 * cos(20), accuracy: 3, wrong: () => ({ '41.0': sigFigs(120 * sin(20), 3) }) },
   // exam style
   { find: 'Write down an equation for the horizontal forces', type: 'show', marks: 2 },
   { find: 'Find S, in newtons', key: () => twoStrings(weightOf(10), 40, 60).right, accuracy: 3, marks: 3, wrong: () => ({ 113: sigFigs(weightOf(10) / sin(60), 3), 77.8: sigFigs(twoStrings(weightOf(10, 10), 40, 60).right, 3) }) },
   { find: 'Find T, in newtons', key: () => twoStrings(weightOf(10), 40, 60).left, accuracy: 3, marks: 3, wrong: () => ({ 117: sigFigs((twoStrings(weightOf(10), 40, 60).right * cos(40)) / cos(60), 3) }) },
   { find: 'total of the horizontal components of the three forces', key: () => 16 * cos(50) - 9, accuracy: 3, marks: 2, wrong: () => ({ 19.3: sigFigs(16 * cos(50) + 9, 3) }) },
-  { find: 'total of the vertical components of the three forces', key: () => 16 * sin(50) - 5, accuracy: 3, marks: 2, wrong: () => ({ 17.3: sigFigs(16 * sin(50) + 5, 3) }) },
-  { find: 'magnitude of the resultant of the three forces', key: () => hypotenuse(16 * cos(50) - 9, 16 * sin(50) - 5), accuracy: 3, marks: 3, wrong: () => ({ 8.54: sigFigs(16 * cos(50) - 9, 3) + sigFigs(16 * sin(50) - 5, 3) }) },
+  { find: 'total of the vertical components of the three forces', key: () => 16 * sin(50) - 6, accuracy: 3, marks: 2, wrong: () => ({ 18.3: sigFigs(16 * sin(50) + 6, 3) }) },
+  { find: 'magnitude of the resultant of the three forces', key: () => hypotenuse(16 * cos(50) - 9, 16 * sin(50) - 6), accuracy: 3, marks: 3, wrong: () => ({ 7.54: sigFigs(16 * cos(50) - 9, 3) + sigFigs(16 * sin(50) - 6, 3) }) },
 ];
 
 const tight = (text) => text.replace(/\s*([+-])\s*/g, '$1');
@@ -265,8 +265,8 @@ test('the numbers the page states for its worked examples are right', () => {
   assert.deepEqual([sigFigs(weightOf(8) / cos(25), 3), sigFigs((weightOf(8) / cos(25)) * sin(25), 3)], [86.5, 36.6]);
   // the lamp on two equal strings: mass 4 kg, 35 degrees to the horizontal
   assert.equal(sigFigs(weightOf(4) / (2 * sin(35)), 3), 34.2);
-  // the box on rough ground: 8 kg, 50 N at 30 degrees above the horizontal
-  assert.deepEqual([rounded(weightOf(8) - 50 * sin(30), 1), sigFigs(50 * cos(30), 3)], [53.4, 43.3]);
+  // the box on rough ground: 8 kg, 40 N at 40 degrees above the horizontal
+  assert.deepEqual([rounded(weightOf(8) - 40 * sin(40), 1), sigFigs(40 * cos(40), 3)], [52.7, 30.6]);
   // the faded lantern and crate
   assert.deepEqual([sigFigs(weightOf(6) / cos(35), 3), sigFigs(71.8 * sin(35), 3), sigFigs((weightOf(6) / cos(35)) * sin(35), 3)], [71.8, 41.2, 41.2], 'rounding T first gives the same P');
   assert.deepEqual([sigFigs(weightOf(20) - 30 * sin(25), 3), sigFigs(30 * cos(25), 3)], [183, 27.2]);
@@ -311,23 +311,23 @@ test('each figure draws the forces the page says, each in the direction the page
     trolley: [['20 N', 25], ['20 cos 25\u00b0', 0], ['20 sin 25\u00b0', 90]],
     'from-vertical': [['15 N', 50], ['15 sin 40\u00b0', 0], ['15 cos 40\u00b0', 90]],
     'down-left': [['12 N', 215], ['12 cos 35\u00b0', 180], ['12 sin 35\u00b0', 270]],
-    'q-sixty': [['50 N', 60]],
+    'q-sixty': [['45 N', 60]],
     'q-angle-to-vertical': [['force', 60]],
     'q-down-right': [['35 N', 310]],
     'three-forces': [['15 N', 0], ['10 N', 120], ['6 N', 270]],
-    'q-two-angled': [['10 N', 30], ['6 N', 180]],
+    'q-two-angled': [['14 N', 25], ['5 N', 180]],
     sack: [['T', 115], ['P', 0], ['W', 270]],
     'lamp-two-strings': [['T', 35], ['S', 145], ['W', 270]],
     'lamp-unequal': [['T', 150], ['S', 50], ['W', 270]],
-    'box-rope': [['50 N', 30], ['W', 270], ['R', 90], ['F', 180]],
+    'box-rope': [['40 N', 40], ['W', 270], ['R', 90], ['friction', 180]],
     'q-three-forces': [['12 N', 0], ['P', 120], ['Q', 270]],
     'q-traffic-light': [['T', 50], ['S', 180], ['W', 270]],
-    'q-roller': [['80 N', 330], ['W', 270], ['R', 90], ['F', 180]],
-    'q-which-equation': [['10 N', 40], ['Q', 180], ['S', 90], ['W', 270]],
+    'q-roller': [['80 N', 330], ['W', 270], ['R', 90], ['friction', 180]],
+    'q-which-equation': [['14 N', 55], ['P', 180], ['T', 90], ['W', 270]],
     'q-basket': [['T', 160], ['S', 45], ['W', 270]],
     'q-picture': [['T', 40], ['S', 140], ['W', 270]],
     'q-stage-light': [['T', 140], ['S', 60], ['W', 270]],
-    'q-three-coplanar': [['16 N', 50], ['9 N', 180], ['5 N', 270]],
+    'q-three-coplanar': [['16 N', 50], ['9 N', 180], ['6 N', 270]],
     'ij-forces': [['12 N', 150], ['7i \u2212 2j', 344.05]],
     'right-angled-three': [['9 N', 0], ['12 N', 90], ['15 N', 233.13]],
   };
@@ -369,7 +369,7 @@ test('worked-example forces are drawn in proportion to their sizes', () => {
 });
 
 test('a question figure draws its unknown force at one neutral length, and never shows its own answer', () => {
-  const unknownForces = { 'q-three-forces': ['P', 'Q'], 'q-traffic-light': ['T', 'S'], 'q-roller': ['R', 'F'], 'q-which-equation': ['Q', 'S'], 'q-basket': ['T', 'S'], 'q-picture': ['T', 'S'], 'q-stage-light': ['T', 'S'] };
+  const unknownForces = { 'q-three-forces': ['P', 'Q'], 'q-traffic-light': ['T', 'S'], 'q-roller': ['R', 'friction'], 'q-which-equation': ['P', 'T'], 'q-basket': ['T', 'S'], 'q-picture': ['T', 'S'], 'q-stage-light': ['T', 'S'] };
   for (const [name, labels] of Object.entries(unknownForces)) {
     const drawn = arrowsOf(FIGURES[`resolving-forces-${name}`]());
     for (const label of labels) assert.ok(drawn.find((arrow) => arrow.label === label)?.unknown, `${name}: ${label} is drawn as unknown`);
@@ -380,7 +380,7 @@ test('a question figure draws its unknown force at one neutral length, and never
     assert.ok(!new RegExp(`(?<![\\d.])${answer.replace('.', '\\.')}(?![\\d.])`).test(FIGURES[question.figure]().replace(/data-[a-z-]+="[^"]*"/g, ' ')), `question ${index + 1}: its figure shows the answer ${answer}`);
   });
   // given values in a question figure appear in its question
-  for (const [name, given] of [['q-sixty', '50 N'], ['q-down-right', '35 N'], ['q-two-angled', '10 N'], ['q-roller', '80 N'], ['q-three-forces', '12 N']]) {
+  for (const [name, given] of [['q-sixty', '45 N'], ['q-down-right', '35 N'], ['q-two-angled', '14 N'], ['q-roller', '80 N'], ['q-three-forces', '12 N']]) {
     assert.match(FIGURES[`resolving-forces-${name}`]().replace(/<[^>]+>/g, ' '), new RegExp(given));
     assert.match(QUESTIONS.find((question) => question.figure === `resolving-forces-${name}`)?.text ?? '', new RegExp(given));
   }
