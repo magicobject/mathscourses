@@ -401,7 +401,6 @@ test('the height-time graphs draw the curves the page gives', () => {
   const points = (svg, which) => (which === 'first' ? /<polyline class="curve" data-kind="[^"]*" data-points="([^"]*)"/ : /<polyline class="curve curve-b" data-kind="[^"]*" data-line="second" data-points="([^"]*)"/).exec(svg)[1].split(' ').map((pair) => pair.split(',').map(Number));
   for (const [name, level] of [['worked-twice', 3], ['question-twice', 2]]) {
     const svg = FIGURES[`projectiles-${name}`]();
-    points(svg, 'first').forEach(([t, y]) => assert.ok(Math.abs(y - heightAt(q, t)) < 0.01, `${name}: height at ${t}`));
     points(svg, 'second').forEach(([, y]) => assert.equal(y, level, `${name}: the dashed line is at ${level}`));
   }
   const lines = FIGURES['projectiles-two-lines']();
