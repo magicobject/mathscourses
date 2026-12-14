@@ -17,7 +17,7 @@
     {prereqs}
     <div class="key"><p>This page builds on <a href="induction.html">Proof by induction</a> in this course, and on A-level <a href="../a-level/differentiation-rules.html">The chain, product, quotient and inverse rules</a>. You need to know the four parts of an induction proof, and how to differentiate a product. You also need factorials: {m:n!} is the product of the whole numbers from {m:n} down to 1, so {m:4! =4*3*2*1=24}. Since {m:n! =n*(n-1)!}, putting {m:n=1} gives {m:1! =1*0!}, so {m:0! =1}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-inequalities-with-powers">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Some Further Maths specifications ask for induction in more general contexts than sums of series, divisibility and matrix powers (the previous topic), such as inequalities and derivatives. Even where yours does not, this page is good practice with the same method, and the inequalities are good preparation for any proof question. Check your own board&rsquo;s specification for exactly which contexts it lists.</p>
+    <p><b>Which exam boards need this?</b> Check your own board&rsquo;s specification for the exact list of contexts, and for which year each is taught in. The previous topic covered the usual three: sums of series, divisibility and powers of a matrix. Some courses also ask for induction with inequalities, derivatives and factorial results, which is what this page teaches. Even where yours does not, this page is good practice with the same method, and the inequalities are good preparation for any proof question.</p>
     <p><b>Calculator or by hand?</b> A calculator can check an inequality or a formula for a few values of {m:n}. A check is not a proof, and an induction proof has to be written out. So every question here is meant to be done by hand. The exam questions say &ldquo;prove by induction&rdquo;, and you must write the four parts.</p></div>
   </div>
 </section>
@@ -812,9 +812,9 @@
     </div>
     <div class="worked">
       <h3>Worked example: an unknown number in a result</h3>
-      <p>{m:sum(r=1, n)r*r! =(n+1)!-c} is true for every positive whole number {m:n}. Find {m:c}.</p>
-      <ol class="steps"><li>Put {m:n=1}. The left side is {m:1*1! =1}. The right side is {m:2!-c=2-c}.</li><li>So {m:2-c=1}, which gives {m:c=1}.</li></ol>
-      <p>Check with {m:n=2}: the left side is {m:1+2*2=5}, and {m:3!-1=5}.</p>
+      <p>{m:sum(r=1, n)r*3^r=frac((2n-1)3^(n+1)+c, 4)} is true for every positive whole number {m:n}. Find {m:c}.</p>
+      <ol class="steps"><li>Put {m:n=1}. The left side is {m:1*3^1=3}. The right side is {m:frac(1*3^2+c, 4)=frac(9+c, 4)}.</li><li>So {m:frac(9+c, 4)=3}. Multiply both sides by 4: {m:9+c=12}, which gives {m:c=3}.</li></ol>
+      <p>Check with {m:n=2}: the left side is {m:3+2*3^2=21}, and the right side is {m:frac(3*3^3+3, 4)=frac(84, 4)=21}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: where the proof starts</h3>
@@ -1142,6 +1142,11 @@
       <ol class="ladder"><li>Check {m:n=4}: {m:81} and {m:64}.</li><li>In the step, {m:3^(k+1)=3*3^k>3k^3}. Then compare {m:3k^3} with {m:(k+1)^3}.</li><li>{m:k+1=k(1+frac(1, k))}. Since {m:k>=4}, {m:frac(1, k)<=frac(1, 4)}, so {m:k+1<=frac(5, 4)k}.</li><li>Both sides are positive, so cube: {m:(k+1)^3<=frac(125, 64)k^3}, and {m:frac(125, 64)<2}.</li></ol>
       <div class="solution"><p>When {m:n=4} the left side is {m:3^4=81} and the right side is {m:4^3=64}, and {m:81>64}, so the result is true for {m:n=4}. Assume that {m:3^k>k^3} for some whole number {m:k>=4}. Then {m:3^(k+1)=3*3^k>3k^3}. Since {m:k>=4}, {m:k+1=k(1+frac(1, k))<=frac(5, 4)k}, so {m:(k+1)^3<=frac(125, 64)k^3<2k^3<3k^3}. So {m:3^(k+1)>3k^3>(k+1)^3}. The result is true for {m:n=4}, and if it is true for {m:n=k} (with {m:k>=4}) then it is true for {m:n=k+1}. By induction it is true for all whole numbers {m:n>=4}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=4}: {m:81>64}</li><li><b>M1</b> for {m:3^(k+1)=3*3^k>3k^3}, using the assumption</li><li><b>M1</b> for bounding {m:(k+1)^3} above by a multiple of {m:k^3}, using {m:k>=4}</li><li><b>A1</b> for {m:(k+1)^3<=frac(125, 64)k^3} or an equivalent correct bound</li><li><b>A1</b> for {m:3k^3>(k+1)^3}, and so {m:3^(k+1)>(k+1)^3}</li><li><b>A1</b> for a correct conclusion that gives the starting value {m:n=4} and covers all whole numbers {m:n>=4}</li></ul></div>
     </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] <b>(c)</b> A student proves that {m:3^n>n^3} is true for {m:n=4}, and that if it is true for {m:n=k} (with {m:k>=4}) then it is true for {m:n=k+1}. The student concludes: &ldquo;So it is true for all positive whole numbers {m:n}, by induction.&rdquo; Explain the error, and show that the claim is false for some {m:n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which values does a chain that starts at {m:n=4} reach?</li><li>Try {m:n=3} in {m:3^n>n^3}.</li></ol>
+      <div class="solution"><p>The proof starts at {m:n=4} and carries the result upwards, so it proves the claim only for whole numbers {m:n>=4}. It says nothing about {m:n=1, 2, 3}. The claim is in fact false for {m:n=3}, since both sides are 27 when {m:n=3}, and {m:27>27} is not true. The conclusion should be &ldquo;true for all whole numbers {m:n>=4}, by induction&rdquo;.</p><ul class="markscheme"><li><b>B1</b> for saying that the proof covers only {m:n>=4}, because the chain starts at the basis {m:n=4}</li><li><b>B1</b> for a value for which the claim is false, such as {m:n=3}: {m:27>27} is not true</li><li><b>B1</b> for the correct conclusion, for all whole numbers {m:n>=4}</li></ul></div>
+    </div>
     <div class="q" data-answers="33" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] {m:u_1=3} and {m:u_(n+1)=2u_n-1}. Work out {m:u_5}. Type only the number.</p>
       <ol class="ladder"><li>Find {m:u_2}, {m:u_3} and {m:u_4} first.</li><li>The terms are 3, 5, 9 and 17.</li></ol>
@@ -1159,11 +1164,6 @@
       <p class="qtext">[4 marks] <b>(c)</b> Prove your conjecture from part (b), {m:u_n=2^n+1}, by induction, for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Check {m:n=1}: {m:2^1+1}.</li><li>In the step, start from the rule: {m:u_(k+1)=2u_k-1}.</li><li>Replace {m:u_k} by the assumed formula.</li></ol>
       <div class="solution"><p>When {m:n=1} the formula gives {m:2^1+1=3}, which is {m:u_1}. So it is true for {m:n=1}. Assume that {m:u_k=2^k+1} for some positive whole number {m:k}. Then {m:u_(k+1)=2u_k-1=2(2^k+1)-1=2^(k+1)+2-1=2^(k+1)+1}. This is the formula with {m:n=k+1}. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=1}</li><li><b>M1</b> for {m:u_(k+1)=2u_k-1} with {m:u_k} replaced by the assumed formula</li><li><b>A1</b> for {m:2^(k+1)+1}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
-    </div>
-    <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] <b>(a)</b> A student proves that {m:3^n>n^3} is true for {m:n=4}, and that if it is true for {m:n=k} (with {m:k>=4}) then it is true for {m:n=k+1}. The student concludes: &ldquo;So it is true for all positive whole numbers {m:n}, by induction.&rdquo; Explain the error, and show that the claim is false for some {m:n}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Which values does a chain that starts at {m:n=4} reach?</li><li>Try {m:n=3} in {m:3^n>n^3}.</li></ol>
-      <div class="solution"><p>The proof starts at {m:n=4} and carries the result upwards, so it proves the claim only for whole numbers {m:n>=4}. It says nothing about {m:n=1, 2, 3}. The claim is in fact false for {m:n=3}, since both sides are 27 when {m:n=3}, and {m:27>27} is not true. The conclusion should be &ldquo;true for all whole numbers {m:n>=4}, by induction&rdquo;.</p><ul class="markscheme"><li><b>B1</b> for saying that the proof covers only {m:n>=4}, because the chain starts at the basis {m:n=4}</li><li><b>B1</b> for a value for which the claim is false, such as {m:n=3}: {m:27>27} is not true</li><li><b>B1</b> for the correct conclusion, for all whole numbers {m:n>=4}</li></ul></div>
     </div>
   </div>
 </section>
