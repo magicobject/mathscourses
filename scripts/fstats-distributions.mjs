@@ -117,8 +117,15 @@ const checkPositiveInteger = (n, name) => {
 /** ln(n choose r). */
 const logChoose = (n, r) => logGamma(n + 1) - logGamma(r + 1) - logGamma(n - r + 1);
 
-/** P(X = x) for X ~ B(n, p). */
-export const binomialPmf = (x, n, p) => (x < 0 || x > n || !Number.isInteger(x) ? 0 : Math.exp(logChoose(n, x) + x * Math.log(p) + (n - x) * Math.log(1 - p)));
+/** P(X = x) for X ~ B(n, p), 0 <= p <= 1 (p = 0 and p = 1 put all the probability on 0 and on n). */
+export function binomialPmf(x, n, p) {
+  if (!(Number.isInteger(n) && n >= 0)) throw new Error(`binomialPmf: n must be a whole number, not ${n}`);
+  if (!(p >= 0 && p <= 1)) throw new Error(`binomialPmf: p must be between 0 and 1, not ${p}`);
+  if (x < 0 || x > n || !Number.isInteger(x)) return 0;
+  if (p === 0) return x === 0 ? 1 : 0;
+  if (p === 1) return x === n ? 1 : 0;
+  return Math.exp(logChoose(n, x) + x * Math.log(p) + (n - x) * Math.log(1 - p));
+}
 /** P(X <= x) for X ~ B(n, p). */
 export function binomialCdf(x, n, p) {
   let sum = 0;
@@ -126,8 +133,13 @@ export function binomialCdf(x, n, p) {
   return Math.min(1, sum);
 }
 
-/** P(X = x) for X ~ Po(lambda). */
-export const poissonPmf = (x, lambda) => (x < 0 || !Number.isInteger(x) ? 0 : Math.exp(-lambda + x * Math.log(lambda) - logGamma(x + 1)));
+/** P(X = x) for X ~ Po(lambda), lambda >= 0 (lambda = 0 puts all the probability on 0). */
+export function poissonPmf(x, lambda) {
+  if (!(lambda >= 0)) throw new Error(`poissonPmf: lambda must not be negative, not ${lambda}`);
+  if (x < 0 || !Number.isInteger(x)) return 0;
+  if (lambda === 0) return x === 0 ? 1 : 0;
+  return Math.exp(-lambda + x * Math.log(lambda) - logGamma(x + 1));
+}
 /** P(X <= x) for X ~ Po(lambda). */
 export function poissonCdf(x, lambda) {
   let sum = 0;

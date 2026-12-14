@@ -206,3 +206,19 @@ test('the library refuses impossible inputs', () => {
   assert.throws(() => rankSumCritical(0.05, 6, 4), /smaller sample/);
   assert.throws(() => spearmanSumSquaresCounts(11), /2 to 10/);
 });
+
+test('the discrete probabilities handle the edge parameters, and refuse impossible ones', () => {
+  assert.equal(binomialPmf(0, 5, 0), 1);
+  assert.equal(binomialPmf(2, 5, 0), 0);
+  assert.equal(binomialPmf(5, 5, 1), 1);
+  assert.equal(binomialPmf(4, 5, 1), 0);
+  assert.equal(binomialCdf(0, 5, 0), 1);
+  assert.equal(poissonPmf(0, 0), 1);
+  assert.equal(poissonPmf(3, 0), 0);
+  assert.equal(poissonCdf(2, 0), 1);
+  assert.throws(() => binomialPmf(1, 5, 1.2), /between 0 and 1/);
+  assert.throws(() => binomialPmf(1, 5, -0.1), /between 0 and 1/);
+  assert.throws(() => binomialPmf(1, 2.5, 0.3), /whole number/);
+  assert.throws(() => poissonPmf(1, -2), /not be negative/);
+  assert.throws(() => poissonPmf(1, Number.NaN), /not be negative/);
+});

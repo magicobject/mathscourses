@@ -1,0 +1,985 @@
+<main class="book strand-fs-discrete" data-calc="scientific" data-book-page="topic" data-topic="expectation-variance">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Discrete random variables &middot; Part 1</span>
+      <h1>Expectation and variance</h1>
+      <p class="lead">A fairground game costs &pound;1.50 and the prize depends on chance. Is it worth playing? Play it a thousand times and the average prize settles down to one number: the mean of the random variable. This page shows how to find that mean from a table of probabilities, and the variance and standard deviation that say how far the results spread around it. It then shows how to find the mean of a function of X, what happens to the mean and variance when you code a variable as aX + b, and how to work backwards from a known mean or variance to missing probabilities.</p>
+      <p class="where-use"><b>Where you will use this:</b> in <a href="poisson.html">The Poisson distribution</a>, where the mean and the variance are the same number, and in The uniform and binomial distributions, The geometric distribution, Combining random variables and Mean and variance of a continuous random variable, which come later in this course. Each of them finds a mean and a variance, or works back from them.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Expectation and variance</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.3" data-mode="value">
+      <p class="qtext">The table shows the distribution of {m:X}, with one probability missing. Find {m:P(X=3)}. Give the exact value. Type the number only.</p>
+      <div class="data-region" role="region" aria-label="Table: a distribution with P(X = 3) missing" tabindex="0"><table class="data-table"><caption>A distribution with {m:P(X=3)} missing</caption><thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th></tr></thead><tbody><tr><td>1</td><td>0.22</td></tr><tr><td>2</td><td>0.31</td></tr><tr><td>3</td><td>?</td></tr><tr><td>4</td><td>0.17</td></tr></tbody></table></div>
+      <ol class="ladder"><li>The probabilities of a distribution add up to 1.</li><li>Take the three known probabilities away from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7">That is the total of the three known probabilities. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:0.22+0.31+0.17=0.7}, so {m:P(X=3)=1-0.7=0.3}.</p></div>
+    </div>
+    <div class="q" data-answers="1.2" data-mode="value">
+      <p class="qtext">A survey of 20 households counts the children in each. 5 households have 0 children, 8 have 1, 5 have 2 and 2 have 3. Find the mean number of children per household. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Add up all 20 numbers of children: each value is counted as many times as its frequency.</li><li>{m:0*5+1*8+2*5+3*2}, then divide by 20.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the mean of the four values 0, 1, 2 and 3. More households have 1 child than 3, so each value counts as many times as its frequency.</li>
+        <li data-if="24">That is the total number of children. Divide it by the 20 households.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(0*5+1*8+2*5+3*2, 20)=frac(24, 20)=1.2}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Five scores are 3, 5, 7, 9 and 11. Treat them as the whole group, so divide by 5. Find the variance, using &ldquo;the mean of the squares minus the square of the mean&rdquo;. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The mean is the total divided by 5.</li><li>Work out the mean of the five squares, then take away the square of the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="57">That is the mean of the squares. Take away the square of the mean as well.</li>
+        <li data-if="2.83;2.828">That is the standard deviation, the square root of the variance. The question asks for the variance.</li>
+      </ul>
+      <div class="solution"><p>The mean is {m:frac(3+5+7+9+11, 5)=7}. The mean of the squares is {m:frac(9+25+49+81+121, 5)=57}. The variance is {m:57-7^2=8}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="17.3" data-mode="value">
+      <p class="qtext">Work out {m:0.2*9+0.5*16+0.3*25}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply each pair first, then add the three products.</li><li>{m:0.2*9=1.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="50">That is {m:9+16+25}. Multiply each square by its number first: 0.2, 0.5 and 0.3.</li>
+      </ul>
+      <div class="solution"><p>{m:1.8+8+7.5=17.3}.</p></div>
+    </div>
+    <div class="q" data-answers="11.56" data-mode="value">
+      <p class="qtext">Work out {m:3.4^2}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:3.4^2} means {m:3.4*3.4}.</li><li>Use your calculator, or work out {m:34*34} and then place the decimal point.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.8">That is {m:2*3.4}. Squaring means multiplying the number by itself.</li>
+      </ul>
+      <div class="solution"><p>{m:3.4*3.4=11.56}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The mean of a random variable: the long-run average</h2>
+    <p><b>An example first.</b> A fairground game is played 100 times. The prize is &pound;0 on 60 of the plays, &pound;1 on 30 of them and &pound;5 on 10 of them. The total of all the prizes is {m:0*60+1*30+5*10=80} pounds. So the average prize is &pound;80 divided by 100 plays, which is &pound;0.80 per play.</p>
+    <p>Divide each count by 100 before you multiply and you get the same total: {m:0*0.6+1*0.3+5*0.1=0.8}. The numbers 0.6, 0.3 and 0.1 are the proportions of plays that gave each prize. In a very long run, each proportion settles down to the probability of that prize. So the long-run average prize is each value multiplied by its probability, added up. That number is the <em>mean</em> of the random variable.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:expectation} of a discrete random variable {m:X}, written {m:E(X)}, is the long-run average of {m:X}. If {m:X} takes the values {m:x_1, x_2, "...", x_n} with probabilities {m:p_1, p_2, "...", p_n}, then</p>
+      <p>{md:E(X)=sum(i=1, n) x_i p_i}</p>
+      <p>Multiply each value by its own probability, then add. The sum sign means add up the terms for each {m:i} from 1 to {m:n}. The mean is also written {m:mu}, the Greek letter mu.</p>
+      <ul class="tick">
+        <li>Each value counts in proportion to its probability. It is not the average of the listed values, because a likely value should count for more than an unlikely one.</li>
+        <li>{m:E(X)} need not be a value that {m:X} can take. A fair die never shows 3.5, but its long-run average is 3.5.</li>
+        <li>&ldquo;Expected&rdquo; here means &ldquo;the average over many trials&rdquo;. It does not mean &ldquo;the most likely&rdquo;, and it says nothing sure about one trial.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: is the game fair?</h3>
+      <p>A game costs &pound;1.50 to play. The prize, {m:X} pounds, has the distribution in the table. Find {m:E(X)}. Is the game fair? A game is fair when the mean prize equals the cost of playing.</p>
+      <div class="data-region" role="region" aria-label="Table: the distribution of the prize" tabindex="0"><table class="data-table"><caption>The prize {m:X} in pounds</caption><thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th></tr></thead><tbody><tr><td>0</td><td>0.5</td></tr><tr><td>1</td><td>0.3</td></tr><tr><td>3</td><td>0.15</td></tr><tr><td>10</td><td>0.05</td></tr></tbody></table></div>
+      <ol class="steps"><li>Multiply each prize by its probability: {m:0*0.5=0}, {m:1*0.3=0.3}, {m:3*0.15=0.45} and {m:10*0.05=0.5}.</li><li>Add: {m:E(X)=0+0.3+0.45+0.5=1.25}.</li><li>The mean prize is &pound;1.25 and the game costs &pound;1.50, so the game is not fair. On average a player loses 25 pence a play, and the organiser gains 25 pence.</li></ol>
+      <p>The mean is not one of the prizes. No play pays &pound;1.25.</p>
+    </div>
+    <figure class="figure-lg">{fig:expectation-variance-balance}<figcaption>The distribution of the prize, as bars. The marker shows {m:E(X)=1.25}. Think of each bar as a weight equal to its probability: the bars balance on a pivot at the mean. The small bars far to the right pull the balance point away from the tall bar at 0.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The number of faults found in a part, {m:J}, has {m:P(J=0)=0.35}, {m:P(J=1)=0.35}, {m:P(J=2)=0.2} and {m:P(J=3)=0.1}. Find {m:E(J)}.</p>
+      <ol class="steps"><li>The products are {m:0*0.35=0}, {m:1*0.35=}<span class="blank" data-answers="0.35">___</span>, {m:2*0.2=}<span class="blank" data-answers="0.4">___</span> and {m:3*0.1=}<span class="blank" data-answers="0.3">___</span>.</li><li>Add the four products: {m:E(J)=}<span class="blank" data-answers="1.05">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:E(J)=0+0.35+0.4+0.3=1.05}. Each part has 1.05 faults on average.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the mean of a random variable</h2>
+    <div class="q" data-answers="2.6" data-mode="value">
+      <p class="qtext">The table shows the distribution of {m:X}. Find {m:E(X)}. Give the exact value. Type the number only.</p>
+      <div class="data-region" role="region" aria-label="Table: the distribution of X" tabindex="0"><table class="data-table"><caption>The distribution of {m:X}</caption><thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th></tr></thead><tbody><tr><td>1</td><td>0.1</td></tr><tr><td>2</td><td>0.4</td></tr><tr><td>3</td><td>0.3</td></tr><tr><td>4</td><td>0.2</td></tr></tbody></table></div>
+      <ol class="ladder"><li>Multiply each value of {m:x} by its probability.</li><li>{m:1*0.1}, {m:2*0.4}, {m:3*0.3} and {m:4*0.2}. Add the four products.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is the average of the four values 1, 2, 3 and 4, as if each were equally likely. Multiply each value by its probability instead.</li>
+        <li data-if="10">That is the sum of the four values. Each value must be multiplied by its probability.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=0.1+0.8+0.9+0.8=2.6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The number of goals {m:G} scored by a team in a match has {m:E(G)=1.8}. What does this say?</p>
+      <ul class="options">
+        <li data-correct>Over a very large number of matches, the team scores 1.8 goals a match on average</li>
+        <li data-why="Goals are whole numbers, so a match cannot have 1.8 goals. The mean is a long-run average, and it need not be a value the variable can take.">In every match the team scores 1.8 goals</li>
+        <li data-why="The most likely value is the mode, the value with the largest probability. The mean is the long-run average, which can be a different number.">The most likely number of goals in a match is 1.8</li>
+      </ul>
+      <ol class="ladder"><li>The mean is an average over many trials.</li><li>Can a match have 1.8 goals?</li></ol>
+      <div class="solution"><p>{m:E(G)} is the long-run average. Over many matches the totals average out to 1.8 goals a match, even though no single match has 1.8 goals.</p></div>
+    </div>
+    <div class="q" data-answers="1.55" data-mode="value">
+      <p class="qtext">{m:X} takes the values 0, 1, 2 and 3. {m:P(X=0)=0.15}, {m:P(X=1)=0.35}, {m:P(X=2)=0.3} and {m:P(X=3)=k}. Find {m:E(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>First use the fact that the probabilities add up to 1 to find {m:k}.</li><li>{m:k=1-0.15-0.35-0.3}. Then multiply each value by its probability and add.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.95">That leaves out the last term, {m:3k}. {m:X=3} counts too: find {m:k} and multiply it by 3.</li>
+        <li data-if="1.5">That is the average of the four values 0, 1, 2 and 3. Multiply each value by its probability instead.</li>
+      </ul>
+      <div class="solution"><p>{m:k=1-0.8=0.2}. {m:E(X)=0*0.15+1*0.35+2*0.3+3*0.2=0+0.35+0.6+0.6=1.55}.</p></div>
+    </div>
+    <div class="q" data-answers="1.2" data-mode="value">
+      <p class="qtext">A pupil hands in homework 5 days late with probability 0.12, 2 days late with probability 0.3, and on time otherwise. Find the mean number of days late. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply each number of days by its probability.</li><li>Only the two late cases add anything to the total.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is {m:5+2}, the two numbers of days added. Each must be multiplied by its probability first.</li>
+        <li data-if="3.5">That is the average of the two numbers of days, as if they were equally likely. Multiply each by its own probability.</li>
+      </ul>
+      <div class="solution"><p>{m:E("days late")=5*0.12+2*0.3=0.6+0.6=1.2}. A pupil is late by 1.2 days on average.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">The waiting time {m:W}, in minutes, at a clinic is 5 with probability 0.4, 10 with probability 0.3, 20 with probability 0.2 and 30 with probability 0.1. Find {m:E(W)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply each waiting time by its probability.</li><li>{m:5*0.4=2}, {m:10*0.3=3}, and so on. Add the four products.</li></ol>
+      <ul class="wrong">
+        <li data-if="16.25">That is the average of the four times, as if they were equally likely. Longer waits are less likely, so they should count for less.</li>
+        <li data-if="65">That is the sum of the four times. Multiply each by its probability first.</li>
+      </ul>
+      <div class="solution"><p>{m:E(W)=2+3+4+3=12} minutes.</p></div>
+    </div>
+    <div class="q" data-answers="5/3" data-mode="exact">
+      <p class="qtext">{m:X} takes the values 1, 2 and 3, with {m:P(X=1)=frac(1, 2)}, {m:P(X=2)=frac(1, 3)} and {m:P(X=3)=frac(1, 6)}. Find {m:E(X)}, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Multiply each value by its probability.</li><li>{m:1*frac(1, 2)+2*frac(1, 3)+3*frac(1, 6)}. Write each product with denominator 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="10/6">Right value, but it can be simplified: divide the numerator and the denominator by 2.</li>
+        <li data-if="2">That is the average of the three values 1, 2 and 3. Multiply each value by its probability instead.</li>
+        <li data-if="1.6667;1.667;1.67">That is right to a few decimal places, but the question asks for an exact fraction.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(1, 2)+frac(2, 3)+frac(3, 6)=frac(3, 6)+frac(4, 6)+frac(3, 6)=frac(10, 6)=frac(5, 3)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Variance and standard deviation</h2>
+    <p><b>An example first.</b> Game A always pays &pound;2. Game B pays &pound;0 or &pound;4, each with probability 0.5. Both games have {m:E(X)=2}, but they are very different. Game A never moves from its mean. Every result of game B is &pound;2 away from it.</p>
+    <p>To measure the spread, take how far each value is from the mean, square it so that results below and above the mean cannot cancel, and find the mean of those squares. For game B the distances are {m:0-2=-2} and {m:4-2=2}, with squares 4 and 4, so the mean square distance is {m:0.5*4+0.5*4=4}. For game A the distance is always 0, so the result is 0.</p>
+    <p>In A-level Statistics you found the variance of data as &ldquo;the mean of the squares minus the square of the mean&rdquo;. It works here too. Each value of the data is counted in proportion to how often it occurs. For a random variable, each value is counted in proportion to its probability.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:variance-of-a-random-variable}, {m:Var(X)}, is the mean square distance of {m:X} from its mean {m:mu}:</p>
+      <p>{md:Var(X)=E((X-mu)^2)=E(X^2)-(E(X))^2}</p>
+      <p>Here {m:E(X^2)=sum(i=1, n) x_i^2 p_i}: square each value, multiply by its probability and add. The {term:standard-deviation-of-a-random-variable}, written {m:sigma} (the Greek letter sigma), is the positive square root of the variance. The two forms of the variance agree: &ldquo;Why it works&rdquo;, at the end of the page, shows why.</p>
+      <ul class="tick">
+        <li>The variance is never negative. A negative answer means an arithmetic slip.</li>
+        <li>The variance is in squared units (pounds squared). The standard deviation is in the units of {m:X}, so it is the one to quote as a typical distance from the mean.</li>
+        <li>{m:E(X^2)} is not the variance. You must take away {m:(E(X))^2}.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:expectation-variance-close}<figcaption>A distribution with mean 3 and a small spread. Its probability sits close to the mean, so its variance is small: {m:Var(X)=0.4}.</figcaption></figure>
+    <figure class="figure-lg">{fig:expectation-variance-far}<figcaption>A distribution with the same mean, 3, and a larger spread. Most of its probability is far from the mean, so its variance is larger: {m:Var(X)=2.4}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: variance from the definition</h3>
+      <p>{m:X} has the distribution in the table. Find {m:Var(X)} and the standard deviation, to 3 significant figures.</p>
+      <div class="data-region" role="region" aria-label="Table: the distribution of X" tabindex="0"><table class="data-table"><caption>The distribution of {m:X}</caption><thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th></tr></thead><tbody><tr><td>1</td><td>0.2</td></tr><tr><td>3</td><td>0.3</td></tr><tr><td>4</td><td>0.4</td></tr><tr><td>6</td><td>0.1</td></tr></tbody></table></div>
+      <ol class="steps"><li>The mean: {m:E(X)=1*0.2+3*0.3+4*0.4+6*0.1=0.2+0.9+1.6+0.6=3.3}.</li><li>The distances from the mean are {m:1-3.3=-2.3}, {m:3-3.3=-0.3}, {m:4-3.3=0.7} and {m:6-3.3=2.7}. Their squares are 5.29, 0.09, 0.49 and 7.29.</li><li>Multiply each square by its probability and add: {m:Var(X)=5.29*0.2+0.09*0.3+0.49*0.4+7.29*0.1=1.058+0.027+0.196+0.729=2.01}.</li><li>The standard deviation is {m:sqrt(2.01)=1.4177"..."}, which is 1.42 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same table, with {m:E(X^2)-(E(X))^2}</h3>
+      <p>Find {m:Var(X)} for the same table again, this time without finding any distances.</p>
+      <ol class="steps"><li>Square each value, multiply by its probability and add: {m:E(X^2)=1*0.2+9*0.3+16*0.4+36*0.1=0.2+2.7+6.4+3.6=12.9}.</li><li>The mean is 3.3, so {m:(E(X))^2=3.3^2=10.89}.</li><li>{m:Var(X)=12.9-10.89=2.01}, the same as before.</li></ol>
+      <p>This route has fewer steps and no rounded distances, so it is the one to use. Notice that 12.9 on its own is not the variance: the 10.89 must be taken away.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The number of late buses in a week, {m:L}, has {m:P(L=0)=0.1}, {m:P(L=1)=0.3}, {m:P(L=2)=0.4} and {m:P(L=3)=0.2}. Find {m:Var(L)} and the standard deviation.</p>
+      <ol class="steps"><li>The mean: {m:E(L)=0*0.1+1*0.3+2*0.4+3*0.2=}<span class="blank" data-answers="1.7">___</span>.</li><li>The mean of the squares: {m:E(L^2)=0*0.1+1*0.3+4*0.4+9*0.2=}<span class="blank" data-answers="3.7">___</span>.</li><li>The variance: {m:Var(L)=E(L^2)-(E(L))^2=}<span class="blank" data-answers="0.81">___</span>.</li><li>The standard deviation is the square root of the variance: <span class="blank" data-answers="0.9">___</span> (exactly).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:E(L)=0+0.3+0.8+0.6=1.7} and {m:E(L^2)=0+0.3+1.6+1.8=3.7}. {m:Var(L)=3.7-1.7^2=3.7-2.89=0.81}, and {m:sqrt(0.81)=0.9}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: variance and standard deviation</h2>
+    <div class="q" data-answers="2.44" data-mode="value">
+      <p class="qtext">{m:X} takes the values 0, 2 and 4, with probabilities 0.5, 0.3 and 0.2 in that order. Find {m:Var(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:E(X)} and {m:E(X^2)}, then use {m:Var(X)=E(X^2)-(E(X))^2}.</li><li>{m:E(X^2)=0*0.5+4*0.3+16*0.2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.4">That is {m:E(X^2)}. The variance is {m:E(X^2)} minus {m:(E(X))^2}.</li>
+        <li data-if="1.56;1.562">That is the standard deviation, the square root of the variance. The question asks for the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=0+0.6+0.8=1.4} and {m:E(X^2)=0+1.2+3.2=4.4}. {m:Var(X)=4.4-1.4^2=4.4-1.96=2.44}.</p></div>
+    </div>
+    <div class="q" data-answers="7.07" data-mode="value">
+      <p class="qtext">{m:Y} takes the values 10, 20 and 30, with probabilities 0.25, 0.5 and 0.25 in that order. Find the standard deviation of {m:Y}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance first, then take its square root.</li><li>The mean is 20. The distances from it are {m:-10}, 0 and 10.</li></ol>
+      <ul class="wrong">
+        <li data-if="50">That is the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution"><p>{m:E(Y)=2.5+10+7.5=20} and {m:E(Y^2)=25+200+225=450}. {m:Var(Y)=450-400=50}, so the standard deviation is {m:sqrt(50)=7.0711"..."}, which is 7.07.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student works out {m:Var(X)=-1.3} for a random variable {m:X}. What does this tell you?</p>
+      <ul class="options">
+        <li data-correct>There is an arithmetic slip, because a variance can never be negative</li>
+        <li data-why="A negative variance would not mean the values fall below the mean. The variance adds up squared distances, and squares are never negative.">The values of X are mostly below the mean</li>
+        <li data-why="The variance is in squared units, but that does not make it negative. Squares are never negative, so a variance never is.">The variance is in squared units, so a negative value is possible</li>
+      </ul>
+      <ol class="ladder"><li>The variance is a mean of squared distances.</li><li>Can a square be negative?</li></ol>
+      <div class="solution"><p>{m:Var(X)=E((X-mu)^2)} is the mean of squares, and no square is negative. So the answer must be at least 0. A negative result usually comes from {m:(E(X))^2} being larger than {m:E(X^2)}, which signals an error in one of them.</p></div>
+    </div>
+    <div class="q" data-answers="1.51" data-mode="value">
+      <p class="qtext">{m:E(X)=2.7} and {m:E(X^2)=8.8}. Find {m:Var(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(X)=E(X^2)-(E(X))^2}.</li><li>Square the mean first: {m:2.7^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.1">That is {m:8.8-2.7}. The mean must be squared first: {m:(E(X))^2=2.7^2}.</li>
+        <li data-if="1.23;1.229">That is the standard deviation, the square root of the variance. The question asks for the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=8.8-2.7^2=8.8-7.29=1.51}.</p></div>
+    </div>
+    <div class="q" data-answers="0.7" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1, 2 and 3, with {m:P(X=1)=0.3}, {m:P(X=2)=k} and {m:P(X=3)=0.2}. Find the standard deviation of {m:X}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:k} first. Then {m:E(X)} and {m:E(X^2)}.</li><li>Use {m:Var(X)=E(X^2)-(E(X))^2}, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.49">That is the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution"><p>{m:k=1-0.3-0.2=0.5}. {m:E(X)=0.3+1+0.6=1.9} and {m:E(X^2)=0.3+2+1.8=4.1}. {m:Var(X)=4.1-1.9^2=4.1-3.61=0.49}, so the standard deviation is {m:sqrt(0.49)=0.7}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Functions of X: E(g(X))</h2>
+    <p><b>An example first.</b> A prize of &pound;20 is shared equally among the {m:X} people who win it. {m:X} is 2 with probability 0.5 and 5 with probability 0.5. If 2 people win, each gets {m:20/2=10} pounds. If 5 win, each gets {m:20/5=4} pounds. Each share has the probability of the number of winners it came from. So the mean share is {m:10*0.5+4*0.5=7} pounds.</p>
+    <p>You did not need the distribution of the share as a new table. You only changed each value of {m:X} into its share, and kept the probabilities. Compare this with the mean number of winners, {m:E(X)=2*0.5+5*0.5=3.5}. Twenty pounds shared among 3.5 people is &pound;5.71 each, not &pound;7. So the mean of {m:20/X} is not {m:20/E(X)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for any function {m:g}, the mean of {m:g(X)} is</p>
+      <p>{md:E(g(X))=sum(i=1, n) g(x_i) p_i}</p>
+      <p>Put each value of {m:X} into {m:g}, multiply by the probability of that value, and add. The probabilities stay the same.</p>
+      <ul class="tick">
+        <li>{m:E(X^2)} from lesson 2 is the case {m:g(x)=x^2}.</li>
+        <li>In general {m:E(g(X))} is not {m:g(E(X))}. For example {m:E(X^2)} is not {m:(E(X))^2}, and {m:E(1/X)} is not {m:1/E(X)}. The gap between {m:E(X^2)} and {m:(E(X))^2} is exactly the variance.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: handshakes</h3>
+      <p>{m:X} people meet, and each pair shakes hands once. The number of handshakes is {m:g(X)=frac(X(X-1), 2)}. The number of people has {m:P(X=2)=0.2}, {m:P(X=3)=0.3}, {m:P(X=4)=0.4} and {m:P(X=5)=0.1}. Find the mean number of handshakes.</p>
+      <ol class="steps"><li>Put each value of {m:X} into {m:g}: {m:g(2)=frac(2*1, 2)=1}, {m:g(3)=frac(3*2, 2)=3}, {m:g(4)=frac(4*3, 2)=6} and {m:g(5)=frac(5*4, 2)=10}.</li><li>Multiply each by the probability of its {m:x}: {m:1*0.2=0.2}, {m:3*0.3=0.9}, {m:6*0.4=2.4} and {m:10*0.1=1}.</li><li>Add: {m:E(g(X))=0.2+0.9+2.4+1=4.5}.</li></ol>
+      <p>Check that it is not {m:g(E(X))}. The mean number of people is {m:E(X)=0.4+0.9+1.6+0.5=3.4}, and {m:g(3.4)=frac(3.4*2.4, 2)=4.08}, which is not 4.5.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A 60-minute lesson is shared equally among {m:G} groups, so each group gets {m:60/G} minutes. {m:P(G=2)=0.3}, {m:P(G=3)=0.5} and {m:P(G=5)=0.2}. Find the mean number of minutes each group gets.</p>
+      <ol class="steps"><li>The times are {m:60/2=}<span class="blank" data-answers="30">___</span>, {m:60/3=}<span class="blank" data-answers="20">___</span> and {m:60/5=}<span class="blank" data-answers="12">___</span> minutes.</li><li>Multiply each time by its probability and add: {m:30*0.3+20*0.5+12*0.2=}<span class="blank" data-answers="21.4">___</span> minutes.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:30*0.3=9}, {m:20*0.5=10} and {m:12*0.2=2.4}, so the mean is {m:9+10+2.4=21.4} minutes. (The mean number of groups is 3.1, and {m:60/3.1} is about 19.4, which is not 21.4.)</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: functions of X</h2>
+    <div class="q" data-answers="8.4" data-mode="value">
+      <p class="qtext">{m:X} takes the values 0, 2, 4 and 6, with probabilities 0.3, 0.4, 0.2 and 0.1 in that order. Find {m:E(X^2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Square each value of {m:X}. Keep the probabilities.</li><li>{m:0*0.3+4*0.4+16*0.2+36*0.1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.84">That is {m:(E(X))^2}, the mean squared. {m:E(X^2)} squares each value first, then finds the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X^2)=0+1.6+3.2+3.6=8.4}. (The mean of {m:X} is 2.2, and {m:2.2^2=4.84} is a different number.)</p></div>
+    </div>
+    <div class="q" data-answers="0.6875" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1, 2 and 4, with probabilities 0.5, 0.25 and 0.25 in that order. Find {m:E(1/X)}. Give the exact value as a decimal. Type the number only.</p>
+      <ol class="ladder"><li>Put each value of {m:X} into {m:1/x}, and keep the probabilities.</li><li>{m:1*0.5+0.5*0.25+0.25*0.25}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That is {m:1/E(X)}, with {m:E(X)=2}. The mean of {m:1/X} is found by putting each value into {m:1/x} first.</li>
+      </ul>
+      <div class="solution"><p>{m:E(1/X)=1*0.5+frac(1, 2)*0.25+frac(1, 4)*0.25=0.5+0.125+0.0625=0.6875}.</p></div>
+    </div>
+    <div class="q" data-answers="3.8" data-mode="value">
+      <p class="qtext">A colony of bacteria is counted {m:T} hours after the start. {m:T} is 1, 2 or 3 with probabilities 0.5, 0.3 and 0.2 in that order. The colony has doubled {m:T} times, so it has grown by a factor of {m:2^T}. Find {m:E(2^T)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:2^T} for each value of {m:T}: 2, 4 and 8.</li><li>Multiply each by its probability and add.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.249;3.25">That is {m:2^E(T)}, with {m:E(T)=1.7}. The mean of {m:2^T} is found by putting each value of {m:T} into {m:2^T} first.</li>
+      </ul>
+      <div class="solution"><p>{m:E(2^T)=2*0.5+4*0.3+8*0.2=1+1.2+1.6=3.8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is the correct way to find {m:E(g(X))}?</p>
+      <ul class="options">
+        <li data-correct>Put each value of X into g, multiply by the probability of that value of X, and add</li>
+        <li data-why="This gives g of the mean. The mean of g(X) averages g over the values, which is usually a different number.">Find E(X), then put it into g</li>
+        <li data-why="The probabilities belong to the values of X and do not change. Only the values change, from x to g(x).">Put each probability into g, multiply by x, and add</li>
+      </ul>
+      <ol class="ladder"><li>The function changes the values of {m:X}. What happens to the probabilities?</li><li>Look back at the Key idea.</li></ol>
+      <div class="solution"><p>{m:E(g(X))=sum(i=1, n) g(x_i) p_i}: the values change from {m:x_i} to {m:g(x_i)}, and the probabilities {m:p_i} stay.</p></div>
+    </div>
+    <div class="q" data-answers="3.1" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1, 4 and 5, with probabilities 0.2, 0.3 and 0.5 in that order. Find {m:E((X-3)^2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:(x-3)^2} for each value of {m:x}: 4, 1 and 4.</li><li>Multiply each by its probability and add.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.81">That is {m:(E(X)-3)^2}, with {m:E(X)=3.9}. Put each value of {m:X} into {m:(x-3)^2} first, then find the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:E((X-3)^2)=4*0.2+1*0.3+4*0.5=0.8+0.3+2=3.1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Coding: aX + b</h2>
+    <p><b>An example first.</b> A taxi charges &pound;3 plus &pound;2 for every mile. {m:X} is the number of miles in a journey, with {m:P(X=1)=0.4}, {m:P(X=2)=0.4} and {m:P(X=4)=0.2}. The fare is {m:Y=3+2X}. Replace each value of {m:X} by its fare: 1 mile costs 5, 2 miles cost 7 and 4 miles cost 11, with the same probabilities 0.4, 0.4 and 0.2.</p>
+    <p>For {m:X}: {m:E(X)=0.4+0.8+0.8=2} and {m:E(X^2)=0.4+1.6+3.2=5.2}, so {m:Var(X)=5.2-4=1.2}. For the fares: {m:E(Y)=5*0.4+7*0.4+11*0.2=7} and {m:E(Y^2)=25*0.4+49*0.4+121*0.2=53.8}, so {m:Var(Y)=53.8-49=4.8}.</p>
+    <p>Look at what happened. The mean went from 2 to 7, which is {m:3+2*2}: the same coding as the fare. The variance went from 1.2 to 4.8, which is {m:2^2*1.2}. The &pound;3 did not appear in the variance at all.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {term:linear-coding} means changing {m:X} into {m:aX+b}, where {m:a} and {m:b} are constants. Then</p>
+      <p>{md:E(aX+b)=a E(X)+b}</p>
+      <p>{md:Var(aX+b)=a^2 Var(X)}</p>
+      <p>The standard deviation of {m:aX+b} is {m:abs(a)} times the standard deviation of {m:X}. Here {m:abs(a)} is the size of {m:a} with any minus sign removed, so {m:abs(-3)=3}.</p>
+      <ul class="tick">
+        <li>The mean takes the whole code: multiply by {m:a}, then add {m:b}.</li>
+        <li>The variance ignores {m:b}. Adding {m:b} to every value moves every value and the mean by the same amount, so no distance from the mean changes.</li>
+        <li>The variance multiplies by {m:a^2}. Every distance is multiplied by {m:a}, and the variance is built from squared distances.</li>
+        <li>If {m:a} is negative, {m:a^2} is still positive. The standard deviation uses {m:abs(a)}, so it is never negative.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: profit as 3X &minus; 5</h3>
+      <p>A stall sells {m:X} cakes in a day, with {m:P(X=2)=0.2}, {m:P(X=3)=0.3}, {m:P(X=4)=0.4} and {m:P(X=6)=0.1}. Each cake makes &pound;3 profit, and the stall costs &pound;5 a day to run, so the daily profit is {m:Y=3X-5}. Find the mean and the standard deviation of {m:Y}.</p>
+      <ol class="steps"><li>The mean of {m:X}: {m:E(X)=0.4+0.9+1.6+0.6=3.5}.</li><li>The variance of {m:X}: {m:E(X^2)=0.8+2.7+6.4+3.6=13.5}, so {m:Var(X)=13.5-3.5^2=13.5-12.25=1.25}.</li><li>The mean profit: {m:E(Y)=3*3.5-5=10.5-5=5.5} pounds.</li><li>The variance of the profit: {m:Var(Y)=3^2*1.25=9*1.25=11.25}. The 5 is left out.</li><li>The standard deviation: {m:sqrt(11.25)=3.354"..."}, which is 3.35 pounds to 3 significant figures.</li></ol>
+      <p>Check from the table. The profits are 1, 4, 7 and 13, so {m:E(Y)=0.2+1.2+2.8+1.3=5.5} and {m:E(Y^2)=0.2+4.8+19.6+16.9=41.5}. Then {m:41.5-5.5^2=11.25}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A variable {m:X} has {m:E(X)=3.2} and {m:Var(X)=1.6}. Let {m:Y=5-2X}. Find the mean, the variance and the standard deviation of {m:Y}.</p>
+      <ol class="steps"><li>The mean: {m:E(Y)=5-2*3.2=}<span class="blank" data-answers="-1.4">___</span>.</li><li>The variance uses {m:a^2}, and here {m:a=-2}: {m:Var(Y)=(-2)^2*1.6=}<span class="blank" data-answers="6.4">___</span>.</li><li>The standard deviation: {m:sqrt(6.4)=}<span class="blank" data-answers="2.53">___</span> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:E(Y)=5-6.4=-1.4}. {m:Var(Y)=4*1.6=6.4}, and the variance is positive although {m:a} is negative. {m:sqrt(6.4)=2.5298"..."}, which is 2.53.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: coding</h2>
+    <div class="q" data-answers="20.5" data-mode="value">
+      <p class="qtext">{m:E(X)=4.5}. Find {m:E(5X-2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(aX+b)=a E(X)+b}.</li><li>Multiply 4.5 by 5, then take away 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="22.5">That leaves out the {m:-2}. The mean takes the whole code: multiply by 5, then subtract 2.</li>
+        <li data-if="12.5">That is {m:5*(4.5-2)}. Multiply by 5 first, then subtract 2, as the code does.</li>
+      </ul>
+      <div class="solution"><p>{m:E(5X-2)=5*4.5-2=22.5-2=20.5}.</p></div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">{m:Var(X)=2.5}. Find {m:Var(4X+1)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(aX+b)=a^2 Var(X)}.</li><li>The {m:+1} does not change the spread. Square the 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That is {m:4*2.5+1}. The variance multiplies by {m:a^2}, not {m:a}, and the {m:+1} is left out.</li>
+        <li data-if="41">That is {m:4^2*2.5+1}. The {m:+1} moves every value equally, so it does not change the variance.</li>
+        <li data-if="10">That is {m:4*2.5}. The variance multiplies by {m:a^2}, which is 16, not by 4.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(4X+1)=4^2*2.5=16*2.5=40}.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">The number of pages {m:N} a pupil reads in an hour has mean 18 and variance 9. A reading challenge gives 4 points for each page and takes off 15 points for starting late, so the points score is {m:V=4N-15}. Find the standard deviation of {m:V}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard deviation of {m:N} is the square root of its variance.</li><li>Think about how the standard deviation changes when every value is multiplied by a number.</li></ol>
+      <ul class="wrong">
+        <li data-if="144">That is {m:Var(V)=4^2*9}. The question asks for the standard deviation, the square root of the variance.</li>
+        <li data-if="57">That is {m:E(V)=4*18-15}, the mean score. The question asks for the standard deviation.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(V)=4^2*9=144}, so the standard deviation is {m:sqrt(144)=12}. Or: the standard deviation of {m:N} is 3, and {m:4*3=12}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is {m:Var(X+10)} the same as {m:Var(X)}?</p>
+      <ul class="options">
+        <li data-correct>Adding 10 to every value moves the mean up by 10 too, so each distance from the mean is unchanged</li>
+        <li data-why="Adding a constant does not make the probabilities zero. The probabilities are unchanged, and the values and the mean both move.">Adding 10 changes the probabilities so that they cancel</li>
+        <li data-why="The variance is not the same as the mean. Adding 10 changes the mean by 10, but not the variance.">A variance is changed by the same amount as the mean</li>
+      </ul>
+      <ol class="ladder"><li>The variance is built from distances between each value and the mean.</li><li>What happens to the mean when every value goes up by 10?</li></ol>
+      <div class="solution"><p>Each value and the mean both rise by 10, so {m:(x+10)-(mu+10)=x-mu}. The distances, and so the variance, do not change.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A golfer&rsquo;s number of strokes over par, {m:S}, has a standard deviation of 2.5. Her score is recorded as {m:R=20-4S}. Find the standard deviation of {m:R}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard deviation of {m:aS+b} is {m:abs(a)} times the standard deviation of {m:S}.</li><li>Here {m:a=-4}, and a standard deviation is never negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="-10">A standard deviation cannot be negative. Use {m:abs(-4)=4}, not {m:-4}.</li>
+        <li data-if="100">That is the variance, {m:(-4)^2*2.5^2}. The question asks for the standard deviation.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(-4)*2.5=4*2.5=10}.</p></div>
+    </div>
+    <div class="q" data-answers="51.84" data-mode="value">
+      <p class="qtext">A temperature in degrees Celsius, {m:C}, has a standard deviation of 4. In degrees Fahrenheit the temperature is {m:F=1.8C+32}. Find {m:Var(F)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The variance of {m:C} is the square of its standard deviation.</li><li>{m:Var(aC+b)=a^2 Var(C)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.2">That is the standard deviation of {m:F}, {m:1.8*4}. The question asks for the variance.</li>
+        <li data-if="28.8">That is {m:1.8*16}. The variance multiplies by {m:a^2}, which is 3.24, not by 1.8.</li>
+        <li data-if="83.84">That adds the 32. Adding a constant does not change the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(C)=4^2=16}. {m:Var(F)=1.8^2*16=3.24*16=51.84}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Working backwards to unknown probabilities</h2>
+    <p><b>An example first.</b> {m:X} takes the values 0, 1 and 2. {m:P(X=2)=0.3} and {m:E(X)=0.9}. Find the other two probabilities. The value 0 contributes nothing to the mean, so {m:E(X)=P(X=1)+2*0.3}. That is {m:P(X=1)+0.6=0.9}, so {m:P(X=1)=0.3}. The probabilities add up to 1, so {m:P(X=0)=1-0.3-0.3=0.4}.</p>
+    <p>A known mean is an equation, in the same way as &ldquo;the probabilities add up to 1&rdquo; is an equation. With two unknown probabilities you need both equations, and you solve them together.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find unknown probabilities, or an unknown value of {m:X}, write down every fact you are given as an equation, then solve.</p>
+      <ul class="tick">
+        <li>The probabilities add up to 1.</li>
+        <li>A given mean is {m:sum(i=1, n) x_i p_i=E(X)}.</li>
+        <li>Two unknowns need two equations. Check that each answer is between 0 and 1, and that the total is 1.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two unknown probabilities</h3>
+      <p>{m:X} takes the values 1, 2, 3 and 4, with {m:P(X=1)=0.15}, {m:P(X=2)=a}, {m:P(X=3)=b} and {m:P(X=4)=0.1}. {m:E(X)=2.5}. Find {m:a} and {m:b}.</p>
+      <ol class="steps"><li>The probabilities add up to 1: {m:0.15+a+b+0.1=1}, so {m:a+b=0.75}.</li><li>The mean: {m:1*0.15+2a+3b+4*0.1=2.5}, so {m:0.55+2a+3b=2.5}, and {m:2a+3b=1.95}.</li><li>From the first equation, {m:a=0.75-b}. Put it into the second: {m:2(0.75-b)+3b=1.95}, so {m:1.5+b=1.95}, and {m:b=0.45}.</li><li>Then {m:a=0.75-0.45=0.3}.</li></ol>
+      <p>Check: {m:0.15+0.3+0.45+0.1=1} and {m:0.15+0.6+1.35+0.4=2.5}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown value</h3>
+      <p>{m:X} takes the values 2, 5 and {m:v}, with probabilities 0.3, 0.5 and 0.2 in that order. {m:E(X)=5.9}. Find {m:v}.</p>
+      <ol class="steps"><li>{m:E(X)=2*0.3+5*0.5+v*0.2=0.6+2.5+0.2v=3.1+0.2v}.</li><li>Set this equal to 5.9: {m:3.1+0.2v=5.9}, so {m:0.2v=2.8}.</li><li>{m:v=frac(2.8, 0.2)=14}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} takes the values 0, 1, 2 and 3, with {m:P(X=0)=0.1}, {m:P(X=1)=a}, {m:P(X=2)=b} and {m:P(X=3)=0.3}. {m:E(X)=1.9}. Find {m:a} and {m:b}.</p>
+      <ol class="steps"><li>The probabilities add up to 1, so {m:a+b=1-0.1-0.3=}<span class="blank" data-answers="0.6">___</span>.</li><li>The mean: {m:0+a+2b+0.9=1.9}, so {m:a+2b=}<span class="blank" data-answers="1">___</span>.</li><li>Take the first equation away from the second: {m:b=}<span class="blank" data-answers="0.4">___</span>.</li><li>Then {m:a=}<span class="blank" data-answers="0.2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(a+2b)-(a+b)=1-0.6}, so {m:b=0.4} and {m:a=0.6-0.4=0.2}. Check: {m:0.1+0.2+0.4+0.3=1} and {m:0.2+0.8+0.9=1.9}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: unknown probabilities</h2>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1, 2 and 3, with {m:P(X=1)=a}, {m:P(X=2)=0.4} and {m:P(X=3)=b}. {m:E(X)=2.1}. Find {m:a}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The probabilities add up to 1, so {m:a+b=0.6}.</li><li>The mean gives {m:a+0.8+3b=2.1}, so {m:a+3b=1.3}. Take the first equation away from this one.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.35">That is {m:b}. The question asks for {m:a}, the probability that {m:X=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(a+3b)-(a+b)=1.3-0.6} gives {m:2b=0.7}, so {m:b=0.35}, and {m:a=0.6-0.35=0.25}. Check: {m:0.25+0.8+1.05=2.1}.</p></div>
+    </div>
+    <div class="q" data-answers="0.3" data-mode="value">
+      <p class="qtext">{m:X} takes the values 0, 1, 2 and 3, with {m:P(X=0)=a}, {m:P(X=1)=0.25}, {m:P(X=2)=0.1} and {m:P(X=3)=b}. {m:E(X)=1.35}. Find {m:P(X=3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The probabilities add up to 1, so {m:a+b=0.65}.</li><li>The mean has no {m:a} term, because the value 0 adds nothing. So {m:0.25+0.2+3b=1.35}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.35">That is {m:a}. The question asks for {m:P(X=3)=b}.</li>
+        <li data-if="0.45">That solves {m:3b=1.35} and leaves out the terms 0.25 and 0.2.</li>
+      </ul>
+      <div class="solution"><p>{m:0.25*1+0.1*2+3b=1.35} gives {m:0.45+3b=1.35}, so {m:3b=0.9} and {m:b=0.3}. Then {m:a=0.65-0.3=0.35}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1, 4 and {m:v}, with probabilities 0.5, 0.3 and 0.2 in that order. {m:E(X)=3.7}. Find {m:v}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:E(X)} as a sum with {m:v} in it.</li><li>{m:1*0.5+4*0.3+v*0.2=3.7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18.5">That solves {m:0.2v=3.7} and leaves out the other two terms of the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:0.5+1.2+0.2v=3.7} gives {m:0.2v=2}, so {m:v=10}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} takes the values 1, 2 and 3, with {m:P(X=1)=a}, {m:P(X=2)=b} and {m:P(X=3)=0.5}. {m:E(X)=2.2}. Which pair of equations gives {m:a} and {m:b}?</p>
+      <ul class="options">
+        <li data-correct>a + b = 0.5 and a + 2b = 0.7</li>
+        <li data-why="The probabilities add up to 1, but one of them is already 0.5, so a + b is 0.5. Also, the mean equation must include the term 3 x 0.5.">a + b = 1 and a + 2b = 2.2</li>
+        <li data-why="The first equation is right. The mean is 2.2 in total, and it includes 3&times;0.5 = 1.5 from the last value, so a + 2b = 0.7, not 2.2.">a + b = 0.5 and a + 2b = 2.2</li>
+      </ul>
+      <ol class="ladder"><li>The three probabilities add up to 1. One of them is 0.5.</li><li>{m:E(X)=a+2b+3*0.5}. Take the {m:1.5} to the other side.</li></ol>
+      <div class="solution"><p>{m:a+b+0.5=1} gives {m:a+b=0.5}. {m:a+2b+1.5=2.2} gives {m:a+2b=0.7}.</p></div>
+    </div>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">In a quiz, the points scored {m:Q} are 0 with probability 0.3, 2 with probability {m:a} and 5 with probability {m:b}. The mean score is 2.3. Find {m:a}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The probabilities add up to 1, so {m:a+b=0.7}.</li><li>The mean: {m:0*0.3+2a+5b=2.3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3">That is {m:b}. The question asks for {m:a}, the probability of scoring 2.</li>
+      </ul>
+      <div class="solution"><p>{m:a=0.7-b}, so {m:2(0.7-b)+5b=2.3} gives {m:1.4+3b=2.3}, so {m:b=0.3} and {m:a=0.4}. Check: {m:2*0.4+5*0.3=2.3}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Mode and median of a distribution [AQA]</h2>
+    <p class="muted">This lesson is for AQA. The other boards can skip it and go to Flip it.</p>
+    <p><b>An example first.</b> A game gives a score {m:X} of 1, 2 or 3 with probabilities 0.7, 0.2 and 0.1. In a long run, 70% of the scores are 1, so 1 is the score that turns up most often. Now line up a very large number of scores from smallest to largest. More than half of them are 1, so the one in the middle is a 1 as well. The mean is {m:1*0.7+2*0.2+3*0.1=1.4}, which is neither of these. The mode, the median and the mean answer three different questions about the same distribution.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:mode-of-a-distribution} is the value of {m:X} with the largest probability. There can be two or more modes, if they share the largest probability.</p>
+      <p>The {term:median-of-a-distribution} is the middle of the distribution. Add the probabilities from the smallest value upwards. The median is the first value where the running total goes above 0.5. If the running total is exactly 0.5 at a value, the median is halfway between that value and the next one.</p>
+      <ul class="tick">
+        <li>If the total reaches exactly 0.5 at a value, any number between that value and the next one has half the probability on each side. The usual choice is halfway between them. Check how your own specification and mark schemes treat this case.</li>
+        <li>The mode and the median are values {m:X} can take, except in the exactly-half case. The mean need not be.</li>
+        <li>The three can all differ. The mode says where the tallest bar is, the median where the probability is split in half, and the mean where the bars balance.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the mode and the median</h3>
+      <p>{m:X} takes the values 1 to 5 with probabilities 0.3, 0.25, 0.15, 0.2 and 0.1 in that order. Find the mode and the median.</p>
+      <ol class="steps"><li>The largest probability is 0.3, at {m:x=1}. The mode is 1.</li><li>Add from the smallest value: {m:P(X<=1)=0.3}, which is less than 0.5. Then {m:P(X<=2)=0.3+0.25=0.55}, which is above 0.5.</li><li>The total first goes above 0.5 at {m:x=2}, so the median is 2.</li></ol>
+      <p>The mean is {m:E(X)=0.3+0.5+0.45+0.8+0.5=2.55}. The mode is 1, the median is 2 and the mean is 2.55.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: exactly half, and two modes</h3>
+      <p>{m:X} takes the values 1 to 4 with probabilities 0.2, 0.3, 0.3 and 0.2 in that order. Find the mode and the median.</p>
+      <ol class="steps"><li>The largest probability, 0.3, belongs to both 2 and 3. There are two modes: 2 and 3.</li><li>{m:P(X<=1)=0.2}, and {m:P(X<=2)=0.2+0.3=0.5}, exactly half.</li><li>Half the probability is at 2 or below, and half is at 3 or above. The median is halfway between 2 and 3, which is 2.5.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} takes the values 0 to 4 with probabilities 0.1, 0.35, 0.15, 0.25 and 0.15 in that order. Find the mode and the median.</p>
+      <ol class="steps"><li>The largest probability is 0.35, so the mode is {m:x=}<span class="blank" data-answers="1">___</span>.</li><li>{m:P(X<=0)=0.1} and {m:P(X<=1)=0.1+0.35=}<span class="blank" data-answers="0.45">___</span>, still less than 0.5.</li><li>{m:P(X<=2)=0.45+0.15=}<span class="blank" data-answers="0.6">___</span>, which is above 0.5, so the median is {m:x=}<span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The mode is 1 (probability 0.35), {m:P(X<=1)=0.45} and {m:P(X<=2)=0.6}, so the median is 2.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mode and median</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} takes the values 10, 20, 30 and 40, with probabilities 0.2, 0.4, 0.15 and 0.25 in that order. What is the mode of {m:X}?</p>
+      <ul class="options">
+        <li data-correct>20</li>
+        <li data-why="40 has the second largest probability, 0.25. The mode has the largest probability.">40</li>
+        <li data-why="The mode is a value of X, not a probability. 0.4 is the largest probability, and the value that has it is 20.">0.4</li>
+      </ul>
+      <ol class="ladder"><li>The mode is the value with the largest probability.</li><li>Find the largest probability in the table, then read off its value of {m:x}.</li></ol>
+      <div class="solution"><p>The largest probability is 0.4, at {m:x=20}. The mode is 20.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} takes the values 1, 2, 3, 4 and 5, with probabilities 0.1, 0.15, 0.2, 0.3 and 0.25 in that order. What is the median of {m:X}?</p>
+      <ul class="options">
+        <li data-correct>x = 4</li>
+        <li data-why="3 is the middle of the five listed values. The median of a distribution depends on the probabilities: P(X &le; 3) is only 0.45, which is less than 0.5.">x = 3</li>
+        <li data-why="P(X &le; 4) already reaches 0.75, so 5 is too far. The median is the first value where the total goes above 0.5.">x = 5</li>
+      </ul>
+      <ol class="ladder"><li>Add the probabilities from the smallest value: 0.1, then 0.25, and so on.</li><li>Stop at the first total that is above 0.5.</li></ol>
+      <div class="solution"><p>{m:P(X<=1)=0.1}, {m:P(X<=2)=0.25}, {m:P(X<=3)=0.45} and {m:P(X<=4)=0.75}. The total first goes above 0.5 at {m:x=4}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:X} takes the values 2, 4, 6 and 8, with probabilities 0.3, 0.2, 0.3 and 0.2 in that order. Find the median of {m:X}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Add the probabilities from the smallest value, and watch for a total of exactly 0.5.</li><li>When the total is exactly 0.5 at one value, the median is halfway between that value and the next.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">{m:P(X<=4)=0.5} is exactly half, so the total has not gone above 0.5 at 4. When the total is exactly 0.5, the median is halfway between that value and the next, here 4 and 6.</li>
+        <li data-if="6">{m:P(X<=4)=0.5}, so half of the probability is already at 4 or below. The median is halfway between 4 and 6, not at 6.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=2)=0.3} and {m:P(X<=4)=0.5}, exactly half. So the median is halfway between 4 and 6: {m:frac(4+6, 2)=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} takes the values 0, 1 and 2, with probabilities 0.4, 0.4 and 0.2 in that order. How many modes does {m:X} have?</p>
+      <ul class="options">
+        <li data-correct>Two, 0 and 1, because they share the largest probability</li>
+        <li data-why="0 and 1 both have the largest probability, 0.4. Neither has more than the other, so both are modes.">One, because a distribution has only one mode</li>
+        <li data-why="The mode is the value with the largest probability, not the average of the values. The values 0 and 1 are both modes.">One, which is 0.5, halfway between 0 and 1</li>
+      </ul>
+      <ol class="ladder"><li>The mode is the value with the largest probability.</li><li>Does any value have more than 0.4?</li></ol>
+      <div class="solution"><p>The largest probability is 0.4, and it belongs to both 0 and 1. A distribution can have more than one mode.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the mean and variance back to the missing probabilities and the code</h2>
+    <p>So far you have been given a table or a code and found a mean and a variance. Now turn it round: you are given the mean and variance, and you find what is missing.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the probabilities to {m:E(X)} and {m:Var(X)}, and from {m:a} and {m:b} to {m:E(aX+b)} and {m:Var(aX+b)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:E(X)} and {m:Var(X)} to the missing probabilities: three facts, three unknowns. From {m:E(aX+b)} and {m:Var(aX+b)} to {m:a} and {m:b}.</p></div>
+    </div>
+    <p>A given variance is a fact about {m:E(X^2)}. Since {m:Var(X)=E(X^2)-(E(X))^2}, you can rewrite it as {m:E(X^2)=Var(X)+(E(X))^2}, and {m:E(X^2)} is a sum of {m:x^2} times probabilities, so it is one more equation in the unknown probabilities.</p>
+    <div class="worked">
+      <h3>Worked example: three unknown probabilities</h3>
+      <p>{m:X} takes the values 1, 2 and 3, with probabilities {m:p_1}, {m:p_2} and {m:p_3}. {m:E(X)=2.2} and {m:Var(X)=0.56}. Find the three probabilities.</p>
+      <ol class="steps"><li>The total: {m:p_1+p_2+p_3=1}.</li><li>The mean: {m:p_1+2p_2+3p_3=2.2}.</li><li>The variance gives {m:E(X^2)=0.56+2.2^2=5.4}, so {m:p_1+4p_2+9p_3=5.4}.</li><li>Take the first equation from the second: {m:p_2+2p_3=1.2}. Take it from the third: {m:3p_2+8p_3=4.4}.</li><li>Put {m:p_2=1.2-2p_3} into the last one: {m:3.6-6p_3+8p_3=4.4}, so {m:p_3=0.4}. Then {m:p_2=0.4} and {m:p_1=0.2}.</li></ol>
+      <p>Check: {m:0.2+0.8+1.2=2.2} and {m:0.2+1.6+3.6=5.4}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the code</h3>
+      <p>{m:E(X)=5} and {m:Var(X)=4}. {m:Y=aX+b}, where {m:a} is positive. {m:E(Y)=18} and {m:Var(Y)=36}. Find {m:a} and {m:b}.</p>
+      <ol class="steps"><li>The variance: {m:a^2*4=36}, so {m:a^2=9}. Both {m:a=3} and {m:a=-3} square to 9, and {m:a} is positive, so {m:a=3}.</li><li>The mean: {m:a*5+b=18}, so {m:15+b=18} and {m:b=3}.</li></ol>
+      <p>Use the variance first because it gives {m:a} on its own. The mean then gives {m:b}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:E(X)=10} and {m:Var(X)=4}. {m:Y=aX+b}, where {m:a} is positive. {m:E(Y)=34} and {m:Var(Y)=100}. Find {m:a} and {m:b}.</p>
+      <ol class="steps"><li>{m:a^2*4=100}, so {m:a^2=}<span class="blank" data-answers="25">___</span> and, since {m:a} is positive, {m:a=}<span class="blank" data-answers="5">___</span>.</li><li>{m:a*10+b=34}, so {m:b=}<span class="blank" data-answers="-16">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a^2=100/4=25}, so {m:a=5}. {m:5*10+b=34} gives {m:b=-16}. A code can have a negative {m:b}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.3" data-mode="value">
+      <p class="qtext">{m:X} takes the values 0, 1 and 2, with probabilities {m:a}, {m:b} and {m:c}. {m:E(X)=0.8} and {m:Var(X)=0.76}. Find {m:c}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X^2)=Var(X)+(E(X))^2}. Find it first.</li><li>The mean gives {m:b+2c=0.8}, and {m:E(X^2)} gives {m:b+4c} equal to that value.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.02">That puts the variance, 0.76, in place of {m:E(X^2)}. The variance is {m:E(X^2)-(E(X))^2}, so {m:E(X^2)=0.76+0.64=1.4}. A negative probability is a sign of the slip.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X^2)=0.76+0.8^2=1.4}, so {m:b+4c=1.4}. With {m:b+2c=0.8}, subtract: {m:2c=0.6} and {m:c=0.3}. Then {m:b=0.2} and {m:a=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">{m:E(X)=4} and {m:Var(X)=2.5}. {m:Y=aX+b}, where {m:a} is positive. {m:E(Y)=3} and {m:Var(Y)=10}. Find {m:b}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:a} from the variances first: {m:a^2*2.5=10}.</li><li>Then {m:a*4+b=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That is {m:3-4}, which leaves out the multiplication by {m:a}. The mean of {m:Y} is {m:a*4+b}, with {m:a=2}.</li>
+        <li data-if="-13">That uses {m:a=4}, which is {m:a^2}. Take the square root: {m:a=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:a^2=frac(10, 2.5)=4}, so {m:a=2}. {m:2*4+b=3} gives {m:b=-5}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">{m:E(X)=6} and {m:Var(X)=1.6}. {m:Y=aX+b}, where {m:a} is negative. {m:E(Y)=-1} and {m:Var(Y)=14.4}. Find {m:a}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:a^2*1.6=14.4}, so {m:a^2=9}.</li><li>Two numbers square to 9. The question says which one to take.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the positive square root. The question says {m:a} is negative, so take {m:-3}.</li>
+        <li data-if="9">That is {m:a^2}. Take the square root, and choose the negative one.</li>
+      </ul>
+      <div class="solution"><p>{m:a^2=frac(14.4, 1.6)=9}, so {m:a=3} or {m:a=-3}. {m:a} is negative, so {m:a=-3}. Check: {m:b=-1-(-3)*6=17}, and {m:-3*6+17=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">{m:X} takes the values 2, 3 and 5, with probabilities {m:a}, {m:b} and {m:c}. {m:E(X)=3} and {m:Var(X)=1.2}. Find {m:b}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X^2)=1.2+3^2=10.2}.</li><li>Write three equations: the total, {m:2a+3b+5c=3} and {m:4a+9b+25c=10.2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2">That is {m:c}. The question asks for {m:b}, the probability that {m:X=3}.</li>
+      </ul>
+      <div class="solution"><p>Take 2 times the total from the mean equation: {m:b+3c=1}. Take 4 times the total from the third: {m:5b+21c=6.2}. Put {m:b=1-3c} in: {m:5-15c+21c=6.2}, so {m:c=0.2} and {m:b=0.4}. Then {m:a=0.4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You are told {m:Var(Y)=147} and {m:Var(X)=3}, with {m:Y=aX+b}. A student finds {m:a^2=49} and stops. What must still be done?</p>
+      <ul class="options">
+        <li data-correct>Decide between a = 7 and a = -7, using what the question says about a</li>
+        <li data-why="The variance of Y is a squared times Var(X) whatever b is. Nothing about the variance gives b.">Use the variance equation again to find b</li>
+        <li data-why="a squared is 49, and a is 7 or -7. It is a, not a squared, that goes into the mean equation.">Put a = 9 into the mean equation</li>
+      </ul>
+      <ol class="ladder"><li>Which numbers square to 49?</li><li>How could a question tell you which one to use?</li></ol>
+      <div class="solution"><p>{m:a^2=49} has two solutions, 7 and {m:-7}. A question gives the sign of {m:a} (positive or negative), and then the mean equation gives {m:b}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Asha says:</b> {m:X} takes the values 1, 2 and 4 with probabilities 0.5, 0.3 and 0.2, so {m:E(X)=frac(1*0.5+2*0.3+4*0.2, 3)=0.63}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She divided by 3, the number of values. The probabilities already weight each value, so the sum is the mean</li>
+        <li data-why="Multiplying each value by its probability is right. The slip is the division at the end.">She should have added the values and the probabilities, not multiplied them</li>
+        <li data-why="The products are right: 0.5, 0.6 and 0.8. The slip comes after them.">The products 1&times;0.5, 2&times;0.3 and 4&times;0.2 are wrong</li>
+      </ul>
+      <ol class="ladder"><li>The probabilities add up to 1, so the sum of the products is already an average.</li><li>What did she do after adding the products?</li></ol>
+      <div class="solution"><p>{m:E(X)=0.5+0.6+0.8=1.9}. Dividing by 3 treats the values as data with equal weight, but the probabilities have done the weighting.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Bilal says:</b> {m:E(X)=2} and {m:E(X^2)=6.4}, so {m:Var(X)=6.4}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He did not take away {m:(E(X))^2}, which is 4, so the variance is 2.4</li>
+        <li data-why="E(X squared) is the mean of the squares, so it is not the variance. Squaring the mean and taking it away is the step he missed.">He should have taken away E(X), which is 2</li>
+        <li data-why="The variance is not the square root of anything here. It is E(X squared) minus the square of the mean.">He should have taken the square root of 6.4</li>
+      </ul>
+      <ol class="ladder"><li>{m:Var(X)=E(X^2)-"(something)"}. What is the something?</li><li>Square the mean.</li></ol>
+      <div class="solution"><p>{m:Var(X)=6.4-2^2=2.4}. The number 6.4 on its own is the mean of the squares.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chloe says:</b> {m:Var(X)=1.5}, so {m:Var(3X+2)=3*1.5+2=6.5}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The variance multiplies by {m:3^2=9}, and the {m:+2} makes no difference, so the answer is 13.5</li>
+        <li data-why="The 2 does not change the variance at all. The multiplier should be 9, not 3.">She should have multiplied by 3 and left out the 2</li>
+        <li data-why="Squaring 3 gives 9, and the +2 is not squared because it does not appear in the variance. 9 x 1.5 + 4 is not right either.">She should have squared both the 3 and the 2</li>
+      </ul>
+      <ol class="ladder"><li>{m:Var(aX+b)=a^2 Var(X)}.</li><li>What is {m:b} doing in this formula?</li></ol>
+      <div class="solution"><p>{m:Var(3X+2)=3^2*1.5=13.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dmitri says:</b> {m:X} is 1 or 5, each with probability 0.5. {m:E(X)=3}, so {m:E(1/X)=1/3}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:E(1/X)} is not {m:1/E(X)}. Put each value into {m:1/x} first: {m:1*0.5+0.2*0.5=0.6}</li>
+        <li data-why="The mean of X is 3, which is right. The slip is in treating 1/X as if it kept the mean.">The mean of X is not 3</li>
+        <li data-why="A function of X needs the same probabilities, and Dmitri has not changed them. The slip is where the function is applied.">He should have changed the probabilities to their reciprocals</li>
+      </ul>
+      <ol class="ladder"><li>Where must the function be applied: to the mean, or to each value?</li><li>The values of {m:1/X} are 1 and 0.2.</li></ol>
+      <div class="solution"><p>{m:E(1/X)=1*0.5+0.2*0.5=0.6}, not {m:frac(1, 3)=0.333"..."}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Elif says:</b> the standard deviation of {m:X} is 1.2, so {m:Var(2X)=2^2*1.2=4.8}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>1.2 is a standard deviation, not a variance. {m:Var(X)=1.44}, so {m:Var(2X)=4*1.44=5.76}</li>
+        <li data-why="The multiplier for the variance is a squared, which is 4. Elif has that right.">She should have multiplied by 2, not by 4</li>
+        <li data-why="The variance of 2X is not the standard deviation of X times anything. The slip is using the standard deviation in a variance formula.">She should have added 2 to the answer</li>
+      </ul>
+      <ol class="ladder"><li>The formula {m:Var(aX+b)=a^2 Var(X)} needs the variance of {m:X}.</li><li>Square the standard deviation to get it.</li></ol>
+      <div class="solution"><p>{m:Var(X)=1.2^2=1.44}, so {m:Var(2X)=2^2*1.44=5.76}. As a check, the standard deviation of {m:2X} is {m:2*1.2=2.4}, and {m:2.4^2=5.76}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="15/7" data-mode="exact">
+      <p class="qtext">{m:P(X=x)=k(6-x)} for {m:x=1, 2, 3, 4}. Find {m:E(X)}, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>The probabilities are {m:5k}, {m:4k}, {m:3k} and {m:2k}. They add up to 1: find {m:k}.</li><li>Then multiply each value of {m:x} by its probability and add.</li></ol>
+      <ul class="wrong">
+        <li data-if="30/14">Right value, but it can be simplified: divide the numerator and the denominator by 2.</li>
+        <li data-if="2.5">That is the average of the four values 1, 2, 3 and 4. Multiply each value by its probability instead.</li>
+        <li data-if="2.1429;2.143;2.14">That is right to a few decimal places, but the question asks for an exact fraction.</li>
+      </ul>
+      <div class="solution"><p>{m:14k=1}, so {m:k=frac(1, 14)}. {m:E(X)=frac(5+8+9+8, 14)=frac(30, 14)=frac(15, 7)}.</p></div>
+    </div>
+    <div class="q" data-answers="4.2" data-mode="value">
+      <p class="qtext">{m:X} takes the values 2, 4 and 5, with probabilities 0.3, 0.5 and 0.2 in that order. Find {m:E(2X-3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:E(X)}, then use {m:E(aX+b)=a E(X)+b}.</li><li>{m:E(X)=0.6+2+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.2">That leaves out the {m:-3}. The mean takes the whole code.</li>
+        <li data-if="3.6">That is {m:E(X)}. The question asks for {m:E(2X-3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=0.6+2+1=3.6}. {m:E(2X-3)=2*3.6-3=4.2}.</p></div>
+    </div>
+    <div class="q" data-answers="125" data-mode="value">
+      <p class="qtext">A fair spinner has four equal sectors, numbered 5, 15, 25 and 35. {m:S} is the number it shows. Find {m:Var(S)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The spinner is fair, so each number has probability {m:frac(1, 4)}.</li><li>{m:Var(S)=E(S^2)-(E(S))^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="525">That is {m:E(S^2)}. The variance is {m:E(S^2)} minus {m:(E(S))^2}.</li>
+        <li data-if="11.2;11.18">That is the standard deviation. The question asks for the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:E(S)=frac(5+15+25+35, 4)=20} and {m:E(S^2)=frac(25+225+625+1225, 4)=525}. {m:Var(S)=525-20^2=125}.</p></div>
+    </div>
+    <div class="q" data-answers="1.24" data-mode="value">
+      <p class="qtext">{m:Y} takes the values 2, 3, 4 and 5, with {m:P(Y=2)=0.3}, {m:P(Y=3)=0.2}, {m:P(Y=4)=0.3} and {m:P(Y=5)=k}. Find {m:Var(Y)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:k} first, then {m:E(Y)} and {m:E(Y^2)}.</li><li>{m:Var(Y)=E(Y^2)-(E(Y))^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12.8">That is {m:E(Y^2)}. Take away {m:(E(Y))^2}.</li>
+        <li data-if="1.11;1.1136">That is the standard deviation. The question asks for the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:k=1-0.8=0.2}. {m:E(Y)=0.6+0.6+1.2+1=3.4} and {m:E(Y^2)=1.2+1.8+4.8+5=12.8}. {m:Var(Y)=12.8-3.4^2=12.8-11.56=1.24}.</p></div>
+    </div>
+    <div class="q" data-answers="10.4" data-mode="value">
+      <p class="qtext">{m:Var(X)=2.6}. Find {m:Var(7-2X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Here {m:a=-2} and {m:b=7}.</li><li>{m:Var(aX+b)=a^2 Var(X)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.2">That is {m:2*2.6}. The variance multiplies by {m:a^2=4}, not by 2.</li>
+        <li data-if="17.4">That is {m:4*2.6+7}. The {m:+7} does not change the variance.</li>
+        <li data-if="-10.4">A variance cannot be negative. {m:(-2)^2=4} is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(7-2X)=(-2)^2*2.6=4*2.6=10.4}.</p></div>
+    </div>
+    <div class="q" data-answers="31/6" data-mode="exact">
+      <p class="qtext">A fair six-sided die is rolled, and the score is {m:D}. The prize is {m:(D-2)^2} pounds. Find the mean prize, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Each score has probability {m:frac(1, 6)}. Work out the prize for each score.</li><li>The prizes for 1 to 6 are 1, 0, 1, 4, 9 and 16.</li></ol>
+      <ul class="wrong">
+        <li data-if="9/4;2.25">That is {m:(E(D)-2)^2=1.5^2}. Work out the prize for each score first, then find the mean of the prizes.</li>
+        <li data-if="5.1667;5.167;5.17">That is right to a few decimal places, but the question asks for an exact fraction.</li>
+      </ul>
+      <div class="solution"><p>{m:E((D-2)^2)=frac(1+0+1+4+9+16, 6)=frac(31, 6)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:A} takes the values 4, 5 and 6 with probabilities 0.25, 0.5 and 0.25. {m:B} takes the values 2, 5 and 8 with the same probabilities. Both have mean 5. Which has the larger standard deviation?</p>
+      <ul class="options">
+        <li data-correct>B, because its values are further from the mean</li>
+        <li data-why="Both have the same probabilities and the same mean, so the spread depends on how far the values are from 5. A is closer.">A, because it has the same probabilities as B</li>
+        <li data-why="The distances from the mean are 1 for A and 3 for B, so the standard deviations are different.">They are the same, because the means are equal</li>
+      </ul>
+      <ol class="ladder"><li>The mean is the same, and so are the probabilities. What differs?</li><li>How far from 5 are the outer values of each?</li></ol>
+      <div class="solution"><p>For A the outer values are 1 from the mean, and for B they are 3 from it, with the same probabilities. {m:Var(A)=0.5} and {m:Var(B)=4.5}, so B has the larger standard deviation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>The discrete random variable {m:X} has the distribution below, where {m:a} and {m:b} are constants. {m:E(X)=2.9}.</p>
+    <div class="data-region" role="region" aria-label="Table: the distribution of X for question 1" tabindex="0"><table class="data-table"><caption>The distribution of {m:X}</caption><thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th></tr></thead><tbody><tr><td>1</td><td>0.1</td></tr><tr><td>2</td><td>{m:a}</td></tr><tr><td>3</td><td>{m:b}</td></tr><tr><td>4</td><td>0.3</td></tr></tbody></table></div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:a=0.2} and {m:b=0.4}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The probabilities add up to 1. That is one equation in {m:a} and {m:b}.</li><li>The mean is 2.9. That is a second equation.</li></ol>
+      <div class="solution">
+        <p>{m:0.1+a+b+0.3=1} gives {m:a+b=0.6}. {m:1*0.1+2a+3b+4*0.3=2.9} gives {m:2a+3b=1.6}. Then {m:2(0.6-b)+3b=1.6} gives {m:b=0.4}, and {m:a=0.2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:a+b=0.6} from the total of the probabilities</li><li><b>M1</b> for {m:0.1+2a+3b+1.2=2.9}, or {m:2a+3b=1.6}</li><li><b>A1</b> for solving to get {m:a=0.2} and {m:b=0.4}, with no errors seen</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.89" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:Var(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:a=0.2} and {m:b=0.4}. Find {m:E(X^2)}.</li><li>{m:Var(X)=E(X^2)-(E(X))^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.3">That is {m:E(X^2)}. Take away {m:(E(X))^2}.</li>
+        <li data-if="0.943;0.9434">That is the standard deviation. The question asks for the variance.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X^2)=0.1+0.8+3.6+4.8=9.3}. {m:Var(X)=9.3-2.9^2=9.3-8.41=0.89}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:E(X^2)=9.3}</li><li><b>M1</b> for {m:9.3-2.9^2}</li><li><b>A1</b> for 0.89</li></ul>
+      </div>
+    </div>
+    <p>The random variable {m:Y=8-3X}.</p>
+    <div class="q" data-answers="2.83" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the standard deviation of {m:Y}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(aX+b)=a^2 Var(X)}, with {m:a=-3}.</li><li>Take the square root of the variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.01">That is {m:Var(Y)}. The standard deviation is its square root.</li>
+        <li data-if="-2.83">A standard deviation cannot be negative. Use {m:abs(-3)=3}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(Y)=(-3)^2*0.89=8.01}, and {m:sqrt(8.01)=2.8301"..."}, which is 2.83.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(-3)^2*0.89=8.01}, or {m:3*sqrt(0.89)}</li><li><b>A1</b> for 2.83</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-0.7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find {m:E(Y)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(aX+b)=a E(X)+b}.</li><li>The mean of {m:X} is given at the start of the question.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7">The mean of {m:Y} is negative: {m:3*2.9=8.7} is more than 8, so {m:8-8.7} is below zero.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(Y)=8-3*2.9=8-8.7=-0.7}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:8-3*2.9}</li><li><b>A1</b> for {m:-0.7}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>Two fair four-sided dice, each numbered 1 to 4, are rolled. {m:L} is the larger of the two scores. When the scores are the same, {m:L} is that score. All 16 pairs of scores are equally likely.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that {m:P(L=2)=frac(3, 16)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>List the pairs of scores whose larger score is 2.</li><li>The pairs are (1, 2), (2, 1) and one more.</li></ol>
+      <div class="solution">
+        <p>The pairs with larger score 2 are (1, 2), (2, 1) and (2, 2): 3 of the 16 pairs. So {m:P(L=2)=frac(3, 16)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the three pairs (1, 2), (2, 1) and (2, 2)</li><li><b>A1</b> for {m:frac(3, 16)} from correct working</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="25/8" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:E(L)}, as a fraction. Type the number only.</p>
+      <ol class="ladder"><li>You need all four probabilities: {m:P(L=1)}, {m:P(L=2)}, {m:P(L=3)} and {m:P(L=4)}.</li><li>List the 16 pairs of scores, and count how many give each larger score.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/2">That is the mean of the four values 1, 2, 3 and 4, as if each were equally likely. Larger values are more likely: use the probabilities.</li>
+      </ul>
+      <div class="solution">
+        <p>The probabilities are {m:frac(1, 16)}, {m:frac(3, 16)}, {m:frac(5, 16)} and {m:frac(7, 16)}. {m:E(L)=frac(1+6+15+28, 16)=frac(50, 16)=frac(25, 8)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for finding {m:P(L=1)=frac(1, 16)}, {m:P(L=3)=frac(5, 16)} and {m:P(L=4)=frac(7, 16)}</li><li><b>M1</b> for {m:1*frac(1, 16)+2*frac(3, 16)+3*frac(5, 16)+4*frac(7, 16)}</li><li><b>A1</b> for {m:frac(25, 8)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.859" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:Var(L)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(L)=E(L^2)-(E(L))^2}.</li><li>{m:E(L^2)=frac(1*1+4*3+9*5+16*7, 16)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.6;10.625">That is {m:E(L^2)}. Take away {m:(E(L))^2}.</li>
+        <li data-if="0.927">That is the standard deviation. The question asks for the variance.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(L^2)=frac(1+12+45+112, 16)=frac(170, 16)=10.625}. {m:Var(L)=10.625-(frac(25, 8))^2=10.625-9.765625=0.859375}, which is 0.859.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:E(L^2)=10.625} and {m:10.625-(frac(25, 8))^2}</li><li><b>A1</b> for 0.859</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (6 marks)</h3>
+    <p>A sensor gives a reading {m:U} with mean 15.4 and variance 6.25. The reading is converted to a calibrated value {m:W=25U-180}.</p>
+    <div class="q" data-answers="205" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:E(W)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(aU+b)=a E(U)+b}.</li><li>Multiply the mean by 25, then take away 180.</li></ol>
+      <ul class="wrong">
+        <li data-if="385">That is {m:25*15.4}, which leaves out the subtraction of 180. The mean takes the whole formula.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(W)=25*15.4-180=385-180=205}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:25*15.4-180}</li><li><b>A1</b> for 205</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="62.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the standard deviation of {m:W}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard deviation of {m:U} is the square root of its variance.</li><li>Multiply it by {m:abs(25)}. Think about what the 180 does.</li></ol>
+      <ul class="wrong">
+        <li data-if="3906.25">That is {m:Var(W)=25^2*6.25}. The question asks for the standard deviation, the square root of the variance.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(W)=25^2*6.25=3906.25}, and {m:sqrt(3906.25)=62.5}. Or: {m:25*sqrt(6.25)=25*2.5=62.5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:25^2*6.25}, or {m:25*sqrt(6.25)}</li><li><b>A1</b> for 62.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The 180 in the formula changes to 200. State what happens to the standard deviation of {m:W}, and explain why. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What does the constant do to each calibrated value?</li><li>Look at the formula for {m:Var(aU+b)}.</li></ol>
+      <div class="solution">
+        <p>It does not change. Every calibrated value goes down by the same 20, and so does the mean, so no distance from the mean changes.</p>
+        <ul class="markscheme"><li><b>B1</b> for &ldquo;it does not change&rdquo;</li><li><b>B1</b> for a reason: the constant moves every value and the mean by the same amount, or {m:Var(aU+b)} does not depend on {m:b}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (4 marks)</h3>
+    <p>A bag holds counters. The number {m:N} on a counter drawn at random is 1 with probability 0.4, 2 with probability 0.3, 3 with probability 0.2 and 5 with probability 0.1. A player pays &pound;5 to draw one counter, and wins {m:N^2} pounds.</p>
+    <div class="q" data-answers="5.9" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the mean prize, in pounds. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The prize is {m:N^2} pounds, a function of {m:N}.</li><li>{m:E(N^2)=1*0.4+4*0.3+9*0.2+25*0.1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.41">That is {m:(E(N))^2}, with {m:E(N)=2.1}. Square each value of {m:N} first, then find the mean.</li>
+      </ul>
+      <div class="solution">
+        <p>The prizes are 1, 4, 9 and 25 pounds. {m:E(N^2)=0.4+1.2+1.8+2.5=5.9}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the prizes 1, 4, 9 and 25</li><li><b>M1</b> for multiplying each prize by its probability and adding</li><li><b>A1</b> for 5.9</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.9" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Find the player&rsquo;s mean profit in pounds on one play. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Profit is the prize minus what the player paid.</li><li>Use your answer to part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.9">That is the organiser&rsquo;s mean profit. The question asks for the player&rsquo;s: the mean prize, 5.9, minus the 5 paid.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:5.9-5=0.9} pounds.</p>
+        <ul class="markscheme"><li><b>B1</b> for 0.9</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the mean is values times probabilities.</b> In {m:N} trials, the value {m:x_i} comes up about {m:N p_i} times. The total of all the results is about {m:sum(i=1, n) x_i N p_i}, and dividing by {m:N} gives {m:sum(i=1, n) x_i p_i}. The longer the run, the closer the proportions get to the probabilities.</li>
+      <li><b>Why the two variance formulae agree.</b> Expand the square: {m:(x-mu)^2=x^2-2 mu x+mu^2}. Take the mean of each term: {m:E(X^2)-2 mu E(X)+mu^2}. Since {m:E(X)=mu}, this is {m:E(X^2)-2 mu^2+mu^2=E(X^2)-mu^2}.</li>
+      <li><b>Why {m:E(g(X))} uses the same probabilities.</b> Whenever {m:X} takes the value {m:x_i}, {m:g(X)} takes the value {m:g(x_i)}. The two happen together, so they have the same probability.</li>
+      <li><b>Why {m:E(aX+b)=a E(X)+b}.</b> {m:sum(i=1, n) (a x_i+b) p_i=a sum(i=1, n) x_i p_i+b sum(i=1, n) p_i}, and the probabilities add up to 1, so the last sum is {m:b*1=b}.</li>
+      <li><b>Why {m:Var(aX+b)=a^2 Var(X)}.</b> The new mean is {m:a mu+b}. A new value minus the new mean is {m:(a x+b)-(a mu+b)=a(x-mu)}, so the {m:b} cancels and every distance is multiplied by {m:a}. Squaring gives {m:a^2(x-mu)^2}, and the mean of that is {m:a^2 Var(X)}.</li>
+      <li><b>Why the median is the first total above 0.5.</b> At that value more than half the probability lies at or below it, and before it half or less did. If a total is exactly 0.5, half the probability lies on each side of the gap between that value and the next, so the median is halfway across the gap.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Giving {m:E(X^2)} as the variance. Take away {m:(E(X))^2}.</li>
+      <li>Writing {m:Var(aX+b)=a Var(X)+b}. The multiplier is {m:a^2}, and {m:b} does not appear.</li>
+      <li>Leaving {m:b} in the variance, or forgetting to square {m:a}, or writing a negative variance when {m:a} is negative.</li>
+      <li>Dividing the sum of {m:x} times {m:p} by the number of values, as if it were data. The probabilities already do the averaging.</li>
+      <li>Averaging the listed values of {m:X}, ignoring the probabilities.</li>
+      <li>Giving the standard deviation when the question asks for the variance, or the other way round.</li>
+      <li>Writing {m:E(1/X)=1/E(X)} or {m:E(X^2)=(E(X))^2}. A function of {m:X} goes inside the sum, value by value.</li>
+      <li>Forgetting that two unknown probabilities need two equations: the total and the mean.</li>
+      <li>Taking {m:a=9} when {m:a^2=9}: there are two square roots, and the question says which to use.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Many first-year probability modules begin with expectation and the way it behaves when you add or scale variables. In economics and finance, expected value and spread are used to compare choices with different risks. Actuarial science uses expected claims to price insurance, and computer science uses the expected running time of an algorithm. The same ideas often appear again with continuous variables.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="expectation-variance">
+      <li><label><input type="checkbox"> find the mean of a random variable from a table, and say what it means as a long-run average</label></li>
+      <li><label><input type="checkbox"> find {m:E(X^2)}, then the variance and the standard deviation</label></li>
+      <li><label><input type="checkbox"> find {m:E(g(X))} by putting each value into {m:g}</label></li>
+      <li><label><input type="checkbox"> use {m:E(aX+b)=a E(X)+b} and {m:Var(aX+b)=a^2 Var(X)}</label></li>
+      <li><label><input type="checkbox"> find unknown probabilities, or an unknown value, from a given mean or variance</label></li>
+      <li><label><input type="checkbox"> find {m:a} and {m:b} from the mean and variance of {m:aX+b}</label></li>
+      <li><label><input type="checkbox"> AQA: find the mode and the median of a distribution</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

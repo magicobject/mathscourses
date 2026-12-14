@@ -1,0 +1,1109 @@
+<main class="book strand-fs-discrete" data-calc="scientific" data-book-page="topic" data-topic="poisson">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Discrete random variables &middot; Part 1</span>
+      <h1>The Poisson distribution</h1>
+      <p class="lead">Calls reach a helpline. Flaws appear in a roll of cloth. Atoms in a sample decay. In each, events happen one at a time, at random, at a steady average rate, and you want the chance of a given number of them in a given time or length. The Poisson distribution is the model for that. This page shows when it fits, how to find probabilities with its formula and with your calculator, why its mean and its variance are the same number, how to change the length of the interval, and how to add counts from two sources. Edexcel students also meet it as an approximation to a binomial distribution with a large number of trials.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the topics that come later in this course: testing a claim about a rate, testing whether counts fit a Poisson model, the exponential distribution (the waiting time between Poisson events) and the sample mean of Poisson counts.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The Poisson distribution</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:X} is a count of events. {m:x} is a value it can take, and {m:P(X=x)} is the probability that the count is exactly {m:x}. {m:lambda} (the Greek letter lambda) is the mean number of events in the interval you are looking at. {m:x!}, said &ldquo;x factorial&rdquo;, is explained in lesson 2.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="1.6" data-mode="value">
+      <p class="qtext">{m:X} takes the values 0, 1, 2 and 3, with probabilities 0.1, 0.4, 0.3 and 0.2 in that order. Find {m:E(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X)} is the sum of each value times its probability.</li><li>Work out {m:0*0.1+1*0.4+2*0.3+3*0.2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the mean of the four values 0, 1, 2 and 3, as if each were equally likely. Weight each value by its probability.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=0*0.1+1*0.4+2*0.3+3*0.2=0+0.4+0.6+0.6=1.6}.</p></div>
+    </div>
+    <div class="q" data-answers="0.3115" data-mode="value">
+      <p class="qtext">A spinner lands on red with probability 0.25, independently on each spin. {m:X} is the number of reds in 8 spins, so {m:X sim B(8, 0.25)}. Find {m:P(X=2)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X=r)=nCr(n, r) p^r (1-p)^(n-r)}.</li><li>Here {m:n=8}, {m:r=2}, and {m:nCr(8, 2)=28}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0111">That leaves out {m:nCr(8, 2)=28}, the number of ways to choose which 2 spins are red.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=2)=28*0.25^2*0.75^6=0.3115}.</p></div>
+    </div>
+    <div class="q" data-answers="0.2231" data-mode="value">
+      <p class="qtext">Use your calculator to find {m:e^(-1.5)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Use the {m:e^x} key, and type the power with its minus sign.</li><li>{m:e^(-1.5)} is {m:frac(1, e^1.5)}, so it is less than 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.4817">That is {m:e^1.5}. The power is negative, so the answer is less than 1.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(-1.5)=0.223130}, which is 0.2231.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.6723" data-mode="value">
+      <p class="qtext">A box holds 5 bulbs, and each is faulty with probability 0.2, independently. {m:X} is the number of faulty bulbs, so {m:X sim B(5, 0.2)}. Find {m:P(X>=1)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;At least one&rdquo; is everything except &ldquo;none&rdquo;.</li><li>{m:P(X>=1)=1-P(X=0)}, and {m:P(X=0)=0.8^5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4096">That is {m:P(X=1)}, exactly one faulty bulb. &ldquo;At least one&rdquo; includes 2, 3, 4 and 5 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=1)=1-0.8^5=1-0.32768=0.6723}.</p></div>
+    </div>
+    <div class="q" data-answers="1.946" data-mode="value">
+      <p class="qtext">Solve {m:e^t=7}. Give {m:t} to 3 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The natural logarithm {m:ln} undoes {m:e^t}.</li><li>Take {m:ln} of both sides: {m:t=ln 7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.845">That is {m:log 7}, to base 10. The natural logarithm {m:ln}, to base {m:e}, is the one that undoes {m:e^t}.</li>
+      </ul>
+      <div class="solution"><p>{m:t=ln 7=1.945910}, which is 1.946.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:Var(X)=3}. What is {m:Var(2X)}?</p>
+      <ul class="options">
+        <li data-correct>12</li>
+        <li data-why="Variance is measured in squared units, so multiplying X by 2 multiplies the variance by 2&sup2; = 4, not by 2.">6</li>
+        <li data-why="Adding 2 to the variance is not the rule. Var(aX) = a&sup2; Var(X).">5</li>
+      </ul>
+      <ol class="ladder"><li>{m:Var(aX)=a^2 Var(X)}.</li><li>Here {m:a=2}.</li></ol>
+      <div class="solution"><p>{m:Var(2X)=2^2*3=12}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Counting events that happen at a steady rate</h2>
+    <p><b>An example first.</b> The help desk of a company receives emails at an average rate of 3 an hour. The picture shows 3 hours of the morning, with a diamond for each email.</p>
+    <figure class="figure-lg">{fig:poisson-events}<figcaption>Nine emails over three hours. They arrive one at a time, at no fixed gaps: some are close together and some far apart.</figcaption></figure>
+    <p>Notice four things. The emails arrive <em>one at a time</em>: two never arrive at the same instant. They arrive <em>at random</em>: you cannot predict the next one from the gaps so far. One email does not make the next more likely or less likely: they are <em>independent</em>. And the average rate, 3 an hour, is the same all morning.</p>
+    <p>When all four are true, the number of emails in one hour is a random variable with a {term:poisson-distribution|Poisson distribution}. Its only number is the mean, 3, and it is written {m:X sim "Po"(3)}. The quotation marks show that Po is a name, not letters multiplied together.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a count {m:X} of events in a fixed interval of time or space follows a Poisson distribution {m:X sim "Po"(lambda)} when</p>
+      <ul class="tick">
+        <li>the events happen <b>singly</b>, one at a time;</li>
+        <li>they happen <b>at random</b>;</li>
+        <li>they are <b>independent</b>: one event does not change the chance of another;</li>
+        <li>they happen at a <b>constant average rate</b>.</li>
+      </ul>
+      <p>{m:lambda} is the mean number of events in the interval. It is the {term:rate|rate} times the length of the interval. {m:X} takes the whole numbers 0, 1, 2, 3, &hellip; with no largest value.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: does a Poisson model fit?</h3>
+      <p>For each count, say whether a Poisson distribution is a sensible model, and why.</p>
+      <p>(a) The number of phone calls to an emergency line in one minute, during an ordinary afternoon.<br>(b) The number of heads when a coin is tossed 10 times.<br>(c) The number of trains that leave a station in an hour, on a timetable.</p>
+      <ol class="steps"><li>(a) Calls come one at a time, at random, from callers who do not know each other, at roughly the same average rate through the afternoon. Yes: Poisson fits.</li><li>(b) There are exactly 10 tosses, so the count cannot be more than 10. A Poisson variable has no largest value. This is a binomial count, {m:X sim B(10, 0.5)}.</li><li>(c) Trains leave at set times, not at random, so you can predict each one: the events are not random. No.</li></ol>
+      <p>The test is always the same: go through singly, at random, independent, constant rate.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: writing the model</h3>
+      <p>A radioactive sample gives off particles at random, at an average rate of 12 a minute. Write down the distribution of {m:X}, the number of particles in one minute, and say which values {m:X} can take.</p>
+      <ol class="steps"><li>The events are particles, one at a time, at random and independent. The interval is one minute, and the mean number in it is 12.</li><li>So {m:X sim "Po"(12)}.</li><li>{m:X} can be 0, 1, 2, 3, &hellip; Any whole number is possible, though numbers far above 12 have very small probabilities.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A seismometer logged 78 small tremors in 52 days. Tremors happen singly, at random, independently and at a constant rate. A second seismometer, in another place, logged 45 tremors in 36 days, in the same way. Find the mean number of tremors in one day at each place.</p>
+      <ol class="steps"><li>First place: the mean per day is {m:frac(78, 52)=}<span class="blank" data-answers="1.5">___</span>.</li><li>Second place: the mean per day is {m:frac(45, 36)=}<span class="blank" data-answers="1.25">___</span>.</li><li>So the number of tremors in one day is {m:"Po"(1.5)} at the first place and {m:"Po"(1.25)} at the second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(78, 52)=1.5} and {m:frac(45, 36)=1.25}. The mean number in one day is the total divided by the number of days.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: events at a steady rate</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these counts is best modelled by a Poisson distribution?</p>
+      <ul class="options">
+        <li data-correct>The number of customers who arrive at a shop in a quiet hour, arriving at random</li>
+        <li data-why="There are exactly 20 rolls, so the count has a largest value, 20. This is binomial.">The number of sixes when a dice is rolled 20 times</li>
+        <li data-why="There are exactly 28 students, so the count cannot be more than 28. This is binomial.">The number of students in a class of 28 who are left-handed</li>
+      </ul>
+      <ol class="ladder"><li>Does the count have a largest possible value?</li><li>Do the events happen one at a time, at random, at a steady rate?</li></ol>
+      <div class="solution"><p>Customers arriving at random in a quiet hour fit all four conditions. The other two counts are numbers of successes in a fixed number of trials, which are binomial.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cars join a motorway at a slip road. The average rate is far higher between 8 am and 9 am than between 7 am and 8 am. A student models the number of cars in one hour from 7 am to 9 am as Poisson. Which condition fails?</p>
+      <ul class="options">
+        <li data-correct>The rate is not constant</li>
+        <li data-why="Cars do arrive one at a time here. The rate changing is the problem.">The cars do not arrive singly</li>
+        <li data-why="A Poisson count has no largest value, and neither does this one. The rate changing is the problem.">The count has a largest value</li>
+      </ul>
+      <ol class="ladder"><li>Which of the four conditions is about the rate?</li><li>Compare the two hours.</li></ol>
+      <div class="solution"><p>A Poisson model needs one constant average rate. This rate is higher in the second hour, so the condition &ldquo;constant average rate&rdquo; fails.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A door sensor in a shop counts 15 customers in 6 hours on average, arriving at random. {m:X} is the number of customers in one hour. Which is the distribution of {m:X}?</p>
+      <ul class="options">
+        <li data-correct>{m:X sim "Po"(2.5)}</li>
+        <li data-why="15 is the mean for 6 hours. The mean for 1 hour is a sixth of it.">{m:X sim "Po"(15)}</li>
+        <li data-why="6 is the number of hours, not the mean number of customers in an hour.">{m:X sim "Po"(6)}</li>
+      </ul>
+      <ol class="ladder"><li>The mean for one hour is the total divided by the number of hours.</li><li>{m:15/6}.</li></ol>
+      <div class="solution"><p>The mean number in one hour is {m:frac(15, 6)=2.5}, so {m:X sim "Po"(2.5)}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A rescue service receives 252 calls in 42 days. The calls come singly, at random, independently and at a constant rate. {m:X} is the number of calls in one day, and {m:X sim "Po"(lambda)}. Find {m:lambda}. Type the number only.</p>
+      <ol class="ladder"><li>{m:lambda} is the mean number of calls in one day.</li><li>Divide the total number of calls by the number of days.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1667">That divides the days by the calls: 0.1667 days per call. The mean per day is the calls divided by the days.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=frac(252, 42)=6}, so {m:X sim "Po"(6)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "Po"(3)}. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>{m:X} can be any whole number from 0 upwards, and has no largest value, though large values are very unlikely</li>
+        <li data-why="The mean is an average, not a ceiling. Counts above 3 do happen: they are less likely.">{m:X} can be at most 3, because the mean is 3</li>
+        <li data-why="A count of events is a whole number. X cannot be 2.5.">{m:X} can be any number, such as 2.5</li>
+      </ul>
+      <ol class="ladder"><li>{m:X} counts events, so what kind of number is it?</li><li>Is the mean a limit on how large {m:X} can be?</li></ol>
+      <div class="solution"><p>{m:X} counts events, so it is a whole number. The mean 3 is where the distribution is centred, not its largest value: {m:X} can be 0, 1, 2, 3, 4, 5, &hellip; with no end.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The Poisson formula</h2>
+    <p><b>An example first.</b> Let {m:X sim "Po"(2)}. The probabilities come from the number {m:e^(-2)=0.1353}, multiplied by a power of 2 and divided by a whole number:</p>
+    <ul class="tick">
+      <li>{m:P(X=0)=e^(-2)=0.1353}.</li>
+      <li>{m:P(X=1)=e^(-2)*2=0.2707}.</li>
+      <li>{m:P(X=2)=e^(-2)*frac(2^2, 2)=0.2707}.</li>
+      <li>{m:P(X=3)=e^(-2)*frac(2^3, 6)=0.1804}.</li>
+    </ul>
+    <p>The pattern: {m:P(X=x)} is {m:e^(-2)} times {m:2^x}, divided by {m:x} multiplied by every whole number below it, down to 1. That product is written {m:x!}, said &ldquo;x factorial&rdquo;. For example {m:3! =3*2*1=6}. By agreement {m:0! =1}, which makes the formula give {m:P(X=0)=e^(-2)}: with no events, there is nothing to divide by.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim "Po"(lambda)}, then for {m:x=0, 1, 2, 3}, and so on upwards</p>
+      <p>{m:P(X=x)=frac(e^(-lambda) lambda^x, x!)}.</p>
+      <ul class="tick">
+        <li>Use your calculator&rsquo;s Poisson probability function, or the formula. They give the same value.</li>
+        <li>Keep the full value of {m:e^(-lambda)} in your calculator. Rounding {m:e^(-lambda)} early changes the answer.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: calls to a helpline</h3>
+      <p>A helpline receives calls at random, at an average rate of 4 every 10 minutes. {m:X} is the number of calls in a 10-minute spell. Find {m:P(X=3)} and {m:P(X=0)}.</p>
+      <ol class="steps"><li>{m:X sim "Po"(4)}, because the mean number in 10 minutes is 4.</li><li>{m:P(X=3)=frac(e^(-4)*4^3, 3!)=frac(0.018316*64, 6)=0.19537}, which is 0.1954.</li><li>{m:P(X=0)=frac(e^(-4)*4^0, 0!)=e^(-4)=0.01832}, which is 0.0183.</li></ol>
+      <p>So there is about a 19.5% chance of exactly 3 calls, and about a 1.8% chance of none.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: at least one</h3>
+      <p>Flaws appear in a pane of glass at random, with mean 1.5 flaws a pane. {m:X} is the number of flaws in a pane. Find the probability that a pane has at least one flaw.</p>
+      <ol class="steps"><li>{m:X sim "Po"(1.5)}. &ldquo;At least one&rdquo; is {m:X>=1}: every value except 0.</li><li>{m:P(X>=1)=1-P(X=0)=1-e^(-1.5)=1-0.22313=0.77687}.</li></ol>
+      <p>So {m:P(X>=1)=0.7769} to 4 decimal places. Do not work out {m:P(X=1)}: that is exactly one flaw.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The number of typing mistakes on a page of a report is modelled by {m:X sim "Po"(1.8)}. Find the probability that a page has exactly 2 mistakes.</p>
+      <ol class="steps"><li>{m:e^(-1.8)=}<span class="blank" data-answers="0.1653">___</span> to 4 decimal places.</li><li>{m:frac(1.8^2, 2!)=}<span class="blank" data-answers="1.62">___</span>.</li><li>{m:P(X=2)=}<span class="blank" data-answers="0.2678">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:e^(-1.8)=0.165299}, {m:frac(3.24, 2)=1.62}, and {m:P(X=2)=0.165299*1.62=0.26778}, which is 0.2678.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the Poisson formula</h2>
+    <div class="q" data-answers="0.1850" data-mode="value">
+      <p class="qtext">The number of customers who enter a shop in a minute is {m:X sim "Po"(3.5)}. Find {m:P(X=2)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X=x)=frac(e^(-lambda) lambda^x, x!)}, with {m:lambda=3.5} and {m:x=2}.</li><li>{m:2! =2*1=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3699">That leaves out the division by {m:2!}. Divide {m:e^(-3.5)*3.5^2} by 2.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=2)=frac(e^(-3.5)*3.5^2, 2)=frac(0.030197*12.25, 2)=0.18496}, which is 0.1850.</p></div>
+    </div>
+    <div class="q" data-answers="0.4966" data-mode="value">
+      <p class="qtext">Cars pass a speed camera at random, with mean 0.7 a minute. Find the probability that no car passes in a minute, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:X sim "Po"(0.7)}, and you want {m:P(X=0)}.</li><li>{m:0.7^0=1} and {m:0! =1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:0.7^0 / 0!}, with the factor {m:e^(-0.7)} left out.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=0)=frac(e^(-0.7)*0.7^0, 0!)=e^(-0.7)=0.49659}, which is 0.4966.</p></div>
+    </div>
+    <div class="q" data-answers="0.1339" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(6)}. Find {m:P(X=4)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:4! =4*3*2*1=24}.</li><li>{m:P(X=4)=frac(e^(-6)*6^4, 24)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8031">That divides by 4. The formula divides by {m:4! =24}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=4)=frac(e^(-6)*6^4, 24)=frac(0.0024788*1296, 24)=0.13385}, which is 0.1339.</p></div>
+    </div>
+    <div class="q" data-answers="0.9093" data-mode="value">
+      <p class="qtext">Flaws occur in a long roll of ribbon at random, with mean 2.4 per roll. Find the probability that a roll has at least one flaw, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;At least one&rdquo; means {m:X>=1}. Use the complement.</li><li>{m:P(X>=1)=1-P(X=0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0907">That is {m:P(X=0)}, no flaws. Take it away from 1.</li>
+        <li data-if="0.2177">That is {m:P(X=1)}, exactly one flaw. &ldquo;At least one&rdquo; includes 2, 3, &hellip; as well.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=1)=1-e^(-2.4)=1-0.09072=0.90928}, which is 0.9093.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "Po"(5)}. Which expression gives {m:P(X=3)}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(e^(-5)*5^3, 3!)}</li>
+        <li data-why="The denominator is 3! = 3 &times; 2 &times; 1 = 6, not 3.">{m:frac(e^(-5)*5^3, 3)}</li>
+        <li data-why="This swaps &lambda; and x. Here &lambda; = 5 goes in e to the power minus &lambda; and in the power.">{m:frac(e^(-3)*3^5, 5!)}</li>
+      </ul>
+      <ol class="ladder"><li>Which number is {m:lambda}, and which is {m:x}?</li><li>The denominator is {m:x!}.</li></ol>
+      <div class="solution"><p>With {m:lambda=5} and {m:x=3}, {m:P(X=3)=frac(e^(-5)*5^3, 3!)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Cumulative probabilities with your calculator</h2>
+    <p><b>An example first.</b> Let {m:X sim "Po"(2)}. The probability that {m:X} is at most 2 means 0, 1 or 2. These cannot happen together, so add: {m:P(X<=2)=P(X=0)+P(X=1)+P(X=2)=0.1353+0.2707+0.2707=0.6767}. The full values give 0.67668.</p>
+    <p>For {m:P(X<=10)} you would add eleven terms. Your calculator does this in one step with its <em>Poisson cumulative</em> function (often called Poisson CD): you give it the mean {m:lambda} and the largest value {m:x}, and it returns {m:P(X<=x)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the calculator gives {m:P(X<=x)}. Because {m:X} takes whole numbers only, every other probability is rewritten in terms of it:</p>
+      <ul class="tick">
+        <li>at most {m:k}: {m:P(X<=k)}, read directly;</li>
+        <li>fewer than {m:k}: {m:P(X<k)=P(X<=k-1)}, because the largest whole number below {m:k} is {m:k-1};</li>
+        <li>at least {m:k}: {m:P(X>=k)=1-P(X<=k-1)};</li>
+        <li>more than {m:k}: {m:P(X>k)=1-P(X<=k)};</li>
+        <li>from {m:a} to {m:b} inclusive: {m:P(a<=X<=b)=P(X<=b)-P(X<=a-1)}.</li>
+      </ul>
+      <p>Say the words aloud and list the values to be sure. &ldquo;Fewer than 4&rdquo; is 0, 1, 2 and 3.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: at most and at least</h3>
+      <p>Customers enter a small shop at random, with mean 3.2 a minute. {m:X} is the number entering in a minute, so {m:X sim "Po"(3.2)}. Find the probability that at most 4 enter, and the probability that at least 5 enter.</p>
+      <figure class="figure-lg">{fig:poisson-cumulative}<figcaption>The bars for 0, 1, 2, 3 and 4 are hatched. Together they are {m:P(X<=4)}. The hatched bars are the ones the calculator adds up for you.</figcaption></figure>
+      <ol class="steps"><li>At most 4: the calculator gives {m:P(X<=4)=0.78061}, which is 0.7806.</li><li>At least 5 is every value except 0 to 4, so {m:P(X>=5)=1-P(X<=4)=1-0.78061=0.21939}, which is 0.2194.</li></ol>
+      <p>A common slip is {m:1-P(X<=5)}: that leaves out 5 itself, and it is {m:P(X>=6)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: fewer than, and between</h3>
+      <p>A bakery receives phone orders at random, with mean 6.4 an hour, so {m:X sim "Po"(6.4)} is the number of orders in an hour. Find the probability of fewer than 4 orders, and the probability of between 5 and 8 orders inclusive.</p>
+      <ol class="steps"><li>Fewer than 4 is 0, 1, 2 or 3: {m:P(X<4)=P(X<=3)=0.11892}, which is 0.1189.</li><li>From 5 to 8 inclusive: take the values up to 8, and remove the values up to 4. {m:P(5<=X<=8)=P(X<=8)-P(X<=4)=0.80331-0.23507=0.56824}.</li></ol>
+      <p>So {m:P(5<=X<=8)=0.5682}. The value taken away is {m:P(X<=4)}, not {m:P(X<=5)}, because 5 is to stay in.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Vehicles pass a counting point at random, with mean 4.5 a minute. Find the probability that at least 3 pass in a minute.</p>
+      <ol class="steps"><li>At least 3 is every value except 0 up to some largest value {m:k}, so {m:P(X>=3)=1-P(X<=k)}, with {m:k=}<span class="blank" data-answers="2">___</span>.</li><li>The calculator gives {m:P(X<=2)=}<span class="blank" data-answers="0.1736">___</span> to 4 decimal places.</li><li>So {m:P(X>=3)=}<span class="blank" data-answers="0.8264">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>At least 3 is every value except 0, 1 and 2. {m:P(X<=2)=0.17358}, so {m:P(X>=3)=1-0.17358=0.82642}, which is 0.8264.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: cumulative probabilities</h2>
+    <div class="q" data-answers="0.2650" data-mode="value">
+      <p class="qtext">The number of emails a person receives in an hour is {m:X sim "Po"(5)}. Find the probability of at most 3 emails, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;At most 3&rdquo; is {m:P(X<=3)}, which the calculator gives directly.</li><li>Use the Poisson cumulative function with {m:lambda=5} and {m:x=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4405">That is {m:P(X<=4)}. &ldquo;At most 3&rdquo; stops at 3.</li>
+        <li data-if="0.1404">That is {m:P(X=3)}, exactly 3. &ldquo;At most 3&rdquo; includes 0, 1, 2 and 3.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=3)=0.26503}, which is 0.2650.</p></div>
+    </div>
+    <div class="q" data-answers="0.1626" data-mode="value">
+      <p class="qtext">The number of letters in a postbox collection is {m:X sim "Po"(4.6)}. Find the probability of fewer than 3 letters, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Fewer than 3 means 0, 1 or 2.</li><li>{m:P(X<3)=P(X<=2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3257">That is {m:P(X<=3)}, which includes 3. &ldquo;Fewer than 3&rdquo; does not.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<3)=P(X<=2)=0.16264}, which is 0.1626.</p></div>
+    </div>
+    <div class="q" data-answers="0.8270" data-mode="value">
+      <p class="qtext">A call centre receives {m:X sim "Po"(7)} complaints in a morning. Find the probability of at least 5 complaints, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>At least 5 is every value except 0 to 4.</li><li>{m:P(X>=5)=1-P(X<=4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6993">That is {m:1-P(X<=5)}, which is {m:P(X>=6)}. It leaves out 5 itself.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=5)=1-P(X<=4)=1-0.17299=0.82701}, which is 0.8270.</p></div>
+    </div>
+    <div class="q" data-answers="0.6512" data-mode="value">
+      <p class="qtext">A pond is visited by {m:X sim "Po"(4)} herons in a day. Find the probability that between 3 and 6 herons visit, inclusive, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The values are 3, 4, 5 and 6.</li><li>{m:P(3<=X<=6)=P(X<=6)-P(X<=2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4559">That takes away {m:P(X<=3)}, which removes the value 3 as well. To keep 3, take away {m:P(X<=2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(3<=X<=6)=P(X<=6)-P(X<=2)=0.88933-0.23810=0.65122}, which is 0.6512.</p></div>
+    </div>
+    <div class="q" data-answers="0.3322" data-mode="value">
+      <p class="qtext">The number of goals in a hockey match is modelled by {m:X sim "Po"(3.8)}. Find the probability of more than 4 goals, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>More than 4 means 5, 6, 7, &hellip;</li><li>{m:P(X>4)=1-P(X<=4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5265">That is {m:1-P(X<=3)}, which is {m:P(X>=4)}. It includes 4, and &ldquo;more than 4&rdquo; does not.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>4)=1-P(X<=4)=1-0.66784=0.33216}, which is 0.3322.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "Po"(lambda)}. Which expression is the probability of at least 8?</p>
+      <ul class="options">
+        <li data-correct>{m:1-P(X<=7)}</li>
+        <li data-why="That is P(X &ge; 9), more than 8. At least 8 includes 8.">{m:1-P(X<=8)}</li>
+        <li data-why="That is the probability of fewer than 8, the opposite of at least 8.">{m:P(X<=7)}</li>
+      </ul>
+      <ol class="ladder"><li>At least 8 is 8, 9, 10, &hellip;</li><li>Everything else is 0 to 7.</li></ol>
+      <div class="solution"><p>The values not wanted are 0 to 7, so {m:P(X>=8)=1-P(X<=7)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Mean and variance: both &lambda;</h2>
+    <p><b>An example first.</b> Take {m:X sim "Po"(2)}. In <a href="expectation-variance.html">Expectation and variance</a>, {m:E(X)} is each value times its probability, added up. Here are the probabilities for 0 to 8, to 4 decimal places, with each value times its probability.</p>
+    <div class="data-region" role="region" aria-label="Table: the probabilities of Po(2) for 0 to 8, and each value times its probability" tabindex="0">
+    <table class="data-table">
+      <caption>The distribution {m:X sim "Po"(2)} for 0 to 8</caption>
+      <thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th><th scope="col">{m:x*P(X=x)}</th></tr></thead>
+      <tbody><tr><td>0</td><td>0.1353</td><td>0.0000</td></tr><tr><td>1</td><td>0.2707</td><td>0.2707</td></tr><tr><td>2</td><td>0.2707</td><td>0.5414</td></tr><tr><td>3</td><td>0.1804</td><td>0.5412</td></tr><tr><td>4</td><td>0.0902</td><td>0.3608</td></tr><tr><td>5</td><td>0.0361</td><td>0.1805</td></tr><tr><td>6</td><td>0.0120</td><td>0.0720</td></tr><tr><td>7</td><td>0.0034</td><td>0.0238</td></tr><tr><td>8</td><td>0.0009</td><td>0.0072</td></tr></tbody>
+    </table>
+    </div>
+    <p>The last column adds up to 1.9976, which is very close to 2. (Values of {m:x} above 8 have tiny probabilities, so they add almost nothing.) So {m:E(X)} is {m:lambda=2}. For the variance, {m:E(X^2)} is each {m:x^2} times its probability, added: 5.979. Then {m:Var(X)=E(X^2)-(E(X))^2=5.979-1.9976^2=1.99}, again very close to 2. The mean and the variance are the same number, and that number is {m:lambda}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim "Po"(lambda)}, then</p>
+      <p>{m:E(X)=lambda}, {m:Var(X)=lambda}, and the standard deviation is {m:sqrt(lambda)}.</p>
+      <ul class="tick">
+        <li>Given the variance or the standard deviation of a Poisson variable, you know {m:lambda}: for a standard deviation {m:sigma}, {m:lambda=sigma^2}.</li>
+        <li>For a set of counts, a sample mean close to the sample variance ({m:s^2}, with divisor {m:n-1}) fits a Poisson model. A variance much larger than the mean means the events come in clusters. A variance much smaller means they are more evenly spaced than random.</li>
+        <li>The reason is in Why it works, below.</li>
+      </ul>
+    </div>
+    <p>The pictures show three Poisson distributions. As {m:lambda} grows, the bars move to the right and spread out, and the shape becomes more symmetrical. The dashed line marks the mean.</p>
+    <figure class="figure-lg">{fig:poisson-small-mean}<figcaption>{m:X sim "Po"(0.8)}: most of the probability is at 0 and 1, with a long tail to the right.</figcaption></figure>
+    <figure class="figure-lg">{fig:poisson-medium-mean}<figcaption>{m:X sim "Po"(3)}: the bars at 2 and 3 are equally tall, and the tail to the right is longer than the one to the left.</figcaption></figure>
+    <figure class="figure-lg">{fig:poisson-large-mean}<figcaption>{m:X sim "Po"(8)}: the shape is close to symmetrical about the mean.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: does a Poisson model fit the data?</h3>
+      <p>(a) The number of faults on each of 60 circuit boards has sample mean 2.1 and sample variance {m:s^2=2.3}. (b) The number of insurance claims by each of 60 households in a year has sample mean 1.2 and sample variance {m:s^2=3.9}. For each, say whether a Poisson model is plausible.</p>
+      <ol class="steps"><li>(a) For a Poisson model the mean and the variance should be about equal. 2.1 and 2.3 are close, so the data fit a Poisson model.</li><li>(b) 1.2 and 3.9 are far apart: the variance is more than three times the mean. A Poisson model does not fit.</li><li>The reason in (b) is probably that claims come in clusters: a few households, such as those with many cars, make several claims, which spreads the counts out more than random events would.</li></ol>
+      <p>Mean and variance agreeing does not show the model is right, because other things also give them equal. It only fails to rule the model out. A big difference does rule it out.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the variance to the rate</h3>
+      <p>{m:X sim "Po"(lambda)} and {m:Var(X)=2.5}. Find {m:P(X=2)} and the standard deviation of {m:X}.</p>
+      <ol class="steps"><li>For a Poisson variable {m:Var(X)=lambda}, so {m:lambda=2.5} and {m:X sim "Po"(2.5)}.</li><li>{m:P(X=2)=frac(e^(-2.5)*2.5^2, 2)=0.25652}, which is 0.2565.</li><li>The standard deviation is {m:sqrt(2.5)=1.58114}, which is 1.581 to 3 decimal places.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "Po"(lambda)} and the standard deviation of {m:X} is 1.8. Find {m:P(X<=3)}.</p>
+      <ol class="steps"><li>The variance is the standard deviation squared, and for a Poisson variable it equals {m:lambda}. So {m:lambda=1.8^2=}<span class="blank" data-answers="3.24">___</span>.</li><li>Use the Poisson cumulative function with {m:lambda=3.24} and {m:x=3}: {m:P(X<=3)=}<span class="blank" data-answers="0.5936">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:lambda=1.8^2=3.24}, and {m:P(X<=3)=0.59363}, which is 0.5936.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mean and variance</h2>
+    <div class="q" data-answers="2.45" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(6)}. Find the standard deviation of {m:X}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>For a Poisson variable, {m:Var(X)=lambda}.</li><li>The standard deviation is the square root of the variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the variance, {m:lambda}. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=6}, so the standard deviation is {m:sqrt(6)=2.44949}, which is 2.45.</p></div>
+    </div>
+    <div class="q" data-answers="0.0019" data-mode="value">
+      <p class="qtext">The number of buses that arrive at a stop in a quarter of an hour has a Poisson distribution with standard deviation 2.5. Find the probability that no bus arrives, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The mean of a Poisson variable is its variance, and the variance is the standard deviation squared.</li><li>{m:lambda=2.5^2}. Then {m:P(X=0)=e^(-lambda)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0821">That uses {m:lambda=2.5}, the standard deviation. The variance, and so {m:lambda}, is 2.5 squared.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=2.5^2=6.25}, so {m:P(X=0)=e^(-6.25)=0.00193}, which is 0.0019.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The number of customer complaints received each day for 80 days has sample mean 5.2 and sample variance {m:s^2=5.0}. What does this say about a Poisson model?</p>
+      <ul class="options">
+        <li data-correct>The mean and variance are close, so a Poisson model is plausible</li>
+        <li data-why="For a Poisson model the two should be about equal. 5.2 and 5.0 are close enough for random variation in a sample.">The mean is greater than the variance, so a Poisson model is ruled out</li>
+        <li data-why="A sample variance is never exactly equal to the sample mean, even from a Poisson population. About equal is what to look for.">A Poisson model needs the variance to be exactly 5.2</li>
+      </ul>
+      <ol class="ladder"><li>For {m:X sim "Po"(lambda)}, the mean and the variance are both {m:lambda}.</li><li>Are 5.2 and 5.0 about equal?</li></ol>
+      <div class="solution"><p>For a Poisson variable the mean and the variance are the same. A sample from one will have a mean and variance that are close, but not exactly equal. 5.2 and 5.0 are close, so the Poisson model is plausible.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(4)}. Find {m:E(X^2)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(X)=E(X^2)-(E(X))^2}, so {m:E(X^2)=Var(X)+(E(X))^2}.</li><li>For a Poisson variable, {m:E(X)} and {m:Var(X)} are both {m:lambda}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:(E(X))^2}. Add {m:Var(X)=4} to it.</li>
+        <li data-if="4">That is {m:Var(X)}, and it is also {m:E(X)}. {m:E(X^2)} is the mean of the squares of the values.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X^2)=Var(X)+(E(X))^2=4+4^2=20}.</p></div>
+    </div>
+    <div class="q" data-answers="0.3840" data-mode="value">
+      <p class="qtext">The number of visitors to a museum stall in a minute is {m:X sim "Po"(5)}. Find the probability that {m:X} is greater than its mean, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The mean of {m:X} is {m:lambda}.</li><li>Greater than the mean means {m:X>5}, so {m:P(X>5)=1-P(X<=5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5595">That is {m:P(X>=5)}, which includes 5, the mean itself. Greater than 5 starts at 6.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=5}, so you want {m:P(X>5)=1-P(X<=5)=1-0.61596=0.38404}, which is 0.3840.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The number of accidents in each of 100 fortnights has sample mean 4.1 and sample variance {m:s^2=9.8}. Which is the best reason a Poisson model may not fit?</p>
+      <ul class="options">
+        <li data-correct>The variance is much larger than the mean, which suggests accidents happen in clusters, such as in bad weather</li>
+        <li data-why="A Poisson model can be used for any number of observations. The problem is the mismatch between the mean and the variance.">The sample is too large for a Poisson model</li>
+        <li data-why="The mean of counts need not be a whole number, and the mean of a Poisson variable, &lambda;, is not usually one.">The mean is not a whole number</li>
+      </ul>
+      <ol class="ladder"><li>Compare the mean with the variance.</li><li>What makes counts more spread out than random events would?</li></ol>
+      <div class="solution"><p>A Poisson model has variance equal to its mean. A variance more than twice the mean means the counts are more spread out than random, independent events would give. Clusters of accidents, such as many on one foggy day, do that.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. A longer or shorter interval</h2>
+    <p><b>An example first.</b> A caf&eacute; door sensor logs 20 customers an hour on average, at random. In 30 minutes, which is half an hour, you expect half as many: 10. In 6 minutes, which is a tenth of an hour, you expect {m:20*frac(1, 10)=2}. In 3 hours you expect {m:20*3=60}. The rate, 20 an hour, does not change. Only the length of the interval changes, and the mean number of events changes in proportion.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if events happen at a constant rate per unit of time (or length), then the number in an interval is {m:X sim "Po"("rate"*"length")}, with the rate and the length in the same unit.</p>
+      <ul class="tick">
+        <li>Put the rate and the length in the same unit first. A rate per hour needs {m:t} in hours: 20 minutes is {m:frac(1, 3)} of an hour.</li>
+        <li>Every probability for the new interval uses the new {m:lambda}. Never use the old one.</li>
+        <li>The reason: doubling the length of the interval doubles the number of chances for an event, and the events stay independent and at a constant rate.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a longer length</h3>
+      <p>Flaws occur in a roll of cloth at random, at an average rate of 0.6 a metre. {m:X} is the number of flaws in a 5 metre length. Find {m:P(X=0)} and {m:P(X<=2)}.</p>
+      <ol class="steps"><li>The mean for 5 metres is {m:lambda=0.6*5=3}, so {m:X sim "Po"(3)}.</li><li>{m:P(X=0)=e^(-3)=0.04979}, which is 0.0498.</li><li>{m:P(X<=2)=0.42319}, which is 0.4232.</li></ol>
+      <p>If you had used the rate 0.6 for the whole 5 metres, you would have answered a question about 1 metre.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a shorter time, in different units</h3>
+      <p>A counter records 7 particles a minute on average, at random. Find the probability that it records at least 2 particles in 15 seconds.</p>
+      <ol class="steps"><li>15 seconds is {m:frac(15, 60)=0.25} of a minute, so {m:lambda=7*0.25=1.75}, and {m:X sim "Po"(1.75)}.</li><li>At least 2 is every value except 0 and 1: {m:P(X>=2)=1-P(X<=1)=1-0.47788=0.52212}.</li></ol>
+      <p>So the probability is 0.5221 to 4 decimal places.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A switchboard receives calls at random, with a mean of 18 an hour. Find the probability that it receives at most 5 calls in 20 minutes.</p>
+      <ol class="steps"><li>20 minutes is {m:frac(20, 60)=}<span class="blank" data-answers="1/3">___</span> of an hour.</li><li>The mean for 20 minutes is {m:lambda=18*frac(1, 3)=}<span class="blank" data-answers="6">___</span>.</li><li>{m:P(X<=5)=}<span class="blank" data-answers="0.4457">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:lambda=18*frac(1, 3)=6}, so {m:X sim "Po"(6)}, and {m:P(X<=5)=0.44568}, which is 0.4457.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a longer or shorter interval</h2>
+    <div class="q" data-answers="0.1048" data-mode="value">
+      <p class="qtext">Letters arrive at a small office at random, at a mean of 2.4 a day. Find the probability that exactly 10 letters arrive in 5 days, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The mean for 5 days is the daily mean times 5.</li><li>{m:X sim "Po"(12)}. Find {m:P(X=10)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0002">That uses the mean for one day, 2.4, for the whole 5 days. Multiply it by 5 first.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=2.4*5=12}, and {m:P(X=10)=frac(e^(-12)*12^10, 10!)=0.10484}, which is 0.1048.</p></div>
+    </div>
+    <div class="q" data-answers="0.8775" data-mode="value">
+      <p class="qtext">Emails arrive at a rate of 42 an hour, at random. Find the probability that at least one email arrives in a 3 minute period, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>3 minutes is {m:frac(3, 60)} of an hour.</li><li>{m:lambda=42*frac(3, 60)}. Then {m:P(X>=1)=1-P(X=0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1;1.0000">That uses the mean for a whole hour, 42, for only 3 minutes, so the probability of at least one comes out as almost certain. Rescale the mean to 3 minutes.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=42*frac(3, 60)=2.1}, and {m:P(X>=1)=1-e^(-2.1)=1-0.12246=0.87754}, which is 0.8775.</p></div>
+    </div>
+    <div class="q" data-answers="0.2102" data-mode="value">
+      <p class="qtext">Misprints occur in a book at random, at a mean of 0.35 a page. Find the probability that a 12 page chapter has at most 2 misprints, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The mean for 12 pages is {m:0.35*12}.</li><li>Use the Poisson cumulative function with that mean and {m:x=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9945">That uses the mean for one page, 0.35. The chapter is 12 pages, so multiply by 12.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=0.35*12=4.2}, and {m:P(X<=2)=0.21024}, which is 0.2102.</p></div>
+    </div>
+    <div class="q" data-answers="0.5237" data-mode="value">
+      <p class="qtext">In 10 minutes a helpdesk receives a mean of 0.8 requests, at random. Find the probability that it receives at least 5 requests in one hour, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>One hour is 6 periods of 10 minutes.</li><li>{m:lambda=0.8*6}. Then {m:P(X>=5)=1-P(X<=4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0014">That uses the mean for 10 minutes, 0.8, for the whole hour. There are 6 periods of 10 minutes in an hour.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=0.8*6=4.8}, and {m:P(X>=5)=1-P(X<=4)=1-0.47626=0.52374}, which is 0.5237.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A shop has a mean of 6 customers every 10 minutes, at random. {m:X} is the number of customers in 25 minutes. Which is the distribution of {m:X}?</p>
+      <ul class="options">
+        <li data-correct>{m:X sim "Po"(15)}</li>
+        <li data-why="6 is the mean for 10 minutes. The interval is 25 minutes, so the mean is larger.">{m:X sim "Po"(6)}</li>
+        <li data-why="That divides by 10 instead of finding how many 10-minute periods are in 25 minutes. Multiply 6 by 25 &divide; 10.">{m:X sim "Po"(2.5)}</li>
+      </ul>
+      <ol class="ladder"><li>How many 10-minute periods are in 25 minutes?</li><li>Multiply the mean for 10 minutes by that number.</li></ol>
+      <div class="solution"><p>25 minutes is {m:frac(25, 10)=2.5} periods of 10 minutes, so {m:lambda=6*2.5=15}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Adding independent Poisson variables</h2>
+    <p><b>An example first.</b> Ann receives texts at random, at a mean of 2 an hour. Ben, with a different phone and different friends, receives texts at random at a mean of 3 an hour. Together they receive 2 + 3 = 5 texts an hour on average. More than that: the combined texts also arrive singly, at random and at a constant rate, now of 5 an hour. So the total number of texts in an hour is {m:"Po"(5)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:additive-property|additive property}. If {m:X sim "Po"(mu_1)} and {m:Y sim "Po"(mu_2)} are <b>independent</b>, then</p>
+      <p>{m:X+Y sim "Po"(mu_1+mu_2)}.</p>
+      <ul class="tick">
+        <li>The two means must be for the <b>same interval</b>. Rescale one first if they are not (lesson 5).</li>
+        <li>It extends to any number of independent Poisson variables: add all the means.</li>
+        <li>It is about <em>adding two separate variables</em>. It is not about multiplying one variable by a number. {m:2X} is not {m:X+Y}: see the second worked example.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: faults from two machines</h3>
+      <p>Machine A jams at random, on average 1.4 times a shift. Machine B, working separately, jams on average 2.1 times a shift. The numbers of jams are independent. Find the probability that there are at most 3 jams in total in one shift.</p>
+      <ol class="steps"><li>Let {m:A sim "Po"(1.4)} and {m:B sim "Po"(2.1)}. Both means are for one shift, so they can be added.</li><li>The total {m:T=A+B} has the distribution {m:"Po"(1.4+2.1)}, which is {m:"Po"(3.5)}.</li><li>{m:P(T<=3)=0.53663}, which is 0.5366.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two hours is not 2X</h3>
+      <p>The number of calls to a helpline in an hour is {m:X sim "Po"(3)}. Find the mean and variance of the number of calls in two hours, first as {m:Y=X_1+X_2} (two separate hours) and then as {m:W=2X}. Which of them is Poisson?</p>
+      <ol class="steps"><li>{m:Y=X_1+X_2} is the sum of two independent {m:"Po"(3)} variables, so {m:Y sim "Po"(6)}. Its mean and variance are both 6.</li><li>{m:W=2X} has mean {m:E(2X)=2*3=6} and variance {m:Var(2X)=2^2*3=12}. The mean and variance differ, so {m:W} is not Poisson.</li><li>The two give different probabilities. {m:P(Y=6)=0.16062}, which is 0.1606. But {m:W=6} means {m:X=3}, so {m:P(W=6)=P(X=3)=0.22404}, which is 0.2240.</li></ol>
+      <p>{m:2X} says the second hour exactly copies the first, so the count is spread out more. Two independent hours add up with more chance of cancelling out.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>At a clinic, the number of walk-in patients in an hour is {m:"Po"(2.2)} and the number of booked patients arriving is {m:"Po"(1.3)}, independently. Find the probability that exactly 3 patients arrive in an hour.</p>
+      <ol class="steps"><li>The total number is Poisson with mean {m:2.2+1.3=}<span class="blank" data-answers="3.5">___</span>.</li><li>{m:P(T=3)=frac(e^(-3.5)*3.5^3, 3!)=}<span class="blank" data-answers="0.2158">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:T sim "Po"(3.5)}, and {m:P(T=3)=0.21579}, which is 0.2158.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: adding Poisson variables</h2>
+    <div class="q" data-answers="0.1898" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(1.8)} and {m:Y sim "Po"(2.7)} are independent. Find {m:P(X+Y=4)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:X+Y sim "Po"(a+b)}.</li><li>Add the two means, then find {m:P(T=4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0723">That is {m:P(X=4)}, for the first variable alone. Add the means to get the distribution of the total.</li>
+      </ul>
+      <div class="solution"><p>{m:X+Y sim "Po"(1.8+2.7)}, which is {m:X+Y sim "Po"(4.5)}, so {m:P(X+Y=4)=0.18981}, which is 0.1898.</p></div>
+    </div>
+    <div class="q" data-answers="0.3575" data-mode="value">
+      <p class="qtext">A bookshop receives a mean of 3 online orders an hour and, independently, a mean of 5 phone orders every 2 hours, both at random. Find the probability that it receives at most 4 orders of both kinds in one hour, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Rescale the phone orders to one hour first.</li><li>The phone mean per hour is {m:frac(5, 2)}. Add it to 3, then use the cumulative function.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0996">That adds 3 and 5 as they stand, but 5 is the mean for 2 hours. For one hour it is 2.5.</li>
+      </ul>
+      <div class="solution"><p>The phone orders have mean {m:frac(5, 2)=2.5} an hour. The total in an hour is {m:"Po"(3+2.5)}, which is {m:"Po"(5.5)}, and {m:P(T<=4)=0.35752}, which is 0.3575.</p></div>
+    </div>
+    <div class="q" data-answers="0.0289" data-mode="value">
+      <p class="qtext">The numbers of three kinds of fault in a sheet of metal are independent, with distributions {m:"Po"(1.2)}, {m:"Po"(2.3)} and {m:"Po"(1.9)}. Find the probability that a sheet has at most one fault of any kind in total, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Add all three means.</li><li>At most one fault in total is {m:P(T<=1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0951">That multiplies the chances that each kind has at most one fault, which allows up to 3 faults in total. Add the means to get the distribution of the total.</li>
+      </ul>
+      <div class="solution"><p>The total has mean {m:1.2+2.3+1.9=5.4}, so {m:T sim "Po"(5.4)} and {m:P(T<=1)=0.02891}, which is 0.0289.</p></div>
+    </div>
+    <div class="q" data-answers="25.2" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(2.8)}. Find {m:Var(3X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(aX)=a^2 Var(X)}.</li><li>For a Poisson variable, {m:Var(X)=lambda}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.4">That multiplies the variance by 3. Variance scales with the square of the multiplier, so multiply by {m:3^2=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(3X)=3^2*Var(X)=9*2.8=25.2}. The mean of {m:3X} is {m:3*2.8=8.4}, which is different: so {m:3X} is not Poisson.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "Po"(2)}, {m:Y sim "Po"(5)} and {m:Z sim "Po"(1.5)} are independent. Which of these is a Poisson variable?</p>
+      <ul class="options">
+        <li data-correct>{m:X+Y+Z}</li>
+        <li data-why="Its mean is 2 &times; 5 = 10 and its variance is 2&sup2; &times; 5 = 20. A Poisson variable has equal mean and variance.">{m:2Y}</li>
+        <li data-why="It can be negative, for example when Z is bigger than Y, and a count of events cannot be negative. So it is not Poisson.">{m:Y-Z}</li>
+      </ul>
+      <ol class="ladder"><li>The additive property is about adding independent Poisson variables.</li><li>For {m:2Y}, compare the mean with the variance. For {m:Y-Z}, ask whether it can be negative.</li></ol>
+      <div class="solution"><p>{m:X+Y+Z sim "Po"(2+5+1.5)}, which is {m:"Po"(8.5)} by the additive property. {m:2Y} has mean 10 and variance 20, and {m:Y-Z} can be negative, so neither is Poisson.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Approximating a binomial [Edexcel]</h2>
+    <p class="muted"><b>Edexcel Further Statistics 1 only.</b> OCR A and OCR MEI exclude this lesson, and AQA does not list it. If you take one of those boards, skip to &ldquo;When this model fails&rdquo;.</p>
+    <p><b>An example first.</b> Let {m:X sim B(100, 0.02)}: 100 independent trials, each with a small chance, 0.02, of success. The mean is {m:np=100*0.02=2}. The variance of a binomial distribution is {m:np(1-p)}, a result you can use here: it is proved in The uniform and binomial distributions: mean and variance, later in this course. Here it is {m:100*0.02*0.98=1.96}. The mean and variance are almost equal, as they are for {m:"Po"(2)}. The probability of exactly 2 successes is {m:P(X=2)=nCr(100, 2)*0.02^2*0.98^98=0.27341}, which is 0.2734. For {m:"Po"(2)} it is {m:P(X=2)=0.27067}, which is 0.2707. The two are close but not equal.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim B(n, p)} with {m:n} large and {m:p} small, then {m:X} is approximately {m:"Po"(n p)}.</p>
+      <ul class="tick">
+        <li>The new mean is the binomial mean, {m:lambda=n p}.</li>
+        <li>It is an <em>approximation</em>: the values are close, not equal. Use the exact binomial probability when the question asks for it and the calculator can find it.</li>
+        <li>The reason: with a small {m:p}, {m:1-p} is close to 1, so the binomial variance {m:np(1-p)} is close to its mean {m:np}, as for a Poisson variable. Many rare chances, one after another, behave like events at random at a steady rate.</li>
+        <li>A common guide is {m:n} at least 50 and {m:p} at most 0.1, and the closer to that the better. Check what your own specification and textbook say.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: many components, a rare fault</h3>
+      <p>A machine makes 200 components. Each is faulty with probability 0.013, independently. {m:X} is the number of faulty components, so {m:X sim B(200, 0.013)}. Use a Poisson approximation to find the probability that at most 1 is faulty.</p>
+      <ol class="steps"><li>{m:n=200} is large and {m:p=0.013} is small, so use {m:X} approximately {m:"Po"(200*0.013)}, which is {m:"Po"(2.6)}.</li><li>{m:P(X<=1)} is about {m:e^(-2.6)(1+2.6)=0.26738}, which is 0.2674.</li></ol>
+      <p>The exact binomial value is 0.2654. The approximation is close, but it is not exact, so it would be wrong to call it exact.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when the approximation is poor</h3>
+      <p>{m:X sim B(30, 0.4)}. Is a Poisson approximation sensible?</p>
+      <ol class="steps"><li>{m:n=30} is not very large and {m:p=0.4} is not small.</li><li>The mean is {m:np=12}, but the variance is {m:np(1-p)=30*0.4*0.6=7.2}. A {m:"Po"(12)} variable has variance 12, so the spread is wrong.</li><li>The exact {m:P(X=12)} is 0.1474, but {m:"Po"(12)} gives 0.1144. They are not close.</li></ol>
+      <p>So no: the approximation is poor here.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Each of 80 messages is lost with probability 0.03, independently. Use a Poisson approximation to find the probability that at least 3 are lost.</p>
+      <ol class="steps"><li>{m:X sim B(80, 0.03)}, so approximately {m:X sim "Po"(lambda)}, with {m:lambda=80*0.03=}<span class="blank" data-answers="2.4">___</span>.</li><li>{m:P(X<=2)=}<span class="blank" data-answers="0.5697">___</span> to 4 decimal places.</li><li>{m:P(X>=3)=1-P(X<=2)=}<span class="blank" data-answers="0.4303">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:lambda=2.4}, {m:P(X<=2)=0.56971}, so {m:P(X>=3)=0.43029}, which is 0.4303 (the exact binomial value is 0.4319).</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: approximating a binomial [Edexcel]</h2>
+    <div class="q" data-answers="0.2381" data-mode="value">
+      <p class="qtext">{m:X sim B(500, 0.008)}. Use a Poisson approximation to find {m:P(X<=2)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The approximating Poisson mean is {m:np}.</li><li>{m:lambda=500*0.008}. Then use the cumulative function.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.0000">That uses {m:p=0.008} as the mean. The Poisson mean is {m:np}, the binomial mean.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=500*0.008=4}, so {m:P(X<=2)} is about 0.23810, which is 0.2381. The exact binomial value is 0.2369, so the approximation is close, but not equal.</p></div>
+    </div>
+    <div class="q" data-answers="0.1336" data-mode="value">
+      <p class="qtext">A fault occurs in each of 250 metres of cable independently with probability 0.01. Use a Poisson approximation to find the probability of exactly 4 faults, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The number of faults is {m:B(250, 0.01)}. Find the approximating mean.</li><li>{m:lambda=250*0.01}. Then {m:P(X=4)=frac(e^(-lambda) lambda^4, 4!)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1341">That is the exact binomial value. The question asks for the Poisson approximation, which is close but different.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=250*0.01=2.5}, so {m:P(X=4)} is about {m:frac(e^(-2.5)*2.5^4, 24)=0.13360}, which is 0.1336. The exact binomial value is 0.1341.</p></div>
+    </div>
+    <div class="q" data-answers="0.2149" data-mode="value">
+      <p class="qtext">In a very large field of plants, each plant independently has a disease with probability 0.004. In a sample of 1000 plants, find, using a Poisson approximation, the probability that at least 6 have the disease, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:X sim B(1000, 0.004)}, approximately {m:"Po"(np)}.</li><li>At least 6 is {m:1-P(X<=5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1107">That is {m:1-P(X<=6)}, which is {m:P(X>=7)}. At least 6 includes 6.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=1000*0.004=4}, and {m:P(X>=6)=1-P(X<=5)=1-0.78513=0.21487}, which is 0.2149. The exact binomial value is 0.2146.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these binomial distributions is best approximated by a Poisson distribution?</p>
+      <ul class="options">
+        <li data-correct>{m:B(200, 0.015)}</li>
+        <li data-why="There are few trials and p = 0.5 is not small. The mean is 10 but the variance is 5, and a Poisson variable has them equal.">{m:B(20, 0.5)}</li>
+        <li data-why="p = 0.8 is not small. The variance is 300 &times; 0.8 &times; 0.2 = 48, far less than the mean 240.">{m:B(300, 0.8)}</li>
+      </ul>
+      <ol class="ladder"><li>The approximation needs a large {m:n} and a small {m:p}.</li><li>Compare {m:np} with {m:np(1-p)}: for a good fit they are close.</li></ol>
+      <div class="solution"><p>{m:B(200, 0.015)} has a large {m:n} and a small {m:p}: {m:np=3} and {m:np(1-p)=2.955}. The others have a mean and variance that are far apart.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>When this model fails</h2>
+    <p>The Poisson model is only as good as its four conditions: events one at a time, at random, independent, at a constant average rate. Before you trust a Poisson answer, check each against the context.</p>
+    <ul class="tick">
+      <li><b>Events in clusters.</b> If events come in bunches, they are not independent, and the counts are more spread out than a Poisson variable allows. Accidents on a foggy day, or insurance claims after a storm, are examples. The sign in data is a variance much larger than the mean.</li>
+      <li><b>A rate that changes.</b> Calls to a restaurant at lunchtime and at three in the afternoon do not have the same rate. One {m:lambda} for the whole day is wrong. Model each period with its own {m:lambda}.</li>
+      <li><b>Events that affect each other.</b> One breakdown in a machine can make another more likely. A queue that discourages people from joining makes arrivals less likely when it is long. Then the events are not independent.</li>
+      <li><b>A ceiling on the count.</b> A Poisson variable has no largest value. If at most 8 things can ever happen, the model gives some probability to impossible counts.</li>
+    </ul>
+    <p><b>A context where it is wrong.</b> A taxi firm models the number of requests it receives in an hour, over a whole day and night, as {m:"Po"(8)}, with 8 the average over 24 hours. In the early hours there are very few requests, and at the end of a working day there are very many. The rate is not constant, so the probabilities for any particular hour are wrong.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when you are asked to criticise a Poisson model, name the condition that fails, and say why it fails <em>in this context</em>.</p>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A cafe models the number of customers who enter in a minute as Poisson. Most customers come in groups of three or four, such as families. Which condition fails?</p>
+      <ul class="options">
+        <li data-correct>The customers do not arrive one at a time, or independently: a group arrives together, and one person arriving makes others arrive too</li>
+        <li data-why="The cafe could have any number of customers, in principle. The problem is the groups.">The count has a largest value</li>
+        <li data-why="A group means the events are not single or independent. The rate could still be constant.">The rate is not constant, because customers come in groups</li>
+      </ul>
+      <ol class="ladder"><li>Is a group of four arriving four separate events or one?</li><li>Which condition is about events affecting each other?</li></ol>
+      <div class="solution"><p>The people in a group arrive together, so the events are not single, and not independent: if one person arrives, the others are certain to. The counts would be more spread out than a Poisson variable, whose variance equals its mean.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A hospital records its emergency admissions each day for a year and models the number in a day as {m:"Po"(lambda)}, with {m:lambda} the average for the year. Admissions are much higher in winter than in summer. What is wrong with the model?</p>
+      <ul class="options">
+        <li data-correct>The rate is not constant through the year, so one {m:lambda} is wrong for most days</li>
+        <li data-why="Admissions are a count. The problem is the changing rate.">Admissions cannot be modelled by a count</li>
+        <li data-why="There is no such rule. The mean of a Poisson variable can be any positive number.">A Poisson variable must have a mean of at least 10</li>
+      </ul>
+      <ol class="ladder"><li>Which of the four conditions is about the rate?</li><li>Compare winter days with summer days.</li></ol>
+      <div class="solution"><p>The condition &ldquo;constant average rate&rdquo; fails. A single yearly {m:lambda} would be too low for winter days and too high for summer days. Model each season with its own {m:lambda}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A lift carries at most 8 people. The number of passengers in a trip is modelled by {m:X sim "Po"(5)}. What is wrong with the model?</p>
+      <ul class="options">
+        <li data-correct>A Poisson variable has no largest value, so the model gives a probability of about 0.0681 to 9 or more passengers, which is impossible</li>
+        <li data-why="Any positive mean is allowed. The problem is the ceiling of 8.">The mean of 5 is too small for a Poisson variable</li>
+        <li data-why="A constant rate is one of the conditions, but it is not what fails here; the ceiling of 8 is.">The passengers must arrive at a constant rate</li>
+      </ul>
+      <ol class="ladder"><li>What is the largest value {m:X} can really take?</li><li>Does a Poisson variable have a largest value?</li></ol>
+      <div class="solution"><p>A Poisson model allows any whole number. Here {m:P(X>=9)=1-P(X<=8)=0.0681}, about 6.8%, for a count that cannot happen. A binomial or another model with an upper limit fits better.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a probability back to the rate</h2>
+    <p>So far you have started with {m:lambda} and found probabilities. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the rate {m:lambda} to a probability: put {m:lambda} into the formula, or into the calculator.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a probability back to {m:lambda}, or to a number of events: use logarithms to undo {m:e^(-lambda)}, solve an equation between two probabilities, or step along the cumulative probabilities.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>{m:P(X=0)=e^(-lambda)}, so if you know {m:P(X=0)}, then {m:lambda=-ln P(X=0)}. A probability is below 1, so its logarithm is negative and {m:lambda} is positive.</li>
+        <li>If two probabilities are equal or in a ratio, write each with the formula. {m:e^(-lambda)} is on both sides, so it cancels. Then solve for {m:lambda}, which is not 0.</li>
+        <li>For &ldquo;the smallest {m:n} with {m:P(X<=n)} above a number&rdquo;, find {m:P(X<=n)} for {m:n=0, 1, 2, 3}, and so on on the calculator until it goes above the number. The answer is a whole number.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from P(X = 0) to the rate</h3>
+      <p>{m:X sim "Po"(lambda)} and {m:P(X=0)=0.15}. Find {m:lambda}, to 3 decimal places.</p>
+      <ol class="steps"><li>{m:e^(-lambda)=0.15}.</li><li>Take the natural logarithm of both sides: {m:-lambda=ln 0.15=-1.89712}.</li><li>So {m:lambda=1.89712}, which is 1.897.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two probabilities equal</h3>
+      <p>{m:X sim "Po"(lambda)} and {m:P(X=1)=P(X=2)}. Find {m:lambda}.</p>
+      <ol class="steps"><li>{m:e^(-lambda) lambda=frac(e^(-lambda) lambda^2, 2)}.</li><li>Divide both sides by {m:e^(-lambda)}, which is not 0: {m:lambda=frac(lambda^2, 2)}.</li><li>Divide both sides by {m:lambda}, which is not 0: {m:1=frac(lambda, 2)}. So {m:lambda=2}.</li></ol>
+      <p>Check: {m:P(X=1)=2e^(-2)} and {m:P(X=2)=frac(4, 2) e^(-2)=2e^(-2)}. They are equal.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the smallest n</h3>
+      <p>{m:X sim "Po"(3.4)}. Find the smallest whole number {m:n} such that {m:P(X<=n)} is above 0.95.</p>
+      <ol class="steps"><li>Step along with the cumulative function: {m:P(X<=5)=0.8705}, {m:P(X<=6)=0.9421}, {m:P(X<=7)=0.9769}.</li><li>{m:P(X<=6)=0.9421} is below 0.95, and {m:P(X<=7)=0.9769} is above it.</li></ol>
+      <p>So the smallest {m:n} is 7. Because the probabilities only grow as {m:n} grows, every larger {m:n} is above 0.95 too.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "Po"(lambda)} and {m:P(X=0)=0.3}. Find {m:lambda}, and then {m:P(X=1)}, each to 4 decimal places.</p>
+      <ol class="steps"><li>{m:lambda=-ln 0.3=}<span class="blank" data-answers="1.2040">___</span>.</li><li>{m:P(X=1)=e^(-lambda)*lambda}, and {m:e^(-lambda)=0.3}, so {m:P(X=1)=0.3*lambda=}<span class="blank" data-answers="0.3612">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:lambda=-ln 0.3=1.20397}, which is 1.2040. {m:P(X=1)=0.3*1.20397=0.36119}, which is 0.3612.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="3.219" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(lambda)} and {m:P(X=0)=0.04}. Find {m:lambda}, to 3 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X=0)=e^(-lambda)}.</li><li>Take the natural logarithm of both sides, then change the sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3.219">That is {m:ln 0.04}, which is {m:-lambda}. {m:lambda} is the rate, so it is positive.</li>
+        <li data-if="1.398">That uses the logarithm to base 10. The one that undoes {m:e^x} is the natural logarithm, {m:ln}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(-lambda)=0.04}, so {m:-lambda=ln 0.04=-3.21888} and {m:lambda=3.21888}, which is 3.219.</p></div>
+    </div>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(lambda)} and {m:P(X=2)=2*P(X=3)}. Find {m:lambda}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Write each probability with the formula. {m:e^(-lambda)} cancels.</li><li>{m:frac(lambda^2, 2)=2*frac(lambda^3, 6)}. Remember {m:3! =6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That treats {m:3!} as 1, which gives {m:frac(lambda^2, 2)=2 lambda^3}. {m:3! =6}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(lambda^2, 2)=frac(2 lambda^3, 6)=frac(lambda^3, 3)}. Divide by {m:lambda^2}: {m:frac(1, 2)=frac(lambda, 3)}, so {m:lambda=frac(3, 2)=1.5}.</p></div>
+    </div>
+    <div class="q" data-answers="2.303" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(lambda)} and the probability of at least one event is 0.9. Find {m:lambda}, to 3 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X>=1)=1-P(X=0)}, so {m:P(X=0)} is 0.1.</li><li>{m:lambda=-ln P(X=0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.105">That uses 0.9 as {m:P(X=0)}. 0.9 is the probability of at least one, so {m:P(X=0)=1-0.9}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=0)=1-0.9=0.1}, so {m:lambda=-ln 0.1=2.30259}, which is 2.303.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(2.2)}. Find the smallest whole number {m:n} such that {m:P(X<=n)} is above 0.99. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:P(X<=n)} for {m:n=4, 5, 6}, and so on with the cumulative function.</li><li>Stop at the first {m:n} where it is above 0.99.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">{m:P(X<=5)=0.9751}, which is not above 0.99. Go one step further.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=5)=0.9751} is below 0.99, and {m:P(X<=6)=0.9925} is above it. The smallest {m:n} is 6.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> {m:X sim "Po"(3.5)}. To find {m:P(X>=3)}, he works out {m:1-P(X<=3)=1-0.5366=0.4634}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>At least 3 includes 3, so the values to take away are 0, 1 and 2. It should be {m:1-P(X<=2)=0.6792}</li>
+        <li data-why="The mean is 3.5, and Ali used it. The slip is the value after the &le;.">The calculator should have been used for {m:P(X<=3)} with {m:lambda=3}</li>
+        <li data-why="At least 3 is the upper values: 3, 4, 5, &hellip; not the lower ones.">He should have worked out {m:P(X>=3)} as {m:P(X<=3)}</li>
+      </ul>
+      <ol class="ladder"><li>List the values of &ldquo;at least 3&rdquo;: 3, 4, 5, &hellip;</li><li>Which values are left over?</li></ol>
+      <div class="solution"><p>The values not wanted are 0, 1 and 2, so {m:P(X>=3)=1-P(X<=2)=1-0.32085=0.67915}, which is 0.6792. Ali also took away 3, which he wanted.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Bea says:</b> a call centre receives calls at random, with a mean of 5 an hour. To find the probability of exactly 2 calls in 20 minutes, she works out {m:P(X=2)} for {m:X sim "Po"(5)} and gets 0.0842. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not rescale the mean to 20 minutes. {m:lambda=5*frac(1, 3)=1.667}, and {m:P(X=2)=0.2623}</li>
+        <li data-why="The 5 is per hour, so 20 must be in hours too: a third of an hour, not 20.">She should have used {m:lambda=5*20=100}</li>
+        <li data-why="The question asks for exactly 2, not at most 2. The slip is the mean.">She should have used the cumulative function</li>
+      </ul>
+      <ol class="ladder"><li>What interval is the mean 5 for?</li><li>What fraction of that interval is 20 minutes?</li></ol>
+      <div class="solution"><p>The mean 5 is for an hour. For 20 minutes it is {m:5*frac(20, 60)=frac(5, 3)=1.667}, and {m:P(X=2)=frac(e^(-1.667)*1.667^2, 2)=0.26233}, which is 0.2623.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> the number of goals a team scores in a match is {m:X sim "Po"(2.5)}. He says that the number of goals in three matches is {m:3X}, which is {m:"Po"(7.5)}, because the mean triples. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:3X} has mean 7.5 but variance {m:3^2*2.5=22.5}, so it is not Poisson. The three matches are separate, and the total is {m:X_1+X_2+X_3 sim "Po"(7.5)}</li>
+        <li data-why="It is: E(3X) = 3 &times; 2.5 = 7.5. The slip is saying the variable is Poisson.">The mean of {m:3X} is not 7.5</li>
+        <li data-why="Three matches has mean 2.5+2.5+2.5 = 7.5, not 10. The slip is writing it as 3X.">Three matches should be {m:"Po"(2.5+2.5+2.5+2.5)}</li>
+      </ul>
+      <ol class="ladder"><li>For a Poisson variable, what is true of the mean and the variance?</li><li>Work out {m:Var(3X)}.</li></ol>
+      <div class="solution"><p>The mean of {m:3X} is 7.5, but its variance is {m:Var(3X)=3^2 Var(X)=22.5}. A Poisson variable has equal mean and variance, so {m:3X} is not Poisson. The right model is the sum of three independent matches, {m:X_1+X_2+X_3}, which is {m:"Po"(7.5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> {m:X sim "Po"(2)}. The probability of at least one event is {m:P(X=1)=0.2707}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>At least one means 1, 2, 3, &hellip;. It is {m:1-P(X=0)=1-e^(-2)=0.8647}</li>
+        <li data-why="That is 0 or 1, at most one. At least one is the other end.">She should have used {m:P(X<=1)}</li>
+        <li data-why="At least one allows one, two, three or more events.">{m:P(X=1)} is right, because &ldquo;at least one&rdquo; means one</li>
+      </ul>
+      <ol class="ladder"><li>At least one: which values does it include?</li><li>What is the one value left over, to take away from 1?</li></ol>
+      <div class="solution"><p>{m:P(X>=1)=1-P(X=0)=1-0.13534=0.86466}, which is 0.8647. Dee found the probability of exactly one event.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:X sim "Po"(4.2)}. She rounds {m:e^(-4.2)} to 0.015, and finds {m:P(X=5)=frac(0.015*4.2^5, 120)=0.1634}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She rounded {m:e^(-4.2)=0.014996} too early. With the full value, {m:P(X=5)=0.1633}</li>
+        <li data-why="The formula divides by 5! = 120. She did that correctly.">She should have divided by 5, not {m:5! =120}</li>
+        <li data-why="The power is negative: e to the power minus &lambda;. She used the right one.">She should have used {m:e^(4.2)}</li>
+      </ul>
+      <ol class="ladder"><li>Check each part of her working against the formula.</li><li>Is 0.015 exactly {m:e^(-4.2)}?</li></ol>
+      <div class="solution"><p>{m:e^(-4.2)=0.014996}, which is a little less than 0.015. Using the full value, {m:P(X=5)=0.014996*frac(4.2^5, 120)=0.16332}, which is 0.1633. Rounding {m:e^(-lambda)} early moved the fourth decimal place.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.0884" data-mode="value">
+      <p class="qtext">A kiosk has a mean of 2.2 customers every 20 minutes, at random. Find the probability that fewer than 3 customers arrive in 50 minutes, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>50 minutes is 2.5 periods of 20 minutes.</li><li>{m:lambda=2.2*2.5}. Fewer than 3 is {m:P(X<=2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6227">That uses the mean for 20 minutes, 2.2, for the whole 50 minutes.</li>
+        <li data-if="0.2017">That is {m:P(X<=3)}, which includes 3. Fewer than 3 stops at 2.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=2.2*2.5=5.5}, and {m:P(X<3)=P(X<=2)=0.08838}, which is 0.0884.</p></div>
+    </div>
+    <div class="q" data-answers="0.2633" data-mode="value">
+      <p class="qtext">Two independent checkouts have {m:"Po"(1.9)} and {m:"Po"(2.4)} customers arriving in a minute. Find the probability that at least 6 customers arrive at the two together in a minute, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Add the means to get the distribution of the total.</li><li>At least 6 is {m:1-P(T<=5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1442">That is {m:1-P(T<=6)}, which is {m:P(T>=7)}. At least 6 includes 6.</li>
+      </ul>
+      <div class="solution"><p>{m:T sim "Po"(1.9+2.4)}, which is {m:T sim "Po"(4.3)}, and {m:P(T>=6)=1-P(T<=5)=1-0.73666=0.26334}, which is 0.2633.</p></div>
+    </div>
+    <div class="q" data-answers="0.1994" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(lambda)} and {m:Var(X)=3.9}. Find {m:P(X>=6)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(X)=lambda}.</li><li>{m:P(X>=6)=1-P(X<=5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3516">That is {m:P(X>=5)}. At least 6 starts at 6.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=3.9}, and {m:P(X>=6)=1-P(X<=5)=1-0.80056=0.19944}, which is 0.1994.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which count is better modelled by a binomial distribution than a Poisson distribution?</p>
+      <ul class="options">
+        <li data-correct>The number of defective bolts in a box of 12, each bolt defective independently with probability 0.05</li>
+        <li data-why="There is no fixed number of trials, and the defects occur at random along the length. This is Poisson.">The number of defects found along a very long pipe, at random</li>
+        <li data-why="Customers arrive at random at a steady rate, with no largest number. This is Poisson.">The number of customers who enter a shop in an hour, at random</li>
+      </ul>
+      <ol class="ladder"><li>Is there a fixed number of trials, each a success or a failure?</li><li>Or are events happening at random in an interval, with no largest number?</li></ol>
+      <div class="solution"><p>A box of 12 bolts is 12 independent trials, each a success or failure: {m:B(12, 0.05)}. The pipe and the shop count events at random in an interval, with no fixed number of trials, so those are Poisson.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(lambda)} with {m:lambda>0}, and {m:E(X^2)=30}. Find {m:lambda}. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X^2)=Var(X)+(E(X))^2}, and for a Poisson variable both {m:Var(X)} and {m:E(X)} involve {m:lambda}.</li><li>Solve {m:lambda+lambda^2=30}. It factorises.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">That is the other solution of {m:lambda^2+lambda-30=0}. A rate cannot be negative, so reject it.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X^2)=lambda+lambda^2=30}, so {m:lambda^2+lambda-30=0}, which is {m:(lambda-5)(lambda+6)=0}. So {m:lambda=5} or {m:lambda=-6}. A mean number of events is positive, so {m:lambda=5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.6671" data-mode="value">
+      <p class="qtext">Parcels reach a depot at random, at a mean of 3.3 an hour. Find the probability that at least one parcel arrives in a 20 minute period, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>20 minutes is {m:frac(20, 60)} of an hour, so {m:lambda=3.3*frac(1, 3)}.</li><li>At least one is {m:1-P(X=0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3662">That is {m:P(X=1)}, exactly one parcel. At least one includes 2, 3, &hellip; as well.</li>
+        <li data-if="0.3329">That is {m:P(X=0)}, no parcels. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=3.3*frac(1, 3)=1.1}, and {m:P(X>=1)=1-e^(-1.1)=1-0.33287=0.66713}, which is 0.6671.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give probabilities to 4 decimal places. Question 4 is for Edexcel Further Statistics 1 only.</p>
+    <h3>Question 1 (8 marks)</h3>
+    <p>A garage&rsquo;s breakdown line receives calls at random, at a mean rate of 12 an hour. The number of calls in an interval is modelled by a Poisson distribution.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] State two conditions that must hold for a Poisson model to be suitable for the calls. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Think about how the calls arrive, and how they affect each other.</li><li>There are four conditions in all. Give any two.</li></ol>
+      <div class="solution">
+        <p>For example: the calls occur singly, and independently of each other. Or: they occur at random, at a constant average rate.</p>
+        <ul class="markscheme"><li><b>B1</b> for one condition, such as calls occurring singly, at random or at a constant average rate</li><li><b>B1</b> for a second, different condition, such as calls being independent of each other</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.2642" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the probability that the garage receives at least 2 calls in a 5 minute period. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean number of calls in 5 minutes first.</li><li>At least 2 is {m:1-P(X<=1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9999">That uses the mean for a whole hour, 12. The period is 5 minutes, a twelfth of an hour.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:X sim "Po"(12*frac(5, 60))}, which is {m:X sim "Po"(1)}, and {m:P(X>=2)=1-P(X<=1)=1-0.73576=0.26424}, which is 0.2642.</p>
+        <ul class="markscheme"><li><b>M1</b> for the mean for 10 minutes, {m:lambda=12*frac(5, 60)=1}</li><li><b>M1</b> for {m:1-P(X<=1)}</li><li><b>A1</b> for 0.2642</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.1550" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that the garage receives fewer than 9 calls in one hour. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>In one hour, {m:lambda} is the rate itself.</li><li>Fewer than 9 is {m:P(X<=8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2424">That is {m:P(X<=9)}, which includes 9. Fewer than 9 stops at 8.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:X sim "Po"(12)}, and {m:P(X<9)=P(X<=8)=0.15503}, which is 0.1550.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:X sim "Po"(12)}</li><li><b>M1</b> for {m:P(X<=8)}</li><li><b>A1</b> for 0.1550</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>Two assistants answer messages from customers, separately. The numbers of messages each receives in an hour are independent, with {m:A sim "Po"(0.9)} and {m:B sim "Po"(0.7)}. {m:T} is the total number of messages received by the two in an hour.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] State the distribution of {m:T}, and the property that justifies it. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:T=A+B}.</li><li>What happens when you add two independent Poisson variables?</li></ol>
+      <div class="solution">
+        <p>{m:T sim "Po"(0.9+0.7)}, which is {m:T sim "Po"(1.6)}, by the additive property of independent Poisson variables.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:T sim "Po"(1.6)}</li><li><b>B1</b> for the reason: the sum of independent Poisson variables is Poisson, with the means added</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.2166" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:P(T>=3)}. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At least 3 is every value except 0, 1 and 2.</li><li>{m:P(T>=3)=1-P(T<=2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0788">That is {m:1-P(T<=3)}, which is {m:P(T>=4)}. It leaves out 3.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(T>=3)=1-P(T<=2)=1-0.78336=0.21664}, which is 0.2166.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-P(T<=2)}</li><li><b>A1</b> for 0.2166</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.2950" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Over 8 independent hours, {m:Y} is the number of hours in which no messages are received. Find {m:P(Y=2)}. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>In one hour, the probability of no messages is {m:P(T=0)}.</li><li>Over 8 hours, {m:Y} is binomial: 8 trials, each with that probability of success.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0012">That uses the probability of at least one message as the chance of success. The success here is an hour with no messages.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(T=0)=e^(-1.6)=0.20190}. So {m:Y sim B(8, 0.2019)}, and {m:P(Y=2)=nCr(8, 2)*0.2019^2*(1-0.2019)^6=0.29497}, which is 0.2950.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(T=0)=e^(-1.6)=0.2019}</li><li><b>M1</b> for {m:Y sim B(8, 0.2019)} and {m:nCr(8, 2) p^2 (1-p)^6}</li><li><b>A1</b> for 0.2950</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks)</h3>
+    <p>The number of flaws in a metre of fabric is {m:X sim "Po"(lambda)}. It is known that {m:P(X=0)=0.2}.</p>
+    <div class="q" data-answers="1.609" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:lambda}. Type the answer to 3 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>{m:P(X=0)=e^(-lambda)}.</li><li>Take the natural logarithm of both sides.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.609">That is {m:ln 0.2}, which is {m:-lambda}. {m:lambda} is positive.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:e^(-lambda)=0.2}, so {m:lambda=-ln 0.2=1.60944}, which is 1.609.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^(-lambda)=0.2}, and taking natural logarithms</li><li><b>A1</b> for {m:lambda=1.609}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.4781;0.4780" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the probability that a metre has at least 2 flaws. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At least 2 is {m:1-P(X<=1)}.</li><li>{m:P(X=0)=0.2}, and {m:P(X=1)=lambda e^(-lambda)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8000">That is {m:1-P(X=0)}, which is at least 1. At least 2 also takes away {m:P(X=1)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X=1)=0.2*lambda=0.2*1.60944=0.32189}, so {m:P(X>=2)=1-0.2-0.32189=0.47811}, which is 0.4781. Using the rounded {m:lambda=1.609} gives 0.4780, which is also accepted.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-(P(X=0)+P(X=1))}</li><li><b>M1</b> for {m:P(X=1)=0.2*lambda}, or the cumulative function with {m:lambda=1.609}</li><li><b>A1</b> for 0.4781 (or 0.4780)</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (5 marks) [Edexcel]</h3>
+    <p>A manufacturer&rsquo;s tins each have a faulty seal with probability 0.01, independently. A box holds 300 tins, and {m:X} is the number of faulty tins in a box.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Write down the distribution of {m:X}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>300 independent tins, each faulty with the same probability.</li><li>What kind of count is this?</li></ol>
+      <div class="solution">
+        <p>{m:X sim B(300, 0.01)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:X sim B(300, 0.01)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.8153" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Use a Poisson approximation to find the probability that a box has at most 4 faulty tins. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The approximating mean is {m:np}.</li><li>Use the cumulative function with that mean and {m:x=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.0000">That uses {m:p=0.01} as the mean. The Poisson mean is {m:np=300*0.01}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:lambda=300*0.01=3}, so {m:P(X<=4)} is about 0.81526, which is 0.8153. The exact binomial value is 0.8161.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:"Po"(300*0.01)}, which is {m:"Po"(3)}</li><li><b>A1</b> for 0.8153</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Give two reasons why the Poisson approximation is suitable here. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Look at the number of tins, and at the chance each is faulty.</li><li>The approximation needs one large number and one small number.</li></ol>
+      <div class="solution">
+        <p>The number of tins, {m:n=300}, is large, and the probability of a faulty seal, {m:p=0.01}, is small. So the variance {m:np(1-p)=2.97} is close to the mean {m:np=3}, as in a Poisson distribution.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:n} large (300 tins)</li><li><b>B1</b> for {m:p} small (0.01)</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Where the formula comes from.</b> Take an interval with mean {m:lambda}, and cut it into {m:n} tiny pieces. Each piece is so short that it holds at most one event, and the chance of an event in it is {m:frac(lambda, n)}: the rate times a tiny length. The pieces are independent, so the number of events is {m:B(n, frac(lambda, n))}. The chance of no events is {m:(1-frac(lambda, n))^n}. For {m:lambda=3}: {m:n=10} gives 0.0282, {m:n=100} gives 0.0476, {m:n=1000} gives 0.0496. The exact limit is {m:e^(-3)=0.0498}. (That limit is one way to define {m:e}.) The same thing happens for every number of events, and the limits are the Poisson probabilities.</li>
+      <li><b>Why the mean and the variance are both {m:lambda}.</b> The binomial mean is {m:n*frac(lambda, n)=lambda}. The binomial variance is {m:n*frac(lambda, n)*(1-frac(lambda, n))=lambda(1-frac(lambda, n))}, and as {m:n} grows, {m:frac(lambda, n)} shrinks to 0, so the variance tends to {m:lambda} too. This is also why the approximation in lesson 7 works.</li>
+      <li><b>Why independent Poisson variables add.</b> Cut each source into the same tiny pieces. In each piece, either source may have an event, and the chance of at least one is {m:frac(a, n)+frac(b, n)}, as two events in one piece are far too unlikely to matter. So together they are events at random at rate {m:a+b}.</li>
+      <li><b>Why {m:2X} is not {m:X+Y}.</b> {m:2X} counts every event twice, so its values are 0, 2, 4, &hellip;, and it has variance {m:2^2 lambda=4 lambda}, twice its mean. {m:X+Y} adds two independent counts, which sometimes balance, so its variance is {m:lambda+lambda}, equal to its mean.</li>
+      <li><b>Why {m:0! =1}.</b> The formula must give {m:P(X=0)=e^(-lambda)}, the chance of no events, and {m:lambda^0=1}. So {m:0!} must be 1.</li>
+      <li><b>Why &ldquo;fewer than {m:k}&rdquo; is {m:P(X<=k-1)}.</b> {m:X} takes whole numbers, and the largest whole number below {m:k} is {m:k-1}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Writing {m:P(X>=3)=1-P(X<=3)}. The values taken away are 0, 1 and 2, so it is {m:1-P(X<=2)}.</li>
+      <li>Reading &ldquo;fewer than {m:k}&rdquo; as &ldquo;at most {m:k}&rdquo;, or &ldquo;more than {m:k}&rdquo; as &ldquo;at least {m:k}&rdquo;.</li>
+      <li>Using the mean for one interval when the question is about a longer or shorter one. Rescale first.</li>
+      <li>Adding means that are for different intervals, such as per hour and per 30 minutes, without putting them in the same unit.</li>
+      <li>Treating {m:2X} as Poisson with mean {m:2 lambda}. For two intervals, add independent variables instead.</li>
+      <li>Giving &ldquo;at least one&rdquo; as {m:P(X=1)}. It is {m:1-P(X=0)}.</li>
+      <li>Rounding {m:e^(-lambda)} early. Keep the full value.</li>
+      <li>Forgetting {m:x!} in the formula, or using {m:x} in its place.</li>
+      <li>Calling a Poisson approximation to a binomial exact [Edexcel]. It is close, not equal.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Many degrees use the Poisson distribution. Operational research and computer science courses often use it to model arrivals in queues and traffic on a network. Actuarial science uses it for the number of insurance claims, and physics for counting radioactive decays. Biology and epidemiology courses use it for counts of cases or mutations. Statistics and data science degrees often go on to Poisson regression, for modelling counts.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="poisson">
+      <li><label><input type="checkbox"> say when events can be modelled by a Poisson distribution, and write {m:X sim "Po"(lambda)} for a count</label></li>
+      <li><label><input type="checkbox"> find {m:P(X=x)} with the Poisson formula</label></li>
+      <li><label><input type="checkbox"> find at most, fewer than, at least, more than and between probabilities with the cumulative function</label></li>
+      <li><label><input type="checkbox"> use {m:E(X)=lambda} and {m:Var(X)=lambda}, including to judge whether data fit the model</label></li>
+      <li><label><input type="checkbox"> rescale {m:lambda} for a longer or shorter interval</label></li>
+      <li><label><input type="checkbox"> add independent Poisson variables, and say why {m:2X} is not one</label></li>
+      <li><label><input type="checkbox"> find {m:lambda} from a probability, and the smallest {m:n} with a cumulative probability above a number</label></li>
+      <li><label><input type="checkbox"> say, in context, which condition fails when a Poisson model is not suitable</label></li>
+      <li><label><input type="checkbox"> approximate a binomial distribution with a large {m:n} and a small {m:p} by a Poisson distribution [Edexcel]</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

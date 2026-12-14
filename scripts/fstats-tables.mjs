@@ -12,8 +12,16 @@ const DASH = '&ndash;';
 /** 0.05 -> "5%", 0.025 -> "2.5%", 0.005 -> "0.5%". */
 const asPercent = (p) => `${Number((p * 100).toPrecision(6))}%`;
 const fixed = (decimals) => (value) => (value === undefined ? DASH : value.toFixed(decimals));
-/** Significant figures without an exponent (toPrecision uses one only below 1e-6, which no table reaches). */
-const significant = (figures) => (value) => value.toPrecision(figures);
+/**
+ * Significant figures. toPrecision switches to an exponent (such as 1.234e+4) for a value below 1e-6 or at least
+ * 10 to the power `figures`; the chi-squared table runs from about 0.00004 to about 80, so it never does, and this
+ * refuses a value that would.
+ */
+const significant = (figures) => (value) => {
+  const text = value.toPrecision(figures);
+  if (text.includes('e')) throw new Error(`fstats tables: ${value} cannot be printed to ${figures} significant figures without an exponent`);
+  return text;
+};
 
 const oneAndTwoTailHeads = (tails) => tails.map((p) => `<th scope="col">${asPercent(p)} one tail<br>(${asPercent(2 * p)} two tails)</th>`);
 
