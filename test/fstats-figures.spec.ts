@@ -17,7 +17,7 @@ const FIGURES: Record<string, string> = JSON.parse(execFileSync(
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 test('there is a sample of every added figure', () => {
-  expect(Object.keys(FIGURES).sort()).toEqual(['barsWithMean', 'eventLine']);
+  expect(Object.keys(FIGURES).sort()).toEqual(['barsWithMean', 'eventLine', 'trialStrip']);
 });
 
 for (const [name, svg] of Object.entries(FIGURES)) {

@@ -61,3 +61,26 @@ export function barsWithMean({ mark, ...barOptions }) {
     + `<text class="svg-t small mean-label" x="${fmt(textX)}" y="${fmt(top + 14)}" text-anchor="${anchor}">${label(mark.label)}</text>`;
   return svg.replace('</svg>', `${extra}</svg>`);
 }
+
+const TRIAL_OUTCOMES = new Set(['F', 'S', '?']);
+
+/** A row of boxes, one per trial in order, each holding F (a failure), S (a success) or ? (a trial to fill in), with
+ * the trial number under it. A success box has a thicker border as well as its letter, so it never relies on colour. */
+export function trialStrip({ outcomes, labels, id, title, desc }) {
+  requireMeta('trialStrip', { id, title, desc });
+  if (!Array.isArray(outcomes) || outcomes.length === 0 || outcomes.length > 12) throw new Error('trialStrip: give 1 to 12 outcomes');
+  for (const outcome of outcomes) if (!TRIAL_OUTCOMES.has(outcome)) throw new Error(`trialStrip: an outcome must be F, S or ?, not ${outcome}`);
+  const underneath = labels ?? outcomes.map((_, i) => String(i + 1));
+  if (underneath.length !== outcomes.length) throw new Error('trialStrip: give one label for each outcome');
+  const p = plane({ xmin: 0, xmax: outcomes.length, ymin: 0, ymax: 1, width: 720, height: 220, left: 30, right: 30, top: 30, bottom: 70, grid: false, axes: false, ticks: false });
+  const side = Math.min(p.X(1) - p.X(0) - 12, 110);
+  const top = p.Y(1) + 10;
+  outcomes.forEach((outcome, i) => {
+    const centre = (p.X(i) + p.X(i + 1)) / 2;
+    const look = outcome === 'S' ? 'curve trial-success' : 'axis trial-box';
+    p.raw(`<rect class="${look}" data-trial="${i + 1}" data-outcome="${outcome}" x="${fmt(centre - side / 2)}" y="${fmt(top)}" width="${fmt(side)}" height="${fmt(side)}" rx="8"/>`);
+    p.raw(`<text class="svg-t big" x="${fmt(centre)}" y="${fmt(top + side / 2 + 10)}" text-anchor="middle">${label(outcome)}</text>`);
+    p.raw(`<text class="svg-t small" data-label="${i + 1}" x="${fmt(centre)}" y="${fmt(top + side + 34)}" text-anchor="middle">${label(underneath[i])}</text>`);
+  });
+  return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="trialStrip" data-trials="${outcomes.length}"`);
+}

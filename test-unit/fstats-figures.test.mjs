@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fstats from '../src/book/fstats/figure-lib.mjs';
 import * as stats from '../src/book/stats/figure-lib.mjs';
-import { eventLine, barsWithMean } from '../src/book/fstats/figure-lib.mjs';
+import { eventLine, barsWithMean, trialStrip } from '../src/book/fstats/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fstats-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -49,9 +49,25 @@ test('barsWithMean draws every bar and a dashed line at the mark, between the ri
   assert.throws(() => barsWithMean({ table: [[0, 0.5], [1, 0.5]], mark: { at: 0.5, label: 'm' }, xlabel: 'x', id: 'm', title: '', desc: 'd' }), /title/);
 });
 
+test('the trial strip has one box per trial, in order, with its outcome, and a success box that is not only a colour', () => {
+  const svg = SAMPLES.trialStrip();
+  assert.deepEqual(numbers(svg, 'data-trial'), [1, 2, 3, 4]);
+  assert.deepEqual(attrs(svg, 'data-outcome'), ['F', 'F', 'S', '?']);
+  assert.deepEqual(numbers(svg, 'data-label'), [1, 2, 3, 4]);
+  assert.match(svg, /data-trials="4"/);
+  assert.equal((svg.match(/class="curve trial-success"/g) ?? []).length, 1, 'the success box has its own, thicker border');
+  assert.match(svg, />S<\/text>/);
+  assert.match(trialStrip({ outcomes: ['F', 'S'], labels: ['first', 'second'], ...meta('l') }), /data-label="2"[^>]*>second</);
+  assert.throws(() => trialStrip({ outcomes: ['F', 'X'], ...meta('x') }), /F, S or \?/);
+  assert.throws(() => trialStrip({ outcomes: [], ...meta('x') }), /1 to 12/);
+  assert.throws(() => trialStrip({ outcomes: ['F'], labels: ['a', 'b'], ...meta('x') }), /one label/);
+  assert.throws(() => trialStrip({ outcomes: ['F'], id: 'x', title: '', desc: 'd' }), /title/);
+});
+
 const PINNED = {
   eventLine: '1cfd7bf430aae96e',
   barsWithMean: '72c4fa369f441ab1',
+  trialStrip: '5e0337bdfc97164d',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {
