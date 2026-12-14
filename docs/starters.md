@@ -49,7 +49,7 @@ must never give the answer away: label unknowns `?` or with a letter, and use on
   `class="st-soft"` for a light shaded area with no text on it. The colours and their contrast are in
   `public/css/starters.css`. Keep labels large enough to read on a phone at 320px.
 - **Photo** (`kind: 'photo'`): the file goes in `public/images/starters/` (about 900px wide, small), with `width`,
-  `height`, `alt`, an optional `caption`, a `credit` (author and source, no web address) and a `licence`: `CC0`,
+  `height`, `alt`, an optional `caption`, a `credit` (author and source; the only address allowed is the licence's, written without `https://` or `www`, as CC BY and CC BY-SA ask for it, and it is plain text, not a link) and a `licence`: `CC0`,
   `public domain`, `CC BY` or `CC BY-SA`. Confirm the licence on the source's own page before adding a photo, and
   put the licence name and version in the credit for CC BY and CC BY-SA. The page shows the credit under the photo.
 
