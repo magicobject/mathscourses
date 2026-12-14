@@ -33,3 +33,8 @@ test('takes an aim from the page facts (by lesson number) where the page has non
   assert.match(html, /Adding fractions<\/a><span class="roadmap-aim">Same-sized parts first\.<\/span>/);
   assert.match(html, /Multiplying fractions<\/a><span class="roadmap-aim">From the facts\.<\/span>/);
 });
+
+test('the heading can be changed (KS2: "Your mission plan"), and defaults to "The plan for this page"', () => {
+  assert.match(renderRoadmap(page, 'demo'), /<h2 id="roadmap-title">The plan for this page<\/h2>/);
+  assert.match(renderRoadmap(page, 'demo', {}, { title: 'Your mission plan' }), /<h2 id="roadmap-title">Your mission plan<\/h2>/);
+});

@@ -884,7 +884,7 @@ test.describe('stretch papers', () => {
   });
 
   test('topic pages have a fast route that folds away recaps and check sets', async ({ page }) => {
-    await page.goto('/courses/gcse/fractions.html');
+    await page.goto('/courses/gcse/percentages.html'); // no roadmap there: roadmap pages link these from the plan (test/roadmap.spec.ts)
     const toggle = page.getByRole('button', { name: 'Skip the basics' });
     await toggle.click();
     await expect(page.locator('section.ckw').first()).toBeHidden();

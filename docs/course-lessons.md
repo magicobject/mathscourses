@@ -40,6 +40,16 @@ Read the page as a capable student meeting the topic for the first time who has 
 - **Wording:** plain, short sentences. "just", "simply", "easy", "obviously" and "clearly" are banned. Say numerator and denominator, never top and bottom (A-level and Further). Units in full where they are read aloud.
 - **Layout:** every formula fits a 320px screen (split a long sum into steps; the math-fit specs check this); no page scrolls sideways at 320px.
 
+### The roadmap at the top of every lesson page (owner, 14 Dec 2026)
+
+Every topic or mission page opens its lessons with a roadmap: the page's numbered lesson sections, linked, in order, so a student sees where the page is going and why, then the prerequisites. Piloted on A-level Statistics sampling, GCSE fractions and A-level compound angles (PRs 224, 231, 233, 234); being rolled out course by course, starting with KS2.
+
+- **How to add it.** Put `{roadmap}` straight after the breadcrumb, before `{prereqs}`. The build (`renderRoadmap` in `scripts/book-lib.mjs`) lists every `<h2>N. Name</h2>` with its link, then an "Also on this page" line linking the practice and review sections (Flip it, Spot the mistake, Exam style, I can ...). Pages with a roadmap have no "On this page" box. The box is headed "The plan for this page", or "Your mission plan" on KS2.
+- **Names do the work.** Each section name must say plainly what the section is, to a student who has not read it yet: "Will the decimal stop or recur?", not "Recurring". Review every name when adding the roadmap, and keep names short enough to read at a glance (the exam term first, then a few plain words if the term alone is not enough: "Stratified sampling: a fair share for each group").
+- **An aim line only where the name can't carry it.** `<p class="aim">One sentence.</p>` straight after the heading shows under the section and in the roadmap. Most sections need none.
+- **Renaming a heading changes its link.** Its id comes from its text, so update every link to the old id (lesson plans in `src/book/lessons.mjs`, Skip links, specs); the build fails on a lesson-plan link to a missing id.
+- **Enforced:** KS2 years listed in `ROADMAP_YEARS` (`scripts/build-ks2.mjs`) fail the build without `{roadmap}`; `test/roadmap.spec.ts` checks the pilot pages. Extend both as each course is done.
+
 ## 3. Notation decisions (binding across courses)
 
 - **One meaning per letter on a page.** A letter that names one thing (a point, a vector, a constant, an unknown) is never reused for another on the same page, in any case.

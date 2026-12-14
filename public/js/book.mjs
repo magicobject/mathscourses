@@ -1075,7 +1075,9 @@ function addFastRoute(main, after) {
   find(/^Warm-up/i)?.closest('section')?.classList.add('warmup-sec');
   const bar = el('div', { class: 'fast-route', role: 'group', 'aria-label': 'Fast route for confident students' });
   bar.append(el('span', { class: 'fast-label', text: 'Know the basics?' }));
-  for (const [re, label] of [[/^Exam style/i, 'Jump to exam style'], [/^Going further/i, 'Jump to going further'], [/^I can/i, 'Jump to the checklist']]) {
+  // A page with a roadmap links these from its "Also on this page" line, so the bar does not repeat them.
+  const hasRoadmap = Boolean(main.querySelector('.roadmap'));
+  for (const [re, label] of hasRoadmap ? [] : [[/^Exam style/i, 'Jump to exam style'], [/^Going further/i, 'Jump to going further'], [/^I can/i, 'Jump to the checklist']]) {
     const h = find(re);
     if (h && h.id) bar.append(el('a', { href: `#${h.id}`, class: 'fast-link', text: label }));
   }
@@ -1125,26 +1127,56 @@ function addFastRoute(main, after) {
   }
   if (roadmapSection) main.append(printBar);
   (roadmapSection ?? after).after(bar);
+  if (hasRoadmap) foldReferenceNotesOnPhone(main);
 }
 
-// On a phone, a page with a roadmap shows the "Words you need" strip closed, so the lesson is not pushed down the screen.
-// The heading stays outside the <details>; wider screens show the words open and hide the summary (CSS). Without
-// JavaScript the strip is just the strip.
+// On a phone (600px or less), a page with a roadmap shows the parts above the lesson that are not the lesson closed, so
+// the plan and the warm-up come sooner: the "Words you need" strip (foldWordsOnPhone) and the reference notes
+// (foldReferenceNotesOnPhone). Wider screens keep them open and hide the summary (CSS). Without JavaScript nothing folds.
 const PHONE_WIDTH_QUERY = '(max-width: 600px)';
-function foldWordsOnPhone(main) {
-  const strip = main.querySelector('.roadmap') && main.querySelector('.words-strip');
-  if (!strip) return;
+
+/** Move everything in `box` except `keep` (a heading, so the outline does not change) into a <details> that is closed on a phone. */
+function foldOnPhone(box, summaryText, foldClass, keep = null) {
   const phone = window.matchMedia(PHONE_WIDTH_QUERY);
-  const heading = strip.querySelector(':scope > h2');
-  const fold = el('details', { class: 'words-fold' });
-  fold.append(el('summary', { text: `Show the ${strip.querySelectorAll('dt').length} words` }));
-  const body = el('div', { class: 'words-fold-body' });
-  for (const child of [...strip.childNodes]) if (child !== heading) body.append(child);
+  const fold = el('details', { class: `phone-fold ${foldClass}` });
+  fold.append(el('summary', { text: summaryText }));
+  const body = el('div', { class: `${foldClass}-body` });
+  for (const child of [...box.childNodes]) if (child !== keep) body.append(child);
   fold.append(body);
-  strip.append(fold);
+  box.append(fold);
   const syncWithScreen = () => { fold.open = !phone.matches; };
   phone.addEventListener('change', syncWithScreen);
   syncWithScreen();
+}
+
+function foldWordsOnPhone(main) {
+  if (main.matches('.ks2, .ks3')) return; // KS2 and KS3 fold their own (initFolds in ks-ui.mjs)
+  const strip = main.querySelector('.roadmap') && main.querySelector('.words-strip');
+  if (!strip) return;
+  foldOnPhone(strip, `Show the ${strip.querySelectorAll('dt').length} words`, 'words-fold', strip.querySelector(':scope > h2'));
+}
+
+// Reference notes between the plan and the warm-up that start with a bold title ("Which exam boards need this?",
+// "Calculator.", "Formula sheet.") fold under that title. Not the first note in a box that holds an in-page link
+// ("Before you start" with its Skip link), and not the Further Maths "learn this early" box.
+function foldReferenceNotesOnPhone(main) {
+  if (main.matches('.ks2, .ks3')) return; // KS2 and KS3 fold their own (initFolds in ks-ui.mjs)
+  const roadmap = main.querySelector('.roadmap');
+  const warm = main.querySelector('.warmup-sec');
+  if (!roadmap || !warm) return;
+  for (const note of main.querySelectorAll('.key:not(.learn-early) > p')) {
+    const title = note.firstElementChild;
+    const isAfterPlan = Boolean(roadmap.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const isBeforeWarmUp = Boolean(note.compareDocumentPosition(warm) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const holdsSkipLink = note === note.parentElement.firstElementChild && note.parentElement.querySelector('a[href^="#"]') !== null;
+    if (!isAfterPlan || !isBeforeWarmUp || holdsSkipLink) continue;
+    if (title?.tagName !== 'B' || note.firstChild !== title) continue;
+    if (note.querySelector('a.term')) continue; // glossary links stay out of folds (test/mech-book.spec.ts)
+    const wrapper = el('div', { class: 'note-fold' });
+    note.replaceWith(wrapper);
+    wrapper.append(note);
+    foldOnPhone(wrapper, title.textContent.replace(/[.:]\s*$/, ''), 'reference-fold');
+  }
 }
 
 // ---------- listen (the browser's own voice; nothing is sent anywhere) ----------
@@ -1663,13 +1695,16 @@ function keyPageTools() {
 }
 
 // A display equation wider than the screen scrolls sideways. A scrollable box must be reachable by keyboard,
-// so only the ones that really overflow become focusable (the rest are not extra Tab stops).
+// so only the ones that really overflow become focusable (the rest are not extra Tab stops). Each one is a region,
+// and two regions with the same name are a landmark-unique fault, so each is numbered in page order.
 function enhanceEquations() {
+  let wideEquationNumber = 0;
   for (const eq of document.querySelectorAll('.eq')) {
     if (eq.scrollWidth > eq.clientWidth + 1) {
+      wideEquationNumber += 1;
       eq.setAttribute('tabindex', '0');
       eq.setAttribute('role', 'region');
-      eq.setAttribute('aria-label', 'Equation (scroll sideways if it does not fit)');
+      eq.setAttribute('aria-label', `Equation ${wideEquationNumber} (scroll sideways if it does not fit)`);
     }
   }
 }
