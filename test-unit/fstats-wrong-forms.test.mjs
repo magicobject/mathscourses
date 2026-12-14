@@ -25,7 +25,7 @@ const valueOf = (form) => (FRACTION.test(form) ? form.split('/').map(Number).red
 const significantDigits = (form) => form.replace(/^-?0*\.?0*/, '').replace('.', '').length;
 
 // A page still being written is left out until its own review: take it off this list then.
-const STILL_BEING_WRITTEN = new Set(['continuous-random-variables.html']);
+const STILL_BEING_WRITTEN = new Set([]);
 const pages = readdirSync(FSTATS_PAGES_FOLDER).filter((name) => name.endsWith('.html') && !STILL_BEING_WRITTEN.has(name));
 const groups = pages.flatMap((page) => {
   const source = readFileSync(join(FSTATS_PAGES_FOLDER, page), 'utf8');
