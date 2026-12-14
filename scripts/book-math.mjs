@@ -24,10 +24,11 @@
 // toMathML(src) gives the <math> element; toLinear(src) gives the plain-text form used in answer keys,
 // search results and as the MathML alttext (for example "(x^2 + 5x + 4)/(x - 1)").
 
-const WORDS = new Set(['sin', 'cos', 'tan', 'sec', 'cosec', 'cot', 'arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'sech', 'cosech', 'coth', 'arsinh', 'arcosh', 'artanh', 'arcsinh', 'arccosh', 'arctanh', 'ln', 'log', 'exp', 'lim', 'max', 'min', 'det', 'mod', 'rad']);
+const WORDS = new Set(['sin', 'cos', 'tan', 'sec', 'cosec', 'cot', 'arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'sech', 'cosech', 'coth', 'arsinh', 'arcosh', 'artanh', 'arcsinh', 'arccosh', 'arctanh', 'ln', 'log', 'exp', 'lim', 'max', 'min', 'det', 'mod', 'rad', 'Var']);
 const GREEK = {
   pi: 'π', theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ',
   lambda: 'λ', mu: 'μ', sigma: 'σ', phi: 'φ', omega: 'ω', epsilon: 'ε', rho: 'ρ', tau: 'τ',
+  chi: '\u03c7', nu: '\u03bd', // chi-squared and degrees of freedom (Further Statistics)
 };
 const FUNCS = new Set(['frac', 'sqrt', 'root', 'abs', 'vec', 'hat', 'int', 'sum', 'lim', 'col', 'nCr', 'mat', 'dmat', 'bar']);
 const MAX_MATRIX_SIDE = 4;

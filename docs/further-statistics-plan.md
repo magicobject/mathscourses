@@ -50,7 +50,7 @@ A sixth interactive course, beside A-level Pure, Further Pure, A-level Statistic
 ## 0. Status and decisions
 
 - The owner asked for this plan on 14 Dec 2026. Building the course reverses decision 2 of the A-level Statistics plan ("Further Statistics is not built for now"): record the owner's go-ahead here before stage E3 merges.
-- The syllabus is **not yet verified for Edexcel, OCR A or MEI** (syllabus section 7). Stage E0 closes that. Nothing in `topics.mjs` is frozen before it.
+- **Stage E0 done (14 Dec 2026):** every board's specification and formulae booklet read at source (syllabus sections 1 and 7). The topic list is frozen at **33 topics**: E0 added `goodness-of-fit-continuous` (Part 3, OCR A 5.06c), took MEI off `exponential-distribution` (knowledge not expected), and settled every board line below. Board-only lessons follow the syllabus: Yates [AQA, OCR A], Spearman ties [Edexcel], residuals [Edexcel, MEI], coded regression [OCR A], x on y [MEI, OCR A], the Poisson approximation to a binomial [Edexcel].
 
 Decisions the owner needs to make (recommendation in brackets):
 
@@ -79,9 +79,9 @@ Decisions the owner needs to make (recommendation in brackets):
 |---|---|---|
 | Part 1 | Discrete random variables, tests on counts, correlation and regression | 10 |
 | Part 2 | Continuous random variables, estimation and tests on means | 12 |
-| Part 3 | Topics for one or two boards | 10 |
+| Part 3 | Topics for one or two boards | 11 |
 
-32 topics. Ids, titles, strands, needs, boards and flip lines are in syllabus section 4 and go into `src/book/fstats/topics.mjs` (the single source) unchanged, once E0 has confirmed them. Part 1 matches, at heading level, what OCR's AS statistics paper and MEI's statistics minor cover. A Part 1 topic never needs a Part 2 or Part 3 topic of this course.
+33 topics (E0 added `goodness-of-fit-continuous`). Ids, titles, strands, needs, boards and flip lines are in syllabus section 4 and go into `src/book/fstats/topics.mjs` (the single source) unchanged, once E0 has confirmed them. Part 1 matches, at heading level, what OCR's AS statistics paper and MEI's statistics minor cover. A Part 1 topic never needs a Part 2 or Part 3 topic of this course.
 
 Hub pages: `index` (the hub), `glossary`, `tables` (statistical tables) and, in the last batch, `boards` ("Which topics does my board need?").
 
@@ -233,7 +233,7 @@ The topic's row in `topics.mjs` is not edited by an author. A topic is live when
 - Never renumber or reorder questions on a live page (question ids are positions).
 
 ### 6c. Page facts for this course
-`facts.buildsOn` has one phrase for every need, no more and no fewer. `facts.examBoards` must name every board in the topic's `boards` and no other (`test-unit/fstats-page-facts.test.mjs`), and says "check your own board's specification" for anything the syllabus marks ◇. `facts.calculator.use` says which functions of the student's own calculator the page uses, that the calculator on the page is a scientific one, and which table the page prints. `usesGravity` is refused.
+`facts.buildsOn` has one phrase for every need, no more and no fewer. `facts.examBoards` must name every board in the topic's `boards` and no other (`test-unit/fstats-page-facts.test.mjs`), and says "check your own board's specification" for anything the syllabus leaves open. `facts.calculator.use` says which functions of the student's own calculator the page uses, that the calculator on the page is a scientific one, and which table the page prints. `usesGravity` is refused.
 
 ### 6d. "Where this is used at university"
 One short paragraph (40 to 80 words) from the topic's sheet. It names kinds of degree and kinds of module, never an institution, never a link, and hedges ("many", "often"): universities differ, and course-lessons rule 14 (no overclaims) applies.
@@ -249,7 +249,7 @@ One short paragraph (40 to 80 words) from the topic's sheet. It names kinds of d
 - **Tests:** H<sub>0</sub>, H<sub>1</sub>; "at the 5% significance level"; conclusions in the A-level Statistics wording ("There is evidence at the 5% level to suggest that ..." / "There is not enough evidence ..."), never "accept H<sub>0</sub>" and never "proves".
 - **Chi-squared:** the calculated statistic is X&sup2;; the distribution is &chi;&sup2; "with 4 degrees of freedom", &nu; for degrees of freedom when reading a table. On chi-squared pages the modelled variable takes a context letter (C for calls), never X.
 - **t:** the statistic is t with n &minus; 1 degrees of freedom; t is never also a dummy variable on that page. **Generating functions:** G<sub>X</sub>(t).
-- **Wilcoxon:** W<sub>+</sub>, W<sub>&minus;</sub>, T the smaller; rank-sum W for the smaller sample of size m. ◇ Match the boards' letters at E0.
+- **Wilcoxon:** W<sub>+</sub>, W<sub>&minus;</sub>, T the smaller; rank-sum W for the smaller sample of size m: the letters of OCR A's tables (E0). MEI's booklet also calls the signed-rank statistic T.
 - **Critical values:** every question that needs one has its table on the page. No test statistic lies within 2% of its critical value, and no p-value within 0.005 of the level (per-topic unit test).
 - **Reading a table is not a typed question** (the answer would be data on the page): make it multiple choice, or ask for the statistic or the decision. `fstats-no-repeat` does not treat a generated table as "printed earlier".
 
@@ -294,7 +294,7 @@ Each batch needs only topics already live in this course. One topic per branch a
 | 8 | `large-sample-tests`, `t-tests`, `type-errors-power` | Part 2 complete |
 | 9 | `negative-binomial`, `probability-generating-functions`, `power-functions` | Part 3, Edexcel Further Statistics 1 |
 | 10 | `difference-of-means`, `paired-pooled-t`, `variance-f-tests` | Part 3, Edexcel Further Statistics 2 |
-| 11 | `arrangements-selections`, `functions-of-random-variables`, `sign-wilcoxon`, `wilcoxon-rank-sum` | Part 3, OCR A and MEI |
+| 11 | `arrangements-selections`, `functions-of-random-variables`, `goodness-of-fit-continuous`, `sign-wilcoxon`, `wilcoxon-rank-sum` | Part 3, OCR A and MEI |
 | 12 | `boards.html`, links, sitemap, full suite, final reviews | Section 10 |
 
 **Batch 1 is done when:** both pages build; each has its numbered lessons with a check set after each, a Flip it, Spot the mistake, mixed review, at least four exam-style questions, "Where this is used at university", and (`poisson`) "When this model fails"; `test-unit/fstats-expectation-variance.test.mjs` and `fstats-poisson.test.mjs` recompute every key; no-repeat, page-facts, structure, figures and book specs pass under test scope `fstats`; the clarity review and the maths gate have passed; `ux-designer` has seen both.
@@ -376,7 +376,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Links: back `st:binomial`, `st:hypothesis-binomial`; forward `negative-binomial`, `chi-squared-goodness-of-fit`, `exponential-distribution` (its continuous partner).
 - Uni: probability modules (waiting times, lack of memory); reliability engineering; computer science (expected number of retries, randomised algorithms).
 
-**`hypothesis-poisson` — Hypothesis tests with the Poisson distribution** (AQA, Edexcel FS1; others ◇)
+**`hypothesis-poisson` — Hypothesis tests with the Poisson distribution** (AQA, Edexcel FS1; not OCR A or MEI)
 - Objectives: set hypotheses about &lambda; for the interval observed; one- and two-tailed tests by p-value; critical regions and the actual significance level; conclude in context.
 - Roadmap: 1. Setting up: the rate for the interval you observed. 2. One-tailed tests with a p-value. 3. Critical regions and the actual significance level. 4. Two-tailed tests. 5. Writing the conclusion.
 - Worked: accidents at a junction after a new layout (lower tail); errors on a website over three days (upper tail, rescaled); the critical region for an upper-tail test; a two-tailed test.
@@ -388,7 +388,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Uni: statistical inference modules (exact tests for counts); public health (is a cluster of cases unusual?); quality control; counting experiments in physics.
 
 **`chi-squared-contingency` — Chi-squared tests for association** (all boards)
-- Objectives: read a contingency table; expected frequencies under no association; X&sup2; = &Sigma;(O &minus; E)&sup2;/E; degrees of freedom (rows &minus; 1)(columns &minus; 1); carry out the test with a critical value or a p-value; combine rows or columns when an expected frequency is below 5; Yates' correction for a 2 by 2 table [AQA; OCR A ◇]; say which cells drive the result [AQA].
+- Objectives: read a contingency table; expected frequencies under no association; X&sup2; = &Sigma;(O &minus; E)&sup2;/E; degrees of freedom (rows &minus; 1)(columns &minus; 1); carry out the test with a critical value or a p-value; combine rows or columns when an expected frequency is below 5; Yates' correction for a 2 by 2 table [AQA, OCR A; MEI does not expect it]; say which cells drive the result [AQA].
 - Roadmap: 1. Observed and expected: what "no association" predicts. 2. Measuring the gap: the X&sup2; statistic. 3. Degrees of freedom. 4. The test from start to finish. 5. Small expected frequencies: combining. 6. The 2 by 2 table and Yates' correction [AQA, OCR A]. 7. Where the association comes from.
 - Worked: travel to school by year group (2 by 3, expected values only); a full 3 by 3 test; a table where two columns must be merged first; a 2 by 2 table with the correction; reading the largest contributions.
 - Flip it: from totals and expected values back to a missing observed count; from the degrees of freedom and the number of rows to the number of columns.
@@ -422,7 +422,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Uni: research methods in psychology, biology and the social sciences; econometrics (covariance and correlation); finance (how assets move together); data science (choosing features).
 
 **`spearman-rank` — Spearman's rank correlation coefficient** (Edexcel FS2, OCR A, MEI)
-- Objectives: rank data; r<sub>s</sub> = 1 &minus; 6&Sigma;d&sup2;/(n(n&sup2; &minus; 1)); tied ranks ◇; test for association with the table; choose between r and r<sub>s</sub>.
+- Objectives: rank data; r<sub>s</sub> = 1 &minus; 6&Sigma;d&sup2;/(n(n&sup2; &minus; 1)); tied ranks [Edexcel; OCR A and MEI exclude them]; test for association with the table; choose between r and r<sub>s</sub>.
 - Roadmap: 1. Ranks, and why use them. 2. The formula. 3. Tied ranks. 4. Testing for association. 5. Product moment or rank?
 - Worked: two judges ranking seven entries; measurements turned into ranks; a pair of tied values; a one-tailed test; a curved but always-rising pattern.
 - Flip it: from r<sub>s</sub> and n to &Sigma;d&sup2;; the ranks that give &minus;1.
@@ -433,8 +433,8 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Uni: psychology and social science (ratings and ordered scales); ecology field work; medicine (skewed measurements); non-parametric statistics modules.
 
 **`regression` — Least squares regression lines** (Edexcel FS2, OCR A, MEI)
-- Objectives: explanatory and response variables; the least squares idea; b = S<sub>xy</sub>/S<sub>xx</sub>, a from the means; interpret a and b; interpolate, and say why not to extrapolate; residuals and the residual sum of squares [Edexcel]; coded data [Edexcel]; the line of x on y and which line to use [OCR A, MEI ◇].
-- Roadmap: 1. The best line: least squares. 2. Finding the line of y on x. 3. Using and interpreting the line. 4. Residuals. 5. Coded data [Edexcel]. 6. The line of x on y, and which line to use [OCR A, MEI].
+- Objectives: explanatory and response variables; the least squares idea; b = S<sub>xy</sub>/S<sub>xx</sub>, a from the means; interpret a and b; interpolate, and say why not to extrapolate; residuals [Edexcel, MEI] and the residual sum of squares [Edexcel]; coded data [OCR A]; the line of x on y and which line to use [MEI, OCR A].
+- Roadmap: 1. The best line: least squares. 2. Finding the line of y on x. 3. Using and interpreting the line. 4. Residuals [Edexcel, MEI]. 5. Coded data [OCR A]. 6. The line of x on y, and which line to use [OCR A, MEI].
 - Worked: fertiliser and yield (x controlled); the line from summaries; a prediction inside the data; residuals that pick out an unusual point; decoding a line; two random variables and the second line.
 - Flip it: from the line and the mean of x to the mean of y; from a residual to the observed value.
 - Slips: b = S<sub>xy</sub>/S<sub>yy</sub>; a from the means the wrong way round; extrapolating; rearranging y on x to predict x; residual with the wrong sign; coded and uncoded values mixed; b read as a correlation.
@@ -489,7 +489,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - When this model fails: arrivals that bunch; values near a limit.
 - Uni: simulation and Monte Carlo methods (every other distribution is generated from uniform numbers); numerical analysis (rounding error); signal processing (quantisation noise).
 
-**`exponential-distribution` — The exponential distribution** (AQA, OCR A ◇, MEI ◇)
+**`exponential-distribution` — The exponential distribution** (AQA, OCR A; MEI does not expect it)
 - Objectives: density &lambda;e<sup>&minus;&lambda;x</sup>; F = 1 &minus; e<sup>&minus;&lambda;x</sup>; mean 1/&lambda; and variance 1/&lambda;&sup2;, with proof; the median; gaps between Poisson events; lack of memory.
 - Roadmap: 1. Waiting for the next event. 2. The density and F. 3. Probabilities. 4. Mean and variance, with proof. 5. From Poisson counts to exponential waits. 6. No memory.
 - Worked: time to the next call; P(X &gt; t); the two proofs; a rate per hour turned into a wait in minutes.
@@ -545,7 +545,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Links: back `estimators`, `st:normal`; forward `t-tests`, `difference-of-means`, `variance-f-tests`.
 - Uni: every empirical degree reports intervals (medicine, psychology, economics); interval estimation in statistical inference; uncertainty in physics and engineering; margins of error in polling.
 
-**`large-sample-tests` — Testing a mean with a large sample** (Edexcel FS2, OCR A, MEI ◇)
+**`large-sample-tests` — Testing a mean with a large sample** (Edexcel FS2, OCR A, MEI)
 - Objectives: test a mean when the population is not known to be normal or its variance is unknown, using the central limit theorem and s; say which assumptions were needed; link a test to an interval.
 - Roadmap: 1. What changes when you do not know the population. 2. The test statistic. 3. p-values and critical values. 4. Saying which assumptions you used. 5. Tests and confidence intervals agree.
 - Worked: reaction times of 80 people; a two-tailed test from summaries; the same data as an interval.
@@ -567,7 +567,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Links: back `confidence-intervals`, `st:hypothesis-normal`; forward `paired-pooled-t`, `variance-f-tests`.
 - Uni: the standard test in laboratory science, medicine, psychology and engineering reports; statistical inference; tests on regression coefficients in econometrics.
 
-**`type-errors-power` — Type I and Type II errors, and power** (AQA, Edexcel FS1; others ◇)
+**`type-errors-power` — Type I and Type II errors, and power** (AQA, Edexcel FS1; not OCR A or MEI)
 - Objectives: define the two errors in context; P(Type I) as the significance level, or the actual level for a discrete test; P(Type II) for a stated alternative, for binomial, Poisson and normal tests; power; how the level and the sample size trade the errors.
 - Roadmap: 1. Two ways a test can be wrong. 2. Type I errors and the significance level. 3. Type II errors for a binomial or Poisson test. 4. Type II errors for a normal mean. 5. Power. 6. Trading one error for the other.
 - Worked: a screening test in context; the actual level of a binomial test; P(Type II) for a Poisson test at a stated rate; the same for a normal mean; power, and a larger sample.
@@ -580,7 +580,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 
 ### Part 3 (each page says which boards need it; others can skip it)
 
-**`arrangements-selections` — Arrangements, selections and probability** (OCR A ◇)
+**`arrangements-selections` — Arrangements, selections and probability** (OCR A)
 - Objectives: arrangements in a line, with repeats and with restrictions; selections; selections from groups; probability by counting.
 - Roadmap: 1. Arranging objects in a line. 2. Repeated objects. 3. Restrictions: together, apart, fixed places. 4. Choosing without order. 5. Choosing from groups. 6. Probability by counting.
 - Worked: letters of a word with a repeat; two people who must not sit together; a committee from two groups; the probability that a random arrangement has a property.
@@ -591,7 +591,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Links: back `al:binomial-positive`, `st:probability-laws`.
 - Uni: discrete mathematics and combinatorics in maths and computer science; probability (counting outcomes); statistical physics (counting states); coding and cryptography.
 
-**`negative-binomial` — The negative binomial distribution** (Edexcel FS1 ◇)
+**`negative-binomial` — The negative binomial distribution** (Edexcel FS1)
 - Objectives: trials up to the r-th success; the formula; mean r/p and variance r(1 &minus; p)/p&sup2;; choose between binomial, geometric and negative binomial.
 - Roadmap: 1. Waiting for the r-th success. 2. Building the formula. 3. Mean and variance. 4. Binomial, geometric or negative binomial?
 - Worked: the third faulty item; the formula built from "r &minus; 1 successes, then a success"; a sum of r geometric waits.
@@ -602,7 +602,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - When this model fails: as for `geometric`.
 - Uni: probability; ecology and epidemiology (counts more spread out than Poisson); genomics (models for sequencing counts); insurance.
 
-**`probability-generating-functions` — Probability generating functions** (Edexcel FS1 ◇)
+**`probability-generating-functions` — Probability generating functions** (Edexcel FS1)
 - Objectives: G<sub>X</sub>(t) = E(t<sup>X</sup>); G(1) = 1; read probabilities from coefficients; the standard generating functions; mean G&prime;(1); variance G&Prime;(1) + G&prime;(1) &minus; (G&prime;(1))&sup2;; a sum of independent variables by multiplying; aX + b.
 - Roadmap: 1. A distribution stored in a polynomial. 2. G(1) = 1 and finding unknowns. 3. The mean: G&prime;(1). 4. The variance. 5. The standard generating functions. 6. Sums of independent variables: multiply. 7. The generating function of aX + b.
 - Worked: a four-value table as a polynomial; a mean and variance by differentiating; the binomial and Poisson functions derived; two Poisson variables added.
@@ -613,7 +613,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Links: back `poisson`, `negative-binomial`, `discrete-uniform-binomial`, `linear-combinations`, `al:differentiation-rules`, `al:binomial-general`.
 - Uni: probability and stochastic processes (branching processes, random sums), leading to moment generating functions; generating functions in combinatorics and the analysis of algorithms; queueing theory.
 
-**`power-functions` — Size and power functions** (Edexcel FS1 ◇)
+**`power-functions` — Size and power functions** (Edexcel FS1)
 - Objectives: the size of a test; the power as a function of the true parameter for binomial and Poisson tests; draw and read a power function; compare two tests.
 - Roadmap: 1. Size: the probability of a Type I error. 2. Power as a function of the true parameter. 3. Drawing and reading a power function. 4. Comparing two tests.
 - Flip it: from a power function's formula back to the critical region.
@@ -623,7 +623,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Links: back `type-errors-power`.
 - Uni: the theory of statistical inference (most powerful tests); planning experiments and clinical trials.
 
-**`functions-of-random-variables` — The distribution of a function of a random variable** (OCR A ◇)
+**`functions-of-random-variables` — The distribution of a function of a random variable** (OCR A)
 - Objectives: find the cumulative function of Y = g(X) through F, for increasing and decreasing g; then the density of Y; give the range of Y.
 - Roadmap: 1. A new variable from an old one. 2. The method: go through F. 3. Decreasing functions. 4. From the cumulative function to the density of Y.
 - Flip it: from the density of Y back to the function g.
@@ -633,7 +633,18 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Links: back `cumulative-distribution-functions`, `al:functions`.
 - Uni: probability (change of variable); simulation (turning uniform numbers into any distribution); physics (the distribution of energy from that of speed).
 
-**`difference-of-means` — Comparing two means** (Edexcel FS2 ◇)
+**`goodness-of-fit-continuous` — Goodness of fit for continuous models** (OCR A; added at E0)
+- Objectives: classes for a continuous variable; expected frequencies from a density, a continuous uniform, an exponential and a normal model; open end classes; degrees of freedom with estimated parameters; combining classes.
+- Roadmap: 1. Classes for a continuous variable. 2. Expected frequencies from a density. 3. Fitting a normal model. 4. Estimated parameters and degrees of freedom. 5. Open end classes and combining.
+- Worked: times between arrivals against an exponential model; heights against a normal with mean and standard deviation estimated; a density given as a formula.
+- Flip it: from an expected frequency back to a class boundary.
+- Slips: end classes left closed, so the expected values do not add to the total; degrees of freedom not reduced for each estimate; probabilities not multiplied by the total; a class boundary from the rounded data.
+- Figures: `densityCurve` with the classes marked; `comparisonBars`.
+- Glossary: class boundary (continuous), open class.
+- Links: back `chi-squared-goodness-of-fit`, `continuous-random-variables`, `st:normal`.
+- Uni: model checking in statistics; reliability and survival data in engineering; checking normality before a t-test in laboratory science.
+
+**`difference-of-means` — Comparing two means** (Edexcel FS2)
 - Objectives: the distribution of a difference of two sample means; test whether two means differ, with known variances or large samples; an interval for the difference.
 - Roadmap: 1. The difference of two sample means. 2. Testing whether two means differ. 3. Large samples with unknown variances. 4. A confidence interval for the difference.
 - Flip it: the difference in sample means that would be significant.
@@ -643,7 +654,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Links: back `large-sample-tests`, `linear-combinations`, `confidence-intervals`; forward `paired-pooled-t`.
 - Uni: A/B testing; clinical trials (treatment against control); policy evaluation in economics; experiments in psychology.
 
-**`paired-pooled-t` — Paired and two-sample t-tests** (Edexcel FS2 ◇; MEI paired ◇)
+**`paired-pooled-t` — Paired and two-sample t-tests** (Edexcel FS2; MEI has paired intervals only)
 - Objectives: test paired data through the differences; pool two sample variances; the two-sample t-test and interval; choose the design; state assumptions.
 - Roadmap: 1. Paired data: test the differences. 2. Two independent samples: pooling the variance. 3. The two-sample t-test. 4. A confidence interval for the difference. 5. Paired or two-sample?
 - Flip it: from a pooled variance back to one sample's variance.
@@ -653,7 +664,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Links: back `t-tests`, `difference-of-means`; forward `variance-f-tests` (checking equal variances).
 - Uni: before-and-after studies in medicine, psychology, sports science and agriculture; the step before analysis of variance.
 
-**`variance-f-tests` — Tests and intervals for variances** (Edexcel FS2 ◇)
+**`variance-f-tests` — Tests and intervals for variances** (Edexcel FS2)
 - Objectives: (n &minus; 1)S&sup2;/&sigma;&sup2; has a chi-squared distribution; an interval for a variance; test a variance; the F-distribution; test whether two variances are equal.
 - Roadmap: 1. How a sample variance varies: chi-squared again. 2. A confidence interval for a variance. 3. Testing a variance. 4. Comparing two variances: the F-distribution. 5. The F-test.
 - Flip it: from an interval for the variance back to s&sup2;.
@@ -663,8 +674,8 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Links: back `t-tests`, `chi-squared-contingency`.
 - Uni: quality control and process capability in engineering; analysis of variance and regression F-tests in statistics, econometrics and psychology; comparing volatility in finance.
 
-**`sign-wilcoxon` — The sign test and the Wilcoxon signed-rank test** (OCR A ◇, MEI ◇)
-- Objectives: what a non-parametric test is; the sign test for a median, and for pairs; rank the absolute differences; W<sub>+</sub>, W<sub>&minus;</sub> and T; the table; pairs; choose between sign, Wilcoxon and t; a normal approximation [OCR A ◇].
+**`sign-wilcoxon` — The sign test and the Wilcoxon signed-rank test** (OCR A; MEI the one-sample signed-rank test only)
+- Objectives: what a non-parametric test is; the sign test for a median, and for pairs; rank the absolute differences; W<sub>+</sub>, W<sub>&minus;</sub> and T; the table; pairs; choose between sign, Wilcoxon and t; a normal approximation [OCR A].
 - Roadmap: 1. Tests that do not assume a normal population. 2. The sign test. 3. Ranking the differences: the Wilcoxon signed-rank test. 4. Paired samples. 5. Sign, Wilcoxon or t? 6. Large samples: a normal approximation [OCR A].
 - Flip it: the sets of signs that would reject.
 - Slips: signed values ranked; the larger sum used; rejecting for a large T; zero differences kept; wrong tail column.
@@ -673,7 +684,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Links: back `st:hypothesis-binomial`, `st:measures`; forward `wilcoxon-rank-sum`.
 - Uni: non-parametric statistics; medicine and psychology (small samples, ordered or skewed outcomes); ecology.
 
-**`wilcoxon-rank-sum` — The Wilcoxon rank-sum test** (OCR A ◇)
+**`wilcoxon-rank-sum` — The Wilcoxon rank-sum test** (OCR A)
 - Objectives: two independent samples ranked together; W for the smaller sample; the table; a normal approximation; choose between this and the signed-rank test.
 - Roadmap: 1. Two independent samples, no normal assumption. 2. Ranking the two samples together. 3. The test statistic and its table. 4. A normal approximation. 5. Which test?
 - Flip it: the rank sum the other sample must have.
@@ -697,6 +708,6 @@ Book id and `mc-fstats-v1`; the URL; topic ids; position-based question ids; boa
 | Statistics-only change breaks this course unseen | The Statistics figure library and stylesheet become shared files in the test scope |
 | Shared engine edits | Byte-identical gate on E1 and E2 |
 | Year 2 and Further Pure prerequisites | "Just enough of ..." boxes; Part 1 needs listed and pinned in a unit test |
-| Size (32 topics) | Parts 1 and 2 are a full course for most students; Part 3 waits for the owner |
+| Size (33 topics) | Parts 1 and 2 are a full course for most students; Part 3 waits for the owner |
 | Third copy of the no-repeat checker | Copy now (house pattern); backlog item to extract it |
 

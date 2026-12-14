@@ -8,7 +8,7 @@ import { join } from 'node:path';
 
 const COURSES = join(import.meta.dirname, '..', 'public', 'courses');
 // The A-level and Further books. KS2 and GCSE still have blank headers (a known follow-up), so they are not checked yet.
-const BOOKS = ['a-level', 'a-level-statistics', 'a-level-mechanics', 'further-pure'];
+const BOOKS = ['a-level', 'a-level-statistics', 'a-level-mechanics', 'further-pure', 'further-statistics'];
 
 function builtPages(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

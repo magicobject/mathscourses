@@ -22,7 +22,7 @@ test.describe('the Statistics book is public: linked from the home, Courses and 
   test('only the home page, the Courses page and the A-level Pure home page link to it, once each, to its hub; the sitemap lists its hub and data page but no answer key', async ({ page }) => {
     const toBook = 'a[href*="a-level-statistics"], a[href*="statistics"][href*="courses"]';
     const linkedFrom: Record<string, string> = { '/index.html': 'courses/a-level-statistics/', '/courses/': 'a-level-statistics/', '/courses/a-level/': '../a-level-statistics/' };
-    const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/further-pure/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
+    const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
     for (const path of [...ALL_PAGES.map((p) => p.path), ...otherHubs]) {
       await page.goto(path);
       const expected = linkedFrom[path];

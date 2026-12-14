@@ -1,0 +1,42 @@
+/* The Further Statistics book (public/courses/further-statistics/). Hand-maintained, like book.css. Loaded after
+   book.css, book-alevel.css (the maths and figure styles every advanced book shares, and the .chip-other-book style
+   for a prerequisite in another book) and book-stats.css (the statistics figures and the data table, reused here).
+
+   COLOUR TOKENS: the six strands reuse six of the A-level colour pairs, which were computed against WCAG AA (text
+   colour on white, paper, paper-dim and its own tint; see the table at the top of book-alevel.css):
+     fs-probability  = algebra          #6a3aa2   7.66 / 7.04 / 6.33 / 6.23
+     fs-discrete     = trigonometry     #1c7338   5.90 / 5.42 / 4.87 / 4.90
+     fs-continuous   = integration      #3a3fa8   8.55 / 7.85 / 7.06 / 6.90
+     fs-estimation   = sequences        #7a5800   6.51 / 5.98 / 5.38 / 5.38
+     fs-testing      = differentiation  #ad1f5c   6.71 / 6.17 / 5.55 / 5.41
+     fs-bivariate    = coordinate       #1a5bb0   6.63 / 6.09 / 5.48 / 5.46
+   Nothing new is invented here, so there is nothing new to measure. Colour is never the only signal: every chip,
+   node and legend entry carries the strand's name. */
+
+:root{
+  --c-fs-probability:var(--c-al-algebra);         --t-fs-probability:var(--t-al-algebra);
+  --c-fs-discrete:var(--c-al-trigonometry);       --t-fs-discrete:var(--t-al-trigonometry);
+  --c-fs-continuous:var(--c-al-integration);      --t-fs-continuous:var(--t-al-integration);
+  --c-fs-estimation:var(--c-al-sequences);        --t-fs-estimation:var(--t-al-sequences);
+  --c-fs-testing:var(--c-al-differentiation);     --t-fs-testing:var(--t-al-differentiation);
+  --c-fs-bivariate:var(--c-al-coordinate);        --t-fs-bivariate:var(--t-al-coordinate);
+}
+
+.book.strand-fs-probability,.pyr-node.strand-fs-probability,.g-entry.strand-fs-probability{--strand:var(--c-fs-probability);--tint:var(--t-fs-probability);}
+.book.strand-fs-discrete,.pyr-node.strand-fs-discrete,.g-entry.strand-fs-discrete{--strand:var(--c-fs-discrete);--tint:var(--t-fs-discrete);}
+.book.strand-fs-continuous,.pyr-node.strand-fs-continuous,.g-entry.strand-fs-continuous{--strand:var(--c-fs-continuous);--tint:var(--t-fs-continuous);}
+.book.strand-fs-estimation,.pyr-node.strand-fs-estimation,.g-entry.strand-fs-estimation{--strand:var(--c-fs-estimation);--tint:var(--t-fs-estimation);}
+.book.strand-fs-testing,.pyr-node.strand-fs-testing,.g-entry.strand-fs-testing{--strand:var(--c-fs-testing);--tint:var(--t-fs-testing);}
+.book.strand-fs-bivariate,.pyr-node.strand-fs-bivariate,.g-entry.strand-fs-bivariate{--strand:var(--c-fs-bivariate);--tint:var(--t-fs-bivariate);}
+
+.chip-fs-probability{background:var(--t-fs-probability);color:var(--c-fs-probability);}
+.chip-fs-discrete{background:var(--t-fs-discrete);color:var(--c-fs-discrete);}
+.chip-fs-continuous{background:var(--t-fs-continuous);color:var(--c-fs-continuous);}
+.chip-fs-estimation{background:var(--t-fs-estimation);color:var(--c-fs-estimation);}
+.chip-fs-testing{background:var(--t-fs-testing);color:var(--c-fs-testing);}
+.chip-fs-bivariate{background:var(--t-fs-bivariate);color:var(--c-fs-bivariate);}
+
+/* The statistical tables (scripts/fstats-tables.mjs): the data table of book-stats.css, with the rule for reading
+   each table under it in ink (body text colours only). */
+.table-rule{margin:-6px 0 22px;font-size:.95rem;}
+details .fstats-table{margin-top:12px;}
