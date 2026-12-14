@@ -827,3 +827,13 @@ section[hidden]{display:none !important;}
 .exam-section .qfig svg{max-width:560px;}
 /* Wide diagrams: the build gives each a width attribute 10% above its viewBox (sizeWideDiagrams), so labels stay readable. Never wider than the column. */
 .qfig svg.wide-svg,.geo-svg.wide-svg,.scale-svg.wide-svg,.exam-section .qfig svg.wide-svg{width:auto;max-width:100%;height:auto;}
+
+/* Phones, roadmap pages only: the skip/print bar and "Words you need" fold into <details> (foldOnPhone in book.mjs).
+   On a bigger screen they stay open and the summary is hidden. Colours are existing pairings (ink on white). */
+.phone-fold > summary{display:flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none;}
+.phone-fold > summary::-webkit-details-marker{display:none;}
+.phone-fold > summary::before{content:"\25B8";content:"\25B8" / "";}
+.phone-fold[open] > summary::before{content:"\25BE";content:"\25BE" / "";}
+.fast-route > .phone-fold{flex:1 1 100%;}
+.fast-route .phone-fold-body{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+@media (min-width:601px){.phone-fold > summary{display:none;}}

@@ -40,3 +40,21 @@ for (const path of PILOTS) {
     }
   });
 }
+
+for (const path of PILOTS) {
+  test(`${path}: on a phone the skip/print bar, the words and the reference notes fold away; on a laptop they stay open`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    await expect(page.getByRole('link', { name: /^Jump to/ })).toHaveCount(0);
+    const folds = page.locator('details.phone-fold');
+    expect(await folds.count()).toBeGreaterThanOrEqual(2);
+    for (const open of await folds.evaluateAll((ds) => ds.map((d) => (d as HTMLDetailsElement).open))) expect(open).toBe(false);
+    const axe = await new AxeBuilder({ page }).include('.phone-fold').analyze();
+    expect(axe.violations).toEqual([]);
+    await page.locator('.fast-route summary').click();
+    await expect(page.getByRole('button', { name: 'Skip the basics' })).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    for (const open of await folds.evaluateAll((ds) => ds.map((d) => (d as HTMLDetailsElement).open))) expect(open).toBe(true);
+    await expect(page.locator('details.phone-fold > summary').first()).toBeHidden();
+  });
+}

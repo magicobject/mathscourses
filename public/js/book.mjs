@@ -1074,7 +1074,9 @@ function addFastRoute(main, after) {
   find(/^Warm-up/i)?.closest('section')?.classList.add('warmup-sec');
   const bar = el('div', { class: 'fast-route', role: 'group', 'aria-label': 'Fast route for confident students' });
   bar.append(el('span', { class: 'fast-label', text: 'Know the basics?' }));
-  for (const [re, label] of [[/^Exam style/i, 'Jump to exam style'], [/^Going further/i, 'Jump to going further'], [/^I can/i, 'Jump to the checklist']]) {
+  // A page with a roadmap links these from its "Also on this page" line, so the bar does not repeat them.
+  const hasRoadmap = Boolean(main.querySelector('.roadmap'));
+  for (const [re, label] of hasRoadmap ? [] : [[/^Exam style/i, 'Jump to exam style'], [/^Going further/i, 'Jump to going further'], [/^I can/i, 'Jump to the checklist']]) {
     const h = find(re);
     if (h && h.id) bar.append(el('a', { href: `#${h.id}`, class: 'fast-link', text: label }));
   }
@@ -1117,6 +1119,42 @@ function addFastRoute(main, after) {
     bar.append(btn);
   }
   after.after(bar);
+  if (hasRoadmap) {
+    foldOnPhone(bar, 'Skip ahead or print');
+    const words = main.querySelector('.words-strip');
+    if (words) foldOnPhone(words, `Show the ${words.querySelectorAll('dt').length} words`, words.querySelector(':scope > h2'));
+    // Reference notes before the warm-up that start with a bold title ("Which exam boards need this?", "Calculator.",
+    // "Formula sheet.") fold under that title. Not the first note in a box ("Before you start" with its Skip link) and
+    // not the Further Maths "learn this early" box.
+    const roadmap = main.querySelector('.roadmap');
+    const warm = main.querySelector('.warmup-sec');
+    for (const note of main.querySelectorAll('.key:not(.learn-early) > p')) {
+      const title = note.firstElementChild;
+      const before = warm ? Boolean(note.compareDocumentPosition(warm) & Node.DOCUMENT_POSITION_FOLLOWING) : false;
+      const after = Boolean(roadmap.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (!before || !after || note === note.parentElement.firstElementChild && note.parentElement.querySelector('a[href^="#"]')) continue;
+      if (title?.tagName !== 'B' || note.firstChild !== title) continue;
+      const wrapper = el('div', { class: 'note-fold' });
+      note.replaceWith(wrapper);
+      wrapper.append(note);
+      foldOnPhone(wrapper, title.textContent.replace(/[.:]\s*$/, ''));
+    }
+  }
+}
+
+// On a roadmap page, a phone (600px or less) gets the parts above the lesson that are not the lesson in closed <details>,
+// so "The plan for this page" and the warm-up come sooner. A bigger screen keeps them open, and CSS hides the summary.
+// `keep` (a heading) stays outside the <details>, so the page outline does not change.
+function foldOnPhone(box, summaryText, keep = null) {
+  const phone = window.matchMedia('(max-width: 600px)');
+  const details = el('details', { class: 'phone-fold' });
+  details.append(el('summary', { text: summaryText }));
+  const body = el('div', { class: 'phone-fold-body' });
+  for (const child of [...box.childNodes]) if (child !== keep) body.append(child);
+  details.append(body);
+  box.append(details);
+  details.open = !phone.matches;
+  phone.addEventListener('change', () => { details.open = !phone.matches; });
 }
 
 // ---------- listen (the browser's own voice; nothing is sent anywhere) ----------
