@@ -28,6 +28,7 @@ export const EXTENSIONS = {
       solids: 'the slant height of a cone comes from a right-angled triangle inside it.',
       'three-d-pythagoras-trig': 'the same theorem, used twice, finds the longest line inside a box.',
       'circle-equation': 'the distance from the origin to a point is Pythagoras, and it gives the equation x&sup2; + y&sup2; = r&sup2; of a circle.',
+      surds: 'a side found with Pythagoras is often a square root that is not a whole number, such as &radic;8, and surds let you keep it exact.',
     },
     also: [
       { id: 'sine-cosine-rules', why: 'the cosine rule is Pythagoras for any triangle; at 90 degrees its extra term is zero.' },
@@ -63,6 +64,7 @@ export const EXTENSIONS = {
       'probability-basics': 'probabilities can be written as fractions from 0 to 1, and you add and multiply them.',
       'algebraic-fractions': 'the same rules, with letters as well as numbers.',
       'circle-equation': 'the gradients of radii and tangents are fractions, and the tangent gradient is the negative reciprocal of the radius gradient.',
+      surds: 'a fraction with a surd below the line, such as 1/&radic;2, is rewritten so the surd is above it instead.',
     },
     also: [],
     alevel: [
@@ -173,6 +175,7 @@ export const EXTENSIONS = {
       'solving-equations': 'many answers are negative, and you add and subtract negatives while solving.',
       sequences: 'a sequence can count down through zero into the negatives.',
       'coordinates-graphs': 'the axes carry on below zero, which gives four quadrants.',
+      averages: 'data such as temperatures can be negative, and the range from &minus;5 to 7 is 12.',
     },
     also: [
       { id: 'vectors', why: 'a vector with a negative part points left or down instead of right or up.' },
@@ -199,6 +202,7 @@ export const EXTENSIONS = {
     next: {
       'algebra-basics': 'the same rules hold when letters stand for numbers, so 3x + 2 means multiply first, then add.',
       indices: 'powers are done straight after brackets, so 2 &times; 3&sup2; is 2 &times; 9 = 18, not 6&sup2;.',
+      averages: 'a mean is a total divided by how many values there are, so you add them all up before you divide.',
     },
     also: [
       { id: 'rearranging-formulae', why: 'to undo a formula you reverse the order in which its operations were done.' },
@@ -380,9 +384,9 @@ export const EXTENSIONS = {
 <p>Percentages do not undo each other the way you might expect. Raise 100 by 50% and you get 150. Take 50% off 150 and you get 75, not 100, because the 50% is now of a bigger number. This is the reason for the {term:multiplier|multiplier}: increasing by 50% multiplies by 1.5, and undoing it means dividing by 1.5.</p>`,
     next: {
       'percentage-change': 'increases and decreases use a multiplier, such as 1.2 for a rise of 20%.',
+      'probability-basics': 'a chance can be given as a fraction, a decimal or a percentage, for example a 25% chance is 1 in 4.',
     },
     also: [
-      { id: 'probability-basics', why: 'a chance can be given as a fraction, a decimal or a percentage, for example a 25% chance is 1 in 4.' },
       { id: 'ratio', why: 'a ratio can be turned into percentages by working out each part as a fraction of the whole.' },
       { id: 'indices', why: 'a repeated percentage change, such as compound interest, multiplies by the same number again and again, which gives a power.' },
     ],
