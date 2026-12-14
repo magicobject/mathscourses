@@ -11,6 +11,7 @@ import { chiSquaredUpper, chiSquaredCdf } from '../scripts/fstats-distributions.
 import { FIGURES } from '../src/book/fstats/figures/chi-squared-contingency.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/chi-squared-contingency.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/chi-squared-contingency.mjs';
+import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'chi-squared-contingency.html'), 'utf8');
 
@@ -96,7 +97,7 @@ const CASES = [
   { q: '0.4 of them live in a town', keys: [exact(200 * 0.4 * 0.35)], wrongs: [exact(200 * (0.4 + 0.35))] },
   // lesson 2
   { q: 'observed frequency 30 and expected frequency 24. Find', keys: [exact(36 / 24)], wrongs: [exact(36 / 30), exact(6 / 24)] },
-  { q: 'observed frequency 8 and expected frequency 12.5', keys: [exact(4.5 ** 2 / 12.5)], wrongs: [sf(4.5 ** 2 / 8), exact(-4.5 / 12.5), exact(4.5 / 12.5)] },
+  { q: 'observed frequency 8 and expected frequency 12.5', keys: [exact(4.5 ** 2 / 12.5)], wrongs: [...roundedWrongForms(4.5 ** 2 / 8), exact(-4.5 / 12.5), exact(4.5 / 12.5)] },
   { q: '120 children choose a favourite fruit', keys: [sf(chiSquared(FRUIT))], wrongs: [sf(chiSquared(FRUIT, { divideByObserved: true })), '0'], figures: 3, table: FRUIT },
   // lesson 3
   { q: '4 rows and 5 columns', keys: ['12'], wrongs: ['20', '19'] },

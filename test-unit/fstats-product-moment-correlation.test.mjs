@@ -12,6 +12,7 @@ import { pmccCritical, tCdf } from '../scripts/fstats-distributions.mjs';
 import { FIGURES, REVISION_HOURS, REVISION_MARKS, HALF_PIPE_DISTANCES, HALF_PIPE_HEIGHTS, OUTLIER_POINTS } from '../src/book/fstats/figures/product-moment-correlation.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/product-moment-correlation.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/product-moment-correlation.mjs';
+import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'product-moment-correlation.html'), 'utf8');
 
@@ -85,7 +86,7 @@ const CASES = [
   { q: '(1, 10), (2, 8), (4, 7) and (5, 3)', keys: [exact(S(...SXY_PAIRS))], wrongs: [exact(summaryOf(...SXY_PAIRS).sxy), exact(summaryOf(...SXY_PAIRS).sxy - sum(SXY_PAIRS[0]) * sum(SXY_PAIRS[1]))] },
   { q: 'For five values', keys: [exact(250 - 30 ** 2 / 5)], wrongs: [exact(250 - 30 ** 2)] },
   // lesson 2
-  { q: 'S_(xx)=30, S_(yy)=120 and S_(xy)=51', keys: [exact(51 / Math.sqrt(30 * 120))], wrongs: [sf(51 / (30 * 120))] },
+  { q: 'S_(xx)=30, S_(yy)=120 and S_(xy)=51', keys: [exact(51 / Math.sqrt(30 * 120))], wrongs: roundedWrongForms(51 / (30 * 120), { fraction: '17/1200' }) },
   { q: 'S_(xx)=84.5', keys: [sf(-101.3 / Math.sqrt(84.5 * 212.8))], wrongs: [sf(-101.3 / (84.5 * 212.8))], figures: 3 },
   // lesson 3
   { q: 'For 6 values', keys: [exact(430 - 48 ** 2 / 6)], wrongs: [exact(430 - 48 ** 2)] },
@@ -100,7 +101,7 @@ const CASES = [
   { q: 'r=0.5, S_(xy)=21 and S_(xx)=28', keys: [exact((21 / 0.5) ** 2 / 28)], wrongs: [exact(21 / 0.5 / 28)] },
   // mixed review
   { q: 'The x values are 2, 5, 7, 8 and 13', keys: [exact(S(MIXED_LIST, MIXED_LIST))], wrongs: [exact(sum(MIXED_LIST.map((x) => x * x)))] },
-  { q: 'For 9 pairs', keys: [exact(fromSummary(NINE).r)], wrongs: [sf(noRoot(NINE))] },
+  { q: 'For 9 pairs', keys: [exact(fromSummary(NINE).r)], wrongs: roundedWrongForms(noRoot(NINE), { fraction: '7/600' }) },
   // exam style
   { q: '[2 marks] Find S_(xy)', keys: [exact(fromSummary(GARDEN).Sxy)], wrongs: [exact(GARDEN.sxy - GARDEN.sx * GARDEN.sy)] },
   { q: 'Find the product moment correlation coefficient, to 3 significant figures', keys: [sf(fromSummary(GARDEN).r)], wrongs: [sf(noRoot(GARDEN))], figures: 3 },

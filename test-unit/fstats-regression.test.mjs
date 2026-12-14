@@ -8,9 +8,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, FOUR_X, FOUR_Y, PARCELS, ROUND_MINUTES, LOAF_GRAMS, BAKE_MINUTES, HEIGHTS, ARM_SPANS } from '../src/book/fstats/figures/regression.mjs';
+import { FIGURES, LINE_LABELS, FOUR_X, FOUR_Y, PARCELS, ROUND_MINUTES, LOAF_GRAMS, BAKE_MINUTES, HEIGHTS, ARM_SPANS } from '../src/book/fstats/figures/regression.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/regression.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/regression.mjs';
+import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'regression.html'), 'utf8');
 
@@ -42,14 +43,14 @@ const nearBoundary = (value, figures) => {
 const FERTILISER = [[10, 20, 30, 40, 50], [3.1, 3.8, 4.2, 5.0, 5.4]];
 const VANS = { n: 8, sx: 48, sy: 200, sxx: 320, sxy: 1260 };
 const FADED_TWO = { n: 10, sx: 30, sy: 150, sxx: 110, sxy: 490 };
-const CHECK_DATA = [[3, 5, 7, 9, 11], [5, 9, 11, 12, 18]];
+const CHECK_DATA = [[3, 5, 7, 9, 11], [6, 8, 11, 13, 17]];
 const SIX_PAIRS = { n: 6, sx: 21, sy: 48, sxx: 91, sxy: 189 };
 const CODED_FIVE = { n: 5, sx: 10, sy: 20, sxx: 30, sxy: 52 };
 const MIXED = { n: 5, sx: 25, sy: 40, sxx: 135, sxy: 209 };
 const BEAMS = { n: 10, sx: 40, sy: 150, sxx: 180, syy: 2339, sxy: 634 };
 const BEAM_LOADS = [2, 2, 3, 3, 4, 4, 5, 5, 6, 6];
 const SCIENTIST = { n: 6, sx: 18, sy: 30, sxx: 70, sxy: 102 };
-const DOGS = { xbar: 24, ybar: 60, Sxx: 150, Syy: 600, Sxy: 255 };
+const DOGS = { xbar: 24, ybar: 60, Sxx: 200, Syy: 600, Sxy: 255 };
 
 // ---- the questions --------------------------------------------------------------------------------------------
 const questions = page.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
@@ -89,11 +90,11 @@ const CASES = [
   // lesson 2
   { q: 'S_(xx)=50, S_(yy)=40 and S_(xy)=-35', keys: [exact(-35 / 50)], wrongs: [exact(-35 / 40)] },
   { q: 'gradient b=1.6', keys: [exact(30 - 1.6 * 12)], wrongs: [exact(12 - 1.6 * 30), exact(30 + 1.6 * 12)] },
-  { q: 'The x values are 3, 5, 7, 9, 11', keys: [exact(line(...CHECK_DATA)[1])], wrongs: [sf(S(...CHECK_DATA) / S(CHECK_DATA[1], CHECK_DATA[1]))] },
+  { q: 'The x values are 3, 5, 7, 9, 11', keys: [exact(line(...CHECK_DATA)[1])], wrongs: roundedWrongForms(S(...CHECK_DATA) / S(CHECK_DATA[1], CHECK_DATA[1]), { fraction: '27/37' }) },
   { q: 'For 6 pairs', keys: [exact(sixPairs.a)], wrongs: [exact(sixPairs.xbar - sixPairs.b * sixPairs.ybar)] },
   // lesson 3
   { q: 'For 15 cyclists', keys: [exact(64 + 3.2 * 22)], wrongs: [exact(3.2 * 22)] },
-  { q: 'goes up by 8', keys: [exact(0.75 * 8)], wrongs: [exact(2.4 + 0.75 * 8)] },
+  { q: 'goes up by 8', keys: [exact(0.95 * 8)], wrongs: [exact(2.4 + 0.95 * 8)] },
   // lesson 4
   { q: 'Find the residual of the point (6, 27.9)', keys: [exact(27.9 - (40 - 2.5 * 6))], wrongs: [exact((40 - 2.5 * 6) - 27.9)] },
   { q: 'S_(xx)=20, S_(yy)=68', keys: [exact(rss(68, -30, 20))], wrongs: [exact(68 - -30 / 20)] },
@@ -104,7 +105,7 @@ const CASES = [
   { q: 'u=x-300 and v=frac(y-70, 2)', keys: [exact(2 * 1.4)], wrongs: ['1.4', exact(1.4 / 2)] },
   { q: 'u=x-20 and v=y-100', keys: [exact(100 + coded.a - 20 * coded.b)], wrongs: [exact(100 + coded.a)] },
   // lesson 6
-  { q: 'S_(xx)=50, S_(yy)=64 and S_(xy)=48', keys: [exact(48 / 64)], wrongs: [exact(48 / 50)] },
+  { q: 'S_(xx)=50, S_(yy)=75 and S_(xy)=48', keys: [exact(48 / 75)], wrongs: [exact(48 / 50)] },
   { q: 'gradient d=0.5', keys: [exact(20 - 0.5 * 26)], wrongs: [exact(26 - 0.5 * 20)] },
   { q: 'x=3.2+0.45y', keys: [exact(3.2 + 0.45 * 40)], wrongs: [exact(0.45 * 40)] },
   // flip it
@@ -114,18 +115,18 @@ const CASES = [
   // mixed review
   { q: 'For 5 pairs, &Sigma;x = 25', keys: [exact(mixed.a)], wrongs: [exact(mixed.xbar - mixed.b * mixed.ybar)] },
   { q: '(15, 8.3)', keys: [exact(8.3 - (1.8 + 0.4 * 15))], wrongs: [exact((1.8 + 0.4 * 15) - 8.3)] },
-  { q: 'S_(xx)=9, S_(yy)=90', keys: [exact(rss(90, 24, 9))], wrongs: [sf(90 - 24 / 9)] },
+  { q: 'S_(xx)=9, S_(yy)=90', keys: [exact(rss(90, 24, 9))], wrongs: roundedWrongForms(90 - 24 / 9, { fraction: '262/3' }) },
   // exam style
-  { q: 'Find the gradient b of the regression line of y on x. Type the answer', keys: [exact(beams.b)], wrongs: [sf(beams.Sxy / beams.Syy)] },
+  { q: 'Find the gradient b of the regression line of y on x. Type the answer', keys: [exact(beams.b)], wrongs: roundedWrongForms(beams.Sxy / beams.Syy, { fraction: '34/89' }) },
   { q: 'Find a, and write down', keys: [exact(beams.a)], wrongs: [exact(beams.xbar - beams.b * beams.ybar)] },
   { q: 'load of 3.5 kN', keys: [exact(beams.a + beams.b * 3.5)], wrongs: [exact(beams.b * 3.5)] },
-  { q: 'between load and bending', keys: [sf(beams.Sxy / Math.sqrt(beams.Sxx * beams.Syy))], wrongs: [sf(beams.Sxy / (beams.Sxx * beams.Syy))], figures: 3 },
+  { q: 'between load and bending', keys: [sf(beams.Sxy / Math.sqrt(beams.Sxx * beams.Syy))], wrongs: [sf(beams.Sxy / (beams.Sxx * beams.Syy)), sf(beams.Sxy / (beams.Sxx * beams.Syy), 2)], figures: 3 },
   { q: 'One of the pairs is (20, 22.6)', keys: [exact(22.6 - (12.4 + 0.65 * 20))], wrongs: [exact(12.4 + 0.65 * 20 - 22.6)] },
   { q: '[Edexcel] Find the residual sum of squares. Type the answer', keys: [exact(rss(60, 26, 40))], wrongs: [exact(60 - 26 / 40)] },
   { q: 'gradient of the regression line of v on u', keys: [exact(scientist.b)], wrongs: [] },
   { q: 'Find the regression line of y on x in the form', keys: [exact(scientistA.a)], wrongs: [exact(40 + scientistA.A)] },
   { q: 'Find the gradient d of the regression line of x on y. Type the answer', keys: [exact(dogsD)], wrongs: [exact(DOGS.Sxy / DOGS.Sxx)] },
-  { q: '64 cm tall', keys: [exact(DOGS.xbar - dogsD * DOGS.ybar + dogsD * 64)], wrongs: [sf(dogsByYOnX)] },
+  { q: '64 cm tall', keys: [exact(DOGS.xbar - dogsD * DOGS.ybar + dogsD * 64)], wrongs: roundedWrongForms(dogsByYOnX, { fraction: '1384/51' }) },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
@@ -157,7 +158,7 @@ test('every faded blank is recomputed', () => {
   const decodedB = 4 * 0.5;
   const decodedA = 4 * (3 - 0.5 * 50);
   assert.deepEqual(fadedBlanks, [
-    [exact(1.5 + 1.25 * 2), exact(sum(lessonOne.map(([x, y]) => (y - (1.5 + 1.25 * x)) ** 2)))],
+    [exact(1.5 + 1.5 * 2), exact(sum(lessonOne.map(([x, y]) => (y - (1.5 + 1.5 * x)) ** 2)))],
     [exact(fadedTwo.Sxx), exact(fadedTwo.Sxy), exact(fadedTwo.b), exact(fadedTwo.a)],
     [exact(14 + 6.5 * 4), exact(6.5 * 3)],
     [exact(5 + 1.5 * 4), exact(10.2 - (5 + 1.5 * 4))],
@@ -165,8 +166,12 @@ test('every faded blank is recomputed', () => {
     [exact(32 / 80), exact(5 - (32 / 80) * 12)],
     [exact(50 - 30), exact((50 - 30) / 2.5)],
   ]);
-  // the lesson 1 faded line is that data's least squares line, and its means are the ones printed
-  assert.deepEqual(line(lessonOne.map(([x]) => x), lessonOne.map(([, y]) => y)), [1.5, 1.25]);
+  // the lesson 1 faded line is not that data's least squares line (which lesson 2 would give away), and fits worse
+  const [lessonOneA, lessonOneB] = line(lessonOne.map(([x]) => x), lessonOne.map(([, y]) => y));
+  assert.notDeepEqual([lessonOneA, lessonOneB], [1.5, 1.5]);
+  const squaresFor = (a, b) => sum(lessonOne.map(([x, y]) => (y - (a + b * x)) ** 2));
+  assert.ok(squaresFor(1.5, 1.5) > squaresFor(lessonOneA, lessonOneB));
+  assert.deepEqual(lessonOne.map(([x, y]) => exact(y - (1.5 + 1.5 * x))), ['0.5', '-1.5', '-0.5']);
   assert.deepEqual([fadedTwo.xbar, fadedTwo.ybar], [3, 15]);
   // the lesson 6 faded summary is possible
   assert.ok(80 >= 32 ** 2 / 20);
@@ -189,14 +194,15 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     // lesson 1: Asha's line and the least squares line
     `{m:0+1+1+0=${fixed(sum(FOUR_X.map((x, i) => (FOUR_Y[i] - (1 + 2 * x)) ** 2)))}}`,
     `{m:0.09+0.81+0.81+0.09=${fixed(sum(FOUR_X.map((x, i) => (FOUR_Y[i] - (0.5 + 2.2 * x)) ** 2)))}}`,
-    `{m:1.5+1.25*2=4}, and {m:0.25+1+0.25=1.5}`,
-    // lesson 2
+    `{m:1.5+1.5*2=4.5}, and {m:0.25+2.25+0.25=2.75}`,
+    // lesson 2: Asha's four points by the formulae, then the farmer
+    `the means are ${mean(FOUR_X)} and ${mean(FOUR_Y)}, {m:S_(xx)=${S(FOUR_X, FOUR_X)}} and {m:S_(xy)=${S(FOUR_X, FOUR_Y)}}, so {m:b=${line(FOUR_X, FOUR_Y)[1]}} and {m:a=${mean(FOUR_Y)}-${mean(FOUR_X) * line(FOUR_X, FOUR_Y)[1]}=${exact(line(FOUR_X, FOUR_Y)[0])}}`,
     `{m:bar(x)=${mean(FERTILISER[0])}} and the mean yield is {m:bar(y)=${fixed(mean(FERTILISER[1]))}}`,
     `{m:S_(xx)=400+100+0+100+400=${S(FERTILISER[0], FERTILISER[0])}}`, `so {m:S_(xy)=${fixed(S(...FERTILISER))}}`,
     `{m:b=frac(58, 1000)=${fixed(fertiliserLine[1])}}`, `{m:a=4.3-1.74=${fixed(fertiliserLine[0])}}`,
     `{m:S_(xx)=320-frac(48^2, 8)=320-288=${vans.Sxx}}`, `{m:S_(xy)=1260-1200=${vans.Sxy}}`, `{m:b=frac(60, 32)=${vans.b}}`,
     `{m:bar(x)=${vans.xbar}} and {m:bar(y)=${vans.ybar}}`, `{m:a=25-1.875*6=25-11.25=${vans.a}}`, `{m:y=13.75+1.875x}`,
-    `{m:S_(xx)=40} and {m:S_(xy)=24+4+0+2+28=${S(...CHECK_DATA)}}`,
+    `{m:S_(xx)=40} and {m:S_(xy)=20+6+0+4+24=${S(...CHECK_DATA)}}`,
     `{m:S_(xx)=91-73.5=${sixPairs.Sxx}} and {m:S_(xy)=189-168=${sixPairs.Sxy}}, so {m:b=${sixPairs.b}}`,
     // lesson 3
     `{m:y=2.56+0.058*25=2.56+1.45=${fixed(fertiliserLine[0] + fertiliserLine[1] * 25)}}`,
@@ -376,4 +382,63 @@ test('no glossary example uses the numbers of a question on the page (a linked t
       assert.ok(shared.length < 3, `${entry.id} shares ${shared.join(', ')} with: ${q.text.slice(0, 60)}`);
     }
   }
+});
+
+// ---- the review fixes (wording, order, board tags, figure labels) -------------------------------------------------
+test('the page says numerator and denominator, never "on the top" or "on the bottom"', () => {
+  assert.doesNotMatch(page, /\bon the (top|bottom)\b/i);
+  assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /\b(top|bottom)\b/i);
+});
+
+test('figure 1 comes after the worked example, and its caption names the least squares line it draws', () => {
+  const figureAt = page.indexOf('{fig:regression-squares}');
+  assert.ok(figureAt > page.indexOf('<h3>Worked example: two lines for the four points</h3>'));
+  assert.ok(figureAt < page.indexOf('<h3>Now you finish it</h3>'));
+  const caption = /\{fig:regression-squares\}<figcaption>([\s\S]*?)<\/figcaption>/.exec(page)[1];
+  const [a, b] = line(FOUR_X, FOUR_Y).map((v) => Number(v.toFixed(9)));
+  assert.ok(caption.includes(`least squares line {m:y=${a}+${b}x}`), caption);
+});
+
+test('the least squares question says another line has a sum of more than the smallest', () => {
+  const block = questions.find((q) => q.text.includes('a sum of squared vertical distances of 7.3')).block;
+  assert.match(block, /<li data-correct>More than 7\.3<\/li>/);
+  assert.match(block, /<li data-why="[^"]+">Less than 7\.3<\/li>/);
+  assert.match(block, /<li data-why="[^"]+">It could be more or less than 7\.3<\/li>/);
+  assert.match(block, /so another line&rsquo;s sum is more than 7\.3/);
+});
+
+test('the residual and coding parts outside their lessons carry their boards', () => {
+  const tagged = (fragment, tag) => {
+    const block = questions.find((q) => q.text.includes(fragment)).block;
+    assert.match(/<p class="qtext">([\s\S]*?)<\/p>/.exec(block)[1], new RegExp(`^${tag.replace(/[[\]]/g, '\\$&')} `), fragment);
+  };
+  tagged('y=30-1.5x', '[Edexcel, MEI]');
+  tagged('Dee says', '[Edexcel, MEI]');
+  tagged('(15, 8.3)', '[Edexcel, MEI]');
+  tagged('Cal says', '[OCR A, MEI]');
+  tagged('Eve says', '[OCR A]');
+  assert.match(page, /<h3>Worked example: from a residual to the data \[Edexcel, MEI\]<\/h3>/);
+  const flip = page.slice(page.indexOf('<h2>Flip it'), page.indexOf('<h3>Worked example: the missing mean</h3>'));
+  assert.equal((flip.match(/for Edexcel and OCR MEI/g) ?? []).length, 2, 'the Backwards panel and the Key idea both say it');
+});
+
+test('the letters paragraph maps Pure\'s m and c, and the Why it works gives the reason for the smallest value', () => {
+  assert.match(page, /\(Pure&rsquo;s \{m:m\} and \{m:c\} are \{m:b\} and \{m:a\} here; on this page \{m:c\} is used only in lesson 6\)/);
+  assert.match(page, /completing the square/i);
+  assert.doesNotMatch(page, /used car/i);
+});
+
+test('each label of the two-lines figure is nearer its own line than the other line', () => {
+  const both = FIGURES['regression-both-lines']();
+  const labels = [...both.matchAll(/class="svg-t small line-label"[^>]*>([^<]+)</g)].map((m) => m[1]);
+  assert.deepEqual(labels, ['y on x', 'x on y']);
+  const [a, b] = line(HEIGHTS, ARM_SPANS);
+  const [c, d] = line(ARM_SPANS, HEIGHTS);
+  // distance from (x, y) to y = a + bx, and to x = c + dy, in data units (both axes span 20 cm)
+  const toYOnX = ([x, y]) => Math.abs(a + b * x - y) / Math.hypot(1, b);
+  const toXOnY = ([x, y]) => Math.abs(c + d * y - x) / Math.hypot(1, d);
+  const at = Object.fromEntries(LINE_LABELS.map((label) => [label.text, label.at]));
+  assert.ok(toYOnX(at['y on x']) < toXOnY(at['y on x']) / 2, 'y on x is much nearer its own line');
+  assert.ok(toXOnY(at['x on y']) < toYOnX(at['x on y']) / 2, 'x on y is much nearer its own line');
+  assert.match(page, /\{fig:regression-both-lines\}<figcaption>[^<]*dashed: y on x; solid: x on y/);
 });

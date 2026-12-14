@@ -11,6 +11,7 @@ import { chiSquaredUpper, chiSquaredCdf } from '../scripts/fstats-distributions.
 import { FIGURES, GOALS_EXPECTED, GOALS_OBSERVED } from '../src/book/fstats/figures/chi-squared-goodness-of-fit.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/chi-squared-goodness-of-fit.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/chi-squared-goodness-of-fit.mjs';
+import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'chi-squared-goodness-of-fit.html'), 'utf8');
 
@@ -90,7 +91,7 @@ const CASES = [
   { q: 'a class probability 0.35, and there are 260', keys: [exact(0.35 * 260)], wrongs: ['0.35'] },
   { q: 'Out of 100 observations, the observed frequencies are 52, 24 and 24', keys: [sf(statisticOf(THREE_CLASSES))], wrongs: [sf(statisticOf(THREE_CLASSES, { divideByObserved: true }))], figures: 3, fit: THREE_CLASSES },
   // lesson 2
-  { q: 'A call centre takes 150 calls', keys: [exact(statisticOf(CALLS))], wrongs: [sf(statisticOf(CALLS, { divideByObserved: true }))], fit: CALLS },
+  { q: 'A call centre takes 150 calls', keys: [exact(statisticOf(CALLS))], wrongs: roundedWrongForms(statisticOf(CALLS, { divideByObserved: true }), { fraction: '205/66' }), fit: CALLS },
   { q: 'ratio 5 : 2 : 1. There are 240', keys: [exact((2 / 8) * 240)], wrongs: [exact(240 / 3)] },
   { q: 'ratio 5 : 3 : 2 : 2 : 1. How many degrees', keys: [String(5 - 1)], wrongs: [String(5)] },
   // lesson 3

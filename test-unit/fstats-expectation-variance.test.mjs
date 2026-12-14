@@ -221,7 +221,7 @@ const TYPED = [
   { find: 'The prize is {m:(D-2)^2} pounds', value: () => expectation(T([1, 2, 3, 4, 5, 6], Array(6).fill(frac(1, 6))), (d) => square(sub(d, 2))), wrongs: { '9/4;2.25': () => square(sub(expectation(T([1, 2, 3, 4, 5, 6], Array(6).fill(frac(1, 6)))), 2)), '5.1667;5.167;5.17': () => frac(31, 6) }, forms: ['5.1667;5.167;5.17'], shows: ['31/6'] },
 
   // ---- exam style ----
-  { find: 'Find {m:Var(X)}. Give the exact value. Type the number only.</p>\n      <ol class="ladder"><li>Use {m:a=0.2}', value: () => variance(T([1, 2, 3, 4], ['0.1', '0.2', '0.4', '0.3'])), wrongs: { 9.3: () => expectation(T([1, 2, 3, 4], ['0.1', '0.2', '0.4', '0.3']), square), '0.943;0.9434': () => ({ sd: variance(T([1, 2, 3, 4], ['0.1', '0.2', '0.4', '0.3'])) }) }, shows: [9.3, 8.41, 0.89] },
+  { find: 'Find {m:Var(X)}. Give the exact value. Type the number only.</p>\n      <ol class="ladder"><li>Use {m:a=0.2}', value: () => variance(T([1, 2, 3, 4], ['0.1', '0.2', '0.4', '0.3'])), wrongs: { 9.3: () => expectation(T([1, 2, 3, 4], ['0.1', '0.2', '0.4', '0.3']), square), '0.94;0.943;0.9434': () => ({ sd: variance(T([1, 2, 3, 4], ['0.1', '0.2', '0.4', '0.3'])) }) }, shows: [9.3, 8.41, 0.89] },
   { find: '<b>(c)</b> [2 marks] Find the standard deviation of {m:Y}', value: () => ({ sd: mul(9, variance(T([1, 2, 3, 4], ['0.1', '0.2', '0.4', '0.3']))) }), wrongs: { 8.01: () => mul(9, variance(T([1, 2, 3, 4], ['0.1', '0.2', '0.4', '0.3']))), '-2.83': () => ({ negativeSd: mul(9, variance(T([1, 2, 3, 4], ['0.1', '0.2', '0.4', '0.3']))) }) }, shows: [8.01] },
   { find: '<b>(d)</b> [2 marks] Find {m:E(Y)}', value: () => sub(8, mul(3, expectation(T([1, 2, 3, 4], ['0.1', '0.2', '0.4', '0.3'])))), wrongs: { 0.7: () => sub(mul(3, '2.9'), 8) }, shows: [8.7] },
   {

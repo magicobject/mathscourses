@@ -27,6 +27,8 @@ export const HEIGHTS = [171, 169, 178, 165, 167, 170];
 export const ARM_SPANS = [170, 167, 173, 164, 161, 173];
 
 const round6 = (value) => Math.round(value * 1e6) / 1e6;
+// Where the two line names sit on the lesson 6 figure: each nearer its own line (checked in the topic's unit test).
+export const LINE_LABELS = [{ at: [161, 163.5], text: 'y on x' }, { at: [175.5, 176.5], text: 'x on y' }];
 const [roundA, roundB] = lineOf(PARCELS, ROUND_MINUTES).map(round6);
 const residuals = ROUND_MINUTES.map((y, i) => round6(y - (roundA + roundB * PARCELS[i])));
 
@@ -73,7 +75,7 @@ export const FIGURES = {
     lineOfXOnY: lineOf(ARM_SPANS, HEIGHTS).map(round6),
     meanLines: { x: mean(HEIGHTS), y: mean(ARM_SPANS) },
     meanPoint: true,
-    lineLabels: [{ at: [161, 163.5], text: 'y on x' }, { at: [177, 171], text: 'x on y' }],
+    lineLabels: LINE_LABELS,
     x: [160, 180, 5],
     y: [158, 178, 5],
     xlabel: 'Height in cm, x',

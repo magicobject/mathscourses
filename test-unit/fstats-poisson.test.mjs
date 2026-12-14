@@ -9,6 +9,7 @@ import { poissonPmf as libraryPmf } from '../scripts/fstats-distributions.mjs';
 import { FIGURES } from '../src/book/fstats/figures/poisson.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/poisson.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/poisson.mjs';
+import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'poisson.html'), 'utf8');
 
@@ -49,7 +50,7 @@ const CASES = [
   { q: 'Use your calculator to find', dp: 4, keys: [Math.exp(-1.5)], wrongs: [Math.exp(1.5)] },
   { q: 'A box holds 5 bulbs', dp: 4, keys: [1 - 0.8 ** 5], wrongs: [binomialPmf(1, 5, 0.2)] },
   { q: 'Solve e^t=7', dp: 3, keys: [Math.log(7)], wrongs: [Math.log10(7)] },
-  { q: 'A rescue service receives 252 calls in 42 days', dp: null, keys: [252 / 42], wrongs: [fixed(42 / 252, 4)] },
+  { q: 'A rescue service receives 252 calls in 42 days', dp: null, keys: [252 / 42], wrongs: roundedWrongForms(42 / 252, { fraction: '1/6', places: [4] }) },
   { q: 'customers who enter a shop in a minute', dp: 4, keys: [pmf(2, 3.5)], wrongs: [Math.exp(-3.5) * 3.5 ** 2] },
   { q: 'Cars pass a speed camera', dp: 4, keys: [Math.exp(-0.7)], wrongs: ['1'] },
   { q: 'Find P(X=4), to 4 decimal places', dp: 4, keys: [pmf(4, 6)], wrongs: [Math.exp(-6) * 6 ** 4 / 4] },

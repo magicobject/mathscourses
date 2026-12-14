@@ -37,6 +37,14 @@ test.describe('the regression page marks answers as it promises', () => {
     await expect(q.locator('.q-feedback')).toContainText('divides by');
   });
 
+  test('a slip that is not exact gets its message however the student rounds it', async ({ page }) => {
+    for (const typed of ['0.382', '0.38', '0.38202', '34/89']) {
+      const q = await answer(page, '.q[data-answers="1.7"]', typed);
+      await expect(q).not.toHaveClass(/q-correct/);
+      await expect(q.locator('.q-feedback')).toContainText('divides by');
+    }
+  });
+
   test('a residual the wrong way round gets its own message', async ({ page }) => {
     const q = await answer(page, RESIDUAL, '-2.9');
     await expect(q).not.toHaveClass(/q-correct/);

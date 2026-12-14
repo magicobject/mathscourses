@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fstats/figures/geometric.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/geometric.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/geometric.mjs';
+import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'geometric.html'), 'utf8');
 
@@ -67,9 +68,9 @@ const SAM = geometricCdf(4, 0.2);
 const CASES = [
   // warm-up and recap
   { q: 'Y sim B(8, 0.3). Find P(Y=0)', dp: 4, keys: [binomialPmf(0, 8, 0.3)], wrongs: [1 - binomialPmf(0, 8, 0.3)] },
-  { q: 'sum to infinity of 2+1.5', dp: null, keys: [2 / (1 - 0.75)], wrongs: [fixed(2 / 1.75, 4)] },
+  { q: 'sum to infinity of 2+1.5', dp: null, keys: [2 / (1 - 0.75)], wrongs: roundedWrongForms(2 / 1.75, { fraction: '8/7', places: [4] }) },
   { q: 'Solve 0.8^n=0.35', dp: 3, keys: [Math.log(0.35) / Math.log(0.8)], wrongs: [-Math.log(0.35) / Math.log(0.8)] },
-  { q: 'takes the values 1, 2 and 4', dp: null, keys: [1 * 0.5 + 2 * 0.3 + 4 * 0.2], wrongs: [fixed(7 / 3, 4)] },
+  { q: 'takes the values 1, 2 and 4', dp: null, keys: [1 * 0.5 + 2 * 0.3 + 4 * 0.2], wrongs: roundedWrongForms(7 / 3, { fraction: '7/3', places: [4] }) },
   { q: 'the test statistic is Y sim B(20, 0.15)', dp: 4, keys: [1 - binomialCdf(5, 20, 0.15)], wrongs: [1 - binomialCdf(6, 20, 0.15), binomialPmf(6, 20, 0.15)] },
   // lesson 1
   { q: '"Geo"(0.9). Find P(X=2)', dp: null, keys: [geometricPmf(2, 0.9)], wrongs: [0.9 ** 2] },
@@ -78,10 +79,10 @@ const CASES = [
   { q: 'scratch-card game', dp: 4, keys: [geometricPmf(7, 0.1)], wrongs: [0.9 ** 7 * 0.1] },
   { q: '"Geo"(0.35). Find P(X=2)', dp: null, keys: [geometricPmf(2, 0.35)], wrongs: [0.35 ** 2] },
   // lesson 3
-  { q: '"Geo"(0.1). Find P(X>4)', dp: null, keys: [geometricMore(4, 0.1)], wrongs: [geometricMore(3, 0.1), fixed(geometricMore(5, 0.1), 4)] },
+  { q: '"Geo"(0.1). Find P(X>4)', dp: null, keys: [geometricMore(4, 0.1)], wrongs: [geometricMore(3, 0.1), ...roundedWrongForms(geometricMore(5, 0.1), { places: [4] })] },
   { q: '"Geo"(0.15). Find P(X<=5)', dp: 4, keys: [geometricCdf(5, 0.15)], wrongs: [geometricMore(5, 0.15)] },
   { q: '"Geo"(0.55). Find P(X>=4)', dp: 4, keys: [geometricMore(3, 0.55)], wrongs: [geometricMore(4, 0.55)] },
-  { q: '"Geo"(0.35). Find P(X<3)', dp: null, keys: [geometricCdf(2, 0.35)], wrongs: [fixed(geometricCdf(3, 0.35), 4)] },
+  { q: '"Geo"(0.35). Find P(X<3)', dp: null, keys: [geometricCdf(2, 0.35)], wrongs: roundedWrongForms(geometricCdf(3, 0.35), { places: [4] }) },
   // lesson 4
   { q: '"Geo"(0.05). Find E(X)', dp: null, keys: [geometricMean(0.05)], wrongs: [0.05, 0.95 / 0.05] },
   { q: '"Geo"(0.3). Find Var(X)', dp: null, keys: [sig(geometricVariance(0.3), 3)], wrongs: [sig(0.7 / 0.3, 3)] },
@@ -107,7 +108,7 @@ const CASES = [
   { q: 'W=3X-1', dp: null, keys: [9 * geometricVariance(0.5)], wrongs: [9 * geometricVariance(0.5) - 1, 3 * geometricVariance(0.5)] },
   // exam style
   { q: 'her first hit is on her', dp: 4, keys: [geometricPmf(3, 0.45)], wrongs: [0.55 ** 3 * 0.45] },
-  { q: 'X is greater than its mean', dp: null, keys: [geometricMore(Math.floor(1 / 0.45), 0.45)], wrongs: [fixed(geometricMore(3, 0.45), 4)] },
+  { q: 'X is greater than its mean', dp: null, keys: [geometricMore(Math.floor(1 / 0.45), 0.45)], wrongs: roundedWrongForms(geometricMore(3, 0.45), { places: [4] }) },
   { q: 'on a given day, a call is answered within his first 4 calls', dp: null, keys: [SAM], wrongs: [1 - SAM] },
   { q: 'Sam needs help on 10 separate days', dp: 4, keys: [1 - binomialCdf(5, 10, SAM)], wrongs: [1 - binomialCdf(6, 10, SAM)] },
   { q: '[1 mark] Find E(X)', dp: 2, keys: [geometricMean(0.06)], wrongs: [] },
