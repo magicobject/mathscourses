@@ -9,8 +9,8 @@ import { test, expect } from './support/fixtures';
 const PAGE_PATH = '/courses/further-statistics/geometric.html';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-// P(X > 4) for Geo(0.3); E(X) for Geo(0.05); the smallest number of lottery tickets for a 0.95 chance of a prize
-const MORE_THAN = '.q[data-answers="0.2401"]';
+// P(X > 4) for Geo(0.1); E(X) for Geo(0.05); the smallest number of lottery tickets for a 0.95 chance of a prize
+const MORE_THAN = '.q[data-answers="0.6561"]';
 const MEAN = '.q[data-answers="20"]';
 const HOW_MANY = '.q[data-answers="99"]';
 
@@ -25,12 +25,12 @@ test.describe('the geometric page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
   test('the right answer is marked right', async ({ page }) => {
-    await expect(await answer(page, MORE_THAN, '0.2401')).toHaveClass(/q-correct/);
+    await expect(await answer(page, MORE_THAN, '0.6561')).toHaveClass(/q-correct/);
     await expect(await answer(page, HOW_MANY, '99')).toHaveClass(/q-correct/);
   });
 
   test('a power one too small in P(X > x) gets its own message', async ({ page }) => {
-    const q = await answer(page, MORE_THAN, '0.343');
+    const q = await answer(page, MORE_THAN, '0.729');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('More than 4 needs 4 failures');
   });

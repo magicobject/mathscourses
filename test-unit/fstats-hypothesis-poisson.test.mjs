@@ -51,7 +51,7 @@ const CASES = [
   { q: 'Y sim B(15, 0.3)', dp: 4, keys: [1 - binomialCdf(8, 15, 0.3)], wrongs: [choose(15, 9) * 0.3 ** 9 * 0.7 ** 6, 1 - binomialCdf(9, 15, 0.3)] },
   // lesson 1
   { q: 'Buses arrive at a stop', dp: null, keys: [1.5 * 5], wrongs: [1.5] },
-  { q: '30 sign-ups in a 30-day month', dp: null, keys: [(30 / 30) * 7], wrongs: [30] },
+  { q: '45 sign-ups in a 30-day month', dp: null, keys: [(45 / 30) * 7], wrongs: [45] },
   // lesson 2
   { q: 'lambda=5, H_1: lambda<5', dp: 4, keys: [cdf(1, 5)], wrongs: [pmf(1, 5)] },
   { q: 'lambda=3, H_1: lambda>3', dp: 4, keys: [atLeast(7, 3)], wrongs: [atLeast(8, 3)] },
@@ -63,6 +63,8 @@ const CASES = [
   // lesson 4
   { q: 'lambda=10, H_1: lambda!=10', dp: 4, keys: [cdf(3, 10)], wrongs: [pmf(3, 10)] },
   { q: 'lambda=6.5, H_1: lambda!=6.5', dp: 4, keys: [cdf(2, 6.5) + atLeast(12, 6.5)], wrongs: [cdf(2, 6.5)], check: () => { assert.equal(lowerCritical(6.5, 0.05), 2); assert.equal(upperCritical(6.5, 0.05), 12); } },
+  // the slip: the whole 5% in one tail
+  { q: 'lambda=6.4, H_1: lambda!=6.4, at the 5% level', dp: null, keys: [upperCritical(6.4, 0.05 / 2)], wrongs: [upperCritical(6.4, 0.05)] },
   // flip it
   { q: 'lambda=3.4, H_1: lambda>3.4 uses the critical region', dp: 4, keys: [atLeast(8, 3.4)], wrongs: [atLeast(9, 3.4)] },
   { q: 'lambda=3.6, H_1: lambda>3.6 at the 1% level', dp: null, keys: [upperCritical(3.6, 0.01)], wrongs: [upperCritical(3.6, 0.01) - 1] },
@@ -72,7 +74,7 @@ const CASES = [
   { q: 'lambda=15, H_1: lambda<15, observed 8', dp: 4, keys: [cdf(8, 15)], wrongs: [pmf(8, 15)] },
   { q: 'lambda=9.5, H_1: lambda!=9.5', dp: null, keys: [upperCritical(9.5, 0.05)], wrongs: [upperCritical(9.5, 0.05) - 1] },
   // exam style
-  { q: '[3 marks] Find the p-value', dp: 4, keys: [atLeast(12, 1.2 * 5)], wrongs: [atLeast(13, 6), pmf(12, 6)] },
+  { q: '[3 marks] Find the p-value', dp: 4, keys: [atLeast(15, 1.7 * 5)], wrongs: [atLeast(16, 8.5), pmf(15, 8.5)] },
   { q: 'actual significance level of the test', dp: 4, keys: [CAR_WASH], wrongs: ['0.1'] },
   { q: 'The critical region is X<=c. Find c. Type the answer', dp: null, keys: [lowerCritical(2 * 8, 0.05)], wrongs: [lowerCritical(16, 0.05) + 1] },
   { q: 'Write down the hypotheses, and find the probability in the tail', dp: 4, keys: [atLeast(10, 4.5)], wrongs: [atLeast(11, 4.5)] },
@@ -112,6 +114,7 @@ const EXPECTED_BLANKS = [
   ['7', fixed(atLeast(8, 3.2), 4)],
   [String(lowerCritical(14, 0.05)), fixed(cdf(lowerCritical(14, 0.05), 14), 4)],
   ['18', fixed(atLeast(19, 11), 4)],
+  [exactText(0.1 / 2), '10'],
   [fixed(cdf(1, 4.5), 4), '10'],
 ];
 test('every faded blank is recomputed', () => {
@@ -127,7 +130,7 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     // warm-up and recap
     `{m:P(Y<=2)=${six(cdf(2, 3.5))}}`, `=1-${six(cdf(4, 2.8))}=${six(atLeast(5, 2.8))}}`, `=1-${six(binomialCdf(8, 15, 0.3))}=${six(1 - binomialCdf(8, 15, 0.3))}}`,
     // lesson 1
-    '{m:3*4=12}', '{m:X sim "Po"(10)}', '{m:X sim "Po"(12)}', '{m:0.3*20=6}',
+    '{m:3*4=12}', '{m:X sim "Po"(10)}', '{m:X sim "Po"(12)}', `{m:X sim "Po"(${exactText(0.7 * 6)})}`, '{m:0.3*20=6}', `{m:1.5*7=${exactText(1.5 * 7)}}`,
     // lesson 2
     `{m:P(X<=1)=${six(cdf(1, 6))}}, which is ${four(cdf(1, 6))}`, `=1-${six(cdf(10, 6))}=${six(atLeast(11, 6))}}, which is ${four(atLeast(11, 6))}`,
     `=1-${six(cdf(7, 3.2))}=${six(atLeast(8, 3.2))}}`, `{m:P(X<=1)=${six(cdf(1, 5))}}`, `=1-${six(cdf(6, 3))}=${six(atLeast(7, 3))}}`, `=1-${six(cdf(13, 8))}=${six(atLeast(14, 8))}}`,
@@ -140,6 +143,9 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `{m:P(X>=20)=1-P(X<=19)=${four(atLeast(20, 12))}} and {m:P(X>=19)=${four(atLeast(19, 12))}}`, `{m:0.0203+0.0213=${four(cdf(5, 12) + atLeast(20, 12))}}`,
     `{m:1-P(X<=18)=1-${six(cdf(18, 11))}=${six(atLeast(19, 11))}}`, `{m:P(X<=3)=${six(cdf(3, 10))}}`,
     `{m:P(X<=2)=${six(cdf(2, 6.5))}} and {m:P(X>=12)=1-P(X<=11)=${six(atLeast(12, 6.5))}}`, `is {m:${six(cdf(2, 6.5) + atLeast(12, 6.5))}}`,
+    `{m:P(X>=12)=${four(atLeast(12, 6.4))}}, which is at most 0.05`, `{m:P(X>=12)=1-P(X<=11)=${four(atLeast(12, 6.4))}} and {m:P(X>=13)=1-P(X<=12)=${four(atLeast(13, 6.4))}}`,
+    // lesson 5
+    `{m:P(X>=7)=1-P(X<=6)=${four(atLeast(7, 2.6))}}`, `${four(atLeast(7, 2.6))} is less than 0.05`,
     // flip it
     `=1-${six(cdf(9, 5))}=${four(atLeast(10, 5))}}`, `{m:P(X>=9)=1-P(X<=8)=${four(atLeast(9, 5))}}`, `{m:P(X>=5)=1-P(X<=4)=${four(atLeast(5, 2.4))}}`, `{m:P(X>=6)=1-P(X<=5)=${four(atLeast(6, 2.4))}}`,
     `{m:P(X<=1)=${six(cdf(1, 4.5))}}`, `=1-${six(cdf(7, 3.4))}=${six(atLeast(8, 3.4))}}`, `{m:P(X>=9)=${four(atLeast(9, 3.6))}} and {m:P(X>=10)=${four(atLeast(10, 3.6))}}`,
@@ -148,7 +154,7 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `{m:P(X=2)=${four(pmf(2, 7.5))}}`, `{m:P(X<=2)=${four(cdf(2, 7.5))}}`, `{m:1-P(X<=8)=${four(atLeast(9, 3.5))}}`, `{m:1-P(X<=7)=${four(atLeast(8, 3.5))}}`, '{m:0.5*30=15}',
     `{m:P(X<=2)=${four(cdf(2, 8))}}`, `{m:P(X<=9)=${six(cdf(9, 18))}}`, `{m:P(X<=8)=${six(cdf(8, 15))}}`, `{m:P(X>=15)=${four(atLeast(15, 9.5))}} and {m:P(X>=16)=1-P(X<=15)=${four(atLeast(16, 9.5))}}`,
     // exam style
-    `=1-${six(cdf(11, 6))}=${six(atLeast(12, 6))}}`, `{m:P(X<=2)=${four(cdf(2, 7))}}, {m:P(X<=3)=${four(cdf(3, 7))}}`, `{m:P(X>=13)=${four(atLeast(13, 7))}}, {m:P(X>=12)=${four(atLeast(12, 7))}}`,
+    `=1-${six(cdf(14, 8.5))}=${six(atLeast(15, 8.5))}}`, `{m:P(X<=2)=${four(cdf(2, 7))}}, {m:P(X<=3)=${four(cdf(3, 7))}}`, `{m:P(X>=13)=${four(atLeast(13, 7))}}, {m:P(X>=12)=${four(atLeast(12, 7))}}`,
     `=${six(cdf(2, 7))}+${six(atLeast(13, 7))}=${six(CAR_WASH)}}`, `{m:P(X<=9)=${four(cdf(9, 16))}} and {m:P(X<=10)=${four(cdf(10, 16))}}`,
     `=1-${six(cdf(9, 4.5))}=${six(atLeast(10, 4.5))}}`, `doubling to ${four(2 * atLeast(10, 4.5))}`,
   ];
@@ -158,17 +164,34 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
   assert.equal(lowerCritical(14, 0.05), 7);
   assert.deepEqual([lowerCritical(12, 0.025), upperCritical(12, 0.025)], [5, 20]);
   assert.deepEqual([lowerCritical(7, 0.05), upperCritical(7, 0.05)], [2, 13]);
+  assert.equal(upperCritical(6.4, 0.025), 13);
   assert.equal(upperCritical(5, 0.05), 10);
   assert.equal(upperCritical(2.4, 0.05), 6);
   assert.ok(cdf(9, 16) <= 0.05 && 11 > lowerCritical(16, 0.05), '11 faults are not in the critical region');
 });
 
-test('no p-value compared with a level is within 0.005 of it', () => {
-  const pValuesAndLevels = [
-    [cdf(1, 6), 0.05], [atLeast(11, 6), 0.05], [atLeast(8, 3.2), 0.05], [atLeast(15, 8), 0.025], [atLeast(19, 11), 0.025], [cdf(3, 10), 0.025],
-    [atLeast(12, 6), 0.05], [atLeast(10, 4.5), 0.025], [cdf(2, 7.5), 0.05], [atLeast(8, 3.5), 0.05], [cdf(2, 8), 0.025], [1 - binomialCdf(8, 15, 0.3), 0.05],
+test('no p-value compared with a level is within 0.005 of it (every "a is less/more than b" on the page)', () => {
+  const comparisons = [...page.matchAll(/(?<![=.\d])(0\.\d+) is (less|more) than (0\.\d+)/g)].map((m) => [Number(m[1]), m[2], Number(m[3])]);
+  assert.ok(comparisons.length >= 15, `${comparisons.length} comparisons found`);
+  for (const [pValue, word, level] of comparisons) {
+    assert.ok(Math.abs(pValue - level) >= 0.005, `${pValue} against ${level}`);
+    assert.equal(pValue < level, word === 'less', `${pValue} is ${word} than ${level}`);
+  }
+});
+
+test('no probability beside a critical value is within 0.0005 of the tail level', () => {
+  // every critical region the page finds or quotes: [lambda, level in that tail, tail]
+  const regions = [
+    [4, 0.05, 'upper'], [14, 0.05, 'lower'], [9, 0.05, 'lower'], [2.5, 0.01, 'upper'], [12, 0.025, 'lower'], [12, 0.025, 'upper'],
+    [6.5, 0.05, 'lower'], [6.5, 0.05, 'upper'], [6.4, 0.025, 'upper'], [6.4, 0.05, 'upper'], [5, 0.05, 'upper'], [2.4, 0.05, 'upper'], [3.6, 0.01, 'upper'],
+    [9, 0.05, 'upper'], [9.5, 0.05, 'upper'], [7, 0.05, 'lower'], [7, 0.05, 'upper'], [16, 0.05, 'lower'],
   ];
-  for (const [pValue, level] of pValuesAndLevels) assert.ok(Math.abs(pValue - level) >= 0.005, `${pValue} against ${level}`);
+  for (const [lambda, level, tail] of regions) {
+    const sides = tail === 'lower'
+      ? [cdf(lowerCritical(lambda, level), lambda), cdf(lowerCritical(lambda, level) + 1, lambda)]
+      : [atLeast(upperCritical(lambda, level), lambda), atLeast(upperCritical(lambda, level) - 1, lambda)];
+    for (const probability of sides) assert.ok(Math.abs(probability - level) >= 0.0005, `Po(${lambda}) ${tail}: ${probability} against ${level}`);
+  }
 });
 
 // ---- mark schemes, board line, conventions, the figures -----------------------------------------------------------

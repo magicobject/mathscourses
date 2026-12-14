@@ -61,7 +61,7 @@ const typed = questions.filter((q) => q.keys !== null);
 const evenProbability = (p) => { let total = 0; for (let x = 2; x <= LONG; x += 2) total += geometricPmf(x, p); return total; };
 /** The root of p(1 - p) = c above 0.5. */
 const largerRoot = (c) => (1 + Math.sqrt(1 - 4 * c)) / 2;
-const SAM = geometricCdf(3, 0.2);
+const SAM = geometricCdf(4, 0.2);
 
 /** dp: decimal places the key is written to (null: an exact value; 'sf3'/'dp2' written as a string key). */
 const CASES = [
@@ -78,7 +78,7 @@ const CASES = [
   { q: 'scratch-card game', dp: 4, keys: [geometricPmf(7, 0.1)], wrongs: [0.9 ** 7 * 0.1] },
   { q: '"Geo"(0.35). Find P(X=2)', dp: null, keys: [geometricPmf(2, 0.35)], wrongs: [0.35 ** 2] },
   // lesson 3
-  { q: '"Geo"(0.3). Find P(X>4)', dp: null, keys: [geometricMore(4, 0.3)], wrongs: [geometricMore(3, 0.3), fixed(geometricMore(5, 0.3), 4)] },
+  { q: '"Geo"(0.1). Find P(X>4)', dp: null, keys: [geometricMore(4, 0.1)], wrongs: [geometricMore(3, 0.1), fixed(geometricMore(5, 0.1), 4)] },
   { q: '"Geo"(0.15). Find P(X<=5)', dp: 4, keys: [geometricCdf(5, 0.15)], wrongs: [geometricMore(5, 0.15)] },
   { q: '"Geo"(0.55). Find P(X>=4)', dp: 4, keys: [geometricMore(3, 0.55)], wrongs: [geometricMore(4, 0.55)] },
   { q: '"Geo"(0.35). Find P(X<3)', dp: null, keys: [geometricCdf(2, 0.35)], wrongs: [fixed(geometricCdf(3, 0.35), 4)] },
@@ -90,17 +90,17 @@ const CASES = [
   // lesson 5
   { q: 'smallest n such that P(X<=n)>=0.9. Type', dp: null, keys: [smallestAtMost(0.2, 0.9)], wrongs: [smallestAtMost(0.2, 0.9) - 1] },
   { q: 'lottery ticket', dp: null, keys: [smallestAtMost(0.03, 0.95)], wrongs: [smallestAtMost(0.03, 0.95) - 1] },
-  { q: 'largest n such that P(X>n)>=0.2', dp: null, keys: [largestMoreThan(0.25, 0.2)], wrongs: [largestMoreThan(0.25, 0.2) + 1] },
+  { q: 'largest n such that P(X>n)>=0.2', dp: null, keys: [largestMoreThan(0.28, 0.2)], wrongs: [largestMoreThan(0.28, 0.2) + 1] },
   // lesson 6
   { q: 'first success is on trial 13', dp: 4, keys: [geometricMore(12, 0.2)], wrongs: [geometricMore(13, 0.2)] },
-  { q: 'at the 1% level. The critical region', dp: null, keys: [upperCritical(0.4, 0.01)], wrongs: [upperCritical(0.4, 0.01) - 1] },
+  { q: 'at the 1% level. The critical region', dp: null, keys: [upperCritical(0.35, 0.01)], wrongs: [upperCritical(0.35, 0.01) - 1] },
   // flip it
   { q: 'P(X>2)=0.36', dp: null, keys: [1 - Math.sqrt(0.36)], wrongs: [Math.sqrt(0.36)], check: () => assert.ok(close(geometricMore(2, 0.4), 0.36)) },
   { q: 'E(X)=6.25', dp: null, keys: [geometricPmf(2, 1 / 6.25)], wrongs: [(1 / 6.25) ** 2] },
   { q: 'P(X=2)=0.24 and p>0.5', dp: null, keys: [largerRoot(0.24)], wrongs: [1 - largerRoot(0.24)] },
   { q: 'Var(X)=0.3125', dp: null, keys: [0.8], wrongs: [], check: () => assert.ok(Math.abs(geometricVariance(0.8) - 0.3125) < 1e-9) },
   // mixed review
-  { q: 'X equals its mean', dp: 4, keys: [geometricPmf(geometricMean(0.25) | 0, 0.25)], wrongs: [0.75 ** 4 * 0.25], check: () => assert.ok(close(geometricMean(0.25), 4)) },
+  { q: 'X equals its mean', dp: 4, keys: [geometricPmf(Math.round(geometricMean(0.125)), 0.125)], wrongs: [0.875 ** 8 * 0.125], check: () => assert.ok(Math.abs(geometricMean(0.125) - 8) < 1e-6) },
   { q: 'P(2<=X<=5)', dp: 4, keys: [geometricCdf(5, 0.4) - geometricCdf(1, 0.4)], wrongs: [geometricCdf(5, 0.4) - geometricCdf(2, 0.4)] },
   { q: '"Geo"(0.15). Find E(X^2)', dp: null, keys: [sig(geometricSquares(0.15), 3)], wrongs: [sig(geometricMean(0.15) ** 2, 3)] },
   { q: 'X is an even number', dp: 4, keys: [evenProbability(0.3)], wrongs: [1 - evenProbability(0.3)] },
@@ -108,7 +108,7 @@ const CASES = [
   // exam style
   { q: 'her first hit is on her', dp: 4, keys: [geometricPmf(3, 0.45)], wrongs: [0.55 ** 3 * 0.45] },
   { q: 'X is greater than its mean', dp: null, keys: [geometricMore(Math.floor(1 / 0.45), 0.45)], wrongs: [fixed(geometricMore(3, 0.45), 4)] },
-  { q: 'on a given day, a call is answered within his first 3 calls', dp: null, keys: [SAM], wrongs: [1 - SAM] },
+  { q: 'on a given day, a call is answered within his first 4 calls', dp: null, keys: [SAM], wrongs: [1 - SAM] },
   { q: 'Sam needs help on 10 separate days', dp: 4, keys: [1 - binomialCdf(5, 10, SAM)], wrongs: [1 - binomialCdf(6, 10, SAM)] },
   { q: '[1 mark] Find E(X)', dp: 2, keys: [geometricMean(0.06)], wrongs: [] },
   { q: 'smallest number of wells', dp: null, keys: [smallestAtMost(0.06, 0.9)], wrongs: [smallestAtMost(0.06, 0.9) - 1] },
@@ -180,27 +180,44 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `=${fixed(Math.log(0.01) / Math.log(0.92), 2)}}`, `{m:1-0.92^55=${four(geometricCdf(55, 0.08))}}`, `{m:1-0.92^56=${four(geometricCdf(56, 0.08))}}`, `{m:n=${smallestAtMost(0.08, 0.99)}}`,
     `=${fixed(Math.log(0.5) / Math.log(0.9), 2)}}`, `{m:0.9^6=${four(0.9 ** 6)}}`, `{m:0.9^7=${four(0.9 ** 7)}}`, `{m:n=${largestMoreThan(0.1, 0.5)}}`,
     `{m:1-0.85^18=${four(geometricCdf(18, 0.15))}}`, `{m:1-0.85^19=${four(geometricCdf(19, 0.15))}}`,
-    `{m:1-0.8^11=${four(geometricCdf(11, 0.2))}}`, `{m:P(X<=10)=${four(geometricCdf(10, 0.2))}}`, `{m:0.75^5=${four(0.75 ** 5)}}`, `{m:0.75^6=${four(0.75 ** 6)}}`,
-    `=${fixed(Math.log(0.01) / Math.log(0.6), 2)}}`,
+    `{m:1-0.8^11=${four(geometricCdf(11, 0.2))}}`, `{m:P(X<=10)=${four(geometricCdf(10, 0.2))}}`, `{m:0.72^4=${four(0.72 ** 4)}}`, `{m:0.72^5=${four(0.72 ** 5)}}`,
+    `=${fixed(Math.log(0.2) / Math.log(0.72), 2)}}`, `=${fixed(Math.log(0.01) / Math.log(0.6), 2)}}`,
     // lesson 6
     `{m:P(X>=8)=P(X>7)=0.6^7=${four(geometricMore(7, 0.4))}}`, `{m:P(X<=2)=1-0.9^2=${exactText(geometricCdf(2, 0.1))}}`,
     `{m:c=${upperCritical(0.3, 0.05)}}`, `{m:P(X>=10)=0.7^9=${four(0.7 ** 9)}}`, `{m:P(X>=9)=0.7^8=${four(0.7 ** 8)}}`,
-    `{m:1-0.96^2=${exactText(geometricCdf(2, 0.04))}}`, `{m:P(X=2)=${exactText(geometricPmf(2, 0.04))}}`, `=0.96^24*0.04} is much smaller, about ${fixed(geometricPmf(25, 0.04), 3)}`, `{m:P(X>=10)=0.6^9=${four(0.6 ** 9)}}`, `{m:P(X>=11)=0.6^10=${four(0.6 ** 10)}}`,
+    `{m:1-0.96^2=${exactText(geometricCdf(2, 0.04))}}`, `{m:P(X=2)=${exactText(geometricPmf(2, 0.04))}}`, `=0.96^24*0.04} is much smaller, about ${fixed(geometricPmf(25, 0.04), 3)}`,
+    `=${fixed(Math.log(0.01) / Math.log(0.65), 2)}}, which gives {m:c-1=${upperCritical(0.35, 0.01) - 1}}`, `{m:P(X>=12)=0.65^11=${four(geometricMore(11, 0.35))}}`, `{m:P(X>=11)=0.65^10=${four(geometricMore(10, 0.35))}}`,
     // flip it, spot the mistake
     '{m:1-p=0.7}', '{m:P(X=2)=0.8*0.2=0.16}', `{m:P(X=4)=0.8^3*0.2=${exactText(geometricPmf(4, 0.2))}}`, `=0.8^4*0.2=${four(0.8 ** 4 * 0.2)}}`,
     `{m:P(X>5)=0.4^5=${exactText(geometricMore(5, 0.6))}}`, `{m:E(X)=frac(1, 0.08)=${exactText(1 / 0.08)}}`, `=${fixed(Math.log(0.05) / Math.log(0.8), 2)}}`,
     `{m:1-0.8^13=${four(geometricCdf(13, 0.2))}}`, `{m:1-0.8^14=${four(geometricCdf(14, 0.2))}}`, `{m:1-0.9^21=${four(geometricCdf(21, 0.1))}}`, `{m:1-0.9^22=${four(geometricCdf(22, 0.1))}}`,
     `{m:n>=${fixed(Math.log(0.1) / Math.log(0.9), 2)}}`,
     // mixed review, exam style, why it works
-    `{m:Var(X)=frac(0.85, 0.0225)=${fixed(geometricVariance(0.15), 3)}}`, `=1-0.652201=${fixed(1 - binomialCdf(5, 10, SAM), 6)}}`,
+    `{m:Var(X)=frac(0.85, 0.0225)=${fixed(geometricVariance(0.15), 3)}}`, `{m:P(X=8)=0.875^7*0.125=${fixed(geometricPmf(8, 0.125), 6)}}`,
+    `{m:P(X<=4)=1-0.8^4=1-${exactText(geometricMore(4, 0.2))}=${exactText(SAM)}}`, `{m:Y sim B(10, ${exactText(SAM)})}`, `=1-${fixed(binomialCdf(5, 10, SAM), 6)}=${fixed(1 - binomialCdf(5, 10, SAM), 6)}}`,
     `{m:n>=${fixed(Math.log(0.1) / Math.log(0.94), 2)}}`, `{m:0.85^21}`, `=${fixed(geometricMore(21, 0.15), 6)}}`,
     `{m:E(X^2)=frac(1.9, 0.01)=${exactText(geometricSquares(0.1))}}`,
   ];
   assert.deepEqual(printed.filter((text) => !page.includes(text)), [], 'every recomputed number is printed on the page');
-  assert.equal(fixed(binomialCdf(5, 10, SAM), 6), '0.652201');
   assert.equal(smallestAtMost(1 / 6, 0.9), 13);
   assert.equal(smallestAtMost(0.2, 0.95), 14);
   assert.equal(smallestAtMost(0.1, 0.9), 22);
+});
+
+// ---- the tests for p (lesson 6 and exam question 4) ---------------------------------------------------------------
+test('no p-value in lesson 6 or exam question 4 is within 0.005 of the level it is compared with', () => {
+  const pValuesAndLevels = [
+    [geometricMore(7, 0.4), 0.05], [geometricCdf(2, 0.1), 0.05], [geometricMore(11, 0.25), 0.05], [geometricMore(12, 0.2), 0.05],
+    [geometricCdf(2, 0.04), 0.1], [geometricMore(21, 0.15), 0.05],
+  ];
+  for (const [pValue, level] of pValuesAndLevels) assert.ok(Math.abs(pValue - level) >= 0.005, `${pValue} against ${level}`);
+});
+
+test('no probability beside a critical value in lesson 6 is within 0.0005 of the level', () => {
+  for (const [p, level] of [[0.3, 0.05], [0.35, 0.01]]) {
+    const c = upperCritical(p, level);
+    for (const probability of [geometricMore(c - 1, p), geometricMore(c - 2, p)]) assert.ok(Math.abs(probability - level) >= 0.0005, `Geo(${p}): ${probability} against ${level}`);
+  }
 });
 
 // ---- mark schemes, board line, the page's claims, the figures ------------------------------------------------------

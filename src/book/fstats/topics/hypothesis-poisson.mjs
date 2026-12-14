@@ -9,6 +9,6 @@ export const TOPIC_EXTRAS = {
     },
     examBoards: 'AQA and Edexcel Further Statistics 1. Check your own board&rsquo;s specification.',
     calculator: { use: 'the Poisson probability function and the Poisson cumulative function. No table is printed on this page' },
-    accuracyNotes: 'Probabilities are given to 4 decimal places. A p-value is never given within 0.005 of the significance level it is compared with. When finding a critical region, the probability on the other side of the edge can be close to the level: that is why both sides of the edge are checked.',
+    accuracyNotes: 'A p-value on this page is never within 0.005 of the level it is compared with. When you look for a critical region, the first value outside it can have a tail probability close to the level (for example 0.0511 against 0.05). That is expected: work to 4 decimal places and check the values on both sides.',
   },
 };

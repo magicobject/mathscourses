@@ -118,7 +118,7 @@ const CASES = [
   // mixed review
   { q: 'uniform distribution on 1 to 80', dp: null, keys: [uniformBelowMeanMinusSd(80)], wrongs: [18 / 80] },
   { q: 'X sim B(15, 0.4)', dp: 4, keys: [1 - binomialCdf(15 * 0.4, 15, 0.4)], wrongs: [1 - binomialCdf(5, 15, 0.4)] },
-  { q: 'four-sided dice', dp: null, keys: [4 ** 2 * uniformVariance(4)], wrongs: [4 * uniformVariance(4), uniformVariance(4)] },
+  { q: 'numbered 21 to 28', dp: null, keys: [uniformVariance(28 - 20)], wrongs: [uniformVariance(28)] },
   { q: 'mean 9 and standard deviation 2.4', dp: null, keys: [fromMeanAndVariance(9, 2.4 ** 2).n], wrongs: [] },
   { q: 'uniform distribution on 1 to 19', dp: null, keys: [2 ** 2 * uniformVariance(19)], wrongs: [2 ** 2 * uniformVariance(19) + 3, 2 * uniformVariance(19)] },
   // exam style
@@ -170,7 +170,7 @@ const multiplesOfThreeTo20 = Array.from({ length: 20 }, (_, i) => i + 1).filter(
 const EXPECTED_BLANKS = [
   [String(multiplesOfThreeTo20), exactText(multiplesOfThreeTo20 / 20), exactText(5 / 20)],
   [exactText(uniformMean(20)), exactText(uniformVariance(20)), fixed(Math.sqrt(uniformVariance(20)), 2)],
-  [exactText(binomialMean(36, 0.25)), fixed(binomialPmf(9, 36, 0.25), 4)],
+  [exactText(binomialMean(28, 0.25)), fixed(binomialPmf(7, 28, 0.25), 4)],
   [exactText(binomialVariance(80, 0.05)), fixed(Math.sqrt(binomialVariance(80, 0.05)), 2)],
   [exactText(3.84 / 4.8), exactText(fromMeanAndVariance(4.8, 3.84).p), exactText(fromMeanAndVariance(4.8, 3.84).n)],
   [exactText(2 * 9.5 - 1), fixed(uniformVariance(18), 2)],
@@ -193,7 +193,7 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     // lesson 3: the table of B(3, 0.4)
     ...[0, 1, 2, 3].map((x) => `<td>${x}</td><td>${exactText(binomialPmf(x, 3, 0.4))}</td><td>${exactText(x * binomialPmf(x, 3, 0.4))}</td>`),
     `=${exactText(binomialMean(3, 0.4))}}. Now notice`, `{m:E(G)=250*0.82=${exactText(250 * 0.82)}}`, `{m:250*0.18=${exactText(250 * 0.18)}}`,
-    `{m:P(Y=9)=${fixed(binomialPmf(9, 36, 0.25), 6)}}`,
+    `{m:P(X=7)=${fixed(binomialPmf(7, 28, 0.25), 6)}}`, `about ${Math.round(100 * (1 - binomialPmf(7, 28, 0.25)))}% of the time`,
     // lesson 4
     `=${exactText(9 * 0.064 + 4 * 0.288 + 0.432)}}. So`, `=2.16-1.44=${exactText(binomialVariance(3, 0.4))}}`,
     `{m:sqrt(10.5)=${fixed(Math.sqrt(10.5), 4)}}`, `{m:sqrt(6)=${fixed(Math.sqrt(6), 3)}}`,
@@ -206,7 +206,8 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     '{m:k=27}', '{m:k=11}', `{m:n=frac(12, 0.24)=${exactText(12 / 0.24)}}`, '{m:(p-0.2)(p-0.8)=0}', `=${fixed(uniformVariance(18), 4)}}, which is 26.92`,
     // spot the mistake, mixed review
     `=${exactText(uniformVariance(10))}}. Ann`, `{m:Var(X)=8*0.6=${exactText(binomialVariance(20, 0.4))}}`, `{m:frac(16+1, 2)-1=${exactText(uniformMean(16) - 1)}}`,
-    `{m:sqrt(4.8)=${fixed(Math.sqrt(4.8), 3)}}`, `{m:25*0.2*0.8=${exactText(binomialVariance(25, 0.2))}}`,
+    `{m:sqrt(4.8)=${fixed(Math.sqrt(4.8), 3)}}`, `{m:24*0.25*0.75=${exactText(binomialVariance(24, 0.25))}}`, `changes the variance to ${exactText(binomialVariance(24, 0.25))}, not 7.5`, `{m:1-p=frac(7.5, 6)=${exactText(7.5 / 6)}}`, `{m:Var(X)=frac(64-1, 12)=${exactText(uniformVariance(8))}}`,
+    `B(6, 1) has variance 6 &times; 1 &times; 0 = ${exactText(binomialVariance(6, 1))}, not 8`, `B(7, 1) has variance 7 &times; 1 &times; 0 = ${exactText(binomialVariance(7, 1))}, not 5`,
     `{m:Var(X)=frac(6400-1, 12)=${exactText(uniformVariance(80))}}`, `{m:sqrt(533.25)=${fixed(Math.sqrt(533.25), 3)}}`, `{m:40.5-23.092=${fixed(40.5 - Math.sqrt(533.25), 3)}}`,
     `=1-${fixed(binomialCdf(6, 15, 0.4), 6)}=${fixed(1 - binomialCdf(6, 15, 0.4), 6)}}`,
     // exam style

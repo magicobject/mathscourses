@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The uniform and binomial distributions</span></nav>
     {page-facts}
-    <p><b>The letters on this page.</b> {m:X} is a random variable and {m:x} is a value it can take. For a discrete uniform distribution, {m:k} is the number of equally likely values, 1 to {m:k}. Your formulae booklet may call it {m:n}: on this page {m:n} is kept for the number of trials of a binomial distribution, and {m:p} is the probability of success in each trial.</p>
+    <p><b>The letters on this page.</b> {m:X} is a random variable and {m:x} is a value it can take. For a discrete uniform distribution, {m:k} is the number of equally likely values, 1 to {m:k}. Your formulae booklet may call it {m:n}: on this page {m:n} is kept for the number of trials of a binomial distribution, and {m:p} is the probability of success in each trial. In the flip-it box, {m:m} is a given mean and {m:v} a given variance. Other capital letters, such as {m:G}, {m:R}, {m:S}, {m:T}, {m:W} and {m:Y}, are random variables named in their own question.</p>
     {/page-facts}
     <div class="key">
       <p><b>Enough of the standard sums for this page.</b> You may not have met these yet. They are taught in full on the Further Pure page <a href="../further-pure/sums-of-series.html">Standard sums</a>; lesson 2 needs only the two results below.</p>
@@ -183,7 +183,7 @@
       <ul class="tick">
         <li>The mean is halfway between 1 and {m:k}, as the flat bar chart suggests.</li>
         <li>Check with the dice: {m:frac(6+1, 2)=3.5} and {m:frac(36-1, 12)=frac(35, 12)}.</li>
-        <li>If the values are {m:a+1} to {m:a+k} instead, write the variable as {m:X+a}. Then the mean is {m:frac(k+1, 2)+a}, and the variance is still {m:frac(k^2-1, 12)}: adding a constant does not change the spread.</li>
+        <li>If the values are {m:d+1} to {m:d+k} instead, write the variable as {m:X+d}. Then the mean is {m:frac(k+1, 2)+d}, and the variance is still {m:frac(k^2-1, 12)}: adding a constant does not change the spread.</li>
       </ul>
     </div>
     <div class="worked">
@@ -286,9 +286,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>{m:Y sim B(36, 0.25)}. Find {m:E(Y)}, and the probability that {m:Y} equals its mean.</p>
-      <ol class="steps"><li>{m:E(Y)=36*0.25=}<span class="blank" data-answers="9">___</span>.</li><li>The binomial probability function with {m:n=36}, {m:p=0.25}, at your mean, gives <span class="blank" data-answers="0.1520">___</span> to 4 decimal places.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:E(Y)=9}, and {m:P(Y=9)=0.152021}, which is 0.1520. Even the mean is far from certain: about 85% of the time, {m:Y} is not 9.</p></details>
+      <p>{m:X sim B(28, 0.25)}. Find {m:E(X)}, and the probability that {m:X} equals its mean.</p>
+      <ol class="steps"><li>{m:E(X)=28*0.25=}<span class="blank" data-answers="7">___</span>.</li><li>The binomial probability function with {m:n=28}, {m:p=0.25}, at your mean, gives <span class="blank" data-answers="0.1719">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:E(X)=7}, and {m:P(X=7)=0.171883}, which is 0.1719. Even the mean is far from certain: about 83% of the time, {m:X} is not 7.</p></details>
     </div>
   </div>
 </section>
@@ -413,7 +413,7 @@
       <p class="qtext">Can a binomial random variable have mean 6 and variance 8?</p>
       <ul class="options">
         <li data-correct>No: its variance {m:np(1-p)} is never more than its mean {m:np}</li>
-        <li data-why="Try it: 1 &minus; p = 8 &divide; 6, which is more than 1, so p would be negative.">Yes, with {m:n=6} and {m:p=1}</li>
+        <li data-why="B(6, 1) has variance 6 &times; 1 &times; 0 = 0, not 8: every trial is a success, so there is no spread.">Yes, with {m:n=6} and {m:p=1}</li>
         <li data-why="The variance is not free to be anything: it is the mean times 1 &minus; p.">Yes: the mean and the variance of a binomial are not connected</li>
       </ul>
       <ol class="ladder"><li>Divide the variance by the mean. What does that give?</li><li>Can {m:1-p} be more than 1?</li></ol>
@@ -487,7 +487,7 @@
       <ul class="options">
         <li data-correct>{m:n} comes out as 24.5, which is not a whole number, so no binomial has this mean and variance</li>
         <li data-why="1 &minus; p = 5/7 is between 0 and 1, so p is fine. Look at n.">{m:p} comes out negative</li>
-        <li data-why="The variance is less than the mean, so p is between 0 and 1. But n must also be a whole number.">It works, with {m:n=7} and {m:p=1}</li>
+        <li data-why="B(7, 1) has variance 7 &times; 1 &times; 0 = 0, not 5: every trial is a success, so there is no spread.">It works, with {m:n=7} and {m:p=1}</li>
       </ul>
       <ol class="ladder"><li>{m:1-p=frac(5, 7)}, so {m:p=frac(2, 7)}.</li><li>{m:n=frac(7, p)}. Is it a whole number?</li></ol>
       <div class="solution"><p>{m:p=1-frac(5, 7)=frac(2, 7)}, so {m:n=7*frac(7, 2)=frac(49, 2)=24.5}. A number of trials must be a whole number, so this is not a binomial distribution.</p></div>
@@ -673,14 +673,14 @@
       <div class="solution"><p>{m:np(1-p)=4.8} is the variance. The standard deviation is its square root, {m:sqrt(4.8)=2.191}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ed says:</b> a binomial variable has mean 5 and variance 6. So {m:1-p=frac(6, 5)=1.2}, which gives {m:p=-0.2}; he drops the minus sign, takes {m:p=0.2} and gets {m:n=25}. What went wrong?</p>
+      <p class="qtext"><b>Ed says:</b> a binomial variable has mean 6 and variance 7.5. So {m:1-p=frac(7.5, 6)=1.25}, which gives {m:p=-0.25}; he drops the minus sign, takes {m:p=0.25} and gets {m:n=24}. What went wrong?</p>
       <ul class="options">
         <li data-correct>A negative {m:p} shows that no binomial has this mean and variance: the variance of a binomial is never more than its mean</li>
-        <li data-why="p must be between 0 and 1, and dropping the sign changes the variance to 4, not 6.">Nothing: {m:B(25, 0.2)} has mean 5 and variance 6</li>
+        <li data-why="p must be between 0 and 1, and dropping the sign changes the variance to 4.5, not 7.5.">Nothing: {m:B(24, 0.25)} has mean 6 and variance 7.5</li>
         <li data-why="Dividing the variance by the mean is the right first step. The answer it gives is what matters.">He should have divided the mean by the variance</li>
       </ul>
-      <ol class="ladder"><li>Check his answer: what is the variance of {m:B(25, 0.2)}?</li><li>Can a binomial have a variance bigger than its mean?</li></ol>
-      <div class="solution"><p>{m:B(25, 0.2)} has variance {m:25*0.2*0.8=4}, not 6. Since {m:1-p} is at most 1, the variance of a binomial is never more than its mean. A mean of 5 with a variance of 6 is not binomial.</p></div>
+      <ol class="ladder"><li>Check his answer: what is the variance of {m:B(24, 0.25)}?</li><li>Can a binomial have a variance bigger than its mean?</li></ol>
+      <div class="solution"><p>{m:B(24, 0.25)} has variance {m:24*0.25*0.75=4.5}, not 7.5. Since {m:1-p} is at most 1, the variance of a binomial is never more than its mean. A mean of 6 with a variance of 7.5 is not binomial.</p></div>
     </div>
   </div>
 </section>
@@ -703,14 +703,13 @@
       </ul>
       <div class="solution"><p>{m:E(X)=15*0.4=6}, so {m:P(X>6)=1-P(X<=6)=1-0.609813=0.390187}, which is 0.3902.</p></div>
     </div>
-    <div class="q" data-answers="20" data-mode="value">
-      <p class="qtext">A game pays &pound;4 times the score on a fair four-sided dice numbered 1 to 4. {m:W} pounds is the payout. Find {m:Var(W)}. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>The score {m:X} is uniform on 1 to 4. Find {m:Var(X)}.</li><li>{m:Var(4X)=4^2 Var(X)}.</li></ol>
+    <div class="q" data-answers="5.25" data-mode="value">
+      <p class="qtext">A fair spinner has eight equal sectors, numbered 21 to 28. Find the variance of the score on one spin. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>How many equally likely values are there?</li><li>Write the score as {m:X+20}, with {m:X} uniform on 1 to {m:k}. Adding 20 does not change the spread.</li></ol>
       <ul class="wrong">
-        <li data-if="5">That multiplies the variance by 4. It multiplies by {m:4^2=16}.</li>
-        <li data-if="1.25">That is {m:Var(X)}, the variance of the score. The payout is 4 times the score.</li>
+        <li data-if="65.25">That uses {m:k=28}. The values 21 to 28 are only 8 values: the score is {m:X+20}, with {m:X} uniform on 1 to 8.</li>
       </ul>
-      <div class="solution"><p>{m:Var(X)=frac(16-1, 12)=1.25}, so {m:Var(W)=16*1.25=20}.</p></div>
+      <div class="solution"><p>The score is {m:X+20}, with {m:X} uniform on 1 to 8, so its variance is {m:Var(X)=frac(64-1, 12)=5.25}.</p></div>
     </div>
     <div class="q" data-answers="25" data-mode="value">
       <p class="qtext">{m:X sim B(n, p)} has mean 9 and standard deviation 2.4. Find {m:n}. Type the number only.</p>
@@ -728,13 +727,13 @@
       <div class="solution"><p>The variances are {m:20*0.5*0.5=5}, {m:20*0.9*0.1=1.8} and {m:40*0.1*0.9=3.6}. {m:B(20, 0.5)} has the largest. For a fixed {m:n}, {m:p(1-p)} is largest at {m:p=0.5}.</p></div>
     </div>
     <div class="q" data-answers="120" data-mode="value">
-      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to 19, and {m:Y=2X+3}. Find {m:Var(Y)}. Type the number only.</p>
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to 19, and {m:R=2X+3}. Find {m:Var(R)}. Type the number only.</p>
       <ol class="ladder"><li>Find {m:Var(X)} with {m:k=19}.</li><li>{m:Var(2X+3)=2^2 Var(X)}: the 3 does not change the spread.</li></ol>
       <ul class="wrong">
         <li data-if="123">The 3 does not belong in the variance. Adding a constant moves the values, not the spread.</li>
         <li data-if="60">That multiplies by 2. The variance multiplies by {m:2^2=4}.</li>
       </ul>
-      <div class="solution"><p>{m:Var(X)=frac(361-1, 12)=30}, so {m:Var(Y)=4*30=120}.</p></div>
+      <div class="solution"><p>{m:Var(X)=frac(361-1, 12)=30}, so {m:Var(R)=4*30=120}.</p></div>
     </div>
   </div>
 </section>
