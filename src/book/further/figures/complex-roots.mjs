@@ -43,13 +43,13 @@ export const FIGURES = {
 
   // ---- questions: no answers in the title or description ----
   'complex-roots-find-vertex': () => {
-    const diagram = argand({ re: [-3, 3], im: [-3, 3] });
-    diagram.circle([0, 0], 2);
-    diagram.point(1, SQRT3, { label: 'A' });
+    const diagram = argand({ re: [-5, 5], im: [-5, 5] });
+    diagram.circle([0, 0], 4);
+    diagram.point(0, 4, { label: 'P', dx: 12 });
     return diagram.svg({
       id: 'complex-roots-find-vertex',
-      title: 'An Argand diagram with a circle centred on the origin and one point A on it',
-      desc: `${axesDescription([-3, 3], [-3, 3])} A circle of radius 2 is centred on the origin. One point on the circle is marked and labelled A, at the point (1, root 3).`,
+      title: 'An Argand diagram with a circle centred on the origin and one point P on it',
+      desc: `${axesDescription([-5, 5], [-5, 5])} A circle of radius 4 is centred on the origin. One point on the circle is marked and labelled P, at 4i, where the circle crosses the positive imaginary axis.`,
     });
   },
 
