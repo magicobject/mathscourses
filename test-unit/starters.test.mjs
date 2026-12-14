@@ -5,12 +5,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { loadStarters, checkStarter } from '../src/starters/load.mjs';
 import { MATHS_TOPICS, THEMES } from '../src/starters/taxonomy.mjs';
-import { dayOfYear, todaysNumber, parseStarterNumber } from '../public/js/starters.mjs';
+import { dayOfYear, todaysNumber, parseStarterNumber, CALENDAR_DAYS, parseClass, suitsClass, nearestSuiting } from '../public/js/starters.mjs';
 
 const starters = await loadStarters();
 
-test('there is a starter for every day of the year, numbered in calendar order', () => {
-  assert.equal(starters.length, 365);
+test('there is a starter for every day of the year, numbered in calendar order, and any extras come after 365', () => {
+  assert.ok(starters.length >= CALENDAR_DAYS);
+  assert.equal(CALENDAR_DAYS, 365);
   starters.forEach((starter, i) => assert.equal(starter.number, i + 1));
 });
 
@@ -76,4 +77,32 @@ test('the build writes a page for every starter, and the Teachers page and sitem
 test('starters with a natural date are on it: Pi Day (14 March) is starter 73, Lovelace’s birthday (10 December) is 344', () => {
   assert.match(starters[73 - 1].slug, /pi/);
   assert.match(starters[dayOfYear(new Date(2026, 11, 10)) - 1].slug, /^lovelace-/);
+});
+
+test('extra starters after 365 never become today\'s starter, so dated starters keep their dates', () => {
+  assert.equal(todaysNumber(new Date(2026, 11, 31), 385), 365);
+  assert.equal(todaysNumber(new Date(2026, 0, 1), 385), 1);
+  assert.equal(todaysNumber(new Date(2026, 2, 14), 385), 73);
+});
+
+test('the class picker: a starter suits its own stage and older classes; anything unknown means any class', () => {
+  assert.equal(parseClass('ks3'), 'ks3');
+  assert.equal(parseClass('gcse'), 'gcse');
+  for (const bad of [null, '', 'ks2', 'KS3', '<x>', 42]) assert.equal(parseClass(bad), '');
+  assert.equal(suitsClass('ks3', ''), true);
+  assert.equal(suitsClass('ks3', 'gcse'), true);
+  assert.equal(suitsClass('gcse', 'ks3'), false);
+  assert.equal(suitsClass('gcse', 'gcse'), true);
+  assert.equal(suitsClass('nonsense', 'gcse'), false);
+});
+
+test('Previous, Next, Random and Today skip to the nearest starter that suits the class, wrapping round', () => {
+  const levels = 'kgkgg';
+  assert.equal(nearestSuiting(levels, 1, 1, 'ks3'), 3);
+  assert.equal(nearestSuiting(levels, 3, 1, 'ks3'), 1);
+  assert.equal(nearestSuiting(levels, 1, -1, 'ks3'), 3);
+  assert.equal(nearestSuiting(levels, 2, 0, 'ks3'), 3);
+  assert.equal(nearestSuiting(levels, 2, 0, 'gcse'), 2);
+  assert.equal(nearestSuiting(levels, 4, 1, ''), 5);
+  assert.equal(nearestSuiting('ggg', 2, 1, 'ks3'), 2);
 });

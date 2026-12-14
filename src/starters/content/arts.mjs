@@ -279,7 +279,7 @@ export const STARTERS = [
     task: {
       prompt: "Drummer A hits every 3rd beat and Drummer B hits every 4th beat, both starting from beat 0. On which beat do they next hit together? How many times do they hit together from beat 1 to beat 60, counting beat 60?",
       parts: ["Find when 4 against 6 meet, and when 5 against 7 meet.", "In one 12-beat cycle, on how many beats does exactly one drummer hit?"],
-      answer: "Multiples of 3: 3, 6, 9, 12&hellip;; multiples of 4: 4, 8, 12&hellip;. They first meet on beat 12, the lowest common multiple of 3 and 4. They meet at every multiple of 12: 12, 24, 36, 48, 60, so 5 times. For 4 against 6 the lowest common multiple is 12; for 5 against 7 it is 35, since 5 and 7 share no factor. In one 12-beat cycle, A hits on 3, 6, 9, 12 (4 beats) and B on 4, 8, 12 (3 beats); beat 12 is shared, so 4 + 3 &minus; 2 = 5 beats have exactly one drummer and 1 beat has both.",
+      answer: "Multiples of 3: 3, 6, 9, 12&hellip;; multiples of 4: 4, 8, 12&hellip;. They first meet on beat 12, the lowest common multiple of 3 and 4. They meet at every multiple of 12: 12, 24, 36, 48, 60, so 5 times. For 4 against 6 the lowest common multiple is 12; for 5 against 7 it is 35, since 5 and 7 share no factor. In one 12-beat cycle, A hits on 3, 6, 9, 12 (4 beats) and B on 4, 8, 12 (3 beats); that makes 4 + 3 = 7 hits, but beat 12 has been counted in both lists. Take it out of each list (subtract 2) and 4 + 3 &minus; 2 = 5 beats (3, 4, 6, 8 and 9) have exactly one drummer, and 1 beat (12) has both.",
     },
     figure: {
       kind: 'svg',
@@ -710,7 +710,7 @@ export const STARTERS = [
     ],
     task: {
       prompt: "A camera takes photos 6000 pixels wide and 4000 pixels high. Measure from the top left corner. Where are the vertical lines and the horizontal lines of the thirds grid? Where are the four crossing points?",
-      parts: ["A bird's eye is at (3950, 1350). Which crossing point is nearest, and how far away is it, to the nearest pixel?"],
+      parts: ["A bird's eye is at (3950, 1350). Which crossing point is nearest, and how far away is it, to the nearest pixel? (Find how far across and how far up it is, then use Pythagoras.)"],
       answer: "Vertical lines: <em>x</em> = 6000 &divide; 3 = 2000 and <em>x</em> = 4000. Horizontal lines: <em>y</em> = 4000 &divide; 3 = 1333.3 (about 1333) and <em>y</em> = 2666.7 (about 2667). The crossing points are (2000, 1333), (4000, 1333), (2000, 2667) and (4000, 2667). The eye at (3950, 1350) is closest to (4000, 1333): across 50 and up 17. By Pythagoras, distance = &radic;(50<sup>2</sup> + 17<sup>2</sup>) = &radic;2,789 &asymp; 53 pixels, which is under 1% of the picture's width: almost exactly on the crossing point.",
     },
     figure: {
@@ -776,7 +776,7 @@ export const STARTERS = [
     ],
     task: {
       prompt: "A rose window is 13 m across. For 8, 12, 16 and 24 petals, work out the angle of each petal at the centre, and the length of rim (arc) of each petal. Use circumference = &pi; &times; diameter.",
-      parts: ["For 12 petals, what is the area of one petal (a sector)? The radius is 6.5 m."],
+      parts: ["For 12 petals, what is the area of one petal (a sector)? The radius is 6.5 m. Hint: find the area of the whole circle with &pi;<em>r</em><sup>2</sup>, then share it equally between the petals."],
       answer: "Circumference = &pi; &times; 13 &asymp; 40.8 m. Angle = 360&deg; &divide; number of petals; arc = 40.8 &divide; number of petals. 8 petals: 45&deg;, 5.1 m. 12 petals: 30&deg;, 3.4 m. 16 petals: 22.5&deg;, 2.55 m. 24 petals: 15&deg;, 1.7 m. Area of the whole circle = &pi; &times; 6.5<sup>2</sup> &asymp; 132.7 m<sup>2</sup>. One of 12 petals = 132.7 &divide; 12 &asymp; 11.1 m<sup>2</sup>.",
     },
     figure: {
@@ -844,7 +844,7 @@ export const STARTERS = [
     ],
     task: {
       prompt: "When you look at a flat picture from an angle <em>&theta;</em> to its surface, widths look as if they are multiplied by sin <em>&theta;</em>. Use a calculator to find this factor for 90&deg;, 45&deg;, 30&deg; and 20&deg;.",
-      parts: ["A skull is drawn stretched 4 times too wide. At what viewing angle do its widths look correct? (You need sin <em>&theta;</em> = 1/4.)"],
+      parts: ["A skull is drawn stretched 4 times too wide. At what viewing angle do its widths look correct? (You need sin <em>&theta;</em> = 1/4; use the sin<sup>&minus;1</sup> key to find <em>&theta;</em>.)"],
       answer: "sin 90&deg; = 1 (straight on, no change). sin 45&deg; &asymp; 0.71. sin 30&deg; = 0.5. sin 20&deg; &asymp; 0.34. Looking from a smaller angle squashes widths more. A skull drawn 4 times too wide needs widths multiplied by 1/4, so sin <em>&theta;</em> = 0.25 and <em>&theta;</em> = sin<sup>&minus;1</sup>(0.25) &asymp; 14.5&deg;. You would have to look along the painting at about 15&deg; to its surface.",
     },
     figure: {
@@ -965,7 +965,7 @@ export const STARTERS = [
       "For a model made 1/<em>n</em> of the real size, the camera needs to run about &radic;<em>n</em> times faster than normal.",
     ],
     task: {
-      prompt: "A model of a ship 269 m long is built at a scale of 1 : 20. How long is the model? The ship's hull needs 8,000 m<sup>2</sup> of paint. How much does the model need? The real ship's hull holds 8,000 m<sup>3</sup> of water. How much does the model hold?",
+      prompt: "A model of a ship 269 m long is built at a scale of 1 : 20. How long is the model? The ship's hull needs 8,000 m<sup>2</sup> of paint. How much does the model need? The real ship's hull holds 8,000 m<sup>3</sup> of water. How much does the model hold? (Hint: lengths divide by 20, areas by 20 &times; 20 and volumes by 20 &times; 20 &times; 20, because an area has two directions and a volume three.)",
       parts: ["Film normally runs at 24 frames a second. What speed should the camera use for the 1 : 20 model? (Multiply by &radic;20.)"],
       answer: "Lengths are divided by 20: the model is 269 &divide; 20 = 13.45 m. Areas are divided by 20<sup>2</sup> = 400: 8,000 &divide; 400 = 20 m<sup>2</sup> of paint. Volumes are divided by 20<sup>3</sup> = 8,000: 8,000 &divide; 8,000 = 1 m<sup>3</sup>. Camera speed: &radic;20 &asymp; 4.47, and 24 &times; 4.47 &asymp; 107 frames a second.",
     },
@@ -1122,7 +1122,7 @@ export const STARTERS = [
     task: {
       prompt: "Two fair dice are rolled and the numbers added. List how many ways each total from 2 to 12 can come up (out of 36 possible outcomes). What is the probability of a total of 7? Of a total of 2?",
       parts: ["What is the probability that the total is 6, 7 or 8?", "Is every possible waltz equally likely? Think about a waltz in which every bar is chosen by a total of 7, and one in which every bar is chosen by a total of 2."],
-      answer: "Ways for totals 2 to 12: 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 (adding up to 36). P(7) = 6/36 = 1/6. P(2) = 1/36. P(6, 7 or 8) = (5 + 6 + 5)/36 = 16/36 = 4/9. The waltzes are not equally likely. The all-7 waltz has probability (1/6)<sup>16</sup>, about 1 in 2.8 million million. The all-2 waltz has probability (1/36)<sup>16</sup>, which is 6<sup>16</sup> times smaller still: about 1 in 8 &times; 10<sup>24</sup>. Both are rare, but waltzes made of middle totals are far more common.",
+      answer: "Ways for totals 2 to 12: 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 (adding up to 36). P(7) = 6/36 = 1/6. P(2) = 1/36. P(6, 7 or 8) = (5 + 6 + 5)/36 = 16/36 = 4/9. The waltzes are not equally likely. Each roll is independent, so multiply the 16 chances: the all-7 waltz has probability (1/6)<sup>16</sup>, about 1 in 2.8 million million. The all-2 waltz has probability (1/36)<sup>16</sup>, which is 6<sup>16</sup> times smaller still: about 1 in 8 &times; 10<sup>24</sup>. Both are rare, but waltzes made of middle totals are far more common.",
     },
     discuss: "A waltz written by dice is still made of notes a human wrote. Is the music created by the composer, by the dice, or by the player?",
     notes: "Playing the game with the class is easy: roll two dice and write down 16 totals. The numbers are the bar numbers; the table of bars is not needed to make the probability point. The attribution to Mozart is uncertain, and so is the first edition: it is usually dated 1792 (Simrock), though some catalogues give 1793. Similar dice games were published from 1757 onwards.",

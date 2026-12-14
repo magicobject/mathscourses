@@ -47,7 +47,7 @@ export const STARTERS = [
         "Add the numbers 1 to 20. Then find the total of every single, double and treble on the board (leave out the bull).",
         "Challenge: show that you cannot finish on 169.",
       ],
-      answer: "The biggest score for one dart is treble 20 = 60, and 3 &times; 60 = 180. For 170: treble 20 + treble 20 + bullseye = 60 + 60 + 50 = 170. A finish must end on a double or the bull, and the biggest of these is the bull (50), so the most is 60 + 60 + 50 = 170. Numbers 1 to 20 add to 210 (pair them: 10 pairs of 21). Every number can be scored once as a single, twice as a double and three times as a treble, so the total is 210 &times; (1 + 2 + 3) = 210 &times; 6 = 1260. Challenge: the last dart must be a double or bull, at most 50 (the next biggest double is 40, which would leave 129, more than two darts can score). Leaving 169 &minus; 50 = 119 for two darts: the best two darts are 60 + 60 = 120, and 119 would need 60 + 59 or 57 + 62, but 59 and 62 cannot be scored. So 169 cannot be finished.",
+      answer: "The biggest score for one dart is treble 20 = 60, and 3 &times; 60 = 180. For 170: treble 20 + treble 20 + bullseye = 60 + 60 + 50 = 170. A finish must end on a double or the bull, and the biggest of these is the bull (50), so the most is 60 + 60 + 50 = 170. Numbers 1 to 20 add to 210 (pair them: 10 pairs of 21). Every number can be scored once as a single, twice as a double and three times as a treble, so the total is 210 &times; (1 + 2 + 3) = 210 &times; 6 = 1260. Challenge: two darts score at most 60 + 60 = 120. If the last dart is a double of 40 or less, the first two must make 169 &minus; 40 = 129 or more: too many. So the last dart must be the bull, leaving 169 &minus; 50 = 119 for two darts. Since 119 is 1 less than 120, one dart would have to score 60 and the other 59, but no single dart scores 59 (it is not a single, double or treble of 1 to 20, or the bull). Any other split needs one dart above 60. So 169 cannot be finished.",
     },
     figure: {
       kind: 'svg',
@@ -113,7 +113,7 @@ export const STARTERS = [
       "How fast is that? To keep up a pace like this, you have to run a kilometre in a little under three minutes, over and over, for almost two hours.",
     ],
     task: {
-      prompt: "A marathon is 42.195 km. What is the average speed in km/h needed to finish in exactly 2 hours? And how long does each kilometre take, in minutes and seconds?",
+      prompt: "A marathon is 42.195 km. What is the average speed in km/h needed to finish in exactly 2 hours? And how long does each kilometre take, in minutes and seconds? (Speed = distance &divide; time. For time per km, share the 120 minutes between the kilometres, then change the decimal part of a minute into seconds by multiplying by 60.)",
       parts: [
         "How long would one 400 m lap of a running track take at that pace?",
         "Kipchoge's time was 1 hour 59 minutes 40 seconds. About how many seconds did each kilometre take?",
@@ -140,7 +140,7 @@ export const STARTERS = [
       "The number that matters for comparing races is the <em>average</em> speed over the whole distance.",
     ],
     task: {
-      prompt: "Work out Bolt's average speed in the 100 m in metres per second, and then in kilometres per hour. Do the same for the 200 m. Which race had the faster average?",
+      prompt: "Work out Bolt's average speed in the 100 m in metres per second (distance &divide; time), and then in kilometres per hour (multiply metres per second by 3.6). Do the same for the 200 m. Which race had the faster average?",
       parts: [
         "If he could hold his 100 m average speed for a marathon (42.195 km), how long would it take? Does that seem possible?",
       ],
@@ -199,7 +199,7 @@ export const STARTERS = [
       "Studies of thousands of professional penalties find that roughly three in four, or a few more, are scored.",
     ],
     task: {
-      prompt: "Suppose every penalty is scored with probability 3/4, independently. In a shoot-out each team takes five kicks. What is the probability that one team scores all five? Give your answer as a fraction and as a percentage.",
+      prompt: "Suppose every penalty is scored with probability 3/4, independently (one kick does not affect the next, so you multiply the probabilities). In a shoot-out each team takes five kicks. What is the probability that one team scores all five? Give your answer as a fraction and as a percentage.",
       parts: [
         "What is the probability that a team misses at least one of its five?",
         "What is the probability that <em>both</em> teams score all five (so the shoot-out is level and goes to sudden death)?",
@@ -314,6 +314,7 @@ export const STARTERS = [
     task: {
       prompt: "You save &pound;100 at 5% interest a year. How much do you have after 10 years with simple interest, and with compound interest?",
       parts: [
+        "Hint: each year at 5% compound interest, multiply the amount by 1.05. After 10 years that is &pound;100 &times; 1.05<sup>10</sup>.",
         "The <em>rule of 72</em> says money doubles in about 72 &divide; (interest rate) years. Estimate the doubling time at 5%, and check it by finding the amount after 14 and 15 years.",
         "Extension: how much is the compound amount after 40 years?",
       ],
@@ -430,10 +431,10 @@ export const STARTERS = [
     task: {
       prompt: "A mini lottery draws 2 balls from 5 balls numbered 1 to 5. List every possible pair (1,2 is the same as 2,1). How many are there? What is the chance of matching the draw?",
       parts: [
-        "How many different pairs are there from 10 balls? Use the pattern to work out the number of pairs from 59 balls.",
+        "How many different pairs are there from 10 balls? Hint: the first ball can be any of 10 and the second any of the other 9, but that counts every pair twice. Use the same idea for 59 balls.",
         "Playing Lotto once every week for 100 years is 5200 plays. Roughly what is the chance of ever winning the jackpot with those plays?",
       ],
-      answer: "From 5 balls the pairs are 12, 13, 14, 15, 23, 24, 25, 34, 35, 45: 10 pairs, so the chance is 1 in 10. For 10 balls: 10 &times; 9 &divide; 2 = 45 pairs (each pair counted twice if you do 10 &times; 9, so halve it). For 59: 59 &times; 58 &divide; 2 = 1711 pairs. For three balls from 59 it is 59 &times; 58 &times; 57 &divide; 6 = 32 509, and for six balls 59 &times; 58 &times; 57 &times; 56 &times; 55 &times; 54 &divide; 720 = 45 057 474. 100 years of weekly plays: 5200 &divide; 45 057 474 &approx; 1 in 8665, about 0.012%. Even after a lifetime of playing, you would almost certainly never win.",
+      answer: "From 5 balls the pairs are 12, 13, 14, 15, 23, 24, 25, 34, 35, 45: 10 pairs, so the chance is 1 in 10. For 10 balls: 10 &times; 9 &divide; 2 = 45 pairs (each pair counted twice if you do 10 &times; 9, so halve it). For 59: 59 &times; 58 &divide; 2 = 1711 pairs. For three balls from 59 it is 59 &times; 58 &times; 57 &divide; 6 = 32 509, and for six balls 59 &times; 58 &times; 57 &times; 56 &times; 55 &times; 54 &divide; 720 = 45 057 474 (divide by 720 = 6 &times; 5 &times; 4 &times; 3 &times; 2 &times; 1, the number of orders six balls can be drawn in). 100 years of weekly plays: 5200 &divide; 45 057 474 &approx; 1 in 8665, about 0.012%. Even after a lifetime of playing, you would almost certainly never win.",
     },
     discuss: "Why do people buy lottery tickets when the maths says they will probably lose? What else might they be paying for?",
     notes: "Keep the lesson about understanding the numbers, never about encouraging play. The same counting idea (choosing without order) appears later as combinations, written 59C6.",
@@ -553,12 +554,12 @@ export const STARTERS = [
       "In 1884 an international conference in Washington chose the line through Greenwich, in London, as the prime meridian, longitude 0&deg;, from which the zones are counted.",
     ],
     task: {
-      prompt: "The Earth turns 360&deg; in 24 hours. How many degrees of longitude does the Sun appear to cross in 1 hour? And how many minutes of time is 1 degree?",
+      prompt: "Longitude says how far east or west of Greenwich a place is, in degrees, from 0&deg; to 180&deg;. The Earth turns 360&deg; in 24 hours. How many degrees of longitude does the Sun appear to cross in 1 hour? And how many minutes of time is 1 degree?",
       parts: [
         "New York is at about 74&deg; W. How many hours behind London does that suggest? Sydney is at about 151&deg; E. How many hours ahead?",
         "A plane leaves London at 09:00 and flies for 8 hours to New York. What is the local time in New York when it lands (use the real gap of 5 hours)?",
       ],
-      answer: "360 &divide; 24 = 15&deg; per hour, and 60 &divide; 15 = 4 minutes per degree. New York: 74 &divide; 15 &approx; 4.9, so about 5 hours behind London. Sydney: 151 &divide; 15 &approx; 10.1, so about 10 hours ahead (the real gap is 10 or 11 hours, depending on daylight saving). The plane lands at 09:00 + 8 h = 17:00 London time, which is 12:00 (noon) in New York.",
+      answer: "360 &divide; 24 = 15&deg; per hour, and 60 &divide; 15 = 4 minutes per degree. Places to the west see the Sun later, so their clocks are behind. New York: 74 &divide; 15 &approx; 4.9, so about 5 hours behind London. Sydney: 151 &divide; 15 &approx; 10.1, so about 10 hours ahead (the real gap is 10 or 11 hours, depending on daylight saving). The plane lands at 09:00 + 8 h = 17:00 London time, which is 12:00 (noon) in New York.",
     },
     figure: {
       kind: 'svg',

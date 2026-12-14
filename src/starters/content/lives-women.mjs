@@ -40,9 +40,9 @@ export const STARTERS = [
       'She also argued that the energy of a moving object depends on its speed <em>squared</em>. She pointed to experiments in which brass balls were dropped into soft clay. A ball that landed twice as fast made a dent four times as deep.',
     ],
     task: {
-      prompt: 'Energy of movement is proportional to speed squared. A car moving at 20 mph has 1 unit of energy. How many units does it have at 40 mph? At 60 mph? At 30 mph?',
+      prompt: 'Energy of movement is proportional to speed squared. That means: if the speed is multiplied by some number, the energy is multiplied by that number squared (the number times itself). A car moving at 20 mph has 1 unit of energy. How many units does it have at 40 mph? At 60 mph? At 30 mph?',
       parts: ['The Highway Code gives the braking distance at 20 mph as 6 m. Use your answers to predict the braking distance at 60 mph. The Highway Code says 55 m: how close were you?'],
-      answer: 'Energy &prop; speed<sup>2</sup>. At 40 mph the speed is 2 times as big, so the energy is 2<sup>2</sup> = <strong>4</strong> units. At 60 mph the speed is 3 times as big, so the energy is 3<sup>2</sup> = <strong>9</strong> units. At 30 mph the speed is 1.5 times as big, so the energy is 1.5<sup>2</sup> = <strong>2.25</strong> units. Braking has to remove all that energy, so the braking distance grows in the same way: 6 m &times; 9 = <strong>54 m</strong>, very close to the 55 m in the Highway Code.',
+      answer: 'Energy &prop; speed<sup>2</sup>. At 40 mph the speed is 2 times as big, so the energy is 2<sup>2</sup> = <strong>4</strong> units. At 60 mph the speed is 3 times as big, so the energy is 3<sup>2</sup> = <strong>9</strong> units. At 30 mph the speed is 1.5 times as big, so the energy is 1.5<sup>2</sup> = 1.5 &times; 1.5 = <strong>2.25</strong> units. Braking has to remove all that energy, so the braking distance grows in the same way: 6 m &times; 9 = <strong>54 m</strong>, very close to the 55 m in the Highway Code.',
     },
     figure: {
       kind: 'photo',
@@ -313,7 +313,7 @@ export const STARTERS = [
       'She also wrote <em>A First Book of Geometry</em> (1905), which taught shapes by folding paper and making models.',
     ],
     task: {
-      prompt: 'Take a square sheet of paper with sides 10 cm. Fold it corner to corner along a diagonal. What are the angles of the triangle you get? How long is the fold, to one decimal place? What is the area of the triangle?',
+      prompt: 'Take a square sheet of paper with sides 10 cm. Fold it corner to corner along a diagonal. What are the angles of the triangle you get? How long is the fold, to one decimal place? (Hint: the fold is the longest side of a right-angled triangle, so use Pythagoras&rsquo;s theorem.) What is the area of the triangle?',
       parts: ['Now fold the triangle in half again, so the two acute corners meet. What is the area of the new smaller triangle?'],
       answer: 'The diagonal cuts the right angle of the corner in half, so the angles are <strong>90&deg;, 45&deg; and 45&deg;</strong>. By Pythagoras the fold is &radic;(10<sup>2</sup> + 10<sup>2</sup>) = &radic;200 = <strong>14.1 cm</strong>. The triangle is half the square: &#189; &times; 10 &times; 10 = <strong>50 cm<sup>2</sup></strong>. Folding it in half again halves the area to <strong>25 cm<sup>2</sup></strong>.',
     },
@@ -822,7 +822,7 @@ export const STARTERS = [
       'In 1947 she became the first woman professor of electrical engineering in the USA, at the University of Texas.',
     ],
     task: {
-      prompt: 'Power = voltage &times; current (watts = volts &times; amps). A town needs 1 000 000 W (1 MW). (a) What current is needed at 10 000 V? (b) What current at 100 000 V? Heat wasted in a cable is proportional to current squared. (c) How does the wasted heat at 100 000 V compare with at 10 000 V, for the same cable?',
+      prompt: 'Power = voltage &times; current (watts = volts &times; amps). A town needs 1 000 000 W (1 MW). (a) What current is needed at 10 000 V? (b) What current at 100 000 V? Heat wasted in a cable is proportional to current squared: if the current is multiplied by a number, the heat is multiplied by that number times itself. (c) How does the wasted heat at 100 000 V compare with at 10 000 V, for the same cable?',
       parts: ['If the cable wasted 100 kW at 10 000 V, how much would it waste at 100 000 V?'],
       answer: '(a) Current = power &divide; voltage = 1 000 000 &divide; 10 000 = <strong>100 A</strong>. (b) 1 000 000 &divide; 100 000 = <strong>10 A</strong>. (c) Ten times the voltage gives one tenth of the current. Heat lost depends on current squared, so it falls by 10 &times; 10: the loss at 100 000 V is <strong>1/100</strong> of the loss at 10 000 V. If 100 kW was wasted at 10 000 V, then 100 &divide; 100 = <strong>1 kW</strong> is wasted at 100 000 V.',
     },
@@ -1045,7 +1045,7 @@ export const STARTERS = [
     ],
     task: {
       prompt: 'Shapes can tile around a point only if their angles at that point add to 360&deg;. A regular hexagon has interior angles of 120&deg;, and a regular pentagon has 108&deg;. (a) How many regular hexagons can meet at a point? (b) Can regular pentagons meet at a point with no gap? (c) Which of these regular shapes tile on their own: triangle (60&deg;), square (90&deg;), pentagon (108&deg;), hexagon (120&deg;), octagon (135&deg;)?',
-      parts: ['Show that the angles of a pentagon add up to 540&deg;, so each angle of a regular pentagon is 108&deg;.'],
+      parts: ['Hint: draw lines from one corner to split the pentagon into triangles. Show that the angles of a pentagon add up to 540&deg;, so each angle of a regular pentagon is 108&deg;.'],
       answer: '(a) 360 &divide; 120 = <strong>3</strong> hexagons. (b) 360 &divide; 108 = 3.33..., not a whole number, so <strong>no</strong>: three pentagons leave a gap and four would overlap. (c) 360 &divide; 60 = 6, 360 &divide; 90 = 4 and 360 &divide; 120 = 3 are whole numbers, so <strong>the triangle, square and hexagon</strong> tile. 360 &divide; 108 and 360 &divide; 135 = 2.67 are not, so the pentagon and octagon do not. Pentagon angles: split it into 3 triangles from one corner, giving 3 &times; 180&deg; = 540&deg;, and 540 &divide; 5 = 108&deg;.',
     },
     figure: {
@@ -1171,7 +1171,7 @@ export const STARTERS = [
       'In 2022 she was awarded the Fields Medal, the second woman ever to win it.',
     ],
     task: {
-      prompt: 'Circles of radius 1 are packed in the plane. In a square grid, each circle sits in a 2 &times; 2 square. In a honeycomb (hexagonal) pattern, each circle sits in a regular hexagon of area 2&radic;3, about 3.46. What fraction of the plane is covered by circles in each pattern?',
+      prompt: 'Circles of radius 1 are packed in the plane. In a square grid, each circle sits in a 2 &times; 2 square. In a honeycomb (hexagonal) pattern, each circle sits in a regular hexagon of area 2&radic;3, about 3.46. What fraction of the plane is covered by circles in each pattern? (The area of a circle is &pi; &times; radius<sup>2</sup>, and &pi; &asymp; 3.14.)',
       parts: ['If the same tray holds 100 coins in the square pattern, about how many fit in the honeycomb pattern?'],
       answer: 'A circle of radius 1 has area &pi; = 3.14. Square grid: &pi; &divide; 4 = 0.785, or <strong>78.5%</strong>. Honeycomb: &pi; &divide; 3.46 = 0.907, or <strong>90.7%</strong>. The honeycomb covers more. The ratio 0.907 &divide; 0.785 = 1.155, so about 15% more circles fit: roughly <strong>115 coins</strong> instead of 100 (ignoring edge effects).',
     },

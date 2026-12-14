@@ -15,6 +15,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shell = loadShell(root);
 const starters = await loadStarters();
 const count = starters.length;
+/** Each starter's level as one letter, in number order (k: KS3, g: GCSE, a: A level), so the page script can keep to a class. */
+const levelCodes = starters.map((starter) => ({ ks3: 'k', gcse: 'g', alevel: 'a' })[starter.level]).join('');
 const outDir = join(root, 'public/starters');
 mkdirSync(outDir, { recursive: true });
 
@@ -37,9 +39,12 @@ function renderControls(current) {
       <a class="btn btn-navy" href="${wrap(current - 1)}.html" rel="prev" data-st-key="ArrowLeft">&larr; Previous</a>
       <a class="btn btn-navy" href="${wrap(current + 1)}.html" rel="next" data-st-key="ArrowRight">Next &rarr;</a>
       <button type="button" class="btn btn-gold st-present" hidden aria-pressed="false">Present full screen</button>`;
-  return `<nav class="st-controls" aria-label="Find a starter">${prevNext}
+  const home = current === null ? '' : `
+      <a class="btn btn-navy st-home" href="index.html">All starters</a>`;
+  return `<nav class="st-controls" aria-label="Find a starter">${home}${prevNext}
       <a class="btn btn-gold st-today" href="index.html#today">Today&rsquo;s starter</a>
       <button type="button" class="btn btn-gold st-random" hidden>Random starter</button>
+      <label class="st-class" hidden>My class <select name="class"><option value="">Any class</option><option value="ks3">Key Stage 3</option><option value="gcse">GCSE</option></select></label>
       <form class="st-goto" action="index.html" method="get">
         <label for="st-number">Starter number</label>
         <input id="st-number" name="n" type="number" inputmode="numeric" min="1" max="${count}" required>
@@ -52,7 +57,7 @@ function renderControls(current) {
 function renderStarterPage(starter) {
   const parts = (starter.task.parts ?? []).map((part) => `<li>${part}</li>`).join('');
   const notes = starter.notes ? `<h3>Notes</h3>\n        <p>${starter.notes}</p>` : '';
-  return `<main class="starter" data-starter="${starter.number}" data-starter-count="${count}">
+  return `<main class="starter" data-starter="${starter.number}" data-starter-count="${count}" data-levels="${levelCodes}">
 <section class="hero st-hero">
   <div class="wrap">
     <div>
@@ -108,13 +113,13 @@ function renderIndex() {
         <p>${starter.hook}</p>
         <p class="st-chips">${chips(starter)}</p>
       </li>`).join('\n      ');
-  return `<main class="starter-index" data-starter-count="${count}">
+  return `<main class="starter-index" data-starter-count="${count}" data-levels="${levelCodes}">
 <section class="hero st-hero">
   <div class="wrap">
     <div>
       <p class="eyebrow">For the start of a lesson</p>
       <h1>Maths lesson starters</h1>
-      <p class="lead">A short story and a question to open a lesson: the people behind the maths, how maths changed history, and where it turns up in nature, art, medicine and sport. There is one for every day of the year, each ready to put on the board.</p>
+      <p class="lead">A short story and a question to open a lesson: the people behind the maths, how maths changed history, and where it turns up in nature, art, medicine and sport. There is one for every day of the year, and some extra, each ready to put on the board. Choose your class and the buttons and the list keep to starters that suit it.</p>
     </div>
   </div>
 </section>
@@ -131,7 +136,6 @@ function renderIndex() {
       <label class="st-search">Search <input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="for example football, Nightingale, pi"></label>
       <label>Maths topic <select name="topic"><option value="">Any topic</option>${options(MATHS_TOPICS)}</select></label>
       <label>Theme <select name="theme"><option value="">Any theme</option>${options(THEMES)}</select></label>
-      <label>Suits <select name="level"><option value="">Any class</option><option value="ks3">Key Stage 3</option><option value="gcse">GCSE</option><option value="alevel">A level</option></select></label>
     </form>
     <p class="st-shown" aria-live="polite">${count} starters</p>
     <ul class="st-cards">
