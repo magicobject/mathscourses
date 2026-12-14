@@ -1,0 +1,828 @@
+<main class="book strand-fs-bivariate" data-calc="scientific" data-book-page="topic" data-topic="spearman-rank">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Correlation and regression &middot; Part 1</span>
+      <h1>Spearman&rsquo;s rank correlation coefficient</h1>
+      <p class="lead">Sometimes all you have is an order: two judges each put the same entries from best to worst. Sometimes the measurements rise together along a curve, or one far value swamps the rest. This page shows how to turn data into ranks, find Spearman&rsquo;s rank correlation coefficient {m:r_s} from them, deal with tied values, test for association with a table, and choose between {m:r_s} and the product moment coefficient {m:r}.</p>
+      <p class="where-use"><b>Where you will use this:</b> ranks are the start of the sign and Wilcoxon tests, which compare groups using only the order of the data.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Spearman&rsquo;s rank correlation coefficient</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> The data are {m:n} items, each with two values or two ranks. For each item, {m:d} is the difference between its two ranks. The Greek capital sigma, &Sigma;, means &ldquo;add up&rdquo;, so <math alttext="sum of d squared"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></math> is the total of the squared differences. {m:r_s} is Spearman&rsquo;s rank correlation coefficient of the sample, and {m:r} is the product moment correlation coefficient, as on <a href="product-moment-correlation.html">Calculating the product moment correlation coefficient</a>. In lesson 3, {m:S_(xx)}, {m:S_(yy)} and {m:S_(xy)} are that page&rsquo;s three sums, worked out from ranks.</p>
+    <p><b>Reading the table.</b> The table of critical values of {m:r_s} is in a box you can open in lesson 4. Each column is headed with a one-tail level and the two-tail level that uses the same column. It is a different table from the product moment one.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">Find the sum of the squares of 2, {m:-1}, 3 and {m:-4}. Type the number only.</p>
+      <ol class="ladder"><li>Square each number first. A negative number squared is positive.</li><li>Then add the four squares.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That adds the numbers before squaring. Square each one first, then add.</li>
+      </ul>
+      <div class="solution"><p>{m:4+1+9+16=30}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Five times, in seconds, are 12.4, 11.8, 13.1, 12.0 and 12.9. Put them in order from smallest. Which time is third?</p>
+      <ul class="options">
+        <li data-correct>12.4</li>
+        <li data-why="13.1 is third in the list as it is written, not third in order of size.">13.1</li>
+        <li data-why="In order the times start 11.8, then 12.0, then 12.4, so 12.0 is second.">12.0</li>
+      </ul>
+      <ol class="ladder"><li>Which time is the smallest?</li><li>Write all five in order, then count along.</li></ol>
+      <div class="solution"><p>In order: 11.8, 12.0, 12.4, 12.9, 13.1. The third is 12.4.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A scatter diagram shows points on a curve that always rises, but gets flatter. What can you say about the product moment correlation coefficient {m:r}?</p>
+      <ul class="options">
+        <li data-correct>It is positive but less than 1, because the points are not on a straight line</li>
+        <li data-why="r is 1 only when every point lies on one straight line, and a curve is not straight.">It is exactly 1, because the points always rise</li>
+        <li data-why="A curve that always rises still slopes upwards overall, so r is positive and fairly large.">It is close to 0, because the pattern is curved</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:r} measure?</li><li>When is {m:r} exactly 1?</li></ol>
+      <div class="solution"><p>{m:r} measures how close the points are to a straight line. A rising curve gives a positive {m:r}, but not 1, since the points are not all on one line.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.9" data-mode="value">
+      <p class="qtext">A data set has {m:S_(xx)=16}, {m:S_(yy)=25} and {m:S_(xy)=18}. Find {m:r}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Multiply {m:S_(xx)} by {m:S_(yy)} and take the square root.</li><li>Divide {m:S_(xy)} by that.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.045">That divides by {m:S_(xx)S_(yy)} without the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(16*25)=sqrt(400)=20}, so {m:r=frac(18, 20)=0.9}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Ranks, and why use them</h2>
+    <p><b>An example first.</b> Five runners finish a race in 61.2, 58.9, 64.0, 59.5 and 62.8 seconds. In order from fastest, the times are 58.9, 59.5, 61.2, 62.8, 64.0, so the runners&rsquo; places are 3, 1, 5, 2 and 4. A place in an order like this is a {term:rank|rank}. It keeps the order of the values and throws away how far apart they are.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to rank a set of {m:n} values, put them in order and number them 1 to {m:n}.</p>
+      <ul class="tick">
+        <li>Rank from the smallest (rank 1) or from the largest, but rank both variables the same way. Otherwise agreement looks like disagreement.</li>
+        <li>Ranks are useful when the data are only an order (a judge&rsquo;s placings), when one far value would swamp the rest (it only gets the top rank), and when you care whether one variable goes up with the other, along a curve or a line.</li>
+        <li>{term:spearmans-rank-correlation-coefficient|Spearman&rsquo;s rank correlation coefficient}, {m:r_s}, is the product moment correlation coefficient worked out on the ranks instead of the values. Lesson 2 gives a short formula for it. The A-level Statistics page <a href="../a-level-statistics/hypothesis-correlation.html">Testing correlation</a> introduces the idea in its note on rank correlation.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: measurements turned into ranks</h3>
+      <p>Six hens are weighed and their eggs counted for a month. Rank each variable from the smallest.</p>
+      <div class="data-region" role="region" aria-label="Masses of six hens and eggs laid" tabindex="0">
+      <table class="data-table">
+        <caption>Masses of six hens and eggs laid in a month</caption>
+        <thead><tr><th scope="col">Hen</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mass in kg</th><td>2.1</td><td>1.8</td><td>2.6</td><td>2.3</td><td>1.9</td><td>2.8</td></tr>
+          <tr><th scope="row">Eggs</th><td>22</td><td>19</td><td>25</td><td>26</td><td>17</td><td>24</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ol class="steps"><li>The masses in order are 1.8, 1.9, 2.1, 2.3, 2.6, 2.8. So B gets rank 1, E rank 2, A rank 3, D rank 4, C rank 5 and F rank 6.</li><li>Reading along the hens A to F, the mass ranks are 3, 1, 5, 4, 2, 6.</li><li>The egg counts in order are 17, 19, 22, 24, 25, 26, so the egg ranks for A to F are 3, 2, 5, 6, 1, 4.</li></ol>
+      <p>Hen D has the fourth smallest mass but the largest egg count: its two ranks are 4 and 6. Lesson 2 measures how well the two lists of ranks agree.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Rank the values 34, 29, 41, 37 and 25 from the smallest.</p>
+      <ol class="steps"><li>In order from smallest: 25, 29, 34, 37, 41. So the rank of 34 is <span class="blank" data-answers="3">___</span>.</li><li>The rank of 41 is <span class="blank" data-answers="5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>34 is third in the order, so its rank is 3. 41 is the largest of five values, so its rank is 5.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: ranks</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The values 8.2, 7.5, 9.1, 6.8 and 8.7 are ranked from the smallest, which gets rank 1. What is the rank of 8.7? Type the number only.</p>
+      <ol class="ladder"><li>Write the five values in order from the smallest.</li><li>Count along to 8.7.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That ranks from the largest. The question ranks from the smallest.</li>
+      </ul>
+      <div class="solution"><p>In order: 6.8, 7.5, 8.2, 8.7, 9.1. 8.7 is fourth, so its rank is 4.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Ranked from the smallest, what is the rank of 120 among the values 3, 6, 120, 7 and 4? Type the number only.</p>
+      <ol class="ladder"><li>How many values are there?</li><li>Where does the largest value come in the order?</li></ol>
+      <ul class="wrong">
+        <li data-if="120">That is the value itself. Its rank is its place in the order.</li>
+      </ul>
+      <div class="solution"><p>There are five values and 120 is the largest, so its rank is 5. However far it is from the others, it only gets the top rank.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two teachers rank the same essays. Teacher P gives rank 1 to the best essay; teacher Q gives rank 1 to the worst. They agree closely about which essays are good. What goes wrong if you use their ranks as they are?</p>
+      <ul class="options">
+        <li data-correct>Their close agreement shows up as a coefficient near {m:-1}, not near 1</li>
+        <li data-why="Ranking in opposite directions turns one list round, which changes the sign.">Nothing: the coefficient comes out near 1</li>
+        <li data-why="The coefficient can still be worked out, but its sign is turned round.">No coefficient can be worked out</li>
+      </ul>
+      <ol class="ladder"><li>Where does teacher Q put the essay that teacher P ranks 1?</li><li>What does turning one list round do to the agreement?</li></ol>
+      <div class="solution"><p>Teacher Q&rsquo;s ranks run the other way, so a good essay gets a small rank from P and a large one from Q. Agreement then looks like a reversed order, and the coefficient is near {m:-1}. Rank both lists the same way.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which data are best suited to a rank correlation coefficient instead of the product moment coefficient?</p>
+      <ul class="options">
+        <li data-correct>The places of 9 dogs at two shows, where only the order was recorded</li>
+        <li data-why="Lengths that lie close to a straight line suit the product moment coefficient, which uses the actual sizes.">The lengths and widths of 30 leaves, close to a straight line</li>
+        <li data-why="Measurements in an oval cloud suit the product moment coefficient and its test.">Heights and arm spans of 50 adults, in an oval cloud</li>
+      </ul>
+      <ol class="ladder"><li>Which data are only an order?</li><li>Can you find a product moment coefficient without measurements?</li></ol>
+      <div class="solution"><p>The places at the shows are ranks already: there are no measurements, so a rank coefficient is the natural choice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The formula</h2>
+    <p><b>An example first.</b> Two judges at a baking contest each put seven cakes, A to G, in order from best (1) to worst (7). For each cake, {m:d} is the rank from judge 1 minus the rank from judge 2.</p>
+    <div class="data-region" role="region" aria-label="Two judges' ranks of seven cakes" tabindex="0">
+    <table class="data-table">
+      <caption>Two judges&rsquo; ranks of seven cakes</caption>
+      <thead><tr><th scope="col">Cake</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Judge 1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+        <tr><th scope="row">Judge 2</th><td>2</td><td>1</td><td>4</td><td>3</td><td>7</td><td>5</td><td>6</td></tr>
+        <tr><th scope="row">d</th><td>&minus;1</td><td>1</td><td>&minus;1</td><td>1</td><td>&minus;2</td><td>1</td><td>1</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The judges mostly agree, so every {m:d} is small. If they agreed exactly, every {m:d} would be 0. Squaring the differences and adding them measures how much the two rankings disagree.</p>
+    <figure class="figure-lg">{fig:spearman-rank-ranks}<figcaption>One point for each cake, at its two ranks. Points close to the diagonal are cakes the judges nearly agree on.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> with no tied ranks, Spearman&rsquo;s rank correlation coefficient is</p>
+      <p><math display="block" alttext="r sub s = 1 minus 6 times the sum of d squared, over n(n squared minus 1)"><msub><mi>r</mi><mi>s</mi></msub><mo>=</mo><mn>1</mn><mo>&minus;</mo><mfrac><mrow><mn>6</mn><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>&minus;</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></p>
+      <ul class="tick">
+        <li>{m:d} is the difference between the two ranks of each item, and {m:n} is the number of items.</li>
+        <li>The differences always add up to 0, because both lists are the ranks 1 to {m:n} and have the same total. If yours do not, a rank is wrong.</li>
+        <li>{m:r_s=1} when the rankings agree exactly (every {m:d} is 0), and {m:r_s=-1} when one ranking is the other turned round. It is always between {m:-1} and 1.</li>
+        <li>With no ties, this short formula gives exactly the product moment correlation coefficient of the ranks. Why it works, near the end of the page, shows where the 6 comes from.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the two judges</h3>
+      <p>Find {m:r_s} for the two judges, to 3 significant figures.</p>
+      <ol class="steps"><li>The differences {m:-1}, 1, {m:-1}, 1, {m:-2}, 1, 1 add up to 0, as they should.</li><li>Their squares are 1, 1, 1, 1, 4, 1, 1, so <math alttext="sum of d squared"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></math> = 10.</li><li>With {m:n=7}, {m:n(n^2-1)=7*48=336}.</li><li>{m:r_s=1-frac(6*10, 336)=1-frac(60, 336)}, which is {m:0.821429}, or 0.821 to 3 significant figures.</li></ol>
+      <p>{m:r_s} is close to 1: the two judges&rsquo; rankings agree well.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Five items have ranks 1, 2, 3, 4, 5 on one variable and 3, 1, 2, 5, 4 on the other.</p>
+      <ol class="steps"><li>The differences are {m:-2}, 1, 1, {m:-1}, 1. The sum of their squares is <span class="blank" data-answers="8">___</span>.</li><li>{m:n(n^2-1)=5*24=120}, so {m:r_s=} <span class="blank" data-answers="0.6">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4+1+1+1+1=8}, and {m:r_s=1-frac(6*8, 120)=1-0.4=0.6}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the formula</h2>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">For 6 items with no tied ranks, <math alttext="sum of d squared"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></math> = 28. Find {m:r_s}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:n(n^2-1)} for {m:n=6}.</li><li>Then use the formula, keeping the 1 minus.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8">That leaves out the 1 minus. The fraction is taken away from 1.</li>
+        <li data-if="-4.6">That uses {m:n(n-1)} in the denominator. It is {m:n(n^2-1)}.</li>
+        <li data-if="-3.8">That uses {m:n^2-1} in the denominator, without the {m:n} in front.</li>
+      </ul>
+      <div class="solution"><p>{m:n(n^2-1)=6*35=210}, so {m:r_s=1-frac(168, 210)=1-0.8=0.2}.</p></div>
+    </div>
+    <div class="q" data-answers="0.567" data-mode="value">
+      <p class="qtext">For 9 items with no tied ranks, <math alttext="sum of d squared"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></math> = 52. Find {m:r_s}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:n(n^2-1)} for {m:n=9}.</li><li>Then use the formula.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.433">That leaves out the 1 minus. The fraction is taken away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:n(n^2-1)=9*80=720}, so {m:r_s=1-frac(312, 720)=0.566667}, which is 0.567.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Six items have ranks 1, 2, 3, 4, 5, 6 on one variable and 2, 3, 1, 6, 4, 5 on the other. Find the sum of the squared differences in rank. Type the number only.</p>
+      <ol class="ladder"><li>Find each difference {m:d} first.</li><li>Square each one, then add.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That adds the differences without squaring them. The differences always add up to 0.</li>
+      </ul>
+      <div class="solution"><p>The differences are {m:-1}, {m:-1}, 2, {m:-2}, 1, 1. Their squares add up to {m:1+1+4+4+1+1=12}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For five items, a student finds the rank differences 2, {m:-1}, 0, 1 and {m:-1}. What should she do next?</p>
+      <ul class="options">
+        <li data-correct>Check the ranks again: the differences add up to 1, not 0</li>
+        <li data-why="The differences of two lists of ranks always add up to 0, so these show a slip.">Square them and use the formula</li>
+        <li data-why="The sign of each difference does not need to change; the slip is in a rank.">Make every difference positive</li>
+      </ul>
+      <ol class="ladder"><li>Add the five differences.</li><li>What should they add up to?</li></ol>
+      <div class="solution"><p>{m:2-1+0+1-1=1}. Differences of ranks always add up to 0, so one of the ranks is wrong.</p></div>
+    </div>
+    <div class="q" data-answers="0.75" data-mode="value">
+      <p class="qtext">Seven items have ranks 1, 2, 3, 4, 5, 6, 7 on one variable and 3, 1, 2, 4, 7, 6, 5 on the other. Find {m:r_s}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the differences, square them and add.</li><li>Then use the formula with {m:n=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That leaves out the 1 minus. The fraction is taken away from 1.</li>
+        <li data-if="1">That uses the differences without squaring them. They add up to 0.</li>
+      </ul>
+      <div class="solution"><p>The differences are {m:-2}, 1, 1, 0, {m:-2}, 0, 2, and their squares add up to 14. {m:r_s=1-frac(84, 336)=1-0.25=0.75}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Tied ranks [Edexcel]</h2>
+    <p>This lesson is for Edexcel. OCR A and OCR MEI leave tied ranks out, so students for those boards can skip it.</p>
+    <p><b>An example first.</b> Rank 12, 15, 15, 18 and 20 from the smallest. The two 15s are equal, so neither comes before the other. Together they fill places 2 and 3, and each gets the mean of those ranks, {m:frac(2+3, 2)=2.5}. The ranks are 1, 2.5, 2.5, 4, 5.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {term:tied-ranks|tied ranks}. Equal values share the places they fill, and each gets the mean of those ranks.</p>
+      <ul class="tick">
+        <li>Three equal values that fill places 2, 3 and 4 each get rank 3. The ranks still have the same total, so the differences still add up to 0.</li>
+        <li>With ties, the short formula of lesson 2 is no longer exact. {m:r_s} is the product moment correlation coefficient of the ranks: put the ranks into your calculator&rsquo;s paired-data mode, or find the three sums {m:S}. The short formula gives a value close to it. Check your own board&rsquo;s specification for which it expects.</li>
+        <li>The table of critical values in lesson 4 is worked out for rankings with no ties, so on this page a test never uses data with ties.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a pair of tied values</h3>
+      <p>Six pupils record the number of novels they read in a year, {m:x}, and their score in a spelling test, {m:y}. Find {m:r_s}, to 3 significant figures.</p>
+      <div class="data-region" role="region" aria-label="Novels read and spelling scores of six pupils" tabindex="0">
+      <table class="data-table">
+        <caption>Novels read and spelling scores of six pupils</caption>
+        <thead><tr><th scope="col">Pupil</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Novels, x</th><td>14</td><td>11</td><td>17</td><td>11</td><td>20</td><td>16</td></tr>
+          <tr><th scope="row">Score, y</th><td>31</td><td>27</td><td>35</td><td>29</td><td>33</td><td>30</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ol class="steps"><li>B and D both read 11 novels. They fill places 1 and 2, so each gets rank 1.5. The {m:x} ranks for A to F are 3, 1.5, 5, 1.5, 6, 4.</li><li>The {m:y} ranks are 4, 1, 6, 2, 5, 3.</li><li>Each list of ranks adds up to 21, and {m:frac(21^2, 6)=73.5}. The squares of the {m:x} ranks add up to 90.5, so {m:S_(xx)=90.5-73.5=17}. In the same way {m:S_(yy)=91-73.5=17.5} and {m:S_(xy)=88.5-73.5=15}.</li><li>{m:r_s=frac(15, sqrt(17*17.5))=0.869657}, which is 0.870.</li></ol>
+      <p>The short formula would give {m:1-frac(6*4.5, 210)=0.871429}: close, but not the same, because of the tie.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Rank 8, 5, 8, 3, 8 and 10 from the smallest.</p>
+      <ol class="steps"><li>3 and 5 take ranks 1 and 2. The three 8s fill places 3, 4 and 5, so each gets rank <span class="blank" data-answers="4">___</span>.</li><li>The value 10 gets rank <span class="blank" data-answers="6">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The mean of 3, 4 and 5 is 4, so each 8 gets rank 4. 10 is the largest of six values, so it gets rank 6. The ranks 2, 4, 4, 1, 4, 6 add up to 21, the same as 1 to 6.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tied ranks [Edexcel]</h2>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">The values 21, 17, 25, 17 and 30 are ranked from the smallest. What rank does each 17 get? Type the number only.</p>
+      <ol class="ladder"><li>Which places do the two 17s fill?</li><li>Find the mean of those places.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That gives both of them the first place. They share places 1 and 2, so each gets the mean.</li>
+      </ul>
+      <div class="solution"><p>The two 17s fill places 1 and 2, so each gets {m:frac(1+2, 2)=1.5}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The values 4.1, 3.6, 4.4, 3.9, 4.4, 4.4 and 5.2 are ranked from the smallest. What rank does each 4.4 get? Type the number only.</p>
+      <ol class="ladder"><li>Put the values in order. Which places do the three 4.4s fill?</li><li>Find the mean of those places.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That gives all three the first of their places. They share three places, so each gets the mean.</li>
+        <li data-if="4.5">That shares only two places. There are three equal values.</li>
+      </ul>
+      <div class="solution"><p>In order: 3.6, 3.9, 4.1, then the three 4.4s in places 4, 5 and 6, then 5.2. Each 4.4 gets {m:frac(4+5+6, 3)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.718" data-mode="value">
+      <p class="qtext">Five items have ranks 1, 2.5, 2.5, 4, 5 on one variable and 2, 1, 3, 5, 4 on the other. Find {m:r_s} as the product moment correlation coefficient of the ranks, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:S_(xx)}, {m:S_(yy)} and {m:S_(xy)} for the ranks, or use your calculator&rsquo;s paired-data mode.</li><li>Then divide {m:S_(xy)} by the square root of the product of the other two.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.725">That is the short formula. With tied ranks it is not exact: the question asks for the product moment coefficient of the ranks.</li>
+      </ul>
+      <div class="solution"><p>Each list adds up to 15, and {m:frac(15^2, 5)=45}. {m:S_(xx)=54.5-45=9.5}, {m:S_(yy)=55-45=10} and {m:S_(xy)=52-45=7}. {m:r_s=frac(7, sqrt(95))=0.718185}, which is 0.718.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does this page never test data with tied ranks against the table of critical values?</p>
+      <ul class="options">
+        <li data-correct>The table is worked out for rankings with no ties</li>
+        <li data-why="A coefficient can be found with ties, as lesson 3 shows; the table is the problem.">No coefficient can be found when there are ties</li>
+        <li data-why="Ties change the possible values of the coefficient, so they do matter.">Ties never change the coefficient</li>
+      </ul>
+      <ol class="ladder"><li>How was the table worked out?</li><li>Does it allow for equal values?</li></ol>
+      <div class="solution"><p>The critical values come from counting every order of the ranks 1 to {m:n}, with no ties. Data with ties do not fit that count.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Testing for association</h2>
+    <p><b>An example first.</b> The judges in lesson 2 gave {m:r_s=0.821} for seven cakes. Could two judges with no real agreement give a value this high by chance? If there is no association, every order of judge 2&rsquo;s ranks is equally likely: there are {m:7*6*5*4*3*2*1=5040} orders. The table of critical values is worked out by counting them, so its values are exact.</p>
+    <details class="table-box"><summary>The table of critical values of Spearman&rsquo;s rank correlation coefficient</summary>
+    {table-spearman}
+    </details>
+    <div class="key">
+      <p><b>Key idea:</b> a test for association between two variables, using {m:r_s}.</p>
+      <ul class="tick">
+        <li>{m:H_0}: there is no association between the two variables in the population. {m:H_1}: there is positive association, or negative association (one tail), or there is association (two tails), from the words of the question.</li>
+        <li>Read the row for {m:n} and the column for the level. A two-tailed test at 5% uses the column headed 2.5% one tail (5% two tails).</li>
+        <li>Reject {m:H_0} if {m:r_s} is at least the critical value (positive association) or at most minus it (negative). For two tails, reject if the size of {m:r_s}, ignoring its sign, is at least the critical value.</li>
+        <li>A dash in the table means no value is significant: with very few items, even a perfect match happens by chance too often.</li>
+        <li>Use this table, not the product moment one: the critical values are different. This test needs the items to be a random sample, but not a bivariate normal population. Some boards write the hypotheses with the Greek letter rho, standing for the population&rsquo;s coefficient; check your own board&rsquo;s specification.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a one-tailed test</h3>
+      <p>Test, at the 5% level, whether there is positive association between the two judges&rsquo; rankings. {m:r_s=0.821} for 7 cakes.</p>
+      <ol class="steps"><li>{m:H_0}: there is no association between the two judges&rsquo; rankings. {m:H_1}: there is positive association.</li><li>Row 7, column 5% one tail: the critical value is 0.7143.</li><li>0.821 is more than 0.7143, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that there is positive association between the two judges&rsquo; rankings: they tend to agree.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed test</h3>
+      <p>Ten countries are ranked by area and by population density. With no tied ranks, <math alttext="sum of d squared"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></math> = 282. Test, at the 5% level, whether there is association between area and population density.</p>
+      <ol class="steps"><li>{m:n(n^2-1)=10*99=990}, so {m:r_s=1-frac(1692, 990)=-0.709091}, which is {m:-0.709}.</li><li>{m:H_0}: there is no association between area and population density. {m:H_1}: there is association.</li><li>Two tails at 5%: row 10, column 2.5% one tail. The critical value is 0.6485.</li><li>The size of {m:r_s} is 0.709, and 0.709 is more than 0.6485, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that there is association between area and population density. {m:r_s} is negative: larger countries in this sample tend to be less crowded.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For 8 items with no tied ranks, <math alttext="sum of d squared"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></math> = 24. Test for positive association at the 5% level.</p>
+      <ol class="steps"><li>{m:n(n^2-1)=504}, so {m:r_s=1-frac(144, 504)=} <span class="blank" data-answers="0.714">___</span> to 3 significant figures.</li><li>Row 8, column 5% one tail: the critical value is 0.6429. So {m:r_s} <span class="blank" data-answers="is">___</span> in the critical region (type is or is not).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:r_s=0.714286}, and 0.714 is more than 0.6429, so reject {m:H_0}: there is evidence at the 5% level to suggest positive association.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: testing for association</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A teacher thinks that pupils placed high in a maths competition are also placed high in a music competition. Which alternative hypothesis fits?</p>
+      <ul class="options">
+        <li data-correct>{m:H_1}: there is positive association between maths and music places</li>
+        <li data-why="High with high is the two going together the same way: positive association.">{m:H_1}: there is negative association between maths and music places</li>
+        <li data-why="The teacher has a direction in mind, so the test is one-tailed.">{m:H_1}: there is association between maths and music places</li>
+      </ul>
+      <ol class="ladder"><li>Does the teacher expect a direction?</li><li>Do high places go with high places, or with low ones?</li></ol>
+      <div class="solution"><p>High with high is positive association, and the teacher expects that direction, so {m:H_1} is positive association.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For 10 items with no ties, {m:r_s=0.612}. What is the decision for a test of positive association at the 5% level?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}: the critical value is 0.5636</li>
+        <li data-why="0.6485 is the 2.5% one-tail column. A 5% one-tailed test uses the 5% column.">Do not reject {m:H_0}: the critical value is 0.6485</li>
+        <li data-why="The value does not need to be close to 1; it needs to reach the critical value.">Do not reject {m:H_0}: 0.612 is not close to 1</li>
+      </ul>
+      <ol class="ladder"><li>Find row 10 and the 5% one-tail column.</li><li>Compare 0.612 with it.</li></ol>
+      <div class="solution"><p>The critical value is 0.5636, and 0.612 is more than 0.5636, so reject {m:H_0}: there is evidence at the 5% level of positive association.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For 8 items with no ties, {m:r_s=-0.786}. What is the decision for a test of association (two tails) at the 5% level?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}: the critical value is 0.7381</li>
+        <li data-why="0.8333 is the 1% one-tail column, which is a two-tailed test at 2%, not 5%.">Do not reject {m:H_0}: the critical value is 0.8333</li>
+        <li data-why="For two tails a negative value counts too: compare its size with the critical value.">Do not reject {m:H_0}: {m:r_s} is negative</li>
+      </ul>
+      <ol class="ladder"><li>Which one-tail column goes with 5% two tails?</li><li>Compare the size of {m:r_s} with it.</li></ol>
+      <div class="solution"><p>Two tails at 5% uses the 2.5% one-tail column: the critical value is 0.7381. The size of {m:r_s} is 0.786, and 0.786 is more than 0.7381, so reject {m:H_0}: there is evidence of association.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test uses only 4 items. Can it show positive association at the 1% level?</p>
+      <ul class="options">
+        <li data-correct>No: even {m:r_s=1} happens by chance too often, so the table shows a dash</li>
+        <li data-why="With 4 items the smallest possible tail probability is 1 in 24, more than 1%.">Yes, if {m:r_s=1}</li>
+        <li data-why="The table gives a dash for this level, so no value is significant at all.">Yes, if {m:r_s} is more than 0.9</li>
+      </ul>
+      <ol class="ladder"><li>How many orders do 4 ranks have?</li><li>What is the chance that a random order matches exactly?</li></ol>
+      <div class="solution"><p>4 ranks have 24 orders, so with no association {m:r_s=1} has probability {m:frac(1, 24)}, about 0.042. That is more than 0.01, so no value is significant at 1%.</p></div>
+    </div>
+    <div class="q" data-answers="0.721" data-mode="value">
+      <p class="qtext">For 10 items with no tied ranks, <math alttext="sum of d squared"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></math> = 46. Find {m:r_s}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:n(n^2-1)} for {m:n=10}.</li><li>Then use the formula.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.279">That leaves out the 1 minus. The fraction is taken away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:n(n^2-1)=990}, so {m:r_s=1-frac(276, 990)=0.721212}, which is 0.721.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Product moment or rank?</h2>
+    <p><b>An example first.</b> A count of cells doubles every hour. At times {m:x} = 0 to 5 hours the count {m:y}, in thousands, is 3, 6, 12, 24, 48, 96. Each count is bigger than the one before, but the points bend upwards: they do not lie on a straight line.</p>
+    <figure class="figure-lg">{fig:spearman-rank-curve}<figcaption>Six points, each higher than the one before, bending upwards along a curve.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:r} measures how close the points are to a straight line; {m:r_s} measures how close they are to a {term:monotonic|monotonic} pattern, one that always rises or always falls.</p>
+      <ul class="tick">
+        <li>Any pattern that always rises has {m:r_s=1}, and any that always falls has {m:r_s=-1}, whether it is a line or a curve: the ranks of {m:x} and {m:y} are in the same order (or the reverse).</li>
+        <li>Use {m:r_s} when the data are only orders, when the pattern is monotonic but curved, or when a few far values would swamp {m:r}.</li>
+        <li>Use {m:r} when the points form an oval cloud close to a straight line. It uses the actual sizes, not only the order, and its test is the one on the product moment page.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve that always rises</h3>
+      <p>Find {m:r_s} for the cell counts, and compare it with {m:r}.</p>
+      <ol class="steps"><li>Both {m:x} and {m:y} are in order from the smallest, so both lists of ranks are 1, 2, 3, 4, 5, 6.</li><li>Every {m:d} is 0, so <math alttext="sum of d squared"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></math> = 0 and {m:r_s=1-0=1}.</li><li>Your calculator&rsquo;s paired-data mode gives {m:r=0.906}, less than 1 because the points curve.</li></ol>
+      <p>{m:r_s} says the count always goes up with time. {m:r} says only that a straight line fits fairly well.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Five items have {m:x} values 1, 2, 3, 4, 5 and {m:y} values 3, 5, 4, 6, 40. The value 40 is far above the rest.</p>
+      <ol class="steps"><li>The {m:y} ranks are 1, 3, 2, 4, 5, so the rank differences are 0, {m:-1}, 1, 0, 0. The sum of their squares is <span class="blank" data-answers="2">___</span>.</li><li>So {m:r_s=} <span class="blank" data-answers="0.9">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0+1+1+0+0=2}, and {m:r_s=1-frac(12, 120)=0.9}. The far value only gets rank 5. The product moment coefficient of the values is 0.745: the one far value pulls it about.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: choosing a coefficient</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Eight points fall from left to right, each lower than the one before, along a curve that levels off. Which is true?</p>
+      <ul class="options">
+        <li data-correct>{m:r_s} is {m:-1}, and {m:r} is between {m:-1} and 0</li>
+        <li data-why="The ranks are in reverse order, so r_s is -1; it is r that falls short of -1 for a curve.">{m:r} is {m:-1}, and {m:r_s} is between {m:-1} and 0</li>
+        <li data-why="r is -1 only when the points lie on a straight line, and these follow a curve.">Both are {m:-1}</li>
+      </ul>
+      <ol class="ladder"><li>How do the ranks of the two variables compare?</li><li>Do the points lie on a straight line?</li></ol>
+      <div class="solution"><p>Each point is lower than the one before, so one list of ranks is the other turned round and {m:r_s=-1}. The points are on a curve, not a line, so {m:r} is negative but not {m:-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A data set has one value far bigger than the rest. Which coefficient does it change less?</p>
+      <ul class="options">
+        <li data-correct>{m:r_s}, because the far value only gets the top rank</li>
+        <li data-why="A far value has a large gap from the mean, so it can change r a lot.">{m:r}, because it uses all the values</li>
+        <li data-why="Ranks keep only the order, so the size of the far value does not matter to r_s.">They change by the same amount</li>
+      </ul>
+      <ol class="ladder"><li>What rank does a far value get?</li><li>Which coefficient uses the sizes of the values?</li></ol>
+      <div class="solution"><p>Ranking turns the far value into the top rank, however far it is. {m:r} uses its full size, so it changes more.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Forty pairs of measurements form an oval cloud close to a straight line, with no far values. Which coefficient is the better choice?</p>
+      <ul class="options">
+        <li data-correct>The product moment coefficient {m:r}, because it uses the actual sizes</li>
+        <li data-why="Ranks throw away how far apart the values are, which loses information here.">Spearman&rsquo;s {m:r_s}, because ranks are always better</li>
+        <li data-why="The two coefficients measure different things, so the choice matters.">It makes no difference which is used</li>
+      </ul>
+      <ol class="ladder"><li>Is the pattern linear?</li><li>Which coefficient keeps the sizes of the values?</li></ol>
+      <div class="solution"><p>An oval cloud close to a line is what {m:r} measures best, and it uses all the information in the values.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Five items have {m:x} values 2, 5, 7, 11, 14 and {m:y} values 90, 41, 30, 22, 17. Find {m:r_s}. Type the number only.</p>
+      <ol class="ladder"><li>As {m:x} goes up, what does {m:y} always do?</li><li>Rank both from the smallest and compare the two lists.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">The {m:y} values fall as {m:x} rises, so the ranks are in reverse order.</li>
+      </ul>
+      <div class="solution"><p>The {m:x} ranks are 1, 2, 3, 4, 5 and the {m:y} ranks are 5, 4, 3, 2, 1. The differences are {m:-4}, {m:-2}, 0, 2, 4, their squares add up to 40, and {m:r_s=1-frac(240, 120)=-1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from r<sub>s</sub> back to the ranks</h2>
+    <p>So far you have started with the ranks and found {m:r_s}. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From two rankings to the sum of the squared differences, then to {m:r_s}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:r_s} and {m:n} to the sum of the squared differences; from {m:r_s=-1} to the ranks that give it.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> rearrange the formula. The fraction is {m:1-r_s}, so</p>
+      <p><math display="block" alttext="the sum of d squared = (1 minus r sub s) times n(n squared minus 1), over 6"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1</mn><mo>&minus;</mo><msub><mi>r</mi><mi>s</mi></msub><mo>)</mo><mi>n</mi><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>&minus;</mo><mn>1</mn><mo>)</mo></mrow><mn>6</mn></mfrac></math></p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the sum from the coefficient</h3>
+      <p>For 8 items with no ties, {m:r_s=0.5}. Find the sum of the squared rank differences.</p>
+      <ol class="steps"><li>{m:n(n^2-1)=8*63=504} and {m:1-r_s=0.5}.</li><li>The sum is {m:frac(0.5*504, 6)=42}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the ranks that give &minus;1</h3>
+      <p>Which ranks of five items give {m:r_s=-1}?</p>
+      <ol class="steps"><li>The second ranking must be the first turned round: 1, 2, 3, 4, 5 against 5, 4, 3, 2, 1.</li><li>The differences are {m:-4}, {m:-2}, 0, 2, 4 and their squares add up to 40.</li><li>{m:r_s=1-frac(6*40, 120)=1-2=-1}.</li></ol>
+      <p>Turning one ranking round gives the biggest possible sum of squared differences.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For 10 items with no ties, {m:r_s=0.6}.</p>
+      <ol class="steps"><li>{m:1-r_s=} <span class="blank" data-answers="0.4">___</span>.</li><li>{m:n(n^2-1)=990}, so the sum of the squared differences is <span class="blank" data-answers="66">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:1-0.6=0.4}, and {m:frac(0.4*990, 6)=66}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="84" data-mode="value">
+      <p class="qtext">For 7 items with no ties, {m:r_s=-0.5}. Find the sum of the squared rank differences. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:1-r_s} carefully: {m:r_s} is negative.</li><li>Multiply by {m:n(n^2-1)}, then divide by 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="28">That uses 0.5 for {m:1-r_s}. Taking away {m:-0.5} gives {m:1+0.5=1.5}.</li>
+      </ul>
+      <div class="solution"><p>{m:1-r_s=1.5} and {m:n(n^2-1)=336}, so the sum is {m:frac(1.5*336, 6)=84}.</p></div>
+    </div>
+    <div class="q" data-answers="70" data-mode="value">
+      <p class="qtext">Six items are ranked 1 to 6 on one variable, and in exactly the reverse order on the other. Find the sum of the squared rank differences. Type the number only.</p>
+      <ol class="ladder"><li>Write the second ranking: 6 down to 1.</li><li>Find each difference, square it and add.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That adds the differences without squaring. They add up to 0.</li>
+      </ul>
+      <div class="solution"><p>The differences are {m:-5}, {m:-3}, {m:-1}, 1, 3, 5, and {m:25+9+1+1+9+25=70}. Then {m:r_s=1-frac(420, 210)=-1}, as it should be.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For 5 items with no ties, a student says {m:r_s=0.95}. Is that possible?</p>
+      <ul class="options">
+        <li data-correct>No: it needs a sum of squared differences of 1, which would mean one difference of 1 and the rest 0</li>
+        <li data-why="0.95 is between -1 and 1, but the sum of squared differences would have to be 1, which ranks cannot give.">Yes: every value between {m:-1} and 1 is possible</li>
+        <li data-why="The formula can be rearranged at any time; the question is whether ranks can give that sum.">It cannot be decided without the ranks</li>
+      </ul>
+      <ol class="ladder"><li>Rearrange to find the sum of squared differences that 0.95 needs.</li><li>Could the differences add up to 0 then?</li></ol>
+      <div class="solution"><p>The sum would be {m:frac(0.05*120, 6)=1}. That needs one difference of 1 or {m:-1} and the rest 0, but then the differences add up to 1 or {m:-1}, not 0. So 0.95 is impossible.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> for 7 items, the sum of the squared differences is 40, so {m:r_s=frac(6*40, 336)=0.714}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She left out the 1 minus: {m:r_s=1-0.714=0.286}</li>
+        <li data-why="336 is right: n(n squared - 1) is 7 times 48. The slip is the missing 1 minus.">The denominator should be 7 times 6</li>
+        <li data-why="The 6 belongs in the numerator. The slip is the missing 1 minus.">The 6 should not be there</li>
+      </ul>
+      <ol class="ladder"><li>Write out the formula for {m:r_s}.</li><li>What is missing in front of her fraction?</li></ol>
+      <div class="solution"><p>The formula is 1 minus the fraction, so {m:r_s=1-frac(240, 336)=0.285714}, which is 0.286.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> for 9 items, the sum of the squared differences is 60. I used {m:n(n-1)=72} and got {m:r_s=1-5=-4}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The denominator is {m:n(n^2-1)=720}, so {m:r_s=0.5}</li>
+        <li data-why="The sum of squares is given and is right; the slip is in the denominator.">He should have used the sum of the differences, not their squares</li>
+        <li data-why="A value below -1 is impossible, so it cannot be strong correlation; it is a slip.">Nothing: it shows very strong negative correlation</li>
+      </ul>
+      <ol class="ladder"><li>Can {m:r_s} be less than {m:-1}?</li><li>What is the denominator of the formula?</li></ol>
+      <div class="solution"><p>{m:n(n^2-1)=9*80=720}, so {m:r_s=1-frac(360, 720)=0.5}. A value below {m:-1} always means a slip.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> taller people in my sample are heavier, but I got {m:r_s=-0.9}. I ranked the heights from the smallest and the masses from the largest. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He ranked the two variables in opposite directions: ranked the same way, {m:r_s=0.9}</li>
+        <li data-why="Height and mass can be ranked like any measurements; the slip is the direction.">Heights and masses cannot be ranked</li>
+        <li data-why="The coefficient changes sign when one ranking is turned round, so the direction matters.">Nothing: the direction of ranking makes no difference</li>
+      </ul>
+      <ol class="ladder"><li>How should the two variables be ranked?</li><li>What does turning one ranking round do to {m:r_s}?</li></ol>
+      <div class="solution"><p>Turning one ranking round turns the sign of {m:r_s}. Ranking both from the smallest gives {m:r_s=0.9}, which fits taller people being heavier.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> for each person I took {m:d} as their arm span in centimetres minus their shoe size. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:d} must be the difference between the person&rsquo;s two ranks, not between the values</li>
+        <li data-why="The order of subtraction only changes signs, which squaring removes; the slip is using values, not ranks.">She should have taken shoe size minus arm span</li>
+        <li data-why="Converting units does not help: d is a difference of ranks.">She should have changed the arm spans to metres first</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:d} in the formula?</li><li>Did she rank the data first?</li></ol>
+      <div class="solution"><p>The formula works on ranks. Rank the arm spans and the shoe sizes, then {m:d} is the difference between each person&rsquo;s two ranks.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> to test {m:r_s} for 8 items, I took the critical value from the table of the product moment correlation coefficient. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A test of {m:r_s} uses the table for Spearman&rsquo;s coefficient: the critical values are different</li>
+        <li data-why="Ranks can be tested; the slip is using the wrong table.">Spearman&rsquo;s coefficient cannot be tested</li>
+        <li data-why="The two tables give different values for the same n and level.">Nothing: the two tables are the same</li>
+      </ul>
+      <ol class="ladder"><li>Which coefficient is being tested?</li><li>Which table goes with it?</li></ol>
+      <div class="solution"><p>The critical values of {m:r_s} come from counting orders of ranks, so they differ from the product moment ones. Use the table in lesson 4.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.7" data-mode="value">
+      <p class="qtext">Five items have {m:x} values 3.2, 4.8, 2.9, 5.5, 4.1 and {m:y} values 66, 61, 58, 73, 70. Find {m:r_s}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Rank each variable from the smallest.</li><li>Find the differences, square them, add, and use the formula.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3">That leaves out the 1 minus. The fraction is taken away from 1.</li>
+        <li data-if="1">That uses the differences without squaring them. They add up to 0.</li>
+      </ul>
+      <div class="solution"><p>The {m:x} ranks are 2, 4, 1, 5, 3 and the {m:y} ranks are 3, 2, 1, 5, 4. The differences are {m:-1}, 2, 0, 0, {m:-1}, and their squares add up to 6. {m:r_s=1-frac(36, 120)=0.7}.</p></div>
+    </div>
+    <div class="q" data-answers="0.762" data-mode="value">
+      <p class="qtext">For 8 items with no tied ranks, <math alttext="sum of d squared"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></math> = 20. Find {m:r_s}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:n(n^2-1)} for {m:n=8}.</li><li>Then use the formula.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.238">That leaves out the 1 minus. The fraction is taken away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:n(n^2-1)=504}, so {m:r_s=1-frac(120, 504)=0.761905}, which is 0.762.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For 8 items with no ties, {m:r_s=-0.690}. What is the decision for a test of negative association at the 2.5% level?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}: the critical value is 0.7381</li>
+        <li data-why="That is the 5% column. A 2.5% test needs the 2.5% column.">Reject {m:H_0}: the critical value is 0.6429</li>
+        <li data-why="For negative association, compare r_s with minus the critical value: its size, 0.690, is less than 0.7381.">Reject {m:H_0}: {m:r_s} is negative</li>
+      </ul>
+      <ol class="ladder"><li>Find row 8 and the 2.5% one-tail column.</li><li>Is {m:r_s} at most minus that value?</li></ol>
+      <div class="solution"><p>The critical value is 0.7381. {m:-0.690} is not at most {m:-0.7381}: its size 0.690 is less than 0.7381. Do not reject {m:H_0}: there is not enough evidence at the 2.5% level to suggest negative association.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A researcher records how many years 12 trees have grown and their heights. All 12 trees have different ages, and each tree is taller than every younger tree, but growth slows as the trees age. Which coefficient best shows the link?</p>
+      <ul class="options">
+        <li data-correct>{m:r_s}, because the pattern always rises but is curved</li>
+        <li data-why="r measures closeness to a straight line, and this pattern curves.">{m:r}, because the data are measurements</li>
+        <li data-why="Both can be worked out; r_s describes an always-rising curve better.">Neither, because the pattern is curved</li>
+      </ul>
+      <ol class="ladder"><li>Does the height always go up with age?</li><li>Is the pattern a straight line?</li></ol>
+      <div class="solution"><p>The heights always rise with age, so the pattern is monotonic, but it curves. {m:r_s} measures exactly this, and here it is 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Use the table of critical values in lesson 4.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A panel gives each of 8 rose varieties a score for scent, and a garden centre records how many of each it sold in a month.</p>
+    <div class="data-region" role="region" aria-label="Scent scores and sales of 8 rose varieties" tabindex="0">
+    <table class="data-table">
+      <caption>Scent scores and sales of 8 rose varieties</caption>
+      <thead><tr><th scope="col">Rose</th><th scope="col">P</th><th scope="col">Q</th><th scope="col">R</th><th scope="col">S</th><th scope="col">T</th><th scope="col">U</th><th scope="col">V</th><th scope="col">W</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Scent score</th><td>72</td><td>65</td><td>88</td><td>59</td><td>80</td><td>91</td><td>70</td><td>77</td></tr>
+        <tr><th scope="row">Number sold</th><td>68</td><td>70</td><td>85</td><td>61</td><td>74</td><td>88</td><td>64</td><td>79</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-answers="0.905" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find Spearman&rsquo;s rank correlation coefficient between scent score and number sold, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Rank the scores and the numbers sold, both from the smallest.</li><li>Find the sum of the squared differences, then use the formula with {m:n=8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0952">That leaves out the 1 minus. The fraction is taken away from 1.</li>
+      </ul>
+      <div class="solution">
+        <p>The score ranks for P to W are 4, 2, 7, 1, 6, 8, 3, 5 and the sales ranks are 3, 4, 7, 1, 5, 8, 2, 6. The differences are 1, {m:-2}, 0, 0, 1, 0, 1, {m:-1}, and their squares add up to 8. {m:r_s=1-frac(48, 504)=0.904762}, which is 0.905.</p>
+        <ul class="markscheme"><li><b>M1</b> for ranking both variables in the same direction</li><li><b>M1</b> for the sum of squared differences, 8, used in the formula with {m:n=8}</li><li><b>A1</b> for 0.905</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 1% level, whether there is positive association between scent score and number sold. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses, about association in the population.</li><li>Find the 1% one-tail critical value for 8 items, then compare.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: there is no association between scent score and number sold. {m:H_1}: there is positive association. Row 8, 1% one tail: the critical value is 0.8333. 0.905 is more than 0.8333, so reject {m:H_0}: there is evidence at the 1% level to suggest that there is positive association between scent score and number sold: roses with stronger scent tend to sell more.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, with {m:H_1} positive association</li><li><b>M1</b> for the critical value 0.8333 compared with their {m:r_s}</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Give a reason why Spearman&rsquo;s coefficient suits the scent scores better than the product moment coefficient. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What kind of numbers are a panel&rsquo;s scores?</li><li>Is the order or the size of a score more reliable?</li></ol>
+      <div class="solution">
+        <p>Scent scores are a panel&rsquo;s opinions: their order means more than the gaps between them, so a coefficient that uses only the ranks suits them.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying that the scores are judgements whose order matters more than their size (or that the data need not be bivariate normal)</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>For 7 shops, {m:x} is the floor area (in hundreds of square metres) and {m:y} the weekly sales (in thousands of pounds). One shop is much bigger than the rest.</p>
+    <div class="data-region" role="region" aria-label="Floor areas and weekly sales of 7 shops" tabindex="0">
+    <table class="data-table">
+      <caption>Floor areas and weekly sales of 7 shops</caption>
+      <thead><tr><th scope="col">Shop</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Area, x</th><td>3</td><td>5</td><td>6</td><td>8</td><td>9</td><td>11</td><td>30</td></tr>
+        <tr><th scope="row">Sales, y</th><td>12</td><td>15</td><td>9</td><td>16</td><td>13</td><td>14</td><td>45</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-answers="0.536" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find Spearman&rsquo;s rank correlation coefficient between floor area and sales, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Rank the areas and the sales, both from the smallest.</li><li>Find the sum of the squared differences, then use the formula with {m:n=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.464">That leaves out the 1 minus. The fraction is taken away from 1.</li>
+      </ul>
+      <div class="solution">
+        <p>The area ranks are 1 to 7 in shop order, and the sales ranks are 2, 5, 1, 6, 3, 4, 7. The differences are {m:-1}, {m:-3}, 2, {m:-2}, 2, 2, 0, and their squares add up to 26. {m:r_s=1-frac(156, 336)=0.535714}, which is 0.536.</p>
+        <ul class="markscheme"><li><b>M1</b> for ranking both variables in the same direction</li><li><b>M1</b> for the sum of squared differences, 26, used in the formula with {m:n=7}</li><li><b>A1</b> for 0.536</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.957" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the product moment correlation coefficient between floor area and sales, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the values, not the ranks.</li><li>Find {m:S_(xx)}, {m:S_(yy)} and {m:S_(xy)}, or use your calculator&rsquo;s paired-data mode.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.536">That is the rank coefficient from part (a). This part uses the values themselves.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:S_(xx)=495.428571}, {m:S_(yy)=899.428571} and {m:S_(xy)=638.571429}, so {m:r=0.956612}, which is 0.957.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(S_(xy), sqrt(S_(xx)S_(yy)))} with the values, or a calculator&rsquo;s paired-data mode</li><li><b>A1</b> for 0.957</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Explain why the product moment coefficient is so much larger than the rank coefficient here. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Look at shop 7.</li><li>How does one far point affect each coefficient?</li></ol>
+      <div class="solution">
+        <p>Shop 7 is far from the others in both area and sales, and that one point makes {m:r} large. In the ranks it is only the top rank, and the other six shops show a much weaker link.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying that the one far shop makes {m:r} large, while it affects {m:r_s} only as the top rank</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks)</h3>
+    <p>Ten towns are ranked by their height above sea level and by their average yearly rainfall, with no tied ranks. The sum of the squared differences in rank is 262.</p>
+    <div class="q" data-answers="-0.588" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find Spearman&rsquo;s rank correlation coefficient, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Work out {m:n(n^2-1)} for {m:n=10}.</li><li>Then use the formula.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.59">That leaves out the 1 minus. The fraction is taken away from 1.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:6*262=1572}, so {m:r_s=1-frac(1572, 990)=-0.587879}, which is {m:-0.588}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-frac(6*262, 10*99)}</li><li><b>A1</b> for {m:-0.588}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether there is association between height and rainfall. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>No direction is given, so the test has two tails.</li><li>Which one-tail column goes with 5% two tails?</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: there is no association between height and rainfall. {m:H_1}: there is association. Row 10, 2.5% one tail (5% two tails): the critical value is 0.6485. The size of {m:r_s} is 0.588, and 0.588 is less than 0.6485, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest association between height and rainfall.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, with {m:H_1} association (two tails)</li><li><b>M1</b> for the critical value 0.6485 compared with the size of their {m:r_s}</li><li><b>A1</b> for not rejecting {m:H_0}, with a conclusion in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (3 marks) [Edexcel]</h3>
+    <p>Six students record their hours of sleep the night before a test, {m:x}, and their test score, {m:y}.</p>
+    <div class="data-region" role="region" aria-label="Hours of sleep and test scores of six students" tabindex="0">
+    <table class="data-table">
+      <caption>Hours of sleep and test scores of six students</caption>
+      <thead><tr><th scope="col">Student</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sleep, x</th><td>5.2</td><td>6.1</td><td>4.8</td><td>6.1</td><td>7.0</td><td>5.5</td></tr>
+        <tr><th scope="row">Score, y</th><td>44</td><td>52</td><td>40</td><td>38</td><td>55</td><td>47</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-answers="4.5" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Ranking the hours of sleep from the smallest, what rank does each of students B and D get? Type the answer, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which places do the two equal values fill?</li><li>Find the mean of those places.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That gives both the first of their places. They share two places, so each gets the mean.</li>
+      </ul>
+      <div class="solution">
+        <p>In order: 4.8, 5.2, 5.5, then the two 6.1s in places 4 and 5, then 7.0. Each gets {m:frac(4+5, 2)=4.5}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 4.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.551" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find Spearman&rsquo;s rank correlation coefficient as the product moment correlation coefficient of the ranks, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Rank the scores from the smallest as well.</li><li>Put the two lists of ranks into your calculator&rsquo;s paired-data mode, or find the three sums {m:S} of the ranks.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.557">That is the short formula. With tied ranks it is not exact: the question asks for the product moment coefficient of the ranks.</li>
+      </ul>
+      <div class="solution">
+        <p>The sleep ranks are 2, 4.5, 1, 4.5, 6, 3 and the score ranks are 3, 5, 2, 1, 6, 4. For the ranks, {m:S_(xx)=17}, {m:S_(yy)=17.5} and {m:S_(xy)=83-73.5=9.5}, so {m:r_s=frac(9.5, sqrt(297.5))=0.550782}, which is 0.551.</p>
+        <ul class="markscheme"><li><b>M1</b> for the ranks of both variables, with the tie shared, used in the product moment formula</li><li><b>A1</b> for 0.551</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the differences add up to 0.</b> Each list of ranks is 1, 2, &hellip;, {m:n} in some order, so both lists have the same total. Taking one total from the other leaves 0.</li>
+      <li><b>Where the 6 comes from.</b> For the ranks 1 to {m:n}, the mean is {m:frac(n+1, 2)} and {m:S_(xx)=frac(n(n^2-1), 12)}; for example, the ranks 1 to 5 have gaps {m:-2}, {m:-1}, 0, 1, 2 from their mean 3, and {m:4+1+0+1+4=10=frac(5*24, 12)}. Both lists have the same mean, so each {m:d} is the difference of two gaps, and squaring and adding gives the sum of {m:d^2} as {m:S_(xx)+S_(yy)-2S_(xy)}, which is {m:2S_(xx)-2S_(xy)}. So {m:S_(xy)} is {m:S_(xx)} minus half the sum of {m:d^2}, and the product moment coefficient of the ranks, {m:frac(S_(xy), S_(xx))}, becomes 1 minus the sum of {m:d^2} over {m:2S_(xx)}, which is the formula of lesson 2.</li>
+      <li><b>Why ties break the short formula.</b> Shared ranks have a smaller spread, so {m:S_(xx)} is no longer {m:frac(n(n^2-1), 12)}. The six pupils in lesson 3 have {m:S_(xx)=17} instead of 17.5.</li>
+      <li><b>Why the table is exact.</b> With no association, every order of the second ranking is equally likely. Counting how many of the orders give each value of {m:r_s} gives the exact chance of a value at least as large.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Leaving out the 1 minus in the formula.</li>
+      <li>Using {m:n(n-1)} or {m:n^2-1} in the denominator instead of {m:n(n^2-1)}.</li>
+      <li>Forgetting to square the differences: they always add up to 0.</li>
+      <li>Ranking one variable upwards and the other downwards.</li>
+      <li>Taking differences of the raw values instead of the ranks.</li>
+      <li>Using the product moment table to test {m:r_s}.</li>
+      <li>Not noticing that the differences do not add up to 0, which means a rank is wrong.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Psychology and the social sciences often collect ratings and ordered scales, such as strongly agree to strongly disagree, where only the order means something, so rank correlation is a standard tool in their research methods modules. Ecology field courses use it for counts that are far from normal, medical statistics for skewed measurements such as lengths of hospital stays, and many statistics degrees teach it in a module on non-parametric methods.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="spearman-rank">
+      <li><label><input type="checkbox"> rank a set of values, both variables in the same direction</label></li>
+      <li><label><input type="checkbox"> find Spearman&rsquo;s rank correlation coefficient with the formula, and check that the differences add up to 0</label></li>
+      <li><label><input type="checkbox"> give tied values the mean of their ranks, and find {m:r_s} from the ranks (Edexcel)</label></li>
+      <li><label><input type="checkbox"> test for association with the table of critical values of {m:r_s}, with one or two tails</label></li>
+      <li><label><input type="checkbox"> choose between the product moment and the rank coefficient, and say why</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
