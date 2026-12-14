@@ -56,7 +56,7 @@ export const FIGURES = {
   'inclined-planes-parts-35': () => slope('parts-35', 35, [weight(1.3, 'W', { labelSide: 'left' }), reaction(drawn(1.3 * cosOf(35))), ...partsOfWeight(35, 1.3).map((part) => (part.angle === INTO_SLOPE ? { ...part, labelSide: 'below' } : part))], // the cos label goes below its tip: to the right it would touch the slope's upright edge
     'A box on a smooth slope at 35 degrees, with the two parts of its weight',
     'A slope at 35 degrees with a box on it. Solid arrows: W straight down, and R away from the slope at a right angle. Dashed arrows for the parts of the weight: W sin 35 degrees down the slope and W cos 35 degrees into the slope.'),
-  'inclined-planes-gentle-25': () => slope('gentle-25', 25, [weight(1.4, '30 N'), reaction(drawn(1.4 * cosOf(25))), ...partsOfWeight(25, 1.4, '30')],
+  'inclined-planes-gentle-25': () => slope('gentle-25', 25, [weight(1.4, '30 N', { labelSide: 'left' }), reaction(drawn(1.4 * cosOf(25))), ...partsOfWeight(25, 1.4, '30')],
     'A weight of 30 newtons on a slope at 25 degrees',
     'A slope at 25 degrees with a block on it. A solid arrow labelled 30 N points straight down, and R points away from the slope. Dashed arrows show the two parts of the weight: a short one down the slope and a long one into the slope.'),
   'inclined-planes-steep-55': () => slope('steep-55', 55, [weight(1.4, '30 N'), reaction(drawn(1.4 * cosOf(55))), ...partsOfWeight(55, 1.4, '30')],
