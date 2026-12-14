@@ -98,12 +98,12 @@
     <h2>1. nth roots of a complex number</h2>
     <p>An <b>nth root</b> of a number {m:w} is a number {m:z} with {m:z^n=w}. Every complex number except 0 has exactly {m:n} different nth roots. De Moivre&rsquo;s theorem finds them.</p>
     <p>Start with numbers: {m:z^3=8}. A root has some modulus {m:r} and some argument. By de Moivre&rsquo;s theorem, cubing a number cubes its modulus and multiplies its argument by 3. So {m:r^3=8}, which gives {m:r=2}. The number 8 has argument 0, and two directions are the same when they differ by whole turns, so three times the argument of a root can be {m:0}, {m:2pi} or {m:4pi}. That makes the argument of the root {m:0}, {m:frac(2pi, 3)} or {m:frac(4pi, 3)}. The next one, {m:6pi}, gives {m:2pi}, the same direction as 0. So there are three roots, and no more.</p>
-    <p>Now in general. Write {m:w=R e^(i theta)}, with {m:R=abs(w)}, and look for a root with modulus {m:r} and argument {m:theta_k}. Then</p>
-    <p>{m:z^n=r^n e^(i n theta_k)=R e^(i theta)}</p>
-    <p>Two complex numbers in exponential form are equal when their moduli are equal and their arguments differ by a whole number of turns. So {m:r^n=R}, and since {m:r} is a positive real number, {m:r=R^(frac(1, n))}, the ordinary positive nth root. The arguments satisfy {m:n theta_k=theta+2pi k}, where {m:k} is a whole number, so {m:theta_k=frac(theta+2pi k, n)}.</p>
+    <p>Now in general. Write {m:w=R e^(i beta)}, with {m:R=abs(w)} and {m:beta} the argument of {m:w}, and look for a root with modulus {m:r} and argument {m:theta}. Then</p>
+    <p>{m:z^n=r^n e^(i n theta)=R e^(i beta)}</p>
+    <p>Two complex numbers in exponential form are equal when their moduli are equal and their arguments differ by a whole number of turns. So {m:r^n=R}, and since {m:r} is a positive real number, {m:r=R^(frac(1, n))}, the ordinary positive nth root. The arguments satisfy {m:n theta=beta+2pi k}, where {m:k} is a whole number, so {m:theta=frac(beta+2pi k, n)}.</p>
     <p>Different values of {m:k} give different roots, until {m:k=n}, when the argument has gone on by {m:2pi} and the root is the same as the one for {m:k=0}. So the {m:n} roots come from {m:k=0, 1, 2, "...", n-1}. They all have the same modulus, and each argument is {m:frac(2pi, n)} more than the one before. That is one {m:n}th of a turn.</p>
     <div class="key">
-      <p><b>Key idea:</b> the {m:n} roots of {m:z^n=R e^(i theta)} are {m:z_k=R^(frac(1, n))e^(i frac(theta+2pi k, n))} for {m:k=0, 1, "...", n-1}. Take the nth root of the modulus. Divide the whole argument, with the {m:2pi k} added, by {m:n}. Then add or subtract {m:2pi} to bring each argument into the range the question asks for.</p>
+      <p><b>Key idea:</b> the {m:n} roots of {m:z^n=R e^(i beta)} are {m:z_k=R^(frac(1, n))e^(i frac(beta+2pi k, n))} for {m:k=0, 1, "...", n-1}. Take the nth root of the modulus. Divide the whole argument, with the {m:2pi k} added, by {m:n}. Then add or subtract {m:2pi} to bring each argument into the range the question asks for.</p>
     </div>
     <p>The diagram shows the three cube roots of 8. They are {m:2e^(i*0)=2}, {m:2e^(i frac(2pi, 3))} and {m:2e^(i frac(4pi, 3))}. The last argument is bigger than {m:pi}, so it is written as {m:-frac(2pi, 3)}.</p>
     <figure class="figure-lg">{fig:complex-roots-cube-roots}<figcaption>The cube roots of 8: {m:z_0=2}, {m:z_1=-1+sqrt(3)i} and {m:z_2=-1-sqrt(3)i}. All three are 2 from the origin, and each is a third of a turn from the next.</figcaption></figure>
@@ -111,7 +111,7 @@
       <h3>Worked example: the cube roots of a real number</h3>
       <p>Solve {m:z^3=8}. Give the roots in exponential form with {m:-pi<theta<=pi}, and as {m:a+bi}.</p>
       <ol class="steps">
-        <li>{m:8=8e^(i*0)}, so {m:R=8} and {m:theta=0}. The modulus of each root is {m:8^(frac(1, 3))=2}.</li>
+        <li>{m:8=8e^(i*0)}, so {m:R=8} and 8 has argument 0. The modulus of each root is {m:8^(frac(1, 3))=2}.</li>
         <li>The arguments are {m:frac(0+2pi k, 3)}: {m:0}, {m:frac(2pi, 3)} and {m:frac(4pi, 3)} for {m:k=0, 1, 2}.</li>
         <li>{m:frac(4pi, 3)} is outside the range. Subtract {m:2pi}: {m:frac(4pi, 3)-2pi=-frac(2pi, 3)}.</li>
         <li>The roots are {m:2}, {m:2e^(i frac(2pi, 3))} and {m:2e^(-i frac(2pi, 3))}. As {m:a+bi}: {m:2}, {m:-1+sqrt(3)i} and {m:-1-sqrt(3)i}, because {m:cos frac(2pi, 3)=-frac(1, 2)} and {m:sin frac(2pi, 3)=frac(sqrt(3), 2)}.</li>
@@ -121,7 +121,7 @@
       <h3>Worked example: the fourth roots of a negative number</h3>
       <p>Solve {m:z^4=-16}, giving the roots as {m:a+bi}.</p>
       <ol class="steps">
-        <li>{m:-16=16e^(i pi)}, so {m:R=16} and {m:theta=pi}. The modulus of each root is {m:16^(frac(1, 4))=2}.</li>
+        <li>{m:-16=16e^(i pi)}, so {m:R=16} and {m:-16} has argument {m:pi}. The modulus of each root is {m:16^(frac(1, 4))=2}.</li>
         <li>The arguments are {m:frac(pi+2pi k, 4)}: {m:frac(pi, 4)}, {m:frac(3pi, 4)}, {m:frac(5pi, 4)} and {m:frac(7pi, 4)}.</li>
         <li>Each is {m:2(cos theta+i sin theta)}, and every cosine and sine is {m:plusminus frac(sqrt(2), 2)}, so the roots are {m:sqrt(2)+sqrt(2)i}, {m:-sqrt(2)+sqrt(2)i}, {m:-sqrt(2)-sqrt(2)i} and {m:sqrt(2)-sqrt(2)i}.</li>
       </ol>
@@ -131,7 +131,7 @@
       <h3>Worked example: a number that is not on an axis</h3>
       <p>Solve {m:z^3=27i}. Give the roots in exponential form with {m:-pi<theta<=pi}.</p>
       <ol class="steps">
-        <li>{m:27i=27e^(i frac(pi, 2))}, so {m:R=27} and {m:theta=frac(pi, 2)}. The modulus of each root is {m:27^(frac(1, 3))=3}.</li>
+        <li>{m:27i=27e^(i frac(pi, 2))}, so {m:R=27} and {m:27i} has argument {m:frac(pi, 2)}. The modulus of each root is {m:27^(frac(1, 3))=3}.</li>
         <li>The arguments are {m:frac(frac(pi, 2)+2pi k, 3)}. For {m:k=0}: {m:frac(pi, 6)}. For {m:k=1}: {m:frac(frac(5pi, 2), 3)=frac(5pi, 6)}. For {m:k=2}: {m:frac(frac(9pi, 2), 3)=frac(3pi, 2)}.</li>
         <li>{m:frac(3pi, 2)} is outside the range, so subtract {m:2pi}: {m:-frac(pi, 2)}.</li>
         <li>The roots are {m:3e^(i frac(pi, 6))}, {m:3e^(i frac(5pi, 6))} and {m:3e^(-i frac(pi, 2))}. The last one is {m:-3i}, and indeed {m:(-3i)^3=-27i^3=27i}.</li>
@@ -209,11 +209,11 @@
     </div>
     <div class="q" data-answers="2pi/5" data-mode="modarg" data-asks="argument">
       <p class="qtext">The roots of {m:z^5=w} have arguments that go up by the same amount from one root to the next, going anticlockwise. Find that amount, as an angle between 0 and {m:pi}. Type it like <span class="typed">pi/3</span>.</p>
-      <ol class="ladder"><li>The arguments are {m:frac(theta+2pi k, 5)}.</li><li>Take the argument for {m:k+1} and subtract the argument for {m:k}.</li></ol>
+      <ol class="ladder"><li>The arguments are {m:frac(beta+2pi k, 5)}.</li><li>Take the argument for {m:k+1} and subtract the argument for {m:k}.</li></ol>
       <ul class="wrong">
-        <li data-if="pi/5">That is half a step. The arguments are {m:frac(theta+2pi k, 5)}, and going from {m:k} to {m:k+1} adds {m:frac(2pi, 5)}, because the five roots share one whole turn, {m:2pi}.</li>
+        <li data-if="pi/5">That is half a step. The arguments are {m:frac(beta+2pi k, 5)}, and going from {m:k} to {m:k+1} adds {m:frac(2pi, 5)}, because the five roots share one whole turn, {m:2pi}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(theta+2pi(k+1), 5)-frac(theta+2pi k, 5)=frac(2pi, 5)}: one fifth of a whole turn.</p></div>
+      <div class="solution"><p>{m:frac(beta+2pi(k+1), 5)-frac(beta+2pi k, 5)=frac(2pi, 5)}: one fifth of a whole turn.</p></div>
     </div>
   </div>
 </section>
@@ -221,7 +221,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Roots of unity</h2>
-    <p>The special case {m:z^n=1} has its own name. Its solutions are the <b>nth roots of unity</b> (unity is another word for 1). Put {m:R=1} and {m:theta=0} into the formula from lesson 1, and every root has modulus 1, with arguments {m:frac(2pi k, n)}:</p>
+    <p>The special case {m:z^n=1} has its own name. Its solutions are the <b>nth roots of unity</b> (unity is another word for 1). Put {m:R=1} and {m:beta=0} into the formula from lesson 1, and every root has modulus 1, with arguments {m:frac(2pi k, n)}:</p>
     <p>{m:z_k=e^(i frac(2pi k, n))} for {m:k=0, 1, "...", n-1}</p>
     <p>Let {m:omega=e^(i frac(2pi, n))}, the root with the smallest positive argument. By de Moivre&rsquo;s theorem {m:omega^k=e^(i frac(2pi k, n))}, so the roots are</p>
     <p>{m:1, omega, omega^2, "...", omega^(n-1)}</p>
@@ -723,11 +723,11 @@
     <p>You have used one fact without proving it: that {m:z^n=w} has exactly {m:n} roots. You saw why the roots of unity add up to zero. The same is true for the roots of any {m:z^n=w}, and the second proof below shows it. Here are the proofs. They use de Moivre&rsquo;s theorem and the sum of a geometric series.</p>
     <div class="worked">
       <h3>Worked proof: there are exactly {m:n} roots</h3>
-      <p>Show that {m:z^n=R e^(i theta)}, with {m:R>0}, has exactly {m:n} different solutions.</p>
+      <p>Show that {m:z^n=R e^(i beta)}, with {m:R>0}, has exactly {m:n} different solutions.</p>
       <ol class="steps">
-        <li><b>They are roots.</b> Let {m:z_k=R^(frac(1, n))e^(i frac(theta+2pi k, n))}. By de Moivre&rsquo;s theorem, {m:z_k^n=R e^(i(theta+2pi k))} {m:=R e^(i theta)*e^(2pi i k)=R e^(i theta)}, because {m:e^(2pi i k)=1} for a whole number {m:k}.</li>
+        <li><b>They are roots.</b> Let {m:z_k=R^(frac(1, n))e^(i frac(beta+2pi k, n))}. By de Moivre&rsquo;s theorem, {m:z_k^n=R e^(i(beta+2pi k))} {m:=R e^(i beta)*e^(2pi i k)=R e^(i beta)}, because {m:e^(2pi i k)=1} for a whole number {m:k}.</li>
         <li><b>The numbers for {m:k=0, 1, "...", n-1} are different.</b> They have the same modulus. Two of them, {m:z_j} and {m:z_k}, have arguments that differ by {m:frac(2pi(j-k), n)}. For {m:j} and {m:k} different and between 0 and {m:n-1}, {m:j-k} is a whole number between {m:-(n-1)} and {m:n-1} that is not zero, so this difference is not a whole number of turns. Numbers with the same modulus and arguments that differ by less than a whole turn, and are not equal, are different.</li>
-        <li><b>There are no others.</b> {m:z^n-R e^(i theta)} is a polynomial of degree {m:n}. The factor theorem works for complex roots as it does for real ones: each root {m:z_k} gives a factor {m:(z-z_k)}, so a polynomial of degree {m:n} has at most {m:n} roots. We have found {m:n} different ones, so those are all of them.</li>
+        <li><b>There are no others.</b> {m:z^n-R e^(i beta)} is a polynomial of degree {m:n}. The factor theorem works for complex roots as it does for real ones: each root {m:z_k} gives a factor {m:(z-z_k)}, so a polynomial of degree {m:n} has at most {m:n} roots. We have found {m:n} different ones, so those are all of them.</li>
       </ol>
     </div>
     <div class="worked">
@@ -1153,7 +1153,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why there are {m:n} roots.</b> The equation {m:z^n=w} says that the modulus of {m:z} to the power {m:n} is {m:abs(w)}, and that {m:n} times the argument is the argument of {m:w}, <i>up to whole turns</i>. The whole turns are the reason: {m:n theta_k=theta} and {m:n theta_k=theta+2pi} give different {m:theta_k}, a {m:n}th of a turn apart, and after {m:n} of them you are back to the start.</li>
+      <li><b>Why there are {m:n} roots.</b> The equation {m:z^n=w} says that the modulus of {m:z} to the power {m:n} is {m:abs(w)}, and that {m:n} times the argument is the argument of {m:w}, <i>up to whole turns</i>. The whole turns are the reason: {m:n theta=beta} and {m:n theta=beta+2pi} give different {m:theta}, a {m:n}th of a turn apart, and after {m:n} of them you are back to the start.</li>
       <li><b>Why the roots form a regular polygon.</b> They have the same modulus, so they are on one circle. Their arguments go up by the same amount, {m:frac(2pi, n)}, so the points are equally spaced round that circle. Equal gaps on a circle make a regular polygon.</li>
       <li><b>Why the roots of unity add up to zero.</b> The points are spread evenly round the origin, so the origin is their balance point. In algebra, it is the geometric series {m:frac(1-omega^n, 1-omega)} with {m:omega^n=1}. A third reason: {m:z^n-1} has no {m:z^(n-1)} term, and, from the topic Roots and coefficients if you have done it, for a polynomial that starts {m:z^n} the sum of the roots is minus that coefficient.</li>
       <li><b>Why multiplying by a complex number is a rotation and an enlargement.</b> Multiply moduli, add arguments. Adding an argument turns the arrow, and multiplying the modulus stretches it.</li>
