@@ -143,24 +143,32 @@ test('shape questions: least value, periods, asymptotes and symmetry are recompu
   const blowsUp = (x) => Math.abs(tanD(x - 1e-4)) > 1e3 || Math.abs(tanD(x + 1e-4)) > 1e3;
   assert.ok(blowsUp(90) && blowsUp(270));
   for (const x of [0, 180, 360]) assert.ok(Math.abs(tanD(x)) < 1e-9 && !blowsUp(x));
-  const nextAsymptote = findQuestion('y = tan x has an asymptote at x = 90&deg;');
-  assert.deepEqual(answerTokens(nextAsymptote), ['270']);
-  assert.deepEqual([...slipTokens(nextAsymptote)].sort(), ['180', '360']);
+  // The next asymptote after 360, with the graph carried on past 360.
+  const nextAsymptote = findQuestion('y = tan x has asymptotes at x = 90&deg; and x = 270&deg;');
+  const firstAfter360 = Array.from({ length: 180 }, (_, i) => 361 + i).find(blowsUp);
+  assert.equal(firstAfter360, 450);
+  assert.deepEqual(answerTokens(nextAsymptote), [String(firstAfter360)]);
+  assert.deepEqual([...slipTokens(nextAsymptote)].sort(), ['360', '540']);
+  assert.ok(!blowsUp(360) && !blowsUp(540), '360 and 540 are crossings of the x-axis, not asymptotes');
   const asymptoteChoice = findQuestion('Which of these is the x-value of an asymptote of y = tan x?');
   const options = [...asymptoteChoice.markup.matchAll(/<li data-(correct|why="[^"]*")>([^<]*)<\/li>/g)].map((o) => ({ degrees: parseInt(o[2], 10), correct: o[1] === 'correct' }));
   for (const option of options) assert.equal(option.correct, blowsUp(option.degrees), `option ${option.degrees}`);
 
-  // Symmetry readings.
+  // Symmetry readings: the key is the other angle in 0 to 360 with the same sine (or cosine).
   const sin160 = findQuestion('sin 20&deg; = 0.342 to 3 decimal places');
   assert.equal(round(sinD(20), 3), 0.342);
-  assert.equal(round(sinD(160), 3), 0.342);
-  assert.ok(answerTokens(sin160).every((token) => round(Number(token), 3) === 0.342));
-  assert.deepEqual([...slipTokens(sin160)].sort(), threeDecimalPlaceSlips(-sinD(160)).sort());
+  const otherSin = solveAll(sinD, sinD(20)).filter((x) => Math.abs(x - 20) > 1e-6).map((x) => text(x, 0));
+  assert.deepEqual(answerTokens(sin160), otherSin);
+  assert.deepEqual(otherSin, ['160']);
+  assert.deepEqual([...slipTokens(sin160)].sort(), ['200', '340']);
+  for (const slip of slipTokens(sin160)) assert.ok(sinD(Number(slip)) < 0, `sin ${slip} is negative, so it is not the same sine`);
   const cos310 = findQuestion('cos 50&deg; = 0.643 to 3 decimal places');
   assert.equal(round(cosD(50), 3), 0.643);
-  assert.equal(round(cosD(310), 3), 0.643);
-  assert.ok(answerTokens(cos310).every((token) => round(Number(token), 3) === 0.643));
-  assert.deepEqual([...slipTokens(cos310)].sort(), threeDecimalPlaceSlips(-cosD(310)).sort());
+  const otherCos = solveAll(cosD, cosD(50)).filter((x) => Math.abs(x - 50) > 1e-6).map((x) => text(x, 0));
+  assert.deepEqual(answerTokens(cos310), otherCos);
+  assert.deepEqual(otherCos, ['310']);
+  assert.deepEqual([...slipTokens(cos310)].sort(), ['130', '230']);
+  for (const slip of slipTokens(cos310)) assert.ok(cosD(Number(slip)) < 0, `cos ${slip} is negative, so it is not the same cosine`);
 
   // Crossings of the x-axis by cos in the open range (0, 360).
   let crossings = 0;
@@ -198,19 +206,21 @@ test('solving questions: every key is every solution in 0 to 360, and every slip
   let [first, second] = solveAll(sinD, 0.8);
   assert.ok(Math.abs(first + second - 180) < 1e-6);
   checkSolveQuestion({ needle: 'Solve sin x = 0.8 for', fn: sinD, k: 0.8, places: 1, slips: [[text(first, 1)], orPair(text(first, 1), text(360 - first, 1)), orPair(text(first, 1), text(180 + first, 1))], radianOf: Math.asin(0.8) });
-  // cos x = 0.5
-  [first, second] = solveAll(cosD, 0.5);
+  // cos x = 0.15
+  [first, second] = solveAll(cosD, 0.15);
   assert.ok(Math.abs(first + second - 360) < 1e-6);
-  checkSolveQuestion({ needle: 'Solve cos x = 0.5 for', fn: cosD, k: 0.5, places: 0, slips: [['60'], orPair('60', '120'), orPair('60', '240')], radianOf: Math.acos(0.5) });
-  // tan x = 1
-  [first, second] = solveAll(tanD, 1);
+  checkSolveQuestion({ needle: 'Solve cos x = 0.15 for', fn: cosD, k: 0.15, places: 1, slips: [[text(first, 1)], orPair(text(first, 1), text(180 - first, 1)), orPair(text(first, 1), text(180 + first, 1))], radianOf: Math.acos(0.15) });
+  assert.ok(cosD(180 - first) < 0 && cosD(180 + first) < 0, 'the two slips are below the axis');
+  // tan x = 5
+  [first, second] = solveAll(tanD, 5);
   assert.ok(Math.abs(second - first - 180) < 1e-6);
-  checkSolveQuestion({ needle: 'Solve tan x = 1 for', fn: tanD, k: 1, places: 0, slips: [['45'], orPair('45', '135')], radianOf: Math.atan(1) });
-  // sin x = -0.8
-  const sinNegative = solveAll(sinD, -0.8);
-  const acute = asinD(0.8);
+  checkSolveQuestion({ needle: 'Solve tan x = 5 for', fn: tanD, k: 5, places: 1, slips: [[text(first, 1)], orPair(text(first, 1), text(180 - first, 1))], radianOf: Math.atan(5) });
+  assert.ok(tanD(180 - first) < 0, 'the mirrored slip is on a curve below the axis');
+  // sin x = -0.35
+  const sinNegative = solveAll(sinD, -0.35);
+  const acute = asinD(0.35);
   assert.ok(Math.abs(sinNegative[0] - (180 + acute)) < 1e-6 && Math.abs(sinNegative[1] - (360 - acute)) < 1e-6);
-  checkSolveQuestion({ needle: 'Solve sin x = &minus;0.8 for', fn: sinD, k: -0.8, places: 1, slips: [[text(-acute, 1)], orPair(text(acute, 1), text(180 - acute, 1)), [text(sinNegative[0], 1), text(sinNegative[1], 1)]], radianOf: Math.asin(-0.8) });
+  checkSolveQuestion({ needle: 'Solve sin x = &minus;0.35 for', fn: sinD, k: -0.35, places: 1, slips: [[text(-acute, 1)], orPair(text(acute, 1), text(180 - acute, 1)), [text(sinNegative[0], 1), text(sinNegative[1], 1)]], radianOf: Math.asin(-0.35) });
   // cos x = -0.5
   checkSolveQuestion({ needle: 'Solve cos x = &minus;0.5 for', fn: cosD, k: -0.5, places: 0, slips: [['120'], orPair('60', '300'), orPair('120', '60')], radianOf: Math.acos(-0.5) });
   // tan x = -1
@@ -281,7 +291,8 @@ test('cuboid questions: the angle between AG and the base, from 3D vectors', () 
   cuboidQuestion({ needle: 'ABCDEFGH is a cuboid. AB = 4 cm, BC = 3 cm and CG = 12 cm.', ab: 4, bc: 3, height: 12, slips: [atanD(12 / 4), atanD(12 / 3), atanD(5 / 12)], radians: Math.atan(12 / 5) });
   const cube = cuboidQuestion({ needle: 'ABCDEFGH is a cube with side 6 cm.', ab: 6, bc: 6, height: 6, slips: [45, atanD(Math.SQRT2)], radians: Math.atan(1 / Math.SQRT2) });
   assert.ok(Math.abs(cube - 35.2644) < 1e-3);
-  cuboidQuestion({ needle: 'A straight pole is placed in a rectangular box', ab: 4, bc: 3, height: 2.4, slips: [atanD(2.4 / 4), atanD(2.4 / 3)], radians: Math.atan(2.4 / 5) });
+  cuboidQuestion({ needle: 'A straight pole is placed in a rectangular box', ab: 4.8, bc: 2, height: 2.2, slips: [atanD(2.2 / 4.8), atanD(2.2 / 2)], radians: Math.atan(2.2 / 5.2) });
+  assert.ok(Math.abs(Math.hypot(4.8, 2) - 5.2) < 1e-9, 'the floor diagonal is 5.2 m');
 });
 
 test('cuboid height from the angle: CG = 12 tan 30, with its slips (including a radian-mode answer)', () => {
@@ -341,27 +352,28 @@ test('pyramid questions: angles with the base from 3D vectors, and every slip', 
   assert.deepEqual(answerTokens(question), [text(height, 1)]);
   assert.deepEqual([...slipTokens(question)].sort(), uniqueSorted([3 * tanD(55), Math.hypot(6, 6) * tanD(55), halfDiagonal / tanD(55)].map((v) => text(v, 1)).concat([text(halfDiagonal * Math.tan(55), 1), text(halfDiagonal * Math.tan(55), 0), (halfDiagonal * Math.tan(55)).toFixed(2)])));
   assert.ok(halfDiagonal * Math.tan(55) < 0, 'tan(55 radians) is negative, so radian mode gives a negative height');
-  // slant: VN to the midpoint of AB, base 12, height 8
-  p = pyramidPoints(12, 12, 8);
+  // slant: VN to the midpoint of AB, base 12, height 7
+  p = pyramidPoints(12, 12, 7);
   question = findQuestion('A pyramid VABCD has a square base of side 12 cm.');
   assert.deepEqual(answerTokens(question), [text(angleWithBase(minus(p.V, p.mid(p.A, p.B))), 1)]);
-  assert.deepEqual([...slipTokens(question)].sort(), uniqueSorted([atanD(8 / 12), atanD(8 / (Math.hypot(12, 12) / 2))].map((v) => text(v, 1)).concat(radianForms(Math.atan(8 / 6)))));
-  // the angle at the apex, base 10, height 12
-  p = pyramidPoints(10, 10, 12);
-  question = findQuestion('A pyramid VABCD has a square base of side 10 cm. The apex V is 12 cm vertically above the centre M of the base. Find the angle AVB');
+  assert.deepEqual([...slipTokens(question)].sort(), uniqueSorted([atanD(7 / 12), atanD(7 / (Math.hypot(12, 12) / 2))].map((v) => text(v, 1)).concat(radianForms(Math.atan(7 / 6)))));
+  // the angle at the apex, base 14, height 9
+  p = pyramidPoints(14, 14, 9);
+  question = findQuestion('A pyramid VABCD has a square base of side 14 cm. The apex V is 9 cm vertically above the centre M of the base. Find the angle AVB');
   const apex = angleBetween(minus(p.A, p.V), minus(p.B, p.V));
   assert.deepEqual(answerTokens(question), [text(apex, 1)]);
-  const halfApex = asinD(5 / norm(minus(p.V, p.A)));
+  const halfApex = asinD(7 / norm(minus(p.V, p.A)));
   assert.ok(Math.abs(2 * halfApex - apex) < 1e-9);
-  assert.deepEqual([...slipTokens(question)].sort(), uniqueSorted([text(halfApex, 1), text(angleBetween(minus(p.V, p.A), minus(p.B, p.A)), 1), text(asinD(5 / Math.hypot(5, 12)), 1), text(2 * asinD(5 / Math.hypot(5, 12)), 1), ...radianForms(apex * RAD)]));
-  // sloping edges of 13, base 10: the height is not given, so rebuild it from the edge length
-  const rebuiltHeight = Math.sqrt(13 ** 2 - Math.hypot(10, 10) ** 2 / 4);
-  p = pyramidPoints(10, 10, rebuiltHeight);
-  assert.ok(Math.abs(norm(minus(p.V, p.A)) - 13) < 1e-9);
-  question = findQuestion('A pyramid VABCD has a square base of side 10 cm. The apex V is vertically above the centre M of the base. Each sloping edge is 13 cm long.');
+  assert.ok(Math.abs(norm(minus(p.V, p.A)) ** 2 - 179) < 1e-9, 'VA squared is 98 + 81 = 179');
+  assert.deepEqual([...slipTokens(question)].sort(), uniqueSorted([text(halfApex, 1), text(angleBetween(minus(p.V, p.A), minus(p.B, p.A)), 1), text(asinD(7 / Math.hypot(7, 9)), 1), text(2 * asinD(7 / Math.hypot(7, 9)), 1), ...radianForms(apex * RAD)]));
+  // sloping edges of 17, base 16: the height is not given, so rebuild it from the edge length
+  const rebuiltHeight = Math.sqrt(17 ** 2 - Math.hypot(16, 16) ** 2 / 4);
+  p = pyramidPoints(16, 16, rebuiltHeight);
+  assert.ok(Math.abs(norm(minus(p.V, p.A)) - 17) < 1e-9);
+  question = findQuestion('A pyramid VABCD has a square base of side 16 cm. The apex V is vertically above the centre M of the base. Each sloping edge is 17 cm long.');
   assert.deepEqual(answerTokens(question), [text(angleWithBase(minus(p.V, p.A)), 1)]);
-  const am = Math.hypot(10, 10) / 2;
-  assert.deepEqual([...slipTokens(question)].sort(), uniqueSorted([acosD(5 / 13), asinD(am / 13), acosD(10 / 13)].map((v) => text(v, 1)).concat(radianForms(Math.acos(am / 13)))));
+  const am = Math.hypot(16, 16) / 2;
+  assert.deepEqual([...slipTokens(question)].sort(), uniqueSorted([acosD(8 / 17), asinD(am / 17), acosD(16 / 17)].map((v) => text(v, 1)).concat(radianForms(Math.acos(am / 17)))));
 });
 
 test('worked and faded 3D examples quote the right numbers', () => {
@@ -372,12 +384,13 @@ test('worked and faded 3D examples quote the right numbers', () => {
   assert.ok(html.includes(`${atanD(6 / 17).toFixed(2)}&hellip;&deg;, which is ${text(atanD(6 / 17), 1)}&deg;`));
   // worked pyramid, base 10, height 12
   assert.ok(html.includes(`x = ${atanD(12 / (Math.hypot(10, 10) / 2)).toFixed(2)}&hellip;&deg;, which is ${text(atanD(12 / (Math.hypot(10, 10) / 2)), 1)}&deg;`));
-  // faded pyramid 8 by 6 by 12: AC = 10, AM = 5
+  // faded pyramid 8 by 6 by 13: AC = 10, AM = 5
   assert.equal(Math.hypot(8, 6), 10);
-  assert.ok(html.includes(`${atanD(12 / 5).toFixed(2)}&hellip;&deg;, which is ${text(atanD(12 / 5), 1)}&deg;`));
-  // worked graph example: 180 - 25 = 155 and the cos 70 faded example
-  assert.equal(round(sinD(25), 3), 0.423);
-  assert.equal(round(sinD(155), 3), 0.423);
+  assert.ok(html.includes(`${atanD(13 / 5).toFixed(2)}&hellip;&deg;, which is ${atanD(13 / 5).toFixed(1)}&deg;`));
+  // worked graph example: 180 - 35 = 145 and the cos 70 faded example
+  assert.equal(round(sinD(35), 3), 0.574);
+  assert.equal(round(sinD(145), 3), 0.574);
+  assert.ok(html.includes('sin 35&deg; = 0.574 to 3 decimal places') && html.includes('So sin 145&deg; = 0.574 as well.'));
   assert.equal(round(cosD(70), 3), 0.342);
   assert.equal(round(cosD(290), 3), 0.342);
   // faded: cos x = 0.3
@@ -391,11 +404,12 @@ test('worked and faded 3D examples quote the right numbers', () => {
   assert.ok(Math.abs(sinD(30) - sinD(390)) < 1e-9);
 });
 
-test('every 3 decimal place slip is also caught when rounded to 2 decimal places', () => {
-  for (const [needle, slip] of [['sin 20&deg; = 0.342 to 3 decimal places', -sinD(160)], ['cos 50&deg; = 0.643 to 3 decimal places', -cosD(310)]]) {
-    const tokens = slipTokens(findQuestion(needle));
-    assert.ok(tokens.has(slip.toFixed(2)), `${needle}: ${slip.toFixed(2)}`);
-    assert.ok(tokens.has(text(slip, 3)));
+test('the symmetry questions ask for an angle, so the value they give is never the key', () => {
+  for (const needle of ['sin 20&deg; = 0.342 to 3 decimal places', 'cos 50&deg; = 0.643 to 3 decimal places']) {
+    const question = findQuestion(needle);
+    const given = /= (0\.\d+) to 3 decimal places/.exec(question.markup)[1];
+    assert.ok(!answerTokens(question).includes(given), `${needle}: the key is not the value given`);
+    assert.ok(answerTokens(question).every((token) => /^\d+$/.test(token) && Number(token) > 90 && Number(token) < 360), `${needle}: the key is an angle`);
   }
 });
 
