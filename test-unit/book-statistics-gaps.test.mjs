@@ -467,10 +467,24 @@ test('the back-to-back diagram: the girls and boys are read from their own sides
 
 test('stem-and-leaf worked and faded examples agree with their diagrams', () => {
   const single = blockWith(averagesBlocks, 'Find the median, the range and the mode').text;
+  const stemSection = averagesRegion.slice(averagesRegion.indexOf('<h2>10. Stem'), averagesRegion.indexOf('Worked example: one diagram'));
+  const lesson = readStemLeaf(/<div class="qtable"[\s\S]*?<\/table><\/div>/.exec(stemSection)[0]);
+  assert.ok(single.includes(`${lesson.length} values`) && single.includes(`(${lesson.length} + 1) / 2 = ${(lesson.length + 1) / 2}`));
+  assert.ok(single.includes(`${Math.max(...lesson)} - ${Math.min(...lesson)} = ${Math.max(...lesson) - Math.min(...lesson)}`));
+  assert.ok(single.includes(`value, which is ${median(lesson)}`), 'the middle value');
+  assert.deepEqual(mostOften(lesson), [Number(/The mode is (\d+)/.exec(single)[1])]);
+  // the questions use their own diagram, so no worked answer is one of theirs
   const puzzle = readStemLeaf(av('How many pupils took part').tableHtml);
-  assert.ok(single.includes(`${puzzle.length} values`) && single.includes(`(${puzzle.length} + 1) / 2 = ${(puzzle.length + 1) / 2}`));
-  assert.ok(single.includes(`${Math.max(...puzzle)} - ${Math.min(...puzzle)} = ${Math.max(...puzzle) - Math.min(...puzzle)}`));
-  assert.ok(single.includes(`is ${median(puzzle)}`), 'the 8th value');
+  assert.notDeepEqual(lesson, puzzle, 'the questions do not reuse the worked example diagram');
+  const workedAnswers = [lesson.length, median(lesson), Math.max(...lesson) - Math.min(...lesson), mostOften(lesson)[0]];
+  const puzzleAnswers = [puzzle.length, median(puzzle), Math.max(...puzzle) - Math.min(...puzzle), mostOften(puzzle)[0]];
+  puzzleAnswers.forEach((answer) => assert.ok(!workedAnswers.includes(answer), `the question answer ${answer} is not a worked answer`));
+  for (const text of ['How many pupils took part', 'Find the median time', 'Find the range of the times', 'Find the mode of the times', 'took more than 30 minutes']) {
+    const question = av(text);
+    assert.ok(!/taken by \d+ pupils/.test(question.tableHtml), 'the caption does not print the count');
+    const key = /Key: (\d) \| (\d) means (\d+) minutes/.exec(question.html)?.slice(1).map(Number);
+    if (key) assert.ok(!puzzleAnswers.includes(key[2]), 'the key line does not print an answer');
+  }
 
   // the back-to-back worked example sits just above its block
   const workedIntro = averagesRegion.slice(averagesRegion.indexOf('Growth of seedlings in two groups'), averagesRegion.indexOf('Compare the two groups'));
@@ -550,10 +564,10 @@ test('sampling: the estimates scale the sample fraction up to the population, an
 
   assertKeysAndSlips(estimate, [(haveFeature / sampleSize) * populationSize], [haveFeature, haveFeature * populationSize, populationSize / sampleSize]);
 
-  const chance = av('chosen at random for a survey');
-  const [, pupils, chosen] = /school has (\d+) pupils\. (\d+) are chosen/.exec(chance.text).map(Number);
-  assertKeysAndSlips(chance, [simplest(chosen, pupils)], [`${chosen}/${pupils}`, `1/${chosen}`]);
-  assert.equal(chance.mode, 'exact');
+  const standsFor = av('chosen at random for a survey');
+  const [, pupils, chosen] = /school has (\d+) pupils\. (\d+) are chosen/.exec(standsFor.text).map(Number);
+  assertKeysAndSlips(standsFor, [pupils / chosen], [pupils - chosen, pupils * chosen]);
+  assert.ok(!/probability/i.test(standsFor.text), 'the sampling set asks only what its section teaches');
 
   const worked = blockWith(averagesBlocks, 'In a random sample of 50 pupils from a school of 900').text;
   assert.ok(worked.includes(`18 / 50 = ${18 / 50}`) && worked.includes(`${18 / 50} * 900 = ${(18 / 50) * 900}`));
@@ -847,12 +861,12 @@ test('flip it (statistics): the forwards and backwards polygons are the points o
 });
 
 test('flip it (statistics): the worked and faded midpoints give the class width and the class ends', () => {
-  const worked = blockWith(averagesBlocks, 'at x = 10, 30 and 50').text;
+  const worked = blockWith(averagesBlocks, 'above 10, 30 and 50 on the horizontal axis').text;
   const midpointsOf = [10, 30, 50];
   const width = midpointsOf[1] - midpointsOf[0];
   assert.ok(worked.includes(`${width} apart, so each class is ${width} wide`) && worked.includes(`runs from 0 to ${midpointsOf[0] * 2}`));
-  assert.ok(worked.includes(`0 < x \u2264 ${width}, ${width} < x \u2264 ${2 * width} and ${2 * width} < x \u2264 ${3 * width}`));
-  const faded = blockWith(averagesBlocks, 'at x = 15, 45 and 75');
+  assert.ok(worked.includes(`0 < s \u2264 ${width}, ${width} < s \u2264 ${2 * width} and ${2 * width} < s \u2264 ${3 * width}`));
+  const faded = blockWith(averagesBlocks, 'above 15, 45 and 75 on the horizontal axis');
   const fadedMidpoints = [15, 45, 75];
   const fadedWidth = fadedMidpoints[1] - fadedMidpoints[0];
   assert.deepEqual(faded.blanks, [fadedWidth, fadedWidth, fadedWidth, 2 * fadedWidth, 3 * fadedWidth].map(String));
@@ -860,7 +874,7 @@ test('flip it (statistics): the worked and faded midpoints give the class width 
 });
 
 test('flip it (statistics): the reverse questions are each recomputed', () => {
-  const polygon = av('at x = 25, 75 and 125');
+  const polygon = av('above 25, 75 and 125 on the horizontal axis');
   const midpoints = [25, 75, 125];
   const width = midpoints[1] - midpoints[0];
   assertKeysAndSlips(polygon, [width], [midpoints[0], 2 * width]);
