@@ -1169,6 +1169,7 @@ function foldReferenceNotesOnPhone(main) {
     const holdsSkipLink = note === note.parentElement.firstElementChild && note.parentElement.querySelector('a[href^="#"]') !== null;
     if (!isAfterPlan || !isBeforeWarmUp || holdsSkipLink) continue;
     if (title?.tagName !== 'B' || note.firstChild !== title) continue;
+    if (note.querySelector('a.term')) continue; // glossary links stay out of folds (test/mech-book.spec.ts)
     const wrapper = el('div', { class: 'note-fold' });
     note.replaceWith(wrapper);
     wrapper.append(note);
