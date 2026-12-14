@@ -87,8 +87,8 @@ const fourth = polynomial(1 / 4, 1, 1, 3);
 const plusThree = { f: (x) => (x < 1 || x > 3 ? 0 : (x + 3) / 10), from: 1, to: 3 };
 const quintic = polynomial(5 / 243, 4, 0, 3);
 const coating = { f: (x) => (x < 0 || x > 3 ? 0 : (2 / 15) * (x + 1)), from: 0, to: 3 };
-const falling4 = { f: (x) => (x < 0 || x > 4 ? 0 : (5 - x) / 12), from: 0, to: 4 };
-const rising25 = polynomial(2 / 25, 1, 0, 5);
+const fallingTo16 = { f: (x) => (x < 0 || x > 16 ? 0 : (16 - x) / 128), from: 0, to: 16 };
+const cubic512 = polynomial(3 / 512, 2, 0, 8);
 const call = { f: (x) => (x < 0 || x > 4 ? 0 : (3 * x * (4 - x)) / 32), from: 0, to: 4 };
 const skew = { f: skewDensity, from: 0, to: 6, joins: [1] };
 const triangle = { f: (x) => (x < 0 || x > 6 ? 0 : x <= 3 ? x / 9 : (6 - x) / 9), from: 0, to: 6, joins: [3] };
@@ -103,7 +103,7 @@ const x8 = polynomial(1 / 8, 1, 0, 4);
 const folded = { f: (x) => (x < 0 || x > 2 ? 0 : (3 * x * (2 - x)) / 4), from: 0, to: 2 };
 const risingRival = polynomial(3 / 8, 2, 0, 2);
 const fallingRival = { f: (x) => (x < 0 || x > 2 ? 0 : (3 * (2 - x) ** 2) / 8), from: 0, to: 2 };
-const ALL = { folded, risingRival, fallingRival, quad125, eighteenth, tenth, seventyTwo, balance, cubic8, linear4, quad64, quartic81, sixth, falling25, ninth, eighthLinear, eighthFalling, fourth, plusThree, quintic, coating, falling4, rising25, call, skew, triangle, stepsQuarter, stepsFaded, stepsCheck, stepsDee, waiting, x8 };
+const ALL = { folded, risingRival, fallingRival, quad125, eighteenth, tenth, seventyTwo, balance, cubic8, linear4, quad64, quartic81, sixth, falling25, ninth, eighthLinear, eighthFalling, fourth, plusThree, quintic, coating, fallingTo16, cubic512, call, skew, triangle, stepsQuarter, stepsFaded, stepsCheck, stepsDee, waiting, x8 };
 
 // the discrete variable of the warm-up
 const DISCRETE = [[1, 0.2], [2, 0.5], [3, 0.3]];
@@ -139,11 +139,11 @@ const CASES = [
   { q: 'f(x)=0.3} for', keys: [exact(describe(stepsCheck).mean), '11/5'], wrongs: [exact(integral((x) => 0.3 * x, 0, 2) + integral((x) => 0.1 * x, 0, 6)), '12/5'] },
   { q: 'frac(3x(4-x), 32)', keys: [exact(describe(call).variance), '4/5'], wrongs: [exact(describe(call).meanOfSquare), '24/5'] },
   // lesson 6
-  { q: '[Edexcel] {m:X} has density', keys: [sf(describe(falling4).mean, 3)], wrongs: [exact((falling4.from + falling4.to) / 2)], figures: 3, value: describe(falling4).mean },
-  { q: 'For the density in the last question', keys: [sf(solveArea(falling4, 0.5), 3)], wrongs: roundedWrongForms(5 + Math.sqrt(13)), figures: 3, value: solveArea(falling4, 0.5) },
+  { q: '[Edexcel] {m:X} has density', keys: [sf(describe(fallingTo16).mean, 3)], wrongs: [exact((fallingTo16.from + fallingTo16.to) / 2)], figures: 3, value: describe(fallingTo16).mean },
+  { q: 'For the density in the last question', keys: [sf(solveArea(fallingTo16, 0.5), 3)], wrongs: roundedWrongForms(16 + Math.sqrt(128)), figures: 3, value: solveArea(fallingTo16, 0.5) },
   // flip it
   { q: '{m:E(X)=3.6}', keys: [exact(3.6 * 5 / 4), '9/2'], wrongs: [exact(3.6 * 4 / 5), '72/25'] },
-  { q: 'Find {m:b}, as an exact value', keys: [exact(3 / 32), '3/32'], wrongs: [exact(1 / 16), '1/16'] },
+  { q: 'Find {m:v}, as an exact value', keys: [exact(3 / 32), '3/32'], wrongs: [exact(1 / 16), '1/16'] },
   { q: '{m:E(X)=7.5}. Find {m:k}', keys: [exact(7.5 * 6 / 5)], wrongs: [exact(7.5 * 5 / 6), '25/4'] },
   // mixed review
   { q: 'frac(x+3, 10)} for {m:x} from 1 to 3. Find {m:E(X)}', keys: [sf(describe(plusThree).mean, 3)], wrongs: [exact((plusThree.from + plusThree.to) / 2)], figures: 3, value: describe(plusThree).mean },
@@ -156,8 +156,8 @@ const CASES = [
   { q: 'Find the mean waiting time', keys: [exact(describe(waiting).mean), '31/10'], wrongs: [exact((waiting.from + waiting.to) / 2), '7/2'] },
   { q: 'waits longer than the mean', keys: [exact(integral(waiting.f, describe(waiting).mean, 7, [2])), '117/250'], wrongs: [exact(integral(waiting.f, 0, describe(waiting).mean, [2])), '133/250'] },
   { q: 'Find the variance of {m:X}, to 3 significant figures', keys: [sf(describe(waiting).variance, 3)], wrongs: roundedWrongForms(describe(waiting).meanOfSquare), figures: 3, value: describe(waiting).variance },
-  { q: '[2 marks] [Edexcel] Find {m:E(X)}', keys: [sf(describe(rising25).mean, 3)], wrongs: [exact((rising25.from + rising25.to) / 2)], figures: 3, value: describe(rising25).mean },
-  { q: '[2 marks] [Edexcel] Find the median of {m:X}', keys: [sf(solveArea(rising25, 0.5), 3)], wrongs: [exact(25 / 2), '25/2'], figures: 3, value: solveArea(rising25, 0.5) },
+  { q: '[2 marks] [Edexcel] Find {m:E(X)}', keys: [exact(describe(cubic512).mean)], wrongs: [exact((cubic512.from + cubic512.to) / 2)] },
+  { q: '[2 marks] [Edexcel] Find the median of {m:X}', keys: [sf(solveArea(cubic512, 0.5), 3)], wrongs: [exact(0.5 * 512)], figures: 3, value: solveArea(cubic512, 0.5) },
 ];
 
 const questionsFor = (testCase) => typed.filter((q) => q.text.includes(testCase.q));
@@ -264,15 +264,15 @@ test('the skewed densities: the order of the mode, median and mean gives the ske
   assert.ok(Math.abs(risingMedian - (-1 + Math.sqrt(5))) < 1e-9);
   assert.ok(describe(linear4).mean < risingMedian && risingMedian < 2, 'negative skew: mean < median < mode');
   assert.equal(risingMedian.toFixed(3), '1.236');
-  // (5 - x)/12: the density falls all the way (mode 0); the median is 5 - sqrt(13), the mean is 14/9
-  const fallingMedian = solveArea(falling4, 0.5);
-  assert.ok(Math.abs(fallingMedian - (5 - Math.sqrt(13))) < 1e-9 && Math.abs(describe(falling4).mean - 14 / 9) < 1e-9);
-  assert.ok(0 < fallingMedian && fallingMedian < describe(falling4).mean, 'positive skew: mode < median < mean');
-  assert.equal(fallingMedian.toFixed(2), '1.39');
-  assert.equal(describe(falling4).mean.toFixed(2), '1.56');
-  // 2x/25: the density rises all the way (mode 5): negative skew
-  assert.ok(describe(rising25).mean < solveArea(rising25, 0.5) && solveArea(rising25, 0.5) < 5);
-  assert.ok(Math.abs(solveArea(rising25, 0.5) - 5 / Math.SQRT2) < 1e-9);
+  // (16 - x)/128: the density falls all the way (mode 0); the median is 16 - sqrt(128), the mean is 16/3
+  const fallingMedian = solveArea(fallingTo16, 0.5);
+  assert.ok(Math.abs(fallingMedian - (16 - Math.sqrt(128))) < 1e-9 && Math.abs(describe(fallingTo16).mean - 16 / 3) < 1e-9);
+  assert.ok(0 < fallingMedian && fallingMedian < describe(fallingTo16).mean, 'positive skew: mode < median < mean');
+  assert.equal(fallingMedian.toFixed(2), '4.69');
+  assert.equal(describe(fallingTo16).mean.toFixed(2), '5.33');
+  // 3x^2/512: the density rises all the way (mode 8): negative skew
+  assert.ok(describe(cubic512).mean < solveArea(cubic512, 0.5) && solveArea(cubic512, 0.5) < 8);
+  assert.ok(Math.abs(solveArea(cubic512, 0.5) - 8 / Math.cbrt(2)) < 1e-9);
   // the faded example and the multiple-choice orders
   assert.ok(6.4 > 5.9 && 5.9 > 5.1 && 3.1 < 3.4 && 3.4 < 3.9);
   // the figures
@@ -289,7 +289,7 @@ test('the skewed densities: the order of the mode, median and mean gives the ske
 });
 
 test('the flip-it examples: the unknowns found are the ones that give the stated mean', () => {
-  // a + bx on 0..2: a = 0.2, b = 0.3, area 1, mean 1.2
+  // u + vx on 0..2: u = 0.2, v = 0.3, area 1, mean 1.2
   const linear = { f: (x) => (x < 0 || x > 2 ? 0 : 0.2 + 0.3 * x), from: 0, to: 2 };
   assert.ok(Math.abs(describe(linear).area - 1) < 1e-9 && Math.abs(describe(linear).mean - 1.2) < 1e-9);
   // 3x^2/k^3 on 0..k has mean 3k/4: k = 8 gives 6, and k = 3.6 gives 2.7
@@ -302,7 +302,7 @@ test('the flip-it examples: the unknowns found are the ones that give the stated
     const density = polynomial(2 / k ** 2, 1, 0, k);
     assert.ok(Math.abs(describe(density).area - 1) < 1e-9 && Math.abs(describe(density).mean - mean) < 1e-9, `k = ${k}`);
   }
-  // a + bx on 0..4 with mean 2.5: b = 3/32 and a = 1/16
+  // u + vx on 0..4 with mean 2.5: v = 3/32 and u = 1/16
   const second = { f: (x) => (x < 0 || x > 4 ? 0 : 1 / 16 + (3 / 32) * x), from: 0, to: 4 };
   assert.ok(Math.abs(describe(second).area - 1) < 1e-9 && Math.abs(describe(second).mean - 2.5) < 1e-9);
 });
@@ -395,7 +395,8 @@ test('the university paragraph is 40 to 80 words, hedged, names no institution a
 
 test('the page links back to its prerequisites and to the topic before it, and the sheet\'s forward topics are unlocked by it', () => {
   for (const back of ['continuous-random-variables', 'cumulative-distribution-functions', 'expectation-variance']) assert.match(page, new RegExp(`<a href="${back}\\.html">`), back);
-  assert.deepEqual(Object.keys(TOPIC_EXTRAS.facts.buildsOn), ['continuous-random-variables', 'expectation-variance']);
+  assert.deepEqual(Object.keys(TOPIC_EXTRAS.facts.buildsOn), ['continuous-random-variables', 'cumulative-distribution-functions', 'expectation-variance']);
+  assert.match(readFileSync(join(import.meta.dirname, '..', 'src', 'book', 'fstats', 'topics.mjs'), 'utf8'), /t\('continuous-mean-variance'[^\n]*\['continuous-random-variables', 'cumulative-distribution-functions', 'expectation-variance'\]/);
   const topicsSource = readFileSync(join(import.meta.dirname, '..', 'src', 'book', 'fstats', 'topics.mjs'), 'utf8');
   for (const forward of ['continuous-uniform', 'exponential-distribution']) {
     assert.match(topicsSource, new RegExp(`t\\('${forward}'[^\\n]*'continuous-mean-variance'`), `${forward} needs this topic`);
@@ -450,14 +451,36 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `0.05(36-4)=${exact(integral((x) => 0.1 * x, 2, 6))}`.replace('1.6', '1.6'), `frac(3, 32)*51.2=${exact(describe(call).meanOfSquare)}}`,
     // lesson 6
     `{m:m=6-sqrt(15)=${dp(SKEW_MEDIAN, 3)}}`, `{m:E(X)=frac(21, 9)=frac(7, 3)=${dp(SKEW_MEAN, 3)}}`, `frac(20, 9)}`, `{m:m=-1+sqrt(5)=${dp(solveArea(linear4, 0.5), 3)}}`, `{m:frac(7, 6)=${dp(describe(linear4).mean, 3)}}`,
-    `frac(14, 9)=${dp(describe(falling4).mean, 4)}}`, `which is 1.3944 or 8.6056`, `{m:m=5+-sqrt(13)}`,
+    `frac(16, 3)=${dp(describe(fallingTo16).mean, 4)}}`, `which is ${dp(solveArea(fallingTo16, 0.5), 4)} or ${dp(16 + Math.sqrt(128), 4)}`, `{m:m=16+-sqrt(128)}`, `{m:m^2-32m+128=0}`,
     // flip it
-    `2a+2b=1}`, `{m:b=0.3}`, `{m:a=0.2}`, `frac(3k, 4)=6} gives {m:k=frac(24, 3)=8}`, `{m:k=frac(3.6*5, 4)=${exact(3.6 * 5 / 4)}}`, `b=frac(3, 32)=${exact(3 / 32)}`, `k=frac(7.5*6, 5)=${exact(7.5 * 6 / 5)}}`,
+    `2u+2v=1}`, `{m:v=0.3}`, `{m:u=0.2}`, `frac(3k, 4)=6} gives {m:k=frac(24, 3)=8}`, `{m:k=frac(3.6*5, 4)=${exact(3.6 * 5 / 4)}}`, `v=frac(3, 32)=${exact(3 / 32)}`, `k=frac(7.5*6, 5)=${exact(7.5 * 6 / 5)}}`,
     // mixed review and exam
     `frac(31, 15)=${dp(describe(plusThree).mean, 4)}}`, `frac(5, 28)=${dp(describe(quintic).variance, 5)}}`, `{m:E(12X-5)=12*5.3-5=63.6-5=${exact(12 * 5.3 - 5)}}`,
     `7.5k}. This is 1, so {m:k=frac(1, 7.5)=frac(2, 15)}`, `frac(2, 15)*13.5=${exact(describe(coating).mean)}}`, `frac(2, 15)*29.25=${exact(describe(coating).meanOfSquare)}}`, `{m:Var(X)=3.9-1.8^2=${exact(describe(coating).variance)}}`,
     `{m:E(X)=0.4+2.7=${exact(describe(waiting).mean)}}`, `{m:P(X>3.1)=0.12*(7-3.1)=${exact(integral(waiting.f, 3.1, 7))}}`, `{m:E(X^2)=${dp(describe(waiting).meanOfSquare, 4)}}`, `{m:Var(X)=${dp(describe(waiting).meanOfSquare, 4)}-3.1^2=${dp(describe(waiting).variance, 4)}}`,
-    `frac(10, 3)=${dp(describe(rising25).mean, 4)}}`, `{m:m^2=12.5} and {m:m=${dp(solveArea(rising25, 0.5), 4)}}`, `mean 3.33 is less than the median 3.54, which is less than the mode 5`,
+    `[frac(3x^4, 2048)]_0^8=${exact(describe(cubic512).mean)}}`, `{m:m^3=256} and {m:m=${dp(solveArea(cubic512, 0.5), 4)}}`, `mean 6 is less than the median 6.35, which is less than the mode 8`,
   ];
   assert.deepEqual(printed.filter((text) => !page.includes(text)), [], 'the page should print each of these');
+});
+
+test('no ladder prints an antiderivative or an evaluated integral: it says what to integrate and between which limits', () => {
+  const ladders = [...page.matchAll(/<ol class="ladder">([\s\S]*?)<\/ol>/g)].map((m) => m[1]);
+  assert.ok(ladders.length > 30);
+  for (const ladder of ladders) assert.doesNotMatch(ladder, /antiderivative (of|is)|\]_/, ladder.slice(0, 80));
+});
+
+test('a and b are only the coding multiplier and constant; limits, joins, the line of symmetry and the density constants have their own letters', () => {
+  assert.doesNotMatch(page, /int\(a, [bc]\)|int\(c, b\)/, 'the limits are p and q, the join is j');
+  assert.doesNotMatch(page, /x=c\}|E\(X\)=c\}/, 'the line of symmetry is x = s');
+  assert.doesNotMatch(page, /f\(x\)=a\+bx/, 'the density constants are u and v');
+  assert.doesNotMatch(page, /\{m:E\(C\)|\{m:C=/, 'the cost is T, not C');
+  assert.match(page, /\{m:f\(x\)=u\+vx\}/);
+  assert.doesNotMatch(page, /shifts the spread nowhere/);
+  assert.match(page, /does not change the spread/);
+  // the lesson 6 ladder: the second integral of the (6 - x)/... faded question runs from 0 to the end of the interval
+  const reciprocal = page.slice(page.indexOf('f(x)=frac(x^2, 72)'));
+  assert.match(reciprocal.slice(0, reciprocal.indexOf('</ol>')), /Integrate from 0 to 6\./);
+  // the skew question no longer prints the keys of the two questions before it
+  const skew = questions.find((q) => q.text.includes('the mode is 0. Use your mean and median'));
+  assert.ok(skew && !/4\.69|5\.33/.test(skew.text));
 });

@@ -27,7 +27,7 @@
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">Work out {m:int(1, 3) 2x dx}. Type the number only.</p>
-      <ol class="ladder"><li>An antiderivative of {m:2x} is {m:x^2}.</li><li>Work it out at the upper limit, then take away its value at the bottom limit.</li></ol>
+      <ol class="ladder"><li>Add 1 to the power and divide by the new power.</li><li>Work it out at the upper limit, then take away its value at the lower limit.</li></ol>
       <ul class="wrong">
         <li data-if="9">That is {m:x^2} at the upper limit only. Take away its value at {m:x=1} as well.</li>
       </ul>
@@ -199,7 +199,7 @@
     <h2>Check your knowledge: probability is area</h2>
     <div class="q" data-answers="0.25" data-mode="value">
       <p class="qtext">{m:X} has density {m:f(x)=frac(x, 18)} for {m:x} from 0 to 6. Find {m:P(X<3)}. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>Integrate the density from 0 to 3.</li><li>An antiderivative of {m:frac(x, 18)} is {m:frac(x^2, 36)}.</li></ol>
+      <ol class="ladder"><li>Integrate the density from 0 to 3.</li><li>Add 1 to the power and divide by the new power, keeping the 18 in the denominator.</li></ol>
       <ul class="wrong">
         <li data-if="0.5">That is half the interval, but the density is not flat: it is higher above 3. Integrate it.</li>
         <li data-if="0.167;0.17;0.1667;1/6">That is the height {m:f(3)}, not an area. Integrate the density from 0 to 3.</li>
@@ -208,7 +208,7 @@
     </div>
     <div class="q" data-answers="0.34375;11/32" data-mode="value">
       <p class="qtext">{m:X} has density {m:f(x)=0.75(1-x^2)} for {m:x} from {m:-1} to 1. Find {m:P(0<X<0.5)}. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>An antiderivative of {m:1-x^2} is {m:x-frac(x^3, 3)}.</li><li>Work it out at 0.5 and at 0, then multiply the difference by 0.75.</li></ol>
+      <ol class="ladder"><li>Integrate {m:1-x^2} term by term: add 1 to the power and divide by the new power.</li><li>Work it out at 0.5 and at 0, then multiply the difference by 0.75.</li></ol>
       <ul class="wrong">
         <li data-if="0.458;0.46;0.4583;11/24">That leaves out the 0.75 in front. Multiply the integral by 0.75.</li>
       </ul>
@@ -234,7 +234,7 @@
     </div>
     <div class="q" data-answers="0.3125;5/16" data-mode="value">
       <p class="qtext">{m:X} has density {m:f(x)=0.5-0.125x} for {m:x} from 0 to 4. Find {m:P(1<X<2)}. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>An antiderivative of {m:0.5-0.125x} is {m:0.5x-0.0625x^2}.</li><li>Work it out at 2, then take away its value at 1.</li></ol>
+      <ol class="ladder"><li>Integrate the density from 1 to 2, term by term: add 1 to the power and divide by the new power.</li><li>Work it out at 2, then take away its value at 1.</li></ol>
       <ul class="wrong">
         <li data-if="0.75">That is the antiderivative at 2 only. Take away its value at 1 as well.</li>
       </ul>
@@ -266,7 +266,7 @@
       <h3>Worked example: an area of 1 is not enough</h3>
       <p>{m:f(x)=k(x-2)} for {m:x} from 0 to 5. Can {m:k} be chosen to make {m:f} a density?</p>
       <ol class="steps"><li>An antiderivative of {m:x-2} is {m:frac(x^2, 2)-2x}. At 5 it is {m:12.5-10=2.5}, and at 0 it is 0.</li><li>{m:2.5k=1} gives {m:k=0.4}.</li><li>But then {m:f(1)=0.4*(1-2)=-0.4}, which is negative.</li></ol>
-      <p>With {m:k=0.4} the area is 1 but the second rule fails, and no other {m:k} gives an area of 1. So no value of {m:k} makes it a density.</p>
+      <p>With {m:k=0.4} the area is 1 but the first rule fails, and no other {m:k} gives an area of 1. So no value of {m:k} makes it a density.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -382,14 +382,14 @@
       <div class="solution"><p>From 1 to 2: {m:0.3*1=0.3}. From 2 to 4: {m:0.1*2=0.2}. So {m:P(1<X<4)=0.3+0.2=0.5}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A density is {m:f(x)=g(x)} for {m:x} from 0 to 5 and {m:f(x)=h(x)} for {m:x} from 5 to 8. Which gives {m:P(4<X<7)}?</p>
+      <p class="qtext">A density is {m:f(x)=u(x)} for {m:x} from 0 to 5 and {m:f(x)=v(x)} for {m:x} from 5 to 8. Which gives {m:P(4<X<7)}?</p>
       <ul class="options">
-        <li data-correct>{m:int(4, 5) g(x) dx+int(5, 7) h(x) dx}</li>
-        <li data-why="From 5 to 7 the density is h, not g.">{m:int(4, 7) g(x) dx}</li>
-        <li data-why="From 4 to 5 the density is g, not h.">{m:int(4, 7) h(x) dx}</li>
+        <li data-correct>{m:int(4, 5) u(x) dx+int(5, 7) v(x) dx}</li>
+        <li data-why="From 5 to 7 the density is v, not u.">{m:int(4, 7) u(x) dx}</li>
+        <li data-why="From 4 to 5 the density is u, not v.">{m:int(4, 7) v(x) dx}</li>
       </ul>
       <ol class="ladder"><li>Where is the join?</li><li>Which formula is the density on each side of it?</li></ol>
-      <div class="solution"><p>The interval from 4 to 7 crosses the join at 5, so split it: {m:g} from 4 to 5 and {m:h} from 5 to 7.</p></div>
+      <div class="solution"><p>The interval from 4 to 7 crosses the join at 5, so split it: {m:u} from 4 to 5 and {m:v} from 5 to 7.</p></div>
     </div>
   </div>
 </section>
@@ -522,7 +522,7 @@
     </div>
     <div class="q" data-answers="7.78" data-mode="value">
       <p class="qtext">{m:X} has density {m:f(x)=frac(2x, 121)} for {m:x} from 0 to 11. Find {m:a} with {m:P(X<a)=0.5}, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>{m:P(X<a)=frac(a^2, 121)}.</li><li>Set it equal to 0.5 and solve.</li></ol>
+      <ol class="ladder"><li>Integrate the density from 0 to {m:a}.</li><li>Set the result equal to 0.5 and solve.</li></ol>
       <ul class="wrong">
         <li data-if="5.5">That is the middle of the interval, but the density is higher on the right. Solve {m:frac(a^2, 121)=0.5}.</li>
       </ul>
@@ -592,7 +592,7 @@
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="0.05;1/20" data-mode="value">
       <p class="qtext">{m:f(x)=k(2x+1)} for {m:x} from 0 to 4, is a probability density function. Find {m:k}. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>An antiderivative of {m:2x+1} is {m:x^2+x}.</li><li>Set {m:k} times the area equal to 1.</li></ol>
+      <ol class="ladder"><li>Integrate {m:2x+1} from 0 to 4, term by term: add 1 to the power and divide by the new power.</li><li>Set {m:k} times the area equal to 1.</li></ol>
       <ul class="wrong">
         <li data-if="0.0625;1/16">That leaves out the area from the 1: integrate it to {m:x}.</li>
       </ul>
@@ -600,7 +600,7 @@
     </div>
     <div class="q" data-answers="0.65625;21/32" data-mode="value">
       <p class="qtext">{m:X} has density {m:f(x)=frac(x+2, 16)} for {m:x} from 0 to 4. Find {m:P(X<3)}. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>An antiderivative of {m:x+2} is {m:frac(x^2, 2)+2x}.</li><li>Work it out from 0 to 3, then divide by 16.</li></ol>
+      <ol class="ladder"><li>Integrate {m:x+2} from 0 to 3, term by term: add 1 to the power and divide by the new power.</li><li>Then divide by 16.</li></ol>
       <ul class="wrong">
         <li data-if="0.3125;5/16">That is the height {m:f(3)}, not an area. Integrate from 0 to 3.</li>
       </ul>
@@ -630,46 +630,46 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
     <h3>Question 1 (9 marks)</h3>
-    <p>The time, {m:X} hours, that a phone battery lasts on one charge has density {m:f(x)=k(x-1)(5-x)} for {m:x} from 1 to 5.</p>
+    <p>The time, {m:X} hours, that a phone battery lasts on one charge has density {m:f(x)=k(x-1)(7-x)} for {m:x} from 1 to 7.</p>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:k=frac(3, 32)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Multiply out {m:(x-1)(5-x)}.</li><li>Integrate from 1 to 5 and set {m:k} times the area equal to 1.</li></ol>
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:k=frac(1, 36)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply out {m:(x-1)(7-x)}.</li><li>Integrate from 1 to 7 and set {m:k} times the area equal to 1.</li></ol>
       <div class="solution">
-        <p>{m:(x-1)(5-x)=-x^2+6x-5}. An antiderivative is {m:-frac(x^3, 3)+3x^2-5x}. At 5 it is {m:frac(25, 3)}, and at 1 it is {m:-frac(7, 3)}, so the area is {m:frac(32, 3)k=1}, giving {m:k=frac(3, 32)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for multiplying out and integrating {m:-x^2+6x-5}</li><li><b>M1</b> for using the limits 1 and 5 and setting {m:frac(32, 3)k} equal to 1</li><li><b>A1</b> for {m:k=frac(3, 32)} shown with no errors</li></ul>
+        <p>{m:(x-1)(7-x)=-x^2+8x-7}. An antiderivative is {m:-frac(x^3, 3)+4x^2-7x}. At 7 it is {m:frac(98, 3)}, and at 1 it is {m:-frac(10, 3)}, so the area is {m:36k=1}, giving {m:k=frac(1, 36)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for multiplying out and integrating {m:-x^2+8x-7}</li><li><b>M1</b> for using the limits 1 and 7 and setting {m:36k} equal to 1</li><li><b>A1</b> for {m:k=frac(1, 36)} shown with no errors</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="3" data-mode="value" data-marks="1">
+    <div class="q" data-answers="4" data-mode="value" data-marks="1">
       <p class="qtext"><b>(b)</b> [1 mark] [AQA, Edexcel, MEI] Write down the mode of {m:X}. Type the answer, then open the mark scheme.</p>
-      <ol class="ladder"><li>Where is the hump the same on both sides?</li><li>The two zeros of the density are 1 and 5.</li></ol>
+      <ol class="ladder"><li>Where is the hump the same on both sides?</li><li>The two zeros of the density are 1 and 7.</li></ol>
       <ul class="wrong">
-        <li data-if="5">At {m:x=5} the density is 0, its lowest value.</li>
+        <li data-if="7">At {m:x=7} the density is 0, its lowest value.</li>
       </ul>
       <div class="solution">
-        <p>The density is a hump that is the same on both sides of the middle of 1 and 5, so the mode is 3.</p>
-        <ul class="markscheme"><li><b>B1</b> for 3</li></ul>
+        <p>The density is a hump that is the same on both sides of the middle of 1 and 7, so the mode is 4.</p>
+        <ul class="markscheme"><li><b>B1</b> for 4</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.15625;5/32" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that the battery lasts more than 4 hours. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Integrate the density from 4 to 5.</li><li>Use the antiderivative from (a).</li></ol>
+    <div class="q" data-answers="0.0741;2/27" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that the battery lasts more than 6 hours. Give the answer as a fraction or to 4 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Integrate the density from 6 to 7.</li><li>Use the antiderivative from (a).</li></ol>
       <ul class="wrong">
-        <li data-if="1.67;1.667;5/3">That is the integral without the constant {m:frac(3, 32)}. Multiply by it.</li>
+        <li data-if="2.67;2.667;8/3">That is the integral without the constant {m:frac(1, 36)}. Multiply by it.</li>
       </ul>
       <div class="solution">
-        <p>The antiderivative is {m:frac(25, 3)} at 5 and {m:frac(20, 3)} at 4, a difference of {m:frac(5, 3)}. So {m:P(X>4)=frac(3, 32)*frac(5, 3)=frac(5, 32)=0.15625}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:frac(3, 32)} times the integral from 4 to 5</li><li><b>M1</b> for the antiderivative evaluated as {m:frac(5, 3)}</li><li><b>A1</b> for {m:frac(5, 32)}, or 0.15625</li></ul>
+        <p>The antiderivative is {m:frac(98, 3)} at 7 and {m:30} at 6, a difference of {m:frac(8, 3)}. So {m:P(X>6)=frac(1, 36)*frac(8, 3)=frac(2, 27)=0.0741}, to 4 decimal places.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 36)} times the integral from 6 to 7</li><li><b>M1</b> for the antiderivative evaluated as {m:frac(8, 3)}</li><li><b>A1</b> for {m:frac(2, 27)}, or 0.0741</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.1829" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] Ten batteries are charged, and their times are independent. Find the probability that none of them lasts more than 4 hours, to 4 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
+    <div class="q" data-answers="0.4632" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Ten batteries are charged, and their times are independent. Find the probability that none of them lasts more than 6 hours, to 4 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>The chance that one battery does not last more than 4 hours is 1 minus your answer to (c).</li><li>All ten are independent: multiply.</li></ol>
       <ul class="wrong">
-        <li data-if="0.8171">That is the probability that at least one lasts more than 4 hours. The question asks for none.</li>
+        <li data-if="0.5368">That is the probability that at least one lasts more than 6 hours. The question asks for none.</li>
       </ul>
       <div class="solution">
-        <p>The number lasting more than 4 hours is {m:B(10, frac(5, 32))}, so {m:P("none")=(frac(27, 32))^10=0.182868}, which is 0.1829 to 4 decimal places.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:(1-frac(5, 32))^10}</li><li><b>A1</b> for 0.1829</li></ul>
+        <p>The number lasting more than 6 hours is {m:B(10, frac(2, 27))}, so {m:P("none")=(frac(25, 27))^10=0.463193}, which is 0.4632 to 4 decimal places.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(1-frac(2, 27))^10}</li><li><b>A1</b> for 0.4632</li></ul>
       </div>
     </div>
     <h3>Question 2 (9 marks)</h3>
@@ -722,7 +722,7 @@
     <p>A student says that {m:f(x)=frac(x^2-1, 6)} for {m:x} from 0 to 3, is a probability density function.</p>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext">[2 marks] Find the total area under {m:f(x)}, and explain why the student is wrong. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Integrate from 0 to 3.</li><li>Check the second rule: is {m:f(x)} ever negative?</li></ol>
+      <ol class="ladder"><li>Integrate from 0 to 3.</li><li>Check the first rule: is {m:f(x)} ever negative?</li></ol>
       <div class="solution">
         <p>{m:frac(1, 6)[frac(x^3, 3)-x]_0^3=frac(9-3, 6)=1}, so the area is 1. But for {m:0<=x<1}, {m:x^2-1<0}, so {m:f(x)} is negative there, and a density can never be negative.</p>
         <ul class="markscheme"><li><b>B1</b> for showing the total area is 1</li><li><b>B1</b> for saying {m:f(x)<0} for {m:0<=x<1}, so it is not a density</li></ul>
@@ -755,7 +755,7 @@
 <section>
   <div class="wrap narrow">
     <h2>Where this is used at university</h2>
-    <p>Probability modules in mathematics degrees start from densities like these, then move on to two or more variables at once with joint densities and double integrals. Physics courses often use probability densities in quantum and statistical mechanics, engineering modules model noise and the reliability of parts with them, and statistics courses commonly build likelihood, the basis of fitting models to data, from a density.</p>
+    <p>Probability modules in mathematics degrees often start from densities like these, then move on to two or more variables at once with joint densities and double integrals. Physics courses often use probability densities in quantum and statistical mechanics, engineering modules model noise and the reliability of parts with them, and statistics courses commonly build likelihood, the basis of fitting models to data, from a density.</p>
   </div>
 </section>
 

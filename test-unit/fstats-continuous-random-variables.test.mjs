@@ -77,8 +77,8 @@ const pieceQ = (x) => (x <= 2 ? x / 5 : (10 - 2 * x) / 15);
 const stepQ = (x) => (x < 2 ? 0.3 : 0.1);
 const mixedTwo = (x) => (x + 2) / 16;
 const mixedPieces = (x) => (x <= 2 ? 0.25 : (6 - x) / 16);
-const battery = (x) => (3 / 32) * (x - 1) * (5 - x);
-const batteryA = (x) => (3 / 32) * (-(x ** 3) / 3 + 3 * x * x - 5 * x);
+const battery = (x) => (1 / 36) * (x - 1) * (7 - x);
+const batteryA = (x) => (1 / 36) * (-(x ** 3) / 3 + 4 * x * x - 7 * x);
 const wait = (x) => (x <= 2 ? 0.1 * x : (0.1 * (10 - x)) / 4);
 const waitSecondA = (x) => (0.1 / 4) * (10 * x - (x * x) / 2);
 
@@ -88,7 +88,7 @@ const kPlus2x = 1 / area((x) => x * x + 2 * x, (x) => x ** 3 / 3 + x * x, 0, 2);
 const kPieces = 1 / (4 + area((x) => (10 - x) / 6, (x) => (10 * x - (x * x) / 2) / 6, 4, 10));
 const kMixed = 1 / area((x) => 2 * x + 1, (x) => x * x + x, 0, 4);
 const kWait = 1 / (area((x) => x, (x) => (x * x) / 2, 0, 2) + area((x) => (10 - x) / 4, (x) => (10 * x - (x * x) / 2) / 4, 2, 10));
-const pBattery4 = area(battery, batteryA, 4, 5);
+const pBattery6 = area(battery, batteryA, 6, 7);
 const pWait6 = area(wait, waitSecondA, 6, 10);
 const pWait8 = area(wait, waitSecondA, 8, 10);
 const pQ41 = area((x) => x / 5, (x) => (x * x) / 10, 0, 2) + area((x) => (10 - 2 * x) / 15, (x) => (10 * x - x * x) / 15, 2, 3);
@@ -131,8 +131,8 @@ const CASES = [
   { q: 'frac(6-x, 16)} for {m:x} from 2 to 6. Find {m:P(1<X<5)}', keys: [exact(0.25 * 1 + area(mixedPieces, (x) => (6 * x - (x * x) / 2) / 16, 2, 5)), '23/32'], wrongs: [exact(0.25 * 4)] },
   // exam style
   { q: 'Write down the mode of {m:X}. Type the answer, then open the mark scheme.</p>', all: true },
-  { q: 'lasts more than 4 hours. Give', keys: [exact(pBattery4), '5/32'], wrongs: roundedWrongForms(pBattery4 / (3 / 32), { fraction: '5/3' }) },
-  { q: 'none of them', keys: [dp((1 - pBattery4) ** 10, 4)], wrongs: [dp(1 - (1 - pBattery4) ** 10, 4)], places: 4, value: (1 - pBattery4) ** 10 },
+  { q: 'lasts more than 6 hours. Give', keys: [dp(pBattery6, 4), '2/27'], wrongs: roundedWrongForms(pBattery6 * 36, { fraction: '8/3' }), places: 4, value: pBattery6 },
+  { q: 'none of them', keys: [dp((1 - pBattery6) ** 10, 4)], wrongs: [dp(1 - (1 - pBattery6) ** 10, 4)], places: 4, value: (1 - pBattery6) ** 10 },
   { q: '(a)</b> [3 marks] Find {m:k}', keys: [exact(kWait), '1/10'], wrongs: [exact(1 / 2), '1/2'] },
   { q: 'waits more than 6 minutes', keys: [exact(pWait6), '1/5'], wrongs: [exact(pWait6 * 4), '4/5'] },
   { q: 'more than 8 minutes in all', keys: [exact(pWait8 / pWait6), '1/4'], wrongs: [exact(pWait8), '1/20'] },
@@ -147,9 +147,9 @@ test('every typed-answer question on the page has a recomputed case, and every c
     const found = typed.filter((q) => q.text.includes(testCase.q));
     assert.equal(found.length, 1, `"${testCase.q}" should match exactly one typed question, matched ${found.length}`);
   }
-  // the two exam modes: the battery density is symmetric about 3, the help-line density peaks at its join, 2
-  assert.deepEqual(modeParts.map((q) => q.keys), [[exact(argmax(battery, 1, 5))], [exact(argmax(wait, 0, 10))]]);
-  assert.deepEqual(modeParts.map((q) => q.wrongs), [['5'], ['10']]);
+  // the two exam modes: the battery density is symmetric about 4, the help-line density peaks at its join, 2
+  assert.deepEqual(modeParts.map((q) => q.keys), [[exact(argmax(battery, 1, 7))], [exact(argmax(wait, 0, 10))]]);
+  assert.deepEqual(modeParts.map((q) => q.wrongs), [['7'], ['10']]);
 });
 
 for (const testCase of CASES.filter((c) => !c.all)) {
@@ -202,7 +202,7 @@ test('every density on the page is a density (never negative, total area 1), onc
     [(x) => x / 50, 0, 10, 'x/50'], [(x) => (x <= 2 ? x / 6 : (6 - x) / 12), 0, 6, 'the sketched triangle'], [(x) => (3 * x * x) / 1000, 0, 10, '3x^2/1000'],
     [(x) => x / 32, 0, 8, 'x/32'], [(x) => 2 * x, 0, 1, 'the flip line'], [(x) => (2 * x) / 121, 0, 11, '2x/121'],
     [(x) => kMixed * (2 * x + 1), 0, 4, 'k(2x + 1)'], [mixedTwo, 0, 4, '(x + 2)/16'], [mixedPieces, 0, 6, '0.25 then (6 - x)/16'],
-    [battery, 1, 5, 'the battery'], [wait, 0, 10, 'the help line'], [(x) => x / 2, 0, 2, 'Pip\'s x/2'], [(x) => 0.125 * x, 0, 4, 'Quinn\'s kx'],
+    [battery, 1, 7, 'the battery'], [wait, 0, 10, 'the help line'], [(x) => x / 2, 0, 2, 'Pip\'s x/2'], [(x) => 0.125 * x, 0, 4, 'Quinn\'s kx'],
     [(x) => (x <= 1 ? x / 2 : (4 - x) / 6), 0, 4, 'Ravi\'s pieces'],
   ];
   for (const [f, from, to, name] of densities) assertDensity(f, from, to, name);
@@ -255,14 +255,14 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `{m:[frac(x^3, 3)+x^2]_0^2=frac(8, 3)+4=frac(20, 3)}`, `{m:[4x-frac(x^2, 2)]_0^4=16-8=8}`, `{m:[frac(x^2, 2)-3x]_0^6=18-18=0}`,
     `{m:frac(1, 15)[10x-x^2]_2^3=frac(21-16, 15)=frac(1, 3)}`, `{m:f(6)=108k}`, `{m:f(0)=1.5}`, `{m:x=${dp(4 / Math.sqrt(3), 4)}}`,
     `{m:frac(10, 3)=${dp(10 / 3, 4)}}`, `{m:frac(1, 16)[6x-frac(x^2, 2)]_2^5=frac(17.5-10, 16)=${exact(simpson(mixedPieces, 2, 5))}}`, `{m:a=${dp(flipHalf, 4)}}`,
-    `At 5 it is {m:frac(25, 3)}, and at 1 it is {m:-frac(7, 3)}`, `{m:frac(32, 3)k=1}`,
-    `{m:P("none")=(frac(27, 32))^10=${dp((27 / 32) ** 10, 6)}}`,
+    `At 7 it is {m:frac(98, 3)}, and at 1 it is {m:-frac(10, 3)}`, `{m:36k=1}`,
+    `{m:P("none")=(frac(25, 27))^10=${dp((25 / 27) ** 10, 6)}}`,
     `{m:frac(k, 4)[10x-frac(x^2, 2)]_2^10=frac(k, 4)(50-18)=8k}`, `{m:P(X>8)=0.025[10x-frac(x^2, 2)]_8^10=0.025*2=0.05}`,
     `{m:frac(1, 6)[frac(x^3, 3)-x]_0^3=frac(9-3, 6)=1}`,
   ];
   for (const text of printed) assert.ok(page.includes(text), `the page should print: ${text}`);
   // the antiderivative values behind them
-  assert.ok(Math.abs(batteryA(5) / (3 / 32) - 25 / 3) < 1e-12 && Math.abs(batteryA(1) / (3 / 32) + 7 / 3) < 1e-12 && Math.abs(batteryA(4) / (3 / 32) - 20 / 3) < 1e-12);
+  assert.ok(Math.abs(batteryA(7) * 36 - 98 / 3) < 1e-12 && Math.abs(batteryA(1) * 36 + 10 / 3) < 1e-12 && Math.abs(batteryA(6) * 36 - 30) < 1e-12);
   assert.ok(Math.abs(modeDensity(4) - 32 / 108) < 1e-12 && Math.abs(argmax(modeDensity, 0, 6) - 4) < 1e-4);
   assert.ok(Math.abs((3 / 32) * callsA(1) / (3 / 32) - 5 / 3) < 1e-12);
   assert.equal(kQuadratic5 * 25 < 1, true, 'the greatest height of 0.024x^2 is not 1');
@@ -386,4 +386,18 @@ test('no glossary example uses three numbers of a question on the page (a linked
       assert.ok(shared.length < 3, `${entry.id} shares ${shared.join(', ')} with: ${q.text.slice(0, 60)}`);
     }
   }
+});
+
+test('no ladder prints an antiderivative or an evaluated integral: it says what to integrate and between which limits', () => {
+  const ladders = [...page.matchAll(/<ol class="ladder">([\s\S]*?)<\/ol>/g)].map((m) => m[1]);
+  assert.ok(ladders.length > 30);
+  for (const ladder of ladders) assert.doesNotMatch(ladder, /antiderivative (of|is)|\]_|P\(X<a\)=/, ladder.slice(0, 80));
+});
+
+test('the two rules are named in the order they are listed, and the wording of the review fixes holds', () => {
+  assert.doesNotMatch(page, /second rule/, 'f(x) >= 0 is the first rule and the area of 1 is the second, so a failed sign check is the first rule');
+  assert.equal([...page.matchAll(/the first rule/g)].length, 2);
+  assert.doesNotMatch(page, /bottom limit/, 'lower and upper limit');
+  assert.doesNotMatch(page, /\bh\(x\)/, 'h is a height on this page, never a function');
+  assert.match(page, /mathematics degrees often start from densities/);
 });

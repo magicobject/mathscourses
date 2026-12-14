@@ -5,6 +5,7 @@ export const TOPIC_EXTRAS = {
   facts: {
     buildsOn: {
       'continuous-random-variables': 'a probability density function, finding a probability as the area under it by integrating, and a density made of pieces',
+      'cumulative-distribution-functions': 'the cumulative distribution function F(x), and finding a median by solving F(m) = 0.5',
       'expectation-variance': 'the mean E(X) and variance Var(X) of a discrete random variable, E(X²), and what happens to them when a variable is coded as aX + b',
     },
     examBoards: 'Every board: AQA, Edexcel Further Statistics 2, OCR A and OCR MEI (it is in the Statistics major only). Lessons 1 to 5 are on all four. Lesson 6, comparing the mean, median and mode to describe skewness, is for Edexcel; the other boards do not list it, so their students can skip it. OCR MEI keeps to densities on a finite interval, as this page does. Check your own board&rsquo;s specification.',

@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Cumulative distribution functions, medians and quartiles</span></nav>
     {page-facts}
-    <p><b>The letters on this page.</b> {m:X} is a continuous random variable with probability density function {m:f(x)}, and {m:F(x)} is its cumulative distribution function. When a function is built by integrating, the letter {m:t} goes inside the integral and {m:x} stays for the upper limit (lesson 2). A median is {m:m}, and a constant to be found is {m:c}, {m:d} or {m:u}. <b>Every density on this page is 0 outside the interval it is given on</b>, so {m:F(x)=0} below the interval and {m:F(x)=1} above it. A probability for a continuous variable is the same whether an end is included or not, because one exact value has probability 0, as in <a href="continuous-random-variables.html">Continuous random variables and density functions</a>.</p>
+    <p><b>The letters on this page.</b> {m:X} is a continuous random variable with probability density function {m:f(x)}, and {m:F(x)} is its cumulative distribution function. When a function is built by integrating, the letter {m:t} goes inside the integral and {m:x} stays for the upper limit (lesson 2). A median is {m:m}, a constant to be found is {m:c}, {m:d} or {m:u}, and {m:s} is a single value that holds probability (lesson 7). <b>Every density on this page is 0 outside the interval it is given on</b>, so {m:F(x)=0} below the interval and {m:F(x)=1} above it. A probability for a continuous variable is the same whether an end is included or not, because one exact value has probability 0, as in <a href="continuous-random-variables.html">Continuous random variables and density functions</a>.</p>
     <p><b>Integrating and differentiating, again.</b> This page uses the area under a density, found by integrating, from the page above. It also uses the derivative of a power of {m:x}: multiply by the power, then take 1 off the power.</p>
     {/page-facts}
   </div>
@@ -75,7 +75,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. The area so far: F(x)</h2>
-    <p><b>An example first.</b> The mass of a parcel, {m:X} kg, is between 1 and 5, with density {m:f(x)=frac(x, 12)} for {m:x} from 1 to 5. What is the probability that a parcel weighs at most 3 kg? That is the area under the density to the left of 3, a trapezoid. It has parallel sides {m:f(1)=frac(1, 12)} and {m:f(3)=frac(1, 4)}, and width 2, so its area is {m:frac(1, 2)*(frac(1, 12)+frac(1, 4))*2=frac(1, 3)}.</p>
+    <p><b>An example first.</b> The mass of a parcel, {m:X} kg, is between 1 and 5, with density {m:f(x)=frac(x, 12)} for {m:x} from 1 to 5. What is the probability that a parcel weighs at most 3 kg? That is the area under the density to the left of 3, a trapezium. It has parallel sides {m:f(1)=frac(1, 12)} and {m:f(3)=frac(1, 4)}, and width 2, so its area is {m:frac(1, 2)*(frac(1, 12)+frac(1, 4))*2=frac(1, 3)}.</p>
     <p>Do the same for every value in place of 3 and you have a function of that value. It is called the cumulative distribution function.</p>
     <div class="key">
       <p><b>Key idea:</b> the {term:cumulative-distribution-function|cumulative distribution function} of {m:X} is</p>
@@ -90,7 +90,7 @@
     <div class="worked">
       <h3>Worked example: F(4) as an area</h3>
       <p>For the parcels, find {m:F(4)}.</p>
-      <ol class="steps"><li>{m:f(1)=frac(1, 12)} and {m:f(4)=frac(4, 12)=frac(1, 3)}.</li><li>The area from 1 to 4 is a trapezoid of width 3: {m:frac(1, 2)*(frac(1, 12)+frac(1, 3))*3=frac(5, 8)}.</li></ol>
+      <ol class="steps"><li>{m:f(1)=frac(1, 12)} and {m:f(4)=frac(4, 12)=frac(1, 3)}.</li><li>The area from 1 to 4 is a trapezium of width 3: {m:frac(1, 2)*(frac(1, 12)+frac(1, 3))*3=frac(5, 8)}.</li></ol>
       <p>So {m:F(4)=0.625}: 62.5% of parcels weigh at most 4 kg.</p>
     </div>
     <div class="worked">
@@ -118,12 +118,12 @@
       <div class="solution"><p>{m:P(X>4)=1-F(4)=1-0.62=0.38}.</p></div>
     </div>
     <div class="q" data-answers="0.25;1/4" data-mode="value">
-      <p class="qtext">{m:X} has density {m:f(x)=frac(x, 18)} for {m:x} from 0 to 6. Find {m:F(3)}, as an exact value. Type the number only.</p>
-      <ol class="ladder"><li>The area from 0 to 3 is a triangle.</li><li>Find the height of the triangle: the density at 3.</li></ol>
+      <p class="qtext">{m:X} has density {m:f(x)=frac(x, 98)} for {m:x} from 0 to 14. Find {m:F(7)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>The area from 0 to 7 is a triangle.</li><li>Find the height of the triangle: the density at 7.</li></ol>
       <ul class="wrong">
-        <li data-if="0.167;0.17;0.1667;1/6">That is the density at 3, a height. {m:F(3)} is the area, so multiply by half the width.</li>
+        <li data-if="0.0714;0.071;0.07143;1/14">That is the density at 7, a height. {m:F(7)} is the area, so multiply by half the width.</li>
       </ul>
-      <div class="solution"><p>{m:f(3)=frac(3, 18)=frac(1, 6)}, and the triangle has base 3, so its area is {m:frac(1, 2)*3*frac(1, 6)=0.25}.</p></div>
+      <div class="solution"><p>{m:f(7)=frac(7, 98)=frac(1, 14)}, and the triangle has base 7, so its area is {m:frac(1, 2)*7*frac(1, 14)=0.25}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which statement is true of every cumulative distribution function {m:F}?</p>
@@ -151,7 +151,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. From f to F</h2>
-    <p><b>An example first.</b> For the parcels, the area up to {m:x} is the area of a trapezoid whose width is {m:x-1}. Integrating gives the same area for every {m:x} at once: {m:F(x)=int(1, x) frac(t, 12) dt=frac(x^2-1, 24)}. Put {m:x=3} in and you get {m:frac(8, 24)=frac(1, 3)}, the area from lesson 1.</p>
+    <p><b>An example first.</b> For the parcels, the area up to {m:x} is the area of a trapezium whose width is {m:x-1}. Integrating gives the same area for every {m:x} at once: {m:F(x)=int(1, x) frac(t, 12) dt=frac(x^2-1, 24)}. Put {m:x=3} in and you get {m:frac(8, 24)=frac(1, 3)}, the area from lesson 1.</p>
     <div class="key">
       <p><b>Key idea:</b> for a density that starts at {m:a}, integrate it from {m:a} up to {m:x}:</p>
       <p>{md:F(x)=int(a, x) f(t) dt}</p>
@@ -496,6 +496,14 @@
       </ul>
       <div class="solution"><p>{m:F(2)=0.2*2=0.4}, and 0.1 more is needed. The second piece has height 0.1, so it needs width 1, and {m:m=2+1=3}.</p></div>
     </div>
+    <div class="q" data-answers="0.859375;55/64" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(3x, 32)} for {m:x} from 0 to 4 and {m:f(x)=frac(8-x, 32)} for {m:x} from 4 to 8. Find {m:F(5)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:F(4)} from the first piece.</li><li>Add the area of the second piece from 4 to 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.109375;7/64">That is the area of the second piece only. Add {m:F(4)}, the area already collected.</li>
+      </ul>
+      <div class="solution"><p>{m:F(4)=[frac(3x^2, 64)]_0^4=0.75}. The second piece adds {m:frac(1, 32)[8t-frac(t^2, 2)]_4^5=frac(27.5-24, 32)=frac(7, 64)}. So {m:F(5)=0.75+frac(7, 64)=0.859375}.</p></div>
+    </div>
   </div>
 </section>
 
@@ -505,9 +513,9 @@
     <p>This lesson is for AQA. The other boards do not list it, so their students can skip it. Check your own board&rsquo;s specification.</p>
     <p><b>An example first.</b> At a ticket window, there is sometimes nobody ahead, so the waiting time {m:X} minutes is exactly 0 with probability 0.3. Otherwise the wait is any positive time. The variable is part discrete (the single value 0 with positive probability) and part continuous. Its density alone cannot show the 0.3, but {m:F} can: it jumps up by 0.3 at {m:x=0}, then rises smoothly.</p>
     <div class="key">
-      <p><b>Key idea:</b> if {m:P(X=c)} is more than 0, the graph of {m:F} jumps up by {m:P(X=c)} at {m:x=c}.</p>
+      <p><b>Key idea:</b> if {m:P(X=s)} is more than 0, the graph of {m:F} jumps up by {m:P(X=s)} at {m:x=s}.</p>
       <ul class="tick">
-        <li>{m:F(c)} includes the jump: it is the value after the jump, since {m:F(c)=P(X<=c)}.</li>
+        <li>{m:F(s)} includes the jump: it is the value after the jump, since {m:F(s)=P(X<=s)}.</li>
         <li>For {m:x} above the jump, add the continuous area to the jump, as with the join in lesson 6.</li>
         <li>The continuous part has total area 1 minus the probability held at the single value.</li>
       </ul>
@@ -554,6 +562,15 @@
       </ul>
       <ol class="ladder"><li>What does {m:F(x)} measure immediately below 0, and at 0?</li><li>What lies between those two values?</li></ol>
       <div class="solution"><p>Immediately below 0, {m:F=0}. At 0 it is 0.15. The difference is the probability that {m:X} is exactly 0.</p></div>
+    </div>
+    <div class="q" data-answers="0.208;26/125" data-mode="value">
+      <p class="qtext">[AQA] {m:P(X=0)=0.35}, and otherwise {m:X} has density {m:f(x)=0.052x} for {m:x} from 0 to 5. Find {m:P(1<X<=3)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:F(x)} for {m:x} from 0 to 5, including the jump.</li><li>The probability between two values is {m:F(3)-F(1)}. Does the jump at 0 stay in it?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.584;73/125">That is {m:F(3)} alone, the probability of 3 or less. Take away {m:F(1)} as well.</li>
+        <li data-if="0.558;279/500">That adds the 0.35 held at 0 to the area between 1 and 3. The jump is in both {m:F(3)} and {m:F(1)}, so it cancels.</li>
+      </ul>
+      <div class="solution"><p>{m:F(x)=0.35+0.026x^2}, so {m:F(3)=0.35+0.026*9=0.584} and {m:F(1)=0.35+0.026*1=0.376}. So {m:P(1<X<=3)=0.584-0.376=0.208}.</p></div>
     </div>
   </div>
 </section>
@@ -607,13 +624,13 @@
       </ul>
       <div class="solution"><p>{m:frac(8, c)=0.25} gives {m:c=frac(8, 0.25)=32}.</p></div>
     </div>
-    <div class="q" data-answers="6.4" data-mode="value">
-      <p class="qtext">{m:X} has {m:F(x)=frac(x^2-9, d)} for {m:x} from 3 to {m:u}, and its median is 5. Find {m:u}, to 3 significant figures. Type the number only.</p>
+    <div class="q" data-answers="7.94" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^2-9, d)} for {m:x} from 3 to {m:u}, and its median is 6. Find {m:u}, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Use the median to find {m:d}.</li><li>Then {m:F(u)=1}.</li></ol>
       <ul class="wrong">
-        <li data-if="41">That is {m:u^2}. Take the square root.</li>
+        <li data-if="63">That is {m:u^2}. Take the square root.</li>
       </ul>
-      <div class="solution"><p>{m:F(5)=0.5} gives {m:frac(16, d)=0.5}, so {m:d=32}. Then {m:F(u)=1} gives {m:u^2-9=32}, so {m:u^2=41} and {m:u=6.4031}, which is 6.40 to 3 significant figures.</p></div>
+      <div class="solution"><p>{m:F(6)=0.5} gives {m:frac(27, d)=0.5}, so {m:d=54}. Then {m:F(u)=1} gives {m:u^2-9=54}, so {m:u^2=63} and {m:u=7.9373}, which is 7.94 to 3 significant figures.</p></div>
     </div>
   </div>
 </section>
@@ -626,11 +643,11 @@
       <p class="qtext"><b>Ola says:</b> {m:f(x)=frac(3x^2, 7)} for {m:x} from 1 to 2, so {m:F(x)=frac(x^3, 7)}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The lower limit is missing: {m:F(x)=frac(x^3-1, 7)}, so that {m:F(1)=0}</li>
-        <li data-why="The 3 in 3t squared cancels with the 3 from integrating, so the denominator stays 26.">The denominator should be 21</li>
+        <li data-why="The 3 in 3t squared cancels with the 3 from integrating, so the denominator stays 7.">The denominator should be 21</li>
         <li data-why="F must be 0 at the start of the interval, and Ola's function gives 1/7 at x = 1.">Nothing: {m:F} is an antiderivative of the density</li>
       </ul>
       <ol class="ladder"><li>What should {m:F(1)} be?</li><li>What does Ola&rsquo;s function give at {m:x=1}?</li></ol>
-      <div class="solution"><p>{m:F(x)=[frac(t^3, 7)]_1^x=frac(x^3-1, 7)}, which is 0 at 1 and 1 at 3.</p></div>
+      <div class="solution"><p>{m:F(x)=[frac(t^3, 7)]_1^x=frac(x^3-1, 7)}, which is 0 at 1 and 1 at 2.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Pip says:</b> {m:f(x)=0.4} for {m:x} from 0 to 1 and {m:f(x)=0.12} for {m:x} from 1 to 6. For {m:x} from 1 to 6, {m:F(x)=0.12(x-1)}. What went wrong?</p>
@@ -685,14 +702,14 @@
       </ul>
       <div class="solution"><p>{m:F(1)=frac(1*9, 25)=0.36}, so {m:P(X>1)=1-0.36=0.64}.</p></div>
     </div>
-    <div class="q" data-answers="2.6" data-mode="value">
-      <p class="qtext">{m:X} has density {m:f(x)=frac(3x^2, 19)} for {m:x} from 2 to 3. Find the median, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Find {m:F(x)}, starting the integral at 2.</li><li>Set {m:F(m)=0.5} and solve.</li></ol>
+    <div class="q" data-answers="3.57" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(3x^2, 37)} for {m:x} from 3 to 4. Find the median, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:F(x)}, starting the integral at 3.</li><li>Set {m:F(m)=0.5} and solve.</li></ol>
       <ul class="wrong">
-        <li data-if="2.5">That is the middle of the interval. The median depends on the density: solve {m:F(m)=0.5}.</li>
-        <li data-if="17.5">That is {m:m^3}. Take the cube root.</li>
+        <li data-if="3.5">That is the middle of the interval. The median depends on the density: solve {m:F(m)=0.5}.</li>
+        <li data-if="45.5">That is {m:m^3}. Take the cube root.</li>
       </ul>
-      <div class="solution"><p>{m:F(x)=frac(x^3-8, 19)}. {m:frac(m^3-8, 19)=0.5} gives {m:m^3=17.5}, so {m:m=2.5962}, which is 2.60 to 3 significant figures.</p></div>
+      <div class="solution"><p>{m:F(x)=frac(x^3-27, 37)}. {m:frac(m^3-27, 37)=0.5} gives {m:m^3=45.5}, so {m:m=3.5700}, which is 3.57 to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="0.4;2/5" data-mode="value">
       <p class="qtext">{m:X} has {m:F(x)=frac(x^3+x, 10)} for {m:x} from 0 to 2. Find {m:f(1)}, as an exact value. Type the number only.</p>
@@ -814,7 +831,7 @@
       </div>
     </div>
     <div class="q" data-answers="0.244" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] [AQA] Find the probability that the customer waits at most 2 minutes. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <p class="qtext"><b>(b)</b> [2 marks] [AQA] Find the probability that the customer waits at most 2 minutes. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>This is {m:F(2)}.</li><li>Do not leave out the probability held at 0.</li></ol>
       <ul class="wrong">
         <li data-if="0.144">That is the continuous part only. Add the 0.1 held at 0.</li>
@@ -825,7 +842,7 @@
       </div>
     </div>
     <div class="q" data-answers="0.576" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] [AQA] Find the probability that the customer waits more than 3 minutes. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <p class="qtext"><b>(c)</b> [2 marks] [AQA] Find the probability that the customer waits more than 3 minutes. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Work out {m:F(3)}, including the 0.1.</li><li>Take it away from 1.</li></ol>
       <ul class="wrong">
         <li data-if="0.676">That leaves out the 0.1 held at 0 when working out {m:F(3)}.</li>
@@ -863,7 +880,7 @@
 <section>
   <div class="wrap narrow">
     <h2>Where this is used at university</h2>
-    <p>Probability modules often define a distribution by its cumulative function, because it exists for every random variable, discrete or continuous. Simulation courses commonly generate random values by running random numbers through the inverse of this function, medical statistics plots survival curves that are one minus it, and finance can set a risk limit as a percentile of a loss distribution.</p>
+    <p>Probability modules often define a distribution by its cumulative function, because it exists for every random variable, discrete or continuous. Simulation courses commonly generate random values by running random numbers through the inverse of this function, medical statistics often plots survival curves that are one minus it, and finance can set a risk limit as a percentile of a loss distribution.</p>
   </div>
 </section>
 

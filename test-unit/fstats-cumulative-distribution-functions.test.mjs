@@ -79,7 +79,7 @@ const KEYS_ALSO_EARLIER_RESULTS = {};
 
 // The cumulative functions and densities, each with its closed form checked against the integral of its density.
 const parcel = { f: (x) => (x < 1 || x > 5 ? 0 : x / 12), F: (x) => (x <= 1 ? 0 : x >= 5 ? 1 : (x * x - 1) / 24) };
-const lin18 = { f: (x) => (x < 0 || x > 6 ? 0 : x / 18), F: (x) => (x <= 0 ? 0 : x >= 6 ? 1 : (x * x) / 36) };
+const lin98 = { f: (x) => (x < 0 || x > 14 ? 0 : x / 98), F: (x) => (x <= 0 ? 0 : x >= 14 ? 1 : (x * x) / 196) };
 const lin50 = { f: (x) => (x < 0 || x > 10 ? 0 : x / 50), F: (x) => (x <= 0 ? 0 : x >= 10 ? 1 : (x * x) / 100) };
 const quad26 = { f: (x) => (x < 1 || x > 3 ? 0 : (3 * x * x) / 26), F: (x) => (x <= 1 ? 0 : x >= 3 ? 1 : (x ** 3 - 1) / 26) };
 const lin25 = { f: (x) => (x < 0 || x > 5 ? 0 : (2 * x) / 25), F: (x) => (x <= 0 ? 0 : x >= 5 ? 1 : (x * x) / 25) };
@@ -96,7 +96,7 @@ const square49 = { f: (x) => (x < 0 || x > 7 ? 0 : (2 * x) / 49), F: (x) => (x <
 const quartic81 = { f: (x) => (x < 0 || x > 3 ? 0 : (4 * x ** 3) / 81), F: (x) => (x <= 0 ? 0 : x >= 3 ? 1 : x ** 4 / 81) };
 const sixth = { f: (x) => (x < 0 || x > 2 ? 0 : (2 * x + 1) / 6), F: (x) => (x <= 0 ? 0 : x >= 2 ? 1 : (x * x + x) / 6) };
 const mean = { f: medianDensity, F: medianCumulative };
-const cubic56 = { f: (x) => (x < 2 || x > 3 ? 0 : (3 * x * x) / 19), F: (x) => (x <= 2 ? 0 : x >= 3 ? 1 : (x ** 3 - 8) / 19) };
+const cubic37 = { f: (x) => (x < 3 || x > 4 ? 0 : (3 * x * x) / 37), F: (x) => (x <= 3 ? 0 : x >= 4 ? 1 : (x ** 3 - 27) / 37) };
 const cubic10 = { f: (x) => (x < 0 || x > 2 ? 0 : (3 * x * x + 1) / 10), F: (x) => (x <= 0 ? 0 : x >= 2 ? 1 : (x ** 3 + x) / 10) };
 const reversed64 = { f: (x) => (x < 0 || x > 4 ? 0 : (3 * (4 - x) ** 2) / 64), F: (x) => (x <= 0 ? 0 : x >= 4 ? 1 : 1 - (4 - x) ** 3 / 64) };
 const inverted25 = { f: (x) => (x < 0 || x > 5 ? 0 : (10 - 2 * x) / 25), F: (x) => (x <= 0 ? 0 : x >= 5 ? 1 : (x * (10 - x)) / 25) };
@@ -109,6 +109,7 @@ const hundred = { f: (x) => (x < 0 || x > 10 ? 0 : x / 50), F: (x) => (x <= 0 ? 
 const kinked = { f: (x) => (x < 0 || x > 5 ? 0 : x <= 3 ? (2 * x) / 15 : (5 - x) / 5), F: (x) => (x <= 0 ? 0 : x >= 5 ? 1 : x <= 3 ? (x * x) / 15 : x - (x * x) / 10 - 1.5), joins: [3] };
 const stepsEighth = { f: (x) => (x < 0 || x > 6 ? 0 : x <= 2 ? x / 4 : 1 / 8), F: (x) => (x <= 0 ? 0 : x >= 6 ? 1 : x <= 2 ? (x * x) / 8 : (x + 2) / 8), joins: [2] };
 const stepsTenth = { f: (x) => (x < 0 || x > 8 ? 0 : x <= 2 ? 0.2 : 0.1), F: (x) => (x <= 0 ? 0 : x >= 8 ? 1 : x <= 2 ? 0.2 * x : 0.1 * x + 0.2), joins: [2] };
+const stepsRising = { f: (x) => (x < 0 || x > 8 ? 0 : x <= 4 ? (3 * x) / 32 : (8 - x) / 32), F: (x) => (x <= 0 ? 0 : x >= 8 ? 1 : x <= 4 ? (3 * x * x) / 64 : 1 - (8 - x) ** 2 / 64), joins: [4] };
 const stepsFaded = { f: (x) => (x < 0 || x > 6 ? 0 : x <= 1 ? 0.3 : 0.14), F: (x) => (x <= 0 ? 0 : x >= 6 ? 1 : x <= 1 ? 0.3 * x : 0.3 + 0.14 * (x - 1)), joins: [1] };
 const formTime = { f: (x) => (x < 0 || x > 10 ? 0 : x <= 4 ? x / 20 : (10 - x) / 30), F: (x) => (x <= 0 ? 0 : x >= 10 ? 1 : x <= 4 ? (x * x) / 40 : 1 - (10 - x) ** 2 / 60), joins: [4] };
 // part discrete, part continuous: `atom` is probability at x = 0, then a density on (0, to]
@@ -116,10 +117,11 @@ const waiting = { f: (x) => (x <= 0 || x > 4 ? 0 : (7 * x) / 80), F: (x) => (x <
 const fadedAtom = { f: (x) => (x <= 0 || x > 5 ? 0 : 0.048 * x), F: (x) => (x < 0 ? 0 : x >= 5 ? 1 : 0.4 + 0.024 * x * x), atom: 0.4, to: 5 };
 const checkAtom = { f: (x) => (x <= 0 || x > 3 ? 0 : x / 6), F: (x) => (x < 0 ? 0 : x >= 3 ? 1 : 0.25 + (x * x) / 12), atom: 0.25, to: 3 };
 const medianAtom = { f: (x) => (x <= 0 || x > 4 ? 0 : 0.1 * x), F: (x) => (x < 0 ? 0 : x >= 4 ? 1 : 0.2 + 0.05 * x * x), atom: 0.2, to: 4 };
+const jump35 = { f: (x) => (x <= 0 || x > 5 ? 0 : 0.052 * x), F: (x) => (x < 0 ? 0 : x >= 5 ? 1 : 0.35 + 0.026 * x * x), atom: 0.35, to: 5 };
 const lift = { f: (x) => (x <= 0 || x > 5 ? 0 : 0.072 * x), F: (x) => (x < 0 ? 0 : x >= 5 ? 1 : 0.1 + 0.036 * x * x), atom: 0.1, to: 5 };
 
-const CONTINUOUS = { parcel, lin18, lin50, quad26, lin25, quad125, quint32, shifted8, cubic27, smooth, quartic625, dome16, quad64, cubic64, square49, quartic81, sixth, mean, cubic56, cubic10, reversed64, inverted25, response, cubic15, quartic16, cubicWorked, forty8, hundred };
-const RANGES = { parcel: [1, 5], lin18: [0, 6], lin50: [0, 10], quad26: [1, 3], lin25: [0, 5], quad125: [0, 5], quint32: [0, 2], shifted8: [1, 5], cubic27: [0, 3], smooth: [0, 1], quartic625: [0, 5], dome16: [0, 4], quad64: [0, 8], cubic64: [0, 4], square49: [0, 7], quartic81: [0, 3], sixth: [0, 2], mean: [0, 2], cubic56: [2, 3], cubic10: [0, 2], reversed64: [0, 4], inverted25: [0, 5], response: [0, 4], cubic15: [1, 4], quartic16: [0, 2], cubicWorked: [0, 2], forty8: [1, 7], hundred: [0, 10] };
+const CONTINUOUS = { parcel, lin98, lin50, quad26, lin25, quad125, quint32, shifted8, cubic27, smooth, quartic625, dome16, quad64, cubic64, square49, quartic81, sixth, mean, cubic37, cubic10, reversed64, inverted25, response, cubic15, quartic16, cubicWorked, forty8, hundred };
+const RANGES = { parcel: [1, 5], lin98: [0, 14], lin50: [0, 10], quad26: [1, 3], lin25: [0, 5], quad125: [0, 5], quint32: [0, 2], shifted8: [1, 5], cubic27: [0, 3], smooth: [0, 1], quartic625: [0, 5], dome16: [0, 4], quad64: [0, 8], cubic64: [0, 4], square49: [0, 7], quartic81: [0, 3], sixth: [0, 2], mean: [0, 2], cubic37: [3, 4], cubic10: [0, 2], reversed64: [0, 4], inverted25: [0, 5], response: [0, 4], cubic15: [1, 4], quartic16: [0, 2], cubicWorked: [0, 2], forty8: [1, 7], hundred: [0, 10] };
 
 const CASES = [
   // warm-up and recap
@@ -129,7 +131,7 @@ const CASES = [
   { q: 'x^2+4x-3=0', keys: [sf(-2 + Math.sqrt(7), 3)], wrongs: roundedWrongForms(-2 - Math.sqrt(7)), figures: 3, value: -2 + Math.sqrt(7) },
   // lesson 1
   { q: '{m:F(4)=0.62}', keys: [exact(1 - 0.62)], wrongs: ['0.62'] },
-  { q: 'frac(x, 18)', keys: [exact(lin18.F(3)), '1/4'], wrongs: roundedWrongForms(lin18.f(3), { fraction: '1/6' }) },
+  { q: 'frac(x, 98)', keys: [exact(lin98.F(7)), '1/4'], wrongs: roundedWrongForms(lin98.f(7), { fraction: '1/14' }) },
   // lesson 2
   { q: 'frac(3x^2, 125)', keys: [exact(quad125.F(4)), '64/125'], wrongs: [exact(quad125.f(4)), '48/125'] },
   { q: 'frac(5x^4, 32)', keys: ['x^5/32', '(1/32)x^5', '0.03125x^5'], wrongs: ['5x^5/32', '5*x^5/32'], algebra: true },
@@ -149,16 +151,18 @@ const CASES = [
   // lesson 6
   { q: 'frac(1, 8)} for {m:x} from 2 to 6. Find {m:F(3.5)}', keys: [exact(stepsEighth.F(3.5)), '11/16'], wrongs: [exact(stepsEighth.F(3.5) - stepsEighth.F(2)), '3/16'] },
   { q: '{m:f(x)=0.1} for {m:x} from 2 to 8', keys: [exact(solve(stepsTenth.F, 0.5, 0, 8))], wrongs: [exact(0.5 / 0.2)] },
+  { q: 'frac(8-x, 32)', keys: [exact(stepsRising.F(5)), '55/64'], wrongs: [exact(stepsRising.F(5) - stepsRising.F(4)), '7/64'] },
   // lesson 7
   { q: '{m:P(X=0)=0.25}', keys: [exact(checkAtom.F(1.5)), '7/16'], wrongs: [exact(checkAtom.F(1.5) - 0.25), '3/16', '0.25', '1/4'] },
   { q: '{m:P(X=0)=0.2}', keys: [sf(solve(medianAtom.F, 0.5, 0, 4), 3)], wrongs: ['6'], figures: 3, value: solve(medianAtom.F, 0.5, 0, 4) },
+  { q: '{m:P(X=0)=0.35}', keys: [exact(jump35.F(3) - jump35.F(1)), '26/125'], wrongs: [exact(jump35.F(3)), '73/125', exact(0.35 + jump35.F(3) - jump35.F(1)), '279/500'] },
   // flip it
   { q: 'upper quartile is 6', keys: [exact(36 / 0.75)], wrongs: [exact(36 * 0.75)] },
   { q: 'lower quartile is 2', keys: [exact(8 / 0.25)], wrongs: [exact(8 * 0.25)] },
-  { q: 'its median is 5. Find {m:u}', keys: [sf(Math.sqrt(16 / 0.5 + 9), 3)], wrongs: [exact(16 / 0.5 + 9)], figures: 3, value: Math.sqrt(16 / 0.5 + 9) },
+  { q: 'its median is 6. Find {m:u}', keys: [sf(Math.sqrt(27 / 0.5 + 9), 3)], wrongs: [exact(27 / 0.5 + 9)], figures: 3, value: Math.sqrt(27 / 0.5 + 9) },
   // mixed review
   { q: 'frac(x(10-x), 25)', keys: [exact(1 - inverted25.F(1)), '16/25'], wrongs: [exact(inverted25.F(1)), '9/25'] },
-  { q: 'frac(3x^2, 19)', keys: [sf(solve(cubic56.F, 0.5, 2, 3), 3)], wrongs: ['2.5', '17.5'], figures: 3, value: solve(cubic56.F, 0.5, 2, 3) },
+  { q: 'frac(3x^2, 37)', keys: [sf(solve(cubic37.F, 0.5, 3, 4), 3)], wrongs: ['3.5', exact(0.5 * 37 + 27)], figures: 3, value: solve(cubic37.F, 0.5, 3, 4) },
   { q: 'frac(x^3+x, 10)', keys: [exact(cubic10.f(1)), '2/5'], wrongs: [exact(cubic10.F(1)), '1/5'] },
   { q: '(4-x)^3, 64', keys: [sf(solve(reversed64.F, 0.5, 0, 4), 3)], wrongs: roundedWrongForms(4 - solve(reversed64.F, 0.5, 0, 4)), figures: 3, value: solve(reversed64.F, 0.5, 0, 4) },
   // exam style
@@ -214,14 +218,14 @@ test('the algebraic keys in x: the checker accepts the equivalent forms and refu
 
 test('every cumulative function on the page agrees with the integral of its density, starts at 0 and ends at 1', () => {
   for (const [name, { f, F }] of Object.entries(CONTINUOUS)) assertCumulative(name, f, F, ...RANGES[name]);
-  for (const [name, { f, F, joins }] of Object.entries({ kinked, stepsEighth, stepsTenth, stepsFaded, formTime })) {
-    const ends = { kinked: [0, 5], stepsEighth: [0, 6], stepsTenth: [0, 8], stepsFaded: [0, 6], formTime: [0, 10] }[name];
+  for (const [name, { f, F, joins }] of Object.entries({ kinked, stepsEighth, stepsTenth, stepsFaded, formTime, stepsRising })) {
+    const ends = { kinked: [0, 5], stepsEighth: [0, 6], stepsTenth: [0, 8], stepsFaded: [0, 6], formTime: [0, 10], stepsRising: [0, 8] }[name];
     assertCumulative(name, f, F, ...ends, { joins });
   }
   // the pieces join: the second formula gives the first's end value at the join
   assert.ok(Math.abs((3 - 0.9 - 1.5) - 9 / 15) < 1e-12 && Math.abs((1 - (10 - 4) ** 2 / 60) - 16 / 40) < 1e-12 && Math.abs((2 + 2) / 8 - 4 / 8) < 1e-12);
   // part discrete: the atom, then the continuous area, make 1
-  for (const [name, { f, F, atom, to }] of Object.entries({ waiting, fadedAtom, checkAtom, medianAtom, lift })) {
+  for (const [name, { f, F, atom, to }] of Object.entries({ waiting, fadedAtom, checkAtom, medianAtom, jump35, lift })) {
     assert.ok(Math.abs(atom + integral(f, 0, to) - 1) < 1e-9, `${name}: the atom and the density make 1`);
     assert.equal(F(-0.001), 0, `${name}: F is 0 below the atom`);
     assert.ok(Math.abs(F(0) - atom) < 1e-12, `${name}: F jumps to the atom at 0`);
@@ -266,15 +270,17 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `{m:c=frac(25, 0.5)=50}`, `{m:sqrt(50)=7.07}`, `{m:frac(8, d)=0.5}, so {m:d=16}`, `{m:u^2-1=16}, so {m:u^2=17} and {m:u=4.12}`, `{m:c=frac(27, 0.5)=`,
     // solutions
     `{m:[x^3+2x]_0^2=8+4=12}`, `{m:(x+5)(x-3)=0}`, `{m:x=frac(-4+-sqrt(16+12), 2)=frac(-4+-5.2915, 2)}`, `{m:0.6458}`,
-    `{m:f(3)=frac(3, 18)=frac(1, 6)}`, `{m:F(x)=frac(x^3, 125)}, so {m:F(4)=frac(64, 125)=${exact(quad125.F(4))}}`,
+    `{m:f(7)=frac(7, 98)=frac(1, 14)}`, `{m:F(x)=frac(x^3, 125)}, so {m:F(4)=frac(64, 125)=${exact(quad125.F(4))}}`,
     `{m:f(x)=6x-6x^2}, so {m:f(0.25)=1.5-0.375=${exact(smooth.f(0.25))}}`, `{m:f(x)=frac(4x^3, 625)}, so {m:f(2.5)=frac(4*15.625, 625)=${exact(quartic625.f(2.5))}}`,
     `{m:F(1)=frac(8-1, 16)=frac(7, 16)}, so {m:P(X>1)=1-frac(7, 16)=${exact(1 - dome16.F(1))}}`, `{m:F(6)=frac(6*10, 64)=frac(60, 64)} and {m:F(1)=frac(1*15, 64)=frac(15, 64)}`,
     `{m:F(3)=frac(27, 64)}, so {m:P(X>3)=1-frac(27, 64)=frac(37, 64)=${exact(1 - cubic64.F(3))}}`,
     `{m:m^2=24.5}, so {m:m=${dp4(Math.sqrt(24.5))}}`, `{m:x^4=60.75}, so {m:x=${dp4(Math.pow(60.75, 0.25))}}`, `which is ${dp4(solve(sixth.F, 0.25, 0, 2))} or {m:-${dp4(-(-1 - Math.sqrt(7)) / 2)}}`,
     `{m:F(2)=frac(4, 8)=0.5}`, `{m:F(3.5)=frac(1, 2)+frac(3, 16)=${exact(stepsEighth.F(3.5))}}`, `{m:F(2)=0.2*2=0.4}`,
     `{m:F(x)=0.25+frac(x^2, 12)}, so {m:F(1.5)=0.25+frac(2.25, 12)=${exact(checkAtom.F(1.5))}}`, `{m:m^2=6}, so {m:m=${dp4(Math.sqrt(6))}}`,
-    `{m:frac(36, c)=0.75} gives {m:c=frac(36, 0.75)=48}`, `{m:frac(8, c)=0.25} gives {m:c=frac(8, 0.25)=32}`, `{m:d=32}`, `{m:u^2=41} and {m:u=${dp4(Math.sqrt(41))}}`,
-    `{m:m^3=17.5}, so {m:m=${dp4(Math.cbrt(17.5))}}`, `{m:f(x)=frac(3x^2+1, 10)}, so {m:f(1)=frac(4, 10)=0.4}`, `{m:(4-m)^3=32}, so {m:4-m=${dp4(Math.cbrt(32))}} and {m:m=${dp4(solve(reversed64.F, 0.5, 0, 4))}}`,
+    `{m:frac(36, c)=0.75} gives {m:c=frac(36, 0.75)=48}`, `{m:frac(8, c)=0.25} gives {m:c=frac(8, 0.25)=32}`, `{m:d=54}`, `{m:u^2=63} and {m:u=${dp4(Math.sqrt(63))}}`,
+    `{m:m^3=45.5}, so {m:m=${dp4(Math.cbrt(45.5))}}`,
+    `{m:F(4)=[frac(3x^2, 64)]_0^4=${exact(stepsRising.F(4))}}`, `{m:frac(1, 32)[8t-frac(t^2, 2)]_4^5=frac(27.5-24, 32)=frac(7, 64)}`, `{m:F(5)=0.75+frac(7, 64)=${exact(stepsRising.F(5))}}`,
+    `{m:F(3)=0.35+0.026*9=${exact(jump35.F(3))}} and {m:F(1)=0.35+0.026*1=${exact(jump35.F(1))}}`, `{m:P(1<X<=3)=0.584-0.376=${exact(jump35.F(3) - jump35.F(1))}}`, `{m:f(x)=frac(3x^2+1, 10)}, so {m:f(1)=frac(4, 10)=0.4}`, `{m:(4-m)^3=32}, so {m:4-m=${dp4(Math.cbrt(32))}} and {m:m=${dp4(solve(reversed64.F, 0.5, 0, 4))}}`,
     `{m:F(3)=frac(9+18, 40)=${exact(response.F(3))}}, so {m:P(X>3)=1-0.675=${exact(1 - response.F(3))}}`,
     `{m:m=-3+-sqrt(29)}, which is 2.385 or {m:-8.385}`, `{m:q=-3+sqrt(19)=${dp4(-3 + Math.sqrt(19))}}`,
     `{m:F(4)=int(0, 4) frac(t, 20) dt=frac(16, 40)=0.4}`, `{m:P(X>7)=1-F(7)=frac((10-7)^2, 60)=frac(9, 60)=${exact(1 - formTime.F(7))}}`,
@@ -414,4 +420,30 @@ test('no glossary example uses three numbers of a question on the page (a linked
       assert.ok(shared.length < 3, `${entry.id} shares ${shared.join(', ')} with: ${q.text.slice(0, 60)}`);
     }
   }
+});
+
+test('no ladder prints an antiderivative or an evaluated integral: it says what to integrate and between which limits', () => {
+  const ladders = [...page.matchAll(/<ol class="ladder">([\s\S]*?)<\/ol>/g)].map((m) => m[1]);
+  assert.ok(ladders.length > 30);
+  for (const ladder of ladders) assert.doesNotMatch(ladder, /antiderivative (of|is)|\]_/, ladder.slice(0, 80));
+});
+
+test('the wording and data of the review fixes hold', () => {
+  assert.doesNotMatch(page, /trapezoid/, 'a trapezium, in British English');
+  assert.equal([...page.matchAll(/trapezium/g)].length, 3);
+  // Ola: 3x^2/7 on 1..2 has area 1, the 3 cancels the 3 from integrating so the denominator stays 7, and F is 1 at 2
+  assert.ok(Math.abs(integral((x) => (3 * x * x) / 7, 1, 2) - 1) < 1e-9);
+  assert.match(page, /the denominator stays 7\./);
+  assert.match(page, /which is 0 at 1 and 1 at 2\./);
+  // the jump value is s, never c (c is the constant in the flip-it questions)
+  assert.doesNotMatch(page, /P\(X=c\)|F\(c\)/);
+  // each lesson's check set has at least four questions
+  for (const heading of ['Check your knowledge: F in pieces', 'Check your knowledge: part discrete, part continuous [AQA]']) {
+    const start = page.indexOf(`<h2>${heading}</h2>`);
+    const section = page.slice(start, page.indexOf('</section>', start));
+    assert.ok([...section.matchAll(/<div class="q[" ]/g)].length >= 4, heading);
+  }
+  assert.match(page, /medical statistics often plots survival curves/);
+  // the two AQA exam parts that ask for a probability ask for the exact value
+  assert.equal([...page.matchAll(/waits (at most 2|more than 3) minutes\. Give the exact value\./g)].length, 2);
 });
