@@ -9,7 +9,7 @@
 //
 // A drawing of space is not to scale along the x-axis and right angles do not look like right angles, so a normal vector does not
 // look perpendicular to its plane. The figures that ask a question say that the picture cannot decide it.
-import { scene, arrow, edge, mark, finish, r } from '../../alevel/figures/vectors-3d.mjs';
+import { scene, arrow, guide, edge, mark, finish, r } from '../../alevel/figures/vectors-3d.mjs';
 
 /** The planes each picture shows, written once: n . r = k, a point of the plane, and two directions that lie in it. */
 export const PLANES = {
@@ -34,6 +34,19 @@ export const PLANES = {
 };
 
 const along = (point, direction, t) => point.map((entry, axis) => entry + t * direction[axis]);
+const dot = (u, v) => u.reduce((total, entry, axis) => total + entry * v[axis], 0);
+const minus = (u, v) => u.map((entry, axis) => entry - v[axis]);
+
+/**
+ * The right-angled triangle that shows the angle between a line and a plane: P where the line meets the plane, Q one step along
+ * the line from P, and F, the foot of the perpendicular from Q to the plane (Q moved back along the normal). PF is the shadow.
+ */
+export function shadowTriangle({ plane, line }) {
+  const meetsAt = plane.point;
+  const onLine = along(meetsAt, line.direction, 1);
+  const foot = along(onLine, plane.normal, -dot(line.direction, plane.normal) / dot(plane.normal, plane.normal));
+  return { meetsAt, onLine, foot };
+}
 
 /** The four corners of a plane's patch: point +- reach[0] inPlane[0] +- reach[1] inPlane[1], in order round the outline. */
 export function patchCorners({ point, inPlane, reach }) {
@@ -91,10 +104,13 @@ export const FIGURES = {
     patch(st, 'plane', plane);
     lineArrow(st, { name: 'l', line, from: -1.2, to: 1.4, text: 'l', at: 0.12 });
     arrow(st, { name: 'n', from: plane.point, vec: plane.normal, text: 'n', cls: 'curve-c', t: 0.85 });
-    mark(st, { name: 'P', at: plane.point, text: 'P' });
+    const { meetsAt, onLine, foot } = shadowTriangle(PLANES.angle);
+    guide(st, { name: 'shadow', from: meetsAt, vec: minus(foot, meetsAt), text: '\u03b8', t: 0.3 });
+    guide(st, { name: 'drop', from: onLine, vec: minus(foot, onLine), text: '\u03c6', t: 0.25 });
+    mark(st, { name: 'P', at: meetsAt, text: 'P' });
     return finish(st, {
-      title: 'A line crossing a plane at P, and a normal to the plane at P',
-      desc: 'Three axes meet at the origin O, (0, 0, 0). A flat four-sided patch of the plane x + 2y + 2z = 6 is drawn. A straight line l, with direction (1, 0, 2), crosses the plane at the point P at (2, 1, 1). A second arrow n starts at P and points away from the plane at a right angle to it, with components 1, 2 and 2. The picture is not to scale along the x-axis.',
+      title: 'A line crossing a plane at P, its shadow on the plane, and a normal to the plane at P',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). A flat four-sided patch of the plane x + 2y + 2z = 6 is drawn. A straight line l, with direction (1, 0, 2), crosses the plane at the point P at (2, 1, 1). A second arrow n starts at P and points away from the plane at a right angle to it, with components 1, 2 and 2. A dashed line in the plane runs from P to a point below the line: it is the shadow of the line. A second dashed line drops from the line to the end of the shadow, parallel to the normal, so the line, the shadow and the drop make a triangle with a right angle where the drop meets the plane. The angle theta, between the line and its shadow, is marked at P, and the angle phi, between the line and the drop, is marked at the top of the drop. The picture is not to scale along the x-axis, so the right angle does not look like one.',
     });
   },
 

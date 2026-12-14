@@ -58,6 +58,7 @@ export const EXTENSIONS = {
       'solving-equations': 'some equations have fractions in them, and you clear the fractions by multiplying both sides by the denominator.',
       percentages: 'a percentage is a fraction out of 100.',
       ratio: 'each part of a ratio is a fraction of the whole.',
+      'coordinates-graphs': 'a gradient is rise divided by run, so it is often a fraction, such as 2/3.',
       'rearranging-formulae': 'many formulae have fractions in them, and the same rules apply.',
       'probability-basics': 'probabilities can be written as fractions from 0 to 1, and you add and multiply them.',
       'algebraic-fractions': 'the same rules, with letters as well as numbers.',
@@ -318,10 +319,10 @@ export const EXTENSIONS = {
       'solving-equations': 'an equation says that two expressions are equal, and you use algebra to find the unknown.',
       sequences: 'the nth term of a sequence is an algebraic expression.',
       'coordinates-graphs': 'an equation such as y = 2x + 1 describes a whole line of points.',
+      indices: 'x&sup2; means x &times; x, and the laws of powers are written with letters so they work for any number.',
       proof: 'a proof uses letters to stand for any number, so that one chain of algebra covers every case.',
     },
     also: [
-      { id: 'indices', why: 'x&sup2; means x &times; x, and the same laws of powers work with letters.' },
       { id: 'algebraic-fractions', why: 'the rules for fractions work when the numbers are replaced by letters.' },
       { id: 'functions-graphs', why: 'a function is a rule written with a letter, and its graph shows all its values at once.' },
     ],
@@ -352,6 +353,7 @@ export const EXTENSIONS = {
       inequalities: 'solved the same way as equations, except that you turn the sign round when you multiply or divide by a negative number.',
       iteration: 'when no method gives the exact answer, repeating a calculation takes you closer and closer to it.',
       'circle-equation': 'finding a missing coordinate, or the number c in the equation of a tangent, means solving an equation.',
+      'coordinates-graphs': 'where two straight lines cross, their two equations are equal, so you solve an equation with x on both sides.',
     },
     also: [
       { id: 'functions-graphs', why: 'the solutions of an equation are where graphs cross each other or cross the x-axis.' },
@@ -598,10 +600,11 @@ export const EXTENSIONS = {
     deeper: `<p>Indices do not have to be whole numbers. The rules force the meaning. Since 9<sup>1/2</sup> &times; 9<sup>1/2</sup> = 9<sup>1</sup> = 9, 9<sup>1/2</sup> must be 3, the square root. In the same way a<sup>0</sup> = 1 and a<sup>&minus;n</sup> = 1 &divide; a<sup>n</sup>, because they keep the laws working.</p>
 <p>What if the power is the unknown? To solve 2<sup>x</sup> = 10, you need the power that 2 must be raised to in order to give 10. It is a bit more than 3, because 2<sup>3</sup> = 8 and 2<sup>4</sup> = 16. The answer is about 3.32, and the tool that finds it is called a logarithm.</p>
 <p>Powers grow very fast. Each time the power goes up by 1, 2<sup>n</sup> doubles. This is called exponential growth, and it soon beats any amount of steady adding.</p>`,
-    next: {},
+    next: {
+      'percentage-change': 'a repeated percentage change is a multiplier to a power, such as 1.05<sup>n</sup>.',
+    },
     also: [
       { id: 'surds', why: 'a square root can be written as a power: &radic;2 = 2<sup>1/2</sup>.' },
-      { id: 'percentage-change', why: 'a repeated percentage change is a multiplier to a power, such as 1.05<sup>n</sup>.' },
       { id: 'functions-graphs', why: 'graphs of y = 2<sup>x</sup> are exponential graphs.' },
     ],
     alevel: [
@@ -625,6 +628,8 @@ export const EXTENSIONS = {
 <p>The idea reaches further than the flat page. Add a third number, z, for height and you can name any point in space. Or give a point by its distance from the origin and the angle to turn through. These are polar coordinates, and a bearing with a distance is very similar, except that bearings are measured clockwise from north.</p>
 <p>Coordinates let you measure with algebra. The distance between (x&#8321;, y&#8321;) and (x&#8322;, y&#8322;) is &radic;((x&#8322; &minus; x&#8321;)&sup2; + (y&#8322; &minus; y&#8321;)&sup2;), which is Pythagoras. The midpoint is the mean of the x-values and the mean of the y-values.</p>`,
     next: {
+      'simultaneous-equations': 'the answer to two equations is the point where two lines cross.',
+      'quadratic-equations': 'the solutions of a quadratic equation are where its curve crosses the x-axis.',
       'rates-of-change': 'the gradient of a line is a rate of change, and a curve has a different gradient at each point.',
       inequalities: 'the solutions of an inequality in x and y are shown as a shaded region on the graph.',
       'direct-inverse-proportion': 'direct proportion is a straight-line graph through the origin.',
@@ -634,7 +639,6 @@ export const EXTENSIONS = {
       'circle-equation': 'a circle with its centre at the origin has a curved equation, and its tangent is a straight line found with perpendicular gradients.',
     },
     also: [
-      { id: 'simultaneous-equations', why: 'the answer to two equations is the point where two lines cross.' },
       { id: 'compound-measures', why: 'in a distance-time graph the gradient is the speed.' },
     ],
     alevel: [

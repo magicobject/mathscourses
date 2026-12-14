@@ -454,12 +454,13 @@ test('lesson 1: every nth root is found, and each wrong answer is a real slip', 
   const cubesOfOnePlusI = rootsOf(c(1, 1), 3);
   cubesOfOnePlusI.forEach((root) => assert.ok(equalsNumber(powerOf(root, 3), c(1, 1)) && near(Math.hypot(root.re, root.im), polar(cubesOfOnePlusI[0]).r)));
   numberCase('The cube roots of {m:1+i} all have the same modulus', polar(cubesOfOnePlusI[0]).r, [{ value: SQRT2 / 3, says: /divided/ }, { value: SQRT2, says: /itself/ }], { rounding: 0.0006 });
-  // z^4 = -64, the root in the fourth quarter
-  const fourthsOfMinus64 = rootsOf(c(-64), 4);
-  fourthsOfMinus64.forEach((root) => assert.ok(equalsNumber(powerOf(root, 4), c(-64))));
-  const fourthQuarter = fourthsOfMinus64.find((root) => root.re > 0 && root.im < 0);
-  polarCase('The equation {m:z^4=-64} has a root in the fourth quarter', fourthQuarter, [rt('7pi/4', 'turn', undefined, (7 * PI) / 4), rt('pi/4', /\{m:k=0\}, in the first quarter/, undefined, PI / 4)]);
-  assert.ok(equalsNumber(powerOf(fromPolar(2 * SQRT2, PI / 4), 4), c(-64)), 'the first-quarter slip is also a root');
+  // z^6 = -64, the one root in the fourth quarter
+  const sixthsOfMinus64 = rootsOf(c(-64), 6);
+  sixthsOfMinus64.forEach((root) => assert.ok(equalsNumber(powerOf(root, 6), c(-64))));
+  const inFourthQuarter = sixthsOfMinus64.filter((root) => root.re > 1e-9 && root.im < -1e-9);
+  assert.equal(inFourthQuarter.length, 1, 'exactly one root is in the fourth quarter');
+  polarCase('The equation {m:z^6=-64} has exactly one root in the fourth quarter', inFourthQuarter[0], [rt('11pi/6', 'turn', undefined, (11 * PI) / 6), rt('pi/6', /\{m:k=0\}, in the first quarter/, undefined, PI / 6), rt('-pi/2', /imaginary axis/, undefined, -PI / 2)]);
+  assert.ok(equalsNumber(powerOf(fromPolar(2, PI / 6), 6), c(-64)) && equalsNumber(powerOf(fromPolar(2, -PI / 2), 6), c(-64)), 'the slips are also roots, in the wrong place');
   // the step between neighbouring roots of z^5 = w is 2 pi / 5, for several w
   for (const w of [c(1), c(-3, 4), c(0, -2)]) {
     const fifths = rootsOf(w, 5);
@@ -533,18 +534,18 @@ test('lesson 3: every corner, side and area is worked out, and each wrong answer
     { value: shoelace([c(0), squareCorners[0], squareCorners[1]]), says: /one of the four triangles/ },
   ]);
   // the figure the next question shows, and the next corner of the hexagon read from the picture
-  const [vertexA] = readPoints(FIGURES['complex-roots-find-vertex']());
-  assert.ok(same(vertexA, c(1, SQRT3), 1e-9) && near(polar(vertexA).r, 2));
-  polarCase('The diagram shows the point {m:A}, one corner of a regular hexagon', polygon(vertexA, 6)[1], [
-    rt('(2, pi)', /third of a turn/, 2, polar(mul(vertexA, unit(TURN / 3))).theta),
-    rt('(2, 0)', /clockwise/, 2, 0),
+  const [vertexP] = readPoints(FIGURES['complex-roots-find-vertex']());
+  assert.ok(same(vertexP, c(0, 4), 1e-9) && near(polar(vertexP).r, 4), 'the figure marks P at 4i, as the question says');
+  polarCase('The point {m:P} is {m:4i}. It is one corner of a regular hexagon', polygon(vertexP, 6)[1], [
+    rt('(4, -5pi/6)', /third of a turn/, 4, polar(mul(vertexP, unit(TURN / 3))).theta),
+    rt('(4, pi/6)', /clockwise/, 4, polar(mul(vertexP, unit(-TURN / 6))).theta),
   ]);
-  // (z - 1)^3 = 8
-  const shiftedRoots = rootsOf(c(8), 3).map((root) => add(root, c(1)));
-  shiftedRoots.forEach((root) => assert.ok(equalsNumber(powerOf(sub(root, c(1)), 3), c(8))));
-  listCase('Solve {m:(z-1)^3=8}', shiftedRoots, [
-    { roots: rootsOf(c(8), 3), says: /add 1/ },
-    { roots: rootsOf(c(8), 3).map((root) => sub(root, c(1))), says: /subtracted 1 instead of adding it/ },
+  // (z + 1)^4 = 16
+  const shiftedRoots = rootsOf(c(16), 4).map((root) => sub(root, c(1)));
+  shiftedRoots.forEach((root) => assert.ok(equalsNumber(powerOf(add(root, c(1)), 4), c(16))));
+  listCase('Solve {m:(z+1)^4=16}', shiftedRoots, [
+    { roots: rootsOf(c(16), 4), says: /take 1 from each/ },
+    { roots: rootsOf(c(16), 4).map((root) => add(root, c(1))), says: /added 1 instead of taking it away/ },
   ]);
   noProblems();
 });
