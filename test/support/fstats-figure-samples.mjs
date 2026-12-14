@@ -1,6 +1,6 @@
 // One sample of each figure the Further Statistics library adds (src/book/fstats/figure-lib.mjs), shared by the unit
 // test (test-unit/fstats-figures.test.mjs) and the browser spec (test/fstats-figures.spec.ts).
-import { eventLine, barsWithMean, trialStrip, densityCurve, comparisonBars, horizontalBars } from '../../src/book/fstats/figure-lib.mjs';
+import { eventLine, barsWithMean, trialStrip, densityCurve, comparisonBars, horizontalBars, scatterWithGuides } from '../../src/book/fstats/figure-lib.mjs';
 
 // The chi-squared density with 4 degrees of freedom, written out here (the sample needs no library of its own).
 const chiSquaredFour = (x) => (x <= 0 ? 0 : (x * Math.exp(-x / 2)) / 4);
@@ -15,4 +15,5 @@ export const SAMPLES = {
   densityCurve: () => densityCurve({ fn: chiSquaredFour, second: chiSquaredTwo, legend: ['4 degrees of freedom', '2 degrees of freedom'], domain: [0, 16], shade: [{ from: 9.488, to: 16 }], marks: [{ x: 9.488, label: 'critical value 9.488' }], xticks: [0, 4, 8, 12, 16], xlabel: 'Value of the statistic', ...meta('dc') }),
   comparisonBars: () => comparisonBars({ categories: ['0', '1', '2', '3 or more'], observed: [18, 25, 11, 6], expected: [16.2, 24.3, 13.5, 6], xlabel: 'Number of goals', ...meta('cb') }),
   horizontalBars: () => horizontalBars({ categories: ['Lectures, distinction', 'Lectures, merit', 'Online, pass'], values: [3.6, 0.4, 1.25], xlabel: 'Contribution', ...meta('hb') }),
+  scatterWithGuides: () => scatterWithGuides({ points: [[1, 3], [2, 7], [4, 6], [5, 10]], line: [2, 1.5], meanLines: { x: 3, y: 6.5 }, meanPoint: true, residuals: true, lineOfXOnY: [-1, 0.6], lineLabels: [{ at: [5.5, 9], text: 'y on x' }], x: [0, 6, 1], y: [0, 12, 2], xlabel: 'x', ylabel: 'y', ...meta('sg') }),
 };

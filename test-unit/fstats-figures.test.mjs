@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fstats from '../src/book/fstats/figure-lib.mjs';
 import * as stats from '../src/book/stats/figure-lib.mjs';
-import { eventLine, barsWithMean, trialStrip, densityCurve, comparisonBars, horizontalBars } from '../src/book/fstats/figure-lib.mjs';
+import { eventLine, barsWithMean, trialStrip, densityCurve, comparisonBars, horizontalBars, scatterWithGuides } from '../src/book/fstats/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fstats-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -137,6 +137,36 @@ test('horizontal bars draw one bar per category, its length the value on the axi
   assert.throws(() => horizontalBars({ categories: ['a', 'b'], values: [1, 2], xlabel: 'x', id: 'h', title: 't', desc: ' ' }), /desc/);
 });
 
+test('scatterWithGuides adds mean lines, the mean point, residuals to the given line and a line of x on y, each where its numbers say', () => {
+  const svg = SAMPLES.scatterWithGuides();
+  assert.match(svg, /data-figure="scatterWithGuides"/);
+  assert.deepEqual(numbers(svg, 'data-mean-x'), [3]);
+  assert.deepEqual(numbers(svg, 'data-mean-y'), [6.5]);
+  assert.match(svg, /data-mean-point="3,6.5"/);
+  assert.match(svg, />mean of x = 3</);
+  assert.match(svg, />mean of y = 6.5</);
+  // each residual is the point's y minus the line 2 + 1.5x, and runs from the point to the line
+  assert.deepEqual(numbers(svg, 'data-residual'), [-0.5, 2, -2, 0.5]);
+  const pixel = (attribute, value) => Number(new RegExp(`data-tick-${attribute}="${value}" x="([\\d.]+)" y="([\\d.]+)"`).exec(svg)[attribute === 'x' ? 1 : 2]) - (attribute === 'y' ? 7 : 0);
+  const [x0, x6, y0, y12] = [pixel('x', 0), pixel('x', 6), pixel('y', 0), pixel('y', 12)];
+  const X = (x) => x0 + (x / 6) * (x6 - x0);
+  const Y = (y) => y0 + (y / 12) * (y12 - y0);
+  const residual = /data-x="2" data-residual="2" x1="([\d.]+)" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)"/.exec(svg).slice(1).map(Number);
+  assert.ok(Math.abs(residual[0] - X(2)) < 0.02 && Math.abs(residual[1] - Y(7)) < 0.02 && Math.abs(residual[2] - Y(5)) < 0.02, residual.join(' '));
+  const meanX = Number(/data-mean-x="3" x1="([\d.]+)"/.exec(svg)[1]);
+  assert.ok(Math.abs(meanX - X(3)) < 0.02);
+  assert.match(svg, /class="curve line-x-on-y" data-line-c="-1" data-line-d="0.6"/);
+  assert.match(svg, /class="line given-line"/, 'the given line of y on x is still drawn');
+  assert.match(svg, />y on x</);
+  const plain = scatterWithGuides({ points: [[1, 1], [2, 2]], x: [0, 3, 1], y: [0, 3, 1], xlabel: 'x', ylabel: 'y', ...meta('p') });
+  assert.doesNotMatch(plain, /mean-line|residual|line-x-on-y/);
+  assert.throws(() => scatterWithGuides({ points: [[1, 1]], residuals: true, x: [0, 3, 1], y: [0, 3, 1], xlabel: 'x', ...meta('p') }), /given line/);
+  assert.throws(() => scatterWithGuides({ points: [[1, 1]], meanLines: { x: 9, y: 1 }, x: [0, 3, 1], y: [0, 3, 1], xlabel: 'x', ...meta('p') }), /inside the axes/);
+  assert.throws(() => scatterWithGuides({ points: [[1, 1]], meanPoint: true, x: [0, 3, 1], y: [0, 3, 1], xlabel: 'x', ...meta('p') }), /meanLines/);
+  assert.throws(() => scatterWithGuides({ points: [[1, 1]], lineOfXOnY: [1, 0], x: [0, 3, 1], y: [0, 3, 1], xlabel: 'x', ...meta('p') }), /d not 0/);
+  assert.throws(() => scatterWithGuides({ points: [[1, 1]], x: [0, 3, 1], y: [0, 3, 1], xlabel: 'x', id: 'p', title: '', desc: 'd' }), /title/);
+});
+
 const PINNED = {
   eventLine: '1cfd7bf430aae96e',
   barsWithMean: '72c4fa369f441ab1',
@@ -144,6 +174,7 @@ const PINNED = {
   densityCurve: 'd20be44d6f10617b',
   comparisonBars: '3d7d114908fdbbd3',
   horizontalBars: 'fab027d0c8a8bf54',
+  scatterWithGuides: '4fbc50f4d130a8c8',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {

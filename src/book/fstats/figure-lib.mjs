@@ -8,6 +8,8 @@
 //                                                   marked values; a second curve dashed and a third dotted
 //   comparisonBars({ categories, observed, expected })  observed bars solid beside expected bars hatched
 //   horizontalBars({ categories, values })          one solid horizontal bar per named category (long names fit)
+//   scatterWithGuides({ meanLines, meanPoint, residuals, lineOfXOnY, lineLabels })  a scatter diagram with dashed
+//                                                   mean lines, residuals to the given line and a line of x on y
 import { distributionBars, normalCurve, scatter, histogram } from '../stats/figure-lib.mjs';
 import { plane, label } from '../alevel/figure-lib.mjs';
 
@@ -225,4 +227,66 @@ export function horizontalBars({ categories, values, xlabel, xStep, id, title, d
     p.raw(`<text class="svg-t small" data-label="${i + 1}" x="${fmt(left - 12)}" y="${fmt(centre + 7)}" text-anchor="end">${label(String(name))}</text>`);
   });
   return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="horizontalBars" data-categories="${categories.length}"`);
+}
+
+const tickPositions = (svg, axis) => [...svg.matchAll(new RegExp(`data-tick-${axis}="([-\\d.]+)" x="([\\d.]+)" y="([\\d.]+)"`, 'g'))]
+  .map((m) => ({ value: Number(m[1]), x: Number(m[2]), y: Number(m[3]) }));
+/** The linear map from a data value to a pixel, read back from two ticks of the picture's own axis. */
+const axisMap = (ticks, pixelOf) => {
+  if (ticks.length < 2) throw new Error('scatterWithGuides: each axis needs at least two ticks');
+  const [first, last] = [ticks[0], ticks[ticks.length - 1]];
+  const scale = (pixelOf(last) - pixelOf(first)) / (last.value - first.value);
+  return (value) => pixelOf(first) + (value - first.value) * scale;
+};
+
+/**
+ * The Statistics scatter diagram (with its dashed given line of y on x, if any) plus, each only when asked for:
+ * meanLines: { x, y } dashed lines at the two means, labelled; meanPoint: true a hollow square at (mean of x, mean of y);
+ * residuals: true a dotted vertical segment from each point to the given line (data-residual = y minus the line);
+ * lineOfXOnY: [c, d] the line x = c + d y, solid, clipped to the axes. Every position is read back from the picture's
+ * own ticks, so the extras always agree with the points.
+ */
+export function scatterWithGuides({ meanLines, meanPoint = false, residuals = false, lineOfXOnY, lineLabels, ...scatterOptions }) {
+  const svg = scatter(scatterOptions);
+  const [xmin, xmax] = scatterOptions.x;
+  const [ymin, ymax] = scatterOptions.y;
+  const X = axisMap(tickPositions(svg, 'x'), (tick) => tick.x);
+  const Y = axisMap(tickPositions(svg, 'y'), (tick) => tick.y - 7); // a y tick's label sits 7 below its line
+  const extra = [];
+  if (meanLines) {
+    const { x: meanX, y: meanY } = meanLines;
+    if (!Number.isFinite(meanX) || !Number.isFinite(meanY) || meanX < xmin || meanX > xmax || meanY < ymin || meanY > ymax) throw new Error('scatterWithGuides: the means must be inside the axes');
+    extra.push(`<line class="guide mean-line" data-mean-x="${num(meanX)}" x1="${fmt(X(meanX))}" y1="${fmt(Y(ymin))}" x2="${fmt(X(meanX))}" y2="${fmt(Y(ymax))}"/>`);
+    extra.push(`<line class="guide mean-line" data-mean-y="${num(meanY)}" x1="${fmt(X(xmin))}" y1="${fmt(Y(meanY))}" x2="${fmt(X(xmax))}" y2="${fmt(Y(meanY))}"/>`);
+    const [anchor, textX] = anchoredAt(X(meanX));
+    extra.push(`<text class="svg-t small mean-label" x="${fmt(textX)}" y="${fmt(Y(ymax) + 22)}" text-anchor="${anchor}">${label(`mean of x = ${num(meanX)}`)}</text>`);
+    extra.push(`<text class="svg-t small mean-label" x="${fmt(X(xmax) - 6)}" y="${fmt(Y(meanY) - 10)}" text-anchor="end">${label(`mean of y = ${num(meanY)}`)}</text>`);
+  }
+  if (meanPoint) {
+    if (!meanLines) throw new Error('scatterWithGuides: give meanLines to mark the mean point');
+    extra.push(`<rect class="axis mean-point" data-mean-point="${num(meanLines.x)},${num(meanLines.y)}" x="${fmt(X(meanLines.x) - 8)}" y="${fmt(Y(meanLines.y) - 8)}" width="16" height="16" fill="none"/>`);
+  }
+  if (residuals) {
+    if (!scatterOptions.line) throw new Error('scatterWithGuides: residuals need the given line');
+    const [a, b] = scatterOptions.line;
+    for (const [px, py] of scatterOptions.points) {
+      const onLine = a + b * px;
+      extra.push(`<line class="guide-dot residual" data-x="${num(px)}" data-residual="${num(py - onLine)}" x1="${fmt(X(px))}" y1="${fmt(Y(py))}" x2="${fmt(X(px))}" y2="${fmt(Y(onLine))}"/>`);
+    }
+  }
+  if (lineOfXOnY) {
+    const [c, d] = lineOfXOnY;
+    if (!Number.isFinite(c) || !Number.isFinite(d) || d === 0) throw new Error('scatterWithGuides: the line of x on y needs numbers c and d, with d not 0');
+    // x = c + d y, kept to the part of the line inside the axes
+    const ends = [ymin, ymax].map((y) => [c + d * y, y])
+      .map(([x, y]) => (x < xmin ? [xmin, (xmin - c) / d] : x > xmax ? [xmax, (xmax - c) / d] : [x, y]));
+    if (ends.some(([x, y]) => y < ymin - 1e-9 || y > ymax + 1e-9) || Math.hypot(ends[1][0] - ends[0][0], ends[1][1] - ends[0][1]) === 0) throw new Error('scatterWithGuides: the line of x on y misses the axes');
+    extra.push(`<line class="curve line-x-on-y" data-line-c="${num(c)}" data-line-d="${num(d)}" x1="${fmt(X(ends[0][0]))}" y1="${fmt(Y(ends[0][1]))}" x2="${fmt(X(ends[1][0]))}" y2="${fmt(Y(ends[1][1]))}"/>`);
+  }
+  for (const { at: [lx, ly], text } of lineLabels ?? []) {
+    if (!(lx >= xmin && lx <= xmax && ly >= ymin && ly <= ymax) || !text) throw new Error('scatterWithGuides: a line label needs a place inside the axes and some text');
+    const [anchor, textX] = anchoredAt(X(lx));
+    extra.push(`<text class="svg-t small line-label" x="${fmt(textX)}" y="${fmt(Y(ly))}" text-anchor="${anchor}">${label(text)}</text>`);
+  }
+  return svg.replace('</svg>', `${extra.join('')}</svg>`).replace('data-figure="scatter"', 'data-figure="scatterWithGuides"');
 }
