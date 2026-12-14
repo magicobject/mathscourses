@@ -1,0 +1,930 @@
+<main class="book strand-fs-testing" data-calc="scientific" data-book-page="topic" data-topic="chi-squared-goodness-of-fit">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis tests &middot; Part 1</span>
+      <h1>Chi-squared goodness of fit tests</h1>
+      <p class="lead">A die is rolled 120 times and a four comes up 29 times. Is the die fair? A football league wonders whether goals per match follow a Poisson distribution. A goodness of fit test answers questions like these: a model predicts how many results should fall in each class, and the same chi-squared statistic as in a test for association measures how far the data are from the prediction.</p>
+      <p class="where-use"><b>Where you will use this:</b> whenever a later topic assumes a model for counts, such as a Poisson or a binomial distribution, this is how to check that the data back it up. On OCR A, the same test is used for continuous models too.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Chi-squared goodness of fit tests</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:O} and {m:E} are observed and expected frequencies, {m:X^2} is the test statistic and {m:chi^2} names the distribution it is compared with, as in the test for association. {m:nu} is the number of degrees of freedom. {m:N} is the total number of observations. A model&rsquo;s variable takes a letter from its context: {m:G} for goals, {m:S} for seeds that grow, {m:A} for attempts. {m:p} in {m:B(n, p)} or {m:"Geo"(p)} is a probability of success; in the table, a column headed {m:p=0.05} is a tail probability.</p>
+    <p><b>Reading the table.</b> The table of the chi-squared distribution is in a box you can open in lesson 2. It gives upper-tail values. OCR A prints the same numbers as the value with probability 0.95 below it, so in its booklet you read the 0.95 column for a 5% test.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.218" data-mode="value">
+      <p class="qtext">{m:Y sim "Po"(2.6)}. Find {m:P(Y=3)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the Poisson probability function.</li><li>{m:P(Y=3)=frac(e^(-2.6)*2.6^3, 3!)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.736">That is {m:P(Y<=3)}. The question asks for exactly 3.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y=3)=0.217572}, which is 0.218.</p></div>
+    </div>
+    <div class="q" data-answers="0.244" data-mode="value">
+      <p class="qtext">{m:Y sim B(6, 0.35)}. Find {m:P(Y=1)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the binomial probability function.</li><li>There are {m:nCr(6, 1)} ways to place the 1 success.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0406">That leaves out {m:nCr(6, 1)=6}, the number of ways to choose which trial is the success.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y=1)=6*0.35*0.65^5=0.243661}, which is 0.244.</p></div>
+    </div>
+    <div class="q" data-answers="0.512" data-mode="value">
+      <p class="qtext">{m:Y sim "Geo"(0.2)}. Find {m:P(Y>3)}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>More than 3 trials means the first 3 are all failures.</li><li>Which probability is a failure, and how many failures in a row are needed?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1024">That is {m:P(Y=4)}. More than 3 includes every trial from 4 on.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y>3)=0.8^3=0.512}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A cell has observed frequency 26 and expected frequency 18. A test for association has a 4 by 4 table. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>Use (rows minus 1) times (columns minus 1).</li><li>The frequencies in the cell do not matter here.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is the number of cells. Use (rows minus 1) times (columns minus 1).</li>
+      </ul>
+      <div class="solution"><p>{m:nu=(4-1)(4-1)=9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expected frequencies need action before a chi-squared test?</p>
+      <ul class="options">
+        <li data-correct>Any expected frequency below 5: combine its class with a neighbour first</li>
+        <li data-why="The rule is about expected frequencies, not observed ones.">Any observed frequency below 5</li>
+        <li data-why="A big gap between O and E is evidence, not a problem.">Any cell where {m:O} and {m:E} are far apart</li>
+      </ul>
+      <ol class="ladder"><li>Which frequency does the rule of 5 apply to?</li><li>What do you do about it?</li></ol>
+      <div class="solution"><p>The rule is that every expected frequency is at least 5. A class below that is combined with a neighbour before {m:X^2} is worked out.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Does a model fit? Expected frequencies from probabilities</h2>
+    <p><b>An example first.</b> A spinner is meant to land on red, blue, green and yellow with probabilities 0.4, 0.3, 0.2 and 0.1. It is spun 150 times. If the model is right, about {m:0.4*150=60} spins should land on red. The data are below.</p>
+    <div class="data-region" role="region" aria-label="150 spins of a spinner" tabindex="0">
+    <table class="data-table">
+      <caption>150 spins of a spinner</caption>
+      <thead><tr><th scope="col">Colour</th><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Green</th><th scope="col">Yellow</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Observed</th><td>66</td><td>41</td><td>27</td><td>16</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> a {term:goodness-of-fit|goodness of fit} test.</p>
+      <ul class="tick">
+        <li>{m:H_0}: the model fits the data (say which model). {m:H_1}: the model does not fit.</li>
+        <li>Each expected frequency is the model&rsquo;s probability for that class times the total: {m:E=N*P("class")}. The expected frequencies add up to {m:N}.</li>
+        <li>{m:X^2} is worked out exactly as before, from every class: the sum of {m:frac((O-E)^2, E)}. Only big values are evidence against the model, so the test uses the upper tail.</li>
+        <li>If the model is given in full, the only {term:constraint|constraint} is that the totals agree, so {m:nu="number of classes"-1}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: is the spinner as described?</h3>
+      <p>Test, at the 5% level, whether the spinner lands with the probabilities 0.4, 0.3, 0.2, 0.1.</p>
+      <ol class="steps"><li>{m:H_0}: the probabilities are 0.4, 0.3, 0.2, 0.1. {m:H_1}: they are not.</li><li>{m:E}: {m:0.4*150=60}, {m:0.3*150=45}, {m:0.2*150=30}, {m:0.1*150=15}.</li><li>The contributions are {m:frac(6^2, 60)=0.6}, {m:frac(4^2, 45)=0.355556}, {m:frac(3^2, 30)=0.3} and {m:frac(1^2, 15)=0.066667}, so {m:X^2=1.322222}, which is 1.32.</li><li>4 classes and nothing estimated, so {m:nu=3}. The 5% critical value is 7.815, and 1.32 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the spinner does not land with the stated probabilities.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A model gives four classes the probabilities 0.5, 0.25, 0.15 and 0.1, and there are 80 observations.</p>
+      <ol class="steps"><li>The first two expected frequencies are 40 and 20.</li><li>The third is {m:0.15*80=} <span class="blank" data-answers="12">___</span>.</li><li>The fourth, by taking away from the total, is <span class="blank" data-answers="8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.15*80=12}, and {m:80-40-20-12=8}, which is {m:0.1*80} as it should be.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: expected frequencies from a model</h2>
+    <div class="q" data-answers="91" data-mode="value">
+      <p class="qtext">A model gives a class probability 0.35, and there are 260 observations. Find the expected frequency of that class. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the probability by the number of observations.</li><li>{m:E=N*P("class")}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.35">That is the probability. Multiply it by the 260 observations to get a frequency.</li>
+      </ul>
+      <div class="solution"><p>{m:E=0.35*260=91}.</p></div>
+    </div>
+    <div class="q" data-answers="2.08" data-mode="value">
+      <p class="qtext">A model gives three classes the probabilities 0.5, 0.3 and 0.2. Out of 100 observations, the observed frequencies are 52, 24 and 24. Find the chi-squared statistic, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The expected frequencies are 100 times the probabilities.</li><li>Add the three contributions {m:frac((O-E)^2, E)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.24">That divides each squared gap by {m:O}. Divide by {m:E}.</li>
+      </ul>
+      <div class="solution"><p>The expected frequencies are 50, 30 and 20, so {m:X^2=0.08+1.2+0.8=2.08}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student&rsquo;s expected frequencies for a goodness of fit test add up to 97, but there were 100 observations. What does that show?</p>
+      <ul class="options">
+        <li data-correct>A mistake: the expected frequencies must add up to the number of observations</li>
+        <li data-why="Rounding to 2 decimal places can move the total by a few hundredths, never by 3.">Nothing: rounding always does this</li>
+        <li data-why="The rule of 5 is about each expected frequency, not about the total.">That the classes need combining</li>
+      </ul>
+      <ol class="ladder"><li>What do the model&rsquo;s probabilities add up to?</li><li>So what must {m:N} times them add up to?</li></ol>
+      <div class="solution"><p>The probabilities add up to 1, so the expected frequencies add up to {m:N}. Usually the last class has been left out or worked out wrongly.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A model is given in full (no number is worked out from the data) and has 6 classes. How many degrees of freedom does the test have?</p>
+      <ul class="options">
+        <li data-correct>5</li>
+        <li data-why="The only constraint is that the totals agree, which costs one degree of freedom.">6</li>
+        <li data-why="No parameter was estimated, so only the totals constraint is taken off.">4</li>
+      </ul>
+      <ol class="ladder"><li>How many constraints are there?</li><li>Take that from the number of classes.</li></ol>
+      <div class="solution"><p>The totals must agree: one constraint. So {m:nu=6-1=5}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. A model given in full: uniform and given ratios</h2>
+    <p><b>An example first.</b> A die is rolled 120 times. If it is fair, each face is equally likely, so each expected frequency is {m:frac(120, 6)=20}. That model, every class equally likely, is a discrete uniform distribution.</p>
+    <div class="data-region" role="region" aria-label="120 rolls of a die" tabindex="0">
+    <table class="data-table">
+      <caption>120 rolls of a die</caption>
+      <thead><tr><th scope="col">Face</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Observed</th><td>12</td><td>27</td><td>14</td><td>29</td><td>16</td><td>22</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> a model given in full.</p>
+      <ul class="tick">
+        <li>Uniform: every expected frequency is {m:frac(N, "number of classes")}.</li>
+        <li>Given ratios, such as 9 : 3 : 3 : 1: add the parts ({m:9+3+3+1=16}), and each class expects its share, {m:frac(9, 16)*N} and so on.</li>
+        <li>Nothing is worked out from the data, so {m:nu="number of classes"-1}.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:chi-squared-goodness-of-fit-tail}<figcaption>The {m:chi^2} distribution with 3 degrees of freedom. The hatched tail beyond 7.815 has probability 0.05.</figcaption></figure>
+    <details class="table-box"><summary>The table of the chi-squared distribution</summary>
+    {table-chi-squared}
+    </details>
+    <div class="worked">
+      <h3>Worked example: is the die fair?</h3>
+      <p>Test, at the 5% level, whether the die is fair.</p>
+      <ol class="steps"><li>{m:H_0}: the die is fair (a discrete uniform distribution on 1 to 6). {m:H_1}: it is not fair.</li><li>Every {m:E=20}. The contributions are 3.2, 2.45, 1.8, 4.05, 0.8 and 0.2, so {m:X^2=12.5}.</li><li>6 classes, nothing estimated: {m:nu=5}. The 5% critical value is 11.07.</li><li>12.5 is bigger than 11.07, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the die is not fair.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a 9 : 3 : 3 : 1 ratio</h3>
+      <p>A genetics model says four kinds of plant appear in the ratio 9 : 3 : 3 : 1. Of 160 plants, 101, 24, 25 and 10 are of the four kinds. Test, at the 5% level, whether the ratio fits.</p>
+      <ol class="steps"><li>{m:H_0}: the kinds appear in the ratio 9 : 3 : 3 : 1. {m:H_1}: they do not.</li><li>{m:E}: {m:frac(9, 16)*160=90}, then 30, 30 and 10.</li><li>The contributions are {m:frac(11^2, 90)=1.344444}, {m:frac(6^2, 30)=1.2}, {m:frac(5^2, 30)=0.833333} and 0, so {m:X^2=3.377778}, which is 3.38.</li><li>{m:nu=3}, and the 5% critical value is 7.815. 3.38 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the plants do not appear in the ratio 9 : 3 : 3 : 1.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A model says three kinds appear in the ratio 1 : 2 : 1. Of 200 seen, 41, 108 and 51 are of the three kinds.</p>
+      <ol class="steps"><li>The expected frequencies are 50, <span class="blank" data-answers="100">___</span> and 50.</li><li>The contributions are 1.62, 0.64 and 0.02, so {m:X^2=} <span class="blank" data-answers="2.28">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(2, 4)*200=100}, and {m:X^2=1.62+0.64+0.02=2.28}. With {m:nu=2}, the 5% critical value is 5.991, so the ratio is not rejected.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: uniform and given ratios</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A call centre takes 150 calls in a week, on 5 weekdays: 36, 24, 27, 33 and 30. Find the chi-squared statistic for a test of whether calls are spread evenly over the days, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Each expected frequency is 150 shared equally between the days.</li><li>Add the five contributions.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.11">That divides each squared gap by {m:O}. Divide by {m:E}.</li>
+      </ul>
+      <div class="solution"><p>Every {m:E=30}. The contributions are 1.2, 1.2, 0.3, 0.3 and 0, so {m:X^2=3}.</p></div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">A model says three kinds appear in the ratio 5 : 2 : 1. There are 240 observations. Find the expected frequency of the kind with ratio 2. Type the number only.</p>
+      <ol class="ladder"><li>Add the parts of the ratio first.</li><li>The kind gets its share of 240.</li></ol>
+      <ul class="wrong">
+        <li data-if="80">That shares 240 equally between the 3 kinds. Use the ratio.</li>
+      </ul>
+      <div class="solution"><p>There are {m:5+2+1=8} parts, so {m:E=frac(2, 8)*240=60}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A model says four kinds appear in the ratio 5 : 4 : 2 : 1. How many degrees of freedom does a goodness of fit test have? Type the number only.</p>
+      <ol class="ladder"><li>Is anything worked out from the data?</li><li>Take 1 from the number of classes.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">The totals must agree: take 1 from the number of classes.</li>
+      </ul>
+      <div class="solution"><p>{m:nu=4-1=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of whether a model with 4 classes and nothing estimated fits gives {m:X^2=8.9}. What is the decision at the 5% level?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}: with 3 degrees of freedom the critical value is 7.815</li>
+        <li data-why="8.9 is bigger than the critical value, so the result is significant.">Do not reject {m:H_0}: 8.9 is bigger than 7.815</li>
+        <li data-why="4 classes with nothing estimated gives 3 degrees of freedom, not 4.">Do not reject {m:H_0}: with 4 degrees of freedom the critical value is 9.488</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:nu} first.</li><li>Compare 8.9 with the 5% critical value.</li></ol>
+      <div class="solution"><p>{m:nu=3}, and the 5% critical value is 7.815. 8.9 is bigger, so reject {m:H_0}: there is evidence that the model does not fit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Estimating a parameter costs a degree of freedom</h2>
+    <p><b>An example first.</b> To test whether goals per match follow a Poisson distribution, you need {m:lambda}. If nobody tells you, you estimate it from the data: the mean number of goals. But then the model is made to agree with the data on its mean as well as on the total. That is a second constraint, and it makes the fit look better than it really is, so it must be paid for.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <p><b>Degrees of freedom = number of classes &minus; 1 &minus; number of parameters estimated</b></p>
+      <ul class="tick">
+        <li>&ldquo;Classes&rdquo; means the number of classes after any combining (lesson 7).</li>
+        <li>An {term:estimated-parameter|estimated parameter} is a number in the model worked out from the data, such as {m:lambda} from the mean. A parameter given by the question costs nothing.</li>
+        <li>Each constraint (the total, and each estimated parameter) fixes one more class once the others are known.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same model, given or estimated</h3>
+      <p>A Poisson model is fitted to data in 6 classes. Find {m:nu} when {m:lambda} is given, and when it is estimated from the data.</p>
+      <ol class="steps"><li>Given: one constraint, the total. {m:nu=6-1=5}.</li><li>Estimated: two constraints. {m:nu=6-1-1=4}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A binomial model {m:B(4, p)} has 5 classes (0 to 4 successes), and {m:p} is estimated from the data.</p>
+      <ol class="steps"><li>{m:nu=5-1-1=} <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>One degree of freedom for the total and one for the estimate of {m:p}: {m:nu=3}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: estimated parameters</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A Poisson model is fitted to data in 7 classes, with {m:lambda} estimated from the mean of the data. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>Take 1 for the total.</li><li>Take 1 more for each parameter estimated.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That takes off only the total. Estimating {m:lambda} costs another degree of freedom.</li>
+      </ul>
+      <div class="solution"><p>{m:nu=7-1-1=5}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A binomial model is fitted to data in 7 classes, with the probability of success, 0.3, given by a theory. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>Is any parameter worked out from the data?</li><li>So only the total is a constraint.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">Nothing was estimated: 0.3 was given. Take off 1 for the total only.</li>
+      </ul>
+      <div class="solution"><p>Nothing is estimated, so {m:nu=7-1=6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does estimating {m:lambda} from the data cost a degree of freedom?</p>
+      <ul class="options">
+        <li data-correct>The model is made to agree with the data on the mean, so it fits better than a model chosen in advance would</li>
+        <li data-why="Estimating does not change the number of classes.">It removes a class from the table</li>
+        <li data-why="The expected frequencies still add up to N either way.">The expected frequencies no longer add up to {m:N}</li>
+      </ul>
+      <ol class="ladder"><li>What extra thing does the model now share with the data?</li><li>Does that make the fit look better or worse?</li></ol>
+      <div class="solution"><p>Fitting {m:lambda} to the data forces the model to match the data&rsquo;s mean: one more constraint, so one fewer free class.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test has 4 degrees of freedom and 6 classes. What does that tell you?</p>
+      <ul class="options">
+        <li data-correct>One parameter was estimated from the data</li>
+        <li data-why="With nothing estimated, 6 classes give 5 degrees of freedom.">Nothing was estimated</li>
+        <li data-why="Two estimates would give 6 &minus; 1 &minus; 2 = 3.">Two parameters were estimated</li>
+      </ul>
+      <ol class="ladder"><li>Start from {m:6-1=5}.</li><li>What made it go down to 4?</li></ol>
+      <div class="solution"><p>{m:6-1=5}, and one more degree of freedom has gone: one parameter was estimated.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Fitting a binomial distribution</h2>
+    <p><b>An example first.</b> A gardener sows 4 seeds in each of 160 trays and counts how many grow in each tray. If each seed grows independently with the same probability, {m:S}, the number that grow in a tray, has a binomial distribution {m:B(4, p)}.</p>
+    <div class="data-region" role="region" aria-label="Seeds that grew in 160 trays of 4" tabindex="0">
+    <table class="data-table">
+      <caption>Seeds that grew in 160 trays of 4</caption>
+      <thead><tr><th scope="col">Seeds that grew</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Trays</th><td>14</td><td>30</td><td>55</td><td>46</td><td>15</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> fitting {m:B(n, p)}.</p>
+      <ul class="tick">
+        <li>If {m:p} is not given, estimate it: the mean of the data is {m:n*p}, so {m:p=frac("mean", n)}.</li>
+        <li>Each {m:E=N*P(S=s)}, from the binomial probability function.</li>
+        <li>{m:nu="classes"-1}, or {m:"classes"-2} if {m:p} was estimated.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: do the seeds fit a binomial model?</h3>
+      <p>Test, at the 5% level, whether {m:S} can be modelled by a binomial distribution.</p>
+      <ol class="steps"><li>{m:H_0}: {m:S} has a binomial distribution {m:B(4, p)}. {m:H_1}: it does not.</li><li>The total number of seeds that grew is {m:0*14+1*30+2*55+3*46+4*15=338}, so the mean is {m:frac(338, 160)=2.1125}, and {m:p=frac(2.1125, 4)=0.528125}.</li><li>{m:E=160*P(S=s)}: 7.93, 35.51, 59.62, 44.49, 12.45. All are at least 5.</li><li>The contributions add up to {m:X^2=6.4297}, which is 6.43.</li><li>5 classes, {m:p} estimated: {m:nu=5-1-1=3}, and the 5% critical value is 7.815. 6.43 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that a binomial model does not fit the number of seeds that grow.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>80 families with 3 children are asked how many are girls: 0, 1, 2 or 3. The model is {m:B(3, 0.5)}, with nothing estimated. The observed frequencies are 12, 27, 31 and 10.</p>
+      <ol class="steps"><li>{m:E} for 0 girls is {m:80*0.125=10}. For 1 girl, {m:E=80*3*0.5^3=} <span class="blank" data-answers="30">___</span>.</li><li>The four contributions add up to {m:X^2=} <span class="blank" data-answers="0.733">___</span> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:80*0.375=30}. The expected frequencies are 10, 30, 30, 10, and {m:X^2=0.4+0.3+0.033333+0=0.733333}, which is 0.733.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: fitting a binomial</h2>
+    <div class="q" data-answers="0.3" data-mode="value">
+      <p class="qtext">A binomial model {m:B(6, p)} is fitted to some data whose mean is 1.8. Estimate {m:p}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The mean of {m:B(n, p)} is {m:n*p}.</li><li>Divide the mean by 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.8">That is the mean, {m:n*p}. Divide it by {m:n=6} to estimate {m:p}.</li>
+      </ul>
+      <div class="solution"><p>{m:6p=1.8}, so {m:p=0.3}.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">A model {m:B(3, 0.4)} is fitted to 125 observations. Find the expected frequency for 2 successes, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:P(2)} from the binomial probability function.</li><li>Multiply by 125.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That leaves out {m:nCr(3, 2)=3}, the number of ways to place the 2 successes.</li>
+      </ul>
+      <div class="solution"><p>{m:P(2)=3*0.4^2*0.6=0.288}, so {m:E=125*0.288=36}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A model {m:B(7, p)} is fitted to data in 8 classes, 0 to 7 successes, with {m:p} estimated from the mean. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>Take 1 for the total.</li><li>Take 1 for the estimate of {m:p}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">Estimating {m:p} costs a degree of freedom too.</li>
+      </ul>
+      <div class="solution"><p>{m:nu=8-1-1=6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A binomial fit with 3 degrees of freedom gives {m:X^2=13.2}. What is the decision at the 1% level?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}: the 1% critical value is 11.34</li>
+        <li data-why="13.2 is bigger than 11.34, the 1% critical value, so it is significant.">Do not reject {m:H_0}: 13.2 is less than the critical value</li>
+        <li data-why="A 1% test uses the column p = 0.01, not 0.05. The decision happens to agree, but the reason is wrong.">Reject {m:H_0}: the critical value is 7.815</li>
+      </ul>
+      <ol class="ladder"><li>A 1% test uses the column {m:p=0.01}.</li><li>Read the row {m:nu=3}.</li></ol>
+      <div class="solution"><p>The 1% critical value with 3 degrees of freedom is 11.34. 13.2 is bigger, so reject {m:H_0}: there is evidence that the binomial model does not fit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Fitting a Poisson distribution</h2>
+    <p><b>An example first.</b> A league records the goals scored by the home team in 120 matches. The mean is 1.4 goals. If goals happen singly, independently and at random, {m:G}, the number of home goals in a match, is {m:"Po"(1.4)}. The last class is &ldquo;4 or more&rdquo;, because a Poisson variable has no largest value.</p>
+    <div class="data-region" role="region" aria-label="Home goals in 120 matches" tabindex="0">
+    <table class="data-table">
+      <caption>Home goals in 120 matches</caption>
+      <thead><tr><th scope="col">Goals</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4 or more</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Matches</th><td>31</td><td>38</td><td>30</td><td>14</td><td>7</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> fitting {m:"Po"(lambda)}.</p>
+      <ul class="tick">
+        <li>If {m:lambda} is not given, estimate it by the mean of the data.</li>
+        <li>The last class is &ldquo;{m:k} or more&rdquo;, so its probability is {m:1-P(G<=k-1)}, never {m:P(G=k)}: that way the probabilities add up to 1, and the expected frequencies to {m:N}.</li>
+        <li>{m:nu="classes"-1}, or {m:"classes"-2} if {m:lambda} was estimated.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:chi-squared-goodness-of-fit-goals}<figcaption>Observed numbers of matches (solid) beside the expected numbers from {m:"Po"(1.4)} (hatched), for each number of home goals.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: do goals fit a Poisson model?</h3>
+      <p>Test, at the 5% level, whether {m:G} can be modelled by a Poisson distribution, using the mean 1.4 as the estimate of {m:lambda}.</p>
+      <ol class="steps"><li>{m:H_0}: {m:G} has a Poisson distribution. {m:H_1}: it does not.</li><li>{m:E=120*P(G=g)} for 0 to 3: 29.59, 41.43, 29.00, 13.53. For 4 or more: {m:120*(1-P(G<=3))=6.45}.</li><li>The contributions add up to {m:X^2=0.4488}, which is 0.449.</li><li>5 classes, {m:lambda} estimated: {m:nu=3}, and the 5% critical value is 7.815. 0.449 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that a Poisson model does not fit the number of home goals.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Calls to a help line are counted in 100 one-minute periods, in the classes 0, 1, 2, 3 and 4 or more. The model is {m:"Po"(2)}, with {m:lambda=2} given.</p>
+      <ol class="steps"><li>For 4 or more, {m:E=100*(1-P(C<=3))=} <span class="blank" data-answers="14.29">___</span> to 2 decimal places, where {m:C} is the number of calls.</li><li>Nothing was estimated, so {m:nu=} <span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(C<=3)=0.857123}, so {m:E=100*0.142877=14.29}. {m:nu=5-1=4}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: fitting a Poisson</h2>
+    <div class="q" data-answers="38.23" data-mode="value">
+      <p class="qtext">A model {m:"Po"(1.5)} is fitted to 200 observations in the classes 0, 1, 2 and 3 or more. Find the expected frequency of the class 3 or more, to 2 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The last class is everything from 3 up.</li><li>Use {m:1-P(Y<=2)}, where {m:Y sim "Po"(1.5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25.10">That is {m:200*P(Y=3)}, for exactly 3. The class is 3 or more.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y<=2)=0.808847}, so {m:E=200*0.191153=38.23}.</p></div>
+    </div>
+    <div class="q" data-answers="32.66" data-mode="value">
+      <p class="qtext">A model {m:"Po"(2.4)} is fitted to 150 observations. Find the expected frequency for the value 1, to 2 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:P(1)} from the Poisson probability function.</li><li>Multiply by 150.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.22">That is the probability. Multiply by the 150 observations.</li>
+      </ul>
+      <div class="solution"><p>{m:P(1)=2.4e^(-2.4)=0.217723}, so {m:E=150*0.217723=32.66}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is the last class of a Poisson fit &ldquo;4 or more&rdquo; rather than &ldquo;4&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>So that the probabilities add up to 1 and the expected frequencies to the total</li>
+        <li data-why="Every value of a Poisson variable is possible, however big: nothing makes 4 the largest.">Because a Poisson variable cannot be more than 4</li>
+        <li data-why="Combining is about small expected frequencies; this is about covering every value.">Because the rule of 5 says so</li>
+      </ul>
+      <ol class="ladder"><li>Which values can a Poisson variable take?</li><li>What must the probabilities add up to?</li></ol>
+      <div class="solution"><p>A Poisson variable can take any whole number, so the classes must cover them all: the last one is everything from 4 up.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A Poisson model with {m:lambda} estimated has 6 classes. How many degrees of freedom does the test have?</p>
+      <ul class="options">
+        <li data-correct>Four</li>
+        <li data-why="Estimating lambda costs one more than the total does.">Five</li>
+        <li data-why="Only one parameter, lambda, was estimated.">Three</li>
+      </ul>
+      <ol class="ladder"><li>Take 1 for the total.</li><li>Take 1 for the estimate of {m:lambda}.</li></ol>
+      <div class="solution"><p>{m:nu=6-1-1=4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Fitting a geometric distribution [Edexcel, OCR A]</h2>
+    <p>This lesson is for Edexcel Further Statistics 1 and OCR A. OCR MEI does not fit a geometric distribution, so students of that board can skip it.</p>
+    <p><b>An example first.</b> 200 learners record how many attempts they needed to pass a test: 1, 2, 3, or 4 or more. The mean is 2 attempts. If each attempt passes independently with the same probability, {m:A}, the number of attempts up to and including the pass, is {m:"Geo"(p)}.</p>
+    <div class="data-region" role="region" aria-label="Attempts needed by 200 learners" tabindex="0">
+    <table class="data-table">
+      <caption>Attempts needed by 200 learners</caption>
+      <thead><tr><th scope="col">Attempts</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4 or more</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Learners</th><td>112</td><td>40</td><td>16</td><td>32</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> fitting {m:"Geo"(p)}.</p>
+      <ul class="tick">
+        <li>The mean of {m:"Geo"(p)} is {m:frac(1, p)}, so if {m:p} is not given, estimate it by {m:frac(1, "mean")}.</li>
+        <li>{m:P(A=a)=(1-p)^(a-1)p}, and the last class &ldquo;{m:k} or more&rdquo; has probability {m:P(A>k-1)=(1-p)^(k-1)}.</li>
+        <li>{m:nu="classes"-2} if {m:p} was estimated.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: do the attempts fit a geometric model?</h3>
+      <p>Test, at the 5% level, whether {m:A} can be modelled by a geometric distribution.</p>
+      <ol class="steps"><li>{m:H_0}: {m:A} has a geometric distribution. {m:H_1}: it does not.</li><li>{m:p=frac(1, 2)=0.5}. The probabilities are 0.5, 0.25, 0.125 and, for 4 or more, {m:0.5^3=0.125}.</li><li>{m:E}: 100, 50, 25, 25. The contributions are 1.44, 2, 3.24 and 1.96, so {m:X^2=8.64}.</li><li>4 classes, {m:p} estimated: {m:nu=2}, and the 5% critical value is 5.991. 8.64 is bigger, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that a geometric model does not fit the number of attempts. (A learner&rsquo;s chance of passing may change from one attempt to the next.)</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A model {m:"Geo"(0.3)} is fitted to 100 observations in the classes 1, 2, and 3 or more.</p>
+      <ol class="steps"><li>{m:E} for 1 is 30. For 2, {m:E=100*0.7*0.3=} <span class="blank" data-answers="21">___</span>.</li><li>For 3 or more, {m:E=100*0.7^2=} <span class="blank" data-answers="49">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:100*0.21=21} and {m:100*0.49=49}. Check: {m:30+21+49=100}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: fitting a geometric [Edexcel, OCR A]</h2>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">A geometric model is fitted to data whose mean is 2.5. Estimate the probability of success, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The mean of {m:"Geo"(p)} is {m:frac(1, p)}.</li><li>So {m:p} is 1 divided by the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is the mean. The mean is {m:frac(1, p)}, so {m:p=frac(1, 2.5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, p)=2.5}, so {m:p=0.4}.</p></div>
+    </div>
+    <div class="q" data-answers="128" data-mode="value">
+      <p class="qtext">A model {m:"Geo"(0.2)} is fitted to 250 observations, with last class &ldquo;4 or more&rdquo;. Find the expected frequency of that class, exactly. Type the number only.</p>
+      <ol class="ladder"><li>4 or more trials means the first 3 are all failures.</li><li>Its probability is {m:0.8^3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25.6">That is {m:250*P(4)}, for exactly 4 trials. The class is 4 or more.</li>
+      </ul>
+      <div class="solution"><p>{m:0.8^3=0.512}, so {m:E=250*0.512=128}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A geometric model is fitted with {m:p} estimated, in 5 classes. How many degrees of freedom does the test have?</p>
+      <ul class="options">
+        <li data-correct>Three</li>
+        <li data-why="Estimating p costs a degree of freedom as well as the total.">Four</li>
+        <li data-why="Only one parameter, p, was estimated.">Two</li>
+      </ul>
+      <ol class="ladder"><li>Take 1 for the total.</li><li>Take 1 for the estimate.</li></ol>
+      <div class="solution"><p>{m:nu=5-1-1=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A geometric fit is rejected. Which reason could explain it?</p>
+      <ul class="options">
+        <li data-correct>The probability of success changes from one trial to the next</li>
+        <li data-why="The geometric model allows any number of trials.">Some people needed many trials</li>
+        <li data-why="A rejection says the model does not fit; a rate per minute is a Poisson idea.">The trials happened at a constant rate per minute</li>
+      </ul>
+      <ol class="ladder"><li>What does a geometric model assume about each trial?</li><li>Which option breaks that?</li></ol>
+      <div class="solution"><p>A geometric model needs independent trials with the same probability of success. If that probability changes, as it may with practice, the model can fail.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Combining classes</h2>
+    <p>OCR MEI does not ask for decisions about combining, so students of that board can read this lesson without practising it.</p>
+    <p><b>An example first.</b> A proofreader counts the errors on 100 pages. The mean is 0.9 errors a page, and a Poisson model {m:"Po"(0.9)} is tried, with {m:lambda} estimated by the mean.</p>
+    <div class="data-region" role="region" aria-label="Errors on 100 pages" tabindex="0">
+    <table class="data-table">
+      <caption>Errors on 100 pages</caption>
+      <thead><tr><th scope="col">Errors</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5 or more</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Pages</th><td>45</td><td>31</td><td>16</td><td>6</td><td>1</td><td>1</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> as in a test for association, every expected frequency must be at least 5.</p>
+      <ul class="tick">
+        <li>Combine a class with its neighbour (usually the tail classes together) before finding {m:X^2}.</li>
+        <li>Count the classes again after combining: {m:nu} uses the new number.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: combining the tail</h3>
+      <p>Test, at the 5% level, whether a Poisson model fits the errors.</p>
+      <ol class="steps"><li>{m:E=100*P(R=r)}, where {m:R} is the number of errors on a page: 40.66, 36.59, 16.47, 4.94, 1.11 and 0.23 for 5 or more. The last three are below 5.</li><li>Combine 3, 4 and 5 or more into &ldquo;3 or more&rdquo;: observed 8, expected 6.29. Every expected frequency is now at least 5.</li><li>{m:H_0}: the errors have a Poisson distribution. {m:H_1}: they do not.</li><li>The contributions are 0.464, 0.854, 0.013 and 0.468, so {m:X^2=1.7990}, which is 1.80.</li><li>4 classes, {m:lambda} estimated: {m:nu=4-1-1=2}, and the 5% critical value is 5.991. 1.80 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that a Poisson model does not fit the number of errors on a page.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A model {m:B(4, 0.2)} is fitted to 100 observations, with nothing estimated. The expected frequencies for 0, 1 and 2 are 40.96, 40.96 and 15.36.</p>
+      <ol class="steps"><li>The class &ldquo;3 or more&rdquo; has {m:E=100-40.96-40.96-15.36=} <span class="blank" data-answers="2.72">___</span>, below 5, so it is combined with 2.</li><li>That leaves 3 classes, so {m:nu=} <span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:100-97.28=2.72}. The classes are 0, 1 and 2 or more, so {m:nu=3-1=2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: combining classes</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A Poisson model with its rate estimated from the data is fitted in 6 classes, and the last two are combined. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>Count the classes after combining.</li><li>Take 1 for the total and 1 for the estimate.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That counts the classes before combining. There are 5 after.</li>
+      </ul>
+      <div class="solution"><p>After combining there are 5 classes, so {m:nu=5-1-1=3}.</p></div>
+    </div>
+    <div class="q" data-answers="3.04" data-mode="value">
+      <p class="qtext">A model {m:"Po"(1.2)} is fitted to 90 observations, with last class &ldquo;4 or more&rdquo;. Find the expected frequency of that class, to 2 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:1-P(Y<=3)}, where {m:Y sim "Po"(1.2)}.</li><li>Multiply by 90, and then ask: is it at least 5?</li></ol>
+      <ul class="wrong">
+        <li data-if="2.34">That is {m:90*P(Y=4)}, for exactly 4. The class is 4 or more.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y<=3)=0.966231}, so {m:E=90*0.033769=3.04}. That is below 5, so the class is combined with 3.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">When are classes combined in a goodness of fit test?</p>
+      <ul class="options">
+        <li data-correct>Before finding {m:X^2}, when an expected frequency is below 5</li>
+        <li data-why="The small expected frequency spoils its contribution, so X squared must come from the combined classes.">After finding {m:X^2}, if it is close to the critical value</li>
+        <li data-why="The rule is about expected frequencies, not observed ones.">Whenever an observed frequency is below 5</li>
+      </ul>
+      <ol class="ladder"><li>Which frequency does the rule of 5 apply to?</li><li>Which number does a small one spoil?</li></ol>
+      <div class="solution"><p>Check the expected frequencies first and combine any class below 5 with its neighbour, then find {m:X^2} and {m:nu}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a Poisson fit with classes 0, 1, 2, 3 and 4 or more, only the class &ldquo;4 or more&rdquo; has an expected frequency below 5. Which classes should be combined?</p>
+      <ul class="options">
+        <li data-correct>3 and 4 or more, making &ldquo;3 or more&rdquo;</li>
+        <li data-why="Combine neighbouring classes so the new class still means something.">0 and 4 or more</li>
+        <li data-why="Only the last class is too small: combine it with its neighbour, no more.">All of 1, 2, 3 and 4 or more</li>
+      </ul>
+      <ol class="ladder"><li>Which class is next to &ldquo;4 or more&rdquo;?</li><li>Combine no more than you need.</li></ol>
+      <div class="solution"><p>Combine the small class with its neighbour: 3 or more. Then check that the new expected frequency is at least 5.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the contributions back to the data</h2>
+    <p>So far you have started with the data and found {m:X^2} and {m:nu}. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From observed and expected frequencies to the contributions and {m:X^2}; from the model to {m:nu}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:X^2} and all but one contribution to a missing observed frequency; from {m:nu} to whether a parameter was estimated.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the missing contribution is {m:X^2} minus the others. Then {m:(O-E)^2="contribution"*E}, so {m:O=E+-sqrt("contribution"*E)}: the words of the question say whether {m:O} is above or below {m:E}. And {m:"parameters estimated"="classes"-1-nu}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a missing observed frequency</h3>
+      <p>A fit gives {m:X^2=6.2}. The contributions of every class but one add up to 4.6. The missing class has {m:E=40}, and more were observed than expected. Find {m:O}.</p>
+      <ol class="steps"><li>The missing contribution is {m:6.2-4.6=1.6}.</li><li>{m:(O-40)^2=1.6*40=64}, so {m:O-40=8}.</li><li>{m:O=48}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: was a parameter estimated?</h3>
+      <p>A goodness of fit test has 5 classes and 3 degrees of freedom. Was a parameter estimated?</p>
+      <ol class="steps"><li>{m:5-1-3=1}.</li><li>Yes: one parameter was estimated.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A fit gives {m:X^2=5.1}. The other contributions add up to 3.3. The missing class has {m:E=20}, and fewer were observed than expected.</p>
+      <ol class="steps"><li>The missing contribution is <span class="blank" data-answers="1.8">___</span>.</li><li>{m:(O-20)^2=1.8*20=36}, so {m:O=} <span class="blank" data-answers="14">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:5.1-3.3=1.8}. {m:O-20=-6}, because fewer were observed, so {m:O=14}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">A fit gives {m:X^2=4.5}. The other contributions add up to 2.5. The missing class has {m:E=50}, and more were observed than expected. Find the observed frequency of that class. Type the number only.</p>
+      <ol class="ladder"><li>Find the missing contribution first.</li><li>Then {m:(O-50)^2} is that contribution times 50.</li></ol>
+      <ul class="wrong">
+        <li data-if="40">That is below {m:E}. The question says more were observed than expected.</li>
+      </ul>
+      <div class="solution"><p>The contribution is {m:4.5-2.5=2}, so {m:(O-50)^2=100}, {m:O-50=10} and {m:O=60}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A goodness of fit test has 6 classes and 4 degrees of freedom. How many parameters were estimated from the data? Type the number only.</p>
+      <ol class="ladder"><li>{m:nu="classes"-1-"parameters estimated"}.</li><li>Solve for the number estimated.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That forgets the degree of freedom for the total.</li>
+      </ul>
+      <div class="solution"><p>{m:6-1-4=1}: one parameter was estimated.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A Poisson fit in 4 classes has 3 degrees of freedom. What was done with {m:lambda}?</p>
+      <ul class="options">
+        <li data-correct>It was given, not estimated from the data</li>
+        <li data-why="Estimating lambda would give 4 &minus; 1 &minus; 1 = 2.">It was estimated from the mean</li>
+        <li data-why="Combining changes the number of classes, which is already 4 here.">The classes were combined after the test</li>
+      </ul>
+      <ol class="ladder"><li>Start from {m:4-1=3}.</li><li>Was anything else taken off?</li></ol>
+      <div class="solution"><p>{m:4-1=3} already, so nothing else was taken off: {m:lambda} was given.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> for my Poisson model&rsquo;s last class, 3 or more, I used {m:P(Y=3)}. Now my expected frequencies add up to less than the total. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The last class needs {m:1-P(Y<=2)}, everything from 3 up</li>
+        <li data-why="Rounding moves the total by hundredths only. The slip is the last class.">Nothing: rounding always does this</li>
+        <li data-why="The probabilities of 0, 1 and 2 are right. The slip is the last class.">She should have used {m:P(Y<=3)} for every class</li>
+      </ul>
+      <ol class="ladder"><li>What does the class &ldquo;3 or more&rdquo; include?</li><li>Which probability covers all of it?</li></ol>
+      <div class="solution"><p>The class 3 or more includes 3, 4, 5 and so on, so its probability is {m:1-P(Y<=2)}. Then the expected frequencies add up to the total.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> I estimated {m:lambda} from the mean and fitted a Poisson model in 5 classes, so {m:nu=5-1=4}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Estimating {m:lambda} costs a degree of freedom: {m:nu=3}</li>
+        <li data-why="The classes are counted correctly. The slip is the estimate.">He should have used 6 classes</li>
+        <li data-why="The total is still a constraint and is taken off as well.">{m:nu} should be 5</li>
+      </ul>
+      <ol class="ladder"><li>Which constraints are there?</li><li>Did he count the estimate?</li></ol>
+      <div class="solution"><p>Two constraints, the total and the estimate of {m:lambda}, so {m:nu=5-1-1=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> my data for {m:B(5, p)} have mean 2, so I used {m:p=2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The mean is {m:5p}, so {m:p=frac(2, 5)=0.4}</li>
+        <li data-why="A probability cannot be more than 1, so 2 cannot be p.">Nothing: p is the mean</li>
+        <li data-why="That is the geometric rule. For a binomial, the mean is np.">He should have used {m:p=frac(1, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>What is the mean of {m:B(n, p)}?</li><li>Can a probability be 2?</li></ol>
+      <div class="solution"><p>The mean of {m:B(5, p)} is {m:5p}. {m:5p=2} gives {m:p=0.4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> my fit has 2 classes, so I took 0.5 off each gap before squaring, as for a 2 by 2 table. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Yates&rsquo; correction is not used in a goodness of fit test</li>
+        <li data-why="The degrees of freedom are not the problem. The slip is using Yates&rsquo; correction.">She should have added 0.5 instead</li>
+        <li data-why="Two classes can be tested. The slip is the correction.">A model with 2 classes cannot be tested</li>
+      </ul>
+      <ol class="ladder"><li>Which test was Yates&rsquo; correction for?</li><li>Does this course use it in a goodness of fit test?</li></ol>
+      <div class="solution"><p>Yates&rsquo; correction belongs to a 2 by 2 table in a test for association on some boards. A goodness of fit test uses the plain {m:frac((O-E)^2, E)}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">A uniform model is fitted to 135 observations in 5 classes. Find the expected frequency of each class. Type the number only.</p>
+      <ol class="ladder"><li>Uniform: every class is equally likely.</li><li>Share the total equally.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2">That is the probability of each class. Multiply by 135.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(135, 5)=27}.</p></div>
+    </div>
+    <div class="q" data-answers="2.85" data-mode="value">
+      <p class="qtext">A model says three kinds appear in the ratio 1 : 1 : 2. Of 120 seen, 24, 37 and 59 are of the three kinds. Find the chi-squared statistic, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>There are 4 parts, so the expected frequencies are 30, 30 and 60.</li><li>Add the three contributions.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.84">That divides each squared gap by {m:O}. Divide by {m:E}.</li>
+      </ul>
+      <div class="solution"><p>{m:X^2=1.2+1.633333+0.016667=2.85}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A binomial model with {m:p} estimated is fitted in 8 classes, and the last three are combined into one. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>Combining 3 classes into 1 leaves how many?</li><li>Take 1 for the total and 1 for the estimate.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That leaves out the combining: it is {m:8-1-1}. After combining there are 6 classes.</li>
+      </ul>
+      <div class="solution"><p>After combining there are 6 classes, so {m:nu=6-1-1=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A fit with 2 degrees of freedom gives {m:X^2=3.6}. What is the decision at the 10% level?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}: the 10% critical value is 4.605</li>
+        <li data-why="3.6 is less than 4.605, so the result is not significant.">Reject {m:H_0}: 3.6 is bigger than the critical value</li>
+        <li data-why="A 10% test uses the column p = 0.1, not p = 0.05.">Do not reject {m:H_0}: the critical value is 5.991</li>
+      </ul>
+      <ol class="ladder"><li>A 10% test uses the column {m:p=0.1}.</li><li>Compare 3.6 with it.</li></ol>
+      <div class="solution"><p>The 10% critical value with 2 degrees of freedom is 4.605. 3.6 is less, so do not reject {m:H_0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Use the table of the chi-squared distribution in lesson 2 for critical values.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A canteen offers four meals. The manager believes they are chosen in the ratio 2 : 1 : 1 : 1. On one day, 250 students choose 115, 38, 52 and 45 of the four meals.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Show that the expected frequency of the first meal is 100. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>How many parts does the ratio have?</li><li>The first meal has 2 of them.</li></ol>
+      <div class="solution">
+        <p>There are 5 parts, so {m:E=frac(2, 5)*250=100}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:frac(2, 5)*250=100}, shown</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5.71" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the value of the chi-squared statistic. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the other three expected frequencies.</li><li>Add the four contributions.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.38">That divides each squared gap by {m:O}. Divide by {m:E}.</li>
+      </ul>
+      <div class="solution">
+        <p>The expected frequencies are 100, 50, 50, 50. The contributions are 2.25, 2.88, 0.08 and 0.5, so {m:X^2=5.71}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the expected frequencies 50</li><li><b>M1</b> for adding {m:frac((O-E)^2, E)}</li><li><b>A1</b> for 5.71</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Test, at the 5% level, whether the meals are chosen in the ratio 2 : 1 : 1 : 1. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses about the ratio.</li><li>Find {m:nu} and the critical value, then compare.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the meals are chosen in the ratio 2 : 1 : 1 : 1; {m:H_1}: they are not. {m:nu=4-1=3}, and the 5% critical value is 7.815. 5.71 is less, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that the meals are not chosen in the ratio 2 : 1 : 1 : 1.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses</li><li><b>M1</b> for {m:nu=3} and the critical value 7.815</li><li><b>A1</b> for not rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>The number of emails a team receives is recorded for 100 one-hour periods. The mean is 1.8 emails an hour. A Poisson model, with {m:lambda} estimated by the mean, is to be fitted, with the classes 0, 1, 2, 3 and 4 or more. The observed frequencies are 18, 30, 27, 15 and 10.</p>
+    <div class="q" data-answers="26.78" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the expected frequency of 2 emails. Type the answer to 2 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the Poisson probability function with {m:lambda=1.8}.</li><li>Multiply by 100.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.27">That is the probability. Multiply by the 100 periods.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(2)=frac(e^(-1.8)*1.8^2, 2)=0.267784}, so {m:E=26.78}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:100*P(2)} with {m:lambda=1.8}</li><li><b>A1</b> for 26.78</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10.87" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the expected frequency of the class 4 or more. Type the answer to 2 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The class includes every value from 4 up.</li><li>Take {m:P(<=3)} from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.23">That is {m:100*P(4)}, for exactly 4. The class is 4 or more.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(<=3)=0.891292}, so {m:E=100*0.108708=10.87}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-P(<=3)}</li><li><b>A1</b> for 10.87</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The chi-squared statistic is 0.275. Test, at the 5% level, whether a Poisson model fits. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Count the classes and the estimates.</li><li>Compare with the critical value.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the number of emails an hour has a Poisson distribution; {m:H_1}: it does not. {m:nu=5-1-1=3}, and the 5% critical value is 7.815. 0.275 is less, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that a Poisson model does not fit.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:nu=3}, with the estimate counted</li><li><b>M1</b> for comparing with 7.815</li><li><b>A1</b> for not rejecting {m:H_0}, in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks) [Edexcel, OCR A]</h3>
+    <p>A darts player throws until she hits the bullseye. A model says the number of throws is {m:"Geo"(0.25)}. In 160 turns, she needs 1 throw 44 times, 2 throws 26 times, 3 throws 23 times, and 4 or more 67 times.</p>
+    <div class="q" data-answers="67.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the expected frequency of the class 4 or more, exactly. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>4 or more throws means the first 3 miss.</li><li>Multiply that probability by 160.</li></ol>
+      <ul class="wrong">
+        <li data-if="16.875">That is {m:160*P(4)}, for exactly 4 throws.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0.75^3=0.421875}, so {m:E=160*0.421875=67.5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.75^3}</li><li><b>A1</b> for 67.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.948" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the value of the chi-squared statistic for a test of the model. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the expected frequencies for 1, 2 and 3 throws.</li><li>Add the four contributions.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.994">That divides each squared gap by {m:O}. Divide by {m:E}.</li>
+      </ul>
+      <div class="solution">
+        <p>The expected frequencies are 40, 30, 22.5 and 67.5. The contributions are 0.4, 0.533333, 0.011111 and 0.003704, so {m:X^2=0.948148}, which is 0.948.</p>
+        <ul class="markscheme"><li><b>M1</b> for the expected frequencies 40, 30, 22.5</li><li><b>M1</b> for adding {m:frac((O-E)^2, E)}</li><li><b>A1</b> for 0.948</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (5 marks)</h3>
+    <p>A shop sells boxes of 5 eggs and records how many are cracked in each of 100 boxes. The mean is 1 cracked egg a box. A model {m:B(5, p)} is to be fitted, with {m:p} estimated from the mean.</p>
+    <div class="q" data-answers="0.2" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Estimate {m:p}, exactly. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The mean of {m:B(5, p)} is {m:5p}.</li><li>Solve {m:5p} = the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the mean, {m:5p}. Divide it by 5.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:5p=1}, so {m:p=0.2}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 0.2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The expected frequencies for 3, 4 and 5 cracked eggs are 5.12, 0.64 and 0.032. Explain why classes must be combined, and say which. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which expected frequencies are below 5?</li><li>Combine them with a neighbour until the class is at least 5.</li></ol>
+      <div class="solution">
+        <p>The expected frequencies for 4 and 5 are below 5, so they are combined with 3 to make &ldquo;3 or more&rdquo;, with expected frequency 5.792.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying 0.64 and 0.032 are below 5</li><li><b>B1</b> for combining 3, 4 and 5 into &ldquo;3 or more&rdquo;</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] After combining, there are four classes. How many degrees of freedom does the test have? Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Count the classes after combining.</li><li>Take 1 for the total and 1 for the estimate.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That forgets that {m:p} was estimated.</li>
+      </ul>
+      <div class="solution">
+        <p>4 classes, {m:p} estimated: {m:nu=4-1-1=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for 4 classes with 1 taken off for the total and 1 for the estimate</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why {m:E=N*P("class")}.</b> If the model is right, each observation falls in a class with the model&rsquo;s probability, so out of {m:N} you expect {m:N} times that probability.</li>
+      <li><b>Why the same {m:X^2}.</b> It measures the gap between observed and expected frequencies, whatever the expected ones came from.</li>
+      <li><b>Why an estimate costs a degree of freedom.</b> A parameter fitted to the data pulls the expected frequencies towards the observed ones, so {m:X^2} tends to be smaller. Taking a degree of freedom off moves the critical value down to match.</li>
+      <li><b>Why the last class is &ldquo;or more&rdquo;.</b> The classes must cover every value the model allows, so that the probabilities add up to 1.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using {m:P(Y=k)} for the last class &ldquo;{m:k} or more&rdquo;.</li>
+      <li>Forgetting to take a degree of freedom off for each estimated parameter.</li>
+      <li>Estimating a binomial {m:p} as the mean, instead of the mean divided by {m:n}.</li>
+      <li>Leaving the probabilities as probabilities: multiply by {m:N}.</li>
+      <li>Counting {m:nu} from the classes before combining.</li>
+      <li>Using Yates&rsquo; correction, which is not used in a goodness of fit test.</li>
+      <li>Writing that the model is right: not rejecting {m:H_0} means only that there is not enough evidence against it.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Statistics degrees use goodness of fit tests to check a model before relying on it. Genetics courses often test whether offspring appear in the ratios a theory predicts, laboratory physics uses them to judge how well a fitted model describes measurements, and ecology modules use them to ask whether plants or animals are spread at random, as a Poisson model would say.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="chi-squared-goodness-of-fit">
+      <li><label><input type="checkbox"> work out expected frequencies from a model&rsquo;s probabilities</label></li>
+      <li><label><input type="checkbox"> test a uniform model or a given ratio</label></li>
+      <li><label><input type="checkbox"> count the degrees of freedom, taking one off for each estimated parameter</label></li>
+      <li><label><input type="checkbox"> fit a binomial and a Poisson distribution</label></li>
+      <li><label><input type="checkbox"> fit a geometric distribution (Edexcel, OCR A)</label></li>
+      <li><label><input type="checkbox"> combine classes when an expected frequency is below 5</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
