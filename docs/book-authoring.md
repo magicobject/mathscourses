@@ -40,6 +40,9 @@ Those drive the pyramid on the hub, the "Before you start" box at the top of eac
 
 Use `h2` for sections, `h3` below them (never skip a level; the tests check).
 
+## The roadmap
+Every new topic or mission page gets `{roadmap}` after its breadcrumb, with clear section names and an optional one-line `<p class="aim">` under a heading. The rules are in `docs/course-lessons.md` ("The roadmap at the top of every lesson page").
+
 ## Shorthands
 
 | Write | You get |
