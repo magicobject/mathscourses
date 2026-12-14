@@ -270,9 +270,10 @@ test('the warm-up and recap', () => {
   const m = [3, -4, 12];
   check('{m:n=col(3, -4, 12)}. Find {m:abs(n)}', lengthOf(m), [[/forgot the square root/, dotProduct(m, m)], [/did not square/, sum(m)]]);
   assert.equal(lengthOf(m), 13);
-  const [u, v] = [[1, 2, 2], [6, 2, -3]];
-  assert.equal(dotProduct(u, v), 4);
-  check('{m:u=col(1, 2, 2)} and {m:v=col(6, 2, -3)}', oneDecimal(angleBetween(u, v)), [radiansSlip(angleBetween(u, v)), [/as the sine/, oneDecimal(toArcsin(4 / 21))]]);
+  const [u, v] = [[4, 4, 7], [6, -3, 2]];
+  assert.equal(dotProduct(u, v), 26);
+  assert.equal(lengthOf(u) * lengthOf(v), 63);
+  check('the vectors {m:col(4, 4, 7)} and {m:col(6, -3, 2)}', oneDecimal(angleBetween(u, v)), [radiansSlip(angleBetween(u, v)), [/as the sine/, oneDecimal(toArcsin(26 / 63))]]);
   const line = lineOf([1, 0, 2], [2, 1, -1]);
   const tAtFive = (5 - line.point[0]) / line.direction[0];
   check('has a point whose x-coordinate is 5', tAtFive, [[/took 2 away from 5/, 5 - 2], [/stopped at/, 5 - 1]]);
@@ -388,11 +389,11 @@ test('flip it: every answer and slip', () => {
   const along = minus(B, A);
   const p = -dotProduct([2, 1, 0], along) / along[2];
   assert.equal(dotProduct([2, 1, p], along), 0);
-  check('has normal {m:col(2, 1, p)} and also passes through', p, [[/lost the minus sign/, -p], [/forgot to multiply/, -dotProduct([2, 1, 0], along)]]);
+  check('has normal {m:col(2, 1, m)} and also passes through', p, [[/lost the minus sign/, -p], [/forgot to multiply/, -dotProduct([2, 1, 0], along)]]);
   const intercepts = planeOf([2, 3, 6], 6);
   const found = intercepts.normal.map((coefficient) => intercepts.k / coefficient);
   assert.deepEqual(found, [3, 2, 1]);
-  check('meets the x-axis at {m:(a, 0, 0)}', found, [[/divided by 6 each time/, [1, 1, 1]], [/paired the letters/, [6 / 6, 6 / 3, 6 / 2]]]);
+  check('meets the x-axis at {m:(p, 0, 0)}', found, [[/divided by 6 each time/, [1, 1, 1]], [/paired the letters/, [6 / 6, 6 / 3, 6 / 2]]]);
 });
 
 test('mixed review: every answer and slip', () => {
@@ -797,6 +798,17 @@ test('the figures are drawn from the planes and lines they stand for', () => {
   assert.deepEqual(meeting(PLANES.angle.line, anglePlane).point, PLANES.angle.plane.point);
   const angleNormal = arrowsOf(angleSvg).find((arrow) => arrow.name === 'n');
   assert.ok(sameVector(angleNormal.from, PLANES.angle.plane.point) && sameVector(angleNormal.vec, anglePlane.normal));
+  // the shadow PF lies in the plane and the drop QF runs along the normal, so the triangle has its right angle at F (lesson 4's theta and phi)
+  const guidesOf = (svg) => [...svg.matchAll(/<line class="guide" data-name="([^"]*)" data-from="([^"]*)" data-vec="([^"]*)"/g)]
+    .map((found) => ({ name: found[1], from: found[2].split(',').map(Number), vec: found[3].split(',').map(Number) }));
+  const shadow = guidesOf(angleSvg).find((found) => found.name === 'shadow');
+  const drop = guidesOf(angleSvg).find((found) => found.name === 'drop');
+  assert.ok(sameVector(shadow.from, PLANES.angle.plane.point), 'the shadow starts at P');
+  assert.ok(isOnPlane(anglePlane, plus(shadow.from, shadow.vec)) && near(dotProduct(shadow.vec, anglePlane.normal), 0), 'the shadow lies in the plane');
+  assert.ok(isOnLine(PLANES.angle.line, drop.from) && isMultiple(drop.vec, anglePlane.normal), 'the drop starts on the line and runs along the normal');
+  assert.ok(sameVector(plus(drop.from, drop.vec), plus(shadow.from, shadow.vec)), 'the drop ends where the shadow ends');
+  assert.match(angleSvg, /data-for="shadow"[^>]*>\u03b8</);
+  assert.match(angleSvg, /data-for="drop"[^>]*>\u03c6</);
   // the two-planes figure
   const [firstPlane, secondPlane] = [PLANES.twoPlanes.first, PLANES.twoPlanes.second].map((plane) => planeOf(plane.normal, plane.k));
   assert.deepEqual([cartesianText(firstPlane), cartesianText(secondPlane)], ['2x-2y+z=4', '2x-2y-z=0']);
