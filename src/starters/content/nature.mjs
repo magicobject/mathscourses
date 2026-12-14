@@ -1152,7 +1152,7 @@ export const STARTERS = [
       'Not every column has six sides: some have four, five, seven or eight. The site has been cared for by the National Trust since 1961 and became a World Heritage Site in 1986.',
     ],
     task: {
-      prompt: 'A class counts the sides of 100 columns. These numbers are made up. 4 sides: 2 columns. 5 sides: 18. 6 sides: 60. 7 sides: 17. 8 sides: 3. (a) What is the mode? (b) Find the mean number of sides. (c) A column is picked at random. What is the probability that it has six sides? (d) Out of 40,000 columns, about how many would you expect to have six sides?',
+      prompt: 'Suppose a geologist counted the sides of 100 columns and recorded the results below (the numbers are made up, but realistic). 4 sides: 2 columns. 5 sides: 18. 6 sides: 60. 7 sides: 17. 8 sides: 3. (a) What is the mode? (b) Find the mean number of sides. (c) A column is picked at random. What is the probability that it has six sides? (d) Out of 40,000 columns, about how many would you expect to have six sides?',
       answer: '(a) 6 sides, the most common. (b) Total sides: 4 &times; 2 + 5 &times; 18 + 6 &times; 60 + 7 &times; 17 + 8 &times; 3 = 8 + 90 + 360 + 119 + 24 = 601. Mean = 601 &divide; 100 = 6.01 sides. (c) 60 &divide; 100 = 0.6. (d) 0.6 &times; 40,000 = 24,000 columns.',
     },
     figure: {
@@ -1161,7 +1161,7 @@ export const STARTERS = [
       width: 900,
       height: 675,
       alt: 'The Giant&rsquo;s Causeway in Northern Ireland: hundreds of dark stone columns packed tightly together at the edge of the sea. Their flat tops fit together like paving stones, and many have six sides.',
-      caption: 'The Giant&rsquo;s Causeway. Count the sides of the column tops.',
+      caption: 'The Giant&rsquo;s Causeway. Pick a few column tops and count their sides.',
       credit: 'code poet, via Wikimedia Commons (File:Causeway-code poet-4.jpg), licensed CC BY-SA 2.0, creativecommons.org/licenses/by-sa/2.0',
       licence: 'CC BY-SA',
     },
