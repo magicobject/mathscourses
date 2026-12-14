@@ -188,12 +188,6 @@ const ALLOWED_REUSE = [
   {
     page: 'polar-area',
     reused: 'theta=0',
-    question: 'The spiral is {m:r=a theta}, with {m:a>0}',
-    reason: 'theta = 0 is only the lower limit, the first {m:...} after "Show that"; the spiral r = a theta in letters is new',
-  },
-  {
-    page: 'polar-area',
-    reused: 'theta=0',
     question: 'Find the area of the part of the loop between {m:theta=0} and {m:theta=frac(pi, 6)}',
     reason: 'theta = 0 is only the lower limit; the lemniscate r^2 = 8cos(2theta) and the limit pi/6 are new data',
   },
