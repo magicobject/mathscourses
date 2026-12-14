@@ -49,6 +49,7 @@ Every topic or mission page opens its lessons with a roadmap: the page's numbere
 - **An aim line only where the name can't carry it.** `<p class="aim">One sentence.</p>` straight after the heading shows under the section and in the roadmap. Most sections need none.
 - **Renaming a heading changes its link.** Its id comes from its text, so update every link to the old id (lesson plans in `src/book/lessons.mjs`, Skip links, specs); the build fails on a lesson-plan link to a missing id.
 - **Enforced:** KS2 years listed in `ROADMAP_YEARS` (`scripts/build-ks2.mjs`) fail the build without `{roadmap}`; `test/roadmap.spec.ts` checks the pilot pages. Extend both as each course is done.
+- **KS3:** the box is headed "The plan for this unit", and the years listed in `ROADMAP_YEARS` in `scripts/build-ks3.mjs` fail the build without `{roadmap}`. The "Check: ..." sets stay off the "Also on this page" line, like "Check your knowledge"; a renamed section's "Check: ..." heading changes to match, and so does its line in the "Your four areas" box.
 
 ## 3. Notation decisions (binding across courses)
 

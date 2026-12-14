@@ -135,10 +135,11 @@ test('C2: the breadcrumb is 16px and starts at the same left edge as the control
 });
 
 // ---- C3: Print is its own group, not part of "Know the basics?" ----
+// On a unit without the roadmap: a unit with one prints from the end of the page (test/roadmap.spec.ts).
 for (const width of [1280, 320]) {
   test(`C3: at ${width}px Print sits in its own group outside "Know the basics?"`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(UNIT);
+    await page.goto(GRAPH_UNIT);
     const basics = page.locator('.fast-route');
     await expect(basics.locator('.ks3-print')).toHaveCount(0);
     await expect(basics.locator('.fast-print')).toHaveCount(0);

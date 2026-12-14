@@ -177,3 +177,62 @@ for (const year of KS2_ROADMAP_YEARS) {
     });
   }
 }
+
+// KS3 rollout (owner, 14 Dec 2026): every unit in a year listed in ROADMAP_YEARS (scripts/build-ks3.mjs) opens with
+// "The plan for this unit". The same checks as KS2, one page load per unit at 320px; the many "Check: ..." sets stay off
+// the "Also on this page" line.
+const KS3_UNITS = join(__dirname, '..', 'src/book/ks3/units');
+const KS3_ROADMAP_YEARS = [7];
+for (const year of KS3_ROADMAP_YEARS) {
+  const units = readdirSync(KS3_UNITS).filter((id) => id.startsWith(`y${year}-`) && existsSync(join(KS3_UNITS, id, 'page.html')));
+  test(`KS3 Year ${year}: there are units to check`, () => {
+    expect(units.length).toBeGreaterThan(0);
+  });
+  for (const id of units) {
+    test(`KS3 ${id}: "The plan for this unit" links every numbered section, replaces On this page, and passes axe at 320px`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(`/courses/ks3/${id}.html`);
+      await expect(page.locator('.roadmap h2')).toHaveText('The plan for this unit');
+      const numbered = await page.locator('main section h2').evaluateAll((hs) =>
+        hs.filter((h) => /^\d+\.\s/.test(h.textContent!.trim())).map((h) => `#${h.id}`));
+      const links = await page.locator('.roadmap ol a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      expect(links.length).toBeGreaterThanOrEqual(2);
+      expect(links).toEqual(numbered);
+      await expect(page.locator('details.toc')).toHaveCount(0);
+      const also = await page.locator('.roadmap-also a').evaluateAll((as) => as.map((a) => a.textContent));
+      expect(also.some((t) => /^(Check|Warm-up)/.test(t!))).toBe(false);
+      const results = await new AxeBuilder({ page }).include('.roadmap').analyze();
+      expect(results.violations).toEqual([]);
+      const overflow = await page.locator('.roadmap').evaluate((n) => n.scrollWidth - n.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+}
+
+// On a KS3 unit with the plan, the top keeps Reading options and "Know the basics?" (Skip the basics), the checklist is on
+// the "Also on this page" line instead of a jump link, and Print is a labelled group at the end of the page whose buttons
+// work by keyboard. Phone and laptop widths, light and dark.
+for (const width of [320, 1280]) {
+  test(`KS3 y7-angles-basic at ${width}px: Skip the basics stays, the checklist is in the plan, and Print waits at the end and works`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/courses/ks3/y7-angles-basic.html');
+    await expect(page.locator('.roadmap-also a', { hasText: /^I can/ })).toHaveCount(1);
+    if (width <= 600) await page.locator('.fast-route .ks3-fold > summary').click();
+    await expect(page.getByRole('button', { name: 'Skip the basics' })).toBeVisible();
+    const print = page.getByRole('group', { name: 'Print this page' });
+    await expect(print).toHaveCount(1);
+    expect(await page.evaluate(() => document.querySelector('main')!.lastElementChild!.classList.contains('print-route'))).toBe(true);
+    await expect(page.locator('.fast-route .fast-print')).toHaveCount(0);
+    for (const button of await print.getByRole('button').all()) expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await page.evaluate(() => { (window as unknown as { printCount: number }).printCount = 0; window.print = () => { (window as unknown as { printCount: number }).printCount += 1; }; });
+    await print.getByRole('button', { name: 'Print with answers' }).focus();
+    await page.keyboard.press('Enter');
+    expect(await page.evaluate(() => (window as unknown as { printCount: number }).printCount)).toBe(1);
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      const results = await new AxeBuilder({ page }).include('.print-route').include('.fast-route').analyze();
+      expect(results.violations, scheme).toEqual([]);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
