@@ -153,7 +153,7 @@ test('sampling: the Skip to the lesson link stays outside any fold on a phone', 
 // "Your mission plan". One page load per mission, at 320px: the plan links every numbered section in order, there is
 // no "On this page" box, and axe finds nothing in the plan.
 const KS2_MISSIONS = join(__dirname, '..', 'src/book/ks2/missions');
-const KS2_ROADMAP_YEARS = [3];
+const KS2_ROADMAP_YEARS = [3, 5];
 for (const year of KS2_ROADMAP_YEARS) {
   const missions = readdirSync(KS2_MISSIONS).filter((id) => id.startsWith(`y${year}-`) && existsSync(join(KS2_MISSIONS, id, 'page.html')));
   test(`KS2 Year ${year}: there are missions to check`, () => {
