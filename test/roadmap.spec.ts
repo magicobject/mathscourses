@@ -149,28 +149,31 @@ test('sampling: the Skip to the lesson link stays outside any fold on a phone', 
   await expect(page.locator('details.reference-fold > summary')).toHaveText(['Which exam boards need this?', 'Calculator']);
 });
 
-// KS2 Year 5 (owner's rollout, 14 Dec 2026): every Year 5 mission opens with "Your mission plan". One page load per
-// mission, at 320px: the plan links every numbered section in order, there is no "On this page" box, and axe finds
-// nothing in the plan. Kept as its own loop so each year's block merges on its own.
-const KS2_Y5_MISSIONS = readdirSync(join(__dirname, '..', 'src/book/ks2/missions'))
-  .filter((id) => id.startsWith('y5-') && existsSync(join(__dirname, '..', 'src/book/ks2/missions', id, 'page.html')));
-test('KS2 Year 5: there are missions to check', () => {
-  expect(KS2_Y5_MISSIONS.length).toBeGreaterThan(0);
-});
-for (const id of KS2_Y5_MISSIONS) {
-  test(`KS2 ${id}: "Your mission plan" links every numbered section, replaces On this page, and passes axe at 320px`, async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto(`/courses/ks2/${id}.html`);
-    await expect(page.locator('.roadmap h2')).toHaveText('Your mission plan');
-    const numbered = await page.locator('main section h2').evaluateAll((hs) =>
-      hs.filter((h) => /^\d+\.\s/.test(h.textContent!.trim())).map((h) => `#${h.id}`));
-    const links = await page.locator('.roadmap ol a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    expect(links.length).toBeGreaterThanOrEqual(2);
-    expect(links).toEqual(numbered);
-    await expect(page.locator('details.toc')).toHaveCount(0);
-    const results = await new AxeBuilder({ page }).include('.roadmap').analyze();
-    expect(results.violations).toEqual([]);
-    const overflow = await page.locator('.roadmap').evaluate((n) => n.scrollWidth - n.clientWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+// KS2 rollout (owner, 14 Dec 2026): every mission in a year listed in ROADMAP_YEARS (scripts/build-ks2.mjs) opens with
+// "Your mission plan". One page load per mission, at 320px: the plan links every numbered section in order, there is
+// no "On this page" box, and axe finds nothing in the plan.
+const KS2_MISSIONS = join(__dirname, '..', 'src/book/ks2/missions');
+const KS2_ROADMAP_YEARS = [3, 5];
+for (const year of KS2_ROADMAP_YEARS) {
+  const missions = readdirSync(KS2_MISSIONS).filter((id) => id.startsWith(`y${year}-`) && existsSync(join(KS2_MISSIONS, id, 'page.html')));
+  test(`KS2 Year ${year}: there are missions to check`, () => {
+    expect(missions.length).toBeGreaterThan(0);
   });
+  for (const id of missions) {
+    test(`KS2 ${id}: "Your mission plan" links every numbered section, replaces On this page, and passes axe at 320px`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(`/courses/ks2/${id}.html`);
+      await expect(page.locator('.roadmap h2')).toHaveText('Your mission plan');
+      const numbered = await page.locator('main section h2').evaluateAll((hs) =>
+        hs.filter((h) => /^\d+\.\s/.test(h.textContent!.trim())).map((h) => `#${h.id}`));
+      const links = await page.locator('.roadmap ol a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      expect(links.length).toBeGreaterThanOrEqual(2);
+      expect(links).toEqual(numbered);
+      await expect(page.locator('details.toc')).toHaveCount(0);
+      const results = await new AxeBuilder({ page }).include('.roadmap').analyze();
+      expect(results.violations).toEqual([]);
+      const overflow = await page.locator('.roadmap').evaluate((n) => n.scrollWidth - n.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
 }
