@@ -519,7 +519,8 @@ test('the new Higher parts are listed in each page\'s "I can" checklist', () => 
 
 test('simultaneous equations keeps its Foundation route (the Higher parts link to quadratic equations instead), and the graph has no cycle', () => {
   const byId = new Map(TOPICS.map((topic) => [topic.id, topic]));
-  assert.deepEqual(byId.get('simultaneous-equations').needs, ['solving-equations']);
+  // Coordinates and straight-line graphs added as a prerequisite (owner decision, 14 Dec 2026): the page draws and reads lines.
+  assert.deepEqual(byId.get('simultaneous-equations').needs, ['solving-equations', 'coordinates-graphs']);
   assert.match(readPage('simultaneous-equations.html'), /Before you start:<\/b> this part uses <a href="quadratic-equations.html">/);
   for (const topic of TOPICS) for (const need of topic.needs) assert.ok(byId.has(need), `${topic.id} needs a known topic ${need}`);
   // A topic that needs another cannot be needed by it, directly or through others.
