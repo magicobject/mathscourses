@@ -191,8 +191,8 @@ export const SPEC = {
   // =========================== probability-basics ===========================
   'probability-basics': [
     { id: 'pc1', find: '3 sizes and 5 toppings', mode: 'value', key: () => 3 * 5, slips: [{ because: 'added', value: () => 3 + 5 }] },
-    { id: 'pc2', find: '4 shirts, 3 skirts and 2 pairs of shoes', mode: 'value', key: () => 4 * 3 * 2, slips: [
-      { because: 'added', value: () => 4 + 3 + 2 }, { because: 'one choice left out', value: () => 4 * 3 }] },
+    { id: 'pc2', find: '5 shirts, 4 skirts and 2 pairs of shoes', mode: 'value', key: () => 5 * 4 * 2, slips: [
+      { because: 'added', value: () => 5 + 4 + 2 }, { because: 'one choice left out', value: () => 5 * 4 }] },
     { id: 'pc3', find: 'padlock has 3 dials', mode: 'value', key: () => countCodes(digits(0, 9), 3), slips: [
       { because: 'added', value: () => 10 + 10 + 10 }, { because: 'no repeats allowed', value: () => countCodes(digits(0, 9), 3, { repeats: false }) },
       { because: 'one dial left out', value: () => countCodes(digits(0, 9), 2) }] },
@@ -202,14 +202,14 @@ export const SPEC = {
       { because: 'added', value: () => 26 + 26 + 10 }, { because: 'the digit left out', value: () => 26 * 26 }] },
     { id: 'pc6', find: 'coin is tossed 5 times', mode: 'value', key: () => countCodes(['H', 'T'], 5), slips: [
       { because: '2 times 5', value: () => 2 * 5 }, { because: '5 squared', value: () => 5 ** 2 }] },
-    { id: 'pc7', find: 'A red dice and a blue dice are rolled', mode: 'value', key: () => countCodes(digits(1, 6), 2), slips: [
-      { because: 'added', value: () => 6 + 6 }] },
+    { id: 'pc7', find: 'a dice with 20 faces (1 to 20) are rolled', mode: 'value', key: () => digits(1, 12).length * digits(1, 20).length, slips: [
+      { because: 'added', value: () => 12 + 20 }] },
     // with restrictions
     { id: 'pr1', find: 'How many 3-digit numbers are there from 100 to 999', mode: 'value',
       key: () => countCodes(digits(0, 9), 3, { allowed: ([first]) => first !== 0 }), slips: [
         { because: 'a leading zero allowed', value: () => countCodes(digits(0, 9), 3) }, { because: 'counted to 999 from 1', value: () => 999 }] },
-    { id: 'pr2', find: 'with no digit used more than once', mode: 'value', key: () => countCodes(digits(0, 9), 3, { repeats: false }), slips: [
-      { because: 'repeats allowed', value: () => countCodes(digits(0, 9), 3) }, { because: 'added', value: () => 10 + 9 + 8 }] },
+    { id: 'pr2', find: 'with no digit used more than once', mode: 'value', key: () => countCodes(digits(1, 9), 3, { repeats: false }), slips: [
+      { because: 'repeats allowed', value: () => countCodes(digits(1, 9), 3) }, { because: 'added', value: () => 9 + 8 + 7 }] },
     { id: 'pr3', find: 'using the digits 1 to 5', mode: 'value',
       key: () => countCodes(digits(1, 5), 3, { allowed: (code) => code[2] % 2 === 1 }), slips: [
         { because: 'the restriction forgotten', value: () => countCodes(digits(1, 5), 3) },
@@ -232,10 +232,10 @@ export const SPEC = {
     { id: 'pr9', find: 'probability that the code is 777', mode: 'exact', key: () => `1/${countCodes(digits(0, 9), 3)}`, slips: [
       { because: 'the chance for one digit only', value: () => '1/10' }, { because: 'added', value: () => `1/${10 + 10 + 10}` }] },
     // flip it
-    { id: 'pf1', find: '28 different two-course meals', mode: 'value', key: () => 28 / 4, slips: [
-      { because: 'subtracted', value: () => 28 - 4 }, { because: 'multiplied', value: () => 28 * 4 }] },
-    { id: 'pf2', find: 'There are 700 possible codes', mode: 'value', key: () => 700 / (10 * 10), slips: [
-      { because: 'divided by 10 once', value: () => 700 / 10 }, { because: 'subtracted', value: () => 700 - 10 * 10 }] },
+    { id: 'pf1', find: '24 different two-course meals', mode: 'value', key: () => 24 / 4, slips: [
+      { because: 'subtracted', value: () => 24 - 4 }, { because: 'multiplied', value: () => 24 * 4 }] },
+    { id: 'pf2', find: 'There are 1200 possible codes', mode: 'value', key: () => 1200 / (10 * 10), slips: [
+      { because: 'divided by 10 once', value: () => 1200 / 10 }, { because: 'subtracted', value: () => 1200 - 10 * 10 }] },
     { id: 'pf3', find: 'There are 512 possible codes', mode: 'value', key: () => Math.round(Math.cbrt(512)), slips: [
       { because: 'shared between 3 dials', value: () => ['170.67', '170.7', '171'] }, { because: 'the number of dials', value: () => 3 }] },
     { id: 'pf4', find: 'in 210 different ways', mode: 'value',

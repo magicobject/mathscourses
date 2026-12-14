@@ -204,7 +204,6 @@ test('every listed "Type it like" fault is still there (fix the question, then d
 const KNOWN_FIGURES_THAT_GIVE_A_TYPED_ANSWER = [
   { file: 'gcse/bearings.html', questionStartsWith: 'The key is 128' },
   { file: 'gcse/place-value.html', questionStartsWith: 'The key is 5.2' },
-  { file: 'gcse/probability-basics.html', questionStartsWith: 'The key is 0.4' },
   { file: 'gcse/shapes-angles.html', questionStartsWith: 'The key is 123' },
   { file: 'ks2/y4-data', questionStartsWith: 'The key is 750' },
   { file: 'ks2/y4-rounding', questionStartsWith: 'The key is 300' },

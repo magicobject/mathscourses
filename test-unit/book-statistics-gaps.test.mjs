@@ -620,34 +620,46 @@ function insideCall(text, call) {
   return text.slice(start, end - 1);
 }
 
-test('the question Venn diagram: the numbers sit in the regions they are labelled for, and every n(...) and P(...) key is recomputed from the set expression', () => {
-  const diagrams = ['find n(A \u2229 B)', 'find n(A \u222a B)', "find n(A\u2032)", 'find n((A \u222a B)\u2032)', 'Find P(A\u2032)', 'Find P(A \u222a B)'].map((fragment) => pr(fragment));
-  const counts = numericCounts(readVennCounts(diagrams[0].figures[0]));
-  for (const question of diagrams) assert.deepEqual(numericCounts(readVennCounts(question.figures[0])), counts, 'the same diagram each time');
-  const total = sum(Object.values(counts));
-  assert.equal(total, 35, 'the questions say there are 35 items');
-  for (const question of diagrams) {
-    const call = question.text.startsWith('One of the') ? 'P' : 'n';
-    const expression = insideCall(question.text, call);
+test('the question Venn diagrams: the numbers sit in the regions they are labelled for, and every n(...) and P(...) key is recomputed from the set expression', () => {
+  const sameDiagram = (questions) => {
+    const counts = numericCounts(readVennCounts(questions[0].figures[0]));
+    for (const question of questions) assert.deepEqual(numericCounts(readVennCounts(question.figures[0])), counts, 'the same diagram each time');
+    return counts;
+  };
+  const countQuestions = ['find n(A \u2229 B)', 'find n(A \u222a B)', "find n(A\u2032)", 'find n((A \u222a B)\u2032)'].map((fragment) => pr(fragment));
+  const chanceQuestions = ['Find P(A\u2032)', 'Find P(A \u222a B)'].map((fragment) => pr(fragment));
+  const counts = sameDiagram(countQuestions);
+  // The probability questions have their own diagram, so their numerators are not printed in the count solutions above them.
+  const chanceCounts = sameDiagram(chanceQuestions);
+  assert.notDeepEqual(chanceCounts, counts, 'the probability questions use a second diagram');
+  const total = sum(Object.values(chanceCounts));
+  for (const question of chanceQuestions) assert.ok(!question.text.includes(String(total)), 'the question leaves the total for the student to add up');
+  for (const question of countQuestions) {
+    const expression = insideCall(question.text, 'n');
     const value = countOf(counts, expression);
-    if (call === 'n') {
-      const wrong = question.slips.flatMap((slip) => slip.tokens).map(Number);
-      assertKeysAndSlips(question, [value], wrong);
-      for (const number of wrong) assert.notEqual(number, value);
-    } else {
-      assert.equal(question.keys.length, 1);
-      assert.equal(question.keys[0], simplest(value, total), `P(${expression})`);
-      assert.equal(question.mode, 'exact');
-    }
+    const wrong = question.slips.flatMap((slip) => slip.tokens).map(Number);
+    assertKeysAndSlips(question, [value], wrong);
+    for (const number of wrong) assert.notEqual(number, value);
+  }
+  for (const question of chanceQuestions) {
+    const expression = insideCall(question.text, 'P');
+    const value = countOf(chanceCounts, expression);
+    assert.equal(question.keys.length, 1);
+    assert.equal(question.keys[0], simplest(value, total), `P(${expression})`);
+    assert.notEqual(`${value}/${total}`, simplest(value, total), `P(${expression}) needs simplifying, so "in its simplest form" means something`);
+    assert.equal(question.mode, 'exact');
   }
   // the named slips are the numbers of the other readings
   assert.deepEqual(pr('find n(A \u2229 B)').slips.flatMap((s) => s.tokens), [String(countOf(counts, 'A \u222a B')), String(countOf(counts, 'A'))]);
   assert.deepEqual(pr('find n(A \u222a B)').slips.flatMap((s) => s.tokens), [String(countOf(counts, 'A \u2229 B')), String(countOf(counts, 'A') + countOf(counts, 'B'))]);
   assert.deepEqual(pr("find n(A\u2032)").slips.flatMap((s) => s.tokens), [String(countOf(counts, 'A')), String(countOf(counts, "A\u2032 \u2229 B"))]);
   assert.deepEqual(pr('find n((A \u222a B)\u2032)').slips.flatMap((s) => s.tokens), [String(countOf(counts, 'A \u222a B')), String(countOf(counts, "A\u2032"))]);
-  assert.deepEqual(pr('Find P(A\u2032)').slips.flatMap((s) => s.tokens), [simplest(countOf(counts, 'A'), total), `${countOf(counts, "A\u2032")}/${countOf(counts, 'A')}`, simplest(counts.bOnly, total)]);
-  assert.deepEqual(pr('Find P(A \u222a B)').slips.flatMap((s) => s.tokens), [simplest(countOf(counts, 'A'), total), `${countOf(counts, 'A') + countOf(counts, 'B')}/${total}`, simplest(counts.both, total)]);
-  assert.notEqual(simplest(countOf(counts, 'A'), total), simplest(countOf(counts, 'A \u222a B'), total));
+  const n = (expression) => countOf(chanceCounts, expression);
+  assert.deepEqual(pr('Find P(A\u2032)').slips.flatMap((s) => s.tokens), [
+    `${n("A\u2032")}/${total}`, `${n('A')}/${total}`, simplest(n('A'), total), `${n("A\u2032")}/${n('A')}`, simplest(n("A\u2032"), n('A')), `${chanceCounts.bOnly}/${total}`, simplest(chanceCounts.bOnly, total)]);
+  assert.deepEqual(pr('Find P(A \u222a B)').slips.flatMap((s) => s.tokens), [
+    `${n('A \u222a B')}/${total}`, `${n('A')}/${total}`, simplest(n('A'), total), `${n('A') + n('B')}/${total}`, `${chanceCounts.both}/${total}`, simplest(chanceCounts.both, total)]);
+  assert.notEqual(simplest(n('A'), total), simplest(n('A \u222a B'), total));
 });
 
 test('the set expression reader: union and intersection of complements, and the identity of the complement of a union', () => {
@@ -895,7 +907,7 @@ test('flip it (probability): forwards and backwards Venn figures, and the revers
   assertKeysAndSlips(overlap, [15 + 12 - 21], [15 + 12, 21 - 12]);
   assertKeysAndSlips(pr('holds 60 items and n(A\u2032) = 38'), [60 - 38], [38, 60 + 38]);
   assertKeysAndSlips(pr('end boxes of a frequency tree show 18, 12, 20 and 10'), [18 + 12], [18 + 12 + 20 + 10, 18 + 20]);
-  assertKeysAndSlips(pr('3/5 of the people who bought online'), [42 / (3 / 5)], [(42 * 3) / 5, (42 * 2) / 3]);
+  assertKeysAndSlips(pr('3/4 of the people who bought online'), [54 / (3 / 4)], [(54 * 3) / 4, 54 / 3]);
   const description = pr('Which description matches the set A\u2032 \u2229 B');
   assert.equal(correctOption(description), 'In B but not in A');
   assert.deepEqual(regionsOf("A\u2032 \u2229 B"), ['bOnly']);
