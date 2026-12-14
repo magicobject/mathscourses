@@ -216,16 +216,17 @@ for (const path of ['/starters/', '/starters/1.html', '/starters/2.html', '/star
 // Every starter with a diagram or photo: it fits a 320px phone without sideways scrolling and passes axe.
 const FIGURE_PAGES = readdirSync(join(__dirname, '..', 'public', 'starters'))
   .filter((name) => /^\d+\.html$/.test(name) && readFileSync(join(__dirname, '..', 'public', 'starters', name), 'utf8').includes('st-figure'));
-test('every starter with a figure fits 320px and has no axe violations', async ({ page }) => {
-  test.setTimeout(300_000);
+test('most starters have a diagram or photo', () => {
   expect(FIGURE_PAGES.length).toBeGreaterThan(50);
-  await page.setViewportSize({ width: 320, height: 700 });
-  for (const name of FIGURE_PAGES) {
+});
+for (const name of FIGURE_PAGES) {
+  test(`starter ${name} with a figure fits 320px and has no axe violations`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
     await page.goto(`/starters/${name}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `${name}: no sideways scroll`).toBeLessThanOrEqual(320);
     expect(await axeViolations(page), name).toEqual([]);
-  }
-});
+  });
+}
 
 test('starter pages link only inside the site and ask no other host for anything', async ({ page, baseURL }) => {
   const ownHost = new URL(baseURL ?? 'http://localhost').host;
