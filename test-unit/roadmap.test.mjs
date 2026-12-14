@@ -38,3 +38,8 @@ test('the heading can be changed (KS2: "Your mission plan"), and defaults to "Th
   assert.match(renderRoadmap(page, 'demo'), /<h2 id="roadmap-title">The plan for this page<\/h2>/);
   assert.match(renderRoadmap(page, 'demo', {}, { title: 'Your mission plan' }), /<h2 id="roadmap-title">Your mission plan<\/h2>/);
 });
+
+test('KS3\'s "Check: ..." sets stay off the Also line, like "Check your knowledge"', () => {
+  const html = renderRoadmap(`${page}<h2 id="s-check-adding">Check: adding fractions</h2><h2 id="s-flip">Flip it</h2>`, 'demo');
+  assert.match(html, /<p class="roadmap-also"><b>Also on this page:<\/b> <a href="#s-flip">Flip it<\/a><\/p>/);
+});

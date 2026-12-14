@@ -90,10 +90,10 @@ export function renderRoadmap(html, slug, aimsByLesson = {}, { title = 'The plan
   if (sections.length < 2) throw new Error(`${slug}: {roadmap} needs at least two numbered sections ("<h2>1. Name</h2>")`);
   const items = sections.map((s) => `<li><a href="#${s.id}">${s.name}</a>${s.aim ? `<span class="roadmap-aim">${s.aim}</span>` : ''}</li>`);
   // The practice and review sections (Flip it, Spot the mistake, Exam style ...) on one line under the plan, so nothing the
-  // old "On this page" box listed is lost. Not the warm-up or the many "Check your knowledge" sets.
+  // old "On this page" box listed is lost. Not the warm-up or the many check sets ("Check your knowledge", KS3's "Check: ...").
   const firstLesson = html.indexOf(`<h2 id="${sections[0].id}"`);
   const extras = [...html.slice(firstLesson).matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)]
-    .filter((m) => !/^\s*\d+\./.test(m[2]) && !/^\s*(Check your knowledge|Warm-up)/.test(m[2]))
+    .filter((m) => !/^\s*\d+\./.test(m[2]) && !/^\s*(Check your knowledge|Check:|Warm-up)/.test(m[2]))
     .map((m) => `<a href="#${m[1]}">${m[2].replace(/<[^>]+>/g, '').trim()}</a>`);
   const alsoLine = extras.length ? `<p class="roadmap-also"><b>Also on this page:</b> ${extras.join(' &middot; ')}</p>` : '';
   const nav = `<nav class="roadmap" aria-labelledby="roadmap-title"><h2 id="roadmap-title">${title}</h2><ol>${items.join('')}</ol>${alsoLine}</nav>`;

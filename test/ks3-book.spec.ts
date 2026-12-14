@@ -877,6 +877,9 @@ for (const width of [320, 1280]) {
 }
 
 const ANGLES = '/courses/ks3/y7-angles-basic.html';
+// Year 7 units have the roadmap ("The plan for this unit"), which replaces "On this page" and the jump links and moves Print
+// to the end of the page (test/roadmap.spec.ts). The top-controls checks below run on a unit without one.
+const ANGLES_NO_ROADMAP = '/courses/ks3/y8-angle-reasoning.html';
 
 for (const width of [320, 1280]) {
   test(`unit page at ${width}px: every typed answer box has a short visible label, and its accessible name still says which question`, async ({ page }) => {
@@ -941,7 +944,7 @@ test('unit page at 1280px: the header, the hero words, the controls and the page
 
 test('unit page top controls: Reading options and On this page share a row, Print is one disclosure, Skip the basics stays visible', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(ANGLES);
+  await page.goto(ANGLES_NO_ROADMAP);
   const reading = (await page.locator('.read-tools > summary').boundingBox())!;
   const contents = (await page.locator('.toc > summary').boundingBox())!;
   expect(Math.abs(reading.y - contents.y), 'same row').toBeLessThan(4);
@@ -963,7 +966,7 @@ test('unit page top controls: Reading options and On this page share a row, Prin
 
 test('unit page on a phone: Print is its own group with its own button, and "Skip ahead" holds only the fast route', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto(ANGLES);
+  await page.goto(ANGLES_NO_ROADMAP);
   await expect(page.locator('.fast-route .ks3-fold > summary')).toHaveText('Skip ahead');
   await expect(page.locator('.fast-route .ks3-print')).toHaveCount(0);
   await page.locator('.ks3-print > summary').click();
@@ -974,7 +977,7 @@ test('unit page on a phone: Print is its own group with its own button, and "Ski
 });
 
 test('"Jump to the checklist" is the same colour as its neighbours, in light and dark', async ({ page }) => {
-  await page.goto(ANGLES);
+  await page.goto(ANGLES_NO_ROADMAP);
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     const colourOf = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).color);
@@ -987,7 +990,7 @@ test('"Jump to the checklist" is the same colour as its neighbours, in light and
 
 test('the Print disclosure opens by keyboard and the print buttons still work', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(ANGLES);
+  await page.goto(ANGLES_NO_ROADMAP);
   await page.evaluate(() => { (window as unknown as { printCount: number }).printCount = 0; window.print = () => { (window as unknown as { printCount: number }).printCount += 1; }; });
   await page.locator('.ks3-print > summary').focus();
   await page.keyboard.press('Enter');
