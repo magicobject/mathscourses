@@ -492,9 +492,21 @@ export function toLinear(src) {
 
 /** Expand every {m:...} and {md:...} (display, on its own line) in `html`. */
 export function expandMath(html) {
-  return html
+  return labelMathOnlyHeaderCells(html
     .replace(/\{md:([^{}]+)\}/g, (_, body) => `<span class="eq">${toMathML(body, { display: true })}</span>`)
-    .replace(/\{m:([^{}]+)\}(?:([.,;:!?)]+)(?!\w))?/g, (_, body, punct) => toInlineMathML(body, punct ?? ''));
+    .replace(/\{m:([^{}]+)\}(?:([.,;:!?)]+)(?!\w))?/g, (_, body, punct) => toInlineMathML(body, punct ?? '')));
+}
+
+/**
+ * A table header cell whose only content is maths gets its text alternative as screen-reader text, and the visible
+ * maths is hidden from assistive tech, so it is read once. axe's empty-table-header rule does not count MathML as
+ * text, so without this every such header reads as empty to it.
+ */
+function labelMathOnlyHeaderCells(html) {
+  return html.replace(/<th(\s[^>]*)?>((?:\s*<math\b[^>]*>(?:(?!<\/?(?:math|th|td)\b)[\s\S])*<\/math>)+\s*)<\/th>/g, (_, attrs = '', content) => {
+    const spoken = [...content.matchAll(/<math\b[^>]*\balttext="([^"]*)"/g)].map((match) => match[1]).join(' ');
+    return `<th${attrs}><span class="sr-only">${spoken}</span>${content.replaceAll('<math', '<math aria-hidden="true"')}</th>`;
+  });
 }
 
 /** Replace every {m:...} / {md:...} with its plain-text form (no MathML). */

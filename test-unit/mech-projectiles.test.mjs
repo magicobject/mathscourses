@@ -403,7 +403,7 @@ test('the walls stand where the page puts them', () => {
 test('the force sketches draw the arrows the page gives', () => {
   const arrows = (svg) => [...svg.matchAll(/data-force="([^"]*)" data-angle="([^"]*)" data-kind="([^"]*)"/g)].map((m) => [m[1], Number(m[2]), m[3]]);
   const velocity = arrows(FIGURES['projectiles-worked-velocity']());
-  assert.deepEqual(velocity.map(([label]) => label), ['13', '9.4', 'velocity']);
+  assert.deepEqual(velocity.map(([label]) => label), ['13 m/s', '9.4 m/s', 'velocity']);
   assert.ok(Math.abs(velocity[2][1] - (360 - degrees(Math.atan(9.4 / 13)))) < 0.01);
   assert.deepEqual(arrows(FIGURES['projectiles-model-weight']()).map(([label, , kind]) => [label, kind]), [['W', 'force'], ['v', 'velocity']]);
   assert.deepEqual(arrows(FIGURES['projectiles-model-drag']()).map(([label, , kind]) => [label, kind]), [['W', 'force'], ['D', 'force'], ['v', 'velocity']]);

@@ -204,14 +204,14 @@ export const FIGURES = {
   'projectiles-worked-velocity': () => forceDiagram({
     body: 'particle',
     forces: [
-      { label: '13', angle: 0, kind: 'velocity', length: 1 },
-      { label: '9.4', angle: 270, kind: 'velocity', length: 0.723 },
+      { label: '13 m/s', angle: 0, kind: 'velocity', length: 1 },
+      { label: '9.4 m/s', angle: 270, kind: 'velocity', length: 0.723 },
       { label: 'velocity', angle: 360 - degrees(Math.atan(9.4 / 13)), kind: 'velocity', length: 1.234 },
     ],
     marks: [{ from: 360 - degrees(Math.atan(9.4 / 13)), to: 360, label: `35.9${DEGREE}` }],
     id: 'projectiles-worked-velocity',
     title: 'The velocity of a ball 3 seconds after launch, with its two parts',
-    desc: 'A dot with three dashed velocity arrows drawn to the same scale. One points right and is labelled 13, the across part. One points straight down and is a little shorter, labelled 9.4, the downward part. The third, labelled velocity, points down and to the right between them, and an arc marks its angle below the horizontal, labelled 35.9 degrees.',
+    desc: 'A dot with three dashed velocity arrows drawn to the same scale. One points right and is labelled 13 metres per second, the across part. One points straight down and is a little shorter, labelled 9.4 metres per second, the downward part. The third, labelled velocity, points down and to the right between them, and an arc marks its angle below the horizontal, labelled 35.9 degrees.',
   }),
   'projectiles-worked-landing': () => flight({
     id: 'projectiles-worked-landing', across: 8, up: 14.7,
