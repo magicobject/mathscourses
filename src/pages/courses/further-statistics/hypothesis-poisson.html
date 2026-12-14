@@ -1,0 +1,689 @@
+<main class="book strand-fs-testing" data-calc="scientific" data-book-page="topic" data-topic="hypothesis-poisson">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis tests &middot; Part 1</span>
+      <h1>Hypothesis tests with the Poisson distribution</h1>
+      <p class="lead">A junction has 6 accidents a year on average. After a new layout it has 1. Is the junction safer, or was it a lucky year? A hypothesis test with the Poisson distribution answers questions like this about a rate. The method is the one you know from the binomial test: hypotheses about a parameter, a p-value or a critical region, and a conclusion in context. The new step is getting the mean right for the interval you counted over.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Type I and Type II errors and the power of a test, where you work out how often a test like this gets the answer wrong.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Hypothesis tests with the Poisson distribution</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:lambda} is the mean number of events in the length of time or space that a hypothesis is about, such as one year or one day. {m:X} is the number of events you count, over the interval you observed. {m:c} is a critical value, {m:alpha} is a significance level, and {m:lambda_0} is the value of {m:lambda} in {m:H_0}. In a faded example, {m:k} is a number you fill in. In the warm-up and recap only, {m:Y} is a count from a different model.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.3208" data-mode="value">
+      <p class="qtext">{m:Y sim "Po"(3.5)}. Find {m:P(Y<=2)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>At most 2 means 0, 1 or 2.</li><li>Use the Poisson cumulative function on your calculator.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1850">That is {m:P(Y=2)} only. At most 2 also includes 0 and 1.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y<=2)=0.320847}, which is 0.3208.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Emails arrive at random at a mean rate of 0.4 per minute. {m:Y} is the number that arrive in 15 minutes. Find the mean of {m:Y}. Type the number only.</p>
+      <ol class="ladder"><li>The mean is in proportion to the length of the interval.</li><li>Multiply the rate per minute by the number of minutes.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.5">That divides 15 by 0.4. A longer interval gives more emails: multiply.</li>
+      </ul>
+      <div class="solution"><p>{m:0.4*15=6}, so {m:Y sim "Po"(6)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.1523" data-mode="value">
+      <p class="qtext">{m:Y sim "Po"(2.8)}. Find {m:P(Y>=5)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>At least 5 is everything except 0 to 4.</li><li>{m:P(Y>=5)=1-P(Y<=4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0651">That is {m:1-P(Y<=5)}, which is {m:P(Y>=6)}. To keep 5, take away {m:P(Y<=4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y>=5)=1-P(Y<=4)=1-0.847676=0.152324}, which is 0.1523.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.0152" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:p=0.3} and {m:H_1}: {m:p>0.3}. If {m:H_0} is true, {m:Y sim B(15, 0.3)}, and the observed value is 9. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:H_1} says bigger, so the p-value is the probability of 9 or more.</li><li>{m:P(Y>=9)=1-P(Y<=8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0116">That is {m:P(Y=9)} only. The p-value includes every result at least as extreme: 9 or more.</li>
+        <li data-if="0.0037">That is {m:1-P(Y<=9)}, which leaves out 9 itself.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y>=9)=1-P(Y<=8)=1-0.984757=0.015243}, which is 0.0152.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A binomial test at the 5% level has a p-value of 0.31. Which conclusion is written correctly?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}. There is not enough evidence at the 5% level to suggest that the probability has changed</li>
+        <li data-why="A test never shows that H0 is true. It can only fail to find evidence against it.">Accept {m:H_0}. The probability has not changed</li>
+        <li data-why="0.31 is more than 0.05, so the result is not significant.">Reject {m:H_0}. There is evidence that the probability has changed</li>
+      </ul>
+      <ol class="ladder"><li>Is 0.31 more or less than 0.05?</li><li>Can a test show for certain that {m:H_0} is true?</li></ol>
+      <div class="solution"><p>0.31 is more than 0.05, so do not reject {m:H_0}, and say there is not enough evidence. Never say the test shows {m:H_0} is true.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Setting up: the rate for the interval you observed</h2>
+    <p><b>An example first.</b> A call centre has had 4 complaints a week on average for years, at random. After a change to its phone menu, the manager thinks complaints have gone up, and counts them for 3 weeks.</p>
+    <p>The claim is about the weekly rate, so let {m:lambda} be the mean number of complaints per week. The hypotheses are {m:H_0}: {m:lambda=4} and {m:H_1}: {m:lambda>4}. But the count {m:X} is over 3 weeks, so if {m:H_0} is true, {m:X} has mean {m:3*4=12}: {m:X sim "Po"(12)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> setting up a Poisson test.</p>
+      <ul class="tick">
+        <li>The hypotheses are about {m:lambda}, the mean rate in the <b>population</b>, never about the count you saw.</li>
+        <li>{m:H_0} gives a single value of {m:lambda}. {m:H_1} says <b>less</b>, <b>more</b> or <b>different</b>, from the words of the claim.</li>
+        <li>Scale the mean to the <b>interval you observed</b>: twice as long, twice the mean. The test statistic {m:X} has that Poisson distribution if {m:H_0} is true.</li>
+        <li>The Poisson model still needs events that happen singly, independently and at random, at a constant rate if {m:H_0} is true.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three settings</h3>
+      <p>For each, write the hypotheses and the distribution of the count if {m:H_0} is true.</p>
+      <p>(a) A shop sells 2.5 umbrellas a day on average. In a wet spell, the owner counts the umbrellas sold over 4 days, to test whether the rate has gone up.<br>(b) A typist makes 1.2 errors per page on average. After a course she types 10 pages, to test whether her rate has gone down.</p>
+      <ol class="steps"><li>(a) {m:lambda} is the mean number sold per day. {m:H_0}: {m:lambda=2.5}, {m:H_1}: {m:lambda>2.5}. Over 4 days, {m:X sim "Po"(10)}.</li><li>(b) {m:lambda} is the mean number of errors per page. {m:H_0}: {m:lambda=1.2}, {m:H_1}: {m:lambda<1.2}. Over 10 pages, {m:X sim "Po"(12)}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Faults appear at random in a cable at a mean rate of 0.3 per metre. A new supplier&rsquo;s cable is tested to see whether its rate is different. A 20 m length is checked.</p>
+      <ol class="steps"><li>{m:H_0}: {m:lambda=0.3}, {m:H_1}: {m:lambda!=0.3}, where {m:lambda} is the mean number of faults per metre.</li><li>If {m:H_0} is true, the number of faults in 20 m has mean <span class="blank" data-answers="6">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.3*20=6}, so {m:X sim "Po"(6)}. &ldquo;Different&rdquo; gives a two-tailed test.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: setting up</h2>
+    <div class="q" data-answers="7.5" data-mode="value">
+      <p class="qtext">Buses arrive at a stop at random, 1.5 per hour on average. A passenger counts the buses over 5 hours to test whether the rate has changed. If {m:H_0} is true, what is the mean of the count? Type the number only.</p>
+      <ol class="ladder"><li>The count is over 5 hours, not one.</li><li>Scale the hourly rate.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the mean for one hour. The count is over 5 hours.</li>
+      </ul>
+      <div class="solution"><p>{m:1.5*5=7.5}, so {m:X sim "Po"(7.5)}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A website has 30 sign-ups in a 30-day month on average. To test whether sign-ups have dropped, it counts them for one week. If {m:H_0} is true, what is the mean of the count? Type the number only.</p>
+      <ol class="ladder"><li>Find the rate per day first.</li><li>A week is 7 days.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That is the mean for a month. The count is over one week.</li>
+      </ul>
+      <div class="solution"><p>The rate is {m:frac(30, 30)=1} per day, so over 7 days the mean is 7, and {m:X sim "Po"(7)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A biologist counts 9 birds landing on a feeder in an hour, and thinks birds now land less often than the usual 14 an hour. Which hypotheses should she test?</p>
+      <ul class="options">
+        <li data-correct>{m:H_0}: {m:lambda=14}, {m:H_1}: {m:lambda<14}, where {m:lambda} is the mean number landing per hour</li>
+        <li data-why="Hypotheses are about the population rate, not the count she saw.">{m:H_0}: {m:X=9}, {m:H_1}: {m:X<14}</li>
+        <li data-why="H0 always takes the old value, 14. Her count, 9, is the evidence, not a hypothesis.">{m:H_0}: {m:lambda=9}, {m:H_1}: {m:lambda<9}</li>
+      </ul>
+      <ol class="ladder"><li>Hypotheses are about the rate, not the sample.</li><li>Which value is the claim to be tested?</li></ol>
+      <div class="solution"><p>{m:H_0} is the usual rate, {m:lambda=14}, and &ldquo;less often&rdquo; gives {m:H_1}: {m:lambda<14}. Her count of 9 is the test statistic.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A shop owner says customers complain &ldquo;at a different rate&rdquo; since a new policy. Which alternative hypothesis fits?</p>
+      <ul class="options">
+        <li data-correct>{m:lambda!=lambda_0}, a two-tailed test</li>
+        <li data-why="&ldquo;Different&rdquo; does not say which way, so H1 cannot be one-tailed.">{m:lambda>lambda_0}, a one-tailed test</li>
+        <li data-why="&ldquo;Different&rdquo; does not say which way, so H1 cannot be one-tailed.">{m:lambda<lambda_0}, a one-tailed test</li>
+      </ul>
+      <ol class="ladder"><li>Does &ldquo;different&rdquo; give a direction?</li><li>No direction means both tails.</li></ol>
+      <div class="solution"><p>&ldquo;Different&rdquo; has no direction, so {m:H_1} is {m:lambda!=lambda_0}, where {m:lambda_0} is the old rate, and the test is two-tailed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. One-tailed tests with a p-value</h2>
+    <p><b>An example first.</b> Back to the junction with 6 accidents a year on average. After the new layout there is 1 accident in a year. If nothing has changed, how likely is a result as low as 1, or lower? That probability is the {term:p-value|p-value}: {m:P(X<=1)} with {m:X sim "Po"(6)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the p-value is the probability, if {m:H_0} is true, of a result <b>at least as extreme</b> as the one observed, in the direction of {m:H_1}.</p>
+      <ul class="tick">
+        <li>{m:H_1}: {m:lambda} smaller. The p-value is {m:P(X<=x)}, from the cumulative function.</li>
+        <li>{m:H_1}: {m:lambda} bigger. The p-value is {m:P(X>=x)=1-P(X<=x-1)}: take away the values <em>below</em> {m:x}, so that {m:x} itself stays in.</li>
+        <li>If the p-value is at most the significance level, reject {m:H_0}.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:hypothesis-poisson-lower}<figcaption>{m:"Po"(6)} with the bars for 0 and 1 hatched. Their total is the p-value for 1 accident.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: accidents at a junction (lower tail)</h3>
+      <p>A junction had a mean of 6 accidents a year. After a new layout, there is 1 accident in the next year. Test, at the 5% level, whether the mean has gone down.</p>
+      <ol class="steps"><li>Let {m:lambda} be the mean number of accidents per year. {m:H_0}: {m:lambda=6}, {m:H_1}: {m:lambda<6}.</li><li>If {m:H_0} is true, {m:X sim "Po"(6)}. The p-value is {m:P(X<=1)=0.017351}, which is 0.0174.</li><li>0.0174 is less than 0.05, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the mean number of accidents per year has gone down.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: website errors over three days (upper tail)</h3>
+      <p>A website logs errors at random, 2 a day on average. After an update, there are 11 errors in 3 days. Test, at the 5% level, whether the rate has gone up.</p>
+      <ol class="steps"><li>Let {m:lambda} be the mean number of errors per day. {m:H_0}: {m:lambda=2}, {m:H_1}: {m:lambda>2}.</li><li>Over 3 days, if {m:H_0} is true, {m:X sim "Po"(6)}.</li><li>The p-value is {m:P(X>=11)=1-P(X<=10)=1-0.957379=0.042621}, which is 0.0426.</li><li>0.0426 is less than 0.05, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the mean number of errors per day has gone up.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:H_0}: {m:lambda=3.2}, {m:H_1}: {m:lambda>3.2}, at the 5% level, with {m:X sim "Po"(3.2)} if {m:H_0} is true. The observed value is 8.</p>
+      <ol class="steps"><li>The p-value is {m:P(X>=8)=1-P(X<=k)}, where {m:k=}<span class="blank" data-answers="7">___</span>.</li><li>So the p-value is <span class="blank" data-answers="0.0168">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(X>=8)=1-P(X<=7)=1-0.983170=0.016830}, which is 0.0168. That is less than 0.05: reject {m:H_0}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: one-tailed tests</h2>
+    <div class="q" data-answers="0.0404" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:lambda=5}, {m:H_1}: {m:lambda<5}, with {m:X sim "Po"(5)} if {m:H_0} is true. The observed value is 1. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:H_1} says smaller, so take the lower tail.</li><li>The p-value is {m:P(X<=1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0337">That is {m:P(X=1)} only. The p-value includes everything at least as extreme: 0 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=1)=0.040428}, which is 0.0404.</p></div>
+    </div>
+    <div class="q" data-answers="0.0335" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:lambda=3}, {m:H_1}: {m:lambda>3}, with {m:X sim "Po"(3)} if {m:H_0} is true. The observed value is 7. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:H_1} says bigger, so take the upper tail.</li><li>The tail must keep 7 itself in.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0119">That is {m:1-P(X<=7)}, which leaves out 7 itself.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=7)=1-P(X<=6)=1-0.966491=0.033509}, which is 0.0335.</p></div>
+    </div>
+    <div class="q" data-answers="0.0342" data-mode="value">
+      <p class="qtext">Calls reach a help desk at random, 0.8 a day on average. Over 10 days after a product launch there are 14 calls. For a test of whether the daily rate has gone up, find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Scale the mean to 10 days first.</li><li>The p-value is {m:P(X>=14)} for that Poisson distribution.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0173">That is {m:1-P(X<=14)}, which leaves out 14 itself.</li>
+      </ul>
+      <div class="solution"><p>Over 10 days, {m:X sim "Po"(8)}, and {m:P(X>=14)=1-P(X<=13)=1-0.965819=0.034181}, which is 0.0342.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a one-tailed test at the 5% level, the p-value is 0.083. What should you do?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}: 0.083 is more than 0.05</li>
+        <li data-why="Reject H0 only when the p-value is at most the level. 0.083 is more than 0.05.">Reject {m:H_0}: 0.083 is close to 0.05</li>
+        <li data-why="A test never shows H0 is true. Not rejecting it means there is not enough evidence.">Accept {m:H_0}: the rate has not changed</li>
+      </ul>
+      <ol class="ladder"><li>Compare the p-value with 0.05.</li><li>Which way does the decision go when it is bigger?</li></ol>
+      <div class="solution"><p>The p-value is more than the level, so the result is not significant: do not reject {m:H_0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Critical regions and the actual significance level</h2>
+    <p><b>An example first.</b> Before collecting data, you can ask: which counts would make me reject {m:H_0}? For {m:H_0}: {m:lambda=4}, {m:H_1}: {m:lambda>4} at the 5% level, large counts are evidence. You want the smallest {m:c} with {m:P(X>=c)<=0.05}, where {m:X sim "Po"(4)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>The {term:critical-region|critical region} is the set of values that lead to rejecting {m:H_0}. Its edge is the {term:critical-value|critical value}.</li>
+        <li>Choose the critical region as large as possible while its probability, if {m:H_0} is true, is <b>at most</b> the significance level.</li>
+        <li>A count has whole-number values, so that probability is usually less than the level. It is the {term:actual-significance-level|actual significance level}: the true chance of rejecting {m:H_0} when it is true.</li>
+        <li>Always check the value next to the critical value as well, to show it is the edge.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:hypothesis-poisson-upper}<figcaption>{m:"Po"(4)} with the critical region {m:X>=9} hatched. Its total, 0.0214, is the actual significance level.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a critical region for an upper-tail test</h3>
+      <p>{m:H_0}: {m:lambda=4}, {m:H_1}: {m:lambda>4}, at the 5% level. Find the critical region and the actual significance level.</p>
+      <ol class="steps"><li>{m:P(X>=8)=1-P(X<=7)=1-0.948866=0.0511}, more than 0.05.</li><li>{m:P(X>=9)=1-P(X<=8)=1-0.978637=0.0214}, at most 0.05.</li><li>So the critical region is {m:X>=9}, and the critical value is 9.</li></ol>
+      <p>The actual significance level is 0.0214, or 2.14%.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:H_0}: {m:lambda=14}, {m:H_1}: {m:lambda<14}, at the 5% level. Find the critical region and the actual significance level.</p>
+      <ol class="steps"><li>From the cumulative function, {m:P(X<=8)=0.0621}, which is more than 0.05.</li><li>The largest {m:c} with {m:P(X<=c)<=0.05} is {m:c=}<span class="blank" data-answers="7">___</span>.</li><li>The actual significance level is <span class="blank" data-answers="0.0316">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(X<=7)=0.031620}, which is at most 0.05, and {m:P(X<=8)} is not. The critical region is {m:X<=7}, with actual significance level 0.0316.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: critical regions</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:lambda=9}, {m:H_1}: {m:lambda<9}, at the 5% level. The critical region is {m:X<=c}. Find {m:c}. Type the number only.</p>
+      <ol class="ladder"><li>You need the largest {m:c} with {m:P(X<=c)<=0.05}.</li><li>Work up the cumulative probabilities for {m:"Po"(9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">{m:P(X<=4)=0.0550}, which is more than 0.05, so 4 cannot be in the critical region.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=3)=0.0212} and {m:P(X<=4)=0.0550}. The critical region is {m:X<=3}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0293" data-mode="value">
+      <p class="qtext">For the critical region {m:X<=4} in a test with {m:X sim "Po"(10)} if {m:H_0} is true, find the actual significance level, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The actual significance level is the probability of the critical region if {m:H_0} is true.</li><li>Add the probabilities of every value in the region.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0189">That is {m:P(X=4)} only. The region is 0, 1, 2, 3 and 4.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=4)=0.029253}, which is 0.0293.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:lambda=2.5}, {m:H_1}: {m:lambda>2.5}, at the 1% level. The critical region is {m:X>=c}. Find {m:c}. Type the number only.</p>
+      <ol class="ladder"><li>You need the smallest {m:c} with {m:P(X>=c)<=0.01}.</li><li>{m:P(X>=c)=1-P(X<=c-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">{m:P(X>=7)=0.0142}, which is more than 0.01, so 7 is not in the critical region.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=7)=0.0142} and {m:P(X>=8)=1-P(X<=7)=0.0042}. The critical region is {m:X>=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test has critical region {m:X>=12} and actual significance level 0.0339. What does 0.0339 tell you?</p>
+      <ul class="options">
+        <li data-correct>The probability of rejecting {m:H_0} when {m:H_0} is true</li>
+        <li data-why="The actual significance level is worked out assuming H0 is true. It is not the chance that H0 is true.">The probability that {m:H_0} is true</li>
+        <li data-why="It is the probability of the whole critical region, not of one value.">The probability that {m:X=12}</li>
+      </ul>
+      <ol class="ladder"><li>The actual significance level is a probability of the critical region.</li><li>Under which hypothesis is it worked out?</li></ol>
+      <div class="solution"><p>It is {m:P(X>=12)} if {m:H_0} is true: the chance of rejecting {m:H_0} when it is in fact true.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Two-tailed tests</h2>
+    <p><b>An example first.</b> If the claim is that a rate has <em>changed</em>, either a very small or a very large count is evidence. So the significance level is split: half in each tail.</p>
+    <div class="key">
+      <p><b>Key idea:</b> in a two-tailed test at level {m:alpha}:</p>
+      <ul class="tick">
+        <li>with a p-value: find the probability in the tail on the side of the observed value, and compare it with {m:frac(alpha, 2)} (or double it and compare with {m:alpha});</li>
+        <li>with a critical region: find a lower region with probability at most {m:frac(alpha, 2)} and an upper region with probability at most {m:frac(alpha, 2)};</li>
+        <li>the actual significance level is the sum of the two tails&rsquo; probabilities.</li>
+      </ul>
+      <p>To know which tail the observed value is in, compare it with the mean under {m:H_0}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed test</h3>
+      <p>A machine jams at random, 8 times a week on average. After a service, it jams 15 times in a week. Test, at the 5% level, whether the rate has changed.</p>
+      <ol class="steps"><li>Let {m:lambda} be the mean number of jams per week. {m:H_0}: {m:lambda=8}, {m:H_1}: {m:lambda!=8}.</li><li>If {m:H_0} is true, {m:X sim "Po"(8)}. 15 is above the mean 8, so use the upper tail: {m:P(X>=15)=1-P(X<=14)=1-0.982743=0.0173}.</li><li>Compare with half the level, 0.025: 0.0173 is less, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the mean number of jams per week has changed.</p>
+    </div>
+    <figure class="figure-lg">{fig:hypothesis-poisson-two}<figcaption>{m:"Po"(12)} with both tails of a two-tailed critical region hatched: {m:X<=5} and {m:X>=20}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a two-tailed critical region</h3>
+      <p>{m:H_0}: {m:lambda=12}, {m:H_1}: {m:lambda!=12}, at the 5% level. Find the critical region and the actual significance level.</p>
+      <ol class="steps"><li>Lower tail, at most 0.025: {m:P(X<=5)=0.0203} and {m:P(X<=6)=0.0458}, so {m:X<=5}.</li><li>Upper tail, at most 0.025: {m:P(X>=20)=1-P(X<=19)=0.0213} and {m:P(X>=19)=0.0374}, so {m:X>=20}.</li><li>The critical region is {m:X<=5} or {m:X>=20}.</li></ol>
+      <p>The actual significance level is {m:0.0203+0.0213=0.0416}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:H_0}: {m:lambda=11}, {m:H_1}: {m:lambda!=11}, at the 5% level. The observed value is 19.</p>
+      <ol class="steps"><li>19 is above 11, so the p-value is {m:P(X>=19)=1-P(X<=k)}, where {m:k=}<span class="blank" data-answers="18">___</span>.</li><li>So it is <span class="blank" data-answers="0.0177">___</span> to 4 decimal places.</li><li>Compare it with half the level.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:1-P(X<=18)=1-0.982313=0.017687}, which is 0.0177. That is less than 0.025, so reject {m:H_0}: there is evidence at the 5% level to suggest that the rate has changed.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two-tailed tests</h2>
+    <div class="q" data-answers="0.0103" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:lambda=10}, {m:H_1}: {m:lambda!=10}, with {m:X sim "Po"(10)} if {m:H_0} is true. The observed value is 3. Find the probability in the tail that 3 is in, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>3 is below the mean, so take the lower tail.</li><li>Find {m:P(X<=3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0076">That is {m:P(X=3)} only. The tail includes 0, 1 and 2 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=3)=0.010336}, which is 0.0103. It is less than 0.025, so at the 5% level, reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0769" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:lambda=6.5}, {m:H_1}: {m:lambda!=6.5}, at the 10% level. The critical region is {m:X<=2} or {m:X>=12}. Find the actual significance level, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the probability of each tail.</li><li>Add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0430">That is the lower tail only. Add the upper tail.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=2)=0.043036} and {m:P(X>=12)=1-P(X<=11)=0.033880}, so the actual significance level is {m:0.076916}, which is 0.0769.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a two-tailed test at the 5% level, the observed value is above the mean, and {m:P(X>=x)=0.038}. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}, because 0.038 is more than 0.025</li>
+        <li data-why="In a two-tailed test each tail gets half the level, 0.025, not the whole 0.05.">Reject {m:H_0}, because 0.038 is less than 0.05</li>
+        <li data-why="Nothing in the question says the observed value is in the lower tail: it is above the mean.">Use {m:P(X<=x)} instead</li>
+      </ul>
+      <ol class="ladder"><li>How is the level split in a two-tailed test?</li><li>Compare 0.038 with half of 0.05.</li></ol>
+      <div class="solution"><p>Each tail gets 0.025. 0.038 is more than that, so the result is not significant: do not reject {m:H_0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Writing the conclusion</h2>
+    <p><b>An example first.</b> &ldquo;Reject {m:H_0}&rdquo; is not the end of the answer. The question is about accidents, errors or jams, so the conclusion must be too.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a conclusion has two parts.</p>
+      <ol>
+        <li>The decision: reject {m:H_0}, or do not reject {m:H_0}, with the comparison that justifies it.</li>
+        <li>The meaning in context, as evidence, never as proof: &ldquo;There is evidence at the 5% level to suggest that the mean number of &hellip; per &hellip; has gone up&rdquo;, or &ldquo;There is not enough evidence at the 5% level to suggest that &hellip;&rdquo;.</li>
+      </ol>
+      <p>Never write &ldquo;accept {m:H_0}&rdquo;, and never say the test shows the rate is the same: a test can only fail to find evidence of a change.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a full conclusion</h3>
+      <p>A test of {m:H_0}: {m:lambda=1.5}, {m:H_1}: {m:lambda>1.5}, where {m:lambda} is the mean number of goals a team scores per match, has p-value 0.12 at the 5% level. Write the conclusion.</p>
+      <ol class="steps"><li>0.12 is more than 0.05, so do not reject {m:H_0}.</li><li>There is not enough evidence at the 5% level to suggest that the mean number of goals the team scores per match has gone up.</li></ol>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: conclusions</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test about the mean number of typing errors per page has p-value 0.004 at the 1% level, with {m:H_1}: {m:lambda<2}. Which conclusion is best?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}. There is evidence at the 1% level to suggest that the mean number of errors per page is less than 2</li>
+        <li data-why="A test gives evidence, never proof.">Reject {m:H_0}. This shows for certain that the typist now makes fewer errors</li>
+        <li data-why="0.004 is less than 0.01, so the result is significant.">Do not reject {m:H_0}. There is not enough evidence of fewer errors</li>
+      </ul>
+      <ol class="ladder"><li>Compare 0.004 with 0.01.</li><li>Choose words that give evidence, not proof.</li></ol>
+      <div class="solution"><p>0.004 is less than 0.01, so reject {m:H_0}, and say there is evidence, in context.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is wrong with &ldquo;Do not reject {m:H_0}. The rate of complaints has not changed.&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>Not rejecting {m:H_0} does not show it is true. It should say there is not enough evidence of a change</li>
+        <li data-why="&ldquo;Do not reject H0&rdquo; is the right form for the decision. The trouble is the second sentence.">It should say &ldquo;Accept {m:H_0}&rdquo;</li>
+        <li data-why="Writing in context is right. The trouble is claiming certainty.">It should not mention complaints</li>
+      </ul>
+      <ol class="ladder"><li>Can a test show {m:H_0} is true?</li><li>How should &ldquo;no evidence&rdquo; be worded?</li></ol>
+      <div class="solution"><p>The data may be consistent with {m:H_0} without proving it. Write: &ldquo;There is not enough evidence at the 5% level to suggest that the rate of complaints has changed.&rdquo;</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a critical region to its level, and the smallest count that rejects</h2>
+    <p>So far you have started with a level and found the critical region. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the significance level to the critical region: find the edge where the tail probability is at most the level.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a critical region to the probability of rejecting {m:H_0}; or from a count to whether it is the smallest that would reject.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the actual significance level is the probability of the critical region if {m:H_0} is true. The smallest count that rejects in an upper-tail test is the critical value itself: the first {m:c} with {m:P(X>=c)} at most the level.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a critical region to its level</h3>
+      <p>A test of {m:H_0}: {m:lambda=5}, {m:H_1}: {m:lambda>5} uses the critical region {m:X>=10}. Find the actual significance level, and say whether the region is right for a 5% test.</p>
+      <ol class="steps"><li>{m:P(X>=10)=1-P(X<=9)=1-0.968172=0.0318}.</li><li>{m:P(X>=9)=1-P(X<=8)=0.0681}, which is more than 0.05, so 9 cannot be added.</li></ol>
+      <p>The actual significance level is 0.0318, and {m:X>=10} is the right critical region at 5%.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the smallest count that rejects</h3>
+      <p>For {m:H_0}: {m:lambda=2.4}, {m:H_1}: {m:lambda>2.4} at the 5% level, find the smallest count that would reject {m:H_0}.</p>
+      <ol class="steps"><li>{m:P(X>=5)=1-P(X<=4)=0.0959}, more than 0.05.</li><li>{m:P(X>=6)=1-P(X<=5)=0.0357}, at most 0.05.</li></ol>
+      <p>The smallest count that rejects {m:H_0} is 6.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A test of {m:H_0}: {m:lambda=4.5}, {m:H_1}: {m:lambda<4.5} uses the critical region {m:X<=1}.</p>
+      <ol class="steps"><li>The actual significance level is {m:P(X<=1)=}<span class="blank" data-answers="0.0611">___</span> to 4 decimal places.</li><li>So the region does not suit a 5% test, but does suit a test at the <span class="blank" data-answers="10">___</span>% level.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(X<=1)=0.061099}, which is 0.0611. That is more than 0.05 but at most 0.1, so it suits a 10% test.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.0231" data-mode="value">
+      <p class="qtext">A test of {m:H_0}: {m:lambda=3.4}, {m:H_1}: {m:lambda>3.4} uses the critical region {m:X>=8}. Find the actual significance level, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The level is the probability of the critical region if {m:H_0} is true.</li><li>Write it with the cumulative function, keeping 8 in.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0083">That is {m:1-P(X<=8)}, which leaves out 8.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=8)=1-P(X<=7)=1-0.976926=0.023074}, which is 0.0231.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">For {m:H_0}: {m:lambda=3.6}, {m:H_1}: {m:lambda>3.6} at the 1% level, find the smallest count that would reject {m:H_0}. Type the number only.</p>
+      <ol class="ladder"><li>You need the first {m:c} with {m:P(X>=c)<=0.01}.</li><li>Work up the upper-tail probabilities until one is at most 0.01.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">{m:P(X>=9)=0.0117}, which is more than 0.01, so 9 does not reject.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=9)=0.0117} and {m:P(X>=10)=0.0040}, so the smallest count that rejects is 10.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Goals are scored at random at 1.8 per match on average. Over 5 matches, a test of whether the rate per match has gone up uses the 5% level. Find the smallest number of goals in the 5 matches that would reject {m:H_0}. Type the number only.</p>
+      <ol class="ladder"><li>Scale the mean to 5 matches.</li><li>Find the first {m:c} with {m:P(X>=c)<=0.05}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">{m:P(X>=14)=0.0739}, which is more than 0.05, so 14 does not reject.</li>
+      </ul>
+      <div class="solution"><p>Over 5 matches {m:X sim "Po"(9)}. {m:P(X>=14)=0.0739} and {m:P(X>=15)=1-P(X<=14)=0.0415}, so the smallest count is 15.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> {m:H_0}: {m:lambda=7.5}, {m:H_1}: {m:lambda<7.5}, observed 2. The p-value is {m:P(X=2)=0.0156}, so reject {m:H_0} at 5%. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The p-value is {m:P(X<=2)=0.0203}, the whole tail, not one value</li>
+        <li data-why="H1 says smaller, so the lower tail is right. The slip is using one value instead of the tail.">The p-value should be {m:P(X>=2)}</li>
+        <li data-why="A one-tailed test compares with the whole 5%. The slip is the p-value.">He should compare with 0.025</li>
+      </ul>
+      <ol class="ladder"><li>What does &ldquo;at least as extreme&rdquo; include?</li><li>Here that is 0, 1 and 2.</li></ol>
+      <div class="solution"><p>The p-value is {m:P(X<=2)=0.0203}. Here the decision is the same, but with other numbers the slip changes the answer.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Bea says:</b> {m:H_0}: {m:lambda=3.5}, {m:H_1}: {m:lambda>3.5}, observed 8. The p-value is {m:1-P(X<=8)=0.0099}, so reject {m:H_0} at 5%. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:1-P(X<=8)} leaves out 8. The p-value is {m:1-P(X<=7)=0.0267}</li>
+        <li data-why="H1 says bigger, so the upper tail is right. The slip is which values the tail includes.">The p-value should be {m:P(X<=8)}</li>
+        <li data-why="The mean under H0 is 3.5 because the count is for the same interval. The slip is the tail.">The mean should have been scaled</li>
+      </ul>
+      <ol class="ladder"><li>Does {m:1-P(X<=8)} include 8?</li><li>Which cumulative probability keeps 8 in the tail?</li></ol>
+      <div class="solution"><p>{m:P(X>=8)=1-P(X<=7)=0.0267}. It is still less than 0.05, so the decision stands here, but with other numbers the slip changes it.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> Lorries pass a checkpoint at 0.5 per minute on average. In 30 minutes, 23 pass. He tests {m:H_1}: {m:lambda>0.5} with {m:X sim "Po"(0.5)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The count is over 30 minutes, so if {m:H_0} is true, {m:X sim "Po"(15)}</li>
+        <li data-why="The hypotheses about the rate per minute are right. The slip is the distribution of the count.">{m:H_1} should be {m:lambda>23}</li>
+        <li data-why="A higher rate gives more lorries, so the upper tail is right.">The test should be lower-tailed</li>
+      </ul>
+      <ol class="ladder"><li>Over what interval was the count made?</li><li>Scale the mean to it.</li></ol>
+      <div class="solution"><p>{m:0.5*30=15}, so the count has distribution {m:"Po"(15)} if {m:H_0} is true.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> {m:H_0}: {m:lambda=8}, {m:H_1}: {m:lambda!=8} at the 5% level. Observed 2: {m:P(X<=2)=0.0138}, which is less than 0.05, so reject. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Nothing changes the decision here, but she should compare with 0.025, half the level, in a two-tailed test</li>
+        <li data-why="2 is below the mean 8, so the lower tail is right.">She should have used {m:P(X>=2)}</li>
+        <li data-why="A two-tailed test still rejects when the tail is small enough. 0.0138 is less than 0.025 too.">A two-tailed test can never reject from one tail</li>
+      </ul>
+      <ol class="ladder"><li>How is the level shared in a two-tailed test?</li><li>Is 0.0138 less than 0.025?</li></ol>
+      <div class="solution"><p>Each tail gets 0.025. 0.0138 is less than 0.025, so the decision stands, but the comparison must be with 0.025.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.0154" data-mode="value">
+      <p class="qtext">A shop sells a magazine at 0.9 a day on average. After it moves the magazine, it sells 9 in 20 days. For a test of whether the daily rate has gone down, find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Scale the mean to 20 days.</li><li>{m:H_1} says smaller: which tail?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9846">That is {m:P(X>=10)}, the upper tail. For a lower-tail test the p-value is {m:P(X<=9)}.</li>
+      </ul>
+      <div class="solution"><p>Over 20 days, {m:X sim "Po"(18)}, and {m:P(X<=9)=0.015381}, which is 0.0154.</p></div>
+    </div>
+    <div class="q" data-answers="0.0374" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:lambda=15}, {m:H_1}: {m:lambda<15}, observed 8. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Lower tail.</li><li>{m:P(X<=8)} for {m:"Po"(15)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0194">That is {m:P(X=8)} only. Include everything below 8 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=8)=0.037446}, which is 0.0374.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:lambda=9.5}, {m:H_1}: {m:lambda!=9.5} at the 10% level. The upper part of the critical region is {m:X>=c}. Find {m:c}. Type the number only.</p>
+      <ol class="ladder"><li>Each tail gets 5%.</li><li>Find the smallest {m:c} with {m:P(X>=c)<=0.05}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">{m:P(X>=15)=0.0600}, more than 0.05, so 15 is not in the region.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=15)=0.0600} and {m:P(X>=16)=1-P(X<=15)=0.0335}, so {m:c=16}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which conditions does a Poisson test need for the count of events?</p>
+      <ul class="options">
+        <li data-correct>Events happen singly, independently and at random, at a constant rate if {m:H_0} is true</li>
+        <li data-why="A Poisson count has no fixed number of trials; that is binomial.">A fixed number of trials, each with the same probability</li>
+        <li data-why="Equal gaps would make the events regular, not random.">Events happen at equal gaps of time</li>
+      </ul>
+      <ol class="ladder"><li>What are the Poisson conditions?</li><li>Which option describes random events?</li></ol>
+      <div class="solution"><p>The Poisson model needs events that happen singly, independently and at random, at a constant mean rate.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give probabilities to 4 decimal places.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>A bookshop sells a particular cookbook at random, at a mean rate of 1.2 copies per week. After a television programme, it sells 12 copies in 5 weeks. The owner wants to test whether the rate of sales has gone up.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Write down suitable hypotheses, defining the parameter. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The parameter is a rate per week.</li><li>&ldquo;Gone up&rdquo; gives the direction.</li></ol>
+      <div class="solution">
+        <p>Let {m:lambda} be the mean number of copies sold per week. {m:H_0}: {m:lambda=1.2}, {m:H_1}: {m:lambda>1.2}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:lambda=1.2}, with {m:lambda} defined</li><li><b>B1</b> for {m:H_1}: {m:lambda>1.2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0201" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the p-value. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Scale the mean to 5 weeks.</li><li>Which tail does {m:H_1} point to, and does it include 12?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0088">That is {m:1-P(X<=12)}, which leaves out 12.</li>
+        <li data-if="0.0113">That is {m:P(X=12)} only.</li>
+      </ul>
+      <div class="solution">
+        <p>Over 5 weeks, {m:X sim "Po"(6)}. {m:P(X>=12)=1-P(X<=11)=1-0.979908=0.020092}, which is 0.0201.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:X sim "Po"(6)}</li><li><b>M1</b> for {m:1-P(X<=11)}</li><li><b>A1</b> for 0.0201</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Using a 5% level, state the conclusion in context. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Compare the p-value with 0.05.</li><li>Write about the sales, as evidence.</li></ol>
+      <div class="solution">
+        <p>0.0201 is less than 0.05, so reject {m:H_0}. There is evidence at the 5% level to suggest that the mean number of copies sold per week has gone up.</p>
+        <ul class="markscheme"><li><b>B1</b> for rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>Cars arrive at a car wash at random, 7 per hour on average. The manager will test, at the 10% level, whether the rate has changed, using the number of cars in one hour.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the critical region. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Each tail gets 5%.</li><li>Find the edge of each tail, checking the value next to it.</li></ol>
+      <div class="solution">
+        <p>{m:X sim "Po"(7)} if {m:H_0} is true. Lower: {m:P(X<=2)=0.0296}, {m:P(X<=3)=0.0818}, so {m:X<=2}. Upper: {m:P(X>=13)=0.0270}, {m:P(X>=12)=0.0533}, so {m:X>=13}. The critical region is {m:X<=2} or {m:X>=13}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using 0.05 in each tail with {m:"Po"(7)}</li><li><b>A1</b> for {m:X<=2}, with {m:P(X<=3)} shown to be too big</li><li><b>M1</b> for {m:1-P(X<=12)} or {m:1-P(X<=11)}</li><li><b>A1</b> for {m:X>=13}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0566" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the actual significance level of the test. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Add the probabilities of the two tails.</li><li>Use the values from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1">That is the nominal level. The actual level is the probability of the critical region.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X<=2)+P(X>=13)=0.029636+0.027000=0.056636}, which is 0.0566.</p>
+        <ul class="markscheme"><li><b>M1</b> for adding the two tail probabilities</li><li><b>A1</b> for 0.0566</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (4 marks)</h3>
+    <p>Faults occur at random in a factory&rsquo;s machines, 2 per day on average. After new maintenance, the number of faults over 8 days is to be used to test, at the 5% level, whether the daily rate has gone down.</p>
+    <div class="q" data-answers="9" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] The critical region is {m:X<=c}. Find {m:c}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Scale the mean to 8 days.</li><li>Find the largest {m:c} with {m:P(X<=c)<=0.05}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">{m:P(X<=10)=0.0774}, more than 0.05, so 10 is not in the region.</li>
+      </ul>
+      <div class="solution">
+        <p>Over 8 days, {m:X sim "Po"(16)}. {m:P(X<=9)=0.0433} and {m:P(X<=10)=0.0774}, so {m:c=9}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:"Po"(16)}</li><li><b>M1</b> for {m:P(X<=9)} and {m:P(X<=10)} compared with 0.05</li><li><b>A1</b> for 9</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] There are 11 faults in the 8 days. State, with a reason, the conclusion in context. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is 11 in the critical region?</li><li>Write about the faults, without claiming certainty.</li></ol>
+      <div class="solution">
+        <p>11 is not in the critical region, so do not reject {m:H_0}. There is not enough evidence at the 5% level to suggest that the mean number of faults per day has gone down.</p>
+        <ul class="markscheme"><li><b>B1</b> for not rejecting {m:H_0} because 11 is not in the region, with a conclusion in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (5 marks)</h3>
+    <p>A call centre receives wrong-number calls at random, 4.5 per hour on average. In one hour after a new phone number is advertised, there are 10 wrong-number calls. Test, at the 5% level, whether the rate has changed.</p>
+    <div class="q" data-answers="0.0171" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Write down the hypotheses, and find the probability in the tail of the distribution that contains the observed value. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Is 10 above or below the mean, 4.5?</li><li>That tells you which tail, and the tail includes 10.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0067">That is {m:1-P(X<=10)}, which leaves out 10.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:lambda=4.5}, {m:H_1}: {m:lambda!=4.5}. If {m:H_0} is true, {m:X sim "Po"(4.5)}, and {m:P(X>=10)=1-P(X<=9)=1-0.982907=0.017093}, which is 0.0171.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, with {m:H_1}: {m:lambda!=4.5}</li><li><b>M1</b> for {m:1-P(X<=9)}</li><li><b>A1</b> for 0.0171</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] State the conclusion in context, explaining what you compare. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The test is two-tailed. What do you compare the tail with?</li><li>Write about the wrong-number calls, as evidence.</li></ol>
+      <div class="solution">
+        <p>The test is two-tailed, so compare with 0.025. 0.0171 is less than 0.025, so reject {m:H_0}. There is evidence at the 5% level to suggest that the mean number of wrong-number calls per hour has changed.</p>
+        <ul class="markscheme"><li><b>M1</b> for comparing with 0.025 (or doubling to 0.0342 and comparing with 0.05)</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why scale the mean.</b> In a Poisson process the mean number of events is in proportion to the length of the interval. A count over 3 weeks at 4 a week has mean 12.</li>
+      <li><b>Why the p-value includes the observed value.</b> It measures how surprising a result at least as extreme as yours is, if {m:H_0} is true. Your own result is one of those.</li>
+      <li><b>Why the actual level is below the nominal level.</b> A count jumps in whole steps, so its tail probabilities jump too. The largest tail that does not go over the level is usually under it.</li>
+      <li><b>Why a two-tailed test halves the level.</b> Both very small and very large counts count against {m:H_0}, so the chance of a wrong rejection is shared between the tails.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using {m:P(X=x)} instead of the whole tail.</li>
+      <li>Working out an upper tail as {m:1-P(X<=x)}, which leaves out {m:x}. It is {m:1-P(X<=x-1)}.</li>
+      <li>Forgetting to scale {m:lambda} to the interval you observed.</li>
+      <li>In a two-tailed test, comparing one tail with the whole level.</li>
+      <li>A critical value one out: always check the value next to it.</li>
+      <li>Writing hypotheses about the count you saw, instead of about {m:lambda}.</li>
+      <li>Writing &ldquo;accept {m:H_0}&rdquo;, or a conclusion with no context.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Statistical inference modules use exact tests for counts like these when the numbers are too small for a normal approximation. Public health teams use them to decide whether a cluster of cases of an illness is unusual. Quality control uses them to watch defect counts on a production line, and physicists use them in counting experiments, deciding whether a few extra detected particles are a real signal.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="hypothesis-poisson">
+      <li><label><input type="checkbox"> write hypotheses about a Poisson rate {m:lambda}</label></li>
+      <li><label><input type="checkbox"> scale the mean to the interval that was observed</label></li>
+      <li><label><input type="checkbox"> find a p-value for a lower-tail or upper-tail test</label></li>
+      <li><label><input type="checkbox"> find a critical region and its actual significance level</label></li>
+      <li><label><input type="checkbox"> carry out a two-tailed test, with half the level in each tail</label></li>
+      <li><label><input type="checkbox"> write a conclusion in context, as evidence, never as proof</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
