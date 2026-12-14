@@ -21,7 +21,7 @@ export const CURVES = Object.freeze({
   loop: (theta) => 1 + 2 * Math.cos(theta),
   cutCircle: (theta) => 2 * Math.cos(theta),
   cutLine: (theta) => 1 / (2 * Math.cos(theta)),
-  readRose: (theta) => 4 * Math.cos(3 * theta),
+  readRose: (theta) => 3 * Math.cos(3 * theta),
 });
 
 /** The ranges of theta over which each curve is drawn (r is not negative on any of them, except the inner loop). */
@@ -63,7 +63,7 @@ export const BOXES = Object.freeze({
   twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
   loop: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
   lineCut: { x: [-0.5, 2.5], y: [-1.25, 1.25], radii: [1, 2], rayLength: 3 },
-  readRose: { x: [-4.5, 4.5], y: [-4.5, 4.5], radii: [1, 2, 3, 4], rayLength: 5 },
+  readRose: { x: [-3.5, 3.5], y: [-3.5, 3.5], radii: [1, 2, 3], rayLength: 4 },
 });
 
 /** Shades one region: for each piece, the points of the outer curve from `from` to `to`, then the points of the inner curve back again. */
@@ -212,8 +212,8 @@ export const FIGURES = {
     drawCurve(graph, CURVES.readRose, RANGES.readRose);
     return finish(graph, {
       id: 'polar-area-read-rose',
-      title: 'A curve of equal petals meeting at the origin, on a polar grid with rings at distances 1 to 4',
-      desc: 'A curve made of equal petals that all meet at the origin, drawn on a polar grid with dashed rings at distances 1 to 4. The petals are evenly spaced round the origin and all the same size, and the tip of one of them is on the positive x axis. The curve is drawn only where r is not negative.',
+      title: 'A curve of equal petals meeting at the origin, on a polar grid with rings at distances 1 to 3',
+      desc: 'A curve made of equal petals that all meet at the origin, drawn on a polar grid with dashed rings at distances 1 to 3. The petals are evenly spaced round the origin and all the same size, and the tip of one of them is on the positive x axis. The curve is drawn only where r is not negative.',
     });
   },
 };

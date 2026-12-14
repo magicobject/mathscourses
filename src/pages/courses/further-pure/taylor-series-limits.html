@@ -281,7 +281,7 @@
       <p>So the estimate is about {m:0.0027} too low. A calculator gives {m:ln 1.2=0.18232"..."}. The true error is {m:0.0023}, which is close to the first omitted term, as expected.</p>
     </div>
     <div class="worked">
-      <h3>Worked example: a power just off a whole number</h3>
+      <h3>Worked example: a power close to a whole number</h3>
       <p>Use the series of {m:f(x)=x^10} about {m:x=1}, up to the term in {m:(x-1)^2}, to estimate {m:1.02^10}.</p>
       <ol class="steps">
         <li>{m:f(1)=1}, {m:f'(1)=10} and {m:f''(1)=90}, so the coefficient of {m:(x-1)^2} is {m:frac(90, 2)=45}.</li>
@@ -346,7 +346,7 @@
       <p class="qtext">Use {m:cos x=-(x-frac(pi, 2))+frac((x-frac(pi, 2))^3, 6)}, the series about {m:frac(pi, 2)}, to estimate {m:cos 1.6}. Give your answer to 3 decimal places. Use {m:pi=3.14159265}.</p>
       <ol class="ladder"><li>{m:h=1.6-frac(pi, 2)=1.6-1.570796=0.029204}.</li><li>The first term is {m:-h}, and the second is {m:frac(h^3, 6)}, which is tiny.</li></ol>
       <ul class="wrong">
-        <li data-if="0.029">The sign is lost. The series starts with {m:-h}, so the estimate is {m:-0.029204+0.000004=-0.0292}, which is negative, not {m:0.029}. A cosine just past {m:frac(pi, 2)} is negative.</li>
+        <li data-if="0.029">The sign is lost. The series starts with {m:-h}, so the estimate is {m:-0.029204+0.000004=-0.0292}, which is negative, not {m:0.029}. A cosine a little past {m:frac(pi, 2)} is negative.</li>
       </ul>
       <div class="solution"><p>{m:-0.029204+frac(0.029204^3, 6)=-0.029204+0.000004=-0.0292}, which is {m:-0.029} to 3 decimal places.</p></div>
     </div>
@@ -363,8 +363,8 @@
       <p class="qtext">You want to estimate {m:sqrt(26)} with a Taylor series of {m:sqrt(x)} up to the term in {m:(x-a)^2}. Which choice of {m:a} gives the best estimate?</p>
       <ul class="options">
         <li data-correct>Take {m:a=25}, as 25 is nearest 26</li>
-        <li data-why="The square root of 16 is easy, but 16 is far from 26, so h is 10 and the powers of h do not shrink. The series would be a poor copy of the function that far from the point.">Take {m:a=16}, as 16 is the smaller square</li>
-        <li data-why="The square root of 36 is easy, but 36 is far from 26, so h is minus 10 and the powers of h do not shrink. A point close to 26 gives a much better estimate than this.">Take {m:a=36}, as 36 is the larger square</li>
+        <li data-why="The square root of 16 is quick to find, but 16 is far from 26, so h is 10 and the powers of h do not shrink. The series would be a poor copy of the function that far from the point.">Take {m:a=16}, as 16 is the smaller square</li>
+        <li data-why="The square root of 36 is quick to find, but 36 is far from 26, so h is minus 10 and the powers of h do not shrink. A point close to 26 gives a much better estimate than this.">Take {m:a=36}, as 36 is the larger square</li>
       </ul>
       <ol class="ladder"><li>You need {m:sqrt(a)} to be a whole number, and {m:h=26-a} to be small.</li><li>Which of 16, 25 and 36 is nearest 26?</li></ol>
       <div class="solution"><p>With {m:a=25}, {m:h=1} and {m:sqrt(26)} is about {m:5+frac(1, 10)-frac(1, 1000)=5.099}. With {m:a=16} or {m:a=36}, {m:h} is 10 and the estimate is poor.</p></div>
@@ -546,7 +546,7 @@
     <div class="key">
       <p><b>Key idea (l&rsquo;H&ocirc;pital&rsquo;s rule):</b> if {m:f(x)} and {m:g(x)} both tend to 0 (or both tend to infinity) as {m:x} tends to {m:a}, then {m:lim(x -> a) frac(f(x), g(x))=lim(x -> a) frac(f'(x), g'(x))}, provided the right-hand limit exists. Differentiate the numerator and the denominator <em>separately</em>. Do not use the quotient rule. If the new fraction is still {m:frac(0, 0)} or {m:frac(infinity, infinity)}, use the rule again.</p>
     </div>
-    <p>Two cautions. First, check the form every time. If the numerator tends to a non-zero number, or the denominator does, the fraction is not indeterminate and the rule must not be used: the limit is just what you get by putting in {m:a}. Second, stop as soon as the form is no longer indeterminate. After that, the rule gives wrong answers.</p>
+    <p>Two cautions. First, check the form every time. If the numerator tends to a non-zero number, or the denominator does, the fraction is not indeterminate and the rule must not be used: the limit is what you get by putting in {m:a}. Second, stop as soon as the form is no longer indeterminate. After that, the rule gives wrong answers.</p>
     <div class="worked">
       <h3>Worked example: one use of the rule</h3>
       <p>Find {m:lim(x -> 0) frac(e^(2x)-1, sin 3x)}.</p>
@@ -591,7 +591,7 @@
       <p>Find {m:lim(x -> 0) frac(cos x, x+1)}.</p>
       <ol class="steps">
         <li>At {m:x=0}: the numerator is 1 and the denominator is 1. This is not {m:frac(0, 0)}.</li>
-        <li>So just put {m:x=0} in: {m:frac(1, 1)=1}.</li>
+        <li>So put {m:x=0} in: {m:frac(1, 1)=1}.</li>
       </ol>
       <p>{m:lim(x -> 0) frac(cos x, x+1)=1}. Using the rule here would give {m:frac(-sin x, 1)}, which tends to 0, and that is wrong.</p>
     </div>

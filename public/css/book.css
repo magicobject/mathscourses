@@ -331,12 +331,7 @@ html.read-ruler-on .read-ruler{display:block;}
 .words-strip dl{margin:0;display:grid;gap:6px;}
 .words-strip dt{font-weight:700;}
 .words-strip dd{margin:0 0 4px;color:var(--ink);}
-/* A page with a roadmap folds the strip closed on a phone (foldWordsOnPhone in book.mjs); wider screens show it open, with no summary. */
-.words-fold > summary{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none;}
-.words-fold > summary::-webkit-details-marker{display:none;}
-.words-fold > summary::before{content:"\25B8";content:"\25B8" / "";}
-.words-fold[open] > summary::before{content:"\25BE";content:"\25BE" / "";}
-@media (min-width:601px){.words-fold > summary{display:none;}}
+/* A page with a roadmap folds the strip closed on a phone: see .phone-fold at the end of this file. */
 
 /* ---------- display fixes (from the UX review) ---------- */
 /* The site header is sticky on the main site; on book pages it would take a quarter of a phone screen. */
@@ -834,3 +829,13 @@ section[hidden]{display:none !important;}
 .exam-section .qfig svg{max-width:560px;}
 /* Wide diagrams: the build gives each a width attribute 10% above its viewBox (sizeWideDiagrams), so labels stay readable. Never wider than the column. */
 .qfig svg.wide-svg,.geo-svg.wide-svg,.scale-svg.wide-svg,.exam-section .qfig svg.wide-svg{width:auto;max-width:100%;height:auto;}
+
+/* Phones, roadmap pages only: "Words you need" and the reference notes before the warm-up fold into <details> (foldOnPhone in book.mjs).
+   On a bigger screen they stay open and the summary is hidden. Colours are existing pairings (ink on white). */
+.phone-fold > summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--navy);border-radius:999px;background:var(--white);font-weight:700;color:var(--navy);cursor:pointer;list-style:none;}
+.phone-fold[open] > summary{margin-bottom:8px;}
+.note-fold{margin-top:10px;}
+.phone-fold > summary::-webkit-details-marker{display:none;}
+.phone-fold > summary::before{content:"\25B8";content:"\25B8" / "";}
+.phone-fold[open] > summary::before{content:"\25BE";content:"\25BE" / "";}
+@media (min-width:601px){.phone-fold > summary{display:none;}}

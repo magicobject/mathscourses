@@ -175,12 +175,6 @@ const ALLOWED_REUSE = [
   },
   {
     page: 'polar-area',
-    reused: 'r=2+cos(theta)',
-    question: 'Find the area enclosed by the curve {m:r=2+cos(theta)}',
-    reason: 'the worked example finds a quarter (0 to pi/2), where the sine terms do not vanish; the question asks for the whole curve',
-  },
-  {
-    page: 'polar-area',
     reused: 'r=2+2cos(theta)',
     question: 'inside both the curve {m:r=2+2cos(theta)} and the curve {m:r=6cos(theta)}',
     reason: 'the worked example takes the cardioid outside the circle r = 2; the question pairs it with the circle r = 6cos(theta), a new region and new meeting points',
@@ -190,12 +184,6 @@ const ALLOWED_REUSE = [
     reused: 'r=2cos(theta)',
     question: 'bounded by the curve {m:r=2cos(theta)} and the half-lines {m:theta=0} and {m:theta=frac(pi, 4)}',
     reason: 'r = 2cos(theta) is the running circle of the page; the worked examples use other limits (pi/6 to pi/3, the whole circle), and the question takes 0 to pi/4',
-  },
-  {
-    page: 'polar-area',
-    reused: 'theta=0',
-    question: 'The spiral is {m:r=a theta}, with {m:a>0}',
-    reason: 'theta = 0 is only the lower limit, the first {m:...} after "Show that"; the spiral r = a theta in letters is new',
   },
   {
     page: 'polar-area',

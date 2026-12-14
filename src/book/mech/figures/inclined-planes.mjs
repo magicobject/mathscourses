@@ -28,10 +28,14 @@ const horizontalPush = (label, length, extra = {}) => ({ label, angle: HORIZONTA
 const acceleration = (direction, label = 'a') => ({ label, angle: direction, frame: 'slope', kind: 'acceleration' });
 const velocity = (direction, label) => ({ label, angle: direction, frame: 'slope', kind: 'velocity' });
 /** The two parts of a weight drawn with length `weightLength`: along the slope and into it, dashed, to the same scale. */
-const partsOfWeight = (angle, weightLength, weightText = 'W') => [
-  alongSlope(`${weightText} sin ${angle}\u00b0`, DOWN_SLOPE, drawn(weightLength * sinOf(angle)), { kind: 'motion' }),
-  alongSlope(`${weightText} cos ${angle}\u00b0`, INTO_SLOPE, drawn(weightLength * cosOf(angle)), { kind: 'motion' }),
-];
+// A number for the weight (49) is a force in newtons, so its parts carry the unit too; a letter (W) does not.
+const partsOfWeight = (angle, weightLength, weightText = 'W') => {
+  const unit = /^\d/.test(weightText) ? ' N' : '';
+  return [
+    alongSlope(`${weightText} sin ${angle}\u00b0${unit}`, DOWN_SLOPE, drawn(weightLength * sinOf(angle)), { kind: 'motion' }),
+    alongSlope(`${weightText} cos ${angle}\u00b0${unit}`, INTO_SLOPE, drawn(weightLength * cosOf(angle)), { kind: 'motion' }),
+  ];
+};
 const unknown = { unknown: true };
 
 const slope = (name, angle, forces, title, desc, extra = {}) => inclinedPlane({ id: `inclined-planes-${name}`, angle, forces, title, desc, ...extra });
@@ -40,7 +44,7 @@ export const FIGURES = {
   // ---- lesson 1: the weight along and across a slope ----
   'inclined-planes-weight-parts': () => slope('weight-parts', 30, [weight(1.2, '49 N'), reaction(drawn(1.2 * cosOf(30))), ...partsOfWeight(30, 1.2, '49')],
     'A block on a smooth slope at 30 degrees, with its weight split into two parts',
-    'A slope at 30 degrees with a block on it. A solid arrow labelled 49 N points straight down and a solid arrow labelled R points away from the slope at a right angle to it. Two dashed arrows show the parts of the weight: one labelled 49 sin 30 degrees points down the slope, and one labelled 49 cos 30 degrees points into the slope, as long as R.'),
+    'A slope at 30 degrees with a block on it. A solid arrow labelled 49 N points straight down and a solid arrow labelled R points away from the slope at a right angle to it. Two dashed arrows show the parts of the weight: one labelled 49 sin 30 degrees newtons points down the slope, and one labelled 49 cos 30 degrees newtons points into the slope, as long as R.'),
   'inclined-planes-angle-theta': () => forceDiagram({
     id: 'inclined-planes-angle-theta',
     body: 'particle',
@@ -52,7 +56,7 @@ export const FIGURES = {
   'inclined-planes-parts-35': () => slope('parts-35', 35, [weight(1.3, 'W', { labelSide: 'left' }), reaction(drawn(1.3 * cosOf(35))), ...partsOfWeight(35, 1.3).map((part) => (part.angle === INTO_SLOPE ? { ...part, labelSide: 'below' } : part))], // the cos label goes below its tip: to the right it would touch the slope's upright edge
     'A box on a smooth slope at 35 degrees, with the two parts of its weight',
     'A slope at 35 degrees with a box on it. Solid arrows: W straight down, and R away from the slope at a right angle. Dashed arrows for the parts of the weight: W sin 35 degrees down the slope and W cos 35 degrees into the slope.'),
-  'inclined-planes-gentle-25': () => slope('gentle-25', 25, [weight(1.4, '30 N'), reaction(drawn(1.4 * cosOf(25))), ...partsOfWeight(25, 1.4, '30')],
+  'inclined-planes-gentle-25': () => slope('gentle-25', 25, [weight(1.4, '30 N', { labelSide: 'below' }), reaction(drawn(1.4 * cosOf(25))), ...partsOfWeight(25, 1.4, '30')],
     'A weight of 30 newtons on a slope at 25 degrees',
     'A slope at 25 degrees with a block on it. A solid arrow labelled 30 N points straight down, and R points away from the slope. Dashed arrows show the two parts of the weight: a short one down the slope and a long one into the slope.'),
   'inclined-planes-steep-55': () => slope('steep-55', 55, [weight(1.4, '30 N'), reaction(drawn(1.4 * cosOf(55))), ...partsOfWeight(55, 1.4, '30')],

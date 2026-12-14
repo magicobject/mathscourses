@@ -598,10 +598,11 @@ export const EXTENSIONS = {
     deeper: `<p>Indices do not have to be whole numbers. The rules force the meaning. Since 9<sup>1/2</sup> &times; 9<sup>1/2</sup> = 9<sup>1</sup> = 9, 9<sup>1/2</sup> must be 3, the square root. In the same way a<sup>0</sup> = 1 and a<sup>&minus;n</sup> = 1 &divide; a<sup>n</sup>, because they keep the laws working.</p>
 <p>What if the power is the unknown? To solve 2<sup>x</sup> = 10, you need the power that 2 must be raised to in order to give 10. It is a bit more than 3, because 2<sup>3</sup> = 8 and 2<sup>4</sup> = 16. The answer is about 3.32, and the tool that finds it is called a logarithm.</p>
 <p>Powers grow very fast. Each time the power goes up by 1, 2<sup>n</sup> doubles. This is called exponential growth, and it soon beats any amount of steady adding.</p>`,
-    next: {},
+    next: {
+      'percentage-change': 'a repeated percentage change is a multiplier to a power, such as 1.05<sup>n</sup>.',
+    },
     also: [
       { id: 'surds', why: 'a square root can be written as a power: &radic;2 = 2<sup>1/2</sup>.' },
-      { id: 'percentage-change', why: 'a repeated percentage change is a multiplier to a power, such as 1.05<sup>n</sup>.' },
       { id: 'functions-graphs', why: 'graphs of y = 2<sup>x</sup> are exponential graphs.' },
     ],
     alevel: [
@@ -625,6 +626,8 @@ export const EXTENSIONS = {
 <p>The idea reaches further than the flat page. Add a third number, z, for height and you can name any point in space. Or give a point by its distance from the origin and the angle to turn through. These are polar coordinates, and a bearing with a distance is very similar, except that bearings are measured clockwise from north.</p>
 <p>Coordinates let you measure with algebra. The distance between (x&#8321;, y&#8321;) and (x&#8322;, y&#8322;) is &radic;((x&#8322; &minus; x&#8321;)&sup2; + (y&#8322; &minus; y&#8321;)&sup2;), which is Pythagoras. The midpoint is the mean of the x-values and the mean of the y-values.</p>`,
     next: {
+      'simultaneous-equations': 'the answer to two equations is the point where two lines cross.',
+      'quadratic-equations': 'the solutions of a quadratic equation are where its curve crosses the x-axis.',
       'rates-of-change': 'the gradient of a line is a rate of change, and a curve has a different gradient at each point.',
       inequalities: 'the solutions of an inequality in x and y are shown as a shaded region on the graph.',
       'direct-inverse-proportion': 'direct proportion is a straight-line graph through the origin.',
@@ -634,7 +637,6 @@ export const EXTENSIONS = {
       'circle-equation': 'a circle with its centre at the origin has a curved equation, and its tangent is a straight line found with perpendicular gradients.',
     },
     also: [
-      { id: 'simultaneous-equations', why: 'the answer to two equations is the point where two lines cross.' },
       { id: 'compound-measures', why: 'in a distance-time graph the gradient is the speed.' },
     ],
     alevel: [

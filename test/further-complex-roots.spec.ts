@@ -66,8 +66,8 @@ test.describe('the roots page marks answers as it promises', () => {
   test('a figure question shows one labelled point and its title does not give the answer away', async ({ page }) => {
     const q = page.locator('.q', { hasText: 'one corner of a regular hexagon whose centre is the origin' }).first();
     await expect(q.locator('.argand-point')).toHaveCount(1);
-    expect(await q.locator('svg title').first().textContent()).toBe('An Argand diagram with a circle centred on the origin and one point A on it');
-    await answer(page, q, '2e^(i 2pi/3)');
+    expect(await q.locator('svg title').first().textContent()).toBe('An Argand diagram with a circle centred on the origin and one point P on it');
+    await answer(page, q, '4e^(i 5pi/6)');
     await expect(q).toHaveClass(/q-correct/);
   });
 

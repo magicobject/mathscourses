@@ -2,6 +2,8 @@
 // "On this page" box. Each pilot page is checked against its own numbered headings, light and dark, and at 320px.
 import { test, expect } from './support/fixtures';
 import AxeBuilder from '@axe-core/playwright';
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
 const PILOTS = ['/courses/a-level-statistics/sampling.html', '/courses/gcse/fractions.html', '/courses/a-level/trig-compound.html'];
 
@@ -113,4 +115,65 @@ for (const path of PILOTS) {
       }
     }
   });
+}
+
+for (const path of PILOTS) {
+  test(`${path}: on a phone the words and the reference notes fold away; on a laptop they stay open`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    await expect(page.getByRole('link', { name: /^Jump to/ })).toHaveCount(0);
+    const folds = page.locator('details.phone-fold');
+    expect(await folds.count()).toBeGreaterThanOrEqual(1);
+    for (const open of await folds.evaluateAll((ds) => ds.map((d) => (d as HTMLDetailsElement).open))) expect(open).toBe(false);
+    const axe = await new AxeBuilder({ page }).include('.phone-fold').analyze();
+    expect(axe.violations).toEqual([]);
+    await expect(page.getByRole('button', { name: 'Skip the basics' })).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    for (const open of await folds.evaluateAll((ds) => ds.map((d) => (d as HTMLDetailsElement).open))) expect(open).toBe(true);
+    await expect(page.locator('details.phone-fold > summary').first()).toBeHidden();
+  });
+}
+
+test('compound angles: on a phone the formula sheet and typing notes fold under their own titles; Before you start stays open', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/courses/a-level/trig-compound.html');
+  await expect(page.locator('details.reference-fold > summary')).toHaveText(['Formula sheet', 'How to type your answers']);
+  await expect(page.locator('details.reference-fold[open]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Skip to the lesson' })).toBeVisible();
+});
+
+test('sampling: the Skip to the lesson link stays outside any fold on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/courses/a-level-statistics/sampling.html');
+  await expect(page.getByRole('link', { name: 'Skip to the lesson' })).toBeVisible();
+  await expect(page.locator('details.reference-fold > summary')).toHaveText(['Which exam boards need this?', 'Calculator']);
+});
+
+// KS2 rollout (owner, 14 Dec 2026): every mission in a year listed in ROADMAP_YEARS (scripts/build-ks2.mjs) opens with
+// "Your mission plan". One page load per mission, at 320px: the plan links every numbered section in order, there is
+// no "On this page" box, and axe finds nothing in the plan.
+const KS2_MISSIONS = join(__dirname, '..', 'src/book/ks2/missions');
+const KS2_ROADMAP_YEARS = [3, 5];
+for (const year of KS2_ROADMAP_YEARS) {
+  const missions = readdirSync(KS2_MISSIONS).filter((id) => id.startsWith(`y${year}-`) && existsSync(join(KS2_MISSIONS, id, 'page.html')));
+  test(`KS2 Year ${year}: there are missions to check`, () => {
+    expect(missions.length).toBeGreaterThan(0);
+  });
+  for (const id of missions) {
+    test(`KS2 ${id}: "Your mission plan" links every numbered section, replaces On this page, and passes axe at 320px`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(`/courses/ks2/${id}.html`);
+      await expect(page.locator('.roadmap h2')).toHaveText('Your mission plan');
+      const numbered = await page.locator('main section h2').evaluateAll((hs) =>
+        hs.filter((h) => /^\d+\.\s/.test(h.textContent!.trim())).map((h) => `#${h.id}`));
+      const links = await page.locator('.roadmap ol a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      expect(links.length).toBeGreaterThanOrEqual(2);
+      expect(links).toEqual(numbered);
+      await expect(page.locator('details.toc')).toHaveCount(0);
+      const results = await new AxeBuilder({ page }).include('.roadmap').analyze();
+      expect(results.violations).toEqual([]);
+      const overflow = await page.locator('.roadmap').evaluate((n) => n.scrollWidth - n.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
 }

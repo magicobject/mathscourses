@@ -220,7 +220,7 @@ const END = '(?: It equals \\{m:k pi\\}\\. Find \\{m:k\\}\\. Type a fraction suc
 const PATTERNS = {
   sector: /^A sector of a circle has radius \{m:(\d+)\} and angle \{m:frac\(pi, (\d+)\)\} radians\. Its area is \{m:k pi\}\. Find \{m:k\}\. Type only the number\.$/,
   integral: /^Work out \{m:int\((.+?), (.+?)\) (.+?) ?d theta\}\./,
-  identity: /^\{m:(cos|sin)\^2\(theta\)=a\+b cos\(2theta\)\}\. Find \{m:b\}\./,
+  identity: /^\{m:(\d*)(cos|sin)\^2\(theta\)=a\+b cos\(2theta\)\}\. Find \{m:b\}\./,
   rAtAngle: /^The curve is \{m:r=(.+?)\}\. Find \{m:r\} when \{m:theta=(.+?)\}\. Type only the number\.$/,
   firstPole: /^The curve \{m:r=(.+?)\} first reaches the pole at \{m:theta=frac\(pi, k\)\}, for \{m:theta>0\}\. Find \{m:k\}\. Type only the number\.$/,
   poleTwoPi: /^The curve \{m:r=(.+?)\} passes through the pole at \{m:theta=frac\(2pi, k\)\}, for \{m:0<theta<pi\}\. Find \{m:k\}\. Type only the number\.$/,
@@ -387,8 +387,10 @@ test('the exact results the lessons quote are true', () => {
   near(outsideArea(curveOf('2+2cos(theta)'), curveOf('2')), 8 + Math.PI, 'cardioid outside the circle');
   near(bothArea(curveOf('2cos(theta)'), curveOf('2sin(theta)')), Math.PI / 2 - 1, 'the lens');
   near(bothArea(curveOf('1+cos(theta)'), curveOf('3cos(theta)')), (5 * Math.PI) / 4, 'cardioid and circle');
-  // the exam part: the 3 petals of r = 4 sin(3 theta) outside the circle r = 2
-  near(outsideArea(curveOf('4sin(3theta)'), curveOf('2')), (4 * Math.PI) / 3 + 2 * Math.sqrt(3), 'rose outside the circle');
+  // the exam part: the 3 petals of r = 6 sin(3 theta) outside the circle r = 3
+  near(outsideArea(curveOf('6sin(3theta)'), curveOf('3')), 3 * Math.PI + (9 * Math.sqrt(3)) / 2, 'rose outside the circle');
+  // the worked example on a curve given as r squared: the loop of r squared = 4 cos(2 theta) has area 2
+  near(0.5 * simpson((theta) => 4 * Math.cos(2 * theta), -Math.PI / 4, Math.PI / 4), 2, 'the loop of r squared = 4cos(2 theta)');
   // the exam question on the scaled limacon
   near(wholeArea(curveOf('4+8cos(theta)')), 32 * Math.PI + 24 * Math.sqrt(3), 'scaled outer loop');
   near(negativeLoop(curveOf('4+8cos(theta)')), 16 * Math.PI - 24 * Math.sqrt(3), 'scaled inner loop');
@@ -434,7 +436,7 @@ test('every angle where a curve reaches the pole or two curves meet is found by 
     ['4cos(theta)|2', [Math.acos(Math.sqrt(3) / 2), Math.acos(Math.SQRT1_2)]],
     ['2sin(theta)|1', [Math.asin(Math.sqrt(3) / 2), Math.asin(1)]],
     ['3(1+cos(theta))|3', [Math.acos(0.5), Math.PI]],
-    ['2(1+cos(theta))|3', [Math.acos(0), Math.acos(Math.sqrt(3) / 2)]],
+    ['2(1+cos(theta))|1', [Math.acos(0), Math.acos(0.5)]],
     ['5(1+cos(theta))|frac(5, 2)', [Math.acos(0.5), Math.PI]],
   ]);
   const meets = ofKind('meet');
@@ -486,9 +488,10 @@ test('the sector, the integrals and the identity questions are worked out numeri
   const identities = ofKind('identity');
   assert.equal(identities.length, 2);
   for (const question of identities) {
-    const [, trig] = kindOf.get(question).found;
-    // sample the identity: trig^2 = a + b cos(2 theta); a and b from two angles, then every other angle must agree
-    const square = (theta) => (trig === 'cos' ? Math.cos(theta) ** 2 : Math.sin(theta) ** 2);
+    const [, coefficientText, trig] = kindOf.get(question).found;
+    const coefficient = Number(coefficientText || 1);
+    // sample the identity: c trig^2 = a + b cos(2 theta); a and b from two angles, then every other angle must agree
+    const square = (theta) => coefficient * (trig === 'cos' ? Math.cos(theta) ** 2 : Math.sin(theta) ** 2);
     const a = (square(0) + square(Math.PI / 2)) / 2;
     const b = (square(0) - square(Math.PI / 2)) / 2;
     for (const theta of [0.3, 1.1, 2.4, 4.0]) assert.ok(close(square(theta), a + b * Math.cos(2 * theta), 1e-12));
@@ -522,14 +525,14 @@ test('the exact inner-loop k and the extra slips of the area questions are the v
   decimal(['{m:r=1+cos(theta)} and the half-lines {m:theta=frac(pi, 2)}'], [halfSquare(curveOf('1+cos(theta)'), pi / 2, pi) + Math.sin(pi / 2)]);
   decimal(['{m:r=1+sin(theta)}'], [0.5 * simpson((theta) => 2 + 2 * Math.sin(theta), 0, TURN)]);
   decimal(['{m:r=2(1+cos(theta))}, drawn for'], [0.5 * simpson((theta) => 4 * (2 + 2 * Math.cos(theta)), 0, TURN)]);
-  decimal(['{m:r=2+cos(theta)}, drawn for'], [0.5 * simpson((theta) => 4 + 4 * Math.cos(theta), 0, TURN)]);
+  decimal(['{m:r=4+cos(theta)}, drawn for'], [0.5 * simpson((theta) => 16 + 8 * Math.cos(theta), 0, TURN)]);
   // exam show-that: inside r = 9sin(theta) and outside r = 3(1+sin(theta)); they meet at pi/6 and 5pi/6, where r = 4.5, and the area is 9pi
   const bigCircle = curveOf('9sin(theta)');
   const sineCardioid = curveOf('3(1+sin(theta))');
   for (const meet of [pi / 6, (5 * pi) / 6]) assert.ok(close(bigCircle(meet), 4.5, 1e-12) && close(sineCardioid(meet), 4.5, 1e-12), 'the curves meet at r = 4.5');
   assert.ok(Math.abs(outsideArea(bigCircle, sineCardioid) - 9 * pi) < 1e-6, 'the area inside the circle and outside the cardioid is 9pi');
   assert.ok(Math.abs(simpson((theta) => 81 * Math.sin(theta) ** 2 - 9 * (1 + Math.sin(theta)) ** 2, pi / 6, pi / 2) - 9 * pi) < 1e-6, 'twice pi/6 to pi/2, as the solution works it');
-  decimal(['{m:r=6(1+cos(theta))} and the half-lines'], [wholeArea(curveOf('6(1+cos(theta))')), halfSquare(curveOf('6(1+cos(theta))'), 0, pi) / 2]);
+  decimal(['{m:r=8(1+cos(theta))} and the half-lines'], [wholeArea(curveOf('8(1+cos(theta))')), halfSquare(curveOf('8(1+cos(theta))'), 0, pi) / 2]);
 });
 
 test('every unknown in a "find the number" question is the one that gives the stated area', () => {
@@ -553,7 +556,8 @@ test('every unknown in a "find the number" question is the one that gives the st
   const angleK = (0.5 * radius ** 2 * Math.PI) / sectorTarget;
   assert.ok(close(halfSquare(() => radius, 0, Math.PI / angleK), sectorTarget, 1e-9));
   assert.equal(onlyKey(sectorAngle), angleK);
-  note(sectorAngle, [2 * angleK, angleK / 2]);
+  // the slips: leaving out the half, and using r instead of r squared
+  note(sectorAngle, [2 * angleK, (0.5 * radius * Math.PI) / sectorTarget]);
   const [cardioid] = ofKind('cardioidScale');
   const cardioidUnit = wholeArea(curveOf('1+cos(theta)'));
   const cardioidTarget = constant(kindOf.get(cardioid).found[1]);
@@ -574,7 +578,7 @@ test('every unknown in a "find the number" question is the one that gives the st
   const pictureArea = wholeArea(CURVES.readRose);
   assert.ok(close(pictureArea / Math.PI, onlyKey(picture), 1e-6), 'the drawn rose encloses that area');
   assert.equal(petalCount(CURVES.readRose), 3, 'the drawn rose has three petals');
-  note(picture, [16, 2 * onlyKey(picture), onlyKey(picture) / 3]);
+  note(picture, [amplitude(CURVES.readRose, 0, TURN) ** 2, 2 * onlyKey(picture), onlyKey(picture) / 3]);
 });
 
 test('exam question 4: the loop of r squared = 8 cos(2 theta) is worked out from the printed r squared, by numerical integration', () => {
@@ -697,17 +701,22 @@ test('the facts the multiple-choice questions rest on are true', () => {
   // the whole-turn integral for the three-petalled rose is twice the area of the petals, because r squared is counted for the negative stretches too
   const rose = curveOf('2cos(3theta)');
   near(wholeTurn(rose), 2 * wholeArea(rose), 'whole turn against the petals');
-  // the circles r = 2cos and r = 2sin meet once away from the pole, at pi over 4, and both reach the pole
-  const [lens] = rootsOf((theta) => 2 * Math.cos(theta) - 2 * Math.sin(theta), 0.01, Math.PI / 2 - 0.01);
-  near(lens, Math.PI / 4, 'where the circles meet');
-  near(Math.cos(Math.PI / 2), 0, 'the circle r = 2cos reaches the pole at pi over 2');
+  // r = 1 + cos and r = 1 - cos meet twice away from the pole, at pi over 2 and 3 pi over 2 with r = 1, and both reach the pole at different angles
+  const crossings = rootsOf((theta) => 2 * Math.cos(theta), 0.01, TURN - 0.01);
+  assert.equal(crossings.length, 2, 'two meeting points away from the pole');
+  near(crossings[0], Math.PI / 2, 'first meeting point');
+  near(crossings[1], (3 * Math.PI) / 2, 'second meeting point');
+  for (const crossing of crossings) near(1 + Math.cos(crossing), 1, 'r is 1 at a meeting point');
+  near(1 + Math.cos(Math.PI), 0, 'r = 1 + cos reaches the pole at pi');
+  near(1 - Math.cos(0), 0, 'r = 1 - cos reaches the pole at 0');
   // the inner loop of r = 1 + 2cos runs from 2 pi over 3 to 4 pi over 3
   const [[loopFrom, loopTo]] = stretchesOf(curveOf('1+2cos(theta)'), -1);
   near(loopFrom, (2 * Math.PI) / 3, 'inner loop start');
   near(loopTo, (4 * Math.PI) / 3, 'inner loop end');
   // Ana: without the half the spiral area doubles; Cleo: the whole turn doubles the rose; Faye: that antiderivative gives zero but the area is pi
   near(2 * halfSquare((theta) => theta, 0, Math.PI), Math.PI ** 3 / 3, 'Ana without the half');
-  near(halfSquare(curveOf('2cos(3theta)'), 0, TURN), 2 * Math.PI, 'Cleo\'s whole turn');
+  near(halfSquare(curveOf('4cos(5theta)'), 0, TURN), 8 * Math.PI, 'Cleo\'s whole turn');
+  near(wholeArea(curveOf('4cos(5theta)')), 4 * Math.PI, 'Cleo\'s rose drawn for r >= 0');
   near(halfSquare(curveOf('2cos(theta)'), -Math.PI / 2, Math.PI / 2), Math.PI, 'the circle');
   assert.ok(close((4 * Math.cos(Math.PI / 2) ** 3) / 3 - (4 * Math.cos(-Math.PI / 2) ** 3) / 3, 0, 1e-12), 'Faye\'s antiderivative is zero at both limits');
   // Eve: half of the lune from 0 to pi over 3 is half the area, and the region from -pi/3 to pi/3 is the lune

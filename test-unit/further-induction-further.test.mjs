@@ -565,8 +565,8 @@ test('every exam part has a mark scheme with one line for each mark, and the mar
 });
 
 test('the page names the boards carefully, the calculator advice and the earlier topic, links nowhere outside the site, and is plain ASCII', () => {
-  assert.match(SOURCE, /Which exam boards need this\?<\/b> Some Further Maths specifications ask for induction in more general contexts[^<]*Check your own board/);
-  assert.match(SOURCE, /than sums of series, divisibility and matrix powers/);
+  assert.match(SOURCE, /Which exam boards need this\?<\/b> Check your own board&rsquo;s specification for the exact list/);
+  assert.match(SOURCE, /The previous topic covered the usual three: sums of series, divisibility and powers of a matrix/);
   assert.match(SOURCE, /<b>Calculator or by hand\?<\/b>/);
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
