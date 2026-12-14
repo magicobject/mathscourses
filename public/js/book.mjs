@@ -910,6 +910,7 @@ function initReadingTools() {
   if (firstSection) firstSection.after(details); else main.prepend(details);
   markContentColumn(main, details);
   initToc(main, details);
+  foldWordsOnPhone(main);
   markWideTables(main);
 
   const ruler = el('div', { class: 'read-ruler', 'aria-hidden': 'true' });
@@ -1107,6 +1108,12 @@ function addFastRoute(main, after) {
   // Printing: questions only (a worksheet) or with the worked answers.
   const nameLine = el('p', { class: 'print-name', text: `Name: ____________________   Date: ____________   ${document.querySelector('h1')?.textContent ?? ''}` });
   main.prepend(nameLine);
+  // A page with a roadmap keeps the top short: the skip bar follows the plan, and the print buttons wait at the end of the page.
+  const roadmapSection = main.querySelector('.roadmap')?.closest('main > section');
+  const printBar = roadmapSection
+    ? el('div', { class: 'print-route', role: 'group', 'aria-label': 'Print this page' })
+    : bar;
+  if (roadmapSection) printBar.append(el('span', { class: 'fast-label', text: 'Print this page' }));
   for (const [label, withAnswers] of [['Print worksheet (questions only)', false], ['Print with answers', true]]) {
     const btn = el('button', { type: 'button', class: 'fast-toggle fast-print', text: label });
     btn.addEventListener('click', () => {
@@ -1116,45 +1123,57 @@ function addFastRoute(main, after) {
       window.addEventListener('afterprint', done);
       window.print();
     });
-    bar.append(btn);
+    printBar.append(btn);
   }
-  after.after(bar);
-  if (hasRoadmap) {
-    foldOnPhone(bar, 'Skip ahead or print');
-    const words = main.querySelector('.words-strip');
-    if (words) foldOnPhone(words, `Show the ${words.querySelectorAll('dt').length} words`, words.querySelector(':scope > h2'));
-    // Reference notes before the warm-up that start with a bold title ("Which exam boards need this?", "Calculator.",
-    // "Formula sheet.") fold under that title. Not the first note in a box ("Before you start" with its Skip link) and
-    // not the Further Maths "learn this early" box.
-    const roadmap = main.querySelector('.roadmap');
-    const warm = main.querySelector('.warmup-sec');
-    for (const note of main.querySelectorAll('.key:not(.learn-early) > p')) {
-      const title = note.firstElementChild;
-      const before = warm ? Boolean(note.compareDocumentPosition(warm) & Node.DOCUMENT_POSITION_FOLLOWING) : false;
-      const after = Boolean(roadmap.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING);
-      if (!before || !after || note === note.parentElement.firstElementChild && note.parentElement.querySelector('a[href^="#"]')) continue;
-      if (title?.tagName !== 'B' || note.firstChild !== title) continue;
-      const wrapper = el('div', { class: 'note-fold' });
-      note.replaceWith(wrapper);
-      wrapper.append(note);
-      foldOnPhone(wrapper, title.textContent.replace(/[.:]\s*$/, ''));
-    }
-  }
+  if (roadmapSection) main.append(printBar);
+  (roadmapSection ?? after).after(bar);
+  if (hasRoadmap) foldReferenceNotesOnPhone(main);
 }
 
-// On a roadmap page, a phone (600px or less) gets the parts above the lesson that are not the lesson in closed <details>,
-// so "The plan for this page" and the warm-up come sooner. A bigger screen keeps them open, and CSS hides the summary.
-// `keep` (a heading) stays outside the <details>, so the page outline does not change.
-function foldOnPhone(box, summaryText, keep = null) {
-  const phone = window.matchMedia('(max-width: 600px)');
-  const details = el('details', { class: 'phone-fold' });
-  details.append(el('summary', { text: summaryText }));
-  const body = el('div', { class: 'phone-fold-body' });
+// On a phone (600px or less), a page with a roadmap shows the parts above the lesson that are not the lesson closed, so
+// the plan and the warm-up come sooner: the "Words you need" strip (foldWordsOnPhone) and the reference notes
+// (foldReferenceNotesOnPhone). Wider screens keep them open and hide the summary (CSS). Without JavaScript nothing folds.
+const PHONE_WIDTH_QUERY = '(max-width: 600px)';
+
+/** Move everything in `box` except `keep` (a heading, so the outline does not change) into a <details> that is closed on a phone. */
+function foldOnPhone(box, summaryText, foldClass, keep = null) {
+  const phone = window.matchMedia(PHONE_WIDTH_QUERY);
+  const fold = el('details', { class: `phone-fold ${foldClass}` });
+  fold.append(el('summary', { text: summaryText }));
+  const body = el('div', { class: `${foldClass}-body` });
   for (const child of [...box.childNodes]) if (child !== keep) body.append(child);
-  details.append(body);
-  box.append(details);
-  details.open = !phone.matches;
-  phone.addEventListener('change', () => { details.open = !phone.matches; });
+  fold.append(body);
+  box.append(fold);
+  const syncWithScreen = () => { fold.open = !phone.matches; };
+  phone.addEventListener('change', syncWithScreen);
+  syncWithScreen();
+}
+
+function foldWordsOnPhone(main) {
+  const strip = main.querySelector('.roadmap') && main.querySelector('.words-strip');
+  if (!strip) return;
+  foldOnPhone(strip, `Show the ${strip.querySelectorAll('dt').length} words`, 'words-fold', strip.querySelector(':scope > h2'));
+}
+
+// Reference notes between the plan and the warm-up that start with a bold title ("Which exam boards need this?",
+// "Calculator.", "Formula sheet.") fold under that title. Not the first note in a box that holds an in-page link
+// ("Before you start" with its Skip link), and not the Further Maths "learn this early" box.
+function foldReferenceNotesOnPhone(main) {
+  const roadmap = main.querySelector('.roadmap');
+  const warm = main.querySelector('.warmup-sec');
+  if (!roadmap || !warm) return;
+  for (const note of main.querySelectorAll('.key:not(.learn-early) > p')) {
+    const title = note.firstElementChild;
+    const isAfterPlan = Boolean(roadmap.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const isBeforeWarmUp = Boolean(note.compareDocumentPosition(warm) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const holdsSkipLink = note === note.parentElement.firstElementChild && note.parentElement.querySelector('a[href^="#"]') !== null;
+    if (!isAfterPlan || !isBeforeWarmUp || holdsSkipLink) continue;
+    if (title?.tagName !== 'B' || note.firstChild !== title) continue;
+    const wrapper = el('div', { class: 'note-fold' });
+    note.replaceWith(wrapper);
+    wrapper.append(note);
+    foldOnPhone(wrapper, title.textContent.replace(/[.:]\s*$/, ''), 'reference-fold');
+  }
 }
 
 // ---------- listen (the browser's own voice; nothing is sent anywhere) ----------
