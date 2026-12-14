@@ -39,4 +39,78 @@ for (const path of PILOTS) {
       expect(overflow).toBeLessThanOrEqual(0);
     }
   });
+  // Shorter top (owner, 14 Dec 2026): the plan comes straight after the breadcrumb, then the skip bar; the print buttons
+  // wait at the end of the page, and on a phone the "Words you need" strip starts closed.
+  test(`${path}: the top is breadcrumb, plan, skip bar, then the lesson; the print buttons are the last thing on the page`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('.print-route')).toHaveCount(1);
+    const order = await page.evaluate(() => {
+      const position = (selector: string) => {
+        const node = document.querySelector(selector)!;
+        return [...document.querySelectorAll('main *')].indexOf(node);
+      };
+      const warmUp = [...document.querySelectorAll('main h2')].find((h) => /^Warm-up/.test(h.textContent!.trim()))!;
+      return {
+        crumbs: position('.crumbs'),
+        roadmap: position('.roadmap'),
+        fastRoute: position('.fast-route'),
+        warmUp: [...document.querySelectorAll('main *')].indexOf(warmUp),
+        printRoute: position('.print-route'),
+        lastChildIsPrintRoute: document.querySelector('main')!.lastElementChild!.classList.contains('print-route'),
+        printInsideFastRoute: document.querySelector('.fast-route .fast-print') !== null,
+      };
+    });
+    expect(order.crumbs).toBeLessThan(order.roadmap);
+    expect(order.roadmap).toBeLessThan(order.fastRoute);
+    expect(order.fastRoute).toBeLessThan(order.warmUp);
+    expect(order.warmUp).toBeLessThan(order.printRoute);
+    expect(order.lastChildIsPrintRoute).toBe(true);
+    expect(order.printInsideFastRoute).toBe(false);
+    await expect(page.locator('.print-route button')).toHaveText(['Print worksheet (questions only)', 'Print with answers']);
+  });
+
+  test(`${path}: on a phone the words strip is closed and opens by keyboard; on a wide screen it is open with no summary`, async ({ page }) => {
+    await page.goto(path);
+    const hasWords = (await page.locator('.words-strip').count()) > 0;
+    if (!hasWords) {
+      await expect(page.locator('.words-fold')).toHaveCount(0);
+      return;
+    }
+    await page.setViewportSize({ width: 320, height: 800 });
+    const fold = page.locator('.words-strip details.words-fold');
+    await expect(fold).toHaveCount(1);
+    await expect(fold).not.toHaveAttribute('open', '');
+    await expect(page.locator('.words-strip h2')).toBeVisible();
+    await expect(page.locator('.words-strip dl')).toBeHidden();
+    await page.locator('.words-fold > summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(fold).toHaveAttribute('open', '');
+    await expect(page.locator('.words-strip dl')).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(fold).toHaveAttribute('open', '');
+    await expect(page.locator('.words-fold > summary')).toBeHidden();
+    await expect(page.locator('.words-strip dl')).toBeVisible();
+  });
+
+  test(`${path}: the new top has no axe violations at 320px, light and dark, words strip closed and open`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto(path);
+      const check = async (state: string) => {
+        const results = await new AxeBuilder({ page }).include('.words-strip').include('.fast-route').include('.print-route').analyze();
+        expect(results.violations, `${scheme} ${state}`).toEqual([]);
+      };
+      await check('closed');
+      const summary = page.locator('.words-fold > summary');
+      if (await summary.count()) {
+        await summary.click();
+        await check('open');
+      }
+      for (const selector of ['.fast-route', '.print-route']) {
+        const overflow = await page.locator(selector).evaluate((n) => n.scrollWidth - n.clientWidth);
+        expect(overflow, selector).toBeLessThanOrEqual(0);
+      }
+    }
+  });
 }
