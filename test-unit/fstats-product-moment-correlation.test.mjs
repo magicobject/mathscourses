@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pmccCritical, tCdf } from '../scripts/fstats-distributions.mjs';
-import { FIGURES, REVISION_HOURS, REVISION_MARKS, BALL_TIMES, BALL_HEIGHTS, OUTLIER_POINTS } from '../src/book/fstats/figures/product-moment-correlation.mjs';
+import { FIGURES, REVISION_HOURS, REVISION_MARKS, HALF_PIPE_DISTANCES, HALF_PIPE_HEIGHTS, OUTLIER_POINTS } from '../src/book/fstats/figures/product-moment-correlation.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/product-moment-correlation.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/product-moment-correlation.mjs';
 
@@ -56,7 +56,7 @@ const FADED_THREE = { n: 10, sx: 50, sy: 120, sxx: 290, syy: 1600, sxy: 636 };
 const TWELVE = { n: 12, sx: 90, sy: 180, sxx: 750, syy: 2850, sxy: 1290 };
 const CODED_FIVE = { n: 5, sx: 10, sy: 15, sxx: 30, syy: 55, sxy: 36 };
 const NINE = { n: 9, sx: 45, sy: 72, sxx: 285, syy: 636, sxy: 402 };
-const GARDEN = { n: 10, sx: 60, sy: 500, sxx: 410, syy: 25960, sxy: 3092 };
+const GARDEN = { n: 14, sx: 70, sy: 700, sxx: 400, syy: 35960, sxy: 3592 };
 const RESEARCHER = { n: 8, sx: 24, sy: 40, sxx: 96, syy: 230, sxy: 138 };
 
 // ---- the questions --------------------------------------------------------------------------------------------
@@ -96,8 +96,8 @@ const CASES = [
   { q: 'u=frac(x-200, 5)', keys: [exact(fromSummary(CODED_FIVE).r)], wrongs: [exact(noRoot(CODED_FIVE))] },
   { q: 'x=10u+400', keys: [exact(10 ** 2 * 2.5)], wrongs: [exact(10 * 2.5)] },
   // flip it
-  { q: 'r=0.8, S_(xx)=72 and S_(yy)=50', keys: [exact(0.8 * Math.sqrt(72 * 50))], wrongs: [exact(0.8 * 72 * 50)] },
-  { q: 'r=0.5, S_(xy)=30 and S_(xx)=40', keys: [exact((30 / 0.5) ** 2 / 40)], wrongs: [exact(30 / 0.5 / 40)] },
+  { q: 'r=0.7, S_(xx)=20 and S_(yy)=125', keys: [exact(0.7 * Math.sqrt(20 * 125))], wrongs: [exact(0.7 * 20 * 125)] },
+  { q: 'r=0.5, S_(xy)=21 and S_(xx)=28', keys: [exact((21 / 0.5) ** 2 / 28)], wrongs: [exact(21 / 0.5 / 28)] },
   // mixed review
   { q: 'The x values are 2, 5, 7, 8 and 13', keys: [exact(S(MIXED_LIST, MIXED_LIST))], wrongs: [exact(sum(MIXED_LIST.map((x) => x * x)))] },
   { q: 'For 9 pairs', keys: [exact(fromSummary(NINE).r)], wrongs: [sf(noRoot(NINE))] },
@@ -187,16 +187,16 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     // flip it
     `{m:sqrt(40*90)=sqrt(3600)=60}`, `{m:S_(xy)=0.4*60=${exact(0.4 * 60)}}`, `{m:S_(xy)=-0.75*48=-36}`,
     // exam style
-    `{m:S_(xx)=410-360=${fromSummary(GARDEN).Sxx}} and {m:S_(yy)=25960-25000=${fromSummary(GARDEN).Syy}}. {m:r=frac(92, sqrt(48000))=${six(fromSummary(GARDEN).r)}}, which is 0.420`,
+    `{m:S_(xx)=400-350=${fromSummary(GARDEN).Sxx}} and {m:S_(yy)=35960-35000=${fromSummary(GARDEN).Syy}}. {m:r=frac(92, sqrt(48000))=${six(fromSummary(GARDEN).r)}}, which is 0.420`,
     `{m:S_(uu)=96-72=${fromSummary(RESEARCHER).Sxx}}, {m:S_(vv)=230-200=${fromSummary(RESEARCHER).Syy}}, {m:S_(uv)=138-120=${fromSummary(RESEARCHER).Sxy}}. The coefficient is {m:frac(18, sqrt(720))=${six(fromSummary(RESEARCHER).r)}}`,
     // spot the mistake
     `{m:r=frac(30, 25*64)=${exact(30 / (25 * 64))}}`, `{m:r=frac(30, sqrt(1600))=${exact(30 / Math.sqrt(25 * 64))}}`,
   ];
   for (const text of printed) assert.ok(page.includes(text), `the page should print: ${text}`);
-  // the ball's heights are a U shape with S_xy = 0, and its printed gaps are the recomputed ones
-  assert.deepEqual(BALL_HEIGHTS, [9, 4, 1, 0, 1, 4, 9]);
-  assert.equal(S(BALL_TIMES, BALL_HEIGHTS), 0);
-  assert.ok(page.includes(`The {m:y} gaps are ${gaps(BALL_HEIGHTS).map((g) => (g < 0 ? `{m:${g}}` : g)).slice(0, 6).join(', ')}, ${gaps(BALL_HEIGHTS)[6]}.`));
+  // the half-pipe heights are a U shape with S_xy = 0, and its printed gaps are the recomputed ones
+  assert.deepEqual(HALF_PIPE_HEIGHTS, [9, 4, 1, 0, 1, 4, 9]);
+  assert.equal(S(HALF_PIPE_DISTANCES, HALF_PIPE_HEIGHTS), 0);
+  assert.ok(page.includes(`The {m:y} gaps are ${gaps(HALF_PIPE_HEIGHTS).map((g) => (g < 0 ? `{m:${g}}` : g)).slice(0, 6).join(', ')}, ${gaps(HALF_PIPE_HEIGHTS)[6]}.`));
   // the coded table on the page is the coding of the data
   assert.deepEqual(MACHINES_CODED.u, [2, 4, 5, 7]);
   assert.deepEqual(MACHINES_CODED.v.map((v) => Number(v.toFixed(9))), [1, 5, 4, 9]);
@@ -215,8 +215,8 @@ test('every critical value quoted on the page is the generated table\'s value, a
   const decisions = [
     [0.62, 10, 0.05, 'reject'], [0.667, 8, 0.05, 'reject'], [-0.49, 14, 0.025, 'keep'], [0.41, 20, 0.05, 'reject'],
     [-0.65, 10, 0.05, 'reject'], [0.59, 12, 0.01, 'keep'], [-0.66, 9, 0.05, 'reject'], [0.30, 10, 0.05, 'keep'],
-    [0.30, 50, 0.05, 'reject'], [0.28, 40, 0.05, 'reject'], [0.47, 16, 0.025, 'keep'], [sf(fromSummary(GARDEN).r), 10, 0.05, 'keep'],
-    [-0.58, 15, 0.025, 'reject'], [0.45, 12, 0.05, 'keep'], [0.32, 40, 0.05, 'reject'],
+    [0.30, 50, 0.05, 'reject'], [0.28, 40, 0.05, 'reject'], [0.43, 18, 0.025, 'keep'], [sf(fromSummary(GARDEN).r), GARDEN.n, 0.05, 'keep'],
+    [-0.58, 15, 0.025, 'reject'], [0.45, 11, 0.05, 'keep'], [0.36, 30, 0.05, 'reject'],
   ];
   for (const [value, n, level, decision] of decisions) {
     const sampleR = Number(value);
@@ -230,7 +230,7 @@ test('every critical value quoted on the page is the generated table\'s value, a
   assert.equal(dp(pValue(0.41, 20), 3), '0.036');
   // every four-figure decimal quoted as a critical value is one of the table's values
   const quoted = new Set([...page.replace(/\{table-[a-z-]+\}/g, '').matchAll(/critical value(?:s are| is)? (0\.\d{4})/g)].map((m) => m[1]));
-  const fromTable = new Set(decisions.map(([, n, level]) => tableText(level, n)).concat(tableText(0.025, 9), tableText(0.05, 12), tableText(0.05, 16)));
+  const fromTable = new Set(decisions.map(([, n, level]) => tableText(level, n)).concat(tableText(0.025, 9), tableText(0.05, 12), tableText(0.05, 18)));
   for (const value of quoted) assert.ok(fromTable.has(value), `critical value ${value} is not one of the table's`);
   assert.ok(quoted.size >= 10, [...quoted].join(' '));
 });
@@ -242,6 +242,44 @@ test('no p-value or r compared with a level or critical value is within 0.005 of
     assert.ok(Math.abs(value - against) >= 0.005, `${value} against ${against}`);
     assert.equal(value < against, word === 'less', `${value} is ${word} than ${against}`);
   }
+});
+
+test('no exam question quotes a critical value that the page has already printed before the exam section', () => {
+  const examStart = page.indexOf('<section class="exam-section">');
+  const [beforeExam, exam] = [page.slice(0, examStart), page.slice(examStart)];
+  const examCriticals = [...exam.matchAll(/critical value(?: is)? (0\.\d{4})/g)].map((m) => m[1]);
+  assert.ok(examCriticals.length >= 4, examCriticals.join(' '));
+  for (const value of examCriticals) assert.ok(!beforeExam.includes(value), `${value} is printed before the exam section`);
+});
+
+test('no typed question is a worked or faded example turned round, or has its answer printed in one before it', () => {
+  // every "name=value" in a {m:...} (r and the S sums), with faded blanks counted as printed values
+  const assignmentsOf = (text) => [
+    ...[...text.matchAll(/\{m:(r|S_\(\w+\))=(-?[\d.]+)\}/g)].map((m) => [m[1], Math.abs(Number(m[2]))]),
+    ...[...text.matchAll(/\{m:(r|S_\(\w+\))=\} <span class="blank" data-answers="(-?[\d.]+)"/g)].map((m) => [m[1], Math.abs(Number(m[2]))]),
+  ];
+  const workedBlocks = [...page.matchAll(/<div class="worked[^"]*">[\s\S]*?<\/div>/g)].map((m) => ({ at: m.index, assignments: assignmentsOf(m[0]) }));
+  for (const q of typed) {
+    const at = page.indexOf(q.block);
+    const target = /Find \{m:(r|S_\(\w+\))\}/.exec(q.block)?.[1];
+    const givens = assignmentsOf(/<p class="qtext">([\s\S]*?)<\/p>/.exec(q.block)[1]);
+    const asked = target === undefined ? [] : [[target, Math.abs(Number(q.keys[0]))]];
+    for (const block of workedBlocks.filter((b) => b.at < at)) {
+      const printedValues = block.assignments.map(([, value]) => value);
+      const shared = [...givens, ...asked].filter(([, value]) => printedValues.includes(value));
+      assert.ok(shared.length < 3, `"${q.text.slice(0, 60)}" shares ${shared.map(([, v]) => v).join(', ')} with an earlier worked example`);
+      const answerPrinted = asked.some(([name, value]) => block.assignments.some(([n, v]) => n === name && v === value));
+      assert.ok(!(answerPrinted && shared.length >= 2), `"${q.text.slice(0, 60)}": its answer is printed in an earlier worked example with its data`);
+    }
+  }
+});
+
+test('the p-value rule is "at most the level", and the U-shape example is a skateboarder on a half-pipe', () => {
+  assert.doesNotMatch(page, /p-value is less than the level/);
+  assert.match(page, /Reject \{m:H_0\} if the p-value is at most the level\./);
+  assert.doesNotMatch(page, /\bball\b/i);
+  assert.match(page, /A skateboarder rolls from one edge of a small half-pipe/);
+  assert.match(FIGURES['product-moment-correlation-curve'](), /half-pipe/);
 });
 
 // ---- mark schemes, board line, conventions, the figures -----------------------------------------------------------

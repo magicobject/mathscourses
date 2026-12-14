@@ -9,9 +9,9 @@ const pairs = (xs, ys) => xs.map((x, i) => [x, ys[i]]);
 // Lesson 1: hours of revision and test marks.
 export const REVISION_HOURS = [1, 3, 4, 6, 7, 9];
 export const REVISION_MARKS = [42, 50, 47, 58, 61, 72];
-// Lesson 6: a ball's height, a U shape; and five points with one far point added.
-export const BALL_TIMES = [0, 1, 2, 3, 4, 5, 6];
-export const BALL_HEIGHTS = BALL_TIMES.map((x) => (x - 3) ** 2);
+// Lesson 6: a skateboarder's height across a half-pipe, a U shape; and five points with one far point added.
+export const HALF_PIPE_DISTANCES = [0, 1, 2, 3, 4, 5, 6];
+export const HALF_PIPE_HEIGHTS = HALF_PIPE_DISTANCES.map((x) => (x - 3) ** 2);
 export const OUTLIER_POINTS = [[1, 5], [2, 3], [3, 6], [4, 4], [5, 5], [15, 20]];
 
 export const FIGURES = {
@@ -28,14 +28,14 @@ export const FIGURES = {
   }),
 
   'product-moment-correlation-curve': () => scatter({
-    points: pairs(BALL_TIMES, BALL_HEIGHTS),
+    points: pairs(HALF_PIPE_DISTANCES, HALF_PIPE_HEIGHTS),
     x: [0, 6, 1],
     y: [0, 10, 2],
-    xlabel: 'Time in seconds, x',
-    ylabel: 'Height in metres, y',
+    xlabel: 'Distance across in metres, x',
+    ylabel: 'Height in tenths of a metre, y',
     id: 'product-moment-correlation-curve',
-    title: 'The heights of a ball at seven times, making a U shape',
-    desc: 'Seven points at times 0 to 6 seconds. The heights fall from 9 to 0 at 3 seconds and rise back to 9, a symmetrical U shape with its lowest point in the middle.',
+    title: 'A skateboarder\'s height at seven points across a half-pipe, making a U shape',
+    desc: 'Seven points at distances 0 to 6 metres across. The heights fall from 9 to 0 at 3 metres and rise back to 9, a symmetrical U shape with its lowest point in the middle.',
   }),
 
   'product-moment-correlation-outlier': () => scatter({

@@ -16,7 +16,7 @@ export const GLOSSARY_ENTRIES = [
     strand: 'fs-bivariate',
     def: 'Sxx is the sum of the squared gaps of the x values from their mean, Syy the same for y, and Sxy the sum of the products of the paired gaps. Quicker forms: Sxx = (sum of x squared) - (sum of x) squared / n, and Sxy = (sum of xy) - (sum of x)(sum of y) / n.',
     example: 'For x = 11, 14, 16, 19 the mean is 15, the gaps are -4, -1, 1, 4 and Sxx = 34.',
-    watch: 'Divide by n in the second term: leaving it out gives a far too big, often negative, answer.',
+    watch: 'Divide by n in the second term: leaving it out gives an answer far too large in size, and usually negative.',
   },
   {
     id: 'population-correlation-coefficient',

@@ -410,13 +410,14 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Uni: model checking in statistics; genetics (expected ratios); laboratory physics (how well a fit describes data); ecology (is a pattern random?).
 
 **`product-moment-correlation` — Calculating the product moment correlation coefficient** (Edexcel FS2, OCR A, MEI)
-- Objectives: S<sub>xx</sub>, S<sub>yy</sub>, S<sub>xy</sub> from data and from summaries; r; why r is unchanged by linear coding; the calculator's paired-data mode; test &rho; = 0 with the table; when r misleads.
-- Roadmap: 1. Measuring how x and y vary together: S<sub>xy</sub>. 2. The formula for r. 3. From summary statistics. 4. Coding does not change r. 5. Testing whether &rho; is zero. 6. When r misleads.
-- Worked: six pairs by hand; r from the five sums; coded data; a one-tailed test; a curved pattern with r near zero.
+- Objectives: S<sub>xx</sub>, S<sub>yy</sub>, S<sub>xy</sub> from data and from summaries; r; why r is unchanged by linear coding; the calculator's paired-data mode; test &rho; = 0 with the table; when r misleads; r as an effect size [MEI].
+- Roadmap: 1. Measuring how x and y vary together: S<sub>xy</sub>. 2. The formula for r. 3. From summary statistics. 4. Coding does not change r. 5. Testing whether &rho; is zero. 6. When r misleads. 7. How strong? r as an effect size [MEI].
+- Exam style: four questions; Question 4 [MEI] compares a small and a large study with significance and effect size.
+- Worked: six pairs by hand; r from the five sums; coded data; a one-tailed test; a curved pattern with r near zero; two studies with the same r and different sizes.
 - Flip it: from r, S<sub>xx</sub> and S<sub>yy</sub> to S<sub>xy</sub>; what a negative multiplier does to r.
 - Slips: S<sub>xy</sub> without dividing by n; no square root; &Sigma;x&sup2; used for S<sub>xx</sub>; a value above 1 not questioned; hypotheses in r, not &rho;; wrong tail column; correlation read as cause.
-- Figures: scatter with lines at the two means (four quadrants); three scatters of different r; a scatter with one outlier.
-- Glossary: product moment correlation coefficient, S<sub>xx</sub> S<sub>yy</sub> S<sub>xy</sub>, population correlation coefficient.
+- Figures: scatter with lines at the two means (four quadrants); a U-shaped scatter with r = 0; a scatter with one outlier.
+- Glossary: product moment correlation coefficient, S<sub>xx</sub> S<sub>yy</sub> S<sub>xy</sub>, population correlation coefficient, effect size.
 - "Just enough of" the correlation test (`st:hypothesis-correlation`).
 - Links: back `st:bivariate`, `st:measures`; forward `spearman-rank`, `regression`.
 - Uni: research methods in psychology, biology and the social sciences; econometrics (covariance and correlation); finance (how assets move together); data science (choosing features).

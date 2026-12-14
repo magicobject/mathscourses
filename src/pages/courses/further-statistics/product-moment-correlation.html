@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Calculating the product moment correlation coefficient</span></nav>
     {page-facts}
-    <p><b>The letters on this page.</b> The data are {m:n} pairs of values {m:(x, y)}. {m:bar(x)} and {m:bar(y)} are the means of the {m:x} values and the {m:y} values. The Greek capital sigma, &Sigma;, means &ldquo;add up&rdquo;, so <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> is the total of the {m:x} values. {m:S_(xx)}, {m:S_(yy)} and {m:S_(xy)} are the three sums of lesson 1. {m:r} is the product moment correlation coefficient of the sample, and {m:rho} (the Greek letter rho) is the same measure for the whole population. In lesson 4, {m:u} and {m:v} are coded values of {m:x} and {m:y}.</p>
+    <p><b>The letters on this page.</b> The data are {m:n} pairs of values {m:(x, y)}. {m:bar(x)} and {m:bar(y)} are the means of the {m:x} values and the {m:y} values. The Greek capital sigma, &Sigma;, means &ldquo;add up&rdquo;, so <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> is the total of the {m:x} values. {m:S_(xx)}, {m:S_(yy)} and {m:S_(xy)} are the three sums of lesson 1. {m:r} is the product moment correlation coefficient of the sample, and {m:rho} (the Greek letter rho) is the same measure for the whole population. In lesson 4, {m:u} and {m:v} are coded values of {m:x} and {m:y}, and {m:a}, {m:b}, {m:c} and {m:d} are the numbers in the coding. In Flip it, {m:w} is another coded value of {m:y}.</p>
     <p><b>Reading the table.</b> The table of critical values of {m:r} is in a box you can open in lesson 5. Each column is headed with a one-tail level and the two-tail level that uses the same column.</p>
     {/page-facts}
     <div class="key">
@@ -310,7 +310,7 @@
       <ul class="tick">
         <li>Taking off {m:a} moves every point the same way, so the gaps from the mean do not change.</li>
         <li>Dividing by {m:b} divides every {m:x} gap by {m:b}: then {m:S_(uu)=frac(S_(xx), b^2)} and {m:S_(uv)=frac(S_(xy), bd)}. In {m:r} the {m:b} and {m:d} cancel.</li>
-        <li>If one of the multipliers is negative (such as {m:v=100-y}), the order of one variable is turned round and {m:r} changes sign.</li>
+        <li>If one of the multipliers is negative (such as {m:v=100-y}), the order of one variable is turned round and {m:r} changes sign. If both are negative, {m:r} is unchanged.</li>
       </ul>
     </div>
     <div class="worked">
@@ -381,7 +381,7 @@
         <li>Read the row for {m:n} pairs and the column for the level. A two-tailed test at 5% uses the column headed 2.5% one tail (5% two tails).</li>
         <li>Reject {m:H_0} if {m:r} is at least the critical value (for {m:rho>0}) or at most minus it (for {m:rho<0}). For {m:rho!=0}, reject if the size of {m:r}, ignoring its sign, is at least the critical value.</li>
         <li>The test assumes the pairs are a random sample from a population in which {m:x} and {m:y} together have a bivariate normal distribution: roughly, an oval cloud of points.</li>
-        <li>Software may give a p-value instead. Reject {m:H_0} if the p-value is less than the level.</li>
+        <li>Software may give a p-value instead. Reject {m:H_0} if the p-value is at most the level.</li>
       </ul>
     </div>
     <div class="worked">
@@ -447,10 +447,10 @@
       <p class="qtext">Software gives the p-value 0.018 for a one-tailed test. What is the decision at the 1% level?</p>
       <ul class="options">
         <li data-correct>Do not reject {m:H_0}, because 0.018 is more than 0.01</li>
-        <li data-why="Reject only when the p-value is less than the level, 0.01.">Reject {m:H_0}, because 0.018 is small</li>
+        <li data-why="Reject only when the p-value is at most the level, 0.01.">Reject {m:H_0}, because 0.018 is small</li>
         <li data-why="The level is 1%, which is 0.01, not 0.1.">Reject {m:H_0}, because 0.018 is less than 0.1</li>
       </ul>
-      <ol class="ladder"><li>Write 1% as a decimal.</li><li>Is the p-value less than it?</li></ol>
+      <ol class="ladder"><li>Write 1% as a decimal.</li><li>Is the p-value at most it?</li></ol>
       <div class="solution"><p>1% is 0.01. The p-value 0.018 is bigger, so do not reject {m:H_0}.</p></div>
     </div>
   </div>
@@ -459,7 +459,7 @@
 <section>
   <div class="wrap narrow">
     <h2>6. When r misleads</h2>
-    <p><b>An example first.</b> A ball is thrown up and caught. Its height {m:y} (in metres above a mark) at times {m:x} = 0 to 6 seconds is 9, 4, 1, 0, 1, 4, 9: a perfect U shape. Every point fits {m:y=(x-3)^2} exactly, yet {m:r=0}.</p>
+    <p><b>An example first.</b> A skateboarder rolls from one edge of a small half-pipe to the other. Her height {m:y} (in tenths of a metre above the lowest point) when she is {m:x} metres across, for {m:x} = 0 to 6, is 9, 4, 1, 0, 1, 4, 9: a perfect U shape. Every point fits {m:y=(x-3)^2} exactly, yet {m:r=0}.</p>
     <figure class="figure-lg">{fig:product-moment-correlation-curve}<figcaption>Seven points on a U-shaped curve. They follow a rule exactly, but not a straight line.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:r} measures only how close the points are to a straight line.</p>
@@ -472,7 +472,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: the U shape</h3>
-      <p>Show that {m:S_(xy)=0} for the ball, so {m:r=0}.</p>
+      <p>Show that {m:S_(xy)=0} for the skateboarder, so {m:r=0}.</p>
       <ol class="steps"><li>{m:bar(x)=3} and {m:bar(y)=4}. The {m:x} gaps are {m:-3}, {m:-2}, {m:-1}, 0, 1, 2, 3.</li><li>The {m:y} gaps are 5, 0, {m:-3}, {m:-4}, {m:-3}, 0, 5.</li><li>The products are {m:-15}, 0, 3, 0, {m:-3}, 0, 15. They cancel in pairs, so {m:S_(xy)=0} and {m:r=0}.</li></ol>
       <p>{m:r=0} says &ldquo;no straight-line pattern&rdquo;, not &ldquo;no relationship&rdquo;.</p>
     </div>
@@ -553,14 +553,14 @@
     <div class="worked">
       <h3>Worked example: the two studies</h3>
       <p>Compare the two studies, each with {m:r=0.30}.</p>
-      <ol class="steps"><li>10 pairs: 0.30 is less than 0.5494, so not significant at 5%.</li><li>50 pairs: 0.30 is more than 0.2353, so significant at 5%.</li><li>The effect size is the same, 0.30, in both: a medium positive linear link on the usual rough scale (about 0.1 small, 0.3 medium, 0.5 large).</li></ol>
+      <ol class="steps"><li>10 pairs: 0.30 is less than 0.5494, so not significant at 5%.</li><li>50 pairs: 0.30 is more than 0.2353, so significant at 5%.</li><li>The effect size is the same, 0.30, in both: a medium positive linear link on one common rough guide (about 0.1 small, 0.3 medium, 0.5 large). If a question wants a label, it will give the scale. Check your board&rsquo;s specification.</li></ol>
       <p>The larger study gives evidence that the link is real, but not that it is strong.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>A study of 40 pairs finds {m:r=0.28}. Test {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho>0} at the 5% level.</p>
       <ol class="steps"><li>Row 40, column 5% one tail: the critical value is 0.2638. So {m:r} <span class="blank" data-answers="is">___</span> significant (type is or is not).</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>0.28 is more than 0.2638, so it is significant: there is evidence of positive correlation. As an effect size, 0.28 is between small and medium on the usual rough scale.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>0.28 is more than 0.2638, so it is significant: there is evidence of positive correlation. As an effect size, 0.28 is between small and medium on the rough guide above; if a question wants a label, it will give the scale.</p></details>
     </div>
   </div>
 </section>
@@ -632,21 +632,21 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="48" data-mode="value">
-      <p class="qtext">A data set has {m:r=0.8}, {m:S_(xx)=72} and {m:S_(yy)=50}. Find {m:S_(xy)}. Type the number only.</p>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">A data set has {m:r=0.7}, {m:S_(xx)=20} and {m:S_(yy)=125}. Find {m:S_(xy)}. Type the number only.</p>
       <ol class="ladder"><li>{m:S_(xy)=r sqrt(S_(xx)S_(yy))}.</li><li>Find the square root first.</li></ol>
       <ul class="wrong">
-        <li data-if="2880">That multiplies {m:r} by {m:S_(xx)S_(yy)} without the square root.</li>
+        <li data-if="1750">That multiplies {m:r} by {m:S_(xx)S_(yy)} without the square root.</li>
       </ul>
-      <div class="solution"><p>{m:sqrt(72*50)=sqrt(3600)=60}, so {m:S_(xy)=0.8*60=48}.</p></div>
+      <div class="solution"><p>{m:sqrt(20*125)=sqrt(2500)=50}, so {m:S_(xy)=0.7*50=35}.</p></div>
     </div>
-    <div class="q" data-answers="90" data-mode="value">
-      <p class="qtext">A data set has {m:r=0.5}, {m:S_(xy)=30} and {m:S_(xx)=40}. Find {m:S_(yy)}. Type the number only.</p>
+    <div class="q" data-answers="63" data-mode="value">
+      <p class="qtext">A data set has {m:r=0.5}, {m:S_(xy)=21} and {m:S_(xx)=28}. Find {m:S_(yy)}. Type the number only.</p>
       <ol class="ladder"><li>{m:sqrt(S_(xx)S_(yy))=frac(S_(xy), r)}.</li><li>Square both sides, then divide by {m:S_(xx)}.</li></ol>
       <ul class="wrong">
         <li data-if="1.5">That forgets to square {m:frac(S_(xy), r)} before dividing by {m:S_(xx)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(30, 0.5)=60}, so {m:S_(xx)S_(yy)=3600} and {m:S_(yy)=frac(3600, 40)=90}.</p></div>
+      <div class="solution"><p>{m:frac(21, 0.5)=42}, so {m:S_(xx)S_(yy)=1764} and {m:S_(yy)=frac(1764, 28)=63}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The correlation of {m:x} and {m:y} is {m:r}. What is the correlation of {m:u=7-2x} and {m:v=3y}?</p>
@@ -727,14 +727,14 @@
       <div class="solution"><p>{m:S_(xx)=285-225=60}, {m:S_(yy)=636-576=60}, {m:S_(xy)=402-360=42}, so {m:r=frac(42, 60)=0.7}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A sample of 16 pairs has {m:r=0.47}. What is the decision for {m:H_1}: {m:rho>0} at the 2.5% level?</p>
+      <p class="qtext">A sample of 18 pairs has {m:r=0.43}. What is the decision for {m:H_1}: {m:rho>0} at the 2.5% level?</p>
       <ul class="options">
-        <li data-correct>Do not reject {m:H_0}: the critical value is 0.4973</li>
-        <li data-why="0.47 is less than 0.4973, so it is not in the critical region.">Reject {m:H_0}: 0.47 is close to 0.5</li>
-        <li data-why="That is the 5% column. A 2.5% test needs the 2.5% column.">Reject {m:H_0}: the critical value is 0.4259</li>
+        <li data-correct>Do not reject {m:H_0}: the critical value is 0.4683</li>
+        <li data-why="A positive r is not enough: it must reach the critical value, and 0.43 is less than 0.4683.">Reject {m:H_0}: {m:r} is positive</li>
+        <li data-why="That is the 5% column. A 2.5% test needs the 2.5% column.">Reject {m:H_0}: the critical value is 0.4000</li>
       </ul>
-      <ol class="ladder"><li>Find row 16 and the 2.5% one-tail column.</li><li>Compare 0.47 with it.</li></ol>
-      <div class="solution"><p>The critical value is 0.4973, and 0.47 is less, so do not reject {m:H_0}.</p></div>
+      <ol class="ladder"><li>Find row 18 and the 2.5% one-tail column.</li><li>Compare 0.43 with it.</li></ol>
+      <div class="solution"><p>The critical value is 0.4683, and 0.43 is less, so do not reject {m:H_0}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The correlation of {m:x} and {m:y} is 0.62. What is the correlation of {m:u=5x+2} and {m:v=-y}?</p>
@@ -754,16 +754,16 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Use the table of critical values in lesson 5.</p>
     <h3>Question 1 (7 marks)</h3>
-    <p>A garden centre records, for 10 weeks, the hours of sunshine {m:x} and the number of plants sold {m:y}. The summary is {m:n=10}, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 60, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 410, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 500, <math alttext="sum of y squared"><mo>&Sigma;</mo><msup><mi>y</mi><mn>2</mn></msup></math> = 25960 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 3092.</p>
+    <p>A garden centre records, for 14 weeks, the hours of sunshine {m:x} and the number of plants sold {m:y}. The summary is {m:n=14}, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 70, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 400, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 700, <math alttext="sum of y squared"><mo>&Sigma;</mo><msup><mi>y</mi><mn>2</mn></msup></math> = 35960 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 3592.</p>
     <div class="q" data-answers="92" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Find {m:S_(xy)}. Type the answer, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Use the quicker form of {m:S_(xy)}.</li><li>Divide the product of the totals by 10.</li></ol>
+      <ol class="ladder"><li>Use the quicker form of {m:S_(xy)}.</li><li>Divide the product of the totals by 14.</li></ol>
       <ul class="wrong">
-        <li data-if="-26908">That takes away the product of the totals without dividing by {m:n=10}.</li>
+        <li data-if="-45408">That takes away the product of the totals without dividing by {m:n=14}.</li>
       </ul>
       <div class="solution">
-        <p>{m:S_(xy)=3092-frac(60*500, 10)=3092-3000=92}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:3092-frac(60*500, 10)}</li><li><b>A1</b> for 92</li></ul>
+        <p>{m:S_(xy)=3592-frac(70*700, 14)=3592-3500=92}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3592-frac(70*700, 14)}</li><li><b>A1</b> for 92</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.42" data-mode="value" data-marks="2">
@@ -773,16 +773,16 @@
         <li data-if="0.00192">That divides by {m:S_(xx)S_(yy)} without the square root.</li>
       </ul>
       <div class="solution">
-        <p>{m:S_(xx)=410-360=50} and {m:S_(yy)=25960-25000=960}. {m:r=frac(92, sqrt(48000))=0.419921}, which is 0.420.</p>
+        <p>{m:S_(xx)=400-350=50} and {m:S_(yy)=35960-35000=960}. {m:r=frac(92, sqrt(48000))=0.419921}, which is 0.420.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:S_(xx)=50} and {m:S_(yy)=960} used in the formula</li><li><b>A1</b> for 0.420</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(c)</b> [3 marks] Test, at the 5% level, whether there is positive correlation between hours of sunshine and plants sold. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>State the hypotheses in terms of {m:rho}.</li><li>Find the critical value for 10 pairs, then compare.</li></ol>
+      <ol class="ladder"><li>State the hypotheses in terms of {m:rho}.</li><li>Find the critical value for 14 pairs, then compare.</li></ol>
       <div class="solution">
-        <p>{m:H_0}: {m:rho=0}, {m:H_1}: {m:rho>0}. Row 10, 5% one tail: the critical value is 0.5494. 0.420 is less, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest positive correlation between hours of sunshine and plants sold.</p>
-        <ul class="markscheme"><li><b>B1</b> for both hypotheses in terms of {m:rho}</li><li><b>M1</b> for the critical value 0.5494 compared with 0.420</li><li><b>A1</b> for not rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+        <p>{m:H_0}: {m:rho=0}, {m:H_1}: {m:rho>0}. Row 14, 5% one tail: the critical value is 0.4575. 0.420 is less, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest positive correlation between hours of sunshine and plants sold.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses in terms of {m:rho}</li><li><b>M1</b> for the critical value 0.4575 compared with 0.420</li><li><b>A1</b> for not rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
       </div>
     </div>
     <h3>Question 2 (4 marks)</h3>
@@ -810,7 +810,7 @@
     <p>For 15 towns, a geographer finds {m:r=-0.58} between the height above sea level and the average January temperature.</p>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] Test, at the 5% level, whether there is correlation between height and January temperature. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>No direction is given, so the test has two tails.</li><li>Which one-tail column goes with 5% two tails?</li></ol>
+      <ol class="ladder"><li>Does the question give a direction?</li><li>Which one-tail column goes with 5% two tails?</li></ol>
       <div class="solution">
         <p>{m:H_0}: {m:rho=0}, {m:H_1}: {m:rho!=0}. Row 15, 2.5% one tail (5% two tails): the critical value is 0.5140. {m:-0.58<=-0.5140}, so reject {m:H_0}: there is evidence at the 5% level to suggest that height and January temperature are correlated.</p>
         <ul class="markscheme"><li><b>B1</b> for both hypotheses, with {m:H_1}: {m:rho!=0}</li><li><b>M1</b> for the critical value 0.5140 compared with the size of {m:r}</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context</li></ul>
@@ -825,20 +825,20 @@
       </div>
     </div>
     <h3>Question 4 (4 marks) [MEI]</h3>
-    <p>Two studies measure the same two variables. Study A has 12 pairs and {m:r=0.45}. Study B has 40 pairs and {m:r=0.32}.</p>
+    <p>Two studies measure the same two variables. Study A has 11 pairs and {m:r=0.45}. Study B has 30 pairs and {m:r=0.36}.</p>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] For each study, test at the 5% level whether there is positive correlation. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Find the 5% one-tail critical value for 12 pairs and for 40 pairs.</li><li>Compare each {m:r} with its own critical value.</li></ol>
+      <ol class="ladder"><li>Find the 5% one-tail critical value for 11 pairs and for 30 pairs.</li><li>Compare each {m:r} with its own critical value.</li></ol>
       <div class="solution">
-        <p>Study A: the critical value is 0.4973, and 0.45 is less, so not significant. Study B: the critical value is 0.2638, and 0.32 is more, so significant: evidence of positive correlation.</p>
-        <ul class="markscheme"><li><b>B1</b> for study A not significant, with 0.4973</li><li><b>B1</b> for study B significant, with 0.2638</li></ul>
+        <p>Study A: the critical value is 0.5214, and 0.45 is less, so not significant. Study B: the critical value is 0.3061, and 0.36 is more, so significant: evidence of positive correlation.</p>
+        <ul class="markscheme"><li><b>B1</b> for study A not significant, with 0.5214</li><li><b>B1</b> for study B significant, with 0.3061</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] A student says study B shows the stronger relationship, because it is significant. Comment, using the idea of effect size. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Which study has the larger {m:r}?</li><li>Why is study B significant when study A is not?</li></ol>
       <div class="solution">
-        <p>As an effect size, study A&rsquo;s 0.45 is stronger than study B&rsquo;s 0.32. Study B is significant because it has more pairs, so a smaller {m:r} is enough to be evidence; significance is not strength.</p>
+        <p>As an effect size, study A&rsquo;s 0.45 is stronger than study B&rsquo;s 0.36. Study B is significant because it has more pairs, so a smaller {m:r} is enough to be evidence; significance is not strength.</p>
         <ul class="markscheme"><li><b>B1</b> for saying study A has the larger effect size</li><li><b>B1</b> for explaining that study B is significant because of its larger sample</li></ul>
       </div>
     </div>
@@ -849,7 +849,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the quicker form of {m:S_(xy)} is the same.</b> Expand each product: {m:(x-bar(x))(y-bar(y))=xy-bar(x)y-x bar(y)+bar(x)bar(y)}. Adding over the {m:n} pairs, the middle two terms each give {m:n bar(x)bar(y)} and the last gives {m:n bar(x)bar(y)} once. That leaves the sum of {m:xy} minus {m:n bar(x)bar(y)}, which is the product of the totals divided by {m:n}.</li>
+      <li><b>Why the quicker form of {m:S_(xy)} is the same.</b> Expand each product: {m:(x-bar(x))(y-bar(y))=xy-bar(x)y-x bar(y)+bar(x)bar(y)}. Adding over the {m:n} pairs, the middle two terms each take away {m:n bar(x)bar(y)} and the last adds {m:n bar(x)bar(y)} once. That leaves the sum of {m:xy} minus {m:n bar(x)bar(y)}, which is the product of the totals divided by {m:n}.</li>
       <li><b>Why {m:r} is between {m:-1} and 1.</b> {m:S_(xy)} can never be bigger in size than {m:sqrt(S_(xx)S_(yy))}; the two are equal only when every point is on one straight line.</li>
       <li><b>Why coding does not change {m:r}.</b> The added numbers cancel in the gaps, and each multiplier appears once in the numerator and once (inside the square root, squared) in the denominator.</li>
       <li><b>Why the critical value falls as {m:n} grows.</b> With more pairs, a value of {m:r} far from 0 is less likely to happen by chance when {m:rho=0}.</li>
