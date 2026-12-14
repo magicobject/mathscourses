@@ -830,7 +830,10 @@ section[hidden]{display:none !important;}
 
 /* Phones, roadmap pages only: the skip/print bar and "Words you need" fold into <details> (foldOnPhone in book.mjs).
    On a bigger screen they stay open and the summary is hidden. Colours are existing pairings (ink on white). */
-.phone-fold > summary{display:flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none;}
+.phone-fold > summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--navy);border-radius:999px;background:var(--white);font-weight:700;color:var(--navy);cursor:pointer;list-style:none;}
+.phone-fold[open] > summary{margin-bottom:8px;}
+.note-fold{margin-top:10px;}
+@media (max-width:600px){.fast-route:has(> .phone-fold:not([open])){padding-top:0;padding-bottom:0;}}
 .phone-fold > summary::-webkit-details-marker{display:none;}
 .phone-fold > summary::before{content:"\25B8";content:"\25B8" / "";}
 .phone-fold[open] > summary::before{content:"\25BE";content:"\25BE" / "";}
