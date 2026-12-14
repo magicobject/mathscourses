@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chiSquaredUpper } from '../scripts/fstats-distributions.mjs';
+import { chiSquaredUpper, chiSquaredCdf } from '../scripts/fstats-distributions.mjs';
 import { FIGURES } from '../src/book/fstats/figures/chi-squared-contingency.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/chi-squared-contingency.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/chi-squared-contingency.mjs';
@@ -48,7 +48,7 @@ const nearBoundary = (value, figures) => {
 // ---- the data sets on the page ----------------------------------------------------------------------------------
 const TRAVEL = [[46, 48, 26], [44, 22, 14]];
 const PETS = [[33, 57], [12, 48]];
-const LUNCH = [[7, 21, 12], [23, 24, 33]];
+const LUNCH = [[7, 22, 12], [23, 24, 33]];
 const FRUIT = [[18, 28, 14], [22, 12, 26]];
 const GRADES = [[22, 15, 13], [18, 26, 16], [10, 19, 31]];
 const BOOKS = [[18, 22, 25, 15], [12, 18, 15, 15]];
@@ -158,7 +158,7 @@ const fadedBlanks = [...page.matchAll(/<div class="worked faded">([\s\S]*?)<\/de
 test('every faded blank is recomputed', () => {
   assert.deepEqual(fadedBlanks, [
     [exact(expectedOf(PETS)[1][0]), exact(expectedOf(PETS)[1][1])],
-    [exact(contributionsOf(LUNCH)[0][1]), sf(chiSquared(LUNCH))],
+    [sf(contributionsOf(LUNCH)[0][1]), sf(chiSquared(LUNCH))],
     [String(degreesOfFreedom([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]))],
     [String(degreesOfFreedom(BOOKS)), sf(chiSquared(BOOKS))],
     [dp(expectedOf(CARS)[1][3], 2), String(degreesOfFreedom(CARS.map((row) => [row[0], row[1], row[2] + row[3]])))],
@@ -166,6 +166,10 @@ test('every faded blank is recomputed', () => {
     [sf(contributionsOf(EXERCISE)[0][0])],
     [exact(6 / 3), exact(6 / 3 + 1)],
   ]);
+  // the lunch blanks come out the same from the expected frequencies printed to 2 decimal places
+  assert.equal(sf(contributionsOf(LUNCH, { expected: expectedOf(LUNCH, 2) })[0][1]), sf(contributionsOf(LUNCH)[0][1]));
+  assert.equal(sf(chiSquared(LUNCH, { expected: expectedOf(LUNCH, 2) })), sf(chiSquared(LUNCH)));
+  assert.ok(!nearBoundary(contributionsOf(LUNCH)[0][1], 3) && !nearBoundary(chiSquared(LUNCH), 3));
   assert.ok(expectedOf(CARS)[1][3] < 5 && Math.min(...expectedOf(CARS)[0]) >= 5, 'only the village 3-or-more cell is below 5');
   assert.equal(contributionsOf(EXERCISE)[0][0], Math.max(...contributionsOf(EXERCISE).flat()), 'the blank is the biggest contribution');
 });
@@ -200,13 +204,15 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `{m:frac((46-54)^2, 54)=frac(64, 54)=${six(travelContributions[0][0])}}`, `{m:frac((48-42)^2, 42)=${six(travelContributions[0][1])}}`, `{m:frac((26-24)^2, 24)=${six(travelContributions[0][2])}}`,
     `{m:frac((44-36)^2, 36)=${six(travelContributions[1][0])}}`, `{m:frac((22-28)^2, 28)=${six(travelContributions[1][1])}}`, `{m:frac((14-16)^2, 16)=${exact(travelContributions[1][2])}}`,
     `{m:X^2=${six(chiSquared(TRAVEL))}}, which is ${sf(chiSquared(TRAVEL))}`,
-    `expected frequencies are ${expectedOf(LUNCH)[0].join(', ')} for Year 8 and ${expectedOf(LUNCH)[1].join(', ')} for Year 9`,
-    `The other five contributions are ${[lunch[0][0], lunch[0][2], lunch[1][0], lunch[1][1]].map(exact).join(', ')} and ${exact(lunch[1][2])}`,
-    `{m:X^2=2.4+0.9+0.6+0.45+1.2+0.3=${exact(chiSquared(LUNCH))}}`,
+    `${sum(rowTotals(LUNCH))} students choose a lunch. Year 8 (${rowTotals(LUNCH)[0]} students)`,
+    `expected frequencies are ${expectedOf(LUNCH)[0].map(two).join(', ')} for Year 8 and ${expectedOf(LUNCH)[1].map(two).join(', ')} for Year 9`,
+    `{m:frac((22-${two(expectedOf(LUNCH)[0][1])})^2, ${two(expectedOf(LUNCH)[0][1])})=}`,
+    `The other five contributions are ${[lunch[0][0], lunch[0][2], lunch[1][0], lunch[1][1]].map(two).join(', ')} and ${two(lunch[1][2])}`,
+    `{m:frac(6.41^2, 15.59)=${four(6.41 ** 2 / 15.59)}}, which is ${sf(lunch[0][1])}, and {m:X^2=${sf(lunch[0][1])}+${[lunch[0][0], lunch[0][2], lunch[1][0], lunch[1][1], lunch[1][2]].map(two).join('+')}=${sf(chiSquared(LUNCH))}}`,
     `{m:frac((30-24)^2, 24)=frac(36, 24)=1.5}`, `{m:frac((8-12.5)^2, 12.5)=frac(20.25, 12.5)=1.62}`,
     `every {m:E=frac(60*40, 120)=${exact(expectedOf(FRUIT)[0][0])}}. The contributions are ${contributionsOf(FRUIT)[0].map(exact).join(', ').replace(/, ([^,]*)$/, ' and $1')} in each row, so {m:X^2=2*(0.2+3.2+1.8)=${exact(chiSquared(FRUIT))}}`,
     // lesson 3
-    `{m:nu=(2-1)(3-1)=${degreesOfFreedom(TRAVEL)}}`, `{m:p=0.05} give ${tableText(0.05, 2)}`, `${sf(chiSquared(TRAVEL))} is less than ${tableText(0.05, 2)}`,
+    `{m:nu=(2-1)(3-1)=${degreesOfFreedom(TRAVEL)}}`, `the 5% column give ${tableText(0.05, 2)}`, `${sf(chiSquared(TRAVEL))} is less than ${tableText(0.05, 2)}`,
     `the 5% critical value is ${tableText(0.05, 6)}.</p>`,
     // lesson 4
     `Lectures: {m:frac(50*50, 170)=${two(gradesExpected[0][0])}}, ${two(gradesExpected[0][1])}, ${two(gradesExpected[0][2])}. Online and mixed: ${two(gradesExpected[1][0])}, ${two(gradesExpected[1][1])}, ${two(gradesExpected[1][2])} each`,
@@ -221,10 +227,12 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `{m:frac(46*11, 150)=${two(sport[0][3])}}`, `expected frequencies ${two(sport[0][3])}, ${two(sport[1][3])} and ${two(sport[2][3])}, all below 5`,
     `observed ${SPORT_COMBINED.map((row) => row[2]).join(', ').replace(/, (\d+)$/, ' and $1')}, column total ${columnTotals(SPORT_COMBINED)[2]}`,
     `The new expected frequencies are ${sportCombined[0].map(exact).join(', ')} (Year 9), ${sportCombined[1].map(exact).join(', ')} (Year 10) and ${sportCombined[2].map(exact).join(', ')} (Year 11)`,
-    `{m:X^2=${three(chiSquared(SPORT_COMBINED))}}, which is ${sf(chiSquared(SPORT_COMBINED))}`, `the 5% critical value is ${tableText(0.05, 4)}.</li><li>${sf(chiSquared(SPORT_COMBINED))} is bigger than ${tableText(0.05, 4)}`,
+    `The contributions are ${contributionsOf(SPORT_COMBINED)[0].map(three).join(', ')} (Year 9), ${contributionsOf(SPORT_COMBINED)[1].map(three).join(', ')} (Year 10) and ${contributionsOf(SPORT_COMBINED)[2].map(three).join(', ')} (Year 11). They add up to {m:X^2=${three(chiSquared(SPORT_COMBINED))}}, which is ${sf(chiSquared(SPORT_COMBINED))}`, `the 5% critical value is ${tableText(0.05, 4)}.</li><li>${sf(chiSquared(SPORT_COMBINED))} is bigger than ${tableText(0.05, 4)}`,
     `the column totals are ${columnTotals(CARS).join(', ').replace(/, (\d+)$/, ' and $1')}`, `{m:frac(500, 120)=${four(expectedOf(CARS)[1][3])}}`,
     `{m:frac(18*20, 90)=4}`,
     // lesson 6
+    `${FLASHCARDS[0][0]} of the ${rowTotals(FLASHCARDS)[0]} students who used flashcards passed, where ${expectedOf(FLASHCARDS)[0][0]} were expected: a gap of ${exact(FLASHCARDS[0][0] - expectedOf(FLASHCARDS)[0][0])}`,
+    `so that gap of ${exact(FLASHCARDS[0][0] - expectedOf(FLASHCARDS)[0][0])} becomes ${exact(FLASHCARDS[0][0] - expectedOf(FLASHCARDS)[0][0] - 0.5)}`,
     `Expected frequencies: ${expectedOf(FLASHCARDS)[0].join(' and ')} in each row. Every {m:abs(O-E)=${exact(FLASHCARDS[0][0] - expectedOf(FLASHCARDS)[0][0])}}`,
     `=${three(chiSquared(FLASHCARDS, { yates: true }))}}, which is ${sf(chiSquared(FLASHCARDS, { yates: true }))}`,
     `{m:nu=1}, and the 5% critical value is ${tableText(0.05, 1)}`,
@@ -234,6 +242,7 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `the expected frequencies are ${expectedOf(ICE_CREAM)[0].join(', ')} (sunny) and ${expectedOf(ICE_CREAM)[1].join(', ')} (cloudy). Every {m:abs(O-E)=${exact(ICE_CREAM[0][0] - expectedOf(ICE_CREAM)[0][0])}}`,
     `=${four(chiSquared(ICE_CREAM, { yates: true }))}}, which is ${sf(chiSquared(ICE_CREAM, { yates: true }))}`,
     // lesson 7
+    `with {m:X^2=${sf(chiSquared(GRADES))}}. In the cell for mixed teaching and a pass, ${GRADES[2][2]} students passed where ${two(gradesExpected[2][2])} were expected, and that one cell gives ${three(grades[2][2])} of the ${sf(chiSquared(GRADES))}`,
     `the three biggest contributions were ${three(grades[2][2])} (mixed, pass), ${three(grades[0][0])} (lectures, distinction) and ${three(grades[2][0])} (mixed, distinction)`,
     `{m:O=31}, {m:E=${two(gradesExpected[2][2])}}`, `{m:O=22}, {m:E=${two(gradesExpected[0][0])}}`, `{m:O=10}, {m:E=${two(gradesExpected[2][0])}}`,
     `These three cells give ${sf(grades[2][2] + grades[0][0] + grades[2][0])} of the ${sf(chiSquared(GRADES))}`,
@@ -285,14 +294,21 @@ test('every critical value quoted on the page is the generated table\'s value', 
 });
 
 test('no statistic is within 2% of the critical value it is compared with', () => {
-  const comparisons = [
-    [chiSquared(TRAVEL), tableValue(0.05, 2)], [chiSquared(GRADES), tableValue(0.05, 4)], [chiSquared(BOOKS), tableValue(0.05, 3)],
-    [15.3, tableValue(0.05, 4)], [3.1, tableValue(0.05, 2)], [chiSquared(SPORT_COMBINED), tableValue(0.05, 4)], [chiSquared(SPORT), tableValue(0.05, 6)],
-    [chiSquared(FLASHCARDS, { yates: true }), tableValue(0.05, 1)], [chiSquared(TRAINS, { yates: true }), tableValue(0.05, 1)],
-    [3.9, tableValue(0.1, 2)], [chiSquared(NEWS), tableValue(0.05, 4)], [chiSquared(LIBRARY_COMBINED), tableValue(0.05, 2)],
-    [chiSquared(PAST_PAPERS, { yates: true }), tableValue(0.01, 1)], [chiSquared(DOGS), tableValue(0.05, 2)],
+  // [statistic, level, degrees of freedom] for every decision the page makes from a statistic
+  const decisions = [
+    [chiSquared(TRAVEL), 0.05, 2], [chiSquared(GRADES), 0.05, 4], [chiSquared(BOOKS), 0.05, 3],
+    [15.3, 0.05, 4], [3.1, 0.05, 2], [chiSquared(SPORT_COMBINED), 0.05, 4], [chiSquared(SPORT), 0.05, 6],
+    [chiSquared(FLASHCARDS, { yates: true }), 0.05, 1], [chiSquared(TRAINS, { yates: true }), 0.05, 1],
+    [3.9, 0.1, 2], [chiSquared(NEWS), 0.05, 4], [chiSquared(LIBRARY_COMBINED), 0.05, 2],
+    [chiSquared(PAST_PAPERS, { yates: true }), 0.01, 1], [chiSquared(DOGS), 0.05, 2],
   ];
-  for (const [statistic, critical] of comparisons) assert.ok(Math.abs(statistic - critical) / critical > 0.02, `${statistic} against ${critical}`);
+  for (const [statistic, level, nu] of decisions) {
+    const critical = tableValue(level, nu);
+    assert.ok(Math.abs(statistic - critical) / critical > 0.02, `${statistic} against ${critical}`);
+    // the statistic's own p-value is not within 0.005 of the level either, so the decision is clear both ways
+    const pValue = 1 - chiSquaredCdf(statistic, nu);
+    assert.ok(Math.abs(pValue - level) >= 0.005, `${statistic} with ${nu} degrees of freedom: p-value ${pValue} against ${level}`);
+  }
   // p-values compared with a level are not within 0.005 of it
   for (const [pValue, level] of [[0.003, 0.01], [0.018, 0.01]]) assert.ok(Math.abs(pValue - level) >= 0.005);
   // the faded and worked tables meet the rule of 5 (except where the page combines)
@@ -375,4 +391,35 @@ test('the figures are drawn from the chi-squared density, and the marked critica
   const area = (from, to, steps = 2000) => { const h = (to - from) / steps; let s = density(4, from) + density(4, to); for (let i = 1; i < steps; i += 1) s += (i % 2 ? 4 : 2) * density(4, from + i * h); return (s * h) / 3; };
   assert.ok(Math.abs(area(9.488, 16) + area(16, 80) - 0.05) < 1e-4);
   for (const name of Object.keys(FIGURES)) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
+});
+
+test('lesson 7\'s bars are the nine contributions of the grades table, and the description names the right cells', () => {
+  const bars = FIGURES['chi-squared-contingency-contributions']();
+  const grades = contributionsOf(GRADES).flat();
+  assert.deepEqual([...bars.matchAll(/data-value="([\d.]+)"/g)].map((m) => Number(m[1])), grades.map((c) => Number(c.toFixed(6))));
+  const names = [...bars.matchAll(/data-label="\d"[^>]*>([^<]*)</g)].map((m) => m[1]);
+  assert.deepEqual(names, ['Lectures', 'Online', 'Mixed'].flatMap((row) => ['distinction', 'merit', 'pass'].map((column) => `${row}, ${column}`)));
+  // the three longest bars are the three cells the description and the worked example name; the shortest is online, distinction
+  const order = grades.map((c, i) => [c, names[i]]).sort((a, b) => b[0] - a[0]).map(([, name]) => name);
+  assert.deepEqual(order.slice(0, 3).sort(), ['Lectures, distinction', 'Mixed, distinction', 'Mixed, pass']);
+  assert.equal(order.at(-1), 'Online, distinction');
+  assert.ok(grades[3] < 0.01 && Math.min(grades[0], grades[6], grades[8]) > 2 * Math.max(grades[1], grades[2], grades[4], grades[5], grades[7]));
+  assert.match(bars, /Three bars are much longer than the other six: lectures and distinction, mixed and distinction, and mixed and pass\. The bar for online and distinction is so short/);
+  // the title and description give no number: they ask the reader to look
+  assert.doesNotMatch(/<title[^>]*>([^<]*)<\/title><desc[^>]*>([^<]*)</.exec(bars).slice(1).join(' '), /\d\.\d/);
+  const page7 = page.split('<h2>7. Where the association comes from</h2>')[1].split('<h2>')[0];
+  assert.ok(page7.indexOf('{fig:chi-squared-contingency-contributions}') > page7.indexOf('Worked example: what drives the grades result?'));
+});
+
+test('the glossary examples are recomputed', () => {
+  const statistic = GLOSSARY_ENTRIES.find((entry) => entry.id === 'chi-squared-statistic').example;
+  assert.ok(statistic.includes(`= ${exact((17 - 25) ** 2 / 25)}.`) && statistic.includes(`= ${(17 - 25) ** 2}/25`), statistic);
+  const yates = GLOSSARY_ENTRIES.find((entry) => entry.id === 'yates-correction').example;
+  assert.ok(yates.includes(`|O \u2212 E| = ${exact(Math.abs(18 - 12.5))}`) && yates.endsWith(`= ${exact((Math.abs(18 - 12.5) - 0.5) ** 2 / 12.5)}.`), yates);
+});
+
+test('every 5% exam test of association states its hypotheses in the solution', () => {
+  const tests = questions.filter((q) => /\] Test, at the 5% level/.test(q.text));
+  assert.equal(tests.length, 2);
+  for (const q of tests) assert.match(q.solution, /\{m:H_0\}: there is no association between [^;.]+; \{m:H_1\}: there is an association/, q.text.slice(0, 60));
 });

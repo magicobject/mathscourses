@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chiSquaredUpper } from '../scripts/fstats-distributions.mjs';
+import { chiSquaredUpper, chiSquaredCdf } from '../scripts/fstats-distributions.mjs';
 import { FIGURES, GOALS_EXPECTED, GOALS_OBSERVED } from '../src/book/fstats/figures/chi-squared-goodness-of-fit.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/chi-squared-goodness-of-fit.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/chi-squared-goodness-of-fit.mjs';
@@ -57,7 +57,7 @@ const ATTEMPTS = { observed: [112, 40, 16, 32], probabilities: [1, 2, 3].map((k)
 const ERRORS = [45, 31, 16, 6, 1, 1];
 const ERRORS_MEAN = sum(ERRORS.map((pages, errors) => pages * errors)) / 100;
 const ERRORS_COMBINED = { observed: [45, 31, 16, 6 + 1 + 1], probabilities: poissonClasses(0.9, 3) };
-const RATIO_112 = { observed: [24, 37, 59], probabilities: ratioProbabilities([1, 1, 2]) };
+const RATIO_112 = { observed: [22, 38, 60], probabilities: ratioProbabilities([1, 1, 2]) };
 const MEALS = { observed: [115, 38, 52, 45], probabilities: ratioProbabilities([2, 1, 1, 1]) };
 const EMAILS = { observed: [18, 30, 27, 15, 10], probabilities: poissonClasses(1.8, 4) };
 const DARTS = { observed: [44, 26, 23, 67], probabilities: [1, 2, 3].map((k) => geometricP(0.25, k)).concat(0.75 ** 3) };
@@ -85,14 +85,14 @@ const CASES = [
   { q: 'Y sim "Po"(2.6). Find P(Y=3)', keys: [sf(poissonP(2.6, 3))], wrongs: [sf(poissonAtMost(2.6, 3))], figures: 3 },
   { q: 'Y sim B(6, 0.35). Find P(Y=1)', keys: [sf(binomialP(6, 0.35, 1))], wrongs: [sf(0.35 * 0.65 ** 5)], figures: 3 },
   { q: 'Y sim "Geo"(0.2). Find P(Y>3)', keys: [exact(0.8 ** 3)], wrongs: [exact(geometricP(0.2, 4))] },
-  { q: 'A test for association has a 4 by 4 table', keys: [String(3 * 3)], wrongs: [String(4 * 4)] },
+  { q: 'A test for association has a 3 by 5 table', keys: [String((3 - 1) * (5 - 1))], wrongs: [String(3 * 5)] },
   // lesson 1
   { q: 'a class probability 0.35, and there are 260', keys: [exact(0.35 * 260)], wrongs: ['0.35'] },
   { q: 'Out of 100 observations, the observed frequencies are 52, 24 and 24', keys: [sf(statisticOf(THREE_CLASSES))], wrongs: [sf(statisticOf(THREE_CLASSES, { divideByObserved: true }))], figures: 3, fit: THREE_CLASSES },
   // lesson 2
   { q: 'A call centre takes 150 calls', keys: [exact(statisticOf(CALLS))], wrongs: [sf(statisticOf(CALLS, { divideByObserved: true }))], fit: CALLS },
   { q: 'ratio 5 : 2 : 1. There are 240', keys: [exact((2 / 8) * 240)], wrongs: [exact(240 / 3)] },
-  { q: 'ratio 5 : 4 : 2 : 1. How many degrees', keys: [String(4 - 1)], wrongs: [String(4)] },
+  { q: 'ratio 5 : 3 : 2 : 2 : 1. How many degrees', keys: [String(5 - 1)], wrongs: [String(5)] },
   // lesson 3
   { q: 'fitted to data in 7 classes, with lambda estimated', keys: [String(7 - 1 - 1)], wrongs: [String(7 - 1)] },
   { q: 'probability of success, 0.3, given by a theory', keys: [String(7 - 1)], wrongs: [String(7 - 1 - 1)] },
@@ -105,13 +105,13 @@ const CASES = [
   { q: '"Po"(2.4) is fitted to 150 observations', keys: [dp(150 * poissonP(2.4, 1), 2)], wrongs: [dp(poissonP(2.4, 1), 2)], places: 2 },
   // lesson 6
   { q: 'whose mean is 2.5. Estimate the probability of success', keys: [exact(1 / 2.5)], wrongs: ['2.5'] },
-  { q: '"Geo"(0.2) is fitted to 250 observations', keys: [exact(250 * 0.8 ** 3)], wrongs: [exact(250 * geometricP(0.2, 4))] },
+  { q: '"Geo"(0.4) is fitted to 250 observations', keys: [exact(250 * 0.6 ** 3)], wrongs: [exact(250 * geometricP(0.4, 4))] },
   // lesson 7
   { q: 'rate estimated from the data is fitted in 6 classes', keys: [String(5 - 1 - 1)], wrongs: [String(6 - 1 - 1)] },
   { q: '"Po"(1.2) is fitted to 90 observations', keys: [dp(90 * (1 - poissonAtMost(1.2, 3)), 2)], wrongs: [dp(90 * poissonP(1.2, 4), 2)], places: 2 },
   // flip it
   { q: 'A fit gives X^2=4.5', keys: [exact(50 + Math.sqrt((4.5 - 2.5) * 50))], wrongs: [exact(50 - Math.sqrt((4.5 - 2.5) * 50))] },
-  { q: 'has 6 classes and 4 degrees of freedom', keys: [String(6 - 1 - 4)], wrongs: [String(6 - 4)] },
+  { q: 'has 12 classes and 10 degrees of freedom', keys: [String(12 - 1 - 10)], wrongs: [String(12 - 10)] },
   // mixed review
   { q: 'uniform model is fitted to 135 observations', keys: [exact(135 / 5)], wrongs: [exact(1 / 5)] },
   { q: 'ratio 1 : 1 : 2. Of 120 seen', keys: [sf(statisticOf(RATIO_112))], wrongs: [sf(statisticOf(RATIO_112, { divideByObserved: true }))], figures: 3, fit: RATIO_112 },
@@ -123,7 +123,7 @@ const CASES = [
   { q: 'expected frequency of the class 4 or more, exactly', keys: [exact(160 * 0.75 ** 3)], wrongs: [exact(160 * geometricP(0.25, 4))] },
   { q: 'statistic for a test of the model', keys: [sf(statisticOf(DARTS))], wrongs: [sf(statisticOf(DARTS, { divideByObserved: true }))], figures: 3, fit: DARTS },
   { q: '[1 mark] Estimate p, exactly', keys: [exact(1 / 5)], wrongs: ['1'] },
-  { q: 'After combining, there are four classes', keys: [String(4 - 1 - 1)], wrongs: [String(4 - 1)] },
+  { q: 'After the combining in (b), how many degrees', keys: [String(4 - 1 - 1)], wrongs: [String(4 - 1)] },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
@@ -188,11 +188,11 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     // lesson 4 seeds and girls
     `{m:0*14+1*30+2*55+3*46+4*15=${sum(SEEDS.map((trays, grew) => trays * grew))}}, so the mean is {m:frac(338, 160)=${exact(SEEDS_MEAN)}}, and {m:p=frac(${exact(SEEDS_MEAN)}, 4)=${exact(SEEDS_P)}}`,
     `7.93, 35.51, 59.62, 44.49, 12.45`,
-    `{m:X^2=${dp(statisticOf(SEEDS_FIT), 4)}}, which is ${sf(statisticOf(SEEDS_FIT))}`,
+    `The contributions are ${contributions(SEEDS_FIT).map((c) => dp(c, 3)).join(', ').replace(/, (?=[^,]*$)/, ' and ')}. They add up to {m:X^2=${dp(statisticOf(SEEDS_FIT), 4)}}, which is ${sf(statisticOf(SEEDS_FIT))}`,
     `{m:X^2=0.4+0.3+${six(1 / 30)}+0=${six(statisticOf(GIRLS))}}`,
     // lesson 5 goals
     `${GOALS_EXPECTED.slice(0, 4).map((e) => dp(e, 2)).join(', ')}. For 4 or more: {m:120*(1-P(G<=3))=${dp(GOALS_EXPECTED[4], 2)}}`,
-    `{m:X^2=${dp(statisticOf(GOALS), 4)}}, which is ${sf(statisticOf(GOALS))}`,
+    `The contributions are ${contributions(GOALS).map((c) => dp(c, 3)).join(', ').replace(/, (?=[^,]*$)/, ' and ')}. They add up to {m:X^2=${dp(statisticOf(GOALS), 4)}}, which is ${sf(statisticOf(GOALS))}`,
     `{m:P(C<=3)=${six(poissonAtMost(2, 3))}}`,
     // lesson 6 attempts
     `The contributions are ${contributions(ATTEMPTS).map((c) => exact(c)).slice(0, 3).join(', ')} and ${exact(contributions(ATTEMPTS)[3])}, so {m:X^2=${exact(statisticOf(ATTEMPTS))}}`,
@@ -204,20 +204,23 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `{m:(O-40)^2=1.6*40=64}`,
     // check questions and exam solutions
     `{m:P(Y=3)=${six(poissonP(2.6, 3))}}`, `{m:P(Y=1)=6*0.35*0.65^5=${six(binomialP(6, 0.35, 1))}}`,
-    `{m:P(2)=3*0.4^2*0.6=${exact(binomialP(3, 0.4, 2))}}`,
+    `{m:P(Y=2)=3*0.4^2*0.6=${exact(binomialP(3, 0.4, 2))}}`,
+    `{m:0.6^3=${exact(0.6 ** 3)}}, so {m:E=250*${exact(0.6 ** 3)}=${exact(250 * 0.6 ** 3)}}`,
     `{m:P(Y<=2)=${six(poissonAtMost(1.5, 2))}}, so {m:E=200*${six(1 - poissonAtMost(1.5, 2))}`,
-    `{m:P(1)=2.4e^(-2.4)=${six(poissonP(2.4, 1))}}`,
+    `{m:P(Y=1)=2.4e^(-2.4)=${six(poissonP(2.4, 1))}}`,
     `{m:P(Y<=3)=${six(poissonAtMost(1.2, 3))}}, so {m:E=90*${six(1 - poissonAtMost(1.2, 3))}`,
-    `{m:X^2=${contributions(RATIO_112).map((c) => six(c).replace(/0+$/, '').replace(/\.$/, '')).join('+')}=2.85}`,
+    `There are 4 parts, so the expected frequencies are ${expectedOf(RATIO_112.observed, RATIO_112.probabilities).join(', ').replace(/, (?=[^,]*$)/, ' and ')}. {m:X^2=${contributions(RATIO_112).map((c) => six(c).replace(/0+$/, '').replace(/\.$/, '')).join('+')}=${six(statisticOf(RATIO_112))}}, which is ${sf(statisticOf(RATIO_112))}`,
     `The contributions are ${contributions(MEALS).map((c) => exact(c)).slice(0, 3).join(', ')} and ${exact(contributions(MEALS)[3])}`,
-    `=frac(e^(-1.8)*1.8^2, 2)=${six(EMAILS.probabilities[2])}}`,
-    `{m:P(<=3)=${six(poissonAtMost(1.8, 3))}}, so {m:E=100*${six(EMAILS.probabilities[4])}`,
+    `{m:P(M=2)=frac(e^(-1.8)*1.8^2, 2)=${six(EMAILS.probabilities[2])}}`,
+    `{m:P(M<=3)=${six(poissonAtMost(1.8, 3))}}, so {m:E=100*${six(EMAILS.probabilities[4])}`,
     `The contributions are ${contributions(DARTS).map((c) => six(c).replace(/0+$/, '').replace(/\.$/, '')).slice(0, 3).join(', ')} and ${six(contributions(DARTS)[3])}, so {m:X^2=${six(statisticOf(DARTS))}}`,
     `with expected frequency ${exact(100 * (1 - sum([0, 1, 2].map((k) => binomialP(5, 0.2, k)))))}`,
     `The expected frequencies for 3, 4 and 5 cracked eggs are ${[3, 4, 5].map((k) => exact(100 * binomialP(5, 0.2, k))).join(', ').replace(/, (?=[^,]*$)/, ' and ')}`,
     `The chi-squared statistic is ${sf(statisticOf(EMAILS))}.`,
   ];
   for (const text of printed) assert.ok(page.includes(text), `the page should print: ${text}`);
+  // a stated mean of data with an open last class comes from the full records, and the page says so each time
+  for (const mean of ['is 1.4 goals', 'is 2 attempts', 'is 0.9 errors a page', 'is 1.8 emails an hour']) assert.ok(page.includes(`The mean, worked out from the full records, ${mean}`), mean);
   // A stated mean must be possible: counting every "k or more" observation as exactly k gives at most that mean.
   assert.ok(GOALS_MEAN + (7 * 4) / 120 <= 1.4 + 1e-12, 'goals: mean 1.4');
   assert.ok(ERRORS_MEAN <= 0.9 + 1e-12, 'errors: mean 0.9, counting 5 or more as 5');
@@ -238,14 +241,21 @@ test('every critical value quoted on the page is the generated table\'s value', 
 });
 
 test('no statistic is within 2% of the critical value it is compared with, and the expected frequencies meet the rule of 5', () => {
-  const comparisons = [
-    [statisticOf(SPINNER), tableValue(0.05, 3)], [statisticOf(DIE), tableValue(0.05, 5)], [statisticOf(PLANTS), tableValue(0.05, 3)],
-    [statisticOf(KINDS), tableValue(0.05, 2)], [8.9, tableValue(0.05, 3)], [statisticOf(SEEDS_FIT), tableValue(0.05, 3)],
-    [13.2, tableValue(0.01, 3)], [statisticOf(GOALS), tableValue(0.05, 3)], [statisticOf(ATTEMPTS), tableValue(0.05, 2)],
-    [statisticOf(ERRORS_COMBINED), tableValue(0.05, 2)], [3.6, tableValue(0.1, 2)], [statisticOf(MEALS), tableValue(0.05, 3)],
-    [statisticOf(EMAILS), tableValue(0.05, 3)],
+  // [statistic, level, degrees of freedom] for every decision the page makes from a statistic
+  const decisions = [
+    [statisticOf(SPINNER), 0.05, 3], [statisticOf(DIE), 0.05, 5], [statisticOf(PLANTS), 0.05, 3],
+    [statisticOf(KINDS), 0.05, 2], [8.9, 0.05, 3], [statisticOf(SEEDS_FIT), 0.05, 3],
+    [13.2, 0.01, 3], [statisticOf(GOALS), 0.05, 3], [statisticOf(ATTEMPTS), 0.05, 2],
+    [statisticOf(ERRORS_COMBINED), 0.05, 2], [3.6, 0.1, 2], [statisticOf(MEALS), 0.05, 3],
+    [statisticOf(EMAILS), 0.05, 3],
   ];
-  for (const [statistic, critical] of comparisons) assert.ok(Math.abs(statistic - critical) / critical > 0.02, `${statistic} against ${critical}`);
+  for (const [statistic, level, nu] of decisions) {
+    const critical = tableValue(level, nu);
+    assert.ok(Math.abs(statistic - critical) / critical > 0.02, `${statistic} against ${critical}`);
+    // the statistic's own p-value is not within 0.005 of the level either, so the decision is clear both ways
+    const pValue = 1 - chiSquaredCdf(statistic, nu);
+    assert.ok(Math.abs(pValue - level) >= 0.005, `${statistic} with ${nu} degrees of freedom: p-value ${pValue} against ${level}`);
+  }
   for (const fit of [SPINNER, DIE, PLANTS, KINDS, THREE_CLASSES, CALLS, SEEDS_FIT, GIRLS, GOALS, ATTEMPTS, ERRORS_COMBINED, RATIO_112, MEALS, EMAILS, DARTS]) {
     assert.ok(Math.min(...expectedOf(fit.observed, fit.probabilities)) >= 5, JSON.stringify(fit.observed));
     assert.ok(Math.abs(sum(fit.probabilities) - 1) < 1e-12, 'the probabilities add up to 1');
@@ -288,6 +298,33 @@ test('the conclusions use the course wording, "accept" appears only in wrong opt
   assert.doesNotMatch(page, /accept \{m:H_0\}/i);
   assert.doesNotMatch(page, /\bproves?\b/i);
   assert.doesNotMatch(page, /\{m:X(?!\^2)|\bX sim/, 'the modelled variable takes a context letter, never X');
+});
+
+test('the degrees-of-freedom multiple-choice questions are recomputed, and none repeats lesson 3\'s worked example', () => {
+  const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+  const mc = (text) => questions.find((q) => q.keys === null && q.text.includes(text));
+  const options = (q) => [.../<ul class="options">([\s\S]*?)<\/ul>/.exec(q.block)[1].matchAll(/<li( data-correct)?[^>]*>([^<]*)<\/li>/g)].map((m) => ({ correct: Boolean(m[1]), text: m[2] }));
+  const ninePoisson = options(mc('lambda estimated has 9 classes'));
+  assert.deepEqual(ninePoisson.map((o) => o.text), [WORDS[9 - 1 - 1], WORDS[9 - 1], WORDS[9 - 1 - 2]]);
+  assert.ok(ninePoisson[0].correct);
+  assert.match(mc('lambda estimated has 9 classes').solution, new RegExp(`nu=9-1-1=${9 - 1 - 1}`));
+  const tenClasses = mc('A test has 8 degrees of freedom and 10 classes');
+  assert.equal(10 - 1 - 8, 1, 'one parameter was estimated');
+  assert.match(tenClasses.block, /<li data-correct>One parameter was estimated from the data<\/li>/);
+  assert.match(tenClasses.block, new RegExp(`10 classes give ${10 - 1} degrees of freedom`));
+  assert.match(tenClasses.block, new RegExp(`10 &minus; 1 &minus; 2 = ${10 - 1 - 2}`));
+  // lesson 3's worked example fits 6 classes with lambda estimated (4 degrees of freedom): no question asks it again
+  for (const q of questions) assert.doesNotMatch(q.text, /6 classes[^.]*4 degrees|4 degrees of freedom and 6 classes|lambda estimated has 6 classes/, q.text.slice(0, 80));
+  // the warm-up's Geo(0.2) and 0.8 cubed are not asked again in lesson 6
+  assert.equal(questions.filter((q) => q.text.includes('"Geo"(0.2)')).length, 1);
+});
+
+test('every probability on the page names its variable, and the letters note lists every letter used', () => {
+  assert.doesNotMatch(page, /\bP\((?:\d|<=|>=|<|>)/, 'no bare P(2) or P(<=3)');
+  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  const used = new Set([...page.matchAll(/\bP\(([A-Z])/g)].map((m) => m[1]));
+  for (const letter of used) assert.ok(letters.includes(`{m:${letter}}`), `the letters note names ${letter}`);
+  assert.match(letters, /the columns of the table are headed by percentages/);
 });
 
 test('the university paragraph is 40 to 80 words, names no institution and has no link', () => {

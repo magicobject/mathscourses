@@ -25,8 +25,10 @@ export const TABLES = [
     label: 'Chi-squared percentage points',
     rows: [...range(1, 30), 40, 50],
     tails: [0.995, 0.99, 0.975, 0.95, 0.9, 0.1, 0.05, 0.025, 0.01, 0.005],
+    // headed as percentages (5%, not p = 0.05), so a column never reads like the p of a binomial or geometric model
+    percentHeads: true,
     significantFigures: 4,
-    rule: 'For &nu; degrees of freedom and each tail probability p, the table gives the value x with P(X &gt; x) = p. A test at the 5% level uses the column p = 0.05. The columns for large p (0.995 to 0.9) are lower points: P(X &lt; x) = 1 &minus; p.',
+    rule: 'For &nu; degrees of freedom and each percentage, the table gives the value that &chi;<sup>2</sup> with &nu; degrees of freedom is above with that probability: the 5% column gives the value it is above with probability 0.05. A test at the 5% level uses the 5% column. The columns from 99.5% to 90% are lower points: &chi;<sup>2</sup> is below the 95% value with probability 0.05.',
   },
   {
     token: 'table-t',

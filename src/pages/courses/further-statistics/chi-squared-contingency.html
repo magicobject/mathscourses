@@ -5,7 +5,7 @@
       <span class="eyebrow">Hypothesis tests &middot; Part 1</span>
       <h1>Chi-squared tests for association</h1>
       <p class="lead">200 students say how they travel to school. Do Year 7s and Year 11s travel in different ways, or are the differences in the table only chance? A chi-squared test answers questions like this about two ways of sorting the same people. You work out what the table would look like if the two had nothing to do with each other, measure how far the real table is from that, and read a table of critical values to judge whether the gap is too big to be chance.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the next topic, where the same statistic tests whether counts fit a model such as a Poisson distribution, and, on Edexcel Further Statistics 2, in tests about a variance, which use the same chi-squared distribution.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the goodness of fit topic (not AQA), where the same statistic tests whether counts fit a model such as a Poisson distribution, and, on Edexcel Further Statistics 2, in tests about a variance, which use the same chi-squared distribution.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -35,7 +35,7 @@
     </div>
     <div class="q" data-answers="0.375" data-mode="value">
       <p class="qtext">Of 120 students, 45 study French. One student is chosen at random. Find the probability that the student studies French, as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>The probability is the number who study French out of the whole group.</li><li>Divide 45 by 120.</li></ol>
+      <ol class="ladder"><li>The probability is the number who study French out of the whole group.</li><li>Which number is the numerator, and which the denominator?</li></ol>
       <ul class="wrong">
         <li data-if="0.625">That is the probability that the student does not study French: 75 out of 120.</li>
       </ul>
@@ -54,7 +54,7 @@
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="0.4" data-mode="value">
       <p class="qtext">{m:A} and {m:B} are independent, {m:P(A)=0.3} and {m:P(A intersect B)=0.12}. Find {m:P(B)}, exactly. Type the number only.</p>
-      <ol class="ladder"><li>For independent events, {m:P(A intersect B)=P(A)*P(B)}.</li><li>Divide 0.12 by 0.3.</li></ol>
+      <ol class="ladder"><li>For independent events, {m:P(A intersect B)=P(A)*P(B)}.</li><li>Which probability is unknown, and how do you undo a multiplication?</li></ol>
       <ul class="wrong">
         <li data-if="0.036">That multiplies 0.12 by 0.3. Here {m:P(B)} is the unknown in a product, so divide.</li>
       </ul>
@@ -128,7 +128,7 @@
     <h2>Check your knowledge: expected frequencies</h2>
     <div class="q" data-answers="15" data-mode="value">
       <p class="qtext">A 2 by 4 contingency table holds the answers of 240 people. The row &ldquo;under 30&rdquo; has total 75 and the column &ldquo;tea&rdquo; has total 48. Find the expected frequency for under 30 and tea. Type the number only.</p>
-      <ol class="ladder"><li>Use row total times column total, divided by the grand total.</li><li>{m:frac(75*48, 240)}.</li></ol>
+      <ol class="ladder"><li>Use row total times column total, divided by the grand total.</li><li>Which total goes in the denominator?</li></ol>
       <ul class="wrong">
         <li data-if="30">That shares 240 equally between the 8 cells. The expected frequency uses the row and column totals.</li>
       </ul>
@@ -193,9 +193,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>120 students choose a lunch. Year 8 (40 students): 7 hot, 21 cold, 12 packed. Year 9 (80 students): 23 hot, 24 cold, 33 packed. The expected frequencies are 10, 15, 15 for Year 8 and 20, 30, 30 for Year 9.</p>
-      <ol class="steps"><li>Year 8 and cold: {m:frac((21-15)^2, 15)=} <span class="blank" data-answers="2.4">___</span>.</li><li>The other five contributions are 0.9, 0.6, 0.45, 1.2 and 0.3.</li><li>So {m:X^2=} <span class="blank" data-answers="5.85">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(36, 15)=2.4}, and {m:X^2=2.4+0.9+0.6+0.45+1.2+0.3=5.85}.</p></details>
+      <p>121 students choose a lunch. Year 8 (41 students): 7 hot, 22 cold, 12 packed. Year 9 (80 students): 23 hot, 24 cold, 33 packed. The expected frequencies are 10.17, 15.59, 15.25 for Year 8 and 19.83, 30.41, 29.75 for Year 9.</p>
+      <ol class="steps"><li>Year 8 and cold: {m:frac((22-15.59)^2, 15.59)=} <span class="blank" data-answers="2.64">___</span> to 3 significant figures.</li><li>The other five contributions are 0.99, 0.69, 0.51, 1.35 and 0.35.</li><li>So {m:X^2=} <span class="blank" data-answers="6.53">___</span> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(6.41^2, 15.59)=2.6355}, which is 2.64, and {m:X^2=2.64+0.99+0.69+0.51+1.35+0.35=6.53}.</p></details>
     </div>
   </div>
 </section>
@@ -273,12 +273,12 @@
     <div class="worked">
       <h3>Worked example: the critical value for the travel table</h3>
       <p>Find the 5% critical value for the travel table, and compare {m:X^2=5.52} with it.</p>
-      <ol class="steps"><li>The table has 2 rows and 3 columns, so {m:nu=(2-1)(3-1)=2}.</li><li>In the table of the chi-squared distribution, the row {m:nu=2} and the column {m:p=0.05} give 5.991.</li><li>5.52 is less than 5.991, so the gap is not big enough to be significant at the 5% level.</li></ol>
+      <ol class="steps"><li>The table has 2 rows and 3 columns, so {m:nu=(2-1)(3-1)=2}.</li><li>In the table of the chi-squared distribution, the row {m:nu=2} and the 5% column give 5.991.</li><li>5.52 is less than 5.991, so the gap is not big enough to be significant at the 5% level.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>A survey sorts people into 3 age groups and 4 favourite types of holiday.</p>
-      <ol class="steps"><li>{m:nu=(3-1)(4-1)=} <span class="blank" data-answers="6">___</span>.</li><li>Read that row of the table, in the column {m:p=0.05}, for the 5% critical value.</li></ol>
+      <ol class="steps"><li>{m:nu=(3-1)(4-1)=} <span class="blank" data-answers="6">___</span>.</li><li>Read that row of the table, in the 5% column, for the 5% critical value.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:nu=2*3=6}, and the 5% critical value is 12.59.</p></details>
     </div>
   </div>
@@ -308,11 +308,11 @@
       <p class="qtext">A test of association has 3 degrees of freedom. Use the table of the chi-squared distribution: what is the critical value at the 5% level?</p>
       <ul class="options">
         <li data-correct>7.815</li>
-        <li data-why="That is in the column p = 0.025, for a 2.5% level. A 5% test uses the column p = 0.05.">9.348</li>
-        <li data-why="That is in the column p = 0.95: the value that chi-squared is below with probability 0.05. The test uses the upper tail.">0.3518</li>
+        <li data-why="That is in the 2.5% column, for a 2.5% level. A 5% test uses the 5% column.">9.348</li>
+        <li data-why="That is in the 95% column: the value that chi-squared is below with probability 0.05. The test uses the upper tail.">0.3518</li>
       </ul>
       <ol class="ladder"><li>Find the row for 3 degrees of freedom.</li><li>Which column is a 5% upper tail?</li></ol>
-      <div class="solution"><p>Row {m:nu=3}, column {m:p=0.05}: the critical value is 7.815.</p></div>
+      <div class="solution"><p>Row {m:nu=3}, the 5% column: the critical value is 7.815.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why does a chi-squared test for association use only the upper tail?</p>
@@ -396,9 +396,9 @@
       <ul class="options">
         <li data-correct>Reject {m:H_0}: with 4 degrees of freedom the critical value is 9.488, and 15.3 is bigger</li>
         <li data-why="A 5 by 2 table has (5 &minus; 1)(2 &minus; 1) = 4 degrees of freedom, not 10.">Do not reject {m:H_0}: with 10 degrees of freedom the critical value is 18.31</li>
-        <li data-why="The test uses the upper tail, column p = 0.05. 15.3 is bigger than the critical value, so it is significant.">Do not reject {m:H_0}: 15.3 is bigger than the critical value</li>
+        <li data-why="The test uses the upper tail, the 5% column. 15.3 is bigger than the critical value, so it is significant.">Do not reject {m:H_0}: 15.3 is bigger than the critical value</li>
       </ul>
-      <ol class="ladder"><li>Find {m:nu} first.</li><li>Read the column {m:p=0.05}.</li></ol>
+      <ol class="ladder"><li>Find {m:nu} first.</li><li>Read the 5% column.</li></ol>
       <div class="solution"><p>{m:nu=(5-1)(2-1)=4}, and the 5% critical value is 9.488. 15.3 is bigger, so reject {m:H_0}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -408,7 +408,7 @@
         <li data-why="The critical value with 2 degrees of freedom is 5.991, and 3.1 is less than that, so the result is not significant.">Reject {m:H_0}. There is evidence of an association between shoe size band and favourite subject</li>
         <li data-why="A test never shows that H0 is true. It can only fail to find evidence against it.">Accept {m:H_0}. Shoe size band and favourite subject are independent</li>
       </ul>
-      <ol class="ladder"><li>{m:nu=(2-1)(3-1)}.</li><li>Compare 3.1 with the critical value, and word the conclusion as evidence.</li></ol>
+      <ol class="ladder"><li>How many degrees of freedom does a 2 by 3 table have?</li><li>Compare 3.1 with the critical value, and word the conclusion as evidence.</li></ol>
       <div class="solution"><p>{m:nu=2} and the 5% critical value is 5.991. 3.1 is less, so do not reject {m:H_0}: there is not enough evidence of an association.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -462,7 +462,7 @@
     <div class="worked">
       <h3>Worked example: combining two columns</h3>
       <p>Test, at the 5% level, whether hours of sport are associated with year group.</p>
-      <ol class="steps"><li>The &ldquo;5 or more&rdquo; column has expected frequencies 3.37, 3.59 and 4.03, all below 5. Combine it with &ldquo;3 to 4&rdquo; to make &ldquo;3 or more&rdquo;: observed 11, 15 and 25, column total 51.</li><li>{m:H_0}: there is no association between year group and hours of sport. {m:H_1}: there is an association.</li><li>The new expected frequencies are 13.8, 16.56, 15.64 (Year 9), 14.7, 17.64, 16.66 (Year 10) and 16.5, 19.8, 18.7 (Year 11), all at least 5.</li><li>The contributions add up to {m:X^2=10.201}, which is 10.2.</li><li>The table is now 3 by 3, so {m:nu=(3-1)(3-1)=4}, and the 5% critical value is 9.488.</li><li>10.2 is bigger than 9.488, so reject {m:H_0}.</li></ol>
+      <ol class="steps"><li>The &ldquo;5 or more&rdquo; column has expected frequencies 3.37, 3.59 and 4.03, all below 5. Combine it with &ldquo;3 to 4&rdquo; to make &ldquo;3 or more&rdquo;: observed 11, 15 and 25, column total 51.</li><li>{m:H_0}: there is no association between year group and hours of sport. {m:H_1}: there is an association.</li><li>The new expected frequencies are 13.8, 16.56, 15.64 (Year 9), 14.7, 17.64, 16.66 (Year 10) and 16.5, 19.8, 18.7 (Year 11), all at least 5.</li><li>The contributions are 2.786, 0.147, 1.377 (Year 9), 0.115, 0.007, 0.165 (Year 10) and 3.409, 0.073, 2.122 (Year 11). They add up to {m:X^2=10.201}, which is 10.2.</li><li>The table is now 3 by 3, so {m:nu=(3-1)(3-1)=4}, and the 5% critical value is 9.488.</li><li>10.2 is bigger than 9.488, so reject {m:H_0}.</li></ol>
       <p>There is evidence at the 5% level to suggest that the hours of sport are associated with year group. (Working from the table before combining would have used 6 degrees of freedom and a test that does not hold: the decision can change.)</p>
     </div>
     <div class="worked faded">
@@ -530,7 +530,7 @@
   <div class="wrap narrow">
     <h2>6. The 2 by 2 table and Yates&rsquo; correction [AQA, OCR A]</h2>
     <p>This lesson is for AQA (A-level, not AS) and OCR A. Edexcel does not mention Yates&rsquo; correction and OCR MEI does not expect it, so students of those boards can skip it.</p>
-    <p><b>An example first.</b> Counts jump in whole numbers, so {m:X^2} can only take certain values, but the {m:chi^2} curve is smooth. With only 1 degree of freedom, reading the tail off the smooth curve makes a test reject {m:H_0} too often. {term:yates-correction|Yates&rsquo; correction} makes up for this by taking 0.5 off the size of every gap before squaring. It is cautious: it can take off a little more than it needs to.</p>
+    <p><b>An example first.</b> In the worked example below, 34 of the 50 students who used flashcards passed, where 27.5 were expected: a gap of 6.5. Counts jump in whole numbers, so {m:X^2} can only take certain values, but the {m:chi^2} curve is smooth. With only 1 degree of freedom, reading the tail off the smooth curve makes a test reject {m:H_0} too often. {term:yates-correction|Yates&rsquo; correction} makes up for this by taking 0.5 off the size of every gap before squaring, so that gap of 6.5 becomes 6. It is cautious: it can take off a little more than it needs to.</p>
     <div class="key">
       <p><b>Key idea:</b> for a 2 by 2 table, use</p>
       <p><math display="block" alttext="X squared = the sum of (the size of O - E, minus 0.5) squared over E"><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mo>&Sigma;</mo><mfrac><msup><mrow><mo>(</mo><mo>|</mo><mi>O</mi><mo>&minus;</mo><mi>E</mi><mo>|</mo><mo>&minus;</mo><mn>0.5</mn><mo>)</mo></mrow><mn>2</mn></msup><mi>E</mi></mfrac></math></p>
@@ -612,7 +612,7 @@
   <div class="wrap narrow">
     <h2>7. Where the association comes from</h2>
     <p>AQA asks you to say which cells drive the result, and OCR MEI asks you to read the contributions. For other boards, check your own board&rsquo;s specification.</p>
-    <p><b>An example first.</b> Rejecting {m:H_0} says there is an association, not what it is. The contributions tell you: a big one marks a cell where the data are far from &ldquo;no association&rdquo;, and comparing {m:O} with {m:E} in that cell says which way.</p>
+    <p><b>An example first.</b> In lesson 4, the test on the grades table rejected {m:H_0}, with {m:X^2=15.7}. In the cell for mixed teaching and a pass, 31 students passed where 21.18 were expected, and that one cell gives 4.557 of the 15.7. Rejecting {m:H_0} says there is an association, not what it is. The contributions tell you: a big one marks a cell where the data are far from &ldquo;no association&rdquo;, and comparing {m:O} with {m:E} in that cell says which way.</p>
     <div class="key">
       <p><b>Key idea:</b> to describe an association,</p>
       <ul class="tick">
@@ -627,6 +627,7 @@
       <ol class="steps"><li>Mixed and pass: {m:O=31}, {m:E=21.18}. More passes than expected.</li><li>Lectures and distinction: {m:O=22}, {m:E=14.71}. More distinctions than expected.</li><li>Mixed and distinction: {m:O=10}, {m:E=17.65}. Fewer distinctions than expected.</li></ol>
       <p>These three cells give 11.5 of the 15.7. The students taught by lectures got more distinctions than no association predicts, and those taught by the mix got fewer distinctions and more passes.</p>
     </div>
+    <figure class="figure-lg">{fig:chi-squared-contingency-contributions}<figcaption>The nine contributions to {m:X^2} for the grades table of lesson 4. The longest bars mark the cells that drive the association.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>125 people choose a favourite exercise. Under 40 (60): 30 gym, 12 running, 18 swimming. 40 and over (65): 15, 28, 22. The expected frequencies are 21.6, 19.2, 19.2 (under 40) and 23.4, 20.8, 20.8 (40 and over).</p>
@@ -721,7 +722,7 @@
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">A test of association on a table with 3 rows has 10 degrees of freedom. How many columns has the table? Type the number only.</p>
-      <ol class="ladder"><li>{m:nu=("rows"-1)("columns"-1)}.</li><li>Divide 10 by {m:3-1}, then add 1.</li></ol>
+      <ol class="ladder"><li>{m:nu=("rows"-1)("columns"-1)}.</li><li>Put in the number of rows: what must {m:"columns"-1} be?</li></ol>
       <ul class="wrong">
         <li data-if="5">That is the number of columns minus 1. Add the 1 back.</li>
       </ul>
@@ -785,14 +786,14 @@
       <div class="solution"><p>The contribution is {m:frac((O-E)^2, E)=frac(36, 18)=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> my test is at the 5% level, so I used the column {m:p=0.025}, to put half the level in each tail. What went wrong?</p>
+      <p class="qtext"><b>Eve says:</b> my test is at the 5% level, so I used the 2.5% column, to put half the level in each tail. What went wrong?</p>
       <ul class="options">
-        <li data-correct>A test for association uses only the upper tail, so the whole 5% goes there: use the column {m:p=0.05}</li>
+        <li data-correct>A test for association uses only the upper tail, so the whole 5% goes there: use the 5% column</li>
         <li data-why="The test does use the table. The slip is splitting the level between two tails.">She should have used a p-value instead of the table</li>
-        <li data-why="The column p = 0.95 gives a lower point. The test uses the upper tail, column p = 0.05.">She should have used the column {m:p=0.95}</li>
+        <li data-why="The 95% column gives a lower point. The test uses the upper tail, the 5% column.">She should have used the 95% column</li>
       </ul>
       <ol class="ladder"><li>Is a small {m:X^2} evidence of association?</li><li>So how many tails does the test have?</li></ol>
-      <div class="solution"><p>Only a big {m:X^2} is evidence, so the test is one-tailed: read the column {m:p=0.05}.</p></div>
+      <div class="solution"><p>Only a big {m:X^2} is evidence, so the test is one-tailed: read the 5% column.</p></div>
     </div>
   </div>
 </section>
@@ -822,7 +823,7 @@
         <li data-why="3.9 is less than the 10% critical value, 4.605, so the result is not significant.">Reject {m:H_0}: 3.9 is bigger than the critical value</li>
         <li data-why="A 2 by 3 table has (2 &minus; 1)(3 &minus; 1) = 2 degrees of freedom, not 6.">Use 6 degrees of freedom: the critical value is 10.64</li>
       </ul>
-      <ol class="ladder"><li>Find {m:nu} first.</li><li>A 10% test uses the column {m:p=0.1}.</li></ol>
+      <ol class="ladder"><li>Find {m:nu} first.</li><li>A 10% test uses the 10% column.</li></ol>
       <div class="solution"><p>{m:nu=2}, and the 10% critical value is 4.605. 3.9 is less, so do not reject {m:H_0}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
@@ -918,7 +919,7 @@
       <p class="qtext"><b>(c)</b> [2 marks] Test, at the 5% level, whether visits are associated with belonging to a reading club. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Count {m:nu} after combining.</li><li>Compare with the 5% critical value, and conclude in context.</li></ol>
       <div class="solution">
-        <p>{m:nu=(2-1)(3-1)=2}, and the 5% critical value is 5.991. 11.2 is bigger, so reject {m:H_0}: there is evidence at the 5% level to suggest that the number of visits is associated with belonging to a reading club.</p>
+        <p>{m:H_0}: there is no association between the number of visits and belonging to a reading club; {m:H_1}: there is an association. {m:nu=(2-1)(3-1)=2}, and the 5% critical value is 5.991. 11.2 is bigger, so reject {m:H_0}: there is evidence at the 5% level to suggest that the number of visits is associated with belonging to a reading club.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:nu=2} and the critical value 5.991</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context</li></ul>
       </div>
     </div>
@@ -937,7 +938,7 @@
     </div>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Test, at the 1% level, whether getting grade 7 or above is associated with practising with past papers. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>How many degrees of freedom does a 2 by 2 table have?</li><li>Read the column {m:p=0.01}.</li></ol>
+      <ol class="ladder"><li>How many degrees of freedom does a 2 by 2 table have?</li><li>Read the 1% column.</li></ol>
       <div class="solution">
         <p>{m:nu=1}, and the 1% critical value is 6.635. 8.25 is bigger, so reject {m:H_0}: there is evidence at the 1% level to suggest that getting grade 7 or above is associated with practising with past papers.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:nu=1} and the critical value 6.635</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>

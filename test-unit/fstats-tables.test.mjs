@@ -11,7 +11,7 @@ import { chiSquaredUpper, tUpper, spearmanCritical, signedRankCritical, rankSumC
 
 const PINNED = {
   'table-normal-points': '6d41556ecb815372',
-  'table-chi-squared': 'c00084cac3524fc5',
+  'table-chi-squared': '12c80dc4748da2a6',
   'table-t': 'f8e9c607949c28c9',
   'table-f': '2829f42cacdd1b70',
   'table-pmcc': '7f6d1dddf08249df',
@@ -60,6 +60,16 @@ test('the cells are the library\'s values, rounded as the spec says', () => {
   assert.deepEqual(cellsOfRow(signed, '12'), [0.05, 0.025, 0.01, 0.005].map((p) => String(signedRankCritical(p, 12))));
   const rankSum = renderCriticalValueTable(TABLES.find((s) => s.token === 'table-wilcoxon-rank-sum'));
   assert.deepEqual(cellsOfRow(rankSum, 'm = 5, n = 7'), [0.05, 0.025, 0.01].map((p) => String(rankSumCritical(p, 5, 7))));
+});
+
+test('the chi-squared columns are headed as percentages, so they never read like a binomial or geometric p', () => {
+  const chi = renderCriticalValueTable(TABLES.find((t) => t.token === 'table-chi-squared'));
+  const heads = [.../<thead><tr>(.*?)<\/tr><\/thead>/.exec(chi)[1].matchAll(/<th scope="col">([^<]*)<\/th>/g)].map((m) => m[1]);
+  assert.deepEqual(heads, ['&nu;', '99.5%', '99%', '97.5%', '95%', '90%', '10%', '5%', '2.5%', '1%', '0.5%']);
+  assert.doesNotMatch(chi, /p = 0\./);
+  assert.match(chi, /the value that &chi;<sup>2<\/sup> with &nu; degrees of freedom is above with that probability/);
+  // the t table keeps its own heads
+  assert.match(renderCriticalValueTable(TABLES.find((t) => t.token === 'table-t')), /<th scope="col">p = 0\.05<\/th>/);
 });
 
 test('the tables page shows every table, each once', () => {

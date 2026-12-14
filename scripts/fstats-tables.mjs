@@ -54,7 +54,7 @@ export function renderCriticalValueTable(spec) {
       const format = spec.significantFigures ? significant(spec.significantFigures) : fixed(spec.decimals);
       return `${region(spec.label, table({
         caption: spec.caption,
-        headCells: ['<th scope="col">&nu;</th>', ...spec.tails.map((p) => `<th scope="col">p = ${p}</th>`)],
+        headCells: ['<th scope="col">&nu;</th>', ...spec.tails.map((p) => `<th scope="col">${spec.percentHeads ? asPercent(p) : `p = ${p}`}</th>`)],
         rows: spec.rows.map((nu) => ({ header: String(nu), cells: spec.tails.map((p) => format(value(p, nu))) })),
       }))}\n${rule(spec)}`;
     }

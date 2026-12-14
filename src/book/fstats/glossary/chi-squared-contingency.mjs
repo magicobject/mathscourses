@@ -39,7 +39,7 @@ export const GLOSSARY_ENTRIES = [
     term: 'Chi-squared statistic',
     strand: 'fs-testing',
     def: 'The test statistic X\u00b2 = \u03a3 (O \u2212 E)\u00b2/E, added over every cell. It is 0 when the data match the expected frequencies exactly, and large when they are far from them.',
-    example: 'A cell with O = 30 and E = 24 contributes (30 \u2212 24)\u00b2/24 = 1.5.',
+    example: 'A cell with O = 17 and E = 25 contributes (17 \u2212 25)\u00b2/25 = 64/25 = 2.56.',
     watch: 'Divide by E, not O, and square each gap before adding.',
     see: ['degrees-of-freedom'],
   },
@@ -56,7 +56,7 @@ export const GLOSSARY_ENTRIES = [
     term: 'Yates\u2019 correction',
     strand: 'fs-testing',
     def: 'For a 2 by 2 table, the size of each gap |O \u2212 E| is reduced by 0.5 before it is squared. X\u00b2 can only take certain values but the chi-squared curve is smooth, and with 1 degree of freedom that makes a test reject too often without the correction. AQA (A-level) and OCR A use it; Edexcel and OCR MEI do not ask for it.',
-    example: 'With O = 30 and E = 24.5, the corrected contribution is (5.5 \u2212 0.5)\u00b2/24.5 = 1.02.',
+    example: 'With O = 18 and E = 12.5, |O \u2212 E| = 5.5, so the corrected contribution is (5.5 \u2212 0.5)\u00b2/12.5 = 25/12.5 = 2.',
     see: ['chi-squared-statistic'],
   },
 ];

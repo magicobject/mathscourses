@@ -71,6 +71,7 @@ test.describe('the goodness of fit page is well formed', () => {
     await region.focus();
     await expect(region).toBeFocused();
     await expect(region.locator('tbody tr').filter({ has: page.locator('th', { hasText: /^3$/ }) })).toContainText('7.815');
+    await expect(region.locator('thead th').nth(7)).toHaveText('5%');
   });
 
   test('its figures are drawn: the 5% tail hatched at the table\u2019s critical value, and the observed and expected bars', async ({ page }) => {

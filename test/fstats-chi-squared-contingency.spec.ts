@@ -52,7 +52,7 @@ test.describe('the chi-squared association page marks answers as it promises', (
   test('a multiple-choice question that reads the table explains a wrong column, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'A test of association has 3 degrees of freedom' });
     await q.getByRole('button', { name: '9.348' }).click();
-    await expect(q.locator('.q-feedback.oops')).toContainText('p = 0.025');
+    await expect(q.locator('.q-feedback.oops')).toContainText('2.5% column');
     await q.getByRole('button', { name: '7.815' }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
@@ -71,6 +71,7 @@ test.describe('the chi-squared association page is well formed', () => {
     await region.focus();
     await expect(region).toBeFocused();
     await expect(region.locator('tbody tr').filter({ has: page.locator('th', { hasText: /^4$/ }) })).toContainText('9.488');
+    await expect(region.locator('thead th')).toContainText(['\u03bd', '99.5%', '99%', '97.5%', '95%', '90%', '10%', '5%', '2.5%', '1%', '0.5%']);
   });
 
   test('its two density figures are drawn, with the 5% tail hatched at the table\u2019s critical value', async ({ page }) => {
@@ -78,6 +79,16 @@ test.describe('the chi-squared association page is well formed', () => {
     await expect(page.locator('svg.graph-svg[data-figure="densityCurve"]')).toHaveCount(2);
     await expect(page.locator('svg.graph-svg [data-mark="9.488"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg .shaded-region[data-from="9.488"]')).toHaveCount(1);
+  });
+
+  test('lesson 7 draws the nine contributions of the grades table as bars, after its worked example', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    const bars = page.locator('svg.graph-svg[data-figure="horizontalBars"]');
+    await expect(bars).toHaveCount(1);
+    await expect(bars.locator('rect.stat-bar[data-value]')).toHaveCount(9);
+    await expect(bars).toHaveAccessibleName(/^The nine contributions to X squared for the grades table, one bar for each cell/);
+    const lesson7 = page.locator('section', { has: page.locator('h2', { hasText: '7. Where the association comes from' }) });
+    await expect(lesson7.locator('svg[data-figure="horizontalBars"]')).toHaveCount(1);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark, with the table open', async ({ page }) => {

@@ -7,6 +7,7 @@
 //   densityCurve({ fn, domain, shade, marks, second, third, legend })  a curve from its function, hatched areas,
 //                                                   marked values; a second curve dashed and a third dotted
 //   comparisonBars({ categories, observed, expected })  observed bars solid beside expected bars hatched
+//   horizontalBars({ categories, values })          one solid horizontal bar per named category (long names fit)
 import { distributionBars, normalCurve, scatter, histogram } from '../stats/figure-lib.mjs';
 import { plane, label } from '../alevel/figure-lib.mjs';
 
@@ -192,4 +193,36 @@ export function comparisonBars({ categories, observed, expected, xlabel, ylabel 
   p.raw(`<rect class="stat-bar" data-key="observed" x="${fmt(436)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(470)}" y="${fmt(32)}" text-anchor="start">Observed</text>`);
   p.raw(`<rect class="bar-hatch" fill="url(#hatch)" data-key="expected" x="${fmt(570)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(604)}" y="${fmt(32)}" text-anchor="start">Expected</text>`);
   return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="comparisonBars" data-categories="${categories.length}"`);
+}
+
+/** One solid horizontal bar per named category, longest value furthest right, so the biggest of several values (such
+ * as the contributions to a chi-squared statistic) can be seen at once. The names sit to the left of the bars, so they
+ * can be long. Each bar carries data-category and data-value. */
+export function horizontalBars({ categories, values, xlabel, xStep, id, title, desc }) {
+  requireMeta('horizontalBars', { id, title, desc });
+  if (!Array.isArray(categories) || categories.length < 2 || categories.length > 12) throw new Error('horizontalBars: give 2 to 12 categories');
+  if (!Array.isArray(values) || values.length !== categories.length) throw new Error('horizontalBars: give one value for each category');
+  for (const value of values) if (!Number.isFinite(value) || value < 0) throw new Error(`horizontalBars: ${value} is not a value of 0 or more`);
+  if (!xlabel) throw new Error('horizontalBars: the x-axis needs a name');
+  const highest = Math.max(...values);
+  if (!(highest > 0)) throw new Error('horizontalBars: every value is 0');
+  const step = xStep ?? niceStep(highest, 5);
+  const right = Math.ceil((highest * 1.05) / step) * step;
+  const rowHeight = 44;
+  const p = plane({ xmin: 0, xmax: right, ymin: 0, ymax: categories.length, width: 720, height: 40 + categories.length * rowHeight + 100, left: 300, right: 40, top: 40, bottom: 100, grid: false, axes: false, ticks: false });
+  const [left, bottom] = [p.X(0), p.Y(0)];
+  p.raw(`<line class="axis" x1="${fmt(left)}" y1="${fmt(bottom)}" x2="${fmt(p.X(right))}" y2="${fmt(bottom)}"/>`);
+  p.raw(`<line class="axis" x1="${fmt(left)}" y1="${fmt(bottom)}" x2="${fmt(left)}" y2="${fmt(p.Y(categories.length))}"/>`);
+  for (const x of stepsOf(0, right, step)) {
+    p.raw(`<line class="tick" x1="${fmt(p.X(x))}" y1="${fmt(bottom)}" x2="${fmt(p.X(x))}" y2="${fmt(bottom + 8)}"/>`);
+    p.raw(`<text class="svg-t small" data-tick-x="${num(x)}" x="${fmt(p.X(x))}" y="${fmt(bottom + 32)}" text-anchor="middle">${label(num(x))}</text>`);
+  }
+  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((left + p.X(right)) / 2)}" y="${fmt(bottom + 72)}" text-anchor="middle">${label(xlabel)}</text>`);
+  const barHeight = rowHeight * 0.6;
+  categories.forEach((name, i) => {
+    const centre = p.Y(categories.length - i - 0.5); // the first category at the top
+    p.raw(`<rect class="stat-bar" data-category="${i + 1}" data-value="${num(values[i])}" x="${fmt(left)}" y="${fmt(centre - barHeight / 2)}" width="${fmt(p.X(values[i]) - left)}" height="${fmt(barHeight)}"/>`);
+    p.raw(`<text class="svg-t small" data-label="${i + 1}" x="${fmt(left - 12)}" y="${fmt(centre + 7)}" text-anchor="end">${label(String(name))}</text>`);
+  });
+  return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="horizontalBars" data-categories="${categories.length}"`);
 }

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fstats from '../src/book/fstats/figure-lib.mjs';
 import * as stats from '../src/book/stats/figure-lib.mjs';
-import { eventLine, barsWithMean, trialStrip, densityCurve, comparisonBars } from '../src/book/fstats/figure-lib.mjs';
+import { eventLine, barsWithMean, trialStrip, densityCurve, comparisonBars, horizontalBars } from '../src/book/fstats/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fstats-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -110,12 +110,40 @@ test('comparison bars put an observed bar beside a hatched expected bar for ever
   assert.throws(() => comparisonBars({ categories: ['a', 'b'], observed: [1, 2], expected: [1, 2], xlabel: 'x', id: 'c', title: 't', desc: ' ' }), /desc/);
 });
 
+test('horizontal bars draw one bar per category, its length the value on the axis, with the name to its left', () => {
+  const svg = SAMPLES.horizontalBars();
+  assert.match(svg, /data-figure="horizontalBars" data-categories="3"/);
+  assert.deepEqual(numbers(svg, 'data-value'), [3.6, 0.4, 1.25]);
+  assert.deepEqual(numbers(svg, 'data-tick-x'), [0, 1, 2, 3, 4]);
+  // each bar ends where its value sits on the axis, read back from two ticks
+  const tickX = (value) => Number(new RegExp(`data-tick-x="${value}" x="([\\d.]+)"`).exec(svg)[1]);
+  const perUnit = tickX(4) - tickX(3);
+  for (const [i, value] of [3.6, 0.4, 1.25].entries()) {
+    const bar = new RegExp(`data-category="${i + 1}" data-value="[\\d.]+" x="([\\d.]+)" y="([\\d.]+)" width="([\\d.]+)"`).exec(svg).slice(1).map(Number);
+    assert.equal(bar[0], tickX(0), 'every bar starts at 0');
+    assert.ok(Math.abs(bar[2] - value * perUnit) < 0.02, `bar ${i + 1} is ${value} long`);
+  }
+  // the first category is at the top, and each name is to the left of the bars
+  const tops = [1, 2, 3].map((i) => Number(new RegExp(`data-category="${i}"[^>]* y="([\\d.]+)"`).exec(svg)[1]));
+  assert.deepEqual([...tops].sort((a, b) => a - b), tops);
+  assert.match(svg, /data-label="1" x="[\d.]+"[^>]*text-anchor="end">Lectures, distinction</);
+  assert.ok(Number(/data-label="1" x="([\d.]+)"/.exec(svg)[1]) < tickX(0));
+  assert.match(svg, /data-axis="x"[^>]*>Contribution</);
+  assert.throws(() => horizontalBars({ categories: ['a'], values: [1], xlabel: 'x', ...meta('h') }), /2 to 12/);
+  assert.throws(() => horizontalBars({ categories: ['a', 'b'], values: [1], xlabel: 'x', ...meta('h') }), /one value/);
+  assert.throws(() => horizontalBars({ categories: ['a', 'b'], values: [1, -1], xlabel: 'x', ...meta('h') }), /0 or more/);
+  assert.throws(() => horizontalBars({ categories: ['a', 'b'], values: [0, 0], xlabel: 'x', ...meta('h') }), /every value is 0/);
+  assert.throws(() => horizontalBars({ categories: ['a', 'b'], values: [1, 2], ...meta('h') }), /x-axis/);
+  assert.throws(() => horizontalBars({ categories: ['a', 'b'], values: [1, 2], xlabel: 'x', id: 'h', title: 't', desc: ' ' }), /desc/);
+});
+
 const PINNED = {
   eventLine: '1cfd7bf430aae96e',
   barsWithMean: '72c4fa369f441ab1',
   trialStrip: '5e0337bdfc97164d',
   densityCurve: 'd20be44d6f10617b',
   comparisonBars: '3d7d114908fdbbd3',
+  horizontalBars: 'fab027d0c8a8bf54',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {
