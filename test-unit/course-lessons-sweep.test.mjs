@@ -100,11 +100,6 @@ const isKnown = (known, file, text) => known.some((entry) => entry.file === file
 const KNOWN_TYPE_IT_LIKE_SAMPLES_THAT_ARE_THE_ANSWER = [
   { file: 'a-level/vectors-2d.html', questionStartsWith: '1/2(a+b)' },
   { file: 'a-level/vectors-2d.html', questionStartsWith: 'a+1/2c' },
-  { file: 'further-pure/argand-modulus-argument.html', questionStartsWith: '5' },
-  { file: 'further-pure/complex-loci.html', questionStartsWith: '3-2i' },
-  { file: 'further-pure/de-moivre.html', questionStartsWith: '1/2+sqrt(3)i/2' },
-  { file: 'further-pure/further-loci-transformations.html', questionStartsWith: '3sqrt(2)' },
-  { file: 'further-pure/t-formulae.html', questionStartsWith: '3pi/4' },
 ];
 
 /** The "Type it like ..." sample in a question's text, if it has one. */

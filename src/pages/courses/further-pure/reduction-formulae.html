@@ -94,7 +94,7 @@
     <h2>1. Powers of x times e to the x</h2>
     <p>Take {m:I_n=int(0, 1) x^n e^x dx}. Integrating by parts with {m:u=x^n} lowers the power of {m:x} by one, because {m:frac(d, dx) x^n=n x^(n-1)}, and the other factor {m:e^x} does not change when it is integrated. So each round of parts turns {m:I_n} into a multiple of {m:I_(n-1)} plus a number. Do it once for general {m:n} and you have a formula that does every round for you.</p>
     <div class="key">
-      <p><b>Key idea:</b> a <b>reduction formula</b> expresses {m:I_n} in terms of {m:I_(n-1)} (or {m:I_(n-2)}). To use one: (1) find the base case, here {m:I_0}, by integrating directly; (2) put {m:n=1}, then {m:n=2}, and so on, each time using the value you have just found; (3) stop at the {m:n} you want. The formula holds for {m:n>=1}: it says nothing about {m:I_0}, which has no {m:I_(-1)} to come from.</p>
+      <p><b>Key idea:</b> a <b>reduction formula</b> expresses {m:I_n} in terms of {m:I_(n-1)} (or {m:I_(n-2)}). To use one: (1) find the base case, here {m:I_0}, by integrating directly; (2) put {m:n=1}, then {m:n=2}, and so on, each time using the value you found in the step before; (3) stop at the {m:n} you want. The formula holds for {m:n>=1}: it says nothing about {m:I_0}, which has no {m:I_(-1)} to come from.</p>
     </div>
     <div class="worked">
       <h3>Worked example: deriving the formula</h3>
@@ -532,7 +532,7 @@
     <h2>4. Powers of tan x</h2>
     <p>For {m:T_n=int(0, pi/4) tan^n x dx} integration by parts is not needed. The identity {m:tan^2 x=sec^2 x-1} splits {m:tan^n x} into {m:tan^(n-2) x sec^2 x}, which integrates by the reverse chain rule because {m:sec^2 x} is the derivative of {m:tan x}, and a lower power {m:tan^(n-2) x}. Again the index goes down by 2, so there are two base cases, {m:T_0} and {m:T_1}.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:T_n+T_(n-2)=frac(1, n-1)} for {m:n>=2}, which is {m:T_n=frac(1, n-1)-T_(n-2)}. The base cases are {m:T_0=frac(pi, 4)} and {m:T_1=frac(1, 2)ln 2}. The upper limit {m:pi/4} has {m:tan(pi/4)=1}, so the boundary term is just {m:frac(1, n-1)}. For other limits it is {m:frac(tan^(n-1) h, n-1)}, where {m:h} is the upper limit. For an indefinite integral, {m:int() tan^n x dx=frac(tan^(n-1) x, n-1)-int() tan^(n-2) x dx}.</p>
+      <p><b>Key idea:</b> {m:T_n+T_(n-2)=frac(1, n-1)} for {m:n>=2}, which is {m:T_n=frac(1, n-1)-T_(n-2)}. The base cases are {m:T_0=frac(pi, 4)} and {m:T_1=frac(1, 2)ln 2}. The upper limit {m:pi/4} has {m:tan(pi/4)=1}, so the boundary term is {m:frac(1, n-1)}. For other limits it is {m:frac(tan^(n-1) h, n-1)}, where {m:h} is the upper limit. For an indefinite integral, {m:int() tan^n x dx=frac(tan^(n-1) x, n-1)-int() tan^(n-2) x dx}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: deriving the formula</h3>
@@ -706,7 +706,7 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from the values and the formula back to the integral</h2>
-    <p>So far you started with an integral and built the formula. You can also start with the formula and a value, and work backwards: find the earlier value, or the missing number in the integral, or which integral it is. Rearranging a reduction formula to give {m:I_(n-1)} in terms of {m:I_n} is just algebra, and it is a good check on a formula you have derived.</p>
+    <p>So far you started with an integral and built the formula. You can also start with the formula and a value, and work backwards: find the earlier value, or the missing number in the integral, or which integral it is. Rearranging a reduction formula to give {m:I_(n-1)} in terms of {m:I_n} needs only algebra, and it is a good check on a formula you have derived.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From the integral to the values: parts on {m:int(0, 1) x^n e^x dx} gives {m:I_n=e-n I_(n-1)}, and {m:I_0=e-1} then gives {m:I_1=1}, {m:I_2=e-2}, {m:I_3=6-2e}.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From a value to the earlier one: {m:I_(n-1)=frac(e-I_n, n)}. Put {m:n=3} and {m:I_3=6-2e}: {m:I_2=frac(e-6+2e, 3)=e-2}, the value you found going forwards.</p></div>
