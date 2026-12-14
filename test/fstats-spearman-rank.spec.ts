@@ -15,6 +15,9 @@ const TABLE_SUMMARY = 'The table of critical values of Spearman\u2019s rank corr
 const DENOMINATOR = '.q[data-answers="0.2"]';
 const NINE_ITEMS = '.q[data-answers="0.567"]';
 const TIED = '.q[data-answers="0.718"]';
+// a pair of tied values in the lesson 3 check and in the Edexcel exam question
+const TIE_OF_THIRTY = '.q[data-answers="6.5"]';
+const SHARED_PAIR = '.q[data-answers="5.5"]';
 
 async function answer(page: Page, selector: string, typedAnswer: string) {
   const q = page.locator(selector);
@@ -48,6 +51,13 @@ test.describe('the Spearman page marks answers as it promises', () => {
     const q = await answer(page, TIED, '0.725');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('short formula');
+  });
+
+  test('a shared rank is marked right, and the first of the places gets its own message', async ({ page }) => {
+    await expect(await answer(page, SHARED_PAIR, '5.5')).toHaveClass(/q-correct/);
+    const q = await answer(page, TIE_OF_THIRTY, '6');
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).toContainText('first of their places');
   });
 
   test('a multiple-choice decision explains the wrong column, then marks the right one', async ({ page }) => {

@@ -5,7 +5,7 @@
       <span class="eyebrow">Correlation and regression &middot; Part 1</span>
       <h1>Spearman&rsquo;s rank correlation coefficient</h1>
       <p class="lead">Sometimes all you have is an order: two judges each put the same entries from best to worst. Sometimes the measurements rise together along a curve, or one far value swamps the rest. This page shows how to turn data into ranks, find Spearman&rsquo;s rank correlation coefficient {m:r_s} from them, deal with tied values, test for association with a table, and choose between {m:r_s} and the product moment coefficient {m:r}.</p>
-      <p class="where-use"><b>Where you will use this:</b> ranks are the start of the sign and Wilcoxon tests, which compare groups using only the order of the data.</p>
+      <p class="where-use"><b>Where you will use this:</b> ranks are also the start of the Wilcoxon tests [OCR A, MEI], which use only the order of the data.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -262,8 +262,8 @@
         </tbody>
       </table>
       </div>
-      <ol class="steps"><li>B and D both read 11 novels. They fill places 1 and 2, so each gets rank 1.5. The {m:x} ranks for A to F are 3, 1.5, 5, 1.5, 6, 4.</li><li>The {m:y} ranks are 4, 1, 6, 2, 5, 3.</li><li>Each list of ranks adds up to 21, and {m:frac(21^2, 6)=73.5}. The squares of the {m:x} ranks add up to 90.5, so {m:S_(xx)=90.5-73.5=17}. In the same way {m:S_(yy)=91-73.5=17.5} and {m:S_(xy)=88.5-73.5=15}.</li><li>{m:r_s=frac(15, sqrt(17*17.5))=0.869657}, which is 0.870.</li></ol>
-      <p>The short formula would give {m:1-frac(6*4.5, 210)=0.871429}: close, but not the same, because of the tie.</p>
+      <ol class="steps"><li>B and D both read 11 novels. They fill places 1 and 2, so each gets rank 1.5. The {m:x} ranks for A to F are 3, 1.5, 5, 1.5, 6, 4.</li><li>The {m:y} ranks are 4, 1, 6, 2, 5, 3.</li><li>Each list of ranks adds up to 21, and {m:frac(21^2, 6)=73.5}. For the {m:x} ranks, {m:3^2+1.5^2+5^2+1.5^2+6^2+4^2=90.5}, so {m:S_(xx)=90.5-73.5=17}. For the {m:y} ranks, {m:4^2+1^2+6^2+2^2+5^2+3^2=91}, so {m:S_(yy)=91-73.5=17.5}. For the products, {m:3*4+1.5*1+5*6+1.5*2+6*5+4*3=88.5}, so {m:S_(xy)=88.5-73.5=15}.</li><li>{m:r_s=frac(15, sqrt(17*17.5))=0.869657}, which is 0.870.</li></ol>
+      <p>The rank differences for A to F are {m:-1}, 0.5, {m:-1}, {m:-0.5}, 1, 1, and their squares add up to 4.5. The short formula would give {m:1-frac(6*4.5, 210)=0.871429}: close, but not the same, because of the tie.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -276,13 +276,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: tied ranks [Edexcel]</h2>
-    <div class="q" data-answers="1.5" data-mode="value">
-      <p class="qtext">The values 21, 17, 25, 17 and 30 are ranked from the smallest. What rank does each 17 get? Type the number only.</p>
-      <ol class="ladder"><li>Which places do the two 17s fill?</li><li>Find the mean of those places.</li></ol>
+    <div class="q" data-answers="6.5" data-mode="value">
+      <p class="qtext">The values 21, 30, 25, 17, 30, 19 and 23 are ranked from the smallest. What rank does each 30 get? Type the number only.</p>
+      <ol class="ladder"><li>Put the values in order. Which places do the two 30s fill?</li><li>Find the mean of those places.</li></ol>
       <ul class="wrong">
-        <li data-if="1">That gives both of them the first place. They share places 1 and 2, so each gets the mean.</li>
+        <li data-if="6">That gives both of them the first of their places. They share places 6 and 7, so each gets the mean.</li>
       </ul>
-      <div class="solution"><p>The two 17s fill places 1 and 2, so each gets {m:frac(1+2, 2)=1.5}.</p></div>
+      <div class="solution"><p>In order: 17, 19, 21, 23, 25, then the two 30s in places 6 and 7. Each gets {m:frac(6+7, 2)=6.5}.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">The values 4.1, 3.6, 4.4, 3.9, 4.4, 4.4 and 5.2 are ranked from the smallest. What rank does each 4.4 get? Type the number only.</p>
@@ -302,14 +302,14 @@
       <div class="solution"><p>Each list adds up to 15, and {m:frac(15^2, 5)=45}. {m:S_(xx)=54.5-45=9.5}, {m:S_(yy)=55-45=10} and {m:S_(xy)=52-45=7}. {m:r_s=frac(7, sqrt(95))=0.718185}, which is 0.718.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Why does this page never test data with tied ranks against the table of critical values?</p>
+      <p class="qtext">Six items have one tied pair, and {m:r_s=0.9}. A test for positive association at the 5% level would use the critical value 0.8286. Why should you not compare {m:r_s} with it?</p>
       <ul class="options">
-        <li data-correct>The table is worked out for rankings with no ties</li>
-        <li data-why="A coefficient can be found with ties, as lesson 3 shows; the table is the problem.">No coefficient can be found when there are ties</li>
-        <li data-why="Ties change the possible values of the coefficient, so they do matter.">Ties never change the coefficient</li>
+        <li data-correct>The critical values are worked out for rankings with no ties, so they do not fit these data</li>
+        <li data-why="0.9 is more than 0.8286, but the comparison itself is the problem: the table assumes no ties.">You should: 0.9 is more than 0.8286, so reject {m:H_0}</li>
+        <li data-why="A coefficient can be found with ties, as this lesson shows; the table is the problem.">No coefficient can be found when there are ties</li>
       </ul>
-      <ol class="ladder"><li>How was the table worked out?</li><li>Does it allow for equal values?</li></ol>
-      <div class="solution"><p>The critical values come from counting every order of the ranks 1 to {m:n}, with no ties. Data with ties do not fit that count.</p></div>
+      <ol class="ladder"><li>How was the table worked out?</li><li>Could those orders of the ranks include a tied pair?</li></ol>
+      <div class="solution"><p>The critical values come from counting every order of the ranks 1 to {m:n}, with no ties. A tied pair does not fit that count, so the table does not apply to these data.</p></div>
     </div>
   </div>
 </section>
@@ -327,7 +327,7 @@
         <li>{m:H_0}: there is no association between the two variables in the population. {m:H_1}: there is positive association, or negative association (one tail), or there is association (two tails), from the words of the question.</li>
         <li>Read the row for {m:n} and the column for the level. A two-tailed test at 5% uses the column headed 2.5% one tail (5% two tails).</li>
         <li>Reject {m:H_0} if {m:r_s} is at least the critical value (positive association) or at most minus it (negative). For two tails, reject if the size of {m:r_s}, ignoring its sign, is at least the critical value.</li>
-        <li>A dash in the table means no value is significant: with very few items, even a perfect match happens by chance too often.</li>
+        <li>A dash in the table means no value is significant at that level.</li>
         <li>Use this table, not the product moment one: the critical values are different. This test needs the items to be a random sample, but not a bivariate normal population. Some boards write the hypotheses with the Greek letter rho, standing for the population&rsquo;s coefficient; check your own board&rsquo;s specification.</li>
       </ul>
     </div>
@@ -345,9 +345,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>For 8 items with no tied ranks, <math alttext="sum of d squared"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></math> = 24. Test for positive association at the 5% level.</p>
-      <ol class="steps"><li>{m:n(n^2-1)=504}, so {m:r_s=1-frac(144, 504)=} <span class="blank" data-answers="0.714">___</span> to 3 significant figures.</li><li>Row 8, column 5% one tail: the critical value is 0.6429. So {m:r_s} <span class="blank" data-answers="is">___</span> in the critical region (type is or is not).</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:r_s=0.714286}, and 0.714 is more than 0.6429, so reject {m:H_0}: there is evidence at the 5% level to suggest positive association.</p></details>
+      <p>For 8 items with no tied ranks, <math alttext="sum of d squared"><mo>&Sigma;</mo><msup><mi>d</mi><mn>2</mn></msup></math> = 16. Test for positive association at the 5% level.</p>
+      <ol class="steps"><li>{m:n(n^2-1)=504}, so {m:r_s=1-frac(96, 504)=} <span class="blank" data-answers="0.81">___</span> to 3 significant figures.</li><li>Row 8, column 5% one tail: the critical value is 0.6429. So {m:r_s} <span class="blank" data-answers="is">___</span> in the critical region (type is or is not).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:r_s=0.809524}, and 0.810 is more than 0.6429, so reject {m:H_0}: there is evidence at the 5% level to suggest positive association.</p></details>
     </div>
   </div>
 </section>
@@ -495,8 +495,8 @@
     </div>
     <div class="worked">
       <h3>Worked example: the ranks that give &minus;1</h3>
-      <p>Which ranks of five items give {m:r_s=-1}?</p>
-      <ol class="steps"><li>The second ranking must be the first turned round: 1, 2, 3, 4, 5 against 5, 4, 3, 2, 1.</li><li>The differences are {m:-4}, {m:-2}, 0, 2, 4 and their squares add up to 40.</li><li>{m:r_s=1-frac(6*40, 120)=1-2=-1}.</li></ol>
+      <p>Which ranks of four items give {m:r_s=-1}?</p>
+      <ol class="steps"><li>The second ranking must be the first turned round: 1, 2, 3, 4 against 4, 3, 2, 1.</li><li>The differences are {m:-3}, {m:-1}, 1, 3 and their squares add up to 20.</li><li>{m:n(n^2-1)=4*15=60}, so {m:r_s=1-frac(6*20, 60)=1-frac(120, 60)=-1}.</li></ol>
       <p>Turning one ranking round gives the biggest possible sum of squared differences.</p>
     </div>
     <div class="worked faded">
@@ -724,58 +724,58 @@
       </div>
     </div>
     <h3>Question 3 (5 marks)</h3>
-    <p>Ten towns are ranked by their height above sea level and by their average yearly rainfall, with no tied ranks. The sum of the squared differences in rank is 262.</p>
-    <div class="q" data-answers="-0.588" data-mode="value" data-marks="2">
+    <p>Seven towns are ranked by their height above sea level and by their average yearly rainfall, with no tied ranks. The sum of the squared differences in rank is 94.</p>
+    <div class="q" data-answers="-0.679" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Find Spearman&rsquo;s rank correlation coefficient, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Work out {m:n(n^2-1)} for {m:n=10}.</li><li>Then use the formula.</li></ol>
+      <ol class="ladder"><li>Work out {m:n(n^2-1)} for {m:n=7}.</li><li>Then use the formula.</li></ol>
       <ul class="wrong">
-        <li data-if="1.59">That leaves out the 1 minus. The fraction is taken away from 1.</li>
+        <li data-if="1.68">That leaves out the 1 minus. The fraction is taken away from 1.</li>
       </ul>
       <div class="solution">
-        <p>{m:6*262=1572}, so {m:r_s=1-frac(1572, 990)=-0.587879}, which is {m:-0.588}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:1-frac(6*262, 10*99)}</li><li><b>A1</b> for {m:-0.588}</li></ul>
+        <p>{m:6*94=564} and {m:n(n^2-1)=7*48=336}, so {m:r_s=1-frac(564, 336)=-0.678571}, which is {m:-0.679}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-frac(6*94, 7*48)}</li><li><b>A1</b> for {m:-0.679}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether there is association between height and rainfall. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>No direction is given, so the test has two tails.</li><li>Which one-tail column goes with 5% two tails?</li></ol>
+      <ol class="ladder"><li>Does the question give a direction?</li><li>Which one-tail column goes with 5% two tails?</li></ol>
       <div class="solution">
-        <p>{m:H_0}: there is no association between height and rainfall. {m:H_1}: there is association. Row 10, 2.5% one tail (5% two tails): the critical value is 0.6485. The size of {m:r_s} is 0.588, and 0.588 is less than 0.6485, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest association between height and rainfall.</p>
-        <ul class="markscheme"><li><b>B1</b> for both hypotheses, with {m:H_1} association (two tails)</li><li><b>M1</b> for the critical value 0.6485 compared with the size of their {m:r_s}</li><li><b>A1</b> for not rejecting {m:H_0}, with a conclusion in context</li></ul>
+        <p>{m:H_0}: there is no association between height and rainfall. {m:H_1}: there is association. Row 7, 2.5% one tail (5% two tails): the critical value is 0.7857. The size of {m:r_s} is 0.679, and 0.679 is less than 0.7857, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest association between height and rainfall.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, with {m:H_1} association (two tails)</li><li><b>M1</b> for the critical value 0.7857 compared with the size of their {m:r_s}</li><li><b>A1</b> for not rejecting {m:H_0}, with a conclusion in context</li></ul>
       </div>
     </div>
     <h3>Question 4 (3 marks) [Edexcel]</h3>
-    <p>Six students record their hours of sleep the night before a test, {m:x}, and their test score, {m:y}.</p>
-    <div class="data-region" role="region" aria-label="Hours of sleep and test scores of six students" tabindex="0">
+    <p>Seven students record their hours of sleep the night before a test, {m:x}, and their test score, {m:y}.</p>
+    <div class="data-region" role="region" aria-label="Hours of sleep and test scores of seven students" tabindex="0">
     <table class="data-table">
-      <caption>Hours of sleep and test scores of six students</caption>
-      <thead><tr><th scope="col">Student</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+      <caption>Hours of sleep and test scores of seven students</caption>
+      <thead><tr><th scope="col">Student</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Sleep, x</th><td>5.2</td><td>6.1</td><td>4.8</td><td>6.1</td><td>7.0</td><td>5.5</td></tr>
-        <tr><th scope="row">Score, y</th><td>44</td><td>52</td><td>40</td><td>38</td><td>55</td><td>47</td></tr>
+        <tr><th scope="row">Sleep, x</th><td>5.2</td><td>6.1</td><td>4.8</td><td>6.4</td><td>7.0</td><td>5.5</td><td>6.8</td></tr>
+        <tr><th scope="row">Score, y</th><td>44</td><td>52</td><td>40</td><td>38</td><td>55</td><td>47</td><td>52</td></tr>
       </tbody>
     </table>
     </div>
-    <div class="q" data-answers="4.5" data-mode="value" data-marks="1">
-      <p class="qtext"><b>(a)</b> [1 mark] Ranking the hours of sleep from the smallest, what rank does each of students B and D get? Type the answer, then open the mark scheme.</p>
+    <div class="q" data-answers="5.5" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Ranking the test scores from the smallest, what rank do the two scores of 52 get? Type the answer, then open the mark scheme.</p>
       <ol class="ladder"><li>Which places do the two equal values fill?</li><li>Find the mean of those places.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That gives both the first of their places. They share two places, so each gets the mean.</li>
+        <li data-if="5">That gives both the first of their places. They share two places, so each gets the mean.</li>
       </ul>
       <div class="solution">
-        <p>In order: 4.8, 5.2, 5.5, then the two 6.1s in places 4 and 5, then 7.0. Each gets {m:frac(4+5, 2)=4.5}.</p>
-        <ul class="markscheme"><li><b>B1</b> for 4.5</li></ul>
+        <p>In order: 38, 40, 44, 47, then the two 52s in places 5 and 6, then 55. Each gets {m:frac(5+6, 2)=5.5}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 5.5</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.551" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.613" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Find Spearman&rsquo;s rank correlation coefficient as the product moment correlation coefficient of the ranks, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Rank the scores from the smallest as well.</li><li>Put the two lists of ranks into your calculator&rsquo;s paired-data mode, or find the three sums {m:S} of the ranks.</li></ol>
+      <ol class="ladder"><li>Rank the hours of sleep from the smallest as well.</li><li>Put the two lists of ranks into your calculator&rsquo;s paired-data mode, or find the three sums {m:S} of the ranks.</li></ol>
       <ul class="wrong">
-        <li data-if="0.557">That is the short formula. With tied ranks it is not exact: the question asks for the product moment coefficient of the ranks.</li>
+        <li data-if="0.616">That is the short formula. With tied ranks it is not exact: the question asks for the product moment coefficient of the ranks.</li>
       </ul>
       <div class="solution">
-        <p>The sleep ranks are 2, 4.5, 1, 4.5, 6, 3 and the score ranks are 3, 5, 2, 1, 6, 4. For the ranks, {m:S_(xx)=17}, {m:S_(yy)=17.5} and {m:S_(xy)=83-73.5=9.5}, so {m:r_s=frac(9.5, sqrt(297.5))=0.550782}, which is 0.551.</p>
-        <ul class="markscheme"><li><b>M1</b> for the ranks of both variables, with the tie shared, used in the product moment formula</li><li><b>A1</b> for 0.551</li></ul>
+        <p>The sleep ranks are 2, 4, 1, 5, 7, 3, 6 and the score ranks are 3, 5.5, 2, 1, 7, 4, 5.5. Each list adds up to 28, and {m:frac(28^2, 7)=112}. For the ranks, {m:S_(xx)=140-112=28}, {m:S_(yy)=139.5-112=27.5} and {m:S_(xy)=129-112=17}, so {m:r_s=frac(17, sqrt(28*27.5))=0.612637}, which is 0.613.</p>
+        <ul class="markscheme"><li><b>M1</b> for the ranks of both variables, with the tie shared, used in the product moment formula</li><li><b>A1</b> for 0.613</li></ul>
       </div>
     </div>
   </div>
@@ -806,7 +806,7 @@
 <section>
   <div class="wrap narrow">
     <h2>Where this is used at university</h2>
-    <p>Psychology and the social sciences often collect ratings and ordered scales, such as strongly agree to strongly disagree, where only the order means something, so rank correlation is a standard tool in their research methods modules. Ecology field courses use it for counts that are far from normal, medical statistics for skewed measurements such as lengths of hospital stays, and many statistics degrees teach it in a module on non-parametric methods.</p>
+    <p>Psychology and the social sciences often collect ratings and ordered scales, such as strongly agree to strongly disagree, where only the order means something, so their research methods modules often use rank correlation. Ecology field courses use it for counts that are far from normal, medical statistics for skewed measurements such as lengths of hospital stays, and many statistics degrees teach it in a module on non-parametric methods.</p>
   </div>
 </section>
 

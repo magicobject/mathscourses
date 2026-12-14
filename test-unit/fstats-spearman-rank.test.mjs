@@ -74,7 +74,7 @@ const SHARED_TWO = [12, 15, 15, 18, 20];
 const BOOKS = [14, 11, 17, 11, 20, 16];
 const SPELLING = [31, 27, 35, 29, 33, 30];
 const FADED_THREE = [8, 5, 8, 3, 8, 10];
-const TIE_SEVENTEEN = [21, 17, 25, 17, 30];
+const TIE_THIRTY = [21, 30, 25, 17, 30, 19, 23];
 const TIE_THREE = [4.1, 3.6, 4.4, 3.9, 4.4, 4.4, 5.2];
 const TIED_RANKS = [[1, 2.5, 2.5, 4, 5], [2, 1, 3, 5, 4]];
 const FAR_FIVE = [oneToN(5), [3, 5, 4, 6, 40]];
@@ -82,9 +82,9 @@ const FALLING = [[2, 5, 7, 11, 14], [90, 41, 30, 22, 17]];
 const MIXED = [[3.2, 4.8, 2.9, 5.5, 4.1], [66, 61, 58, 73, 70]];
 const ROSES = [[72, 65, 88, 59, 80, 91, 70, 77], [68, 70, 85, 61, 74, 88, 64, 79]];
 const SHOPS = [[3, 5, 6, 8, 9, 11, 30], [12, 15, 9, 16, 13, 14, 45]];
-const SLEEP = [[5.2, 6.1, 4.8, 6.1, 7.0, 5.5], [44, 52, 40, 38, 55, 47]];
+const SLEEP = [[5.2, 6.1, 4.8, 6.4, 7.0, 5.5, 6.8], [44, 52, 40, 38, 55, 47, 52]];
 /** Every sum of squared rank differences given with no ties, as [n, sum]: each must be one a ranking can give. */
-const GIVEN_SUMS = [[6, 28], [9, 52], [10, 282], [8, 24], [10, 46], [8, 20], [10, 262], [7, 40], [9, 60]];
+const GIVEN_SUMS = [[6, 28], [9, 52], [10, 282], [8, 16], [10, 46], [8, 20], [7, 94], [7, 40], [9, 60]];
 /** Every r_s printed for a test with no working, as [n, sum of squares behind it]. */
 const PRINTED_RS = [[10, 64, '0.612'], [8, 150, '-0.786'], [8, 142, '-0.690']];
 
@@ -119,7 +119,7 @@ const CASES = [
   { q: 'Six items have ranks 1, 2, 3, 4, 5, 6', keys: [exact(sumSquaredDifferences(...SIX_RANKS))], wrongs: [exact(sum(differences(...SIX_RANKS)))] },
   { q: 'Seven items have ranks', keys: [exact(spearmanShort(...SEVEN_RANKS))], wrongs: [exact(leftOffOne(sumSquaredDifferences(...SEVEN_RANKS), 7)), exact(shortFormula(sum(differences(...SEVEN_RANKS)), 7))] },
   // lesson 3
-  { q: '21, 17, 25, 17 and 30', keys: [exact(ranksOf(TIE_SEVENTEEN)[1])], wrongs: ['1'] },
+  { q: '21, 30, 25, 17, 30, 19 and 23', keys: [exact(ranksOf(TIE_THIRTY)[1])], wrongs: [exact(TIE_THIRTY.filter((v) => v < 30).length + 1)] },
   { q: '4.1, 3.6, 4.4, 3.9, 4.4, 4.4 and 5.2', keys: [exact(ranksOf(TIE_THREE)[2])], wrongs: ['4', '4.5'] },
   { q: 'Five items have ranks 1, 2.5, 2.5, 4, 5', keys: [sf(pmcc(...TIED_RANKS))], wrongs: [sf(shortFormula(sum(TIED_RANKS[0].map((x, i) => (x - TIED_RANKS[1][i]) ** 2)), 5))], figures: 3 },
   // lesson 4
@@ -136,9 +136,9 @@ const CASES = [
   { q: 'between scent score and number sold, to 3', keys: [sf(spearmanShort(...ROSES))], wrongs: [sf(leftOffOne(sumSquaredDifferences(...ROSES), 8))], figures: 3 },
   { q: 'Spearman\u2019s rank correlation coefficient between floor area and sales', keys: [sf(spearmanShort(...SHOPS))], wrongs: [sf(leftOffOne(sumSquaredDifferences(...SHOPS), 7))], figures: 3 },
   { q: 'Find the product moment correlation coefficient between floor area and sales', keys: [sf(pmcc(...SHOPS))], wrongs: [sf(spearmanShort(...SHOPS))], figures: 3 },
-  { q: '[2 marks] Find Spearman\u2019s rank correlation coefficient, to 3', keys: [sf(shortFormula(262, 10))], wrongs: [sf(leftOffOne(262, 10))], figures: 3 },
-  { q: 'what rank does each of students B and D get', keys: [exact(ranksOf(SLEEP[0])[1])], wrongs: ['4'] },
-  { q: 'Find Spearman\u2019s rank correlation coefficient as the product moment', keys: [sf(spearmanOfRanks(...SLEEP))], wrongs: [sf(shortFormula(sumSquaredDifferences(...SLEEP), 6))], figures: 3 },
+  { q: '[2 marks] Find Spearman\u2019s rank correlation coefficient, to 3', keys: [sf(shortFormula(94, 7))], wrongs: [sf(leftOffOne(94, 7))], figures: 3 },
+  { q: 'what rank do the two scores of 52 get', keys: [exact(ranksOf(SLEEP[1])[1])], wrongs: [exact(SLEEP[1].filter((v) => v < 52).length + 1)] },
+  { q: 'Find Spearman\u2019s rank correlation coefficient as the product moment', keys: [sf(spearmanOfRanks(...SLEEP))], wrongs: [sf(shortFormula(sumSquaredDifferences(...SLEEP), SLEEP[0].length))], figures: 3 },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
@@ -162,13 +162,21 @@ for (const testCase of CASES) {
 }
 
 test('the data with ties are only in lesson 3 and the Edexcel exam question, and never in a test', () => {
-  for (const values of [SHARED_TWO, BOOKS, FADED_THREE, TIE_SEVENTEEN, TIE_THREE, TIED_RANKS[0], SLEEP[0]]) assert.ok(hasTies(values), String(values));
-  for (const values of [RUNNER_TIMES, HEN_MASSES, HEN_EGGS, FADED_ONE, RANK_EIGHT, FAR_VALUE, ...FAR_FIVE, ...FALLING, ...MIXED, ...ROSES, ...SHOPS, SPELLING, SLEEP[1]]) {
+  for (const values of [SHARED_TWO, BOOKS, FADED_THREE, TIE_THIRTY, TIE_THREE, TIED_RANKS[0], SLEEP[1]]) assert.ok(hasTies(values), String(values));
+  for (const values of [RUNNER_TIMES, HEN_MASSES, HEN_EGGS, FADED_ONE, RANK_EIGHT, FAR_VALUE, ...FAR_FIVE, ...FALLING, ...MIXED, ...ROSES, ...SHOPS, SPELLING, SLEEP[0]]) {
     assert.ok(!hasTies(values), String(values));
   }
   // with no ties the short formula and the product moment coefficient of the ranks agree; with ties they do not
   for (const pair of [[HEN_MASSES, HEN_EGGS], MIXED, ROSES, SHOPS, FALLING]) assert.ok(Math.abs(spearmanShort(...pair) - spearmanOfRanks(...pair)) < 1e-12);
   for (const pair of [[BOOKS, SPELLING], SLEEP]) assert.notEqual(sf(spearmanShort(...pair)), sf(spearmanOfRanks(...pair)));
+});
+
+test('every shared rank in lesson 3 and the Edexcel question is a different one, so no question repeats an example', () => {
+  const shared = [
+    ranksOf(SHARED_TWO)[1], ranksOf(BOOKS)[1], ranksOf(FADED_THREE)[0], // the examples
+    ranksOf(TIE_THIRTY)[1], ranksOf(TIE_THREE)[2], ranksOf(SLEEP[1])[1], // the questions
+  ];
+  assert.equal(new Set(shared).size, shared.length, shared.join(', '));
 });
 
 test('every sum of squared differences given with no ties is one that n ranks can give, and every printed r_s is a possible value', () => {
@@ -187,11 +195,14 @@ test('every faded blank is recomputed', () => {
     [exact(ranksOf(FADED_ONE)[0]), exact(ranksOf(FADED_ONE)[2])],
     [exact(sumSquaredDifferences(...FADED_TWO)), exact(spearmanShort(...FADED_TWO))],
     [exact(ranksOf(FADED_THREE)[0]), exact(ranksOf(FADED_THREE)[5])],
-    [sf(shortFormula(24, 8)), 'is'],
+    [sf(shortFormula(16, 8)), 'is'],
     [exact(sumSquaredDifferences(...FAR_FIVE)), exact(spearmanShort(...FAR_FIVE))],
     [exact(1 - 0.6), exact(sumFromRs(0.6, 10))],
   ]);
-  assert.ok(shortFormula(24, 8) >= tableValue(0.05, 8), 'the faded test rejects');
+  assert.ok(shortFormula(16, 8) >= tableValue(0.05, 8), 'the faded test rejects');
+  // the faded blank is not the printed critical value of lesson 4 nor Ann's slip in Spot the mistake
+  assert.notEqual(sf(shortFormula(16, 8)), sf(tableValue(0.05, 7)));
+  assert.notEqual(sf(shortFormula(16, 8)), sf(leftOffOne(40, 7)));
 });
 
 // ---- the numbers in the teaching text, solutions and mark schemes ------------------------------------------------
@@ -221,16 +232,16 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     // lesson 3
     `The ranks are ${list(ranksOf(SHARED_TWO))}.`,
     `The {m:x} ranks for A to F are ${list(books)}.`, `The {m:y} ranks are ${list(spelling)}.`,
-    `Each list of ranks adds up to ${sum(books)}, and {m:frac(21^2, 6)=${exact(sum(books) ** 2 / 6)}}. The squares of the {m:x} ranks add up to ${square(books)}, so {m:S_(xx)=90.5-73.5=${exact(S(books, books))}}. In the same way {m:S_(yy)=${square(spelling)}-73.5=${exact(S(spelling, spelling))}} and {m:S_(xy)=${products(books, spelling)}-73.5=${exact(S(books, spelling))}}`,
+    `Each list of ranks adds up to ${sum(books)}, and {m:frac(21^2, 6)=${exact(sum(books) ** 2 / 6)}}. For the {m:x} ranks, {m:${books.map((r) => `${r}^2`).join('+')}=${square(books)}}, so {m:S_(xx)=90.5-73.5=${exact(S(books, books))}}. For the {m:y} ranks, {m:${spelling.map((r) => `${r}^2`).join('+')}=${square(spelling)}}, so {m:S_(yy)=${square(spelling)}-73.5=${exact(S(spelling, spelling))}}. For the products, {m:${books.map((r, i) => `${r}*${spelling[i]}`).join('+')}=${products(books, spelling)}}, so {m:S_(xy)=${products(books, spelling)}-73.5=${exact(S(books, spelling))}}`,
     `{m:r_s=frac(15, sqrt(17*17.5))=${six(spearmanOfRanks(BOOKS, SPELLING))}}, which is 0.870`,
-    `{m:1-frac(6*4.5, 210)=${six(spearmanShort(BOOKS, SPELLING))}}`,
+    `The rank differences for A to F are ${signed(differences(BOOKS, SPELLING))}, and their squares add up to ${sumSquaredDifferences(BOOKS, SPELLING)}. The short formula would give {m:1-frac(6*4.5, 210)=${six(spearmanShort(BOOKS, SPELLING))}}`,
     `The ranks 2, 4, 4, 1, 4, 6 add up to 21`,
     `Each 4.4 gets {m:frac(4+5+6, 3)=5}`,
     `{m:S_(xx)=${square(TIED_RANKS[0])}-45=${exact(S(TIED_RANKS[0], TIED_RANKS[0]))}}, {m:S_(yy)=${square(TIED_RANKS[1])}-45=${exact(S(TIED_RANKS[1], TIED_RANKS[1]))}} and {m:S_(xy)=${products(...TIED_RANKS)}-45=${exact(S(...TIED_RANKS))}}. {m:r_s=frac(7, sqrt(95))=${six(pmcc(...TIED_RANKS))}}`,
     // lesson 4
     `there are {m:7*6*5*4*3*2*1=${factorial(7)}} orders`, `{m:frac(1, 24)}`,
     `{m:r_s=1-frac(1692, 990)=${six(shortFormula(282, 10))}}, which is {m:${sf(shortFormula(282, 10))}}`,
-    `{m:r_s=1-frac(144, 504)=}`, `{m:r_s=${six(shortFormula(24, 8))}}, and 0.714 is more than 0.6429`,
+    `{m:r_s=1-frac(${6 * 16}, 504)=}`, `{m:r_s=${six(shortFormula(16, 8))}}, and ${dp(shortFormula(16, 8), 3)} is more than ${tableText(0.05, 8)}`,
     `{m:r_s=1-frac(276, 990)=${six(shortFormula(46, 10))}}`,
     `${factorial(4)} orders`, `about ${dp(1 / 24, 3)}`,
     // lesson 5
@@ -240,7 +251,7 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `The {m:x} ranks are 1, 2, 3, 4, 5 and the {m:y} ranks are ${list(ranksOf(FALLING[1]))}. The differences are ${signed(differences(...FALLING))}, their squares add up to ${sumSquaredDifferences(...FALLING)}`,
     // flip it
     `{m:n(n^2-1)=8*63=504}`, `{m:frac(0.5*504, 6)=${exact(sumFromRs(0.5, 8))}}`,
-    `The differences are ${signed(differences(oneToN(5), oneToN(5).reverse()))} and their squares add up to ${sumSquaredDifferences(oneToN(5), oneToN(5).reverse())}`,
+    `The differences are ${signed(differences(oneToN(4), oneToN(4).reverse()))} and their squares add up to ${sumSquaredDifferences(oneToN(4), oneToN(4).reverse())}`, `{m:n(n^2-1)=4*15=60}, so {m:r_s=1-frac(6*20, 60)=1-frac(120, 60)=${exact(shortFormula(sumSquaredDifferences(oneToN(4), oneToN(4).reverse()), 4))}}`,
     `{m:frac(0.4*990, 6)=66}`, `{m:frac(1.5*336, 6)=84}`,
     `The differences are ${signed(differences(oneToN(6), oneToN(6).reverse()))}, and {m:25+9+1+1+9+25=70}`,
     `{m:frac(0.05*120, 6)=${exact(sumFromRs(0.95, 5))}}`,
@@ -254,9 +265,9 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `The score ranks for P to W are ${list(ranksOf(ROSES[0]))} and the sales ranks are ${list(ranksOf(ROSES[1]))}. The differences are ${signed(differences(...ROSES))}, and their squares add up to ${sumSquaredDifferences(...ROSES)}. {m:r_s=1-frac(48, 504)=${six(spearmanShort(...ROSES))}}`,
     `the sales ranks are ${list(ranksOf(SHOPS[1]))}. The differences are ${signed(differences(...SHOPS))}, and their squares add up to ${sumSquaredDifferences(...SHOPS)}. {m:r_s=1-frac(156, 336)=${six(spearmanShort(...SHOPS))}}`,
     `{m:S_(xx)=${six(S(SHOPS[0], SHOPS[0]))}}, {m:S_(yy)=${six(S(SHOPS[1], SHOPS[1]))}} and {m:S_(xy)=${six(S(...SHOPS))}}, so {m:r=${six(pmcc(...SHOPS))}}`,
-    `{m:6*262=1572}, so {m:r_s=1-frac(1572, 990)=${six(shortFormula(262, 10))}}`,
-    `Each gets {m:frac(4+5, 2)=4.5}`,
-    `The sleep ranks are ${list(sleep[0])} and the score ranks are ${list(sleep[1])}. For the ranks, {m:S_(xx)=${exact(S(sleep[0], sleep[0]))}}, {m:S_(yy)=${exact(S(sleep[1], sleep[1]))}} and {m:S_(xy)=${products(...sleep)}-73.5=${exact(S(...sleep))}}, so {m:r_s=frac(9.5, sqrt(297.5))=${six(spearmanOfRanks(...SLEEP))}}`,
+    `{m:6*94=${6 * 94}} and {m:n(n^2-1)=7*48=336}, so {m:r_s=1-frac(564, 336)=${six(shortFormula(94, 7))}}, which is {m:${sf(shortFormula(94, 7))}}`,
+    `then the two 52s in places 5 and 6, then 55. Each gets {m:frac(5+6, 2)=${exact(ranksOf(SLEEP[1])[1])}}`,
+    `The sleep ranks are ${list(sleep[0])} and the score ranks are ${list(sleep[1])}. Each list adds up to ${sum(sleep[0])}, and {m:frac(28^2, 7)=${exact(sum(sleep[1]) ** 2 / 7)}}. For the ranks, {m:S_(xx)=${square(sleep[0])}-112=${exact(S(sleep[0], sleep[0]))}}, {m:S_(yy)=${square(sleep[1])}-112=${exact(S(sleep[1], sleep[1]))}} and {m:S_(xy)=${products(...sleep)}-112=${exact(S(...sleep))}}, so {m:r_s=frac(17, sqrt(28*27.5))=${six(spearmanOfRanks(...SLEEP))}}`,
     // why it works
     `{m:4+1+0+1+4=10=frac(5*24, 12)}`,
   ];
@@ -277,9 +288,9 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
 test('every critical value quoted on the page is the generated table\'s value, and the decisions keep the 2%, p-value and table-edge rules', () => {
   // [r_s, n, one-tail level, the decision the page states]
   const decisions = [
-    [shortFormula(10, 7), 7, 0.05, 'reject'], [shortFormula(282, 10), 10, 0.025, 'reject'], [shortFormula(24, 8), 8, 0.05, 'reject'],
+    [shortFormula(10, 7), 7, 0.05, 'reject'], [shortFormula(282, 10), 10, 0.025, 'reject'], [shortFormula(16, 8), 8, 0.05, 'reject'],
     [shortFormula(64, 10), 10, 0.05, 'reject'], [shortFormula(150, 8), 8, 0.025, 'reject'], [shortFormula(142, 8), 8, 0.025, 'keep'],
-    [spearmanShort(...ROSES), 8, 0.01, 'reject'], [shortFormula(262, 10), 10, 0.025, 'keep'],
+    [spearmanShort(...ROSES), 8, 0.01, 'reject'], [shortFormula(94, 7), 7, 0.025, 'keep'],
   ];
   for (const [sampleRs, n, level, decision] of decisions) {
     const critical = tableValue(level, n);
@@ -289,7 +300,7 @@ test('every critical value quoted on the page is the generated table\'s value, a
     assert.ok(Math.abs(pValue(sampleRs, n) - level) >= 0.005, `r_s = ${sampleRs}, n = ${n}: p-value ${pValue(sampleRs, n)} is within 0.005 of ${level}`);
   }
   // every cell the page reads or quotes sits clear of its level on both sides of the discrete edge
-  const cells = [[0.05, 7], [0.025, 10], [0.05, 8], [0.05, 10], [0.025, 8], [0.01, 8], [0.05, 4], [0.01, 4]];
+  const cells = [[0.05, 7], [0.025, 10], [0.05, 8], [0.05, 10], [0.025, 8], [0.01, 8], [0.05, 4], [0.01, 4], [0.025, 7], [0.05, 6]];
   for (const [level, n] of cells) {
     const { inside, outside } = edge(level, n);
     assert.ok(level - inside >= 0.0005 && outside - level >= 0.0005, `n = ${n} at ${level}: tails ${inside} and ${outside}`);
