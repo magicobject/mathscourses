@@ -114,3 +114,35 @@ for (const path of PILOTS) {
     }
   });
 }
+
+for (const path of PILOTS) {
+  test(`${path}: on a phone the words and the reference notes fold away; on a laptop they stay open`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    await expect(page.getByRole('link', { name: /^Jump to/ })).toHaveCount(0);
+    const folds = page.locator('details.phone-fold');
+    expect(await folds.count()).toBeGreaterThanOrEqual(1);
+    for (const open of await folds.evaluateAll((ds) => ds.map((d) => (d as HTMLDetailsElement).open))) expect(open).toBe(false);
+    const axe = await new AxeBuilder({ page }).include('.phone-fold').analyze();
+    expect(axe.violations).toEqual([]);
+    await expect(page.getByRole('button', { name: 'Skip the basics' })).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    for (const open of await folds.evaluateAll((ds) => ds.map((d) => (d as HTMLDetailsElement).open))) expect(open).toBe(true);
+    await expect(page.locator('details.phone-fold > summary').first()).toBeHidden();
+  });
+}
+
+test('compound angles: on a phone the formula sheet and typing notes fold under their own titles; Before you start stays open', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/courses/a-level/trig-compound.html');
+  await expect(page.locator('details.reference-fold > summary')).toHaveText(['Formula sheet', 'How to type your answers']);
+  await expect(page.locator('details.reference-fold[open]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Skip to the lesson' })).toBeVisible();
+});
+
+test('sampling: the Skip to the lesson link stays outside any fold on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/courses/a-level-statistics/sampling.html');
+  await expect(page.getByRole('link', { name: 'Skip to the lesson' })).toBeVisible();
+  await expect(page.locator('details.reference-fold > summary')).toHaveText(['Which exam boards need this?', 'Calculator']);
+});
