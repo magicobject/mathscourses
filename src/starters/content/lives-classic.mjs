@@ -471,6 +471,16 @@ export const STARTERS = [
       credit: 'Manuscript of the Liber Abaci, Biblioteca Nazionale Centrale, Florence, via Wikimedia Commons (File:Liber abbaci magliab f124r.jpg), public domain',
       licence: 'public domain',
     },
+    figure: {
+      kind: 'photo',
+      src: 'liber-abaci-page.jpg',
+      width: 744,
+      height: 1137,
+      alt: 'A page of a medieval handwritten book in Latin, in brown and red ink, with a narrow box of numbers running down the right-hand margin.',
+      caption: 'A page from a handwritten copy of the Liber Abaci.',
+      credit: 'Manuscript of the Liber Abaci, Biblioteca Nazionale Centrale, Florence, via Wikimedia Commons (File:Liber abbaci magliab f124r.jpg), public domain',
+      licence: 'public domain',
+    },
     discuss: 'Why does zero matter so much? Try to imagine writing 207 without it.',
     notes: 'Roman numerals were for recording numbers; calculation was done on counting boards or an abacus and the result written down. There is no standard Roman numeral for 5000 or more, so eight Ms are used here.',
     sources: [

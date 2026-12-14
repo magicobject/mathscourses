@@ -334,6 +334,16 @@ export const STARTERS = [
       credit: 'Marsyas, via Wikimedia Commons (File:NAMA Machine d\'Anticythère 1.jpg), resized, licensed CC BY 2.5, creativecommons.org/licenses/by/2.5',
       licence: 'CC BY',
     },
+    figure: {
+      kind: 'photo',
+      src: 'antikythera-mechanism.jpg',
+      width: 800,
+      height: 713,
+      alt: 'A corroded, green-grey lump of bronze on a clear stand in a museum. A large gear wheel with four spokes can be seen in it.',
+      caption: 'The largest surviving piece of the Antikythera mechanism, in the National Archaeological Museum, Athens.',
+      credit: 'Marsyas, via Wikimedia Commons (File:NAMA Machine d\'Anticythère 1.jpg), resized, licensed CC BY 2.5, creativecommons.org/licenses/by/2.5',
+      licence: 'CC BY',
+    },
     discuss: 'Why would someone build a machine to predict the sky? Who might have used it?',
     notes: 'The mechanism is held in the National Archaeological Museum in Athens. Exactly who made it and who owned it are still unknown. Use "about" for dates: the ship sank around the first century BC.',
     sources: [

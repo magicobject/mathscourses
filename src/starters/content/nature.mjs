@@ -267,6 +267,16 @@ export const STARTERS = [
       credit: 'James St. John, via Wikimedia Commons (File:Magicicada cassini (17-year periodical cicada) (Flint Ridge, Ohio, USA) (27294270804).jpg), licensed CC BY 2.0, creativecommons.org/licenses/by/2.0',
       licence: 'CC BY',
     },
+    figure: {
+      kind: 'photo',
+      src: 'periodical-cicada.jpg',
+      width: 900,
+      height: 488,
+      alt: 'A periodical cicada on blades of grass: a black insect with bright red eyes and clear wings with orange veins.',
+      caption: 'A 17-year cicada in Ohio, USA, in 2016.',
+      credit: 'James St. John, via Wikimedia Commons (File:Magicicada cassini (17-year periodical cicada) (Flint Ridge, Ohio, USA) (27294270804).jpg), licensed CC BY 2.0, creativecommons.org/licenses/by/2.0',
+      licence: 'CC BY',
+    },
     discuss: 'Prime numbers helped the cicadas, according to this idea, but no cicada can do sums. How can evolution &ldquo;find&rdquo; a maths answer?',
     notes: 'The predator cycles here are made up to show how the idea works. The idea was explored in computer models by Goles, Schulz and Markus (2001), who found that prime cycles survived best, and discussed earlier by Stephen Jay Gould. It remains a hypothesis.',
     sources: [

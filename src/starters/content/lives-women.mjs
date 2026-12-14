@@ -54,6 +54,16 @@ export const STARTERS = [
       credit: 'Maurice Quentin de La Tour, via Wikimedia Commons (File:Emilie Chatelet portrait by Latour.jpg), public domain',
       licence: 'public domain',
     },
+    figure: {
+      kind: 'photo',
+      src: 'emilie-du-chatelet.jpg',
+      width: 866,
+      height: 1037,
+      alt: 'An 18th-century portrait of &Eacute;milie du Ch&acirc;telet in a gold dress with blue bows, resting her cheek on one hand and holding a pair of compasses over an open book.',
+      caption: '&Eacute;milie du Ch&acirc;telet at her desk.',
+      credit: 'Maurice Quentin de La Tour, via Wikimedia Commons (File:Emilie Chatelet portrait by Latour.jpg), public domain',
+      licence: 'public domain',
+    },
     discuss: 'Why do roads near schools have 20 mph limits, when 30 mph is only one and a half times as fast?',
     notes: 'The experiments with balls and clay were by the Dutch scientist Willem &rsquo;s Gravesande, and du Ch&acirc;telet used them in her argument against those who thought energy was proportional to speed. Braking distance only follows the pattern roughly, because real brakes and tyres are not perfectly constant.',
     sources: [

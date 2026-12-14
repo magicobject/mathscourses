@@ -58,6 +58,7 @@ export const EXTENSIONS = {
       'solving-equations': 'some equations have fractions in them, and you clear the fractions by multiplying both sides by the denominator.',
       percentages: 'a percentage is a fraction out of 100.',
       ratio: 'each part of a ratio is a fraction of the whole.',
+      'coordinates-graphs': 'a gradient is rise divided by run, so it is often a fraction, such as 2/3.',
       'rearranging-formulae': 'many formulae have fractions in them, and the same rules apply.',
       'probability-basics': 'probabilities can be written as fractions from 0 to 1, and you add and multiply them.',
       'algebraic-fractions': 'the same rules, with letters as well as numbers.',
@@ -318,10 +319,10 @@ export const EXTENSIONS = {
       'solving-equations': 'an equation says that two expressions are equal, and you use algebra to find the unknown.',
       sequences: 'the nth term of a sequence is an algebraic expression.',
       'coordinates-graphs': 'an equation such as y = 2x + 1 describes a whole line of points.',
+      indices: 'x&sup2; means x &times; x, and the laws of powers are written with letters so they work for any number.',
       proof: 'a proof uses letters to stand for any number, so that one chain of algebra covers every case.',
     },
     also: [
-      { id: 'indices', why: 'x&sup2; means x &times; x, and the same laws of powers work with letters.' },
       { id: 'algebraic-fractions', why: 'the rules for fractions work when the numbers are replaced by letters.' },
       { id: 'functions-graphs', why: 'a function is a rule written with a letter, and its graph shows all its values at once.' },
     ],
@@ -352,6 +353,7 @@ export const EXTENSIONS = {
       inequalities: 'solved the same way as equations, except that you turn the sign round when you multiply or divide by a negative number.',
       iteration: 'when no method gives the exact answer, repeating a calculation takes you closer and closer to it.',
       'circle-equation': 'finding a missing coordinate, or the number c in the equation of a tangent, means solving an equation.',
+      'coordinates-graphs': 'where two straight lines cross, their two equations are equal, so you solve an equation with x on both sides.',
     },
     also: [
       { id: 'functions-graphs', why: 'the solutions of an equation are where graphs cross each other or cross the x-axis.' },
