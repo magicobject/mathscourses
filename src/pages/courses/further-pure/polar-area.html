@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Area in polar coordinates</span></nav>
     {prereqs}
-    <div class="key"><p>This page builds on the Further Pure topic <a href="polar-coordinates.html">Polar coordinates</a>, and on A-level <a href="../a-level/integration-standard.html">Integrating standard functions</a>. You need to sketch a curve given as {m:r} in terms of {m:theta}, to find the angles where {m:r=0}, and to integrate {m:cos(theta)}, {m:sin(theta)}, {m:cos(2theta)} and powers. You will also use the double-angle formulae from <a href="../a-level/trig-compound.html">Addition formulae, double angles and the R-form</a>. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on the Further Pure topic <a href="polar-coordinates.html">Polar coordinates</a>, and on A-level <a href="../a-level/integration-standard.html">Integrating standard functions</a>. You need to sketch a curve given as {m:r} in terms of {m:theta}, to find the angles where {m:r=0}, and to integrate {m:cos(theta)}, {m:sin(theta)}, {m:cos(2theta)}, {m:e^(k theta)}, {m:sec^2(theta)} and powers. You will also use the double-angle formulae from <a href="../a-level/trig-compound.html">Addition formulae, double angles and the R-form</a>. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-area-formula-thin-sectors">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Further Maths specifications generally include finding the area of a region bounded by a polar curve and two half-lines, and the area between two polar curves. In some formula booklets the formula {m:frac(1, 2)int r^2 d theta} is printed, and in others you must remember it, so check your own formula booklet and specification.</p>
     <p><b>Calculator or by hand?</b> Do the exact values by hand, using the special angles and the double-angle formulae. Use the calculator, set to <b>radians</b>, for decimals. A question that says &ldquo;to 3 decimal places&rdquo; wants the calculator.</p></div>
@@ -35,14 +35,14 @@
         <li>Questions where you choose between statements are multiple choice. Proofs and sketches are written on paper and marked by you against a mark scheme.</li>
       </ul>
     </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">A sector of a circle has radius {m:6} and angle {m:frac(pi, 3)} radians. Its area is {m:k pi}. Find {m:k}. Type only the number.</p>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A sector of a circle has radius {m:6} and angle {m:frac(pi, 9)} radians. Its area is {m:k pi}. Find {m:k}. Type only the number.</p>
       <ol class="ladder"><li>The area of a sector is a fraction of the circle: the angle over a whole turn, times the area of the circle.</li><li>With the angle in radians the area is {m:frac(1, 2)r^2 theta}.</li></ol>
       <ul class="wrong">
-        <li data-if="12">That leaves out the {m:frac(1, 2)}: {m:6^2*frac(pi, 3)=12pi}. The area of a sector is {m:frac(1, 2)r^2 theta} {m:=frac(1, 2)*36*frac(pi, 3)=6pi}.</li>
-        <li data-if="1">That uses {m:r} instead of {m:r^2}: {m:frac(1, 2)*6*frac(pi, 3)=pi}, so {m:k=1}. The radius is squared: {m:frac(1, 2)*36*frac(pi, 3)=6pi}.</li>
+        <li data-if="4">That leaves out the {m:frac(1, 2)}: {m:6^2*frac(pi, 9)=4pi}. The area of a sector is {m:frac(1, 2)r^2 theta} {m:=frac(1, 2)*36*frac(pi, 9)=2pi}.</li>
+        <li data-if="1/3;0.333">That uses {m:r} instead of {m:r^2}: {m:frac(1, 2)*6*frac(pi, 9)=frac(pi, 3)}, so {m:k=frac(1, 3)}. The radius is squared: {m:frac(1, 2)*36*frac(pi, 9)=2pi}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 2)*6^2*frac(pi, 3)} {m:=frac(1, 2)*36*frac(pi, 3)=6pi}, so {m:k=6}.</p></div>
+      <div class="solution"><p>{m:frac(1, 2)*6^2*frac(pi, 9)} {m:=frac(1, 2)*36*frac(pi, 9)=2pi}, so {m:k=2}.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">Work out {m:int(0, 2) 3theta^2 d theta}. Type only the number.</p>
@@ -104,12 +104,12 @@
     </div>
     <div class="worked">
       <h3>Worked example: a circle</h3>
-      <p>Use the formula to find the area of the region bounded by the curve {m:r=a} and the half-lines {m:theta=0} and {m:theta=2pi}.</p>
+      <p>Use the formula to find the area of the region bounded by the curve {m:r=3} and the half-lines {m:theta=0} and {m:theta=2pi}.</p>
       <ol class="steps">
-        <li>{m:A=frac(1, 2)int(0, 2pi) a^2 d theta}.</li>
-        <li>{m:a^2} does not change, so {m:A=frac(1, 2)a^2[theta]_0^(2pi)} {m:=frac(1, 2)a^2*2pi}.</li>
+        <li>{m:A=frac(1, 2)int(0, 2pi) 3^2 d theta=frac(1, 2)int(0, 2pi) 9 d theta}.</li>
+        <li>9 does not change, so {m:A=frac(1, 2)*9[theta]_0^(2pi)} {m:=frac(1, 2)*9*2pi}.</li>
       </ol>
-      <p>So {m:A=pi a^2}, the area of a circle. The formula gives the answer you already know.</p>
+      <p>So {m:A=9pi}, which is {m:pi*3^2}, the area of a circle of radius 3. The same steps with {m:r=a} give {m:pi a^2}. The formula gives the answer you already know.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a spiral</h3>
@@ -180,14 +180,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: the area formula</h2>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">Find the area of the region bounded by the curve {m:r=4} and the half-lines {m:theta=0} and {m:theta=frac(pi, 2)}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
-      <ol class="ladder"><li>The curve is a constant, {m:r=4}, so the region is a sector of a circle.</li><li>{m:A=frac(1, 2)int(0, pi/2) 4^2 d theta}.</li></ol>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Find the area of the region bounded by the curve {m:r=6} and the half-lines {m:theta=0} and {m:theta=frac(pi, 2)}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
+      <ol class="ladder"><li>The curve is a constant, {m:r=6}, so the region is a sector of a circle.</li><li>{m:A=frac(1, 2)int(0, pi/2) 6^2 d theta}.</li></ol>
       <ul class="wrong">
-        <li data-if="8">Leaving out the {m:frac(1, 2)} gives {m:16*frac(pi, 2)=8pi}, so {m:k=8}. The area is {m:frac(1, 2)*16*frac(pi, 2)=4pi}.</li>
-        <li data-if="1">That uses {m:r} instead of {m:r^2}: {m:frac(1, 2)*4*frac(pi, 2)=pi}, so {m:k=1}. Square the radius: {m:frac(1, 2)*16*frac(pi, 2)=4pi}.</li>
+        <li data-if="18">Leaving out the {m:frac(1, 2)} gives {m:36*frac(pi, 2)=18pi}, so {m:k=18}. The area is {m:frac(1, 2)*36*frac(pi, 2)=9pi}.</li>
+        <li data-if="3/2;1.5">That uses {m:r} instead of {m:r^2}: {m:frac(1, 2)*6*frac(pi, 2)=frac(3pi, 2)}, so {m:k=frac(3, 2)}. Square the radius: {m:frac(1, 2)*36*frac(pi, 2)=9pi}.</li>
       </ul>
-      <div class="solution"><p>{m:A=frac(1, 2)*16*frac(pi, 2)=4pi}, so {m:k=4}.</p></div>
+      <div class="solution"><p>{m:A=frac(1, 2)*36*frac(pi, 2)=9pi}, so {m:k=9}.</p></div>
     </div>
     <div class="q" data-answers="3/2;1.5" data-mode="value">
       <p class="qtext">Find the area of the region bounded by the curve {m:r=3} and the half-lines {m:theta=frac(pi, 6)} and {m:theta=frac(pi, 2)}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
@@ -216,14 +216,14 @@
       </ul>
       <div class="solution"><p>{m:A=2[frac(theta^3, 3)]_0^1=frac(2, 3)} {m:=0.667} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">Find the area of the region bounded by the curve {m:r=sqrt(theta)} and the half-lines {m:theta=0} and {m:theta=4}. Type only the number.</p>
-      <ol class="ladder"><li>{m:r^2=theta}.</li><li>{m:A=frac(1, 2)int(0, 4) theta d theta}.</li></ol>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Find the area of the region bounded by the curve {m:r=sqrt(theta)} and the half-lines {m:theta=0} and {m:theta=8}. Type only the number.</p>
+      <ol class="ladder"><li>{m:r^2=theta}.</li><li>{m:A=frac(1, 2)int(0, 8) theta d theta}.</li></ol>
       <ul class="wrong">
-        <li data-if="8">Leaving out the {m:frac(1, 2)} gives {m:int(0, 4) theta d theta=8}. The area is half of that.</li>
-        <li data-if="8/3;2.667">That integrates {m:r=sqrt(theta)} instead of {m:r^2=theta}: {m:frac(1, 2)int(0, 4)} {m:sqrt(theta) d theta=frac(8, 3)}, which is 2.667. Square {m:r} first.</li>
+        <li data-if="32">Leaving out the {m:frac(1, 2)} gives {m:int(0, 8) theta d theta=32}. The area is half of that.</li>
+        <li data-if="7.542">That integrates {m:r=sqrt(theta)} instead of {m:r^2=theta}: {m:frac(1, 2)int(0, 8)} {m:sqrt(theta) d theta=frac(16sqrt(2), 3)}, which is 7.542. Square {m:r} first.</li>
       </ul>
-      <div class="solution"><p>{m:A=frac(1, 2)[frac(theta^2, 2)]_0^4} {m:=frac(1, 2)*8=4}.</p></div>
+      <div class="solution"><p>{m:A=frac(1, 2)[frac(theta^2, 2)]_0^8} {m:=frac(1, 2)*32=16}.</p></div>
     </div>
     <div class="q" data-answers="0.333" data-mode="value">
       <p class="qtext">Find the area of the region bounded by the curve {m:r=frac(1, theta)} and the half-lines {m:theta=1} and {m:theta=3}. Give your answer to 3 decimal places.</p>
@@ -263,14 +263,14 @@
       <div class="solution"><p>A thin sector has area about {m:frac(1, 2)r^2 d theta}, and adding up all of them from {m:alpha} to {m:beta} gives {m:A=frac(1, 2)int(alpha, beta)} {m:r^2 d theta}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A thin sector has radius {m:r} and a very small angle {m:delta theta}, in radians. What is its area, to a very good approximation?</p>
+      <p class="qtext">A thin slice of the region swept by {m:r=2theta} is at {m:theta=3}, and its angle is 0.01 radians. Which is closest to its area?</p>
       <ul class="options">
-        <li data-correct>One half r squared times delta theta</li>
-        <li data-why="That is the length of the thin arc at the end of the sector, not its area. The sector is like a thin triangle: half its base, r delta theta, times its height, r.">r times delta theta</li>
-        <li data-why="That has only one r. The base of the thin triangle is r delta theta and its height is r, so the area has r twice, which is r squared.">One half r times delta theta</li>
+        <li data-correct>0.18</li>
+        <li data-why="That is r times delta theta, 6 times 0.01, which is the length of the thin arc at the end of the slice, not its area.">0.06</li>
+        <li data-why="That is one half r delta theta, with only one r. The area of a thin sector has r twice: one half times 36 times 0.01.">0.03</li>
       </ul>
-      <ol class="ladder"><li>The arc at the end of the sector has length {m:r delta theta}.</li><li>The sector is close to a triangle with that arc as its base and the radius as its height.</li></ol>
-      <div class="solution"><p>The thin sector is close to a triangle with base {m:r delta theta} and height {m:r}, so its area is {m:frac(1, 2)*r delta theta*r} {m:=frac(1, 2)r^2 delta theta}.</p></div>
+      <ol class="ladder"><li>Find {m:r} at {m:theta=3}.</li><li>A thin sector of radius {m:r} and angle {m:delta theta} has area about {m:frac(1, 2)r^2 delta theta}.</li></ol>
+      <div class="solution"><p>At {m:theta=3}, {m:r=6}. The slice is close to a sector of radius 6 and angle 0.01, so its area is close to {m:frac(1, 2)*36*0.01=0.18}.</p></div>
     </div>
   </div>
 </section>
@@ -280,8 +280,9 @@
     <h2>2. Squaring r: the double-angle identity</h2>
     <p>The formula needs {m:r^2}, and on many curves {m:r} is a sum, such as {m:1+cos(theta)}. Squaring a sum gives three terms: {m:(a+b)^2=a^2+2ab+b^2}. A student who writes {m:a^2+b^2} loses the middle term and gets the wrong area. A term in {m:cos^2(theta)} cannot be integrated as it stands, so rewrite it with the double-angle formula before you integrate.</p>
     <div class="key">
-      <p><b>Key idea:</b> from {m:cos(2theta)=2cos^2(theta)-1} and {m:cos(2theta)=1-2sin^2(theta)} you get {m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)} and {m:sin^2(theta)=frac(1, 2)} {m:-frac(1, 2)cos(2theta)}. Over a whole turn the terms in {m:cos(theta)}, {m:sin(theta)} and {m:cos(2theta)} integrate to 0, and the constant term is all that is left. Over a part of a turn they do not vanish, so keep every term.</p>
+      <p><b>Key idea:</b> from {m:cos(2theta)=2cos^2(theta)-1} and {m:cos(2theta)=1-2sin^2(theta)} you get {m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)} and {m:sin^2(theta)=frac(1, 2)} {m:-frac(1, 2)cos(2theta)}. Over a whole turn the terms in {m:cos(theta)}, {m:sin(theta)} and {m:cos(2theta)} integrate to 0, because each integrates to a sine or a cosine that has the same value at 0 and at {m:2pi}. The constant term is all that is left. Over a part of a turn they do not vanish, so keep every term.</p>
     </div>
+    <p>One more rule saves work. If every {m:r} on a curve is multiplied by a number {m:c}, the area is multiplied by {m:c^2}, because {m:(c r)^2=c^2r^2}. So {m:r=6sin(theta)} encloses 4 times the area of {m:r=3sin(theta)}, which is worked out below.</p>
     <div class="worked">
       <h3>Worked example: a circle with r equal to cosine</h3>
       <p>Find the area enclosed by the curve {m:r=2cos(theta)}, drawn for {m:r>=0}.</p>
@@ -311,7 +312,7 @@
         <li>{m:r^2=(1+cos(theta))^2=1+2cos(theta)} {m:+cos^2(theta)}. Do not forget the middle term.</li>
         <li>{m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)}, so {m:r^2=frac(3, 2)+2cos(theta)} {m:+frac(1, 2)cos(2theta)}.</li>
         <li>{m:A=frac(1, 2)int(0, 2pi)} {m:(frac(3, 2)+2cos(theta)+frac(1, 2)cos(2theta)) d theta}.</li>
-        <li>{m:A=frac(1, 2)} {m:[frac(3theta, 2)+2sin(theta)+frac(sin(2theta), 4)]_0^(2pi)} {m:=frac(1, 2)*3pi}.</li>
+        <li>{m:A=frac(1, 2)} {m:[frac(3theta, 2)+2sin(theta)+frac(sin(2theta), 4)]_0^(2pi)} {m:=frac(1, 2)*3pi}. Every sine is 0 at both ends.</li>
       </ol>
       <p>The area is {m:frac(3pi, 2)}, about 4.712.</p>
     </div>
@@ -339,7 +340,7 @@
       <h3>Worked example: an identity that does the squaring</h3>
       <p>Find the area enclosed by the curve {m:r=sin(theta)+cos(theta)}, drawn for {m:r>=0}.</p>
       <ol class="steps">
-        <li>{m:r>=0} when {m:sin(theta)+cos(theta)>=0}, which is {m:-frac(pi, 4)<=theta<=frac(3pi, 4)}.</li>
+        <li>{m:sin(theta)+cos(theta)} {m:=sqrt(2)sin(theta+frac(pi, 4))}, which is at least 0 when {m:0<=theta+frac(pi, 4)<=pi}. So {m:r>=0} for {m:-frac(pi, 4)<=theta<=frac(3pi, 4)}.</li>
         <li>{m:r^2=sin^2(theta)} {m:+2sin(theta)cos(theta)+cos^2(theta)} {m:=1+sin(2theta)}.</li>
         <li>{m:A=frac(1, 2)} {m:[theta-frac(cos(2theta), 2)]_(frac(-pi, 4))^(frac(3pi, 4))}. Both {m:cos(frac(3pi, 2))} and {m:cos(-frac(pi, 2))} are 0.</li>
       </ol>
@@ -360,14 +361,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: squaring r</h2>
-    <div class="q" data-answers="-1/2;-0.5" data-mode="value">
-      <p class="qtext">{m:sin^2(theta)=a+b cos(2theta)}. Find {m:b}. Type it as a decimal or a fraction, like <span class="typed">3/8</span>.</p>
-      <ol class="ladder"><li>Use {m:cos(2theta)=1-2sin^2(theta)}.</li><li>Make {m:sin^2(theta)} the subject.</li></ol>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">{m:6sin^2(theta)=a+b cos(2theta)}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:cos(2theta)=1-2sin^2(theta)}.</li><li>Make {m:sin^2(theta)} the subject, then multiply by 6.</li></ol>
       <ul class="wrong">
-        <li data-if="1/2;0.5">That is {m:b} for {m:cos^2(theta)}, not {m:sin^2(theta)}. Sine squared has a minus: {m:sin^2(theta)=frac(1, 2)} {m:-frac(1, 2)cos(2theta)}.</li>
-        <li data-if="-1">That is the formula for {m:2sin^2(theta)=1-cos(2theta)}. Divide through by 2 for {m:sin^2(theta)}: {m:b=-frac(1, 2)}.</li>
+        <li data-if="3">That is {m:b} for {m:6cos^2(theta)}, not {m:6sin^2(theta)}. Sine squared has a minus: {m:6sin^2(theta)=3-3cos(2theta)}.</li>
+        <li data-if="-6">That uses {m:sin^2(theta)=1-cos(2theta)}, which is the formula for {m:2sin^2(theta)}. Halve it first: {m:sin^2(theta)=frac(1, 2)} {m:-frac(1, 2)cos(2theta)}, so {m:6sin^2(theta)=3-3cos(2theta)}.</li>
       </ul>
-      <div class="solution"><p>{m:sin^2(theta)=frac(1, 2)} {m:-frac(1, 2)cos(2theta)}, so {m:b=-frac(1, 2)}.</p></div>
+      <div class="solution"><p>{m:sin^2(theta)=frac(1, 2)} {m:-frac(1, 2)cos(2theta)}, so {m:6sin^2(theta)=3-3cos(2theta)} and {m:b=-3}.</p></div>
     </div>
     <div class="q" data-answers="1/2;0.5" data-mode="value">
       <p class="qtext">Work out {m:int(0, pi) sin^2(theta)d theta}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
@@ -378,21 +379,21 @@
       </ul>
       <div class="solution"><p>{m:int(0, pi)} {m:(frac(1, 2)-frac(1, 2)cos(2theta)) d theta} {m:=} {m:[frac(theta, 2)-frac(sin(2theta), 4)]_0^pi} {m:=frac(pi, 2)}, so {m:k=frac(1, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">Find the area of the region bounded by the curve {m:r=4sin(theta)} and the half-lines {m:theta=0} and {m:theta=pi}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
-      <ol class="ladder"><li>{m:r^2=16sin^2(theta)=8-8cos(2theta)}.</li><li>{m:A=frac(1, 2)int(0, pi)} {m:(8-8cos(2theta)) d theta}.</li></ol>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">Find the area of the region bounded by the curve {m:r=10sin(theta)} and the half-lines {m:theta=0} and {m:theta=pi}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
+      <ol class="ladder"><li>{m:r^2=100sin^2(theta)=50-50cos(2theta)}.</li><li>{m:A=frac(1, 2)int(0, pi)} {m:(50-50cos(2theta)) d theta}.</li></ol>
       <ul class="wrong">
-        <li data-if="8">Leaving out the {m:frac(1, 2)} gives {m:16*frac(pi, 2)=8pi}, so {m:k=8}. The area is {m:frac(1, 2)*16*frac(pi, 2)=4pi}.</li>
-        <li data-if="16">That leaves out the {m:frac(1, 2)} and also treats {m:sin^2(theta)} as 1. Dropping both gives {m:16pi}, so {m:k=16}; either slip alone gives only k=8. Over 0 to {m:pi}, {m:sin^2(theta)} averages {m:frac(1, 2)}.</li>
+        <li data-if="50">Leaving out the {m:frac(1, 2)} gives {m:100*frac(pi, 2)=50pi}, so {m:k=50}. The area is {m:frac(1, 2)*100*frac(pi, 2)=25pi}.</li>
+        <li data-if="100">That leaves out the {m:frac(1, 2)} and also treats {m:sin^2(theta)} as 1. Dropping both gives {m:100pi}, so {m:k=100}; either slip alone gives only {m:k=50}. {m:sin^2(theta)=frac(1, 2)} {m:-frac(1, 2)cos(2theta)}, and from 0 to {m:pi} the {m:cos(2theta)} part integrates to 0, so only the {m:frac(1, 2)} is left.</li>
       </ul>
-      <div class="solution"><p>{m:A=4[theta-frac(sin(2theta), 2)]_0^pi} {m:=4pi}, so {m:k=4}.</p></div>
+      <div class="solution"><p>{m:A=25[theta-frac(sin(2theta), 2)]_0^pi} {m:=25pi}, so {m:k=25}.</p></div>
     </div>
     <div class="q" data-answers="25/4;6.25" data-mode="value">
       <p class="qtext">Find the area of the region bounded by the curve {m:r=5cos(theta)} and the half-lines {m:theta=-frac(pi, 2)} and {m:theta=frac(pi, 2)}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
       <ol class="ladder"><li>{m:r^2=25cos^2(theta)} {m:=frac(25, 2)(1+cos(2theta))}.</li><li>{m:A=frac(1, 2)int(-pi/2, pi/2)} {m:frac(25, 2)(1+cos(2theta)) d theta}.</li></ol>
       <ul class="wrong">
         <li data-if="25/2;12.5">Leaving out the {m:frac(1, 2)} gives {m:25*frac(pi, 2)=frac(25pi, 2)}, so {m:k=frac(25, 2)}. The area is {m:frac(25pi, 4)}.</li>
-        <li data-if="25">That treats {m:cos^2(theta)} as 1, with no half: {m:25pi}, so {m:k=25}. {m:cos^2(theta)} averages {m:frac(1, 2)}, not 1.</li>
+        <li data-if="25">That treats {m:cos^2(theta)} as 1, with no half: {m:25pi}, so {m:k=25}. {m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)}, and from {m:-frac(pi, 2)} to {m:frac(pi, 2)} the {m:cos(2theta)} part integrates to 0, so only the {m:frac(1, 2)} is left, not 1.</li>
       </ul>
       <div class="solution"><p>{m:A=frac(25, 4)} {m:[theta+frac(sin(2theta), 2)]_(frac(-pi, 2))^(frac(pi, 2))} {m:=frac(25, 4)pi}, so {m:k=frac(25, 4)}. It is a circle of diameter 5, and {m:pi*(frac(5, 2))^2=frac(25pi, 4)}.</p></div>
     </div>
@@ -401,27 +402,27 @@
       <ol class="ladder"><li>{m:r^2=1+2sin(theta)+sin^2(theta)}. Use the identity for {m:sin^2(theta)}.</li><li>Over a whole turn the {m:sin(theta)} term and the {m:cos(2theta)} term both integrate to 0.</li></ol>
       <ul class="wrong">
         <li data-if="3">Leaving out the {m:frac(1, 2)} gives {m:3pi}, so {m:k=3}. The area is {m:frac(3pi, 2)}.</li>
-        <li data-if="2">That treats {m:sin^2(theta)} as 1 over the whole turn, which gives {m:frac(1, 2)(2pi+2pi)=2pi}. Over a whole turn {m:sin^2(theta)} has area {m:pi}, not {m:2pi}, so the area is {m:frac(1, 2)(2pi+pi)=frac(3pi, 2)}.</li>
+        <li data-if="2">That treats {m:sin^2(theta)} as 1 over the whole turn, which gives {m:frac(1, 2)(2pi+2pi)=2pi}. Over a whole turn {m:int() sin^2(theta) d theta} is {m:pi}, not {m:2pi}, because only the {m:frac(1, 2)} of {m:frac(1, 2)-frac(1, 2)cos(2theta)} is left. So the area is {m:frac(1, 2)(2pi+pi)=frac(3pi, 2)}.</li>
       </ul>
       <div class="solution"><p>{m:r^2=frac(3, 2)+2sin(theta)} {m:-frac(1, 2)cos(2theta)}, so {m:A=frac(1, 2)*frac(3, 2)*2pi} {m:=frac(3pi, 2)} and {m:k=frac(3, 2)}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">Find the area enclosed by the curve {m:r=2(1+cos(theta))}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
-      <ol class="ladder"><li>{m:r^2=4(1+2cos(theta)+cos^2(theta))}.</li><li>The cosine terms add up to 0 over a whole turn, and {m:cos^2(theta)} contributes {m:frac(1, 2)} on average.</li></ol>
+      <ol class="ladder"><li>{m:r^2=4(1+2cos(theta)+cos^2(theta))}.</li><li>{m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)}. Over a whole turn the cosine terms integrate to 0, so only the constant terms are left.</li></ol>
       <ul class="wrong">
         <li data-if="12">Leaving out the {m:frac(1, 2)} gives {m:12pi}, so {m:k=12}. The area is {m:6pi}.</li>
-        <li data-if="8">That replaces {m:cos^2(theta)} by 1: {m:frac(1, 2)int(0, 2pi)} {m:4(2+2cos(theta)) d theta=8pi}, so {m:k=8}. Over a whole turn {m:cos^2(theta)} has area {m:pi}, not {m:2pi}, so the area is {m:6pi}.</li>
+        <li data-if="8">That replaces {m:cos^2(theta)} by 1: {m:frac(1, 2)int(0, 2pi)} {m:4(2+2cos(theta)) d theta=8pi}, so {m:k=8}. Over a whole turn {m:int() cos^2(theta) d theta} is {m:pi}, not {m:2pi}, because only the {m:frac(1, 2)} of {m:frac(1, 2)+frac(1, 2)cos(2theta)} is left. So the area is {m:6pi}.</li>
       </ul>
       <div class="solution"><p>{m:r^2} {m:=4(frac(3, 2)+2cos(theta)+frac(1, 2)cos(2theta))}, so {m:A=frac(1, 2)*4*frac(3, 2)*2pi=6pi} and {m:k=6}.</p></div>
     </div>
-    <div class="q" data-answers="9/2;4.5" data-mode="value">
-      <p class="qtext">Find the area enclosed by the curve {m:r=2+cos(theta)}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
-      <ol class="ladder"><li>{m:r^2=4+4cos(theta)+cos^2(theta)}.</li><li>{m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)}.</li></ol>
+    <div class="q" data-answers="33/2;16.5" data-mode="value">
+      <p class="qtext">Find the area enclosed by the curve {m:r=4+cos(theta)}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
+      <ol class="ladder"><li>{m:r^2=16+8cos(theta)+cos^2(theta)}.</li><li>{m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)}.</li></ol>
       <ul class="wrong">
-        <li data-if="9">Leaving out the {m:frac(1, 2)} gives {m:9pi}, so {m:k=9}. The area is {m:frac(9pi, 2)}.</li>
-        <li data-if="4">That drops the {m:cos^2(theta)} term: {m:(2+cos(theta))^2} is not {m:4+4cos(theta)}. The {m:cos^2(theta)} term adds {m:frac(1, 2)} to the 4, so {m:r^2} averages {m:frac(9, 2)} and the area is {m:frac(9pi, 2)}.</li>
+        <li data-if="33">Leaving out the {m:frac(1, 2)} gives {m:33pi}, so {m:k=33}. The area is {m:frac(33pi, 2)}.</li>
+        <li data-if="16">That drops the {m:cos^2(theta)} term: {m:(4+cos(theta))^2} is not {m:16+8cos(theta)}. The {m:cos^2(theta)} term gives a constant {m:frac(1, 2)} as well, so the constant term of {m:r^2} is {m:frac(33, 2)} and the area is {m:frac(33pi, 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:r^2=frac(9, 2)+4cos(theta)} {m:+frac(1, 2)cos(2theta)}, so {m:A=frac(1, 2)*frac(9, 2)*2pi} {m:=frac(9pi, 2)} and {m:k=frac(9, 2)}.</p></div>
+      <div class="solution"><p>{m:r^2=frac(33, 2)+8cos(theta)} {m:+frac(1, 2)cos(2theta)}, so {m:A=frac(1, 2)*frac(33, 2)*2pi} {m:=frac(33pi, 2)} and {m:k=frac(33, 2)}.</p></div>
     </div>
     <div class="q" data-answers="10.461" data-mode="value">
       <p class="qtext">Find the area of the region bounded by the curve {m:r=3+sin(theta)} and the half-lines {m:theta=0} and {m:theta=frac(pi, 2)}. Give your answer to 3 decimal places.</p>
@@ -465,17 +466,17 @@
       <li><b>The whole curve.</b> If {m:r>=0} for a whole turn, as for a cardioid, integrate from 0 to {m:2pi}. If the curve is symmetrical, find the area of one half and double it.</li>
     </ul>
     <div class="key">
-      <p><b>Key idea:</b> for a loop or a petal, the limits are the two angles either side of it where {m:r=0}. For a curve drawn for {m:r>=0} with several petals, find the area of one petal and multiply by the number of petals. Do not integrate a rose over {m:0} to {m:2pi}: for {m:r=a cos(n theta)} with {m:n} odd the negative values of {m:r} draw the same petals a second time, so you count every petal twice.</p>
+      <p><b>Key idea:</b> for a loop or a petal, the limits are the two angles either side of it where {m:r=0}. For a curve drawn for {m:r>=0} with several petals, find the area of one petal and multiply by the number of petals. Do not integrate a rose over {m:0} to {m:2pi}: {m:r^2} is positive on the stretches where {m:r<0} too, so the whole-turn integral always comes out as twice the area drawn for {m:r>=0}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: use symmetry to halve the work</h3>
-      <p>Find the area enclosed by the cardioid {m:r=2(1+cos(theta))}.</p>
+      <p>Find the area enclosed by the cardioid {m:r=4(1+cos(theta))}.</p>
       <ol class="steps">
         <li>The curve is symmetrical about the initial line, so the area is twice the area above it: {m:A=2*frac(1, 2)int(0, pi) r^2 d theta}.</li>
-        <li>{m:r^2=4(1+cos(theta))^2=6+8cos(theta)} {m:+2cos(2theta)}, using {m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)}.</li>
-        <li>{m:A=} {m:[6theta+8sin(theta)+sin(2theta)]_0^pi} {m:=6pi}.</li>
+        <li>{m:r^2=16(1+cos(theta))^2=24+32cos(theta)} {m:+8cos(2theta)}, using {m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)}.</li>
+        <li>{m:A=} {m:[24theta+32sin(theta)+4sin(2theta)]_0^pi} {m:=24pi}.</li>
       </ol>
-      <p>The area is {m:6pi}, about 18.850. Going once round, from 0 to {m:2pi}, gives the same answer without using symmetry.</p>
+      <p>The area is {m:24pi}, about 75.398. Going once round, from 0 to {m:2pi}, gives the same answer without using symmetry.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the limits come from where r is zero</h3>
@@ -495,7 +496,7 @@
         <li>The curve has 3 petals of the same size, one for each stretch of {m:theta} where {m:r>=0}.</li>
         <li>Each petal has area {m:frac(pi, 3)}, from the last example.</li>
       </ol>
-      <p>So the area is {m:3*frac(pi, 3)=pi}. Do not integrate over a whole turn: {m:frac(1, 2)int(0, 2pi)} {m:4cos^2(3theta) d theta=2pi}, which is twice as much, because for {m:theta} where {m:r<0} the point is plotted on the opposite side, on top of a petal you have already counted.</p>
+      <p>So the area is {m:3*frac(pi, 3)=pi}. Do not integrate over a whole turn: {m:frac(1, 2)int(0, 2pi)} {m:4cos^2(3theta) d theta=2pi}, which is twice as much, because {m:r^2} is positive on every stretch, including the three where {m:r<0} and nothing is drawn. Those add {m:3*frac(pi, 3)} more.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a petal that starts at the initial line</h3>
@@ -511,7 +512,7 @@
       <h3>Worked example: the outer loop of a limacon</h3>
       <p>Find the area enclosed by the curve {m:r=1+2cos(theta)}, drawn for {m:r>=0}.</p>
       <ol class="steps">
-        <li>{m:r=0} when {m:cos(theta)=-frac(1, 2)}, so {m:theta=+-frac(2pi, 3)}. For {m:r>=0} the loop runs from {m:-frac(2pi, 3)} to {m:frac(2pi, 3)}.</li>
+        <li>{m:r=0} when {m:cos(theta)=-frac(1, 2)}, so {m:theta=+-frac(2pi, 3)}. For {m:r>=0} the loop runs from {m:-frac(2pi, 3)} to {m:frac(2pi, 3)}. It is symmetrical about the initial line, so find the part above it and double.</li>
         <li>{m:r^2=1+4cos(theta)+4cos^2(theta)=3} {m:+4cos(theta)+2cos(2theta)}.</li>
         <li>{m:A=frac(1, 2)*2int(0, 2pi/3)} {m:(3+4cos(theta)+2cos(2theta)) d theta} {m:=} {m:[3theta+4sin(theta)+sin(2theta)]_0^(frac(2pi, 3))}</li>
         <li>At {m:frac(2pi, 3)}: {m:2pi+2sqrt(3)-frac(sqrt(3), 2)}. At 0: 0.</li>
@@ -536,6 +537,16 @@
         <li>The sine term is 0 at both limits, so {m:A=frac(a^2, 4)*frac(pi, n)}.</li>
       </ol>
       <p>One petal has area {m:frac(pi a^2, 4n)}. With {m:a=2} and {m:n=3} this is {m:frac(pi, 3)}, as before. All {m:n} petals of {m:r=a cos(n theta)}, drawn for {m:r>=0}, have total area {m:frac(pi a^2, 4)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve given as r squared</h3>
+      <p>Find the area enclosed by the curve {m:r^2=4cos(2theta)}, with {m:r>=0}, for {m:-frac(pi, 4)<=theta<=frac(pi, 4)}.</p>
+      <ol class="steps">
+        <li>The curve exists only where {m:r^2>=0}, that is where {m:cos(2theta)>=0}. That holds between {m:-frac(pi, 4)} and {m:frac(pi, 4)}, and {m:r=0} at both ends, so this is one loop.</li>
+        <li>The formula needs {m:r^2}, and the equation gives it: {m:A=frac(1, 2)int(-pi/4, pi/4)} {m:4cos(2theta) d theta} {m:=[sin(2theta)]_(frac(-pi, 4))^(frac(pi, 4))}.</li>
+        <li>{m:sin(frac(pi, 2))-sin(-frac(pi, 2))=1-(-1)}.</li>
+      </ol>
+      <p>So {m:A=2}. You never need {m:r} itself, because the formula uses {m:r^2}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -589,14 +600,14 @@
       </ul>
       <div class="solution"><p>One petal has area {m:frac(36pi, 20)=frac(9pi, 5)}, and there are five petals, so {m:A=9pi} and {m:k=9}.</p></div>
     </div>
-    <div class="q" data-answers="9/4;2.25" data-mode="value">
-      <p class="qtext">Find the area enclosed by the curve {m:r=3cos(2theta)}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
-      <ol class="ladder"><li>For {m:r>=0}, {m:r=3cos(2theta)} has 2 petals, with {m:a=3} and {m:n=2}.</li><li>All the petals together have area {m:frac(pi a^2, 4)}.</li></ol>
+    <div class="q" data-answers="25/4;6.25" data-mode="value">
+      <p class="qtext">Find the area enclosed by the curve {m:r=5cos(2theta)}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
+      <ol class="ladder"><li>For {m:r>=0}, {m:r=5cos(2theta)} has 2 petals, with {m:a=5} and {m:n=2}.</li><li>All the petals together have area {m:frac(pi a^2, 4)}.</li></ol>
       <ul class="wrong">
-        <li data-if="9/2;4.5">That integrates over a whole turn, which includes the stretches where {m:r<0}, so it counts four petals instead of the two petals drawn for {m:r>=0}: {m:frac(9pi, 2)}, so {m:k=frac(9, 2)}.</li>
-        <li data-if="9/8;1.125">That is one petal, {m:frac(9pi, 8)}, so {m:k=frac(9, 8)}. The curve has two petals for {m:r>=0}.</li>
+        <li data-if="25/2;12.5">That integrates over a whole turn, which includes the stretches where {m:r<0}. {m:r^2} is positive there too, so it counts the area twice: {m:frac(25pi, 2)}, so {m:k=frac(25, 2)}.</li>
+        <li data-if="25/8;3.125">That is one petal, {m:frac(25pi, 8)}, so {m:k=frac(25, 8)}. The curve has two petals for {m:r>=0}.</li>
       </ul>
-      <div class="solution"><p>Each petal is {m:frac(9pi, 8)}, so two petals have {m:frac(9pi, 4)}, which is {m:frac(pi a^2, 4)} with {m:a=3}. So {m:k=frac(9, 4)}.</p></div>
+      <div class="solution"><p>Each petal is {m:frac(pi a^2, 4n)=frac(25pi, 8)}, so two petals have {m:frac(25pi, 4)}, which is {m:frac(pi a^2, 4)} with {m:a=5}. So {m:k=frac(25, 4)}.</p></div>
     </div>
     <div class="q" data-answers="27/2;13.5" data-mode="value">
       <p class="qtext">Find the area enclosed by the curve {m:r=3(1+cos(theta))}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
@@ -607,14 +618,14 @@
       </ul>
       <div class="solution"><p>{m:A=frac(1, 2)*9*frac(3, 2)*2pi} {m:=frac(27pi, 2)}, so {m:k=frac(27, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="27" data-mode="value">
-      <p class="qtext">Find the area of the region bounded by the curve {m:r=6(1+cos(theta))} and the half-lines {m:theta=0} and {m:theta=pi}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
-      <ol class="ladder"><li>From 0 to {m:pi} is the half of the cardioid above the initial line.</li><li>{m:r^2=54+72cos(theta)+18cos(2theta)}.</li></ol>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">Find the area of the region bounded by the curve {m:r=8(1+cos(theta))} and the half-lines {m:theta=0} and {m:theta=pi}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
+      <ol class="ladder"><li>From 0 to {m:pi} is the half of the cardioid above the initial line.</li><li>{m:r^2=96+128cos(theta)+32cos(2theta)}.</li></ol>
       <ul class="wrong">
-        <li data-if="54">That is the whole cardioid, {m:54pi}, so {m:k=54}. From 0 to {m:pi} you have only the half above the initial line.</li>
-        <li data-if="27/2;13.5">That wrongly halves the area {m:27pi} a second time, giving {m:frac(27pi, 2)}. The {m:frac(1, 2)} in the formula is already counted in {m:27pi}, and from 0 to {m:pi} is the half of the curve above the initial line, so the area is {m:27pi}.</li>
+        <li data-if="96">That is the whole cardioid, {m:96pi}, so {m:k=96}. From 0 to {m:pi} you have only the half above the initial line.</li>
+        <li data-if="24">That wrongly halves the area {m:48pi} a second time, giving {m:24pi}. The {m:frac(1, 2)} in the formula is already counted in {m:48pi}, and from 0 to {m:pi} is the half of the curve above the initial line, so the area is {m:48pi}.</li>
       </ul>
-      <div class="solution"><p>{m:A=frac(1, 2)} {m:[54theta+72sin(theta)+9sin(2theta)]_0^pi} {m:=frac(1, 2)*54pi=27pi}, so {m:k=27}.</p></div>
+      <div class="solution"><p>{m:A=frac(1, 2)} {m:[96theta+128sin(theta)+16sin(2theta)]_0^pi} {m:=frac(1, 2)*96pi=48pi}, so {m:k=48}.</p></div>
     </div>
     <div class="q" data-answers="2.220" data-mode="value">
       <p class="qtext">Find the area enclosed by the curve {m:r=frac(1, 2)+cos(theta)}, drawn for {m:r>=0}. Give your answer to 3 decimal places.</p>
@@ -647,11 +658,11 @@
     <div class="q" data-type="mc">
       <p class="qtext">The rose {m:r=a cos(3theta)}, drawn for {m:r>=0}, has three petals. A student works out {m:frac(1, 2)int(0, 2pi) r^2 d theta}. What does the answer show?</p>
       <ul class="options">
-        <li data-correct>Twice the area of the three petals, because the negative values of r are drawn on top of the petals again</li>
-        <li data-why="The integral over a whole turn includes the stretches where r is negative. For three petals, those stretches are drawn on top of the same three petals, so each petal is counted twice.">The area of the three petals</li>
+        <li data-correct>Twice the area of the three petals, because r squared is positive on the stretches where r is negative too</li>
+        <li data-why="The integral over a whole turn includes the stretches where r is negative. Nothing is drawn there for r at least 0, but r squared is positive, and those stretches add as much area again.">The area of the three petals</li>
         <li data-why="The integrand is r squared, which is never negative. Squaring turns a negative r into a positive number, so no part cancels and the answer is not zero.">Zero, because the positive and negative parts cancel</li>
       </ul>
-      <ol class="ladder"><li>The integrand is {m:r^2}. Can it be negative?</li><li>Where {m:r<0}, the point is plotted on the opposite side of the pole.</li></ol>
+      <ol class="ladder"><li>The integrand is {m:r^2}. Can it be negative?</li><li>Where {m:r<0}, nothing is drawn for {m:r>=0}, but {m:r^2} is still positive.</li></ol>
       <div class="solution"><p>{m:frac(1, 2)int(0, 2pi)} {m:a^2cos^2(3theta) d theta} {m:=frac(pi a^2, 2)}, while the three petals have area {m:frac(pi a^2, 4)}. The integral is twice as big.</p></div>
     </div>
   </div>
@@ -660,9 +671,9 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Between two curves</h2>
-    <p>To find a region between two curves, take the thin sector of the outer curve and cut off the thin sector of the inner curve. The area of what is left is {m:frac(1, 2)R^2 d theta} {m:-frac(1, 2)r^2 d theta}. Add these up over the angles where {m:R} is the outer curve. The limits come from the angles where the two curves meet.</p>
+    <p>To find a region between two curves, write {m:R} for the distance from the pole to the outer curve at angle {m:theta}, and {m:r} for the distance to the inner curve. Take the thin sector of the outer curve and cut off the thin sector of the inner curve. The area of what is left is {m:frac(1, 2)R^2 d theta} {m:-frac(1, 2)r^2 d theta}. Add these up over the angles where {m:R} is the outer curve. The limits come from the angles where the two curves meet.</p>
     <div class="key">
-      <p><b>Key idea:</b> the area of the region between an outer curve {m:r=R(theta)} and an inner curve {m:r=r(theta)} is {m:A=frac(1, 2)int(alpha, beta)} {m:(R^2-r^2) d theta}. Square each curve first, then subtract. Find the meeting angles by solving {m:R(theta)=r(theta)}, and test an angle between them to see which curve is outer. The curves may also meet at the pole, which this equation misses: check separately. If the outer curve changes, split the integral at the meeting angle.</p>
+      <p><b>Key idea:</b> the area of the region between an outer curve, at distance {m:R}, and an inner curve, at distance {m:r}, is {m:A=frac(1, 2)int(alpha, beta)} {m:(R^2-r^2) d theta}. Square each curve first, then subtract. Find the meeting angles by setting the two values of {m:r} equal, and test an angle between them to see which curve is outer. The curves may also meet at the pole, which this equation misses: check separately. If the outer curve changes, split the integral at the meeting angle.</p>
     </div>
     <div class="worked">
       <h3>Worked example: inside one curve and outside another</h3>
@@ -678,27 +689,28 @@
       <p>The area is {m:8+pi}, about 11.142.</p>
     </div>
     <div class="worked">
-      <h3>Worked example: inside both curves</h3>
-      <p>Find the area of the region inside both the cardioid {m:r=1+cos(theta)} and the circle {m:r=3cos(theta)}.</p>
-      <figure class="figure-lg">{fig:polar-area-common}</figure>
-      <ol class="steps">
-        <li>They meet where {m:1+cos(theta)=3cos(theta)}, so {m:cos(theta)=frac(1, 2)} and {m:theta=+-frac(pi, 3)}.</li>
-        <li>Test {m:theta=0}: the cardioid has {m:r=2} and the circle has {m:r=3}. So between {m:-frac(pi, 3)} and {m:frac(pi, 3)} the cardioid is the inner curve. Beyond {m:frac(pi, 3)} the circle is the inner curve, down to {m:theta=frac(pi, 2)}, where it reaches the pole.</li>
-        <li>By symmetry, double the part above the initial line: {m:A=int(0, pi/3)} {m:(1+cos(theta))^2 d theta} {m:+int(pi/3, pi/2)} {m:9cos^2(theta) d theta}.</li>
-        <li>First part: {m:[frac(3theta, 2)+2sin(theta)+frac(sin(2theta), 4)]_0^(frac(pi, 3))} {m:=frac(pi, 2)+frac(9sqrt(3), 8)}.</li>
-        <li>Second part: {m:[frac(9theta, 2)+frac(9sin(2theta), 4)]_(frac(pi, 3))^(frac(pi, 2))} {m:=frac(9pi, 4)} {m:-(frac(3pi, 2)+frac(9sqrt(3), 8))} {m:=frac(3pi, 4)-frac(9sqrt(3), 8)}.</li>
-        <li>Add: the {m:sqrt(3)} terms cancel.</li>
-      </ol>
-      <p>The area is {m:frac(pi, 2)+frac(3pi, 4)} {m:=frac(5pi, 4)}, about 3.927.</p>
-    </div>
-    <div class="worked">
       <h3>Worked example: which curve is the outer one?</h3>
       <p>The curves {m:r=1+cos(theta)} and {m:r=3cos(theta)} meet at {m:theta=+-frac(pi, 3)}. Which is the outer curve for {m:0<theta<frac(pi, 3)}?</p>
       <ol class="steps">
         <li>Pick an angle between the meeting angles, such as {m:theta=frac(pi, 6)}.</li>
         <li>Cardioid: {m:r=1+cos(frac(pi, 6))=1} {m:+frac(sqrt(3), 2)=1.866}. Circle: {m:r=3cos(frac(pi, 6))} {m:=frac(3sqrt(3), 2)=2.598}.</li>
       </ol>
-      <p>The circle is further out, so it is the outer curve for {m:0<theta<frac(pi, 3)}. Beyond {m:frac(pi, 3)} the order swaps, so the integral has to be split at {m:frac(pi, 3)} when you want the region inside both.</p>
+      <p>The circle is further out, so it is the outer curve for {m:0<theta<frac(pi, 3)}. Beyond {m:frac(pi, 3)} the order swaps, so the integral has to be split at {m:frac(pi, 3)} when you want the region inside both. The next example does that.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: inside both curves</h3>
+      <p>Find the area of the region inside both the cardioid {m:r=1+cos(theta)} and the circle {m:r=3cos(theta)}.</p>
+      <figure class="figure-lg">{fig:polar-area-common}</figure>
+      <ol class="steps">
+        <li>They meet where {m:1+cos(theta)=3cos(theta)}, so {m:cos(theta)=frac(1, 2)} and {m:theta=+-frac(pi, 3)}.</li>
+        <li>A point is inside both curves only if it is nearer the pole than both. So at each angle the region stops at the inner curve, and nothing is subtracted.</li>
+        <li>Test {m:theta=0}: the cardioid has {m:r=2} and the circle has {m:r=3}. So between {m:-frac(pi, 3)} and {m:frac(pi, 3)} the cardioid is the inner curve. Test {m:theta=frac(pi, 2)}: the circle has {m:r=0} and the cardioid has {m:r=1}. So beyond {m:frac(pi, 3)} the circle is the inner curve, down to {m:theta=frac(pi, 2)}, where it reaches the pole.</li>
+        <li>By symmetry, double the part above the initial line: {m:A=int(0, pi/3)} {m:(1+cos(theta))^2 d theta} {m:+int(pi/3, pi/2)} {m:9cos^2(theta) d theta}.</li>
+        <li>First part: {m:[frac(3theta, 2)+2sin(theta)+frac(sin(2theta), 4)]_0^(frac(pi, 3))} {m:=frac(pi, 2)+frac(9sqrt(3), 8)}.</li>
+        <li>Second part: {m:[frac(9theta, 2)+frac(9sin(2theta), 4)]_(frac(pi, 3))^(frac(pi, 2))} {m:=frac(9pi, 4)} {m:-(frac(3pi, 2)+frac(9sqrt(3), 8))} {m:=frac(3pi, 4)-frac(9sqrt(3), 8)}.</li>
+        <li>Add: the {m:sqrt(3)} terms cancel.</li>
+      </ol>
+      <p>The area is {m:frac(pi, 2)+frac(3pi, 4)} {m:=frac(5pi, 4)}, about 3.927.</p>
     </div>
     <div class="worked">
       <h3>Worked example: two circles</h3>
@@ -717,7 +729,7 @@
         <li>Setting {m:2cos(theta)=2sin(theta)} gives only {m:theta=frac(pi, 4)}, where {m:r=sqrt(2)}.</li>
         <li>Both curves also pass through the pole, but at different angles, so no single {m:theta} gives {m:r=0} for both.</li>
       </ol>
-      <p>The curves meet at {m:(sqrt(2), frac(pi, 4))} and at the pole. Setting {m:r_1=r_2} always misses the pole when the curves reach it at different angles, so check it separately.</p>
+      <p>The curves meet at {m:(sqrt(2), frac(pi, 4))} and at the pole. Setting the two values of {m:r} equal always misses the pole when the curves reach it at different angles, so check it separately.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -800,7 +812,7 @@
     </div>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">Find the area of the region inside both the curve {m:r=2+2cos(theta)} and the curve {m:r=6cos(theta)}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
-      <ol class="ladder"><li>The curves meet where {m:2+2cos(theta)=6cos(theta)}, which is {m:cos(theta)=frac(1, 2)}.</li><li>This is the earlier region with every length doubled, so its area is 4 times as big.</li></ol>
+      <ol class="ladder"><li>The curves meet where {m:2+2cos(theta)=6cos(theta)}, which is {m:cos(theta)=frac(1, 2)}.</li><li>This is the region inside both {m:r=1+cos(theta)} and {m:r=3cos(theta)}, from the worked example in this lesson, with every length doubled. By the scaling rule in lesson 2 its area is {m:2^2=4} times as big.</li></ol>
       <ul class="wrong">
         <li data-if="9">That is the whole circle {m:r=6cos(theta)}, of radius 3, {m:9pi}, so {m:k=9}. The region inside both curves is only part of the circle.</li>
         <li data-if="10">That leaves out the {m:frac(1, 2)}: {m:10pi}, so {m:k=10}. The area is {m:5pi}.</li>
@@ -818,14 +830,14 @@
       <div class="solution"><p>The thin slice has area {m:frac(1, 2)R^2 d theta} {m:-frac(1, 2)r^2 d theta}, so {m:A=frac(1, 2)int()(R^2-r^2) d theta}. {m:(R-r)^2} is not {m:R^2-r^2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">How many points do the curves {m:r=2cos(theta)} and {m:r=2sin(theta)} have in common?</p>
+      <p class="qtext">How many points do the curves {m:r=1+cos(theta)} and {m:r=1-cos(theta)} have in common?</p>
       <ul class="options">
-        <li data-correct>Two: the pole and one other point</li>
-        <li data-why="Setting the two equal finds only that point. Both curves also pass through the pole, but at different angles, theta equal to pi over 2 for the first and 0 for the second, so setting them equal never finds the pole.">One: only the point where theta is pi over 4</li>
-        <li data-why="The two circles can meet in at most two points. One is the pole and the other is where theta is pi over 4. A third meeting point would need the equation to have a second solution in the stretch where both r values are positive.">Three: the pole and two other points</li>
+        <li data-correct>Three: the pole and two other points</li>
+        <li data-why="Setting the two equal finds only those two. Both curves also pass through the pole, but at different angles, theta equal to pi for the first and 0 for the second, so setting them equal never finds the pole.">Two: the points where theta is pi over 2 and 3 pi over 2</li>
+        <li data-why="Setting one plus cos theta equal to one minus cos theta gives cos theta equal to 0. That has two solutions in a whole turn, pi over 2 and 3 pi over 2, and both curves have r equal to 1 there.">One: only the pole</li>
       </ul>
-      <ol class="ladder"><li>Solve {m:2cos(theta)=2sin(theta)} for the angle.</li><li>Then check whether both curves pass through the pole.</li></ol>
-      <div class="solution"><p>{m:tan(theta)=1} gives {m:theta=frac(pi, 4)}, where {m:r=sqrt(2)}. Both curves also pass through the pole. That is two points.</p></div>
+      <ol class="ladder"><li>Solve {m:1+cos(theta)=1-cos(theta)} for the angle, over a whole turn.</li><li>Then check whether both curves pass through the pole.</li></ol>
+      <div class="solution"><p>{m:cos(theta)=0} gives {m:theta=frac(pi, 2)} and {m:theta=frac(3pi, 2)}, where {m:r=1} on both curves. Both curves also pass through the pole: {m:r=1+cos(theta)} at {m:theta=pi} and {m:r=1-cos(theta)} at {m:theta=0}. That is three points.</p></div>
     </div>
   </div>
 </section>
@@ -893,9 +905,9 @@
       <p>Find the area of the inner loop of the curve {m:r=1+sqrt(2)cos(theta)}, in steps.</p>
       <ol class="steps">
         <li>{m:r<0} for {m:frac(3pi, 4)<theta<frac(k pi, 4)}, where {m:k=}<span class="blank" data-answers="5">___</span>.</li>
-        <li>{m:A=frac(1, 2)} {m:[F(theta)]} from {m:theta=frac(3pi, 4)} to {m:frac(5pi, 4)}, where {m:F(theta)=2theta+2sqrt(2)sin(theta)} {m:+frac(1, 2)sin(2theta)}. That is {m:frac(1, 2)(pi-b)}, where {m:b=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>{m:r^2=2+2sqrt(2)cos(theta)+cos(2theta)}, so {m:A=frac(1, 2)} {m:[F(theta)]} from {m:theta=frac(3pi, 4)} to {m:frac(5pi, 4)}, where {m:F(theta)=2theta+2sqrt(2)sin(theta)} {m:+frac(1, 2)sin(2theta)}. That is {m:frac(1, 2)(pi-b)}, where {m:b=}<span class="blank" data-answers="3">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The area of the inner loop is {m:frac(pi-3, 2)}, about 0.071.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:F(frac(5pi, 4))=frac(5pi, 2)-frac(3, 2)} and {m:F(frac(3pi, 4))=frac(3pi, 2)+frac(3, 2)}. Their difference is {m:pi-3}, so the area of the inner loop is {m:frac(pi-3, 2)}, about 0.071.</p></details>
     </div>
   </div>
 </section>
@@ -991,7 +1003,7 @@
 <section>
   <div class="wrap narrow">
     <h2>Prove it</h2>
-    <p>You used the formula for the area without proof. Here is why it works, and one result that you are asked to show in exam questions: the area of a cardioid. The first proof uses only the area of a sector and the idea of an integral as a limit of a sum.</p>
+    <p>You used the formula for the area without proof. Here is why it works, and one result worth knowing: the area of a cardioid. The first proof uses only the area of a sector and the idea of an integral as a limit of a sum.</p>
     <div class="worked">
       <h3>Worked proof: the area formula</h3>
       <p>Show that the area of the region bounded by {m:r=f(theta)} and the half-lines {m:theta=alpha} and {m:theta=beta} is {m:frac(1, 2)int(alpha, beta)} {m:r^2 d theta}.</p>
@@ -1070,14 +1082,14 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] The spiral is {m:r=a theta}, with {m:a>0}. Show that the area swept in its first turn, from {m:theta=0} to {m:theta=2pi}, is {m:frac(4pi^3 a^2, 3)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Square {m:r}, then integrate {m:theta^2}.</li><li>{m:(2pi)^3=8pi^3}.</li></ol>
+      <p class="qtext">[3 marks] The spiral is {m:r=a theta}, with {m:a>0}. Show that the area swept in its second turn, from {m:theta=2pi} to {m:theta=4pi}, is {m:frac(28pi^3 a^2, 3)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Square {m:r}, then integrate {m:theta^2}.</li><li>{m:(4pi)^3=64pi^3} and {m:(2pi)^3=8pi^3}.</li></ol>
       <div class="solution">
-        <p>{m:A=frac(1, 2)int(0, 2pi)} {m:a^2theta^2 d theta=frac(1, 2)a^2} {m:[frac(theta^3, 3)]_0^(2pi)} {m:=frac(1, 2)a^2*frac(8pi^3, 3)} {m:=frac(4pi^3 a^2, 3)}.</p>
+        <p>{m:A=frac(1, 2)int(2pi, 4pi)} {m:a^2theta^2 d theta=frac(1, 2)a^2} {m:[frac(theta^3, 3)]_(2pi)^(4pi)} {m:=frac(1, 2)a^2*frac(64pi^3-8pi^3, 3)} {m:=frac(28pi^3 a^2, 3)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:frac(1, 2)int(0, 2pi)} {m:(a theta)^2 d theta}</li>
-          <li><b>A1</b> for {m:frac(1, 2)a^2} {m:[frac(theta^3, 3)]_0^(2pi)}</li>
-          <li><b>A1</b> for {m:frac(4pi^3 a^2, 3)}</li>
+          <li><b>M1</b> for {m:frac(1, 2)int(2pi, 4pi)} {m:(a theta)^2 d theta}</li>
+          <li><b>A1</b> for {m:frac(1, 2)a^2} {m:[frac(theta^3, 3)]_(2pi)^(4pi)}</li>
+          <li><b>A1</b> for {m:frac(28pi^3 a^2, 3)}</li>
         </ul>
       </div>
     </div>
@@ -1143,23 +1155,23 @@
       </ul>
       <div class="solution"><p>{m:frac(beta^3, 6)=frac(9, 2)} gives {m:beta^3=27}, so {m:beta=3}.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The area of the region bounded by the curve {m:r=2} and the half-lines {m:theta=0} and {m:theta=frac(pi, k)} is {m:frac(2pi, 3)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The sector has radius 2 and angle {m:frac(pi, k)}, so {m:A=frac(1, 2)*4*frac(pi, k)}.</li><li>{m:frac(2pi, k)=frac(2pi, 3)}.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The area of the region bounded by the curve {m:r=3} and the half-lines {m:theta=0} and {m:theta=frac(pi, k)} is {m:frac(3pi, 4)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The sector has radius 3 and angle {m:frac(pi, k)}, so {m:A=frac(1, 2)*9*frac(pi, k)}.</li><li>{m:frac(9pi, 2k)=frac(3pi, 4)}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">That leaves out the {m:frac(1, 2)}: {m:4*frac(pi, k)=frac(2pi, 3)} gives {m:k=6}. The area of the sector is {m:frac(1, 2)*4*frac(pi, k)} {m:=frac(2pi, k)}, which gives {m:k=3}.</li>
-        <li data-if="1.5">That uses {m:r} instead of {m:r^2}: {m:frac(1, 2)*2*frac(pi, k)=frac(pi, k)} gives {m:k=frac(3, 2)}. Square the radius: {m:r^2=4}.</li>
+        <li data-if="12">That leaves out the {m:frac(1, 2)}: {m:9*frac(pi, k)=frac(3pi, 4)} gives {m:k=12}. The area of the sector is {m:frac(1, 2)*9*frac(pi, k)} {m:=frac(9pi, 2k)}, which gives {m:k=6}.</li>
+        <li data-if="2">That uses {m:r} instead of {m:r^2}: {m:frac(1, 2)*3*frac(pi, k)=frac(3pi, 2k)} gives {m:k=2}. Square the radius: {m:r^2=9}.</li>
       </ul>
-      <div class="solution"><p>{m:A=frac(1, 2)int(0, pi/k) 4 d theta} {m:=frac(2pi, k)}, and {m:frac(2pi, k)=frac(2pi, 3)} gives {m:k=3}.</p></div>
+      <div class="solution"><p>{m:A=frac(1, 2)int(0, pi/k) 9 d theta} {m:=frac(9pi, 2k)}, and {m:frac(9pi, 2k)=frac(3pi, 4)} gives {m:2k=12}, so {m:k=6}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">The cardioid {m:r=a(1+cos(theta))} encloses an area of {m:6pi}, where {m:a>0}. Find {m:a}. Type only the number.</p>
-      <ol class="ladder"><li>The area of the cardioid is {m:frac(3pi a^2, 2)}.</li><li>{m:frac(3pi a^2, 2)=6pi}.</li></ol>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">The cardioid {m:r=a(1+cos(theta))} encloses an area of {m:150pi}, where {m:a>0}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>The area of the cardioid is {m:frac(3pi a^2, 2)}.</li><li>{m:frac(3pi a^2, 2)=150pi}.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That solves {m:a^2=4} but forgets the square root. The area is {m:frac(3pi a^2, 2)}, so {m:a^2=4} and {m:a=2}.</li>
-        <li data-if="1.414">That uses an area of {m:3pi a^2} for the cardioid, with no {m:frac(1, 2)}, so it finds {m:a^2=2}. The area is {m:frac(3pi a^2, 2)}, so {m:a^2=4} and {m:a=2}.</li>
+        <li data-if="100">That solves {m:a^2=100} but forgets the square root. The area is {m:frac(3pi a^2, 2)}, so {m:a^2=100} and {m:a=10}.</li>
+        <li data-if="7.071">That uses an area of {m:3pi a^2} for the cardioid, with no {m:frac(1, 2)}, so it finds {m:a^2=50}. The area is {m:frac(3pi a^2, 2)}, so {m:a^2=100} and {m:a=10}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(3pi a^2, 2)=6pi} gives {m:a^2=4}, so {m:a=2}.</p></div>
+      <div class="solution"><p>{m:frac(3pi a^2, 2)=150pi} gives {m:a^2=100}, so {m:a=10}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">The curve {m:r=a cos(3theta)}, drawn for {m:r>=0}, encloses an area of {m:9pi}, where {m:a>0}. Find {m:a}. Type only the number.</p>
@@ -1170,25 +1182,25 @@
       </ul>
       <div class="solution"><p>{m:frac(pi a^2, 4)=9pi} gives {m:a^2=36}, so {m:a=6}.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">One petal of the curve {m:r=4cos(n theta)}, drawn for {m:r>=0}, has area {m:frac(4pi, 3)}. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>One petal has area {m:frac(pi a^2, 4n)}, and {m:a=4}.</li><li>{m:frac(16pi, 4n)=frac(4pi, n)}.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">One petal of the curve {m:r=8cos(n theta)}, drawn for {m:r>=0}, has area {m:frac(8pi, 3)}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>One petal has area {m:frac(pi a^2, 4n)}, and {m:a=8}.</li><li>{m:frac(64pi, 4n)=frac(16pi, n)}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">That leaves out the {m:frac(1, 2)}: {m:frac(8pi, n)=frac(4pi, 3)} gives {m:n=6}. One petal has area {m:frac(pi a^2, 4n)=frac(4pi, n)}, which gives {m:n=3}.</li>
-        <li data-if="12">That leaves out the 4 in {m:4n}: {m:frac(pi a^2, n)=frac(16pi, n)} and {m:frac(16pi, n)=frac(4pi, 3)} gives {m:n=12}. One petal has area {m:frac(pi a^2, 4n)=frac(4pi, n)}, which gives {m:n=3}.</li>
+        <li data-if="12">That leaves out the {m:frac(1, 2)}: {m:frac(32pi, n)=frac(8pi, 3)} gives {m:n=12}. One petal has area {m:frac(pi a^2, 4n)=frac(16pi, n)}, which gives {m:n=6}.</li>
+        <li data-if="24">That leaves out the 4 in {m:4n}: {m:frac(pi a^2, n)=frac(64pi, n)} and {m:frac(64pi, n)=frac(8pi, 3)} gives {m:n=24}. One petal has area {m:frac(pi a^2, 4n)=frac(16pi, n)}, which gives {m:n=6}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(pi a^2, 4n)=frac(16pi, 4n)} {m:=frac(4pi, n)}, and {m:frac(4pi, n)=frac(4pi, 3)} gives {m:n=3}.</p></div>
+      <div class="solution"><p>{m:frac(pi a^2, 4n)=frac(64pi, 4n)} {m:=frac(16pi, n)}, and {m:frac(16pi, n)=frac(8pi, 3)} gives {m:n=6}.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
+    <div class="q" data-answers="9/4;2.25" data-mode="value">
       <p class="qtext">The curve in the picture is {m:r=a cos(n theta)}, drawn for {m:r>=0}. The region it encloses has area {m:k pi}. Find {m:k}. Type only the number.</p>
       <figure class="figure qfig">{fig:polar-area-read-rose}</figure>
       <ol class="ladder"><li>Read the value of a from the picture: how far out do the petals reach?</li><li>All the petals together, drawn for {m:r>=0}, have area {m:frac(pi a^2, 4)}.</li></ol>
       <ul class="wrong">
-        <li data-if="16">That is the area {m:pi a^2} of a circle of radius 4, the greatest value of {m:r}. The petals fill only a quarter of that circle's area, whatever the number of petals.</li>
-        <li data-if="8">That counts every petal twice. For {m:r>=0} each petal is counted once and the area is {m:frac(pi a^2, 4)}.</li>
-        <li data-if="4/3;1.333">That is the area of one petal, {m:frac(pi a^2, 12)}, for a curve with 3 petals. The region the curve encloses includes every one of its petals.</li>
+        <li data-if="9">That is the area {m:pi a^2} of a circle of radius 3, the greatest value of {m:r}. The petals fill only a quarter of that circle's area, whatever the number of petals.</li>
+        <li data-if="9/2;4.5">That counts every petal twice. For {m:r>=0} each petal is counted once and the area is {m:frac(pi a^2, 4)}.</li>
+        <li data-if="3/4;0.75">That is the area of one petal, {m:frac(pi a^2, 12)}, for a curve with 3 petals. The region the curve encloses includes every one of its petals.</li>
       </ul>
-      <div class="solution"><p>The petals reach out to the ring at distance 4, so {m:a=4}. The area is {m:frac(pi a^2, 4)=frac(16pi, 4)=4pi}, so {m:k=4}. The number of petals does not change the total area.</p></div>
+      <div class="solution"><p>The petals reach out to the ring at distance 3, so {m:a=3}. The area is {m:frac(pi a^2, 4)=frac(9pi, 4)}, so {m:k=frac(9, 4)}. The number of petals does not change the total area.</p></div>
     </div>
   </div>
 </section>
@@ -1218,14 +1230,14 @@
       <div class="solution"><p>{m:(1+cos(theta))^2=1+2cos(theta)} {m:+cos^2(theta)}. Over {m:0} to {m:frac(pi, 2)}, the term {m:2cos(theta)} gives {m:2}, so it matters.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cleo says:</b> the area of the rose {m:r=2cos(3theta)}, drawn for {m:r>=0}, is {m:frac(1, 2)int(0, 2pi) 4cos^2(3theta) d theta=2pi}. What went wrong?</p>
+      <p class="qtext"><b>Cleo says:</b> the area of the rose {m:r=4cos(5theta)}, drawn for {m:r>=0}, is {m:frac(1, 2)int(0, 2pi) 16cos^2(5theta) d theta=8pi}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The integral over a whole turn counts every petal twice, so the area of the three petals is pi</li>
-        <li data-why="The one half is part of the formula for every curve. With it, one petal has area pi over 3, and three petals have area pi.">The formula should not have the one half for a rose</li>
-        <li data-why="The petals have length 2, and r squared is 2 squared, which is 4. The 4 is right, and so is the integrand.">The 4 should be a 2, because the petals have length 2</li>
+        <li data-correct>The integral over a whole turn counts every petal twice, so the area of the five petals is 4 pi</li>
+        <li data-why="The one half is part of the formula for every curve. With it, one petal has area 4 pi over 5, and five petals have area 4 pi.">The formula should not have the one half for a rose</li>
+        <li data-why="The petals have length 4, and r squared is 4 squared, which is 16. The 16 is right, and so is the integrand.">The 16 should be a 4, because the petals have length 4</li>
       </ul>
-      <ol class="ladder"><li>How many petals has the curve for {m:r>=0}, and what does the integral over a whole turn include?</li><li>One petal has area {m:frac(pi, 3)}.</li></ol>
-      <div class="solution"><p>Three petals of area {m:frac(pi, 3)} give {m:pi}. The integral over {m:0} to {m:2pi} includes the stretches where {m:r<0}, which are drawn on top of the same petals, so it gives {m:2pi}.</p></div>
+      <ol class="ladder"><li>How many petals has the curve for {m:r>=0}, and what does the integral over a whole turn include?</li><li>One petal has area {m:frac(4pi, 5)}.</li></ol>
+      <div class="solution"><p>Five petals of area {m:frac(4pi, 5)} give {m:4pi}. The integral over {m:0} to {m:2pi} includes the stretches where {m:r<0}, which are drawn on top of the same petals, so it gives {m:8pi}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> the area of the inner loop of {m:r=1+2cos(theta)} is {m:frac(1, 2)int(-2pi/3, 2pi/3)} {m:(1+2cos(theta))^2 d theta}. What went wrong?</p>
@@ -1273,14 +1285,14 @@
       </ul>
       <div class="solution"><p>{m:A=frac(25, 2)[frac(theta^3, 3)]_0^3} {m:=frac(25, 2)*9=112.5}.</p></div>
     </div>
-    <div class="q" data-answers="24" data-mode="value">
-      <p class="qtext">Find the area enclosed by the curve {m:r=4(1+cos(theta))}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
-      <ol class="ladder"><li>The cardioid {m:r=a(1+cos(theta))} has area {m:frac(3pi a^2, 2)}.</li><li>Here {m:a=4}.</li></ol>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">Find the area enclosed by the curve {m:r=6(1+cos(theta))}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
+      <ol class="ladder"><li>The cardioid {m:r=a(1+cos(theta))} has area {m:frac(3pi a^2, 2)}.</li><li>Here {m:a=6}.</li></ol>
       <ul class="wrong">
-        <li data-if="48">Leaving out the {m:frac(1, 2)} gives {m:48pi}, so {m:k=48}. The area is {m:24pi}.</li>
-        <li data-if="12">That is the half above the initial line only, {m:12pi}, so {m:k=12}. Double it for the whole cardioid.</li>
+        <li data-if="108">Leaving out the {m:frac(1, 2)} gives {m:108pi}, so {m:k=108}. The area is {m:54pi}.</li>
+        <li data-if="27">That is the half above the initial line only, {m:27pi}, so {m:k=27}. Double it for the whole cardioid.</li>
       </ul>
-      <div class="solution"><p>{m:A=frac(3pi*16, 2)=24pi}, so {m:k=24}.</p></div>
+      <div class="solution"><p>{m:A=frac(3pi*36, 2)=54pi}, so {m:k=54}.</p></div>
     </div>
     <div class="q" data-answers="3/4;0.75" data-mode="value">
       <p class="qtext">Find the area of one petal of the curve {m:r=3sin(3theta)}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
@@ -1310,31 +1322,31 @@
       <div class="solution"><p>{m:A=frac(1, 2)int(0, pi/3)} {m:4sin^2(theta) d theta} {m:+frac(1, 2)int(pi/3, pi/2)} {m:12cos^2(theta) d theta} {m:=[theta-frac(sin(2theta), 2)]_0^(frac(pi, 3))} {m:+3[theta+frac(sin(2theta), 2)]_(frac(pi, 3))^(frac(pi, 2))} {m:=(frac(pi, 3)-frac(sqrt(3), 4))+3(frac(pi, 6)-frac(sqrt(3), 4))} {m:=frac(5pi, 6)-sqrt(3)=0.886} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The curves {m:r=2(1+cos(theta))} and {m:r=3} meet at a point with {m:0<theta<pi}. Then {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Set {m:2(1+cos(theta))=3}.</li><li>{m:1+cos(theta)=frac(3, 2)}.</li></ol>
+      <p class="qtext">The curves {m:r=2(1+cos(theta))} and {m:r=1} meet at a point with {m:0<theta<pi}. Then {m:theta=frac(2pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Set {m:2(1+cos(theta))=1}.</li><li>{m:1+cos(theta)=frac(1, 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That subtracts 2 from both sides of {m:2(1+cos(theta))=3} instead of dividing by 2, getting {m:cos(theta)=0}. Divide by 2: {m:1+cos(theta)=frac(3, 2)}, so {m:cos(theta)=frac(1, 2)}.</li>
-        <li data-if="6">That is {m:theta=frac(pi, 6)}, where {m:cos(theta)=frac(sqrt(3), 2)} and {m:r=2(1+0.866)=3.73}. We need {m:r=3}, which is {m:cos(theta)=frac(1, 2)}, so {m:theta=frac(pi, 3)}.</li>
+        <li data-if="4">That is {m:theta=frac(pi, 2)}, from {m:1+cos(theta)=1}: it forgets to divide the right side by 2. Dividing both sides by 2 gives {m:1+cos(theta)=frac(1, 2)}, so {m:cos(theta)=-frac(1, 2)}.</li>
+        <li data-if="6">That is {m:theta=frac(pi, 3)}, where {m:cos(theta)=frac(1, 2)}. The cosine is {m:-frac(1, 2)}, so the angle is in the second quarter: {m:theta=frac(2pi, 3)}.</li>
       </ul>
-      <div class="solution"><p>{m:cos(theta)=frac(1, 2)}, so {m:theta=frac(pi, 3)} and {m:k=3}.</p></div>
+      <div class="solution"><p>{m:1+cos(theta)=frac(1, 2)} gives {m:cos(theta)=-frac(1, 2)}, so {m:theta=frac(2pi, 3)} and {m:k=3}.</p></div>
     </div>
     <div class="q" data-answers="4.892" data-mode="value">
       <p class="qtext">Find the area of the inner loop of the curve {m:r=3+6cos(theta)}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>The curve is 3 times {m:1+2cos(theta)}, so every length is 3 times as big and the area is 9 times as big.</li><li>The inner loop of {m:r=1+2cos(theta)} has area {m:pi-frac(3sqrt(3), 2)}.</li></ol>
+      <ol class="ladder"><li>The curve is 3 times {m:1+2cos(theta)}, so every length is 3 times as big and, by the scaling rule in lesson 2, the area is 9 times as big.</li><li>The inner loop of {m:r=1+2cos(theta)} has area {m:pi-frac(3sqrt(3), 2)}.</li></ol>
       <ul class="wrong">
         <li data-if="9.783">Leaving out the {m:frac(1, 2)} gives 9.783. The area is half of that.</li>
         <li data-if="79.931">Those are the limits {m:+-frac(2pi, 3)}, which give the outer loop, 79.931. The inner loop is traced where {m:r<0}, from {m:frac(2pi, 3)} to {m:frac(4pi, 3)}.</li>
       </ul>
       <div class="solution"><p>{m:A=9(pi-frac(3sqrt(3), 2))=9pi} {m:-frac(27sqrt(3), 2)=4.892} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">The area of the region bounded by the curve {m:r=a theta} and the half-lines {m:theta=0} and {m:theta=1} is {m:frac(2, 3)}. Find {m:a}, where {m:a>0}. Type only the number.</p>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The area of the region bounded by the curve {m:r=a theta} and the half-lines {m:theta=0} and {m:theta=1} is {m:frac(25, 6)}. Find {m:a}, where {m:a>0}. Type only the number.</p>
       <ol class="ladder"><li>{m:A=frac(1, 2)int(0, 1)} {m:a^2theta^2 d theta}.</li><li>{m:A=frac(a^2, 6)}.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That solves {m:a^2=4} but forgets the square root. {m:frac(a^2, 6)=frac(2, 3)} gives {m:a^2=4}, so {m:a=2}.</li>
-        <li data-if="1.414">That leaves out the {m:frac(1, 2)}: {m:frac(a^2, 3)=frac(2, 3)} gives {m:a^2=2}. The area is {m:frac(1, 2)a^2*frac(1, 3)} {m:=frac(a^2, 6)}.</li>
+        <li data-if="25">That solves {m:a^2=25} but forgets the square root. {m:frac(a^2, 6)=frac(25, 6)} gives {m:a^2=25}, so {m:a=5}.</li>
+        <li data-if="3.536">That leaves out the {m:frac(1, 2)}: {m:frac(a^2, 3)=frac(25, 6)} gives {m:a^2=frac(25, 2)}. The area is {m:frac(1, 2)a^2*frac(1, 3)} {m:=frac(a^2, 6)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(a^2, 6)=frac(2, 3)} gives {m:a^2=4}, so {m:a=2}.</p></div>
+      <div class="solution"><p>{m:frac(a^2, 6)=frac(25, 6)} gives {m:a^2=25}, so {m:a=5}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">Find the area of the region bounded by the curve {m:r=sqrt(sin(theta))} and the half-lines {m:theta=0} and {m:theta=pi}. Type only the number.</p>
@@ -1422,14 +1434,13 @@
     </div>
     <h3>Question 2 (10 marks)</h3>
     <div class="q" data-answers="3" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] How many petals does the curve {m:r=4sin(3theta)} have, for {m:r>=0}? Type only the number.</p>
+      <p class="qtext"><b>(a)</b> [2 marks] How many petals does the curve {m:r=6sin(3theta)} have, for {m:r>=0}? Type only the number.</p>
       <ol class="ladder"><li>The number of petals is the whole number multiplying {m:theta}.</li><li>Look at {m:sin(3theta)}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">That is twice the 3 in {m:3theta}. For {m:r>=0} there is one petal for each of the 3 stretches where {m:sin(3theta)>=0}.</li>
-        <li data-if="4">4 is the length of each petal, the number in front of the sine. The number of petals is the 3 inside.</li>
+        <li data-if="6">6 is twice the 3 in {m:3theta}, and it is also the length of each petal, the number in front of the sine. For {m:r>=0} there is one petal for each of the 3 stretches where {m:sin(3theta)>=0}.</li>
       </ul>
       <div class="solution">
-        <p>{m:n=3}, so there are 3 petals, each of length 4.</p>
+        <p>{m:n=3}, so there are 3 petals, each of length 6.</p>
         <ul class="markscheme">
           <li><b>M1</b> for identifying the 3 in {m:sin(3theta)}</li>
           <li><b>A1</b> for 3</li>
@@ -1437,45 +1448,45 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Show that one petal of the curve {m:r=4sin(3theta)} has area {m:frac(4pi, 3)}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(b)</b> [3 marks] Show that one petal of the curve {m:r=6sin(3theta)} has area {m:3pi}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Find where {m:r=0} on either side of the petal that starts at {m:theta=0}.</li><li>Use {m:sin^2(3theta)=frac(1, 2)} {m:-frac(1, 2)cos(6theta)}.</li></ol>
       <div class="solution">
-        <p>{m:r=0} when {m:theta=0} and {m:theta=frac(pi, 3)}. {m:A=frac(1, 2)int(0, pi/3)} {m:16sin^2(3theta) d theta=4} {m:[theta-frac(sin(6theta), 6)]_0^(frac(pi, 3))} {m:=frac(4pi, 3)}.</p>
+        <p>{m:r=0} when {m:theta=0} and {m:theta=frac(pi, 3)}. {m:A=frac(1, 2)int(0, pi/3)} {m:36sin^2(3theta) d theta=9} {m:[theta-frac(sin(6theta), 6)]_0^(frac(pi, 3))} {m:=3pi}.</p>
         <ul class="markscheme">
           <li><b>B1</b> for the limits 0 and {m:frac(pi, 3)}, where {m:sin(3theta)=0}</li>
-          <li><b>M1</b> for {m:frac(1, 2)int 16sin^2(3theta) d theta} with the identity</li>
-          <li><b>A1</b> for {m:frac(4pi, 3)}</li>
+          <li><b>M1</b> for {m:frac(1, 2)int 36sin^2(3theta) d theta} with the identity</li>
+          <li><b>A1</b> for {m:3pi}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="4" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Find the area enclosed by the curve {m:r=4sin(3theta)}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
-      <ol class="ladder"><li>How many petals are there, and how big is each?</li><li>Each petal has area {m:frac(4pi, 3)}.</li></ol>
+    <div class="q" data-answers="9" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the area enclosed by the curve {m:r=6sin(3theta)}, drawn for {m:r>=0}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
+      <ol class="ladder"><li>How many petals are there, and how big is each?</li><li>Each petal has area {m:3pi}.</li></ol>
       <ul class="wrong">
-        <li data-if="8">That integrates over a whole turn, which includes the stretches where {m:r<0}, drawn on top of the same petals. Every petal is counted twice: {m:8pi}. For {m:r>=0}, use 3 petals of {m:frac(4pi, 3)}.</li>
-        <li data-if="4/3;1.333">That is one petal, {m:frac(4pi, 3)}. The region enclosed by the curve has three petals.</li>
+        <li data-if="18">That integrates over a whole turn, which includes the stretches where {m:r<0}, drawn on top of the same petals. Every petal is counted twice: {m:18pi}. For {m:r>=0}, use 3 petals of {m:3pi}.</li>
+        <li data-if="3">That is one petal, {m:3pi}. The region enclosed by the curve has three petals.</li>
       </ul>
       <div class="solution">
-        <p>{m:3*frac(4pi, 3)=4pi}, so {m:k=4}.</p>
+        <p>{m:3*3pi=9pi}, so {m:k=9}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for multiplying the area of one petal by the number of petals, 3</li>
-          <li><b>A1</b> for {m:k=4}</li>
+          <li><b>A1</b> for {m:k=9}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="7.653" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Find the area of the region inside the curve {m:r=4sin(3theta)} and outside the curve {m:r=2}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>The curves meet where {m:4sin(3theta)=2}, so {m:sin(3theta)=frac(1, 2)}. In the first petal {m:3theta=frac(pi, 6)} or {m:frac(5pi, 6)}.</li><li>One petal gives {m:frac(1, 2)int(pi/18, 5pi/18)} {m:(16sin^2(3theta)-4) d theta}. There are 3 petals.</li></ol>
+    <div class="q" data-answers="17.219" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Find the area of the region inside the curve {m:r=6sin(3theta)} and outside the curve {m:r=3}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The curves meet where {m:6sin(3theta)=3}, so {m:sin(3theta)=frac(1, 2)}. In the first petal {m:3theta=frac(pi, 6)} or {m:frac(5pi, 6)}.</li><li>One petal gives {m:frac(1, 2)int(pi/18, 5pi/18)} {m:(36sin^2(3theta)-9) d theta}. There are 3 petals.</li></ol>
       <ul class="wrong">
-        <li data-if="15.306">Leaving out the {m:frac(1, 2)} gives 15.306. The area is half of that.</li>
-        <li data-if="2.174">That squares the difference, {m:(4sin(3theta)-2)^2}, instead of subtracting the squares, {m:16sin^2(3theta)-4}. Square each curve first, then subtract.</li>
+        <li data-if="34.438">Leaving out the {m:frac(1, 2)} gives 34.438. The area is half of that.</li>
+        <li data-if="4.892">That squares the difference, {m:(6sin(3theta)-3)^2}, instead of subtracting the squares, {m:36sin^2(3theta)-9}. Square each curve first, then subtract.</li>
       </ul>
       <div class="solution">
-        <p>{m:16sin^2(3theta)-4=4-8cos(6theta)}. Over one petal, {m:A=frac(1, 2)} {m:[4theta-frac(4sin(6theta), 3)]_(frac(pi, 18))^(frac(5pi, 18))} {m:=frac(4pi, 9)+frac(2sqrt(3), 3)}. Three petals give {m:frac(4pi, 3)+2sqrt(3)=7.653} to 3 decimal places.</p>
+        <p>{m:36sin^2(3theta)-9=9-18cos(6theta)}. Over one petal, {m:A=frac(1, 2)} {m:[9theta-3sin(6theta)]_(frac(pi, 18))^(frac(5pi, 18))} {m:=pi+frac(3sqrt(3), 2)}. Three petals give {m:3pi+frac(9sqrt(3), 2)=17.219} to 3 decimal places.</p>
         <ul class="markscheme">
           <li><b>B1</b> for the meeting angles {m:frac(pi, 18)} and {m:frac(5pi, 18)}</li>
           <li><b>M1</b> for {m:frac(1, 2)int()(R^2-r^2) d theta}, with the identity</li>
-          <li><b>A1</b> for 7.653</li>
+          <li><b>A1</b> for 17.219</li>
         </ul>
       </div>
     </div>
@@ -1583,16 +1594,16 @@
     </div>
     <div class="q" data-answers="12" data-mode="value" data-marks="3">
       <p class="qtext"><b>(d)</b> [3 marks] The curve {m:r^2=8cos(2theta)}, with {m:r>=0}, is a single loop for {m:-frac(pi, 4)<=theta<=frac(pi, 4)}. The half-line {m:theta=frac(pi, k)} divides the part of the loop above the initial line into two regions of equal area. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Half of the loop is above the initial line. Use part (b) to find the area of that half.</li><li>The area from {m:theta=0} to {m:theta=alpha} is {m:2sin(2alpha)}. Set it equal to half of the area of the upper half.</li></ol>
+      <ol class="ladder"><li>Half of the loop is above the initial line. Use part (b) to find the area of that half.</li><li>Write {m:beta} for the angle of the half-line. The area from {m:theta=0} to {m:theta=beta} is {m:2sin(2beta)}. Set it equal to half of the area of the upper half.</li></ol>
       <ul class="wrong">
-        <li data-if="6">That is {m:2alpha=frac(pi, 6)}, the angle where {m:sin(2alpha)=frac(1, 2)}. The half-line is at {m:alpha}, which is half of that, {m:frac(pi, 12)}.</li>
-        <li data-if="8">That is {m:alpha=frac(pi, 8)}, which splits the angle from 0 to {m:frac(pi, 4)} in half, not the area. The area from 0 to {m:frac(pi, 8)} is {m:2sin(frac(pi, 4))=sqrt(2)}, which is more than the 1 needed.</li>
+        <li data-if="6">That is {m:2beta=frac(pi, 6)}, the angle where {m:sin(2beta)=frac(1, 2)}. The half-line is at {m:beta}, which is half of that, {m:frac(pi, 12)}.</li>
+        <li data-if="8">That is {m:beta=frac(pi, 8)}, which splits the angle from 0 to {m:frac(pi, 4)} in half, not the area. The area from 0 to {m:frac(pi, 8)} is {m:2sin(frac(pi, 4))=sqrt(2)}, which is more than the 1 needed.</li>
       </ul>
       <div class="solution">
-        <p>By part (b) the whole loop has area 4, so the part above the initial line has area 2, and each region has area 1. {m:frac(1, 2)int(0, alpha) 8cos(2theta) d theta=2sin(2alpha)}. Set {m:2sin(2alpha)=1}, so {m:sin(2alpha)=frac(1, 2)}. For {m:0<alpha<frac(pi, 4)}, {m:2alpha=frac(pi, 6)}, so {m:alpha=frac(pi, 12)} and {m:k=12}.</p>
+        <p>By part (b) the whole loop has area 4, so the part above the initial line has area 2, and each region has area 1. {m:frac(1, 2)int(0, beta) 8cos(2theta) d theta=2sin(2beta)}. Set {m:2sin(2beta)=1}, so {m:sin(2beta)=frac(1, 2)}. For {m:0<beta<frac(pi, 4)}, {m:2beta=frac(pi, 6)}, so {m:beta=frac(pi, 12)} and {m:k=12}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for each region having area 1, from the whole loop having area 4</li>
-          <li><b>M1</b> for {m:2sin(2alpha)=1}</li>
+          <li><b>M1</b> for {m:2sin(2beta)=1}</li>
           <li><b>A1</b> for {m:k=12}</li>
         </ul>
       </div>
@@ -1606,12 +1617,12 @@
     <ul class="tick">
       <li><b>Why a thin sector has area {m:frac(1, 2)r^2 delta theta}.</b> A sector of angle {m:theta} is the fraction {m:frac(theta, 2pi)} of a whole circle, so its area is {m:frac(theta, 2pi)*pi r^2} {m:=frac(1, 2)r^2 theta}. For a very small angle {m:delta theta} the arc is almost straight, so the sector is almost a triangle, and the slice of the region between two neighbouring half-lines is almost a sector.</li>
       <li><b>Why the sum becomes an integral.</b> Each slice is between a smaller sector and a larger one, and the two sums squeeze the area between them. As the slices get thinner, the two sums get closer together and meet at the integral.</li>
-      <li><b>Why {m:r} is squared.</b> Area grows with the square of length. If you double every {m:r} on a curve, the shape is the same but twice as big, and the area is four times as big. That is why the lens of two circles of radius 4 has 4 times the area of the lens of radius 2.</li>
+      <li><b>Why {m:r} is squared.</b> Area grows with the square of length. If you double every {m:r} on a curve, the shape is the same but twice as big, and the area is four times as big. That is why the region inside both {m:r=6cos(theta)} and {m:r=6sin(theta)} has 9 times the area of the region inside both {m:r=2cos(theta)} and {m:r=2sin(theta)}.</li>
       <li><b>Why you square before you subtract.</b> The ring between two circles of radius {m:R} and {m:r} has area {m:pi R^2-pi r^2=pi(R^2-r^2)}, not {m:pi(R-r)^2}. A thin slice of the region between two curves is a big thin sector with a smaller thin sector cut off, so its area is {m:frac(1, 2)R^2 d theta} {m:-frac(1, 2)r^2 d theta}.</li>
       <li><b>Why the middle term can vanish, and why not always.</b> Over a whole turn {m:cos(theta)}, {m:sin(theta)} and {m:cos(2theta)} go up and down by equal amounts, so they integrate to 0, and only the constant term of {m:r^2} is left. Over a part of a turn they do not cancel.</li>
       <li><b>Why a rose is counted twice over a whole turn.</b> For {m:n} odd, {m:r=a cos(n theta)} at {m:theta+pi} has the opposite sign, and the point with {m:r<0} is plotted on the opposite side of the pole, which is exactly where the curve already was. The second half-turn draws every petal again, so {m:frac(1, 2)int(0, 2pi) r^2 d theta} counts every petal twice.</li>
       <li><b>Why the area of the petals does not depend on {m:n}.</b> One petal has area {m:frac(pi a^2, 4n)} and there are {m:n} of them, for {m:r>=0}, so the total is {m:frac(pi a^2, 4)}, one quarter of the circle of radius {m:a}, whatever {m:n} is. If your specification lets {m:r} be negative when it draws a rose, {m:r=a cos(2theta)} has four petals and a whole turn gives all four, so check which convention your course uses.</li>
-      <li><b>Why the pole needs a separate check.</b> At the pole {m:r=0} for any {m:theta}, so two curves can pass through it at different angles. Setting {m:r_1=r_2} only finds meeting points that have the same {m:theta} on both curves, and so it misses the pole.</li>
+      <li><b>Why the pole needs a separate check.</b> At the pole {m:r=0} for any {m:theta}, so two curves can pass through it at different angles. Setting the two values of {m:r} equal only finds meeting points that have the same {m:theta} on both curves, and so it misses the pole.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
