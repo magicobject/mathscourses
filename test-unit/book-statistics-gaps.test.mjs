@@ -467,10 +467,24 @@ test('the back-to-back diagram: the girls and boys are read from their own sides
 
 test('stem-and-leaf worked and faded examples agree with their diagrams', () => {
   const single = blockWith(averagesBlocks, 'Find the median, the range and the mode').text;
+  const stemSection = averagesRegion.slice(averagesRegion.indexOf('<h2>10. Stem'), averagesRegion.indexOf('Worked example: one diagram'));
+  const lesson = readStemLeaf(/<div class="qtable"[\s\S]*?<\/table><\/div>/.exec(stemSection)[0]);
+  assert.ok(single.includes(`${lesson.length} values`) && single.includes(`(${lesson.length} + 1) / 2 = ${(lesson.length + 1) / 2}`));
+  assert.ok(single.includes(`${Math.max(...lesson)} - ${Math.min(...lesson)} = ${Math.max(...lesson) - Math.min(...lesson)}`));
+  assert.ok(single.includes(`value, which is ${median(lesson)}`), 'the middle value');
+  assert.deepEqual(mostOften(lesson), [Number(/The mode is (\d+)/.exec(single)[1])]);
+  // the questions use their own diagram, so no worked answer is one of theirs
   const puzzle = readStemLeaf(av('How many pupils took part').tableHtml);
-  assert.ok(single.includes(`${puzzle.length} values`) && single.includes(`(${puzzle.length} + 1) / 2 = ${(puzzle.length + 1) / 2}`));
-  assert.ok(single.includes(`${Math.max(...puzzle)} - ${Math.min(...puzzle)} = ${Math.max(...puzzle) - Math.min(...puzzle)}`));
-  assert.ok(single.includes(`is ${median(puzzle)}`), 'the 8th value');
+  assert.notDeepEqual(lesson, puzzle, 'the questions do not reuse the worked example diagram');
+  const workedAnswers = [lesson.length, median(lesson), Math.max(...lesson) - Math.min(...lesson), mostOften(lesson)[0]];
+  const puzzleAnswers = [puzzle.length, median(puzzle), Math.max(...puzzle) - Math.min(...puzzle), mostOften(puzzle)[0]];
+  puzzleAnswers.forEach((answer) => assert.ok(!workedAnswers.includes(answer), `the question answer ${answer} is not a worked answer`));
+  for (const text of ['How many pupils took part', 'Find the median time', 'Find the range of the times', 'Find the mode of the times', 'took more than 30 minutes']) {
+    const question = av(text);
+    assert.ok(!/taken by \d+ pupils/.test(question.tableHtml), 'the caption does not print the count');
+    const key = /Key: (\d) \| (\d) means (\d+) minutes/.exec(question.html)?.slice(1).map(Number);
+    if (key) assert.ok(!puzzleAnswers.includes(key[2]), 'the key line does not print an answer');
+  }
 
   // the back-to-back worked example sits just above its block
   const workedIntro = averagesRegion.slice(averagesRegion.indexOf('Growth of seedlings in two groups'), averagesRegion.indexOf('Compare the two groups'));
@@ -550,10 +564,10 @@ test('sampling: the estimates scale the sample fraction up to the population, an
 
   assertKeysAndSlips(estimate, [(haveFeature / sampleSize) * populationSize], [haveFeature, haveFeature * populationSize, populationSize / sampleSize]);
 
-  const chance = av('chosen at random for a survey');
-  const [, pupils, chosen] = /school has (\d+) pupils\. (\d+) are chosen/.exec(chance.text).map(Number);
-  assertKeysAndSlips(chance, [simplest(chosen, pupils)], [`${chosen}/${pupils}`, `1/${chosen}`]);
-  assert.equal(chance.mode, 'exact');
+  const standsFor = av('chosen at random for a survey');
+  const [, pupils, chosen] = /school has (\d+) pupils\. (\d+) are chosen/.exec(standsFor.text).map(Number);
+  assertKeysAndSlips(standsFor, [pupils / chosen], [pupils - chosen, pupils * chosen]);
+  assert.ok(!/probability/i.test(standsFor.text), 'the sampling set asks only what its section teaches');
 
   const worked = blockWith(averagesBlocks, 'In a random sample of 50 pupils from a school of 900').text;
   assert.ok(worked.includes(`18 / 50 = ${18 / 50}`) && worked.includes(`${18 / 50} * 900 = ${(18 / 50) * 900}`));
@@ -620,34 +634,46 @@ function insideCall(text, call) {
   return text.slice(start, end - 1);
 }
 
-test('the question Venn diagram: the numbers sit in the regions they are labelled for, and every n(...) and P(...) key is recomputed from the set expression', () => {
-  const diagrams = ['find n(A \u2229 B)', 'find n(A \u222a B)', "find n(A\u2032)", 'find n((A \u222a B)\u2032)', 'Find P(A\u2032)', 'Find P(A \u222a B)'].map((fragment) => pr(fragment));
-  const counts = numericCounts(readVennCounts(diagrams[0].figures[0]));
-  for (const question of diagrams) assert.deepEqual(numericCounts(readVennCounts(question.figures[0])), counts, 'the same diagram each time');
-  const total = sum(Object.values(counts));
-  assert.equal(total, 35, 'the questions say there are 35 items');
-  for (const question of diagrams) {
-    const call = question.text.startsWith('One of the') ? 'P' : 'n';
-    const expression = insideCall(question.text, call);
+test('the question Venn diagrams: the numbers sit in the regions they are labelled for, and every n(...) and P(...) key is recomputed from the set expression', () => {
+  const sameDiagram = (questions) => {
+    const counts = numericCounts(readVennCounts(questions[0].figures[0]));
+    for (const question of questions) assert.deepEqual(numericCounts(readVennCounts(question.figures[0])), counts, 'the same diagram each time');
+    return counts;
+  };
+  const countQuestions = ['find n(A \u2229 B)', 'find n(A \u222a B)', "find n(A\u2032)", 'find n((A \u222a B)\u2032)'].map((fragment) => pr(fragment));
+  const chanceQuestions = ['Find P(A\u2032)', 'Find P(A \u222a B)'].map((fragment) => pr(fragment));
+  const counts = sameDiagram(countQuestions);
+  // The probability questions have their own diagram, so their numerators are not printed in the count solutions above them.
+  const chanceCounts = sameDiagram(chanceQuestions);
+  assert.notDeepEqual(chanceCounts, counts, 'the probability questions use a second diagram');
+  const total = sum(Object.values(chanceCounts));
+  for (const question of chanceQuestions) assert.ok(!question.text.includes(String(total)), 'the question leaves the total for the student to add up');
+  for (const question of countQuestions) {
+    const expression = insideCall(question.text, 'n');
     const value = countOf(counts, expression);
-    if (call === 'n') {
-      const wrong = question.slips.flatMap((slip) => slip.tokens).map(Number);
-      assertKeysAndSlips(question, [value], wrong);
-      for (const number of wrong) assert.notEqual(number, value);
-    } else {
-      assert.equal(question.keys.length, 1);
-      assert.equal(question.keys[0], simplest(value, total), `P(${expression})`);
-      assert.equal(question.mode, 'exact');
-    }
+    const wrong = question.slips.flatMap((slip) => slip.tokens).map(Number);
+    assertKeysAndSlips(question, [value], wrong);
+    for (const number of wrong) assert.notEqual(number, value);
+  }
+  for (const question of chanceQuestions) {
+    const expression = insideCall(question.text, 'P');
+    const value = countOf(chanceCounts, expression);
+    assert.equal(question.keys.length, 1);
+    assert.equal(question.keys[0], simplest(value, total), `P(${expression})`);
+    assert.notEqual(`${value}/${total}`, simplest(value, total), `P(${expression}) needs simplifying, so "in its simplest form" means something`);
+    assert.equal(question.mode, 'exact');
   }
   // the named slips are the numbers of the other readings
   assert.deepEqual(pr('find n(A \u2229 B)').slips.flatMap((s) => s.tokens), [String(countOf(counts, 'A \u222a B')), String(countOf(counts, 'A'))]);
   assert.deepEqual(pr('find n(A \u222a B)').slips.flatMap((s) => s.tokens), [String(countOf(counts, 'A \u2229 B')), String(countOf(counts, 'A') + countOf(counts, 'B'))]);
   assert.deepEqual(pr("find n(A\u2032)").slips.flatMap((s) => s.tokens), [String(countOf(counts, 'A')), String(countOf(counts, "A\u2032 \u2229 B"))]);
   assert.deepEqual(pr('find n((A \u222a B)\u2032)').slips.flatMap((s) => s.tokens), [String(countOf(counts, 'A \u222a B')), String(countOf(counts, "A\u2032"))]);
-  assert.deepEqual(pr('Find P(A\u2032)').slips.flatMap((s) => s.tokens), [simplest(countOf(counts, 'A'), total), `${countOf(counts, "A\u2032")}/${countOf(counts, 'A')}`, simplest(counts.bOnly, total)]);
-  assert.deepEqual(pr('Find P(A \u222a B)').slips.flatMap((s) => s.tokens), [simplest(countOf(counts, 'A'), total), `${countOf(counts, 'A') + countOf(counts, 'B')}/${total}`, simplest(counts.both, total)]);
-  assert.notEqual(simplest(countOf(counts, 'A'), total), simplest(countOf(counts, 'A \u222a B'), total));
+  const n = (expression) => countOf(chanceCounts, expression);
+  assert.deepEqual(pr('Find P(A\u2032)').slips.flatMap((s) => s.tokens), [
+    `${n("A\u2032")}/${total}`, `${n('A')}/${total}`, simplest(n('A'), total), `${n("A\u2032")}/${n('A')}`, simplest(n("A\u2032"), n('A')), `${chanceCounts.bOnly}/${total}`, simplest(chanceCounts.bOnly, total)]);
+  assert.deepEqual(pr('Find P(A \u222a B)').slips.flatMap((s) => s.tokens), [
+    `${n('A \u222a B')}/${total}`, `${n('A')}/${total}`, simplest(n('A'), total), `${n('A') + n('B')}/${total}`, `${chanceCounts.both}/${total}`, simplest(chanceCounts.both, total)]);
+  assert.notEqual(simplest(n('A'), total), simplest(n('A \u222a B'), total));
 });
 
 test('the set expression reader: union and intersection of complements, and the identity of the complement of a union', () => {
@@ -835,12 +861,12 @@ test('flip it (statistics): the forwards and backwards polygons are the points o
 });
 
 test('flip it (statistics): the worked and faded midpoints give the class width and the class ends', () => {
-  const worked = blockWith(averagesBlocks, 'at x = 10, 30 and 50').text;
+  const worked = blockWith(averagesBlocks, 'above 10, 30 and 50 on the horizontal axis').text;
   const midpointsOf = [10, 30, 50];
   const width = midpointsOf[1] - midpointsOf[0];
   assert.ok(worked.includes(`${width} apart, so each class is ${width} wide`) && worked.includes(`runs from 0 to ${midpointsOf[0] * 2}`));
-  assert.ok(worked.includes(`0 < x \u2264 ${width}, ${width} < x \u2264 ${2 * width} and ${2 * width} < x \u2264 ${3 * width}`));
-  const faded = blockWith(averagesBlocks, 'at x = 15, 45 and 75');
+  assert.ok(worked.includes(`0 < s \u2264 ${width}, ${width} < s \u2264 ${2 * width} and ${2 * width} < s \u2264 ${3 * width}`));
+  const faded = blockWith(averagesBlocks, 'above 15, 45 and 75 on the horizontal axis');
   const fadedMidpoints = [15, 45, 75];
   const fadedWidth = fadedMidpoints[1] - fadedMidpoints[0];
   assert.deepEqual(faded.blanks, [fadedWidth, fadedWidth, fadedWidth, 2 * fadedWidth, 3 * fadedWidth].map(String));
@@ -848,7 +874,7 @@ test('flip it (statistics): the worked and faded midpoints give the class width 
 });
 
 test('flip it (statistics): the reverse questions are each recomputed', () => {
-  const polygon = av('at x = 25, 75 and 125');
+  const polygon = av('above 25, 75 and 125 on the horizontal axis');
   const midpoints = [25, 75, 125];
   const width = midpoints[1] - midpoints[0];
   assertKeysAndSlips(polygon, [width], [midpoints[0], 2 * width]);
@@ -895,7 +921,7 @@ test('flip it (probability): forwards and backwards Venn figures, and the revers
   assertKeysAndSlips(overlap, [15 + 12 - 21], [15 + 12, 21 - 12]);
   assertKeysAndSlips(pr('holds 60 items and n(A\u2032) = 38'), [60 - 38], [38, 60 + 38]);
   assertKeysAndSlips(pr('end boxes of a frequency tree show 18, 12, 20 and 10'), [18 + 12], [18 + 12 + 20 + 10, 18 + 20]);
-  assertKeysAndSlips(pr('3/5 of the people who bought online'), [42 / (3 / 5)], [(42 * 3) / 5, (42 * 2) / 3]);
+  assertKeysAndSlips(pr('3/4 of the people who bought online'), [54 / (3 / 4)], [(54 * 3) / 4, 54 / 3]);
   const description = pr('Which description matches the set A\u2032 \u2229 B');
   assert.equal(correctOption(description), 'In B but not in A');
   assert.deepEqual(regionsOf("A\u2032 \u2229 B"), ['bOnly']);
