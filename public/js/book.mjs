@@ -910,6 +910,7 @@ function initReadingTools() {
   if (firstSection) firstSection.after(details); else main.prepend(details);
   markContentColumn(main, details);
   initToc(main, details);
+  foldWordsOnPhone(main);
   markWideTables(main);
 
   const ruler = el('div', { class: 'read-ruler', 'aria-hidden': 'true' });
@@ -1105,6 +1106,12 @@ function addFastRoute(main, after) {
   // Printing: questions only (a worksheet) or with the worked answers.
   const nameLine = el('p', { class: 'print-name', text: `Name: ____________________   Date: ____________   ${document.querySelector('h1')?.textContent ?? ''}` });
   main.prepend(nameLine);
+  // A page with a roadmap keeps the top short: the skip bar follows the plan, and the print buttons wait at the end of the page.
+  const roadmapSection = main.querySelector('.roadmap')?.closest('main > section');
+  const printBar = roadmapSection
+    ? el('div', { class: 'print-route', role: 'group', 'aria-label': 'Print this page' })
+    : bar;
+  if (roadmapSection) printBar.append(el('span', { class: 'fast-label', text: 'Print this page' }));
   for (const [label, withAnswers] of [['Print worksheet (questions only)', false], ['Print with answers', true]]) {
     const btn = el('button', { type: 'button', class: 'fast-toggle fast-print', text: label });
     btn.addEventListener('click', () => {
@@ -1114,9 +1121,30 @@ function addFastRoute(main, after) {
       window.addEventListener('afterprint', done);
       window.print();
     });
-    bar.append(btn);
+    printBar.append(btn);
   }
-  after.after(bar);
+  if (roadmapSection) main.append(printBar);
+  (roadmapSection ?? after).after(bar);
+}
+
+// On a phone, a page with a roadmap shows the "Words you need" strip closed, so the lesson is not pushed down the screen.
+// The heading stays outside the <details>; wider screens show the words open and hide the summary (CSS). Without
+// JavaScript the strip is just the strip.
+const PHONE_WIDTH_QUERY = '(max-width: 600px)';
+function foldWordsOnPhone(main) {
+  const strip = main.querySelector('.roadmap') && main.querySelector('.words-strip');
+  if (!strip) return;
+  const phone = window.matchMedia(PHONE_WIDTH_QUERY);
+  const heading = strip.querySelector(':scope > h2');
+  const fold = el('details', { class: 'words-fold' });
+  fold.append(el('summary', { text: `Show the ${strip.querySelectorAll('dt').length} words` }));
+  const body = el('div', { class: 'words-fold-body' });
+  for (const child of [...strip.childNodes]) if (child !== heading) body.append(child);
+  fold.append(body);
+  strip.append(fold);
+  const syncWithScreen = () => { fold.open = !phone.matches; };
+  phone.addEventListener('change', syncWithScreen);
+  syncWithScreen();
 }
 
 // ---------- listen (the browser's own voice; nothing is sent anywhere) ----------
