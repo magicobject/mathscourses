@@ -7,7 +7,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
-import { MATHS_TOPICS, THEMES, LEVELS } from '../src/starters/taxonomy.mjs';
+import { MATHS_TOPICS, THEMES, LEVELS, INTERACTIVES } from '../src/starters/taxonomy.mjs';
 import { loadStarters } from '../src/starters/load.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
 
@@ -75,12 +75,14 @@ function renderStarterPage(starter) {
       <section class="st-panel st-task" aria-labelledby="st-task-h">
         <h2 id="st-task-h">Have a go</h2>
         <p>${starter.task.prompt}</p>
+        ${starter.figure ? renderFigure(starter) : ''}
         ${parts ? `<ul>${parts}</ul>` : ''}
         <details class="st-answer">
           <summary>Show the answer</summary>
           <p>${starter.task.answer}</p>
         </details>
       </section>
+      ${starter.interactive ? renderInteractive(starter.interactive) : ''}
       <section class="st-panel st-discuss" aria-labelledby="st-discuss-h">
         <h2 id="st-discuss-h">Talk about it</h2>
         <p>${starter.discuss}</p>
@@ -101,7 +103,7 @@ function renderStarterPage(starter) {
 
 function renderIndex() {
   const options = (record) => Object.entries(record).map(([id, label]) => `<option value="${id}">${label}</option>`).join('');
-  const cards = starters.map((starter) => `<li class="st-card" data-theme="${starter.theme}" data-topics="${starter.topics.join(' ')}" data-level="${starter.level}">
+  const cards = starters.map((starter) => `<li class="st-card" data-words="${searchWords(starter)}" data-theme="${starter.theme}" data-topics="${starter.topics.join(' ')}" data-level="${starter.level}">
         <a href="${starter.number}.html"><span class="st-num">${starter.number}</span> ${starter.title}</a>
         <p>${starter.hook}</p>
         <p class="st-chips">${chips(starter)}</p>
@@ -125,7 +127,8 @@ function renderIndex() {
     </div>
     ${renderControls(null)}
     <h2 id="st-all">Every starter</h2>
-    <form class="st-filters" aria-labelledby="st-all">
+    <form class="st-filters" aria-labelledby="st-all" role="search">
+      <label class="st-search">Search <input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="for example football, Nightingale, pi"></label>
       <label>Maths topic <select name="topic"><option value="">Any topic</option>${options(MATHS_TOPICS)}</select></label>
       <label>Theme <select name="theme"><option value="">Any theme</option>${options(THEMES)}</select></label>
       <label>Suits <select name="level"><option value="">Any class</option><option value="ks3">Key Stage 3</option><option value="gcse">GCSE</option><option value="alevel">A level</option></select></label>
@@ -137,6 +140,65 @@ function renderIndex() {
   </div>
 </section>
 </main>`;
+}
+
+/** A starter's diagram or photo, after the question. Its title and description say what is drawn, never the answer. */
+function renderFigure(starter) {
+  const figure = starter.figure;
+  const caption = figure.caption ? `<figcaption>${figure.caption}</figcaption>` : '';
+  switch (figure.kind) {
+    case 'svg': {
+      const id = `st-fig-${starter.number}`;
+      return `<figure class="figure qfig st-figure">
+          <svg class="st-diagram" viewBox="${figure.viewBox}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${figure.title}</title><desc id="${id}-d">${figure.desc}</desc>${figure.body}</svg>
+          ${caption}
+        </figure>`;
+    }
+    case 'photo':
+      return `<figure class="figure qfig st-figure st-photo">
+          <img src="../images/starters/${figure.src}" width="${figure.width}" height="${figure.height}" alt="${figure.alt}" loading="lazy" decoding="async">
+          <figcaption>${figure.caption ? `${figure.caption} ` : ''}<small>Photo: ${figure.credit}.</small></figcaption>
+        </figure>`;
+    default:
+      throw new Error(`build-starters: unknown figure kind on starter ${starter.number}`);
+  }
+}
+
+/** The box a starter asks for with `interactive`. Hidden until its script runs, so it never shows without working. */
+function renderInteractive(name) {
+  switch (name) {
+    case 'dice-waltz':
+      return `<section class="st-panel dw-box" aria-labelledby="dw-h" data-dice-waltz hidden>
+        <h2 id="dw-h">Roll and play</h2>
+        <p>Roll two dice sixteen times. Each total picks one bar from the game's table, and the sixteen bars make a waltz. Press play to hear it (turn your sound on).</p>
+        <p class="dw-buttons"><button type="button" class="btn dw-roll">Roll the dice</button> <button type="button" class="btn dw-play" aria-pressed="false" disabled>Play the waltz</button></p>
+        <p class="dw-status" role="status"></p>
+        <ol class="dw-bars"></ol>
+        <p class="dw-credit"><small>Music: the game's bars and table as transcribed by Justine Leon A. Uro (the mdg2abc project), shared under the Creative Commons licence CC BY 4.0 (creativecommons.org/licenses/by/4.0), and changed into a form this page can play. Trills and slurs are left out.</small></p>
+        <p class="dw-share" hidden><a class="dw-link" href="#">A link to this waltz</a>, to play it again or compare it with someone else's.</p>
+      </section>`;
+    default:
+      throw new Error(`build-starters: no box for interactive "${name}"`);
+  }
+}
+
+/**
+ * The words the front page's search box looks in: the title, hook, story and topic and theme names, as plain lower-case
+ * words with accents removed, each once. Kept in the card so the search needs no extra file and sends nothing.
+ */
+function searchWords(starter) {
+  const text = [starter.title, starter.hook, ...starter.story, ...starter.topics.map((topic) => MATHS_TOPICS[topic]), THEMES[starter.theme]].join(' ');
+  const plainText = text.replace(/<[^>]*>/g, ' ').replace(/&[#A-Za-z0-9]+;/g, (reference) => decodeForSearch(reference));
+  const words = plainText.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return [...new Set(words)].join(' ');
+}
+
+/** Enough decoding for search: accented letters become their base letter, anything else becomes a space. */
+function decodeForSearch(reference) {
+  const named = /^&([a-zA-Z])(acute|grave|circ|uml|tilde|cedil|ring|slash|dblac);$/.exec(reference);
+  if (named) return named[1];
+  const numeric = /^&#(\d+);$/.exec(reference);
+  return numeric ? String.fromCodePoint(Number(numeric[1])) : ' ';
 }
 
 const common = {
@@ -164,6 +226,10 @@ for (const starter of starters) {
     slug: `starters/${starter.number}`,
     title: `${plain(starter.title)}: Maths Starter ${starter.number} | Maths Courses`,
     description: plain(`${starter.hook} A maths lesson starter: ${starter.title}.`),
+    ...(starter.interactive ? {
+      extraCss: [...common.extraCss, INTERACTIVES[starter.interactive].css],
+      extraModuleScripts: [...common.extraModuleScripts, INTERACTIVES[starter.interactive].script],
+    } : {}),
   }, renderStarterPage(starter));
 }
 console.log(`built public/starters/ (${count} starters)`);

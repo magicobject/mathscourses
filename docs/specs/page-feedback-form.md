@@ -2,6 +2,8 @@
 
 Status: draft for the owner (written 3 Dec 2026 by the business analyst; revised 3 Dec 2026 to fold in the security-architect's design review, which was BLOCK on the first draft and expects PASS with these changes). Nothing here is built. Request: the owner, 3 Dec 2026.
 
+**Addition, 13 Dec 2026: lesson starters.** In this spec "course page" includes each lesson starter page (`/starters/<n>.html`, not the index), course label "Lesson starters". Nothing else changes.
+
 **Review record.** The security-architect gave a PASS on this design (round 2, 3 Dec 2026), subject to four required amendments, A1 to A4 (fail closed, no error text in logs, ticket timing, a kill switch that survives deploys). They are written in below (AC30, AC40, AC43, AC48 and AC60), along with recommendations R7 to R14 (AC38, AC46, AC47, AC55 to AC59). The security-engineer verifies A1 to A4 at release.
 
 **Addition, 3 Dec 2026: quick rating (section 3.6, AC61 to AC90, Q19 to Q27).** The owner's new idea: three faces on every course page (Happy, Not sure, Unhappy) that count anonymously and sit above the fuller form. It adds a public write endpoint, a second counter store and a scheduled email. The DPIA draft is in `docs/dpia-page-feedback.md`.

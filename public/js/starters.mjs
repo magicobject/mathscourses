@@ -65,11 +65,13 @@ function setUp() {
     setUpFilters();
   }
 
-  // Arrow keys move between starters, except while typing in a box.
+  // Arrow keys move between starters, except while typing in a box or anywhere in the feedback form (so a half-written
+  // note is never lost).
   document.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target;
-    if (target instanceof HTMLElement && target.closest('input, select, textarea, [contenteditable]')) return;
+    if (target instanceof HTMLElement && target.closest('input, select, textarea, [contenteditable], [data-page-feedback]')) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     const link = document.querySelector(`[data-st-key="${event.key}"]`);
     if (link instanceof HTMLAnchorElement) link.click();
   });
@@ -97,6 +99,11 @@ function setUp() {
 // A class chooses the stage it is at; a starter suits it if the starter's own level is that stage or younger.
 const LEVEL_ORDER = ['ks3', 'gcse', 'alevel'];
 
+/** The words typed in the search box, as the cards hold them: lower case, no accents. Each must start a word on the card. */
+export function searchTermsFrom(text) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z0-9]+/g) ?? [];
+}
+
 function setUpFilters() {
   const form = document.querySelector('.st-filters');
   const shown = document.querySelector('.st-shown');
@@ -106,11 +113,13 @@ function setUpFilters() {
     const topic = String(data.get('topic') ?? '');
     const theme = String(data.get('theme') ?? '');
     const level = String(data.get('level') ?? '');
+    const searchTerms = searchTermsFrom(String(data.get('q') ?? ''));
     let visible = 0;
     for (const card of document.querySelectorAll('.st-card')) {
       if (!(card instanceof HTMLElement)) continue;
       const matches = (!topic || (card.dataset.topics ?? '').split(' ').includes(topic))
         && (!theme || card.dataset.theme === theme)
+        && searchTerms.every((term) => (card.dataset.words ?? '').split(' ').some((word) => word.startsWith(term)))
         && (!level || LEVEL_ORDER.indexOf(card.dataset.level ?? '') <= LEVEL_ORDER.indexOf(level));
       card.hidden = !matches;
       if (matches) visible += 1;
@@ -118,6 +127,7 @@ function setUpFilters() {
     if (shown) shown.textContent = `${visible} ${visible === 1 ? 'starter' : 'starters'}`;
   };
   form.addEventListener('change', apply);
+  form.addEventListener('input', apply);
   form.addEventListener('submit', (event) => event.preventDefault());
 }
 

@@ -44,7 +44,7 @@
 
 /* Presenting: the site's header, footer and the page's controls go; the story fills the screen in large type. */
 .st-presenting body{background:var(--white);}
-.st-presenting .site-header,.st-presenting footer,.st-presenting .st-teacher,.st-presenting .skip-link{display:none;}
+.st-presenting .site-header,.st-presenting footer,.st-presenting .st-teacher,.st-presenting .skip-link,.st-presenting .page-feedback{display:none;}
 .st-presenting .st-hero{padding:28px 0;}
 .st-presenting .st-hero h1{font-size:clamp(2.4rem,4.5vw,3.6rem);}
 .st-presenting .st-hero .st-hook{font-size:clamp(1.5rem,2.6vw,2.2rem);max-width:none;}
@@ -63,3 +63,20 @@
 /* The footer's paragraph, as on the book pages (book.css): #c9d3e0 on --navy-dark #081627 is 11.6:1, so these pages
    pass every axe rule, colour contrast included. */
 footer p{color:#c9d3e0;}
+
+/* The search box on the front page, the full width of the filters. */
+.st-search{flex-basis:100%;}
+.st-search input{width:100%;min-height:44px;font:inherit;padding:6px 10px;border:2px solid var(--navy-mid);border-radius:8px;background:var(--white);color:var(--ink);}
+
+/* Diagrams and photos with a starter's question (figure in src/starters/load.mjs). Diagrams draw only in --ink (text and
+   lines, #1b2430 on the white panel, 15.65:1) and --navy-mid (the accent, #1c3a5e on white, 11.56:1), plus a 12% tint of
+   --ink for shaded areas that carry no text. */
+.st-figure{margin:14px auto;max-width:560px;text-align:center;}
+.st-figure svg.st-diagram{width:100%;height:auto;display:block;color:var(--ink);}
+.st-figure img{width:100%;height:auto;border-radius:8px;}
+.st-figure figcaption{font-size:.95rem;margin-top:6px;}
+.st-figure svg.st-diagram{font-size:20px;}
+.st-diagram text{fill:currentColor;font-family:inherit;}
+.st-diagram .st-accent{stroke:var(--navy-mid);}
+.st-diagram .st-accent-fill{fill:var(--navy-mid);}
+.st-diagram .st-soft{fill:currentColor;fill-opacity:.12;}

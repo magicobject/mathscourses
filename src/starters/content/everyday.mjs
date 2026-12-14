@@ -153,6 +153,14 @@ export const STARTERS = [
       ],
       answer: "1896 to 1948: 1.7 s over 52 years, about 0.033 s per year. 1948 to 1988: 0.38 s over 40 years, about 0.0095 s per year. 1988 to 2012: 0.29 s over 24 years, about 0.012 s per year. The improvement was fastest at the start and then slowed a lot, with a small recovery near the end (Bolt was an exceptional athlete). Total fall = 12.0 &minus; 9.63 = 2.37 s, and 2.37 &divide; 12.0 &approx; 19.75%, so about 20%. Extension: 12.0 &divide; 0.0327 &approx; 367 years after 1896, so about 2263. A time of zero is impossible, so a straight line cannot keep going: real data usually flatten out towards a limit.",
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 310',
+      title: 'Olympic 100 m winning times',
+      body: '<line x1="90" y1="270" x2="519" y2="270" stroke="currentColor" stroke-width="2"/><line x1="90" y1="270" x2="90" y2="18" stroke="currentColor" stroke-width="2"/><line x1="123" y1="270" x2="123" y2="276" stroke="currentColor" stroke-width="2"/><text x="123" y="294" text-anchor="middle" font-size="20">1900</text><line x1="255" y1="270" x2="255" y2="276" stroke="currentColor" stroke-width="2"/><text x="255" y="294" text-anchor="middle" font-size="20">1940</text><line x1="387" y1="270" x2="387" y2="276" stroke="currentColor" stroke-width="2"/><text x="387" y="294" text-anchor="middle" font-size="20">1980</text><line x1="519" y1="270" x2="519" y2="276" stroke="currentColor" stroke-width="2"/><text x="519" y="294" text-anchor="middle" font-size="20">2020</text><line x1="84" y1="270" x2="90" y2="270" stroke="currentColor" stroke-width="2"/><text x="78" y="275" text-anchor="end" font-size="20">9</text><line x1="84" y1="200" x2="90" y2="200" stroke="currentColor" stroke-width="2"/><text x="78" y="205" text-anchor="end" font-size="20">10</text><line x1="84" y1="130" x2="90" y2="130" stroke="currentColor" stroke-width="2"/><text x="78" y="135" text-anchor="end" font-size="20">11</text><line x1="84" y1="60" x2="90" y2="60" stroke="currentColor" stroke-width="2"/><text x="78" y="65" text-anchor="end" font-size="20">12</text><circle cx="109.8" cy="60" r="7" class="st-accent-fill" stroke="currentColor" stroke-width="1"/><text x="121.8" y="48" text-anchor="start" font-size="20">12.0 s</text><circle cx="281.4" cy="179" r="7" class="st-accent-fill" stroke="currentColor" stroke-width="1"/><text x="293.4" y="167" text-anchor="start" font-size="20">10.3 s</text><circle cx="413.4" cy="205.6" r="7" class="st-accent-fill" stroke="currentColor" stroke-width="1"/><text x="401.4" y="193.6" text-anchor="end" font-size="20">9.92 s</text><circle cx="492.6" cy="225.9" r="7" class="st-accent-fill" stroke="currentColor" stroke-width="1"/><text x="480.6" y="213.9" text-anchor="end" font-size="20">9.63 s</text><text x="40" y="144" text-anchor="middle" transform="rotate(-90 40 143.99999999999994)" font-size="20">time (s)</text>',
+      desc: 'A graph with the year across, from 1890 to 2020, and the winning time up, from 9 to 12.6 seconds. Four points: 12.0 seconds in 1896, 10.3 seconds in 1948, 9.92 seconds in 1988 and 9.63 seconds in 2012. The time axis starts at 9 seconds, not 0.',
+      caption: 'The time axis starts at 9 seconds.',
+    },
     discuss: "Is there a limit to how fast a human can run? What kinds of things might change the limit?",
     notes: "The times are for the men's winner of the final. Early times were hand-timed to a tenth of a second, so comparisons between eras are rough.",
     sources: [
@@ -434,7 +442,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       "Sleep experts recommend that teenagers get between 8 and 10 hours of sleep a night, and adults at least 7. Over a lifetime that adds up to a huge amount of time.",
-      "In December 1963, a 17-year-old American student, Randy Gardner, stayed awake for 264 hours, which is 11 days, for a school science project. The sleep researcher William Dement kept an eye on him. Afterwards Randy slept for about 14 hours and then went back to normal. Scientists do not recommend trying this: sleep is when the body and brain recover.",
+      "In December 1963, a 17-year-old American student, Randy Gardner, stayed awake for 264 hours in a row for a school science project. The sleep researcher William Dement kept an eye on him. Afterwards Randy slept for about 14 hours and then went back to normal. Scientists do not recommend trying this: sleep is when the body and brain recover.",
       "So how much of a lifetime is spent asleep?",
     ],
     task: {
@@ -515,7 +523,7 @@ export const STARTERS = [
     story: [
       "Sealed food began to take off around 1810. In France, Nicolas Appert won a prize of 12,000 francs from the government for a way to keep food from spoiling in sealed containers. In the same year in England, Peter Durand was granted a patent for preserving food in tin cans.",
       "A standard 330 ml drinks can is about 66 mm across and 115 mm tall. Cans are made in their millions, so even a tiny saving of metal on each one is worth a lot of money.",
-      "For a given volume, which shape of cylinder uses the least metal? Mathematicians have shown that the answer is a can whose height equals its width. Real cans are taller than that. Let us see how much it matters.",
+      "For a given volume, which shape of cylinder uses the least metal? Mathematicians have worked out the best shape, and real cans are not quite that shape. Let us see how much it matters.",
     ],
     task: {
       prompt: "Each can holds about 330 cm<sup>3</sup>. The surface area of a closed cylinder is 2&pi;<em>r</em><sup>2</sup> + 2&pi;<em>rh</em>. Work out the surface area for: (a) <em>r</em> = 3 cm, <em>h</em> = 11.67 cm; (b) <em>r</em> = 4 cm, <em>h</em> = 6.57 cm; (c) <em>r</em> = 3.75 cm, <em>h</em> = 7.47 cm.",
@@ -596,6 +604,13 @@ export const STARTERS = [
     task: {
       prompt: "Three friends share a taxi along one road, charged at &pound;1 a mile. Anna lives 3 miles away, Ben 6 miles and Chloe 12 miles. The taxi drives to Chloe's, passing the others, so the whole fare is &pound;12. If they split it equally, what does each pay? Is that fair? Now share it by stretches: the first 3 miles among all three, the next 3 miles between Ben and Chloe, and the last 6 miles only for Chloe. What does each pay?",
       answer: "Equal split: &pound;12 &divide; 3 = &pound;4 each. Anna only travels 3 miles, so she is paying &pound;1 more than her own stretch, while Chloe pays far less than her 12 miles would cost. By stretches: the first 3 miles cost &pound;3, shared by 3, so &pound;1 each. The next 3 miles cost &pound;3, shared by Ben and Chloe, &pound;1.50 each. The last 6 miles cost &pound;6, paid by Chloe. Anna pays &pound;1. Ben pays &pound;1 + &pound;1.50 = &pound;2.50. Chloe pays &pound;1 + &pound;1.50 + &pound;6 = &pound;8.50. Check: 1 + 2.50 + 8.50 = &pound;12. No one pays for a stretch they did not travel.",
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 200',
+      title: 'The taxi route along one road',
+      body: '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><line x1="50" y1="120" x2="506" y2="120" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="120" r="7" fill="currentColor"/><text x="50" y="100" text-anchor="middle" font-size="20">start</text><text x="50" y="152" text-anchor="middle" font-size="20">0</text><circle cx="164" cy="120" r="7" fill="currentColor"/><text x="164" y="100" text-anchor="middle" font-size="20">Anna</text><text x="164" y="152" text-anchor="middle" font-size="20">3</text><circle cx="278" cy="120" r="7" fill="currentColor"/><text x="278" y="100" text-anchor="middle" font-size="20">Ben</text><text x="278" y="152" text-anchor="middle" font-size="20">6</text><circle cx="506" cy="120" r="7" fill="currentColor"/><text x="506" y="100" text-anchor="middle" font-size="20">Chloe</text><text x="506" y="152" text-anchor="middle" font-size="20">12</text><text x="278" y="182" text-anchor="middle" font-size="20">miles along the road</text>',
+      desc: 'A straight road drawn as a number line in miles. The taxi starts at 0. Anna lives at 3 miles, Ben at 6 miles and Chloe at 12 miles.',
     },
     discuss: "Would your friends agree with this split? Is 'fair' the same as 'equal'?",
     notes: "In the airport version, the 'distance' is the runway length needed by each type of plane. The rule above gives the Shapley value for this special case.",

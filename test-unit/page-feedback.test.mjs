@@ -90,7 +90,7 @@ test('each form carries its own page path and title, and the path is in the buil
     assert.ok(!/[\r\n\u0000-\u001f]/.test(entry.title) && entry.title.length > 0, `${page}: a one-line title`);
   }
   for (const entry of pageList.pages) assert.ok(existsSync(join(root, 'public', entry.path)), `${entry.path} has a page`);
-  assert.deepEqual(pageList.pages.map((entry) => entry.course).filter((course, index, all) => all.indexOf(course) === index).sort(), ['A-level', 'GCSE', 'KS2', 'KS3']);
+  assert.deepEqual(pageList.pages.map((entry) => entry.course).filter((course, index, all) => all.indexOf(course) === index).sort(), ['A-level', 'GCSE', 'KS2', 'KS3', 'Lesson starters']);
 });
 
 test('the page list is bundled into the Worker and is not a public asset (AC55)', () => {
@@ -114,6 +114,13 @@ test('page titles are made single-line plain text (AC34)', () => {
   assert.equal(feedbackCourseFor('courses/index'), null);
   assert.equal(feedbackCourseFor('about'), null);
   assert.deepEqual(feedbackCourseFor('courses/a-level/functions'), { course: 'A-level' });
+  assert.deepEqual(feedbackCourseFor('starters/347'), { course: 'Lesson starters' });
+  assert.equal(feedbackCourseFor('starters/index'), null);
+  assert.equal(feedbackTitleFor('Poincar&eacute; and the baker: Maths Starter 123 | Maths Courses'), 'Poincaré and the baker: Maths Starter 123');
+  assert.equal(feedbackTitleFor('Paul Erd&#337;s &amp;lt; x'), 'Paul Erdős &lt; x');
+  assert.equal(feedbackTitleFor('A &#38;lt; B | x'), 'A &lt; B', 'decoded once, never twice');
+  assert.throws(() => feedbackTitleFor('A &nosuchname; B'), /does not know/);
+  for (const entry of pageList.pages.filter((page) => page.course === 'Lesson starters')) assert.ok(!/&[#A-Za-z0-9]+;/.test(entry.title), `${entry.path}: no character reference in "${entry.title}"`);
 });
 
 // ---------- the recipient is never in git, a page or a reply (AC18) ----------

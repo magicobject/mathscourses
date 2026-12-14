@@ -228,9 +228,9 @@ export const STARTERS = [
       "Health services try to push R below 1 using vaccines, staying home when ill, washing hands and isolating cases.",
     ],
     task: {
-      prompt: "Ten people have a new illness. Each passes it to exactly 2 new people, who each pass it on to 2 more, and so on. Write down the number of new cases in each of the next four rounds. Then try 160 cases when R = 0.5 (each person passes it on to half a person on average).",
+      prompt: "Ten people have a new illness. Each passes it to exactly 2 new people, who each pass it on to 2 more, and so on. Write down the number of new cases in each of the next four rounds. Then start again with 320 cases and R = 0.5 (each person passes it on to half a person on average).",
       parts: ["If one person starts with R = 3, how many new cases are there in round 10?"],
-      answer: "R = 2: 20, 40, 80, 160, doubling each time. R = 0.5: 80, 40, 20, 10, halving each time, and the illness fades. Notice that R = 2 and R = 0.5 run the same numbers in opposite directions. R = 3 from one case: 3, 9, 27, &hellip;, so round 10 has 3<sup>10</sup> = 59,049 new cases.",
+      answer: "R = 2: 20, 40, 80, 160, doubling each time. R = 0.5: 160, 80, 40, 20, halving each time, and the illness fades. Notice that R = 2 and R = 0.5 run the same numbers in opposite directions. R = 3 from one case: 3, 9, 27, &hellip;, so round 10 has 3<sup>10</sup> = 59,049 new cases.",
     },
     discuss: "Why can a number like R = 1.1, only a little above 1, still be a serious worry?",
     notes: "R changes as people become immune or change their behaviour. R<sub>0</sub> (&ldquo;R nought&rdquo;) is the starting value when nobody is immune. This is a simplified model: real spread is slower and messier.",
@@ -300,6 +300,13 @@ export const STARTERS = [
       prompt: "Of the 100,000 people, how many are ill, and how many of them test positive? How many are healthy, and how many of them test positive? Of everyone who tests positive, what fraction really are ill?",
       parts: ["What if the illness affected 1 person in 100, with the same test?"],
       answer: "Ill: 100,000 &divide; 1,000 = 100, and 99 of them test positive. Healthy: 99,900, and 1% of them, 999, test positive. Positives in all: 99 + 999 = 1,098. Fraction really ill: 99 &divide; 1,098 &asymp; 9%. Not 99%! If 1 in 100 are ill: 1,000 ill, 990 test positive; 99,000 healthy, 990 test positive. So 990 &divide; 1,980 = 50%. The rarer the illness, the more false alarms there are compared with real cases.",
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 300',
+      title: 'A tree of the 100,000 people tested',
+      desc: 'A tree diagram. 100,000 people split into ill, a question mark, and healthy, a question mark. The branch to ill is labelled 1 in 1,000. The ill people split into test positive, a question mark, and test negative; that branch is labelled 99 in 100. The healthy people split into test positive, a question mark, and test negative; that branch is labelled 1 in 100.',
+      body: '<rect x="6" y="132" width="118" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="65" y="154" text-anchor="middle">100,000</text><line x1="124" y1="150" x2="200" y2="75" stroke="currentColor" stroke-width="2"/><line x1="124" y1="150" x2="200" y2="225" stroke="currentColor" stroke-width="2"/><rect x="200" y="57" width="110" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="255" y="79" text-anchor="middle">ill: ?</text><rect x="200" y="207" width="110" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="255" y="229" text-anchor="middle">healthy: ?</text><text x="150" y="96" text-anchor="middle">1 in 1,000</text><line x1="310" y1="75" x2="390" y2="35" stroke="currentColor" stroke-width="2"/><line x1="310" y1="75" x2="390" y2="115" stroke="currentColor" stroke-width="2"/><line x1="310" y1="225" x2="390" y2="185" stroke="currentColor" stroke-width="2"/><line x1="310" y1="225" x2="390" y2="265" stroke="currentColor" stroke-width="2"/><rect class="st-accent" x="390" y="17" width="160" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="470" y="39" text-anchor="middle">positive: ?</text><rect x="390" y="97" width="160" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="470" y="119" text-anchor="middle">negative</text><rect class="st-accent" x="390" y="167" width="160" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="470" y="189" text-anchor="middle">positive: ?</text><rect x="390" y="247" width="160" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="470" y="269" text-anchor="middle">negative</text><text x="320" y="40">99 in 100</text><text x="322" y="186">1 in 100</text>',
     },
     discuss: "Is it a good idea to test everyone for a rare illness? What could go wrong, and what could go right?",
     notes: "Doctors use more than one test and the patient's symptoms too, which changes the numbers. This example uses the same figure for both kinds of error to keep it simple.",
@@ -488,6 +495,14 @@ export const STARTERS = [
       prompt: "The Earth's orbit is about 300 million km across. (a) Use R&oslash;mer's 22 minutes to find the speed of light in km per second. (b) The true crossing time is about 16 minutes 40 seconds. What speed does that give? (c) How long does light take to reach us from the Sun, 150 million km away?",
       answer: "(a) 22 minutes = 1,320 seconds. 300,000,000 &divide; 1,320 &asymp; 227,000 km/s. (b) 16 min 40 s = 1,000 seconds. 300,000,000 &divide; 1,000 = 300,000 km/s, very close to the true speed of 299,792 km/s. (c) 150,000,000 &divide; 300,000 = 500 seconds, which is 8 minutes 20 seconds. So sunlight takes over 8 minutes to reach us.",
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 275',
+      title: 'Light crossing the Earth&#8217;s orbit',
+      desc: 'The Sun is in the middle of a circle showing the Earth&#8217;s orbit. Jupiter is far away to the right. The Earth is drawn twice: on the side of its orbit nearest Jupiter, and on the far side. Light from Jupiter reaching the far position must cross the whole orbit, which is about 300 million km across.',
+      body: '<circle cx="180" cy="120" r="100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="180" cy="120" r="16" class="st-accent-fill" fill="currentColor"/><text x="180" y="90" text-anchor="middle">Sun</text><circle cx="280" cy="120" r="7" fill="currentColor"/><circle cx="80" cy="120" r="7" fill="currentColor"/><text x="68" y="125" text-anchor="end">Earth</text><text x="290" y="108">Earth</text><circle cx="510" cy="120" r="24" fill="none" stroke="currentColor" stroke-width="2"/><text x="510" y="170" text-anchor="middle">Jupiter</text><line x1="486" y1="120" x2="288" y2="120" stroke="currentColor" class="st-accent" stroke-width="2"/><line x1="80" y1="256" x2="280" y2="256" stroke="currentColor" stroke-width="1"/><line x1="80" y1="248" x2="80" y2="264" stroke="currentColor" stroke-width="1"/><line x1="280" y1="248" x2="280" y2="264" stroke="currentColor" stroke-width="1"/><text x="180" y="246" text-anchor="middle">300 million km</text>',
+      caption: 'Not to scale.',
+    },
     discuss: "R&oslash;mer's number was about 25% too low, and yet he made a great discovery. What matters more: being right, or being first to have the right idea?",
     notes: "The 22 minutes to cross the Earth's orbit is the figure Huygens used in 1690; the modern value is just under 17 minutes. Seeing a star is seeing it as it was long ago, which is a nice follow-up.",
     sources: [
@@ -612,8 +627,8 @@ export const STARTERS = [
   },
   {
     slug: "decibels-doubling-sound",
-    title: "Decibels: when 3 more means twice as loud a source",
-    hook: "A rock concert is not twice as loud as a conversation. It is a hundred thousand times the sound power. How?",
+    title: "Decibels: a scale where adding means multiplying",
+    hook: "A rock concert is not twice as loud as a conversation. So how much more sound power does it really have?",
     theme: "science",
     topics: ["number", "algebra"],
     level: "gcse",
@@ -689,7 +704,7 @@ export const STARTERS = [
     story: [
       "In 1958 the American scientist Charles David Keeling began measuring the amount of carbon dioxide in the air at an observatory on top of the volcano Mauna Loa in Hawaii. It was chosen because it is high above the sea and far from cities and factories.",
       "He measured it in parts per million (ppm): in 1958 there were about 315 carbon dioxide molecules in every million molecules of air. The measurements have continued every year since. The graph is called the Keeling curve.",
-      "The curve zigzags: each year it dips in the northern summer, when plants take in carbon dioxide as they grow, and rises in winter. But each year's zigzag ends higher than the last. In 2023 the average was about 421 ppm.",
+      "The curve zigzags: each year it dips in the northern summer, when plants take in carbon dioxide as they grow, and rises in winter. But each year's zigzag ends higher than the last. In 2023 the average was just over 420 ppm.",
     ],
     task: {
       prompt: "(a) By how much, and by what percentage, has the level risen from 315 ppm to 420 ppm? (b) The measurements span about 65 years. What was the average rise per year? (c) In recent years the level has risen by about 2.5 ppm a year. What does that tell you about how the rate has changed?",
@@ -751,7 +766,7 @@ export const STARTERS = [
   {
     slug: "red-blood-cells-around-the-world",
     title: "Your blood cells laid end to end",
-    hook: "Laid in a line, your red blood cells would stretch five times round the Earth. Is that possible?",
+    hook: "Laid in a line, your red blood cells would stretch a very long way. Would they reach round the Earth?",
     theme: "science",
     topics: ["number", "ratio"],
     level: "ks3",
@@ -774,7 +789,7 @@ export const STARTERS = [
   {
     slug: "voyager-to-the-nearest-star",
     title: "How long would it take to reach the nearest star?",
-    hook: "Voyager 1, one of the fastest craft leaving the Solar System, would take about 75,000 years to reach the nearest star. Check it.",
+    hook: "Voyager 1 is one of the fastest craft leaving the Solar System. How long would it take to reach the nearest star?",
     theme: "science",
     topics: ["number", "ratio"],
     level: "ks3",
@@ -785,7 +800,7 @@ export const STARTERS = [
     ],
     task: {
       prompt: "(a) Work out the distance to Proxima Centauri in km, in standard form. (b) How many hours would Voyager 1 need to travel it at 61,000 km/h? (c) Convert to years (take 1 year as 8,760 hours). Roughly how many 25-year generations is that?",
-      answer: "(a) 4.2 &times; 9.46 &times; 10<sup>12</sup> &asymp; 4.0 &times; 10<sup>13</sup> km. (b) 4.0 &times; 10<sup>13</sup> &divide; 61,000 &asymp; 6.6 &times; 10<sup>8</sup> hours. (c) 6.6 &times; 10<sup>8</sup> &divide; 8,760 &asymp; 75,000 years. At 25 years a generation, that is about 3,000 generations.",
+      answer: "(a) 4.2 &times; 9.46 &times; 10<sup>12</sup> &asymp; 3.97 &times; 10<sup>13</sup> km. (b) 3.97 &times; 10<sup>13</sup> &divide; 61,000 &asymp; 6.5 &times; 10<sup>8</sup> hours. (c) 6.5 &times; 10<sup>8</sup> &divide; 8,760 &asymp; 74,000 years. At 25 years a generation, that is about 3,000 generations.",
     },
     discuss: "Is it worth studying places we will never visit? Why do people do it?",
     notes: "Voyager 1 is not heading for Proxima Centauri; it is simply a measure of what one of our fastest craft can do (the Parker Solar Probe goes faster, but only close to the Sun). Bessel's 10.4 light-years for 61 Cygni was within about 10 per cent of the modern value of about 11.4.",
@@ -810,6 +825,14 @@ export const STARTERS = [
     task: {
       prompt: "The top of the rainbow is 42&deg; above the point opposite the Sun, and that point is as far below the horizon as the Sun is above it. (a) The Sun is 20&deg; above the horizon. How high is the top of the rainbow? (b) And if the Sun is 30&deg; up? (c) At noon in London in June the Sun is about 62&deg; high. What happens to the rainbow? (d) At noon in December the Sun is about 15&deg; high. What could you see?",
       answer: "(a) The opposite point is 20&deg; below the horizon, so the top of the bow is 42 &minus; 20 = 22&deg; above it. (b) 42 &minus; 30 = 12&deg;. (c) The point is 62&deg; below the horizon, and 62 is more than 42, so the whole rainbow is below the horizon and cannot be seen from the ground. (d) 42 &minus; 15 = 27&deg;: a rainbow is possible at midday in winter, up to 27&deg; high.",
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 320',
+      title: 'The angles of a rainbow',
+      desc: 'A person stands on flat ground. A horizontal line marks the horizon. Behind the person, a line goes up to the Sun at a height marked s degrees above the horizon. In front, a dashed line goes down to the point opposite the Sun, also s degrees below the horizon. A third line goes up from the person to the top of the rainbow. The angle between the line to the opposite point and the line to the top of the rainbow is 42 degrees. The height of the top of the rainbow above the horizon is marked with a question mark.',
+      body: '<line x1="10" y1="160" x2="550" y2="160" stroke="currentColor" stroke-width="2"/><circle cx="40.4" cy="111.2" r="14" class="st-accent-fill" fill="currentColor"/><line x1="150" y1="160" x2="53.2" y2="116.9" stroke="currentColor" stroke-width="1.5"/><text x="40.4" y="89" text-anchor="middle">Sun</text><path d="M95.2 135.6 A60 60 0 0 0 90 160" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="70" y="152" text-anchor="middle">s</text><line x1="150" y1="160" x2="405.8" y2="273.9" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><text x="399.8" y="295.9" text-anchor="end">point opposite the Sun</text><path d="M213.9 188.5 A70 70 0 0 0 220 160" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="232" y="182">s</text><line x1="150" y1="160" x2="435.3" y2="67.3" stroke="currentColor" class="st-accent" stroke-width="3"/><text x="427.3" y="57.3" text-anchor="end">top of rainbow</text><path d="M259.6 208.8 A120 120 0 0 0 264.1 122.9" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="274" y="196">42°</text><path d="M320 160 A170 170 0 0 0 311.7 107.5" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="330.2" y="136.7">?</text><circle cx="150" cy="152" r="6" fill="currentColor"/><text x="150" y="186" text-anchor="middle">you</text><text x="540" y="152" text-anchor="end">horizon</text>',
+      caption: 'Not to scale.',
     },
     discuss: "From an aeroplane or a hilltop you can sometimes see a full circle. Why can we usually see only an arc?",
     notes: "Violet comes back at about 40&deg;, so the bow is a band between 40&deg; and 42&deg;. There is often a fainter second bow outside, from two bounces, at about 51&deg;. No two people see exactly the same rainbow.",

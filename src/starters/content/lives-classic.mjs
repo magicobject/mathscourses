@@ -19,6 +19,14 @@ export const STARTERS = [
       parts: ['Why is it easier to wait until the shadow is exactly as long as the stick?'],
       answer: 'The shadow is measured from the middle of the base, so its length is half the base plus 80 m: 115 + 80 = 195 m. The stick&rsquo;s height to shadow ratio is 2 : 3, so the pyramid&rsquo;s height is 195 &times; 2 &divide; 3 = 65 &times; 2 = 130 m. If the shadow equals the stick, the ratio is 1 : 1, so the height is simply the shadow length, with no scaling to do.',
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 250',
+      title: 'The stick and the pyramid with their shadows',
+      desc: 'On the left, a 2 m stick casts a 3 m shadow. On the right, a pyramid seen from the side has a base 230 m wide, and its shadow reaches 80 m beyond the edge of the base. A dashed line marks the unknown height h above the middle of the base. Parallel sun rays pass over the top of the stick and the top of the pyramid.',
+      body: '<line x1="10" y1="210" x2="550" y2="210" stroke="currentColor" stroke-width="2"/><line x1="40" y1="210" x2="40" y2="170" class="st-accent" stroke="currentColor" stroke-width="4"/><line x1="40" y1="170" x2="100" y2="210" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="40" y1="218" x2="100" y2="218" class="st-accent" stroke="currentColor" stroke-width="4"/><text x="40" y="160" text-anchor="middle"><tspan font-size="22">2 m</tspan></text><text x="70" y="240" text-anchor="middle"><tspan font-size="22">3 m</tspan></text><polygon points="180,210 300,90 420,210" class="st-soft" stroke="currentColor" stroke-width="2"/><line x1="300" y1="90" x2="300" y2="210" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><text x="308" y="165"><tspan font-size="22">h</tspan></text><line x1="300" y1="90" x2="480" y2="210" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="420" y1="218" x2="480" y2="218" class="st-accent" stroke="currentColor" stroke-width="4"/><line x1="180" y1="228" x2="420" y2="228" stroke="currentColor" stroke-width="1"/><text x="300" y="246" text-anchor="middle"><tspan font-size="22">base 230 m</tspan></text><text x="450" y="240" text-anchor="middle"><tspan font-size="22">80 m</tspan></text><line x1="210" y1="30" x2="300" y2="90" stroke="currentColor" stroke-width="1"/><text x="200" y="26" text-anchor="middle"><tspan font-size="22">sun&#8217;s rays (parallel)</tspan></text>',
+      caption: 'Not to scale. The height is measured above the middle of the base.',
+    },
     discuss: 'Thales&rsquo;s trick needs the Sun&rsquo;s rays to be parallel. Why is that a fair thing to assume? Where might it go wrong?',
     notes: 'Diogenes Laertius gives the report of the shadow method to Hieronymus of Rhodes; Plutarch&rsquo;s version has Thales use a stick, as here. The Great Pyramid&rsquo;s base is about 230 m wide and it was originally about 147 m high, so the figures in the task are close but made up. A practical version: measure the school flagpole and a metre stick on a sunny day.',
     sources: [
@@ -42,6 +50,13 @@ export const STARTERS = [
     task: {
       prompt: 'In a right-angled triangle, the square on the longest side equals the sum of the squares on the other two. (a) A 5 m ladder leans against a wall with its foot 1.4 m from the wall. How high up the wall does it reach? (b) Is a triangle with sides 20, 21 and 29 right-angled? (c) Is one with sides 6, 7 and 9?',
       answer: '(a) 5<sup>2</sup> &minus; 1.4<sup>2</sup> = 25 &minus; 1.96 = 23.04, and &radic;23.04 = 4.8, so it reaches 4.8 m up the wall. (b) 20<sup>2</sup> + 21<sup>2</sup> = 400 + 441 = 841 = 29<sup>2</sup>, so yes. (c) 6<sup>2</sup> + 7<sup>2</sup> = 36 + 49 = 85, but 9<sup>2</sup> = 81, so no. Because 85 is more than 81, the biggest angle is a little less than a right angle.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 260',
+      title: 'A ladder leaning against a wall',
+      desc: 'A wall stands on flat ground, meeting it at a right angle. A ladder labelled 5 m leans against the wall. Its foot is 1.4 m from the wall. The height where the ladder touches the wall is marked with a question mark.',
+      body: '<line x1="60" y1="220" x2="500" y2="220" stroke="currentColor" stroke-width="2"/><line x1="380" y1="220" x2="380" y2="30" stroke="currentColor" stroke-width="2" stroke-width="4"/><line x1="327" y1="220" x2="380" y2="38" stroke="currentColor" stroke-width="2" class="st-accent" stroke-width="4"/><polyline points="368,220 368,208 380,208" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="340" y="120" text-anchor="end"><tspan font-size="22">5 m</tspan></text><line x1="327" y1="232" x2="380" y2="232" stroke="currentColor" stroke-width="2" stroke-width="1"/><text x="353" y="252" text-anchor="middle"><tspan font-size="22">1.4 m</tspan></text><text x="396" y="135" text-anchor="start"><tspan font-size="22">?</tspan></text>',
     },
     discuss: 'The theorem is named after Pythagoras, though others knew it first. Should discoveries be named after people at all? Who should get the name?',
     notes: 'Plimpton 322 is held at Columbia University and is dated to about 1800 BC; how it was used is still debated. The link between Pythagoras and the theorem comes from writers living centuries later. For (c), a class can check with a scale drawing.',
@@ -93,6 +108,13 @@ export const STARTERS = [
       parts: ['A regular hexagon inside the circle has sides equal to the circle&rsquo;s radius, which is 1. What does its perimeter tell you about &pi;?'],
       answer: 'Inner square: 4 &times; 1.414 = 5.657. Outer square: 4 &times; 2 = 8. So 5.657 &lt; 2&pi; &lt; 8, which gives 2.83 &lt; &pi; &lt; 4. The hexagon has 6 sides of length 1, so its perimeter is 6. Then 6 &lt; 2&pi;, so &pi; &gt; 3. More sides make the polygon hug the circle more closely: Archimedes&rsquo; 96 sides gave 223/71 = 3.1408 and 22/7 = 3.1429, a squeeze to within about 0.002.',
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 285',
+      title: 'A circle between two squares',
+      desc: 'A circle of diameter 2 is drawn with a dashed diameter across it. A smaller square sits inside the circle with its four corners on the circle; its side is labelled root 2. A larger square sits outside the circle with each side touching it; its side is labelled 2.',
+      body: '<rect x="180" y="40" width="200" height="200" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="140" r="100" fill="none" class="st-accent" stroke-width="4" stroke="currentColor"/><rect x="209.3" y="69.3" width="141.4" height="141.4" class="st-soft" stroke="currentColor" stroke-width="2"/><line x1="180" y1="140" x2="380" y2="140" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5" stroke-width="1.5"/><text x="280" y="130" text-anchor="middle"><tspan font-size="22">diameter 2</tspan></text><text x="280" y="91.3" text-anchor="middle"><tspan font-size="22">&#8730;2</tspan></text><text x="280" y="266" text-anchor="middle"><tspan font-size="22">2</tspan></text>',
+    },
     discuss: 'Archimedes never claimed an exact value of &pi;. Why is a proven range better than a lucky guess that happens to be right?',
     notes: 'Archimedes worked with fractions, not decimals, and used polygons with 96 sides. The actual value is 3.14159, which is inside his range.',
     sources: [
@@ -116,6 +138,13 @@ export const STARTERS = [
     task: {
       prompt: 'A regular 12-sided polygon fits inside a circle of radius 10 cm. Split it into 12 identical triangles meeting at the centre. Each has two sides of 10 cm with a 30&deg; angle between them. The height of each triangle on one of its 10 cm sides is 5 cm (in a right-angled triangle with a 30&deg; angle, the shortest side is half the longest). Find the area of one triangle, then of the whole 12-sided shape, and compare with the circle&rsquo;s area, &pi; &times; 10<sup>2</sup>.',
       answer: 'One triangle: base 10 cm, height 5 cm, so area = 10 &times; 5 &divide; 2 = 25 cm<sup>2</sup>. Twelve triangles: 12 &times; 25 = 300 cm<sup>2</sup>. The circle&rsquo;s area is &pi; &times; 100 &asymp; 314 cm<sup>2</sup>. The polygon fills 300 &divide; 314 &asymp; 95.5% of the circle. In general this polygon has area 3 &times; r<sup>2</sup>, which is where 3 as a first estimate of &pi; comes from. Doubling the sides to 24, 48, 96 closes the gap.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 260',
+      title: 'A 12-sided polygon in a circle, and one of its triangles',
+      desc: 'On the left, a regular 12-sided polygon sits inside a circle, split into 12 identical triangles meeting at the centre; one triangle is shaded. On the right, that triangle is drawn larger: two sides of 10 cm meet at the centre with a 30 degree angle between them, and a dashed height of 5 cm is drawn onto one of the 10 cm sides.',
+      body: '<circle cx="140" cy="130" r="110" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="140,130 250,130 235.3,75" class="st-soft"/><polygon points="250,130 235.3,75 195,34.7 140,20 85,34.7 44.7,75 30,130 44.7,185 85,225.3 140,240 195,225.3 235.3,185" fill="none" class="st-accent" stroke-width="2.5" stroke="currentColor"/><line x1="140" y1="130" x2="250" y2="130" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="140" y1="130" x2="235.3" y2="75" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="140" y1="130" x2="195" y2="34.7" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="140" y1="130" x2="140" y2="20" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="140" y1="130" x2="85" y2="34.7" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="140" y1="130" x2="44.7" y2="75" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="140" y1="130" x2="30" y2="130" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="140" y1="130" x2="44.7" y2="185" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="140" y1="130" x2="85" y2="225.3" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="140" y1="130" x2="140" y2="240" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="140" y1="130" x2="195" y2="225.3" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="140" y1="130" x2="235.3" y2="185" stroke="currentColor" stroke-width="2" stroke-width="1"/><polygon points="330,215 540,215 503.2,115" class="st-soft" stroke="currentColor" stroke-width="2"/><line x1="503.2" y1="115" x2="503.2" y2="215" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5" stroke-width="1.5"/><text x="435" y="240" text-anchor="middle"><tspan font-size="22">10 cm</tspan></text><text x="410" y="140" text-anchor="end"><tspan font-size="22">10 cm</tspan></text><text x="385" y="207" text-anchor="middle"><tspan font-size="22">30&#176;</tspan></text><text x="495.2" y="175" text-anchor="end"><tspan font-size="22">5 cm</tspan></text>',
     },
     discuss: 'Liu Hui used 12, 24, 48 and 96 sides. When would you stop? How do you decide when an answer is good enough?',
     notes: 'Liu Hui&rsquo;s commentary gives the area of the 12-sided polygon as 300 for a circle of radius 10, and he went on to 96 sides and beyond. The 30&deg; triangle fact is given in the task to keep it within reach of Key Stage 3.',
@@ -424,7 +453,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'Pierre de Fermat (born in the early 1600s; died 1665) was a lawyer and government official in Toulouse, in France. He did maths in his spare time, hardly ever published, and shared his discoveries in letters to friends. He is still remembered as one of the finest number theorists in history.',
-      'Fermat noticed that 3, 5, 17, 257 and 65 537 are all prime, and each is 2 raised to a power of 2, plus 1: 2<sup>1</sup> + 1, 2<sup>2</sup> + 1, 2<sup>4</sup> + 1, 2<sup>8</sup> + 1 and 2<sup>16</sup> + 1. In a letter in 1640 he said he believed all numbers like this are prime.',
+      'Fermat looked at numbers made by raising 2 to a power of 2 and adding 1: 2<sup>1</sup> + 1, 2<sup>2</sup> + 1, 2<sup>4</sup> + 1, 2<sup>8</sup> + 1 and 2<sup>16</sup> + 1 (which is 65 537). All five are prime. In a letter in 1640 he said he believed all numbers like this are prime.',
       'In 1732 the Swiss mathematician Leonhard Euler showed he was wrong. The next number, 2<sup>32</sup> + 1 = 4 294 967 297, has a factor of 641. Nobody has found another prime of this kind since 65 537.',
     ],
     task: {
@@ -619,6 +648,13 @@ export const STARTERS = [
       prompt: 'Three cards lie in the order A B C. Move S swaps the first two cards. Move T swaps the last two cards. (a) Start with A B C and do S, then T. What order do you get? (b) Start with A B C again and do T, then S. (c) What does this show? (d) How many different orders can three cards be in? How many for four cards?',
       answer: '(a) A B C &rarr; S &rarr; B A C &rarr; T &rarr; B C A. (b) A B C &rarr; T &rarr; A C B &rarr; S &rarr; C A B. (c) B C A is not the same as C A B, so the order of the moves matters. Doing S then T is different from T then S. (d) Three cards: 3 &times; 2 &times; 1 = 6 orders. Four cards: 4 &times; 3 &times; 2 &times; 1 = 24 orders.',
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 240',
+      title: 'Three cards and two swap moves',
+      desc: 'Three cards in a row, A, B, C. A curved arrow above the first two cards is labelled S: swap the first two. A curved arrow below the last two cards is labelled T: swap the last two.',
+      body: '<rect x="130" y="70" width="70" height="90" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="165" y="123" text-anchor="middle"><tspan font-size="22"><tspan font-size="24">A</tspan></tspan></text><rect x="245" y="70" width="70" height="90" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="280" y="123" text-anchor="middle"><tspan font-size="22"><tspan font-size="24">B</tspan></tspan></text><rect x="360" y="70" width="70" height="90" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="395" y="123" text-anchor="middle"><tspan font-size="22"><tspan font-size="24">C</tspan></tspan></text><path d="M165,64 Q222,18 280,64" fill="none" class="st-accent" stroke-width="4" stroke="currentColor" stroke-width="2.5"/><text x="222" y="28" text-anchor="middle"><tspan font-size="22">S: swap first two</tspan></text><path d="M280,166 Q337,212 395,166" fill="none" class="st-accent" stroke-width="4" stroke="currentColor" stroke-width="2.5"/><text x="337" y="226" text-anchor="middle"><tspan font-size="22">T: swap last two</tspan></text>',
+    },
     discuss: 'Putting on socks then shoes is not the same as shoes then socks. What other everyday pairs of actions depend on the order?',
     notes: 'Galois&rsquo;s idea was to look at the ways of swapping the solutions of an equation, and how those swaps combine. Swaps that give different results in different orders are central to why the quintic has no general formula.',
     sources: [
@@ -797,14 +833,14 @@ export const STARTERS = [
   {
     slug: 'turing-marathon-pace',
     title: 'Alan Turing, the runner',
-    hook: 'He helped invent the computer and ran a marathon only about eleven minutes slower than an Olympic champion. How fast was he?',
+    hook: 'He helped invent the computer and ran a marathon not far behind an Olympic champion. How fast was he?',
     theme: 'lives',
     topics: ['ratio', 'number'],
     level: 'ks3',
     story: [
       'Alan Turing was born in London in 1912. In 1936 he wrote a paper describing an imaginary machine that could follow any set of instructions. We now call it a Turing machine, and it is the idea behind every computer.',
       'After the war he helped design one of the first computers, and in 1950 he asked, &ldquo;Can machines think?&rdquo; and suggested a test, now named after him.',
-      'Turing was also a very good runner, one of the best club runners in Britain in the late 1940s. His best marathon time was 2 hours 46 minutes 3 seconds, about 11 minutes slower than the winner of the 1948 Olympic marathon.',
+      'Turing was also a very good runner, one of the best club runners in Britain in the late 1940s. He ran a marathon fast enough to be in the running for the 1948 Olympic team.',
       'In 1952 Turing was prosecuted for being gay, which was then a crime in Britain. He died in 1954, aged 41. He was given a royal pardon in 2013, and since 2021 his portrait has appeared on the Bank of England &pound;50 note.',
     ],
     task: {
@@ -836,6 +872,14 @@ export const STARTERS = [
       prompt: 'Two cyclists start 60 km apart and ride towards each other, each at 15 km/h. A bee flies back and forth between them at 40 km/h until they meet. How far does the bee fly?',
       parts: ['Check by the long way: the bee first flies to the cyclist ahead of it. How far does it fly on that first leg?'],
       answer: 'The cyclists close the gap at 15 + 15 = 30 km/h, so they meet after 60 &divide; 30 = 2 hours. The bee flies for those 2 hours at 40 km/h: 40 &times; 2 = 80 km. Long way: the bee and the cyclist ahead close at 40 + 15 = 55 km/h, so the first leg takes 60 &divide; 55 = 12/11 hours, and the bee flies 40 &times; 12/11 &asymp; 43.6 km. Each later leg is 5/11 of the one before (the gap shrinks by that factor), and 43.6 + 43.6 &times; 5/11 + &hellip; = 43.6 &divide; (6/11) = 80 km.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 200',
+      title: 'Two cyclists riding towards each other, with a bee between them',
+      desc: 'A straight road with a cyclist at each end, 60 km apart. Each cyclist rides towards the other at 15 km/h. A bee starts at the left cyclist and flies towards the right one at 40 km/h.',
+      body: '<line x1="40" y1="120" x2="520" y2="120" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="120" r="9" fill="currentColor"/><circle cx="510" cy="120" r="9" fill="currentColor"/><text x="50" y="95" text-anchor="start"><tspan font-size="22">15 km/h &#8594;</tspan></text><text x="510" y="95" text-anchor="end"><tspan font-size="22">&#8592; 15 km/h</tspan></text><path d="M60,60 Q200,30 330,55" fill="none" class="st-accent" stroke-width="4" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="330" cy="55" r="6" fill="currentColor" class="st-accent-fill"/><text x="345" y="52" text-anchor="start"><tspan font-size="22">bee, 40 km/h</tspan></text><line x1="50" y1="150" x2="510" y2="150" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="50" y1="142" x2="50" y2="158" stroke="currentColor" stroke-width="2" stroke-width="1"/><line x1="510" y1="142" x2="510" y2="158" stroke="currentColor" stroke-width="2" stroke-width="1"/><text x="280" y="178" text-anchor="middle"><tspan font-size="22">60 km</tspan></text>',
+      caption: 'Not to scale.',
     },
     discuss: 'A puzzle with endless steps has a simple answer. How did you find the shortcut? What clues made you look for one?',
     notes: 'Mathematician Paul Halmos recorded the story in 1973, and versions differ; the original numbers vary. The long-way answer needs a sum of a geometric series, so treat it as a stretch.',

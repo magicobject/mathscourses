@@ -23,6 +23,7 @@ const COURSE_PAGES = [
   { course: 'A-level', path: firstPathOf('A-level') },
   { course: 'KS3', path: firstPathOf('KS3') },
   { course: 'KS2', path: firstPathOf('KS2') },
+  { course: 'Lesson starters', path: firstPathOf('Lesson starters') },
 ];
 const GCSE_PAGE = COURSE_PAGES[0]!.path;
 
