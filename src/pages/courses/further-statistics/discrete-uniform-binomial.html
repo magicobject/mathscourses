@@ -1,0 +1,916 @@
+<main class="book strand-fs-discrete" data-calc="scientific" data-book-page="topic" data-topic="discrete-uniform-binomial">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Discrete random variables &middot; Part 1</span>
+      <h1>The uniform and binomial distributions: mean and variance</h1>
+      <p class="lead">Two models come up again and again. In the discrete uniform distribution, every whole number from 1 up to some largest value is equally likely: the score on a fair dice, or a ticket picked at random. In the binomial distribution, you count the successes in a fixed number of independent trials. This page finds the mean and the variance of each from a short formula, shows where each formula comes from, and turns the question round: from a mean and a variance back to the model.</p>
+      <p class="where-use"><b>Where you will use this:</b> in testing whether data fit a uniform or a binomial model, in probability generating functions, and whenever a question gives a mean and a variance and asks which binomial distribution has them.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The uniform and binomial distributions</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:X} is a random variable and {m:x} is a value it can take. For a discrete uniform distribution, {m:k} is the number of equally likely values, 1 to {m:k}. Your formulae booklet may call it {m:n}: on this page {m:n} is kept for the number of trials of a binomial distribution, and {m:p} is the probability of success in each trial.</p>
+    {/page-facts}
+    <div class="key">
+      <p><b>Enough of the standard sums for this page.</b> You may not have met these yet. They are taught in full on the Further Pure page <a href="../further-pure/sums-of-series.html">Standard sums</a>; lesson 2 needs only the two results below.</p>
+      <p>{m:sum(x=1, k) x} means {m:1+2+3+"..."+k}: add {m:x} for every whole number {m:x} from 1 to {m:k}. Similarly {m:sum(x=1, k) x^2} means {m:1^2+2^2+"..."+k^2}.</p>
+      <p>{md:sum(x=1, k) x=frac(k(k+1), 2)}</p>
+      <p>{md:sum(x=1, k) x^2=frac(k(k+1)(2k+1), 6)}</p>
+      <p>Check them with {m:k=4}: {m:1+2+3+4=10}, and {m:frac(4*5, 2)=10}. {m:1+4+9+16=30}, and {m:frac(4*5*9, 6)=30}. The first is the old trick of adding the list to itself backwards: {m:k} pairs, each adding to {m:k+1}, make twice the sum.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.49" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1, 2 and 3, with probabilities 0.2, 0.5 and 0.3 in that order. Find {m:Var(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:E(X)} and {m:E(X^2)} first.</li><li>{m:Var(X)=E(X^2)-(E(X))^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.9">That is {m:E(X^2)}. Take away the square of the mean, {m:2.1^2=4.41}.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=0.2+1+0.9=2.1} and {m:E(X^2)=0.2+2+2.7=4.9}, so {m:Var(X)=4.9-4.41=0.49}.</p></div>
+    </div>
+    <div class="q" data-answers="0.2668" data-mode="value">
+      <p class="qtext">{m:X sim B(10, 0.3)}. Find {m:P(X=3)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X=x)=nCr(n, x) p^x (1-p)^(n-x)}, or the binomial probability function on your calculator.</li><li>Here {m:n=10}, {m:x=3} and {m:nCr(10, 3)=120}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0022">That leaves out {m:nCr(10, 3)=120}, the number of ways to choose which 3 of the 10 trials are successes.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=3)=120*0.3^3*0.7^7=0.26683}, which is 0.2668.</p></div>
+    </div>
+    <div class="q" data-answers="210" data-mode="value">
+      <p class="qtext">Use a standard sum to find {m:sum(x=1, 20) x}. Type the number only.</p>
+      <ol class="ladder"><li>{m:sum(x=1, k) x=frac(k(k+1), 2)}.</li><li>Here {m:k=20}.</li></ol>
+      <ul class="wrong">
+        <li data-if="420">That is {m:k(k+1)}. Divide by 2: the list added to itself backwards is twice the sum.</li>
+      </ul>
+      <div class="solution"><p>{m:sum(x=1, 20) x=frac(20*21, 2)=210}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">{m:E(X)=4}. Find {m:E(3X-2)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(aX+b)=a E(X)+b}.</li><li>Here {m:a=3} and {m:b=-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is {m:3E(X)}. The mean takes the whole code, so take away 2 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:E(3X-2)=3*4-2=10}.</p></div>
+    </div>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">{m:Var(X)=5}. Find {m:Var(3X-2)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(aX+b)=a^2 Var(X)}.</li><li>The {m:-2} moves every value by the same amount, so it does not change the spread.</li></ol>
+      <ul class="wrong">
+        <li data-if="43">The {m:-2} does not belong in the variance. Adding a constant moves every value, not the spread.</li>
+        <li data-if="15">That multiplies by 3. The variance multiplies by {m:3^2=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(3X-2)=3^2*5=45}.</p></div>
+    </div>
+    <div class="q" data-answers="385" data-mode="value">
+      <p class="qtext">Use a standard sum to find {m:sum(x=1, 10) x^2}. Type the number only.</p>
+      <ol class="ladder"><li>{m:sum(x=1, k) x^2=frac(k(k+1)(2k+1), 6)}.</li><li>Here {m:k=10}, so {m:2k+1=21}.</li></ol>
+      <ul class="wrong">
+        <li data-if="55">That is {m:sum(x=1, 10) x}, the sum of the numbers, not of their squares.</li>
+      </ul>
+      <div class="solution"><p>{m:sum(x=1, 10) x^2=frac(10*11*21, 6)=frac(2310, 6)=385}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Equally likely whole numbers: the discrete uniform distribution</h2>
+    <p><b>An example first.</b> Roll a fair six-sided dice, and let {m:X} be the score. Each of 1, 2, 3, 4, 5 and 6 is equally likely, so each has probability {m:frac(1, 6)}. As a bar chart, every bar is the same height.</p>
+    <figure class="figure-lg">{fig:discrete-uniform-binomial-dice}<figcaption>The score on a fair six-sided dice. Six bars of equal height: every score from 1 to 6 has the same probability.</figcaption></figure>
+    <p>A model like this, where every whole number from 1 up to some largest value is equally likely, is called a {term:discrete-uniform-distribution|discrete uniform distribution}. &ldquo;Uniform&rdquo; means the same all the way along.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:X} has a discrete uniform distribution on 1 to {m:k} when it takes each of the values {m:1, 2, "...", k} with the same probability:</p>
+      <p>{md:P(X=x)=frac(1, k)}, for {m:x=1, 2, "...", k}.</p>
+      <ul class="tick">
+        <li>The probabilities add up to 1: there are {m:k} of them, each {m:frac(1, k)}.</li>
+        <li>For any set of values, the probability is the number of values in the set divided by {m:k}.</li>
+        <li>The values must start at 1 and go up in ones. Lesson 2 shows what to do when they start somewhere else.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: is it uniform?</h3>
+      <p>For each variable, say whether it has a discrete uniform distribution on 1 to {m:k}.</p>
+      <p>(a) The number on a ball drawn at random from a bag of balls numbered 1 to 30.<br>(b) The total score when two fair dice are rolled.<br>(c) The last digit of a number chosen at random from a long list of meter readings.</p>
+      <ol class="steps"><li>(a) Each of the 30 balls is equally likely, so each number from 1 to 30 has probability {m:frac(1, 30)}. Yes, with {m:k=30}.</li><li>(b) A total of 7 can happen in 6 ways and a total of 2 in only 1 way, out of 36 equally likely pairs. The totals are not equally likely. No.</li><li>(c) The digits 0 to 9 may well be equally likely, but they start at 0, not 1. It is uniform on 0 to 9, which is the uniform on 1 to 10 moved down by 1. Lesson 2 handles this.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: probabilities by counting</h3>
+      <p>A fair spinner is numbered 1 to 8. {m:X} is the number it lands on. Find {m:P(X>=6)} and the probability that {m:X} is odd.</p>
+      <ol class="steps"><li>{m:X} is uniform on 1 to 8, so each value has probability {m:frac(1, 8)}.</li><li>{m:X>=6} is 6, 7 or 8: three values. {m:P(X>=6)=frac(3, 8)=0.375}.</li><li>The odd values are 1, 3, 5 and 7: four values. {m:P("odd")=frac(4, 8)=0.5}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A computer picks a whole number {m:X} from 1 to 20, each equally likely. Find the probability that {m:X} is a multiple of 3, and the probability that {m:X} is more than 15.</p>
+      <ol class="steps"><li>The multiples of 3 from 1 to 20 are 3, 6, 9, 12, 15 and 18. That is <span class="blank" data-answers="6">___</span> values.</li><li>So the probability of a multiple of 3 is <span class="blank" data-answers="0.3">___</span>.</li><li>More than 15 is 16, 17, 18, 19 or 20, so {m:P(X>15)=}<span class="blank" data-answers="0.25">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>There are 6 multiples of 3, so the probability is {m:frac(6, 20)=0.3}. There are 5 values above 15, so {m:P(X>15)=frac(5, 20)=0.25}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the discrete uniform distribution</h2>
+    <div class="q" data-answers="0.28" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to 25. Find {m:P(X<=7)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Count the values from 1 to 7.</li><li>Each value has probability {m:frac(1, 25)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.24">That is {m:P(X<7)}, which leaves out 7. &ldquo;At most 7&rdquo; includes 7.</li>
+      </ul>
+      <div class="solution"><p>{m:X<=7} is 7 values, so {m:P(X<=7)=frac(7, 25)=0.28}.</p></div>
+    </div>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to 40. Find {m:P(10<=X<=19)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>List or count the whole numbers from 10 to 19, including both ends.</li><li>Divide the count by 40.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.225">That counts {m:19-10=9} values. From 10 to 19 inclusive there are {m:19-10+1=10}.</li>
+      </ul>
+      <div class="solution"><p>The values 10, 11, &hellip;, 19 are {m:19-10+1=10} values, so the probability is {m:frac(10, 40)=0.25}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to {m:k}, and {m:P(X=x)=0.0625} for each value. Find {m:k}. Type the number only.</p>
+      <ol class="ladder"><li>Each probability is {m:frac(1, k)}.</li><li>Solve {m:frac(1, k)=0.0625}.</li></ol>
+      <div class="solution"><p>{m:frac(1, k)=0.0625}, so {m:k=frac(1, 0.0625)=16}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these variables has a discrete uniform distribution?</p>
+      <ul class="options">
+        <li data-correct>The score on a fair ten-sided dice numbered 1 to 10</li>
+        <li data-why="0, 1 and 2 heads are not equally likely: 1 head can happen in two ways (head then tail, or tail then head).">The number of heads when two fair coins are tossed</li>
+        <li data-why="This is binomial, B(3, 1/6). No sixes is far more likely than three sixes.">The number of sixes in three rolls of a fair dice</li>
+      </ul>
+      <ol class="ladder"><li>Are all the values equally likely?</li><li>Do the values run 1, 2, 3, &hellip; up to a largest value?</li></ol>
+      <div class="solution"><p>Each score from 1 to 10 on a fair ten-sided dice has probability {m:frac(1, 10)}, so it is uniform on 1 to 10. The other two counts have values that are not equally likely.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to 9. What does its bar chart look like?</p>
+      <ul class="options">
+        <li data-correct>Nine bars of equal height, each {m:frac(1, 9)}</li>
+        <li data-why="The middle value is not more likely. Every value has the same probability.">Bars that are tallest at 5 and shorter towards 1 and 9</li>
+        <li data-why="The probabilities do not grow with x. Each is 1/9.">Bars that grow taller from 1 up to 9</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:P(X=x)} for each value?</li><li>Is any value more likely than another?</li></ol>
+      <div class="solution"><p>Every value from 1 to 9 has probability {m:frac(1, 9)}, so the nine bars are all the same height.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Its mean and variance</h2>
+    <p><b>An example first.</b> Go back to the fair six-sided dice. Each score has probability {m:frac(1, 6)}, so</p>
+    <ul class="tick">
+      <li>{m:E(X)=frac(1+2+3+4+5+6, 6)=frac(21, 6)=3.5};</li>
+      <li>{m:E(X^2)=frac(1+4+9+16+25+36, 6)=frac(91, 6)};</li>
+      <li>{m:Var(X)=frac(91, 6)-3.5^2=frac(91, 6)-frac(49, 4)=frac(182-147, 12)=frac(35, 12)}, which is 2.9167 to 4 decimal places.</li>
+    </ul>
+    <p>The sums 21 and 91 are the standard sums with {m:k=6}: {m:frac(6*7, 2)=21} and {m:frac(6*7*13, 6)=91}. Doing the same with a general {m:k} gives a formula for every discrete uniform distribution. The worked example below does it step by step.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X} has a discrete uniform distribution on 1 to {m:k}, then</p>
+      <p>{md:E(X)=frac(k+1, 2)}</p>
+      <p>{md:Var(X)=frac(k^2-1, 12)}</p>
+      <ul class="tick">
+        <li>The mean is halfway between 1 and {m:k}, as the flat bar chart suggests.</li>
+        <li>Check with the dice: {m:frac(6+1, 2)=3.5} and {m:frac(36-1, 12)=frac(35, 12)}.</li>
+        <li>If the values are {m:a+1} to {m:a+k} instead, write the variable as {m:X+a}. Then the mean is {m:frac(k+1, 2)+a}, and the variance is still {m:frac(k^2-1, 12)}: adding a constant does not change the spread.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the formulas come from</h3>
+      <p>Show that a discrete uniform distribution on 1 to {m:k} has mean {m:frac(k+1, 2)} and variance {m:frac(k^2-1, 12)}.</p>
+      <ol class="steps"><li>Each value has probability {m:frac(1, k)}, so {m:E(X)=frac(1, k) sum(x=1, k) x=frac(1, k)*frac(k(k+1), 2)=frac(k+1, 2)}.</li><li>In the same way, {m:E(X^2)=frac(1, k) sum(x=1, k) x^2=frac(1, k)*frac(k(k+1)(2k+1), 6)=frac((k+1)(2k+1), 6)}.</li><li>{m:Var(X)=E(X^2)-(E(X))^2=frac((k+1)(2k+1), 6)-frac((k+1)^2, 4)}.</li><li>Over the common denominator 12: {m:Var(X)=frac(2(k+1)(2k+1)-3(k+1)^2, 12)}.</li><li>Take out the common factor {m:k+1}: {m:Var(X)=frac((k+1)(2(2k+1)-3(k+1)), 12)=frac((k+1)(4k+2-3k-3), 12)}.</li><li>The second bracket is {m:k-1}, so {m:Var(X)=frac((k+1)(k-1), 12)=frac(k^2-1, 12)}.</li></ol>
+      <p>AQA and OCR MEI may ask for this derivation. For the other boards, check your own board&rsquo;s specification.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a 12-sided dice</h3>
+      <p>A fair dice has 12 faces, numbered 1 to 12. Find the mean, the variance and the standard deviation of the score.</p>
+      <ol class="steps"><li>The score is uniform on 1 to 12, so {m:k=12}.</li><li>{m:E(X)=frac(12+1, 2)=6.5}.</li><li>{m:Var(X)=frac(144-1, 12)=frac(143, 12)=11.9167} to 4 decimal places.</li><li>The standard deviation is {m:sqrt(11.9167"...")=3.452}, which is 3.45 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: tickets that do not start at 1</h3>
+      <p>Raffle tickets are numbered 101 to 150, and one is picked at random. {m:T} is its number. Find {m:E(T)} and {m:Var(T)}.</p>
+      <ol class="steps"><li>There are {m:150-100=50} tickets. Let {m:X} be uniform on 1 to 50. Then {m:T=X+100}: ticket 1 of the 50 is number 101, and ticket 50 is number 150.</li><li>{m:E(X)=frac(50+1, 2)=25.5}, so {m:E(T)=25.5+100=125.5}.</li><li>{m:Var(X)=frac(2500-1, 12)=208.25}, and adding 100 does not change the spread, so {m:Var(T)=208.25}.</li></ol>
+      <p>Using {m:k=150} would be wrong: there are only 50 values, and they do not start at 1.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A fair dice has 20 faces, numbered 1 to 20. Find the mean, the variance and the standard deviation of the score.</p>
+      <ol class="steps"><li>{m:E(X)=frac(20+1, 2)=}<span class="blank" data-answers="10.5">___</span>.</li><li>{m:Var(X)=frac(400-1, 12)=}<span class="blank" data-answers="33.25">___</span>.</li><li>The standard deviation is <span class="blank" data-answers="5.77">___</span> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:E(X)=10.5}, {m:Var(X)=frac(399, 12)=33.25}, and {m:sqrt(33.25)=5.7663}, which is 5.77.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the uniform mean and variance</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to 7. Find {m:Var(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(X)=frac(k^2-1, 12)}.</li><li>What is {m:k} here?</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:frac((k-1)^2, 12)=frac(36, 12)}. The formula is {m:frac(k^2-1, 12)}: square first, then take away 1.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(49-1, 12)=frac(48, 12)=4}.</p></div>
+    </div>
+    <div class="q" data-answers="15.5" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to 30. Find {m:E(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X)=frac(k+1, 2)}.</li><li>Here {m:k=30}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is {m:frac(k, 2)}. The values run from 1, not 0, so the middle is {m:frac(k+1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(30+1, 2)=15.5}, halfway between 1 and 30.</p></div>
+    </div>
+    <div class="q" data-answers="13.5" data-mode="value">
+      <p class="qtext">A whole number {m:D} is chosen at random from 0, 1, 2, &hellip;, 27, each equally likely. Find {m:E(D)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The values start at 0. Code them so that they start at 1.</li><li>How does coding change the mean?</li></ol>
+      <ul class="wrong">
+        <li data-if="14.5">That is the mean of 1 to 28. The values here are each one less, so take away 1.</li>
+        <li data-if="14">That uses {m:k=27}, as if the values were 1 to 27. There are 28 values, from 0 to 27.</li>
+      </ul>
+      <div class="solution"><p>Write {m:D=X-1}, with {m:X} uniform on 1 to 28: {m:E(X)=frac(28+1, 2)=14.5}. So {m:E(D)=14.5-1=13.5}, halfway between 0 and 27.</p></div>
+    </div>
+    <div class="q" data-answers="3.74" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to 13. Find the standard deviation of {m:X}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:Var(X)=frac(k^2-1, 12)} with {m:k=13}.</li><li>The standard deviation is the square root of the variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(169-1, 12)=14}, so the standard deviation is {m:sqrt(14)=3.7417}, which is 3.74.</p></div>
+    </div>
+    <div class="q" data-answers="216" data-mode="value">
+      <p class="qtext">A game pays &pound;3 times the score on a fair spinner numbered 1 to 17. {m:W} pounds is the payout. Find {m:Var(W)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance of the score {m:X} first. What is {m:k}?</li><li>{m:W=3X}, so {m:Var(W)=3^2 Var(X)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="72">That multiplies the variance by 3. Multiplying {m:X} by 3 multiplies the variance by {m:3^2=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(289-1, 12)=24}, so {m:Var(W)=9*24=216}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The mean of a binomial</h2>
+    <p><b>An example first.</b> Let {m:X sim B(3, 0.4)}: three independent trials, each a success with probability 0.4. Its table comes from the binomial formula:</p>
+    <div class="data-region" role="region" aria-label="Table: the distribution of B(3, 0.4)" tabindex="0"><table class="data-table"><caption>{m:X sim B(3, 0.4)}</caption><thead><tr><th scope="col">{m:x}</th><th scope="col">{m:P(X=x)}</th><th scope="col">{m:x P(X=x)}</th></tr></thead><tbody><tr><td>0</td><td>0.216</td><td>0</td></tr><tr><td>1</td><td>0.432</td><td>0.432</td></tr><tr><td>2</td><td>0.288</td><td>0.576</td></tr><tr><td>3</td><td>0.064</td><td>0.192</td></tr></tbody></table></div>
+    <p>Add the last column: {m:E(X)=0+0.432+0.576+0.192=1.2}. Now notice that {m:3*0.4=1.2}. That is no accident. Each trial succeeds 0.4 of the time in the long run, so three trials give 0.4 successes three times over: 1.2 successes on average.</p>
+    <figure class="figure-lg">{fig:discrete-uniform-binomial-binomial-mean}<figcaption>The distribution {m:B(10, 0.35)}, with a dashed line at its mean, 3.5, which is {m:10*0.35}. The bars balance there.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim B(n, p)}, the {term:mean-of-a-binomial|mean of the binomial} is</p>
+      <p>{md:E(X)=np}</p>
+      <ul class="tick">
+        <li>{m:n} trials, each succeeding with probability {m:p}, give {m:np} successes on average.</li>
+        <li>The mean need not be a whole number, though {m:X} always is.</li>
+        <li>The proof for every {m:n} and {m:p} is in Why it works, below.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a named binomial</h3>
+      <p>{m:X sim B(40, 0.15)}. Find {m:E(X)}.</p>
+      <ol class="steps"><li>Here {m:n=40} and {m:p=0.15}.</li><li>{m:E(X)=np=40*0.15=6}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: seeds that germinate</h3>
+      <p>Each seed in a packet of 250 germinates with probability 0.82, independently of the others. Find the mean number of seeds that germinate, and the mean number that do not.</p>
+      <ol class="steps"><li>The number that germinate is {m:G sim B(250, 0.82)}, so {m:E(G)=250*0.82=205}.</li><li>Each seed fails to germinate with probability {m:1-0.82=0.18}. The number that fail is {m:B(250, 0.18)}, with mean {m:250*0.18=45}.</li><li>Check: {m:205+45=250}, every seed.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:Y sim B(36, 0.25)}. Find {m:E(Y)}, and the probability that {m:Y} equals its mean.</p>
+      <ol class="steps"><li>{m:E(Y)=36*0.25=}<span class="blank" data-answers="9">___</span>.</li><li>The binomial probability function with {m:n=36}, {m:p=0.25}, at your mean, gives <span class="blank" data-answers="0.1520">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:E(Y)=9}, and {m:P(Y=9)=0.152021}, which is 0.1520. Even the mean is far from certain: about 85% of the time, {m:Y} is not 9.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the mean of a binomial</h2>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">{m:X sim B(60, 0.35)}. Find {m:E(X)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X)=np}.</li><li>Here {m:n=60} and {m:p=0.35}.</li></ol>
+      <ul class="wrong">
+        <li data-if="39">That is {m:n(1-p)}, the mean number of failures. The mean of {m:X} uses {m:p}.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=60*0.35=21}.</p></div>
+    </div>
+    <div class="q" data-answers="7.5" data-mode="value">
+      <p class="qtext">A test has 30 questions, each with 4 options, one of them right. A student guesses every answer, independently. Find the mean number of right answers. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The number right is binomial. What are {m:n} and {m:p}?</li><li>With 4 options, {m:p=frac(1, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="22.5">That is the mean number of wrong answers, {m:30*0.75}. A right guess has probability 0.25.</li>
+      </ul>
+      <div class="solution"><p>The number right is {m:B(30, 0.25)}, with mean {m:30*0.25=7.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.1771" data-mode="value">
+      <p class="qtext">{m:X sim B(20, 0.45)}. Find the probability that {m:X} equals its mean, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean first: {m:np}.</li><li>Then use the binomial probability function at that value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5914">That is {m:P(X<=9)}, from the cumulative function. You want exactly 9.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=20*0.45=9}, and {m:P(X=9)=0.177055}, which is 0.1771.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim B(n, p)} and {m:E(X)=6}. Which of these could be {m:n} and {m:p}?</p>
+      <ul class="options">
+        <li data-correct>{m:n=24}, {m:p=0.25}</li>
+        <li data-why="12 &times; 0.6 = 7.2, not 6.">{m:n=12}, {m:p=0.6}</li>
+        <li data-why="30 &times; 0.3 = 9, not 6.">{m:n=30}, {m:p=0.3}</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:np} for each option.</li><li>Which gives 6?</li></ol>
+      <div class="solution"><p>{m:24*0.25=6}. The others give 7.2 and 9.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">{m:X sim B(n, 0.15)} and {m:E(X)=4.8}. Find {m:n}. Type the number only.</p>
+      <ol class="ladder"><li>{m:np=4.8} with {m:p=0.15}.</li><li>Divide 4.8 by 0.15.</li></ol>
+      <div class="solution"><p>{m:0.15n=4.8}, so {m:n=frac(4.8, 0.15)=32}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. The variance of a binomial</h2>
+    <p><b>An example first.</b> Back to {m:X sim B(3, 0.4)}, with {m:E(X)=1.2}. From the table in lesson 3, {m:E(X^2)=0^2*0.216+1^2*0.432+2^2*0.288+3^2*0.064=0.432+1.152+0.576=2.16}. So</p>
+    <p>{m:Var(X)=2.16-1.2^2=2.16-1.44=0.72}.</p>
+    <p>And {m:3*0.4*0.6=0.72}: the number of trials, times the probability of success, times the probability of failure.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim B(n, p)}, the {term:variance-of-a-binomial|variance of the binomial} is</p>
+      <p>{md:Var(X)=np(1-p)}</p>
+      <ul class="tick">
+        <li>The standard deviation is {m:sqrt(np(1-p))}.</li>
+        <li>Work it as three numbers multiplied: {m:n}, then {m:p}, then {m:1-p}.</li>
+        <li>Because {m:1-p} is less than 1 whenever {m:p} is above 0, the variance is less than the mean {m:np}, and never more than it. A &ldquo;binomial&rdquo; with a variance bigger than its mean cannot exist.</li>
+        <li>The proof is in Why it works, below.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: variance and standard deviation</h3>
+      <p>{m:X sim B(50, 0.3)}. Find the mean, the variance and the standard deviation of {m:X}.</p>
+      <ol class="steps"><li>{m:E(X)=50*0.3=15}.</li><li>{m:Var(X)=50*0.3*0.7=10.5}.</li><li>The standard deviation is {m:sqrt(10.5)=3.2404}, which is 3.24 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: within one standard deviation of the mean</h3>
+      <p>{m:X sim B(25, 0.6)}. Find the probability that {m:X} is within one standard deviation of its mean.</p>
+      <ol class="steps"><li>{m:E(X)=25*0.6=15} and {m:Var(X)=25*0.6*0.4=6}, so the standard deviation is {m:sqrt(6)=2.449}.</li><li>Within one standard deviation is from {m:15-2.449=12.551} to {m:15+2.449=17.449}. The whole numbers in that range are 13 to 17.</li><li>{m:P(13<=X<=17)=P(X<=17)-P(X<=12)=0.846448-0.153768=0.692680}.</li></ol>
+      <p>So the probability is 0.6927 to 4 decimal places.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim B(80, 0.05)}. Find the variance and the standard deviation of {m:X}.</p>
+      <ol class="steps"><li>{m:Var(X)=80*0.05*0.95=}<span class="blank" data-answers="3.8">___</span>.</li><li>The standard deviation is <span class="blank" data-answers="1.95">___</span> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:80*0.05=4}, and {m:4*0.95=3.8}. {m:sqrt(3.8)=1.9494}, which is 1.95. The variance, 3.8, is a little less than the mean, 4, because {m:1-p=0.95} is close to 1.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the variance of a binomial</h2>
+    <div class="q" data-answers="7.2" data-mode="value">
+      <p class="qtext">{m:X sim B(45, 0.2)}. Find {m:Var(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(X)=np(1-p)}.</li><li>Here {m:1-p=0.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.8">That is {m:np-p}. The formula multiplies: {m:n*p*(1-p)}.</li>
+        <li data-if="9">That is the mean, {m:np}. Multiply by {m:1-p} as well.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=45*0.2*0.8=7.2}.</p></div>
+    </div>
+    <div class="q" data-answers="2.12" data-mode="value">
+      <p class="qtext">{m:X sim B(18, 0.5)}. Find the standard deviation of {m:X}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance first: {m:np(1-p)}.</li><li>Then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That is the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=18*0.5*0.5=4.5}, so the standard deviation is {m:sqrt(4.5)=2.1213}, which is 2.12.</p></div>
+    </div>
+    <div class="q" data-answers="11.25" data-mode="value">
+      <p class="qtext">{m:X sim B(12, 0.25)}. Find {m:E(X^2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(X)=E(X^2)-(E(X))^2}, so {m:E(X^2)=Var(X)+(E(X))^2}.</li><li>Find {m:E(X)} and {m:Var(X)} from the binomial formulas.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:(E(X))^2} only. Add the variance.</li>
+        <li data-if="2.25">That is the variance. {m:E(X^2)} is the variance plus the square of the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=12*0.25=3} and {m:Var(X)=12*0.25*0.75=2.25}, so {m:E(X^2)=2.25+3^2=11.25}.</p></div>
+    </div>
+    <div class="q" data-answers="0.6113" data-mode="value">
+      <p class="qtext">{m:X sim B(35, 0.4)}. Find the probability that {m:X} is within one standard deviation of its mean, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the standard deviation, then the range from the mean minus one standard deviation to the mean plus one.</li><li>List the whole numbers in that range, and use the cumulative function.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7734">That takes 11 to 17. The range is 11.10 to 16.90, so the whole numbers are 12 to 16.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=35*0.4=14}, {m:Var(X)=35*0.4*0.6=8.4} and the standard deviation is {m:sqrt(8.4)=2.898}. The range is 11.102 to 16.898, so {m:X} is 12 to 16. {m:P(12<=X<=16)=P(X<=16)-P(X<=11)=0.611342}, which is 0.6113.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Can a binomial random variable have mean 6 and variance 8?</p>
+      <ul class="options">
+        <li data-correct>No: its variance {m:np(1-p)} is never more than its mean {m:np}</li>
+        <li data-why="Try it: 1 &minus; p = 8 &divide; 6, which is more than 1, so p would be negative.">Yes, with {m:n=6} and {m:p=1}</li>
+        <li data-why="The variance is not free to be anything: it is the mean times 1 &minus; p.">Yes: the mean and the variance of a binomial are not connected</li>
+      </ul>
+      <ol class="ladder"><li>Divide the variance by the mean. What does that give?</li><li>Can {m:1-p} be more than 1?</li></ol>
+      <div class="solution"><p>{m:frac(Var(X), E(X))=1-p}. Here that is {m:frac(8, 6)}, which is more than 1, so {m:p} would be negative. No binomial distribution has a variance bigger than its mean.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. From the mean and variance back to n and p</h2>
+    <p><b>An example first.</b> A binomial variable has mean 6 and variance 4.2. Which binomial is it? Write both facts as equations: {m:np=6} and {m:np(1-p)=4.2}. The second is the first multiplied by {m:1-p}, so divide the second by the first:</p>
+    <p>{m:1-p=frac(4.2, 6)=0.7}, so {m:p=0.3}, and then {m:n=frac(6, 0.3)=20}.</p>
+    <p>Check: {m:20*0.3=6} and {m:20*0.3*0.7=4.2}. So the variable is {m:B(20, 0.3)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find {m:n} and {m:p} from the mean and the variance of a binomial:</p>
+      <ol>
+        <li>divide the variance by the mean: {m:1-p=frac(Var(X), E(X))};</li>
+        <li>find {m:p} from that;</li>
+        <li>find {m:n=frac(E(X), p)}.</li>
+      </ol>
+      <p>Then check: {m:p} must be between 0 and 1, and {m:n} must be a whole number. If either fails, no binomial has that mean and variance. If you are given the standard deviation, square it first.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a mean and a variance</h3>
+      <p>{m:X sim B(n, p)} has mean 12 and variance 7.2. Find {m:n} and {m:p}.</p>
+      <ol class="steps"><li>{m:1-p=frac(7.2, 12)=0.6}, so {m:p=0.4}.</li><li>{m:n=frac(12, 0.4)=30}.</li><li>Check: {m:30*0.4*0.6=7.2}. So {m:X sim B(30, 0.4)}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a mean and a standard deviation</h3>
+      <p>{m:X sim B(n, p)} has mean 18 and standard deviation 3. Find {m:n} and {m:p}.</p>
+      <ol class="steps"><li>The variance is {m:3^2=9}.</li><li>{m:1-p=frac(9, 18)=0.5}, so {m:p=0.5}.</li><li>{m:n=frac(18, 0.5)=36}. Check: {m:36*0.5*0.5=9}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim B(n, p)} has mean 4.8 and variance 3.84. Find {m:n} and {m:p}.</p>
+      <ol class="steps"><li>{m:1-p=frac(3.84, 4.8)=}<span class="blank" data-answers="0.8">___</span>.</li><li>So {m:p=}<span class="blank" data-answers="0.2">___</span>.</li><li>{m:n=frac(4.8, p)=}<span class="blank" data-answers="24">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(3.84, 4.8)=0.8}, so {m:p=0.2} and {m:n=frac(4.8, 0.2)=24}. Check: {m:24*0.2*0.8=3.84}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from the mean and variance to n and p</h2>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">{m:X sim B(n, p)} has mean 10 and variance 8. Find {m:n}. Type the number only.</p>
+      <ol class="ladder"><li>Divide the variance by the mean to get {m:1-p}.</li><li>Then {m:n=frac("mean", p)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12.5">That divides the mean by {m:1-p=0.8}. Divide by {m:p=0.2}.</li>
+      </ul>
+      <div class="solution"><p>{m:1-p=frac(8, 10)=0.8}, so {m:p=0.2} and {m:n=frac(10, 0.2)=50}.</p></div>
+    </div>
+    <div class="q" data-answers="0.75" data-mode="value">
+      <p class="qtext">{m:X sim B(n, p)} has mean 15 and variance 3.75. Find {m:p}. Type the number only.</p>
+      <ol class="ladder"><li>{m:1-p=frac(Var(X), E(X))}.</li><li>Then {m:p} is 1 minus that.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That is {m:1-p}. Take it away from 1 to get {m:p}.</li>
+      </ul>
+      <div class="solution"><p>{m:1-p=frac(3.75, 15)=0.25}, so {m:p=0.75}. (Then {m:n=frac(15, 0.75)=20}.)</p></div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">{m:X sim B(n, p)} has mean 5 and standard deviation 2. Find {m:p}. Type the number only.</p>
+      <ol class="ladder"><li>Square the standard deviation to get the variance.</li><li>{m:1-p=frac(Var(X), E(X))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6">That uses the standard deviation, 2, as the variance. The variance is {m:2^2=4}.</li>
+      </ul>
+      <div class="solution"><p>The variance is 4, so {m:1-p=frac(4, 5)=0.8} and {m:p=0.2}. (Then {m:n=frac(5, 0.2)=25}.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student says that a variable with mean 7 and variance 5 is binomial. What happens when you look for {m:n} and {m:p}?</p>
+      <ul class="options">
+        <li data-correct>{m:n} comes out as 24.5, which is not a whole number, so no binomial has this mean and variance</li>
+        <li data-why="1 &minus; p = 5/7 is between 0 and 1, so p is fine. Look at n.">{m:p} comes out negative</li>
+        <li data-why="The variance is less than the mean, so p is between 0 and 1. But n must also be a whole number.">It works, with {m:n=7} and {m:p=1}</li>
+      </ul>
+      <ol class="ladder"><li>{m:1-p=frac(5, 7)}, so {m:p=frac(2, 7)}.</li><li>{m:n=frac(7, p)}. Is it a whole number?</li></ol>
+      <div class="solution"><p>{m:p=1-frac(5, 7)=frac(2, 7)}, so {m:n=7*frac(7, 2)=frac(49, 2)=24.5}. A number of trials must be a whole number, so this is not a binomial distribution.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A binomial variable has variance 2.4 and {m:p=0.6}. What is its mean?</p>
+      <ul class="options">
+        <li data-correct>6</li>
+        <li data-why="That is the variance divided by p. The variance is the mean times 1 &minus; p.">4</li>
+        <li data-why="That is the variance times p. Divide the variance by 1 &minus; p instead.">1.44</li>
+      </ul>
+      <ol class="ladder"><li>{m:Var(X)=E(X)*(1-p)}.</li><li>Here {m:1-p=0.4}.</li></ol>
+      <div class="solution"><p>{m:E(X)=frac(Var(X), 1-p)=frac(2.4, 0.4)=6}. (Then {m:n=frac(6, 0.6)=10}.)</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>When this model fails</h2>
+    <p>Both models rest on conditions. Check them against the context before you use a formula.</p>
+    <ul class="tick">
+      <li><b>Outcomes that are not equally likely.</b> A discrete uniform model needs every value to have the same probability. A biased dice, the month in which a person was born (months have different lengths) or a number that a person &ldquo;picks at random&rdquo; (people choose 7 far more often than 1) are not uniform.</li>
+      <li><b>Values that are not 1 to {m:k}.</b> The formulas {m:frac(k+1, 2)} and {m:frac(k^2-1, 12)} are for the values 1, 2, &hellip;, {m:k}. For other equally spaced values, code them first, as in lesson 2.</li>
+      <li><b>Trials that are not independent.</b> A binomial model needs each trial to be unaffected by the others. Picking people from a small group without putting them back changes the chances as you go.</li>
+      <li><b>A probability that changes.</b> A binomial model needs the same {m:p} on every trial. A player who tires, or who improves with practice, does not have one fixed {m:p}.</li>
+      <li><b>No fixed number of trials.</b> A count with no largest value, such as calls in an hour, is not binomial.</li>
+    </ul>
+    <p><b>A context where it is wrong.</b> A box holds 12 sweets, 4 of them lemon. A child takes 3 sweets without looking, and eats each one. The number of lemon sweets is not {m:B(3, frac(1, 3))}: once a lemon sweet is eaten, the chance that the next is lemon falls from {m:frac(4, 12)} to {m:frac(3, 11)}. The trials are not independent.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when you are asked to criticise a uniform or binomial model, name the condition that fails, and say why it fails <em>in this context</em>.</p>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Each of 30 students is asked to pick a whole number from 1 to 10 &ldquo;at random&rdquo;. A teacher models each student&rsquo;s choice as discrete uniform on 1 to 10. Why might the model fail?</p>
+      <ul class="options">
+        <li data-correct>People do not choose numbers equally often: some numbers, such as 7, are picked far more than others</li>
+        <li data-why="The values do run from 1 to 10, so that part fits. The problem is how people choose.">The values do not start at 1</li>
+        <li data-why="Thirty students is not the issue: the model is for one student's choice.">There are too many students for a uniform model</li>
+      </ul>
+      <ol class="ladder"><li>What does a discrete uniform model say about the ten values?</li><li>Do people really pick each number equally often?</li></ol>
+      <div class="solution"><p>A uniform model needs each number to have probability {m:frac(1, 10)}. People asked to pick &ldquo;at random&rdquo; favour some numbers and avoid others, such as 1 and 10, so the values are not equally likely.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A club has 20 members, 8 of whom are juniors. Five different members are chosen at random to form a team. A student models the number of juniors in the team as {m:B(5, 0.4)}. What is wrong with the model?</p>
+      <ul class="options">
+        <li data-correct>The members are chosen without replacement, so the choices are not independent and the probability of a junior changes after each choice</li>
+        <li data-why="0.4 is the right first probability: 8 out of 20. The problem is what happens after the first choice.">The probability of a junior is not 0.4</li>
+        <li data-why="A fixed number of choices, 5, is fine for a binomial model. The problem is independence.">There is no fixed number of trials</li>
+      </ul>
+      <ol class="ladder"><li>After one junior is chosen, how many juniors are left, out of how many members?</li><li>Which binomial condition does that break?</li></ol>
+      <div class="solution"><p>The first choice is a junior with probability {m:frac(8, 20)=0.4}. If it is a junior, the next is a junior with probability {m:frac(7, 19)}, which is different. The trials are not independent and {m:p} is not fixed, so the model is not binomial.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the mean and variance back to the model</h2>
+    <p>So far you have started with the model and found its mean and variance. Lesson 5 began to turn that round. Now do it for both models.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:k}, or from {m:n} and {m:p}, to the mean and the variance: put them into the formulas.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a mean or a variance back to {m:k}, {m:n} or {m:p}: write the formula as an equation and solve it.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>Uniform on 1 to {m:k}, from the mean {m:m}: {m:frac(k+1, 2)=m}, so {m:k=2m-1}.</li>
+        <li>Uniform on 1 to {m:k}, from the variance {m:v}: {m:frac(k^2-1, 12)=v}, so {m:k^2=12v+1}, and {m:k} is the positive square root.</li>
+        <li>Binomial with {m:p} known, from the variance: {m:n=frac(Var(X), p(1-p))}.</li>
+        <li>Binomial with {m:n} known, from the variance: {m:p(1-p)=frac(Var(X), n)} is a quadratic in {m:p}. It has two solutions that add to 1, because {m:p} and {m:1-p} give the same {m:p(1-p)}, so you need one more fact to choose.</li>
+      </ul>
+      <p>In every case, {m:k} and {m:n} must come out as whole numbers.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: k from the mean</h3>
+      <p>{m:X} has a discrete uniform distribution on 1 to {m:k}, and {m:E(X)=14}. Find {m:k}.</p>
+      <ol class="steps"><li>{m:frac(k+1, 2)=14}, so {m:k+1=28}.</li><li>{m:k=27}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: k from the variance</h3>
+      <p>{m:X} has a discrete uniform distribution on 1 to {m:k}, and {m:Var(X)=10}. Find {m:k}.</p>
+      <ol class="steps"><li>{m:frac(k^2-1, 12)=10}, so {m:k^2-1=120}.</li><li>{m:k^2=121}, and {m:k} is positive, so {m:k=11}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: n from p and the variance</h3>
+      <p>{m:X sim B(n, 0.4)} and {m:Var(X)=12}. Find {m:n}.</p>
+      <ol class="steps"><li>{m:n*0.4*0.6=12}, so {m:0.24n=12}.</li><li>{m:n=frac(12, 0.24)=50}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: p from n and the variance</h3>
+      <p>{m:X sim B(25, p)} and {m:Var(X)=4}. Find the possible values of {m:p}.</p>
+      <ol class="steps"><li>{m:25p(1-p)=4}, so {m:p(1-p)=0.16}.</li><li>{m:p-p^2=0.16}, which is {m:p^2-p+0.16=0}.</li><li>{m:(p-0.2)(p-0.8)=0}, so {m:p=0.2} or {m:p=0.8}.</li></ol>
+      <p>Both work: {m:25*0.2*0.8=4} and {m:25*0.8*0.2=4}. They give means 5 and 20, so knowing the mean, or whether successes are rare, settles which.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has a discrete uniform distribution on 1 to {m:k}, and {m:E(X)=9.5}. Find {m:k}, and then {m:Var(X)}.</p>
+      <ol class="steps"><li>{m:k=2*9.5-1=}<span class="blank" data-answers="18">___</span>.</li><li>{m:Var(X)=frac(k^2-1, 12)=}<span class="blank" data-answers="26.92">___</span> to 2 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:k=19-1=18}, and {m:Var(X)=frac(324-1, 12)=frac(323, 12)=26.9167}, which is 26.92.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to {m:k}, and {m:E(X)=30.5}. Find {m:k}. Type the number only.</p>
+      <ol class="ladder"><li>Write the mean formula equal to 30.5.</li><li>Solve for {m:k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="61">That is {m:k+1}. Take away 1.</li>
+      </ul>
+      <div class="solution"><p>{m:k+1=61}, so {m:k=60}.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to {m:k}, and {m:Var(X)=52}. Find {m:k}. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:frac(k^2-1, 12)=52}.</li><li>Rearrange for {m:k^2}, then find {m:k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="625">That is {m:k^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:k^2-1=624}, so {m:k^2=625} and {m:k=25}.</p></div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">{m:X sim B(n, 0.15)} and {m:Var(X)=5.1}. Find {m:n}. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(X)=np(1-p)}, so {m:n=frac(Var(X), p(1-p))}.</li><li>{m:p(1-p)=0.15*0.85}.</li></ol>
+      <ul class="wrong">
+        <li data-if="34">That divides by {m:p} only. The variance is {m:n*p*(1-p)}, so divide by {m:0.15*0.85}.</li>
+      </ul>
+      <div class="solution"><p>{m:p(1-p)=0.15*0.85=0.1275}, so {m:n=frac(5.1, 0.1275)=40}.</p></div>
+    </div>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">{m:X sim B(16, p)} and {m:Var(X)=3}. The mean of {m:X} is less than 8. Find {m:p}. Type the number only.</p>
+      <ol class="ladder"><li>{m:16p(1-p)=3} gives a quadratic in {m:p}.</li><li>It has two solutions. Which one gives a mean {m:16p} less than 8?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.75">That solves the equation, but its mean is {m:16*0.75=12}, which is not less than 8.</li>
+      </ul>
+      <div class="solution"><p>{m:p(1-p)=frac(3, 16)=0.1875}, so {m:p^2-p+0.1875=0}, which is {m:(p-0.25)(p-0.75)=0}. The mean {m:16p} is less than 8 only for {m:p=0.25} (mean 4).</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> {m:X} is uniform on 1 to 10, so {m:Var(X)=frac(10^2, 12)=8.333}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The formula is {m:frac(k^2-1, 12)}. She left out the {m:-1}: {m:Var(X)=frac(99, 12)=8.25}</li>
+        <li data-why="The mean is 5.5, but the question is about the variance, and the formula has k&sup2; &minus; 1.">She should have used the mean, 5.5, instead</li>
+        <li data-why="k is the number of values, 10, and that is what she used. The slip is the &minus;1.">She should have used {m:k=9}</li>
+      </ul>
+      <ol class="ladder"><li>Write down the variance formula for a discrete uniform distribution.</li><li>Compare it with her working.</li></ol>
+      <div class="solution"><p>{m:Var(X)=frac(k^2-1, 12)=frac(100-1, 12)=8.25}. Ann used {m:frac(k^2, 12)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:X sim B(20, 0.4)}, so {m:Var(X)=np-p=8-0.4=7.6}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The variance is {m:np(1-p)}, a product: {m:20*0.4*0.6=4.8}</li>
+        <li data-why="np = 8 is the mean, which Ben worked out correctly. The slip is what he did next.">The mean is not 8</li>
+        <li data-why="The variance is not the mean. It is the mean times 1 &minus; p.">The variance is the mean, 8</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:np(1-p)} the same as {m:np-p}?</li><li>Multiply out {m:np(1-p)}.</li></ol>
+      <div class="solution"><p>{m:np(1-p)=np-np^2}, not {m:np-p}. Here {m:Var(X)=8*0.6=4.8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cy says:</b> a whole number is chosen at random from 0 to 15, each equally likely. Its mean is {m:frac(15+1, 2)=8}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The values start at 0, not 1. They are 1 to 16 moved down by 1, so the mean is {m:frac(16+1, 2)-1=7.5}</li>
+        <li data-why="There are 16 values from 0 to 15, but the mean of 1 to 16 is 8.5, and the values here are one less.">The mean should be 8.5</li>
+        <li data-why="Halfway between 0 and 15 is 7.5, not 8. The formula assumes the values start at 1.">Nothing: the mean is 8</li>
+      </ul>
+      <ol class="ladder"><li>Does the formula {m:frac(k+1, 2)} need the values to start at 1?</li><li>Where is the middle of 0 to 15?</li></ol>
+      <div class="solution"><p>The 16 values 0 to 15 are {m:X-1} with {m:X} uniform on 1 to 16. So the mean is {m:8.5-1=7.5}, halfway between 0 and 15.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Di says:</b> {m:X sim B(30, 0.2)}, so the standard deviation of {m:X} is {m:30*0.2*0.8=4.8}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>4.8 is the variance. The standard deviation is {m:sqrt(4.8)=2.191}</li>
+        <li data-why="30 &times; 0.2 &times; 0.8 = 4.8 is right, as the variance.">She should have used {m:30*0.2=6}</li>
+        <li data-why="The variance uses 1 &minus; p = 0.8, which Di did.">She should have used 0.2 twice</li>
+      </ul>
+      <ol class="ladder"><li>Which does {m:np(1-p)} give: the variance or the standard deviation?</li><li>How do you get from one to the other?</li></ol>
+      <div class="solution"><p>{m:np(1-p)=4.8} is the variance. The standard deviation is its square root, {m:sqrt(4.8)=2.191}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ed says:</b> a binomial variable has mean 5 and variance 6. So {m:1-p=frac(6, 5)=1.2}, which gives {m:p=-0.2}; he drops the minus sign, takes {m:p=0.2} and gets {m:n=25}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A negative {m:p} shows that no binomial has this mean and variance: the variance of a binomial is never more than its mean</li>
+        <li data-why="p must be between 0 and 1, and dropping the sign changes the variance to 4, not 6.">Nothing: {m:B(25, 0.2)} has mean 5 and variance 6</li>
+        <li data-why="Dividing the variance by the mean is the right first step. The answer it gives is what matters.">He should have divided the mean by the variance</li>
+      </ul>
+      <ol class="ladder"><li>Check his answer: what is the variance of {m:B(25, 0.2)}?</li><li>Can a binomial have a variance bigger than its mean?</li></ol>
+      <div class="solution"><p>{m:B(25, 0.2)} has variance {m:25*0.2*0.8=4}, not 6. Since {m:1-p} is at most 1, the variance of a binomial is never more than its mean. A mean of 5 with a variance of 6 is not binomial.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.2125" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to 80. Find the probability that {m:X} is less than its mean minus one standard deviation. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:E(X)} and the standard deviation from the formulas.</li><li>Which whole numbers are below the mean minus one standard deviation?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.225">That includes 18, which is above 17.41. Only 1 to 17 are below it.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=40.5} and {m:Var(X)=frac(6400-1, 12)=533.25}, so the standard deviation is {m:sqrt(533.25)=23.092}. {m:40.5-23.092=17.408}, so {m:X} is 1 to 17: {m:frac(17, 80)=0.2125}.</p></div>
+    </div>
+    <div class="q" data-answers="0.3902" data-mode="value">
+      <p class="qtext">{m:X sim B(15, 0.4)}. Find the probability that {m:X} is greater than its mean, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The mean is {m:np}. Is it a whole number?</li><li>Greater than the mean is {m:1-P(X<="mean")}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5968">That is {m:P(X>=6)}, which includes the mean, 6. Greater than 6 starts at 7.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=15*0.4=6}, so {m:P(X>6)=1-P(X<=6)=1-0.609813=0.390187}, which is 0.3902.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">A game pays &pound;4 times the score on a fair four-sided dice numbered 1 to 4. {m:W} pounds is the payout. Find {m:Var(W)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The score {m:X} is uniform on 1 to 4. Find {m:Var(X)}.</li><li>{m:Var(4X)=4^2 Var(X)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That multiplies the variance by 4. It multiplies by {m:4^2=16}.</li>
+        <li data-if="1.25">That is {m:Var(X)}, the variance of the score. The payout is 4 times the score.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(16-1, 12)=1.25}, so {m:Var(W)=16*1.25=20}.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">{m:X sim B(n, p)} has mean 9 and standard deviation 2.4. Find {m:n}. Type the number only.</p>
+      <ol class="ladder"><li>Square the standard deviation, then divide by the mean to get {m:1-p}.</li><li>{m:n=frac("mean", p)}.</li></ol>
+      <div class="solution"><p>The variance is {m:2.4^2=5.76}, so {m:1-p=frac(5.76, 9)=0.64}, {m:p=0.36} and {m:n=frac(9, 0.36)=25}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these binomial distributions has the largest variance?</p>
+      <ul class="options">
+        <li data-correct>{m:B(20, 0.5)}</li>
+        <li data-why="Its variance is 20 &times; 0.9 &times; 0.1 = 1.8. With p near 1, almost every trial succeeds, so there is little spread.">{m:B(20, 0.9)}</li>
+        <li data-why="Its variance is 40 &times; 0.1 &times; 0.9 = 3.6. More trials, but p is small.">{m:B(40, 0.1)}</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:np(1-p)} for each.</li><li>Compare the three.</li></ol>
+      <div class="solution"><p>The variances are {m:20*0.5*0.5=5}, {m:20*0.9*0.1=1.8} and {m:40*0.1*0.9=3.6}. {m:B(20, 0.5)} has the largest. For a fixed {m:n}, {m:p(1-p)} is largest at {m:p=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="120" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to 19, and {m:Y=2X+3}. Find {m:Var(Y)}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:Var(X)} with {m:k=19}.</li><li>{m:Var(2X+3)=2^2 Var(X)}: the 3 does not change the spread.</li></ol>
+      <ul class="wrong">
+        <li data-if="123">The 3 does not belong in the variance. Adding a constant moves the values, not the spread.</li>
+        <li data-if="60">That multiplies by 2. The variance multiplies by {m:2^2=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(361-1, 12)=30}, so {m:Var(Y)=4*30=120}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give probabilities to 4 decimal places. Questions 2, 3 and 4 use the binomial mean or variance (lessons 3 to 5), which AQA does not list in its content.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>A computer chooses a whole number {m:X} from 1 to 24, each equally likely.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Write down the distribution of {m:X}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Every value is equally likely.</li><li>Say which values it can take.</li></ol>
+      <div class="solution">
+        <p>{m:X} has a discrete uniform distribution on 1 to 24, with {m:P(X=x)=frac(1, 24)} for {m:x=1, 2, "...", 24}.</p>
+        <ul class="markscheme"><li><b>B1</b> for discrete uniform on 1 to 24, or {m:P(X=x)=frac(1, 24)} for each value</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="47.92" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:Var(X)}. Type the answer to 2 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>{m:Var(X)=frac(k^2-1, 12)}.</li><li>Here {m:k=24}.</li></ol>
+      <ul class="wrong">
+        <li data-if="48">That is {m:frac(k^2, 12)}. Take away 1 before dividing.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(X)=frac(576-1, 12)=frac(575, 12)=47.9167}, which is 47.92.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(24^2-1, 12)}</li><li><b>A1</b> for 47.92</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.5833" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that {m:X} is within one standard deviation of its mean. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean, and the standard deviation from part (b).</li><li>Count the whole numbers between the mean minus one standard deviation and the mean plus one.</li></ol>
+      <div class="solution">
+        <p>{m:E(X)=12.5} and the standard deviation is {m:sqrt(47.9167)=6.922}. The range is 5.578 to 19.422, so {m:X} is 6 to 19: 14 values. The probability is {m:frac(14, 24)=0.58333}, which is 0.5833.</p>
+        <ul class="markscheme"><li><b>M1</b> for the mean 12.5 and the standard deviation 6.92</li><li><b>M1</b> for the values 6 to 19</li><li><b>A1</b> for 0.5833</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>{m:X sim B(n, p)}. The mean of {m:X} is 7.2 and the variance of {m:X} is 5.04.</p>
+    <div class="q" data-answers="0.3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:p}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Divide the variance by the mean.</li><li>That gives {m:1-p}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7">That is {m:1-p}. Take it away from 1.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(np(1-p), np)=1-p=frac(5.04, 7.2)=0.7}, so {m:p=0.3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-p=frac(5.04, 7.2)}</li><li><b>A1</b> for 0.3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Find {m:n}. Type the answer, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:np=7.2}.</li><li>Use your value of {m:p}.</li></ol>
+      <div class="solution">
+        <p>{m:n=frac(7.2, 0.3)=24}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 24</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.1761" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find {m:P(X=7)}. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use your values of {m:n} and {m:p}.</li><li>{m:P(X=7)=nCr(n, 7) p^7 (1-p)^(n-7)}.</li></ol>
+      <div class="solution">
+        <p>{m:X sim B(24, 0.3)}, and {m:P(X=7)=nCr(24, 7)*0.3^7*0.7^17=0.176085}, which is 0.1761.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:B(24, 0.3)}</li><li><b>M1</b> for {m:nCr(24, 7)*0.3^7*0.7^17}, or the probability function</li><li><b>A1</b> for 0.1761</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks)</h3>
+    <p>A fairground machine fires 20 darts at a target. Each dart hits with probability 0.2, independently of the others. {m:X} is the number of hits. A player scores 3 points for each hit and loses 1 point for each miss, so the score is {m:S=3X-(20-X)}.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Show that {m:S=4X-20}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Expand the bracket.</li><li>Collect the terms in {m:X}.</li></ol>
+      <div class="solution">
+        <p>{m:S=3X-20+X=4X-20}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:3X-20+X=4X-20}, shown</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:E(S)}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>{m:X} is binomial: find {m:E(X)=np}.</li><li>{m:E(4X-20)=4E(X)-20}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:4E(X)}. The mean takes the whole code, so take away 20.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:X sim B(20, 0.2)}, so {m:E(X)=4} and {m:E(S)=4*4-20=-4}. On average, the player loses 4 points.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:E(X)=20*0.2=4}</li><li><b>A1</b> for &minus;4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="51.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:Var(S)}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:Var(X)=np(1-p)}.</li><li>{m:Var(4X-20)=4^2 Var(X)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12.8">That multiplies by 4. The variance multiplies by {m:4^2=16}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(X)=20*0.2*0.8=3.2}, so {m:Var(S)=16*3.2=51.2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:Var(X)=3.2}</li><li><b>A1</b> for 51.2</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (5 marks)</h3>
+    <p>A fair spinner has five equal sectors, numbered 1 to 5. {m:X} is the score on one spin. The spinner is spun 55 times, and {m:Y} is the number of times it lands on 5.</p>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:Var(X)}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>{m:X} is uniform on 1 to {m:k}. What is {m:k}?</li><li>{m:Var(X)=frac(k^2-1, 12)}.</li></ol>
+      <div class="solution">
+        <p>{m:Var(X)=frac(25-1, 12)=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(5^2-1, 12)}</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Write down the distribution of {m:Y}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>55 independent spins, each landing on 5 with the same probability.</li><li>What is that probability?</li></ol>
+      <div class="solution">
+        <p>{m:Y sim B(55, 0.2)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:B(55, 0.2)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.4463" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the probability that {m:Y} is less than its mean. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean of {m:Y}.</li><li>Less than the mean stops one below it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5798">That is {m:P(Y<=11)}, which includes the mean, 11. Less than 11 stops at 10.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(Y)=55*0.2=11}, so {m:P(Y<11)=P(Y<=10)=0.446344}, which is 0.4463.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:E(Y)=11} and {m:P(Y<=10)}</li><li><b>A1</b> for 0.4463</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>The uniform mean and variance.</b> Lesson 2&rsquo;s worked example derives both from the standard sums: {m:E(X)} is the sum of 1 to {m:k}, divided by {m:k}, and {m:E(X^2)} is the sum of the squares, divided by {m:k}.</li>
+      <li><b>A counting fact for the binomial.</b> Choose a team of {m:x} people from {m:n}, and then a captain from the team: {m:x*nCr(n, x)} ways. Or choose the captain first from all {m:n}, then the other {m:x-1} team members from the {m:n-1} left: {m:n*nCr(n-1, x-1)} ways. Both count the same thing, so {m:x*nCr(n, x)=n*nCr(n-1, x-1)}. With {m:n=5} and {m:x=3}: {m:3*10=30} and {m:5*6=30}.</li>
+      <li><b>Why the mean is {m:np}.</b> {m:E(X)=sum(x=0, n) x nCr(n, x) p^x (1-p)^(n-x)}. The term for {m:x=0} is 0. Use the counting fact on the rest and take {m:np} outside: {m:E(X)=np sum(x=1, n) nCr(n-1, x-1) p^(x-1) (1-p)^(n-x)}. Write {m:y=x-1}: the sum becomes the probabilities of {m:B(n-1, p)} for {m:y=0} to {m:n-1}, which add up to 1. So {m:E(X)=np}.</li>
+      <li><b>Why the variance is {m:np(1-p)}.</b> Choosing a team, a captain and a vice-captain in the same two ways gives {m:x(x-1) nCr(n, x)=n(n-1) nCr(n-2, x-2)}, and the same steps give {m:E(X(X-1))=n(n-1)p^2}. Then {m:E(X^2)=E(X(X-1))+E(X)=n(n-1)p^2+np}, and {m:Var(X)=n(n-1)p^2+np-(np)^2=np-np^2=np(1-p)}. Check with {m:B(3, 0.4)}: {m:E(X(X-1))=2*0.288+6*0.064=0.96}, and {m:3*2*0.4^2=0.96}.</li>
+      <li><b>Why the binomial variance is less than the mean.</b> {m:Var(X)=np*(1-p)}, and {m:1-p} is less than 1 whenever {m:p} is above 0.</li>
+      <li><b>Why moving the values does not change the variance.</b> Adding a constant moves every value and the mean together, so every distance from the mean is unchanged (Expectation and variance, coding).</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Writing the uniform variance as {m:frac(k^2, 12)} or {m:frac((k-1)^2, 12)}. It is {m:frac(k^2-1, 12)}.</li>
+      <li>Using the uniform formulas for values that start at 0, or anywhere but 1. Code the values first.</li>
+      <li>Giving the uniform mean as {m:frac(k, 2)}. It is {m:frac(k+1, 2)}.</li>
+      <li>Working {m:np(1-p)} as {m:np-p}.</li>
+      <li>Giving the variance when the standard deviation is asked for, or the other way round.</li>
+      <li>Taking {m:1-p} as {m:p} after dividing the variance by the mean.</li>
+      <li>Accepting a &ldquo;binomial&rdquo; whose variance is bigger than its mean, or whose {m:n} is not a whole number.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Most first-year probability modules derive the mean and variance of the standard distributions, often in the same way as this page. Computing and simulation courses start from uniform random numbers, which many programs use to imitate other distributions. In engineering and business statistics, the binomial mean and variance often underpin quality control and sampling: how many faulty items to expect in a batch, and how far the count may stray from that.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="discrete-uniform-binomial">
+      <li><label><input type="checkbox"> say when a variable has a discrete uniform distribution, and find its probabilities by counting</label></li>
+      <li><label><input type="checkbox"> use {m:E(X)=frac(k+1, 2)} and {m:Var(X)=frac(k^2-1, 12)}, and derive them from the standard sums</label></li>
+      <li><label><input type="checkbox"> handle values that do not start at 1 by coding</label></li>
+      <li><label><input type="checkbox"> use {m:E(X)=np} and {m:Var(X)=np(1-p)} for a binomial distribution</label></li>
+      <li><label><input type="checkbox"> find {m:n} and {m:p} from a mean and a variance, and spot when no binomial fits</label></li>
+      <li><label><input type="checkbox"> find {m:k} from a uniform mean or variance</label></li>
+      <li><label><input type="checkbox"> say, in context, which condition fails when a uniform or binomial model is not suitable</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
