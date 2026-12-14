@@ -296,112 +296,18 @@ test('the check-line finder counts one outside a worked or faded example and not
 });
 
 /**
- * KNOWN, awaiting the clarity batches: every KS3 unit ends with a "Check my answer" say-it list (a check-line) that sits
- * outside any worked or faded example, so the print book cannot place it. Page, then the count on the page now. Fix the
- * page (or teach the print book this block), then lower or delete the entry; never add a page.
+ * Only the GCSE book is printed (scripts/build-docx.mjs and scripts/print/ build GCSE only), and the print book refuses a
+ * check-line it cannot place (scripts/print/render.mjs, near line 444). Other courses use check-lines elsewhere by
+ * design, such as KS3's closing "Check my answer" say-it list, so they are not checked.
  */
-const KNOWN_CHECK_LINES_OUTSIDE_AN_EXAMPLE = {
-  'ks3/y7-algebra-notation': 1,
-  'ks3/y7-angles-basic': 1,
-  'ks3/y7-angles-parallel': 1,
-  'ks3/y7-averages': 1,
-  'ks3/y7-constructions': 1,
-  'ks3/y7-coordinates': 1,
-  'ks3/y7-data-charts': 1,
-  'ks3/y7-factors-primes': 1,
-  'ks3/y7-fdp': 1,
-  'ks3/y7-formulae': 1,
-  'ks3/y7-fractions-calc': 1,
-  'ks3/y7-fractions-equiv': 1,
-  'ks3/y7-negatives-calc': 1,
-  'ks3/y7-order-ops': 1,
-  'ks3/y7-percent-of': 1,
-  'ks3/y7-perimeter-area': 1,
-  'ks3/y7-place-value-decimals': 1,
-  'ks3/y7-polygons': 1,
-  'ks3/y7-powers-roots': 1,
-  'ks3/y7-prime-factors': 1,
-  'ks3/y7-probability-intro': 1,
-  'ks3/y7-ratio-intro': 1,
-  'ks3/y7-ready': 1,
-  'ks3/y7-rounding-estimating': 1,
-  'ks3/y7-scale': 1,
-  'ks3/y7-sequences': 1,
-  'ks3/y7-simplify': 1,
-  'ks3/y7-solve-linear': 1,
-  'ks3/y7-symmetry': 1,
-  'ks3/y7-triangles-quads': 1,
-  'ks3/y7-units-measures': 1,
-  'ks3/y7-written-methods': 1,
-  'ks3/y8-3d-shapes': 1,
-  'ks3/y8-algebra-indices': 1,
-  'ks3/y8-angle-reasoning': 1,
-  'ks3/y8-area-circles': 1,
-  'ks3/y8-area-volume-units': 1,
-  'ks3/y8-compound-units': 1,
-  'ks3/y8-congruence': 1,
-  'ks3/y8-direct-proportion': 1,
-  'ks3/y8-enlargement': 1,
-  'ks3/y8-equations-both-sides': 1,
-  'ks3/y8-expand': 1,
-  'ks3/y8-expand-binomials': 1,
-  'ks3/y8-forming-equations': 1,
-  'ks3/y8-formulae-subject': 1,
-  'ks3/y8-fractions-negative': 1,
-  'ks3/y8-gradient-intercept': 1,
-  'ks3/y8-grouped-data': 1,
-  'ks3/y8-inequalities': 1,
-  'ks3/y8-money-interest': 1,
-  'ks3/y8-percentage-change': 1,
-  'ks3/y8-powers-indices': 1,
-  'ks3/y8-ratio-proportion': 1,
-  'ks3/y8-real-graphs': 1,
-  'ks3/y8-relative-frequency': 1,
-  'ks3/y8-sample-spaces': 1,
-  'ks3/y8-scatter': 1,
-  'ks3/y8-sequences-nth': 1,
-  'ks3/y8-sig-figs-error': 1,
-  'ks3/y8-standard-form': 1,
-  'ks3/y8-straight-line-graphs': 1,
-  'ks3/y8-transformations': 1,
-  'ks3/y8-volume-prisms': 1,
-  'ks3/y9-3d-problems': 2,
-  'ks3/y9-algebra-proof': 1,
-  'ks3/y9-bearings': 1,
-  'ks3/y9-circle-properties': 1,
-  'ks3/y9-combined-events': 1,
-  'ks3/y9-complex-equations': 1,
-  'ks3/y9-constructions-triangles': 1,
-  'ks3/y9-factorise': 1,
-  'ks3/y9-fractional-indices': 1,
-  'ks3/y9-geometric-proof': 1,
-  'ks3/y9-inverse-proportion': 1,
-  'ks3/y9-investigations': 1,
-  'ks3/y9-line-equations': 1,
-  'ks3/y9-other-graphs': 1,
-  'ks3/y9-percentage-multipliers': 1,
-  'ks3/y9-proportion-problems': 1,
-  'ks3/y9-pythagoras': 1,
-  'ks3/y9-quadratic-graphs': 1,
-  'ks3/y9-rates-of-change': 1,
-  'ks3/y9-ready-gcse': 1,
-  'ks3/y9-rearranging-harder': 1,
-  'ks3/y9-sequences-more': 1,
-  'ks3/y9-similar-triangles': 1,
-  'ks3/y9-simultaneous': 1,
-  'ks3/y9-statistics-compare': 1,
-  'ks3/y9-surds': 1,
-  'ks3/y9-transformations-combined': 2,
-  'ks3/y9-trig-angles': 1,
-  'ks3/y9-trig-sides': 1,
-  'ks3/y9-venn-sets': 1,
-};
+const PRINTED_COURSES = ['gcse'];
 
-test('no page has a check-line outside a worked or faded example, except the ones already listed', () => {
+test('no printed course page has a check-line outside a worked or faded example', () => {
   const faults = [];
-  for (const { file, html } of coursePages) {
+  for (const { file, course, html } of coursePages) {
+    if (!PRINTED_COURSES.includes(course)) continue;
     const found = checkLinesOutsideAnExample(html);
-    if (found > (KNOWN_CHECK_LINES_OUTSIDE_AN_EXAMPLE[file] ?? 0)) faults.push(`${file}: ${found} check-lines outside an example, allowed ${KNOWN_CHECK_LINES_OUTSIDE_AN_EXAMPLE[file] ?? 0}`);
+    if (found > 0) faults.push(`${file}: ${found} check-lines outside an example`);
   }
   assert.deepEqual(faults, []);
 });
