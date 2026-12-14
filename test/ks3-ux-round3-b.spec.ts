@@ -6,6 +6,9 @@ import { test, expect } from './support/fixtures';
 
 const UNIT = '/courses/ks3/y7-negatives-calc.html';
 const GRAPH_UNIT = '/courses/ks3/y8-straight-line-graphs.html';
+// Year 7 and Year 8 units have the roadmap, so C3 runs on a Year 9 unit. When Year 9 gets the roadmap, convert C3 to the
+// roadmap layout, or drop only what the y7-angles-basic layout tests in test/roadmap.spec.ts already cover.
+const UNIT_WITHOUT_ROADMAP = '/courses/ks3/y9-line-equations.html';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 type Page = import('@playwright/test').Page;
 
@@ -139,7 +142,7 @@ test('C2: the breadcrumb is 16px and starts at the same left edge as the control
 for (const width of [1280, 320]) {
   test(`C3: at ${width}px Print sits in its own group outside "Know the basics?"`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(GRAPH_UNIT);
+    await page.goto(UNIT_WITHOUT_ROADMAP);
     const basics = page.locator('.fast-route');
     await expect(basics.locator('.ks3-print')).toHaveCount(0);
     await expect(basics.locator('.fast-print')).toHaveCount(0);
