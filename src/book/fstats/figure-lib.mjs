@@ -3,6 +3,10 @@
 // data-* attributes carrying the inputs, hatching never colour alone, deterministic output) and adds the few it needs:
 //   eventLine({ length, events, unitLabel })        events as marks on a time line (data-at on each mark)
 //   barsWithMean({ ...distributionBars, mark })     distribution bars plus a dashed vertical line at mark.at, labelled
+//   trialStrip({ outcomes, labels })                a row of boxes, one per trial (F, S or ?)
+//   densityCurve({ fn, domain, shade, marks, second, third, legend })  a curve from its function, hatched areas,
+//                                                   marked values; a second curve dashed and a third dotted
+//   comparisonBars({ categories, observed, expected })  observed bars solid beside expected bars hatched
 import { distributionBars, normalCurve, scatter, histogram } from '../stats/figure-lib.mjs';
 import { plane, label } from '../alevel/figure-lib.mjs';
 
@@ -83,4 +87,109 @@ export function trialStrip({ outcomes, labels, id, title, desc }) {
     p.raw(`<text class="svg-t small" data-label="${i + 1}" x="${fmt(centre)}" y="${fmt(top + side + 34)}" text-anchor="middle">${label(underneath[i])}</text>`);
   });
   return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="trialStrip" data-trials="${outcomes.length}"`);
+}
+
+const niceStep = (span, target = 6) => {
+  const raw = span / target;
+  const power = 10 ** Math.floor(Math.log10(raw));
+  return [1, 2, 2.5, 5, 10].map((m) => m * power).find((s) => s >= raw);
+};
+/** Steps from `from` to `to` (inclusive) at `step`, without floating drift. */
+const stepsOf = (from, to, step) => {
+  const out = [];
+  for (let i = 0; from + i * step <= to + 1e-9; i += 1) out.push(Math.round((from + i * step) * 1e9) / 1e9);
+  return out;
+};
+/** The text anchor and x for a label at pixel `at` in a 720-wide picture, so a long label never runs off either side. */
+const anchoredAt = (at) => (at > 540 ? ['end', at - 8] : at < 180 ? ['start', at + 8] : ['middle', at]);
+
+// solid, dashed, dotted (book-alevel.css): the curves differ by line style, never colour alone
+const CURVE_LOOKS = ['curve', 'curve-b', 'curve-c'];
+
+/** Any density (or other curve) drawn from its function over `domain`, with up to two more curves (dashed, then
+ * dotted) and a legend naming each, hatched areas under the first curve (data-from/data-to), and marked x values
+ * (data-mark) such as a critical value. The vertical scale is not labelled: a density's height is rarely read. */
+export function densityCurve({ fn, domain, shade = [], marks = [], second, third, legend, xticks, ymax, xlabel, ylabel = '', id, title, desc }) {
+  requireMeta('densityCurve', { id, title, desc });
+  if (typeof fn !== 'function') throw new Error('densityCurve: fn must be a function of x');
+  if (!Array.isArray(domain) || domain.length !== 2 || !domain.every(Number.isFinite) || !(domain[1] > domain[0])) throw new Error('densityCurve: domain must be [from, to], running upwards');
+  if (!xlabel) throw new Error('densityCurve: the x-axis needs a name');
+  if (third && !second) throw new Error('densityCurve: give a second curve before a third');
+  const curves = [fn, second, third].filter(Boolean);
+  if (curves.some((curve) => typeof curve !== 'function')) throw new Error('densityCurve: every curve must be a function of x');
+  if (legend !== undefined && (!Array.isArray(legend) || legend.length !== curves.length)) throw new Error('densityCurve: give one legend entry for each curve');
+  const [xmin, xmax] = domain;
+  const heights = curves.flatMap((curve) => Array.from({ length: 401 }, (_, i) => curve(xmin + ((xmax - xmin) * i) / 400)).filter(Number.isFinite));
+  const top = ymax ?? Math.max(...heights) * 1.15;
+  if (!(top > 0)) throw new Error('densityCurve: the curves never rise above 0');
+  const ticks = xticks ?? stepsOf(xmin, xmax, niceStep(xmax - xmin));
+  for (const x of ticks) if (!Number.isFinite(x) || x < xmin || x > xmax) throw new Error(`densityCurve: the tick ${x} is outside the domain`);
+  const p = plane({ xmin, xmax, ymin: 0, ymax: top, width: 720, height: 400, left: 56, right: 40, top: 56, bottom: 96, grid: false, axes: false, ticks: false });
+  const bottom = p.Y(0);
+  for (const { from = xmin, to = xmax } of shade) {
+    if (!Number.isFinite(from) || !Number.isFinite(to) || !(to > from)) throw new Error('densityCurve: a shaded region must run upwards');
+    if (from < xmin || to > xmax) throw new Error(`densityCurve: the shaded region ${from} to ${to} is outside the domain`);
+    p.shade(fn, () => 0, from, to, { cls: 'shade-hatch' });
+    p.raw(`<g class="shaded-region" data-from="${num(from)}" data-to="${num(to)}"></g>`);
+  }
+  curves.forEach((curve, i) => p.curve(curve, { cls: CURVE_LOOKS[i], samples: 400 }));
+  p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(bottom)}" x2="${fmt(p.X(xmax))}" y2="${fmt(bottom)}"/>`);
+  for (const x of ticks) {
+    p.raw(`<line class="tick" x1="${fmt(p.X(x))}" y1="${fmt(bottom)}" x2="${fmt(p.X(x))}" y2="${fmt(bottom + 8)}"/>`);
+    p.raw(`<text class="svg-t small" data-tick-x="${num(x)}" x="${fmt(p.X(x))}" y="${fmt(bottom + 32)}" text-anchor="middle">${label(num(x))}</text>`);
+  }
+  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((p.X(xmin) + p.X(xmax)) / 2)}" y="${fmt(bottom + 72)}" text-anchor="middle">${label(xlabel)}</text>`);
+  if (ylabel) {
+    p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(bottom)}" x2="${fmt(p.X(xmin))}" y2="${fmt(p.Y(top))}"/>`);
+    p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(p.X(xmin))}" y="${fmt(p.Y(top) - 18)}" text-anchor="start">${label(ylabel)}</text>`);
+  }
+  for (const { x, label: text } of marks) {
+    if (!Number.isFinite(x) || x < xmin || x > xmax) throw new Error(`densityCurve: the mark at ${x} is outside the domain`);
+    if (!text) throw new Error('densityCurve: every mark needs a label');
+    const lineTop = p.Y(top * 0.55);
+    const [anchor, textX] = anchoredAt(p.X(x));
+    p.raw(`<line class="guide value-mark" data-mark="${num(x)}" x1="${fmt(p.X(x))}" y1="${fmt(bottom)}" x2="${fmt(p.X(x))}" y2="${fmt(lineTop)}"/>`);
+    p.raw(`<text class="svg-t small mark-label" x="${fmt(textX)}" y="${fmt(lineTop - 12)}" text-anchor="${anchor}">${label(text)}</text>`);
+  }
+  (legend ?? []).forEach((text, i) => {
+    const y = 30 + i * 34;
+    p.raw(`<line class="${CURVE_LOOKS[i]}" data-legend="${i + 1}" x1="${fmt(620)}" y1="${fmt(y - 7)}" x2="${fmt(676)}" y2="${fmt(y - 7)}"/>`);
+    p.raw(`<text class="svg-t small" x="${fmt(608)}" y="${fmt(y)}" text-anchor="end">${label(text)}</text>`);
+  });
+  return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="densityCurve" data-curves="${curves.length}"`);
+}
+
+/** Observed frequencies (solid bars) beside expected ones (hatched bars), one pair per category, so the gap between
+ * the data and a model can be seen. Each bar carries data-category and data-observed or data-expected. */
+export function comparisonBars({ categories, observed, expected, xlabel, ylabel = 'Frequency', yStep, id, title, desc }) {
+  requireMeta('comparisonBars', { id, title, desc });
+  if (!Array.isArray(categories) || categories.length < 2 || categories.length > 10) throw new Error('comparisonBars: give 2 to 10 categories');
+  if (!Array.isArray(observed) || !Array.isArray(expected) || observed.length !== categories.length || expected.length !== categories.length) throw new Error('comparisonBars: give one observed and one expected frequency for each category');
+  for (const value of [...observed, ...expected]) if (!Number.isFinite(value) || value < 0) throw new Error(`comparisonBars: ${value} is not a frequency`);
+  if (!xlabel) throw new Error('comparisonBars: the x-axis needs a name');
+  const highest = Math.max(...observed, ...expected);
+  if (!(highest > 0)) throw new Error('comparisonBars: every frequency is 0');
+  const step = yStep ?? niceStep(highest, 5);
+  const top = Math.ceil((highest * 1.1) / step) * step;
+  const p = plane({ xmin: 0, xmax: categories.length, ymin: 0, ymax: top, width: 720, height: 460, left: 88, right: 40, top: 80, bottom: 96, grid: false, axes: false, ticks: false });
+  const [left, bottom] = [p.X(0), p.Y(0)];
+  p.raw(`<line class="axis" x1="${fmt(left)}" y1="${fmt(bottom)}" x2="${fmt(p.X(categories.length))}" y2="${fmt(bottom)}"/>`);
+  p.raw(`<line class="axis" x1="${fmt(left)}" y1="${fmt(bottom)}" x2="${fmt(left)}" y2="${fmt(p.Y(top))}"/>`);
+  for (const y of stepsOf(step, top, step)) {
+    p.raw(`<line class="tick" x1="${fmt(left - 8)}" y1="${fmt(p.Y(y))}" x2="${fmt(left)}" y2="${fmt(p.Y(y))}"/>`);
+    p.raw(`<text class="svg-t small" data-tick-y="${num(y)}" x="${fmt(left - 14)}" y="${fmt(p.Y(y) + 7)}" text-anchor="end">${label(num(y))}</text>`);
+  }
+  p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(left)}" y="${fmt(p.Y(top) - 18)}" text-anchor="start">${label(ylabel)}</text>`);
+  const barWidth = Math.min((p.X(1) - p.X(0)) * 0.34, 44);
+  categories.forEach((name, i) => {
+    const centre = p.X(i + 0.5);
+    p.raw(`<rect class="stat-bar" data-category="${i + 1}" data-observed="${num(observed[i])}" x="${fmt(centre - barWidth - 2)}" y="${fmt(p.Y(observed[i]))}" width="${fmt(barWidth)}" height="${fmt(bottom - p.Y(observed[i]))}"/>`);
+    p.raw(`<rect class="bar-hatch" fill="url(#hatch)" data-category="${i + 1}" data-expected="${num(expected[i])}" x="${fmt(centre + 2)}" y="${fmt(p.Y(expected[i]))}" width="${fmt(barWidth)}" height="${fmt(bottom - p.Y(expected[i]))}"/>`);
+    p.raw(`<text class="svg-t small" data-label="${i + 1}" x="${fmt(centre)}" y="${fmt(bottom + 32)}" text-anchor="middle">${label(String(name))}</text>`);
+  });
+  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((left + p.X(categories.length)) / 2)}" y="${fmt(bottom + 72)}" text-anchor="middle">${label(xlabel)}</text>`);
+  // The key, top right: a solid box for observed and a hatched box for expected, each named.
+  p.raw(`<rect class="stat-bar" data-key="observed" x="${fmt(436)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(470)}" y="${fmt(32)}" text-anchor="start">Observed</text>`);
+  p.raw(`<rect class="bar-hatch" fill="url(#hatch)" data-key="expected" x="${fmt(570)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(604)}" y="${fmt(32)}" text-anchor="start">Expected</text>`);
+  return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="comparisonBars" data-categories="${categories.length}"`);
 }

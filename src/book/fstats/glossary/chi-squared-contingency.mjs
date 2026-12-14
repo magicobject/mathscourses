@@ -1,0 +1,62 @@
+// Glossary entries owned by the chi-squared-contingency topic (src/pages/courses/further-statistics/chi-squared-contingency.html).
+// A term taught by two topics is defined once, in the earlier topic; later topics link to it with {term:id}.
+export const GLOSSARY_ENTRIES = [
+  {
+    id: 'contingency-table',
+    term: 'Contingency table',
+    strand: 'fs-testing',
+    def: 'A table that counts people or things sorted two ways at once, such as by year group and by way of travelling to school. Each cell holds a count.',
+    example: 'A table with rows Year 7 and Year 11 and columns walk, bus and car is a 2 by 3 contingency table.',
+    see: ['observed-frequency', 'expected-frequency'],
+  },
+  {
+    id: 'observed-frequency',
+    term: 'Observed frequency',
+    strand: 'fs-testing',
+    def: 'A count that was actually recorded, written O. A chi-squared test compares the observed frequencies with the expected ones.',
+    example: 'If 46 Year 7 students walk to school, the observed frequency for Year 7 and walk is 46.',
+    watch: 'It must be a count, never a percentage.',
+  },
+  {
+    id: 'association',
+    term: 'Association',
+    strand: 'fs-testing',
+    def: 'Two ways of sorting are associated when they are not independent: knowing one tells you something about the other. With no association, every row of a contingency table has the same proportions.',
+    example: 'If Year 7 students walk to school more often than Year 11 students do, way of travelling is associated with year group.',
+    watch: 'An association is not a cause: a test gives evidence that two things go together, not why.',
+  },
+  {
+    id: 'expected-frequency',
+    term: 'Expected frequency',
+    strand: 'fs-testing',
+    def: 'The count a cell would have if the null hypothesis were true, written E. In a test for association it is the row total times the column total, divided by the grand total.',
+    example: 'With row total 120, column total 90 and grand total 200, E = 120 \u00d7 90 \u00f7 200 = 54.',
+    watch: 'Every expected frequency should be at least 5; if one is not, combine rows, columns or classes first.',
+    see: ['observed-frequency', 'chi-squared-statistic'],
+  },
+  {
+    id: 'chi-squared-statistic',
+    term: 'Chi-squared statistic',
+    strand: 'fs-testing',
+    def: 'The test statistic X\u00b2 = \u03a3 (O \u2212 E)\u00b2/E, added over every cell. It is 0 when the data match the expected frequencies exactly, and large when they are far from them.',
+    example: 'A cell with O = 30 and E = 24 contributes (30 \u2212 24)\u00b2/24 = 1.5.',
+    watch: 'Divide by E, not O, and square each gap before adding.',
+    see: ['degrees-of-freedom'],
+  },
+  {
+    id: 'degrees-of-freedom',
+    term: 'Degrees of freedom',
+    strand: 'fs-testing',
+    def: 'The number of counts that can be chosen freely once the totals are fixed, written \u03bd. It picks the row of the table of the chi-squared distribution. For a contingency table it is (rows \u2212 1)(columns \u2212 1).',
+    example: 'A 3 by 4 table has (3 \u2212 1)(4 \u2212 1) = 6 degrees of freedom.',
+    watch: 'Count it from the table after any rows or columns are combined.',
+  },
+  {
+    id: 'yates-correction',
+    term: 'Yates\u2019 correction',
+    strand: 'fs-testing',
+    def: 'For a 2 by 2 table, the size of each gap |O \u2212 E| is reduced by 0.5 before it is squared. X\u00b2 can only take certain values but the chi-squared curve is smooth, and with 1 degree of freedom that makes a test reject too often without the correction. AQA (A-level) and OCR A use it; Edexcel and OCR MEI do not ask for it.',
+    example: 'With O = 30 and E = 24.5, the corrected contribution is (5.5 \u2212 0.5)\u00b2/24.5 = 1.02.',
+    see: ['chi-squared-statistic'],
+  },
+];

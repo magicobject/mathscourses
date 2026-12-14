@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fstats from '../src/book/fstats/figure-lib.mjs';
 import * as stats from '../src/book/stats/figure-lib.mjs';
-import { eventLine, barsWithMean, trialStrip } from '../src/book/fstats/figure-lib.mjs';
+import { eventLine, barsWithMean, trialStrip, densityCurve, comparisonBars } from '../src/book/fstats/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fstats-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -64,10 +64,58 @@ test('the trial strip has one box per trial, in order, with its outcome, and a s
   assert.throws(() => trialStrip({ outcomes: ['F'], id: 'x', title: '', desc: 'd' }), /title/);
 });
 
+test('the density curve draws each curve in its own line style, hatches the area asked for and marks the value', () => {
+  const svg = SAMPLES.densityCurve();
+  assert.match(svg, /data-figure="densityCurve" data-curves="2"/);
+  assert.equal((svg.match(/<path class="curve"/g) ?? []).length, 1, 'the first curve is solid');
+  assert.equal((svg.match(/<path class="curve-b"/g) ?? []).length, 1, 'the second curve is dashed');
+  assert.match(svg, /class="shaded-region" data-from="9.488" data-to="16"/);
+  assert.match(svg, /<polygon class="shade-hatch" fill="url\(#dc-hatch\)"/, 'the area is hatched, not only coloured');
+  assert.deepEqual(numbers(svg, 'data-mark'), [9.488]);
+  assert.match(svg, /class="svg-t small mark-label"[^>]*>critical value 9\.488</);
+  assert.deepEqual(numbers(svg, 'data-tick-x'), [0, 4, 8, 12, 16]);
+  assert.deepEqual(numbers(svg, 'data-legend'), [1, 2]);
+  assert.match(svg, />4 degrees of freedom</);
+  assert.match(svg, /data-axis="x"[^>]*>Value of the statistic</);
+  const one = (x) => (x < 0 || x > 1 ? 0 : 1);
+  assert.match(densityCurve({ fn: one, domain: [0, 1], xlabel: 'x', ...meta('u') }), /data-curves="1"/);
+  assert.match(densityCurve({ fn: one, second: one, third: one, domain: [0, 1], xlabel: 'x', ...meta('u') }), /<path class="curve-c"/);
+  assert.match(densityCurve({ fn: one, domain: [0, 1], xlabel: 'x', ylabel: 'f(x)', ...meta('u') }), /data-axis="y"/);
+  assert.throws(() => densityCurve({ fn: one, domain: [1, 0], xlabel: 'x', ...meta('u') }), /domain/);
+  assert.throws(() => densityCurve({ fn: one, domain: [0, 1], ...meta('u') }), /x-axis/);
+  assert.throws(() => densityCurve({ fn: one, third: one, domain: [0, 1], xlabel: 'x', ...meta('u') }), /second curve/);
+  assert.throws(() => densityCurve({ fn: one, second: one, legend: ['a'], domain: [0, 1], xlabel: 'x', ...meta('u') }), /legend/);
+  assert.throws(() => densityCurve({ fn: one, domain: [0, 1], shade: [{ from: 0.5, to: 2 }], xlabel: 'x', ...meta('u') }), /outside/);
+  assert.throws(() => densityCurve({ fn: one, domain: [0, 1], marks: [{ x: 3, label: 'c' }], xlabel: 'x', ...meta('u') }), /outside/);
+  assert.throws(() => densityCurve({ fn: one, domain: [0, 1], marks: [{ x: 0.5 }], xlabel: 'x', ...meta('u') }), /label/);
+  assert.throws(() => densityCurve({ fn: one, domain: [0, 1], xlabel: 'x', id: 'u', title: '', desc: 'd' }), /title/);
+});
+
+test('comparison bars put an observed bar beside a hatched expected bar for every category, with a key', () => {
+  const svg = SAMPLES.comparisonBars();
+  assert.match(svg, /data-figure="comparisonBars" data-categories="4"/);
+  assert.deepEqual(numbers(svg, 'data-observed'), [18, 25, 11, 6]);
+  assert.deepEqual(numbers(svg, 'data-expected'), [16.2, 24.3, 13.5, 6]);
+  assert.deepEqual(numbers(svg, 'data-label'), [1, 2, 3, 4]);
+  assert.match(svg, /data-label="4"[^>]*>3 or more</);
+  assert.equal((svg.match(/class="bar-hatch" fill="url\(#cb-hatch\)" data-category/g) ?? []).length, 4, 'every expected bar is hatched');
+  assert.match(svg, /data-key="observed"[\s\S]*>Observed<[\s\S]*data-key="expected"[\s\S]*>Expected</);
+  const height = (tag) => Number(/height="([\d.]+)"/.exec(tag)[1]);
+  const [observedFour, expectedFour] = [/<rect [^>]*data-category="4" data-observed[^>]*>/.exec(svg)[0], /<rect [^>]*data-category="4" data-expected[^>]*>/.exec(svg)[0]];
+  assert.equal(height(observedFour), height(expectedFour), 'equal frequencies, equal bars');
+  assert.throws(() => comparisonBars({ categories: ['a'], observed: [1], expected: [1], xlabel: 'x', ...meta('c') }), /2 to 10/);
+  assert.throws(() => comparisonBars({ categories: ['a', 'b'], observed: [1], expected: [1, 2], xlabel: 'x', ...meta('c') }), /one observed/);
+  assert.throws(() => comparisonBars({ categories: ['a', 'b'], observed: [1, -2], expected: [1, 2], xlabel: 'x', ...meta('c') }), /frequency/);
+  assert.throws(() => comparisonBars({ categories: ['a', 'b'], observed: [1, 2], expected: [1, 2], ...meta('c') }), /x-axis/);
+  assert.throws(() => comparisonBars({ categories: ['a', 'b'], observed: [1, 2], expected: [1, 2], xlabel: 'x', id: 'c', title: 't', desc: ' ' }), /desc/);
+});
+
 const PINNED = {
   eventLine: '1cfd7bf430aae96e',
   barsWithMean: '72c4fa369f441ab1',
   trialStrip: '5e0337bdfc97164d',
+  densityCurve: 'd20be44d6f10617b',
+  comparisonBars: '3d7d114908fdbbd3',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {

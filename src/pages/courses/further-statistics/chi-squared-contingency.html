@@ -1,0 +1,1041 @@
+<main class="book strand-fs-testing" data-calc="scientific" data-book-page="topic" data-topic="chi-squared-contingency">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis tests &middot; Part 1</span>
+      <h1>Chi-squared tests for association</h1>
+      <p class="lead">200 students say how they travel to school. Do Year 7s and Year 11s travel in different ways, or are the differences in the table only chance? A chi-squared test answers questions like this about two ways of sorting the same people. You work out what the table would look like if the two had nothing to do with each other, measure how far the real table is from that, and read a table of critical values to judge whether the gap is too big to be chance.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, where the same statistic tests whether counts fit a model such as a Poisson distribution, and, on Edexcel Further Statistics 2, in tests about a variance, which use the same chi-squared distribution.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Chi-squared tests for association</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:O} is an observed frequency: a count in the table. {m:E} is an expected frequency: the count you would expect if there were no association. {m:X^2} is the test statistic worked out from the table, and {m:chi^2} names the distribution it is compared with. {m:nu} is the number of degrees of freedom, used to find the right row of the table. In the warm-up only, {m:A} and {m:B} are events.</p>
+    <p><b>Reading the table.</b> The table of the chi-squared distribution is printed on this page, inside a box you can open in lesson 3. It gives upper-tail values: the value that {m:chi^2} is above with probability 0.05, and so on. AQA and OCR A print the same numbers the other way round, as the value with probability 0.95 below it, so in their booklets you read the 0.95 column for a 5% test.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.21" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent events with {m:P(A)=0.6} and {m:P(B)=0.35}. Find {m:P(A intersect B)}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>For independent events, the probability of both is a product.</li><li>Multiply {m:P(A)} by {m:P(B)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.95">That adds the two probabilities. For independent events, multiply them.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=P(A)*P(B)=0.6*0.35=0.21}.</p></div>
+    </div>
+    <div class="q" data-answers="0.375" data-mode="value">
+      <p class="qtext">Of 120 students, 45 study French. One student is chosen at random. Find the probability that the student studies French, as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>The probability is the number who study French out of the whole group.</li><li>Divide 45 by 120.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.625">That is the probability that the student does not study French: 75 out of 120.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(45, 120)=0.375}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A hypothesis test at the 1% level has a p-value of 0.003. What should you do?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}: 0.003 is less than 0.01</li>
+        <li data-why="A p-value below the level is significant: 0.003 is less than 0.01.">Do not reject {m:H_0}: 0.003 is less than 0.01</li>
+        <li data-why="A test gives evidence, never certainty. And here the result is significant.">Accept {m:H_0}, as the p-value is small</li>
+      </ul>
+      <ol class="ladder"><li>Compare the p-value with the level.</li><li>A p-value at most the level is significant.</li></ol>
+      <div class="solution"><p>0.003 is less than 0.01, so the result is significant at the 1% level: reject {m:H_0}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">{m:A} and {m:B} are independent, {m:P(A)=0.3} and {m:P(A intersect B)=0.12}. Find {m:P(B)}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>For independent events, {m:P(A intersect B)=P(A)*P(B)}.</li><li>Divide 0.12 by 0.3.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.036">That multiplies 0.12 by 0.3. Here {m:P(B)} is the unknown in a product, so divide.</li>
+      </ul>
+      <div class="solution"><p>{m:0.3*P(B)=0.12}, so {m:P(B)=frac(0.12, 0.3)=0.4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a hypothesis test, what is the null hypothesis {m:H_0}?</p>
+      <ul class="options">
+        <li data-correct>The statement assumed to be true unless the data give evidence against it</li>
+        <li data-why="That describes the alternative hypothesis, H1: what you look for evidence of.">The statement you are hoping to find evidence for</li>
+        <li data-why="A hypothesis is about the population, not about the sample you collected.">A statement about the data you collected</li>
+      </ul>
+      <ol class="ladder"><li>Which hypothesis is the starting assumption?</li><li>The data either give evidence against it or not.</li></ol>
+      <div class="solution"><p>{m:H_0} is the starting assumption. The test asks whether the data give enough evidence to reject it in favour of {m:H_1}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Observed and expected: what &ldquo;no association&rdquo; predicts</h2>
+    <p><b>An example first.</b> A school asks 200 students how they usually travel to school. Each student is sorted two ways: by year group and by how they travel. A table that counts people sorted two ways like this is a {term:contingency-table|contingency table}, and each count in it is an {term:observed-frequency|observed frequency}, {m:O}.</p>
+    <div class="data-region" role="region" aria-label="How 200 students travel to school" tabindex="0">
+    <table class="data-table">
+      <caption>How 200 students travel to school</caption>
+      <thead><tr><th scope="col">Year group</th><th scope="col">Walk</th><th scope="col">Bus</th><th scope="col">Car</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Year 7</th><td>46</td><td>48</td><td>26</td><td>120</td></tr>
+        <tr><th scope="row">Year 11</th><td>44</td><td>22</td><td>14</td><td>80</td></tr>
+        <tr><th scope="row">Total</th><td>90</td><td>70</td><td>40</td><td>200</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Overall, 90 of the 200 students walk: 45%. If year group made no difference, 45% of each year group would walk. There are 120 Year 7s, so you would expect 45% of 120, which is 54 of them, to walk. In fact 46 do. Is that gap evidence of a real difference? To decide, first work out every count that &ldquo;no difference&rdquo; predicts.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the expected frequency.</p>
+      <ul class="tick">
+        <li>Two ways of sorting have no {term:association|association} when they are independent: knowing one tells you nothing about the other. Then each row has the same proportions as the whole table.</li>
+        <li>The {term:expected-frequency|expected frequency} of a cell, {m:E}, is the count that no association predicts: {md:E=frac("row total"*"column total", "grand total")}</li>
+        <li>Why: if a person is chosen at random, {m:P("row")=frac("row total", "grand total")} and {m:P("column")=frac("column total", "grand total")}. Independence multiplies them, and multiplying by the grand total turns a probability into a count.</li>
+        <li>The expected frequencies have the same row and column totals as the table, so the last cell in a row or column can be found by taking away.</li>
+        <li>The table must hold counts of people or things, never percentages.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the expected frequencies for the travel table</h3>
+      <p>Find every expected frequency for the travel table above, if year group and the way of travelling are independent.</p>
+      <ol class="steps"><li>Year 7 and walk: {m:frac(120*90, 200)=54}.</li><li>Year 7 and bus: {m:frac(120*70, 200)=42}.</li><li>Year 7 and car: the Year 7 row must add up to 120, so {m:120-54-42=24}. (Check: {m:frac(120*40, 200)=24}.)</li><li>Year 11 row: each column total minus the Year 7 value: {m:90-54=36}, {m:70-42=28}, {m:40-24=16}.</li></ol>
+      <div class="data-region" role="region" aria-label="Expected frequencies for the travel table" tabindex="0">
+      <table class="data-table">
+        <caption>Expected frequencies for the travel table</caption>
+        <thead><tr><th scope="col">Year group</th><th scope="col">Walk</th><th scope="col">Bus</th><th scope="col">Car</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Year 7</th><td>54</td><td>42</td><td>24</td></tr>
+          <tr><th scope="row">Year 11</th><td>36</td><td>28</td><td>16</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>150 households are asked whether they have a pet. Of the 90 that live in a house, 33 have a pet; of the 60 that live in a flat, 12 have a pet. So 45 have a pet and 105 do not.</p>
+      <ol class="steps"><li>House and has a pet: {m:frac(90*45, 150)=27}.</li><li>Flat and has a pet: {m:E=} <span class="blank" data-answers="18">___</span>.</li><li>Flat and no pet: the flat row adds up to 60, so {m:E=} <span class="blank" data-answers="42">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(60*45, 150)=18}, and {m:60-18=42}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: expected frequencies</h2>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A 2 by 4 contingency table holds the answers of 240 people. The row &ldquo;under 30&rdquo; has total 75 and the column &ldquo;tea&rdquo; has total 48. Find the expected frequency for under 30 and tea. Type the number only.</p>
+      <ol class="ladder"><li>Use row total times column total, divided by the grand total.</li><li>{m:frac(75*48, 240)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That shares 240 equally between the 8 cells. The expected frequency uses the row and column totals.</li>
+      </ul>
+      <div class="solution"><p>{m:E=frac(75*48, 240)=15}.</p></div>
+    </div>
+    <div class="q" data-answers="14.8" data-mode="value">
+      <p class="qtext">A 3 by 3 contingency table records how 130 shoppers paid and on which day. The row &ldquo;weekday&rdquo; has total 52 and the column &ldquo;card&rdquo; has total 37. Find the expected frequency for weekday and card, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Row total times column total, divided by the grand total.</li><li>The answer need not be a whole number.</li></ol>
+      <ul class="wrong">
+        <li data-if="14.4">That shares 130 equally between the 9 cells. Use the row and column totals.</li>
+      </ul>
+      <div class="solution"><p>{m:E=frac(52*37, 130)=14.8}.</p></div>
+    </div>
+    <div class="q" data-answers="28" data-mode="value">
+      <p class="qtext">200 people are sorted by where they live and how they vote. Overall, 0.4 of them live in a town and 0.35 vote for one party. If where people live and how they vote are independent, how many would you expect to live in a town and vote for that party? Type the number only.</p>
+      <ol class="ladder"><li>If they are independent, the probability of both is the product.</li><li>Multiply that probability by the number of people.</li></ol>
+      <ul class="wrong">
+        <li data-if="150">That adds the probabilities. For independent events, multiply them.</li>
+      </ul>
+      <div class="solution"><p>{m:200*0.4*0.35=28}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does &ldquo;no association between age group and favourite sport&rdquo; mean?</p>
+      <ul class="options">
+        <li data-correct>Each age group has the same proportions choosing each sport</li>
+        <li data-why="Equal counts are not needed: the groups can be different sizes. It is the proportions that match.">Each cell of the table has the same count</li>
+        <li data-why="That would be strong association: age group would tell you the sport.">Each age group chooses a different sport</li>
+      </ul>
+      <ol class="ladder"><li>No association means independent.</li><li>What would independence say about each row&rsquo;s proportions?</li></ol>
+      <div class="solution"><p>Independent means knowing the age group tells you nothing about the sport, so every age group has the same proportions.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A report gives a contingency table of percentages: 62% of men and 48% of women prefer the new logo. Can you carry out a chi-squared test from these numbers alone?</p>
+      <ul class="options">
+        <li data-correct>No: the test needs the counts, so you need how many men and women were asked</li>
+        <li data-why="Percentages hide the sample size: 62% of 50 and 62% of 5000 give very different evidence.">Yes: use the percentages as the observed frequencies</li>
+        <li data-why="Percentages can be turned back into counts once you know how many were asked: they are not useless.">No: percentages can never be used in statistics</li>
+      </ul>
+      <ol class="ladder"><li>Does 62% tell you how many people that is?</li><li>The same percentage from a bigger sample is stronger evidence.</li></ol>
+      <div class="solution"><p>The test needs observed frequencies, which are counts. Find how many were asked, turn each percentage into a count, then test.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Measuring the gap: the chi-squared statistic</h2>
+    <p><b>An example first.</b> In the travel table, 46 Year 7s walk where 54 were expected: a gap of {m:46-54=-8}. Adding the gaps does not work: they always add up to 0, because the observed and expected tables have the same totals. Squaring makes every gap count. And a gap of 8 matters more when only 16 were expected than when 54 were, so each squared gap is divided by {m:E}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:chi-squared-statistic|chi-squared statistic} adds a contribution from every cell:</p>
+      <p><math display="block" alttext="X squared = the sum of (O - E) squared over E"><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mo>&Sigma;</mo><mfrac><msup><mrow><mo>(</mo><mi>O</mi><mo>&minus;</mo><mi>E</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>E</mi></mfrac></math></p>
+      <ul class="tick">
+        <li>Each cell&rsquo;s contribution is {m:frac((O-E)^2, E)}. It is never negative.</li>
+        <li>{m:X^2=0} when every observed frequency equals its expected frequency. The bigger {m:X^2}, the further the table is from &ldquo;no association&rdquo;.</li>
+        <li>Divide by {m:E}, never by {m:O}: the gap is judged against what the model predicts.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: {m:X^2} for the travel table</h3>
+      <p>Using the observed and expected frequencies of lesson 1, find {m:X^2}.</p>
+      <ol class="steps"><li>Year 7: {m:frac((46-54)^2, 54)=frac(64, 54)=1.185185}, {m:frac((48-42)^2, 42)=0.857143}, {m:frac((26-24)^2, 24)=0.166667}.</li><li>Year 11: {m:frac((44-36)^2, 36)=1.777778}, {m:frac((22-28)^2, 28)=1.285714}, {m:frac((14-16)^2, 16)=0.25}.</li><li>Add the six contributions: {m:X^2=5.522487}, which is 5.52 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>120 students choose a lunch. Year 8 (40 students): 7 hot, 21 cold, 12 packed. Year 9 (80 students): 23 hot, 24 cold, 33 packed. The expected frequencies are 10, 15, 15 for Year 8 and 20, 30, 30 for Year 9.</p>
+      <ol class="steps"><li>Year 8 and cold: {m:frac((21-15)^2, 15)=} <span class="blank" data-answers="2.4">___</span>.</li><li>The other five contributions are 0.9, 0.6, 0.45, 1.2 and 0.3.</li><li>So {m:X^2=} <span class="blank" data-answers="5.85">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(36, 15)=2.4}, and {m:X^2=2.4+0.9+0.6+0.45+1.2+0.3=5.85}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the chi-squared statistic</h2>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">A cell has observed frequency 30 and expected frequency 24. Find its contribution to {m:X^2}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The contribution is {m:frac((O-E)^2, E)}.</li><li>Square the gap first, then divide by {m:E}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">That divides by {m:O}, 30. Divide by the expected frequency, 24.</li>
+        <li data-if="0.25">That leaves the gap unsquared. Square {m:O-E} first.</li>
+      </ul>
+      <div class="solution"><p>{m:frac((30-24)^2, 24)=frac(36, 24)=1.5}.</p></div>
+    </div>
+    <div class="q" data-answers="1.62" data-mode="value">
+      <p class="qtext">A cell has observed frequency 8 and expected frequency 12.5. Find its contribution to {m:X^2}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:O-E}, then square it.</li><li>A squared gap is never negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.53">That divides by {m:O}, 8. Divide by the expected frequency.</li>
+        <li data-if="-0.36;0.36">That leaves the gap unsquared. Square it first.</li>
+      </ul>
+      <div class="solution"><p>{m:frac((8-12.5)^2, 12.5)=frac(20.25, 12.5)=1.62}.</p></div>
+    </div>
+    <div class="q" data-answers="10.4" data-mode="value">
+      <p class="qtext">120 children choose a favourite fruit. Morning group (60): 18 apple, 28 banana, 14 orange. Afternoon group (60): 22 apple, 12 banana, 26 orange. Find {m:X^2} for a test of association, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the column totals first, then each expected frequency.</li><li>Every expected frequency here is the same.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That divides each squared gap by {m:O}. Divide by {m:E}.</li>
+        <li data-if="0">That adds the gaps without squaring them: they always add up to 0.</li>
+      </ul>
+      <div class="solution"><p>Each column total is 40, so every {m:E=frac(60*40, 120)=20}. The contributions are 0.2, 3.2 and 1.8 in each row, so {m:X^2=2*(0.2+3.2+1.8)=10.4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is each gap {m:O-E} squared before the contributions are added?</p>
+      <ul class="options">
+        <li data-correct>The gaps add up to 0, so without squaring, positive and negative gaps cancel</li>
+        <li data-why="Squaring is not about whole numbers. It stops positive and negative gaps cancelling.">So that the answer is a whole number</li>
+        <li data-why="Squaring makes the gaps count, but it does not make them smaller: a gap of 6 becomes 36.">So that big gaps matter less</li>
+      </ul>
+      <ol class="ladder"><li>What do the gaps in a whole table add up to?</li><li>What does squaring do to a negative number?</li></ol>
+      <div class="solution"><p>The observed and expected tables have the same totals, so the gaps add up to 0. Squaring makes every gap positive, so they cannot cancel.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A table&rsquo;s chi-squared statistic is exactly 0. What does that tell you?</p>
+      <ul class="options">
+        <li data-correct>Every observed frequency equals its expected frequency</li>
+        <li data-why="X squared is 0 only when there is no gap at all: the data fit no association perfectly.">The two ways of sorting are strongly associated</li>
+        <li data-why="Every contribution is a square divided by a positive number, so it is never negative: the total cannot be below 0 either.">A mistake: {m:X^2} is always at least 1</li>
+      </ul>
+      <ol class="ladder"><li>Each contribution is at least 0.</li><li>When is the total exactly 0?</li></ol>
+      <div class="solution"><p>Every contribution is at least 0, so the total is 0 only when every {m:O=E}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Degrees of freedom</h2>
+    <p><b>An example first.</b> In the travel table the row totals (120 and 80) and the column totals (90, 70 and 40) are fixed. Fill in Year 7 and walk, and Year 7 and bus: the Year 7 row total then fixes Year 7 and car, and the column totals fix the whole Year 11 row. Only 2 cells were free.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the number of {term:degrees-of-freedom|degrees of freedom} is the number of cells you can fill in freely once the totals are fixed:</p>
+      <p>{md:nu=("rows"-1)("columns"-1)}</p>
+      <p>Here &ldquo;rows&rdquo; and &ldquo;columns&rdquo; mean the number of rows and the number of columns.</p>
+      <ul class="tick">
+        <li>Why: in each row the last cell is fixed by the row total, and the whole last row is fixed by the column totals.</li>
+        <li>If there is no association, {m:X^2} has approximately the {m:chi^2} distribution with {m:nu} degrees of freedom. The approximation is good when every expected frequency is at least 5 (lesson 5).</li>
+        <li>Big values of {m:X^2} are evidence of association, so the test always uses the upper tail. The critical value at the 5% level is the value that {m:chi^2} is above with probability 0.05.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:chi-squared-contingency-shapes}<figcaption>The {m:chi^2} distribution with 2, 4 and 8 degrees of freedom. Its mean is the number of degrees of freedom, so with more degrees of freedom the curve sits further right.</figcaption></figure>
+    <details class="table-box"><summary>The table of the chi-squared distribution</summary>
+    {table-chi-squared}
+    </details>
+    <div class="worked">
+      <h3>Worked example: the critical value for the travel table</h3>
+      <p>Find the 5% critical value for the travel table, and compare {m:X^2=5.52} with it.</p>
+      <ol class="steps"><li>The table has 2 rows and 3 columns, so {m:nu=(2-1)(3-1)=2}.</li><li>In the table of the chi-squared distribution, the row {m:nu=2} and the column {m:p=0.05} give 5.991.</li><li>5.52 is less than 5.991, so the gap is not big enough to be significant at the 5% level.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A survey sorts people into 3 age groups and 4 favourite types of holiday.</p>
+      <ol class="steps"><li>{m:nu=(3-1)(4-1)=} <span class="blank" data-answers="6">___</span>.</li><li>Read that row of the table, in the column {m:p=0.05}, for the 5% critical value.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nu=2*3=6}, and the 5% critical value is 12.59.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: degrees of freedom</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A contingency table has 4 rows and 5 columns. How many degrees of freedom does a test of association have? Type the number only.</p>
+      <ol class="ladder"><li>Take 1 from the number of rows and 1 from the number of columns.</li><li>Multiply the results.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is the number of cells. Take 1 from the rows and from the columns first.</li>
+        <li data-if="19">That is the number of cells minus 1. Use (rows minus 1) times (columns minus 1).</li>
+      </ul>
+      <div class="solution"><p>{m:nu=(4-1)(5-1)=12}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A contingency table has 2 rows and 6 columns. How many degrees of freedom does a test of association have? Type the number only.</p>
+      <ol class="ladder"><li>Use (rows minus 1) times (columns minus 1).</li><li>With 2 rows, the first bracket is 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the number of cells. Use (rows minus 1) times (columns minus 1).</li>
+        <li data-if="11">That is the number of cells minus 1. Use (rows minus 1) times (columns minus 1).</li>
+      </ul>
+      <div class="solution"><p>{m:nu=(2-1)(6-1)=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of association has 3 degrees of freedom. Use the table of the chi-squared distribution: what is the critical value at the 5% level?</p>
+      <ul class="options">
+        <li data-correct>7.815</li>
+        <li data-why="That is in the column p = 0.025, for a 2.5% level. A 5% test uses the column p = 0.05.">9.348</li>
+        <li data-why="That is in the column p = 0.95: the value that chi-squared is below with probability 0.05. The test uses the upper tail.">0.3518</li>
+      </ul>
+      <ol class="ladder"><li>Find the row for 3 degrees of freedom.</li><li>Which column is a 5% upper tail?</li></ol>
+      <div class="solution"><p>Row {m:nu=3}, column {m:p=0.05}: the critical value is 7.815.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does a chi-squared test for association use only the upper tail?</p>
+      <ul class="options">
+        <li data-correct>Only a big {m:X^2} is evidence of association: a small one means the data fit &ldquo;no association&rdquo; well</li>
+        <li data-why="X squared is never negative, but that is not the reason: a two-tailed test would also look at very small values. Small values are not evidence of association.">Because {m:X^2} can never be negative, so there is no lower tail</li>
+        <li data-why="The level is the whole 5%, in the upper tail. Nothing is halved.">Because the level is halved between the tails</li>
+      </ul>
+      <ol class="ladder"><li>What does a big {m:X^2} mean?</li><li>What does a small one mean?</li></ol>
+      <div class="solution"><p>A big {m:X^2} means the observed table is far from the expected one. A small one means it is close, which is no evidence of association. So the whole level goes in the upper tail.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">At the 5% level, the critical value with 6 degrees of freedom is bigger than the one with 2. Why does that make sense?</p>
+      <ul class="options">
+        <li data-correct>A bigger table adds up more contributions, so {m:X^2} is bigger even when there is no association</li>
+        <li data-why="The level is 5% in both. The critical value changes because the distribution changes.">A test with more degrees of freedom uses a smaller level</li>
+        <li data-why="More cells give more contributions to add, so X squared tends to be bigger, not smaller.">A bigger table makes {m:X^2} smaller</li>
+      </ul>
+      <ol class="ladder"><li>How many contributions are added for a bigger table?</li><li>Where does the {m:chi^2} curve sit with more degrees of freedom?</li></ol>
+      <div class="solution"><p>More cells means more contributions, so with no association {m:X^2} tends to be bigger: the mean of {m:chi^2} is the number of degrees of freedom. The cut-off for the top 5% moves up with it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. The test from start to finish</h2>
+    <p><b>An example first.</b> A college compares three ways of teaching a course: lectures, online and a mix of the two. Each of 170 students gets a grade of distinction, merit or pass. Is the grade associated with the way of teaching?</p>
+    <div class="data-region" role="region" aria-label="Grades of 170 students by way of teaching" tabindex="0">
+    <table class="data-table">
+      <caption>Grades of 170 students by way of teaching</caption>
+      <thead><tr><th scope="col">Teaching</th><th scope="col">Distinction</th><th scope="col">Merit</th><th scope="col">Pass</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lectures</th><td>22</td><td>15</td><td>13</td><td>50</td></tr>
+        <tr><th scope="row">Online</th><td>18</td><td>26</td><td>16</td><td>60</td></tr>
+        <tr><th scope="row">Mixed</th><td>10</td><td>19</td><td>31</td><td>60</td></tr>
+        <tr><th scope="row">Total</th><td>50</td><td>60</td><td>60</td><td>170</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the steps of a test for association.</p>
+      <ol>
+        <li>{m:H_0}: there is no association between the two ways of sorting. {m:H_1}: there is an association. Write them in context.</li>
+        <li>Find every expected frequency, and check that each is at least 5.</li>
+        <li>Find {m:X^2} and {m:nu}.</li>
+        <li>Read the critical value from the table. If {m:X^2} is bigger than it, reject {m:H_0}. If software gives a p-value, reject {m:H_0} when the p-value is at most the level.</li>
+        <li>Write the conclusion in context, as evidence, never as proof.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: is the grade associated with the way of teaching?</h3>
+      <p>Test, at the 5% level, whether there is an association between the way of teaching and the grade.</p>
+      <ol class="steps"><li>{m:H_0}: there is no association between the way of teaching and the grade. {m:H_1}: there is an association.</li><li>Expected frequencies: the row totals are 50, 60, 60 and the column totals 50, 60, 60. Lectures: {m:frac(50*50, 170)=14.71}, 17.65, 17.65. Online and mixed: 17.65, 21.18, 21.18 each. All are at least 5.</li><li>The nine contributions are 3.618, 0.397, 1.224 (lectures), 0.007, 1.099, 1.265 (online) and 3.314, 0.224, 4.557 (mixed), so {m:X^2=15.704}, which is 15.7.</li><li>{m:nu=(3-1)(3-1)=4}. The 5% critical value is 9.488.</li><li>15.7 is bigger than 9.488, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that there is an association between the way of teaching and the grade.</p>
+    </div>
+    <figure class="figure-lg">{fig:chi-squared-contingency-tail}<figcaption>The {m:chi^2} distribution with 4 degrees of freedom. The hatched tail beyond 9.488 has probability 0.05: an {m:X^2} out there is significant at the 5% level.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A library sorts 140 loans by type (fiction 80, non-fiction 60) and season (spring, summer, autumn, winter). Every expected frequency is at least 5, and the eight contributions to {m:X^2} are 0.0429, 0.0321, 0.2009, 0.2679 (fiction) and 0.0571, 0.0429, 0.2679, 0.3571 (non-fiction). Test at the 5% level.</p>
+      <ol class="steps"><li>{m:nu=(2-1)(4-1)=} <span class="blank" data-answers="3">___</span>, so the 5% critical value is 7.815.</li><li>{m:X^2=} <span class="blank" data-answers="1.27">___</span> to 3 significant figures.</li><li>Compare, and write the conclusion.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nu=3} and {m:X^2=1.26875}, which is 1.27. That is less than 7.815, so do not reject {m:H_0}. There is not enough evidence at the 5% level to suggest that the type of loan is associated with the season.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the whole test</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test asks whether the colour of car people own is associated with their age group. Which hypotheses are right?</p>
+      <ul class="options">
+        <li data-correct>{m:H_0}: there is no association between colour of car and age group. {m:H_1}: there is an association</li>
+        <li data-why="H0 is always the &ldquo;nothing going on&rdquo; statement: no association. The test looks for evidence against it.">{m:H_0}: colour of car and age group are associated. {m:H_1}: they are not</li>
+        <li data-why="Hypotheses are about the population, not about the X squared you work out from the sample.">{m:H_0}: {m:X^2=0}. {m:H_1}: {m:X^2>0}</li>
+      </ul>
+      <ol class="ladder"><li>Which statement is the starting assumption?</li><li>No association is what the expected frequencies assume.</li></ol>
+      <div class="solution"><p>The expected frequencies are worked out assuming no association, so that is {m:H_0}. {m:H_1} is that there is an association.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test for association on a 5 by 2 table gives {m:X^2=15.3}. Using the table of the chi-squared distribution, what is the decision at the 5% level?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}: with 4 degrees of freedom the critical value is 9.488, and 15.3 is bigger</li>
+        <li data-why="A 5 by 2 table has (5 &minus; 1)(2 &minus; 1) = 4 degrees of freedom, not 10.">Do not reject {m:H_0}: with 10 degrees of freedom the critical value is 18.31</li>
+        <li data-why="The test uses the upper tail, column p = 0.05. 15.3 is bigger than the critical value, so it is significant.">Do not reject {m:H_0}: 15.3 is bigger than the critical value</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:nu} first.</li><li>Read the column {m:p=0.05}.</li></ol>
+      <div class="solution"><p>{m:nu=(5-1)(2-1)=4}, and the 5% critical value is 9.488. 15.3 is bigger, so reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of whether shoe size band is associated with favourite subject, on a 2 by 3 table, gives {m:X^2=3.1}. Which conclusion is right at the 5% level?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}. There is not enough evidence at the 5% level to suggest an association between shoe size band and favourite subject</li>
+        <li data-why="The critical value with 2 degrees of freedom is 5.991, and 3.1 is less than that, so the result is not significant.">Reject {m:H_0}. There is evidence of an association between shoe size band and favourite subject</li>
+        <li data-why="A test never shows that H0 is true. It can only fail to find evidence against it.">Accept {m:H_0}. Shoe size band and favourite subject are independent</li>
+      </ul>
+      <ol class="ladder"><li>{m:nu=(2-1)(3-1)}.</li><li>Compare 3.1 with the critical value, and word the conclusion as evidence.</li></ol>
+      <div class="solution"><p>{m:nu=2} and the 5% critical value is 5.991. 3.1 is less, so do not reject {m:H_0}: there is not enough evidence of an association.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Software gives a p-value of 0.018 for a test of association. What is the decision at the 1% level?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}: 0.018 is more than 0.01</li>
+        <li data-why="0.018 is less than 0.05, but this test is at the 1% level: compare with 0.01.">Reject {m:H_0}: 0.018 is less than 0.05</li>
+        <li data-why="A p-value is compared with the level, not with a critical value from the table.">Reject {m:H_0}: 0.018 is less than the critical value</li>
+      </ul>
+      <ol class="ladder"><li>Which level is the test at?</li><li>Reject only when the p-value is at most that level.</li></ol>
+      <div class="solution"><p>The level is 1%, which is 0.01. 0.018 is more than 0.01, so do not reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-answers="5.28" data-mode="value">
+      <p class="qtext">150 workers choose a drink. Day shift (75): 24 tea, 31 coffee, 20 juice. Night shift (75): 36 tea, 19 coffee, 20 juice. Find {m:X^2} for a test of association, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the column totals, then every expected frequency.</li><li>Add the six contributions.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.56">That divides each squared gap by {m:O}. Divide by {m:E}.</li>
+        <li data-if="9.76">That uses 25 for every expected frequency: 150 shared between 6 cells. Use the row and column totals.</li>
+      </ul>
+      <div class="solution"><p>The column totals are 60, 50, 40, so the expected frequencies are 30, 25, 20 in each row. The contributions are 1.2, 1.44, 0 in each row, so {m:X^2=5.28}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Small expected frequencies: combining</h2>
+    <p>OCR MEI does not ask you to decide when to combine, so students of that board can read this lesson without practising it.</p>
+    <p><b>An example first.</b> A survey of 150 students records their year group and how many hours of sport they do in a week.</p>
+    <div class="data-region" role="region" aria-label="Hours of sport a week for 150 students" tabindex="0">
+    <table class="data-table">
+      <caption>Hours of sport a week for 150 students</caption>
+      <thead><tr><th scope="col">Year</th><th scope="col">0</th><th scope="col">1 to 2</th><th scope="col">3 to 4</th><th scope="col">5 or more</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Year 9</th><td>20</td><td>15</td><td>9</td><td>2</td><td>46</td></tr>
+        <tr><th scope="row">Year 10</th><td>16</td><td>18</td><td>12</td><td>3</td><td>49</td></tr>
+        <tr><th scope="row">Year 11</th><td>9</td><td>21</td><td>19</td><td>6</td><td>55</td></tr>
+        <tr><th scope="row">Total</th><td>45</td><td>54</td><td>40</td><td>11</td><td>150</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Only 11 students do 5 or more hours, so the expected frequencies in that column are small: {m:frac(46*11, 150)=3.37} for Year 9. A contribution {m:frac((O-E)^2, E)} with a small {m:E} can be huge from a gap of 1 or 2, and then {m:X^2} no longer follows the {m:chi^2} distribution well.</p>
+    <div class="key">
+      <p><b>Key idea:</b> every expected frequency must be at least 5.</p>
+      <ul class="tick">
+        <li>If one is below 5, combine its row or column with a neighbouring one that makes sense (such as &ldquo;3 to 4&rdquo; with &ldquo;5 or more&rdquo;), add the observed frequencies, and work out the expected frequencies again.</li>
+        <li>Combine <b>before</b> finding {m:X^2}, and count {m:nu} from the table after combining.</li>
+        <li>The rule is about expected frequencies. A small observed frequency on its own is fine.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: combining two columns</h3>
+      <p>Test, at the 5% level, whether hours of sport are associated with year group.</p>
+      <ol class="steps"><li>The &ldquo;5 or more&rdquo; column has expected frequencies 3.37, 3.59 and 4.03, all below 5. Combine it with &ldquo;3 to 4&rdquo; to make &ldquo;3 or more&rdquo;: observed 11, 15 and 25, column total 51.</li><li>{m:H_0}: there is no association between year group and hours of sport. {m:H_1}: there is an association.</li><li>The new expected frequencies are 13.8, 16.56, 15.64 (Year 9), 14.7, 17.64, 16.66 (Year 10) and 16.5, 19.8, 18.7 (Year 11), all at least 5.</li><li>The contributions add up to {m:X^2=10.201}, which is 10.2.</li><li>The table is now 3 by 3, so {m:nu=(3-1)(3-1)=4}, and the 5% critical value is 9.488.</li><li>10.2 is bigger than 9.488, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the hours of sport are associated with year group. (Working from the table before combining would have used 6 degrees of freedom and a test that does not hold: the decision can change.)</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>120 households are sorted by area and number of cars. Town (70): 14 with none, 30 with 1, 22 with 2, 4 with 3 or more. Village (50): 16, 20, 8, 6. So the column totals are 30, 50, 30 and 10.</p>
+      <ol class="steps"><li>Village and 3 or more: {m:E=frac(50*10, 120)=} <span class="blank" data-answers="4.17">___</span> to 2 decimal places, below 5.</li><li>Combine &ldquo;2&rdquo; and &ldquo;3 or more&rdquo;. The table becomes 2 by 3, so {m:nu=} <span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(500, 120)=4.1667}, which is 4.17. After combining there are 2 rows and 3 columns, so {m:nu=(2-1)(3-1)=2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: combining</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">In a 3 by 5 table of 90 people, a row has total 18 and a column has total 20. Find the expected frequency for that cell. Type the number only.</p>
+      <ol class="ladder"><li>Row total times column total, divided by the grand total.</li><li>Then ask: is it at least 5?</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That shares 90 equally between the 15 cells. Use the row and column totals.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(18*20, 90)=4}. That is below 5, so the row or the column must be combined with a neighbour.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A 5 by 4 table has two of its rows combined, because of small expected frequencies. How many degrees of freedom does the test have now? Type the number only.</p>
+      <ol class="ladder"><li>Count the rows after combining.</li><li>Then use (rows minus 1) times (columns minus 1).</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That counts the rows before combining. After combining there are 4 rows.</li>
+        <li data-if="16">That is the number of cells after combining. Take 1 from the rows and from the columns.</li>
+      </ul>
+      <div class="solution"><p>After combining the table is 4 by 4, so {m:nu=(4-1)(4-1)=9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">When should you combine rows or columns?</p>
+      <ul class="options">
+        <li data-correct>Before working out {m:X^2}, as soon as an expected frequency is below 5</li>
+        <li data-why="The contributions from the small cells are not reliable, so X squared must be worked out from the combined table.">After working out {m:X^2}, if it is close to the critical value</li>
+        <li data-why="Combining is for small expected frequencies, whatever the result. Choosing to combine to get a result would be cheating.">Only when the test does not reject {m:H_0}</li>
+      </ul>
+      <ol class="ladder"><li>What goes wrong with a small expected frequency?</li><li>Which number does it spoil?</li></ol>
+      <div class="solution"><p>A small expected frequency spoils its contribution, so combine first, then find {m:X^2} and {m:nu} from the new table.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ages are grouped 16 to 24, 25 to 34, 35 to 49, 50 to 64 and 65 and over. The column for 65 and over has an expected frequency below 5. Which column should it be combined with?</p>
+      <ul class="options">
+        <li data-correct>50 to 64, so the new column is 50 and over</li>
+        <li data-why="Combining with a group far away makes a category that means nothing. Combine with the neighbour.">16 to 24, the other end</li>
+        <li data-why="The smallest column is not always the right partner: the new category should make sense.">Whichever other column has the smallest total</li>
+      </ul>
+      <ol class="ladder"><li>The new category should still mean something.</li><li>Which age group is next to 65 and over?</li></ol>
+      <div class="solution"><p>Combine neighbouring groups, so the new category is still sensible: 50 and over.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a table, one cell has observed frequency 2 and expected frequency 9.4. Must it be combined?</p>
+      <ul class="options">
+        <li data-correct>No: the rule is about expected frequencies, and 9.4 is at least 5</li>
+        <li data-why="The rule is about E, not O. A small observed count is part of the evidence.">Yes: the observed frequency is below 5</li>
+        <li data-why="There is no rule about the gap between O and E. A big gap is evidence, not a problem.">Yes: the gap between {m:O} and {m:E} is too big</li>
+      </ul>
+      <ol class="ladder"><li>Which frequency does the rule of 5 apply to?</li><li>Is 9.4 at least 5?</li></ol>
+      <div class="solution"><p>The rule applies to expected frequencies only. 9.4 is at least 5, so no combining is needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. The 2 by 2 table and Yates&rsquo; correction [AQA, OCR A]</h2>
+    <p>This lesson is for AQA (A-level, not AS) and OCR A. Edexcel does not mention Yates&rsquo; correction and OCR MEI does not expect it, so students of those boards can skip it.</p>
+    <p><b>An example first.</b> Counts jump in whole numbers, so {m:X^2} can only take certain values, but the {m:chi^2} curve is smooth. With only 1 degree of freedom, reading the tail off the smooth curve makes a test reject {m:H_0} too often. {term:yates-correction|Yates&rsquo; correction} makes up for this by taking 0.5 off the size of every gap before squaring. It is cautious: it can take off a little more than it needs to.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a 2 by 2 table, use</p>
+      <p><math display="block" alttext="X squared = the sum of (the size of O - E, minus 0.5) squared over E"><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mo>&Sigma;</mo><mfrac><msup><mrow><mo>(</mo><mo>|</mo><mi>O</mi><mo>&minus;</mo><mi>E</mi><mo>|</mo><mo>&minus;</mo><mn>0.5</mn><mo>)</mo></mrow><mn>2</mn></msup><mi>E</mi></mfrac></math></p>
+      <ul class="tick">
+        <li>{m:abs(O-E)} is the size of the gap, ignoring its sign. Take 0.5 off it, then square.</li>
+        <li>In a 2 by 2 table every {m:abs(O-E)} is the same, because each row and column has only two cells.</li>
+        <li>{m:nu=1}. The correction makes {m:X^2} smaller, so the test is a little more cautious.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: flashcards and passing</h3>
+      <p>100 students sit a test: 50 revised with flashcards and 50 did not. 34 of the flashcard group passed, and 21 of the others passed. Test, at the 5% level, whether passing is associated with using flashcards.</p>
+      <div class="data-region" role="region" aria-label="Flashcards and passing, 100 students" tabindex="0">
+      <table class="data-table">
+        <caption>Flashcards and passing, 100 students</caption>
+        <thead><tr><th scope="col">Revision</th><th scope="col">Passed</th><th scope="col">Did not pass</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Flashcards</th><td>34</td><td>16</td><td>50</td></tr>
+          <tr><th scope="row">No flashcards</th><td>21</td><td>29</td><td>50</td></tr>
+          <tr><th scope="row">Total</th><td>55</td><td>45</td><td>100</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ol class="steps"><li>{m:H_0}: there is no association between using flashcards and passing. {m:H_1}: there is an association.</li><li>Expected frequencies: 27.5 and 22.5 in each row. Every {m:abs(O-E)=6.5}, so every corrected squared gap is {m:(6.5-0.5)^2=36}.</li><li>{m:X^2=frac(36, 27.5)+frac(36, 22.5)+frac(36, 27.5)+frac(36, 22.5)=5.818}, which is 5.82.</li><li>{m:nu=1}, and the 5% critical value is 3.841. 5.82 is bigger, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that passing is associated with using flashcards.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>120 trains are sorted by time of day and whether they were on time. Morning (60): 45 on time, 15 late. Evening (60): 30 on time, 30 late. The expected frequencies are 37.5 on time and 22.5 late in each row.</p>
+      <ol class="steps"><li>Every {m:abs(O-E)=7.5}, so {m:abs(O-E)-0.5=} <span class="blank" data-answers="7">___</span>.</li><li>{m:X^2=frac(49, 37.5)+frac(49, 22.5)+frac(49, 37.5)+frac(49, 22.5)=} <span class="blank" data-answers="6.97">___</span> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:7.5-0.5=7}, and {m:X^2=6.9689}, which is 6.97. That is bigger than 3.841, so at the 5% level there is evidence of an association between the time of day and being on time.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: Yates&rsquo; correction [AQA, OCR A]</h2>
+    <div class="q" data-answers="1.02" data-mode="value">
+      <p class="qtext">In a 2 by 2 table, a cell has observed frequency 30 and expected frequency 24.5. Find its contribution to {m:X^2} with Yates&rsquo; correction, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the size of the gap, and take 0.5 off it.</li><li>Square, then divide by {m:E}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.23">That leaves out the correction. Take 0.5 off the gap before squaring.</li>
+        <li data-if="1.21">That takes 0.5 off after squaring. Take it off the gap, then square.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(30-24.5)=5.5}, so the contribution is {m:frac((5.5-0.5)^2, 24.5)=frac(25, 24.5)=1.0204}, which is 1.02.</p></div>
+    </div>
+    <div class="q" data-answers="7.06" data-mode="value">
+      <p class="qtext">70 shoppers are asked whether they bought an ice cream. On a sunny day, 21 of 30 did; on a cloudy day, 14 of 40 did. Find {m:X^2} with Yates&rsquo; correction, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Make the 2 by 2 table and find the expected frequencies.</li><li>Every {m:abs(O-E)} is the same: take 0.5 off it, square, divide by each {m:E} and add.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.4">That leaves out Yates&rsquo; correction, which a 2 by 2 table needs.</li>
+      </ul>
+      <div class="solution"><p>35 bought one and 35 did not, so the expected frequencies are 15, 15 (sunny) and 20, 20 (cloudy). Every {m:abs(O-E)=6}, so {m:X^2=frac(5.5^2, 15)*2+frac(5.5^2, 20)*2=7.0583}, which is 7.06.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which tables is Yates&rsquo; correction used?</p>
+      <ul class="options">
+        <li data-correct>2 by 2 tables only, which have 1 degree of freedom</li>
+        <li data-why="The correction is for 2 by 2 tables. A small expected frequency is dealt with by combining.">Any table with an expected frequency below 5</li>
+        <li data-why="Bigger tables have more degrees of freedom, and the correction is not used for them.">Every table, whatever its size</li>
+      </ul>
+      <ol class="ladder"><li>How many degrees of freedom does a 2 by 2 table have?</li><li>That is the case the correction is for.</li></ol>
+      <div class="solution"><p>Yates&rsquo; correction is for a 2 by 2 table, where {m:nu=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Compared with the uncorrected value, what does Yates&rsquo; correction do to {m:X^2}?</p>
+      <ul class="options">
+        <li data-correct>Makes it smaller, so the test is less likely to reject {m:H_0}</li>
+        <li data-why="Taking 0.5 off each gap makes every squared gap smaller, so X squared goes down.">Makes it bigger, so the test is more likely to reject {m:H_0}</li>
+        <li data-why="The degrees of freedom stay at 1. The correction changes X squared itself.">Leaves {m:X^2} the same but changes the degrees of freedom</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:(abs(O-E)-0.5)^2} bigger or smaller than {m:(O-E)^2}?</li><li>What does a smaller {m:X^2} do to the decision?</li></ol>
+      <div class="solution"><p>Each gap is reduced by 0.5 before squaring, so every contribution, and so {m:X^2}, is smaller. The test becomes more cautious.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Where the association comes from</h2>
+    <p>AQA asks you to say which cells drive the result, and OCR MEI asks you to read the contributions. For other boards, check your own board&rsquo;s specification.</p>
+    <p><b>An example first.</b> Rejecting {m:H_0} says there is an association, not what it is. The contributions tell you: a big one marks a cell where the data are far from &ldquo;no association&rdquo;, and comparing {m:O} with {m:E} in that cell says which way.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to describe an association,</p>
+      <ul class="tick">
+        <li>find the biggest contributions to {m:X^2};</li>
+        <li>for each, compare {m:O} with {m:E}: more than expected, or fewer;</li>
+        <li>say what that means in context, as evidence, never as a proof of cause.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: what drives the grades result?</h3>
+      <p>In lesson 4, the three biggest contributions were 4.557 (mixed, pass), 3.618 (lectures, distinction) and 3.314 (mixed, distinction). Describe the association.</p>
+      <ol class="steps"><li>Mixed and pass: {m:O=31}, {m:E=21.18}. More passes than expected.</li><li>Lectures and distinction: {m:O=22}, {m:E=14.71}. More distinctions than expected.</li><li>Mixed and distinction: {m:O=10}, {m:E=17.65}. Fewer distinctions than expected.</li></ol>
+      <p>These three cells give 11.5 of the 15.7. The students taught by lectures got more distinctions than no association predicts, and those taught by the mix got fewer distinctions and more passes.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>125 people choose a favourite exercise. Under 40 (60): 30 gym, 12 running, 18 swimming. 40 and over (65): 15, 28, 22. The expected frequencies are 21.6, 19.2, 19.2 (under 40) and 23.4, 20.8, 20.8 (40 and over).</p>
+      <ol class="steps"><li>Under 40 and gym: {m:frac((30-21.6)^2, 21.6)=} <span class="blank" data-answers="3.27">___</span> to 3 significant figures.</li><li>The other contributions are 2.70, 0.075 (under 40), 3.02, 2.49 and 0.069 (40 and over).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(70.56, 21.6)=3.2667}, which is 3.27, the biggest contribution. More people under 40 chose the gym than expected (30 against 21.6), and fewer chose running.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: where the association comes from</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of whether region (north, south) is associated with the answer to a question (yes, no, unsure) has these contributions to {m:X^2}. North: 0.42, 5.31, 0.07. South: 0.38, 4.86, 0.06. Which answer drives the association?</p>
+      <ul class="options">
+        <li data-correct>&ldquo;No&rdquo;, in both regions</li>
+        <li data-why="The yes contributions are 0.42 and 0.38: small. Look for the biggest.">&ldquo;Yes&rdquo;, in both regions</li>
+        <li data-why="The unsure contributions are the smallest of all.">&ldquo;Unsure&rdquo;, in both regions</li>
+      </ul>
+      <ol class="ladder"><li>Which contributions are biggest?</li><li>Which answer are they in?</li></ol>
+      <div class="solution"><p>5.31 and 4.86 are much bigger than the rest, and both are in the &ldquo;no&rdquo; column.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the cell for rural and &ldquo;yes&rdquo;, {m:O=41} and {m:E=29.3}, and its contribution is big. Which statement is right?</p>
+      <ul class="options">
+        <li data-correct>More rural people said yes than no association predicts</li>
+        <li data-why="O is bigger than E: more said yes than expected, not fewer.">Fewer rural people said yes than no association predicts</li>
+        <li data-why="A test gives evidence of an association. It does not show what causes it.">Living in the country causes people to say yes</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:O} bigger or smaller than {m:E}?</li><li>Can a test show a cause?</li></ol>
+      <div class="solution"><p>41 is more than 29.3, so more rural people said yes than expected. A test shows evidence of association, not a cause.</p></div>
+    </div>
+    <div class="q" data-answers="3.68" data-mode="value">
+      <p class="qtext">A cell has observed frequency 31 and expected frequency 22. Find its contribution to {m:X^2}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:frac((O-E)^2, E)}.</li><li>Divide by 22, not by 31.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.61">That divides by {m:O}, 31. Divide by the expected frequency, 22.</li>
+      </ul>
+      <div class="solution"><p>{m:frac((31-22)^2, 22)=frac(81, 22)=3.6818}, which is 3.68.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test gives {m:X^2=9.1}, and one cell&rsquo;s contribution is 6.2. What does that tell you?</p>
+      <ul class="options">
+        <li data-correct>Most of the evidence of association comes from that one cell</li>
+        <li data-why="The size of one contribution says nothing about the degrees of freedom.">The test has 6 degrees of freedom</li>
+        <li data-why="A contribution is never a probability. Compare it with the total X squared.">The probability of that cell is 0.62</li>
+      </ul>
+      <ol class="ladder"><li>What fraction of 9.1 is 6.2?</li><li>What does a big contribution mean?</li></ol>
+      <div class="solution"><p>6.2 is about two thirds of 9.1, so most of the gap between the data and &ldquo;no association&rdquo; is in that one cell.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from expected values back to the table</h2>
+    <p>So far you have started with the table and found expected values and degrees of freedom. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the counts and totals to an expected frequency; from the size of the table to {m:nu}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From an expected frequency and two totals to the third total, and then to a missing count; from {m:nu} and one side of the table to the other.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> {m:E=frac("row total"*"column total", "grand total")} links four numbers: know three and you can find the fourth. And {m:nu=("rows"-1)("columns"-1)} can be solved for either side.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a missing count</h3>
+      <p>In a 2 by 3 table of 150 people, one count in the first row is missing, and so is the first row&rsquo;s total. The first row&rsquo;s other counts are 27 and 13. The missing cell&rsquo;s expected frequency is 24, and its column total is 60. Find the missing count.</p>
+      <ol class="steps"><li>{m:24=frac("row total"*60, 150)}, so the row total is {m:frac(24*150, 60)=60}.</li><li>The missing count is {m:60-27-13=20}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the other side of the table</h3>
+      <p>A test of association on a table with 3 rows has 8 degrees of freedom. How many columns has the table?</p>
+      <ol class="steps"><li>{m:8=(3-1)("columns"-1)}, so {m:"columns"-1=4}.</li><li>The table has 5 columns.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A test of association on a table with 4 columns has 6 degrees of freedom.</p>
+      <ol class="steps"><li>{m:6=("rows"-1)(4-1)}, so {m:"rows"-1=} <span class="blank" data-answers="2">___</span>.</li><li>The table has <span class="blank" data-answers="3">___</span> rows.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(6, 3)=2}, so the table has 3 rows.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">In a 2 by 2 table of 150 people, one count is missing. Its expected frequency is 12.6, its row total is 42, and the other count in its column is 31. Find the missing count. Type the number only.</p>
+      <ol class="ladder"><li>Find the column total from {m:E=frac("row total"*"column total", "grand total")}.</li><li>Then take away the other count in the column.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">That is the column total. Take away the other count in the column.</li>
+      </ul>
+      <div class="solution"><p>The column total is {m:frac(12.6*150, 42)=45}, so the missing count is {m:45-31=14}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A test of association on a table with 3 rows has 10 degrees of freedom. How many columns has the table? Type the number only.</p>
+      <ol class="ladder"><li>{m:nu=("rows"-1)("columns"-1)}.</li><li>Divide 10 by {m:3-1}, then add 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the number of columns minus 1. Add the 1 back.</li>
+      </ul>
+      <div class="solution"><p>{m:10=2*("columns"-1)}, so {m:"columns"-1=5} and the table has 6 columns.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of association has 1 degree of freedom. What shape is the table?</p>
+      <ul class="options">
+        <li data-correct>2 by 2</li>
+        <li data-why="A 1 by 2 table sorts people only one way: it is not a contingency table, and (1 &minus; 1)(2 &minus; 1) = 0.">1 by 2</li>
+        <li data-why="A 2 by 3 table has (2 &minus; 1)(3 &minus; 1) = 2 degrees of freedom.">2 by 3</li>
+      </ul>
+      <ol class="ladder"><li>Both brackets in {m:("rows"-1)("columns"-1)} must be whole numbers multiplying to 1.</li><li>So each bracket is 1.</li></ol>
+      <div class="solution"><p>{m:("rows"-1)("columns"-1)=1} only when both brackets are 1: a 2 by 2 table.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> my table is 2 by 4, so the test has {m:2*4=8} degrees of freedom. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>It should be {m:(2-1)(4-1)=3}</li>
+        <li data-why="Taking 1 from the number of cells is another slip: use (rows minus 1) times (columns minus 1).">It should be {m:8-1=7}</li>
+        <li data-why="The size of the table decides the degrees of freedom, so 8 cannot be right.">Nothing: the number of cells is the degrees of freedom</li>
+      </ul>
+      <ol class="ladder"><li>How many cells can be filled freely once the totals are fixed?</li><li>Use (rows minus 1) times (columns minus 1).</li></ol>
+      <div class="solution"><p>{m:nu=(2-1)(4-1)=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> 55% of drivers and 35% of cyclists said yes, so I put 55, 45, 35 and 65 into the table as observed frequencies. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Those are percentages: the test needs the counts of drivers and cyclists</li>
+        <li data-why="The numbers are in the right cells. The trouble is that they are percentages, not counts.">He put the numbers in the wrong cells</li>
+        <li data-why="A 2 by 2 table is fine for a test of association. The trouble is the percentages.">A 2 by 2 table cannot be tested</li>
+      </ul>
+      <ol class="ladder"><li>What must observed frequencies be?</li><li>Do the percentages say how many people were asked?</li></ol>
+      <div class="solution"><p>Observed frequencies are counts. With percentages, the sample size is lost, and the test gives the wrong answer.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> my 3 by 5 table had a small expected frequency, so I combined two columns. Then I used {m:nu=(3-1)(5-1)=8}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>After combining there are 4 columns, so {m:nu=(3-1)(4-1)=6}</li>
+        <li data-why="Combining was right: an expected frequency was below 5. The slip is the count of columns afterwards.">He should not have combined</li>
+        <li data-why="Two columns were combined, not two rows. The rows are still 3.">After combining there are 2 rows, so {m:nu=4}</li>
+      </ul>
+      <ol class="ladder"><li>How many columns are left after combining two?</li><li>Count {m:nu} from the new table.</li></ol>
+      <div class="solution"><p>The combined table is 3 by 4, so {m:nu=2*3=6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> a cell has {m:O=12} and {m:E=18}, so its contribution is {m:frac((12-18)^2, 12)=3}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She divided by {m:O}. The contribution is {m:frac(36, 18)=2}</li>
+        <li data-why="The gap is squared, so its sign does not matter: 36 is right. The slip is the division.">The gap should be {m:18-12}, giving a different answer</li>
+        <li data-why="A negative gap is fine: squaring it gives 36. The slip is dividing by O.">A contribution cannot come from a negative gap</li>
+      </ul>
+      <ol class="ladder"><li>What is the contribution formula?</li><li>Which frequency goes in the denominator?</li></ol>
+      <div class="solution"><p>The contribution is {m:frac((O-E)^2, E)=frac(36, 18)=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> my test is at the 5% level, so I used the column {m:p=0.025}, to put half the level in each tail. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A test for association uses only the upper tail, so the whole 5% goes there: use the column {m:p=0.05}</li>
+        <li data-why="The test does use the table. The slip is splitting the level between two tails.">She should have used a p-value instead of the table</li>
+        <li data-why="The column p = 0.95 gives a lower point. The test uses the upper tail, column p = 0.05.">She should have used the column {m:p=0.95}</li>
+      </ul>
+      <ol class="ladder"><li>Is a small {m:X^2} evidence of association?</li><li>So how many tails does the test have?</li></ol>
+      <div class="solution"><p>Only a big {m:X^2} is evidence, so the test is one-tailed: read the column {m:p=0.05}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="12.44" data-mode="value">
+      <p class="qtext">In a 3 by 4 table of 180 people, a row has total 64 and a column has total 35. Find the expected frequency for their cell, to 2 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Row total times column total, divided by the grand total.</li><li>Round at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That shares 180 equally between the 12 cells. Use the row and column totals.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(64*35, 180)=12.4444}, which is 12.44.</p></div>
+    </div>
+    <div class="q" data-answers="5.66" data-mode="value">
+      <p class="qtext">An arts centre sorts 140 visitors by when they came and what they saw. Weekday (60): 15 cinema, 27 theatre, 18 concert. Weekend (80): 33 cinema, 22 theatre, 25 concert. Find {m:X^2} for a test of association, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The column totals are needed for every expected frequency.</li><li>Keep the expected frequencies to at least 2 decimal places, and add the six contributions.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That divides each squared gap by {m:O}. Divide by {m:E}.</li>
+      </ul>
+      <div class="solution"><p>The column totals are 48, 49, 43. The expected frequencies are 20.57, 21, 18.43 (weekday) and 27.43, 28, 24.57 (weekend). The contributions add up to {m:X^2=5.6581}, which is 5.66.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of association on a 2 by 3 table gives {m:X^2=3.9}. What is the decision at the 10% level?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}: with 2 degrees of freedom the 10% critical value is 4.605</li>
+        <li data-why="3.9 is less than the 10% critical value, 4.605, so the result is not significant.">Reject {m:H_0}: 3.9 is bigger than the critical value</li>
+        <li data-why="A 2 by 3 table has (2 &minus; 1)(3 &minus; 1) = 2 degrees of freedom, not 6.">Use 6 degrees of freedom: the critical value is 10.64</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:nu} first.</li><li>A 10% test uses the column {m:p=0.1}.</li></ol>
+      <div class="solution"><p>{m:nu=2}, and the 10% critical value is 4.605. 3.9 is less, so do not reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A 5 by 3 table has two of its rows combined. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>How many rows are left?</li><li>Use (rows minus 1) times (columns minus 1).</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That counts the rows before combining. There are 4 rows after.</li>
+      </ul>
+      <div class="solution"><p>The table becomes 4 by 3, so {m:nu=(4-1)(3-1)=6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Use the table of the chi-squared distribution in lesson 3 for critical values.</p>
+    <h3>Question 1 (8 marks)</h3>
+    <p>200 adults are asked where they mainly get their news. The results, by age group, are below.</p>
+    <div class="data-region" role="region" aria-label="Main source of news for 200 adults" tabindex="0">
+    <table class="data-table">
+      <caption>Main source of news for 200 adults</caption>
+      <thead><tr><th scope="col">Age</th><th scope="col">Online</th><th scope="col">TV</th><th scope="col">Newspaper</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">16 to 29</th><td>28</td><td>17</td><td>15</td><td>60</td></tr>
+        <tr><th scope="row">30 to 59</th><td>20</td><td>24</td><td>26</td><td>70</td></tr>
+        <tr><th scope="row">60 and over</th><td>12</td><td>29</td><td>29</td><td>70</td></tr>
+        <tr><th scope="row">Total</th><td>60</td><td>70</td><td>70</td><td>200</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that the expected frequency for 16 to 29 and online, if there is no association, is 18. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the row total and the column total.</li><li>Divide by the grand total.</li></ol>
+      <div class="solution">
+        <p>The row total is 60 and the column total is 60, so {m:E=frac(60*60, 200)=18}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(60*60, 200)}</li><li><b>A1</b> for 18, shown</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="13.7" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the value of the chi-squared statistic for a test of association. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find all nine expected frequencies.</li><li>Add the nine contributions {m:frac((O-E)^2, E)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15.2">That divides each squared gap by {m:O}. Divide by {m:E}.</li>
+      </ul>
+      <div class="solution">
+        <p>The expected frequencies are 18, 21, 21 (16 to 29) and 21, 24.5, 24.5 in each of the other two rows. The contributions are 5.556, 0.762, 1.714, 0.048, 0.010, 0.092, 3.857, 0.827, 0.827, so {m:X^2=13.692}, which is 13.7.</p>
+        <ul class="markscheme"><li><b>M1</b> for the expected frequencies</li><li><b>M1</b> for adding {m:frac((O-E)^2, E)} over all nine cells</li><li><b>A1</b> for 13.7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Test, at the 5% level, whether there is an association between age group and main source of news. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses in context.</li><li>Find {m:nu} and the critical value, then compare.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: there is no association between age group and main source of news; {m:H_1}: there is an association. {m:nu=(3-1)(3-1)=4}, and the 5% critical value is 9.488. 13.7 is bigger, so reject {m:H_0}: there is evidence at the 5% level to suggest that there is an association between age group and main source of news.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, in context</li><li><b>M1</b> for {m:nu=4} and the critical value 9.488</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>145 people are asked how many times they visited a library last month, and whether they belong to a reading club.</p>
+    <div class="data-region" role="region" aria-label="Library visits last month for 145 people" tabindex="0">
+    <table class="data-table">
+      <caption>Library visits last month for 145 people</caption>
+      <thead><tr><th scope="col">Reading club</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3 or more</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Member</th><td>24</td><td>30</td><td>18</td><td>8</td><td>80</td></tr>
+        <tr><th scope="row">Not a member</th><td>36</td><td>20</td><td>7</td><td>2</td><td>65</td></tr>
+        <tr><th scope="row">Total</th><td>60</td><td>50</td><td>25</td><td>10</td><td>145</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Explain why the last two columns should be combined before a test of association. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check the smallest expected frequency.</li><li>What is the rule for expected frequencies?</li></ol>
+      <div class="solution">
+        <p>For not a member and 3 or more, {m:E=frac(65*10, 145)=4.48}, which is below 5, so that column must be combined with its neighbour.</p>
+        <ul class="markscheme"><li><b>B1</b> for an expected frequency below 5 (4.48), so combining is needed</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="11.2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Combine the last two columns, and find the value of the chi-squared statistic. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Add the observed frequencies in the two columns.</li><li>Find the expected frequencies of the new 2 by 3 table, then {m:X^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.4">That works from the table before combining. Combine the columns first.</li>
+        <li data-if="12.9">That divides each squared gap by {m:O}. Divide by {m:E}.</li>
+      </ul>
+      <div class="solution">
+        <p>The new column &ldquo;2 or more&rdquo; has observed frequencies 26 and 9, total 35. The expected frequencies are 33.10, 27.59, 19.31 (member) and 26.90, 22.41, 15.69 (not a member). The contributions add up to {m:X^2=11.2255}, which is 11.2.</p>
+        <ul class="markscheme"><li><b>M1</b> for combining to 26 and 9</li><li><b>M1</b> for the expected frequencies of the combined table</li><li><b>A1</b> for 11.2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Test, at the 5% level, whether visits are associated with belonging to a reading club. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Count {m:nu} after combining.</li><li>Compare with the 5% critical value, and conclude in context.</li></ol>
+      <div class="solution">
+        <p>{m:nu=(2-1)(3-1)=2}, and the 5% critical value is 5.991. 11.2 is bigger, so reject {m:H_0}: there is evidence at the 5% level to suggest that the number of visits is associated with belonging to a reading club.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:nu=2} and the critical value 5.991</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks) [AQA, OCR A]</h3>
+    <p>110 students are sorted by whether they practised with past papers (60 did, 50 did not) and whether they got grade 7 or above. Of those who practised, 38 got grade 7 or above; of those who did not, 17 did.</p>
+    <div class="q" data-answers="8.25" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the value of the chi-squared statistic with Yates&rsquo; correction. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Make the 2 by 2 table and find the expected frequencies.</li><li>Take 0.5 off every {m:abs(O-E)} before squaring.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.39">That leaves out Yates&rsquo; correction.</li>
+      </ul>
+      <div class="solution">
+        <p>55 got grade 7 or above and 55 did not, so the expected frequencies are 30, 30 (practised) and 25, 25 (did not). Every {m:abs(O-E)=8}, so {m:X^2=2*frac(7.5^2, 30)+2*frac(7.5^2, 25)=8.25}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the expected frequencies 30 and 25</li><li><b>M1</b> for using {m:(abs(O-E)-0.5)^2}</li><li><b>A1</b> for 8.25</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Test, at the 1% level, whether getting grade 7 or above is associated with practising with past papers. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>How many degrees of freedom does a 2 by 2 table have?</li><li>Read the column {m:p=0.01}.</li></ol>
+      <div class="solution">
+        <p>{m:nu=1}, and the 1% critical value is 6.635. 8.25 is bigger, so reject {m:H_0}: there is evidence at the 1% level to suggest that getting grade 7 or above is associated with practising with past papers.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:nu=1} and the critical value 6.635</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (5 marks)</h3>
+    <p>200 people are asked whether they own a dog and where they live.</p>
+    <div class="data-region" role="region" aria-label="Dog owners by where 200 people live" tabindex="0">
+    <table class="data-table">
+      <caption>Dog owners by where 200 people live</caption>
+      <thead><tr><th scope="col">Dog</th><th scope="col">City</th><th scope="col">Town</th><th scope="col">Village</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Owns a dog</th><td>11</td><td>38</td><td>31</td><td>80</td></tr>
+        <tr><th scope="row">No dog</th><td>39</td><td>52</td><td>29</td><td>120</td></tr>
+        <tr><th scope="row">Total</th><td>50</td><td>90</td><td>60</td><td>200</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-answers="0.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] A person is chosen at random. If owning a dog and where a person lives are independent, find the probability that the person owns a dog and lives in a city, as an exact decimal. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the probability of each event from the totals.</li><li>Independent events: multiply.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.055">That is 11 out of 200, from the observed table. The question asks what independence predicts.</li>
+        <li data-if="0.65">That adds the two probabilities. For independent events, multiply.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P("dog")=frac(80, 200)=0.4} and {m:P("city")=frac(50, 200)=0.25}, so the probability is {m:0.4*0.25=0.1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(80, 200)*frac(50, 200)}</li><li><b>A1</b> for 0.1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.05" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Hence find the contribution to the chi-squared statistic from the cell for owns a dog and city, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The expected frequency is 200 times the probability from part (a).</li><li>Then {m:frac((O-E)^2, E)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.36">That divides by {m:O}, 11. Divide by the expected frequency.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E=200*0.1=20}, so the contribution is {m:frac((11-20)^2, 20)=4.05}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 4.05</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The whole table gives {m:X^2=10.3}, and the next biggest contribution is 2.70, from no dog and city. At the 5% level the test rejects {m:H_0}. Describe the association. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which column holds the biggest contributions?</li><li>Compare {m:O} with {m:E} in those cells.</li></ol>
+      <div class="solution">
+        <p>The city column gives most of {m:X^2}. Fewer dog owners live in the city than no association predicts (11 against 20), and more people without a dog live there (39 against 30).</p>
+        <ul class="markscheme"><li><b>B1</b> for naming the city cells as the main source</li><li><b>B1</b> for fewer dog owners (and more without a dog) in the city than expected</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why row total times column total over grand total.</b> No association means independence, so the probability of a row and a column is the product of their probabilities. Times the grand total, that is the expected count.</li>
+      <li><b>Why square, and why divide by {m:E}.</b> Squaring stops the gaps cancelling. Dividing by {m:E} judges each gap against the size of what was expected: a gap of 8 means more when 16 were expected than when 54 were.</li>
+      <li><b>Why (rows minus 1) times (columns minus 1).</b> With the totals fixed, the last cell of each row and the whole last row are forced. The number of free cells is the number of degrees of freedom.</li>
+      <li><b>Why expected frequencies of at least 5.</b> The {m:chi^2} distribution is an approximation to the true distribution of {m:X^2}. With a small {m:E}, one contribution can be large by chance, and the approximation fails.</li>
+      <li><b>Why only the upper tail.</b> {m:X^2} measures how far the data are from no association. Only a large distance is evidence against {m:H_0}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using (rows times columns), or that minus 1, for the degrees of freedom.</li>
+      <li>Putting percentages in the table instead of counts.</li>
+      <li>Working out {m:E} as the grand total divided by the number of cells.</li>
+      <li>Dividing by {m:O} instead of {m:E}, or forgetting to square.</li>
+      <li>Halving the level as if the test were two-tailed.</li>
+      <li>Combining after working out {m:X^2}, or not counting {m:nu} again after combining.</li>
+      <li>Rounding the expected frequencies to whole numbers: keep at least 2 decimal places.</li>
+      <li>Writing &ldquo;accept {m:H_0}&rdquo;, or claiming that one thing causes the other.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Categorical data analysis modules in statistics degrees start from tests like this one and go on to models for bigger tables. Medical statistics often uses them to compare a treatment with its outcome. Psychology, sociology and market research courses use them on survey tables, such as age group against opinion, and genetics courses use them to look for traits that are inherited together.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="chi-squared-contingency">
+      <li><label><input type="checkbox"> work out an expected frequency from the row, column and grand totals</label></li>
+      <li><label><input type="checkbox"> work out {m:X^2} from the observed and expected frequencies</label></li>
+      <li><label><input type="checkbox"> count the degrees of freedom and read a critical value from the table</label></li>
+      <li><label><input type="checkbox"> carry out a test for association and write the conclusion in context</label></li>
+      <li><label><input type="checkbox"> combine rows or columns when an expected frequency is below 5</label></li>
+      <li><label><input type="checkbox"> use Yates&rsquo; correction for a 2 by 2 table (AQA, OCR A)</label></li>
+      <li><label><input type="checkbox"> say which cells drive an association</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
