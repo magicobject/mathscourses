@@ -28,10 +28,14 @@ const horizontalPush = (label, length, extra = {}) => ({ label, angle: HORIZONTA
 const acceleration = (direction, label = 'a') => ({ label, angle: direction, frame: 'slope', kind: 'acceleration' });
 const velocity = (direction, label) => ({ label, angle: direction, frame: 'slope', kind: 'velocity' });
 /** The two parts of a weight drawn with length `weightLength`: along the slope and into it, dashed, to the same scale. */
-const partsOfWeight = (angle, weightLength, weightText = 'W') => [
-  alongSlope(`${weightText} sin ${angle}\u00b0`, DOWN_SLOPE, drawn(weightLength * sinOf(angle)), { kind: 'motion' }),
-  alongSlope(`${weightText} cos ${angle}\u00b0`, INTO_SLOPE, drawn(weightLength * cosOf(angle)), { kind: 'motion' }),
-];
+// A number for the weight (49) is a force in newtons, so its parts carry the unit too; a letter (W) does not.
+const partsOfWeight = (angle, weightLength, weightText = 'W') => {
+  const unit = /^\d/.test(weightText) ? ' N' : '';
+  return [
+    alongSlope(`${weightText} sin ${angle}\u00b0${unit}`, DOWN_SLOPE, drawn(weightLength * sinOf(angle)), { kind: 'motion' }),
+    alongSlope(`${weightText} cos ${angle}\u00b0${unit}`, INTO_SLOPE, drawn(weightLength * cosOf(angle)), { kind: 'motion' }),
+  ];
+};
 const unknown = { unknown: true };
 
 const slope = (name, angle, forces, title, desc, extra = {}) => inclinedPlane({ id: `inclined-planes-${name}`, angle, forces, title, desc, ...extra });
@@ -40,7 +44,7 @@ export const FIGURES = {
   // ---- lesson 1: the weight along and across a slope ----
   'inclined-planes-weight-parts': () => slope('weight-parts', 30, [weight(1.2, '49 N'), reaction(drawn(1.2 * cosOf(30))), ...partsOfWeight(30, 1.2, '49')],
     'A block on a smooth slope at 30 degrees, with its weight split into two parts',
-    'A slope at 30 degrees with a block on it. A solid arrow labelled 49 N points straight down and a solid arrow labelled R points away from the slope at a right angle to it. Two dashed arrows show the parts of the weight: one labelled 49 sin 30 degrees points down the slope, and one labelled 49 cos 30 degrees points into the slope, as long as R.'),
+    'A slope at 30 degrees with a block on it. A solid arrow labelled 49 N points straight down and a solid arrow labelled R points away from the slope at a right angle to it. Two dashed arrows show the parts of the weight: one labelled 49 sin 30 degrees newtons points down the slope, and one labelled 49 cos 30 degrees newtons points into the slope, as long as R.'),
   'inclined-planes-angle-theta': () => forceDiagram({
     id: 'inclined-planes-angle-theta',
     body: 'particle',

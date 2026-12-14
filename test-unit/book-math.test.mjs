@@ -185,3 +185,16 @@ test('bar(x) is a mean: x with a macron accent over it, read "x bar"', () => {
   assert.match(toMathML('frac(sum x, n)=bar(x)'), /<mover accent="true"><mrow><mi>x<\/mi><\/mrow><mo>\u00af<\/mo><\/mover>/);
   assert.throws(() => toMathML('bar(x, y)'), /bar\(\.\.\.\) needs 1 part/);
 });
+
+// axe's empty-table-header rule does not count MathML as text, so a header cell holding only maths needs a text copy.
+test('a table header cell holding only maths gets a screen-reader text copy and hides the maths from assistive tech', () => {
+  const html = expandMath('<tr><th scope="col">{m:30deg}</th><th scope="row">{m:sin(theta)}</th><th>Angle {m:x}</th><td>{m:1}</td></tr>');
+  const cells = html.match(/<t[hd][^>]*>[\s\S]*?<\/t[hd]>/g);
+  assert.match(cells[0], /^<th scope="col"><span class="sr-only">30°<\/span><math aria-hidden="true" alttext="30°">/);
+  assert.match(cells[1], /^<th scope="row"><span class="sr-only">sin\(theta\)<\/span><math aria-hidden="true"/);
+  assert.doesNotMatch(cells[2], /sr-only|aria-hidden/, 'a header with words is left alone');
+  assert.doesNotMatch(cells[3], /sr-only|aria-hidden/, 'data cells are left alone');
+  const mixed = expandMath('<th>{m:x} words</th><th>{m:y}</th>');
+  assert.equal((mixed.match(/sr-only/g) ?? []).length, 1, 'never spans two cells');
+  assert.match(mixed, /^<th><math alttext="x">/);
+});
