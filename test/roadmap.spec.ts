@@ -2,6 +2,8 @@
 // "On this page" box. Each pilot page is checked against its own numbered headings, light and dark, and at 320px.
 import { test, expect } from './support/fixtures';
 import AxeBuilder from '@axe-core/playwright';
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
 const PILOTS = ['/courses/a-level-statistics/sampling.html', '/courses/gcse/fractions.html', '/courses/a-level/trig-compound.html'];
 
@@ -146,3 +148,28 @@ test('sampling: the Skip to the lesson link stays outside any fold on a phone', 
   await expect(page.getByRole('link', { name: 'Skip to the lesson' })).toBeVisible();
   await expect(page.locator('details.reference-fold > summary')).toHaveText(['Which exam boards need this?', 'Calculator']);
 });
+
+// KS2 Year 4 (owner, 14 Dec 2026): every Year 4 mission opens with "Your mission plan". One page load per mission, at
+// 320px: the plan links every numbered section in order, there is no "On this page" box, and axe finds nothing in it.
+const YEAR_4_MISSIONS_DIR = join(__dirname, '..', 'src/book/ks2/missions');
+const year4MissionIds = readdirSync(YEAR_4_MISSIONS_DIR).filter((id) => id.startsWith('y4-') && existsSync(join(YEAR_4_MISSIONS_DIR, id, 'page.html')));
+test('KS2 Year 4: there are missions to check', () => {
+  expect(year4MissionIds.length).toBeGreaterThan(0);
+});
+for (const id of year4MissionIds) {
+  test(`KS2 ${id}: "Your mission plan" links every numbered section, replaces On this page, and passes axe at 320px`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(`/courses/ks2/${id}.html`);
+    await expect(page.locator('.roadmap h2')).toHaveText('Your mission plan');
+    const numbered = await page.locator('main section h2').evaluateAll((hs) =>
+      hs.filter((h) => /^\d+\.\s/.test(h.textContent!.trim())).map((h) => `#${h.id}`));
+    const links = await page.locator('.roadmap ol a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(links.length).toBeGreaterThanOrEqual(2);
+    expect(links).toEqual(numbered);
+    await expect(page.locator('details.toc')).toHaveCount(0);
+    const results = await new AxeBuilder({ page }).include('.roadmap').analyze();
+    expect(results.violations).toEqual([]);
+    const overflow = await page.locator('.roadmap').evaluate((n) => n.scrollWidth - n.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
