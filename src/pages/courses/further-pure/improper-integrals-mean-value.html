@@ -489,7 +489,7 @@
       <ul class="options">
         <li data-correct>It is {m:int(0, 1) x^(-1/4) dx}</li>
         <li data-why="The area from s to one is two over the square root of s, minus two, which grows without limit as s comes down to zero. The power is more than one, so the function climbs too fast near zero.">It is {m:int(0, 1) x^(-3/2) dx}</li>
-        <li data-why="The area from s to two is the natural log of two minus the natural log of s, which grows without limit as s comes down to zero. This one only just fails.">It is {m:int(0, 2) frac(1, x) dx}</li>
+        <li data-why="The area from s to two is the natural log of two minus the natural log of s, which grows without limit as s comes down to zero. This one fails, but only barely.">It is {m:int(0, 2) frac(1, x) dx}</li>
       </ul>
       <ol class="ladder"><li>Integrate from {m:s} to the upper limit for each.</li><li>Does the result settle as {m:s} comes down to 0?</li></ol>
       <div class="solution"><p>{m:int(s, 1) x^(-1/4) dx=[frac(4, 3) x^(3/4)]_s^1=frac(4, 3)-frac(4, 3) s^(3/4)}, which tends to {m:frac(4, 3)}. The others give {m:frac(2, sqrt(s))-2} and {m:ln 2-ln s}, and both grow without limit.</p></div>
@@ -1320,7 +1320,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why use a limit.</b> An integral is a total of thin slices, and with infinitely many slices you cannot just add them. A limit asks what the total of the first {m:t} units tends to. If it tends to a number, that number is the only sensible value to give the whole thing.</li>
+      <li><b>Why use a limit.</b> An integral is a total of thin slices, and with infinitely many slices you cannot add them one by one. A limit asks what the total of the first {m:t} units tends to. If it tends to a number, that number is the only sensible value to give the whole thing.</li>
       <li><b>Why {m:frac(1, x^2)} converges but {m:frac(1, x)} does not.</b> Between {m:x=10} and {m:x=100}, the area under {m:frac(1, x)} is {m:ln 10=2.3}, and between {m:x=100} and {m:x=1000} it is the same again, and so on, forever. For {m:frac(1, x^2)} the same intervals give 0.09, then 0.009, then 0.0009: each is a tenth of the last, and the total is finite.</li>
       <li><b>Why the power rule flips at 0.</b> At infinity a bigger power of {m:x} in the denominator helps, because it makes the curve fall faster. Near 0 a bigger power in the denominator hurts, because it makes the curve climb faster. The border between the two is {m:n=1}, which is {m:frac(1, x)}, and it diverges at both.</li>
       <li><b>Why an exponential beats a power.</b> Each time {m:t} goes up by 1, {m:e^(-t)} is multiplied by about 0.37, but {m:t^k} is multiplied by only {m:(1+frac(1, t))^k}, which is close to 1 for large {m:t}. The exponential loses a fixed fraction every step, and the power cannot keep up.</li>
