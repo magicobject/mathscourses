@@ -360,13 +360,13 @@ test('line and circle: every key is a crossing of the circle and the line in the
   }
 });
 
-test('line and circle: the x-values of x^2 + y^2 = 29 and y = 7 - x, and the substituted quadratic of y = x - 1', () => {
-  const xs = questionWith(simultaneousQuestions, 'y = 7 - x meet at two points. Find both values of x');
-  assert.match(xs.text, /x\u00b2 \+ y\u00b2 = 29/);
-  const points = circleMeetsLine(29, parseLine('y = 7 - x'));
-  assert.deepEqual(points.map((point) => point.x), [2, 5]);
-  for (const typedAnswer of ['2 or 5', '5 and 2', '2,5']) assert.ok(matches(typedAnswer, xs.keys, xs.mode, xs.text), typedAnswer);
-  for (const wrong of ['-2 or -5', '2', '5', '2 or 4', '3 or 4']) assert.equal(matches(wrong, xs.keys, xs.mode, xs.text), false, wrong);
+test('line and circle: the x-values of x^2 + y^2 = 41 and y = 9 - x, and the substituted quadratic of y = x - 1', () => {
+  const xs = questionWith(simultaneousQuestions, 'y = 9 - x meet at two points. Find both values of x');
+  assert.match(xs.text, /x\u00b2 \+ y\u00b2 = 41/);
+  const points = circleMeetsLine(41, parseLine('y = 9 - x'));
+  assert.deepEqual(points.map((point) => point.x), [4, 5]);
+  for (const typedAnswer of ['4 or 5', '5 and 4', '4,5']) assert.ok(matches(typedAnswer, xs.keys, xs.mode, xs.text), typedAnswer);
+  for (const wrong of ['-4 or -5', '4', '5', '2 or 5', '3 or 4']) assert.equal(matches(wrong, xs.keys, xs.mode, xs.text), false, wrong);
   assertKeysAndSlips(xs);
 
   // x^2 + (x - 1)^2 = 25  ->  2x^2 + bx + c = 0 with b = -2 (from -2x) and c = 1 - 25.
