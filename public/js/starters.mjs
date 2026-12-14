@@ -18,6 +18,12 @@ export function dayOfYear(date) {
 /** Starters 1 to 365 follow the calendar; any after that are extras, reached by number, the list, Random or Next. */
 export const CALENDAR_DAYS = 365;
 
+/** Today's starter for a class: today's number, or the next calendar starter (1 to 365) that suits the class. Never an extra. @param {Date} date @param {string} levelCodes @param {string} chosen */
+export function todaysNumberFor(date, levelCodes, chosen) {
+  const calendarCodes = levelCodes.slice(0, CALENDAR_DAYS);
+  return nearestSuiting(calendarCodes, todaysNumber(date, calendarCodes.length), 0, chosen);
+}
+
 /** Today's starter number: the day of the year, wrapping round if there are fewer starters than days. */
 export function todaysNumber(date, count) {
   return ((dayOfYear(date) - 1) % Math.min(count, CALENDAR_DAYS)) + 1;
@@ -25,12 +31,14 @@ export function todaysNumber(date, count) {
 
 /** The classes a teacher can pick, youngest first. A starter suits a class if its own level is that stage or younger. */
 const CLASS_ORDER = /** @type {const} */ (['ks3', 'gcse', 'alevel']);
+/** The classes the picker offers (no A-level starters yet). */
+const PICKABLE_CLASSES = /** @type {const} */ (['ks3', 'gcse']);
 const LEVEL_CODES = /** @type {const} */ ({ k: 'ks3', g: 'gcse', a: 'alevel' });
 const CLASS_KEY = 'mc-starters-class';
 
 /** A stored or chosen class, or '' (any class) for anything else. @param {unknown} value */
 export function parseClass(value) {
-  return CLASS_ORDER.includes(/** @type {never} */ (value)) ? /** @type {string} */ (value) : '';
+  return PICKABLE_CLASSES.includes(/** @type {never} */ (value)) ? /** @type {string} */ (value) : '';
 }
 
 /** Whether a starter of this level suits the class ('' suits everything). @param {string} level @param {string} chosen */
@@ -100,7 +108,7 @@ function setUp() {
 
   // Today's starter, Previous and Next keep to starters that suit the chosen class.
   const pointLinks = () => {
-    const todayNumber = nearestSuiting(levelCodes, todaysNumber(new Date(), count), 0, chosenClass);
+    const todayNumber = todaysNumberFor(new Date(), levelCodes, chosenClass);
     for (const link of document.querySelectorAll('a.st-today')) link.setAttribute('href', `${todayNumber}.html`);
     if (current) {
       document.querySelector('a[rel="prev"]')?.setAttribute('href', `${nearestSuiting(levelCodes, current, -1, chosenClass)}.html`);

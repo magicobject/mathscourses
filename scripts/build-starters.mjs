@@ -16,7 +16,8 @@ const shell = loadShell(root);
 const starters = await loadStarters();
 const count = starters.length;
 /** Each starter's level as one letter, in number order (k: KS3, g: GCSE, a: A level), so the page script can keep to a class. */
-const levelCodes = starters.map((starter) => ({ ks3: 'k', gcse: 'g', alevel: 'a' })[starter.level]).join('');
+const levelCodes = starters.map((starter) => ({ ks3: 'k', gcse: 'g', alevel: 'a' })[starter.level] ?? '').join('');
+if (levelCodes.length !== count) throw new Error('build-starters: every starter needs a level of ks3, gcse or alevel');
 const outDir = join(root, 'public/starters');
 mkdirSync(outDir, { recursive: true });
 

@@ -111,13 +111,15 @@ test('the chosen class is remembered on this device and Next, Previous and the l
   expect(levels).toHaveLength(COUNT);
   await page.getByLabel('My class').selectOption('ks3');
   for (const level of await page.locator('.st-card:visible').evaluateAll((cards) => cards.map((c) => (c as HTMLElement).dataset.level))) expect(level).toBe('ks3');
-  const gcseNumber = levels.indexOf('g') + 1;
-  expect(gcseNumber).toBeGreaterThan(1);
-  await page.goto(`/starters/${gcseNumber - 1}.html`);
+  // A KS3 starter followed directly by a GCSE one: Next must jump over the GCSE run to the next KS3 starter.
+  const before = levels.search(/kg/) + 1;
+  expect(before).toBeGreaterThan(0);
+  const gcseNumber = before + 1;
+  let expectedNext = gcseNumber;
+  while (levels[expectedNext - 1] !== 'k') expectedNext = (expectedNext % levels.length) + 1;
+  await page.goto(`/starters/${before}.html`);
   await expect(page.getByLabel('My class')).toHaveValue('ks3');
-  const next = Number((await page.getByRole('link', { name: /Next/ }).getAttribute('href'))?.replace('.html', ''));
-  expect(levels[next - 1]).toBe('k');
-  expect(next).toBeGreaterThan(gcseNumber - 1);
+  await expect(page.getByRole('link', { name: /Next/ })).toHaveAttribute('href', `${expectedNext}.html`);
   await page.getByLabel('My class').selectOption('');
   await expect(page.getByRole('link', { name: /Next/ })).toHaveAttribute('href', `${gcseNumber}.html`);
 });

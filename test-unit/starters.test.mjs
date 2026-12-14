@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { loadStarters, checkStarter } from '../src/starters/load.mjs';
 import { MATHS_TOPICS, THEMES } from '../src/starters/taxonomy.mjs';
-import { dayOfYear, todaysNumber, parseStarterNumber, CALENDAR_DAYS, parseClass, suitsClass, nearestSuiting } from '../public/js/starters.mjs';
+import { dayOfYear, todaysNumber, parseStarterNumber, CALENDAR_DAYS, parseClass, suitsClass, nearestSuiting, todaysNumberFor } from '../public/js/starters.mjs';
 
 const starters = await loadStarters();
 
@@ -88,7 +88,7 @@ test('extra starters after 365 never become today\'s starter, so dated starters 
 test('the class picker: a starter suits its own stage and older classes; anything unknown means any class', () => {
   assert.equal(parseClass('ks3'), 'ks3');
   assert.equal(parseClass('gcse'), 'gcse');
-  for (const bad of [null, '', 'ks2', 'KS3', '<x>', 42]) assert.equal(parseClass(bad), '');
+  for (const bad of [null, '', 'ks2', 'KS3', '<x>', 42, 'alevel']) assert.equal(parseClass(bad), '');
   assert.equal(suitsClass('ks3', ''), true);
   assert.equal(suitsClass('ks3', 'gcse'), true);
   assert.equal(suitsClass('gcse', 'ks3'), false);
@@ -105,4 +105,12 @@ test('Previous, Next, Random and Today skip to the nearest starter that suits th
   assert.equal(nearestSuiting(levels, 2, 0, 'gcse'), 2);
   assert.equal(nearestSuiting(levels, 4, 1, ''), 5);
   assert.equal(nearestSuiting('ggg', 2, 1, 'ks3'), 2);
+});
+
+test('with a class chosen, today\'s starter stays within the 365 calendar starters, wrapping to the start of the year', () => {
+  const levels = 'k' + 'g'.repeat(364) + 'kkk';
+  assert.equal(todaysNumberFor(new Date(2026, 11, 31), levels, 'ks3'), 1);
+  assert.equal(todaysNumberFor(new Date(2026, 0, 1), levels, 'ks3'), 1);
+  assert.equal(todaysNumberFor(new Date(2026, 11, 31), levels, 'gcse'), 365);
+  assert.equal(todaysNumberFor(new Date(2026, 5, 1), levels, ''), 152);
 });
