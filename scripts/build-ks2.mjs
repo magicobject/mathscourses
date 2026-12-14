@@ -110,7 +110,7 @@ function putTablesInScrollBoxes(html, missionId) {
 
 // Years whose every mission page has the roadmap. The owner's rollout (14 Dec 2026) adds one year at a time; when all
 // four are here, every KS2 mission has one, and a new mission must too.
-const ROADMAP_YEARS = [3];
+const ROADMAP_YEARS = [3, 6];
 
 function renderMission(m) {
   let html = readFileSync(m.pageFile, 'utf8').trimEnd();
