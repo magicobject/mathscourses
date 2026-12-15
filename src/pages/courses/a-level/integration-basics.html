@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Integration as reverse differentiation</span></nav>
+    {roadmap}
     {prereqs}
     {words}
     <div class="key"><p>This page assumes you can differentiate a power of x, and that you can write roots and reciprocals as powers. The warm-up checks both. It does not use definite integrals or area: they come in the next topic.</p></div>
@@ -24,7 +25,7 @@
   <div class="wrap narrow">
     <h2>Warm-up: what do you already know?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
-    <p><a href="#s-1-going-backwards-what-was-differentiate">Skip to the lesson</a></p>
+    <p><a href="#s-1-reversing-differentiation">Skip to the lesson</a></p>
     <div class="q" data-answers="4x^3" data-mode="exact">
       <p class="qtext">Differentiate {m:y=x^4}. Type {m:frac(dy, dx)} like 5x^2.</p>
       <ol class="ladder"><li>Differentiating a function gives its derivative, written {m:frac(dy, dx)} and read "dy by dx".</li><li>Bring the power down in front, as a multiplier.</li><li>Then take 1 off the power.</li></ol>
@@ -62,7 +63,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>1. Going backwards: what was differentiated?</h2>
+    <h2>1. Reversing differentiation</h2>
     <p>To {term:differentiate} a function is to find its {term:derivative}. The derivative gives the gradient of the curve at every value of x.</p>
     <p>Now go the other way. You are given the derivative, and you want the function it came from. To {term:integrate} is to do exactly that. Integrating reverses differentiating.</p>
     <figure class="figure-lg">{fig:integration-basics-curve-and-gradient}<figcaption>The curve {m:y=x^2} is on top. Its derivative, {m:frac(dy, dx)=2x}, is below. Look at x = 2: the curve has gradient 4, and the lower graph is 4 high.</figcaption></figure>
@@ -96,7 +97,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: going backwards</h2>
+    <h2>Check your knowledge: reversing differentiation</h2>
     <div class="q" data-answers="3x" data-mode="exact">
       <p class="qtext">The graph shows {m:frac(dy, dx)} for a straight line {m:y=F(x)} that passes through the origin. Write down {m:F(x)}. Type your answer like 4x.</p>
       <figure class="qfig-lg">{fig:integration-basics-q-flat-gradient}</figure>
@@ -216,7 +217,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. The integral sign, and the rule for powers of x</h2>
+    <h2>3. The integral sign and the power rule</h2>
     <p>Integrating has its own notation. {m:int() 2x dx} is read "the integral of 2x with respect to x". The sign {m:int()} is a stretched letter S. The integrals on this page have no numbers on the sign. Numbers there are called limits. This is a new meaning of the word: it is not the limit as h tends to 0 from differentiation. Limits come in the next topic.</p>
     <p>The function between the sign and the dx is the {term:integrand}. The dx says which letter is the variable: this is what {term:with-respect-to|with respect to x} means. Always write the dx.</p>
     {md:int() 2x dx=x^2+c}
@@ -267,7 +268,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the rule for powers</h2>
+    <h2>Check your knowledge: the integral sign and the power rule</h2>
     <div class="q" data-type="mc">
       <p class="qtext">How do you read {m:int() x^3 dx}?</p>
       <ul class="options">
@@ -317,7 +318,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Numbers, multiples and sums</h2>
+    <h2>4. Constants, multiples and sums of powers</h2>
     <p>Three facts let you integrate longer expressions.</p>
     <ol class="steps">
       <li><b>A number in front stays in front.</b> {m:int() 6x^2 dx}: integrate {m:x^2} to get {m:frac(x^3, 3)}, then multiply by 6. The answer is {m:2x^3+c}. This is because differentiating keeps a number in front.</li>
@@ -356,7 +357,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: numbers, multiples and sums</h2>
+    <h2>Check your knowledge: constants, multiples and sums of powers</h2>
     <div class="q" data-answers="2x^3+c;c+2x^3" data-mode="exact">
       <p class="qtext">Find {m:int() 6x^2 dx}. Use the letter c for the constant. Type your answer like 3x^2+c.</p>
       <ol class="ladder"><li>The 6 in front stays in front. Integrate the power of x.</li><li>{m:x^2} integrates to {m:frac(x^3, 3)}. Multiply by 6.</li><li>Write {m:+c} at the end.</li></ol>
@@ -392,7 +393,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. Tidy first: brackets, fractions and roots</h2>
+    <h2>5. Rewriting brackets, fractions and roots first</h2>
     <p>The rule needs each term to be a number times a power of x. Many expressions are not in that form yet. Rewrite them first.</p>
     <div class="key">
       <p><b>Key idea:</b> the rule needs each term to be a number times a power of x. Before you integrate, expand brackets, split fractions and write roots as powers. Then integrate term by term and add c. Do not integrate the factors of a product one at a time. Check by differentiating your answer.</p>
@@ -473,7 +474,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: tidy first</h2>
+    <h2>Check your knowledge: rewriting brackets, fractions and roots first</h2>
     <div class="q" data-answers="x^3/3+x^2+x+c;(1/3)x^3+x^2+x+c;(x+1)^3/3+c;(1/3)(x+1)^3+c" data-mode="exact">
       <p class="qtext">Find {m:int() (x+1)^2 dx}. Expand first. Use the letter c for the constant. Type your answer like x^3/3+x+c.</p>
       <ol class="ladder"><li>You cannot integrate until the brackets are gone. Expand {m:(x+1)^2}.</li><li>{m:(x+1)(x+1)} has four pieces. Join the like terms.</li><li>Integrate each term, then write {m:+c}.</li></ol>
@@ -521,7 +522,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>6. Check an integral by differentiating</h2>
+    <h2>6. Checking an integral by differentiating</h2>
     <p>Integrating undoes differentiating. So you can check any integral: differentiate your answer. You should get back the function you integrated.</p>
     <figure class="figure-lg">{fig:integration-basics-check}<figcaption>Integrate, then differentiate the answer. If you get back what you started with, the answer is right.</figcaption></figure>
     <div class="key">
@@ -552,7 +553,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: checking</h2>
+    <h2>Check your knowledge: checking an integral by differentiating</h2>
     <div class="q" data-answers="8x^3+2x;2x+8x^3" data-mode="exact">
       <p class="qtext">A student writes {m:int() (8x^3+2x) dx=2x^4+x^2+c}. Differentiate the student's answer. Type the result like 4x^3+1.</p>
       <ol class="ladder"><li>You are checking, so differentiate the answer, not the integrand.</li><li>{m:2x^4} gives {m:8x^3}. {m:x^2} gives {m:2x}.</li><li>The c gives 0.</li></ol>
@@ -586,7 +587,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>7. Finding the curve through a point</h2>
+    <h2>7. Curves from a gradient and a point</h2>
     <p>Sometimes you know the derivative of a function and one point on its graph. The point picks out one curve from the family.</p>
     <figure class="figure-lg">{fig:integration-basics-through-point}<figcaption>The derivative is {m:frac(dy, dx)=2x}. Only the solid curve passes through (1, 5).</figcaption></figure>
     <p>Remember that the derivative of {m:f(x)} is also written {m:f'(x)}, read "f dash of x". You are given {m:f'(x)} and a point, and you find {m:f(x)}.</p>
@@ -626,7 +627,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: finding the curve</h2>
+    <h2>Check your knowledge: curves from a gradient and a point</h2>
     <div class="q" data-answers="x^2-4x+1;1-4x+x^2;-4x+x^2+1" data-mode="exact">
       <p class="qtext">The graph shows {m:frac(dy, dx)} for a curve. The curve passes through (0, 1). Find the equation of the curve. Type your answer like x^3-2x+5.</p>
       <figure class="qfig-lg">{fig:integration-basics-q-gradient-line}</figure>
@@ -669,7 +670,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>8. When the inside is linear <span class="chip chip-year2">Extra</span></h2>
+    <h2>8. Powers of a linear bracket <span class="chip chip-year2">Extra</span></h2>
     <p>This is an extra method. In the syllabus plan it belongs to Year 2, where it is called the reverse chain rule, and some courses introduce it earlier. Check your specification. If your course does not need it, skip to "Flip it".</p>
     <p>A linear expression has the form {m:ax+b}, where a and b are numbers, such as {m:2x+1}. To integrate a power of {m:(ax+b)}, treat the bracket like x. Then also divide by a, the number in front of x. The expression in the bracket is called the inside.</p>
     <div class="key">
@@ -709,7 +710,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: linear inside <span class="chip chip-year2">Extra</span></h2>
+    <h2>Check your knowledge: powers of a linear bracket <span class="chip chip-year2">Extra</span></h2>
     <div class="q" data-answers="(x+4)^4/4+c;(1/4)(x+4)^4+c;((x+4)^4)/4+c" data-mode="exact">
       <p class="qtext">Find {m:int() (x+4)^3 dx}. Use the letter c for the constant. Type your answer like (x+1)^3/3+c.</p>
       <ol class="ladder"><li>The inside is {m:x+4}, so {m:a=1}.</li><li>Treat the bracket like x. Add 1 to the power and divide by the new power.</li><li>Dividing by {m:a=1} changes nothing. Write {m:+c}.</li></ol>

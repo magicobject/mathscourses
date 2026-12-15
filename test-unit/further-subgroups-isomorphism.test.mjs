@@ -689,7 +689,7 @@ test('every numbered lesson has a Key idea, a worked example and a "Now you fini
     assert.match(chunk, /class="worked faded"/, `${heading}: faded example`);
   }
   const headings = [...SOURCE.matchAll(/<h2>([^<]*)<\/h2>/g)].map((found) => found[1]);
-  for (const title of ['subgroups and the subgroup test', 'subgroups made from one element', 'cosets and Lagrange&rsquo;s theorem', 'what Lagrange&rsquo;s theorem tells you', 'isomorphisms', 'groups with infinitely many elements', 'telling groups apart']) assert.ok(headings.includes(`Check your knowledge: ${title}`), title);
+  for (const title of ['subgroups and the subgroup test', 'subgroups made from one element', 'cosets and Lagrange&rsquo;s theorem', 'what Lagrange&rsquo;s theorem tells you', 'isomorphisms and what they keep', 'isomorphisms between infinite groups', 'telling groups apart']) assert.ok(headings.includes(`Check your knowledge: ${title}`), title);
 });
 
 test('the page covers what the syllabus lists for this topic', () => {

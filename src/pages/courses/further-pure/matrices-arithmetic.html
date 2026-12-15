@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Matrices</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/vectors-2d.html">Vectors in two dimensions</a> and <a href="../a-level/simultaneous.html">Simultaneous equations</a>. You need to add column vectors and multiply them by a number, and to solve two linear equations together. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-what-a-matrix-is">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -39,7 +40,7 @@
       <ol class="ladder"><li>A number in front of a vector multiplies both of its numbers.</li><li>The bottom number of <b>a</b> is {m:-1}.</li></ol>
       <ul class="wrong">
         <li data-if="6">That is the top number, {m:3*2}. The bottom number is {m:3*(-1)}.</li>
-        <li data-if="-1">The 3 multiplies both numbers, not just the top one.</li>
+        <li data-if="-1">The 3 multiplies both numbers, not only the top one.</li>
       </ul>
       <div class="solution"><p>3<b>a</b> = {m:col(3*2, 3*(-1))=col(6, -3)}. The bottom number is {m:-3}.</p></div>
     </div>
@@ -293,7 +294,7 @@
     <p>A negative scalar changes the sign of every entry, so {m:-A} means {m:(-1)A}. And {m:A-B} is the same as {m:A+(-1)B}. A scalar can be a fraction, such as {m:frac(1, 2)}, which halves every entry.</p>
     <p>Scalars follow the rules you know: {m:k(A+B)=kA+kB}, {m:(k+l)A=kA+lA} and {m:k(lA)=(kl)A}. Every answer on this page is a single matrix with every entry worked out, not a number in front of a matrix.</p>
     <div class="key">
-      <p><b>Key idea:</b> kA multiplies every entry of A by k. Do not multiply just the first entry or the first row.</p>
+      <p><b>Key idea:</b> kA multiplies every entry of A by k. Do not multiply only the first entry or the first row.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a whole number and a negative number</h3>
@@ -488,7 +489,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>5. The order matters</h2>
+    <h2>5. AB and BA are usually different</h2>
     <p>For numbers, {m:3*5=5*3}. For matrices, {m:AB} and {m:BA} are usually <i>different</i>. We say that matrix multiplication is not <b>commutative</b>. There are three ways it can go wrong:</p>
     <ul class="tick">
       <li>{m:AB} is defined but {m:BA} is not. For example, A is {m:2*3} and B is {m:3*3}.</li>
@@ -496,7 +497,7 @@
       <li>Both have the same order but different entries. This happens even for two {m:2*2} matrices.</li>
     </ul>
     <p>Sometimes {m:AB=BA}, for example when one of them is the identity matrix (section 6). But you must never assume it.</p>
-    <p>Some rules do hold. Multiplication is <b>associative</b>: {m:(AB)C=A(BC)}. You can group the matrices either way, as long as you keep them in the same order, so we simply write {m:ABC}. Multiplication also <b>distributes</b> over addition, but the order must be kept: {m:A(B+C)=AB+AC} and {m:(A+B)C=AC+BC}. A scalar can go anywhere: {m:(kA)B=k(AB)=A(kB)}.</p>
+    <p>Some rules do hold. Multiplication is <b>associative</b>: {m:(AB)C=A(BC)}. You can group the matrices either way, as long as you keep them in the same order, so we write {m:ABC}. Multiplication also <b>distributes</b> over addition, but the order must be kept: {m:A(B+C)=AB+AC} and {m:(A+B)C=AC+BC}. A scalar can go anywhere: {m:(kA)B=k(AB)=A(kB)}.</p>
     <div class="key">
       <p><b>Key idea:</b> in general {m:AB != BA}. But {m:(AB)C=A(BC)}, and {m:A(B+C)=AB+AC} with every matrix kept in the same order.</p>
     </div>
@@ -522,7 +523,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the order matters</h2>
+    <h2>Check your knowledge: AB and BA are usually different</h2>
     <div class="q" data-answers="2, 1 | 6, 5" data-mode="matrix" data-rows="2" data-cols="2">
       <p class="qtext">{m:A=mat(2, 1; 0, 1)} and {m:B=mat(1, 0; 3, 2)}. Work out {m:BA}.</p>
       <ol class="ladder"><li>Take B first: row 1 of B with column 1 of A.</li><li>Row 1 of B is {m:1, 0}. Column 1 of A is {m:2, 0}.</li></ol>
@@ -683,7 +684,7 @@
     <p>A square matrix can be multiplied by itself: {m:A^2=AA}, {m:A^3=AAA}, and so on. The matrix must be square. If A is {m:2*3}, the middle numbers of {m:2*3} times {m:2*3} are 3 and 2, so {m:AA} is not defined. If A is {m:3*3}, then {m:A^2} is {m:3*3} too, and the same holds for any square matrix.</p>
     <p>The usual rules of powers hold for positive whole numbers, because multiplication is associative: {m:A^r*A^s=A^(r+s)} and {m:(A^r)^s=A^(rs)}. To work out {m:A^3}, find {m:A^2} first, then multiply by A: {m:A^3=A^2*A}. That is the same as {m:A*A^2}.</p>
     <p>Do not use the rule from numbers that {m:(ab)^2=a^2b^2}. For matrices {m:(AB)^2=ABAB}, and you cannot swap the middle B and A, so {m:(AB)^2} is usually not {m:A^2B^2}.</p>
-    <p>A <b>diagonal matrix</b> has zeros everywhere except on the leading diagonal. Its powers are easy to find: for {m:D=mat(a, 0; 0, b)}, {m:D^n=mat(a^n, 0; 0, b^n)}. The worked example below multiplies one out to show why.</p>
+    <p>A <b>diagonal matrix</b> has zeros everywhere except on the leading diagonal. Its powers are quick to find: for {m:D=mat(a, 0; 0, b)}, {m:D^n=mat(a^n, 0; 0, b^n)}. The worked example below multiplies one out to show why.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:A^n} means A multiplied by itself n times, and only a square matrix has powers. Work out {m:A^2}, then {m:A^3=A^2*A}, and so on. {m:(AB)^2=ABAB}, not {m:A^2B^2}.</p>
     </div>
@@ -1208,7 +1209,7 @@
       <li>Writing {m:(AB)^2=A^2B^2}. It is {m:ABAB}.</li>
       <li>Concluding {m:A=O} or {m:B=O} from {m:AB=O}, or {m:B=C} from {m:AB=AC}.</li>
       <li>Squaring each entry to find {m:A^2}. {m:A^2} is the product {m:AA}.</li>
-      <li>Forgetting that a scalar multiplies every entry, not just the first.</li>
+      <li>Forgetting that a scalar multiplies every entry, not only the first.</li>
       <li>Forgetting the signs of negative entries in a product, especially {m:(-1)*(-4)=+4}.</li>
       <li>Typing a matrix with a number in front of the grid. Work out every entry.</li>
     </ul>

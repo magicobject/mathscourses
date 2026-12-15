@@ -197,7 +197,7 @@ const number = (within, fragments, truth, mode, slips = {}) => CHECKS.push({ wit
 const formulaInN = (within, fragments, truth, slips = {}) => CHECKS.push({ within, fragments: [].concat(fragments), truth, mode: 'exact', slips, kind: 'formula' });
 
 const WARM = 'Warm-up';
-const LESSON_ONE = 'Check your knowledge: powers of x times e';
+const LESSON_ONE = 'Check your knowledge: powers of x times';
 const LESSON_TWO = 'Check your knowledge: powers of sin x';
 const LESSON_THREE = 'Check your knowledge: powers of ln x';
 const LESSON_FOUR = 'Check your knowledge: powers of tan x';

@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Simple harmonic motion and damping</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="second-order-particular.html">Particular integrals</a>. You need to solve a second-order equation with constant coefficients by its auxiliary equation (two real roots, a repeated root or complex roots), find {m:A} and {m:B} from starting values, and find a particular integral for a cosine or sine on the right-hand side. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-simple-harmonic-motion">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -261,7 +262,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>2. Damping: reading the three cases from the roots</h2>
+    <h2>2. The three cases of damping</h2>
     <p>A real spring loses energy to friction or air resistance. A common model is a damping force that opposes the motion and is proportional to the speed: {m:c frac(dx, dt)}, with {m:c>0}. With Hooke&rsquo;s law for the spring, Newton&rsquo;s second law gives {m:M frac(d^2x, dt^2)=-k x-c frac(dx, dt)}, that is {m:M frac(d^2x, dt^2)+c frac(dx, dt)+k x=0}. In general, write {m:a frac(d^2x, dt^2)+b frac(dx, dt)+c x=0}, with {m:a}, {m:b} and {m:c} all positive. Take care with the letter {m:c}: in the spring model it is the damping constant, which is the middle coefficient {m:b} of the general form, and in the general form {m:c} is the constant term, which is the stiffness {m:k}. Each question says which equation it means. The letter {m:m} is kept for the auxiliary equation, and the mass is written {m:M}. You solve the equation by the auxiliary equation {m:a m^2+b m+c=0}, and the <em>discriminant</em> {m:b^2-4a c} decides what kind of motion you get.</p>
     <div class="key">
       <p><b>Key idea:</b> the three cases are the three kinds of root. <b>Light damping</b>: {m:b^2-4a c<0}, complex roots {m:-p plusminus q i}, and {m:x=e^(-p t)(A cos q t+B sin q t)}, an oscillation that dies away. <b>Critical damping</b>: {m:b^2-4a c=0}, a repeated root {m:-p}, and {m:x=(A+B t)e^(-p t)}, no oscillation, the fastest return to rest. <b>Heavy damping</b>: {m:b^2-4a c>0}, two different real roots, both negative, and {m:x=A e^(m_1 t)+B e^(m_2 t)}, no oscillation and a slower return. In every case {m:p=frac(b, 2a)} for the first two, and the motion dies away because every root has a negative real part.</p>
@@ -333,7 +334,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: damping and the roots</h2>
+    <h2>Check your knowledge: the three cases of damping</h2>
     <div class="q" data-answers="-36" data-mode="value">
       <p class="qtext">Find the discriminant {m:b^2-4a c} of {m:frac(d^2x, dt^2)+4 frac(dx, dt)+13x=0}. Type only the number.</p>
       <ol class="ladder"><li>{m:a=1}, {m:b=4} and {m:c=13}.</li><li>{m:b^2=16}.</li></ol>
@@ -423,8 +424,8 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Light damping: the decaying oscillation</h2>
-    <p>With light damping the roots are {m:-p plusminus q i}, and the motion is {m:x=e^(-p t)(A cos q t+B sin q t)}. The bracket oscillates just as in SHM, and the factor {m:e^(-p t)} squeezes it. Writing the bracket as one cosine, {m:A cos q t+B sin q t=R cos(q t-alpha)} with {m:R=sqrt(A^2+B^2)}, gives {m:x=R e^(-p t)cos(q t-alpha)}. The curves {m:x=plusminus R e^(-p t)} are the <b>envelope</b>: the motion stays between them and touches each in turn.</p>
+    <h2>3. Light damping</h2>
+    <p>With light damping the roots are {m:-p plusminus q i}, and the motion is {m:x=e^(-p t)(A cos q t+B sin q t)}. The bracket oscillates as in SHM, and the factor {m:e^(-p t)} squeezes it. Writing the bracket as one cosine, {m:A cos q t+B sin q t=R cos(q t-alpha)} with {m:R=sqrt(A^2+B^2)}, gives {m:x=R e^(-p t)cos(q t-alpha)}. The curves {m:x=plusminus R e^(-p t)} are the <b>envelope</b>: the motion stays between them and touches each in turn.</p>
     <div class="key">
       <p><b>Key idea:</b> for roots {m:-p plusminus q i}, the equation is {m:frac(d^2x, dt^2)+2p frac(dx, dt)+(p^2+q^2)x=0}. The starting values give {m:x(0)=A} and {m:frac(dx, dt)=-p A+q B} at {m:t=0}. The motion is not exactly periodic, but it repeats its shape: the <b>pseudo-period</b> is {m:T=frac(2 pi, q)}, the time between successive maxima, and {m:x(t+T)=e^(-p T)x(t)}. So <b>successive maxima</b> are a constant fraction {m:e^(-p T)} of the one before, and the motion crosses the axis every {m:frac(T, 2)}. The oscillation is slower than the undamped motion with the same {m:a} and {m:c}, because {m:q} is smaller than the undamped {m:omega}.</p>
     </div>
@@ -591,7 +592,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Critical and heavy damping: no oscillation</h2>
+    <h2>4. Critical and heavy damping</h2>
     <p>When the damping is critical or heavy the motion does not oscillate. It can pass through the equilibrium position {m:x=0} at most <em>once</em>, and then it creeps back. Engineers choose critical damping when they want a system to settle as fast as possible without swinging: a door closer, a car&rsquo;s shock absorber and the needle of a meter are all designed to be close to critical.</p>
     <div class="key">
       <p><b>Key idea:</b> critical damping gives {m:x=(A+B t)e^(-p t)}. It crosses {m:x=0} only if {m:A+B t=0} for some {m:t>0}, that is when {m:A} and {m:B} have opposite signs, at {m:t=-frac(A, B)}. Heavy damping gives {m:x=A e^(m_1 t)+B e^(m_2 t)}, with {m:m_1>m_2} and both negative. It crosses {m:x=0} when {m:e^((m_1-m_2)t)=-frac(B, A)}, which has at most one solution. For large {m:t} the term with the root nearer to zero, {m:A e^(m_1 t)}, dominates (if {m:A} is not 0), so the motion dies away like {m:e^(m_1 t)}. For the same {m:a} and {m:c}, critical damping returns to rest the fastest without oscillating, and heavier damping is slower.</p>
@@ -763,7 +764,7 @@
   <div class="wrap narrow">
     <h2>5. Forced oscillations</h2>
     <p>Now push the system. A motor shakes the support of a spring, or wind pushes on a bridge, or an alternating voltage drives a circuit. A driving force {m:F cos Omega t} adds a term on the right-hand side: {m:frac(d^2x, dt^2)+b frac(dx, dt)+c x=F cos Omega t}. This is exactly the equation of the last topic, so the general solution is the complementary function plus a particular integral. What is new is how to read the two parts.</p>
-    <p>The complementary function is the damped motion you have just studied. If {m:b>0} it dies away, so it is called the <b>transient</b>. The particular integral does not die away. It oscillates at the <em>driving</em> frequency, with a constant amplitude, and it is what you see after a while: the <b>steady state</b>. Different starting values change only the transient.</p>
+    <p>The complementary function is the damped motion from the lesson above. If {m:b>0} it dies away, so it is called the <b>transient</b>. The particular integral does not die away. It oscillates at the <em>driving</em> frequency, with a constant amplitude, and it is what you see after a while: the <b>steady state</b>. Different starting values change only the transient.</p>
     <div class="key">
       <p><b>Key idea:</b> for {m:frac(d^2x, dt^2)+b frac(dx, dt)+c x=F cos Omega t} with {m:b>0}, try the particular integral {m:x=P cos Omega t+Q sin Omega t} (both terms, even for a cosine on the right). Compare the cosine and sine terms, as in the last topic. The motion is {m:x=x_c+x_p}, where {m:x_c} (the transient) tends to 0, and {m:x_p} is the steady state, with amplitude {m:sqrt(P^2+Q^2)=frac(F, sqrt((c-Omega^2)^2+b^2 Omega^2))}. With light damping the amplitude can be largest when {m:Omega^2} is near {m:c} (slightly below it). A sine on the right is solved the same way. With <b>no damping</b>, if {m:Omega} is the natural frequency ({m:Omega^2=c}), the trial is already in the complementary function. Multiply the trial by {m:t}, so {m:x=t x_p} with {m:x_p} the trial above: the amplitude grows without limit. This is <b>resonance</b>, and a real system fails or the model stops being valid.</p>
     </div>
@@ -908,7 +909,7 @@
       <ul class="options">
         <li data-correct>The particular integral, because the complementary function contains {m:e^(-t)} and tends to zero</li>
         <li data-why="The complementary function has a factor e to the minus t, which shrinks to nearly zero after a few seconds. It is the transient, so it is not what is left in the long run.">The complementary function, because it contains the arbitrary constants</li>
-        <li data-why="The two do not share the long run equally. One part decays and the other does not, so after a while the whole motion is, to a good approximation, just the part that does not decay.">Both parts equally, because both are solutions of the equation</li>
+        <li data-why="The two do not share the long run equally. One part decays and the other does not, so after a while the whole motion is, to a good approximation, only the part that does not decay.">Both parts equally, because both are solutions of the equation</li>
       </ul>
       <ol class="ladder"><li>Which part has a decaying factor?</li><li>What is it for large {m:t}?</li></ol>
       <div class="solution"><p>The roots of the auxiliary equation have real part {m:-1}, so the complementary function decays. The steady state {m:3cos 2t+4sin 2t} remains.</p></div>

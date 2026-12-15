@@ -23,13 +23,23 @@ test('leaves a page without {roadmap} alone, and refuses one with too few sectio
   assert.throws(() => renderRoadmap('{roadmap}<h2 id="x">1. A</h2>', 'demo'), /at least two numbered sections/);
 });
 
-test('lists the practice and review sections after the lessons as a list, but not the warm-up or the check sets', () => {
+test('lists the practice and review sections after the lessons on one line, but not the warm-up or the check sets', () => {
   const html = renderRoadmap(`${page}<h2 id="s-exam">Exam style</h2>`, 'demo');
-  assert.match(html, /<div class="roadmap-also"><p><b>Also on this page:<\/b><\/p><ul><li><a href="#s-exam">Exam style<\/a><\/li><\/ul><\/div>/);
+  assert.match(html, /<p class="roadmap-also"><b>Also on this page:<\/b> <a href="#s-exam">Exam style<\/a><\/p>/);
 });
 
 test('takes an aim from the page facts (by lesson number) where the page has none, and the page\'s own aim wins', () => {
   const html = renderRoadmap(page, 'demo', { 1: 'From the page.', 2: 'From the facts.' });
   assert.match(html, /Adding fractions<\/a><span class="roadmap-aim">Same-sized parts first\.<\/span>/);
   assert.match(html, /Multiplying fractions<\/a><span class="roadmap-aim">From the facts\.<\/span>/);
+});
+
+test('the heading can be changed (KS2: "Your mission plan"), and defaults to "The plan for this page"', () => {
+  assert.match(renderRoadmap(page, 'demo'), /<h2 id="roadmap-title">The plan for this page<\/h2>/);
+  assert.match(renderRoadmap(page, 'demo', {}, { title: 'Your mission plan' }), /<h2 id="roadmap-title">Your mission plan<\/h2>/);
+});
+
+test('KS3\'s "Check: ..." sets stay off the Also line, like "Check your knowledge"', () => {
+  const html = renderRoadmap(`${page}<h2 id="s-check-adding">Check: adding fractions</h2><h2 id="s-flip">Flip it</h2>`, 'demo');
+  assert.match(html, /<p class="roadmap-also"><b>Also on this page:<\/b> <a href="#s-flip">Flip it<\/a><\/p>/);
 });

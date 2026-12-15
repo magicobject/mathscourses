@@ -1150,6 +1150,7 @@ function foldOnPhone(box, summaryText, foldClass, keep = null) {
 }
 
 function foldWordsOnPhone(main) {
+  if (main.matches('.ks2, .ks3')) return; // KS2 and KS3 fold their own (initFolds in ks-ui.mjs)
   const strip = main.querySelector('.roadmap') && main.querySelector('.words-strip');
   if (!strip) return;
   foldOnPhone(strip, `Show the ${strip.querySelectorAll('dt').length} words`, 'words-fold', strip.querySelector(':scope > h2'));
@@ -1159,6 +1160,7 @@ function foldWordsOnPhone(main) {
 // "Calculator.", "Formula sheet.") fold under that title. Not the first note in a box that holds an in-page link
 // ("Before you start" with its Skip link), and not the Further Maths "learn this early" box.
 function foldReferenceNotesOnPhone(main) {
+  if (main.matches('.ks2, .ks3')) return; // KS2 and KS3 fold their own (initFolds in ks-ui.mjs)
   const roadmap = main.querySelector('.roadmap');
   const warm = main.querySelector('.warmup-sec');
   if (!roadmap || !warm) return;
@@ -1693,13 +1695,16 @@ function keyPageTools() {
 }
 
 // A display equation wider than the screen scrolls sideways. A scrollable box must be reachable by keyboard,
-// so only the ones that really overflow become focusable (the rest are not extra Tab stops).
+// so only the ones that really overflow become focusable (the rest are not extra Tab stops). Each one is a region,
+// and two regions with the same name are a landmark-unique fault, so each is numbered in page order.
 function enhanceEquations() {
+  let wideEquationNumber = 0;
   for (const eq of document.querySelectorAll('.eq')) {
     if (eq.scrollWidth > eq.clientWidth + 1) {
+      wideEquationNumber += 1;
       eq.setAttribute('tabindex', '0');
       eq.setAttribute('role', 'region');
-      eq.setAttribute('aria-label', 'Equation (scroll sideways if it does not fit)');
+      eq.setAttribute('aria-label', `Equation ${wideEquationNumber} (scroll sideways if it does not fit)`);
     }
   }
 }

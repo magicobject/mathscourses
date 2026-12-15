@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Taylor series and limits</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="maclaurin.html">Maclaurin series</a>. You need the Maclaurin series of {m:e^x}, {m:sin x}, {m:cos x}, {m:ln(1+x)} and {m:tan x}, and the rule that the coefficient of {m:x^r} is {m:frac(f^((r))(0), r!)}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-taylor-series-about-a-point">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -281,7 +282,7 @@
       <p>So the estimate is about {m:0.0027} too low. A calculator gives {m:ln 1.2=0.18232"..."}. The true error is {m:0.0023}, which is close to the first omitted term, as expected.</p>
     </div>
     <div class="worked">
-      <h3>Worked example: a power just off a whole number</h3>
+      <h3>Worked example: a power close to a whole number</h3>
       <p>Use the series of {m:f(x)=x^10} about {m:x=1}, up to the term in {m:(x-1)^2}, to estimate {m:1.02^10}.</p>
       <ol class="steps">
         <li>{m:f(1)=1}, {m:f'(1)=10} and {m:f''(1)=90}, so the coefficient of {m:(x-1)^2} is {m:frac(90, 2)=45}.</li>
@@ -346,7 +347,7 @@
       <p class="qtext">Use {m:cos x=-(x-frac(pi, 2))+frac((x-frac(pi, 2))^3, 6)}, the series about {m:frac(pi, 2)}, to estimate {m:cos 1.6}. Give your answer to 3 decimal places. Use {m:pi=3.14159265}.</p>
       <ol class="ladder"><li>{m:h=1.6-frac(pi, 2)=1.6-1.570796=0.029204}.</li><li>The first term is {m:-h}, and the second is {m:frac(h^3, 6)}, which is tiny.</li></ol>
       <ul class="wrong">
-        <li data-if="0.029">The sign is lost. The series starts with {m:-h}, so the estimate is {m:-0.029204+0.000004=-0.0292}, which is negative, not {m:0.029}. A cosine just past {m:frac(pi, 2)} is negative.</li>
+        <li data-if="0.029">The sign is lost. The series starts with {m:-h}, so the estimate is {m:-0.029204+0.000004=-0.0292}, which is negative, not {m:0.029}. A cosine a little past {m:frac(pi, 2)} is negative.</li>
       </ul>
       <div class="solution"><p>{m:-0.029204+frac(0.029204^3, 6)=-0.029204+0.000004=-0.0292}, which is {m:-0.029} to 3 decimal places.</p></div>
     </div>
@@ -363,8 +364,8 @@
       <p class="qtext">You want to estimate {m:sqrt(26)} with a Taylor series of {m:sqrt(x)} up to the term in {m:(x-a)^2}. Which choice of {m:a} gives the best estimate?</p>
       <ul class="options">
         <li data-correct>Take {m:a=25}, as 25 is nearest 26</li>
-        <li data-why="The square root of 16 is easy, but 16 is far from 26, so h is 10 and the powers of h do not shrink. The series would be a poor copy of the function that far from the point.">Take {m:a=16}, as 16 is the smaller square</li>
-        <li data-why="The square root of 36 is easy, but 36 is far from 26, so h is minus 10 and the powers of h do not shrink. A point close to 26 gives a much better estimate than this.">Take {m:a=36}, as 36 is the larger square</li>
+        <li data-why="The square root of 16 is quick to find, but 16 is far from 26, so h is 10 and the powers of h do not shrink. The series would be a poor copy of the function that far from the point.">Take {m:a=16}, as 16 is the smaller square</li>
+        <li data-why="The square root of 36 is quick to find, but 36 is far from 26, so h is minus 10 and the powers of h do not shrink. A point close to 26 gives a much better estimate than this.">Take {m:a=36}, as 36 is the larger square</li>
       </ul>
       <ol class="ladder"><li>You need {m:sqrt(a)} to be a whole number, and {m:h=26-a} to be small.</li><li>Which of 16, 25 and 36 is nearest 26?</li></ol>
       <div class="solution"><p>With {m:a=25}, {m:h=1} and {m:sqrt(26)} is about {m:5+frac(1, 10)-frac(1, 1000)=5.099}. With {m:a=16} or {m:a=36}, {m:h} is 10 and the estimate is poor.</p></div>
@@ -384,7 +385,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Finding limits with series</h2>
+    <h2>3. Limits from series</h2>
     <p>The limit of {m:frac(f(x), g(x))} as {m:x} tends to {m:a} is the value the fraction gets close to as {m:x} gets close to {m:a}. If {m:f(a)} and {m:g(a)} are both 0, putting {m:x=a} in gives {m:frac(0, 0)}, which has no value. This is an <b>indeterminate form</b>. The fraction may tend to 1, to 100, to 0, or not settle at all. The answer depends on <em>how fast</em> the numerator and the denominator shrink, and a series shows that, because it writes each as a power of {m:x} plus smaller things.</p>
     <div class="key">
       <p><b>Key idea:</b> to find {m:lim(x -> 0) frac(f(x), g(x))} when both tend to 0: (1) write the Maclaurin series of the numerator and of the denominator, far enough that the first non-zero term of each appears; (2) cancel the lowest power of {m:x}; (3) put {m:x=0} in what is left, because every remaining power of {m:x} tends to 0. For a limit as {m:x} tends to {m:a}, write {m:h=x-a} and use the Taylor series about {m:a}.</p>
@@ -471,7 +472,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: finding limits with series</h2>
+    <h2>Check your knowledge: limits from series</h2>
     <div class="q" data-answers="1/2" data-mode="value">
       <p class="qtext">Find {m:lim(x -> 0) frac(1-cos x, x^2)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:1-cos x=frac(x^2, 2)-frac(x^4, 24)+"..."}.</li><li>Divide by {m:x^2}, then let {m:x} tend to 0.</li></ol>
@@ -546,7 +547,7 @@
     <div class="key">
       <p><b>Key idea (l&rsquo;H&ocirc;pital&rsquo;s rule):</b> if {m:f(x)} and {m:g(x)} both tend to 0 (or both tend to infinity) as {m:x} tends to {m:a}, then {m:lim(x -> a) frac(f(x), g(x))=lim(x -> a) frac(f'(x), g'(x))}, provided the right-hand limit exists. Differentiate the numerator and the denominator <em>separately</em>. Do not use the quotient rule. If the new fraction is still {m:frac(0, 0)} or {m:frac(infinity, infinity)}, use the rule again.</p>
     </div>
-    <p>Two cautions. First, check the form every time. If the numerator tends to a non-zero number, or the denominator does, the fraction is not indeterminate and the rule must not be used: the limit is just what you get by putting in {m:a}. Second, stop as soon as the form is no longer indeterminate. After that, the rule gives wrong answers.</p>
+    <p>Two cautions. First, check the form every time. If the numerator tends to a non-zero number, or the denominator does, the fraction is not indeterminate and the rule must not be used: the limit is what you get by putting in {m:a}. Second, stop as soon as the form is no longer indeterminate. After that, the rule gives wrong answers.</p>
     <div class="worked">
       <h3>Worked example: one use of the rule</h3>
       <p>Find {m:lim(x -> 0) frac(e^(2x)-1, sin 3x)}.</p>
@@ -591,7 +592,7 @@
       <p>Find {m:lim(x -> 0) frac(cos x, x+1)}.</p>
       <ol class="steps">
         <li>At {m:x=0}: the numerator is 1 and the denominator is 1. This is not {m:frac(0, 0)}.</li>
-        <li>So just put {m:x=0} in: {m:frac(1, 1)=1}.</li>
+        <li>So put {m:x=0} in: {m:frac(1, 1)=1}.</li>
       </ol>
       <p>{m:lim(x -> 0) frac(cos x, x+1)=1}. Using the rule here would give {m:frac(-sin x, 1)}, which tends to 0, and that is wrong.</p>
     </div>
@@ -697,7 +698,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. Powers, logarithms and exponentials</h2>
+    <h2>5. Limits with powers, logarithms and exponentials</h2>
     <p>Some limits are products, such as {m:x ln x} as {m:x} tends to 0 from above. One factor tends to 0 and the other to {m:-infinity}, and it is not obvious which wins. The answer is worth knowing, because it keeps coming back. A power of {m:x} beats a logarithm, and an exponential beats a power.</p>
     <div class="key">
       <p><b>Key idea:</b> for every {m:k>0}: {m:lim(x -> "0+") x^k ln x=0}, {m:lim(x -> infinity) x^k e^(-x)=0} and {m:lim(x -> infinity) frac(ln x, x^k)=0}. In words: {m:x^k} shrinks faster than {m:ln x} grows as {m:x} tends to 0 from above; {m:e^(-x)} shrinks faster than {m:x^k} grows; and {m:ln x} grows more slowly than any positive power of {m:x}.</p>
@@ -784,7 +785,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: powers, logarithms and exponentials</h2>
+    <h2>Check your knowledge: limits with powers, logarithms and exponentials</h2>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">Find {m:lim(x -> infinity) frac(5x^2+3 ln x, x^2+e^(-x))}. Type only the number.</p>
       <ol class="ladder"><li>Divide the numerator and the denominator by {m:x^2}.</li><li>{m:frac(ln x, x^2)} and {m:frac(e^(-x), x^2)} both tend to 0.</li></ol>

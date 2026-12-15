@@ -47,7 +47,23 @@ export const STARTERS = [
         "Add the numbers 1 to 20. Then find the total of every single, double and treble on the board (leave out the bull).",
         "Challenge: show that you cannot finish on 169.",
       ],
-      answer: "The biggest score for one dart is treble 20 = 60, and 3 &times; 60 = 180. For 170: treble 20 + treble 20 + bullseye = 60 + 60 + 50 = 170. A finish must end on a double or the bull, and the biggest of these is the bull (50), so the most is 60 + 60 + 50 = 170. Numbers 1 to 20 add to 210 (pair them: 10 pairs of 21). Every number can be scored once as a single, twice as a double and three times as a treble, so the total is 210 &times; (1 + 2 + 3) = 210 &times; 6 = 1260. Challenge: the last dart must be a double or bull, at most 50 (the next biggest double is 40, which would leave 129, more than two darts can score). Leaving 169 &minus; 50 = 119 for two darts: the best two darts are 60 + 60 = 120, and 119 would need 60 + 59 or 57 + 62, but 59 and 62 cannot be scored. So 169 cannot be finished.",
+      answer: "The biggest score for one dart is treble 20 = 60, and 3 &times; 60 = 180. For 170: treble 20 + treble 20 + bullseye = 60 + 60 + 50 = 170. A finish must end on a double or the bull, and the biggest of these is the bull (50), so the most is 60 + 60 + 50 = 170. Numbers 1 to 20 add to 210 (pair them: 10 pairs of 21). Every number can be scored once as a single, twice as a double and three times as a treble, so the total is 210 &times; (1 + 2 + 3) = 210 &times; 6 = 1260. Challenge: two darts score at most 60 + 60 = 120. If the last dart is a double of 40 or less, the first two must make 169 &minus; 40 = 129 or more: too many. So the last dart must be the bull, leaving 169 &minus; 50 = 119 for two darts. Since 119 is 1 less than 120, one dart would have to score 60 and the other 59, but no single dart scores 59 (it is not a single, double or treble of 1 to 20, or the bull). Any other split needs one dart above 60. So 169 cannot be finished.",
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 450',
+      title: 'The numbers round a dartboard',
+      desc: 'A dartboard: a circle cut into 20 equal slices, with the numbers round the edge in this order, going clockwise from the top: 20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5. A thin ring at the outer edge is labelled double. A thin ring about halfway in is labelled treble. The small circle in the centre is labelled bull 50.',
+      body: '<line x1="277.8" y1="211.2" x2="255" y2="67" stroke="currentColor" stroke-width="1.5"/><text x="280" y="50" text-anchor="middle" font-size="20">20</text><path d="M 305 67 A 160 160 0 0 1 352.6 82.4 L 286.4 212.5 A 14 14 0 0 0 282.2 211.2 Z" class="st-soft"/><line x1="282.2" y1="211.2" x2="305" y2="67" stroke="currentColor" stroke-width="1.5"/><text x="336.2" y="58.9" text-anchor="middle" font-size="20">1</text><line x1="286.4" y1="212.5" x2="352.6" y2="82.4" stroke="currentColor" stroke-width="1.5"/><text x="387" y="84.8" text-anchor="middle" font-size="20">18</text><path d="M 393.1 111.9 A 160 160 0 0 1 422.6 152.4 L 292.5 218.6 A 14 14 0 0 0 289.9 215.1 Z" class="st-soft"/><line x1="289.9" y1="215.1" x2="393.1" y2="111.9" stroke="currentColor" stroke-width="1.5"/><text x="427.2" y="125" text-anchor="middle" font-size="20">4</text><line x1="292.5" y1="218.6" x2="422.6" y2="152.4" stroke="currentColor" stroke-width="1.5"/><text x="453.1" y="175.8" text-anchor="middle" font-size="20">13</text><path d="M 438 200 A 160 160 0 0 1 438 250 L 293.8 227.2 A 14 14 0 0 0 293.8 222.8 Z" class="st-soft"/><line x1="293.8" y1="222.8" x2="438" y2="200" stroke="currentColor" stroke-width="1.5"/><text x="462" y="232" text-anchor="middle" font-size="20">6</text><line x1="293.8" y1="227.2" x2="438" y2="250" stroke="currentColor" stroke-width="1.5"/><text x="453.1" y="288.2" text-anchor="middle" font-size="20">10</text><path d="M 422.6 297.6 A 160 160 0 0 1 393.1 338.1 L 289.9 234.9 A 14 14 0 0 0 292.5 231.4 Z" class="st-soft"/><line x1="292.5" y1="231.4" x2="422.6" y2="297.6" stroke="currentColor" stroke-width="1.5"/><text x="427.2" y="339" text-anchor="middle" font-size="20">15</text><line x1="289.9" y1="234.9" x2="393.1" y2="338.1" stroke="currentColor" stroke-width="1.5"/><text x="387" y="379.2" text-anchor="middle" font-size="20">2</text><path d="M 352.6 367.6 A 160 160 0 0 1 305 383 L 282.2 238.8 A 14 14 0 0 0 286.4 237.5 Z" class="st-soft"/><line x1="286.4" y1="237.5" x2="352.6" y2="367.6" stroke="currentColor" stroke-width="1.5"/><text x="336.2" y="405.1" text-anchor="middle" font-size="20">17</text><line x1="282.2" y1="238.8" x2="305" y2="383" stroke="currentColor" stroke-width="1.5"/><text x="280" y="414" text-anchor="middle" font-size="20">3</text><path d="M 255 383 A 160 160 0 0 1 207.4 367.6 L 273.6 237.5 A 14 14 0 0 0 277.8 238.8 Z" class="st-soft"/><line x1="277.8" y1="238.8" x2="255" y2="383" stroke="currentColor" stroke-width="1.5"/><text x="223.8" y="405.1" text-anchor="middle" font-size="20">19</text><line x1="273.6" y1="237.5" x2="207.4" y2="367.6" stroke="currentColor" stroke-width="1.5"/><text x="173" y="379.2" text-anchor="middle" font-size="20">7</text><path d="M 166.9 338.1 A 160 160 0 0 1 137.4 297.6 L 267.5 231.4 A 14 14 0 0 0 270.1 234.9 Z" class="st-soft"/><line x1="270.1" y1="234.9" x2="166.9" y2="338.1" stroke="currentColor" stroke-width="1.5"/><text x="132.8" y="339" text-anchor="middle" font-size="20">16</text><line x1="267.5" y1="231.4" x2="137.4" y2="297.6" stroke="currentColor" stroke-width="1.5"/><text x="106.9" y="288.2" text-anchor="middle" font-size="20">8</text><path d="M 122 250 A 160 160 0 0 1 122 200 L 266.2 222.8 A 14 14 0 0 0 266.2 227.2 Z" class="st-soft"/><line x1="266.2" y1="227.2" x2="122" y2="250" stroke="currentColor" stroke-width="1.5"/><text x="98" y="232" text-anchor="middle" font-size="20">11</text><line x1="266.2" y1="222.8" x2="122" y2="200" stroke="currentColor" stroke-width="1.5"/><text x="106.9" y="175.8" text-anchor="middle" font-size="20">14</text><path d="M 137.4 152.4 A 160 160 0 0 1 166.9 111.9 L 270.1 215.1 A 14 14 0 0 0 267.5 218.6 Z" class="st-soft"/><line x1="267.5" y1="218.6" x2="137.4" y2="152.4" stroke="currentColor" stroke-width="1.5"/><text x="132.8" y="125" text-anchor="middle" font-size="20">9</text><line x1="270.1" y1="215.1" x2="166.9" y2="111.9" stroke="currentColor" stroke-width="1.5"/><text x="173" y="84.8" text-anchor="middle" font-size="20">12</text><path d="M 207.4 82.4 A 160 160 0 0 1 255 67 L 277.8 211.2 A 14 14 0 0 0 273.6 212.5 Z" class="st-soft"/><line x1="273.6" y1="212.5" x2="207.4" y2="82.4" stroke="currentColor" stroke-width="1.5"/><text x="223.8" y="58.9" text-anchor="middle" font-size="20">5</text><circle cx="280" cy="225" r="160" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="280" cy="225" r="150" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="100" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="90" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="7" class="st-accent-fill"/><line x1="389.6" y1="115.4" x2="470" y2="40" stroke="currentColor" stroke-width="1"/><text x="474" y="46" text-anchor="start" font-size="20">double</text><line x1="347.2" y1="292.2" x2="470" y2="410" stroke="currentColor" stroke-width="1"/><text x="474" y="416" text-anchor="start" font-size="20">treble</text><line x1="275" y1="230" x2="90" y2="410" stroke="currentColor" stroke-width="1"/><text x="86" y="416" text-anchor="end" font-size="20">bull 50</text>',
+      caption: 'The outer thin ring scores double and the inner thin ring scores treble.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 450',
+      title: 'The numbers round a dartboard',
+      desc: 'A dartboard: a circle cut into 20 equal slices, with the numbers round the edge in this order, going clockwise from the top: 20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5. A thin ring at the outer edge is labelled double. A thin ring about halfway in is labelled treble. The small circle in the centre is labelled bull 50.',
+      body: '<line x1="277.8" y1="211.2" x2="255" y2="67" stroke="currentColor" stroke-width="1.5"/><text x="280" y="50" text-anchor="middle" font-size="20">20</text><path d="M 305 67 A 160 160 0 0 1 352.6 82.4 L 286.4 212.5 A 14 14 0 0 0 282.2 211.2 Z" class="st-soft"/><line x1="282.2" y1="211.2" x2="305" y2="67" stroke="currentColor" stroke-width="1.5"/><text x="336.2" y="58.9" text-anchor="middle" font-size="20">1</text><line x1="286.4" y1="212.5" x2="352.6" y2="82.4" stroke="currentColor" stroke-width="1.5"/><text x="387" y="84.8" text-anchor="middle" font-size="20">18</text><path d="M 393.1 111.9 A 160 160 0 0 1 422.6 152.4 L 292.5 218.6 A 14 14 0 0 0 289.9 215.1 Z" class="st-soft"/><line x1="289.9" y1="215.1" x2="393.1" y2="111.9" stroke="currentColor" stroke-width="1.5"/><text x="427.2" y="125" text-anchor="middle" font-size="20">4</text><line x1="292.5" y1="218.6" x2="422.6" y2="152.4" stroke="currentColor" stroke-width="1.5"/><text x="453.1" y="175.8" text-anchor="middle" font-size="20">13</text><path d="M 438 200 A 160 160 0 0 1 438 250 L 293.8 227.2 A 14 14 0 0 0 293.8 222.8 Z" class="st-soft"/><line x1="293.8" y1="222.8" x2="438" y2="200" stroke="currentColor" stroke-width="1.5"/><text x="462" y="232" text-anchor="middle" font-size="20">6</text><line x1="293.8" y1="227.2" x2="438" y2="250" stroke="currentColor" stroke-width="1.5"/><text x="453.1" y="288.2" text-anchor="middle" font-size="20">10</text><path d="M 422.6 297.6 A 160 160 0 0 1 393.1 338.1 L 289.9 234.9 A 14 14 0 0 0 292.5 231.4 Z" class="st-soft"/><line x1="292.5" y1="231.4" x2="422.6" y2="297.6" stroke="currentColor" stroke-width="1.5"/><text x="427.2" y="339" text-anchor="middle" font-size="20">15</text><line x1="289.9" y1="234.9" x2="393.1" y2="338.1" stroke="currentColor" stroke-width="1.5"/><text x="387" y="379.2" text-anchor="middle" font-size="20">2</text><path d="M 352.6 367.6 A 160 160 0 0 1 305 383 L 282.2 238.8 A 14 14 0 0 0 286.4 237.5 Z" class="st-soft"/><line x1="286.4" y1="237.5" x2="352.6" y2="367.6" stroke="currentColor" stroke-width="1.5"/><text x="336.2" y="405.1" text-anchor="middle" font-size="20">17</text><line x1="282.2" y1="238.8" x2="305" y2="383" stroke="currentColor" stroke-width="1.5"/><text x="280" y="414" text-anchor="middle" font-size="20">3</text><path d="M 255 383 A 160 160 0 0 1 207.4 367.6 L 273.6 237.5 A 14 14 0 0 0 277.8 238.8 Z" class="st-soft"/><line x1="277.8" y1="238.8" x2="255" y2="383" stroke="currentColor" stroke-width="1.5"/><text x="223.8" y="405.1" text-anchor="middle" font-size="20">19</text><line x1="273.6" y1="237.5" x2="207.4" y2="367.6" stroke="currentColor" stroke-width="1.5"/><text x="173" y="379.2" text-anchor="middle" font-size="20">7</text><path d="M 166.9 338.1 A 160 160 0 0 1 137.4 297.6 L 267.5 231.4 A 14 14 0 0 0 270.1 234.9 Z" class="st-soft"/><line x1="270.1" y1="234.9" x2="166.9" y2="338.1" stroke="currentColor" stroke-width="1.5"/><text x="132.8" y="339" text-anchor="middle" font-size="20">16</text><line x1="267.5" y1="231.4" x2="137.4" y2="297.6" stroke="currentColor" stroke-width="1.5"/><text x="106.9" y="288.2" text-anchor="middle" font-size="20">8</text><path d="M 122 250 A 160 160 0 0 1 122 200 L 266.2 222.8 A 14 14 0 0 0 266.2 227.2 Z" class="st-soft"/><line x1="266.2" y1="227.2" x2="122" y2="250" stroke="currentColor" stroke-width="1.5"/><text x="98" y="232" text-anchor="middle" font-size="20">11</text><line x1="266.2" y1="222.8" x2="122" y2="200" stroke="currentColor" stroke-width="1.5"/><text x="106.9" y="175.8" text-anchor="middle" font-size="20">14</text><path d="M 137.4 152.4 A 160 160 0 0 1 166.9 111.9 L 270.1 215.1 A 14 14 0 0 0 267.5 218.6 Z" class="st-soft"/><line x1="267.5" y1="218.6" x2="137.4" y2="152.4" stroke="currentColor" stroke-width="1.5"/><text x="132.8" y="125" text-anchor="middle" font-size="20">9</text><line x1="270.1" y1="215.1" x2="166.9" y2="111.9" stroke="currentColor" stroke-width="1.5"/><text x="173" y="84.8" text-anchor="middle" font-size="20">12</text><path d="M 207.4 82.4 A 160 160 0 0 1 255 67 L 277.8 211.2 A 14 14 0 0 0 273.6 212.5 Z" class="st-soft"/><line x1="273.6" y1="212.5" x2="207.4" y2="82.4" stroke="currentColor" stroke-width="1.5"/><text x="223.8" y="58.9" text-anchor="middle" font-size="20">5</text><circle cx="280" cy="225" r="160" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="280" cy="225" r="150" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="100" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="90" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="7" class="st-accent-fill"/><line x1="389.6" y1="115.4" x2="470" y2="40" stroke="currentColor" stroke-width="1"/><text x="474" y="46" text-anchor="start" font-size="20">double</text><line x1="347.2" y1="292.2" x2="470" y2="410" stroke="currentColor" stroke-width="1"/><text x="474" y="416" text-anchor="start" font-size="20">treble</text><line x1="275" y1="230" x2="90" y2="410" stroke="currentColor" stroke-width="1"/><text x="86" y="416" text-anchor="end" font-size="20">bull 50</text>',
+      caption: 'The outer thin ring scores double and the inner thin ring scores treble.',
     },
     discuss: "If you were designing a board, how would you arrange the numbers? What makes an arrangement 'fair' to a good player and a poor one?",
     notes: "A practical version: ask pupils to work out the difference between neighbouring numbers on the board and find the arrangement with the biggest differences. The Gamlin story is widely repeated; darts histories do not pin it down.",
@@ -75,6 +91,16 @@ export const STARTERS = [
       ],
       answer: "Games: set 1: 6 + 4 = 10; set 2: 3 + 6 = 9; set 3: 6 + 7 = 13; set 4: 7 + 6 = 13; set 5: 70 + 68 = 138. Total 10 + 9 + 13 + 13 + 138 = 183 games. The time was 11 &times; 60 + 5 = 665 minutes, and 665 &divide; 183 &approx; 3.6 minutes per game. The fifth set: 8 &times; 60 + 11 = 491 minutes for 138 games, 491 &divide; 138 &approx; 3.6 minutes. To one decimal place both are 3.6; to two, the fifth set (about 3.56) is a touch quicker than the whole match (about 3.63), as service games went quickly.",
     },
+    figure: {
+      kind: 'photo',
+      src: 'isner-mahut-scoreboard.jpg',
+      width: 900,
+      height: 349,
+      alt: 'Part of a big scoreboard at Wimbledon, with spectators below it, showing the latest score from court 18: Nicolas Mahut and John Isner at two sets each, with Isner leading 51 games to 50 in the fifth set.',
+      caption: 'A Wimbledon scoreboard on the evening of 23 June 2010, with the fifth set still going.',
+      credit: 'Tim Schofield, via Wikimedia Commons (File:Isner-Mahut score board on court 16.jpg), cropped, licensed CC BY 2.0, creativecommons.org/licenses/by/2.0',
+      licence: 'CC BY',
+    },
     discuss: "Tennis has changed its rules to avoid very long matches. Should a sport ever end a match early just because it is taking too long?",
     notes: "Ask the class why games take about the same time wherever you are in the match. The time per game is a rate, like speed.",
     sources: [
@@ -95,7 +121,7 @@ export const STARTERS = [
       "How fast is that? To keep up a pace like this, you have to run a kilometre in a little under three minutes, over and over, for almost two hours.",
     ],
     task: {
-      prompt: "A marathon is 42.195 km. What is the average speed in km/h needed to finish in exactly 2 hours? And how long does each kilometre take, in minutes and seconds?",
+      prompt: "A marathon is 42.195 km. What is the average speed in km/h needed to finish in exactly 2 hours? And how long does each kilometre take, in minutes and seconds? (Speed = distance &divide; time. For time per km, share the 120 minutes between the kilometres, then change the decimal part of a minute into seconds by multiplying by 60.)",
       parts: [
         "How long would one 400 m lap of a running track take at that pace?",
         "Kipchoge's time was 1 hour 59 minutes 40 seconds. About how many seconds did each kilometre take?",
@@ -122,7 +148,7 @@ export const STARTERS = [
       "The number that matters for comparing races is the <em>average</em> speed over the whole distance.",
     ],
     task: {
-      prompt: "Work out Bolt's average speed in the 100 m in metres per second, and then in kilometres per hour. Do the same for the 200 m. Which race had the faster average?",
+      prompt: "Work out Bolt's average speed in the 100 m in metres per second (distance &divide; time), and then in kilometres per hour (multiply metres per second by 3.6). Do the same for the 200 m. Which race had the faster average?",
       parts: [
         "If he could hold his 100 m average speed for a marathon (42.195 km), how long would it take? Does that seem possible?",
       ],
@@ -181,7 +207,7 @@ export const STARTERS = [
       "Studies of thousands of professional penalties find that roughly three in four, or a few more, are scored.",
     ],
     task: {
-      prompt: "Suppose every penalty is scored with probability 3/4, independently. In a shoot-out each team takes five kicks. What is the probability that one team scores all five? Give your answer as a fraction and as a percentage.",
+      prompt: "Suppose every penalty is scored with probability 3/4, independently (one kick does not affect the next, so you multiply the probabilities). In a shoot-out each team takes five kicks. What is the probability that one team scores all five? Give your answer as a fraction and as a percentage.",
       parts: [
         "What is the probability that a team misses at least one of its five?",
         "What is the probability that <em>both</em> teams score all five (so the shoot-out is level and goes to sudden death)?",
@@ -239,6 +265,14 @@ export const STARTERS = [
       ],
       answer: "53 &divide; 11 &approx; 4.82 turns of the wheel per pedal turn, so the distance is 4.82 &times; 2.1 &approx; 10.1 m. At 90 turns a minute: 10.1 &times; 90 &approx; 911 m a minute; &times; 60 = about 54 600 m an hour, so about 54.6 km/h. On the hill: 39 &divide; 25 = 1.56; &times; 2.1 &approx; 3.28 m per pedal turn; &times; 90 &approx; 295 m a minute; &times; 60 &approx; 17 700 m an hour, about 17.7 km/h. The same pedalling speed gives about three times the road speed in the big gear.",
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 270',
+      title: 'The chainring, the chain and the sprocket',
+      desc: 'A bike&rsquo;s drive seen from the side. A large toothed wheel at the pedals, the chainring, has 53 teeth. A chain joins it to a small toothed wheel, the sprocket, with 11 teeth, at the centre of the back wheel. The back wheel is 2.1 m round.',
+      body: '<circle cx="150" cy="125" r="100" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="150" cy="125" r="14" fill="none" class="st-accent" stroke="currentColor" stroke-width="3"/><circle cx="400" cy="125" r="67" fill="none" class="st-accent" stroke="currentColor" stroke-width="3"/><line x1="150" y1="111" x2="400" y2="58" stroke="currentColor" stroke-width="2"/><line x1="150" y1="139" x2="400" y2="192" stroke="currentColor" stroke-width="2"/><line x1="400" y1="125" x2="452" y2="170" stroke="currentColor" stroke-width="4"/><rect x="444" y="166" width="30" height="8" fill="currentColor"/><line x1="150" y1="141" x2="150" y2="234" stroke="currentColor" stroke-width="1"/><text x="150" y="256" text-anchor="middle" font-size="20">sprocket: 11 teeth</text><text x="400" y="222" text-anchor="middle" font-size="20">chainring: 53 teeth</text><text x="482" y="160" text-anchor="start" font-size="20">pedal</text><text x="150" y="18" text-anchor="middle" font-size="20">back wheel: 2.1 m round</text>',
+      caption: 'Not to scale.',
+    },
     discuss: "Why would a rider on a flat road choose the biggest gear, but on a mountain choose the smallest? What is the cost of each choice?",
     notes: "Chainring and sprocket sizes vary between riders and between years; these are typical racing values. 2.1 m is the circumference of a normal road wheel with a narrow tyre.",
     sources: [
@@ -261,7 +295,7 @@ export const STARTERS = [
     task: {
       prompt: "Model a 50-lap race. A fresh set of tyres gives 90.0 s for the first lap, and every lap on the same set adds 0.1 s, so lap <em>n</em> of a set takes 90 + 0.1<em>n</em> seconds. A stop costs 22 s in all. Compare one stop (two sets of 25 laps) with two stops (sets of 17, 17 and 16 laps). Which is quicker, and by how much?",
       parts: [
-        "Use: 1 + 2 + &hellip; + <em>n</em> = <em>n</em>(<em>n</em> + 1) &divide; 2.",
+        "Hint: 1 + 2 + &hellip; + <em>n</em> = <em>n</em>(<em>n</em> + 1) &divide; 2, so the extra time on a set of <em>n</em> laps is 0.1 &times; <em>n</em>(<em>n</em> + 1) &divide; 2 seconds.",
         "Now suppose a stop costs only 20 s. Which is quicker?",
       ],
       answer: "Base time without tyre wear: 50 &times; 90 = 4500 s. One stop: wear = 0.1 &times; (1 + &hellip; + 25) twice = 0.1 &times; 325 &times; 2 = 65 s, plus one stop, 22 s: 4500 + 65 + 22 = 4587 s. Two stops: wear = 0.1 &times; (153 + 153 + 136) = 44.2 s (since 17 &times; 18 &divide; 2 = 153 and 16 &times; 17 &divide; 2 = 136), plus two stops, 44 s: 4500 + 44.2 + 44 = 4588.2 s. One stop is quicker by 1.2 s. If a stop costs 20 s: one stop 4585 s, two stops 4584.2 s, so two stops win by 0.8 s. A tiny change in one number flips the best plan, which is why teams run thousands of simulations.",
@@ -288,10 +322,21 @@ export const STARTERS = [
     task: {
       prompt: "You save &pound;100 at 5% interest a year. How much do you have after 10 years with simple interest, and with compound interest?",
       parts: [
+        "Hint: each year at 5% compound interest, multiply the amount by 1.05. After 10 years that is &pound;100 &times; 1.05<sup>10</sup>.",
         "The <em>rule of 72</em> says money doubles in about 72 &divide; (interest rate) years. Estimate the doubling time at 5%, and check it by finding the amount after 14 and 15 years.",
         "Extension: how much is the compound amount after 40 years?",
       ],
-      answer: "Simple: 5% of &pound;100 is &pound;5 a year, so after 10 years &pound;100 + 10 &times; &pound;5 = &pound;150. Compound: &pound;100 &times; 1.05<sup>10</sup> &approx; &pound;162.89. Rule of 72: 72 &divide; 5 = 14.4 years. Check: 1.05<sup>14</sup> &approx; 1.980, so &pound;197.99, just under double; 1.05<sup>15</sup> &approx; 2.079, so &pound;207.89, over double. So it doubles between years 14 and 15 (exactly about 14.2 years). After 40 years: 1.05<sup>40</sup> &approx; 7.04, so about &pound;704, compared with &pound;300 with simple interest.",
+      answer: "Simple: 5% of &pound;100 is &pound;5 a year, so after 10 years &pound;100 + 10 &times; &pound;5 = &pound;150. Compound: &pound;100 &times; 1.05<sup>10</sup> &approx; &pound;162.89. Rule of 72: 72 &divide; 5 = 14.4 years. Check: 1.05<sup>14</sup> &approx; 1.980, so &pound;197.99, just under double; 1.05<sup>15</sup> &approx; 2.079, so &pound;207.89, over double. So it doubles between years 14 and 15 (more exactly, after about 14.2 years). After 40 years: 1.05<sup>40</sup> &approx; 7.04, so about &pound;704, compared with &pound;300 with simple interest.",
+    },
+    figure: {
+      kind: 'photo',
+      src: 'jacob-bernoulli.jpg',
+      width: 900,
+      height: 1052,
+      alt: 'A painted portrait of Jacob Bernoulli, a man with long dark curly hair and a wide white ruff collar, resting one hand on a globe. His name is painted along the bottom.',
+      caption: 'Jacob Bernoulli, painted by Niklaus Bernoulli in 1687.',
+      credit: 'Niklaus Bernoulli, via Wikimedia Commons (File:Jakob Bernoulli.jpg), public domain',
+      licence: 'public domain',
     },
     discuss: "Compound interest helps savers but hurts people who borrow. Is it fair that the same maths works for both?",
     notes: "Use a calculator's power key (x<sup>y</sup> or ^). Saving rates change; 5% is an example, not a promise.",
@@ -394,10 +439,10 @@ export const STARTERS = [
     task: {
       prompt: "A mini lottery draws 2 balls from 5 balls numbered 1 to 5. List every possible pair (1,2 is the same as 2,1). How many are there? What is the chance of matching the draw?",
       parts: [
-        "How many different pairs are there from 10 balls? Use the pattern to work out the number of pairs from 59 balls.",
+        "How many different pairs are there from 10 balls? Hint: the first ball can be any of 10 and the second any of the other 9, but that counts every pair twice. Use the same idea for 59 balls.",
         "Playing Lotto once every week for 100 years is 5200 plays. Roughly what is the chance of ever winning the jackpot with those plays?",
       ],
-      answer: "From 5 balls the pairs are 12, 13, 14, 15, 23, 24, 25, 34, 35, 45: 10 pairs, so the chance is 1 in 10. For 10 balls: 10 &times; 9 &divide; 2 = 45 pairs (each pair counted twice if you do 10 &times; 9, so halve it). For 59: 59 &times; 58 &divide; 2 = 1711 pairs. For three balls from 59 it is 59 &times; 58 &times; 57 &divide; 6 = 32 509, and for six balls 59 &times; 58 &times; 57 &times; 56 &times; 55 &times; 54 &divide; 720 = 45 057 474. 100 years of weekly plays: 5200 &divide; 45 057 474 &approx; 1 in 8665, about 0.012%. Even after a lifetime of playing, you would almost certainly never win.",
+      answer: "From 5 balls the pairs are 12, 13, 14, 15, 23, 24, 25, 34, 35, 45: 10 pairs, so the chance is 1 in 10. For 10 balls: 10 &times; 9 &divide; 2 = 45 pairs (each pair counted twice if you do 10 &times; 9, so halve it). For 59: 59 &times; 58 &divide; 2 = 1711 pairs. For three balls from 59 it is 59 &times; 58 &times; 57 &divide; 6 = 32 509, and for six balls 59 &times; 58 &times; 57 &times; 56 &times; 55 &times; 54 &divide; 720 = 45 057 474 (divide by 720 = 6 &times; 5 &times; 4 &times; 3 &times; 2 &times; 1, the number of orders six balls can be drawn in). 100 years of weekly plays: 5200 &divide; 45 057 474 &approx; 1 in 8665, about 0.012%. Even after a lifetime of playing, you would almost certainly never win.",
     },
     discuss: "Why do people buy lottery tickets when the maths says they will probably lose? What else might they be paying for?",
     notes: "Keep the lesson about understanding the numbers, never about encouraging play. The same counting idea (choosing without order) appears later as combinations, written 59C6.",
@@ -424,6 +469,16 @@ export const STARTERS = [
         "A text of 160 characters takes about 140 bytes of data. About how many texts is 1 GB (1 000 000 000 bytes)?",
       ],
       answer: "HD: 20 &divide; 3 = 6.67 hours, about 6 hours 40 minutes. Ultra HD: 20 &divide; 7 &approx; 2.86 hours, which is 2 hours 51 minutes. Texts: 1 000 000 000 &divide; 140 &approx; 7 143 000, about 7 million texts. So one hour of HD video uses data equal to about 21 million texts.",
+    },
+    figure: {
+      kind: 'photo',
+      src: 'martin-cooper-2007.jpg',
+      width: 530,
+      height: 450,
+      alt: 'Martin Cooper, a smiling white-haired man in a grey suit, holding a large, brick-shaped mobile phone with a short aerial up to his ear.',
+      caption: 'Martin Cooper in 2007 with a brick-shaped phone like the one he used for the first handheld mobile call in 1973.',
+      credit: 'Rico Shen, via Wikimedia Commons (File:2007Computex e21Forum-MartinCooper.jpg), cropped, licensed CC BY-SA 3.0, creativecommons.org/licenses/by-sa/3.0',
+      licence: 'CC BY-SA',
     },
     discuss: "Is a long text better than a short one? Why might the 160-character limit have shaped how people write?",
     notes: "Streaming quality changes how much data is used, and the exact amounts vary by service and settings. These figures are typical.",
@@ -480,6 +535,14 @@ export const STARTERS = [
       ],
       answer: "10 &divide; 4 = 2.5, so multiply everything by 2.5: 250 g flour, 5 eggs, 750 ml milk. For the cake, what matters is the <em>area</em> of the tin, not its width. Area of the 20 cm tin = &pi; &times; 10<sup>2</sup> &approx; 314 cm<sup>2</sup>; of the 25 cm tin = &pi; &times; 12.5<sup>2</sup> &approx; 491 cm<sup>2</sup>. The ratio is 491 &divide; 314 = 1.5625 (which is (25/20)<sup>2</sup>), so you need about 56% more, not 25%. 3 eggs &times; 1.5625 &approx; 4.7, so use about 5 eggs (and scale everything else the same).",
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 250',
+      title: 'The two cake tins from above',
+      desc: 'Two round cake tins seen from above, drawn to the same scale. The first is 20 cm across and its recipe uses 3 eggs. The second is 25 cm across, with a question mark for its number of eggs.',
+      body: '<circle cx="140" cy="115" r="80" fill="none" stroke="currentColor" stroke-width="3"/><line x1="60" y1="115" x2="220" y2="115" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><text x="140" y="105" text-anchor="middle" font-size="20">20 cm</text><text x="140" y="228" text-anchor="middle" font-size="20">3 eggs</text><circle cx="410" cy="115" r="100" fill="none" class="st-accent" stroke="currentColor" stroke-width="3"/><line x1="310" y1="115" x2="510" y2="115" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><text x="410" y="105" text-anchor="middle" font-size="20">25 cm</text><text x="410" y="242" text-anchor="middle" font-size="20">? eggs</text>',
+      caption: 'Drawn to the same scale.',
+    },
     discuss: "Why can't you simply double the cooking time when you double a recipe? What changes?",
     notes: "Practical version: bake two cakes in tins of different widths and compare depth. Scaling by area works when the depth stays the same.",
     sources: [
@@ -499,12 +562,28 @@ export const STARTERS = [
       "In 1884 an international conference in Washington chose the line through Greenwich, in London, as the prime meridian, longitude 0&deg;, from which the zones are counted.",
     ],
     task: {
-      prompt: "The Earth turns 360&deg; in 24 hours. How many degrees of longitude does the Sun appear to cross in 1 hour? And how many minutes of time is 1 degree?",
+      prompt: "Longitude says how far east or west of Greenwich a place is, in degrees, from 0&deg; to 180&deg;. The Earth turns 360&deg; in 24 hours. How many degrees of longitude does the Sun appear to cross in 1 hour? And how many minutes of time is 1 degree?",
       parts: [
         "New York is at about 74&deg; W. How many hours behind London does that suggest? Sydney is at about 151&deg; E. How many hours ahead?",
         "A plane leaves London at 09:00 and flies for 8 hours to New York. What is the local time in New York when it lands (use the real gap of 5 hours)?",
       ],
-      answer: "360 &divide; 24 = 15&deg; per hour, and 60 &divide; 15 = 4 minutes per degree. New York: 74 &divide; 15 &approx; 4.9, so about 5 hours behind London. Sydney: 151 &divide; 15 &approx; 10.1, so about 10 hours ahead (the real gap is 10 or 11 hours, depending on daylight saving). The plane lands at 09:00 + 8 h = 17:00 London time, which is 12:00 (noon) in New York.",
+      answer: "360 &divide; 24 = 15&deg; per hour, and 60 &divide; 15 = 4 minutes per degree. Places to the west see the Sun later, so their clocks are behind. New York: 74 &divide; 15 &approx; 4.9, so about 5 hours behind London. Sydney: 151 &divide; 15 &approx; 10.1, so about 10 hours ahead (the real gap is 10 or 11 hours, depending on daylight saving). The plane lands at 09:00 + 8 h = 17:00 London time, which is 12:00 (noon) in New York.",
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 390',
+      title: 'Longitudes seen from above the North Pole',
+      desc: 'The Earth seen from above the North Pole, as a circle. A line from the pole to London marks longitude 0 degrees. New York is 74 degrees to the west of it and Sydney 151 degrees to the east. An arrow shows the Earth turning from west to east, anticlockwise in this view.',
+      body: '<defs><marker id="tz-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><circle cx="280" cy="190" r="140" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="280" cy="190" r="5" fill="currentColor"/><text x="294" y="216" text-anchor="start" font-size="20">North Pole</text><line x1="280" y1="190" x2="280" y2="330" stroke="currentColor" stroke-width="3" class="st-accent"/><circle cx="280" cy="330" r="6" fill="currentColor"/><text x="280" y="358" text-anchor="middle" font-size="20">London 0&deg;</text><line x1="280" y1="190" x2="145" y2="229" stroke="currentColor" stroke-width="2"/><circle cx="145" cy="229" r="6" fill="currentColor"/><text x="132" y="226" text-anchor="end" font-size="20">New York</text><text x="132" y="250" text-anchor="end" font-size="20">74&deg; W</text><line x1="280" y1="190" x2="348" y2="68" stroke="currentColor" stroke-width="2"/><circle cx="348" cy="68" r="6" fill="currentColor"/><text x="358" y="60" text-anchor="start" font-size="20">Sydney 151&deg; E</text><path d="M 427.4 293.2 A 180 180 0 0 0 460 190" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#tz-arrow)"/><text x="552" y="340" text-anchor="end" font-size="20">the Earth turns</text>',
+      caption: 'Only longitude is shown. Sydney is south of the equator, on the far side of the Earth.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 390',
+      title: 'Longitudes seen from above the North Pole',
+      desc: 'The Earth seen from above the North Pole, as a circle. A line from the pole to London marks longitude 0 degrees. New York is 74 degrees to the west of it and Sydney 151 degrees to the east. An arrow shows the Earth turning from west to east, anticlockwise in this view.',
+      body: '<defs><marker id="tz-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><circle cx="280" cy="190" r="140" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="280" cy="190" r="5" fill="currentColor"/><text x="294" y="216" text-anchor="start" font-size="20">North Pole</text><line x1="280" y1="190" x2="280" y2="330" stroke="currentColor" stroke-width="3" class="st-accent"/><circle cx="280" cy="330" r="6" fill="currentColor"/><text x="280" y="358" text-anchor="middle" font-size="20">London 0&deg;</text><line x1="280" y1="190" x2="145" y2="229" stroke="currentColor" stroke-width="2"/><circle cx="145" cy="229" r="6" fill="currentColor"/><text x="132" y="226" text-anchor="end" font-size="20">New York</text><text x="132" y="250" text-anchor="end" font-size="20">74&deg; W</text><line x1="280" y1="190" x2="348" y2="68" stroke="currentColor" stroke-width="2"/><circle cx="348" cy="68" r="6" fill="currentColor"/><text x="358" y="60" text-anchor="start" font-size="20">Sydney 151&deg; E</text><path d="M 427.4 293.2 A 180 180 0 0 0 460 190" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#tz-arrow)"/><text x="552" y="340" text-anchor="end" font-size="20">the Earth turns</text>',
+      caption: 'Only longitude is shown. Sydney is south of the equator, on the far side of the Earth.',
     },
     discuss: "China is as wide as the USA but uses a single time zone. What are the good and bad things about that?",
     notes: "Real time zones follow borders as well as longitude, so some are not whole hours apart (India is 5 hours 30 minutes ahead of London).",
@@ -532,6 +611,14 @@ export const STARTERS = [
       ],
       answer: "(a) 2&pi; &times; 9 + 2&pi; &times; 3 &times; 11.67 &approx; 56.5 + 220.0 = 276.5 cm<sup>2</sup>. (b) 2&pi; &times; 16 + 2&pi; &times; 4 &times; 6.57 &approx; 100.5 + 165.1 = 265.7 cm<sup>2</sup>. (c) 2&pi; &times; 14.06 + 2&pi; &times; 3.75 &times; 7.47 &approx; 88.4 + 176.0 = 264.4 cm<sup>2</sup>. Shape (c) uses the least metal. Its height 7.47 cm is almost exactly its width 7.5 cm (2 &times; 3.75). So the best can is as tall as it is wide. The tall can (a) uses about 4.6% more metal than (c). Real cans are taller because they are easier to hold, drink from and stack in a fridge.",
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 300',
+      title: 'A can with radius r and height h',
+      desc: 'A cylinder standing upright. The radius of its circular top is marked r and its height is marked h. It holds 330 cubic centimetres.',
+      body: '<ellipse cx="280" cy="60" rx="90" ry="24" fill="none" stroke="currentColor" stroke-width="3"/><line x1="190" y1="60" x2="190" y2="240" stroke="currentColor" stroke-width="3"/><line x1="370" y1="60" x2="370" y2="240" stroke="currentColor" stroke-width="3"/><path d="M190 240 A90 24 0 0 0 370 240" fill="none" stroke="currentColor" stroke-width="3"/><line x1="280" y1="60" x2="370" y2="60" stroke="currentColor" stroke-width="3" class="st-accent"/><circle cx="280" cy="60" r="4" fill="currentColor"/><text x="325" y="52" text-anchor="middle" font-size="20" font-style="italic">r</text><line x1="400" y1="60" x2="400" y2="240" stroke="currentColor" stroke-width="1"/><line x1="392" y1="60" x2="408" y2="60" stroke="currentColor" stroke-width="1"/><line x1="392" y1="240" x2="408" y2="240" stroke="currentColor" stroke-width="1"/><text x="414" y="157" text-anchor="start" font-size="20" font-style="italic">h</text><text x="170" y="157" text-anchor="end" font-size="20">holds 330 cm&#179;</text>',
+      caption: 'Not to scale.',
+    },
     discuss: "A company could save money with the best-shaped can, but still sells the tall one. What other things matter when you design a product?",
     notes: "Why the best height is twice the radius needs calculus (A level). For a fair test pupils can try other values of <em>r</em> and see that the surface area is lowest around 3.7 to 3.8 cm.",
     sources: [
@@ -554,6 +641,13 @@ export const STARTERS = [
     task: {
       prompt: "Six customers arrive together and have these serving times in minutes: 6, 1, 1, 1, 1, 1 (in this order). There are two tills. Plan A: customers 1, 3 and 5 go to till A and customers 2, 4 and 6 go to till B. Plan B: one queue, and each customer goes to whichever till becomes free first. For each plan, find each customer's waiting time (the time before the till starts serving them), the mean wait and the longest wait.",
       answer: "Plan A, till A: customers 1, 3, 5 (times 6, 1, 1) start at 0, 6 and 7, so they wait 0, 6, 7 minutes. Till B: customers 2, 4, 6 (times 1, 1, 1) start at 0, 1, 2, so wait 0, 1, 2. Total waiting 16, mean 16 &divide; 6 &approx; 2.7 minutes, longest wait 7 minutes. Plan B: customer 1 goes to till A (0 to 6), and customers 2 to 6 use till B one after another, starting at 0, 1, 2, 3 and 4, so waits are 0, 0, 1, 2, 3, 4. Total 10, mean 10 &divide; 6 &approx; 1.7 minutes, longest wait 4 minutes. All customers are served by 6 minutes in Plan B, but not until 8 minutes in Plan A. Both the mean and the longest wait are better with one shared queue.",
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 350',
+      title: 'Two ways to queue for two tills',
+      desc: 'Two plans side by side. In Plan A there are two separate queues: customers 1, 3 and 5 queue for till A and customers 2, 4 and 6 queue for till B. In Plan B all six customers stand in one queue, in order 1 to 6, and go to whichever till is free. Customer 1 needs 6 minutes; the other five need 1 minute each.',
+      body: '<defs><marker id="q-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><defs><marker id="q-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="st-accent-fill"/></marker></defs><line x1="280" y1="10" x2="280" y2="340" stroke="currentColor" stroke-width="1"/><text x="140" y="26" text-anchor="middle" font-size="20">Plan A</text><rect x="30" y="40" width="90" height="34" fill="none" stroke="currentColor" stroke-width="2"/><text x="75" y="64" text-anchor="middle" font-size="20">till A</text><rect x="160" y="40" width="90" height="34" fill="none" stroke="currentColor" stroke-width="2"/><text x="205" y="64" text-anchor="middle" font-size="20">till B</text><circle cx="62" cy="115" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="62" y="122" text-anchor="middle" font-size="20">1</text><text x="88" y="122" text-anchor="start" font-size="20">6 min</text><circle cx="62" cy="175" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="62" y="182" text-anchor="middle" font-size="20">3</text><text x="88" y="182" text-anchor="start" font-size="20">1 min</text><circle cx="62" cy="235" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="62" y="242" text-anchor="middle" font-size="20">5</text><text x="88" y="242" text-anchor="start" font-size="20">1 min</text><circle cx="192" cy="115" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="192" y="122" text-anchor="middle" font-size="20">2</text><text x="218" y="122" text-anchor="start" font-size="20">1 min</text><circle cx="192" cy="175" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="192" y="182" text-anchor="middle" font-size="20">4</text><text x="218" y="182" text-anchor="start" font-size="20">1 min</text><circle cx="192" cy="235" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="192" y="242" text-anchor="middle" font-size="20">6</text><text x="218" y="242" text-anchor="start" font-size="20">1 min</text><line x1="62" y1="96" x2="62" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#q-arrow)"/><line x1="192" y1="96" x2="192" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#q-arrow)"/><text x="420" y="26" text-anchor="middle" font-size="20">Plan B</text><rect x="310" y="40" width="90" height="34" fill="none" stroke="currentColor" stroke-width="2"/><text x="355" y="64" text-anchor="middle" font-size="20">till A</text><rect x="440" y="40" width="90" height="34" fill="none" stroke="currentColor" stroke-width="2"/><text x="485" y="64" text-anchor="middle" font-size="20">till B</text><circle cx="405" cy="115" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="405" y="122" text-anchor="middle" font-size="20">1</text><text x="431" y="122" text-anchor="start" font-size="20">6 min</text><circle cx="405" cy="157" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="405" y="164" text-anchor="middle" font-size="20">2</text><text x="431" y="164" text-anchor="start" font-size="20">1 min</text><circle cx="405" cy="199" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="405" y="206" text-anchor="middle" font-size="20">3</text><text x="431" y="206" text-anchor="start" font-size="20">1 min</text><circle cx="405" cy="241" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="405" y="248" text-anchor="middle" font-size="20">4</text><text x="431" y="248" text-anchor="start" font-size="20">1 min</text><circle cx="405" cy="283" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="405" y="290" text-anchor="middle" font-size="20">5</text><text x="431" y="290" text-anchor="start" font-size="20">1 min</text><circle cx="405" cy="325" r="17" fill="none" stroke="currentColor" stroke-width="2"/><text x="405" y="332" text-anchor="middle" font-size="20">6</text><text x="431" y="332" text-anchor="start" font-size="20">1 min</text><line x1="398" y1="97" x2="366" y2="80" stroke="currentColor" stroke-width="2" class="st-accent" marker-end="url(#q-accent)"/><line x1="412" y1="97" x2="474" y2="80" stroke="currentColor" stroke-width="2" class="st-accent" marker-end="url(#q-accent)"/>',
     },
     discuss: "Supermarkets often have an 'express' till too. Does that make waiting better for everyone, or only for some?",
     notes: "Practical version: act it out with six pupils, using a timer and cards with the serving times.",
@@ -602,7 +696,8 @@ export const STARTERS = [
       "Their answer was: share each stretch of runway only among the airlines that use it. The same idea fits a shared taxi.",
     ],
     task: {
-      prompt: "Three friends share a taxi along one road, charged at &pound;1 a mile. Anna lives 3 miles away, Ben 6 miles and Chloe 12 miles. The taxi drives to Chloe's, passing the others, so the whole fare is &pound;12. If they split it equally, what does each pay? Is that fair? Now share it by stretches: the first 3 miles among all three, the next 3 miles between Ben and Chloe, and the last 6 miles only for Chloe. What does each pay?",
+      prompt: "Three friends share a taxi along one road, charged at &pound;1 a mile. Anna lives 3 miles away, Ben 6 miles and Chloe 12 miles. The taxi drives to Chloe's, passing the others, so the whole fare is &pound;12. If they split it equally, what does each pay? Is that fair?",
+      parts: ["Now share it by stretches: the first 3 miles among all three, the next 3 miles between Ben and Chloe, and the last 6 miles only for Chloe. What does each pay?"],
       answer: "Equal split: &pound;12 &divide; 3 = &pound;4 each. Anna only travels 3 miles, so she is paying &pound;1 more than her own stretch, while Chloe pays far less than her 12 miles would cost. By stretches: the first 3 miles cost &pound;3, shared by 3, so &pound;1 each. The next 3 miles cost &pound;3, shared by Ben and Chloe, &pound;1.50 each. The last 6 miles cost &pound;6, paid by Chloe. Anna pays &pound;1. Ben pays &pound;1 + &pound;1.50 = &pound;2.50. Chloe pays &pound;1 + &pound;1.50 + &pound;6 = &pound;8.50. Check: 1 + 2.50 + 8.50 = &pound;12. No one pays for a stretch they did not travel.",
     },
     figure: {
@@ -666,6 +761,13 @@ export const STARTERS = [
         "How many hours until the number is bigger than the number of people on Earth (about 8 billion)?",
       ],
       answer: "After <em>n</em> doublings there are 2<sup><em>n</em></sup> bacteria. In 1 hour there are 3 doublings: 2<sup>3</sup> = 8. In 3 hours there are 9 doublings: 2<sup>9</sup> = 512. In 10 hours there are 30 doublings: 2<sup>30</sup> = 1 073 741 824, more than a billion. For 8 billion: 2<sup>32</sup> = 4 294 967 296 is not enough, but 2<sup>33</sup> = 8 589 934 592 is, so 33 doublings, which is 33 &times; 20 = 660 minutes = 11 hours. In real life the bacteria run out of food and space and the doubling stops, but the model shows why keeping food cold matters.",
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 190',
+      title: 'One bacterium doubling every 20 minutes',
+      desc: 'Three pictures in a row. At the start there is one bacterium. After 20 minutes there are two. After 40 minutes there are four.',
+      body: '<defs><marker id="bac-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><circle cx="80" cy="80" r="14" class="st-accent-fill"/><text x="80" y="160" text-anchor="middle" font-size="20">start</text><line x1="130" y1="80" x2="210" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#bac-arrow)"/><text x="170" y="64" text-anchor="middle" font-size="20">20 min</text><circle cx="262" cy="80" r="14" class="st-accent-fill"/><circle cx="298" cy="80" r="14" class="st-accent-fill"/><text x="280" y="160" text-anchor="middle" font-size="20">after 20 min</text><line x1="345" y1="80" x2="425" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#bac-arrow)"/><text x="385" y="64" text-anchor="middle" font-size="20">20 min</text><circle cx="462" cy="62" r="14" class="st-accent-fill"/><circle cx="498" cy="62" r="14" class="st-accent-fill"/><circle cx="462" cy="98" r="14" class="st-accent-fill"/><circle cx="498" cy="98" r="14" class="st-accent-fill"/><text x="480" y="160" text-anchor="middle" font-size="20">after 40 min</text>',
     },
     discuss: "Food waste is a big problem. How should shops and families decide when to throw food away?",
     notes: "Handy fact for the class: 2<sup>10</sup> = 1024, which is close to 1000, so each 10 doublings multiply the number by about 1000.",

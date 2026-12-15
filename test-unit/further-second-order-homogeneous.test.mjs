@@ -844,7 +844,7 @@ test('the page has the sections and the minimum counts a Further Pure topic need
   const flipChecks = SOURCE.split('<h2>Check your knowledge: flip it</h2>')[1].split('</section>')[0];
   assert.ok((flipChecks.match(/<div class="q"/g) ?? []).length >= 7, 'a flip-it check set of seven or more');
   // each lesson's check set has typed and multiple-choice questions, at least nine each
-  const sets = [...SOURCE.matchAll(/<h2>Check your knowledge: ((?:the auxiliary|a repeated|complex|finding|the shape)[^<]*)<\/h2>([\s\S]*?)<\/section>/g)];
+  const sets = [...SOURCE.matchAll(/<h2>Check your knowledge: ((?:the auxiliary|a repeated|complex|A and B|the shape)[^<]*)<\/h2>([\s\S]*?)<\/section>/g)];
   assert.equal(sets.length, 5, 'a check set after each of the five lessons');
   for (const [, title, body] of sets) {
     assert.ok((body.match(/<div class="q"/g) ?? []).length >= 9, `${title}: a check set of nine or more`);
@@ -932,7 +932,7 @@ test('the five lessons each have a Key idea, a worked example, a "Now you finish
   const words = plain(SOURCE);
   for (const word of ['auxiliary equation', 'two different real roots', 'repeated root', 'complex roots', 'general solution', 'particular solution', 'initial conditions', 'product rule', 'discriminant', 'period', 'Euler', 'homogeneous', 'envelope', 'oscillat']) assert.ok(words.toLowerCase().includes(word.toLowerCase()), word);
   assert.ok(SOURCE.includes('(A+B x)e^(m x)') && SOURCE.includes('e^(p x)(A cos q x+B sin q x)') && SOURCE.includes('A e^(m_1 x)+B e^(m_2 x)'), 'the three forms of the general solution');
-  assert.ok(SOURCE.includes('href="#s-1-the-auxiliary-equation-two-real-roots"') && SOURCE.includes('<h2>1. The auxiliary equation: two real roots</h2>'), 'the skip link goes to the first lesson heading');
+  assert.ok(SOURCE.includes('href="#s-1-the-auxiliary-equation-with-two-real-r"') && SOURCE.includes('<h2>1. The auxiliary equation with two real roots</h2>'), 'the skip link goes to the first lesson heading');
   assert.ok(SOURCE.includes('href="complex-exponential-form.html"') && /Euler&rsquo;s formula, \{m:e\^\(i theta\)=cos theta\+i sin theta\}/.test(SOURCE), 'the complex case links to Euler\'s formula and uses it');
   assert.ok(/<h3>Worked example: from the complex solution to the real ones<\/h3>/.test(SOURCE), 'a worked example of why complex roots give sines and cosines');
 });

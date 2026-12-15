@@ -194,7 +194,7 @@ test.describe('the Higher book', () => {
     const chapters = b.paragraphs.filter((p) => /^Chapter \d+\|\t\|/.test(p)).map((p) => p.split('|\t|')[1]);
     // in the book's derived order (layer, then title). Pythagoras is in layer 5, after Surds: it needs Shapes and angles,
     // which needs Algebra basics (owner decision, 12 Dec 2026).
-    expect(chapters.map((c) => c.replace('&apos;', "'"))).toEqual(['Factors and multiples', 'Squares and square roots', 'Powers and indices', 'Surds', "Pythagoras' theorem", 'Rearranging formulae', 'Grade 7 to 9 stretch papers']);
+    expect(chapters.map((c) => c.replace('&apos;', "'"))).toEqual(['Factors and multiples', 'Squares and square roots', 'Powers and indices', "Pythagoras' theorem", 'Rearranging formulae', 'Surds', 'Grade 7 to 9 stretch papers']);
     expect(chapters).not.toContain('Algebra basics'); // only a "Higher tier:" note, no Higher material
     for (const title of ['Factors and multiples', 'Powers and indices', "Pythagoras' theorem", 'Rearranging formulae', 'Squares and square roots']) {
       expect(b.paragraphs.map((p) => p.replace('&apos;', "'")), title).toContain(`The Higher parts of ${title}. The rest of this topic is in the Foundation book.`);

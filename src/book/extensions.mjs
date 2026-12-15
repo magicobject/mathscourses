@@ -28,6 +28,7 @@ export const EXTENSIONS = {
       solids: 'the slant height of a cone comes from a right-angled triangle inside it.',
       'three-d-pythagoras-trig': 'the same theorem, used twice, finds the longest line inside a box.',
       'circle-equation': 'the distance from the origin to a point is Pythagoras, and it gives the equation x&sup2; + y&sup2; = r&sup2; of a circle.',
+      surds: 'a side found with Pythagoras is often a square root that is not a whole number, such as &radic;8, and surds let you keep it exact.',
     },
     also: [
       { id: 'sine-cosine-rules', why: 'the cosine rule is Pythagoras for any triangle; at 90 degrees its extra term is zero.' },
@@ -58,10 +59,12 @@ export const EXTENSIONS = {
       'solving-equations': 'some equations have fractions in them, and you clear the fractions by multiplying both sides by the denominator.',
       percentages: 'a percentage is a fraction out of 100.',
       ratio: 'each part of a ratio is a fraction of the whole.',
+      'coordinates-graphs': 'a gradient is rise divided by run, so it is often a fraction, such as 2/3.',
       'rearranging-formulae': 'many formulae have fractions in them, and the same rules apply.',
       'probability-basics': 'probabilities can be written as fractions from 0 to 1, and you add and multiply them.',
       'algebraic-fractions': 'the same rules, with letters as well as numbers.',
       'circle-equation': 'the gradients of radii and tangents are fractions, and the tangent gradient is the negative reciprocal of the radius gradient.',
+      surds: 'a fraction with a surd below the line, such as 1/&radic;2, is rewritten so the surd is above it instead.',
     },
     also: [],
     alevel: [
@@ -172,6 +175,7 @@ export const EXTENSIONS = {
       'solving-equations': 'many answers are negative, and you add and subtract negatives while solving.',
       sequences: 'a sequence can count down through zero into the negatives.',
       'coordinates-graphs': 'the axes carry on below zero, which gives four quadrants.',
+      averages: 'data such as temperatures can be negative, and the range from &minus;5 to 7 is 12.',
     },
     also: [
       { id: 'vectors', why: 'a vector with a negative part points left or down instead of right or up.' },
@@ -198,6 +202,7 @@ export const EXTENSIONS = {
     next: {
       'algebra-basics': 'the same rules hold when letters stand for numbers, so 3x + 2 means multiply first, then add.',
       indices: 'powers are done straight after brackets, so 2 &times; 3&sup2; is 2 &times; 9 = 18, not 6&sup2;.',
+      averages: 'a mean is a total divided by how many values there are, so you add them all up before you divide.',
     },
     also: [
       { id: 'rearranging-formulae', why: 'to undo a formula you reverse the order in which its operations were done.' },
@@ -288,10 +293,10 @@ export const EXTENSIONS = {
       bearings: 'a bearing is an angle measured clockwise from north.',
       'circle-theorems': 'the angle facts from this topic are used to prove the circle theorems.',
       proof: 'every step of a geometry proof is an angle fact with its reason, such as alternate angles or angles on a straight line.',
+      transformations: 'a rotation turns a shape through an angle such as 90 or 180 degrees, and a full turn is 360 degrees.',
     },
     also: [
       { id: 'trigonometry', why: 'in a right-angled triangle, the sides and an angle are linked by sine, cosine and tangent.' },
-      { id: 'transformations', why: 'a rotation turns a shape through an angle about a point.' },
     ],
     alevel: [
       { id: 'radians', why: 'angles measured in radians make the formulae for arcs and sectors much simpler.' },
@@ -318,10 +323,10 @@ export const EXTENSIONS = {
       'solving-equations': 'an equation says that two expressions are equal, and you use algebra to find the unknown.',
       sequences: 'the nth term of a sequence is an algebraic expression.',
       'coordinates-graphs': 'an equation such as y = 2x + 1 describes a whole line of points.',
+      indices: 'x&sup2; means x &times; x, and the laws of powers are written with letters so they work for any number.',
       proof: 'a proof uses letters to stand for any number, so that one chain of algebra covers every case.',
     },
     also: [
-      { id: 'indices', why: 'x&sup2; means x &times; x, and the same laws of powers work with letters.' },
       { id: 'algebraic-fractions', why: 'the rules for fractions work when the numbers are replaced by letters.' },
       { id: 'functions-graphs', why: 'a function is a rule written with a letter, and its graph shows all its values at once.' },
     ],
@@ -352,6 +357,7 @@ export const EXTENSIONS = {
       inequalities: 'solved the same way as equations, except that you turn the sign round when you multiply or divide by a negative number.',
       iteration: 'when no method gives the exact answer, repeating a calculation takes you closer and closer to it.',
       'circle-equation': 'finding a missing coordinate, or the number c in the equation of a tangent, means solving an equation.',
+      'coordinates-graphs': 'where two straight lines cross, their two equations are equal, so you solve an equation with x on both sides.',
     },
     also: [
       { id: 'functions-graphs', why: 'the solutions of an equation are where graphs cross each other or cross the x-axis.' },
@@ -378,9 +384,9 @@ export const EXTENSIONS = {
 <p>Percentages do not undo each other the way you might expect. Raise 100 by 50% and you get 150. Take 50% off 150 and you get 75, not 100, because the 50% is now of a bigger number. This is the reason for the {term:multiplier|multiplier}: increasing by 50% multiplies by 1.5, and undoing it means dividing by 1.5.</p>`,
     next: {
       'percentage-change': 'increases and decreases use a multiplier, such as 1.2 for a rise of 20%.',
+      'probability-basics': 'a chance can be given as a fraction, a decimal or a percentage, for example a 25% chance is 1 in 4.',
     },
     also: [
-      { id: 'probability-basics', why: 'a chance can be given as a fraction, a decimal or a percentage, for example a 25% chance is 1 in 4.' },
       { id: 'ratio', why: 'a ratio can be turned into percentages by working out each part as a fraction of the whole.' },
       { id: 'indices', why: 'a repeated percentage change, such as compound interest, multiplies by the same number again and again, which gives a power.' },
     ],
@@ -598,10 +604,11 @@ export const EXTENSIONS = {
     deeper: `<p>Indices do not have to be whole numbers. The rules force the meaning. Since 9<sup>1/2</sup> &times; 9<sup>1/2</sup> = 9<sup>1</sup> = 9, 9<sup>1/2</sup> must be 3, the square root. In the same way a<sup>0</sup> = 1 and a<sup>&minus;n</sup> = 1 &divide; a<sup>n</sup>, because they keep the laws working.</p>
 <p>What if the power is the unknown? To solve 2<sup>x</sup> = 10, you need the power that 2 must be raised to in order to give 10. It is a bit more than 3, because 2<sup>3</sup> = 8 and 2<sup>4</sup> = 16. The answer is about 3.32, and the tool that finds it is called a logarithm.</p>
 <p>Powers grow very fast. Each time the power goes up by 1, 2<sup>n</sup> doubles. This is called exponential growth, and it soon beats any amount of steady adding.</p>`,
-    next: {},
+    next: {
+      'percentage-change': 'a repeated percentage change is a multiplier to a power, such as 1.05<sup>n</sup>.',
+    },
     also: [
       { id: 'surds', why: 'a square root can be written as a power: &radic;2 = 2<sup>1/2</sup>.' },
-      { id: 'percentage-change', why: 'a repeated percentage change is a multiplier to a power, such as 1.05<sup>n</sup>.' },
       { id: 'functions-graphs', why: 'graphs of y = 2<sup>x</sup> are exponential graphs.' },
     ],
     alevel: [
@@ -625,6 +632,8 @@ export const EXTENSIONS = {
 <p>The idea reaches further than the flat page. Add a third number, z, for height and you can name any point in space. Or give a point by its distance from the origin and the angle to turn through. These are polar coordinates, and a bearing with a distance is very similar, except that bearings are measured clockwise from north.</p>
 <p>Coordinates let you measure with algebra. The distance between (x&#8321;, y&#8321;) and (x&#8322;, y&#8322;) is &radic;((x&#8322; &minus; x&#8321;)&sup2; + (y&#8322; &minus; y&#8321;)&sup2;), which is Pythagoras. The midpoint is the mean of the x-values and the mean of the y-values.</p>`,
     next: {
+      'simultaneous-equations': 'the answer to two equations is the point where two lines cross.',
+      'quadratic-equations': 'the solutions of a quadratic equation are where its curve crosses the x-axis.',
       'rates-of-change': 'the gradient of a line is a rate of change, and a curve has a different gradient at each point.',
       inequalities: 'the solutions of an inequality in x and y are shown as a shaded region on the graph.',
       'direct-inverse-proportion': 'direct proportion is a straight-line graph through the origin.',
@@ -634,7 +643,6 @@ export const EXTENSIONS = {
       'circle-equation': 'a circle with its centre at the origin has a curved equation, and its tangent is a straight line found with perpendicular gradients.',
     },
     also: [
-      { id: 'simultaneous-equations', why: 'the answer to two equations is the point where two lines cross.' },
       { id: 'compound-measures', why: 'in a distance-time graph the gradient is the speed.' },
     ],
     alevel: [

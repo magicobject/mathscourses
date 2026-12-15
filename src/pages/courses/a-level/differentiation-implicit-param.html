@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Implicit and parametric differentiation</span></nav>
+    {roadmap}
     {prereqs}
     {words}
     <div class="key"><p>This page builds on two earlier pages: <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a> and <a href="parametric.html">Parametric equations</a>. Implicit differentiation is the chain rule and the product rule used on an equation. Parametric differentiation is the chain rule used on a curve drawn by a moving point. The warm-up shows you where to look if you have forgotten any of it.</p></div>
@@ -75,6 +76,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Differentiating a term in y</h2>
+    <p class="aim">Differentiate an equation that mixes x and y, then find the gradient of the curve at a point.</p>
     <p>Until now the equation of a curve has had y on its own, such as {m:y=x^2+1}. Many curves are not written like that. The circle {m:x^2+y^2=25} mixes x and y in one equation. An equation like this is called <b>implicit</b>, because y is hidden inside it. You can find the gradient without first making y the subject. This is {term:implicit-differentiation|implicit differentiation}.</p>
     <p>The idea is that y depends on x along the curve. So {m:y^2} is a function of a function: square y, where y is itself a function of x. The {term:chain-rule|chain rule} says to differentiate the outside, then multiply by the derivative of the inside. The outside is the squaring. The inside is y, and its derivative is {m:frac(dy, dx)}. So the derivative of {m:y^2} is {m:2y frac(dy, dx)}.</p>
     <figure class="figure-lg">{fig:differentiation-implicit-param-circle}<figcaption>The circle {m:x^2+y^2=25}, with its tangent at the point (3, 4). The gradient of that tangent comes from differentiating the equation. You do not need to solve it for y.</figcaption></figure>
@@ -253,7 +255,8 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Tangents, normals and stationary points of an implicit curve</h2>
+    <h2>3. Tangents and stationary points of implicit curves</h2>
+    <p class="aim">Write the tangent or normal at a point, and find where the tangent is flat or vertical.</p>
     <p>Once you have {m:frac(dy, dx)}, the gradient at a point comes from putting in both coordinates. The {term:tangent-to-curve|tangent} at the point has that gradient. The {term:normal-to-curve|normal} is the line through the point at right angles to the tangent, so its gradient is the negative reciprocal. You then write the equation of the line with {m:y-y_1=m(x-x_1)}.</p>
     <figure class="figure-lg">{fig:differentiation-implicit-param-tangent-normal}<figcaption>The curve {m:x^2+xy+y^2=7} at the point (1, 2). The tangent is the solid line. The normal is the dashed line, at right angles to it.</figcaption></figure>
     <div class="key">
@@ -313,7 +316,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: tangents, normals and stationary points</h2>
+    <h2>Check your knowledge: tangents and stationary points of implicit curves</h2>
     <div class="q" data-answers="4x-3y=-25;3y-4x=25;3y=4x+25;y=4x/3+25/3;y=(4x+25)/3;-4x+3y=25;4x+25=3y" data-mode="exact">
       <p class="qtext">Find the equation of the tangent to the curve {m:x^2+y^2=25} at the point {m:(-4, 3)}. Type it like 2x+5y=9.</p>
       <ol class="ladder"><li>Find {m:frac(dy, dx)} first, then put in both coordinates of the point.</li><li>Use {m:y-y_1=m(x-x_1)}, then multiply out any fraction.</li></ol>
@@ -440,7 +443,8 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. Tangents, normals and stationary points of a parametric curve</h2>
+    <h2>5. Tangents and stationary points of parametric curves</h2>
+    <p class="aim">Write the tangent or normal at a value of t, and find where the tangent is flat or vertical.</p>
     <p>A question often gives a point, not a value of t. To find t, solve the equation for x (or y) at that point, then check the other equation gives the right coordinate. After that the method is the same as before: find the gradient, then write the line.</p>
     <p>A {term:stationary-point|stationary point} is where the tangent is flat. For a parametric curve that is where {m:frac(dy, dt)=0} and {m:frac(dx, dt)} is not 0. The tangent is vertical where {m:frac(dx, dt)=0} and {m:frac(dy, dt)} is not 0.</p>
     <figure class="figure-lg">{fig:differentiation-implicit-param-nodal}<figcaption>The curve {m:x=t^2}, {m:y=t^3-3t}. It crosses itself at (3, 0). The tangent is flat at the two marked points on the line {m:x=1}, and upright at the origin.</figcaption></figure>
@@ -499,7 +503,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: tangents, normals and stationary points of a parametric curve</h2>
+    <h2>Check your knowledge: tangents and stationary points of parametric curves</h2>
     <div class="q" data-answers="y=3x-4;3x-4;-4+3x;y=-4+3x;3x-y=4" data-mode="exact">
       <p class="qtext">Find the equation of the tangent to the curve {m:x=t^2}, {m:y=t^3} at the point where {m:t=2}. Type it like y=5x+2.</p>
       <ol class="ladder"><li>Find the point first, then the gradient, then use {m:y-y_1=m(x-x_1)}.</li><li>The gradient is {m:frac(dy/dt, dx/dt)} at {m:t=2}.</li></ol>
@@ -533,7 +537,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>6. Forming a differential equation from a rate of change</h2>
+    <h2>6. Forming a differential equation from words</h2>
     <p>A derivative is a rate of change. The symbol {m:frac(dV, dt)} is the rate of change of V with respect to t. A sentence about how a quantity changes can be written as an equation that contains a derivative. An equation like this is a {term:differential-equation|differential equation}. This lesson is about writing it down. You solve it in Differential equations.</p>
     <p>Many sentences say that one quantity is {term:proportional|proportional} to another. This means one is a fixed number times the other. That fixed number is a constant, and you call it k. If the sentence says the quantity is decreasing, the rate of change is negative.</p>
     <figure class="figure-lg">{fig:differentiation-implicit-param-decay}<figcaption>The volume V of liquid in a tank, against time t. The tangent at the marked point slopes downwards, so {m:frac(dV, dt)} is negative there. The curve flattens, so the rate of decrease gets smaller.</figcaption></figure>
@@ -592,7 +596,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: forming a differential equation</h2>
+    <h2>Check your knowledge: forming a differential equation from words</h2>
     <div class="q" data-answers="ka;k*a;ak;a*k" data-mode="exact">
       <p class="qtext">The area a of a growing patch of mould increases, with time t, at a rate proportional to a. Use k for the constant. Type the right-hand side of {m:frac(da, dt)=} like k*w.</p>
       <ol class="ladder"><li>The rate of change of a is {m:frac(da, dt)}.</li><li>Proportional to a means a constant times a.</li></ol>

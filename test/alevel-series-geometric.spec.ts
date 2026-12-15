@@ -1119,7 +1119,7 @@ test('the page keeps to its scope: no sigma notation, arithmetic formulas, calcu
 
 test('the page has five numbered lessons in order, each with a Key idea, worked examples and a faded example', () => {
   const lessons = SOURCE.split('<section').filter((sec) => /<h2>\d+\./.test(sec));
-  expect(lessons.map((sec) => /<h2>([^<]*)<\/h2>/.exec(sec)![1])).toEqual(['1. Geometric sequences and the nth term', '2. The sum of the first n terms', '3. The sum to infinity', '4. Finding n with logarithms and inequalities', '5. Geometric sequences in modelling']);
+  expect(lessons.map((sec) => /<h2>([^<]*)<\/h2>/.exec(sec)![1])).toEqual(['1. Geometric sequences and the nth term', '2. The sum of the first n terms', '3. The sum to infinity', '4. The smallest n, by logarithms', '5. Geometric sequences in modelling']);
   for (const sec of lessons) {
     const name = /<h2>([^<]*)<\/h2>/.exec(sec)?.[1];
     expect(sec, `${name}: a Key idea box`).toContain('class="key"');

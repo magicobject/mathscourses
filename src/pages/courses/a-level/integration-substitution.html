@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Integration by substitution</span></nav>
+    {roadmap}
     {prereqs}
     {words}
     <div class="key"><p>This page builds on two earlier pages. <a href="integration-standard.html">Integrating standard functions</a>: the integrals of {m:e^(k x)}, {m:frac(1, x)}, sine and cosine, and the reverse chain rule by inspection. <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>: differentiating a function of a function. The warm-up shows you where to look if you have forgotten any of it.</p></div>
@@ -25,7 +26,7 @@
   <div class="wrap narrow">
     <h2>Warm-up: what do you remember from earlier?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first two questions use <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>. The next two use <a href="integration-standard.html">Integrating standard functions</a>. The recap below uses two older pages.</p>
-    <p><a href="#s-1-the-reverse-chain-rule-spotting-the-in">Skip to the lesson</a></p>
+    <p><a href="#s-1-the-reverse-chain-rule">Skip to the lesson</a></p>
     <div class="q" data-answers="8x(x^2+1)^3;8(x^2+1)^3x" data-mode="exact">
       <p class="qtext">Differentiate {m:y=(x^2+1)^4}. Give {m:frac(dy, dx)}. Type it like 6x(x^2-3)^2.</p>
       <ol class="ladder"><li>Differentiate the outside, keep the inside, then multiply by the derivative of the inside. See <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>.</li><li>The derivative of the inside, {m:x^2+1}, is {m:2x}.</li></ol>
@@ -72,7 +73,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>1. The reverse chain rule: spotting the inside</h2>
+    <h2>1. The reverse chain rule</h2>
     <p>The {term:chain-rule} differentiates {m:(x^2+1)^4} to {m:4(x^2+1)^3*2x}. The answer is a power of the bracket, multiplied by the derivative of the bracket. Integrating undoes this. When an integrand has that shape, you can write the integral down. This is the {term:reverse-chain-rule}.</p>
     <p>This lesson uses the rule on powers of a bracket. The inside is the bracket. You look for its derivative in front of the bracket, and you allow for a number that is missing or extra.</p>
     <figure class="figure-lg">{fig:integration-substitution-inspection-area}<figcaption>The curve y = x(x&sup2; + 1)&sup3; rises from the origin to the point (1, 8). The shaded area is under the curve from x = 0 to x = 1. A worked example below finds its exact value.</figcaption></figure>
@@ -281,7 +282,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>3. When an x is left over</h2>
+    <h2>3. A leftover x in terms of u</h2>
     <p>Sometimes you replace dx and an x is still there. The integral of {m:x sqrt(x+1)} is an example. With {m:u=x+1}, the {m:dx} becomes {m:du}, but the {m:x} in front is still an x.</p>
     <p>The substitution tells you what to do. If {m:u=x+1}, then {m:x=u-1}. Put {m:u-1} in place of the leftover x. The integral is then all in u, and you can multiply out and integrate each term.</p>
     <div class="key">
@@ -339,7 +340,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: when an x is left over</h2>
+    <h2>Check your knowledge: a leftover x in terms of u</h2>
     <div class="q" data-answers="(x+2)^5/5-(x+2)^4/2+c;-(x+2)^4/2+(x+2)^5/5+c" data-mode="exact">
       <p class="qtext">Find {m:int() x(x+2)^3 dx}, with {m:u=x+2}. Include + c. Type it like (x+1)^4/4+c.</p>
       <ol class="ladder"><li>Write x as {m:u-2}, and multiply out {m:(u-2)u^3}.</li><li>Integrate each term. The integral of {m:2u^3} is {m:frac(u^4, 2)}.</li></ol>
@@ -372,7 +373,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>4. Definite integrals: changing the limits</h2>
+    <h2>4. Changing the limits of a definite integral</h2>
     <p>A {term:definite-integral} has {term:limits-of-integration}. They are values of x. After a substitution the integral is in u, so the limits must be values of u. This is {term:changing-the-limits}.</p>
     <p>Put each x-limit into the substitution to find the matching u-limit. Then you finish the integral in u and put in the u-limits. You never change back to x.</p>
     <figure class="figure-lg">{fig:integration-substitution-limits-area}<figcaption>The curve y = x/(x&sup2; + 1) rises from the origin to a highest point, then falls. The shaded area is under the curve from x = 0 to x = 2. A worked example below finds its exact value.</figcaption></figure>
@@ -443,7 +444,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: changing the limits</h2>
+    <h2>Check your knowledge: changing the limits of a definite integral</h2>
     <div class="q" data-answers="81/8" data-mode="value">
       <p class="qtext">Find the value of {m:int(1, 2) x(x^2-1)^3 dx}, with {m:u=x^2-1}. Type it as a fraction, like 5/8.</p>
       <ol class="ladder"><li>When {m:x=1}, {m:u=0}. Find the other limit, and write {m:x dx} in terms of {m:du}.</li><li>The integral is {m:frac(1, 2) int(0, 3) u^3 du}.</li></ol>

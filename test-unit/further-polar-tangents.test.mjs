@@ -101,7 +101,7 @@ test('the lesson is on the page, and is cut out of it as two sections', () => {
   assert.ok(LESSON.length > 8000, 'the lesson is found');
   assert.equal((LESSON.match(/<section/g) ?? []).length, 2);
   assert.equal((LESSON.match(/<h2>/g) ?? []).length, 2);
-  assert.match(LESSON, /<h2>Check your knowledge: tangents parallel and perpendicular to the initial line<\/h2>/);
+  assert.match(LESSON, /<h2>Check your knowledge: horizontal and vertical tangents<\/h2>/);
 });
 
 test('the lesson says which boards set it, and labels it as extra for the others', () => {

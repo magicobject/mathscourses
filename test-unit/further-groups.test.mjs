@@ -784,7 +784,7 @@ test('every numbered lesson has a Key idea, a worked example and a "Now you fini
   }
   // each lesson is followed by its own check set
   const headings = [...SOURCE.matchAll(/<h2>([^<]*)<\/h2>/g)].map((found) => found[1]);
-  for (const title of ['what a group is', 'arithmetic modulo n', 'Cayley tables', 'order of an element', 'cyclic groups', 'symmetries and matrices', 'working in a group']) assert.ok(headings.includes(`Check your knowledge: ${title}`), title);
+  for (const title of ['what a group is', 'arithmetic modulo n', 'Cayley tables', 'order of an element', 'cyclic groups', 'symmetries and matrices', 'equations and inverses in a group']) assert.ok(headings.includes(`Check your knowledge: ${title}`), title);
 });
 
 test('the page says which exam boards need it, in general terms, what to do about calculators, and links nowhere outside the site', () => {

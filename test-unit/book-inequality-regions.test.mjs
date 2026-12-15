@@ -155,20 +155,20 @@ function quadraticTruth(text) {
 // ====================================================================
 
 test('set notation: the linear questions are solved from the inequality in the question', () => {
-  const plus = questionWith('Solve 2x + 1 > 9');
-  assertInequalityQuestion(plus, (x) => 2 * x + 1 > 9, agreeOnLine);
-  const negative = questionWith('Solve -3x < 12');
-  assertInequalityQuestion(negative, (x) => -3 * x < 12, agreeOnLine);
+  const plus = questionWith('Solve 4x + 3 > 39');
+  assertInequalityQuestion(plus, (x) => 4 * x + 3 > 39, agreeOnLine);
+  const negative = questionWith('Solve -4x < 28');
+  assertInequalityQuestion(negative, (x) => -4 * x < 28, agreeOnLine);
   // The braced form is accepted as well as the bare rule.
-  assert.ok(matches('{x:x>4}', plus.keys, plus.mode, plus.text));
-  assert.ok(matches('{x : x > -4}'.replace(/\s/g, ''), negative.keys, negative.mode, negative.text));
+  assert.ok(matches('{x:x>9}', plus.keys, plus.mode, plus.text));
+  assert.ok(matches('{x : x > -7}'.replace(/\s/g, ''), negative.keys, negative.mode, negative.text));
 });
 
 test('set notation: lists of integers are the integers the rule allows, and the slips move one end', () => {
   const integersWhere = (rule) => { const out = []; for (let n = -20; n <= 20; n += 1) if (rule(n)) out.push(n); return out; };
-  const list = questionWith('List the members of {x : x is an integer, -2 < x \u2264 3}');
-  assert.deepEqual(list.keys[0].split(',').map(Number), integersWhere((n) => -2 < n && n <= 3));
-  assert.deepEqual(list.slips.map((slip) => slip.tokens[0].split(',').map(Number)), [integersWhere((n) => -2 <= n && n <= 3), integersWhere((n) => -2 < n && n < 3)]);
+  const list = questionWith('List the members of {x : x is an integer, -4 < x \u2264 0}');
+  assert.deepEqual(list.keys[0].split(',').map(Number), integersWhere((n) => -4 < n && n <= 0));
+  assert.deepEqual(list.slips.map((slip) => slip.tokens[0].split(',').map(Number)), [integersWhere((n) => -4 <= n && n <= 0), integersWhere((n) => -4 < n && n < 0)]);
   assertPlainQuestion(list);
 
   const count = questionWith('How many members does {x : x is an integer, 1 < x \u2264 6} have?');
@@ -179,16 +179,16 @@ test('set notation: lists of integers are the integers the rule allows, and the 
 
 test('set notation: each multiple-choice question has exactly one option that says what the question says', () => {
   const cases = [
-    { fragment: 'Which set is the same as x \u2265 2?', truth: (x) => x >= 2 },
+    { fragment: 'Which set holds every number that is less than 7, but not 7 itself?', truth: (x) => x < 7 },
     { fragment: 'Which set is {x : x > 1} \u2229 {x : x \u2264 6}?', truth: (x) => x > 1 && x <= 6 },
     { fragment: 'The load is more than 0 kg and at most 800 kg.', truth: (x) => x > 0 && x <= 800 },
-    { fragment: 'Which set is the solution of x\u00b2 - 9 \u2265 0?', truth: (x) => x * x - 9 >= 0 },
+    { fragment: 'Which set is the solution of x\u00b2 - 36 \u2265 0?', truth: (x) => x * x - 36 >= 0 },
   ];
   for (const { fragment, truth } of cases) {
     const question = questionWith(fragment);
     assert.equal(question.options.filter((option) => option.correct).length, 1, fragment);
     for (const option of question.options) {
-      const same = LINE_SAMPLES.concat([-3, 3, 800, 0, 1, 6]).every((x) => setPredicate(option.text)(x, 0) === truth(x));
+      const same = LINE_SAMPLES.concat([-6, -3, 3, 800, 0, 1, 6, 7]).every((x) => setPredicate(option.text)(x, 0) === truth(x));
       assert.equal(same, option.correct, `${fragment}: option "${option.text}" ${option.correct ? 'must say' : 'must not say'} the same thing`);
       if (!option.correct) assert.ok(option.why.length > 10, `a reason for "${option.text}"`);
     }
@@ -208,9 +208,9 @@ test('set notation: the one number not in {x : x < 1} union {x : x >= 4} is the 
 test('harder quadratics: every key is the solution of the quadratic in the question, every slip is not', () => {
   const cases = [
     'Solve x\u00b2 - 5x - 14 < 0.',
-    'Solve x\u00b2 + 3x \u2265 10.',
-    'Solve x\u00b2 < 3x.',
-    'Solve 5 + 4x - x\u00b2 > 0.',
+    'Solve x\u00b2 + 4x \u2265 21.',
+    'Solve x\u00b2 < 5x.',
+    'Solve 12 + 4x - x\u00b2 > 0.',
     'Solve 3 - 2x - x\u00b2 < 0.',
   ];
   for (const fragment of cases) {
@@ -220,11 +220,11 @@ test('harder quadratics: every key is the solution of the quadratic in the quest
 });
 
 test('harder quadratics: the integer lists and the smallest positive integer are counted by brute force', () => {
-  const list = questionWith('x is an integer and x\u00b2 - 4x - 5 \u2264 0');
+  const list = questionWith('x is an integer and x\u00b2 - 7x + 10 \u2264 0');
   const members = [];
-  for (let n = -30; n <= 30; n += 1) if (n * n - 4 * n - 5 <= 0) members.push(n);
+  for (let n = -30; n <= 30; n += 1) if (n * n - 7 * n + 10 <= 0) members.push(n);
   assert.deepEqual(list.keys[0].split(',').map(Number), members);
-  const strict = []; for (let n = -30; n <= 30; n += 1) if (n * n - 4 * n - 5 < 0) strict.push(n);
+  const strict = []; for (let n = -30; n <= 30; n += 1) if (n * n - 7 * n + 10 < 0) strict.push(n);
   assert.deepEqual(list.slips[0].tokens[0].split(',').map(Number), strict);
   assert.deepEqual(list.slips[1].tokens[0].split(',').map(Number), [members[0], members[members.length - 1]]);
   assertPlainQuestion(list);
@@ -369,18 +369,18 @@ test('the whole-number point figures draw their lines, with dots only where a qu
 
 test('the four labelled points are plotted to the grid, and exactly one is in the region', () => {
   const figure = readGrid('ir5');
-  const expected = { A: [1, 4], B: [4, 3], C: [2, 2], D: [0, 1] };
+  const expected = { A: [1, 4], B: [4, 3], C: [2, 2], D: [0, 2] };
   assert.equal(figure.points.length, 4);
   for (const [label, [x, y]] of Object.entries(expected)) assert.ok(figure.points.some(([px, py]) => near(px, x) && near(py, y)), `${label} is plotted at (${x}, ${y})`);
-  const line = [C(-1, 1, 1, '>')];
+  const line = [C(-1, 1, 2, '>')];
   const inside = Object.entries(expected).filter(([, [x, y]]) => allSatisfy(line, x, y)).map(([label]) => label);
-  const question = questionWith('Which point is in the region y > x + 1?');
+  const question = questionWith('Which point is in the region y > x + 2?');
   assert.deepEqual(question.options.filter((option) => option.correct).map((option) => option.text), inside);
   assert.equal(inside.length, 1);
   assert.equal(figure.lines.length, 1);
   assert.equal(figure.lines[0].dashed, true);
   // D is on the line: the "on the boundary" trap is a real one.
-  assert.equal(expected.D[1], expected.D[0] + 1);
+  assert.equal(expected.D[1], expected.D[0] + 2);
 });
 
 // ====================================================================
@@ -403,8 +403,8 @@ test('shading: the dashed-or-solid questions follow the sign', () => {
 });
 
 test('shading: the points that lie in a region are worked out from the inequality', () => {
-  const question = questionWith('Which point is in the region y \u2264 2x - 1?');
-  const region2 = [C(-2, 1, -1, '<=')];
+  const question = questionWith('Which point is in the region y \u2264 3x - 2?');
+  const region2 = [C(-3, 1, -2, '<=')];
   const answers = question.options.filter((option) => option.correct).map((option) => option.text);
   const insideOptions = question.options.filter((option) => { const [x, y] = option.text.match(/-?\d+/g).map(Number); return allSatisfy(region2, x, y); }).map((option) => option.text);
   assert.deepEqual(answers, insideOptions);
@@ -418,10 +418,10 @@ test('shading: the points that lie in a region are worked out from the inequalit
 });
 
 test('shading: making y the subject, the missing x of a point on a boundary, and the worked-example numbers', () => {
-  const rearranged = questionWith('Make y the subject of 6 - 2y > 4x.');
+  const rearranged = questionWith('Rewrite 6 - 2y > 4x so that y is on its own on the left.');
   assertInequalityQuestion(rearranged, (x, y) => 6 - 2 * y > 4 * x, agreeOnGrid);
 
-  const onLine = questionWith('The point (a, 5) lies on the boundary line of y < 3x - 4.');
+  const onLine = questionWith('The point (q, 5) lies on the boundary line of y < 3x - 4.');
   const a = (5 + 4) / 3;
   assert.deepEqual(onLine.keys, [String(a)]);
   assert.equal(3 * a - 4, 5);
@@ -485,8 +485,8 @@ test('whole-number points: each count is brute-forced from the inequalities in t
   assert.deepEqual(solid.slips.map((slip) => slip.tokens[0]), [String(latticePoints(triangle(true, true, 6)).length), String(latticePoints(triangle(false, true, 6)).length)]);
   assertPlainQuestion(solid);
 
-  const nonNegative = questionWith('x + y < 5. How many points (x, y) are possible?');
-  const base = (xOp, yOp, slopeOp) => [C(1, 0, 0, xOp), C(0, 1, 0, yOp), C(1, 1, 5, slopeOp)];
+  const nonNegative = questionWith('x + y < 7. How many points (x, y) are possible?');
+  const base = (xOp, yOp, slopeOp) => [C(1, 0, 0, xOp), C(0, 1, 0, yOp), C(1, 1, 7, slopeOp)];
   assert.deepEqual(nonNegative.keys, [String(latticePoints(base('>=', '>=', '<')).length)]);
   assert.deepEqual(nonNegative.slips.map((slip) => slip.tokens[0]), [String(latticePoints(base('>=', '>=', '<=')).length), String(latticePoints(base('>', '>', '<')).length)]);
   assertPlainQuestion(nonNegative);
@@ -523,8 +523,8 @@ test('whole-number points: the greatest x + y over whole numbers differs from th
 
 test('flip it: the missing numbers are recomputed', () => {
   const c = questionWith('Find c.');
-  assert.deepEqual(c.keys, [String(11 - 2 * 4)]);
-  assert.deepEqual(c.slips.map((slip) => Number(slip.tokens[0])), [2 * 4, -(11 - 2 * 4)]);
+  assert.deepEqual(c.keys, [String(13 - 4 * 2)]);
+  assert.deepEqual(c.slips.map((slip) => Number(slip.tokens[0])), [4 * 2, -(13 - 4 * 2)]);
   assertPlainQuestion(c);
 
   const countOf = (k) => latticePoints([C(1, 0, 1, '>='), C(0, 1, 1, '>='), C(1, 1, k, '<=')], 0, 20).length;
@@ -552,15 +552,16 @@ test('faded examples: every blank is recomputed', () => {
     const from = region.indexOf(heading);
     assert.ok(from > 0, heading);
     const section = region.slice(from, region.indexOf('</details>', from));
-    return [...section.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((m) => decode(m[1]));
+    return [...section.matchAll(/<span class="blank" data-answers="([^"]*)"[^>]*>/g)].map((m) => decode(m[1]));
   };
   // 5 - x >= 2: -x >= 2 - 5 = -3, so x <= 3.
   assert.deepEqual(blanks('<p>Write the solution of 5 &minus; x &ge; 2 as a set.</p>'), [String(2 - 5), String(5 - 2)]);
-  // x^2 < 3x: x(x - 3) < 0, critical values 0 and 3.
-  assert.deepEqual(blanks('<p>Solve x&sup2; &lt; 3x.</p>'), ['3', '3']);
+  // x^2 < 6x: x(x - 6) < 0, critical values 0 and 6.
+  assert.deepEqual(blanks('<p>Solve x&sup2; &lt; 6x.</p>'), ['6', '6']);
   // y >= 2x - 3 crosses the y-axis at -3 and (0, 0) gives 0 >= -3.
   assert.deepEqual(blanks('<p>Show the region y &ge; 2x &minus; 3.</p>'), [String(2 * 0 - 3), String(2 * 0 - 3)]);
-  assert.deepEqual(blanks('<p>A solid vertical line x = 2 has the region to its right.'), ['2']);
+  // A dashed line y = -2 with the region above: y > -2.
+  assert.deepEqual(blanks('<p>A dashed horizontal line y = &minus;2 has the region above it.'), ['-2', '>']);
   // x >= 1, y >= 1, x + y <= 5: columns of 4, 3, 2, 1.
   const fiveBound = [C(1, 0, 1, '>='), C(0, 1, 1, '>='), C(1, 1, 5, '<=')];
   const column = (x) => latticePoints(fiveBound).filter(([px]) => px === x).length;
@@ -731,9 +732,9 @@ function variantsOfQuadraticAnswer({ r1, r2, shape, strict }) {
 test('every quadratic question rejects each near-miss variant (swapped strictness, "and", one interval, wrong shape), and each has its own message', () => {
   const cases = [
     { fragment: 'Solve x\u00b2 - 5x - 14 < 0.', r1: -2, r2: 7, shape: 'between', strict: true },
-    { fragment: 'Solve x\u00b2 + 3x \u2265 10.', r1: -5, r2: 2, shape: 'outside', strict: false },
-    { fragment: 'Solve x\u00b2 < 3x.', r1: 0, r2: 3, shape: 'between', strict: true },
-    { fragment: 'Solve 5 + 4x - x\u00b2 > 0.', r1: -1, r2: 5, shape: 'between', strict: true },
+    { fragment: 'Solve x\u00b2 + 4x \u2265 21.', r1: -7, r2: 3, shape: 'outside', strict: false },
+    { fragment: 'Solve x\u00b2 < 5x.', r1: 0, r2: 5, shape: 'between', strict: true },
+    { fragment: 'Solve 12 + 4x - x\u00b2 > 0.', r1: -2, r2: 6, shape: 'between', strict: true },
     { fragment: 'Solve 3 - 2x - x\u00b2 < 0.', r1: -3, r2: 1, shape: 'outside', strict: true },
   ];
   for (const { fragment, r1, r2, shape, strict } of cases) {
@@ -749,24 +750,24 @@ test('every quadratic question rejects each near-miss variant (swapped strictnes
     }
   }
   // The "and" slips say why: no number is both.
-  const outside = questionWith('Solve x\u00b2 + 3x \u2265 10.');
+  const outside = questionWith('Solve x\u00b2 + 4x \u2265 21.');
   assert.ok(outside.slips.some((slip) => /same time/.test(slip.message)));
 });
 
 test('the union written in set notation is accepted where the question asks for "or" answers', () => {
-  const question = questionWith('Solve x\u00b2 + 3x \u2265 10.');
-  for (const typedAnswer of ['{x:x<=-5}\u222a{x:x>=2}', '{x : x<=-5} \u222a {x : x>=2}', '{x:x\u2264-5}\u222a{x:x\u22652}', '{x:x>=2}\u222a{x:x<=-5}']) {
+  const question = questionWith('Solve x\u00b2 + 4x \u2265 21.');
+  for (const typedAnswer of ['{x:x<=-7}\u222a{x:x>=3}', '{x : x<=-7} \u222a {x : x>=3}', '{x:x\u2264-7}\u222a{x:x\u22653}', '{x:x>=3}\u222a{x:x<=-7}']) {
     assert.ok(matches(typedAnswer, question.keys, question.mode, question.text), typedAnswer);
   }
-  assert.equal(matches('{x:x<-5}\u222a{x:x>2}', question.keys, question.mode, question.text), false);
-  assert.equal(matches('{x:x<=-5}\u2229{x:x>=2}', question.keys, question.mode, question.text), false);
+  assert.equal(matches('{x:x<-7}\u222a{x:x>3}', question.keys, question.mode, question.text), false);
+  assert.equal(matches('{x:x<=-7}\u2229{x:x>=3}', question.keys, question.mode, question.text), false);
   for (const key of question.keys) assert.ok(agreeOnLine(predicate(key), quadraticTruth(question.text)), key);
 });
 
 test('the integer list question has a message for each end dropped', () => {
-  const list = questionWith('x is an integer and x\u00b2 - 4x - 5 \u2264 0');
+  const list = questionWith('x is an integer and x\u00b2 - 7x + 10 \u2264 0');
   const members = [];
-  for (let n = -30; n <= 30; n += 1) if (n * n - 4 * n - 5 <= 0) members.push(n);
+  for (let n = -30; n <= 30; n += 1) if (n * n - 7 * n + 10 <= 0) members.push(n);
   for (const variant of [members.slice(0, -1), members.slice(1)]) {
     const typedList = variant.join(',');
     assert.equal(matches(typedList, list.keys, list.mode, list.text), false);
@@ -789,7 +790,7 @@ test('no hint rung contains the key, or the factorised form of the quadratic in 
   }
   // The specific rungs the review asked to be rewritten no longer give the working away.
   const rungsOf = (fragment) => [...(/<ol class="ladder">([\s\S]*?)<\/ol>/.exec(questionWith(fragment).html)[1]).matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => plain(m[1]));
-  assert.doesNotMatch(rungsOf('Solve 5 + 4x - x\u00b2 > 0.').join(' '), /\(5 - x\)\(1 \+ x\)|critical values are/);
+  assert.doesNotMatch(rungsOf('Solve 12 + 4x - x\u00b2 > 0.').join(' '), /\(6 - x\)\(2 \+ x\)|\(x - 6\)\(x \+ 2\)|critical values are/);
   assert.doesNotMatch(rungsOf('smallest positive integer that satisfies')[1], /x < -1 or x > 7/);
-  assert.doesNotMatch(rungsOf('Solve 2x + 1 > 9')[1], /Subtract 1|divide both sides by 2/);
+  assert.doesNotMatch(rungsOf('Solve 4x + 3 > 39')[1], /Subtract 3|divide both sides by 4/);
 });

@@ -586,7 +586,7 @@ test('the page has the questions, sets, figures and sections the book asks for',
   const qs = questions();
   expect(qs.length).toBe(55);
   expect(CASES.length + 12).toBe(qs.length);
-  expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. One bracket in the denominator', '2. A squared bracket in the denominator', '3. Two different brackets', '4. Three brackets, and a repeated bracket', '5. Exact values, areas and the modulus', '6. Choosing the method']);
+  expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. One bracket in the denominator', '2. A squared bracket in the denominator', '3. Two different brackets', '4. Three brackets, and a repeated bracket', '5. Exact values of definite integrals', '6. Partial fractions, or another method?']);
   expect((SOURCE.match(/<section class="ckw">/g) ?? []).length).toBe(9);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
   expect((SOURCE.match(/class="worked faded"/g) ?? []).length).toBe(6);

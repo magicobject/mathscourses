@@ -724,7 +724,7 @@ test('the page has the questions, sets, figures and sections the book asks for',
   expect(qs.length).toBeLessThanOrEqual(70);
   expect(CASES.length + 15).toBe(qs.length);
   expect((SOURCE.match(/<h2>\d\. /g) ?? []).length).toBe(7);
-  expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. Integrating e to the power kx', '2. Integrating 1/x', '3. Integrating sine and cosine', '4. Integrating secant squared', '5. Putting the standard integrals together', '6. When the numerator is the derivative of the denominator', '7. Squares of sine and cosine']);
+  expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. Integrating e to the power kx', '2. Integrating 1/x', '3. Integrating sine and cosine', '4. Integrating secant squared', '5. Integrating sums of standard functions', '6. Fractions whose numerator is the derivative', '7. Squares of sine and cosine']);
   expect((SOURCE.match(/<section class="ckw">/g) ?? []).length).toBeGreaterThanOrEqual(8);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
   expect((SOURCE.match(/class="worked faded"/g) ?? []).length).toBe(7);

@@ -723,7 +723,7 @@ test('the page has the planned shape: questions, check sets, help and mark schem
   }
   for (const question of typed) assert.ok(question.wrongs.length >= 1, `${readableText(question).slice(0, 60)}: at least one wrong-answer message`);
   const countUnder = (heading) => QUESTIONS.filter((question) => question.heading === heading).length;
-  for (const heading of ['what diagonalising means', 'high powers of a matrix', 'proving a formula for a power', 'bigger matrices, and when it works', 'inverses, square roots and symmetric matrices']) assert.ok(countUnder(`Check your knowledge: ${heading}`) >= 6, `${heading}: at least 6 questions`);
+  for (const heading of ['what diagonalising means', 'high powers of a matrix', 'power formulae by induction', 'bigger matrices, and when it works', 'inverses, square roots, Cayley-Hamilton and symmetric matrices']) assert.ok(countUnder(`Check your knowledge: ${heading}`) >= 6, `${heading}: at least 6 questions`);
   assert.equal(countUnder('Warm-up: what do you remember?'), 5);
   assert.equal(countUnder('Check your knowledge: prove it'), 4);
   assert.equal(countUnder('Check your knowledge: flip it'), 5);

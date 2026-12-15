@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Three equations, three planes</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on solving equations with matrices (writing equations as one matrix equation, the determinant, and what a singular matrix means) and on planes in three dimensions (the normal vector, and the equation {m:r"."n=h}). The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-three-equations-make-three-planes">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -210,7 +211,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>2. When there is not one point: the other seven cases</h2>
+    <h2>2. Parallel planes and equal planes</h2>
     <p>If {m:det A=0} the three planes do not meet at exactly one point. The determinant says only that. To find out what does happen, look at the three normals, the rows of {m:A}. When the determinant is 0 the normals all lie in one flat sheet, so there is a direction at right angles to all three of them, and sliding along that direction keeps you on or off each plane in the same way. That is why the planes cannot form a corner.</p>
     <p>For example the normals {m:col(1, 1, 1)}, {m:col(2, 1, 0)} and {m:col(1, 2, 3)} have determinant 0. The direction {m:col(1, -2, 1)} is at right angles to all three: {m:1-2+1=0}, {m:2-2+0=0} and {m:1-4+3=0}. Moving along it does not change {m:x+y+z}, {m:2x+y} or {m:x+2y+3z}, so a point on a plane stays on it. One point on all three planes would bring a whole line with it, so there cannot be exactly one.</p>
     <p>Three planes can sit in <b>eight</b> ways in all. Sort them by how many of the normals are parallel (multiples of each other):</p>
@@ -263,7 +264,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the other seven cases</h2>
+    <h2>Check your knowledge: parallel planes and equal planes</h2>
     <div class="q" data-type="mc">
       <p class="qtext">Two of three planes are parallel and different. The third plane is not parallel to them. How many points are on all three planes?</p>
       <ul class="options">
@@ -330,7 +331,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>3. Sheaf or prism: elimination</h2>
+    <h2>3. Sheaf or prism by elimination</h2>
     <p>Suppose {m:det A=0} and no two normals are parallel. The planes are a sheaf or a prism, and the determinant cannot say which. Elimination can. Use one equation to remove {m:x} from each of the other two. That leaves two equations in {m:y} and {m:z}. Take one of these from the other so that {m:y} goes as well. One of two things happens at the end:</p>
     <ul class="tick">
       <li>The last equation becomes {m:0=0}. It is always true, so it adds nothing, and the equations are <b>consistent</b>. The planes share a line: a <b>sheaf</b>. There are infinitely many solutions.</li>
@@ -379,7 +380,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: sheaf or prism</h2>
+    <h2>Check your knowledge: sheaf or prism by elimination</h2>
     <div class="q" data-type="mc">
       <p class="qtext">{m:det A=0} and no two normals are parallel. Elimination gives the last equation {m:0=0}. What do the planes form?</p>
       <ul class="options">
@@ -447,7 +448,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>4. The line of a sheaf (not OCR A)</h2>
+    <h2>4. The line of a sheaf <span class="chip">Not OCR A</span></h2>
     <p>When the planes form a sheaf, the solutions are all the points of one line. To find it, remember that the three equations are really only <b>two</b> independent ones: the third adds nothing. Two equations in three unknowns leave one letter free, so:</p>
     <ol class="steps">
       <li>Choose one letter to be the parameter. Call it {m:lambda}, so for example {m:z=lambda}.</li>
@@ -561,7 +562,8 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>5. Putting it together: unknowns and mixed problems</h2>
+    <h2>5. Planes with an unknown in the equations</h2>
+    <p class="aim">Find the values of the unknown that stop the planes meeting at one point, then decide how they meet for each value.</p>
     <p>Exam questions mix the ideas. They put a letter {m:k} into the matrix, or into a right-hand side, and ask when the planes meet in a point, a line or nowhere. The routine is always the same:</p>
     <ol class="steps">
       <li>Find {m:det A}, which will contain {m:k}. Set it to 0 and solve: those are the values where there is no unique point.</li>
@@ -610,7 +612,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: putting it together</h2>
+    <h2>Check your knowledge: planes with an unknown in the equations</h2>
     <div class="q" data-answers="-1" data-mode="value">
       <p class="qtext">The planes {m:x+y+2z=4}, {m:2x+ky+3z=5} and {m:x-2y+z=m} do not meet at a single point. Find {m:k}. Type only the number.</p>
       <ol class="ladder"><li>They do not meet at one point when {m:det A=0}.</li><li>{m:det A=1*(k+6)-1*(2-3)+2*(-4-k)}.</li></ol>

@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Matrices &middot; Part 3</span>
       <h1>Diagonalisation</h1>
-      <p class="lead">Multiplying a matrix by itself a hundred times is hopeless by hand. But a matrix with two eigenvector directions can be rewritten as {m:M=U D U^-1}, where the columns of {m:U} are the eigenvectors and {m:D} is a <b>diagonal matrix</b> with the eigenvalues on its diagonal. In that form a power is quick to find, because a power of {m:D} is just each diagonal entry raised to the power, and the {m:U} and {m:U^-1} in the middle cancel. This page shows how to build {m:U} and {m:D}, how to use them to find any power of {m:M} in one go, how to prove a formula for a power by induction (which also works when {m:M} cannot be diagonalised), how it works for 3 by 3 matrices and when it fails, and what else {m:D} gives you: the inverse, a square root, the Cayley-Hamilton equation and the neat case of a symmetric matrix.</p>
+      <p class="lead">Multiplying a matrix by itself a hundred times is hopeless by hand. But a matrix with two eigenvector directions can be rewritten as {m:M=U D U^-1}, where the columns of {m:U} are the eigenvectors and {m:D} is a <b>diagonal matrix</b> with the eigenvalues on its diagonal. In that form a power is quick to find, because a power of {m:D} is each diagonal entry raised to the power, and the {m:U} and {m:U^-1} in the middle cancel. This page shows how to build {m:U} and {m:D}, how to use them to find any power of {m:M} in one go, how to prove a formula for a power by induction (which also works when {m:M} cannot be diagonalised), how it works for 3 by 3 matrices and when it fails, and what else {m:D} gives you: the inverse, a square root, the Cayley-Hamilton equation and the neat case of a symmetric matrix.</p>
       <p class="where-use"><b>Where you will use this:</b> in exam questions that ask you to diagonalise a matrix, to find a formula for {m:M^n} or a large power such as {m:M^10}, or to prove such a formula by induction, and in the long-run behaviour of a system that is updated again and again by the same matrix.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Diagonalisation</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on two topics: <a href="eigenvalues-eigenvectors.html">Eigenvalues and eigenvectors</a> (finding the eigenvalues from {m:det(M-lambda I)=0} and an eigenvector for each) and <a href="induction.html">Proof by induction</a> (a base case, an assumption for {m:n=k}, and a step to {m:n=k+1}). You also need to multiply two matrices and to find the inverse of a 2 by 2 matrix. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-what-diagonalising-means">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -400,7 +401,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Proving a formula for a power by induction</h2>
+    <h2>3. Power formulae by induction</h2>
     <p>Diagonalisation gives a formula for {m:M^n}, but an exam question may ask you to <em>prove</em> a formula that you are given, or the matrix may not be diagonalisable at all, as with the shear in the last lesson. Proof by induction works in both cases. You may need to guess the pattern first, by working out {m:M^2} and {m:M^3}.</p>
     <div class="key">
       <p><b>Key idea:</b> to prove that a formula for {m:M^n} is true for every positive whole number {m:n}:</p>
@@ -468,7 +469,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: proving a formula for a power</h2>
+    <h2>Check your knowledge: power formulae by induction</h2>
     <div class="q" data-answers="1, 20 | 0, 1" data-mode="matrix" data-rows="2" data-cols="2">
       <p class="qtext">{m:M=mat(1, 5; 0, 1)}. Find {m:M^4}. Type it in the grid.</p>
       <ol class="ladder"><li>Work out {m:M^2} and look at how the top-right entry changes.</li><li>{m:mat(1, 5; 0, 1) mat(1, 5; 0, 1)=mat(1, 10; 0, 1)}.</li></ol>
@@ -554,7 +555,7 @@
       <ol class="steps">
         <li>Every row adds to 5, so {m:M col(1, 1, 1)=col(1+2+2, 2+1+2, 2+2+1)=col(5, 5, 5)=5 col(1, 1, 1)}.</li>
         <li>The trace is {m:3}, so the other two eigenvalues add to {m:3-5=-2}. The determinant is {m:dmat(1, 2, 2; 2, 1, 2; 2, 2, 1)=5}, so they multiply to {m:frac(5, 5)=1}. Both are {m:-1}.</li>
-        <li>{m:M+I=mat(2, 2, 2; 2, 2, 2; 2, 2, 2)} gives just one equation, {m:x+y+z=0}, a whole plane of eigenvectors. Two independent ones are {m:col(1, -1, 0)} and {m:col(1, 0, -1)}: {m:M col(1, -1, 0)=col(1-2, 2-1, 2-2)=col(-1, 1, 0)=-1 col(1, -1, 0)} and {m:M col(1, 0, -1)=col(1-2, 2-2, 2-1)=col(-1, 0, 1)=-1 col(1, 0, -1)}.</li>
+        <li>{m:M+I=mat(2, 2, 2; 2, 2, 2; 2, 2, 2)} gives only one equation, {m:x+y+z=0}, a whole plane of eigenvectors. Two independent ones are {m:col(1, -1, 0)} and {m:col(1, 0, -1)}: {m:M col(1, -1, 0)=col(1-2, 2-1, 2-2)=col(-1, 1, 0)=-1 col(1, -1, 0)} and {m:M col(1, 0, -1)=col(1-2, 2-2, 2-1)=col(-1, 0, 1)=-1 col(1, 0, -1)}.</li>
         <li>So the repeated eigenvalue {m:-1} has two independent eigenvectors, as many as its repeats. {m:U=mat(1, 1, 1; 1, -1, 0; 1, 0, -1)} has {m:dmat(1, 1, 1; 1, -1, 0; 1, 0, -1)=3}, not zero, and {m:D=mat(5, 0, 0; 0, -1, 0; 0, 0, -1)}.</li>
       </ol>
     </div>
@@ -633,7 +634,7 @@
       <p class="qtext">For one value of {m:t}, the matrix {m:mat(2, 1; 0, t)} cannot be diagonalised. Find it. Type only the number.</p>
       <ol class="ladder"><li>The matrix is triangular, so the eigenvalues are {m:2} and {m:t}.</li><li>When can it fail to have two directions?</li></ol>
       <ul class="wrong">
-        <li data-if="0">You gave 0. With {m:t=0} the eigenvalues are {m:2} and {m:0}, which are different, so the matrix can be diagonalised. It fails only when the eigenvalues are equal, so {m:t=2}, and then there is just one direction.</li>
+        <li data-if="0">You gave 0. With {m:t=0} the eigenvalues are {m:2} and {m:0}, which are different, so the matrix can be diagonalised. It fails only when the eigenvalues are equal, so {m:t=2}, and then there is only one direction.</li>
       </ul>
       <div class="solution"><p>If {m:t} is not {m:2}, the two eigenvalues are different and the matrix can be diagonalised. If {m:t=2}, then {m:mat(2, 1; 0, 2)-2I} has first row {m:(0, 1)} and second row {m:(0, 0)}, which gives only one direction, so it cannot. The value is {m:2}.</p></div>
     </div>
@@ -669,7 +670,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. More from D: inverses, square roots, Cayley-Hamilton and symmetric matrices</h2>
+    <h2>5. Inverses, square roots, Cayley-Hamilton and symmetric matrices</h2>
     <p>Once you have {m:U} and {m:D}, any function of the matrix that acts on each eigenvalue separately is quick to find: the inverse, a square root, a polynomial. This lesson also shows the Cayley-Hamilton equation, which does the same job without {m:U}, and a special family of matrices whose diagonalisation is particularly neat.</p>
     <div class="key">
       <p><b>Key idea (inverse and square root):</b> if {m:M=U D U^-1}, then</p>
@@ -748,7 +749,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: inverses, square roots and symmetric matrices</h2>
+    <h2>Check your knowledge: inverses, square roots, Cayley-Hamilton and symmetric matrices</h2>
     <div class="q" data-answers="1/4" data-mode="value">
       <p class="qtext">The matrix {m:M} has the eigenvalues {m:4} and {m:-2}. Find the larger eigenvalue of {m:M^-1}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:M^-1=U D^-1 U^-1}, so its eigenvalues are the reciprocals.</li><li>The reciprocals are {m:frac(1, 4)} and {m:frac(1, -2)}. Which is larger?</li></ol>
@@ -965,7 +966,7 @@
       <p class="qtext"><b>Cleo says:</b> {m:M=mat(6, 0; 0, 6)} has the eigenvalue {m:6} twice, so it has only one eigenvector direction and cannot be diagonalised. What went wrong?</p>
       <ul class="options">
         <li data-correct>Every non-zero vector is an eigenvector of {m:M}, so {m:U=I}, {m:D=M} and {m:M} can be diagonalised</li>
-        <li data-why="Cleo is not right about the count. Multiplying the matrix by any vector just multiplies it by 6, so every direction is an eigenvector, not one direction. The matrix is already diagonal.">Nothing: a repeated eigenvalue always means only one direction, so {m:M} cannot be diagonalised</li>
+        <li data-why="Cleo is not right about the count. Multiplying the matrix by any vector multiplies it by 6, so every direction is an eigenvector, not one direction. The matrix is already diagonal.">Nothing: a repeated eigenvalue always means only one direction, so {m:M} cannot be diagonalised</li>
         <li data-why="The matrix has real eigenvalues and eigenvectors, so complex numbers do not come into it. The matrix is already diagonal, with every non-zero vector an eigenvector, so it can be diagonalised using only real numbers.">The matrix needs complex numbers, so it can be diagonalised only if complex numbers are allowed in {m:U} and {m:D}</li>
       </ul>
       <ol class="ladder"><li>Work out {m:M-6I}.</li><li>How many directions solve {m:(M-6I)v=0}?</li></ol>

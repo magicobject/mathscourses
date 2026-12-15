@@ -755,7 +755,7 @@ test('the page has the planned shape: questions, check sets, help and mark schem
   }
   for (const question of typed) assert.ok(question.wrongs.length >= 1, `${readableText(question).slice(0, 60)}: at least one wrong-answer message`);
   const countUnder = (heading) => QUESTIONS.filter((question) => question.heading === heading).length;
-  for (const heading of ['what an eigenvector is', 'finding the eigenvalues', 'finding the eigenvectors', '3 by 3 matrices', 'what the eigenvalues tell you']) assert.ok(countUnder(`Check your knowledge: ${heading}`) >= 6, `${heading}: at least 6 questions`);
+  for (const heading of ['what an eigenvector is', 'eigenvalues of a 2 by 2 matrix', 'eigenvectors of a 2 by 2 matrix', '3 by 3 eigenvalues and eigenvectors', 'eigenvalues of powers and inverses']) assert.ok(countUnder(`Check your knowledge: ${heading}`) >= 6, `${heading}: at least 6 questions`);
   assert.equal(countUnder('Warm-up: what do you remember?'), 5);
   assert.equal(countUnder('Check your knowledge: prove it'), 4);
   assert.equal(countUnder('Check your knowledge: flip it'), 5);

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, ENFORCE_KNOW_MORE, loadMissions, loadGlossary } from '../src/book/ks2/load.mjs';
-import { buildGraph, expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, extractKey } from './book-lib.mjs';
+import { buildGraph, expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, renderRoadmap, extractKey } from './book-lib.mjs';
 import { renderLivePrereqs, addStartButton, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { loadUnits as loadKs3Units } from '../src/book/ks3/load.mjs';
@@ -108,6 +108,10 @@ function putTablesInScrollBoxes(html, missionId) {
   });
 }
 
+// Years whose every mission page has the roadmap. The owner's rollout (14 Dec 2026) adds one year at a time; when all
+// four are here, every KS2 mission has one, and a new mission must too.
+const ROADMAP_YEARS = [3, 4, 5, 6];
+
 function renderMission(m) {
   let html = readFileSync(m.pageFile, 'utf8').trimEnd();
   checkClosedAttributes(html, `ks2 ${m.id}`);
@@ -117,6 +121,9 @@ function renderMission(m) {
     .replaceAll('{unlocks}', () => renderUnlocks(m.id, graph, wordingFor(m)))
     .replaceAll('{words}', () => renderWords(m.id, graph, glossaryById, wordingFor(m)));
   html = addHeadingIds(html);
+  // The roadmap ("Your mission plan"): every mission in a year listed in ROADMAP_YEARS must have one (docs/course-lessons.md).
+  if (ROADMAP_YEARS.includes(m.year) && !html.includes('{roadmap}')) throw new Error(`ks2 ${m.id}: a Year ${m.year} mission needs {roadmap} after its breadcrumb`);
+  html = renderRoadmap(html, `ks2 ${m.id}`, {}, { title: 'Your mission plan' });
   html = addStartButton(html, m.id, { book: BOOK, cls: 'ks2-start', label: 'Start the mission' });
   html = expandInline(html, { glossaryById, page: m.id });
   html = putTablesInScrollBoxes(html, m.id);

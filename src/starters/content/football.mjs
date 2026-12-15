@@ -41,7 +41,7 @@ export const STARTERS = [
       "In 1980-81 Aston Villa won the First Division. Here are the top six, each having played 42 games (won, drawn, lost, goal difference):<br>Aston Villa 26, 8, 8, +32<br>Ipswich Town 23, 10, 9, +34<br>Arsenal 19, 15, 8, +16<br>West Bromwich Albion 20, 12, 10, +18<br>Liverpool 17, 17, 8, +20<br>Southampton 20, 10, 12, +20",
     ],
     task: {
-      prompt: "Work out each team's points under the old rule (2 for a win, 1 for a draw) and the new rule (3 for a win, 1 for a draw). Re-rank the six teams under the new rule.",
+      prompt: "Work out each team's points under the old rule (2 for a win, 1 for a draw) and the new rule (3 for a win, 1 for a draw). Re-rank the six teams under the new rule. (Points = wins &times; points for a win + draws &times; 1; a loss scores nothing.)",
       parts: [
         "Which teams change places? If two teams are level on points, goal difference decides.",
       ],
@@ -100,6 +100,14 @@ export const STARTERS = [
       ],
       answer: "Biggest: 120 &times; 90 = 10 800 m². Smallest: 90 &times; 45 = 4050 m². Ratio 10 800 &divide; 4050 &approx; 2.67, so the biggest is more than two and a half times the smallest. International: 110 &times; 75 = 8250 m² and 100 &times; 64 = 6400 m², ratio &approx; 1.29. A 90 m &times; 90 m square fits both ranges, and it could never be an international pitch (length at least 100 m, width at most 75 m). But Law 1 also says the touchline must be longer than the goal line, so no square pitch is allowed.",
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 260',
+      title: 'The biggest and the smallest pitch Law 1 allows',
+      desc: 'Two football pitches seen from above, drawn to the same scale. The biggest is 120 m long and 90 m wide. The smallest is 90 m long and 45 m wide. Each has a halfway line and a centre circle.',
+      body: '<rect x="20" y="40" width="240" height="180" fill="none" stroke="currentColor" stroke-width="3"/><line x1="140" y1="40" x2="140" y2="220" stroke="currentColor" stroke-width="1.5"/><circle cx="140" cy="130" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="140" y="30" text-anchor="middle" font-size="20">120 m</text><text x="268" y="136" text-anchor="start" font-size="20">90 m</text><text x="140" y="248" text-anchor="middle" font-size="20">biggest</text><rect x="340" y="130" width="180" height="90" fill="none" class="st-accent" stroke="currentColor" stroke-width="3"/><line x1="430" y1="130" x2="430" y2="220" stroke="currentColor" stroke-width="1.5"/><circle cx="430" cy="175" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="430" y="120" text-anchor="middle" font-size="20">90 m</text><text x="332" y="181" text-anchor="end" font-size="20">45 m</text><text x="430" y="248" text-anchor="middle" font-size="20">smallest</text>',
+      caption: 'Both drawn to the same scale.',
+    },
     discuss: "Should every pitch be the same size, like the goal? Which kind of team might like a narrow pitch?",
     notes: "The square question is a trap: the ranges allow 90 m by 90 m, but Law 1 states that the touchline must be longer than the goal line. Let the class answer from the ranges before revealing it.",
     sources: [
@@ -119,11 +127,11 @@ export const STARTERS = [
       "The penalty area is 16.5 m (18 yards) deep, and there is an arc of radius 9.15 m (10 yards) around the spot, so that other players stay that far away when the kick is taken.",
     ],
     task: {
-      prompt: "Draw the goal line, the midpoint of the goal and the penalty spot 11 m away. Use Pythagoras to find the distance from the penalty spot to the foot of a post.",
+      prompt: "The diagram shows the goal line, the midpoint of the goal and the penalty spot 11 m away. Use Pythagoras to find the distance from the penalty spot to the foot of a post (marked ?).",
       parts: [
-        "Use trigonometry to find the angle between the lines from the spot to the two posts.",
+        "Use trigonometry to find the angle between the lines from the spot to the two posts. Hint: the dashed line splits it into two right-angled triangles; in each, tan(half the angle) = opposite &divide; adjacent = 3.66 &divide; 11.",
       ],
-      answer: "Half the goal is 7.32 &divide; 2 = 3.66 m. Distance = &radic;(11² + 3.66²) = &radic;(121 + 13.3956) = &radic;134.3956 &approx; 11.59 m. The dashed line splits &theta; into two equal halves. For each half, tan = 3.66 &divide; 11, so each half is about 18.4&deg;. So &theta; &approx; 36.8&deg;: the whole goal fills an angle of about 36.8&deg; from the spot.",
+      answer: "Half the goal is 7.32 &divide; 2 = 3.66 m. The spot, the midpoint and the post make a right-angled triangle with shorter sides 11 m and 3.66 m. Distance = &radic;(11² + 3.66²) = &radic;(121 + 13.3956) = &radic;134.3956 &approx; 11.59 m. The dashed line splits &theta; into two equal halves. For each half, tan = 3.66 &divide; 11, so each half is about 18.4&deg;. So &theta; &approx; 36.8&deg;: the whole goal fills an angle of about 36.8&deg; from the spot.",
     },
     figure: {
       kind: 'svg',
@@ -157,6 +165,14 @@ export const STARTERS = [
         "Harder: how many times bigger is the goal's area than the area of the ball's circular cross-section?",
       ],
       answer: "d = 70 &divide; &pi; &approx; 22.3 cm. 732 &divide; 22.3 &approx; 32.9, so 32 whole balls fit. Goal area = 7.32 &times; 2.44 = 17.8608 &approx; 17.9 m². Ball cross-section: radius &approx; 0.111 m, area = &pi;r² &approx; 0.039 m². 17.86 &divide; 0.039 &approx; 458, so the goal is about 460 times the ball's cross-section.",
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 250',
+      title: 'One ball on the goal line',
+      desc: 'A football goal seen from the front, 7.32 m wide and 2.44 m high. One ball, 70 cm round, sits on the goal line beside the left post. It looks very small next to the goal.',
+      body: '<line x1="20" y1="200" x2="540" y2="200" stroke="currentColor" stroke-width="2"/><polyline points="36,200 36,37 524,37 524,200" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="46" cy="192.5" r="7.5" class="st-accent-fill"/><text x="64" y="188" text-anchor="start" font-size="20">ball: 70 cm round</text><line x1="36" y1="222" x2="524" y2="222" stroke="currentColor" stroke-width="1"/><line x1="36" y1="214" x2="36" y2="230" stroke="currentColor" stroke-width="1"/><line x1="524" y1="214" x2="524" y2="230" stroke="currentColor" stroke-width="1"/><text x="280" y="246" text-anchor="middle" font-size="20">7.32 m</text><text x="514" y="125" text-anchor="end" font-size="20">2.44 m</text>',
+      caption: 'Drawn to scale.',
     },
     discuss: "If the goal is so big compared with the ball, why are goals in football so rare?",
     notes: "With the smallest ball (68 cm), d &approx; 21.6 cm and 33 balls fit (732 &divide; 21.6 &approx; 33.8).",

@@ -940,7 +940,7 @@ test('the page keeps to its scope: no scalar product, vector product, vector equ
 
 test('the page has six numbered lessons in order, each with a Key idea, worked examples and a faded example', () => {
   const lessons = SOURCE.split('<section').filter((sec) => /<h2>\d+\./.test(sec));
-  expect(lessons.map((s) => /<h2>([^<]*)<\/h2>/.exec(s)![1])).toEqual(['1. Points and vectors in three dimensions', '2. Adding, subtracting and multiplying vectors', '3. Magnitude, unit vectors and direction', '4. Position vectors, distance and ratio', '5. Collinear points, parallel lines and parallelograms', '6. Triangles, solids and vectors in context']);
+  expect(lessons.map((s) => /<h2>([^<]*)<\/h2>/.exec(s)![1])).toEqual(['1. Points and vectors in three dimensions', '2. Adding vectors and multiplying by a number', '3. Magnitude, unit vectors and direction', '4. Position vectors, distance and ratio', '5. Collinear points and parallelograms', '6. Triangles, solids and vectors in context']);
   for (const sec of lessons) {
     const name = /<h2>([^<]*)<\/h2>/.exec(sec)?.[1];
     expect(sec, `${name}: a Key idea box`).toContain('class="key"');

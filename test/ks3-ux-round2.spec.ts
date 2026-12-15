@@ -117,11 +117,16 @@ test('S2: the skip link, when focused, is a solid block above the header (not ov
   expect(skipBox.y + skipBox.height, 'the skip link ends above the logo').toBeLessThanOrEqual(logoBox.y + 1);
 });
 
-test('S3: "On this page" shows each heading once, with no list numbers of its own', async ({ page }) => {
+// The unit now has "The plan for this unit" in place of "On this page": the review's fault was a doubled number
+// ("2. 1. Exact values"), so the plan must number each section once, from the list, with the names unnumbered.
+test('S3: "The plan for this unit" shows each section once, numbered once', async ({ page }) => {
   await page.goto(OPTIONAL_UNIT);
-  await page.locator('.toc > summary').click();
-  expect(await page.locator('.toc ol').evaluate((list) => getComputedStyle(list).listStyleType)).toBe('none');
-  await expect(page.locator('.toc li a', { hasText: /^1\. / })).toHaveCount(1);
+  await expect(page.locator('.toc')).toHaveCount(0);
+  expect(await page.locator('.roadmap ol').evaluate((list) => getComputedStyle(list).listStyleType)).toBe('decimal');
+  const names = await page.locator('.roadmap ol li a').allTextContents();
+  const headings = await page.locator('main section h2').evaluateAll((hs) => hs.map((h) => h.textContent!.trim()).filter((t) => /^\d+\.\s/.test(t)));
+  expect(names.map((name, i) => `${i + 1}. ${name.trim()}`)).toEqual(headings);
+  for (const name of names) expect(name.trim(), 'no number of its own').not.toMatch(/^\d/);
 });
 
 test('S4: an optional GCSE section says so in its heading, its Check heading, its note and the "I can" line, and the page never says "preview" or "programme"', async ({ page }) => {

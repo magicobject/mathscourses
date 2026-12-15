@@ -7,8 +7,6 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const COURSES = join(import.meta.dirname, '..', 'public', 'courses');
-// The A-level and Further books. KS2 and GCSE still have blank headers (a known follow-up), so they are not checked yet.
-const BOOKS = ['a-level', 'a-level-statistics', 'a-level-mechanics', 'further-pure', 'further-statistics'];
 
 function builtPages(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -18,9 +16,9 @@ function builtPages(dir) {
   });
 }
 
-test('no A-level or Further page has a table header cell that is blank or holds only maths', { skip: !existsSync(join(COURSES, 'a-level')) && 'not built yet' }, () => {
+test('no course page has a table header cell that is blank or holds only maths', { skip: !existsSync(COURSES) && 'not built yet' }, () => {
   const offenders = [];
-  for (const page of BOOKS.flatMap((book) => builtPages(join(COURSES, book)))) {
+  for (const page of builtPages(COURSES)) {
     for (const [cell, content] of readFileSync(page, 'utf8').matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)) {
       const withoutMaths = content.replace(/<math\b[\s\S]*?<\/math>/g, '');
       const visibleText = withoutMaths.replace(/<[^>]*>/g, '').replace(/&nbsp;|\s/g, '');

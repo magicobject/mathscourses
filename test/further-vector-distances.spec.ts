@@ -159,8 +159,8 @@ test.describe('the maths and the figures are drawn and the page is navigable', (
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-the-distance-from-a-point-to-a-line$/);
-    await expect(page.locator('#s-1-the-distance-from-a-point-to-a-line')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-distance-from-a-point-to-a-line$/);
+    await expect(page.locator('#s-1-distance-from-a-point-to-a-line')).toBeVisible();
   });
 
   test('the "How to type a matrix answer" list comes before the first grid, the arrow keys move between boxes, and no id is used twice', async ({ page }) => {

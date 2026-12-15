@@ -117,7 +117,7 @@ function assertKeysAndSlips(question) {
 const COMPLETE_THE_SQUARE_FORM_QUESTIONS = [
   'Write x\u00b2 + 4x + 1 in the form',
   'Write x\u00b2 + 10x + 7 in the form',
-  'Write x\u00b2 - 6x + 5 in the form',
+  'Write x\u00b2 - 6x + 4 in the form',
   'Write x\u00b2 - 12x + 40 in the form',
   'Write 2x\u00b2 + 8x + 3 in the form',
   'Write 3x\u00b2 - 18x + 10 in the form',
@@ -169,38 +169,40 @@ const EXACT_SOLUTION_QUESTIONS = [
   { fragment: 'Solve 2x\u00b2 + 8x - 6 = 0 by', slips: [[-2, 14], [2, 7]] },
 ];
 
-test('every "x = p +- root q" key satisfies the equation, and no slip does', () => {
+test('every "x = r +- root s" key satisfies the equation, and no slip does', () => {
   for (const { fragment, slips } of EXACT_SOLUTION_QUESTIONS) {
     const question = questionWith(quadraticQuestions, fragment);
     const { a, b, c } = parsePolynomial(/Solve (.+?) = 0/.exec(question.text)[1]);
-    // Roots are -b/2a +- sqrt(b^2 - 4ac)/2a, so p = -b/2a and q = (b^2 - 4ac) / 4a^2.
+    // Roots are -b/2a +- sqrt(b^2 - 4ac)/2a, so p = -b/2a and q = (b^2 - 4ac) / 4a^2, typed as r=p, s=q
+    // (the page uses r and s here because p and q already name the numbers in (x + p)^2 + q).
     const p = -b / (2 * a);
     const q = (b * b - 4 * a * c) / (4 * a * a);
     assert.ok(Number.isInteger(p) && Number.isInteger(q) && q > 0, `whole p and q for: ${question.text}`);
-    assert.ok(question.keys.includes(`p=${p},q=${q}`) && question.keys.includes(`${p},${q}`), `${question.text}: keys are p=${p},q=${q}`);
+    assert.ok(question.keys.includes(`r=${p},s=${q}`) && question.keys.includes(`${p},${q}`), `${question.text}: keys are r=${p},s=${q}`);
+    assert.match(question.text, /x = r \u00b1 \u221as\. Type r then s\./);
     const f = polynomial({ a, b, c });
     for (const sign of [1, -1]) assert.ok(Math.abs(f(p + sign * Math.sqrt(q))) < 1e-9, `p +- root q solves ${question.text}`);
-    const wrongPairs = question.slips.flatMap((slip) => slip.tokens).filter((token) => token.startsWith('p=')).map((token) => /p=(-?\d+),q=(-?\d+)/.exec(token).slice(1).map(Number));
+    const wrongPairs = question.slips.flatMap((slip) => slip.tokens).filter((token) => token.startsWith('r=')).map((token) => /r=(-?\d+),s=(-?\d+)/.exec(token).slice(1).map(Number));
     assert.deepEqual(wrongPairs, slips, `${question.text}: slips are the expected pairs`);
     for (const [slipP, slipQ] of slips) {
       assert.ok(!(slipP === p && slipQ === q), 'a slip differs from the key');
       assert.ok(Math.abs(f(slipP + Math.sqrt(slipQ))) > 1e-6, `slip (${slipP}, ${slipQ}) is not a solution of ${question.text}`);
     }
     // The labelled and the plain forms are accepted in either letter order and with spaces.
-    for (const typedAnswer of [`p=${p}, q=${q}`, `q=${q}, p=${p}`, `${p}, ${q}`, `${p},${q}`]) assert.ok(matches(typedAnswer, question.keys, question.mode, question.text), `accepts ${typedAnswer}`);
-    assert.equal(matches(`p=${q}, q=${p}`, question.keys, question.mode, question.text), false);
+    for (const typedAnswer of [`r=${p}, s=${q}`, `s=${q}, r=${p}`, `${p}, ${q}`, `${p},${q}`]) assert.ok(matches(typedAnswer, question.keys, question.mode, question.text), `accepts ${typedAnswer}`);
+    assert.equal(matches(`r=${q}, s=${p}`, question.keys, question.mode, question.text), false);
     assertKeysAndSlips(question);
   }
 });
 
-test('the decimal solutions of x^2 + 8x + 3 = 0 are recomputed to 2 decimal places', () => {
-  const question = questionWith(quadraticQuestions, 'Solve x\u00b2 + 8x + 3 = 0 by completing the square. Give both answers');
-  const { a, b, c } = { a: 1, b: 8, c: 3 };
+test('the decimal solutions of x^2 + 8x + 5 = 0 are recomputed to 2 decimal places', () => {
+  const question = questionWith(quadraticQuestions, 'Solve x\u00b2 + 8x + 5 = 0 by completing the square. Give both answers');
+  const { a, b, c } = { a: 1, b: 8, c: 5 };
   const roots = [(-b - Math.sqrt(b * b - 4 * a * c)) / (2 * a), (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a)].map((root) => roundTo(root, 2));
-  assert.deepEqual(roots, [-7.61, -0.39]);
+  assert.deepEqual(roots, [-7.32, -0.68]);
   assert.ok(question.keys.includes(`${roots[0]} and ${roots[1]}`) && question.keys.includes(`${roots[1]} or ${roots[0]}`));
-  for (const typedAnswer of ['-7.61 and -0.39', '-0.39, -7.61', 'x = -0.39 or x = -7.61']) assert.ok(matches(typedAnswer, question.keys, question.mode, question.text), typedAnswer);
-  for (const wrong of ['0.39 and 7.61', '-0.39', '-7.61', '-0.4 and -7.6', '-7.61 and 0.39']) assert.equal(matches(wrong, question.keys, question.mode, question.text), false, wrong);
+  for (const typedAnswer of ['-7.32 and -0.68', '-0.68, -7.32', 'x = -0.68 or x = -7.32']) assert.ok(matches(typedAnswer, question.keys, question.mode, question.text), typedAnswer);
+  for (const wrong of ['0.68 and 7.32', '-0.68', '-7.32', '-0.7 and -7.3', '-7.32 and 0.68', '-7.61 and -0.39']) assert.equal(matches(wrong, question.keys, question.mode, question.text), false, wrong);
   assertKeysAndSlips(question);
 });
 
@@ -233,11 +235,11 @@ test('the run-it-backwards keys expand and match', () => {
   const expand = questionWith(quadraticQuestions, 'Expand and simplify (x + 3)\u00b2 - 8');
   assert.ok(expand.keys.includes(`x^2+${2 * 3}x+${3 * 3 - 8}`));
   assertKeysAndSlips(expand);
-  const build = questionWith(quadraticQuestions, 'turning point at (2, -5)');
-  // (x - 2)^2 - 5 = x^2 - 4x - 1
-  assert.ok(build.keys.includes(`y=x^2-4x${4 - 5}`) && build.keys.includes('x^2-4x-1'));
-  for (const key of build.keys) assert.ok(sameValueEverywhere(key.replace('y=', ''), (x) => (x - 2) ** 2 - 5));
-  for (const slip of build.slips) for (const token of slip.tokens) assert.ok(!sameValueEverywhere(token.replace('y=', ''), (x) => (x - 2) ** 2 - 5));
+  const build = questionWith(quadraticQuestions, 'A parabola has its turning point at (4, -3)');
+  // (x - 4)^2 - 3 = x^2 - 8x + 13
+  assert.ok(build.keys.includes(`y=x^2-8x+${16 - 3}`) && build.keys.includes('x^2-8x+13'));
+  for (const key of build.keys) assert.ok(sameValueEverywhere(key.replace('y=', ''), (x) => (x - 4) ** 2 - 3));
+  for (const slip of build.slips) for (const token of slip.tokens) assert.ok(!sameValueEverywhere(token.replace('y=', ''), (x) => (x - 4) ** 2 - 3));
   assertKeysAndSlips(build);
   const coefficient = questionWith(quadraticQuestions, 'The turning point of y = x\u00b2 + bx + 7 is (-3, -2). Find b.');
   // y = (x + 3)^2 - 2 = x^2 + 6x + 7: b = 2 * 3, and the constant 9 - 2 = 7 matches.
@@ -247,12 +249,13 @@ test('the run-it-backwards keys expand and match', () => {
 });
 
 test('the recap questions in the quadratics section are right', () => {
-  const expand = questionWith(quadraticQuestions, 'Expand and simplify (x + 3)\u00b2. Type');
-  assert.ok(expand.keys.includes('x^2+6x+9'));
+  const expand = questionWith(quadraticQuestions, 'Expand and simplify (x + 8)\u00b2. Type');
+  assert.ok(expand.keys.includes(`x^2+${2 * 8}x+${8 * 8}`));
   assertKeysAndSlips(expand);
-  const solve = questionWith(quadraticQuestions, 'Solve (x - 2)\u00b2 = 9');
-  assert.ok(solve.keys.includes(`${2 - 3} and ${2 + 3}`));
-  assert.deepEqual(solve.slips[1].tokens.slice(0, 1), [`${2 - 9} and ${2 + 9}`]); // the 9 used where its square root belongs
+  const solve = questionWith(quadraticQuestions, 'Solve x\u00b2 = 196');
+  assert.equal(14 * 14, 196);
+  assert.ok(solve.keys.includes('-14 and 14'));
+  assert.deepEqual(solve.slips[1].tokens.slice(0, 1), [String(196 / 2)]); // halving where the square root belongs
   assertKeysAndSlips(solve);
 });
 
@@ -307,9 +310,9 @@ function assertPairQuestion(question, expectedPoint, fitsBoth) {
 test('line and parabola: every key is the correct crossing, found from the two equations in the question', () => {
   const cases = [
     { fragment: 'y = x\u00b2 + 3 and the line y = 4x meet at two points. Find the point with the larger x', curve: 'x^2+3', line: 'y = 4x', pick: 'larger' },
-    { fragment: 'y = x\u00b2 - 5 and the line y = x + 1 meet at two points. Find the point with the smaller x', curve: 'x^2-5', line: 'y = x + 1', pick: 'smaller' },
+    { fragment: 'y = x\u00b2 + 2 and the line y = 3x + 6 meet at two points. Find the point with the smaller x', curve: 'x^2+2', line: 'y = 3x + 6', pick: 'smaller' },
     { fragment: 'Solve x + y = 6 and y = x\u00b2', curve: 'x^2', line: 'y = 6 - x', pick: 'positive' },
-    { fragment: 'The graph shows the curve y = x\u00b2 - 4 and the dashed line y = x + 2', curve: 'x^2-4', line: 'y = x + 2', pick: 'larger' },
+    { fragment: 'The graph shows the curve y = x\u00b2 - 3 and the dashed line y = x - 1', curve: 'x^2-3', line: 'y = x - 1', pick: 'larger' },
   ];
   for (const { fragment, curve, line, pick } of cases) {
     const question = questionWith(simultaneousQuestions, fragment);
@@ -342,7 +345,7 @@ test('the tangent question: y = x^2 and y = 2x - 1 meet at exactly one point', (
 test('line and circle: every key is a crossing of the circle and the line in the question', () => {
   const cases = [
     { fragment: 'Solve x\u00b2 + y\u00b2 = 8 and y = x.', radiusSquared: 8, line: 'y = x', pick: 'positive' },
-    { fragment: 'Solve x\u00b2 + y\u00b2 = 13 and y = x + 1.', radiusSquared: 13, line: 'y = x + 1', pick: 'positive' },
+    { fragment: 'Solve x\u00b2 + y\u00b2 = 5 and y = x + 1.', radiusSquared: 5, line: 'y = x + 1', pick: 'positive' },
     { fragment: 'Solve x\u00b2 + y\u00b2 = 20 and y = 2x.', radiusSquared: 20, line: 'y = 2x', pick: 'positive' },
     { fragment: 'The graph shows the circle x\u00b2 + y\u00b2 = 25 and the dashed line y = x - 1', radiusSquared: 25, line: 'y = x - 1', pick: 'positive' },
   ];
@@ -357,12 +360,13 @@ test('line and circle: every key is a crossing of the circle and the line in the
   }
 });
 
-test('line and circle: the x-values of x^2 + y^2 = 25 and y = 7 - x, and the substituted quadratic of y = x - 1', () => {
-  const xs = questionWith(simultaneousQuestions, 'y = 7 - x meet at two points. Find both values of x');
-  const points = circleMeetsLine(25, parseLine('y = 7 - x'));
-  assert.deepEqual(points.map((point) => point.x), [3, 4]);
-  for (const typedAnswer of ['3 or 4', '4 and 3', '3,4']) assert.ok(matches(typedAnswer, xs.keys, xs.mode, xs.text), typedAnswer);
-  for (const wrong of ['-3 or -4', '3', '4', '3 or 5']) assert.equal(matches(wrong, xs.keys, xs.mode, xs.text), false, wrong);
+test('line and circle: the x-values of x^2 + y^2 = 41 and y = 9 - x, and the substituted quadratic of y = x - 1', () => {
+  const xs = questionWith(simultaneousQuestions, 'y = 9 - x meet at two points. Find both values of x');
+  assert.match(xs.text, /x\u00b2 \+ y\u00b2 = 41/);
+  const points = circleMeetsLine(41, parseLine('y = 9 - x'));
+  assert.deepEqual(points.map((point) => point.x), [4, 5]);
+  for (const typedAnswer of ['4 or 5', '5 and 4', '4,5']) assert.ok(matches(typedAnswer, xs.keys, xs.mode, xs.text), typedAnswer);
+  for (const wrong of ['-4 or -5', '4', '5', '2 or 5', '3 or 4']) assert.equal(matches(wrong, xs.keys, xs.mode, xs.text), false, wrong);
   assertKeysAndSlips(xs);
 
   // x^2 + (x - 1)^2 = 25  ->  2x^2 + bx + c = 0 with b = -2 (from -2x) and c = 1 - 25.
@@ -385,11 +389,11 @@ test('line and circle: radius, y-coordinate and no-crossing questions', () => {
   assert.deepEqual(radius.slips.flatMap((slip) => slip.tokens), ['49', String(49 / 2)]);
   assertKeysAndSlips(radius);
 
-  const yCoordinate = questionWith(simultaneousQuestions, 'meets the circle x\u00b2 + y\u00b2 = 25 where x = -3');
-  const yValue = -3 - 1;
+  const yCoordinate = questionWith(simultaneousQuestions, 'y = x - 2 meets the circle x\u00b2 + y\u00b2 = 100 where x = -6');
+  const yValue = -6 - 2;
   assert.deepEqual(yCoordinate.keys, [String(yValue)]);
-  assert.equal(9 + yValue * yValue, 25); // the point (-3, -4) is on the circle
-  assert.deepEqual(yCoordinate.slips.flatMap((slip) => slip.tokens), ['-3', String(-3 + 1)]);
+  assert.equal(36 + yValue * yValue, 100); // the point (-6, -8) is on the circle
+  assert.deepEqual(yCoordinate.slips.flatMap((slip) => slip.tokens), ['-6', String(-6 + 2)]);
   assertKeysAndSlips(yCoordinate);
 
   // y = 6 against x^2 + y^2 = 25: x^2 would be 25 - 36 < 0, so the line misses the circle.
@@ -408,19 +412,21 @@ test('run it backwards: the missing numbers are recomputed', () => {
   // The line and the curve then really do meet at x = 2.
   assert.ok(parabolaMeetsLine({ a: 1, b: 0, c: 1 }, { m: 2, k: 1 }).some((point) => point.x === 2));
 
-  // (3, 4) on x^2 + y^2 = r^2: r^2 = 25, r = 5; the point is also on y = x + 1.
-  const r = questionWith(simultaneousQuestions, 'at the point (3, 4). Find r');
-  assert.deepEqual(r.keys, [String(Math.sqrt(3 * 3 + 4 * 4))]);
-  assert.equal(3 + 1, 4);
-  assert.deepEqual(r.slips.flatMap((slip) => slip.tokens), [String(3 * 3 + 4 * 4), String(3 + 4)]);
+  // (8, 15) on x^2 + y^2 = r^2: r^2 = 289, r = 17; the point is also on y = 3x - 9.
+  const r = questionWith(simultaneousQuestions, 'at the point (8, 15). Find r');
+  assert.deepEqual(r.keys, [String(Math.sqrt(8 * 8 + 15 * 15))]);
+  assert.equal(r.keys[0], '17');
+  assert.equal(3 * 8 - 9, 15);
+  assert.deepEqual(r.slips.flatMap((slip) => slip.tokens), [String(8 * 8 + 15 * 15), String(8 + 15)]);
   assertKeysAndSlips(r);
 
-  // y = x^2 meets y = mx + c at x = 1 and x = 3: x^2 - mx - c = (x - 1)(x - 3) = x^2 - 4x + 3, so m = 4 and c = -3.
-  const line = questionWith(simultaneousQuestions, 'meets the curve y = x\u00b2 where x = 1 and where x = 3');
-  const sum = 1 + 3;
-  const product = 1 * 3;
+  // y = x^2 meets y = mx + c at x = 1 and x = 4: the points (1, 1) and (4, 16) give m + c = 1 and 4m + c = 16,
+  // so m = 5 and c = -4 (the sum and minus the product of 1 and 4).
+  const line = questionWith(simultaneousQuestions, 'meets the curve y = x\u00b2 where x = 1 and where x = 4');
+  const sum = 1 + 4;
+  const product = 1 * 4;
   assert.ok(line.keys.includes(`m=${sum},c=${-product}`) && line.keys.includes(`${sum},${-product}`));
-  for (const x of [1, 3]) assert.equal(x * x, sum * x - product);
+  for (const x of [1, 4]) assert.equal(x * x, sum * x - product);
   assert.deepEqual(line.slips.map((slip) => slip.tokens[0]), [`m=${-sum},c=${product}`, `m=${sum},c=${product}`]);
   assertKeysAndSlips(line);
 });
@@ -495,7 +501,7 @@ test('every new h2 is Higher-chipped, every figure has a title and a description
 });
 
 test('a question figure does not give its answer away in its description', () => {
-  const answers = { 'sm-lq2-d': ['(3, 5)', '(-2, 0)', '3, 5'], 'sm-lq4-d': ['(4, 3)', '(-3, -4)', '4, 3'], 'qe-ctsq1-d': ['(2, 3)', 'lowest point at'] };
+  const answers = { 'sm-lq2-d': ['(2, 1)', '(-1, -2)', '2, 1'], 'sm-lq4-d': ['(4, 3)', '(-3, -4)', '4, 3'], 'qe-ctsq1-d': ['(2, 3)', 'lowest point at'] };
   const pages = readPage('simultaneous-equations.html') + readPage('quadratic-equations.html');
   for (const [id, forbidden] of Object.entries(answers)) {
     const description = new RegExp(`<desc id="${id}">([^<]*)</desc>`).exec(pages)?.[1] ?? '';
@@ -513,7 +519,8 @@ test('the new Higher parts are listed in each page\'s "I can" checklist', () => 
 
 test('simultaneous equations keeps its Foundation route (the Higher parts link to quadratic equations instead), and the graph has no cycle', () => {
   const byId = new Map(TOPICS.map((topic) => [topic.id, topic]));
-  assert.deepEqual(byId.get('simultaneous-equations').needs, ['solving-equations']);
+  // Coordinates and straight-line graphs added as a prerequisite (owner decision, 14 Dec 2026): the page draws and reads lines.
+  assert.deepEqual(byId.get('simultaneous-equations').needs, ['solving-equations', 'coordinates-graphs']);
   assert.match(readPage('simultaneous-equations.html'), /Before you start:<\/b> this part uses <a href="quadratic-equations.html">/);
   for (const topic of TOPICS) for (const need of topic.needs) assert.ok(byId.has(need), `${topic.id} needs a known topic ${need}`);
   // A topic that needs another cannot be needed by it, directly or through others.

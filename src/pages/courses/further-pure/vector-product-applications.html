@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>More vector products</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="vector-product.html">The vector product</a>. You need to work out {m:b*c} from the components, with the middle entry the one that goes wrong; to know that the result is perpendicular to both vectors and that swapping the vectors reverses it; to find the scalar product of two vectors; and to find the length of a vector. The 3 by 3 determinant, expanded along the top row, is used too. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-scalar-triple-product">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -257,7 +258,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>2. Volumes of boxes and pointed shapes</h2>
+    <h2>2. Volumes of parallelepipeds and tetrahedra</h2>
     <p>Three vectors {m:a}, {m:b} and {m:c} that start at the same corner make the three edges of a slanted box, called a <b>parallelepiped</b>. The picture shows one. The floor of the box is the parallelogram on {m:b} and {m:c}, and its area is {m:abs(b*c)}. The vector {m:b*c} stands at right angles to that floor. So the height of the box is how far {m:a} rises along that direction: {m:abs(a)abs(cos phi)}, where {m:phi} is the angle between {m:a} and {m:b*c}.</p>
     <figure class="figure-lg">{fig:vector-product-applications-box}<figcaption>The box on {m:a=col(2, 2, 0)}, {m:b=col(0, 3, 2)} and {m:c=col(0, 0, 2)}. The three arrows start at the origin, and the other nine edges are the solid lines. The picture is not to scale along the x-axis, so the right angles do not look like right angles.</figcaption></figure>
     <p>The volume of a box is the area of its floor times its height, so it is {m:abs(b*c)abs(a)abs(cos phi)}. That is exactly the size of the scalar product of {m:a} with {m:b*c}. The scalar triple product can be negative, when {m:a} points to the other side of the floor from {m:b*c}, but a volume cannot, so you take the size.</p>
@@ -339,7 +340,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: volumes</h2>
+    <h2>Check your knowledge: volumes of parallelepipeds and tetrahedra</h2>
     <div class="q" data-answers="30" data-mode="value">
       <p class="qtext">Find the volume of the parallelepiped with edges {m:a=col(1, -2, 2)}, {m:b=col(0, 4, -1)} and {m:c=col(3, 0, -3)}. Type only the number.</p>
       <ol class="ladder"><li>Work out {m:b*c} first, then take the scalar product with {m:a}.</li><li>{m:b*c=col(-12, -3, -12)}.</li></ol>
@@ -411,7 +412,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Flat boxes: coplanar points and parallel vectors</h2>
+    <h2>3. Coplanar points and parallel vectors</h2>
     <p>If {m:a"."(b*c)=0}, the box on {m:a}, {m:b} and {m:c} has no volume: it has been squashed flat. That happens when the three vectors lie in one plane through their common start. Three vectors with this property are called <b>coplanar</b>. For example, if {m:a} can be built from {m:b} and {m:c} as {m:a=b+2c}, then {m:a} lies in the plane of {m:b} and {m:c}, and the triple product is zero.</p>
     <p>The same test works for four points. {m:A}, {m:B}, {m:C} and {m:D} lie in one plane exactly when the tetrahedron {m:ABCD} has no volume, that is when {m:vec(AB)"."(vec(AC)*vec(AD))=0}.</p>
     <p>A related test uses the vector product on its own. The length of {m:a*b} is {m:abs(a)abs(b)sin theta}, and this is zero only when {m:sin theta=0} (the vectors are parallel) or when one vector is the zero vector. So {m:a*b=0} means {m:a} and {m:b} are <b>parallel</b>. Then, if {m:vec(AB)*vec(AC)=0}, the vectors {m:vec(AB)} and {m:vec(AC)} are parallel and share the point {m:A}, so {m:A}, {m:B} and {m:C} lie on one straight line. They are <b>collinear</b>.</p>
@@ -692,10 +693,10 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. Putting it together</h2>
+    <h2>5. Heights and volumes of tetrahedra</h2>
     <p>The volume of a tetrahedron gives a quick way to find a <b>height</b>. Take the triangle {m:ABC} as the floor. Its area is {m:frac(1, 2)abs(vec(AB)*vec(AC))}. A pointed shape has volume {m:frac(1, 3)} times floor times height, so with the volume {m:V} from the triple product, the height {m:h} of {m:D} above the plane {m:ABC} satisfies {m:V=frac(1, 3)*(frac(1, 2)abs(vec(AB)*vec(AC)))*h}. Solving for {m:h}:</p>
     <p>{m:h=frac(6V, abs(vec(AB)*vec(AC)))=frac(abs(vec(AB)"."(vec(AC)*vec(AD))), abs(vec(AB)*vec(AC)))}</p>
-    <p>Two more ideas often come up. If the corners are {m:O}, and a point on each axis, {m:A(p, 0, 0)}, {m:B(0, q, 0)} and {m:C(0, 0, r)}, then the three edges are at right angles and the triple product is just {m:p q r}, so the volume is {m:frac(p q r, 6)}. And the 3 by 3 determinant is the triple product of its rows, so a transformation with matrix {m:M} multiplies every volume by {m:abs(det M)}.</p>
+    <p>Two more ideas often come up. If the corners are {m:O}, and a point on each axis, {m:A(p, 0, 0)}, {m:B(0, q, 0)} and {m:C(0, 0, r)}, then the three edges are at right angles and the triple product is {m:p q r}, so the volume is {m:frac(p q r, 6)}. And the 3 by 3 determinant is the triple product of its rows, so a transformation with matrix {m:M} multiplies every volume by {m:abs(det M)}.</p>
     <div class="key">
       <p><b>Key idea:</b> the height of {m:D} above the plane {m:ABC} is {m:h=frac(6V, abs(vec(AB)*vec(AC)))}, where {m:V} is the volume of the tetrahedron {m:ABCD}. Volumes multiply by {m:abs(det M)} under a matrix {m:M}. For corners on the axes at {m:p}, {m:q} and {m:r}, the volume is {m:frac(p q r, 6)}.</p>
     </div>
@@ -742,7 +743,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: putting it together</h2>
+    <h2>Check your knowledge: heights and volumes of tetrahedra</h2>
     <div class="q" data-answers="2/3" data-mode="value">
       <p class="qtext">{m:A(3, -2, 0)}, {m:B(-1, 3, 2)}, {m:C(2, 0, 2)} and {m:D(3, 1, 4)} are the corners of a tetrahedron. Find the height of {m:D} above the plane {m:ABC}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:vec(AB)=col(-4, 5, 2)}, {m:vec(AC)=col(-1, 2, 2)} and {m:vec(AD)=col(0, 3, 4)}.</li><li>{m:vec(AB)*vec(AC)=col(6, 6, -3)}, which has length 9.</li></ol>

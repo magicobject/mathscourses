@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Conic sections</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the A-level topics <a href="../a-level/circles.html">Circles</a> (the equation of a circle, and completing the square to find its centre) and <a href="../a-level/parametric.html">Parametric equations</a> (a point given by a parameter, and eliminating the parameter), and on <a href="matrix-transformations.html">Matrices as transformations</a> (the image of a point under a 2 by 2 matrix). The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-four-standard-conics">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -483,7 +484,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Moving a conic: translations</h2>
+    <h2>3. Translating a conic</h2>
     <p>Moving a graph {m:p} to the right and {m:q} up replaces {m:x} by {m:x-p} and {m:y} by {m:y-q}. The same rule works on every conic: the shape stays the same, and the centre (or the vertex) moves to {m:(p, q)}. Going the other way, an equation that has been multiplied out can be recognised by completing the square in {m:x} and in {m:y}.</p>
     <div class="key">
       <p><b>Key idea:</b> after a translation by {m:mat(p; q)}</p>
@@ -676,7 +677,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Moving a conic with a matrix</h2>
+    <h2>4. Transforming a conic with a matrix</h2>
     <p>A matrix moves every point of the plane, so it moves a conic too. The new curve is the <b>image</b> of the old one. To find its equation, work backwards from the new point: call the image of {m:(x, y)} the point {m:(x', y')}, write {m:x} and {m:y} in terms of {m:x'} and {m:y'}, and put those into the old equation. Then write {m:x} and {m:y} again in place of {m:x'} and {m:y'}.</p>
     <div class="key">
       <p><b>Key idea:</b> to find the image of a curve under a matrix:</p>
@@ -999,7 +1000,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">A line meets an ellipse, and the quadratic that results has discriminant 0. What does that tell you?</p>
       <ul class="options">
-        <li data-correct>The line just touches the ellipse</li>
+        <li data-correct>The line touches the ellipse at one point</li>
         <li data-why="A line that misses the ellipse gives a quadratic with no real roots, which means the discriminant is negative. A discriminant of zero means there is one repeated root.">The line misses the ellipse completely, with no common point</li>
         <li data-why="Two different points need two different roots, which means the discriminant is positive. A discriminant of zero gives a single repeated root.">The line crosses the ellipse at two different points</li>
       </ul>
@@ -1011,7 +1012,7 @@
       <ul class="options">
         <li data-correct>One, where the line touches the ellipse</li>
         <li data-why="Putting y equal to 2 into the equation gives x squared over 9 equal to 0, which has the single solution x equal to 0. The line touches the ellipse at its highest point and does not cross it.">Two, one on each side of the {m:y}-axis</li>
-        <li data-why="The highest point of the ellipse is at y equal to 2, so the line y equal to 2 does reach the ellipse. It just touches it there.">None, because the line is above the ellipse</li>
+        <li data-why="The highest point of the ellipse is at y equal to 2, so the line y equal to 2 does reach the ellipse. It touches it there.">None, because the line is above the ellipse</li>
       </ul>
       <ol class="ladder"><li>Put {m:y=2} into the equation.</li><li>{m:frac(x^2, 9)+1=1}.</li></ol>
       <div class="solution"><p>{m:frac(x^2, 9)=0} gives {m:x=0}, so the only point is {m:(0, 2)}. The line is a tangent at the highest point of the ellipse.</p></div>
@@ -1511,7 +1512,7 @@
       <li><b>Why a translation changes {m:x} to {m:x-p}.</b> A point of the new curve is {m:p} to the right of a point of the old one, so to test it against the old equation you must first move it back by {m:p}, which means subtracting {m:p} from its {m:x}-coordinate.</li>
       <li><b>Why a stretch divides inside the equation but multiplies the points.</b> A point {m:(x, y)} goes to {m:(s x, u y)}. The equation of the image tests a new point {m:(x', y')}, and the old coordinates are {m:frac(x', s)} and {m:frac(y', u)}. The curve gets bigger, but the numbers in the equation get divided.</li>
       <li><b>Why the area of an ellipse is {m:pi a b}.</b> It is the unit circle, area {m:pi}, stretched by {m:a} in one direction and {m:b} in the other. The determinant {m:a b} says by how much the area is multiplied.</li>
-      <li><b>Why a discriminant of zero means a tangent.</b> A line that is just touching has its two crossing points pushed together into one. The quadratic then has two equal roots, which is a discriminant of 0.</li>
+      <li><b>Why a discriminant of zero means a tangent.</b> A line that touches without crossing has its two crossing points pushed together into one. The quadratic then has two equal roots, which is a discriminant of 0.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">

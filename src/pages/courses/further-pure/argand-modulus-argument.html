@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Complex numbers &middot; Part 1</span>
       <h1>Argand diagram and modulus-argument form</h1>
-      <p class="lead">A complex number {m:a+bi} is a point on a plane, so it has a distance from the origin and a direction. The distance is the <b>modulus</b>. The direction is the <b>argument</b>. This page shows you how to find both, how to write a number as {m:r(cos theta+i sin theta)}, how to get back to {m:a+bi}, and why multiplying and dividing are so easy in this form.</p>
+      <p class="lead">A complex number {m:a+bi} is a point on a plane, so it has a distance from the origin and a direction. The distance is the <b>modulus</b>. The direction is the <b>argument</b>. This page shows you how to find both, how to write a number as {m:r(cos theta+i sin theta)}, how to get back to {m:a+bi}, and why multiplying and dividing are so quick in this form.</p>
       <p class="where-use"><b>Where you will use this:</b> in the next topic, Loci and regions, where a circle or a half-line is a condition on {m:abs(z)} or {m:"arg"~z}. Then in Euler&rsquo;s formula, de Moivre&rsquo;s theorem and the roots of unity. It comes back in polar coordinates, and in second-order differential equations.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Argand diagram and modulus-argument form</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="complex-arithmetic.html">Complex numbers</a>, and on A-level <a href="../a-level/radians.html">Radians</a>, <a href="../a-level/trig-compound.html">Compound angle formulae</a> and <a href="../a-level/vectors-2d.html">Vectors in 2-D</a>. You need to add, multiply and divide complex numbers, to know the exact values of sine, cosine and tangent at {m:frac(pi, 6)}, {m:frac(pi, 4)} and {m:frac(pi, 3)}, and to change between degrees and radians. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-modulus">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -164,7 +165,7 @@
       <div class="solution"><p>{m:abs(-7i)=sqrt(0^2+(-7)^2)=sqrt(49)=7}. The number is on the imaginary axis, 7 units from the origin.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="modarg" data-asks="modulus">
-      <p class="qtext">The Argand diagram shows the complex number {m:z}. Find {m:abs(z)}. Type it like <span class="typed">5</span>.</p>
+      <p class="qtext">The Argand diagram shows the complex number {m:z}. Find {m:abs(z)}. Type it like <span class="typed">12</span>.</p>
       <figure class="figure qfig">{fig:argand-modulus-argument-find-modulus}</figure>
       <ol class="ladder"><li>Read the real part and the imaginary part from the diagram. Left of the imaginary axis is negative.</li><li>Then use Pythagoras.</li></ol>
       <ul class="wrong">
@@ -277,7 +278,7 @@
       <div class="solution"><p>{m:(7+10i)-(1+2i)=6+8i}, so the distance is {m:abs(6+8i)=sqrt(36+64)=sqrt(100)=10}.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="modarg" data-asks="modulus">
-      <p class="qtext">{m:z=4+i} and {m:w=-1+3i}. Find {m:abs(z+w)}. Type it like <span class="typed">5</span>.</p>
+      <p class="qtext">{m:z=4+i} and {m:w=-1+3i}. Find {m:abs(z+w)}. Type it like <span class="typed">12</span>.</p>
       <ol class="ladder"><li>Add {m:z} and {m:w} first.</li><li>Then find the modulus of the sum.</li></ol>
       <ul class="wrong">
         <li data-if="sqrt(17)+sqrt(10)">That is {m:abs(z)+abs(w)}. The modulus of a sum is not the sum of the moduli. Add the numbers first.</li>
@@ -314,7 +315,7 @@
   <div class="wrap narrow">
     <h2>3. The argument</h2>
     <p>The <b>argument</b> of {m:z}, written {m:"arg"~z}, is the angle the arrow makes with the positive real axis. Measure it anticlockwise: an anticlockwise angle is positive, and a clockwise one is negative. This page works in radians unless a question says degrees.</p>
-    <p>You can add or subtract a whole number of full turns, {m:2pi}, and still be pointing the same way. So a number has many arguments. To have just one answer, we pick the one in the range {m:-pi<theta<=pi}. This is the <b>principal argument</b>. It excludes {m:-pi} so that the negative real axis has only one argument, {m:pi}. A number above the real axis has a positive argument, and a number below it has a negative one. The number 0 has no direction, so {m:"arg"~0} is not defined.</p>
+    <p>You can add or subtract a whole number of full turns, {m:2pi}, and still be pointing the same way. So a number has many arguments. To have a single answer, we pick the one in the range {m:-pi<theta<=pi}. This is the <b>principal argument</b>. It excludes {m:-pi} so that the negative real axis has only one argument, {m:pi}. A number above the real axis has a positive argument, and a number below it has a negative one. The number 0 has no direction, so {m:"arg"~0} is not defined.</p>
     <p>On the axes you can read the argument straight off: for a positive real number it is 0, for a positive multiple of {m:i} it is {m:frac(pi, 2)}, for a negative real number it is {m:pi}, and for a negative multiple of {m:i} it is {m:-frac(pi, 2)}.</p>
     <p>Anywhere else, follow three steps. First sketch the number, to see which quarter of the plane it is in. Next find the <b>acute angle</b> {m:phi} that the arrow makes with the nearer part of the real axis: {m:tan phi=frac(abs(b), abs(a))}, so {m:phi=arctan(frac(abs(b), abs(a)))}, using the sizes of {m:a} and {m:b} and ignoring their signs. ({m:arctan(x)} is another name for {m:tan^(-1)(x)}, the inverse tangent. On most calculators the key is marked {m:tan^(-1)}.) Here {m:phi} is always acute, so it is never negative. Then use the quarter:</p>
     <ul>
@@ -771,7 +772,7 @@
       <div class="solution"><p>{m:a=8cos(150deg)=8*(-frac(sqrt(3), 2))=-4sqrt(3)} and {m:b=8sin(150deg)=8*frac(1, 2)=4}. So {m:z=-4sqrt(3)+4i}.</p></div>
     </div>
     <div class="q" data-answers="-4i" data-mode="complex">
-      <p class="qtext">Write {m:z=(4, -frac(pi, 2))} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i, or just 5i</span>.</p>
+      <p class="qtext">Write {m:z=(4, -frac(pi, 2))} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>, or like <span class="typed">5i</span>.</p>
       <ol class="ladder"><li>{m:cos(-frac(pi, 2))=0} and {m:sin(-frac(pi, 2))=-1}.</li><li>The sine goes with the {m:i}.</li></ol>
       <ul class="wrong">
         <li data-if="-4">That is the imaginary part, {m:4sin(-frac(pi, 2))=-4}, written without its {m:i}. The sine is the imaginary part, so it goes with {m:i}.</li>
@@ -780,7 +781,7 @@
       <div class="solution"><p>{m:a=4cos(-frac(pi, 2))=4*0=0} and {m:b=4sin(-frac(pi, 2))=4*(-1)=-4}. So {m:z=-4i}, which is 4 units straight down.</p></div>
     </div>
     <div class="q" data-answers="-5" data-mode="complex">
-      <p class="qtext">Write {m:z=(5, pi)} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i, or just 5</span>.</p>
+      <p class="qtext">Write {m:z=(5, pi)} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>, or like <span class="typed">7</span>.</p>
       <ol class="ladder"><li>{m:pi} is half a turn: pointing along the negative real axis.</li><li>{m:cos(pi)=-1} and {m:sin(pi)=0}.</li></ol>
       <ul class="wrong">
         <li data-if="5">{m:cos(pi)=-1}, not 1. Half a turn points to the left, so the real part is negative.</li>
@@ -803,8 +804,8 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>6. Multiplying and dividing</h2>
-    <p>Modulus-argument form makes products and quotients easy. Try it with numbers first. {m:(1+i)(1+i)=1+2i+i^2=2i}. Now {m:1+i} has modulus {m:sqrt(2)} and argument {m:frac(pi, 4)}. And {m:2i} has modulus 2 and argument {m:frac(pi, 2)}. The moduli multiplied: {m:sqrt(2)*sqrt(2)=2}. The arguments added: {m:frac(pi, 4)+frac(pi, 4)=frac(pi, 2)}. This always happens.</p>
+    <h2>6. Multiplying and dividing in modulus-argument form</h2>
+    <p>Modulus-argument form makes products and quotients quick. Try it with numbers first. {m:(1+i)(1+i)=1+2i+i^2=2i}. Now {m:1+i} has modulus {m:sqrt(2)} and argument {m:frac(pi, 4)}. And {m:2i} has modulus 2 and argument {m:frac(pi, 2)}. The moduli multiplied: {m:sqrt(2)*sqrt(2)=2}. The arguments added: {m:frac(pi, 4)+frac(pi, 4)=frac(pi, 2)}. This always happens.</p>
     <p>To see why, take {m:z_1=r_1(cos theta_1+i sin theta_1)} and {m:z_2=r_2(cos theta_2+i sin theta_2)}, and multiply them. The lengths {m:r_1} and {m:r_2} multiply as a factor. In what is left, the real part is {m:cos theta_1 cos theta_2-sin theta_1 sin theta_2}, which is {m:cos(theta_1+theta_2)}. The imaginary part is {m:sin theta_1 cos theta_2+cos theta_1 sin theta_2}, which is {m:sin(theta_1+theta_2)}. Both are the compound angle formulae from A-level.</p>
     <p>So the product has modulus {m:r_1r_2} and argument {m:theta_1+theta_2}: to multiply, <b>multiply the moduli and add the arguments</b>. To divide, <b>divide the moduli and subtract the arguments</b>: the quotient {m:frac(z_1, z_2)} has modulus {m:frac(r_1, r_2)} and argument {m:theta_1-theta_2}.</p>
     <p>In symbols: {m:abs(z_1z_2)=abs(z_1)abs(z_2)}, {m:abs(frac(z_1, z_2))=frac(abs(z_1), abs(z_2))}, {m:"arg"~(z_1z_2)="arg"~z_1+"arg"~z_2} and {m:"arg"~(frac(z_1, z_2))="arg"~z_1-"arg"~z_2}.</p>
@@ -866,7 +867,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: multiplying and dividing</h2>
+    <h2>Check your knowledge: multiplying and dividing in modulus-argument form</h2>
     <div class="q" data-answers="(6, 7pi/12)" data-mode="modarg">
       <p class="qtext">{m:z_1=3(cos(frac(pi, 4))+i sin(frac(pi, 4)))} and {m:z_2=2(cos(frac(pi, 3))+i sin(frac(pi, 3)))}. Find {m:z_1z_2} in modulus-argument form. Type it like <span class="typed">(2, pi/3)</span>.</p>
       <ol class="ladder"><li>Multiply the moduli.</li><li>Add the arguments: {m:frac(pi, 4)+frac(pi, 3)}, with a common denominator of 12.</li></ol>

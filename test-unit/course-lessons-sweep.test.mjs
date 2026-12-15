@@ -47,6 +47,8 @@ test('every course is found, so none of the checks below passes by scanning noth
 
 // ---------------------------------------------------------------------------------------------------------------
 // Wording (guide section 2): "just", "simply", "easy", "obviously" and "clearly" are banned.
+// The count covers the data-why, data-if and data-say attributes too. The counts the fixture gained when it began to
+// read them are KNOWN, awaiting the clarity batches (the file is JSON and cannot hold a comment).
 // Many pages still use one of them, often harmlessly ("as simply as possible", "easy ones" for estimating) and
 // sometimes not ("is easy"). Each page's current count is in the known file: a page may not say any of these more
 // often than that, and a page not in the file may not say them at all. Lower a count when you fix a page.
@@ -54,9 +56,14 @@ test('every course is found, so none of the checks below passes by scanning noth
 const BANNED_WORDS = ['just', 'simply', 'easy', 'easily', 'obviously', 'clearly'];
 const knownWording = JSON.parse(readFileSync(new URL('./fixtures/course-lessons-known-wording.json', import.meta.url), 'utf8'));
 
-/** How many times each banned word appears in the words a student reads on a page source. */
+/** The attributes whose text a student reads: the "why" under a question, the message for a wrong answer, the line read aloud. */
+const STUDENT_READ_ATTRIBUTES = /\sdata-(?:why|if|say)="([^"]*)"/g;
+
+/** How many times each banned word appears in the words a student reads on a page source, attributes included. */
 export function bannedWordCounts(html) {
-  const text = plainText(html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')).toLowerCase();
+  const withoutScripts = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ');
+  const attributeText = [...withoutScripts.matchAll(STUDENT_READ_ATTRIBUTES)].map((match) => plainText(match[1].replace(/&quot;/g, '"'))).join(' ');
+  const text = `${plainText(withoutScripts)} ${attributeText}`.toLowerCase();
   const counts = {};
   for (const word of BANNED_WORDS) {
     const count = (text.match(new RegExp(`(?<![\\w-])${word}(?![\\w])`, 'g')) ?? []).length;
@@ -69,6 +76,11 @@ test('the banned-word counter finds the words and leaves similar words alone', (
   assert.deepEqual(bannedWordCounts('<p>This is just easy. It is {m:x} just so, obviously.</p>'), { just: 2, easy: 1, obviously: 1 });
   assert.deepEqual(bannedWordCounts('<p>A justice system is uneasy about clearance.</p>'), {});
   assert.deepEqual(bannedWordCounts('<script>just easy</script><p>Fine.</p>'), {});
+});
+
+test('the banned-word counter also reads the data-why, data-if and data-say attributes', () => {
+  assert.deepEqual(bannedWordCounts('<div class="q" data-why="You just add them." data-say="That is easy."><ul class="wrong"><li data-if="5">Simply wrong.</li></ul></div>'), { just: 1, easy: 1, simply: 1 });
+  assert.deepEqual(bannedWordCounts('<div data-why="Clearly it is &quot;obviously&quot; so" data-answers="just"></div>'), { clearly: 1, obviously: 1 });
 });
 
 test('no page says just, simply, easy, easily, obviously or clearly more often than it did when this check was added', () => {
@@ -97,35 +109,82 @@ test('the known-wording file names real pages and real words, and never the A-le
 const isKnown = (known, file, text) => known.some((entry) => entry.file === file && text.startsWith(entry.questionStartsWith));
 
 // "Type it like ..." shows the right form, never the right value.
+// The first two are old. The rest were found when the check began to read the intro paragraph and every <span class="typed">:
+// KNOWN, awaiting the clarity batches (fix the question, then delete the entry).
 const KNOWN_TYPE_IT_LIKE_SAMPLES_THAT_ARE_THE_ANSWER = [
+  { file: 'further-pure/complex-equations.html', questionStartsWith: '1+2i, 1-2i' },
+  { file: 'further-pure/complex-equations.html', questionStartsWith: '-1+sqrt(2)i, -1-sqrt(2)i' },
+  { file: 'further-pure/groups.html', questionStartsWith: '3 or 6' },
   { file: 'a-level/vectors-2d.html', questionStartsWith: '1/2(a+b)' },
   { file: 'a-level/vectors-2d.html', questionStartsWith: 'a+1/2c' },
-  { file: 'further-pure/argand-modulus-argument.html', questionStartsWith: '5' },
-  { file: 'further-pure/complex-loci.html', questionStartsWith: '3-2i' },
-  { file: 'further-pure/de-moivre.html', questionStartsWith: '1/2+sqrt(3)i/2' },
-  { file: 'further-pure/further-loci-transformations.html', questionStartsWith: '3sqrt(2)' },
-  { file: 'further-pure/t-formulae.html', questionStartsWith: '3pi/4' },
 ];
 
-/** The "Type it like ..." sample in a question's text, if it has one. */
-export const typeItLikeSampleOf = (questionHtml) => plainText(questionTextOf(questionHtml)).match(/Type it like ([^.]*(?:\.\d[^.]*)*)\./i)?.[1];
+/**
+ * Every typed question of a page with the notes that govern it: the intro paragraphs and section notes that come before
+ * it in its own section (a "Type it like" sample is often given there once for the whole set).
+ */
+export function typedQuestionsWithIntro(html) {
+  const chunks = html.split('<div class="q"');
+  let offset = chunks[0].length;
+  const found = [];
+  for (const chunk of chunks.slice(1)) {
+    const sectionStart = html.lastIndexOf('<section', offset);
+    const intro = [...html.slice(Math.max(sectionStart, 0), offset).matchAll(/<p class="[^"]*\b(?:intro|[a-z-]*note)\b[^"]*"[^>]*>[\s\S]*?<\/p>/g)].map((match) => match[0]).join(' ');
+    const question = chunk.split(/<div class="q"|<\/section>/)[0];
+    if (!isMultipleChoice(question)) found.push({ question, intro });
+    offset += '<div class="q"'.length + chunk.length;
+  }
+  return found;
+}
+
+const SAMPLE_SENTENCE = /Type it like ([^.]*(?:\.\d[^.]*)*)\./i;
+
+/** The "Type it like ..." sample in a question's text, or failing that in the intro that governs it, if either has one. */
+export const typeItLikeSampleOf = (questionHtml, introHtml = '') => plainText(questionTextOf(questionHtml)).match(SAMPLE_SENTENCE)?.[1] ?? plainText(introHtml).match(SAMPLE_SENTENCE)?.[1];
+
+/** Every sample the student is shown how to type: the whole "Type it like" sentence, and each <span class="typed"> in the text and the intro. */
+export function typedSamplesOf(questionHtml, introHtml = '') {
+  const shown = `${questionTextOf(questionHtml)} ${introHtml}`;
+  const spans = [...shown.matchAll(/<span class="typed">([\s\S]*?)<\/span>/g)].map((match) => plainText(match[1]));
+  const sentence = typeItLikeSampleOf(questionHtml, introHtml)?.trim();
+  return sentence === undefined ? spans : [sentence, ...spans];
+}
+
+/** The first sample shown for this question that is, once spaces are squashed, one of its answer keys. */
+export function sampleThatIsTheAnswer(questionHtml, introHtml = '') {
+  const keys = splitList(attributeOf(questionHtml, 'data-answers')).map(squash);
+  return typedSamplesOf(questionHtml, introHtml).find((sample) => keys.includes(squash(sample)));
+}
 
 test('the "Type it like" finder reads the sample and ignores a full stop inside a number', () => {
   assert.equal(typeItLikeSampleOf('<p class="qtext">Find x. Type it like 3.5 or 2/3.</p>'), '3.5 or 2/3');
   assert.equal(typeItLikeSampleOf('<p class="qtext">Find x.</p>'), undefined);
 });
 
+test('the "Type it like" finder also reads a sample given in the intro that governs the question', () => {
+  assert.equal(typeItLikeSampleOf('<p class="qtext">Find x.</p>', '<p class="intro">Give each answer in full. Type it like 5sqrt2.</p>'), '5sqrt2');
+});
+
+test('a typed sample that is an answer is found, whole or as one of several, in the text or in the intro', () => {
+  const question = (text) => `<div class="q" data-answers="i;3-2i" data-mode="exact"><p class="qtext">${text}</p></div>`;
+  assert.equal(sampleThatIsTheAnswer(question('Find z. Type it like <span class="typed">3 - 2i</span>.')), '3 - 2i');
+  assert.equal(sampleThatIsTheAnswer(question('Find z. Type it like <span class="typed">4+i</span>, or as <span class="typed">i</span>.')), 'i');
+  assert.equal(sampleThatIsTheAnswer(question('Find z.'), '<p class="intro">Type it like <span class="typed">i</span>.</p>'), 'i');
+  assert.equal(sampleThatIsTheAnswer(question('Find z. Type it like <span class="typed">4+i</span>.')), undefined);
+});
+
+test('a typed question is given the intro paragraphs of its own section and no other', () => {
+  const html = '<section><p class="intro">One.</p><div class="q" data-answers="1"><p class="qtext">A</p></div></section><section><div class="q" data-answers="2"><p class="qtext">B</p></div></section>';
+  assert.deepEqual(typedQuestionsWithIntro(html).map(({ intro }) => plainText(intro)), ['One.', '']);
+});
+
 test('no "Type it like" sample is itself the answer, except the ones already listed', () => {
   const faults = [];
   for (const { file, html } of coursePages) {
-    for (const question of typedQuestionsOf(html)) {
-      const sample = typeItLikeSampleOf(question);
-      if (sample === undefined) continue;
-      const keys = splitList(attributeOf(question, 'data-answers'));
-      if (!keys.some((key) => squash(key) === squash(sample))) continue;
-      const entry = `${file}: sample "${sample.trim()}" is the answer`;
-      if (isKnown(KNOWN_TYPE_IT_LIKE_SAMPLES_THAT_ARE_THE_ANSWER, file, sample.trim())) continue;
-      faults.push(entry);
+    for (const { question, intro } of typedQuestionsWithIntro(html)) {
+      const sample = sampleThatIsTheAnswer(question, intro)?.trim();
+      if (sample === undefined || isKnown(KNOWN_TYPE_IT_LIKE_SAMPLES_THAT_ARE_THE_ANSWER, file, sample)) continue;
+      faults.push(`${file}: sample "${sample}" is the answer`);
     }
   }
   assert.deepEqual(faults, []);
@@ -134,10 +193,7 @@ test('no "Type it like" sample is itself the answer, except the ones already lis
 test('every listed "Type it like" fault is still there (fix the question, then delete its entry)', () => {
   const stillThere = KNOWN_TYPE_IT_LIKE_SAMPLES_THAT_ARE_THE_ANSWER.filter(({ file, questionStartsWith }) => {
     const page = coursePages.find((candidate) => candidate.file === file);
-    return typedQuestionsOf(page.html).some((question) => {
-      const sample = typeItLikeSampleOf(question)?.trim();
-      return sample?.startsWith(questionStartsWith) && splitList(attributeOf(question, 'data-answers')).some((key) => squash(key) === squash(sample));
-    });
+    return typedQuestionsWithIntro(page.html).some(({ question, intro }) => sampleThatIsTheAnswer(question, intro)?.trim().startsWith(questionStartsWith));
   });
   assert.deepEqual(stillThere, KNOWN_TYPE_IT_LIKE_SAMPLES_THAT_ARE_THE_ANSWER);
 });
@@ -147,7 +203,6 @@ test('every listed "Type it like" fault is still there (fix the question, then d
 const KNOWN_FIGURES_THAT_GIVE_A_TYPED_ANSWER = [
   { file: 'gcse/bearings.html', questionStartsWith: 'The key is 128' },
   { file: 'gcse/place-value.html', questionStartsWith: 'The key is 5.2' },
-  { file: 'gcse/probability-basics.html', questionStartsWith: 'The key is 0.4' },
   { file: 'gcse/shapes-angles.html', questionStartsWith: 'The key is 123' },
   { file: 'ks2/y4-data', questionStartsWith: 'The key is 750' },
   { file: 'ks2/y4-rounding', questionStartsWith: 'The key is 300' },
@@ -204,6 +259,55 @@ test('every listed figure fault is still there (fix the figure, then delete its 
   const stillThere = (known, finder) => known.filter(({ file, questionStartsWith }) => finder(coursePages.find((page) => page.file === file).html).some((text) => text.startsWith(questionStartsWith)));
   assert.deepEqual(stillThere(KNOWN_FIGURES_THAT_GIVE_A_TYPED_ANSWER, typedAnswersInFigures), KNOWN_FIGURES_THAT_GIVE_A_TYPED_ANSWER);
   assert.deepEqual(stillThere(KNOWN_FIGURES_THAT_GIVE_A_CHOICE_ANSWER, choiceAnswersInFigures), KNOWN_FIGURES_THAT_GIVE_A_CHOICE_ANSWER);
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// A check-line (the hidden "Check" answer) belongs inside a worked or faded example: the print book refuses any other
+// (scripts/print/render.mjs counts the answer checks it can print).
+// ---------------------------------------------------------------------------------------------------------------
+const VOID_ELEMENTS = new Set(['br', 'hr', 'img', 'input', 'meta', 'link', 'source', 'wbr', 'col']);
+
+/** How many <details class="check-line"> sit outside every element whose class includes worked or faded. */
+export function checkLinesOutsideAnExample(html) {
+  const stack = [];
+  let outside = 0;
+  const source = html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ');
+  for (const [tag, closing, name, attributes] of source.matchAll(/<(\/?)([a-z][a-z0-9]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/gi)) {
+    const element = name.toLowerCase();
+    if (closing) {
+      const openedAt = stack.map((open) => open.element).lastIndexOf(element);
+      if (openedAt >= 0) stack.length = openedAt;
+      continue;
+    }
+    const classes = (attributes.match(/\sclass="([^"]*)"/)?.[1] ?? '').split(/\s+/);
+    if (element === 'details' && classes.includes('check-line') && !stack.some((open) => open.isExample)) outside += 1;
+    if (!VOID_ELEMENTS.has(element) && !tag.endsWith('/>')) stack.push({ element, isExample: classes.includes('worked') || classes.includes('faded') });
+  }
+  return outside;
+}
+
+test('the check-line finder counts one outside a worked or faded example and not one inside', () => {
+  const checkLine = '<details class="check-line"><summary>Check</summary>1</details>';
+  assert.equal(checkLinesOutsideAnExample(`<div class="worked faded"><p>x<br></p><div class="step">${checkLine}</div></div>`), 0);
+  assert.equal(checkLinesOutsideAnExample(`<div class="worked"><p>x</p></div><div class="q">${checkLine}</div>`), 1);
+  assert.equal(checkLinesOutsideAnExample(`<div class="q"><details class="recap"></details>${checkLine}${checkLine}</div>`), 2);
+});
+
+/**
+ * Only the GCSE book is printed (scripts/build-docx.mjs and scripts/print/ build GCSE only), and the print book refuses a
+ * check-line it cannot place (scripts/print/render.mjs, near line 444). Other courses use check-lines elsewhere by
+ * design, such as KS3's closing "Check my answer" say-it list, so they are not checked.
+ */
+const PRINTED_COURSES = ['gcse'];
+
+test('no printed course page has a check-line outside a worked or faded example', () => {
+  const faults = [];
+  for (const { file, course, html } of coursePages) {
+    if (!PRINTED_COURSES.includes(course)) continue;
+    const found = checkLinesOutsideAnExample(html);
+    if (found > 0) faults.push(`${file}: ${found} check-lines outside an example`);
+  }
+  assert.deepEqual(faults, []);
 });
 
 // ---------------------------------------------------------------------------------------------------------------

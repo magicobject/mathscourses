@@ -15,6 +15,13 @@ it on the board; students can browse it too. Linked from the Teachers page.
   365 days (29 February repeats 28 February). So starter 73 is always Pi Day, and the starters placed on a date that suits
   them (listed at the top of `calendar.mjs`) stay on it in leap years. The order is in `calendar.mjs`: dated starters on
   their day, the rest mixed so that neighbouring days have different themes.
+- Starters 1 to 365 are the calendar. Any after 365 are extras (decision, 14 Dec 2026: new life stories are added on top,
+  not swapped in): they are never today's starter, but the list, search, Random, Previous and Next reach them.
+- **My class** (Key Stage 3 or GCSE) is a picker on every starter page and the front page. A starter suits a class if its
+  `level` is that stage or younger. With a class chosen, the list shows only starters that suit it, and Today's starter,
+  Random, Previous and Next skip to the nearest one that does. The choice is kept on the device only (`localStorage`,
+  key `mc-starters-class`, named on the privacy page); nothing is sent. Every starter page has an "All starters" button
+  back to the list.
 - `/starters/?n=42` goes to starter 42. Previous and next wrap round. The arrow keys move between starters, and
   "Present full screen" hides the site's header and footer and enlarges the text.
 
@@ -49,7 +56,7 @@ must never give the answer away: label unknowns `?` or with a letter, and use on
   `class="st-soft"` for a light shaded area with no text on it. The colours and their contrast are in
   `public/css/starters.css`. Keep labels large enough to read on a phone at 320px.
 - **Photo** (`kind: 'photo'`): the file goes in `public/images/starters/` (about 900px wide, small), with `width`,
-  `height`, `alt`, an optional `caption`, a `credit` (author and source, no web address) and a `licence`: `CC0`,
+  `height`, `alt`, an optional `caption`, a `credit` (author and source; the only address allowed is the licence's, written without `https://` or `www`, as CC BY and CC BY-SA ask for it, and it is plain text, not a link) and a `licence`: `CC0`,
   `public domain`, `CC BY` or `CC BY-SA`. Confirm the licence on the source's own page before adding a photo, and
   put the licence name and version in the credit for CC BY and CC BY-SA. The page shows the credit under the photo.
 

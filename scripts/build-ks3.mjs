@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, ENFORCE_KNOW_MORE, loadUnits, loadGlossary, buildUnitGraph, syllabusOrder, splitIntoTerms } from '../src/book/ks3/load.mjs';
-import { expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, renderGlossaryPage, extractKey } from './book-lib.mjs';
+import { expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, renderRoadmap, renderGlossaryPage, extractKey } from './book-lib.mjs';
 import { renderLivePrereqs, addStartButton, keepTogether, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
@@ -117,6 +117,10 @@ const nextLiveUnit = (u) => teachingOrder.slice(teachingOrder.indexOf(u.id) + 1)
 const usage = new Map();
 
 // Each unit page is built once: the hub reads its question counts from it, and the page list below writes it.
+// Years whose every unit page has the roadmap ("The plan for this unit"). The owner's rollout (14 Dec 2026) adds one year
+// at a time; when all three are here, every KS3 unit has one, and a new unit must too.
+const ROADMAP_YEARS = [7, 8, 9];
+
 const builtUnits = new Map();
 const unitHtml = (u) => {
   if (!builtUnits.has(u.id)) builtUnits.set(u.id, renderUnit(u));
@@ -133,6 +137,9 @@ function renderUnit(u) {
     .replaceAll('{unlocks}', () => renderUnlocks(u.id, graph))
     .replaceAll('{words}', () => renderWords(u.id, graph, glossaryById));
   html = addHeadingIds(html);
+  // The roadmap: every unit in a year listed in ROADMAP_YEARS must have one (docs/course-lessons.md).
+  if (ROADMAP_YEARS.includes(u.year) && !html.includes('{roadmap}')) throw new Error(`ks3 ${u.id}: a Year ${u.year} unit needs {roadmap} after its breadcrumb`);
+  html = renderRoadmap(html, `ks3 ${u.id}`, {}, { title: 'The plan for this unit' });
   html = addStartButton(html, u.id, { book: BOOK, cls: 'ks3-start', label: 'Start the unit' });
   // The eyebrow names the unit's place in its year; the end of the page offers the hub and the next live unit.
   html = html.replace(/(<span class="eyebrow">[^<]*)(<\/span>)/, (_, start, end) => `${start} &middot; Unit ${u.number} of ${u.yearCount}${end}`);
