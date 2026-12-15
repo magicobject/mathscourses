@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 
-const pageFolders = ['a-level', 'further-pure', 'a-level-statistics', 'a-level-mechanics', 'further-statistics'].map((course) => new URL(`../src/pages/courses/${course}/`, import.meta.url));
+const pageFolders = ['a-level', 'further-pure', 'a-level-statistics', 'a-level-mechanics', 'further-statistics', 'further-mechanics'].map((course) => new URL(`../src/pages/courses/${course}/`, import.meta.url));
 
 // Pages where "the top is", "top and bottom", "tops" and "bottoms" mean a position and not a fraction's part: the
 // upper curve and the limits on an integral sign (area between curves, definite integrals), the top of a wheel

@@ -983,3 +983,8 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
   const top = Math.max(0, Math.floor(Math.min(pathTop, speedLabelTop, componentLabelsTop, arrowStartY - ARROWHEAD_HALF_WIDTH, ...wallTops) - PATH_TOP_MARGIN));
   return wrap('projectilePath', { id, title, desc }, WIDTH, groundY + (labels.range ? 100 : 40) + (components && height === 0 && labels.range ? 70 : 0), parts.join(''), extra, '', top);
 }
+
+// The drawing helpers the Further Mechanics figure library (src/book/fmech/figure-lib.mjs) builds on, so its arrows,
+// labels and wrapper are exactly these (the same three arrow styles, the same title and desc checks). Exporting them
+// changes no figure this file draws.
+export const DRAWING_HELPERS = Object.freeze({ fmt, num, esc, wrap, arrowSvg, labelBeyond, keySvg, requireMeta, requireNumbers, requireLabel });

@@ -1,0 +1,63 @@
+/* The Further Mechanics book (public/courses/further-mechanics/). Hand-maintained, like book.css. Loaded after
+   book.css, book-alevel.css (the maths and figure styles every advanced book shares, and the .chip-other-book style
+   for a prerequisite in another book) and book-mech.css (the mechanics figures: force, velocity and acceleration
+   arrows, bodies, surfaces), which this course reuses.
+
+   COLOUR TOKENS: the seven strands reuse seven of the A-level colour pairs, which were computed against WCAG AA (text
+   colour on white, paper, paper-dim and its own tint; see the table at the top of book-alevel.css):
+     fm-momentum  = coordinate       #1a5bb0   6.63 / 6.09 / 5.48 / 5.46
+     fm-energy    = exponentials     #a14400   6.28 / 5.77 / 5.19 / 5.17
+     fm-elastic   = algebra          #6a3aa2   7.66 / 7.04 / 6.33 / 6.23
+     fm-circular  = trigonometry     #1c7338   5.90 / 5.42 / 4.87 / 4.90
+     fm-variable  = differentiation  #ad1f5c   6.71 / 6.17 / 5.55 / 5.41
+     fm-centres   = integration      #3a3fa8   8.55 / 7.85 / 7.06 / 6.90
+     fm-models    = proof            #44546a   7.71 / 7.09 / 6.37 / 6.34
+   Nothing new is invented here, so there is nothing new to measure. Colour is never the only signal: every chip,
+   node and legend entry carries the strand's name. */
+
+:root{
+  --c-fm-momentum:var(--c-al-coordinate);       --t-fm-momentum:var(--t-al-coordinate);
+  --c-fm-energy:var(--c-al-exponentials);       --t-fm-energy:var(--t-al-exponentials);
+  --c-fm-elastic:var(--c-al-algebra);           --t-fm-elastic:var(--t-al-algebra);
+  --c-fm-circular:var(--c-al-trigonometry);     --t-fm-circular:var(--t-al-trigonometry);
+  --c-fm-variable:var(--c-al-differentiation);  --t-fm-variable:var(--t-al-differentiation);
+  --c-fm-centres:var(--c-al-integration);       --t-fm-centres:var(--t-al-integration);
+  --c-fm-models:var(--c-al-proof);              --t-fm-models:var(--t-al-proof);
+}
+
+.book.strand-fm-momentum,.pyr-node.strand-fm-momentum,.g-entry.strand-fm-momentum{--strand:var(--c-fm-momentum);--tint:var(--t-fm-momentum);}
+.book.strand-fm-energy,.pyr-node.strand-fm-energy,.g-entry.strand-fm-energy{--strand:var(--c-fm-energy);--tint:var(--t-fm-energy);}
+.book.strand-fm-elastic,.pyr-node.strand-fm-elastic,.g-entry.strand-fm-elastic{--strand:var(--c-fm-elastic);--tint:var(--t-fm-elastic);}
+.book.strand-fm-circular,.pyr-node.strand-fm-circular,.g-entry.strand-fm-circular{--strand:var(--c-fm-circular);--tint:var(--t-fm-circular);}
+.book.strand-fm-variable,.pyr-node.strand-fm-variable,.g-entry.strand-fm-variable{--strand:var(--c-fm-variable);--tint:var(--t-fm-variable);}
+.book.strand-fm-centres,.pyr-node.strand-fm-centres,.g-entry.strand-fm-centres{--strand:var(--c-fm-centres);--tint:var(--t-fm-centres);}
+.book.strand-fm-models,.pyr-node.strand-fm-models,.g-entry.strand-fm-models{--strand:var(--c-fm-models);--tint:var(--t-fm-models);}
+
+.chip-fm-momentum{background:var(--t-fm-momentum);color:var(--c-fm-momentum);}
+.chip-fm-energy{background:var(--t-fm-energy);color:var(--c-fm-energy);}
+.chip-fm-elastic{background:var(--t-fm-elastic);color:var(--c-fm-elastic);}
+.chip-fm-circular{background:var(--t-fm-circular);color:var(--c-fm-circular);}
+.chip-fm-variable{background:var(--t-fm-variable);color:var(--c-fm-variable);}
+.chip-fm-centres{background:var(--t-fm-centres);color:var(--c-fm-centres);}
+.chip-fm-models{background:var(--t-fm-models);color:var(--c-fm-models);}
+
+/* Further Mechanics figures (src/book/fmech/figure-lib.mjs). They draw with the classes of book-mech.css and
+   book-alevel.css (force, velocity and acceleration arrows, .body-particle, .axis, .tick, .guide, .svg-t), so no new
+   colour pairing is introduced. A collisionLine's wall is the hatched .surface of book-mech.css; an energyBars bar is
+   told apart by its hatch pattern and its label, never by colour alone: kinetic energy is solid ink-outlined, each
+   other kind has its own hatch drawn in ink (--ink on the paper, the body text pairing). */
+.graph-svg .energy-bar{stroke:var(--ink);stroke-width:2;}
+.graph-svg .energy-hatch line{stroke:var(--ink);stroke-width:2;}
+.graph-svg .energy-solid{fill:var(--tint,var(--paper-dim));}
+.graph-svg .row-rule{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 6;}
+@media (forced-colors:active){
+  .graph-svg .energy-bar{stroke:CanvasText;}
+  .graph-svg .energy-hatch line{stroke:CanvasText;}
+  .graph-svg .energy-solid{fill:Canvas;}
+}
+
+/* At 320px and below the floating calculator and back-to-top buttons sit over the end of a worked example's lines,
+   so a worked example keeps clear of them on the right (as Further Statistics). */
+@media (max-width:320px){
+  .book[class*="strand-fm-"] .worked{padding-right:56px;}
+}

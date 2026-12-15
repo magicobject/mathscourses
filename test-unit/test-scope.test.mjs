@@ -111,10 +111,10 @@ test('Further Statistics files are never filed under Further Pure or A-level Sta
 test('Mechanics-only changes run the Mechanics specs and nothing else', () => {
   for (const files of [
     ['src/book/mech/topics.mjs'],
-    ['src/book/mech/figure-lib.mjs', 'src/book/mech/figures/suvat.mjs', 'src/book/mech/glossary/suvat.mjs'],
+    ['src/book/mech/figures/suvat.mjs', 'src/book/mech/glossary/suvat.mjs'],
     ['src/pages/courses/a-level-mechanics/index.html', 'src/pages/courses/a-level-mechanics/suvat.html'],
     ['scripts/build-mech.mjs'],
-    ['public/css/book-mech.css', 'test/mech-book.spec.ts', 'test/support/mech-pages.ts', 'test/support/mech-figure-samples.mjs', 'test-unit/mech.test.mjs', 'test-unit/mech-figures.test.mjs'],
+    ['test/mech-book.spec.ts', 'test/support/mech-pages.ts', 'test/support/mech-figure-samples.mjs', 'test-unit/mech.test.mjs', 'test-unit/mech-figures.test.mjs'],
     ['src/book/mech/glossary.mjs', 'docs/alevel-mechanics-plan.md'],
   ]) {
     assert.deepEqual(testScopeFor(files), { course: 'mech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/mech-'] }, files.join(', '));
@@ -124,6 +124,33 @@ test('Mechanics-only changes run the Mechanics specs and nothing else', () => {
 test('Mechanics files with shared engine files or another course run everything', () => {
   for (const other of ['scripts/topic-book-lib.mjs', 'scripts/build-topic-book.mjs', 'scripts/book-lib.mjs', 'public/css/book-alevel.css', 'src/book/stats/topics.mjs', 'src/book/topics.mjs', 'src/pages/courses/a-level/binomial-positive.html', 'src/pages/courses/a-level-statistics/binomial.html']) {
     assert.equal(testScopeFor(['src/book/mech/topics.mjs', other]).playwrightFilters, 'all', other);
+  }
+});
+
+test('the Mechanics figure library and stylesheet are shared: Further Mechanics uses them too, so a change runs everything', () => {
+  for (const shared of ['src/book/mech/figure-lib.mjs', 'public/css/book-mech.css']) {
+    assert.equal(testScopeFor([shared]).playwrightFilters, 'all', shared);
+  }
+});
+
+test('Further Mechanics-only changes run the Further Mechanics specs and nothing else', () => {
+  for (const files of [
+    ['src/book/fmech/topics.mjs', 'src/book/fmech/standard-results.mjs'],
+    ['src/book/fmech/figure-lib.mjs', 'src/book/fmech/figures/power.mjs', 'src/book/fmech/glossary/power.mjs', 'src/book/fmech/topics/power.mjs'],
+    ['src/pages/courses/further-mechanics/index.html', 'src/pages/courses/further-mechanics/power.html'],
+    ['scripts/build-fmech.mjs', 'scripts/fmech-boards.mjs'],
+    ['public/css/book-fmech.css', 'test/fmech-book.spec.ts', 'test/support/fmech-pages.ts', 'test/support/fmech-figure-samples.mjs', 'test-unit/fmech.test.mjs', 'test-unit/fmech-power.test.mjs', 'test-unit/support/fmech-page-source.mjs'],
+    ['src/book/fmech/glossary.mjs', 'docs/further-mechanics-plan.md'],
+  ]) {
+    assert.deepEqual(testScopeFor(files), { course: 'fmech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fmech-'] }, files.join(', '));
+  }
+});
+
+test('Further Mechanics files are never filed under Further Pure or A-level Mechanics, and mixed with another course run everything', () => {
+  assert.equal(testScopeFor(['test/fmech-power.spec.ts']).course, 'fmech');
+  assert.equal(testScopeFor(['test-unit/fmech-power.test.mjs']).course, 'fmech');
+  for (const other of ['scripts/topic-book-lib.mjs', 'scripts/build-topic-book.mjs', 'scripts/page-facts.mjs', 'scripts/book-math.mjs', 'src/book/mech/topics.mjs', 'src/book/mech/figure-lib.mjs', 'src/book/further/topics.mjs', 'src/pages/courses/a-level-mechanics/suvat.html']) {
+    assert.equal(testScopeFor(['src/book/fmech/topics.mjs', other]).playwrightFilters, 'all', other);
   }
 });
 

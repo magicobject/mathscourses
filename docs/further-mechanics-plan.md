@@ -6,8 +6,8 @@ A seventh interactive course, beside A-level Pure, Further Pure, A-level Statist
 
 ## 0. Status, risks and decisions
 
-- The owner asked for this plan on 15 Dec 2026. Building the course reverses decision 2 of the A-level Mechanics plan ("Core only ... No Further Mechanics"): record the owner's go-ahead here before stage E2 merges.
-- **The syllabus is a draft from knowledge of the specifications, not from reading them.** Every board tag and AS split is marked ◇ where unsure, and nothing has been read at source. **Stage E0 (read all four boards' specifications and formulae booklets) is a hard gate before `src/book/fmech/topics.mjs` is frozen.** Topic ids are permanent at release and a board claim must be sourced (course-lessons.md section 2).
+- The owner asked for this plan on 15 Dec 2026 and gave the go-ahead the same day (decision 1 below), reversing decision 2 of the A-level Mechanics plan.
+- **The syllabus was checked at source at stage E0 (15 Dec 2026)**; what is still open is marked ◇ in it. Topic ids are permanent at release and a board claim must be sourced (course-lessons.md section 2).
 
 Main risks, most serious first:
 
@@ -18,19 +18,23 @@ Main risks, most serious first:
 5. **A cross-course dependency the test scope cannot see.** This course reuses `src/book/mech/figure-lib.mjs` and `public/css/book-mech.css`, so a Mechanics-only PR could break it without running its tests. Make those two files shared in `test-scope.mjs` (as the Statistics figure library is for Further Statistics).
 6. **Figures.** Five new kinds of picture (collisions, oblique impacts, circles, springs, laminas and solids) are needed before the pages that use them. Each is added with its unit test and browser sample first (stage E3), and reviewed against the diagram standard by someone other than its author.
 7. **Timing.** Part 1 leans on Year 2 mechanics (resolving, slopes, friction) that a Year 12 AS student may not have met; Part 2 leans on Year 2 calculus. "Just enough of ..." boxes (section 5.5).
-8. **Size:** 31 topics, 19 of them hard. The owner decides whether Part 4 is built.
+8. **Size:** 31 topics, 19 of them hard. Part 4 is built, last (decision 2).
 9. Flag only, not part of this work: `fmech-no-repeat.test.mjs` would be the fourth copy of the no-repeat checker. The house pattern is to copy; extracting it is already a backlog item for the owner.
 
 No new trust boundary: no data set, no form, nothing sent, no feedback box (as Statistics, Mechanics and Further Statistics). So no `security-architect` or `security-engineer` gate is needed unless someone later adds the feedback box.
 
-Decisions the owner needs to make (recommendation in brackets):
+Owner decisions (15 Dec 2026):
 
-1. **Public name.** ("Further Mechanics", said as a course, like "Further Statistics".)
-2. **Part 4.** Build the three topics that one or two boards need? (Yes, last, as Further Statistics did; each says which boards need it.)
-3. **Simple harmonic motion twice.** Further Pure's `shm-damping` teaches it from the differential equation; Edexcel and MEI also examine it in the mechanics option. (Build the two mechanics topics here from the motion itself, link both ways, and leave damping where it is. No damped-motion topic in this course unless E0 finds a board's mechanics option lists it.)
-4. **Amplitude letter.** (a, as in the formula v² = ω²(a² − x²); acceleration is then written as the second derivative on those two pages. Confirm against the formulae booklets at E0.)
-5. **Links.** (Links last: the Courses page, the home page's course list and the A-level Mechanics home page, once each; no links from individual A-level Mechanics topic pages except through the generated "unlocks" style note described in section 10, if the owner wants them.)
-6. **Model budget.** Twelve simple topics for Sonnet, nineteen hard ones for Opus, Fable reviewing each batch (section 9). (As the standing split.)
+1. **Go-ahead and name.** Further Mechanics is built. This reverses decision 2 of the A-level Mechanics plan ("Core only ... No Further Mechanics"), and that plan now says so. Public name "Further Mechanics", said as a course, like "Further Statistics".
+2. **Part 4 is built, last** (batch 9), as Further Statistics did; each page says which boards need it.
+3. **Simple harmonic motion: two mechanics topics** (`simple-harmonic-motion`, `oscillating-springs`), taught from the motion itself and linked both ways with Further Pure's `shm-damping`. No damping topic: E0 found no board's mechanics option lists damped oscillations (all four have damping in their compulsory pure content).
+4. **Amplitude letter a**, if the formula booklets agree at E0. E0 found they do not all agree: Edexcel's guidance writes a (x = a sin ωt, v² = ω²(a² − x²)); MEI's specification writes A; no booklet prints a simple harmonic motion formula. So a stays (Edexcel, and the plan's reason in section 7), and the two pages say once that MEI writes A. Flagged to the owner in the batch 0 report.
+5. **Yes to the generated "Going further" line** on the five A-level Mechanics topic pages (`newton-second`, `friction`, `moments`, `kinematics-calculus`, `projectiles`), generated from one list in `scripts/build-mech.mjs`'s config. It is wired in batch 10, not before.
+6. **Model split as planned**: twelve simple topics for Sonnet, nineteen hard ones for Opus, Fable reviewing each batch.
+
+### Stage E0 result (15 Dec 2026)
+
+Every board's specification and formulae booklet was read at source; the versions are recorded in syllabus section 1. What changed: `rigid-body-equilibrium` moved from Part 4 to Part 3 (AQA, OCR A and MEI list it), so the parts are 10, 12, 7 and 2; board tags were corrected (for example `variable-force-work` is AQA and OCR A only, `momentum-vectors` is in the MEI minor, `oblique-impact-surface` includes AQA, `toppling-sliding` is in the MEI minor, `work-power-vectors` is OCR A only); the force and time graph lesson and the circular-orbits lesson were dropped (no board lists them). `topics.mjs` carries only board tags confirmed at source: a board the syllabus still marks ◇ (AQA and MEI on `successive-collisions`) is left off until the owner decides. The remaining ◇ items are listed in syllabus section 7.
 
 ## 1. Aims
 
@@ -52,8 +56,8 @@ Decisions the owner needs to make (recommendation in brackets):
 |---|---|---|
 | Part 1 | Momentum, energy and steady circles | 10 |
 | Part 2 | Elastic strings, variable forces, harder collisions and circles | 12 |
-| Part 3 | Centres of mass and rigid bodies | 6 |
-| Part 4 | Topics for one or two boards | 3 |
+| Part 3 | Centres of mass and rigid bodies | 7 |
+| Part 4 | Topics for one or two boards | 2 |
 
 31 topics. Ids, titles, strands, needs, boards and flip lines are in syllabus section 4 and go into `src/book/fmech/topics.mjs` (the single source) unchanged, once E0 has confirmed them. A Part 1 topic never needs a topic of a later part; a Part 3 topic never needs a Part 2 or Part 4 topic (so centres of mass can be taught straight after Part 1).
 
@@ -92,7 +96,7 @@ Difficulty: **S** simple (built by Sonnet), **H** hard or tricky (built by Opus,
 | 27 | `centre-of-mass-solids` | Centre of mass of solids | 3 | H | Opus |
 | 28 | `toppling-sliding` | Toppling and sliding | 3 | H | Opus |
 | 29 | `gravitation` | Newton's law of gravitation | 4 | H | Opus |
-| 30 | `rigid-body-equilibrium` | Rigid bodies in equilibrium | 4 | H | Opus |
+| 30 | `rigid-body-equilibrium` | Rigid bodies in equilibrium | 3 | H | Opus |
 | 31 | `work-power-vectors` | Work and power with vectors | 4 | S | Sonnet |
 
 ### 3b. The needs graph
@@ -236,6 +240,8 @@ New in this library:
 
 Default-off options added to the Mechanics library (its pinned digests must not move; byte-identical gate): `motionGraph` axis names and units for force, distance and energy if its present overrides are not enough; `inclinedPlane` an acceleration arrow in the page frame for a banked track.
 
+**Done at batch 0 (15 Dec 2026):** the library re-exports the seven Mechanics figures and adds `collisionLine` and `energyBars`, the two kinds the batch 1 pilot pages use, each with samples, unit tests, pinned digests and the browser check. Every other kind above is added the same way in the batch whose first page uses it (section 9's notes), before that page is written. The Mechanics library now exports its drawing helpers (`DRAWING_HELPERS`: the arrow, label and wrapper functions), so the arrows here are exactly the Mechanics ones; that changes no Mechanics figure (its pinned digests are unchanged).
+
 A **diagram review** by someone other than the author checks every new kind against the standard before any page uses it, and `ux-designer` sees the samples at 320px and desktop, light and dark.
 
 ### E4. No tables, no data set
@@ -362,7 +368,7 @@ Each batch needs only topics already live in this course, so the topics of a bat
 | 6 | `oblique-impact-surface` (Opus), `vertical-circles` (Opus), `resisted-motion` (Opus), `suspended-bodies` (Sonnet) | `obliqueImpact`, `verticalCircle`, `tiltedBody` |
 | 7 | `oblique-impact-spheres` (Opus), `leaving-the-circle` (Opus), `simple-harmonic-motion` (Opus), `centre-of-mass-integration` (Opus) | `referenceCircle`; the `lamina` strip |
 | 8 | `oscillating-springs` (Opus), `centre-of-mass-solids` (Opus), `toppling-sliding` (Opus) | **Parts 2 and 3 complete.** `solidProfile` |
-| 9 | `gravitation` (Opus), `rigid-body-equilibrium` (Opus), `work-power-vectors` (Sonnet) | Part 4; only if the owner says yes (decision 2) |
+| 9 | `gravitation` (Opus), `rigid-body-equilibrium` (Opus), `work-power-vectors` (Sonnet) | Part 4 (decision 2), and `rigid-body-equilibrium`, which E0 moved to Part 3 but which needs no other topic of this course |
 | 10 | `boards.html`, links, sitemap, full suite, final reviews (Opus) | Section 10 |
 
 Twelve topics for Sonnet, nineteen for Opus; Fable reviews every batch; a separate tester runs the maths gate.
@@ -888,5 +894,5 @@ Book id and `mc-fmech-v1`; the URL; topic ids; position-based question ids; boar
 | New figure kinds are wrong or unreadable at 320px | Each kind added with unit test, sample and diagram review before a page uses it; `ux-designer` on first use |
 | Year 2 mechanics and calculus prerequisites | "Just enough of ..." boxes; needs listed and pinned in a unit test |
 | Simple harmonic motion taught twice (Further Pure and here) | Different routes (the equation there, the motion here), linked both ways; the boards page says where each board's content is |
-| Size (31 topics, 19 hard) | Parts 1 and 3 are a full AS course for most boards; Part 4 waits for the owner; batches of at most four |
+| Size (31 topics, 19 hard) | Parts 1 and 3 are a full AS course for most boards; Part 4 is built last; batches of at most four |
 | Fourth copy of the no-repeat checker | Copy now (house pattern); the backlog item to extract it stands |

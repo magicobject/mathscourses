@@ -1,0 +1,49 @@
+// One sample of each figure the Further Mechanics library adds (src/book/fmech/figure-lib.mjs), shared by the unit
+// test (test-unit/fmech-figures.test.mjs) and the browser spec (test/fmech-figures.spec.ts). A kind added in a later
+// batch adds its samples here before any page uses it (docs/further-mechanics-plan.md, stage E3).
+import { collisionLine, energyBars } from '../../src/book/fmech/figure-lib.mjs';
+
+const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
+
+export const SAMPLES = {
+  collisionLine: () => collisionLine({
+    bodies: [
+      { label: 'A', mass: '2 kg', before: { label: '5 m s^-1', direction: 'right' }, after: { label: 'v_A' } },
+      { label: 'B', mass: '3 kg', before: { label: '2 m s^-1', direction: 'left' }, after: { label: 'v_B' } },
+    ],
+    positive: 'right',
+    ...meta('cl'),
+  }),
+  collisionLineImpulses: () => collisionLine({
+    bodies: [
+      { label: 'A', mass: '4m', before: { label: 'u', direction: 'right' }, after: null },
+      { label: 'B', mass: 'm', before: null, after: { label: 'v' } },
+    ],
+    positive: 'right',
+    impulses: true,
+    key: true,
+    ...meta('ci'),
+  }),
+  collisionLineWall: () => collisionLine({
+    bodies: [{ label: 'P', mass: '0.5 kg', before: { label: '6 m s^-1', direction: 'right' }, after: { label: '4 m s^-1', direction: 'left' } }],
+    positive: 'right',
+    wall: 'right',
+    ...meta('cw'),
+  }),
+  energyBars: () => energyBars({
+    states: [
+      { label: 'At A', parts: [{ kind: 'kinetic', value: 40 }, { kind: 'gravitational', value: 120 }] },
+      { label: 'At B', parts: [{ kind: 'kinetic', value: 100 }, { kind: 'gravitational', value: 30 }, { kind: 'work', value: 30 }] },
+    ],
+    ...meta('eb'),
+  }),
+  energyBarsHidden: () => energyBars({
+    states: [
+      { label: 'Released', parts: [{ kind: 'elastic', value: 18 }] },
+      { label: 'Natural length', parts: [{ kind: 'kinetic', value: 12 }, { kind: 'work', value: 6 }] },
+      { label: 'Highest point', parts: [{ kind: 'gravitational', value: 9 }, { kind: 'work', value: 9 }] },
+    ],
+    hideValues: true,
+    ...meta('eh'),
+  }),
+};

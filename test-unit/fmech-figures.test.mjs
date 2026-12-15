@@ -1,0 +1,127 @@
+// The Further Mechanics figure library (docs/further-mechanics-plan.md, stage E3): it re-exports the A-level Mechanics
+// figures it reuses, and what it adds is drawn from its data, carries the data in data-* attributes, refuses bad data
+// and an empty title or desc, never carries a hidden value, and is deterministic (pinned).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import * as fmech from '../src/book/fmech/figure-lib.mjs';
+import * as mech from '../src/book/mech/figure-lib.mjs';
+import { collisionLine, energyBars, ENERGY_KINDS } from '../src/book/fmech/figure-lib.mjs';
+import { SAMPLES } from '../test/support/fmech-figure-samples.mjs';
+
+const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
+const attrs = (svg, name) => [...svg.matchAll(new RegExp(`${name}="([^"]*)"`, 'g'))].map((m) => m[1]);
+const ab = (after = { label: 'v' }) => [
+  { label: 'A', mass: '2 kg', before: { label: 'u', direction: 'right' }, after },
+  { label: 'B', mass: '1 kg', before: null, after },
+];
+
+test('the library re-exports the A-level Mechanics figures it reuses, the very same functions', () => {
+  for (const name of ['forceDiagram', 'inclinedPlane', 'pulleySystem', 'beam', 'motionGraph', 'motionLine', 'projectilePath']) assert.equal(fmech[name], mech[name], name);
+});
+
+test('collisionLine draws a Before and an After row, each body with its mass, and each velocity as a dashed arrow', () => {
+  const svg = SAMPLES.collisionLine();
+  assert.match(svg, /data-figure="collisionLine" data-bodies="2" data-rows="before,after"/);
+  assert.deepEqual(attrs(svg, 'data-mass'), ['2 kg', '3 kg', '2 kg', '3 kg']);
+  assert.deepEqual(attrs(svg, 'data-velocity'), ['5 m s^-1', '2 m s^-1', 'v_A', 'v_B']);
+  assert.deepEqual(attrs(svg, 'data-direction'), ['right', 'left', 'right', 'right'], 'an unknown is drawn the positive way');
+  assert.equal((svg.match(/class="motion-arrow velocity-arrow"/g) ?? []).length, 4, 'velocities are dashed, not forces');
+  assert.match(svg, /data-positive="right"/);
+  assert.match(svg, />positive direction</);
+  assert.match(svg, />Before</);
+  assert.match(svg, />After</);
+});
+
+test('collisionLine draws an unknown the other way only when told to, and "at rest" for a body at rest', () => {
+  const svg = collisionLine({ bodies: ab({ label: 'v' }), positive: 'left', ...meta('l') });
+  assert.deepEqual(attrs(svg, 'data-direction'), ['right', 'left', 'left'], 'unknowns after follow a leftward positive direction');
+  assert.deepEqual(attrs(svg, 'data-at-rest'), ['B']);
+});
+
+test('collisionLine with impulses draws equal and opposite solid arrows, each pushing its body away from the other', () => {
+  const svg = SAMPLES.collisionLineImpulses();
+  assert.match(svg, /data-rows="before,during,after"/);
+  assert.deepEqual(attrs(svg, 'data-impulse'), ['I', 'I']);
+  const impulses = [...svg.matchAll(/data-impulse="I" data-of="(\w)" data-direction="(\w+)"/g)].map((m) => `${m[1]} ${m[2]}`);
+  assert.deepEqual(impulses, ['A left', 'B right']);
+  assert.equal((svg.match(/class="force-arrow"/g) ?? []).length, 3, 'two impulses and the key\'s force arrow are solid');
+  assert.match(svg, /data-key="force"/);
+  assert.match(svg, />During the impact</);
+  const wall = SAMPLES.collisionLineWall();
+  assert.match(wall, /data-wall="right"/);
+  assert.equal((wall.match(/data-wall="right"/g) ?? []).length, 2, 'the wall is on every row');
+  const withImpulse = collisionLine({ bodies: [{ label: 'P', mass: '1 kg', before: { label: 'u', direction: 'right' }, after: { label: 'v', direction: 'left' } }], positive: 'right', wall: 'right', impulses: true, ...meta('w') });
+  assert.match(withImpulse, /data-impulse="I" data-of="P" data-direction="left"/, 'the wall pushes the body back');
+});
+
+test('collisionLine refuses bad data', () => {
+  assert.throws(() => collisionLine({ bodies: [], positive: 'right', ...meta('x') }), /one to three/);
+  assert.throws(() => collisionLine({ bodies: ab(), positive: 'up', ...meta('x') }), /right or left/);
+  assert.throws(() => collisionLine({ bodies: ab(), positive: 'right', wall: 'top', ...meta('x') }), /right or left/);
+  assert.throws(() => collisionLine({ bodies: [{ label: 'A', mass: '', before: null }], positive: 'right', ...meta('x') }), /mass/);
+  assert.throws(() => collisionLine({ bodies: [{ label: 'A', mass: '1 kg', before: null }, { label: 'A', mass: '1 kg', before: null }], positive: 'right', ...meta('x') }), /both labelled/);
+  assert.throws(() => collisionLine({ bodies: [{ label: 'A', mass: '1 kg' }], positive: 'right', ...meta('x') }), /before/);
+  assert.throws(() => collisionLine({ bodies: [{ label: 'A', mass: '1 kg', before: null, after: null }, { label: 'B', mass: '1 kg', before: null }], positive: 'right', ...meta('x') }), /every body/);
+  assert.throws(() => collisionLine({ bodies: ab(), positive: 'right', wall: 'right', impulses: true, ...meta('x') }), /impulses/);
+  assert.throws(() => collisionLine({ bodies: [{ label: 'A', mass: '1 kg', before: { label: '', direction: 'right' } }], positive: 'right', ...meta('x') }), /label/);
+  assert.throws(() => collisionLine({ bodies: ab(), positive: 'right', id: 'x', title: ' ', desc: 'd' }), /title/);
+  assert.throws(() => collisionLine({ bodies: ab(), positive: 'right', id: 'x', title: 't', desc: '' }), /desc/);
+  assert.match(collisionLine({ bodies: [{ label: 'A', mass: '1 kg', before: { label: 'u', direction: 'right' } }], positive: 'right', ...meta('b') }), /data-rows="before"/, 'the Before row alone');
+});
+
+test('energyBars stacks each kind at each position, labels each part with its value and unit, and keys every kind present', () => {
+  const svg = SAMPLES.energyBars();
+  assert.match(svg, /data-figure="energyBars" data-states="2"/);
+  assert.deepEqual(attrs(svg, 'data-state'), ['At A', 'At B']);
+  assert.deepEqual(attrs(svg, 'data-total'), ['160', '160']);
+  assert.deepEqual(attrs(svg, 'data-kind'), ['kinetic', 'gravitational', 'kinetic', 'gravitational', 'work'], 'stacked in the fixed order, kinetic at the bottom');
+  assert.deepEqual(attrs(svg, 'data-value'), ['40', '120', '100', '30', '30']);
+  assert.match(svg, />KE = 40 J</);
+  assert.deepEqual(attrs(svg, 'data-key'), ['kinetic', 'gravitational', 'work']);
+  assert.match(svg, /fill="url\(#eb-gravitational\)"/, 'a hatch, not only a colour');
+  const heights = [...svg.matchAll(/data-kind="\w+"(?: data-value="[^"]*")?><rect class="energy-bar[^"]*"(?: fill="[^"]*")? x="[\d.]+" y="[\d.]+" width="\d+" height="([\d.]+)"/g)].map((m) => Number(m[1]));
+  assert.ok(Math.abs(heights[1] / heights[0] - 3) < 0.01, 'drawn to scale: 120 is three times 40');
+  assert.deepEqual(Object.keys(ENERGY_KINDS), ['kinetic', 'gravitational', 'elastic', 'work']);
+});
+
+test('energyBars with hideValues writes no number, carries none in data-*, and draws every part the same height', () => {
+  const svg = SAMPLES.energyBarsHidden();
+  assert.match(svg, /data-hide-values="true"/);
+  assert.deepEqual(attrs(svg, 'data-value'), []);
+  assert.deepEqual(attrs(svg, 'data-total'), []);
+  assert.doesNotMatch(svg.replace(/<desc[\s\S]*?<\/desc>/, ''), /=\s*\d/, 'no "= number" label');
+  const heights = new Set([...svg.matchAll(/data-kind="\w+"(?: data-value="[^"]*")?><rect class="energy-bar[^"]*"(?: fill="[^"]*")? x="[\d.]+" y="[\d.]+" width="\d+" height="([\d.]+)"/g)].map((m) => m[1]));
+  assert.equal(heights.size, 1, 'sizes give nothing away');
+  assert.match(svg, />EPE</);
+});
+
+test('energyBars refuses bad data', () => {
+  const state = (label, parts) => ({ label, parts });
+  assert.throws(() => energyBars({ states: [state('a', [{ kind: 'kinetic', value: 1 }])], ...meta('x') }), /two or three/);
+  assert.throws(() => energyBars({ states: [state('a', [{ kind: 'heat', value: 1 }]), state('b', [{ kind: 'kinetic', value: 1 }])], ...meta('x') }), /not a kind/);
+  assert.throws(() => energyBars({ states: [state('a', [{ kind: 'kinetic', value: -1 }]), state('b', [{ kind: 'kinetic', value: 1 }])], ...meta('x') }), /negative/);
+  assert.throws(() => energyBars({ states: [state('a', [{ kind: 'kinetic', value: 1 }, { kind: 'kinetic', value: 2 }]), state('b', [{ kind: 'kinetic', value: 1 }])], ...meta('x') }), /twice/);
+  assert.throws(() => energyBars({ states: [state('a', [{ kind: 'kinetic', value: 1 }]), state('b', [{ kind: 'kinetic', value: 100 }])], ...meta('x') }), /too small/);
+  assert.throws(() => energyBars({ states: [state('a', [{ kind: 'kinetic', value: 0 }]), state('b', [{ kind: 'kinetic', value: 0 }])], ...meta('x') }), /empty/);
+  assert.throws(() => energyBars({ states: [state('a', []), state('b', [{ kind: 'kinetic', value: 1 }])], ...meta('x') }), /no parts/);
+  assert.throws(() => energyBars({ states: [state('a', [{ kind: 'kinetic', value: 1 }]), state('b', [{ kind: 'kinetic', value: 1 }])], id: 'x', title: '', desc: 'd' }), /title/);
+});
+
+const PINNED = {
+  collisionLine: '83ecd17ff3fea2e3',
+  collisionLineImpulses: '520d71b998f41893',
+  collisionLineWall: 'd193e023fcbd6c4f',
+  energyBars: '551bd577f8cff8bb',
+  energyBarsHidden: '8138593d74cbc338',
+};
+
+test('every added figure is deterministic and its output is pinned', () => {
+  assert.deepEqual(Object.keys(SAMPLES).sort(), Object.keys(PINNED).sort());
+  for (const [name, draw] of Object.entries(SAMPLES)) {
+    const first = draw();
+    assert.equal(draw(), first, `${name} is deterministic`);
+    const digest = createHash('sha256').update(first).digest('hex').slice(0, 16);
+    assert.equal(digest, PINNED[name], `${name} digest`);
+  }
+});
