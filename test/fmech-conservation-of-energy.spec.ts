@@ -10,7 +10,7 @@ const PAGE_PATH = '/courses/further-mechanics/conservation-of-energy.html';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 // a potential energy; a negative change; a speed on a rough ramp; a speed on a rough slope with a coefficient of friction
-const TRAY_ENERGY = '.q[data-answers="11.76"]';
+const TRAY_ENERGY = '.q[data-answers="11.8"]';
 const PARACHUTIST_CHANGE = '.q[data-answers="-206000"]';
 const CRATE_ON_RAMP = '.q[data-answers="4.64"]';
 const BLOCK_WITH_FRICTION = '.q[data-answers="5.07"]';
@@ -26,7 +26,7 @@ test.describe('the potential energy and conservation of energy page marks answer
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
   test('the right answer is marked right', async ({ page }) => {
-    await expect(await answer(page, TRAY_ENERGY, '11.76')).toHaveClass(/q-correct/);
+    await expect(await answer(page, TRAY_ENERGY, '11.8')).toHaveClass(/q-correct/);
   });
 
   test('leaving out g in a potential energy gets its own message', async ({ page }) => {
@@ -55,6 +55,7 @@ test.describe('the potential energy and conservation of energy page marks answer
 
   test('a close answer that is not the key is not marked right', async ({ page }) => {
     await expect(await answer(page, TRAY_ENERGY, '11.7')).not.toHaveClass(/q-correct/);
+    await expect(await answer(page, TRAY_ENERGY, '11.76')).not.toHaveClass(/q-correct/);
   });
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {

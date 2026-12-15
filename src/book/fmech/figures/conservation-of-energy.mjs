@@ -50,9 +50,11 @@ export const FIGURES = {
   'conservation-of-energy-slide': () => inclinedPlane({
     id: 'conservation-of-energy-slide',
     title: 'A child sliding down a smooth slide inclined at 30 degrees to the horizontal',
-    desc: 'A block labelled child on a slope that rises to the right at 30 degrees. An arrow labelled mg points straight down: the weight. An arrow labelled R points away from the slope at a right angle: the normal reaction. A dashed arrow labelled 4 m points down the slope: the way the child moves.',
+    desc: 'A block labelled child on a slope that rises to the right at 30 degrees. An arrow labelled mg points straight down: the weight. An arrow labelled R points away from the slope at a right angle: the normal reaction. A dashed arrow labelled 4 m points down the slope: the way the child moves. A vertical dimension line labelled h runs from the ground, marked as the zero level, up to the top of the slope: the height fallen.',
     angle: 30,
     bodyLabel: 'child',
+    heightLabel: 'h',
+    zeroLevelLabel: 'zero level',
     spreadParallel: true,
     forces: [weight, { label: 'R', angle: 90, frame: 'slope', rightAngle: true }, moves('4 m', 180, 'slope')],
   }),

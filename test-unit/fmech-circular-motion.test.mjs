@@ -55,7 +55,7 @@ const CASES = [
   { q: 'pedal crank of a bicycle', keys: [fromRpm(80)], sig: true, wrongs: [80, threeSignificantFigures(80 * TAU), threeSignificantFigures(80 / 60)] },
   { q: 'sail of a windmill', keys: [0.4 * TAU], sig: true, wrongs: [threeSignificantFigures(0.4 * Math.PI)] },
   { q: 'Ferris wheel takes 90 seconds', keys: [TAU / 90], sig: true, wrongs: [threeSignificantFigures(90 / TAU), threeSignificantFigures(90 * TAU)] },
-  { q: 'lighthouse lamp', keys: [TAU / 0.75], sig: true, wrongs: [threeSignificantFigures(0.75 / TAU)] },
+  { q: 'lighthouse lamp', keys: [TAU / 0.6], sig: true, wrongs: [threeSignificantFigures(0.6 / TAU)] },
   { q: 'spinning bike flywheel', keys: [(8 * 3) / TAU], sig: true, wrongs: [8 * 3, threeSignificantFigures(8 * 3 * TAU)] },
   // lesson 2
   { q: 'horse on a carousel', keys: [speedOf(4, 0.6)], wrongs: [threeSignificantFigures(4 / 0.6), String(Number((4 / 0.6).toPrecision(2)))] },
@@ -66,13 +66,13 @@ const CASES = [
   // lesson 3
   { q: 'ball on a string is whirled round at a steady 12', keys: [12 + 12], wrongs: [0] },
   { q: 'motorcycle takes a bend', keys: [Math.hypot(15, 15)], sig: true, wrongs: [15 + 15, 15] },
-  { q: 'toy train goes round a circular track', keys: [18 / 2], wrongs: [18 * 2] },
+  { q: 'toy train goes round a circular track', keys: [1.2 / 2], wrongs: [1.2 * 2] },
   // lesson 4
   { q: 'train takes a curve of radius 500', keys: [accelerationFromSpeed(25, 500)], wrongs: [25 / 500] },
   { q: 'ice skater spins', keys: [accelerationFromAngularSpeed(0.8, 5)], wrongs: [speedOf(0.8, 5), speedOf(0.8, 5) ** 2] },
   { q: 'salad spinner', keys: [accelerationFromAngularSpeed(0.1, 30)], wrongs: [speedOf(0.1, 30), speedOf(0.1, 30) ** 2] },
-  { q: 'bobsleigh goes round a curve', keys: [30 ** 2 / 45], wrongs: [45 / 30 ** 2, 30 ** 2 * 45] },
-  { q: 'cyclist takes a banked track', keys: [Math.sqrt(16 * 25)], wrongs: [16 * 25, 16 / 25] },
+  { q: 'bobsleigh goes round a curve', keys: [30 ** 2 / 40], wrongs: [threeSignificantFigures(40 / 30 ** 2), 30 ** 2 * 40] },
+  { q: 'cyclist takes a track bend', keys: [Math.sqrt(9 * 25)], wrongs: [9 * 25, 9 / 25] },
   // lesson 5
   { q: 'skater of mass 60 kilograms', keys: [60 * accelerationFromSpeed(2.5, 3)], wrongs: [60 * 2.5 ** 2, (60 * 2.5) / 3] },
   { q: 'puck of mass 0.2 kilograms', keys: [resultantForce(0.2, 0.5, 8)], wrongs: [0.2 * 0.5 * 8, (0.2 * 8 ** 2) / 0.5] },
@@ -83,13 +83,13 @@ const CASES = [
   { q: 'mug of mass 0.3 kilograms', keys: [slipAngularSpeed(0.6, 0.2)], sig: true, wrongs: [(0.6 * G) / 0.2] },
   { q: 'person of mass 55 kilograms stands against', keys: [resultantForce(55, 2.8, 4)], wrongs: [55 * 2.8 * 4] },
   { q: 'cup rests on a rotating tray', keys: [(0.14 * 6 ** 2) / G], sig: true, wrongs: [threeSignificantFigures((0.14 * 6) / G)] },
-  { q: 'suitcase rests on the turning platform', keys: [(0.45 * G) / 5 ** 2], sig: true, wrongs: [threeSignificantFigures(5 ** 2 / (0.45 * G))] },
+  { q: 'suitcase rests on the turning platform', keys: [(0.45 * G) / 1.2 ** 2], sig: true, wrongs: [threeSignificantFigures(1.2 ** 2 / (0.45 * G))] },
   // flip it
-  { q: 'model hovercraft', keys: [Math.sqrt((12.8 * 0.5) / 0.4)], wrongs: [(12.8 * 0.5) / 0.4] },
+  { q: 'model hovercraft', keys: [Math.sqrt((20 * 0.4) / 0.5)], wrongs: [(20 * 0.4) / 0.5] },
   { q: 'cyclist and bicycle of total mass 75', keys: [8 ** 2 / (480 / 75)], wrongs: [480 / 75 / 8 ** 2] },
   { q: 'toy boat of mass 0.15', keys: [Math.sqrt(5.4 / (0.15 * 0.6))], sig: true, wrongs: [5.4 / (0.15 * 0.6)] },
   { q: 'level bend of radius 60 metres', keys: [15 ** 2 / (G * 60)], sig: true, wrongs: [threeSignificantFigures((G * 60) / 15 ** 2)] },
-  { q: 'parcel is on a turning disc', keys: [10 / (0.8 * 5 ** 2)], wrongs: [10 / (0.8 * 5)] },
+  { q: 'parcel is on a turning disc', keys: [1.6 / (0.8 * 2 ** 2)], wrongs: [1.6 / (0.8 * 2)] },
   // mixed review
   { q: 'reflector on the rim', keys: [accelerationFromAngularSpeed(0.33, fromRpm(150))], sig: true, wrongs: [threeSignificantFigures(speedOf(0.33, fromRpm(150)))] },
   { q: 'The Earth turns once in 24 hours', keys: [speedOf(6370e3, TAU / (24 * 3600))], sig: true, wrongs: [threeSignificantFigures(speedOf(6370e3, TAU / (24 * 3600)) * 3.6)] },
@@ -97,9 +97,9 @@ const CASES = [
   { q: 'man of mass 70 kilograms', keys: [resultantForce(70, 2.5, 1.2)], wrongs: [70 * 2.5 * 1.2] },
   { q: 'horse is exercised', keys: [(TAU * 6) / 4], sig: true, wrongs: [6 / 4] },
   // exam question 1
-  { q: 'Find the angular speed of the platter', keys: [fromRpm(6000)], sig: true, wrongs: [6000] },
-  { q: 'speed of a point on the edge of the platter', keys: [speedOf(0.04, fromRpm(6000))], sig: true, wrongs: [0.04] },
-  { q: 'acceleration of a speck of dust', keys: [accelerationFromAngularSpeed(0.04, fromRpm(6000))], sig: true, wrongs: [threeSignificantFigures(speedOf(0.04, fromRpm(6000)) ** 2)] },
+  { q: 'Find the angular speed of the platter', keys: [fromRpm(7200)], sig: true, wrongs: [7200] },
+  { q: 'speed of a point on the edge of the platter', keys: [speedOf(0.05, fromRpm(7200))], sig: true, wrongs: [0.05] },
+  { q: 'acceleration of a speck of dust', keys: [accelerationFromAngularSpeed(0.05, fromRpm(7200))], sig: true, wrongs: [threeSignificantFigures(speedOf(0.05, fromRpm(7200)) ** 2)] },
   // exam question 2
   { q: 'Find the speed of B, in metres per second', keys: [speedOf(1.6, 4)], wrongs: [1.6 / 4] },
   { q: 'size of the acceleration of A', keys: [accelerationFromAngularSpeed(0.8, 4)], wrongs: [speedOf(0.8, 4)] },
@@ -172,9 +172,9 @@ test('every faded blank is recomputed', () => {
 test('the numbers printed in the examples, solutions and check-lines are the recomputed ones', () => {
   const decimals = [
     // lesson 1
-    [TAU / 8, 3], [0.75 * TAU, 3], [TAU / 0.4, 2], [(1200 / 60) * TAU, 1], [(80 / 60) * TAU, 3], [0.4 * TAU, 3], [TAU / 90, 5], [(8 * 3) / TAU, 3], [TAU / 0.75, 3],
+    [TAU / 8, 3], [0.75 * TAU, 3], [TAU / 0.4, 2], [(1200 / 60) * TAU, 1], [(80 / 60) * TAU, 3], [0.4 * TAU, 3], [TAU / 90, 5], [(8 * 3) / TAU, 3], [TAU / 0.6, 3],
     // lesson 2
-    [speedOf(0.15, 3), 2], [speedOf(0.35, 12), 1], [2.1 / 3, 1], [fromRpm(90), 3], [speedOf(0.2, fromRpm(90)), 3], [speedOf(0.15, fromRpm(3000)), 2],
+    [speedOf(0.15, 3), 2], [speedOf(0.35, 12), 1], [2.1 / 3, 1], [fromRpm(90), 4], [speedOf(0.2, fromRpm(90)), 4], [speedOf(0.15, fromRpm(3000)), 2],
     // lesson 3
     [Math.hypot(6, 6), 3], [Math.hypot(15, 15), 2], [Math.hypot(7, 7), 3],
     // lesson 4
@@ -182,12 +182,12 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
     // lesson 5
     [0.4 * accelerationFromSpeed(3, 0.5), 1], [(0.25 * 4 ** 2) / 0.8, 0], [resultantForce(0.6, 0.9, 5), 1], [(1.5 * 18 ** 2) / 12, 1], [fromRpm(120), 3], [resultantForce(0.2, 0.75, fromRpm(120)), 2],
     // lesson 6
-    [resultantForce(8, 2, 0.9), 2], [resultantForce(0.01, 0.12, 5), 2], [0.4 * 0.01 * G, 4], [(0.35 * G) / 0.2, 2], [slipAngularSpeed(0.35, 0.2), 3], [slipAngularSpeed(0.6, 0.2), 3], [(0.14 * 6 ** 2) / G, 4], [(0.45 * G) / 25, 4], [resultantForce(55, 2.8, 4), 0],
+    [resultantForce(8, 2, 0.9), 2], [resultantForce(0.01, 0.12, 5), 2], [0.4 * 0.01 * G, 4], [(0.35 * G) / 0.2, 2], [slipAngularSpeed(0.35, 0.2), 3], [slipAngularSpeed(0.6, 0.2), 3], [(0.14 * 6 ** 2) / G, 4], [(0.45 * G) / 1.2 ** 2, 4], [resultantForce(55, 2.8, 4), 0],
     // flip it
     [Math.sqrt((45 * 0.9) / 0.5), 0], [18 ** 2 / 4.5, 0], [Math.sqrt(12 / (0.3 * 0.5)), 3], [15 ** 2 / (G * 60), 4], [5.4 / 0.09, 0],
     // mixed review and the exam
-    [accelerationFromAngularSpeed(0.33, fromRpm(150)), 2], [TAU / (24 * 3600) * 1e5, 3], [speedOf(6370e3, TAU / (24 * 3600)), 1], [Math.sqrt(50000), 1], [70 * 2.5 * 1.2 ** 2, 0], [(TAU * 6) / 4, 3],
-    [fromRpm(6000), 2], [speedOf(0.04, fromRpm(6000)), 2], [accelerationFromAngularSpeed(0.04, fromRpm(6000)), 0], [resultantForce(0.3, 1.6, 4), 2], [(TAU * 6.8e6) / 7.7e3, 0], [accelerationFromSpeed(7.7e3, 6.8e6), 3], [1200 * accelerationFromSpeed(7.7e3, 6.8e6), 0], [TAU / 10, 4], [(25 * TAU) / 10, 2],
+    [accelerationFromAngularSpeed(0.33, fromRpm(150)), 2], [TAU / (24 * 3600) * 1e5, 3], [speedOf(6370e3, TAU / (24 * 3600)), 1], [Math.sqrt(50000), 1], [30 ** 2 / 40, 1], [Math.sqrt(9 * 25), 0], [1.6 / (0.8 * 2 ** 2), 1], [1.2 / 2, 1], [(20 * 0.4) / 0.5, 0], [70 * 2.5 * 1.2 ** 2, 0], [(TAU * 6) / 4, 4],
+    [fromRpm(7200), 2], [speedOf(0.05, fromRpm(7200)), 2], [accelerationFromAngularSpeed(0.05, fromRpm(7200)), 0], [resultantForce(0.3, 1.6, 4), 2], [(TAU * 6.8e6) / 7.7e3, 0], [accelerationFromSpeed(7.7e3, 6.8e6), 3], [1200 * accelerationFromSpeed(7.7e3, 6.8e6), 0], [TAU / 10, 4], [(25 * TAU) / 10, 2],
   ];
   for (const [value, places] of decimals) assert.ok(page.includes(fixed(value, places)), `${fixed(value, places)} is printed on the page`);
 });
@@ -278,4 +278,52 @@ test('no ladder rung prints a number that only the solution works out', () => {
     }
   }
   assert.deepEqual(problems, [], problems.join('\n'));
+});
+
+// ---- review fixes (Fable, batch 2) ----------------------------------------------------------------------------
+test('no two keys in one check set repeat', () => {
+  // every typed question between two section headings is one check set; keys must be distinct within it
+  const sets = page.split(/<section class="ckw">/).slice(1).map((chunk) => chunk.split('</section>')[0]);
+  for (const set of sets) {
+    const keys = [...set.matchAll(/<div class="q" data-answers="([^"]*)"/g)].map((m) => m[1]);
+    assert.equal(new Set(keys).size, keys.length, `repeated keys in a check set: ${keys.join(', ')}`);
+  }
+});
+
+test('a key for a "3 significant figures" question is written with at least 3 significant figures', () => {
+  for (const q of typed) {
+    if (!/3 significant figures/.test(q.text)) continue;
+    const key = q.keys[0];
+    if (/^\d+$/.test(key)) continue; // a whole number, written in full (28400, 5550)
+    const digits = key.replace('.', '').replace(/^0+/, '');
+    assert.ok(digits.length >= 3, `${key} is short of 3 significant figures: ${q.text.slice(0, 60)}`);
+  }
+});
+
+test('the acceleration of a body moving round a bend is described as pointing to the centre, not between the velocities', () => {
+  assert.doesNotMatch(page, /between the two original directions/);
+  assert.match(page, /It points from the middle of the bend towards the centre of the circle\./);
+});
+
+test('the lesson 4 key idea points to the reason in Why it works', () => {
+  assert.match(page, /The reason is under &ldquo;Why the size is[^\n]*in &ldquo;Why it works&rdquo;\./);
+});
+
+test('the letter F is used only for friction, and exam question 2 gives only the masses it uses', () => {
+  const exam = page.slice(page.indexOf('<h3>Question 2'), page.indexOf('<h3>Question 3'));
+  assert.doesNotMatch(exam, /\{m:F=/);
+  assert.doesNotMatch(exam, /mass 0\.5 kg/);
+  assert.match(exam, /Particle B, of mass 0\.3 kg/);
+  const satellite = page.slice(page.indexOf('<h3>Question 3'), page.indexOf('<h3>Question 4'));
+  assert.doesNotMatch(satellite, /\{m:F=/);
+});
+
+test('the exam platter: the rounded and the unrounded routes to part (c) give the same 3 significant figures', () => {
+  const unrounded = accelerationFromAngularSpeed(0.05, fromRpm(7200));
+  const fromRoundedAngularSpeed = accelerationFromAngularSpeed(0.05, 754);
+  const fromRoundedSpeed = 37.7 ** 2 / 0.05;
+  for (const value of [unrounded, fromRoundedAngularSpeed, fromRoundedSpeed]) {
+    assert.equal(threeSignificantFigures(value), '28400');
+    assert.ok(Math.abs(value - 28450) > 10 && Math.abs(value - 28350) > 10, `${value} is near a rounding boundary`);
+  }
 });
