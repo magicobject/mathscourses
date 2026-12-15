@@ -29,11 +29,11 @@ export const EXTENSIONS = {
       'three-d-pythagoras-trig': 'the same theorem, used twice, finds the longest line inside a box.',
       'circle-equation': 'the distance from the origin to a point is Pythagoras, and it gives the equation x&sup2; + y&sup2; = r&sup2; of a circle.',
       surds: 'a side found with Pythagoras is often a square root that is not a whole number, such as &radic;8, and surds let you keep it exact.',
-      'constructions-loci': 'a distance across a scale drawing or a locus is often the long side of a right-angled triangle.',
+      vectors: 'the length of a vector is found with Pythagoras, because its two components are the two shorter sides of a right-angled triangle.',
+      'constructions-loci': 'a distance across a drawing, such as the diagonal of a rectangle or the height of an isosceles triangle, is often found with Pythagoras.',
     },
     also: [
       { id: 'sine-cosine-rules', why: 'the cosine rule is Pythagoras for any triangle; at 90 degrees its extra term is zero.' },
-      { id: 'vectors', why: 'the length of a vector is found with Pythagoras.' },
     ],
     alevel: [
       { id: 'circles', why: 'the equation of a circle with any centre comes from the distance between two points.' },
@@ -642,10 +642,9 @@ export const EXTENSIONS = {
       vectors: 'a column vector is the change in the x and y coordinates from one point to another.',
       'functions-graphs': 'curves are plotted from a table of values in the same way as lines.',
       'circle-equation': 'a circle with its centre at the origin has a curved equation, and its tangent is a straight line found with perpendicular gradients.',
+      'compound-measures': 'in a distance-time graph the gradient is the speed, so reading a graph and finding a gradient tell you how fast something moves.',
     },
-    also: [
-      { id: 'compound-measures', why: 'in a distance-time graph the gradient is the speed.' },
-    ],
+    also: [],
     alevel: [
       { id: 'straight-lines', why: 'equations of lines, parallel and perpendicular lines, and the distance between two points.' },
       { id: 'circles', why: 'the equation of a circle is made from the distance formula.' },
