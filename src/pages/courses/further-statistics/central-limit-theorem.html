@@ -186,7 +186,7 @@
     <div class="worked">
       <h3>Worked example: the mean of 60 binomial counts</h3>
       <p>{m:X sim B(10, 0.3)}. A random sample of 60 values of {m:X} is taken. State the approximate distribution of the mean {m:bar(X)}.</p>
-      <ol class="steps"><li>For a binomial distribution with 10 trials, {m:mu=10*0.3=3} and {m:sigma^2=10*0.3*0.7=2.1}.</li><li>The sample of 60 is large, so {m:bar(X)} is approximately normal, with variance {m:frac(2.1, 60)=0.035}.</li><li>{m:bar(X) ~= N(3, 0.035)}.</li></ol>
+      <ol class="steps"><li>For a binomial distribution with 10 trials, as in <a href="discrete-uniform-binomial.html">The uniform and binomial distributions: mean and variance</a>, {m:mu=10*0.3=3} and {m:sigma^2=10*0.3*0.7=2.1}.</li><li>The sample of 60 is large, so {m:bar(X)} is approximately normal, with variance {m:frac(2.1, 60)=0.035}.</li><li>{m:bar(X) ~= N(3, 0.035)}.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -262,7 +262,7 @@
       </ol>
       <ul class="tick">
         <li>Give the calculator the standard error, never {m:sigma} and never the variance {m:frac(sigma^2, n)}.</li>
-        <li>On this page a sample mean is treated as a continuous variable, even when the population is discrete, so the questions use the normal distribution directly and do not adjust for continuity.</li>
+        <li>On this page a sample mean is treated as a continuous variable, even when the population is discrete, so the questions use the normal distribution directly and do not adjust for continuity. The same goes for a total of discrete values, such as a Poisson total, so a continuity correction would give a slightly different answer to the ones here.</li>
         <li>For a probability about one value, {m:P(X>x)}, use the distribution of the population. For a probability about a sample mean, use {m:N(mu, frac(sigma^2, n))}.</li>
         <li>In your working, say why the normal distribution is allowed: the population is normal, or the sample is large.</li>
       </ul>
@@ -387,6 +387,7 @@
       <ol class="ladder"><li>One day has a mean and a variance. The total of 60 days has both multiplied by 60.</li><li>Use the normal cumulative distribution function with 140 as the upper value.</li></ol>
       <ul class="wrong">
         <li data-if="0.458;0.46;0.45803">That treats the total as 60 times one day. The days are separate values, so the variance is multiplied by 60, not by 60 squared.</li>
+        <li data-if="0.196;0.2;0.1956">That uses a continuity correction, which this question does not ask for. Use the normal distribution directly, with 140 as the upper value.</li>
       </ul>
       <div class="solution"><p>{m:T ~= N(150, 150)}, and {m:P(T<140)=0.207}.</p></div>
     </div>
@@ -540,7 +541,7 @@
     </div>
     <div class="q" data-answers="44" data-mode="value">
       <p class="qtext">A population has a standard deviation of 8. Find the smallest random sample size for which the probability that the sample mean is within 2 of the population mean is at least 0.9. Use the inverse normal function on your calculator. Type the whole number only.</p>
-      <ol class="ladder"><li>Leaving 0.05 in each tail means finding the {m:z} value with an area of 0.95 below it.</li><li>Use the same steps as for 0.95, with that {m:z} value.</li></ol>
+      <ol class="ladder"><li>Find the {m:z} value that leaves the right area in each tail, using the inverse normal function.</li><li>Use the same steps as for 0.95, with that {m:z} value.</li></ol>
       <ul class="wrong">
         <li data-if="43">That rounds down. A sample of that size is a little too small, so round up.</li>
         <li data-if="62">That uses 1.96, the value for 0.95. For 0.9, use the {m:z} value that leaves 0.05 in each tail.</li>
@@ -584,14 +585,14 @@
       <div class="solution"><p>The variance of the sample mean is {m:frac(100, 25)=4}, and its square root is 2.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ben says:</b> a population has mean 50 and standard deviation 10. A random sample of 25 values is taken, and he finds {m:P(bar(X)>53)} with {m:z=frac(53-50, 10)=0.3}. What went wrong?</p>
+      <p class="qtext"><b>Ben says:</b> a population has mean 50 and standard deviation 12. A random sample of 16 values is taken, and he finds {m:P(bar(X)>53)} with {m:z=frac(53-50, 12)=0.25}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>He used the standard deviation of one value. It should be the standard error, 2, and then {m:z=1.5}</li>
+        <li data-correct>He used the standard deviation of one value. It should be the standard error, 3, and then {m:z=1}</li>
         <li data-why="The mean of the sample mean is the population mean, 50. The slip is in the spread.">The mean should be 53 and not 50</li>
         <li data-why="The distance from the mean is 3 in both cases. The slip is the size of the standard deviation.">The distance should be 53 + 50</li>
       </ul>
       <ol class="ladder"><li>Is the question about one value or about a sample mean?</li><li>What is the standard deviation of a sample mean?</li></ol>
-      <div class="solution"><p>The standard error is {m:frac(10, sqrt(25))=2}, so {m:z=frac(3, 2)=1.5}.</p></div>
+      <div class="solution"><p>The standard error is {m:frac(12, sqrt(16))=3}, so {m:z=frac(3, 3)=1}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cal says:</b> the masses of the pebbles on a beach are very skewed. He picks one pebble at random, and says that because the central limit theorem makes things normal, he can find the probability that its mass is over 200 g with a normal distribution. What went wrong?</p>
@@ -789,7 +790,7 @@
     </div>
     <div class="q" data-answers="158" data-mode="value" data-marks="4">
       <p class="qtext"><b>(b)</b> [4 marks] Find the smallest sample size for which the probability that the sample mean is within 0.5 cm of the population mean is at least 0.95. Type the whole number only, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Write the distance as 1.96 standard errors.</li><li>Solve for the square root of the sample size, square it, and round up.</li></ol>
+      <ol class="ladder"><li>Write the distance as the {m:z} value for 0.95 times the standard error.</li><li>Solve for the square root of the sample size, square it, and round up.</li></ol>
       <ul class="wrong">
         <li data-if="157">That rounds down. A sample of that size is a little too small, so round up.</li>
         <li data-if="12.544;12.54;12.5;13">That is the square root of the sample size. Square it to find the sample size.</li>

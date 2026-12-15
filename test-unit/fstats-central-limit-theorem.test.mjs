@@ -114,7 +114,7 @@ const CASES = [
   // lesson 4
   { q: 'envelope', keys: [sf(above(normal(120 * 22, 120 * 9), 2696), 3)], wrongs: roundedWrongForms(above(normal(120 * 22, 120 ** 2 * 9), 2696)), figures: 3, value: above(normal(120 * 22, 120 * 9), 2696) },
   { q: 'The total of 49 independent values', keys: [exact(Math.sqrt(49 * 4))], wrongs: [exact(49 * 4), ...roundedWrongForms(Math.sqrt(4 / 49), { fraction: '2/7' })] },
-  { q: '{m:X sim "Po"(2.5)}', keys: [sf(below(normal(60 * 2.5, 60 * 2.5), 140), 3)], wrongs: roundedWrongForms(below(normal(150, 60 ** 2 * 2.5), 140)), figures: 3, value: below(normal(60 * 2.5, 60 * 2.5), 140) },
+  { q: '{m:X sim "Po"(2.5)}', keys: [sf(below(normal(60 * 2.5, 60 * 2.5), 140), 3)], wrongs: [...roundedWrongForms(below(normal(150, 60 ** 2 * 2.5), 140)), ...roundedWrongForms(below(normal(150, 150), 139.5))], figures: 3, value: below(normal(60 * 2.5, 60 * 2.5), 140) },
   { q: 'mean of 6.1', keys: [sf(below(normal(64 * 6.1, 64 * 2.4 ** 2), 402), 3)], wrongs: roundedWrongForms(below(normal(64 * 6.1, 64 ** 2 * 2.4 ** 2), 402)), figures: 3, value: below(normal(64 * 6.1, 64 * 2.4 ** 2), 402) },
   // lesson 5
   { q: 'standard deviation of 7.5', keys: [String(Math.ceil((7.5 / 0.4) ** 2))], wrongs: [String(Math.floor((7.5 / 0.4) ** 2)), '18.75', String(Math.ceil(7.5 / 0.4))] },
@@ -224,7 +224,8 @@ test('the numbers printed in the lessons and worked examples are the recomputed 
   assert.ok(near(18 / 8, 2.25) && near(1.96 * 2.25, 4.41) && near(1.645 * 8 / 2, 6.58) && near(normalUpper(0.05), 1.645, 5e-4) && near(43.3, 6.58 ** 2, 5e-2) && near(Z95, 1.96, 5e-4));
   assert.ok(near(1.5 / 1.96, 0.7653, 5e-5) && near(6 * 1.5 / 1.96, 4.59, 5e-3) && near(Math.sqrt(36), 6));
   // spot the mistake: Ann and Ben
-  assert.ok(near(10 / 25, 0.4) && near(10 / Math.sqrt(25), 2) && near(100 / 25, 4) && near((53 - 50) / 10, 0.3) && near((53 - 50) / 2, 1.5));
+  assert.ok(near(10 / 25, 0.4) && near(10 / Math.sqrt(25), 2) && near(100 / 25, 4) && near((53 - 50) / 12, 0.25) && near(12 / Math.sqrt(16), 3) && near((53 - 50) / 3, 1));
+  assert.ok(page.includes('{m:z=frac(53-50, 12)=0.25}') && page.includes('{m:frac(12, sqrt(16))=3}') && page.includes('{m:z=frac(3, 3)=1}'));
   // exam style
   assert.ok(near(1 * 0.4 + 4 * 0.4 + 6 * 0.2, 3.2) && near(0.4 + 6.4 + 7.2, 14) && near(14 - 3.2 ** 2, 3.76) && near(3.76 / 47, 0.08, 1e-12) && near(examSample.variance, 0.08, 1e-9) && near(examSample.mean, 3.2, 1e-9));
   assert.ok(near(1.8 / 75, 0.024, 1e-12) && near(55 * 4.2, 231) && near(55 * 1.5 ** 2, 123.75) && near(3.2 / 10, 0.32) && near((1.96 * 3.2 / 0.5), 12.544, 1e-9) && near(12.544 ** 2, 157.35, 5e-3) && Math.ceil((Z95 * 3.2 / 0.5) ** 2) === 158);
@@ -458,9 +459,10 @@ test('the university paragraph is 40 to 80 words, hedged, names no institution a
 
 test('the page links back to the topics it builds on, the facts match the needs, and the later topics that use it are those the graph says', () => {
   assert.match(page, /<a href="linear-combinations\.html">/);
-  assert.deepEqual(Object.keys(TOPIC_EXTRAS.facts.buildsOn), ['linear-combinations', 'poisson', 'st:hypothesis-normal']);
+  assert.match(page, /<a href="discrete-uniform-binomial\.html">/);
+  assert.deepEqual(Object.keys(TOPIC_EXTRAS.facts.buildsOn), ['linear-combinations', 'poisson', 'discrete-uniform-binomial', 'st:hypothesis-normal']);
   const topic = TOPICS.find((candidate) => candidate.id === 'central-limit-theorem');
-  assert.deepEqual(topic.needs, ['linear-combinations', 'poisson', 'st:hypothesis-normal']);
+  assert.deepEqual(topic.needs, ['linear-combinations', 'poisson', 'discrete-uniform-binomial', 'st:hypothesis-normal']);
   // the forward references in the hero and the board line rest on the graph: estimators needs this topic, and the two others need estimators
   const needs = (id) => TOPICS.find((candidate) => candidate.id === id).needs;
   assert.ok(needs('estimators').includes('central-limit-theorem'));

@@ -532,7 +532,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Slips: divisor n; s for s&sup2;; standard error given as s; the wrong calculator key.
 - Figures: bars of two estimators' sampling distributions, one centred on the true value.
 - Glossary: estimator, estimate, unbiased, bias, unbiased estimate of variance, standard error.
-- Links: back `st:measures`, `central-limit-theorem`; forward `confidence-intervals`, `t-tests`.
+- Links: back `st:measures`, `central-limit-theorem`; forward `confidence-intervals`, `large-sample-tests`.
 - Uni: statistical inference (bias, variance, likelihood); econometrics (when least squares is unbiased); machine learning (the bias and variance trade-off); survey sampling.
 
 **`confidence-intervals` — Confidence intervals for a mean** (all boards)

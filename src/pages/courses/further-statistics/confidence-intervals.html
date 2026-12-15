@@ -34,13 +34,14 @@
       </ul>
       <div class="solution"><p>{m:frac(12, sqrt(25))=frac(12, 5)=2.4}.</p></div>
     </div>
-    <div class="q" data-answers="1.96" data-mode="value">
-      <p class="qtext">{m:Z sim N(0, 1)}. Find the value {m:z} for which {m:P(Z < z)=0.975}. Give your answer to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Use the inverse normal function of your calculator, or the table of normal percentage points.</li><li>A probability of 0.975 below leaves a small probability above.</li></ol>
-      <ul class="wrong">
-        <li data-if="1.64;1.645">That is the value with 0.95 below it. This question has 0.975 below it, so the value is further from 0.</li>
-        <li data-if="0.975">That is the probability. The question asks for the value of {m:z} that has this probability below it.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:Z sim N(0, 1)}. Which is the value {m:z} for which {m:P(Z < z)=0.975}?</p>
+      <ul class="options">
+        <li data-why="That is the value with 0.95 below it. This question has 0.975 below it, so the value is further from 0.">1.645</li>
+        <li data-correct>1.96</li>
+        <li data-why="That is the value with 0.995 below it. This question has a smaller area below it, so the value is closer to 0.">2.576</li>
       </ul>
+      <ol class="ladder"><li>Use the inverse normal function of your calculator, or the table of normal percentage points.</li><li>A probability of 0.975 below leaves a small probability above.</li></ol>
       <div class="solution"><p>The inverse normal function gives {m:z=1.96}, to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="0.159" data-mode="value">
@@ -78,7 +79,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. An interval in place of one number</h2>
-    <p><b>An example first.</b> A kettle maker boils 36 kettles and finds that the sample mean of their boiling times is 142 seconds. If the next 36 kettles were tested, the mean would not be exactly 142 again, and no sample mean is exactly the population mean. A single number gives no sign of how far out it might be. The maker would rather report a range of values that the true mean probably lies in, together with how sure it is. That range is a {term:confidence-interval|confidence interval}.</p>
+    <p><b>An example first.</b> A kettle maker boils 36 kettles and finds that the sample mean of their boiling times is 142 seconds. If the next 36 kettles were tested, the mean would not be exactly 142 again, and no sample mean is exactly the population mean. A single number gives no sign of how far out it might be. The maker would rather report a range of values that is built to catch the true mean, together with how sure it is. That range is a {term:confidence-interval|confidence interval}.</p>
     <div class="key">
       <p><b>Key idea:</b> a confidence interval for a population mean {m:mu} is built from a sample, in the form</p>
       <p>{md:bar(x) +- "(a multiple of the standard error)"}</p>
@@ -176,12 +177,12 @@
     </div>
     <div class="worked">
       <h3>Worked example: from a total</h3>
-      <p>The lengths of 40 random cuttings have a total of 1620 mm. The standard deviation of a cutting is known to be 3.5 mm. Find a 95% confidence interval for the mean length of a cutting, to 3 significant figures.</p>
-      <ol class="steps"><li>The sample mean is {m:frac(1620, 40)=40.5}.</li><li>The standard error is {m:frac(3.5, sqrt(40))=0.5534}, and the half-width is {m:1.96*0.5534=1.0846}.</li><li>The limits are {m:40.5-1.0846=39.4154} and {m:40.5+1.0846=41.5846}, so the interval is 39.4 to 41.6 mm.</li></ol>
+      <p>The length of a cutting is normal, with a known standard deviation of 3.5 mm. The lengths of 40 random cuttings have a total of 1620 mm. Find a 95% confidence interval for the mean length of a cutting, to 3 significant figures.</p>
+      <ol class="steps"><li>The sample mean is {m:frac(1620, 40)=40.5}.</li><li>The standard error is {m:frac(3.5, sqrt(40))=0.5534}, and the half-width is {m:1.96*0.5534=1.0847}.</li><li>The limits are {m:40.5-1.0847=39.4153} and {m:40.5+1.0847=41.5847}, so the interval is 39.4 to 41.6 mm.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>The mass of a parcel has a known standard deviation of 2 kg. A random sample of 16 parcels has a mean mass of 18 kg. Find a 95% confidence interval for the population mean.</p>
+      <p>The mass of a parcel is normal, with a known standard deviation of 2 kg. A random sample of 16 parcels has a mean mass of 18 kg. Find a 95% confidence interval for the population mean.</p>
       <ol class="steps"><li>The standard error is {m:frac(2, sqrt(16))=frac(2, 4)=} <span class="blank" data-answers="0.5">___</span>.</li><li>The half-width is {m:1.96*0.5=} <span class="blank" data-answers="0.98">___</span>.</li><li>The lower limit is {m:18-0.98=} <span class="blank" data-answers="17.02">___</span>.</li><li>The upper limit is {m:18+0.98=} <span class="blank" data-answers="18.98">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>The standard error is {m:frac(2, 4)=0.5} and the half-width is {m:1.96*0.5=0.98}. The interval is 17.02 to 18.98 kg.</p></details>
     </div>
@@ -267,13 +268,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: other confidence levels</h2>
-    <div class="q" data-answers="2.33" data-mode="value">
-      <p class="qtext">A 98% confidence interval for a mean uses {m:bar(x) +- z frac(sigma, sqrt(n))}. Find {m:z}. Give your answer to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Split the leftover probability between the two tails.</li><li>Find the value of {m:z} that has that tail probability above it.</li></ol>
-      <ul class="wrong">
-        <li data-if="2.58;2.576">That is the value for 99%, which has 0.5% in each tail. A 98% interval has 1% in each tail.</li>
-        <li data-if="2.05;2.054">That puts 2% in one tail. A 98% interval leaves 2% altogether, shared as 1% in each tail.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 98% confidence interval for a mean uses {m:bar(x) +- z frac(sigma, sqrt(n))}. Which is the value {m:z}?</p>
+      <ul class="options">
+        <li data-why="That puts 2% in one tail. A 98% interval leaves 2% altogether, shared as 1% in each tail.">2.05</li>
+        <li data-correct>2.33</li>
+        <li data-why="That is the value for 99%, which has 0.5% in each tail. A 98% interval has 1% in each tail.">2.58</li>
       </ul>
+      <ol class="ladder"><li>Split the leftover probability between the two tails.</li><li>Find the value of {m:z} that has that tail probability above it.</li></ol>
       <div class="solution"><p>The leftover is 2%, so each tail has 1%. {m:P(Z > z)=0.01} gives {m:z=2.33}, to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="60.8" data-mode="value">
@@ -394,7 +396,7 @@
         <li><b>The population need not be normal.</b> The central limit theorem makes {m:bar(X)} approximately normal for a large sample. The interval is then approximate.</li>
         <li>Use {m:s}, the square root of the estimate {m:s^2} with divisor {m:n-1}. From totals, {m:s^2=frac(1, n-1) (sum x^2 - frac((sum x)^2, n))}.</li>
         <li><b>Say what you assumed.</b> The sample is random, the sample is large and {m:s} stands in for {m:sigma}.</li>
-        <li>For a small sample this method is not reliable, because {m:s} can then be far from {m:sigma}. The page on the t-distribution deals with that.</li>
+        <li>For a small sample this method is not reliable, because {m:s} can then be far from {m:sigma}. The page on the t-distribution deals with that. It is not for OCR A.</li>
       </ul>
     </div>
     <div class="worked">
@@ -824,15 +826,15 @@
         <ul class="markscheme"><li><b>M1</b> for {m:24.92+2.576*0.128}</li><li><b>A1</b> for 25.25</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="158" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Find the smallest sample size that gives a 95% confidence interval for the mean mass with a half-width of at most 0.1. Type the whole number, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Write the half-width as a multiple of the standard error, and make it at most 0.1.</li><li>Solve for the square root of the sample size, then square and round up.</li></ol>
+    <div class="q" data-answers="195" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the smallest sample size that gives a 95% confidence interval for the mean mass with a half-width of at most 0.09. Type the whole number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the half-width as a multiple of the standard error, and make it at most 0.09.</li><li>Solve for the square root of the sample size, then square and round up.</li></ol>
       <ul class="wrong">
-        <li data-if="157">That rounds down. The sample size must be at least the value found, so round up.</li>
+        <li data-if="194;194.3;194.26;194.25">That rounds down. The sample size must be at least the value found, so round up.</li>
       </ul>
       <div class="solution">
-        <p>{m:sqrt(n) >= frac(1.96*0.64, 0.1)=12.544}, so {m:n >= 12.544^2=157.4}. The smallest sample size is 158.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:frac(1.96*0.64, 0.1)}</li><li><b>M1</b> for squaring the value</li><li><b>A1</b> for 158</li></ul>
+        <p>{m:sqrt(n) >= frac(1.96*0.64, 0.09)=13.938}, so {m:n >= 13.938^2=194.3}. The smallest sample size is 195.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1.96*0.64, 0.09)}</li><li><b>M1</b> for squaring the value</li><li><b>A1</b> for 195</li></ul>
       </div>
     </div>
     <div class="q" data-type="mc" data-marks="1">
@@ -869,21 +871,92 @@
         <li data-why="54 is above the upper limit, so it is outside the interval. The claim is not consistent with the sample at this level.">54 is inside the interval, so the claim is proved</li>
         <li data-why="An interval gives evidence, not a certain answer, because about 1% of 99% intervals miss the mean.">The mean is certainly not 54</li>
       </ul>
-      <ol class="ladder"><li>Is 48 between the two limits?</li></ol>
+      <ol class="ladder"><li>Is 54 between the two limits?</li></ol>
       <div class="solution">
         <p>The interval runs from 49.5 to 53.5, and 54 is above it.</p>
         <ul class="markscheme"><li><b>B1</b> for 54 is outside the interval, so there is evidence the mean is not 54</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="139" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Take the population standard deviation to be exactly 6. Find the smallest sample size that gives a 95% confidence interval for the mean with a half-width of at most 1. Type the whole number, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Write the half-width as a multiple of the standard error, and make it at most 1.</li><li>Solve for the square root of the sample size, then square and round up.</li></ol>
+    <div class="q" data-answers="89" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Take the population standard deviation to be exactly 6. Find the smallest sample size that gives a 95% confidence interval for the mean with a half-width of at most 1.25. Type the whole number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the half-width as a multiple of the standard error, and make it at most 1.25.</li><li>Solve for the square root of the sample size, then square and round up.</li></ol>
       <ul class="wrong">
-        <li data-if="138;138.3;138.2976">That rounds down. The sample size must be at least the value found, so round up.</li>
+        <li data-if="88">That rounds down. The sample size must be at least the value found, so round up.</li>
+        <li data-if="88.5;88.51">That is the value before rounding. A sample size is a whole number, and it must be at least this, so round up.</li>
       </ul>
       <div class="solution">
-        <p>{m:sqrt(n) >= 1.96*6=11.76}, so {m:n >= 11.76^2=138.3}. The smallest sample size is 139.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:1.96*6}</li><li><b>M1</b> for squaring the value</li><li><b>A1</b> for 139</li></ul>
+        <p>{m:sqrt(n) >= frac(1.96*6, 1.25)=9.408}, so {m:n >= 9.408^2=88.5}. The smallest sample size is 89.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1.96*6, 1.25)}</li><li><b>M1</b> for squaring the value</li><li><b>A1</b> for 89</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>The time taken to check in at a hotel desk is normal with a known standard deviation of 4.8 minutes. A random sample of 64 guests has a mean check-in time of 26.4 minutes.</p>
+    <div class="q" data-answers="25.41" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the lower limit of a 90% confidence interval for the population mean check-in time, to 2 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the standard error of the sample mean.</li><li>Take the half-width away from the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="18.5">That leaves out the division by the square root of the sample size. The half-width is a multiple of the standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>The standard error is {m:frac(4.8, sqrt(64))=0.6}, so the lower limit is {m:26.4-1.645*0.6=25.41}, to 2 decimal places.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:26.4-1.645*frac(4.8, sqrt(64))}</li><li><b>A1</b> for 25.41</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="107" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the smallest sample size that gives a 99% confidence interval for the mean check-in time with a half-width of at most 1.2. Type the whole number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the half-width as a multiple of the standard error, and make it at most 1.2.</li><li>Solve for the square root of the sample size, then square and round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="106;106.2;106.16;106.17">That rounds down. The sample size must be at least the value found, so round up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sqrt(n) >= frac(2.576*4.8, 1.2)=10.304}, so {m:n >= 10.304^2=106.2}. The smallest sample size is 107.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(2.576*4.8, 1.2)}</li><li><b>M1</b> for squaring the value</li><li><b>A1</b> for 107</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The hotel manager says that the population mean check-in time is 24 minutes. The 90% interval from part (a) has an upper limit of 27.39. What does the interval show about the manager&rsquo;s claim? Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is 24 inside the interval, or outside it?</li><li>Say how sure you can be, and why.</li></ol>
+      <div class="solution">
+        <p>24 is below the lower limit, so it is outside the interval. That is evidence, at the 90% level, that the mean is not 24. It is not proof, because about 10% of 90% intervals miss the mean.</p>
+        <ul class="markscheme"><li><b>B1</b> for 24 is outside the interval</li><li><b>B1</b> for the claim is not supported at the 90% level, without saying that it is certainly false</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>The times, in minutes, taken to assemble a wardrobe from a flat pack are recorded for a random sample of 40 people. The total of the times is 1740 and the total of the squares of the times is 76010.</p>
+    <div class="q" data-answers="42.6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the lower limit of a 95% confidence interval for the population mean time, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The sample is large, so {m:s} stands in for the unknown standard deviation. Find the sum of squared deviations first.</li><li>Find the standard error, then take the half-width away from the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.9;37.89;37.886">That leaves out the division by the square root of the sample size. The half-width is a multiple of the standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>The sum of squared deviations is {m:76010-frac(1740^2, 40)=320}, so {m:s^2=frac(320, 39)=8.205} and the standard error is {m:frac(sqrt(8.205), sqrt(40))=0.4529}. The mean is 43.5, so the lower limit is {m:43.5-1.96*0.4529=42.6}, to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the sum of squared deviations {m:76010-frac(1740^2, 40)}</li><li><b>M1</b> for {m:s} from divisor {m:n-1} and the standard error</li><li><b>A1</b> for 42.6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] A second random sample has 160 people, four times as many, and the other values stay the same. What happens to the width of the 95% confidence interval?</p>
+      <ul class="options">
+        <li data-why="The width falls with the square root of the sample size, not with the sample size itself. Four times as many gives a half, not a quarter.">It becomes about a quarter of its width</li>
+        <li data-correct>It becomes about half of its width</li>
+        <li data-why="A larger sample gives a smaller standard error, so the interval is narrower.">It stays about the same</li>
+      </ul>
+      <ol class="ladder"><li>The half-width is a multiple of {m:frac(sigma, sqrt(n))}.</li><li>What does multiplying {m:n} by 4 do to {m:sqrt(n)}?</li></ol>
+      <div class="solution">
+        <p>The square root of 4 times the sample size is twice {m:sqrt(n)}, so the standard error halves and so does the width.</p>
+        <ul class="markscheme"><li><b>B1</b> for about half the width</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="111" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Take the population standard deviation to be exactly 3.2. Find the smallest sample size that gives a 90% confidence interval for the mean with a half-width of at most 0.5. Type the whole number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the half-width as a multiple of the standard error, and make it at most 0.5.</li><li>Solve for the square root of the sample size, then square and round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="110">That rounds down. The sample size must be at least the value found, so round up.</li>
+        <li data-if="110.8;110.82">That is the value before rounding. A sample size is a whole number, and it must be at least this, so round up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sqrt(n) >= frac(1.645*3.2, 0.5)=10.528}, so {m:n >= 10.528^2=110.8}. The smallest sample size is 111.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1.645*3.2, 0.5)} and squaring the value</li><li><b>A1</b> for 111</li></ul>
       </div>
     </div>
   </div>

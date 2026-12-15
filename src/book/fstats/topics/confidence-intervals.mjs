@@ -9,6 +9,6 @@ export const TOPIC_EXTRAS = {
     },
     examBoards: 'Every board: AQA, Edexcel Further Statistics 2, OCR A and OCR MEI (it is in the major). The page builds intervals from a normal population with a known standard deviation, and for a large sample with an estimated one. Intervals for a small sample use the t-distribution, which is on a separate page. Check your own board&rsquo;s specification.',
     calculator: { use: 'adding, multiplying, squares and square roots, and the inverse normal function. The calculator on the page is a scientific one. The z values are also given on the page from the table of normal percentage points, which is on the Tables page' },
-    accuracyNotes: 'Take z from the table of normal percentage points, to 3 decimal places or as many as the table shows: 1.96, 2.576 and 1.645 for 95%, 99% and 90%. A limit, a width or a standard error that does not come out exactly is asked to 3 significant figures, or to a stated number of decimal places. A sample size is a whole number, rounded up.',
+    accuracyNotes: 'Take z from the table of normal percentage points, to 3 decimal places or as many as the table shows. A limit, a width or a standard error that does not come out exactly is asked to 3 significant figures, or to a stated number of decimal places. A sample size is a whole number, rounded up.',
   },
 };

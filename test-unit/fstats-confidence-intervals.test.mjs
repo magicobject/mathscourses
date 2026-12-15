@@ -69,7 +69,6 @@ const wholeSample = (spread, halfWidthTarget, level) => Math.ceil((point(TAIL[le
 const CASES = [
   // warm-up and recap
   { q: 'standard deviation of 12', keys: [exact(12 / Math.sqrt(25))], wrongs: [...roundedWrongForms(12 / 25, { fraction: '12/25' }), '12'] },
-  { q: 'P(Z < z)=0.975', keys: [sf(point(0.025), 3)], wrongs: [...roundedWrongForms(point(0.05)), '0.975'], figures: 3, value: point(0.025) },
   { q: 'sample mean is more than 123', keys: [sf(1 - normalCdf((123 - 120) / standardError(15, 25)), 3)], wrongs: [...roundedWrongForms(1 - normalCdf((123 - 120) / 15)), ...roundedWrongForms(normalCdf((123 - 120) / 3))], figures: 3, value: 1 - normalCdf(1) },
   { q: 'variance of 80', keys: [exact(80 / 16)], wrongs: [exact(80 * 16), ...roundedWrongForms(80 / 256, { fraction: '5/16' })] },
   { q: 'standardised value', keys: [exact((63 - 55) / 4)], wrongs: [exact(63 - 55), exact(4 / (63 - 55))] },
@@ -81,7 +80,6 @@ const CASES = [
   { q: 'height of a seedling', ...(({ key, value }) => ({ keys: [key], figures: 3, value }))(limit(15.6, 0.9, 30, 95, 'upper')), wrongs: [...roundedWrongForms(15.6 + 1.96 * 0.9), ...roundedWrongForms(1.96 * standardError(0.9, 30))] },
   { q: 'bundle of firewood', keys: [sf(point(0.025) * standardError(15, 100), 3)], wrongs: [exact(standardError(15, 100)), exact(2 * 1.96 * standardError(15, 100))], figures: 3, value: point(0.025) * standardError(15, 100) },
   // lesson 3
-  { q: 'A 98% confidence interval for a mean uses', keys: [sf(point(0.01), 3)], wrongs: [...roundedWrongForms(printedPoint(0.005)), ...roundedWrongForms(point(0.02))], figures: 3, value: point(0.01) },
   { q: 'breaking force of a cable', ...(({ key, value }) => ({ keys: [key], figures: 3, value }))(limit(62.3, 6.3, 49, 90, 'lower')), wrongs: [...roundedWrongForms(62.3 - 1.96 * 0.9), ...roundedWrongForms(62.3 - point(0.1) * 0.9)] },
   { q: 'width of a tile', ...(({ key, value }) => ({ keys: [key], figures: 3, value }))(limit(8.4, 1.2, 25, 99, 'upper')), wrongs: [...roundedWrongForms(8.4 + 1.96 * 0.24), ...roundedWrongForms(8.4 + point(0.01) * 0.24)] },
   // lesson 4
@@ -108,9 +106,13 @@ const CASES = [
   // exam style
   { q: '(a)</b> [3 marks] Find the lower limit of a 95% confidence interval for the population mean mass', keys: [dp(interval(24.92, 0.64, 25, 0.025)[0], 2)], wrongs: [dp(24.92 - 1.96 * 0.64, 2)], places: 2, value: interval(24.92, 0.64, 25, 0.025)[0] },
   { q: '(b)</b> [2 marks] Find the upper limit of a 99% confidence interval', keys: [dp(interval(24.92, 0.64, 25, 0.005)[1], 2)], wrongs: [dp(24.92 + 2.576 * 0.64, 2)], places: 2, value: interval(24.92, 0.64, 25, 0.005)[1] },
-  { q: '(c)</b> [3 marks] Find the smallest sample size that gives a 95%', keys: [String(wholeSample(0.64, 0.1, 95))], wrongs: [String(wholeSample(0.64, 0.1, 95) - 1)] },
+  { q: '(c)</b> [3 marks] Find the smallest sample size that gives a 95%', keys: [String(wholeSample(0.64, 0.09, 95))], wrongs: [String(wholeSample(0.64, 0.09, 95) - 1), (((1.96 * 0.64) / 0.09) ** 2).toFixed(1), (((1.96 * 0.64) / 0.09) ** 2).toFixed(2), ((point(0.025) * 0.64 / 0.09) ** 2).toFixed(2)].map((x) => String(Number(x))) },
   { q: '(a)</b> [3 marks] Find the upper limit of a 99% confidence interval for the population mean time', ...(({ key, value }) => ({ keys: [key], figures: 3, value }))(limit(51.5, 6, 60, 99, 'upper')), wrongs: [...roundedWrongForms(51.5 + 2.576 * 6), ...roundedWrongForms(51.5 + 1.96 * standardError(6, 60))] },
-  { q: '(c)</b> [3 marks] Take the population standard deviation to be exactly 6', keys: [String(wholeSample(6, 1, 95))], wrongs: [String(wholeSample(6, 1, 95) - 1), '138.3', exact((1.96 * 6) ** 2) === '138.2976' ? '138.2976' : 'x'] },
+  { q: '(c)</b> [3 marks] Take the population standard deviation to be exactly 6', keys: [String(wholeSample(6, 1.25, 95))], wrongs: [String(wholeSample(6, 1.25, 95) - 1), '88.5', exact((1.96 * 6 / 1.25) ** 2).slice(0, 5)] },
+  { q: '(a)</b> [2 marks] Find the lower limit of a 90% confidence interval for the population mean check-in time', keys: [dp(interval(26.4, 4.8, 64, 0.05)[0], 2)], wrongs: [String(Number(dp(26.4 - 1.645 * 4.8, 2)))], places: 2, value: interval(26.4, 4.8, 64, 0.05)[0] },
+  { q: '(b)</b> [3 marks] Find the smallest sample size that gives a 99%', keys: [String(wholeSample(4.8, 1.2, 99))], wrongs: [String(wholeSample(4.8, 1.2, 99) - 1), '106.2', '106.16', '106.17'] },
+  { q: '(a)</b> [3 marks] Find the lower limit of a 95% confidence interval for the population mean time', ...(({ key, value }) => ({ keys: [key], figures: 3, value }))(limit(1740 / 40, Math.sqrt(sumOfSquaredDeviations(40, 1740, 76010) / 39), 40, 95, 'lower')), wrongs: roundedWrongForms(43.5 - 1.96 * Math.sqrt(320 / 39)) },
+  { q: '(c)</b> [2 marks] Take the population standard deviation to be exactly 3.2', keys: [String(wholeSample(3.2, 0.5, 90))], wrongs: [String(wholeSample(3.2, 0.5, 90) - 1), '110.8', '110.82'] },
 ];
 
 const questionsFor = (testCase) => typed.filter((q) => q.text.includes(testCase.q));
@@ -246,10 +248,10 @@ test('the faded blanks are recomputed', () => {
 
 test('the exam questions: the part marks add up to the question totals, one mark-scheme line per mark, and earlier topics are used', () => {
   const marked = questions.filter((q) => /data-marks="\d+"/.test(q.block.slice(0, q.block.indexOf('>') + 1)));
-  assert.equal(marked.length, 7);
+  assert.equal(marked.length, 13);
   for (const q of marked) assert.equal(q.markscheme.length, Number(/data-marks="(\d+)"/.exec(q.block)[1]), q.text.slice(0, 50));
   const headings = [...page.matchAll(/<h3>Question \d \((\d+) marks\)/g)].map((m) => Number(m[1]));
-  assert.deepEqual(headings, [9, 7]);
+  assert.deepEqual(headings, [9, 7, 7, 6]);
   const totals = [];
   let current = -1;
   for (const piece of page.split(/(?=<h3>Question \d)|(?=<div class="q[" ])/)) {

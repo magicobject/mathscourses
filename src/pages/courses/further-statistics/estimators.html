@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Estimating a mean and a variance</span></nav>
     {page-facts}
-    <p><b>The letters on this page.</b> A population has mean {m:mu}, variance {m:sigma^2} and standard deviation {m:sigma}, and these are the numbers an estimate tries to find. {m:X_1}, {m:X_2} and so on up to {m:X_n} are the values in a random sample of size {m:n}. They are independent, and each has the mean and the variance of the population. {m:bar(X)} is the sample mean as a random variable, and {m:bar(x)} is its value for one sample of data, {m:x_1}, {m:x_2} and so on. {m:theta} (the Greek letter theta) stands for any population value that is being estimated, and {m:T} is a statistic used to estimate it. {m:S^2} is the estimator of the population variance that divides by {m:n-1}, and {m:s^2} is the value it takes for one sample. {m:V} is the estimator that divides by {m:n} in place of {m:n-1}. The Greek capital sigma, &Sigma;, means &ldquo;add up&rdquo;, so <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> is the total of the values. In lesson 6, {m:a}, {m:b} and {m:k} are constant multipliers, and in a sum, {m:i} counts the values.</p>
+    <p><b>The letters on this page.</b> A population has mean {m:mu}, variance {m:sigma^2} and standard deviation {m:sigma}, and these are the numbers an estimate tries to find. {m:X_1}, {m:X_2} and so on up to {m:X_n} are the values in a random sample of size {m:n}. They are independent, and each has the mean and the variance of the population. {m:bar(X)} is the sample mean as a random variable, and {m:bar(x)} is its value for one sample of data, {m:x_1}, {m:x_2} and so on. {m:theta} (the Greek letter theta) stands for any population value that is being estimated, and {m:T} is a statistic used to estimate it. {m:S^2} is the estimator of the population variance that divides by {m:n-1}, and {m:s^2} is the value it takes for one sample. {m:V} is the estimator that divides by {m:n} in place of {m:n-1}. The Greek capital sigma, &Sigma;, means &ldquo;add up&rdquo;, so <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> is the total of the values. {m:U} is a second estimator of the same value as {m:T}, used in one example. {m:c} is a constant that a question asks you to find. In lesson 6, {m:a}, {m:b} and {m:k} are constant multipliers, and in a sum, {m:i} counts the values.</p>
     <p><b>What to watch for.</b> A capital letter such as {m:bar(X)} or {m:S^2} is a rule that gives a different value for each sample, and a small letter such as {m:bar(x)} or {m:s^2} is the number one sample gave.</p>
     {/page-facts}
   </div>
@@ -226,13 +226,13 @@
       <div class="solution"><p>With equal bias, the estimator with the smaller variance gives estimates that are more tightly grouped around {m:mu}.</p></div>
     </div>
     <div class="q" data-answers="1.6" data-mode="value">
-      <p class="qtext">An estimator {m:T} of {m:theta} has {m:E(T)=0.625 theta}. The estimator {m:kT} is unbiased. Find {m:k}. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>{m:E(kT)} is {m:k} times {m:E(T)}.</li><li>Set {m:E(kT)} equal to {m:theta} and solve for {m:k}.</li></ol>
+      <p class="qtext">An estimator {m:T} of {m:theta} has {m:E(T)=0.625 theta}. The estimator {m:cT} is unbiased. Find {m:c}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(cT)} is {m:c} times {m:E(T)}.</li><li>Set {m:E(cT)} equal to {m:theta} and solve for {m:c}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.625">That is the multiplier {m:T} already has. {m:k} is the number that turns {m:0.625 theta} into {m:theta}.</li>
-        <li data-if="0.375">That is the amount by which {m:E(T)} falls short of {m:theta}, as a fraction of {m:theta}. {m:k} multiplies {m:T}.</li>
+        <li data-if="0.625">That is the multiplier {m:T} already has. {m:c} is the number that turns {m:0.625 theta} into {m:theta}.</li>
+        <li data-if="0.375">That is the amount by which {m:E(T)} falls short of {m:theta}, as a fraction of {m:theta}. {m:c} multiplies {m:T}.</li>
       </ul>
-      <div class="solution"><p>{m:E(kT)=k*0.625 theta=theta}, so {m:k=frac(1, 0.625)=1.6}.</p></div>
+      <div class="solution"><p>{m:E(cT)=c*0.625 theta=theta}, so {m:c=frac(1, 0.625)=1.6}.</p></div>
     </div>
   </div>
 </section>
@@ -371,7 +371,7 @@
     <h2>Check your knowledge: from data and from summary statistics</h2>
     <div class="q" data-answers="8.5" data-mode="value">
       <p class="qtext">The lengths, in centimetres, of a random sample of 5 pencils are 3, 8, 4, 10 and 5. Find the unbiased estimate of the population variance. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>Find the total of the values and the total of their squares.</li><li>Take the total of the squares away from the total squared over {m:n}, and divide by one less than the number of values.</li></ol>
+      <ol class="ladder"><li>Find the total of the values and the total of their squares.</li><li>Take the total squared over {m:n} away from the total of the squares, and divide by one less than the number of values.</li></ol>
       <ul class="wrong">
         <li data-if="6.8">That divides by 5. The unbiased estimate divides by {m:n-1}.</li>
         <li data-if="34">That is the sum of squared deviations. Divide it by {m:n-1}.</li>
@@ -506,6 +506,7 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Checking an estimator for bias [Edexcel]</h2>
+    <p>This lesson is for Edexcel. The other boards do not list it, so their students can skip it. Check your own board&rsquo;s specification.</p>
     <p><b>An example first.</b> Suppose you take two independent values, {m:X_1} and {m:X_2}, from a population, and you are asked to judge three estimators of {m:mu}: the mean of the two, a weighted mean that counts the second value three times as much as the first, and the sum of the two divided by 3. The first two look sensible, and the third looks too small. A test for bias settles it: work out {m:E(T)} and compare it with the value being estimated.</p>
     <div class="key">
       <p><b>Key idea:</b> for an estimator {m:T=aX_1+bX_2} of {m:mu}, built from independent values, each with mean {m:mu} and variance {m:sigma^2}, the rules for combining random variables from <a href="linear-combinations.html">Combining random variables</a> give</p>
@@ -538,9 +539,9 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: checking an estimator for bias</h2>
+    <h2>Check your knowledge: checking an estimator for bias [Edexcel]</h2>
     <div class="q" data-answers="-5" data-mode="value">
-      <p class="qtext">{m:T=frac(X_1+2X_2, 4)} is used to estimate {m:mu}, and {m:mu=20}. Find the bias of {m:T}. Give the exact value. Type the number only.</p>
+      <p class="qtext">[Edexcel] {m:T=frac(X_1+2X_2, 4)} is used to estimate {m:mu}, and {m:mu=20}. Find the bias of {m:T}. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Add up the multipliers to find {m:E(T)} as a multiple of {m:mu}.</li><li>The bias is {m:E(T)} less {m:mu}.</li></ol>
       <ul class="wrong">
         <li data-if="15">That is {m:E(T)}. The bias is {m:E(T)} less {m:mu}.</li>
@@ -549,7 +550,7 @@
       <div class="solution"><p>{m:E(T)=frac(1+2, 4)*20=15}, so the bias is {m:15-20=-5}.</p></div>
     </div>
     <div class="q" data-answers="0.2" data-mode="value">
-      <p class="qtext">{m:T=kX_1+0.3X_2+0.5X_3} is an unbiased estimator of {m:mu}. Find {m:k}. Give the exact value. Type the number only.</p>
+      <p class="qtext">[Edexcel] {m:T=kX_1+0.3X_2+0.5X_3} is an unbiased estimator of {m:mu}. Find {m:k}. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>An unbiased estimator of {m:mu} has multipliers that add up to a certain number.</li><li>Take the other two multipliers away from that number.</li></ol>
       <ul class="wrong">
         <li data-if="0.7">That leaves out the 0.5. All three multipliers must add up to the right total.</li>
@@ -558,7 +559,7 @@
       <div class="solution"><p>{m:k+0.3+0.5=1}, so {m:k=0.2}.</p></div>
     </div>
     <div class="q" data-answers="16.8" data-mode="value">
-      <p class="qtext">{m:T=0.1X_1+0.4X_2+0.5X_3} is an unbiased estimator of {m:mu}, and the population has {m:sigma^2=40}. Find {m:Var(T)}. Give the exact value. Type the number only.</p>
+      <p class="qtext">[Edexcel] {m:T=0.1X_1+0.4X_2+0.5X_3} is an unbiased estimator of {m:mu}, and the population has {m:sigma^2=40}. Find {m:Var(T)}. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Each multiplier is squared in a variance.</li><li>Add the squared multipliers, then multiply by the variance of one value.</li></ol>
       <ul class="wrong">
         <li data-if="40">That adds the multipliers without squaring them. Each is squared in a variance.</li>
@@ -567,7 +568,7 @@
       <div class="solution"><p>{m:Var(T)=(0.1^2+0.4^2+0.5^2)*40=0.42*40=16.8}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Three independent readings each have mean {m:mu}. Which combination of them is an unbiased estimator of {m:mu}?</p>
+      <p class="qtext">[Edexcel] Three independent readings each have mean {m:mu}. Which combination of them is an unbiased estimator of {m:mu}?</p>
       <ul class="options">
         <li data-why="The multipliers add up to 0.75, so this estimator is too small on average.">{m:frac(X_1+X_2+X_3, 4)}</li>
         <li data-why="The multipliers add up to 1.5, so this estimator is too big on average.">{m:frac(X_1+2X_2, 2)}</li>
@@ -577,7 +578,7 @@
       <div class="solution"><p>The multipliers {m:frac(1, 6)}, {m:frac(2, 6)} and {m:frac(3, 6)} add up to 1, so {m:E(T)=mu}.</p></div>
     </div>
     <div class="q" data-answers="7.5" data-mode="value">
-      <p class="qtext">An estimator {m:T} of {m:mu} has {m:E(T)=0.6 mu+3}. For what value of {m:mu} is {m:T} unbiased? Give the exact value. Type the number only.</p>
+      <p class="qtext">[Edexcel] An estimator {m:T} of {m:mu} has {m:E(T)=0.6 mu+3}. For what value of {m:mu} is {m:T} unbiased? Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Unbiased means that the expected value equals {m:mu}.</li><li>Collect the terms in {m:mu} on one side and solve.</li></ol>
       <ul class="wrong">
         <li data-if="5">That solves {m:0.6 mu=3}. Collect the terms in {m:mu}: {m:mu-0.6 mu=3}.</li>
@@ -637,7 +638,7 @@
     </div>
     <div class="q" data-answers="518.8" data-mode="value">
       <p class="qtext">A random sample of 10 values has total 70 and {m:s^2=3.2}. Find the total of the squares of the values. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>The square of the total, over {m:n}, is part of the sum of squared deviations.</li><li>Add that to {m:n-1} times {m:s^2}.</li></ol>
+      <ol class="ladder"><li>The square of the total, over {m:n}, was taken away from the total of squares.</li><li>Add that to {m:n-1} times {m:s^2}.</li></ol>
       <ul class="wrong">
         <li data-if="522">That multiplies {m:s^2} by 10. It must be multiplied by {m:n-1}, which is 9.</li>
         <li data-if="28.8">That is the sum of squared deviations. Add the square of the total over {m:n} to it.</li>
@@ -709,7 +710,7 @@
       <div class="solution"><p>{m:E(T)=theta} describes the centre of the estimates over every sample. A single estimate is usually a little above or below it.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> the estimator {m:T=frac(X_1+X_2, 4)}, built from two readings of mean {m:mu}, is unbiased because it uses both readings. What went wrong?</p>
+      <p class="qtext">[Edexcel] <b>Eve says:</b> the estimator {m:T=frac(X_1+X_2, 4)}, built from two readings of mean {m:mu}, is unbiased because it uses both readings. What went wrong?</p>
       <ul class="options">
         <li data-why="Using both values is fine. The error is in the multipliers, which must add up to 1.">It should use three values</li>
         <li data-correct>The multipliers add up to {m:frac(1, 2)}, so {m:E(T)=frac(1, 2) mu}. The estimator is too small on average</li>
@@ -743,7 +744,7 @@
       <div class="solution"><p>{m:sqrt(frac(18, 32))=sqrt(0.5625)=0.75}.</p></div>
     </div>
     <div class="q" data-answers="3.16" data-mode="value">
-      <p class="qtext">The sum of the squared deviations of 7 values from their mean is 60. Find the unbiased estimate of the population standard deviation, to 3 significant figures. Type the number only.</p>
+      <p class="qtext">The sum of the squared deviations of 7 values from their mean is 60. Find {m:s}, the estimate of the population standard deviation, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find the unbiased estimate of the variance first.</li><li>Take its square root.</li></ol>
       <ul class="wrong">
         <li data-if="10">That is the unbiased estimate of the variance. The standard deviation is its square root.</li>
@@ -752,7 +753,7 @@
       <div class="solution"><p>{m:s^2=frac(60, 6)=10}, so {m:s=sqrt(10)=3.16}, to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="-28" data-mode="value">
-      <p class="qtext">{m:T=frac(2X_1+X_2, 5)} is used to estimate {m:mu}, and {m:mu=70}. Find the bias of {m:T}. Give the exact value. Type the number only.</p>
+      <p class="qtext">[Edexcel] {m:T=frac(2X_1+X_2, 5)} is used to estimate {m:mu}, and {m:mu=70}. Find the bias of {m:T}. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Add the multipliers to find {m:E(T)} as a multiple of {m:mu}.</li><li>The bias is {m:E(T)} less {m:mu}.</li></ol>
       <ul class="wrong">
         <li data-if="42">That is {m:E(T)}. The bias is {m:E(T)} less {m:mu}.</li>
@@ -816,10 +817,10 @@
         <ul class="markscheme"><li><b>B1</b> for the normal distribution with mean 37 and variance 1.6</li><li><b>M1</b> for {m:P(bar(X)>39.4)} using the distribution from the first mark</li><li><b>A1</b> for 0.0289</li></ul>
       </div>
     </div>
-    <h3>Question 2 (6 marks)</h3>
+    <h3>Question 2 (6 marks) [Edexcel]</h3>
     <p>{m:X_1}, {m:X_2} and {m:X_3} are independent values from a population with mean {m:mu} and variance {m:sigma^2}. The statistic {m:T=frac(X_1+2X_2+2X_3, 5)} is used to estimate {m:mu}.</p>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Show that {m:T} is an unbiased estimator of {m:mu}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(a)</b> [2 marks] [Edexcel] Show that {m:T} is an unbiased estimator of {m:mu}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Find {m:E(T)} from the means of the three values.</li><li>Is the answer {m:mu}?</li></ol>
       <div class="solution">
         <p>{m:E(T)=frac(1+2+2, 5) mu=mu}, so {m:T} is unbiased.</p>
@@ -827,19 +828,19 @@
       </div>
     </div>
     <div class="q" data-answers="0.36" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Given that {m:Var(T)=k sigma^2}, find {m:k}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <p class="qtext"><b>(b)</b> [2 marks] [Edexcel] Given that {m:Var(T)=c sigma^2}, find {m:c}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Each multiplier is squared in a variance.</li><li>Add the squared multipliers.</li></ol>
       <ul class="wrong">
         <li data-if="1">That adds the multipliers without squaring them. Each is squared in a variance.</li>
         <li data-if="1.8">That divides the squares of the multipliers 1, 2 and 2 by 5. Each value is divided by 5 before it is added, so its square is divided by 25.</li>
       </ul>
       <div class="solution">
-        <p>{m:Var(T)=frac(1^2+2^2+2^2, 5^2) sigma^2=frac(9, 25) sigma^2}, so {m:k=0.36}.</p>
+        <p>{m:Var(T)=frac(1^2+2^2+2^2, 5^2) sigma^2=frac(9, 25) sigma^2}, so {m:c=0.36}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:frac(1^2+2^2+2^2, 5^2)}</li><li><b>A1</b> for 0.36</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] A student suggests using the sample mean {m:bar(X)} of the three values instead. Say which of {m:T} and {m:bar(X)} is the better estimator of {m:mu}, and give a reason. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(c)</b> [2 marks] [Edexcel] A student suggests using the sample mean {m:bar(X)} of the three values instead. Say which of {m:T} and {m:bar(X)} is the better estimator of {m:mu}, and give a reason. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Both estimators are unbiased, so compare their variances.</li><li>Find the variance of {m:bar(X)} for a sample of 3.</li></ol>
       <div class="solution">
         <p>{m:Var(bar(X))=frac(sigma^2, 3)}, which is about 0.333 {m:sigma^2}. That is smaller than 0.36 {m:sigma^2}, so {m:bar(X)} is the better estimator.</p>
@@ -916,14 +917,14 @@
       </div>
     </div>
     <div class="q" data-answers="-0.125" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] That estimator has expectation equal to {m:sigma^2} times the sample size less one, over the sample size, so its bias is {m:k sigma^2}. Find {m:k} for these pupils. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <p class="qtext"><b>(c)</b> [2 marks] That estimator has expectation {m:E(V)=sigma^2 (1-frac(1, n))}, so its bias is {m:c sigma^2}. Find {m:c} for these pupils. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>The bias is the expected value of the estimator, less {m:sigma^2}.</li><li>Is the estimator too small or too big on average?</li></ol>
       <ul class="wrong">
         <li data-if="0.125">That has the wrong sign. The student&rsquo;s estimator is too small on average, so the bias is negative.</li>
         <li data-if="0.875">That is the expected value as a multiple of {m:sigma^2}. The bias is that multiple less 1.</li>
       </ul>
       <div class="solution">
-        <p>{m:E(V)-sigma^2=frac(7, 8) sigma^2-sigma^2=-frac(1, 8) sigma^2}, so {m:k=-0.125}.</p>
+        <p>{m:E(V)-sigma^2=frac(7, 8) sigma^2-sigma^2=-frac(1, 8) sigma^2}, so {m:c=-0.125}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:frac(7, 8) sigma^2-sigma^2}</li><li><b>A1</b> for -0.125</li></ul>
       </div>
     </div>

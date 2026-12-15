@@ -6,6 +6,7 @@ export const TOPIC_EXTRAS = {
     buildsOn: {
       'linear-combinations': 'the mean and variance of a sum of independent random variables, one value counted n times against n separate values, and the fact that a combination of independent normal variables is normal',
       'poisson': 'the Poisson distribution Po(&lambda;), whose mean and variance are both &lambda;',
+      'discrete-uniform-binomial': 'the mean np and variance np(1-p) of a binomial distribution B(n, p)',
       'st:hypothesis-normal': 'the sample mean of a normal population, which is N(&mu;, &sigma;&sup2;/n), and using it in a test with your calculator&rsquo;s normal cumulative distribution function',
     },
     examBoards: 'Every board: AQA, Edexcel Further Statistics 1, OCR A and OCR MEI (it is in the major). AQA does not list the central limit theorem by name and uses it through large samples, so AQA students will meet its results again in the pages on confidence intervals and tests for a mean. Check your own board&rsquo;s specification.',

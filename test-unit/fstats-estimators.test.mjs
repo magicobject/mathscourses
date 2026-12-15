@@ -123,14 +123,14 @@ const CASES = [
   // mixed review
   { q: 'total 54 and a total of squares of 360', keys: [exact(unbiasedVarianceFromTotals(9, 54, 360))], wrongs: [exact(36 / 9), exact(36)] },
   { q: 'has {m:s^2=18}', keys: [exact(standardError(18, 32))], wrongs: [exact(18 / 32), ...roundedWrongForms(Math.sqrt(18))] },
-  { q: 'unbiased estimate of the population standard deviation', keys: [sf(Math.sqrt(60 / 6), 3)], wrongs: ['10', ...roundedWrongForms(Math.sqrt(60 / 7))], figures: 3, value: Math.sqrt(60 / 6) },
+  { q: 'the estimate of the population standard deviation', keys: [sf(Math.sqrt(60 / 6), 3)], wrongs: ['10', ...roundedWrongForms(Math.sqrt(60 / 7))], figures: 3, value: Math.sqrt(60 / 6) },
   { q: 'T=frac(2X_1+X_2, 5)', keys: [exact(biasMultiple([2 / 5, 1 / 5]) * 70)], wrongs: [exact((1 + biasMultiple([2 / 5, 1 / 5])) * 70), exact(-biasMultiple([2 / 5, 1 / 5]) * 70)] },
   // exam style
   { q: '(a)</b> [1 mark] Find an unbiased estimate of the population mean mass', keys: [exact(PLUM_TOTALS.total / PLUM_TOTALS.count)], wrongs: ['1480'] },
   { q: '(b)</b> [3 marks] Find an unbiased estimate of the population variance', keys: [exact(plumVariance)], wrongs: [exact(3744 / 40), '3744'] },
   { q: '(c)</b> [2 marks] Find the estimated standard error', keys: [sf(standardError(plumVariance, 40), 3)], wrongs: [exact(96 / 40), ...roundedWrongForms(Math.sqrt(96))], figures: 3, value: standardError(plumVariance, 40) },
   { q: '(d)</b> [3 marks] A second random sample of 60 plums', keys: [sf(normalAbove(37, 96 / 60, 39.4), 3)], wrongs: [...roundedWrongForms(normalAbove(37, 96, 39.4)), ...roundedWrongForms(normalAbove(37, 1.6 ** 2, 39.4))], figures: 3, value: normalAbove(37, 96 / 60, 39.4) },
-  { q: 'Given that {m:Var(T)=k sigma^2}', keys: [exact(varianceMultiple([1 / 5, 2 / 5, 2 / 5]))], wrongs: ['1', '1.8'] },
+  { q: 'Given that {m:Var(T)=c sigma^2}', keys: [exact(varianceMultiple([1 / 5, 2 / 5, 2 / 5]))], wrongs: ['1', '1.8'] },
   { q: '(b)</b> [1 mark] Find an unbiased estimate of {m:lambda}', keys: [exact(130 / 50)], wrongs: ['130'] },
   { q: '(c)</b> [2 marks] A Poisson distribution has variance equal to its mean', keys: [sf(standardError(130 / 50, 50), 3)], wrongs: [...roundedWrongForms(2.6 / 50), ...roundedWrongForms(Math.sqrt(2.6))], figures: 3, value: standardError(130 / 50, 50) },
   { q: '(d)</b> [3 marks] Take {m:lambda} to be your answer', keys: [sf(normalAbove(2.6, 2.6 / 80, 2.8), 3)], wrongs: roundedWrongForms(normalAbove(2.6, 2.6, 2.8)), figures: 3, value: normalAbove(2.6, 2.6 / 80, 2.8) },
@@ -388,25 +388,25 @@ test('every ladder says what to compute and with what, and prints no evaluated n
 test('the letters keep one meaning each, are introduced in the letters paragraph, and none is used as a name', () => {
   const mathOf = [...page.matchAll(/\{md?:([^}]*)\}/g)].map((m) => m[1]);
   const words = /sqrt|frac|bar|sim|sigma|mu|lambda|theta|sum|"[^"]*"|\bVar\b|~=/g;
-  const allowed = 'XYTUVSsxnNEPiabk';
+  const allowed = 'XYTUVSsxnNEPiabkc';
   for (const maths of mathOf) {
     const letters = maths.replace(/"[^"]*"/g, '').replace(words, ' ').match(/(?<![A-Za-z])[A-Za-z](?![A-Za-z])/g) ?? [];
     for (const letter of letters) assert.ok(allowed.includes(letter), `{m:${maths}} uses the letter ${letter}`);
   }
   const allMaths = mathOf.join(' | ');
-  assert.doesNotMatch(allMaths, /\b[cdefghjlmoqruwzABCDFGHIJKLMOQRWZ]\b/, 'no other letter as a variable');
+  assert.doesNotMatch(allMaths, /\b[defghjlmoqruwzABCDFGHIJKLMOQRWZ]\b/, 'no other letter as a variable');
   // Y only in the warm-up (a second independent variable), U only in the faded example of lesson 2 (a second estimator)
   const warmUp = page.slice(0, page.indexOf('<h2>1. Statistics'));
   assert.ok(!/\{md?:[^}]*(?<![A-Za-z])Y(?![A-Za-z])[^}]*\}/.test(page.slice(page.indexOf('<h2>1. Statistics'))), 'Y is only in the warm-up');
   assert.ok(/\{m:Y\}/.test(warmUp));
   for (const maths of mathOf.filter((m) => /(?<![A-Za-z])U(?![A-Za-z])/.test(m))) assert.match(maths, /^(U|E\(U\)=63)$/, maths);
-  // a, b and k are only multipliers: a and b in the lesson 6 key and its letters paragraph, k wherever a number is to be found
+  // a, b and k are only multipliers in lesson 6 (a and b in its key and the letters paragraph); c is a constant to be found, outside lesson 6
   for (const maths of mathOf.filter((m) => /(?<![A-Za-z])[ab](?![A-Za-z])/.test(m))) assert.match(maths, /^(a|b|T=aX_1\+bX_2|E\(T\)=\(a\+b\) mu|Var\(T\)=\(a\^2\+b\^2\) sigma\^2)$/, maths);
   const lettersParagraph = /<p><b>The letters on this page\.<\/b>[\s\S]*?<\/p>/.exec(page)[0];
-  for (const introduced of ['{m:mu}', '{m:sigma^2}', '{m:sigma}', '{m:X_1}', '{m:X_n}', '{m:n}', '{m:bar(X)}', '{m:bar(x)}', '{m:x_1}', '{m:theta}', '{m:T}', '{m:S^2}', '{m:s^2}', '{m:V}', '{m:a}', '{m:b}', '{m:k}', '{m:i}']) assert.ok(lettersParagraph.includes(introduced), `${introduced} is in the letters paragraph`);
+  for (const introduced of ['{m:mu}', '{m:sigma^2}', '{m:sigma}', '{m:X_1}', '{m:X_n}', '{m:n}', '{m:bar(X)}', '{m:bar(x)}', '{m:x_1}', '{m:theta}', '{m:T}', '{m:S^2}', '{m:s^2}', '{m:V}', '{m:U}', '{m:a}', '{m:b}', '{m:k}', '{m:c}', '{m:i}']) assert.ok(lettersParagraph.includes(introduced), `${introduced} is in the letters paragraph`);
   // S is only the estimator S^2, V only the divisor-n estimator, T a statistic: no machine, person or product called X, Y or T
   for (const maths of mathOf.filter((m) => /(?<![A-Za-z])S(?![A-Za-z])/.test(m))) assert.match(maths, /S\^2/, maths);
-  for (const maths of mathOf.filter((m) => /(?<![A-Za-z])V(?![A-Za-z])/.test(m))) assert.match(maths, /^(V|E\(V\)=frac\(n-1, n\) sigma\^2|E\(V\)=sigma\^2 frac\(n-1, n\)|\(1-frac\(1, n\)\) sigma\^2|E\(V\)|E\(V\)-sigma\^2=frac\(7, 8\) sigma\^2-sigma\^2=-frac\(1, 8\) sigma\^2|E\(V\)=frac\(7, 8\)\*56=49)$/, maths);
+  for (const maths of mathOf.filter((m) => /(?<![A-Za-z])V(?![A-Za-z])/.test(m))) assert.match(maths, /^(V|E\(V\)=frac\(n-1, n\) sigma\^2|E\(V\)=\(1-frac\(1, n\)\) sigma\^2|E\(V\)=sigma\^2 \(1-frac\(1, n\)\)|E\(V\)=sigma\^2 frac\(n-1, n\)|\(1-frac\(1, n\)\) sigma\^2|E\(V\)|E\(V\)-sigma\^2=frac\(7, 8\) sigma\^2-sigma\^2=-frac\(1, 8\) sigma\^2|E\(V\)=frac\(7, 8\)\*56=49)$/, maths);
   assert.doesNotMatch(page, /\b(Machine|Person|Type|Group|Batch|Brand) [A-Z]\b/);
   // s^2 is never given with divisor n in the page's own notation, and the page says which divisor gives the unbiased estimate
   assert.doesNotMatch(allMaths, /s\^2=frac\([^,]+, n\)/);
@@ -429,8 +429,14 @@ test('the board line names every board, the syllabus supports each tag, and the 
   assert.match(syllabus, /MEI\.[^\n]*inference \(estimates, standard error/, 'MEI names estimates and standard error');
   // the only board tags on the page are on the heading of lesson 6 and in the checklist line that repeats it
   const tags = [...page.matchAll(/\[(Edexcel|AQA|OCR|MEI)[^\]]*\]/g)].map((m) => m[0]);
-  assert.deepEqual(tags, ['[Edexcel]', '[Edexcel]'].slice(0, tags.length));
-  assert.equal(tags.length, 2);
+  // the lesson 6 heading, its check heading and its five questions, Eve, the mixed review bias question, exam question 2 (its heading and three parts), and the checklist line
+  assert.equal(tags.length, 14);
+  assert.ok(tags.every((tag) => tag === '[Edexcel]'));
+  const lessonSixCheck = page.slice(page.indexOf('<h2>Check your knowledge: checking an estimator for bias [Edexcel]</h2>'), page.indexOf('<section class="flip-section">'));
+  assert.equal((lessonSixCheck.match(/<p class="qtext">\[Edexcel\] /g) ?? []).length, 5);
+  assert.match(page, /<h2>6\. Checking an estimator for bias \[Edexcel\]<\/h2>\s*<p>This lesson is for Edexcel\. The other boards do not list it, so their students can skip it\./);
+  assert.match(page, /<h3>Question 2 \(6 marks\) \[Edexcel\]<\/h3>/);
+  for (const marker of ['[Edexcel] <b>Eve says:', '[Edexcel] {m:T=frac(2X_1+X_2, 5)}']) assert.ok(page.includes(marker), marker);
   assert.match(page, /<h2>6\. Checking an estimator for bias \[Edexcel\]<\/h2>/);
   assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /\b(examiners?|mark schemes? will|often asked|likely to be asked|always asked|appears? on the paper)\b/i);
 });
