@@ -12,8 +12,8 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 // a pooled variance; a paired test statistic; a lower limit of a pooled interval
 const POOLED_VARIANCE = '.q[data-answers="6.1"]';
-const TEST_STATISTIC = '.q[data-answers="2.46"]';
-const LOWER_LIMIT = '.q[data-answers="0.204"]';
+const TEST_STATISTIC = '.q[data-answers="2.46;2.45"]';
+const LOWER_LIMIT = '.q[data-answers="0.204;0.203"]';
 
 async function answer(page: Page, selector: string, typedAnswer: string) {
   const q = page.locator(selector).first();

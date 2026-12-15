@@ -5,7 +5,7 @@
       <span class="eyebrow">Hypothesis tests &middot; Part 3</span>
       <h1>Tests and intervals for variances</h1>
       <p class="lead">A machine can fill bags with the right mean mass and still be a poor machine, if some bags are far too light and others far too heavy. The spread matters as well as the mean, and it is measured by the variance. This page shows how a sample variance varies from sample to sample, which is what makes a confidence interval for a variance and a test of a claimed variance possible. It then compares two variances with a new distribution, the F-distribution, and shows how to test whether two populations have the same variance.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the page on <a href="paired-pooled-t.html">paired and two-sample t-tests</a>, whose pooled test assumes equal variances, which the F-test checks. At university, tests on spread are used in quality control, in the analysis of variance and in regression.</p>
+      <p class="where-use"><b>Where you will use this:</b> alongside the page on <a href="paired-pooled-t.html">paired and two-sample t-tests</a>, whose pooled test assumes equal variances, which the F-test checks. At university, tests on spread are used in quality control, in the analysis of variance and in regression.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -455,20 +455,20 @@
     </div>
     <div class="worked">
       <h3>Worked example: the marathon clubs</h3>
-      <p>Samples from two clubs&rsquo; runners have {m:n_A=13}, {m:s_A^2=15.6} and {m:n_B=8}, {m:s_B^2=3.2}. The times are normal. Test, at the 5% level, whether the variances differ.</p>
-      <ol class="steps"><li>{m:H_0}: {m:sigma_A^2=sigma_B^2} and {m:H_1}: {m:sigma_A^2 != sigma_B^2}. Assume both populations are normal. The larger variance is {m:s_A^2}, so it goes in the numerator.</li><li>{m:F=frac(15.6, 3.2)=4.875}, with {m:nu_1=12} and {m:nu_2=7}.</li><li>The critical value for two tails at 5% is the 2.5% point: 4.666. {m:4.875>4.666}, so reject {m:H_0}.</li></ol>
+      <p>Independent random samples from two clubs&rsquo; runners have {m:n_A=13}, {m:s_A^2=15.6} and {m:n_B=8}, {m:s_B^2=3.2}. The times are normal. Test, at the 5% level, whether the variances differ.</p>
+      <ol class="steps"><li>{m:H_0}: {m:sigma_A^2=sigma_B^2} and {m:H_1}: {m:sigma_A^2 != sigma_B^2}. Assume both populations are normal, and the samples are random and independent. The larger variance is {m:s_A^2}, so it goes in the numerator.</li><li>{m:F=frac(15.6, 3.2)=4.875}, with {m:nu_1=12} and {m:nu_2=7}.</li><li>The critical value for two tails at 5% is the 2.5% point: 4.666. {m:4.875>4.666}, so reject {m:H_0}.</li></ol>
       <p>There is evidence at the 5% level to suggest that the variances of the times differ.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a one-tailed test</h3>
-      <p>The diameters of pistons, in millimetres, are normal. A sample of 9 from a new process has {m:s_A^2=2.1}, and a sample of 11 from the old process has {m:s_B^2=6.3}. Test, at the 5% level, whether the new process has the smaller variance.</p>
-      <ol class="steps"><li>{m:H_0}: {m:sigma_A^2=sigma_B^2} and {m:H_1}: {m:sigma_B^2>sigma_A^2}. Assume both populations are normal. The old process has the larger variance, so it goes in the numerator.</li><li>{m:F=frac(6.3, 2.1)=3}, with {m:nu_1=10} and {m:nu_2=8}.</li><li>The critical value for one tail at 5% is 3.347, and {m:3<3.347}, so do not reject {m:H_0}.</li></ol>
+      <p>The diameters of pistons, in millimetres, are normal. A random sample of 9 from a new process has {m:s_A^2=2.1}, and an independent random sample of 11 from the old process has {m:s_B^2=6.3}. Test, at the 5% level, whether the new process has the smaller variance.</p>
+      <ol class="steps"><li>{m:H_0}: {m:sigma_A^2=sigma_B^2} and {m:H_1}: {m:sigma_B^2>sigma_A^2}. Assume both populations are normal, and the samples are random and independent. The old process has the larger variance, so it goes in the numerator.</li><li>{m:F=frac(6.3, 2.1)=3}, with {m:nu_1=10} and {m:nu_2=8}.</li><li>The critical value for one tail at 5% is 3.347, and {m:3<3.347}, so do not reject {m:H_0}.</li></ol>
       <p>There is not enough evidence at the 5% level to suggest that the new process has the smaller variance.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>The volumes of liquid in vials, in millilitres, are normal. A sample of 9 vials from the first filler has {m:s_A^2=34.5}, and a sample of 6 from the second has {m:s_B^2=2.3}. Test, at the 1% level, whether the first filler has the greater variance.</p>
-      <ol class="steps"><li>{m:H_0}: {m:sigma_A^2=sigma_B^2} and {m:H_1}: {m:sigma_A^2>sigma_B^2}. Assume both populations are normal. {m:nu_1=9-1=} <span class="blank" data-answers="8">___</span> and {m:nu_2=6-1=} <span class="blank" data-answers="5">___</span>.</li><li>{m:F=frac(34.5, 2.3)=} <span class="blank" data-answers="15">___</span>.</li><li>The critical value for one tail at 1% is 10.289, and the statistic is above it, so reject {m:H_0}. There is evidence at the 1% level to suggest that the first filler has the greater variance.</li></ol>
+      <p>The volumes of liquid in vials, in millilitres, are normal. A random sample of 9 vials from the first filler has {m:s_A^2=34.5}, and an independent random sample of 6 from the second has {m:s_B^2=2.3}. Test, at the 1% level, whether the first filler has the greater variance.</p>
+      <ol class="steps"><li>{m:H_0}: {m:sigma_A^2=sigma_B^2} and {m:H_1}: {m:sigma_A^2>sigma_B^2}. Assume both populations are normal, and the samples are random and independent. {m:nu_1=9-1=} <span class="blank" data-answers="8">___</span> and {m:nu_2=6-1=} <span class="blank" data-answers="5">___</span>.</li><li>{m:F=frac(34.5, 2.3)=} <span class="blank" data-answers="15">___</span>.</li><li>The critical value for one tail at 1% is 10.289, and the statistic is above it, so reject {m:H_0}. There is evidence at the 1% level to suggest that the first filler has the greater variance.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:nu_1=8}, {m:nu_2=5} and {m:frac(34.5, 2.3)=15}; 15 is above 10.289.</p></details>
     </div>
   </div>
@@ -527,7 +527,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">The sample from {m:A} has 9 values and {m:s_A^2=4.2}, and the sample from {m:B} has 14 values and {m:s_B^2=9.1}. For a test that the two population variances are equal, with the larger variance in the numerator, which is {m:F}?</p>
       <ul class="options">
-        <li data-why="That puts the variance of sample A in the numerator. The larger variance is the variance of sample B, which goes on the numerator.">{m:F=frac(4.2, 9.1)}, with 8 and 13 degrees of freedom</li>
+        <li data-why="That puts the variance of sample A in the numerator. The larger variance is the variance of sample B, which goes in the numerator.">{m:F=frac(4.2, 9.1)}, with 8 and 13 degrees of freedom</li>
         <li data-why="The ratio is right, but the degrees of freedom are the wrong way round. The first goes with the numerator, from sample B.">{m:F=frac(9.1, 4.2)}, with 8 and 13 degrees of freedom</li>
         <li data-correct>{m:F=frac(9.1, 4.2)}, with 13 and 8 degrees of freedom</li>
       </ul>
@@ -611,15 +611,15 @@
       </div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A 95% confidence interval for {m:sigma^2} from a sample has limits 3.1 and 11.8. Which could be the sample variance {m:s^2}?</p>
+      <p class="qtext">A 95% confidence interval for {m:sigma^2} from a random sample of 19 values has limits 3.1 and 11.8. Which could be the sample variance {m:s^2}?</p>
       <ul class="options">
         <li data-why="The sample variance always lies inside its own interval. 2.5 is below the lower limit.">2.5</li>
         <li data-why="The sample variance lies inside the interval, but it is below the midpoint, because the upper limit is the further away. 7.5 is the midpoint, which is too high.">7.5</li>
-        <li data-correct>5.1</li>
+        <li data-correct>5.4</li>
       </ul>
       <ol class="ladder"><li>Does {m:s^2} lie inside its interval?</li><li>Is the interval centred on {m:s^2}?</li></ol>
       <div class="solution">
-        <p>The upper limit is further from {m:s^2} than the lower limit is, so {m:s^2} is below the midpoint of the interval, and inside it: only 5.1 fits.</p>
+        <p>The upper limit is further from {m:s^2} than the lower limit is, so {m:s^2} is below the midpoint of the interval, and inside it: only 5.4 fits. With 18 degrees of freedom the limits for {m:s^2=5.4} are {m:frac(18*5.4, 31.526)=3.08} and {m:frac(18*5.4, 8.231)=11.81}, which are 3.1 and 11.8 to 1 decimal place.</p>
       </div>
     </div>
   </div>
@@ -674,7 +674,7 @@
       </ul>
       <ol class="ladder"><li>Which variance is larger, and what is the smallest value that the ratio can take then?</li></ol>
       <div class="solution">
-        <p>The larger variance goes on the numerator, so that {m:F} is at least 1 and only the upper tail is needed.</p>
+        <p>The larger variance goes in the numerator, so that {m:F} is at least 1 and only the upper tail is needed.</p>
       </div>
     </div>
     <div class="q" data-type="mc">
@@ -729,7 +729,7 @@
       </div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">An F-test at the 1% level, of equal population variances against the alternative that the variance of {m:A} is the greater, uses samples of 7 and 5, with the sample from {m:A} in the numerator. Using the table, what is the critical value?</p>
+      <p class="qtext">An F-test at the 1% level, of equal population variances against the alternative that the variance of {m:A} is the greater, uses a sample of 7 from {m:A} and a sample of 5 from {m:B}, with the sample from {m:A} in the numerator. Using the table, what is the critical value?</p>
       <ul class="options">
         <li data-why="That is the 5% table. The test is at the 1% level.">6.163</li>
         <li data-why="That swaps the degrees of freedom. The numerator&rsquo;s come first: 6 for the column and 4 for the row.">9.148</li>
@@ -818,7 +818,7 @@
       <p class="qtext"><b>(c)</b> [1 mark] Why is the 2.5% table used for this test?</p>
       <ul class="options">
         <li data-why="The test is at the 5% level, so the table is not chosen by the level alone. The alternative is two-tailed, and that splits the level.">Because the level of the test is 2.5%</li>
-        <li data-correct>Because the alternative is two-tailed, and the larger variance on the numerator uses only the upper tail</li>
+        <li data-correct>Because the alternative is two-tailed, and the larger variance in the numerator uses only the upper tail</li>
         <li data-why="The sample sizes do not decide the table. The tail and the level do.">Because the samples are small</li>
       </ul>
       <ol class="ladder"><li>How is the level of a two-tailed test shared between the tails?</li></ol>

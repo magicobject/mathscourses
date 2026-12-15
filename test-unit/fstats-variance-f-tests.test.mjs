@@ -427,7 +427,7 @@ test('the "Enough of" box links the pages whose ideas it uses, and the needs and
   for (const link of ['t-tests', 'chi-squared-contingency', 'estimators', 'confidence-intervals', 'paired-pooled-t']) assert.match(page, new RegExp(`<a href="${link}\\.html">`), link);
   assert.doesNotMatch(page, /href="(?!index|t-tests|chi-squared-contingency|estimators|confidence-intervals|paired-pooled-t)[a-z-]+\.html/);
   assert.ok(TOPICS.find((candidate) => candidate.id === 'paired-pooled-t').needs.every((id) => TOPICS.some((other) => other.id === id)));
-  assert.match(page, /Where you will use this:<\/b> in the page on <a href="paired-pooled-t\.html">paired and two-sample t-tests<\/a>, whose pooled test assumes equal variances, which the F-test checks\./);
+  assert.match(page, /Where you will use this:<\/b> alongside the page on <a href="paired-pooled-t\.html">paired and two-sample t-tests<\/a>, whose pooled test assumes equal variances, which the F-test checks\./);
   assert.doesNotMatch(page, /\{term:(?!f-distribution\||variance-ratio\|)/);
 });
 
@@ -518,4 +518,23 @@ test('the multiple-choice questions are one right in each, every wrong option ex
   }
   const positions = multipleChoice.map((q) => [...q.block.matchAll(/<li data-(correct|why)/g)].findIndex((m) => m[1] === 'correct'));
   assert.equal(new Set(positions).size, 3, 'the right option is in every position');
+});
+
+test('the interval question: 5.4 fits limits 3.1 and 11.8 from 19 values, and the samples are random and independent', () => {
+  const nu = 19 - 1;
+  const lowerLimit = nu * 5.4 / chiSquaredUpper(0.025, nu);
+  const upperLimit = nu * 5.4 / chiSquaredUpper(0.975, nu);
+  assert.equal(lowerLimit.toFixed(1), '3.1');
+  assert.equal(upperLimit.toFixed(1), '11.8');
+  // the other options: 2.5 is below the lower limit, and 7.5 is near the midpoint, which is above the sample variance
+  assert.ok(2.5 < 3.1 && (3.1 + 11.8) / 2 > 7.4);
+  assert.match(page, /from a random sample of 19 values has limits 3\.1 and 11\.8/);
+  assert.match(page, /<li data-correct>5\.4<\/li>/);
+  assert.doesNotMatch(page, /<li data-correct>5\.1<\/li>/);
+  assert.equal([...page.matchAll(/Assume both populations are normal, and the samples are random and independent\./g)].length, 3);
+  assert.match(page, /Independent random samples from two clubs/);
+  assert.match(page, /an independent random sample of 11 from the old process/);
+  assert.match(page, /an independent random sample of 6 from the second/);
+  assert.match(page, /a sample of 7 from \{m:A\} and a sample of 5 from \{m:B\}/);
+  assert.doesNotMatch(page, /on the numerator/);
 });

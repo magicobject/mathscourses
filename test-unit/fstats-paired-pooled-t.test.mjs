@@ -37,6 +37,8 @@ function summary(values) {
   return { count, mean, squaredDeviations, s: Math.sqrt(squaredDeviations / (count - 1)) };
 }
 const pairedT = (meanDifference, sd, pairs) => meanDifference / (sd / Math.sqrt(pairs));
+/** The 3 significant figure answer when the standard error is first rounded to a number of decimal places, as a student working in steps might. */
+const viaRoundedError = (gap, error, places) => String(Number((gap / Number(error.toFixed(places))).toPrecision(3)));
 const pooledVariance = (countX, varianceX, countY, varianceY) => ((countX - 1) * varianceX + (countY - 1) * varianceY) / (countX + countY - 2);
 const pooledError = (pooled, countX, countY) => Math.sqrt(pooled * (1 / countX + 1 / countY));
 const pooledT = (gap, pooled, countX, countY) => gap / pooledError(pooled, countX, countY);
@@ -77,6 +79,7 @@ const mothsT = pooledT(31.4 - 29.6, moths, 9, 12);
 const pillows = pairedLimit(1.85, 1.4, 12, 0.025, 1, 3);
 const sweetcorn = pooledVariance(10, 1.9 ** 2, 8, 2.3 ** 2);
 const sweetcornLower = pooledLimit(18.4 - 16.1, sweetcorn, 10, 8, 0.025, -1, 3);
+const sweetcornLowerViaRoundedError = (2.3 - printedT(0.025, 16) * Number(pooledError(sweetcorn, 10, 8).toFixed(3))).toPrecision(3);
 const twins = summary([2.5, 1.0, 3.5, 0.5, 2.0, 3.5]);
 const twinsT = pairedT(twins.mean, twins.s, 6);
 const flipSd = 1.3 * Math.sqrt(13) / tUpper(0.025, 12);
@@ -114,7 +117,7 @@ const CASES = [
   { q: 'random sample of 12 values', keys: [sf(recapLower, 3)], wrongs: [...roundedWrongForms(40.2 - 1.96 * 3.6 / Math.sqrt(12)), ...roundedWrongForms(40.2 - printedT(0.05, 11) * 3.6 / Math.sqrt(12))], figures: 3, value: recapLower },
   // lesson 1
   { q: 'bathroom scales', keys: [sf(scales.s, 3)], wrongs: [...roundedWrongForms(Math.sqrt(scales.squaredDeviations / 5)), String(Number((scales.s ** 2).toFixed(9)))], figures: 3, value: scales.s },
-  { q: 'blood pressures of 15 patients', keys: [sf(pairedT(2.6, 4.1, 15), 3)], wrongs: [...roundedWrongForms(2.6 / (4.1 / Math.sqrt(14))), ...roundedWrongForms(2.6 / 4.1)], figures: 3, value: pairedT(2.6, 4.1, 15) },
+  { q: 'blood pressures of 15 patients', keys: [sf(pairedT(2.6, 4.1, 15), 3), viaRoundedError(2.6, 4.1 / Math.sqrt(15), 2)], wrongs: [...roundedWrongForms(2.6 / (4.1 / Math.sqrt(14))), ...roundedWrongForms(2.6 / 4.1)], figures: 3, value: pairedT(2.6, 4.1, 15) },
   // lesson 2
   { q: 'cucumbers', keys: [String(Number(pooledVariance(8, 5.2, 10, 6.8).toFixed(9)))], wrongs: [String((5.2 + 6.8) / 2), ...roundedWrongForms((7 * 5.2 + 9 * 6.8) / 17), ...roundedWrongForms((7 * 5.2 + 9 * 6.8) / 18)] },
   { q: 'lettuces', keys: [sf(Math.sqrt(((894 - 72 ** 2 / 6) + (998 - 88 ** 2 / 8)) / 12), 3)], wrongs: [String(((894 - 72 ** 2 / 6) + (998 - 88 ** 2 / 8)) / 12), ...roundedWrongForms(Math.sqrt(60 / 13))], figures: 3, value: Math.sqrt(60 / 12) },
@@ -122,7 +125,7 @@ const CASES = [
   { q: 'wingspans, in millimetres, of moths', keys: [sf(mothsT, 3)], wrongs: [...roundedWrongForms(1.8 / Math.sqrt(2.2 ** 2 / 9 + 2.6 ** 2 / 12)), ...roundedWrongForms(pooledT(1.8, (2.2 ** 2 + 2.6 ** 2) / 2, 9, 12))], figures: 3, value: mothsT },
   // lesson 4
   { q: 'comfort of two pillows', keys: [sf(pillows, 3)], wrongs: [...roundedWrongForms(1.85 + 1.96 * 1.4 / Math.sqrt(12)), ...roundedWrongForms(1.85 - printedT(0.025, 11) * 1.4 / Math.sqrt(12))], figures: 3, value: pillows },
-  { q: 'sweetcorn cobs', keys: [sf(sweetcornLower, 3)], wrongs: [...roundedWrongForms(2.3 - printedT(0.05, 16) * pooledError(sweetcorn, 10, 8)), ...roundedWrongForms(2.3 - printedT(0.025, 17) * pooledError(sweetcorn, 10, 8))], figures: 3, value: sweetcornLower },
+  { q: 'sweetcorn cobs', keys: [sf(sweetcornLower, 3), sweetcornLowerViaRoundedError], wrongs: [...roundedWrongForms(2.3 - printedT(0.05, 16) * pooledError(sweetcorn, 10, 8)), ...roundedWrongForms(2.3 - printedT(0.025, 17) * pooledError(sweetcorn, 10, 8))], figures: 3, value: sweetcornLower },
   // lesson 5
   { q: 'identical twins', keys: [sf(twinsT, 3)], wrongs: [...roundedWrongForms(pairedT(twins.mean, Math.sqrt(twins.squaredDeviations / 6), 6)), ...roundedWrongForms(twins.mean / twins.s)], figures: 3, value: twinsT },
   // flip it
@@ -136,7 +139,7 @@ const CASES = [
   // exam style
   { q: '(a)</b> [3 marks] With {m:d} the distance', keys: [sf(jumpsT, 3)], wrongs: [...roundedWrongForms(pairedT(jumps.mean, Math.sqrt(jumps.squaredDeviations / 7), 7)), ...roundedWrongForms(jumpsUnpaired)], figures: 3, value: jumpsT },
   { q: 'Find the pooled estimate {m:s_p^2}. Give the exact value', keys: [String(Number(mice.toFixed(9)))], wrongs: [String((4.2 ** 2 + 3.8 ** 2) / 2), ...roundedWrongForms((9 * 4.2 ** 2 + 11 * 3.8 ** 2) / 21)] },
-  { q: '(b)</b> [2 marks] Find the test statistic', keys: [sf(miceT, 3)], wrongs: [...roundedWrongForms(5.3 / Math.sqrt(4.2 ** 2 / 10 + 3.8 ** 2 / 12)), ...roundedWrongForms(pooledT(5.3, (4.2 ** 2 + 3.8 ** 2) / 2, 10, 12))], figures: 3, value: miceT },
+  { q: '(b)</b> [2 marks] Find the test statistic', keys: [sf(miceT, 3), viaRoundedError(5.3, pooledError(mice, 10, 8 + 4), 2)], wrongs: [...roundedWrongForms(5.3 / Math.sqrt(4.2 ** 2 / 10 + 3.8 ** 2 / 12)), ...roundedWrongForms(pooledT(5.3, (4.2 ** 2 + 3.8 ** 2) / 2, 10, 12))], figures: 3, value: miceT },
   { q: 'common variance of the yields', keys: [sf(raspberries, 3)], wrongs: [...roundedWrongForms((raspberriesX / 7 + raspberriesY / 5) / 2), ...roundedWrongForms((raspberriesX + raspberriesY) / 13, { fraction: '16/3' })], figures: 3, value: raspberries },
   { q: '(b)</b> [3 marks] Find the lower limit', keys: [sf(raspberriesLower, 3)], wrongs: [...roundedWrongForms(25 / 6 - printedT(0.05, 12) * pooledError(raspberries, 8, 6)), ...roundedWrongForms(25 / 6 - printedT(0.025, 13) * pooledError(raspberries, 8, 6))], figures: 3, value: raspberriesLower },
   { q: 'upper limit of a 99% confidence interval', keys: [sf(skiersUpper, 3)], wrongs: [...roundedWrongForms(3.6 + printedT(0.01, 13) * 2.6 / Math.sqrt(14)), ...roundedWrongForms(3.6 + printedT(0.005, 14) * 2.6 / Math.sqrt(14)), ...roundedWrongForms(3.6 - printedT(0.005, 13) * 2.6 / Math.sqrt(14))], figures: 3, value: skiersUpper },
@@ -400,15 +403,15 @@ test('every ladder says what to compute and with what, and prints no evaluated n
 test('the letters keep one meaning each, are introduced in the letters paragraph after a number example, and none is used as a name', () => {
   const mathOf = [...page.matchAll(/\{md?:([^}]*)\}/g)].map((m) => m[1]);
   const words = /sqrt|frac|bar|sim|sigma|mu|nu|sum|"[^"]*"|\bVar\b|~=|\+-/g;
-  const allowed = 'dnsptTXYxyH';
+  const allowed = 'dnsptXYxyH';
   for (const maths of mathOf) {
     const letters = maths.replace(/"[^"]*"/g, '').replace(words, ' ').match(/(?<![A-Za-z])[A-Za-z](?![A-Za-z])/g) ?? [];
     for (const letter of letters) assert.ok(allowed.includes(letter), `{m:${maths}} uses the letter ${letter}`);
   }
   const lettersParagraph = /<p><b>The letters on this page\.<\/b>[\s\S]*?<\/p>/.exec(page)[0];
-  for (const introduced of ['{m:d}', '{m:n}', '{m:bar(d)}', '{m:s_d}', '{m:n-1}', '{m:mu_d}', '{m:X}', '{m:mu_X}', '{m:Y}', '{m:mu_Y}', '{m:sigma}', '{m:n_X}', '{m:n_Y}', '{m:bar(x)}', '{m:bar(y)}', '{m:x}', '{m:y}', '{m:s_X}', '{m:s_Y}', '{m:s_p^2}', '{m:sigma^2}', '{m:s_p}', '{m:T}', '{m:t}', '{m:nu}', '{m:H_0}', '{m:H_1}']) assert.ok(lettersParagraph.includes(introduced), `${introduced} is in the letters paragraph`);
+  for (const introduced of ['{m:d}', '{m:n}', '{m:bar(d)}', '{m:s_d}', '{m:n-1}', '{m:mu_d}', '{m:X}', '{m:mu_X}', '{m:Y}', '{m:mu_Y}', '{m:sigma_X}', '{m:sigma_Y}', '{m:sigma}', '{m:n_X}', '{m:n_Y}', '{m:bar(x)}', '{m:bar(y)}', '{m:x}', '{m:y}', '{m:s_X}', '{m:s_Y}', '{m:s_p^2}', '{m:sigma^2}', '{m:s_p}', '{m:t}', '{m:nu}', '{m:H_0}', '{m:H_1}']) assert.ok(lettersParagraph.includes(introduced), `${introduced} is in the letters paragraph`);
   assert.match(lettersParagraph, /^<p><b>The letters on this page\.<\/b> For example, one person&rsquo;s pulse is 72 beats per minute before a breathing exercise and 68 after it, a difference of 4\./, 'a number example comes before the letters');
-  // d is a difference only; s_p only the pooled estimate; nu only degrees of freedom; t a value, T the variable
+  // d is a difference only; s_p only the pooled estimate; nu only degrees of freedom; t a value (the variable T is not used)
   assert.doesNotMatch(page, /\{md?:[^}]*\bnu=(?!n-1|n_X\+n_Y-2|\d|11-1|19-1|9-1|10-1|12-1|12\+12-2|5\+5-2|8\+7-2|10\+14-2|15\+18-2|8\+6-[12])/);
   assert.doesNotMatch(page, /\{m:H_[01][^}]*bar\(/, 'a hypothesis is never about a sample mean');
   assert.doesNotMatch(page, /\b(Machine|Person|Type|Group|Batch|Brand|Sample) [A-Z]\b/);
@@ -539,4 +542,13 @@ test('the multiple-choice questions are one right in each, every wrong option ex
   }
   const positions = multipleChoice.map((q) => [...q.block.matchAll(/<li data-(correct|why)/g)].findIndex((m) => m[1] === 'correct'));
   assert.equal(new Set(positions).size, 3, 'the right option is in every position');
+});
+
+test('the wrong option 3.63 divides by one less than the total sample size, and both worked examples say the samples are random and independent', () => {
+  // (3 * 9 + 20 * 3) / 24 is the slip: the total sample size is 25, so it is one less than that
+  assert.equal(sf((3 * 9 + 20 * 3) / (4 + 21 - 1), 3), '3.63');
+  assert.match(page, /<li data-why="That divides by one less than the total sample size\. Each sample loses one, so the denominator is two less\.">3\.63<\/li>/);
+  assert.equal([...page.matchAll(/Assume both populations are normal with equal variances, and the samples are random and independent\./g)].length, 2);
+  assert.match(page, /a random sample of 8 calves[\s\S]*An independent random sample of 10 calves/);
+  assert.match(page, /A random sample of 6 of the first brand[\s\S]*An independent random sample of 7 of the second/);
 });

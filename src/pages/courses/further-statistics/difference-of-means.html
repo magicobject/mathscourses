@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Comparing two means</span></nav>
     {page-facts}
-    <p><b>The letters on this page.</b> For example, a random sample of 50 torch batteries of one brand lasts 21.4 hours on average, and an independent random sample of 60 of another brand lasts 20.1 hours on average. The sample means differ by 1.3 hours. Do the brands really differ, or is that the ordinary wobble of sample means? The first population has variable {m:X}, mean {m:mu_X} and standard deviation {m:sigma_X}. The second has variable {m:Y}, mean {m:mu_Y} and standard deviation {m:sigma_Y}. {m:n_X} and {m:n_Y} are the sizes of the two independent random samples, so each sample has its own size. {m:bar(X)} and {m:bar(Y)} are the sample means as random variables, and {m:bar(x)} and {m:bar(y)} are their values for one pair of samples. {m:x} and {m:y} are values in the two samples. {m:s_X} and {m:s_Y} are the estimates of {m:sigma_X} and {m:sigma_Y} from the samples, each found with divisor one less than its own sample size. {m:D=bar(X)-bar(Y)} is the difference of the sample means as a random variable. {m:E(D)} is its mean and {m:Var(D)} is its variance. {m:Z} is a standard normal variable, with {m:Z sim N(0, 1)}, and {m:z} is a value of it. The test statistic is the value {m:z} worked out from the two samples. {m:H_0} is the null hypothesis and {m:H_1} is the alternative hypothesis.</p>
+    <p><b>The letters on this page.</b> For example, a random sample of 50 torch batteries of one brand lasts 21.4 hours on average, and an independent random sample of 60 of another brand lasts 20.1 hours on average. The sample means differ by 1.3 hours. Do the brands really differ, or is that the ordinary wobble of sample means? The first population has variable {m:X}, mean {m:mu_X} and standard deviation {m:sigma_X}. The second has variable {m:Y}, mean {m:mu_Y} and standard deviation {m:sigma_Y}. {m:n_X} and {m:n_Y} are the sizes of the two independent random samples, so each sample has its own size, and {m:n} is a sample size when there is only one sample. {m:s} is a sample estimate of a standard deviation, and {m:"g"} is the gap between the sample means. {m:bar(X)} and {m:bar(Y)} are the sample means as random variables, and {m:bar(x)} and {m:bar(y)} are their values for one pair of samples. {m:x} and {m:y} are values in the two samples. {m:s_X} and {m:s_Y} are the estimates of {m:sigma_X} and {m:sigma_Y} from the samples, each found with divisor one less than its own sample size. {m:D=bar(X)-bar(Y)} is the difference of the sample means as a random variable. {m:E(D)} is its mean and {m:Var(D)} is its variance. {m:Z} is a standard normal variable, with {m:Z sim N(0, 1)}, and {m:z} is a value of it. The test statistic is the value {m:z} worked out from the two samples. {m:H_0} is the null hypothesis and {m:H_1} is the alternative hypothesis.</p>
     <p><b>What to watch for.</b> In a hypothesis, {m:mu_X} and {m:mu_Y} are the population means, never the sample means. A test never shows that {m:H_0} is true.</p>
     {/page-facts}
   </div>
@@ -188,7 +188,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Testing whether two means differ</h2>
-    <p><b>An example first.</b> A teacher thinks that one class takes longer than another to finish a puzzle. A sample from each class has its own mean, and the two means differ. If the classes were really the same, the difference of the sample means would still be rarely exactly zero. What matters is how far the difference is from zero, measured against how much it usually wobbles. The <b>test statistic</b> measures that gap in standard errors of the difference. This lesson takes the case where the standard deviations are known, and the populations are normal.</p>
+    <p><b>An example first.</b> A teacher thinks that one class takes longer than another to finish a puzzle. A sample from each class has its own mean, and the two means differ. If the classes were really the same, the difference of the sample means would still rarely be exactly zero. What matters is how far the difference is from zero, measured against how much it usually wobbles. The <b>test statistic</b> measures that gap in standard errors of the difference. This lesson takes the case where the standard deviations are known, and the populations are normal.</p>
     <div class="key">
       <p><b>Key idea:</b> to test whether two means differ, work out the test statistic from the two samples.</p>
       <ul class="tick">
@@ -239,7 +239,7 @@
         <p>{m:H_0}: {m:mu_X=mu_Y}. {m:Var(bar(X))=frac(7^2, 50)=0.98} and {m:Var(bar(Y))=frac(6^2, 40)=0.9}, so the standard error is {m:sqrt(1.88)=1.3711}. Then {m:z=frac(42.5-45.6, 1.3711)=-2.2609}, which is &minus;2.26 to 3 significant figures.</p>
       </div>
     </div>
-    <div class="q" data-answers="0.1077" data-mode="value">
+    <div class="q" data-answers="0.1077;0.1076;0.1074" data-mode="value">
       <p class="qtext">The queueing times, in minutes, at two post offices are normal, with {m:sigma_X=8} at the first and {m:sigma_Y=9} at the second. A random sample of 64 customers at the first has a mean of 11.9, and an independent random sample of 36 at the second has a mean of 9.0. Find the p-value of a test of whether the mean queueing times differ. Give your answer to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Find the test statistic from the standard error of the difference.</li><li>Is the test one-tailed or two-tailed? Count the tails to match.</li></ol>
       <ul class="wrong">
@@ -351,7 +351,7 @@
         <p>{m:frac(3.6^2, 100)=0.1296} and {m:frac(4.5^2, 75)=0.27}, so the estimated variance is 0.3996 and the standard error is {m:sqrt(0.3996)=0.6321}, which is 0.632 to 3 significant figures.</p>
       </div>
     </div>
-    <div class="q" data-answers="0.0246" data-mode="value">
+    <div class="q" data-answers="0.0246;0.0244" data-mode="value">
       <p class="qtext">The 5 km times, in minutes, of runners in two clubs are recorded. A random sample of 60 runners from the first club has a mean of 29.3 and {m:s_X=5.4}. An independent random sample of 55 runners from the second has a mean of 27.5 and {m:s_Y=4.4}. Find the p-value of a test of whether the first club has the greater mean time. Give your answer to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Find the test statistic from the estimated standard error of the difference.</li><li>The alternative hypothesis has a direction, so how many tails does the p-value use?</li></ol>
       <ul class="wrong">
@@ -642,7 +642,7 @@
         <p>{m:H_0}: {m:mu_X=mu_Y}. {m:frac(3.5^2, 40)=0.30625} and {m:frac(4.5^2, 50)=0.405}, so the standard error is {m:sqrt(0.71125)=0.8434}. Then {m:z=frac(6.3-8.3, 0.8434)=-2.3715}, which is &minus;2.37 to 3 significant figures.</p>
       </div>
     </div>
-    <div class="q" data-answers="0.0227" data-mode="value">
+    <div class="q" data-answers="0.0227;0.0226" data-mode="value">
       <p class="qtext">The waiting times, in hours, for an engineer to arrive are recorded for two plumbing firms. A random sample of 100 call-outs of the first firm has a mean of 9.8 and {m:s_X=6.3}. An independent random sample of 105 call-outs of the second has a mean of 7.9 and {m:s_Y=5.6}. Find the p-value of a test of whether the mean waiting times differ. Both samples are large. Give your answer to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Find the test statistic from the estimated standard error of the difference.</li><li>Is the test one-tailed or two-tailed? Count the tails to match.</li></ol>
       <ul class="wrong">

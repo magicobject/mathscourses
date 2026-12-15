@@ -67,15 +67,22 @@ const typed = questions.filter((q) => q.keys !== null);
 
 // the values the cases share
 const ferry = testStatistic(42.5 - 45.6, 7, 50, 6, 40);
-const postOfficeP = 2 * upperTail(testStatistic(11.9 - 9.0, 8, 64, 9, 36));
+const postOfficeZ = testStatistic(11.9 - 9.0, 8, 64, 9, 36);
+const postOfficeP = 2 * upperTail(postOfficeZ);
 const electricity = testStatistic(41.2 - 44.9, 9.6, 75, 8.4, 90);
-const runnersP = upperTail(testStatistic(29.3 - 27.5, 5.4, 60, 4.4, 55));
+const runnersZ = testStatistic(29.3 - 27.5, 5.4, 60, 4.4, 55);
+const runnersP = upperTail(runnersZ);
 const bulbs = limitOf(1203.1 - 1199.0, 8.4, 100, 6, 80, 0.025, -1, 3);
 const bottles = limitOf(502.6 - 500.0, 5.5, 120, 4.8, 90, 0.005, 1, 3);
 const additive = point(0.05) * differenceError(9, 60, 7.5, 75);
 const tyres = -point(0.01) * differenceError(4.8, 45, 5.6, 70);
 const cafes = testStatistic(6.3 - 8.3, 3.5, 40, 4.5, 50);
-const taxiP = 2 * upperTail(testStatistic(9.8 - 7.9, 6.3, 100, 5.6, 105));
+const taxiZ = testStatistic(9.8 - 7.9, 6.3, 100, 5.6, 105);
+const taxiP = 2 * upperTail(taxiZ);
+/** The p-value to 4 decimal places when the statistic is first rounded to a number of decimal places, as a table user would. */
+const pViaRoundedZ = (z, tails, places) => dp(tails * upperTail(Number(z.toFixed(places))), 4);
+/** The distinct keys: the exact p-value, then the p-values from the statistic rounded to 3 and to 2 decimal places. */
+const pValueKeys = (z, tails) => [...new Set([dp(tails * upperTail(z), 4), pViaRoundedZ(z, tails, 3), pViaRoundedZ(z, tails, 2)])];
 const swimmers = limitOf(31.0 - 28.5, 3.2, 70, 4.1, 80, 0.025, 1, 3);
 // exam 1: typing speeds, from totals
 const typingSx = estimateS(50, 1020, 21592);
@@ -103,11 +110,11 @@ const CASES = [
   { q: 'breaking strengths, in newtons, of two yarns', keys: [dp(normalCdf((14.2 - 13.5) / Math.sqrt(0.5)), 4)], wrongs: [dp(normalCdf(-(14.2 - 13.5) / Math.sqrt(0.5)), 4), dp(normalCdf((14.2 - 13.5) / 0.5), 4)], places: 4, value: normalCdf((14.2 - 13.5) / Math.sqrt(0.5)) },
   // lesson 2
   { q: 'crossing times', keys: [sf(ferry, 3)], wrongs: [...roundedWrongForms(-3.1 / differenceVariance(7, 50, 6, 40)), ...roundedWrongForms(-3.1 / (7 / Math.sqrt(50) + 6 / Math.sqrt(40))), sf(-ferry, 3)], figures: 3, value: ferry },
-  { q: 'queueing times, in minutes, at two post offices', keys: [dp(postOfficeP, 4)], wrongs: [dp(postOfficeP / 2, 4), dp(1 - postOfficeP, 4)], places: 4, value: postOfficeP },
+  { q: 'queueing times, in minutes, at two post offices', keys: pValueKeys(postOfficeZ, 2), wrongs: [dp(postOfficeP / 2, 4), dp(1 - postOfficeP, 4)], places: 4, value: postOfficeP },
   // lesson 3
   { q: 'electricity use', keys: [sf(electricity, 3)], wrongs: [...roundedWrongForms(-3.7 / Math.sqrt(9.6 ** 2 / 75 - 8.4 ** 2 / 90)), ...roundedWrongForms(-3.7 / (9.6 / Math.sqrt(75) + 8.4 / Math.sqrt(90))), ...roundedWrongForms(-3.7 / Math.sqrt((9.6 ** 2 + 8.4 ** 2) / 75))], figures: 3, value: electricity },
   { q: 'masses of melons', keys: [sf(differenceError(3.6, 100, 4.5, 75), 3)], wrongs: [...roundedWrongForms(3.6 / 10 + 4.5 / Math.sqrt(75)), ...roundedWrongForms(differenceVariance(3.6, 100, 4.5, 75)), ...roundedWrongForms(Math.sqrt((3.6 ** 2 + 4.5 ** 2) / 100))], figures: 3, value: differenceError(3.6, 100, 4.5, 75) },
-  { q: '5 km times', keys: [dp(runnersP, 4)], wrongs: [dp(2 * runnersP, 4), dp(1 - runnersP, 4)], places: 4, value: runnersP },
+  { q: '5 km times', keys: pValueKeys(runnersZ, 1), wrongs: [dp(2 * runnersP, 4), dp(1 - runnersP, 4)], places: 4, value: runnersP },
   // lesson 4
   { q: 'light bulbs', keys: [sf(bulbs, 3)], wrongs: [...roundedWrongForms(4.1 - 1.645 * differenceError(8.4, 100, 6, 80)), ...roundedWrongForms(4.1 + 1.96 * differenceError(8.4, 100, 6, 80))], figures: 3, value: bulbs },
   { q: 'bottling plant', keys: [sf(bottles, 3)], wrongs: [...roundedWrongForms(2.6 - 2.576 * differenceError(5.5, 120, 4.8, 90)), ...roundedWrongForms(2.6 + 1.96 * differenceError(5.5, 120, 4.8, 90))], figures: 3, value: bottles },
@@ -118,7 +125,7 @@ const CASES = [
   // mixed review
   { q: 'adverts, in seconds', keys: [sf(differenceError(4.5, 36, 6, 45), 3)], wrongs: [...roundedWrongForms(4.5 / 6 + 6 / Math.sqrt(45)), ...roundedWrongForms(Math.sqrt((4.5 ** 2 + 6 ** 2) / 36)), ...roundedWrongForms(Math.sqrt(6 ** 2 / 45 - 4.5 ** 2 / 36))], figures: 3, value: differenceError(4.5, 36, 6, 45) },
   { q: 'wait in two cafes', keys: [sf(cafes, 3)], wrongs: [...roundedWrongForms(-2.0 / (3.5 / Math.sqrt(40) + 4.5 / Math.sqrt(50))), ...roundedWrongForms(-2.0 / differenceVariance(3.5, 40, 4.5, 50))], figures: 3, value: cafes },
-  { q: 'two plumbing firms', keys: [dp(taxiP, 4)], wrongs: [dp(taxiP / 2, 4), dp(1 - taxiP, 4)], places: 4, value: taxiP },
+  { q: 'two plumbing firms', keys: pValueKeys(taxiZ, 2), wrongs: [dp(taxiP / 2, 4), dp(1 - taxiP, 4)], places: 4, value: taxiP },
   { q: 'laps that swimmers complete', keys: [sf(swimmers, 3)], wrongs: [...roundedWrongForms(2.5 + 1.645 * differenceError(3.2, 70, 4.1, 80)), ...roundedWrongForms(2.5 - 1.96 * differenceError(3.2, 70, 4.1, 80))], figures: 3, value: swimmers },
   // exam style
   { q: '(a)</b> [3 marks] Find the test statistic for {m:H_0}: {m:mu_X=mu_Y}, to 3 significant figures', keys: [sf(typingZ, 3)], wrongs: [...roundedWrongForms(typingGap / (typingSx / Math.sqrt(50) + typingSy / Math.sqrt(60))), ...roundedWrongForms(typingGap / Math.sqrt((typingSx ** 2 + typingSy ** 2) / 50))], figures: 3, value: typingZ },

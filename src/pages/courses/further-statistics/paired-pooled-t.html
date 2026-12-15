@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Paired and two-sample t-tests</span></nav>
     {page-facts}
-    <p><b>The letters on this page.</b> For example, one person&rsquo;s pulse is 72 beats per minute before a breathing exercise and 68 after it, a difference of 4. Every person in a sample gives one difference like this. For paired data, {m:d} is one difference, {m:n} is the number of pairs, {m:bar(d)} is the mean of the differences, {m:s_d} is their standard deviation found with divisor {m:n-1}, and {m:mu_d} is the mean difference in the population. For two independent samples, the first population has variable {m:X} and mean {m:mu_X}, and the second has variable {m:Y} and mean {m:mu_Y}. Both have the same standard deviation {m:sigma} when the variances are equal. {m:n_X} and {m:n_Y} are the sample sizes, {m:bar(x)} and {m:bar(y)} the sample means, {m:x} and {m:y} values in the samples, and {m:s_X} and {m:s_Y} the estimates of the standard deviations, each with divisor one less than its own sample size. {m:s_p^2} is the pooled estimate of the common variance {m:sigma^2}, and {m:s_p} is its square root. {m:T} is a variable with a t-distribution and {m:t} is a value of it: a test statistic worked out from the data, or a value read from the table. {m:nu} (the Greek letter nu) is the number of degrees of freedom. {m:H_0} is the null hypothesis and {m:H_1} is the alternative hypothesis.</p>
+    <p><b>The letters on this page.</b> For example, one person&rsquo;s pulse is 72 beats per minute before a breathing exercise and 68 after it, a difference of 4. Every person in a sample gives one difference like this. For paired data, {m:d} is one difference, {m:n} is the number of pairs, {m:bar(d)} is the mean of the differences, {m:s_d} is their standard deviation found with divisor {m:n-1}, and {m:mu_d} is the mean difference in the population. For two independent samples, the first population has variable {m:X} and mean {m:mu_X}, and the second has variable {m:Y} and mean {m:mu_Y}. Their standard deviations are {m:sigma_X} and {m:sigma_Y}, and both equal {m:sigma} when the variances are equal. {m:n_X} and {m:n_Y} are the sample sizes, {m:bar(x)} and {m:bar(y)} the sample means, {m:x} and {m:y} values in the samples, and {m:s_X} and {m:s_Y} the estimates of the standard deviations, each with divisor one less than its own sample size. {m:s_p^2} is the pooled estimate of the common variance {m:sigma^2}, and {m:s_p} is its square root. {m:t} is a value from a t-distribution: a test statistic worked out from the data, or a value read from the table. {m:nu} (the Greek letter nu) is the number of degrees of freedom. {m:H_0} is the null hypothesis and {m:H_1} is the alternative hypothesis.</p>
     <p><b>What to watch for.</b> In a hypothesis, {m:mu_d}, {m:mu_X} and {m:mu_Y} are population means, never sample means. A test never shows that {m:H_0} is true.</p>
     <p><b>Who needs this page.</b> This page is for Edexcel Further Statistics 2. OCR MEI (the major) lists the paired confidence interval only: MEI students need the differences in lesson 1 and the paired interval in lesson 4, and can skip the pooled lessons. AQA and OCR A do not list this page, so their students can skip it.</p>
     <p><b>Reading the table.</b> The table of percentage points of the t-distribution is in a box you can open in lesson 1. Each row is a number of degrees of freedom {m:nu}, and each column a probability in the upper tail.</p>
@@ -144,7 +144,7 @@
         <p>{m:bar(d)=frac(3, 5)=0.6}. The squares add to 3.14, so the sum of squared deviations is {m:3.14-5*0.6^2=1.34} and {m:s_d^2=frac(1.34, 4)=0.335}. So {m:s_d=0.5788}, which is 0.579 to 3 significant figures.</p>
       </div>
     </div>
-    <div class="q" data-answers="2.46" data-mode="value">
+    <div class="q" data-answers="2.46;2.45" data-mode="value">
       <p class="qtext">The blood pressures of 15 patients are measured before and after a course of a drug. The falls, before minus after, have {m:bar(d)=2.6} and {m:s_d=4.1}. Find the test statistic for {m:H_0}: {m:mu_d=0}. Give your answer to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find the standard error of the mean difference, using the number of pairs.</li><li>Divide the mean difference by it.</li></ol>
       <ul class="wrong">
@@ -257,7 +257,7 @@
       <p class="qtext">A sample of 4 has {m:s_X^2=9} and an independent sample of 21 has {m:s_Y^2=3}. Assuming equal population variances, which is {m:s_p^2}, to 3 significant figures?</p>
       <ul class="options">
         <li data-why="That is the plain average. The second sample is much larger, so its estimate counts for more.">6</li>
-        <li data-why="That divides by the total sample size. The denominator is the total of the two degrees of freedom.">3.63</li>
+        <li data-why="That divides by one less than the total sample size. Each sample loses one, so the denominator is two less.">3.63</li>
         <li data-correct>3.78</li>
       </ul>
       <ol class="ladder"><li>Weight each estimate by its own degrees of freedom.</li><li>Which estimate should the answer be nearer?</li></ol>
@@ -285,14 +285,14 @@
     </div>
     <div class="worked">
       <h3>Worked example: the calves</h3>
-      <p>The birth masses, in kilograms, of a sample of 8 calves of the first breed have {m:bar(x)=24.1} and {m:s_X^2=3.2}. An independent sample of 10 calves of the second breed have {m:bar(y)=22.3} and {m:s_Y^2=2.9}. Test, at the 5% level, whether the first breed has the greater mean birth mass.</p>
-      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}. Assume both populations are normal with equal variances.</li><li>{m:s_p^2=frac(7*3.2+9*2.9, 16)=frac(48.5, 16)=3.0313}, so {m:s_p=1.7410}.</li><li>{m:t=frac(24.1-22.3, 1.7410 sqrt(frac(1, 8)+frac(1, 10)))=frac(1.8, 0.8259)=2.180}, with {m:nu=16}.</li><li>The critical value for one tail at 5% is 1.746, and {m:2.180>1.746}, so reject {m:H_0}.</li></ol>
+      <p>The birth masses, in kilograms, of a random sample of 8 calves of the first breed have {m:bar(x)=24.1} and {m:s_X^2=3.2}. An independent random sample of 10 calves of the second breed have {m:bar(y)=22.3} and {m:s_Y^2=2.9}. Test, at the 5% level, whether the first breed has the greater mean birth mass.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}. Assume both populations are normal with equal variances, and the samples are random and independent.</li><li>{m:s_p^2=frac(7*3.2+9*2.9, 16)=frac(48.5, 16)=3.0313}, so {m:s_p=1.7410}.</li><li>{m:t=frac(24.1-22.3, 1.7410 sqrt(frac(1, 8)+frac(1, 10)))=frac(1.8, 0.8259)=2.180}, with {m:nu=16}.</li><li>The critical value for one tail at 5% is 1.746, and {m:2.180>1.746}, so reject {m:H_0}.</li></ol>
       <p>There is evidence at the 5% level to suggest that the first breed has the greater mean birth mass.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a two-tailed test</h3>
-      <p>The cooking times, in minutes, of two brands of noodles are tested. A sample of 6 of the first brand has {m:bar(x)=15.2} and {m:s_X=1.1}. An independent sample of 7 of the second has {m:bar(y)=14.1} and {m:s_Y=1.4}. Test, at the 5% level, whether the mean cooking times differ.</p>
-      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X != mu_Y}. Assume both populations are normal with equal variances.</li><li>{m:s_p^2=frac(5*1.21+6*1.96, 11)=frac(17.81, 11)=1.6191}, so {m:s_p=1.2724}.</li><li>{m:t=frac(1.1, 1.2724 sqrt(frac(1, 6)+frac(1, 7)))=frac(1.1, 0.7079)=1.554}, with {m:nu=11}.</li><li>The critical values for two tails at 5% are &plusmn;2.201, and {m:1.554<2.201}, so do not reject {m:H_0}.</li></ol>
+      <p>The cooking times, in minutes, of two brands of noodles are tested. A random sample of 6 of the first brand has {m:bar(x)=15.2} and {m:s_X=1.1}. An independent random sample of 7 of the second has {m:bar(y)=14.1} and {m:s_Y=1.4}. Test, at the 5% level, whether the mean cooking times differ.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X != mu_Y}. Assume both populations are normal with equal variances, and the samples are random and independent.</li><li>{m:s_p^2=frac(5*1.21+6*1.96, 11)=frac(17.81, 11)=1.6191}, so {m:s_p=1.2724}.</li><li>{m:t=frac(1.1, 1.2724 sqrt(frac(1, 6)+frac(1, 7)))=frac(1.1, 0.7079)=1.554}, with {m:nu=11}.</li><li>The critical values for two tails at 5% are &plusmn;2.201, and {m:1.554<2.201}, so do not reject {m:H_0}.</li></ol>
       <p>There is not enough evidence at the 5% level to suggest that the mean cooking times differ.</p>
     </div>
     <div class="worked faded">
@@ -405,7 +405,7 @@
         <p>Assume the differences are normal. {m:nu=11}, so {m:t=2.201}. The upper limit is {m:1.85+2.201*frac(1.4, sqrt(12))=1.85+0.8895=2.7395}, which is 2.74 to 3 significant figures.</p>
       </div>
     </div>
-    <div class="q" data-answers="0.204" data-mode="value">
+    <div class="q" data-answers="0.204;0.203" data-mode="value">
       <p class="qtext">The lengths, in centimetres, of sweetcorn cobs of two varieties are measured. A sample of 10 of the first has {m:bar(x)=18.4} and {m:s_X=1.9}. An independent sample of 8 of the second has {m:bar(y)=16.1} and {m:s_Y=2.3}. Assuming normal populations with equal variances, find the lower limit of a 95% confidence interval for {m:mu_X-mu_Y}. Give your answer to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find {m:s_p^2}, then the standard error of the difference.</li><li>Find the degrees of freedom and the column for 95%, then subtract the half-width.</li></ol>
       <ul class="wrong">
@@ -669,8 +669,8 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="4.54" data-mode="value">
-      <p class="qtext">Two thermometers, X and Y, are placed side by side and read on six days. The readings, in degrees Celsius, are below. Find the test statistic for {m:H_0}: {m:mu_d=0}, where {m:d} is the X reading minus the Y reading. Give your answer to 3 significant figures. Type the number only.</p>
-      <div class="data-region" tabindex="0" role="region" aria-label="Readings of two thermometers"><table class="data-table"><caption>Thermometer readings</caption><thead><tr><th scope="col">Day</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><th scope="row">X</th><td>21.4</td><td>18.9</td><td>23.1</td><td>20.2</td><td>19.5</td><td>22.0</td></tr><tr><th scope="row">Y</th><td>20.9</td><td>18.1</td><td>22.8</td><td>19.5</td><td>19.4</td><td>21.2</td></tr></tbody></table></div>
+      <p class="qtext">Two thermometers, P and Q, are placed side by side and read on six days. The readings, in degrees Celsius, are below. Find the test statistic for {m:H_0}: {m:mu_d=0}, where {m:d} is the P reading minus the Q reading. Give your answer to 3 significant figures. Type the number only.</p>
+      <div class="data-region" tabindex="0" role="region" aria-label="Readings of two thermometers"><table class="data-table"><caption>Thermometer readings</caption><thead><tr><th scope="col">Day</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><th scope="row">P</th><td>21.4</td><td>18.9</td><td>23.1</td><td>20.2</td><td>19.5</td><td>22.0</td></tr><tr><th scope="row">Q</th><td>20.9</td><td>18.1</td><td>22.8</td><td>19.5</td><td>19.4</td><td>21.2</td></tr></tbody></table></div>
       <ol class="ladder"><li>The readings are paired by day: find the six differences.</li><li>Find {m:bar(d)} and {m:s_d}, then divide {m:bar(d)} by the standard error.</li></ol>
       <ul class="wrong">
         <li data-if="4.98;4.977">That finds {m:s_d} with divisor 6. Divide by one less than the number of pairs.</li>
@@ -771,7 +771,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:frac(9*4.2^2+11*3.8^2, 20)}</li><li><b>A1</b> for 15.88</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="3.11" data-mode="value" data-marks="2">
+    <div class="q" data-answers="3.11;3.1" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Find the test statistic for {m:H_0}: {m:mu_X=mu_Y}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Use {m:s_p} from part (a) and both sample sizes in the standard error.</li><li>Divide the difference of the sample means by it.</li></ol>
       <ul class="wrong">
