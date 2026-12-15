@@ -138,7 +138,7 @@ const CASES = [
   // mixed review
   { q: 'T sim "Exp"(0.4) is tested on 300 observations', keys: [dp(300 * (Math.exp(-0.8) - Math.exp(-2)), 1)], wrongs: roundedWrongForms(300 * (1 - Math.exp(-2))), places: 1, value: 300 * (Math.exp(-0.8) - Math.exp(-2)) },
   { q: 'expected frequencies 12.5, 40.2, 34.1 and 13.2', keys: [sf(statistic([11, 43, 33, 13], [12.5, 40.2, 34.1, 13.2]))], wrongs: roundedWrongForms(squaresOverObserved([11, 43, 33, 13], [12.5, 40.2, 34.1, 13.2])), figures: 3, value: statistic([11, 43, 33, 13], [12.5, 40.2, 34.1, 13.2]) },
-  { q: 'f(x)=frac(3x^2, 64) for x from 0 to 4', keys: [exact(320 * integrate((x) => (3 * x * x) / 64, 1, 3))], wrongs: [exact(320 * ((27 - 3) / 64))] },
+  { q: 'f(x)=frac(3x^2, 64) for x from 0 to 4', keys: [exact(320 * integrate((x) => (3 * x * x) / 64, 2, 4))], wrongs: [exact(320 * ((3 * 16 - 3 * 4) / 64))] },
   { q: 'tested with 7 classes at the 2.5% level', keys: [tableText(0.025, 7 - 1 - 2)], wrongs: [tableText(0.025, 7 - 1 - 2 + 1), tableText(0.025, 7 - 1)] },
   // exam
   { q: 'Find the estimate of lambda', keys: [exact(1 / 2.5), '2/5'], wrongs: ['2.5'] },
@@ -480,4 +480,18 @@ test('the university paragraph is 40 to 80 words, hedged, names no institution a
   assert.ok(words >= 40 && words <= 80, `${words} words`);
   assert.doesNotMatch(section, /<a |University of|College/);
   assert.match(section, /\b(often|commonly|can)\b/);
+});
+
+test('the numbers added in the review fixes are recomputed: the tea bags, the 2.5 sigma heights, the 5/16 class and the other bounce classes', () => {
+  const tea = (z) => normalCdf(z);
+  assert.equal(tea(1).toFixed(5), '0.84134');
+  assert.equal(tea(-1).toFixed(5), '0.15866');
+  assert.equal((0.84134 - 0.15866).toFixed(5), '0.68268', 'the subtraction as printed, of the rounded values');
+  assert.equal((tea(-1) * 200).toFixed(2), '31.73');
+  assert.equal(((tea(0) - tea(-1)) * 300).toFixed(1), '102.4');
+  assert.equal((tea(-1) * 300).toFixed(2), '47.60');
+  assert.equal(((3 ** 2 - 2 ** 2) / 16) * 240, 75, 'F(x)=x^2/16: F(3)-F(2)=5/16 of 240 is 75');
+  assert.deepEqual([integrate(bounceDensity, 0, 4) * 100, integrate(bounceDensity, 7, 10) * 100].map((e) => Math.round(e)), [16, 51]);
+  assert.equal(String(Math.round(320 * integrate((x) => (3 * x * x) / 64, 2, 4))), '280');
+  for (const text of ['The other expected frequencies are 16 and 51.', 'each end class expects 47.60.', '{m:E=frac(5, 16)*240=75}', '{m:0.84134-0.15866=0.68268}', 'and {m:H_0} would not have been rejected.']) assert.ok(page.includes(text), text);
 });

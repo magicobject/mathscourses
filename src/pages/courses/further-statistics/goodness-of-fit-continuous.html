@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Goodness of fit for continuous models</span></nav>
     {page-facts}
-    <p><b>The letters on this page.</b> For example, if 150 bags are weighed and a class has probability 0.32, it expects 0.32 times 150 = 48 bags. A class is a range of values of a continuous variable, from a boundary {m:a} up to a boundary {m:b}. {m:f(x)} and {m:F(x)} are the probability density function and the cumulative distribution function of the model, and {m:x} stands for a value of the variable. {m:O} and {m:E} are observed and expected frequencies, {m:N} is the total number of observations, {m:X^2} is the test statistic and {m:nu} is the number of degrees of freedom. A model&rsquo;s variable takes a letter from its context: {m:T} for a time, {m:L} for a length, {m:M} for a mass, {m:H} for a height and {m:R} for a distance from a centre. {m:Y} is a variable in a question with no context, and {m:s} is the standard deviation of a sample. {m:c} is a boundary you are asked to find. {m:mu} and {m:sigma} are the mean and standard deviation of a normal model, {m:lambda} is the rate of an exponential model, and {m:Z} is the standard normal variable with {m:z} one of its values. <b>Every density on this page is 0 outside the range it is given on.</b></p>
+    <p><b>The letters on this page.</b> For example, if 150 bags are weighed and a class has probability 0.32, it expects 0.32 times 150 = 48 bags. A class is a range of values of a continuous variable, from a boundary {m:a} up to a boundary {m:b}. {m:f(x)} and {m:F(x)} are the probability density function and the cumulative distribution function of the model, and {m:x} stands for a value of the variable. {m:O} and {m:E} are observed and expected frequencies, {m:N} is the total number of observations (a plain {m:N} is that total, while {m:N(mu, sigma^2)} is a normal distribution), {m:X^2} is the test statistic and {m:nu} is the number of degrees of freedom. A model&rsquo;s variable takes a letter from its context: {m:T} for a time, {m:L} for a length, {m:M} for a mass, {m:H} for a height (here {m:H} is a height, not the hypothesis {m:H_0}) and {m:R} for a distance from a centre. {m:Y} is a variable in a question with no context, and {m:s} is the standard deviation of a sample. {m:c} is a boundary you are asked to find. {m:mu} and {m:sigma} are the mean and standard deviation of a normal model, {m:lambda} is the rate of an exponential model, and {m:Z} is the standard normal variable with {m:z} one of its values. <b>Every density on this page is 0 outside the range it is given on.</b></p>
     <p><b>Reading the table.</b> The table of the chi-squared distribution is in a box you can open in lesson 1. It gives upper-tail values. OCR A prints the same numbers as the value with probability 0.95 below it, so in its booklet you read the 0.95 column for a 5% test.</p>
     <p><b>Who needs this page.</b> This page is for OCR A only (A-level only). AQA, Edexcel and OCR MEI do not list it, so students of those boards can skip it. All the questions are for OCR A.</p>
     {/page-facts}
@@ -180,7 +180,7 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A ball bounces to a height {m:H} metres with a model density {m:f(x)=frac(x, 50)} for {m:x} from 0 to 10, so {m:F(x)=frac(x^2, 100)}. Of 100 bounces, 14, 38 and 48 are in the classes 0 to 4, 4 to 7 and 7 to 10 metres. The expected frequencies are 16, 33 and 51.</p>
+      <p>A ball bounces to a height {m:H} metres with a model density {m:f(x)=frac(x, 50)} for {m:x} from 0 to 10, so {m:F(x)=frac(x^2, 100)}. Of 100 bounces, 14, 38 and 48 are in the classes 0 to 4, 4 to 7 and 7 to 10 metres. The other expected frequencies are 16 and 51.</p>
       <ol class="steps"><li>The middle class has {m:P=F(7)-F(4)=0.49-0.16=0.33}, so {m:E=} <span class="blank" data-answers="33">___</span>.</li><li>The contributions are 0.25, 0.757576 and 0.176471, so {m:X^2=} <span class="blank" data-answers="1.18">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:0.33*100=33}, and {m:X^2=0.25+0.757576+0.176471=1.184047}, which is 1.18. With {m:nu=2}, the 5% critical value is 5.991, so the model is not rejected.</p></details>
     </div>
@@ -230,8 +230,8 @@
   <div class="wrap narrow">
     <h2>3. Fitting a normal model</h2>
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
-    <p><b>An example first.</b> A packer fills tea bags to a mass {m:M sim N(250, 4^2)} grams, and 200 are weighed. Cut the masses into three classes: below 246, 246 to 254 and above 254. The boundary 246 has {m:z=frac(246-250, 4)=-1} and 254 has {m:z=1}. A calculator gives {m:P(M<246)=0.1587}, so the first class expects {m:0.1587*200=31.73} bags. The middle class has probability {m:0.8413-0.1587=0.6827} and the last has {m:1-0.8413=0.1587}.</p>
-    <figure class="figure-lg">{fig:goodness-of-fit-continuous-classes}<figcaption>A normal curve for the mass of a bag of flour, cut into five classes. The hatched class is between two of the dashed lines, and the two end classes run on without a limit.</figcaption></figure>
+    <p><b>An example first.</b> A packer fills tea bags to a mass {m:M sim N(250, 4^2)} grams, and 200 are weighed. Cut the masses into three classes: below 246, 246 to 254 and above 254. The boundary 246 has {m:z=frac(246-250, 4)=-1} and 254 has {m:z=1}. A calculator gives {m:P(M<246)=0.1587}, so the first class expects {m:0.15866*200=31.73} bags. The middle class has probability {m:0.84134-0.15866=0.68268} and the last has {m:1-0.84134=0.15866}.</p>
+    <figure class="figure-lg">{fig:goodness-of-fit-continuous-classes}<figcaption>A normal curve for the mass of a bag, in grams, cut into five classes. The hatched class is between two of the dashed lines, and the two end classes run on without a limit.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> a normal model in classes.</p>
       <ul class="tick">
@@ -257,7 +257,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>A model says {m:H sim N(60, 5^2)}. Of 300 values, 56, 96, 108 and 40 are in the classes below 55, 55 to 60, 60 to 65 and above 65. The boundaries 55 and 65 have {m:z=-1} and {m:z=1}, and the probabilities of the classes are 0.15866, 0.34134, 0.34134 and 0.15866.</p>
-      <ol class="steps"><li>The class 55 to 60 has {m:E=0.34134*300=} <span class="blank" data-answers="102.4">___</span>, to 1 decimal place.</li><li>The other expected frequencies are 47.60, 102.40 and 47.60, and the contributions are 1.48, 0.40, 0.31 and 1.21, so {m:X^2=} <span class="blank" data-answers="3.4">___</span>, to 1 decimal place.</li></ol>
+      <ol class="steps"><li>The class 55 to 60 has {m:E=0.34134*300=} <span class="blank" data-answers="102.4">___</span>, to 1 decimal place.</li><li>The class 60 to 65 expects the same, and each end class expects 47.60. The contributions are 1.48, 0.40, 0.31 and 1.21, so {m:X^2=} <span class="blank" data-answers="3.4">___</span>, to 1 decimal place.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:0.34134*300=102.402}, which is 102.4. {m:X^2=1.4837+0.4004+0.3059+1.2124=3.4024}, which is 3.4. With {m:nu=3}, the 5% critical value is 7.815, so the model is not rejected.</p></details>
     </div>
   </div>
@@ -329,7 +329,7 @@
       <h3>Worked example: gaps between arrivals</h3>
       <p>The gaps between 100 arrivals at a help desk have a mean of 4.0 minutes. Of the gaps, 31, 33, 21 and 15 are in the classes 0 to 2, 2 to 5, 5 to 10 and more than 10 minutes. Test, at the 5% level, whether an exponential model fits.</p>
       <ol class="steps"><li>{m:H_0}: the gaps are exponential. {m:H_1}: they are not.</li><li>{m:lambda=frac(1, 4)=0.25}, estimated from the data. The class probabilities are {m:1-e^(-0.5)=0.39347}, {m:e^(-0.5)-e^(-1.25)=0.32003}, {m:e^(-1.25)-e^(-2.5)=0.20442} and {m:e^(-2.5)=0.08208}.</li><li>{m:E=39.35}, 32.00, 20.44 and 8.21. The contributions are 1.77, 0.03, 0.02 and 5.62, so {m:X^2=7.44}. (Using the expected frequencies to 2 decimal places gives 7.43: the decision is the same.)</li><li>4 classes and one estimated parameter, so {m:nu=4-1-1=2}. The 5% critical value is 5.991. 7.44 is more, so reject {m:H_0}.</li></ol>
-      <p>There is evidence at the 5% level to suggest that the gaps are not exponential. Had the rate 0.25 been given, {m:nu=3} and the critical value would be 7.815, and 7.44 would not have been rejected.</p>
+      <p>There is evidence at the 5% level to suggest that the gaps are not exponential. Had the rate 0.25 been given, {m:nu=3} and the critical value would be 7.815, and {m:H_0} would not have been rejected.</p>
     </div>
     <div class="worked">
       <h3>Worked example: heights</h3>
@@ -424,19 +424,19 @@
       <p>There is not enough evidence at the 5% level to suggest that the times are not exponential.</p>
     </div>
     <div class="worked">
-      <h3>Worked example: marks in a test</h3>
-      <p>The marks {m:Y} of 200 students have a mean of 50 and a standard deviation of 10, both worked out from the marks. The classes below 25, 25 to 35, 35 to 45, 45 to 55, 55 to 65, 65 to 75 and above 75 have 2, 10, 52, 79, 45, 9 and 3 students. Test, at the 5% level, whether a normal model fits.</p>
-      <div class="data-region" role="region" aria-label="200 test marks" tabindex="0">
+      <h3>Worked example: times to run a lap</h3>
+      <p>The times {m:T} seconds of 200 runners on a lap have a mean of 50 and a standard deviation of 10, both worked out from the times. The classes below 25, 25 to 35, 35 to 45, 45 to 55, 55 to 65, 65 to 75 and above 75 have 2, 10, 52, 79, 45, 9 and 3 runners. Test, at the 5% level, whether a normal model fits.</p>
+      <div class="data-region" role="region" aria-label="200 lap times" tabindex="0">
       <table class="data-table">
-        <caption>200 test marks</caption>
-        <thead><tr><th scope="col">Mark</th><th scope="col">Below 25</th><th scope="col">25 to 35</th><th scope="col">35 to 45</th><th scope="col">45 to 55</th><th scope="col">55 to 65</th><th scope="col">65 to 75</th><th scope="col">Above 75</th></tr></thead>
+        <caption>200 lap times</caption>
+        <thead><tr><th scope="col">Time (s)</th><th scope="col">Below 25</th><th scope="col">25 to 35</th><th scope="col">35 to 45</th><th scope="col">45 to 55</th><th scope="col">55 to 65</th><th scope="col">65 to 75</th><th scope="col">Above 75</th></tr></thead>
         <tbody>
           <tr><th scope="row">Observed</th><td>2</td><td>10</td><td>52</td><td>79</td><td>45</td><td>9</td><td>3</td></tr>
         </tbody>
       </table>
       </div>
-      <ol class="steps"><li>{m:H_0}: the marks are normal, {m:N(50, 10^2)}. {m:H_1}: they are not.</li><li>The boundaries have {m:z=-2.5}, {m:-1.5}, {m:-0.5}, 0.5, 1.5 and 2.5. The expected frequencies are 1.24, 12.12, 48.35, 76.58, 48.35, 12.12 and 1.24.</li><li>The two end classes expect less than 5, so combine each with its neighbour: &ldquo;below 35&rdquo; has {m:E=13.36} and {m:O=12}, and &ldquo;above 65&rdquo; has {m:E=13.36} and {m:O=12}. The contributions are 0.14, 0.28, 0.08, 0.23 and 0.14, so {m:X^2=0.86}.</li><li>5 classes after combining and two estimated parameters, so {m:nu=5-1-2=2}. The 5% critical value is 5.991. 0.86 is less, so do not reject {m:H_0}.</li></ol>
-      <p>There is not enough evidence at the 5% level to suggest that the marks are not normal.</p>
+      <ol class="steps"><li>{m:H_0}: the times are normal, {m:N(50, 10^2)}. {m:H_1}: they are not.</li><li>The boundaries have {m:z=-2.5}, {m:-1.5}, {m:-0.5}, 0.5, 1.5 and 2.5. The expected frequencies are 1.24, 12.12, 48.35, 76.58, 48.35, 12.12 and 1.24.</li><li>The two end classes expect less than 5, so combine each with its neighbour: &ldquo;below 35&rdquo; has {m:E=13.36} and {m:O=12}, and &ldquo;above 65&rdquo; has {m:E=13.36} and {m:O=12}. The contributions are 0.14, 0.28, 0.08, 0.23 and 0.14, so {m:X^2=0.86}.</li><li>5 classes after combining and two estimated parameters, so {m:nu=5-1-2=2}. The 5% critical value is 5.991. 0.86 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the times are not normal.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -631,13 +631,13 @@
       </ul>
       <div class="solution"><p>{m:H_0}: the model fits. The contributions are 0.18, 0.195025, 0.035484 and 0.00303, so {m:X^2=0.413539}, which is 0.414.</p></div>
     </div>
-    <div class="q" data-answers="130" data-mode="value">
-      <p class="qtext">{m:Y} has density {m:f(x)=frac(3x^2, 64)} for {m:x} from 0 to 4, so {m:F(x)=frac(x^3, 64)}. There are 320 observations. How many are expected between 1 and 3? Type the number only.</p>
+    <div class="q" data-answers="280" data-mode="value">
+      <p class="qtext">{m:Y} has density {m:f(x)=frac(3x^2, 64)} for {m:x} from 0 to 4, so {m:F(x)=frac(x^3, 64)}. There are 320 observations. How many are expected between 2 and 4? Type the number only.</p>
       <ol class="ladder"><li>Use {m:F} at the two boundaries.</li><li>Subtract, then multiply by the number of observations.</li></ol>
       <ul class="wrong">
-        <li data-if="120">That uses {m:f(3)-f(1)}, a difference of two heights. A probability is {m:F(3)-F(1)}.</li>
+        <li data-if="180">That uses {m:f(4)-f(2)}, a difference of two heights. A probability is {m:F(4)-F(2)}.</li>
       </ul>
-      <div class="solution"><p>{m:P=F(3)-F(1)=frac(27, 64)-frac(1, 64)=frac(26, 64)}, so {m:E=frac(26, 64)*320=130}.</p></div>
+      <div class="solution"><p>{m:P=F(4)-F(2)=frac(64, 64)-frac(8, 64)=frac(56, 64)}, so {m:E=frac(56, 64)*320=280}.</p></div>
     </div>
     <div class="q" data-answers="11.14" data-mode="value">
       <p class="qtext">A normal model with its mean and standard deviation estimated is tested with 7 classes at the 2.5% level. Find the critical value, from the table of the chi-squared distribution in lesson 1. Type the number only.</p>
@@ -725,7 +725,7 @@
       <p class="qtext"><b>(a)</b> [2 marks] Show that the expected frequency of the class 2 to 3 is 75. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Integrate the density to find {m:F}, starting from 0.</li><li>Find the probability of the class, then multiply by the number of readings.</li></ol>
       <div class="solution">
-        <p>{m:F(x)=frac(x^2, 16)}, so {m:P(2<R<3)=frac(9, 16)-frac(4, 16)=frac(5, 16)} and {m:E=frac(5, 16)*160=50}.</p>
+        <p>{m:F(x)=frac(x^2, 16)}, so {m:P(2<R<3)=frac(9, 16)-frac(4, 16)=frac(5, 16)} and {m:E=frac(5, 16)*240=75}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:F(3)-F(2)} with {m:F(x)=frac(x^2, 16)}</li><li><b>A1</b> for {m:frac(5, 16)*240=75}, shown</li></ul>
       </div>
     </div>
