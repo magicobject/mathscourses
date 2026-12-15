@@ -77,6 +77,17 @@ export const SAMPLES = {
     shade: { from: 0, to: 7 },
     ...meta('fd'),
   }),
+  forceGraphSpeed: () => forceGraph({
+    against: 'speed',
+    curve: (speed) => 45000 / speed,
+    domain: [8, 60],
+    lineLabel: 'F',
+    second: { points: [[0, 1500], [60, 1500]], label: 'D' },
+    x: [0, 60, 10],
+    y: [0, 6000, 1000],
+    marks: [{ t: 30, y: 1500, label: 'greatest speed', dx: 4, dy: -16, anchor: 'middle' }],
+    ...meta('fs'),
+  }),
   circleFromAbove: () => circleFromAbove({
     radiusLabel: '0.6 m',
     speedLabel: 'v',

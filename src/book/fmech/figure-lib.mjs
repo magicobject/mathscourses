@@ -13,7 +13,7 @@
 //   energyBars({ states, hideValues })                    stacked energy bars at two or three positions
 //   conicalPendulum({ variant, angle, forces, ... })      a horizontal circle seen from the side (plain, table, two
 //                                                          strings, bead-on-cone, banked), horizontal acceleration to C
-//   forceGraph({ against, points, ... })                  force against time (or distance), the area hatched (a thin
+//   forceGraph({ against, points, ... })                  force against time, distance or speed, the area hatched (a thin
 //                                                          wrapper of motionGraph)
 //
 // The other kinds the plan names (circleFromAbove, conicalPendulum, springLine, momentumTriangle,
@@ -300,20 +300,24 @@ export function energyBars({ states, hideValues = false, unit = 'J', id, title, 
 const FORCE_GRAPH_AXES = Object.freeze({
   time: { xName: 't', xUnit: 's' },
   distance: { xName: 'x', xUnit: 'm' },
+  speed: { xName: 'v', xUnit: 'm s^-1' },
 });
 
 /**
- * A graph of force (in newtons) against time (in seconds) or against distance (in metres), with the area under it hatched
+ * A graph of force (in newtons) against time (in seconds), against distance (in metres) or against speed (in metres per
+ * second), with the area under it hatched
  * (the impulse, or the work done). It is motionGraph with a force on the vertical axis, so every option of motionGraph
  * that makes sense here works the same way: points [[x, F], ...] joined by straight lines (the horizontal values must
  * increase), x and y as [min, max, step] with the axes crossing at 0 (a force below the axis is negative), shade
  * { from, to, split? }, marks [{ t, y, label }] and hideTickLabels for a figure that must not show a value.
- * against: 'time' (the default) or 'distance'. xUnit overrides the unit of the horizontal axis (for example 'ms').
+ * against: 'time' (the default), 'distance' or 'speed' (the driving force P/v falling as the speed rises, with a
+ * resistance line to meet: give `curve` and `domain` instead of `points`, and `lineLabel` with `second` to name two
+ * lines, exactly as motionGraph does). xUnit overrides the unit of the horizontal axis (for example 'ms').
  */
-export function forceGraph({ against = 'time', xUnit, points, x, y, shade = null, marks = [], hideTickLabels = {}, id, title, desc }) {
-  if (!(against in FORCE_GRAPH_AXES)) throw new Error(`forceGraph: against is "time" or "distance", not "${against}"`);
+export function forceGraph({ against = 'time', xUnit, points, curve, domain, x, y, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, hideTickLabels = {}, id, title, desc }) {
+  if (!(against in FORCE_GRAPH_AXES)) throw new Error(`forceGraph: against is "time", "distance" or "speed", not "${against}"`);
   const axis = FORCE_GRAPH_AXES[against];
-  const svg = motionGraph({ kind: 'velocity-time', yName: 'F', yUnit: 'N', xName: axis.xName, xUnit: xUnit ?? axis.xUnit, points, x, y, shade, marks, hideTickLabels, tickHalo: true, id, title, desc });
+  const svg = motionGraph({ kind: 'velocity-time', yName: 'F', yUnit: 'N', xName: axis.xName, xUnit: xUnit ?? axis.xUnit, points, curve, domain, x, y, shade, marks, lineLabel, labelAt, second, hideTickLabels, tickHalo: true, rightMargin: against === 'speed' ? 150 : undefined, id, title, desc });
   return svg.replace('data-figure="motionGraph"', 'data-figure="forceGraph"').replaceAll('data-kind="velocity-time"', `data-kind="force-${against}"`);
 }
 

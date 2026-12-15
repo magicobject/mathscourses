@@ -48,7 +48,7 @@ const CASES = [
   // warm-up
   { q: 'moves a body 12 metres along the line of the force', keys: [50 * 12], wrongs: [50 + 12] },
   { q: 'kinetic energy of a body of mass 6 kilograms', keys: [kineticEnergy(6, 3)], wrongs: [0.5 * 6 * 3, 6 * 3 ** 2] },
-  { q: 'lifted at a steady speed by a vertical cable', keys: [25 * G], sig: true, wrongs: [25] },
+  { q: 'lifted at a steady speed by a vertical cable', keys: [35 * G], sig: true, wrongs: [35] },
   { q: 'resultant force of 1200 newtons acts on a car of mass 800', keys: [1200 / 800], wrongs: ['0.667', '0.6667'] },
   { q: 'part of its weight that acts down the slope', keys: [weightAlongSlope(20, sineOfDegrees(30))], sig: true, wrongs: [sig(20 * G * Math.cos((30 * Math.PI) / 180))] },
   // lesson 1
@@ -74,7 +74,7 @@ const CASES = [
   // lesson 5
   { q: 'truck of mass 3000 kilograms', keys: [(drivingForce(54000, 12) - 1650) / 3000], sig: true, wrongs: ['1.50'] },
   { q: 'car of mass 900 kilograms is moving at 30', keys: [(drivingForce(18000, 30) - 900) / 900], sig: true, wrongs: [sig((900 - drivingForce(18000, 30)) / 900)] },
-  { q: 'coach of mass 6000 kilograms is climbing', keys: [(drivingForce(90000, 15) - 1800 - weightAlongSlope(6000, 0.04)) / 6000], sig: true, wrongs: ['0.700'] },
+  { q: 'coach of mass 5000 kilograms is climbing', keys: [(drivingForce(80000, 16) - 1600 - weightAlongSlope(5000, 0.04)) / 5000], sig: true, wrongs: ['0.680'] },
   { q: 'speeding up at 0.9 metres per second squared', keys: [((500 + 1000 * 0.9) * 20) / 1000], sig: true, wrongs: ['10.0'] },
   // lesson 6
   { q: 'crane lifts a block of mass 2000', keys: [potentialEnergy(2000, 15) / 50], sig: true, wrongs: [sig(potentialEnergy(2000, 15))] },
@@ -83,9 +83,10 @@ const CASES = [
   { q: 'constant 25 kilowatts for 12 seconds', keys: [Math.sqrt((2 * (25000 * 12 - 120000)) / 1000)], sig: true, wrongs: [sig(Math.sqrt((2 * 25000 * 12) / 1000))] },
   // flip it
   { q: 'greatest speed of 45 metres per second on a level road when its engine works at 72 kilowatts', keys: [drivingForce(72000, 45)], wrongs: [72 / 45, 72000 * 45] },
-  { q: 'total mass of 70 kilograms. She produces a power of 280 watts', keys: [drivingForce(280, 4) - weightAlongSlope(70, 0.06)], sig: true, wrongs: [sig(drivingForce(280, 4)), sig(drivingForce(280, 4) + weightAlongSlope(70, 0.06))] },
+  { q: 'total mass of 70 kilograms. She produces a power of 300 watts', keys: [drivingForce(300, 4) - weightAlongSlope(70, 0.06)], sig: true, wrongs: [sig(drivingForce(300, 4)), sig(drivingForce(300, 4) + weightAlongSlope(70, 0.06))] },
   { q: 'lorry of mass 3000 kilograms has the same engine power', keys: [(2 * weightAlongSlope(3000, 0.02)) / (1 / 10 - 1 / 25) / 1000], sig: true, wrongs: [sig((2 * weightAlongSlope(3000, 0.02)) / (1 / 10 - 1 / 25))] },
   { q: 'van of mass 1200 kilograms has the same engine power', keys: [(2 * weightAlongSlope(1200, 0.04)) / (1 / 12 - 1 / 30) / 30 + weightAlongSlope(1200, 0.04)], sig: true, wrongs: [sig((2 * weightAlongSlope(1200, 0.04)) / (1 / 12 - 1 / 30) / 30)] },
+  { q: 'greatest speed of 26 metres per second on a level road, against a constant resistance of 1250', keys: [(1250 * 26) / 1000], wrongs: [1250 * 26, '48.1', '48.08'] },
   // mixed review
   { q: 'A machine does 21600 joules of work in 2 minutes', keys: [21600 / 120], wrongs: [21600 / 2] },
   { q: 'travels at a constant 22 metres per second on a level road', keys: [(780 * 22) / 1000], sig: true, wrongs: [780 * 22] },
@@ -196,10 +197,12 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
   ].map((value) => exactText(value));
   for (const text of printed) assert.ok(page.includes(text), `${text} is printed on the page`);
   const fourFigures = [
-    60000 / (1100 + weightAlongSlope(2500, 0.06)), 75000 / (2100 + weightAlongSlope(8000, 0.04)), (280 / 5 - 25) / 84, (3600 - 700 - weightAlongSlope(1800, 0.05)) / 1800,
+    75000 / (2100 + weightAlongSlope(8000, 0.04)), (280 / 5 - 25) / 84, (3600 - 700 - weightAlongSlope(1800, 0.05)) / 1800,
     (drivingForce(26000, 8) - 450) / 1300,
   ].map(fourSignificant);
   for (const text of fourFigures) assert.ok(page.includes(text), `${text} is printed on the page`);
+  // lesson 4: the faded van's speed is shown to 5 significant figures, as the review asked
+  assert.ok(page.includes(String(Number((60000 / (1100 + weightAlongSlope(2500, 0.06))).toPrecision(5)))));
   // the pump's total each second, shown with its half
   assert.ok(page.includes('6927.5'));
 });
@@ -232,7 +235,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 4);
+  assert.equal(names.length, 5);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const crane = FIGURES['power-crane']();
   assert.match(crane, /data-figure="forceDiagram"/);
@@ -242,6 +245,14 @@ test('the figures are drawn from the numbers the page states', () => {
   const hill = FIGURES['power-lorry-hill']();
   assert.match(hill, /data-figure="inclinedPlane"/);
   for (const text of ['F', 'D', 'v', 'mg', 'R']) assert.ok(hill.includes(`>${text}<`), `the hill figure shows ${text}`);
+  // lesson 3: the driving force P / v falls until it meets the resistance, at the greatest speed of the example above it
+  const forceAgainstSpeed = FIGURES['power-force-speed']();
+  assert.match(forceAgainstSpeed, /data-figure="forceGraph" data-kind="force-speed"/);
+  assert.ok(forceAgainstSpeed.includes('data-line-label="F"') && forceAgainstSpeed.includes('data-line-label="D"'));
+  assert.deepEqual([...forceAgainstSpeed.matchAll(/data-points="([^"]*)"/g)].map((m) => m[1]), ['', '0,1500 60,1500'], 'the driving force is a curve and the resistance is the constant 1500 N');
+  assert.equal(45000 / 30, 1500, 'the curve meets the line at the greatest speed of the worked example, 30 m/s');
+  assert.match(forceAgainstSpeed, /data-t="30" data-y="1500"/);
+  assert.ok(page.includes('{fig:power-force-speed}') && /power of 45 kW and a constant resistance D of 1500 N/.test(page));
   // the figure on the hill question shows only what the question gives, and never the answer
   const questionFigure = FIGURES['power-q-car-hill']();
   for (const text of ['500 N', '15°']) assert.ok(questionFigure.includes(text), `the question figure shows ${text}`);
@@ -321,9 +332,9 @@ test('every question that needs the part of the weight along a slope is marked "
   assert.equal([...page.matchAll(/<h3>[^<]*\(on a hill\)<\/h3>/g)].length, 7);
 });
 
-test('lesson 4 gives the weight along the slope and the link to Inclined planes, and no Just enough box is needed', () => {
+test('lesson 4 gives the weight along the slope, the link to Inclined planes and one "Just enough" box', () => {
   assert.match(page, /<a href="\.\.\/a-level-mechanics\/inclined-planes\.html">Inclined planes<\/a>/);
-  assert.doesNotMatch(page, /just-enough/);
+  assert.equal([...page.matchAll(/just-enough/g)].length, 1);
   assert.ok(Math.abs(weightAlongSlope(20, sineOfDegrees(30)) - 98) < 1e-9);
 });
 
@@ -405,4 +416,15 @@ test('the page never uses the words book or centrifugal, and the glossary entrie
     for (const field of ['id', 'term', 'strand', 'def', 'example', 'watch']) assert.ok(entry[field], `${entry.id} has ${field}`);
     assert.equal(entry.strand, 'fm-energy');
   }
+});
+
+test('review fixes: the hills lesson opens with its "Just enough" box, the pump says what h is, and a flip question is on a level road', () => {
+  assert.match(page, /<div class="key just-enough">\s*<p><b>Just enough of weight down a slope and friction\.<\/b>[^]*?\{m:50\*9\.8\*0\.1=49\} newtons[^]*?inclined-planes\.html/);
+  assert.ok(Math.abs(50 * G * 0.1 - 49) < 1e-9);
+  assert.ok(page.indexOf('Just enough of weight down a slope') < page.indexOf('<b>An example first.</b> A car of mass 1000 kg climbs'), 'the box comes before the lesson uses it');
+  assert.match(page, /raises \{m:m\} kilograms of water each second through a height \{m:h\} metres/);
+  assert.match(page, /That multiplies the 800 newtons by the speed\. The resistance is \{m:k v\}, so divide it by the speed\./);
+  const flipSet = page.slice(page.indexOf('Check your knowledge: flip it'), page.indexOf('Spot the mistake'));
+  assert.equal([...flipSet.matchAll(/<div class="q"/g)].length, 5);
+  assert.equal([...flipSet.matchAll(/<b>On a hill\.<\/b>/g)].length, 3, 'two of the five are on a level road, so AQA AS students get two');
 });

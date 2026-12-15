@@ -713,6 +713,9 @@ function lineNameSvg(p, name, samples, { labelAt = {}, cls = '' }) {
  * differ by more than colour, and each name sits at the end of its line (`labelAt` { dx, dy, anchor } moves it).
  * Both lines share the axes, so every point of both must lie inside them. `shade` applies to the first line.
  *
+ * `rightMargin` (100 by default) is the room left of the right edge for the horizontal axis's name and unit; give more
+ * when that label is long (a speed in m s^-1).
+ *
  * Reading aids, all off unless asked for:
  *  - `tickHalo: true` draws the tick numbers and mark labels after the line, each on a paper-coloured halo, so a plotted
  *    line never strikes through a number or a label.
@@ -723,7 +726,7 @@ function lineNameSvg(p, name, samples, { labelAt = {}, cls = '' }) {
  *  - a mark's `style`: 'point' (the default, a dot, which also carries data-t and data-y), 'cross' (a small cross, for
  *    a label marker that is not a plotted point) or 'none' (the label alone).
  */
-export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yName, xUnit = 's', yUnit, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, tickHalo = false, hideTickLabels = {}, id, title, desc }) {
+export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yName, xUnit = 's', yUnit, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, tickHalo = false, hideTickLabels = {}, rightMargin = 100, id, title, desc }) {
   if (!(kind in GRAPH_KINDS)) throw new Error(`motionGraph: kind must be one of ${Object.keys(GRAPH_KINDS).join(', ')}, not "${kind}"`);
   const quantity = yName ?? GRAPH_KINDS[kind].yName;
   const unit = yUnit ?? GRAPH_KINDS[kind].yUnit;
@@ -741,7 +744,7 @@ export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yN
     if (second.label === lineLabel) throw new Error(`motionGraph: both lines are labelled "${lineLabel}"`);
   }
   const secondSamples = second === null ? null : sampleLine('motionGraph (second line)', second, axes);
-  const p = plane({ xmin, xmax, ymin, ymax, width: WIDTH, height: 440, left: 88, right: 100, top: 56, bottom: 56, grid: false, axes: false, ticks: false });
+  const p = plane({ xmin, xmax, ymin, ymax, width: WIDTH, height: 440, left: 88, right: rightMargin, top: 56, bottom: 56, grid: false, axes: false, ticks: false });
   const [axisY, axisX] = [p.Y(0), p.X(0)];
   p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(axisY)}" x2="${fmt(p.X(xmax))}" y2="${fmt(axisY)}"/><polygon class="arrowhead" points="${fmt(p.X(xmax) + 12)},${fmt(axisY)} ${fmt(p.X(xmax) - 2)},${fmt(axisY - 8)} ${fmt(p.X(xmax) - 2)},${fmt(axisY + 8)}"/>`);
   p.raw(`<line class="axis" x1="${fmt(axisX)}" y1="${fmt(p.Y(ymin))}" x2="${fmt(axisX)}" y2="${fmt(p.Y(ymax))}"/><polygon class="arrowhead" points="${fmt(axisX)},${fmt(p.Y(ymax) - 12)} ${fmt(axisX - 8)},${fmt(p.Y(ymax) + 2)} ${fmt(axisX + 8)},${fmt(p.Y(ymax) + 2)}"/>`);

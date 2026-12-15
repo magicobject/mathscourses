@@ -10,9 +10,9 @@ import { test, expect } from './support/fixtures';
 const PAGE_PATH = '/courses/further-mechanics/restitution.html';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-const SAME_WAY = '.q:has-text("A, at 9 metres per second, catches B")';
-const TWO_UNKNOWNS = '.q:has-text("Particle A, of mass 2 kilograms, moves right at 5 metres per second and hits particle B, of mass 3")';
-const EQUAL_MASSES_LETTERS = '.q:has-text("Find the speed of B after the collision, in terms of")';
+const SAME_WAY = '.q:has-text("A, at 11 metres per second, catches B")';
+const TWO_UNKNOWNS = '.q:has-text("Particle A, of mass 2 kilograms, moves right at 10 metres per second and hits particle B, of mass 3")';
+const LETTERS_B_OF_MASS_3M = '.q:has-text("Find the speed of B after the collision, in terms of")';
 const EXAM_A_LETTERS = '.q:has-text("[3 marks] Find the velocity of A after the collision, in terms of")';
 const DROP_HEIGHT = '.q:has-text("height of 1.6 metres")';
 
@@ -27,29 +27,29 @@ test.describe('the restitution page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
   test('the right answer is marked right, and the wrong order of subtraction gets its own message', async ({ page }) => {
-    const q = await answer(page, SAME_WAY, '2');
+    const q = await answer(page, SAME_WAY, '4');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('wrong order');
-    await expect(await answer(page, SAME_WAY, '8')).toHaveClass(/q-correct/);
+    await expect(await answer(page, SAME_WAY, '10')).toHaveClass(/q-correct/);
   });
 
   test('applying e to one particle gets its own message', async ({ page }) => {
-    const q = await answer(page, TWO_UNKNOWNS, '3');
+    const q = await answer(page, TWO_UNKNOWNS, '6');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('one particle');
-    await expect(await answer(page, TWO_UNKNOWNS, '3.2')).toHaveClass(/q-correct/);
+    await expect(await answer(page, TWO_UNKNOWNS, '6.4')).toHaveClass(/q-correct/);
   });
 
-  for (const form of ['u(1+e)/2', '(1+e)u/2', '(u+eu)/2', '0.5u(1+e)']) {
+  for (const form of ['u(1+e)/4', '(1+e)u/4', '(u+eu)/4', '0.25u(1+e)']) {
     test(`a letter answer is right written as ${form}`, async ({ page }) => {
-      await expect(await answer(page, EQUAL_MASSES_LETTERS, form)).toHaveClass(/q-correct/);
+      await expect(await answer(page, LETTERS_B_OF_MASS_3M, form)).toHaveClass(/q-correct/);
     });
   }
 
   test('a letter answer with the wrong sign is not right, and e applied to one particle gets its message', async ({ page }) => {
-    await expect(await answer(page, EQUAL_MASSES_LETTERS, 'u(1-e)/2')).not.toHaveClass(/q-correct/);
+    await expect(await answer(page, LETTERS_B_OF_MASS_3M, 'u(1-e)/4')).not.toHaveClass(/q-correct/);
     await page.reload();
-    const q = await answer(page, EQUAL_MASSES_LETTERS, 'eu');
+    const q = await answer(page, LETTERS_B_OF_MASS_3M, 'eu');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('alone');
   });

@@ -3,7 +3,7 @@
 // from the numbers and letters it shows, so a picture cannot disagree with the working on the page. A force is a solid
 // arrow and the way the body moves is a dashed arrow, so the two are never mistaken for each other. A figure on a
 // question carries only the question's given values: no title or description gives an answer.
-import { forceDiagram, inclinedPlane } from '../figure-lib.mjs';
+import { forceDiagram, forceGraph, inclinedPlane } from '../figure-lib.mjs';
 
 const RIGHT = 0;
 const UP = 90;
@@ -39,6 +39,20 @@ export const FIGURES = {
     spreadParallel: true,
     key: true,
     forces: [weight, reaction, { label: 'F', angle: RIGHT, length: 0.8 }, { label: 'D', angle: LEFT, length: 0.8 }, moves('v', RIGHT)],
+  }),
+
+  'power-force-speed': () => forceGraph({
+    against: 'speed',
+    curve: (speed) => 45000 / speed,
+    domain: [8, 60],
+    lineLabel: 'F',
+    second: { points: [[0, 1500], [60, 1500]], label: 'D' },
+    x: [0, 60, 10],
+    y: [0, 6000, 1000],
+    marks: [{ t: 30, y: 1500, label: 'greatest speed', dx: 4, dy: -16, anchor: 'middle' }],
+    id: 'power-force-speed',
+    title: 'The driving force against the speed for an engine of constant power, and a constant resistance',
+    desc: 'A graph of force in newtons against speed in metres per second. A curve labelled F, the driving force, starts high on the left and falls as the speed rises. A dashed horizontal line labelled D, the resistance, is at 1500 newtons. The curve meets the dashed line at a marked point at a speed of 30 metres per second, the greatest speed. To the left of that point the curve is above the line, so the driving force is greater than the resistance and the vehicle speeds up.',
   }),
 
   // ---- lesson 4: hills ----

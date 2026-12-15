@@ -79,6 +79,7 @@ test.describe('the power page is well formed', () => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="forceDiagram"]')).toHaveCount(2);
     await expect(page.locator('svg.graph-svg[data-figure="inclinedPlane"]')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="forceGraph"][data-kind="force-speed"]')).toHaveCount(1);
   });
 
   test('the lesson on hills is marked for AQA AS students and links to Inclined planes', async ({ page }) => {

@@ -148,9 +148,21 @@ test('forceGraph is motionGraph with a force on the vertical axis: named axes an
   assert.match(forceGraph({ points: [[0, 0], [20, 6], [40, 0]], x: [0, 50, 10], y: [0, 8, 2], xUnit: 'ms', ...meta('ms') }), />t \(ms\)</);
 });
 
+test('forceGraph against speed draws the driving force falling as a curve, the resistance as a second line, and its own kind', () => {
+  const svg = SAMPLES.forceGraphSpeed();
+  assert.match(svg, /data-figure="forceGraph" data-kind="force-speed"/);
+  assert.doesNotMatch(svg, /velocity-time|motionGraph/);
+  assert.match(svg, />F \(N\)</);
+  assert.match(svg, />v \(m s<tspan/, 'the horizontal axis is the speed, in metres per second');
+  assert.deepEqual(attrs(svg, 'data-line'), ['second'], 'the resistance is a second line');
+  assert.match(svg, /data-line-label="D"/);
+  assert.match(svg, /data-line-label="F"/);
+  assert.doesNotMatch(svg, /shade-hatch/, 'no area is shaded: it is not a work or an impulse');
+});
+
 test('forceGraph refuses bad data, as motionGraph does', () => {
   const base = { points: [[0, 0], [2, 4], [4, 0]], x: [0, 5, 1], y: [0, 5, 1], ...meta('x') };
-  assert.throws(() => forceGraph({ ...base, against: 'speed' }), /time" or "distance/);
+  assert.throws(() => forceGraph({ ...base, against: 'velocity' }), /time", "distance" or "speed/);
   assert.throws(() => forceGraph({ ...base, points: [[0, 0], [2, 9], [4, 0]] }), /outside the axes/);
   assert.throws(() => forceGraph({ ...base, points: [[0, 0], [0, 4], [4, 0]] }), /times must increase/);
   assert.throws(() => forceGraph({ ...base, shade: { from: 3, to: 1 } }), /upwards/);
@@ -278,7 +290,7 @@ const PINNED = {
   energyBarsHidden: '8138593d74cbc338',
   forceGraph: 'd21fe1c18a822211',
   forceGraphDistance: '9c952dc9cd8fb223',
-  forceGraphSpeed: 'de2a1bbc43966ec3',
+  forceGraphSpeed: '2c64175cc170f3f4',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {
