@@ -370,7 +370,7 @@ test('the topic is registered: every real prerequisite is listed, it is live, Hi
 });
 
 test('the page has the structure every topic needs', () => {
-  assert.equal(questions.length, 57, `${questions.length} questions`);
+  assert.equal(questions.length, 58, `${questions.length} questions`);
   assert.ok((html.match(/<section class="ckw"/g) ?? []).length >= 9, 'a Check-your-knowledge set after every chunk');
   assert.ok(html.includes('<section class="flip-section">'));
   assert.ok(html.includes('<h2>Spot the mistake</h2>') && html.includes('<h2>Exam style</h2>'));
