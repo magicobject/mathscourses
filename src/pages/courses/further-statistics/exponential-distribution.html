@@ -1,0 +1,933 @@
+<main class="book strand-fs-continuous" data-calc="scientific" data-book-page="topic" data-topic="exponential-distribution">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Continuous random variables &middot; Part 2</span>
+      <h1>The exponential distribution</h1>
+      <p class="lead">How long until the next call reaches a helpline, the next customer reaches a till, or the next atom in a sample decays? If events happen one at a time, at random, at a steady average rate, the wait for the next one follows the exponential distribution. This page shows you where it comes from, how to write its density and cumulative distribution function, how to find probabilities, medians and percentiles, and how to prove that its mean is one over the rate. It then links the wait to the Poisson count of events, and finishes with its most unusual property: it has no memory of how long you have already waited.</p>
+      <p class="where-use"><b>Where you will use this:</b> in any question that models a waiting time or a lifetime from a rate, and at university in queueing and reliability, where the exponential distribution is the first model to try.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The exponential distribution</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:X} is a wait, a continuous random variable that cannot be negative. This is written {m:X sim "Exp"(lambda)}, where {m:lambda} (the Greek letter lambda) is the <b>rate</b>: the mean number of events per unit of time. The density is {m:f(x)} and the cumulative distribution function is {m:F(x)}. {m:x} is a value of the wait, and {m:t} and {m:s} are times. In lesson 3, {m:a} and {m:b} are the ends of a stretch of time and {m:p} is a probability, and in lesson 4 {m:Y} is a coded variable such as {m:3X+1}. {m:N} is a count of events in a stretch of time, which is the way {m:lambda} is used on the Poisson page; there the number {m:lambda} was the mean for the whole interval, and here it is the mean for one unit of time. The mean is {m:mu} and the standard deviation is {m:sigma}. <b>The wait and the rate must use the same unit of time</b>, and every wait on this page is 0 or more. The page comes after <a href="cumulative-distribution-functions.html">Cumulative distribution functions, medians and quartiles</a>, <a href="continuous-mean-variance.html">Mean and variance of a continuous random variable</a> and <a href="poisson.html">The Poisson distribution</a>.</p>
+    <p><b>What changes from the Poisson case.</b> A Poisson variable counts the events in a fixed stretch of time. An exponential variable measures the time until the next event. Both come from the same events, so they use the same rate.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.0821" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(2.5)}. Find {m:P(X=0)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x} equal to 0 into the Poisson formula.</li><li>The power of the mean and the factorial both come to 1 at {m:x} equal to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.918;0.92;0.9179">That is the probability of at least one event. The question asks for none.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=0)=e^(-2.5)=0.0821}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="8.39" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 2) x e^x dx}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Integrate by parts: take {m:x} as the part to differentiate, and {m:e^x} as the part to integrate.</li><li>Put in both limits, and take the value at the lower limit from the value at the upper limit.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.39;7.389">That is the value at the upper limit only. Take away the value at 0 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 2) x e^x dx=[x e^x-e^x]_0^2=(2e^2-e^2)-(0-1)=e^2+1=8.39}.</p></div>
+    </div>
+    <div class="q" data-answers="2.83" data-mode="value">
+      <p class="qtext">A continuous random variable has {m:F(x)=frac(x^2, 16)} for {m:x} from 0 to 4. Find its median, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The median is the value where {m:F} is one half.</li><li>Solve for {m:x}, taking the positive root.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:x^2}. Take the square root to find {m:x}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(x^2, 16)=0.5} gives {m:x^2=8}, so {m:x=sqrt(8)=2.83}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">A random variable has mean 3 and variance 4. Find {m:E(X^2)}. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:Var(X)=E(X^2)-(E(X))^2}.</li><li>Rearrange it to make {m:E(X^2)} the subject.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That adds the mean, 3. Add the square of the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X^2)=4+3^2=13}.</p></div>
+    </div>
+    <div class="q" data-answers="0.805" data-mode="value">
+      <p class="qtext">Solve {m:e^(2x)=5}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take the natural logarithm of both sides.</li><li>Divide by the number multiplying {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.61;1.609">That is the natural logarithm of 5. Divide by 2 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:2x=ln 5}, so {m:x=frac(ln 5, 2)=0.805}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Waiting for the next event</h2>
+    <p><b>An example first.</b> Calls reach a helpline at random, about 3 an hour. You start a timer now and stop it at the next call. The time can be any value from 0 upwards, so it is continuous. Short waits are common, because many calls come close together, and very long waits are rare. So the density is highest at 0 and falls away, and it is not a rectangle. The picture shows a stretch of calls and the gaps between them: some gaps are short and a few are long.</p>
+    <figure class="figure-lg">{fig:exponential-distribution-gaps}<figcaption>Calls reaching a helpline at random over an hour. The wait from any starting moment to the next call, and each gap between calls, is an exponential wait.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> suppose events happen <b>one at a time</b>, <b>at random</b>, <b>independently</b> of each other and at a <b>constant average rate</b> {m:lambda} per unit of time. Then the wait {m:X} from any moment until the next event has an {term:exponential-distribution|exponential distribution}, written {m:X sim "Exp"(lambda)}. The same holds for the gap between one event and the next.</p>
+      <ul class="tick">
+        <li>{m:lambda} is the {term:rate-parameter|rate parameter}. It is a count per unit of time, such as 3 per hour, so it is found from the number of events divided by the time taken.</li>
+        <li>These are the same conditions as for the {term:poisson-distribution|Poisson distribution}, and the same events. Poisson counts them in a fixed time, and the exponential distribution times the gap.</li>
+        <li>The wait is in the same unit of time as the rate. A rate per hour gives a wait in hours.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: does an exponential wait fit?</h3>
+      <p>Customers walk into a shop at random, all day, at an average of 20 an hour. Is the wait for the next customer exponential?</p>
+      <ol class="steps"><li>The customers come one at a time and at random, independently of each other.</li><li>The rate is constant through the day, at 20 an hour, so {m:X sim "Exp"(20)} with the wait in hours.</li></ol>
+      <p>If a rush hour doubled the rate, the model would fail: a constant rate is part of the model.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the rate from a count</h3>
+      <p>A club website receives 54 sign-ups in 6 hours, at random. Estimate the rate per hour.</p>
+      <ol class="steps"><li>The rate is the number of events divided by the time: {m:frac(54, 6)=9}.</li><li>The rate is 9 sign-ups per hour, so {m:X sim "Exp"(9)} for a wait in hours.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A server logs 70 requests in 5 hours, at random. Estimate the rate per hour.</p>
+      <ol class="steps"><li>The rate is the count divided by the time.</li><li>The rate is {m:frac(70, 5)=} <span class="blank" data-answers="14">___</span> requests per hour.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The rate is the count divided by the time, {m:frac(70, 5)=14} per hour.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: waiting for the next event</h2>
+    <div class="q" data-answers="4.5;9/2" data-mode="value">
+      <p class="qtext">A switchboard receives 27 calls at random in 6 hours. Estimate the rate, in calls per hour. Type the number only.</p>
+      <ol class="ladder"><li>The rate is a count per unit of time.</li><li>Divide the number of calls by the number of hours.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.222;0.22;0.2222;2/9">That divides the hours by the calls, which gives the hours between calls. The rate is calls divided by hours.</li>
+      </ul>
+      <div class="solution"><p>The rate is {m:frac(27, 6)=4.5} calls per hour.</p></div>
+    </div>
+    <div class="q" data-answers="5.2;26/5" data-mode="value">
+      <p class="qtext">Customers reach a till at random, at an average rate of 0.8 a minute. Find the mean number of customers in 6.5 minutes. Type the number only.</p>
+      <ol class="ladder"><li>The mean number of events is the rate times the length of time.</li><li>Both must use the same unit of time, here minutes.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.125;65/8">That divides the time by the rate. Multiply the rate by the time.</li>
+        <li data-if="0.123;0.12;0.1231">That divides the rate by the time. Multiply the rate by the time.</li>
+      </ul>
+      <div class="solution"><p>{m:0.8*6.5=5.2} customers.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these waits is most likely to be modelled by an exponential distribution?</p>
+      <ul class="options">
+        <li data-correct>The time from now until the next text message arrives on a phone, with messages coming at random at a steady average rate</li>
+        <li data-why="Trains on a timetable run at fixed gaps, so a wait is at most one gap. Exponential waits are not capped, and they are not equally likely at all lengths.">The time from arriving at a station until a train that runs every 15 minutes</li>
+        <li data-why="A time to run a race cannot be near 0, and most runners are close to the average. The exponential density is highest at 0.">The time taken by a runner to finish a 5 km race</li>
+      </ul>
+      <ol class="ladder"><li>Are the events one at a time, at random, at a steady rate?</li><li>Is a very short wait the most likely?</li></ol>
+      <div class="solution"><p>Only the messages come singly, at random and at a constant rate.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "Exp"(lambda)}. Which is more likely: a wait between 0 and 1 minute, or a wait between 5 and 6 minutes?</p>
+      <ul class="options">
+        <li data-correct>A wait between 0 and 1 minute, because the density is higher near 0 and falls away</li>
+        <li data-why="Both stretches are 1 minute wide, but the density is not flat. It falls as the wait grows, so the area is smaller further along.">They are equally likely, because both stretches are 1 minute wide</li>
+        <li data-why="A longer wait is not more likely. The density is highest at 0 and falls.">A wait between 5 and 6 minutes, because there is more time to wait</li>
+      </ul>
+      <ol class="ladder"><li>A probability is an area under the density.</li><li>Does the density rise, stay flat or fall as the wait grows?</li></ol>
+      <div class="solution"><p>The density falls, so the area over the first minute is larger.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The density and F</h2>
+    <p><b>An example first.</b> For the helpline of lesson 1 the rate is 3 calls an hour. The density starts at the height 3 at {m:x=0}, because that is the rate, and then falls smoothly, with a long tail to the right. The area to the left of {m:x} is the chance the call has come by then, and as {m:x} grows it climbs towards 1 and never quite reaches it.</p>
+    <figure class="figure-lg">{fig:exponential-distribution-densities}<figcaption>Two exponential densities. The larger rate starts higher and falls faster, so its waits are shorter. The smaller rate has a longer tail.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:X sim "Exp"(lambda)},</p>
+      <p>{md:f(x)=lambda e^(-lambda x)}</p>
+      <p>for {m:x} from 0 upwards, and {m:f(x)=0} for {m:x} below 0. The {term:cumulative-distribution-function|cumulative distribution function} is</p>
+      <p>{md:F(x)=1-e^(-lambda x)}</p>
+      <ul class="tick">
+        <li>The chance of waiting longer than {m:x} is {m:P(X>x)=e^(-lambda x)}. It is the whole 1 less {m:F(x)}.</li>
+        <li>The {term:probability-density-function|density} starts at height {m:lambda}, and falls without ever reaching 0.</li>
+        <li>{m:F(x)=1-e^(-lambda x)} is not {m:e^(-lambda x)}: one is the chance of waiting no longer than {m:x}, and the other is the chance of waiting longer.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: write down f and F</h3>
+      <p>The wait {m:X} minutes for a bus at a quiet stop has {m:X sim "Exp"(0.25)}. Write down {m:f(x)} and {m:F(x)}, and find {m:P(X<=6)}.</p>
+      <ol class="steps"><li>{m:f(x)=0.25e^(-0.25x)} and {m:F(x)=1-e^(-0.25x)}, for {m:x} from 0 upwards.</li><li>{m:P(X<=6)=F(6)=1-e^(-1.5)=1-0.2231=0.7769}, which is 0.777 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where F comes from</h3>
+      <p>Show that {m:f(x)=lambda e^(-lambda x)} gives {m:F(x)=1-e^(-lambda x)}, and that the total area is 1.</p>
+      <ol class="steps"><li>{m:F(x)=int(0, x) lambda e^(-lambda t) dt=[-e^(-lambda t)]_0^x=-e^(-lambda x)-(-1)=1-e^(-lambda x)}.</li><li>As {m:x} grows, {m:e^(-lambda x)} tends to 0, so {m:F(x)} tends to 1. The total area is 1, as a density needs.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "Exp"(0.6)}. Find {m:F(5)}.</p>
+      <ol class="steps"><li>The exponent is {m:lambda x=0.6*5=} <span class="blank" data-answers="3">___</span>.</li><li>{m:F(5)=1-e^(-3)=} <span class="blank" data-answers="0.95;0.950;0.9502">___</span>, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The exponent is 3 and {m:F(5)=1-e^(-3)=1-0.0498=0.950}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the density and F</h2>
+    <div class="q" data-answers="0.0857" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.7)}. Find {m:f(3)}, the height of the density at {m:x=3}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The density is the rate times {m:e} to the power of minus the rate times {m:x}.</li><li>Do not leave out the rate in front.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.122;0.12;0.1225">That leaves out the rate in front. The density is {m:lambda} times the exponential.</li>
+      </ul>
+      <div class="solution"><p>{m:f(3)=0.7e^(-2.1)=0.0857}.</p></div>
+    </div>
+    <div class="q" data-answers="0.593" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.3)}. Find {m:P(X<=3)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X<=3)} is {m:F(3)}.</li><li>Work out the exponent first, then take the result from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.407;0.41;0.4066">That is {m:e^(-0.9)}, the chance of waiting longer than 3. Take it from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:F(3)=1-e^(-0.9)=1-0.4066=0.593}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the cumulative distribution function of {m:X sim "Exp"(2)}, for {m:x} from 0 upwards?</p>
+      <ul class="options">
+        <li data-correct>{m:1-e^(-2x)}</li>
+        <li data-why="This is the chance of waiting longer than x, not the cumulative distribution function. F counts the area so far, which starts at 0.">{m:e^(-2x)}</li>
+        <li data-why="This is the density. F is the area under it so far.">{m:2e^(-2x)}</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:F(0)}?</li><li>What does {m:F} tend to as {m:x} grows?</li></ol>
+      <div class="solution"><p>{m:F(0)=0} and {m:F} tends to 1, which only {m:1-e^(-2x)} does.</p></div>
+    </div>
+    <div class="q" data-answers="0.551" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(lambda)} has a density of height 0.8 at {m:x=0}. Find {m:P(X<=1)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The height of the density at 0 is the rate.</li><li>Find {m:F(1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.449;0.45;0.4493">That is the chance of waiting longer than 1. The question asks for at most 1.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=0.8}, so {m:F(1)=1-e^(-0.8)=0.551}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Probabilities</h2>
+    <p><b>An example first.</b> With the helpline at 3 calls an hour, the chance of waiting more than 1 hour is the chance that no call comes in the first hour. That is {m:e^(-3)}, a small number, because 3 calls an hour is busy. For a stretch between two times, take the chance of waiting longer than the first and then take away the chance of waiting longer than the second.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:X sim "Exp"(lambda)},</p>
+      <p>{md:P(X>x)=e^(-lambda x)}</p>
+      <p>{md:P(a<X<b)=e^(-lambda a)-e^(-lambda b)}</p>
+      <ul class="tick">
+        <li>The value {m:x} with a given area {m:p} below it is found by solving {m:1-e^(-lambda x)=p}, which gives {m:x=frac(-ln(1-p), lambda)}. Here {m:a} and {m:b} are the ends of a stretch of time, and {m:p} is a probability.</li>
+        <li>The {term:median-of-a-distribution|median} is the case {m:p=0.5}: {m:x=frac(ln 2, lambda)}. The upper {term:quartile|quartile} and the 90th {term:percentile|percentile} come from {m:p=0.75} and {m:p=0.9}.</li>
+        <li>The median is not the mean. The mean is {m:frac(1, lambda)}, found in lesson 4, and it is larger than the median.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: more than a time</h3>
+      <p>Calls reach a helpline at a rate of 0.4 a minute. Find the probability that the wait for the next call is more than 5 minutes.</p>
+      <ol class="steps"><li>{m:X sim "Exp"(0.4)}, and the wait is in minutes.</li><li>{m:P(X>5)=e^(-0.4*5)=e^(-2)=0.1353}, which is 0.135 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: between two times</h3>
+      <p>{m:X sim "Exp"(0.5)}. Find {m:P(1<X<3)}.</p>
+      <ol class="steps"><li>{m:P(1<X<3)=e^(-0.5)-e^(-1.5)}.</li><li>{m:e^(-0.5)=0.6065} and {m:e^(-1.5)=0.2231}, so the probability is 0.3834.</li></ol>
+      <p>Check: {m:F(3)-F(1)=(1-e^(-1.5))-(1-e^(-0.5))} is the same.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the median</h3>
+      <p>{m:X sim "Exp"(0.45)}. Find the median of {m:X}.</p>
+      <ol class="steps"><li>The median is the value where {m:F} is 0.5, so {m:1-e^(-0.45x)=0.5} and {m:e^(-0.45x)=0.5}.</li><li>Take natural logarithms: {m:-0.45x=ln 0.5=-ln 2}.</li><li>{m:x=frac(ln 2, 0.45)=1.54}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "Exp"(0.1)}. Find {m:P(X>10)}.</p>
+      <ol class="steps"><li>The exponent is {m:lambda x=0.1*10=} <span class="blank" data-answers="1">___</span>.</li><li>{m:P(X>10)=e^(-1)=} <span class="blank" data-answers="0.368;0.3679">___</span>, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The exponent is 1, and {m:e^(-1)=0.368}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: probabilities</h2>
+    <div class="q" data-answers="0.301" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.15)}. Find {m:P(X>8)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Work out the exponent: the rate times 8.</li><li>The chance of waiting longer than a value is {m:e} to the minus that exponent.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.699;0.7;0.6988">That is {m:P(X<=8)}. The question asks for more than 8.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>8)=e^(-1.2)=0.301}.</p></div>
+    </div>
+    <div class="q" data-answers="0.458" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.6)}. Find {m:P(1<X<4)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the chance of waiting longer than 1, and the chance of waiting longer than 4.</li><li>Take the second from the first.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.909;0.91;0.9093">That is {m:P(X<4)}. The stretch starts at 1, so take away the chance of waiting less than 1.</li>
+      </ul>
+      <div class="solution"><p>{m:P(1<X<4)=e^(-0.6)-e^(-2.4)=0.5488-0.0907=0.458}.</p></div>
+    </div>
+    <div class="q" data-answers="0.866" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.8)}. Find the median of {m:X}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The median has half the probability on each side.</li><li>Solve {m:F} equal to one half, using a natural logarithm.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.25;5/4">That is the mean, one over the rate. The median is smaller than the mean for an exponential wait.</li>
+      </ul>
+      <div class="solution"><p>{m:1-e^(-0.8x)=0.5} gives {m:x=frac(ln 2, 0.8)=0.866}.</p></div>
+    </div>
+    <div class="q" data-answers="11.5" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.2)}. Find the 90th percentile of {m:X}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The 90th percentile has 90% of the area below it, so {m:F} is 0.9.</li><li>Solve for {m:x} with a natural logarithm, and divide by the rate.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.527;0.53;0.5268">That is the 10th percentile, with 10% below it. For the 90th percentile use 0.9.</li>
+      </ul>
+      <div class="solution"><p>{m:1-e^(-0.2x)=0.9} gives {m:e^(-0.2x)=0.1}, so {m:x=frac(ln 10, 0.2)=11.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "Exp"(0.5)}. Which is larger, {m:P(X>2)} or {m:P(X>6)}?</p>
+      <ul class="options">
+        <li data-correct>{m:P(X>2)}, because the chance of waiting longer than a time falls as the time grows</li>
+        <li data-why="The chance of waiting more than 6 is part of the chance of waiting more than 2, so it cannot be larger. It is smaller.">{m:P(X>6)}, because 6 is further along the time line</li>
+        <li data-why="The two stretches start at different times, and the density falls as the wait grows, so the areas to the right of them are not the same.">They are equal, because the rate is the same</li>
+      </ul>
+      <ol class="ladder"><li>The event {m:X>6} is part of the event {m:X>2}.</li><li>Does the chance of still waiting rise or fall as time passes?</li></ol>
+      <div class="solution"><p>Anyone still waiting after 6 is still waiting after 2, so {m:P(X>6)} is the smaller.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Mean and variance, with proof</h2>
+    <p><b>An example first.</b> A helpline gets 3 calls an hour, so the typical gap is a third of an hour, or 20 minutes. A high rate means short waits, so the mean must be the rate turned upside down. The spread behaves in the same way, and for this distribution the standard deviation equals the mean. The next worked examples use the results, and then prove them.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:X sim "Exp"(lambda)},</p>
+      <p>{md:E(X)=mu=frac(1, lambda)}</p>
+      <p>{md:Var(X)=sigma^2=frac(1, lambda^2)}</p>
+      <ul class="tick">
+        <li>The mean wait is one over the rate, not the rate. The {m:lambda} must be per unit of time, and the mean is in that unit.</li>
+        <li>The standard deviation {m:sigma=frac(1, lambda)} is equal to the mean. The variance is the square of that.</li>
+        <li>The proof uses integration by parts, and the limit of {m:t e^(-lambda t)} as {m:t} grows, which is 0. Check your own board&rsquo;s specification for whether the proof is asked for.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the formulae</h3>
+      <p>Tickets sell at random at a rate of 0.2 a minute. Find the mean, the variance and the standard deviation of the wait for the next sale.</p>
+      <ol class="steps"><li>{m:E(X)=frac(1, 0.2)=5} minutes.</li><li>{m:Var(X)=frac(1, 0.2^2)=25}, so the standard deviation is {m:sqrt(25)=5} minutes, the same as the mean.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the proof</h3>
+      <p>Prove that {m:X sim "Exp"(lambda)} has {m:E(X)=frac(1, lambda)} and {m:Var(X)=frac(1, lambda^2)}.</p>
+      <ol class="steps">
+        <li>The mean is an integral to infinity, so write it as a limit: {m:E(X)=int(0, infinity) x lambda e^(-lambda x) dx=lim(t -> infinity) int(0, t) x lambda e^(-lambda x) dx}.</li>
+        <li>Integrate by parts, differentiating {m:x} and integrating {m:lambda e^(-lambda x)}: {m:int(0, t) x lambda e^(-lambda x) dx=[-x e^(-lambda x)]_0^t+int(0, t) e^(-lambda x) dx=-t e^(-lambda t)+frac(1, lambda)(1-e^(-lambda t))}.</li>
+        <li>As {m:t} grows, {m:t e^(-lambda t)} and {m:e^(-lambda t)} both tend to 0, so {m:E(X)=frac(1, lambda)}.</li>
+        <li>For {m:E(X^2)}, integrate by parts again, differentiating {m:x^2}: {m:int(0, t) x^2 lambda e^(-lambda x) dx=[-x^2 e^(-lambda x)]_0^t+2 int(0, t) x e^(-lambda x) dx}. The first part tends to 0, and the second is {m:frac(2, lambda)} times the integral for {m:E(X)}, so {m:E(X^2)=frac(2, lambda)*frac(1, lambda)=frac(2, lambda^2)}.</li>
+        <li>{m:Var(X)=frac(2, lambda^2)-(frac(1, lambda))^2=frac(1, lambda^2)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "Exp"(0.5)}. Find the mean and the variance.</p>
+      <ol class="steps"><li>{m:E(X)=frac(1, 0.5)=} <span class="blank" data-answers="2">___</span>.</li><li>{m:Var(X)=frac(1, 0.5^2)=} <span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The mean is 2 and the variance is the square of that, 4.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mean and variance</h2>
+    <div class="q" data-answers="6.25;25/4" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.16)}. Find {m:E(X)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>The mean is one over the rate.</li><li>Divide 1 by 0.16.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.16;4/25">That is the rate. The mean is one over the rate.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(1, 0.16)=6.25}.</p></div>
+    </div>
+    <div class="q" data-answers="0.390625;25/64" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(1.6)}. Find {m:Var(X)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>The variance is one over the square of the rate.</li><li>Square the rate first.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.625;5/8">That is one over the rate. The rate is squared in the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(1, 1.6^2)=frac(1, 2.56)=0.390625}.</p></div>
+    </div>
+    <div class="q" data-answers="0.125;1/8" data-mode="value">
+      <p class="qtext">The mean wait for a bus is 8 minutes, and buses arrive at random. Find the rate, in buses per minute, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>The mean wait is one over the rate.</li><li>The rate is one over the mean wait.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the mean wait used as the rate. The rate is one over the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=frac(1, 8)=0.125} per minute.</p></div>
+    </div>
+    <div class="q" data-answers="1.18" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.85)}. Find the standard deviation of {m:X}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The standard deviation of an exponential wait equals its mean.</li><li>Find one over the rate.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.38;1.384">That is the variance. The standard deviation is the square root of it.</li>
+      </ul>
+      <div class="solution"><p>{m:sigma=frac(1, 0.85)=1.18}.</p></div>
+    </div>
+    <div class="q" data-answers="56.25;225/4" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.4)} and {m:Y=3X+1}. Find {m:Var(Y)}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:Var(X)} from the rate.</li><li>Square the multiplier, and ignore the constant.</li></ol>
+      <ul class="wrong">
+        <li data-if="18.75;75/4">That multiplies the variance by 3. The multiplier is squared: 9.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(1, 0.4^2)=6.25}, so {m:Var(Y)=3^2*6.25=56.25}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. From Poisson counts to exponential waits</h2>
+    <p><b>An example first.</b> Calls reach a helpline at 3 an hour. The number of calls in 20 minutes, one third of an hour, is Poisson with mean {m:3*frac(1, 3)=1}. The wait for the next call is longer than 20 minutes exactly when there are no calls in those 20 minutes. So the chance of waiting longer than 20 minutes is the Poisson chance of a count of 0, which is {m:e^(-1)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> events at a rate {m:lambda} per unit of time give a count {m:N sim "Po"(lambda t)} in a time {m:t}. The wait {m:X} is longer than {m:t} exactly when {m:N=0}:</p>
+      <p>{md:P(X>t)=P(N=0)=e^(-lambda t)}</p>
+      <ul class="tick">
+        <li>This is the cumulative distribution function again, because {m:P(X<=t)=1-e^(-lambda t)}. The wait is exponential with the same rate as the Poisson count.</li>
+        <li>The rate and the time must match. A rate of 3 per hour is {m:frac(3, 60)=0.05} per minute, so 20 minutes gives {m:0.05*20=1}, as above.</li>
+        <li>A wait in minutes needs a rate per minute. Never put 20 minutes and a rate per hour in the same exponent.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a rate per hour and a wait in minutes</h3>
+      <p>Calls arrive at random, at 4.5 an hour. Find the probability that the wait for the next call is more than 40 minutes, and the mean wait in minutes.</p>
+      <ol class="steps"><li>Forty minutes is {m:frac(40, 60)=frac(2, 3)} of an hour, so the mean number of calls in that time is {m:4.5*frac(2, 3)=3}.</li><li>{m:P(X>frac(2, 3))=e^(-3)=0.0498}, to 3 significant figures.</li><li>The mean wait is {m:frac(1, 4.5)} hours, which is {m:frac(60, 4.5)=13.3} minutes.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a count and a wait together</h3>
+      <p>Faults reach a repair desk at random, at 2.4 an hour. Find the probability of at least 2 faults in the next 30 minutes, and the probability that the first fault takes more than 30 minutes.</p>
+      <ol class="steps"><li>In 30 minutes the mean count is {m:2.4*0.5=1.2}, so {m:N sim "Po"(1.2)}.</li><li>{m:P(N>=2)=1-P(N=0)-P(N=1)=1-e^(-1.2)(1+1.2)=1-0.3012*2.2=0.337}.</li><li>The first fault is later than 30 minutes exactly when {m:N=0}: {m:P(X>0.5)=e^(-1.2)=0.301}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Customers arrive at random, at 6 an hour. Find the mean wait for the next customer, in minutes.</p>
+      <ol class="steps"><li>The mean wait is {m:frac(1, 6)} of an hour.</li><li>In minutes, that is {m:frac(60, 6)=} <span class="blank" data-answers="10">___</span> minutes.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The rate is 6 an hour, which is 0.1 a minute, so the mean wait is {m:frac(1, 0.1)=10} minutes.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from counts to waits</h2>
+    <div class="q" data-answers="0.909" data-mode="value">
+      <p class="qtext">Messages arrive at random, at a rate of 0.6 a minute. Find the probability that at least one arrives in the next 4 minutes, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean number of messages in 4 minutes.</li><li>At least one is the opposite of none.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0907;0.091;0.09072">That is the probability of none. The question asks for at least one.</li>
+      </ul>
+      <div class="solution"><p>{m:N sim "Po"(2.4)}, so {m:P(N>=1)=1-e^(-2.4)=0.909}.</p></div>
+    </div>
+    <div class="q" data-answers="0.165" data-mode="value">
+      <p class="qtext">Trains pass a signal at random, at 5.4 an hour. Find the probability that the wait for the next one is more than 20 minutes, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Turn 20 minutes into hours, as a fraction.</li><li>Multiply by the rate to get the exponent, then use {m:e} to the minus that exponent.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.34;0.3396">That uses 0.2 hours for 20 minutes. Twenty minutes is one third of an hour.</li>
+      </ul>
+      <div class="solution"><p>The mean number of trains in one third of an hour is {m:5.4*frac(1, 3)=1.8}, so {m:P(X>frac(1, 3))=e^(-1.8)=0.165}.</p></div>
+    </div>
+    <div class="q" data-answers="7.5;15/2" data-mode="value">
+      <p class="qtext">Customers arrive at random, at a rate of 8 an hour. Find the mean wait for the next customer, in minutes. Type the number only.</p>
+      <ol class="ladder"><li>The mean wait is one over the rate, in hours.</li><li>Turn the answer into minutes.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.125;1/8">That is the mean wait in hours. The question asks for minutes, so multiply by 60.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 8)} of an hour is {m:frac(60, 8)=7.5} minutes.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is {m:P(X>t)} equal to the Poisson probability {m:P(N=0)} for a time {m:t}?</p>
+      <ul class="options">
+        <li data-correct>The wait for the next event is longer than {m:t} exactly when there are no events in the first time {m:t}</li>
+        <li data-why="An exponential wait can be any length. It is not fixed, and the rate does not decide the count by itself.">Because the wait is always exactly one unit of time</li>
+        <li data-why="The two distributions use the same rate, and the link is for every time t, not only for the mean.">Because the mean of a Poisson count is the same as the mean wait</li>
+      </ul>
+      <ol class="ladder"><li>If you are still waiting at time {m:t}, how many events have happened?</li><li>Is the opposite also true?</li></ol>
+      <div class="solution"><p>Still waiting at time {m:t} means no event yet, which is a Poisson count of 0.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. No memory</h2>
+    <p><b>An example first.</b> You have been waiting for a call for 10 minutes and none has come. You might think the call is overdue, so that a long wait makes one more likely. For an exponential wait that is wrong: because the events are random and independent, the wait that is still to come has exactly the same distribution as the one you started with. The 10 minutes counts for nothing.</p>
+    <div class="key">
+      <p><b>Key idea:</b> an exponential wait has {term:lack-of-memory|lack of memory}. If you have already waited a time {m:s}, the chance of waiting at least a further time {m:t} is the same as it was at the start:</p>
+      <p>{md:P(X>s+t "given" X>s)=P(X>t)=e^(-lambda t)}</p>
+      <ul class="tick">
+        <li>The time already waited, {m:s}, drops out of the answer. The further time {m:t} is all that counts.</li>
+        <li>The mean further wait is still {m:frac(1, lambda)}, however long you have waited already.</li>
+        <li>This is true only for an exponential wait, so it is a test of whether the model fits.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a wait that has already lasted</h3>
+      <p>The wait {m:X} minutes for a call has {m:X sim "Exp"(0.2)}. No call has come in the first 5 minutes. Find the probability that the call takes at least 4 minutes more.</p>
+      <ol class="steps"><li>By lack of memory, the 5 minutes already waited does not matter.</li><li>{m:P(X>5+4 "given" X>5)=P(X>4)=e^(-0.8)=0.449}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why it works</h3>
+      <p>Show that {m:P(X>s+t "given" X>s)=P(X>t)} for {m:X sim "Exp"(lambda)}.</p>
+      <ol class="steps"><li>The event {m:X>s+t} is part of {m:X>s}, so {m:P(X>s+t "given" X>s)=frac(P(X>s+t), P(X>s))}.</li><li>{m:frac(e^(-lambda(s+t)), e^(-lambda s))=e^(-lambda t)}, which is {m:P(X>t)}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "Exp"(0.5)}. Find {m:P(X>6 "given" X>4)}.</p>
+      <ol class="steps"><li>Of the 6, the first 4 has been waited, so the further time is {m:6-4=} <span class="blank" data-answers="2">___</span>.</li><li>The exponent is {m:0.5*2=} <span class="blank" data-answers="1">___</span>, so the probability is {m:e^(-1)=0.368}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The further time is 2, so the probability is {m:P(X>2)=e^(-0.5*2)=e^(-1)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: no memory</h2>
+    <div class="q" data-answers="0.497" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.35)}. A wait has already lasted 6 minutes with no event. Find the probability that it lasts at least 2 minutes more, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Only the further time matters: the time already waited drops out.</li><li>Use {m:e} to the minus the rate times the further time.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0608;0.061;0.06081">That uses the total time, 8. The 6 already waited drops out, so use only the further 2.</li>
+        <li data-if="0.122;0.12;0.1225">That uses the time already waited, 6. The 6 drops out, so use only the further 2.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>6+2 "given" X>6)=P(X>2)=e^(-0.7)=0.497}.</p></div>
+    </div>
+    <div class="q" data-answers="12.5;25/2" data-mode="value">
+      <p class="qtext">Calls arrive at random at 0.08 a minute, and none has come for the last 30 minutes. Find the mean number of further minutes until the next call. Type the number only.</p>
+      <ol class="ladder"><li>The further wait has the same distribution as a new wait.</li><li>Its mean is one over the rate.</li></ol>
+      <ul class="wrong">
+        <li data-if="-17.5;-35/2">That takes the time already waited from the mean. The remaining wait has the same mean as a new wait.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(1, 0.08)=12.5} minutes, whatever time has already passed.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The wait for a train has an exponential distribution. A passenger has waited 20 minutes. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>The further wait has the same distribution as the wait of a passenger who has newly arrived</li>
+        <li data-why="Events at random do not owe you an arrival. The chance does not grow with the time already waited.">A train is now more likely, because one is due</li>
+        <li data-why="Waiting does not use up the rate. The chance of a train in the next minute has not fallen.">A train is now less likely, because the rate is used up</li>
+      </ul>
+      <ol class="ladder"><li>What does lack of memory say about the time already waited?</li><li>Does the passenger&rsquo;s wait so far change the rate?</li></ol>
+      <div class="solution"><p>The exponential distribution has no memory, so the 20 minutes counts for nothing.</p></div>
+    </div>
+    <div class="q" data-answers="0.223" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.3)}. Find {m:P(X>8 "given" X>3)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find how much further the wait must run than the time already waited.</li><li>Use that further time with the rate.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0907;0.091;0.09072">That is {m:P(X>8)}, which ignores the 3 already waited. Only the further 5 is needed.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>8 "given" X>3)=P(X>5)=e^(-1.5)=0.223}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>When this model fails</h2>
+    <p>The exponential model needs events that come one at a time, at random and at a constant rate. Check each in context.</p>
+    <ul class="tick">
+      <li><b>Parts that wear out.</b> The lifetime of a bulb or a bearing is rarely exponential. A part that has lasted a long time is more likely to fail soon than a new one, so it does remember its age, and lack of memory is false.</li>
+      <li><b>A rate that changes.</b> Calls to a shop are busier at lunchtime and quiet overnight. A single rate does not fit the whole day, so the model is better applied to a short stretch where the rate is steady.</li>
+      <li><b>Events that bunch or affect each other.</b> If one event makes another more likely, as with aftershocks or a queue that forms after a fault, the events are not independent.</li>
+    </ul>
+    <p><b>A context where it is wrong.</b> A student models the lifetime of a car tyre as exponential with a mean of 40 000 km. The model says a tyre that has already done 60 000 km has the same chance of lasting another 10 000 km as a new one, but worn tyres fail sooner. A model for wear needs a density that rises as the part ages.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when you are asked to criticise an exponential model, name the condition that fails (a steady rate, independence, or no wear) <em>in this context</em>.</p>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student models the time until a light bulb fails as exponential. Why might the model fail?</p>
+      <ul class="options">
+        <li data-correct>A bulb wears out, so one that has lasted a long time is more likely to fail soon than a new one, and the model has no memory</li>
+        <li data-why="An exponential wait is continuous and can take any value from 0 upwards. A lifetime is a time, so that is not the problem.">A lifetime cannot be a decimal number of hours</li>
+        <li data-why="The mean of an exponential wait is one over the rate, and it can be any positive number. That is not a flaw in the model.">The mean of an exponential wait cannot be a large number</li>
+      </ul>
+      <ol class="ladder"><li>The model says the age of the bulb does not matter.</li><li>Is that true for a bulb?</li></ol>
+      <div class="solution"><p>An exponential model needs the chance of failing soon to be the same at any age, which wear breaks.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Calls to a help desk are much more frequent between 9 and 10 in the morning than in the afternoon. Why is one exponential wait for the whole day a poor model?</p>
+      <ul class="options">
+        <li data-correct>The rate is not constant through the day, so the gaps in the morning are shorter than the gaps in the afternoon</li>
+        <li data-why="The calls can be at random within each stretch of the day. Random timing is not what fails here.">Calls cannot happen at random</li>
+        <li data-why="The distribution can be used for a wait of any length. The fault is the rate, not the length of the day.">A day is too long for an exponential wait</li>
+      </ul>
+      <ol class="ladder"><li>Which condition of the model is about the rate?</li><li>Is the rate the same all day?</li></ol>
+      <div class="solution"><p>The model needs one steady rate. A rate that changes through the day breaks that condition.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a median or a probability to the rate</h2>
+    <p>So far you have started with the rate {m:lambda} and found probabilities, medians and means. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the rate {m:lambda}, to a probability, a median or a mean.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a median or a probability, to the rate {m:lambda}.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> put the given fact into {m:F(x)=1-e^(-lambda x)} or {m:P(X>x)=e^(-lambda x)}, and take natural logarithms to bring {m:lambda} down.</p>
+      <ul class="tick">
+        <li>A median of {m:x} (the value where {m:F} is one half) gives {m:lambda=frac(ln 2, x)}.</li>
+        <li>{m:P(X>t)=p} gives {m:lambda=frac(-ln p, t)}, which is positive because {m:p} is below 1.</li>
+        <li>Check the unit: a median in minutes gives a rate per minute.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the median</h3>
+      <p>The median wait for a call is 3 hours. Find the rate per hour.</p>
+      <ol class="steps"><li>{m:e^(-3 lambda)=0.5}, so {m:-3 lambda=-ln 2}.</li><li>{m:lambda=frac(ln 2, 3)=0.231}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a probability</h3>
+      <p>The probability that the wait is more than 2 days is 0.3. Find the rate per day.</p>
+      <ol class="steps"><li>{m:e^(-2 lambda)=0.3}, so {m:-2 lambda=ln 0.3}.</li><li>{m:lambda=frac(-ln 0.3, 2)=0.602}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:P(X>5)=0.4}. Find the rate.</p>
+      <ol class="steps"><li>{m:e^(-5 lambda)=0.4}, so {m:-5 lambda=ln 0.4=} <span class="blank" data-answers="-0.916;-0.9163">___</span>, to 3 significant figures.</li><li>{m:lambda=frac(0.9163, 5)=} <span class="blank" data-answers="0.183;0.1833">___</span>, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:ln 0.4=-0.9163}, so {m:lambda=frac(0.9163, 5)=0.183}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.139" data-mode="value">
+      <p class="qtext">The median wait for a message is 5 minutes. Find the rate per minute, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the median, the chance of waiting longer is one half.</li><li>Take natural logarithms and divide by the median.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2;1/5">That is one over the median, which treats the median as the mean. Use the natural logarithm of 2 over the median.</li>
+        <li data-if="3.47;3.466">That multiplies by the median. The rate is {m:ln 2} divided by it.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=frac(ln 2, 5)=0.139}.</p></div>
+    </div>
+    <div class="q" data-answers="0.347" data-mode="value">
+      <p class="qtext">{m:P(X>4)=0.25}. Find the rate {m:lambda}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:P(X>4)} with the rate in it, and take natural logarithms.</li><li>Divide by 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.39;1.386">That is {m:ln 4}, the value of {m:4 lambda}. Divide by 4 to find {m:lambda}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(-4 lambda)=0.25}, so {m:lambda=frac(ln 4, 4)=0.347}.</p></div>
+    </div>
+    <div class="q" data-answers="0.268" data-mode="value">
+      <p class="qtext">{m:P(X<=6)=0.8}. Find the rate {m:lambda}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The chance of waiting longer than 6 is 1 less the given probability.</li><li>Take natural logarithms, and divide by 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0372;0.037;0.03719">That treats 0.8 as {m:P(X>6)}. It is {m:P(X<=6)}, so the chance of waiting longer is 0.2.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(-6 lambda)=0.2}, so {m:lambda=frac(ln 5, 6)=0.268}.</p></div>
+    </div>
+    <div class="q" data-answers="17.3" data-mode="value">
+      <p class="qtext">The median wait for a bus is 12 minutes. Find the mean wait, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the rate from the median first.</li><li>The mean is one over the rate.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.32;8.318">That is the median times {m:ln 2}. The mean is the median divided by {m:ln 2}.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=frac(ln 2, 12)}, so {m:E(X)=frac(12, ln 2)=17.3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> {m:X sim "Exp"(0.5)}, so the mean wait is {m:E(X)=0.5}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The mean is one over the rate, {m:frac(1, 0.5)=2}, not the rate</li>
+        <li data-why="The rate 0.5 is right. The slip is that the mean is not the rate.">The rate should be 2</li>
+        <li data-why="A mean wait is not the rate. A higher rate means shorter waits.">Nothing: the mean of an exponential wait is its rate</li>
+      </ul>
+      <ol class="ladder"><li>Does a higher rate mean a longer wait or a shorter one?</li><li>What is the mean wait for a rate of 1?</li></ol>
+      <div class="solution"><p>{m:E(X)=frac(1, 0.5)=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> the gap between calls averages 5 minutes, so {m:X sim "Exp"(5)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used the mean wait as the rate. The rate is {m:frac(1, 5)=0.2} per minute</li>
+        <li data-why="The unit is right. The slip is using the mean gap in place of the rate.">The wait should be in hours</li>
+        <li data-why="A rate of 5 a minute would mean a mean wait of one fifth of a minute, not 5 minutes.">Nothing: the rate and the mean gap are the same number</li>
+      </ul>
+      <ol class="ladder"><li>What is the rate of events if the mean gap is 5 minutes?</li><li>Is a rate of 5 a minute a long wait or a short one?</li></ol>
+      <div class="solution"><p>The rate is {m:frac(1, 5)=0.2} a minute, so {m:X sim "Exp"(0.2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> {m:X sim "Exp"(0.3)}, so {m:P(X>4)=1-e^(-1.2)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>That is {m:P(X<=4)}. The chance of waiting more than 4 is {m:e^(-1.2)}</li>
+        <li data-why="The exponent 0.3 times 4 is 1.2, which is right. The slip is the 1 minus.">The exponent should be {m:-0.3+4}</li>
+        <li data-why="1 minus the exponential is the cumulative distribution function, the chance of waiting no longer than 4.">Nothing: 1 minus the exponential is the chance of waiting longer</li>
+      </ul>
+      <ol class="ladder"><li>Does the chance of waiting longer than 4 start at 1 and fall?</li><li>What is {m:F(x)}?</li></ol>
+      <div class="solution"><p>{m:P(X>4)=e^(-1.2)=0.301}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> calls arrive at a rate of 6 an hour, so the chance of a wait over 15 minutes is {m:e^(-6*15)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The rate is per hour but the wait is in minutes. Fifteen minutes is 0.25 hours, so it is {m:e^(-6*0.25)}</li>
+        <li data-why="The rate is right, 6 an hour. The unit of the wait is what must change.">The rate should be 15</li>
+        <li data-why="The exponent must be a pure number made of a rate and a time in matching units. A rate per hour times minutes is not.">Nothing: the unit of the wait does not matter</li>
+      </ul>
+      <ol class="ladder"><li>What unit is the rate in?</li><li>Write 15 minutes in that unit.</li></ol>
+      <div class="solution"><p>{m:P(X>0.25)=e^(-1.5)=0.223}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:X sim "Exp"(0.25)}, so {m:Var(X)=frac(1, 0.25)=4}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The variance is one over the rate squared: {m:frac(1, 0.25^2)=16}</li>
+        <li data-why="The mean is one over 0.25, which is 4, and that is right. The variance is a different formula.">The mean should be 16</li>
+        <li data-why="The variance of an exponential wait is one over the rate squared, and that is not the mean.">Nothing: the variance equals the mean</li>
+      </ul>
+      <ol class="ladder"><li>The standard deviation is equal to the mean. What is the variance?</li><li>Is the rate squared in the formula?</li></ol>
+      <div class="solution"><p>The standard deviation is 4, so the variance is {m:4^2=16}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> {m:X sim "Exp"(0.75)}, so the median is {m:frac(1, 0.75)=1.33}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>That is the mean. The median is {m:frac(ln 2, 0.75)=0.924}, smaller than the mean</li>
+        <li data-why="The rate is right. The slip is calling the mean the median.">The rate should be 1.33</li>
+        <li data-why="The median and the mean are different for a skewed distribution. The exponential density has a long tail to the right.">Nothing: the median and the mean of an exponential wait are equal</li>
+      </ul>
+      <ol class="ladder"><li>At the median, what is the value of {m:F}?</li><li>Is the mean above or below the median for a long right-hand tail?</li></ol>
+      <div class="solution"><p>{m:1-e^(-0.75x)=0.5} gives {m:x=frac(ln 2, 0.75)=0.924}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.269" data-mode="value">
+      <p class="qtext">{m:X sim "Exp"(0.55)}. Find {m:P(2<X<5)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the chance of waiting longer than 2, and the chance of waiting longer than 5.</li><li>Take the second from the first.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.333;0.33;0.3329">That is {m:P(X>2)}. Take away {m:P(X>5)} as well.</li>
+      </ul>
+      <div class="solution"><p>{m:P(2<X<5)=e^(-1.1)-e^(-2.75)=0.3329-0.0639=0.269}.</p></div>
+    </div>
+    <div class="q" data-answers="0.208;5/24" data-mode="value">
+      <p class="qtext">An exponential wait has a standard deviation of 4.8 minutes. Find its rate per minute, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The standard deviation of an exponential wait is one over the rate.</li><li>Rearrange for the rate.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.456;0.46;0.4564">That treats the standard deviation as one over the rate squared. It is one over the rate.</li>
+      </ul>
+      <div class="solution"><p>{m:sigma=frac(1, lambda)=4.8}, so {m:lambda=frac(1, 4.8)=0.208}.</p></div>
+    </div>
+    <div class="q" data-answers="0.105" data-mode="value">
+      <p class="qtext">Buses arrive at random, at 0.9 an hour. Find the probability that the wait for the next bus is more than 2.5 hours, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The rate and the time are both in hours.</li><li>The chance of waiting longer is {m:e} to the minus the rate times the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.895;0.89;0.8946">That is the probability of a wait under 2.5 hours. The question asks for more.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>2.5)=e^(-0.9*2.5)=e^(-2.25)=0.105}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0884" data-mode="value">
+      <p class="qtext">The median wait for a taxi is 10 minutes. Find the probability that the wait is more than 35 minutes, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the rate from the median first.</li><li>Then find the chance of waiting longer than 35.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0302;0.03;0.030197">That treats 10 as the mean wait, so the rate is 0.1. It is the median, so the rate is {m:ln 2} over it.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=frac(ln 2, 10)}, so {m:P(X>35)=e^(-3.5 ln 2)=2^(-3.5)=0.0884}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (8 marks)</h3>
+    <p>Calls reach a call centre at random, at an average of 3.2 a minute. {m:X} minutes is the wait from now until the next call.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] State the distribution of {m:X}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The events are single, random and at a steady rate.</li><li>Name the distribution and its parameter.</li></ol>
+      <div class="solution">
+        <p>The wait is exponential, with the rate of the calls.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:X sim "Exp"(3.2)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.202" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that the wait is more than half a minute, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The rate and the time are both in minutes.</li><li>The chance of waiting longer is {m:e} to the minus the rate times the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.798;0.8;0.7981">That is the probability of a wait of less than half a minute. The question asks for more.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X>0.5)=e^(-3.2*0.5)=e^(-1.6)=0.202}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^(-3.2*0.5)}</li><li><b>A1</b> for 0.202</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.323" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that the wait is between 10 seconds and 25 seconds, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Turn both times into minutes, as fractions.</li><li>Take the chance of waiting longer than the later time from the chance of waiting longer than the earlier time.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.264;0.26;0.2636">That is the probability of a wait longer than 25 seconds. The stretch starts at 10 seconds, so take that probability from the one for 10 seconds.</li>
+      </ul>
+      <div class="solution">
+        <p>The times are {m:frac(1, 6)} and {m:frac(5, 12)} of a minute, so {m:P(frac(1, 6)<X<frac(5, 12))=e^(-3.2*frac(1, 6))-e^(-3.2*frac(5, 12))=0.5866-0.2636=0.323}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the times {m:frac(1, 6)} and {m:frac(5, 12)} of a minute</li><li><b>M1</b> for {m:e^(-3.2*frac(1, 6))-e^(-3.2*frac(5, 12))}</li><li><b>A1</b> for 0.323</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="18.75;75/4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the mean wait, in seconds. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The mean wait is one over the rate, in minutes.</li><li>Turn the answer into seconds.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3125;5/16">That is the mean wait in minutes. The question asks for seconds, so multiply by 60.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X)=frac(1, 3.2)=0.3125} minutes, which is {m:0.3125*60=18.75} seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 3.2)} minutes</li><li><b>A1</b> for 18.75</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>The random variable {m:X sim "Exp"(lambda)}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that the median of {m:X} is {m:frac(ln 2, lambda)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>At the median, the cumulative distribution function is one half.</li><li>Take natural logarithms, and use {m:ln(frac(1, 2))=-ln 2}.</li></ol>
+      <div class="solution">
+        <p>{m:1-e^(-lambda x)=0.5} gives {m:e^(-lambda x)=frac(1, 2)}, so {m:-lambda x=-ln 2} and {m:x=frac(ln 2, lambda)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F(x)=0.5}</li><li><b>M1</b> for taking natural logarithms of {m:e^(-lambda x)=frac(1, 2)}</li><li><b>A1</b> for {m:x=frac(ln 2, lambda)}, shown with no errors</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Hence show that the mean of {m:X} is greater than its median. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the mean of {m:X} in terms of {m:lambda}.</li><li>Compare it with the median from part (a), using the size of {m:ln 2}.</li></ol>
+      <div class="solution">
+        <p>The mean is {m:frac(1, lambda)} and the median is {m:frac(ln 2, lambda)}. Since {m:ln 2} is about 0.693, which is less than 1, and {m:lambda} is positive, the mean is the greater.</p>
+        <ul class="markscheme"><li><b>B1</b> for the mean {m:frac(1, lambda)}</li><li><b>M1</b> for comparing {m:frac(1, lambda)} with {m:frac(ln 2, lambda)}</li><li><b>A1</b> for {m:ln 2} less than 1, with {m:lambda} positive, so the mean is greater</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>Faults occur at random along a cable, at an average of 0.3 a metre. {m:X} metres is the distance from the start of the cable to the first fault, and {m:N} is the number of faults in the first 8 metres.</p>
+    <div class="q" data-answers="0.692" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the probability that there are at least 2 faults in the first 8 metres, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean number of faults in 8 metres, and name the distribution of {m:N}.</li><li>At least 2 is 1 less the chance of 0 and the chance of 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.308;0.31;0.3084">That is the probability of 0 or 1 faults. The question asks for at least 2.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:N sim "Po"(2.4)}, so {m:P(N>=2)=1-e^(-2.4)(1+2.4)=0.692}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:N sim "Po"(2.4)} and {m:1-P(N=0)-P(N=1)}</li><li><b>A1</b> for 0.692</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0672" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that the first fault is more than 9 metres from the start, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The wait is a distance, with a rate per metre.</li><li>The chance of going further than a distance is {m:e} to the minus the rate times it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.933;0.93;0.9328">That is the probability that the first fault is within 9 metres. The question asks for more.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X>9)=e^(-0.3*9)=e^(-2.7)=0.0672}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^(-0.3*9)}</li><li><b>A1</b> for 0.0672</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.549" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] There are no faults in the first 4 metres. Find the probability that the first fault is more than 6 metres from the start, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use lack of memory: how much further than the 4 metres must the first fault be?</li><li>Use the rate with that further distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.165;0.17;0.1653">That is {m:P(X>6)}, which ignores the 4 metres already free of faults. Only the further 2 metres is needed.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X>6 "given" X>4)=P(X>2)=e^(-0.6)=0.549}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(X>6 "given" X>4)=P(X>2)}</li><li><b>M1</b> for {m:e^(-0.3*2)}</li><li><b>A1</b> for 0.549</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>The time {m:X} minutes between arrivals at a clinic has an exponential distribution, and its median is 4 minutes.</p>
+    <div class="q" data-answers="0.173" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the rate {m:lambda}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At the median, {m:F} is one half.</li><li>Take natural logarithms and divide by the median.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25;1/4">That is one over the median, which treats the median as the mean. Use the natural logarithm of 2 over the median.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:e^(-4 lambda)=0.5} gives {m:lambda=frac(ln 2, 4)=0.173}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^(-4 lambda)=0.5}</li><li><b>A1</b> for 0.173</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.177" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that the time between arrivals is more than 10 minutes, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the exact rate from part (a), or a value to at least 4 significant figures.</li><li>The chance of waiting longer is {m:e} to the minus the rate times 10.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.823;0.82;0.8232">That is the probability that the time is less than 10 minutes. The question asks for more.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X>10)=e^(-10*frac(ln 2, 4))=2^(-2.5)=0.177}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^(-10 lambda)}</li><li><b>A1</b> for 0.177</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the upper quartile of {m:X}, in minutes. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The upper quartile has three quarters of the area below it.</li><li>Solve {m:F} equal to that with a natural logarithm, using the exact rate.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the median, where {m:F} is one half. The upper quartile has three quarters below it.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:1-e^(-lambda x)=0.75} gives {m:x=frac(ln 4, lambda)=frac(2 ln 2, frac(ln 2, 4))=8}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F(x)=0.75}</li><li><b>A1</b> for 8</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the chance of waiting longer is {m:e^(-lambda x)}.</b> To wait longer than {m:x}, no event may happen in the time {m:x}. A Poisson count over that time has a mean of {m:lambda x}, and the chance of a count of 0 is {m:e^(-lambda x)}.</li>
+      <li><b>Why the mean is one over the rate.</b> A rate of {m:lambda} events a unit means a typical gap of one over {m:lambda} units. Doubling the rate halves the gap.</li>
+      <li><b>Why the mean is above the median.</b> The long right-hand tail drags the mean up. Half the waits are shorter than {m:ln 2} over the rate, but the few very long waits pull the mean to one over the rate.</li>
+      <li><b>Why there is no memory.</b> The events are independent and at a constant rate, so what has happened in the past says nothing about what comes next.</li>
+      <li><b>Why the integral to infinity is needed.</b> The wait has no upper limit, so the area under the density runs on for ever. The area is 1 because the curve falls fast enough, which the limit shows.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Taking the mean wait to be {m:lambda}. It is one over {m:lambda}.</li>
+      <li>Using the mean time between events as the rate, instead of one over it.</li>
+      <li>Writing {m:P(X>x)} as {m:1-e^(-lambda x)}. That is {m:P(X<=x)}.</li>
+      <li>Putting a rate per hour with a wait in minutes in the same exponent.</li>
+      <li>Giving the variance as {m:frac(1, lambda)}. It is {m:frac(1, lambda^2)}.</li>
+      <li>Taking the median to be the mean. The median is {m:ln 2} over the rate.</li>
+      <li>Adding the time already waited to the time still to wait, in a lack-of-memory question.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Queueing theory in operations research and computer networks often models the gaps between arrivals, and the length of service, as exponential. Stochastic processes modules can build on the link between Poisson counts and exponential gaps. Reliability engineering and survival analysis commonly use it as the simplest model of a lifetime, and physics courses can use it for the lifetime of a decaying particle.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="exponential-distribution">
+      <li><label><input type="checkbox"> say when a wait is exponential, and find its rate from a count</label></li>
+      <li><label><input type="checkbox"> write down the density and the cumulative distribution function</label></li>
+      <li><label><input type="checkbox"> find probabilities, medians and percentiles of an exponential wait</label></li>
+      <li><label><input type="checkbox"> state the mean and the variance, and prove them by parts</label></li>
+      <li><label><input type="checkbox"> move between a Poisson count and an exponential wait, with matching units</label></li>
+      <li><label><input type="checkbox"> use lack of memory, and say when an exponential model is a poor one</label></li>
+      <li><label><input type="checkbox"> work back from a median or a probability to the rate</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
