@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Coupled first-order systems</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="second-order-particular.html">Particular integrals</a>. You need to solve a second-order equation with constant coefficients from its auxiliary equation (two real roots, a repeated root or a complex pair), to find a particular integral when the right-hand side is a constant or an exponential, and to find {m:A} and {m:B} from starting values. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-two-equations-become-one">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -231,7 +232,8 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>2. Finding the other variable and the constants</h2>
+    <h2>2. Constants from the starting values</h2>
+    <p class="aim">Get {m:y} from the formula for {m:x}, then use the values of {m:x} and {m:y} at {m:t=0} to find the constants {m:A} and {m:B}.</p>
     <p>Once you have {m:x} you do not solve a second equation for {m:y}. You rearrange the first equation, {m:y=frac(x'-a x, b)}, so {m:y} is built from the same {m:A} and {m:B} as {m:x}. A second solve would bring in two new constants that the system does not allow, because the two functions have to fit the equations together.</p>
     <p>The starting values give two equations for the two constants. Two pieces of information are available: {m:x(0)}, and {m:y(0)} (found from the formula for {m:y}). You can also use the equations themselves at {m:t=0}: {m:x'(0)=a x(0)+b y(0)}, so the slope of {m:x} at the start is not zero in general.</p>
     <div class="key">
@@ -301,7 +303,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: finding the other variable and the constants</h2>
+    <h2>Check your knowledge: constants from the starting values</h2>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">{m:frac(dx, dt)=y} and {m:frac(dy, dt)=-2x+3y}, with {m:x=1} and {m:y=3} when {m:t=0}. The solution for {m:x} is {m:x=A e^t+B e^(2t)}. Find {m:B}. Type only the number.</p>
       <ol class="ladder"><li>The first equation gives {m:x'(0)=y(0)}.</li><li>{m:A+B=1} and {m:A+2B=x'(0)}.</li></ol>

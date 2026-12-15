@@ -158,7 +158,7 @@ const WARM = 'Warm-up';
 const L1 = 'Check your knowledge: congruence and remainders';
 const L2 = 'Check your knowledge: powers and Fermat';
 const L3 = 'Check your knowledge: tests for divisibility';
-const L4 = 'Check your knowledge: solving linear';
+const L4 = 'Check your knowledge: linear congruences';
 const L5 = 'Check your knowledge: simultaneous';
 const FLIP = 'Check your knowledge: flip it';
 const MIXED = 'Check your knowledge: mixed review';
@@ -446,7 +446,7 @@ test('every question has hints and a worked solution, and the page has the plann
     'Check your knowledge: congruence and remainders',
     'Check your knowledge: powers and Fermat&rsquo;s little theorem',
     'Check your knowledge: tests for divisibility and proofs',
-    'Check your knowledge: solving linear congruences',
+    'Check your knowledge: linear congruences',
     'Check your knowledge: simultaneous congruences',
   ];
   for (const heading of lessonSets) assert.ok(QUESTIONS.filter((question) => question.heading === heading).length >= 7, `${heading}: at least 7 questions`);
@@ -458,7 +458,7 @@ test('every question has hints and a worked solution, and the page has the plann
   assert.equal(written.length, 4 + 4, 'written show-that questions: four proofs and four exam parts');
   // each lesson heading is followed, in order, by its worked examples and then its check set
   const headings = [...SOURCE.matchAll(/<h2>([^<]*)<\/h2>/g)].map((found) => found[1]);
-  const lessons = ['1. Congruence and remainders', '2. Powers and Fermat&rsquo;s little theorem', '3. Tests for divisibility and proofs', '4. Solving linear congruences', '5. Simultaneous congruences'];
+  const lessons = ['1. Congruence and remainders', '2. Powers and Fermat&rsquo;s little theorem', '3. Tests for divisibility and proofs', '4. Linear congruences', '5. Simultaneous congruences'];
   lessons.forEach((lesson, index) => {
     assert.ok(headings.includes(lesson), `the lesson "${lesson}" is on the page`);
     assert.equal(headings.indexOf(lessonSets[index]), headings.indexOf(lesson) + 1, `"${lessonSets[index]}" follows its lesson`);

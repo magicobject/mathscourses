@@ -127,7 +127,7 @@ const L1 = 'Check your knowledge: divisibility and the division';
 const L2 = 'Check your knowledge: the Euclidean';
 const L3 = 'Check your knowledge: Bezout';
 const L4 = 'Check your knowledge: equations in whole';
-const L5 = 'Check your knowledge: proofs with Euclid';
+const L5 = 'Check your knowledge: coprime numbers and HCFs';
 const FLIP = 'Check your knowledge: flip it';
 const MIXED = 'Check your knowledge: mixed review';
 const EXAM = 'Exam style';
@@ -405,7 +405,7 @@ test('every question has hints and a worked solution, and the page has the plann
     'Check your knowledge: the Euclidean algorithm',
     'Check your knowledge: Bezout&rsquo;s identity',
     'Check your knowledge: equations in whole numbers',
-    'Check your knowledge: proofs with Euclid and Bezout',
+    'Check your knowledge: coprime numbers and HCFs of expressions',
   ];
   for (const heading of lessonSets) assert.ok(QUESTIONS.filter((question) => question.heading === heading).length >= 7, `${heading}: at least 7 questions`);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Check your knowledge: prove it').length, 4);
@@ -416,7 +416,7 @@ test('every question has hints and a worked solution, and the page has the plann
   assert.equal(written.length, 4 + 5, 'written show-that questions: four proofs and five exam parts');
   // each lesson heading is followed, in order, by its worked examples and then its check set
   const headings = [...SOURCE.matchAll(/<h2>([^<]*)<\/h2>/g)].map((found) => found[1]);
-  for (const [lesson, set] of [['1. Divisibility and the division algorithm', lessonSets[0]], ['2. The Euclidean algorithm', lessonSets[1]], ['3. Bezout&rsquo;s identity', lessonSets[2]], ['4. Equations in whole numbers', lessonSets[3]], ['5. Proofs with Euclid and Bezout', lessonSets[4]]]) {
+  for (const [lesson, set] of [['1. Divisibility and the division algorithm', lessonSets[0]], ['2. The Euclidean algorithm', lessonSets[1]], ['3. Bezout&rsquo;s identity', lessonSets[2]], ['4. Equations in whole numbers', lessonSets[3]], ['5. Coprime numbers and HCFs of expressions', lessonSets[4]]]) {
     assert.ok(headings.includes(lesson), `the lesson "${lesson}" is on the page`);
     assert.equal(headings.indexOf(set), headings.indexOf(lesson) + 1, `"${set}" follows its lesson`);
   }

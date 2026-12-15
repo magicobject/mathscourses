@@ -302,7 +302,7 @@ roots('Find the roots of the auxiliary equation for', () => rootsFromSystem(ONE_
 const modeAmplitudeInY = (s, root, amplitudeInX) => { const ratio = (root - s.a) / s.b; assert.ok(reproduces(s, amplitudeInX, amplitudeInX * ratio, (t) => amplitudeInX * exp(root * t), (t) => amplitudeInX * ratio * exp(root * t)), 'the numerical solution stays on the exponential'); return amplitudeInX * ratio; };
 number('find the coefficient of {m:e^(5t)} in', () => modeAmplitudeInY(ONE_THREE_FOUR_TWO, 5, 3), { 5: () => 5 * 3 / 3, 12: () => 5 * 3 - 3 }, L1);
 // lesson 2
-const L2 = 'Check your knowledge: finding the other variable and the constants';
+const L2 = 'Check your knowledge: constants from the starting values';
 const CHAIN = system(0, 1, -2, 3);
 number('Find {m:B}. Type only the number', () => fitBasis((t) => xAt(CHAIN, 1, 3, t), [expOf(1), expOf(2)])[1], { '-1': () => constantsFor([expOf(1), expOf(2)], 1, 0)[1] }, L2);
 number('Find {m:x} when {m:t=1}', () => xAt(CHAIN, 1, 3, 1), { 14.778: () => 2 * exp(2) }, L2);

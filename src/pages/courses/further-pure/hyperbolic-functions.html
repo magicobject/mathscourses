@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Hyperbolic functions</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/exponentials-logs.html">Exponentials and logarithms</a> and <a href="../a-level/functions.html">Functions</a>. You need to be comfortable with {m:e^x} and {m:ln(x)} as inverses of each other, with the laws of indices, and with the ideas of range, even and odd functions. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-sinh-cosh-and-tanh-from-e-to-the-x">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -246,7 +247,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>2. The graphs</h2>
+    <h2>2. Graphs of sinh, cosh and tanh</h2>
     <p>Adding or subtracting {m:e^x} and {m:e^(-x)} gives three shapes with very different behaviour. For large positive {m:x}, {m:e^(-x)} is tiny, so {m:sinh(x)} and {m:cosh(x)} are both close to {m:frac(e^x, 2)}. For large negative {m:x}, it is {m:e^x} that is tiny, and the two functions are close to {m:-frac(e^(-x), 2)} and {m:frac(e^(-x), 2)}.</p>
     <figure class="figure-lg">{fig:hyperbolic-functions-sinh-cosh-graph}<figcaption>The graphs of {m:y=cosh(x)} (solid) and {m:y=sinh(x)} (dashed), with the dotted curve {m:y=frac(e^x, 2)}. For large {m:x} both of them join it. The dots show {m:x=ln 2}, where {m:sinh} is {m:frac(3, 4)} and {m:cosh} is {m:frac(5, 4)}.</figcaption></figure>
     <div class="key">
@@ -302,7 +303,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the graphs</h2>
+    <h2>Check your knowledge: graphs of sinh, cosh and tanh</h2>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">Find the minimum value of {m:3cosh(x)+2}. Type only the number.</p>
       <ol class="ladder"><li>What is the smallest value {m:cosh(x)} can take?</li><li>The minimum of {m:cosh(x)} is 1, at {m:x=0}.</li></ol>
@@ -557,7 +558,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Proving identities from the definitions</h2>
+    <h2>4. Identities and exact values from the definitions</h2>
     <p>When a question says &ldquo;show that&rdquo; or &ldquo;prove&rdquo;, the safe route is to write each hyperbolic function in terms of {m:e^x} and {m:e^(-x)}, expand, and simplify. The one fact that does most of the work is {m:e^x*e^(-x)=1}.</p>
     <div class="key">
       <p><b>Key idea:</b> To prove a hyperbolic identity: write one side (the more complicated one) in terms of {m:e^x} and {m:e^(-x)}, expand brackets, use {m:e^x*e^(-x)=1} and {m:e^(2x)=(e^x)^2}, and simplify until it matches the other side. Two useful forms: {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)} and {m:frac(1, cosh(x))=sech(x)}.</p>
@@ -627,7 +628,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: proving identities from the definitions</h2>
+    <h2>Check your knowledge: identities and exact values from the definitions</h2>
     <div class="q" data-answers="15/17" data-mode="value">
       <p class="qtext">Work out {m:tanh(ln 4)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>Use {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)}.</li><li>{m:e^(2ln 4)=16}.</li></ol>
@@ -703,7 +704,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. Solving equations</h2>
+    <h2>5. Equations in sinh, cosh and tanh</h2>
     <p>An equation in {m:sinh(x)} and {m:cosh(x)} can nearly always be solved by writing it in terms of {m:u=e^x}. The {m:e^(-x)} becomes {m:frac(1, u)}, multiplying through by {m:u} clears the fractions, and what is left is a quadratic in {m:u}. Because {m:e^x} is always positive, only a positive root {m:u} gives a solution, and then {m:x=ln(u)}.</p>
     <div class="key">
       <p><b>Key idea:</b> To solve an equation in {m:sinh}, {m:cosh} or {m:tanh}: replace each by its form in {m:u=e^x}, multiply by {m:u} (or {m:u^2}) to clear the fractions, solve the quadratic, throw away any root with {m:u<=0}, and take {m:x=ln(u)}. For {m:a cosh(x)+b sinh(x)=c} this gives {m:frac(a+b, 2)u^2-c u+frac(a-b, 2)=0}. If the equation also has {m:cosh(2x)} or a square, an identity may turn it into a quadratic in {m:sinh(x)} or {m:cosh(x)} first.</p>
@@ -780,7 +781,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: solving equations</h2>
+    <h2>Check your knowledge: equations in sinh, cosh and tanh</h2>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">{m:sinh(x)=frac(4, 3)}. Write the solution as {m:x=ln(k)}. Find {m:k}. Type it as a number or a fraction.</p>
       <ol class="ladder"><li>Let {m:u=e^x}: {m:u-frac(1, u)=frac(8, 3)}.</li><li>{m:3u^2-8u-3=0}, which factorises as {m:(3u+1)(u-3)=0}.</li></ol>

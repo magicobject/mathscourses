@@ -72,7 +72,7 @@ const HEADINGS = {
   shift: 'Check your knowledge: shifts',
   inverse: 'Check your knowledge: the map {m:w=frac(1, z)}',
   mobius: 'Check your knowledge: maps of the form',
-  loci: 'Check your knowledge: two new loci',
+  loci: 'Check your knowledge: circles and arcs in the z-plane',
   square: 'Check your knowledge: the map {m:w=z^2}',
   prove: 'Check your knowledge: prove it',
   flip: 'Check your knowledge: flip it',

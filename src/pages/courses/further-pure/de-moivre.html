@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>De Moivre's theorem</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="complex-exponential-form.html">Euler&rsquo;s formula</a>, on <a href="induction.html">Proof by induction</a>, and on three A-level topics: <a href="../a-level/binomial-positive.html">Binomial expansion: positive integer powers</a>, <a href="../a-level/trig-compound.html">Compound angle formulae</a> and <a href="../a-level/series-geometric.html">Geometric sequences and series</a>. You need to write a number as {m:r e^(i theta)}, to multiply numbers in that form, to know {m:cos theta=frac(e^(i theta)+e^(-i theta), 2)}, to expand {m:(a+b)^n} with the binomial theorem, to use the sum formulae for a geometric series, and to follow the four parts of an induction proof. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-de-moivre-s-theorem">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -400,7 +401,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Multiple angles</h2>
+    <h2>3. Multiple-angle formulae</h2>
     <p>De Moivre&rsquo;s theorem says that {m:cos n theta+i sin n theta} is the same number as {m:(cos theta+i sin theta)^n}. Expand the right side with the binomial theorem, and you can read off its real part and its imaginary part. The real part is {m:cos n theta} and the imaginary part is {m:sin n theta}, so you have written both in terms of {m:cos theta} and {m:sin theta}.</p>
     <p>To keep the working short, write {m:c=cos theta} and {m:s=sin theta}. Then {m:(cos theta+i sin theta)^n=(c+i s)^n}, and the binomial theorem gives {m:(c+i s)^n=c^n+nCr(n, 1)c^(n-1)(i s)+nCr(n, 2)c^(n-2)(i s)^2+"..."}. The powers of {m:i} go round in a cycle, {m:i, -1, -i, 1}: {m:i^2=-1}, {m:i^3=-i} and {m:i^4=1}. So the terms with an even power of {m:i s} are real, and the terms with an odd power are imaginary.</p>
     <p>Because {m:c^2+s^2=1}, you can then swap {m:s^2} for {m:1-c^2} to leave an expression in {m:c} alone, or {m:c^2} for {m:1-s^2} to leave one in {m:s} alone. Take care: an expression that mixes the two is correct, but the question may ask for one only.</p>
@@ -461,7 +462,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: multiple angles</h2>
+    <h2>Check your knowledge: multiple-angle formulae</h2>
     <div class="q" data-answers="c^5-10c^3s^2+5cs^4" data-mode="exact">
       <p class="qtext">Find the real part of {m:(c+i s)^5}, in terms of {m:c} and {m:s}. Type it like <span class="typed">4sc^3</span>.</p>
       <ol class="ladder"><li>The binomial coefficients for the power 5 are 1, 5, 10, 10, 5, 1.</li><li>The real terms are the ones with an even power of {m:i s}. Use {m:(i s)^2=-s^2} and {m:(i s)^4=s^4}.</li></ol>
@@ -565,7 +566,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Powers of cos and sin</h2>
+    <h2>4. Multiple-angle forms of cos and sin powers</h2>
     <p>The last section wrote {m:cos n theta} using powers of {m:cos theta}. Now go the other way: write a power such as {m:cos^4 theta} using {m:cos 4theta}, {m:cos 2theta} and numbers. You will use this later to integrate a power of cosine or sine, because a sum of {m:cos k theta} terms can be integrated one term at a time.</p>
     <p>Take {m:z=e^(i theta)}, which has modulus 1. De Moivre&rsquo;s theorem gives {m:z^n=cos n theta+i sin n theta}, and the same theorem with {m:-n} gives {m:z^(-n)=cos n theta-i sin n theta}. Add them and subtract them, as in the topic on Euler&rsquo;s formula:</p>
     <p>{m:z^n+frac(1, z^n)=2cos n theta} and {m:z^n-frac(1, z^n)=2i sin n theta}</p>
@@ -634,7 +635,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: powers of cos and sin</h2>
+    <h2>Check your knowledge: multiple-angle forms of cos and sin powers</h2>
     <div class="q" data-answers="-sqrt(2)" data-mode="complex">
       <p class="qtext">{m:z=e^(i frac(pi, 4))}. Find {m:z^3+frac(1, z^3)}. Type it like <span class="typed">sqrt(2)</span>.</p>
       <ol class="ladder"><li>{m:z^3+z^(-3)=2cos 3theta}, with {m:theta=frac(pi, 4)}.</li><li>{m:cos(frac(3pi, 4))} is in the second quarter.</li></ol>
@@ -718,7 +719,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. Sums of series</h2>
+    <h2>5. Sums of cosine and sine series</h2>
     <p>Exam questions can ask you to add up a series of sines or cosines, such as {m:1+cos theta+cos 2theta+cos 3theta+"..."}. De Moivre&rsquo;s theorem turns this into a geometric series. The idea is to add up the <i>complex</i> series, and then take its real part or its imaginary part.</p>
     <p>Take {m:z=e^(i theta)}. Then {m:z^k=e^(i k theta)=cos k theta+i sin k theta}, so</p>
     <p>{m:sum(k=0, n-1)z^k=sum(k=0, n-1)cos k theta+i sum(k=0, n-1)sin k theta}</p>
@@ -776,7 +777,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: sums of series</h2>
+    <h2>Check your knowledge: sums of cosine and sine series</h2>
     <div class="q" data-answers="16/25+12i/25" data-mode="complex">
       <p class="qtext">Find the sum to infinity of {m:1+z+z^2+"..."}, where {m:z=frac(3i, 4)}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
       <ol class="ladder"><li>The sum to infinity is {m:frac(1, 1-z)}, and {m:abs(z)=frac(3, 4)<1}.</li><li>Multiply the numerator and the denominator of {m:frac(4, 4-3i)} by the conjugate of the denominator.</li></ol>

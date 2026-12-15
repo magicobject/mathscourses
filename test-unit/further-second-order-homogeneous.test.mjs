@@ -844,7 +844,7 @@ test('the page has the sections and the minimum counts a Further Pure topic need
   const flipChecks = SOURCE.split('<h2>Check your knowledge: flip it</h2>')[1].split('</section>')[0];
   assert.ok((flipChecks.match(/<div class="q"/g) ?? []).length >= 7, 'a flip-it check set of seven or more');
   // each lesson's check set has typed and multiple-choice questions, at least nine each
-  const sets = [...SOURCE.matchAll(/<h2>Check your knowledge: ((?:the auxiliary|a repeated|complex|finding|the shape)[^<]*)<\/h2>([\s\S]*?)<\/section>/g)];
+  const sets = [...SOURCE.matchAll(/<h2>Check your knowledge: ((?:the auxiliary|a repeated|complex|A and B|the shape)[^<]*)<\/h2>([\s\S]*?)<\/section>/g)];
   assert.equal(sets.length, 5, 'a check set after each of the five lessons');
   for (const [, title, body] of sets) {
     assert.ok((body.match(/<div class="q"/g) ?? []).length >= 9, `${title}: a check set of nine or more`);

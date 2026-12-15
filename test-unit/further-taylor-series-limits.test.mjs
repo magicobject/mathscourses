@@ -64,7 +64,7 @@ const HEADINGS = {
   estimating: 'Check your knowledge: estimating',
   limitsWithSeries: 'Check your knowledge: finding limits',
   lHopital: 'Check your knowledge: l&rsquo;H&ocirc;pital&rsquo;s rule',
-  powers: 'Check your knowledge: powers',
+  powers: 'Check your knowledge: limits with powers',
   proveIt: 'Check your knowledge: prove it',
   flipIt: 'Check your knowledge: flip it',
   spot: 'Spot the mistake',
