@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Improper integrals and mean value</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/integration-parts.html">Integration by parts</a> and <a href="../a-level/integration-standard.html">Integrating standard functions</a>. You need to integrate powers, {m:e^(kx)} and {m:frac(1, x)}, to integrate by parts, and to put limits into a definite integral. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-integrating-to-infinity">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -239,7 +240,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>2. Limits you can rely on</h2>
+    <h2>2. Limits of powers, exponentials and logarithms</h2>
     <p>Every improper integral ends in a limit, so it helps to know the limits that come up again and again. They all have the same shape: two things pull in opposite directions, and one of them wins.</p>
     <p>{m:lim(t -> infinity) t e^(-t)=0}, {m:lim(t -> infinity) frac(ln t, t)=0}, {m:lim(x -> "0+") x ln x=0}</p>
     <p>In the third, {m:x -> "0+"} means that {m:x} comes down to 0 from above, through positive numbers.</p>
@@ -314,7 +315,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: limits you can rely on</h2>
+    <h2>Check your knowledge: limits of powers, exponentials and logarithms</h2>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">Find {m:lim(t -> infinity)(7-4e^(-t))}. Type only the number.</p>
       <ol class="ladder"><li>What does {m:e^(-t)} tend to as {m:t} grows?</li><li>Put that into {m:7-4e^(-t)}.</li></ol>
@@ -384,7 +385,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. When the function blows up</h2>
+    <h2>3. Integrals where the function becomes infinite</h2>
     <p>The other way an integral can be improper is that the function is not defined at one of the limits, or somewhere between them. A curve such as {m:y=frac(1, sqrt(x))} climbs without limit as {m:x} comes down to 0, so {m:int(0, 1) frac(1, sqrt(x)) dx} has a problem at the lower limit. The cure is the same as before: stop short of the trouble spot, then close the gap.</p>
     <p>{m:int(0, 1) frac(1, sqrt(x)) dx=lim(s -> "0+") int(s, 1) x^(-1/2) dx=lim(s -> "0+")[2 sqrt(x)]_s^1=lim(s -> "0+")(2-2 sqrt(s))=2}</p>
     <p>The region is infinitely tall near {m:x=0}, but it is also infinitely thin, and the area is finite: exactly 2.</p>
@@ -451,7 +452,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: when the function blows up</h2>
+    <h2>Check your knowledge: integrals where the function becomes infinite</h2>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Find {m:int(0, 1) x^(-3/4) dx}. Type only the number.</p>
       <ol class="ladder"><li>Add 1 to the power: {m:-frac(3, 4)+1=frac(1, 4)}.</li><li>Divide by {m:frac(1, 4)}, which is the same as multiplying by 4.</li></ol>
@@ -524,7 +525,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Parts, and deciding whether it converges</h2>
+    <h2>4. Improper integrals by parts</h2>
     <p>Many improper integrals need integration by parts, and then a limit from lesson 2. The pattern is always the same: integrate up to {m:t} (or from {m:s}), simplify, and then say what each piece tends to.</p>
     <div class="key">
       <p><b>Key idea:</b> to find an improper integral, (1) replace the troublesome limit by a letter, (2) find the ordinary integral, by parts if you need to, (3) say what each piece tends to, using the limits in lesson 2, and (4) write the value, or say that it diverges. Do not write {m:t e^(-t)=0}: write that it <i>tends to</i> 0.</p>
@@ -598,7 +599,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: parts, and deciding whether it converges</h2>
+    <h2>Check your knowledge: improper integrals by parts</h2>
     <div class="q" data-answers="1/16" data-mode="value">
       <p class="qtext">Find {m:int(0, infinity) x e^(-4x) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=e^(-4x)}, so {m:v=-frac(1, 4) e^(-4x)}.</li><li>The second integral is {m:frac(1, 4) int() e^(-4x) dx=-frac(1, 16) e^(-4x)}.</li></ol>

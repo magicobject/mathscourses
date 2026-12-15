@@ -646,7 +646,7 @@ test('the page states its scope: no standard functions, no parametric or implici
   has('<p><b>Key idea:</b> the area between two curves. <b>[Learn]</b></p>');
   expect(SOURCE).not.toMatch(/\[Given\]/);
   // each numbered lesson names its idea in its heading
-  expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. Area as the limit of a sum', '2. The area between two curves', '3. When the curves cross', '4. Regions with more than one boundary', '5. Integrating with respect to y']);
+  expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. Area as the limit of a sum', '2. The area between two curves', '3. When the curves cross', '4. Regions bounded by three curves or lines', '5. Integrating with respect to y']);
   // calculator: <main> and nowhere else
   expect((SOURCE.match(/data-calc=/g) ?? []).length).toBe(1);
   expect(SOURCE).toMatch(/^<main[^>]*data-calc="scientific"/);

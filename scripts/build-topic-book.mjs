@@ -44,6 +44,7 @@ import { loadShell, renderShell } from './page-shell.mjs';
  * @property {Record<string, { topics: { id: string, title: string }[], isLive: (id: string) => boolean, hrefBase: string, label: string }>} externalBooks
  * @property {Record<string, () => string>} [extraTokens] `{name}` tokens this book's pages may use, e.g. { 'data-table': () => html }
  * @property {{ externalBookNames?: Record<string, string> }} [pageFacts] opt in to {page-facts} on this book's topic pages (scripts/page-facts.mjs); externalBookNames: how a cross-book prerequisite names its book, by prefix
+ * @property {boolean} [requireRoadmap] every topic page must have {roadmap} ("The plan for this page"; docs/course-lessons.md)
  * @property {(part: number) => string} [partListLabel] the accessible name of a part's topic list on the hub (default "Part N topics")
  */
 
@@ -159,6 +160,7 @@ export async function buildTopicBook(config) {
     html = addHeadingIds(html);
     if (html.includes('{page-facts}') && !config.pageFacts) throw new Error(`${page.slug}: {page-facts} is not switched on for this book`);
     if (config.pageFacts) html = expandPageFacts(html, { slug: page.slug, topic, graph, externalBookNames: config.pageFacts.externalBookNames });
+    if (config.requireRoadmap && topic && !html.includes('{roadmap}')) throw new Error(`${label} ${topic.id}: a topic page needs {roadmap} after its breadcrumb`);
     html = renderRoadmap(html, page.slug, topic?.facts?.lessonAims);
     html = expandInline(html, { glossaryById, usage: topic ? usage : undefined, page: topic?.id ?? page.slug });
     const leftover = html.match(leftoverPattern);

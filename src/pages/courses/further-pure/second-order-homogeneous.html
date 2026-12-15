@@ -14,9 +14,10 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Second-order equations: the auxiliary equation</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topics <a href="integrating-factor.html">First-order linear equations</a> and <a href="complex-exponential-form.html">Euler&rsquo;s formula</a>, and on A-level <a href="../a-level/quadratics.html">Quadratics</a>. You need to know what a general solution and an initial condition are, how to solve a quadratic (by factorising or with the formula, including when the roots are complex), and how to write {m:e^(i theta)} as {m:cos theta+i sin theta}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-auxiliary-equation-two-real-roots">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-auxiliary-equation-with-two-real-r">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Further Maths specifications generally include second-order equations with constant coefficients, solved through the auxiliary equation, with real, repeated and complex roots, and with the constants found from starting values. Boards differ over how much of the reasoning for the complex case you must show, so check your own specification for what is given and what you must learn.</p>
     <p><b>Names.</b> This page writes the equation as {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}, with {m:a}, {m:b} and {m:c} real numbers and {m:a!=0}. The quadratic {m:a m^2+b m+c=0} is the <b>auxiliary equation</b>. Its roots are {m:m_1} and {m:m_2}. When they are complex they are written {m:p plusminus q i}, with {m:q>0}. The equation with zero on the right is also called <b>homogeneous</b>.</p>
     <p><b>Calculator or by hand?</b> The algebra is done by hand, and most answers are exact. Use a calculator only for decimal answers, and keep the exact form until the last line.</p></div>
@@ -94,7 +95,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>1. The auxiliary equation: two real roots</h2>
+    <h2>1. The auxiliary equation with two real roots</h2>
     <p>Look for a solution of {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0} that is an exponential, {m:y=e^(m x)}. Differentiating gives {m:frac(dy, dx)=m e^(m x)} and {m:frac(d^2y, dx^2)=m^2 e^(m x)}. Put them in:</p>
     <p>{md:a m^2 e^(m x)+b m e^(m x)+c e^(m x)=(a m^2+b m+c)e^(m x)=0}</p>
     <p>An exponential is never zero, so the bracket must be zero. That is the <b>auxiliary equation</b>. Every root {m:m} of it gives a solution {m:e^(m x)}.</p>
@@ -171,7 +172,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the auxiliary equation and real roots</h2>
+    <h2>Check your knowledge: the auxiliary equation with two real roots</h2>
     <div class="q" data-answers="-7" data-mode="value">
       <p class="qtext">The auxiliary equation of {m:frac(d^2y, dx^2)-7 frac(dy, dx)+12y=0} is {m:m^2+k m+12=0}. Find {m:k}. Type only the number.</p>
       <ol class="ladder"><li>The coefficients of the equation become the coefficients of the quadratic.</li><li>The coefficient of {m:frac(dy, dx)} is {m:-7}.</li></ol>
@@ -580,7 +581,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Finding A and B from starting values</h2>
+    <h2>4. A and B from starting values</h2>
     <p>The general solution has two constants, so it takes two facts to fix them. The usual pair are the <b>initial conditions</b>: the value of {m:y} and the value of {m:frac(dy, dx)} at {m:x=0}. You differentiate the general solution once, put {m:x=0} into both it and its derivative, and solve the two equations for {m:A} and {m:B}. At {m:x=0}, {m:e^0=1}, {m:cos 0=1} and {m:sin 0=0}, so the equations are short.</p>
     <div class="key">
       <p><b>Key idea:</b> put {m:x=0} into {m:y} and into {m:frac(dy, dx)}. For two different real roots, {m:y(0)=A+B} and {m:y'(0)=m_1 A+m_2 B}. For a repeated root, {m:y(0)=A} and {m:y'(0)=B+m A}. For complex roots, {m:y(0)=A} and {m:y'(0)=p A+q B}. Solve for {m:A} and {m:B}, then write the <b>particular solution</b> with the numbers in.</p>
@@ -657,7 +658,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: finding A and B from starting values</h2>
+    <h2>Check your knowledge: A and B from starting values</h2>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">{m:y=A e^x+B e^(4x)}, with {m:y=3} and {m:frac(dy, dx)=9} when {m:x=0}. Find {m:B}. Type only the number.</p>
       <ol class="ladder"><li>Write the two equations: {m:A+B=3} and {m:y'(0)=A+4B}.</li><li>Subtract the first from the second.</li></ol>
@@ -753,6 +754,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. The shape of the solutions</h2>
+    <p class="aim">Read from the roots whether a solution oscillates, grows or dies away, and how often it crosses the x-axis.</p>
     <p>The roots tell you what the graph does before you find {m:A} and {m:B}. The first question is whether it wiggles. Complex roots give a cosine and a sine, so the graph oscillates. Real roots give exponentials, which never oscillate.</p>
     <div class="key">
       <p><b>Key idea:</b> <b>Two different real roots.</b> The graph does not oscillate and crosses the {m:x}-axis at most once. For large {m:x} the term with the larger root dominates. <b>A repeated root {m:m}.</b> The graph crosses the axis at most once, where {m:A+B x=0}. If {m:m<0}, the solution tends to 0 as {m:x} grows, because {m:e^(m x)} shrinks faster than {m:x} grows. <b>Complex roots {m:p plusminus q i}.</b> The graph oscillates with period {m:frac(2 pi, q)}, crossing the axis every {m:frac(pi, q)}. Its height is held between the curves {m:plusminus C e^(p x)}: shrinking if {m:p<0}, constant if {m:p=0}, growing if {m:p>0}.</p>

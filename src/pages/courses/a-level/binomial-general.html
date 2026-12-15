@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Binomial expansion (fractional and negative powers)</span></nav>
+    {roadmap}
     {prereqs}
     {words}
     <div class="key"><p>This page builds on <a href="binomial-positive.html">Binomial expansion (positive whole-number powers)</a> and on <a href="algebraic-fractions.html">Algebraic fractions and partial fractions</a>. It also uses negative and fractional indices from <a href="indices-surds.html">Indices and surds</a>. The warm-up shows you where to look if you have forgotten any of it. <b>[Given]</b> The series for {m:(1+x)^n} is on the formula sheet of AQA and OCR, so you must know how to use it: check your own board&rsquo;s sheet to see exactly what it gives. On the OCR A and MEI sheets, {m:abs(x) < 1} is printed next to the series. The bars mean the size of x, ignoring its sign, so {m:abs(x) < 1} means x is between {m:-1} and 1. Lesson 2 explains this. <b>[Learn]</b> You must remember how the range changes to {m:abs(frac(bx, a)) < 1} for {m:(a+bx)^n}, and the step of taking {m:a^n} out of the bracket.</p></div>
@@ -24,7 +25,7 @@
   <div class="wrap narrow">
     <h2>Warm-up: what do you remember from earlier?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
-    <p><a href="#s-1-the-rule-for-1-x-to-the-power-n">Skip to the lesson</a></p>
+    <p><a href="#s-1-expanding-1-x-to-any-power">Skip to the lesson</a></p>
     <div class="q" data-answers="1/9" data-mode="value">
       <p class="qtext">Work out {m:3^(-2)}. Type it like 3/5.</p>
       <ol class="ladder"><li>A negative index means one over the positive index. The topic <a href="indices-surds.html">Indices and surds</a> has more on this.</li><li>First work out {m:3^2}, then take one over it.</li></ol>
@@ -86,7 +87,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>1. The rule for (1 + x) to the power n</h2>
+    <h2>1. Expanding (1 + x) to any power</h2>
     <p>In Year 1 you expanded {m:(1+x)^5}. The expansion had 6 terms and then stopped. Try the same rule on {m:(1+x)^(-1)}, which is {m:frac(1, 1+x)}, or on {m:(1+x)^(1/2)}, which is {m:sqrt(1+x)}. The pattern still works, but now it never stops. The expansion has infinitely many terms. This is called the {term:binomial-expansion-rational|binomial expansion for any rational power}. (A rational number is a number that can be written as a fraction of whole numbers.)</p>
     <p>First, write the Year 1 rule in a form that works for any n. In Year 1 the coefficient of {m:x^2} in {m:(1+x)^5} was {m:nCr(5, 2)=frac(5!, 2! 3!)}. Write {m:5! =5*4*3!} and cancel the {m:3!}: it is {m:frac(5*4, 2!)}. In the same way the coefficient of {m:x^3} is {m:frac(5*4*3, 3!)}. Written like this, the rule is {m:frac(n(n-1), 2!)}, then {m:frac(n(n-1)(n-2), 3!)}, and so on. It no longer needs {m:n!}, so you can put in any number n. A factorial such as {m:(-1)!} has no meaning, so the Year 1 form cannot be used here.</p>
     <div class="key">
@@ -160,7 +161,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the rule for (1 + x) to the power n</h2>
+    <h2>Check your knowledge: expanding (1 + x) to any power</h2>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">Find the coefficient of {m:x^2} in the expansion of {m:(1+x)^(-3)}.</p>
       <ol class="ladder"><li>Use {m:frac(n(n-1), 2!)} with {m:n=-3}.</li><li>Work out the numerator first. Two negative numbers multiplied give a positive number.</li></ol>
@@ -441,7 +442,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. When the bracket does not start with 1</h2>
+    <h2>4. Brackets that do not start with 1</h2>
     <p>The rule needs the bracket to start with 1. A bracket such as {m:(4+x)^(1/2)} or {m:frac(1, 3-2x)} does not. Take the first number out of the bracket, so that what is left starts with 1. In Year 1 you expanded {m:(a+bx)^n} directly, with a power of a in every term. The rule for a negative or fractional power needs the bracket to start with 1, so here you take {m:a^n} out first.</p>
     <p>Take {m:(4+x)^(1/2)}. Start with {m:4+x}. Factorise it: {m:4+x=4(1+frac(x, 4))}, because {m:4*frac(x, 4)=x}. Now put the power on: {m:(4+x)^(1/2)=(4(1+frac(x, 4)))^(1/2)}. A power on a product goes on each factor, as in {m:(2x)^3=2^3 x^3}. So {m:(4+x)^(1/2)=4^(1/2)(1+frac(x, 4))^(1/2)}. The number outside is {m:4^(1/2)=2}, not 4.</p>
     <div class="key">
@@ -525,7 +526,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: when the bracket does not start with 1</h2>
+    <h2>Check your knowledge: brackets that do not start with 1</h2>
     <div class="q" data-answers="4/3" data-mode="value">
       <p class="qtext">The expansion of {m:(4+3x)^(1/2)} is valid for {m:abs(x) < k}. Find k. Type it like 3/5.</p>
       <ol class="ladder"><li>Take 4 out of the bracket. The term in the bracket is then {m:frac(3x, 4)}.</li><li>The condition is {m:abs(frac(3x, 4)) < 1}.</li></ol>
@@ -580,7 +581,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. One term, or an unknown number</h2>
+    <h2>5. One coefficient, or an unknown constant</h2>
     <p>Often a question asks for one coefficient only, such as the coefficient of {m:x^4}. You do not need to write out every term before it. You also meet questions where a letter such as k is unknown, and a given coefficient lets you find it.</p>
     <div class="key">
       <p><b>Key idea:</b> one term of the expansion, for a negative or fractional n.</p>
@@ -659,7 +660,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: one term, or an unknown number</h2>
+    <h2>Check your knowledge: one coefficient, or an unknown constant</h2>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">Find the coefficient of {m:x^4} in the expansion of {m:(1+x)^(-2)}.</p>
       <ol class="ladder"><li>There are four factors in the numerator: n, {m:n-1}, {m:n-2} and {m:n-3}.</li><li>Divide by {m:4!}.</li></ol>
@@ -847,7 +848,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>7. Fractions and products</h2>
+    <h2>7. Expanding partial fractions and products</h2>
     <p>A fraction such as {m:frac(x+4, (1+x)(1-2x))} has two brackets in its {term:denominator|denominator}. You cannot expand it in one step. First split it into {term:partial-fractions|partial fractions}, as in <a href="algebraic-fractions.html">Algebraic fractions and partial fractions</a>. Each piece is a single bracket to a negative power. Expand each piece with the rules of lessons 3 and 4, then add.</p>
     <div class="key">
       <p><b>Key idea:</b> expanding a fraction, and the range that goes with it.</p>
@@ -920,7 +921,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: fractions and products</h2>
+    <h2>Check your knowledge: expanding partial fractions and products</h2>
     <div class="q" data-answers="3/4" data-mode="value">
       <p class="qtext">Given that {m:frac(3, (1-x)(2+x))=frac(1, 1-x)+frac(1, 2+x)}, find the coefficient of x in the expansion of {m:frac(3, (1-x)(2+x))}. Type it like 3/5.</p>
       <ol class="ladder"><li>Find the coefficient of x in each piece, then add. For {m:frac(1, 2+x)}, take 2 out of the bracket first.</li><li>{m:frac(1, 2+x)=frac(1, 2)(1+frac(x, 2))^(-1)}.</li></ol>

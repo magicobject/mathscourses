@@ -264,3 +264,36 @@ for (const id of gcseTopics) {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+// A-level Pure and Further Pure rollout (owner, 14 Dec 2026): every topic page (data-book-page="topic") opens with "The plan
+// for this page"; the builds (scripts/build-alevel.mjs, requireRoadmap in scripts/build-further.mjs) refuse one without
+// {roadmap}. The same checks as KS3, one page load per topic at 320px.
+for (const book of ['a-level', 'further-pure']) {
+  const folder = join(__dirname, '..', 'src/pages/courses', book);
+  const topics = readdirSync(folder)
+    .filter((file) => file.endsWith('.html') && readFileSync(join(folder, file), 'utf8').includes('data-book-page="topic"'))
+    .map((file) => file.replace(/\.html$/, ''));
+  test(`${book}: there are topic pages to check`, () => {
+    expect(topics.length).toBeGreaterThan(40);
+  });
+  for (const id of topics) {
+    test(`${book} ${id}: "The plan for this page" links every numbered section, replaces On this page, and passes axe at 320px`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(`/courses/${book}/${id}.html`);
+      await expect(page.locator('.roadmap h2')).toHaveText('The plan for this page');
+      const numbered = await page.locator('main section h2').evaluateAll((hs) =>
+        hs.filter((h) => /^\d+\.\s/.test(h.textContent!.trim())).map((h) => `#${h.id}`));
+      const links = await page.locator('.roadmap ol a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      expect(links.length).toBeGreaterThanOrEqual(2);
+      expect(links).toEqual(numbered);
+      await expect(page.locator('details.toc')).toHaveCount(0);
+      const also = await page.locator('.roadmap-also a').evaluateAll((as) => as.map((a) => a.textContent));
+      expect(also.some((t) => /^(Check your knowledge|Warm-up)/.test(t!))).toBe(false);
+      const results = await new AxeBuilder({ page }).include('.roadmap').analyze();
+      expect(results.violations).toEqual([]);
+      const overflow = await page.locator('.roadmap').evaluate((n) => n.scrollWidth - n.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    });
+  }
+}
