@@ -126,6 +126,8 @@ function renderBookContent(page, raw) {
   const inAttribute = html.match(/[\w-]+="[^"]*\{md?:[^"]*"/);
   if (inAttribute) throw new Error(`${page.slug}: maths shorthand inside an attribute (use plain text and entities there): ${inAttribute[0].slice(0, 80)}`);
   html = expandFigures(html, page.slug);
+  // The roadmap ("The plan for this page"): every topic page must have one (docs/course-lessons.md, owner 14 Dec 2026).
+  if (topic && !html.includes('{roadmap}')) throw new Error(`a-level ${topic.id}: a topic page needs {roadmap} after its breadcrumb`);
   html = renderRoadmap(addHeadingIds(html), page.slug);
   if (topic) html = autoLinkQuestionTerms(html, autoPatterns);
   html = expandInline(html, { glossaryById, usage: topic ? usage : undefined, page: topic?.id ?? page.slug });

@@ -1138,7 +1138,7 @@ test('the page keeps to its scope: arithmetic sequences and series, sigma notati
 
 test('the page has six numbered lessons in order, each with a Key idea, worked examples and a faded example', () => {
   const lessons = SOURCE.split('<section').filter((sec) => /<h2>\d+\./.test(sec));
-  expect(lessons.map((sec) => /<h2>([^<]*)<\/h2>/.exec(sec)![1])).toEqual(['1. Arithmetic sequences and the nth term', '2. Using the nth term: positions, number of terms and unknowns', '3. The sum of an arithmetic series', '4. Sigma notation and the sum of the whole numbers from 1 to n', '5. Using sums to find unknowns', '6. Modelling with arithmetic sequences']);
+  expect(lessons.map((sec) => /<h2>([^<]*)<\/h2>/.exec(sec)![1])).toEqual(['1. Arithmetic sequences and the nth term', '2. Which term, and how many terms?', '3. The sum of an arithmetic series', '4. Sigma notation and summing 1 to n', '5. Using sums to find unknowns', '6. Modelling with arithmetic sequences']);
   for (const sec of lessons) {
     const name = /<h2>([^<]*)<\/h2>/.exec(sec)?.[1];
     expect(sec, `${name}: a Key idea box`).toContain('class="key"');
