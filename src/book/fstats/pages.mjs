@@ -1,7 +1,7 @@
 // The non-topic pages of the Further Statistics course (at /courses/further-statistics/). Topic pages come from the
 // graph in topics.mjs, not from this list. Design: docs/further-statistics-plan.md, sections 3 and 4.
-// Not linked from any other page yet, and not in the sitemap: the links and the sitemap entry are added last (plan
-// section 9, batch 12). Like the other books, the pages are indexable; the teacher answer keys are noindex.
+// Linked from the home page, the Courses page and the A-level Statistics home page, and in the sitemap (plan section 10,
+// batch 12). Like the other books, the pages are indexable; the teacher answer keys are noindex.
 
 const TITLE_TAIL = 'Further Statistics Course | Maths Courses';
 
@@ -28,6 +28,13 @@ export const FSTATS_PAGES = [
     book: 'hub',
     title: `Statistical tables for this course | ${TITLE_TAIL}`,
     description: 'The critical values the Further Statistics course uses: normal percentage points, chi-squared, t, F, product moment and Spearman correlation, and the Wilcoxon tests.',
+  },
+  {
+    slug: 'courses/further-statistics/boards',
+    searchWords: 'exam boards which topics does my board need AQA Edexcel OCR MEI specification coverage checklist',
+    book: 'hub',
+    title: `Which topics does my board need? | ${TITLE_TAIL}`,
+    description: 'For each exam board, the Further Statistics topics it needs, in teaching order, with a link to each topic.',
   },
 ];
 

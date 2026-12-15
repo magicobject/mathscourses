@@ -1,6 +1,6 @@
 // The Further Statistics book (/courses/further-statistics/). Like the Statistics and Mechanics books it is kept out of
-// pages.ts. It is NOT linked from any other page and not in the sitemap until the links stage (docs/further-statistics-plan.md,
-// section 9, batch 12), and test-unit/fstats.test.mjs checks that.
+// pages.ts. It is linked from the home page, the Courses page and the A-level Statistics home page, and is in the sitemap
+// (docs/further-statistics-plan.md, section 10, batch 12); test-unit/fstats.test.mjs and test/fstats-book.spec.ts check that.
 //
 // Live topic pages are DERIVED, never listed by hand: a topic is live when src/pages/courses/further-statistics/<id>.html
 // exists (the same rule scripts/build-fstats.mjs uses), so a topic's PR needs no edit here. The expected title and
@@ -17,6 +17,7 @@ export const FSTATS_HUB_PAGES: BookPage[] = [
   { path: FSTATS_BOOK_PATH, titleContains: 'Further Statistics, topic by topic', heading: /^Further Statistics, topic by topic$/ },
   { path: `${FSTATS_BOOK_PATH}glossary.html`, titleContains: 'Further Statistics Glossary', heading: /^The language of further statistics$/ },
   { path: `${FSTATS_BOOK_PATH}tables.html`, titleContains: 'Statistical tables for this course', heading: /^Statistical tables for this course$/ },
+  { path: `${FSTATS_BOOK_PATH}boards.html`, titleContains: 'Which topics does my board need\\?', heading: /^Which topics does my board need\?$/ },
 ];
 
 const escapeForRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[-\\u2013]');

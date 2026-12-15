@@ -420,11 +420,11 @@ test('the letters keep one meaning each, are introduced in the letters paragraph
 
 test('the board line, the board tags, the roadmap and the sections follow the sheet and the syllabus', () => {
   const topic = TOPICS.find((candidate) => candidate.id === 'paired-pooled-t');
-  assert.deepEqual(topic.boards, ['edexcel-fs2']);
-  assert.match(TOPIC_EXTRAS.facts.examBoards, /^Edexcel Further Statistics 2 only \(sections 7\.2 and 7\.3/);
-  assert.doesNotMatch(TOPIC_EXTRAS.facts.examBoards, /AQA|OCR|MEI/);
+  assert.deepEqual(topic.boards, ['edexcel-fs2', 'mei-major']);
+  assert.equal(TOPIC_EXTRAS.facts.examBoards, 'Edexcel Further Statistics 2 (7.2, 7.3). OCR MEI lists the paired confidence interval only (lessons 1 and 4).');
+  assert.doesNotMatch(TOPIC_EXTRAS.facts.examBoards, /AQA|OCR A\b/);
   const syllabus = readFileSync(join(root, 'docs', 'further-statistics-syllabus.md'), 'utf8');
-  assert.match(syllabus, /`paired-pooled-t`[^\n]*\| edexcel-fs2 \| Edexcel FS2 7\.2, 7\.3 \(MEI has paired intervals only, I11\) \|/, 'the syllabus: Edexcel FS2, and MEI paired intervals only');
+  assert.match(syllabus, /`paired-pooled-t`[^\n]*\| edexcel-fs2, mei-major \| Edexcel FS2 7\.2, 7\.3; OCR MEI lists the paired confidence interval only \(lessons 1 and 4\) \(I11\) \|/, 'the syllabus: Edexcel FS2, and MEI paired intervals only');
   assert.match(syllabus, /no pooled t/, 'MEI has no pooled t');
   // the who-needs line says what the syllabus says, and the two pooled lessons carry the Edexcel tag and the skip line
   assert.match(page, /OCR MEI \(the major\) lists the paired confidence interval only: MEI students need the differences in lesson 1 and the paired interval in lesson 4, and can skip the pooled lessons\. AQA and OCR A do not list this page/);
