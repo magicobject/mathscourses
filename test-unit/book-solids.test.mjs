@@ -313,7 +313,7 @@ test('every figure has a title and a description, and its ids are unique', () =>
 test('the Higher sections carry the Higher chip in their headings, and the Foundation ones do not', () => {
   const headings = [...html.matchAll(/<h2>([\s\S]*?)<\/h2>/g)].map((m) => m[1]);
   const higher = headings.filter((h) => h.includes('chip-higher')).map(plain);
-  assert.deepEqual(higher, ['6. Composite solids built from simpler ones Higher', 'Check your knowledge: composite solids built from simpler ones Higher', '7. The volume of a frustum Higher', 'Check your knowledge: the volume of a frustum Higher', '8. Radius or height from volume or area Higher', 'Check your knowledge: radius or height from volume or area Higher', 'Flip it: run it backwards Higher']);
+  assert.deepEqual(higher, ['6. Composite solids Higher', 'Check your knowledge: composite solids Higher', '7. Volume and surface of a frustum Higher', 'Check your knowledge: volume and surface of a frustum Higher', '8. Radius or height from volume or area Higher', 'Check your knowledge: radius or height from volume or area Higher', 'Flip it: run it backwards Higher']);
   assert.match(html, /<h3>Worked example: the height of a pyramid <span class="chip chip-higher">Higher<\/span><\/h3>/);
   for (const foundation of ['1. Faces, edges and vertices', '2. Nets and surface area', '3. The volume of a pyramid', '4. Volume and surface area of a cone', '5. Spheres and hemispheres']) assert.ok(headings.some((h) => h === foundation), foundation);
 });

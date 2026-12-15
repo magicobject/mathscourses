@@ -141,7 +141,7 @@ export const LESSONS = {
     },
     {
       title: 'Other kinds of sequence',
-      sections: ['s-5-multiplying-and-fibonacci-type-sequenc', 's-check-your-knowledge-multiplying-and-fib', 's-6-quadratic-sequences-higher', 's-check-your-knowledge-quadratic-sequences'],
+      sections: ['s-5-multiply-each-time-and-fibonacci-type-', 's-check-your-knowledge-multiply-each-time-', 's-6-quadratic-sequences-higher', 's-check-your-knowledge-quadratic-sequences'],
       questions: '27-34',
       can: [4],
       hook: `Fold a piece of paper in half, then again, and again. How many layers are there after 1, 2, 3 and 4 folds? Is the pattern adding the same amount each time? (The layers are 2, 4, 8, 16: they double each time.)`,
@@ -170,7 +170,7 @@ export const LESSONS = {
     },
     {
       title: 'Decimals, and multiplying and dividing by 10, 100 and 1,000',
-      sections: ['s-2-decimals-columns-to-the-right-of-the-p', 's-check-your-knowledge-decimals', 's-3-multiplying-and-dividing-by-10-100-100', 's-check-your-knowledge-powers-of-ten'],
+      sections: ['s-2-decimal-columns-after-the-point', 's-check-your-knowledge-decimal-columns-aft', 's-3-multiplying-and-dividing-by-10-100-100', 's-check-your-knowledge-powers-of-ten'],
       questions: '10-18',
       can: [3, 4],
       hook: `Which is bigger, 0.9 or 0.85? Take a vote, then settle it by writing both with the same number of decimal places, 0.90 and 0.85, and comparing the tenths column: 9 beats 8, so 0.9 is bigger. Ask why a longer decimal does not mean a bigger one.`,
@@ -178,7 +178,7 @@ export const LESSONS = {
     },
     {
       title: 'Rounding',
-      sections: ['s-4-rounding-to-places-and-significant-fig', 's-check-your-knowledge-rounding-to-places-'],
+      sections: ['s-4-rounding-to-a-column-or-significant-fi', 's-check-your-knowledge-rounding-to-a-colum'],
       questions: '19-24',
       can: [5],
       hook: `A report says that 24,000 people came to a festival, rounded to the nearest thousand. Could 23,600 have been there? Could 24,500? Ask students to explain each answer by looking at the digit to the right of the thousands. (23,600 rounds to 24,000, so it could. 24,500 rounds up to 25,000, so it could not.)`,
@@ -256,7 +256,7 @@ export const LESSONS = {
     },
     {
       title: 'Multiplying and dividing',
-      sections: ['s-4-multiplying-and-dividing', 's-check-your-knowledge-multiply-and-divide'],
+      sections: ['s-4-multiplying-and-dividing-negatives', 's-check-your-knowledge-multiplying-and-div'],
       questions: '20-25',
       can: [3],
       hook: `Continue a pattern. Write minus 3 times 2 is minus 6, minus 3 times 1 is minus 3, minus 3 times 0 is 0. Ask what comes next for minus 3 times minus 1 and minus 3 times minus 2. The answers keep going up by 3: they are 3 and 6.`,
@@ -377,7 +377,7 @@ export const LESSONS = {
     },
     {
       title: 'Square roots, and roots that are not whole numbers',
-      sections: ['s-2-square-roots', 's-check-your-knowledge-roots', 's-3-estimating-roots-that-are-not-whole-nu', 's-check-your-knowledge-estimating-roots-th'],
+      sections: ['s-2-square-roots', 's-check-your-knowledge-roots', 's-3-roots-that-are-not-whole-numbers', 's-check-your-knowledge-roots-that-are-not-'],
       questions: '10-18',
       can: [2, 3],
       hook: `A square garden has an area of 500 square metres. How long is each side? Is it more or less than 22 metres? Students can use 22 squared (484) to see that the side is just over 22 metres. A calculator gives 22.36 to 2 decimal places.`,
@@ -443,7 +443,7 @@ export const LESSONS = {
     },
     {
       title: 'Increase and decrease with a multiplier',
-      sections: ['s-4-increase-and-decrease-with-a-multiplie', 's-check-your-knowledge-increase-decrease-v'],
+      sections: ['s-4-increase-and-decrease-with-a-multiplie', 's-check-your-knowledge-increase-and-decrea'],
       questions: '25-32',
       can: [4],
       hook: `A season ticket costs 220 pounds and the price goes up by 23 percent. Students might work out 23 percent (50.60 pounds) and add it. Ask whether one multiplication can do the whole job: 220 times 1.23 is 270.60 pounds.`,
@@ -526,7 +526,7 @@ export const LESSONS = {
     },
     {
       title: 'Powers of ten in units, and taking numbers apart',
-      sections: ['s-8-metric-prefixes-as-powers-of-ten', 's-check-your-knowledge-metric-prefixes-as-', 's-flip-it-put-powers-together-take-them-ap', 's-check-your-knowledge-flip-it', 's-spot-the-mistake'],
+      sections: ['s-8-changing-units-with-metric-prefixes', 's-check-your-knowledge-changing-units-with', 's-flip-it-put-powers-together-take-them-ap', 's-check-your-knowledge-flip-it', 's-spot-the-mistake'],
       questions: '63-80',
       can: [6],
       hook: `A number is 2 squared times 3 times 7 squared. What is it? (4 times 3 times 7 squared is 588.) Ask how you can tell, without dividing, that it divides exactly by 7 and by 4.`,
@@ -752,7 +752,7 @@ export const LESSONS = {
   'simultaneous-equations': [
     {
       title: 'Two clues, and elimination by adding or subtracting',
-      sections: ['s-1-pairs-that-fit-both-equations', 's-check-your-knowledge-pairs-that-fit-both', 's-2-elimination-add-or-subtract', 's-check-your-knowledge-add-or-subtract'],
+      sections: ['s-1-pairs-that-fit-both-equations', 's-check-your-knowledge-pairs-that-fit-both', 's-2-elimination-by-adding-or-subtracting', 's-check-your-knowledge-elimination-by-addi'],
       questions: '5-14',
       can: [1, 2],
       hook: `"I am thinking of two numbers. They add up to 91, and one is 9 more than the other." Ask for pairs that fit the first clue only, then for the pair that fits both. (50 and 41: 50 + 41 = 91 and 50 minus 41 = 9.) Ask why one clue on its own was not enough.`,
@@ -760,7 +760,7 @@ export const LESSONS = {
     },
     {
       title: 'Elimination by multiplying first, and substitution',
-      sections: ['s-3-elimination-multiply-first', 's-check-your-knowledge-multiply-first', 's-4-substituting-one-equation-into-the-oth', 's-check-your-knowledge-substituting-one-eq'],
+      sections: ['s-3-elimination-after-multiplying-first', 's-check-your-knowledge-elimination-after-m', 's-4-substituting-one-equation-into-the-oth', 's-check-your-knowledge-substituting-one-eq'],
       questions: '15-26',
       can: [3, 4],
       hook: `2 apples and 1 banana cost 80p. What do 4 apples and 2 bananas cost? (160p.) Ask how students knew without finding either price. Doubling everything keeps the statement true, just as doubling what is on both pans keeps a balance level. That is the move this lesson uses to make a letter match.`,
@@ -784,7 +784,7 @@ export const LESSONS = {
     },
     {
       title: 'Higher: harder pairs, and a line and a parabola',
-      sections: ['s-7-harder-pairs-higher', 's-check-your-knowledge-harder-pairs-higher', 's-a-line-and-a-parabola-higher', 's-check-your-knowledge-a-line-and-a-parabo'],
+      sections: ['s-7-pairs-to-rearrange-with-awkward-answer', 's-check-your-knowledge-pairs-to-rearrange-', 's-a-line-and-a-parabola-higher', 's-check-your-knowledge-a-line-and-a-parabo'],
       questions: '37-40,67-73',
       can: [2, 3, 7],
       hook: `Sketch the curve y = x squared and the line y = 5x minus 6 on the same axes. How many times do they cross? Ask students to find the crossing points by solving x squared = 5x minus 6. (x squared minus 5x + 6 = 0, so (x minus 2)(x minus 3) = 0. The points are (2, 4) and (3, 9).)`,
@@ -803,7 +803,7 @@ export const LESSONS = {
   'quadratic-equations': [
     {
       title: 'Expanding double brackets',
-      sections: ['s-1-expanding-double-brackets', 's-check-your-knowledge-expanding', 's-2-minus-signs-squares-and-a-special-case', 's-check-your-knowledge-signs-and-squares'],
+      sections: ['s-1-expanding-double-brackets', 's-check-your-knowledge-expanding', 's-2-double-brackets-with-minus-signs-and-s', 's-check-your-knowledge-double-brackets-wit'],
       questions: '5-16',
       can: [1],
       hook: `Without a calculator, work out 92 times 88. Collect methods, then show (90 + 2)(90 minus 2) = 90 squared minus 2 squared = 8100 minus 4 = 8096. Ask why the two middle terms disappeared.`,
@@ -945,7 +945,7 @@ export const LESSONS = {
     },
     {
       title: 'Whole-number solutions, and solving linear inequalities',
-      sections: ['s-3-whole-number-solutions', 's-check-your-knowledge-whole-number-soluti', 's-4-linear-inequalities-solved-like-equati', 's-check-your-knowledge-linear-inequalities'],
+      sections: ['s-3-whole-number-solutions', 's-check-your-knowledge-whole-number-soluti', 's-4-inequalities-solved-like-equations', 's-check-your-knowledge-inequalities-solved'],
       questions: '15-25',
       can: [3, 4],
       hook: `Concert tickets cost 9 pounds each and Dev has 50 pounds. How many tickets can he buy? Let students work it out any way they like. (5 tickets: 5 times 9 = 45, but 6 times 9 = 54 is too much.) Ask them to write it as an inequality, 9n less than or equal to 50, and to say why the answer is a whole number even though 50 divided by 9 is about 5.56.`,
@@ -1216,7 +1216,7 @@ export const LESSONS = {
     },
     {
       title: 'Depreciation',
-      sections: ['s-3-depreciation-repeated-decrease-higher', 's-check-your-knowledge-depreciation-higher'],
+      sections: ['s-3-depreciation-a-repeated-decrease-highe', 's-check-your-knowledge-depreciation-a-repe'],
       questions: '19-25',
       can: [4],
       hook: `A digger costs 20 000 pounds and loses 14 percent of its value every year. A student says it will be worth nothing after about 7 years. Is that right? Work out the first two years: 20 000 times 0.86 is 17 200 pounds, then 14 792 pounds. It loses less each year, so it never reaches zero. After 4 years it is worth 20 000 times 0.86 to the power 4, which is 10 940.16 pounds.`,
@@ -1382,7 +1382,7 @@ export const LESSONS = {
     },
     {
       title: 'The clock and how long things take',
-      sections: ['s-9-the-12-hour-and-24-hour-clock', 's-check-your-knowledge-the-12-hour-and-24-', 's-10-how-long-does-it-take', 's-check-your-knowledge-how-long-does-it-ta'],
+      sections: ['s-9-the-12-hour-and-24-hour-clock', 's-check-your-knowledge-the-12-hour-and-24-', 's-10-durations-and-decimal-hours', 's-check-your-knowledge-durations-and-decim'],
       questions: '89-103',
       hook: `A film starts at 18:40 and lasts 1 hour 50 minutes. What time does it end? Ask for the method: add 1 hour to get 19:40, then 50 minutes to get 20:30. Ask how the same time would be said in the evening, with am or pm.`,
       notes: `On the 24-hour clock, times after noon add 12 to the hour (for 7 pm the hour is 7 more than 12) and midnight starts a new day at zero hours. Time is not decimal: there are sixty minutes in an hour, so never subtract times as if they were decimals. To find a duration, count up to the next whole hour, then the whole hours, then the rest: 09:20 to 14:05 is 40 minutes, then 4 hours, then 5 minutes, 4 hours 45 minutes in all, whereas the calculator slip 14.05 minus 9.20 gives 4.85. Also, 3.5 hours is 3 hours 30 minutes, not 3 hours 50 minutes.`,
@@ -1406,7 +1406,7 @@ export const LESSONS = {
   'shapes-angles': [
     {
       title: 'Types of angle and angle facts',
-      sections: ['s-1-degrees-and-the-types-of-angle', 's-check-your-knowledge-degrees-and-the-typ', 's-2-angles-on-lines-and-at-points', 's-check-your-knowledge-angles-on-lines-and'],
+      sections: ['s-1-degrees-and-the-types-of-angle', 's-check-your-knowledge-degrees-and-the-typ', 's-2-angles-on-lines-and-around-points', 's-check-your-knowledge-angles-on-lines-and'],
       questions: '5-13',
       can: [1, 2],
       hook: `The minute hand of a clock turns from the 12 to the 7, which is 35 minutes past the hour. Through what angle has it turned? Let students estimate with quarter turns first, then reveal 210 degrees: each minute is 6 degrees, and 35 times 6 = 210. Ask what type of angle that is. (Reflex, because it is more than 180 degrees.)`,
@@ -1596,7 +1596,7 @@ export const LESSONS = {
     },
     {
       title: 'Answers in terms of pi, and cylinders',
-      sections: ['s-6-answers-in-terms-of', 's-7-volume-of-a-cylinder', 's-check-your-knowledge-in-terms-of-and-the'],
+      sections: ['s-6-answers-in-terms-of', 's-check-your-knowledge-answers-in-terms-of', 's-7-volume-of-a-cylinder', 's-check-your-knowledge-volume-of-a-cylinde'],
       questions: '45-52',
       can: [6],
       hook: `What is the volume of a tin of paint with a radius of 5.5 cm and a height of 8 cm? Let students find the area of the circular base first and then multiply by the height, as they did for prisms. In terms of pi the volume is 242 pi cubic centimetres (30.25 times 8). On a calculator it is 760.3 cubic centimetres to 1 decimal place. Ask which answer is exact.`,
@@ -1781,7 +1781,7 @@ export const LESSONS = {
   transformations: [
     {
       title: 'Object, image and translation',
-      sections: ['s-1-moving-shapes-object-and-image', 's-check-your-knowledge-object-and-image', 's-2-translation-by-a-vector', 's-check-your-knowledge-translation-by-a-ve'],
+      sections: ['s-1-object-and-image', 's-check-your-knowledge-object-and-image', 's-2-translation-by-a-vector', 's-check-your-knowledge-translation-by-a-ve'],
       questions: '5-15',
       can: [1],
       hook: `A counter sits at (6, 9) on a coordinate grid. Move it 4 squares left and 7 squares down. Where does it land? Students should reach (2, 2). Then ask for the single vector that describes the move, and watch for the order and the signs: across first, with left as negative, then up or down, with down as negative, so the vector is (-4, -7).`,
@@ -1896,7 +1896,7 @@ export const LESSONS = {
     },
     {
       title: 'Multiples of a vector and parallel vectors',
-      sections: ['s-3-multiplying-a-vector-by-a-number', 's-check-your-knowledge-scalar-multiples-an'],
+      sections: ['s-3-multiplying-a-vector-by-a-number', 's-check-your-knowledge-multiplying-a-vecto'],
       questions: '18-24',
       can: [2, 3],
       hook: `Which of (6, 15) and (6, 14) is parallel to (4, 10)? Let students try. Divide the tops: 6 divided by 4 = 1.5. Divide the bottoms: 15 divided by 10 = 1.5, which matches, so (6, 15) is parallel to (4, 10). For (6, 14), 14 divided by 10 = 1.4, which does not match. Ask what number the first vector was multiplied by.`,
@@ -2161,7 +2161,7 @@ export const LESSONS = {
     },
     {
       title: 'Area of a triangle',
-      sections: ['s-7-area-of-a-triangle-ab-sin-c', 's-check-your-knowledge-area'],
+      sections: ['s-7-area-of-a-triangle-with-ab-sin-c', 's-check-your-knowledge-area-of-a-triangle-'],
       questions: '37-41',
       can: [5],
       hook: `Two sides of a triangle are 10 cm and 12 cm. As the angle between them opens from a thin 30 degrees to 90 and then on to 150 degrees, how does the area change? Students work out one half times 10 times 12 times sin of the angle: 30 square centimetres, then 60, and then 30 again. Ask why the area is the same at 30 and at 150 degrees, and which angle gives the biggest area.`,
@@ -2244,7 +2244,7 @@ export const LESSONS = {
     },
     {
       title: 'Composite solids (Higher)',
-      sections: ['s-6-composite-solids-built-from-simpler-on', 's-check-your-knowledge-composite-solids-bu'],
+      sections: ['s-6-composite-solids-higher', 's-check-your-knowledge-composite-solids-hi'],
       questions: '36-41',
       can: [7],
       hook: `A toy is a cylinder with a cone on top. Hold up a model, or draw it. Which parts of the surface can be painted? The curved side of the cylinder, the curved side of the cone and the bottom circle. The circle where the cone sits on the cylinder is inside the solid and cannot be painted. Ask how that changes the surface area, and whether it changes the volume.`,
@@ -2252,7 +2252,7 @@ export const LESSONS = {
     },
     {
       title: 'Frustums (Higher)',
-      sections: ['s-7-the-volume-of-a-frustum-higher', 's-check-your-knowledge-the-volume-of-a-fru'],
+      sections: ['s-7-volume-and-surface-of-a-frustum-higher', 's-check-your-knowledge-volume-and-surface-'],
       questions: '42-46',
       can: [7],
       hook: `A cone is 20 cm tall with a base radius of 15 cm. A small cone is cut off the top, 8 cm from the point, with a cut parallel to the base. What fraction of the height is the small cone, and what is its radius? Students find 8 over 20, which is 2 over 5, so the radius is 2 over 5 of 15 = 6 cm. Then work out the frustum that is left: 1500 pi for the big cone minus 96 pi for the small cone is 1404 pi cubic centimetres.`,
@@ -2425,7 +2425,7 @@ export const LESSONS = {
     },
     {
       title: 'Adding chances: mutually exclusive outcomes',
-      sections: ['s-6-adding-chances-mutually-exclusive-outc', 's-check-your-knowledge-adding-chances'],
+      sections: ['s-6-adding-chances-for-mutually-exclusive-', 's-check-your-knowledge-adding-chances-for-'],
       questions: '36-41',
       can: [5],
       hook: `One card is taken at random from a standard pack of 52. What is the probability that it is a heart or a queen? Many will add 13/52 and 4/52 to get 17/52. Ask them to list what they have counted: the queen of hearts is in both groups, so it was counted twice. The cards that are hearts or queens number 13 + 4 - 1 = 16, so the probability is 16/52 = 4/13. Ask: when would simply adding have been right?`,
@@ -2433,7 +2433,7 @@ export const LESSONS = {
     },
     {
       title: 'Multiplying chances and two-way tables',
-      sections: ['s-7-multiplying-chances-independent-events', 's-8-two-way-tables', 's-check-your-knowledge-independent-events-'],
+      sections: ['s-7-multiplying-chances-for-independent-ev', 's-8-two-way-tables', 's-check-your-knowledge-independent-events-'],
       questions: '42-48',
       can: [5, 6],
       hook: `A fair spinner has 5 equal sectors numbered 1 to 5 and a fair coin is tossed. What is the probability of an odd number and tails? The odd numbers are 1, 3 and 5, so the chance is 3/5 x 1/2 = 3/10. Ask: is the answer bigger or smaller than P(odd), and why must "and" always make a probability smaller or the same? Then push on: why would this rule fail for two cards taken from a pack one after the other?`,
@@ -2807,7 +2807,7 @@ export const LESSONS = {
     },
     {
       title: 'A test that is nearly always right',
-      sections: ['s-5-false-alarms-when-testing-for-somethin', 's-check-your-knowledge-false-alarms-when-t'],
+      sections: ['s-5-given-that-the-other-way-round-higher', 's-check-your-knowledge-given-that-the-othe'],
       questions: '32-36',
       can: [6],
       hook: `A scanner finds a banned item in 95% of bags that contain one, but it also raises a false alarm on 5% of clean bags. Only 2 bags in 1000 contain the item, so take 10 000 bags: 20 contain it and 19 are flagged, and 9980 are clean and 499 of them are flagged. In all 518 are flagged. A bag is flagged: what is the chance it really contains the item? 19/518, which is under 4%. Twist: if 1 bag in 10 contained the item, then out of 1000 bags 100 would contain it and 95 would be flagged, 900 would be clean and 45 would be flagged, so P(contains | flagged) = 95/140 = 19/28, which is about 68%.`,
@@ -3033,7 +3033,7 @@ export const LESSONS = {
     },
     {
       title: 'Velocity-time graphs: acceleration and distance',
-      sections: ['s-4-velocity-time-graphs-acceleration-and-', 's-check-your-knowledge-velocity-time-graph'],
+      sections: ['s-4-acceleration-and-distance-from-velocit', 's-check-your-knowledge-acceleration-and-di'],
       questions: '28-35',
       can: [4, 5],
       hook: `Students are told that a car slows steadily from 24 m/s to rest in 8 seconds. The gradient of the graph is -3 m/s squared, and the area of the triangle is half of 8 times 24, which is 96 m. Then the same car brakes at the same rate from 48 m/s. It takes 16 seconds and travels half of 16 times 48, which is 384 m. Ask why doubling the speed made the stopping distance four times as big: the time doubles and the height doubles, so the area is four times as big.`,
