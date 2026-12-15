@@ -45,6 +45,8 @@ import { loadShell, renderShell } from './page-shell.mjs';
  * @property {Record<string, () => string>} [extraTokens] `{name}` tokens this book's pages may use, e.g. { 'data-table': () => html }
  * @property {{ externalBookNames?: Record<string, string> }} [pageFacts] opt in to {page-facts} on this book's topic pages (scripts/page-facts.mjs); externalBookNames: how a cross-book prerequisite names its book, by prefix
  * @property {(part: number) => string} [partListLabel] the accessible name of a part's topic list on the hub (default "Part N topics")
+ * @property {boolean} [roadmapOnEveryTopic] every topic page must open with the roadmap: {roadmap} after its breadcrumb, or
+ *   {page-facts}, which writes it (docs/course-lessons.md, "The roadmap at the top of every lesson page")
  */
 
 /** @param {TopicBookConfig} config */
@@ -135,6 +137,9 @@ export async function buildTopicBook(config) {
   function renderBookContent(page, raw) {
     const topic = page.bookTopic ? graph.get(page.bookTopic) : null;
     checkClosedAttributes(raw, page.slug);
+    if (topic && config.roadmapOnEveryTopic && !raw.includes('{roadmap}') && !raw.includes('{page-facts}')) {
+      throw new Error(`${page.slug}: every ${label} topic page needs {roadmap} after its breadcrumb`);
+    }
     let html = raw;
     if (topic) html = addQuestionIds(html, topic.id);
     html = html

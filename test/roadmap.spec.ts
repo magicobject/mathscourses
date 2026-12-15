@@ -4,6 +4,8 @@ import { test, expect } from './support/fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { STATS_TOPICS } from './support/stats-pages';
+import { MECH_TOPICS } from './support/mech-pages';
 
 const PILOTS = ['/courses/a-level-statistics/sampling.html', '/courses/gcse/fractions.html', '/courses/a-level/trig-compound.html'];
 
@@ -235,4 +237,34 @@ for (const width of [320, 1280]) {
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
+}
+
+// A-level Statistics and Mechanics rollout (owner, 14 Dec 2026): every live topic page opens with "The plan for this
+// page" (enforced by `roadmapOnEveryTopic` in scripts/build-stats.mjs and scripts/build-mech.mjs; Mechanics writes it
+// through {page-facts}). The topic lists are derived from the pages that exist, so a new topic is checked without an edit
+// here. The same checks as KS3, one page load per topic at 320px.
+for (const [book, topics] of [['A-level Statistics', STATS_TOPICS], ['A-level Mechanics', MECH_TOPICS]] as const) {
+  test(`${book}: there are topic pages to check`, () => {
+    expect(topics.length).toBeGreaterThan(0);
+  });
+  for (const { path } of topics) {
+    test(`${path}: "The plan for this page" links every numbered section, replaces On this page, and passes axe at 320px`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(path);
+      await expect(page.locator('.roadmap h2')).toHaveText('The plan for this page');
+      const numbered = await page.locator('main section h2').evaluateAll((hs) =>
+        hs.filter((h) => /^\d+\.\s/.test(h.textContent!.trim())).map((h) => `#${h.id}`));
+      const links = await page.locator('.roadmap ol a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      expect(links.length).toBeGreaterThanOrEqual(2);
+      expect(links).toEqual(numbered);
+      await expect(page.locator('details.toc')).toHaveCount(0);
+      const also = await page.locator('.roadmap-also a').evaluateAll((as) => as.map((a) => a.textContent));
+      expect(also.some((t) => /^(Check your knowledge|Warm-up)/.test(t!))).toBe(false);
+      const results = await new AxeBuilder({ page }).include('.roadmap').analyze();
+      expect(results.violations).toEqual([]);
+      const overflow = await page.locator('.roadmap').evaluate((n) => n.scrollWidth - n.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), 'the page scrolls sideways').toBeLessThanOrEqual(320);
+    });
+  }
 }

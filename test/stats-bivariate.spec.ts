@@ -128,8 +128,8 @@ test.describe('the scatter diagrams carry their data', () => {
 
   test('"Skip to the lesson" goes to the first lesson heading, and no id is used twice', async ({ page }) => {
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-two-variables-and-scatter-diagrams$/);
-    await expect(page.locator('#s-1-two-variables-and-scatter-diagrams')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-explanatory-and-response-variables$/);
+    await expect(page.locator('#s-1-explanatory-and-response-variables')).toBeVisible();
     const seen = new Map<string, number>();
     for (const found of BUILT.matchAll(/\sid="([^"]+)"/g)) seen.set(found[1], (seen.get(found[1]) ?? 0) + 1);
     expect([...seen].filter(([, count]) => count > 1)).toEqual([]);

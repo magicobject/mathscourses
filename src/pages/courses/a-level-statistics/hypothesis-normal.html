@@ -14,9 +14,10 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Testing a normal mean</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on two topics in this course. From <a href="hypothesis-binomial.html">Hypothesis tests with the binomial</a> it uses the language of a test: {m:H_0}, {m:H_1}, the significance level, the p-value, the critical value and the critical region, one-tailed and two-tailed tests, and conclusions that start &ldquo;There is evidence at the 5% level to suggest that&rdquo;. From <a href="normal.html">The normal distribution</a> it uses {m:X sim N(mu, sigma^2)}, your calculator&rsquo;s normal cumulative distribution function and inverse normal function, and standardising, {m:z=frac(x-mu, sigma)}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-mean-of-a-sample">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-distribution-of-a-sample-mean">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is Year 2 (A-level) content. Every board states the result of lesson 1 for the sample mean. OCR MEI may also include a test where the variance is not known (lesson 5 mentions it). Check your own board&rsquo;s specification.</p>
     <p><b>Calculator or table?</b> Every probability and critical value on this page comes from your own calculator&rsquo;s normal functions, as in The normal distribution: the normal cumulative distribution function (inputs, in this order on this page: the lower value, the upper value, the standard deviation and the mean) and the inverse normal function (the area to the left, the standard deviation and the mean). The calculator on this page is a scientific one, with no normal functions: use it for the arithmetic. If your board gives tables, The normal distribution (lesson 3 and Flip it) shows how they are used; lessons 2 and 3 here say where they come in. Where a table gives a different last figure, both answers are accepted.</p>
     <p><b>Accuracy.</b> Every question says how accurately to give the answer. Give probabilities to 4 decimal places unless the question says otherwise. Keep the calculator&rsquo;s full values while you work, and round only the final answer. Type the number only.</p></div>
@@ -77,7 +78,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>1. The mean of a sample</h2>
+    <h2>1. The distribution of a sample mean</h2>
     <p><b>An example first.</b> A machine fills cartons of orange juice. The volume of juice in a carton, {m:X} millilitres, is modelled by {m:X sim N(500, 6^2)}: mean 500 millilitres and standard deviation 6 millilitres. A customer buys 9 cartons, each from a different shop on a different day, so that they can be treated as a random sample of the machine&rsquo;s cartons, and works out the mean volume of the 9. Call that mean <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> (read &ldquo;{m:x} bar&rdquo;).</p>
     <p>Different customers get different cartons, so they get different sample means: for example 501.3, 498.8 and 500.4 millilitres. The sample mean is itself a random variable, written <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math> (&ldquo;{m:X} bar&rdquo;). Its values bunch more closely round 500 than single cartons do, because a carton with too much juice and one with too little cancel each other out in the mean.</p>
     <p>How much closer? Compare one carton with the mean of 9. One carton has less than 496 millilitres with probability {m:P(X<496)=0.252493}, about 25% (the normal cumulative distribution function with {m:sigma=6} and {m:mu=500}, up to 496). The key idea below says that the mean of 9 cartons has standard deviation {m:frac(6, sqrt(9))=2}. So <math alttext="P(X bar &lt; 496) = 0.022750"><mi>P</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover><mo>&lt;</mo><mn>496</mn><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow><mo>=</mo><mn>0.022750</mn></math>, about 2% (the same function with standard deviation 2). A mean of 9 cartons is far less likely than one carton to be 4 millilitres short.</p>
@@ -117,7 +118,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the mean of a sample</h2>
+    <h2>Check your knowledge: the distribution of a sample mean</h2>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">{m:X sim N(42, 12^2)}, and <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math> is the mean of a random sample of 18 values of {m:X}. Find the variance of <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math>, exactly. Type the number only.</p>
       <ol class="ladder"><li>The variance of <math alttext="X bar"><mover accent="true"><mi>X</mi><mo>&macr;</mo></mover></math> is {m:frac(sigma^2, n)}.</li><li>{m:sigma^2=144} and {m:n=18}.</li></ol>

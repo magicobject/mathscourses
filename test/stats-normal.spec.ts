@@ -150,8 +150,8 @@ test.describe('the figures and the notation are drawn', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-the-normal-curve$/);
-    await expect(page.locator('#s-1-the-normal-curve')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-the-shape-of-the-normal-curve$/);
+    await expect(page.locator('#s-1-the-shape-of-the-normal-curve')).toBeVisible();
   });
 
   test('the A-level topic it builds on and the practice data set are linked and open', async ({ page }) => {
