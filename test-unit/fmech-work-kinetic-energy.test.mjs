@@ -49,7 +49,7 @@ const CASES = [
   // warm-up
   { q: 'accelerates uniformly at 2 metres per second squared over a distance of 9', keys: [Math.sqrt(2 * 2 * 9)], wrongs: [2 * 2 * 9] },
   { q: 'force of 20 newtons acts at 60 degrees', keys: [20 * cosine(60)], wrongs: ['17.3', '17.32'] },
-  { q: 'Change 36 kilometres per hour', keys: [36 / 3.6], wrongs: [36 * 3.6] },
+  { q: 'Change 54 kilometres per hour', keys: [54 / 3.6], wrongs: [54 * 3.6] },
   { q: 'Work out frac(1, 2)*12*5^2', keys: [kineticEnergy(12, 5)], wrongs: [12 * 5 ** 2] },
   { q: 'Solve x^2=45', keys: [Math.sqrt(45)], sig: true, wrongs: [45 / 2] },
   // lesson 1

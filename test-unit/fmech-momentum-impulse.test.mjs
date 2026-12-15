@@ -68,7 +68,7 @@ const CASES = [
   { q: 'particle of mass 3 kilograms moves at 8 metres per second after', keys: [(3 * 8 - 18) / 3], wrongs: [(3 * 8 + 18) / 3] },
   { q: 'impulse of 360 newton seconds acts over 0.4 seconds', keys: [360 / 0.4], wrongs: [360 * 0.4] },
   { q: 'ball of mass 0.2 kilograms moves towards a wall at 10', keys: [(0.2 * 10 + -3.4) / 0.2], wrongs: [7, (0.2 * 10 + 3.4) / 0.2] },
-  { q: 'particle of mass 5 kilograms is at rest. A constant force of 30', keys: [5 * 12 / 30], wrongs: [30 / (5 * 12)] },
+  { q: 'sledge of mass 2.5 kilograms is at rest on smooth ice', keys: [2.5 * 9 / 15], wrongs: [15 * (2.5 * 9)] },
   // mixed review
   { q: 'Particle P of mass 1.5 kilograms', keys: [1.5 * 8 + 2.5 * -4], wrongs: [1.5 * 8 + 2.5 * 4] },
   { q: 'medicine ball of mass 1.2 kilograms', keys: [Math.abs(impulseFromVelocities(1.2, 11, -5)) / 0.04], wrongs: [1.2 * (11 - 5) / 0.04] },

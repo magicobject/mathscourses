@@ -115,8 +115,8 @@ const CASES = [
   // lesson 5
   { q: 'hangs on a spring of stiffness', keys: [spring[0]], wrongs: [spring[1]] },
   { q: 'thrown straight up', keys: [thrownUp[1]], wrongs: [-thrownUp[1], thrownUp[0]] },
-  { q: 'pressure B at depth', keys: [pressureDepth[2]], wrongs: [solvePowers(FORCE, [DENSITY, GRAVITY, LENGTH])[2]] },
-  { q: 'speed of sound in a gas', keys: [soundSpeed[1]], wrongs: [-soundSpeed[1]] },
+  { q: 'pressure at depth', keys: [pressureDepth[2]], wrongs: [solvePowers(FORCE, [DENSITY, GRAVITY, LENGTH])[2]] },
+  { q: 'speed of sound v in a gas', keys: [soundSpeed[1]], wrongs: [-soundSpeed[1]] },
   { q: 'wind turbine', keys: [turbine[1]], wrongs: [-turbine[1]] },
   // lesson 6
   { q: 'modulus of elasticity', keys: [times(FORCE, over(LENGTH, LENGTH))[L]], wrongs: [STIFFNESS[L]] },
@@ -177,7 +177,7 @@ test('g is declared before it is used, its value is never printed, and the page 
   assert.ok(page.indexOf('{m:g}') >= page.indexOf('The letters on this page'));
   assert.doesNotMatch(page, /<i>g<\/i>/, 'g is written as {m:g}');
   assert.doesNotMatch(page, /9\.8/);
-  assert.match(letters, /\{m:B\} is a pressure/, 'the pressure letter is B, so it is never confused with the power P');
+  assert.match(letters, /Pressure is always written out in words/, 'pressure is never a letter, so it is never confused with the power P');
   assert.doesNotMatch(page, /\{m:p[ ^=}]|\{m:\[p\]/, 'no lower-case p for a pressure');
   assert.doesNotMatch(page, /f\(theta\)/, 'the function of the angle is not called f, the frequency letter');
   assert.doesNotMatch(page, /\{m:m=\}|with \{m:m=/, 'm (a mass) is never used as an unknown power');

@@ -27,14 +27,6 @@ const pagesFolder = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', '
 //   rule: 'repeat' | 'answer-in-question' | 'blank-answer-shown' | 'choice-printed-earlier', reason }
 const ALLOWED_REUSE = [];
 
-// Rule 7 found these two repeated keys on pages reviewed earlier. They are not fixed here (another change owns those
-// pages); each entry is removed when its page is fixed, and the test below fails if an entry is no longer needed.
-const PENDING_REPEATED_KEYS = [
-  { page: 'momentum-impulse', key: '2', reason: 'two questions in one check set share the key 2; to be changed on that page' },
-  { page: 'work-kinetic-energy', key: '10', reason: 'two questions in one check set share the key 10; to be changed on that page' },
-];
-const isPendingRepeatedKey = (problem) => PENDING_REPEATED_KEYS.some((entry) => problem.startsWith(`${entry.page}:`) && problem.includes(`has the key ${entry.key},`));
-
 const TAG = /<\/?[a-z][a-z0-9]*(?:\s[^<>]*)?>/gi;
 const textOf = (html) => html.replace(TAG, ' ').replace(/&hellip;/g, ' ').replace(/\s+/g, ' ').trim();
 const withoutTypedSample = (html) => html.replace(/Type it like <span class="typed">[\s\S]*?<\/span>\.?/g, ' ');
@@ -373,16 +365,9 @@ const livePages = existsSync(pagesFolder) ? readdirSync(pagesFolder).filter((f) 
 test('every live Further Mechanics topic page keeps the no-repeat rules', () => {
   const problems = livePages.flatMap((id) => {
     const html = readFileSync(join(pagesFolder, `${id}.html`), 'utf8');
-    return [...noRepeatProblems(id, html), ...ladderProblems(id, html), ...repeatedKeyProblems(id, html).filter((problem) => !isPendingRepeatedKey(problem)), ...shortSignificantFigureProblems(id, html)];
+    return [...noRepeatProblems(id, html), ...ladderProblems(id, html), ...repeatedKeyProblems(id, html), ...shortSignificantFigureProblems(id, html)];
   });
   assert.deepEqual(problems, [], problems.join('\n'));
-});
-
-test('every pending repeated key is still there (an entry whose page has been fixed is removed)', () => {
-  for (const entry of PENDING_REPEATED_KEYS) {
-    const html = readFileSync(join(pagesFolder, `${entry.page}.html`), 'utf8');
-    assert.ok(repeatedKeyProblems(entry.page, html).some(isPendingRepeatedKey), `${entry.page}: key ${entry.key} is no longer repeated, so remove its entry`);
-  }
 });
 
 test('every allowed reuse is still needed (an entry that no longer matches anything is removed)', () => {
