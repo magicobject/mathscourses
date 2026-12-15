@@ -248,6 +248,7 @@ test('multiple-choice keys: each correct option is the one the function gives, a
   const ownMirror = (h: (x: number) => number) => [-2, -0.5, 1, 3].every((p) => close(h(-p), h(p)));
   expect([(x: number) => x ** 4 - 3 * x * x, (x: number) => x ** 3 + x, (x: number) => (x - 2) ** 2, (x: number) => 2 ** x].map(ownMirror)).toEqual([true, false, false, false]);
   expect(correctText('its own reflection in the y-axis')).toBe('y=x^4-3x^2');
+  expect(options('its own reflection in the y-axis').map((o) => o.text)).toEqual(['y=x^4-3x^2', 'y=(x-2)^2', 'y=2^x']);
   // y = -4/(x+2) + 1: the asymptotes are x = -2 and y = 1; right of -2 the curve is below y = 1, left of -2 it is above
   const h = (x: number) => -4 / (x + 2) + 1;
   expect(isPole(h, -2)).toBe(true);

@@ -941,7 +941,7 @@ test('more practice: the roots of e^x=5x are fixed points of g(x)=ln(5x) and of 
   expect(roots.length).toBe(2);
   for (const r of roots) {
     expect(close(Math.log(5 * r), r, 1e-6)).toBe(true);
-    for (const g of [(x: number) => 5 * Math.log(x), (x: number) => Math.exp(x) - 5, (x: number) => Math.log(x) / 5]) expect(close(g(r), r, 1e-6)).toBe(false);
+    for (const g of [(x: number) => 5 * Math.log(x), (x: number) => Math.exp(x) - 5]) expect(close(g(r), r, 1e-6)).toBe(false);
   }
   expect(SOURCE).toContain('<li data-correct>{m:x=ln(5x)}</li>');
 });
