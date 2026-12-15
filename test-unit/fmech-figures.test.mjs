@@ -55,6 +55,30 @@ test('collisionLine with impulses draws equal and opposite solid arrows, each pu
   assert.match(withImpulse, /data-impulse="I" data-of="P" data-direction="left"/, 'the wall pushes the body back');
 });
 
+test('collisionLine with relative speeds draws an approach bracket in the Before row and a separation bracket in the After row', () => {
+  const svg = SAMPLES.collisionLineRelative();
+  assert.match(svg, /<g class="collision-row" data-row="before">[\s\S]*data-relative="approach" data-speed="8 m s\^-1"[\s\S]*<g class="collision-row" data-row="after">/);
+  assert.match(svg, /<g class="collision-row" data-row="after">[\s\S]*data-relative="separation" data-speed="4 m s\^-1"/);
+  assert.equal((svg.match(/data-relative=/g) ?? []).length, 2);
+  const wall = SAMPLES.collisionLineWallRelative();
+  assert.match(wall, /data-wall="left"/);
+  assert.match(wall, /data-relative="approach" data-speed="u"/);
+  assert.match(wall, /data-relative="separation" data-speed="v"/);
+  const approachOnly = collisionLine({ bodies: ab(), positive: 'right', relative: { approach: 'w' }, ...meta('r') });
+  assert.equal((approachOnly.match(/data-relative=/g) ?? []).length, 1);
+  assert.doesNotMatch(SAMPLES.collisionLine(), /data-relative=/, 'no bracket unless asked for');
+});
+
+test('collisionLine refuses relative speeds it cannot draw', () => {
+  const three = [{ label: 'A', mass: '1 kg', before: null }, { label: 'B', mass: '1 kg', before: null }, { label: 'C', mass: '1 kg', before: null }];
+  assert.throws(() => collisionLine({ bodies: three, positive: 'right', relative: { approach: 'w' }, ...meta('x') }), /relative speeds/);
+  assert.throws(() => collisionLine({ bodies: [{ label: 'A', mass: '1 kg', before: null }], positive: 'right', relative: { approach: 'w' }, ...meta('x') }), /relative speeds/);
+  assert.throws(() => collisionLine({ bodies: ab(), positive: 'right', relative: {}, ...meta('x') }), /approach and separation/);
+  assert.throws(() => collisionLine({ bodies: ab(), positive: 'right', relative: { closing: 'w' }, ...meta('x') }), /approach and separation/);
+  assert.throws(() => collisionLine({ bodies: ab(), positive: 'right', relative: { approach: '' }, ...meta('x') }), /approach/);
+  assert.throws(() => collisionLine({ bodies: [{ label: 'A', mass: '1 kg', before: { label: 'u', direction: 'right' } }, { label: 'B', mass: '1 kg', before: null }], positive: 'right', relative: { separation: 'w' }, ...meta('x') }), /After row/);
+});
+
 test('collisionLine refuses bad data', () => {
   assert.throws(() => collisionLine({ bodies: [], positive: 'right', ...meta('x') }), /one to three/);
   assert.throws(() => collisionLine({ bodies: ab(), positive: 'up', ...meta('x') }), /right or left/);
@@ -174,6 +198,8 @@ const PINNED = {
   collisionLine: '83ecd17ff3fea2e3',
   collisionLineImpulses: 'b5a959a008c92ff2',
   collisionLineWall: 'd193e023fcbd6c4f',
+  collisionLineRelative: '2fa502fa8d3f87ab',
+  collisionLineWallRelative: 'd70fa6f54f695ee3',
   energyBars: '551bd577f8cff8bb',
   energyBarsHidden: '8138593d74cbc338',
   forceGraph: 'd21fe1c18a822211',

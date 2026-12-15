@@ -8,7 +8,8 @@
 //
 // Added here (each with a sample in test/support/fmech-figure-samples.mjs, a unit test in
 // test-unit/fmech-figures.test.mjs and a browser check in test/fmech-figures.spec.ts):
-//   collisionLine({ bodies, positive, wall, impulses })   "Before" and "After" rows of a collision on one track
+//   collisionLine({ bodies, positive, wall, impulses, relative })   "Before" and "After" rows of a collision on one
+//                                                          track, with optional approach and separation brackets
 //   energyBars({ states, hideValues })                    stacked energy bars at two or three positions
 //   forceGraph({ against, points, ... })                  force against time (or distance), the area hatched (a thin
 //                                                          wrapper of motionGraph)
@@ -52,6 +53,16 @@ function wallSvg(side, top, bottom) {
   return `<g class="surface wall" data-wall="${side}"><line class="ground" x1="${x}" y1="${fmt(top)}" x2="${x}" y2="${fmt(bottom)}"/>${hatch.join('')}</g>`;
 }
 
+const RELATIVE_ROWS = Object.freeze({ approach: 'before', separation: 'after' });
+const hasAfterRow = (bodies) => bodies.some((body) => body.after !== undefined);
+
+/** A bracket along the track between two bodies (or a body and a wall), labelled with a relative speed. */
+function relativeSvg(fromX, toX, y, name, speed) {
+  const ticks = [fromX, toX].map((x) => `<line class="axis" x1="${fmt(x)}" y1="${fmt(y - 7)}" x2="${fmt(x)}" y2="${fmt(y + 7)}"/>`).join('');
+  return `<g class="relative-speed" data-relative="${name}" data-speed="${esc(speed)}"><line class="axis" x1="${fmt(fromX)}" y1="${fmt(y)}" x2="${fmt(toX)}" y2="${fmt(y)}"/>${ticks}`
+    + `<text class="svg-t small" x="${fmt((fromX + toX) / 2)}" y="${fmt(y - 12)}" text-anchor="middle">${esc(name)} ${label(speed)}</text></g>`;
+}
+
 /** A velocity arrow above a body (dashed), or the words "at rest". `velocity` is null (at rest) or { label, direction }. */
 function velocitySvg(bodyX, centreY, velocity, bodyLabel, row) {
   const arrowY = centreY - BODY_RADIUS - 20;
@@ -84,8 +95,11 @@ function bodySvg(bodyX, centreY, body, row) {
  * wall:     null, 'right' or 'left': a fixed wall at that end of the track, on every row.
  * impulses: true to add the "During the impact" row. Needs two bodies and no wall, or one body and a wall.
  * impulseLabel: the label on each impulse arrow (default "I").
+ * relative: null, or { approach?, separation? }: a bracket on the track between the two bodies (or the body and the
+ *           wall), labelled "approach ..." in the Before row and "separation ..." in the After row. Needs two bodies and
+ *           no wall, or one body and a wall.
  */
-export function collisionLine({ bodies, positive, wall = null, impulses = false, impulseLabel = 'I', key = false, id, title, desc }) {
+export function collisionLine({ bodies, positive, wall = null, impulses = false, impulseLabel = 'I', relative = null, key = false, id, title, desc }) {
   requireMeta('collisionLine', { id, title, desc });
   if (!Array.isArray(bodies) || bodies.length < 1 || bodies.length > 3) throw new Error('collisionLine: give one to three bodies');
   requireDirection('the positive direction', positive);
@@ -108,6 +122,16 @@ export function collisionLine({ bodies, positive, wall = null, impulses = false,
   if (hasAfter && bodies.some((body) => body.after === undefined)) throw new Error('collisionLine: give every body\'s velocity after, or none');
   if (impulses && !((bodies.length === 2 && wall === null) || (bodies.length === 1 && wall !== null))) {
     throw new Error('collisionLine: impulses are drawn for two bodies and no wall, or one body and a wall');
+  }
+
+  if (relative !== null) {
+    if (!((bodies.length === 2 && wall === null) || (bodies.length === 1 && wall !== null))) {
+      throw new Error('collisionLine: relative speeds are drawn for two bodies and no wall, or one body and a wall');
+    }
+    const named = Object.keys(relative);
+    if (named.length === 0 || named.some((name) => !RELATIVE_ROWS[name])) throw new Error('collisionLine: relative takes approach and separation');
+    for (const name of named) requireLabel('collisionLine', `the speed of ${name}`, relative[name]);
+    if (relative.separation !== undefined && !hasAfterRow(bodies)) throw new Error('collisionLine: a speed of separation needs the After row');
   }
 
   // Where the bodies sit: spread evenly, clear of a wall and of the picture's edges (with room for an arrow).
@@ -162,6 +186,13 @@ export function collisionLine({ bodies, positive, wall = null, impulses = false,
         rowParts.push(bodySvg(xs[i], centreY, body, row));
         rowParts.push(velocitySvg(xs[i], centreY, velocity === null ? null : { label: velocity.label, direction: velocity.direction ?? positive }, body.label, row));
       });
+      const relativeName = Object.keys(RELATIVE_ROWS).find((name) => RELATIVE_ROWS[name] === row);
+      if (relative && relativeName && relative[relativeName] !== undefined) {
+        const [gapFrom, gapTo] = bodies.length === 2
+          ? [xs[0] + BODY_RADIUS + 8, xs[1] - BODY_RADIUS - 8]
+          : wall === 'right' ? [xs[0] + BODY_RADIUS + 8, WALL_RIGHT_X - 6] : [WALL_LEFT_X + 6, xs[0] - BODY_RADIUS - 8];
+        rowParts.push(relativeSvg(gapFrom, gapTo, centreY, relativeName, relative[relativeName]));
+      }
     }
     parts.push(`<g class="collision-row" data-row="${row}">${rowParts.join('')}</g>`);
   });

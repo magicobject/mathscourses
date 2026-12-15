@@ -30,6 +30,22 @@ export const SAMPLES = {
     wall: 'right',
     ...meta('cw'),
   }),
+  collisionLineRelative: () => collisionLine({
+    bodies: [
+      { label: 'A', mass: '1 kg', before: { label: '5 m s^-1', direction: 'right' }, after: { label: '3 m s^-1', direction: 'left' } },
+      { label: 'B', mass: '2 kg', before: { label: '3 m s^-1', direction: 'left' }, after: { label: '1 m s^-1', direction: 'right' } },
+    ],
+    positive: 'right',
+    relative: { approach: '8 m s^-1', separation: '4 m s^-1' },
+    ...meta('cr'),
+  }),
+  collisionLineWallRelative: () => collisionLine({
+    bodies: [{ label: 'A', mass: '0.2 kg', before: { label: 'u', direction: 'left' }, after: { label: 'v', direction: 'right' } }],
+    positive: 'right',
+    wall: 'left',
+    relative: { approach: 'u', separation: 'v' },
+    ...meta('cwr'),
+  }),
   energyBars: () => energyBars({
     states: [
       { label: 'At A', parts: [{ kind: 'kinetic', value: 40 }, { kind: 'gravitational', value: 120 }] },
