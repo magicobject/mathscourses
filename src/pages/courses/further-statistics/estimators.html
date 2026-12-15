@@ -1,0 +1,980 @@
+<main class="book strand-fs-estimation" data-calc="scientific" data-book-page="topic" data-topic="estimators">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Sampling and estimation &middot; Part 2</span>
+      <h1>Estimating a mean and a variance</h1>
+      <p class="lead">Nobody can weigh every plum in an orchard or time every journey on a bus route, so a sample is measured and a number worked out from it stands in for the whole. This page is about choosing that number well. It shows what an estimate is and what makes it fair, why the estimate of a variance divides by n &minus; 1 and not by n, how to find it from a list of data or from totals, and how to say how far an estimated mean is likely to be from the truth. It ends by checking whether an estimator of your own devising is fair.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the pages on confidence intervals and on tests of a mean with a large sample, which both use the estimates and the standard error found here. At university, estimators are the starting point of statistical inference.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Estimating a mean and a variance</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> A population has mean {m:mu}, variance {m:sigma^2} and standard deviation {m:sigma}, and these are the numbers an estimate tries to find. {m:X_1}, {m:X_2} and so on up to {m:X_n} are the values in a random sample of size {m:n}. They are independent, and each has the mean and the variance of the population. {m:bar(X)} is the sample mean as a random variable, and {m:bar(x)} is its value for one sample of data, {m:x_1}, {m:x_2} and so on. {m:theta} (the Greek letter theta) stands for any population value that is being estimated, and {m:T} is a statistic used to estimate it. {m:S^2} is the estimator of the population variance that divides by {m:n-1}, and {m:s^2} is the value it takes for one sample. {m:V} is the estimator that divides by {m:n} in place of {m:n-1}. The Greek capital sigma, &Sigma;, means &ldquo;add up&rdquo;, so <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> is the total of the values. In lesson 6, {m:a}, {m:b} and {m:k} are constant multipliers, and in a sum, {m:i} counts the values.</p>
+    <p><b>What to watch for.</b> A capital letter such as {m:bar(X)} or {m:S^2} is a rule that gives a different value for each sample, and a small letter such as {m:bar(x)} or {m:s^2} is the number one sample gave.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A population has a standard deviation of 15. Find the standard error of the mean of a random sample of 36 values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard error is the standard deviation of the sample mean.</li><li>Divide the standard deviation of the population by the square root of the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.417;0.42;0.4167;5/12">That divides by 36. Divide by the square root of the sample size.</li>
+        <li data-if="15">That is the standard deviation of one value. The standard error of the mean is smaller.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(15, sqrt(36))=frac(15, 6)=2.5}.</p></div>
+    </div>
+    <div class="q" data-answers="114" data-mode="value">
+      <p class="qtext">{m:X} and {m:Y} are independent, with {m:Var(X)=6} and {m:Var(Y)=10}. Find {m:Var(2X+3Y)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>For independent variables, variances add.</li><li>A multiplier is squared in a variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="42">That multiplies each variance by its multiplier. A multiplier is squared in a variance.</li>
+        <li data-if="16">That adds the variances and leaves out the multipliers. They are squared first.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(2X+3Y)=2^2*6+3^2*10=24+90=114}.</p></div>
+    </div>
+    <div class="q" data-answers="17.5" data-mode="value">
+      <p class="qtext">A data set of 8 values has a total of 40 and a total of squares of 340. Find the variance of the data, using the divisor 8. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The variance is the mean of the squares, less the square of the mean.</li><li>Find the mean first.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That divides by 7. This question divides by 8, the number of values. The lessons below say when 7 is the right divisor.</li>
+        <li data-if="42.5">That is the mean of the squares. Take away the square of the mean.</li>
+      </ul>
+      <div class="solution"><p>The mean is {m:frac(40, 8)=5}, so the variance is {m:frac(340, 8)-5^2=42.5-25=17.5}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A population has a variance of 60. Find the variance of the mean of a random sample of 12 values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The variance of a sample mean is the population variance divided by the sample size.</li><li>Divide once, by the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="720">That multiplies by 12. The variance of the sample mean is divided by the sample size.</li>
+        <li data-if="0.417;0.42;0.4167;5/12">That divides by 12 squared. The total has a variance 12 times as big, and dividing the total by 12 divides that by 12 squared, so the result is a division by 12, once.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(bar(X))=frac(60, 12)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">{m:E(X)=7} and {m:E(Y)=4}. Find {m:E(3X-2Y)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Means add, and a multiplier multiplies the mean.</li><li>A minus sign in front of a term takes its mean away.</li></ol>
+      <ul class="wrong">
+        <li data-if="29">That adds the two parts. The second term is taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:E(3X-2Y)=3*7-2*4=21-8=13}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Statistics, estimators and estimates</h2>
+    <p><b>An example first.</b> A gardener wants the mean length of the earthworms in her compost heap, but she cannot measure them all. She picks 5 at random, measures them, and adds the lengths. The mean of her five lengths is her best guess at the mean length of all the worms. She has used a sample to estimate a population value. Another gardener who picked 5 different worms would get a different mean, so the guess depends on which sample is drawn. The rest of this page asks how good such a guess is.</p>
+    <div class="key">
+      <p><b>Key idea:</b> three words that are often run together.</p>
+      <ul class="tick">
+        <li>A <b>statistic</b> is a quantity worked out from the values in a sample, with no unknown population value in it. {m:bar(X)}, {m:X_1+X_2} and the largest value in the sample are statistics. {m:bar(X)-mu} is not a statistic, because {m:mu} is the unknown you are trying to find.</li>
+        <li>An {term:estimator|estimator} is a statistic used to estimate a population value such as {m:mu} or {m:sigma^2}. A random sample gives a different value each time, so an estimator is a random variable, with a distribution of its own.</li>
+        <li>An {term:estimate|estimate} is the value the estimator takes for one sample of data: a single number. The sample mean {m:bar(X)} is an estimator of {m:mu}, and the mean of the five worms is an estimate of it.</li>
+        <li>The estimator is the rule and the estimate is its answer. A capital {m:bar(X)} is the rule and a small {m:bar(x)} is the number.</li>
+        <li>The rest of this page asks two questions of an estimator. Is it right on average (lessons 2, 3 and 6)? How far is one estimate likely to be from the truth (lesson 5)?</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an estimate of a mean</h3>
+      <p>The burning times, in minutes, of a random sample of 5 candles are 62, 71, 65, 68 and 74. Find an estimate of the population mean burning time, and say which part is the estimator and which is the estimate.</p>
+      <ol class="steps"><li>The estimator of {m:mu} is the sample mean {m:bar(X)}, the rule &ldquo;add the values and divide by the sample size&rdquo;.</li><li>For this sample, {m:bar(x)=frac(62+71+65+68+74, 5)=frac(340, 5)=68}.</li><li>The number 68 minutes is the estimate.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: is it a statistic?</h3>
+      <p>{m:X_1}, {m:X_2}, {m:X_3} and {m:X_4} are a random sample from a population with mean {m:mu} and variance {m:sigma^2}. Which of these are statistics? (a) {m:X_1+X_4} (b) {m:(X_2-mu)^2} (c) the smallest of the four values.</p>
+      <ol class="steps"><li>(a) is worked out from the sample alone, so it is a statistic.</li><li>(b) contains {m:mu}, which is unknown, so it is not a statistic.</li><li>(c) is worked out from the sample alone, so it is a statistic.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two random samples are taken from the same population. Sample A has 8 values with a total of 52, and sample B has 10 values with a total of 71. Find the estimate of the population mean from each sample.</p>
+      <ol class="steps"><li>Sample A: {m:frac(52, 8)=} <span class="blank" data-answers="6.5">___</span>.</li><li>Sample B: {m:frac(71, 10)=} <span class="blank" data-answers="7.1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(52, 8)=6.5} and {m:frac(71, 10)=7.1}. The two estimates differ because the samples differ, but both come from the same estimator, the sample mean.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: statistics, estimators and estimates</h2>
+    <div class="q" data-answers="84" data-mode="value">
+      <p class="qtext">The masses, in grams, of a random sample of 6 tomatoes are 82, 91, 77, 85, 90 and 79. Find an estimate of the population mean mass. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The estimator of a population mean is the sample mean.</li><li>Add the six values, then divide by the number of values.</li></ol>
+      <ul class="wrong">
+        <li data-if="504">That is the total of the six masses. Divide it by the sample size.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(82+91+77+85+90+79, 6)=frac(504, 6)=84}.</p></div>
+    </div>
+    <div class="q" data-answers="30.85" data-mode="value">
+      <p class="qtext">A random sample of 40 values has a total of 1234. Find an estimate of the population mean. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The estimate of a mean is the total divided by the number of values.</li><li>How many values are there?</li></ol>
+      <ul class="wrong">
+        <li data-if="1234">That is the total of the sample. Divide it by the sample size.</li>
+        <li data-if="49360">That multiplies the total by 40. Divide by the sample size.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1234, 40)=30.85}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Three independent readings, from {m:X_1} to {m:X_3}, are taken from a population whose mean {m:mu} and standard deviation {m:sigma} are unknown. Which expression is a statistic?</p>
+      <ul class="options">
+        <li data-why="This contains the unknown population standard deviation, so it cannot be worked out from the sample alone.">{m:frac(X_1-mu, sigma)}</li>
+        <li data-correct>{m:frac(X_1+X_2+X_3, 3)}</li>
+        <li data-why="This contains the unknown population mean, so it cannot be worked out from the sample alone.">{m:X_1+mu}</li>
+      </ul>
+      <ol class="ladder"><li>A statistic is worked out from the sample alone.</li><li>Which option has no unknown population value in it?</li></ol>
+      <div class="solution"><p>The mean of the three values uses only the sample. The other two contain {m:mu} or {m:sigma}, which are unknown.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The mean of a random sample of 5 values is found to be 12.4. What is 12.4?</p>
+      <ul class="options">
+        <li data-why="The estimator is the rule, the capital X-bar, which gives a different value for each sample. 12.4 is the number it gave for this sample.">An estimator of the population mean</li>
+        <li data-why="A sample mean is only a guess at the population mean. A different sample would give a different number.">The population mean</li>
+        <li data-correct>An estimate of the population mean</li>
+      </ul>
+      <ol class="ladder"><li>Is 12.4 a rule, or a number from one sample?</li><li>Would another sample of 5 values give the same number?</li></ol>
+      <div class="solution"><p>12.4 is the value the estimator took for this one sample, so it is an estimate.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Unbiased: right on average</h2>
+    <p><b>An example first.</b> A bag holds four tokens numbered 1, 2, 3 and 4. The mean of the numbers is {m:mu=2.5}, but pretend you do not know it. You draw two tokens at random, putting the first back before the second, and you try two estimators of {m:mu}: the mean of the two numbers, and the larger of the two numbers. There are 16 equally likely pairs. The charts show how each estimator behaves over all 16, with a dashed line at the true mean.</p>
+    <figure class="figure-lg">{fig:estimators-sample-mean}<figcaption>The mean of the two tokens, over all the possible pairs. It is centred on the true mean.</figcaption></figure>
+    <figure class="figure-lg">{fig:estimators-sample-larger}<figcaption>The larger of the two tokens, over all the possible pairs. Most of the weight lies to the right of the true mean.</figcaption></figure>
+    <p>Both estimators can be wrong for a particular pair. The difference is in the long run. The mean of the two is as often too low as too high, so it is right on average. The larger of the two is more often too high than too low, so it overestimates on average.</p>
+    <div class="key">
+      <p><b>Key idea:</b> an estimator {m:T} of a population value {m:theta} is {term:unbiased|unbiased} when</p>
+      <p>{md:E(T)=theta}</p>
+      <ul class="tick">
+        <li>The {term:bias|bias} of {m:T} is {m:E(T)-theta}. An unbiased estimator has a bias of 0. A negative bias means that {m:T} is too small on average, and a positive bias means that it is too big on average.</li>
+        <li><b>What unbiased means.</b> If you could take every sample of the same size, the estimates would average out to {m:theta}. It says nothing about whether the one estimate you have is close. An unbiased estimator can still vary a great deal.</li>
+        <li>The sample mean is an unbiased estimator of {m:mu}, because {m:E(bar(X))=mu} for any population. A single value {m:X_1} is also unbiased, but it varies much more.</li>
+        <li><b>Choosing between unbiased estimators.</b> Prefer the one with the smaller variance. Both are right on average, and the smaller variance means a single estimate is more likely to be close.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the two token estimators</h3>
+      <p>Find the bias of the larger of the two tokens as an estimator of {m:mu=2.5}, and check that the mean of the two is unbiased.</p>
+      <ol class="steps"><li>The larger of the two is 1 for 1 pair, 2 for 3 pairs, 3 for 5 pairs and 4 for 7 pairs, out of 16. So {m:E(T)=frac(1*1+2*3+3*5+4*7, 16)=frac(50, 16)=3.125}.</li><li>The bias is {m:3.125-2.5=0.625}. It is positive, so this estimator is too big on average.</li><li>The mean of the two has {m:E(bar(X))=mu=2.5}, which is the true mean, so its bias is 0 and it is unbiased.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two unbiased estimators</h3>
+      <p>A population has variance 20, and a random sample of 4 values is taken. Compare {m:X_1} and {m:bar(X)} as estimators of {m:mu}.</p>
+      <ol class="steps"><li>Both are unbiased, with {m:E(X_1)=mu} and {m:E(bar(X))=mu}.</li><li>{m:Var(X_1)=20} and {m:Var(bar(X))=frac(20, 4)=5}.</li><li>The sample mean has the smaller variance, so it is the better estimator.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>An estimator {m:T} of {m:theta=60} has {m:E(T)=57}, and another estimator {m:U} of the same value has {m:E(U)=63}. Find the bias of each.</p>
+      <ol class="steps"><li>The bias of {m:T} is {m:57-60=} <span class="blank" data-answers="-3">___</span>.</li><li>The bias of {m:U} is {m:63-60=} <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:57-60=-3} and {m:63-60=3}. Neither is unbiased: {m:T} is 3 too small on average and {m:U} is 3 too big.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: unbiased estimators</h2>
+    <div class="q" data-answers="-0.6" data-mode="value">
+      <p class="qtext">An estimator {m:T} of {m:theta} has {m:E(T)=8.4} when {m:theta=9}. Find the bias of {m:T}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The bias is the expected value of the estimator, less the value it estimates.</li><li>Is the estimator too small or too big on average?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6">That takes the expected value away from {m:theta}, the wrong way round. The estimator is too small on average, so the bias is negative.</li>
+        <li data-if="8.4">That is the expected value of {m:T}. The bias is the expected value less {m:theta}.</li>
+      </ul>
+      <div class="solution"><p>{m:E(T)-theta=8.4-9=-0.6}.</p></div>
+    </div>
+    <div class="q" data-answers="0.75" data-mode="value">
+      <p class="qtext">A population takes the values 2 and 5, each with probability 0.5, so {m:mu=3.5}. Two values are drawn at random with replacement, and {m:T} is the larger of the two. Find the bias of {m:T} as an estimator of {m:mu}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the probability that the larger value is 2, and the probability that it is 5.</li><li>Find the expected value of the larger value, then take away the population mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.25">That is {m:E(T)}. The bias is {m:E(T)} less {m:mu}.</li>
+        <li data-if="-0.75">That takes the expected value away from {m:mu}, the wrong way round. The larger value is too big on average, so the bias is positive.</li>
+      </ul>
+      <div class="solution"><p>The larger is 2 only when both values are 2, with probability {m:0.5*0.5=0.25}, and 5 otherwise, with probability 0.75. So {m:E(T)=2*0.25+5*0.75=4.25}, and the bias is {m:4.25-3.5=0.75}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does it mean to say that {m:T} is an unbiased estimator of {m:theta}?</p>
+      <ul class="options">
+        <li data-why="Unbiased is about the average over all possible samples. One estimate from one sample can be a long way from &theta;.">The value of {m:T} from any one sample equals {m:theta}</li>
+        <li data-why="The smallest variance is a different property. An unbiased estimator can still vary a great deal.">{m:T} has the smallest variance of any estimator</li>
+        <li data-correct>The average of the values of {m:T} over all the possible samples of that size is {m:theta}</li>
+      </ul>
+      <ol class="ladder"><li>Unbiased is a statement about the expected value of the estimator.</li><li>Is it about one sample, or about all of them?</li></ol>
+      <div class="solution"><p>{m:E(T)=theta} says that the estimates are centred on {m:theta}, over every sample that could be drawn.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:T_1} and {m:T_2} are both unbiased estimators of {m:mu}. {m:Var(T_1)=2.4} and {m:Var(T_2)=3.9}. Which should be used?</p>
+      <ul class="options">
+        <li data-correct>{m:T_1}, because it has the smaller variance</li>
+        <li data-why="Both are right on average. The one with the larger variance is more likely to be a long way out, so it is the worse choice.">{m:T_2}, because it has the larger variance</li>
+        <li data-why="Both are unbiased, so the variances can still decide between them.">Neither: there is no way to choose</li>
+      </ul>
+      <ol class="ladder"><li>Both estimators are centred on the right value.</li><li>Which one is likely to be closer to it?</li></ol>
+      <div class="solution"><p>With equal bias, the estimator with the smaller variance gives estimates that are more tightly grouped around {m:mu}.</p></div>
+    </div>
+    <div class="q" data-answers="1.6" data-mode="value">
+      <p class="qtext">An estimator {m:T} of {m:theta} has {m:E(T)=0.625 theta}. The estimator {m:kT} is unbiased. Find {m:k}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(kT)} is {m:k} times {m:E(T)}.</li><li>Set {m:E(kT)} equal to {m:theta} and solve for {m:k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.625">That is the multiplier {m:T} already has. {m:k} is the number that turns {m:0.625 theta} into {m:theta}.</li>
+        <li data-if="0.375">That is the amount by which {m:E(T)} falls short of {m:theta}, as a fraction of {m:theta}. {m:k} multiplies {m:T}.</li>
+      </ul>
+      <div class="solution"><p>{m:E(kT)=k*0.625 theta=theta}, so {m:k=frac(1, 0.625)=1.6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Why the variance estimate divides by n &minus; 1</h2>
+    <p><b>An example first.</b> To estimate the variance {m:sigma^2} of a population you might copy the formula for the variance of data and divide the sum of the squared deviations by {m:n}. Does that work? A population small enough to list every possible sample lets you find out. Suppose the population has three equally likely values, 1, 3 and 8. Its mean is {m:mu=4} and its variance is {m:sigma^2=frac(9+1+16, 3)=frac(26, 3)}. Take every possible sample of size 2, drawing with replacement, so that there are 9 equally likely samples, and compute two estimates from each. {m:V} divides the sum of squared deviations from the sample mean by 2, and {m:s^2} divides it by 1.</p>
+    <div class="worked">
+      <h3>Worked example: every sample of size 2</h3>
+      <p>Find the average value of {m:V} and of {m:s^2} over the 9 equally likely samples.</p>
+      <div class="data-region" role="region" aria-label="The nine samples of size 2 from the values 1, 3 and 8" tabindex="0">
+      <table class="data-table">
+        <caption>The nine samples of size 2 from the values 1, 3 and 8</caption>
+        <thead><tr><th scope="col">Sample values</th><th scope="col">Number of samples</th><th scope="col">Sum of squared deviations</th><th scope="col">{m:s^2} (divide by 1)</th><th scope="col">{m:V} (divide by 2)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Both the same</th><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">1 and 3</th><td>2</td><td>2</td><td>2</td><td>1</td></tr>
+          <tr><th scope="row">1 and 8</th><td>2</td><td>24.5</td><td>24.5</td><td>12.25</td></tr>
+          <tr><th scope="row">3 and 8</th><td>2</td><td>12.5</td><td>12.5</td><td>6.25</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ol class="steps"><li>The values of {m:s^2} add up to {m:3*0+2*2+2*24.5+2*12.5=78} over the 9 samples, so their mean is {m:frac(78, 9)=frac(26, 3)}.</li><li>The values of {m:V} add up to {m:3*0+2*1+2*12.25+2*6.25=39}, so their mean is {m:frac(39, 9)=frac(13, 3)}.</li><li>The mean of {m:s^2} is exactly {m:sigma^2}, so dividing by {m:n-1} is unbiased. The mean of {m:V} is half of {m:sigma^2}, so dividing by {m:n} is too small.</li></ol>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the unbiased estimate of the variance divides by {m:n-1}:</p>
+      <p>{md:s^2=frac(1, n-1) sum(i=1, n) (x_i-bar(x))^2}</p>
+      <ul class="tick">
+        <li>The estimator {m:S^2} built in this way has {m:E(S^2)=sigma^2}, so {m:s^2} is the {term:unbiased-estimate-of-variance|unbiased estimate of the variance}. <b>Dividing by {m:n-1} gives the unbiased estimate, and dividing by {m:n} does not.</b></li>
+        <li>The estimator {m:V}, which divides by {m:n}, has {m:E(V)=frac(n-1, n) sigma^2}. It is too small, with a bias of {m:-frac(sigma^2, n)}, and the bias is largest for small samples.</li>
+        <li><b>Why too small.</b> The deviations are measured from {m:bar(x)}, and the sample mean is the centre that makes the sum of squared deviations as small as it can be. The deviations from {m:mu} are bigger. The division by {m:n-1} makes up for it, and the proof is in &ldquo;Why it works&rdquo;.</li>
+        <li><b>This course always uses divisor {m:n-1} for {m:s^2}.</b> The variance of data, in A-level Statistics, divides by {m:n}, because there the data is all you want to describe. Here the data is a sample used to estimate a population, so it divides by {m:n-1}.</li>
+        <li>If you know the variance of the data, found with divisor {m:n}, multiply it by {m:n} to get the sum of squared deviations, then divide by {m:n-1}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a divisor of n to the unbiased estimate</h3>
+      <p>The variance of 7 values, found with divisor 7, is 5.25. Find the unbiased estimate of the population variance.</p>
+      <ol class="steps"><li>The sum of squared deviations is {m:7*5.25=36.75}.</li><li>{m:s^2=frac(36.75, 6)=6.125}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The variance of 10 values, found with divisor 10, is 3.6. Find the unbiased estimate of the population variance.</p>
+      <ol class="steps"><li>The sum of squared deviations is {m:10*3.6=} <span class="blank" data-answers="36">___</span>.</li><li>{m:s^2=frac(36, 9)=} <span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:10*3.6=36}, and dividing by {m:n-1=9} gives {m:frac(36, 9)=4}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: why n &minus; 1</h2>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">The sum of the squared deviations of 7 values from their mean is 84. Find the unbiased estimate of the population variance. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The unbiased estimate divides by one less than the number of values.</li><li>How many values are there?</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That divides by 7. The unbiased estimate divides by {m:n-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:s^2=frac(84, 7-1)=frac(84, 6)=14}.</p></div>
+    </div>
+    <div class="q" data-answers="10.5" data-mode="value">
+      <p class="qtext">The variance of 5 values, found with divisor 5, is 8.4. Find the unbiased estimate of the population variance. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Turn the variance back into a sum of squared deviations.</li><li>Divide that sum by one less than the number of values.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.4">That is the variance found with divisor 5. The unbiased estimate divides the same sum by 4 in place of 5.</li>
+        <li data-if="6.72">That multiplies by {m:frac(n-1, n)}, which makes the estimate smaller. The estimate must be bigger, so multiply by {m:frac(n, n-1)}.</li>
+      </ul>
+      <div class="solution"><p>The sum of squared deviations is {m:5*8.4=42}, so {m:s^2=frac(42, 4)=10.5}.</p></div>
+    </div>
+    <div class="q" data-answers="49" data-mode="value">
+      <p class="qtext">An estimator {m:V} of a population variance, which divides by the sample size, has {m:E(V)=sigma^2 frac(n-1, n)}. For a population with {m:sigma^2=56} and samples of size 8, find {m:E(V)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Put the sample size and the variance into the formula.</li><li>Is the answer bigger or smaller than the population variance?</li></ol>
+      <ul class="wrong">
+        <li data-if="56">That is the population variance. The estimator that divides by {m:n} is too small on average.</li>
+        <li data-if="64">That multiplies by {m:frac(n, n-1)}, which is the wrong way round. {m:E(V)} is smaller than {m:sigma^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:E(V)=frac(7, 8)*56=49}.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">{m:V} is the estimator that divides the sum of squared deviations by {m:n}, and its bias is {m:-frac(sigma^2, n)}. A population has {m:sigma^2=30}. Find the bias of {m:V} for samples of size 5. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Put the variance and the sample size into the formula.</li><li>Is the estimator too small or too big on average?</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That has the wrong sign. The estimator is too small on average, so the bias is negative.</li>
+        <li data-if="-0.167;-0.17;-0.1667;-1/6">That divides {m:n} by {m:sigma^2}. The bias is {m:sigma^2} divided by {m:n}, with a minus sign.</li>
+      </ul>
+      <div class="solution"><p>{m:-frac(30, 5)=-6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does the estimate of a population variance divide the sum of squared deviations by {m:n-1} in place of {m:n}?</p>
+      <ul class="options">
+        <li data-why="The sample size makes no difference to this: the divisor n is too small on average for every sample size, and most of all for small samples.">Because {m:n} is too big when the sample is small</li>
+        <li data-correct>Because dividing by {m:n} gives an estimator that is too small on average, and dividing by {m:n-1} removes the bias</li>
+        <li data-why="The two divisors give different values, and only one of them is unbiased.">Because it makes no difference which is used</li>
+      </ul>
+      <ol class="ladder"><li>What property does the estimator need?</li><li>Which divisor gives an expected value equal to the population variance?</li></ol>
+      <div class="solution"><p>Dividing by {m:n-1} gives {m:E(S^2)=sigma^2}, so the estimator is unbiased.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. From data and from summary statistics</h2>
+    <p><b>An example first.</b> In practice you meet the unbiased estimate of the variance in two forms. Sometimes you have a list of values and your calculator can do the work. Sometimes you are given only the number of values, their total and the total of their squares. This lesson shows both.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the sum of squared deviations can be found from the two totals,</p>
+      <p><math display="block" alttext="sum of (x minus x bar) squared = sum of x squared minus (sum of x) squared over n"><mo>&Sigma;</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>&minus;</mo><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&minus;</mo><mfrac><msup><mrow><mo>(</mo><mo>&Sigma;</mo><mi>x</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>n</mi></mfrac></math></p>
+      <p>and the unbiased estimate of the variance is that sum divided by {m:n-1}.</p>
+      <ul class="tick">
+        <li>The estimate of the mean is the total <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> divided by {m:n}, and the sum of squared deviations is also <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> less {m:n bar(x)^2}.</li>
+        <li><b>The two keys on your calculator.</b> In its statistics mode, with single-variable data, a calculator gives two standard deviations. One divides by {m:n}. It is often labelled &sigma;<sub>x</sub> or <i>x&sigma;n</i>. The other divides by {m:n-1}, and is often labelled <i>s</i><sub>x</sub> or <i>x&sigma;n&minus;1</i>. For an estimate of a population, use the key that divides by {m:n-1}. The labels differ between calculators, so test yours.</li>
+        <li><b>A check value.</b> Enter 2, 4, 4, 4, 5, 5, 7, 9. The key that divides by {m:n} gives 2, and the key that divides by {m:n-1} gives 2.138, to 4 significant figures. Square the second to get {m:s^2}.</li>
+        <li>If your calculator only gives the key that divides by {m:n}, call its value {m:sigma_x}. Then {m:s^2=frac(n, n-1) sigma_x^2}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a list of data</h3>
+      <p>The honey yields, in kilograms, of 5 beehives are 6, 9, 12, 7 and 11. Find the unbiased estimates of the population mean and variance.</p>
+      <ol class="steps"><li>{m:n=5}, the total of the values is 45, and the total of their squares is {m:36+81+144+49+121=431}.</li><li>{m:bar(x)=frac(45, 5)=9}.</li><li>The sum of squared deviations is {m:431-frac(45^2, 5)=431-405=26}.</li><li>{m:s^2=frac(26, 5-1)=6.5}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from summary statistics</h3>
+      <p>A random sample of 25 values has total 300 and a total of squares of 3750. Find the unbiased estimates of the population mean and variance.</p>
+      <ol class="steps"><li>{m:bar(x)=frac(300, 25)=12}.</li><li>The sum of squared deviations is {m:3750-frac(300^2, 25)=3750-3600=150}.</li><li>{m:s^2=frac(150, 24)=6.25}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A random sample of 11 values has total 88 and a total of squares of 754. Find the unbiased estimate of the population variance.</p>
+      <ol class="steps"><li>The sum of squared deviations is {m:754-frac(88^2, 11)=754-704=} <span class="blank" data-answers="50">___</span>.</li><li>{m:s^2=frac(50, 10)=} <span class="blank" data-answers="5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(88^2, 11)=704}, so the sum of squared deviations is {m:754-704=50}. Then {m:s^2=frac(50, 11-1)=5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from data and from summary statistics</h2>
+    <div class="q" data-answers="8.5" data-mode="value">
+      <p class="qtext">The lengths, in centimetres, of a random sample of 5 pencils are 3, 8, 4, 10 and 5. Find the unbiased estimate of the population variance. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the total of the values and the total of their squares.</li><li>Take the total of the squares away from the total squared over {m:n}, and divide by one less than the number of values.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.8">That divides by 5. The unbiased estimate divides by {m:n-1}.</li>
+        <li data-if="34">That is the sum of squared deviations. Divide it by {m:n-1}.</li>
+      </ul>
+      <div class="solution"><p>The total is 30 and the total of squares is {m:9+64+16+100+25=214}, so the sum of squared deviations is {m:214-frac(30^2, 5)=34}. Then {m:s^2=frac(34, 4)=8.5}.</p></div>
+    </div>
+    <div class="q" data-answers="18.1" data-mode="value">
+      <p class="qtext">A random sample of 18 values has total 216 and a total of squares of 2900. Find the unbiased estimate of the population variance, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The sum of squared deviations is the total of squares less the square of the total, over {m:n}.</li><li>Divide the sum of squared deviations by one less than the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="17.1;17.11;17.111;154/9">That divides by 18. The unbiased estimate divides by {m:n-1}.</li>
+        <li data-if="308">That is the sum of squared deviations. Divide it by {m:n-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:2900-frac(216^2, 18)=2900-2592=308}, so {m:s^2=frac(308, 17)=18.1}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="6.48" data-mode="value">
+      <p class="qtext">For a random sample of 9 values, the calculator key that divides by {m:n} gives 2.4. Find the unbiased estimate of the population variance. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Square the value from the key to get the variance with divisor {m:n}.</li><li>Convert that to the unbiased estimate by multiplying by {m:n} and dividing by {m:n-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.76">That is the variance found with divisor 9, from the wrong key. Multiply it by {m:frac(n, n-1)}.</li>
+        <li data-if="2.4">That is the standard deviation from the wrong key, not a variance of any kind. Square it, then adjust it.</li>
+      </ul>
+      <div class="solution"><p>{m:2.4^2=5.76}, so {m:s^2=frac(9, 8)*5.76=6.48}.</p></div>
+    </div>
+    <div class="q" data-answers="4.73" data-mode="value">
+      <p class="qtext">A random sample of 12 values has mean 7 and a total of squares of 640. Find the unbiased estimate of the population variance, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The sum of squared deviations is the total of squares less {m:n} times the square of the mean.</li><li>Divide it by one less than the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.33;4.333;13/3">That divides by 12. The unbiased estimate divides by {m:n-1}.</li>
+        <li data-if="52">That is the sum of squared deviations. Divide it by {m:n-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:640-12*7^2=640-588=52}, so {m:s^2=frac(52, 11)=4.73}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A calculator in statistics mode shows one standard deviation that divides by {m:n} and one that divides by {m:n-1}. You want the unbiased estimate of a population variance from a sample. What do you do?</p>
+      <ul class="options">
+        <li data-why="The two values are different, and the one that divides by n is too small on average.">Use either: they give the same value</li>
+        <li data-why="The key that divides by n describes the data in front of you, and it is too small as an estimate of the population.">Square the value from the key that divides by {m:n}</li>
+        <li data-correct>Square the value from the key that divides by {m:n-1}</li>
+      </ul>
+      <ol class="ladder"><li>Which divisor gives an unbiased estimate of the variance?</li><li>A variance is the square of a standard deviation.</li></ol>
+      <div class="solution"><p>The key that divides by {m:n-1} gives {m:s}, and its square is the unbiased estimate {m:s^2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The standard error</h2>
+    <p><b>An example first.</b> A sample mean is only an estimate, so you also want to know how far it is likely to be from {m:mu}. <a href="central-limit-theorem.html">The sample mean and the central limit theorem</a> answered this when the population standard deviation {m:sigma} is known: the {term:standard-error|standard error} of the mean is {m:frac(sigma, sqrt(n))}. In practice {m:sigma} is usually not known, and you only have the sample. The natural step is to replace {m:sigma} by its estimate.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when {m:sigma} is not known, estimate the standard error of the sample mean by</p>
+      <p>{md:frac(s, sqrt(n))}</p>
+      <ul class="tick">
+        <li>Here {m:s} is the square root of the unbiased estimate {m:s^2}, found with divisor {m:n-1}.</li>
+        <li>The standard error describes the spread of the sample mean, so it is much smaller than {m:s}. The value {m:s} describes the spread of single values. <b>Never give {m:s} as the standard error of the mean.</b></li>
+        <li>A mean with its standard error tells a reader how far the estimate is likely to be from {m:mu}: the smaller the standard error, the more trust the estimate deserves.</li>
+        <li>To halve the standard error, you need four times as many values.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the standard error from summary statistics</h3>
+      <p>A random sample of 21 values has total 105 and a total of squares of 630. Find the estimated standard error of the sample mean.</p>
+      <ol class="steps"><li>The sum of squared deviations is {m:630-frac(105^2, 21)=630-525=105}, so {m:s^2=frac(105, 20)=5.25}.</li><li>The estimated standard error is {m:sqrt(frac(5.25, 21))=sqrt(0.25)=0.5}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an estimate with its standard error</h3>
+      <p>A random sample of 64 values has mean 30 and {m:s=5.6}. Give the estimate of the population mean and its standard error.</p>
+      <ol class="steps"><li>The estimate of {m:mu} is the sample mean, 30.</li><li>The estimated standard error is {m:frac(5.6, sqrt(64))=frac(5.6, 8)=0.7}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A random sample of 100 values has {m:s=3.5}. Find the estimated standard error of the sample mean.</p>
+      <ol class="steps"><li>{m:sqrt(100)=} <span class="blank" data-answers="10">___</span>.</li><li>{m:frac(3.5, 10)=} <span class="blank" data-answers="0.35">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(s, sqrt(n))=frac(3.5, 10)=0.35}. This is far smaller than the 3.5 that describes a single value.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the standard error</h2>
+    <div class="q" data-answers="0.875" data-mode="value">
+      <p class="qtext">A random sample of 64 values has {m:s^2=49}. Find the estimated standard error of the sample mean. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:s} from {m:s^2}.</li><li>Divide {m:s} by the square root of the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.109;0.11;0.109375;7/64">That divides by 64. Divide by the square root of the sample size.</li>
+        <li data-if="7">That is {m:s}, the spread of single values. The standard error of the mean is smaller.</li>
+      </ul>
+      <div class="solution"><p>{m:s=sqrt(49)=7}, so the standard error is {m:frac(7, sqrt(64))=frac(7, 8)=0.875}.</p></div>
+    </div>
+    <div class="q" data-answers="0.734" data-mode="value">
+      <p class="qtext">A random sample of 26 values has total 130 and a total of squares of 1000. Find the estimated standard error of the sample mean, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the sum of squared deviations, then {m:s^2} with divisor {m:n-1}.</li><li>Take the square root of {m:s^2}, then divide by the square root of the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.74;3.742">That is {m:s}, the spread of single values. The standard error of the mean is smaller.</li>
+        <li data-if="0.538;0.54;0.5385;7/13">That is {m:frac(s^2, n)}, with the square root left out. Take the square root of it.</li>
+      </ul>
+      <div class="solution"><p>{m:1000-frac(130^2, 26)=1000-650=350}, so {m:s^2=frac(350, 25)=14}. The standard error is {m:sqrt(frac(14, 26))=0.734}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.298" data-mode="value">
+      <p class="qtext">The sum of the squared deviations of 45 values from their mean is 176. Find the estimated standard error of the sample mean, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Divide the sum of squared deviations by one less than the number of values.</li><li>Take the square root, and divide by the square root of the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.295;0.29;0.2948">That divides the sum of squared deviations by 45. The unbiased estimate divides by {m:n-1}.</li>
+        <li data-if="0.0889;0.089;0.08889;4/45">That is {m:frac(s^2, n)}, with the square root left out. Take the square root of it.</li>
+        <li data-if="2">That is {m:s}, the spread of single values. The standard error of the mean is smaller.</li>
+      </ul>
+      <div class="solution"><p>{m:s^2=frac(176, 44)=4}, so the standard error is {m:sqrt(frac(4, 45))=0.298}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression is the estimated standard error of the mean of a random sample of {m:n} values, with {m:s} found with divisor {m:n-1}?</p>
+      <ul class="options">
+        <li data-why="This divides by the sample size and not by its square root. The standard error is larger than this.">{m:frac(s, n)}</li>
+        <li data-why="This is the spread of single values. The mean of n values varies less than one value does.">{m:s}</li>
+        <li data-correct>{m:sqrt(frac(s^2, n))}</li>
+      </ul>
+      <ol class="ladder"><li>The standard error is the standard deviation divided by the square root of the sample size.</li><li>Which option has a square root?</li></ol>
+      <div class="solution"><p>The estimate of {m:sigma} is {m:s}, and the standard error of the mean is {m:frac(sigma, sqrt(n))}, so the estimated standard error is {m:frac(s, sqrt(n))}, which is {m:sqrt(frac(s^2, n))}.</p></div>
+    </div>
+    <div class="q" data-answers="2.7" data-mode="value">
+      <p class="qtext">The estimated standard error of the mean of a random sample of 36 values is 0.45. Find {m:s}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard error is {m:s} divided by the square root of the sample size.</li><li>Multiply the standard error by the square root of the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="16.2">That multiplies by 36. Multiply by the square root of the sample size.</li>
+        <li data-if="0.075">That divides by the square root of the sample size, the wrong way round. {m:s} is bigger than the standard error.</li>
+      </ul>
+      <div class="solution"><p>{m:s=0.45*sqrt(36)=0.45*6=2.7}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Checking an estimator for bias [Edexcel]</h2>
+    <p><b>An example first.</b> Suppose you take two independent values, {m:X_1} and {m:X_2}, from a population, and you are asked to judge three estimators of {m:mu}: the mean of the two, a weighted mean that counts the second value three times as much as the first, and the sum of the two divided by 3. The first two look sensible, and the third looks too small. A test for bias settles it: work out {m:E(T)} and compare it with the value being estimated.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for an estimator {m:T=aX_1+bX_2} of {m:mu}, built from independent values, each with mean {m:mu} and variance {m:sigma^2}, the rules for combining random variables from <a href="linear-combinations.html">Combining random variables</a> give</p>
+      <p>{md:E(T)=(a+b) mu}</p>
+      <p>{md:Var(T)=(a^2+b^2) sigma^2}</p>
+      <ul class="tick">
+        <li><b>Unbiased for {m:mu}</b> when the multipliers add up to 1, so that {m:E(T)=mu}. If they add up to some other number, the bias is that number less 1, times {m:mu}. The same works for any number of values.</li>
+        <li><b>Better.</b> Of two unbiased estimators, the one with the smaller variance is better.</li>
+        <li><b>To remove a bias,</b> multiply the estimator by the number that turns its expected value into {m:theta}.</li>
+        <li>The bias can depend on the value being estimated. Set {m:E(T)=theta} and solve to find the value, if any, for which {m:T} is unbiased.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the bias of a simple estimator</h3>
+      <p>{m:T=frac(2X_1+3X_2, 6)} is used to estimate {m:mu}. Find the bias of {m:T}, and an unbiased estimator made from it.</p>
+      <ol class="steps"><li>{m:E(T)=frac(2+3, 6) mu=frac(5, 6) mu}.</li><li>The bias is {m:frac(5, 6) mu-mu=-frac(1, 6) mu}. The estimator is too small on average.</li><li>Multiplying by {m:frac(6, 5)} gives {m:frac(2X_1+3X_2, 5)}, whose multipliers add up to 1, so it is unbiased.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: choosing between two unbiased estimators</h3>
+      <p>{m:T_1=frac(X_1+X_2, 2)} and {m:T_2=frac(X_1+3X_2, 4)} both estimate {m:mu}. Show that both are unbiased, and say which is better.</p>
+      <ol class="steps"><li>The multipliers of {m:T_1} are {m:frac(1, 2)} and {m:frac(1, 2)}, which add up to 1. The multipliers of {m:T_2} are {m:frac(1, 4)} and {m:frac(3, 4)}, which also add up to 1. Both are unbiased.</li><li>{m:Var(T_1)=((frac(1, 2))^2+(frac(1, 2))^2) sigma^2=0.5 sigma^2}.</li><li>{m:Var(T_2)=((frac(1, 4))^2+(frac(3, 4))^2) sigma^2=0.625 sigma^2}.</li><li>{m:T_1} has the smaller variance, so it is the better estimator.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:T=frac(X_1+X_2+X_3, 5)} is used to estimate {m:mu}. Find the bias of {m:T}, as a multiple of {m:mu}.</p>
+      <ol class="steps"><li>The multipliers add up to {m:frac(3, 5)=} <span class="blank" data-answers="0.6">___</span>, so {m:E(T)} is that multiple of {m:mu}.</li><li>The bias is {m:0.6 mu-mu=} <span class="blank" data-answers="-0.4">___</span> {m:mu}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:E(T)=frac(3, 5) mu=0.6 mu}, so the bias is {m:0.6 mu-mu=-0.4 mu}. The estimator is too small on average.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: checking an estimator for bias</h2>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">{m:T=frac(X_1+2X_2, 4)} is used to estimate {m:mu}, and {m:mu=20}. Find the bias of {m:T}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Add up the multipliers to find {m:E(T)} as a multiple of {m:mu}.</li><li>The bias is {m:E(T)} less {m:mu}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is {m:E(T)}. The bias is {m:E(T)} less {m:mu}.</li>
+        <li data-if="5">That has the wrong sign. The estimator is too small on average, so the bias is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:E(T)=frac(1+2, 4)*20=15}, so the bias is {m:15-20=-5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">{m:T=kX_1+0.3X_2+0.5X_3} is an unbiased estimator of {m:mu}. Find {m:k}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>An unbiased estimator of {m:mu} has multipliers that add up to a certain number.</li><li>Take the other two multipliers away from that number.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7">That leaves out the 0.5. All three multipliers must add up to the right total.</li>
+        <li data-if="1.8">That adds the three numbers 1, 0.3 and 0.5. The multipliers, including {m:k}, must add up to 1.</li>
+      </ul>
+      <div class="solution"><p>{m:k+0.3+0.5=1}, so {m:k=0.2}.</p></div>
+    </div>
+    <div class="q" data-answers="16.8" data-mode="value">
+      <p class="qtext">{m:T=0.1X_1+0.4X_2+0.5X_3} is an unbiased estimator of {m:mu}, and the population has {m:sigma^2=40}. Find {m:Var(T)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Each multiplier is squared in a variance.</li><li>Add the squared multipliers, then multiply by the variance of one value.</li></ol>
+      <ul class="wrong">
+        <li data-if="40">That adds the multipliers without squaring them. Each is squared in a variance.</li>
+        <li data-if="0.42">That is the total of the squared multipliers. Multiply it by {m:sigma^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(T)=(0.1^2+0.4^2+0.5^2)*40=0.42*40=16.8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Three independent readings each have mean {m:mu}. Which combination of them is an unbiased estimator of {m:mu}?</p>
+      <ul class="options">
+        <li data-why="The multipliers add up to 0.75, so this estimator is too small on average.">{m:frac(X_1+X_2+X_3, 4)}</li>
+        <li data-why="The multipliers add up to 1.5, so this estimator is too big on average.">{m:frac(X_1+2X_2, 2)}</li>
+        <li data-correct>{m:frac(X_1+2X_2+3X_3, 6)}</li>
+      </ul>
+      <ol class="ladder"><li>Add up the multipliers of each estimator.</li><li>Which total is exactly 1?</li></ol>
+      <div class="solution"><p>The multipliers {m:frac(1, 6)}, {m:frac(2, 6)} and {m:frac(3, 6)} add up to 1, so {m:E(T)=mu}.</p></div>
+    </div>
+    <div class="q" data-answers="7.5" data-mode="value">
+      <p class="qtext">An estimator {m:T} of {m:mu} has {m:E(T)=0.6 mu+3}. For what value of {m:mu} is {m:T} unbiased? Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Unbiased means that the expected value equals {m:mu}.</li><li>Collect the terms in {m:mu} on one side and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That solves {m:0.6 mu=3}. Collect the terms in {m:mu}: {m:mu-0.6 mu=3}.</li>
+        <li data-if="-7.5">That has the wrong sign. Both sides are positive here.</li>
+      </ul>
+      <div class="solution"><p>{m:0.6 mu+3=mu}, so {m:3=0.4 mu} and {m:mu=7.5}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the variance estimate back to the sum of squares</h2>
+    <p>So far you have started with the totals and found {m:s^2}. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the number of values and the totals, the unbiased estimate of the variance.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the unbiased estimate, the number of values and the mean, the total of the squares.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> undo the steps of lesson 4 in reverse order.</p>
+      <ul class="tick">
+        <li>Multiply {m:s^2} by {m:n-1} to get the sum of squared deviations.</li>
+        <li>Add {m:n bar(x)^2}, which is the same as adding the square of the total over {m:n}, to get <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math>.</li>
+        <li>So <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> is {m:(n-1) s^2+n bar(x)^2}.</li>
+        <li>If you are given {m:s}, square it first. If you are given the sum of squared deviations and {m:s^2}, divide to get {m:n-1}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the total of the squares</h3>
+      <p>A random sample of 15 values has mean 4 and {m:s^2=3.5}. Find the total of the squares of the values.</p>
+      <ol class="steps"><li>The sum of squared deviations is {m:14*3.5=49}.</li><li>{m:n bar(x)^2=15*4^2=240}.</li><li>The total of squares is {m:49+240=289}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the total instead of the mean</h3>
+      <p>A random sample of 12 values has total 60 and {m:s^2=2.5}. Find the total of the squares of the values.</p>
+      <ol class="steps"><li>The sum of squared deviations is {m:11*2.5=27.5}.</li><li>The square of the total over {m:n} is {m:frac(60^2, 12)=300}.</li><li>The total of squares is {m:27.5+300=327.5}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A random sample of 20 values has mean 3 and {m:s^2=4}. Find the total of the squares of the values.</p>
+      <ol class="steps"><li>The sum of squared deviations is {m:19*4=} <span class="blank" data-answers="76">___</span>.</li><li>The total of squares is {m:76+20*3^2=76+180=} <span class="blank" data-answers="256">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:19*4=76} and {m:20*3^2=180}, so the total of the squares is {m:76+180=256}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="1732" data-mode="value">
+      <p class="qtext">A random sample of 25 values has mean 8 and {m:s^2=5.5}. Find the total of the squares of the values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply {m:s^2} by one less than the sample size to find the sum of squared deviations.</li><li>Add {m:n} times the square of the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="1737.5">That multiplies {m:s^2} by 25. It must be multiplied by {m:n-1}, which is 24.</li>
+        <li data-if="132">That is the sum of squared deviations. Add {m:n bar(x)^2} to it.</li>
+      </ul>
+      <div class="solution"><p>{m:24*5.5=132} and {m:25*8^2=1600}, so the total of squares is {m:132+1600=1732}.</p></div>
+    </div>
+    <div class="q" data-answers="518.8" data-mode="value">
+      <p class="qtext">A random sample of 10 values has total 70 and {m:s^2=3.2}. Find the total of the squares of the values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The square of the total, over {m:n}, is part of the sum of squared deviations.</li><li>Add that to {m:n-1} times {m:s^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="522">That multiplies {m:s^2} by 10. It must be multiplied by {m:n-1}, which is 9.</li>
+        <li data-if="28.8">That is the sum of squared deviations. Add the square of the total over {m:n} to it.</li>
+      </ul>
+      <div class="solution"><p>{m:9*3.2=28.8} and {m:frac(70^2, 10)=490}, so the total of squares is {m:28.8+490=518.8}.</p></div>
+    </div>
+    <div class="q" data-answers="51" data-mode="value">
+      <p class="qtext">A random sample has {m:s^2=1.5}, and its squared deviations from the mean add up to 75. How many values are in it? Type the whole number only.</p>
+      <ol class="ladder"><li>The sum of squared deviations is {m:n-1} times {m:s^2}.</li><li>Divide to find {m:n-1}, then add 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="50">That is {m:n-1}. The sample size is one more than that.</li>
+      </ul>
+      <div class="solution"><p>{m:n-1=frac(75, 1.5)=50}, so {m:n=51}.</p></div>
+    </div>
+    <div class="q" data-answers="918" data-mode="value">
+      <p class="qtext">A random sample of 9 values has mean 10 and {m:s=1.5}. Find the total of the squares of the values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:s^2} first.</li><li>Multiply it by one less than the sample size, then add {m:n} times the square of the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="912">That uses {m:s} where {m:s^2} belongs. Square {m:s} first.</li>
+        <li data-if="920.25">That multiplies {m:s^2} by 9. It must be multiplied by {m:n-1}, which is 8.</li>
+      </ul>
+      <div class="solution"><p>{m:s^2=1.5^2=2.25}, so the sum of squared deviations is {m:8*2.25=18}. Then the total of squares is {m:18+9*10^2=918}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> the sum of the squared deviations of 10 values from their mean is 72, so the unbiased estimate of the variance is {m:frac(72, 10)=7.2}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="Nothing is wrong with the sum. The slip is in the divisor.">The sum of squared deviations should be 720</li>
+        <li data-correct>She divided by {m:n}. The unbiased estimate divides by {m:n-1}, giving {m:frac(72, 9)=8}</li>
+        <li data-why="Dividing by n gives an estimator that is too small, not an unbiased one.">Nothing: dividing by {m:n} gives the unbiased estimate</li>
+      </ul>
+      <ol class="ladder"><li>Which divisor makes the estimate unbiased?</li><li>How many values are there?</li></ol>
+      <div class="solution"><p>The unbiased estimate divides by {m:n-1=9}, so it is 8.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> a random sample of 16 values has {m:s=6}, so the standard error of the sample mean is 6. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The standard error does involve s, and 6 is not the problem. The slip is in leaving the sample size out.">The standard deviation should be 16</li>
+        <li data-why="A sample of 16 values is large enough to give a standard error. The slip is in what 6 is.">There is no standard error for a sample of 16</li>
+        <li data-correct>6 is the spread of single values. The standard error of the mean is {m:frac(6, sqrt(16))=1.5}</li>
+      </ul>
+      <ol class="ladder"><li>Does 6 describe one value or the mean of 16?</li><li>Divide {m:s} by the square root of the sample size.</li></ol>
+      <div class="solution"><p>The standard error of the sample mean is {m:frac(s, sqrt(n))=frac(6, 4)=1.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> for a random sample of 5 values, the calculator key that divides by {m:n} gives 3.2, so the unbiased estimate of the population variance is {m:3.2^2=10.24}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="Squaring a standard deviation does give a variance. The slip is in which key he used.">He should not have squared the value</li>
+        <li data-why="The two keys give different values, and only one of them gives an unbiased estimate of the variance.">He should have used 3.2 as the standard error</li>
+        <li data-correct>That key divides by {m:n}. The unbiased estimate is {m:frac(5, 4)*10.24=12.8}</li>
+      </ul>
+      <ol class="ladder"><li>Which divisor does the key use?</li><li>Multiply the variance by {m:n} and divide by {m:n-1}.</li></ol>
+      <div class="solution"><p>The key divides by {m:n}, so the estimate is {m:frac(5, 4)*3.2^2=12.8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> &ldquo;{m:T} is an unbiased estimator of {m:theta}, so the value of {m:T} from my sample must equal {m:theta}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Unbiased is about the average over all samples. One sample&rsquo;s estimate can be above or below {m:theta}</li>
+        <li data-why="An unbiased estimator can have a large variance. The error is in thinking that one estimate is exact.">An unbiased estimator must have a variance of 0</li>
+        <li data-why="This is what unbiased means, so it is not the error. The error is in what follows from it.">Nothing: that is what unbiased means</li>
+      </ul>
+      <ol class="ladder"><li>Is unbiased a property of one estimate, or of the estimator?</li><li>Would another sample give the same estimate?</li></ol>
+      <div class="solution"><p>{m:E(T)=theta} describes the centre of the estimates over every sample. A single estimate is usually a little above or below it.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> the estimator {m:T=frac(X_1+X_2, 4)}, built from two readings of mean {m:mu}, is unbiased because it uses both readings. What went wrong?</p>
+      <ul class="options">
+        <li data-why="Using both values is fine. The error is in the multipliers, which must add up to 1.">It should use three values</li>
+        <li data-correct>The multipliers add up to {m:frac(1, 2)}, so {m:E(T)=frac(1, 2) mu}. The estimator is too small on average</li>
+        <li data-why="The variance does not decide whether an estimator is unbiased. The expected value does.">Its variance is too large</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:E(T)} in terms of {m:mu}.</li><li>Does it equal {m:mu}?</li></ol>
+      <div class="solution"><p>{m:E(T)=frac(1+1, 4) mu=frac(1, 2) mu}, which is not {m:mu}, so {m:T} is biased.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">A random sample of 9 values has total 54 and a total of squares of 360. Find the unbiased estimate of the population variance. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the sum of squared deviations from the two totals.</li><li>Divide by one less than the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That divides by 9. The unbiased estimate divides by {m:n-1}.</li>
+        <li data-if="36">That is the sum of squared deviations. Divide it by {m:n-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:360-frac(54^2, 9)=360-324=36}, so {m:s^2=frac(36, 8)=4.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.75" data-mode="value">
+      <p class="qtext">A random sample of 32 values has {m:s^2=18}. Find the estimated standard error of the sample mean. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard error is {m:s} over the square root of the sample size.</li><li>The square root of {m:s^2} over {m:n} does the same thing in one step.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5625">That is {m:frac(s^2, n)}, with the square root left out. Take the square root of it.</li>
+        <li data-if="4.24;4.243">That is {m:s}, the spread of single values. The standard error of the mean is smaller.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(frac(18, 32))=sqrt(0.5625)=0.75}.</p></div>
+    </div>
+    <div class="q" data-answers="3.16" data-mode="value">
+      <p class="qtext">The sum of the squared deviations of 7 values from their mean is 60. Find the unbiased estimate of the population standard deviation, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the unbiased estimate of the variance first.</li><li>Take its square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the unbiased estimate of the variance. The standard deviation is its square root.</li>
+        <li data-if="2.93;2.928">That divides by 7 before taking the square root. The unbiased estimate divides by {m:n-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:s^2=frac(60, 6)=10}, so {m:s=sqrt(10)=3.16}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="-28" data-mode="value">
+      <p class="qtext">{m:T=frac(2X_1+X_2, 5)} is used to estimate {m:mu}, and {m:mu=70}. Find the bias of {m:T}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Add the multipliers to find {m:E(T)} as a multiple of {m:mu}.</li><li>The bias is {m:E(T)} less {m:mu}.</li></ol>
+      <ul class="wrong">
+        <li data-if="42">That is {m:E(T)}. The bias is {m:E(T)} less {m:mu}.</li>
+        <li data-if="28">That has the wrong sign. The estimator is too small on average, so the bias is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:E(T)=frac(2+1, 5)*70=42}, so the bias is {m:42-70=-28}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>The masses, in grams, of a random sample of 40 plums have a total of 1480 and a total of squares of 58504.</p>
+    <div class="q" data-answers="37" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find an unbiased estimate of the population mean mass. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The unbiased estimate of a mean is the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="1480">That is the total. Divide it by the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:bar(x)=frac(1480, 40)=37}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 37</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="96" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find an unbiased estimate of the population variance. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the sum of squared deviations from the two totals.</li><li>Divide by one less than the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="93.6">That divides by 40. The unbiased estimate divides by {m:n-1}.</li>
+        <li data-if="3744">That is the sum of squared deviations. Divide it by {m:n-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:58504-frac(1480^2, 40)=58504-54760=3744}, so {m:s^2=frac(3744, 39)=96}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:58504-frac(1480^2, 40)}</li><li><b>M1</b> for dividing by 39</li><li><b>A1</b> for 96</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.55" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the estimated standard error of the sample mean, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The standard error is {m:s} over the square root of the sample size.</li><li>Use the estimate of the variance from part (b).</li></ol>
+      <ul class="wrong">
+        <li data-if="2.4">That is {m:frac(s^2, n)}, with the square root left out. Take the square root of it.</li>
+        <li data-if="9.8;9.798">That is {m:s}, the spread of single plums. The standard error of the mean is smaller.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sqrt(frac(96, 40))=1.55}, to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sqrt(frac(96, 40))}</li><li><b>A1</b> for 1.55</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0289" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] A second random sample of 60 plums is taken from the same orchard. Take the population mean and the population variance to be your answers to parts (a) and (b). Use the central limit theorem to find the probability that the mean mass of the 60 plums is more than 39.4, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean and the variance of the sample mean of 60 values, from your answers to parts (a) and (b).</li><li>Use the normal distribution function on your calculator, with the standard deviation, not the variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.403;0.4;0.4032">That uses the standard deviation of one plum. Use the standard error of the mean of 60.</li>
+        <li data-if="0.0668;0.067;0.06681">That gives the calculator the variance of the sample mean as the standard deviation. It wants the standard deviation.</li>
+      </ul>
+      <div class="solution">
+        <p>The sample is large, so by the central limit theorem {m:bar(X) ~= N(37, frac(96, 60))=N(37, 1.6)}. Then {m:P(bar(X)>39.4)=0.0289}, to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for the normal distribution with mean 37 and variance 1.6</li><li><b>M1</b> for {m:P(bar(X)>39.4)} using the distribution from the first mark</li><li><b>A1</b> for 0.0289</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>{m:X_1}, {m:X_2} and {m:X_3} are independent values from a population with mean {m:mu} and variance {m:sigma^2}. The statistic {m:T=frac(X_1+2X_2+2X_3, 5)} is used to estimate {m:mu}.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that {m:T} is an unbiased estimator of {m:mu}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:E(T)} from the means of the three values.</li><li>Is the answer {m:mu}?</li></ol>
+      <div class="solution">
+        <p>{m:E(T)=frac(1+2+2, 5) mu=mu}, so {m:T} is unbiased.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:E(T)=frac(1+2+2, 5) mu}</li><li><b>A1</b> for {m:E(T)=mu}, so unbiased</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.36" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Given that {m:Var(T)=k sigma^2}, find {m:k}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Each multiplier is squared in a variance.</li><li>Add the squared multipliers.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That adds the multipliers without squaring them. Each is squared in a variance.</li>
+        <li data-if="1.8">That divides the squares of the multipliers 1, 2 and 2 by 5. Each value is divided by 5 before it is added, so its square is divided by 25.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(T)=frac(1^2+2^2+2^2, 5^2) sigma^2=frac(9, 25) sigma^2}, so {m:k=0.36}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1^2+2^2+2^2, 5^2)}</li><li><b>A1</b> for 0.36</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] A student suggests using the sample mean {m:bar(X)} of the three values instead. Say which of {m:T} and {m:bar(X)} is the better estimator of {m:mu}, and give a reason. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Both estimators are unbiased, so compare their variances.</li><li>Find the variance of {m:bar(X)} for a sample of 3.</li></ol>
+      <div class="solution">
+        <p>{m:Var(bar(X))=frac(sigma^2, 3)}, which is about 0.333 {m:sigma^2}. That is smaller than 0.36 {m:sigma^2}, so {m:bar(X)} is the better estimator.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:Var(bar(X))=frac(sigma^2, 3)} compared with 0.36 {m:sigma^2}</li><li><b>B1</b> for saying that {m:bar(X)} is better, because both are unbiased and it has the smaller variance</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks)</h3>
+    <p>The number of emails a manager receives in one hour is modelled by {m:X sim "Po"(lambda)}, where {m:lambda} is not known. The numbers of emails received in 50 separate hours are recorded, and their total is 130. The sample mean is {m:bar(X)}.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that {m:bar(X)} is an unbiased estimator of {m:lambda}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What is the mean of one hour&rsquo;s count?</li><li>The mean of a sample mean is the mean of one value.</li></ol>
+      <div class="solution">
+        <p>{m:E(bar(X))=E(X)=lambda}, since a Poisson distribution with parameter {m:lambda} has mean {m:lambda}. So {m:bar(X)} is unbiased.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:E(bar(X))=E(X)}</li><li><b>B1</b> for {m:E(X)=lambda}, so unbiased</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.6" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Find an unbiased estimate of {m:lambda}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the estimator from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="130">That is the total. Divide it by the number of hours.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(130, 50)=2.6}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 2.6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.228" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] A Poisson distribution has variance equal to its mean. Use this to estimate the standard error of {m:bar(X)}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The variance of a sample mean is the variance of one value divided by the sample size.</li><li>Use the estimate from part (b) for the variance of one value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.052">That is the variance of the sample mean. The standard error is its square root.</li>
+        <li data-if="1.61;1.612">That is the standard deviation of one hour&rsquo;s count. The standard error of the mean is smaller.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(bar(X))=frac(lambda, 50)}, which is estimated by {m:frac(2.6, 50)=0.052}. The standard error is {m:sqrt(0.052)=0.228}, to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sqrt(frac(2.6, 50))}</li><li><b>A1</b> for 0.228</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.134" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Take {m:lambda} to be your answer to part (b). The numbers of emails in a further 80 separate hours are recorded. Use the central limit theorem to find the probability that the mean number of emails an hour is more than 2.8, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A Poisson distribution has a variance equal to its mean.</li><li>Find the variance of the mean of 80 values, then use the normal distribution function with its square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.451;0.45;0.4506">That uses the standard deviation of one hour&rsquo;s count. Use the standard error of the mean of 80.</li>
+      </ul>
+      <div class="solution">
+        <p>The sample is large, so {m:bar(X) ~= N(2.6, frac(2.6, 80))=N(2.6, 0.0325)}. Then {m:P(bar(X)>2.8)=0.134}, to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for the normal distribution with mean 2.6 and variance 0.0325</li><li><b>M1</b> for {m:P(bar(X)>2.8)} using that distribution</li><li><b>A1</b> for 0.134</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>The times, in seconds, taken by 8 pupils to complete a puzzle are 15, 21, 13, 16, 12, 18, 16 and 17. The pupils are a random sample from a school.</p>
+    <div class="q" data-answers="8" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find an unbiased estimate of the variance of the times for the whole school. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the total of the times and the total of their squares.</li><li>Find the sum of squared deviations, then divide by one less than the number of pupils.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That divides by 8. The unbiased estimate divides by {m:n-1}.</li>
+        <li data-if="56">That is the sum of squared deviations. Divide it by {m:n-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>The total is 128 and the total of squares is 2104, so the sum of squared deviations is {m:2104-frac(128^2, 8)=2104-2048=56}. Then {m:s^2=frac(56, 7)=8}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:2104-frac(128^2, 8)}</li><li><b>M1</b> for dividing by 7</li><li><b>A1</b> for 8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] A student divides the sum of squared deviations by the number of pupils, in place of one less than that. Find the student&rsquo;s estimate of the variance. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the sum of squared deviations from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the unbiased estimate, which divides by 7. The student divides by 8.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(56, 8)=7}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-0.125" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] That estimator has expectation equal to {m:sigma^2} times the sample size less one, over the sample size, so its bias is {m:k sigma^2}. Find {m:k} for these pupils. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The bias is the expected value of the estimator, less {m:sigma^2}.</li><li>Is the estimator too small or too big on average?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.125">That has the wrong sign. The student&rsquo;s estimator is too small on average, so the bias is negative.</li>
+        <li data-if="0.875">That is the expected value as a multiple of {m:sigma^2}. The bias is that multiple less 1.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(V)-sigma^2=frac(7, 8) sigma^2-sigma^2=-frac(1, 8) sigma^2}, so {m:k=-0.125}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(7, 8) sigma^2-sigma^2}</li><li><b>A1</b> for -0.125</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the sample mean is unbiased.</b> Each value has mean {m:mu}, and means add, so {m:E(X_1+X_2+"..."+X_n)=n mu}. Dividing by {m:n} gives {m:E(bar(X))=mu}, whatever the shape of the population.</li>
+      <li><b>Why the estimate of the variance divides by {m:n-1}.</b> Write each deviation from {m:mu} as the deviation from {m:bar(X)} plus the distance {m:bar(X)-mu}. Squaring and adding, the cross terms add up to zero, because the deviations from {m:bar(X)} add up to zero. That leaves {m:sum(i=1, n) (X_i-mu)^2=sum(i=1, n) (X_i-bar(X))^2+n (bar(X)-mu)^2}. Take expected values. The left side gives {m:n sigma^2}. The last term gives {m:n} times {m:Var(bar(X))}, which is {m:n*frac(sigma^2, n)=sigma^2}. So the expected sum of squared deviations from the sample mean is {m:n sigma^2-sigma^2=(n-1) sigma^2}, and dividing by {m:n-1} gives {m:sigma^2}.</li>
+      <li><b>Why the shortcut formula works.</b> Multiply out {m:(x-bar(x))^2} and add. The total <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> minus two times {m:bar(x)} times the total <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math>, plus {m:n bar(x)^2}, leaves <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> less {m:n bar(x)^2}, and {m:n bar(x)^2} is the square of the total over {m:n}.</li>
+      <li><b>Why the standard error uses {m:s}.</b> The standard error {m:frac(sigma, sqrt(n))} contains the unknown {m:sigma}. The best available stand-in is its estimate. The square root of an unbiased estimate of the variance is not exactly unbiased for {m:sigma}, because the square root is curved, but the difference is small for samples of useful size.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Dividing the sum of squared deviations by {m:n} when you want an estimate of a population variance.</li>
+      <li>Giving {m:s} when the question asks for the variance estimate {m:s^2}, or the other way round.</li>
+      <li>Giving {m:s} as the standard error of the mean, and leaving out the division by {m:sqrt(n)}.</li>
+      <li>Using the calculator key that divides by {m:n}.</li>
+      <li>Rounding {m:s^2} before taking its square root.</li>
+      <li>Saying that an unbiased estimator gives the right answer for each sample.</li>
+      <li>Leaving the squares off the multipliers when finding the variance of an estimator.</li>
+      <li>Taking the population value away from the expected value the wrong way round, so that the sign of the bias is wrong.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Estimators are often the starting point of statistical inference modules, where bias, variance and likelihood are studied together. Econometrics courses commonly ask when a fitted line is unbiased, and machine learning modules often describe a trade-off between bias and variance. Survey sampling can also depend on choosing unbiased estimates from a sample.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="estimators">
+      <li><label><input type="checkbox"> say the difference between a statistic, an estimator and an estimate</label></li>
+      <li><label><input type="checkbox"> say what unbiased means, and find the bias of an estimator</label></li>
+      <li><label><input type="checkbox"> say why the estimate of a variance divides by n &minus; 1, and which divisor gives the unbiased estimate</label></li>
+      <li><label><input type="checkbox"> find the unbiased estimates of a mean and a variance from data and from summary statistics</label></li>
+      <li><label><input type="checkbox"> find the estimated standard error of a sample mean</label></li>
+      <li><label><input type="checkbox"> work back from the variance estimate to the total of the squares</label></li>
+      <li><label><input type="checkbox"> check whether an estimator is unbiased, and choose between two unbiased estimators [Edexcel]</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
