@@ -287,7 +287,7 @@ export function forceGraph({ against = 'time', xUnit, points, x, y, shade = null
 // ---------- circleFromAbove ----------
 
 const CIRCLE_ARROW = 100; // the length of a velocity arrow on a circle
-const CIRCLE_PULL = 92; // the length of an arrow that points to the centre
+const CIRCLE_PULL = 76; // the length of an arrow that points to the centre
 const CIRCLE_HEIGHT = 400;
 
 /** A point `distance` from (x, y) in the direction `angle` degrees (anticlockwise from the right; the page's y runs down). */
@@ -324,7 +324,7 @@ export function circleFromAbove({ radiusLabel, speedLabel, accelerationLabel = n
     const [cx, cy, radius] = [360, 200, 140];
     const [px, py] = [cx + radius, cy];
     parts.push(`<circle class="angle-mark" cx="${cx}" cy="${cy}" r="${radius}" stroke-dasharray="3 9" data-circle="path"/>`);
-    parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${cx + 12}" y="${cy + 24}" text-anchor="start">O</text>`);
+    parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${cx - 12}" y="${cy - 12}" text-anchor="end">O</text>`);
     const [sx, sy] = pointAt(cx, cy, radius, 225);
     parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(sx)}" y2="${fmt(sy)}"/><text class="svg-t small" x="${fmt((cx + sx) / 2 - 14)}" y="${fmt((cy + sy) / 2 + 26)}" text-anchor="end">${label(radiusLabel)}</text></g>`);
     parts.push(`<circle class="body-particle" cx="${px}" cy="${py}" r="11" data-point="particle"/>`);
@@ -338,7 +338,9 @@ export function circleFromAbove({ radiusLabel, speedLabel, accelerationLabel = n
       const y = py + offset;
       const data = ` data-kind="${pull.kind}" data-direction="centre" data-${pull.kind === 'force' ? 'force' : 'acceleration'}="${esc(pull.label)}"`;
       parts.push(arrowSvg(px - 14, y, px - 14 - CIRCLE_PULL, y, { kind: pull.kind, data })
-        + `<text class="svg-t alt" x="${px - 14 - CIRCLE_PULL - 8}" y="${y + (offset < 0 ? -10 : offset > 0 ? 28 : 8)}" text-anchor="end">${label(pull.label)}</text>`);
+        + (offset === 0
+          ? `<text class="svg-t alt" x="${px - 14 - CIRCLE_PULL - 8}" y="${y + 8}" text-anchor="end">${label(pull.label)}</text>`
+          : `<text class="svg-t alt" x="${px - 14 - CIRCLE_PULL / 2}" y="${y + (offset < 0 ? -10 : 28)}" text-anchor="middle">${label(pull.label)}</text>`));
     });
     const kinds = ['velocity', ...(forces.length ? ['force'] : []), ...(accelerationLabel === null ? [] : ['acceleration'])];
     parts.push(keySvg(kinds, CIRCLE_HEIGHT - 16));
@@ -354,7 +356,7 @@ export function circleFromAbove({ radiusLabel, speedLabel, accelerationLabel = n
   [['1', first], ['2', second]].forEach(([name, angle]) => {
     const [x, y] = pointAt(cx, cy, radius, angle);
     parts.push(`<line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(x)}" y2="${fmt(y)}"/><circle class="body-particle" cx="${fmt(x)}" cy="${fmt(y)}" r="9" data-point="position-${name}"/>`);
-    const [tx, ty] = pointAt(x, y, 78, angle + 90);
+    const [tx, ty] = pointAt(x, y, 56, angle + 90);
     const data = ` data-kind="velocity" data-direction="tangent" data-velocity="${esc(speedLabel)}" data-position="${name}"`;
     parts.push(arrowSvg(x, y, tx, ty, { kind: 'velocity', data }) + `<text class="svg-t alt" x="${fmt(tx + (name === '1' ? 16 : -16))}" y="${fmt(ty - 10)}" text-anchor="${name === '1' ? 'start' : 'end'}">${label(`v_${name}`)}</text>`);
   });
@@ -371,7 +373,7 @@ export function circleFromAbove({ radiusLabel, speedLabel, accelerationLabel = n
   parts.push(arrowSvg(tailX, tailY, secondX, secondY, { kind: 'velocity', data: ' data-kind="velocity" data-position="2" data-from="common-point"' }));
   parts.push(`<text class="svg-t alt" x="${fmt(firstX - 8)}" y="${fmt(firstY - 12)}" text-anchor="end">${label('v_1')}</text><text class="svg-t alt" x="${fmt(secondX - 8)}" y="${fmt(secondY + 32)}" text-anchor="end">${label('v_2')}</text>`);
   parts.push(arrowSvg(firstX, firstY, secondX, secondY, { kind: 'acceleration', data: ` data-kind="acceleration" data-direction="centre" data-change="${esc(changeLabel)}"` })
-    + `<text class="svg-t alt" x="${fmt(firstX + 16)}" y="${fmt((firstY + secondY) / 2 + 8)}" text-anchor="start">${label(changeLabel)}</text>`);
+    + `<text class="svg-t alt" x="${fmt(firstX - 14)}" y="${fmt((firstY + secondY) / 2 + 8)}" text-anchor="end">${label(changeLabel)}</text>`);
   parts.push(keySvg(['velocity', 'acceleration'], CIRCLE_HEIGHT - 16));
   return wrap('circleFromAbove', { id, title, desc }, WIDTH, CIRCLE_HEIGHT, parts.join(''), ` data-radius="${esc(radiusLabel)}" data-speed="${esc(speedLabel)}" data-angle-swept="${angleSwept}"`);
 }

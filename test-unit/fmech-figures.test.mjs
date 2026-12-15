@@ -169,8 +169,8 @@ test('circleFromAbove refuses bad data', () => {
 });
 
 const PINNED = {
-  circleFromAbove: 'ad87924bdd6e726a',
-  circleFromAboveChange: '6656f3986bb84d9e',
+  circleFromAbove: '8329737e167beb82',
+  circleFromAboveChange: 'a42d20a6ad5bea23',
   collisionLine: '83ecd17ff3fea2e3',
   collisionLineImpulses: 'b5a959a008c92ff2',
   collisionLineWall: 'd193e023fcbd6c4f',
