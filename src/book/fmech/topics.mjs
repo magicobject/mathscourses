@@ -83,6 +83,6 @@ export const TOPICS = [
   t('toppling-sliding', 'Toppling and sliding', 'centres', 3, ['suspended-bodies', 'me:friction', 'me:inclined-planes'], 'Finding the angle at which a body topples or slides, and which happens first', ['aqa', 'edexcel-fm2', 'ocr', 'mei-minor']),
   t('rigid-body-equilibrium', 'Rigid bodies in equilibrium', 'centres', 3, ['me:moments', 'me:friction', 'me:resolving-forces'], 'Finding the forces that hold a body still, and the least friction that will do it', ['aqa', 'ocr', 'mei-minor']),
   // Part 4: topics for one or two boards
-  t('gravitation', 'Newton\u2019s law of gravitation', 'variable', 4, ['further-kinematics', 'variable-force-work', 'circular-motion'], 'Finding a speed from the pull of a planet, and the speed needed to escape it', ['edexcel-fm2']),
+  t('gravitation', 'Newton\u2019s law of gravitation', 'variable', 4, ['further-kinematics', 'circular-motion'], 'Finding a speed from the pull of a planet, and the speed needed to escape it', ['edexcel-fm2']),
   t('work-power-vectors', 'Work and power with vectors', 'energy', 4, ['work-kinetic-energy', 'power', 'momentum-vectors', 'fp:scalar-product'], 'Finding work and power from vectors, and a missing component from the work done', ['ocr']),
 ];

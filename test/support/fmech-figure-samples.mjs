@@ -1,7 +1,7 @@
 // One sample of each figure the Further Mechanics library adds (src/book/fmech/figure-lib.mjs), shared by the unit
 // test (test-unit/fmech-figures.test.mjs) and the browser spec (test/fmech-figures.spec.ts). A kind added in a later
 // batch adds its samples here before any page uses it (docs/further-mechanics-plan.md, stage E3).
-import { collisionLine, energyBars } from '../../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph } from '../../src/book/fmech/figure-lib.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
 
@@ -45,5 +45,20 @@ export const SAMPLES = {
     ],
     hideValues: true,
     ...meta('eh'),
+  }),
+  forceGraph: () => forceGraph({
+    points: [[0, 0], [2, 10], [6, 10], [8, 0]],
+    x: [0, 9, 1],
+    y: [0, 12, 2],
+    shade: { from: 0, to: 8 },
+    ...meta('fg'),
+  }),
+  forceGraphDistance: () => forceGraph({
+    against: 'distance',
+    points: [[0, 0], [3, 8], [5, 0], [6, -4], [7, 0]],
+    x: [0, 8, 1],
+    y: [-6, 10, 2],
+    shade: { from: 0, to: 7 },
+    ...meta('fd'),
   }),
 };

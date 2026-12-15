@@ -121,7 +121,7 @@ The mechanics of A-level Mathematics (the A-level Mechanics course, `me:<id>`), 
 
 | ID | Topic and content | Strand | Needs | Boards | Notes |
 |---|---|---|---|---|---|
-| `gravitation` | **Newton's law of gravitation.** The inverse square law; finding the constant from g at the surface; motion along a line through the centre; escape speed | variable | `further-kinematics`, `variable-force-work`, `circular-motion` | edexcel-fm2 | A-level only (FM2 4.1, motion in one dimension). Circular orbits are not listed |
+| `gravitation` | **Newton's law of gravitation.** The inverse square law; finding the constant from g at the surface; motion along a line through the centre; escape speed | variable | `further-kinematics`, `circular-motion` | edexcel-fm2 | A-level only (FM2 4.1, motion in one dimension). Circular orbits are not listed |
 | `work-power-vectors` | **Work and power with vectors.** Work as F·d; power as F·v; kinetic energy from a velocity vector | energy | `work-kinetic-energy`, `power`, `momentum-vectors`, `fp:scalar-product` | ocr | A-level only (6.02c, 6.02f, 6.02m). MEI excludes the scalar product F·s (Mw3) |
 
 **Count:** 31 topics (10, 12, 7, 2).
@@ -223,5 +223,5 @@ A lesson that only some boards need carries a board tag in its heading and says 
 Possible changes E0 raised but did not make (for the plan's owner to decide):
 - **Projectiles on an inclined plane** are in MEI's major (Mv6, Mv7, range and maximum range up or down a slope). No topic covers them; a Part 4 topic for `mei-major` would.
 - **`variable-force-work` now has two boards** (AQA, OCR A). It stays in Part 2 because AQA has it at AS and the other topics lean on it; moving it to Part 4 is an option.
-- **`gravitation`** lists `variable-force-work` as a need, but Edexcel (its only board) does not list that topic; the need could become `further-kinematics` alone.
+- **`gravitation`** no longer needs `variable-force-work` (owner decision, 15 Dec 2026), because Edexcel (its only board) does not list that topic.
 - **`work-power-vectors`** is OCR A only.

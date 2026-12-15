@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fmech from '../src/book/fmech/figure-lib.mjs';
 import * as mech from '../src/book/mech/figure-lib.mjs';
-import { collisionLine, energyBars, ENERGY_KINDS } from '../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, ENERGY_KINDS } from '../src/book/fmech/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fmech-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -108,12 +108,40 @@ test('energyBars refuses bad data', () => {
   assert.throws(() => energyBars({ states: [state('a', [{ kind: 'kinetic', value: 1 }]), state('b', [{ kind: 'kinetic', value: 1 }])], id: 'x', title: '', desc: 'd' }), /title/);
 });
 
+test('forceGraph is motionGraph with a force on the vertical axis: named axes and units, the area hatched, and its own kind', () => {
+  const svg = SAMPLES.forceGraph();
+  assert.match(svg, /data-figure="forceGraph" data-kind="force-time"/);
+  assert.doesNotMatch(svg, /velocity-time|motionGraph/);
+  assert.match(svg, />F \(N\)</);
+  assert.match(svg, />t \(s\)</);
+  assert.deepEqual(attrs(svg, 'data-points'), ['0,0 2,10 6,10 8,0']);
+  assert.deepEqual(attrs(svg, 'data-from'), ['0']);
+  assert.deepEqual(attrs(svg, 'data-to'), ['8']);
+  const distance = SAMPLES.forceGraphDistance();
+  assert.match(distance, /data-kind="force-distance"/);
+  assert.match(distance, />x \(m\)</);
+  assert.deepEqual(attrs(distance, 'data-points'), ['0,0 3,8 5,0 6,-4 7,0'], 'a force below the axis is drawn below it');
+  assert.match(forceGraph({ points: [[0, 0], [20, 6], [40, 0]], x: [0, 50, 10], y: [0, 8, 2], xUnit: 'ms', ...meta('ms') }), />t \(ms\)</);
+});
+
+test('forceGraph refuses bad data, as motionGraph does', () => {
+  const base = { points: [[0, 0], [2, 4], [4, 0]], x: [0, 5, 1], y: [0, 5, 1], ...meta('x') };
+  assert.throws(() => forceGraph({ ...base, against: 'speed' }), /time" or "distance/);
+  assert.throws(() => forceGraph({ ...base, points: [[0, 0], [2, 9], [4, 0]] }), /outside the axes/);
+  assert.throws(() => forceGraph({ ...base, points: [[0, 0], [0, 4], [4, 0]] }), /times must increase/);
+  assert.throws(() => forceGraph({ ...base, shade: { from: 3, to: 1 } }), /upwards/);
+  assert.throws(() => forceGraph({ ...base, title: ' ' }), /title/);
+  assert.throws(() => forceGraph({ ...base, desc: '' }), /desc/);
+});
+
 const PINNED = {
   collisionLine: '83ecd17ff3fea2e3',
   collisionLineImpulses: '520d71b998f41893',
   collisionLineWall: 'd193e023fcbd6c4f',
   energyBars: '551bd577f8cff8bb',
   energyBarsHidden: '8138593d74cbc338',
+  forceGraph: 'd21fe1c18a822211',
+  forceGraphDistance: '9c952dc9cd8fb223',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {

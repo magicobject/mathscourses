@@ -10,13 +10,15 @@
 // test-unit/fmech-figures.test.mjs and a browser check in test/fmech-figures.spec.ts):
 //   collisionLine({ bodies, positive, wall, impulses })   "Before" and "After" rows of a collision on one track
 //   energyBars({ states, hideValues })                    stacked energy bars at two or three positions
+//   forceGraph({ against, points, ... })                  force against time (or distance), the area hatched (a thin
+//                                                          wrapper of motionGraph)
 //
-// The other kinds the plan names (circleFromAbove, conicalPendulum, springLine, forceGraph, momentumTriangle,
+// The other kinds the plan names (circleFromAbove, conicalPendulum, springLine, momentumTriangle,
 // obliqueImpact, verticalCircle, referenceCircle, lamina, solidProfile, tiltedBody) are added, each with its sample
 // and tests, in the batch whose first page uses it (plan section 9), and reviewed before any page uses them.
 // Styles are in public/css/book-mech.css and public/css/book-fmech.css.
 import { label } from '../alevel/figure-lib.mjs';
-import { DRAWING_HELPERS } from '../mech/figure-lib.mjs';
+import { DRAWING_HELPERS, motionGraph } from '../mech/figure-lib.mjs';
 
 export { forceDiagram, inclinedPlane, pulleySystem, beam, motionGraph, motionLine, projectilePath } from '../mech/figure-lib.mjs';
 
@@ -256,4 +258,26 @@ export function energyBars({ states, hideValues = false, unit = 'J', id, title, 
   parts.push(`<g class="key">${keyItems.join('')}</g>`);
   const height = keyTop + present.length * KEY_ROW + 8;
   return wrap('energyBars', { id, title, desc }, WIDTH, height, parts.join(''), ` data-states="${states.length}"${hideValues ? ' data-hide-values="true"' : ''}`, hatchPatterns(id));
+}
+
+// ---------- forceGraph ----------
+
+const FORCE_GRAPH_AXES = Object.freeze({
+  time: { xName: 't', xUnit: 's' },
+  distance: { xName: 'x', xUnit: 'm' },
+});
+
+/**
+ * A graph of force (in newtons) against time (in seconds) or against distance (in metres), with the area under it hatched
+ * (the impulse, or the work done). It is motionGraph with a force on the vertical axis, so every option of motionGraph
+ * that makes sense here works the same way: points [[x, F], ...] joined by straight lines (the horizontal values must
+ * increase), x and y as [min, max, step] with the axes crossing at 0 (a force below the axis is negative), shade
+ * { from, to, split? }, marks [{ t, y, label }] and hideTickLabels for a figure that must not show a value.
+ * against: 'time' (the default) or 'distance'. xUnit overrides the unit of the horizontal axis (for example 'ms').
+ */
+export function forceGraph({ against = 'time', xUnit, points, x, y, shade = null, marks = [], hideTickLabels = {}, id, title, desc }) {
+  if (!(against in FORCE_GRAPH_AXES)) throw new Error(`forceGraph: against is "time" or "distance", not "${against}"`);
+  const axis = FORCE_GRAPH_AXES[against];
+  const svg = motionGraph({ kind: 'velocity-time', yName: 'F', yUnit: 'N', xName: axis.xName, xUnit: xUnit ?? axis.xUnit, points, x, y, shade, marks, hideTickLabels, tickHalo: true, id, title, desc });
+  return svg.replace('data-figure="motionGraph"', 'data-figure="forceGraph"').replaceAll('data-kind="velocity-time"', `data-kind="force-${against}"`);
 }

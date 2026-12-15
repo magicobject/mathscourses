@@ -127,7 +127,7 @@ Needs within this course (the full list, with the needs in other courses, is in 
 | `centre-of-mass-integration` | `centre-of-mass-laminas` |
 | `centre-of-mass-solids` | `centre-of-mass-integration` |
 | `toppling-sliding` | `suspended-bodies` |
-| `gravitation` | `further-kinematics`, `variable-force-work`, `circular-motion` |
+| `gravitation` | `further-kinematics`, `circular-motion` (owner decision, 15 Dec 2026: it no longer needs `variable-force-work`, which Edexcel does not list) |
 | `work-power-vectors` | `work-kinetic-energy`, `power`, `momentum-vectors` |
 
 Four chains run through the course: collisions (`momentum-impulse` to `oblique-impact-spheres`), energy (`work-kinetic-energy` to `elastic-energy` and `oscillating-springs`), circles (`circular-motion` to `leaving-the-circle`) and centres of mass (`centre-of-mass-particles` to `toppling-sliding`). The variable-force topics start from `further-kinematics`.
@@ -843,7 +843,7 @@ A **scaffolding plan** (H topics) has three parts: **Steps** (the small steps th
 - Figures: a planet with the particle at distance x from the centre and the dotted force arrow; `forceGraph` of force against distance with the area for the work hatched; `circleFromAbove` for an orbit.
 - Notes on letters: on this page R is the planet's radius (no normal reaction appears) and G is not used (the constant is k, found from g).
 - Glossary: inverse square law, escape speed, orbit.
-- Links: back `further-kinematics`, `variable-force-work`, `circular-motion`.
+- Links: back `further-kinematics`, `circular-motion` (owner decision, 15 Dec 2026: no longer `variable-force-work`).
 - Uni: gravitation is central to physics and astrophysics degrees (orbits, Kepler's laws, potential energy and fields) and to aerospace engineering (launch and orbit design); the inverse square law is met again for electric forces, with the same mathematics.
 - **Scaffolding plan.**
   - Steps: (a) numbers: the same mass weighed at one, two and three planet radii from the centre (misconception: g is 9.8 everywhere; distance is height above the ground); (b) fit the constant so that the law gives mg at the surface (misconception: the constant must be looked up); (c) equation of motion with x from the centre and the positive direction outward, so the force is negative; (d) v (dv)/(dx) from `further-kinematics`, integrated with limits; (e) read the result: greatest distance where v = 0; (f) what if v never reaches 0? The escape speed, found as a limit; (g) compare with mgh for a small height to show the old formula is the new one's approximation.
