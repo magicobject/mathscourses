@@ -296,8 +296,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
   }
   for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(49);
-  expect(qs.length).toBe(60);
-  expect(qs.filter((q) => q.type === 'mc').length).toBe(11);
+  expect(qs.length).toBe(61);
+  expect(qs.filter((q) => q.type === 'mc').length).toBe(12);
   expect(problems).toEqual([]);
 });
 
@@ -409,6 +409,11 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
     if (a !== 0 || b !== 0) expect(close(finv(a), -b) && close(finv(-a), b)).toBe(false);
   }
   expect(correctText('reflected in which line')).toBe('The line y = x');
+  // self-inverse: ff(x) = x for 6/x, but x + 6 and 6x give x + 12 and 36x
+  const selfInv = [(x: number) => 6 / x, (x: number) => x + 6, (x: number) => 6 * x];
+  expect(selfInv.map((g) => [0.5, 2, -3, 7].every((x) => close(g(g(x)), x)))).toEqual([true, false, false]);
+  expect([selfInv[1](selfInv[1](1)), selfInv[2](selfInv[2](1))]).toEqual([1 + 12, 36]);
+  expect(correctText('Which of these functions is self-inverse')).toBe('f(x) = 6 over x, for x not 0');
   expect(options('reflected in which line')[1].text).toBe('The x-axis');
   // V = 20000 e^(-0.3 t) for t >= 0: starts at 20000, falls, never reaches 0
   const V = (t: number) => 20000 * Math.exp(-0.3 * t);

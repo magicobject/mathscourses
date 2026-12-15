@@ -92,28 +92,28 @@
       <h3>Worked example: a first inverse</h3>
       <p>Find the inverse of {m:M=mat(3, 1; 5, 2)}.</p>
       <ol class="steps"><li>The determinant is {m:dmat(3, 1; 5, 2)=3*2-1*5=6-5=1}, so you divide by 1.</li><li>Swap {m:3} and {m:2}. Change the signs of {m:1} and {m:5}.</li></ol>
-      <p>{m:M^(-1)=mat(2, -1; -5, 3)=mat(2, -1; -5, 3)}. Check: {m:mat(3, 1; 5, 2)mat(2, -1; -5, 3)=mat(1, 0; 0, 1)}, the identity matrix.</p>
+      <p>{m:M^(-1)=mat(2, -1; -5, 3)}. Check: {m:mat(3, 1; 5, 2)mat(2, -1; -5, 3)=mat(1, 0; 0, 1)}, the identity matrix.</p>
     </div>
 
     <div class="worked">
       <h3>Worked example: negative entries</h3>
       <p>Find the inverse of {m:M=mat(2, -3; -1, 2)}.</p>
       <ol class="steps"><li>The determinant is {m:dmat(2, -3; -1, 2)=2*2-(-3)*(-1)=4-3=1}.</li><li>Swap {m:2} and {m:2}, which does nothing here. The signs of {m:-3} and {m:-1} change, to {m:3} and {m:1}.</li></ol>
-      <p>{m:M^(-1)=mat(2, 3; 1, 2)=mat(2, 3; 1, 2)}.</p>
+      <p>{m:M^(-1)=mat(2, 3; 1, 2)}.</p>
     </div>
 
     <div class="worked">
       <h3>Worked example: a matrix with a zero</h3>
       <p>Find the inverse of {m:M=mat(1, 0; 5, 1)}. This is a <b>shear</b>: the points on the y-axis stay where they are, and every other point slides parallel to the y-axis, up by 5 times its x-coordinate. So {m:(1, 0)} goes to {m:(1, 5)}, and {m:(0, 1)} stays where it is.</p>
       <ol class="steps"><li>The determinant is {m:dmat(1, 0; 5, 1)=1*1-0*5=1-0=1}.</li><li>Swap {m:1} and {m:1}. The sign of {m:5} changes. The sign of {m:0} changes too, but zero stays zero.</li></ol>
-      <p>{m:M^(-1)=mat(1, 0; -5, 1)=mat(1, 0; -5, 1)}. The inverse slides each point back down by 5 times its x-coordinate.</p>
+      <p>{m:M^(-1)=mat(1, 0; -5, 1)}. The inverse slides each point back down by 5 times its x-coordinate.</p>
     </div>
 
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find the inverse of {m:mat(5, 3; 3, 2)}.</p>
       <ol class="steps"><li>The determinant: {m:5*2-3*3=}<span class="blank" data-answers="1">___</span>.</li><li>The top left entry of the inverse is {m:d} divided by the determinant: {m:2/1=}<span class="blank" data-answers="2">___</span>.</li><li>The top right entry is {m:-b} divided by the determinant: {m:(-3)/1=}<span class="blank" data-answers="-3">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:M^(-1)=mat(2, -3; -3, 5)=mat(2, -3; -3, 5)}. The inverse is {m:mat(2, -3; -3, 5)}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:M^(-1)=mat(2, -3; -3, 5)}. The inverse is {m:mat(2, -3; -3, 5)}.</p></details>
     </div>
 
   </div>
@@ -128,7 +128,7 @@
         <li data-if="1">You swapped the main diagonal but did not change the signs of {m:1} and {m:3}. The other two entries change sign.</li>
         <li data-if="3">You swapped {m:1} and {m:3} in place of changing their signs. They stay where they are, and each changes sign.</li>
       </ul>
-      <div class="solution"><p>{m:dmat(2, 1; 3, 2)=2*2-1*3=4-3=1}. {m:M^(-1)=mat(2, -1; -3, 2)=mat(2, -1; -3, 2)}.</p></div>
+      <div class="solution"><p>{m:dmat(2, 1; 3, 2)=2*2-1*3=4-3=1}. {m:M^(-1)=mat(2, -1; -3, 2)}.</p></div>
     </div>
 
     <div class="key" id="how-to-type-matrix">
@@ -150,7 +150,7 @@
         <li data-if="5, -2 | -7, 3">You left {m:5} and {m:3} where they were. The inverse swaps the two numbers on the main diagonal.</li>
         <li data-if="3, 2 | 7, 5">You swapped the main diagonal but did not change the signs of {m:2} and {m:7}. The other two entries change sign.</li>
       </ul>
-      <div class="solution"><p>{m:dmat(5, 2; 7, 3)=5*3-2*7=15-14=1}. {m:M^(-1)=mat(3, -2; -7, 5)=mat(3, -2; -7, 5)}.</p></div>
+      <div class="solution"><p>{m:dmat(5, 2; 7, 3)=5*3-2*7=15-14=1}. {m:M^(-1)=mat(3, -2; -7, 5)}.</p></div>
     </div>
 
     <div class="q" data-answers="7, -3 | -2, 1" data-mode="matrix" data-rows="2" data-cols="2">
@@ -160,7 +160,7 @@
         <li data-if="7, 3 | 2, 1">You swapped the main diagonal but did not change the signs of {m:3} and {m:2}. The other two entries change sign.</li>
         <li data-if="1, -3 | -2, 7">You left {m:1} and {m:7} where they were. The inverse swaps the two numbers on the main diagonal.</li>
       </ul>
-      <div class="solution"><p>{m:dmat(1, 3; 2, 7)=1*7-3*2=7-6=1}. {m:M^(-1)=mat(7, -3; -2, 1)=mat(7, -3; -2, 1)}.</p></div>
+      <div class="solution"><p>{m:dmat(1, 3; 2, 7)=1*7-3*2=7-6=1}. {m:M^(-1)=mat(7, -3; -2, 1)}.</p></div>
     </div>
 
     <div class="q" data-type="mc">
@@ -171,7 +171,7 @@
         <li data-why="The signs have changed, but the diagonal has not been swapped. Multiplying by the matrix gives 16-3=13 in the top left, not 1.">{m:mat(4, -3; -1, 1)}</li>
       </ul>
       <ol class="ladder"><li>First find the determinant of {m:mat(4, 3; 1, 1)}.</li><li>The determinant is {m:dmat(4, 3; 1, 1)=4*1-3*1=4-3=1}, so swap the diagonal and change the other two signs.</li></ol>
-      <div class="solution"><p>{m:dmat(4, 3; 1, 1)=4*1-3*1=4-3=1}. {m:M^(-1)=mat(1, -3; -1, 4)=mat(1, -3; -1, 4)}.</p></div>
+      <div class="solution"><p>{m:dmat(4, 3; 1, 1)=4*1-3*1=4-3=1}. {m:M^(-1)=mat(1, -3; -1, 4)}.</p></div>
     </div>
 
     <div class="q" data-answers="1" data-mode="value">
@@ -200,7 +200,7 @@
       <ul class="wrong">
         <li data-if="0, 1 | -1, 0">You swapped the main diagonal but did not change the signs of {m:1} and {m:-1}. The other two entries change sign.</li>
       </ul>
-      <div class="solution"><p>{m:dmat(0, 1; -1, 0)=0*0-1*(-1)=0-(-1)=1}. {m:M^(-1)=mat(0, -1; 1, 0)=mat(0, -1; 1, 0)}.</p></div>
+      <div class="solution"><p>{m:dmat(0, 1; -1, 0)=0*0-1*(-1)=0-(-1)=1}. {m:M^(-1)=mat(0, -1; 1, 0)}.</p></div>
     </div>
 
     <div class="q" data-answers="3" data-mode="value">
@@ -210,7 +210,7 @@
         <li data-if="2">You left {m:3} and {m:2} where they were. The inverse swaps the two numbers on the main diagonal.</li>
         <li data-if="-3">You took the determinant the wrong way round, as {m:-1} in place of {m:1}, so every entry has the wrong sign.</li>
       </ul>
-      <div class="solution"><p>{m:dmat(3, 5; 1, 2)=3*2-5*1=6-5=1}. {m:M^(-1)=mat(2, -5; -1, 3)=mat(2, -5; -1, 3)}.</p></div>
+      <div class="solution"><p>{m:dmat(3, 5; 1, 2)=3*2-5*1=6-5=1}. {m:M^(-1)=mat(2, -5; -1, 3)}.</p></div>
     </div>
 
   </div>
@@ -625,7 +625,7 @@
     <div class="worked">
       <h3>Worked example: a rotation</h3>
       <p>Find the inverse of the rotation through {m:90deg} anticlockwise about the origin, which has matrix {m:mat(0, -1; 1, 0)}.</p>
-      <ol class="steps"><li>{m:dmat(0, -1; 1, 0)=0*0-(-1)*1=0-(-1)=1}.</li><li>{m:M^(-1)=mat(0, 1; -1, 0)=mat(0, 1; -1, 0)}.</li></ol>
+      <ol class="steps"><li>{m:dmat(0, -1; 1, 0)=0*0-(-1)*1=0-(-1)=1}.</li><li>{m:M^(-1)=mat(0, 1; -1, 0)}.</li></ol>
       <p>{m:mat(0, 1; -1, 0)} is the rotation through {m:90deg} clockwise, which undoes the first one.</p>
     </div>
 
@@ -997,7 +997,7 @@
       <h3>Worked example: from the images to the inverse</h3>
       <p>A transformation {m:T} sends {m:(1, 0)} to {m:(3, 1)} and {m:(0, 1)} to {m:(2, 1)}. Find the matrix of the transformation that undoes {m:T}.</p>
       <ol class="steps"><li>The images are the columns, so {m:T=mat(3, 2; 1, 1)}.</li><li>{m:dmat(3, 2; 1, 1)=3*1-2*1=3-2=1}.</li></ol>
-      <p>{m:T^(-1)=mat(1, -2; -1, 3)=mat(1, -2; -1, 3)}. Check: {m:mat(3, 2; 1, 1)mat(1, -2; -1, 3)=mat(1, 0; 0, 1)}.</p>
+      <p>{m:T^(-1)=mat(1, -2; -1, 3)}. Check: {m:mat(3, 2; 1, 1)mat(1, -2; -1, 3)=mat(1, 0; 0, 1)}.</p>
     </div>
 
   </div>
@@ -1013,7 +1013,7 @@
         <li data-if="2, -1 | -7, 4">You swapped the main diagonal but did not change the signs of {m:-1} and {m:-7}. The other two entries change sign.</li>
         <li data-if="4, 1 | 7, 2">You left {m:4} and {m:2} where they were. The inverse swaps the two numbers on the main diagonal.</li>
       </ul>
-      <div class="solution"><p>{m:M=(M^(-1))^(-1)}. {m:dmat(4, -1; -7, 2)=4*2-(-1)*(-7)=8-7=1}. {m:M=mat(2, 1; 7, 4)=mat(2, 1; 7, 4)}.</p></div>
+      <div class="solution"><p>{m:M=(M^(-1))^(-1)}. {m:dmat(4, -1; -7, 2)=4*2-(-1)*(-7)=8-7=1}. {m:M=mat(2, 1; 7, 4)}.</p></div>
     </div>
 
     <div class="q" data-answers="3, 1 | 4, 2" data-mode="matrix" data-rows="2" data-cols="2">
@@ -1033,7 +1033,7 @@
         <li data-if="-7">You lost a sign. {m:15-2k=1} gives {m:-2k=-14}, and dividing {m:-14} by {m:-2} gives {m:+7}.</li>
         <li data-if="8">That gives a determinant of {m:15-16=-1}. The numbers in the inverse have no fraction in front, so the determinant is {m:1}.</li>
       </ul>
-      <div class="solution"><p>{m:15-2k=1} gives {m:2k=14} and {m:k=7}. Check: {m:dmat(5, 2; 7, 3)=5*3-2*7=15-14=1} and {m:M^(-1)=mat(3, -2; -7, 5)=mat(3, -2; -7, 5)}.</p></div>
+      <div class="solution"><p>{m:15-2k=1} gives {m:2k=14} and {m:k=7}. Check: {m:dmat(5, 2; 7, 3)=5*3-2*7=15-14=1} and {m:M^(-1)=mat(3, -2; -7, 5)}.</p></div>
     </div>
 
     <div class="q" data-answers="4" data-mode="value">
