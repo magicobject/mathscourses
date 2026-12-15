@@ -212,7 +212,7 @@
     </div>
     <div class="q" data-answers="0.2275" data-mode="value">
       <p class="qtext">{m:X sim "Geo"(0.35)}. Find {m:P(X=2)}. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>One failure, then a success.</li><li>{m:1-p=0.65}.</li></ol>
+      <ol class="ladder"><li>One failure, then a success.</li><li>Work out {m:1-p}, then multiply by {m:p}.</li></ol>
       <ul class="wrong">
         <li data-if="0.1225">That is {m:0.35^2}, two successes. {m:X=2} is one failure, then the success.</li>
       </ul>
@@ -363,7 +363,7 @@
     </div>
     <div class="q" data-answers="7.78" data-mode="value">
       <p class="qtext">{m:X sim "Geo"(0.3)}. Find {m:Var(X)}, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>{m:Var(X)=frac(1-p, p^2)}.</li><li>{m:p^2=0.09}.</li></ol>
+      <ol class="ladder"><li>{m:Var(X)=frac(1-p, p^2)}.</li><li>Square {m:p} first, then divide.</li></ol>
       <ul class="wrong">
         <li data-if="2.33">That is {m:frac(1-p, p)}. The denominator is {m:p^2}.</li>
       </ul>
@@ -393,7 +393,7 @@
         <li data-why="A probability cannot be more than 1. The mean is 1/p, so p is 1/4.">4</li>
         <li data-why="0.75 is 1 &minus; p, the probability of failure.">0.75</li>
       </ul>
-      <ol class="ladder"><li>{m:E(X)=frac(1, p)}.</li><li>Solve {m:frac(1, p)=4}.</li></ol>
+      <ol class="ladder"><li>{m:E(X)=frac(1, p)}.</li><li>Set {m:frac(1, p)} equal to the given mean and solve.</li></ol>
       <div class="solution"><p>{m:frac(1, p)=4}, so {m:p=frac(1, 4)=0.25}.</p></div>
     </div>
   </div>
@@ -440,7 +440,7 @@
     <h2>Check your knowledge: how many trials</h2>
     <div class="q" data-answers="11" data-mode="value">
       <p class="qtext">{m:X sim "Geo"(0.2)}. Find the smallest {m:n} such that {m:P(X<=n)>=0.9}. Type the number only.</p>
-      <ol class="ladder"><li>Write {m:1-0.8^n>=0.9} and get {m:0.8^n} on its own.</li><li>Take logarithms, and watch the direction of the inequality.</li></ol>
+      <ol class="ladder"><li>Write {m:P(X<=n)=1-(1-p)^n} as an inequality and get the power on its own.</li><li>Take logarithms, and watch the direction of the inequality.</li></ol>
       <ul class="wrong">
         <li data-if="10">The bound is 10.32, and {m:n} must be at least that. 10 is too small: {m:P(X<=10)=0.8926}. Round up.</li>
       </ul>
@@ -456,7 +456,7 @@
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">{m:X sim "Geo"(0.28)}. Find the largest {m:n} such that {m:P(X>n)>=0.2}. Type the number only.</p>
-      <ol class="ladder"><li>{m:P(X>n)=0.72^n}.</li><li>Solve {m:0.72^n>=0.2}, reversing the inequality when you divide by a negative logarithm.</li></ol>
+      <ol class="ladder"><li>{m:P(X>n)=(1-p)^n}.</li><li>Solve the inequality, reversing the inequality when you divide by a negative logarithm.</li></ol>
       <ul class="wrong">
         <li data-if="5">{m:0.72^5=0.1935}, which is below 0.2. The bound is 4.90, and {m:n} must be at most that.</li>
       </ul>
@@ -534,7 +534,7 @@
     </div>
     <div class="q" data-answers="12" data-mode="value">
       <p class="qtext">{m:H_0}: {m:p=0.35} and {m:H_1}: {m:p<0.35}, at the 1% level. The critical region is {m:X>=c}. Find {m:c}. Type the number only.</p>
-      <ol class="ladder"><li>You need {m:0.65^(c-1)<=0.01}.</li><li>Solve for {m:c-1} with logarithms, then add 1.</li></ol>
+      <ol class="ladder"><li>You need {m:P(X>=c)=(1-p)^(c-1)} to be at most the significance level.</li><li>Solve for {m:c-1} with logarithms, then add 1.</li></ol>
       <ul class="wrong">
         <li data-if="11">That is {m:c-1}. Add 1: {m:P(X>=11)=0.65^10=0.0135}, which is more than 0.01.</li>
       </ul>
@@ -629,7 +629,7 @@
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="0.4" data-mode="value">
       <p class="qtext">{m:X sim "Geo"(p)} and {m:P(X>2)=0.36}. Find {m:p}. Type the number only.</p>
-      <ol class="ladder"><li>{m:(1-p)^2=0.36}.</li><li>Take the positive square root to find {m:1-p}.</li></ol>
+      <ol class="ladder"><li>{m:P(X>2)=(1-p)^2}.</li><li>Take the positive square root to find {m:1-p}.</li></ol>
       <ul class="wrong">
         <li data-if="0.6">That is {m:1-p}. Take it away from 1.</li>
       </ul>
@@ -645,7 +645,7 @@
     </div>
     <div class="q" data-answers="0.6" data-mode="value">
       <p class="qtext">{m:X sim "Geo"(p)}, {m:P(X=2)=0.24} and {m:p>0.5}. Find {m:p}. Type the number only.</p>
-      <ol class="ladder"><li>{m:(1-p)p=0.24} is a quadratic in {m:p}.</li><li>It has two roots. Which one is more than 0.5?</li></ol>
+      <ol class="ladder"><li>{m:P(X=2)=(1-p)p} gives a quadratic in {m:p}.</li><li>It has two roots. Which one is more than 0.5?</li></ol>
       <ul class="wrong">
         <li data-if="0.4">That solves the equation, but it is less than 0.5.</li>
       </ul>
@@ -653,7 +653,7 @@
     </div>
     <div class="q" data-answers="0.8" data-mode="value">
       <p class="qtext">{m:X sim "Geo"(p)} and {m:Var(X)=0.3125}. Find {m:p}. Type the number only.</p>
-      <ol class="ladder"><li>{m:frac(1-p, p^2)=0.3125}. Multiply both sides by {m:p^2}.</li><li>Solve the quadratic, and keep the root between 0 and 1.</li></ol>
+      <ol class="ladder"><li>Set {m:frac(1-p, p^2)} equal to the given variance. Multiply both sides by {m:p^2}.</li><li>Solve the quadratic, and keep the root between 0 and 1.</li></ol>
       <div class="solution"><p>{m:1-p=0.3125p^2}, so {m:0.3125p^2+p-1=0}. Multiply by 16: {m:5p^2+16p-16=0}, which is {m:(5p-4)(p+4)=0}. So {m:p=0.8}.</p></div>
     </div>
   </div>

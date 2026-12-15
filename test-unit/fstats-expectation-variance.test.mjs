@@ -525,3 +525,13 @@ test('the figures are drawn from the lesson tables, with the right mean marked, 
   // each figure appears in the page, and each is used
   for (const id of Object.keys(FIGURES)) assert.ok(RAW.includes(`{fig:${id}}`), `${id} is on the page`);
 });
+
+test('every ladder says what to do and with what, and prints no evaluated number or set-up equation with a value in it', () => {
+  const ladders = [...RAW.matchAll(/<ol class="ladder">([\s\S]*?)<\/ol>/g)].map((match) => match[1]);
+  assert.ok(ladders.length >= 10, 'the page has ladders');
+  for (const ladder of ladders) {
+    assert.doesNotMatch(ladder, /\d\s*[*/^+-]\s*\d[^}]*=\s*-?\d/, `a ladder prints a sum worked out: ${ladder.slice(0, 90)}`);
+    assert.doesNotMatch(ladder, /(?<!G\(1)[)!]\s*=\s*-?\d+(?:\.\d+)?(?=\s*[},]|\.(?!\d))/, `a ladder prints the value of a function or factorial: ${ladder.slice(0, 90)}`);
+    assert.doesNotMatch(ladder, /\b[a-z]\s*[+*-]\s*[a-z0-9.]+\s*=\s*-?\d/, `a ladder prints an equation with its value in it: ${ladder.slice(0, 90)}`);
+  }
+});

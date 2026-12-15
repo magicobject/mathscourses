@@ -41,7 +41,7 @@
     </div>
     <div class="q" data-answers="0.2668" data-mode="value">
       <p class="qtext">{m:X sim B(10, 0.3)}. Find {m:P(X=3)}, to 4 decimal places. Type the number only.</p>
-      <ol class="ladder"><li>{m:P(X=x)=nCr(n, x) p^x (1-p)^(n-x)}, or the binomial probability function on your calculator.</li><li>Here {m:n=10}, {m:x=3} and {m:nCr(10, 3)=120}.</li></ol>
+      <ol class="ladder"><li>{m:P(X=x)=nCr(n, x) p^x (1-p)^(n-x)}, or the binomial probability function on your calculator.</li><li>Put in {m:n}, {m:x} and {m:p} from the question. Find the binomial coefficient on your calculator.</li></ol>
       <ul class="wrong">
         <li data-if="0.0022">That leaves out {m:nCr(10, 3)=120}, the number of ways to choose which 3 of the 10 trials are successes.</li>
       </ul>
@@ -75,7 +75,7 @@
     </div>
     <div class="q" data-answers="385" data-mode="value">
       <p class="qtext">Use a standard sum to find {m:sum(x=1, 10) x^2}. Type the number only.</p>
-      <ol class="ladder"><li>{m:sum(x=1, k) x^2=frac(k(k+1)(2k+1), 6)}.</li><li>Here {m:k=10}, so {m:2k+1=21}.</li></ol>
+      <ol class="ladder"><li>{m:sum(x=1, k) x^2=frac(k(k+1)(2k+1), 6)}.</li><li>Put the top limit in for {m:k} everywhere, then multiply and divide.</li></ol>
       <ul class="wrong">
         <li data-if="55">That is {m:sum(x=1, 10) x}, the sum of the numbers, not of their squares.</li>
       </ul>
@@ -140,7 +140,7 @@
     </div>
     <div class="q" data-answers="16" data-mode="value">
       <p class="qtext">{m:X} has a discrete uniform distribution on 1 to {m:k}, and {m:P(X=x)=0.0625} for each value. Find {m:k}. Type the number only.</p>
-      <ol class="ladder"><li>Each probability is {m:frac(1, k)}.</li><li>Solve {m:frac(1, k)=0.0625}.</li></ol>
+      <ol class="ladder"><li>Each probability is {m:frac(1, k)}.</li><li>Set {m:frac(1, k)} equal to the given probability and solve.</li></ol>
       <div class="solution"><p>{m:frac(1, k)=0.0625}, so {m:k=frac(1, 0.0625)=16}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -377,7 +377,7 @@
     <h2>Check your knowledge: the variance of a binomial</h2>
     <div class="q" data-answers="7.2" data-mode="value">
       <p class="qtext">{m:X sim B(45, 0.2)}. Find {m:Var(X)}. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>{m:Var(X)=np(1-p)}.</li><li>Here {m:1-p=0.8}.</li></ol>
+      <ol class="ladder"><li>{m:Var(X)=np(1-p)}.</li><li>Work out {m:1-p} first, then multiply the three numbers.</li></ol>
       <ul class="wrong">
         <li data-if="8.8">That is {m:np-p}. The formula multiplies: {m:n*p*(1-p)}.</li>
         <li data-if="9">That is the mean, {m:np}. Multiply by {m:1-p} as well.</li>
@@ -489,7 +489,7 @@
         <li data-why="1 &minus; p = 5/7 is between 0 and 1, so p is fine. Look at n.">{m:p} comes out negative</li>
         <li data-why="B(7, 1) has variance 7 &times; 1 &times; 0 = 0, not 5: every trial is a success, so there is no spread.">It works, with {m:n=7} and {m:p=1}</li>
       </ul>
-      <ol class="ladder"><li>{m:1-p=frac(5, 7)}, so {m:p=frac(2, 7)}.</li><li>{m:n=frac(7, p)}. Is it a whole number?</li></ol>
+      <ol class="ladder"><li>Divide the variance by the mean to get {m:1-p}, then find {m:p}.</li><li>Divide the mean by {m:p} to get {m:n}. Is it a whole number?</li></ol>
       <div class="solution"><p>{m:p=1-frac(5, 7)=frac(2, 7)}, so {m:n=7*frac(7, 2)=frac(49, 2)=24.5}. A number of trials must be a whole number, so this is not a binomial distribution.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -499,7 +499,7 @@
         <li data-why="That is the variance divided by p. The variance is the mean times 1 &minus; p.">4</li>
         <li data-why="That is the variance times p. Divide the variance by 1 &minus; p instead.">1.44</li>
       </ul>
-      <ol class="ladder"><li>{m:Var(X)=E(X)*(1-p)}.</li><li>Here {m:1-p=0.4}.</li></ol>
+      <ol class="ladder"><li>{m:Var(X)=E(X)*(1-p)}.</li><li>Work out {m:1-p}, then rearrange for the mean.</li></ol>
       <div class="solution"><p>{m:E(X)=frac(Var(X), 1-p)=frac(2.4, 0.4)=6}. (Then {m:n=frac(6, 0.6)=10}.)</p></div>
     </div>
   </div>
@@ -603,7 +603,7 @@
     </div>
     <div class="q" data-answers="25" data-mode="value">
       <p class="qtext">{m:X} has a discrete uniform distribution on 1 to {m:k}, and {m:Var(X)=52}. Find {m:k}. Type the number only.</p>
-      <ol class="ladder"><li>Write {m:frac(k^2-1, 12)=52}.</li><li>Rearrange for {m:k^2}, then find {m:k}.</li></ol>
+      <ol class="ladder"><li>Set the variance formula equal to the given variance.</li><li>Rearrange for {m:k^2}, then find {m:k}.</li></ol>
       <ul class="wrong">
         <li data-if="625">That is {m:k^2}. Take the square root.</li>
       </ul>
@@ -619,7 +619,7 @@
     </div>
     <div class="q" data-answers="0.25" data-mode="value">
       <p class="qtext">{m:X sim B(16, p)} and {m:Var(X)=3}. The mean of {m:X} is less than 8. Find {m:p}. Type the number only.</p>
-      <ol class="ladder"><li>{m:16p(1-p)=3} gives a quadratic in {m:p}.</li><li>It has two solutions. Which one gives a mean {m:16p} less than 8?</li></ol>
+      <ol class="ladder"><li>Put {m:n=16} and the given variance into {m:np(1-p)}. That gives a quadratic in {m:p}.</li><li>It has two solutions. Which one gives a mean {m:16p} less than 8?</li></ol>
       <ul class="wrong">
         <li data-if="0.75">That solves the equation, but its mean is {m:16*0.75=12}, which is not less than 8.</li>
       </ul>
