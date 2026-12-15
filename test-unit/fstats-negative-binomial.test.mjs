@@ -89,7 +89,7 @@ const CASES = [
   { q: 'E(X)=12 and Var(X)=4', dp: 4, keys: [0.75 ** 9], wrongs: [0.75 ** 8], check: () => { assert.ok(close(nbMean(9, 0.75), 12, 1e-6)); assert.ok(close(nbVariance(9, 0.75), 4, 1e-6)); } },
   // mixed review
   { q: '"NB"(5, 0.45). Find P(X=7)', dp: 4, keys: [nbPmf(7, 5, 0.45)], wrongs: [choose(7, 4) * 0.45 ** 5 * 0.55 ** 2] },
-  { q: 'W=2X+5', dp: null, keys: [sig(4 * nbVariance(3, 0.6), 3)], wrongs: [sig(2 * nbVariance(3, 0.6), 3), sig(4 * nbVariance(3, 0.6) + 5, 3)] },
+  { q: 'V=2X+5', dp: null, keys: [sig(4 * nbVariance(3, 0.6), 3)], wrongs: [sig(2 * nbVariance(3, 0.6), 3), sig(4 * nbVariance(3, 0.6) + 5, 3)] },
   { q: '"NB"(2, 0.45). Find P(X<=4)', dp: 4, keys: [nbCdf(4, 2, 0.45)], wrongs: [1 - binomialCdf(2, 4, 0.45)] },
   { q: '"NB"(6, 0.8). Find the probability that the 6th success', dp: 4, keys: [nbPmf(7, 6, 0.8)], wrongs: [0.8 ** 6 * 0.2] },
   // exam style
@@ -184,10 +184,10 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `=6*0.091125*0.3025=${six(nbPmf(5, 3, 0.45))}}`, `{m:E(X)=frac(r, p)=frac(5, 0.25)=20}`, `=4*0.1225*0.274625=${six(nbPmf(5, 2, 0.35))}}`, `=10*0.042875*0.274625=${six(nbPmf(6, 3, 0.35))}}`,
     `{m:nCr(6, 3)*0.35^3*0.65^3=${four(binomialPmf(3, 6, 0.35))}}`, `{m:nCr(5, 2)*0.35^3*0.65^3=${four(nbPmf(6, 3, 0.35))}}`, `which is ${four(nbPmf(6, 3, 0.35))}.`, `P(X=5)=nCr(5, 2)*0.45^3*0.55^2=${four(choose(5, 2) * 0.45 ** 3 * 0.55 ** 2)}}`, `P(X=5)=nCr(4, 1)*0.35^2*0.65^4=${four(4 * 0.35 ** 2 * 0.65 ** 4)}}`,
     // mixed review and exam style
-    `=15*0.018453*0.3025=${six(nbPmf(7, 5, 0.45))}}`, `{m:Var(X)=frac(3*0.4, 0.36)=${fixed(nbVariance(3, 0.6), 4)}}, so {m:Var(W)=4*${fixed(nbVariance(3, 0.6), 4)}=${fixed(4 * nbVariance(3, 0.6), 4)}}`,
+    `=15*0.018453*0.3025=${six(nbPmf(7, 5, 0.45))}}`, `{m:Var(X)=frac(3*0.4, 0.36)=${fixed(nbVariance(3, 0.6), 4)}}, so {m:Var(V)=4*${fixed(nbVariance(3, 0.6), 4)}=${fixed(4 * nbVariance(3, 0.6), 4)}}`,
     `{m:P(Y<=1)=0.55^4+4*0.45*0.55^3=${six(binomialCdf(1, 4, 0.45))}}`, `=6*0.262144*0.2=${six(nbPmf(7, 6, 0.8))}}`, `{m:frac(0.25*12, 1)}`.slice(0, 0),
     `=5*0.0225*0.522006=${six(nbPmf(6, 2, 0.15))}}`, `{m:Var(X)=frac(2*0.85, 0.15^2)=frac(1.7, 0.0225)=${fixed(nbVariance(2, 0.15), 3)}}`,
-    `=0.111475+0.015006=${six(RAVI)}}`, `{m:Y sim B(10, 0.1265)}, and {m:P(Y>=2)=1-P(Y<=1)=1-${six(binomialCdf(1, 10, RAVI_ROUNDED))}=${six(ravi10(RAVI_ROUNDED))}}`,
+    `=0.111475+0.015006=${six(RAVI)}}`, `{m:D sim B(10, 0.1265)}, and {m:P(D>=2)=1-P(D<=1)=1-${six(binomialCdf(1, 10, RAVI_ROUNDED))}=${six(ravi10(RAVI_ROUNDED))}}`,
     `{m:P(X=9)=nCr(8, 6)*0.5^7*0.5^2=28*0.5^9=${six(nbPmf(9, 7, 0.5))}}`, `{m:Var(X)=frac(3*0.75, 0.25^2)=frac(2.25, 0.0625)=36}`,
     `{m:P(Y<=2)=0.75^5+5*0.25*0.75^4+10*0.25^2*0.75^3=${six(binomialCdf(2, 5, 0.25))}}`,
   ].filter((text) => text.length > 0);
@@ -259,4 +259,22 @@ test('the figures are drawn from the formula, with the described heights', () =>
 
 test('the page prints no statistical table', () => {
   assert.doesNotMatch(page, /\{table-/);
+});
+
+// ---- the review fixes ----------------------------------------------------------------------------------------
+test('the review fixes: the card bound, the Dan slip, the 7th-trial expression, and the letters D and V', () => {
+  const nonHeartsInPack = 52 - 13;
+  assert.match(page, new RegExp(`at most ${nonHeartsInPack + 3} cards can be needed`), '39 non-hearts then the 3rd heart is card 42');
+  assert.match(page, /The probability of success is 0\.35, and Dan used it/);
+  assert.doesNotMatch(page, /The probability of success is 0\.2, and Dan/);
+  // NB(4, p), P(X=7): the 7th trial is the 4th success, so choose 3 of the first 6, with 7 - 4 = 3 failures
+  assert.equal(choose(6, 3), 20);
+  assert.ok(page.includes('{m:X sim "NB"(4, p)}. Which expression is {m:P(X=7)}?'));
+  assert.ok(page.includes('<li data-correct>{m:nCr(6, 3) p^4 (1-p)^3}</li>'));
+  assert.ok(page.includes('{m:nCr(7, 4) p^4 (1-p)^3}') && page.includes('{m:nCr(6, 3) p^4 (1-p)^4}'));
+  assert.match(page, /In the mixed review, \{m:V\} is the new variable/);
+  assert.match(page, /\{m:D\} is the number of days/);
+  assert.doesNotMatch(page, /\{m:W=2X\+5\}/);
+  assert.match(page, />Combining random variables</);
+  assert.match(page, /in the numerator and in the denominator/);
 });

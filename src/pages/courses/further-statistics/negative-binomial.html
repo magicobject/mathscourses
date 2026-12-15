@@ -15,11 +15,11 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The negative binomial distribution</span></nav>
     {page-facts}
-    <p><b>The letters on this page.</b> For example, waiting for the 3rd success means waiting for 3 successes. {m:r} stands for that number, so here {m:r=3}. {m:X} is the number of trials up to and including the {m:r}th success, and {m:x} is a value it can take. {m:p} is the probability of success on each trial, so {m:1-p} is the probability of failure. In lesson 3, {m:W_1}, {m:W_2} and so on are the waits for the first success, then for the next one, and so on. In lesson 4, {m:Y} is a binomial count, {m:y} is a value it can take, and {m:n} is a fixed number of trials. In the link between the models in lesson 4, {m:Y} counts the successes in the first {m:x} trials.</p>
+    <p><b>The letters on this page.</b> For example, waiting for the 3rd success means waiting for 3 successes. {m:r} stands for that number, so here {m:r=3}. {m:X} is the number of trials up to and including the {m:r}th success, and {m:x} is a value it can take. {m:p} is the probability of success on each trial, so {m:1-p} is the probability of failure. In lesson 3, {m:W_1}, {m:W_2} and so on are the waits for the first success, then for the next one, and so on. In lesson 4, {m:Y} is a binomial count, {m:y} is a value it can take, and {m:n} is a fixed number of trials. In the link between the models in lesson 4, {m:Y} counts the successes in the first {m:x} trials. In the mixed review, {m:V} is the new variable {m:2X+5}. In one exam-style question, {m:D} is the number of days on which something happens.</p>
     <p><b>Who needs this page.</b> This page is for Edexcel Further Statistics 1 only. AQA, OCR A and OCR MEI do not list it, so students of those boards can skip it.</p>
     {/page-facts}
     <div class="key">
-      <p><b>Enough of the binomial distribution and of adding independent variables for this page.</b> You may not have met these yet. The binomial distribution is taught in full on the A-level Statistics page <a href="../a-level-statistics/binomial.html">The binomial distribution</a>, and adding independent variables on the page <a href="linear-combinations.html">Linear combinations of random variables</a>.</p>
+      <p><b>Enough of the binomial distribution and of adding independent variables for this page.</b> You may not have met these yet. The binomial distribution is taught in full on the A-level Statistics page <a href="../a-level-statistics/binomial.html">The binomial distribution</a>, and adding independent variables on the page <a href="linear-combinations.html">Combining random variables</a>.</p>
       <p>If {m:Y sim B(n, p)}, then {m:Y} is the number of successes in {m:n} independent trials, each a success with probability {m:p}, and {m:P(Y=y)=nCr(n, y) p^y (1-p)^(n-y)}. For example {m:Y sim B(4, 0.5)} has {m:P(Y=2)=6*0.5^2*0.5^2=0.375}.</p>
       <p>If two variables are independent, the mean of their sum is the sum of their means, and the variance of their sum is the sum of their variances. For example, independent variables with variances 2 and 7 have a sum with variance 9.</p>
     </div>
@@ -32,7 +32,7 @@
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
     <div class="q" data-answers="35" data-mode="value">
       <p class="qtext">Find {m:nCr(7, 3)}. Type the number only.</p>
-      <ol class="ladder"><li>{m:nCr(n, r)} is the number of ways of choosing {m:r} places from {m:n}, in any order.</li><li>It is {m:frac(n(n-1)(n-2)"..."(n-r+1), r(r-1)"..."*2*1)}, with {m:r} factors on the top and on the bottom.</li></ol>
+      <ol class="ladder"><li>{m:nCr(n, r)} is the number of ways of choosing {m:r} places from {m:n}, in any order.</li><li>It is {m:frac(n(n-1)(n-2)"..."(n-r+1), r(r-1)"..."*2*1)}, with {m:r} factors in the numerator and in the denominator.</li></ol>
       <ul class="wrong">
         <li data-if="210">That is {m:7*6*5} only. Divide by {m:3*2*1}, because the order of the three chosen does not matter.</li>
       </ul>
@@ -233,14 +233,14 @@
       <div class="solution"><p>{m:P(X=3)=nCr(2, 1)*0.9^2*0.1=2*0.81*0.1=0.162}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:X sim "NB"(3, p)}. Which expression is {m:P(X=6)}?</p>
+      <p class="qtext">{m:X sim "NB"(4, p)}. Which expression is {m:P(X=7)}?</p>
       <ul class="options">
-        <li data-correct>{m:nCr(5, 2) p^3 (1-p)^3}</li>
-        <li data-why="The last trial is fixed as a success, so you choose the places of the other 2 successes from the first 5 trials, not 3 successes from 6.">{m:nCr(6, 3) p^3 (1-p)^3}</li>
-        <li data-why="There are 6 trials and 3 successes, so there are 3 failures. The power of (1 &minus; p) is x &minus; r = 3.">{m:nCr(5, 2) p^3 (1-p)^2}</li>
+        <li data-correct>{m:nCr(6, 3) p^4 (1-p)^3}</li>
+        <li data-why="The last trial is fixed as a success, so you choose the places of the other 3 successes from the first 6 trials, not 4 successes from 7.">{m:nCr(7, 4) p^4 (1-p)^3}</li>
+        <li data-why="There are 7 trials and 4 successes, so there are 3 failures. The power of (1 &minus; p) is x &minus; r = 3.">{m:nCr(6, 3) p^4 (1-p)^4}</li>
       </ul>
       <ol class="ladder"><li>How many trials come before the last one, and how many successes are among them?</li><li>How many failures are there in all?</li></ol>
-      <div class="solution"><p>The first 5 trials hold 2 successes, in {m:nCr(5, 2)} orders. All 6 trials hold 3 successes and 3 failures, so the probability of each order is {m:p^3 (1-p)^3}.</p></div>
+      <div class="solution"><p>The first 6 trials hold 3 successes, in {m:nCr(6, 3)} orders. All 7 trials hold 4 successes and 3 failures, so the probability of each order is {m:p^4 (1-p)^3}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">{m:X sim "NB"(r, p)}. Which expression is {m:P(X=r)}, the chance that the {m:r}th success is on the {m:r}th trial?</p>
@@ -448,7 +448,7 @@
         <li data-why="Each card is a heart or not a heart, which fits. What fails is that the probability does not stay at 0.25.">Each card has more than two outcomes</li>
       </ul>
       <ol class="ladder"><li>After a heart is dealt, is the chance that the next card is a heart still the same?</li><li>Which condition is about each trial not affecting the next?</li></ol>
-      <div class="solution"><p>The probability that the next card is a heart depends on the cards already dealt, so the trials are not independent and {m:p} is not constant. In fact at most 49 cards can be needed, but a negative binomial variable has no largest value.</p></div>
+      <div class="solution"><p>The probability that the next card is a heart depends on the cards already dealt, so the trials are not independent and {m:p} is not constant. In fact at most 42 cards can be needed, but a negative binomial variable has no largest value.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A student models the number of attempts a learner needs to land a skateboard trick 4 times as {m:"NB"(4, p)}. Why might the model fail?</p>
@@ -579,7 +579,7 @@
       <p class="qtext"><b>Dan says:</b> {m:X sim "NB"(3, 0.35)}, so {m:P(X=6)=P(Y=3)} where {m:Y sim B(6, 0.35)}, which is {m:nCr(6, 3)*0.35^3*0.65^3=0.2355}. What went wrong?</p>
       <ul class="options">
         <li data-correct>{m:P(Y=3)} lets the third success fall anywhere in the 6 trials. For {m:X=6} the last trial must be the third success: {m:nCr(5, 2)*0.35^3*0.65^3=0.1177}</li>
-        <li data-why="The probability of success is 0.2, and Dan used it. The slip is that the binomial does not fix the last trial as a success.">He should have used {m:B(6, 0.65)}</li>
+        <li data-why="The probability of success is 0.35, and Dan used it. The slip is that the binomial does not fix the last trial as a success.">He should have used {m:B(6, 0.65)}</li>
         <li data-why="With 6 trials the binomial is fine as a count of successes, but it is a different event: it does not say the third success is on the last trial.">The binomial can never be used with a negative binomial variable</li>
       </ul>
       <ol class="ladder"><li>Does {m:P(Y=3)} say which trial gets the third success?</li><li>What must be true of trial 6 when {m:X=6}?</li></ol>
@@ -599,13 +599,13 @@
       <div class="solution"><p>{m:P(X=7)=nCr(6, 4)*0.45^5*0.55^2=15*0.018453*0.3025=0.083730}, which is 0.0837.</p></div>
     </div>
     <div class="q" data-answers="13.3" data-mode="value">
-      <p class="qtext">{m:X sim "NB"(3, 0.6)} and {m:W=2X+5}. Find {m:Var(W)}, to 3 significant figures. Type the number only.</p>
+      <p class="qtext">{m:X sim "NB"(3, 0.6)} and {m:V=2X+5}. Find {m:Var(V)}, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find {m:Var(X)} from the formula.</li><li>{m:Var(2X+5)=2^2 Var(X)}.</li></ol>
       <ul class="wrong">
         <li data-if="6.67">That multiplies by 2. The variance multiplies by {m:2^2=4}.</li>
         <li data-if="18.3">The {m:+5} does not belong in the variance. Adding a constant does not change the spread.</li>
       </ul>
-      <div class="solution"><p>{m:Var(X)=frac(3*0.4, 0.36)=3.3333}, so {m:Var(W)=4*3.3333=13.3333}, which is 13.3.</p></div>
+      <div class="solution"><p>{m:Var(X)=frac(3*0.4, 0.36)=3.3333}, so {m:Var(V)=4*3.3333=13.3333}, which is 13.3.</p></div>
     </div>
     <div class="q" data-answers="0.6090" data-mode="value">
       <p class="qtext">{m:X sim "NB"(2, 0.45)}. Find {m:P(X<=4)}, to 4 decimal places. Type the number only.</p>
@@ -687,13 +687,13 @@
     </div>
     <div class="q" data-answers="0.3668;0.3669" data-mode="value" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Ravi does this practice on 10 separate days. Find the probability that on at least 2 of these days he needs at most 4 shots. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Each day is a trial whose success is &ldquo;at most 4 shots&rdquo;. How many days, and what probability?</li><li>That count is binomial. At least 2 is {m:1-P(Y<=1)}.</li></ol>
+      <ol class="ladder"><li>Each day is a trial whose success is &ldquo;at most 4 shots&rdquo;. How many days, and what probability?</li><li>That count is binomial. At least 2 is {m:1-P(D<=1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.1228">That is {m:1-P(Y<=2)}, which leaves out 2.</li>
+        <li data-if="0.1228">That is {m:1-P(D<=2)}, which leaves out 2.</li>
       </ul>
       <div class="solution">
-        <p>{m:Y sim B(10, 0.1265)}, and {m:P(Y>=2)=1-P(Y<=1)=1-0.633105=0.366895}, which is 0.3669. Using the unrounded 0.126481 from part (a) gives 0.366823, which is 0.3668, and both are accepted.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:Y sim B(10, 0.1265)}</li><li><b>M1</b> for {m:1-P(Y<=1)}</li><li><b>A1</b> for 0.3669 (or 0.3668 from the unrounded probability)</li></ul>
+        <p>{m:D sim B(10, 0.1265)}, and {m:P(D>=2)=1-P(D<=1)=1-0.633105=0.366895}, which is 0.3669. Using the unrounded 0.126481 from part (a) gives 0.366823, which is 0.3668, and both are accepted.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:D sim B(10, 0.1265)}</li><li><b>M1</b> for {m:1-P(D<=1)}</li><li><b>A1</b> for 0.3669 (or 0.3668 from the unrounded probability)</li></ul>
       </div>
     </div>
     <h3>Question 3 (5 marks)</h3>
