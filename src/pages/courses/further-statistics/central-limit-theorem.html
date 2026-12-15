@@ -1,0 +1,852 @@
+<main class="book strand-fs-estimation" data-calc="scientific" data-book-page="topic" data-topic="central-limit-theorem">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Sampling and estimation &middot; Part 2</span>
+      <h1>The sample mean and the central limit theorem</h1>
+      <p class="lead">A polling company asks a thousand people a question and reports the average answer. A laboratory measures the same quantity twenty times and quotes the average. A baker weighs a few loaves to judge a whole day&rsquo;s bread. In each case one number, the mean of a sample, stands for something much bigger, and the question is how far it can be trusted. This page shows how the mean of a sample behaves, whatever the population it comes from: where it is centred, how widely it varies, and why its shape is close to a normal curve once the sample is large. It then uses that to find probabilities, to work with sample totals, and to decide how large a sample needs to be.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the pages on estimating a mean, on confidence intervals and on tests of a mean with a large sample, which all build on how a sample mean behaves. At university it is one of the central results of probability and statistics.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The sample mean and the central limit theorem</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:X} is the value of one member of a population, picked at random. The population has mean {m:mu}, variance {m:sigma^2} and standard deviation {m:sigma}. {m:X_1}, {m:X_2} and so on up to {m:X_n} are the values in a random sample of size {m:n}. They are independent, and each has the same distribution as {m:X}. {m:bar(X)} is the sample mean, {m:frac(X_1+X_2+"..."+X_n, n)}, and {m:T} is the sample total, {m:X_1+X_2+"..."+X_n}. {m:z} is a standardised value, and {m:d} is a distance from the population mean. In {m:N(mu, sigma^2)} the second number is the variance, as in A-level Statistics, so your calculator wants its square root. The sign {m:~=} in {m:bar(X) ~= N(mu, frac(sigma^2, n))} means &ldquo;is approximately distributed as&rdquo;. {m:"Po"(3.6)} is a Poisson distribution with mean 3.6, and {m:B(10, 0.3)} is a binomial distribution with 10 trials, each with probability 0.3 of success.</p>
+    <p><b>What to watch for.</b> {m:X} is one value, and {m:bar(X)} is the mean of {m:n} of them. They have the same mean and different spreads, and lessons 1 and 2 show how.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="1.25" data-mode="value">
+      <p class="qtext">{m:Var(X)=20}. Find {m:Var(frac(X, 4))}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Dividing by 4 is multiplying by one quarter.</li><li>A multiplier is squared in a variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That divides the variance by 4. The multiplier, one quarter, is squared, so the variance is divided by 16.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(frac(X, 4))=(frac(1, 4))^2*20=frac(20, 16)=1.25}.</p></div>
+    </div>
+    <div class="q" data-answers="28" data-mode="value">
+      <p class="qtext">Four independent random variables each have a variance of 7. Find the variance of their total. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>For independent variables, the variance of a sum is the sum of the variances.</li><li>Add four equal variances.</li></ol>
+      <ul class="wrong">
+        <li data-if="112">That is the variance of one value counted four times, {m:4X}. Four separate values add as variances, with no square.</li>
+      </ul>
+      <div class="solution"><p>{m:Var=4*7=28}.</p></div>
+    </div>
+    <div class="q" data-answers="0.196" data-mode="value">
+      <p class="qtext">{m:X sim N(34, 49)}. Find {m:P(X>40)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The second number in {m:N(mu, sigma^2)} is the variance, so find the standard deviation first.</li><li>Use the normal cumulative distribution function on your calculator, with 40 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.451;0.45;0.4513">That gives the calculator the variance, 49, as the standard deviation. It wants the standard deviation.</li>
+      </ul>
+      <div class="solution"><p>The standard deviation is 7, so {m:P(X>40)=0.196}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="2.53" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(6.4)}. Find the standard deviation of {m:X}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>What do the mean and the variance of a Poisson distribution have in common?</li><li>The standard deviation is the square root of the variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.4">That is the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution"><p>A Poisson distribution has its variance equal to its mean, so the standard deviation is {m:sqrt(6.4)=2.53}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.106" data-mode="value">
+      <p class="qtext">{m:X sim N(150, 144)}. Find {m:P(X<135)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard deviation from the variance.</li><li>Use the normal cumulative distribution function, with 135 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.459;0.46;0.4585">That gives the calculator the variance, 144, as the standard deviation. It wants the standard deviation.</li>
+      </ul>
+      <div class="solution"><p>The standard deviation is 12, so {m:P(X<135)=0.106}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The mean and variance of a sample mean, for any population</h2>
+    <p><b>An example first.</b> A bakery&rsquo;s loaves have a mean weight of 800 g and a standard deviation of 20 g, so a variance of 400. Weigh 4 loaves and find the sample mean {m:bar(X)}. Take another 4 loaves and find the mean again, and so on. The sample means would not all be the same, and they would form a distribution of their own, called the {term:sampling-distribution|sampling distribution} of the mean.</p>
+    <p>The total weight of 4 separate loaves has mean {m:4*800=3200} and variance {m:4*400=1600}, because the variances of independent values add. The sample mean is that total divided by 4. Dividing by 4 divides the mean by 4, so the mean is 800 again. It divides the variance by {m:4^2=16}, so the variance is {m:frac(1600, 16)=100} and the standard deviation is 10. A sample mean of 4 loaves varies half as much as one loaf, and 10 is {m:frac(20, sqrt(4))}.</p>
+    <p class="muted">A-level Statistics gave this result for a normal population. This lesson shows that the mean and the variance do not depend on the shape of the population at all, and lesson 2 is about the shape.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a random sample of {m:n} independent values from any population with mean {m:mu} and variance {m:sigma^2},</p>
+      <p>{md:E(bar(X))=mu}</p>
+      <p>{md:Var(bar(X))=frac(sigma^2, n)}</p>
+      <ul class="tick">
+        <li>The standard deviation of {m:bar(X)} is {m:frac(sigma, sqrt(n))}. It is called the {term:standard-error|standard error} of the mean.</li>
+        <li><b>Why.</b> The total {m:T=X_1+X_2+"..."+X_n} has mean {m:n mu} and variance {m:n sigma^2}, from <a href="linear-combinations.html">Combining random variables</a>. Then {m:bar(X)=frac(1, n)T}, so {m:E(bar(X))=frac(n mu, n)=mu}, and {m:Var(bar(X))=(frac(1, n))^2*n sigma^2=frac(sigma^2, n)}.</li>
+        <li>Nothing here depends on the shape of the population. The values only need to be independent, so the sample needs to be random.</li>
+        <li>The sample mean is centred on {m:mu}, and a bigger sample makes it vary less. The variance is divided by {m:n}, but the standard deviation is divided by {m:sqrt(n)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the mean of 40 rolls of a die</h3>
+      <p>A fair die is rolled 40 times. Find the mean, the variance and the standard error of the mean score {m:bar(X)}.</p>
+      <ol class="steps"><li>For one roll, {m:mu=3.5} and {m:sigma^2=frac(35, 12)}, from the page on combining random variables.</li><li>{m:E(bar(X))=3.5} and {m:Var(bar(X))=frac(35, 12*40)=frac(7, 96)}.</li><li>The standard error is {m:sqrt(frac(7, 96))=0.2700}, to 4 decimal places.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a population given by a table</h3>
+      <p>The number of repairs a bicycle needs in a year, {m:X}, is 0, 1, 2 or 4, with probabilities 0.5, 0.2, 0.2 and 0.1. The repairs on 40 separate bicycles are recorded. Find the mean and variance of the sample mean {m:bar(X)}.</p>
+      <ol class="steps"><li>{m:mu=0*0.5+1*0.2+2*0.2+4*0.1=1} and {m:E(X^2)=0*0.5+1*0.2+4*0.2+16*0.1=2.6}.</li><li>{m:sigma^2=2.6-1^2=1.6}.</li><li>{m:E(bar(X))=1} and {m:Var(bar(X))=frac(1.6, 40)=0.04}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A population has variance 36. A random sample of 9 values is taken. Find the variance and the standard error of the sample mean.</p>
+      <ol class="steps"><li>The variance is {m:frac(36, 9)=} <span class="blank" data-answers="4">___</span>.</li><li>The standard error is the square root of that, <span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:Var(bar(X))=frac(sigma^2, n)=frac(36, 9)=4}, and the standard error is {m:sqrt(4)=2}. It is also {m:frac(6, sqrt(9))}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the mean and variance of a sample mean</h2>
+    <div class="q" data-answers="3.75" data-mode="value">
+      <p class="qtext">A population has mean 52 and variance 75. Find the variance of the mean of a random sample of 20 values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The variance of a sample mean is the population variance divided by the sample size.</li><li>Divide the variance of the population by 20.</li></ol>
+      <ul class="wrong">
+        <li data-if="1500">That multiplies by 20. The variance of the sample mean is divided by the sample size.</li>
+        <li data-if="0.1875">That divides by 20 squared. The total&rsquo;s variance is multiplied by 20 first, and dividing the total by 20 divides that by 20 squared, so the result is a division by 20, once.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(bar(X))=frac(75, 20)=3.75}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A population has standard deviation 42. Find the standard error of the mean of a random sample of 49 values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard error is the standard deviation of the sample mean.</li><li>Divide the standard deviation of the population by the square root of the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.857;0.86;0.8571;6/7">That divides by 49. Divide by the square root of the sample size.</li>
+        <li data-if="42">That is the standard deviation of one value. The standard error of the mean is smaller.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(42, sqrt(49))=frac(42, 7)=6}.</p></div>
+    </div>
+    <div class="q" data-answers="0.645" data-mode="value">
+      <p class="qtext">{m:X} takes the values 3, 5 and 9 with probabilities 0.5, 0.3 and 0.2. Find the variance of the mean of a random sample of 8 observations of {m:X}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance of one value first.</li><li>For the variance, take the square of the mean away from {m:E(X^2)}. Then divide by the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.16">That is the variance of one value. Divide it by the sample size to get the variance of the sample mean.</li>
+        <li data-if="3.525">That divides {m:E(X^2)} by 8 and leaves out the square of the mean. Find the variance of one value first.</li>
+        <li data-if="41.28">That multiplies by the sample size. Divide by it.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=1.5+1.5+1.8=4.8} and {m:E(X^2)=4.5+7.5+16.2=28.2}, so {m:sigma^2=28.2-4.8^2=5.16}. Then {m:Var(bar(X))=frac(5.16, 8)=0.645}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The sample size is multiplied by 4. What happens to the standard error of the sample mean?</p>
+      <ul class="options">
+        <li data-correct>It is halved</li>
+        <li data-why="The variance is divided by 4. The standard error is the square root of the variance, so it is divided by 2.">It is divided by 4</li>
+        <li data-why="A larger sample averages out more of the variation, so the sample mean varies less. The standard error falls.">It stays the same</li>
+      </ul>
+      <ol class="ladder"><li>The standard error is the population standard deviation divided by the square root of the sample size.</li><li>What is the square root of 4?</li></ol>
+      <div class="solution"><p>The sample size appears under a square root, and the square root of 4 is 2, so the standard error is halved.</p></div>
+    </div>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(2.4)}. Find the standard deviation of the mean of a random sample of 15 values of {m:X}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The variance of a Poisson distribution is equal to its mean.</li><li>Divide that variance by the sample size, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.16">That is the variance of the sample mean. The standard deviation is its square root.</li>
+        <li data-if="0.103;0.1;0.1033">That divides the standard deviation of one value by 15. Divide by the square root of 15.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(bar(X))=frac(2.4, 15)=0.16}, so the standard deviation is {m:sqrt(0.16)=0.4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The shape: the central limit theorem</h2>
+    <p><b>An example first.</b> A single fair die has a flat distribution: six equal bars. Now roll two dice and take the mean score. The charts below show the exact distribution of the mean score for 1, 2, 5 and 30 dice, each with its own vertical scale.</p>
+    <figure class="figure-lg">{fig:central-limit-theorem-dice-1}<figcaption>The mean score of one die. Every score is equally likely.</figcaption></figure>
+    <figure class="figure-lg">{fig:central-limit-theorem-dice-2}<figcaption>The mean score of two dice. The middle is the most likely.</figcaption></figure>
+    <figure class="figure-lg">{fig:central-limit-theorem-dice-5}<figcaption>The mean score of five dice.</figcaption></figure>
+    <figure class="figure-lg">{fig:central-limit-theorem-dice-30}<figcaption>The mean score of thirty dice.</figcaption></figure>
+    <p>The flat shape has gone. High scores on one die are balanced by low scores on another, so the means pile up in the middle, and the bars take the shape of a bell. The population has not changed: a single die is still flat. Only the distribution of the sample mean has changed shape.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:central-limit-theorem|central limit theorem}. For a random sample of {m:n} values from any population with mean {m:mu} and variance {m:sigma^2}, when {m:n} is large,</p>
+      <p>{md:bar(X) ~= N(mu, frac(sigma^2, n))}</p>
+      <ul class="tick">
+        <li>It works whatever the shape of the population: flat, skewed, discrete or continuous. The mean and the variance come from lesson 1, and the theorem adds that the shape is close to normal.</li>
+        <li><b>The population does not become normal.</b> It is the distribution of the sample mean that is close to normal. A single value still follows the population, so the theorem says nothing about one value.</li>
+        <li><b>How large?</b> A common rule of thumb is a sample of 30 or more. A population that is already symmetrical needs fewer. A very skewed population needs more, and the mean of a small sample from one is still skewed.</li>
+        <li>If the population is normal, then {m:bar(X)} is exactly {m:N(mu, frac(sigma^2, n))} for every {m:n}, because a combination of independent normal variables is normal.</li>
+        <li>The theorem is for the sample mean of independent values. For a population given by a table, a Poisson distribution or a binomial distribution, find {m:mu} and {m:sigma^2} first, then use them.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the mean of 50 Poisson counts</h3>
+      <p>{m:X sim "Po"(3.6)} is the number of typing errors on a page. The errors on 50 separate pages are counted. State the approximate distribution of the mean {m:bar(X)}.</p>
+      <ol class="steps"><li>For a Poisson distribution, {m:mu=3.6} and {m:sigma^2=3.6}.</li><li>The sample of 50 is large, so by the central limit theorem {m:bar(X)} is approximately normal, with variance {m:frac(3.6, 50)=0.072}.</li><li>{m:bar(X) ~= N(3.6, 0.072)}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the mean of 60 binomial counts</h3>
+      <p>{m:X sim B(10, 0.3)}. A random sample of 60 values of {m:X} is taken. State the approximate distribution of the mean {m:bar(X)}.</p>
+      <ol class="steps"><li>For a binomial distribution with 10 trials, {m:mu=10*0.3=3} and {m:sigma^2=10*0.3*0.7=2.1}.</li><li>The sample of 60 is large, so {m:bar(X)} is approximately normal, with variance {m:frac(2.1, 60)=0.035}.</li><li>{m:bar(X) ~= N(3, 0.035)}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A population of unknown shape has mean 12 and variance 18. A random sample of 72 values is taken. Find the variance and the standard deviation of the approximating normal distribution for {m:bar(X)}.</p>
+      <ol class="steps"><li>The variance is {m:frac(18, 72)=} <span class="blank" data-answers="0.25">___</span>.</li><li>The standard deviation is the square root of that, <span class="blank" data-answers="0.5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:bar(X) ~= N(12, 0.25)}, so the standard deviation is {m:sqrt(0.25)=0.5}. The sample is large, so the unknown shape does not matter.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the central limit theorem</h2>
+    <div class="q" data-answers="0.21" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(8.4)}. A random sample of 40 values of {m:X} is taken. Find the variance of the normal distribution that approximates the sample mean. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Write down the variance of one Poisson value.</li><li>Divide it by the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.4">That is the variance of one value. Divide it by the sample size.</li>
+        <li data-if="336">That multiplies by the sample size. Divide by it.</li>
+      </ul>
+      <div class="solution"><p>{m:sigma^2=8.4}, so the variance is {m:frac(8.4, 40)=0.21}.</p></div>
+    </div>
+    <div class="q" data-answers="0.06" data-mode="value">
+      <p class="qtext">{m:X sim B(20, 0.4)}. A random sample of 80 values of {m:X} is taken. Find the variance of the normal distribution that approximates the sample mean. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance of one binomial value from the number of trials and the two probabilities.</li><li>Divide it by the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.8">That is the variance of one value. Divide it by the sample size.</li>
+        <li data-if="384">That multiplies by the sample size. Divide by it.</li>
+      </ul>
+      <div class="solution"><p>{m:sigma^2=20*0.4*0.6=4.8}, so the variance is {m:frac(4.8, 80)=0.06}.</p></div>
+    </div>
+    <div class="q" data-answers="0.183" data-mode="value">
+      <p class="qtext">{m:X} takes the values 0, 2 and 6 with probabilities 0.6, 0.3 and 0.1. A random sample of 100 values of {m:X} is taken. Find the standard deviation of the normal distribution that approximates the sample mean, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and variance of one value from the table.</li><li>Divide the variance by the sample size, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.83;1.833">That is the standard deviation of one value. Divide the variance by the sample size before taking the square root.</li>
+        <li data-if="0.0336;0.034">That is the variance of the sample mean. The question asks for the standard deviation, so take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:mu=1.2} and {m:E(X^2)=4.8}, so {m:sigma^2=4.8-1.44=3.36}. The variance of the sample mean is {m:frac(3.36, 100)=0.0336}, and its square root is {m:0.183}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement of the central limit theorem is right?</p>
+      <ul class="options">
+        <li data-correct>For a large sample, the sample mean is approximately normally distributed, whatever the shape of the population</li>
+        <li data-why="The population keeps its own shape however many values are sampled. It is the distribution of the sample mean that becomes close to normal.">For a large sample, the population itself becomes normally distributed</li>
+        <li data-why="A single value follows the population. The theorem is about the mean of a large sample, not about one value.">Each single value is approximately normally distributed when the sample is large</li>
+      </ul>
+      <ol class="ladder"><li>Which quantity does the theorem describe: the population, one value or the sample mean?</li><li>Does the population change when a sample is taken from it?</li></ol>
+      <div class="solution"><p>The theorem is about the distribution of the sample mean.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which population is the mean of a sample of only 3 values exactly normally distributed?</p>
+      <ul class="options">
+        <li data-correct>A population that is itself normally distributed</li>
+        <li data-why="The mean of 2 dice has a triangle shape. A symmetrical population is not enough for an exact normal distribution.">A population that is symmetrical</li>
+        <li data-why="Being discrete does not make a sample mean normal. A sample of 3 is also too small for the theorem.">A discrete population</li>
+      </ul>
+      <ol class="ladder"><li>Which kind of variable stays normal when independent copies are added and divided?</li><li>Think of the rule for combinations of normal variables.</li></ol>
+      <div class="solution"><p>A combination of independent normal variables is normal, so the mean of normal values is normal for any sample size.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Probabilities for a sample mean</h2>
+    <p><b>An example first.</b> The loaves of lesson 1 are normally distributed, with mean 800 g and standard deviation 20 g. A single loaf is under 790 g when it is more than half a standard deviation below the mean, and that has probability 0.3085. The mean of 4 loaves has a standard deviation of 10 g, so 790 g is a whole standard deviation below the mean, and the probability that the sample mean is under 790 g is only 0.1587. A single loaf is far more likely to be well away from 800 g than the mean of several loaves.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find a probability for a sample mean,</p>
+      <ol class="steps">
+        <li>Find {m:mu} and {m:sigma^2} for one value.</li>
+        <li>State the distribution of {m:bar(X)}: {m:N(mu, frac(sigma^2, n))}. It is exact if the population is normal. Otherwise it is approximate, by the central limit theorem, and the sample must be large.</li>
+        <li>Take the square root of the variance, {m:frac(sigma, sqrt(n))}, and use the normal cumulative distribution function on your calculator, or standardise.</li>
+      </ol>
+      <ul class="tick">
+        <li>Give the calculator the standard error, never {m:sigma} and never the variance {m:frac(sigma^2, n)}.</li>
+        <li>On this page a sample mean is treated as a continuous variable, even when the population is discrete, so the questions use the normal distribution directly and do not adjust for continuity.</li>
+        <li>For a probability about one value, {m:P(X>x)}, use the distribution of the population. For a probability about a sample mean, use {m:N(mu, frac(sigma^2, n))}.</li>
+        <li>In your working, say why the normal distribution is allowed: the population is normal, or the sample is large.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: waiting at a counter</h3>
+      <p>The time a customer waits at a pharmacy counter has a mean of 12 minutes and a standard deviation of 9 minutes. The distribution is skewed, and its shape is not given. The waiting times of 100 customers are recorded. Find the probability that their mean waiting time is more than 13.5 minutes.</p>
+      <ol class="steps"><li>The sample is large, so {m:bar(X) ~= N(12, frac(81, 100))=N(12, 0.81)}. The standard error is {m:sqrt(0.81)=0.9}.</li><li>{m:z=frac(13.5-12, 0.9)=1.667}, and {m:P(bar(X)>13.5)=0.0478}, to 3 significant figures. The answer uses the unrounded {m:z}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: bags of sugar</h3>
+      <p>The mass of a bag is normally distributed, with mean 502 g and variance 36 g&sup2;. Nine bags are chosen at random. Find the probability that their mean mass is between 499 g and 505 g.</p>
+      <ol class="steps"><li>The population is normal, so {m:bar(X) sim N(502, frac(36, 9))=N(502, 4)} exactly, whatever the sample size. The standard error is 2.</li><li>The limits are 3 above and below the mean, which is 1.5 standard errors each way, so {m:P(499<bar(X)<505)=0.866}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A population has mean 40 and standard deviation 8. A random sample of 16 values is taken, and the population is not normal. Find the standard error, and the {m:z} value of a sample mean of 43.</p>
+      <ol class="steps"><li>The standard error is {m:frac(8, sqrt(16))=} <span class="blank" data-answers="2">___</span>.</li><li>{m:z=frac(43-40, 2)=} <span class="blank" data-answers="1.5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The standard error is {m:frac(8, 4)=2} and {m:z=frac(3, 2)=1.5}. The sample of 16 is small for a population that is not normal, so a probability from this would be an approximation to treat with care.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: probabilities for a sample mean</h2>
+    <div class="q" data-answers="0.159" data-mode="value">
+      <p class="qtext">{m:X sim N(55, 64)}. A random sample of 16 values is taken. Find {m:P(bar(X)>57)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The population is normal, so the sample mean is exactly normal. Find its variance.</li><li>Use the normal cumulative distribution function with 57 as the lower value, and the standard error as the standard deviation.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.401;0.4;0.4013">That uses the standard deviation of one value, 8. A sample mean varies less: use the standard error.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(X) sim N(55, frac(64, 16))=N(55, 4)}, so the standard error is 2 and {m:P(bar(X)>57)=0.159}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0912" data-mode="value">
+      <p class="qtext">A population that is not normal has mean 28 and standard deviation 12. A random sample of 64 values is taken. Find the probability that the sample mean is less than 26, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The sample is large, so the central limit theorem gives the distribution of the sample mean. Find its standard error.</li><li>Use the normal cumulative distribution function with 26 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.434;0.43;0.4338">That uses the standard deviation of one value. Use the standard error.</li>
+        <li data-if="0.187;0.19;0.18703">That gives the calculator the variance of the sample mean as its standard deviation. It wants the standard error.</li>
+      </ul>
+      <div class="solution"><p>The standard error is {m:frac(12, sqrt(64))=1.5}, so {m:P(bar(X)<26)=0.0912}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0952" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(4.2)}. A random sample of 80 values is taken. Use the normal approximation for the sample mean to find {m:P(bar(X)>4.5)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write down the mean and the variance of one Poisson value, then the variance of the sample mean.</li><li>Use the normal cumulative distribution function with 4.5 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.442;0.44;0.4418">That uses the standard deviation of one value. Use the standard error.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(X) ~= N(4.2, frac(4.2, 80))=N(4.2, 0.0525)}, and {m:P(bar(X)>4.5)=0.0952}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0391" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1, 2 and 4 with probabilities 0.5, 0.3 and 0.2. A random sample of 100 values of {m:X} is taken. Find {m:P(bar(X)>2.1)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and variance of one value from the table.</li><li>State the distribution of the sample mean, and use the normal cumulative distribution function with 2.1 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.43;0.4301">That uses the standard deviation of one value. Use the standard error.</li>
+      </ul>
+      <div class="solution"><p>{m:mu=1.9} and {m:E(X^2)=4.9}, so {m:sigma^2=4.9-3.61=1.29}. Then {m:bar(X) ~= N(1.9, 0.0129)} and {m:P(bar(X)>2.1)=0.0391}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random sample of 8 values is taken from a population. When can the sample mean be modelled as {m:N(mu, frac(sigma^2, 8))} with no approximation?</p>
+      <ul class="options">
+        <li data-correct>When the population is normally distributed</li>
+        <li data-why="A sample of 8 is too small for the central limit theorem to be relied on. It would only give an approximation, and a poor one if the population is skewed.">Always, by the central limit theorem</li>
+        <li data-why="The sample size is not the issue. For a sample of 8, only a normal population gives exactly this distribution.">When the population mean is known</li>
+      </ul>
+      <ol class="ladder"><li>Is 8 a large sample?</li><li>What property of the population gives an exact answer for any sample size?</li></ol>
+      <div class="solution"><p>Only when the population is normal is the sample mean exactly normal for a sample as small as 8.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Sample totals</h2>
+    <p><b>An example first.</b> A courier loads 16 parcels. Each has a mean mass of 3 kg and a standard deviation of 0.5 kg. The total mass {m:T} is the sum of 16 separate masses, so its mean is {m:16*3=48} kg and its variance is {m:16*0.25=4}, a standard deviation of 2 kg. The total is also 16 times the sample mean: {m:T=16 bar(X)}. So the total is more than 52 kg exactly when the sample mean is more than {m:frac(52, 16)=3.25} kg.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the total of {m:n} independent values is {m:T=X_1+X_2+"..."+X_n=n bar(X)}, and</p>
+      <p>{md:E(T)=n mu}</p>
+      <p>{md:Var(T)=n sigma^2}</p>
+      <ul class="tick">
+        <li>For a large sample, {m:T ~= N(n mu, n sigma^2)}. This is the central limit theorem again, for the total in place of the mean.</li>
+        <li>The standard deviation of the total is {m:sigma sqrt(n)}, which grows with {m:n}. The standard deviation of the mean is {m:frac(sigma, sqrt(n))}, which shrinks.</li>
+        <li>Either route gives the same probability, because {m:P(T>t)=P(bar(X)>frac(t, n))}.</li>
+        <li>The variance of the total is {m:n sigma^2}, not {m:n^2 sigma^2}. The second would count one value {m:n} times.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a ferry load</h3>
+      <p>A ferry carries 90 lorries. The mass of a lorry has a mean of 18 tonnes and a standard deviation of 4.5 tonnes, and its distribution is not given. Find the probability that the total mass of the 90 lorries is more than 1650 tonnes.</p>
+      <ol class="steps"><li>{m:E(T)=90*18=1620} and {m:Var(T)=90*4.5^2=1822.5}, so the standard deviation is {m:sqrt(1822.5)=42.69}.</li><li>The sample is large, so {m:T ~= N(1620, 1822.5)}, and {m:P(T>1650)=0.241}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The mass of a box has mean 24 kg and standard deviation 5 kg. A pallet holds 36 boxes. Find the variance and the standard deviation of the total mass of a pallet.</p>
+      <ol class="steps"><li>The variance is {m:36*5^2=} <span class="blank" data-answers="900">___</span>.</li><li>The standard deviation is the square root of that, <span class="blank" data-answers="30">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:Var(T)=36*25=900}, and the standard deviation is {m:sqrt(900)=30}. It is also {m:5*sqrt(36)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sample totals</h2>
+    <div class="q" data-answers="0.0442" data-mode="value">
+      <p class="qtext">The mass of an envelope has a mean of 22 g and a standard deviation of 3 g. A box holds 120 envelopes. Find the probability that the envelopes in a box have a total mass of more than 2696 g, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The total of 120 separate values has a mean and a variance that are 120 times those of one value.</li><li>Use the normal cumulative distribution function with 2696 as the lower value, and the standard deviation of the total.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.438;0.44;0.4382">That treats the total as 120 times one value. For 120 separate values the variance is multiplied by 120, not by 120 squared.</li>
+      </ul>
+      <div class="solution"><p>{m:T ~= N(120*22, 120*9)=N(2640, 1080)}, and {m:P(T>2696)=0.0442}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">The total of 49 independent values is found. Each value has a variance of 4. Find the standard deviation of the total. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The variance of the total is 49 times the variance of one value.</li><li>Take the square root of that variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="196">That is the variance of the total. The question asks for the standard deviation, so take the square root.</li>
+        <li data-if="0.286;0.29;0.2857;2/7">That is the standard deviation of the sample mean. The total varies more than one value, not less.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(T)=49*4=196}, so the standard deviation is {m:sqrt(196)=14}.</p></div>
+    </div>
+    <div class="q" data-answers="0.207" data-mode="value">
+      <p class="qtext">The number of parcels delivered to a house in a day is modelled by {m:X sim "Po"(2.5)}. The deliveries on 60 separate days are added. Use the normal approximation to find the probability that the total is less than 140, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>One day has a mean and a variance. The total of 60 days has both multiplied by 60.</li><li>Use the normal cumulative distribution function with 140 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.458;0.46;0.45803">That treats the total as 60 times one day. The days are separate values, so the variance is multiplied by 60, not by 60 squared.</li>
+      </ul>
+      <div class="solution"><p>{m:T ~= N(150, 150)}, and {m:P(T<140)=0.207}.</p></div>
+    </div>
+    <div class="q" data-answers="0.727" data-mode="value">
+      <p class="qtext">A value has a mean of 6.1 and a standard deviation of 2.4, and its shape is not given. A random sample of 64 values is taken. Find the probability that the total of the sample is less than 402, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and variance of the total of 64 values.</li><li>Use the normal cumulative distribution function with 402 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.53;0.5301">That treats the total as 64 times one value. For 64 separate values, the variance is multiplied by 64.</li>
+      </ul>
+      <div class="solution"><p>{m:T ~= N(64*6.1, 64*2.4^2)=N(390.4, 368.64)}, and {m:P(T<402)=0.727}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The total {m:T} of a large random sample of {m:n} values has an approximately normal distribution. Which is it?</p>
+      <ul class="options">
+        <li data-correct>{m:N(n mu, n sigma^2)}</li>
+        <li data-why="This has the variance of a value counted n times. The variance of a total of n separate values is n times the variance of one.">{m:N(n mu, n^2 sigma^2)}</li>
+        <li data-why="This is the mean of the sample mean, with the variance of the total. The total has the larger mean as well.">{m:N(mu, n sigma^2)}</li>
+      </ul>
+      <ol class="ladder"><li>The total is the sum of n separate values.</li><li>Both the mean and the variance of a sum of separate values are multiplied by n.</li></ol>
+      <div class="solution"><p>{m:E(T)=n mu} and {m:Var(T)=n sigma^2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. How large a sample?</h2>
+    <p><b>An example first.</b> The loaves have a standard deviation of 20 g. A sample of 4 loaves gives a standard error of 10 g. A sample of 16 gives {m:frac(20, sqrt(16))=5} g, a sample of 100 gives 2 g, and a sample of 400 gives 1 g. To halve the standard error, the sample must be four times as big. The gains get smaller as the sample grows, and a precise answer is expensive.</p>
+    <div class="key">
+      <p><b>Key idea:</b> there are two reasons a sample must be large enough.</p>
+      <ul class="tick">
+        <li><b>For the shape.</b> The central limit theorem needs a large sample when the population is not normal. A common rule of thumb is 30 or more, and a very skewed population needs more. When the population is normal, any sample size gives an exact normal distribution.</li>
+        <li><b>For the precision.</b> The standard error {m:frac(sigma, sqrt(n))} falls as {m:n} grows. If the standard error must be no more than a target, then {m:frac(sigma, sqrt(n)) <= "target"}, which gives</li>
+      </ul>
+      <p>{md:n >= (frac(sigma, "target"))^2}</p>
+      <ul class="tick">
+        <li>A sample size is a whole number, so round <b>up</b>. A number that is rounded down gives a standard error that is a little too big.</li>
+        <li>The population standard deviation {m:sigma} must be known or estimated before the sample is taken.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sample size for a given precision</h3>
+      <p>A population has a standard deviation of 9. How large a random sample is needed for the standard error of the sample mean to be no more than 0.4?</p>
+      <ol class="steps"><li>{m:frac(9, sqrt(n)) <= 0.4}, so {m:sqrt(n) >= frac(9, 0.4)=22.5}.</li><li>{m:n >= 22.5^2=506.25}, so the smallest sample size is 507.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A population has a standard deviation of 6. Find the smallest sample size for which the standard error is no more than 0.5.</p>
+      <ol class="steps"><li>{m:sqrt(n) >= frac(6, 0.5)=} <span class="blank" data-answers="12">___</span>.</li><li>{m:n >= 12^2=} <span class="blank" data-answers="144">___</span>, so this is the smallest sample size.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(6, 0.5)=12} and {m:12^2=144}. A sample of 144 gives a standard error of exactly 0.5, which is no more than 0.5.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: how large a sample?</h2>
+    <div class="q" data-answers="352" data-mode="value">
+      <p class="qtext">A population has a standard deviation of 7.5. Find the smallest random sample size for which the standard error of the sample mean is no more than 0.4. Type the whole number only.</p>
+      <ol class="ladder"><li>Solve for the square root of the sample size first, then square.</li><li>Round up to a whole number.</li></ol>
+      <ul class="wrong">
+        <li data-if="351">That rounds down. A sample of that size gives a standard error a little over the target, so round up.</li>
+        <li data-if="18.75;19">That is the square root of the sample size. Square it to find the sample size.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(n) >= frac(7.5, 0.4)=18.75}, so {m:n >= 351.5625}, and the smallest whole number is 352.</p></div>
+    </div>
+    <div class="q" data-answers="200" data-mode="value">
+      <p class="qtext">A random sample of 50 values has a standard error of 3 for its mean. A new sample is to have a standard error of 1.5 from the same population. Find the sample size needed. Type the whole number only.</p>
+      <ol class="ladder"><li>How is the standard error related to the square root of the sample size?</li><li>To halve the standard error, by what factor must the sample size change?</li></ol>
+      <ul class="wrong">
+        <li data-if="100">That doubles the sample size. Doubling divides the standard error by the square root of 2, so more is needed.</li>
+      </ul>
+      <div class="solution"><p>Halving the standard error needs four times the sample size, so {m:4*50=200}.</p></div>
+    </div>
+    <div class="q" data-answers="0.904" data-mode="value">
+      <p class="qtext">A population has a standard deviation of 30. A random sample of 100 values is taken. Find the probability that the sample mean is within 5 of the population mean, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error, and the {m:z} values for 5 below and 5 above the population mean.</li><li>Find the probability between the two limits, with the population mean as the centre.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.952;0.95;0.9522">That is the probability of being below 5 above the mean only. Within 5 means between 5 below and 5 above.</li>
+        <li data-if="0.132;0.13;0.1324">That uses the standard deviation of one value. Use the standard error.</li>
+      </ul>
+      <div class="solution"><p>The standard error is 3, so the limits are {m:z=frac(5, 3)} either side of the mean. {m:P(-frac(5, 3)<z<frac(5, 3))=0.904}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random sample of 5 values is taken from a population that is very skewed, with a long tail of large values. Why is it unwise to model the sample mean as normal?</p>
+      <ul class="options">
+        <li data-correct>5 is too small for the central limit theorem, and one large value can pull the mean a long way from the middle</li>
+        <li data-why="The sample mean has the population mean whatever the shape, by lesson 1. The problem is the shape, not the centre.">The sample mean of a skewed population is not centred on the population mean</li>
+        <li data-why="Taking a sample does not change the population. The sample mean is still modelled, but not by a normal curve unless the sample is large.">The population becomes normal only when it has no tail</li>
+      </ul>
+      <ol class="ladder"><li>What does the central limit theorem need when the population is not normal?</li><li>What would one very large value do to the mean of five?</li></ol>
+      <div class="solution"><p>With so few values, one large one affects the mean a lot, so the sample mean keeps the skew of the population.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a required probability back to the sample size</h2>
+    <p>So far you have started with a sample size and found a probability. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the sample size, the probability that the sample mean is within a distance of the population mean.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the distance and the probability, the smallest sample size that gives it.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the sample mean is within a distance {m:d} of {m:mu} with probability 0.95 when {m:d=1.96*frac(sigma, sqrt(n))}.</p>
+      <ul class="tick">
+        <li>The value 1.96 is the {m:z} value that leaves 0.025 in each tail. It comes from the inverse normal function, with area 0.975. For another probability, use the matching {m:z} value: 1.645 for 0.9.</li>
+        <li>Solving for the sample size, {m:sqrt(n)=frac(1.96 sigma, d)} and so {m:n=(frac(1.96 sigma, d))^2}. Any sample size larger than this value works, so take the next whole number up.</li>
+        <li>To find a distance from a given sample size, work forwards: {m:d} is {m:z} standard errors.</li>
+        <li>To be within half the distance with the same probability, the sample size must be four times as big.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the smallest sample size</h3>
+      <p>The masses of eggs have a standard deviation of 4.5 g. Find the smallest random sample for which the probability that the sample mean is within 1 g of the population mean is at least 0.95.</p>
+      <ol class="steps"><li>{m:sqrt(n) >= frac(1.96*4.5, 1)=8.82}.</li><li>{m:n >= 8.82^2=77.79}, so the smallest sample size is 78.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the distance for a given sample</h3>
+      <p>A population has a standard deviation of 12. A random sample of 100 values is taken. Find the distance {m:d} for which the sample mean is within {m:d} of the population mean with probability 0.95.</p>
+      <ol class="steps"><li>The standard error is {m:frac(12, sqrt(100))=1.2}.</li><li>{m:d=1.96*1.2=2.35}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A population has a standard deviation of 10. Find the smallest random sample for which the probability that the sample mean is within 2 of the population mean is at least 0.95. Use 1.96.</p>
+      <ol class="steps"><li>{m:sqrt(n) >= frac(1.96*10, 2)=} <span class="blank" data-answers="9.8">___</span>.</li><li>{m:n >= 9.8^2=96.04}, so the smallest sample size is <span class="blank" data-answers="97">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(19.6, 2)=9.8} and {m:9.8^2=96.04}. A sample of 96 is a little short, so round up to 97.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="62" data-mode="value">
+      <p class="qtext">A population has a standard deviation of 6. Find the smallest random sample size for which the probability that the sample mean is within 1.5 of the population mean is at least 0.95. Type the whole number only.</p>
+      <ol class="ladder"><li>Write the distance as 1.96 standard errors, and solve for the square root of the sample size.</li><li>Square it, and round up to a whole number.</li></ol>
+      <ul class="wrong">
+        <li data-if="61">That rounds down. A sample of that size is a little too small, so round up.</li>
+        <li data-if="7.84">That is the square root of the sample size. Square it to find the sample size.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(n) >= frac(1.96*6, 1.5)=7.84}, so {m:n >= 61.47} and the smallest whole number is 62.</p></div>
+    </div>
+    <div class="q" data-answers="4.41" data-mode="value">
+      <p class="qtext">A population has a standard deviation of 18. A random sample of 64 values is taken. Find the distance {m:d} for which the sample mean is within {m:d} of the population mean with probability 0.95, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error first.</li><li>Multiply the standard error by the {m:z} value for 0.95.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.25">That is the standard error. Multiply it by the {m:z} value, 1.96.</li>
+        <li data-if="35.3;35.28;35.279">That multiplies the standard deviation of one value by 1.96. Use the standard error.</li>
+      </ul>
+      <div class="solution"><p>The standard error is {m:frac(18, 8)=2.25}, and the distance is {m:1.96*2.25=4.41}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="44" data-mode="value">
+      <p class="qtext">A population has a standard deviation of 8. Find the smallest random sample size for which the probability that the sample mean is within 2 of the population mean is at least 0.9. Use the inverse normal function on your calculator. Type the whole number only.</p>
+      <ol class="ladder"><li>Leaving 0.05 in each tail means finding the {m:z} value with an area of 0.95 below it.</li><li>Use the same steps as for 0.95, with that {m:z} value.</li></ol>
+      <ul class="wrong">
+        <li data-if="43">That rounds down. A sample of that size is a little too small, so round up.</li>
+        <li data-if="62">That uses 1.96, the value for 0.95. For 0.9, use the {m:z} value that leaves 0.05 in each tail.</li>
+      </ul>
+      <div class="solution"><p>The {m:z} value is 1.645, so {m:sqrt(n) >= frac(1.645*8, 2)=6.58} and {m:n >= 43.3}. The smallest whole number is 44.</p></div>
+    </div>
+    <div class="q" data-answers="4.59" data-mode="value">
+      <p class="qtext">A random sample of 36 values is taken from a population. The probability that the sample mean is within 1.5 of the population mean is 0.95. Find the standard deviation of the population, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The distance is 1.96 standard errors, so find the standard error.</li><li>Multiply the standard error by the square root of the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="27.6;27.55;27.552">That multiplies by the sample size and not by its square root.</li>
+        <li data-if="0.765;0.77;0.7653">That is the standard error. Multiply it by the square root of the sample size.</li>
+      </ul>
+      <div class="solution"><p>The standard error is {m:frac(1.5, 1.96)}. Then {m:sigma=6*frac(1.5, 1.96)=4.59}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The smallest sample size that gives a certain precision with probability 0.95 is found. The precision is now to be twice as good, a distance half as big, with the same probability. How must the sample size change?</p>
+      <ul class="options">
+        <li data-correct>It must be four times as big</li>
+        <li data-why="Doubling the sample size divides the standard error by the square root of 2, which is not enough to halve the distance.">It must be twice as big</li>
+        <li data-why="A sample can only get more precise by getting larger. A smaller sample has a larger standard error.">It must be half as big</li>
+      </ul>
+      <ol class="ladder"><li>The distance is proportional to the standard error.</li><li>The standard error has the square root of the sample size in its denominator.</li></ol>
+      <div class="solution"><p>The sample size is the square of a quantity that is inversely proportional to the distance, so halving the distance multiplies it by 4.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> a population has a standard deviation of 10, and a random sample of 25 values is taken, so the standard error of the sample mean is {m:frac(10, 25)=0.4}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The standard deviation is divided by the square root of the sample size: {m:frac(10, sqrt(25))=2}</li>
+        <li data-why="The standard deviation of 10 is given and is correct. The slip is in the division.">The standard deviation of the population should be 25</li>
+        <li data-why="The standard error is smaller than the standard deviation of one value, so a division is right. The divisor is the slip.">Nothing: the standard error is the standard deviation divided by the sample size</li>
+      </ul>
+      <ol class="ladder"><li>The variance of the sample mean is the population variance divided by the sample size.</li><li>The standard error is the square root of that variance.</li></ol>
+      <div class="solution"><p>The variance of the sample mean is {m:frac(100, 25)=4}, and its square root is 2.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> a population has mean 50 and standard deviation 10. A random sample of 25 values is taken, and he finds {m:P(bar(X)>53)} with {m:z=frac(53-50, 10)=0.3}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used the standard deviation of one value. It should be the standard error, 2, and then {m:z=1.5}</li>
+        <li data-why="The mean of the sample mean is the population mean, 50. The slip is in the spread.">The mean should be 53 and not 50</li>
+        <li data-why="The distance from the mean is 3 in both cases. The slip is the size of the standard deviation.">The distance should be 53 + 50</li>
+      </ul>
+      <ol class="ladder"><li>Is the question about one value or about a sample mean?</li><li>What is the standard deviation of a sample mean?</li></ol>
+      <div class="solution"><p>The standard error is {m:frac(10, sqrt(25))=2}, so {m:z=frac(3, 2)=1.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> the masses of the pebbles on a beach are very skewed. He picks one pebble at random, and says that because the central limit theorem makes things normal, he can find the probability that its mass is over 200 g with a normal distribution. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The theorem is about the mean of a large sample, not about one value, which still follows the skewed population</li>
+        <li data-why="The skewed shape is the reason the theorem cannot be used for one value. The pebbles are not normal.">The pebbles are too heavy for the theorem</li>
+        <li data-why="A normal distribution can model some populations, but the theorem is not the reason. For one value the shape of the population is what matters.">Nothing: the theorem makes every value normal</li>
+      </ul>
+      <ol class="ladder"><li>What does the theorem say is close to normal?</li><li>How many values does Cal use?</li></ol>
+      <div class="solution"><p>One value follows the population. Only the mean of a large sample is close to normal.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> &ldquo;By the central limit theorem, if I take a large sample, the population becomes normal.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The population does not change. It is the distribution of the sample mean that is close to normal</li>
+        <li data-why="A sample can be large and the theorem still holds. The error is in what becomes normal.">The theorem needs a sample of fewer than 30 values</li>
+        <li data-why="The theorem does hold for populations of many shapes. The slip is in what it says becomes normal.">Nothing: that is what the theorem says</li>
+      </ul>
+      <ol class="ladder"><li>Does taking a sample change the population it came from?</li><li>Which distribution does the theorem describe?</li></ol>
+      <div class="solution"><p>The population keeps its shape. The sample mean is the quantity with a nearly normal distribution.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> a population is very skewed, with a long tail of large values. She takes a random sample of 6 values and says that, by the central limit theorem, the sample mean is approximately normal. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A sample of 6 is too small for the theorem when the population is very skewed</li>
+        <li data-why="The sample mean has the population mean whatever the shape. The slip is the claim of normality.">The sample mean has the wrong mean</li>
+        <li data-why="The theorem is for the mean of a sample, so using it for a sample mean is correct. The slip is the sample size.">The theorem is only for single values</li>
+      </ul>
+      <ol class="ladder"><li>What does the theorem need when the population is not normal?</li><li>Is 6 a large sample for a very skewed population?</li></ol>
+      <div class="solution"><p>The theorem needs a large sample, and more of one if the population is very skewed.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A population has a variance of 144. Find the standard error of the mean of a random sample of 36 values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard error is the standard deviation of the sample mean.</li><li>Find the variance of the sample mean first, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the variance of the sample mean. The standard error is its square root.</li>
+        <li data-if="0.333;0.33;0.3333;1/3">That divides the standard deviation of one value by 36. Divide by the square root of 36.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(bar(X))=frac(144, 36)=4}, so the standard error is {m:sqrt(4)=2}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0548" data-mode="value">
+      <p class="qtext">{m:X sim N(240, 400)}. A random sample of 16 values is taken. Find {m:P(bar(X)<232)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The population is normal, so find the exact distribution of the sample mean.</li><li>Use the normal cumulative distribution function with 232 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.345;0.34;0.3446">That uses the standard deviation of one value. Use the standard error.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(X) sim N(240, frac(400, 16))=N(240, 25)}, and {m:P(bar(X)<232)=0.0548}.</p></div>
+    </div>
+    <div class="q" data-answers="0.346" data-mode="value">
+      <p class="qtext">A value has a mean of 15 and a standard deviation of 4, and its shape is not given. A random sample of 40 values is taken. Find the probability that the total of the sample is less than 590, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance of the total of 40 values.</li><li>Use the normal cumulative distribution function with 590 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.475;0.48;0.4751">That treats the total as 40 times one value. For 40 separate values, the variance is multiplied by 40, not by 40 squared.</li>
+      </ul>
+      <div class="solution"><p>{m:T ~= N(600, 640)}, and {m:P(T<590)=0.346}.</p></div>
+    </div>
+    <div class="q" data-answers="0.168" data-mode="value">
+      <p class="qtext">{m:X} takes the values 0 and 6 with probabilities 0.7 and 0.3. Find the variance of the mean of a random sample of 45 observations of {m:X}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance of one value from the table.</li><li>Divide it by the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.56">That is the variance of one value. Divide it by the sample size.</li>
+        <li data-if="0.24">That divides {m:E(X^2)} by the sample size and leaves out the square of the mean. Find the variance of one value first.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=1.8} and {m:E(X^2)=10.8}, so {m:sigma^2=10.8-3.24=7.56}. Then {m:Var(bar(X))=frac(7.56, 45)=0.168}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>The discrete random variable {m:X} takes the values 1, 4 and 6 with probabilities 0.4, 0.4 and 0.2.</p>
+    <div class="q" data-answers="3.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:E(X)}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply each value by its probability.</li><li>Add the products.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.67;3.667;11/3">That is the average of the three values, 1, 4 and 6. Weight each value by its probability.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X)=1*0.4+4*0.4+6*0.2=3.2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1*0.4+4*0.4+6*0.2}</li><li><b>A1</b> for 3.2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.76" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:Var(X)}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:E(X^2)} by squaring each value before you multiply by its probability.</li><li>Take away the square of the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is {m:E(X^2)}. The question asks for the variance, so take away the square of the mean.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X^2)=1*0.4+16*0.4+36*0.2=14}, so {m:Var(X)=14-3.2^2=3.76}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:E(X^2)=1*0.4+16*0.4+36*0.2}</li><li><b>M1</b> for {m:E(X^2)-(E(X))^2}</li><li><b>A1</b> for 3.76</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] A random sample of 47 observations of {m:X} is taken, and {m:bar(X)} is their mean. State the approximate distribution of {m:bar(X)}, with its mean and variance, and give a reason for it. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean of the sample mean from the mean of one value.</li><li>Divide the variance of one value by the sample size, and say why the distribution is approximately normal.</li></ol>
+      <div class="solution">
+        <p>The mean of {m:bar(X)} is {m:E(X)=3.2}, and its variance is {m:frac(3.76, 47)=0.08}. The sample is large, so by the central limit theorem {m:bar(X) ~= N(3.2, 0.08)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the mean 3.2</li><li><b>M1</b> for {m:frac(3.76, 47)}</li><li><b>A1</b> for the variance 0.08, with the theorem named and the large sample given as the reason</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.144" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find {m:P(bar(X)>3.5)}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the distribution of {m:bar(X)} from part (c).</li><li>Use the normal cumulative distribution function with 3.5 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.439;0.44;0.4385">That uses the standard deviation of one value. Use the standard deviation of {m:bar(X)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(bar(X)>3.5)=0.144}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(bar(X)>3.5)} with the distribution from part (c)</li><li><b>A1</b> for 0.144</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>The number of faults in a roll of cloth is modelled by {m:X sim "Po"(1.8)}. A random sample of 75 rolls is inspected, and {m:bar(X)} is the mean number of faults per roll.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:bar(X)} is approximately normally distributed with mean 1.8 and variance 0.024. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What are the mean and the variance of one Poisson value?</li><li>Divide the variance by the sample size, and give a reason for the normal distribution.</li></ol>
+      <div class="solution">
+        <p>For one roll the mean and the variance are both 1.8. The variance of {m:bar(X)} is {m:frac(1.8, 75)=0.024}. The sample is large, so by the central limit theorem {m:bar(X) ~= N(1.8, 0.024)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the mean and the variance of one roll both 1.8</li><li><b>M1</b> for {m:frac(1.8, 75)}</li><li><b>A1</b> for the variance 0.024, with the theorem named and the large sample given as the reason</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.259" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that the mean number of faults in the 75 rolls is more than 1.9, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the distribution of {m:bar(X)} from part (a).</li><li>Use the normal cumulative distribution function with 1.9 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.47;0.4703">That uses the standard deviation of one roll. Use the standard deviation of {m:bar(X)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(bar(X)>1.9)=0.259}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(bar(X)>1.9)} with the distribution from part (a)</li><li><b>A1</b> for 0.259</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] A student says that, because the sample is large, the number of faults in a single roll is also approximately normal. Explain why this is wrong. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which quantity does the central limit theorem describe?</li><li>What is the shape of a Poisson distribution with a small mean?</li></ol>
+      <div class="solution">
+        <p>The theorem is about the mean of a large sample, and a single roll still follows the Poisson distribution. A Poisson distribution with a mean as small as 1.8 is skewed, and is not close to normal.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying that the theorem describes the sample mean and not a single value</li><li><b>B1</b> for saying that a single value is still Poisson, which is skewed</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>The mass of a parcel has a mean of 4.2 kg and a standard deviation of 1.5 kg. The distribution of the mass is not given. A van is loaded with 55 parcels chosen at random, and {m:T} is their total mass in kg.</p>
+    <div class="q" data-answers="123.75" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:Var(T)}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The 55 parcels are separate values.</li><li>Multiply the variance of one parcel by the number of parcels.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0409;0.041;0.04091">That is the variance of the mean mass, which is divided by 55. The total is the sum of 55 values, so multiply.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(T)=55*1.5^2=123.75}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:55*1.5^2}</li><li><b>A1</b> for 123.75</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Explain why {m:T} can be modelled by a normal distribution, although the distribution of the mass of one parcel is not given. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>How many values are added to make the total?</li><li>Which theorem is about sums and means of many values?</li></ol>
+      <div class="solution">
+        <p>The total is the sum of 55 independent masses, which is a large number. By the central limit theorem, the total of a large sample is approximately normal, whatever the distribution of one value.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying that the sample of 55 is large</li><li><b>B1</b> for naming the central limit theorem, which makes the total approximately normal</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.104" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that the total mass of the parcels is more than 245 kg, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean of the total, and use your variance from part (a).</li><li>Use the normal cumulative distribution function with 245 as the lower value, and the standard deviation of the total.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.433;0.43;0.4326">That treats the total as 55 times one parcel. For 55 separate parcels, the variance is multiplied by 55, not by 55 squared.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(T)=55*4.2=231}, and {m:T ~= N(231, 123.75)}, so {m:P(T>245)=0.104}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the mean 231</li><li><b>M1</b> for using {m:N(231, 123.75)} with 245</li><li><b>A1</b> for 0.104</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>The heights of seedlings of one kind have a standard deviation of 3.2 cm. A botanist measures a random sample of seedlings and uses the sample mean to estimate the population mean.</p>
+    <div class="q" data-answers="0.32" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the standard error of the sample mean for a sample of 100 seedlings. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Divide the standard deviation by the square root of the sample size.</li><li>The square root of 100 is a whole number.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.032">That divides by 100. Divide by the square root of 100.</li>
+        <li data-if="3.2">That is the standard deviation of one seedling. The standard error of the mean is smaller.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(3.2, sqrt(100))=0.32}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(3.2, sqrt(100))}</li><li><b>A1</b> for 0.32</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="158" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Find the smallest sample size for which the probability that the sample mean is within 0.5 cm of the population mean is at least 0.95. Type the whole number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the distance as 1.96 standard errors.</li><li>Solve for the square root of the sample size, square it, and round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="157">That rounds down. A sample of that size is a little too small, so round up.</li>
+        <li data-if="12.544;12.54;12.5;13">That is the square root of the sample size. Square it to find the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:1.96*frac(3.2, sqrt(n)) <= 0.5}, so {m:sqrt(n) >= frac(1.96*3.2, 0.5)=12.544} and {m:n >= 157.4}. The smallest sample size is 158.</p>
+        <ul class="markscheme"><li><b>B1</b> for the value 1.96</li><li><b>M1</b> for {m:1.96*frac(3.2, sqrt(n)) <= 0.5}</li><li><b>M1</b> for squaring {m:frac(1.96*3.2, 0.5)}</li><li><b>A1</b> for 158</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the variance of the mean is {m:frac(sigma^2, n)}.</b> Adding {m:n} independent values multiplies the variance by {m:n}. Dividing by {m:n} to get the mean divides the variance by {m:n^2}, and {m:frac(n, n^2)=frac(1, n)}. The mean uses the sample size twice, once in the total and once in the division.</li>
+      <li><b>Why the shape becomes a bell.</b> A sample mean is built from many small contributions, and a large value in one place tends to be balanced by a small value in another. The most likely means are those near the middle, where most mixtures of high and low values land. The result is the same bell shape, whatever the population the values came from.</li>
+      <li><b>Why the standard error has a square root.</b> The sizes of the high and low values partly cancel, but not completely. The spread of a total grows as {m:sqrt(n)}, while the total itself grows as {m:n}, so the spread of the mean falls as {m:frac(1, sqrt(n))}. A large gain in precision needs a much bigger sample.</li>
+      <li><b>Why a small sample from a very skewed population is not normal.</b> One very large value can dominate a handful of values, and there is not enough averaging to balance it. The skew of the population is still visible in the sample mean.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Dividing by {m:n} in place of {m:sqrt(n)} in the standard error.</li>
+      <li>Using {m:sigma} for the standard deviation of a sample mean, in place of {m:frac(sigma, sqrt(n))}.</li>
+      <li>Applying the theorem to a single value. It is about the sample mean and the sample total.</li>
+      <li>Saying that the population becomes normal when the sample is large.</li>
+      <li>Using the theorem for a small sample from a skewed population.</li>
+      <li>Multiplying the variance of a total by {m:n^2}, or dividing the variance of a mean by {m:n^2}.</li>
+      <li>Rounding a sample size down. Round it up.</li>
+      <li>Giving the variance, in place of the standard deviation, to the calculator.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>The central limit theorem is a central result in probability and statistics courses, and it often underlies the inference used in quantitative degrees. Simulation modules commonly use it to judge the error in an average, and laboratory science can rely on it when repeated measurements are averaged. Opinion polling is another place where the same idea is often used.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="central-limit-theorem">
+      <li><label><input type="checkbox"> find the mean, variance and standard error of a sample mean, for any population</label></li>
+      <li><label><input type="checkbox"> state the central limit theorem, and say what becomes normal and what does not</label></li>
+      <li><label><input type="checkbox"> find the approximate distribution of a sample mean for a population given by a table, a Poisson distribution or a binomial distribution</label></li>
+      <li><label><input type="checkbox"> find a probability for a sample mean, using the standard error</label></li>
+      <li><label><input type="checkbox"> find the mean, variance and probabilities for a sample total</label></li>
+      <li><label><input type="checkbox"> find the sample size that gives a target standard error or a target probability</label></li>
+      <li><label><input type="checkbox"> say when a sample is too small for the theorem</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
