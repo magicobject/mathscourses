@@ -1,0 +1,924 @@
+<main class="book strand-fs-testing" data-calc="scientific" data-book-page="topic" data-topic="paired-pooled-t">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis tests &middot; Part 3</span>
+      <h1>Paired and two-sample t-tests</h1>
+      <p class="lead">Small samples are the everyday data of experiments: eight pianists before and after a week of practice, or seven calves of one breed against nine of another. With samples this small the normal tests of the page on comparing two means are not safe, and the t-distribution takes over. This page shows the two ways to compare two small samples. Paired data are tested through the differences. Two independent samples are tested by pooling their variances. It then builds an interval for each, and helps you choose the right design and say what each test assumes.</p>
+      <p class="where-use"><b>Where you will use this:</b> alongside the page on tests for variances [Edexcel], which checks the equal variances that pooling assumes. At university, before-and-after studies and two-group experiments are analysed this way.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Paired and two-sample t-tests</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> For example, one person&rsquo;s pulse is 72 beats per minute before a breathing exercise and 68 after it, a difference of 4. Every person in a sample gives one difference like this. For paired data, {m:d} is one difference, {m:n} is the number of pairs, {m:bar(d)} is the mean of the differences, {m:s_d} is their standard deviation found with divisor {m:n-1}, and {m:mu_d} is the mean difference in the population. For two independent samples, the first population has variable {m:X} and mean {m:mu_X}, and the second has variable {m:Y} and mean {m:mu_Y}. Their standard deviations are {m:sigma_X} and {m:sigma_Y}, and both equal {m:sigma} when the variances are equal. {m:n_X} and {m:n_Y} are the sample sizes, {m:bar(x)} and {m:bar(y)} the sample means, {m:x} and {m:y} values in the samples, and {m:s_X} and {m:s_Y} the estimates of the standard deviations, each with divisor one less than its own sample size. {m:s_p^2} is the pooled estimate of the common variance {m:sigma^2}, and {m:s_p} is its square root. {m:t} is a value from a t-distribution: a test statistic worked out from the data, or a value read from the table. {m:nu} (the Greek letter nu) is the number of degrees of freedom. {m:H_0} is the null hypothesis and {m:H_1} is the alternative hypothesis.</p>
+    <p><b>What to watch for.</b> In a hypothesis, {m:mu_d}, {m:mu_X} and {m:mu_Y} are population means, never sample means. A test never shows that {m:H_0} is true.</p>
+    <p><b>Who needs this page.</b> This page is for Edexcel Further Statistics 2. OCR MEI (the major) lists the paired confidence interval only: MEI students do lessons 1 and 4 and the paired questions, and skip the pooled ones. AQA and OCR A do not list this page, so their students can skip it.</p>
+    <p><b>Reading the table.</b> The table of percentage points of the t-distribution is in a box you can open in lesson 1. Each row is a number of degrees of freedom {m:nu}, and each column a probability in the upper tail.</p>
+    {/page-facts}
+    <div class="key">
+      <p><b>Enough of the one-sample t-test and of comparing two means for this page.</b> You may not have met these yet. They are taught in full on the pages <a href="t-tests.html">The t-distribution: small samples</a> and <a href="difference-of-means.html">Comparing two means</a> (an Edexcel-only page); this page needs only the ideas below.</p>
+      <p>For one small sample from a normal population, {m:frac(bar(x)-mu, s/sqrt(n))} is a value of the t-distribution with {m:n-1} degrees of freedom, and {m:s} uses divisor {m:n-1} (from the page on <a href="estimators.html">estimating a mean and a variance</a>). For two independent samples, the variances of the two sample means add, even for a difference, and each sample keeps its own size in its own term (from the page on <a href="linear-combinations.html">combining random variables</a>).</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">A random sample of 16 values from a normal population has a mean of 23.5 and {m:s=4}. For {m:H_0}: {m:mu=22}, find the test statistic {m:t}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error of the sample mean first.</li><li>Divide the gap between the sample mean and the claim by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.375">That divides by {m:s}, the spread of single values. Divide by the estimated standard error.</li>
+        <li data-if="6">That divides {m:s} by the sample size, with no square root. The standard error divides by the square root of the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=22}, with the population normal. The estimated standard error is {m:frac(4, sqrt(16))=1}, so {m:t=frac(23.5-22, 1)=1.5}, with {m:nu=15}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A two-tailed t-test at the 5% level uses a random sample of 9 values from a normal population. Using the table in lesson 1, which is the positive critical value?</p>
+      <ul class="options">
+        <li data-why="That is the row for 9. The degrees of freedom are one less than the sample size.">2.262</li>
+        <li data-correct>2.306</li>
+        <li data-why="That is the column 0.05, for one tail. A two-tailed test at 5% uses the column 0.025.">1.860</li>
+      </ul>
+      <ol class="ladder"><li>Find the degrees of freedom first.</li><li>Split the significance level between the two tails to find the column.</li></ol>
+      <div class="solution">
+        <p>{m:nu=8}, and the column 0.025 gives 2.306.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="6.25" data-mode="value">
+      <p class="qtext">Independent random samples of 8 values of {m:X} and 12 values of {m:Y} are taken, with {m:Var(X)=20} and {m:Var(Y)=45}. Find {m:Var(bar(X)-bar(Y))}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance of each sample mean from its own variance and its own sample size.</li><li>Does a difference subtract the variances?</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.25;1.25">That subtracts the variances. For a difference of independent sample means the variances add.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(20, 8)=2.5} and {m:frac(45, 12)=3.75}, and the variances add: {m:2.5+3.75=6.25}.</p>
+      </div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="6.67" data-mode="value">
+      <p class="qtext">Find the unbiased estimate {m:s^2} of the population variance from the sample 3, 5, 7, 9. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean, then the sum of the squared deviations from it.</li><li>Which divisor gives an unbiased estimate: the sample size, or one less?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That divides by the sample size. The unbiased estimate divides by one less than the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>The mean is 6, and the squared deviations add to {m:9+1+1+9=20}, so {m:s^2=frac(20, 3)=6.667}, which is 6.67 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="37.9" data-mode="value">
+      <p class="qtext">A random sample of 12 values from a normal population has a mean of 40.2 and {m:s=3.6}. Find the lower limit of a 95% confidence interval for the population mean. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error, and the degrees of freedom.</li><li>Which column of the t table gives a 95% interval?</li></ol>
+      <ul class="wrong">
+        <li data-if="38.2;38.16;38.163">That uses 1.96, the normal value. With a small sample and {m:s} in place of {m:sigma}, use the t-distribution.</li>
+        <li data-if="38.3;38.33;38.334">That uses the column 0.05, for one tail. A 95% interval has 2.5% in each tail.</li>
+      </ul>
+      <div class="solution">
+        <p>The standard error is {m:frac(3.6, sqrt(12))=1.0392} and {m:nu=11}, so {m:t=2.201}. The lower limit is {m:40.2-2.201*1.0392=37.913}, which is 37.9 to 3 significant figures.</p>
+      </div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Paired data: test the differences</h2>
+    <p><b>An example first.</b> A music teacher wants to know whether a week of practice improves sight-reading. She gives eight pianists a score before the week and another after it. The two lists are not independent: a strong pianist scores well both times. What matters is each pianist&rsquo;s own change. So take the difference for each pianist, and the two lists become one sample of eight differences. A test of whether the mean difference is zero is then a one-sample t-test on the differences.</p>
+    <div class="key">
+      <p><b>Key idea:</b> data come in <b>pairs</b> when each value in one list belongs with one value in the other: the same person twice, or two matched people. Work with the differences.</p>
+      <ul class="tick">
+        <li>Find each difference {m:d}, always in the same order (for example after minus before). Then find {m:bar(d)} and {m:s_d}, with divisor {m:n-1}, where {m:n} is the number of pairs.</li>
+        <li><b>The hypotheses.</b> {m:H_0}: {m:mu_d=0}. {m:H_1} is {m:mu_d != 0}, {m:mu_d>0} or {m:mu_d<0}.</li>
+        <li><b>The test statistic.</b> {md:t=frac(bar(d), s_d/sqrt(n))} with {m:nu=n-1} degrees of freedom. It is the one-sample t-test, with the differences as the sample and 0 as the claim.</li>
+        <li><b>The assumption.</b> The differences are a random sample from a <b>normal</b> population. Nothing is assumed about the two lists on their own.</li>
+        <li>A {term:paired-sample|paired sample} counts {m:n} differences, so it has {m:n-1} degrees of freedom, never {m:2n-2}.</li>
+      </ul>
+    </div>
+    <details class="table-box"><summary>The table of percentage points of the t-distribution</summary>
+    {table-t}
+    </details>
+    <figure class="figure-lg">{fig:paired-pooled-t-pianists}<figcaption>The eight pianists of the first worked example. Each row is one pianist: the filled dot is the score before the week and the open dot the score after it. The scores differ a lot from pianist to pianist, but most rows move the same way.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the pianists</h3>
+      <p>The sight-reading scores of eight pianists, before and after a week of practice, are below. Test, at the 5% level, whether the practice increases the mean score.</p>
+      <div class="data-region" tabindex="0" role="region" aria-label="Scores of eight pianists"><table class="data-table"><caption>Sight-reading scores</caption><thead><tr><th scope="col">Pianist</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><th scope="row">Before</th><td>12</td><td>15</td><td>10</td><td>14</td><td>11</td><td>9</td><td>16</td><td>13</td></tr><tr><th scope="row">After</th><td>15</td><td>16</td><td>14</td><td>14</td><td>13</td><td>14</td><td>15</td><td>15</td></tr></tbody></table></div>
+      <ol class="steps"><li>The differences, after minus before, are 3, 1, 4, 0, 2, 5, &minus;1, 2. Their sum is 16, so {m:bar(d)=frac(16, 8)=2}.</li><li>The squares of the differences add to 60, so the sum of squared deviations is {m:60-8*2^2=28} and {m:s_d^2=frac(28, 7)=4}, so {m:s_d=2}.</li><li>{m:H_0}: {m:mu_d=0} and {m:H_1}: {m:mu_d>0}. Assume the differences are normal.</li><li>{m:t=frac(2, 2/sqrt(8))=2.828}, with {m:nu=7}.</li><li>The critical value for one tail at 5% is 1.895, and {m:2.828>1.895}, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the practice increases the mean sight-reading score.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two lawn feeds</h3>
+      <p>Ten lawns are each split into two halves. One half gets feed A and the other half gets feed B. The difference in growth, A minus B, in centimetres, has {m:bar(d)=0.35} and {m:s_d=0.6}. Test, at the 5% level, whether the two feeds give different mean growth.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_d=0} and {m:H_1}: {m:mu_d != 0}. Assume the differences are normal.</li><li>{m:t=frac(0.35, 0.6/sqrt(10))=1.845}, with {m:nu=9}.</li><li>The critical values for two tails at 5% are &plusmn;2.262, and {m:1.845<2.262}, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the two feeds give different mean growth.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Nine apprentice welders are timed on the same weld before and after a training course. The differences, before minus after, in minutes, have {m:bar(d)=1.2} and {m:s_d=1.5}. Test, at the 5% level, whether the course reduces the mean time.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_d=0} and {m:H_1}: {m:mu_d>0}, because a shorter time after the course makes the difference positive. Assume the differences are normal.</li><li>The standard error is {m:frac(1.5, sqrt(9))=} <span class="blank" data-answers="0.5">___</span>.</li><li>{m:t} is {m:bar(d)} divided by the standard error: {m:t=} <span class="blank" data-answers="2.4">___</span>.</li><li>The degrees of freedom are {m:nu=9-1=} <span class="blank" data-answers="8">___</span>.</li><li>The critical value for one tail at 5% is 1.860, and the statistic is above it, so reject {m:H_0}. There is evidence at the 5% level to suggest that the course reduces the mean time.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1.5, 3)=0.5}, {m:frac(1.2, 0.5)=2.4} and {m:nu=8}; 2.4 is above 1.860.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: paired data</h2>
+    <div class="q" data-answers="0.579" data-mode="value">
+      <p class="qtext">Five people are each weighed on two bathroom scales. The differences, first scale minus second, in kilograms, are 1.2, 0.4, &minus;0.3, 0.9 and 0.8. Find {m:s_d}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean difference, then the sum of the squared deviations from it.</li><li>Which divisor does {m:s_d} use? Take the square root at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.518;0.52;0.5177">That divides by the number of pairs. {m:s_d} divides by one less than the number of pairs.</li>
+        <li data-if="0.335">That is {m:s_d^2}, the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:bar(d)=frac(3, 5)=0.6}. The squares add to 3.14, so the sum of squared deviations is {m:3.14-5*0.6^2=1.34} and {m:s_d^2=frac(1.34, 4)=0.335}. So {m:s_d=0.5788}, which is 0.579 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.46;2.45" data-mode="value">
+      <p class="qtext">The blood pressures of 15 patients are measured before and after a course of a drug. The falls, before minus after, have {m:bar(d)=2.6} and {m:s_d=4.1}. Find the test statistic for {m:H_0}: {m:mu_d=0}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error of the mean difference, using the number of pairs.</li><li>Divide the mean difference by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.37;2.373">That divides by the square root of one less than the number of pairs. The standard error uses the square root of the number of pairs; the one less is for the degrees of freedom.</li>
+        <li data-if="0.634;0.63;0.6341">That divides by {m:s_d}, the spread of single differences. Divide by the standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_d=0}, with the differences assumed normal. {m:t=frac(2.6, 4.1/sqrt(15))=2.456}, which is 2.46 to 3 significant figures, with {m:nu=14}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A paired t-test uses 19 pairs of values. How many degrees of freedom does it have?</p>
+      <ul class="options">
+        <li data-why="That treats the data as two independent samples of 19. Paired data give one sample of 19 differences.">36</li>
+        <li data-correct>18</li>
+        <li data-why="That counts all 38 values and takes one away. The test uses the 19 differences, so it is one less than 19.">37</li>
+      </ul>
+      <ol class="ladder"><li>How many differences are there?</li><li>The test is a one-sample t-test on those differences.</li></ol>
+      <div class="solution">
+        <p>There are 19 differences, so {m:nu=19-1=18}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which assumption does the paired t-test need?</p>
+      <ul class="options">
+        <li data-why="That is an assumption of the two-sample test. A paired test looks only at the differences.">The two populations have equal variances</li>
+        <li data-why="Paired values are not independent: a value and its partner belong together. That is why the differences are used.">The two lists of values are independent of each other</li>
+        <li data-correct>The population of differences is normal, and the pairs are chosen at random</li>
+      </ul>
+      <ol class="ladder"><li>What is the one sample in a paired test?</li><li>What does a t-test assume about its sample?</li></ol>
+      <div class="solution">
+        <p>The paired test is a one-sample t-test on the differences, so the differences must be a random sample from a normal population.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Two independent samples: pooling the variance [Edexcel]</h2>
+    <p>This lesson is for Edexcel. OCR MEI does not list the pooled two-sample t-test, so MEI students can skip it.</p>
+    <p><b>An example first.</b> Eels are caught in two lakes. A sample of 6 from the first lake has {m:s_X^2=10}, and a sample of 11 from the second has {m:s_Y^2=7}. Suppose the two populations of lengths have the same variance. Then both samples estimate the same {m:sigma^2}, and two estimates are better than one. The larger sample has more information, so its estimate should count for more. Weighting each by its degrees of freedom does exactly that.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if the two populations have the same variance {m:sigma^2}, the {term:pooled-estimate-of-variance|pooled estimate of the variance} is</p>
+      <ul class="tick">
+        <li>Weight each estimate by its degrees of freedom: {m:(n_X-1)s_X^2} and {m:(n_Y-1)s_Y^2}. Add them to get the total, then divide by the total degrees of freedom: {md:s_p^2=frac("total", n_X+n_Y-2)}</li>
+        <li>The numerator is the sum of the squared deviations of both samples, each from its own mean. The denominator is the total of the two degrees of freedom: each sample loses one for its own mean.</li>
+        <li>It is a weighted average of {m:s_X^2} and {m:s_Y^2}, so it lies between them, nearer the estimate from the larger sample. It is a plain average only when the samples are the same size.</li>
+        <li><b>The assumption.</b> Pool only if the two population variances can be taken as equal. Say so every time.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the eels</h3>
+      <p>Use the eels above: {m:n_X=6}, {m:s_X^2=10}, {m:n_Y=11} and {m:s_Y^2=7}. Assuming equal population variances, find {m:s_p^2}.</p>
+      <ol class="steps"><li>The numerator is {m:5*10+10*7=50+70=120}.</li><li>The denominator is {m:6+11-2=15}.</li><li>{m:s_p^2=frac(120, 15)=8}. It lies between 7 and 10, nearer 7, the estimate from the larger sample.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from totals</h3>
+      <p>The lengths of leaves, in centimetres, are measured on two hedges. A sample of 5 from the first hedge has {m:sum x=40} and {m:sum x^2=336}. A sample of 7 from the second has {m:sum y=63} and {m:sum y^2=591}. Assuming equal population variances, find {m:s_p^2}.</p>
+      <ol class="steps"><li>The sums of squared deviations are {m:336-frac(40^2, 5)=16} and {m:591-frac(63^2, 7)=24}.</li><li>These are already {m:(n_X-1)s_X^2} and {m:(n_Y-1)s_Y^2}, so the numerator is {m:16+24=40}.</li><li>{m:s_p^2=frac(40, 5+7-2)=4}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The masses of potatoes, in grams, are measured from two fields. A sample of 9 from the first field has {m:s_X=2}, and a sample of 13 from the second has {m:s_Y=3}. Assuming equal population variances, find {m:s_p^2}.</p>
+      <ol class="steps"><li>{m:(n_X-1)s_X^2=8*4=} <span class="blank" data-answers="32">___</span> and {m:(n_Y-1)s_Y^2=12*9=} <span class="blank" data-answers="108">___</span>.</li><li>The denominator is {m:9+13-2=} <span class="blank" data-answers="20">___</span>.</li><li>{m:s_p^2=frac(32+108, 20)=} <span class="blank" data-answers="7">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:32+108=140} and {m:frac(140, 20)=7}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: pooling the variance</h2>
+    <div class="q" data-answers="6.1" data-mode="value">
+      <p class="qtext">The lengths of cucumbers, in centimetres, are measured from two kinds of grow bag. A sample of 8 from the first kind has {m:s_X^2=5.2}, and a sample of 10 from the second has {m:s_Y^2=6.8}. Assuming equal population variances, find {m:s_p^2}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Weight each estimate by its own degrees of freedom.</li><li>Divide by the total of the two degrees of freedom.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the plain average of the two estimates. The samples are of different sizes, so weight each by its degrees of freedom.</li>
+        <li data-if="5.74;5.741">That divides by one less than the total sample size. Each sample loses one degree of freedom, so the denominator is two less.</li>
+        <li data-if="5.42;5.422">That divides by the total sample size. The denominator is the total of the two degrees of freedom.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s_p^2=frac(7*5.2+9*6.8, 8+10-2)=frac(36.4+61.2, 16)=frac(97.6, 16)=6.1}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.24" data-mode="value">
+      <p class="qtext">The masses of lettuces, in hundreds of grams, are recorded from two plots. A sample of 6 from the first plot has {m:sum x=72} and {m:sum x^2=894}. A sample of 8 from the second has {m:sum y=88} and {m:sum y^2=998}. Assuming equal population variances, find {m:s_p}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find each sum of squared deviations from its own totals.</li><li>Add them, divide by the total degrees of freedom, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:s_p^2}. The question asks for {m:s_p}, its square root.</li>
+        <li data-if="2.15;2.148">That divides by one less than the total sample size. Each sample loses one degree of freedom, so the denominator is two less.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:894-frac(72^2, 6)=30} and {m:998-frac(88^2, 8)=30}, so {m:s_p^2=frac(60, 12)=5} and {m:s_p=2.2361}, which is 2.24 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is it allowed to pool two sample variances?</p>
+      <ul class="options">
+        <li data-why="The samples may be of any sizes. The weights take care of different sizes.">Because the two samples are the same size</li>
+        <li data-correct>Because the two populations are assumed to have the same variance</li>
+        <li data-why="Pooling is for two independent samples. Paired data are tested through the differences.">Because the two samples are paired</li>
+      </ul>
+      <ol class="ladder"><li>What must both sample variances be estimating?</li></ol>
+      <div class="solution">
+        <p>If the populations share one variance {m:sigma^2}, both samples estimate it, and pooling combines the two estimates.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sample of 4 has {m:s_X^2=9} and an independent sample of 21 has {m:s_Y^2=3}. Assuming equal population variances, which is {m:s_p^2}, to 3 significant figures?</p>
+      <ul class="options">
+        <li data-why="That is the plain average. The second sample is much larger, so its estimate counts for more.">6</li>
+        <li data-why="That divides by one less than the total sample size. Each sample loses one, so the denominator is two less.">3.63</li>
+        <li data-correct>3.78</li>
+      </ul>
+      <ol class="ladder"><li>Weight each estimate by its own degrees of freedom.</li><li>Which estimate should the answer be nearer?</li></ol>
+      <div class="solution">
+        <p>{m:s_p^2=frac(3*9+20*3, 23)=frac(87, 23)=3.783}, near 3, the estimate from the larger sample.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The two-sample t-test [Edexcel]</h2>
+    <p>This lesson is for Edexcel. OCR MEI does not list the pooled two-sample t-test, so MEI students can skip it.</p>
+    <p><b>An example first.</b> A farmer compares the birth masses of calves of two breeds, with a sample of 8 of one and 10 of the other. On the Edexcel-only page on <a href="difference-of-means.html">comparing two means</a>, the standard error of {m:bar(x)-bar(y)} was the square root of {m:frac(sigma_X^2, n_X)+frac(sigma_Y^2, n_Y)}. With equal variances, both terms use the same {m:sigma^2}, and {m:s_p^2} estimates it. The samples are small and {m:sigma} is estimated, so the statistic has a t-distribution, as in the page on <a href="t-tests.html">the t-distribution</a>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for two independent random samples from normal populations with equal variances, test {m:H_0}: {m:mu_X=mu_Y} with</p>
+      <ul class="tick">
+        <li>{md:t=frac(bar(x)-bar(y), s_p sqrt(frac(1, n_X)+frac(1, n_Y)))}</li>
+        <li>with {m:nu=n_X+n_Y-2} degrees of freedom: the same denominator as in {m:s_p^2}.</li>
+        <li>{m:H_1} is {m:mu_X != mu_Y}, {m:mu_X>mu_Y} or {m:mu_X<mu_Y}. Compare {m:t} with the critical value from the table.</li>
+        <li><b>The assumptions.</b> Both populations are <b>normal</b>, the two population <b>variances are equal</b>, and the samples are random and independent. State all three.</li>
+        <li>Why t, not normal: the samples are small and {m:sigma} is replaced by {m:s_p}. Why {m:n_X+n_Y-2}: each sample loses one degree of freedom for its own mean.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the calves</h3>
+      <p>The birth masses, in kilograms, of a random sample of 8 calves of the first breed have {m:bar(x)=24.1} and {m:s_X^2=3.2}. An independent random sample of 10 calves of the second breed have {m:bar(y)=22.3} and {m:s_Y^2=2.9}. Test, at the 5% level, whether the first breed has the greater mean birth mass.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}. Assume both populations are normal with equal variances, and the samples are random and independent.</li><li>{m:s_p^2=frac(7*3.2+9*2.9, 16)=frac(48.5, 16)=3.0313}, so {m:s_p=1.7410}.</li><li>{m:t=frac(24.1-22.3, 1.7410 sqrt(frac(1, 8)+frac(1, 10)))=frac(1.8, 0.8259)=2.180}, with {m:nu=16}.</li><li>The critical value for one tail at 5% is 1.746, and {m:2.180>1.746}, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the first breed has the greater mean birth mass.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed test</h3>
+      <p>The cooking times, in minutes, of two brands of noodles are tested. A random sample of 6 of the first brand has {m:bar(x)=15.2} and {m:s_X=1.1}. An independent random sample of 7 of the second has {m:bar(y)=14.1} and {m:s_Y=1.4}. Test, at the 5% level, whether the mean cooking times differ.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X != mu_Y}. Assume both populations are normal with equal variances, and the samples are random and independent.</li><li>{m:s_p^2=frac(5*1.21+6*1.96, 11)=frac(17.81, 11)=1.6191}, so {m:s_p=1.2724}.</li><li>{m:t=frac(1.1, 1.2724 sqrt(frac(1, 6)+frac(1, 7)))=frac(1.1, 0.7079)=1.554}, with {m:nu=11}.</li><li>The critical values for two tails at 5% are &plusmn;2.201, and {m:1.554<2.201}, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the mean cooking times differ.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The setting times, in hours, of two brands of plaster are tested. Samples of 5 of each give {m:bar(x)=12} and {m:bar(y)=9.5}, and {m:s_p^2=2.5}. Assuming normal populations with equal variances, test at the 5% level whether the first brand has the greater mean setting time.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}. The standard error is {m:sqrt(2.5*(frac(1, 5)+frac(1, 5)))=} <span class="blank" data-answers="1">___</span>.</li><li>{m:t=frac(12-9.5, 1)=} <span class="blank" data-answers="2.5">___</span>, with {m:nu=5+5-2=} <span class="blank" data-answers="8">___</span>.</li><li>The critical value for one tail at 5% is 1.860, and the statistic is above it, so reject {m:H_0}. There is evidence at the 5% level to suggest that the first brand has the greater mean setting time.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2.5*0.4=1}, so the standard error is 1, {m:t=2.5} and {m:nu=8}; 2.5 is above 1.860.</p></details>
+    </div>
+  </div>
+</section>
+
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the two-sample t-test</h2>
+    <div class="q" data-answers="1.67" data-mode="value">
+      <p class="qtext">The wingspans, in millimetres, of moths are measured in two valleys. A sample of 9 moths from the first valley has {m:bar(x)=31.4} and {m:s_X=2.2}. An independent sample of 12 from the second has {m:bar(y)=29.6} and {m:s_Y=2.6}. Assuming normal populations with equal variances, find the test statistic for {m:H_0}: {m:mu_X=mu_Y}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:s_p^2} first, weighting each variance by its degrees of freedom.</li><li>Then divide the difference of the sample means by {m:s_p} times the square root of the sum of the two reciprocals of the sample sizes.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.72;1.715">That uses the two variances separately, as for large samples. The two-sample t-test pools them into {m:s_p^2}.</li>
+        <li data-if="1.69;1.695">That pools with a plain average of the two variances. The samples are of different sizes, so weight each by its degrees of freedom.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}, assuming normal populations with equal variances. {m:s_p^2=frac(8*4.84+11*6.76, 19)=frac(113.08, 19)=5.9516}, so {m:s_p=2.4396}. The standard error is {m:2.4396 sqrt(frac(1, 9)+frac(1, 12))=1.0758}, so {m:t=frac(1.8, 1.0758)=1.6732}, which is 1.67 to 3 significant figures, with {m:nu=19}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A two-sample t-test with pooled variance uses independent samples of 10 and 14. How many degrees of freedom does it have?</p>
+      <ul class="options">
+        <li data-why="That takes one away from the total. Each sample loses one, so take two away.">23</li>
+        <li data-why="That uses only the smaller sample. Both samples add to the information in the pooled variance.">9</li>
+        <li data-correct>22</li>
+      </ul>
+      <ol class="ladder"><li>Each sample loses one degree of freedom for its own mean.</li></ol>
+      <div class="solution">
+        <p>{m:nu=10+14-2=22}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A two-sample t-test of {m:H_0}: {m:mu_X=mu_Y} against {m:H_1}: {m:mu_X != mu_Y} has {m:nu=18} and gives {m:t=2.43}. Using the table, what is the decision at the 5% level?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}, because 2.43 is above 2.101</li>
+        <li data-why="2.552 is in the column 0.01, for a one-tailed test at 1%. A two-tailed test at 5% uses the column 0.025.">Do not reject {m:H_0}, because 2.43 is below 2.552</li>
+        <li data-why="2.878 is in the column 0.005, for a two-tailed test at 1%. This test is at 5%.">Do not reject {m:H_0}, because 2.43 is below 2.878</li>
+      </ul>
+      <ol class="ladder"><li>Split the significance level between the two tails to find the column.</li><li>Go to the row for the degrees of freedom in the question.</li></ol>
+      <div class="solution">
+        <p>The row 18 and the column 0.025 give 2.101, and {m:2.43>2.101}, so reject {m:H_0}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which are the assumptions of the two-sample t-test with a pooled variance?</p>
+      <ul class="options">
+        <li data-why="That is the assumption of the paired test. Two independent samples have no differences to take.">The differences are a random sample from a normal population</li>
+        <li data-correct>Both populations are normal with equal variances, and the samples are random and independent</li>
+        <li data-why="Large samples let a normal test be used, with no pooling. The t-test is for small samples from normal populations.">The two samples are large, so their means are approximately normal</li>
+      </ul>
+      <ol class="ladder"><li>What does pooling need?</li><li>What does a t-distribution need of the populations?</li></ol>
+      <div class="solution">
+        <p>The populations are normal, their variances are equal (so pooling is allowed), and the samples are random and independent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. A confidence interval for the difference</h2>
+    <p><b>An example first.</b> A test says only whether a difference is significant. An interval says how big the difference might be. It is built as on the page on <a href="confidence-intervals.html">confidence intervals</a>: an estimate, plus and minus a multiple of its standard error. Here the estimate is {m:bar(d)} for paired data, or {m:bar(x)-bar(y)} for two independent samples, and the multiple comes from the t table.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a confidence interval for a difference of means is the estimate &plusmn; {m:t} &times; the standard error, with {m:t} from the column for half of what is left over.</p>
+      <ul class="tick">
+        <li><b>Paired:</b> {m:mu_d} lies in {m:bar(d) +- t*frac(s_d, sqrt(n))}, with {m:nu=n-1}. The differences are assumed normal.</li>
+        <li><b>Two independent samples [Edexcel]:</b> {m:mu_X-mu_Y} lies in {md:bar(x)-bar(y) +- t*s_p sqrt(frac(1, n_X)+frac(1, n_Y))} with {m:nu=n_X+n_Y-2}. The populations are assumed normal with equal variances.</li>
+        <li>A 95% interval uses the column 0.025, and a 99% interval the column 0.005.</li>
+        <li>If 0 is outside a 95% interval, a two-tailed test at the 5% level rejects &ldquo;no difference&rdquo;; if 0 is inside, it does not.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two judges</h3>
+      <p>Ten skaters are each marked by two judges. The differences, first judge minus second, have {m:bar(d)=3.4} and {m:s_d=2.5}. Find a 95% confidence interval for {m:mu_d}.</p>
+      <ol class="steps"><li>{m:nu=9}, and the column 0.025 gives {m:t=2.262}. Assume the differences are normal.</li><li>The standard error is {m:frac(2.5, sqrt(10))=0.7906}, so the half-width is {m:2.262*0.7906=1.788}.</li><li>The interval is {m:3.4-1.788=1.612} to {m:3.4+1.788=5.188}.</li></ol>
+      <p>0 is outside the interval, so the first judge seems to give higher marks.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two fishing lines [Edexcel]</h3>
+      <p>The breaking loads, in kilograms, of two kinds of fishing line are tested. A sample of 7 of the first kind has {m:bar(x)=48.0} and {m:s_X^2=6}. An independent sample of 9 of the second has {m:bar(y)=45.2} and {m:s_Y^2=5}. Assuming normal populations with equal variances, find a 95% confidence interval for {m:mu_X-mu_Y}.</p>
+      <ol class="steps"><li>{m:s_p^2=frac(6*6+8*5, 14)=frac(76, 14)=5.4286}.</li><li>The standard error is {m:sqrt(5.4286*(frac(1, 7)+frac(1, 9)))=1.1742}. {m:nu=14}, and the column 0.025 gives {m:t=2.145}.</li><li>The half-width is {m:2.145*1.1742=2.519}, so the interval is {m:2.8-2.519=0.281} to {m:2.8+2.519=5.319}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Sixteen hikers have their heart rates measured on two routes. The differences, first route minus second, in beats per minute, have {m:bar(d)=5} and {m:s_d=4}. Find a 95% confidence interval for {m:mu_d}.</p>
+      <ol class="steps"><li>The standard error is {m:frac(4, sqrt(16))=} <span class="blank" data-answers="1">___</span>. With {m:nu=15}, the column 0.025 gives {m:t=2.131}.</li><li>The lower limit is {m:5-2.131*1=} <span class="blank" data-answers="2.869">___</span> and the upper limit is {m:5+2.131*1=} <span class="blank" data-answers="7.131">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The standard error is 1, so the interval is 2.869 to 7.131.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: confidence intervals for a difference</h2>
+    <div class="q" data-answers="2.74" data-mode="value">
+      <p class="qtext">Twelve adults each rate the comfort of two pillows. The differences, first pillow minus second, have {m:bar(d)=1.85} and {m:s_d=1.4}. Find the upper limit of a 95% confidence interval for {m:mu_d}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error of the mean difference, and the degrees of freedom.</li><li>Which column of the t table gives a 95% interval? Add the half-width.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.64;2.642">That uses 1.96, the normal value. With 12 pairs and {m:s_d} estimated, use the t-distribution.</li>
+        <li data-if="0.96;0.9605">That is the lower limit. The upper limit adds the half-width.</li>
+      </ul>
+      <div class="solution">
+        <p>Assume the differences are normal. {m:nu=11}, so {m:t=2.201}. The upper limit is {m:1.85+2.201*frac(1.4, sqrt(12))=1.85+0.8895=2.7395}, which is 2.74 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.204;0.203" data-mode="value">
+      <p class="qtext">[Edexcel] The lengths, in centimetres, of sweetcorn cobs of two varieties are measured. A sample of 10 of the first has {m:bar(x)=18.4} and {m:s_X=1.9}. An independent sample of 8 of the second has {m:bar(y)=16.1} and {m:s_Y=2.3}. Assuming normal populations with equal variances, find the lower limit of a 95% confidence interval for {m:mu_X-mu_Y}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:s_p^2}, then the standard error of the difference.</li><li>Find the degrees of freedom and the column for 95%, then subtract the half-width.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.574;0.57;0.5736">That uses the column 0.05, for one tail. A 95% interval has 2.5% in each tail.</li>
+        <li data-if="0.214;0.21;0.2137">That uses 17 degrees of freedom. A pooled interval has two less than the total sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s_p^2=frac(9*3.61+7*5.29, 16)=4.345}. The standard error is {m:sqrt(4.345*(frac(1, 10)+frac(1, 8)))=0.9887}. {m:nu=16} gives {m:t=2.120}, so the lower limit is {m:2.3-2.120*0.9887=0.2039}, which is 0.204 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 95% confidence interval for {m:mu_d} from paired data is &minus;0.4 to 2.6. What does a two-tailed test of {m:H_0}: {m:mu_d=0} at the 5% level decide?</p>
+      <ul class="options">
+        <li data-why="0 is inside the interval, so 0 is a believable value of the mean difference. That is not a reason to reject.">Reject {m:H_0}, because most of the interval is above 0</li>
+        <li data-correct>Do not reject {m:H_0}, because 0 is inside the interval</li>
+        <li data-why="A test never shows that the mean difference is 0. It can only fail to find evidence against it.">Accept that {m:mu_d} is 0, because 0 is inside the interval</li>
+      </ul>
+      <ol class="ladder"><li>Is 0 inside or outside the interval?</li><li>What can a test conclude when 0 is a believable value?</li></ol>
+      <div class="solution">
+        <p>0 is inside the interval, so do not reject {m:H_0}: there is not enough evidence at the 5% level of a mean difference.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 99% confidence interval for {m:mu_d} is built from 13 pairs. Using the table, which value of {m:t} does it use?</p>
+      <ul class="options">
+        <li data-why="That is the column 0.01. A 99% interval has 0.5% in each tail, so use the column 0.005.">2.681</li>
+        <li data-why="That is the row for 13. Thirteen pairs give one less degree of freedom.">3.012</li>
+        <li data-correct>3.055</li>
+      </ul>
+      <ol class="ladder"><li>Find the degrees of freedom from the number of pairs.</li><li>Split the left-over probability between the two tails to find the column.</li></ol>
+      <div class="solution">
+        <p>{m:nu=12}, and the column 0.005 gives 3.055.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Paired or two-sample?</h2>
+    <p><b>An example first.</b> Five learner drivers take a theory test before and after a course. Their scores are 20, 25, 30, 35, 40 before, and 22, 26, 33, 36, 43 after. The drivers differ a lot from one another, but each one improves a little. The worked example below tests these same numbers in both ways, to show why the design matters.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the design of the study decides the test, before any numbers are looked at.</p>
+      <ul class="tick">
+        <li><b>Paired:</b> each value in one sample is linked to exactly one value in the other: the same subject measured twice, two halves of one thing, or matched pairs such as twins. Use the differences.</li>
+        <li><b>Two independent samples:</b> two separate groups, with no link between a value in one and a value in the other. The sizes may differ. Pool the variances [Edexcel].</li>
+        <li><b>Why pairing helps.</b> Subjects differ from each other. A difference within a pair takes that away, so the standard error is often much smaller and a real effect is easier to find.</li>
+        <li>Treating paired data as independent is wrong: the two samples are not independent, and the spread between subjects hides the effect.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one data set, two tests</h3>
+      <p>Use the five learner drivers above. Compare the paired t statistic with the two-sample one.</p>
+      <ol class="steps"><li>Paired: the differences are 2, 1, 3, 1, 3, so {m:bar(d)=2} and {m:s_d=1}. {m:t=frac(2, 1/sqrt(5))=4.472}, with {m:nu=4}. The critical value for two tails at 5% is 2.776, so the paired test rejects {m:H_0}: {m:mu_d=0}.</li><li>Two-sample, wrongly: {m:bar(x)=30} and {m:bar(y)=32}, {m:s_X^2=62.5} and {m:s_Y^2=68.5}, so {m:s_p^2=65.5}. {m:t=frac(-2, sqrt(65.5*0.4))=-0.391}, with {m:nu=8}: nowhere near the critical value of 2.306.</li><li>The spread between drivers, from 20 to 40, swamps the improvement of about 2 unless each driver is compared with themselves.</li></ol>
+      <p>The paired test is the right one here, because each score after the course belongs to one score before it.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A study compares the two partners of each of 12 married couples on a map-reading test. Another study gives the same test to two separate groups of 12 people. Find the degrees of freedom of each test.</p>
+      <ol class="steps"><li>The couples are pairs, so there are 12 differences and {m:nu=12-1=} <span class="blank" data-answers="11">___</span>.</li><li>The two separate groups are independent samples, so {m:nu=12+12-2=} <span class="blank" data-answers="22">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Paired: {m:nu=11}. Two independent samples: {m:nu=22}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: paired or two-sample?</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The same 20 bicycles are each timed down a hill with two kinds of saddle. Which test compares the mean times?</p>
+      <ul class="options">
+        <li data-correct>A paired t-test on the 20 differences</li>
+        <li data-why="The two lists are the same 20 bicycles, so they are not independent. Each time with one saddle belongs with a time with the other.">A two-sample t-test with a pooled variance</li>
+        <li data-why="20 differences is a small sample, and the spread of the differences is estimated, so the t-distribution is used.">A normal test on the 40 times</li>
+      </ul>
+      <ol class="ladder"><li>Is each value in one list linked to one value in the other?</li></ol>
+      <div class="solution">
+        <p>Each bicycle gives a pair of times, so use the differences: a paired t-test with {m:nu=19}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">One tutor teaches 15 pupils and a different tutor teaches 18 other pupils. Their test scores are compared. Which test fits, if the scores are normal with equal variances?</p>
+      <ul class="options">
+        <li data-why="There are no pairs: the pupils are different people, and the groups are not even the same size.">A paired t-test</li>
+        <li data-correct>A two-sample t-test with a pooled variance, with 31 degrees of freedom</li>
+        <li data-why="That counts the degrees of freedom as one less than the total. Each sample loses one, so it is 31.">A two-sample t-test with a pooled variance, with 32 degrees of freedom</li>
+      </ul>
+      <ol class="ladder"><li>Are the two groups linked, pupil by pupil?</li><li>How many degrees of freedom does a pooled test lose?</li></ol>
+      <div class="solution">
+        <p>The groups are independent, so a pooled two-sample t-test, with {m:nu=15+18-2=31}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is a paired design often better than two independent groups of the same total size?</p>
+      <ul class="options">
+        <li data-why="A paired test has fewer degrees of freedom, not more. Its gain is a smaller standard error.">It has more degrees of freedom</li>
+        <li data-why="A paired test still needs an assumption: the differences are normal.">It needs no assumptions</li>
+        <li data-correct>Each difference removes the variation between subjects, so the standard error is often smaller</li>
+      </ul>
+      <ol class="ladder"><li>What spread does a difference within a pair take away?</li></ol>
+      <div class="solution">
+        <p>Comparing each subject with itself removes the spread between subjects, so a real effect stands out more.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="4.24" data-mode="value">
+      <p class="qtext">Six pairs of identical twins learn to juggle, one twin of each pair by method A and the other by method B. The differences in learning time, B minus A, in minutes, are 2.5, 1.0, 3.5, 0.5, 2.0 and 3.5. Find the test statistic for {m:H_0}: {m:mu_d=0}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:bar(d)} and {m:s_d}, with divisor one less than the number of pairs.</li><li>Divide {m:bar(d)} by the standard error.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.64;4.645">That finds {m:s_d} with divisor 6. Divide by one less than the number of pairs.</li>
+        <li data-if="1.73;1.731">That divides by {m:s_d}. Divide by the standard error, {m:s_d} over the square root of the number of pairs.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_d=0}, with the differences assumed normal. {m:bar(d)=frac(13, 6)=2.1667}. The squares add to 36, so {m:s_d^2=frac(36-6*2.1667^2, 5)=1.5667} and {m:s_d=1.2517}. {m:t=frac(2.1667, 1.2517/sqrt(6))=4.2401}, which is 4.24 to 3 significant figures, with {m:nu=5}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Flip it: from a pooled variance back to one sample&rsquo;s variance</h2>
+    <p>So far you have started with the two samples and found {m:s_p^2}. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From both sample variances and sizes, the pooled variance, or from the differences, an interval.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the pooled variance and one sample, the other sample&rsquo;s variance; or from an interval, the standard deviation of the differences.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> multiply out the denominator, then take away what you know.</p>
+      <ul class="tick">
+        <li>{m:(n_X+n_Y-2)s_p^2=(n_X-1)s_X^2+(n_Y-1)s_Y^2}, so {m:(n_Y-1)s_Y^2} is the total minus the known part.</li>
+        <li>{m:s_p^2} lies between {m:s_X^2} and {m:s_Y^2}, so if {m:s_p^2} is above {m:s_X^2}, then {m:s_Y^2} is above {m:s_p^2}.</li>
+        <li>From a paired interval, the half-width is {m:t*frac(s_d, sqrt(n))} and the midpoint is {m:bar(d)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the missing variance</h3>
+      <p>Two independent samples have {m:n_X=5}, {m:s_X^2=9} and {m:n_Y=11}, and {m:s_p^2=12}. Find {m:s_Y^2}.</p>
+      <ol class="steps"><li>The total is {m:(5+11-2)*12=14*12=168}.</li><li>The first sample gives {m:4*9=36}, so {m:10 s_Y^2=168-36=132}.</li><li>{m:s_Y^2=13.2}, which is above {m:s_p^2}, as it must be.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: back from an interval</h3>
+      <p>Nine chess players play two openings, and the paired 95% interval for {m:mu_d} is 1.2 to 4.8. Find {m:s_d}.</p>
+      <ol class="steps"><li>The half-width is {m:frac(4.8-1.2, 2)=1.8}, and {m:nu=8} gives {m:t=2.306}.</li><li>{m:2.306*frac(s_d, 3)=1.8}, so {m:s_d=frac(1.8*3, 2.306)=2.342}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two independent samples have {m:n_X=8}, {m:s_X^2=4.5} and {m:n_Y=6}, and {m:s_p^2=6}. Find {m:s_Y^2}.</p>
+      <ol class="steps"><li>The total is {m:12*6=} <span class="blank" data-answers="72">___</span>, and the first sample gives {m:7*4.5=} <span class="blank" data-answers="31.5">___</span>.</li><li>So {m:5 s_Y^2=72-31.5=} <span class="blank" data-answers="40.5">___</span>, and {m:s_Y^2=} <span class="blank" data-answers="8.1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:72-31.5=40.5} and {m:frac(40.5, 5)=8.1}, which is above 6, as it must be.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="21.5" data-mode="value">
+      <p class="qtext">Two independent samples have {m:n_X=5}, {m:s_X^2=17} and {m:n_Y=9}, and the pooled variance is {m:s_p^2=20}. Find {m:s_Y^2}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the pooled variance by its denominator to get the total.</li><li>Take away the first sample&rsquo;s part, then divide by the second sample&rsquo;s degrees of freedom.</li></ol>
+      <ul class="wrong">
+        <li data-if="23">That treats {m:s_p^2} as a plain average of the two variances. It is weighted by the degrees of freedom.</li>
+        <li data-if="24">That multiplies by one less than the total sample size. The denominator of {m:s_p^2} is two less.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:12*20=240} and {m:4*17=68}, so {m:8 s_Y^2=172} and {m:s_Y^2=21.5}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="3.43" data-mode="value">
+      <p class="qtext">Two independent samples have {m:n_X=18}, {m:s_X=2.4} and {m:n_Y=21}, and {m:s_p=3}. Find {m:s_Y}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Square the standard deviations first: the pooling works with variances.</li><li>Find {m:s_Y^2}, then take its square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.8;11.75;11.754">That is {m:s_Y^2}. The question asks for {m:s_Y}, its square root.</li>
+        <li data-if="3.49;3.493">That multiplies by one less than the total sample size. The denominator of {m:s_p^2} is two less.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:37*9=333} and {m:17*2.4^2=97.92}, so {m:20 s_Y^2=235.08}, {m:s_Y^2=11.754} and {m:s_Y=3.4284}, which is 3.43 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.15" data-mode="value">
+      <p class="qtext">A paired 95% confidence interval for {m:mu_d} from 13 pairs is 0.6 to 3.2. Find {m:s_d}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the half-width of the interval, and the value of {m:t} from the table.</li><li>The half-width is {m:t} times {m:s_d} over the square root of the number of pairs. Solve for {m:s_d}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.39;2.391">That uses 1.96, the normal value. A paired interval from 13 pairs uses the t-distribution.</li>
+        <li data-if="2.17;2.17001">That uses the row for 13. Thirteen pairs give one less degree of freedom.</li>
+      </ul>
+      <div class="solution">
+        <p>The half-width is 1.3, and {m:nu=12} gives {m:t=2.179}. So {m:s_d=frac(1.3 sqrt(13), 2.179)=2.1511}, which is 2.15 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two independent samples have {m:s_X^2=4} and {m:s_p^2=7}. Which could be {m:s_Y^2}?</p>
+      <ul class="options">
+        <li data-why="The pooled variance lies between the two sample variances. With 2 and 4 it would be below 4.">2</li>
+        <li data-why="The pooled variance lies between the two sample variances. With 4 and 5 it could not be 7.">5</li>
+        <li data-correct>9.5</li>
+      </ul>
+      <ol class="ladder"><li>The pooled variance is a weighted average of the two.</li><li>Which side of the pooled variance must the other variance be?</li></ol>
+      <div class="solution">
+        <p>{m:s_p^2} lies between {m:s_X^2} and {m:s_Y^2}. It is above 4, so {m:s_Y^2} is above 7: only 9.5 is possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> ten people each tried two mattresses and gave each a score. I treated the two lists of scores as independent samples and pooled them, with 18 degrees of freedom. What went wrong?</p>
+      <ul class="options">
+        <li data-why="18 is right for two independent samples of 10, but these are not independent samples.">She should have used 19 degrees of freedom</li>
+        <li data-correct>The scores are paired by person. She should test the 10 differences, with 9 degrees of freedom</li>
+        <li data-why="Pooling is fine for independent samples with equal variances. The slip is that these samples are paired.">She should have pooled with a plain average</li>
+      </ul>
+      <ol class="ladder"><li>Does each score for one mattress belong with a score for the other?</li></ol>
+      <div class="solution">
+        <p>Each person gives two scores, so the data are paired: use the differences, with {m:nu=10-1=9}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> my two independent samples have 8 and 6 values, so the pooled t-test has {m:nu=8+6-1=13}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Each sample loses one degree of freedom, so {m:nu=8+6-2=12}</li>
+        <li data-why="The smaller sample on its own would give 5. A pooled test uses both samples.">He should have used {m:nu=6-1=5}</li>
+        <li data-why="The degrees of freedom are not the total sample size. Each sample loses one for its own mean.">He should have used {m:nu=14}</li>
+      </ul>
+      <ol class="ladder"><li>How many means are estimated from the data?</li></ol>
+      <div class="solution">
+        <p>Two means are estimated, one for each sample, so two degrees of freedom are lost: {m:nu=12}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> a sample of 4 has {m:s_X^2=2} and a sample of 16 has {m:s_Y^2=8}, so {m:s_p^2=frac(2+8, 2)=5}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="Her slip is not the denominator alone. The two variances need different weights.">She should have divided by 18</li>
+        <li data-correct>She took a plain average. Weighted by degrees of freedom, {m:s_p^2=frac(3*2+15*8, 18)=7}</li>
+        <li data-why="Pooling works with variances, not standard deviations. The slip is the weighting.">She should have averaged the standard deviations</li>
+      </ul>
+      <ol class="ladder"><li>Which sample has more information?</li><li>What weight does each variance get?</li></ol>
+      <div class="solution">
+        <p>The larger sample counts for more: {m:s_p^2=frac(6+120, 18)=7}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> for my two-sample t-test with a pooled variance, I assumed that the samples are random and independent. That is all it needs. What went wrong?</p>
+      <ul class="options">
+        <li data-why="Independence is needed, but it is not all. The t-distribution and the pooling each need something more.">Nothing: that is all it needs</li>
+        <li data-why="That is the assumption of a paired test. These samples are independent.">He should assume the differences are normal</li>
+        <li data-correct>He must also assume both populations are normal and their variances are equal</li>
+      </ul>
+      <ol class="ladder"><li>What does pooling need?</li><li>What does a t-distribution need for small samples?</li></ol>
+      <div class="solution">
+        <p>The pooled test also needs normal populations (for the t-distribution) and equal variances (for the pooling).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="4.54" data-mode="value">
+      <p class="qtext">Two thermometers, P and Q, are placed side by side and read on six days. The readings, in degrees Celsius, are below. Find the test statistic for {m:H_0}: {m:mu_d=0}, where {m:d} is the P reading minus the Q reading. Give your answer to 3 significant figures. Type the number only.</p>
+      <div class="data-region" tabindex="0" role="region" aria-label="Readings of two thermometers"><table class="data-table"><caption>Thermometer readings</caption><thead><tr><th scope="col">Day</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><th scope="row">P</th><td>21.4</td><td>18.9</td><td>23.1</td><td>20.2</td><td>19.5</td><td>22.0</td></tr><tr><th scope="row">Q</th><td>20.9</td><td>18.1</td><td>22.8</td><td>19.5</td><td>19.4</td><td>21.2</td></tr></tbody></table></div>
+      <ol class="ladder"><li>The readings are paired by day: find the six differences.</li><li>Find {m:bar(d)} and {m:s_d}, then divide {m:bar(d)} by the standard error.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.98;4.977">That finds {m:s_d} with divisor 6. Divide by one less than the number of pairs.</li>
+        <li data-if="0.568;0.57;0.5681">That treats the readings as two independent samples. They are paired by day, so use the differences.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_d=0}, with the differences assumed normal. The differences are 0.5, 0.8, 0.3, 0.7, 0.1, 0.8, so {m:bar(d)=0.5333}. The squares add to 2.12, so {m:s_d^2=frac(2.12-6*0.5333^2, 5)=0.08267} and {m:s_d=0.2875}. {m:t=frac(0.5333, 0.2875/sqrt(6))=4.5437}, which is 4.54 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="3.64" data-mode="value">
+      <p class="qtext">The heights, in centimetres, of goats are measured in two herds. A sample of 11 from the first herd has {m:s_X=1.6}, and a sample of 15 from the second has {m:s_Y=2.1}. Assuming equal population variances, find {m:s_p^2}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Square each standard deviation and weight it by its degrees of freedom.</li><li>Divide by the total of the two degrees of freedom.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.49;3.485">That is the plain average of the two variances. Weight each by its degrees of freedom.</li>
+        <li data-if="3.36;3.359">That divides by the total sample size. The denominator is the total of the two degrees of freedom.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s_p^2=frac(10*2.56+14*4.41, 24)=frac(87.34, 24)=3.6392}, which is 3.64 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.54" data-mode="value">
+      <p class="qtext">The heights, in centimetres, of oak saplings are measured in two nurseries. A sample of 7 from the first has {m:bar(x)=63.2} and {m:s_X^2=12.5}. An independent sample of 9 from the second has {m:bar(y)=58.9} and {m:s_Y^2=10.4}. Assuming normal populations with equal variances, find the test statistic for {m:H_0}: {m:mu_X=mu_Y}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:s_p^2}, weighting each variance by its degrees of freedom.</li><li>Find the standard error of the difference, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.51;2.507">That uses the two variances separately, as for large samples. The two-sample t-test pools them.</li>
+        <li data-if="2.52;2.522">That pools with a plain average. The samples are of different sizes, so weight each variance by its degrees of freedom.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}, assuming normal populations with equal variances. {m:s_p^2=frac(6*12.5+8*10.4, 14)=frac(158.2, 14)=11.3}. The standard error is {m:sqrt(11.3*(frac(1, 7)+frac(1, 9)))=1.6941}, so {m:t=frac(4.3, 1.6941)=2.5383}, which is 2.54 to 3 significant figures, with {m:nu=14}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A two-sample t-test with a pooled variance uses independent samples of 8 and 7, two-tailed at the 5% level. Using the table, which is the positive critical value?</p>
+      <ul class="options">
+        <li data-why="That is the row for 14, one less than the total. A pooled test has two less than the total.">2.145</li>
+        <li data-why="That is the column 0.05, for one tail. A two-tailed test at 5% uses the column 0.025.">1.771</li>
+        <li data-correct>2.160</li>
+      </ul>
+      <ol class="ladder"><li>Find the degrees of freedom: each sample loses one.</li><li>Split the significance level between the two tails to find the column.</li></ol>
+      <div class="solution">
+        <p>{m:nu=8+7-2=13}, and the column 0.025 gives 2.160.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>Seven long jumpers each jump once in spikes of kind A and once in spikes of kind B. The distances, in metres, are below.</p>
+    <div class="data-region" tabindex="0" role="region" aria-label="Long jump distances"><table class="data-table"><caption>Long jump distances (metres)</caption><thead><tr><th scope="col">Jumper</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><th scope="row">Kind A</th><td>5.62</td><td>5.80</td><td>5.41</td><td>6.02</td><td>5.75</td><td>5.55</td><td>5.90</td></tr><tr><th scope="row">Kind B</th><td>5.52</td><td>5.71</td><td>5.43</td><td>5.88</td><td>5.60</td><td>5.49</td><td>5.80</td></tr></tbody></table></div>
+    <div class="q" data-answers="4.13" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] With {m:d} the distance in kind A minus the distance in kind B, find the test statistic for {m:H_0}: {m:mu_d=0}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the seven differences, then {m:bar(d)} and {m:s_d} with divisor one less than the number of pairs.</li><li>Divide {m:bar(d)} by the standard error.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.46;4.465">That finds {m:s_d} with divisor 7. Divide by one less than the number of pairs.</li>
+        <li data-if="0.87;0.8703">That treats the two kinds as independent samples. Each jumper jumps in both, so use the differences.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_d=0}, with the differences assumed normal. The differences are 0.10, 0.09, &minus;0.02, 0.14, 0.15, 0.06, 0.10, so {m:bar(d)=frac(0.62, 7)=0.08857}. The squares add to 0.0742, so {m:s_d^2=frac(0.0742-7*0.08857^2, 6)=0.003214} and {m:s_d=0.05669}. {m:t=frac(0.08857, 0.05669/sqrt(7))=4.1333}, which is 4.13 (it is 4.13 too from {m:s_d} rounded to 0.0567).</p>
+        <ul class="markscheme"><li><b>M1</b> for the differences and {m:bar(d)=0.08857}</li><li><b>M1</b> for {m:s_d} with divisor 6 and {m:frac(bar(d), s_d/sqrt(7))}</li><li><b>A1</b> for 4.13</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether the kind of spikes makes a difference to the mean distance. State your hypotheses and the assumption you make. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses about {m:mu_d}, and say whether the test is one-tailed or two-tailed.</li><li>Find the degrees of freedom and the critical value, compare, and write the conclusion in context.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_d=0} and {m:H_1}: {m:mu_d != 0}. Assume the differences are a random sample from a normal population. {m:nu=6}, and the critical value for two tails at 5% is 2.447. The test statistic from part (a) is above it, so reject {m:H_0}. There is evidence at the 5% level to suggest that the kind of spikes makes a difference to the mean distance.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:mu_d=0} and {m:H_1}: {m:mu_d != 0}, with normal differences assumed</li><li><b>M1</b> for comparing the statistic with 2.447</li><li><b>A1</b> for reject {m:H_0} and a conclusion in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Why is a paired test right here, and not a two-sample test?</p>
+      <ul class="options">
+        <li data-why="The sample sizes being equal does not make data paired. The link between the two jumps of one jumper does.">Because the two samples are the same size</li>
+        <li data-correct>Because each jumper jumps in both kinds, so each distance in A belongs with one in B</li>
+        <li data-why="The distances need not be normal for a paired test; the differences must be.">Because the distances are normal</li>
+      </ul>
+      <ol class="ladder"><li>Is each value in one list linked to one value in the other?</li></ol>
+      <div class="solution">
+        <p>The same jumper gives both values, so the samples are not independent: the data are paired.</p>
+        <ul class="markscheme"><li><b>B1</b> for the same jumper in both, so the data are paired</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>The times, in seconds, that mice take to run a maze are recorded. A random sample of 10 untrained mice has a mean of 72.6 and {m:s_X=4.2}. An independent random sample of 12 trained mice has a mean of 67.3 and {m:s_Y=3.8}. The times are normal, with equal variances.</p>
+    <div class="q" data-answers="15.88" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the pooled estimate {m:s_p^2}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Square each standard deviation and weight it by its degrees of freedom.</li><li>Divide by the total of the two degrees of freedom.</li></ol>
+      <ul class="wrong">
+        <li data-if="16.04">That is the plain average of the two variances. Weight each by its degrees of freedom.</li>
+        <li data-if="15.1;15.12;15.124">That divides by one less than the total sample size. The denominator is two less.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s_p^2=frac(9*17.64+11*14.44, 20)=frac(158.76+158.84, 20)=15.88}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(9*4.2^2+11*3.8^2, 20)}</li><li><b>A1</b> for 15.88</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.11;3.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the test statistic for {m:H_0}: {m:mu_X=mu_Y}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:s_p} from part (a) and both sample sizes in the standard error.</li><li>Divide the difference of the sample means by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.08;3.077">That uses the two variances separately, as for large samples. With small samples and equal variances, pool them.</li>
+        <li data-if="3.09;3.091">That pools with a plain average. Weight each variance by its degrees of freedom.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}, with normal populations and equal variances. The standard error is {m:sqrt(15.88*(frac(1, 10)+frac(1, 12)))=1.7063}, so {m:t=frac(72.6-67.3, 1.7063)=3.1062}, which is 3.11.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(72.6-67.3, sqrt(15.88*(frac(1, 10)+frac(1, 12))))}</li><li><b>A1</b> for 3.11</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Test, at the 1% level, whether trained mice have the smaller mean time. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which mean does the claim say is smaller? Write the hypotheses to match.</li><li>Find the degrees of freedom and the critical value for one tail at 1%, compare, and conclude in context.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}, where {m:mu_X} is for untrained mice. The populations are normal with equal variances. {m:nu=20}, and the critical value for one tail at 1% is 2.528. The statistic from part (b) is above it, so reject {m:H_0}. There is evidence at the 1% level to suggest that trained mice have the smaller mean time.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}</li><li><b>M1</b> for {m:nu=20} and comparing with 2.528</li><li><b>A1</b> for reject {m:H_0} and a conclusion in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] Which assumption allowed the two variances to be pooled?</p>
+      <ul class="options">
+        <li data-why="The mice are different in the two samples, so there are no pairs.">The times are paired</li>
+        <li data-correct>The two populations of times have equal variances</li>
+        <li data-why="The samples may be of different sizes: the weights allow for that.">The two samples are the same size</li>
+      </ul>
+      <ol class="ladder"><li>What must both sample variances be estimating?</li></ol>
+      <div class="solution">
+        <p>Pooling needs one common variance, so the two population variances are assumed equal.</p>
+        <ul class="markscheme"><li><b>B1</b> for equal population variances</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>The yields, in kilograms, of raspberry canes grown under two kinds of cover are recorded. A random sample of 8 canes under the first cover has {m:sum x=196} and {m:sum x^2=4852}. An independent random sample of 6 canes under the second has {m:sum y=122} and {m:sum y^2=2500}. Both populations are normal, with equal variances.</p>
+    <div class="q" data-answers="5.78" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the pooled estimate of the common variance of the yields, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find each sum of squared deviations from its own totals.</li><li>Add them and divide by the total degrees of freedom.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.5;5.505">That is the plain average of the two sample variances. Weight each by its degrees of freedom.</li>
+        <li data-if="5.33;5.333;16/3">That divides by one less than the total sample size. The denominator is two less.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:4852-frac(196^2, 8)=50} and {m:2500-frac(122^2, 6)=19.333}, so {m:s_p^2=frac(69.333, 12)=5.7778}, which is 5.78.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:4852-frac(196^2, 8)} and {m:2500-frac(122^2, 6)}</li><li><b>A1</b> for 5.78</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.34" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the lower limit of a 95% confidence interval for {m:mu_X-mu_Y}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the two sample means, and the standard error from part (a).</li><li>Find the degrees of freedom and the column for 95%, then subtract the half-width.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.85;1.853">That uses the column 0.05, for one tail. A 95% interval has 2.5% in each tail.</li>
+        <li data-if="1.36;1.363">That uses 13 degrees of freedom. A pooled interval has two less than the total sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>The means are {m:frac(196, 8)=24.5} and {m:frac(122, 6)=20.333}, a difference of 4.1667. The standard error is {m:sqrt(5.7778*(frac(1, 8)+frac(1, 6)))=1.2981}, and {m:nu=12} gives {m:t=2.179}. The lower limit is {m:4.1667-2.179*1.2981=1.3381}, which is 1.34.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:t=2.179} from {m:nu=12}</li><li><b>M1</b> for {m:4.1667-2.179*sqrt(5.7778*(frac(1, 8)+frac(1, 6)))}</li><li><b>A1</b> for 1.34</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Use your answer to part (b) to say what a two-tailed test of {m:H_0}: {m:mu_X=mu_Y} at the 5% level would decide. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is the lower limit above or below 0?</li><li>What does that say about the whole interval, and so about 0?</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X != mu_Y}, with normal populations and equal variances. The lower limit is above 0, so 0 is outside the interval, and the test rejects {m:H_0}: there is evidence at the 5% level that the mean yields differ, with the first cover the higher.</p>
+        <ul class="markscheme"><li><b>M1</b> for noting that 0 is outside the interval</li><li><b>A1</b> for reject {m:H_0}, in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>Fourteen cross-country skiers each race a short course on two kinds of wax. The differences in speed, first wax minus second, in kilometres per hour, have {m:bar(d)=3.6} and {m:s_d=2.6}.</p>
+    <div class="q" data-answers="5.69" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the upper limit of a 99% confidence interval for {m:mu_d}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the degrees of freedom and the column for a 99% interval.</li><li>Add {m:t} times the standard error to {m:bar(d)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.44;5.441">That uses the column 0.01. A 99% interval has 0.5% in each tail, so use the column 0.005.</li>
+        <li data-if="5.67;5.669">That uses the row for 14. Fourteen pairs give one less degree of freedom.</li>
+        <li data-if="1.51;1.507">That is the lower limit. The upper limit adds the half-width.</li>
+      </ul>
+      <div class="solution">
+        <p>Assume the differences are normal. {m:nu=13} gives {m:t=3.012}. The upper limit is {m:3.6+3.012*frac(2.6, sqrt(14))=3.6+2.0930=5.6930}, which is 5.69.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:t=3.012}</li><li><b>M1</b> for {m:3.6+3.012*frac(2.6, sqrt(14))}</li><li><b>A1</b> for 5.69</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Explain why the data are treated as paired, and state the assumption the interval needs. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Who gives the two speeds in each pair?</li><li>What must be true of the differences?</li></ol>
+      <div class="solution">
+        <p>Each skier uses both waxes, so each speed with one wax belongs with one with the other: pairing removes the variation between skiers. The interval assumes the differences are a random sample from a normal population.</p>
+        <ul class="markscheme"><li><b>B1</b> for each skier using both waxes</li><li><b>B1</b> for the differences normal</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] The lower limit of the interval in part (a) is above 0. What does a two-tailed test of {m:H_0}: {m:mu_d=0} at the 1% level decide?</p>
+      <ul class="options">
+        <li data-why="0 is outside the 99% interval, which is exactly when the test at the 1% level rejects.">Do not reject {m:H_0}</li>
+        <li data-why="The interval matches a two-tailed test at 1%, so it does decide this test.">The interval cannot be used</li>
+        <li data-correct>Reject {m:H_0}: there is evidence at the 1% level of a difference in mean speed</li>
+      </ul>
+      <ol class="ladder"><li>Is 0 inside the interval?</li></ol>
+      <div class="solution">
+        <p>0 is outside the 99% interval, so the two-tailed test at the 1% level rejects {m:H_0}.</p>
+        <ul class="markscheme"><li><b>B1</b> for reject, because 0 is outside the interval</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the differences.</b> In paired data, a subject who scores high in one list tends to score high in the other. Taking the difference cancels that subject&rsquo;s own level, so only the change is left. The differences are one sample, and the one-sample t-test applies to them.</li>
+      <li><b>Why pool.</b> If both populations have variance {m:sigma^2}, both samples estimate it. The sum of the squared deviations of both samples, each from its own mean, divided by the total degrees of freedom, is an unbiased estimate of {m:sigma^2} that uses all the data.</li>
+      <li><b>Why {m:n_X+n_Y-2} degrees of freedom.</b> Each sample&rsquo;s deviations add to zero about its own mean, so each sample loses one: two means are estimated, so two are lost.</li>
+      <li><b>Why the standard error has {m:sqrt(frac(1, n_X)+frac(1, n_Y))}.</b> The variances of the two sample means add: {m:frac(sigma^2, n_X)+frac(sigma^2, n_Y)}. With one common {m:sigma^2} it factorises, and {m:s_p} stands in for {m:sigma}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Treating paired data as two independent samples.</li>
+      <li>Using {m:n_X+n_Y-1} degrees of freedom for a pooled test, or {m:2n-2} for a paired one.</li>
+      <li>Taking a plain average of two sample variances when the samples are of different sizes.</li>
+      <li>Forgetting to state the assumptions: normal differences for a paired test; normal populations and equal variances for a pooled test.</li>
+      <li>Using {m:s_d} in place of the standard error {m:frac(s_d, sqrt(n))}.</li>
+      <li>Using the normal value 1.96 in place of a value from the t table.</li>
+      <li>Reading &ldquo;0 is inside the interval&rdquo; as &ldquo;the means are equal&rdquo;.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Paired t-tests are often the first analysis in before-and-after studies: in medicine (a measure before and after a treatment), in psychology (the same people under two conditions), in sports science (performance before and after training) and in agriculture (two treatments on halves of the same plot). The pooled two-sample t-test is commonly the step before analysis of variance, which compares more than two groups at once.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="paired-pooled-t">
+      <li><label><input type="checkbox"> test paired data through the differences, and say that the differences are assumed normal</label></li>
+      <li><label><input type="checkbox"> find a pooled estimate of variance, and say that it needs equal population variances</label></li>
+      <li><label><input type="checkbox"> carry out a two-sample t-test with {m:n_X+n_Y-2} degrees of freedom</label></li>
+      <li><label><input type="checkbox"> build a confidence interval for a mean difference, paired or from two samples</label></li>
+      <li><label><input type="checkbox"> choose between a paired and a two-sample design, and work back from a pooled variance to one sample&rsquo;s variance</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

@@ -1,0 +1,922 @@
+<main class="book strand-fs-probability" data-calc="scientific" data-book-page="topic" data-topic="arrangements-selections">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Probability &middot; Part 3</span>
+      <h1>Arrangements, selections and probability</h1>
+      <p class="lead">In how many orders can a relay team run? How many different committees can a club choose? What is the chance that a random line-up has two friends side by side? Each answer starts with counting, and counting well means knowing whether order matters. This page counts arrangements in a line, with repeated objects and with restrictions, counts selections with and without groups, uses the counts to find probabilities, and works back from a number of arrangements to the size of the group.</p>
+      <p class="where-use"><b>Where you will use this:</b> whenever a probability is found by counting equally likely outcomes. The nCr numbers on this page are the same ones that appear in the binomial distribution.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Arrangements, selections and probability</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> For example, if 3 runners finish a race, there are 6 possible orders, and 3! = 6. {m:n} is the number of objects you are arranging or choosing from, so here {m:n=3}. {m:r} is the number of places you fill, or the number of objects you choose. In lesson 2, {m:p} and {m:q} are the numbers of objects that are alike, such as the 3 As and the 2 Ns in a word. In lesson 6, {m:A} is an event and {m:P(A)} is its probability, and the box below also uses a second event {m:B}. A word in capital letters, such as BANANA, is a word whose letters are being arranged. The people are called Ana, Ben, Cy and so on, and runners and friends are numbered 1, 2, 3.</p>
+    <p><b>Who needs this page.</b> This page is for OCR A only, in both AS and A-level. AQA, Edexcel and OCR MEI do not list it, so students of those boards can skip it.</p>
+    {/page-facts}
+    <div class="key">
+      <p><b>Enough of choosing and of exclusive and independent events for this page.</b> You may not have met these yet. Choosing is taught in full on the A-level page <a href="../a-level/binomial-positive.html">Binomial expansion (positive whole-number powers)</a>, and the probability rules on the A-level Statistics page <a href="../a-level-statistics/probability-laws.html">Exclusive and independent events</a>.</p>
+      <p>{m:nCr(n, r)} is the number of ways of choosing {m:r} objects from {m:n}, in any order. For example {m:nCr(5, 2)=10}. Lesson 4 builds it from the start.</p>
+      <p>Two events {m:A} and {m:B} that cannot both happen are exclusive, and then {m:P(A union B)=P(A)+P(B)}. Events that do not affect each other are independent, and then {m:P(A intersect B)=P(A)*P(B)}. For example, independent events with {m:P(A)=0.3} and {m:P(B)=0.5} have {m:P(A intersect B)=0.3*0.5=0.15}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="126" data-mode="value">
+      <p class="qtext">Find {m:nCr(9, 4)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:nCr(n, r)} is the number of ways of choosing {m:r} from {m:n}, in any order.</li><li>It is {m:frac(n(n-1)"..."(n-r+1), r(r-1)"..."*2*1)}, with {m:r} factors in the numerator and in the denominator.</li></ol>
+      <ul class="wrong">
+        <li data-if="3024">That is {m:9*8*7*6} only. Divide by {m:4*3*2*1}, because the order of the four chosen does not matter.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(9, 4)=frac(9*8*7*6, 4*3*2*1)=frac(3024, 24)=126}.</p></div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">Events {m:A} and {m:B} are independent, with {m:P(A)=0.8} and {m:P(B)=0.25}. Find {m:P(A intersect B)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>For independent events, {m:P(A intersect B)} is a product.</li><li>Multiply the two probabilities.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.05">That adds the probabilities. Adding is for exclusive events and &ldquo;or&rdquo;. For independent events and &ldquo;and&rdquo;, multiply.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=0.8*0.25=0.2}.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">Events {m:A} and {m:B} are exclusive, with {m:P(A)=0.15} and {m:P(B)=0.35}. Find {m:P(A union B)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Exclusive events cannot both happen.</li><li>For exclusive events, {m:P(A union B)} is a sum.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0525">That multiplies the probabilities. Multiplying is for independent events and &ldquo;and&rdquo;. For exclusive events and &ldquo;or&rdquo;, add.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A union B)=0.15+0.35=0.5}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Arranging objects in a line</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> Three runners, numbered 1, 2 and 3, finish a race with no ties. The possible finishing orders are 123, 132, 213, 231, 312 and 321: six in all. You can count them without listing them. There are 3 choices for the runner in 1st place. Whoever that is, 2 runners are left for 2nd place, and then 1 runner is left for 3rd place. So the number of orders is {m:3*2*1=6}, which is written {m:3! =6}.</p>
+    <figure class="figure-lg">{fig:arrangements-selections-places}<figcaption>Three places to fill. The choices for each place are multiplied: 3, then 2, then 1.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> an {term:arrangement|arrangement} is a way of putting objects in a line, with the order mattering.</p>
+      <ul class="tick">
+        <li>{m:n} different objects can be put in a line in {m:n! =n(n-1)(n-2)"..."*3*2*1} ways. This number is called {m:n} {term:factorial|factorial}.</li>
+        <li>To fill {m:r} places in a line from {m:n} different objects, each used at most once, multiply the choices place by place: {m:n(n-1)"..."(n-r+1)=frac(n!, (n-r)!)}.</li>
+        <li>By agreement {m:0! =1}.</li>
+        <li>Your calculator has a factorial key.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a row of plants</h3>
+      <p>Five different plants are put in a row on a windowsill. In how many orders can this be done?</p>
+      <ol class="steps"><li>There are 5 places. The first has 5 choices, the second 4, and so on down to 1.</li><li>The number of orders is {m:5! =5*4*3*2*1=120}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three medals</h3>
+      <p>Eight runners compete for gold, silver and bronze, with no ties. In how many ways can the three medals be given out?</p>
+      <ol class="steps"><li>There are 3 places to fill, from 8 different runners, each used at most once.</li><li>Gold has 8 choices, silver 7 and bronze 6: {m:8*7*6=336}.</li><li>Check with the formula: {m:frac(8!, 5!)=frac(40320, 120)=336}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A coach chooses 4 cyclists from 7 and puts them in order for a relay. How many different orders are possible?</p>
+      <ol class="steps"><li>The first place has 7 choices, the second 6, the third 5 and the fourth <span class="blank" data-answers="4">___</span>.</li><li>The number of orders is {m:7*6*5*4=}<span class="blank" data-answers="840">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Three cyclists are already used by the time the fourth place is filled, so it has {m:7-3=4} choices. Then {m:7*6*5*4=840}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: arranging objects in a line</h2>
+    <div class="q" data-answers="5040" data-mode="value">
+      <p class="qtext">In how many different orders can 7 different songs be played? Type the number only.</p>
+      <ol class="ladder"><li>How many choices are there for the first song, and then for the second?</li><li>Multiply the choices place by place.</li></ol>
+      <ul class="wrong">
+        <li data-if="823543">That is {m:7^7}, which lets a song be played more than once. Each song is played once, so the choices fall by 1 each time.</li>
+      </ul>
+      <div class="solution"><p>{m:7! =7*6*5*4*3*2*1=5040}.</p></div>
+    </div>
+    <div class="q" data-answers="720" data-mode="value">
+      <p class="qtext">A club has 10 members. A chair, a secretary and a treasurer are chosen, all different people. In how many ways can the three jobs be filled? Type the number only.</p>
+      <ol class="ladder"><li>Do the three jobs make a difference to who does what?</li><li>Fill the jobs one at a time, using the people who are left.</li></ol>
+      <ul class="wrong">
+        <li data-if="1000">That is {m:10^3}, which lets one person do more than one job. The jobs go to different people, so the choices fall by 1 each time.</li>
+        <li data-if="120">That counts groups of three, where the order does not matter. Here the jobs differ, so a different person in a job is a different result.</li>
+      </ul>
+      <div class="solution"><p>{m:10*9*8=720}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression is the number of ways of putting 4 of 9 different objects in a line?</p>
+      <ul class="options">
+        <li data-correct>{m:9*8*7*6}</li>
+        <li data-why="That multiplies all 9 choices down to 1, which arranges all 9 objects. Only 4 places are filled, so stop after 4 factors.">{m:9!}</li>
+        <li data-why="That counts selections, where the order of the 4 does not matter. Here the order of the 4 objects in the line does.">{m:nCr(9, 4)}</li>
+      </ul>
+      <ol class="ladder"><li>How many places are being filled?</li><li>How many factors does the product need?</li></ol>
+      <div class="solution"><p>There are 4 places, with 9 choices, then 8, then 7, then 6.</p></div>
+    </div>
+    <div class="q" data-answers="504" data-mode="value">
+      <p class="qtext">Find {m:frac(9!, 6!)}. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:9!} as a product that ends with {m:6!}.</li><li>Cancel before multiplying.</li></ol>
+      <ul class="wrong">
+        <li data-if="84">That divides by {m:3!}, which is {m:nCr(9, 3)}. Here the factorials cancel and nothing is left to divide.</li>
+        <li data-if="1.5">That is {m:frac(9, 6)}. A factorial is a product, so the fraction does not reduce to the numbers on their own.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(9!, 6!)=9*8*7=504}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the value of {m:0!}?</p>
+      <ul class="options">
+        <li data-correct>1, because there is exactly one way to arrange no objects</li>
+        <li data-why="Factorials are products, and an empty product is 1, not 0. A value of 0 would also stop the formulas from working.">0</li>
+        <li data-why="It is defined, by agreement, so that formulas such as nCr(n, n) work.">It cannot be found</li>
+      </ul>
+      <ol class="ladder"><li>How many ways are there to arrange nothing?</li><li>Which value keeps {m:nCr(n, n)=1} true?</li></ol>
+      <div class="solution"><p>By agreement {m:0! =1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Repeated objects</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> A box holds 2 red counters and 1 blue counter, and the counters of one colour look alike. In a line they can go red-red-blue, red-blue-red or blue-red-red: 3 ways. To see why, pretend for a moment that the two red counters can be told apart, as red 1 and red 2. Then three different counters can go in {m:3! =6} orders. But swapping red 1 and red 2 gives a line that looks the same, so every line has been counted twice. The number of different lines is {m:frac(6, 2)=3}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:n} objects go in a line and {m:p} of them are alike, the number of different arrangements is</p>
+      <p>{md:frac(n!, p!)}</p>
+      <ul class="tick">
+        <li>If a second kind has {m:q} objects that are alike, divide by {m:q!} as well: {m:frac(n!, p! q!)}.</li>
+        <li>Divide by one factorial for each group of alike objects.</li>
+        <li>An object that appears once needs no division, because {m:1! =1}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the letters of a word</h3>
+      <p>How many different arrangements are there of the letters of the word BANANA?</p>
+      <ol class="steps"><li>There are 6 letters. A appears 3 times and N appears 2 times. B appears once.</li><li>{m:frac(6!, 3! 2!)=frac(720, 12)=60}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: beads of three colours</h3>
+      <p>Eight beads are threaded in a line: 3 red, 3 blue and 2 green. Beads of one colour look alike. How many different patterns are there?</p>
+      <ol class="steps"><li>Divide {m:8!} by a factorial for each colour: {m:frac(8!, 3! 3! 2!)}.</li><li>{m:frac(40320, 6*6*2)=frac(40320, 72)=560}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>How many different arrangements are there of the letters of the word LETTER?</p>
+      <ol class="steps"><li>There are 6 letters, with E twice and T twice. The denominator of the fraction is {m:2! 2! =}<span class="blank" data-answers="4">___</span>.</li><li>So the number of arrangements is {m:frac(720, 4)=}<span class="blank" data-answers="180">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2! 2! =2*2=4}, and {m:frac(6!, 2! 2!)=frac(720, 4)=180}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: repeated objects</h2>
+    <div class="q" data-answers="2520" data-mode="value">
+      <p class="qtext">How many different arrangements are there of the letters of the word COOKIES? Type the number only.</p>
+      <ol class="ladder"><li>Count the letters, and see which letter is repeated.</li><li>Divide {m:7!} by one factorial for each group of alike letters.</li></ol>
+      <ul class="wrong">
+        <li data-if="5040">That is {m:7!}, which treats the two Os as different. Divide by {m:2!}, because swapping the two Os changes nothing.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(7!, 2!)=frac(5040, 2)=2520}.</p></div>
+    </div>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">A line of 7 counters has 4 red and 3 blue ones, and counters of one colour look alike. How many different patterns are there? Type the number only.</p>
+      <ol class="ladder"><li>Divide {m:7!} by a factorial for each colour.</li><li>{m:frac(n!, p! q!)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5040">That is {m:7!}, which treats every counter as different. Divide by a factorial for each colour.</li>
+        <li data-if="840">That divides only by {m:3!}. The 4 red counters need a factorial as well.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(7!, 4! 3!)=frac(5040, 144)=35}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression is the number of different arrangements of the letters of the word BALLOON?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(7!, 2! 2!)}</li>
+        <li data-why="That divides for only one of the repeated letters. BALLOON has two Ls and two Os, so there are two factorials to divide by.">{m:frac(7!, 2!)}</li>
+        <li data-why="That treats the four repeated letters as one group of 4 alike letters. The Ls look like each other, and the Os look like each other, but an L and an O are different.">{m:frac(7!, 4!)}</li>
+      </ul>
+      <ol class="ladder"><li>Which letters are repeated, and how many times each?</li><li>Divide by a factorial for each group of alike letters.</li></ol>
+      <div class="solution"><p>BALLOON has 7 letters, with L twice and O twice, so divide {m:7!} by {m:2!} and by {m:2!}.</p></div>
+    </div>
+    <div class="q" data-answers="105" data-mode="value">
+      <p class="qtext">How many different 7-digit numbers can be made using each of the digits 1, 1, 2, 2, 2, 2 and 3 once? Type the number only.</p>
+      <ol class="ladder"><li>Which digits are repeated, and how many times?</li><li>The digit 3 appears once.</li></ol>
+      <ul class="wrong">
+        <li data-if="210">That divides only by {m:4!}, for the four 2s. The two 1s are alike as well, so divide by {m:2!} too.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(7!, 4! 2!)=frac(5040, 48)=105}.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">How many different arrangements are there of the letters of the word ERROR? Type the number only.</p>
+      <ol class="ladder"><li>Which letter is repeated, and how many times?</li><li>E and O each appear once.</li></ol>
+      <ul class="wrong">
+        <li data-if="120">That is {m:5!}, which treats the three Rs as different. Divide by {m:3!}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(5!, 3!)=5*4=20}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Restrictions: together, apart, fixed places</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> Three friends, numbered 1, 2 and 3, stand in a line, and friends 1 and 2 must stand next to each other. Of the six possible orders only four have 1 and 2 side by side: 123, 213, 312 and 321. To count without listing, treat friends 1 and 2 as one block. The block and friend 3 can go in {m:2! =2} orders. Inside the block, 1 and 2 can swap, which is 2 more ways. So the number of orders is {m:2*2=4}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> three common restrictions.</p>
+      <ul class="tick">
+        <li><b>Together.</b> Treat the objects that must be together as one block. Arrange the block with the other objects, then multiply by the number of orders inside the block.</li>
+        <li><b>Apart</b> (not next to each other). Count all the arrangements, then subtract the arrangements in which the objects <em>are</em> together.</li>
+        <li><b>Fixed place.</b> Put the object in its place first, then arrange the others in the places that are left.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:arrangements-selections-fixed-first}<figcaption>Five places, with the first fixed. That place has only 1 way to be filled, and the other four places are filled from the objects left.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: two who must be together</h3>
+      <p>Six people stand in a line. Ana and Ben must stand next to each other. How many orders are there?</p>
+      <ol class="steps"><li>Treat Ana and Ben as one block. The block and the other 4 people make 5 objects, which go in {m:5! =120} orders.</li><li>Inside the block, Ana and Ben can swap: 2 orders.</li><li>The number of orders is {m:120*2=240}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two who must be apart</h3>
+      <p>Seven people sit in a row of seven seats. Cy and Di must not sit next to each other. In how many ways can they be seated?</p>
+      <ol class="steps"><li>All the ways, with no restriction: {m:7! =5040}.</li><li>The ways with Cy and Di together: a block and 5 others make 6 objects, {m:6! =720} orders, times 2 inside the block, which is {m:1440}.</li><li>Apart: {m:5040-1440=3600}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Five different trophies are lined up on a shelf. The biggest must be at the left end and the smallest at the right end. How many orders are there?</p>
+      <ol class="steps"><li>When the two ends are filled, the number of trophies left to arrange is <span class="blank" data-answers="3">___</span>.</li><li>They fill the middle places in {m:3*2*1=}<span class="blank" data-answers="6">___</span> ways, which is the total, because the ends are fixed.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Five trophies less the two at the ends leaves 3. They can be arranged in {m:3! =6} ways, and the ends are fixed, so there are 6 orders in all.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: restrictions</h2>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">Five people stand in a line, and Ana and Ben must stand next to each other. How many orders are there? Type the number only.</p>
+      <ol class="ladder"><li>Treat Ana and Ben as one block. How many objects are there to arrange?</li><li>Can the two swap inside the block?</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That leaves out the swap inside the block. Ana and Ben can stand either way round, so multiply by 2.</li>
+        <li data-if="120">That is {m:5!}, all the orders with no restriction. Ana and Ben must be together.</li>
+      </ul>
+      <div class="solution"><p>The block and the other 3 people make 4 objects: {m:4! =24} orders. Ana and Ben can swap inside the block, so {m:24*2=48}.</p></div>
+    </div>
+    <div class="q" data-answers="40320" data-mode="value">
+      <p class="qtext">Nine people sit in a row of nine chairs. Cy must sit in the first chair. How many seatings are there? Type the number only.</p>
+      <ol class="ladder"><li>Put Cy in the first chair first.</li><li>How many people and chairs are left?</li></ol>
+      <ul class="wrong">
+        <li data-if="362880">That is {m:9!}, which lets Cy sit anywhere. Cy&rsquo;s chair is fixed, so only the other 8 people are arranged.</li>
+      </ul>
+      <div class="solution"><p>The other 8 people fill the other 8 chairs: {m:8! =40320}.</p></div>
+    </div>
+    <div class="q" data-answers="30240" data-mode="value">
+      <p class="qtext">Eight people stand in a line. Dee and Eli must not stand next to each other. How many orders are there? Type the number only.</p>
+      <ol class="ladder"><li>Find the total number of orders first.</li><li>Then find how many have Dee and Eli together, and subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="10080">That is the number of orders with Dee and Eli <em>together</em>. Subtract it from the total to get the orders with them apart.</li>
+      </ul>
+      <div class="solution"><p>All orders: {m:8! =40320}. Together: {m:7! *2=10080}. Apart: {m:40320-10080=30240}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Seven people are put in a line, and two particular people must be together. What is the right first step?</p>
+      <ul class="options">
+        <li data-correct>Treat the two as one block, so that 6 objects are arranged, then allow for the two swapping places</li>
+        <li data-why="That counts all the orders with no restriction and then halves them. Halving does not leave exactly the orders with the two together.">Find {m:7!} and divide by 2</li>
+        <li data-why="Fixing the two in the first two places allows only one place for them, but they can be together anywhere in the line.">Put the two in the first two places</li>
+      </ul>
+      <ol class="ladder"><li>What does &ldquo;together&rdquo; let you do with the two?</li><li>How many objects are then being arranged?</li></ol>
+      <div class="solution"><p>The block counts as one object, so there are 6 objects to arrange, and the two inside the block can swap.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">The letters of the word ROUND are arranged in a line, with the vowels O and U at the two ends. How many arrangements are there? Type the number only.</p>
+      <ol class="ladder"><li>Fill the two ends first. In how many ways?</li><li>Then arrange the other letters in the middle.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That arranges the 3 middle letters only. The vowels O and U can also swap ends, so multiply by 2.</li>
+      </ul>
+      <div class="solution"><p>The vowels fill the ends in {m:2! =2} ways, and the 3 other letters fill the middle in {m:3! =6} ways, so {m:2*6=12}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Choosing without order</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> A pair of people is chosen from four, numbered 1 to 4. The pairs are 12, 13, 14, 23, 24 and 34: six in all. The order inside a pair does not matter, because 12 and 21 are the same pair. You can count without listing. The first person has 4 choices and the second has 3, which gives {m:4*3=12} ordered choices. But each pair has been counted twice, once as 12 and once as 21, so the number of pairs is {m:frac(12, 2)=6}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a {term:selection|selection} is a group chosen when the order does not matter. The number of ways of choosing {m:r} objects from {m:n} different objects is</p>
+      <p>{md:nCr(n, r)=frac(n!, r!(n-r)!)=frac(n(n-1)"..."(n-r+1), r!)}</p>
+      <ul class="tick">
+        <li>The numerator is the number of arrangements of {m:r} objects from {m:n}. The denominator {m:r!} removes the {m:r!} orders of the same group.</li>
+        <li>Choosing {m:r} to take is the same as choosing {m:n-r} to leave, so {m:nCr(n, r)=nCr(n, n-r)}.</li>
+        <li>{m:nCr(n, 0)=1} and {m:nCr(n, n)=1}.</li>
+        <li>To tell the two apart, ask whether swapping two chosen objects gives a different result. If it does, count arrangements. If it does not, count selections.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a team from a squad</h3>
+      <p>A team of 5 is chosen from 8 players, and the order does not matter. How many different teams are possible?</p>
+      <ol class="steps"><li>It is easier to choose the 3 players who are left out: {m:nCr(8, 5)=nCr(8, 3)}.</li><li>{m:nCr(8, 3)=frac(8*7*6, 3*2*1)=frac(336, 6)=56}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three equal prizes</h3>
+      <p>Three winners are chosen at random from 15 entries, and each wins the same prize. How many different sets of winners are there?</p>
+      <ol class="steps"><li>The prizes are equal, so the order does not matter. This is a selection of 3 from 15.</li><li>{m:nCr(15, 3)=frac(15*14*13, 3*2*1)=frac(2730, 6)=455}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>How many ways are there of choosing 2 people from 7?</p>
+      <ol class="steps"><li>The numerator is the product of 2 numbers counting down from 7: {m:7*6=}<span class="blank" data-answers="42">___</span>.</li><li>Divide by {m:2*1=2}, so {m:nCr(7, 2)=}<span class="blank" data-answers="21">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nCr(7, 2)=frac(7*6, 2*1)=frac(42, 2)=21}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: choosing without order</h2>
+    <div class="q" data-answers="330" data-mode="value">
+      <p class="qtext">A committee of 4 is chosen from 11 people. How many different committees are there? Type the number only.</p>
+      <ol class="ladder"><li>Does the order of the four people matter?</li><li>{m:nCr(n, r)=frac(n(n-1)"..."(n-r+1), r!)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7920">That counts ordered choices, with the order of the 4 mattering. Divide by {m:4! =24}, because the same committee can be listed in 24 orders.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(11, 4)=frac(11*10*9*8, 4*3*2*1)=frac(7920, 24)=330}.</p></div>
+    </div>
+    <div class="q" data-answers="66" data-mode="value">
+      <p class="qtext">Find {m:nCr(12, 10)}. Type the number only.</p>
+      <ol class="ladder"><li>Choosing 10 to take is the same as choosing how many to leave?</li><li>Use {m:nCr(n, r)=nCr(n, n-r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="132">That is {m:12*11}, the numerator of {m:nCr(12, 2)}. Divide by {m:2*1}.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(12, 10)=nCr(12, 2)=frac(12*11, 2*1)=66}.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">A teacher chooses 7 pupils from a group of 9 to go on a trip. How many different choices are there? Type the number only.</p>
+      <ol class="ladder"><li>Choosing 7 to take is the same as choosing how many to leave?</li><li>How many ways are there of leaving that many?</li></ol>
+      <ul class="wrong">
+        <li data-if="72">That is {m:9*8}, the numerator of {m:nCr(9, 2)}. Divide by {m:2*1}, because the two who stay at home can be listed in either order.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(9, 7)=nCr(9, 2)=frac(9*8, 2*1)=36}: the two who stay at home decide the trip.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is equal to {m:nCr(10, 3)}?</p>
+      <ul class="options">
+        <li data-correct>{m:nCr(10, 7)}</li>
+        <li data-why="3 and 6 do not add to 10. Choosing 3 to take is the same as choosing 7 to leave, not 6.">{m:nCr(10, 6)}</li>
+        <li data-why="The group size n changes from 10 to 7, so this is a different count. The matching count keeps n = 10.">{m:nCr(7, 3)}</li>
+      </ul>
+      <ol class="ladder"><li>{m:nCr(n, r)=nCr(n, n-r)}.</li><li>What is {m:n-r} here?</li></ol>
+      <div class="solution"><p>{m:nCr(10, 3)=nCr(10, 10-3)=nCr(10, 7)}.</p></div>
+    </div>
+    <div class="q" data-answers="78" data-mode="value">
+      <p class="qtext">A hall has 13 lamps, and 2 of them are to be switched on. How many different pairs of lamps can be chosen? Type the number only.</p>
+      <ol class="ladder"><li>Does it matter which of the two is chosen first?</li><li>Choose, without order.</li></ol>
+      <ul class="wrong">
+        <li data-if="156">That is {m:13*12}, which counts a pair twice, once for each order. Divide by {m:2!}.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(13, 2)=frac(13*12, 2*1)=78}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Choosing from groups</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> A pair is chosen from 3 men and 2 women, one of each. The man can be chosen in {m:nCr(3, 1)=3} ways, and for each of those, the woman can be chosen in {m:nCr(2, 1)=2} ways. Both choices are made, so the ways multiply: {m:3*2=6} pairs. Now ask a different question: how many pairs are two men, or two women? The two cases cannot both happen, so the ways add: {m:nCr(3, 2)+nCr(2, 2)=3+1=4}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> choosing from groups.</p>
+      <ul class="tick">
+        <li>Find the number of ways for each group on its own. When choices are made from <em>every</em> group, <b>multiply</b> them.</li>
+        <li>When there are different cases that cannot happen together, such as &ldquo;1 woman or 2 women&rdquo;, find each case and <b>add</b>.</li>
+        <li>&ldquo;At least one&rdquo; is usually easier as the total with no restriction, minus the number with none. Adding the cases &ldquo;one specific person is in&rdquo; counts some groups twice.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: exactly three men</h3>
+      <p>A committee of 5 is chosen from 7 men and 5 women. It has exactly 3 men. How many committees are there?</p>
+      <ol class="steps"><li>Exactly 3 men means 2 women. Choose the men in {m:nCr(7, 3)=35} ways and the women in {m:nCr(5, 2)=10} ways.</li><li>Both choices are made, so multiply: {m:35*10=350}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: at least one woman</h3>
+      <p>A committee of 3 is chosen from 6 men and 4 women. It has at least one woman. How many committees are there?</p>
+      <ol class="steps"><li>All committees, with no restriction: {m:nCr(10, 3)=120}.</li><li>Committees with no woman, so all 3 are men: {m:nCr(6, 3)=20}.</li><li>At least one woman: {m:120-20=100}.</li><li>Check by cases: 1 woman is {m:4*nCr(6, 2)=60}, 2 women is {m:nCr(4, 2)*6=36}, and 3 women is {m:nCr(4, 3)=4}. These add to {m:60+36+4=100}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A team of 4 is chosen from 11 juniors and 12 seniors. It has exactly 2 juniors. How many teams are there?</p>
+      <ol class="steps"><li>The juniors can be chosen in {m:nCr(11, 2)=}<span class="blank" data-answers="55">___</span> ways.</li><li>The other places go to seniors, and they can be chosen in {m:nCr(12, 2)=}<span class="blank" data-answers="66">___</span> ways.</li><li>Both choices are made, so the number of teams is {m:55*66=}<span class="blank" data-answers="3630">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nCr(11, 2)=55}, {m:nCr(12, 2)=66}, and the ways multiply: {m:55*66=3630}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: choosing from groups</h2>
+    <div class="q" data-answers="420" data-mode="value">
+      <p class="qtext">A panel of 4 is chosen from 8 doctors and 6 nurses. It has exactly 2 doctors. How many panels are there? Type the number only.</p>
+      <ol class="ladder"><li>Exactly 2 doctors leaves how many places for nurses?</li><li>Both choices are made, so combine them with the right operation.</li></ol>
+      <ul class="wrong">
+        <li data-if="43">That adds the two numbers of ways. Both choices are made together, so multiply.</li>
+        <li data-if="1001">That is {m:nCr(14, 4)}, all the panels with no restriction on the number of doctors.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(8, 2)*nCr(6, 2)=28*15=420}.</p></div>
+    </div>
+    <div class="q" data-answers="596" data-mode="value">
+      <p class="qtext">From a class of 9 girls and 8 boys, 3 pupils are chosen. At least one is a boy. How many choices are there? Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;At least one boy&rdquo; is the opposite of &ldquo;no boys&rdquo;.</li><li>Find the total, then subtract the choices with no boy.</li></ol>
+      <ul class="wrong">
+        <li data-if="960">That chooses one boy first and then any 2 from the rest. A choice with 2 or 3 boys is counted more than once, because each boy in it can be the &ldquo;first&rdquo;.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(17, 3)-nCr(9, 3)=680-84=596}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A team of 3 is chosen from 5 adults and 4 children, with either 1 or 2 children in it. Which expression is the number of teams?</p>
+      <ul class="options">
+        <li data-correct>{m:nCr(4, 1)*nCr(5, 2)+nCr(4, 2)*nCr(5, 1)}</li>
+        <li data-why="The two cases cannot both happen, so their numbers of ways add. Multiplying is for choices that are all made at once.">{m:nCr(4, 1)*nCr(5, 2)*nCr(4, 2)*nCr(5, 1)}</li>
+        <li data-why="That counts every team of 3, including teams with no children and teams with 3 children.">{m:nCr(9, 3)}</li>
+      </ul>
+      <ol class="ladder"><li>How many different cases are there?</li><li>Within a case, are choices made from both groups?</li></ol>
+      <div class="solution"><p>Each case multiplies a choice of children by a choice of adults. The two cases are then added.</p></div>
+    </div>
+    <div class="q" data-answers="75" data-mode="value">
+      <p class="qtext">A menu has 6 starters and 5 mains. A diner chooses 2 different starters and 1 main. How many different meals are possible? Type the number only.</p>
+      <ol class="ladder"><li>Choose the starters, then the main.</li><li>Both are chosen, so combine them with the right operation.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That adds {m:nCr(6, 2)} and 5. The diner has both a pair of starters and a main, so multiply.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(6, 2)*5=15*5=75}.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">Eight people include the twins Sam and Tom. A group of 3 is chosen, with exactly one of the twins in it. How many groups are there? Type the number only.</p>
+      <ol class="ladder"><li>In how many ways can exactly one twin be chosen?</li><li>How many places are left, and how many people can fill them?</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is {m:nCr(6, 2)} only. It leaves out the choice of which twin is in the group.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(2, 1)*nCr(6, 2)=2*15=30}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Probability by counting</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> Two cards are chosen at random from five cards numbered 1 to 5. What is the probability that both are even? The even cards are 2 and 4, so only one pair, 2 and 4, has both cards even. The number of pairs of cards in all is {m:nCr(5, 2)=10}. So the probability is {m:frac(1, 10)=0.1}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when every outcome is equally likely,</p>
+      <p>{md:P(A)=frac("number of outcomes in "A, "total number of outcomes")}</p>
+      <ul class="tick">
+        <li>Count the numerator and the denominator <b>in the same way</b>: both as arrangements, in which order matters, or both as selections, in which it does not.</li>
+        <li>The words &ldquo;at random&rdquo; tell you every outcome is equally likely.</li>
+        <li>The numerator and the denominator each use the counting methods of lessons 1 to 5.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a committee</h3>
+      <p>A committee of 4 is chosen at random from 5 men and 3 women. Find the probability that it has exactly 2 women.</p>
+      <ol class="steps"><li>Numerator: choose 2 women and 2 men, {m:nCr(3, 2)*nCr(5, 2)=3*10=30}.</li><li>Denominator: all the committees, {m:nCr(8, 4)=70}.</li><li>{m:P("exactly 2 women")=frac(30, 70)=frac(3, 7)=0.4286}, to 4 decimal places.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two letters together</h3>
+      <p>The letters of the word TOOTH are arranged in a line at random. Find the probability that the two Os are next to each other.</p>
+      <ol class="steps"><li>Denominator: all the arrangements. There are 5 letters, with T twice and O twice: {m:frac(5!, 2! 2!)=30}.</li><li>Numerator: treat the two Os as one block. The block, T, T and H make 4 objects, with T twice: {m:frac(4!, 2!)=12}.</li><li>{m:P("Os together")=frac(12, 30)=frac(2, 5)=0.4}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two pupils are chosen at random from 10 girls and 8 boys. Find the probability that both are girls.</p>
+      <ol class="steps"><li>The number of pairs of girls is {m:nCr(10, 2)=}<span class="blank" data-answers="45">___</span>.</li><li>The number of pairs of pupils in all is {m:nCr(18, 2)=}<span class="blank" data-answers="153">___</span>.</li><li>The probability is {m:frac(45, 153)=}<span class="blank" data-answers="0.2941">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nCr(10, 2)=45}, {m:nCr(18, 2)=153}, and {m:frac(45, 153)=frac(5, 17)=0.2941}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: probability by counting</h2>
+    <div class="q" data-answers="0.1212" data-mode="value">
+      <p class="qtext">Three cards are chosen at random from eleven cards numbered 1 to 11. Find the probability that all three are odd, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>How many of the cards are odd?</li><li>Choose 3 from those, and divide by all the ways of choosing 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7273">That counts ordered choices in the numerator, {m:6*5*4}, and unordered in the denominator, {m:nCr(11, 3)}. Count both the same way.</li>
+        <li data-if="0.1623">That is {m:(frac(6, 11))^3}, which puts each card back before the next is chosen. The cards are not replaced, so the chance changes.</li>
+      </ul>
+      <div class="solution"><p>{m:P("all odd")=frac(nCr(6, 3), nCr(11, 3))=frac(20, 165)=0.1212}, to 4 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">Eight people stand in a line at random. Find the probability that two particular people, Fay and Gus, are next to each other. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Count all the orders, then the orders with Fay and Gus together as a block.</li><li>Cancel the factorials before you multiply out.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.125">That leaves out the swap inside the block. Fay and Gus can stand either way round, so the numerator is doubled.</li>
+      </ul>
+      <div class="solution"><p>{m:P("together")=frac(7! *2, 8!)=frac(2, 8)=0.25}.</p></div>
+    </div>
+    <div class="q" data-answers="0.4773" data-mode="value">
+      <p class="qtext">A bag holds 7 red balls and 5 blue balls. Three balls are taken at random, without replacement. Find the probability that exactly 2 are red, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Choose 2 red and 1 blue for the numerator.</li><li>The denominator is all the ways of choosing 3 balls from 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0955">That leaves out the choice of the blue ball. Both choices are made, so multiply by the number of ways to choose it.</li>
+      </ul>
+      <div class="solution"><p>{m:P("2 red")=frac(nCr(7, 2)*nCr(5, 1), nCr(12, 3))=frac(21*5, 220)=0.4773}, to 4 decimal places.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two cards are chosen at random from 52. A student finds the probability that both are hearts as {m:frac(nCr(13, 2), 52*51)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The numerator counts pairs without order and the denominator counts ordered pairs, so they must be counted in the same way</li>
+        <li data-why="Hearts are 13 of the 52 cards, so 13 is right. The slip is that the numerator and the denominator are counted in different ways.">There are not 13 hearts in a pack</li>
+        <li data-why="The probability of an event is the number of favourable outcomes over the total number, which the student has used. The slip is how the two are counted.">The student should have subtracted from 1</li>
+      </ul>
+      <ol class="ladder"><li>Does the numerator count the order of the two cards?</li><li>Does the denominator?</li></ol>
+      <div class="solution"><p>{m:nCr(13, 2)} ignores the order of the two cards, but {m:52*51} does not. Use {m:frac(nCr(13, 2), nCr(52, 2))}, or {m:frac(13*12, 52*51)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0397" data-mode="value">
+      <p class="qtext">A PIN has 4 different digits chosen at random from 1 to 9, in order. Find the probability that all four digits are odd, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Order matters in a PIN, so count both the numerator and the denominator as arrangements.</li><li>How many of the digits 1 to 9 are odd?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0017">That counts the numerator as a selection, {m:nCr(5, 4)}, but the denominator as arrangements. A PIN has an order, so count both as arrangements.</li>
+      </ul>
+      <div class="solution"><p>{m:P("all odd")=frac(5*4*3*2, 9*8*7*6)=frac(120, 3024)=0.0397}, to 4 decimal places.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a number of arrangements back to n</h2>
+    <p class="muted">This section is for OCR A. The other boards do not list this page, so their students can skip it.</p>
+    <p>So far you have started with the size of the group and counted the ways. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:n} to a count: put {m:n} into a factorial, an nCr, or a product of choices.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a count back to {m:n}: write the count as a product of consecutive whole numbers, or solve an equation for {m:n}.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> two counts you will meet backwards.</p>
+      <ul class="tick">
+        <li>Choosing 2 from {m:n} in order gives {m:n(n-1)}. Choosing 2 from {m:n} without order gives {m:nCr(n, 2)=frac(n(n-1), 2)}.</li>
+        <li>So if you are told the count, find {m:n(n-1)} first: it is the count, or twice the count. Then find two whole numbers that follow each other and multiply to it, or solve the quadratic equation it gives and keep the positive root.</li>
+        <li>{m:n} must be a whole number. If it is not, no group has that count.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a number of pairs</h3>
+      <p>A pair of players is chosen from {m:n} players, and there are 45 different pairs. Find {m:n}.</p>
+      <ol class="steps"><li>{m:nCr(n, 2)=frac(n(n-1), 2)=45}, so {m:n(n-1)=90}.</li><li>Two consecutive whole numbers with product 90 are 10 and 9, so {m:n=10}.</li><li>Check: {m:nCr(10, 2)=frac(10*9, 2)=45}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a number of ordered choices</h3>
+      <p>A president and a vice-president, different people, can be chosen from a group of {m:n} people in 210 ways. Find {m:n}.</p>
+      <ol class="steps"><li>The president has {m:n} choices and the vice-president {m:n-1}, so {m:n(n-1)=210}.</li><li>{m:n^2-n-210=0}, which factorises as {m:(n-15)(n+14)=0}.</li><li>{m:n} is positive, so {m:n=15}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A pair of players is chosen from {m:n} players, and there are 91 different pairs. Find {m:n}.</p>
+      <ol class="steps"><li>{m:frac(n(n-1), 2)=91}, so {m:n(n-1)=}<span class="blank" data-answers="182">___</span>.</li><li>Two consecutive whole numbers with that product are 14 and 13, so {m:n=}<span class="blank" data-answers="14">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:n(n-1)=2*91=182}, and {m:14*13=182}, so {m:n=14}. Check: {m:nCr(14, 2)=frac(14*13, 2)=91}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Every pair of players in a club plays one game, and 28 games are played in all. How many players are in the club? Type the number only.</p>
+      <ol class="ladder"><li>A game is a pair of players, with no order.</li><li>{m:nCr(n, 2)=frac(n(n-1), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is half of 28. The count is {m:frac(n(n-1), 2)}, so {m:n(n-1)} is twice 28.</li>
+        <li data-if="56">That is {m:n(n-1)}, not {m:n}. Find the two consecutive numbers whose product it is.</li>
+      </ul>
+      <div class="solution"><p>{m:n(n-1)=2*28=56}, and {m:8*7=56}, so {m:n=8}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A prize is given for first place and another for second place, to different entrants. There are 72 ways of giving them out. How many entrants are there? Type the number only.</p>
+      <ol class="ladder"><li>The prizes differ, so the order matters.</li><li>How many choices are there for first place, and then for second?</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is half of 72, which treats the two prizes as the same. The prizes differ, so {m:n(n-1)} is the count itself.</li>
+      </ul>
+      <div class="solution"><p>{m:n(n-1)=72}, and {m:9*8=72}, so {m:n=9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A pair is chosen from {m:n} people, and the number of different pairs is 20. Could {m:n} be a whole number?</p>
+      <ul class="options">
+        <li data-correct>No: {m:n(n-1)} would be 40, and no two consecutive whole numbers multiply to 40</li>
+        <li data-why="With 6 people there are nCr(6, 2) = 15 pairs, not 20.">Yes: {m:n=6}</li>
+        <li data-why="With 7 people there are nCr(7, 2) = 21 pairs, not 20.">Yes: {m:n=7}</li>
+      </ul>
+      <ol class="ladder"><li>Write the count as {m:frac(n(n-1), 2)} and find {m:n(n-1)}.</li><li>Is it a product of consecutive whole numbers?</li></ol>
+      <div class="solution"><p>{m:n(n-1)=2*20=40}. Since {m:6*7=42} and {m:5*6=30}, no whole number {m:n} gives 40.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A chair and a deputy chair, different people, can be chosen from a committee of {m:n} people in 110 ways. Find {m:n}. Type the number only.</p>
+      <ol class="ladder"><li>{m:n(n-1)} is the number of ways.</li><li>Find two consecutive whole numbers with that product.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the smaller of the two numbers. The count is {m:n(n-1)}, and {m:n} is the larger one.</li>
+        <li data-if="55">That is half of 110, which is the count for an unordered pair. The two jobs differ, so the count is {m:n(n-1)} itself.</li>
+      </ul>
+      <div class="solution"><p>{m:n(n-1)=110}, and {m:11*10=110}, so {m:n=11}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Three of {m:n} different trophies are placed in a line in 1716 different orders. Find {m:n}. Type the number only.</p>
+      <ol class="ladder"><li>The count is {m:n(n-1)(n-2)}, three factors counting down.</li><li>Find three consecutive whole numbers with that product.</li></ol>
+      <ul class="wrong">
+        <li data-if="286">That is {m:frac(1716, 3!)}, the count of unordered choices, which is not the group size {m:n}. The line has an order, so the count is {m:n(n-1)(n-2)} itself.</li>
+      </ul>
+      <div class="solution"><p>{m:n(n-1)(n-2)=1716}, and {m:13*12*11=1716}, so {m:n=13}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> the letters of the word SUCCESS can be arranged in {m:7! =5040} ways. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>S appears 3 times and C appears twice, so {m:7!} must be divided by {m:3!} and by {m:2!}: {m:frac(7!, 3! 2!)=420}</li>
+        <li data-why="The word does have 7 letters, so 7! is the right start. The slip is that the repeated letters were not divided out.">The word has 6 letters, so it should be {m:6!}</li>
+        <li data-why="The arrangements of 7 letters do not need an extra factor. The slip is that alike letters were counted as different.">The answer should be multiplied by {m:3! 2!}</li>
+      </ul>
+      <ol class="ladder"><li>Which letters are repeated?</li><li>What does {m:7!} treat them as?</li></ol>
+      <div class="solution"><p>{m:7!} treats the three Ss as different, and the two Cs as different. Swapping alike letters changes nothing, so divide by {m:3!} and {m:2!}: {m:frac(5040, 12)=420}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> a committee of 4 can be chosen from 12 people in {m:12*11*10*9=11880} ways. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>That counts the order of choosing. A committee is a selection, so divide by {m:4! =24}: {m:nCr(12, 4)=495}</li>
+        <li data-why="Choosing 4 from 12 needs 4 factors, which Eli has. The slip is that the order of choosing was counted.">There should be 12 factors, down to 1</li>
+        <li data-why="The numbers 12, 11, 10 and 9 are right. The slip is not dividing by the number of orders of the chosen four.">The first factor should be 11</li>
+      </ul>
+      <ol class="ladder"><li>Does it matter who is chosen first?</li><li>How many orders does one committee have?</li></ol>
+      <div class="solution"><p>Each committee of 4 can be listed in {m:4! =24} orders, and all 24 were counted. {m:frac(11880, 24)=495}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> nine people stand in a line, and two particular people must not be next to each other, so the number of orders is {m:9! -8! =322560}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The orders with the two together are {m:8! *2}, because the two can swap inside the block. So the answer is {m:9! -2*8! =282240}</li>
+        <li data-why="The total of 9! is right. The slip is the number of orders with the two together.">The total should be {m:8!}, not {m:9!}</li>
+        <li data-why="Apart is found by subtraction, and Fay did subtract. The slip is the size of the number subtracted.">The orders with the two apart should be added to the total</li>
+      </ul>
+      <ol class="ladder"><li>How many orders have the two together?</li><li>Can the two swap places inside the block?</li></ol>
+      <div class="solution"><p>The block and the other 7 people make 8 objects, {m:8!} orders, and the two can swap, so {m:2*8! =80640} orders have them together. {m:362880-80640=282240}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gus says:</b> a committee of 3 is chosen from 7 boys and 3 girls with at least one girl, in {m:nCr(3, 1)*nCr(9, 2)=108} ways. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A committee with 2 or 3 girls is counted more than once. Use the total minus none: {m:nCr(10, 3)-nCr(7, 3)=85}</li>
+        <li data-why="At least one girl does allow more than one girl. The slip is the double counting.">There must be exactly one girl</li>
+        <li data-why="The two numbers of ways are multiplied correctly. The slip is that the cases overlap, not the operation.">The two numbers should be added, not multiplied</li>
+      </ul>
+      <ol class="ladder"><li>Could the same committee be counted from two different &ldquo;first&rdquo; girls?</li><li>What is the opposite of &ldquo;at least one girl&rdquo;?</li></ol>
+      <div class="solution"><p>A committee with two girls is counted once for each of them, so it is counted twice. Instead count all committees and remove those with no girl: {m:120-35=85}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="20160" data-mode="value">
+      <p class="qtext">How many different arrangements are there of the letters of the word GEOMETRY? Type the number only.</p>
+      <ol class="ladder"><li>Count the letters and find the repeated one.</li><li>Divide by a factorial for each group of alike letters.</li></ol>
+      <ul class="wrong">
+        <li data-if="40320">That is {m:8!}, which treats the two Es as different. Divide by {m:2!}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(8!, 2!)=frac(40320, 2)=20160}.</p></div>
+    </div>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">A team of 5 is chosen from 9 players. Two particular players, Hal and Ira, must both be in the team. How many teams are there? Type the number only.</p>
+      <ol class="ladder"><li>Hal and Ira are already chosen. How many places are left?</li><li>How many players are left to choose from?</li></ol>
+      <ul class="wrong">
+        <li data-if="126">That is {m:nCr(9, 5)}, which ignores the rule. Hal and Ira are fixed in the team, so choose the other places only.</li>
+        <li data-if="21">That is {m:nCr(7, 5)}, which fills all 5 places from the 7 other players. Hal and Ira already take 2 places, so only 3 remain.</li>
+      </ul>
+      <div class="solution"><p>The other 3 places are chosen from the 7 remaining players: {m:nCr(7, 3)=35}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0476" data-mode="value">
+      <p class="qtext">A bag holds 5 green counters and 4 yellow counters. Three counters are taken at random, without replacement. Find the probability that all three are yellow, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Choose 3 from the yellow counters, and divide by all the ways of choosing 3.</li><li>Count both without order.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0878">That is {m:(frac(4, 9))^3}, which replaces each counter before the next is taken. They are not replaced, so the chance changes.</li>
+      </ul>
+      <div class="solution"><p>{m:P("all yellow")=frac(nCr(4, 3), nCr(9, 3))=frac(4, 84)=0.0476}, to 4 decimal places.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a selection, not an arrangement?</p>
+      <ul class="options">
+        <li data-correct>Choosing 3 of 10 people to form a committee</li>
+        <li data-why="The medals differ, so the same three runners in a different order are a different result. That is an arrangement.">Giving gold, silver and bronze to 3 of 10 runners</li>
+        <li data-why="A different order of the digits is a different code, so the order matters. That is an arrangement.">Setting a 3-digit code from 10 digits</li>
+      </ul>
+      <ol class="ladder"><li>Does swapping two chosen objects give a different result?</li><li>If not, it is a selection.</li></ol>
+      <div class="solution"><p>The same three people form the same committee in any order, so only the group matters.</p></div>
+    </div>
+    <div class="q" data-answers="360" data-mode="value">
+      <p class="qtext">How many even 4-digit numbers can be made from the digits 1 to 7, using each digit at most once? Type the number only.</p>
+      <ol class="ladder"><li>Fill the last digit first. Which digits are even?</li><li>Then fill the other three places from the digits left.</li></ol>
+      <ul class="wrong">
+        <li data-if="840">That is {m:7*6*5*4}, all the 4-digit numbers with no restriction. The last digit must be even, so fill it first.</li>
+      </ul>
+      <div class="solution"><p>The last digit is 2, 4 or 6: 3 choices. The first three places are filled from the 6 digits left: {m:6*5*4=120}. So {m:3*120=360}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give probabilities to 4 decimal places unless the question asks for an exact value. All the questions are for OCR A.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>The letters of the word SEPARATE are arranged in a line.</p>
+    <div class="q" data-answers="10080" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the number of different arrangements. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Count the letters, and find which are repeated.</li><li>Divide by a factorial for each group of alike letters.</li></ol>
+      <ul class="wrong">
+        <li data-if="40320">That is {m:8!}, which treats alike letters as different. Divide by a factorial for each repeated letter.</li>
+      </ul>
+      <div class="solution">
+        <p>There are 8 letters, with E twice and A twice, so {m:frac(8!, 2! 2!)=frac(40320, 4)=10080}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(8!, 2! 2!)}</li><li><b>A1</b> for 10080</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2520" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the number of these arrangements in which the two Es are next to each other. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Treat the two Es as one block.</li><li>The two As are still alike.</li></ol>
+      <ul class="wrong">
+        <li data-if="5040">That is {m:7!}, which does not divide for the two As. They are alike, so divide by {m:2!}.</li>
+      </ul>
+      <div class="solution">
+        <p>The block of Es, with S, P, A, R, A and T, makes 7 objects, with A twice. The Es are alike, so the block has one order. {m:frac(7!, 2!)=frac(5040, 2)=2520}.</p>
+        <ul class="markscheme"><li><b>M1</b> for treating the two Es as one object, so 7 objects</li><li><b>M1</b> for dividing by {m:2!} for the two As</li><li><b>A1</b> for 2520</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] One of the arrangements in part (a) is chosen at random. Find the probability that the two Es are next to each other. Give the exact value. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The numerator and the denominator are the answers to two earlier parts.</li><li>Divide one by the other.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That uses 5040 on the numerator, which is the number of arrangements before dividing for the two As. Use the answer to part (b).</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P("Es together")=frac(2520, 10080)=0.25}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(2520, 10080)}</li><li><b>A1</b> for 0.25</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A club has 9 members in Year 12 and 6 members in Year 13. A panel of 5 members is chosen at random.</p>
+    <div class="q" data-answers="3003" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the number of different panels that can be chosen. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Does the order of choosing matter?</li><li>How many members are there in all?</li></ol>
+      <ul class="wrong">
+        <li data-if="360360">That counts ordered choices, {m:15*14*13*12*11}. A panel does not depend on the order, so divide by {m:5!}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:nCr(15, 5)=frac(15*14*13*12*11, 5!)=3003}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:nCr(15, 5)}</li><li><b>A1</b> for 3003</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1260" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the number of panels with exactly 3 members from Year 12. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Exactly 3 from Year 12 leaves how many places for Year 13?</li><li>Both choices are made.</li></ol>
+      <ul class="wrong">
+        <li data-if="99">That adds the two numbers of ways. Both choices are made together, so multiply.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:nCr(9, 3)*nCr(6, 2)=84*15=1260}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:nCr(9, 3)} and {m:nCr(6, 2)}</li><li><b>M1</b> for multiplying them</li><li><b>A1</b> for 1260</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.2937" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the probability that at least 4 of the panel are from Year 12. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At least 4 from Year 12 means 4 or 5.</li><li>The denominator is the answer to part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2517">That counts the panels with exactly 4 from Year 12 only. At least 4 includes the panels with 5 as well.</li>
+      </ul>
+      <div class="solution">
+        <p>4 from Year 12 and 1 from Year 13: {m:nCr(9, 4)*nCr(6, 1)=126*6=756}. All 5 from Year 12: {m:nCr(9, 5)=126}. The probability is {m:frac(756+126, 3003)=frac(882, 3003)=0.2937}, to 4 decimal places.</p>
+        <ul class="markscheme"><li><b>M1</b> for adding the cases {m:756+126}</li><li><b>A1</b> for 0.2937</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>Ten people, including Cleo and Dai, stand in a line.</p>
+    <div class="q" data-answers="40320" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the number of orders in which Cleo is first and Dai is last. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Fill the two fixed places first.</li><li>How many people are left, and how many places?</li></ol>
+      <ul class="wrong">
+        <li data-if="3628800">That is {m:10!}, all the orders. Cleo and Dai have fixed places, so only the other people are arranged.</li>
+      </ul>
+      <div class="solution">
+        <p>The other 8 people fill the 8 places in the middle: {m:8! =40320}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:8!}</li><li><b>A1</b> for 40320</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="725760" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the number of orders in which Cleo and Dai are next to each other. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Treat Cleo and Dai as one block.</li><li>Can they swap inside the block?</li></ol>
+      <ul class="wrong">
+        <li data-if="362880">That leaves out the swap inside the block. Cleo and Dai can stand either way round, so multiply by 2.</li>
+      </ul>
+      <div class="solution">
+        <p>The block and the other 8 people make 9 objects: {m:9! =362880} orders. They can swap inside the block, so {m:2*362880=725760}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:9!}, with the two as one block</li><li><b>M1</b> for multiplying by 2</li><li><b>A1</b> for 725760</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The people stand in a line at random. Find the probability that Cleo and Dai are next to each other. Give the exact value. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The numerator is the answer to part (b).</li><li>The denominator is the number of orders of all 10 people.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1">That leaves out the swap inside the block, so the numerator is half as big as it should be.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P("next to each other")=frac(725760, 3628800)=0.2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(725760, 10!)}</li><li><b>A1</b> for 0.2</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>A sports club has 6 men and 7 women. A relay team of 4 members is chosen at random.</p>
+    <div class="q" data-answers="715" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find the number of different teams that can be chosen. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The order of choosing does not matter in a team.</li><li>How many members are there in all?</li></ol>
+      <ul class="wrong">
+        <li data-if="17160">That counts ordered choices, {m:13*12*11*10}. A team does not depend on the order, so divide by {m:4!}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:nCr(13, 4)=715}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 715</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.4406" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the probability that the team has 2 men and 2 women. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Choose the men and the women separately.</li><li>The denominator is the answer to part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0184">That divides by the number of ordered choices, 17160. Both counts must be selections, so divide by the answer to part (a).</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(nCr(6, 2)*nCr(7, 2), nCr(13, 4))=frac(15*21, 715)=frac(315, 715)=0.4406}, to 4 decimal places.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:nCr(6, 2)*nCr(7, 2)}</li><li><b>M1</b> for dividing by 715</li><li><b>A1</b> for 0.4406</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.2168" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the probability that the team has at least 3 men. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At least 3 men means 3 men or 4 men.</li><li>The cases cannot both happen.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1958">That counts the teams with exactly 3 men only. At least 3 men includes the teams with 4 men as well.</li>
+      </ul>
+      <div class="solution">
+        <p>3 men and 1 woman: {m:nCr(6, 3)*7=140}. 4 men: {m:nCr(6, 4)=15}. The probability is {m:frac(140+15, 715)=frac(155, 715)=0.2168}, to 4 decimal places.</p>
+        <ul class="markscheme"><li><b>M1</b> for adding the cases {m:140+15}</li><li><b>A1</b> for 0.2168</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why {m:n!}.</b> The first place has {m:n} choices, and whichever object goes there, the second place has {m:n-1}, and so on. Every choice leaves the same number of options for the next place, so the choices multiply.</li>
+      <li><b>Why divide for repeated objects.</b> If alike objects are treated as different, every real pattern is counted once for each way of swapping the alike objects among themselves. {m:p} alike objects can be swapped in {m:p!} ways, so each pattern is counted {m:p!} times.</li>
+      <li><b>Why {m:nCr(n, r)} has {m:r!} in the denominator.</b> Arrangements of {m:r} objects from {m:n} count each chosen group once for every order of its {m:r} objects, and there are {m:r!} orders.</li>
+      <li><b>Why multiply for groups, and add for cases.</b> A choice that has to be made in <em>both</em> groups can pair every way in the first with every way in the second, which multiplies. Two cases that cannot both happen share no outcome, so their ways add.</li>
+      <li><b>Why the numerator and the denominator are counted the same way.</b> Probability is a fraction of equally likely outcomes. If the numerator counts unordered groups and the denominator counts ordered ones, the outcomes counted are not the same kind of outcome, so the ratio means nothing.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Counting order when it should not be counted, or the reverse, for a committee, a team or a code.</li>
+      <li>Forgetting to divide by a factorial for each group of alike objects.</li>
+      <li>Leaving out the swap inside a block, or counting &ldquo;apart&rdquo; as the same as &ldquo;together&rdquo;.</li>
+      <li>Adding where choices are made together, and multiplying where the cases cannot both happen.</li>
+      <li>Counting the cases of &ldquo;at least one&rdquo; one by one, and counting a group more than once.</li>
+      <li>Counting the numerator of a probability as a selection and the denominator as an arrangement, or the reverse.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Discrete mathematics and computer science courses often begin with counting arrangements and selections, and use them to size searches and to analyse algorithms. Probability modules often count equally likely outcomes in this way, statistical physics counts the ways a system can be arranged, and coding and cryptography courses count possible codes and keys. Many courses then move on to binomial coefficients and generating functions.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="arrangements-selections">
+      <li><label><input type="checkbox"> count the arrangements of {m:n} different objects in a line, using {m:n!}</label></li>
+      <li><label><input type="checkbox"> fill {m:r} places from {m:n} objects, and divide by a factorial for alike objects</label></li>
+      <li><label><input type="checkbox"> count with objects together, apart, or in fixed places</label></li>
+      <li><label><input type="checkbox"> choose without order, using {m:nCr(n, r)}</label></li>
+      <li><label><input type="checkbox"> choose from groups, multiplying for both and adding for cases, and use total minus none for &ldquo;at least one&rdquo;</label></li>
+      <li><label><input type="checkbox"> find a probability by counting the numerator and the denominator in the same way</label></li>
+      <li><label><input type="checkbox"> work back from a count to the size of the group</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

@@ -1,0 +1,949 @@
+<main class="book strand-fs-estimation" data-calc="scientific" data-book-page="topic" data-topic="linear-combinations">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Sampling and estimation &middot; Part 2</span>
+      <h1>Combining random variables</h1>
+      <p class="lead">A lift carries eight people. A shopper buys three kilograms of one thing and two of another, at prices that change from week to week. A bolt has to fit through a hole. In each case the quantity that matters is made by combining random variables: adding them, subtracting them or multiplying them by a number. This page shows how the mean and the variance of the combination come from the means and variances of its parts, why variances add even for a difference, and why one value counted three times is not the same as three separate values. It then shows that combinations of normal variables are normal, so a probability can be found from a calculator.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the central limit theorem, where the mean of a sample is a combination of its values, and in the test for the difference between two means. At university it is the starting point for covariance in probability and for risk in finance.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Combining random variables</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:X}, {m:Y} and {m:W} are random variables. {m:X_1}, {m:X_2} and so on are separate observations of the same kind as {m:X}, such as two separate rolls of one die. {m:T} is a total, {m:D} is a difference and {m:C} is a cost. {m:a}, {m:b} and {m:c} are fixed numbers: {m:a} multiplies {m:X}, {m:b} multiplies {m:Y} and {m:c} is added on at the end. {m:n} is a number of items and {m:z} is a standardised value. {m:E(X)} is the mean of {m:X}, {m:Var(X)} is its variance and {m:sigma} is a standard deviation. In {m:N(mu, sigma^2)} the second number is the variance, as in A-level Statistics, so {m:N(14, 4)} has a standard deviation of 2. Your calculator wants the standard deviation, never the variance. The page comes after <a href="expectation-variance.html">Expectation and variance</a> and the normal distribution in A-level Statistics.</p>
+    <p><b>What to watch for.</b> {m:2X} means one value, doubled. {m:X_1+X_2} means two separate values, added. They are not the same, and lessons 3 and 4 show how they differ.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="1.9" data-mode="value">
+      <p class="qtext">{m:P(X=1)=0.3}, {m:P(X=2)=0.5} and {m:P(X=3)=0.2}. Find {m:E(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply each value by its probability.</li><li>Add the three products.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the average of the three values, 1, 2 and 3. Weight each value by its probability instead.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=1*0.3+2*0.5+3*0.2=1.9}.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">{m:Var(X)=4}. Find {m:Var(3X-2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Take the number added or taken away out of the working: it does not change the spread.</li><li>Square the number that multiplies {m:X}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is {m:3*Var(X)}. The multiplier is squared in a variance.</li>
+        <li data-if="34">That squares the multiplier but then also takes 2 away. A number added or taken away does not change the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(3X-2)=3^2*4=36}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0668" data-mode="value">
+      <p class="qtext">{m:X sim N(70, 16)}. Find {m:P(X>76)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The second number in {m:N(mu, sigma^2)} is the variance, so find the standard deviation first.</li><li>Use the normal cumulative distribution function on your calculator, with 76 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.933;0.93;0.9332">That is the probability of less than 76. The question asks for more than 76.</li>
+      </ul>
+      <div class="solution"><p>The standard deviation is 4. {m:P(X>76)=0.0668}, to 3 significant figures.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.841" data-mode="value">
+      <p class="qtext">{m:X sim N(30, 25)}. Find {m:P(X<35)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard deviation from the variance.</li><li>Use the normal cumulative distribution function, with 35 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.579;0.58;0.5793">That uses the variance, 25, as the standard deviation. Your calculator wants the standard deviation.</li>
+      </ul>
+      <div class="solution"><p>The standard deviation is 5, so {m:P(X<35)=0.841}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A random variable has {m:E(X)=3} and {m:E(X^2)=14}. Find {m:Var(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:Var(X)=E(X^2)-(E(X))^2}.</li><li>Square the mean before you take it away.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That takes the mean, 3, away. Take away the square of the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=14-3^2=5}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Means add</h2>
+    <p><b>An example first.</b> A fair die never shows 3.5, but its long-run average is 3.5. Now roll two dice and add them. In 100 rolls of the pair, the first die adds up to about 350, and the second die also adds up to about 350, so the totals add up to about 700. That is an average total of 7, which is 3.5 + 3.5. The mean of a total is the total of the means.</p>
+    <p class="muted">Edexcel asks about normal variables only, so Edexcel students will use this lesson in lessons 4 to 6. Everyone else uses it as it stands.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for any two random variables {m:X} and {m:Y},</p>
+      <p>{md:E(X+Y)=E(X)+E(Y)}</p>
+      <p>{md:E(aX+bY+c)=aE(X)+bE(Y)+c}</p>
+      <ul class="tick">
+        <li>An expression {m:aX+bY+c} is a {term:linear-combination|linear combination}. The rule is the {term:linear-coding|coding} rule {m:E(aX+b)=aE(X)+b} that you met on the Expectation and variance page, with two variables.</li>
+        <li>A minus sign passes through: {m:E(X-Y)=E(X)-E(Y)}, because {m:X-Y} is {m:aX+bY} with {m:a=1} and {m:b=-1}.</li>
+        <li>The number {m:c} is added once, at the end.</li>
+        <li>This holds <b>whether or not</b> {m:X} and {m:Y} are independent. Means always add. Variances do not always add, as lesson 2 shows.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the total of two dice</h3>
+      <p>Two fair dice are rolled. {m:X_1} is the score on the first and {m:X_2} is the score on the second. Find the mean of the total {m:T=X_1+X_2}.</p>
+      <ol class="steps"><li>For one die, {m:E(X)=frac(1+2+3+4+5+6, 6)=3.5}, and both dice have this mean.</li><li>{m:E(T)=E(X_1)+E(X_2)=3.5+3.5=7}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cost with a fixed part</h3>
+      <p>A print shop charges &pound;12 a month, then 4p for every black page {m:X} and 15p for every colour page {m:Y}. In a month {m:E(X)=420} and {m:E(Y)=60}. Find the mean monthly cost {m:C}, in pounds.</p>
+      <ol class="steps"><li>In pounds, {m:C=12+0.04X+0.15Y}. This is {m:aX+bY+c} with {m:a=0.04}, {m:b=0.15} and {m:c=12}.</li><li>{m:E(C)=12+0.04*420+0.15*60=12+16.8+9=37.8}, so the mean cost is &pound;37.80.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:E(X)=8} and {m:E(Y)=5}. Find {m:E(3X-2Y+4)}.</p>
+      <ol class="steps"><li>The multiples have means {m:3*8=} <span class="blank" data-answers="24">___</span> and {m:2*5=} <span class="blank" data-answers="10">___</span>.</li><li>{m:E(3X-2Y+4)=24-10+4=} <span class="blank" data-answers="18">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The 2Y is taken away, and the 4 is added once: {m:24-10+4=18}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: means add</h2>
+    <div class="q" data-answers="19.5" data-mode="value">
+      <p class="qtext">{m:E(X)=12} and {m:E(Y)=7.5}. Find {m:E(X+Y)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The mean of a sum is the sum of the means.</li><li>Add the two means.</li></ol>
+      <ul class="wrong">
+        <li data-if="90">That multiplies the means. They are added.</li>
+        <li data-if="4.5">That takes {m:E(Y)} away from {m:E(X)}. For a sum, add.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X+Y)=12+7.5=19.5}.</p></div>
+    </div>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">{m:E(X)=8.5} and {m:E(Y)=3}. Find {m:E(6X-2Y+9)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply each mean by its multiplier.</li><li>Take away the second term, and add the number at the end once.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">That leaves out the 9. A number added on the end changes the mean.</li>
+        <li data-if="66">That adds the {m:Y} term. The sign in front of {m:2Y} is minus.</li>
+      </ul>
+      <div class="solution"><p>{m:E(6X-2Y+9)=6*8.5-2*3+9=51-6+9=54}.</p></div>
+    </div>
+    <div class="q" data-answers="3.9" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1, 2 and 6 with probabilities 0.5, 0.3 and 0.2. {m:Y} takes the values 0 and 4 with probabilities 0.6 and 0.4. Find {m:E(X+Y)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:E(X)} and {m:E(Y)} from their own probabilities.</li><li>Add the two means.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.68">That multiplies the two means. The mean of a sum is the sum of the means.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=0.5+0.6+1.2=2.3} and {m:E(Y)=1.6}, so {m:E(X+Y)=3.9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Does the rule {m:E(X+Y)=E(X)+E(Y)} need {m:X} and {m:Y} to be independent?</p>
+      <ul class="options">
+        <li data-correct>No: means add whether or not the variables are independent</li>
+        <li data-why="Independence is needed for the rule for variances in lesson 2, not for the rule for means.">Yes: it only holds for independent variables</li>
+        <li data-why="The two variables can have different distributions. The rule for means does not need them to match.">Yes: it only holds when {m:X} and {m:Y} have the same distribution</li>
+      </ul>
+      <ol class="ladder"><li>Think about the 100 rolls of the pair of dice. Where was independence used?</li><li>Was it needed to add up the two columns?</li></ol>
+      <div class="solution"><p>Adding up two columns of numbers does not depend on how the columns are related, so the means add.</p></div>
+    </div>
+    <div class="q" data-answers="165" data-mode="value">
+      <p class="qtext">The takings of a stall each week have a mean of &pound;480, and its costs have a mean of &pound;315. Profit is takings less costs. Find the mean weekly profit, in pounds. Type the number only.</p>
+      <ol class="ladder"><li>Profit is the takings minus the costs, a difference.</li><li>The mean of a difference is the difference of the means.</li></ol>
+      <ul class="wrong">
+        <li data-if="795">That adds the means. Profit is a difference, so take the costs away.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X-Y)=480-315=165}, so the mean profit is &pound;165.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Variances add, even for a difference</h2>
+    <p><b>An example first.</b> Toss two fair coins. {m:X} is 1 if the first is a head and 0 if not, and {m:Y} is the same for the second. Each of them is 0 or 1 with probability 0.5, so {m:E(X)=0.5}, {m:E(X^2)=0.5} and {m:Var(X)=0.5-0.25=0.25}. The same is true of {m:Y}. The two coins do not affect each other, so {m:X} and {m:Y} are <b>independent</b>.</p>
+    <p>The sum {m:X+Y} is 0, 1 or 2, with probabilities 0.25, 0.5 and 0.25. Its mean is 1, and {m:E((X+Y)^2)=0*0.25+1*0.5+4*0.25=1.5}, so {m:Var(X+Y)=1.5-1=0.5}. That is {m:0.25+0.25}: the variances add.</p>
+    <p>Now take the difference {m:X-Y}. It is -1, 0 or 1, again with probabilities 0.25, 0.5 and 0.25, because -1 means a tail then a head and 1 means a head then a tail. Its mean is 0, and {m:E((X-Y)^2)=1*0.25+0+1*0.25=0.5}, so {m:Var(X-Y)=0.5}. The difference is exactly as spread out as the sum, so the variances add for a difference as well.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for {term:independent-random-variables|independent random variables} {m:X} and {m:Y},</p>
+      <p>{md:Var(X+Y)=Var(X)+Var(Y)}</p>
+      <p>{md:Var(X-Y)=Var(X)+Var(Y)}</p>
+      <ul class="tick">
+        <li><b>Why a difference adds.</b> {m:X-Y} is {m:X+(-1)Y}, and the {term:variance-of-a-random-variable|variance} rule {m:Var(aX+b)=a^2Var(X)} gives {m:Var(-Y)=(-1)^2Var(Y)=Var(Y)}. Subtracting an uncertain value is as uncertain as adding it, so the spread does not shrink.</li>
+        <li><b>Standard deviations do not add.</b> The standard deviation of {m:X+Y} is {m:sqrt(Var(X)+Var(Y))}, and it is less than the sum of the two standard deviations.</li>
+        <li><b>Independence is needed.</b> If knowing {m:X} tells you about {m:Y}, the variances need not add. Lesson 3 gives a case where they do not.</li>
+      </ul>
+    </div>
+    <p class="muted">AQA asks for the sum {m:X+Y} only. AQA students can skip the differences in this lesson, and lesson 5.</p>
+    <div class="worked">
+      <h3>Worked example: the total of two dice</h3>
+      <p>Two fair dice are rolled, independently, and {m:T} is the total. Find {m:Var(T)}.</p>
+      <ol class="steps"><li>For one die, {m:E(X^2)=frac(1+4+9+16+25+36, 6)=frac(91, 6)} and {m:E(X)=3.5}, so {m:Var(X)=frac(91, 6)-3.5^2=frac(35, 12)}.</li><li>The dice are independent, so {m:Var(T)=frac(35, 12)+frac(35, 12)=frac(35, 6)=5.83}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sum and difference of standard deviations</h3>
+      <p>{m:X} and {m:Y} are independent, with standard deviations 6 and 8. Find the standard deviation of {m:X+Y} and of {m:X-Y}.</p>
+      <ol class="steps"><li>The variances are {m:6^2=36} and {m:8^2=64}.</li><li>For both the sum and the difference, the variance is {m:36+64=100}, so the standard deviation is {m:sqrt(100)=10}. It is not {m:6+8=14}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} and {m:Y} are independent, with {m:Var(X)=7} and {m:Var(Y)=2.5}. Find {m:Var(X-Y)}.</p>
+      <ol class="steps"><li>The variances add, even for a difference.</li><li>{m:Var(X-Y)=7+2.5=} <span class="blank" data-answers="9.5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The variances add, so {m:Var(X-Y)=7+2.5=9.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: variances add</h2>
+    <div class="q" data-answers="8.9" data-mode="value">
+      <p class="qtext">{m:X} and {m:Y} are independent, with {m:Var(X)=5.2} and {m:Var(Y)=3.7}. Find {m:Var(X+Y)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>For independent variables, the variance of a sum is the sum of the variances.</li><li>Add the two variances.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That takes one variance away from the other. Variances add.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X+Y)=5.2+3.7=8.9}.</p></div>
+    </div>
+    <div class="q" data-answers="15.75" data-mode="value">
+      <p class="qtext">{m:X} and {m:Y} are independent, with {m:Var(X)=11.5} and {m:Var(Y)=4.25}. Find {m:Var(X-Y)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>A minus sign between the variables does not become a minus sign between the variances.</li><li>Add the two variances.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.25">That subtracts the variances. A difference is as spread out as a sum, so add them.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X-Y)=11.5+4.25=15.75}.</p></div>
+    </div>
+    <div class="q" data-answers="6.5" data-mode="value">
+      <p class="qtext">{m:X} and {m:Y} are independent, with standard deviations 2.5 and 6. Find the standard deviation of {m:X+Y}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Standard deviations do not add. Square each one to get its variance.</li><li>Add the variances, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.5;17/2">That adds the standard deviations. Add the variances, then take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X+Y)=2.5^2+6^2=6.25+36=42.25}, so the standard deviation is {m:sqrt(42.25)=6.5}.</p></div>
+    </div>
+    <div class="q" data-answers="7.75" data-mode="value">
+      <p class="qtext">{m:X}, {m:Y} and {m:W} are independent, with variances 1.5, 2.25 and 4. Find the variance of {m:X+Y+W}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The rule for two variables extends to three.</li><li>Add all three variances.</li></ol>
+      <div class="solution"><p>{m:Var(X+Y+W)=1.5+2.25+4=7.75}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} and {m:Y} are independent. Why is {m:Var(X-Y)} equal to {m:Var(X)+Var(Y)}?</p>
+      <ul class="options">
+        <li data-correct>{m:X-Y} is {m:X+(-1)Y}, and the multiplier {m:-1} is squared, so {m:Var(-Y)} is {m:Var(Y)}</li>
+        <li data-why="The variance rule squares the multiplier, and a square is never negative. So the variance of a difference is never smaller than the sum of the parts.">The minus sign makes the variance of {m:Y} negative, which is taken away</li>
+        <li data-why="The variances were not the same in the example. The rule works for any two independent variables.">It is only true when {m:X} and {m:Y} have the same variance</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:X-Y} as {m:X} plus a multiple of {m:Y}.</li><li>What does the variance rule do to the multiplier?</li></ol>
+      <div class="solution"><p>The multiplier is squared, and {m:(-1)^2} is {m:1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair of variables can reasonably be treated as independent?</p>
+      <ul class="options">
+        <li data-correct>The score on one roll of a die, and the score on another roll of the same die</li>
+        <li data-why="A taller person tends to be heavier, so knowing one tells you something about the other.">The height and the weight of one randomly chosen adult</li>
+        <li data-why="Y is the score on the same roll doubled, so it is fixed once X is known.">The score {m:X} on one roll, and {m:Y} the same score doubled</li>
+      </ul>
+      <ol class="ladder"><li>Independent means that knowing one value tells you nothing about the other.</li><li>Does knowing the first value help you with the second?</li></ol>
+      <div class="solution"><p>Separate rolls of a die do not affect each other, so those scores are independent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Multiples and sums: 3X is not X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub></h2>
+    <p><b>An example first.</b> Roll one die and double the score. That is {m:2X}, and it takes the values 2, 4, 6, 8, 10 and 12, each with probability {m:frac(1, 6)}. Now roll two dice and add. That is {m:X_1+X_2}, which can take any total from 2 to 12.</p>
+    <p>Both have a mean of 7. But the spreads are different. The largest value, 12, has probability {m:frac(1, 6)} for {m:2X}, because one six is enough. For {m:X_1+X_2} it needs two sixes, so it has probability {m:frac(1, 36)}. The picture shows the total of two dice: the middle totals are the most likely, because a high score on one die is often balanced by a low score on the other. That cannot happen with {m:2X}, which uses the same score twice.</p>
+    <figure class="figure-lg">{fig:linear-combinations-dice-total}<figcaption>The total of two fair dice. The extreme totals are rare, because two separate dice need to agree. Doubling one die would make 2 and 12 much more likely.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> for independent {m:X} and {m:Y},</p>
+      <p>{md:Var(aX+bY+c)=a^2Var(X)+b^2Var(Y)}</p>
+      <p>The mean is {m:aE(X)+bE(Y)+c}, and the number {m:c} never appears in the variance.</p>
+      <ul class="tick">
+        <li><b>One value counted {m:n} times:</b> {m:E(nX)=nE(X)} and {m:Var(nX)=n^2Var(X)}. The multiplier is squared.</li>
+        <li><b>{m:n} separate observations, added:</b> if {m:X_1, "...", X_n} are independent, each with mean {m:mu} and variance {m:sigma^2}, then {m:E(X_1+"..."+X_n)=n mu} and {m:Var(X_1+"..."+X_n)=n sigma^2}. The variance is multiplied by {m:n}, not by {m:n^2}.</li>
+        <li>So {m:nX} and {m:X_1+"..."+X_n} have the same mean, but {m:nX} has the larger variance.</li>
+        <li><b>Why the sum rule needs independence.</b> Take {m:X+X}. That is {m:2X}, with variance {m:4Var(X)}, not {m:Var(X)+Var(X)}. A variable is not independent of itself.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: eight people in a lift</h3>
+      <p>The weights of people have a mean of 72 kg and a standard deviation of 9 kg. Eight people, chosen at random, get into a lift. Find the mean and standard deviation of their total weight {m:T}, and compare them with {m:8X}, which counts one person eight times.</p>
+      <ol class="steps"><li>The variance for one person is {m:9^2=81}. For the total of eight separate people, {m:E(T)=8*72=576} and {m:Var(T)=8*81=648}, so the standard deviation is {m:sqrt(648)=25.5}, to 3 significant figures.</li><li>For {m:8X}, {m:E(8X)=576} too, but {m:Var(8X)=8^2*81=5184}, with a standard deviation of 72. That would treat all eight people as one weight copied eight times.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: different multipliers</h3>
+      <p>{m:X} and {m:Y} are independent, with {m:Var(X)=4} and {m:Var(Y)=7}. Find {m:Var(3X-2Y+5)}.</p>
+      <ol class="steps"><li>The multipliers are squared, {m:3^2=9} and {m:(-2)^2=4}. The 5 does not appear.</li><li>{m:Var(3X-2Y+5)=9*4+4*7=36+28=64}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:Var(X)=3}. {m:X_1}, {m:X_2}, {m:X_3} and {m:X_4} are independent, each with the same distribution as {m:X}. Find {m:Var(X_1+X_2+X_3+X_4)} and {m:Var(4X)}.</p>
+      <ol class="steps"><li>Four separate values: {m:Var(X_1+X_2+X_3+X_4)=4*3=} <span class="blank" data-answers="12">___</span>.</li><li>One value counted four times: {m:Var(4X)=4^2*3=} <span class="blank" data-answers="48">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The sum of four separate values has variance {m:4*3=12}. The multiple {m:4X} has variance {m:16*3=48}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: multiples and sums</h2>
+    <div class="q" data-answers="80" data-mode="value">
+      <p class="qtext">{m:Var(X)=3.2}. Find {m:Var(5X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The multiplier is squared in a variance.</li><li>Multiply the variance of {m:X} by that square.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That multiplies by 5 and not 25. The multiplier is squared.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(5X)=5^2*3.2=80}.</p></div>
+    </div>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">Six independent observations each have a variance of 3.5. Find the variance of their total. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>These are six separate values, so their variances add.</li><li>Multiply one variance by the number of values.</li></ol>
+      <ul class="wrong">
+        <li data-if="126">That is the variance of six times one value, {m:6X}. These are six separate values, so the multiplier is not squared.</li>
+      </ul>
+      <div class="solution"><p>{m:Var=6*3.5=21}.</p></div>
+    </div>
+    <div class="q" data-answers="109.5" data-mode="value">
+      <p class="qtext">{m:X} and {m:Y} are independent, with {m:Var(X)=6} and {m:Var(Y)=1.5}. Find {m:Var(4X-3Y+9)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Square each multiplier, and ignore the number added at the end.</li><li>Add the two variance terms, even though one multiplier is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="82.5">That takes the second term away. A variance never subtracts, because the multiplier is squared first.</li>
+        <li data-if="118.5">That adds the 9. A number added on the end does not change a variance.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(4X-3Y+9)=4^2*6+(-3)^2*1.5=96+13.5=109.5}.</p></div>
+    </div>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">Nine items are independent, each with a standard deviation of 1.5. Find the standard deviation of their total. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Square 1.5 to get one variance, then use the rule for a sum of separate values.</li><li>Take the square root of the variance of the total.</li></ol>
+      <ul class="wrong">
+        <li data-if="13.5;27/2">That multiplies the standard deviation by 9. For separate values, multiply the variance by 9, then take the square root.</li>
+      </ul>
+      <div class="solution"><p>The variance of the total is {m:9*1.5^2=20.25}, so the standard deviation is {m:sqrt(20.25)=4.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X_1} and {m:X_2} are independent, each with the same distribution as {m:X}. Compare {m:X_1+X_2} with {m:2X}.</p>
+      <ul class="options">
+        <li data-correct>They have the same mean, but {m:2X} has a larger variance</li>
+        <li data-why="The variances are not equal: Var(2X) is four times Var(X), but Var(X_1 + X_2) is only twice Var(X).">They have the same mean and the same variance</li>
+        <li data-why="The means are the same, because both are twice the mean of X.">They have the same variance, but {m:2X} has a larger mean</li>
+      </ul>
+      <ol class="ladder"><li>Find the mean of each.</li><li>Find the variance of each, with a multiplier squared for one and a sum of variances for the other.</li></ol>
+      <div class="solution"><p>Both have mean {m:2E(X)}. {m:Var(2X)=4Var(X)}, but {m:Var(X_1+X_2)=2Var(X)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Normal variables stay normal</h2>
+    <p><b>An example first.</b> A journey has two stages: a bus ride and a walk. The bus takes a time {m:X} minutes and the walk takes {m:Y} minutes, and each time follows a normal distribution. The total time {m:X+Y} also follows a normal distribution, with a mean and a variance given by lessons 1 and 2. That is the useful fact: for a normal total, a probability comes from a calculator.</p>
+    <p>This is a special property of the normal distribution. The total of two dice in lesson 3 is a triangle and not a bell shape, so the sum of two variables of another kind need not be of that kind.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim N(mu_1, sigma_1^2)} and {m:Y sim N(mu_2, sigma_2^2)} are independent, then every linear combination is normal:</p>
+      <p>{md:aX+bY+c sim N(a mu_1+b mu_2+c, a^2 sigma_1^2+b^2 sigma_2^2)}</p>
+      <ul class="tick">
+        <li>The mean comes from lesson 1 and the variance from lessons 2 and 3. The second number in the brackets is a variance, as always.</li>
+        <li>For {m:n} independent values, each {m:N(mu, sigma^2)}, the total is {m:N(n mu, n sigma^2)}.</li>
+        <li>To find a probability, take the square root of the variance for the standard deviation, then use the normal cumulative distribution function on your calculator, as in A-level Statistics.</li>
+        <li>The result needs <b>independent</b> variables, and it needs the original variables to be normal. Say so in your working.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two stages of a journey</h3>
+      <p>The bus ride has {m:X sim N(14, 4)} minutes, and the walk has {m:Y sim N(9, 2.25)} minutes, independently. Find the probability that the whole journey takes more than 27 minutes.</p>
+      <ol class="steps"><li>{m:T=X+Y} is normal, with mean {m:14+9=23} and variance {m:4+2.25=6.25}, so the standard deviation is 2.5. That is {m:T sim N(23, 6.25)}.</li><li>Standardising, {m:z=frac(27-23, 2.5)=1.6}, and {m:P(T>27)=0.0548}, to 3 significant figures, from the normal cumulative distribution function.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cost 3X + 2Y</h3>
+      <p>A baker pays &pound;{m:X} per kilogram for flour and &pound;{m:Y} per kilogram for butter. {m:X sim N(1.2, 0.0225)} and {m:Y sim N(6.5, 0.16)}, independently. An order is 3 kg of flour and 2 kg of butter, so the cost is {m:C=3X+2Y}. Find the probability that the order costs more than &pound;18.</p>
+      <ol class="steps"><li>The mean is {m:3*1.2+2*6.5=16.6}. The variance is {m:3^2*0.0225+2^2*0.16=0.2025+0.64=0.8425}. So {m:C sim N(16.6, 0.8425)}.</li><li>The standard deviation is {m:sqrt(0.8425)=0.918}, so {m:z=frac(18-16.6, 0.918)=1.53} and {m:P(C>18)=0.0636}, to 3 significant figures. The answer uses the unrounded {m:z}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim N(20, 4)} and {m:Y sim N(15, 9)} are independent. Find the mean and variance of {m:X+Y}.</p>
+      <ol class="steps"><li>The mean is {m:20+15=} <span class="blank" data-answers="35">___</span>.</li><li>The variance is {m:4+9=} <span class="blank" data-answers="13">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:X+Y sim N(35, 13)}: the means add and the variances add.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: normal variables stay normal</h2>
+    <div class="q" data-answers="34" data-mode="value">
+      <p class="qtext">{m:X sim N(36, 25)} and {m:Y sim N(22, 9)} are independent. Find the variance of {m:X+Y}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The numbers in the brackets are variances.</li><li>Add the two variances.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That adds the two standard deviations. Add the variances, which are the numbers given.</li>
+        <li data-if="64">That squares the sum of the standard deviations. Add the two variances directly.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X+Y)=25+9=34}.</p></div>
+    </div>
+    <div class="q" data-answers="0.885" data-mode="value">
+      <p class="qtext">{m:X sim N(40, 81)} and {m:Y sim N(25, 144)} are independent. Find {m:P(X+Y<83)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance of {m:X+Y}, then the standard deviation.</li><li>Use the normal cumulative distribution function with 83 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.804;0.8;0.8043">That adds the standard deviations, 9 and 12, to get 21. Add the variances, then take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:X+Y sim N(65, 225)}, so the standard deviation is 15 and {m:P(X+Y<83)=0.885}.</p></div>
+    </div>
+    <div class="q" data-answers="0.102" data-mode="value">
+      <p class="qtext">{m:X sim N(50, 16)} and {m:Y sim N(32, 25)} are independent. Find {m:P(2X-Y>80)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean of {m:2X-Y}. For the variance, square each multiplier and add.</li><li>Use the normal cumulative distribution function with 80 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0273;0.027;0.02733">That takes the variance of {m:Y} away. In a variance, the squared multiplier is added, even for a minus sign.</li>
+      </ul>
+      <div class="solution"><p>{m:2X-Y sim N(68, 89)}, since {m:4*16+25=89}. Then {m:P(2X-Y>80)=0.102}.</p></div>
+    </div>
+    <div class="q" data-answers="0.221" data-mode="value">
+      <p class="qtext">Three independent observations {m:X_1}, {m:X_2} and {m:X_3} each follow {m:N(12, 2.25)}. Find the probability that their total is more than 38, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>For three separate values, the mean is multiplied by 3, and so is the variance.</li><li>Use the normal cumulative distribution function with 38 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.328;0.33;0.3284">That treats the total as {m:3X}, one value counted three times, and multiplies the variance by 9. For three separate values, multiply it by 3.</li>
+      </ul>
+      <div class="solution"><p>The total is {m:N(36, 6.75)}, and {m:P(T>38)=0.221}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim N(10, 4)} and {m:Y sim N(10, 4)} are independent. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>{m:X+Y} is normal, with mean 20 and variance 8</li>
+        <li data-why="The variances add: 4 + 4 is 8, not 4. The mean is 20, not 10, because the means add.">{m:X+Y} is normal, with mean 20 and variance 4</li>
+        <li data-why="Adding two normal variables gives another normal variable. The mean is the sum of the means, and the variance is the sum of the variances.">{m:X+Y} is normal, with mean 10 and variance 8</li>
+      </ul>
+      <ol class="ladder"><li>The means add.</li><li>The variances add, and the numbers in the brackets are variances.</li></ol>
+      <div class="solution"><p>{m:X+Y sim N(20, 8)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Comparing two variables: X &minus; Y</h2>
+    <p class="muted">AQA students can skip this lesson, because AQA asks for the sum {m:X+Y} only. The other boards use it.</p>
+    <p><b>An example first.</b> Two machines fill tubs. The amount from the first machine is {m:X}, with a mean of 12 and a standard deviation of 2. The amount from the second machine is {m:Y}, with a mean of 8 and a standard deviation of 1.5. Both are normal and independent. To compare the two machines, look at the difference {m:D=X-Y}. Its mean is {m:12-8=4}, and its variance is {m:4+2.25=6.25}, a standard deviation of 2.5. The curve for {m:D} is wider than either of the other two, because each machine adds its own uncertainty.</p>
+    <figure class="figure-lg">{fig:linear-combinations-difference}<figcaption>The curves for {m:X}, {m:Y} and {m:X-Y}. The difference is centred on the difference of the means, and it is wider than either variable alone.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> to compare two independent variables, form the difference {m:D=X-Y}.</p>
+      <ul class="tick">
+        <li>{m:E(D)=E(X)-E(Y)} and {m:Var(D)=Var(X)+Var(Y)}. If {m:X} and {m:Y} are normal, so is {m:D}.</li>
+        <li>{m:P(X>Y)} is the same as {m:P(X-Y>0)}, and {m:P(X<Y)} is {m:P(X-Y<0)}.</li>
+        <li>More generally, {m:P(X>2Y)} is {m:P(X-2Y>0)}. Rearrange so that one side is 0, then find the mean and variance of the combination.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: does the bolt fit?</h3>
+      <p>The width of a hole is {m:X sim N(10.5, 0.0036)} mm and the width of a bolt is {m:Y sim N(10.4, 0.0016)} mm, independently. The bolt fits when the hole is wider than the bolt. Find the probability that a bolt fits a hole.</p>
+      <ol class="steps"><li>The bolt fits when {m:D=X-Y} is above 0. {m:E(D)=10.5-10.4=0.1} and {m:Var(D)=0.0036+0.0016=0.0052}, so {m:D sim N(0.1, 0.0052)}.</li><li>The standard deviation is {m:sqrt(0.0052)=0.0721}, so {m:z=frac(0-0.1, 0.0721)=-1.39}, and {m:P(D>0)=0.917}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: who is quicker?</h3>
+      <p>Anna&rsquo;s journey time is {m:X sim N(25, 16)} minutes and Ben&rsquo;s is {m:Y sim N(27, 9)} minutes, independently. Find the probability that Anna is quicker.</p>
+      <ol class="steps"><li>Anna is quicker when {m:X<Y}, which is {m:D=X-Y<0}. {m:E(D)=25-27=-2} and {m:Var(D)=16+9=25}, so {m:D sim N(-2, 25)}.</li><li>The standard deviation is 5, so {m:z=frac(0-(-2), 5)=0.4} and {m:P(D<0)=0.655}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim N(64, 25)} and {m:Y sim N(58, 16)} are independent. Find the mean and variance of {m:X-Y}.</p>
+      <ol class="steps"><li>The mean is {m:64-58=} <span class="blank" data-answers="6">___</span>.</li><li>The variance is {m:25+16=} <span class="blank" data-answers="41">___</span>, because the variances add.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:X-Y sim N(6, 41)}: the means are subtracted and the variances are added.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: comparing two variables</h2>
+    <div class="q" data-answers="0.797" data-mode="value">
+      <p class="qtext">{m:X sim N(52, 9)} and {m:Y sim N(49, 4)} are independent. Find {m:P(X>Y)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write the event as a difference compared with 0, and find the mean and variance of the difference.</li><li>Use the normal cumulative distribution function with 0 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.91;0.9101">That takes the variances away from each other. The variance of a difference is the sum of the variances.</li>
+      </ul>
+      <div class="solution"><p>{m:D=X-Y sim N(3, 13)}, and {m:P(D>0)=0.797}.</p></div>
+    </div>
+    <div class="q" data-answers="0.973" data-mode="value">
+      <p class="qtext">A cap has an inside width {m:X sim N(30.4, 0.0144)} mm, and a bottle neck has an outside width {m:Y sim N(30.1, 0.01)} mm, independently. A cap fits when it is wider than the neck. Find the probability that a cap fits a neck, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The cap fits when the difference {m:X-Y} is above 0.</li><li>Find the mean and variance of the difference, and use the calculator with 0 as the lower value.</li></ol>
+      <div class="solution"><p>{m:D sim N(0.3, 0.0244)}, and {m:P(D>0)=0.973}.</p></div>
+    </div>
+    <div class="q" data-answers="0.274" data-mode="value">
+      <p class="qtext">{m:X sim N(20, 9)} and {m:Y sim N(12, 16)} are independent. Find {m:P(X-Y>11)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance of {m:X-Y}, and then the standard deviation.</li><li>Use the normal cumulative distribution function with 11 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.334;0.33;0.3341">That adds the two standard deviations, 3 and 4, to get 7. Add the variances, then take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:X-Y sim N(8, 25)}, so the standard deviation is 5 and {m:P(X-Y>11)=0.274}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} and {m:Y} are independent and normal. Which combination do you use to find {m:P(X<Y)}?</p>
+      <ul class="options">
+        <li data-correct>{m:X-Y}, and find the probability that it is below 0</li>
+        <li data-why="X + Y has no link to which of the two is bigger. To compare, take the difference.">{m:X+Y}, and find the probability that it is below 0</li>
+        <li data-why="Y - X is below 0 when Y is the smaller, which is the opposite event. X &lt; Y is the same as X - Y below 0, or Y - X above 0.">{m:Y-X}, and find the probability that it is below 0</li>
+      </ul>
+      <ol class="ladder"><li>Rearrange {m:X<Y} so that one side is 0.</li><li>Which combination is below 0 when {m:X} is the smaller?</li></ol>
+      <div class="solution"><p>{m:X<Y} is the same as {m:X-Y<0}.</p></div>
+    </div>
+    <div class="q" data-answers="0.938" data-mode="value">
+      <p class="qtext">{m:X sim N(40, 25)} and {m:Y sim N(14, 9)} are independent. Find {m:P(X>2Y)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Rearrange the event so that one side is 0, and find the mean and variance of that combination.</li><li>Square the multiplier of {m:Y} in the variance. Then use the calculator with 0 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.98;0.9802">That multiplies the variance of {m:Y} by 1 and not 4. The multiplier is squared, even inside a difference.</li>
+      </ul>
+      <div class="solution"><p>{m:X-2Y sim N(12, 61)}, since {m:25+4*9=61}. Then {m:P(X-2Y>0)=0.938}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Totals in context</h2>
+    <p><b>An example first.</b> A van carries 14 crates. The weight of one crate varies, and a customer asks whether the whole load is under a limit. The weight of the load is the total of 14 separate crate weights. It is not 14 times one crate weight: that would say that every crate in the van is as heavy as the first one, and the load would vary far more than it does. The steps below make that routine.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a total or comparison in context,</p>
+      <ol class="steps">
+        <li>Name each variable and its distribution, such as {m:X sim N(mu, sigma^2)}.</li>
+        <li>Write the combination, and decide whether it is separate values added or one value multiplied.</li>
+        <li>Find the mean, then the variance, from lessons 1 to 3.</li>
+        <li>State that you are assuming the variables are independent, and that they are normal.</li>
+        <li>Standardise or use the calculator, then check the answer is sensible.</li>
+      </ol>
+      <ul class="tick">
+        <li>A total of {m:n} separate items has mean {m:n mu} and variance {m:n sigma^2}. A multiple {m:nX} has variance {m:n^2 sigma^2}.</li>
+        <li>An answer that does not state its assumptions can lose a mark in an exam. Write &ldquo;assuming that the weights are independent and normal&rdquo;.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the lift again</h3>
+      <p>Eight people get into a lift. The weight of each is {m:X sim N(72, 81)} kg, independently. The lift is marked 600 kg. Find the probability that the load is over the limit.</p>
+      <ol class="steps"><li>Assuming independence, the load is the total of eight separate people. {m:T sim N(8*72, 8*81)=N(576, 648)}.</li><li>The standard deviation is {m:sqrt(648)=25.5}, so {m:z=frac(600-576, 25.46)=0.943} and {m:P(T>600)=0.173}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one parcel</h3>
+      <p>A box has mass {m:Y sim N(0.8, 0.01)} kg. Four tins go in it, and each tin has mass {m:X sim N(0.45, 0.0025)} kg. All the masses are independent. Find the probability that the parcel has a total mass of over 2.75 kg.</p>
+      <ol class="steps"><li>The total is {m:T=Y+X_1+X_2+X_3+X_4}: one box and four separate tins.</li><li>{m:E(T)=0.8+4*0.45=2.6} and {m:Var(T)=0.01+4*0.0025=0.02}, so {m:T sim N(2.6, 0.02)}.</li><li>The standard deviation is {m:sqrt(0.02)=0.1414}, so {m:z=frac(2.75-2.6, 0.1414)=1.06} and {m:P(T>2.75)=0.144}, to 3 significant figures. The answer uses the unrounded {m:z}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A van carries 15 sacks, each with weight {m:X sim N(24, 4)} kg, independently. Find the mean and variance of the total weight.</p>
+      <ol class="steps"><li>The mean is {m:15*24=} <span class="blank" data-answers="360">___</span>.</li><li>The variance is {m:15*4=} <span class="blank" data-answers="60">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The sacks are separate values, so the total is {m:N(360, 60)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: totals in context</h2>
+    <div class="q" data-answers="0.0474" data-mode="value">
+      <p class="qtext">Crates in a warehouse each weigh {m:N(18, 5.76)} kg, independently. A van carries 14 of them. Find the probability that the load is over 267 kg, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The load is 14 separate crates added. Find its mean and variance.</li><li>Use the normal cumulative distribution function with 267 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.328;0.33;0.3276">That treats the load as {m:14X}, one crate counted 14 times. The crates are separate, so the variance is multiplied by 14, not 196.</li>
+      </ul>
+      <div class="solution"><p>The load is {m:N(252, 80.64)}, and {m:P(T>267)=0.0474}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0313" data-mode="value">
+      <p class="qtext">A box holds 6 bars of chocolate, each with mass {m:N(40, 2.25)} g, and a wrapper with mass {m:N(12, 0.64)} g, all independent. Find the probability that the total mass is under 245 g, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The total is six separate bars and one wrapper. Find its mean and its variance.</li><li>Use the normal cumulative distribution function with 245 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.219;0.22;0.2193">That treats the bars as {m:6X}, one bar counted six times. They are six separate bars.</li>
+      </ul>
+      <div class="solution"><p>The total is {m:N(252, 14.14)}, since {m:6*2.25+0.64=14.14}. Then {m:P(T<245)=0.0313}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0495" data-mode="value">
+      <p class="qtext">A caterer buys 4 trays of sandwiches at a price {m:X sim N(13, 2.25)} pounds each, and 3 trays of cakes at a price {m:Y sim N(16, 4)} pounds each, plus a fixed charge of &pound;50. The cost is {m:C=50+4X+3Y}, and the prices are independent. Find the probability that the cost is under &pound;136, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>All the trays of one kind share one price, so each price is counted several times. Square the multipliers.</li><li>Use the normal cumulative distribution function with 136 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.00113;0.0011;0.001125">That treats each tray as a separate price. Each kind of tray has one price, so the multiplier is squared.</li>
+      </ul>
+      <div class="solution"><p>{m:C sim N(50+52+48, 16*2.25+9*4)=N(150, 72)}, and {m:P(C<136)=0.0495}.</p></div>
+    </div>
+    <div class="q" data-answers="3.58" data-mode="value">
+      <p class="qtext">Twenty independent boxes each have a mass with a standard deviation of 0.8 kg. Find the standard deviation of their total mass, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The boxes are separate, so the variances add.</li><li>Square 0.8, multiply by the number of boxes, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That multiplies the standard deviation by 20. Separate values add as variances, and then the square root is taken.</li>
+      </ul>
+      <div class="solution"><p>{m:Var=20*0.8^2=12.8}, so the standard deviation is {m:sqrt(12.8)=3.58}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The weights of the people in a lift are modelled as independent and normal. Which assumption must be stated, to use the total in a calculation?</p>
+      <ul class="options">
+        <li data-correct>That the weights of the people are independent of each other</li>
+        <li data-why="The weights do not need to be equal: each person has a different weight, and the model allows for that.">That every person weighs the same</li>
+        <li data-why="The number of people is stated in the question. The assumption is about how the weights are related.">That there are eight people</li>
+      </ul>
+      <ol class="ladder"><li>Which rule needs a condition on how the variables are related?</li><li>What does that rule need?</li></ol>
+      <div class="solution"><p>The variances add only if the weights are independent, so say so.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a variance or a limit back to what is missing</h2>
+    <p>So far you have started with the variables and found the variance of a combination, or a probability. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the multipliers and the variances, to the variance of the combination.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the variance of the combination, to a missing multiplier or variance, or from a probability to how many items.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> write the rule with the missing number as a letter, then solve the equation.</p>
+      <ul class="tick">
+        <li>A missing multiplier {m:a} appears squared, so solving gives {m:a^2}. Take the positive root unless the question says otherwise.</li>
+        <li>A missing variance is found by taking the known variances away from the variance of the combination.</li>
+        <li>To find how many items keep a total below a limit with a given probability, try values of {m:n}. For each, the total has mean {m:n mu} and variance {m:n sigma^2}. The probability falls as {m:n} grows.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a missing multiplier</h3>
+      <p>{m:X} and {m:Y} are independent, with {m:Var(X)=3} and {m:Var(Y)=1.5}. {m:Var(aX+2Y)=81}, and {m:a} is positive. Find {m:a}.</p>
+      <ol class="steps"><li>{m:Var(aX+2Y)=a^2*3+2^2*1.5=3a^2+6}, so {m:3a^2+6=81}.</li><li>{m:3a^2=75}, so {m:a^2=25} and {m:a=5}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: how many items</h3>
+      <p>Cartons have mass {m:N(2, 0.04)} kg, independently. A van takes at most 30 kg. What is the largest number of cartons for which the probability that the total is under 30 kg is at least 0.95?</p>
+      <ol class="steps"><li>For {m:n} cartons the total is {m:N(2n, 0.04n)}. For {m:n=14}, it is {m:N(28, 0.56)}, and {m:P(T<30)=0.996}, which is above 0.95.</li><li>For {m:n=15}, the mean is exactly 30, so {m:P(T<30)=0.5}, which is below 0.95. So the largest number is 14.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} and {m:Y} are independent, with {m:Var(X)=5} and {m:Var(Y)=2}. {m:Var(X+bY)=13}, and {m:b} is positive. Find {m:b}.</p>
+      <ol class="steps"><li>{m:Var(X+bY)=5+b^2*2}, so {m:2b^2=13-5=} <span class="blank" data-answers="8">___</span>.</li><li>{m:b^2=} <span class="blank" data-answers="4">___</span>, so {m:b=} <span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2b^2=8} gives {m:b^2=4}, and the positive root is {m:b=2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:X} and {m:Y} are independent, with {m:Var(X)=2.5} and {m:Var(Y)=4}. {m:Var(aX+3Y)=126}, and {m:a} is positive. Find {m:a}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:Var(aX+3Y)} with the multipliers squared, and put the equation equal to the given value.</li><li>Solve for {m:a} squared, then take the positive square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That leaves {m:a} unsquared in the variance. The multiplier of {m:X} is squared too.</li>
+        <li data-if="6.75;6.753">That does not square the 3. Both multipliers are squared.</li>
+      </ul>
+      <div class="solution"><p>{m:2.5a^2+9*4=126} gives {m:2.5a^2=90}, so {m:a^2=36} and {m:a=6}.</p></div>
+    </div>
+    <div class="q" data-answers="5.8" data-mode="value">
+      <p class="qtext">{m:X} and {m:Y} are independent. {m:Var(X)=9.6} and {m:Var(X-Y)=15.4}. Find {m:Var(Y)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:Var(X-Y)} in terms of the two variances.</li><li>Take the known variance away from the given total.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That adds the two numbers. The variances already add inside {m:Var(X-Y)}, so the known one is taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X-Y)=Var(X)+Var(Y)}, so {m:Var(Y)=15.4-9.6=5.8}.</p></div>
+    </div>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">Sacks of rice each have a mass {m:N(5.5, 0.16)} kg, independently. Find the largest number of sacks for which the probability that their total mass is under 150 kg is above 0.99. Type the whole number only.</p>
+      <ol class="ladder"><li>Try values of {m:n}. The total of {m:n} sacks has a mean and variance that are {m:n} times those of one sack.</li><li>Find the probability for each value of {m:n} you try, until it falls below 0.99.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">With 27 sacks, the probability is below 0.99, so 27 is the first number that fails. Take the last number that works.</li>
+      </ul>
+      <div class="solution"><p>For 26 sacks the total is {m:N(143, 4.16)} and the probability is about 0.9997, which is above 0.99. For 27 sacks the total is {m:N(148.5, 4.32)} and it is about 0.76, which is not.</p></div>
+    </div>
+    <div class="q" data-answers="5.36" data-mode="value">
+      <p class="qtext">{m:X sim N(30, 16)} and {m:Y sim N(22, sigma^2)} are independent. {m:P(X+Y>63)=0.05}. Find {m:sigma}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the value of {m:z} for which the upper tail is 0.05, using the inverse normal function. Use it to find the standard deviation of {m:X+Y}.</li><li>Square it to get the variance of {m:X+Y}, then take the variance of {m:X} away.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.69;6.688">That is the standard deviation of {m:X+Y}. Square it, take the variance of {m:X} away, then take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:z=1.645}, so the standard deviation of {m:X+Y} is {m:frac(63-52, 1.645)=6.69}. Then squaring the unrounded value and taking away 16 gives {m:28.7}, so {m:sigma=5.36}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> {m:X} and {m:Y} are independent, with {m:Var(X)=12} and {m:Var(Y)=5}, so {m:Var(X-Y)=12-5=7}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The variances add, even for a difference: {m:12+5=17}</li>
+        <li data-why="The means are subtracted for a difference, not the variances. The slip is in the variance.">The means should be subtracted, not the variances</li>
+        <li data-why="A subtraction of variances can even be negative, which is impossible for a variance. It is always the sum.">Nothing: the variance of a difference is the difference of the variances</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:X-Y} as {m:X} plus a multiple of {m:Y}.</li><li>What happens to a multiplier of {m:-1} in a variance?</li></ol>
+      <div class="solution"><p>{m:Var(X-Y)=12+5=17}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:X} and {m:Y} are independent, with standard deviations 3 and 4, so the standard deviation of {m:X+Y} is {m:3+4=7}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Standard deviations do not add. The variances are 9 and 16, and the standard deviation of the sum is {m:sqrt(25)=5}</li>
+        <li data-why="Standard deviations are not multiplied. It is the variances that add, and then the square root is taken.">The standard deviations should be multiplied</li>
+        <li data-why="Standard deviations of independent variables do not add. The sum of the standard deviations is always larger than the standard deviation of the sum.">Nothing: standard deviations add for independent variables</li>
+      </ul>
+      <ol class="ladder"><li>Which quantity adds: the variance or the standard deviation?</li><li>Find the variance of the sum, then take its square root.</li></ol>
+      <div class="solution"><p>{m:Var(X+Y)=9+16=25}, so the standard deviation is 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> {m:Var(X)=6}, so {m:Var(3X)=3*6=18}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The multiplier is squared: {m:Var(3X)=3^2*6=54}</li>
+        <li data-why="The variance of X is correct. The slip is in how the multiplier is applied.">{m:Var(X)} should be 3</li>
+        <li data-why="Multiplying a variable by 3 does change its variance, by 9, because the spread is multiplied by 3 and a variance is a square.">Nothing: the variance is multiplied by the multiplier</li>
+      </ul>
+      <ol class="ladder"><li>The standard deviation of {m:3X} is three times that of {m:X}.</li><li>A variance is the square of a standard deviation.</li></ol>
+      <div class="solution"><p>{m:Var(3X)=9*6=54}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> three independent boxes each have a variance of 4, so the variance of their total is {m:Var(3X)=3^2*4=36}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>They are three separate boxes, {m:X_1+X_2+X_3}, so the variance is {m:3*4=12}</li>
+        <li data-why="The multiplier rule is correct for 3X, but it is the wrong model for three separate boxes.">The multiplier should be 2</li>
+        <li data-why="Three separate boxes are not one box counted three times. The two have different variances.">Nothing: three separate boxes are the same as {m:3X}</li>
+      </ul>
+      <ol class="ladder"><li>Are the three boxes one value counted three times, or three separate values?</li><li>For separate values, what happens to the variances?</li></ol>
+      <div class="solution"><p>{m:Var(X_1+X_2+X_3)=4+4+4=12}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:X} and {m:Y} are independent, with {m:Var(X)=3} and {m:Var(Y)=5}, so {m:Var(2X+Y)=2*3+5=11}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The multiplier of {m:X} must be squared: {m:2^2*3+5=17}</li>
+        <li data-why="The variances of X and Y are given. The slip is the multiplier, not the data.">{m:Var(Y)} should be 10</li>
+        <li data-why="A multiplier of 2 changes the variance by a factor of 4. It is not left alone.">Nothing: the multiplier of {m:X} is left alone in a variance</li>
+      </ul>
+      <ol class="ladder"><li>Which multipliers appear squared in a variance?</li><li>Apply the square to the multiplier of {m:X}.</li></ol>
+      <div class="solution"><p>{m:Var(2X+Y)=4*3+5=17}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> {m:X} is the score on one roll of a die, and {m:Y=2X}. She says {m:Var(X+Y)=Var(X)+Var(Y)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:X} and {m:Y} are not independent, because {m:Y} is made from {m:X}. {m:X+Y=3X}, so {m:Var(X+Y)=9Var(X)}</li>
+        <li data-why="The variance rule is right for independent variables. The slip is using it here.">The rule should be {m:Var(X)-Var(Y)}</li>
+        <li data-why="The rule for variances needs independent variables, and Y is a multiple of X.">Nothing: variances add for any two variables</li>
+      </ul>
+      <ol class="ladder"><li>Does knowing {m:X} tell you the value of {m:Y}?</li><li>Write {m:X+Y} as a single multiple of {m:X}.</li></ol>
+      <div class="solution"><p>{m:X+Y=3X}, which has variance {m:9Var(X)}, not {m:5Var(X)}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="47.2" data-mode="value">
+      <p class="qtext">{m:X} and {m:Y} are independent, with {m:Var(X)=2.4} and {m:Var(Y)=1.6}. Find {m:Var(3X-4Y)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Square each multiplier.</li><li>Multiply each by its variance, then add.</li></ol>
+      <ul class="wrong">
+        <li data-if="13.6">That does not square the multipliers. They are squared in a variance.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(3X-4Y)=9*2.4+16*1.6=21.6+25.6=47.2}.</p></div>
+    </div>
+    <div class="q" data-answers="0.134" data-mode="value">
+      <p class="qtext">{m:X sim N(18, 4)} and {m:Y sim N(11, 9)} are independent. Find {m:P(X+Y<25)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance of {m:X+Y}.</li><li>Use the normal cumulative distribution function with 25 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0368;0.037;0.03682">That takes the variance of {m:X} away from the variance of {m:Y}. Add the variances.</li>
+      </ul>
+      <div class="solution"><p>{m:X+Y sim N(29, 13)}, and {m:P(X+Y<25)=0.134}.</p></div>
+    </div>
+    <div class="q" data-answers="0.132" data-mode="value">
+      <p class="qtext">Five independent items each follow {m:N(60, 16)}. Find the probability that their total is more than 310, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The total is five separate items. Find its mean and variance.</li><li>Use the normal cumulative distribution function with 310 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.309;0.31;0.3085">That treats the total as {m:5X}, one item counted five times. These are five separate items.</li>
+      </ul>
+      <div class="solution"><p>The total is {m:N(300, 80)}, and {m:P(T>310)=0.132}.</p></div>
+    </div>
+    <div class="q" data-answers="2.88" data-mode="value">
+      <p class="qtext">{m:X} takes the values 0 and 2 with probabilities 0.4 and 0.6. {m:X_1}, {m:X_2} and {m:X_3} are three independent observations of {m:X}. Find the variance of their total. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance of one observation from its two values and their probabilities.</li><li>Multiply by the number of separate observations.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.64">That is the variance of {m:3X}, one observation counted three times. Multiply by 3 for three separate observations.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=1.2} and {m:E(X^2)=2.4}, so {m:Var(X)=2.4-1.44=0.96}. The total has variance {m:3*0.96=2.88}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>The random variable {m:X} has {m:P(X=1)=0.5}, {m:P(X=3)=0.3} and {m:P(X=4)=0.2}. {m:X_1} and {m:X_2} are independent observations of {m:X}.</p>
+    <div class="q" data-answers="2.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:E(X)}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply each value by its probability.</li><li>Add the products.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.67;2.667;8/3">That is the average of the three values, 1, 3 and 4. Weight each value by its probability.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X)=1*0.5+3*0.3+4*0.2=2.2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1*0.5+3*0.3+4*0.2}</li><li><b>A1</b> for 2.2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.56" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:Var(X)}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:E(X^2)} by squaring each value before you multiply by its probability.</li><li>Take away the square of the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.4;32/5">That is {m:E(X^2)}. The question asks for the variance, so take away the square of the mean.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X^2)=1*0.5+9*0.3+16*0.2=6.4}, so {m:Var(X)=6.4-2.2^2=1.56}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:E(X^2)=1*0.5+9*0.3+16*0.2}</li><li><b>M1</b> for {m:E(X^2)-(E(X))^2}</li><li><b>A1</b> for 1.56</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.12" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:Var(X_1+X_2)}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The two observations are independent, so their variances add.</li><li>Use your answer to part (b).</li></ol>
+      <ul class="wrong">
+        <li data-if="6.24">That is {m:Var(2X)}. Two separate observations add as variances, not as a multiplier squared.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(X_1+X_2)=Var(X_1)+Var(X_2)=1.56+1.56=3.12}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1.56+1.56}</li><li><b>A1</b> for 3.12</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6.24" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find {m:Var(2X)}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>This is one value counted twice, so the multiplier is squared.</li><li>Use your answer to part (b).</li></ol>
+      <ul class="wrong">
+        <li data-if="3.12">That is {m:Var(X_1+X_2)}. For {m:2X}, the multiplier 2 is squared.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(2X)=2^2*1.56=6.24}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:2^2*1.56}</li><li><b>A1</b> for 6.24</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks) [Edexcel, OCR A, MEI]</h3>
+    <p>A shelf has a width {m:X sim N(80.5, 0.36)} cm. A unit has a width {m:Y sim N(80, 0.16)} cm. The unit fits on the shelf when the shelf is wider than the unit. The widths are independent.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] [Edexcel, OCR A, MEI] Show that {m:D=X-Y} has the distribution {m:N(0.5, 0.52)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Subtract the means. Think about what to do with the variances.</li><li>State that you are using independence.</li></ol>
+      <div class="solution">
+        <p>The mean is {m:80.5-80=0.5}. The variables are independent, so the variances add: {m:0.36+0.16=0.52}. A difference of normal variables is normal, so {m:D sim N(0.5, 0.52)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the mean {m:80.5-80=0.5}</li><li><b>M1</b> for adding the variances, {m:0.36+0.16}</li><li><b>A1</b> for 0.52, with {m:D} normal, shown with no errors</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.756" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] [Edexcel, OCR A, MEI] Find the probability that the unit fits on the shelf, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The unit fits when {m:D} is above 0.</li><li>Use the normal cumulative distribution function with 0 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.868;0.87;0.8682">That takes the variance of {m:Y} away from the variance of {m:X}. Use the variance you showed in part (a).</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(D>0)=0.756}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(D>0)}</li><li><b>A1</b> for 0.756</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.827" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] [Edexcel, OCR A, MEI] Two separate shelves of this kind are put end to end. Find the probability that their total width is less than 161.8 cm, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean and variance of the total of two separate shelves.</li><li>Use the normal cumulative distribution function with 161.8 as the upper value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.748;0.75;0.7475">That treats the total as {m:2X}, one shelf counted twice. The shelves are separate, so the variance is doubled, not multiplied by 4.</li>
+      </ul>
+      <div class="solution">
+        <p>The total has mean {m:2*80.5=161} and variance {m:2*0.36=0.72}, so {m:P(X_1+X_2<161.8)=0.827}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the mean 161 and the variance 0.72</li><li><b>M1</b> for standardising or using the calculator with 161.8</li><li><b>A1</b> for 0.827</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks) [Edexcel, OCR A, MEI]</h3>
+    <p>{m:X} and {m:Y} are independent random variables, with {m:E(X)=6}, {m:Var(X)=2}, {m:E(Y)=2.5} and {m:Var(Y)=1.5}. The variance of {m:aX-2Y} is 78, and {m:a} is positive.</p>
+    <div class="q" data-answers="6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] [Edexcel, OCR A, MEI] Find the value of {m:a}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:Var(aX-2Y)} with each multiplier squared, using the given variances.</li><li>Solve for {m:a} squared, then take the positive square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.48;6.481">That takes the {m:Y} term away. The variance of a difference adds both terms.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2a^2+4*1.5=78} gives {m:2a^2=72}, so {m:a^2=36} and {m:a=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:2a^2+4*1.5}</li><li><b>M1</b> for {m:2a^2=72}</li><li><b>A1</b> for 6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8.83" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] [Edexcel, OCR A, MEI] Find the standard deviation of {m:aX-2Y}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The variance is given in the question.</li><li>Take its square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="78">That is the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution">
+        <p>The standard deviation is {m:sqrt(78)=8.83}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sqrt(78)}</li><li><b>A1</b> for 8.83</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="31" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] [Edexcel, OCR A, MEI] Find {m:E(aX-2Y)}, using your value of {m:a}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply each mean by its multiplier.</li><li>Take the second term away from the first.</li></ol>
+      <ul class="wrong">
+        <li data-if="41">That adds the {m:Y} term. The sign in front of the multiple of {m:Y} is minus.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(6X-2Y)=6*6-2*2.5=36-5=31}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:6*6-2*2.5}</li><li><b>A1</b> for 31</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A crate holds 12 bottles. The mass of one bottle is {m:X sim N(0.52, 0.0009)} kg and the mass of the empty crate is {m:Y sim N(1.4, 0.0064)} kg. {m:T} is the total mass of the crate and its 12 bottles.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:T sim N(7.64, 0.0172)}, stating your assumption. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The bottles are separate, so find the mean and variance for 12 separate values, and add the crate.</li><li>State what you are assuming about the masses.</li></ol>
+      <div class="solution">
+        <p>Assuming that the masses are independent, {m:E(T)=12*0.52+1.4=7.64} and {m:Var(T)=12*0.0009+0.0064=0.0172}. The total of normal variables is normal.</p>
+        <ul class="markscheme"><li><b>B1</b> for stating that the masses are independent</li><li><b>M1</b> for {m:12*0.0009+0.0064}, with the bottles as separate values</li><li><b>A1</b> for the mean 7.64 and the variance 0.0172</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0237" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that the crate with its bottles is heavier than 7.9 kg, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the distribution of {m:T} from part (a).</li><li>Use the normal cumulative distribution function with 7.9 as the lower value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.24;0.2404">That treats the bottles as {m:12X}, one bottle counted 12 times. They are 12 separate bottles.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(T>7.9)=0.0237}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(T>7.9)} with the distribution from part (a)</li><li><b>A1</b> for 0.0237</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Give two reasons why the model used in part (a) might not be right for a real crate. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Think about the rule for variances: what does it need?</li><li>Think about the distribution that was assumed for the masses.</li></ol>
+      <div class="solution">
+        <p>Bottles from one batch may be filled by the same machine, so their masses may not be independent. Masses are not exactly normal, so the total is only approximately normal.</p>
+        <ul class="markscheme"><li><b>B1</b> for a sensible reason why the masses may not be independent</li><li><b>B1</b> for a sensible reason why the masses may not be normal</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why means always add.</b> The average of a total is the total of the averages, because adding two columns of numbers gives the same answer however the columns are linked.</li>
+      <li><b>Why variances add for independent variables.</b> A variance measures the spread around the mean. If the two variables vary on their own, high values of one are sometimes met by low values of the other, but the spreads combine like the two sides of a right-angled triangle, with the squares adding.</li>
+      <li><b>Why a difference has the same variance as a sum.</b> {m:X-Y} is {m:X+(-1)Y}, and squaring {m:-1} gives 1. Turning a variable round does not change how widely it varies.</li>
+      <li><b>Why 3X is not three separate values.</b> {m:3X} uses one value three times, so a high value is tripled, and nothing balances it. Three separate values can partly cancel, so their total varies less.</li>
+      <li><b>Why the normal is special.</b> The sum of two independent normal variables is again normal. For other distributions, such as the total of two dice, the sum has a different shape.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Subtracting variances for a difference. The variances add.</li>
+      <li>Adding standard deviations. Add the variances and take the square root.</li>
+      <li>Writing {m:Var(3X)=3Var(X)}. The multiplier is squared.</li>
+      <li>Treating {m:3X} as three separate values, or three separate values as {m:3X}.</li>
+      <li>Leaving the square off a multiplier, so that {m:Var(2X+Y)} becomes {m:2Var(X)+Var(Y)}.</li>
+      <li>Adding the constant {m:c} to the variance. It changes the mean only.</li>
+      <li>Not saying that the variables are independent and normal.</li>
+      <li>Giving the variance to the calculator in place of the standard deviation.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Probability modules often start from the rule that means add, and then show what changes when variables are not independent, which leads to covariance. Finance and economics courses can use the mean and variance of a portfolio of investments in the same way. Engineering tolerance analysis, where parts must fit together, and the propagation of measurement error in laboratory science, commonly use these rules too.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="linear-combinations">
+      <li><label><input type="checkbox"> find the mean of a sum, a difference and a combination aX + bY + c</label></li>
+      <li><label><input type="checkbox"> find the variance of a sum or a difference of independent variables, and say why variances add for a difference</label></li>
+      <li><label><input type="checkbox"> tell 3X from X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub>, and find the variance of each</label></li>
+      <li><label><input type="checkbox"> say that a combination of independent normal variables is normal, and find its distribution</label></li>
+      <li><label><input type="checkbox"> compare two variables through X &minus; Y, and find P(X &gt; Y)</label></li>
+      <li><label><input type="checkbox"> solve a problem about a total in context, stating the assumptions</label></li>
+      <li><label><input type="checkbox"> work back from a variance to a multiplier, and from a probability to how many items</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

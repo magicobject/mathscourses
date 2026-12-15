@@ -6,6 +6,7 @@ import { ALEVEL_PAGES } from './support/alevel-pages';
 import { FURTHER_PAGES } from './support/further-pages';
 import { STATS_PAGES } from './support/stats-pages';
 import { MECH_PAGES } from './support/mech-pages';
+import { FSTATS_PAGES } from './support/fstats-pages';
 import { axeTimeoutMs } from './support/axe-timeout';
 
 // WCAG 2.1 A and AA rules (colour contrast included). Each page is checked as
@@ -58,7 +59,7 @@ test('the Introduction page links to the self-paced learning page, which shows i
   await expect(page.getByText('Photo: Nephrolithiasis, CC BY-SA 4.0, via Wikimedia Commons')).toBeVisible();
 });
 
-for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES, ...FURTHER_PAGES, ...STATS_PAGES, ...MECH_PAGES]) {
+for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES, ...FURTHER_PAGES, ...STATS_PAGES, ...MECH_PAGES, ...FSTATS_PAGES]) {
   test(`${bookPage.path} has no axe violations`, async ({ page }) => {
     test.setTimeout(axeTimeoutMs(bookPage.path)); // the glossaries and Further Pure topics need more: see axe-timeout.ts
     await page.goto(bookPage.path);
@@ -136,7 +137,7 @@ test.describe('the book in its interactive states', () => {
   });
 
   // One test per page (each gets its own time budget): a 320px phone width, as a high-zoom user would see it.
-  for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES, ...FURTHER_PAGES, ...STATS_PAGES, ...MECH_PAGES]) {
+  for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES, ...FURTHER_PAGES, ...STATS_PAGES, ...MECH_PAGES, ...FSTATS_PAGES]) {
     test(`${bookPage.path} has no axe violations at 320px wide`, async ({ page }) => {
       test.setTimeout(axeTimeoutMs(bookPage.path)); // the glossaries and Further Pure topics need more: see axe-timeout.ts
       await page.setViewportSize({ width: 320, height: 640 });

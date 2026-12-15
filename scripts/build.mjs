@@ -286,6 +286,7 @@ await import('./build-alevel.mjs');
 await import('./build-further.mjs');
 await import('./build-stats.mjs');
 await import('./build-mech.mjs');
+await import('./build-fstats.mjs');
 await import('./build-ks2.mjs');
 await import('./build-ks3.mjs');
 await import('./build-starters.mjs');

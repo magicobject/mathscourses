@@ -1,0 +1,954 @@
+<main class="book strand-fs-testing" data-calc="scientific" data-book-page="topic" data-topic="variance-f-tests">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis tests &middot; Part 3</span>
+      <h1>Tests and intervals for variances</h1>
+      <p class="lead">A machine can fill bags with the right mean mass and still be a poor machine, if some bags are far too light and others far too heavy. The spread matters as well as the mean, and it is measured by the variance. This page shows how a sample variance varies from sample to sample, which is what makes a confidence interval for a variance and a test of a claimed variance possible. It then compares two variances with a new distribution, the F-distribution, and shows how to test whether two populations have the same variance.</p>
+      <p class="where-use"><b>Where you will use this:</b> alongside the page on <a href="paired-pooled-t.html">paired and two-sample t-tests</a>, whose pooled test assumes equal variances, which the F-test checks. At university, tests on spread are used in quality control, in the analysis of variance and in regression.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Tests and intervals for variances</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> For example, a machine fills bags of sugar, and the variance of the masses is 4 square grams. A sample of 6 bags has a variance of 7.2, and {m:5*7.2/4=9} is the number that is compared with the chi-squared table. Here {m:n} is the sample size, {m:x} is a value in the sample, {m:s^2} is the sample variance, found with divisor {m:n-1}, {m:s} is its square root, and {m:S^2} is the variable of which {m:s^2} is a value. {m:sigma^2} is the population variance, {m:sigma} is the population standard deviation, and {m:sigma_0^2} is the value of it that a null hypothesis claims. {m:nu} (the Greek letter nu) is the number of degrees of freedom, and {m:X^2} is a test statistic compared with the chi-squared distribution, as in the tests for association. {m:chi^2} names that distribution. For two populations, {m:A} and {m:B} name them, with sample sizes {m:n_A} and {m:n_B}, sample variances {m:s_A^2} and {m:s_B^2} (with square roots {m:s_A} and {m:s_B}), and population variances {m:sigma_A^2} and {m:sigma_B^2}. {m:F} is a variable with the F-distribution, and a value of it is a test statistic. It has two degrees of freedom: {m:nu_1} for the numerator and {m:nu_2} for the denominator. {m:c} is a value to be found, such as the value that {m:S^2} is above with a stated probability. {m:H_0} is the null hypothesis and {m:H_1} is the alternative hypothesis.</p>
+    <p><b>What to watch for.</b> In a hypothesis, {m:sigma^2}, {m:sigma_0^2}, {m:sigma_A^2} and {m:sigma_B^2} are population variances, never sample variances. The tests here need the populations to be normal, and a test never shows that {m:H_0} is true.</p>
+    <p><b>Who needs this page.</b> This page is for Edexcel Further Statistics 2: lessons 1 to 3 are section 6.1 and lessons 4 and 5 are section 6.2. AQA, OCR A and OCR MEI do not list this page, so their students can skip it.</p>
+    <p><b>Reading the tables.</b> The table of percentage points of the chi-squared distribution is in a box you can open in lesson 1, and the table of the F-distribution is in a box in lesson 4. Each chi-squared row is a number of degrees of freedom {m:nu}, and each column is a percentage in the upper tail.</p>
+    {/page-facts}
+    <div class="key">
+      <p><b>Enough of the t-distribution and of the chi-squared distribution for this page.</b> You may not have met these yet. They are taught in full on the pages <a href="t-tests.html">The t-distribution: small samples</a> and <a href="chi-squared-contingency.html">Chi-squared tests for association</a>; this page needs only the ideas below.</p>
+      <p>A test of a small sample from a normal population states {m:H_0} and {m:H_1}, assumes that the population is normal, finds a test statistic, compares it with a critical value from a table and writes a conclusion in context (from the page on the t-distribution). The chi-squared distribution with {m:nu} degrees of freedom takes only positive values and is skewed to the right, and a table gives the value that it is above with a stated probability (from the page on tests for association). The sample variance {m:s^2} has divisor {m:n-1}, and a confidence interval is an estimate plus and minus a multiple of its standard error (from the pages on <a href="estimators.html">estimating a mean and a variance</a> and <a href="confidence-intervals.html">confidence intervals for a mean</a>).</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="5.14" data-mode="value">
+      <p class="qtext">A random sample of 8 values has {m:sum x=40} and {m:sum x^2=236}. Find the unbiased estimate {m:s^2} of the population variance. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the sum of the squared deviations from the mean, from the two totals.</li><li>Which divisor gives an unbiased estimate: the sample size, or one less?</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That divides by the sample size. The unbiased estimate divides by one less than the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>The sum of squared deviations is {m:236-frac(40^2, 8)=36}, so {m:s^2=frac(36, 7)=5.1429}, which is 5.14 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A chi-squared variable has 9 degrees of freedom. Using the table in lesson 1, which is the value that it is above with probability 0.05?</p>
+      <ul class="options">
+        <li data-why="That is the 95% column, the value it is above with probability 0.95. It is a lower point, with 5% below it.">3.325</li>
+        <li data-why="That is the 10% column. The value that it is above with probability 0.05 is in the 5% column.">14.68</li>
+        <li data-correct>16.92</li>
+      </ul>
+      <ol class="ladder"><li>Find the row for the degrees of freedom.</li><li>Which column is headed by the probability in the upper tail?</li></ol>
+      <div class="solution">
+        <p>The row 9 and the column 5% give 16.92.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="22.5" data-mode="value">
+      <p class="qtext">A random sample of 10 values has {m:s^2=2.5}. Find the sum of the squared deviations of the values from their mean. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Which quantity does {m:s^2} divide by one less than the sample size?</li><li>Undo that division.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That multiplies by the sample size. The divisor of {m:s^2} is one less than the sample size, so multiply by that.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s^2=frac("sum of squared deviations", n-1)}, so the sum is {m:9*2.5=22.5}.</p>
+      </div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="48.5" data-mode="value">
+      <p class="qtext">The lengths of needles, in millimetres, are normal. A random sample of 10 has a mean of 50.2 and {m:s=2.4}. Find the lower limit of a 95% confidence interval for the population mean. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error, and the degrees of freedom.</li><li>Which column of the t table gives a 95% interval?</li></ol>
+      <ul class="wrong">
+        <li data-if="48.7;48.71;48.712">That uses 1.96, the normal value. With a small sample and {m:s} in place of {m:sigma}, use the t-distribution.</li>
+        <li data-if="48.8;48.81;48.809">That uses the column 0.05, for one tail. A 95% interval has 2.5% in each tail.</li>
+      </ul>
+      <div class="solution">
+        <p>The standard error is {m:frac(2.4, sqrt(10))=0.75895} and {m:nu=9}, so the value from the t table is 2.262. The lower limit is {m:50.2-2.262*0.75895=48.483}, which is 48.5 to 3 significant figures.</p>
+      </div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. How a sample variance varies: chi-squared again [Edexcel]</h2>
+    <p>This lesson is for Edexcel. Other boards can skip it.</p>
+    <p><b>An example first.</b> The sugar machine of the letters paragraph fills bags with masses that are normal, with variance 4. Take a sample of 6 bags, and the sample variance is a different number each time: 3.1, then 5.8, then 2.4, and so on. The number {m:5*s^2/4} is a value of a variable with a known distribution, whatever the true variance is. That is what turns the spread of a sample into a statement about the spread of the population.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a random sample of {m:n} values from a <b>normal</b> population with variance {m:sigma^2},</p>
+      <ul class="tick">
+        <li>{md:frac((n-1)S^2, sigma^2)} has the chi-squared distribution with {m:nu=n-1} degrees of freedom. Its value for one sample is {m:frac((n-1)s^2, sigma^2)}.</li>
+        <li>The mean of a chi-squared distribution is its number of degrees of freedom. So the mean of {m:frac((n-1)S^2, sigma^2)} is {m:n-1}, and the mean of {m:S^2} is {m:sigma^2}: {m:s^2} is an unbiased estimate, as the page on estimating a variance showed.</li>
+        <li><b>The assumption.</b> The population is normal. The result is more sensitive to this than a test on a mean is, so state it every time.</li>
+        <li>It is skewed to the right, so the points with 2.5% in each tail are not the same distance from the middle. The table gives the value that it is above with each probability: the 5% column is an upper point, and the 95% column is a lower point, with 5% of the distribution below it.</li>
+        <li>Degrees of freedom are {m:n-1}, never {m:n}: the squared deviations are taken from the sample mean, which uses up one.</li>
+      </ul>
+    </div>
+    <details class="table-box"><summary>The table of percentage points of the chi-squared distribution</summary>
+    {table-chi-squared}
+    </details>
+    <div class="worked">
+      <h3>Worked example: the rivets</h3>
+      <p>The lengths of rivets, in millimetres, are normal, with variance {m:sigma^2=3.6}. A random sample of 16 rivets is taken. Find {m:P(S^2>6)}.</p>
+      <ol class="steps"><li>{m:nu=15}, and the statistic is {m:frac(15*6, 3.6)=25}.</li><li>The table has 25.00 in the 5% column for 15 degrees of freedom.</li><li>So {m:P(S^2>6)=0.05}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a lower point</h3>
+      <p>The times of 20 swings of a pendulum, in milliseconds, are normal, with variance {m:sigma^2=8}. A random sample of 21 timings is taken. Find the value {m:c} for which {m:P(S^2<c)=0.05}.</p>
+      <ol class="steps"><li>{m:nu=20}. The value with 5% below it is in the 95% column, and the table gives 10.85.</li><li>{m:frac(20c, 8)=10.85}, so {m:c=frac(10.85*8, 20)=4.34}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The lengths of sticks of chalk, in millimetres, are normal, with variance {m:sigma^2=4}. A random sample of 9 sticks is taken. Find the value {m:c} for which {m:P(S^2>c)=0.025}.</p>
+      <ol class="steps"><li>{m:nu=9-1=} <span class="blank" data-answers="8">___</span>. The value with 2.5% above it is in the 2.5% column, and the table gives 17.53.</li><li>{m:frac(8c, 4)=17.53}, so {m:c=frac(17.53*4, 8)=} <span class="blank" data-answers="8.765">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nu=8} and {m:c=8.765}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: how a sample variance varies</h2>
+    <div class="q" data-answers="18.2" data-mode="value">
+      <p class="qtext">The focal lengths of lenses, in millimetres, are normal, with variance {m:sigma^2=6}. A random sample of 13 lenses has {m:s^2=9.1}. Find the value of the statistic (n &minus; 1)s&sup2;/&sigma;&sup2;. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Which number multiplies {m:s^2}: the sample size, or one less?</li><li>Divide by the population variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="19.7;19.72;19.717;1183/60">That multiplies by the sample size. The statistic multiplies {m:s^2} by one less than the sample size.</li>
+        <li data-if="1.52;1.517;91/60">That leaves out the factor {m:n-1}. The statistic is {m:n-1} times {m:s^2}, divided by {m:sigma^2}.</li>
+      </ul>
+      <div class="solution">
+        <p>With the population normal, {m:frac(12*9.1, 6)=frac(109.2, 6)=18.2}, and it is a value of chi-squared with {m:nu=12}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random sample of 7 values is taken from a normal population. Using the table, which value does the chi-squared variable for this sample&rsquo;s variance exceed with probability 0.01?</p>
+      <ul class="options">
+        <li data-correct>16.81</li>
+        <li data-why="That is the 5% column. The value it exceeds with probability 0.01 is in the 1% column.">12.59</li>
+        <li data-why="That is the row for 7. The sample has 7 values, so the degrees of freedom are one less, and the row is 6.">18.48</li>
+      </ul>
+      <ol class="ladder"><li>Find the degrees of freedom from the sample size.</li><li>Which column is headed by the upper-tail probability?</li></ol>
+      <div class="solution">
+        <p>{m:nu=6}, and the 1% column gives 16.81.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="18.1" data-mode="value">
+      <p class="qtext">The densities of blocks of foam are normal, with variance {m:sigma^2=12}. A random sample of 26 blocks is taken. Find the value {m:c} for which {m:P(S^2>c)=0.05}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the degrees of freedom, and the column for the probability above {m:c}.</li><li>Set the statistic for {m:c} equal to the table value, and solve for {m:c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19.5;19.51;19.512">That uses the 2.5% column. The probability above {m:c} is 0.05, so use the 5% column.</li>
+        <li data-if="17.4;17.38;17.377">That divides by the sample size. The statistic has {m:n-1} in it, so divide by one less.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:nu=25}, and the 5% column gives 37.65. Then {m:frac(25c, 12)=37.65}, so {m:c=frac(37.65*12, 25)=18.072}, which is 18.1 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What must be true for the scaled sample variance, as in the Key idea, to have a chi-squared distribution?</p>
+      <ul class="options">
+        <li data-why="A large sample does not rescue it. The result for a variance needs the population to be normal, whatever the size of the sample.">The sample is large</li>
+        <li data-why="The mean need not be known: the squared deviations are taken from the sample mean, which is why there are n &minus; 1 degrees of freedom.">The population mean is known</li>
+        <li data-correct>The population is normal, and the sample is random</li>
+      </ul>
+      <ol class="ladder"><li>What does the result assume about the population?</li></ol>
+      <div class="solution">
+        <p>The result is exact for a random sample from a normal population.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. A confidence interval for a variance [Edexcel]</h2>
+    <p>This lesson is for Edexcel. Other boards can skip it.</p>
+    <p><b>An example first.</b> A pharmacist weighs 16 capsules, in milligrams, and finds {m:s^2=2.5}. This is one sample, and another would give another value. She wants a range in which the population variance is likely to lie. Because 95% of the chi-squared curve with 15 degrees of freedom lies between two table values, she can turn that into a range for {m:sigma^2}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a 95% confidence interval for {m:sigma^2}, take the two chi-squared points with 2.5% in each tail: the upper point (the 2.5% column) and the lower point (the 97.5% column).</p>
+      <ul class="tick">
+        <li>95% of the distribution of {m:frac((n-1)S^2, sigma^2)} is between the two points. Solving for {m:sigma^2} gives the lower limit {md:frac((n-1)s^2, "upper point")} and the upper limit {md:frac((n-1)s^2, "lower point")}</li>
+        <li>The larger point divides to give the smaller limit, so the lower limit uses the upper point. Both limits are found with {m:nu=n-1}.</li>
+        <li>The interval is <b>not symmetric</b> about {m:s^2}: the distribution is skewed, so the upper limit is further from {m:s^2} than the lower one.</li>
+        <li>For an interval for {m:sigma}, take the square root of each limit. A 90% interval uses the 5% and 95% columns, and a 99% interval the 0.5% and 99.5% columns.</li>
+        <li><b>The assumption.</b> The population is normal. A value outside the interval is not supported at that level.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:variance-f-tests-chi-squared}<figcaption>The chi-squared curve with 10 degrees of freedom. The two hatched tails each have probability 0.025, so 95% of the area lies between the marked values.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the capsules</h3>
+      <p>The masses of capsules, in milligrams, are normal. A random sample of 16 capsules has {m:s^2=2.5}. Find a 95% confidence interval for {m:sigma^2}.</p>
+      <ol class="steps"><li>{m:nu=15}. The 2.5% column gives 27.49 and the 97.5% column gives 6.262. Assume the population is normal.</li><li>{m:(n-1)s^2=15*2.5=37.5}.</li><li>The lower limit is {m:frac(37.5, 27.49)=1.364} and the upper limit is {m:frac(37.5, 6.262)=5.989}.</li></ol>
+      <p>The interval is 1.364 to 5.989. It is not symmetric about 2.5.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an interval for a standard deviation</h3>
+      <p>The masses of salmon fillets, in kilograms, are normal. A random sample of 11 fillets has {m:s=0.8}. Find a 90% confidence interval for {m:sigma}.</p>
+      <ol class="steps"><li>{m:nu=10}. The 5% column gives 18.31 and the 95% column gives 3.940. Assume the population is normal.</li><li>{m:(n-1)s^2=10*0.64=6.4}.</li><li>The limits for {m:sigma^2} are {m:frac(6.4, 18.31)=0.3495} and {m:frac(6.4, 3.940)=1.624}.</li><li>Take square roots: {m:sqrt(0.3495)=0.591} and {m:sqrt(1.624)=1.27}.</li></ol>
+      <p>A 90% interval for {m:sigma} is 0.591 to 1.27.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The protein content of barley, in percent, is normal. A random sample of 9 batches has {m:s^2=3}. Find a 99% confidence interval for {m:sigma^2}.</p>
+      <ol class="steps"><li>{m:nu=8}. The 0.5% column gives 21.95 and the 99.5% column gives 1.344. Assume the population is normal. {m:(n-1)s^2=8*3=} <span class="blank" data-answers="24">___</span>.</li><li>The lower limit is {m:frac(24, 21.95)=} <span class="blank" data-answers="1.093">___</span> to 4 significant figures.</li><li>The upper limit is {m:frac(24, 1.344)=} <span class="blank" data-answers="17.857">___</span> to 5 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(24, 21.95)=1.093} and {m:frac(24, 1.344)=17.857}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a confidence interval for a variance</h2>
+    <div class="q" data-answers="13.1" data-mode="value">
+      <p class="qtext">The masses of packets of salt, in grams, are normal. A random sample of 13 packets has {m:s^2=4.8}. Find the upper limit of a 95% confidence interval for {m:sigma^2}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the degrees of freedom, and the sum of the squared deviations from {m:s^2}.</li><li>Which of the two table points gives the larger limit: the larger or the smaller?</li></ol>
+      <ul class="wrong">
+        <li data-if="2.47;2.468">That is the lower limit. The upper limit divides by the smaller chi-squared point, the 97.5% column.</li>
+        <li data-if="12.5;12.46;12.458">That uses 13 degrees of freedom. The degrees of freedom are one less than the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>Assume the population is normal. {m:nu=12}, and the 97.5% column gives 4.404. The upper limit is {m:frac(12*4.8, 4.404)=13.079}, which is 13.1 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.71" data-mode="value">
+      <p class="qtext">The masses of tubes of toothpaste, in grams, are normal. A random sample of 21 tubes has {m:s=3.4}. Find the lower limit of a 90% confidence interval for {m:sigma}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Which two columns of the table give a 90% interval?</li><li>Find the limit for {m:sigma^2} first, then take its square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.6;2.601">That uses the 2.5% column, which is for a 95% interval. A 90% interval has 5% in each tail.</li>
+        <li data-if="4.62;4.616">That is the upper limit. The lower limit divides by the larger chi-squared point.</li>
+        <li data-if="7.36;7.361">That is the lower limit for {m:sigma^2}. The question asks for {m:sigma}, so take its square root.</li>
+      </ul>
+      <div class="solution">
+        <p>Assume the population is normal. {m:nu=20}, and the 5% column gives 31.41. The lower limit for {m:sigma^2} is {m:frac(20*3.4^2, 31.41)=7.3607}, so for {m:sigma} it is {m:sqrt(7.3607)=2.7131}, which is 2.71 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 95% confidence interval for {m:sigma^2} is to be found from a sample with {m:s^2=6}. Which interval could it be?</p>
+      <ul class="options">
+        <li data-why="This is symmetric about 6, which a confidence interval for a variance is not. The upper limit is further from s&sup2; than the lower one.">3 to 9</li>
+        <li data-correct>3.4 to 14.6</li>
+        <li data-why="The interval always contains s&sup2;, because the limits divide by a larger and a smaller point. This one is all above 6.">8 to 22</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:s^2} inside the interval?</li><li>Is the interval centred on {m:s^2}?</li></ol>
+      <div class="solution">
+        <p>The interval contains {m:s^2=6} and its upper limit is further from 6 than its lower limit, because the chi-squared distribution is skewed to the right.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sample of 21 values from a normal population is used to find a 95% confidence interval for {m:sigma^2}. Using the table, which two chi-squared values does it divide the sum of the squared deviations by?</p>
+      <ul class="options">
+        <li data-why="Those are the 5% and the 95% columns, which give a 90% interval. A 95% interval uses the 2.5% and 97.5% columns.">10.85 and 31.41</li>
+        <li data-why="Those are the 1% and the 99% columns, which give a 98% interval. A 95% interval uses the 2.5% and 97.5% columns.">8.260 and 37.57</li>
+        <li data-correct>9.591 and 34.17</li>
+      </ul>
+      <ol class="ladder"><li>Find the degrees of freedom.</li><li>How much probability is left over, and how is it shared between the two tails?</li></ol>
+      <div class="solution">
+        <p>{m:nu=20}, with 2.5% in each tail: the 97.5% column and the 2.5% column.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Testing a variance [Edexcel]</h2>
+    <p>This lesson is for Edexcel. Other boards can skip it.</p>
+    <p><b>An example first.</b> A maker of resistors says that the variance of their resistance is 0.5. A sample of 21 has a variance of 0.84. That is higher, but a sample variance is always a little different from the population variance. Is it high enough to doubt the claim? The same statistic as in lesson 1, worked out as if the claim were true, can be compared with the table.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to test {m:H_0}: {m:sigma^2=sigma_0^2}, work out the statistic as if {m:H_0} were true and compare it with the chi-squared table.</p>
+      <ul class="tick">
+        <li>{md:X^2=frac((n-1)s^2, sigma_0^2)} with {m:nu=n-1} degrees of freedom.</li>
+        <li><b>{m:H_1}: {m:sigma^2>sigma_0^2}.</b> Reject {m:H_0} if {m:X^2} is above the upper point: the 5% column for a test at the 5% level.</li>
+        <li><b>{m:H_1}: {m:sigma^2<sigma_0^2}.</b> Reject {m:H_0} if {m:X^2} is below the lower point: the 95% column for a test at the 5% level.</li>
+        <li><b>{m:H_1}: {m:sigma^2 != sigma_0^2}.</b> Split the level between the tails: at 5%, reject if {m:X^2} is above the 2.5% point or below the 97.5% point.</li>
+        <li><b>The assumption.</b> The population is normal. Write the conclusion in context, in the usual wording.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the resistors</h3>
+      <p>The resistances of resistors are normal. A maker claims that {m:sigma^2=0.5}. A random sample of 21 resistors has {m:s^2=0.84}. Test, at the 5% level, whether the variance is greater than the claim.</p>
+      <ol class="steps"><li>{m:H_0}: {m:sigma^2=0.5} and {m:H_1}: {m:sigma^2>0.5}. Assume the population is normal.</li><li>{m:X^2=frac(20*0.84, 0.5)=33.6}, with {m:nu=20}.</li><li>The critical value for the upper 5% is 31.41, and {m:33.6>31.41}, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the variance of the resistance is greater than 0.5.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed test</h3>
+      <p>The lengths of screws, in millimetres, are normal. A supplier says that {m:sigma^2=1.5}. A random sample of 11 screws has {m:s^2=0.42}. Test, at the 5% level, whether the variance differs from the claim.</p>
+      <ol class="steps"><li>{m:H_0}: {m:sigma^2=1.5} and {m:H_1}: {m:sigma^2 != 1.5}. Assume the population is normal.</li><li>{m:X^2=frac(10*0.42, 1.5)=2.8}, with {m:nu=10}.</li><li>The critical values for two tails at 5% are 3.247 and 20.48, and {m:2.8<3.247}, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the variance of the lengths differs from 1.5, and it is smaller.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The strengths of batches of concrete are normal. A buyer is told that {m:sigma^2=9}. A random sample of 16 batches has {m:s^2=4.2}. Test, at the 5% level, whether the variance is less than the claim.</p>
+      <ol class="steps"><li>{m:H_0}: {m:sigma^2=9} and {m:H_1}: {m:sigma^2<9}. Assume the population is normal.</li><li>{m:nu=16-1=} <span class="blank" data-answers="15">___</span>.</li><li>{m:X^2=frac((n-1)*4.2, 9)=} <span class="blank" data-answers="7">___</span>, with {m:n-1} as above.</li><li>The critical value is the lower 5% point, in the 95% column: 7.261. The statistic is below it, so reject {m:H_0}. There is evidence at the 5% level to suggest that the variance of the strengths is less than 9.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nu=15}, {m:frac(63, 9)=7}, and 7 is below 7.261.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: testing a variance</h2>
+    <div class="q" data-answers="23.7" data-mode="value">
+      <p class="qtext">The masses of bricks, in kilograms, are normal. A builder is told that {m:sigma^2=0.04}. A random sample of 14 bricks has {m:s=0.27}. Find the test statistic for {m:H_0}: {m:sigma^2=0.04}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:s^2} from {m:s}, and the degrees of freedom.</li><li>Multiply {m:s^2} by one less than the sample size, then divide by the claimed variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="25.5;25.52;25.515">That multiplies by the sample size. The statistic multiplies {m:s^2} by one less than the sample size.</li>
+        <li data-if="87.8;87.75">That uses {m:s} in place of {m:s^2}. The statistic works with variances, so square {m:s} first.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:sigma^2=0.04}, assuming the population is normal. {m:s^2=0.27^2=0.0729} and {m:nu=13}, so {m:X^2=frac(13*0.0729, 0.04)=23.693}, which is 23.7 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random sample of 12 values from a normal population is used to test a claimed variance against the alternative that the variance is smaller, at the 5% level, and the statistic is 4.9. Using the table, what is the decision?</p>
+      <ul class="options">
+        <li data-why="5.578 is in the 90% column, the lower 10% point. This test is at 5%, and its lower point is in the 95% column.">Reject {m:H_0}, because 4.9 is below 5.578</li>
+        <li data-correct>Do not reject {m:H_0}, because 4.9 is above 4.575</li>
+        <li data-why="19.68 is the upper 5% point. The alternative is that the variance is smaller, so the lower tail is the one that matters.">Reject {m:H_0}, because 4.9 is below 19.68</li>
+      </ul>
+      <ol class="ladder"><li>Is the alternative about a larger or a smaller variance, and so which tail?</li><li>Which column gives the lower 5% point, for the degrees of freedom of this sample?</li></ol>
+      <div class="solution">
+        <p>{m:nu=11}. The lower 5% point is in the 95% column: 4.575. The statistic is above it, so do not reject {m:H_0}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="25.1" data-mode="value">
+      <p class="qtext">A random sample of 21 values from a normal population is used to test {m:H_0}: {m:sigma^2=16} against {m:H_1}: {m:sigma^2>16} at the 5% level. Find the least value of {m:s^2} that leads to rejecting {m:H_0}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the degrees of freedom and the column, then the critical value of the statistic.</li><li>Set the statistic equal to it, and solve for {m:s^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27.3;27.34;27.336">That uses the 2.5% column, which is for a two-tailed test. This test is one-tailed, so use the 5% column.</li>
+        <li data-if="23.9;23.93;23.931">That divides by the sample size. The statistic has {m:n-1} in it, so divide by one less.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:sigma^2=16}, assuming the population is normal. {m:nu=20}, and the 5% column gives 31.41. Reject {m:H_0} when {m:frac(20s^2, 16)>31.41}, so {m:s^2>frac(31.41*16, 20)=25.128}. The least value is 25.1 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A buyer wants to show that a machine has become less consistent, so that the variance of its output has increased from its old value {m:sigma_0^2}. Which are the hypotheses?</p>
+      <ul class="options">
+        <li data-why="This is the claim that the variance has decreased. Less consistent means a larger variance.">{m:H_0}: {m:sigma^2=sigma_0^2} and {m:H_1}: {m:sigma^2<sigma_0^2}</li>
+        <li data-why="Hypotheses are about the population, not the sample. A sample variance is known, so there is nothing to test.">{m:H_0}: {m:s^2=sigma_0^2} and {m:H_1}: {m:s^2>sigma_0^2}</li>
+        <li data-correct>{m:H_0}: {m:sigma^2=sigma_0^2} and {m:H_1}: {m:sigma^2>sigma_0^2}</li>
+      </ul>
+      <ol class="ladder"><li>Is a less consistent machine one with a larger variance or a smaller one?</li></ol>
+      <div class="solution">
+        <p>A larger variance means less consistent output, so {m:H_1}: {m:sigma^2>sigma_0^2}, in terms of the population variance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Comparing two variances: the F-distribution [Edexcel]</h2>
+    <p>This lesson is for Edexcel. Other boards can skip it.</p>
+    <p><b>An example first.</b> Two machines fill bags. A sample of 9 bags from machine A has a variance of 12, and a sample of 7 bags from machine B has a variance of 4. Their ratio is {m:frac(12, 4)=3}. If the two machines had the same variance, the ratio would be near 1 but would still vary from sample to sample. To judge whether 3 is too far from 1, we need the distribution of a ratio of two sample variances: the F-distribution.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for independent random samples from normal populations {m:A} and {m:B}, with sizes {m:n_A} and {m:n_B},</p>
+      <ul class="tick">
+        <li>{md:frac(s_A^2/sigma_A^2, s_B^2/sigma_B^2)} has the F-distribution with {m:nu_1=n_A-1} and {m:nu_2=n_B-1} degrees of freedom. If {m:sigma_A^2=sigma_B^2}, the ratio is {m:frac(s_A^2, s_B^2)}.</li>
+        <li>{m:F} has the {term:f-distribution|F-distribution}. It takes only positive values and is skewed to the right. The table gives upper points: the value that {m:F} is above with probability 0.05, 0.025 or 0.01.</li>
+        <li><b>The order of the degrees of freedom matters.</b> The first, {m:nu_1}, goes with the numerator, and the second, {m:nu_2}, with the denominator. In the table the columns are {m:nu_1} and the rows are {m:nu_2}.</li>
+        <li>A lower point is not in the table. The lower 5% point of {m:F} with {m:nu_1} and {m:nu_2} degrees of freedom is {m:frac(1, "swapped point")}, where the swapped point is the upper 5% point with the degrees of freedom swapped: swap the degrees of freedom, and take the reciprocal.</li>
+        <li><b>The assumption.</b> Both populations are normal, and the samples are random and independent.</li>
+      </ul>
+    </div>
+    <details class="table-box"><summary>The table of upper percentage points of the F-distribution</summary>
+    {table-f}
+    </details>
+    <figure class="figure-lg">{fig:variance-f-tests-f-curve}<figcaption>An F curve with 6 and 10 degrees of freedom. It takes only positive values, and its long tail is on the right. The hatched tail has probability 0.05.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: an upper point</h3>
+      <p>{m:F} has 5 and 10 degrees of freedom. Find the value that {m:F} is above with probability 0.05, and the value it is above with probability 0.01.</p>
+      <ol class="steps"><li>The column is {m:nu_1=5} and the row is {m:nu_2=10}.</li><li>The 5% table gives 3.326, and the 1% table gives 5.636.</li></ol>
+      <p>So {m:P(F>3.326)=0.05} and {m:P(F>5.636)=0.01}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a lower point</h3>
+      <p>{m:F} has 4 and 12 degrees of freedom. Find the value that {m:F} is below with probability 0.05.</p>
+      <ol class="steps"><li>A lower point is not in the table. Swap the degrees of freedom: the upper 5% point of {m:F} with 12 and 4 degrees of freedom is 5.912.</li><li>The lower 5% point is {m:frac(1, 5.912)=0.1691}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:F} has 3 and 8 degrees of freedom. Find the value that {m:F} is below with probability 0.025.</p>
+      <ol class="steps"><li>Swap the degrees of freedom: the upper 2.5% point of {m:F} with {m:nu_1=} <span class="blank" data-answers="8">___</span> and {m:nu_2=} <span class="blank" data-answers="3">___</span> degrees of freedom is 14.540.</li><li>The lower 2.5% point is {m:frac(1, 14.540)=} <span class="blank" data-answers="0.0688">___</span> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 14.540)=0.06878}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the F-distribution</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:F} has 6 and 12 degrees of freedom. Using the table, which is the value that {m:F} is above with probability 0.05?</p>
+      <ul class="options">
+        <li data-why="That is the value for 12 and 6 degrees of freedom. The first number is the column and the second the row.">4.000</li>
+        <li data-why="That is the 2.5% table. The value that F is above with probability 0.05 is in the 5% table.">3.728</li>
+        <li data-correct>2.996</li>
+      </ul>
+      <ol class="ladder"><li>Which of the two degrees of freedom is the column, and which the row?</li><li>Which table has the upper-tail probability that the question gives?</li></ol>
+      <div class="solution">
+        <p>The column {m:nu_1=6} and the row {m:nu_2=12}, in the 5% table, give 2.996.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:F} has 8 and 5 degrees of freedom. Using the table, which is the value that {m:F} is below with probability 0.05?</p>
+      <ul class="options">
+        <li data-why="That is the upper 5% point of F with 8 and 5 degrees of freedom. The question asks for a lower point.">4.818</li>
+        <li data-correct>0.271</li>
+        <li data-why="That is 1 divided by the upper point with the same degrees of freedom. Swap them first: the upper point of F with 5 and 8.">0.208</li>
+      </ul>
+      <ol class="ladder"><li>Swap the degrees of freedom, then read the upper point.</li><li>Take the reciprocal.</li></ol>
+      <div class="solution">
+        <p>The upper 5% point of {m:F} with 5 and 8 degrees of freedom is 3.687, and {m:frac(1, 3.687)=0.2712}, which is 0.271 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.246" data-mode="value">
+      <p class="qtext">The upper 5% point of {m:F} with 10 and 6 degrees of freedom is 4.06. Find the lower 5% point of {m:F} with 6 and 10 degrees of freedom. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>How is a lower point related to an upper point with the degrees of freedom swapped?</li><li>Take the reciprocal of the given point.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.06">That is the upper point given. A lower point is its reciprocal.</li>
+        <li data-if="-3.06">That subtracts from 1. The lower point is 1 divided by the upper point, not 1 minus it.</li>
+      </ul>
+      <div class="solution">
+        <p>The lower point is {m:frac(1, 4.06)=0.24631}, which is 0.246 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Independent random samples of 7 and 10 values are taken from two normal populations with equal variances. The variance of the first sample is divided by the variance of the second. What are the degrees of freedom of the ratio?</p>
+      <ul class="options">
+        <li data-why="That puts the degrees of freedom the wrong way round. The first sample is in the numerator, so its degrees of freedom come first.">9 and 6</li>
+        <li data-why="That uses the sample sizes. Each sample has one fewer degree of freedom than its size.">7 and 10</li>
+        <li data-correct>6 and 9</li>
+      </ul>
+      <ol class="ladder"><li>Which sample is in the numerator?</li><li>How many degrees of freedom does each sample variance have?</li></ol>
+      <div class="solution">
+        <p>The numerator has {m:nu_1=7-1=6} and the denominator {m:nu_2=10-1=9}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The F-test [Edexcel]</h2>
+    <p>This lesson is for Edexcel. Other boards can skip it.</p>
+    <p><b>An example first.</b> A coach times marathon runners from two clubs, and wants to know whether one club&rsquo;s runners are more varied than the other&rsquo;s. Club A gives a sample of 13 with {m:s_A^2=15.6}, and club B a sample of 8 with {m:s_B^2=3.2}. Under the claim that the two populations have the same variance, the ratio of the variances has an F-distribution, and the table shows whether this ratio is too large to be chance.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to test {m:H_0}: {m:sigma_A^2=sigma_B^2}, put the <b>larger</b> sample variance in the numerator.</p>
+      <ul class="tick">
+        <li>The {term:variance-ratio|variance ratio} is {md:F=frac("larger sample variance", "smaller sample variance")} with {m:nu_1} for the sample with the larger variance and {m:nu_2} for the other. The ratio is at least 1, so only the upper tail is needed.</li>
+        <li><b>One-tailed.</b> {m:H_1}: {m:sigma_A^2>sigma_B^2} with the sample from {m:A} in the numerator. A test at the 5% level uses the 5% table. If {m:s_A^2} is the smaller, there is no evidence for {m:H_1}.</li>
+        <li><b>Two-tailed.</b> {m:H_1}: {m:sigma_A^2 != sigma_B^2}. Putting the larger variance in the numerator uses up one tail, so a test at the 5% level uses the 2.5% table: half the level in the tail that is used.</li>
+        <li><b>The assumptions.</b> Both populations are normal, and the samples are random and independent. State them.</li>
+        <li>A result that is not significant is not a proof of equal variances. It is the reason that the <a href="paired-pooled-t.html">pooled t-test</a> may be used, when the other assumptions hold.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the marathon clubs</h3>
+      <p>Independent random samples from two clubs&rsquo; runners have {m:n_A=13}, {m:s_A^2=15.6} and {m:n_B=8}, {m:s_B^2=3.2}. The times are normal. Test, at the 5% level, whether the variances differ.</p>
+      <ol class="steps"><li>{m:H_0}: {m:sigma_A^2=sigma_B^2} and {m:H_1}: {m:sigma_A^2 != sigma_B^2}. Assume both populations are normal, and the samples are random and independent. The larger variance is {m:s_A^2}, so it goes in the numerator.</li><li>{m:F=frac(15.6, 3.2)=4.875}, with {m:nu_1=12} and {m:nu_2=7}.</li><li>The critical value for two tails at 5% is the 2.5% point: 4.666. {m:4.875>4.666}, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the variances of the times differ.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a one-tailed test</h3>
+      <p>The diameters of pistons, in millimetres, are normal. A random sample of 9 from a new process has {m:s_A^2=2.1}, and an independent random sample of 11 from the old process has {m:s_B^2=6.3}. Test, at the 5% level, whether the new process has the smaller variance.</p>
+      <ol class="steps"><li>{m:H_0}: {m:sigma_A^2=sigma_B^2} and {m:H_1}: {m:sigma_B^2>sigma_A^2}. Assume both populations are normal, and the samples are random and independent. The old process has the larger variance, so it goes in the numerator.</li><li>{m:F=frac(6.3, 2.1)=3}, with {m:nu_1=10} and {m:nu_2=8}.</li><li>The critical value for one tail at 5% is 3.347, and {m:3<3.347}, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the new process has the smaller variance.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The volumes of liquid in vials, in millilitres, are normal. A random sample of 9 vials from the first filler has {m:s_A^2=34.5}, and an independent random sample of 6 from the second has {m:s_B^2=2.3}. Test, at the 1% level, whether the first filler has the greater variance.</p>
+      <ol class="steps"><li>{m:H_0}: {m:sigma_A^2=sigma_B^2} and {m:H_1}: {m:sigma_A^2>sigma_B^2}. Assume both populations are normal, and the samples are random and independent. {m:nu_1=9-1=} <span class="blank" data-answers="8">___</span> and {m:nu_2=6-1=} <span class="blank" data-answers="5">___</span>.</li><li>{m:F=frac(34.5, 2.3)=} <span class="blank" data-answers="15">___</span>.</li><li>The critical value for one tail at 1% is 10.289, and the statistic is above it, so reject {m:H_0}. There is evidence at the 1% level to suggest that the first filler has the greater variance.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nu_1=8}, {m:nu_2=5} and {m:frac(34.5, 2.3)=15}; 15 is above 10.289.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the F-test</h2>
+    <div class="q" data-answers="3.41" data-mode="value">
+      <p class="qtext">Independent random samples are taken from two normal populations. The first sample has {m:s_A=2.4} and the second has {m:s_B=1.3}. Find the value of {m:F} for the null hypothesis that the two population variances are equal. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Which sample variance is larger, and so which goes in the numerator?</li><li>The ratio is of variances: square each standard deviation first.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.85;1.846">That is the ratio of the standard deviations. {m:F} is a ratio of variances, so square them.</li>
+        <li data-if="0.293;0.29;0.2934">That has the smaller variance in the numerator. Put the larger variance in the numerator, so that {m:F} is at least 1.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:sigma_A^2=sigma_B^2}, assuming both populations are normal. The larger variance is {m:s_A^2}, so {m:F=frac(2.4^2, 1.3^2)=frac(5.76, 1.69)=3.4083}, which is 3.41 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The larger sample variance, from 7 values, is divided by the smaller, from 11 values, and gives {m:F=3.9}. This is a two-tailed test that the two population variances are equal, at the 5% level. Using the table, what is the decision?</p>
+      <ul class="options">
+        <li data-why="3.217 is in the 5% table, for a one-tailed test. A two-tailed test at 5% uses the 2.5% table.">Reject {m:H_0}, because 3.9 is above 3.217</li>
+        <li data-correct>Do not reject {m:H_0}, because 3.9 is below 4.072</li>
+        <li data-why="5.386 is in the 1% table, which is for a two-tailed test at 2%. This test is at 5%.">Do not reject {m:H_0}, because 3.9 is below 5.386</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:nu_1} and {m:nu_2}, with the larger variance in the numerator.</li><li>Which table gives the critical value for a two-tailed test at 5%?</li></ol>
+      <div class="solution">
+        <p>{m:nu_1=6} and {m:nu_2=10}. The 2.5% table gives 4.072, and the statistic is below it, so do not reject {m:H_0}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which table of the F-distribution gives the critical value of a two-tailed F-test at the 10% level, with the larger variance in the numerator?</p>
+      <ul class="options">
+        <li data-why="That is the table for a one-tailed test at 10%, or a two-tailed test at 20%.">The 10% table</li>
+        <li data-why="That is the table for a one-tailed test at 1%, or a two-tailed test at 2%.">The 1% table</li>
+        <li data-correct>The 5% table</li>
+      </ul>
+      <ol class="ladder"><li>How is the level of a two-tailed test shared between the two tails?</li></ol>
+      <div class="solution">
+        <p>The level 10% is split into 5% in each tail, and only the upper tail is used, so the 5% table.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An F-test of equal variances at the 5% level does not reject {m:H_0}. A student wants to use a pooled t-test on the same samples. What can be said?</p>
+      <ul class="options">
+        <li data-why="A test never shows that the null hypothesis is true. A small sample can hide a real difference in the variances.">The variances are certainly equal, so pooling is certain to be right</li>
+        <li data-correct>There is not enough evidence that the variances differ, so pooling is reasonable if the other assumptions hold</li>
+        <li data-why="Not rejecting is not a reason to avoid pooling. It is the reason that pooling may be used.">Pooling must not be used</li>
+      </ul>
+      <ol class="ladder"><li>What does a test that finds no evidence against {m:H_0} say about the variances?</li></ol>
+      <div class="solution">
+        <p>The test found no evidence against equal variances, so pooling is reasonable. It does not show that they are equal.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The sample from {m:A} has 9 values and {m:s_A^2=4.2}, and the sample from {m:B} has 14 values and {m:s_B^2=9.1}. For a test that the two population variances are equal, with the larger variance in the numerator, which is {m:F}?</p>
+      <ul class="options">
+        <li data-why="That puts the variance of sample A in the numerator. The larger variance is the variance of sample B, which goes in the numerator.">{m:F=frac(4.2, 9.1)}, with 8 and 13 degrees of freedom</li>
+        <li data-why="The ratio is right, but the degrees of freedom are the wrong way round. The first goes with the numerator, from sample B.">{m:F=frac(9.1, 4.2)}, with 8 and 13 degrees of freedom</li>
+        <li data-correct>{m:F=frac(9.1, 4.2)}, with 13 and 8 degrees of freedom</li>
+      </ul>
+      <ol class="ladder"><li>Which sample has the larger variance?</li><li>Which sample&rsquo;s degrees of freedom go first?</li></ol>
+      <div class="solution">
+        <p>The larger variance is {m:s_B^2}, from 14 values, so the numerator has {m:nu_1=13} and the denominator {m:nu_2=8}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Flip it: from an interval for the variance back to s&sup2;</h2>
+    <p>So far you have started with the sample and found an interval for {m:sigma^2}. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:s^2} and the sample size, the limits of an interval for the variance.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the limits of an interval, and the sample size, the sample variance {m:s^2}.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> undo the division. A limit is {m:(n-1)s^2} divided by a table value, so {m:s^2} is the limit times that table value, divided by {m:n-1}.</p>
+      <ul class="tick">
+        <li>The lower limit used the upper point, so {m:s^2=frac("lower limit"*"upper point", n-1)}. The upper limit used the lower point, so {m:s^2=frac("upper limit"*"lower point", n-1)}.</li>
+        <li>Either limit gives the same {m:s^2}. Check one against the other.</li>
+        <li>From an interval for {m:sigma}, square both limits to get an interval for {m:sigma^2}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the lower limit</h3>
+      <p>A 95% interval for {m:sigma^2} from 21 values is 1.99 to 7.09. Find {m:s^2}.</p>
+      <ol class="steps"><li>{m:nu=20}. The lower limit used the 2.5% column: 34.17.</li><li>{m:20s^2=1.99*34.17=67.998}, so {m:s^2=3.4}, to 3 significant figures.</li><li>Check with the upper limit: {m:7.09*9.591=68} and {m:frac(68, 20)=3.4}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the upper limit</h3>
+      <p>A 95% interval for {m:sigma^2} from 9 values has upper limit 11.74. Find {m:s^2}.</p>
+      <ol class="steps"><li>{m:nu=8}. The upper limit used the 97.5% column: 2.180.</li><li>{m:8s^2=11.74*2.180=25.593}, so {m:s^2=3.2}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A 95% interval for {m:sigma^2} from 13 values has lower limit 2.5. Find {m:s^2}.</p>
+      <ol class="steps"><li>{m:nu=13-1=} <span class="blank" data-answers="12">___</span>. The lower limit used the 2.5% column: 23.34.</li><li>{m:12s^2=2.5*23.34=} <span class="blank" data-answers="58.35">___</span>.</li><li>So {m:s^2=} <span class="blank" data-answers="4.8625">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2.5*23.34=58.35} and {m:frac(58.35, 12)=4.8625}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2.83" data-mode="value">
+      <p class="qtext">The weights of mussels, in grams, are normal. A 95% confidence interval for {m:sigma^2} from 16 mussels has lower limit 1.544. Find {m:s^2}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Which table value did the lower limit divide by?</li><li>Multiply the limit by it, then divide by the degrees of freedom.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.645;0.64;0.6446">That multiplies by the 97.5% value, which belongs to the upper limit. The lower limit used the 2.5% value.</li>
+        <li data-if="2.65;2.652785">That divides by the sample size. The statistic has {m:n-1} in it, so divide by one less.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:nu=15}, and the lower limit used the 2.5% column: 27.49. So {m:15s^2=1.544*27.49=42.445} and {m:s^2=2.8296}, which is 2.83 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="5.87" data-mode="value">
+      <p class="qtext">The masses of oysters, in grams, are normal. A 95% confidence interval for {m:sigma^2} from 11 oysters has upper limit 18.08. Find {m:s^2}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Which table value did the upper limit divide by?</li><li>Multiply the limit by it, then divide by the degrees of freedom.</li></ol>
+      <ul class="wrong">
+        <li data-if="37;37.03;37.02784">That multiplies by the 2.5% value, which belongs to the lower limit. The upper limit used the 97.5% value.</li>
+        <li data-if="5.34;5.337">That divides by the sample size. The statistic has {m:n-1} in it, so divide by one less.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:nu=10}, and the upper limit used the 97.5% column: 3.247. So {m:10s^2=18.08*3.247=58.706} and {m:s^2=5.8706}, which is 5.87 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="8.41" data-mode="value">
+      <p class="qtext">A 95% confidence interval for {m:sigma} is 1.4 to 2.9. Find the upper limit of the 95% confidence interval for {m:sigma^2}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Which limit of the interval for {m:sigma} belongs to the upper limit of {m:sigma^2}?</li><li>A limit for {m:sigma^2} is the square of the limit for {m:sigma}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.8">That doubles the limit. The limit for {m:sigma^2} is its square.</li>
+        <li data-if="2.9">That is the upper limit for {m:sigma}. Square it to get the limit for {m:sigma^2}.</li>
+      </ul>
+      <div class="solution">
+        <p>Squaring is increasing for positive values, so the upper limit for {m:sigma^2} is {m:2.9^2=8.41}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 95% confidence interval for {m:sigma^2} from a random sample of 19 values has limits 3.1 and 11.8. Which could be the sample variance {m:s^2}?</p>
+      <ul class="options">
+        <li data-why="The sample variance always lies inside its own interval. 2.5 is below the lower limit.">2.5</li>
+        <li data-why="The sample variance lies inside the interval, but it is below the midpoint, because the upper limit is the further away. 7.5 is the midpoint, which is too high.">7.5</li>
+        <li data-correct>5.4</li>
+      </ul>
+      <ol class="ladder"><li>Does {m:s^2} lie inside its interval?</li><li>Is the interval centred on {m:s^2}?</li></ol>
+      <div class="solution">
+        <p>The upper limit is further from {m:s^2} than the lower limit is, so {m:s^2} is below the midpoint of the interval, and inside it: only 5.4 fits. With 18 degrees of freedom the limits for {m:s^2=5.4} are {m:frac(18*5.4, 31.526)=3.08} and {m:frac(18*5.4, 8.231)=11.81}, which are 3.1 and 11.8 to 1 decimal place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> my sample of 16 has {m:s^2=10}, so I wrote the 95% confidence interval for {m:sigma^2} as 10 plus and minus a number, from 5 to 15. What went wrong?</p>
+      <ul class="options">
+        <li data-why="Her interval would still be symmetric. The shape of the interval is the problem, not its width.">She should have used a wider interval</li>
+        <li data-correct>The interval is not symmetric: its limits are {m:150} divided by two different chi-squared values</li>
+        <li data-why="Hypotheses do not come into an interval. The slip is in the shape of the interval.">She should have stated the hypotheses</li>
+      </ul>
+      <ol class="ladder"><li>What are the two numbers that {m:(n-1)s^2} is divided by?</li></ol>
+      <div class="solution">
+        <p>The limits are {m:frac(15*10, 27.49)=5.457} and {m:frac(15*10, 6.262)=23.95}, and the interval is not symmetric about 10.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> my sample has 18 values and I want a 95% interval for {m:sigma^2}, so I read the chi-squared table in the row for 18. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The columns for a 95% interval are right: 2.5% and 97.5%. The row is the problem.">He should have used the 5% and 95% columns</li>
+        <li data-why="The degrees of freedom are never the sample size. One is lost in finding the sample mean.">He should have used the row for 19</li>
+        <li data-correct>The degrees of freedom are {m:n-1=17}, so he should have used the row for 17</li>
+      </ul>
+      <ol class="ladder"><li>How many degrees of freedom does {m:s^2} have?</li></ol>
+      <div class="solution">
+        <p>The sample variance has {m:nu=18-1=17} degrees of freedom.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> for my interval, I divided the sum of the squared deviations by the 97.5% value to get the lower limit, and by the 2.5% value to get the upper limit, and my lower limit came out above my upper limit. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She divided the wrong way round: the lower limit divides by the larger (2.5%) value</li>
+        <li data-why="Her limits are about the variance, and the interval does not need the square root unless it is for sigma. The slip is the order of the two points.">She should have taken square roots</li>
+        <li data-why="A different level would change the values she divides by, but not which one goes with which limit.">She should have used a 90% interval</li>
+      </ul>
+      <ol class="ladder"><li>Which of the two points is larger, and which limit should it give?</li></ol>
+      <div class="solution">
+        <p>Dividing by a larger number gives a smaller result, so the larger point gives the lower limit.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> my samples have {m:s_A^2=3} and {m:s_B^2=12}, so I found {m:F=frac(3, 12)=0.25} and looked for it in the upper tail of the table. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The two variances are in the right order for his labels, but his statistic is below 1, and the table has only upper points.">He should have used {m:frac(3, 12)} with 2.5% in the lower tail</li>
+        <li data-correct>The larger variance goes in the numerator, so {m:F=frac(12, 3)=4}</li>
+        <li data-why="Taking square roots does not help: a ratio of standard deviations is not an F value.">He should have used the standard deviations</li>
+      </ul>
+      <ol class="ladder"><li>Which variance is larger, and what is the smallest value that the ratio can take then?</li></ol>
+      <div class="solution">
+        <p>The larger variance goes in the numerator, so that {m:F} is at least 1 and only the upper tail is needed.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> the larger variance is from a sample of 9, and the smaller from a sample of 13, so I used {m:F} with 12 and 8 degrees of freedom. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The sample sizes are not the degrees of freedom. Each has one fewer, and the order is still the problem.">She should have used 9 and 13</li>
+        <li data-correct>The numerator&rsquo;s degrees of freedom come first, so it is 8 and 12</li>
+        <li data-why="Her degrees of freedom are one fewer than the sizes, which is right. The slip is the order.">She should have used 13 and 9</li>
+      </ul>
+      <ol class="ladder"><li>Which sample is in the numerator, and what are its degrees of freedom?</li></ol>
+      <div class="solution">
+        <p>The numerator has {m:nu_1=9-1=8} and the denominator {m:nu_2=13-1=12}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="2.39" data-mode="value">
+      <p class="qtext">The masses of sachets of sugar, in grams, are normal. A random sample of 11 sachets has {m:s^2=4.9}. Find the lower limit of a 95% confidence interval for {m:sigma^2}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the degrees of freedom, and the two table columns for a 95% interval.</li><li>The lower limit divides by the larger of the two table values.</li></ol>
+      <ul class="wrong">
+        <li data-if="15.1;15.09;15.091">That is the upper limit. The lower limit divides by the larger chi-squared point.</li>
+        <li data-if="2.46;2.459">That uses 11 degrees of freedom. The degrees of freedom are one less than the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>Assume the population is normal. {m:nu=10}, and the 2.5% column gives 20.48. The lower limit is {m:frac(10*4.9, 20.48)=2.3926}, which is 2.39 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="3.08" data-mode="value">
+      <p class="qtext">The diameters of valves are normal. A random sample of 7 valves from line A has {m:sum x=84} and {m:sum x^2=1056}. An independent random sample of 11 valves from line B has {m:s^2=2.6}. Find the value of {m:F} for the null hypothesis that the two population variances are equal, with the larger variance in the numerator. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:s^2} for the first sample from its totals.</li><li>Which sample variance is larger? Put it in the numerator.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.325;0.33">That has the smaller variance in the numerator. Put the larger variance in the numerator.</li>
+        <li data-if="18.5;18.46;18.462">That uses the sum of squared deviations in place of {m:s^2}. Divide it by one less than the sample size first.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:sigma_A^2=sigma_B^2}. The sum of squared deviations is {m:1056-frac(84^2, 7)=48}, so the first sample has {m:s^2=frac(48, 6)=8}. Assuming both populations are normal, {m:F=frac(8, 2.6)=3.0769}, which is 3.08 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="11.2" data-mode="value">
+      <p class="qtext">The masses of pellets, in grams, are normal. A random sample of 9 pellets has {m:sum x=63} and {m:sum x^2=469}. Find the test statistic {m:X^2} for {m:H_0}: {m:sigma^2=2.5}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the sum of the squared deviations from the two totals.</li><li>Divide it by the claimed variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="12.6">That multiplies {m:s^2} by the sample size. The statistic multiplies by one less than the sample size.</li>
+        <li data-if="1.4">That leaves out the factor {m:n-1}, so it is {m:s^2} divided by {m:sigma_0^2}. The statistic is {m:(n-1)s^2} divided by {m:sigma_0^2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:sigma^2=2.5}. The sum of squared deviations is {m:469-frac(63^2, 9)=28}, so {m:s^2=frac(28, 8)=3.5}. Assuming the population is normal, {m:X^2=frac(28, 2.5)=11.2}, with {m:nu=8}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An F-test at the 1% level, of equal population variances against the alternative that the variance of {m:A} is the greater, uses a sample of 7 from {m:A} and a sample of 5 from {m:B}, with the sample from {m:A} in the numerator. Using the table, what is the critical value?</p>
+      <ul class="options">
+        <li data-why="That is the 5% table. The test is at the 1% level.">6.163</li>
+        <li data-why="That swaps the degrees of freedom. The numerator&rsquo;s come first: 6 for the column and 4 for the row.">9.148</li>
+        <li data-correct>15.207</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:nu_1} and {m:nu_2}, with {m:A} in the numerator.</li><li>Which table has the upper-tail probability that the question gives?</li></ol>
+      <div class="solution">
+        <p>{m:nu_1=6} and {m:nu_2=4}, and the 1% table gives 15.207.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which test fits: a claim that the variance of a machine&rsquo;s output is 2.5, tested with one sample from a normal population?</p>
+      <ul class="options">
+        <li data-why="The F-test compares two variances from two independent samples. There is one sample here.">An F-test</li>
+        <li data-correct>A chi-squared test of {m:H_0}: {m:sigma^2=sigma_0^2}</li>
+        <li data-why="A t-test is for a claim about a mean. This claim is about a variance.">A one-sample t-test</li>
+      </ul>
+      <ol class="ladder"><li>Is the claim about a mean or a variance, and how many samples are there?</li></ol>
+      <div class="solution">
+        <p>One sample and a claim about a variance: the statistic {m:frac((n-1)s^2, sigma_0^2)} and the chi-squared table.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>The lifetimes of lamp filaments, in hours, are normal. A random sample of 21 filaments has {m:sum x=336} and {m:sum x^2=5516}.</p>
+    <div class="q" data-answers="7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the unbiased estimate {m:s^2} of the population variance. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the sum of the squared deviations from the two totals.</li><li>Divide by one less than the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.67;6.667;20/3">That divides by the sample size. The unbiased estimate divides by one less.</li>
+      </ul>
+      <div class="solution">
+        <p>The sum of squared deviations is {m:5516-frac(336^2, 21)=140}, so {m:s^2=frac(140, 20)=7}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:5516-frac(336^2, 21)=140}</li><li><b>A1</b> for 7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12.9" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the upper limit of a 90% confidence interval for {m:sigma^2}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the degrees of freedom and the two table columns for a 90% interval.</li><li>Which table value gives the upper limit?</li></ol>
+      <ul class="wrong">
+        <li data-if="4.46;4.457">That is the lower limit. The upper limit divides by the smaller chi-squared point, the 95% column.</li>
+        <li data-if="12.7;12.68;12.683">That uses 21 degrees of freedom. The degrees of freedom are one less than the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>Assume the population is normal. {m:nu=20}, and the 95% column gives 10.85. The upper limit is {m:frac(140, 10.85)=12.903}, which is 12.9 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for 10.85 from {m:nu=20}</li><li><b>M1</b> for {m:frac(140, 10.85)}</li><li><b>A1</b> for 12.9</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The maker claims that the variance of the lifetimes is 15. Say whether the 90% interval supports the claim, and state the assumption you make. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is the claimed value inside the interval?</li><li>What does the interval assume about the lifetimes?</li></ol>
+      <div class="solution">
+        <p>The lower limit is {m:frac(140, 31.41)=4.457}, so the interval is 4.46 to 12.9. The value 15 is above the upper limit, so the interval does not support the claim: there is evidence at the 10% level that the variance is below 15. This assumes that the lifetimes are normal.</p>
+        <ul class="markscheme"><li><b>M1</b> for noting that 15 is outside the interval, so the claim is not supported</li><li><b>B1</b> for assuming that the lifetimes are normal</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>The masses, in kilograms, of haddock landed by two boats are normal. A random sample of 11 fish from boat A has {m:s_A^2=9.6}. An independent random sample of 7 fish from boat B has {m:s_B^2=1.7}.</p>
+    <div class="q" data-answers="5.65" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the value of {m:F} for the null hypothesis that the two population variances are equal, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Which sample variance is larger? Put it in the numerator.</li><li>Divide it by the other.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.177;0.18;0.1771">That has the smaller variance in the numerator. Put the larger variance in the numerator.</li>
+        <li data-if="2.38;2.376">That is the ratio of the standard deviations. {m:F} is a ratio of variances.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:sigma_A^2=sigma_B^2}, assuming both populations are normal. The larger variance is {m:s_A^2}, so {m:F=frac(9.6, 1.7)=5.6471}, which is 5.65 to 3 significant figures, with {m:nu_1=10} and {m:nu_2=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(9.6, 1.7)} with the larger variance in the numerator</li><li><b>A1</b> for 5.65</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether the variances of the masses differ. State your hypotheses and the assumptions you make. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses about the population variances, and say whether the test is one-tailed or two-tailed.</li><li>Find the degrees of freedom and the critical value, compare, and write the conclusion in context.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:sigma_A^2=sigma_B^2} and {m:H_1}: {m:sigma_A^2 != sigma_B^2}. Assume both populations are normal and the samples are independent. {m:nu_1=10} and {m:nu_2=6}, and the critical value for two tails at 5% is the 2.5% point, 5.461. The statistic from part (a) is above it, so reject {m:H_0}. There is evidence at the 5% level to suggest that the variances of the masses differ.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:sigma_A^2=sigma_B^2} and {m:H_1}: {m:sigma_A^2 != sigma_B^2}, with both populations normal</li><li><b>M1</b> for comparing the statistic with 5.461</li><li><b>A1</b> for reject {m:H_0} and a conclusion in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Why is the 2.5% table used for this test?</p>
+      <ul class="options">
+        <li data-why="The test is at the 5% level, so the table is not chosen by the level alone. The alternative is two-tailed, and that splits the level.">Because the level of the test is 2.5%</li>
+        <li data-correct>Because the alternative is two-tailed, and the larger variance in the numerator uses only the upper tail</li>
+        <li data-why="The sample sizes do not decide the table. The tail and the level do.">Because the samples are small</li>
+      </ul>
+      <ol class="ladder"><li>How is the level of a two-tailed test shared between the tails?</li></ol>
+      <div class="solution">
+        <p>The 5% level is split into 2.5% in each tail, and with the larger variance in the numerator only the upper tail is needed.</p>
+        <ul class="markscheme"><li><b>B1</b> for a two-tailed test, so 2.5% in the upper tail</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] A pooled estimate of one common variance is wanted for the two boats. Say what the result of part (b) means for that. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What does pooling assume about the two variances?</li><li>Is that assumption supported by part (b)?</li></ol>
+      <div class="solution">
+        <p>Pooling assumes equal population variances. Part (b) found evidence that they differ, so pooling is not reasonable for these samples.</p>
+        <ul class="markscheme"><li><b>B1</b> for pooling assuming equal variances</li><li><b>B1</b> for the test giving evidence that they differ, so pooling is not reasonable</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>The volumes of liquid delivered by syringes, in millilitres, are normal. The makers claim that the variance is 0.6. A random sample of 16 syringes has {m:sum x=64} and {m:sum x^2=272.5}.</p>
+    <div class="q" data-answers="1.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the unbiased estimate of the population variance. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the sum of the squared deviations from the two totals.</li><li>Divide by one less than the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.03;1.03125">That divides by the sample size. The unbiased estimate divides by one less.</li>
+      </ul>
+      <div class="solution">
+        <p>The sum of squared deviations is {m:272.5-frac(64^2, 16)=16.5}, so {m:s^2=frac(16.5, 15)=1.1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:272.5-frac(64^2, 16)=16.5}</li><li><b>A1</b> for 1.1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="27.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the test statistic for {m:H_0}: {m:sigma^2=0.6}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:s^2} from part (a) and one less than the sample size.</li><li>Divide by the claimed variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="29.3;29.33;29.333">That multiplies by the sample size. The statistic multiplies {m:s^2} by one less than the sample size.</li>
+        <li data-if="1.83;1.833">That leaves out the factor {m:n-1}, so it is {m:s^2} divided by {m:sigma_0^2}. The statistic is {m:(n-1)s^2} divided by {m:sigma_0^2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:sigma^2=0.6}, assuming the population is normal. {m:X^2=frac(15*1.1, 0.6)=27.5}, which is 27.5 to 3 significant figures, with {m:nu=15}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(15*1.1, 0.6)}</li><li><b>A1</b> for 27.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Test, at the 5% level, whether the variance is greater than the makers claim. State your hypotheses and the assumption you make. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses about the population variance, and say which tail the critical value is in.</li><li>Find the critical value, compare, and write the conclusion in context.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:sigma^2=0.6} and {m:H_1}: {m:sigma^2>0.6}. Assume the population is normal. {m:nu=15}, and the critical value for the upper 5% is 25.00. The statistic from part (b) is above it, so reject {m:H_0}. There is evidence at the 5% level to suggest that the variance of the volumes is greater than 0.6.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:sigma^2=0.6} and {m:H_1}: {m:sigma^2>0.6}, with a normal population</li><li><b>M1</b> for comparing the statistic with 25.00</li><li><b>A1</b> for reject {m:H_0} and a conclusion in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>The masses of leeks, in grams, are normal. A random sample of 13 leeks has {m:s=12.5}.</p>
+    <div class="q" data-answers="8.96" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the lower limit of a 95% confidence interval for {m:sigma}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the degrees of freedom, and the table column that gives the lower limit.</li><li>Find the limit for {m:sigma^2}, then take its square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.44;9.442">That uses the 5% column, which is for a 90% interval. A 95% interval has 2.5% in each tail.</li>
+        <li data-if="20.6;20.63;20.634">That is the upper limit. The lower limit divides by the larger chi-squared point.</li>
+        <li data-if="9.06;9.061">That uses 13 degrees of freedom. The degrees of freedom are one less than the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>Assume the population is normal. {m:nu=12}, and the 2.5% column gives 23.34. The lower limit for {m:sigma^2} is {m:frac(12*12.5^2, 23.34)=80.334}, so for {m:sigma} it is {m:sqrt(80.334)=8.9629}, which is 8.96 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for 23.34 from {m:nu=12}</li><li><b>M1</b> for {m:sqrt(frac(12*12.5^2, 23.34))}</li><li><b>A1</b> for 8.96</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Which assumption does the interval need?</p>
+      <ul class="options">
+        <li data-correct>The masses of leeks are normal</li>
+        <li data-why="The interval is for a variance, and the mean is not needed. The sample mean is used up in the degrees of freedom.">The population mean is known</li>
+        <li data-why="A large sample does not remove the need for normality. The distribution of the sample variance depends on it.">The sample is large</li>
+      </ul>
+      <ol class="ladder"><li>What does the chi-squared result for a variance assume?</li></ol>
+      <div class="solution">
+        <p>The result for {m:frac((n-1)S^2, sigma^2)} is exact only for a random sample from a normal population.</p>
+        <ul class="markscheme"><li><b>B1</b> for the population being normal</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] A grower says that the standard deviation of the masses is 10 grams. The upper limit of the 95% interval for {m:sigma} is 20.6. What does the interval say about the claim? Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is the claimed value between the two limits?</li><li>What does that mean for a two-tailed test at the matching level?</li></ol>
+      <div class="solution">
+        <p>The claim 10 is between the lower limit 8.96 and the upper limit 20.6, so it is inside the interval. There is not enough evidence at the 5% level to suggest that the standard deviation differs from 10 grams.</p>
+        <ul class="markscheme"><li><b>M1</b> for 10 being between the two limits</li><li><b>A1</b> for not enough evidence at the 5% level that {m:sigma} differs from 10</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why chi-squared.</b> The sum of the squared deviations from the mean, divided by {m:sigma^2}, is a sum of squares of normal variables with one constraint, which is what a chi-squared variable with {m:n-1} degrees of freedom is. Hence {m:frac((n-1)S^2, sigma^2)}.</li>
+      <li><b>Why the interval is not symmetric.</b> The chi-squared curve is skewed, so the 2.5% point in the upper tail is further from the middle than the 2.5% point in the lower tail. Dividing {m:(n-1)s^2} by each gives two limits that are not equally far from {m:s^2}.</li>
+      <li><b>Why the ratio of two variances.</b> Each sample gives an independent chi-squared variable divided by its degrees of freedom. A ratio of two of these is what the F-distribution is, and if the population variances are equal, they cancel.</li>
+      <li><b>Why the lower point is a reciprocal.</b> If {m:F} has {m:nu_1} and {m:nu_2} degrees of freedom, then {m:frac(1, F)} has {m:nu_2} and {m:nu_1}. A small value of {m:F} is a large value of {m:frac(1, F)}, which is why one table of upper points is enough.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Making a confidence interval for a variance symmetric about {m:s^2}.</li>
+      <li>Using {m:n} in place of {m:n-1} degrees of freedom.</li>
+      <li>Dividing by the two chi-squared points the wrong way round, so that the lower limit is above the upper one.</li>
+      <li>Putting the smaller variance in the numerator of {m:F}.</li>
+      <li>Giving the degrees of freedom of {m:F} in the wrong order.</li>
+      <li>Using the 5% table for a two-tailed F-test at the 5% level, instead of the 2.5% table.</li>
+      <li>Forgetting to state that the populations are normal.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Tests on spread are often used in quality control and process capability in engineering. The F-distribution is commonly met in the analysis of variance and in regression F-tests, in statistics, econometrics and psychology. Comparing volatility, the spread of returns, is a typical use in finance. Courses differ in what they cover, so check the module you are interested in.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="variance-f-tests">
+      <li><label><input type="checkbox"> say how {m:frac((n-1)S^2, sigma^2)} is distributed, and what it assumes</label></li>
+      <li><label><input type="checkbox"> find a confidence interval for a variance or a standard deviation, and say why it is not symmetric</label></li>
+      <li><label><input type="checkbox"> test a claimed variance, one-tailed or two-tailed, with the chi-squared table</label></li>
+      <li><label><input type="checkbox"> read the F table, and find a lower point as a reciprocal with the degrees of freedom swapped</label></li>
+      <li><label><input type="checkbox"> carry out an F-test of two variances, with the larger variance in the numerator, and work back from an interval to {m:s^2}</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

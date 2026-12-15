@@ -21,7 +21,7 @@ test.describe('the Mechanics book is linked in, is indexable, and its answer key
   test('only the Courses page, the home page and the A-level Pure home page link to it, and the sitemap lists its home page and glossary', async ({ page }) => {
     const toBook = 'a[href*="a-level-mechanics"]';
     const linkingPaths = ['/index.html', '/courses/', '/courses/a-level/'];
-    const otherHubs = ['/courses/gcse/', '/courses/a-level-statistics/', '/courses/further-pure/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
+    const otherHubs = ['/courses/gcse/', '/courses/a-level-statistics/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
     for (const path of [...ALL_PAGES.map((p) => p.path), ...linkingPaths, ...otherHubs]) {
       await page.goto(path);
       const mustLink = linkingPaths.includes(path);
@@ -78,7 +78,7 @@ test.describe('the Mechanics book sends nothing anywhere', () => {
   test('progress would be kept under its own key (mc-mech-v1), never another book\'s', async ({ page }) => {
     await page.goto(MECH_BOOK_PATH);
     const keys = await page.evaluate(() => Object.keys(window.localStorage));
-    expect(keys.filter((k) => /^mc-(gcse|a-level|further|stats|ks2|ks3)/.test(k))).toEqual([]);
+    expect(keys.filter((k) => /^mc-(gcse|a-level|further|stats|fstats|ks2|ks3)/.test(k))).toEqual([]);
     expect(readFileSync(join(PUBLIC, 'js', 'book.mjs'), 'utf8')).toContain('`mc-${BOOK_ID}-v1`');
   });
 

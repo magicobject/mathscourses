@@ -1,0 +1,988 @@
+<main class="book strand-fs-testing" data-calc="scientific" data-book-page="topic" data-topic="large-sample-tests">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis tests &middot; Part 2</span>
+      <h1>Testing a mean with a large sample</h1>
+      <p class="lead">A company says that its songs last 210 seconds on average. You time 100 of them at random and find a mean of 218. Is that evidence against the claim, or the ordinary wobble of a sample mean? In A-level Statistics you answered this when the population was normal and its standard deviation was known. This page drops both conditions. For a large random sample, the central limit theorem lets you treat the sample mean as normal, and the estimate s stands in for the unknown standard deviation. It then builds the test statistic, decides with a p-value or a critical value, says which assumptions were needed, and shows that a test and a confidence interval give the same decision.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the page on comparing two means, which tests a difference between two means with the same kind of statistic. At university, tests like this are often the everyday tool for judging a change in a large data set.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Testing a mean with a large sample</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> A population has mean {m:mu} and standard deviation {m:sigma}. {m:n} is the size of a random sample, {m:bar(X)} is the sample mean as a random variable and {m:bar(x)} is its value for one sample. {m:s} is the estimate of {m:sigma} from a sample, found with divisor {m:n-1}. {m:Z} is a standard normal variable, with {m:Z sim N(0, 1)}, and {m:z} is a value of it. The test statistic is the value {m:z} worked out from the sample. {m:H_0} is the null hypothesis, which claims a value of {m:mu}, and {m:H_1} is the alternative hypothesis.</p>
+    <p><b>What to watch for.</b> In a hypothesis, {m:mu} is the population mean, never the sample mean. A test never shows that {m:H_0} is true.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A population is normal with a known standard deviation of 6. A random sample of 36 values has a mean of 52.5, and the null hypothesis is {m:mu=50}. Find the test statistic {m:z}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard error is the standard deviation divided by the square root of the sample size.</li><li>Divide the gap between the sample mean and the claimed mean by the standard error.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.417;0.42;0.4167;5/12">That divides by the standard deviation of one value, 6. Divide by the standard error, which is smaller.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=50}. The standard error is {m:frac(6, sqrt(36))=1}, so {m:z=frac(52.5-50, 1)=2.5}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed test at the 5% level has {m:H_1}: {m:mu>50}. Using {m:Z sim N(0, 1)}, which is the critical value, so that {m:H_0} is rejected if {m:z} is above it?</p>
+      <ul class="options">
+        <li data-why="That has 10% above it. A test at the 5% level needs a value with 5% above it, which is further from 0.">1.282</li>
+        <li data-correct>1.645</li>
+        <li data-why="That has 2.5% above it, which is the value for a two-tailed test at 5%. A one-tailed test puts all 5% in one tail.">1.960</li>
+      </ul>
+      <ol class="ladder"><li>The whole 5% is in the upper tail.</li><li>Use the inverse normal function, or the table of normal percentage points.</li></ol>
+      <div class="solution">
+        <p>The value with 0.05 above it is 1.645, to 3 decimal places.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A random sample of 13 values has a sum of squared deviations from the mean of 108. Find the estimate {m:s} of the standard deviation. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Divide the sum of squared deviations by one less than the sample size.</li><li>Then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.88;2.882">That divides by 13, the sample size. The estimate {m:s} uses divisor {m:n-1}.</li>
+        <li data-if="9">That is {m:s^2}, the estimate of the variance. Take the square root for {m:s}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s^2=frac(108, 12)=9}, so {m:s=sqrt(9)=3}.</p>
+      </div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A population has a variance of 56. Find the variance of the mean of a random sample of 8 values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The variance of a sample mean is the population variance divided by the sample size.</li><li>Divide once, by the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="448">That multiplies by 8. The variance of a sample mean is divided by the sample size.</li>
+        <li data-if="0.875;0.88;7/8">That divides by 8 squared. The variance of the mean is divided by the sample size once.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(bar(X))=frac(56, 8)=7}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0359" data-mode="value">
+      <p class="qtext">For a standard normal variable {m:Z}, find {m:P(Z > 1.8)}. Give your answer to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Use the normal distribution function of your calculator.</li><li>Which side of 1.8 does the question ask about?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9641">That is the probability that {m:Z} is below 1.8. The question asks for the probability above.</li>
+        <li data-if="0.0719">That doubles the tail, as a two-tailed p-value does. This question asks for one tail only.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(Z > 1.8)=1-0.9641=0.0359}, to 4 decimal places.</p>
+      </div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. What changes when you do not know the population</h2>
+    <p><b>An example first.</b> A music service says that its songs last 210 seconds on average. A tester picks 100 songs at random and finds that their mean playing time is 218 seconds. In A-level Statistics you tested a claim like this when the population was normal and its standard deviation {m:sigma} was known. Here neither is known. Nobody has the standard deviation of every song, and a few very long songs make the playing times skewed, so there is no reason to think they are normal. Two things have to change, and each has a fix.</p>
+    <div class="key">
+      <p><b>Key idea:</b> with a large random sample, a test of a mean makes two changes to the test you know.</p>
+      <ul class="tick">
+        <li><b>The standard deviation is estimated.</b> Replace {m:sigma} by {m:s}, found with divisor {m:n-1}, as on the page about <a href="estimators.html">estimators</a>. The standard error {m:frac(sigma, sqrt(n))} becomes the estimated standard error {m:frac(s, sqrt(n))}. For a large sample, {m:s} is close to {m:sigma}, so little is lost.</li>
+        <li><b>The population need not be normal.</b> The <a href="central-limit-theorem.html">central limit theorem</a> says that the mean of a large random sample is close to normal, whatever the shape of the population. So {m:bar(X)} is treated as approximately {m:N(mu, frac(sigma^2, n))}, even though single values are not normal.</li>
+        <li><b>What counts as large.</b> There is no single boundary. A sample of 30 or more is a common guide, and a more skewed population needs more.</li>
+        <li><b>The result is approximate.</b> Say so. The p-value and the decision are close to the exact ones, not equal to them.</li>
+        <li>A small sample from a population of unknown shape does not meet these conditions, and this page does not apply to it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the estimated standard error</h3>
+      <p>The playing times of a random sample of 100 songs have a mean of 218 seconds and {m:s=45}. Find the estimated standard error of the sample mean.</p>
+      <ol class="steps"><li>The standard error is estimated by {m:frac(s, sqrt(n))=frac(45, sqrt(100))=frac(45, 10)=4.5}.</li><li>So the sample mean of 218 would vary by about 4.5 seconds from sample to sample.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which method?</h3>
+      <p>For each situation, say whether the large-sample test of this page can be used. (a) A random sample of 150 values, from a population of unknown shape, with {m:sigma} unknown. (b) A random sample of 20 values, from a population known to be normal, with {m:sigma} known. (c) A random sample of 10 values, from a population of unknown shape, with {m:sigma} unknown.</p>
+      <ol class="steps"><li>(a) Yes. The sample is large, so {m:bar(X)} is approximately normal by the central limit theorem, and {m:s} stands in for {m:sigma}.</li><li>(b) It is not needed. {m:bar(X)} is exactly normal and {m:sigma} is known, so the test from A-level Statistics works exactly.</li><li>(c) No. The sample is small, so {m:bar(X)} need not be close to normal, and {m:s} from 10 values can be far from {m:sigma}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The masses of a random sample of 144 grapes have {m:s=21}, in grams. Find the estimated standard error of the sample mean.</p>
+      <ol class="steps"><li>The square root of the sample size is {m:sqrt(144)=} <span class="blank" data-answers="12">___</span>.</li><li>The estimated standard error is {m:frac(21, 12)=} <span class="blank" data-answers="1.75">___</span> grams.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sqrt(144)=12} and {m:frac(21, 12)=1.75}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: what changes when you do not know the population</h2>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">The masses of a random sample of 225 pots of yoghurt have {m:s=9}, in grams. Find the estimated standard error of the sample mean. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The estimated standard error uses {m:s} and the sample size.</li><li>Which function of the sample size: the size itself, or its square root?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.04">That divides by 225. The standard error divides by the square root of the sample size.</li>
+        <li data-if="9">That is {m:s}, the spread of single pots. The mean of 225 pots varies less.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(9, sqrt(225))=frac(9, 15)=0.6}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.05" data-mode="value">
+      <p class="qtext">A random sample of 144 values has an estimated variance {m:s^2=0.36}. Find the estimated standard error of the sample mean. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Take the square root of the estimated variance to find {m:s}.</li><li>Then divide by the square root of the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.03">That divides the variance 0.36 by {m:sqrt(n)}. The standard error uses {m:s}, the square root of the variance.</li>
+        <li data-if="0.6">That is {m:s}. The standard error divides {m:s} by the square root of the sample size.</li>
+        <li data-if="0.0025">That divides the variance by 144. Use {m:s}, and divide by the square root of 144.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s=sqrt(0.36)=0.6}, so the standard error is {m:frac(0.6, sqrt(144))=frac(0.6, 12)=0.05}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these samples can be tested with the large-sample test of this page?</p>
+      <ul class="options">
+        <li data-why="The sample is small, so the sample mean need not be close to normal. The conditions are not met.">A random sample of 9 values from a population of unknown shape</li>
+        <li data-why="A small sample with &sigma; unknown cannot use s as if it were &sigma;. A different method is needed.">A random sample of 8 values from a normal population, with {m:sigma} unknown</li>
+        <li data-correct>A random sample of 200 values from a population of unknown shape, with {m:sigma} unknown</li>
+      </ul>
+      <ol class="ladder"><li>The page needs a large random sample.</li><li>Which sample is large?</li></ol>
+      <div class="solution">
+        <p>A large sample makes {m:bar(X)} approximately normal, and {m:s} close to {m:sigma}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A large random sample comes from a population of unknown shape. Why can the sample mean be treated as approximately normal?</p>
+      <ul class="options">
+        <li data-correct>Because the central limit theorem applies to the mean of a large random sample</li>
+        <li data-why="A large sample does not make the population normal. The theorem is about the sample mean only.">Because the population must be normal when the sample is large</li>
+        <li data-why="s is only an estimate of &sigma;, and it varies from sample to sample. It does not decide the shape of the sample mean.">Because {m:s} is always equal to {m:sigma}</li>
+      </ul>
+      <ol class="ladder"><li>Which theorem is about the distribution of a sample mean?</li><li>Is it about single values, or the mean?</li></ol>
+      <div class="solution">
+        <p>The central limit theorem makes the mean of a large random sample approximately normal.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the estimated standard error of the sample mean?</p>
+      <ul class="options">
+        <li data-why="This divides by the sample size. The standard error divides by the square root of the sample size.">{m:s/n}</li>
+        <li data-correct>{m:s/sqrt(n)}</li>
+        <li data-why="This uses the estimated variance in place of s. The standard error uses s itself.">{m:s^2/sqrt(n)}</li>
+      </ul>
+      <ol class="ladder"><li>The standard error is the standard deviation of the sample mean.</li><li>Which estimate stands in for the standard deviation?</li></ol>
+      <div class="solution">
+        <p>The standard error of a sample mean is {m:frac(sigma, sqrt(n))}, and with {m:sigma} unknown it is estimated by {m:frac(s, sqrt(n))}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The test statistic</h2>
+    <p><b>An example first.</b> A games company says that the mean reaction time of its players is 0.25 seconds. A researcher times 80 random players and finds a mean of 0.262 seconds and {m:s=0.052}. The sample mean is above the claim, but a sample mean is never exactly the population mean. What matters is how far above, measured against how much a sample mean usually varies. The <b>test statistic</b> measures that gap in standard errors.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:test-statistic|test statistic} of a {term:large-sample-test|large-sample test} of {m:H_0}: {m:mu} equal to a claimed value is</p>
+      <ul class="tick">
+        <li>{md:z=frac(bar(x)-mu, s/sqrt(n))}</li>
+        <li>The numerator is the gap between the sample mean and the claimed mean. The denominator is the estimated {term:standard-error|standard error}. So {m:z} counts how many standard errors the sample mean is from the claim.</li>
+        <li>If {m:H_0} is true and the sample is large, {m:z} is approximately a value of {m:Z sim N(0, 1)}. That is what makes the decision possible, in lesson 3.</li>
+        <li>The sign matters. {m:z} is positive when the sample mean is above the claim and negative when it is below.</li>
+        <li>With totals instead of {m:s}: {m:s^2=frac(1, n-1) (sum x^2 - frac((sum x)^2, n))}, then {m:s} is its square root.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the reaction times</h3>
+      <p>The reaction times of a random sample of 80 players have a mean of 0.262 seconds and {m:s=0.052}. The company claims that the mean is 0.25 seconds. Find the test statistic, to 3 significant figures.</p>
+      <ol class="steps"><li>Let {m:mu} be the mean reaction time. {m:H_0}: {m:mu=0.25} and {m:H_1}: {m:mu != 0.25}, because the claim could be wrong in either direction.</li><li>The estimated standard error is {m:frac(0.052, sqrt(80))=0.005814}.</li><li>The test statistic is {m:z=frac(0.262-0.25, 0.005814)=2.064}, which is 2.06 to 3 significant figures.</li><li>Lesson 3 shows how to decide what this value means.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from totals</h3>
+      <p>A software firm says that an update downloads in 25 minutes on average, and users think it takes longer. The times, in minutes, of a random sample of 50 downloads have {m:sum x=1290} and {m:sum x^2=33723}. Find the test statistic, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=25} and {m:H_1}: {m:mu>25}. The sample mean is {m:frac(1290, 50)=25.8}.</li><li>The sum of squared deviations is {m:33723-frac(1290^2, 50)=33723-33282=441}, so {m:s^2=frac(441, 49)=9} and {m:s=3}.</li><li>The estimated standard error is {m:frac(3, sqrt(50))=0.4243}.</li><li>The test statistic is {m:z=frac(25.8-25, 0.4243)=1.886}, which is 1.89 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A rope maker says that the breaking load of its rope is 12 kilonewtons on average, and a buyer thinks it is less. A random sample of 64 ropes has a mean of 11.6 and {m:s=1.6}. Find the test statistic.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=12} and {m:H_1}: {m:mu<12}. The estimated standard error is {m:frac(1.6, sqrt(64))=frac(1.6, 8)=} <span class="blank" data-answers="0.2">___</span>.</li><li>The gap is {m:11.6-12=} <span class="blank" data-answers="-0.4">___</span>.</li><li>The test statistic is {m:z=frac(-0.4, 0.2)=} <span class="blank" data-answers="-2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1.6, 8)=0.2}, the gap is {m:11.6-12=-0.4} and {m:z=frac(-0.4, 0.2)=-2}. The negative sign shows the sample mean is below the claim.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the test statistic</h2>
+    <div class="q" data-answers="-2.33" data-mode="value">
+      <p class="qtext">A pizza chain says that the mean diameter of its large pizzas is 30 cm. A random sample of 100 pizzas has a mean of 29.72 cm and {m:s=1.2}. Find the test statistic for the claim. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error from {m:s} and the sample size.</li><li>Divide the gap by it, keeping the sign of the gap.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.233;-0.23;-0.2333">That divides by {m:s}, the spread of single pizzas. Divide by the estimated standard error {m:frac(s, sqrt(n))}.</li>
+        <li data-if="2.33">That has the wrong sign. The sample mean is below the claim, so the test statistic is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=30}. The estimated standard error is {m:frac(1.2, sqrt(100))=0.12}, so {m:z=frac(29.72-30, 0.12)=-2.333}, which is -2.33 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.04" data-mode="value">
+      <p class="qtext">A coffee machine should pour 250 ml into a mug. The volumes, in ml, of a random sample of 40 mugs have {m:sum x=10100} and {m:sum x^2=2552590}. Find the test statistic for the claim that the mean is 250. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the sample mean and the sum of squared deviations from the totals.</li><li>Divide the sum of squared deviations by one less than the sample size, then continue.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.323;0.32;0.3227">That divides by {m:s}, the spread of single mugs. Divide by the estimated standard error.</li>
+        <li data-if="2.07;2.067">That finds {m:s^2} with divisor {m:n}. The estimate {m:s} uses divisor {m:n-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=250}. The sample mean is {m:frac(10100, 40)=252.5} and the sum of squared deviations is {m:2552590-frac(10100^2, 40)=2340}, so {m:s^2=frac(2340, 39)=60} and {m:s=7.746}. The estimated standard error is {m:frac(7.746, sqrt(40))=1.2247}, so {m:z=frac(252.5-250, 1.2247)=2.041}, which is 2.04 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the test statistic for a large random sample, for the null hypothesis {m:mu} equal to a claimed value?</p>
+      <ul class="options">
+        <li data-why="This divides by s, the spread of single values. A sample mean has the smaller spread s/&radic;n.">{m:frac(bar(x)-mu, s)}</li>
+        <li data-why="This divides s by the sample size. The standard error divides by the square root of the sample size.">{m:frac(bar(x)-mu, s/n)}</li>
+        <li data-correct>{m:frac(bar(x)-mu, s/sqrt(n))}</li>
+      </ul>
+      <ol class="ladder"><li>The statistic measures a gap in standard errors.</li><li>What is the estimated standard error?</li></ol>
+      <div class="solution">
+        <p>The gap {m:bar(x)-mu} is divided by the estimated standard error {m:frac(s, sqrt(n))}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="-2.8" data-mode="value">
+      <p class="qtext">A paint maker says that its tins hold 2.5 litres on average, and a customer thinks they hold less. A random sample of 64 tins has a mean of 2.43 and {m:s=0.2}. Find the test statistic. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The estimated standard error uses {m:s} and the square root of the sample size.</li><li>Is the sample mean above or below the claim, and what does that make the sign of the statistic?</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.35">That divides by {m:s}, the spread of single tins. Divide by the estimated standard error.</li>
+        <li data-if="2.8">That has the wrong sign. The sample mean is below the claim, so the test statistic is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=2.5} and {m:H_1}: {m:mu<2.5}. The estimated standard error is {m:frac(0.2, sqrt(64))=0.025}, so {m:z=frac(2.43-2.5, 0.025)=-2.8}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a large random sample, if {m:H_0} is true, how is the test statistic {m:z} distributed?</p>
+      <ul class="options">
+        <li data-why="The test uses s, an estimate, and the central limit theorem, which is an approximation. So the distribution is close to N(0, 1), not exactly it.">Exactly {m:N(0, 1)}</li>
+        <li data-correct>Approximately {m:N(0, 1)}</li>
+        <li data-why="That is the distribution of a single value of a normal population. The test statistic has been standardised, so its mean is 0 and its variance is 1.">Approximately {m:N(mu, sigma^2)}</li>
+      </ul>
+      <ol class="ladder"><li>Which result makes {m:bar(X)} nearly normal?</li><li>The statistic has been standardised.</li></ol>
+      <div class="solution">
+        <p>The central limit theorem makes {m:bar(X)} approximately normal, and standardising gives approximately {m:N(0, 1)}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. p-values and critical values</h2>
+    <p><b>An example first.</b> An online shop says that its pages load in 2.4 seconds on average. A tester loads 100 pages at random and finds a mean of 2.60 seconds and {m:s=0.9}. The test statistic says how many standard errors the sample mean is from the claim. To turn that into a decision you ask how likely a gap that big would be if the claim were true. There are two ways to ask, and they always agree.</p>
+    <figure class="figure-lg">{fig:large-sample-tests-critical-region}<figcaption>The standard normal curve. A two-tailed test at the 5% level puts 2.5% in each tail, and the hatched tails are the critical region. A test statistic that falls in a hatched tail leads to rejecting {m:H_0}.</figcaption></figure>
+    <details class="table-box"><summary>The table of normal percentage points</summary>
+    {table-normal-points}
+    </details>
+    <div class="key">
+      <p><b>Key idea:</b> compare the test statistic {m:z} with what {m:H_0} predicts, in either of two ways.</p>
+      <ul class="tick">
+        <li><b>The {term:p-value|p-value}.</b> It is the probability, if {m:H_0} is true, of a test statistic at least as extreme as the one found. If {m:H_1} says the mean is larger than the claim, it is {m:P(Z>z)}. If {m:H_1} says smaller, it is {m:P(Z<z)}. For a two-tailed test, double the tail probability. Reject {m:H_0} if the p-value is at most the significance level.</li>
+        <li><b>The {term:critical-value|critical value}.</b> Reject {m:H_0} if {m:z} is in the {term:critical-region|critical region}, beyond the critical value. At the 5% level it is 1.645 for one tail and 1.96 for two tails. At the 1% level it is 2.326 for one tail and 2.576 for two tails, from the table.</li>
+        <li><b>Direction.</b> If {m:H_1} says the mean is smaller than the claim, the critical region is at the lower end, so the critical value is negative: reject if {m:z} is below it.</li>
+        <li><b>Write the conclusion in context</b>, in the wording you know: &ldquo;There is evidence at the 5% level to suggest that &hellip;&rdquo;, or &ldquo;There is not enough evidence at the 5% level to suggest that &hellip;&rdquo;. Do not write that {m:H_0} is accepted.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed test with a p-value</h3>
+      <p>An online shop says that its pages load in 2.4 seconds on average. The load times of a random sample of 100 pages have a mean of 2.60 and {m:s=0.9}. Test, at the 5% level, whether the mean load time is different from 2.4 seconds.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=2.4} and {m:H_1}: {m:mu != 2.4}. The estimated standard error is {m:frac(0.9, sqrt(100))=0.09}.</li><li>The test statistic is {m:z=frac(2.60-2.4, 0.09)=2.222}.</li><li>The p-value is two tails: {m:2 P(Z>2.222)=2*0.01313=0.0263}, which is below 0.05, so reject {m:H_0}.</li><li>Check with the critical value: {m:2.222>1.96}, so {m:z} is in the critical region. Both ways agree.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the mean load time is different from 2.4 seconds. The result is approximate, because the sample is large and not known to be normal.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a one-tailed test with a critical value</h3>
+      <p>A glow stick maker says that its glow sticks shine for 8.0 hours on average, and a customer thinks they shine for less. The shining times of a random sample of 81 glow sticks have a mean of 7.75 hours and {m:s=0.9}. Test, at the 5% level, whether the mean shining time is less than 8.0 hours.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=8.0} and {m:H_1}: {m:mu<8.0}. The estimated standard error is {m:frac(0.9, sqrt(81))=frac(0.9, 9)=0.1}.</li><li>The test statistic is {m:z=frac(7.75-8.0, 0.1)=-2.5}.</li><li>The critical value for one tail at 5% is {m:-1.645}, because {m:H_1} is at the lower end. {m:-2.5<-1.645}, so reject {m:H_0}.</li><li>As a check, the p-value is {m:P(Z<-2.5)=0.0062}, which is below 0.05.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the mean shining time is less than 8.0 hours.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A string maker says that the breaking load of its string is 50 newtons on average, and a buyer thinks it is more. A random sample of 100 pieces has a mean of 51.8 and {m:s=7.5}. Test, at the 5% level, whether the mean is more than 50.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=50} and {m:H_1}: {m:mu>50}. The estimated standard error is {m:frac(7.5, sqrt(100))=frac(7.5, 10)=} <span class="blank" data-answers="0.75">___</span>.</li><li>The test statistic is {m:z=frac(51.8-50, 0.75)=} <span class="blank" data-answers="2.4">___</span>.</li><li>The critical value for one tail at 5% is 1.645, and 2.4 is above it, so reject {m:H_0}. There is evidence at the 5% level to suggest that the mean breaking load is more than 50 newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(7.5, 10)=0.75} and {m:frac(1.8, 0.75)=2.4}, which is above 1.645, so {m:H_0} is rejected.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: p-values and critical values</h2>
+    <div class="q" data-answers="0.0209" data-mode="value">
+      <p class="qtext">A two-tailed test gives a test statistic of 2.31. Find the p-value. Give your answer to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the probability above the test statistic with your calculator.</li><li>A two-tailed test counts both tails.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0104">That is one tail only. A two-tailed test doubles the tail probability.</li>
+        <li data-if="0.9791">That is the probability of a result less extreme than this one. The p-value is the probability of one at least as extreme.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0} is rejected for a large test statistic in either tail, so both tails count. The tail above 2.31 is {m:P(Z>2.31)=0.01044}. Both tails count, so the p-value is {m:2*0.01044=0.0209}, to 4 decimal places.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0108" data-mode="value">
+      <p class="qtext">A crisp maker says that its bags hold 40 g on average, and a customer thinks they hold less. A random sample of 150 bags has a mean of 39.55 g and {m:s=2.4}. Find the p-value of the test. Give your answer to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error, then the test statistic.</li><li>Which tail does {m:H_1} point to?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0217">That doubles the tail, as a two-tailed test does. This test is one-tailed, because the customer thinks the mean is less.</li>
+        <li data-if="0.9892">That is the probability of a result higher than this one. {m:H_1} says less, so the p-value is the probability of a result this low or lower.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=40} and {m:H_1}: {m:mu<40}. The estimated standard error is {m:frac(2.4, sqrt(150))=0.19596}, so {m:z=frac(39.55-40, 0.19596)=-2.2964}. The p-value is {m:P(Z<-2.2964)=0.01083}, which is 0.0108 to 4 decimal places.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A two-tailed test at the 5% level has a p-value of 0.034. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}, because 0.034 is less than 0.05</li>
+        <li data-why="A small p-value is evidence against the null hypothesis. When it is below the significance level, the null hypothesis is rejected.">Do not reject {m:H_0}, because 0.034 is a small value</li>
+        <li data-why="The p-value of a two-tailed test already counts both tails. It is compared with the level as it is.">Halve it to 0.017 first, then compare</li>
+      </ul>
+      <ol class="ladder"><li>Compare the p-value with the significance level.</li><li>Is the p-value above the level, or below it?</li></ol>
+      <div class="solution">
+        <p>The p-value is at most the level, so {m:H_0} is rejected.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The alternative hypothesis says that the mean is larger than the claim. The test is at the 5% level and the test statistic is 1.52. Which is the correct decision?</p>
+      <ul class="options">
+        <li data-why="The direction is not enough. The statistic has to be beyond the critical value, and a positive value below it is still ordinary variation.">Reject {m:H_0}, because 1.52 is positive, in the direction of {m:H_1}</li>
+        <li data-correct>Do not reject {m:H_0}, because 1.52 is below the critical value of 1.645</li>
+        <li data-why="Not rejecting the null hypothesis does not make it true. It means there is not enough evidence against it.">Do not reject {m:H_0}, and conclude that the claim is true</li>
+      </ul>
+      <ol class="ladder"><li>What is the critical value for one tail at 5%?</li><li>Is the test statistic beyond it?</li></ol>
+      <div class="solution">
+        <p>1.52 is not in the critical region, so there is not enough evidence to reject {m:H_0}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Using the table of normal percentage points, which is the critical value for a two-tailed test at the 1% level?</p>
+      <ul class="options">
+        <li data-why="That has 1% in one tail. A two-tailed test at 1% puts 0.5% in each tail, which needs a larger value.">2.326</li>
+        <li data-why="That is the two-tailed value for 5%. At 1% the tails are smaller, so the value is larger.">1.960</li>
+        <li data-correct>2.576</li>
+      </ul>
+      <ol class="ladder"><li>Split the 1% between two tails.</li><li>Find the value with that probability above it.</li></ol>
+      <div class="solution">
+        <p>Each tail has 0.5%, and the value with 0.005 above it is 2.576.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Saying which assumptions you used</h2>
+    <p><b>An example first.</b> A test is only as good as the conditions it needs, so a full answer says what was assumed. Suppose the biscuit maker&rsquo;s tester checks a claim about mass from a random sample of 120 biscuits. The tester does not know the shape of the population or its standard deviation. The answer should say why the test can still be used.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a large-sample test rests on a short list of assumptions. Write them down.</p>
+      <ul class="tick">
+        <li><b>The sample is random</b>, so that the values are independent and typical of the population.</li>
+        <li><b>The sample is large</b>, so that, by the central limit theorem, {m:bar(X)} is approximately normal. This is the reason the population need not be normal.</li>
+        <li><b>{m:s} stands in for {m:sigma}</b>, which is reasonable for a large sample, because {m:s} is then close to {m:sigma}.</li>
+        <li><b>What you do not assume</b> is that the population is normal. Never write &ldquo;the population is normal by the central limit theorem&rdquo;: the theorem is about the sample mean, not about single values.</li>
+        <li>Because of the approximations, say that the result is approximate.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a full test with its assumptions</h3>
+      <p>A biscuit maker says that its biscuits have a mean mass of 14.0 g. The masses of a random sample of 120 biscuits have a mean of 14.25 g and {m:s=1.1}. Test, at the 5% level, whether the mean mass is different from 14.0 g, and state the assumptions.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=14.0} and {m:H_1}: {m:mu != 14.0}.</li><li>Assumptions: the sample is random, and it is large, so {m:bar(X)} is approximately normal by the central limit theorem. The estimate {m:s} stands in for the unknown {m:sigma}.</li><li>The estimated standard error is {m:frac(1.1, sqrt(120))=0.10042}, so {m:z=frac(14.25-14.0, 0.10042)=2.4896}.</li><li>The critical values for two tails at 5% are &plusmn;1.96, and {m:2.4896>1.96}, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the mean mass is different from 14.0 g. This is approximate, because it relies on the central limit theorem and on {m:s} for {m:sigma}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when the test is not suitable</h3>
+      <p>A council times 14 random bus journeys. A plot of the times is strongly skewed, with a few very long journeys, and {m:sigma} is unknown. Can the large-sample test be used?</p>
+      <ol class="steps"><li>The sample has only 14 values, so it is not large. The central limit theorem does not make {m:bar(X)} close to normal for a sample this small from a skewed population.</li><li>With only 14 values, {m:s} can also be far from {m:sigma}, so using it in place of {m:sigma} is not safe.</li><li>The test of this page should not be used. A larger sample, or a different method, is needed.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A cheese maker says that its blocks have a mean mass of 200 g. A random sample of 144 blocks has a mean of 198.2 g and {m:s=9.6}. Test, at the 5% level, whether the mean is different from 200 g. The sample is random and large, so {m:bar(X)} is approximately normal and {m:s} stands in for {m:sigma}.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=200} and {m:H_1}: {m:mu != 200}. The square root of the sample size is {m:sqrt(144)=} <span class="blank" data-answers="12">___</span>.</li><li>The estimated standard error is {m:frac(9.6, 12)=} <span class="blank" data-answers="0.8">___</span>.</li><li>The test statistic is {m:z=frac(198.2-200, 0.8)=} <span class="blank" data-answers="-2.25">___</span>.</li><li>This is below &minus;1.96, so reject {m:H_0}. There is evidence at the 5% level to suggest that the mean mass is different from 200 g, approximately.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sqrt(144)=12}, {m:frac(9.6, 12)=0.8} and {m:frac(-1.8, 0.8)=-2.25}, which is beyond &minus;1.96.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: saying which assumptions you used</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is NOT an assumption of a large-sample test of a mean?</p>
+      <ul class="options">
+        <li data-correct>The population is normal</li>
+        <li data-why="A random sample is assumed, so that the values are independent. This is an assumption.">The sample is random</li>
+        <li data-why="This is the key assumption. It is what allows the test without a normal population.">The sample is large enough for the central limit theorem</li>
+      </ul>
+      <ol class="ladder"><li>The central limit theorem removes one of the usual assumptions.</li><li>Which one?</li></ol>
+      <div class="solution">
+        <p>The large sample is what stands in for a normal population, so normality is not assumed.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random sample of 15 values comes from a population that is strongly skewed, with {m:sigma} unknown. Is the large-sample test suitable?</p>
+      <ul class="options">
+        <li data-why="A random sample is needed, but it is not enough. A sample of 15 from a skewed population is too small for the central limit theorem to apply well.">Yes, because the sample is random</li>
+        <li data-why="With only 15 values, s can be far from &sigma;, so the replacement is not safe.">Yes, because {m:s} can be used in place of {m:sigma}</li>
+        <li data-correct>No, because the sample is small and the population is skewed</li>
+      </ul>
+      <ol class="ladder"><li>Is the sample large?</li><li>Is the population normal?</li></ol>
+      <div class="solution">
+        <p>The sample is small and the population is skewed, so the sample mean need not be close to normal.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.53" data-mode="value">
+      <p class="qtext">A tennis ball maker says that its balls bounce to a mean height of 135 cm. A random sample of 90 balls has a mean bounce of 137.4 cm and {m:s=9.0}. Find the test statistic. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error using the square root of the sample size.</li><li>Divide the gap between the sample mean and the claim by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.267;0.27;0.2667;4/15">That divides by {m:s}, the spread of single balls. Divide by the estimated standard error.</li>
+        <li data-if="24">That divides {m:s} by the sample size. The standard error divides by the square root of the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=135}. The estimated standard error is {m:frac(9.0, sqrt(90))=0.9487}, so {m:z=frac(137.4-135, 0.9487)=2.5298}, which is 2.53 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A large-sample test at the 5% level rejects {m:H_0}: {m:mu=70}. Which conclusion is written correctly?</p>
+      <ul class="options">
+        <li data-why="The test does not show that the population is normal. It relies on the sample being large, not on a normal population.">The population is normal, so there is evidence that the mean is not 70</li>
+        <li data-correct>There is evidence at the 5% level to suggest that the mean is not 70, approximately, using the central limit theorem and {m:s} for {m:sigma}</li>
+        <li data-why="A test gives evidence, not certainty, because a sample could mislead.">The mean is certainly not 70</li>
+      </ul>
+      <ol class="ladder"><li>Does the conclusion give the level and the context?</li><li>Does it claim more than the evidence gives?</li></ol>
+      <div class="solution">
+        <p>The conclusion is in the usual wording, and it says that the result is approximate.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student writes: &ldquo;By the central limit theorem, the population is normal.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The theorem is about the sample mean of a large sample, not about the shape of the population</li>
+        <li data-why="A population does not become normal by being large, and its size does not matter here. The theorem is about the mean of a large sample.">Nothing, because every population is normal when it is large</li>
+        <li data-why="The theorem does not need &sigma; to be known. It describes the sample mean whatever the standard deviation is.">The theorem needs {m:sigma} to be known</li>
+      </ul>
+      <ol class="ladder"><li>What does the theorem describe: single values, or the sample mean?</li></ol>
+      <div class="solution">
+        <p>The central limit theorem says that the mean of a large random sample is approximately normal. The population keeps its shape.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Tests and confidence intervals agree</h2>
+    <p><b>An example first.</b> In lesson 2 the reaction times gave a test statistic of 2.06, which is beyond 1.96. The same data can be turned into a <a href="confidence-intervals.html">confidence interval</a> for the mean: the sample mean plus and minus 1.96 estimated standard errors. If the claimed mean is outside that interval, the claim is further than 1.96 standard errors from the sample mean, which is exactly what a statistic beyond 1.96 says. So the two give the same decision.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a two-tailed test at the 5% level and a 95% interval for {m:mu} agree.</p>
+      <ul class="tick">
+        <li>A 95% confidence interval for {m:mu} from a large sample is {m:bar(x) +- 1.96 frac(s, sqrt(n))}.</li>
+        <li>If the claimed mean is <b>outside</b> the interval, a two-tailed test at the 5% level rejects {m:H_0}. If it is <b>inside</b>, the test does not reject {m:H_0}.</li>
+        <li>A two-tailed test at the 5% level matches a 95% interval, and one at the 1% level matches a 99% interval, which uses the value 2.576.</li>
+        <li>Both use the same estimated standard error {m:frac(s, sqrt(n))}, and both rely on the same assumptions.</li>
+        <li>The match is for a two-tailed test. A claimed mean inside an interval is consistent with the data. It does not make the claim certain.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the reaction times as an interval</h3>
+      <p>The reaction times of a random sample of 80 players have a mean of 0.262 seconds and {m:s=0.052}. Build a 95% interval for the mean, and use it for a two-tailed test of the claim that the mean is 0.25 seconds.</p>
+      <ol class="steps"><li>The estimated standard error is {m:frac(0.052, sqrt(80))=0.005814}, so the half-width is {m:1.96*0.005814=0.011395}.</li><li>The limits are {m:0.262-0.011395=0.2506} and {m:0.262+0.011395=0.2734}, so the interval is 0.251 to 0.273 seconds.</li><li>The claimed 0.25 is below the lower limit, so it is outside the interval. A two-tailed test at the 5% level rejects {m:H_0}: {m:mu=0.25}, which agrees with the test statistic of 2.06 being beyond 1.96.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a claim inside the interval</h3>
+      <p>A cinema says that its adverts last 4.0 minutes on average. The lengths of a random sample of 100 adverts have a mean of 4.15 minutes and {m:s=0.9}. Build a 95% interval, and say what a two-tailed test of the claim would decide at the 5% level.</p>
+      <ol class="steps"><li>The estimated standard error is {m:frac(0.9, sqrt(100))=0.09}, and the half-width is {m:1.96*0.09=0.1764}.</li><li>The limits are {m:4.15-0.1764=3.9736} and {m:4.15+0.1764=4.3264}, so the interval is 3.97 to 4.33 minutes.</li><li>The claimed 4.0 is inside the interval, so the test does not reject {m:H_0}: {m:mu=4.0}. Check: {m:z=frac(4.15-4.0, 0.09)=1.667}, which is below 1.96. There is not enough evidence at the 5% level to suggest that the mean is different from 4.0 minutes.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A random sample of 225 reels of thread has a mean length of 51.2 m and {m:s=7.5}. Build a 95% interval for the mean, and say what a two-tailed test of the claim that the mean is 52.5 would decide at the 5% level.</p>
+      <ol class="steps"><li>The estimated standard error is {m:frac(7.5, sqrt(225))=frac(7.5, 15)=} <span class="blank" data-answers="0.5">___</span>.</li><li>The half-width is {m:1.96*0.5=} <span class="blank" data-answers="0.98">___</span>.</li><li>The upper limit is {m:51.2+0.98=} <span class="blank" data-answers="52.18">___</span>, and the lower limit is 50.22.</li><li>The claimed 52.5 is above the upper limit, so it is outside the interval, and {m:H_0}: {m:mu=52.5} is rejected at the 5% level.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(7.5, 15)=0.5}, {m:1.96*0.5=0.98} and {m:51.2+0.98=52.18}. The interval is 50.22 to 52.18, and 52.5 is outside it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tests and confidence intervals agree</h2>
+    <div class="q" data-answers="59.2" data-mode="value">
+      <p class="qtext">A scooter hire firm records the time, in minutes, that its scooters take to charge. A random sample of 196 scooters has a mean of 60.4 and {m:s=8.4}. Find the lower limit of a 95% confidence interval for the mean charging time. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error from {m:s} and the sample size.</li><li>Which multiple of the estimated standard error gives a 95% interval, and is the lower limit above or below the sample mean?</li></ol>
+      <ul class="wrong">
+        <li data-if="43.9;43.94;43.936">That uses {m:s} in place of the estimated standard error. Divide {m:s} by the square root of the sample size first.</li>
+        <li data-if="59.4;59.41;59.413">That uses 1.645, the value with 5% in one tail. A 95% interval has 2.5% in each tail, which needs a larger multiple.</li>
+      </ul>
+      <div class="solution">
+        <p>The estimated standard error is {m:frac(8.4, sqrt(196))=0.6}, so the half-width is {m:1.96*0.6=1.176}. The lower limit is {m:60.4-1.176=59.224}, which is 59.2 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 95% interval for a mean is 40.2 to 43.8. A two-tailed test at the 5% level is made of the claim that the mean is 42. What is the decision?</p>
+      <ul class="options">
+        <li data-why="The midpoint is the sample mean. A claim near the sample mean is well supported, not rejected.">Reject {m:H_0}, because 42 is the midpoint of the interval</li>
+        <li data-why="A value inside the interval is consistent with the sample, so the test does not reject it.">Reject {m:H_0}, because 42 is inside the interval</li>
+        <li data-correct>Do not reject {m:H_0}, because 42 is inside the interval</li>
+      </ul>
+      <ol class="ladder"><li>Is 42 between the two limits?</li><li>What does the interval say about values inside it?</li></ol>
+      <div class="solution">
+        <p>42 is inside the interval, so the sample is consistent with the claim at this level.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="27.3" data-mode="value">
+      <p class="qtext">A garden centre measures the length, in cm, of the stems of its tulips. A random sample of 81 stems has a mean of 26.3 and {m:s=3.6}. Find the upper limit of a 99% confidence interval for the mean. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error, then the multiple for a 99% interval.</li><li>Add the half-width to the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="27.1;27.08;27.084">That uses the multiple for a 95% interval. A 99% interval is wider, so it needs a larger multiple.</li>
+        <li data-if="35.6;35.57;35.5736">That uses {m:s} in place of the estimated standard error. Divide {m:s} by the square root of the sample size first.</li>
+      </ul>
+      <div class="solution">
+        <p>The estimated standard error is {m:frac(3.6, sqrt(81))=0.4}, and for 99% the multiple is 2.576, so the half-width is {m:2.576*0.4=1.0304}. The upper limit is {m:26.3+1.0304=27.3304}, which is 27.3 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A claimed mean is outside a 95% interval but inside a 99% interval, both built from the same sample. What do the two-tailed tests decide?</p>
+      <ul class="options">
+        <li data-correct>Reject at the 5% level, and do not reject at the 1% level</li>
+        <li data-why="The 99% interval is wider, so it contains more values. A claim inside it is not rejected at the 1% level, and the 5% level is the one that rejects it.">Reject at the 1% level, and do not reject at the 5% level</li>
+        <li data-why="The claim is inside the 99% interval, so the test at the 1% level does not reject it.">Reject at both levels</li>
+      </ul>
+      <ol class="ladder"><li>Which interval matches the test at the 5% level?</li><li>Which matches the test at the 1% level?</li></ol>
+      <div class="solution">
+        <p>Outside the 95% interval means rejected at 5%. Inside the 99% interval means not rejected at 1%.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which two-tailed test matches a 95% confidence interval for a mean?</p>
+      <ul class="options">
+        <li data-why="A 10% level leaves 5% in each tail, which matches a 90% interval.">The test at the 10% level</li>
+        <li data-correct>The test at the 5% level</li>
+        <li data-why="A 1% level matches a 99% interval, which is wider than a 95% interval.">The test at the 1% level</li>
+      </ul>
+      <ol class="ladder"><li>What is left over when the interval has a level of 95%?</li></ol>
+      <div class="solution">
+        <p>A 95% interval leaves 5% outside, so it matches the two-tailed test at the 5% level.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a decision back to the data</h2>
+    <p>So far you have started with a sample and reached a decision. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the sample mean, {m:s} and the sample size, the test statistic and the decision.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the decision, the sample means that would reject, or the sample size that would make a given difference significant.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> {m:H_0} is rejected when {m:z} reaches the critical value, so work back from that.</p>
+      <ul class="tick">
+        <li>For {m:H_1} saying the mean is larger, reject when {m:bar(x) > mu + "critical value" frac(s, sqrt(n))}. For {m:H_1} saying smaller, reject when {m:bar(x) < mu - "critical value" frac(s, sqrt(n))}.</li>
+        <li>To find the sample size for a given gap between {m:bar(x)} and {m:mu}, solve {m:frac("gap", s/sqrt(n))} at least the critical value for {m:sqrt(n)}, then square it and round up.</li>
+        <li>The more data there is, the smaller the standard error, so the smaller the gap needed to reject.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the smallest sample mean that rejects</h3>
+      <p>A company claims that the mean mass of a pack is 500 g, and a buyer thinks it is more. A random sample of 100 packs is to be taken and {m:s=20} is expected. At the 5% level, find the least sample mean that rejects {m:H_0}, to 2 decimal places.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=500} and {m:H_1}: {m:mu>500}. The estimated standard error is {m:frac(20, sqrt(100))=2}.</li><li>Reject when {m:z>1.645}, that is {m:bar(x) > 500+1.645*2=503.29}.</li><li>So any sample mean above 503.29 g rejects {m:H_0}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the sample size that makes a gap significant</h3>
+      <p>A random sample has a mean 3 above the claimed mean, with {m:s=15}. For a two-tailed test at the 5% level, find the smallest sample size for which this gap is significant.</p>
+      <ol class="steps"><li>The gap is significant when {m:frac(3, 15/sqrt(n))>1.96}, that is {m:frac(3 sqrt(n), 15)>1.96}.</li><li>So {m:sqrt(n)>frac(1.96*15, 3)=9.8}, and {m:n>9.8^2=96.04}.</li><li>The sample size is a whole number and must be at least this, so round up: the smallest sample size is 97.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A water company claims that the mean flow of its pumps is 80 litres a minute, and a regulator thinks it is less. A random sample of 144 pumps is to be taken with {m:s=12}. At the 1% level, find the greatest sample mean that rejects {m:H_0}.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=80} and {m:H_1}: {m:mu<80}. The estimated standard error is {m:frac(12, sqrt(144))=} <span class="blank" data-answers="1">___</span>.</li><li>The critical value for one tail at 1% is &minus;2.326, so reject when {m:z<-2.326}.</li><li>That is {m:bar(x) < 80-2.326*1=} <span class="blank" data-answers="77.674">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(12, 12)=1} and {m:80-2.326*1=77.674}, so any sample mean below 77.674 rejects {m:H_0}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="47.8" data-mode="value">
+      <p class="qtext">A gym says that the mean time its members spend on a treadmill is 45.5 minutes, and a manager thinks it is more. A random sample of 100 members is to be taken and {m:s=14} is expected. At the 5% level, find the least sample mean that rejects {m:H_0}. Give your answer to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error first.</li><li>Add the critical value times the standard error to the claimed mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="48.2;48.24;48.244">That uses the two-tailed value 1.96. The manager thinks the mean is more, so the test is one-tailed and the value is 1.645.</li>
+        <li data-if="68.5;68.53">That leaves out the division by the square root of the sample size. The gap is a multiple of the estimated standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=45.5} and {m:H_1}: {m:mu>45.5}. The estimated standard error is {m:frac(14, sqrt(100))=1.4}, so reject when {m:bar(x) > 45.5+1.645*1.4=47.803}, which is 47.8 to 1 decimal place.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="62" data-mode="value">
+      <p class="qtext">A sample mean is found to be 2 above the claimed mean, with {m:s=8}. For a two-tailed test at the 5% level, find the smallest sample size for which a gap of 2 is significant. Type the whole number.</p>
+      <ol class="ladder"><li>Write the gap as a multiple of the estimated standard error, and make it at least the critical value.</li><li>Solve for the square root of the sample size, then square and round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="61">That rounds down. The sample size must be at least the value found, so round up.</li>
+        <li data-if="61.5;61.47;61.4656">That is the value before rounding. A sample size is a whole number, and it must be at least this, so round up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: the mean equals the claimed mean, and {m:H_1}: it does not. {m:H_0} is rejected when {m:frac(2, 8/sqrt(n))>1.96}, so {m:sqrt(n)>frac(1.96*8, 2)=7.84} and {m:n>7.84^2=61.47}. The smallest sample size is 62.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="114.2" data-mode="value">
+      <p class="qtext">A bottler claims that the mean fill of its tanks is 120 litres, and an inspector thinks it is less. A random sample of 225 tanks is to be taken and {m:s=37.5} is expected. At the 1% level, find the greatest sample mean that rejects {m:H_0}. Give your answer to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error, then the critical value at 1% for one tail.</li><li>The test is at the lower end, so subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="116;115.89;115.8875;115.9">That uses the value for 5%. At the 1% level the critical value is further out.</li>
+        <li data-if="32.8;32.77;32.775">That leaves out the division by the square root of the sample size. The gap is a multiple of the estimated standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=120} and {m:H_1}: {m:mu<120}. The estimated standard error is {m:frac(37.5, sqrt(225))=2.5}, so reject when {m:bar(x) < 120-2.326*2.5=114.185}, which is 114.2 to 1 decimal place.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The sample size of a test is multiplied by 4, and {m:s} stays the same. What happens to the distance of the least rejecting sample mean from the claimed mean?</p>
+      <ul class="options">
+        <li data-why="The standard error divides by the square root of the sample size. Four times as many gives a half, not a quarter.">It is a quarter of what it was</li>
+        <li data-correct>It is half of what it was</li>
+        <li data-why="A larger sample has a smaller standard error, so a smaller gap is enough to reject.">It is unchanged</li>
+      </ul>
+      <ol class="ladder"><li>The gap is a multiple of {m:frac(s, sqrt(n))}.</li><li>What does multiplying {m:n} by 4 do to {m:sqrt(n)}?</li></ol>
+      <div class="solution">
+        <p>The square root of 4 times {m:n} is twice {m:sqrt(n)}, so the standard error halves, and so does the gap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> the sample mean is 62, the claim is 60, {m:s=10} and {m:n=100}, so {m:z=frac(62-60, 10)=0.2}, which is not significant. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The gap between the sample mean and the claim is correct. The slip is in what it is divided by.">The claim should be subtracted from the standard deviation</li>
+        <li data-correct>She divided by {m:s}. The gap should be divided by {m:frac(s, sqrt(n))}, which is 1, so {m:z=2}</li>
+        <li data-why="Dividing by the sample size gives a standard error that is much too small. The divisor is s over the square root of the sample size.">She should have used the sample size 100 as the divisor</li>
+      </ul>
+      <ol class="ladder"><li>A test statistic measures the gap in standard errors, not in standard deviations.</li><li>What is the estimated standard error here?</li></ol>
+      <div class="solution">
+        <p>The estimated standard error is {m:frac(10, sqrt(100))=1}, so the test statistic is 2, not 0.2.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> my sample has {m:n=60} and a sum of squared deviations of 1200, so {m:s^2=frac(1200, 60)=20}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The estimate {m:s^2} uses divisor {m:n-1}, so it is {m:frac(1200, 59)}</li>
+        <li data-why="There is no case for a divisor of n + 1. The unbiased estimate uses n &minus; 1.">The divisor should be {m:n+1}</li>
+        <li data-why="The sum of squared deviations is not a variance until it is divided by a count.">He should not divide at all, because the sum is the variance</li>
+      </ul>
+      <ol class="ladder"><li>Which divisor gives the unbiased estimate of the variance?</li></ol>
+      <div class="solution">
+        <p>In this course {m:s^2} always has divisor {m:n-1}, so {m:s^2=frac(1200, 59)}, a little larger than 20.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> a large-sample test needs a normal population, so I checked that the sample of 200 looks normal before I used it. What went wrong?</p>
+      <ul class="options">
+        <li data-why="A sample of 200 is large. The slip is not about the size.">The sample must be larger than 200</li>
+        <li data-correct>A large sample does not need a normal population. The central limit theorem makes the sample mean approximately normal</li>
+        <li data-why="The test does not need either to be normal. The sample mean is made approximately normal by the theorem.">The test needs a normal sample, not a normal population</li>
+      </ul>
+      <ol class="ladder"><li>What does the central limit theorem let you avoid assuming?</li></ol>
+      <div class="solution">
+        <p>For a large random sample, the test does not need a normal population. What is assumed is that the sample is random and large.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> I have 9 values from a skewed population, and {m:s=4}, so I will use {m:frac(bar(x)-mu, s/sqrt(n))} and compare with 1.96. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The critical value depends on whether the test is one-tailed or two-tailed. It is not the slip here.">She should compare with 1.645</li>
+        <li data-correct>A sample of 9 is too small for the central limit theorem, and {m:s} from 9 values can be far from {m:sigma}, so the large-sample test is not suitable</li>
+        <li data-why="A value that is not known cannot be used. The problem is that the sample is too small to use s in its place.">She should use {m:sigma} instead, even though it is unknown</li>
+      </ul>
+      <ol class="ladder"><li>Is 9 values a large sample?</li><li>Can {m:s} from so few values stand in for {m:sigma}?</li></ol>
+      <div class="solution">
+        <p>The test needs a large sample. For a small sample from a skewed population, a different method is needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.0091" data-mode="value">
+      <p class="qtext">A medicine maker says that a tablet contains 500 mg of an ingredient on average, and an inspector thinks it contains less. A random sample of 100 tablets has a mean of 498.3 mg and {m:s=7.2}. Find the p-value of the test. Give your answer to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error and the test statistic.</li><li>Which tail does {m:H_1} point to?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0182">That doubles the tail, as a two-tailed test does. The inspector thinks the mean is less, so the test is one-tailed.</li>
+        <li data-if="0.9909">That is the probability of a result higher than this one. The p-value is the probability of one this low or lower.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=500} and {m:H_1}: {m:mu<500}. The estimated standard error is {m:frac(7.2, sqrt(100))=0.72}, so {m:z=frac(498.3-500, 0.72)=-2.3611}. The p-value is {m:P(Z<-2.3611)=0.00911}, which is 0.0091 to 4 decimal places.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="8.01" data-mode="value">
+      <p class="qtext">A random sample of 100 steel washers has a mean diameter of 8.04 mm and {m:s=0.12}. Find the lower limit of a 99% confidence interval for the mean diameter. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error, then the multiple for 99%.</li><li>Take the half-width away from the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.02;8.01648">That uses the multiple for a 95% interval. A 99% interval is wider, so it needs a larger multiple.</li>
+        <li data-if="7.73;7.73088">That leaves out the division by the square root of the sample size. The half-width is a multiple of the estimated standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>The estimated standard error is {m:frac(0.12, sqrt(100))=0.012} and the multiple is 2.576, so the half-width is {m:2.576*0.012=0.03091}. The lower limit is {m:8.04-0.03091=8.0091}, which is 8.01 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A two-tailed test at the 5% level of a claimed mean gives a test statistic of &minus;1.2. What can be said about a 95% confidence interval for the mean, built from the same sample?</p>
+      <ul class="options">
+        <li data-why="The test statistic is inside the range from &minus;1.96 to 1.96, so the claim is not rejected. A claim that is not rejected is inside the interval.">It does not contain the claimed mean</li>
+        <li data-correct>It contains the claimed mean</li>
+        <li data-why="A two-tailed test at the 5% level and a 95% interval give the same decision.">Nothing, because a test and an interval are unrelated</li>
+      </ul>
+      <ol class="ladder"><li>Is the statistic inside the range of the critical values?</li><li>What does the interval say about a claim that is not rejected?</li></ol>
+      <div class="solution">
+        <p>The statistic is between &minus;1.96 and 1.96, so the claimed mean is within 1.96 standard errors of the sample mean, which is inside the interval.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.24" data-mode="value">
+      <p class="qtext">A bus company says that a journey takes 35 minutes on average. A passenger group thinks the average is different. A random sample of 80 journeys has a mean of 36.4 minutes and {m:s=5.6}. Find the test statistic. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error from {m:s} and the sample size.</li><li>Divide the gap between the sample mean and the claimed mean by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That divides by {m:s}, the spread of single journeys. Divide by the estimated standard error, {m:frac(s, sqrt(n))}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=35}. The estimated standard error is {m:frac(5.6, sqrt(80))=0.6261}, so {m:z=frac(36.4-35, 0.6261)=2.2361}, which is 2.24 to 3 significant figures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>A caf&eacute; manager says that the mean time to serve a customer is 150 seconds. The times, in seconds, of a random sample of 80 customers have {m:sum x=12240} and {m:sum x^2=1884570}.</p>
+    <div class="q" data-answers="2.19" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the test statistic for the claim that the mean is 150, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the sample mean and the sum of squared deviations from the totals.</li><li>Use divisor {m:n-1} for {m:s^2}, then find the estimated standard error.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.245;0.24;0.2449">That divides by {m:s}, the spread of single customers. Divide by the estimated standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=150}. The sample mean is {m:frac(12240, 80)=153}. The sum of squared deviations is {m:1884570-frac(12240^2, 80)=11850}, so {m:s^2=frac(11850, 79)=150} and {m:s=12.247}. The estimated standard error is {m:frac(12.247, sqrt(80))=1.3693}, so {m:z=frac(153-150, 1.3693)=2.1909}, which is 2.19.</p>
+        <ul class="markscheme"><li><b>M1</b> for the sum of squared deviations {m:1884570-frac(12240^2, 80)}</li><li><b>M1</b> for {m:s} from divisor {m:n-1} and the estimated standard error</li><li><b>A1</b> for 2.19</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether the mean serving time is different from 150 seconds. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the two hypotheses, and say whether the test is one-tailed or two-tailed.</li><li>Compare the test statistic from part (a) with the critical value, and write the conclusion in context.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=150} and {m:H_1}: {m:mu != 150}. The test statistic is 2.19, which is above the critical value of 1.96 for two tails at 5%, so reject {m:H_0}. There is evidence at the 5% level to suggest that the mean serving time is different from 150 seconds.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:mu=150} and {m:H_1}: {m:mu != 150}</li><li><b>M1</b> for comparing 2.19 with 1.96, or the p-value with 0.05</li><li><b>A1</b> for reject {m:H_0} and a conclusion in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="152" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The manager now says that the mean is more than 150. Using the same value of {m:s}, find the least sample mean, from 80 customers, that would reject {m:H_0}: {m:mu=150} against {m:H_1}: {m:mu>150} at the 5% level. Give your answer to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the estimated standard error from part (a).</li><li>Add the critical value times the standard error to 150.</li></ol>
+      <ul class="wrong">
+        <li data-if="153;152.68;152.7">That uses the two-tailed value 1.96. This test is one-tailed, so the value is 1.645.</li>
+        <li data-if="170;170.15;170.1">That leaves out the division by the square root of the sample size. The gap is a multiple of the estimated standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=150} and {m:H_1}: {m:mu>150}. Reject when {m:bar(x) > 150+1.645*1.3693=152.25}, which is 152 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:150+1.645*1.3693}</li><li><b>A1</b> for 152</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] Which statement about the assumptions of the test in part (b) is correct?</p>
+      <ul class="options">
+        <li data-why="The sample is large, so the central limit theorem makes the sample mean approximately normal. The population need not be normal.">The population of serving times must be normal</li>
+        <li data-correct>The sample must be random and large, and {m:s} stands in for the unknown {m:sigma}</li>
+        <li data-why="The variance is not known here. The estimate s squared from a large sample is used in its place.">The test needs the population variance to be known exactly</li>
+      </ul>
+      <ol class="ladder"><li>What does the large sample let you avoid assuming?</li></ol>
+      <div class="solution">
+        <p>A large random sample is assumed, and {m:s} stands in for {m:sigma}.</p>
+        <ul class="markscheme"><li><b>B1</b> for random and large, with {m:s} in place of {m:sigma}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A squash maker says that its bottles contain 500 ml on average, and a consumer group thinks they contain less. A random sample of 90 bottles has a mean of 498.95 ml and {m:s=5}.</p>
+    <div class="q" data-answers="-1.99" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the test statistic, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the estimated standard error from {m:s} and the sample size.</li><li>Is the sample mean above or below the claim, and what does that make the sign of the statistic?</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.21">That divides by {m:s}, the spread of single bottles. Divide by the estimated standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=500}. The estimated standard error is {m:frac(5, sqrt(90))=0.5270}, so {m:z=frac(498.95-500, 0.5270)=-1.992}, which is -1.99.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(5, sqrt(90))}</li><li><b>A1</b> for -1.99</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether the mean is less than 500 ml. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the two hypotheses.</li><li>Compare the test statistic with the critical value for one tail, and write the conclusion in context.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=500} and {m:H_1}: {m:mu<500}. The test statistic is {m:-1.99}, which is below the critical value of {m:-1.645}, so reject {m:H_0}. There is evidence at the 5% level to suggest that the mean volume is less than 500 ml.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:mu=500} and {m:H_1}: {m:mu<500}</li><li><b>M1</b> for comparing {m:-1.99} with {m:-1.645}</li><li><b>A1</b> for reject {m:H_0} and a conclusion in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] The shape of the population of volumes is not known. Why can the test in part (b) still be used?</p>
+      <ul class="options">
+        <li data-correct>Because the sample is large, so the sample mean is approximately normal by the central limit theorem</li>
+        <li data-why="The volumes keep whatever shape they have. The theorem is about the sample mean.">Because the volumes must be normal when the sample is large</li>
+        <li data-why="The sample mean is only approximately normal, and only for a large sample.">Because the sample mean is always exactly normal</li>
+      </ul>
+      <ol class="ladder"><li>What does a large sample make approximately normal?</li></ol>
+      <div class="solution">
+        <p>The central limit theorem makes the mean of a large random sample approximately normal.</p>
+        <ul class="markscheme"><li><b>B1</b> for the central limit theorem, as the sample is large</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] The consumer group repeats the test at the 1% level. What is the decision?</p>
+      <ul class="options">
+        <li data-why="At the 1% level the critical value is not &minus;1.645. That is the value for 5%.">Reject {m:H_0}, because the statistic is below the critical value of {m:-1.645}</li>
+        <li data-correct>Do not reject {m:H_0}, because the statistic is not below the critical value of {m:-2.326}</li>
+        <li data-why="A negative statistic is not enough. It has to be beyond the critical value for the level.">Reject {m:H_0}, because the statistic is negative</li>
+      </ul>
+      <ol class="ladder"><li>What is the critical value for one tail at 1%?</li><li>Is the test statistic beyond it?</li></ol>
+      <div class="solution">
+        <p>The critical value for one tail at 1% is {m:-2.326}, and the statistic {m:-1.99} is not below it.</p>
+        <ul class="markscheme"><li><b>B1</b> for do not reject {m:H_0}, as {m:-1.99} is above {m:-2.326}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A council says that a household puts out 20 kg of recycling a week on average. A random sample of 144 households has a mean of 19.3 kg and {m:s=3.6}.</p>
+    <div class="q" data-answers="19.9" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the upper limit of a 95% confidence interval for the mean, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the estimated standard error from {m:s} and the sample size.</li><li>Add the half-width to the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="19.8;19.79;19.7935">That uses 1.645, the value with 5% in one tail. A 95% interval has 2.5% in each tail, which needs a larger multiple.</li>
+        <li data-if="26.4;26.36;26.356">That leaves out the division by the square root of the sample size. The half-width is a multiple of the estimated standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>The estimated standard error is {m:frac(3.6, sqrt(144))=0.3}, so the half-width is {m:1.96*0.3=0.588}. The upper limit is {m:19.3+0.588=19.888}, which is 19.9.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(3.6, sqrt(144))}</li><li><b>M1</b> for {m:19.3+1.96*0.3}</li><li><b>A1</b> for 19.9</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the lower limit in the same way and use the interval to say what a two-tailed test of the council&rsquo;s claim of 20 kg would decide at the 5% level. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is 20 inside the interval, or outside it?</li><li>A two-tailed test at 5% matches a 95% interval.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=20} and {m:H_1}: {m:mu != 20}. The lower limit is {m:19.3-0.588=18.712}, so the interval is 18.7 to 19.9. 20 is above the upper limit, so it is outside the interval. A two-tailed test at the 5% level rejects the claim: there is evidence at the 5% level to suggest that the mean is not 20 kg.</p>
+        <ul class="markscheme"><li><b>B1</b> for 20 is outside the interval</li><li><b>B1</b> for reject {m:H_0}, as the two-tailed test at 5% matches the 95% interval</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="78" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Take {m:s=3.6} again. For a two-tailed test at the 5% level, find the smallest sample size for which a sample mean 0.8 away from the claimed mean is significant. Type the whole number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the gap as a multiple of the estimated standard error, and make it at least the critical value.</li><li>Solve for the square root of the sample size, then square and round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="77">That rounds down. The sample size must be at least the value found, so round up.</li>
+        <li data-if="77.8;77.79;77.7924">That is the value before rounding. A sample size is a whole number, and it must be at least this, so round up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=20} and {m:H_1}: {m:mu != 20}. {m:H_0} is rejected when the gap is at least 1.96 estimated standard errors, so {m:sqrt(n)>frac(1.96*3.6, 0.8)=8.82}, so {m:n>8.82^2=77.8}. The smallest sample size is 78.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1.96*3.6, 0.8)} and squaring the value</li><li><b>A1</b> for 78</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>A school says that pupils take 42.5 minutes on average to eat lunch. The times, in minutes, of a random sample of 150 pupils have {m:sum x=6480} and {m:sum x^2=283810}.</p>
+    <div class="q" data-answers="5.099" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the estimate {m:s} of the standard deviation, to 4 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the sum of squared deviations from the totals.</li><li>Divide by one less than the sample size, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.08;5.082">That finds {m:s^2} with divisor {m:n}. The estimate {m:s} uses divisor {m:n-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>The sum of squared deviations is {m:283810-frac(6480^2, 150)=3874}, so {m:s^2=frac(3874, 149)=26} and {m:s=5.099}, to 4 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:283810-frac(6480^2, 150)}</li><li><b>A1</b> for 5.099</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0927" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] A parent thinks the average time is different from 42.5 minutes. Find the p-value of the test of {m:H_0}: {m:mu=42.5} against {m:H_1}: {m:mu != 42.5}, to 4 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the sample mean, then the estimated standard error using {m:s} from part (a).</li><li>Find the test statistic, then count both tails.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0463">That is one tail only. The alternative says different, so the test is two-tailed and the tail is doubled.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=42.5} and {m:H_1}: {m:mu != 42.5}. The sample mean is {m:frac(6480, 150)=43.2} and the estimated standard error is {m:frac(5.099, sqrt(150))=0.4163}, so {m:z=frac(43.2-42.5, 0.4163)=1.6813}. The p-value is {m:2 P(Z>1.6813)=0.0927}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(5.099, sqrt(150))}</li><li><b>M1</b> for {m:z=frac(43.2-42.5, 0.4163)}</li><li><b>A1</b> for 0.0927</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] What does the p-value in part (b) show at the 5% level?</p>
+      <ul class="options">
+        <li data-why="The p-value is above 0.05, so the result is not in the critical region. There is not enough evidence to suggest a difference.">There is evidence that the mean is different from 42.5 minutes</li>
+        <li data-correct>There is not enough evidence at the 5% level to suggest that the mean is different from 42.5 minutes</li>
+        <li data-why="A test never shows that the null hypothesis is true. Not rejecting it means only that the evidence is not strong enough.">The mean is certainly 42.5 minutes</li>
+      </ul>
+      <ol class="ladder"><li>Compare the p-value with 0.05.</li></ol>
+      <div class="solution">
+        <p>The p-value is above 0.05, so {m:H_0} is not rejected.</p>
+        <ul class="markscheme"><li><b>B1</b> for not enough evidence at the 5% level to suggest a difference</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the statistic is close to standard normal.</b> The central limit theorem makes {m:bar(X)} approximately {m:N(mu, frac(sigma^2, n))} for a large sample, so {m:frac(bar(X)-mu, sigma/sqrt(n))} is approximately {m:N(0, 1)}. For a large sample, {m:s} is close to {m:sigma}, so using {m:s} changes the value very little.</li>
+      <li><b>Why the standard error has a square root.</b> The variance of a mean is {m:frac(sigma^2, n)}, so its standard deviation is {m:frac(sigma, sqrt(n))}. A mean of four times as many values has half the standard error.</li>
+      <li><b>Why a test and an interval agree.</b> The test rejects when {m:bar(x)} is more than 1.96 estimated standard errors from the claimed {m:mu}. The interval holds the values of {m:mu} that are within 1.96 estimated standard errors of {m:bar(x)}. The two statements are the same inequality.</li>
+      <li><b>Why the result is only approximate.</b> Two things are approximate: the shape of {m:bar(X)}, and the use of {m:s} in place of {m:sigma}. A larger sample makes both better.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Dividing by {m:s} instead of {m:frac(s, sqrt(n))} in the test statistic.</li>
+      <li>Finding {m:s^2} with divisor {m:n}, when this course always uses {m:n-1}.</li>
+      <li>Writing that the population is normal because of the central limit theorem.</li>
+      <li>Using the test on a small sample from a population of unknown shape.</li>
+      <li>Using a one-tailed critical value for a two-tailed test, or the other way round.</li>
+      <li>Forgetting that a lower-tail test has a negative critical value.</li>
+      <li>Writing that {m:H_0} is accepted, or that the result is certain, when the test only fails to reject it.</li>
+      <li>Rounding a sample size down, when it must be rounded up.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Large-sample tests are often the everyday tool of A/B testing in data science and business, where two versions of a web page are compared on thousands of users. Econometrics modules commonly use large-sample tests for estimated coefficients, and biostatistics courses can use them to judge a difference in trials and surveys with many participants.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="large-sample-tests">
+      <li><label><input type="checkbox"> say what changes when the population is not known to be normal and its standard deviation is unknown</label></li>
+      <li><label><input type="checkbox"> work out the test statistic from a sample mean, s and the sample size, or from totals</label></li>
+      <li><label><input type="checkbox"> decide with a p-value or a critical value, one-tailed or two-tailed, and write the conclusion in context</label></li>
+      <li><label><input type="checkbox"> say which assumptions the test used, and when it is not suitable</label></li>
+      <li><label><input type="checkbox"> link a two-tailed test to a confidence interval and see that they agree</label></li>
+      <li><label><input type="checkbox"> find the smallest sample mean that rejects, and the sample size that makes a given gap significant</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

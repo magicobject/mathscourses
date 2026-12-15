@@ -30,6 +30,7 @@ const GENERATED_BLOCK_MARKERS = [
   [/<b>Before you start\.<\/b>/, 'the "Before you start" paragraph'],
   [/<b>Which exam boards need this\?<\/b>/, 'the "Which exam boards need this?" paragraph'],
   [/<b>Calculator or by hand\?<\/b>/, 'the "Calculator or by hand?" paragraph'],
+  [/<b>Calculator or tables\?<\/b>/, 'the "Calculator or tables?" paragraph'],
   [/<b>Accuracy(?: and units)?\.<\/b>/, 'the accuracy paragraph'],
 ];
 
@@ -97,11 +98,28 @@ function renderBuildsOn(topic, buildsOn, externalBookNames) {
   return `<div class="key"><p>This page builds on ${joined}. The warm-up shows you where to look if you have forgotten any of it.</p></div>`;
 }
 
-function renderCalculator(calculator) {
+function renderMechanicsCalculator(calculator) {
   return calculator.byHand
     ? 'Everything on this page can be done by hand. The calculator on this page is a scientific one: use it to check your arithmetic.'
     : `The calculator on this page is a scientific one. Use it for ${calculator.use}. Keep the full values while you work, and round only the final answer.`;
 }
+
+/**
+ * The wording of the calculator and accuracy paragraphs. A book gives its own in its config (`pageFacts.wording`);
+ * this is the Mechanics book's, and the default, so a book that gives none is unchanged.
+ * @typedef {{ calculatorHeading: string, renderCalculator: (calculator: { byHand?: boolean, use?: string }) => string, accuracyHeading: string, renderAccuracy: (facts: Record<string, unknown>) => string }} PageFactsWording
+ * @type {PageFactsWording}
+ */
+export const MECHANICS_WORDING = {
+  calculatorHeading: 'Calculator or by hand?',
+  renderCalculator: renderMechanicsCalculator,
+  accuracyHeading: 'Accuracy and units',
+  renderAccuracy: (facts) => [
+    facts.usesGravity === false ? ACCURACY_WITHOUT_GRAVITY : ACCURACY_WITH_GRAVITY,
+    facts.accuracyNotes,
+    TYPE_THE_NUMBER,
+  ].filter(Boolean).join(' '),
+};
 
 /**
  * The blocks that open a topic page, in order: the roadmap, the prerequisites box, the "builds on" note, and the key
@@ -110,13 +128,8 @@ function renderCalculator(calculator) {
  * @param {{ id: string, needs: string[], externalNeeds: { ref: string, title: string, bookLabel: string, href?: string }[] }} topic
  *   a graph topic (needs are this course's topic ids)
  */
-export function renderPageFacts({ topic, facts, graph, firstLessonId, notesHtml, externalBookNames = {} }) {
+export function renderPageFacts({ topic, facts, graph, firstLessonId, notesHtml, externalBookNames = {}, wording = MECHANICS_WORDING }) {
   const topicWithTitles = { ...topic, titleOf: (id) => graph.get(id).title };
-  const accuracy = [
-    facts.usesGravity === false ? ACCURACY_WITHOUT_GRAVITY : ACCURACY_WITH_GRAVITY,
-    facts.accuracyNotes,
-    TYPE_THE_NUMBER,
-  ].filter(Boolean).join(' ');
   const notes = notesHtml.trim() === '' ? '' : `\n${notesHtml.trim()}`;
   return [
     '{roadmap}',
@@ -124,8 +137,8 @@ export function renderPageFacts({ topic, facts, graph, firstLessonId, notesHtml,
     renderBuildsOn(topicWithTitles, facts.buildsOn, externalBookNames),
     `<div class="key"><p><b>Before you start.</b> <a href="#${firstLessonId}">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> ${facts.examBoards}</p>
-    <p><b>Calculator or by hand?</b> ${renderCalculator(facts.calculator)}</p>${notes}
-    <p><b>Accuracy and units.</b> ${accuracy}</p></div>`,
+    <p><b>${wording.calculatorHeading}</b> ${wording.renderCalculator(facts.calculator)}</p>${notes}
+    <p><b>${wording.accuracyHeading}.</b> ${wording.renderAccuracy(facts)}</p></div>`,
   ].filter(Boolean).join('\n    ');
 }
 
@@ -134,8 +147,8 @@ export function renderPageFacts({ topic, facts, graph, firstLessonId, notesHtml,
  * Returns the html unchanged when the page has no {page-facts}. Run after addHeadingIds (the skip link needs the first
  * lesson's id) and before renderRoadmap (which turns the {roadmap} this writes into the roadmap).
  */
-export function expandPageFacts(html, { slug, topic, graph, externalBookNames }) {
-  return expandPageFactsAt(html, { slug, topic, graph, externalBookNames, firstLessonId: findFirstLessonId(html) });
+export function expandPageFacts(html, { slug, topic, graph, externalBookNames, wording }) {
+  return expandPageFactsAt(html, { slug, topic, graph, externalBookNames, wording, firstLessonId: findFirstLessonId(html) });
 }
 
 /** The id of the first lesson heading ("<h2 id=...>1. Name</h2>"), or undefined. */
@@ -144,7 +157,7 @@ export function findFirstLessonId(html) {
 }
 
 /** expandPageFacts with the first lesson's id given (for a caller whose html has no heading ids yet). */
-export function expandPageFactsAt(html, { slug, topic, graph, externalBookNames, firstLessonId }) {
+export function expandPageFactsAt(html, { slug, topic, graph, externalBookNames, wording, firstLessonId }) {
   const start = html.indexOf(OPEN);
   if (start < 0) return html;
   const end = html.indexOf(CLOSE, start);
@@ -156,6 +169,6 @@ export function expandPageFactsAt(html, { slug, topic, graph, externalBookNames,
   const needRefs = [...topic.needs, ...topic.externalNeeds.map((need) => need.ref)];
   validatePageFacts(topic.id, topic.facts, needRefs);
   if (!firstLessonId) throw new Error(`${slug}: {page-facts} needs a first lesson heading ("<h2>1. Name</h2>") to skip to`);
-  const generated = renderPageFacts({ topic, facts: topic.facts, graph, firstLessonId, notesHtml, externalBookNames });
+  const generated = renderPageFacts({ topic, facts: topic.facts, graph, firstLessonId, notesHtml, externalBookNames, wording });
   return html.slice(0, start) + generated + html.slice(end + CLOSE.length);
 }

@@ -1,0 +1,905 @@
+<main class="book strand-fs-bivariate" data-calc="scientific" data-book-page="topic" data-topic="regression">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Correlation and regression &middot; Part 1</span>
+      <h1>Least squares regression lines</h1>
+      <p class="lead">In A-level Statistics a regression line was always given to you. This page shows where it comes from. You will see what &ldquo;least squares&rdquo; means, find the line of {m:y} on {m:x} from data or from a summary, use it to predict and say when not to, measure how far each point is from the line, find a line from coded data, and meet the second line, of {m:x} on {m:y}.</p>
+      <p class="where-use"><b>Where you will use this:</b> predicting one measurement from another in science, economics and engineering, and as the first model in data science.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Least squares regression lines</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> The data are {m:n} pairs of values {m:(x, y)}, with means {m:bar(x)} and {m:bar(y)}. The Greek capital sigma, &Sigma;, means &ldquo;add up&rdquo;. {m:S_(xx)}, {m:S_(yy)} and {m:S_(xy)} are the three sums from <a href="product-moment-correlation.html">Calculating the product moment correlation coefficient</a>, and {m:r} is that page&rsquo;s correlation coefficient. The regression line of {m:y} on {m:x} is {m:y=a+bx}: {m:b} is its gradient and {m:a} is where it crosses the {m:y}-axis, as in the straight lines of Pure maths (Pure&rsquo;s {m:m} and {m:c} are {m:b} and {m:a} here; on this page {m:c} is used only in lesson 6). In lesson 5, {m:u} and {m:v} are coded values of {m:x} and {m:y}. In lesson 6, the line of {m:x} on {m:y} is {m:x=c+dy}, with gradient {m:d} and constant {m:c}.</p>
+    <p><b>Reading a regression line, again.</b> The A-level Statistics page <a href="../a-level-statistics/bivariate.html">Bivariate data</a> showed how to read a line that is given, and why predictions outside the data are risky. Lesson 3 goes over that briefly.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">The line {m:y=7-3x} is written in the form {m:y=a+bx}. Which is right?</p>
+      <ul class="options">
+        <li data-correct>{m:a=7} and {m:b=-3}</li>
+        <li data-why="b multiplies x, and it keeps its minus sign.">{m:a=7} and {m:b=3}</li>
+        <li data-why="a is the number on its own; b is the number that multiplies x.">{m:a=-3} and {m:b=7}</li>
+      </ul>
+      <ol class="ladder"><li>{m:b} is the number that multiplies {m:x}.</li><li>Keep its sign.</li></ol>
+      <div class="solution"><p>{m:y=7+(-3)x}, so {m:a=7} and {m:b=-3}: the line goes down as {m:x} goes up.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">For 4 pairs, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 10, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 24 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 66. Find {m:S_(xy)}. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the two totals, then divide by {m:n}.</li><li>Take that from the sum of the products.</li></ol>
+      <ul class="wrong">
+        <li data-if="-174">That takes away the product of the totals without dividing it by {m:n=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(xy)=66-frac(10*24, 4)=66-60=6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A regression line was found from data with {m:x} from 10 to 40. Which prediction is an interpolation?</p>
+      <ul class="options">
+        <li data-correct>A prediction at {m:x=25}</li>
+        <li data-why="55 is outside the range 10 to 40 of the data.">A prediction at {m:x=55}</li>
+        <li data-why="0 is outside the range 10 to 40 of the data.">A prediction at {m:x=0}</li>
+      </ul>
+      <ol class="ladder"><li>What range of {m:x} did the data cover?</li><li>Which value is inside it?</li></ol>
+      <div class="solution"><p>Interpolation is a prediction inside the range of the data, and only 25 is between 10 and 40.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="62" data-mode="value">
+      <p class="qtext">The {m:x} values are 2, 3, 7 and 12. Find {m:S_(xx)}. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean first.</li><li>Add the squared gaps from the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="206">That is the sum of the squares of the values. {m:S_(xx)} takes off the square of the total divided by {m:n}.</li>
+      </ul>
+      <div class="solution"><p>The mean is 6, the gaps are {m:-4}, {m:-3}, 1, 6, and {m:S_(xx)=16+9+1+36=62}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The best line: least squares</h2>
+    <p><b>An example first.</b> Four points are (1, 3), (2, 4), (3, 8) and (4, 9). Asha draws the line {m:y=1+2x}. At {m:x=2} her line gives 5, but the point is at 4: it is 1 below the line. Each point has a vertical distance like this from the line. To judge a line, square each distance (so that points below the line count as much as points above it) and add the squares. The smaller the total, the better the line fits.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:least-squares-regression-line|least squares regression line} of {m:y} on {m:x} is the straight line that makes the sum of the squared vertical distances from the points to the line as small as it can be.</p>
+      <ul class="tick">
+        <li>The {term:explanatory-variable|explanatory variable} {m:x} is the one that is set or chosen, or thought to affect the other. The {term:response-variable|response variable} {m:y} is the one that is measured and varies.</li>
+        <li>The line is used to predict {m:y} from {m:x}, so a point&rsquo;s miss is measured up or down, in the {m:y} direction.</li>
+        <li>Every other straight line gives a bigger total. Lesson 2 shows how to find the best one without trying lines one by one.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two lines for the four points</h3>
+      <p>Compare Asha&rsquo;s line {m:y=1+2x} with the line {m:y=0.5+2.2x} for the four points.</p>
+      <ol class="steps"><li>Asha&rsquo;s line gives 3, 5, 7 and 9 at {m:x=1}, 2, 3, 4. The points minus these are 0, {m:-1}, 1, 0, and the squares add up to {m:0+1+1+0=2}.</li><li>The second line gives 2.7, 4.9, 7.1 and 9.3. The points minus these are 0.3, {m:-0.9}, 0.9, {m:-0.3}, and the squares add up to {m:0.09+0.81+0.81+0.09=1.8}.</li></ol>
+      <p>1.8 is less than 2, so the second line fits better by the least squares rule. It is in fact the least squares line for these points: lesson 2 finds it.</p>
+    </div>
+    <figure class="figure-lg">{fig:regression-squares}<figcaption>The four points, the least squares line {m:y=0.5+2.2x}, and the vertical distance from each point to that line.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Three points are (0, 2), (2, 3) and (4, 7). Judge the line {m:y=1.5+1.5x}.</p>
+      <ol class="steps"><li>At {m:x=0} the line gives 1.5, and at {m:x=4} it gives 7.5. At {m:x=2} it gives <span class="blank" data-answers="4.5">___</span>.</li><li>The vertical distances are 0.5, {m:-1.5} and {m:-0.5}, so the sum of their squares is <span class="blank" data-answers="2.75">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:1.5+1.5*2=4.5}, and {m:0.25+2.25+0.25=2.75}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: least squares</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A gardener chooses how much water each pot gets, and measures how tall each plant grows. Which is the explanatory variable?</p>
+      <ul class="options">
+        <li data-correct>The amount of water</li>
+        <li data-why="The height is measured to see how it responds: it is the response variable.">The height of the plant</li>
+        <li data-why="The number of pots is the sample size, not a variable on an axis.">The number of pots</li>
+      </ul>
+      <ol class="ladder"><li>Which one does the gardener choose?</li><li>Which one is measured afterwards?</li></ol>
+      <div class="solution"><p>The gardener sets the water, and the height responds to it. So the water is the explanatory variable.</p></div>
+    </div>
+    <div class="q" data-answers="4.45" data-mode="value">
+      <p class="qtext">Three points are (1, 4.5), (3, 6) and (5, 11). For the line {m:y=3+1.2x}, find the sum of the squares of the vertical distances from the points to the line. Type the number only.</p>
+      <ol class="ladder"><li>Work out what the line gives at each {m:x}.</li><li>Take each of those from the point&rsquo;s {m:y}, square, then add.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.7">That adds the distances without squaring them first.</li>
+      </ul>
+      <div class="solution"><p>The line gives 4.2, 6.6 and 9. The distances are 0.3, {m:-0.6} and 2, and {m:0.09+0.36+4=4.45}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which distances does the line of {m:y} on {m:x} make as small as it can, in total, once each is squared?</p>
+      <ul class="options">
+        <li data-correct>The distances straight up or down from each point to the line</li>
+        <li data-why="Distances across, parallel to the x-axis, are for the line of x on y in lesson 6.">The distances straight across from each point to the line</li>
+        <li data-why="The shortest distance to the line is not the one used: the line predicts y.">The shortest distances from each point to the line</li>
+      </ul>
+      <ol class="ladder"><li>Which variable does the line predict?</li><li>In which direction is a miss in that variable measured?</li></ol>
+      <div class="solution"><p>The line predicts {m:y}, so each miss is measured in the {m:y} direction: vertically.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For 6 points, the least squares line of {m:y} on {m:x} has a sum of squared vertical distances of 7.3. Another line is drawn for the same points. What can its sum be?</p>
+      <ul class="options">
+        <li data-correct>More than 7.3</li>
+        <li data-why="The least squares line has the smallest sum of any line, so no other line can do better.">Less than 7.3</li>
+        <li data-why="It cannot be less: the least squares line has the smallest sum of any line.">It could be more or less than 7.3</li>
+      </ul>
+      <ol class="ladder"><li>What does &ldquo;least squares&rdquo; mean?</li><li>Can another line have a smaller sum?</li></ol>
+      <div class="solution"><p>No straight line has a smaller sum than the least squares line, so another line&rsquo;s sum is more than 7.3.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Finding the line of y on x</h2>
+    <p><b>An example first.</b> A farmer puts a chosen amount {m:x} of fertiliser (in grams per square metre) on five plots and measures the yield {m:y} of each (in kilograms). She chose {m:x}, so {m:x} is the explanatory variable. The mean amount is {m:bar(x)=30} and the mean yield is {m:bar(y)=4.3}.</p>
+    <div class="data-region" role="region" aria-label="Fertiliser and yield on five plots" tabindex="0">
+    <table class="data-table">
+      <caption>Fertiliser and yield on five plots</caption>
+      <thead><tr><th scope="col">Plot</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Fertiliser, x</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr>
+        <tr><th scope="row">Yield, y</th><td>3.1</td><td>3.8</td><td>4.2</td><td>5.0</td><td>5.4</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the least squares regression line of {m:y} on {m:x} is {m:y=a+bx}, where</p>
+      <p>{md:b=frac(S_(xy), S_(xx))}</p>
+      <p>{md:a=bar(y)-b bar(x)}</p>
+      <ul class="tick">
+        <li>The line always passes through the mean point {m:(bar(x), bar(y))}. Putting {m:x=bar(x)} into {m:y=a+bx} gives {m:bar(y)}, and that is where the formula for {m:a} comes from.</li>
+        <li>{m:b} has the sign of {m:S_(xy)}: an upward line for positive correlation, a downward one for negative.</li>
+        <li>Why these make the sum of squares smallest is shown in Why it works, near the end of the page.</li>
+        <li>Your calculator&rsquo;s paired-data (two-variable) statistics mode gives {m:a} and {m:b} directly. Use it to check, and show the sums when a question asks for working.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the farmer&rsquo;s line</h3>
+      <p>Find the regression line of {m:y} on {m:x} for the fertiliser data.</p>
+      <ol class="steps"><li>The {m:x} gaps from 30 are {m:-20}, {m:-10}, 0, 10, 20, so {m:S_(xx)=400+100+0+100+400=1000}.</li><li>The {m:y} gaps from 4.3 are {m:-1.2}, {m:-0.5}, {m:-0.1}, 0.7, 1.1. The products of the pairs of gaps are 24, 5, 0, 7 and 22, so {m:S_(xy)=58}.</li><li>{m:b=frac(58, 1000)=0.058}.</li><li>{m:0.058*30=1.74}, so {m:a=4.3-1.74=2.56}.</li></ol>
+      <p>The line is {m:y=2.56+0.058x}.</p>
+    </div>
+    <p><b>Back to lesson 1.</b> For Asha&rsquo;s four points the means are 2.5 and 6, {m:S_(xx)=5} and {m:S_(xy)=11}, so {m:b=2.2} and {m:a=6-5.5=0.5}: the line {m:y=0.5+2.2x} that fitted best there.</p>
+    <div class="worked">
+      <h3>Worked example: the line from a summary</h3>
+      <p>For 8 vans, {m:x} is the age in years and {m:y} the yearly repair cost in tens of pounds. {m:n=8}, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 48, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 320, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 200, <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 1260. Find the regression line of {m:y} on {m:x}.</p>
+      <ol class="steps"><li>{m:S_(xx)=320-frac(48^2, 8)=320-288=32}.</li><li>{m:frac(48*200, 8)=1200}, so {m:S_(xy)=1260-1200=60}.</li><li>{m:b=frac(60, 32)=1.875}. The means are {m:bar(x)=6} and {m:bar(y)=25}.</li><li>{m:a=25-1.875*6=25-11.25=13.75}.</li></ol>
+      <p>The line is {m:y=13.75+1.875x}. You do not need the sum of the {m:y^2} values: {m:S_(yy)} is not in the line.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:n=10}, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 30, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 110, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 150, <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 490.</p>
+      <ol class="steps"><li>{m:S_(xx)=110-frac(30^2, 10)=} <span class="blank" data-answers="20">___</span>.</li><li>{m:S_(xy)=490-frac(30*150, 10)=} <span class="blank" data-answers="40">___</span>.</li><li>So {m:b=} <span class="blank" data-answers="2">___</span>.</li><li>The means are 3 and 15, so {m:a=} <span class="blank" data-answers="9">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:110-90=20} and {m:490-450=40}. {m:b=frac(40, 20)=2}, and {m:a=15-2*3=9}: the line is {m:y=9+2x}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the line of y on x</h2>
+    <div class="q" data-answers="-0.7" data-mode="value">
+      <p class="qtext">A data set has {m:S_(xx)=50}, {m:S_(yy)=40} and {m:S_(xy)=-35}. Find the gradient {m:b} of the regression line of {m:y} on {m:x}. Type the number only.</p>
+      <ol class="ladder"><li>Which two sums go into {m:b}?</li><li>Divide, and keep the sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.875">That divides by {m:S_(yy)}. The line of {m:y} on {m:x} divides by {m:S_(xx)}.</li>
+      </ul>
+      <div class="solution"><p>{m:b=frac(-35, 50)=-0.7}.</p></div>
+    </div>
+    <div class="q" data-answers="10.8" data-mode="value">
+      <p class="qtext">A regression line of {m:y} on {m:x} has gradient {m:b=1.6}. The means are {m:bar(x)=12} and {m:bar(y)=30}. Find {m:a}. Type the number only.</p>
+      <ol class="ladder"><li>The line passes through the mean point.</li><li>{m:a=bar(y)-b bar(x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-36">That swaps the means: it works out {m:bar(x)-b bar(y)}.</li>
+        <li data-if="49.2">That adds {m:b bar(x)}. Take it away.</li>
+      </ul>
+      <div class="solution"><p>{m:a=30-1.6*12=30-19.2=10.8}.</p></div>
+    </div>
+    <div class="q" data-answers="1.35" data-mode="value">
+      <p class="qtext">The {m:x} values are 3, 5, 7, 9, 11 and the {m:y} values are 6, 8, 11, 13, 17. Find the gradient {m:b} of the regression line of {m:y} on {m:x}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the two means, then the gaps.</li><li>Find {m:S_(xx)} and {m:S_(xy)}, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.73;0.7297;27/37">That divides by {m:S_(yy)}. The gradient of {m:y} on {m:x} divides by {m:S_(xx)}.</li>
+      </ul>
+      <div class="solution"><p>The means are 7 and 11. The {m:x} gaps are {m:-4}, {m:-2}, 0, 2, 4 and the {m:y} gaps are {m:-5}, {m:-3}, 0, 2, 6. {m:S_(xx)=40} and {m:S_(xy)=20+6+0+4+24=54}, so {m:b=frac(54, 40)=1.35}.</p></div>
+    </div>
+    <div class="q" data-answers="3.8" data-mode="value">
+      <p class="qtext">For 6 pairs, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 21, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 91, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 48 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 189. Find {m:a} in the regression line of {m:y} on {m:x}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:S_(xx)} and {m:S_(xy)}, then {m:b}.</li><li>Then use the means to find {m:a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6.1">That swaps the means: it works out {m:bar(x)-b bar(y)}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(xx)=91-73.5=17.5} and {m:S_(xy)=189-168=21}, so {m:b=1.2}. The means are 3.5 and 8, so {m:a=8-1.2*3.5=8-4.2=3.8}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Using and interpreting the line</h2>
+    <p><b>An example first.</b> The farmer&rsquo;s line is {m:y=2.56+0.058x}, from plots with 10 to 50 grams of fertiliser per square metre. The 0.058 says each extra gram per square metre goes with 0.058 kg more yield, on average. The 2.56 is the predicted yield with no fertiliser at all, but {m:x=0} is outside the range of her data.</p>
+    <div class="key">
+      <p><b>Key idea:</b> say what {m:b} and {m:a} mean in the context, with units, and be careful where you predict.</p>
+      <ul class="tick">
+        <li>{m:b} is the predicted change in {m:y} for each increase of 1 in {m:x}. A change of {m:k} in {m:x} predicts a change of {m:bk} in {m:y}.</li>
+        <li>{m:a} is the predicted {m:y} when {m:x=0}. It often has no sensible meaning, because 0 is outside the data.</li>
+        <li>{term:interpolation|Interpolation}, predicting inside the range of the {m:x} data, is reasonable when the points lie close to the line ({m:r} close to 1 or {m:-1}).</li>
+        <li>{term:extrapolation|Extrapolation}, predicting outside that range, is unreliable: nothing shows the straight line goes on.</li>
+        <li>The gradient {m:b} is not a correlation coefficient. It depends on the units, and can be any size.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a prediction inside the data</h3>
+      <p>Predict the yield of a plot given 25 grams of fertiliser per square metre, and comment on how reliable it is.</p>
+      <ol class="steps"><li>{m:y=2.56+0.058*25=2.56+1.45=4.01}, so about 4.01 kg.</li><li>25 is inside the range 10 to 50, so this is interpolation, and the five points lie close to the line. The prediction is reasonably reliable.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a prediction outside the data</h3>
+      <p>The farmer wonders about 200 grams per square metre. Comment.</p>
+      <ol class="steps"><li>200 is far outside the range 10 to 50: this would be extrapolation.</li><li>Too much fertiliser can harm a crop, so the straight-line pattern may not go on. The line should not be used there.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For 12 sunflowers aged 1 to 9 weeks, the regression line of {m:y}, the height in cm, on {m:x}, the age in weeks, is {m:y=14+6.5x}.</p>
+      <ol class="steps"><li>The predicted height of a sunflower aged 4 weeks is <span class="blank" data-answers="40">___</span> cm.</li><li>Three more weeks of age go with a predicted rise in height of <span class="blank" data-answers="19.5">___</span> cm.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:14+6.5*4=14+26=40}. A rise of 3 in {m:x} predicts a rise of {m:6.5*3=19.5} in {m:y}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: using the line</h2>
+    <div class="q" data-answers="134.4" data-mode="value">
+      <p class="qtext">For 15 cyclists riding at speeds from 10 to 30 km per hour, the regression line of {m:y}, the heart rate in beats per minute, on {m:x}, the speed in km per hour, is {m:y=64+3.2x}. Predict the heart rate at 22 km per hour. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=22} into the line.</li><li>Remember to add the 64.</li></ol>
+      <ul class="wrong">
+        <li data-if="70.4">That is {m:3.2*22} on its own. Add the 64 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:64+3.2*22=64+70.4=134.4} beats per minute.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a school, the regression line of {m:y}, the gas used in a month in kWh, on {m:x}, the mean outdoor temperature that month in &deg;C, is {m:y=9200-850x}. What does the {m:-850} mean?</p>
+      <ul class="options">
+        <li data-correct>Each extra degree goes with a predicted fall in gas use of 850 kWh a month</li>
+        <li data-why="The gas used at 0 degrees is a, at x = 0, not b.">At 0 &deg;C the school is predicted to use 850 kWh a month</li>
+        <li data-why="b is not a correlation coefficient: it depends on the units.">The correlation between temperature and gas use is &minus;850</li>
+      </ul>
+      <ol class="ladder"><li>Which letter does {m:-850} multiply?</li><li>What does the gradient mean?</li></ol>
+      <div class="solution"><p>{m:-850} is the gradient: each increase of 1 &deg;C predicts a change of {m:-850} kWh, a fall of 850 kWh a month.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A shop found a regression line of weekly sales on weekly advertising spend from weeks when it spent &pound;1000 to &pound;5000. It uses the line to predict sales for a spend of &pound;20&thinsp;000. What is the best comment?</p>
+      <ul class="options">
+        <li data-correct>It is extrapolation, far outside the data, so the prediction is unreliable</li>
+        <li data-why="A spend of 20 000 is outside 1000 to 5000, so it is not interpolation.">It is interpolation, so the prediction is reliable</li>
+        <li data-why="A straight line found from small spends need not hold for much larger ones.">It is reliable, because the line goes on for ever</li>
+      </ul>
+      <ol class="ladder"><li>What range of spends did the data cover?</li><li>Is &pound;20&thinsp;000 inside it?</li></ol>
+      <div class="solution"><p>&pound;20&thinsp;000 is far beyond &pound;5000, so this is extrapolation: the pattern may not continue, and the prediction is unreliable.</p></div>
+    </div>
+    <div class="q" data-answers="7.6" data-mode="value">
+      <p class="qtext">A regression line, from data with {m:x} from 20 to 60, is {m:y=2.4+0.95x}. By how much does the predicted {m:y} go up when {m:x} goes up by 8? Type the number only.</p>
+      <ol class="ladder"><li>What does the gradient tell you?</li><li>Multiply it by the change in {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the prediction at {m:x=8}. The change is the gradient times 8.</li>
+      </ul>
+      <div class="solution"><p>Each increase of 1 in {m:x} adds 0.95, so 8 adds {m:0.95*8=7.6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Residuals [Edexcel, MEI]</h2>
+    <p>This lesson is for Edexcel and OCR MEI; the residual sum of squares at the end is for Edexcel. OCR A does not mention residuals, so OCR A students can read it without practising it. Check your own board&rsquo;s specification.</p>
+    <p><b>An example first.</b> A courier records the number of parcels {m:x} on six short rounds and the time {m:y} in minutes each round took. The regression line of {m:y} on {m:x} is {m:y=20.8+2.6x}. On the round with 8 parcels the line predicts {m:20.8+2.6*8=41.6} minutes, but the round took 37: it was 4.6 minutes quicker than the line says.</p>
+    <div class="data-region" role="region" aria-label="Parcels and minutes on six rounds" tabindex="0">
+    <table class="data-table">
+      <caption>Parcels and minutes on six rounds</caption>
+      <thead><tr><th scope="col">Round</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Parcels, x</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td></tr>
+        <tr><th scope="row">Minutes, y</th><td>26</td><td>32</td><td>38</td><td>37</td><td>48</td><td>53</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:residual|residual} of a point is its observed {m:y} minus the {m:y} the line predicts at its {m:x}.</p>
+      <ul class="tick">
+        <li>A point above the line has a positive residual, and a point below it a negative one.</li>
+        <li>The residuals of a least squares line add up to 0, because the line passes through the mean point.</li>
+        <li>A residual much bigger in size than the rest picks out an unusual point. A plot of the residuals against {m:x} should look like random scatter about 0; a curve in it says a straight line is the wrong model.</li>
+        <li>[Edexcel] The {term:residual-sum-of-squares|residual sum of squares} is the sum of the squared residuals, the total that least squares makes smallest. A quicker form is below; Why it works shows where it comes from.</li>
+      </ul>
+      <p>{md:"RSS"=S_(yy)-frac((S_(xy))^2, S_(xx))}</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the courier&rsquo;s residuals</h3>
+      <p>Find the residual of each round, and say which round is unusual.</p>
+      <ol class="steps"><li>The line predicts 26, 31.2, 36.4, 41.6, 46.8 and 52 for 2, 4, 6, 8, 10 and 12 parcels.</li><li>Observed minus predicted: the residuals are 0, 0.8, 1.6, {m:-4.6}, 1.2 and 1. They add up to 0.</li><li>Five residuals are within 2 minutes of 0. The round with 8 parcels, at {m:-4.6}, stands out.</li></ol>
+      <p>That round was unusually quick: perhaps the parcels were all in one street. The courier could check before trusting it.</p>
+    </div>
+    <figure class="figure-lg">{fig:regression-residual-plot}<figcaption>The six residuals plotted against the number of parcels. One sits far below the rest.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the residual sum of squares [Edexcel]</h3>
+      <p>Find the residual sum of squares for the courier&rsquo;s data, in two ways. For these data {m:S_(xx)=70}, {m:S_(yy)=500} and {m:S_(xy)=182}.</p>
+      <ol class="steps"><li>From the residuals, the squares are 0, 0.64, 2.56, 21.16, 1.44 and 1, which add up to 26.8.</li><li>From the quicker form: {m:frac(182^2, 70)=473.2}, so {m:"RSS"=500-473.2=26.8}, the same.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The regression line of {m:y} on {m:x} for a data set is {m:y=5+1.5x}. One point is (4, 10.2).</p>
+      <ol class="steps"><li>At {m:x=4} the line predicts <span class="blank" data-answers="11">___</span>.</li><li>The residual of the point is <span class="blank" data-answers="-0.8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:5+1.5*4=11}, and the residual is {m:10.2-11=-0.8}: the point is below the line.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: residuals [Edexcel, MEI]</h2>
+    <div class="q" data-answers="2.9" data-mode="value">
+      <p class="qtext">The regression line of {m:y} on {m:x} is {m:y=40-2.5x}. Find the residual of the point (6, 27.9). Type the number only.</p>
+      <ol class="ladder"><li>Find what the line predicts at {m:x=6}.</li><li>Residual = observed minus predicted.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2.9">That is predicted minus observed. A residual is observed minus predicted.</li>
+      </ul>
+      <div class="solution"><p>The line predicts {m:40-2.5*6=25}, so the residual is {m:27.9-25=2.9}.</p></div>
+    </div>
+    <div class="q" data-answers="23" data-mode="value">
+      <p class="qtext">[Edexcel] A data set has {m:S_(xx)=20}, {m:S_(yy)=68} and {m:S_(xy)=-30}. Find the residual sum of squares. Type the number only.</p>
+      <ol class="ladder"><li>Square {m:S_(xy)} first.</li><li>Divide by {m:S_(xx)}, then take it from {m:S_(yy)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="69.5">That does not square {m:S_(xy)}. Square it before dividing by {m:S_(xx)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac((-30)^2, 20)=frac(900, 20)=45}, so the residual sum of squares is {m:68-45=23}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A plot of the residuals against {m:x} shows them high at both ends and low in the middle, in a clear curve. What does that suggest?</p>
+      <ul class="options">
+        <li data-correct>A straight line is not a good model for these data</li>
+        <li data-why="A good straight-line fit gives residuals scattered at random about 0, with no pattern.">The straight line fits the data well</li>
+        <li data-why="A curve runs through all the residuals, so it is not one unusual point.">One point is unusual</li>
+      </ul>
+      <ol class="ladder"><li>What should the residuals look like for a good straight-line fit?</li><li>Is a curve random scatter?</li></ol>
+      <div class="solution"><p>The residuals should be random scatter about 0. A clear curve means the data bend, so a straight line is the wrong shape.</p></div>
+    </div>
+    <div class="q" data-answers="1.1" data-mode="value">
+      <p class="qtext">Five points have a least squares regression line of {m:y} on {m:x}. Four of their residuals are 1.3, {m:-0.7}, 0.4 and {m:-2.1}. Find the fifth residual. Type the number only.</p>
+      <ol class="ladder"><li>What do the residuals of a least squares line add up to?</li><li>Add the four you know.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.1">That is the total of the four. The fifth must cancel it.</li>
+      </ul>
+      <div class="solution"><p>The four add up to {m:-1.1}. All five add up to 0, so the fifth is 1.1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Coded data [OCR A]</h2>
+    <p>This lesson is for OCR A, which names coding in regression. Other boards can read it without practising it.</p>
+    <p><b>An example first.</b> A baker weighs five loaves, {m:x} grams, and times how long each takes to bake, {m:y} minutes. To make the numbers small she codes them: {m:u=frac(x-200, 10)} and {m:v=y-30}.</p>
+    <div class="data-region" role="region" aria-label="Loaf masses and baking times, with coded values" tabindex="0">
+    <table class="data-table">
+      <caption>Loaf masses and baking times, with coded values</caption>
+      <thead><tr><th scope="col">Loaf</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mass, x</th><td>210</td><td>220</td><td>240</td><td>250</td><td>280</td></tr>
+        <tr><th scope="row">Time, y</th><td>34</td><td>36</td><td>37</td><td>36</td><td>39</td></tr>
+        <tr><th scope="row">u</th><td>1</td><td>2</td><td>4</td><td>5</td><td>8</td></tr>
+        <tr><th scope="row">v</th><td>4</td><td>6</td><td>7</td><td>6</td><td>9</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> find the regression line of {m:v} on {m:u} from the coded values, then decode it.</p>
+      <ul class="tick">
+        <li>To decode, put the codings in place of {m:u} and {m:v}, then rearrange to {m:y=a+bx}.</li>
+        <li>Unlike {m:r}, the gradient does change when a variable is multiplied or divided: here {m:u} divides {m:x} by 10, so {m:y} per gram is a tenth of {m:v} per unit of {m:u}.</li>
+        <li>Adding or taking away a number moves the line but does not change its gradient.</li>
+        <li>Never mix coded and uncoded values in one formula.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the baker&rsquo;s line</h3>
+      <p>Find the regression line of {m:y} on {m:x} using the coded values.</p>
+      <ol class="steps"><li>{m:bar(u)=4} and {m:bar(v)=6.4}. The {m:u} gaps are {m:-3}, {m:-2}, 0, 1, 4, so {m:S_(uu)=30}.</li><li>The {m:v} gaps are {m:-2.4}, {m:-0.4}, 0.6, {m:-0.4}, 2.6, so {m:S_(uv)=7.2+0.8+0-0.4+10.4=18}.</li><li>The gradient is {m:frac(18, 30)=0.6} and the constant is {m:6.4-0.6*4=4}: the coded line is {m:v=4+0.6u}.</li><li>Decode: {md:y-30=4+0.6*frac(x-200, 10)}</li><li>{m:0.6*frac(x-200, 10)=0.06x-12}, so {m:y-30=0.06x-8}.</li></ol>
+      <p>The line is {m:y=22+0.06x}: each extra gram adds about 0.06 minutes of baking.</p>
+    </div>
+    <figure class="figure-lg">{fig:regression-decoded}<figcaption>The five loaves in their own units, with the decoded line.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Data are coded with {m:u=x-50} and {m:v=frac(y, 4)}. The regression line of {m:v} on {m:u} is {m:v=3+0.5u}.</p>
+      <ol class="steps"><li>Put in the codings: {m:frac(y, 4)=3+0.5(x-50)}, which is {m:0.5x-22}.</li><li>Multiply by 4: the gradient of the line of {m:y} on {m:x} is <span class="blank" data-answers="2">___</span> and its constant is <span class="blank" data-answers="-88">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4*0.5=2} and {m:4*(-22)=-88}, so the line is {m:y=-88+2x}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: coded data [OCR A]</h2>
+    <div class="q" data-answers="-25" data-mode="value">
+      <p class="qtext">Values of {m:x} are coded with {m:u=x-1000}, and {m:y} is not coded. The regression line of {m:y} on {m:u} is {m:y=5+0.03u}. Find {m:a} in the regression line {m:y=a+bx}. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x-1000} in place of {m:u}.</li><li>Multiply out the bracket and collect the numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the coded line&rsquo;s constant. Put {m:x-1000} in place of {m:u} first.</li>
+        <li data-if="35">Check the sign: {m:0.03*(-1000)} is {m:-30}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=5+0.03(x-1000)=5+0.03x-30}, so {m:y=-25+0.03x} and {m:a=-25}.</p></div>
+    </div>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">Data are coded with {m:u=frac(x, 10)} and {m:v=frac(y, 5)}. The regression line of {m:v} on {m:u} is {m:v=2+0.8u}. Find the gradient {m:b} of the regression line of {m:y} on {m:x}. Type the number only.</p>
+      <ol class="ladder"><li>Put the codings in place of {m:u} and {m:v}.</li><li>Multiply both sides by 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8">That is the coded gradient. Decode it first.</li>
+        <li data-if="1.6">That turns the coding the wrong way round: multiply by 5 and divide by 10.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(y, 5)=2+0.08x}, so {m:y=10+0.4x} and {m:b=0.4}.</p></div>
+    </div>
+    <div class="q" data-answers="2.8" data-mode="value">
+      <p class="qtext">Data are coded with {m:u=x-300} and {m:v=frac(y-70, 2)}. The regression line of {m:v} on {m:u} has gradient 1.4. Find the gradient of the regression line of {m:y} on {m:x}. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:y} in terms of {m:v}, and {m:x} in terms of {m:u}.</li><li>Which coding multiplies or divides?</li></ol>
+      <ul class="wrong">
+        <li data-if="1.4">That is the coded gradient. {m:y=70+2v}, so every change in {m:v} is doubled in {m:y}.</li>
+        <li data-if="0.7">That turns the coding the wrong way round: {m:y} is 2 times {m:v}, plus 70.</li>
+      </ul>
+      <div class="solution"><p>{m:y=70+2v} and {m:x=u+300}. Taking 300 away changes no gaps, and each {m:y} gap is 2 times the {m:v} gap, so the gradient is {m:2*1.4=2.8}.</p></div>
+    </div>
+    <div class="q" data-answers="77.6" data-mode="value">
+      <p class="qtext">Data are coded with {m:u=x-20} and {m:v=y-100}. For 5 pairs, <math alttext="sum of u"><mo>&Sigma;</mo><mi>u</mi></math> = 10, <math alttext="sum of u squared"><mo>&Sigma;</mo><msup><mi>u</mi><mn>2</mn></msup></math> = 30, <math alttext="sum of v"><mo>&Sigma;</mo><mi>v</mi></math> = 20 and <math alttext="sum of u v"><mo>&Sigma;</mo><mi>u</mi><mi>v</mi></math> = 52. Find {m:a} in the regression line of {m:y} on {m:x}. Type the number only.</p>
+      <ol class="ladder"><li>Find the coded line of {m:v} on {m:u} first.</li><li>Then put in the codings and collect the numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="101.6">That leaves out the {m:-24} from multiplying out {m:1.2(x-20)}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(uu)=30-20=10} and {m:S_(uv)=52-40=12}, so the coded gradient is 1.2 and the constant is {m:4-1.2*2=1.6}. Then {m:y-100=1.6+1.2(x-20)}, so {m:y=77.6+1.2x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. The line of x on y, and which line to use [OCR A, MEI]</h2>
+    <p>This lesson is for OCR MEI, which names the line of {m:x} on {m:y}, and for OCR A, whose specification implies it. Edexcel leaves it out. Check your own board&rsquo;s specification.</p>
+    <p><b>An example first.</b> Six adults have their height {m:x} and arm span {m:y} measured, in centimetres. Nobody chose either value: both are random. Sometimes you want to predict arm span from height, and sometimes height from arm span.</p>
+    <div class="data-region" role="region" aria-label="Heights and arm spans of six adults" tabindex="0">
+    <table class="data-table">
+      <caption>Heights and arm spans of six adults</caption>
+      <thead><tr><th scope="col">Adult</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Height, x</th><td>171</td><td>169</td><td>178</td><td>165</td><td>167</td><td>170</td></tr>
+        <tr><th scope="row">Arm span, y</th><td>170</td><td>167</td><td>173</td><td>164</td><td>161</td><td>173</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the regression line of {m:x} on {m:y} is {m:x=c+dy}. It makes the sum of the squared horizontal distances smallest, so the roles of {m:x} and {m:y} swap:</p>
+      <p>{md:d=frac(S_(xy), S_(yy))}</p>
+      <p>{md:c=bar(x)-d bar(y)}</p>
+      <ul class="tick">
+        <li>Both lines pass through the mean point {m:(bar(x), bar(y))}, so they cross there.</li>
+        <li>To predict {m:y} from {m:x}, use the line of {m:y} on {m:x}. To predict {m:x} from {m:y}, use the line of {m:x} on {m:y}. Rearranging one line does not give the other.</li>
+        <li>If {m:x} is controlled (set by the experimenter), it is not random, and only the line of {m:y} on {m:x} makes sense.</li>
+        <li>The closer the points are to a straight line, the closer together the two lines are.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: both lines for the six adults</h3>
+      <p>Find the regression line of {m:y} on {m:x} and the regression line of {m:x} on {m:y}.</p>
+      <ol class="steps"><li>{m:bar(x)=170} and {m:bar(y)=168}. The {m:x} gaps are 1, {m:-1}, 8, {m:-5}, {m:-3}, 0, so {m:S_(xx)=1+1+64+25+9+0=100}.</li><li>The {m:y} gaps are 2, {m:-1}, 5, {m:-4}, {m:-7}, 5, so {m:S_(yy)=4+1+25+16+49+25=120}.</li><li>The products of the pairs of gaps are 2, 1, 40, 20, 21 and 0, so {m:S_(xy)=84}.</li><li>{m:y} on {m:x}: {m:b=frac(84, 100)=0.84} and {m:a=168-0.84*170=25.2}, so {m:y=25.2+0.84x}.</li><li>{m:x} on {m:y}: {m:d=frac(84, 120)=0.7} and {m:c=170-0.7*168=52.4}, so {m:x=52.4+0.7y}.</li></ol>
+      <p>Check: both lines give the mean point. {m:25.2+0.84*170=168} and {m:52.4+0.7*168=170}.</p>
+    </div>
+    <figure class="figure-lg">{fig:regression-both-lines}<figcaption>The six adults with both regression lines, which cross at the mean point (dashed: y on x; solid: x on y).</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A data set has {m:S_(xx)=20}, {m:S_(yy)=80}, {m:S_(xy)=32}, {m:bar(x)=5} and {m:bar(y)=12}. Find the line of {m:x} on {m:y}.</p>
+      <ol class="steps"><li>{m:d=frac(32, 80)=} <span class="blank" data-answers="0.4">___</span>.</li><li>{m:c=5-d*12=} <span class="blank" data-answers="0.2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(32, 80)=0.4}, and {m:5-4.8=0.2}, so {m:x=0.2+0.4y}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the line of x on y [OCR A, MEI]</h2>
+    <div class="q" data-answers="0.64" data-mode="value">
+      <p class="qtext">A data set has {m:S_(xx)=50}, {m:S_(yy)=75} and {m:S_(xy)=48}. Find the gradient {m:d} of the regression line of {m:x} on {m:y}. Type the number only.</p>
+      <ol class="ladder"><li>The line of {m:x} on {m:y} swaps the roles of {m:x} and {m:y}.</li><li>Which sum is the denominator?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.96">That divides by {m:S_(xx)}, which gives the gradient of {m:y} on {m:x}. Divide by {m:S_(yy)}.</li>
+      </ul>
+      <div class="solution"><p>{m:d=frac(48, 75)=0.64}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The regression line of {m:x} on {m:y} has gradient {m:d=0.5}. The means are {m:bar(x)=20} and {m:bar(y)=26}. Find {m:c}. Type the number only.</p>
+      <ol class="ladder"><li>The line passes through the mean point.</li><li>{m:c=bar(x)-d bar(y)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That swaps the means. For {m:x} on {m:y}, take {m:d bar(y)} from {m:bar(x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:c=20-0.5*26=20-13=7}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Thirty students each sit two tests; {m:x} is the mark in test 1 and {m:y} the mark in test 2. One student missed test 1. Which line should be used to estimate her test 1 mark from her test 2 mark?</p>
+      <ul class="options">
+        <li data-correct>The regression line of {m:x} on {m:y}</li>
+        <li data-why="Rearranging the line of y on x does not give the line of x on y: it makes the wrong distances small.">The line of {m:y} on {m:x}, rearranged to give {m:x}</li>
+        <li data-why="Both marks are random, so the line of x on y can be used, and it is the right one here.">Neither: no line can predict {m:x}</li>
+      </ul>
+      <ol class="ladder"><li>Which variable is to be predicted?</li><li>Are both marks random?</li></ol>
+      <div class="solution"><p>Both marks are random and {m:x} is to be predicted from {m:y}, so use the line of {m:x} on {m:y}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two regression lines are drawn for one data set. When are they exactly the same line?</p>
+      <ul class="options">
+        <li data-correct>When {m:r=1} or {m:r=-1}</li>
+        <li data-why="With r = 0 the two lines are at right angles: one is flat and the other upright.">When {m:r=0}</li>
+        <li data-why="They always share the mean point, but in general they have different gradients.">Always</li>
+      </ul>
+      <ol class="ladder"><li>When does every point lie on one straight line?</li><li>Then which line does each method find?</li></ol>
+      <div class="solution"><p>If every point lies on one straight line ({m:r=1} or {m:r=-1}), both methods find that line, with no distances left at all.</p></div>
+    </div>
+    <div class="q" data-answers="21.2" data-mode="value">
+      <p class="qtext">For a sample in which both variables are random, the regression line of {m:x} on {m:y} is {m:x=3.2+0.45y}. Estimate {m:x} when {m:y=40}. Type the number only.</p>
+      <ol class="ladder"><li>This line gives {m:x} from {m:y}.</li><li>Put {m:y=40} into it.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That is {m:0.45*40} on its own. Add the 3.2 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:x=3.2+0.45*40=3.2+18=21.2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the line back to the data</h2>
+    <p>So far you have started with the data and found the line. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the data to the line; from a point and the line to its residual.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the line and one mean to the other mean; from a residual and the line to the observed value (for Edexcel and OCR MEI).</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the line passes through {m:(bar(x), bar(y))}, so {m:bar(y)=a+b bar(x)}. And, for Edexcel and OCR MEI, a residual is observed minus predicted, so the observed value is the predicted value plus the residual.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the missing mean</h3>
+      <p>The regression line of {m:y} on {m:x} is {m:y=12+0.8x}, and {m:bar(x)=15}. Find {m:bar(y)}.</p>
+      <ol class="steps"><li>The mean point is on the line: {m:bar(y)=12+0.8*15=24}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a residual to the data [Edexcel, MEI]</h3>
+      <p>The regression line of {m:y} on {m:x} is {m:y=3.5+2x}. The point with {m:x=6} has residual 1.3. Find its {m:y}.</p>
+      <ol class="steps"><li>The line predicts {m:3.5+2*6=15.5}.</li><li>Observed = predicted + residual = {m:15.5+1.3=16.8}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The regression line of {m:y} on {m:x} is {m:y=50-2.5x}, and {m:bar(y)=30}. Find {m:bar(x)}.</p>
+      <ol class="steps"><li>{m:30=50-2.5 bar(x)}, so {m:2.5 bar(x)=} <span class="blank" data-answers="20">___</span>.</li><li>So {m:bar(x)=} <span class="blank" data-answers="8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:50-30=20} and {m:frac(20, 2.5)=8}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="19.9" data-mode="value">
+      <p class="qtext">The regression line of {m:y} on {m:x} is {m:y=4.5+2.2x}, and {m:bar(x)=7}. Find {m:bar(y)}. Type the number only.</p>
+      <ol class="ladder"><li>Which point is always on the line?</li><li>Put {m:bar(x)} into the line.</li></ol>
+      <ul class="wrong">
+        <li data-if="15.4">That is {m:2.2*7} on its own. Add the 4.5 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(y)=4.5+2.2*7=4.5+15.4=19.9}.</p></div>
+    </div>
+    <div class="q" data-answers="15.6" data-mode="value">
+      <p class="qtext">[Edexcel, MEI] The regression line of {m:y} on {m:x} is {m:y=30-1.5x}. The point with {m:x=8} has residual {m:-2.4}. Find its {m:y}. Type the number only.</p>
+      <ol class="ladder"><li>Find what the line predicts at {m:x=8}.</li><li>Observed = predicted + residual.</li></ol>
+      <ul class="wrong">
+        <li data-if="20.4">That takes the residual away. Observed = predicted + residual, and the residual is negative.</li>
+      </ul>
+      <div class="solution"><p>The line predicts {m:30-12=18}, so the observed value is {m:18+(-2.4)=15.6}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">The regression line of {m:y} on {m:x} is {m:y=6+0.5x}, and {m:bar(y)=14}. Find {m:bar(x)}. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:bar(y)=14} on the left.</li><li>Solve for {m:bar(x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">That puts 14 in place of {m:x}. The 14 is the mean of {m:y}.</li>
+      </ul>
+      <div class="solution"><p>{m:14=6+0.5 bar(x)}, so {m:0.5 bar(x)=8} and {m:bar(x)=16}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> for the line of {m:y} on {m:x}, I worked out the gradient as {m:S_(xy)} divided by {m:S_(yy)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The gradient of {m:y} on {m:x} is {m:S_(xy)} divided by {m:S_(xx)}</li>
+        <li data-why="S_xy is the right numerator. The slip is the denominator.">She should have used {m:S_(xx)} as the numerator</li>
+        <li data-why="Dividing by S_yy gives the gradient of x on y, a different line.">Nothing: either sum will do</li>
+      </ul>
+      <ol class="ladder"><li>Write the formula for {m:b}.</li><li>Which sum is the denominator?</li></ol>
+      <div class="solution"><p>{m:b=frac(S_(xy), S_(xx))}. Dividing by {m:S_(yy)} gives {m:d}, the gradient of the line of {m:x} on {m:y}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:b=2}, {m:bar(x)=4} and {m:bar(y)=13}, so {m:a=4-2*13=-22}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He swapped the means: {m:a=bar(y)-b bar(x)=13-8=5}</li>
+        <li data-why="Taking b times a mean away is right. The slip is which mean.">He should have added {m:2*13}</li>
+        <li data-why="A negative a is possible, but this one comes from a slip.">Nothing: {m:a} can be negative</li>
+      </ul>
+      <ol class="ladder"><li>Which point is on the line?</li><li>Put {m:x=bar(x)} and {m:y=bar(y)} into {m:y=a+bx}.</li></ol>
+      <div class="solution"><p>{m:bar(y)=a+b bar(x)} gives {m:a=13-2*4=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">[OCR A, MEI] <b>Cal says:</b> both variables are random. To estimate {m:x} from {m:y=50}, I rearranged the line of {m:y} on {m:x} to make {m:x} the subject. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He should use the line of {m:x} on {m:y}: rearranging the line of {m:y} on {m:x} does not give it</li>
+        <li data-why="Rearranging is algebraically fine, but it gives the wrong line for predicting x.">Nothing: rearranging a line is always allowed</li>
+        <li data-why="A prediction of x from y can be made: with the line of x on y.">You can never estimate {m:x} from {m:y}</li>
+      </ul>
+      <ol class="ladder"><li>Which distances does each line make small?</li><li>Which line predicts {m:x}?</li></ol>
+      <div class="solution"><p>The line of {m:y} on {m:x} makes vertical distances small. Predicting {m:x} needs the line that makes horizontal distances small: {m:x} on {m:y}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">[Edexcel, MEI] <b>Dee says:</b> the line predicts 20 at a point whose observed value is 23, so its residual is {m:-3}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A residual is observed minus predicted: {m:23-20=3}</li>
+        <li data-why="The size 3 is right. The sign is the slip.">The residual is 43</li>
+        <li data-why="A point above the line has a positive residual, and this one is above.">Nothing: residuals are always negative</li>
+      </ul>
+      <ol class="ladder"><li>Is the point above or below the line?</li><li>What sign does that give?</li></ol>
+      <div class="solution"><p>The point is 3 above the line, so its residual is {m:23-20=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">[OCR A] <b>Eve says:</b> my coding was {m:u=frac(x-40, 2)} and {m:v=y-90}. The coded line is {m:v=6+0.4u}, so the line of {m:y} on {m:x} is {m:y=6+0.4x}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not decode: put {m:frac(x-40, 2)} for {m:u} and {m:y-90} for {m:v}, then rearrange</li>
+        <li data-why="Coding changes the line's constant and here its gradient as well, so the line must be decoded.">Nothing: coding does not change the line</li>
+        <li data-why="Only the constant is not enough: dividing by 2 changes the gradient too.">She only needed to add 90 to the 6</li>
+      </ul>
+      <ol class="ladder"><li>Which letters is the coded line written in?</li><li>What has to happen before it is a line in {m:x} and {m:y}?</li></ol>
+      <div class="solution"><p>The coded line is in {m:u} and {m:v}. Putting in the codings gives {m:y-90=6+0.2(x-40)}, so {m:y=88+0.2x}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="3.5" data-mode="value">
+      <p class="qtext">For 5 pairs, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 25, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 135, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 40 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 209. Find {m:a} in the regression line of {m:y} on {m:x}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:S_(xx)}, {m:S_(xy)} and then {m:b}.</li><li>Use the means to find {m:a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2.2">That swaps the means: it works out {m:bar(x)-b bar(y)}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(xx)=135-125=10} and {m:S_(xy)=209-200=9}, so {m:b=0.9}. The means are 5 and 8, so {m:a=8-0.9*5=3.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">[Edexcel, MEI] The regression line of {m:y} on {m:x} is {m:y=1.8+0.4x}. Find the residual of the point (15, 8.3). Type the number only.</p>
+      <ol class="ladder"><li>Find the predicted value at {m:x=15}.</li><li>Observed minus predicted.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.5">That is predicted minus observed. A residual is observed minus predicted.</li>
+      </ul>
+      <div class="solution"><p>The line predicts {m:1.8+0.4*15=7.8}, so the residual is {m:8.3-7.8=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">[Edexcel] A data set has {m:S_(xx)=9}, {m:S_(yy)=90} and {m:S_(xy)=24}. Find the residual sum of squares. Type the number only.</p>
+      <ol class="ladder"><li>Square {m:S_(xy)} and divide by {m:S_(xx)}.</li><li>Take that from {m:S_(yy)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="87.3;87.33;87.333;262/3">That does not square {m:S_(xy)}. Square it before dividing.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(24^2, 9)=frac(576, 9)=64}, so the residual sum of squares is {m:90-64=26}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A regression line of {m:y} on {m:x} is {m:y=8+0.5x}. What can you say about the correlation coefficient {m:r} of the data?</p>
+      <ul class="options">
+        <li data-correct>It is positive, but its size cannot be told from the line</li>
+        <li data-why="The gradient depends on the units; it is not r.">It is 0.5</li>
+        <li data-why="An upward line comes from a positive S_xy, so r is positive.">It is negative</li>
+      </ul>
+      <ol class="ladder"><li>What has the same sign as {m:b}?</li><li>Does {m:b} depend on the units?</li></ol>
+      <div class="solution"><p>{m:b} and {m:r} both have the sign of {m:S_(xy)}, so {m:r} is positive. But {m:b} changes with the units and {m:r} does not, so 0.5 says nothing about the size of {m:r}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>An engineer puts a load {m:x} kN on each of 10 beams, two beams at each of the loads 2, 3, 4, 5 and 6 kN, and measures how far each beam bends, {m:y} mm. The summary is {m:n=10}, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 40, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 180, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 150, <math alttext="sum of y squared"><mo>&Sigma;</mo><msup><mi>y</mi><mn>2</mn></msup></math> = 2339 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 634.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Explain why the load is the explanatory variable. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Who decides each load?</li><li>Which variable responds?</li></ol>
+      <div class="solution">
+        <p>The engineer chooses the load, and the bending is measured to see how it responds, so the load is the explanatory variable.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying the load is set or controlled by the engineer (and the bending responds to it)</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the gradient {m:b} of the regression line of {m:y} on {m:x}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:S_(xx)} and {m:S_(xy)} from the summary.</li><li>Divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.382;0.38;0.38202;34/89">That divides by {m:S_(yy)}. The gradient of {m:y} on {m:x} divides by {m:S_(xx)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:S_(xx)=180-160=20} and {m:S_(xy)=634-600=34}, so {m:b=frac(34, 20)=1.7}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:S_(xx)=20} and {m:S_(xy)=34}</li><li><b>A1</b> for {m:b=1.7}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:a}, and write down the regression line of {m:y} on {m:x}. Type the value of {m:a}, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the two means.</li><li>{m:a=bar(y)-b bar(x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-21.5">That swaps the means: it works out {m:bar(x)-b bar(y)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:bar(x)=4} and {m:bar(y)=15}, so {m:a=15-1.7*4=15-6.8=8.2}. The line is {m:y=8.2+1.7x}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:15-1.7*4}</li><li><b>A1</b> for {m:a=8.2}, with the line {m:y=8.2+1.7x}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="14.15" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Use your line to estimate the bending of a beam under a load of 3.5 kN, in mm. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:x=3.5} into your line.</li><li>Keep {m:a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.95">That is {m:1.7*3.5} on its own. Add {m:a} as well.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:8.2+1.7*3.5=8.2+5.95=14.15} mm.</p>
+        <ul class="markscheme"><li><b>M1</b> for putting {m:x=3.5} into their line</li><li><b>A1</b> for 14.15</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(e)</b> [1 mark] The engineer wants to use the line for a load of 25 kN. Comment. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What range of loads was used?</li><li>Is 25 kN inside it?</li></ol>
+      <div class="solution">
+        <p>25 kN is far outside the loads used, 2 to 6 kN, so this is extrapolation and unreliable: the beam might bend differently, or break.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying it is extrapolation (outside 2 to 6 kN), so unreliable</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.806" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(f)</b> [2 marks] Find the product moment correlation coefficient between load and bending, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:S_(yy)} from the summary.</li><li>{m:r=frac(S_(xy), sqrt(S_(xx)S_(yy)))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0191;0.019">That divides by {m:S_(xx)S_(yy)} without the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:S_(yy)=2339-2250=89}, so</p>
+        <p>{md:r=frac(34, sqrt(20*89))=frac(34, 42.190046)}</p>
+        <p>which is {m:0.805877}, or 0.806 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:S_(yy)=89} used in {m:frac(34, sqrt(20*89))}</li><li><b>A1</b> for 0.806</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks) [Edexcel, MEI]</h3>
+    <p>For 7 pairs, the regression line of {m:y} on {m:x} is {m:y=12.4+0.65x}. The data have {m:S_(xx)=40}, {m:S_(yy)=60} and {m:S_(xy)=26}.</p>
+    <div class="q" data-answers="-2.8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] One of the pairs is (20, 22.6). Find its residual. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the value the line predicts at {m:x=20}.</li><li>Observed minus predicted.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.8">That is predicted minus observed. A residual is observed minus predicted.</li>
+      </ul>
+      <div class="solution">
+        <p>The line predicts {m:12.4+0.65*20=25.4}, so the residual is {m:22.6-25.4=-2.8}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the predicted value 25.4</li><li><b>A1</b> for {m:-2.8}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="43.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] [Edexcel] Find the residual sum of squares. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the quicker form of the residual sum of squares.</li><li>Square {m:S_(xy)} before dividing.</li></ol>
+      <ul class="wrong">
+        <li data-if="59.35">That does not square {m:S_(xy)}. Square it before dividing by {m:S_(xx)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(26^2, 40)=frac(676, 40)=16.9}, so the residual sum of squares is {m:60-16.9=43.1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:60-frac(26^2, 40)}</li><li><b>A1</b> for 43.1</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (4 marks) [OCR A]</h3>
+    <p>To make the numbers smaller, a scientist codes her data with {m:u=frac(x-150, 10)} and {m:v=y-40}. For 6 pairs, <math alttext="sum of u"><mo>&Sigma;</mo><mi>u</mi></math> = 18, <math alttext="sum of u squared"><mo>&Sigma;</mo><msup><mi>u</mi><mn>2</mn></msup></math> = 70, <math alttext="sum of v"><mo>&Sigma;</mo><mi>v</mi></math> = 30 and <math alttext="sum of u v"><mo>&Sigma;</mo><mi>u</mi><mi>v</mi></math> = 102.</p>
+    <div class="q" data-answers="0.75" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the gradient of the regression line of {m:v} on {m:u}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:S_(uu)} and {m:S_(uv)}.</li><li>Divide.</li></ol>
+      <div class="solution">
+        <p>{m:S_(uu)=70-54=16} and {m:S_(uv)=102-90=12}, so the gradient is {m:frac(12, 16)=0.75}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:S_(uu)=16} and {m:S_(uv)=12}</li><li><b>A1</b> for 0.75</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="31.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the regression line of {m:y} on {m:x} in the form {m:y=a+bx}. Type the value of {m:a}, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the constant of the coded line from the means of {m:u} and {m:v}.</li><li>Put in both codings and collect the numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="42.75">That leaves out the {m:-11.25} from multiplying out {m:0.75*frac(x-150, 10)}.</li>
+      </ul>
+      <div class="solution">
+        <p>The means are 3 and 5, so the coded line is {m:v=2.75+0.75u}. Then {md:y-40=2.75+0.75*frac(x-150, 10)} which is {m:2.75+0.075x-11.25}, so {m:y=31.5+0.075x}.</p>
+        <ul class="markscheme"><li><b>M1</b> for putting both codings into their coded line</li><li><b>A1</b> for {m:y=31.5+0.075x}, so {m:a=31.5}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (5 marks) [OCR A, MEI]</h3>
+    <p>For 12 dogs of one breed, {m:x} is the mass in kg and {m:y} the height in cm. Both were measured on dogs chosen at random. {m:bar(x)=24}, {m:bar(y)=60}, {m:S_(xx)=200}, {m:S_(yy)=600} and {m:S_(xy)=255}.</p>
+    <div class="q" data-answers="0.425" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the gradient {m:d} of the regression line of {m:x} on {m:y}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Which sum is the denominator for the line of {m:x} on {m:y}?</li><li>Divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.275">That divides by {m:S_(xx)}, which gives the gradient of {m:y} on {m:x}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:d=frac(255, 600)=0.425}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(S_(xy), S_(yy))}</li><li><b>A1</b> for 0.425</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="25.7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Estimate the mass of a dog of this breed that is 64 cm tall, in kg. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:c} from the means.</li><li>Put {m:y=64} into the line of {m:x} on {m:y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27.1;27.14;27.137;1384/51">That rearranges the line of {m:y} on {m:x}. To estimate {m:x}, use the line of {m:x} on {m:y}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:c=24-0.425*60=-1.5}, so {m:x=-1.5+0.425y}. At {m:y=64}, {m:x=-1.5+27.2=25.7} kg.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:c=-1.5} and putting {m:y=64} into {m:x=c+dy}</li><li><b>A1</b> for 25.7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Explain why the line of {m:x} on {m:y} is the right line for (b). Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which variable is being estimated?</li><li>Are both variables random?</li></ol>
+      <div class="solution">
+        <p>Both variables are random, and the mass {m:x} is being estimated from the height {m:y}, so the line that makes horizontal distances smallest, {m:x} on {m:y}, is the one to use.</p>
+        <ul class="markscheme"><li><b>B1</b> for both random and {m:x} estimated from a given {m:y}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the line passes through the mean point.</b> Fix any gradient {m:b} and write {m:w=y-bx} for each point. Each squared distance is {m:(w-a)^2=w^2-2aw+a^2}. Adding over the {m:n} points gives {m:na^2}, minus {m:2a} times the total of the {m:w} values, plus the total of the {m:w^2} values: a quadratic in {m:a}. Completing the square, with {m:bar(w)} the mean of the {m:w} values, it is {m:n(a-bar(w))^2} plus a number that does not depend on {m:a}. The square is never negative and is 0 only at {m:a=bar(w)}, so that is the smallest value, and {m:bar(w)=bar(y)-b bar(x)}. So the best line goes through {m:(bar(x), bar(y))}, and its residuals add up to 0.</li>
+      <li><b>Why {m:b=frac(S_(xy), S_(xx))}.</b> With {m:a=bar(y)-b bar(x)}, each residual is {m:(y-bar(y))-b(x-bar(x))}. Squaring and adding gives {m:S_(yy)-2b S_(xy)+b^2 S_(xx)}, a quadratic in {m:b}. Its smallest value is at {m:b=frac(S_(xy), S_(xx))}, the middle of the parabola.</li>
+      <li><b>Where the residual sum of squares formula comes from.</b> Put {m:b=frac(S_(xy), S_(xx))} into {m:S_(yy)-2b S_(xy)+b^2 S_(xx)}: the last two terms make {m:-frac((S_(xy))^2, S_(xx))}.</li>
+      <li><b>Why there are two lines.</b> The line of {m:x} on {m:y} swaps the roles of the letters, so the same working gives {m:d=frac(S_(xy), S_(yy))}. The two lines are the same only when every point lies on one straight line.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Dividing {m:S_(xy)} by {m:S_(yy)} for the line of {m:y} on {m:x}.</li>
+      <li>Finding {m:a} from the means the wrong way round.</li>
+      <li>Extrapolating far outside the data, or trusting the meaning of {m:a} when {m:x=0} is outside it.</li>
+      <li>Rearranging the line of {m:y} on {m:x} to predict {m:x}.</li>
+      <li>Writing a residual as predicted minus observed.</li>
+      <li>Mixing coded and uncoded values, or not decoding the line.</li>
+      <li>Reading the gradient {m:b} as a correlation coefficient.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Ordinary least squares is used throughout econometrics, where many modules start from exactly this line and then add more explanatory variables. Statistics courses often go on to linear models, data science and machine learning modules commonly treat linear regression as the first predictive model, and science and engineering courses may use regression lines to calibrate instruments against known standards.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="regression">
+      <li><label><input type="checkbox"> say which variable is explanatory and which is the response</label></li>
+      <li><label><input type="checkbox"> find the least squares regression line of {m:y} on {m:x} from data or a summary</label></li>
+      <li><label><input type="checkbox"> interpret {m:a} and {m:b}, and say when a prediction is extrapolation</label></li>
+      <li><label><input type="checkbox"> find residuals and the residual sum of squares (Edexcel and OCR MEI)</label></li>
+      <li><label><input type="checkbox"> find a line from coded data and decode it (OCR A)</label></li>
+      <li><label><input type="checkbox"> find the line of {m:x} on {m:y} and choose the right line (OCR A and OCR MEI)</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

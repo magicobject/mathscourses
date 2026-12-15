@@ -100,6 +100,8 @@ IDs are proposed for `src/book/topics.mjs`. The `Needs` column is the prerequisi
 
 ## 6. Further Statistics (an option layer, still from memory)
 
+**Replaced (14 Dec 2026):** the Further Statistics course now has its own syllabus, verified at source: [further-statistics-syllabus.md](further-statistics-syllabus.md) (its section 8 maps the old ids below to the new topics).
+
 Only for students taking a Further Mathematics statistics option: OCR A Y542; one of AQA's Paper 3 options; Edexcel's Further Statistics papers; MEI's statistics options ([further-pure-syllabus.md](further-pure-syllabus.md) table in section 1). The boards define these options themselves, so there is no DfE text to check them against. Every row needs the board specifications.
 
 | ID | Topic | Needs | Content | Boards |

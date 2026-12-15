@@ -1,0 +1,649 @@
+<main class="book strand-fs-continuous" data-calc="scientific" data-book-page="topic" data-topic="functions-of-random-variables">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Continuous random variables &middot; Part 3</span>
+      <h1>The distribution of a function of a random variable</h1>
+      <p class="lead">If the side of a square badge is random, so is its area. If the time to run a kilometre is random, so is the speed. A new variable worked out from an old one has a distribution of its own, and this page finds it. You will work out the values the new variable can take, find its cumulative distribution function by going through the old one, deal with a function that goes down instead of up, differentiate to get the new density, and turn the method round to build a variable with a density you choose.</p>
+      <p class="where-use"><b>Where you will use this:</b> whenever a quantity is worked out from a measured one, such as an area from a length or a speed from a time, and in simulation, where random numbers between 0 and 1 are turned into values from any distribution.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The distribution of a function of a random variable</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> For example, a badge with a side of 3 cm has an area of 9 square centimetres: the area is a function of the side. {m:X} is the old random variable (here the side), with probability density function {m:f(x)} and cumulative distribution function {m:F(x)}, and {m:x} stands for a value of {m:X}. {m:Y} is the new random variable (here the area), with density {m:g(y)} and cumulative distribution function {m:G(y)}, and {m:y} stands for a value of {m:Y}. {m:h} is the function that turns {m:X} into {m:Y}, so {m:Y=h(X)}, and {m:h^(-1)} is its inverse, the function that undoes it. In {m:(a-y)}, the letter a stands for a fixed number, such as the end of an interval. <b>Every density on this page is 0 outside the interval it is given on.</b></p>
+    <p><b>Who needs this page.</b> This page is for OCR A only. AQA, Edexcel and OCR MEI do not list it, so students of those boards can skip it. All the questions are for OCR A.</p>
+    {/page-facts}
+    <div class="key">
+      <p><b>Enough of functions for this page.</b> You may not have met inverse functions yet. They are taught in full on the A-level page <a href="../a-level/functions.html">Functions</a>. This page uses two ideas from it.</p>
+      <p>A function is <b>increasing</b> if a bigger input always gives a bigger output, and <b>decreasing</b> if a bigger input always gives a smaller output. For example, doubling and adding 1 is increasing, and taking a number away from 10 is decreasing.</p>
+      <p>The <b>inverse</b> of a function undoes it. If {m:h(x)=2x+1}, then {m:h(4)=9}, and the inverse takes 9 back to 4: {m:h^(-1)(y)=frac(y-1, 2)}. To find an inverse, write {m:y=h(x)} and rearrange to make {m:x} the subject.</p>
+    </div>
+    <p>This page also uses the cumulative distribution function {m:F(x)=P(X<=x)} from <a href="cumulative-distribution-functions.html">Cumulative distribution functions, medians and quartiles</a>, and the fact that the area under a density is 1, from <a href="continuous-random-variables.html">Continuous random variables and density functions</a>.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:h(x)=2x-5}. Find {m:h^(-1)(7)}. Type the number only.</p>
+      <ol class="ladder"><li>The inverse undoes {m:h}: which input gives an output of 7?</li><li>Set {m:2x-5} equal to 7 and solve for {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:h(7)}. The inverse goes the other way: it finds the input that gives 7.</li>
+      </ul>
+      <div class="solution"><p>{m:2x-5=7} gives {m:2x=12}, so {m:h^(-1)(7)=6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Solve {m:12-3x<=3}.</p>
+      <ul class="options">
+        <li data-correct>{m:x>=3}</li>
+        <li data-why="Dividing both sides by a negative number turns the inequality round, so the sign must change.">{m:x<=3}</li>
+        <li data-why="12 - 3 = 9 and 9 / 3 = 3, so the number is 3, not -3.">{m:x>=-3}</li>
+      </ul>
+      <ol class="ladder"><li>Take 12 from both sides first.</li><li>What happens to the inequality sign when you divide by a negative number?</li></ol>
+      <div class="solution"><p>{m:-3x<=-9}. Dividing by {m:-3} turns the sign round, so {m:x>=3}.</p></div>
+    </div>
+    <div class="q" data-answers="0.25;1/4" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x, 12)} for {m:x} from 0 to 12. Find {m:P(X>9)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:F(9)}.</li><li>Above a value, the probability is what is left of 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.75;3/4">That is {m:F(9)}, the probability of 9 or less. The question asks for more than 9.</li>
+      </ul>
+      <div class="solution"><p>{m:F(9)=frac(9, 12)=0.75}, so {m:P(X>9)=1-0.75=0.25}.</p></div>
+    </div>
+    <div class="q" data-answers="-27" data-mode="value">
+      <p class="qtext">Differentiate {m:(7-y)^3} with respect to {m:y}, then put {m:y=4} into the result. Type the number only.</p>
+      <ol class="ladder"><li>Use the chain rule: differentiate the cube, then multiply by the derivative of the inside.</li><li>What is the derivative of {m:7-y}?</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That misses the minus sign from the chain rule: the derivative of {m:7-y} is {m:-1}.</li>
+      </ul>
+      <div class="solution"><p>The derivative is {m:3(7-y)^2*(-1)=-3(7-y)^2}, which at {m:y=4} is {m:-3*9=-27}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. A new variable from an old one</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> A machine cuts square badges. The side, {m:X} cm, is between 2 and 4, with density {m:f(x)=frac(x, 6)} for {m:x} from 2 to 4, so {m:F(x)=frac(x^2-4, 12)}. The area of a badge is {m:Y=X^2} square centimetres. The smallest badge has area 4 and the largest has area 16, so {m:Y} takes values from 4 to 16. An area of at most 10 happens exactly when the side is at most {m:sqrt(10)}, so {m:P(Y<=10)=P(X<=sqrt(10))=F(sqrt(10))=frac(10-4, 12)=0.5}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:Y=h(X)}, then {m:Y}, a {term:transformation-of-a-random-variable|transformation} of {m:X}, is a random variable too.</p>
+      <ul class="tick">
+        <li>The values of {m:Y}: put the two ends of the interval for {m:X} into {m:h}. For an increasing or decreasing {m:h}, the results are the ends of the interval for {m:Y}.</li>
+        <li>A statement about {m:Y} is a statement about {m:X}: rewrite it as an inequality in {m:X}, then use {m:F}.</li>
+        <li>Never put a value of {m:Y} straight into {m:f} or {m:F}: they are for values of {m:X}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the perimeter of a badge</h3>
+      <p>For the badges, the perimeter is {m:Y=4X} cm. Give the values {m:Y} can take, and find {m:P(Y>14)}.</p>
+      <ol class="steps"><li>{m:4*2=8} and {m:4*4=16}, so {m:Y} takes values from 8 to 16.</li><li>{m:Y>14} means {m:4X>14}, so {m:X>3.5}.</li><li>{m:P(X>3.5)=1-F(3.5)=1-frac(12.25-4, 12)=1-0.6875=0.3125}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: how far from the smallest badge</h3>
+      <p>For the same badges, {m:Y=(X-2)^2}. Give the values {m:Y} can take, and find {m:P(Y<=1)}.</p>
+      <ol class="steps"><li>At {m:x=2}, {m:Y=0}, and at {m:x=4}, {m:Y=4}. {m:(x-2)^2} increases from 2 to 4, so {m:Y} takes values from 0 to 4.</li><li>{m:(X-2)^2<=1} with {m:X-2} never negative means {m:X-2<=1}, so {m:X<=3}.</li><li>{m:P(X<=3)=F(3)=frac(9-4, 12)=frac(5, 12)}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has {m:F(x)=frac(x-2, 6)} for {m:x} from 2 to 8, and {m:Y=3X}. Give the values {m:Y} can take, and find {m:P(Y<=15)}.</p>
+      <ol class="steps"><li>{m:3*2=6}, so {m:Y} takes values from 6 to <span class="blank" data-answers="24">___</span>.</li><li>{m:3X<=15} means {m:X<=5}, so {m:P(Y<=15)=F(5)=} <span class="blank" data-answers="0.5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3*8=24}, so {m:Y} runs from 6 to 24. {m:F(5)=frac(5-2, 6)=0.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a new variable from an old one</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^3, 8)} for {m:x} from 0 to 2, and {m:Y=X+5}. What is the largest value {m:Y} can take? Type the number only.</p>
+      <ol class="ladder"><li>What is the largest value {m:X} can take?</li><li>Put it into {m:X+5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the largest value of {m:X}. The question asks about {m:Y}.</li>
+      </ul>
+      <div class="solution"><p>{m:X} is at most 2, so {m:Y} is at most {m:2+5=7}. {m:Y} takes values from 5 to 7.</p></div>
+    </div>
+    <div class="q" data-answers="0.64;16/25" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^2, 225)} for {m:x} from 0 to 15, and {m:Y=X^2}. Find {m:P(Y>81)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Rewrite {m:Y>81} as an inequality in {m:X}. {m:X} is never negative here.</li><li>Then use {m:F}: the probability above a value is what is left of 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.36;9/25">That is {m:P(Y<=81)}. The question asks for more than 81.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 0 to 225. {m:X^2>81} means {m:X>9}, and {m:F(9)=frac(81, 225)=0.36}, so {m:P(Y>81)=1-0.36=0.64}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} takes values from 1 to 3, and {m:Y=4X-1}. What values can {m:Y} take?</p>
+      <ul class="options">
+        <li data-correct>From 3 to 11</li>
+        <li data-why="Those are the values of X. Put each end into 4X - 1 to get the values of Y.">From 1 to 3</li>
+        <li data-why="That multiplies by 4 but leaves out the -1.">From 4 to 12</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:x=1} into {m:4x-1}.</li><li>Put {m:x=3} into {m:4x-1}.</li></ol>
+      <div class="solution"><p>{m:4*1-1=3} and {m:4*3-1=11}, so {m:Y} takes values from 3 to 11.</p></div>
+    </div>
+    <div class="q" data-answers="0.3;3/10" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^2+x, 20)} for {m:x} from 0 to 4, and {m:Y=5X+1}. Find {m:P(Y<=11)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Rewrite {m:5X+1<=11} as an inequality in {m:X}.</li><li>Put that value of {m:x} into {m:F}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.6;33/5">That puts 11, a value of {m:Y}, into {m:F}, which is for {m:X}. A probability can never be more than 1.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 1 to 21. {m:5X+1<=11} means {m:X<=2}, so {m:P(Y<=11)=F(2)=frac(4+2, 20)=0.3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The method: go through F</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> For the badges, lesson 1 found {m:P(Y<=10)}. Do the same with any area {m:y} in place of 10. An area of at most {m:y} is a side of at most {m:sqrt(y)}, so {m:P(Y<=y)=F(sqrt(y))=frac(y-4, 12)}. That is the cumulative distribution function of the area, for {m:y} from 4 to 16.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for an increasing function {m:h}, the cumulative distribution function of {m:Y=h(X)} is</p>
+      <p>{md:G(y)=P(Y<=y)=P(h(X)<=y)=P(X<=h^(-1)(y))=F(h^(-1)(y))}</p>
+      <ul class="tick">
+        <li>Step 1: give the values {m:Y} can take.</li>
+        <li>Step 2: write {m:G(y)=P(Y<=y)} and replace {m:Y} by {m:h(X)}.</li>
+        <li>Step 3: rearrange the inequality to make {m:X} the subject.</li>
+        <li>Step 4: use {m:F}, then simplify. Check that {m:G} is 0 at the start of the interval for {m:Y} and 1 at the end.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the square root of a uniform variable</h3>
+      <p>{m:X} has {m:F(x)=frac(x, 16)} for {m:x} from 0 to 16, and {m:Y=sqrt(X)}. Find {m:G(y)}.</p>
+      <ol class="steps"><li>{m:sqrt(0)=0} and {m:sqrt(16)=4}, so {m:Y} takes values from 0 to 4.</li><li>{m:G(y)=P(sqrt(X)<=y)=P(X<=y^2)}.</li><li>{m:G(y)=F(y^2)=frac(y^2, 16)} for {m:y} from 0 to 4, with {m:G(y)=0} below 0 and {m:G(y)=1} above 4.</li><li>Check: {m:G(4)=frac(16, 16)=1}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the perimeter again</h3>
+      <p>For the badges, {m:F(x)=frac(x^2-4, 12)} for {m:x} from 2 to 4, and {m:Y=4X}. Find {m:G(y)}.</p>
+      <ol class="steps"><li>{m:Y} takes values from 8 to 16.</li><li>{m:G(y)=P(4X<=y)=P(X<=frac(y, 4))}.</li><li>{m:G(y)=F(frac(y, 4))=frac(frac(y^2, 16)-4, 12)=frac(y^2-64, 192)} for {m:y} from 8 to 16.</li><li>Check: {m:G(8)=0} and {m:G(16)=frac(256-64, 192)=1}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has {m:F(x)=frac(x-1, 4)} for {m:x} from 1 to 5, and {m:Y=X^2}. Find {m:G(y)}, then {m:G(16)}.</p>
+      <ol class="steps"><li>{m:1^2=1}, so {m:Y} takes values from 1 to <span class="blank" data-answers="25">___</span>.</li><li>{m:G(y)=P(X<=sqrt(y))=frac(sqrt(y)-1, 4)}, so {m:G(16)=frac(4-1, 4)=} <span class="blank" data-answers="0.75">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:5^2=25}, so {m:Y} runs from 1 to 25. {m:frac(3, 4)=0.75}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the method</h2>
+    <div class="q" data-answers="y^3/27;(1/27)y^3;(y/3)^3" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^3, 216)} for {m:x} from 0 to 6, and {m:Y=frac(X, 2)}. Find {m:G(y)} for the values {m:Y} can take. Type it in {m:y}, such as <span class="typed">y^2/5</span>.</p>
+      <ol class="ladder"><li>Find {m:G(y)=P(Y<=y)} in terms of {m:F}: rearrange {m:frac(X, 2)<=y} to make {m:X} the subject.</li><li>Put that expression into {m:F}, then simplify.</li></ol>
+      <ul class="wrong">
+        <li data-if="y^3/1728">That puts {m:frac(y, 2)} into {m:F}. The inequality {m:frac(X, 2)<=y} gives {m:X<=2y}, so use {m:F(2y)}.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 0 to 3. {m:G(y)=P(X<=2y)=F(2y)=frac(8y^3, 216)=frac(y^3, 27)} for {m:y} from 0 to 3. Check: {m:G(3)=1}.</p></div>
+    </div>
+    <div class="q" data-answers="0.49" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x, 4)} for {m:x} from 0 to 4, and {m:Y=sqrt(X)}. Find {m:P(Y<=1.4)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Rewrite {m:sqrt(X)<=1.4} as an inequality in {m:X}.</li><li>Put that value of {m:x} into {m:F}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.35">That is {m:F(1.4)}, which puts a value of {m:Y} into {m:F}. Square it first: {m:sqrt(X)<=1.4} means {m:X<=1.96}.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 0 to 2. {m:sqrt(X)<=1.4} means {m:X<=1.96}, so {m:P(Y<=1.4)=F(1.96)=frac(1.96, 4)=0.49}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} takes values from 0 to 6, and {m:Y=X^2}. Which is {m:G(y)}, for {m:y} from 0 to 36?</p>
+      <ul class="options">
+        <li data-correct>{m:F(sqrt(y))}</li>
+        <li data-why="X squared is at most y when X is at most the square root of y, not y squared.">{m:F(y^2)}</li>
+        <li data-why="F is for values of X. Putting y, a value of Y, straight into F skips the step that turns Y into X.">{m:F(y)}</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:G(y)=P(X^2<=y)}.</li><li>Rearrange to make {m:X} the subject. {m:X} is never negative.</li></ol>
+      <div class="solution"><p>{m:G(y)=P(X^2<=y)=P(X<=sqrt(y))=F(sqrt(y))}.</p></div>
+    </div>
+    <div class="q" data-answers="(y^2+2y)/48;y^2/48+y/24;y(y+2)/48;(1/48)(y^2+2y)" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^2+x, 12)} for {m:x} from 0 to 3, and {m:Y=2X}. Find {m:G(y)} for the values {m:Y} can take. Type it in {m:y}, such as <span class="typed">(y^2+y)/5</span>.</p>
+      <ol class="ladder"><li>Find {m:G(y)=P(Y<=y)} in terms of {m:F}: what does {m:2X<=y} say about {m:X}?</li><li>Replace every {m:x} in {m:F} by that expression, then put the result over one denominator.</li></ol>
+      <ul class="wrong">
+        <li data-if="(4y^2+2y)/12">That uses {m:F(2y)}. {m:2X<=y} gives {m:X<=frac(y, 2)}, so use {m:F(frac(y, 2))}.</li>
+        <li data-if="(y^2+y)/12">That is {m:F(y)}, which puts a value of {m:Y} straight into {m:F}. Rewrite the inequality in {m:X} first.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 0 to 6. {m:G(y)=F(frac(y, 2))=frac(frac(y^2, 4)+frac(y, 2), 12)=frac(y^2+2y, 48)} for {m:y} from 0 to 6. Check: {m:G(6)=frac(48, 48)=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Decreasing functions</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> Each badge is stuck on a card 5 cm wide, and {m:Y=5-X} cm of the width is left uncovered. A big badge leaves a small gap, so {m:h} is decreasing. The gap runs from 1 (for the largest badge) to 3 (for the smallest). A gap of at most 2 happens when the side is <b>at least</b> 3: {m:P(Y<=2)=P(X>=3)=1-F(3)=1-frac(5, 12)=frac(7, 12)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a decreasing function {m:h}, the inequality turns round when you make {m:X} the subject:</p>
+      <p>{md:G(y)=P(h(X)<=y)=P(X>=h^(-1)(y))=1-F(h^(-1)(y))}</p>
+      <ul class="tick">
+        <li>The ends swap: the smallest {m:X} gives the largest {m:Y}.</li>
+        <li>Turning the inequality round is why {m:1-F} appears.</li>
+        <li>Check: {m:G} is still 0 at the start of the interval for {m:Y} and 1 at the end.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the gap on the card</h3>
+      <p>For the badges, {m:Y=5-X}. Find {m:G(y)}.</p>
+      <ol class="steps"><li>{m:Y} takes values from 1 to 3.</li><li>{m:G(y)=P(5-X<=y)=P(X>=5-y)=1-F(5-y)}.</li><li>{m:G(y)=1-frac((5-y)^2-4, 12)=frac(16-(5-y)^2, 12)} for {m:y} from 1 to 3.</li><li>Check: {m:G(1)=frac(16-16, 12)=0} and {m:G(3)=frac(16-4, 12)=1}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one over X</h3>
+      <p>{m:X} has {m:F(x)=frac(x^2-1, 3)} for {m:x} from 1 to 2, and {m:Y=frac(1, X)}. Find {m:G(y)}.</p>
+      <ol class="steps"><li>{m:frac(1, 1)=1} and {m:frac(1, 2)=0.5}, so {m:Y} takes values from 0.5 to 1.</li><li>{m:frac(1, X)<=y} means {m:X>=frac(1, y)} ({m:X} and {m:y} are positive), so {m:G(y)=1-F(frac(1, y))}.</li><li>{m:G(y)=1-frac(frac(1, y^2)-1, 3)=frac(4-frac(1, y^2), 3)} for {m:y} from 0.5 to 1.</li><li>Check: {m:G(0.5)=frac(4-4, 3)=0} and {m:G(1)=frac(4-1, 3)=1}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has {m:F(x)=frac(x, 5)} for {m:x} from 0 to 5, and {m:Y=10-2X}. Give the values {m:Y} can take, then find {m:G(4)}.</p>
+      <ol class="steps"><li>{m:10-2*5=0}, so {m:Y} takes values from 0 to <span class="blank" data-answers="10">___</span>.</li><li>{m:10-2X<=4} means {m:X>=3}, so {m:G(4)=1-F(3)=} <span class="blank" data-answers="0.4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:10-2*0=10}, so {m:Y} runs from 0 to 10. {m:F(3)=0.6}, and {m:1-0.6=0.4}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: decreasing functions</h2>
+    <div class="q" data-answers="0.657" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^3, 1000)} for {m:x} from 0 to 10, and {m:Y=10-X}. Find {m:P(Y<=3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Rewrite {m:10-X<=3} as an inequality in {m:X}. Which way does it point?</li><li>The probability above a value is 1 take away {m:F} there.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.343">That is {m:F(7)}, the probability that {m:X} is at most 7. The gap is small when {m:X} is big, so you need {m:X>=7}.</li>
+        <li data-if="0.027">That is {m:F(3)}, which puts a value of {m:Y} straight into {m:F}.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 0 to 10. {m:10-X<=3} means {m:X>=7}, so {m:P(Y<=3)=1-F(7)=1-0.343=0.657}.</p></div>
+    </div>
+    <div class="q" data-answers="y/6;(1/6)y" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x, 6)} for {m:x} from 0 to 6, and {m:Y=6-X}. Find {m:G(y)} for the values {m:Y} can take. Type it in {m:y}, such as <span class="typed">y/5</span>.</p>
+      <ol class="ladder"><li>Find {m:G(y)=P(Y<=y)} in terms of {m:F}: rearrange {m:6-X<=y}, and watch which way the inequality points.</li><li>Use 1 take away {m:F}, then simplify.</li></ol>
+      <ul class="wrong">
+        <li data-if="(6-y)/6">That is {m:F(6-y)}, the probability that {m:X} is at most {m:6-y}. Since {m:h} is decreasing, you need {m:X>=6-y}, so {m:1-F(6-y)}.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 0 to 6. {m:G(y)=P(X>=6-y)=1-frac(6-y, 6)=frac(y, 6)} for {m:y} from 0 to 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} takes values from 0 to 9, and {m:Y=9-X}. Which is {m:G(y)}, for {m:y} from 0 to 9?</p>
+      <ul class="options">
+        <li data-correct>{m:1-F(9-y)}</li>
+        <li data-why="9 - X is at most y when X is at least 9 - y. The inequality turns round, so it is 1 - F, not F.">{m:F(9-y)}</li>
+        <li data-why="F is for values of X: the inequality has to be rewritten in X first, which gives 9 - y, not y.">{m:1-F(y)}</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:G(y)=P(9-X<=y)}.</li><li>Rearrange to make {m:X} the subject. Which way does the sign point?</li></ol>
+      <div class="solution"><p>{m:G(y)=P(9-X<=y)=P(X>=9-y)=1-F(9-y)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.84375;27/32" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^2-1, 8)} for {m:x} from 1 to 3, and {m:Y=frac(12, X)}. Find {m:P(Y<=8)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Rewrite {m:frac(12, X)<=8} as an inequality in {m:X}. {m:X} is positive.</li><li>Does the inequality turn round? Then use {m:F}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.15625;5/32">That is {m:F(1.5)}. A small {m:Y} comes from a big {m:X}, so the inequality turns round: use {m:1-F(1.5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 4 to 12. {m:frac(12, X)<=8} means {m:X>=1.5}, and {m:F(1.5)=frac(2.25-1, 8)=frac(5, 32)}, so {m:P(Y<=8)=1-frac(5, 32)=frac(27, 32)=0.84375}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. From the cumulative function to the density of Y</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> Lesson 2 found the cumulative distribution function of the badge areas: {m:G(y)=frac(y-4, 12)} for {m:y} from 4 to 16. Differentiating it gives the density of the area, {m:g(y)=frac(1, 12)}, the same for every area from 4 to 16. The sides are more likely to be large, but every area is equally likely: squaring spreads the large sides out.</p>
+    <figure class="figure-lg">{fig:functions-of-random-variables-side}<figcaption>The density of the side, {m:f(x)=frac(x, 6)} for {m:x} from 2 to 4. It rises: big sides are more likely.</figcaption></figure>
+    <figure class="figure-lg">{fig:functions-of-random-variables-area}<figcaption>The density of the area, {m:Y=X^2}, for {m:y} from 4 to 16. It is level: every area is equally likely.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> on the interval where {m:Y} takes its values,</p>
+      <p>{md:g(y)=G'(y)}</p>
+      <ul class="tick">
+        <li>Find {m:G(y)} first, by going through {m:F}, then differentiate. Do not put {m:h^(-1)(y)} straight into {m:f}.</li>
+        <li>If {m:G} has {m:(a-y)} inside a power, the chain rule gives a factor of {m:-1}.</li>
+        <li>{m:g(y)=0} outside the interval for {m:Y}. Check: {m:g} is never negative and its area over that interval is 1.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the square root again</h3>
+      <p>{m:X} has {m:F(x)=frac(x, 16)} for {m:x} from 0 to 16, and {m:Y=sqrt(X)}, so {m:G(y)=frac(y^2, 16)} for {m:y} from 0 to 4. Find {m:g(y)}.</p>
+      <ol class="steps"><li>{m:g(y)=G'(y)=frac(2y, 16)=frac(y, 8)} for {m:y} from 0 to 4, and 0 otherwise.</li><li>Check: {m:int(0, 4) frac(y, 8) dy=[frac(y^2, 16)]_0^4=1}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the density of one over X</h3>
+      <p>From lesson 3, {m:Y=frac(1, X)} has {m:G(y)=frac(4-y^(-2), 3)} for {m:y} from 0.5 to 1. Find {m:g(y)}.</p>
+      <ol class="steps"><li>The derivative of {m:-y^(-2)} is {m:2y^(-3)}, so {m:g(y)=frac(2, 3y^3)} for {m:y} from 0.5 to 1.</li><li>Check: {m:int(0.5, 1) frac(2, 3y^3) dy=frac(1, 3)[-y^(-2)]_0.5^1=frac(1, 3)(-1+4)=1}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The gap on the card has {m:G(y)=frac(16-(5-y)^2, 12)} for {m:y} from 1 to 3. Find {m:g(y)}, then {m:g(2)}.</p>
+      <ol class="steps"><li>The chain rule gives {m:g(y)=frac(2(5-y), 12)}, and {m:frac(2, 12)} is 1 divided by <span class="blank" data-answers="6">___</span>.</li><li>{m:g(2)=frac(5-2, 6)=} <span class="blank" data-answers="0.5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The derivative of {m:-(5-y)^2} is {m:2(5-y)}, and {m:frac(2, 12)=frac(1, 6)}. Then {m:frac(3, 6)=0.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the density of Y</h2>
+    <div class="q" data-answers="3y^2/8;(3/8)y^2;0.375y^2" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x, 8)} for {m:x} from 0 to 8, and {m:Y=X^(frac(1, 3))}, the cube root of {m:X}. Find {m:g(y)} for the values {m:Y} can take. Type it in {m:y}, such as <span class="typed">y^2/5</span>.</p>
+      <ol class="ladder"><li>Find {m:G(y)=P(Y<=y)} in terms of {m:F}: cube both sides of the inequality.</li><li>Then differentiate {m:G(y)} to get {m:g(y)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="y^3/8">That is {m:G(y)}, the cumulative distribution function. Differentiate it to get the density.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 0 to 2. {m:G(y)=P(X<=y^3)=frac(y^3, 8)}, so {m:g(y)=frac(3y^2, 8)} for {m:y} from 0 to 2.</p></div>
+    </div>
+    <div class="q" data-answers="0.32;8/25" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x, 25)} for {m:x} from 0 to 25, and {m:Y=sqrt(X)}. Find {m:g(4)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:G(y)} by going through {m:F}.</li><li>Differentiate, then put {m:y=4} into the result.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.64;16/25">That is {m:G(4)}, a probability. {m:g(4)} comes from the derivative.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 0 to 5. {m:G(y)=F(y^2)=frac(y^2, 25)}, so {m:g(y)=frac(2y, 25)} and {m:g(4)=frac(8, 25)=0.32}.</p></div>
+    </div>
+    <div class="q" data-answers="(4-y)^3/64" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^4, 256)} for {m:x} from 0 to 4, and {m:Y=4-X}. Find {m:g(y)} for the values {m:Y} can take. Type it in {m:y}, such as <span class="typed">(5-y)^2/9</span>.</p>
+      <ol class="ladder"><li>Find {m:G(y)=P(Y<=y)} in terms of {m:F}: {m:h} is decreasing, so the inequality turns round.</li><li>Differentiate {m:G} with the chain rule, keeping track of the sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="-(4-y)^3/64;(y-4)^3/64">That is negative for {m:y} from 0 to 4, and a density cannot be negative. The chain rule gives a factor of {m:-1}, and {m:G} has a minus sign in front: the two cancel.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 0 to 4. {m:G(y)=1-F(4-y)=1-frac((4-y)^4, 256)}, so {m:g(y)=frac(4(4-y)^3, 256)=frac((4-y)^3, 64)} for {m:y} from 0 to 4.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You have found {m:g(y)} for {m:Y=h(X)}. Which check shows it is a density?</p>
+      <ul class="options">
+        <li data-correct>It is never negative, and its area over the values {m:Y} can take is 1</li>
+        <li data-why="A density need not be 1 anywhere. It is the area under it that is 1.">It equals 1 at the end of the interval for {m:Y}</li>
+        <li data-why="g is a density of y, so its area is taken over the values of Y, not the values of X.">Its area over the values {m:X} can take is 1</li>
+      </ul>
+      <ol class="ladder"><li>What is true of the area under every density?</li><li>Over which interval is {m:g} not 0?</li></ol>
+      <div class="solution"><p>A density is never negative, and the area under it over all the values of the variable is 1. For {m:g}, that is the interval of values {m:Y} can take.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the density of Y back to the function h</h2>
+    <p class="muted">This section is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p>So far you have started with {m:h} and found the density of {m:Y}. Now turn it round: start with the density you want, and find {m:h}. This is how a computer makes random values from any distribution, starting from random numbers between 0 and 1.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:X} and {m:h} to the density of {m:Y}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the density you want for {m:Y} to the function {m:h}.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X} has {m:F(x)=x} for {m:x} from 0 to 1 (every value equally likely) and {m:h} is increasing, then {m:G(y)=F(h^(-1)(y))=h^(-1)(y)}. So {m:h^(-1)=G}, and {m:h} is the inverse of {m:G}: write {m:x=G(y)} and rearrange to make {m:y} the subject.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a density that rises in a straight line</h3>
+      <p>{m:X} has {m:F(x)=x} for {m:x} from 0 to 1. Find an increasing {m:h} so that {m:Y=h(X)} has density {m:g(y)=frac(y, 2)} for {m:y} from 0 to 2.</p>
+      <ol class="steps"><li>{m:G(y)} is the area under {m:g} from 0 to {m:y}, a triangle: {m:frac(1, 2)*y*frac(y, 2)=frac(y^2, 4)}.</li><li>{m:x=frac(y^2, 4)} gives {m:y=2sqrt(x)}, so {m:h(x)=2sqrt(x)}.</li><li>Check: {m:P(2sqrt(X)<=y)=P(X<=frac(y^2, 4))=frac(y^2, 4)}, for {m:y} from 0 to 2.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cube root</h3>
+      <p>With the same {m:X}, find an increasing {m:h} so that {m:Y} has density {m:g(y)=3y^2} for {m:y} from 0 to 1.</p>
+      <ol class="steps"><li>{m:G(y)=y^3} for {m:y} from 0 to 1.</li><li>{m:x=y^3} gives {m:y=x^(frac(1, 3))}, so {m:h(x)=x^(frac(1, 3))}, and {m:Y} takes values from 0 to 1.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>With the same {m:X}, find an increasing {m:h} so that {m:Y} has density {m:g(y)=frac(1, 5)} for {m:y} from 1 to 6, then find {m:h(0.2)}.</p>
+      <ol class="steps"><li>The area from 1 to {m:y} is a rectangle, so {m:G(y)=frac(y-1, 5)}, and {m:x=frac(y-1, 5)} gives {m:h(x)=5x+1}. Check: {m:G(6)=} <span class="blank" data-answers="1">___</span>.</li><li>{m:h(0.2)=5*0.2+1=} <span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The rectangle has width {m:y-1} and height {m:frac(1, 5)}, and at {m:y=6} its area is {m:frac(5, 5)=1}. Then {m:1+1=2}, and {m:h} takes 0 to 1 and 1 to 6, the ends of the interval for {m:Y}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="4.2" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=x} for {m:x} from 0 to 1, and {m:Y=h(X)}, with {m:h} increasing, has {m:G(y)=frac(y^2, 49)} for {m:y} from 0 to 7. Find {m:h(0.36)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:h} is the inverse of {m:G}: which value of {m:y} makes {m:G(y)} equal to 0.36?</li><li>Solve for {m:y^2}, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="17.64">That is {m:y^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(y^2, 49)=0.36} gives {m:y^2=17.64}, so {m:h(0.36)=4.2}.</p></div>
+    </div>
+    <div class="q" data-answers="4x^(1/3);4*x^(1/3);4cbrt(x);(64x)^(1/3);cbrt(64x)" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=x} for {m:x} from 0 to 1. Find the increasing function {m:h} for which {m:Y=h(X)} has {m:G(y)=frac(y^3, 64)} for {m:y} from 0 to 4. Type {m:h(x)} in {m:x}, such as <span class="typed">7x^(1/2)</span>.</p>
+      <ol class="ladder"><li>Write {m:x=G(y)}.</li><li>Rearrange to make {m:y} the subject: that is {m:h(x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x^3/64">That is {m:G} written in {m:x}. {m:h} is its inverse: solve {m:x=frac(y^3, 64)} for {m:y}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=frac(y^3, 64)} gives {m:y^3=64x}, so {m:h(x)=4x^(frac(1, 3))}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} has {m:F(x)=x} for {m:x} from 0 to 1, and {m:Y=h(X)} with {m:h} increasing. If {m:h(0.3)=5}, what is {m:G(5)}?</p>
+      <ul class="options">
+        <li data-correct>0.3</li>
+        <li data-why="5 is a value of Y. G(5) is a probability, the chance that Y is at most 5.">5</li>
+        <li data-why="h is increasing, so the inequality does not turn round, and nothing is taken away from 1.">0.7</li>
+      </ul>
+      <ol class="ladder"><li>{m:Y} is at most 5 exactly when {m:X} is at most which value?</li><li>What is {m:F} of that value?</li></ol>
+      <div class="solution"><p>{m:h} is increasing and {m:h(0.3)=5}, so {m:G(5)=P(X<=0.3)=F(0.3)=0.3}.</p></div>
+    </div>
+    <div class="q" data-answers="5.6" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=x} for {m:x} from 0 to 1. {m:Y=h(X)}, with {m:h} increasing, has density {m:g(y)=frac(y, 32)} for {m:y} from 0 to 8. Find {m:h(0.49)}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:G(y)} by integrating {m:g} from 0 to {m:y}.</li><li>{m:h} is the inverse of {m:G}: set {m:G(y)} equal to 0.49 and solve for {m:y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7">That is {m:sqrt(0.49)}. Solve {m:G(y)=0.49} with the whole of {m:G}.</li>
+      </ul>
+      <div class="solution"><p>{m:G(y)=frac(y^2, 64)}, so {m:h(x)=8sqrt(x)}, and {m:h(0.49)=8*0.7=5.6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ola says:</b> {m:X} has density {m:f(x)=0.5} for {m:x} from 0 to 2, and {m:Y=3X}. So {m:g(y)=f(frac(y, 3))=0.5} for {m:y} from 0 to 6. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A value put straight into {m:f} skips a factor: {m:G(y)=F(frac(y, 3))=frac(y, 6)}, so {m:g(y)=frac(1, 6)}</li>
+        <li data-why="The values of Y do run from 0 to 6: 3 times 0 and 3 times 2.">{m:Y} should take values from 0 to 2</li>
+        <li data-why="Ola's density has area 0.5 times 6 = 3 over the values of Y, not 1, so something is wrong.">Nothing: the density of {m:Y} is the density of {m:X}</li>
+      </ul>
+      <ol class="ladder"><li>What is the area under Ola&rsquo;s {m:g} from 0 to 6?</li><li>Go through {m:G(y)=P(3X<=y)} instead.</li></ol>
+      <div class="solution"><p>Ola&rsquo;s {m:g} has area 3. Going through {m:F}: {m:G(y)=P(X<=frac(y, 3))=frac(y, 6)}, so {m:g(y)=frac(1, 6)}, which has area 1 over 0 to 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Pip says:</b> {m:X} takes values from 0 to 2, and {m:Y=X+3}, so {m:G(y)=F(y-3)} for {m:y} from 0 to 2. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The range is not changed: {m:Y} takes values from 3 to 5</li>
+        <li data-why="X + 3 is increasing, so G(y) is F(y - 3): nothing is taken away from 1.">It should be {m:1-F(y-3)}</li>
+        <li data-why="Y is at most y when X is at most y - 3, so it is y - 3, not y + 3.">It should be {m:F(y+3)}</li>
+      </ul>
+      <ol class="ladder"><li>What is the smallest value of {m:X+3}?</li><li>What is the largest?</li></ol>
+      <div class="solution"><p>{m:0+3=3} and {m:2+3=5}, so {m:G(y)=F(y-3)} for {m:y} from 3 to 5, with {m:G=0} below 3 and 1 above 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Quinn says:</b> {m:X} takes values from 0 to 8, and {m:Y=8-X}, so {m:G(y)=P(X<=8-y)=F(8-y)} for {m:y} from 0 to 8. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The inequality was not turned round: {m:G(y)=P(X>=8-y)=1-F(8-y)}</li>
+        <li data-why="8 - X runs from 8 down to 0, so the values from 0 to 8 are right.">The values of {m:Y} are wrong</li>
+        <li data-why="Quinn's function is 1 at y = 0 and 0 at y = 8, so it decreases, which no cumulative distribution function can do.">Nothing: {m:G} is {m:F} with {m:8-y} put in</li>
+      </ul>
+      <ol class="ladder"><li>Rearrange {m:8-X<=y} to make {m:X} the subject.</li><li>What happens to the sign when you multiply by {m:-1}?</li></ol>
+      <div class="solution"><p>{m:8-X<=y} means {m:X>=8-y}, so {m:G(y)=1-F(8-y)}. Quinn&rsquo;s version goes down from 1 to 0.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.125;1/8" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^3, 343)} for {m:x} from 0 to 7, and {m:Y=X+1}. Find {m:P(Y<=4.5)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Rewrite {m:X+1<=4.5} as an inequality in {m:X}.</li><li>Put that value of {m:x} into {m:F}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.266;0.27;0.2657">That is {m:F(4.5)}, which puts a value of {m:Y} into {m:F}. Take 1 off first.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 1 to 8. {m:X+1<=4.5} means {m:X<=3.5}, so {m:P(Y<=4.5)=F(3.5)=frac(42.875, 343)=0.125}.</p></div>
+    </div>
+    <div class="q" data-answers="1/(4sqrt(y));1/(4*sqrt(y));0.25y^(-1/2);0.25/sqrt(y);1/(4y^(1/2))" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x-1, 2)} for {m:x} from 1 to 3, and {m:Y=X^2}. Find {m:g(y)} for the values {m:Y} can take. Type it in {m:y}, such as <span class="typed">1/(7sqrt(y))</span>.</p>
+      <ol class="ladder"><li>Find {m:G(y)} by going through {m:F}: what does {m:X^2<=y} say about {m:X}?</li><li>Differentiate {m:G(y)}: write the square root as a power of {m:y} first.</li></ol>
+      <ul class="wrong">
+        <li data-if="(sqrt(y)-1)/2">That is {m:G(y)}, the cumulative distribution function. Differentiate it to get the density.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 1 to 9. {m:G(y)=F(sqrt(y))=frac(sqrt(y)-1, 2)}, so {m:g(y)=frac(1, 2)*frac(1, 2)y^(-frac(1, 2))=frac(1, 4sqrt(y))} for {m:y} from 1 to 9.</p></div>
+    </div>
+    <div class="q" data-answers="0.51" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=x^2} for {m:x} from 0 to 1, and {m:Y=1-X}. Find {m:P(Y<=0.3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Rewrite {m:1-X<=0.3} as an inequality in {m:X}. Which way does it point?</li><li>Use 1 take away {m:F}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.49">That is {m:F(0.7)}. {m:1-X<=0.3} means {m:X>=0.7}, so the inequality turns round.</li>
+        <li data-if="0.09">That is {m:F(0.3)}, which puts a value of {m:Y} straight into {m:F}.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 0 to 1. {m:1-X<=0.3} means {m:X>=0.7}, so {m:P(Y<=0.3)=1-F(0.7)=1-0.49=0.51}.</p></div>
+    </div>
+    <div class="q" data-answers="11.2" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^2, 169)} for {m:x} from 0 to 13, and {m:Y=X+2}. Find the median of {m:Y}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:G(y)} by going through {m:F}.</li><li>Set {m:G(y)} equal to 0.5 and solve, keeping the root inside the interval for {m:Y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.5">That is the middle of the interval for {m:Y}. The median solves {m:G(y)=0.5}.</li>
+        <li data-if="9.19;9.192">That is the median of {m:X}. Add 2 to get the median of {m:Y}.</li>
+      </ul>
+      <div class="solution"><p>{m:Y} takes values from 2 to 15, and {m:G(y)=F(y-2)=frac((y-2)^2, 169)}. {m:G(y)=0.5} gives {m:(y-2)^2=84.5}, so {m:y-2=9.1924} and {m:y=11.1924}, which is 11.2 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. All four questions are for OCR A.</p>
+    <h3>Question 1 (5 marks)</h3>
+    <p>The speed, {m:X} metres per second, of a particle of mass 1 kg has density {m:f(x)=frac(x, 200)} for {m:x} from 0 to 20. Its kinetic energy, in joules, is {m:Y=frac(X^2, 2)}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that the cumulative distribution function of {m:Y} is {m:G(y)=frac(y, 200)}, and state the values {m:Y} can take. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:F(x)} by integrating the density from 0.</li><li>Find {m:G(y)=P(Y<=y)} in terms of {m:F}: make {m:X} the subject of {m:frac(X^2, 2)<=y}.</li></ol>
+      <div class="solution">
+        <p>{m:F(x)=frac(x^2, 400)} for {m:x} from 0 to 20. {m:G(y)=P(frac(X^2, 2)<=y)=P(X<=sqrt(2y))=F(sqrt(2y))=frac(2y, 400)=frac(y, 200)}. {m:Y} takes values from 0 to 200.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(X<=sqrt(2y))}</li><li><b>M1</b> for {m:F(sqrt(2y))} with {m:F(x)=frac(x^2, 400)}</li><li><b>A1</b> for {m:frac(y, 200)}, for {m:y} from 0 to 200</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.85;17/20" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that the kinetic energy is more than 30 joules, as an exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Work out {m:G(30)}.</li><li>The probability above a value is what is left of 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.15;3/20">That is {m:G(30)}, the probability of 30 joules or less. The question asks for more than 30.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(Y>30)=1-G(30)=1-0.15=0.85}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-G(30)}</li><li><b>A1</b> for 0.85</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (5 marks)</h3>
+    <p>A rod {m:X} cm long has {m:F(x)=frac(x^2+2x, 24)} for {m:x} from 0 to 4. Two rods of that length are cut from a strip 8 cm long, leaving {m:Y=8-2X} cm.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:G(y)=1-frac((8-y)(12-y), 96)} for {m:y} from 0 to 8. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:G(y)=P(Y<=y)} in terms of {m:F}: {m:h} is decreasing, so the inequality turns round.</li><li>Replace {m:x} in {m:F} by your expression, then factorise.</li></ol>
+      <div class="solution">
+        <p>{m:Y} takes values from 0 to 8. {m:8-2X<=y} means {m:X>=frac(8-y, 2)}, so {m:G(y)=1-F(frac(8-y, 2))}. With {m:x=frac(8-y, 2)}, {m:x^2+2x=x(x+2)=frac(8-y, 2)*frac(12-y, 2)}, so {m:G(y)=1-frac((8-y)(12-y), 96)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(X>=frac(8-y, 2))}</li><li><b>M1</b> for {m:1-F(frac(8-y, 2))}</li><li><b>A1</b> for {m:1-frac((8-y)(12-y), 96)}, shown with no errors</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(10-y)/48;5/24-y/48" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability density function of {m:Y}. Type {m:g(y)} in {m:y}, such as <span class="typed">(9-y)/40</span>, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply out the brackets in {m:G(y)}.</li><li>Differentiate, and keep track of the minus sign in front.</li></ol>
+      <ul class="wrong">
+        <li data-if="(y-10)/48">That is negative for {m:y} from 0 to 8, and a density cannot be. The minus sign in front of the fraction changes the sign of its derivative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(8-y)(12-y)=96-20y+y^2}, so {m:G(y)=1-frac(96-20y+y^2, 96)} and {m:g(y)=-frac(-20+2y, 96)=frac(10-y, 48)} for {m:y} from 0 to 8.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating {m:G(y)}</li><li><b>A1</b> for {m:(10-y)/48}, for {m:y} from 0 to 8</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (4 marks)</h3>
+    <p>A runner&rsquo;s time for 1 km, {m:X} minutes, has {m:F(x)=frac(x-4, 2)} for {m:x} from 4 to 6. The runner&rsquo;s average speed is {m:Y=frac(60, X)} km per hour.</p>
+    <div class="q" data-answers="0.6;3/5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the probability that the speed is at most 12.5 km per hour, as an exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Rewrite {m:Y<=12.5} as an inequality in {m:X}. Does it turn round?</li><li>Use {m:F} at that value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4;2/5">That is {m:F(4.8)}. A slow speed comes from a long time, so the inequality turns round: use {m:1-F(4.8)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Y} takes values from 10 to 15. {m:frac(60, X)<=12.5} means {m:X>=4.8}, so the probability is {m:1-F(4.8)=1-0.4=0.6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(X>=4.8)=1-F(4.8)}</li><li><b>A1</b> for 0.6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="30/y^2;30y^(-2);30/(y^2)" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability density function of {m:Y}. Type {m:g(y)} in {m:y}, such as <span class="typed">20/y^2</span>, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:G(y)} in terms of {m:F}, as in part (a), but with {m:y} in place of the speed given there.</li><li>Simplify, then differentiate.</li></ol>
+      <ul class="wrong">
+        <li data-if="3-30/y">That is {m:G(y)}, the cumulative distribution function. Differentiate it to get the density.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G(y)=1-F(frac(60, y))=1-frac(frac(60, y)-4, 2)=3-frac(30, y)} for {m:y} from 10 to 15, so {m:g(y)=frac(30, y^2)} for {m:y} from 10 to 15.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:G(y)=3-frac(30, y)}</li><li><b>A1</b> for {m:30/y^2}, for {m:y} from 10 to 15</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (4 marks)</h3>
+    <p>A computer makes random numbers {m:X} with {m:F(x)=x} for {m:x} from 0 to 1. It needs values {m:Y=h(X)}, with {m:h} increasing, that have density {m:g(y)=frac(2y, 81)} for {m:y} from 0 to 9.</p>
+    <div class="q" data-answers="9sqrt(x);9*sqrt(x);9x^(1/2);9x^0.5;sqrt(81x)" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:h(x)}. Type it in {m:x}, such as <span class="typed">5sqrt(x)</span>, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:G(y)} by integrating {m:g} from 0 to {m:y}.</li><li>{m:h} is the inverse of {m:G}: write {m:x=G(y)} and make {m:y} the subject.</li></ol>
+      <ul class="wrong">
+        <li data-if="x^2/81">That is {m:G} written in {m:x}. {m:h} is its inverse.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G(y)=frac(y^2, 81)}. {m:x=frac(y^2, 81)} gives {m:y=9sqrt(x)}, so {m:h(x)=9sqrt(x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:G(y)=frac(y^2, 81)}</li><li><b>A1</b> for {m:9sqrt(x)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6.36" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the median of {m:Y}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Set {m:G(y)} equal to 0.5.</li><li>Solve for {m:y}, keeping the root inside the interval for {m:Y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That is the middle of the interval. The median solves {m:G(y)=0.5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(y^2, 81)=0.5} gives {m:y^2=40.5}, so {m:y=6.3640}, which is 6.36 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(y^2, 81)=0.5}</li><li><b>A1</b> for 6.36</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why going through F works.</b> {m:Y<=y} and {m:X<=h^(-1)(y)} describe the same outcomes when {m:h} is increasing, so they have the same probability. {m:F} gives that probability.</li>
+      <li><b>Why the inequality turns round for a decreasing h.</b> A decreasing function puts bigger inputs to smaller outputs, so {m:Y} is small exactly when {m:X} is big.</li>
+      <li><b>Why you cannot put a value straight into f.</b> A density is not a probability. When {m:h} stretches an interval of {m:X}, the same probability is spread over a wider interval of {m:Y}, so the height must change. Differentiating {m:G} accounts for the stretch.</li>
+      <li><b>Why the flip works.</b> If {m:F(x)=x} on 0 to 1, then {m:P(X<=G(y))=G(y)}, so {m:Y=G^(-1)(X)} has cumulative distribution function {m:G}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Putting a value of {m:Y} straight into {m:f} or {m:F}.</li>
+      <li>Keeping the interval for {m:X} instead of working out the interval for {m:Y}.</li>
+      <li>Not turning the inequality round for a decreasing function.</li>
+      <li>Missing the {m:-1} from the chain rule, so the density comes out negative.</li>
+      <li>Stopping at {m:G(y)} when the question asks for the density.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Probability modules often teach this as a change of variable, and extend it to two or more variables at once. Simulation courses commonly turn random numbers between 0 and 1 into values from any distribution by the method in Flip it. In physics, the distribution of a gas molecule&rsquo;s energy can be found from the distribution of its speed in the same way.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="functions-of-random-variables">
+      <li><label><input type="checkbox"> give the values a new variable {m:Y=h(X)} can take</label></li>
+      <li><label><input type="checkbox"> find a probability about {m:Y} by rewriting it in {m:X}</label></li>
+      <li><label><input type="checkbox"> find {m:G(y)} by going through {m:F}, for an increasing function</label></li>
+      <li><label><input type="checkbox"> turn the inequality round for a decreasing function</label></li>
+      <li><label><input type="checkbox"> differentiate {m:G} to get the density of {m:Y}, and check it</label></li>
+      <li><label><input type="checkbox"> find the function that gives a chosen density from {m:F(x)=x} on 0 to 1</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

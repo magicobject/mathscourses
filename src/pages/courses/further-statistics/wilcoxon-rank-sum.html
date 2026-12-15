@@ -1,0 +1,777 @@
+<main class="book strand-fs-testing" data-calc="scientific" data-book-page="topic" data-topic="wilcoxon-rank-sum">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis tests &middot; Part 3</span>
+      <h1>The Wilcoxon rank-sum test</h1>
+      <p class="lead">The signed-rank test compares one sample, or a set of pairs, with a median. This page compares two separate samples, without assuming that either population is normal. It ranks all the values together, adds up the ranks of the smaller sample and reads a table. It then gives a normal approximation for large samples, and helps you choose between this test and the signed-rank test.</p>
+      <p class="where-use"><b>Where you will use this:</b> whenever two groups are measured separately and the data are skewed or too few to judge, such as two treatments in a small clinical trial or two habitats in a field study.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The Wilcoxon rank-sum test</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> For example, one sample has the values 12 and 19, and another has 15, 21 and 24. Ranked together, 12 gets rank 1, 15 rank 2, 19 rank 3, 21 rank 4 and 24 rank 5. The first sample is the smaller one, and its ranks add up to 1 + 3 = 4. In general, {m:m} is the size of the smaller sample and {m:n} the size of the other one, so {m:m<=n}. {m:R_m} is the sum of the ranks of the smaller sample, when all {m:m+n} values are ranked together, and {m:k} is one rank, from 1 to {m:m+n}. {m:W} is the smaller of {m:R_m} and {m:m(m+n+1)-R_m}, and it is the test statistic. In lesson 4, {m:Z} is the standard normal variable and {m:z} one of its values. {m:H_0} and {m:H_1} are the null and alternative hypotheses, always about the medians of the two populations.</p>
+    <p><b>Ties.</b> No data set on this page has two equal values, so no two ranks are tied. OCR A does not set tied ranks.</p>
+    <p><b>Who needs this page.</b> This page is for OCR A only. AQA, Edexcel and OCR MEI do not list the rank-sum test, so students of those boards can skip it. All the questions are for OCR A.</p>
+    <p><b>Reading the table.</b> The table of critical values of the Wilcoxon rank-sum statistic is in a box you can open in lesson 3. Each row is a pair of sample sizes, and each column is headed with a one-tail level and the two-tail level that uses the same column.</p>
+    {/page-facts}
+    <p>This page uses ranks from <a href="spearman-rank.html">Spearman&rsquo;s rank correlation coefficient</a>, the signed-rank test from <a href="sign-wilcoxon.html">The sign test and the Wilcoxon signed-rank test</a>, the idea of two independent samples from <a href="difference-of-means.html">Comparing two means</a>, an Edexcel-only page that OCR A students do not need, because lesson 1 here teaches independent samples and the normal distribution from the A-level Statistics page <a href="../a-level-statistics/normal.html">The normal distribution</a>.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The values 31, 17, 26, 40, 12 and 35 are ranked from the smallest (rank 1) to the largest. What rank does 26 get? Type the number only.</p>
+      <ol class="ladder"><li>Put the six values in order, smallest first.</li><li>Count along to 26.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That ranks from the largest. Rank 1 goes to the smallest value.</li>
+      </ul>
+      <div class="solution"><p>In order: 12, 17, 26, 31, 35, 40. So 26 gets rank 3.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">The ranks 1 to 8 are split into two groups. The ranks in one group add up to 11. What do the ranks in the other group add up to? Type the number only.</p>
+      <ol class="ladder"><li>What do all the ranks 1 to 8 add up to?</li><li>Take 11 away from that total.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">That uses {m:frac(8*7, 2)}. The ranks 1 to 8 add up to {m:frac(8*9, 2)}.</li>
+      </ul>
+      <div class="solution"><p>The ranks 1 to 8 add up to {m:frac(8*9, 2)=36}, so the other group&rsquo;s ranks add up to {m:36-11=25}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a Wilcoxon signed-rank test, what is ranked?</p>
+      <ul class="options">
+        <li data-correct>The sizes of the differences from the median in {m:H_0}, ignoring their signs</li>
+        <li data-why="Ranking the signed differences puts every negative one first; the signs are ignored when ranking.">The differences, from the most negative to the most positive</li>
+        <li data-why="The values are compared with the median first; it is their differences that are ranked.">The values themselves, ignoring the median</li>
+      </ul>
+      <ol class="ladder"><li>What is found for each value before anything is ranked?</li><li>Are the signs used when ranking?</li></ol>
+      <div class="solution"><p>The signed-rank test finds each difference from the median in {m:H_0} and ranks their sizes, ignoring the signs. The signs come back when the ranks are added up.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.0359" data-mode="value">
+      <p class="qtext">{m:Z sim N(0, 1)}. Find {m:P(Z<-1.8)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Use the normal cumulative function of your calculator, with mean 0 and standard deviation 1.</li><li>The area is to the left of a negative value, so it is less than one half.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9641">That is the area to the right of {m:-1.8}. The question asks for the area to the left.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Z<-1.8)=0.035930}, which is 0.0359.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Two independent samples, no normal assumption</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> A music school records how many weeks each of its piano pupils needs to learn a set piece. Some pupils use a practice app and some do not. These are two separate groups of people, so the data are two independent samples, not pairs. A few of them need far longer than the rest, so the times look skewed, and a test that needs normal populations does not fit them.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:wilcoxon-rank-sum-test|Wilcoxon rank-sum test} compares two independent samples. Like the tests of <a href="sign-wilcoxon.html">the sign and signed-rank page</a>, it is a {term:non-parametric-test|non-parametric test}: it does not assume normal populations.</p>
+      <ul class="tick">
+        <li>{m:H_0}: the two population medians are equal. {m:H_1}: one population median is less than the other, or more (one tail), or they are different (two tails), from the words of the question.</li>
+        <li>The samples must be random and independent of each other: no value in one sample is linked to a value in the other.</li>
+        <li>The test assumes that the two populations have the same shape and spread, so that the only possible difference is a shift. Then a difference in the medians is a difference between the populations.</li>
+        <li>{m:m} is the size of the smaller sample and {m:n} the size of the other.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a revision app</h3>
+      <p>A teacher thinks that pupils who use a revision app score higher in a test than pupils who do not. She takes the scores of 6 pupils who used the app and 8 different pupils who did not. Write the hypotheses, and find {m:m} and {m:n}.</p>
+      <ol class="steps"><li>{m:H_0}: the two population medians are equal. {m:H_1}: the population median score with the app is greater than the population median score without it. The teacher expects a direction, so the test is one-tailed.</li><li>The two groups are different pupils, so the samples are independent.</li><li>The smaller sample is the 6 pupils with the app, so {m:m=6} and {m:n=8}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Seven goldfish live in tank A and nine in tank B. Their lengths are compared with a rank-sum test.</p>
+      <ol class="steps"><li>The smaller sample is tank A, so {m:m=} <span class="blank" data-answers="7">___</span>.</li><li>The other sample is tank B, so {m:n=} <span class="blank" data-answers="9">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Tank A has 7 goldfish and tank B has 9. The smaller sample gives {m:m=7}, and the other gives {m:n=9}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two independent samples</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these gives two independent samples?</p>
+      <ul class="options">
+        <li data-correct>The heights jumped by 9 pupils from one school and by 11 pupils from another</li>
+        <li data-why="Each person gives both times, so the values come in pairs: that is paired data.">The left-hand and right-hand catching speeds of 10 people</li>
+        <li data-why="The same pupils are measured twice, so each before score is paired with an after score.">The scores of 12 pupils before and after a course</li>
+      </ul>
+      <ol class="ladder"><li>In which set is no value linked to a value in the other sample?</li><li>Are the same people measured twice?</li></ol>
+      <div class="solution"><p>The pupils of the two schools are different people, so no value in one sample is linked to a value in the other. The other two sets measure the same people twice, so they are paired.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A breeder thinks that rabbits fed hay P gain more mass than rabbits fed hay Q. Which hypotheses fit a rank-sum test?</p>
+      <ul class="options">
+        <li data-correct>{m:H_0}: the two population medians are equal; {m:H_1}: the population median gain with hay P is greater than with hay Q</li>
+        <li data-why="The breeder expects hay P to give more, so H1 has a direction.">{m:H_0}: the two population medians are equal; {m:H_1}: the two population medians are different</li>
+        <li data-why="Hypotheses are about the populations, not the samples.">{m:H_0}: the two sample medians are equal; {m:H_1}: the sample median with hay P is greater</li>
+      </ul>
+      <ol class="ladder"><li>Does the breeder expect a direction?</li><li>Are hypotheses about the samples or the populations?</li></ol>
+      <div class="solution"><p>Hypotheses are about the populations. The breeder expects more with hay P, so {m:H_1} is one-tailed: the population median gain with hay P is greater than with hay Q.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A rank-sum test compares a sample of 8 values with a sample of 5. Whose ranks are added up to give {m:R_m}?</p>
+      <ul class="options">
+        <li data-correct>The sample of 5, because it is the smaller one</li>
+        <li data-why="R_m is the sum for the smaller sample, of size m; the table is set out for that sum.">The sample of 8, because it has more values</li>
+        <li data-why="All the ranks together always add up to the same total, so that sum says nothing about the data.">Both samples, added together</li>
+      </ul>
+      <ol class="ladder"><li>What does the letter {m:m} stand for?</li><li>Which sample has size {m:m}?</li></ol>
+      <div class="solution"><p>{m:R_m} is the sum of the ranks of the smaller sample, so add the ranks of the sample of 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does the rank-sum test assume?</p>
+      <ul class="options">
+        <li data-correct>Two random, independent samples, from populations of the same shape and spread</li>
+        <li data-why="Being non-parametric, the test does not need normal populations.">Two samples from normal populations</li>
+        <li data-why="Paired data are tested through their differences, with the signed-rank test.">Two samples whose values come in pairs</li>
+      </ul>
+      <ol class="ladder"><li>Does a non-parametric test need normal populations?</li><li>What must be true of the two samples, and of the shapes of the populations?</li></ol>
+      <div class="solution"><p>The test needs random, independent samples, and populations of the same shape and spread, so that any difference is a shift of the median. It does not need normal populations.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Ranking the two samples together</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> A sample of 2 values and a sample of 3 values make 5 values in all. Ranked together, they get the ranks 1 to 5. If the first sample has ranks 1 and 2, its values are all below the other sample&rsquo;s; if it has ranks 4 and 5, they are all above. So the sum of one sample&rsquo;s ranks shows where its values sit among all of them.</p>
+    <div class="key">
+      <p><b>Key idea:</b> rank all {m:m+n} values together, the smallest getting rank 1. {term:rank|Rank} them together, never each sample on its own.</p>
+      <ul class="tick">
+        <li>Add up the ranks of the smaller sample: that is {m:R_m}.</li>
+        <li>Why the smaller sample? The table is set out for the smaller sample&rsquo;s sum. And nothing is lost by using only one sum: all the ranks 1 to {m:m+n} add up to {m:frac((m+n)(m+n+1), 2)}, so once you know one sample&rsquo;s sum, the other&rsquo;s is fixed. If the two samples are the same size, use either.</li>
+        <li>Check your working: the two samples&rsquo; sums add up to {m:frac((m+n)(m+n+1), 2)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two varnishes</h3>
+      <p>The drying times, in minutes, of 4 tins of varnish P are 41, 56, 38 and 47, and of 6 tins of varnish Q are 52, 63, 49, 58, 44 and 61. Find {m:R_m}.</p>
+      <ol class="steps"><li>All ten times in order: 38 (P), 41 (P), 44 (Q), 47 (P), 49 (Q), 52 (Q), 56 (P), 58 (Q), 61 (Q), 63 (Q). They get ranks 1 to 10.</li><li>Varnish P is the smaller sample, so {m:m=4} and {m:n=6}. Its ranks are 1, 2, 4 and 7.</li><li>{m:R_m=1+2+4+7=14}.</li><li>Check: varnish Q has ranks 3, 5, 6, 8, 9 and 10, which add up to 41, and {m:14+41=55=frac(10*11, 2)}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Sample A is 2.4, 3.1 and 1.7. Sample B is 2.9, 3.6, 2.0, 4.2 and 3.3.</p>
+      <ol class="steps"><li>All eight in order: 1.7 (A), 2.0 (B), 2.4 (A), 2.9 (B), 3.1 (A), 3.3 (B), 3.6 (B), 4.2 (B). Sample A has ranks 1, 3 and 5, so {m:R_m=} <span class="blank" data-answers="9">___</span>.</li><li>The ranks 1 to 8 add up to 36, so sample B&rsquo;s ranks add up to <span class="blank" data-answers="27">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:R_m=1+3+5=9}. Sample B has ranks 2, 4, 6, 7 and 8, which add up to {m:36-9=27}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: ranking the two samples together</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">The shell widths, in centimetres, of 3 crabs from one beach are 6.4, 8.1 and 7.3, and of 5 crabs from another beach are 5.9, 8.8, 7.7, 6.9 and 9.2. Find {m:R_m}. Type the number only.</p>
+      <ol class="ladder"><li>Put all eight widths in one list, in order, and rank them 1 to 8.</li><li>Add the ranks of the three crabs from the first beach.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That ranks the first beach on its own, giving 1, 2 and 3. Rank all eight widths together.</li>
+      </ul>
+      <div class="solution"><p>In order: 5.9, 6.4, 6.9, 7.3, 7.7, 8.1, 8.8, 9.2. The first beach&rsquo;s widths 6.4, 7.3 and 8.1 have ranks 2, 4 and 6, so {m:R_m=12}.</p></div>
+    </div>
+    <div class="q" data-answers="105" data-mode="value">
+      <p class="qtext">A rank-sum test has samples of 5 and 9 values. What do all the ranks add up to? Type the number only.</p>
+      <ol class="ladder"><li>How many values are ranked in all?</li><li>The ranks 1 to {m:m+n} add up to {m:frac((m+n)(m+n+1), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="91">That uses {m:frac((m+n)(m+n-1), 2)}. The ranks 1 to 14 add up to {m:frac(14*15, 2)}.</li>
+      </ul>
+      <div class="solution"><p>There are 14 values, so the ranks 1 to 14 add up to {m:frac(14*15, 2)=105}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why are the two samples ranked together, not each on its own?</p>
+      <ul class="options">
+        <li data-correct>Ranked on its own, a sample always gets the ranks 1, 2, 3 and so on, so its sum says nothing about the other sample</li>
+        <li data-why="Ranking together is about comparing the samples, not about speed.">Ranking together is quicker</li>
+        <li data-why="Ranking together does not remove ties; equal values are still equal.">Ranking together stops two values being equal</li>
+      </ul>
+      <ol class="ladder"><li>What ranks does a sample of 4 get if it is ranked on its own?</li><li>Would those ranks change if the other sample&rsquo;s values changed?</li></ol>
+      <div class="solution"><p>A sample ranked on its own gets the ranks 1 to its size whatever its values, so the sum cannot show whether its values are above or below the other sample&rsquo;s. Ranked together, the ranks show where each value sits among all of them.</p></div>
+    </div>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">The masses, in grams, of 6 walnuts from shop P are 10.8, 13.5, 9.9, 12.9, 11.2 and 14.1, and of 4 walnuts from shop Q are 11.6, 9.4, 12.3 and 10.1. Find {m:R_m}. Type the number only.</p>
+      <ol class="ladder"><li>Which shop gives the smaller sample?</li><li>Rank all ten masses together, then add the ranks of that shop&rsquo;s walnuts.</li></ol>
+      <ul class="wrong">
+        <li data-if="38">That adds the ranks of shop P, the larger sample. {m:R_m} is the sum for the smaller sample, shop Q.</li>
+      </ul>
+      <div class="solution"><p>Shop Q gives the smaller sample. In order: 9.4, 9.9, 10.1, 10.8, 11.2, 11.6, 12.3, 12.9, 13.5, 14.1. Shop Q&rsquo;s masses 9.4, 10.1, 11.6 and 12.3 have ranks 1, 3, 6 and 7, so {m:R_m=17}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The test statistic and its table</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> Five conkers from tree A and seven from tree B are weighed, in grams. Tree A: 14.2, 15.5, 13.8, 16.1 and 14.9. Tree B: 15.8, 17.1, 16.6, 15.2, 18.0, 16.9 and 17.5. On the number line, tree A&rsquo;s conkers sit mostly to the left, so they get mostly small ranks. The question is whether that could happen by chance if the two trees&rsquo; medians are equal.</p>
+    <figure class="figure-lg">{fig:wilcoxon-rank-sum-conkers}<figcaption>The twelve conkers on one number line. The number above each one is its rank among all twelve.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the test statistic is {m:W}, the smaller of {m:R_m} and {m:m(m+n+1)-R_m}.</p>
+      <ul class="tick">
+        <li>{m:R_m} is small when the smaller sample&rsquo;s values are mostly low. {m:m(m+n+1)-R_m} is what {m:R_m} would be if the ranks were counted from the largest value down, so it is small when the smaller sample&rsquo;s values are mostly high. Why it works, near the end of the page, shows why.</li>
+        <li>If {m:H_0} is true, a very small {m:W} is unlikely. Reject {m:H_0} when {m:W} is at most the critical value in the table, for the row {m:m} and {m:n}.</li>
+        <li>One tail: check that the data lean the way {m:H_1} says. If {m:H_1} says the smaller sample&rsquo;s population has the lower median, {m:R_m} should be the small one; if it says the higher median, {m:m(m+n+1)-R_m} should be. If the data lean the other way, do not reject {m:H_0}. Two tails: use the column for the two-tail level.</li>
+        <li>Do not use the signed-rank table: it is for one sample of differences, not for two samples.</li>
+      </ul>
+    </div>
+    <details class="table-box"><summary>The table of critical values of the Wilcoxon rank-sum statistic</summary>
+    {table-wilcoxon-rank-sum}
+    </details>
+    <div class="worked">
+      <h3>Worked example: the conkers</h3>
+      <p>Test, at the 5% level, whether the median mass of conkers from tree A is less than that from tree B.</p>
+      <ol class="steps"><li>{m:H_0}: the two population medians are equal. {m:H_1}: the population median mass for tree A is less than for tree B.</li><li>All twelve in order: 13.8 (A), 14.2 (A), 14.9 (A), 15.2 (B), 15.5 (A), 15.8 (B), 16.1 (A), 16.6 (B), 16.9 (B), 17.1 (B), 17.5 (B), 18.0 (B).</li><li>Tree A is the smaller sample, so {m:m=5} and {m:n=7}. Its ranks are 1, 2, 3, 5 and 7, so {m:R_m=18}.</li><li>{m:m(m+n+1)-R_m=5*13-18=47}. {m:H_1} says tree A is lower, and {m:R_m} is the small one, so {m:W=18}.</li><li>The table, row {m:m=5}, {m:n=7}, column 5% one tail, gives 21. 18 is at most 21, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the median mass of conkers from tree A is less than that from tree B.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A rank-sum test has {m:m=4}, {m:n=6} and {m:R_m=30}.</p>
+      <ol class="steps"><li>{m:m(m+n+1)=4*11=} <span class="blank" data-answers="44">___</span>.</li><li>So {m:W}, the smaller of 30 and that number minus 30, is <span class="blank" data-answers="14">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4*11=44}, and {m:44-30=14}. 14 is smaller than 30, so {m:W=14}: the smaller sample&rsquo;s values are mostly high.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the test statistic and its table</h2>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">A rank-sum test has {m:m=6}, {m:n=9} and {m:R_m=70}. Find {m:W}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:m(m+n+1)-R_m}.</li><li>{m:W} is the smaller of that and {m:R_m}.</li></ol>
+      <ul class="wrong">
+        <li data-if="70">That is {m:R_m}. {m:W} is the smaller of {m:R_m} and {m:m(m+n+1)-R_m}.</li>
+      </ul>
+      <div class="solution"><p>{m:m(m+n+1)-R_m=6*16-70=96-70=26}. That is smaller than 70, so {m:W=26}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed rank-sum test at the 5% level has {m:m=7} and {m:n=10}. Use the table. What is the largest value of {m:W} that rejects {m:H_0}?</p>
+      <ul class="options">
+        <li data-correct>45</li>
+        <li data-why="42 is in the 2.5% one-tail column. A 5% one-tailed test uses the 5% column.">42</li>
+        <li data-why="39 is in the 1% one-tail column.">39</li>
+      </ul>
+      <ol class="ladder"><li>Find the row for {m:m=7}, {m:n=10}.</li><li>Which column is a 5% one-tailed test?</li></ol>
+      <div class="solution"><p>Row {m:m=7}, {m:n=10}, column 5% one tail (10% two tails): 45. Reject {m:H_0} if {m:W} is at most 45.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A rank-sum test of {m:H_1}: the two population medians are different, at the 5% level, has {m:m=7}, {m:n=9} and {m:W=42}. Use the table. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}: 42 is more than the critical value 40</li>
+        <li data-why="43 is in the 5% one-tail column. Two tails at 5% use the 2.5% one-tail column.">Reject {m:H_0}: 42 is at most the critical value 43</li>
+        <li data-why="A small W rejects, but only when it is at most the critical value; 42 is not.">Reject {m:H_0}: {m:W} is the smaller of the two sums</li>
+      </ul>
+      <ol class="ladder"><li>Two tails at 5%: which one-tail column is that?</li><li>Read the row {m:m=7}, {m:n=9} and compare.</li></ol>
+      <div class="solution"><p>{m:H_0}: the two population medians are equal. Row {m:m=7}, {m:n=9}, column 2.5% one tail (5% two tails): 40. 42 is more than 40, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that the two population medians are different.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:H_1} says that the population of the smaller sample has the higher median. If that is true, which should be small?</p>
+      <ul class="options">
+        <li data-correct>{m:m(m+n+1)-R_m}, because the smaller sample&rsquo;s values get mostly large ranks</li>
+        <li data-why="High values get large ranks, so R_m would be large, not small.">{m:R_m}, because it is the sum for the smaller sample</li>
+        <li data-why="The two add up to m(m + n + 1), so they cannot both be small.">Both of them</li>
+      </ul>
+      <ol class="ladder"><li>Do high values get small or large ranks?</li><li>What is {m:m(m+n+1)-R_m} when {m:R_m} is large?</li></ol>
+      <div class="solution"><p>High values get large ranks, so {m:R_m} is large and {m:m(m+n+1)-R_m} is small. So {m:W=m(m+n+1)-R_m}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does a small {m:W} lead to rejecting {m:H_0}?</p>
+      <ul class="options">
+        <li data-correct>A small {m:W} means one sample&rsquo;s values are mostly below the other&rsquo;s, which is unlikely if the medians are equal</li>
+        <li data-why="A small W is evidence against H0, not for it.">A small {m:W} means the samples are alike</li>
+        <li data-why="W depends on the ranks, not on how many values there are.">A small {m:W} means the samples are small</li>
+      </ul>
+      <ol class="ladder"><li>When is {m:R_m} as small as it can be?</li><li>Is that likely if the two populations have the same median?</li></ol>
+      <div class="solution"><p>{m:W} is smallest when one sample has all the lowest ranks, or all the highest. If {m:H_0} is true the ranks are mixed, so a very small {m:W} is unlikely.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. A normal approximation</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <div class="key">
+      <p><b>Enough of the normal distribution for this lesson.</b> It is taught in full on the A-level Statistics page <a href="../a-level-statistics/normal.html">The normal distribution</a>. {m:Z sim N(0, 1)} is the standard normal variable. To use a normal approximation, change a value into {m:z}, how many standard deviations it is from the mean. For example, a value 1.5 standard deviations below the mean has {m:z=-1.5}, and a calculator gives {m:P(Z<-1.5)=0.0668}. The table of percentage points in this lesson gives the {m:z} values that cut off 5%, 2.5% and so on.</p>
+    </div>
+    <p><b>An example first.</b> The table stops at samples of 10. Take {m:m=12} and {m:n=15}: 27 values, with ranks 1 to 27. The average rank is {m:frac(1+27, 2)=14}. If {m:H_0} is true, each of the 12 ranks of the smaller sample is on average 14, so {m:R_m} is on average {m:12*14=168}. For large samples, {m:R_m} has a distribution close to normal.</p>
+    <details class="table-box"><summary>The table of percentage points of the normal distribution</summary>
+    {table-normal-points}
+    </details>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:H_0} is true, {m:R_m} has</p>
+      <p><math display="block" alttext="mean = m(m + n + 1) over 2"><mtext>mean</mtext><mo>=</mo><mfrac><mrow><mi>m</mi><mo>(</mo><mi>m</mi><mo>+</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac></math></p>
+      <p><math display="block" alttext="variance = m n (m + n + 1) over 12"><mtext>variance</mtext><mo>=</mo><mfrac><mrow><mi>m</mi><mi>n</mi><mo>(</mo><mi>m</mi><mo>+</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>12</mn></mfrac></math></p>
+      <ul class="tick">
+        <li>{m:m(m+n+1)-R_m} has the same mean and variance, so {m:W} can be used. Find {m:z} from {m:W}, adding 0.5 first: {m:W} takes whole-number values, and the 0.5 (a continuity correction) moves to the edge of the bar for {m:W}.</li>
+        <li>{m:W} is the smaller of the two, so {m:z} is negative. Reject {m:H_0} if {m:z} is below minus the table value: for example, below {m:-1.6449} for 5% one tail, or below {m:-1.96} for 5% two tails.</li>
+        <li>Why it works, near the end of the page, shows where the mean comes from.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: samples of 12 and 15</h3>
+      <p>A rank-sum test of {m:H_1}: the two population medians are different, at the 5% level, has {m:m=12}, {m:n=15} and {m:R_m=120}.</p>
+      <ol class="steps"><li>{m:H_0}: the two population medians are equal. {m:H_1}: the two population medians are different.</li><li>{m:m(m+n+1)-R_m=12*28-120=216}, so {m:W=120}.</li><li>Mean {m:frac(12*28, 2)=168}. Variance {m:frac(12*15*28, 12)=420}.</li><li>{m:z=frac(120+0.5-168, sqrt(420))=frac(-47.5, 20.493902)=-2.317763}, which is {m:-2.32}.</li><li>{m:-2.32} is below {m:-1.96}, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the two population medians are different.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A rank-sum test has {m:m=12} and {m:n=12}.</p>
+      <ol class="steps"><li>The mean of {m:R_m} if {m:H_0} is true is {m:frac(12*25, 2)=} <span class="blank" data-answers="150">___</span>.</li><li>Its variance is {m:frac(12*12*25, 12)=} <span class="blank" data-answers="300">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(300, 2)=150} and {m:12*25=300}, so the standard deviation is {m:sqrt(300)=17.320508}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a normal approximation</h2>
+    <div class="q" data-answers="217" data-mode="value">
+      <p class="qtext">A rank-sum test has {m:m=14} and {m:n=16}. Find the mean of {m:R_m} if {m:H_0} is true. Type the number only.</p>
+      <ol class="ladder"><li>The mean is {m:frac(m(m+n+1), 2)}.</li><li>Put {m:m=14} and {m:n=16} into it.</li></ol>
+      <ul class="wrong">
+        <li data-if="434">That leaves out the division by 2.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(14*31, 2)=frac(434, 2)=217}.</p></div>
+    </div>
+    <div class="q" data-answers="464" data-mode="value">
+      <p class="qtext">A rank-sum test has {m:m=12} and {m:n=16}. Find the variance of {m:R_m} if {m:H_0} is true, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The variance is {m:frac(mn(m+n+1), 12)}.</li><li>Put {m:m=12} and {m:n=16} into it.</li></ol>
+      <ul class="wrong">
+        <li data-if="448">That uses {m:m+n}, not {m:m+n+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(12*16*29, 12)=16*29=464}.</p></div>
+    </div>
+    <div class="q" data-answers="-1.75" data-mode="value">
+      <p class="qtext">A rank-sum test has {m:m=13}, {m:n=15} and {m:W=150}. Using a normal approximation with a continuity correction, find {m:z}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance for {m:m=13} and {m:n=15}.</li><li>Then {m:z} is {m:W} plus 0.5, minus the mean, divided by the standard deviation.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.77">That leaves out the continuity correction. Add 0.5 to {m:W} first.</li>
+      </ul>
+      <div class="solution"><p>Mean {m:frac(13*29, 2)=188.5}, variance {m:frac(13*15*29, 12)=471.25}. {m:z=frac(150.5-188.5, sqrt(471.25))=-1.750483}, which is {m:-1.75}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed rank-sum test at the 2.5% level has {m:m=14} and {m:n=17}, with the data leaning the way {m:H_1} says. A normal approximation gives {m:z=-2.31}. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}: {m:-2.31} is below {m:-1.96}</li>
+        <li data-why="-2.3263 is the 1% value. A 2.5% one-tailed test uses -1.96.">Do not reject {m:H_0}: {m:-2.31} is above {m:-2.3263}</li>
+        <li data-why="W is the smaller of the two, so z is negative; that is expected, not a reason to keep H0.">Do not reject {m:H_0}: {m:z} should be positive</li>
+      </ul>
+      <ol class="ladder"><li>Which percentage point goes with 2.5% one tail?</li><li>Is {m:z} below minus that value?</li></ol>
+      <div class="solution"><p>The 2.5% one-tail point is 1.96, so reject if {m:z} is below {m:-1.96}. {m:-2.31} is, so reject {m:H_0}: there is evidence at the 2.5% level to suggest that the population medians differ in the way {m:H_1} says.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is 0.5 added to {m:W} before finding {m:z}?</p>
+      <ul class="options">
+        <li data-correct>{m:W} takes only whole-number values, and a normal variable is continuous</li>
+        <li data-why="The 0.5 has nothing to do with a probability of one half; it corrects for whole numbers.">Because each value is equally likely to be in either sample</li>
+        <li data-why="The mean is m(m + n + 1)/2; the 0.5 is a separate correction.">To make the mean right</li>
+      </ul>
+      <ol class="ladder"><li>What values can a sum of ranks take?</li><li>How does a continuous curve cover a whole number?</li></ol>
+      <div class="solution"><p>A sum of ranks is a whole number, so the chance that {m:W} is at most a value is the normal area up to half a unit above it, the edge of its bar. That is the continuity correction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Which test?</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> Ten people each rate two chilli sauces: the two ratings of one person belong together, so they are paired. Eight people rating one sauce and nine different people rating the other give two independent samples instead. The design of the study, not the numbers, decides the test.</p>
+    <div class="key">
+      <p><b>Key idea:</b> paired data or two independent samples?</p>
+      <ul class="tick">
+        <li><b>Paired data</b> (the same subject measured twice, or matched pairs): find one difference for each pair and use the Wilcoxon signed-rank test on the differences, from <a href="sign-wilcoxon.html">the sign and signed-rank page</a>. It needs the differences to be symmetric.</li>
+        <li><b>Two independent samples</b> (different subjects, with no link between them): use the Wilcoxon rank-sum test. It needs populations of the same shape and spread.</li>
+        <li>Neither test needs normal populations. If the populations are known to be normal, a test that uses the values themselves uses more of the information; check your own board&rsquo;s specification for which of those it teaches.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the chilli sauces</h3>
+      <p>Ten people each rate two chilli sauces out of 20. The differences between the two ratings look roughly symmetric. Which test of whether one sauce is rated higher fits?</p>
+      <ol class="steps"><li>Each person rates both sauces, so the data are paired.</li><li>Find one difference for each person, sauce P minus sauce Q.</li><li>The differences look symmetric, so use the Wilcoxon signed-rank test on them, with {m:H_0}: the population median of the differences is 0.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Eight cats eat food A and a different nine cats eat food B. The mass each cat gains in a month is recorded.</p>
+      <ol class="steps"><li>No cat eats both foods, so the samples are <span class="blank" data-answers="independent">___</span> (type paired or independent).</li><li>So the test is the Wilcoxon <span class="blank" data-answers="rank-sum">___</span> test (type signed-rank or rank-sum).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The two groups are different cats, with no link between them, so the samples are independent and the rank-sum test fits, with {m:m=8} and {m:n=9}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: which test?</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Twelve runners each run 400 metres on grass and on a track. The differences between their two times look symmetric. Which test of whether the track is faster fits?</p>
+      <ul class="options">
+        <li data-correct>The Wilcoxon signed-rank test on the twelve differences</li>
+        <li data-why="Each runner gives both times, so the samples are paired, not independent.">The Wilcoxon rank-sum test on the two sets of times</li>
+        <li data-why="The two times of one runner belong together, so they are not two separate samples.">A rank-sum test with {m:m=12} and {m:n=12}</li>
+      </ul>
+      <ol class="ladder"><li>Does each runner give one time or two?</li><li>What test is used on paired data?</li></ol>
+      <div class="solution"><p>Each runner gives both times, so the data are paired. Use the signed-rank test on the twelve differences, which look symmetric.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The lengths of 8 shrimps from one pool and 10 shrimps from another are compared. The lengths are skewed. Which test fits?</p>
+      <ul class="options">
+        <li data-correct>The Wilcoxon rank-sum test, with {m:m=8} and {m:n=10}</li>
+        <li data-why="Different shrimps in different pools are not pairs, so there are no differences to find.">The Wilcoxon signed-rank test on the differences</li>
+        <li data-why="The test needs no normal populations, and these lengths are skewed.">A test that assumes normal populations</li>
+      </ul>
+      <ol class="ladder"><li>Are the shrimps of one pool linked to those of the other?</li><li>Which test is for two independent samples?</li></ol>
+      <div class="solution"><p>The two pools give two independent samples, and the lengths are skewed, so the rank-sum test fits, with the smaller sample of 8 giving {m:m=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is a rank-sum test wrong for before-and-after measurements on the same people?</p>
+      <ul class="options">
+        <li data-correct>The two samples are not independent: each before value is linked to an after value</li>
+        <li data-why="The size of the samples does not matter here; the link between them does.">The samples are too small</li>
+        <li data-why="The rank-sum test does not need normal data, so that is not the reason.">The data are not normal</li>
+      </ul>
+      <ol class="ladder"><li>What does the rank-sum test need of its two samples?</li><li>Is that true of before-and-after data?</li></ol>
+      <div class="solution"><p>The rank-sum test needs two independent samples. Before-and-after values on the same people come in pairs, so test their differences with the signed-rank test.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What do the Wilcoxon signed-rank test and the Wilcoxon rank-sum test have in common?</p>
+      <ul class="options">
+        <li data-correct>Neither assumes that the populations are normal</li>
+        <li data-why="The signed-rank test is for one sample or pairs; the rank-sum test is for two independent samples.">Both are for two independent samples</li>
+        <li data-why="Both use a table of critical values, but not the same table.">Both use the same table of critical values</li>
+      </ul>
+      <ol class="ladder"><li>What kind of data is each test for?</li><li>What does neither test assume?</li></ol>
+      <div class="solution"><p>Both are non-parametric, so neither assumes normal populations. They are for different designs and use different tables.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: the rank sum the other sample must have</h2>
+    <p class="muted">This section is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p>So far you have started with the data and found {m:W}. Now turn it round: start from the critical value and find which rank sums would reject, for the smaller sample and for the other one.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the ranks to {m:R_m} and {m:W}, then to a decision.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the critical value to the rank sums that reject, for either sample, and the chance of one if {m:H_0} is true.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> all the ranks add up to {m:frac((m+n)(m+n+1), 2)}, so the other sample&rsquo;s rank sum is that total minus {m:R_m}. If {m:H_0} is true, every choice of {m:m} ranks from the {m:m+n} is equally likely, and there are {m:nCr(m+n, m)} of them. The number with a rank sum at most the critical value, over {m:nCr(m+n, m)}, is the actual significance level.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: samples of 4 and 6</h3>
+      <p>A test of {m:H_1}: the smaller sample&rsquo;s population has the lower median, at the 5% level, has {m:m=4} and {m:n=6}. The table gives 13. Which rank sums reject {m:H_0}?</p>
+      <ol class="steps"><li>Reject when {m:R_m} is at most 13. The smallest it can be is {m:1+2+3+4=10}.</li><li>All the ranks add up to {m:frac(10*11, 2)=55}, so the other sample&rsquo;s rank sum must be at least {m:55-13=42}.</li><li>The sets of 4 ranks with a sum at most 13 are {1, 2, 3, 4}, {1, 2, 3, 5}, {1, 2, 3, 6}, {1, 2, 4, 5}, {1, 2, 3, 7}, {1, 2, 4, 6} and {1, 3, 4, 5}: 7 sets of the {m:nCr(10, 4)=210}. So the actual significance level is {m:frac(7, 210)=0.033333}, which is 0.0333.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The same kind of test with {m:m=3} and {m:n=8} rejects when {m:R_m} is at most 9.</p>
+      <ol class="steps"><li>All the ranks add up to {m:frac(11*12, 2)=66}, so the other sample&rsquo;s rank sum must be at least <span class="blank" data-answers="57">___</span>.</li><li>The sets of 3 ranks with a sum at most 9 are {1, 2, 3}, {1, 2, 4}, {1, 2, 5}, {1, 3, 4}, {1, 2, 6}, {1, 3, 5} and {2, 3, 4}. The actual significance level is their number over {m:nCr(11, 3)=165}: <span class="blank" data-answers="0.0424">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:66-9=57}. There are 7 sets, and {m:frac(7, 165)=0.042424}, which is 0.0424.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="43" data-mode="value">
+      <p class="qtext">A rank-sum test has {m:m=5}, {m:n=6} and {m:R_m=23}. Find the sum of the ranks of the other sample. Type the number only.</p>
+      <ol class="ladder"><li>What do the ranks 1 to 11 add up to?</li><li>Take {m:R_m} away from that total.</li></ol>
+      <ul class="wrong">
+        <li data-if="32">That uses {m:frac(11*10, 2)}. The ranks 1 to 11 add up to {m:frac(11*12, 2)}.</li>
+      </ul>
+      <div class="solution"><p>The ranks 1 to 11 add up to {m:frac(11*12, 2)=66}, so the other sample&rsquo;s ranks add up to {m:66-23=43}.</p></div>
+    </div>
+    <div class="q" data-answers="34" data-mode="value">
+      <p class="qtext">A test of {m:H_1}: the smaller sample&rsquo;s population has the lower median has {m:m=4} and {m:n=5}, and rejects when {m:R_m} is at most 11. What is the smallest rank sum of the other sample that rejects? Type the number only.</p>
+      <ol class="ladder"><li>What do the ranks 1 to 9 add up to?</li><li>The largest {m:R_m} that rejects gives the smallest sum for the other sample.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That uses {m:frac(9*8, 2)}. The ranks 1 to 9 add up to {m:frac(9*10, 2)}.</li>
+      </ul>
+      <div class="solution"><p>The ranks add up to {m:frac(9*10, 2)=45}. {m:R_m} at most 11 means the other sample&rsquo;s rank sum is at least {m:45-11=34}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0357" data-mode="value">
+      <p class="qtext">A rank-sum test with {m:m=3} and {m:n=5} rejects when {m:R_m} is at most 7. Find the probability of rejecting if {m:H_0} is true, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Which sets of 3 ranks from 1 to 8 have a sum of at most 7?</li><li>Divide the number of them by {m:nCr(8, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0179">That counts only the set with the smallest sum. Another set also has a sum of at most 7.</li>
+      </ul>
+      <div class="solution"><p>Two sets reject: {1, 2, 3} and {1, 2, 4}. {m:frac(2, 56)=0.035714}, which is 0.0357.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of {m:H_1}: the smaller sample&rsquo;s population has the higher median has {m:m=5} and {m:n=9}. At the 2.5% level the table gives 22. Which values of {m:R_m} reject {m:H_0}?</p>
+      <ul class="options">
+        <li data-correct>{m:R_m>=53}</li>
+        <li data-why="H1 says the smaller sample is higher, so large values of R_m reject, not small ones.">{m:R_m<=22}</li>
+        <li data-why="105 is the total of all the ranks. The reflection uses m(m + n + 1), which is 75.">{m:R_m>=83}</li>
+      </ul>
+      <ol class="ladder"><li>Which of {m:R_m} and {m:m(m+n+1)-R_m} must be at most 22?</li><li>Find {m:m(m+n+1)} for these sizes.</li></ol>
+      <div class="solution"><p>{m:H_1} says the smaller sample is higher, so {m:W=m(m+n+1)-R_m=75-R_m} must be at most 22. That means {m:R_m>=75-22=53}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> my samples have 4 and 6 values. I ranked the first sample 1 to 4 and the second 1 to 6, so {m:R_m=10}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She ranked the samples separately: all ten values are ranked together, 1 to 10</li>
+        <li data-why="The ranking itself is the slip: separate ranks always give 1 + 2 + 3 + 4.">Nothing: each sample is ranked from 1</li>
+        <li data-why="She did sum the smaller sample; the slip is in how the ranks were found.">She should have summed the sample of 6</li>
+      </ul>
+      <ol class="ladder"><li>Are the two samples ranked separately or together?</li><li>What would her {m:R_m} be whatever the data?</li></ol>
+      <div class="solution"><p>Ranked on its own, a sample of 4 always gets {m:1+2+3+4}, whatever the data. All ten values are ranked together, and the smaller sample&rsquo;s ranks are then added.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> my samples have 5 and 8 values. I added the ranks of the sample of 8 and called the sum {m:R_m}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:R_m} is the sum of the ranks of the smaller sample, the sample of 5</li>
+        <li data-why="The larger sample's sum is not what the table is set out for.">Nothing: either sample can be used</li>
+        <li data-why="R_m is the sum of one sample's ranks, not the total of all of them.">He should have added the ranks of both samples</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:m} stand for?</li><li>Which sample is the table set out for?</li></ol>
+      <div class="solution"><p>{m:R_m} is the sum for the smaller sample, of size {m:m=5}, because the table is set out for that sum. Only when the two samples are the same size can either be used.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> with {m:m=5} and {m:n=6}, {m:R_m=45}. The table gives 18 at 5% two tails, and 45 is more than 18, so I do not reject {m:H_0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:W} is the smaller of 45 and {m:5*12-45=15}, so {m:W=15}, which is at most 18</li>
+        <li data-why="45 is the sum he found, but W is the smaller of that and m(m + n + 1) minus it.">Nothing: a large {m:R_m} never rejects</li>
+        <li data-why="The column is right; the slip is comparing R_m instead of W.">He should have used the 5% one-tail column</li>
+      </ul>
+      <ol class="ladder"><li>How is {m:W} defined?</li><li>Find {m:m(m+n+1)-R_m}.</li></ol>
+      <div class="solution"><p>{m:W} is the smaller of {m:R_m} and {m:m(m+n+1)-R_m}. Here {m:5*12-45=15}, so {m:W=15}. That is at most 18, so {m:H_0} is rejected: the smaller sample&rsquo;s values are mostly high.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> I compared two independent samples of 6 and 9 by reading the signed-rank table in row 15. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Two independent samples use the rank-sum table, in the row for {m:m=6}, {m:n=9}</li>
+        <li data-why="The rank-sum table has a row for each pair of sizes, not for their total.">She should have read row 6 of the signed-rank table</li>
+        <li data-why="There is a table for the rank-sum statistic; it is set out by both sizes.">Nothing: no other table exists</li>
+      </ul>
+      <ol class="ladder"><li>Which test is for two independent samples?</li><li>How are the rows of its table set out?</li></ol>
+      <div class="solution"><p>The signed-rank table is for one sample of differences. Two independent samples use the rank-sum table, in the row for both sizes, {m:m=6} and {m:n=9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> my {m:W} is 30 and the critical value is 21. 30 is more than 21, so I reject {m:H_0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A small {m:W} rejects: 30 is more than 21, so do not reject {m:H_0}</li>
+        <li data-why="The critical value is not in question; the slip is the direction of the rule.">The critical value should be larger</li>
+        <li data-why="W is the smaller of the two sums by definition; the slip is the direction of the rule.">{m:W} should be the larger sum</li>
+      </ul>
+      <ol class="ladder"><li>Is a large or a small {m:W} evidence against {m:H_0}?</li><li>When does the table say to reject?</li></ol>
+      <div class="solution"><p>Reject when {m:W} is at most the critical value. 30 is more than 21, so do not reject {m:H_0}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Four paper aeroplanes of design A fly 10.4, 8.9, 11.6 and 9.9 metres, and six of design B fly 7.2, 9.8, 6.5, 8.1, 9.3 and 12.0 metres. Find {m:W}. Type the number only.</p>
+      <ol class="ladder"><li>Rank all ten distances together and add the ranks of design A, the smaller sample.</li><li>Then take the smaller of {m:R_m} and {m:m(m+n+1)-R_m}.</li></ol>
+      <ul class="wrong">
+        <li data-if="28">That is {m:R_m}. {m:W} is the smaller of {m:R_m} and {m:m(m+n+1)-R_m}.</li>
+      </ul>
+      <div class="solution"><p>In order: 6.5, 7.2, 8.1, 8.9, 9.3, 9.8, 9.9, 10.4, 11.6, 12.0. Design A&rsquo;s distances have ranks 4, 7, 8 and 9, so {m:R_m=28}. {m:m(m+n+1)-R_m=4*11-28=16}, which is smaller, so {m:W=16}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed rank-sum test at the 2.5% level has {m:m=5}, {m:n=8} and {m:W=22}, with the data leaning the way {m:H_1} says. Use the table. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}: 22 is more than the critical value 21</li>
+        <li data-why="23 is in the 5% one-tail column. A 2.5% test uses the 2.5% column.">Reject {m:H_0}: 22 is at most the critical value 23</li>
+        <li data-why="W is compared with the table, not with half of m(m + n + 1).">Reject {m:H_0}: 22 is less than half of {m:m(m+n+1)}</li>
+      </ul>
+      <ol class="ladder"><li>Find the row {m:m=5}, {m:n=8}.</li><li>Read the 2.5% one-tail column and compare.</li></ol>
+      <div class="solution"><p>{m:H_0}: the two population medians are equal. Row {m:m=5}, {m:n=8}, column 2.5% one tail: 21. 22 is more than 21, so do not reject {m:H_0}: there is not enough evidence at the 2.5% level to suggest that the population medians differ in the way {m:H_1} says.</p></div>
+    </div>
+    <div class="q" data-answers="-2.71" data-mode="value">
+      <p class="qtext">A rank-sum test has {m:m=11}, {m:n=14} and {m:W=93}. Using a normal approximation with a continuity correction, find {m:z}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance for {m:m=11} and {m:n=14}.</li><li>Add 0.5 to {m:W}, take away the mean and divide by the standard deviation.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2.74">That leaves out the continuity correction. Add 0.5 to {m:W} first.</li>
+      </ul>
+      <div class="solution"><p>Mean {m:frac(11*26, 2)=143}, variance {m:frac(11*14*26, 12)=333.666667}. {m:z=frac(93.5-143, sqrt(333.666667))=-2.709872}, which is {m:-2.71}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Nine people each throw a ball as far as they can, once with the left hand and once with the right. The differences look symmetric. Which test of whether the right hand throws further fits?</p>
+      <ul class="options">
+        <li data-correct>The Wilcoxon signed-rank test on the nine differences</li>
+        <li data-why="Each person gives both distances, so the samples are not independent.">The Wilcoxon rank-sum test with {m:m=9} and {m:n=9}</li>
+        <li data-why="The differences look symmetric, so the signed-rank test can use their sizes too.">No test fits, because the data are not normal</li>
+      </ul>
+      <ol class="ladder"><li>Are the data paired?</li><li>Are the differences symmetric?</li></ol>
+      <div class="solution"><p>Each person throws with both hands, so the data are paired. The differences look symmetric, so use the signed-rank test on them.</p></div>
+    </div>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">A rank-sum test has {m:m=8}, {m:n=10} and {m:R_m=98}. Find {m:W}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:m(m+n+1)} for these sizes.</li><li>Take {m:R_m} away from it, then take the smaller of the two.</li></ol>
+      <ul class="wrong">
+        <li data-if="98">That is {m:R_m}. {m:W} is the smaller of {m:R_m} and {m:m(m+n+1)-R_m}.</li>
+      </ul>
+      <div class="solution"><p>{m:m(m+n+1)=8*19=152}, and {m:152-98=54}. That is smaller than 98, so {m:W=54}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Use the tables in lessons 3 and 4.</p>
+    <h3>Question 1 (5 marks)</h3>
+    <p>A gardener thinks that snails from garden A crawl less far in ten minutes than snails from garden B. The distances, in centimetres, are 4.1, 7.0, 3.2 and 6.3 for 4 snails from garden A, and 7.4, 5.1, 8.8, 6.9, 9.5, 7.9 and 8.2 for 7 snails from garden B. You may assume the two populations have the same shape and spread.</p>
+    <div class="q" data-answers="13" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the value of {m:R_m}, the sum of the ranks of the smaller sample. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Rank all eleven distances together.</li><li>Add the ranks of garden A, the smaller sample.</li></ol>
+      <ul class="wrong">
+        <li data-if="53">That adds the ranks of garden B, the larger sample. {m:R_m} is the sum for garden A.</li>
+      </ul>
+      <div class="solution">
+        <p>In order: 3.2, 4.1, 5.1, 6.3, 6.9, 7.0, 7.4, 7.9, 8.2, 8.8, 9.5. Garden A has ranks 1, 2, 4 and 6, so {m:R_m=13}.</p>
+        <ul class="markscheme"><li><b>M1</b> for ranking all eleven distances together</li><li><b>A1</b> for {m:R_m=13}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether snails from garden A crawl less far. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses, about the two population medians.</li><li>Find {m:W}, then read the row {m:m=4}, {m:n=7} in the 5% one-tail column.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the two population medians are equal. {m:H_1}: the population median distance for garden A is less than for garden B. {m:m(m+n+1)-R_m=4*12-13=35}, so {m:W=13}. Row {m:m=4}, {m:n=7}, column 5% one tail: the critical value is 14. 13 is at most 14, so reject {m:H_0}: there is evidence at the 5% level to suggest that snails from garden A crawl less far.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, about the population medians, with {m:H_1} one-tailed</li><li><b>M1</b> for the critical value 14 compared with their {m:W}</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>The lengths, in millimetres, of 6 grass snakes found in area P are 612, 548, 705, 671, 590 and 739, and of 8 grass snakes found in area Q are 566, 634, 527, 689, 602, 655, 718 and 581. You may assume the two populations have the same shape and spread.</p>
+    <div class="q" data-answers="40" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the value of the Wilcoxon rank-sum statistic {m:W}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Rank all fourteen lengths together and add the ranks of area P.</li><li>Then take the smaller of {m:R_m} and {m:m(m+n+1)-R_m}.</li></ol>
+      <ul class="wrong">
+        <li data-if="50">That is {m:R_m}. {m:W} is the smaller of {m:R_m} and {m:m(m+n+1)-R_m}.</li>
+      </ul>
+      <div class="solution">
+        <p>In order: 527, 548, 566, 581, 590, 602, 612, 634, 655, 671, 689, 705, 718, 739. Area P has ranks 2, 5, 7, 10, 12 and 14, so {m:R_m=50}. {m:m(m+n+1)-R_m=6*15-50=40}, which is smaller, so {m:W=40}.</p>
+        <ul class="markscheme"><li><b>M1</b> for ranking all fourteen lengths together</li><li><b>M1</b> for {m:R_m=50}, the sum for area P, the smaller sample</li><li><b>A1</b> for {m:W=40}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether the median lengths of grass snakes in the two areas are different. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Does the question give a direction?</li><li>Which one-tail column goes with 5% two tails?</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the two population medians are equal. {m:H_1}: the two population medians are different. Row {m:m=6}, {m:n=8}, column 2.5% one tail (5% two tails): the critical value is 29. {m:W=40} is more than 29, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that the median lengths of grass snakes in the two areas are different.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, about the population medians, with {m:H_1} two-tailed</li><li><b>M1</b> for the critical value 29 compared with their {m:W}</li><li><b>A1</b> for not rejecting {m:H_0}, with a conclusion in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (6 marks)</h3>
+    <p>A researcher thinks that commuting times are longer in city A than in city B. She records the times of 15 workers in city A and 18 workers in city B. Ranked together, the 15 times from city A have a rank sum of 330.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Explain why a normal approximation is used. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>How far does the table go?</li><li>What happens to the distribution of the rank sum as the samples grow?</li></ol>
+      <div class="solution">
+        <p>The table stops at samples of 10, and with samples of 15 and 18 the distribution of the rank sum is close to normal.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying that the samples are large (beyond the table), so the rank sum is approximately normal</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2.69" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Using a normal approximation with a continuity correction, find {m:z}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:W}, then the mean and the variance for {m:m=15} and {m:n=18}.</li><li>Add 0.5 to {m:W}, take away the mean and divide by the standard deviation.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.69">{m:W} is the smaller of the two sums, so {m:z} is negative. Use {m:m(m+n+1)-R_m}.</li>
+        <li data-if="-2.71">That leaves out the continuity correction. Add 0.5 to {m:W} first.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:m(m+n+1)-R_m=15*34-330=180}, so {m:W=180}. Mean {m:frac(15*34, 2)=255}, variance {m:frac(15*18*34, 12)=765}. {m:z=frac(180.5-255, sqrt(765))=-2.693553}, which is {m:-2.69}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the mean 255 and the variance 765 used with {m:W} + 0.5</li><li><b>A1</b> for {m:-2.69}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Carry out the test at the 1% level. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses: is the test one-tailed or two-tailed?</li><li>Compare your {m:z} with the 1% one-tail point.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the two population medians are equal. {m:H_1}: the population median commuting time in city A is greater than in city B. City A&rsquo;s rank sum is large, so the data lean that way. One tail at 1%: reject if {m:z} is below {m:-2.3263}. {m:-2.69} is below {m:-2.3263}, so reject {m:H_0}: there is evidence at the 1% level to suggest that commuting times are longer in city A.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, about the population medians, with {m:H_1} one-tailed</li><li><b>M1</b> for comparing their {m:z} with {m:-2.3263}</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>The flight times of 6 kites of kind A and 7 different kites of kind B are recorded. A rank-sum test is used to test whether kind A has the lower median flight time, at the 5% level. For {m:m=6} and {m:n=7}, the table gives 29 at 5% one tail.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Explain why a rank-sum test is used, not a signed-rank test. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is each kite of kind A linked to a kite of kind B?</li><li>Which test is for two independent samples?</li></ol>
+      <div class="solution">
+        <p>The kites of the two kinds are different kites, so the two samples are independent, with no pairs to take differences of.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying that the samples are independent (not paired)</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="62" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the smallest sum of the ranks of the kind B kites that would lead to rejecting {m:H_0}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>What do the ranks 1 to 13 add up to?</li><li>The largest {m:R_m} that rejects gives the smallest sum for kind B.</li></ol>
+      <ul class="wrong">
+        <li data-if="55">That is {m:m(m+n+1)} minus 29, the large {m:R_m} that would reject the other way. Kind B&rsquo;s sum is the total of all the ranks minus {m:R_m}.</li>
+      </ul>
+      <div class="solution">
+        <p>The ranks add up to {m:frac(13*14, 2)=91}. Reject when {m:R_m} is at most 29, so kind B&rsquo;s rank sum must be at least {m:91-29=62}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the total 91 of the ranks 1 to 13</li><li><b>A1</b> for 62</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The kind A kites have a rank sum of 33. Carry out the test. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses, about the two population medians.</li><li>Find {m:W} and compare it with 29.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the two population medians are equal. {m:H_1}: the population median flight time for kind A is less than for kind B. {m:m(m+n+1)-R_m=6*14-33=51}, so {m:W=33}. 33 is more than 29, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that kind A has the lower median flight time.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, about the population medians, with {m:H_1} one-tailed</li><li><b>M1</b> for their {m:W} compared with 29</li><li><b>A1</b> for not rejecting {m:H_0}, with a conclusion in context</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the two samples are ranked together.</b> Each rank then says where a value sits among all {m:m+n} values. Ranked on its own, a sample always gets the ranks 1 to its size, which says nothing about the other sample.</li>
+      <li><b>Why the ranks add up to {m:frac((m+n)(m+n+1), 2)}.</b> Every rank from 1 to {m:m+n} is used once. For 5 values, {m:1+2+3+4+5=15=frac(5*6, 2)}.</li>
+      <li><b>Where {m:m(m+n+1)-R_m} comes from.</b> Counting the ranks from the largest value down, the value with rank {m:k} gets rank {m:m+n+1-k} instead. Adding that over the {m:m} values of the smaller sample gives {m:m(m+n+1)-R_m}. So {m:W} is the smaller sample&rsquo;s rank sum counted from whichever end makes it smaller, and one table serves both directions.</li>
+      <li><b>Where the mean comes from.</b> If {m:H_0} is true, every rank is equally likely to belong to either sample, so each of the smaller sample&rsquo;s ranks is on average the average rank, {m:frac(m+n+1, 2)}. Adding {m:m} of them gives {m:frac(m(m+n+1), 2)}.</li>
+      <li><b>Where the variance comes from.</b> It is found by the same kind of counting, with the ranks taken without replacement. The working is longer: check your formulae booklet.</li>
+      <li><b>Why the table is exact.</b> If {m:H_0} is true, all {m:nCr(m+n, m)} choices of ranks for the smaller sample are equally likely. Counting how many give each value of {m:R_m} gives the exact chance of a value at most as small as {m:W}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Ranking each sample on its own instead of all the values together.</li>
+      <li>Adding the ranks of the larger sample instead of the smaller one.</li>
+      <li>Comparing {m:R_m} with the table without first taking the smaller of {m:R_m} and {m:m(m+n+1)-R_m}.</li>
+      <li>Using the signed-rank table for two independent samples.</li>
+      <li>Rejecting {m:H_0} for a large {m:W}: only a small {m:W} rejects.</li>
+      <li>Using a rank-sum test on paired data, such as before-and-after measurements on the same people.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Many statistics degrees teach this test in a module on non-parametric methods, where it is often called the Mann-Whitney U test. Clinical trials often use it when an outcome, such as days in hospital, is skewed, and psychology and biology often use it for small samples. In machine learning, a common score of how well a classifier ranks cases is a scaled rank sum.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="wilcoxon-rank-sum">
+      <li><label><input type="checkbox"> say when two samples are independent, and write hypotheses about two population medians</label></li>
+      <li><label><input type="checkbox"> rank two samples together and find {m:R_m} for the smaller sample</label></li>
+      <li><label><input type="checkbox"> find {m:W} and use the table of the rank-sum statistic</label></li>
+      <li><label><input type="checkbox"> use a normal approximation with a continuity correction for large samples</label></li>
+      <li><label><input type="checkbox"> choose between the signed-rank test and the rank-sum test, and say why</label></li>
+      <li><label><input type="checkbox"> find the rank sums, for either sample, that would reject</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

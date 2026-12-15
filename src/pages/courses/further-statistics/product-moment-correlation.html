@@ -1,0 +1,903 @@
+<main class="book strand-fs-bivariate" data-calc="scientific" data-book-page="topic" data-topic="product-moment-correlation">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Correlation and regression &middot; Part 1</span>
+      <h1>Calculating the product moment correlation coefficient</h1>
+      <p class="lead">In A-level Statistics your calculator gave you the correlation coefficient {m:r}. This page opens the box. You will see how {m:r} is built from three sums, find it by hand from data or from a summary, see why coding the data leaves it alone, test whether the correlation in a population is zero, and learn when {m:r} tells you less than it seems to.</p>
+      <p class="where-use"><b>Where you will use this:</b> the same three sums give the least squares regression line, and Spearman&rsquo;s rank correlation coefficient is this coefficient worked out on ranks.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Calculating the product moment correlation coefficient</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> The data are {m:n} pairs of values {m:(x, y)}. {m:bar(x)} and {m:bar(y)} are the means of the {m:x} values and the {m:y} values. The Greek capital sigma, &Sigma;, means &ldquo;add up&rdquo;, so <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> is the total of the {m:x} values. {m:S_(xx)}, {m:S_(yy)} and {m:S_(xy)} are the three sums of lesson 1. {m:r} is the product moment correlation coefficient of the sample, and {m:rho} (the Greek letter rho) is the same measure for the whole population. In lesson 4, {m:u} and {m:v} are coded values of {m:x} and {m:y}, and {m:a}, {m:b}, {m:c} and {m:d} are the numbers in the coding. In Flip it, {m:w} is another coded value of {m:y}.</p>
+    <p><b>Reading the table.</b> The table of critical values of {m:r} is in a box you can open in lesson 5. Each column is headed with a one-tail level and the two-tail level that uses the same column.</p>
+    {/page-facts}
+    <div class="key">
+      <p><b>Enough of testing correlation for this page.</b> You may not have met this yet. It is taught in full on the A-level Statistics page <a href="../a-level-statistics/hypothesis-correlation.html">Testing correlation</a>, and lesson 5 below goes through it again.</p>
+      <p>A sample of pairs gives a value of {m:r}. The test asks whether the population could have no linear correlation at all. The hypotheses are about the population, so they use {m:rho}: {m:H_0}: {m:rho=0}, and {m:H_1}: {m:rho>0}, {m:rho<0} or {m:rho!=0}, read from the question. A table gives the critical value: how far from 0 a sample {m:r} must be to count as evidence.</p>
+      <p>For example, with 10 pairs, {m:r=0.62}, {m:H_1}: {m:rho>0} and the 5% level, the critical value is 0.5494. 0.62 is bigger, so reject {m:H_0}: there is evidence of positive correlation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="302" data-mode="value">
+      <p class="qtext">The values are 4, 6, 9 and 13. Find the sum of their squares. Type the number only.</p>
+      <ol class="ladder"><li>Square each value first.</li><li>Then add the four squares.</li></ol>
+      <ul class="wrong">
+        <li data-if="1024">That squares the total. Square each value first, then add.</li>
+      </ul>
+      <div class="solution"><p>{m:16+36+81+169=302}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sample has {m:r=-0.85}. Which describes the correlation?</p>
+      <ul class="options">
+        <li data-correct>Strong negative linear correlation</li>
+        <li data-why="The minus sign means that as one value goes up, the other tends to go down.">Strong positive linear correlation</li>
+        <li data-why="A value as far from 0 as 0.85 is strong, not weak.">Weak negative linear correlation</li>
+      </ul>
+      <ol class="ladder"><li>What does the sign tell you?</li><li>How close to 1 is the size, 0.85?</li></ol>
+      <div class="solution"><p>The sign is negative and the size is close to 1, so the points lie close to a line that slopes down.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A biologist thinks that longer leaves go with wider leaves. Which hypotheses should she test?</p>
+      <ul class="options">
+        <li data-correct>{m:H_0}: {m:rho=0} and {m:H_1}: {m:rho>0}</li>
+        <li data-why="The hypotheses are about the population, so they use rho, not the sample's r.">{m:H_0}: {m:r=0} and {m:H_1}: {m:r>0}</li>
+        <li data-why="She expects a direction (longer with wider), so the test is one-tailed.">{m:H_0}: {m:rho=0} and {m:H_1}: {m:rho!=0}</li>
+      </ul>
+      <ol class="ladder"><li>Are the hypotheses about the sample or the population?</li><li>Does she expect a direction?</li></ol>
+      <div class="solution"><p>The test is about the population of leaves, so it uses {m:rho}. Longer with wider is positive correlation, so {m:H_1}: {m:rho>0}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">Find the mean of 12, 15, 21 and 28. Type the number only.</p>
+      <ol class="ladder"><li>Add the values.</li><li>Divide by how many there are.</li></ol>
+      <ul class="wrong">
+        <li data-if="76">That is the total. Divide it by the 4 values.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(76, 4)=19}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Measuring how x and y vary together</h2>
+    <p><b>An example first.</b> Six students record the hours {m:x} they revised and their mark {m:y} in a test. The mean hours are {m:bar(x)=5} and the mean mark is {m:bar(y)=55}.</p>
+    <div class="data-region" role="region" aria-label="Hours of revision and test marks" tabindex="0">
+    <table class="data-table">
+      <caption>Hours of revision and test marks</caption>
+      <thead><tr><th scope="col">Student</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hours, x</th><td>1</td><td>3</td><td>4</td><td>6</td><td>7</td><td>9</td></tr>
+        <tr><th scope="row">Mark, y</th><td>42</td><td>50</td><td>47</td><td>58</td><td>61</td><td>72</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Draw a line at each mean. Student F is above the mean on both: {m:x-bar(x)=4} and {m:y-bar(y)=17}, and the product {m:4*17=68} is positive. Student A is below on both: {m:(-4)*(-13)=52}, positive again. A point in the top-left or bottom-right part would give a negative product. Adding the products measures how the two values move together.</p>
+    <figure class="figure-lg">{fig:product-moment-correlation-quadrants}<figcaption>The six students, with a dashed line at each mean. Points in the top-right and bottom-left parts give positive products.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {term:sums-of-squares-and-products|the three sums}. Each has a meaning and a quicker form for calculation.</p>
+      <p><math display="block" alttext="S sub x y = sum of (x minus x bar)(y minus y bar)"><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mo>&Sigma;</mo><mo>(</mo><mi>x</mi><mo>&minus;</mo><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover><mo>)</mo><mo>(</mo><mi>y</mi><mo>&minus;</mo><mover accent="true"><mi>y</mi><mo>&macr;</mo></mover><mo>)</mo></math></p>
+      <p><math display="block" alttext="S sub x y = sum of x y minus (sum of x)(sum of y) over n"><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mo>&Sigma;</mo><mi>x</mi><mi>y</mi><mo>&minus;</mo><mfrac><mrow><mo>(</mo><mo>&Sigma;</mo><mi>x</mi><mo>)</mo><mo>(</mo><mo>&Sigma;</mo><mi>y</mi><mo>)</mo></mrow><mi>n</mi></mfrac></math></p>
+      <p><math display="block" alttext="S sub x x = sum of x squared minus (sum of x) squared over n"><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&minus;</mo><mfrac><msup><mrow><mo>(</mo><mo>&Sigma;</mo><mi>x</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>n</mi></mfrac></math></p>
+      <ul class="tick">
+        <li>{m:S_(xx)} is the sum of the squared gaps {m:(x-bar(x))^2}, and {m:S_(yy)} is the same for {m:y}. They measure spread, so they are never negative.</li>
+        <li>{m:S_(xy)} is positive when most points are in the top-right and bottom-left parts, and negative when most are in the other two.</li>
+        <li>The quicker forms give the same numbers: expand the brackets, and use the fact that {m:n bar(x)} is the total of the {m:x} values. Why it works, near the end of the page, shows this.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the three sums for the six students</h3>
+      <p>Find {m:S_(xx)} and {m:S_(xy)} for the revision data, from the gaps and then by the quicker form.</p>
+      <ol class="steps"><li>The gaps from {m:bar(x)=5} are {m:-4}, {m:-2}, {m:-1}, 1, 2, 4. Their squares add up to {m:16+4+1+1+4+16=42}, so {m:S_(xx)=42}.</li><li>The gaps from {m:bar(y)=55} are {m:-13}, {m:-5}, {m:-8}, 3, 6, 17. The products of the pairs of gaps are 52, 10, 8, 3, 12 and 68, so {m:S_(xy)=153}.</li><li>Quicker form: <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 30, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 330 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 1803. Then {m:S_(xy)=1803-frac(30*330, 6)=1803-1650=153}, the same.</li></ol>
+      <p>{m:S_(xy)} is positive: more hours go with higher marks.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Four pairs: {m:x} is 2, 4, 6, 8 and {m:y} is 9, 7, 8, 4. The means are {m:bar(x)=5} and {m:bar(y)=7}.</p>
+      <ol class="steps"><li>The {m:x} gaps are {m:-3}, {m:-1}, 1, 3, so {m:S_(xx)=} <span class="blank" data-answers="20">___</span>.</li><li>The {m:y} gaps are 2, 0, 1, {m:-3}. The products of the pairs of gaps add up to {m:S_(xy)=} <span class="blank" data-answers="-14">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:9+1+1+9=20}. The products are {m:-6}, 0, 1 and {m:-9}, so {m:S_(xy)=-14}: as {m:x} goes up, {m:y} tends to go down.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the three sums</h2>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">The {m:x} values are 3, 5, 6 and 10. Find {m:S_(xx)}. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean first.</li><li>Add the squared gaps from the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="170">That is the sum of the squares of the values. {m:S_(xx)} takes off the square of the total divided by {m:n}.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=6}, the gaps are {m:-3}, {m:-1}, 0, 4, and {m:S_(xx)=9+1+0+16=26}.</p></div>
+    </div>
+    <div class="q" data-answers="-15" data-mode="value">
+      <p class="qtext">The pairs {m:(x, y)} are (1, 10), (2, 8), (4, 7) and (5, 3). Find {m:S_(xy)}. Type the number only.</p>
+      <ol class="ladder"><li>Find the three totals you need.</li><li>Use the quicker form of {m:S_(xy)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="69">That is the sum of the products {m:xy} only. Take off the product of the totals divided by {m:n}.</li>
+        <li data-if="-267">That takes off the product of the totals without dividing it by {m:n=4}.</li>
+      </ul>
+      <div class="solution"><p><math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 12, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 28 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 69, so {m:S_(xy)=69-frac(12*28, 4)=69-84=-15}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">On a scatter diagram with a line at each mean, a point lies to the left of {m:bar(x)} and above {m:bar(y)}. What does it add to {m:S_(xy)}?</p>
+      <ul class="options">
+        <li data-correct>A negative amount</li>
+        <li data-why="Its x gap is negative and its y gap is positive, so their product is negative.">A positive amount</li>
+        <li data-why="Only a point on one of the mean lines adds nothing.">Nothing</li>
+      </ul>
+      <ol class="ladder"><li>What is the sign of its {m:x} gap, and of its {m:y} gap?</li><li>What is the sign of their product?</li></ol>
+      <div class="solution"><p>{m:x-bar(x)} is negative and {m:y-bar(y)} is positive, so the product is negative.</p></div>
+    </div>
+    <div class="q" data-answers="70" data-mode="value">
+      <p class="qtext">For five values, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 30 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 250. Find {m:S_(xx)}. Type the number only.</p>
+      <ol class="ladder"><li>Use the quicker form of {m:S_(xx)}.</li><li>Square the total, then divide by 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="-650">That takes off the square of the total without dividing by {m:n=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(xx)=250-frac(30^2, 5)=250-180=70}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The formula for r</h2>
+    <p><b>An example first.</b> For the six students, {m:S_(xy)=153}. Is that a lot? It depends on the units: marks out of 200 instead of 100 would double it. Dividing by a measure of each spread removes the units and gives a number from {m:-1} to 1.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:product-moment-correlation-coefficient|product moment correlation coefficient} is</p>
+      <p>{md:r=frac(S_(xy), sqrt(S_(xx)S_(yy)))}</p>
+      <ul class="tick">
+        <li>{m:r} is always between {m:-1} and 1. A value outside that range means a slip in the working.</li>
+        <li>{m:r=1} or {m:r=-1} means every point lies on a straight line; {m:r} near 0 means no linear pattern.</li>
+        <li>Your calculator&rsquo;s paired-data (two-variable) statistics mode gives {m:r} directly. Use it to check, but show the sums when a question asks for working.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: r for the six students</h3>
+      <p>Find {m:r} for the revision data, to 3 significant figures.</p>
+      <ol class="steps"><li>From lesson 1, {m:S_(xx)=42} and {m:S_(xy)=153}.</li><li>The {m:y} gaps were {m:-13}, {m:-5}, {m:-8}, 3, 6, 17, so {m:S_(yy)=169+25+64+9+36+289=592}.</li><li>{m:r=frac(153, sqrt(42*592))=frac(153, 157.683227)=0.970300}, which is 0.970.</li></ol>
+      <p>{m:r} is close to 1: strong positive linear correlation between hours and marks for these students.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A data set has {m:S_(xx)=50}, {m:S_(yy)=72} and {m:S_(xy)=-48}.</p>
+      <ol class="steps"><li>{m:sqrt(50*72)=} <span class="blank" data-answers="60">___</span>.</li><li>So {m:r=} <span class="blank" data-answers="-0.8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sqrt(3600)=60}, and {m:r=frac(-48, 60)=-0.8}: fairly strong negative correlation.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the formula for r</h2>
+    <div class="q" data-answers="0.85" data-mode="value">
+      <p class="qtext">A data set has {m:S_(xx)=30}, {m:S_(yy)=120} and {m:S_(xy)=51}. Find {m:r}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Multiply {m:S_(xx)} by {m:S_(yy)}.</li><li>Divide {m:S_(xy)} by the square root of that product.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0142;0.014;0.01417;17/1200">That divides by {m:S_(xx)S_(yy)} without the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(30*120)=sqrt(3600)=60}, so {m:r=frac(51, 60)=0.85}.</p></div>
+    </div>
+    <div class="q" data-answers="-0.755" data-mode="value">
+      <p class="qtext">A data set has {m:S_(xx)=84.5}, {m:S_(yy)=212.8} and {m:S_(xy)=-101.3}. Find {m:r}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:r=frac(S_(xy), sqrt(S_(xx)S_(yy)))}.</li><li>Keep the minus sign from {m:S_(xy)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.00563">That divides by {m:S_(xx)S_(yy)} without the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:r=frac(-101.3, sqrt(84.5*212.8))=frac(-101.3, 134.095488)=-0.755432}, which is {m:-0.755}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student works out {m:r=1.18}. What does that show?</p>
+      <ul class="options">
+        <li data-correct>There is a slip in the working: {m:r} can never be more than 1</li>
+        <li data-why="r cannot go above 1, however strong the correlation.">Very strong positive correlation</li>
+        <li data-why="A value above 1 is impossible, so it says nothing about the data.">The points lie exactly on a line</li>
+      </ul>
+      <ol class="ladder"><li>What range can {m:r} take?</li><li>Is 1.18 in it?</li></ol>
+      <div class="solution"><p>{m:r} is always between {m:-1} and 1, so 1.18 means a slip, often a missing square root or a wrong sum.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sample has {m:r=-0.12}. Which describes it best?</p>
+      <ul class="options">
+        <li data-correct>Very weak negative linear correlation</li>
+        <li data-why="0.12 is close to 0, so the correlation is very weak.">Strong negative linear correlation</li>
+        <li data-why="The sign is negative, so the weak pattern slopes down.">Very weak positive linear correlation</li>
+      </ul>
+      <ol class="ladder"><li>What does the sign say?</li><li>Is 0.12 close to 0 or to 1?</li></ol>
+      <div class="solution"><p>The size, 0.12, is close to 0 and the sign is negative: very weak negative linear correlation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Finding r from summary statistics</h2>
+    <p><b>An example first.</b> Exam questions often give you the sums instead of the data. On 8 days, a caf&eacute; records the midday temperature {m:x} (in degrees Celsius) and the number {m:y} of cold drinks sold. The summary is below.</p>
+    <p>{m:n=8}, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 56, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 200, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 440, <math alttext="sum of y squared"><mo>&Sigma;</mo><msup><mi>y</mi><mn>2</mn></msup></math> = 5300, <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 1480.</p>
+    <div class="key">
+      <p><b>Key idea:</b> from a summary, use the quicker forms.</p>
+      <ul class="tick">
+        <li>Find {m:S_(xx)}, {m:S_(yy)} and {m:S_(xy)} first, each from its own two sums and {m:n}.</li>
+        <li>Then {m:r=frac(S_(xy), sqrt(S_(xx)S_(yy)))}.</li>
+        <li>{m:S_(xx)} and {m:S_(yy)} must come out positive. If one is negative, a sum has been squared in the wrong place.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the caf&eacute;&rsquo;s drinks</h3>
+      <p>Find {m:r} for the temperature and drinks data, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:S_(xx)=440-frac(56^2, 8)=440-392=48}.</li><li>{m:S_(yy)=5300-frac(200^2, 8)=5300-5000=300}.</li><li>{m:S_(xy)=1480-frac(56*200, 8)=1480-1400=80}.</li><li>{m:r=frac(80, sqrt(48*300))=frac(80, 120)=0.666667}, which is 0.667.</li></ol>
+      <p>Warmer days tend to go with more cold drinks sold.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:n=10}, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 50, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 290, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 120, <math alttext="sum of y squared"><mo>&Sigma;</mo><msup><mi>y</mi><mn>2</mn></msup></math> = 1600, <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 636.</p>
+      <ol class="steps"><li>{m:S_(xx)=290-frac(50^2, 10)=} <span class="blank" data-answers="40">___</span>, and {m:S_(yy)=1600-1440=160}.</li><li>{m:S_(xy)=636-frac(50*120, 10)=} <span class="blank" data-answers="36">___</span>.</li><li>{m:r=} <span class="blank" data-answers="0.45">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:290-250=40} and {m:636-600=36}. {m:sqrt(40*160)=80}, so {m:r=frac(36, 80)=0.45}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: r from a summary</h2>
+    <div class="q" data-answers="46" data-mode="value">
+      <p class="qtext">For 6 values, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 48 and <math alttext="sum of y squared"><mo>&Sigma;</mo><msup><mi>y</mi><mn>2</mn></msup></math> = 430. Find {m:S_(yy)}. Type the number only.</p>
+      <ol class="ladder"><li>Use the quicker form, with {m:y} in place of {m:x}.</li><li>Square the total and divide by {m:n} before taking it away.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1874">That takes away the square of the total without dividing by {m:n=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(yy)=430-frac(48^2, 6)=430-384=46}.</p></div>
+    </div>
+    <div class="q" data-answers="-0.566" data-mode="value">
+      <p class="qtext">For 12 pairs, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 90, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 750, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 180, <math alttext="sum of y squared"><mo>&Sigma;</mo><msup><mi>y</mi><mn>2</mn></msup></math> = 2850 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 1290. Find {m:r}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the three sums {m:S_(xx)}, {m:S_(yy)} and {m:S_(xy)} first.</li><li>Then use the formula for {m:r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.00533">That divides by {m:S_(xx)S_(yy)} without the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(xx)=750-675=75}, {m:S_(yy)=2850-2700=150}, {m:S_(xy)=1290-1350=-60}. {m:r=frac(-60, sqrt(11250))=-0.565685}, which is {m:-0.566}.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">For 5 pairs, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 20, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 35 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 152. Find {m:S_(xy)}. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the two totals.</li><li>Divide by {m:n}, then take it from the sum of the products.</li></ol>
+      <ul class="wrong">
+        <li data-if="-548">That takes away the product of the totals without dividing by {m:n=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(xy)=152-frac(20*35, 5)=152-140=12}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which sum do you not need to find {m:S_(xy)}?</p>
+      <ul class="options">
+        <li data-correct>The sum of the squares of the {m:x} values</li>
+        <li data-why="The total of the x values is in the product of the totals.">The total of the {m:x} values</li>
+        <li data-why="The sum of the products xy is the first term of S_xy.">The sum of the products {m:xy}</li>
+      </ul>
+      <ol class="ladder"><li>Write out the quicker form of {m:S_(xy)}.</li><li>Which sums appear in it?</li></ol>
+      <div class="solution"><p>{m:S_(xy)} uses the sum of the products, the two totals and {m:n}. The sum of the squares is for {m:S_(xx)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Coding does not change r</h2>
+    <p><b>An example first.</b> Four machines are tested: {m:x} is a speed setting (1020 to 1070) and {m:y} a power reading (3.1 to 3.9). Coding makes the numbers small: {m:u=frac(x-1000, 10)} and {m:v=10y-30}.</p>
+    <div class="data-region" role="region" aria-label="Speed settings and power readings, with coded values" tabindex="0">
+    <table class="data-table">
+      <caption>Speed settings and power readings, with coded values</caption>
+      <thead><tr><th scope="col">Machine</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Speed, x</th><td>1020</td><td>1040</td><td>1050</td><td>1070</td></tr>
+        <tr><th scope="row">Power, y</th><td>3.1</td><td>3.5</td><td>3.4</td><td>3.9</td></tr>
+        <tr><th scope="row">u</th><td>2</td><td>4</td><td>5</td><td>7</td></tr>
+        <tr><th scope="row">v</th><td>1</td><td>5</td><td>4</td><td>9</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:u=frac(x-a, b)} and {m:v=frac(y-c, d)}, with {m:b} and {m:d} positive, then the correlation of {m:u} and {m:v} is the same as that of {m:x} and {m:y}.</p>
+      <ul class="tick">
+        <li>Taking off {m:a} moves every point the same way, so the gaps from the mean do not change.</li>
+        <li>Dividing by {m:b} divides every {m:x} gap by {m:b}: then {m:S_(uu)=frac(S_(xx), b^2)} and {m:S_(uv)=frac(S_(xy), bd)}. In {m:r} the {m:b} and {m:d} cancel.</li>
+        <li>If one of the multipliers is negative (such as {m:v=100-y}), the order of one variable is turned round and {m:r} changes sign. If both are negative, {m:r} is unchanged.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: r from the coded values</h3>
+      <p>Find {m:r} between speed and power, to 3 significant figures, using the coded values.</p>
+      <ol class="steps"><li>{m:bar(u)=4.5}, and the {m:u} gaps are {m:-2.5}, {m:-0.5}, 0.5, 2.5, so {m:S_(uu)=13}.</li><li>{m:bar(v)=4.75}, and the {m:v} gaps are {m:-3.75}, 0.25, {m:-0.75}, 4.25, so {m:S_(vv)=32.75} and {m:S_(uv)=9.375-0.125-0.375+10.625=19.5}.</li><li>{m:r=frac(19.5, sqrt(13*32.75))=0.945055}, which is 0.945.</li></ol>
+      <p>Both multipliers, {m:frac(1, 10)} and 10, are positive, so {m:r} between speed and power is also 0.945.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Data are coded with {m:x=50+2u} and {m:y=8+0.5v}. For the coded values, {m:S_(uu)=20}, {m:S_(vv)=36} and {m:S_(uv)=15}.</p>
+      <ol class="steps"><li>Each {m:x} gap is 2 times a {m:u} gap, so {m:S_(xx)=2^2*20=} <span class="blank" data-answers="80">___</span>.</li><li>The correlation of {m:x} and {m:y}, to 3 significant figures, is <span class="blank" data-answers="0.559">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4*20=80}. {m:r=frac(15, sqrt(20*36))=0.559017}, which is 0.559. From the {m:x} sums: {m:S_(yy)=0.25*36=9} and {m:S_(xy)=2*0.5*15=15}, and {m:frac(15, sqrt(80*9))} is the same.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: coding</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Data are coded with {m:u=frac(x-100, 4)} and {m:v=frac(y-6, 2)}. The coded values have {m:r=0.58}. What is {m:r} for {m:x} and {m:y}?</p>
+      <ul class="options">
+        <li data-correct>0.58</li>
+        <li data-why="Dividing by 4 and by 2 changes each sum, but they cancel in r.">0.58 divided by 8</li>
+        <li data-why="Both multipliers are positive, so the sign stays the same.">&minus;0.58</li>
+      </ul>
+      <ol class="ladder"><li>Are both multipliers positive?</li><li>What does that coding do to {m:r}?</li></ol>
+      <div class="solution"><p>Both multipliers are positive, so {m:r} is unchanged: 0.58.</p></div>
+    </div>
+    <div class="q" data-answers="-0.47" data-mode="value">
+      <p class="qtext">Data are coded with {m:u=30-x} and {m:v=frac(y, 10)}. The coded values have {m:r=0.47}. Find {m:r} for {m:x} and {m:y}. Type the number only.</p>
+      <ol class="ladder"><li>Look at the multiplier of {m:x} in {m:u}.</li><li>A negative multiplier turns the order round.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.47">{m:u=30-x} multiplies {m:x} by {m:-1}, so the sign of {m:r} changes.</li>
+      </ul>
+      <div class="solution"><p>{m:u} goes down as {m:x} goes up, so {m:r} for {m:x} and {m:y} is {m:-0.47}.</p></div>
+    </div>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">Data are coded with {m:u=frac(x-200, 5)} and {m:v=frac(y-40, 3)}. For 5 pairs, <math alttext="sum of u"><mo>&Sigma;</mo><mi>u</mi></math> = 10, <math alttext="sum of u squared"><mo>&Sigma;</mo><msup><mi>u</mi><mn>2</mn></msup></math> = 30, <math alttext="sum of v"><mo>&Sigma;</mo><mi>v</mi></math> = 15, <math alttext="sum of v squared"><mo>&Sigma;</mo><msup><mi>v</mi><mn>2</mn></msup></math> = 55 and <math alttext="sum of u v"><mo>&Sigma;</mo><mi>u</mi><mi>v</mi></math> = 36. Find {m:r} for {m:x} and {m:y}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:r} for {m:u} and {m:v} from the sums.</li><li>Does the coding change it?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.06">That divides by {m:S_(uu)S_(vv)} without the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(uu)=30-20=10}, {m:S_(vv)=55-45=10}, {m:S_(uv)=36-30=6}, so {m:r=frac(6, sqrt(100))=0.6}. Both multipliers are positive, so {m:r} for {m:x} and {m:y} is 0.6 as well.</p></div>
+    </div>
+    <div class="q" data-answers="250" data-mode="value">
+      <p class="qtext">Data are coded with {m:x=10u+400}. For the coded values, {m:S_(uu)=2.5}. Find {m:S_(xx)}. Type the number only.</p>
+      <ol class="ladder"><li>How does each {m:x} gap compare with the {m:u} gap?</li><li>{m:S_(xx)} adds squared gaps.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">Each gap is 10 times as big, so each squared gap is {m:10^2=100} times as big.</li>
+      </ul>
+      <div class="solution"><p>Each {m:x} gap is 10 times the {m:u} gap, so {m:S_(xx)=100*2.5=250}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Testing whether &rho; is zero</h2>
+    <p><b>An example first.</b> The caf&eacute; in lesson 3 found {m:r=0.667} from 8 days. Could warm days and drinks sold have no linear link at all, with 0.667 a fluke of the 8 days chosen? The test compares {m:r} with a critical value from the table.</p>
+    <details class="table-box"><summary>The table of critical values of the product moment correlation coefficient</summary>
+    {table-pmcc}
+    </details>
+    <div class="key">
+      <p><b>Key idea:</b> a test of {m:H_0}: {m:rho=0}, where {m:rho} is the {term:population-correlation-coefficient|population correlation coefficient}.</p>
+      <ul class="tick">
+        <li>{m:H_1} is {m:rho>0} or {m:rho<0} (one tail) or {m:rho!=0} (two tails), from the words of the question.</li>
+        <li>Read the row for {m:n} pairs and the column for the level. A two-tailed test at 5% uses the column headed 2.5% one tail (5% two tails).</li>
+        <li>Reject {m:H_0} if {m:r} is at least the critical value (for {m:rho>0}) or at most minus it (for {m:rho<0}). For {m:rho!=0}, reject if the size of {m:r}, ignoring its sign, is at least the critical value.</li>
+        <li>The test assumes the pairs are a random sample from a population in which {m:x} and {m:y} together have a bivariate normal distribution: roughly, an oval cloud of points.</li>
+        <li>Software may give a p-value instead. Reject {m:H_0} if the p-value is at most the level.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a one-tailed test</h3>
+      <p>Test, at the 5% level, whether there is positive correlation between temperature and drinks sold. {m:r=0.667} from 8 days.</p>
+      <ol class="steps"><li>{m:H_0}: {m:rho=0}, {m:H_1}: {m:rho>0}, where {m:rho} is the correlation between midday temperature and drinks sold over all days.</li><li>Row 8, column 5% one tail: the critical value is 0.6215.</li><li>0.667 is more than 0.6215, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that there is positive correlation between midday temperature and cold drinks sold.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed test</h3>
+      <p>A sample of 14 pairs has {m:r=-0.49}. Test, at the 5% level, whether there is any correlation.</p>
+      <ol class="steps"><li>{m:H_0}: {m:rho=0}, {m:H_1}: {m:rho!=0}.</li><li>Two tails at 5%: row 14, column 2.5% one tail. The critical value is 0.5324.</li><li>{m:-0.49} is not at most {m:-0.5324}: the size 0.49 is less than 0.5324. Do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the two variables are correlated.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a p-value from software</h3>
+      <p>For 20 pairs, {m:r=0.41}. Software gives the p-value 0.036 for a test of {m:H_1}: {m:rho>0}. What is the decision at the 5% level?</p>
+      <ol class="steps"><li>0.036 is less than 0.05, so reject {m:H_0}.</li><li>The table agrees: row 20, column 5% one tail gives 0.3783, and 0.41 is more than 0.3783.</li></ol>
+      <p>There is evidence at the 5% level to suggest positive correlation.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sample of 10 pairs has {m:S_(xx)=64}, {m:S_(yy)=100} and {m:S_(xy)=-52}. Test {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho<0} at the 5% level.</p>
+      <ol class="steps"><li>{m:r=frac(-52, sqrt(64*100))=} <span class="blank" data-answers="-0.65">___</span>.</li><li>Row 10, column 5% one tail: the critical value is 0.5494. So {m:r} <span class="blank" data-answers="is">___</span> in the critical region (type is or is not).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:r=frac(-52, 80)=-0.65}, and {m:-0.65<=-0.5494}, so reject {m:H_0}: there is evidence at the 5% level to suggest negative correlation.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: testing &rho;</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A doctor wants to know whether older patients tend to recover more slowly (a longer time to recover). Which alternative hypothesis fits?</p>
+      <ul class="options">
+        <li data-correct>Positive correlation, {m:H_1}: {m:rho>0}</li>
+        <li data-why="Older with longer is both going up together: positive correlation.">Negative correlation, {m:H_1}: {m:rho<0}</li>
+        <li data-why="The doctor has a direction in mind, so the test is one-tailed.">Any correlation, {m:H_1}: {m:rho!=0}</li>
+      </ul>
+      <ol class="ladder"><li>As age goes up, what happens to the time to recover?</li><li>Is that positive or negative correlation?</li></ol>
+      <div class="solution"><p>Older with a longer time is positive correlation: {m:H_1}: {m:rho>0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sample of 12 pairs has {m:r=0.59}. What is the decision for {m:H_1}: {m:rho>0} at the 1% level?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}: the critical value is 0.6581</li>
+        <li data-why="0.59 is less than 0.6581, the 1% critical value for 12 pairs.">Reject {m:H_0}: the critical value is 0.6581</li>
+        <li data-why="That is the 5% column. A 1% test needs the 1% column.">Reject {m:H_0}: the critical value is 0.4973</li>
+      </ul>
+      <ol class="ladder"><li>Find row 12 and the 1% one-tail column.</li><li>Compare 0.59 with it.</li></ol>
+      <div class="solution"><p>The critical value is 0.6581 and 0.59 is less, so do not reject {m:H_0}: there is not enough evidence at the 1% level of positive correlation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sample of 9 pairs has {m:r=-0.66}. What is the decision for {m:H_1}: {m:rho!=0} at the 10% level?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}: the critical value is 0.5822</li>
+        <li data-why="A two-tailed 10% test uses the 5% one-tail column, and 0.66 is bigger than 0.5822.">Do not reject {m:H_0}: {m:r} is negative</li>
+        <li data-why="That is the 2.5% one-tail column, for a two-tailed test at 5%. And 0.66 would not even pass that value.">Reject {m:H_0}: the critical value is 0.6664</li>
+      </ul>
+      <ol class="ladder"><li>Which one-tail column goes with 10% two tails?</li><li>Compare the size of {m:r} with it.</li></ol>
+      <div class="solution"><p>Two tails at 10% is 5% in each tail: the critical value is 0.5822. The size 0.66 is bigger, so reject {m:H_0}: there is evidence of correlation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Software gives the p-value 0.018 for a one-tailed test. What is the decision at the 1% level?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}, because 0.018 is more than 0.01</li>
+        <li data-why="Reject only when the p-value is at most the level, 0.01.">Reject {m:H_0}, because 0.018 is small</li>
+        <li data-why="The level is 1%, which is 0.01, not 0.1.">Reject {m:H_0}, because 0.018 is less than 0.1</li>
+      </ul>
+      <ol class="ladder"><li>Write 1% as a decimal.</li><li>Is the p-value at most it?</li></ol>
+      <div class="solution"><p>1% is 0.01. The p-value 0.018 is bigger, so do not reject {m:H_0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. When r misleads</h2>
+    <p><b>An example first.</b> A skateboarder rolls from one edge of a small half-pipe to the other. Her height {m:y} (in tenths of a metre above the lowest point) when she is {m:x} metres across, for {m:x} = 0 to 6, is 9, 4, 1, 0, 1, 4, 9: a perfect U shape. Every point fits {m:y=(x-3)^2} exactly, yet {m:r=0}.</p>
+    <figure class="figure-lg">{fig:product-moment-correlation-curve}<figcaption>Seven points on a U-shaped curve. They follow a rule exactly, but not a straight line.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:r} measures only how close the points are to a straight line.</p>
+      <ul class="tick">
+        <li>A strong curved pattern can have {m:r} near 0. Always look at a scatter diagram.</li>
+        <li>One point far from the others can make {m:r} large, or hide a pattern.</li>
+        <li>Correlation is not cause. A third thing (such as the time of year) can drive both variables.</li>
+        <li>The test of lesson 5 needs a random sample from a bivariate normal population: a curve or a lone outlier breaks that.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the U shape</h3>
+      <p>Show that {m:S_(xy)=0} for the skateboarder, so {m:r=0}.</p>
+      <ol class="steps"><li>{m:bar(x)=3} and {m:bar(y)=4}. The {m:x} gaps are {m:-3}, {m:-2}, {m:-1}, 0, 1, 2, 3.</li><li>The {m:y} gaps are 5, 0, {m:-3}, {m:-4}, {m:-3}, 0, 5.</li><li>The products are {m:-15}, 0, 3, 0, {m:-3}, 0, 15. They cancel in pairs, so {m:S_(xy)=0} and {m:r=0}.</li></ol>
+      <p>{m:r=0} says &ldquo;no straight-line pattern&rdquo;, not &ldquo;no relationship&rdquo;.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one point changes everything</h3>
+      <p>Five points (1, 5), (2, 3), (3, 6), (4, 4), (5, 5) show no clear pattern. A sixth point, (15, 20), is added.</p>
+      <ol class="steps"><li>For the five points, {m:S_(xx)=10}, {m:S_(yy)=5.2} and {m:S_(xy)=1}, so {m:r=0.139}.</li><li>For all six, {m:S_(xx)=130}, {m:S_(yy)=202.833333} and {m:S_(xy)=155}, so {m:r=0.955}.</li></ol>
+      <p>The one far point makes the correlation look strong. Check the scatter diagram before trusting {m:r}.</p>
+    </div>
+    <figure class="figure-lg">{fig:product-moment-correlation-outlier}<figcaption>Five points with no clear pattern, and one point far to the right and high up.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Five points: {m:x} is 1, 2, 3, 4, 5 and {m:y} is 2, 5, 6, 5, 2, an arch shape. {m:bar(x)=3} and {m:bar(y)=4}.</p>
+      <ol class="steps"><li>The products of the pairs of gaps are 4, {m:-1}, 0, 1 and {m:-4}, so {m:S_(xy)=} <span class="blank" data-answers="0">___</span>.</li><li>So the product moment correlation coefficient is <span class="blank" data-answers="0">___</span>, even though the points follow a clear arch.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The products cancel: {m:S_(xy)=0}, so {m:r=0}. The arch is a strong pattern, but not a straight line.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: when r misleads</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A scatter diagram shows points close to a smooth curve that rises and then falls, and {m:r=0.04}. What is the best comment?</p>
+      <ul class="options">
+        <li data-correct>There is almost no linear correlation, but there is a strong relationship that is not a straight line</li>
+        <li data-why="The points are close to a curve, so the variables are strongly related.">The two variables are not related at all</li>
+        <li data-why="r is close to 0, so it does not show strong linear correlation.">There is strong positive linear correlation</li>
+      </ul>
+      <ol class="ladder"><li>What kind of pattern does {m:r} measure?</li><li>Is the pattern here that kind?</li></ol>
+      <div class="solution"><p>{m:r} measures straight-line patterns only. A curve that rises and falls can give {m:r} near 0 and still be a strong relationship.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a town, the number of ice creams sold each week and the number of sunburn cases have {m:r=0.88}. Which is the best comment?</p>
+      <ul class="options">
+        <li data-correct>Both probably rise with sunny weather; the correlation does not show that ice cream causes sunburn</li>
+        <li data-why="Correlation alone never shows cause. Sunny weather can drive both.">Ice cream causes sunburn</li>
+        <li data-why="0.88 is strong correlation, even if neither causes the other.">There is no correlation, because the link is not causal</li>
+      </ul>
+      <ol class="ladder"><li>Could a third thing drive both counts?</li><li>Does correlation show cause?</li></ol>
+      <div class="solution"><p>Sunny weeks bring both more ice creams and more sunburn. The correlation is real, but it does not show that one causes the other.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ten points show weak negative correlation. An eleventh point is added far below and to the right of the others. What happens to {m:r}?</p>
+      <ul class="options">
+        <li data-correct>It moves towards {m:-1}, making the correlation look stronger than the ten points show</li>
+        <li data-why="A point far below and to the right adds a big negative product, so S_xy falls.">It moves towards 1</li>
+        <li data-why="One far point can change r a lot, because its gaps are large.">It stays about the same</li>
+      </ul>
+      <ol class="ladder"><li>Are the new point&rsquo;s gaps from the means large?</li><li>What is the sign of their product?</li></ol>
+      <div class="solution"><p>The point is right of {m:bar(x)} and below {m:bar(y)}, with large gaps, so it adds a big negative product to {m:S_(xy)}. {m:r} moves towards {m:-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which data would make the test of {m:H_0}: {m:rho=0} unreliable?</p>
+      <ul class="options">
+        <li data-correct>Points that follow a clear curve, or a few points far from the rest</li>
+        <li data-why="A random sample is what the test needs.">A random sample of 30 pairs</li>
+        <li data-why="An oval cloud of points is what a bivariate normal population gives.">An oval cloud of points with no outliers</li>
+      </ul>
+      <ol class="ladder"><li>What does the test assume about the population?</li><li>Which option does not fit an oval cloud?</li></ol>
+      <div class="solution"><p>The test assumes a bivariate normal population, which gives an oval cloud. A curve or outliers break that, so the critical values may not apply.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. How strong? r as an effect size [MEI]</h2>
+    <p>This lesson is for OCR MEI, which uses {m:r} as an effect size. Other boards can read it without practising it.</p>
+    <p><b>An example first.</b> Two studies of the same two variables both find {m:r=0.30}. One used 10 pairs and the other 50. Testing {m:H_1}: {m:rho>0} at the 5% level, the critical values are 0.5494 for 10 pairs and 0.2353 for 50. So the small study is not significant and the large study is.</p>
+    <div class="key">
+      <p><b>Key idea:</b> significance and strength are different questions.</p>
+      <ul class="tick">
+        <li>Significance asks whether {m:rho} could be 0. With more pairs, a smaller {m:r} is enough to be evidence.</li>
+        <li>{m:r} itself measures how strong the linear link is. Used this way it is an {term:effect-size|effect size}, and it does not depend on how many pairs there are.</li>
+        <li>A very large sample can make a tiny {m:r} significant, so ask whether the effect is big enough to matter.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the two studies</h3>
+      <p>Compare the two studies, each with {m:r=0.30}.</p>
+      <ol class="steps"><li>10 pairs: 0.30 is less than 0.5494, so not significant at 5%.</li><li>50 pairs: 0.30 is more than 0.2353, so significant at 5%.</li><li>The effect size is the same, 0.30, in both: a medium positive linear link on one common rough guide (about 0.1 small, 0.3 medium, 0.5 large). If a question wants a label, it will give the scale. Check your board&rsquo;s specification.</li></ol>
+      <p>The larger study gives evidence that the link is real, but not that it is strong.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A study of 40 pairs finds {m:r=0.28}. Test {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho>0} at the 5% level.</p>
+      <ol class="steps"><li>Row 40, column 5% one tail: the critical value is 0.2638. So {m:r} <span class="blank" data-answers="is">___</span> significant (type is or is not).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>0.28 is more than 0.2638, so it is significant: there is evidence of positive correlation. As an effect size, 0.28 is between small and medium on the rough guide above; if a question wants a label, it will give the scale.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: effect size [MEI]</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two samples both have {m:r=0.4}: one of 12 pairs and one of 30 pairs. Which is more likely to be significant at the 5% level?</p>
+      <ul class="options">
+        <li data-correct>The sample of 30 pairs</li>
+        <li data-why="With fewer pairs, r must be further from 0 to count as evidence.">The sample of 12 pairs</li>
+        <li data-why="The critical value depends on the number of pairs, so the answers differ.">Both are equally likely</li>
+      </ul>
+      <ol class="ladder"><li>How does the critical value change as {m:n} grows?</li><li>Which sample has the smaller critical value?</li></ol>
+      <div class="solution"><p>The critical value falls as {m:n} grows, so the same {m:r} is more likely to pass it with 30 pairs.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A study of 5000 people finds {m:r=0.06}, significant at the 1% level. What is the best comment?</p>
+      <ul class="options">
+        <li data-correct>The link is probably real, but it is very weak</li>
+        <li data-why="Significance with a huge sample says the link is likely not zero, not that it is strong.">The link is very strong, because it is significant</li>
+        <li data-why="Significant means there is evidence that rho is not zero.">There is no link at all</li>
+      </ul>
+      <ol class="ladder"><li>What does significance tell you?</li><li>What does the size of {m:r} tell you?</li></ol>
+      <div class="solution"><p>With 5000 people even a tiny {m:r} is evidence that {m:rho} is not 0, but 0.06 is a very weak effect.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which number describes how strong a linear link is, whatever the size of the sample?</p>
+      <ul class="options">
+        <li data-correct>The value of {m:r}</li>
+        <li data-why="The critical value depends on the number of pairs and the level, not on the data.">The critical value from the table</li>
+        <li data-why="A p-value depends on the sample size as well as on r.">The p-value of the test</li>
+      </ul>
+      <ol class="ladder"><li>Which of these depends on {m:n}?</li><li>Which one is a measure of the data only?</li></ol>
+      <div class="solution"><p>{m:r} measures the strength of the linear link. The critical value and the p-value both depend on how many pairs there are.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Study A finds {m:r=0.66} from 6 pairs. Study B finds {m:r=0.52} from 15 pairs. At the 5% level for {m:H_1}: {m:rho>0}, the critical values are 0.7293 for 6 pairs and 0.4409 for 15 pairs. Which statement is correct?</p>
+      <ul class="options">
+        <li data-why="Study A has the larger r, so a stronger linear link in its sample, but 0.66 is below 0.7293, so it is not significant.">Study A has the weaker link and is significant</li>
+        <li data-correct>Study A has the stronger link in its sample, but only study B is significant</li>
+        <li data-why="Study B is significant, but it has the smaller r, so its link is the weaker one.">Study B has the stronger link and is significant</li>
+      </ul>
+      <ol class="ladder"><li>Which study has the larger {m:r}? That is the stronger link.</li><li>Compare each {m:r} with its own critical value.</li></ol>
+      <div class="solution"><p>Study A: 0.66 is below 0.7293, so not significant, though its {m:r} is the larger. Study B: 0.52 is above 0.4409, so significant. Significance depends on the number of pairs as well as on {m:r}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from r back to the sums</h2>
+    <p>So far you have started with the data and found {m:r}. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the sums {m:S_(xx)}, {m:S_(yy)} and {m:S_(xy)} to {m:r}; from coded data to {m:r}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:r} and two of the sums to the third; from a coding to what it does to {m:r}.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> rearrange {m:r=frac(S_(xy), sqrt(S_(xx)S_(yy)))}. So {m:S_(xy)=r sqrt(S_(xx)S_(yy))}, and {m:S_(yy)=frac(S_(xy)^2, r^2 S_(xx))}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the missing S<sub>xy</sub></h3>
+      <p>A data set has {m:r=0.4}, {m:S_(xx)=40} and {m:S_(yy)=90}. Find {m:S_(xy)}.</p>
+      <ol class="steps"><li>{m:sqrt(40*90)=sqrt(3600)=60}.</li><li>{m:S_(xy)=0.4*60=24}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative multiplier</h3>
+      <p>The correlation of {m:x} and {m:y} is {m:r}. What is the correlation of {m:x} and {m:w=100-y}?</p>
+      <ol class="steps"><li>{m:w} is {m:y} times {m:-1}, plus 100. The 100 changes nothing.</li><li>Every {m:w} gap is minus the {m:y} gap, so {m:S_(xw)=-S_(xy)} and {m:S_(ww)=S_(yy)}.</li><li>The correlation is {m:-r}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A data set has {m:r=-0.75}, {m:S_(xx)=36} and {m:S_(yy)=64}.</p>
+      <ol class="steps"><li>{m:sqrt(36*64)=} <span class="blank" data-answers="48">___</span>.</li><li>{m:S_(xy)=} <span class="blank" data-answers="-36">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sqrt(2304)=48}, and {m:S_(xy)=-0.75*48=-36}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">A data set has {m:r=0.7}, {m:S_(xx)=20} and {m:S_(yy)=125}. Find {m:S_(xy)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:S_(xy)=r sqrt(S_(xx)S_(yy))}.</li><li>Find the square root first.</li></ol>
+      <ul class="wrong">
+        <li data-if="1750">That multiplies {m:r} by {m:S_(xx)S_(yy)} without the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(20*125)=sqrt(2500)=50}, so {m:S_(xy)=0.7*50=35}.</p></div>
+    </div>
+    <div class="q" data-answers="63" data-mode="value">
+      <p class="qtext">A data set has {m:r=0.5}, {m:S_(xy)=21} and {m:S_(xx)=28}. Find {m:S_(yy)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:sqrt(S_(xx)S_(yy))=frac(S_(xy), r)}.</li><li>Square both sides, then divide by {m:S_(xx)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That forgets to square {m:frac(S_(xy), r)} before dividing by {m:S_(xx)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(21, 0.5)=42}, so {m:S_(xx)S_(yy)=1764} and {m:S_(yy)=frac(1764, 28)=63}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The correlation of {m:x} and {m:y} is {m:r}. What is the correlation of {m:u=7-2x} and {m:v=3y}?</p>
+      <ul class="options">
+        <li data-correct>Minus {m:r}: the sign changes</li>
+        <li data-why="The multiplier of x is negative, so the sign changes.">The same, {m:r}</li>
+        <li data-why="The sizes of the multipliers cancel in r; only the sign of each matters.">Minus 6 times {m:r}</li>
+      </ul>
+      <ol class="ladder"><li>What is the sign of each multiplier?</li><li>How many of them are negative?</li></ol>
+      <div class="solution"><p>{m:u} multiplies {m:x} by {m:-2} and {m:v} multiplies {m:y} by 3. One negative multiplier turns the sign: the correlation is {m:-r}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> for 6 pairs, I worked out {m:S_(xy)} as the sum of {m:xy} minus the total of {m:x} times the total of {m:y}, and got a huge negative number. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The product of the totals must be divided by {m:n} before it is taken away</li>
+        <li data-why="Taking away is right. The slip is not dividing by n.">She should have added the product of the totals</li>
+        <li data-why="The sum of the products is right. The slip is in the second term.">She should have used the sum of {m:x^2}</li>
+      </ul>
+      <ol class="ladder"><li>Write the quicker form of {m:S_(xy)}.</li><li>What is missing from her second term?</li></ol>
+      <div class="solution"><p>The second term is the product of the totals divided by {m:n}. Without the division it is far too big.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:S_(xx)=25}, {m:S_(yy)=64} and {m:S_(xy)=30}, so {m:r=frac(30, 25*64)=0.01875}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He left out the square root: {m:r=frac(30, sqrt(1600))=0.75}</li>
+        <li data-why="The numerator is right. The slip is in the denominator.">He should have used {m:S_(xx)} on the top</li>
+        <li data-why="A small r is possible, but this one comes from a slip in the formula.">Nothing: the correlation is very weak</li>
+      </ul>
+      <ol class="ladder"><li>What is the denominator of {m:r}?</li><li>Did he take its square root?</li></ol>
+      <div class="solution"><p>{m:r=frac(S_(xy), sqrt(S_(xx)S_(yy)))=frac(30, 40)=0.75}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> to test for positive correlation, I wrote both hypotheses with the letter {m:r}, the sample&rsquo;s coefficient. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The hypotheses must be about the population: {m:rho}, not {m:r}</li>
+        <li data-why="Positive correlation is the right direction. The slip is the letter.">{m:H_1} should be {m:r<0}</li>
+        <li data-why="The null hypothesis is always that there is no correlation.">{m:H_0} should be {m:r=1}</li>
+      </ul>
+      <ol class="ladder"><li>Do you already know {m:r}?</li><li>What is the test about?</li></ol>
+      <div class="solution"><p>{m:r} is the sample&rsquo;s value and is known. The test is about the population, so {m:H_0}: {m:rho=0} and {m:H_1}: {m:rho>0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> for a two-tailed test at the 5% level, I used the column headed 5% one tail. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Two tails at 5% puts 2.5% in each tail: use the column headed 2.5% one tail</li>
+        <li data-why="The 1% one-tail column is for a much stricter test, not a two-tailed test at 5%.">She should have used the 1% one-tail column</li>
+        <li data-why="The level does change the column: a two-tailed test splits it.">Nothing: the level is 5% either way</li>
+      </ul>
+      <ol class="ladder"><li>How is the level shared in a two-tailed test?</li><li>Which column has that in one tail?</li></ol>
+      <div class="solution"><p>A two-tailed test at 5% has 2.5% in each tail, so it uses the column headed 2.5% one tail (5% two tails).</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="66" data-mode="value">
+      <p class="qtext">The {m:x} values are 2, 5, 7, 8 and 13. Find {m:S_(xx)}. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean.</li><li>Add the squared gaps from it.</li></ol>
+      <ul class="wrong">
+        <li data-if="311">That is the sum of the squares. Take off the square of the total divided by 5.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=7}, the gaps are {m:-5}, {m:-2}, 0, 1, 6, so {m:S_(xx)=25+4+0+1+36=66}.</p></div>
+    </div>
+    <div class="q" data-answers="0.7" data-mode="value">
+      <p class="qtext">For 9 pairs, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 45, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 285, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 72, <math alttext="sum of y squared"><mo>&Sigma;</mo><msup><mi>y</mi><mn>2</mn></msup></math> = 636 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 402. Find {m:r}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the three sums {m:S}.</li><li>Then divide {m:S_(xy)} by the square root of the product of the other two.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0117;0.012;0.01167;7/600">That divides by {m:S_(xx)S_(yy)} without the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(xx)=285-225=60}, {m:S_(yy)=636-576=60}, {m:S_(xy)=402-360=42}, so {m:r=frac(42, 60)=0.7}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sample of 18 pairs has {m:r=0.43}. What is the decision for {m:H_1}: {m:rho>0} at the 2.5% level?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}: the critical value is 0.4683</li>
+        <li data-why="A positive r is not enough: it must reach the critical value, and 0.43 is less than 0.4683.">Reject {m:H_0}: {m:r} is positive</li>
+        <li data-why="That is the 5% column. A 2.5% test needs the 2.5% column.">Reject {m:H_0}: the critical value is 0.4000</li>
+      </ul>
+      <ol class="ladder"><li>Find row 18 and the 2.5% one-tail column.</li><li>Compare 0.43 with it.</li></ol>
+      <div class="solution"><p>The critical value is 0.4683, and 0.43 is less, so do not reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The correlation of {m:x} and {m:y} is 0.62. What is the correlation of {m:u=5x+2} and {m:v=-y}?</p>
+      <ul class="options">
+        <li data-correct>&minus;0.62</li>
+        <li data-why="v multiplies y by minus 1, so the sign changes.">0.62</li>
+        <li data-why="The 5 cancels in r: only the signs of the multipliers matter.">&minus;3.1</li>
+      </ul>
+      <ol class="ladder"><li>Which multiplier is negative?</li><li>What does one negative multiplier do to {m:r}?</li></ol>
+      <div class="solution"><p>One negative multiplier changes the sign: the correlation is {m:-0.62}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Use the table of critical values in lesson 5.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A garden centre records, for 14 weeks, the hours of sunshine {m:x} and the number of plants sold {m:y}. The summary is {m:n=14}, <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 70, <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 400, <math alttext="sum of y"><mo>&Sigma;</mo><mi>y</mi></math> = 700, <math alttext="sum of y squared"><mo>&Sigma;</mo><msup><mi>y</mi><mn>2</mn></msup></math> = 35960 and <math alttext="sum of x y"><mo>&Sigma;</mo><mi>x</mi><mi>y</mi></math> = 3592.</p>
+    <div class="q" data-answers="92" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:S_(xy)}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the quicker form of {m:S_(xy)}.</li><li>Divide the product of the totals by 14.</li></ol>
+      <ul class="wrong">
+        <li data-if="-45408">That takes away the product of the totals without dividing by {m:n=14}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:S_(xy)=3592-frac(70*700, 14)=3592-3500=92}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3592-frac(70*700, 14)}</li><li><b>A1</b> for 92</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.42" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the product moment correlation coefficient, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:S_(xx)} and {m:S_(yy)} from the summary.</li><li>Then use the formula for {m:r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.00192">That divides by {m:S_(xx)S_(yy)} without the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:S_(xx)=400-350=50} and {m:S_(yy)=35960-35000=960}. {m:r=frac(92, sqrt(48000))=0.419921}, which is 0.420.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:S_(xx)=50} and {m:S_(yy)=960} used in the formula</li><li><b>A1</b> for 0.420</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Test, at the 5% level, whether there is positive correlation between hours of sunshine and plants sold. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses in terms of {m:rho}.</li><li>Find the critical value for 14 pairs, then compare.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:rho=0}, {m:H_1}: {m:rho>0}. Row 14, 5% one tail: the critical value is 0.4575. 0.420 is less, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest positive correlation between hours of sunshine and plants sold.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses in terms of {m:rho}</li><li><b>M1</b> for the critical value 0.4575 compared with 0.420</li><li><b>A1</b> for not rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <p>To make the numbers smaller, a researcher codes her data with {m:u=frac(x-1500, 100)} and {m:v=frac(y-20, 2)}. For 8 pairs, <math alttext="sum of u"><mo>&Sigma;</mo><mi>u</mi></math> = 24, <math alttext="sum of u squared"><mo>&Sigma;</mo><msup><mi>u</mi><mn>2</mn></msup></math> = 96, <math alttext="sum of v"><mo>&Sigma;</mo><mi>v</mi></math> = 40, <math alttext="sum of v squared"><mo>&Sigma;</mo><msup><mi>v</mi><mn>2</mn></msup></math> = 230 and <math alttext="sum of u v"><mo>&Sigma;</mo><mi>u</mi><mi>v</mi></math> = 138.</p>
+    <div class="q" data-answers="0.671" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the product moment correlation coefficient of {m:u} and {m:v}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:S_(uu)}, {m:S_(vv)} and {m:S_(uv)}.</li><li>Then use the formula for the correlation coefficient.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.025">That divides by {m:S_(uu)S_(vv)} without the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:S_(uu)=96-72=24}, {m:S_(vv)=230-200=30}, {m:S_(uv)=138-120=18}. The coefficient is {m:frac(18, sqrt(720))=0.670820}, which is 0.671.</p>
+        <ul class="markscheme"><li><b>M1</b> for one of the three sums correct</li><li><b>M1</b> for {m:frac(S_(uv), sqrt(S_(uu)S_(vv)))} with their sums</li><li><b>A1</b> for 0.671</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Write down the product moment correlation coefficient of {m:x} and {m:y}, and give a reason. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What kind of coding is this?</li><li>Are the multipliers positive?</li></ol>
+      <div class="solution">
+        <p>0.671, because coding by taking away a number and dividing by a positive number does not change the correlation coefficient.</p>
+        <ul class="markscheme"><li><b>B1</b> for 0.671 with the reason that this coding does not change {m:r}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (4 marks)</h3>
+    <p>For 15 towns, a geographer finds {m:r=-0.58} between the height above sea level and the average January temperature.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Test, at the 5% level, whether there is correlation between height and January temperature. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Does the question give a direction?</li><li>Which one-tail column goes with 5% two tails?</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:rho=0}, {m:H_1}: {m:rho!=0}. Row 15, 2.5% one tail (5% two tails): the critical value is 0.5140. {m:-0.58<=-0.5140}, so reject {m:H_0}: there is evidence at the 5% level to suggest that height and January temperature are correlated.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, with {m:H_1}: {m:rho!=0}</li><li><b>M1</b> for the critical value 0.5140 compared with the size of {m:r}</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] The geographer says the result shows that height causes lower temperatures. Comment. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What does a significant correlation show?</li><li>Can a test show cause?</li></ol>
+      <div class="solution">
+        <p>A significant correlation is evidence of a linear link in the population, not proof, and it cannot show cause on its own; other things, such as distance from the sea, can matter too.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying correlation does not show cause (or that a test gives evidence, not proof)</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (4 marks) [MEI]</h3>
+    <p>Two studies measure the same two variables. Study A has 11 pairs and {m:r=0.45}. Study B has 30 pairs and {m:r=0.36}.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] For each study, test at the 5% level whether there is positive correlation. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find the 5% one-tail critical value for 11 pairs and for 30 pairs.</li><li>Compare each {m:r} with its own critical value.</li></ol>
+      <div class="solution">
+        <p>Study A: the critical value is 0.5214, and 0.45 is less, so not significant. Study B: the critical value is 0.3061, and 0.36 is more, so significant: evidence of positive correlation.</p>
+        <ul class="markscheme"><li><b>B1</b> for study A not significant, with 0.5214</li><li><b>B1</b> for study B significant, with 0.3061</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] A student says study B shows the stronger relationship, because it is significant. Comment, using the idea of effect size. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which study has the larger {m:r}?</li><li>Why is study B significant when study A is not?</li></ol>
+      <div class="solution">
+        <p>As an effect size, study A&rsquo;s 0.45 is stronger than study B&rsquo;s 0.36. Study B is significant because it has more pairs, so a smaller {m:r} is enough to be evidence; significance is not strength.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying study A has the larger effect size</li><li><b>B1</b> for explaining that study B is significant because of its larger sample</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the quicker form of {m:S_(xy)} is the same.</b> Expand each product: {m:(x-bar(x))(y-bar(y))=xy-bar(x)y-x bar(y)+bar(x)bar(y)}. Adding over the {m:n} pairs, the middle two terms each take away {m:n bar(x)bar(y)} and the last adds {m:n bar(x)bar(y)} once. That leaves the sum of {m:xy} minus {m:n bar(x)bar(y)}, which is the product of the totals divided by {m:n}.</li>
+      <li><b>Why {m:r} is between {m:-1} and 1.</b> {m:S_(xy)} can never be bigger in size than {m:sqrt(S_(xx)S_(yy))}; the two are equal only when every point is on one straight line.</li>
+      <li><b>Why coding does not change {m:r}.</b> The added numbers cancel in the gaps, and each multiplier appears once in the numerator and once (inside the square root, squared) in the denominator.</li>
+      <li><b>Why the critical value falls as {m:n} grows.</b> With more pairs, a value of {m:r} far from 0 is less likely to happen by chance when {m:rho=0}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Forgetting to divide by {m:n} in the second term of an {m:S} sum.</li>
+      <li>Using the sum of the squares for {m:S_(xx)}.</li>
+      <li>Leaving out the square root in the formula for {m:r}.</li>
+      <li>Not questioning a value of {m:r} above 1 or below {m:-1}.</li>
+      <li>Writing the hypotheses with {m:r} instead of {m:rho}.</li>
+      <li>Using the one-tail column for a two-tailed test.</li>
+      <li>Reading correlation as cause, or {m:r} near 0 as &ldquo;no relationship&rdquo;.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Research methods modules in psychology, biology and the social sciences often start with correlation, and the sums here are the first step. Econometrics often builds on covariance and correlation, finance courses may use them to describe how prices of different assets move together, and data science modules commonly use correlation to choose which measurements are worth keeping in a model. You are likely to meet correlation between several variables at once in later statistics courses.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="product-moment-correlation">
+      <li><label><input type="checkbox"> find {m:S_(xx)}, {m:S_(yy)} and {m:S_(xy)} from data or from a summary</label></li>
+      <li><label><input type="checkbox"> calculate the product moment correlation coefficient and say what it means</label></li>
+      <li><label><input type="checkbox"> say what coding does to {m:r}</label></li>
+      <li><label><input type="checkbox"> test whether {m:rho} is zero, with one or two tails</label></li>
+      <li><label><input type="checkbox"> say when {m:r} misleads: curves, outliers and cause</label></li>
+      <li><label><input type="checkbox"> tell an effect size from a significant result (OCR MEI)</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

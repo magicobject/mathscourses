@@ -1,0 +1,839 @@
+<main class="book strand-fs-continuous" data-calc="scientific" data-book-page="topic" data-topic="continuous-mean-variance">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Continuous random variables &middot; Part 2</span>
+      <h1>Mean and variance of a continuous random variable</h1>
+      <p class="lead">The mean of a discrete random variable adds each value times its probability. For a continuous variable the adding becomes integrating. This page shows you how to find the mean and the variance of a continuous random variable from its density, how to find the mean of a function of the variable, what coding does to both, how to use symmetry and pieces, and (for Edexcel) how the mean, median and mode describe skewness. Finally it works backwards from a given mean to a constant in the density.</p>
+      <p class="where-use"><b>Where you will use this:</b> the continuous uniform and exponential distributions both have a mean and a variance, and each is found with the integrals on this page.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Mean and variance of a continuous random variable</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:X} is a continuous random variable with probability density function {m:f(x)}. Its mean is {m:E(X)}, also written {m:mu}, and its variance is {m:Var(X)}. A function of {m:X} is {m:g(X)}, and a constant to be found is {m:k}, {m:u} or {m:v}. The ends of the interval where a density is not 0 are {m:p} and {m:q}, a join between two pieces is {m:j}, and a line of symmetry is {m:x=s}. In coding, {m:a} and {m:b} are the multiplier and the constant in {m:aX+b}. <b>Every density on this page is 0 outside the interval or intervals it is given on</b>, so every integral runs over the values {m:X} can take. The page comes after <a href="continuous-random-variables.html">Continuous random variables and density functions</a> and <a href="cumulative-distribution-functions.html">Cumulative distribution functions, medians and quartiles</a> (lesson 6 uses medians and {m:F} from it), and it uses the mean and variance of a discrete variable from <a href="expectation-variance.html">Expectation and variance</a>.</p>
+    <p><b>What changes from the discrete case.</b> A discrete mean adds each value times its probability. A continuous variable has no probability at a single value, so the sum becomes an integral of the value times the density.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 3) x^2 dx}. Type the number only.</p>
+      <ol class="ladder"><li>Integrate: add 1 to the power and divide by the new power.</li><li>Work it out at the upper limit, then take away its value at the lower limit.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That is {m:x^3} at 3. Divide by the new power, 3, as well.</li>
+      </ul>
+      <div class="solution"><p>{m:[frac(x^3, 3)]_0^3=frac(27, 3)=9}.</p></div>
+    </div>
+    <div class="q" data-answers="2.2" data-mode="value">
+      <p class="qtext">A discrete random variable takes the values 1, 2 and 3 with probabilities 0.1, 0.6 and 0.3. Find {m:E(X)}. Type the number only.</p>
+      <ol class="ladder"><li>Multiply each value by its probability.</li><li>Add the three results.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the middle value. The mean weights each value by its probability.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=1*0.1+2*0.6+3*0.3=0.1+1.2+0.9=2.2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:f(x)} is the probability density function of {m:X}, which takes values from 0 to 4. What is {m:int(0, 4) f(x) dx}?</p>
+      <ul class="options">
+        <li data-correct>1, the total probability</li>
+        <li data-why="The mean needs x f(x) inside the integral. The integral of f(x) on its own is the total area.">{m:E(X)}</li>
+        <li data-why="A density is 0 outside its interval, and the whole of the probability lies inside it, so the area is not 0.">0</li>
+      </ul>
+      <ol class="ladder"><li>What is the total area under a density?</li><li>Is the integral of {m:f(x)} the mean or the total probability?</li></ol>
+      <div class="solution"><p>The total area under a density is 1, so {m:int(0, 4) f(x) dx=1}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.36" data-mode="value">
+      <p class="qtext">For the discrete variable with values 1, 2 and 3 and probabilities 0.1, 0.6 and 0.3, the mean is 2.2. Find {m:Var(X)}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:E(X^2)}: square each value, then multiply by its probability and add.</li><li>Take away the square of the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.2">That is {m:E(X^2)}. Take away {m:2.2^2} to get the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X^2)=0.1+2.4+2.7=5.2}, so {m:Var(X)=5.2-2.2^2=0.36}.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Work out {m:int(1, 4) 2x dx}. Type the number only.</p>
+      <ol class="ladder"><li>Add 1 to the power and divide by the new power.</li><li>Take away the value at the lower limit, 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is the value at 4 only. Take away the value at 1.</li>
+      </ul>
+      <div class="solution"><p>{m:[x^2]_1^4=16-1=15}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The mean as a balance point</h2>
+    <p><b>An example first.</b> A random variable has density {m:f(x)=frac(x, 2)} for {m:x} from 0 to 2. Cut the shape under the curve out of card and balance it on a pin along the {m:x}-axis. It balances at the mean. The shape is heavier on the right, so the pin sits to the right of the middle, 1. To find it, multiply each value {m:x} by the height {m:f(x)} and integrate: {m:E(X)=int(0, 2) x*frac(x, 2) dx=[frac(x^3, 6)]_0^2=frac(8, 6)=frac(4, 3)}.</p>
+    <figure class="figure-lg">{fig:continuous-mean-variance-balance}<figcaption>The density {m:f(x)=frac(x, 2)} with its mean marked. The shape would balance on a pin at the dashed line.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:expectation-of-a-continuous-random-variable|expectation} of a continuous random variable is</p>
+      <p>{md:E(X)=int(p, q) x f(x) dx}</p>
+      <ul class="tick">
+        <li>The limits {m:p} and {m:q} are the ends of the interval where {m:f} is not 0.</li>
+        <li>Integrate {m:x} times {m:f(x)}, not {m:f(x)} on its own: the integral of {m:f(x)} is always 1.</li>
+        <li>It is the discrete sum of value times probability, with the sum replaced by an integral. The mean is also written {m:mu}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the mean of a quadratic density</h3>
+      <p>{m:X} has density {m:f(x)=frac(3x^2, 8)} for {m:x} from 0 to 2. Find {m:E(X)}.</p>
+      <ol class="steps"><li>Multiply by {m:x}: {m:x f(x)=frac(3x^3, 8)}.</li><li>{m:E(X)=int(0, 2) frac(3x^3, 8) dx=[frac(3x^4, 32)]_0^2=frac(48, 32)=1.5}.</li></ol>
+      <p>The mean 1.5 is above the middle of the interval, 1, because the density is higher on the right.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a linear density that does not start at 0</h3>
+      <p>{m:X} has density {m:f(x)=frac(x+1, 4)} for {m:x} from 0 to 2. Find {m:E(X)}.</p>
+      <ol class="steps"><li>{m:x f(x)=frac(x^2+x, 4)}.</li><li>{m:E(X)=int(0, 2) frac(x^2+x, 4) dx=frac(1, 4)[frac(x^3, 3)+frac(x^2, 2)]_0^2=frac(1, 4)(frac(8, 3)+2)=frac(7, 6)}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has density {m:f(x)=frac(3x^2, 64)} for {m:x} from 0 to 4. Find {m:E(X)}.</p>
+      <ol class="steps"><li>{m:x f(x)=frac(3x^3, 64)}, whose antiderivative is {m:3x^4} divided by <span class="blank" data-answers="256">___</span>.</li><li>At {m:x=4} it is {m:frac(3*256, 256)}, so {m:E(X)=} <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>An antiderivative of {m:frac(3x^3, 64)} is {m:frac(3x^4, 256)}, which is 0 at 0 and {m:frac(768, 256)=3} at 4.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the mean as a balance point</h2>
+    <div class="q" data-answers="2.4;12/5" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(4x^3, 81)} for {m:x} from 0 to 3. Find {m:E(X)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the density by {m:x}.</li><li>Integrate from 0 to 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the middle of the interval. The mean is an integral of {m:x f(x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=int(0, 3) frac(4x^4, 81) dx=[frac(4x^5, 405)]_0^3=frac(972, 405)=2.4}.</p></div>
+    </div>
+    <div class="q" data-answers="1.22" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(2x+1, 6)} for {m:x} from 0 to 2. Find {m:E(X)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Multiply {m:frac(2x+1, 6)} by {m:x} and expand.</li><li>Integrate each term from 0 to 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:int(0, 2) f(x) dx}, the total area. Put {m:x} inside the integral.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(1, 6)int(0, 2) (2x^2+x) dx=frac(1, 6)[frac(2x^3, 3)+frac(x^2, 2)]_0^2=frac(1, 6)(frac(16, 3)+2)=1.2222}, which is 1.22 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which integral gives {m:E(X)} for a density {m:f(x)} on the interval from {m:p} to {m:q}?</p>
+      <ul class="options">
+        <li data-correct>{m:int(p, q) x f(x) dx}</li>
+        <li data-why="This is the total area under the density, which is always 1, whatever the mean is.">{m:int(p, q) f(x) dx}</li>
+        <li data-why="This has x squared inside the integral. That is E(X squared), the first step to the variance.">{m:int(p, q) x^2 f(x) dx}</li>
+      </ul>
+      <ol class="ladder"><li>The mean multiplies each value by its density.</li><li>Which integral has {m:x} to the power 1 inside?</li></ol>
+      <div class="solution"><p>The mean integrates {m:x} times {m:f(x)}.</p></div>
+    </div>
+    <div class="q" data-answers="1.67" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(10-2x, 25)} for {m:x} from 0 to 5. Find {m:E(X)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Multiply by {m:x}: {m:x f(x)=frac(10x-2x^2, 25)}.</li><li>Integrate from 0 to 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is the middle of the interval. The density is higher on the left, so the mean is below it.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(1, 25)[5x^2-frac(2x^3, 3)]_0^5=frac(1, 25)(125-frac(250, 3))=frac(5, 3)=1.6667}, which is 1.67 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A density is highest near 0 and falls steadily to 0 at 10. Where does the mean lie?</p>
+      <ul class="options">
+        <li data-correct>Below 5, because more of the area is on the left</li>
+        <li data-why="Only a density that is the same shape on both sides has its mean at the middle. This one has more area on the left.">At 5, in the middle of the interval</li>
+        <li data-why="The mean is pulled towards where there is more area, which here is the left, not the right.">Above 5, because the interval ends at 10</li>
+      </ul>
+      <ol class="ladder"><li>The mean is the balance point of the shape.</li><li>Is there more area on the left or on the right?</li></ol>
+      <div class="solution"><p>Most of the weight is on the left, so the balance point is left of 5.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Variance</h2>
+    <p><b>An example first.</b> For {m:f(x)=frac(x, 2)} from 0 to 2, the mean is {m:frac(4, 3)}. The variance is found as for a discrete variable: first {m:E(X^2)}, with {m:x^2} in place of {m:x}, then take away the square of the mean. {m:E(X^2)=int(0, 2) x^2*frac(x, 2) dx=[frac(x^4, 8)]_0^2=2}, so {m:Var(X)=2-(frac(4, 3))^2=frac(2, 9)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:variance-of-a-random-variable|variance} is found in two steps:</p>
+      <p>{md:Var(X)=E(X^2)-(E(X))^2}</p>
+      <ul class="tick">
+        <li>{m:E(X^2)=int(p, q) x^2 f(x) dx}: the density is multiplied by {m:x^2}, and it is not squared.</li>
+        <li>The last step takes away the square of the mean. Leaving it out gives {m:E(X^2)}, not the variance.</li>
+        <li>The {term:standard-deviation-of-a-random-variable|standard deviation} is the square root of the variance. A variance is never negative: if yours is, look for a slip.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the variance of a quadratic density</h3>
+      <p>{m:X} has density {m:f(x)=frac(3x^2, 8)} for {m:x} from 0 to 2, and {m:E(X)=1.5}. Find {m:Var(X)}.</p>
+      <ol class="steps"><li>{m:E(X^2)=int(0, 2) frac(3x^4, 8) dx=[frac(3x^5, 40)]_0^2=frac(96, 40)=2.4}.</li><li>{m:Var(X)=2.4-1.5^2=2.4-2.25=0.15}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a standard deviation</h3>
+      <p>{m:X} has density {m:f(x)=frac(x+1, 4)} for {m:x} from 0 to 2, and {m:E(X)=frac(7, 6)}. Find the standard deviation, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:E(X^2)=int(0, 2) frac(x^3+x^2, 4) dx=frac(1, 4)[frac(x^4, 4)+frac(x^3, 3)]_0^2=frac(1, 4)(4+frac(8, 3))=frac(5, 3)}.</li><li>{m:Var(X)=frac(5, 3)-(frac(7, 6))^2=frac(60, 36)-frac(49, 36)=frac(11, 36)}.</li><li>The standard deviation is {m:sqrt(frac(11, 36))=0.5528}, which is 0.553 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has density {m:f(x)=frac(3x^2, 64)} for {m:x} from 0 to 4, and {m:E(X)=3}. Find {m:Var(X)}.</p>
+      <ol class="steps"><li>{m:E(X^2)=int(0, 4) frac(3x^4, 64) dx=[frac(3x^5, 320)]_0^4=} <span class="blank" data-answers="9.6">___</span>.</li><li>{m:Var(X)=9.6-3^2=} <span class="blank" data-answers="0.6">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(3*1024, 320)=9.6}, and {m:9.6-9=0.6}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: variance</h2>
+    <div class="q" data-answers="0.5;1/2" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(2x, 9)} for {m:x} from 0 to 3. Find {m:Var(X)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:E(X)} first, then {m:E(X^2)}.</li><li>Take away the square of the mean from {m:E(X^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That is {m:E(X^2)}. Take away the square of the mean to get the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=int(0, 3) frac(2x^2, 9) dx=2} and {m:E(X^2)=int(0, 3) frac(2x^3, 9) dx=frac(2*81, 36)=4.5}, so {m:Var(X)=4.5-2^2=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.571" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(x, 8)} for {m:x} from 3 to 5. Find the standard deviation of {m:X}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:E(X)} and {m:E(X^2)}, with limits 3 and 5.</li><li>Take the square root of the variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.326;0.33;0.3264;47/144">That is the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=int(3, 5) frac(x^2, 8) dx=frac(49, 12)} and {m:E(X^2)=int(3, 5) frac(x^3, 8) dx=17}. So {m:Var(X)=17-frac(2401, 144)=frac(47, 144)}, and the standard deviation is {m:sqrt(frac(47, 144))=0.5713}, which is 0.571 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1.26" data-mode="value">
+      <p class="qtext">For a continuous random variable, {m:E(X)=3.2} and {m:E(X^2)=11.5}. Find {m:Var(X)}. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:Var(X)=E(X^2)-(E(X))^2}.</li><li>Square the mean before you subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.3">That takes away the mean, 3.2. The variance takes away the square of the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=11.5-3.2^2=11.5-10.24=1.26}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student finds {m:E(X)=2.5} and {m:E(X^2)=4}. What does this tell you?</p>
+      <ul class="options">
+        <li data-correct>There is a mistake, because the variance would be negative</li>
+        <li data-why="The variance is E(X squared) minus the square of the mean, which is 4 minus 6.25, not 4.">The variance is 4</li>
+        <li data-why="A variance can never be negative, so a negative result always means an arithmetic slip.">The variance is negative, which is possible for a spread</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:E(X^2)-(E(X))^2}.</li><li>Can a mean squared distance be negative?</li></ol>
+      <div class="solution"><p>{m:4-2.5^2=-2.25}, and a variance is never negative, so one of the two values is wrong.</p></div>
+    </div>
+    <div class="q" data-answers="0.889;8/9" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(4-x, 8)} for {m:x} from 0 to 4. Find {m:Var(X)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Expand {m:x^2 f(x)} and integrate from 0 to 4 for {m:E(X^2)}.</li><li>Find {m:E(X)} the same way, then take away its square.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.67;2.667;8/3">That is {m:E(X^2)}. Take away the square of the mean to get the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(1, 8)[2x^2-frac(x^3, 3)]_0^4=frac(4, 3)} and {m:E(X^2)=frac(1, 8)[frac(4x^3, 3)-frac(x^4, 4)]_0^4=frac(8, 3)}. So {m:Var(X)=frac(8, 3)-frac(16, 9)=frac(8, 9)=0.8889}, which is 0.889 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Functions of X</h2>
+    <p><b>An example first.</b> In lesson 2 you needed {m:E(X^2)}, and you found it by putting {m:x^2} in front of the density. The same move gives the mean of any function of {m:X}. For {m:f(x)=frac(x, 2)} from 0 to 2, the mean of {m:X^3} is {m:int(0, 2) x^3*frac(x, 2) dx=[frac(x^5, 10)]_0^2=frac(32, 10)=3.2}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the mean of a function {m:g(X)} integrates {m:g(x)} times the density:</p>
+      <p>{md:E(g(X))=int(p, q) g(x) f(x) dx}</p>
+      <ul class="tick">
+        <li>The density {m:f(x)} stays as it is, and {m:g(x)} multiplies it.</li>
+        <li>{m:E(g(X))} is usually not {m:g(E(X))}. The mean of {m:X^2} is not the square of the mean of {m:X}, and the mean of {m:frac(1, X)} is not {m:frac(1, E(X))}.</li>
+        <li>Adding the mean of each part works for a sum, as in {m:E(X^2+2X)=E(X^2)+2E(X)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the mean of 1/X</h3>
+      <p>{m:X} has density {m:f(x)=frac(x, 4)} for {m:x} from 1 to 3. Find {m:E(frac(1, X))}, and compare it with {m:frac(1, E(X))}.</p>
+      <ol class="steps"><li>{m:E(frac(1, X))=int(1, 3) frac(1, x)*frac(x, 4) dx=int(1, 3) frac(1, 4) dx=[frac(x, 4)]_1^3=0.5}.</li><li>{m:E(X)=int(1, 3) frac(x^2, 4) dx=frac(13, 6)}, so {m:frac(1, E(X))=frac(6, 13)=0.4615}.</li></ol>
+      <p>The two are different, so the mean of {m:frac(1, X)} cannot be found by putting the mean of {m:X} into {m:frac(1, x)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cost that depends on X</h3>
+      <p>{m:X} has density {m:f(x)=frac(x+1, 4)} for {m:x} from 0 to 2. A cost is {m:X^2+2X}. Find its mean.</p>
+      <ol class="steps"><li>{m:E(X^2+2X)=int(0, 2) (x^2+2x)*frac(x+1, 4) dx=frac(1, 4)int(0, 2) (x^3+3x^2+2x) dx}.</li><li>{m:=frac(1, 4)[frac(x^4, 4)+x^3+x^2]_0^2=frac(1, 4)(4+8+4)=4}.</li></ol>
+      <p>This agrees with {m:E(X^2)+2E(X)=frac(5, 3)+frac(7, 3)=4}, using the mean and the mean of the square from lesson 2.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has density {m:f(x)=frac(3x^2, 64)} for {m:x} from 0 to 4. Find {m:E(frac(1, X))}.</p>
+      <ol class="steps"><li>{m:frac(1, x)*frac(3x^2, 64)=frac(3x, 64)}, whose antiderivative is {m:3x^2} divided by <span class="blank" data-answers="128">___</span>.</li><li>At {m:x=4} it is {m:frac(48, 128)}, so {m:E(frac(1, X))=} <span class="blank" data-answers="0.375">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>An antiderivative of {m:frac(3x, 64)} is {m:frac(3x^2, 128)}, which is {m:frac(48, 128)=0.375} at 4 and 0 at 0.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: functions of X</h2>
+    <div class="q" data-answers="0.3;3/10" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(3x^2, 125)} for {m:x} from 0 to 5. Find {m:E(frac(1, X))}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the density by {m:frac(1, x)} and simplify before you integrate.</li><li>Integrate from 0 to 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.267;0.27;0.2667;4/15">That is {m:frac(1, E(X))}, with {m:E(X)=3.75}. The mean of {m:frac(1, X)} integrates {m:frac(1, x)} times the density.</li>
+      </ul>
+      <div class="solution"><p>{m:E(frac(1, X))=int(0, 5) frac(3x, 125) dx=[frac(3x^2, 250)]_0^5=frac(75, 250)=0.3}.</p></div>
+    </div>
+    <div class="q" data-answers="86.4" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(x, 18)} for {m:x} from 0 to 6. Find {m:E(X^3)}. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the density by {m:x^3}.</li><li>Integrate from 0 to 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That cubes the mean, {m:4^3}. The mean of {m:X^3} integrates {m:x^3} times the density.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X^3)=int(0, 6) frac(x^4, 18) dx=[frac(x^5, 90)]_0^6=frac(7776, 90)=86.4}.</p></div>
+    </div>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">A square tile has side {m:X} cm, where {m:X} has density {m:f(x)=frac(x, 10)} for {m:x} from 4 to 6. Find the mean area of the tile, in square centimetres. Type the number only.</p>
+      <ol class="ladder"><li>The area is {m:X^2}, so you need {m:E(X^2)}.</li><li>Integrate {m:x^2} times the density from 4 to 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="25.7;25.67;25.671;5776/225">That squares the mean side, {m:(frac(76, 15))^2}. The mean of the area is the mean of {m:X^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X^2)=int(4, 6) frac(x^3, 10) dx=[frac(x^4, 40)]_4^6=frac(1296-256, 40)=26}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which gives {m:E(frac(1, X))}?</p>
+      <ul class="options">
+        <li data-correct>{m:int(p, q) frac(1, x) f(x) dx}</li>
+        <li data-why="This puts the mean into the function. The mean of 1/X and 1/E(X) are usually different.">{m:frac(1, int(p, q) x f(x) dx)}</li>
+        <li data-why="This replaces x by 1/x inside the density. The density should stay as it is, with 1/x multiplying it.">{m:int(p, q) f(frac(1, x)) dx}</li>
+      </ul>
+      <ol class="ladder"><li>The function is {m:g(x)=frac(1, x)}.</li><li>Does the density change, or does the function multiply it?</li></ol>
+      <div class="solution"><p>{m:E(g(X))=int(p, q) g(x) f(x) dx}, with {m:g(x)=frac(1, x)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Coding</h2>
+    <p><b>An example first.</b> A phone company charges 1 pound plus 3 pounds per gigabyte, so with {m:X} gigabytes used the bill is {m:Y=3X+1}. For the density {m:f(x)=frac(x, 2)} from 0 to 2, {m:E(X)=frac(4, 3)} and {m:Var(X)=frac(2, 9)}. The mean bill is {m:3*frac(4, 3)+1=5}. Adding 1 to every bill does not change the spread, but multiplying by 3 makes distances 3 times as large, so squared distances are 9 times as large: {m:Var(Y)=9*frac(2, 9)=2}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:Y=aX+b}, the {term:linear-coding|coding} rules of discrete variables hold for continuous ones too:</p>
+      <p>{md:E(aX+b)=aE(X)+b}</p>
+      <p>{md:Var(aX+b)=a^2 Var(X)}</p>
+      <ul class="tick">
+        <li>Adding {m:b} moves the mean by {m:b} and leaves the variance alone.</li>
+        <li>The multiplier {m:a} is squared in the variance, so the variance never goes negative, even when {m:a} is negative.</li>
+        <li>The standard deviation of {m:aX+b} is {m:abs(a)} times that of {m:X}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cost with a fixed charge</h3>
+      <p>{m:X} has density {m:f(x)=frac(x+1, 4)} for {m:x} from 0 to 2, with {m:E(X)=frac(7, 6)} and {m:Var(X)=frac(11, 36)}. A cost is {m:T=10X+50}. Find the mean and variance of {m:T}.</p>
+      <ol class="steps"><li>{m:E(T)=10*frac(7, 6)+50=61.67}, to 2 decimal places.</li><li>{m:Var(T)=10^2*frac(11, 36)=frac(1100, 36)=30.56}, to 2 decimal places.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative multiplier</h3>
+      <p>{m:X} has {m:E(X)=1.5} and {m:Var(X)=0.15}. Find the mean and variance of {m:Y=2-3X}.</p>
+      <ol class="steps"><li>{m:E(Y)=2-3*1.5=-2.5}.</li><li>{m:Var(Y)=(-3)^2*0.15=9*0.15=1.35}. The 2 does not appear, and the sign of {m:-3} is lost when it is squared.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has {m:E(X)=3} and {m:Var(X)=0.6}. Find the mean and variance of {m:Y=2X+5}.</p>
+      <ol class="steps"><li>{m:E(Y)=2*3+5=} <span class="blank" data-answers="11">___</span>.</li><li>{m:Var(Y)=2^2*0.6=} <span class="blank" data-answers="2.4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:6+5=11}, and {m:4*0.6=2.4}. The 5 changes the mean and not the variance.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: coding</h2>
+    <div class="q" data-answers="56" data-mode="value">
+      <p class="qtext">{m:X} has mean 6.2 and variance 3.5. Find {m:Var(4X-9)}. Type the number only.</p>
+      <ol class="ladder"><li>Which of the two values do you need?</li><li>Square the multiplier 4, and ignore the {m:-9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That multiplies {m:Var(X)} by 4. The multiplier is squared: 16.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(4X-9)=4^2*3.5=56}. The mean 6.2 is not needed, and the {m:-9} does not change the variance.</p></div>
+    </div>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">{m:X} has mean 8.4. Find {m:E(5X-7)}. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the mean by 5.</li><li>Then take away 7.</li></ol>
+      <ul class="wrong">
+        <li data-if="42">That leaves out the {m:-7}. The constant changes the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:E(5X-7)=5*8.4-7=42-7=35}.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">{m:X} has variance 0.8. Find {m:Var(1-5X)}. Type the number only.</p>
+      <ol class="ladder"><li>Square the multiplier, {m:-5}.</li><li>Multiply the variance of {m:X} by the result.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That is {m:-5} times {m:Var(X)}. The multiplier is squared, so the variance is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(1-5X)=(-5)^2*0.8=25*0.8=20}. The 1 does not change the variance.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:Y=X+7}. Compared with {m:X}, what happens to the mean and the variance of {m:Y}?</p>
+      <ul class="options">
+        <li data-correct>The mean goes up by 7 and the variance is unchanged</li>
+        <li data-why="Adding 7 to every value shifts all the values the same way. They are no more spread out than before.">The mean goes up by 7 and the variance goes up by 7</li>
+        <li data-why="Adding a constant moves the mean by that constant. Only multiplying changes the variance.">The mean is unchanged and the variance goes up by 49</li>
+      </ul>
+      <ol class="ladder"><li>Every value moves by 7. Do the distances between values change?</li><li>Which rule has a constant added: the mean or the variance?</li></ol>
+      <div class="solution"><p>{m:E(X+7)=E(X)+7}, and {m:Var(X+7)=1^2 Var(X)=Var(X)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:X} has standard deviation 1.5. Find the standard deviation of {m:4-2X}. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance of {m:4-2X}, then take the square root.</li><li>A standard deviation is never negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">A standard deviation is never negative. It is {m:abs(-2)} times 1.5.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=1.5^2=2.25}, so {m:Var(4-2X)=4*2.25=9}, and the standard deviation is {m:sqrt(9)=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Pieces and symmetry</h2>
+    <p><b>An example first.</b> A density is the same shape on both sides of a middle value if its graph would match itself when folded there. Then the balance point is on the fold, so the mean is that value, and no integral is needed. A triangle that rises from 0 at {m:x=0} to a peak at {m:x=3} and falls back to 0 at {m:x=6} folds at 3, so its mean is 3. To check, split the integral at the join and add the two pieces.</p>
+    <div class="key">
+      <p><b>Key idea:</b> two shortcuts and one rule for pieces.</p>
+      <ul class="tick">
+        <li><b>Symmetry.</b> If the density is symmetrical about {m:x=s}, then {m:E(X)=s}. The variance still needs its integral.</li>
+        <li><b>Pieces.</b> For a density in pieces, integrate each piece over its own interval and add: {m:E(X)=int(p, j) x f_1(x) dx+int(j, q) x f_2(x) dx}.</li>
+        <li>Each piece has its own limits. A piece is never integrated outside the interval where it applies.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a triangle, in two pieces</h3>
+      <p>{m:X} has density {m:f(x)=frac(x, 9)} for {m:x} from 0 to 3, {m:f(x)=frac(6-x, 9)} for {m:x} from 3 to 6, and 0 otherwise. Find {m:E(X)} by integrating, and check it against the symmetry.</p>
+      <ol class="steps"><li>First piece: {m:int(0, 3) x*frac(x, 9) dx=[frac(x^3, 27)]_0^3=1}.</li><li>Second piece: {m:int(3, 6) x*frac(6-x, 9) dx=frac(1, 9)[3x^2-frac(x^3, 3)]_3^6=frac(1, 9)(36-18)=2}.</li><li>{m:E(X)=1+2=3}, which is the centre of the triangle, as symmetry says.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a density in two pieces that is not symmetrical</h3>
+      <p>{m:X} has density {m:f(x)=0.25} for {m:x} from 0 to 2, {m:f(x)=0.125} for {m:x} from 2 to 6, and 0 otherwise. Find {m:E(X)}.</p>
+      <ol class="steps"><li>First piece: {m:int(0, 2) 0.25x dx=[0.125x^2]_0^2=0.5}.</li><li>Second piece: {m:int(2, 6) 0.125x dx=[0.0625x^2]_2^6=2.25-0.25=2}.</li><li>{m:E(X)=0.5+2=2.5}.</li></ol>
+      <p>The interval runs from 0 to 6 and its middle is 3, but the mean is lower: more of the area is on the left.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has density {m:f(x)=0.5} for {m:x} from 0 to 1, {m:f(x)=0.1} for {m:x} from 1 to 6, and 0 otherwise. Find {m:E(X)}.</p>
+      <ol class="steps"><li>First piece: {m:int(0, 1) 0.5x dx=[0.25x^2]_0^1=} <span class="blank" data-answers="0.25">___</span>.</li><li>Second piece: {m:int(1, 6) 0.1x dx=[0.05x^2]_1^6=1.8-0.05=1.75}, so {m:E(X)=0.25+1.75=} <span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.25*1=0.25}, and {m:0.05*36=1.8} and {m:0.05*1=0.05}, so the second piece is 1.75 and the mean is 2.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: pieces and symmetry</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:X} has a density on the interval from 3 to 11 that is the same shape on both sides of its middle. Find {m:E(X)}. Type the number only.</p>
+      <ol class="ladder"><li>Where does the shape fold onto itself?</li><li>Where is the balance point of a shape that folds?</li></ol>
+      <div class="solution"><p>The density is symmetrical about the middle of the interval, {m:frac(3+11, 2)=7}, so {m:E(X)=7}.</p></div>
+    </div>
+    <div class="q" data-answers="2.2;11/5" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=0.3} for {m:x} from 0 to 2, {m:f(x)=0.1} for {m:x} from 2 to 6, and 0 otherwise. Find {m:E(X)}. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean from each piece, using that piece&rsquo;s own limits.</li><li>Add the two results.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.4;12/5">That integrates the second piece from 0 to 6. It applies only from 2 to 6.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 2) 0.3x dx=0.6} and {m:int(2, 6) 0.1x dx=0.05(36-4)=1.6}, so {m:E(X)=0.6+1.6=2.2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random variable takes values from 0 to 2. Which of these densities has a mean of 1 without any integration?</p>
+      <ul class="options">
+        <li data-correct>{m:f(x)=frac(3x(2-x), 4)}</li>
+        <li data-why="This density is higher on the right, so it is not symmetrical about 1. Its mean is above 1.">{m:f(x)=frac(3x^2, 8)}</li>
+        <li data-why="This density is higher on the left, so it is not symmetrical about 1. Its mean is below 1.">{m:f(x)=frac(3(2-x)^2, 8)}</li>
+      </ul>
+      <ol class="ladder"><li>Is the curve the same on both sides of {m:x=1}?</li><li>Which of the three is not higher on one side?</li></ol>
+      <div class="solution"><p>{m:x(2-x)} is the same at {m:1-t} and {m:1+t}, so that density folds at 1.</p></div>
+    </div>
+    <div class="q" data-answers="0.8;4/5" data-mode="value">
+      <p class="qtext">The length of a call in minutes has density {m:f(x)=frac(3x(4-x), 32)} for {m:x} from 0 to 4. It is the same shape on both sides of its middle. Find {m:Var(X)}. Type the number only.</p>
+      <ol class="ladder"><li>The mean follows from the symmetry.</li><li>The variance still needs {m:E(X^2)} as an integral.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.8;24/5">That is {m:E(X^2)}. Take away the square of the mean, which is 2 by symmetry.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=2}. {m:E(X^2)=int(0, 4) frac(3x^3(4-x), 32) dx=frac(3, 32)[x^4-frac(x^5, 5)]_0^4=frac(3, 32)*51.2=4.8}, so {m:Var(X)=4.8-2^2=0.8}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Mean, median, mode and skewness [Edexcel]</h2>
+    <p>This lesson is for Edexcel. The other boards do not list it, so their students can skip it. Check your own board&rsquo;s specification.</p>
+    <p><b>An example first.</b> A density can rise quickly to a peak and then fall away slowly, with a long tail on the right. The mode is the peak, from <a href="continuous-random-variables.html">Continuous random variables and density functions</a>. The median has half the area on each side, found as in <a href="cumulative-distribution-functions.html">Cumulative distribution functions, medians and quartiles</a>. The mean is the balance point. The long tail pulls the mean furthest to the right, the median is next, and the mode stays at the peak.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the order of the three averages describes the {term:skewness|skewness}.</p>
+      <ul class="tick">
+        <li><b>Positive skew</b>, a long tail on the right: mode &lt; median &lt; mean.</li>
+        <li><b>Negative skew</b>, a long tail on the left: mean &lt; median &lt; mode.</li>
+        <li><b>Symmetrical</b>, no skew: the mean and the median are equal.</li>
+        <li>The skew is named for the side the tail is on, not for the sign of a value.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the three averages of a skewed density</h3>
+      <p>{m:X} has density {m:f(x)=frac(x, 3)} for {m:x} from 0 to 1, {m:f(x)=frac(6-x, 15)} for {m:x} from 1 to 6, and 0 otherwise. Find the mode, the median and the mean, and describe the skew.</p>
+      <ol class="steps"><li>The density rises to {m:frac(1, 3)} at {m:x=1} and then falls, so the mode is 1.</li><li>The first piece holds an area of {m:frac(1, 6)}, so the median is in the second piece: {m:int(m, 6) frac(6-x, 15) dx=frac((6-m)^2, 30)=0.5} gives {m:(6-m)^2=15}, so {m:m=6-sqrt(15)=2.127}.</li><li>The mean: {m:int(0, 1) frac(x^2, 3) dx=frac(1, 9)} and {m:int(1, 6) frac(6x-x^2, 15) dx=frac(1, 15)[3x^2-frac(x^3, 3)]_1^6=frac(20, 9)}, so {m:E(X)=frac(21, 9)=frac(7, 3)=2.333}.</li><li>{m:1<2.127<2.333}: the mode is less than the median, which is less than the mean, so the skew is positive.</li></ol>
+    </div>
+    <figure class="figure-lg">{fig:continuous-mean-variance-skew}<figcaption>The skewed density, with its mode, median and mean marked. The long tail is on the right and the mean is furthest along it.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a long tail on the left</h3>
+      <p>{m:X} has density {m:f(x)=frac(x+1, 4)} for {m:x} from 0 to 2. Describe its skew.</p>
+      <ol class="steps"><li>The density rises all the way, so its highest point is at the right-hand end: the mode is 2.</li><li>The median solves {m:frac(m^2+2m, 8)=0.5}, so {m:m^2+2m-4=0} and {m:m=-1+sqrt(5)=1.236}.</li><li>The mean is {m:frac(7, 6)=1.167}.</li><li>{m:1.167<1.236<2}: the mean is below the median, which is below the mode, so the skew is negative.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A density has mean 6.4, median 5.9 and mode 5.1. Describe the skew.</p>
+      <ol class="steps"><li>Mean minus median: {m:6.4-5.9=} <span class="blank" data-answers="0.5">___</span>.</li><li>Median minus mode: {m:5.9-5.1=} <span class="blank" data-answers="0.8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Both differences are positive, so mean &gt; median &gt; mode. The skew is positive: the long tail is on the right.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mean, median, mode and skewness [Edexcel]</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">[Edexcel] A density has mean 3.1, median 3.4 and mode 3.9. What is its skew?</p>
+      <ul class="options">
+        <li data-correct>Negative: the mean is below the median, which is below the mode</li>
+        <li data-why="Positive skew has the mean as the largest of the three. Here the mean is the smallest.">Positive: the mean is the smallest of the three</li>
+        <li data-why="A symmetrical density has its mean equal to its median. These are all different.">None: the three averages are close</li>
+      </ul>
+      <ol class="ladder"><li>Put the three averages in order, smallest first.</li><li>Is the long tail on the left or on the right?</li></ol>
+      <div class="solution"><p>{m:3.1<3.4<3.9}, so mean &lt; median &lt; mode: the skew is negative.</p></div>
+    </div>
+    <div class="q" data-answers="5.33" data-mode="value">
+      <p class="qtext">[Edexcel] {m:X} has density {m:f(x)=frac(16-x, 128)} for {m:x} from 0 to 16. Find {m:E(X)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Multiply by {m:x} and integrate from 0 to 16.</li><li>Expand {m:x(16-x)} before you integrate.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the middle of the interval. The density is higher on the left, so the mean is below it.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(1, 128)[8x^2-frac(x^3, 3)]_0^16=frac(1, 128)*frac(2048, 3)=frac(16, 3)=5.3333}, which is 5.33 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="4.69" data-mode="value">
+      <p class="qtext">[Edexcel] For the density in the last question, find the median, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:F(x)} by integrating the density from 0 to {m:x}, and set {m:F(m)=0.5}.</li><li>Solve the quadratic equation and keep the root inside the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="27.3;27.31;27.314">That root is outside the interval from 0 to 16. Use the other root.</li>
+      </ul>
+      <div class="solution"><p>{m:F(x)=frac(x(32-x), 256)}, and {m:F(m)=0.5} gives {m:m^2-32m+128=0}, so {m:m=16+-sqrt(128)}, which is 4.6863 or 27.3137. Only 4.6863 is in the interval, so the median is 4.69 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">[Edexcel] For the density in the last two questions the mode is 0. Use your mean and median: what is its skew?</p>
+      <ul class="options">
+        <li data-correct>Positive: the mode is below the median, which is below the mean</li>
+        <li data-why="The skew is named for the side of the long tail, which is the right here, so it is positive. The density being highest on the left does not make it negative.">Negative: the density is highest on the left</li>
+        <li data-why="A symmetrical density has its mean equal to its median. These are different.">None: the mean and median are close in value</li>
+      </ul>
+      <ol class="ladder"><li>Put the three averages in order, smallest first.</li><li>Which side is the long tail on?</li></ol>
+      <div class="solution"><p>{m:0<4.69<5.33}, so mode &lt; median &lt; mean: the skew is positive, with the long tail on the right.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a given mean to the parameter in f</h2>
+    <p>So far you have started with a density and found its mean. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From a density with its constants known, to the mean.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a known mean to an unknown constant or limit in the density.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> work out {m:E(X)} with the unknown left as a letter, then set it equal to the given mean and solve. If there are two unknowns, use two facts: the total area is 1, and the mean has the given value.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two unknowns in a linear density</h3>
+      <p>{m:X} has density {m:f(x)=u+vx} for {m:x} from 0 to 2, and {m:E(X)=1.2}. Find {m:u} and {m:v}.</p>
+      <ol class="steps"><li>The total area is 1: {m:int(0, 2) (u+vx) dx=2u+2v=1}.</li><li>The mean: {m:int(0, 2) (ux+vx^2) dx=2u+frac(8v, 3)=1.2}.</li><li>Take the first from the second: {m:frac(2v, 3)=0.2}, so {m:v=0.3}. Then {m:2u=1-0.6}, so {m:u=0.2}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown limit</h3>
+      <p>{m:X} has density {m:f(x)=frac(3x^2, k^3)} for {m:x} from 0 to {m:k}, and {m:E(X)=6}. Find {m:k}.</p>
+      <ol class="steps"><li>{m:E(X)=int(0, k) frac(3x^3, k^3) dx=[frac(3x^4, 4k^3)]_0^k=frac(3k, 4)}.</li><li>{m:frac(3k, 4)=6} gives {m:k=frac(24, 3)=8}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has density {m:f(x)=frac(2x, k^2)} for {m:x} from 0 to {m:k}, and {m:E(X)=4}. Find {m:k}.</p>
+      <ol class="steps"><li>{m:E(X)=int(0, k) frac(2x^2, k^2) dx=frac(2k, 3)}, so {m:2k=3*4=} <span class="blank" data-answers="12">___</span>.</li><li>So {m:k=} <span class="blank" data-answers="6">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(2k, 3)=4} gives {m:2k=12}, so {m:k=6}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="4.5;9/2" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(4x^3, k^4)} for {m:x} from 0 to {m:k}, and {m:E(X)=3.6}. Find {m:k}. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:E(X)} in terms of {m:k}.</li><li>Set it equal to 3.6 and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.88;72/25">That multiplies 3.6 by {m:frac(4, 5)}. {m:frac(4k, 5)=3.6} needs a division by {m:frac(4, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=int(0, k) frac(4x^4, k^4) dx=frac(4k, 5)}, so {m:frac(4k, 5)=3.6} gives {m:k=frac(3.6*5, 4)=4.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.09375;3/32" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=u+vx} for {m:x} from 0 to 4, and {m:E(X)=2.5}. Find {m:v}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Write the equation for the total area being 1.</li><li>Write the equation for the mean, then take one equation from the other to remove {m:a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0625;1/16">That is {m:u}, not {m:v}. Read the question for which letter it asks for.</li>
+      </ul>
+      <div class="solution"><p>The area: {m:4u+8v=1}. The mean: {m:8u+frac(64v, 3)=2.5}. Doubling the first equation gives {m:8u+16v=2}, so taking it from the second gives {m:frac(16v, 3)=0.5} and {m:v=frac(3, 32)=0.09375}. Then {m:u=frac(1, 16)}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(5x^4, k^5)} for {m:x} from 0 to {m:k}, and {m:E(X)=7.5}. Find {m:k}. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:E(X)} in terms of {m:k}.</li><li>Set it equal to 7.5 and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.25;25/4">That multiplies 7.5 by {m:frac(5, 6)}. {m:frac(5k, 6)=7.5} needs a division by {m:frac(5, 6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=int(0, k) frac(5x^5, k^5) dx=frac(5k, 6)}, so {m:frac(5k, 6)=7.5} gives {m:k=frac(7.5*6, 5)=9}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> {m:f(x)=frac(x, 8)} for {m:x} from 0 to 4, so {m:E(X)=int(0, 4) frac(x, 8) dx=1}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>It integrates {m:f(x)}, which is always 1: {m:E(X)=int(0, 4) x f(x) dx}</li>
+        <li data-why="The limits 0 and 4 are right, since they are the ends of the interval where the density is not 0.">The limits should not be 0 and 4</li>
+        <li data-why="The integral of f(x) is 1 for every density, so Ali would get 1 whatever the density. The x is missing.">Nothing: the mean of a density on 0 to 4 is 1</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:int(0, 4) f(x) dx} for any density?</li><li>What should be inside the integral for the mean?</li></ol>
+      <div class="solution"><p>{m:E(X)=int(0, 4) x*frac(x, 8) dx=frac(64, 24)=frac(8, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Bea says:</b> {m:f(x)=frac(x, 8)} for {m:x} from 0 to 4, so {m:Var(X)=int(0, 4) x^2*frac(x, 8) dx=8}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She has found {m:E(X^2)}: the variance takes away the square of the mean</li>
+        <li data-why="The integral of x squared times f(x) is the right first step. It is E(X squared), not yet the variance.">The integral should have {m:x^3} in it</li>
+        <li data-why="The integral is worked out correctly, but it is E(X squared), which is not the variance.">The answer should be 4, half of her value</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:int(0, 4) x^2 f(x) dx} give?</li><li>What is taken away to get from that to the variance?</li></ol>
+      <div class="solution"><p>{m:E(X^2)=8}, and {m:E(X)=frac(8, 3)}, so {m:Var(X)=8-frac(64, 9)=frac(8, 9)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> {m:E(X^2)=int(0, 4) x^2 (f(x))^2 dx}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The density is squared as well as {m:x}: it should be {m:int(0, 4) x^2 f(x) dx}</li>
+        <li data-why="The limits are the ends of the interval where the density is not 0, so they are right.">The limits should be 1 and 4</li>
+        <li data-why="The integrand for E(X squared) has x squared times f(x). The only slip is the extra square on f.">Nothing: both x and f(x) are squared for E(X squared)</li>
+      </ul>
+      <ol class="ladder"><li>Which part of {m:x^2 f(x)} is squared in {m:E(X^2)}?</li><li>Is the density itself ever squared?</li></ol>
+      <div class="solution"><p>The function {m:g(x)=x^2} multiplies {m:f(x)}. The density stays as it is.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> {m:f(x)=0.2} for {m:x} from 0 to 2, and {m:f(x)=0.15} for {m:x} from 2 to 6. So {m:E(X)=int(0, 2) 0.2x dx+int(0, 6) 0.15x dx}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The second piece applies from 2 to 6, not 0 to 6</li>
+        <li data-why="The first piece is right: it applies from 0 to 2, and the integral has x times 0.2 inside it.">The first piece should run from 0 to 6</li>
+        <li data-why="The pieces are added to get E(X). Only the limit of the second integral is wrong.">The two pieces should be multiplied</li>
+      </ul>
+      <ol class="ladder"><li>On what interval does the second piece apply?</li><li>Are the limits of the second integral the same?</li></ol>
+      <div class="solution"><p>The second integral should be {m:int(2, 6) 0.15x dx=0.075(36-4)=2.4}, so {m:E(X)=0.4+2.4=2.8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> a density has mean 2, so the mean of one over {m:X} must be one half. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:E(frac(1, X))} is not {m:frac(1, E(X))}: it must be integrated, as {m:int(p, q) frac(1, x) f(x) dx}</li>
+        <li data-why="The mean of 1/X is not found from the mean of X in any case: it needs the density.">{m:E(X)} should be 3</li>
+        <li data-why="It is not generally true. For a density such as x/4 from 1 to 3, E(1/X) is 0.5 but 1/E(X) is about 0.46.">Nothing: the mean of a function is the function of the mean</li>
+      </ul>
+      <ol class="ladder"><li>Is the mean of a function the function of the mean?</li><li>What does the integral for {m:E(g(X))} contain?</li></ol>
+      <div class="solution"><p>{m:E(g(X))=int(p, q) g(x) f(x) dx}, with {m:g(x)=frac(1, x)}. It needs the density, not only {m:E(X)}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="2.07" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(x+3, 10)} for {m:x} from 1 to 3. Find {m:E(X)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Expand {m:x(x+3)} and integrate from 1 to 3.</li><li>Take away the value of the antiderivative at 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the middle of the interval. The density is higher on the right, so the mean is above it.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(1, 10)[frac(x^3, 3)+frac(3x^2, 2)]_1^3=frac(1, 10)(22.5-frac(11, 6))=frac(31, 15)=2.0667}, which is 2.07 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.179" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(5x^4, 243)} for {m:x} from 0 to 3. Find {m:Var(X)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:E(X)} and {m:E(X^2)}.</li><li>Take away the square of the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.43;6.429;45/7">That is {m:E(X^2)}. Take away the square of the mean to get the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=int(0, 3) frac(5x^5, 243) dx=2.5} and {m:E(X^2)=int(0, 3) frac(5x^6, 243) dx=frac(45, 7)}. So {m:Var(X)=frac(45, 7)-2.5^2=frac(5, 28)=0.17857}, which is 0.179 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="58.6;293/5" data-mode="value">
+      <p class="qtext">A charge is {m:12X-5}, where {m:X} has mean 5.3. Find the mean charge. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the mean of {m:X} by 12.</li><li>Then take away 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="63.6;318/5">That leaves out the {m:-5}. The constant changes the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:E(12X-5)=12*5.3-5=63.6-5=58.6}.</p></div>
+    </div>
+    <div class="q" data-answers="0.25;1/4" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(x^2, 72)} for {m:x} from 0 to 6. Find {m:E(frac(1, X))}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the density by {m:frac(1, x)} and simplify.</li><li>Integrate from 0 to 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.222;0.22;0.2222;2/9">That is {m:frac(1, E(X))}, with {m:E(X)=4.5}. The mean of {m:frac(1, X)} is an integral.</li>
+      </ul>
+      <div class="solution"><p>{m:E(frac(1, X))=int(0, 6) frac(x, 72) dx=[frac(x^2, 144)]_0^6=frac(36, 144)=0.25}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>The thickness, {m:X} mm, of a coating has density {m:f(x)=k(x+1)} for {m:x} from 0 to 3, and 0 otherwise.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that {m:k=frac(2, 15)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What must the total area under a density be?</li><li>Integrate {m:k(x+1)} from 0 to 3.</li></ol>
+      <div class="solution">
+        <p>{m:int(0, 3) k(x+1) dx=k[frac(x^2, 2)+x]_0^3=k(4.5+3)=7.5k}. This is 1, so {m:k=frac(1, 7.5)=frac(2, 15)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for integrating the density from 0 to 3 and setting it equal to 1</li><li><b>A1</b> for {m:7.5k=1} leading to {m:k=frac(2, 15)}, shown with no errors</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.8;9/5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:E(X)}, as an exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply the density by {m:x}, with {m:k=frac(2, 15)}.</li><li>Integrate from 0 to 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the middle of the interval. The mean is an integral of {m:x f(x)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X)=frac(2, 15)int(0, 3) (x^2+x) dx=frac(2, 15)[frac(x^3, 3)+frac(x^2, 2)]_0^3=frac(2, 15)*13.5=1.8}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int(0, 3) x f(x) dx} with {m:f(x)=frac(2, 15)(x+1)}</li><li><b>M1</b> for the antiderivative {m:frac(x^3, 3)+frac(x^2, 2)}</li><li><b>A1</b> for 1.8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.66;33/50" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(c)</b> [4 marks] Find {m:Var(X)}, as an exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:E(X^2)} by integrating {m:x^2 f(x)}.</li><li>Take away the square of the mean from part (b).</li></ol>
+      <ul class="wrong">
+        <li data-if="3.9;39/10">That is {m:E(X^2)}. Take away the square of the mean to get the variance.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X^2)=frac(2, 15)int(0, 3) (x^3+x^2) dx=frac(2, 15)[frac(x^4, 4)+frac(x^3, 3)]_0^3=frac(2, 15)*29.25=3.9}, so {m:Var(X)=3.9-1.8^2=0.66}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int(0, 3) x^2 f(x) dx}</li><li><b>A1</b> for {m:E(X^2)=3.9}</li><li><b>M1</b> for {m:E(X^2)-(E(X))^2}</li><li><b>A1</b> for 0.66</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>The time, {m:X} minutes, that a customer waits has density {m:f(x)=0.2} for {m:x} from 0 to 2, {m:f(x)=0.12} for {m:x} from 2 to 7, and 0 otherwise.</p>
+    <div class="q" data-answers="3.1;31/10" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the mean waiting time, in minutes. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean from each piece, using that piece&rsquo;s own limits.</li><li>Add the two results.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.5;7/2">That is the middle of the interval. The mean needs the density.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int(0, 2) 0.2x dx=0.1*4=0.4} and {m:int(2, 7) 0.12x dx=0.06(49-4)=2.7}, so {m:E(X)=0.4+2.7=3.1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int x f(x) dx} over each piece, with its own limits</li><li><b>M1</b> for adding the two integrals</li><li><b>A1</b> for 3.1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.468;117/250" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that a customer waits longer than the mean. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The mean is more than 2, so only the second piece applies.</li><li>The area above 3.1 is a rectangle.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.532;133/250">That is the probability of waiting less than the mean. The question asks for longer.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X>3.1)=0.12*(7-3.1)=0.468}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.12*(7-3.1)}, or {m:int(3.1, 7) 0.12 dx}</li><li><b>A1</b> for 0.468</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.32" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the variance of {m:X}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:E(X^2)} from each piece, then add.</li><li>Take away the square of the mean from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="13.9;13.93;13.933">That is {m:E(X^2)}. Take away the square of the mean to get the variance.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int(0, 2) 0.2x^2 dx=frac(1.6, 3)} and {m:int(2, 7) 0.12x^2 dx=0.04(343-8)=13.4}, so {m:E(X^2)=13.9333}. Then {m:Var(X)=13.9333-3.1^2=4.3233}, which is 4.32 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int x^2 f(x) dx} over each piece</li><li><b>M1</b> for adding to get {m:E(X^2)=13.93}</li><li><b>A1</b> for 4.32</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (6 marks) [Edexcel]</h3>
+    <p>A random variable {m:X} has density {m:f(x)=frac(3x^2, 512)} for {m:x} from 0 to 8, and 0 otherwise.</p>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] [Edexcel] Find {m:E(X)}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply the density by {m:x}.</li><li>Integrate from 0 to 8.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the middle of the interval. The density is higher on the right, so the mean is above it.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X)=int(0, 8) frac(3x^3, 512) dx=[frac(3x^4, 2048)]_0^8=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int(0, 8) x f(x) dx}</li><li><b>A1</b> for 6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6.35" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] [Edexcel] Find the median of {m:X}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:F(x)} and set {m:F(m)=0.5}.</li><li>Solve for {m:m^3}, then take the cube root.</li></ol>
+      <ul class="wrong">
+        <li data-if="256">That is {m:m^3}. Take the cube root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F(x)=frac(x^3, 512)}, so {m:frac(m^3, 512)=0.5} gives {m:m^3=256} and {m:m=6.3496}, which is 6.35 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(m^3, 512)=0.5}</li><li><b>A1</b> for 6.35</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] [Edexcel] The mode is 8. Describe the skew of {m:X}, giving a reason. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put the mean, median and mode in order.</li><li>Which side is the long tail on?</li></ol>
+      <div class="solution">
+        <p>The mean 6 is less than the median 6.35, which is less than the mode 8, so the skew is negative.</p>
+        <ul class="markscheme"><li><b>B1</b> for the order mean &lt; median &lt; mode</li><li><b>B1</b> for negative skew, with the reason</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the mean is an integral of x f(x).</b> The probability that {m:X} is in a thin strip at {m:x} is the strip&rsquo;s area, {m:f(x)} times its width. Multiply each strip&rsquo;s value by its probability and add them all up, as for a discrete mean, and the sum of thin strips is the integral.</li>
+      <li><b>Why the integral of f(x) on its own is 1.</b> It is the total area under the density, which is the total probability.</li>
+      <li><b>Why the variance is E(X&sup2;) minus the square of the mean.</b> The variance is the mean of {m:(X-mu)^2}. Expanding gives {m:E(X^2)-2mu E(X)+mu^2=E(X^2)-mu^2}, since {m:E(X)=mu}.</li>
+      <li><b>Why coding works as it does.</b> {m:int() (a x+b) f(x) dx=a*int() x f(x) dx+b*int() f(x) dx=a mu+b}. Every value moves by {m:b}, so the spread is unchanged, and multiplying by {m:a} stretches every distance by {m:abs(a)}, which multiplies squared distances by {m:a^2}.</li>
+      <li><b>Why a symmetrical density has its mean at its centre.</b> For every strip at a distance to the left of the centre there is a strip of equal weight the same distance to the right, so they balance there.</li>
+      <li><b>Why a long tail pulls the mean along it.</b> A few values far out have a large effect on the balance point, but they hold little area, so they move the median much less.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Integrating {m:f(x)} instead of {m:x f(x)}, which always gives 1.</li>
+      <li>Leaving the answer as {m:E(X^2)} and forgetting to take away the square of the mean.</li>
+      <li>Squaring the density as well as {m:x}, instead of putting {m:x^2} in front of {m:f(x)}.</li>
+      <li>Using the wrong limits on a piece, such as 0 to 6 for a piece that applies from 2 to 6.</li>
+      <li>Taking {m:E(frac(1, X))} to be {m:frac(1, E(X))}, or {m:E(X^2)} to be the square of the mean.</li>
+      <li>Multiplying the variance by {m:a} instead of {m:a^2} for {m:aX+b}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Probability courses often treat the mean and variance as the first two moments of a distribution, and build later results on them. Physics can use the same integral for an expected value of a measurement, and actuarial science and finance commonly treat an expected loss as a mean and its variance as a measure of risk. Engineers often use a mean time to failure to plan maintenance.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="continuous-mean-variance">
+      <li><label><input type="checkbox"> find {m:E(X)} for a continuous variable by integrating {m:x f(x)}</label></li>
+      <li><label><input type="checkbox"> find {m:Var(X)} as {m:E(X^2)} minus the square of the mean, and a standard deviation</label></li>
+      <li><label><input type="checkbox"> find the mean of a function of {m:X}, such as {m:E(frac(1, X))}, by integrating {m:g(x) f(x)}</label></li>
+      <li><label><input type="checkbox"> find the mean and variance of {m:aX+b}</label></li>
+      <li><label><input type="checkbox"> use symmetry for a mean, and add the integrals for a density in pieces</label></li>
+      <li><label><input type="checkbox"> compare the mean, median and mode to describe skewness (Edexcel)</label></li>
+      <li><label><input type="checkbox"> work back from a given mean to a constant or a limit in the density</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

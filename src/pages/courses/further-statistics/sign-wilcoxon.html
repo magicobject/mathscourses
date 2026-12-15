@@ -1,0 +1,866 @@
+<main class="book strand-fs-testing" data-calc="scientific" data-book-page="topic" data-topic="sign-wilcoxon">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis tests &middot; Part 3</span>
+      <h1>The sign test and the Wilcoxon signed-rank test</h1>
+      <p class="lead">A t-test on a small sample needs a normal population. Many real data sets are skewed, or too few to judge. This page tests a median instead: the sign test counts the values above and below it, and the Wilcoxon signed-rank test also ranks how far away they are. It then uses both on paired data, helps you choose a test, and gives a normal approximation for large samples.</p>
+      <p class="where-use"><b>Where you will use this:</b> the Wilcoxon rank-sum test [OCR A], for two separate samples, uses the same ranking ideas.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The sign test and the Wilcoxon signed-rank test</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> For example, if the median in {m:H_0} is 20 and three values are 23, 18 and 26, their differences from 20 are 3, {m:-2} and 6: two plus signs and one minus sign. Ranked by size, ignoring the signs, 2 gets rank 1, 3 rank 2 and 6 rank 3. The positive differences have ranks 2 and 3, which add up to 5, and the negative one has rank 1. In general, {m:n} is the number of values (or pairs) left after any zero differences are taken out, and {m:d} is one difference, and {m:k} is one rank, from 1 to {m:n}. {m:p} is the probability of a plus sign, which is 0.5 if {m:H_0} is true. {m:X} is the number of plus signs. W<sub>+</sub> is the sum of the ranks of the positive differences, W<sub>&minus;</sub> is the sum of the ranks of the negative ones, and {m:T} is the smaller of W<sub>+</sub> and W<sub>&minus;</sub>. In lesson 6, {m:Z} is the standard normal variable and {m:z} one of its values. {m:H_0} and {m:H_1} are the null and alternative hypotheses, always about a population median.</p>
+    <p><b>Zeros and ties.</b> This page has one rule for a value equal to the median in {m:H_0} (a zero difference): leave it out, and reduce {m:n} by one. No data set on this page has two differences of the same size, so no two ranks are tied. OCR A does not set tied ranks.</p>
+    <p><b>Who needs this page.</b> This page is for OCR A and OCR MEI (the major). OCR MEI has the one-sample Wilcoxon signed-rank test only, so its students can skip lessons 2, 4 and 6. AQA and Edexcel do not list these tests, so their students can skip the page.</p>
+    <p><b>Reading the table.</b> The table of critical values of the Wilcoxon signed-rank statistic is in a box you can open in lesson 3. Each column is headed with a one-tail level and the two-tail level that uses the same column.</p>
+    {/page-facts}
+    <p>This page also uses ranks from <a href="spearman-rank.html">Spearman&rsquo;s rank correlation coefficient</a> and the normal distribution from the A-level Statistics page <a href="../a-level-statistics/normal.html">The normal distribution</a>. Two pages are optional, for comparison only: <a href="paired-pooled-t.html">Paired and two-sample t-tests</a> (paired data and their differences) and <a href="t-tests.html">The t-distribution: small samples</a> (the t-test). You can do this page without them.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.0193" data-mode="value">
+      <p class="qtext">{m:X sim B(12, 0.5)}. Find {m:P(X<=2)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;At most 2&rdquo; means 0, 1 or 2.</li><li>Use the binomial cumulative function of your calculator with {m:n=12} and {m:p=0.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0161">That is {m:P(X=2)} only. &ldquo;At most 2&rdquo; also takes in 0 and 1.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=2)=frac(1+12+66, 4096)=frac(79, 4096)=0.019287}, which is 0.0193.</p></div>
+    </div>
+    <div class="q" data-answers="13.5" data-mode="value">
+      <p class="qtext">Find the median of 12, 7, 19, 15, 10, 22, 9 and 16. Type the number only.</p>
+      <ol class="ladder"><li>Put the eight values in order first.</li><li>With an even number of values, the median is halfway between the two middle ones.</li></ol>
+      <ul class="wrong">
+        <li data-if="12.5">That takes the two middle values of the list as it is written. Put the values in order first.</li>
+      </ul>
+      <div class="solution"><p>In order: 7, 9, 10, 12, 15, 16, 19, 22. The two middle values are 12 and 15, so the median is {m:frac(12+15, 2)=13.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The incomes of the people in a town are strongly skewed: a few are very large. Which describes a typical income better?</p>
+      <ul class="options">
+        <li data-correct>The median, because a few very large incomes do not pull it up</li>
+        <li data-why="A few very large values pull the mean up, so it is above most incomes.">The mean, because it uses every income</li>
+        <li data-why="The two differ a lot for skewed data, so the choice matters.">Either: they are always close</li>
+      </ul>
+      <ol class="ladder"><li>What do a few very large values do to the mean?</li><li>Does the median change if the largest value gets larger?</li></ol>
+      <div class="solution"><p>The median is the middle value, so making the largest values larger does not move it. The mean is pulled up by them.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.3125" data-mode="value">
+      <p class="qtext">{m:X sim B(6, 0.5)}. Find {m:P(X=3)}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:nCr(6, 3)} times 0.5 to the power 6.</li><li>Or use the binomial probability function of your calculator.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">3 is half of 6, but the chance of exactly 3 is much less than one half.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(6, 3)=20} and {m:0.5^6=frac(1, 64)}, so {m:P(X=3)=frac(20, 64)=0.3125}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Tests that do not assume a normal population</h2>
+    <p><b>An example first.</b> Nine people record how long their journey to work takes, in minutes: 12, 45, 18, 22, 95, 15, 30, 20 and 26. One long journey of 95 minutes pulls the mean up to about 31.4 minutes, while the median is 22. A t-test of the mean of a sample this small needs the population to be normal, and these times look skewed. A test of the median that does not need a normal population fits them better.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a {term:non-parametric-test|non-parametric test} does not assume that the population has a particular distribution, such as a normal one. The tests on this page test a population median.</p>
+      <ul class="tick">
+        <li>{m:H_0}: the population median is a stated value. {m:H_1}: it is less, or more (one tail), or it is different (two tails), from the words of the question.</li>
+        <li>Each value is compared with the median in {m:H_0}: a value above it gets a plus sign, and a value below it a minus sign.</li>
+        <li>If {m:H_0} is true, half the population is above the median, so each value in a random sample is above it with probability 0.5. That is what the tests use.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: hypotheses and signs</h3>
+      <p>A garden centre says that the median height of its seedlings is 15 cm. A buyer thinks they are shorter. She measures eight seedlings: 13.2, 16.1, 12.4, 14.8, 11.9, 15.6, 13.7 and 12.2 cm. Write the hypotheses and find the signs.</p>
+      <ol class="steps"><li>{m:H_0}: the population median height is 15 cm. {m:H_1}: the population median height is less than 15 cm. The buyer expects a direction, so the test is one-tailed.</li><li>Compare each height with 15: the signs are &minus;, +, &minus;, &minus;, &minus;, +, &minus;, &minus;.</li><li>There are 2 plus signs and 6 minus signs. Lesson 2 asks whether so few plus signs could happen by chance.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The median in {m:H_0} is 30. The values are 24, 31, 35, 28, 40, 33, 29, 37 and 36.</p>
+      <ol class="steps"><li>The values above 30 are 31, 35, 40, 33, 37 and 36, so there are <span class="blank" data-answers="6">___</span> plus signs.</li><li>The number of minus signs is <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Six values are above 30. The other three, 24, 28 and 29, are below it, so there are 3 minus signs.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tests that do not assume a normal population</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does a non-parametric test not assume?</p>
+      <ul class="options">
+        <li data-correct>That the population has a particular distribution, such as a normal one</li>
+        <li data-why="A non-parametric test still needs a random sample, or the probabilities it uses are wrong.">That the sample is random</li>
+        <li data-why="It can test a median, as the tests on this page do.">That the population has a median</li>
+      </ul>
+      <ol class="ladder"><li>What does &ldquo;parametric&rdquo; refer to: a named distribution with parameters, such as a mean and a variance?</li><li>Which of these is still needed for any test?</li></ol>
+      <div class="solution"><p>A non-parametric test makes no assumption about the shape of the population. It still needs a random sample.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A garage says that the median time for a car service is 50 minutes. A customer thinks it is less. Which hypotheses fit?</p>
+      <ul class="options">
+        <li data-correct>{m:H_0}: the population median is 50 minutes; {m:H_1}: the population median is less than 50 minutes</li>
+        <li data-why="The customer thinks the time is less, so H1 has a direction: less than 50.">{m:H_0}: the population median is 50 minutes; {m:H_1}: the population median is not 50 minutes</li>
+        <li data-why="The hypotheses are about the population median, not the sample's.">{m:H_0}: the sample median is 50 minutes; {m:H_1}: the sample median is less than 50 minutes</li>
+      </ul>
+      <ol class="ladder"><li>Does the customer expect a direction?</li><li>Are hypotheses about the sample or the population?</li></ol>
+      <div class="solution"><p>Hypotheses are about the population median. The customer expects less, so {m:H_1} is one-tailed: the median is less than 50 minutes.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The median in {m:H_0} is 15. The values are 14.2, 17.5, 15.8, 13.1, 16.4, 18.9 and 12.7. How many plus signs are there? Type the number only.</p>
+      <ol class="ladder"><li>A plus sign goes with a value above 15.</li><li>Count the values above 15.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That counts the values below 15, the minus signs.</li>
+      </ul>
+      <div class="solution"><p>17.5, 15.8, 16.4 and 18.9 are above 15, so there are 4 plus signs. The other three values give minus signs.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The median of a population is 8. One value is chosen at random. What is the probability that it is above 8?</p>
+      <ul class="options">
+        <li data-correct>0.5</li>
+        <li data-why="The median splits the population in half, whatever its shape, so the probability does not depend on the spread.">It depends on the standard deviation</li>
+        <li data-why="A median is not a mean: the median splits the population into two equal halves.">It cannot be found without knowing the distribution</li>
+      </ul>
+      <ol class="ladder"><li>What fraction of a population lies above its median?</li><li>Does that depend on the shape?</li></ol>
+      <div class="solution"><p>Half of the population lies above its median, so the probability is 0.5 for any shape.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The sign test [OCR A]</h2>
+    <p>This lesson is for OCR A. OCR MEI does not list the sign test, so its students can skip it.</p>
+    <p><b>An example first.</b> The buyer in lesson 1 found 2 plus signs from 8 seedlings. If {m:H_0} is true, each seedling is above 15 cm with probability 0.5, independently, so the number of plus signs has the distribution {m:B(8, 0.5)}. The question is how likely 2 or fewer plus signs are.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:sign-test|sign test}. If {m:H_0} is true, the number of plus signs is {m:X sim B(n, 0.5)}.</p>
+      <ul class="tick">
+        <li>Leave out any value equal to the median in {m:H_0}, and use the {m:n} that is left (the page&rsquo;s rule for zeros, above).</li>
+        <li>For {m:H_1}: median less than the stated value, few plus signs are evidence, so find the probability of at most as many plus signs as you saw. For {m:H_1}: median more, find the probability of at least as many. This is the p-value. Reject {m:H_0} if it is less than the level.</li>
+        <li>For two tails, find the tail on the side the data fall, and compare it with half the level.</li>
+        <li>Or find a critical region: the values of {m:X} whose tail probability is at most the level, as in the A-level binomial test.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the seedlings</h3>
+      <p>Test, at the 5% level, whether the median height of the seedlings is less than 15 cm. There are 2 plus signs from 8 seedlings.</p>
+      <ol class="steps"><li>{m:H_0}: the population median height is 15 cm. {m:H_1}: the population median height is less than 15 cm.</li><li>If {m:H_0} is true, {m:X sim B(8, 0.5)}, and few plus signs support {m:H_1}.</li><li>{m:P(X<=2)=frac(1+8+28, 256)=frac(37, 256)=0.144531}, which is 0.1445.</li><li>0.1445 is more than 0.05, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the median height of the seedlings is less than 15 cm.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed critical region</h3>
+      <p>A sign test uses 15 values, with {m:H_1}: the median is not the stated value. Find the critical region at the 5% level, and its actual significance level.</p>
+      <ol class="steps"><li>Two tails at 5%: each tail may have probability at most 0.025.</li><li>With {m:X sim B(15, 0.5)}, {m:P(X<=3)=0.0176} and {m:P(X<=4)=0.0592}. So the lower tail is {m:X<=3}.</li><li>{m:B(15, 0.5)} is symmetric, so the upper tail is {m:X>=12}, also with probability 0.0176.</li><li>The critical region is {m:X<=3} or {m:X>=12}. Its actual significance level is {m:2*0.017578=0.035156}, which is 0.0352.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sign test of {m:H_1}: the median is less than the stated value, at the 5% level, uses 11 values. There are 2 plus signs.</p>
+      <ol class="steps"><li>{m:X sim B(11, 0.5)}, and {m:P(X<=2)=} <span class="blank" data-answers="0.0327">___</span> to 4 decimal places.</li><li>This p-value <span class="blank" data-answers="is">___</span> less than 0.05 (type is or is not).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(X<=2)=frac(1+11+55, 2048)=frac(67, 2048)=0.032715}, which is 0.0327. That is less than 0.05, so reject {m:H_0}: there is evidence at the 5% level to suggest that the median is less than the stated value.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the sign test [OCR A]</h2>
+    <div class="q" data-answers="0.0107" data-mode="value">
+      <p class="qtext">A sign test of {m:H_1}: the median is more than the stated value uses 10 values, and 9 of them are above it. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:X sim B(10, 0.5)}. Which tail supports {m:H_1}?</li><li>Find {m:P(X>=9)}: the chance of 9 or 10 plus signs.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0098">That is {m:P(X=9)} only. The tail also takes in 10 plus signs.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=9)=frac(10+1, 1024)=frac(11, 1024)=0.010742}, which is 0.0107.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sign test of {m:H_1}: the median is not the stated value, at the 5% level, uses 9 values. Only 1 is above the stated value. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}: {m:P(X<=1)=0.0195}, which is less than 0.025</li>
+        <li data-why="For two tails, compare the tail with half the level, 0.025; 0.0195 is below it.">Do not reject {m:H_0}: two tails need the probability below 0.0125</li>
+        <li data-why="The p-value is the tail, P(X at most 1), not P(X = 1).">Do not reject {m:H_0}: {m:P(X=1)} is more than 0.025</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:P(X<=1)} for {m:X sim B(9, 0.5)}.</li><li>Two tails at 5%: compare with half the level.</li></ol>
+      <div class="solution"><p>{m:P(X<=1)=frac(1+9, 512)=0.019531}, which is 0.0195. That is less than 0.025, so reject {m:H_0}: there is evidence at the 5% level to suggest that the median is not the stated value.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">Twelve values are compared with a median of 40 in {m:H_0}. One value is exactly 40, eight are above it and three are below it. What is {m:n} for the sign test? Type the number only.</p>
+      <ol class="ladder"><li>Which value has no sign?</li><li>What does the page&rsquo;s rule for zeros say to do with it?</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That keeps the value equal to 40. It has no sign, so leave it out.</li>
+      </ul>
+      <div class="solution"><p>The value equal to 40 is left out, so {m:n} is the eight above plus the three below: 11.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sign test of {m:H_1}: the median is less than the stated value, at the 5% level, uses 16 values. Which is the critical region for the number of plus signs, {m:X}?</p>
+      <ul class="options">
+        <li data-correct>{m:X<=4}</li>
+        <li data-why="P(X at most 5) is about 0.105, more than 0.05, so 5 is not in the region.">{m:X<=5}</li>
+        <li data-why="P(X at most 4) is about 0.038, which is below 0.05, so 4 belongs in the region too.">{m:X<=3}</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:P(X<=4)} and {m:P(X<=5)} for {m:X sim B(16, 0.5)}.</li><li>The region is the largest lower tail with probability at most 0.05.</li></ol>
+      <div class="solution"><p>{m:P(X<=4)=0.0384} and {m:P(X<=5)=0.1051}. The first is at most 0.05 and the second is not, so the critical region is {m:X<=4}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0112" data-mode="value">
+      <p class="qtext">A sign test of {m:H_1}: the median is not the stated value uses 13 values, and 11 of them are above it. Find {m:P(X>=11)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:X sim B(13, 0.5)}. The tail is 11, 12 or 13 plus signs.</li><li>Use 1 minus {m:P(X<=10)}, or add the three probabilities.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0095">That is {m:P(X=11)} only. The tail also takes in 12 and 13.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=11)=frac(78+13+1, 8192)=frac(92, 8192)=0.011230}, which is 0.0112. For two tails it is compared with 0.025.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Ranking the differences: the Wilcoxon signed-rank test</h2>
+    <p><b>An example first.</b> A maker says that the median life of its batteries is 50 hours. Eight batteries last 57.3, 46.1, 61.2, 53.4, 44.8, 58.6, 51.9 and 64.0 hours. Six are above 50 and two below, but the two below are only a little below, while some above are far above. The sign test ignores how far each value is from 50. Ranking the distances keeps some of that information.</p>
+    <figure class="figure-lg">{fig:sign-wilcoxon-batteries}<figcaption>Each battery&rsquo;s life on a number line. The number above each one is the rank of its distance from 50 hours.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:wilcoxon-signed-rank-test|Wilcoxon signed-rank test}.</p>
+      <ul class="tick">
+        <li>Find each difference {m:d} = value minus the median in {m:H_0}. {term:rank|Rank} the differences by size, ignoring their signs: the smallest size gets rank 1.</li>
+        <li>W<sub>+</sub> is the sum of the ranks of the positive differences and W<sub>&minus;</sub> the sum for the negative ones. Together they hold every rank from 1 to {m:n} once, so they add up to {m:frac(n(n+1), 2)}: a check on your working.</li>
+        <li>{m:T} is the smaller of W<sub>+</sub> and W<sub>&minus;</sub>. If {m:H_0} is true, each rank is equally likely to be plus or minus, so a very small {m:T} is unlikely. Reject {m:H_0} when {m:T} is at most the critical value in the table.</li>
+        <li>One tail: check that the data lean the way {m:H_1} says. For {m:H_1}: median more than the stated value, the negative differences should be few and small, so {m:T} is W<sub>&minus;</sub>. For less, {m:T} is W<sub>+</sub>. If the data lean the other way, do not reject {m:H_0}. Two tails: use the column for the two-tail level.</li>
+        <li>The test assumes a random sample from a population that is symmetric about its median. It does not assume a normal population.</li>
+      </ul>
+    </div>
+    <details class="table-box"><summary>The table of critical values of the Wilcoxon signed-rank statistic</summary>
+    {table-wilcoxon-signed-rank}
+    </details>
+    <div class="worked">
+      <h3>Worked example: the batteries</h3>
+      <p>Test, at the 5% level, whether the median life of the batteries is more than 50 hours.</p>
+      <ol class="steps"><li>{m:H_0}: the population median life is 50 hours. {m:H_1}: the population median life is more than 50 hours.</li><li>The differences from 50 are 7.3, {m:-3.9}, 11.2, 3.4, {m:-5.2}, 8.6, 1.9 and 14.0.</li><li>In order of size: 1.9, 3.4, 3.9, 5.2, 7.3, 8.6, 11.2, 14.0, with ranks 1 to 8.</li><li>The negative differences, {m:-3.9} and {m:-5.2}, have ranks 3 and 4, so W<sub>&minus;</sub> = 7 and W<sub>+</sub> = 36 &minus; 7 = 29. Check: {m:frac(8*9, 2)=36}.</li><li>{m:H_1} says the median is more than 50, and the data lean that way, so {m:T} = W<sub>&minus;</sub> = 7.</li><li>The table, row 8, column 5% one tail, gives 5. 7 is more than 5, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the median life of the batteries is more than 50 hours.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Six differences from the median in {m:H_0} are 2.6, {m:-0.8}, 4.1, {m:-1.9}, 3.3 and 5.7.</p>
+      <ol class="steps"><li>In order of size: 0.8, 1.9, 2.6, 3.3, 4.1, 5.7. The negative differences have ranks 1 and 2, so W<sub>&minus;</sub> = <span class="blank" data-answers="3">___</span>.</li><li>W<sub>+</sub> = <span class="blank" data-answers="18">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>W<sub>&minus;</sub> = 1 + 2 = 3. The ranks 1 to 6 add up to 21, so W<sub>+</sub> = 21 &minus; 3 = 18, and {m:T} = 3.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the Wilcoxon signed-rank test</h2>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Seven differences from the median in {m:H_0} are {m:-3.4}, 1.2, 5.5, {m:-0.7}, 2.9, 4.6 and {m:-6.1}. Find W<sub>+</sub>. Type the number only.</p>
+      <ol class="ladder"><li>Put the sizes in order, ignoring the signs, and rank them 1 to 7.</li><li>Add the ranks of the positive differences.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">That ranks the signed differences, from the most negative. Rank the sizes, ignoring the signs.</li>
+      </ul>
+      <div class="solution"><p>In order of size: 0.7, 1.2, 2.9, 3.4, 4.6, 5.5, 6.1. The positive differences 1.2, 2.9, 4.6 and 5.5 have ranks 2, 3, 5 and 6, so W<sub>+</sub> = 16. Then W<sub>&minus;</sub> = 28 &minus; 16 = 12.</p></div>
+    </div>
+    <div class="q" data-answers="33" data-mode="value">
+      <p class="qtext">For 9 non-zero differences, W<sub>+</sub> = 12. Find W<sub>&minus;</sub>. Type the number only.</p>
+      <ol class="ladder"><li>What do all the ranks 1 to 9 add up to?</li><li>Take W<sub>+</sub> away from that total.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That uses {m:frac(n(n-1), 2)}. The ranks 1 to {m:n} add up to {m:frac(n(n+1), 2)}.</li>
+      </ul>
+      <div class="solution"><p>The ranks add up to {m:frac(9*10, 2)=45}, so W<sub>&minus;</sub> = 45 &minus; 12 = 33.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed signed-rank test at the 5% level has 11 non-zero differences. Use the table. What is the largest value of {m:T} that rejects {m:H_0}?</p>
+      <ul class="options">
+        <li data-correct>13</li>
+        <li data-why="10 is in the 2.5% one-tail column. A 5% one-tailed test uses the 5% column.">10</li>
+        <li data-why="7 is in the 1% one-tail column.">7</li>
+      </ul>
+      <ol class="ladder"><li>Find the row for {m:n=11}.</li><li>Which column is a 5% one-tailed test?</li></ol>
+      <div class="solution"><p>Row 11, column 5% one tail (10% two tails): 13. Reject {m:H_0} if {m:T} is at most 13.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A signed-rank test of {m:H_1}: the median is not the stated value, at the 5% level, has 15 non-zero differences with W<sub>+</sub> = 98 and W<sub>&minus;</sub> = 22. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}: {m:T} = 22 is at most the critical value 25</li>
+        <li data-why="T is the smaller sum, 22. The larger one is never compared with the table.">Do not reject {m:H_0}: {m:T} = 98 is more than 25</li>
+        <li data-why="Two tails at 5% uses the 2.5% one-tail column, 25, not the 1% column.">Do not reject {m:H_0}: the critical value is 19</li>
+      </ul>
+      <ol class="ladder"><li>Which sum is {m:T}?</li><li>Two tails at 5%: which one-tail column is that?</li></ol>
+      <div class="solution"><p>{m:T} is the smaller sum, 22. Row 15, column 2.5% one tail (5% two tails): 25. 22 is at most 25, so reject {m:H_0}: there is evidence at the 5% level to suggest that the median is not the stated value.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does the Wilcoxon signed-rank test assume about the population?</p>
+      <ul class="options">
+        <li data-correct>It is symmetric about its median</li>
+        <li data-why="Being non-parametric, the test does not need a normal population, only a symmetric one.">It is normal</li>
+        <li data-why="The test does assume something: without symmetry, a rank is not equally likely to be plus or minus.">Nothing at all</li>
+      </ul>
+      <ol class="ladder"><li>If {m:H_0} is true, why is each rank equally likely to be plus or minus?</li><li>What shape makes that true?</li></ol>
+      <div class="solution"><p>Each rank is equally likely to belong to a value above or below the median only if the population is symmetric about its median. It need not be normal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Paired samples [OCR A]</h2>
+    <p>This lesson is for OCR A. OCR MEI has the one-sample test only, so its students can skip it.</p>
+    <p><b>An example first.</b> Six students each time themselves on a task before and after some practice. The two times of one student are {term:paired-sample|paired}: they belong together. Taking before minus after for each student gives six differences, one sample, and the question becomes whether the median difference is 0.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for paired data, find one difference {m:d} for each pair, always the same way round. Then test the differences as one sample.</p>
+      <ul class="tick">
+        <li>{m:H_0}: the population median of the differences is 0. {m:H_1}: it is more than 0, less than 0, or not 0.</li>
+        <li>A sign test counts the positive differences, with {m:X sim B(n, 0.5)}. A signed-rank test ranks the sizes of the differences, as in lesson 3.</li>
+        <li>A pair with a difference of 0 is left out, as the page&rsquo;s rule says.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: puzzle times</h3>
+      <p>Ten people each do a puzzle before and after a week of practice. Their times, in minutes, are below. Test, at the 5% level, whether practice reduces the median time.</p>
+      <div class="data-region" role="region" aria-label="Puzzle times of ten people before and after practice" tabindex="0">
+      <table class="data-table">
+        <caption>Puzzle times in minutes, before and after practice</caption>
+        <thead><tr><th scope="col">Person</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Before</th><td>21.5</td><td>18.2</td><td>26.0</td><td>22.9</td><td>19.6</td><td>17.6</td><td>27.1</td><td>24.6</td><td>20.2</td><td>29.3</td></tr>
+          <tr><th scope="row">After</th><td>17.3</td><td>19.1</td><td>18.5</td><td>17.8</td><td>17.0</td><td>19.4</td><td>18.8</td><td>18.2</td><td>16.9</td><td>18.6</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ol class="steps"><li>{m:d} = before minus after, the time saved. {m:H_0}: the population median of {m:d} is 0. {m:H_1}: the population median of {m:d} is more than 0.</li><li>The differences are 4.2, {m:-0.9}, 7.5, 5.1, 2.6, {m:-1.8}, 8.3, 6.4, 3.3 and 10.7.</li><li>In order of size, 0.9 has rank 1 and 1.8 rank 2, so W<sub>&minus;</sub> = 3 and W<sub>+</sub> = 55 &minus; 3 = 52.</li><li>{m:H_1} says the differences are mostly positive, and they are, so {m:T} = W<sub>&minus;</sub> = 3.</li><li>The table, row 10, column 5% one tail, gives 10. 3 is at most 10, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that practice reduces the median time.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Nine pairs give 7 positive differences and 2 negative ones. A sign test at the 5% level has {m:H_1}: the median difference is more than 0.</p>
+      <ol class="steps"><li>{m:X sim B(9, 0.5)}, and {m:P(X>=7)=} <span class="blank" data-answers="0.0898">___</span> to 4 decimal places.</li><li>This p-value <span class="blank" data-answers="is not">___</span> less than 0.05 (type is or is not).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(X>=7)=frac(36+9+1, 512)=frac(46, 512)=0.089844}, which is 0.0898. That is more than 0.05, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that the median difference is more than 0.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: paired samples [OCR A]</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A signed-rank test is done on paired data. What is {m:H_0}?</p>
+      <ul class="options">
+        <li data-correct>The population median of the differences is 0</li>
+        <li data-why="The test works on the differences, one for each pair, not on the two samples separately.">The two samples have the same median</li>
+        <li data-why="Hypotheses are about the population, not the sample.">The sample median of the differences is 0</li>
+      </ul>
+      <ol class="ladder"><li>What single sample does a paired test use?</li><li>Are hypotheses about a sample or a population?</li></ol>
+      <div class="solution"><p>A paired test turns each pair into one difference and tests those differences as one sample: {m:H_0} is that their population median is 0.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Seven dogs&rsquo; times, in seconds, for an agility course before and after a training block are: before 31.4, 29.8, 33.2, 30.5, 28.9, 32.6, 34.1; after 29.1, 33.9, 27.6, 29.1, 29.4, 28.8, 27.2, in the same order. Taking before minus after, find {m:T}. Type the number only.</p>
+      <ol class="ladder"><li>Find the seven differences, before minus after.</li><li>Rank their sizes, add the ranks of the negative ones and of the positive ones, and take the smaller sum.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">That is the larger sum. {m:T} is the smaller of the two.</li>
+      </ul>
+      <div class="solution"><p>The differences are 2.3, {m:-4.1}, 5.6, 1.4, {m:-0.5}, 3.8, 6.9. In order of size: 0.5, 1.4, 2.3, 3.8, 4.1, 5.6, 6.9. The negative ones have ranks 1 and 5, so W<sub>&minus;</sub> = 6 and W<sub>+</sub> = 28 &minus; 6 = 22. So {m:T} = 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these gives paired data?</p>
+      <ul class="options">
+        <li data-correct>The left-hand and right-hand grip strengths of each of 12 people</li>
+        <li data-why="Two separate groups of people have no natural pairs.">The heights of 12 boys and of 12 different girls</li>
+        <li data-why="Different allotments are not linked one to one with the other sample.">Bean yields from 8 allotments with one feed and 8 other allotments with another</li>
+      </ul>
+      <ol class="ladder"><li>In which set is each value linked to exactly one value in the other sample?</li><li>Is it the same subject measured twice?</li></ol>
+      <div class="solution"><p>Each person gives both a left-hand and a right-hand strength, so the values come in pairs, one pair per person.</p></div>
+    </div>
+    <div class="q" data-answers="0.0287" data-mode="value">
+      <p class="qtext">Fifteen pairs are compared. In one pair the two values are equal, eleven pairs give positive differences and three give negative ones. For a sign test of whether the median difference is more than zero, find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>What is {m:n} once the zero is left out?</li><li>Find {m:P(X>=11)} for that {m:n}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0592">That keeps the zero difference, with {m:n=15}. Leave it out.</li>
+      </ul>
+      <div class="solution"><p>The zero is left out, so {m:n=14} and {m:X sim B(14, 0.5)}. {m:P(X>=11)=frac(364+91+14+1, 16384)=frac(470, 16384)=0.028687}, which is 0.0287.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Sign, Wilcoxon or t?</h2>
+    <p><b>An example first.</b> The batteries of lesson 3 had 6 plus signs from 8. A sign test of {m:H_1}: median more than 50 hours gives {m:P(X>=6)=frac(28+8+1, 256)=0.1445}. The signed-rank test used the sizes too: its {m:T} = 7 has {m:P(T<=7)=0.0742} if {m:H_0} is true. Neither rejects at 5%, but the signed-rank test comes closer, because it uses more of the information.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the more a test uses, the more it assumes, and the better it is at finding a real difference.</p>
+      <ul class="tick">
+        <li><b>Sign test:</b> uses only whether each value is above or below. It needs a random sample and nothing about the shape of the population, so it suits strongly skewed data.</li>
+        <li><b>Wilcoxon signed-rank test:</b> also uses the ranks of the sizes. It needs a population that is symmetric about its median.</li>
+        <li><b>t-test:</b> uses the values themselves and needs a normal population. It is on <a href="t-tests.html">The t-distribution: small samples</a>, for the boards that teach it; OCR A does not, so check your own board&rsquo;s specification.</li>
+        <li>With a symmetric population the median and the mean are equal, so the signed-rank test is then also a test of the mean.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: choosing a test</h3>
+      <p>Twelve households record their monthly water use. A few households use far more than the rest. Which test of the median use is best?</p>
+      <ol class="steps"><li>A few very large values mean the population is skewed, not symmetric.</li><li>So neither the t-test (normal) nor the signed-rank test (symmetric) fits.</li><li>The sign test needs neither, so use the sign test.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>All six values in a sample are above the median in {m:H_0}, and {m:H_1} is that the median is more.</p>
+      <ol class="steps"><li>Sign test: {m:P(X>=6)=0.5^6=} <span class="blank" data-answers="0.0156">___</span> to 4 decimal places.</li><li>Signed-rank test: there are no negative differences, so W<sub>&minus;</sub> = <span class="blank" data-answers="0">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.5^6=frac(1, 64)=0.015625}, which is 0.0156. With no negative differences, W<sub>&minus;</sub> = 0, the smallest value it can take. Both tests reject at the 5% level here.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sign, Wilcoxon or t?</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">[OCR A] The sizes of the files saved on a shared drive are strongly skewed: most are small, a few very large. Which test of the median file size suits them?</p>
+      <ul class="options">
+        <li data-correct>The sign test, because it assumes nothing about the shape</li>
+        <li data-why="The signed-rank test needs a symmetric population, and these sizes are skewed.">The Wilcoxon signed-rank test</li>
+        <li data-why="A t-test needs a normal population, and these sizes are skewed.">A t-test</li>
+      </ul>
+      <ol class="ladder"><li>Are the sizes symmetric?</li><li>Which test needs neither symmetry nor a normal population?</li></ol>
+      <div class="solution"><p>Skewed sizes are neither normal nor symmetric, so only the sign test&rsquo;s assumptions hold.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A small sample comes from a population known to be normal. Which test of its centre uses the most information?</p>
+      <ul class="options">
+        <li data-correct>A t-test, because it uses the values themselves</li>
+        <li data-why="The sign test keeps only above or below, which throws away the sizes.">The sign test</li>
+        <li data-why="The signed-rank test keeps the order of the sizes, but not the sizes themselves.">The Wilcoxon signed-rank test</li>
+      </ul>
+      <ol class="ladder"><li>What does each test keep from the data?</li><li>Which test&rsquo;s assumption is met by a normal population?</li></ol>
+      <div class="solution"><p>A normal population meets the t-test&rsquo;s assumption, and the t-test uses the values themselves, not only their signs or ranks.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A population looks symmetric about its median but has more extreme values than a normal one. Which test suits it best?</p>
+      <ul class="options">
+        <li data-correct>The Wilcoxon signed-rank test</li>
+        <li data-why="The population is not normal, so the t-test's assumption fails.">A t-test</li>
+        <li data-why="The sign test would work, but it throws away the sizes that the symmetric shape lets you use.">The sign test, because it always uses the most information</li>
+      </ul>
+      <ol class="ladder"><li>Is the population normal? Is it symmetric?</li><li>Which test needs symmetry but not a normal population?</li></ol>
+      <div class="solution"><p>Symmetric but not normal is exactly what the signed-rank test needs, and it uses more information than the sign test.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">[OCR A] On the same data, a signed-rank test rejects the null hypothesis but a sign test does not. Why can that happen?</p>
+      <ul class="options">
+        <li data-correct>The sign test ignores how far each value is from the median, which the ranks use</li>
+        <li data-why="Both tests use the same median in H0; the difference is in what each uses from the data.">The two tests have different hypotheses</li>
+        <li data-why="Both are valid tests; they use different amounts of the information.">One of the tests must be wrong</li>
+      </ul>
+      <ol class="ladder"><li>What does the sign test use from each value?</li><li>What extra does the signed-rank test use?</li></ol>
+      <div class="solution"><p>Values far above the median and only a little below it give a small {m:T}, but the sign test counts them only as plus and minus signs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Large samples: a normal approximation [OCR A]</h2>
+    <p>This lesson is for OCR A. OCR MEI students can skip it.</p>
+    <div class="key">
+      <p><b>Enough of the normal distribution for this lesson.</b> It is taught in full on the A-level Statistics page <a href="../a-level-statistics/normal.html">The normal distribution</a>. {m:Z sim N(0, 1)} is the standard normal variable. To use a normal approximation, change a value into {m:z}, how many standard deviations it is from the mean. For example, a value 2 standard deviations below the mean has {m:z=-2}, and a calculator gives {m:P(Z<-2)=0.0228}. The table of percentage points in this lesson gives the {m:z} values that cut off 5%, 2.5% and so on.</p>
+    </div>
+    <p><b>An example first.</b> The table stops at 20 differences. With 30, the ranks 1 to 30 add up to 465. If {m:H_0} is true, each rank is equally likely to be plus or minus, so on average half the total, 232.5, goes to W<sub>+</sub>. For large {m:n}, W<sub>+</sub> and W<sub>&minus;</sub> have a distribution close to normal.</p>
+    <details class="table-box"><summary>The table of percentage points of the normal distribution</summary>
+    {table-normal-points}
+    </details>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:H_0} is true, W<sub>+</sub> and W<sub>&minus;</sub> each have</p>
+      <p><math display="block" alttext="mean = n(n + 1) over 4"><mtext>mean</mtext><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>4</mn></mfrac></math></p>
+      <p><math display="block" alttext="variance = n(n + 1)(2n + 1) over 24"><mtext>variance</mtext><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>24</mn></mfrac></math></p>
+      <ul class="tick">
+        <li>For large {m:n} each is close to normal. Find {m:z} from {m:T}, adding 0.5 first: {m:T} takes whole-number values, and the 0.5 (a continuity correction) moves to the edge of the bar for {m:T}. Check your own board&rsquo;s specification for whether it expects the correction.</li>
+        <li>{m:T} is the smaller sum, so {m:z} is negative. Reject {m:H_0} if {m:z} is below minus the table value: for example, below {m:-1.6449} for 5% one tail, or below {m:-1.96} for 5% two tails.</li>
+        <li>Why it works, near the end of the page, shows where the mean and variance come from.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: 30 differences</h3>
+      <p>A signed-rank test of {m:H_1}: the median is less than the stated value, at the 5% level, has 30 non-zero differences with W<sub>+</sub> = 118 and W<sub>&minus;</sub> = 347.</p>
+      <ol class="steps"><li>The data lean the way {m:H_1} says (W<sub>+</sub> is small), so {m:T} = 118.</li><li>Mean {m:frac(30*31, 4)=232.5}. Variance {m:frac(30*31*61, 24)=2363.75}.</li><li>{m:z=frac(118+0.5-232.5, sqrt(2363.75))=frac(-114, 48.618412)=-2.344791}, which is {m:-2.34}.</li><li>{m:-2.34} is below {m:-1.6449}, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the median is less than the stated value.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A signed-rank test has 24 non-zero differences.</p>
+      <ol class="steps"><li>The mean of W<sub>+</sub> if {m:H_0} is true is {m:frac(24*25, 4)=} <span class="blank" data-answers="150">___</span>.</li><li>Its variance is {m:frac(24*25*49, 24)=} <span class="blank" data-answers="1225">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(600, 4)=150} and {m:25*49=1225}, so the standard deviation is {m:sqrt(1225)=35}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a normal approximation [OCR A]</h2>
+    <div class="q" data-answers="495" data-mode="value">
+      <p class="qtext">A signed-rank test has 44 non-zero differences. Find the mean of W<sub>+</sub> if {m:H_0} is true. Type the number only.</p>
+      <ol class="ladder"><li>The mean is {m:frac(n(n+1), 4)}.</li><li>Put {m:n=44} into it.</li></ol>
+      <ul class="wrong">
+        <li data-if="990">That is the total of all the ranks, {m:frac(n(n+1), 2)}. The mean of W<sub>+</sub> is half of it.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(44*45, 4)=frac(1980, 4)=495}.</p></div>
+    </div>
+    <div class="q" data-answers="1381.25" data-mode="value">
+      <p class="qtext">A signed-rank test has 25 non-zero differences. Find the variance of W<sub>+</sub> if {m:H_0} is true, exactly. Type the number only.</p>
+      <ol class="ladder"><li>The variance is {m:frac(n(n+1)(2n+1), 24)}.</li><li>Put {m:n=25} into it.</li></ol>
+      <ul class="wrong">
+        <li data-if="5525">That divides by 6, not 24.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(25*26*51, 24)=frac(33150, 24)=1381.25}.</p></div>
+    </div>
+    <div class="q" data-answers="-2.08" data-mode="value">
+      <p class="qtext">A signed-rank test has 36 non-zero differences and {m:T} = 200. Using a normal approximation with a continuity correction, find {m:z}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance for {m:n=36}.</li><li>Then {m:z} is {m:T} plus 0.5, minus the mean, divided by the standard deviation.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2.09">That leaves out the continuity correction. Add 0.5 to {m:T} first.</li>
+      </ul>
+      <div class="solution"><p>Mean {m:frac(36*37, 4)=333}, variance {m:frac(36*37*73, 24)=4051.5}. {m:z=frac(200.5-333, sqrt(4051.5))=-2.081651}, which is {m:-2.08}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed signed-rank test at the 1% level has 50 non-zero differences and {m:T} = 480, in the direction of {m:H_1}. A normal approximation gives {m:z=-1.52}. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}: {m:-1.52} is above {m:-2.3263}</li>
+        <li data-why="-1.52 is below -1.6449, but that is the 5% value. A 1% test uses -2.3263.">Reject {m:H_0}: {m:-1.52} is below {m:-1.6449}</li>
+        <li data-why="Being negative is not enough: z must be below the critical value.">Reject {m:H_0}: {m:z} is negative</li>
+      </ul>
+      <ol class="ladder"><li>Which percentage point goes with 1% one tail?</li><li>Is {m:z} below minus that value?</li></ol>
+      <div class="solution"><p>The 1% one-tail point is 2.3263, so reject only if {m:z} is below {m:-2.3263}. {m:-1.52} is not, so do not reject {m:H_0}: there is not enough evidence at the 1% level.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is 0.5 added to {m:T} before finding {m:z}?</p>
+      <ul class="options">
+        <li data-correct>{m:T} takes only whole-number values, and a normal variable is continuous</li>
+        <li data-why="The 0.5 has nothing to do with the probability of a plus sign; it corrects for whole numbers.">Because each rank is plus with probability 0.5</li>
+        <li data-why="The mean is n(n + 1)/4; the 0.5 is a separate correction.">To make the mean right</li>
+      </ul>
+      <ol class="ladder"><li>What values can a sum of ranks take?</li><li>How does a continuous curve cover a whole number?</li></ol>
+      <div class="solution"><p>A sum of ranks is a whole number, so, for example, the chance that {m:T} is at most 150 is the normal area up to 150.5, the edge of the bar for 150. That is the continuity correction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: the sets of signs that would reject</h2>
+    <p>So far you have started with the signs and ranks and found {m:T}. Now turn it round: start from the critical value and find which patterns of signs would reject.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the signs of the ranked differences to {m:T}, then to a decision.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the critical value to every set of negative ranks that rejects, and the chance of one if {m:H_0} is true.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> with {m:n} differences there are {m:2^n} equally likely patterns of signs if {m:H_0} is true. List the sets of ranks whose sum is at most the critical value; their number over {m:2^n} is the actual significance level.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: six differences</h3>
+      <p>A test of {m:H_1}: median more than the stated value, at the 5% level, has 6 non-zero differences. The table gives 2. Which patterns of signs reject {m:H_0}?</p>
+      <ol class="steps"><li>Reject when W<sub>&minus;</sub> is at most 2.</li><li>W<sub>&minus;</sub> = 0: no negative ranks. W<sub>&minus;</sub> = 1: only rank 1 negative. W<sub>&minus;</sub> = 2: only rank 2 negative. (Ranks 1 and 2 together make 3, too many.)</li><li>That is 3 patterns of the {m:2^6=64}, so the actual significance level is {m:frac(3, 64)=0.046875}, which is 0.0469.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The same test with 7 differences rejects when W<sub>&minus;</sub> is at most 3.</p>
+      <ol class="steps"><li>The sets of negative ranks are: none; {1}; {2}; {3}; {1, 2}. So <span class="blank" data-answers="5">___</span> patterns reject.</li><li>The actual significance level is that number over 128: <span class="blank" data-answers="0.0391">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The five sets have sums 0, 1, 2, 3 and 3. {m:frac(5, 128)=0.039063}, which is 0.0391.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.0078" data-mode="value">
+      <p class="qtext">A signed-rank test with 8 differences rejects when W<sub>&minus;</sub> is at most 1. Find the probability of a rejecting pattern if {m:H_0} is true, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Which sets of negative ranks have a sum of at most 1?</li><li>Divide the number of them by {m:2^8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0039">That counts only the pattern with no negative ranks. Rank 1 alone negative gives a sum of 1, which also rejects.</li>
+      </ul>
+      <div class="solution"><p>Two sets reject: none, and rank 1 alone. {m:frac(2, 256)=0.0078125}, which is 0.0078.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed signed-rank test at the 5% level has 5 non-zero differences, and the table gives 0. Which pattern of signs rejects {m:H_0}?</p>
+      <ul class="options">
+        <li data-correct>Only the pattern with every difference on the side {m:H_1} predicts</li>
+        <li data-why="Rank 1 alone on the wrong side gives a sum of 1, which is more than 0.">Any pattern with only rank 1 on the other side</li>
+        <li data-why="A pattern with rank 2 on the other side gives a sum of 2, more than 0.">Any pattern with at most two ranks on the other side</li>
+      </ul>
+      <ol class="ladder"><li>Which sets of ranks have a sum of at most 0?</li><li>What does that say about the signs?</li></ol>
+      <div class="solution"><p>Only the empty set has a sum of 0, so every difference must be on the side {m:H_1} predicts: 1 pattern in 32.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">[OCR A] A sign test with 17 values has {m:H_1}: the median is more than the stated value, at the 5% level. What is the smallest number of plus signs that rejects {m:H_0}? Type the number only.</p>
+      <ol class="ladder"><li>Start at {m:P(X>=11)} for {m:X sim B(17, 0.5)} and move up one count at a time.</li><li>Which is the smallest count with an upper tail of at most 0.05?</li></ol>
+      <ul class="wrong">
+        <li data-if="12">With 12 plus signs, {m:P(X>=12)} is about 0.07, more than 0.05.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=13)=frac(2380+680+136+17+1, 131072)=frac(3214, 131072)=0.0245}, at most 0.05, and {m:P(X>=12)=frac(3214+6188, 131072)=frac(9402, 131072)=0.0717}, more than 0.05. So the smallest count is 13.</p></div>
+    </div>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">A test of {m:H_1}: the median is less than the stated value, with 10 non-zero differences, rejects when W<sub>+</sub> is at most 10. What is the smallest W<sub>&minus;</sub> that rejects? Type the number only.</p>
+      <ol class="ladder"><li>What do W<sub>+</sub> and W<sub>&minus;</sub> add up to for 10 differences?</li><li>The largest W<sub>+</sub> that rejects gives the smallest W<sub>&minus;</sub>.</li></ol>
+      <ul class="wrong">
+        <li data-if="44">The total is {m:frac(10*11, 2)}; take 10 away from it, not 11.</li>
+      </ul>
+      <div class="solution"><p>The ranks add up to {m:frac(10*11, 2)=55}. W<sub>+</sub> at most 10 means W<sub>&minus;</sub> at least {m:55-10=45}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> my differences are 2.7, {m:-5.3}, 1.1, {m:-0.4} and 3.6, so I gave {m:-5.3} rank 1, {m:-0.4} rank 2, 1.1 rank 3, 2.7 rank 4 and 3.6 rank 5. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She ranked the signed differences: the sizes are ranked, so 0.4 gets rank 1 and 5.3 rank 5</li>
+        <li data-why="The ranking itself is the slip: the order must ignore the signs.">Nothing: ranks run from the smallest value</li>
+        <li data-why="The negative differences are not left out; only zero differences are.">She should have left out the negative differences</li>
+      </ul>
+      <ol class="ladder"><li>What is ranked in a signed-rank test: the differences or their sizes?</li><li>Which difference is closest to 0?</li></ol>
+      <div class="solution"><p>The test ranks the sizes, ignoring the signs: 0.4, 1.1, 2.7, 3.6, 5.3 get ranks 1 to 5. Then the signs are put back to find W<sub>+</sub> and W<sub>&minus;</sub>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gus says:</b> for 10 differences I found W<sub>+</sub> = 41 and W<sub>&minus;</sub> = 14, so {m:T} = 41. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:T} is the smaller sum, 14</li>
+        <li data-why="41 and 14 add up to 55, the total of the ranks 1 to 10, so the sums are right; the slip is which one is T.">The sums should add up to 50</li>
+        <li data-why="T is not the difference of the sums; it is the smaller one.">{m:T} is {m:41-14=27}</li>
+      </ul>
+      <ol class="ladder"><li>How is {m:T} defined?</li><li>Which of the two sums is smaller?</li></ol>
+      <div class="solution"><p>{m:T} is the smaller of W<sub>+</sub> and W<sub>&minus;</sub>, so {m:T} = 14. The check {m:41+14=55=frac(10*11, 2)} is right.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Hal says:</b> with 11 differences, {m:T} = 29 and the critical value at 5% one tail is 13. 29 is more than 13, so I reject {m:H_0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A small {m:T} rejects: 29 is more than 13, so do not reject {m:H_0}</li>
+        <li data-why="The critical value 13 is right for 11 differences at 5% one tail; the slip is the direction.">The critical value should be 10</li>
+        <li data-why="29 is the smaller sum here (the other is 37), so T is right; the slip is the direction of the rule.">{m:T} should be 37</li>
+      </ul>
+      <ol class="ladder"><li>Is a large or a small {m:T} evidence against {m:H_0}?</li><li>When does the table say to reject?</li></ol>
+      <div class="solution"><p>Reject when {m:T} is at most the critical value. 29 is more than 13, so do not reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ivy says:</b> one of my 9 values equals the median in {m:H_0}, so I gave its difference, 0, rank 1 and used {m:n=9}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The zero difference is left out, so {m:n=8} and the other ranks run from 1 to 8</li>
+        <li data-why="A zero has no sign, so it cannot go in either sum; it is left out.">The zero should get rank 9</li>
+        <li data-why="Leaving the zero out changes n, so the table row changes too.">Nothing: a zero adds nothing to either sum</li>
+      </ul>
+      <ol class="ladder"><li>What is the page&rsquo;s rule for a zero difference?</li><li>What happens to {m:n}?</li></ol>
+      <div class="solution"><p>A zero difference is neither plus nor minus, so it is left out and {m:n} becomes 8. The other differences are ranked 1 to 8, and row 8 of the table is used.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Jo says:</b> for a two-tailed test at the 5% level with 13 differences, I used the critical value 21. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>21 is in the 5% one-tail column; two tails at 5% uses the 2.5% one-tail column, 17</li>
+        <li data-why="The 1% one-tail column is a two-tailed test at 2%, not 5%.">She should use the 1% one-tail column, 12</li>
+        <li data-why="The table does give two-tailed values: each column is headed with both levels.">The table cannot be used for two tails</li>
+      </ul>
+      <ol class="ladder"><li>Each column is headed with a one-tail and a two-tail level. Which one says 5% two tails?</li><li>Read row 13 in that column.</li></ol>
+      <div class="solution"><p>A two-tailed test at 5% puts 2.5% in each tail, so it uses the column headed 2.5% one tail (5% two tails): 17 for 13 differences.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">The median in {m:H_0} is 120. Seven values are 131, 114, 128, 107, 137, 124 and 119. Find {m:T}. Type the number only.</p>
+      <ol class="ladder"><li>Find the differences from 120, then rank their sizes.</li><li>Add the ranks of each sign and take the smaller sum.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That is the larger sum. {m:T} is the smaller of the two.</li>
+      </ul>
+      <div class="solution"><p>The differences are 11, {m:-6}, 8, {m:-13}, 17, 4, {m:-1}. In order of size: 1, 4, 6, 8, 11, 13, 17. The negative ones have ranks 1, 3 and 6, so W<sub>&minus;</sub> = 10 and W<sub>+</sub> = 28 &minus; 10 = 18. So {m:T} = 10.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">[OCR A] A sign test of {m:H_1}: the median is less than the stated value, at the 5% level, uses 12 values, and 3 are above the stated value. What is the decision?</p>
+      <ul class="options">
+        <li data-correct>Do not reject {m:H_0}: {m:P(X<=3)=0.0730}, more than 0.05</li>
+        <li data-why="The p-value is P(X at most 3), not P(X = 3).">Reject {m:H_0}: {m:P(X=3)} is less than 0.05</li>
+        <li data-why="3 of 12 is fewer than half, but it can happen by chance: the p-value is above 0.05.">Reject {m:H_0}: fewer than half are above</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:P(X<=3)} for {m:X sim B(12, 0.5)}.</li><li>Compare it with 0.05.</li></ol>
+      <div class="solution"><p>{m:P(X<=3)=frac(1+12+66+220, 4096)=frac(299, 4096)=0.072998}, which is 0.0730. That is more than 0.05, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that the median is less than the stated value.</p></div>
+    </div>
+    <div class="q" data-answers="-2.22" data-mode="value">
+      <p class="qtext">[OCR A] A signed-rank test has 28 non-zero differences and {m:T} = 105. Using a normal approximation with a continuity correction, find {m:z}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance for {m:n=28}.</li><li>Add 0.5 to {m:T}, take away the mean and divide by the standard deviation.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2.23">That leaves out the continuity correction. Add 0.5 to {m:T} first.</li>
+      </ul>
+      <div class="solution"><p>Mean {m:frac(28*29, 4)=203}, variance {m:frac(28*29*57, 24)=1928.5}. {m:z=frac(105.5-203, sqrt(1928.5))=-2.220214}, which is {m:-2.22}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">[OCR A] Twenty people rate their pain before and after a treatment. The differences are very skewed: most are small, a few are large. Which test of the median difference suits them?</p>
+      <ul class="options">
+        <li data-correct>A sign test on the differences</li>
+        <li data-why="The signed-rank test needs the differences to be symmetric, and these are skewed.">A signed-rank test on the differences</li>
+        <li data-why="The ratings come in pairs, one pair per person, so the samples are not independent.">A test on the before and after ratings as two separate samples</li>
+      </ul>
+      <ol class="ladder"><li>Are the data paired?</li><li>Are the differences symmetric?</li></ol>
+      <div class="solution"><p>The data are paired, so test the differences. They are skewed, so the sign test, which needs no symmetry, suits them.</p></div>
+    </div>
+    <div class="q" data-answers="0.0625" data-mode="value">
+      <p class="qtext">[OCR A] A sign test of {m:H_1}: the median is more than the stated value uses 7 values, and 6 are above it. Find the p-value, exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:X sim B(7, 0.5)}. The tail is 6 or 7 plus signs.</li><li>Add the two probabilities.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0547">That is {m:P(X=6)} only. The tail also takes in 7.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=6)=frac(7+1, 128)=frac(8, 128)=0.0625}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Use the tables in lessons 3 and 6.</p>
+    <h3>Question 1 (5 marks) [OCR A]</h3>
+    <p>A council says that the median age of the cars parked in a town centre is 6 years. A campaigner thinks the cars are older. She records the ages of 20 cars: 1 is exactly 6 years old, 14 are older and 5 are younger.</p>
+    <div class="q" data-answers="0.0318" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] For a sign test, find the probability, if the median is 6 years, of at least as many older cars as she found, to 4 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>What happens to the car that is exactly 6 years old?</li><li>Find the upper tail of the binomial distribution for the cars that are left.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0577">That keeps the car that is exactly 6 years old. Leave it out.</li>
+      </ul>
+      <div class="solution">
+        <p>The car aged exactly 6 is left out, so {m:n=19} and {m:X sim B(19, 0.5)}. {m:P(X>=14)=1-P(X<=13)=0.031784}, which is 0.0318.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:B(19, 0.5)}, with the car aged exactly 6 left out, and the upper tail {m:P(X>=14)}</li><li><b>A1</b> for 0.0318</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether the median age is more than 6 years. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses, about the population median.</li><li>Compare your answer to part (a) with the level.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the population median age is 6 years. {m:H_1}: the population median age is more than 6 years. The p-value 0.0318 is less than 0.05, so reject {m:H_0}: there is evidence at the 5% level to suggest that the median age of the cars is more than 6 years.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, about the population median, with {m:H_1} more than 6 years</li><li><b>M1</b> for comparing their p-value with 0.05</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>A launderette says that the median time its machines take for a wash is 34 minutes. Nine washes take 33.4, 37.9, 39.2, 36.4, 41.1, 32.7, 40.5, 38.4 and 42.0 minutes. The times may be assumed to come from a symmetric population.</p>
+    <div class="q" data-answers="3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the value of the Wilcoxon signed-rank statistic {m:T}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find each difference from 34 minutes.</li><li>Rank the sizes, then add the ranks for each sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="42">That is the larger sum. {m:T} is the smaller of the two.</li>
+      </ul>
+      <div class="solution">
+        <p>The differences are {m:-0.6}, 3.9, 5.2, 2.4, 7.1, {m:-1.3}, 6.5, 4.4, 8.0. In order of size: 0.6, 1.3, 2.4, 3.9, 4.4, 5.2, 6.5, 7.1, 8.0. The negative ones have ranks 1 and 2, so W<sub>&minus;</sub> = 3 and W<sub>+</sub> = 45 &minus; 3 = 42. So {m:T} = 3.</p>
+        <ul class="markscheme"><li><b>M1</b> for the nine differences from 34</li><li><b>M1</b> for ranking their sizes, ignoring the signs</li><li><b>A1</b> for {m:T} = 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether the median time for a wash is different from 34 minutes. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Does the question give a direction?</li><li>Which one-tail column goes with 5% two tails?</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the population median time for a wash is 34 minutes. {m:H_1}: the population median time for a wash is not 34 minutes. Row 9, column 2.5% one tail (5% two tails): the critical value is 5. {m:T} = 3 is at most 5, so reject {m:H_0}: there is evidence at the 5% level to suggest that the median time for a wash is not 34 minutes.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, about the population median, with {m:H_1} two-tailed</li><li><b>M1</b> for the critical value 5 compared with their {m:T}</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (6 marks) [OCR A]</h3>
+    <p>The noise level of each of eight fridges is measured, in decibels, before and after it is fitted with new feet.</p>
+    <div class="data-region" role="region" aria-label="Noise levels of eight fridges before and after new feet" tabindex="0">
+    <table class="data-table">
+      <caption>Noise levels in decibels before and after new feet</caption>
+      <thead><tr><th scope="col">Fridge</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Before</th><td>78</td><td>66</td><td>82</td><td>71</td><td>69</td><td>87</td><td>75</td><td>80</td></tr>
+        <tr><th scope="row">After</th><td>71</td><td>69</td><td>70</td><td>67</td><td>78</td><td>72</td><td>65</td><td>75</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Taking the fall, before minus after, find the value of the Wilcoxon signed-rank statistic {m:T}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the eight falls, before minus after.</li><li>Rank their sizes, then add the ranks of each sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That is the larger sum. {m:T} is the smaller of the two.</li>
+      </ul>
+      <div class="solution">
+        <p>The falls are 7, {m:-3}, 12, 4, {m:-9}, 15, 10, 5. In order of size: 3, 4, 5, 7, 9, 10, 12, 15. The negative ones have ranks 1 and 5, so W<sub>&minus;</sub> = 6 and W<sub>+</sub> = 36 &minus; 6 = 30. So {m:T} = 6.</p>
+        <ul class="markscheme"><li><b>M1</b> for the eight differences, all the same way round</li><li><b>M1</b> for ranking their sizes, ignoring the signs</li><li><b>A1</b> for {m:T} = 6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 2.5% level, whether new feet lower the median noise level. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses about the median fall.</li><li>Find row 8 in the 2.5% one-tail column, then compare.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the population median fall is 0. {m:H_1}: the population median fall is more than 0. The falls are mostly positive, so {m:T} = W<sub>&minus;</sub> = 6. Row 8, column 2.5% one tail: the critical value is 3. 6 is more than 3, so do not reject {m:H_0}: there is not enough evidence at the 2.5% level to suggest that new feet lower the median noise level.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, about the population median of the falls</li><li><b>M1</b> for the critical value 3 compared with their {m:T}</li><li><b>A1</b> for not rejecting {m:H_0}, with a conclusion in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks) [OCR A]</h3>
+    <p>A signed-rank test of whether a population median is different from a stated value uses 40 non-zero differences. It gives W<sub>+</sub> = 584 and W<sub>&minus;</sub> = 236.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Explain why a normal approximation is used. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>How far does the table go?</li><li>What happens to the distribution of W<sub>+</sub> as {m:n} grows?</li></ol>
+      <div class="solution">
+        <p>The table stops at 20 differences, and with 40 the distribution of W<sub>+</sub> is close to normal.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying that {m:n} is large (beyond the table), so the sum of ranks is approximately normal</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2.33" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Using a normal approximation with a continuity correction, find {m:z}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Which sum is {m:T}? Find the mean and the variance for {m:n=40}.</li><li>Add 0.5 to {m:T}, take away the mean and divide by the standard deviation.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2.34">That leaves out the continuity correction. Add 0.5 to {m:T} first.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:T} = 236. Mean {m:frac(40*41, 4)=410}, variance {m:frac(40*41*81, 24)=5535}. {m:z=frac(236.5-410, sqrt(5535))=-2.332065}, which is {m:-2.33}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the mean 410 and the variance 5535 used with {m:T} + 0.5</li><li><b>A1</b> for {m:-2.33}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Carry out the test at the 5% level. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses: is the test one-tailed or two-tailed?</li><li>Compare your {m:z} with the two-tail 5% point.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the population median is the stated value. {m:H_1}: the population median is different from the stated value. Two tails at 5%: reject if {m:z} is below {m:-1.96}. {m:-2.33} is below {m:-1.96}, so reject {m:H_0}: there is evidence at the 5% level to suggest that the median is different from the stated value.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses, about the population median, with {m:H_1} two-tailed</li><li><b>M1</b> for comparing their {m:z} with {m:-1.96}</li><li><b>A1</b> for rejecting {m:H_0}, with a conclusion in context</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the sign test is binomial.</b> If {m:H_0} is true, each value is above the median with probability 0.5, and the values of a random sample are independent. So the count of plus signs is binomial with {m:p=0.5}. A value exactly on the median gives no information either way, which is why it is left out.</li>
+      <li><b>Why W<sub>+</sub> and W<sub>&minus;</sub> add up to {m:frac(n(n+1), 2)}.</b> Every rank from 1 to {m:n} goes into one of the two sums. For 4 differences, {m:1+2+3+4=10=frac(4*5, 2)}.</li>
+      <li><b>Where the mean comes from.</b> If {m:H_0} is true and the population is symmetric, each rank {m:k} goes into W<sub>+</sub> with probability 0.5, so on average W<sub>+</sub> gets half of each rank: half of {m:frac(n(n+1), 2)}, which is {m:frac(n(n+1), 4)}.</li>
+      <li><b>Where the variance comes from.</b> Rank {m:k} adds {m:k} or 0 to W<sub>+</sub>, each with probability 0.5, so it has variance {m:frac(k^2, 4)}. The ranks are independent, so the variances add: {m:frac(1, 4)} times the sum of {m:k^2}, which is {m:frac(n(n+1)(2n+1), 6)}. That gives {m:frac(n(n+1)(2n+1), 24)}.</li>
+      <li><b>Why the table is exact.</b> With {m:n} differences there are {m:2^n} equally likely patterns of signs. Counting how many give each value of W<sub>+</sub> gives the exact chance of a value at most as small as {m:T}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Ranking the signed differences instead of their sizes.</li>
+      <li>Taking the larger sum as {m:T}.</li>
+      <li>Rejecting {m:H_0} for a large {m:T}: only a small {m:T} rejects.</li>
+      <li>Keeping a zero difference instead of leaving it out and reducing {m:n}.</li>
+      <li>Reading the wrong column: two tails at 5% use the 2.5% one-tail column.</li>
+      <li>Writing hypotheses about the sample median instead of the population median.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>The sign and signed-rank tests are often the first non-parametric tests that a statistics student meets. Medical statistics and psychology often use them for small samples and for outcomes that are ordered or skewed, such as pain scores. Environmental science may use them too, for measurements that are far from normal.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="sign-wilcoxon">
+      <li><label><input type="checkbox"> say what a non-parametric test assumes, and write hypotheses about a population median</label></li>
+      <li><label><input type="checkbox"> carry out a sign test with the binomial distribution, leaving out any zero (OCR A)</label></li>
+      <li><label><input type="checkbox"> rank the sizes of the differences, find W<sub>+</sub>, W<sub>&minus;</sub> and {m:T}, and use the table</label></li>
+      <li><label><input type="checkbox"> test paired data through their differences (OCR A)</label></li>
+      <li><label><input type="checkbox"> choose between the sign test, the signed-rank test and a t-test, and say why</label></li>
+      <li><label><input type="checkbox"> use a normal approximation with a continuity correction for a large sample (OCR A)</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

@@ -198,3 +198,18 @@ test('a table header cell holding only maths gets a screen-reader text copy and 
   assert.equal((mixed.match(/sr-only/g) ?? []).length, 1, 'never spans two cells');
   assert.match(mixed, /^<th><math alttext="x">/);
 });
+
+test('"chi" and "nu" are Greek letters (whole word only), for chi-squared and degrees of freedom', () => {
+  assert.match(toMathML('chi^2'), /<msup><mi>χ<\/mi><mn>2<\/mn><\/msup>/);
+  assert.match(toMathML('nu=4'), /<mi>ν<\/mi><mo>=<\/mo><mn>4<\/mn>/);
+  assert.equal(toLinear('chi^2'), 'chi^2');
+  // only the whole word: a run of letters that contains it is still single variables
+  assert.doesNotMatch(toMathML('xchi'), /χ/);
+  assert.doesNotMatch(toMathML('nun'), /ν/);
+});
+
+test('"Var" is drawn upright, like sin and ln', () => {
+  assert.match(toMathML('Var(X)=4'), /<mi mathvariant="normal">Var<\/mi>/);
+  assert.equal(toLinear('Var(3X+2)'), 'Var(3X + 2)');
+  assert.doesNotMatch(toMathML('Varx'), /mathvariant="normal">Var</);
+});

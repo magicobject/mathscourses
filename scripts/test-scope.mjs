@@ -12,7 +12,12 @@ const isDoc = (f) => f.startsWith('docs/') || (f.endsWith('.md') && !f.startsWit
 const isKs2 = (f) => /^(src\/book\/ks2\/|src\/pages\/courses\/ks2\/|scripts\/build-ks2\.mjs$|public\/css\/ks2\.css$|public\/js\/ks2[-.]|test\/ks2-|test-unit\/ks2)/.test(f);
 const isKs3 = (f) => /^(src\/book\/ks3\/|src\/pages\/courses\/ks3\/|scripts\/build-ks3\.mjs$|public\/css\/ks3\.css$|public\/js\/ks3\.mjs$|test\/ks3-|test\/support\/ks3-pages\.ts$|test-unit\/ks3|test-unit\/support\/ks3-)/.test(f);
 const isFurther = (f) => /^(src\/book\/further\/|src\/pages\/courses\/further-pure\/|scripts\/build-further\.mjs$|public\/css\/book-further\.css$|test\/further-|test\/support\/further-pages\.ts$|test-unit\/further)/.test(f);
-const isStats = (f) => /^(src\/book\/stats\/|src\/pages\/courses\/a-level-statistics\/|scripts\/build-stats\.mjs$|scripts\/stats-[a-z-]+\.mjs$|public\/css\/book-stats\.css$|test\/stats-|test\/support\/stats-pages\.ts$|test-unit\/stats)/.test(f);
+// The Statistics figure library and stylesheet are also used by Further Statistics, so a change to either is shared.
+const isSharedWithFstats = (f) => f === 'src/book/stats/figure-lib.mjs' || f === 'public/css/book-stats.css';
+const isStats = (f) => !isSharedWithFstats(f) && /^(src\/book\/stats\/|src\/pages\/courses\/a-level-statistics\/|scripts\/build-stats\.mjs$|scripts\/stats-[a-z-]+\.mjs$|test\/stats-|test\/support\/stats-pages\.ts$|test-unit\/stats)/.test(f);
+// Further Statistics: every file and test is prefixed fstats (never further-stats or stats-further, which the two
+// patterns above would claim). docs/further-statistics-plan.md, section 4.
+const isFstats = (f) => /^(src\/book\/fstats\/|src\/pages\/courses\/further-statistics\/|scripts\/build-fstats\.mjs$|scripts\/fstats-[a-z-]+\.mjs$|public\/css\/book-fstats\.css$|test\/fstats-|test\/support\/fstats-|test-unit\/fstats|test-unit\/support\/fstats-)/.test(f);
 const isMech = (f) => /^(src\/book\/mech\/|src\/pages\/courses\/a-level-mechanics\/|scripts\/build-mech\.mjs$|public\/css\/book-mech\.css$|test\/mech-|test\/support\/mech-|test-unit\/mech)/.test(f);
 // The lesson starters (docs/starters.md): their content, build, script, style and tests.
 const isStarters = (f) => /^(src\/starters\/|scripts\/build-starters\.mjs$|public\/css\/starters\.css$|public\/js\/starters\.mjs$|test\/starters\.spec\.ts$|test-unit\/starters\.test\.mjs$)/.test(f);
@@ -22,7 +27,7 @@ const isGcsePage = (f) => /^src\/pages\/courses\/gcse\/[a-z0-9-]+\.html$/.test(f
 
 /**
  * @param {string[]} changedFiles paths relative to the repo root
- * @returns {{ course: 'docs' | 'ks2' | 'ks3' | 'alevel' | 'further' | 'stats' | 'gcse' | 'starters' | 'mech' | 'all', unitTests: string, playwrightFilters: string[] | 'all' | 'none' }}
+ * @returns {{ course: 'docs' | 'ks2' | 'ks3' | 'alevel' | 'further' | 'stats' | 'gcse' | 'starters' | 'mech' | 'fstats' | 'all', unitTests: string, playwrightFilters: string[] | 'all' | 'none' }}
  */
 export function testScopeFor(changedFiles) {
   const files = changedFiles.map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
@@ -35,6 +40,9 @@ export function testScopeFor(changedFiles) {
   }
   if (code.length && code.every(isStats)) {
     return { course: 'stats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/stats-'] };
+  }
+  if (code.length && code.every(isFstats)) {
+    return { course: 'fstats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fstats-'] };
   }
   if (code.length && code.every(isMech)) {
     return { course: 'mech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/mech-'] };

@@ -1,0 +1,905 @@
+<main class="book strand-fs-continuous" data-calc="scientific" data-book-page="topic" data-topic="cumulative-distribution-functions">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Continuous random variables &middot; Part 2</span>
+      <h1>Cumulative distribution functions, medians and quartiles</h1>
+      <p class="lead">A density gives the probability of an interval. The cumulative distribution function gives the probability of everything up to a value, so one function answers every question of the form &ldquo;what is the chance of at most this much?&rdquo; You will build it from a density, work back from it to the density, read probabilities off it, find medians, quartiles and percentiles by solving an equation, deal with a function made of pieces, and (for AQA) handle a variable that is part discrete and part continuous.</p>
+      <p class="where-use"><b>Where you will use this:</b> the uniform and exponential distributions, and the distribution of a function of a random variable, are all worked out with the cumulative distribution function.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Cumulative distribution functions, medians and quartiles</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:X} is a continuous random variable with probability density function {m:f(x)}, and {m:F(x)} is its cumulative distribution function. When a function is built by integrating, the letter {m:t} goes inside the integral and {m:x} stays for the upper limit (lesson 2). A median is {m:m}, a constant to be found is {m:c}, {m:d} or {m:u}, and {m:s} is a single value that holds probability (lesson 7). <b>Every density on this page is 0 outside the interval it is given on</b>, so {m:F(x)=0} below the interval and {m:F(x)=1} above it. A probability for a continuous variable is the same whether an end is included or not, because one exact value has probability 0, as in <a href="continuous-random-variables.html">Continuous random variables and density functions</a>.</p>
+    <p><b>Integrating and differentiating, again.</b> This page uses the area under a density, found by integrating, from the page above. It also uses the derivative of a power of {m:x}: multiply by the power, then take 1 off the power.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 2) (3x^2+2) dx}. Type the number only.</p>
+      <ol class="ladder"><li>Integrate each term: add 1 to the power and divide by the new power.</li><li>Work it out at the upper limit, then take away its value at the lower limit.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That leaves out the {m:2x} part, which comes from integrating the 2.</li>
+      </ul>
+      <div class="solution"><p>{m:[x^3+2x]_0^2=8+4=12}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:f(x)} is the probability density function of a continuous random variable {m:X} that takes values from 0 to 4. What does {m:int(1, 3) f(x) dx} give?</p>
+      <ul class="options">
+        <li data-correct>The probability that {m:X} is between 1 and 3</li>
+        <li data-why="A probability is an area under the density, found by integrating, not a difference of heights.">{m:f(3)-f(1)}</li>
+        <li data-why="The total area under a density from 0 to 4 is 1. This integral covers only part of it.">The total area under the density, which is 1</li>
+      </ul>
+      <ol class="ladder"><li>Is a probability a height or an area?</li><li>Which values does the integral run between?</li></ol>
+      <div class="solution"><p>The area under the density between 1 and 3 is {m:P(1<X<3)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Solve {m:x^2+2x-15=0}. Give the positive root. Type the number only.</p>
+      <ol class="ladder"><li>Can you factorise it into two brackets?</li><li>Each bracket gives one root: one is positive and one is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">That is the other root, which is negative. The question asks for the positive one.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+5)(x-3)=0}, so {m:x=-5} or {m:x=3}. The positive root is 3.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="-12" data-mode="value">
+      <p class="qtext">Find the gradient of {m:y=x^3-6x^2} at {m:x=2}. Type the number only.</p>
+      <ol class="ladder"><li>Differentiate each term: multiply by the power, then take 1 off the power.</li><li>Put {m:x=2} into your derivative.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That has the wrong sign: {m:3x^2} is 12 at {m:x=2}, but {m:-12x} is {m:-24}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, dx)=3x^2-12x}, which at {m:x=2} is {m:12-24=-12}.</p></div>
+    </div>
+    <div class="q" data-answers="0.646" data-mode="value">
+      <p class="qtext">Solve {m:x^2+4x-3=0} using the quadratic formula. Give the positive root to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write down {m:a}, {m:b} and {m:c}, with their signs.</li><li>The formula has a plus-or-minus: take the plus for the positive root.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4.65;-4.646">That is the other root, which is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:x=frac(-4+-sqrt(16+12), 2)=frac(-4+-5.2915, 2)}, so the positive root is {m:0.6458}, which is 0.646 to 3 significant figures.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The area so far: F(x)</h2>
+    <p><b>An example first.</b> The mass of a parcel, {m:X} kg, is between 1 and 5, with density {m:f(x)=frac(x, 12)} for {m:x} from 1 to 5. What is the probability that a parcel weighs at most 3 kg? That is the area under the density to the left of 3, a trapezium. It has parallel sides {m:f(1)=frac(1, 12)} and {m:f(3)=frac(1, 4)}, and width 2, so its area is {m:frac(1, 2)*(frac(1, 12)+frac(1, 4))*2=frac(1, 3)}.</p>
+    <p>Do the same for every value in place of 3 and you have a function of that value. It is called the cumulative distribution function.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:cumulative-distribution-function|cumulative distribution function} of {m:X} is</p>
+      <p>{md:F(x)=P(X<=x)}</p>
+      <ul class="tick">
+        <li>{m:F(x)} is the area under the density from the start of the interval up to {m:x}: the area so far.</li>
+        <li>Below the interval {m:F(x)=0}, and above it {m:F(x)=1}.</li>
+        <li>{m:F(x)} never decreases as {m:x} increases, and its values are always from 0 to 1.</li>
+        <li>The probability above a value is what is left: {m:P(X>x)=1-F(x)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: F(4) as an area</h3>
+      <p>For the parcels, find {m:F(4)}.</p>
+      <ol class="steps"><li>{m:f(1)=frac(1, 12)} and {m:f(4)=frac(4, 12)=frac(1, 3)}.</li><li>The area from 1 to 4 is a trapezium of width 3: {m:frac(1, 2)*(frac(1, 12)+frac(1, 3))*3=frac(5, 8)}.</li></ol>
+      <p>So {m:F(4)=0.625}: 62.5% of parcels weigh at most 4 kg.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: F outside the interval</h3>
+      <p>Parcels weigh from 1 to 5 kg. Find {m:F(0.5)} and {m:F(8)}.</p>
+      <ol class="steps"><li>No parcel weighs 0.5 kg or less, so {m:F(0.5)=P(X<=0.5)=0}.</li><li>Every parcel weighs 8 kg or less, so {m:F(8)=P(X<=8)=1}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has density {m:f(x)=frac(x, 50)} for {m:x} from 0 to 10. Find {m:F(4)}.</p>
+      <ol class="steps"><li>The density at 4 is {m:f(4)=} <span class="blank" data-answers="0.08">___</span>.</li><li>The area from 0 to 4 is a triangle: {m:F(4)=frac(1, 2)*4*0.08=} <span class="blank" data-answers="0.16">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:f(4)=frac(4, 50)=0.08}, and {m:frac(1, 2)*4*0.08=0.16}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the area so far</h2>
+    <div class="q" data-answers="0.38" data-mode="value">
+      <p class="qtext">{m:X} is a continuous random variable with {m:F(4)=0.62}. Find {m:P(X>4)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:F(4)} is the probability up to 4.</li><li>The two probabilities, up to 4 and above 4, add up to what?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.62">That is {m:P(X<=4)}. The question asks for the probability above 4.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>4)=1-F(4)=1-0.62=0.38}.</p></div>
+    </div>
+    <div class="q" data-answers="0.25;1/4" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(x, 98)} for {m:x} from 0 to 14. Find {m:F(7)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>The area from 0 to 7 is a triangle.</li><li>Find the height of the triangle: the density at 7.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0714;0.071;0.07143;1/14">That is the density at 7, a height. {m:F(7)} is the area, so multiply by half the width.</li>
+      </ul>
+      <div class="solution"><p>{m:f(7)=frac(7, 98)=frac(1, 14)}, and the triangle has base 7, so its area is {m:frac(1, 2)*7*frac(1, 14)=0.25}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement is true of every cumulative distribution function {m:F}?</p>
+      <ul class="options">
+        <li data-correct>{m:F(x)} never decreases as {m:x} increases</li>
+        <li data-why="F(x) is a probability up to x, so it is never more than 1 and it keeps growing, not shrinking.">{m:F(x)} decreases after the median</li>
+        <li data-why="P(X = x) is 0 for a continuous variable. F(x) is the probability of everything up to x.">{m:F(x)=P(X=x)}</li>
+      </ul>
+      <ol class="ladder"><li>Each extra bit of {m:x} adds area. Can area be taken away?</li><li>What is {m:F(x)} for a very large {m:x}?</li></ol>
+      <div class="solution"><p>Moving {m:x} to the right adds area, never takes it away, so {m:F(x)} only stays level or rises.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} takes values from 2 to 9. What are {m:F(1)} and {m:F(10)}?</p>
+      <ul class="options">
+        <li data-correct>{m:F(1)=0} and {m:F(10)=1}</li>
+        <li data-why="F(10) is the probability that X is at most 10, which is certain, so 1. F(1) is 0, not 1.">{m:F(1)=1} and {m:F(10)=0}</li>
+        <li data-why="They are not 0.5. F(1) is 0 because X cannot be 1 or less, and F(10) is 1.">Both are 0.5</li>
+      </ul>
+      <ol class="ladder"><li>Can {m:X} be 1 or less?</li><li>Is {m:X} always 10 or less?</li></ol>
+      <div class="solution"><p>{m:X} is never 1 or less, so {m:F(1)=0}. It is always 10 or less, so {m:F(10)=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. From f to F</h2>
+    <p><b>An example first.</b> For the parcels, the area up to {m:x} is the area of a trapezium whose width is {m:x-1}. Integrating gives the same area for every {m:x} at once: {m:F(x)=int(1, x) frac(t, 12) dt=frac(x^2-1, 24)}. Put {m:x=3} in and you get {m:frac(8, 24)=frac(1, 3)}, the area from lesson 1.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a density that starts at {m:a}, integrate it from {m:a} up to {m:x}:</p>
+      <p>{md:F(x)=int(a, x) f(t) dt}</p>
+      <ul class="tick">
+        <li>The letter inside the integral must differ from the upper limit, so the integral is written with {m:t} and {m:dt}, while {m:x} is the upper limit.</li>
+        <li>The lower limit {m:a} is the start of the interval. Taking away the antiderivative at {m:a} is what makes {m:F(a)=0}.</li>
+        <li>Give {m:F} in three parts: 0 below {m:a}, the formula from {m:a} to {m:b}, and 1 above {m:b}. Check that the formula gives 1 at {m:x=b}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: F for a linear density</h3>
+      <p>The parcel mass has density {m:f(x)=frac(x, 12)} for {m:x} from 1 to 5. Find {m:F(x)}.</p>
+      <ol class="steps"><li>{m:F(x)=int(1, x) frac(t, 12) dt=[frac(t^2, 24)]_1^x=frac(x^2, 24)-frac(1, 24)}.</li><li>So {m:F(x)=0} for {m:x<1}, {m:F(x)=frac(x^2-1, 24)} for {m:x} from 1 to 5, and {m:F(x)=1} for {m:x>5}.</li><li>Check the end of the interval: {m:F(5)=frac(25-1, 24)=1}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic density that starts at 1</h3>
+      <p>{m:X} has density {m:f(x)=frac(3x^2, 26)} for {m:x} from 1 to 3. Find {m:F(x)}.</p>
+      <ol class="steps"><li>{m:F(x)=int(1, x) frac(3t^2, 26) dt=[frac(t^3, 26)]_1^x=frac(x^3-1, 26)}.</li><li>Check: {m:F(1)=0} and {m:F(3)=frac(27-1, 26)=1}.</li></ol>
+      <p>Without the {m:-1} the function would start at {m:frac(1, 26)} instead of 0.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has density {m:f(x)=frac(2x, 25)} for {m:x} from 0 to 5. Find {m:F(x)}, then {m:F(3)}.</p>
+      <ol class="steps"><li>An antiderivative of {m:frac(2t, 25)} is {m:t^2} divided by <span class="blank" data-answers="25">___</span>.</li><li>It is 0 at {m:t=0}, so {m:F(x)=frac(x^2, 25)} and {m:F(3)=frac(9, 25)=} <span class="blank" data-answers="0.36">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>An antiderivative of {m:frac(2t, 25)} is {m:frac(t^2, 25)}, which is 0 at {m:t=0}. Then {m:frac(9, 25)=0.36}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from f to F</h2>
+    <div class="q" data-answers="0.512;64/125" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(3x^2, 125)} for {m:x} from 0 to 5. Find {m:F(4)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the density from 0 to {m:x}.</li><li>Put {m:x=4} into your {m:F(x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.384;48/125">That is the density {m:f(4)}, a height. {m:F(4)} is the integral up to 4.</li>
+      </ul>
+      <div class="solution"><p>{m:F(x)=frac(x^3, 125)}, so {m:F(4)=frac(64, 125)=0.512}.</p></div>
+    </div>
+    <div class="q" data-answers="x^5/32;(1/32)x^5;0.03125x^5" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(5x^4, 32)} for {m:x} from 0 to 2. Find {m:F(x)} for {m:x} from 0 to 2. Type it in {m:x}, such as <span class="typed">x^2/5</span>.</p>
+      <ol class="ladder"><li>Integrate {m:frac(5t^4, 32)} from 0 to {m:x}.</li><li>What do you get when you integrate {m:t^4}, and what happens to the 5?</li></ol>
+      <ul class="wrong">
+        <li data-if="5x^5/32;5*x^5/32">The 5 in {m:5t^4} cancels the 5 from integrating: the integral of {m:5t^4} is {m:t^5}.</li>
+      </ul>
+      <div class="solution"><p>{m:F(x)=[frac(t^5, 32)]_0^x=frac(x^5, 32)}. Check: {m:F(2)=frac(32, 32)=1}.</p></div>
+    </div>
+    <div class="q" data-answers="0.25;1/4" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(x-1, 8)} for {m:x} from 1 to 5. Find {m:F(3)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Integrate {m:frac(x-1, 8)}: each term in turn.</li><li>Work the antiderivative out at 3, then take away its value at 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1875;3/16">That is the antiderivative at 3 only. Take away its value at the start of the interval, 1.</li>
+      </ul>
+      <div class="solution"><p>The antiderivative is {m:frac(1, 8)(frac(x^2, 2)-x)}, which is {m:frac(1, 8)(4.5-3)=frac(3, 16)} at 3 and {m:frac(1, 8)(0.5-1)=-frac(1, 16)} at 1. So {m:F(3)=frac(3, 16)+frac(1, 16)=0.25}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} has density {m:f(x)} for {m:x} from 2 to 6. Which is the correct way to write {m:F(x)} for {m:x} in that interval?</p>
+      <ul class="options">
+        <li data-correct>{m:int(2, x) f(t) dt}</li>
+        <li data-why="The letter x is used as the limit and also inside the integral, so it means two things at once. Use a different letter inside.">{m:int(2, x) f(x) dx}</li>
+        <li data-why="Integrating from 0 would include area where the density is 0, and would not start the area at the start of the interval.">{m:int(0, x) f(t) dt}</li>
+      </ul>
+      <ol class="ladder"><li>Where does the density start?</li><li>Which letter should the variable inside the integral be?</li></ol>
+      <div class="solution"><p>The area so far starts at 2, and the letter inside is {m:t}, since {m:x} is already the upper limit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. From F back to f</h2>
+    <p><b>An example first.</b> Integrating {m:f} gives {m:F}, so differentiating {m:F} gives {m:f} back. The rate at which the area so far grows is the height of the curve there. For the parcels, {m:F(x)=frac(x^2-1, 24)}, and its derivative is {m:frac(2x, 24)=frac(x, 12)}, the density we started with.</p>
+    <div class="key">
+      <p><b>Key idea:</b> on each interval where {m:F} is given by a formula,</p>
+      <p>{md:f(x)=F'(x)}</p>
+      <ul class="tick">
+        <li>{m:f(x)} is 0 outside the interval where {m:F} rises.</li>
+        <li>A check: {m:F} must be 0 at the start of the interval and 1 at the end, and the derivative must never be negative.</li>
+        <li>If the end value is not 1, or the derivative goes negative, the function is not a cumulative distribution function.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: differentiating a cubic</h3>
+      <p>{m:X} has cumulative distribution function {m:F(x)=frac(3x^2-x^3, 4)} for {m:x} from 0 to 2. Find {m:f(x)}.</p>
+      <ol class="steps"><li>{m:f(x)=F'(x)=frac(6x-3x^2, 4)=frac(3x(2-x), 4)}.</li><li>This is never negative for {m:x} from 0 to 2.</li><li>Check the ends: {m:F(0)=0} and {m:F(2)=frac(12-8, 4)=1}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power of x</h3>
+      <p>{m:X} has {m:F(x)=frac(x^4, 16)} for {m:x} from 0 to 2. Find {m:f(x)}.</p>
+      <ol class="steps"><li>{m:f(x)=frac(4x^3, 16)=frac(x^3, 4)}.</li><li>Check: {m:F(2)=frac(16, 16)=1}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has {m:F(x)=frac(x^2-1, 15)} for {m:x} from 1 to 4. Find {m:f(x)}.</p>
+      <ol class="steps"><li>The derivative of {m:x^2-1} is {m:2x}, and {m:f(x)=} that over <span class="blank" data-answers="15">___</span>.</li><li>Check the end: {m:F(4)=frac(16-1, 15)=} <span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The derivative of {m:x^2-1} is {m:2x}, and the 15 stays. {m:frac(15, 15)=1}, as it must.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from F back to f</h2>
+    <div class="q" data-answers="x^2/9;(1/9)x^2" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^3, 27)} for {m:x} from 0 to 3. Find {m:f(x)} for {m:x} from 0 to 3. Type it in {m:x}, such as <span class="typed">x^2/5</span>.</p>
+      <ol class="ladder"><li>Multiply by the power, then take 1 off the power.</li><li>Keep the 27 in the denominator.</li></ol>
+      <ul class="wrong">
+        <li data-if="x^4/108">That integrates. To go from {m:F} to {m:f}, differentiate.</li>
+      </ul>
+      <div class="solution"><p>{m:f(x)=frac(3x^2, 27)=frac(x^2, 9)}.</p></div>
+    </div>
+    <div class="q" data-answers="1.125;9/8" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=3x^2-2x^3} for {m:x} from 0 to 1. Find {m:f(0.25)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>First find {m:f(x)}.</li><li>Then put {m:x=0.25} into it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.15625;5/32">That is {m:F(0.25)}, a probability. {m:f(0.25)} comes from the derivative.</li>
+      </ul>
+      <div class="solution"><p>{m:f(x)=6x-6x^2}, so {m:f(0.25)=1.5-0.375=1.125}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student says that {m:F(x)=frac(x^2, 8)} for {m:x} from 0 to 3, and {m:F(x)=1} for {m:x>3}, is a cumulative distribution function. Is that right?</p>
+      <ul class="options">
+        <li data-correct>No: {m:F(3)=frac(9, 8)}, which is more than 1, and then {m:F} drops to 1</li>
+        <li data-why="F has to reach 1 at the end of the interval, not before it or after it, and it can never be more than 1.">Yes: it is 0 at the start and 1 at the end</li>
+        <li data-why="The derivative x/4 is never negative, so that is not the problem. The problem is the value at the end.">No: its derivative is negative</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:F(3)} from the formula.</li><li>Can a probability be more than 1?</li></ol>
+      <div class="solution"><p>{m:F(3)=frac(9, 8)>1}, and a probability is never more than 1. Also {m:F} would have to drop from {m:frac(9, 8)} to 1, but it can never decrease.</p></div>
+    </div>
+    <div class="q" data-answers="0.1;1/10" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^4, 625)} for {m:x} from 0 to 5. Find {m:f(2.5)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Differentiate {m:frac(x^4, 625)}.</li><li>Put {m:x=2.5} into the result.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0625;1/16">That is {m:F(2.5)}. {m:f(2.5)} comes from the derivative.</li>
+      </ul>
+      <div class="solution"><p>{m:f(x)=frac(4x^3, 625)}, so {m:f(2.5)=frac(4*15.625, 625)=0.1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Probabilities from F</h2>
+    <p><b>An example first.</b> For the parcels, {m:F(4)=frac(15, 24)} and {m:F(2)=frac(3, 24)}. The area up to 4 includes the area up to 2, so the area between 2 and 4 is what is left after taking the smaller one away: {m:frac(15, 24)-frac(3, 24)}. No integral is needed once {m:F} is known.</p>
+    <div class="key">
+      <p><b>Key idea:</b> with {m:F} known, probabilities are subtractions:</p>
+      <ul class="tick">
+        <li>{m:P(X<a)=P(X<=a)=F(a)}.</li>
+        <li>{m:P(X>a)=1-F(a)}.</li>
+        <li>{m:P(a<X<b)=F(b)-F(a)}: the bigger {m:F} minus the smaller.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a probability between two values</h3>
+      <p>The parcel mass has {m:F(x)=frac(x^2-1, 24)} for {m:x} from 1 to 5. Find {m:P(2<X<4)}.</p>
+      <ol class="steps"><li>{m:F(4)=frac(16-1, 24)=frac(15, 24)} and {m:F(2)=frac(4-1, 24)=frac(3, 24)}.</li><li>{m:P(2<X<4)=frac(15, 24)-frac(3, 24)=frac(12, 24)=0.5}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a probability above a value</h3>
+      <p>Find {m:P(X>3)} for the same parcels.</p>
+      <ol class="steps"><li>{m:F(3)=frac(9-1, 24)=frac(8, 24)}.</li><li>{m:P(X>3)=1-frac(8, 24)=frac(16, 24)=frac(2, 3)}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has {m:F(x)=frac(x^2, 100)} for {m:x} from 0 to 10. Find {m:P(3<X<7)}.</p>
+      <ol class="steps"><li>{m:F(7)=frac(49, 100)=} <span class="blank" data-answers="0.49">___</span>, and {m:F(3)=0.09}.</li><li>{m:P(3<X<7)=0.49-0.09=} <span class="blank" data-answers="0.4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(49, 100)=0.49} and {m:frac(9, 100)=0.09}, so the probability is {m:0.49-0.09=0.4}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: probabilities from F</h2>
+    <div class="q" data-answers="0.5625;9/16" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(8x-x^2, 16)} for {m:x} from 0 to 4. Find {m:P(X>1)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:F(1)}.</li><li>Above a value, the probability is what is left of the total of 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4375;7/16">That is {m:F(1)}, the probability of 1 or less. The question asks for above 1.</li>
+      </ul>
+      <div class="solution"><p>{m:F(1)=frac(8-1, 16)=frac(7, 16)}, so {m:P(X>1)=1-frac(7, 16)=0.5625}.</p></div>
+    </div>
+    <div class="q" data-answers="0.703125;45/64" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x(16-x), 64)} for {m:x} from 0 to 8. Find {m:P(1<X<6)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Which two values of {m:F} give the probability between two values?</li><li>Work each one out from the formula.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9375;15/16">That is {m:F(6)} alone, the probability of 6 or less. Take away {m:F(1)} as well.</li>
+      </ul>
+      <div class="solution"><p>{m:F(6)=frac(6*10, 64)=frac(60, 64)} and {m:F(1)=frac(1*15, 64)=frac(15, 64)}, so {m:P(1<X<6)=frac(45, 64)=0.703125}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} is continuous. Which of these is equal to {m:P(X<3)}?</p>
+      <ul class="options">
+        <li data-correct>{m:F(3)} on its own, with nothing taken away</li>
+        <li data-why="That is the probability of more than 3.">{m:1-F(3)}</li>
+        <li data-why="The probability that X is below 3 is the probability up to 3, which is F(3) on its own, with nothing taken away.">{m:F(3)-F(2)}</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:F(3)} mean in words?</li><li>For a continuous variable, does it matter whether 3 is included?</li></ol>
+      <div class="solution"><p>{m:F(3)=P(X<=3)}, and for a continuous variable {m:P(X<3)} is the same.</p></div>
+    </div>
+    <div class="q" data-answers="0.578125;37/64" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^3, 64)} for {m:x} from 0 to 4. Find {m:P(X>3)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:F(3)}.</li><li>Take it away from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.421875;27/64">That is {m:F(3)}, the probability of 3 or less. The question asks for above 3.</li>
+      </ul>
+      <div class="solution"><p>{m:F(3)=frac(27, 64)}, so {m:P(X>3)=1-frac(27, 64)=frac(37, 64)=0.578125}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Medians, quartiles and percentiles</h2>
+    <p><b>An example first.</b> A random variable has {m:F(x)=frac(x^2+2x, 8)} for {m:x} from 0 to 2, so {m:f(x)=frac(x+1, 4)}. The median is the value with half the probability below it, which is where the area so far reaches 0.5: the dashed line in the picture marks it.</p>
+    <figure class="figure-lg">{fig:cumulative-distribution-functions-median}<figcaption>The density {m:f} (solid) and the cumulative distribution function {m:F} (dashed), with the median marked. {m:F} reaches 0.5 where the line is.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the median {m:m}, quartiles and percentiles are found by solving an equation in {m:F}. The {term:median-of-a-distribution|median} of a continuous variable is not the mode or the middle of the interval.</p>
+      <ul class="tick">
+        <li>The median {m:m} has {m:F(m)=0.5}.</li>
+        <li>The lower {term:quartile|quartile} has {m:F=0.25} and the upper quartile has {m:F=0.75}. The interquartile range is the upper quartile minus the lower.</li>
+        <li>The {m:p}th {term:percentile|percentile} has {m:F=frac(p, 100)}.</li>
+        <li>Solve the equation, then keep only the root inside the interval.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a median from a quadratic equation</h3>
+      <p>Find the median of {m:X}, where {m:F(x)=frac(x^2+2x, 8)} for {m:x} from 0 to 2. Give it to 3 significant figures.</p>
+      <ol class="steps"><li>{m:F(m)=0.5} gives {m:m^2+2m=4}, so {m:m^2+2m-4=0}.</li><li>The quadratic formula gives {m:m=frac(-2+-sqrt(4+16), 2)=-1+-sqrt(5)}, which is 1.236 or {m:-3.236}.</li><li>Only 1.236 lies between 0 and 2. The median is 1.24.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: quartiles and the interquartile range</h3>
+      <p>The parcel mass has {m:F(x)=frac(x^2-1, 24)} for {m:x} from 1 to 5. Find the quartiles and the interquartile range, to 3 significant figures.</p>
+      <ol class="steps"><li>Lower quartile: {m:frac(x^2-1, 24)=0.25} gives {m:x^2=7}, so {m:x=2.6458}.</li><li>Upper quartile: {m:frac(x^2-1, 24)=0.75} gives {m:x^2=19}, so {m:x=4.3589}.</li><li>The interquartile range is {m:4.3589-2.6458=1.7131}, which is 1.71.</li></ol>
+      <p>Both roots are between 1 and 5. The negative square roots are outside the interval.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has {m:F(x)=frac(x^2-1, 48)} for {m:x} from 1 to 7. Find the median.</p>
+      <ol class="steps"><li>{m:frac(m^2-1, 48)=0.5} gives {m:m^2-1=24}, so {m:m^2=} <span class="blank" data-answers="25">___</span>.</li><li>The root inside the interval is {m:m=} <span class="blank" data-answers="5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.5*48=24} and {m:24+1=25}, so {m:m=5}, which is between 1 and 7. The root {m:-5} is outside the interval.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: medians, quartiles and percentiles</h2>
+    <div class="q" data-answers="4.95" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^2, 49)} for {m:x} from 0 to 7. Find the median, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Set {m:F(m)} equal to the value that makes half the probability.</li><li>Solve for {m:m^2}, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.5">That is the middle of the interval. The median depends on {m:F}: solve {m:F(m)=0.5}.</li>
+        <li data-if="24.5">That is {m:m^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(m^2, 49)=0.5} gives {m:m^2=24.5}, so {m:m=4.9497}, which is 4.95 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.79" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^4, 81)} for {m:x} from 0 to 3. Find the upper quartile, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The upper quartile has {m:F=0.75}.</li><li>Solve for {m:x^4}, then take the fourth root.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.25">That takes 0.75 of the interval. The upper quartile solves {m:F(x)=0.75}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(x^4, 81)=0.75} gives {m:x^4=60.75}, so {m:x=2.7918}, which is 2.79 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.823" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^2+x, 6)} for {m:x} from 0 to 2. Find the lower quartile, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Set {m:F} equal to 0.25 and rearrange to a quadratic equal to 0.</li><li>Use the quadratic formula, and keep the root inside the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.82;-1.823">That root is negative, outside the interval from 0 to 2. Use the other root.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2+x=1.5}, so {m:x^2+x-1.5=0} and {m:x=frac(-1+-sqrt(7), 2)}, which is 0.8229 or {m:-1.8229}. Only 0.8229 is in the interval, so the lower quartile is 0.823.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which gives the median of {m:X}?</p>
+      <ul class="options">
+        <li data-correct>The value {m:m} for which {m:F(m)=0.5}</li>
+        <li data-why="F(0.5) is the probability of 0.5 or less, not the value that splits the probability in half.">{m:F(0.5)}</li>
+        <li data-why="The middle of the interval is not the median unless the density is symmetrical.">The middle of the interval</li>
+      </ul>
+      <ol class="ladder"><li>The median has half of the probability below it.</li><li>Which function gives the probability below a value?</li></ol>
+      <div class="solution"><p>Half the probability lies below the median, so {m:F(m)=0.5}, which is solved for {m:m}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. F in pieces</h2>
+    <p><b>An example first.</b> A density can have two formulas, one on each side of a join. Then {m:F} has two formulas too. Up to the join it is the integral from the start. After the join, the area already collected before it has to be counted again.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:x} after the join {m:x=j}, the area so far is the area up to the join plus the new area:</p>
+      <p>{md:F(x)=F(j)+int(j, x) f(t) dt}</p>
+      <ul class="tick">
+        <li>Work out {m:F(j)} from the first piece before starting the second.</li>
+        <li>The two formulas must agree at the join, and the second must be 1 at the end of the interval.</li>
+        <li>To find a median or a quartile, first decide which piece it is in: compare {m:F(j)} with the probability wanted.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: F for a density with two pieces</h3>
+      <p>{m:X} has density {m:f(x)=frac(2x, 15)} for {m:x} from 0 to 3 and {m:f(x)=frac(5-x, 5)} for {m:x} from 3 to 5. Find {m:F(x)}.</p>
+      <ol class="steps"><li>For {m:x} from 0 to 3: {m:F(x)=int(0, x) frac(2t, 15) dt=frac(x^2, 15)}, so {m:F(3)=frac(9, 15)=0.6}.</li><li>For {m:x} from 3 to 5: {m:F(x)=0.6+int(3, x) frac(5-t, 5) dt=0.6+frac(1, 5)[5t-frac(t^2, 2)]_3^x}.</li><li>{m:frac(1, 5)(5x-frac(x^2, 2)-10.5)=x-frac(x^2, 10)-2.1}, so {m:F(x)=x-frac(x^2, 10)-1.5}.</li><li>Check: {m:F(3)=3-0.9-1.5=0.6}, and {m:F(5)=5-2.5-1.5=1}.</li></ol>
+      <p>{m:F(x)=0} below 0 and 1 above 5. Leaving out the 0.6 would give a second piece that ends at 0.4, not 1.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which piece holds the median?</h3>
+      <p>Find the median of the same {m:X}, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:F(3)=0.6}, which is more than 0.5, so the median is before the join, in the first piece.</li><li>{m:frac(m^2, 15)=0.5} gives {m:m^2=7.5}, so {m:m=2.7386}.</li><li>This is between 0 and 3. The median is 2.74.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has density {m:f(x)=0.3} for {m:x} from 0 to 1 and {m:f(x)=0.14} for {m:x} from 1 to 6. Find {m:F(3)}.</p>
+      <ol class="steps"><li>{m:F(1)=0.3*1=} <span class="blank" data-answers="0.3">___</span>.</li><li>{m:F(3)=F(1)+0.14*2=} <span class="blank" data-answers="0.58">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The first piece is a rectangle of area {m:0.3*1=0.3}. The second adds a rectangle of width 2 and height 0.14, which is 0.28, and {m:0.3+0.28=0.58}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: F in pieces</h2>
+    <div class="q" data-answers="0.6875;11/16" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(x, 4)} for {m:x} from 0 to 2 and {m:f(x)=frac(1, 8)} for {m:x} from 2 to 6. Find {m:F(3.5)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:F(2)} from the first piece.</li><li>Add the area of the second piece from 2 to 3.5.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1875;3/16">That is the area of the second piece only. Add {m:F(2)}, the area already collected.</li>
+      </ul>
+      <div class="solution"><p>{m:F(2)=frac(4, 8)=0.5}. The second piece adds {m:frac(1, 8)*1.5=frac(3, 16)}. So {m:F(3.5)=frac(1, 2)+frac(3, 16)=0.6875}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A density has two pieces joined at {m:x=3}, and {m:F(3)=0.7}. In which piece is the median?</p>
+      <ul class="options">
+        <li data-correct>The first piece, before 3</li>
+        <li data-why="F is already 0.7 at 3, which is above 0.5, so the median is reached before the join.">The second piece, after 3</li>
+        <li data-why="The median is not at the join: F(3) is 0.7, not 0.5.">At the join itself</li>
+      </ul>
+      <ol class="ladder"><li>The median has {m:F=0.5}.</li><li>{m:F} only grows. Which side of 3 is 0.5 on?</li></ol>
+      <div class="solution"><p>{m:F} is 0.7 at 3, and it only increases from 0 on the way there, so it passed 0.5 before 3.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=0.2} for {m:x} from 0 to 2 and {m:f(x)=0.1} for {m:x} from 2 to 8. Find the median. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:F(2)} and compare it with 0.5.</li><li>How much more area is needed, and how wide is a strip of that area?</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That uses the first piece, but {m:F(2)=0.4} is less than 0.5, so the median is after the join.</li>
+      </ul>
+      <div class="solution"><p>{m:F(2)=0.2*2=0.4}, and 0.1 more is needed. The second piece has height 0.1, so it needs width 1, and {m:m=2+1=3}.</p></div>
+    </div>
+    <div class="q" data-answers="0.859375;55/64" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(3x, 32)} for {m:x} from 0 to 4 and {m:f(x)=frac(8-x, 32)} for {m:x} from 4 to 8. Find {m:F(5)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:F(4)} from the first piece.</li><li>Add the area of the second piece from 4 to 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.109375;7/64">That is the area of the second piece only. Add {m:F(4)}, the area already collected.</li>
+      </ul>
+      <div class="solution"><p>{m:F(4)=[frac(3x^2, 64)]_0^4=0.75}. The second piece adds {m:frac(1, 32)[8t-frac(t^2, 2)]_4^5=frac(27.5-24, 32)=frac(7, 64)}. So {m:F(5)=0.75+frac(7, 64)=0.859375}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Part discrete, part continuous [AQA]</h2>
+    <p>This lesson is for AQA. The other boards do not list it, so their students can skip it. Check your own board&rsquo;s specification.</p>
+    <p><b>An example first.</b> At a ticket window, there is sometimes nobody ahead, so the waiting time {m:X} minutes is exactly 0 with probability 0.3. Otherwise the wait is any positive time. The variable is part discrete (the single value 0 with positive probability) and part continuous. Its density alone cannot show the 0.3, but {m:F} can: it jumps up by 0.3 at {m:x=0}, then rises smoothly.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:P(X=s)} is more than 0, the graph of {m:F} jumps up by {m:P(X=s)} at {m:x=s}.</p>
+      <ul class="tick">
+        <li>{m:F(s)} includes the jump: it is the value after the jump, since {m:F(s)=P(X<=s)}.</li>
+        <li>For {m:x} above the jump, add the continuous area to the jump, as with the join in lesson 6.</li>
+        <li>The continuous part has total area 1 minus the probability held at the single value.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a waiting time that is zero with probability 0.3</h3>
+      <p>{m:P(X=0)=0.3}. Otherwise {m:X} has density {m:f(x)=frac(7x, 80)} for {m:x} from 0 to 4. Find {m:F(x)}, then {m:P(X<=2)} and {m:P(0<X<=2)}.</p>
+      <ol class="steps"><li>The continuous part has area {m:int(0, 4) frac(7x, 80) dx=frac(7*16, 160)=0.7}, which with 0.3 makes 1.</li><li>For {m:x} from 0 to 4: {m:F(x)=0.3+int(0, x) frac(7t, 80) dt=0.3+frac(7x^2, 160)}. {m:F(x)=0} for {m:x<0}, and {m:F(x)=1} for {m:x>4}.</li><li>{m:P(X<=2)=F(2)=0.3+frac(28, 160)=0.475}.</li><li>{m:P(0<X<=2)=F(2)-F(0)=0.475-0.3=0.175}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:P(X=0)=0.4}, and otherwise {m:X} has density {m:f(x)=0.048x} for {m:x} from 0 to 5. Find {m:F(3)}.</p>
+      <ol class="steps"><li>{m:F(0)=} <span class="blank" data-answers="0.4">___</span>, the jump at 0.</li><li>{m:F(3)=0.4+int(0, 3) 0.048t dt=0.4+0.024*9=} <span class="blank" data-answers="0.616">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.024*9=0.216}, and {m:0.4+0.216=0.616}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: part discrete, part continuous [AQA]</h2>
+    <div class="q" data-answers="0.4375;7/16" data-mode="value">
+      <p class="qtext">[AQA] {m:P(X=0)=0.25}, and otherwise {m:X} has density {m:f(x)=frac(x, 6)} for {m:x} from 0 to 3. Find {m:F(1.5)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:F} starts with the jump at 0.</li><li>Add the area of the density from 0 to 1.5.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1875;3/16">That leaves out the 0.25 held at 0. Add the jump.</li>
+        <li data-if="0.25;1/4">That is only the jump. Add the continuous area from 0 to 1.5 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:F(x)=0.25+frac(x^2, 12)}, so {m:F(1.5)=0.25+frac(2.25, 12)=0.4375}.</p></div>
+    </div>
+    <div class="q" data-answers="2.45" data-mode="value">
+      <p class="qtext">[AQA] {m:P(X=0)=0.2}, and otherwise {m:X} has density {m:f(x)=0.1x} for {m:x} from 0 to 4. Find the median, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:F(x)} for {m:x} from 0 to 4, including the jump.</li><li>Set it equal to 0.5.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is {m:m^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:F(x)=0.2+0.05x^2}. {m:0.2+0.05m^2=0.5} gives {m:m^2=6}, so {m:m=2.4495}, which is 2.45 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">[AQA] {m:X} is part discrete and part continuous, and {m:F} jumps from 0 to 0.15 at {m:x=0}. What does that tell you?</p>
+      <ul class="options">
+        <li data-correct>{m:P(X=0)=0.15}</li>
+        <li data-why="A jump is not a rate of change. A jump of 0.15 in F is an amount of probability at one value.">{m:f(0)=0.15}</li>
+        <li data-why="The jump is the probability of X being exactly 0, not the probability of being positive.">{m:P(X>0)=0.15}</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:F(x)} measure immediately below 0, and at 0?</li><li>What lies between those two values?</li></ol>
+      <div class="solution"><p>Immediately below 0, {m:F=0}. At 0 it is 0.15. The difference is the probability that {m:X} is exactly 0.</p></div>
+    </div>
+    <div class="q" data-answers="0.208;26/125" data-mode="value">
+      <p class="qtext">[AQA] {m:P(X=0)=0.35}, and otherwise {m:X} has density {m:f(x)=0.052x} for {m:x} from 0 to 5. Find {m:P(1<X<=3)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:F(x)} for {m:x} from 0 to 5, including the jump.</li><li>The probability between two values is {m:F(3)-F(1)}. Does the jump at 0 stay in it?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.584;73/125">That is {m:F(3)} alone, the probability of 3 or less. Take away {m:F(1)} as well.</li>
+        <li data-if="0.558;279/500">That adds the 0.35 held at 0 to the area between 1 and 3. The jump is in both {m:F(3)} and {m:F(1)}, so it cancels.</li>
+      </ul>
+      <div class="solution"><p>{m:F(x)=0.35+0.026x^2}, so {m:F(3)=0.35+0.026*9=0.584} and {m:F(1)=0.35+0.026*1=0.376}. So {m:P(1<X<=3)=0.584-0.376=0.208}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the median back to a parameter</h2>
+    <p>So far you have started with {m:F} and found a median. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:F}, and a probability, to the value.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a known median, quartile or percentile to an unknown constant in {m:F}.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> put the known value into {m:F} and set it equal to the probability that goes with it (0.5 for a median, 0.25 or 0.75 for a quartile). That is an equation for the unknown constant. If the end of the interval is unknown too, set {m:F=1} there.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant from the median</h3>
+      <p>{m:X} has {m:F(x)=frac(x^2, c)} for {m:x} from 0 to {m:sqrt(c)}, and its median is 5. Find {m:c}.</p>
+      <ol class="steps"><li>{m:F(5)=0.5} gives {m:frac(25, c)=0.5}.</li><li>So {m:c=frac(25, 0.5)=50}.</li></ol>
+      <p>Check: the interval ends at {m:sqrt(50)=7.07}, and 5 is inside it.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant and the end of the interval</h3>
+      <p>{m:X} has {m:F(x)=frac(x^2-1, d)} for {m:x} from 1 to {m:u}, and its median is 3. Find {m:d} and {m:u}.</p>
+      <ol class="steps"><li>{m:F(3)=0.5} gives {m:frac(8, d)=0.5}, so {m:d=16}.</li><li>{m:F(u)=1} gives {m:u^2-1=16}, so {m:u^2=17} and {m:u=4.12}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has {m:F(x)=frac(x^3, c)} from 0 up to a limit, and its median is 3. Find {m:c}.</p>
+      <ol class="steps"><li>{m:F(3)=frac(3^3, c)}, and the numerator {m:3^3} is <span class="blank" data-answers="27">___</span>.</li><li>Setting it equal to 0.5 gives {m:c=frac(27, 0.5)=} <span class="blank" data-answers="54">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3^3=27}, and {m:frac(27, c)=0.5} gives {m:c=54}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^2, c)} from 0 up to a limit, and its upper quartile is 6. Find {m:c}. Type the number only.</p>
+      <ol class="ladder"><li>The upper quartile has {m:F=0.75}.</li><li>Put {m:x=6} in and solve for {m:c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That multiplies 36 by 0.75. {m:frac(36, c)=0.75} needs a division: {m:c=frac(36, 0.75)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(36, c)=0.75} gives {m:c=frac(36, 0.75)=48}.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^3, c)} from 0 up to a limit, and its lower quartile is 2. Find {m:c}. Type the number only.</p>
+      <ol class="ladder"><li>The lower quartile has {m:F=0.25}.</li><li>Work out {m:2^3} and solve for {m:c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That multiplies 8 by 0.25. Divide: {m:c=frac(8, 0.25)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(8, c)=0.25} gives {m:c=frac(8, 0.25)=32}.</p></div>
+    </div>
+    <div class="q" data-answers="7.94" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^2-9, d)} for {m:x} from 3 to {m:u}, and its median is 6. Find {m:u}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the median to find {m:d}.</li><li>Then {m:F(u)=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="63">That is {m:u^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:F(6)=0.5} gives {m:frac(27, d)=0.5}, so {m:d=54}. Then {m:F(u)=1} gives {m:u^2-9=54}, so {m:u^2=63} and {m:u=7.9373}, which is 7.94 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ola says:</b> {m:f(x)=frac(3x^2, 7)} for {m:x} from 1 to 2, so {m:F(x)=frac(x^3, 7)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The lower limit is missing: {m:F(x)=frac(x^3-1, 7)}, so that {m:F(1)=0}</li>
+        <li data-why="The 3 in 3t squared cancels with the 3 from integrating, so the denominator stays 7.">The denominator should be 21</li>
+        <li data-why="F must be 0 at the start of the interval, and Ola's function gives 1/7 at x = 1.">Nothing: {m:F} is an antiderivative of the density</li>
+      </ul>
+      <ol class="ladder"><li>What should {m:F(1)} be?</li><li>What does Ola&rsquo;s function give at {m:x=1}?</li></ol>
+      <div class="solution"><p>{m:F(x)=[frac(t^3, 7)]_1^x=frac(x^3-1, 7)}, which is 0 at 1 and 1 at 2.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Pip says:</b> {m:f(x)=0.4} for {m:x} from 0 to 1 and {m:f(x)=0.12} for {m:x} from 1 to 6. For {m:x} from 1 to 6, {m:F(x)=0.12(x-1)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>It leaves out {m:F(1)=0.4}: {m:F(x)=0.4+0.12(x-1)}</li>
+        <li data-why="The 0.12 is the density from 1 to 6 and is right. What is missing is the area collected before 1.">The density should be 0.4 all the way</li>
+        <li data-why="Pip's F(6) would be 0.6, but a cumulative distribution function ends at 1.">Nothing: F(6) is 0.6</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:F(6)} meant to be?</li><li>What does Pip&rsquo;s formula give at {m:x=6}?</li></ol>
+      <div class="solution"><p>Pip&rsquo;s {m:F(6)=0.6}, not 1, because the area 0.4 from the first piece is missing. With it, {m:F(6)=0.4+0.6=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Quinn says:</b> {m:F(x)=frac(x^2, 16)} for {m:x} from 0 to 4, so the median is {m:F(0.5)=frac(1, 64)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The median {m:m} solves {m:F(m)=0.5}</li>
+        <li data-why="F(0.5) = 1/64 is worked out correctly, but it is a probability, not a value of X.">{m:F(0.5)} should be worked out again</li>
+        <li data-why="The median depends on F. It is not the middle of the interval unless the density is symmetrical.">The median is half of 4</li>
+      </ul>
+      <ol class="ladder"><li>Is the median a probability or a value of {m:X}?</li><li>What probability is below the median?</li></ol>
+      <div class="solution"><p>The median is a value of {m:X}. It solves {m:frac(m^2, 16)=0.5}, so {m:m^2=8} and {m:m=2.83}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ravi says:</b> {m:F(x)=frac(x^2+3x, 10)} for {m:x} from 0 to 2. Setting {m:F(m)=0.5} gives {m:m=-4.19} or {m:m=1.19}, and the median is {m:-4.19}, the first. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:-4.19} is outside the interval from 0 to 2: the median is 1.19</li>
+        <li data-why="Both values cannot be the median. The median is a single value inside the interval.">Both roots are medians</li>
+        <li data-why="The quadratic formula is fine here. The slip is keeping a root outside the interval.">The quadratic formula cannot be used</li>
+      </ul>
+      <ol class="ladder"><li>Between which values does {m:X} lie?</li><li>Is {m:-4.19} in that range?</li></ol>
+      <div class="solution"><p>{m:X} lies between 0 and 2, so only {m:1.19} is possible.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Sam says:</b> {m:F(x)=frac(x^2, 9)} for {m:x} from 0 to 3, so {m:F(5)=0}, because the density is 0 above 3. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:F(5)=1}: all the probability is already collected by 3</li>
+        <li data-why="F(5) = 25/9 would be more than 1, which a probability cannot be. Above the interval, F stays at 1.">{m:F(5)=frac(25, 9)}</li>
+        <li data-why="F(x) is the area so far, not the height of the density, so it does not fall back to 0.">Nothing: F is 0 where the density is 0</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:F(5)} mean in words?</li><li>Is {m:X} certain to be 5 or less?</li></ol>
+      <div class="solution"><p>{m:X} is always 3 or less, so it is certainly 5 or less: {m:F(5)=P(X<=5)=1}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.64;16/25" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x(10-x), 25)} for {m:x} from 0 to 5. Find {m:P(X>1)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:F(1)}.</li><li>Above a value, take {m:F} away from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.36;9/25">That is {m:F(1)}, the probability of 1 or less. The question asks for above.</li>
+      </ul>
+      <div class="solution"><p>{m:F(1)=frac(1*9, 25)=0.36}, so {m:P(X>1)=1-0.36=0.64}.</p></div>
+    </div>
+    <div class="q" data-answers="3.57" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(3x^2, 37)} for {m:x} from 3 to 4. Find the median, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:F(x)}, starting the integral at 3.</li><li>Set {m:F(m)=0.5} and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.5">That is the middle of the interval. The median depends on the density: solve {m:F(m)=0.5}.</li>
+        <li data-if="45.5">That is {m:m^3}. Take the cube root.</li>
+      </ul>
+      <div class="solution"><p>{m:F(x)=frac(x^3-27, 37)}. {m:frac(m^3-27, 37)=0.5} gives {m:m^3=45.5}, so {m:m=3.5700}, which is 3.57 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.4;2/5" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=frac(x^3+x, 10)} for {m:x} from 0 to 2. Find {m:f(1)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Differentiate {m:F}.</li><li>Put {m:x=1} into the result.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2;1/5">That is {m:F(1)}, a probability. {m:f(1)} comes from the derivative.</li>
+      </ul>
+      <div class="solution"><p>{m:f(x)=frac(3x^2+1, 10)}, so {m:f(1)=frac(4, 10)=0.4}.</p></div>
+    </div>
+    <div class="q" data-answers="0.825" data-mode="value">
+      <p class="qtext">{m:X} has {m:F(x)=1-frac((4-x)^3, 64)} for {m:x} from 0 to 4. Find the median, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:F(m)=0.5} gives a value for {m:(4-m)^3}.</li><li>Take the cube root, then subtract from 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.17;3.175">That is {m:4-m}. Subtract it from 4 to get {m:m}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac((4-m)^3, 64)=0.5} gives {m:(4-m)^3=32}, so {m:4-m=3.1748} and {m:m=0.8252}, which is 0.825 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>The time, {m:X} seconds, that a computer takes to respond has cumulative distribution function {m:F(x)=0} for {m:x<0}, {m:F(x)=frac(x^2+6x, 40)} for {m:x} from 0 to 4, and {m:F(x)=1} for {m:x>4}.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that the probability density function is {m:f(x)=frac(x+3, 20)} for {m:x} from 0 to 4. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>How is {m:f} related to {m:F}?</li><li>Differentiate each term, then simplify.</li></ol>
+      <div class="solution">
+        <p>{m:f(x)=F'(x)=frac(2x+6, 40)=frac(x+3, 20)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating {m:F} to get {m:frac(2x+6, 40)}</li><li><b>A1</b> for simplifying to {m:frac(x+3, 20)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.325;13/40" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that the computer takes more than 3 seconds to respond, as an exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Work out {m:F(3)}.</li><li>Take it away from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.675;27/40">That is {m:F(3)}, the probability of 3 seconds or less. The question asks for more than 3.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F(3)=frac(9+18, 40)=0.675}, so {m:P(X>3)=1-0.675=0.325}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-F(3)}</li><li><b>A1</b> for 0.325</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.39" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the median of {m:X}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Set {m:F(m)=0.5} and rearrange to a quadratic equal to 0.</li><li>Solve it, and keep the root between 0 and 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0822;0.082;0.08221">That solves {m:m^2+6m=0.5}. Multiply 0.5 by 40 first: {m:m^2+6m=20}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(m^2+6m, 40)=0.5} gives {m:m^2+6m-20=0}, so {m:m=-3+-sqrt(29)}, which is 2.385 or {m:-8.385}. The median is 2.39.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:m^2+6m=20}</li><li><b>M1</b> for solving the quadratic, to get {m:-3+sqrt(29)}</li><li><b>A1</b> for 2.39, with the negative root rejected</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.36" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the lower quartile of {m:X}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The lower quartile has {m:F=0.25}.</li><li>Rearrange to a quadratic equal to 0 and solve it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25;1/4">That is the probability. The question asks for the value of {m:X} with that probability below it.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:q^2+6q=10}, so {m:q=-3+sqrt(19)=1.3589}, which is 1.36 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:q^2+6q=10}</li><li><b>A1</b> for 1.36</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (9 marks)</h3>
+    <p>The time, {m:X} minutes, that a customer takes to fill in a form has density {m:f(x)=frac(x, 20)} for {m:x} from 0 to 4, {m:f(x)=frac(10-x, 30)} for {m:x} from 4 to 10, and 0 otherwise.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:F(x)=1-frac((10-x)^2, 60)} for {m:x} from 4 to 10. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:F(4)} from the first piece.</li><li>Add the integral of the second piece from 4 to {m:x}.</li></ol>
+      <div class="solution">
+        <p>{m:F(4)=int(0, 4) frac(t, 20) dt=frac(16, 40)=0.4}. For {m:x} from 4 to 10, {m:F(x)=0.4+frac(1, 30)[10t-frac(t^2, 2)]_4^x=0.4+frac(1, 30)(10x-frac(x^2, 2)-32)=frac(x, 3)-frac(x^2, 60)-frac(2, 3)}. Also {m:1-frac((10-x)^2, 60)=1-frac(100-20x+x^2, 60)=frac(x, 3)-frac(x^2, 60)-frac(2, 3)}, so the two agree.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F(4)=0.4}</li><li><b>M1</b> for {m:0.4+int(4, x) frac(10-t, 30) dt} integrated</li><li><b>A1</b> for showing the result equals {m:1-frac((10-x)^2, 60)}, with no errors</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.15;3/20" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that a customer takes more than 7 minutes, as an exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the formula for the second piece.</li><li>The probability above 7 is {m:1-F(7)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.85;17/20">That is {m:F(7)}, the probability of 7 minutes or less. The question asks for more than 7.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X>7)=1-F(7)=frac((10-7)^2, 60)=frac(9, 60)=0.15}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-F(7)} using the second piece</li><li><b>A1</b> for 0.15</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.52" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the median of {m:X}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Compare {m:F(4)} with 0.5 to choose the piece.</li><li>Set that piece equal to 0.5 and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.48;5.477">That is {m:10-m}. Subtract it from 10 to get {m:m}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F(4)=0.4<0.5}, so the median is in the second piece: {m:frac((10-m)^2, 60)=0.5} gives {m:(10-m)^2=30}, so {m:10-m=5.4772} and {m:m=4.5228}, which is 4.52 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for using the second piece, with {m:(10-m)^2=30}</li><li><b>A1</b> for 4.52</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.16" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] A quarter of the customers take less than {m:q} minutes. Find {m:q}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Is 0.25 before or after {m:F(4)}?</li><li>Use the matching piece of {m:F}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is {m:q^2}. Take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F(4)=0.4>0.25}, so the quartile is in the first piece: {m:frac(q^2, 40)=0.25} gives {m:q^2=10} and {m:q=3.1623}, which is 3.16 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for using the first piece, {m:frac(q^2, 40)=0.25}</li><li><b>A1</b> for 3.16</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (6 marks) [AQA]</h3>
+    <p>A customer waits {m:X} minutes for a lift. With probability 0.1 the lift is already there, so {m:X=0}. Otherwise {m:X} has density {m:f(x)=0.072x} for {m:x} from 0 to 5.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] [AQA] Show that {m:F(x)=0.1+0.036x^2} for {m:x} from 0 to 5. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What is {m:F(0)}?</li><li>Add the integral of the density from 0 to {m:x}.</li></ol>
+      <div class="solution">
+        <p>{m:F(0)=0.1}, the probability held at 0. For {m:x} from 0 to 5, {m:F(x)=0.1+int(0, x) 0.072t dt=0.1+0.036x^2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F(0)=0.1} as the starting value</li><li><b>A1</b> for {m:0.1+0.036x^2}, shown with no errors</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.244" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] [AQA] Find the probability that the customer waits at most 2 minutes. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>This is {m:F(2)}.</li><li>Do not leave out the probability held at 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.144">That is the continuous part only. Add the 0.1 held at 0.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F(2)=0.1+0.036*4=0.244}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F(2)=0.1+0.036*4}</li><li><b>A1</b> for 0.244</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.576" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] [AQA] Find the probability that the customer waits more than 3 minutes. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Work out {m:F(3)}, including the 0.1.</li><li>Take it away from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.676">That leaves out the 0.1 held at 0 when working out {m:F(3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F(3)=0.1+0.036*9=0.424}, so {m:P(X>3)=1-0.424=0.576}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-F(3)} with {m:F(3)=0.1+0.036*9}</li><li><b>A1</b> for 0.576</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why integrating the density gives F.</b> {m:F(x)} is the area so far, and the area between two values is the integral between them. Starting the integral at the start of the interval collects all the area up to {m:x}.</li>
+      <li><b>Why differentiating F gives f.</b> Make {m:x} a little bigger and {m:F} grows by the thin strip of area that has been added, which is the height {m:f(x)} times its width. So the rate at which {m:F} grows is the height of the density.</li>
+      <li><b>Why a probability is F(b) minus F(a).</b> The area up to {m:b} is the area up to {m:a} and the area between them. Take the first away from the second.</li>
+      <li><b>Why the median solves F(m) = 0.5.</b> Half of the probability, half of the area, is below the median, and {m:F(m)} is the area below {m:m}.</li>
+      <li><b>Why F jumps for a value with positive probability.</b> {m:F(x)} adds all the probability up to {m:x}. Passing a value that holds probability {m:p} adds the whole of {m:p} at once.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Starting the second piece of {m:F} at 0 instead of at the area already collected.</li>
+      <li>Using {m:x} as the upper limit and inside the integral, instead of {m:t} inside.</li>
+      <li>Leaving out the lower limit, so {m:F} does not start at 0.</li>
+      <li>Taking the median to be {m:F(0.5)}, or the middle of the interval.</li>
+      <li>Keeping a root of the equation that lies outside the interval.</li>
+      <li>Forgetting that {m:F} is 1 above the interval, not 0.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Probability modules often define a distribution by its cumulative function, because it exists for every random variable, discrete or continuous. Simulation courses commonly generate random values by running random numbers through the inverse of this function, medical statistics often plots survival curves that are one minus it, and finance can set a risk limit as a percentile of a loss distribution.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="cumulative-distribution-functions">
+      <li><label><input type="checkbox"> explain what {m:F(x)} measures, and what it is below and above the interval</label></li>
+      <li><label><input type="checkbox"> find {m:F(x)} by integrating a density from the start of its interval</label></li>
+      <li><label><input type="checkbox"> find {m:f(x)} by differentiating {m:F(x)}</label></li>
+      <li><label><input type="checkbox"> find probabilities from {m:F}, between two values and above a value</label></li>
+      <li><label><input type="checkbox"> find a median, a quartile or a percentile, keeping the root inside the interval</label></li>
+      <li><label><input type="checkbox"> build {m:F} for a density in pieces, adding the area already collected</label></li>
+      <li><label><input type="checkbox"> work back from a median to a constant in {m:F}</label></li>
+      <li><label><input type="checkbox"> find {m:F} for a variable that is part discrete and part continuous (AQA)</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

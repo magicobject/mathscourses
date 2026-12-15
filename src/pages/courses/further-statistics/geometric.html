@@ -1,0 +1,937 @@
+<main class="book strand-fs-discrete" data-calc="scientific" data-book-page="topic" data-topic="geometric">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Discrete random variables &middot; Part 1</span>
+      <h1>The geometric distribution</h1>
+      <p class="lead">Roll a dice until you get a six. Phone a busy line until someone answers. Test components until one fails. In each, you repeat the same independent trial and count how many it takes to get the first success. The geometric distribution is the model for that count. This page shows when it fits, how to find its probabilities, why its mean is 1 divided by the probability of success, and how to use logarithms to find how many trials you need. Edexcel students also use it to test a claim about the probability of success.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the negative binomial distribution (waiting for several successes), in testing whether data fit a geometric model.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The geometric distribution</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:X} is the number of trials up to and including the first success, and {m:x} is a value it can take. {m:p} is the probability of success on each trial, so {m:1-p} is the probability of failure. In lesson 3, {m:s} and {m:t} are the smallest and largest values in a range. In lesson 5, {m:n} is a number of trials that you are asked to find. In lesson 6, {m:c} is a critical value. In a faded example, {m:k} is a number you fill in. {m:Y} is always a binomial count (in the warm-up and in exam question 2), and {m:W} is a variable made from {m:X} in the mixed review. In the box below, {m:a} and {m:r} belong to a geometric series.</p>
+    {/page-facts}
+    <div class="key">
+      <p><b>Enough of the sum to infinity for this page.</b> You may not have met this yet. It is taught in full on the A-level Pure page <a href="../a-level/series-geometric.html">Geometric sequences and series</a>.</p>
+      <p>A geometric series multiplies by the same number {m:r}, the common ratio, at every step: {m:a+ar+ar^2+ar^3+"..."}. When {m:r} is between {m:-1} and 1, the terms shrink towards 0 and the total, added for ever, settles at</p>
+      <p>{md:S_(infinity)=frac(a, 1-r)}</p>
+      <p>For example {m:1+0.5+0.25+0.125+"..."} has {m:a=1} and {m:r=0.5}, so its sum to infinity is {m:frac(1, 1-0.5)=2}. The first four terms already make 1.875.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.0576" data-mode="value">
+      <p class="qtext">{m:Y sim B(8, 0.3)}. Find {m:P(Y=0)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:Y=0} means every one of the 8 trials is a failure.</li><li>Each failure has probability {m:1-0.3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9424">That is {m:P(Y>=1)}, at least one success. No successes at all is {m:0.7^8}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y=0)=0.7^8=0.057648}, which is 0.0576.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find the sum to infinity of {m:2+1.5+1.125+"..."}, where each term is 0.75 times the one before. Type the number only.</p>
+      <ol class="ladder"><li>{m:S_(infinity)=frac(a, 1-r)}.</li><li>Here the first term is {m:a=2} and {m:r=0.75}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.14;1.143;1.1429;8/7">That divides by {m:1+r}. The sum to infinity divides by {m:1-r}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(infinity)=frac(2, 1-0.75)=frac(2, 0.25)=8}.</p></div>
+    </div>
+    <div class="q" data-answers="4.705" data-mode="value">
+      <p class="qtext">Solve {m:0.8^n=0.35}. Give {m:n} to 3 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Take the natural logarithm of both sides.</li><li>{m:ln(0.8^n)=n ln 0.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4.705">Both {m:ln 0.35} and {m:ln 0.8} are negative, so their quotient is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:n ln 0.8=ln 0.35}, so {m:n=frac(ln 0.35, ln 0.8)=frac(-1.049822, -0.223144)=4.704694}, which is 4.705.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1.9" data-mode="value">
+      <p class="qtext">{m:X} takes the values 1, 2 and 4, with probabilities 0.5, 0.3 and 0.2 in that order. Find {m:E(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply each value by its probability.</li><li>Add the three products.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.33;2.333;2.3333;7/3">That is the plain average of 1, 2 and 4. Weight each value by its probability.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=1*0.5+2*0.3+4*0.2=0.5+0.6+0.8=1.9}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0673" data-mode="value">
+      <p class="qtext">In a test of {m:H_0}: {m:p=0.15} against {m:H_1}: {m:p>0.15}, the test statistic is {m:Y sim B(20, 0.15)} if {m:H_0} is true, and the observed value is 6. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:H_1} says bigger, so the p-value is the probability of 6 or more.</li><li>{m:P(Y>=6)=1-P(Y<=5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0219">That is {m:1-P(Y<=6)}, which leaves out 6 itself.</li>
+        <li data-if="0.0454">That is {m:P(Y=6)} only. The p-value includes every result at least as extreme: 6 or more.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y>=6)=1-P(Y<=5)=1-0.932692=0.067308}, which is 0.0673.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Waiting for the first success</h2>
+    <p><b>An example first.</b> Roll a fair dice until it shows a six, and let {m:X} be the number of rolls. If the first roll is a six, {m:X=1}. If the first three rolls are not sixes and the fourth is, {m:X=4}: three failures, then a success.</p>
+    <figure class="figure-lg">{fig:geometric-strip}<figcaption>Four rolls: F, F, F, then S. The first success is on trial 4, so {m:X=4}. The trials after the first success are not counted.</figcaption></figure>
+    <p>Each roll is a six with probability {m:frac(1, 6)}, whatever happened before. So {m:P(X=1)=frac(1, 6)}, and {m:P(X=2)=frac(5, 6)*frac(1, 6)}: a failure, then a success. The count {m:X} has a {term:geometric-distribution|geometric distribution}, written {m:X sim "Geo"(frac(1, 6))}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:X sim "Geo"(p)} when {m:X} is the number of the {term:trial|trial} on which the {term:first-success|first success} happens, and</p>
+      <ul class="tick">
+        <li>the trials are <b>independent</b>;</li>
+        <li>each trial has two outcomes, <b>success or failure</b>;</li>
+        <li>the probability of success, {m:p}, is the <b>same on every trial</b>.</li>
+      </ul>
+      <p>{m:X} counts the trials <b>up to and including</b> the first success, so {m:X} can be 1, 2, 3, &hellip; with no largest value. Unlike a binomial count, there is no fixed number of trials: you keep going until the first success.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: is it geometric?</h3>
+      <p>For each variable, say whether a geometric model fits.</p>
+      <p>(a) The number of times a fair coin is tossed until the first head.<br>(b) The number of heads in 10 tosses of a fair coin.<br>(c) The number of cards dealt, one at a time without putting them back, from an ordinary pack until the first ace.</p>
+      <ol class="steps"><li>(a) Independent tosses, each a head with probability 0.5, counted until the first head. Yes: {m:"Geo"(0.5)}.</li><li>(b) There is a fixed number of trials, 10, and you count the successes. That is binomial, {m:B(10, 0.5)}.</li><li>(c) The cards are not put back, so the chance of an ace changes after each card: the trials are not independent. No.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three trials to the first success</h3>
+      <p>A basketball player scores each free throw with probability 0.7, independently. {m:X} is the number of throws up to and including her first score. Write down the distribution of {m:X}, and find {m:P(X=3)}.</p>
+      <ol class="steps"><li>The throws are independent, each scores or does not, with the same probability. So {m:X sim "Geo"(0.7)}.</li><li>{m:X=3} means miss, miss, score.</li><li>{m:P(X=3)=0.3*0.3*0.7=0.063}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Each time a machine is started, it starts with probability 0.3, independently. {m:X} is the number of attempts up to and including the first start. Find {m:P(X=2)} and {m:P(X=3)}.</p>
+      <ol class="steps"><li>{m:X=2} is fail, then start: {m:P(X=2)=0.7*0.3=}<span class="blank" data-answers="0.21">___</span>.</li><li>{m:X=3} is fail, fail, start: {m:P(X=3)=0.7*0.7*0.3=}<span class="blank" data-answers="0.147">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P(X=2)=0.7*0.3=0.21} and {m:P(X=3)=0.49*0.3=0.147}. Each extra failure multiplies by 0.7.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: waiting for the first success</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these variables is best modelled by a geometric distribution?</p>
+      <ul class="options">
+        <li data-correct>The number of times a student phones a helpline until the call is answered, each call answered with the same probability</li>
+        <li data-why="A fixed number of trials, 12, with the successes counted: that is binomial.">The number of answered calls out of 12 calls to a helpline</li>
+        <li data-why="Events at random in an interval of time, with no trials: that is Poisson.">The number of calls a helpline receives in an hour</li>
+      </ul>
+      <ol class="ladder"><li>Which one counts trials until a first success?</li><li>Which ones have a fixed number of trials, or no trials at all?</li></ol>
+      <div class="solution"><p>Phoning until the first answer counts the trials up to and including the first success, with the same probability each time. That is geometric.</p></div>
+    </div>
+    <div class="q" data-answers="0.09" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.9)}. Find {m:P(X=2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:X=2} is a failure, then a success.</li><li>The probability of failure is {m:1-0.9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.81">That is two successes. {m:X=2} is a failure first, then the success.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=2)=0.1*0.9=0.09}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "Geo"(0.4)}. Which values can {m:X} take?</p>
+      <ul class="options">
+        <li data-correct>1, 2, 3, &hellip; with no largest value</li>
+        <li data-why="X counts the trials including the success, so the smallest value is 1, not 0.">0, 1, 2, 3, &hellip;</li>
+        <li data-why="There is no fixed number of trials. You keep going until the first success.">1 to 10 only</li>
+      </ul>
+      <ol class="ladder"><li>What is the fewest trials you can need?</li><li>Is there a most?</li></ol>
+      <div class="solution"><p>The first success can come on the first trial, so the smallest value is 1, and it can take any number of trials, so there is no largest value.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A seed is planted each week until one grows. The record reads: no, no, no, no, yes. In this course, what is the value of {m:X}?</p>
+      <ul class="options">
+        <li data-correct>5</li>
+        <li data-why="That counts the failures before the success. In this course X counts the trials up to and including the success.">4</li>
+        <li data-why="X counts the trials, not the successes.">1</li>
+      </ul>
+      <ol class="ladder"><li>Count every trial, the last one too.</li><li>The success is the fifth week.</li></ol>
+      <div class="solution"><p>Four failures, then a success on the fifth trial, so {m:X=5}. Some books count the failures (4) instead; the formulas then change, so always check which is meant.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The formula</h2>
+    <p><b>An example first.</b> Back to the dice and the first six. To get {m:X=4}, the first three rolls must fail and the fourth succeed. The rolls are independent, so multiply:</p>
+    <p>{m:P(X=4)=frac(5, 6)*frac(5, 6)*frac(5, 6)*frac(1, 6)=(frac(5, 6))^3*frac(1, 6)=0.0965} to 4 decimal places.</p>
+    <p>The power is 3, one less than 4: the last trial is the success, and only the ones before it are failures.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim "Geo"(p)}, then for {m:x=1, 2, 3}, and so on upwards</p>
+      <p>{md:P(X=x)=(1-p)^(x-1) p}</p>
+      <ul class="tick">
+        <li>{m:x-1} failures, then one success.</li>
+        <li>Each probability is {m:1-p} times the one before, so the bars always fall: the most likely value, the mode, is always 1.</li>
+        <li>The probabilities add up to 1. They are a geometric series with first term {m:p} and ratio {m:1-p}, so their sum to infinity is {m:frac(p, 1-(1-p))=frac(p, p)=1}.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:geometric-half}<figcaption>{m:"Geo"(0.5)}: each bar is half the one before. Most of the probability is in the first few values.</figcaption></figure>
+    <figure class="figure-lg">{fig:geometric-fifth}<figcaption>{m:"Geo"(0.2)}: the bars still fall from {m:x=1}, but slowly, with a long tail to the right. A smaller {m:p} means a longer wait.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: rolls until the first six</h3>
+      <p>A fair dice is rolled until it shows a six. Find the probability that the first six is on the fifth roll.</p>
+      <ol class="steps"><li>{m:X sim "Geo"(frac(1, 6))}, and {m:x=5}.</li><li>{m:P(X=5)=(frac(5, 6))^4*frac(1, 6)=0.482253*frac(1, 6)=0.080376}.</li></ol>
+      <p>So {m:P(X=5)=0.0804} to 4 decimal places.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the first faulty part</h3>
+      <p>Parts come off a production line, and each is faulty with probability 0.15, independently. An inspector checks parts until she finds a faulty one. Find the probability that the third part she checks is the first faulty one.</p>
+      <ol class="steps"><li>Here a &ldquo;success&rdquo; is a faulty part, so {m:X sim "Geo"(0.15)}.</li><li>{m:P(X=3)=0.85^2*0.15=0.7225*0.15=0.108375}, which is 0.1084.</li></ol>
+      <p>&ldquo;Success&rdquo; means the event you are waiting for, even when it is a fault.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "Geo"(0.4)}. Find {m:P(X=4)}.</p>
+      <ol class="steps"><li>Three failures: {m:0.6^3=}<span class="blank" data-answers="0.216">___</span>.</li><li>Then the success: {m:P(X=4)=0.6^3*0.4=}<span class="blank" data-answers="0.0864">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.6^3=0.216}, and {m:0.216*0.4=0.0864}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the formula</h2>
+    <div class="q" data-answers="0.1406" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.25)}. Find {m:P(X=3)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X=x)=(1-p)^(x-1) p}.</li><li>How many failures come before the success when {m:x=3}?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1055">That uses the power 3. Before the third trial there are only 2 failures, so the power is {m:x-1=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=3)=0.75^2*0.25=0.140625}, which is 0.1406.</p></div>
+    </div>
+    <div class="q" data-answers="0.0531" data-mode="value">
+      <p class="qtext">Each ticket in a scratch-card game wins with probability 0.1, independently. Find the probability that the first winning ticket is the seventh one bought, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:X sim "Geo"(0.1)}, and you want {m:P(X=7)}.</li><li>Six losing tickets, then a winner.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0478">That uses the power 7. There are only 6 losing tickets before the seventh.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=7)=0.9^6*0.1=0.531441*0.1=0.053144}, which is 0.0531.</p></div>
+    </div>
+    <div class="q" data-answers="0.2275" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.35)}. Find {m:P(X=2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>One failure, then a success.</li><li>Work out {m:1-p}, then multiply by {m:p}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1225">That is {m:0.35^2}, two successes. {m:X=2} is one failure, then the success.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=2)=0.65*0.35=0.2275}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "Geo"(0.04)}, so in the long run one trial in 25 is a success. Which is bigger, {m:P(X=1)} or {m:P(X=25)}?</p>
+      <ul class="options">
+        <li data-correct>The chance that the very first trial succeeds, {m:P(X=1)}</li>
+        <li data-why="One success in 25 trials in the long run does not make a wait of exactly 25 the most likely. Each bar is 0.96 times the one before.">The chance of waiting exactly 25 trials, {m:P(X=25)}</li>
+        <li data-why="Each probability is 0.96 times the one before, so the bars fall from the start.">They are equal, because every trial has the same chance</li>
+      </ul>
+      <ol class="ladder"><li>How does {m:P(X=x+1)} compare with {m:P(X=x)}?</li><li>So do the bars rise or fall as {m:x} grows?</li></ol>
+      <div class="solution"><p>{m:P(X=x+1)=0.96*P(X=x)}, so every bar is shorter than the one before. {m:P(X=1)=0.04} is the tallest bar, and {m:P(X=25)=0.96^24*0.04} is much smaller, about 0.015. One success in 25 trials does not make 25 the most likely wait.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. &ldquo;More than&rdquo; and &ldquo;at most&rdquo;</h2>
+    <p><b>An example first.</b> With the dice, what is the chance that you need more than 3 rolls to get a six? You could add {m:P(X=4)+P(X=5)+"..."} for ever. There is a quicker way. Needing more than 3 rolls means exactly this: the first 3 rolls were all not sixes. So</p>
+    <p>{m:P(X>3)=(frac(5, 6))^3=0.5787} to 4 decimal places.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim "Geo"(p)}, then</p>
+      <p>{md:P(X>x)=(1-p)^x}</p>
+      <p>because {m:X>x} happens exactly when the first {m:x} trials are all failures. Everything else follows from it:</p>
+      <ul class="tick">
+        <li>at most {m:x}: {m:P(X<=x)=1-(1-p)^x};</li>
+        <li>at least {m:x}: {m:P(X>=x)=P(X>x-1)=(1-p)^(x-1)};</li>
+        <li>from {m:s} to {m:t} inclusive: {m:P(s<=X<=t)=P(X>s-1)-P(X>t)=(1-p)^(s-1)-(1-p)^t}.</li>
+      </ul>
+      <p>List the values to be sure: &ldquo;more than 3&rdquo; is 4, 5, 6, &hellip;, which needs 3 failures first.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: more than 5 for a penalty taker</h3>
+      <p>A penalty taker scores each penalty with probability 0.8, independently. {m:X} is the number of penalties up to and including her first miss. Find {m:P(X>5)}.</p>
+      <ol class="steps"><li>The event waited for is a miss, so the &ldquo;success&rdquo; is a miss: {m:X sim "Geo"(0.2)}.</li><li>{m:X>5} means the first 5 penalties are all scored: {m:P(X>5)=0.8^5=0.32768}.</li></ol>
+      <p>So {m:P(X>5)=0.3277} to 4 decimal places.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: between two values</h3>
+      <p>{m:X sim "Geo"(0.3)}. Find {m:P(3<=X<=6)}.</p>
+      <ol class="steps"><li>Take the values above 2, and remove the values above 6: {m:P(3<=X<=6)=P(X>2)-P(X>6)}.</li><li>{m:P(X>2)=0.7^2=0.49} and {m:P(X>6)=0.7^6=0.117649}.</li><li>{m:P(3<=X<=6)=0.49-0.117649=0.372351}, which is 0.3724.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "Geo"(0.12)}. Find {m:P(X<=4)}.</p>
+      <ol class="steps"><li>{m:P(X>4)=0.88^4=}<span class="blank" data-answers="0.5997">___</span> to 4 decimal places.</li><li>{m:P(X<=4)=1-P(X>4)=}<span class="blank" data-answers="0.4003">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.88^4=0.599695}, so {m:P(X<=4)=1-0.599695=0.400305}, which is 0.4003.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: more than and at most</h2>
+    <div class="q" data-answers="0.6561" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.1)}. Find {m:P(X>4)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:X>4} means the first 4 trials all fail.</li><li>{m:P(X>x)=(1-p)^x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.729">That uses the power 3, which is {m:P(X>3)}. More than 4 needs 4 failures.</li>
+        <li data-if="0.59;0.59049;0.5905">That uses the power 5, which is {m:P(X>5)}. More than 4 needs only the first 4 to fail.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>4)=0.9^4=0.6561}.</p></div>
+    </div>
+    <div class="q" data-answers="0.5563" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.15)}. Find {m:P(X<=5)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;At most 5&rdquo; is everything except &ldquo;more than 5&rdquo;.</li><li>{m:P(X<=5)=1-P(X>5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4437">That is {m:P(X>5)}. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>5)=0.85^5=0.443705}, so {m:P(X<=5)=1-0.443705=0.556295}, which is 0.5563.</p></div>
+    </div>
+    <div class="q" data-answers="0.0911" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.55)}. Find {m:P(X>=4)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>At least 4 means the first 3 trials fail.</li><li>{m:P(X>=4)=P(X>3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0410">That is {m:P(X>4)}, which leaves out 4. At least 4 needs only 3 failures first.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=4)=P(X>3)=0.45^3=0.091125}, which is 0.0911.</p></div>
+    </div>
+    <div class="q" data-answers="0.5775" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.35)}. Find {m:P(X<3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Fewer than 3 is 1 or 2, which is {m:P(X<=2)}.</li><li>{m:P(X<=2)=1-P(X>2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.725;0.73;0.725375;0.7254">That is {m:P(X<=3)}, which includes 3. Fewer than 3 stops at 2.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<3)=P(X<=2)=1-0.65^2=1-0.4225=0.5775}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "Geo"(p)}. Which expression is {m:P(X>=6)}?</p>
+      <ul class="options">
+        <li data-correct>{m:(1-p)^5}</li>
+        <li data-why="That is P(X &gt; 6), which needs 6 failures. At least 6 needs only the first 5 to fail.">{m:(1-p)^6}</li>
+        <li data-why="That is P(X &le; 5), the chance of a success within 5 trials.">{m:1-(1-p)^5}</li>
+      </ul>
+      <ol class="ladder"><li>List the values: at least 6 is 6, 7, 8, &hellip;</li><li>How many trials must fail first?</li></ol>
+      <div class="solution"><p>{m:X>=6} is the same as {m:X>5}: the first 5 trials fail. So {m:P(X>=6)=(1-p)^5}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Mean and variance</h2>
+    <p><b>An example first.</b> In the long run, a fair dice shows a six on one roll in every 6. So if you keep rolling, the sixes are 6 rolls apart on average, and the average wait for the first six is 6 rolls. That is {m:frac(1, p)} with {m:p=frac(1, 6)}. In the same way, if a success happens one time in 8, you wait 8 trials on average.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim "Geo"(p)}, then</p>
+      <p>{md:E(X)=frac(1, p)}</p>
+      <p>{md:Var(X)=frac(1-p, p^2)}</p>
+      <ul class="tick">
+        <li>A small {m:p} means a long average wait, and a very spread-out one: the variance grows like {m:frac(1, p^2)}.</li>
+        <li>The standard deviation is {m:frac(sqrt(1-p), p)}.</li>
+        <li>Both formulas are worked out from the trials in Why it works, below.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: mean, variance and standard deviation</h3>
+      <p>{m:X sim "Geo"(0.1)}. Find the mean, the variance and the standard deviation of {m:X}.</p>
+      <ol class="steps"><li>{m:E(X)=frac(1, 0.1)=10}.</li><li>{m:Var(X)=frac(0.9, 0.1^2)=frac(0.9, 0.01)=90}.</li><li>The standard deviation is {m:sqrt(90)=9.4868}, which is 9.49 to 3 significant figures.</li></ol>
+      <p>The standard deviation is almost as big as the mean: geometric waits vary a lot.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: waiting longer than average</h3>
+      <p>Each customer who enters a shop buys something with probability 0.125, independently. {m:X} is the number of customers up to and including the first who buys. Find the probability that {m:X} is more than its mean.</p>
+      <ol class="steps"><li>{m:X sim "Geo"(0.125)}, so {m:E(X)=frac(1, 0.125)=8}.</li><li>{m:P(X>8)=0.875^8=0.343609}, which is 0.3436.</li></ol>
+      <p>So about a third of the time, the wait is longer than average.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "Geo"(0.4)}. Find the mean, the variance and the standard deviation of {m:X}.</p>
+      <ol class="steps"><li>{m:E(X)=frac(1, 0.4)=}<span class="blank" data-answers="2.5">___</span>.</li><li>{m:Var(X)=frac(0.6, 0.16)=}<span class="blank" data-answers="3.75">___</span>.</li><li>The standard deviation is <span class="blank" data-answers="1.94">___</span> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:E(X)=2.5}, {m:Var(X)=3.75} and {m:sqrt(3.75)=1.9365}, which is 1.94.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mean and variance</h2>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.05)}. Find {m:E(X)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X)=frac(1, p)}.</li><li>Here {m:p=0.05}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.05">That is {m:p} itself. The mean wait is {m:frac(1, p)}.</li>
+        <li data-if="19">That is {m:frac(1-p, p)}, the mean number of failures before the success. {m:X} counts the success too.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(1, 0.05)=20}.</p></div>
+    </div>
+    <div class="q" data-answers="7.78" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.3)}. Find {m:Var(X)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(X)=frac(1-p, p^2)}.</li><li>Square {m:p} first, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.33">That is {m:frac(1-p, p)}. The denominator is {m:p^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(0.7, 0.09)=7.7778}, which is 7.78.</p></div>
+    </div>
+    <div class="q" data-answers="4.47" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.2)}. Find the standard deviation of {m:X}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance first.</li><li>Then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(0.8, 0.04)=20}, so the standard deviation is {m:sqrt(20)=4.4721}, which is 4.47.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.5)}. Find {m:E(X^2)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X^2)=Var(X)+(E(X))^2}.</li><li>Find {m:E(X)} and {m:Var(X)} from the formulas.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:(E(X))^2} only. Add the variance.</li>
+        <li data-if="2">That is the variance only. Add the square of the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=2} and {m:Var(X)=frac(0.5, 0.25)=2}, so {m:E(X^2)=2+2^2=6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A geometric variable has mean 4. What is the probability of success on each trial?</p>
+      <ul class="options">
+        <li data-correct>0.25</li>
+        <li data-why="A probability cannot be more than 1. The mean is 1/p, so p is 1/4.">4</li>
+        <li data-why="0.75 is 1 &minus; p, the probability of failure.">0.75</li>
+      </ul>
+      <ol class="ladder"><li>{m:E(X)=frac(1, p)}.</li><li>Set {m:frac(1, p)} equal to the given mean and solve.</li></ol>
+      <div class="solution"><p>{m:frac(1, p)=4}, so {m:p=frac(1, 4)=0.25}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. How many trials? Using logarithms</h2>
+    <p><b>An example first.</b> How many times must you be ready to roll a dice to be at least 90% sure of getting a six? You want the smallest {m:n} with {m:P(X<=n)>=0.9}. Write it with the formula and solve:</p>
+    <ol class="steps"><li>{m:1-(frac(5, 6))^n>=0.9}, so {m:(frac(5, 6))^n<=0.1}.</li><li>Take natural logarithms. {m:ln} is an increasing function, so the inequality keeps its direction: {m:n ln(frac(5, 6))<=ln 0.1}.</li><li>{m:ln(frac(5, 6))} is negative. Dividing by a negative number reverses the inequality: {m:n>=frac(ln 0.1, ln(frac(5, 6)))=12.63}.</li><li>{m:n} is a whole number at least 12.63, so the smallest is 13.</li></ol>
+    <p>Check: {m:P(X<=12)=1-(frac(5, 6))^12=0.8878}, which is below 0.9, and {m:P(X<=13)=0.9065}, which is above it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find how many trials make a probability big enough or small enough:</p>
+      <ol>
+        <li>write the condition with {m:(1-p)^n}, and get {m:(1-p)^n} on its own;</li>
+        <li>take natural logarithms of both sides;</li>
+        <li>divide by {m:ln(1-p)}, which is <b>negative</b> because {m:1-p} is less than 1, so <b>reverse the inequality</b>;</li>
+        <li>choose the whole number that the question asks for: the smallest whole number above the bound, or the largest below it. Never round to the nearest.</li>
+      </ol>
+      <p>Then check the answer and the whole number next to it in the original condition.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: at least 99% sure</h3>
+      <p>Each email sent to a large list gets a reply with probability 0.08, independently. Find the smallest number of emails {m:n} such that the probability of at least one reply in the first {m:n} is at least 0.99.</p>
+      <ol class="steps"><li>{m:X sim "Geo"(0.08)} is the number of emails up to the first reply. You need {m:P(X<=n)>=0.99}.</li><li>{m:1-0.92^n>=0.99}, so {m:0.92^n<=0.01}.</li><li>{m:n ln 0.92<=ln 0.01}. Divide by {m:ln 0.92}, which is negative: {m:n>=frac(ln 0.01, ln 0.92)=55.23}.</li><li>The smallest whole number is {m:n=56}.</li></ol>
+      <p>Check: {m:1-0.92^55=0.9898}, below 0.99, and {m:1-0.92^56=0.9906}, above it.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the largest n</h3>
+      <p>{m:X sim "Geo"(0.1)}. Find the largest {m:n} such that {m:P(X>n)>=0.5}.</p>
+      <ol class="steps"><li>{m:0.9^n>=0.5}.</li><li>{m:n ln 0.9>=ln 0.5}. Divide by {m:ln 0.9}, which is negative: {m:n<=frac(ln 0.5, ln 0.9)=6.58}.</li><li>The largest whole number is {m:n=6}.</li></ol>
+      <p>Check: {m:0.9^6=0.5314}, at least 0.5, and {m:0.9^7=0.4783}, below it.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "Geo"(0.15)}. Find the smallest {m:n} such that {m:P(X<=n)>0.95}.</p>
+      <ol class="steps"><li>{m:1-0.85^n>0.95}, so {m:0.85^n<0.05}.</li><li>{m:n>frac(ln 0.05, ln 0.85)=}<span class="blank" data-answers="18.43">___</span> to 2 decimal places. The inequality reversed when you divided by {m:ln 0.85}.</li><li>The smallest whole number {m:n} is <span class="blank" data-answers="19">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(ln 0.05, ln 0.85)=frac(-2.995732, -0.162519)=18.4331}, which is 18.43, so {m:n=19}. Check: {m:1-0.85^18=0.9464} and {m:1-0.85^19=0.9544}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: how many trials</h2>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.2)}. Find the smallest {m:n} such that {m:P(X<=n)>=0.9}. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:P(X<=n)=1-(1-p)^n} as an inequality and get the power on its own.</li><li>Take logarithms, and watch the direction of the inequality.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">The bound is 10.32, and {m:n} must be at least that. 10 is too small: {m:P(X<=10)=0.8926}. Round up.</li>
+      </ul>
+      <div class="solution"><p>{m:0.8^n<=0.1}, so {m:n>=frac(ln 0.1, ln 0.8)=10.32}, and the smallest whole number is 11. Check: {m:1-0.8^11=0.9141}.</p></div>
+    </div>
+    <div class="q" data-answers="99" data-mode="value">
+      <p class="qtext">Each lottery ticket wins a prize with probability 0.03, independently. Find the smallest number of tickets {m:n} such that the probability of at least one prize among them is at least 0.95. Type the number only.</p>
+      <ol class="ladder"><li>Let {m:X} be the number of tickets up to and including the first prize. What is its distribution?</li><li>&ldquo;At least one prize among {m:n} tickets&rdquo; is {m:P(X<=n)}. Write it with a power, then use logarithms.</li></ol>
+      <ul class="wrong">
+        <li data-if="98">The bound is 98.35. 98 is below it, so 98 tickets are not quite enough. Round up.</li>
+      </ul>
+      <div class="solution"><p>{m:0.97^n<=0.05}, so {m:n>=frac(ln 0.05, ln 0.97)=98.35}, and the smallest whole number is 99.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.28)}. Find the largest {m:n} such that {m:P(X>n)>=0.2}. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X>n)=(1-p)^n}.</li><li>Solve the inequality, reversing the inequality when you divide by a negative logarithm.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">{m:0.72^5=0.1935}, which is below 0.2. The bound is 4.90, and {m:n} must be at most that.</li>
+      </ul>
+      <div class="solution"><p>{m:n ln 0.72>=ln 0.2}, so {m:n<=frac(ln 0.2, ln 0.72)=4.90}, and the largest whole number is 4. Check: {m:0.72^4=0.2687}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student solves {m:0.6^n<0.01}. She writes {m:n ln 0.6<ln 0.01}, then {m:n<frac(ln 0.01, ln 0.6)=9.02}. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:ln 0.6} is negative, so dividing by it reverses the inequality: {m:n>9.02}</li>
+        <li data-why="Taking logarithms keeps the direction, because ln is an increasing function. The slip comes after.">Taking logarithms should have reversed the inequality</li>
+        <li data-why="Both logarithms are negative, so the quotient 9.02 is right. The direction is the problem.">The quotient should be negative</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:ln 0.6} positive or negative?</li><li>What happens to an inequality when you divide by a negative number?</li></ol>
+      <div class="solution"><p>{m:ln 0.6=-0.511}. Dividing both sides by a negative number reverses the inequality, so {m:n>9.02}. Larger {m:n} make {m:0.6^n} smaller, which agrees.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Testing a claim about p [Edexcel]</h2>
+    <p>This lesson is for Edexcel Further Statistics 1 only. OCR A and OCR MEI do not include a test with the geometric distribution, so students of those boards can skip it.</p>
+    <p><b>An example first.</b> A basketball player says she scores 40% of her long shots. Her coach thinks it is less. He counts her shots until her first score, and it is on the 8th shot. Is that unusual if she really scores 40% of them?</p>
+    <p>Let {m:p} be the probability that she scores a long shot. {m:H_0}: {m:p=0.4} and {m:H_1}: {m:p<0.4}. If {m:p} is smaller, the first score tends to come later, so <em>large</em> values of {m:X} are evidence for {m:H_1}. If {m:H_0} is true, {m:X sim "Geo"(0.4)}, and the p-value is the probability of a wait at least as long as 8:</p>
+    <p>{m:P(X>=8)=P(X>7)=0.6^7=0.0280} to 4 decimal places.</p>
+    <p>That is less than 0.05, so at the 5% level, reject {m:H_0}. There is evidence at the 5% level to suggest that she scores less than 40% of her long shots.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a test about {m:p} from the trial of the first success. If {m:H_0} is true, {m:X sim "Geo"(p)} with the value of {m:p} in {m:H_0}, and the observed value is {m:x}.</p>
+      <ul class="tick">
+        <li>If {m:H_1} says {m:p} is <b>smaller</b>, long waits are evidence: the p-value is {m:P(X>=x)=(1-p)^(x-1)}, and the critical region is {m:X>=c}.</li>
+        <li>If {m:H_1} says {m:p} is <b>bigger</b>, short waits are evidence: the p-value is {m:P(X<=x)=1-(1-p)^x}, and the critical region is {m:X<=c}.</li>
+        <li>As in a binomial test, reject {m:H_0} if the p-value is at most the significance level, and write the conclusion in context, never as proof.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a short wait, not significant</h3>
+      <p>A website says 10% of visitors click its advert. After a redesign, the designer thinks more will click. She watches visitors until the first click, which is by the 2nd visitor. Test at the 5% level.</p>
+      <ol class="steps"><li>{m:H_0}: {m:p=0.1}, {m:H_1}: {m:p>0.1}. If {m:H_0} is true, {m:X sim "Geo"(0.1)}.</li><li>{m:H_1} says bigger, so short waits are evidence: the p-value is {m:P(X<=2)=1-0.9^2=0.19}.</li><li>0.19 is more than 0.05: do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that more than 10% of visitors now click the advert. A click by the second visitor happens 19% of the time even with no change.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a critical region</h3>
+      <p>{m:H_0}: {m:p=0.3}, {m:H_1}: {m:p<0.3}, at the 5% level. Find the critical region for {m:X}, the trial of the first success, and its actual significance level.</p>
+      <ol class="steps"><li>Long waits are evidence, so the region is {m:X>=c}, with {m:P(X>=c)=0.7^(c-1)<=0.05}.</li><li>{m:(c-1) ln 0.7<=ln 0.05}, so {m:c-1>=frac(ln 0.05, ln 0.7)=8.40}. The smallest whole number is {m:c-1=9}, so {m:c=10}.</li><li>Check: {m:P(X>=10)=0.7^9=0.0404}, at most 0.05, and {m:P(X>=9)=0.7^8=0.0576}, more than 0.05.</li></ol>
+      <p>The critical region is {m:X>=10}, with actual significance level 0.0404.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:H_0}: {m:p=0.25}, {m:H_1}: {m:p<0.25}, at the 5% level. The first success is on trial 12.</p>
+      <ol class="steps"><li>The p-value is {m:P(X>=12)=0.75^k}, where {m:k=}<span class="blank" data-answers="11">___</span>.</li><li>So the p-value is <span class="blank" data-answers="0.0422">___</span> to 4 decimal places.</li><li>Compare it with 0.05, and decide.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:X>=12} means the first 11 trials fail, so the p-value is {m:0.75^11=0.042235}, which is 0.0422. That is less than 0.05, so reject {m:H_0}: there is evidence at the 5% level to suggest that {m:p} is less than 0.25.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: testing a claim about p [Edexcel]</h2>
+    <div class="q" data-answers="0.0687" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:p=0.2} and {m:H_1}: {m:p<0.2}. The first success is on trial 13. Find the p-value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:H_1} says smaller, so long waits are evidence: the p-value is {m:P(X>=13)}.</li><li>How many failures does {m:X>=13} need?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0550">That is {m:P(X>13)=0.8^13}, which leaves out 13 itself. The p-value includes the observed value.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=13)=0.8^12=0.068719}, which is 0.0687. It is more than 0.05, so the result is not significant at the 5% level.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:H_0}: {m:p=0.04} and {m:H_1}: {m:p>0.04}, at the 10% level. The first success is on trial 2. What is the conclusion?</p>
+      <ul class="options">
+        <li data-correct>The p-value is {m:1-0.96^2=0.0784}, less than 0.1, so reject {m:H_0}</li>
+        <li data-why="With H1 saying bigger, short waits are evidence, so the p-value is P(X &le; 2), not P(X &ge; 2).">The p-value is {m:P(X>=2)=0.96}, so do not reject {m:H_0}</li>
+        <li data-why="The p-value is the probability of a result at least as extreme, here 1 or 2, not exactly 2.">The p-value is {m:P(X=2)=0.0384}, so reject {m:H_0}</li>
+      </ul>
+      <ol class="ladder"><li>Which waits are evidence that {m:p} is bigger: short or long?</li><li>The p-value is {m:P(X<=2)}.</li></ol>
+      <div class="solution"><p>A bigger {m:p} makes short waits more likely, so the p-value is {m:P(X<=2)=1-0.96^2=0.0784}. That is less than 0.1: there is evidence at the 10% level to suggest that {m:p} is more than 0.04.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">{m:H_0}: {m:p=0.35} and {m:H_1}: {m:p<0.35}, at the 1% level. The critical region is {m:X>=c}. Find {m:c}. Type the number only.</p>
+      <ol class="ladder"><li>You need {m:P(X>=c)=(1-p)^(c-1)} to be at most the significance level.</li><li>Solve for {m:c-1} with logarithms, then add 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That is {m:c-1}. Add 1: {m:P(X>=11)=0.65^10=0.0135}, which is more than 0.01.</li>
+      </ul>
+      <div class="solution"><p>{m:(c-1) ln 0.65<=ln 0.01}, so {m:c-1>=frac(ln 0.01, ln 0.65)=10.69}, which gives {m:c-1=11} and {m:c=12}. Check: {m:P(X>=12)=0.65^11=0.0088}, at most 0.01, and {m:P(X>=11)=0.65^10=0.0135}, more than 0.01.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A player thinks a slot machine pays out less often than the 5% its owner claims. Which hypotheses should she test?</p>
+      <ul class="options">
+        <li data-correct>{m:H_0}: {m:p=0.05}, {m:H_1}: {m:p<0.05}, where {m:p} is the probability that one play pays out</li>
+        <li data-why="Hypotheses are about the probability p for every play, not about the count X from her sample.">{m:H_0}: {m:X=20}, {m:H_1}: {m:X>20}</li>
+        <li data-why="She thinks it pays out less often, so H1 says smaller, not bigger.">{m:H_0}: {m:p=0.05}, {m:H_1}: {m:p>0.05}</li>
+      </ul>
+      <ol class="ladder"><li>Are hypotheses about the population or the sample?</li><li>&ldquo;Less often&rdquo; gives which direction?</li></ol>
+      <div class="solution"><p>The hypotheses are about {m:p}, the probability of a payout on any play. &ldquo;Less often&rdquo; means {m:H_1}: {m:p<0.05}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>When this model fails</h2>
+    <p>The geometric model needs independent trials with the same probability of success every time. Check both in context.</p>
+    <ul class="tick">
+      <li><b>A probability that changes.</b> A learner improves with practice, so each attempt at a skill is more likely to succeed than the last. A tired player gets worse. Then {m:p} is not fixed.</li>
+      <li><b>Trials that are not independent.</b> Drawing cards without putting them back, or a fault in one item that makes the next more likely to be faulty, links the trials together.</li>
+      <li><b>Not one success or failure.</b> If each trial has three outcomes and you wait for one of them, merge the other two into &ldquo;failure&rdquo; first, so each trial is a success or a failure.</li>
+    </ul>
+    <p><b>A context where it is wrong.</b> A child is learning to ride a bike, and {m:X} is the number of tries until the first ride across the playground. Each try teaches the child something, so the chance of success grows from one try to the next. A single {m:p} does not describe the tries, and {m:"Geo"(p)}, with {m:p} set to the chance of success on the first try, gives long waits too much probability.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when you are asked to criticise a geometric model, name the condition that fails, and say why it fails <em>in this context</em>.</p>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student models the number of attempts it takes her to pass her driving test as geometric. Why might the model fail?</p>
+      <ul class="options">
+        <li data-correct>She learns from each failed attempt, so her probability of passing is likely to change from one attempt to the next</li>
+        <li data-why="A geometric variable has no largest value, so the count need not be fixed. The problem is the changing chance.">The number of attempts is not fixed in advance</li>
+        <li data-why="Each attempt is a pass or a fail, which fits. The problem is the probability changing.">Each attempt has more than two outcomes</li>
+      </ul>
+      <ol class="ladder"><li>Which condition is about the probability of success?</li><li>Is it the same on every attempt?</li></ol>
+      <div class="solution"><p>The geometric model needs the same {m:p} on every trial. Practice and feedback after a failed test make her more likely to pass next time, so {m:p} is not constant.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A bag holds 6 red and 4 blue counters. Counters are taken out one at a time, and not put back, until a blue one appears. Is {m:"Geo"(0.4)} a good model for the number taken?</p>
+      <ul class="options">
+        <li data-correct>No: without replacement, the chance of blue changes after every counter, so the trials are not independent</li>
+        <li data-why="The first counter is blue with probability 0.4, but after a red one is taken it is 4/9. That is the problem.">Yes: 4 of the 10 counters are blue, so {m:p=0.4}</li>
+        <li data-why="Geometric counts trials until the first success, which is what happens here. Independence is what fails.">No: the geometric distribution counts successes, not trials</li>
+      </ul>
+      <ol class="ladder"><li>After one red counter is taken out, what is the chance the next is blue?</li><li>Is it still 0.4?</li></ol>
+      <div class="solution"><p>The first counter is blue with probability {m:frac(4, 10)}. If it is red, the next is blue with probability {m:frac(4, 9)}. The probability changes, so the model does not fit. In fact the wait can be at most 7 counters, but a geometric variable has no largest value.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a probability or a mean back to p</h2>
+    <p>So far you have started with {m:p} and found probabilities, means and numbers of trials. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:p} to a probability or a mean: put {m:p} into the formulas.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a probability, a mean or a variance back to {m:p}: write the formula as an equation in {m:p} and solve it.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b></p>
+      <ul class="tick">
+        <li>From {m:P(X>x)}: {m:(1-p)^x} equals the given number, so take the {m:x}th root to find {m:1-p}.</li>
+        <li>From the mean: {m:frac(1, p)=E(X)}, so {m:p=frac(1, E(X))}.</li>
+        <li>From the variance: {m:frac(1-p, p^2)=Var(X)} is a quadratic in {m:p}. Keep the root between 0 and 1.</li>
+        <li>From {m:P(X=2)=(1-p)p}: a quadratic with two roots that add to 1, because {m:p} and {m:1-p} give the same product. You need one more fact to choose.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from P(X &gt; 3) to p</h3>
+      <p>{m:X sim "Geo"(p)} and {m:P(X>3)=0.343}. Find {m:p}.</p>
+      <ol class="steps"><li>{m:(1-p)^3=0.343}.</li><li>Take the cube root: {m:1-p=0.7}.</li><li>{m:p=0.3}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the mean to P(X = 2)</h3>
+      <p>{m:X sim "Geo"(p)} and {m:E(X)=5}. Find {m:P(X=2)}.</p>
+      <ol class="steps"><li>{m:frac(1, p)=5}, so {m:p=0.2}.</li><li>{m:P(X=2)=0.8*0.2=0.16}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "Geo"(p)} and {m:Var(X)=12}. Find {m:p}, and then {m:E(X)}.</p>
+      <ol class="steps"><li>{m:frac(1-p, p^2)=12} gives {m:12p^2+p-1=0}, which is {m:(4p-1)(3p+1)=0}. The root between 0 and 1 is {m:p=}<span class="blank" data-answers="0.25">___</span>.</li><li>{m:E(X)=frac(1, p)=}<span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4p-1=0} gives {m:p=0.25}; the other root, {m:-frac(1, 3)}, is not a probability. So {m:E(X)=4}. Check: {m:frac(0.75, 0.0625)=12}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(p)} and {m:P(X>2)=0.36}. Find {m:p}. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X>2)=(1-p)^2}.</li><li>Take the positive square root to find {m:1-p}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6">That is {m:1-p}. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>{m:1-p=sqrt(0.36)=0.6}, so {m:p=0.4}.</p></div>
+    </div>
+    <div class="q" data-answers="0.1344" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(p)} and {m:E(X)=6.25}. Find {m:P(X=2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:p=frac(1, E(X))}.</li><li>{m:P(X=2)=(1-p)p}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0256">That is {m:p^2}. {m:X=2} is a failure, then a success: {m:(1-p)p}.</li>
+      </ul>
+      <div class="solution"><p>{m:p=frac(1, 6.25)=0.16}, so {m:P(X=2)=0.84*0.16=0.1344}.</p></div>
+    </div>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(p)}, {m:P(X=2)=0.24} and {m:p>0.5}. Find {m:p}. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X=2)=(1-p)p} gives a quadratic in {m:p}.</li><li>It has two roots. Which one is more than 0.5?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">That solves the equation, but it is less than 0.5.</li>
+      </ul>
+      <div class="solution"><p>{m:p-p^2=0.24}, so {m:p^2-p+0.24=0}, which is {m:(p-0.4)(p-0.6)=0}. The root above 0.5 is {m:p=0.6}.</p></div>
+    </div>
+    <div class="q" data-answers="0.8" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(p)} and {m:Var(X)=0.3125}. Find {m:p}. Type the number only.</p>
+      <ol class="ladder"><li>Set {m:frac(1-p, p^2)} equal to the given variance. Multiply both sides by {m:p^2}.</li><li>Solve the quadratic, and keep the root between 0 and 1.</li></ol>
+      <div class="solution"><p>{m:1-p=0.3125p^2}, so {m:0.3125p^2+p-1=0}. Multiply by 16: {m:5p^2+16p-16=0}, which is {m:(5p-4)(p+4)=0}. So {m:p=0.8}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Aya says:</b> {m:X sim "Geo"(0.2)}, so {m:P(X=4)=0.8^4*0.2=0.0819}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Only 3 failures come before the success on trial 4, so the power is 3: {m:P(X=4)=0.8^3*0.2=0.1024}</li>
+        <li data-why="The success has probability 0.2, and Aya used that. The slip is the power.">She should have multiplied by 0.8, not 0.2</li>
+        <li data-why="The formula has one factor of p, for the single success. The slip is the power of 1 &minus; p.">She should have used {m:0.2^4}</li>
+      </ul>
+      <ol class="ladder"><li>How many failures come before the first success when {m:X=4}?</li><li>Compare with the power she used.</li></ol>
+      <div class="solution"><p>{m:X=4} is F, F, F, S: three failures. So {m:P(X=4)=0.8^3*0.2=0.1024}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Bo says:</b> {m:X sim "Geo"(0.6)}, so {m:P(X>5)=0.4^4=0.0256}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>More than 5 means the first 5 trials fail: {m:P(X>5)=0.4^5=0.0102}</li>
+        <li data-why="0.4 is the probability of failure, which is right for the trials that fail.">He should have used 0.6 to the power 5</li>
+        <li data-why="P(X &gt; 5) does not need a factor for the success: it only says the first 5 fail.">He should have multiplied by 0.6</li>
+      </ul>
+      <ol class="ladder"><li>List the values in {m:X>5}.</li><li>How many trials must fail for {m:X} to be more than 5?</li></ol>
+      <div class="solution"><p>{m:X>5} happens when the first 5 trials all fail, so {m:P(X>5)=0.4^5=0.01024}, which is 0.0102. {m:0.4^4} is {m:P(X>4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cat says:</b> {m:X sim "Geo"(0.08)}, so the mean is {m:frac(1-p, p)=frac(0.92, 0.08)=11.5}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(1-p, p)} is the mean number of failures before the success. {m:X} counts the success too, so {m:E(X)=frac(1, 0.08)=12.5}</li>
+        <li data-why="(1 &minus; p)/p&sup2; is the variance, not the mean.">The mean is {m:frac(1-p, p^2)}</li>
+        <li data-why="The mean of a geometric variable is 1/p, not p.">The mean is {m:p=0.08}</li>
+      </ul>
+      <ol class="ladder"><li>Does {m:X} count the trial with the success?</li><li>What is the mean of {m:X} in this course?</li></ol>
+      <div class="solution"><p>In this course {m:X} counts the trials up to and including the first success, so {m:E(X)=frac(1, p)=12.5}. Cat&rsquo;s 11.5 is the mean number of failures first, one less.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> {m:X sim "Geo"(0.2)}. For the smallest {m:n} with {m:P(X<=n)>=0.95}, he writes {m:0.8^n<=0.05}, so {m:n<=frac(ln 0.05, ln 0.8)=13.43}, and gives {m:n=13}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Dividing by {m:ln 0.8}, which is negative, reverses the inequality: {m:n>=13.43}, so the smallest {m:n} is 14</li>
+        <li data-why="The bound 13.43 is right. The slip is the direction of the inequality, and so the answer.">The bound should be {m:frac(ln 0.8, ln 0.05)}</li>
+        <li data-why="Rounding 13.43 to the nearest whole number is not the rule. The direction of the inequality decides.">He should have rounded 13.43 to the nearest whole number, 13, which is what he did</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:ln 0.8} positive or negative?</li><li>Check {m:n=13} in the original condition.</li></ol>
+      <div class="solution"><p>{m:ln 0.8} is negative, so dividing by it reverses the inequality: {m:n>=13.43}. The smallest whole number is 14. Check: {m:1-0.8^13=0.9450} is below 0.95, and {m:1-0.8^14=0.9560} is above it.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> {m:X sim "Geo"(0.1)}. For the smallest {m:n} with {m:P(X<=n)>=0.9}, he finds {m:n>=21.85}, and gives {m:n=21}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:n} must be at least 21.85, and 21 is not. The smallest whole number that works is 22</li>
+        <li data-why="The inequality n &ge; 21.85 is the right way round. The slip is the rounding.">The inequality should be reversed</li>
+        <li data-why="22 is the smallest whole number at least 21.85, so it is the answer, not 21.">21 is right, because it is closer to 21.85 than 22 is</li>
+      </ul>
+      <ol class="ladder"><li>Is 21 at least 21.85?</li><li>Which whole numbers satisfy {m:n>=21.85}?</li></ol>
+      <div class="solution"><p>{m:n>=21.85} needs {m:n=22} or more. Check: {m:1-0.9^21=0.8906} is below 0.9, and {m:1-0.9^22=0.9015} is above it.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.0491" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.125)}. Find the probability that {m:X} equals its mean, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean first.</li><li>Then use the formula at that value.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0430">That uses the power 8. Before trial 8 there are only 7 failures.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(1, 0.125)=8}, and {m:P(X=8)=0.875^7*0.125=0.049087}, which is 0.0491.</p></div>
+    </div>
+    <div class="q" data-answers="0.5222" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.4)}. Find {m:P(2<=X<=5)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The values from 2 to 5 are the ones above 1, without the ones above 5. Which two &ldquo;more than&rdquo; probabilities is that?</li><li>Use {m:P(X>x)=(1-p)^x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2822">That is {m:P(X>2)-P(X>5)}, which leaves out 2. To keep 2, take {m:P(X>1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(2<=X<=5)=0.6-0.6^5=0.6-0.07776=0.52224}, which is 0.5222.</p></div>
+    </div>
+    <div class="q" data-answers="82.2" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.15)}. Find {m:E(X^2)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X^2)=Var(X)+(E(X))^2}.</li><li>Find {m:Var(X)} and {m:E(X)} from the formulas.</li></ol>
+      <ul class="wrong">
+        <li data-if="44.4">That is {m:(E(X))^2} only. Add the variance.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(0.85, 0.0225)=37.778} and {m:(E(X))^2=frac(1, 0.0225)=44.444}, so {m:E(X^2)=82.222}, which is 82.2.</p></div>
+    </div>
+    <div class="q" data-answers="0.4118" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.3)}. Find the probability that {m:X} is an even number, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X=2)+P(X=4)+P(X=6)+"..."} is a geometric series. What are its first term and common ratio?</li><li>Use the sum to infinity.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5882">That is the probability that {m:X} is odd. The even values start at 2.</li>
+      </ul>
+      <div class="solution"><p>The first term is {m:P(X=2)=0.7*0.3=0.21}, and each even term is {m:0.7^2=0.49} times the one before. So the sum is {m:frac(0.21, 1-0.49)=frac(0.21, 0.51)=0.411765}, which is 0.4118.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.5)} and {m:W=3X-1}. Find {m:Var(W)}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:Var(X)} from the formula.</li><li>{m:Var(3X-1)=3^2 Var(X)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">The {m:-1} does not belong in the variance. Adding a constant does not change the spread.</li>
+        <li data-if="6">That multiplies by 3. The variance multiplies by {m:3^2=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(0.5, 0.25)=2}, so {m:Var(W)=9*2=18}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is best modelled by a geometric distribution?</p>
+      <ul class="options">
+        <li data-correct>The number of eggs a farmer checks until she finds one with a double yolk, each egg independently double-yolked with the same probability</li>
+        <li data-why="There is a fixed number of eggs, 12, and the double yolks are counted: binomial.">The number of double-yolked eggs in a box of 12</li>
+        <li data-why="Without replacement from a small group, the chance changes after each pick, so the trials are not independent.">The number of people picked, without replacement, from a class of 15 until the first left-hander</li>
+      </ul>
+      <ol class="ladder"><li>Which one waits for a first success?</li><li>Are its trials independent, with the same probability?</li></ol>
+      <div class="solution"><p>Checking eggs until the first double yolk counts trials to the first success, with independent trials and a fixed {m:p}. The box of 12 is binomial, and picking from a class without replacement breaks independence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give probabilities to 4 decimal places. Question 4 is for Edexcel Further Statistics 1 only.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A darts player hits the centre of the board with probability 0.45 on each throw. {m:X} is the number of throws up to and including her first hit on the centre.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] State two conditions needed for {m:X} to have a geometric distribution. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Think about how one throw affects the next.</li><li>Think about the probability on each throw.</li></ol>
+      <div class="solution">
+        <p>The throws must be independent of each other, and the probability of hitting the centre must be the same, 0.45, on every throw.</p>
+        <ul class="markscheme"><li><b>B1</b> for the throws being independent</li><li><b>B1</b> for the same probability of a hit on every throw</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.1361" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that her first hit is on her third throw. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Two misses, then a hit.</li><li>{m:P(X=3)=(1-p)^2 p}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0749">That uses the power 3. Only two throws miss before the hit.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X=3)=0.55^2*0.45=0.136125}, which is 0.1361.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.55^2*0.45}</li><li><b>A1</b> for 0.1361</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.3025" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that {m:X} is greater than its mean. Type the exact answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:E(X)}. It is not a whole number.</li><li>Greater than the mean is {m:P(X>x)} for the largest whole number {m:x} below the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.166;0.17;0.166375;0.1664">That is {m:P(X>3)}. The mean is 2.22, so greater than the mean is {m:X>=3}, which is {m:X>2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X)=frac(1, 0.45)=2.222}, so {m:X>2.222} means {m:X>=3}, which is {m:X>2}. {m:P(X>2)=0.55^2=0.3025}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:E(X)=frac(1, 0.45)=2.22}</li><li><b>M1</b> for {m:P(X>2)=0.55^2}</li><li><b>A1</b> for 0.3025</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (5 marks)</h3>
+    <p>Each time Sam phones a helpline, the call is answered with probability 0.2, independently of other calls. On any day that he needs help, he keeps phoning until a call is answered.</p>
+    <div class="q" data-answers="0.5904" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the probability that, on a given day, a call is answered within his first 4 calls. Type the exact answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Within 4 calls is {m:P(X<=4)}.</li><li>{m:P(X<=4)=1-P(X>4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4096">That is {m:P(X>4)}, the chance that the first 4 calls all go unanswered.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:X sim "Geo"(0.2)}, and {m:P(X<=4)=1-0.8^4=1-0.4096=0.5904}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-0.8^4}</li><li><b>A1</b> for 0.5904</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.6088" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Sam needs help on 10 separate days. Find the probability that on at least 6 of these days a call is answered within his first 4 calls. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Each day is a trial whose success is &ldquo;answered within 4 calls&rdquo;. How many days, and what probability?</li><li>That count is binomial. At least 6 is {m:1-P(Y<=5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3585">That is {m:1-P(Y<=6)}, which leaves out 6.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Y sim B(10, 0.5904)}, and {m:P(Y>=6)=1-P(Y<=5)=1-0.391155=0.608845}, which is 0.6088.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:Y sim B(10, 0.5904)}</li><li><b>M1</b> for {m:1-P(Y<=5)}</li><li><b>A1</b> for 0.6088</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks)</h3>
+    <p>A geologist drills test wells one at a time until one of them strikes water. Each well strikes water with probability 0.06, independently. {m:X} is the number of wells she drills.</p>
+    <div class="q" data-answers="16.67" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find {m:E(X)}. Type the answer to 2 decimal places, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:E(X)=frac(1, p)}.</li><li>Here {m:p=0.06}.</li></ol>
+      <div class="solution">
+        <p>{m:E(X)=frac(1, 0.06)=16.67}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 16.67</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="38" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Find the smallest number of wells {m:n} such that the probability that she has struck water within the first {m:n} is at least 0.9. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the condition with {m:0.94^n}.</li><li>Take logarithms. What happens when you divide by {m:ln 0.94}?</li></ol>
+      <ul class="wrong">
+        <li data-if="37">The bound is 37.21. 37 is below it, so it is not enough. Round up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:1-0.94^n>=0.9}, so {m:0.94^n<=0.1} and {m:n ln 0.94<=ln 0.1}. Dividing by the negative {m:ln 0.94}: {m:n>=37.21}. So {m:n=38}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-0.94^n>=0.9} or {m:0.94^n<=0.1}</li><li><b>M1</b> for taking logarithms: {m:n ln 0.94<=ln 0.1}</li><li><b>M1</b> for reversing the inequality: {m:n>=37.21}</li><li><b>A1</b> for 38</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks) [Edexcel]</h3>
+    <p>A cereal maker says that 15% of its boxes contain a voucher. Ama thinks the proportion is lower. She buys boxes one at a time, and the first voucher is in the 22nd box.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Write down suitable hypotheses, saying what {m:p} is. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:p} is a probability for every box, not her count.</li><li>&ldquo;Lower&rdquo; gives the direction of {m:H_1}.</li></ol>
+      <div class="solution">
+        <p>Let {m:p} be the probability that a box contains a voucher. {m:H_0}: {m:p=0.15}, {m:H_1}: {m:p<0.15}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:p=0.15}, with {m:p} defined</li><li><b>B1</b> for {m:H_1}: {m:p<0.15}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0329" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the p-value of her result. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A smaller {m:p} makes long waits more likely. Which tail?</li><li>{m:P(X>=22)} needs how many failures?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0280">That is {m:P(X>22)=0.85^22}, which leaves out 22 itself.</li>
+      </ul>
+      <div class="solution">
+        <p>If {m:H_0} is true, {m:X sim "Geo"(0.15)}, and the p-value is {m:P(X>=22)=0.85^21=0.032946}, which is 0.0329.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(X>=22)}</li><li><b>M1</b> for {m:0.85^21}</li><li><b>A1</b> for 0.0329</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Using a 5% significance level, state the conclusion in context. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Compare the p-value with 0.05.</li><li>Write the conclusion about the boxes, as evidence, not proof.</li></ol>
+      <div class="solution">
+        <p>0.0329 is less than 0.05, so reject {m:H_0}. There is evidence at the 5% level to suggest that fewer than 15% of the boxes contain a voucher.</p>
+        <ul class="markscheme"><li><b>B1</b> for rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>The formula.</b> {m:X=x} happens only as {m:x-1} failures followed by a success. The trials are independent, so multiply: {m:(1-p)^(x-1) p}.</li>
+      <li><b>The probabilities add to 1.</b> {m:p+(1-p)p+(1-p)^2 p+"..."} is a geometric series with first term {m:p} and ratio {m:1-p}, so its sum to infinity is {m:frac(p, 1-(1-p))=1}.</li>
+      <li><b>Why the mean is {m:frac(1, p)}.</b> Look at the first trial. With probability {m:p} it succeeds, and {m:X=1}. With probability {m:1-p} it fails: one trial is used, and because the trials are independent, the wait from there on is a fresh geometric wait with the same mean. So {m:E(X)=p*1+(1-p)(1+E(X))}. Multiply out: {m:E(X)=1+(1-p)E(X)}, so {m:p E(X)=1} and {m:E(X)=frac(1, p)}.</li>
+      <li><b>Why the variance is {m:frac(1-p, p^2)}.</b> The same first-trial idea for {m:X^2}: {m:E(X^2)=p*1+(1-p)E((1+X)^2)=p+(1-p)(1+2E(X)+E(X^2))}. Collect the {m:E(X^2)} terms: {m:p E(X^2)=1+frac(2(1-p), p)}, so {m:E(X^2)=frac(2-p, p^2)}. Then {m:Var(X)=frac(2-p, p^2)-frac(1, p^2)=frac(1-p, p^2)}. Check with {m:p=0.1}: {m:E(X^2)=frac(1.9, 0.01)=190}, and {m:190-10^2=90}, as in lesson 4.</li>
+      <li><b>Why {m:P(X>x)=(1-p)^x}.</b> The wait is longer than {m:x} exactly when the first {m:x} trials all fail.</li>
+      <li><b>Why the inequality reverses.</b> {m:1-p} is between 0 and 1, so {m:ln(1-p)} is negative, and dividing both sides of an inequality by a negative number swaps its direction (try {m:-2<-1}, divided by {m:-1}: {m:2>1}).</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the power {m:x} instead of {m:x-1} in {m:P(X=x)}.</li>
+      <li>Using the power {m:x-1} or {m:x+1} in {m:P(X>x)}. It is {m:(1-p)^x}.</li>
+      <li>Counting the failures before the success, which gives a mean of {m:frac(1-p, p)}. In this course {m:X} counts the success too.</li>
+      <li>Giving the mean as {m:p}, or the variance as {m:frac(1-p, p)}.</li>
+      <li>Not reversing the inequality when dividing by {m:ln(1-p)}.</li>
+      <li>Rounding to the nearest whole number instead of the one the question asks for.</li>
+      <li>In a test [Edexcel], using the wrong tail: when {m:H_1} says {m:p} is smaller, long waits are the evidence.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Probability modules often meet the geometric distribution as the first waiting-time model, and its lack of memory: after a run of failures, the wait still to come has the same distribution as at the start. Reliability engineering may use it for the number of cycles before a failure. In computer science it often gives the expected number of retries, for example when a network message must be sent again, and the running time of randomised algorithms.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="geometric">
+      <li><label><input type="checkbox"> say when a count of trials until the first success is geometric, and write {m:X sim "Geo"(p)}</label></li>
+      <li><label><input type="checkbox"> find {m:P(X=x)=(1-p)^(x-1) p}</label></li>
+      <li><label><input type="checkbox"> use {m:P(X>x)=(1-p)^x} for more than, at most, at least and between</label></li>
+      <li><label><input type="checkbox"> use {m:E(X)=frac(1, p)} and {m:Var(X)=frac(1-p, p^2)}</label></li>
+      <li><label><input type="checkbox"> find the number of trials needed with logarithms, reversing the inequality</label></li>
+      <li><label><input type="checkbox"> find {m:p} from a probability, a mean or a variance</label></li>
+      <li><label><input type="checkbox"> say, in context, which condition fails when a geometric model is not suitable</label></li>
+      <li><label><input type="checkbox"> test a claim about {m:p} from the trial of the first success [Edexcel]</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

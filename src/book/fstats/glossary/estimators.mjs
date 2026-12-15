@@ -1,0 +1,55 @@
+// Glossary entries owned by the estimating a mean and a variance topic (src/pages/courses/further-statistics/estimators.html).
+// A term taught by two topics is defined once, in the earlier topic; later topics link to it with {term:id}. The standard
+// error is defined on the sample mean and central limit theorem topic and linked from here, not defined again.
+export const GLOSSARY_ENTRIES = [
+  {
+    id: 'estimator',
+    term: 'Estimator',
+    strand: 'fs-estimation',
+    def: 'A rule for working out, from a random sample, a number that estimates a population value such as the mean or the variance. Because the sample is random, an estimator is itself a random variable, with a distribution of its own. The sample mean is an estimator of the population mean.',
+    example: 'To estimate the mean length of the fish in a lake, a warden uses the mean length of a random sample of fish. The rule "add the lengths and divide by the number of fish" is the estimator.',
+    watch: 'The estimator is the rule, and it gives a different value for each sample. Do not mix it up with the estimate, which is the number one sample gives.',
+    flip: 'Given what you want to estimate, you choose or check an estimator for it, by asking whether it is unbiased and how widely it varies.',
+    see: ['estimate', 'unbiased', 'sampling-distribution'],
+  },
+  {
+    id: 'estimate',
+    term: 'Estimate',
+    strand: 'fs-estimation',
+    def: 'The value an estimator takes for one particular sample: a single number. A different sample usually gives a different estimate.',
+    example: 'The warden measures 30 fish and finds that their mean length is 41 cm. The number 41 cm is an estimate of the population mean, and it comes from the estimator "the sample mean".',
+    watch: 'An estimate is a number worked out from data, not the true population value. It is usually close and rarely exactly right.',
+    flip: 'Given an estimate and its standard error, you can say how far from the true value it is likely to be.',
+    see: ['estimator', 'standard-error'],
+  },
+  {
+    id: 'unbiased',
+    term: 'Unbiased',
+    strand: 'fs-estimation',
+    def: 'An estimator is unbiased when its expected value is the population value it estimates. Over every sample that could be taken, it is right on average, with no tendency to be too high or too low.',
+    example: 'The mean of a random sample has an expected value equal to the population mean, so it is an unbiased estimator of the population mean.',
+    watch: 'Unbiased does not mean that any one estimate is correct, only that the estimates are centred on the true value. An unbiased estimator can also vary a great deal.',
+    flip: 'Given an estimator, work out its expected value and compare it with the population value. If the two are equal for every value of the population value, it is unbiased.',
+    see: ['bias', 'estimator', 'unbiased-estimate-of-variance'],
+  },
+  {
+    id: 'bias',
+    term: 'Bias',
+    strand: 'fs-estimation',
+    def: 'The expected value of an estimator minus the population value it estimates. A bias of zero means the estimator is unbiased. A negative bias means the estimator is too small on average, and a positive bias means it is too large on average.',
+    example: 'An estimator has an expected value of 9.6 when the population value is 10. Its bias is 9.6 - 10 = -0.4, so it is too small on average.',
+    watch: 'Take the population value away from the expected value, in that order, so that a negative bias means too small. The bias can depend on the population value.',
+    flip: 'Given the bias, an estimator that is a known multiple of the true value on average can be scaled to remove the bias.',
+    see: ['unbiased', 'estimator'],
+  },
+  {
+    id: 'unbiased-estimate-of-variance',
+    term: 'Unbiased estimate of variance',
+    strand: 'fs-estimation',
+    def: 'The estimate s\u00b2 of the population variance found by dividing the sum of the squared deviations from the sample mean by n - 1, where n is the sample size. Dividing by n in place of n - 1 gives an estimator that is too small on average. In this course s\u00b2 always has the divisor n - 1.',
+    example: 'A sample of 6 values has a sum of squared deviations from their mean of 35. The unbiased estimate of the variance is 35/5 = 7, and not 35/6.',
+    watch: 'Many calculators have two standard deviation keys: one divides by n and one divides by n - 1. Use the one that divides by n - 1 for an estimate of the population.',
+    flip: 'Given s\u00b2 and n, multiply s\u00b2 by n - 1 to get back the sum of squared deviations, and from that the sum of the squares of the values.',
+    see: ['unbiased', 'standard-error', 'estimator'],
+  },
+];

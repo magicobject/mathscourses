@@ -1,0 +1,778 @@
+<main class="book strand-fs-continuous" data-calc="scientific" data-book-page="topic" data-topic="continuous-random-variables">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Continuous random variables &middot; Part 2</span>
+      <h1>Continuous random variables and density functions</h1>
+      <p class="lead">A length, a time or a mass can be any number in an interval, not only whole numbers. This page shows how a histogram of such data turns into a smooth curve, the probability density function. You will find probabilities as areas under it by integrating, find the constant that makes a function a density, work with a density made of pieces, and find the value where a density is highest, its mode.</p>
+      <p class="where-use"><b>Where you will use this:</b> every continuous distribution in the rest of this course, from cumulative distribution functions to the means and variances of continuous random variables, is built on the density.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Continuous random variables and density functions</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:X} is a continuous random variable and {m:x} a value it can take. The probability density function of {m:X} is {m:f(x)}, and {m:f'(x)} is its derivative (lesson 5). A constant to be found is always {m:k}, and {m:a} and {m:b} are limits of an integral. <b>Every density on this page is 0 outside the interval or intervals it is given on</b>, so &ldquo;for {m:x} from 0 to 4&rdquo; means that {m:f(x)=0} for every other {m:x}. Whether an end or a join is included makes no difference: one exact value has probability 0 (lesson 1). The capital letter {m:F} is not used on this page: it belongs to a later topic.</p>
+    <p><b>Integrating, again.</b> The A-level Pure page <a href="../a-level/definite-integrals.html">Definite integrals and area</a> showed that {m:int(a, b) f(x) dx} is the area under {m:y=f(x)} between {m:x=a} and {m:x=b}, worked out as an antiderivative at {m:b} minus the same antiderivative at {m:a}. The A-level Statistics page <a href="../a-level-statistics/normal.html">The normal distribution</a> found probabilities as areas under a curve; this page finds them by integrating.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Work out {m:int(1, 3) 2x dx}. Type the number only.</p>
+      <ol class="ladder"><li>Add 1 to the power and divide by the new power.</li><li>Work it out at the upper limit, then take away its value at the lower limit.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:x^2} at the upper limit only. Take away its value at {m:x=1} as well.</li>
+      </ul>
+      <div class="solution"><p>{m:[x^2]_1^3=9-1=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a normally distributed variable, what does the area under the normal curve between two values give?</p>
+      <ul class="options">
+        <li data-correct>The probability that the variable lies between the two values</li>
+        <li data-why="The height of the curve is not a probability, and the area is not a count of values.">The number of values between them</li>
+        <li data-why="The mean is the centre of the curve; an area between two values is a probability.">The mean of the values between them</li>
+      </ul>
+      <ol class="ladder"><li>What is the total area under the normal curve?</li><li>What did you read from a shaded area?</li></ol>
+      <div class="solution"><p>The total area is 1, and the area between two values is the probability that the variable lies between them.</p></div>
+    </div>
+    <div class="q" data-answers="0.1" data-mode="value">
+      <p class="qtext">A discrete random variable has {m:P(X=x)=kx} for {m:x=1}, 2, 3 and 4. Find {m:k}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The four probabilities add up to 1.</li><li>Write them as {m:k}, {m:2k}, {m:3k} and {m:4k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That gives each value the same probability. The probabilities are {m:k}, {m:2k}, {m:3k} and {m:4k}.</li>
+      </ul>
+      <div class="solution"><p>{m:k+2k+3k+4k=10k=1}, so {m:k=0.1}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 3) (3x^2-4x) dx}. Type the number only.</p>
+      <ol class="ladder"><li>Integrate each term: add 1 to the power and divide by the new power.</li><li>Put in 3, then 0, and take the second from the first.</li></ol>
+      <ul class="wrong">
+        <li data-if="-9">That integrates {m:4x} as {m:4x^2}. An antiderivative of {m:4x} is {m:2x^2}.</li>
+      </ul>
+      <div class="solution"><p>An antiderivative is {m:x^3-2x^2}. At 3 it is {m:27-18=9}, and at 0 it is 0, so the integral is 9.</p></div>
+    </div>
+    <div class="q" data-answers="24x^2-4x^3;-4x^3+24x^2" data-mode="value">
+      <p class="qtext">Differentiate {m:8x^3-x^4}. Give your answer expanded, such as <span class="typed">5x^2-2x^4</span>.</p>
+      <ol class="ladder"><li>Multiply by the power, then take 1 off the power.</li><li>Do each term on its own.</li></ol>
+      <ul class="wrong">
+        <li data-if="24x^2-x^4">The second term needs differentiating too: {m:x^4} gives {m:4x^3}.</li>
+      </ul>
+      <div class="solution"><p>{m:8x^3} gives {m:24x^2} and {m:x^4} gives {m:4x^3}, so the derivative is {m:24x^2-4x^3}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. From a histogram to a density curve</h2>
+    <p><b>An example first.</b> A phone company records the length of 100 calls, in minutes. The lengths are put in four classes, each 1 minute wide. Each bar is drawn with height equal to the proportion of calls in its class divided by the class width, so the area of a bar is the proportion of calls in it, and the four areas add up to 1.</p>
+    <div class="data-region" role="region" aria-label="Lengths of 100 calls" tabindex="0">
+    <table class="data-table">
+      <caption>Lengths of 100 calls</caption>
+      <thead><tr><th scope="col">Length (minutes)</th><th scope="col">0 to 1</th><th scope="col">1 to 2</th><th scope="col">2 to 3</th><th scope="col">3 to 4</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Number of calls</th><td>16</td><td>34</td><td>34</td><td>16</td></tr>
+        <tr><th scope="row">Height of bar</th><td>0.16</td><td>0.34</td><td>0.34</td><td>0.16</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figure class="figure-lg">{fig:continuous-random-variables-histogram}<figcaption>The 100 calls, with the area of each bar equal to the proportion of calls in it.</figcaption></figure>
+    <p>With thousands of calls and classes a few seconds wide, the upper edges of the bars settle onto a smooth curve. For these calls the curve is {m:f(x)=frac(3x(4-x), 32)} for {m:x} from 0 to 4.</p>
+    <figure class="figure-lg">{fig:continuous-random-variables-curve}<figcaption>The smooth curve the bars settle onto: the density of the length of a call.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a {term:continuous-random-variable|continuous random variable} {m:X} can take any value in an interval. Its {term:probability-density-function|probability density function} {m:f(x)} is the curve whose area gives probability.</p>
+      <ul class="tick">
+        <li>The area under {m:y=f(x)} between two values is the probability that {m:X} lies between them, as the area of a bar was the proportion of calls in it.</li>
+        <li>The total area under the curve is 1, and {m:f(x)} is never negative.</li>
+        <li>{m:f(x)} is a height, not a probability. It is a probability per unit of {m:x}, so it can be more than 1 over a short interval.</li>
+        <li>One exact value has no width, so no area: {m:P(X=c)=0} for any single value {m:c}. So {m:P(X<c)} and {m:P(X<=c)} are the same.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a proportion from the histogram</h3>
+      <p>Use the histogram to find the proportion of the 100 calls that lasted between 1 and 3 minutes.</p>
+      <ol class="steps"><li>The bar from 1 to 2 has area {m:0.34*1=0.34}, and the bar from 2 to 3 has area {m:0.34*1=0.34}.</li><li>The proportion is {m:0.34+0.34=0.68}: 68 of the 100 calls.</li></ol>
+      <p>Lesson 2 finds the same probability from the smooth curve, by integrating.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why one exact value has probability 0</h3>
+      <p>For the calls, {m:f(2)=frac(3*2*2, 32)=0.375}. Estimate the probability that a call lasts within 0.1 minutes of 2 minutes, then within 0.01 minutes.</p>
+      <ol class="steps"><li>Near {m:x=2} the curve is almost flat, so the area is about height times width: {m:0.375*0.2=0.075}.</li><li>Within 0.01 minutes the width is 0.02, so the area is about {m:0.375*0.02=0.0075}.</li><li>Each time the width shrinks, so does the area. A width of 0 gives an area of 0, so {m:P(X=2)=0}.</li></ol>
+      <p>A call of exactly 2 minutes, to every decimal place, has probability 0. Only an interval of lengths has a probability.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Journey times, in minutes, are drawn on a histogram whose total area is 1. The bar for 0 to 10 minutes has height 0.02, the bar for 10 to 20 has height 0.05 and the bar for 20 to 40 has height 0.015.</p>
+      <ol class="steps"><li>The area of the bar for 10 to 20 minutes is {m:0.05*10=} <span class="blank" data-answers="0.5">___</span>.</li><li>The bar for 20 to 40 minutes has area 0.3, so the proportion of journeys over 10 minutes is <span class="blank" data-answers="0.8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.05*10=0.5}, and {m:0.5+0.3=0.8}. The bar for 0 to 10 has area 0.2, so the three areas add up to 1, as they must.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from a histogram to a density</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} is a continuous random variable that can take any value from 0 to 10. What is {m:P(X=5)}?</p>
+      <ul class="options">
+        <li data-correct>0</li>
+        <li data-why="f(5) is the height of the density at 5, not a probability.">{m:f(5)}</li>
+        <li data-why="It can be found: one exact value has no width, so no area.">It depends on the density</li>
+      </ul>
+      <ol class="ladder"><li>A probability is an area under the density.</li><li>What is the width at one exact value?</li></ol>
+      <div class="solution"><p>One exact value has width 0, so the area above it is 0: {m:P(X=5)=0}, whatever the density.</p></div>
+    </div>
+    <div class="q" data-answers="0.7" data-mode="value">
+      <p class="qtext">A histogram of some lengths, in cm, has total area 1. The bar for 0 to 2 cm has height 0.15, the bar for 2 to 3 cm has height 0.4 and the bar for 3 to 6 cm has height 0.1. What proportion of the lengths are under 3 cm? Type the number only.</p>
+      <ol class="ladder"><li>The area of a bar is its height times its width.</li><li>Add the areas of the bars below 3 cm.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.55">That adds the heights. The proportion is an area: multiply each height by its width first.</li>
+      </ul>
+      <div class="solution"><p>The areas are {m:0.15*2=0.3} and {m:0.4*1=0.4}, so the proportion under 3 cm is {m:0.3+0.4=0.7}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A density has {m:f(1.5)=2}. Which is right?</p>
+      <ul class="options">
+        <li data-correct>That is possible: a density can be more than 1, as long as the total area is 1</li>
+        <li data-why="f(x) is a height, not a probability, so it can be more than 1 over a short interval.">It is impossible, because a probability is never more than 1</li>
+        <li data-why="P(X = 1.5) is 0 for a continuous variable; f(1.5) is a height.">It means {m:P(X=1.5)=2}</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:f(x)} a probability or a height?</li><li>What has to equal 1?</li></ol>
+      <div class="solution"><p>{m:f(x)} is a probability per unit of {m:x}. A tall, narrow density, such as one 2 high and 0.5 wide, still has area 1.</p></div>
+    </div>
+    <div class="q" data-answers="0.06" data-mode="value">
+      <p class="qtext">A density has {m:f(5)=0.3}, and it is almost flat near {m:x=5}. Estimate {m:P(4.9<X<5.1)}. Type the number only.</p>
+      <ol class="ladder"><li>A probability is an area: about height times width here.</li><li>How wide is the interval from 4.9 to 5.1?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3">That is the height of the density. Multiply it by the width of the interval.</li>
+      </ul>
+      <div class="solution"><p>The width is 0.2, so the area is about {m:0.3*0.2=0.06}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Probability is area</h2>
+    <p><b>An example first.</b> From the histogram, 0.68 of the 100 calls lasted between 1 and 3 minutes. The density curve gives the probability for a call in general: it is the area under the curve from 1 to 3, the hatched region below. An area under a curve is a definite integral.</p>
+    <figure class="figure-lg">{fig:continuous-random-variables-area}<figcaption>The density of the length of a call, with the area from 1 to 3 minutes hatched.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the probability that {m:X} lies between {m:a} and {m:b} is the area under the density between them:</p>
+      <p>{md:P(a<X<b)=int(a, b) f(x) dx}</p>
+      <ul class="tick">
+        <li>Because {m:P(X=a)=0}, the same integral gives {m:P(a<=X<=b)}: a less-than sign and a less-than-or-equal sign give the same probability.</li>
+        <li>Outside its interval a density is 0, so there is no area there. Stop the integral where the density stops.</li>
+        <li>A probability found this way is always between 0 and 1. A bigger answer means the integral went past the end of the interval.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the calls between 1 and 3 minutes</h3>
+      <p>Find {m:P(1<X<3)} for the length of a call.</p>
+      <ol class="steps"><li>Multiply out: {m:f(x)=frac(3, 32)(4x-x^2)}.</li><li>An antiderivative of {m:4x-x^2} is {m:2x^2-frac(x^3, 3)}.</li><li>At 3 it is {m:18-9=9}, and at 1 it is {m:2-frac(1, 3)=frac(5, 3)}.</li><li>So the integral of {m:4x-x^2} from 1 to 3 is {m:9-frac(5, 3)=frac(22, 3)}.</li><li>{m:P(1<X<3)=frac(3, 32)*frac(22, 3)=frac(22, 32)=0.6875}.</li></ol>
+      <p>The model gives 0.6875, close to the 0.68 of the 100 calls.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: stopping at the end of the interval</h3>
+      <p>{m:X} has density {m:f(x)=frac(x, 8)} for {m:x} from 0 to 4. Find {m:P(2<X<7)}.</p>
+      <ol class="steps"><li>Above 4 the density is 0, so {m:P(2<X<7)=P(2<X<4)}.</li><li>An antiderivative of {m:frac(x, 8)} is {m:frac(x^2, 16)}.</li><li>{m:frac(16, 16)-frac(4, 16)=frac(12, 16)=0.75}.</li></ol>
+      <p>Integrating {m:frac(x, 8)} all the way to 7 would give {m:frac(49-4, 16)}, which is more than 1: a sure sign of a slip.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has density {m:f(x)=frac(3x^2, 64)} for {m:x} from 0 to 4. Find {m:P(1<X<3)}.</p>
+      <ol class="steps"><li>An antiderivative of {m:frac(3x^2, 64)} is {m:frac(x^3, 64)}.</li><li>{m:3^3-1^3=} <span class="blank" data-answers="26">___</span>, so {m:P(1<X<3)} is that number over 64, which is <span class="blank" data-answers="0.40625">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:27-1=26}, and {m:frac(26, 64)=0.40625}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: probability is area</h2>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(x, 18)} for {m:x} from 0 to 6. Find {m:P(X<3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the density from 0 to 3.</li><li>Add 1 to the power and divide by the new power, keeping the 18 in the denominator.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That is half the interval, but the density is not flat: it is higher above 3. Integrate it.</li>
+        <li data-if="0.167;0.17;0.1667;1/6">That is the height {m:f(3)}, not an area. Integrate the density from 0 to 3.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<3)=[frac(x^2, 36)]_0^3=frac(9, 36)=0.25}.</p></div>
+    </div>
+    <div class="q" data-answers="0.34375;11/32" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=0.75(1-x^2)} for {m:x} from {m:-1} to 1. Find {m:P(0<X<0.5)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Integrate {m:1-x^2} term by term: add 1 to the power and divide by the new power.</li><li>Work it out at 0.5 and at 0, then multiply the difference by 0.75.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.458;0.46;0.4583;11/24">That leaves out the 0.75 in front. Multiply the integral by 0.75.</li>
+      </ul>
+      <div class="solution"><p>At 0.5, {m:0.5-frac(0.125, 3)=frac(11, 24)}, and at 0 it is 0. So {m:P(0<X<0.5)=0.75*frac(11, 24)=frac(11, 32)=0.34375}.</p></div>
+    </div>
+    <div class="q" data-answers="0.36" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(2x, 25)} for {m:x} from 0 to 5. Find {m:P(4<X<9)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Where does the density stop?</li><li>Integrate from 4 to the end of the interval only.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.6">A probability can never be more than 1. The density is 0 above 5, so stop the integral at 5.</li>
+      </ul>
+      <div class="solution"><p>The density is 0 above 5, so {m:P(4<X<9)=[frac(x^2, 25)]_4^5=frac(25-16, 25)=0.36}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} is a continuous random variable. How does {m:P(X<=2)} compare with {m:P(X<2)}?</p>
+      <ul class="options">
+        <li data-correct>They are equal</li>
+        <li data-why="f(2) is a height, not a probability, and P(X = 2) = 0.">{m:P(X<=2)} is bigger by {m:f(2)}</li>
+        <li data-why="The two differ only by P(X = 2), and that is 0 for a continuous variable.">{m:P(X<=2)} is bigger, by an amount that depends on the density</li>
+      </ul>
+      <ol class="ladder"><li>The two differ only by {m:P(X=2)}.</li><li>What is the probability of one exact value?</li></ol>
+      <div class="solution"><p>{m:P(X<=2)=P(X<2)+P(X=2)}, and {m:P(X=2)=0}, so they are equal.</p></div>
+    </div>
+    <div class="q" data-answers="0.3125;5/16" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=0.5-0.125x} for {m:x} from 0 to 4. Find {m:P(1<X<2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the density from 1 to 2, term by term: add 1 to the power and divide by the new power.</li><li>Work it out at 2, then take away its value at 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.75">That is the antiderivative at 2 only. Take away its value at 1 as well.</li>
+      </ul>
+      <div class="solution"><p>At 2 the antiderivative is {m:1-0.25=0.75}, and at 1 it is {m:0.5-0.0625=0.4375}. So {m:P(1<X<2)=0.75-0.4375=0.3125}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The two rules, and finding the constant</h2>
+    <p><b>An example first.</b> Can {m:f(x)=frac(x, 2)} for {m:x} from 0 to 3, be a density? It is never negative. But the area under it is a triangle with base 3 and height 1.5, so its area is {m:frac(1, 2)*3*1.5=2.25}. The total probability would be 2.25, not 1, so it is not a density.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a function {m:f(x)} is a probability density function when it follows two rules:</p>
+      <ul class="tick">
+        <li>{m:f(x)>=0} for every {m:x}: a negative height would give a negative probability.</li>
+        <li>The total area is 1: the integral of {m:f(x)} over the whole interval is 1, because {m:X} is certain to take some value.</li>
+        <li>When a density has an unknown constant {m:k}, integrate, set the total area equal to 1 and solve for {m:k}. Then check that {m:f(x)} is never negative.</li>
+        <li>The constant is fixed by the area, not by the height: the highest point of a density need not be 1.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic density with constant k</h3>
+      <p>{m:f(x)=k(9-x^2)} for {m:x} from 0 to 3. Find {m:k}.</p>
+      <ol class="steps"><li>An antiderivative of {m:9-x^2} is {m:9x-frac(x^3, 3)}. At 3 it is {m:27-9=18}, and at 0 it is 0.</li><li>So the total area is {m:18k}, and {m:18k=1} gives {m:k=frac(1, 18)}.</li><li>Check: {m:9-x^2>=0} for {m:x} from 0 to 3, so {m:f(x)} is never negative.</li></ol>
+      <p>The density is {m:f(x)=frac(9-x^2, 18)}. Its highest point is {m:f(0)=0.5}, not 1, and that is fine.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an area of 1 is not enough</h3>
+      <p>{m:f(x)=k(x-2)} for {m:x} from 0 to 5. Can {m:k} be chosen to make {m:f} a density?</p>
+      <ol class="steps"><li>An antiderivative of {m:x-2} is {m:frac(x^2, 2)-2x}. At 5 it is {m:12.5-10=2.5}, and at 0 it is 0.</li><li>{m:2.5k=1} gives {m:k=0.4}.</li><li>But then {m:f(1)=0.4*(1-2)=-0.4}, which is negative.</li></ol>
+      <p>With {m:k=0.4} the area is 1 but the first rule fails, and no other {m:k} gives an area of 1. So no value of {m:k} makes it a density.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:f(x)=kx^3} for {m:x} from 0 to 2. Find {m:k}.</p>
+      <ol class="steps"><li>An antiderivative of {m:x^3} is {m:frac(x^4, 4)}, so the total area is {m:frac(16, 4)k=} <span class="blank" data-answers="4">___</span>{m:k}.</li><li>Setting the area equal to 1, {m:k=} <span class="blank" data-answers="0.25">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(16, 4)=4}, so {m:4k=1} and {m:k=0.25}. And {m:0.25x^3>=0} on the interval.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the two rules</h2>
+    <div class="q" data-answers="0.024;3/125" data-mode="value">
+      <p class="qtext">{m:f(x)=kx^2} for {m:x} from 0 to 5, is a probability density function. Find {m:k}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Integrate {m:x^2} from 0 to 5.</li><li>Set {m:k} times that area equal to 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.04;1/25">That makes the greatest height, {m:f(5)}, equal to 1. It is the area that must be 1.</li>
+        <li data-if="0.008;1/125">An antiderivative of {m:x^2} is {m:frac(x^3, 3)}: divide by 3.</li>
+      </ul>
+      <div class="solution"><p>{m:[frac(x^3, 3)]_0^5=frac(125, 3)}, so {m:frac(125, 3)k=1} and {m:k=frac(3, 125)=0.024}.</p></div>
+    </div>
+    <div class="q" data-answers="0.125;1/8" data-mode="value">
+      <p class="qtext">{m:f(x)=k(4-x)} for {m:x} from 0 to 4, is a probability density function. Find {m:k}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The graph is a straight line from {m:(0, 4k)} down to {m:(4, 0)}.</li><li>Find the area of the triangle, or integrate, and set it equal to 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25;1/4">That makes the greatest height, {m:f(0)}, equal to 1. It is the area that must be 1.</li>
+      </ul>
+      <div class="solution"><p>{m:[4x-frac(x^2, 2)]_0^4=16-8=8}, so {m:8k=1} and {m:k=0.125}. The triangle gives the same: {m:frac(1, 2)*4*4k=8k}.</p></div>
+    </div>
+    <div class="q" data-answers="0.15;3/20" data-mode="value">
+      <p class="qtext">{m:f(x)=k(x^2+2x)} for {m:x} from 0 to 2, is a probability density function. Find {m:k}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Integrate each term from 0 to 2.</li><li>Add the two areas, then set {m:k} times the total equal to 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.125;1/8">That makes the greatest height, {m:f(2)=8k}, equal to 1. It is the area that must be 1.</li>
+        <li data-if="0.0833;0.083;0.08333;1/12">An antiderivative of {m:x^2} is {m:frac(x^3, 3)}: divide by 3.</li>
+      </ul>
+      <div class="solution"><p>{m:[frac(x^3, 3)+x^2]_0^2=frac(8, 3)+4=frac(20, 3)}, so {m:frac(20, 3)k=1} and {m:k=frac(3, 20)=0.15}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:f(x)=k(x-3)} for {m:x} from 0 to 6. Can {m:k} be chosen to make {m:f} a probability density function?</p>
+      <ul class="options">
+        <li data-correct>No: its area is 0 for every {m:k}, and for any {m:k} other than 0 it is negative on part of the interval</li>
+        <li data-why="Work out the integral of x - 3 from 0 to 6: it is 18 - 18 = 0, not 18.">Yes, with {m:k=frac(1, 18)}</li>
+        <li data-why="A negative k makes f negative on the other half of the interval instead, and the area is still 0.">Yes, with any negative {m:k}</li>
+      </ul>
+      <ol class="ladder"><li>Integrate {m:x-3} from 0 to 6.</li><li>What sign is {m:x-3} on each side of 3?</li></ol>
+      <div class="solution"><p>{m:[frac(x^2, 2)-3x]_0^6=18-18=0}, so the area is 0 whatever {m:k} is. And {m:x-3} is negative below 3 and positive above it, so any {m:k} other than 0 gives a negative height somewhere.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Densities in pieces</h2>
+    <p><b>An example first.</b> A density can be made of two or more formulas, each on its own interval. This triangular density rises and then falls:</p>
+    <p>{m:f(x)=frac(x, 4)} for {m:x} from 0 to 2,</p>
+    <p>{m:f(x)=frac(4-x, 4)} for {m:x} from 2 to 4.</p>
+    <p>Both pieces give 0.5 at the join, {m:x=2}. The whole shape is a triangle with base 4 and height 0.5, so its area is {m:frac(1, 2)*4*0.5=1}.</p>
+    <figure class="figure-lg">{fig:continuous-random-variables-pieces}<figcaption>A density in two pieces, with the area from 1 to 3 hatched across the join.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> integrate each piece over its own interval only, and add.</p>
+      <ul class="tick">
+        <li>An interval that crosses a join is split there: one integral with the first piece up to the join, one with the second piece from the join.</li>
+        <li>To find a constant, add the area of every piece and set the total equal to 1.</li>
+        <li>Where a piece is a straight line, the area of a triangle or rectangle is a quick check on the integral.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a probability across the join</h3>
+      <p>For the triangular density above, find {m:P(1<X<3)}.</p>
+      <ol class="steps"><li>Split at 2. With the first piece, {m:[frac(x^2, 8)]_1^2=frac(4, 8)-frac(1, 8)=0.375}.</li><li>With the second piece, an antiderivative of {m:frac(4-x, 4)} is {m:x-frac(x^2, 8)}. At 3 it is {m:3-1.125=1.875}, and at 2 it is {m:2-0.5=1.5}, so the area is {m:0.375}.</li><li>{m:P(1<X<3)=0.375+0.375=0.75}.</li></ol>
+      <p>Check by shapes: the two small triangles left out, from 0 to 1 and from 3 to 4, each have area {m:frac(1, 2)*1*0.25=0.125}, and {m:1-0.25=0.75}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant in two pieces</h3>
+      <p>{m:f(x)=kx} for {m:x} from 0 to 2, {m:f(x)=2k} for {m:x} from 2 to 5. Find {m:k}.</p>
+      <ol class="steps"><li>The first piece has area {m:[frac(kx^2, 2)]_0^2=2k}.</li><li>The second piece is a rectangle of width 3 and height {m:2k}: area {m:6k}.</li><li>{m:2k+6k=8k=1}, so {m:k=frac(1, 8)}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:f(x)=frac(x, 10)} for {m:x} from 0 to 2, {m:f(x)=0.2} for {m:x} from 2 to 6. Find {m:P(1<X<3)}.</p>
+      <ol class="steps"><li>With the first piece, {m:[frac(x^2, 20)]_1^2=frac(4-1, 20)=} <span class="blank" data-answers="0.15">___</span>.</li><li>With the second piece, from 2 to 3, the area is {m:0.2*1=0.2}. So {m:P(1<X<3)=} <span class="blank" data-answers="0.35">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(3, 20)=0.15}, and {m:0.15+0.2=0.35}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: densities in pieces</h2>
+    <div class="q" data-answers="0.7333;11/15" data-mode="value">
+      <p class="qtext">{m:f(x)=frac(x, 5)} for {m:x} from 0 to 2, {m:f(x)=frac(10-2x, 15)} for {m:x} from 2 to 5. Find {m:P(X<3)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Split at the join, 2: the first piece from 0 to 2, the second from 2 to 3.</li><li>Or find {m:P(X>3)} from the second piece and take it from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">That is the first piece only, up to 2. Add the area from 2 to 3 under the second piece.</li>
+        <li data-if="0.9">That carries the first piece on past 2. From 2 to 3 the density is the second piece.</li>
+      </ul>
+      <div class="solution"><p>The first piece gives {m:[frac(x^2, 10)]_0^2=0.4}. The second gives {m:frac(1, 15)[10x-x^2]_2^3=frac(21-16, 15)=frac(1, 3)}. So {m:P(X<3)=0.4+frac(1, 3)=frac(11, 15)}, which is 0.7333 to 4 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="1/7;0.1429" data-mode="value">
+      <p class="qtext">{m:f(x)=k} for {m:x} from 0 to 4, {m:f(x)=frac(k(10-x), 6)} for {m:x} from 4 to 10. Find {m:k}, as a fraction or to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the area of each piece in terms of {m:k}.</li><li>Add them and set the total equal to 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4;0.25">That uses the first piece only. The second piece has area too.</li>
+      </ul>
+      <div class="solution"><p>The rectangle has area {m:4k}. The second piece falls from {m:k} at 4 to 0 at 10, a triangle of area {m:frac(1, 2)*6*k=3k}. So {m:7k=1} and {m:k=1/7}, which is 0.1429 to 4 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">{m:f(x)=0.3} for {m:x} from 0 to 2, {m:f(x)=0.1} for {m:x} from 2 to 6. Find {m:P(1<X<4)}. Type the number only.</p>
+      <ol class="ladder"><li>Split at 2.</li><li>Each piece is a rectangle: height times width.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9">That uses 0.3 all the way to 4. Above 2 the density is 0.1.</li>
+      </ul>
+      <div class="solution"><p>From 1 to 2: {m:0.3*1=0.3}. From 2 to 4: {m:0.1*2=0.2}. So {m:P(1<X<4)=0.3+0.2=0.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A density is {m:f(x)=u(x)} for {m:x} from 0 to 5 and {m:f(x)=v(x)} for {m:x} from 5 to 8. Which gives {m:P(4<X<7)}?</p>
+      <ul class="options">
+        <li data-correct>{m:int(4, 5) u(x) dx+int(5, 7) v(x) dx}</li>
+        <li data-why="From 5 to 7 the density is v, not u.">{m:int(4, 7) u(x) dx}</li>
+        <li data-why="From 4 to 5 the density is u, not v.">{m:int(4, 7) v(x) dx}</li>
+      </ul>
+      <ol class="ladder"><li>Where is the join?</li><li>Which formula is the density on each side of it?</li></ol>
+      <div class="solution"><p>The interval from 4 to 7 crosses the join at 5, so split it: {m:u} from 4 to 5 and {m:v} from 5 to 7.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The mode [AQA, Edexcel, MEI]</h2>
+    <p>This lesson is for AQA, Edexcel and OCR MEI. OCR A does not list the mode of a density, so OCR A students can skip it. Check your own board&rsquo;s specification.</p>
+    <p><b>An example first.</b> The density of the length of a call, {m:f(x)=frac(3x(4-x), 32)}, is a hump that is the same on both sides of {m:x=2}, so it is highest at {m:x=2}. Calls of about 2 minutes are the most common: 2 is the mode.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:mode-of-a-density|mode} of a continuous random variable is the value of {m:x} where its density {m:f(x)} is greatest.</p>
+      <ul class="tick">
+        <li>At the peak of a hump the curve is flat for an instant, so its gradient is 0: solve {m:f'(x)=0}. (The A-level Pure page <a href="../a-level/differentiation-applications.html">Tangents, normals and stationary points</a> finds such points in full.)</li>
+        <li>{m:f'(x)=0} can also give a lowest point, and the greatest value can be at an end of the interval. Compare the heights: the mode is where {m:f(x)} is biggest.</li>
+        <li>A constant multiplying the density does not move the mode, so you do not need {m:k} to find it.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:continuous-random-variables-mode}<figcaption>A density whose highest point is nearer the right-hand end, with that point marked.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a mode by differentiating</h3>
+      <p>{m:X} has density {m:f(x)=frac(x^2(6-x), 108)} for {m:x} from 0 to 6. Find the mode.</p>
+      <ol class="steps"><li>Multiply out: {m:f(x)=frac(6x^2-x^3, 108)}.</li><li>{m:f'(x)=frac(12x-3x^2, 108)=frac(3x(4-x), 108)}.</li><li>{m:f'(x)=0} when {m:x=0} or {m:x=4}.</li><li>{m:f(0)=0}, the lowest value, and {m:f(6)=0}. {m:f(4)=frac(16*2, 108)}, which is more than 0.</li></ol>
+      <p>The mode is 4.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a mode at the end</h3>
+      <p>{m:X} has density {m:f(x)=frac(2(3-x), 9)} for {m:x} from 0 to 3. Find the mode.</p>
+      <ol class="steps"><li>{m:f'(x)=-frac(2, 9)}, which is never 0: the density falls all the way.</li><li>So it is greatest at the left-hand end, {m:x=0}, where {m:f(0)=frac(6, 9)}.</li></ol>
+      <p>The mode is 0. With no turning point, look at the ends.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has density {m:f(x)=frac(4x(3-x)^2, 27)} for {m:x} from 0 to 3. Find the mode.</p>
+      <ol class="steps"><li>Multiplied out, {m:x(3-x)^2=x^3-6x^2+9x}, so {m:f'(x)} is {m:frac(4, 27)} times {m:3x^2-12x+9=3(x-1)(x-3)}.</li><li>{m:f'(x)=0} at {m:x=1} and {m:x=} <span class="blank" data-answers="3">___</span>. The height there is 0, so the mode is <span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The roots are 1 and 3. {m:f(3)=0}, the lowest value, and {m:f(1)=frac(16, 27)}, so the mode is 1.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the mode [AQA, Edexcel, MEI]</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=kx^2(9-x)} for {m:x} from 0 to 9, where {m:k} is a positive constant. Find the mode. Type the number only.</p>
+      <ol class="ladder"><li>You do not need {m:k}: differentiate {m:9x^2-x^3}.</li><li>Solve the derivative equal to 0, and compare the heights.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">At {m:x=0} the density is 0: that is its lowest value, not its highest.</li>
+        <li data-if="9">At {m:x=9} the density is 0. The highest point is inside the interval.</li>
+      </ul>
+      <div class="solution"><p>The derivative of {m:9x^2-x^3} is {m:18x-3x^2=3x(6-x)}, which is 0 at {m:x=0} and {m:x=6}. {m:f(0)=f(9)=0} and {m:f(6)=108k}, which is more, so the mode is 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(3(2-x)^2, 8)} for {m:x} from 0 to 2. Where is its mode?</p>
+      <ul class="options">
+        <li data-correct>At the left-hand end of the interval</li>
+        <li data-why="f'(x) = 0 at x = 2, but f(2) = 0 is the lowest value, not the highest.">At the right-hand end, where {m:f'(x)=0}</li>
+        <li data-why="The density falls all the way across the interval, so its highest point is at an end.">In the middle of the interval</li>
+      </ul>
+      <ol class="ladder"><li>Find where {m:f'(x)=0}, and the height there.</li><li>Then look at the ends of the interval.</li></ol>
+      <div class="solution"><p>{m:f'(x)=-frac(3(2-x), 4)}, which is 0 only at {m:x=2}, where {m:f(2)=0}. The density falls from {m:f(0)=1.5} to 0, so it is greatest at the left-hand end: the mode is 0.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(2x, 9)} for {m:x} from 0 to 3. What is the mode?</p>
+      <ul class="options">
+        <li data-correct>At {m:x=3}, the right-hand end</li>
+        <li data-why="f'(x) is never 0, but the density still has a greatest value: at an end.">There is no mode, because {m:f'(x)} is never 0</li>
+        <li data-why="The middle of the interval is not the highest point: the density rises all the way.">1.5</li>
+      </ul>
+      <ol class="ladder"><li>Does the density rise or fall?</li><li>Where on the interval is it highest?</li></ol>
+      <div class="solution"><p>{m:frac(2x, 9)} rises all the way from 0 to 3, so it is greatest at the right-hand end: the mode is 3.</p></div>
+    </div>
+    <div class="q" data-answers="2.31" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=kx(16-x^2)} for {m:x} from 0 to 4, where {m:k} is a positive constant. Find the mode, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Multiply out and differentiate {m:16x-x^3}.</li><li>Solve the derivative equal to 0 for {m:x} in the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">At {m:x=4} the density is 0. Solve {m:f'(x)=0} instead.</li>
+      </ul>
+      <div class="solution"><p>The derivative of {m:16x-x^3} is {m:16-3x^2}, which is 0 when {m:x^2=frac(16, 3)}, so {m:x=2.3094}. The density is 0 at both ends and positive there, so the mode is 2.31 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a probability back to the density</h2>
+    <p>So far you have started with the density and found a probability. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the density and the limits to a probability.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a probability to a limit; from a sketch of the density to its formula.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> to find an unknown limit {m:a}, write the probability as an integral with {m:a} as a limit, and solve the equation. To find a formula from a sketch, write each straight piece as a line through its end points, using the total area of 1 to find the height.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a limit from a probability</h3>
+      <p>{m:X} has density {m:f(x)=frac(x, 50)} for {m:x} from 0 to 10. Find {m:a} with {m:P(X<a)=0.36}.</p>
+      <ol class="steps"><li>{m:P(X<a)=[frac(x^2, 100)]_0^a=frac(a^2, 100)}.</li><li>{m:frac(a^2, 100)=0.36}, so {m:a^2=36} and {m:a=6}, the root inside the interval.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a sketch to the formula</h3>
+      <p>A density is a triangle: a straight line from {m:(0, 0)} up to {m:(2, h)}, then a straight line down to {m:(6, 0)}. Find {m:h} and the formula.</p>
+      <ol class="steps"><li>The area is {m:frac(1, 2)*6*h=3h=1}, so {m:h=frac(1, 3)}.</li><li>The first line goes through {m:(0, 0)} and {m:(2, frac(1, 3))}: gradient {m:frac(1, 6)}, so {m:f(x)=frac(x, 6)} for {m:x} from 0 to 2.</li><li>The second goes through {m:(2, frac(1, 3))} and {m:(6, 0)}: gradient {m:-frac(1, 12)}, so {m:f(x)=frac(6-x, 12)} for {m:x} from 2 to 6.</li></ol>
+      <p>Check at the join: {m:frac(6-2, 12)=frac(1, 3)}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X} has density {m:f(x)=frac(3x^2, 1000)} for {m:x} from 0 to 10. Find {m:a} with {m:P(X<a)=0.343}.</p>
+      <ol class="steps"><li>{m:P(X<a)=frac(a^3, 1000)}, so {m:a^3=} <span class="blank" data-answers="343">___</span>.</li><li>So {m:a=} <span class="blank" data-answers="7">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.343*1000=343}, and {m:7^3=343}, so {m:a=7}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(x, 32)} for {m:x} from 0 to 8. Find {m:a} with {m:P(X>a)=0.75}. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X>a)} is the integral from {m:a} to 8.</li><li>Solve for {m:a^2}, then take the root inside the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.93;6.928">That solves {m:P(X<a)=0.75}. The question gives {m:P(X>a)}: integrate from {m:a} to 8.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>a)=[frac(x^2, 64)]_a^8=frac(64-a^2, 64)=0.75}, so {m:64-a^2=48}, {m:a^2=16} and {m:a=4}.</p></div>
+    </div>
+    <div class="q" data-answers="2x;2*x;x*2" data-mode="value">
+      <p class="qtext">A density is 0 except for {m:x} from 0 to 1, where its graph is a straight line from the origin up to {m:(1, h)}. Find {m:f(x)} for {m:x} from 0 to 1. Type it in {m:x}, such as <span class="typed">x/5</span>.</p>
+      <ol class="ladder"><li>The area of the triangle is 1: find {m:h}.</li><li>The line goes through the origin, so {m:f(x)} is its gradient times {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x;1x">That is a line up to a height of 1, which gives an area of 0.5. The height {m:h} must make the area 1.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*1*h=1}, so {m:h=2}. The gradient is {m:frac(2, 1)=2}, so {m:f(x)=2x}. Its greatest height is 2, more than 1, and that is fine for a density.</p></div>
+    </div>
+    <div class="q" data-answers="7.78" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(2x, 121)} for {m:x} from 0 to 11. Find {m:a} with {m:P(X<a)=0.5}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the density from 0 to {m:a}.</li><li>Set the result equal to 0.5 and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.5">That is the middle of the interval, but the density is higher on the right. Solve {m:frac(a^2, 121)=0.5}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(a^2, 121)=0.5} gives {m:a^2=60.5}, so {m:a=7.7782}, which is 7.78 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ola says:</b> the density has {m:f(2)=0.3}, so the probability that {m:X} is 2 is 0.3. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:f(2)} is a height, not a probability: {m:P(X=2)=0}</li>
+        <li data-why="The probability of one exact value is 0, not 1 minus anything.">{m:P(X=2)=1-0.3=0.7}</li>
+        <li data-why="A density is not a list of probabilities: a probability is an area.">Nothing: that is what a density gives</li>
+      </ul>
+      <ol class="ladder"><li>What gives a probability: a height or an area?</li><li>How wide is one exact value?</li></ol>
+      <div class="solution"><p>A probability is an area, and one exact value has no width, so {m:P(X=2)=0}. The 0.3 is the height of the curve there.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Pip says:</b> {m:f(x)=frac(x, 2)} for {m:x} from 0 to 2, so {m:P(X<3)=[frac(x^2, 4)]_0^3=2.25}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The density is 0 above 2: the integral stops at 2, and {m:P(X<3)=1}</li>
+        <li data-why="The antiderivative is right; the limit is the slip.">The antiderivative should be {m:frac(x^2, 2)}</li>
+        <li data-why="A probability can never be more than 1.">Nothing: a probability can be more than 1</li>
+      </ul>
+      <ol class="ladder"><li>Where is the density 0?</li><li>Can a probability be 2.25?</li></ol>
+      <div class="solution"><p>Above 2 there is no area, so {m:P(X<3)=P(X<2)=[frac(x^2, 4)]_0^2=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Quinn says:</b> {m:f(x)=kx} for {m:x} from 0 to 4. The greatest value is {m:4k}, and it must be 1, so {m:k=0.25}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>It is the total area that must be 1: {m:8k=1}, so {m:k=0.125}</li>
+        <li data-why="The greatest value is 4k, but nothing says it must be 1.">The greatest value is {m:k}, so {m:k=1}</li>
+        <li data-why="With k = 0.25 the area is 2, so it is not a density.">Nothing: the highest point of a density is 1</li>
+      </ul>
+      <ol class="ladder"><li>Which of the two rules fixes {m:k}?</li><li>Find the area of the triangle in terms of {m:k}.</li></ol>
+      <div class="solution"><p>The area is {m:frac(1, 2)*4*4k=8k}, and that must be 1, so {m:k=0.125}. The highest point is then 0.5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ravi says:</b> {m:f(x)=frac(x, 2)} for {m:x} from 0 to 1, {m:f(x)=frac(4-x, 6)} for {m:x} from 1 to 4. I found {m:P(X<2)} as {m:int(0, 2) frac(x, 2) dx}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Above 1 the density is the second piece: split the integral at 1</li>
+        <li data-why="Both pieces matter: from 0 to 1 it is x/2, from 1 to 2 it is (4 - x)/6.">He should have used the second piece from 0 to 2</li>
+        <li data-why="Each piece only holds on its own interval.">Nothing: either piece can be used</li>
+      </ul>
+      <ol class="ladder"><li>Where is the join?</li><li>Which formula holds from 1 to 2?</li></ol>
+      <div class="solution"><p>{m:P(X<2)=int(0, 1) frac(x, 2) dx+int(1, 2) frac(4-x, 6) dx}, splitting at the join, 1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Sam says:</b> for a continuous variable, {m:P(X<=4)} is bigger than {m:P(X<4)}, because it includes 4. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:P(X=4)=0}, so the two are equal</li>
+        <li data-why="The difference is P(X = 4), which is 0 for a continuous variable.">Nothing: that is true for every random variable</li>
+        <li data-why="It is P(X = 4) that is added, and that is 0.">It is bigger by {m:f(4)}</li>
+      </ul>
+      <ol class="ladder"><li>What is the difference between the two?</li><li>What is the probability of one exact value?</li></ol>
+      <div class="solution"><p>The two differ by {m:P(X=4)}, which is 0, so they are equal. (For a discrete variable they can differ.)</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.05;1/20" data-mode="value">
+      <p class="qtext">{m:f(x)=k(2x+1)} for {m:x} from 0 to 4, is a probability density function. Find {m:k}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Integrate {m:2x+1} from 0 to 4, term by term: add 1 to the power and divide by the new power.</li><li>Set {m:k} times the area equal to 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0625;1/16">That leaves out the area from the 1: integrate it to {m:x}.</li>
+      </ul>
+      <div class="solution"><p>{m:[x^2+x]_0^4=16+4=20}, so {m:20k=1} and {m:k=0.05}.</p></div>
+    </div>
+    <div class="q" data-answers="0.65625;21/32" data-mode="value">
+      <p class="qtext">{m:X} has density {m:f(x)=frac(x+2, 16)} for {m:x} from 0 to 4. Find {m:P(X<3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Integrate {m:x+2} from 0 to 3, term by term: add 1 to the power and divide by the new power.</li><li>Then divide by 16.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3125;5/16">That is the height {m:f(3)}, not an area. Integrate from 0 to 3.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 16)[frac(x^2, 2)+2x]_0^3=frac(4.5+6, 16)=0.65625}.</p></div>
+    </div>
+    <div class="q" data-answers="3.33;10/3" data-mode="value">
+      <p class="qtext">[AQA, Edexcel, MEI] {m:X} has density {m:f(x)=kx^2(5-x)} for {m:x} from 0 to 5, where {m:k} is a positive constant. Find the mode, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Differentiate {m:5x^2-x^3}.</li><li>Solve the derivative equal to 0 and compare the heights.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">At {m:x=5} the density is 0. Solve {m:f'(x)=0} instead.</li>
+      </ul>
+      <div class="solution"><p>The derivative of {m:5x^2-x^3} is {m:10x-3x^2=x(10-3x)}, which is 0 at {m:x=0} and {m:x=frac(10, 3)}. {m:f(0)=f(5)=0} and the density is positive in between, so the mode is {m:frac(10, 3)=3.3333}, or 3.33 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.71875;23/32" data-mode="value">
+      <p class="qtext">{m:f(x)=0.25} for {m:x} from 0 to 2, {m:f(x)=frac(6-x, 16)} for {m:x} from 2 to 6. Find {m:P(1<X<5)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Split at the join, 2.</li><li>A rectangle from 1 to 2, then integrate the second piece from 2 to 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That uses 0.25 all the way to 5. Above 2 the density is the second piece.</li>
+      </ul>
+      <div class="solution"><p>From 1 to 2: {m:0.25*1=0.25}. From 2 to 5: {m:frac(1, 16)[6x-frac(x^2, 2)]_2^5=frac(17.5-10, 16)=0.46875}. So {m:P(1<X<5)=0.25+0.46875=0.71875}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>The time, {m:X} hours, that a phone battery lasts on one charge has density {m:f(x)=k(x-1)(7-x)} for {m:x} from 1 to 7.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:k=frac(1, 36)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply out {m:(x-1)(7-x)}.</li><li>Integrate from 1 to 7 and set {m:k} times the area equal to 1.</li></ol>
+      <div class="solution">
+        <p>{m:(x-1)(7-x)=-x^2+8x-7}. An antiderivative is {m:-frac(x^3, 3)+4x^2-7x}. At 7 it is {m:frac(98, 3)}, and at 1 it is {m:-frac(10, 3)}, so the area is {m:36k=1}, giving {m:k=frac(1, 36)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for multiplying out and integrating {m:-x^2+8x-7}</li><li><b>M1</b> for using the limits 1 and 7 and setting {m:36k} equal to 1</li><li><b>A1</b> for {m:k=frac(1, 36)} shown with no errors</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] [AQA, Edexcel, MEI] Write down the mode of {m:X}. Type the answer, then open the mark scheme.</p>
+      <ol class="ladder"><li>Where is the hump the same on both sides?</li><li>The two zeros of the density are 1 and 7.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">At {m:x=7} the density is 0, its lowest value.</li>
+      </ul>
+      <div class="solution">
+        <p>The density is a hump that is the same on both sides of the middle of 1 and 7, so the mode is 4.</p>
+        <ul class="markscheme"><li><b>B1</b> for 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0741;2/27" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that the battery lasts more than 6 hours. Give the answer as a fraction or to 4 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Integrate the density from 6 to 7.</li><li>Use the antiderivative from (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="2.67;2.667;8/3">That is the integral without the constant {m:frac(1, 36)}. Multiply by it.</li>
+      </ul>
+      <div class="solution">
+        <p>The antiderivative is {m:frac(98, 3)} at 7 and {m:30} at 6, a difference of {m:frac(8, 3)}. So {m:P(X>6)=frac(1, 36)*frac(8, 3)=frac(2, 27)=0.0741}, to 4 decimal places.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 36)} times the integral from 6 to 7</li><li><b>M1</b> for the antiderivative evaluated as {m:frac(8, 3)}</li><li><b>A1</b> for {m:frac(2, 27)}, or 0.0741</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.4632" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Ten batteries are charged, and their times are independent. Find the probability that none of them lasts more than 6 hours, to 4 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The chance that one battery does not last more than 4 hours is 1 minus your answer to (c).</li><li>All ten are independent: multiply.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5368">That is the probability that at least one lasts more than 6 hours. The question asks for none.</li>
+      </ul>
+      <div class="solution">
+        <p>The number lasting more than 6 hours is {m:B(10, frac(2, 27))}, so {m:P("none")=(frac(25, 27))^10=0.463193}, which is 0.4632 to 4 decimal places.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(1-frac(2, 27))^10}</li><li><b>A1</b> for 0.4632</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (9 marks)</h3>
+    <p>The time, {m:X} minutes, that a caller waits on a help line has density {m:f(x)=kx} for {m:x} from 0 to 2, {m:f(x)=frac(k(10-x), 4)} for {m:x} from 2 to 10.</p>
+    <div class="q" data-answers="0.1;1/10" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find {m:k}. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the area of each piece in terms of {m:k}.</li><li>Add them and set the total equal to 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5;1/2">That uses the first piece only. The second piece has area too.</li>
+      </ul>
+      <div class="solution">
+        <p>The first piece has area {m:[frac(kx^2, 2)]_0^2=2k}. The second has area {m:frac(k, 4)[10x-frac(x^2, 2)]_2^10=frac(k, 4)(50-18)=8k}. So {m:10k=1} and {m:k=0.1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the area of the first piece, {m:2k}</li><li><b>M1</b> for the area of the second piece, {m:8k}, and the sum set equal to 1</li><li><b>A1</b> for {m:k=0.1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.2;1/5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the probability that a caller waits more than 6 minutes. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Above 6 the density is the second piece.</li><li>Integrate it from 6 to 10.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8;4/5">That leaves out the 4 in the denominator of the second piece.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(0.1, 4)[10x-frac(x^2, 2)]_6^10=0.025*(50-42)=0.2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for integrating the second piece from 6 to 10</li><li><b>M1</b> for {m:[10x-frac(x^2, 2)]_6^10=8}</li><li><b>A1</b> for 0.2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] [AQA, Edexcel, MEI] Write down the mode of {m:X}. Type the answer, then open the mark scheme.</p>
+      <ol class="ladder"><li>Does the first piece rise or fall? And the second?</li><li>Where do they meet?</li></ol>
+      <ul class="wrong">
+        <li data-if="10">At {m:x=10} the density is 0, its lowest value.</li>
+      </ul>
+      <div class="solution">
+        <p>The density rises to the join and falls after it, so it is highest at the join: the mode is 2.</p>
+        <ul class="markscheme"><li><b>B1</b> for 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.25;1/4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] A caller has already waited 6 minutes. Find the probability that the caller waits more than 8 minutes in all. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>This is {m:P(X>8 given X>6)}.</li><li>Divide {m:P(X>8)} by your answer to (b).</li></ol>
+      <ul class="wrong">
+        <li data-if="0.05;1/20">That is {m:P(X>8)} on its own. Given that the wait is more than 6 minutes, divide by {m:P(X>6)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X>8)=0.025[10x-frac(x^2, 2)]_8^10=0.025*2=0.05}, so the probability is {m:frac(0.05, 0.2)=0.25}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(P(X>8), P(X>6))} with {m:P(X>8)=0.05}</li><li><b>A1</b> for 0.25</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (2 marks)</h3>
+    <p>A student says that {m:f(x)=frac(x^2-1, 6)} for {m:x} from 0 to 3, is a probability density function.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext">[2 marks] Find the total area under {m:f(x)}, and explain why the student is wrong. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Integrate from 0 to 3.</li><li>Check the first rule: is {m:f(x)} ever negative?</li></ol>
+      <div class="solution">
+        <p>{m:frac(1, 6)[frac(x^3, 3)-x]_0^3=frac(9-3, 6)=1}, so the area is 1. But for {m:0<=x<1}, {m:x^2-1<0}, so {m:f(x)} is negative there, and a density can never be negative.</p>
+        <ul class="markscheme"><li><b>B1</b> for showing the total area is 1</li><li><b>B1</b> for saying {m:f(x)<0} for {m:0<=x<1}, so it is not a density</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why probability is area.</b> In a histogram drawn with total area 1, the area of a bar is the proportion of the data in it. As the data grow and the classes narrow, the bars become the density curve, and a sum of thin bars becomes an integral: integration is the limit of adding up thin strips.</li>
+      <li><b>Why one exact value has probability 0.</b> {m:P(c-w<X<c+w)} is about {m:f(c)} times {m:2w} for a small width {m:2w}. As {m:w} shrinks to 0, so does the probability.</li>
+      <li><b>Why the two rules.</b> A probability is never negative, so no part of the area can be negative: {m:f(x)>=0}. And {m:X} is certain to take some value, so the probability of the whole interval, the total area, is 1.</li>
+      <li><b>Why the mode is where {m:f'(x)=0}.</b> Near the peak of a smooth hump the curve stops rising and starts falling, so for an instant its gradient is 0. A constant {m:k} stretches the curve up or down but does not move its top.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Reading {m:f(x)} as a probability: it is a height, and it can be more than 1.</li>
+      <li>Integrating past the end of the interval, where the density is 0.</li>
+      <li>Using the wrong piece, or not splitting an integral at a join.</li>
+      <li>Choosing {m:k} to make the greatest height 1, instead of the area.</li>
+      <li>Treating {m:P(X<a)} and {m:P(X<=a)} as different for a continuous variable.</li>
+      <li>Taking a lowest point from {m:f'(x)=0} as the mode, or forgetting the ends of the interval.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Probability modules in mathematics degrees often start from densities like these, then move on to two or more variables at once with joint densities and double integrals. Physics courses often use probability densities in quantum and statistical mechanics, engineering modules model noise and the reliability of parts with them, and statistics courses commonly build likelihood, the basis of fitting models to data, from a density.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="continuous-random-variables">
+      <li><label><input type="checkbox"> explain why one exact value of a continuous variable has probability 0</label></li>
+      <li><label><input type="checkbox"> find a probability as the area under a density, by integrating</label></li>
+      <li><label><input type="checkbox"> use the two rules to find a constant, or to show a function is not a density</label></li>
+      <li><label><input type="checkbox"> work with a density in pieces, splitting at a join</label></li>
+      <li><label><input type="checkbox"> find the mode of a density (AQA, Edexcel and OCR MEI)</label></li>
+      <li><label><input type="checkbox"> work back from a probability to a limit, and from a sketch to a formula</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

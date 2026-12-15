@@ -1,0 +1,810 @@
+<main class="book strand-fs-continuous" data-calc="scientific" data-book-page="topic" data-topic="continuous-uniform">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Continuous random variables &middot; Part 2</span>
+      <h1>The continuous uniform (rectangular) distribution</h1>
+      <p class="lead">Some quantities can land anywhere in an interval, with no part of it favoured: the moment you reach a bus stop, or the amount a measurement was rounded by. Their density is a flat rectangle, so every probability is a ratio of lengths. This page shows you how to write the density, find probabilities and the cumulative distribution function, and find the mean and variance (with a proof, for the boards that ask for one). It then uses the model for rounding errors and waiting times, and finishes by working back from a mean and variance to the ends of the interval.</p>
+      <p class="where-use"><b>Where you will use this:</b> the exponential distribution and goodness of fit for continuous models are also found from areas and integrals; here the area is only a rectangle, so it is the best place to practise the idea.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The continuous uniform (rectangular) distribution</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> {m:X} is a continuous random variable that is equally likely to be anywhere in an interval. This is written {m:X sim U[a, b]}: {m:a} is the lowest value and {m:b} is the highest. The density is {m:f(x)} and the cumulative distribution function is {m:F(x)}. A part of the interval, from {m:c} to {m:d}, is the stretch whose probability is found in lesson 2. The mean is {m:mu} and the standard deviation is {m:sigma}. In lessons 3 and 4, {m:w} is the width of an interval, {m:b-a}. {m:Y} is a coded variable such as {m:3X+2}, and {m:Z} is {m:X} shifted to start at 0 (lesson 3). <b>Every density on this page is 0 outside the interval it is given on</b>, so every probability is found inside it. The page comes after <a href="cumulative-distribution-functions.html">Cumulative distribution functions, medians and quartiles</a> and <a href="continuous-mean-variance.html">Mean and variance of a continuous random variable</a>, and it uses the density, {m:F(x)}, percentiles, and the mean and variance of a continuous variable from those two pages.</p>
+    <p><b>What changes from the discrete case.</b> A discrete variable has a probability at each of its values. A continuous uniform variable has none at a single value, so its probabilities come from areas: the area of a rectangle, which is a width times a height.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.3" data-mode="value">
+      <p class="qtext">Work out {m:int(2, 5) 0.1 dx}. Type the number only.</p>
+      <ol class="ladder"><li>The height 0.1 is a constant, so the integral is the constant times the width of the interval.</li><li>Take the lower limit from the upper limit to find the width.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That is {m:0.1*5}. The integral starts at 2, so take away the value there.</li>
+      </ul>
+      <div class="solution"><p>{m:int(2, 5) 0.1 dx=[0.1x]_2^5=0.5-0.2=0.3}.</p></div>
+    </div>
+    <div class="q" data-answers="0.7" data-mode="value">
+      <p class="qtext">A continuous random variable {m:X} has {m:F(x)=0.1x-0.2} for {m:x} from 2 to 12. Find {m:P(X<=9)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X<=9)} is {m:F(9)}.</li><li>Put {m:x=9} into both terms of the formula.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9">That leaves out the {m:-0.2}. Put {m:x=9} into the whole formula.</li>
+      </ul>
+      <div class="solution"><p>{m:F(9)=0.1*9-0.2=0.7}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A continuous random variable has {m:E(X)=5} and {m:E(X^2)=29}. Find {m:Var(X)}. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:Var(X)=E(X^2)-(E(X))^2}.</li><li>Square the mean before you subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That takes away the mean, 5. The variance takes away the square of the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=29-5^2=4}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">{m:X} has variance 5. Find {m:Var(2X+7)}. Type the number only.</p>
+      <ol class="ladder"><li>The multiplier is squared and the constant is ignored.</li><li>Multiply the variance of {m:X} by the square of the multiplier.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That multiplies by 2. The multiplier is squared: 4.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(2X+7)=2^2*5=20}. The 7 does not change the variance.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 6) x dx}. Type the number only.</p>
+      <ol class="ladder"><li>Add 1 to the power and divide by the new power.</li><li>Work it out at the upper limit, then take away its value at the lower limit.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is {m:x^2} at 6. Divide by the new power, 2, as well.</li>
+      </ul>
+      <div class="solution"><p>{m:[frac(x^2, 2)]_0^6=frac(36, 2)=18}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Equally likely along an interval</h2>
+    <p><b>An example first.</b> A pointer on a dial is spun and stops at a random place on a scale from 0 to 4. The reading {m:X} can be any value from 0 to 4, and no part of the scale is favoured: a stretch of width 1 is as likely near 3 as it is near 0. So the density has the same height all the way across, and its graph is a rectangle. The total area under a density is 1. The rectangle is 4 wide, so its height must be {m:frac(1, 4)}, which is 0.25.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X} is equally likely to be anywhere from {m:a} to {m:b}, it has a {term:continuous-uniform-distribution|continuous uniform distribution} (also called a rectangular distribution), written {m:X sim U[a, b]}. Its density is</p>
+      <p>{md:f(x)=frac(1, b-a)}</p>
+      <ul class="tick">
+        <li>This holds for {m:x} from {m:a} to {m:b}. Outside that interval {m:f(x)=0}.</li>
+        <li>The width is {m:b-a}, and the height {m:frac(1, b-a)} makes the area of the rectangle exactly 1.</li>
+        <li>The height is one over the width, not one over {m:b}. A wider interval means a lower rectangle.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: write down a density</h3>
+      <p>{m:X sim U[3, 19]}. Find the density.</p>
+      <ol class="steps"><li>The width is {m:19-3=16}.</li><li>The height is {m:frac(1, 16)=0.0625}, so {m:f(x)=0.0625} for {m:x} from 3 to 19, and 0 otherwise.</li></ol>
+      <p>Check: the rectangle has area {m:16*0.0625=1}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an interval that starts below 0</h3>
+      <p>{m:X sim U[-2, 3]}. Find the density.</p>
+      <ol class="steps"><li>The width is {m:3-(-2)=5}. Taking away a negative number adds.</li><li>The height is {m:frac(1, 5)=0.2}, so {m:f(x)=0.2} for {m:x} from {m:-2} to 3.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim U[10, 50]}. Find the density.</p>
+      <ol class="steps"><li>The width is {m:50-10=} <span class="blank" data-answers="40">___</span>.</li><li>The height is {m:frac(1, 40)=} <span class="blank" data-answers="0.025;1/40">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The width is 40 and the height is {m:frac(1, 40)=0.025}. The area is {m:40*0.025=1}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: equally likely along an interval</h2>
+    <div class="q" data-answers="0.05;1/20" data-mode="value">
+      <p class="qtext">{m:X sim U[5, 25]}. Find the height of its density. Type the number only.</p>
+      <ol class="ladder"><li>Find the width of the interval.</li><li>The height is one divided by the width.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.04;1/25">That is one over {m:b}. The height is one over the width, {m:b-a}.</li>
+      </ul>
+      <div class="solution"><p>The width is {m:25-5=20}, so the height is {m:frac(1, 20)=0.05}.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">A uniform density has height 0.04 and starts at {m:x=7}. Find {m:b}, the upper end of the interval. Type the number only.</p>
+      <ol class="ladder"><li>The width is one divided by the height.</li><li>Add the width to the start of the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is the width. The interval starts at 7, so add 7 to it.</li>
+      </ul>
+      <div class="solution"><p>The width is {m:frac(1, 0.04)=25}, so {m:b=7+25=32}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is the density of a continuous uniform distribution?</p>
+      <ul class="options">
+        <li data-correct>{m:f(x)=0.25} for {m:x} from 2 to 6, and 0 otherwise</li>
+        <li data-why="The rectangle is 6 wide and 0.25 high, so its area is 1.5. A density must have area 1.">{m:f(x)=0.25} for {m:x} from 2 to 8, and 0 otherwise</li>
+        <li data-why="The rectangle is 4 wide and 0.2 high, so its area is 0.8. A density must have area 1.">{m:f(x)=0.2} for {m:x} from 2 to 6, and 0 otherwise</li>
+      </ul>
+      <ol class="ladder"><li>The density of a uniform distribution is flat, so the shape is a rectangle.</li><li>Work out width times height for each option. It must be 1.</li></ol>
+      <div class="solution"><p>The width is 4 and the height is 0.25, so the area is 1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim U[0, 20]}. Which is more likely: {m:X} between 3 and 5, or {m:X} between 14 and 16?</p>
+      <ul class="options">
+        <li data-correct>They are equally likely, because both stretches have the same width</li>
+        <li data-why="The density is the same height everywhere in the interval, so a larger value is not more likely.">Between 14 and 16, because the values are larger</li>
+        <li data-why="The density is the same height everywhere in the interval, so being close to 0 does not make a value more likely.">Between 3 and 5, because it is nearer 0</li>
+      </ul>
+      <ol class="ladder"><li>Is the density higher in one place than in another?</li><li>A probability is an area. Compare the two rectangles.</li></ol>
+      <div class="solution"><p>Both stretches have width 2 and the same height, so they have the same area.</p></div>
+    </div>
+    <div class="q" data-answers="0.1;1/10" data-mode="value">
+      <p class="qtext">{m:X sim U[-6, 4]}. Find the height of its density. Type the number only.</p>
+      <ol class="ladder"><li>Find the width: take {m:-6} from 4.</li><li>The height is one divided by the width.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25;1/4">That is one over {m:b}. The height is one over the width, {m:b-a}.</li>
+      </ul>
+      <div class="solution"><p>The width is {m:4-(-6)=10}, so the height is {m:frac(1, 10)=0.1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Probabilities and F</h2>
+    <p><b>An example first.</b> For the dial of lesson 1, the reading is equally likely to be anywhere from 0 to 4. The chance of a reading of at most 1 is the area of the rectangle from 0 to 1. Its width is 1 and its height is 0.25, so the probability is 0.25: one quarter of the interval, one quarter of the probability. For a uniform distribution the probability of a stretch is its width divided by the whole width.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:X sim U[a, b]}, with {m:c} and {m:d} inside the interval,</p>
+      <p>{md:P(c<=X<=d)=frac(d-c, b-a)}</p>
+      <p>and the {term:cumulative-distribution-function|cumulative distribution function} is the area so far, a rectangle that grows with {m:x}:</p>
+      <p>{md:F(x)=frac(x-a, b-a)}</p>
+      <ul class="tick">
+        <li>{m:F(x)} is 0 below {m:a}, and the formula above for {m:x} from {m:a} to {m:b}. It is 1 above {m:b}.</li>
+        <li>{m:P(X>d)=frac(b-d, b-a)}: the stretch from {m:d} to the end.</li>
+        <li>Whether an end is included does not matter, because one exact value has probability 0.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: waiting for a bus</h3>
+      <p>A bus comes every 12 minutes. You arrive at a random moment, so your wait {m:X} minutes has {m:X sim U[0, 12]}. Find the probability that you wait less than 5 minutes.</p>
+      <ol class="steps"><li>The stretch from 0 to 5 is 5 wide, in an interval 12 wide.</li><li>{m:P(X<5)=frac(5, 12)=0.4167}, to 4 decimal places.</li></ol>
+      <p>This is the hatched area in the figure. The same value comes from the formula: {m:F(x)=frac(x, 12)}, so {m:F(5)=frac(5, 12)}.</p>
+    </div>
+    <figure class="figure-lg">{fig:continuous-uniform-rectangle}<figcaption>The density of a wait with {m:X sim U[0, 12]}. The hatched strip at the left-hand end is the area for the stretch in the worked example.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: F, and a probability from F</h3>
+      <p>{m:X sim U[20, 50]}. Find {m:F(x)}, and use it to find {m:P(25<=X<=40)}.</p>
+      <ol class="steps"><li>The width is 30, so {m:F(x)=frac(x-20, 30)} for {m:x} from 20 to 50.</li><li>{m:P(25<=X<=40)=F(40)-F(25)=frac(20, 30)-frac(5, 30)=0.5}.</li></ol>
+      <p>Directly, the stretch is 15 wide in an interval 30 wide, which is also one half.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim U[1, 9]}. Find {m:P(X<=3)}.</p>
+      <ol class="steps"><li>The width of the interval is {m:9-1=} <span class="blank" data-answers="8">___</span>.</li><li>{m:P(X<=3)=F(3)=frac(3-1, 8)=} <span class="blank" data-answers="0.25;1/4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The stretch from 1 to 3 is 2 wide, so the probability is {m:frac(2, 8)=0.25}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: probabilities and F</h2>
+    <div class="q" data-answers="0.375;3/8" data-mode="value">
+      <p class="qtext">{m:X sim U[2, 10]}. Find {m:P(X<5)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the width of the stretch from 2 to 5, and the width of the whole interval.</li><li>Divide the first width by the second.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3;3/10">That divides by {m:b}, 10. Divide by the width of the whole interval, {m:b-a}.</li>
+        <li data-if="0.625;5/8">That divides {m:5} by the width, but the stretch starts at 2, so its width is {m:5-2}.</li>
+      </ul>
+      <div class="solution"><p>The stretch from 2 to 5 is 3 wide and the interval is 8 wide, so {m:P(X<5)=frac(3, 8)=0.375}.</p></div>
+    </div>
+    <div class="q" data-answers="0.36;9/25" data-mode="value">
+      <p class="qtext">{m:X sim U[0, 25]}. Find {m:P(X>16)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>The stretch runs from 16 to the end of the interval.</li><li>Divide its width by the width of the whole interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.64;16/25">That is {m:P(X<16)}. The question asks for the probability of more than 16.</li>
+      </ul>
+      <div class="solution"><p>The stretch from 16 to 25 is 9 wide, so {m:P(X>16)=frac(9, 25)=0.36}.</p></div>
+    </div>
+    <div class="q" data-answers="0.65;13/20" data-mode="value">
+      <p class="qtext">{m:X sim U[4, 24]}. Find {m:F(17)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:F(17)} is the probability that {m:X} is at most 17.</li><li>The stretch starts at 4, the start of the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.708;0.71;0.7083;17/24">That divides 17 by {m:b}. The area so far starts at 4, so its width is {m:17-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:F(17)=frac(17-4, 24-4)=frac(13, 20)=0.65}.</p></div>
+    </div>
+    <div class="q" data-answers="34" data-mode="value">
+      <p class="qtext">{m:X sim U[0, 40]}. Find the 85th percentile of {m:X}. Type the number only.</p>
+      <ol class="ladder"><li>The 85th percentile is the value with 85% of the area below it.</li><li>The area below a value starting from 0 is the value divided by the width.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the 15th percentile, with 15% below it. For the 85th percentile use 0.85.</li>
+      </ul>
+      <div class="solution"><p>{m:F(x)=frac(x, 40)=0.85} gives {m:x=0.85*40=34}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim U[3, 9]}. What is {m:F(12)}?</p>
+      <ul class="options">
+        <li data-correct>1, because 12 is above the end of the interval</li>
+        <li data-why="A cumulative distribution function never goes above 1. Above the end of the interval all of the probability has been counted.">1.5, from {m:frac(12-3, 9-3)}</li>
+        <li data-why="F is 0 below the start of the interval, not above its end.">0, because 12 is outside the interval</li>
+      </ul>
+      <ol class="ladder"><li>How much probability lies at or below 12?</li><li>Is 12 below the start of the interval, inside it, or above it?</li></ol>
+      <div class="solution"><p>The interval ends at 9, so every value is at most 12 and {m:F(12)=1}.</p></div>
+    </div>
+    <div class="q" data-answers="0.6;3/5" data-mode="value">
+      <p class="qtext">{m:X sim U[-5, 15]}. Find {m:P(-3<X<9)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>The stretch runs from {m:-3} to 9. Take the lower end from the upper end.</li><li>Divide by the width of the whole interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3;3/10">That takes 3 from 9, which treats {m:-3} as 3. Take away a negative number by adding.</li>
+      </ul>
+      <div class="solution"><p>The stretch is {m:9-(-3)=12} wide and the interval is {m:15-(-5)=20} wide, so {m:P(-3<X<9)=frac(12, 20)=0.6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Mean and variance, with proof</h2>
+    <p><b>An example first.</b> The rectangle for the dial of lesson 1 is the same shape on both sides of its middle, so by symmetry the mean is the middle of the interval, 2. The spread depends on the width: a wider interval is more spread out. The variance of a uniform variable on an interval of width 4 is {m:frac(4^2, 12)=frac(4, 3)}. The next worked examples show where the 12 comes from.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:X sim U[a, b]},</p>
+      <p>{md:E(X)=mu=frac(a+b, 2)}</p>
+      <p>{md:Var(X)=sigma^2=frac((b-a)^2, 12)}</p>
+      <ul class="tick">
+        <li>The mean is the middle of the interval, and it is also the median.</li>
+        <li>The width is squared in the variance. The standard deviation is {m:sigma=frac(b-a, sqrt(12))}.</li>
+        <li>The variance depends only on the width {m:b-a}, so shifting the interval along does not change it.</li>
+        <li>AQA and Edexcel ask for the proof below. OCR A and OCR MEI use the formulae, so those students can read the proof for understanding. Check your own board&rsquo;s specification.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the formulae</h3>
+      <p>{m:X sim U[6, 14]}. Find the mean and the variance.</p>
+      <ol class="steps"><li>{m:E(X)=frac(6+14, 2)=10}.</li><li>{m:Var(X)=frac((14-6)^2, 12)=frac(64, 12)=frac(16, 3)=5.33}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the proof [AQA, Edexcel]</h3>
+      <p>Prove that {m:X sim U[a, b]} has {m:E(X)=frac(a+b, 2)} and {m:Var(X)=frac((b-a)^2, 12)}.</p>
+      <ol class="steps">
+        <li>Shift the variable to start at 0. Let {m:Z=X-a}. Then {m:Z sim U[0, w]}, where {m:w=b-a}, and its density is {m:frac(1, w)}.</li>
+        <li>The mean of {m:Z}: {m:E(Z)=int(0, w) x*frac(1, w) dx=[frac(x^2, 2w)]_0^w=frac(w, 2)}.</li>
+        <li>The mean of {m:Z^2}: {m:E(Z^2)=int(0, w) x^2*frac(1, w) dx=[frac(x^3, 3w)]_0^w=frac(w^2, 3)}.</li>
+        <li>The variance of {m:Z}: {m:Var(Z)=frac(w^2, 3)-(frac(w, 2))^2=frac(w^2, 3)-frac(w^2, 4)=frac(w^2, 12)}.</li>
+        <li>Now {m:X=Z+a}. Adding a constant adds it to the mean and leaves the variance alone, as in coding. So {m:E(X)=frac(w, 2)+a=frac(b-a, 2)+a=frac(a+b, 2)} and {m:Var(X)=frac(w^2, 12)=frac((b-a)^2, 12)}.</li>
+      </ol>
+      <p>The 12 comes from {m:frac(1, 3)-frac(1, 4)=frac(1, 12)}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim U[2, 8]}. Find the mean and the variance.</p>
+      <ol class="steps"><li>{m:E(X)=frac(2+8, 2)=} <span class="blank" data-answers="5">___</span>.</li><li>{m:Var(X)=frac((8-2)^2, 12)=frac(36, 12)=} <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The middle of 2 and 8 is 5, and the width is 6, so the variance is {m:frac(6^2, 12)=3}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mean and variance</h2>
+    <div class="q" data-answers="6.75;27/4" data-mode="value">
+      <p class="qtext">{m:X sim U[7, 16]}. Find {m:Var(X)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the width, {m:b-a}.</li><li>Square the width, then divide by 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.75;3/4">That divides the width by 12. The width is squared first.</li>
+        <li data-if="44.1;44.08;44.083;529/12">That uses {m:(a+b)^2}. The variance uses the width, {m:b-a}, squared.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac((16-7)^2, 12)=frac(81, 12)=6.75}.</p></div>
+    </div>
+    <div class="q" data-answers="3.5;7/2" data-mode="value">
+      <p class="qtext">{m:X sim U[-5, 12]}. Find {m:E(X)}. Type the number only.</p>
+      <ol class="ladder"><li>The mean is the middle of the interval.</li><li>Add the two ends, then halve the result.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.5;17/2">That is half the width. The mean is half the sum of the ends.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(-5+12, 2)=3.5}.</p></div>
+    </div>
+    <div class="q" data-answers="8.66" data-mode="value">
+      <p class="qtext">{m:X sim U[0, 30]}. Find the standard deviation of {m:X}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance first: the width squared, divided by 12.</li><li>Take the square root of the variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="75">That is the variance. The standard deviation is its square root.</li>
+        <li data-if="2.5">That divides the width by 12. The standard deviation is the width divided by the square root of 12.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(30^2, 12)=75}, so the standard deviation is {m:sqrt(75)=8.6603}, which is 8.66 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the variance of {m:X sim U[a, b]}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac((b-a)^2, 12)}</li>
+        <li data-why="This does not square the width. A variance is in squared units, so the width is squared.">{m:frac(b-a, 12)}</li>
+        <li data-why="This uses a + b, which is twice the mean. The spread depends on the width b - a, not on where the interval is.">{m:frac((a+b)^2, 12)}</li>
+      </ul>
+      <ol class="ladder"><li>Does the spread depend on where the interval is, or on how wide it is?</li><li>Is a variance in squared units?</li></ol>
+      <div class="solution"><p>The variance is the width squared, divided by 12.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">{m:X sim U[4, 10]} and {m:Y=3X+2}. Find {m:Var(Y)}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:Var(X)} from the width.</li><li>Use the coding rule: square the multiplier, and ignore the constant.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That multiplies the variance by 3. The multiplier is squared: 9.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(6^2, 12)=3}, so {m:Var(Y)=3^2*3=27}.</p></div>
+    </div>
+    <div class="q" data-answers="75" data-mode="value">
+      <p class="qtext">{m:X sim U[0, 15]}. Find {m:E(X^2)}. Type the number only.</p>
+      <ol class="ladder"><li>The density is {m:frac(1, 15)} from 0 to 15, so integrate {m:x^2} times it between those limits.</li><li>Or use {m:E(X^2)=Var(X)+(E(X))^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18.75;75/4">That is the variance. {m:E(X^2)} is the variance plus the square of the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X^2)=int(0, 15) frac(x^2, 15) dx=[frac(x^3, 45)]_0^15=frac(3375, 45)=75}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Modelling: rounding errors and waiting</h2>
+    <p><b>An example first.</b> A time is rounded to the nearest 4 minutes. The recorded time is within 2 minutes of the true time, one way or the other, and any amount of error in that range is as likely as any other. So the rounding error is uniform from {m:-2} to 2: the interval is 4 wide, which is the size of the rounding step.</p>
+    <div class="key">
+      <p><b>Key idea:</b> two models that use the uniform distribution.</p>
+      <ul class="tick">
+        <li><b>Rounding error.</b> A value rounded to the nearest {m:w} has an error {m:X sim U[-frac(w, 2), frac(w, 2)]}. The mean error is 0 and the variance is {m:frac(w^2, 12)}.</li>
+        <li><b>Waiting.</b> If something comes every {m:w} minutes and you arrive at a random moment, your wait is {m:X sim U[0, w]}. The mean wait is {m:frac(w, 2)}.</li>
+        <li>The rounding error runs half a step each way, so its interval is one step wide, not two.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a length rounded to the nearest centimetre</h3>
+      <p>A length is rounded to the nearest centimetre. Find the probability that the rounding error is smaller than 0.1 cm in size, and the variance of the error.</p>
+      <ol class="steps"><li>The error is {m:X sim U[-0.5, 0.5]}, an interval of width 1.</li><li>{m:P(-0.1<X<0.1)=frac(0.2, 1)=0.2}.</li><li>{m:Var(X)=frac(1^2, 12)=0.0833}, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: waiting for a train</h3>
+      <p>A train runs every 20 minutes and you arrive at a random moment. Find the probability that you wait more than 15 minutes, and the mean and the standard deviation of the wait.</p>
+      <ol class="steps"><li>{m:X sim U[0, 20]}, and {m:P(X>15)=frac(5, 20)=0.25}.</li><li>The mean wait is {m:frac(20, 2)=10} minutes.</li><li>The standard deviation is {m:frac(20, sqrt(12))=5.7735}, which is 5.77 minutes to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A mass is rounded to the nearest 10 g, so the error is {m:X sim U[-5, 5]}. Find {m:P(-2<=X<=3)}.</p>
+      <ol class="steps"><li>The interval is {m:5-(-5)=} <span class="blank" data-answers="10">___</span> wide.</li><li>The stretch is {m:3-(-2)=5} wide, so the probability is {m:frac(5, 10)=} <span class="blank" data-answers="0.5;1/2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The interval is 10 wide, the stretch from {m:-2} to 3 is 5 wide, and {m:frac(5, 10)=0.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: rounding errors and waiting</h2>
+    <div class="q" data-answers="0.4;2/5" data-mode="value">
+      <p class="qtext">A reading is rounded to the nearest 0.1 kg. Assume the rounding error is uniformly distributed. Find the probability that the error is smaller than 0.02 kg in size. Type the number only.</p>
+      <ol class="ladder"><li>The error can be up to half a step either way. What interval is that?</li><li>Divide the width of the stretch from {m:-0.02} to 0.02 by the width of the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2;1/5">That uses an interval from {m:-0.1} to 0.1, twice as wide as it should be. The error is at most half a step.</li>
+      </ul>
+      <div class="solution"><p>The error is {m:X sim U[-0.05, 0.05]}, which is 0.1 wide. The stretch is 0.04 wide, so the probability is {m:frac(0.04, 0.1)=0.4}.</p></div>
+    </div>
+    <div class="q" data-answers="0.333;1/3" data-mode="value">
+      <p class="qtext">A value is rounded to the nearest 2 units. Find the variance of the rounding error, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The error is uniform on an interval one step wide. How wide is that?</li><li>Use the variance formula with that width.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0833;0.083;0.08333;1/12">That uses a width of 1. The step is 2, so the interval is 2 wide.</li>
+        <li data-if="0.167;0.17;0.1667;1/6">That divides the width by 12. The width is squared first.</li>
+      </ul>
+      <div class="solution"><p>The error is {m:X sim U[-1, 1]}, so {m:Var(X)=frac(2^2, 12)=frac(1, 3)=0.3333}, which is 0.333 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.3125;5/16" data-mode="value">
+      <p class="qtext">A lift arrives every 8 minutes and you arrive at a random moment. Find the probability that you wait more than 5.5 minutes, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>The wait is uniform on an interval from 0 to the gap between lifts.</li><li>The stretch runs from 5.5 to the end of the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6875;11/16">That is the probability of waiting less than 5.5 minutes. The question asks for more.</li>
+      </ul>
+      <div class="solution"><p>{m:X sim U[0, 8]}, so {m:P(X>5.5)=frac(8-5.5, 8)=frac(2.5, 8)=0.3125}.</p></div>
+    </div>
+    <div class="q" data-answers="1.44" data-mode="value">
+      <p class="qtext">A length is rounded to the nearest 5 mm. Find the standard deviation of the rounding error, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The error is uniform on an interval 5 mm wide.</li><li>Find the variance, then take its square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.08;2.083;25/12">That is the variance. The standard deviation is its square root.</li>
+        <li data-if="0.722;0.72;0.7217">That uses a width of 2.5, which is only half a step. The interval is a whole step wide.</li>
+      </ul>
+      <div class="solution"><p>The error is {m:X sim U[-2.5, 2.5]}, so {m:Var(X)=frac(5^2, 12)=frac(25, 12)} and the standard deviation is {m:sqrt(frac(25, 12))=1.4434}, which is 1.44 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A cable car reaches the station every 14 minutes and you arrive at a random moment. Find the mean wait, in minutes. Type the number only.</p>
+      <ol class="ladder"><li>The wait is uniform from 0 to the gap between buses.</li><li>The mean is the middle of the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is the longest wait. The mean is half of it.</li>
+      </ul>
+      <div class="solution"><p>{m:X sim U[0, 14]}, so {m:E(X)=frac(14, 2)=7}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A length is rounded to the nearest 5 cm. What is the mean of the rounding error?</p>
+      <ul class="options">
+        <li data-correct>0, because the error is as likely to be above as below</li>
+        <li data-why="This is the middle of an interval from 0 to 5. A rounding error goes both ways, from minus 2.5 to 2.5.">2.5</li>
+        <li data-why="This is the size of the rounding step, not the mean error.">5</li>
+      </ul>
+      <ol class="ladder"><li>The error runs from minus half a step to plus half a step.</li><li>Where is the middle of that interval?</li></ol>
+      <div class="solution"><p>The error is {m:X sim U[-2.5, 2.5]}, whose middle is 0.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>When this model fails</h2>
+    <p>The uniform model needs every value in an interval to be equally likely, and none outside it to be possible. Check both in context.</p>
+    <ul class="tick">
+      <li><b>Arrivals that bunch.</b> The wait-for-a-bus model assumes a regular gap. Real buses bunch up, so some gaps are long and some are very short, and a wait near 0 is more likely than a wait near the full gap. People arriving in groups, or at busy times, break the model in the same way.</li>
+      <li><b>Values near a limit.</b> A quantity with natural limits is rarely equally likely near them. Most values cluster in the middle and the density tails off, so a flat rectangle with sharp edges overstates the extremes.</li>
+      <li><b>Rounding that is not even.</b> The rounding model needs the true values to be spread evenly across each step. If people round to a favourite number, such as the nearest 5 on a clock, that fails.</li>
+    </ul>
+    <p><b>A context where it is wrong.</b> A student models the heights of adult men as uniform between 1.5 m and 2.0 m. The model gives the same density at 1.50 m and at 1.75 m, but far more men are close to 1.75 m than to either limit, and a height of 1.95 m is rare. A flat density cannot show that.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when you are asked to criticise a uniform model, say which value is not equally likely or which limit is not sharp, <em>in this context</em>.</p>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student models the time, in minutes, that a customer waits at a counter as uniform from 0 to 6. Why might the model fail?</p>
+      <ul class="options">
+        <li data-correct>Customers arrive in groups at busy times, so short and long waits are not equally likely, and a wait over 6 minutes is possible</li>
+        <li data-why="A uniform variable can take any value in its interval. It does not have to be a whole number.">A wait cannot be a decimal number of minutes</li>
+        <li data-why="The mean of a uniform variable is always the middle of its interval. That is a property of the model, not a flaw in it.">The mean of a uniform variable cannot be 3</li>
+      </ul>
+      <ol class="ladder"><li>The model says every wait from 0 to 6 is equally likely.</li><li>Is that true when customers arrive in groups?</li></ol>
+      <div class="solution"><p>A uniform model needs every wait to be equally likely and none above 6. Busy times and groups break the first condition, and a long queue breaks the second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The marks of a large class lie between 0 and 100, and most are near 60. Why is {m:X sim U[0, 100]} a poor model?</p>
+      <ul class="options">
+        <li data-correct>Marks close to 60 are far more common than marks near 0 or 100, so the density is not flat</li>
+        <li data-why="The interval 0 to 100 has a width of 100, which is fine. A uniform variable can have any width.">The interval is too wide for a uniform distribution</li>
+        <li data-why="A continuous model can be used for marks. The fault is the shape, not the type of variable.">Marks are whole numbers, so no continuous model can be used</li>
+      </ul>
+      <ol class="ladder"><li>Is a value near 60 as likely as a value near 0 under this model?</li><li>What does the question say about where most marks are?</li></ol>
+      <div class="solution"><p>A uniform model gives marks near 0 and near 100 the same chance as marks near 60. The data say they are rarer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the mean and variance to a and b</h2>
+    <p>So far you have started with {m:a} and {m:b} and found the mean and variance. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the ends {m:a} and {m:b}, to the mean and the variance.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a given mean and variance, to the ends of the interval.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the mean gives {m:a+b=2mu}, and the variance gives {m:(b-a)^2=12 sigma^2}.</p>
+      <ul class="tick">
+        <li>Find the width {m:b-a} first, from the variance. It is the positive square root, because {m:b} is above {m:a}.</li>
+        <li>The interval is centred on the mean, so {m:a=mu-frac(b-a, 2)} and {m:b=mu+frac(b-a, 2)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a mean and a variance</h3>
+      <p>{m:X sim U[a, b]} has mean 15 and variance 27. Find {m:a} and {m:b}.</p>
+      <ol class="steps"><li>{m:(b-a)^2=12*27=324}, so {m:b-a=18}.</li><li>Half the width is 9, so {m:a=15-9=6} and {m:b=15+9=24}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an interval that starts at 0</h3>
+      <p>{m:X sim U[0, b]} has variance 3. Find {m:b}.</p>
+      <ol class="steps"><li>{m:frac(b^2, 12)=3} gives {m:b^2=36}.</li><li>{m:b=6}. The other root, {m:-6}, is not possible, because {m:b} is above 0.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim U[a, b]} has mean 16 and variance 12. Find {m:a} and {m:b}.</p>
+      <ol class="steps"><li>{m:(b-a)^2=12*12=144}, so {m:b-a=} <span class="blank" data-answers="12">___</span>.</li><li>Half the width is 6, so {m:a=16-6=} <span class="blank" data-answers="10">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The width is 12, so {m:a=16-6=10} and {m:b=16+6=22}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">{m:X sim U[a, b]} has mean 25 and variance 48. Find {m:a}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:b-a} from the variance.</li><li>The mean is the middle of the interval, so {m:a} is half the width below it.</li></ol>
+      <ul class="wrong">
+        <li data-if="37">That is {m:b}. The question asks for the lower end, {m:a}.</li>
+      </ul>
+      <div class="solution"><p>{m:(b-a)^2=12*48=576}, so {m:b-a=24}. Then {m:a=25-12=13}, and {m:b=37}.</p></div>
+    </div>
+    <div class="q" data-answers="-23" data-mode="value">
+      <p class="qtext">{m:X sim U[a, b]} has mean 4 and variance 243. Find {m:a}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:b-a} from the variance.</li><li>Take half the width from the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="31">That is {m:b}. The question asks for the lower end, {m:a}.</li>
+        <li data-if="23">That drops the minus sign. Half the width is more than the mean, so {m:a} is below 0.</li>
+      </ul>
+      <div class="solution"><p>{m:(b-a)^2=12*243=2916}, so {m:b-a=54}. Then {m:a=4-27=-23}, and {m:b=31}.</p></div>
+    </div>
+    <div class="q" data-answers="4.8" data-mode="value">
+      <p class="qtext">{m:X sim U[0, b]} has variance 1.92. Find {m:b}. Type the number only.</p>
+      <ol class="ladder"><li>The width is {m:b}, so the variance is {m:frac(b^2, 12)}.</li><li>Solve for {m:b^2}, then take the positive square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="23.04">That is {m:b^2}. Take the square root to find {m:b}.</li>
+      </ul>
+      <div class="solution"><p>{m:b^2=12*1.92=23.04}, so {m:b=4.8}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> {m:X sim U[1, 13]}, so {m:Var(X)=frac(13-1, 12)=1}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She has not squared the width: it should be {m:frac((13-1)^2, 12)}</li>
+        <li data-why="The width 13 - 1 is the right thing to use. The slip is that it is not squared.">The width should be {m:13+1}</li>
+        <li data-why="A variance is never found by dividing by the width alone. The formula has the width squared on the numerator.">Nothing: a variance is the width divided by 12</li>
+      </ul>
+      <ol class="ladder"><li>What are the units of a variance?</li><li>Is the width squared in the formula?</li></ol>
+      <div class="solution"><p>{m:Var(X)=frac(12^2, 12)=12}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:X sim U[5, 9]}, so {m:Var(X)=frac((5+9)^2, 12)=16.33}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used {m:a+b}: the variance depends on the width {m:b-a}</li>
+        <li data-why="The factor 12 is right. The slip is the sum of the ends in place of the width.">The number 12 should be 6</li>
+        <li data-why="Shifting an interval does not change its variance, which depends only on the width. A sum of the ends cannot be right.">Nothing: the variance grows as the interval moves further from 0</li>
+      </ul>
+      <ol class="ladder"><li>Does moving the interval along the number line change the spread?</li><li>Which of {m:a+b} and {m:b-a} is the width?</li></ol>
+      <div class="solution"><p>{m:Var(X)=frac((9-5)^2, 12)=frac(4, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> {m:X sim U[4, 9]}, so the density is {m:frac(1, 9)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The height is one over the width, {m:frac(1, 9-4)}, not one over {m:b}</li>
+        <li data-why="The interval is from 4 to 9, so it starts at 4. The slip is the height, not the ends.">The interval should run from 0 to 9</li>
+        <li data-why="With a height of one ninth the rectangle would have area 5 times one ninth, which is not 1.">Nothing: the height is one over the upper end</li>
+      </ul>
+      <ol class="ladder"><li>What must the area of the rectangle be?</li><li>What is the width of the interval?</li></ol>
+      <div class="solution"><p>The width is 5, so the height is {m:frac(1, 5)=0.2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> a time is rounded to the nearest 30 seconds, so the rounding error is {m:X sim U[-30, 30]}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The error is at most half a step either way, so it should be {m:U[-15, 15]}</li>
+        <li data-why="An error can be above or below the true value, so it goes both ways from 0, not from 0 up to 30.">The error should be {m:U[0, 30]}</li>
+        <li data-why="A rounded value is never more than half a step from the true one, so an error of 10 is not possible.">Nothing: the error can be as large as the step</li>
+      </ul>
+      <ol class="ladder"><li>The recorded value is the nearest multiple of 30. How far can the true value be from it?</li><li>How wide is the interval of possible errors?</li></ol>
+      <div class="solution"><p>The true value is within 15 seconds of the recorded one, so the error is {m:U[-15, 15]}, an interval one step wide.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:X sim U[1, 6]}, so I list the equally likely values 1, 2, 3, 4, 5 and 6 and find their variance, {m:frac(35, 12)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:X} can take every value from 1 to 6, not only the whole numbers, so it needs the formula {m:frac((6-1)^2, 12)}</li>
+        <li data-why="The list of whole numbers is the slip. The mean of the continuous variable is 3.5, the same as the list, so the mean is not the problem.">The mean should be 3</li>
+        <li data-why="A continuous variable has no list of values to add up: its variance is found from the interval.">Nothing: a uniform variable is a list of equally likely values</li>
+      </ul>
+      <ol class="ladder"><li>Can {m:X} be 2.5?</li><li>Which formula uses the width of the interval?</li></ol>
+      <div class="solution"><p>{m:Var(X)=frac(5^2, 12)=frac(25, 12)}, which is a little less than her answer.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.692;9/13" data-mode="value">
+      <p class="qtext">{m:X sim U[12, 38]}. Find {m:P(X>20)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The stretch runs from 20 to the end of the interval.</li><li>Divide its width by the width of the whole interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.308;0.31;0.3077;4/13">That is {m:P(X<20)}. The question asks for the probability of more than 20.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>20)=frac(38-20, 38-12)=frac(18, 26)=frac(9, 13)=0.6923}, which is 0.692 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="21.3" data-mode="value">
+      <p class="qtext">{m:X sim U[-3, 13]}. Find {m:Var(X)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the width, taking {m:-3} from 13.</li><li>Square the width, then divide by 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.33;1.333;4/3">That divides the width by 12. The width is squared first.</li>
+        <li data-if="8.33;8.333;25/3">That uses {m:(a+b)^2}. The variance uses the width, {m:b-a}, squared.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac((13-(-3))^2, 12)=frac(256, 12)=21.333}, which is 21.3 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.292;7/24" data-mode="value">
+      <p class="qtext">{m:X sim U[a, b]} has mean 14, and the interval is 24 wide. Find {m:P(X>19)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The mean is the middle of the interval, so find {m:a} and {m:b} from the mean and the width.</li><li>The stretch runs from 19 to {m:b}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.708;0.71;0.7083;17/24">That is {m:P(X<19)}. The question asks for the probability of more than 19.</li>
+      </ul>
+      <div class="solution"><p>The interval runs from {m:14-12=2} to {m:14+12=26}, so {m:P(X>19)=frac(26-19, 24)=frac(7, 24)=0.2917}, which is 0.292 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.0289" data-mode="value">
+      <p class="qtext">A time is recorded to the nearest 0.1 second. Find the standard deviation of the rounding error, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The error is uniform on an interval one step wide.</li><li>Find the variance from the width, then take its square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.000833;0.00083;0.0008333;1/1200">That is the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution"><p>The error is {m:X sim U[-0.05, 0.05]}, so {m:Var(X)=frac(0.1^2, 12)=0.00083333} and the standard deviation is {m:sqrt(0.00083333)=0.028868}, which is 0.0289 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>A courier arrives at a house at a random time between 9:00 and 9:36. {m:X} minutes after 9:00 is the arrival time, so {m:X sim U[0, 36]}.</p>
+    <div class="q" data-answers="0.333;1/3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the probability that the courier arrives after 9:24, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>9:24 is 24 minutes after 9:00.</li><li>The stretch runs from 24 to the end of the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.667;0.67;0.6667;2/3">That is the probability of arriving before 9:24. The question asks for after.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X>24)=frac(36-24, 36)=frac(1, 3)=0.333}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(36-24, 36)}</li><li><b>A1</b> for 0.333</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the standard deviation of {m:X}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the variance from the width of the interval.</li><li>Take the square root of the variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="108">That is the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(X)=frac(36^2, 12)=108} and {m:sqrt(108)=10.392}, which is 10.4 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:Var(X)=frac(36^2, 12)}</li><li><b>M1</b> for the square root of the variance</li><li><b>A1</b> for 10.4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.577" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(c)</b> [4 marks] Find the probability that {m:X} is within one standard deviation of its mean, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean, and use the standard deviation from part (b).</li><li>The stretch runs from the mean minus the standard deviation to the mean plus it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.289;0.29;0.2887">That is the probability of one side only: from the mean to the mean plus the standard deviation. The stretch goes both ways.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X)=18} and the standard deviation is {m:sqrt(108)=10.392}. The stretch from {m:18-10.392=7.608} to {m:18+10.392=28.392} is 20.785 wide, so the probability is {m:frac(20.785, 36)=0.5774}, which is 0.577 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for the mean 18</li><li><b>M1</b> for the interval from {m:mu-sigma} to {m:mu+sigma}</li><li><b>M1</b> for its width divided by 36</li><li><b>A1</b> for 0.577</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>The mass of each parcel is rounded to the nearest 20 g. {m:X} grams is the rounding error.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] State the distribution of {m:X}, giving the ends of the interval. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The error is at most half a step either way.</li><li>How wide is the interval?</li></ol>
+      <div class="solution">
+        <p>The error is within 10 g of the true mass, so {m:X sim U[-10, 10]}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:X sim U[-10, 10]}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.2;1/5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that the rounding error is greater than 8 g in size. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>There are two stretches: errors below {m:-8} and errors above 8.</li><li>Add their widths, then divide by the width of the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1;1/10">That is one stretch only. An error below {m:-8} also counts as greater than 8 in size.</li>
+      </ul>
+      <div class="solution">
+        <p>The two stretches are each 2 wide, so {m:P(abs(X)>8)=frac(2+2, 20)=0.2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for both stretches, {m:frac(2+2, 20)}</li><li><b>A1</b> for 0.2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="33.3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the variance of {m:X}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the width of the interval of errors.</li><li>Square the width, then divide by 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.33;8.333;25/3">That uses a width of 10, which is half a step. The interval is a whole step wide.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(X)=frac(20^2, 12)=33.333}, which is 33.3 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the width 20</li><li><b>M1</b> for {m:frac(20^2, 12)}</li><li><b>A1</b> for 33.3</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks) [AQA, Edexcel]</h3>
+    <p>The random variable {m:X sim U[w, 3w]}, where {m:w} is a positive constant, so the interval is {m:2w} wide.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] [AQA, Edexcel] Show that {m:E(X)=2w}, by integration. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The density is {m:frac(1, 2w)} from {m:w} to {m:3w}.</li><li>Integrate {m:x} times the density from {m:w} to {m:3w}.</li></ol>
+      <div class="solution">
+        <p>{m:E(X)=int(w, 3w) frac(x, 2w) dx=[frac(x^2, 4w)]_w^(3w)=frac(9w^2-w^2, 4w)=2w}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int(w, 3w) x*frac(1, 2w) dx}</li><li><b>A1</b> for {m:frac(9w^2-w^2, 4w)=2w}, shown with no errors</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] [AQA, Edexcel] Show that {m:Var(X)=frac(w^2, 3)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:E(X^2)} by integrating {m:x^2} times the density from {m:w} to {m:3w}.</li><li>Take away the square of the mean from part (a).</li></ol>
+      <div class="solution">
+        <p>{m:E(X^2)=int(w, 3w) frac(x^2, 2w) dx=[frac(x^3, 6w)]_w^(3w)=frac(26w^3, 6w)=frac(13w^2, 3)}, so {m:Var(X)=frac(13w^2, 3)-(2w)^2=frac(w^2, 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:E(X^2)=int(w, 3w) x^2*frac(1, 2w) dx}</li><li><b>A1</b> for {m:E(X^2)=frac(13w^2, 3)}</li><li><b>A1</b> for {m:frac(13w^2, 3)-(2w)^2=frac(w^2, 3)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="21" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] [AQA, Edexcel] {m:X} has variance 147. Find {m:w}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the result of part (b).</li><li>Solve for {m:w^2}, then take the positive square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="441">That is {m:w^2}. Take the square root to find {m:w}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(w^2, 3)=147} gives {m:w^2=441}, so {m:w=21}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(w^2, 3)=147}</li><li><b>M1</b> for {m:w^2=441}</li><li><b>A1</b> for 21</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>The time, {m:X} minutes, that a customer waits for a call back is uniform from 2 to 14.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that {m:F(x)=frac(x-2, 12)} for {m:x} from 2 to 14. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:F(x)} is the area so far, starting from 2.</li><li>The height of the density is one over the width of the interval.</li></ol>
+      <div class="solution">
+        <p>The density is {m:frac(1, 12)}, and the area from 2 to {m:x} is the width {m:x-2} times that height, so {m:F(x)=frac(x-2, 12)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the density {m:frac(1, 12)}</li><li><b>A1</b> for the area so far, {m:(x-2)*frac(1, 12)}, giving {m:F(x)=frac(x-2, 12)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the upper quartile of the waiting time, in minutes. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The upper quartile is the value with three quarters of the area below it.</li><li>Use the formula for {m:F(x)} from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the value for {m:F(x)=0.5}, the median. The upper quartile has three quarters below it.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(x-2, 12)=0.75} gives {m:x-2=9}, so {m:x=11}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F(x)=0.75}</li><li><b>A1</b> for 11</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.211" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that the wait is more than one standard deviation above the mean, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean and the standard deviation from the width of the interval.</li><li>The stretch runs from the mean plus the standard deviation to 14.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.789;0.79;0.7887">That is the probability of a wait less than one standard deviation above the mean. The question asks for more.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:E(X)=8} and the standard deviation is {m:frac(12, sqrt(12))=3.4641}. So {m:P(X>8+3.4641)=frac(14-11.4641, 12)=0.2113}, which is 0.211 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the mean 8 and standard deviation {m:frac(12, sqrt(12))}</li><li><b>M1</b> for {m:frac(14-(mu+sigma), 12)}</li><li><b>A1</b> for 0.211</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the height is one over the width.</b> The area under a density is 1. A rectangle of width {m:b-a} has area 1 only if its height is {m:frac(1, b-a)}.</li>
+      <li><b>Why a probability is a ratio of widths.</b> Every rectangle has the same height, so an area is proportional to its width. The stretch&rsquo;s width as a fraction of the whole width is its share of the probability.</li>
+      <li><b>Why the mean is the middle.</b> The rectangle is the same shape on both sides of its middle, so it balances there.</li>
+      <li><b>Why the 12.</b> Integrating {m:x^2} against a flat density gives a third of {m:w^2}. The mean squared is a quarter of {m:w^2}. Their difference is {m:frac(1, 3)-frac(1, 4)=frac(1, 12)} of {m:w^2}.</li>
+      <li><b>Why a rounding error runs half a step each way.</b> A recorded value is the nearest step to the true value, so the true value is at most half a step away on either side. If the true values are spread evenly, the errors are too.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using one over {m:b} for the height, when it is one over the width {m:b-a}.</li>
+      <li>Dividing the width by 12 for the variance, instead of squaring it first.</li>
+      <li>Using {m:(a+b)^2} for the variance. The mean uses {m:a+b} and the variance uses {m:b-a}.</li>
+      <li>Taking the rounding error to run from 0 to a whole step, or from minus a whole step to plus one. It runs half a step each way.</li>
+      <li>Treating a continuous uniform variable like a list of equally likely whole numbers.</li>
+      <li>Forgetting that taking away a negative end adds, as in {m:3-(-2)=5}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Simulation courses often start from uniform random numbers, because other distributions can be generated from them, and Monte Carlo methods build on that idea. Numerical analysis can use the uniform model to estimate rounding error in a long calculation, and signal processing courses commonly model quantisation noise, the error from storing a signal in steps, as uniform.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="continuous-uniform">
+      <li><label><input type="checkbox"> write the density of {m:X sim U[a, b]} as one over the width</label></li>
+      <li><label><input type="checkbox"> find a probability as a ratio of widths, and write down {m:F(x)}</label></li>
+      <li><label><input type="checkbox"> find the mean and the variance from {m:a} and {m:b}</label></li>
+      <li><label><input type="checkbox"> prove the mean and the variance by integration (AQA, Edexcel)</label></li>
+      <li><label><input type="checkbox"> model a rounding error and a waiting time with a uniform distribution</label></li>
+      <li><label><input type="checkbox"> say when a uniform model is a poor one, in context</label></li>
+      <li><label><input type="checkbox"> work back from a mean and a variance to {m:a} and {m:b}</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

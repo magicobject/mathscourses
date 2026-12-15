@@ -65,10 +65,10 @@ test('Further Pure files mixed with another course run everything', () => {
 test('Statistics-only changes run the Statistics specs and nothing else', () => {
   for (const files of [
     ['src/book/stats/topics.mjs'],
-    ['src/book/stats/data-set/met-office-stations-v1.csv', 'src/book/stats/figure-lib.mjs'],
+    ['src/book/stats/data-set/met-office-stations-v1.csv', 'src/book/stats/figures/binomial.mjs'],
     ['src/pages/courses/a-level-statistics/index.html', 'src/pages/courses/a-level-statistics/binomial.html'],
     ['scripts/build-stats.mjs', 'scripts/stats-data-set.mjs'],
-    ['public/css/book-stats.css', 'test/stats-book.spec.ts', 'test/support/stats-pages.ts', 'test-unit/stats.test.mjs', 'test-unit/stats-figures.test.mjs'],
+    ['test/stats-book.spec.ts', 'test/support/stats-pages.ts', 'test-unit/stats.test.mjs', 'test-unit/stats-figures.test.mjs'],
     ['src/book/stats/glossary.mjs', 'docs/alevel-statistics-plan.md'],
   ]) {
     assert.deepEqual(testScopeFor(files), { course: 'stats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/stats-'] }, files.join(', '));
@@ -78,6 +78,33 @@ test('Statistics-only changes run the Statistics specs and nothing else', () => 
 test('Statistics files with shared engine files or another course run everything', () => {
   for (const other of ['scripts/topic-book-lib.mjs', 'scripts/build-topic-book.mjs', 'scripts/book-lib.mjs', 'public/css/book-alevel.css', 'src/book/further/topics.mjs', 'src/book/topics.mjs', 'src/pages/courses/a-level/binomial-positive.html']) {
     assert.equal(testScopeFor(['src/book/stats/topics.mjs', other]).playwrightFilters, 'all', other);
+  }
+});
+
+test('the Statistics figure library and stylesheet are shared: Further Statistics uses them too, so a change runs everything', () => {
+  for (const shared of ['src/book/stats/figure-lib.mjs', 'public/css/book-stats.css']) {
+    assert.equal(testScopeFor([shared]).playwrightFilters, 'all', shared);
+  }
+});
+
+test('Further Statistics-only changes run the Further Statistics specs and nothing else', () => {
+  for (const files of [
+    ['src/book/fstats/topics.mjs', 'src/book/fstats/tables.mjs'],
+    ['src/book/fstats/figure-lib.mjs', 'src/book/fstats/figures/poisson.mjs', 'src/book/fstats/glossary/poisson.mjs', 'src/book/fstats/topics/poisson.mjs'],
+    ['src/pages/courses/further-statistics/index.html', 'src/pages/courses/further-statistics/poisson.html'],
+    ['scripts/build-fstats.mjs', 'scripts/fstats-distributions.mjs', 'scripts/fstats-tables.mjs', 'scripts/fstats-page-wording.mjs'],
+    ['public/css/book-fstats.css', 'test/fstats-book.spec.ts', 'test/support/fstats-pages.ts', 'test/support/fstats-figure-samples.mjs', 'test-unit/fstats.test.mjs', 'test-unit/fstats-poisson.test.mjs', 'test-unit/support/fstats-page-source.mjs'],
+    ['src/book/fstats/glossary.mjs', 'docs/further-statistics-plan.md'],
+  ]) {
+    assert.deepEqual(testScopeFor(files), { course: 'fstats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fstats-'] }, files.join(', '));
+  }
+});
+
+test('Further Statistics files are never filed under Further Pure or A-level Statistics, and mixed with another course run everything', () => {
+  assert.equal(testScopeFor(['test/fstats-poisson.spec.ts']).course, 'fstats');
+  assert.equal(testScopeFor(['test-unit/fstats-poisson.test.mjs']).course, 'fstats');
+  for (const other of ['scripts/topic-book-lib.mjs', 'scripts/page-facts.mjs', 'scripts/book-math.mjs', 'src/book/stats/topics.mjs', 'src/book/further/topics.mjs', 'src/pages/courses/a-level-statistics/binomial.html']) {
+    assert.equal(testScopeFor(['src/book/fstats/topics.mjs', other]).playwrightFilters, 'all', other);
   }
 });
 
