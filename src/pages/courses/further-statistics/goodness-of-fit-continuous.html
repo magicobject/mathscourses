@@ -1,0 +1,813 @@
+<main class="book strand-fs-testing" data-calc="scientific" data-book-page="topic" data-topic="goodness-of-fit-continuous">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis tests &middot; Part 3</span>
+      <h1>Goodness of fit for continuous models</h1>
+      <p class="lead">A flour mill says its bags have masses that follow a normal distribution. A repair shop says the gaps between breakdowns follow an exponential distribution. A chi-squared test can check both claims, but a continuous variable has no list of values to count, so the data must first be sorted into classes. You will cut a continuous variable into classes, find each expected frequency from a density or a distribution function, fit a normal model, pay a degree of freedom for each estimate, and deal with classes that run on without a limit or expect too few.</p>
+      <p class="where-use"><b>Where you will use this:</b> whenever a method assumes that measurements are normal, uniform or exponential, such as a t-test or a reliability study, and you want evidence that the assumption is reasonable.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Goodness of fit for continuous models</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> For example, if 150 bags are weighed and a class has probability 0.32, it expects 0.32 times 150 = 48 bags. A class is a range of values of a continuous variable, from a boundary {m:a} up to a boundary {m:b}. {m:f(x)} and {m:F(x)} are the probability density function and the cumulative distribution function of the model, and {m:x} stands for a value of the variable. {m:O} and {m:E} are observed and expected frequencies, {m:N} is the total number of observations, {m:X^2} is the test statistic and {m:nu} is the number of degrees of freedom. A model&rsquo;s variable takes a letter from its context: {m:T} for a time, {m:L} for a length, {m:M} for a mass, {m:H} for a height and {m:R} for a distance from a centre. {m:Y} is a variable in a question with no context, and {m:s} is the standard deviation of a sample. {m:c} is a boundary you are asked to find. {m:mu} and {m:sigma} are the mean and standard deviation of a normal model, {m:lambda} is the rate of an exponential model, and {m:Z} is the standard normal variable with {m:z} one of its values. <b>Every density on this page is 0 outside the range it is given on.</b></p>
+    <p><b>Reading the table.</b> The table of the chi-squared distribution is in a box you can open in lesson 1. It gives upper-tail values. OCR A prints the same numbers as the value with probability 0.95 below it, so in its booklet you read the 0.95 column for a 5% test.</p>
+    <p><b>Who needs this page.</b> This page is for OCR A only (A-level only). AQA, Edexcel and OCR MEI do not list it, so students of those boards can skip it. All the questions are for OCR A.</p>
+    {/page-facts}
+    <div class="key">
+      <p><b>Enough of the normal distribution for this page.</b> You may not have met it yet. It is taught in full on the A-level Statistics page <a href="../a-level-statistics/normal.html">The normal distribution</a>. This page uses three ideas from it.</p>
+      <p>{m:M sim N(mu, sigma^2)} means that {m:M} is normal with mean {m:mu} and standard deviation {m:sigma}. To find a probability, change a value {m:x} into {m:z=frac(x-mu, sigma)}, how many standard deviations it is from the mean, then use the normal cumulative distribution function of your calculator. For example, with {m:mu=30} and {m:sigma=2}, the value 34 has {m:z=2}, and a calculator gives {m:P(M<34)=0.9772}. The probability of a range is the larger cumulative probability minus the smaller.</p>
+    </div>
+    <p>This page also uses the test statistic, the degrees of freedom and the table from <a href="chi-squared-goodness-of-fit.html">Chi-squared goodness of fit tests</a>, probability as an area under a density from <a href="continuous-random-variables.html">Continuous random variables and density functions</a>, the uniform model from <a href="continuous-uniform.html">The continuous uniform distribution</a> and the exponential model from <a href="exponential-distribution.html">The exponential distribution</a>.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0.375;3/8" data-mode="value">
+      <p class="qtext">{m:Y sim U[0, 40]}. Find {m:P(10<Y<25)}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>For a uniform distribution, a probability is a width divided by the total length.</li><li>What is the width of the range from 10 to 25?</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is the width of the range. A probability is that width divided by the total length 40.</li>
+      </ul>
+      <div class="solution"><p>The width is 15 and the total length is 40, so {m:P(10<Y<25)=frac(15, 40)=0.375}.</p></div>
+    </div>
+    <div class="q" data-answers="0.368" data-mode="value">
+      <p class="qtext">{m:Y sim "Exp"(0.2)}. Find {m:P(Y>5)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>For an exponential distribution, {m:P(Y>y)} has a short formula in {m:lambda} and the value.</li><li>Put {m:lambda=0.2} and {m:y=5} into it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.632;0.63;0.6321">That is {m:P(Y<5)}, the probability of 5 or less. The question asks for more than 5.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y>5)=e^(-0.2*5)=e^(-1)=0.368}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">A model gives a class the probability 0.18, and there are 150 observations. How many observations does the model expect in that class? Type the number only.</p>
+      <ol class="ladder"><li>An expected frequency is a count, not a probability.</li><li>Multiply the probability by the total.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.18">That is the probability. Multiply it by the total number of observations to get a frequency.</li>
+      </ul>
+      <div class="solution"><p>{m:E=0.18*150=27}.</p></div>
+    </div>
+    <div class="q" data-answers="0.841" data-mode="value">
+      <p class="qtext">{m:Y sim N(50, 8^2)}. Find {m:P(Y<58)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Change 58 into a {m:z} value: take away the mean, then divide by the standard deviation.</li><li>Use the normal cumulative distribution function of your calculator.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.159;0.16;0.1587">That is {m:P(Y>58)}, the probability above 58. The question asks for below.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(58-50, 8)=1}, and {m:P(Z<1)=0.841}, to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Classes for a continuous variable</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> A machine drops a bead at a random point along a strip 10 cm long, so the position is uniform from 0 to 10. A discrete variable has a list of values to count. A continuous one does not, because the chance of hitting any one exact value is 0. Instead, cut the strip into classes: 0 to 4 and 4 to 10. The probabilities are the widths over the total, 0.4 and 0.6, so 50 beads expect {m:0.4*50=20} in the first class and {m:0.6*50=30} in the second.</p>
+    <div class="key">
+      <p><b>Key idea:</b> sorting a continuous variable into classes.</p>
+      <ul class="tick">
+        <li>A {term:class-boundary|class boundary} is shared by the two classes it separates. That is harmless: the variable lands exactly on it with probability 0. Classes must have no gaps and no overlaps, and between them cover every value the model allows.</li>
+        <li>The probability of the class from {m:a} to {m:b} is {m:F(b)-F(a)}. For a continuous uniform distribution that is the width of the class over the length of the whole range.</li>
+        <li>Each expected frequency is {m:E=N*P("class")}, and the expected frequencies add up to {m:N}.</li>
+        <li>{m:X^2} and the decision work exactly as in the test for a discrete model. If the model is given in full, nothing is estimated, so {m:nu="number of classes"-1}.</li>
+      </ul>
+    </div>
+    <details class="table-box"><summary>The table of the chi-squared distribution</summary>
+    {table-chi-squared}
+    </details>
+    <div class="worked">
+      <h3>Worked example: faults along a cable</h3>
+      <p>Faults are found along a cable 200 m long. A model says each fault is equally likely to be anywhere along it. A survey of 100 faults, sorted into four classes, is below. Test, at the 5% level, whether the faults are uniformly spread.</p>
+      <div class="data-region" role="region" aria-label="100 faults along a cable" tabindex="0">
+      <table class="data-table">
+        <caption>100 faults along a cable</caption>
+        <thead><tr><th scope="col">Distance from the start, in metres</th><th scope="col">0 to 40</th><th scope="col">40 to 100</th><th scope="col">100 to 150</th><th scope="col">150 to 200</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Observed</th><td>15</td><td>38</td><td>22</td><td>25</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ol class="steps"><li>{m:H_0}: the position of a fault is uniform from 0 to 200. {m:H_1}: it is not.</li><li>The widths are 40, 60, 50 and 50, so the probabilities are {m:frac(40, 200)=0.2}, 0.3, 0.25 and 0.25, and {m:E=20}, 30, 25 and 25.</li><li>The contributions are {m:frac(5^2, 20)=1.25}, {m:frac(8^2, 30)=2.133333}, {m:frac(3^2, 25)=0.36} and 0, so {m:X^2=3.743333}, which is 3.74.</li><li>4 classes and nothing estimated, so {m:nu=3}. The 5% critical value is 7.815, and 3.74 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the faults are not uniformly spread along the cable.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a random number generator</h3>
+      <p>A program should give numbers uniform from 0 to 1. Of 200 numbers, those in the five classes of width 0.2, from 0 to 0.2 up to 0.8 to 1, number 58, 28, 38, 31 and 45. Test, at the 5% level, whether they are uniform.</p>
+      <ol class="steps"><li>{m:H_0}: the numbers are uniform from 0 to 1. {m:H_1}: they are not.</li><li>Every class has probability 0.2, so every {m:E=0.2*200=40}.</li><li>The contributions are 8.1, 3.6, 0.1, 2.025 and 0.625, so {m:X^2=14.45}.</li><li>{m:nu=5-1=4}, and the 5% critical value is 9.488. 14.45 is more, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the numbers are not uniform from 0 to 1.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A shop model says the arrival time of each of 120 customers in an hour is uniform from 0 to 60 minutes. In the four classes of 15 minutes, 22, 35, 33 and 30 customers arrive.</p>
+      <ol class="steps"><li>Every class has probability 0.25, so every {m:E=} <span class="blank" data-answers="30">___</span>.</li><li>The contributions are 2.1333, 0.8333, 0.3 and 0, so {m:X^2=} <span class="blank" data-answers="3.27">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.25*120=30}, and {m:X^2=2.1333+0.8333+0.3+0=3.2667}, which is 3.27. With {m:nu=3}, the 5% critical value is 7.815, so the uniform model is not rejected.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: classes for a continuous variable</h2>
+    <div class="q" data-answers="80" data-mode="value">
+      <p class="qtext">A spinner&rsquo;s pointer stops at an angle that is modelled as uniform from 0 to 360 degrees. It is spun 480 times. How many spins does the model expect to stop between 90 and 150 degrees? Type the number only.</p>
+      <ol class="ladder"><li>What is the width of the class, as a fraction of the whole range?</li><li>Multiply that fraction by the number of spins.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.167;0.17;0.1667;1/6">That is the probability of the class. Multiply it by the number of spins.</li>
+      </ul>
+      <div class="solution"><p>The class has width 60, so {m:P=frac(60, 360)=frac(1, 6)}, and {m:E=frac(1, 6)*480=80}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A crack is equally likely to be anywhere along a rod 90 cm long. Which set of classes is a valid way to sort its position?</p>
+      <ul class="options">
+        <li data-correct>0 to 30, 30 to 60 and 60 to 90</li>
+        <li data-why="A crack between 30 and 40 cm would belong to no class, so its probability would be left out.">0 to 30, 40 to 60 and 60 to 90</li>
+        <li data-why="A crack between 20 and 30 cm would be counted in two classes, so the expected frequencies would add up to more than the total.">0 to 30, 20 to 60 and 60 to 90</li>
+      </ul>
+      <ol class="ladder"><li>Does each class start where the one before it ends?</li><li>Do the classes together cover the whole rod?</li></ol>
+      <div class="solution"><p>The classes must have no gaps and no overlaps and cover every position from 0 to 90. Only the first set does.</p></div>
+    </div>
+    <div class="q" data-answers="2.36" data-mode="value">
+      <p class="qtext">A model says {m:Y sim U[0, 8]}. Of 180 values, those in the four classes of width 2 (0 to 2 up to 6 to 8) number 38, 52, 47 and 43. Find {m:X^2}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Every class has the same probability. Work out the expected frequency.</li><li>Add {m:frac((O-E)^2, E)} for the four classes.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.41;2.4099">That divides each squared gap by {m:O}. Divide by {m:E}, the expected frequency.</li>
+      </ul>
+      <div class="solution"><p>{m:H_0}: {m:Y} is uniform from 0 to 8. Every {m:E=45}. The contributions are 1.088889, 1.088889, 0.088889 and 0.088889, so {m:X^2=2.355556}, which is 2.36.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A model {m:Y sim U[0, 12]} is given in full and is tested with 6 classes, each 2 units wide. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>Is anything in the model worked out from the data?</li><li>Take the constraint that the totals agree from the number of classes.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the number of classes. The totals must agree, which fixes one class once the others are known.</li>
+      </ul>
+      <div class="solution"><p>Nothing is estimated, so {m:nu=6-1=5}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Expected frequencies from a density</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> A model has density {m:f(x)=frac(x, 2)} for {m:x} from 0 to 2. The probability of the class from 0 to 1 is the area under the curve there: {m:int(0, 1) frac(x, 2) dx=[frac(x^2, 4)]_0^1=frac(1, 4)}. So 80 observations expect {m:frac(1, 4)*80=20} in that class. Each class needs its own area, found by integrating.</p>
+    <div class="key">
+      <p><b>Key idea:</b> from a density to expected frequencies.</p>
+      <ul class="tick">
+        <li>The probability of the class from {m:a} to {m:b} is the area {m:int(a, b) f(x) dx}, which is {m:F(b)-F(a)}. Find {m:F} first if the question does not give it: an antiderivative of {m:f} that is 0 at the start of the range.</li>
+        <li>A density is a height, not a probability, so {m:f(b)-f(a)} is never the probability of a class.</li>
+        <li>Then {m:E=N*P("class")}, and the expected frequencies add up to {m:N}. If every class is used, check this before going on.</li>
+        <li>A model given in full has {m:nu="number of classes"-1}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: darts at a board</h3>
+      <p>A dart lands a distance {m:R} cm from the centre of a board, and a model has density {m:f(x)=frac(x, 18)} for {m:x} from 0 to 6, so {m:F(x)=frac(x^2, 36)}. Of 144 darts, 20, 17, 30 and 77 land in the classes 0 to 2, 2 to 3, 3 to 4 and 4 to 6 cm. Test, at the 5% level, whether the model fits.</p>
+      <ol class="steps"><li>{m:H_0}: {m:R} has density {m:frac(x, 18)} for {m:x} from 0 to 6. {m:H_1}: it does not.</li><li>The cumulative probabilities are {m:F(2)=frac(4, 36)}, {m:F(3)=frac(9, 36)} and {m:F(4)=frac(16, 36)}, so the probabilities are {m:frac(4, 36)}, {m:frac(5, 36)}, {m:frac(7, 36)} and {m:frac(20, 36)}.</li><li>{m:E=16}, 20, 28 and 80. The contributions are 1, 0.45, 0.142857 and 0.1125, so {m:X^2=1.705357}, which is 1.71.</li><li>{m:nu=4-1=3}, and the 5% critical value is 7.815. 1.71 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the density does not fit the distances.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: integrating a density</h3>
+      <p>A data logger fills its memory after {m:T} hours, with density {m:f(x)=frac(3x^2, 1000)} for {m:x} from 0 to 10. Of 200 loggers, 41, 70 and 89 fill in 0 to 5, 5 to 8 and 8 to 10 hours. Test, at the 5% level, whether the model fits.</p>
+      <ol class="steps"><li>{m:H_0}: {m:T} has density {m:frac(3x^2, 1000)} for {m:x} from 0 to 10. {m:H_1}: it does not.</li><li>An antiderivative is {m:frac(x^3, 1000)}, which is 0 at 0, so {m:F(x)=frac(x^3, 1000)}. The probabilities are {m:F(5)=0.125}, {m:F(8)-F(5)=0.512-0.125=0.387} and {m:1-F(8)=0.488}.</li><li>{m:E=25}, 77.4 and 97.6. The contributions are 10.24, 0.707494 and 0.757787, so {m:X^2=11.70528}, which is 11.71.</li><li>{m:nu=3-1=2}, and the 5% critical value is 5.991. 11.71 is more, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the density does not fit the times.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball bounces to a height {m:H} metres with a model density {m:f(x)=frac(x, 50)} for {m:x} from 0 to 10, so {m:F(x)=frac(x^2, 100)}. Of 100 bounces, 14, 38 and 48 are in the classes 0 to 4, 4 to 7 and 7 to 10 metres. The expected frequencies are 16, 33 and 51.</p>
+      <ol class="steps"><li>The middle class has {m:P=F(7)-F(4)=0.49-0.16=0.33}, so {m:E=} <span class="blank" data-answers="33">___</span>.</li><li>The contributions are 0.25, 0.757576 and 0.176471, so {m:X^2=} <span class="blank" data-answers="1.18">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.33*100=33}, and {m:X^2=0.25+0.757576+0.176471=1.184047}, which is 1.18. With {m:nu=2}, the 5% critical value is 5.991, so the model is not rejected.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: expected frequencies from a density</h2>
+    <div class="q" data-answers="105" data-mode="value">
+      <p class="qtext">{m:Y} has density {m:f(x)=frac(x, 32)} for {m:x} from 0 to 8, so {m:F(x)=frac(x^2, 64)}. There are 320 observations. How many are expected between 2 and 5? Type the number only.</p>
+      <ol class="ladder"><li>The probability of the class is {m:F} at the upper boundary take away {m:F} at the lower.</li><li>Multiply it by the number of observations.</li></ol>
+      <ul class="wrong">
+        <li data-if="125">That is the number expected below 5. Take away the number expected below 2.</li>
+      </ul>
+      <div class="solution"><p>{m:P=F(5)-F(2)=frac(25, 64)-frac(4, 64)=frac(21, 64)}, so {m:E=frac(21, 64)*320=105}.</p></div>
+    </div>
+    <div class="q" data-answers="28" data-mode="value">
+      <p class="qtext">{m:Y} has {m:F(x)=frac(x^2+3x, 54)} for {m:x} from 0 to 6. There are 108 observations. How many are expected between 1 and 3? Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:F} at each boundary.</li><li>Subtract, then multiply by the number of observations.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is the number expected below 3. Take away the number expected below 1.</li>
+      </ul>
+      <div class="solution"><p>{m:F(3)=frac(18, 54)} and {m:F(1)=frac(4, 54)}, so {m:P=frac(14, 54)} and {m:E=frac(14, 54)*108=28}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A model has density {m:f}. Which gives the probability that a value is in the class from {m:a} to {m:b}?</p>
+      <ul class="options">
+        <li data-correct>The area under the curve between {m:a} and {m:b}</li>
+        <li data-why="These are heights of the curve, not areas. Subtracting two heights does not give a probability.">The height of the curve at {m:b} take away its height at {m:a}</li>
+        <li data-why="This is the area of a rectangle with the height of the curve at b. It matches the area under the curve only if the curve is level, as for a uniform distribution.">The height of the curve at {m:b} times the width of the class</li>
+      </ul>
+      <ol class="ladder"><li>Is a probability a height or an area?</li><li>Which choice adds up the area under the curve between two values?</li></ol>
+      <div class="solution"><p>A probability from a density is the area under it between the boundaries, which is the integral.</p></div>
+    </div>
+    <div class="q" data-answers="0.767" data-mode="value">
+      <p class="qtext">A density model gives the expected frequencies 16, 44 and 40 for three classes, and the observed frequencies are 19, 41 and 40. Find {m:X^2}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:frac((O-E)^2, E)} for each class.</li><li>Add the three contributions.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.693;0.69;0.6932">That divides each squared gap by {m:O}. Divide by {m:E}, the expected frequency.</li>
+      </ul>
+      <div class="solution"><p>{m:H_0}: the density fits. The contributions are 0.5625, 0.204545 and 0, so {m:X^2=0.767045}, which is 0.767.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Fitting a normal model</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> A packer fills tea bags to a mass {m:M sim N(250, 4^2)} grams, and 200 are weighed. Cut the masses into three classes: below 246, 246 to 254 and above 254. The boundary 246 has {m:z=frac(246-250, 4)=-1} and 254 has {m:z=1}. A calculator gives {m:P(M<246)=0.1587}, so the first class expects {m:0.1587*200=31.73} bags. The middle class has probability {m:0.8413-0.1587=0.6827} and the last has {m:1-0.8413=0.1587}.</p>
+    <figure class="figure-lg">{fig:goodness-of-fit-continuous-classes}<figcaption>A normal curve for the mass of a bag of flour, cut into five classes. The hatched class is between two of the dashed lines, and the two end classes run on without a limit.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a normal model in classes.</p>
+      <ul class="tick">
+        <li>Standardise each boundary: {m:z=frac(b-mu, sigma)}. A calculator gives the cumulative probability at {m:z}.</li>
+        <li>The probability of a class is the larger cumulative probability minus the smaller. A normal variable can take any value, so the first class is &ldquo;below {m:a}&rdquo; and the last is &ldquo;above {m:b}&rdquo;, an {term:open-class|open class} at each end, and their probabilities are the cumulative probability at the first boundary and one minus it at the last.</li>
+        <li>Data rounded to a unit are cut half a unit beyond the last value in the class. For lengths measured to the nearest millimetre, the class &ldquo;40 to 44&rdquo; has boundaries 39.5 and 44.5.</li>
+        <li>If {m:mu} and {m:sigma} are given, {m:nu="number of classes"-1}. Lesson 4 deals with estimated ones.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: bags of flour</h3>
+      <p>A flour mill says the mass of a bag of flour is {m:M sim N(500, 12^2)} grams. Of 200 bags, 28, 43, 66, 45 and 18 are in the classes below 485, 485 to 495, 495 to 505, 505 to 515 and above 515. Test, at the 5% level, whether the model fits.</p>
+      <ol class="steps"><li>{m:H_0}: {m:M sim N(500, 12^2)}. {m:H_1}: it does not.</li><li>The boundaries have {m:z=-1.25}, {m:-0.4167}, 0.4167 and 1.25. The cumulative probabilities are 0.10565, 0.33846, 0.66154 and 0.89435, so the class probabilities are 0.10565, 0.23281, 0.32308, 0.23281 and 0.10565.</li><li>{m:E=21.13}, 46.56, 64.62, 46.56 and 21.13. The contributions are 2.23, 0.27, 0.03, 0.05 and 0.46, so {m:X^2=3.05}.</li><li>5 classes and nothing estimated, so {m:nu=4}. The 5% critical value is 9.488, and 3.05 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the masses are not {m:N(500, 12^2)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: lengths of tubes</h3>
+      <p>A supplier says the length of a tube is {m:L sim N(80, 2.5^2)} millimetres. Of 250 tubes, 45, 52, 60, 50 and 43 are in the classes below 77, 77 to 79, 79 to 81, 81 to 83 and above 83. Test, at the 5% level, whether the model fits.</p>
+      <ol class="steps"><li>{m:H_0}: {m:L sim N(80, 2.5^2)}. {m:H_1}: it does not.</li><li>The boundaries have {m:z=-1.2}, {m:-0.4}, 0.4 and 1.2, with cumulative probabilities 0.11507, 0.34458, 0.65542 and 0.88493. The class probabilities are 0.11507, 0.22951, 0.31084, 0.22951 and 0.11507.</li><li>{m:E=28.77}, 57.38, 77.71, 57.38 and 28.77. The contributions are 9.16, 0.50, 4.04, 0.95 and 7.04, so {m:X^2=21.69}.</li><li>{m:nu=5-1=4}, and the 5% critical value is 9.488. 21.69 is more, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the lengths are not {m:N(80, 2.5^2)}.</p>
+      <figure class="figure-lg">{fig:goodness-of-fit-continuous-tubes}<figcaption>The observed and expected numbers of tubes in each class. The observed lengths are more spread out than the model says.</figcaption></figure>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A model says {m:H sim N(60, 5^2)}. Of 300 values, 56, 96, 108 and 40 are in the classes below 55, 55 to 60, 60 to 65 and above 65. The boundaries 55 and 65 have {m:z=-1} and {m:z=1}, and the probabilities of the classes are 0.15866, 0.34134, 0.34134 and 0.15866.</p>
+      <ol class="steps"><li>The class 55 to 60 has {m:E=0.34134*300=} <span class="blank" data-answers="102.4">___</span>, to 1 decimal place.</li><li>The other expected frequencies are 47.60, 102.40 and 47.60, and the contributions are 1.48, 0.40, 0.31 and 1.21, so {m:X^2=} <span class="blank" data-answers="3.4">___</span>, to 1 decimal place.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.34134*300=102.402}, which is 102.4. {m:X^2=1.4837+0.4004+0.3059+1.2124=3.4024}, which is 3.4. With {m:nu=3}, the 5% critical value is 7.815, so the model is not rejected.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: fitting a normal model</h2>
+    <div class="q" data-answers="300.3" data-mode="value">
+      <p class="qtext">The mass {m:M} kg of a sack is modelled as {m:N(72, 5^2)}. Of 500 sacks, how many are expected to have a mass between 70 and 80 kg? Give your answer to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Standardise each of the two boundaries.</li><li>Subtract the cumulative probabilities, then multiply by the number of sacks.</li></ol>
+      <ul class="wrong">
+        <li data-if="473;472.6">That is the number expected below 80. Take away the number expected below 70.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(80-72, 5)=1.6} and {m:z=frac(70-72, 5)=-0.4}. {m:P=0.94520-0.34458=0.60062}, so {m:E=0.60062*500=300.3}, to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A normal model is tested on 150 values with the classes below 15, 15 to 25, 25 to 35 and 35 to 45. What is wrong with these classes?</p>
+      <ul class="options">
+        <li data-correct>Nothing covers values above 45, so the expected frequencies add up to less than 150</li>
+        <li data-why="Normal classes may be any width. What matters is that they leave no gaps and cover every value.">The classes are not all the same width</li>
+        <li data-why="An open class is needed at each end of a normal model, and the first class is open here. It is the top that is missing.">The first class should not be open</li>
+      </ul>
+      <ol class="ladder"><li>A normal variable can take any value. Do the classes cover every value?</li><li>What would the probabilities of the classes add up to?</li></ol>
+      <div class="solution"><p>The last class should be &ldquo;above 35&rdquo;, an open class, so that the probabilities add up to 1.</p></div>
+    </div>
+    <div class="q" data-answers="5.52" data-mode="value">
+      <p class="qtext">A normal model is given in full, and 120 values are sorted into four classes. The model expects 12, 48, 48 and 12 in them, and the observed frequencies are 19, 46, 47 and 8. Find {m:X^2}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:frac((O-E)^2, E)} for each class.</li><li>Add the four contributions.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.69;4.687">That divides each squared gap by {m:O}. Divide by {m:E}, the expected frequency.</li>
+      </ul>
+      <div class="solution"><p>{m:H_0}: the normal model fits. The contributions are 4.083333, 0.083333, 0.020833 and 1.333333, so {m:X^2=5.520833}, which is 5.52.</p></div>
+    </div>
+    <div class="q" data-answers="1.5;3/2" data-mode="value">
+      <p class="qtext">{m:L sim N(35, 4^2)}. Find the {m:z} value of the class boundary 41. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Take away the mean.</li><li>Divide by the standard deviation, not the variance.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.375;3/8">That divides by the variance 16. Divide by the standard deviation, which is the square root of 16.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(41-35, 4)=1.5}.</p></div>
+    </div>
+    <div class="q" data-answers="174.5" data-mode="value">
+      <p class="qtext">Heights are recorded to the nearest centimetre and sorted into the class &ldquo;170 to 174&rdquo;. What is the upper boundary of that class, in centimetres, to use with a model? Type the number only.</p>
+      <ol class="ladder"><li>Which heights are recorded as 174?</li><li>The boundary is half a unit beyond the last value written in the class.</li></ol>
+      <ul class="wrong">
+        <li data-if="174">That is the last value written in the class. A height of 174.4 is in the class but is above 174.</li>
+        <li data-if="175">That is the first value of the next class. The boundary is half a unit after 174.</li>
+      </ul>
+      <div class="solution"><p>Any height from 169.5 up to 174.5 is recorded as 170 to 174, so the upper boundary is 174.5.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Estimated parameters and degrees of freedom</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> A repair shop says the gaps between callers follow an exponential model, but gives no rate. The mean gap in the data is 5 minutes, and an exponential distribution has mean {m:frac(1, lambda)}, so the best rate is {m:lambda=frac(1, 5)=0.2}. That number came from the data being tested, so the model has been bent towards the data and fits better than it should. Each estimate must be paid for with one degree of freedom.</p>
+    <div class="key">
+      <p><b>Key idea:</b> estimated parameters.</p>
+      <ul class="tick">
+        <li><b>Degrees of freedom = number of classes &minus; 1 &minus; number of parameters estimated.</b> A parameter given in the question costs nothing.</li>
+        <li>An exponential model with its rate estimated costs 1. Use {m:lambda=frac(1, "mean")}.</li>
+        <li>A normal model with both {m:mu} and {m:sigma} estimated costs 2. Use the sample mean for {m:mu} and the sample standard deviation {m:s} for {m:sigma}. If only one is estimated, it costs 1.</li>
+        <li>The number of classes is counted after any combining (lesson 5). The critical value then comes from the table for that {m:nu}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: gaps between arrivals</h3>
+      <p>The gaps between 100 arrivals at a help desk have a mean of 4.0 minutes. Of the gaps, 31, 33, 21 and 15 are in the classes 0 to 2, 2 to 5, 5 to 10 and more than 10 minutes. Test, at the 5% level, whether an exponential model fits.</p>
+      <ol class="steps"><li>{m:H_0}: the gaps are exponential. {m:H_1}: they are not.</li><li>{m:lambda=frac(1, 4)=0.25}, estimated from the data. The class probabilities are {m:1-e^(-0.5)=0.39347}, {m:e^(-0.5)-e^(-1.25)=0.32003}, {m:e^(-1.25)-e^(-2.5)=0.20442} and {m:e^(-2.5)=0.08208}.</li><li>{m:E=39.35}, 32.00, 20.44 and 8.21. The contributions are 1.77, 0.03, 0.02 and 5.62, so {m:X^2=7.44}. (Using the expected frequencies to 2 decimal places gives 7.43: the decision is the same.)</li><li>4 classes and one estimated parameter, so {m:nu=4-1-1=2}. The 5% critical value is 5.991. 7.44 is more, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the gaps are not exponential. Had the rate 0.25 been given, {m:nu=3} and the critical value would be 7.815, and 7.44 would not have been rejected.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: heights</h3>
+      <p>The heights of 200 students have a mean of 171.2 cm and a standard deviation of 7.5 cm, both worked out from the 200 heights. The numbers in the classes below 160, 160 to 165, 165 to 170, 170 to 175, 175 to 180 and above 180 are 12, 28, 52, 60, 34 and 14. Test, at the 5% level, whether a normal model fits.</p>
+      <div class="data-region" role="region" aria-label="200 student heights" tabindex="0">
+      <table class="data-table">
+        <caption>200 student heights</caption>
+        <thead><tr><th scope="col">Height, in centimetres</th><th scope="col">Below 160</th><th scope="col">160 to 165</th><th scope="col">165 to 170</th><th scope="col">170 to 175</th><th scope="col">175 to 180</th><th scope="col">Above 180</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Observed</th><td>12</td><td>28</td><td>52</td><td>60</td><td>34</td><td>14</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ol class="steps"><li>{m:H_0}: the heights are normal. {m:H_1}: they are not. Fit {m:N(171.2, 7.5^2)}.</li><li>The boundaries have {m:z=-1.4933}, {m:-0.8267}, {m:-0.16}, 0.5067 and 1.1733, with cumulative probabilities 0.06767, 0.20421, 0.43644, 0.69381 and 0.87967.</li><li>{m:E=13.53}, 27.31, 46.45, 51.47, 37.17 and 24.07. The contributions are 0.17, 0.02, 0.66, 1.41, 0.27 and 4.21, so {m:X^2=6.75}.</li><li>6 classes and two estimated parameters, so {m:nu=6-1-2=3}. The 5% critical value is 7.815, and 6.75 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the heights are not normal.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A normal model, with the mean and the standard deviation both worked out from 150 leaf lengths, is tested with 7 classes. The statistic is {m:X^2=11.2}, and the 5% level is used.</p>
+      <ol class="steps"><li>{m:nu=7-1-2=} <span class="blank" data-answers="4">___</span>.</li><li>The 5% critical value is <span class="blank" data-answers="9.488">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:7-1-2=4}, and the 5% column for 4 degrees of freedom gives 9.488. {m:H_0}: the lengths are normal. 11.2 is more than 9.488, so reject {m:H_0}. Forgetting the two estimates would use {m:nu=6}, with critical value 12.59, and the model would wrongly survive.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: estimated parameters</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">An exponential model has its rate estimated from the data and is tested with 9 classes. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>How many parameters were estimated?</li><li>Take the constraint that the totals agree, and each estimate, from the number of classes.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That takes off only the total. The estimated rate is a second constraint.</li>
+      </ul>
+      <div class="solution"><p>{m:nu=9-1-1=7}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A normal model has its mean and its standard deviation both estimated from the data and is tested with 12 classes. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>How many parameters were estimated?</li><li>Take the constraint that the totals agree, and each estimate, from the number of classes.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That takes off only the total. A normal model with the mean and the standard deviation estimated has two more constraints.</li>
+        <li data-if="10">That takes off the total and only one estimate. The mean and the standard deviation were both estimated.</li>
+      </ul>
+      <div class="solution"><p>{m:nu=12-1-2=9}.</p></div>
+    </div>
+    <div class="q" data-answers="0.16;4/25" data-mode="value">
+      <p class="qtext">The gaps between buses have a mean of 6.25 minutes. An exponential model has its rate estimated from the data. Find {m:lambda}, as an exact value. Type the number only.</p>
+      <ol class="ladder"><li>What is the mean of an exponential distribution in terms of {m:lambda}?</li><li>Rearrange to make {m:lambda} the subject.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.25">That is the mean. The rate is 1 divided by the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=frac(1, 6.25)=0.16}.</p></div>
+    </div>
+    <div class="q" data-answers="13.28" data-mode="value">
+      <p class="qtext">An exponential model with its rate estimated is tested with 6 classes at the 1% level. Find the critical value, from the table of the chi-squared distribution in lesson 1. Type the number only.</p>
+      <ol class="ladder"><li>Work out the degrees of freedom, allowing for the estimate.</li><li>Read the 1% column of the table in that row.</li></ol>
+      <ul class="wrong">
+        <li data-if="15.09">That is the value for 5 degrees of freedom, which forgets to pay for the estimated rate.</li>
+        <li data-if="11.34">That is the value for 3 degrees of freedom. Check how many classes there are.</li>
+      </ul>
+      <div class="solution"><p>{m:nu=6-1-1=4}, and the 1% critical value for 4 degrees of freedom is 13.28.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A normal model has its mean given by a theory, but its standard deviation estimated from the data. It is tested with 8 classes. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>Which of the two parameters was estimated?</li><li>A parameter that is given costs nothing.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That takes off two estimates, but only one parameter was estimated.</li>
+        <li data-if="7">That takes off only the total. The estimated standard deviation is a second constraint.</li>
+      </ul>
+      <div class="solution"><p>{m:nu=8-1-1=6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Open end classes and combining</h2>
+    <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p><b>An example first.</b> In an exponential model, the class &ldquo;more than 6&rdquo; is far out in the tail, so it may expect only a handful of values. With a rate of 0.5 and 40 observations, its probability is {m:e^(-3)=0.0498}, so it expects only {m:0.0498*40=1.99}. The chi-squared test is unreliable when an expected frequency is below 5, so such a class is joined to its neighbour.</p>
+    <div class="key">
+      <p><b>Key idea:</b> open end classes and combining.</p>
+      <ul class="tick">
+        <li>The end classes are {term:open-class|open}: &ldquo;below {m:a}&rdquo; and &ldquo;above {m:b}&rdquo;, with probabilities {m:F(a)} and {m:1-F(b)}. If an end class were closed, the expected frequencies would add up to less than {m:N}.</li>
+        <li>Every expected frequency must be at least 5. Combine a class that expects less with its neighbour, again if need be, adding the expected frequencies and the observed frequencies together.</li>
+        <li>Count the classes after combining, then take off 1 and one for each estimated parameter to get {m:nu}.</li>
+        <li>Say in the working that classes were combined, and why.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: gaps between faults</h3>
+      <p>The times {m:T} hours between 80 faults have a mean of 2.0, so an exponential model is fitted with {m:lambda=frac(1, 2)=0.5}, estimated from the data. The classes 0 to 1, 1 to 2, 2 to 4, 4 to 6 and more than 6 have 35, 16, 17, 8 and 4 faults. Test, at the 5% level, whether the model fits.</p>
+      <ol class="steps"><li>{m:H_0}: the times are exponential. {m:H_1}: they are not.</li><li>{m:E=31.48}, 19.09, 18.60, 6.84 and {m:80*e^(-3)=3.98}. The last class expects less than 5, so combine it with the one before: &ldquo;more than 4&rdquo; has {m:E=10.83} and {m:O=8+4=12}.</li><li>The contributions are 0.39, 0.50, 0.14 and 0.13, so {m:X^2=1.16}.</li><li>4 classes after combining and one estimated parameter, so {m:nu=4-1-1=2}. The 5% critical value is 5.991. 1.16 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the times are not exponential.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: marks in a test</h3>
+      <p>The marks {m:Y} of 200 students have a mean of 50 and a standard deviation of 10, both worked out from the marks. The classes below 25, 25 to 35, 35 to 45, 45 to 55, 55 to 65, 65 to 75 and above 75 have 2, 10, 52, 79, 45, 9 and 3 students. Test, at the 5% level, whether a normal model fits.</p>
+      <div class="data-region" role="region" aria-label="200 test marks" tabindex="0">
+      <table class="data-table">
+        <caption>200 test marks</caption>
+        <thead><tr><th scope="col">Mark</th><th scope="col">Below 25</th><th scope="col">25 to 35</th><th scope="col">35 to 45</th><th scope="col">45 to 55</th><th scope="col">55 to 65</th><th scope="col">65 to 75</th><th scope="col">Above 75</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Observed</th><td>2</td><td>10</td><td>52</td><td>79</td><td>45</td><td>9</td><td>3</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ol class="steps"><li>{m:H_0}: the marks are normal, {m:N(50, 10^2)}. {m:H_1}: they are not.</li><li>The boundaries have {m:z=-2.5}, {m:-1.5}, {m:-0.5}, 0.5, 1.5 and 2.5. The expected frequencies are 1.24, 12.12, 48.35, 76.58, 48.35, 12.12 and 1.24.</li><li>The two end classes expect less than 5, so combine each with its neighbour: &ldquo;below 35&rdquo; has {m:E=13.36} and {m:O=12}, and &ldquo;above 65&rdquo; has {m:E=13.36} and {m:O=12}. The contributions are 0.14, 0.28, 0.08, 0.23 and 0.14, so {m:X^2=0.86}.</li><li>5 classes after combining and two estimated parameters, so {m:nu=5-1-2=2}. The 5% critical value is 5.991. 0.86 is less, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the marks are not normal.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>An exponential model with {m:lambda=0.2}, given by a manufacturer, is fitted to 60 times. The classes 0 to 5, 5 to 10, 10 to 15 and more than 15 have 28, 17, 11 and 4 values. The last class expects {m:60*e^(-3)=2.99}, so it is combined with the one before to give &ldquo;more than 10&rdquo;.</p>
+      <ol class="steps"><li>{m:E=60*e^(-2)=} <span class="blank" data-answers="8.12">___</span>, to 2 decimal places.</li><li>There are 3 classes and nothing is estimated, so {m:nu=} <span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:60*0.135335=8.1201}, which is 8.12. {m:3-1=2}. The class &ldquo;more than 10&rdquo; has {m:O=11+4=15}, and the 5% critical value for 2 degrees of freedom is 5.991.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: open end classes and combining</h2>
+    <div class="q" data-answers="33.5" data-mode="value">
+      <p class="qtext">An exponential model with {m:lambda=0.25} is fitted to 150 times. The last class is &ldquo;more than 6&rdquo;. How many times does the model expect in it? Give your answer to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>For an exponential distribution, {m:P(T>b)} has a short formula in {m:lambda} and {m:b}.</li><li>Multiply the probability by the number of times.</li></ol>
+      <ul class="wrong">
+        <li data-if="117;116.53;116.5">That is the number expected up to 6. The class is for more than 6.</li>
+      </ul>
+      <div class="solution"><p>{m:P(T>6)=e^(-0.25*6)=e^(-1.5)=0.22313}, so {m:E=0.22313*150=33.5}, to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A model expects 31.4, 22.8, 9.1, 4.2 and 2.5 in five classes, in order. Every expected frequency must be at least 5. Combine classes from the end until it is. How many classes are left? Type the number only.</p>
+      <ol class="ladder"><li>Which classes expect less than 5?</li><li>Join them to their neighbours, then check the new expected frequency.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That combines nothing. Two classes at the end expect less than 5.</li>
+        <li data-if="3">That combines more than is needed. After joining the last two classes the expected frequency is at least 5.</li>
+      </ul>
+      <div class="solution"><p>The last two classes expect 4.2 and 2.5, which are both less than 5. Joined, they expect 6.7, which is enough. That leaves 4 classes.</p></div>
+    </div>
+    <div class="q" data-answers="44.8" data-mode="value">
+      <p class="qtext">An exponential model is fitted to 180 values. The classes before the last one expect 47.2, 52.9 and 35.1, and the last class is open, &ldquo;more than 12&rdquo;. How many does the last class expect? Type the number only.</p>
+      <ol class="ladder"><li>What must the expected frequencies add up to?</li><li>The open class takes what is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="135.2">That is the sum of the other three. The last class takes what is left of the total.</li>
+      </ul>
+      <div class="solution"><p>{m:47.2+52.9+35.1=135.2}, so the last class expects {m:180-135.2=44.8}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A normal model has its mean and standard deviation estimated and starts with 9 classes. The two lowest classes are combined, and so are the two highest. How many degrees of freedom does the test have? Type the number only.</p>
+      <ol class="ladder"><li>How many classes are left after combining?</li><li>Take off 1 for the total and one for each estimated parameter.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That takes off only the total from the 7 classes. Two parameters were estimated.</li>
+        <li data-if="5">That takes off the two estimates but not the total.</li>
+        <li data-if="7">That is the number of classes after combining, not the degrees of freedom.</li>
+      </ul>
+      <div class="solution"><p>Two pairs of classes become 2 classes, so {m:9-2=7} classes are left. {m:nu=7-1-2=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The last two classes of a model expect 3.2 and 4.1, and the class before them expects 11.6. What should be done?</p>
+      <ul class="options">
+        <li data-correct>Join the last two classes, adding their expected and their observed frequencies</li>
+        <li data-why="The new expected frequency 4.1 is still less than 5, and the observed frequency of the class would be wrong.">Join only the 3.2 with the 11.6</li>
+        <li data-why="Leaving classes out means the probabilities no longer add up to 1, and the expected frequencies no longer add up to the total.">Leave the two small classes out</li>
+      </ul>
+      <ol class="ladder"><li>Do the two small classes together make a class that expects enough?</li><li>Observed and expected frequencies must be combined for the same classes.</li></ol>
+      <div class="solution"><p>The last two classes together expect 7.3, which is enough. Their observed frequencies are added too, and the number of classes falls by 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from an expected frequency back to a class boundary</h2>
+    <p class="muted">This section is for OCR A. The other boards do not list it, so their students can skip it.</p>
+    <p>So far you have started with the class boundaries and found the expected frequencies. Now turn it round: given what a class expects, find where its boundary is.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From a class boundary to the probability and the expected frequency.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From an expected frequency to the probability, then to the boundary.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> divide the expected frequency by {m:N} to get the probability of the class, then solve for the boundary {m:c}. For a uniform model, the probability is a width over the whole length. For an exponential model, solve {m:e^(-lambda c)} or {m:1-e^(-lambda c)} for {m:c} with a logarithm. For a normal model, use the inverse normal function of your calculator to get {m:z}, then {m:c=mu+z*sigma}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a uniform model</h3>
+      <p>{m:Y sim U[0, 50]} is tested on 200 observations, and the class 0 up to {m:c} expects 56. Find {m:c}.</p>
+      <ol class="steps"><li>{m:P=frac(56, 200)=0.28}.</li><li>The class is a fraction 0.28 of the range, so {m:c=0.28*50=14}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential model</h3>
+      <p>{m:T sim "Exp"(0.2)} is tested on 150 observations, and the class &ldquo;more than {m:c}&rdquo; expects 41.7. Find {m:c}, to 2 significant figures.</p>
+      <ol class="steps"><li>{m:P(T>c)=frac(41.7, 150)=0.278}, so {m:e^(-0.2c)=0.278}.</li><li>Take logarithms: {m:-0.2c=ln 0.278=-1.2801}, so {m:c=6.4}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:M sim N(80, 6^2)} is tested on 250 observations, and the class &ldquo;below {m:c}&rdquo; expects 25. Find {m:c}, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:P=frac(25, 250)=0.1}, and the inverse normal function gives {m:z=} <span class="blank" data-answers="-1.28">___</span>, to 3 significant figures.</li><li>{m:c=80+(-1.28)*6=} <span class="blank" data-answers="72.3;72.32">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The class is below {m:c}, so {m:z} is negative: {m:z=-1.2816}. {m:c=80-1.2816*6=72.31}, which is 72.3 to 3 significant figures (72.32 if you use {m:z=-1.28}).</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="17.5" data-mode="value">
+      <p class="qtext">{m:Y sim U[0, 80]} is tested on 320 observations, and the class 0 up to {m:c} expects 70. Find {m:c}. Type the number only.</p>
+      <ol class="ladder"><li>Divide the expected frequency by the number of observations.</li><li>The class is that fraction of the whole range.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.219;0.22;0.21875;7/32">That is the probability of the class. Multiply it by the length of the range.</li>
+      </ul>
+      <div class="solution"><p>{m:P=frac(70, 320)=0.21875}, so {m:c=0.21875*80=17.5}.</p></div>
+    </div>
+    <div class="q" data-answers="20.8" data-mode="value">
+      <p class="qtext">{m:T sim "Exp"(0.1)} is tested on 240 observations, and the class &ldquo;more than {m:c}&rdquo; expects 30. Find {m:c}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Divide the expected frequency by the number of observations, then set {m:e^(-lambda c)} equal to it.</li><li>Take natural logarithms and divide by {m:lambda}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.08;2.079">That is the logarithm, before dividing by {m:lambda}.</li>
+        <li data-if="1.34;1.335">That uses {m:1-e^(-lambda c)}, which is the class below {m:c}. The class here is above it.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(-0.1c)=frac(30, 240)=0.125}, so {m:-0.1c=ln 0.125=-2.0794} and {m:c=20.794}, which is 20.8 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="79.8" data-mode="value">
+      <p class="qtext">{m:Y sim N(65, 9^2)} is tested on 300 observations, and the class &ldquo;more than {m:c}&rdquo; expects 15. Find {m:c}, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Divide the expected frequency by the number of observations: that is the probability above {m:c}.</li><li>Use the inverse normal function to get {m:z}, then {m:c=mu+z*sigma}.</li></ol>
+      <ul class="wrong">
+        <li data-if="50.2;50.196">That is the boundary with 15 expected below it. The class is above {m:c}, so {m:z} is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:P=frac(15, 300)=0.05}, so {m:z=1.6449} and {m:c=65+1.6449*9=79.80}, which is 79.8 to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">{m:Y sim U[10, 70]} is tested on 240 observations, and the class {m:c} up to 70 expects 100. Find {m:c}. Type the number only.</p>
+      <ol class="ladder"><li>What fraction of the range does the class cover?</li><li>The class ends at 70, so count back from 70.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is the width of the class. {m:c} is where the class starts, counted back from 70.</li>
+      </ul>
+      <div class="solution"><p>{m:P=frac(100, 240)}, and the range is 60 wide, so the class is {m:frac(100, 240)*60=25} wide. {m:c=70-25=45}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ola says:</b> I fitted a normal model to 150 values, with the mean and the standard deviation both worked out from the same values. There are 7 classes, so there are 7 &minus; 1 = 6 degrees of freedom. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Two parameters were estimated, so two more degrees of freedom are lost: {m:nu=7-1-2=4}</li>
+        <li data-why="The number of classes is counted correctly. The mistake is in what is taken off it.">There should be more classes</li>
+        <li data-why="A normal model is still fitted with the chi-squared test. It costs a degree of freedom for each estimate.">A chi-squared test cannot be used for a normal model</li>
+      </ul>
+      <ol class="ladder"><li>Where did the mean and the standard deviation come from?</li><li>How many degrees of freedom does each estimate cost?</li></ol>
+      <div class="solution"><p>An estimated parameter makes the model fit better than it should, so each costs a degree of freedom. Here the number is {m:nu=7-1-2=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Pip says:</b> I fitted {m:"Exp"(0.4)} to 100 values using the classes 0 to 2, 2 to 4, 4 to 6 and 6 to 8. The expected frequencies add up to 95.9, not 100, but I carried on. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The last class should be open, &ldquo;more than 6&rdquo;, so that the probabilities add up to 1</li>
+        <li data-why="The rate 0.4 is given, so nothing is estimated. The expected frequencies should add up to 100 whatever the rate.">The rate should have been estimated</li>
+        <li data-why="Expected frequencies from a correct model always add up to the total, so a total of 95.9 shows a mistake.">Nothing: expected frequencies need not add up to 100</li>
+      </ul>
+      <ol class="ladder"><li>What does a model say about values above the last boundary?</li><li>What must the probabilities of all the classes add up to?</li></ol>
+      <div class="solution"><p>An exponential variable can be any positive number, and the closed last class left out the values above 8. Making it &ldquo;more than 6&rdquo; brings the total back to 100.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Quinn says:</b> Heights are recorded to the nearest centimetre, and the class &ldquo;160 to 164&rdquo; has 31 students. For a normal model I used the boundaries 160 and 164. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The boundaries should be 159.5 and 164.5, half a unit beyond the values written</li>
+        <li data-why="The class has a width of 5 centimetres of heights, from 159.5 to 164.5. The boundaries are wrong, not the count.">The class should hold 32 students</li>
+        <li data-why="The model cannot tell a boundary from a rounded value. The boundaries must always be those of the real heights, not the rounded ones.">Rounded boundaries are fine for a normal model</li>
+      </ul>
+      <ol class="ladder"><li>Which heights are written as 160?</li><li>Which are written as 164?</li></ol>
+      <div class="solution"><p>A height of 164.4 is recorded as 164 and is in the class, so the class runs up to 164.5. Similarly 159.5 to 160 is recorded as 160.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A normal model, with its mean and its standard deviation estimated from the data, is tested with 6 classes. The statistic is {m:X^2=9.1}. What is the conclusion at the 5% level?</p>
+      <ul class="options">
+        <li data-correct>Reject {m:H_0}: there is evidence that the normal model does not fit</li>
+        <li data-why="That uses 5 degrees of freedom and the critical value 11.07. Two parameters were estimated, so the test has 3 degrees of freedom.">Do not reject {m:H_0}: there is not enough evidence that the model does not fit</li>
+        <li data-why="The test can reject the model, but never shows that it is right, and a fit is judged against a critical value, not by eye.">Accept {m:H_0}: the model fits exactly</li>
+      </ul>
+      <ol class="ladder"><li>Work out the degrees of freedom, allowing for the estimates.</li><li>Compare the statistic with the 5% critical value in the table.</li></ol>
+      <div class="solution"><p>{m:H_0}: the normal model fits. {m:H_1}: it does not. {m:nu=6-1-2=3}, and the 5% critical value is 7.815. 9.1 is more, so reject {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-answers="94.2" data-mode="value">
+      <p class="qtext">{m:T sim "Exp"(0.4)} is tested on 300 observations. How many are expected between 2 and 5? Give your answer to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>Write the probability of the class as a difference of two cumulative probabilities.</li><li>Multiply by the number of observations.</li></ol>
+      <ul class="wrong">
+        <li data-if="259;259.4;259.399">That is the number expected below 5. Take away the number expected below 2.</li>
+      </ul>
+      <div class="solution"><p>{m:P(2<T<5)=e^(-0.8)-e^(-2)=0.44933-0.13534=0.31399}, so {m:E=0.31399*300=94.2}, to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-answers="0.414" data-mode="value">
+      <p class="qtext">A model gives the expected frequencies 12.5, 40.2, 34.1 and 13.2, and the observed frequencies are 11, 43, 33 and 13. Find {m:X^2}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:frac((O-E)^2, E)} for each class.</li><li>Add the four contributions.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.427;0.43;0.4266">That divides each squared gap by {m:O}. Divide by {m:E}, the expected frequency.</li>
+      </ul>
+      <div class="solution"><p>{m:H_0}: the model fits. The contributions are 0.18, 0.195025, 0.035484 and 0.00303, so {m:X^2=0.413539}, which is 0.414.</p></div>
+    </div>
+    <div class="q" data-answers="130" data-mode="value">
+      <p class="qtext">{m:Y} has density {m:f(x)=frac(3x^2, 64)} for {m:x} from 0 to 4, so {m:F(x)=frac(x^3, 64)}. There are 320 observations. How many are expected between 1 and 3? Type the number only.</p>
+      <ol class="ladder"><li>Use {m:F} at the two boundaries.</li><li>Subtract, then multiply by the number of observations.</li></ol>
+      <ul class="wrong">
+        <li data-if="120">That uses {m:f(3)-f(1)}, a difference of two heights. A probability is {m:F(3)-F(1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P=F(3)-F(1)=frac(27, 64)-frac(1, 64)=frac(26, 64)}, so {m:E=frac(26, 64)*320=130}.</p></div>
+    </div>
+    <div class="q" data-answers="11.14" data-mode="value">
+      <p class="qtext">A normal model with its mean and standard deviation estimated is tested with 7 classes at the 2.5% level. Find the critical value, from the table of the chi-squared distribution in lesson 1. Type the number only.</p>
+      <ol class="ladder"><li>Work out the degrees of freedom, allowing for the estimates.</li><li>Read the 2.5% column of the table in that row.</li></ol>
+      <ul class="wrong">
+        <li data-if="12.83">That is the value for 5 degrees of freedom. Two parameters were estimated, so take off 2 as well as 1.</li>
+        <li data-if="14.45">That is the value for 6 degrees of freedom, which forgets to pay for the estimates.</li>
+      </ul>
+      <div class="solution"><p>{m:nu=7-1-2=4}, and the 2.5% critical value for 4 degrees of freedom is 11.14.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Use the table of the chi-squared distribution in lesson 1 for critical values. All four questions are for OCR A.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>The lifetimes of 100 LED lamps, in thousands of hours, have a mean of 2.5. An exponential model for the lifetime {m:T}, with {m:lambda} estimated from the mean, is to be tested. The classes 0 to 1, 1 to 2, 2 to 4, 4 to 6 and more than 6 contain 40, 18, 17, 14 and 11 lamps.</p>
+    <div class="q" data-answers="0.4;2/5" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find the estimate of {m:lambda}, as an exact value. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>What is the mean of an exponential distribution in terms of {m:lambda}?</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is the mean. The rate is 1 divided by the mean.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:lambda=frac(1, 2.5)=0.4}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:lambda=frac(1, 2.5)=0.4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="24.74" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the expected frequency of the class 2 to 4, to 2 decimal places. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the probability of the class as a difference of two cumulative probabilities.</li><li>Multiply by the number of lamps.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.247;0.25;0.2474">That is the probability of the class. Multiply it by the number of lamps.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(2<T<4)=e^(-0.8)-e^(-1.6)=0.44933-0.20190=0.24743}, so {m:E=0.24743*100=24.74}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^(-0.8)-e^(-1.6)}</li><li><b>A1</b> for 24.74</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(c)</b> [4 marks] The other expected frequencies are 32.97, 22.10, 11.12 and 9.07. Test, at the 5% level, whether an exponential model fits. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses, then find the contribution of each class.</li><li>Find {m:nu} allowing for the estimated rate, then compare with the table.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the lifetimes are exponential; {m:H_1}: they are not. The contributions are 1.50, 0.76, 2.42, 0.75 and 0.41, so {m:X^2=5.84}. There are 5 classes and one estimated parameter, so {m:nu=5-1-1=3}, and the 5% critical value is 7.815. 5.84 is less, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that the lifetimes are not exponential.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses</li><li><b>A1</b> for {m:X^2=5.84}</li><li><b>M1</b> for {m:nu=3}, with the critical value 7.815</li><li><b>A1</b> for not rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>The masses {m:M} of 150 eggs have a mean of 62 g and a standard deviation of 4 g, both worked out from the eggs. A normal model {m:N(62, 4^2)} is to be tested. The classes below 56, 56 to 60, 60 to 64, 64 to 68 and above 68 contain 5, 41, 62, 33 and 9 eggs.</p>
+    <div class="q" data-answers="36.3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the expected frequency of the class 56 to 60, to 1 decimal place. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Standardise both boundaries, then use the normal cumulative distribution function.</li><li>Subtract, then multiply by the number of eggs.</li></ol>
+      <ul class="wrong">
+        <li data-if="46.3;46.28;46.281">That is the number expected below 60. Take away the number expected below 56.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:z=frac(56-62, 4)=-1.5} and {m:z=frac(60-62, 4)=-0.5}. {m:P=0.30854-0.06681=0.24173}, so {m:E=0.24173*150=36.3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(-1.5<Z<-0.5)}, using both {m:z} values</li><li><b>A1</b> for 36.3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] State the number of degrees of freedom of the test. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>How many parameters were worked out from the eggs?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That takes off only the total. The mean and the standard deviation were both estimated.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:nu=5-1-2=2}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:nu=5-1-2=2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The other expected frequencies are 10.02, 57.44, 36.26 and 10.02. Test, at the 5% level, whether the normal model fits. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses, then find the contribution of each class.</li><li>Compare the statistic with the critical value for your degrees of freedom.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: the masses are {m:N(62, 4^2)}; {m:H_1}: they are not. The contributions are 2.52, 0.62, 0.36, 0.29 and 0.10, so {m:X^2=3.89}. With {m:nu=2}, the 5% critical value is 5.991. 3.89 is less, so do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that the masses are not normal.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses</li><li><b>A1</b> for {m:X^2=3.89}</li><li><b>A1</b> for comparing with 5.991 and not rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks)</h3>
+    <p>A sensor reports a reading {m:R} with density {m:f(x)=frac(x, 8)} for {m:x} from 0 to 4. The model is tested on 240 readings. The classes 0 to 1, 1 to 2, 2 to 3 and 3 to 4 contain 25, 52, 72 and 91 readings.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that the expected frequency of the class 2 to 3 is 75. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Integrate the density to find {m:F}, starting from 0.</li><li>Find the probability of the class, then multiply by the number of readings.</li></ol>
+      <div class="solution">
+        <p>{m:F(x)=frac(x^2, 16)}, so {m:P(2<R<3)=frac(9, 16)-frac(4, 16)=frac(5, 16)} and {m:E=frac(5, 16)*160=50}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F(3)-F(2)} with {m:F(x)=frac(x^2, 16)}</li><li><b>A1</b> for {m:frac(5, 16)*240=75}, shown</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The other expected frequencies are 15, 45 and 105. Test, at the 5% level, whether the density fits. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses, then find the contribution of each class.</li><li>The density is given in full, so work out {m:nu} from the number of classes alone.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:R} has density {m:frac(x, 8)} for {m:x} from 0 to 4; {m:H_1}: it does not. The contributions are 6.666667, 1.088889, 0.12 and 1.866667, so {m:X^2=9.74}. {m:nu=4-1=3}, and the 5% critical value is 7.815. 9.74 is more, so reject {m:H_0}: there is evidence at the 5% level to suggest that the density does not fit the readings.</p>
+        <ul class="markscheme"><li><b>B1</b> for both hypotheses</li><li><b>A1</b> for {m:X^2=9.74}</li><li><b>A1</b> for {m:nu=3}, the critical value 7.815 and rejecting {m:H_0}, with a conclusion in context that is not stated as certain</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (4 marks)</h3>
+    <p>An exponential model with {m:lambda=0.8}, given by a theory, is fitted to 90 times {m:T}. The classes are 0 to 1, 1 to 2, 2 to 3, 3 to 4 and more than 4.</p>
+    <div class="q" data-answers="3.67" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the expected frequency of the class &ldquo;more than 4&rdquo;, to 2 decimal places. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>For an exponential distribution, {m:P(T>b)} has a short formula in {m:lambda} and {m:b}.</li><li>Multiply the probability by the number of times.</li></ol>
+      <ul class="wrong">
+        <li data-if="86.3;86.33;86.331">That is the number expected up to 4. The class is for more than 4.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(T>4)=e^(-3.2)=0.04076}, so {m:E=0.04076*90=3.67}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^(-0.8*4)}</li><li><b>A1</b> for 3.67</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The last two classes expect 4.50 and 3.67. Combine classes so that every expected frequency is at least 5, then state the number of degrees of freedom. Type the number only, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Which classes expect less than 5, and what do they expect together?</li><li>Count the classes left. The rate is given, so nothing is estimated.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the number of classes after combining. Take off 1 for the total.</li>
+        <li data-if="2">That takes off a parameter, but the rate was given.</li>
+      </ul>
+      <div class="solution">
+        <p>The last two classes expect 4.50 and 3.67, which are each less than 5. Joined, they make &ldquo;more than 3&rdquo; with {m:E=8.16}. That leaves 4 classes, and nothing is estimated, so {m:nu=4-1=3}.</p>
+        <ul class="markscheme"><li><b>B1</b> for combining the last two classes into &ldquo;more than 3&rdquo;</li><li><b>B1</b> for {m:nu=3}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why classes are needed.</b> A continuous variable lands on any one exact value with probability 0, so there is nothing to count. Counting how many values fall in each range turns the data into frequencies that the model can predict.</li>
+      <li><b>Why {m:F(b)-F(a)}.</b> {m:F(b)} is the probability of being below {m:b}. Taking away the probability of being below {m:a} leaves the probability of being between them.</li>
+      <li><b>Why an estimate costs a degree of freedom.</b> A parameter fitted to the data pulls the expected frequencies towards the observed ones, so {m:X^2} tends to be smaller. Taking a degree of freedom off moves the critical value down to match.</li>
+      <li><b>Why classes are combined.</b> The chi-squared distribution is only a good fit to {m:X^2} when no expected frequency is small. A class that expects 1 or 2 values can make a large contribution from a tiny change in the data.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Leaving the end classes closed, so the expected frequencies do not add up to {m:N}.</li>
+      <li>Forgetting to take a degree of freedom off for each estimated parameter.</li>
+      <li>Leaving probabilities as probabilities: multiply by {m:N}.</li>
+      <li>Using {m:f(b)-f(a)}, a difference of heights, for the probability of a class.</li>
+      <li>Taking class boundaries from the rounded data instead of half a unit beyond.</li>
+      <li>Counting {m:nu} from the classes before combining.</li>
+      <li>Writing that the model is right: not rejecting {m:H_0} means only that there is not enough evidence against it.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Statistics courses often present this as one of several ways to check a distribution, alongside graphical checks and other tests of fit. Reliability and survival modules can use it to ask whether failure times follow an exponential model, and laboratory science courses commonly check that measurements are close to normal before applying a t-test.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="goodness-of-fit-continuous">
+      <li><label><input type="checkbox"> sort a continuous variable into classes with no gaps and no overlaps</label></li>
+      <li><label><input type="checkbox"> find an expected frequency from a density, a uniform or an exponential model</label></li>
+      <li><label><input type="checkbox"> find expected frequencies for a normal model, with open end classes</label></li>
+      <li><label><input type="checkbox"> take a degree of freedom off for each estimated parameter</label></li>
+      <li><label><input type="checkbox"> combine classes that expect less than 5, and say so</label></li>
+      <li><label><input type="checkbox"> find a class boundary from an expected frequency</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
