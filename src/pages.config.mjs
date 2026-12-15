@@ -8,6 +8,7 @@ export const NAV = [
   { href: 'index.html', label: 'Home' },
   { href: 'introduction.html', label: 'Introduction' },
   { href: 'courses/', label: 'Courses' },
+  { href: 'parents.html', label: 'Parents' },
   { href: 'teachers.html', label: 'Teachers' },
 ];
 
@@ -23,6 +24,26 @@ export const PAGES = [
     title: 'Introduction: Free Maths Courses for Everyone | Maths Courses',
     description: 'What Maths Courses is, how the courses build on each other, help with reading and listening, anonymous feedback, and resources for teachers. Always free.',
     active: 'introduction.html',
+  },
+  {
+    slug: 'parents',
+    title: 'For Parents and Carers: Helping Your Teenager with Maths | Maths Courses',
+    description: 'Practical help for parents and carers: what to say when a teenager says they hate maths, homework without the battle, ways to make maths enjoyable, and a guide for each course.',
+    active: 'parents.html',
+  },
+  {
+    // Reached from the Parents page, not from the menu.
+    slug: 'parents-hate-maths',
+    title: 'When Your Teenager Says "I Hate Maths" | Maths Courses',
+    description: 'What "I hate maths" often really means, what to say and what to avoid, how to tell a gap in knowledge from a dislike, and when to talk to the school.',
+    active: null,
+  },
+  {
+    // Reached from the Parents page, not from the menu.
+    slug: 'parents-homework',
+    title: 'Maths Homework Without the Battle | Maths Courses',
+    description: 'Agreeing a time, getting started, what to do when a teenager is stuck, and ending well: calm, practical help with maths homework for parents and carers.',
+    active: null,
   },
   {
     slug: 'teachers',

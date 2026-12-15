@@ -20,6 +20,18 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
         expect(teacherLinks).toEqual(['courses/gcse/lessons/index.html', 'courses/gcse/teachers.html', 'courses/ks3/teachers.html', 'courses/ks2/teachers.html']);
         continue;
       }
+      if (['/parents.html', '/parents-hate-maths.html', '/parents-homework.html'].includes(sitePage.path)) {
+        // the owner's decision (15 Dec 2026): the Parents page is a way in for families. Outside the menu and footer it links
+        // only to the Courses page, the three parents' guides (KS2, KS3, GCSE) and the "ready" checks they name: no topic,
+        // answer key or A-level page.
+        const familyLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
+        const allowedFamilyLinks = new Set(['courses/', 'courses/ks2/parents.html', 'courses/ks3/parents.html', 'courses/gcse/parents.html', 'courses/ks3/y7-ready.html', 'courses/ks3/y9-ready-gcse.html', 'courses/gcse/diagnostic.html']);
+        for (const href of familyLinks) expect(allowedFamilyLinks.has(href), `${sitePage.path} links to ${href}`).toBe(true);
+        if (sitePage.path === '/parents.html') {
+          expect(familyLinks).toEqual(['courses/ks2/parents.html', 'courses/ks3/parents.html', 'courses/gcse/parents.html', 'courses/ks3/y7-ready.html', 'courses/ks3/y9-ready-gcse.html', 'courses/gcse/diagnostic.html', 'courses/']);
+        }
+        continue;
+      }
       if (sitePage.path === '/index.html') {
         // the owner's decision (6 Dec 2026): the home page's first section lists every live course, so outside the menu and
         // footer it links to exactly the Courses page and the eight course home pages, never deeper into a course.
