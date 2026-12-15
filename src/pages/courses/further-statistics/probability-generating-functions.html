@@ -1,0 +1,803 @@
+<main class="book strand-fs-discrete" data-calc="scientific" data-book-page="topic" data-topic="probability-generating-functions">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Discrete random variables &middot; Part 3</span>
+      <h1>Probability generating functions</h1>
+      <p class="lead">A table of probabilities can be packed into a single function. Write each probability as the coefficient of a power of a letter {m:t}, with the power equal to the value, and the whole distribution sits inside one expression. Differentiate it and put {m:t=1}, and out comes the mean. Differentiate again and you get the variance. Multiply two of them together, and you have the distribution of a sum. This page builds the probability generating function, finds the standard ones, and works back from a function to the distribution it came from.</p>
+      <p class="where-use"><b>Where you will use this:</b> whenever a distribution is easier to handle as one function than as a table: to find a mean and a variance by differentiating, and to find the distribution of a sum of independent variables.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Probability generating functions</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> For example, a spinner scores 1, 2 or 3 with probabilities 0.6, 0.3 and 0.1. Its generating function is {m:G_X(t)=0.6t+0.3t^2+0.1t^3}: each power of {m:t} is a score, and each coefficient is its probability. {m:X} is a discrete random variable whose values are whole numbers 0, 1, 2 and so on, and {m:x} is a value it can take. {m:t} is the letter of the generating function: a number you put in, not a probability. {m:G_X(t)} is the generating function of {m:X}, written {m:G(t)} when there is only one variable, and {m:G'(t)} and {m:G''(t)} are its first and second derivatives. {m:k} and {m:c} are unknown constants. In lesson 5, {m:n} is a number of trials, {m:p} the probability of success on each trial, {m:r} a number of successes and {m:lambda} a Poisson mean. {m:Y} is a second random variable, independent of {m:X}, and {m:X_1} and {m:X_2} are two independent variables with the same distribution as {m:X}. In lesson 7, {m:W=aX+b}, where {m:a} and {m:b} are whole numbers. In exam question 4, {m:T} is a total. In the box below, {m:y} is a number put into a series.</p>
+    <p><b>Who needs this page.</b> This page is for Edexcel Further Statistics 1 only. AQA, OCR A and OCR MEI do not list it, so students of those boards can skip it.</p>
+    {/page-facts}
+    <div class="key">
+      <p><b>Enough of the chain rule, the binomial expansion and adding independent variables for this page.</b> You may not have met these yet. The chain rule is taught in full on the A-level Pure page <a href="../a-level/differentiation-rules.html">Differentiation rules</a>, the binomial expansion on the page <a href="../a-level/binomial-general.html">The general binomial expansion</a>, and adding independent variables on the page <a href="linear-combinations.html">Combining random variables</a>.</p>
+      <p>The chain rule: to differentiate a bracket to a power, bring the power down, take 1 off it, and multiply by the derivative of the inside. For example, {m:(1+5t)^3} differentiates to {m:3(1+5t)^2*5=15(1+5t)^2}.</p>
+      <p>The binomial expansion: {m:(1-p+pt)^n} is the sum of the terms {m:nCr(n, x) (1-p)^(n-x) (pt)^x} for {m:x=0} to {m:n}. For a number {m:y} between {m:-1} and 1, {m:(1-y)^(-1)=1+y+y^2+y^3+"..."} with no end. The exponential series is {m:e^y=1+y+frac(y^2, 2!)+frac(y^3, 3!)+"..."}, where 2! = 2 and 3! = 6.</p>
+      <p>If two variables are independent, the mean of their sum is the sum of their means, the variance of their sum is the sum of their variances, and the mean of a product of something about the first and something about the second is the product of their means.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="12(2+3t)^3;12(3t+2)^3" data-mode="value">
+      <p class="qtext">Differentiate {m:(2+3t)^4} with respect to {m:t}. Give your answer as a number times a bracket to a power, such as <span class="typed">8(1+4t)^5</span>.</p>
+      <ol class="ladder"><li>Bring the power down and take 1 off it.</li><li>Then multiply by the derivative of the inside of the bracket.</li></ol>
+      <ul class="wrong">
+        <li data-if="4(2+3t)^3">The chain rule is missing: multiply by the derivative of {m:2+3t}, which is 3.</li>
+      </ul>
+      <div class="solution"><p>{m:4(2+3t)^3*3=12(2+3t)^3}.</p></div>
+    </div>
+    <div class="q" data-answers="0.95" data-mode="value">
+      <p class="qtext">{m:X} takes the values 0, 1 and 2 with probabilities 0.3, 0.45 and 0.25. Find {m:E(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X)} is the sum of each value times its probability.</li><li>The value 0 adds nothing.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the average of the three values, as if they were equally likely. Weight each value by its probability.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=0*0.3+1*0.45+2*0.25=0.45+0.5=0.95}.</p></div>
+    </div>
+    <div class="q" data-answers="0.432" data-mode="value">
+      <p class="qtext">Find the coefficient of {m:t^2} in the expansion of {m:(0.4+0.6t)^3}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The term with {m:t^2} is {m:nCr(3, 2)} times {m:0.4^1} times {m:(0.6t)^2}.</li><li>Do not forget the {m:nCr(3, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.144">That is one order only. Multiply by {m:nCr(3, 2)}, the number of ways of choosing which 2 of the 3 brackets give the {m:t}.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(3, 2)*0.4*0.6^2=3*0.4*0.36=0.432}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">{m:E(X)=2} and {m:E(X^2)=5.5}. Find {m:Var(X)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(X)=E(X^2)-(E(X))^2}.</li><li>Square the mean before you subtract it.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.5">That subtracts the mean, not the square of the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=5.5-2^2=5.5-4=1.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.1692" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(3.7)}. Find {m:P(X=2)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X=x)=frac(e^(-lambda) lambda^x, x!)}.</li><li>Here {m:x=2}, and 2! = 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3385">That leaves out the division by 2! = 2.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=2)=frac(e^(-3.7)*3.7^2, 2)=frac(0.024724*13.69, 2)=0.169233}, which is 0.1692.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. A distribution stored in a polynomial</h2>
+    <p><b>An example first.</b> Toss two fair coins, and let {m:X} be the number of heads. Then {m:P(X=0)=0.25}, {m:P(X=1)=0.5} and {m:P(X=2)=0.25}. Write each probability as the coefficient of {m:t} to the power of its value:</p>
+    <p>{m:G(t)=0.25+0.5t+0.25t^2}.</p>
+    <p>Nothing is lost: the power tells you the value, and the coefficient tells you its probability. The term {m:0.25} on its own is {m:0.25t^0}, for the value 0.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:probability-generating-function|probability generating function} of a random variable {m:X} whose values are whole numbers is</p>
+      <p>{md:G_X(t)=E(t^X)=P(X=0)+P(X=1)t+P(X=2)t^2+P(X=3)t^3+"..."}</p>
+      <ul class="tick">
+        <li>The coefficient of {m:t^x} is {m:P(X=x)}. A power that does not appear has probability 0.</li>
+        <li>{m:E(t^X)} is the sum of each value of {m:t^X} times its probability, and the value of {m:t^X} when {m:X=x} is {m:t^x}.</li>
+        <li>A random variable with no largest value, such as a Poisson one, has a series with no end.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a four-value table as a polynomial</h3>
+      <p>{m:X} takes the values 1, 2, 3 and 4 with probabilities 0.1, 0.4, 0.3 and 0.2. Write down its generating function.</p>
+      <ol class="steps"><li>Each value is a power of {m:t}, and each probability is its coefficient.</li><li>{m:G(t)=0.1t+0.4t^2+0.3t^3+0.2t^4}. There is no constant term, because {m:P(X=0)=0}.</li></ol>
+    </div>
+    <figure class="figure-lg">{fig:probability-generating-functions-four-value-bars}<figcaption>The bars of the table, beside {m:G(t)=0.1t+0.4t^2+0.3t^3+0.2t^4}. The bar at {m:x} has the height of the coefficient of {m:t^x}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: reading a distribution back</h3>
+      <p>{m:G(t)=0.15+0.35t^2+0.5t^5}. Which values can {m:X} take, and what is {m:P(X>=2)}?</p>
+      <ol class="steps"><li>The powers are 0, 2 and 5, so {m:X} takes the values 0, 2 and 5. {m:P(X=1)=0}, because there is no {m:t} term.</li><li>{m:P(X>=2)=P(X=2)+P(X=5)=0.35+0.5=0.85}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:G(t)=0.2+0.7t^3+0.1t^4}.</p>
+      <ol class="steps"><li>The largest value {m:X} can take is <span class="blank" data-answers="4">___</span>.</li><li>There is no {m:t} term, so {m:P(X=1)=}<span class="blank" data-answers="0">___</span>.</li><li>{m:P(X>=3)=}<span class="blank" data-answers="0.8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The highest power is 4, so the largest value is 4. {m:P(X=1)=0}, and {m:P(X>=3)=0.7+0.1=0.8}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a distribution stored in a polynomial</h2>
+    <div class="q" data-answers="0.95" data-mode="value">
+      <p class="qtext">{m:G_X(t)=0.05+0.6t+0.35t^3}. Find {m:P(X>=1)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The constant term is {m:P(X=0)}.</li><li>Every other value is at least 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6">That is {m:P(X=1)} only. The value 3 is at least 1 too.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X>=1)=1-P(X=0)=1-0.05=0.95}, which is also {m:0.6+0.35}.</p></div>
+    </div>
+    <div class="q" data-answers="0.25+0.45t^2+0.3t^3;0.3t^3+0.45t^2+0.25" data-mode="value">
+      <p class="qtext">{m:X} takes the values 0, 2 and 3 with probabilities 0.25, 0.45 and 0.3. Write down {m:G_X(t)}. Type it like <span class="typed">0.1+0.2t^4+0.7t^5</span>.</p>
+      <ol class="ladder"><li>Each value is a power of {m:t}, and each probability is its coefficient.</li><li>The value 0 is {m:t^0}, which is 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25t+0.45t^2+0.3t^3">The value 0 goes with {m:t^0=1}, so 0.25 is a constant term, not a {m:t} term.</li>
+      </ul>
+      <div class="solution"><p>{m:G_X(t)=0.25t^0+0.45t^2+0.3t^3=0.25+0.45t^2+0.3t^3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:G_X(t)=0.3t+0.7t^4}. Which values can {m:X} take?</p>
+      <ul class="options">
+        <li data-correct>1 and 4</li>
+        <li data-why="Those are the probabilities, the coefficients. The values are the powers.">0.3 and 0.7</li>
+        <li data-why="A power that does not appear has probability 0, so 0, 2 and 3 are not values of X.">0, 1, 2, 3 and 4</li>
+      </ul>
+      <ol class="ladder"><li>Which part of each term is the value?</li><li>Which powers of {m:t} appear?</li></ol>
+      <div class="solution"><p>The powers are 1 and 4, so {m:X} is 1 with probability 0.3 and 4 with probability 0.7.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. G(1) = 1 and finding unknowns</h2>
+    <p><b>An example first.</b> Put {m:t=1} into the coins&rsquo; function {m:G(t)=0.25+0.5t+0.25t^2}. Every power of 1 is 1, so what is left is the sum of the probabilities: {m:0.25+0.5+0.25=1}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for every probability generating function</p>
+      <p>{md:G(1)=P(X=0)+P(X=1)+P(X=2)+"..."=1}</p>
+      <ul class="tick">
+        <li>Use {m:G(1)=1} to find an unknown constant in a generating function.</li>
+        <li>{m:G(0)=P(X=0)}, because every term with a power of {m:t} vanishes. {m:G(0)} is not 1.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant in front</h3>
+      <p>{m:G(t)=k(3+t+4t^2)}. Find {m:k} and {m:P(X=2)}.</p>
+      <ol class="steps"><li>{m:G(1)=k(3+1+4)=8k=1}, so {m:k=0.125}.</li><li>{m:P(X=2)} is the coefficient of {m:t^2}: {m:4k=4*0.125=0.5}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown inside</h3>
+      <p>{m:G(t)=0.1+ct+0.3t^2+2ct^3}. Find {m:c} and {m:P(X=3)}.</p>
+      <ol class="steps"><li>{m:G(1)=0.1+c+0.3+2c=0.4+3c=1}, so {m:c=0.2}.</li><li>{m:P(X=3)=2c=0.4}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:G(t)=k(1+3t)^2}. Find {m:k} and {m:P(X=1)}.</p>
+      <ol class="steps"><li>Put {m:t=1}: {m:G(1)=k(1+3)^2=16k=1}, so {m:k=}<span class="blank" data-answers="0.0625">___</span>.</li><li>Expanding, {m:G(t)=k(1+6t+9t^2)}, so {m:P(X=1)=6k=}<span class="blank" data-answers="0.375">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:k=frac(1, 16)=0.0625}, and {m:6*0.0625=0.375}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: G(1) = 1</h2>
+    <div class="q" data-answers="0.1" data-mode="value">
+      <p class="qtext">{m:G_X(t)=k(2+5t+3t^3)}. Find {m:k}. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:t=1}.</li><li>The result must be 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That uses {m:G(0)=1}. It is {m:G(1)} that is always 1; {m:G(0)} is {m:P(X=0)}.</li>
+      </ul>
+      <div class="solution"><p>{m:G(1)=k(2+5+3)=10k=1}, so {m:k=0.1}.</p></div>
+    </div>
+    <div class="q" data-answers="0.45" data-mode="value">
+      <p class="qtext">{m:G_X(t)=0.35+ct+0.25t^2+ct^4}. Find {m:P(X>=2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:c} first, from {m:G(1)=1}.</li><li>Then add the coefficients of {m:t^2} and {m:t^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.65">That is {m:1-P(X=0)}, which is {m:P(X>=1)}. Take off {m:P(X=1)} too.</li>
+      </ul>
+      <div class="solution"><p>{m:0.35+c+0.25+c=0.6+2c=1}, so {m:c=0.2}. Then {m:P(X>=2)=0.25+0.2=0.45}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:G_X(t)} is a probability generating function. What is {m:G_X(0)}?</p>
+      <ul class="options">
+        <li data-correct>{m:P(X=0)}</li>
+        <li data-why="It is G(1) that is always 1. At t = 0 every term with a power of t vanishes.">1</li>
+        <li data-why="The constant term P(X = 0) is left, and it need not be 0.">0</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:t=0} into {m:P(X=0)+P(X=1)t+P(X=2)t^2+"..."}.</li><li>Which term is left?</li></ol>
+      <div class="solution"><p>At {m:t=0} only the constant term is left, so {m:G_X(0)=P(X=0)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The mean: G&prime;(1)</h2>
+    <p><b>An example first.</b> Differentiate the coins&rsquo; function {m:G(t)=0.25+0.5t+0.25t^2}: {m:G'(t)=0.5+0.5t}. At {m:t=1} that is {m:G'(1)=1}, and the mean number of heads from two fair coins is 1.</p>
+    <div class="key">
+      <p><b>Key idea:</b> differentiate the generating function and put {m:t=1}:</p>
+      <p>{md:E(X)=G'(1)}</p>
+      <ul class="tick">
+        <li>{m:G'(t)=P(X=1)+2P(X=2)t+3P(X=3)t^2+"..."}: each probability is multiplied by its value.</li>
+        <li>At {m:t=1} every power of {m:t} is 1, so {m:G'(1)=1*P(X=1)+2*P(X=2)+3*P(X=3)+"..."}, which is {m:E(X)}.</li>
+        <li>When {m:G(t)} is a bracket to a power, use the chain rule.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a mean by differentiating</h3>
+      <p>{m:G(t)=0.1t+0.4t^2+0.3t^3+0.2t^4}, the four-value table of lesson 1. Find {m:E(X)}.</p>
+      <ol class="steps"><li>{m:G'(t)=0.1+0.8t+0.9t^2+0.8t^3}.</li><li>{m:E(X)=G'(1)=0.1+0.8+0.9+0.8=2.6}.</li><li>Check from the table: {m:1*0.1+2*0.4+3*0.3+4*0.2=2.6}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the chain rule</h3>
+      <p>{m:G(t)=(0.3+0.7t^2)^2}. Find {m:E(X)}.</p>
+      <ol class="steps"><li>{m:G'(t)=2(0.3+0.7t^2)*1.4t}, by the chain rule.</li><li>{m:E(X)=G'(1)=2*1*1.4=2.8}.</li><li>Check: expanded, {m:G(t)=0.09+0.42t^2+0.49t^4}, and {m:2*0.42+4*0.49=2.8}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:G(t)=0.15+0.25t+0.6t^3}. Find {m:E(X)}.</p>
+      <ol class="steps"><li>{m:G'(t)=0.25+}<span class="blank" data-answers="1.8">___</span>{m:t^2}.</li><li>{m:E(X)=G'(1)=}<span class="blank" data-answers="2.05">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.6t^3} differentiates to {m:1.8t^2}, so {m:G'(1)=0.25+1.8=2.05}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the mean</h2>
+    <div class="q" data-answers="2.85" data-mode="value">
+      <p class="qtext">{m:G_X(t)=0.2t+0.45t^2+0.35t^5}. Find {m:E(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Differentiate {m:G_X(t)}.</li><li>Then put {m:t=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:G(1)}, which is always 1. Differentiate first, then put {m:t=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:G'(t)=0.2+0.9t+1.75t^4}, so {m:E(X)=G'(1)=0.2+0.9+1.75=2.85}.</p></div>
+    </div>
+    <div class="q" data-answers="1.6" data-mode="value">
+      <p class="qtext">{m:G_X(t)=frac((1+4t)^2, 25)}. Find {m:E(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Differentiate with the chain rule: the inside, {m:1+4t}, has derivative 4.</li><li>Then put {m:t=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">The chain rule is missing: multiply by 4, the derivative of {m:1+4t}.</li>
+      </ul>
+      <div class="solution"><p>{m:G'(t)=frac(2(1+4t)*4, 25)=frac(8(1+4t), 25)}, so {m:G'(1)=frac(8*5, 25)=1.6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is {m:G'(1)} the mean of {m:X}?</p>
+      <ul class="options">
+        <li data-correct>Differentiating multiplies each {m:P(X=x)} by {m:x}, and at {m:t=1} the powers of {m:t} are all 1, leaving the sum of {m:x P(X=x)}</li>
+        <li data-why="G(1) is the sum of the probabilities, which is 1. The derivative is what brings in the values.">Because {m:G(1)} is the sum of the values</li>
+        <li data-why="At t = 0 only P(X = 1) is left in G&prime;(t). It is t = 1 that keeps every term.">Because {m:G'(0)} is the sum of the probabilities</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate the term {m:P(X=x)t^x}.</li><li>What is {m:1^(x-1)}?</li></ol>
+      <div class="solution"><p>{m:P(X=x)t^x} differentiates to {m:x P(X=x)t^(x-1)}, and at {m:t=1} that is {m:x P(X=x)}. Adding over every value gives {m:E(X)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. The variance</h2>
+    <p><b>An example first.</b> Differentiate the coins&rsquo; {m:G'(t)=0.5+0.5t} again: {m:G''(t)=0.5}. Then {m:G''(1)+G'(1)-(G'(1))^2=0.5+1-1=0.5}, and the variance of the number of heads from two fair coins is {m:2*0.5*0.5=0.5}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> differentiate twice and put {m:t=1}:</p>
+      <p>{md:Var(X)=G''(1)+G'(1)-(G'(1))^2}</p>
+      <ul class="tick">
+        <li>{m:G''(t)=2*1*P(X=2)+3*2*P(X=3)t+"..."}, so {m:G''(1)} is the sum of {m:x(x-1)P(X=x)}, which is {m:E(X(X-1))=E(X^2)-E(X)}.</li>
+        <li>So {m:E(X^2)=G''(1)+G'(1)}, and {m:Var(X)=E(X^2)-(E(X))^2} gives the formula.</li>
+        <li>Do not leave out the middle term {m:G'(1)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the variance of the four-value table</h3>
+      <p>{m:G(t)=0.1t+0.4t^2+0.3t^3+0.2t^4}, with {m:G'(1)=2.6} from lesson 3. Find {m:Var(X)}.</p>
+      <ol class="steps"><li>{m:G''(t)=0.8+1.8t+2.4t^2}, so {m:G''(1)=5}.</li><li>{m:Var(X)=5+2.6-2.6^2=7.6-6.76=0.84}.</li><li>Check from the table: {m:E(X^2)=0.1+1.6+2.7+3.2=7.6}, and {m:7.6-6.76=0.84}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:G(t)=0.15+0.25t+0.6t^3}, with {m:G'(t)=0.25+1.8t^2} and {m:G'(1)=2.05} from lesson 3. Find {m:Var(X)}.</p>
+      <ol class="steps"><li>{m:G''(t)=}<span class="blank" data-answers="3.6">___</span>{m:t}.</li><li>{m:Var(X)=G''(1)+G'(1)-(G'(1))^2=}<span class="blank" data-answers="1.4475">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:1.8t^2} differentiates to {m:3.6t}, so {m:G''(1)=3.6}, and {m:Var(X)=3.6+2.05-4.2025=1.4475}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the variance</h2>
+    <div class="q" data-answers="1.56" data-mode="value">
+      <p class="qtext">{m:G_X(t)=0.5+0.3t^2+0.2t^3}. Find {m:Var(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:G'(1)} and {m:G''(1)}.</li><li>Then use {m:G''(1)+G'(1)-(G'(1))^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.36">That is {m:G''(1)-(G'(1))^2}. The variance needs {m:G'(1)} added as well.</li>
+        <li data-if="3">That is {m:G''(1)+G'(1)}, which is {m:E(X^2)}. Take off the square of the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:G'(t)=0.6t+0.6t^2}, so {m:G'(1)=1.2}. {m:G''(t)=0.6+1.2t}, so {m:G''(1)=1.8}. {m:Var(X)=1.8+1.2-1.44=1.56}.</p></div>
+    </div>
+    <div class="q" data-answers="0.24" data-mode="value">
+      <p class="qtext">{m:G_X(t)=0.4t^2+0.6t^3}. Find {m:Var(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Differentiate once and put {m:t=1}, then differentiate again and put {m:t=1}.</li><li>A variance is never negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2.36">That is {m:G''(1)-(G'(1))^2}, which is negative. Add {m:G'(1)}.</li>
+        <li data-if="4.4">That is {m:G''(1)} only. Add {m:G'(1)} and take off {m:(G'(1))^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:G'(t)=0.8t+1.8t^2}, so {m:G'(1)=2.6}. {m:G''(t)=0.8+3.6t}, so {m:G''(1)=4.4}. {m:Var(X)=4.4+2.6-6.76=0.24}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does {m:G''(1)} equal?</p>
+      <ul class="options">
+        <li data-correct>{m:E(X(X-1))}, which is {m:E(X^2)-E(X)}</li>
+        <li data-why="Differentiating twice multiplies each probability by x(x &minus; 1), not by x squared.">{m:E(X^2)}</li>
+        <li data-why="The variance needs G&prime;(1) and (G&prime;(1))&sup2; as well.">{m:Var(X)}</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate {m:t^x} twice.</li><li>What is the factor in front?</li></ol>
+      <div class="solution"><p>{m:t^x} differentiates twice to {m:x(x-1)t^(x-2)}, so {m:G''(1)} is the sum of {m:x(x-1)P(X=x)}, which is {m:E(X(X-1))}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The standard generating functions</h2>
+    <p><b>An example first.</b> Two fair coins are a binomial count, {m:B(2, 0.5)}. Their function {m:0.25+0.5t+0.25t^2} is {m:(0.5+0.5t)^2}, expanded. Every binomial distribution has a generating function of this shape, and the other standard distributions have short forms too.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the standard generating functions</p>
+      <ul class="tick">
+        <li><b>Binomial</b>, {m:X sim B(n, p)} (the <a href="discrete-uniform-binomial.html">uniform and binomial page</a>): {md:G_X(t)=(1-p+pt)^n}</li>
+        <li><b>Poisson</b>, {m:X sim "Po"(lambda)} (the <a href="poisson.html">Poisson page</a>): {md:G_X(t)=e^(lambda(t-1))}</li>
+        <li><b>Geometric</b>, {m:X sim "Geo"(p)} (the <a href="geometric.html">geometric page</a>): {md:G_X(t)=frac(pt, 1-(1-p)t)} for {m:t} between {m:-frac(1, 1-p)} and {m:frac(1, 1-p)}</li>
+        <li><b>Negative binomial</b>, {m:X sim "NB"(r, p)} (the <a href="negative-binomial.html">negative binomial page</a>): {md:G_X(t)=(frac(pt, 1-(1-p)t))^r} for the same {m:t}</li>
+      </ul>
+      <p>These are in the formula booklet. Differentiating them gives the means and variances you already know.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the binomial function derived</h3>
+      <p>Show that {m:X sim B(n, p)} has {m:G_X(t)=(1-p+pt)^n}.</p>
+      <ol class="steps"><li>{m:G_X(t)} is the sum over {m:x=0} to {m:n} of {m:P(X=x)t^x=nCr(n, x) p^x (1-p)^(n-x) t^x=nCr(n, x) (pt)^x (1-p)^(n-x)}.</li><li>That is the binomial expansion of {m:((1-p)+pt)^n}, term by term.</li><li>So {m:G_X(t)=(1-p+pt)^n}. Check: {m:G(1)=(1-p+p)^n=1}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the Poisson function derived, with its mean and variance</h3>
+      <p>Show that {m:X sim "Po"(lambda)} has {m:G_X(t)=e^(lambda(t-1))}, and use it to find the mean and variance.</p>
+      <ol class="steps"><li>{m:G_X(t)} is the sum over {m:x=0, 1, 2, "..."} of {m:frac(e^(-lambda) lambda^x, x!) t^x=e^(-lambda) frac((lambda t)^x, x!)}.</li><li>The sum of {m:frac((lambda t)^x, x!)} is the exponential series for {m:e^(lambda t)}, so {m:G_X(t)=e^(-lambda) e^(lambda t)=e^(lambda(t-1))}.</li><li>{m:G'(t)=lambda e^(lambda(t-1))}, so {m:G'(1)=lambda}. {m:G''(t)=lambda^2 e^(lambda(t-1))}, so {m:G''(1)=lambda^2}.</li><li>{m:Var(X)=lambda^2+lambda-lambda^2=lambda}. The mean and the variance are both {m:lambda}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim B(12, 0.35)}. Find {m:G_X(t)}, and use it to find {m:E(X)}.</p>
+      <ol class="steps"><li>{m:1-p=}<span class="blank" data-answers="0.65">___</span>, so {m:G_X(t)=(1-p+0.35t)^12}.</li><li>By the chain rule, {m:G'(t)} is {m:12*0.35} times {m:(1-p+0.35t)^11}, and at {m:t=1} the bracket is 1, so {m:E(X)=}<span class="blank" data-answers="4.2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:G_X(t)=(0.65+0.35t)^12}, and {m:E(X)=12*0.35=4.2}, which is {m:np}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the standard generating functions</h2>
+    <div class="q" data-answers="e^(5.3(t-1));e^(5.3t-5.3);e^(-5.3+5.3t)" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(5.3)}. Write down {m:G_X(t)}. Type it like <span class="typed">e^(2(t-1))</span>.</p>
+      <ol class="ladder"><li>The Poisson generating function is {m:e^(lambda(t-1))}.</li><li>Here {m:lambda=5.3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="e^(5.3(1-t))">The bracket is {m:t-1}, not {m:1-t}: at {m:t=0} the function must give {m:P(X=0)=e^(-5.3)}.</li>
+        <li data-if="e^(5.3t)">That leaves out the factor {m:e^(-5.3)}. Check: {m:G(1)} must be 1.</li>
+      </ul>
+      <div class="solution"><p>{m:G_X(t)=e^(5.3(t-1))}.</p></div>
+    </div>
+    <div class="q" data-answers="(0.85+0.15t)^6;(0.15t+0.85)^6" data-mode="value">
+      <p class="qtext">{m:X sim B(6, 0.15)}. Write down {m:G_X(t)}. Type it like <span class="typed">(0.9+0.1t)^4</span>.</p>
+      <ol class="ladder"><li>The binomial generating function is {m:(1-p+pt)^n}.</li><li>The {m:t} goes with {m:p}, the probability of success.</li></ol>
+      <ul class="wrong">
+        <li data-if="(0.15+0.85t)^6">The {m:t} goes with {m:p=0.15}, the probability of success, and the constant is {m:1-p}.</li>
+      </ul>
+      <div class="solution"><p>{m:1-p=0.85}, so {m:G_X(t)=(0.85+0.15t)^6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "Geo"(0.45)}. Which is {m:G_X(t)}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(0.45t, 1-0.55t)}</li>
+        <li data-why="With no t in the numerator the smallest power is t to the 0, so X could be 0. A geometric X is at least 1.">{m:frac(0.45, 1-0.55t)}</li>
+        <li data-why="The 0.45 and the 0.55 have swapped places. The numerator has p, the probability of success.">{m:frac(0.55t, 1-0.45t)}</li>
+      </ul>
+      <ol class="ladder"><li>The geometric generating function is {m:frac(pt, 1-(1-p)t)}.</li><li>What is {m:1-p} here?</li></ol>
+      <div class="solution"><p>{m:p=0.45} and {m:1-p=0.55}, so {m:G_X(t)=frac(0.45t, 1-0.55t)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Sums of independent variables: multiply</h2>
+    <p><b>An example first.</b> One fair coin has generating function {m:0.5+0.5t}. Multiply two of them: {m:(0.5+0.5t)(0.5+0.5t)=0.25+0.5t+0.25t^2}, which is the generating function of the number of heads on two coins. Multiplying the functions added the variables.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X} and {m:Y} are {term:independent-random-variables|independent}, then</p>
+      <p>{md:G_(X+Y)(t)=G_X(t) G_Y(t)}</p>
+      <ul class="tick">
+        <li>{m:t^(X+Y)=t^X t^Y}, and for independent variables the mean of a product is the product of the means: {m:E(t^X t^Y)=E(t^X)E(t^Y)}.</li>
+        <li>For more than two independent variables, multiply all their functions.</li>
+        <li>Never add generating functions for a sum: the result would have {m:G(1)=2}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two Poisson variables added</h3>
+      <p>{m:X sim "Po"(1.15)} and {m:Y sim "Po"(2.25)} are independent. Find the distribution of {m:X+Y}.</p>
+      <ol class="steps"><li>{m:G_(X+Y)(t)=e^(1.15(t-1)) e^(2.25(t-1))=e^(3.4(t-1))}.</li><li>That is the generating function of {m:"Po"(3.4)}, and a generating function fixes its distribution, so {m:X+Y sim "Po"(3.4)}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: geometric waits make a negative binomial</h3>
+      <p>Four independent waits are each {m:"Geo"(0.55)}. Find the generating function of their total.</p>
+      <ol class="steps"><li>Each wait has generating function {m:frac(0.55t, 1-0.45t)}.</li><li>The total has {m:(frac(0.55t, 1-0.45t))^4}, the generating function of {m:"NB"(4, 0.55)}: the wait for the 4th success.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim B(4, 0.15)} and {m:Y sim B(9, 0.15)} are independent. Find the distribution of {m:X+Y} and its mean.</p>
+      <ol class="steps"><li>{m:G_(X+Y)(t)} is {m:(0.85+0.15t)^4} times {m:(0.85+0.15t)^9}, which is the bracket {m:0.85+0.15t} to the power <span class="blank" data-answers="13">___</span>.</li><li>That is a binomial generating function, so the mean of {m:X+Y} is <span class="blank" data-answers="1.95">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The powers add: {m:4+9=13}, so {m:X+Y sim B(13, 0.15)}, with mean {m:13*0.15=1.95}. The same {m:p} is what lets the brackets combine.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sums</h2>
+    <div class="q" data-answers="e^(3.6(t-1));e^(3.6t-3.6);e^(-3.6+3.6t)" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(0.65)} and {m:Y sim "Po"(2.95)} are independent. Find {m:G_(X+Y)(t)} as a single power of {m:e}. Type it like <span class="typed">e^(2(t-1))</span>.</p>
+      <ol class="ladder"><li>Multiply the two generating functions.</li><li>When you multiply powers of {m:e}, add the powers.</li></ol>
+      <ul class="wrong">
+        <li data-if="e^(0.65(t-1))+e^(2.95(t-1))">That adds the generating functions. For a sum of independent variables, multiply them.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(0.65(t-1)) e^(2.95(t-1))=e^(3.6(t-1))}, so {m:X+Y sim "Po"(3.6)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.3" data-mode="value">
+      <p class="qtext">Independent variables {m:X} and {m:Y} have {m:G_X(t)=0.4+0.6t} and {m:G_Y(t)=0.25+0.75t^2}. Find {m:P(X+Y=2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the two functions out.</li><li>{m:P(X+Y=2)} is the coefficient of {m:t^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.75">That adds the generating functions. Multiply them, then read off the coefficient of {m:t^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:(0.4+0.6t)(0.25+0.75t^2)=0.1+0.15t+0.3t^2+0.45t^3}, so {m:P(X+Y=2)=0.3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X} and {m:Y} are independent and have the same distribution, so {m:G_Y(t)=G_X(t)}. Which is the generating function of {m:X+Y}?</p>
+      <ul class="options">
+        <li data-correct>{m:(G_X(t))^2}</li>
+        <li data-why="Adding the functions gives 2 at t = 1, so it is not a generating function. Multiply.">{m:2G_X(t)}</li>
+        <li data-why="G&#8339;(t&sup2;) belongs to 2X, which takes only even values. X + Y is a sum of two separate variables.">{m:G_X(t^2)}</li>
+      </ul>
+      <ol class="ladder"><li>For a sum of independent variables, what do you do to the functions?</li><li>Which answer is 1 at {m:t=1}?</li></ol>
+      <div class="solution"><p>{m:G_(X+Y)(t)=G_X(t)G_Y(t)=(G_X(t))^2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. The generating function of aX + b</h2>
+    <p><b>An example first.</b> Take the coins&rsquo; {m:X} again, and let {m:W=2X+1}. {m:W} is 1, 3 or 5 with probabilities 0.25, 0.5 and 0.25, so {m:G_W(t)=0.25t+0.5t^3+0.25t^5}. That is {m:t(0.25+0.5t^2+0.25t^4)}: the coins&rsquo; function with {m:t^2} in place of {m:t}, multiplied by {m:t}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:W=aX+b}, then</p>
+      <p>{md:G_W(t)=t^b G_X(t^a)}</p>
+      <ul class="tick">
+        <li>{m:E(t^(aX+b))=E(t^b (t^a)^X)=t^b E((t^a)^X)}, and {m:E((t^a)^X)} is {m:G_X} with {m:t^a} put in for {m:t}.</li>
+        <li>{m:2X} is not the same as {m:X_1+X_2}: {m:G_(2X)(t)=G_X(t^2)}, but {m:G_(X_1+X_2)(t)=(G_X(t))^2}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a Poisson variable scaled and shifted</h3>
+      <p>{m:X sim "Po"(0.85)} and {m:W=3X+2}. Find {m:G_W(t)}, and use it to find {m:E(W)}.</p>
+      <ol class="steps"><li>{m:G_W(t)=t^2 G_X(t^3)=t^2 e^(0.85(t^3-1))}.</li><li>By the product rule and the chain rule, {m:G_W'(t)=2t e^(0.85(t^3-1))+t^2*0.85*3t^2 e^(0.85(t^3-1))}.</li><li>At {m:t=1} the power of {m:e} is 0, so {m:E(W)=2+2.55=4.55}. Check: {m:3E(X)+2=3*0.85+2=4.55}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:G_X(t)=0.5+0.2t+0.3t^2} and {m:W=2X+3}.</p>
+      <ol class="steps"><li>{m:G_W(t)=t^3 G_X(t^2)}. Its last term is 0.3 times {m:t} to the power <span class="blank" data-answers="7">___</span>.</li><li>So {m:P(W=5)=}<span class="blank" data-answers="0.2">___</span>.</li><li>{m:E(X)=0.8}, so {m:E(W)=}<span class="blank" data-answers="4.6">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:t^3*0.3t^4=0.3t^7}. {m:W=5} comes from {m:X=1}, so {m:P(W=5)=0.2}. {m:E(W)=2*0.8+3=4.6}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: aX + b</h2>
+    <div class="q" data-answers="0.2+0.8t^6;0.8t^6+0.2" data-mode="value">
+      <p class="qtext">{m:G_X(t)=0.2+0.8t^2} and {m:W=3X}. Find {m:G_W(t)}. Type it like <span class="typed">0.5+0.5t^4</span>.</p>
+      <ol class="ladder"><li>{m:G_W(t)=t^b G_X(t^a)}, with {m:a=3} and {m:b=0}.</li><li>Put {m:t^3} in place of {m:t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6+2.4t^2">That multiplies the function by 3. Put {m:t^3} in for {m:t} instead.</li>
+        <li data-if="0.2t^3+0.8t^5">That is {m:t^3 G_X(t)}, the function of {m:X+3}. For {m:3X}, put {m:t^3} in for {m:t}.</li>
+      </ul>
+      <div class="solution"><p>{m:G_W(t)=G_X(t^3)=0.2+0.8(t^3)^2=0.2+0.8t^6}.</p></div>
+    </div>
+    <div class="q" data-answers="8.05" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(1.35)}, and {m:G_W(t)=t^4 e^(1.35(t^3-1))}. Find {m:E(W)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Read {m:a} and {m:b} from {m:t^b G_X(t^a)}.</li><li>Then {m:E(W)=aE(X)+b}, or differentiate and put {m:t=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.35">That is {m:E(X)+4}. {m:W=3X+4}, so multiply the mean by 3 first.</li>
+        <li data-if="4.05">That is {m:3E(X)}. The {m:t^4} in front adds 4.</li>
+      </ul>
+      <div class="solution"><p>{m:G_W(t)=t^4 G_X(t^3)}, so {m:W=3X+4} and {m:E(W)=3*1.35+4=8.05}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:G_W(t)=t^2 G_X(t^5)}. Which is {m:W}?</p>
+      <ul class="options">
+        <li data-correct>{m:5X+2}</li>
+        <li data-why="The power inside, t to the 5, is the multiplier a. The power in front, t squared, is the number added, b.">{m:2X+5}</li>
+        <li data-why="Putting t to the 5 in for t multiplies X by 5. It does not raise X to a power.">{m:X^5+2}</li>
+      </ul>
+      <ol class="ladder"><li>Compare with {m:t^b G_X(t^a)}.</li><li>Which number is {m:a}, and which is {m:b}?</li></ol>
+      <div class="solution"><p>{m:t^b G_X(t^a)} with {m:a=5} and {m:b=2}, so {m:W=5X+2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from G(t) back to the distribution and its name</h2>
+    <p>So far you have started with a distribution and found its generating function. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From a distribution to its generating function: write down the standard form, or build it from the table.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a generating function back to the distribution: match its shape to a standard form, and read off the numbers that describe it.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> a generating function fixes its distribution. Match the shape:</p>
+      <ul class="tick">
+        <li>a bracket to a power {m:n}, whose two numbers add to 1: binomial, with {m:p} the number beside {m:t};</li>
+        <li>{m:e} to a power that is a multiple of {m:t-1}: Poisson, with {m:lambda} the multiple;</li>
+        <li>{m:frac(pt, 1-(1-p)t)}: geometric; that fraction to a power {m:r}: negative binomial.</li>
+      </ul>
+      <p>Rewrite the function first if it is not in a standard shape, for example by dividing the numerator and the denominator of a fraction by the same number.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three functions named</h3>
+      <p>Name the distribution with each generating function.</p>
+      <p>(a) {m:(0.35+0.65t)^8}<br>(b) {m:e^(3.9t-3.9)}<br>(c) {m:frac(0.4225t^2, (1-0.35t)^2)}</p>
+      <ol class="steps"><li>(a) A bracket to the power 8 whose numbers add to 1, with 0.65 beside {m:t}: {m:B(8, 0.65)}.</li><li>(b) {m:e^(3.9t-3.9)=e^(3.9(t-1))}: {m:"Po"(3.9)}.</li><li>(c) {m:0.4225=0.65^2}, so the function is {m:(frac(0.65t, 1-0.35t))^2}, and {m:0.35=1-0.65}: {m:"NB"(2, 0.65)}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:G_X(t)=frac(0.85t, 1-0.15t)}.</p>
+      <ol class="steps"><li>This is {m:frac(pt, 1-(1-p)t)} with {m:p=}<span class="blank" data-answers="0.85">___</span>, so {m:X} is geometric.</li><li>{m:P(X=2)=(1-p)p=}<span class="blank" data-answers="0.1275">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:p=0.85} and {m:1-p=0.15}, so {m:X sim "Geo"(0.85)} and {m:P(X=2)=0.15*0.85=0.1275}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:G_X(t)=(0.25+0.75t)^10}. What is the distribution of {m:X}?</p>
+      <ul class="options">
+        <li data-correct>{m:B(10, 0.75)}</li>
+        <li data-why="The probability of success is the number beside t, which is 0.75.">{m:B(10, 0.25)}</li>
+        <li data-why="A Poisson function is e to a power. A bracket to a power is binomial.">{m:"Po"(10)}</li>
+      </ul>
+      <ol class="ladder"><li>Compare with {m:(1-p+pt)^n}.</li><li>Which number goes with {m:t}?</li></ol>
+      <div class="solution"><p>{m:n=10} and {m:p=0.75}, the coefficient of {m:t}, so {m:X sim B(10, 0.75)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.1082" data-mode="value">
+      <p class="qtext">{m:G_X(t)=e^(5.6(t-1))}. Find {m:P(X=3)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Name the distribution first.</li><li>Then use {m:frac(e^(-lambda) lambda^x, x!)}, with 3! = 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2165">That divides by 3, not by 3! = 6.</li>
+      </ul>
+      <div class="solution"><p>{m:X sim "Po"(5.6)}, so {m:P(X=3)=frac(e^(-5.6)*5.6^3, 6)=frac(0.0036979*175.616, 6)=0.108234}, which is 0.1082.</p></div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">{m:G_X(t)=(frac(t, 5-4t))^2}. Find {m:Var(X)}. Type the number only.</p>
+      <ol class="ladder"><li>Divide the numerator and the denominator of the fraction by 5, and name the distribution.</li><li>Then use the variance of that distribution.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the mean, {m:frac(r, p)}. The variance is {m:frac(r(1-p), p^2)}.</li>
+        <li data-if="8">That divides by {m:p}, not by {m:p^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(t, 5-4t)=frac(0.2t, 1-0.8t)}, so {m:X sim "NB"(2, 0.2)}, and {m:Var(X)=frac(2*0.8, 0.2^2)=frac(1.6, 0.04)=40}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> {m:G_X(t)=0.4+0.35t+0.25t^3}, so {m:G'(1)=1.1}, {m:G''(1)=1.5} and {m:Var(X)=1.5-1.1^2=0.29}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She left out {m:G'(1)}: {m:Var(X)=G''(1)+G'(1)-(G'(1))^2=1.5+1.1-1.21=1.39}</li>
+        <li data-why="G&prime;(1) = 0.35 + 3(0.25) = 1.1 is right. The slip is in the variance formula.">{m:G'(1)} should be 0.6</li>
+        <li data-why="G&Prime;(t) = 1.5t, so G&Prime;(1) = 1.5 is right. The slip is in the variance formula.">{m:G''(1)} should be 0.75</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:G''(1)} equal: {m:E(X^2)} or {m:E(X(X-1))}?</li><li>Write out the variance formula in full.</li></ol>
+      <div class="solution"><p>{m:G''(1)=E(X^2)-E(X)}, so {m:E(X^2)=G''(1)+G'(1)=2.6}, and {m:Var(X)=2.6-1.21=1.39}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:X} and {m:Y} are independent with {m:G_X(t)=0.6+0.4t} and {m:G_Y(t)=0.7+0.3t^3}, so {m:G_(X+Y)(t)=1.3+0.4t+0.3t^3}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He added the functions. For a sum of independent variables, multiply: {m:(0.6+0.4t)(0.7+0.3t^3)}</li>
+        <li data-why="Independence is what lets the functions be multiplied. The slip is adding them.">{m:X} and {m:Y} must not be independent</li>
+        <li data-why="Halving would make G(1) = 1, but the probabilities would be wrong. Multiply instead.">He should have halved his answer</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:t=1} into Ben&rsquo;s answer.</li><li>What should {m:G(1)} be?</li></ol>
+      <div class="solution"><p>Ben&rsquo;s function gives {m:G(1)=2}, so it cannot be a generating function. Multiplying gives {m:0.42+0.28t+0.18t^3+0.12t^4}, which adds to 1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> {m:X sim "Po"(2.2)}, so {m:2X sim "Po"(4.4)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:G_(2X)(t)=G_X(t^2)=e^(2.2(t^2-1))}, which is not a Poisson function: {m:2X} takes only even values</li>
+        <li data-why="The mean of 2X is 4.4, which is right. What fails is that 2X is not Poisson at all.">The mean of {m:2X} is 2.2</li>
+        <li data-why="That would be true for X&#8321; + X&#8322;, a sum of two independent copies, not for 2X.">It is right, because {m:2X=X+X}</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:G_(2X)(t)} with {m:t^b G_X(t^a)}.</li><li>Can {m:2X} be odd?</li></ol>
+      <div class="solution"><p>{m:2X} is 0, 2, 4 and so on, never odd, so it cannot be Poisson. Its variance is {m:4*2.2=8.8}, not equal to its mean 4.4. {m:"Po"(4.4)} is the distribution of {m:X_1+X_2}, two independent copies.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give probabilities to 4 decimal places. All the questions are for Edexcel Further Statistics 1.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>A discrete random variable {m:X} has probability generating function {m:G_X(t)=kt^2(1+t)^2}.</p>
+    <div class="q" data-answers="0.25" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find {m:k}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:t=1}.</li><li>The result must be 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That leaves out the square on the bracket.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G_X(1)=k*1*2^2=4k=1}, so {m:k=0.25}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 0.25</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Use {m:G_X(t)} to find {m:E(X)}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Expand the function, then differentiate.</li><li>Put {m:t=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:G(1)}. Differentiate first, then put {m:t=1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G_X(t)=0.25(t^2+2t^3+t^4)}, so {m:G'(t)=0.25(2t+6t^2+4t^3)} and {m:E(X)=G'(1)=0.25*12=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating to {m:0.25(2t+6t^2+4t^3)} or equivalent</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Use {m:G_X(t)} to find {m:Var(X)}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate {m:G'(t)} again and put {m:t=1}.</li><li>Then use {m:G''(1)+G'(1)-(G'(1))^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2.5">That is {m:G''(1)-(G'(1))^2}, which is negative. Add {m:G'(1)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G''(t)=0.25(2+12t+12t^2)}, so {m:G''(1)=6.5}. {m:Var(X)=6.5+3-3^2=0.5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:G''(1)=6.5}</li><li><b>M1</b> for {m:G''(1)+G'(1)-(G'(1))^2}</li><li><b>A1</b> for 0.5</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>A quiz has 6 questions, and Mia answers each correctly with probability 0.45, independently. {m:X} is the number she answers correctly. She scores 2 points for each correct answer and 3 points for taking part, so her score is {m:W=2X+3}.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Write down {m:G_X(t)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Name the distribution of {m:X}.</li><li>Use the standard function for it.</li></ol>
+      <div class="solution">
+        <p>{m:X sim B(6, 0.45)}, so {m:G_X(t)=(0.55+0.45t)^6}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:(0.55+0.45t)^6}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Show that {m:G_W(t)=t^3(0.55+0.45t^2)^6}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:G_(aX+b)(t)=t^b G_X(t^a)}.</li><li>What are {m:a} and {m:b}?</li></ol>
+      <div class="solution">
+        <p>{m:a=2} and {m:b=3}, so {m:G_W(t)=t^3 G_X(t^2)=t^3(0.55+0.45t^2)^6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:t^3 G_X(t^2)}</li><li><b>A1</b> for {m:t^3(0.55+0.45t^2)^6} with no errors seen</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Use {m:G_W(t)} to find {m:E(W)}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate with the product rule, and the chain rule for the bracket.</li><li>Put {m:t=1}: the bracket is then 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.7">The chain rule is missing the derivative of {m:0.45t^2}, which is {m:0.9t}.</li>
+        <li data-if="5.4">That is the second part of the product rule only. Add the derivative of {m:t^3}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G_W'(t)=3t^2(0.55+0.45t^2)^6+t^3*6(0.55+0.45t^2)^5*0.9t}. At {m:t=1}: {m:E(W)=3+5.4=8.4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the product rule</li><li><b>M1</b> for the chain rule, with the factor {m:0.9t}</li><li><b>A1</b> for 8.4</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks)</h3>
+    <p>A discrete random variable {m:X} has probability generating function {m:G_X(t)=(frac(0.35t, 1-0.65t))^4}.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Write down the distribution of {m:X}, with its parameters. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>A geometric fraction to a power is which distribution?</li><li>The power is the number of successes.</li></ol>
+      <div class="solution">
+        <p>{m:X sim "NB"(4, 0.35)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:"NB"(4, 0.35)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0634" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:P(X=6)}. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>{m:P(X=x)=nCr(x-1, r-1) p^r (1-p)^(x-r)}.</li><li>The last trial is fixed, so choose from the first 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1268">That uses {m:nCr(6, 3)}. The last trial is fixed, so choose from the first 5: {m:nCr(5, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X=6)=nCr(5, 3)*0.35^4*0.65^2=10*0.015006*0.4225=0.063401}, which is 0.0634.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:nCr(5, 3)*0.35^4*0.65^2}</li><li><b>A1</b> for 0.0634</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="21.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:Var(X)}. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>{m:Var(X)=frac(r(1-p), p^2)}.</li><li>Square {m:p} before dividing.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.43">That divides by {m:p}, not by {m:p^2}.</li>
+        <li data-if="11.4">That is the mean, {m:frac(r, p)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(X)=frac(4*0.65, 0.35^2)=frac(2.6, 0.1225)=21.224}, which is 21.2.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(4*0.65, 0.35^2)}</li><li><b>A1</b> for 21.2</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A bakery sells {m:X} loaves of a special bread each morning, where {m:G_X(t)=0.2+0.5t+0.3t^2}. Sales on different mornings are independent. {m:T} is the total sold over two mornings.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Write down {m:G_T(t)}, giving a reason. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:T=X_1+X_2}, where {m:X_1} and {m:X_2} are the two mornings.</li><li>What do you do to generating functions for a sum of independent variables?</li></ol>
+      <div class="solution">
+        <p>The mornings are independent, so {m:G_T(t)=G_X(t)G_X(t)=(0.2+0.5t+0.3t^2)^2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for multiplying, because the mornings are independent</li><li><b>A1</b> for {m:(0.2+0.5t+0.3t^2)^2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.37" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:P(T=2)}. Give the exact value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>{m:P(T=2)} is the coefficient of {m:t^2} in {m:G_T(t)}.</li><li>A total of 2 is 0 and 2, 1 and 1, or 2 and 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That is 1 and 1 only. The totals 0 and 2, and 2 and 0, give 2 as well.</li>
+      </ul>
+      <div class="solution">
+        <p>The coefficient of {m:t^2} is {m:0.2*0.3+0.5^2+0.3*0.2=0.06+0.25+0.06=0.37}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.2*0.3+0.5^2+0.3*0.2}</li><li><b>A1</b> for 0.37</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.98" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find {m:Var(T)}. Give the exact value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:Var(X)} from {m:G_X(t)} by differentiating twice.</li><li>{m:T} is a sum of two independent copies of {m:X}, not {m:2X}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.96">That is {m:Var(2X)=4Var(X)}. {m:T=X_1+X_2}, so the variances add: {m:2Var(X)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G'(t)=0.5+0.6t}, so {m:G'(1)=1.1}, and {m:G''(t)=0.6}, so {m:Var(X)=0.6+1.1-1.21=0.49}. Then {m:Var(T)=2*0.49=0.98}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:Var(X)=G''(1)+G'(1)-(G'(1))^2}</li><li><b>M1</b> for {m:Var(T)=2Var(X)}</li><li><b>A1</b> for 0.98</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the coefficients are the probabilities.</b> {m:E(t^X)} adds each value of {m:t^X} times its probability, and when {m:X=x} the value is {m:t^x}.</li>
+      <li><b>Why {m:G(1)=1}.</b> At {m:t=1} every power of {m:t} is 1, leaving the sum of all the probabilities.</li>
+      <li><b>Why {m:G'(1)} is the mean.</b> Differentiating {m:t^x} gives {m:x t^(x-1)}, and at {m:t=1} that is {m:x}, so {m:G'(1)} adds {m:x P(X=x)}.</li>
+      <li><b>Why the variance has three terms.</b> Differentiating twice gives the factor {m:x(x-1)}, so {m:G''(1)=E(X^2)-E(X)}. Add {m:G'(1)} back to get {m:E(X^2)}, then subtract {m:(E(X))^2}.</li>
+      <li><b>Why the geometric function is a fraction.</b> {m:G(t)} adds {m:(1-p)^(x-1) p t^x} for {m:x=1, 2, "..."}, which is {m:pt} times {m:1+(1-p)t+((1-p)t)^2+"..."}, and that sum is {m:(1-(1-p)t)^(-1)} by the binomial expansion.</li>
+      <li><b>Why a sum multiplies.</b> {m:t^(X+Y)=t^X t^Y}, and the mean of a product of independent variables is the product of their means.</li>
+      <li><b>Why {m:aX+b} gives {m:t^b G_X(t^a)}.</b> {m:t^(aX+b)=t^b (t^a)^X}, and {m:t^b} is a constant that comes out of the mean.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Giving the variance as {m:G''(1)-(G'(1))^2}, without the middle term.</li>
+      <li>Missing the chain rule when {m:G(t)} is a bracket to a power.</li>
+      <li>Using {m:G(0)=1} to find a constant: it is {m:G(1)} that is 1.</li>
+      <li>Adding generating functions for a sum of independent variables, instead of multiplying them.</li>
+      <li>Treating {m:2X} as {m:X_1+X_2}: {m:G_(2X)(t)=G_X(t^2)}, not {m:(G_X(t))^2}.</li>
+      <li>Putting the {m:t} with {m:1-p} instead of {m:p} in the binomial function.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Probability modules often use generating functions to study random sums and branching processes, where the size of each generation of a population depends on the one before, and many go on to moment generating functions, which work for continuous variables too. Generating functions are also a common tool in combinatorics and in the analysis of algorithms, and queueing theory often uses them to find how long a queue is likely to be.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="probability-generating-functions">
+      <li><label><input type="checkbox"> write down {m:G_X(t)=E(t^X)} from a table, and read the probabilities back from it</label></li>
+      <li><label><input type="checkbox"> use {m:G(1)=1} to find an unknown constant</label></li>
+      <li><label><input type="checkbox"> find {m:E(X)=G'(1)} and {m:Var(X)=G''(1)+G'(1)-(G'(1))^2}</label></li>
+      <li><label><input type="checkbox"> write down the binomial, Poisson, geometric and negative binomial generating functions, and derive the binomial and Poisson ones</label></li>
+      <li><label><input type="checkbox"> multiply generating functions to find the distribution of a sum of independent variables</label></li>
+      <li><label><input type="checkbox"> use {m:G_(aX+b)(t)=t^b G_X(t^a)}</label></li>
+      <li><label><input type="checkbox"> name a distribution from its generating function</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
