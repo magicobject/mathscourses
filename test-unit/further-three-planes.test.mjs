@@ -1183,7 +1183,7 @@ test('the page names the boards, the calculator advice and the flag for OCR A, l
   assert.match(SOURCE, /degrees<\/b> mode/);
   assert.match(SOURCE, /Edexcel and MEI examine it in the first year/);
   assert.match(SOURCE, /OCR A says plainly that you do not need to <b>find<\/b> the infinite set of solutions/);
-  assert.match(SOURCE, /<h2>4\. The line of a sheaf \(not OCR A\)<\/h2>/);
+  assert.match(SOURCE, /<h2>4\. The line of a sheaf <span class="chip">Not OCR A<\/span><\/h2>/);
   assert.match(SOURCE, /<p class="where-use"><b>Where you will use this:<\/b>/);
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);

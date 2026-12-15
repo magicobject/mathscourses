@@ -536,7 +536,7 @@ test('the page keeps change of base out: the formula and its name do not appear'
 });
 
 // ---- lesson 7: quadratics in 2^x and e^x ----
-const LESSON7 = /<h2>7\. Quadratics in disguise[\s\S]*?(?=<section class="flip-section">)/.exec(SOURCE)?.[0] ?? '';
+const LESSON7 = /<h2>7\. Quadratics in 2<sup>x<\/sup> and e<sup>x<\/sup><\/h2>[\s\S]*?(?=<section class="flip-section">)/.exec(SOURCE)?.[0] ?? '';
 
 test('the page teaches the substitution u = 2^x and u = e^x, with a Key idea, worked examples and a faded example', () => {
   expect(LESSON7.length).toBeGreaterThan(1000);

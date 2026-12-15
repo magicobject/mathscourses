@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Taylor series and limits</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="maclaurin.html">Maclaurin series</a>. You need the Maclaurin series of {m:e^x}, {m:sin x}, {m:cos x}, {m:ln(1+x)} and {m:tan x}, and the rule that the coefficient of {m:x^r} is {m:frac(f^((r))(0), r!)}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-taylor-series-about-a-point">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -384,7 +385,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Finding limits with series</h2>
+    <h2>3. Limits from series</h2>
     <p>The limit of {m:frac(f(x), g(x))} as {m:x} tends to {m:a} is the value the fraction gets close to as {m:x} gets close to {m:a}. If {m:f(a)} and {m:g(a)} are both 0, putting {m:x=a} in gives {m:frac(0, 0)}, which has no value. This is an <b>indeterminate form</b>. The fraction may tend to 1, to 100, to 0, or not settle at all. The answer depends on <em>how fast</em> the numerator and the denominator shrink, and a series shows that, because it writes each as a power of {m:x} plus smaller things.</p>
     <div class="key">
       <p><b>Key idea:</b> to find {m:lim(x -> 0) frac(f(x), g(x))} when both tend to 0: (1) write the Maclaurin series of the numerator and of the denominator, far enough that the first non-zero term of each appears; (2) cancel the lowest power of {m:x}; (3) put {m:x=0} in what is left, because every remaining power of {m:x} tends to 0. For a limit as {m:x} tends to {m:a}, write {m:h=x-a} and use the Taylor series about {m:a}.</p>
@@ -471,7 +472,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: finding limits with series</h2>
+    <h2>Check your knowledge: limits from series</h2>
     <div class="q" data-answers="1/2" data-mode="value">
       <p class="qtext">Find {m:lim(x -> 0) frac(1-cos x, x^2)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:1-cos x=frac(x^2, 2)-frac(x^4, 24)+"..."}.</li><li>Divide by {m:x^2}, then let {m:x} tend to 0.</li></ol>
@@ -697,7 +698,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. Powers, logarithms and exponentials</h2>
+    <h2>5. Limits with powers, logarithms and exponentials</h2>
     <p>Some limits are products, such as {m:x ln x} as {m:x} tends to 0 from above. One factor tends to 0 and the other to {m:-infinity}, and it is not obvious which wins. The answer is worth knowing, because it keeps coming back. A power of {m:x} beats a logarithm, and an exponential beats a power.</p>
     <div class="key">
       <p><b>Key idea:</b> for every {m:k>0}: {m:lim(x -> "0+") x^k ln x=0}, {m:lim(x -> infinity) x^k e^(-x)=0} and {m:lim(x -> infinity) frac(ln x, x^k)=0}. In words: {m:x^k} shrinks faster than {m:ln x} grows as {m:x} tends to 0 from above; {m:e^(-x)} shrinks faster than {m:x^k} grows; and {m:ln x} grows more slowly than any positive power of {m:x}.</p>
@@ -784,7 +785,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: powers, logarithms and exponentials</h2>
+    <h2>Check your knowledge: limits with powers, logarithms and exponentials</h2>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">Find {m:lim(x -> infinity) frac(5x^2+3 ln x, x^2+e^(-x))}. Type only the number.</p>
       <ol class="ladder"><li>Divide the numerator and the denominator by {m:x^2}.</li><li>{m:frac(ln x, x^2)} and {m:frac(e^(-x), x^2)} both tend to 0.</li></ol>

@@ -29,6 +29,7 @@ await buildTopicBook({
   topicTitle: furtherTopicTitle,
   topicDescription: furtherTopicDescription,
   courseName: 'Further Pure Maths Course',
+  requireRoadmap: true, // every topic page opens with "The plan for this page" (owner, 14 Dec 2026)
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-further.css'],
   externalBooks: {
     al: { topics: ALEVEL_TOPICS, isLive: (id) => ALEVEL_TOPICS.find((t) => t.id === id)?.status === 'live', hrefBase: '../a-level/', label: 'A-level' },

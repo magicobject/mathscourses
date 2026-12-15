@@ -193,17 +193,19 @@ test.describe('opening and closing', () => {
 test('the icon is among the first Tab stops, not the last (and Tab reveals it even before the first question)', async ({ page }) => {
   await page.goto(PAGE);
   let stops = 0;
-  let tocStop = -1;
+  // Every A-level topic page has the roadmap now, so there is no "On this page" box: the icon follows Reading options.
+  let readingOptionsStop = -1;
   let fabStop = -1;
   while (stops < 80 && fabStop < 0) {
     await page.keyboard.press('Tab');
     stops += 1;
-    const here = await page.evaluate(() => document.activeElement?.classList.contains('calc-fab') ? 'fab' : document.activeElement?.matches('.toc summary') ? 'toc' : '');
-    if (here === 'toc') tocStop = stops;
+    const here = await page.evaluate(() => document.activeElement?.classList.contains('calc-fab') ? 'fab' : document.activeElement?.matches('.read-tools > summary') ? 'reading' : '');
+    if (here === 'reading') readingOptionsStop = stops;
     if (here === 'fab') fabStop = stops;
   }
-  expect(tocStop, 'found the On this page list').toBeGreaterThan(0);
-  expect(fabStop - tocStop, 'the icon comes straight after the On this page list').toBeLessThanOrEqual(2);
+  await expect(page.locator('details.toc')).toHaveCount(0);
+  expect(readingOptionsStop, 'found Reading options').toBeGreaterThan(0);
+  expect(fabStop - readingOptionsStop, 'the icon comes straight after Reading options').toBeLessThanOrEqual(2);
 });
 
 test.describe('the open keypad leaves the work in view', () => {

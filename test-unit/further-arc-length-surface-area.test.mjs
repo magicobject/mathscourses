@@ -138,7 +138,7 @@ number('r=theta^2}', () => lengthOf(polar((t) => t * t), 0, sqrt(5)), { 19: () =
 number('Find the length of {m:r=theta} for', () => lengthOf(polar((t) => t), 0, 3.5), { 9.625: () => 3.5 ** 2 / 2 + 3.5 }, LESSON_3);
 number('r=2sec(theta)}', () => lengthOf(polar((t) => 2 / cos(t)), 0, PI / 3), { 2.634: () => 2 * log(2 + sqrt(3)) }, LESSON_3);
 // lesson 4
-const LESSON_4 = 'Check your knowledge: surface area of revolution (Cartesian)';
+const LESSON_4 = 'Check your knowledge: surface area from a Cartesian curve';
 number('y=frac(5, 12)x} for {m:0<=x<=12}', () => areaAboutX(cartesian((x) => (5 * x) / 12), 0, 12), { '65/2': () => 65 / 2, 60: () => 2 * integrate((x) => (5 * x) / 12, 0, 12) }, LESSON_4);
 number('The curve {m:y=sqrt(x)} for {m:0<=x<=6}', () => areaAboutX([(u) => u * u, (u) => u], 0, sqrt(6)), { '31/3': () => 62 / 3 / 2, 31: () => 2 * (125 / 8 - 1 / 8) }, LESSON_4);
 number('y=sqrt(25-x^2)}', () => areaAboutX([(u) => 5 * cos(u), (u) => 5 * sin(u)], Math.acos(4 / 5), Math.acos(2 / 5)), { 10: () => 20 / 2, 60: () => 2 * 5 * (4 + 2) }, LESSON_4);
@@ -470,7 +470,7 @@ test('the page has the planned shape: questions, check sets, help and mark schem
     'Check your knowledge: arc length of a Cartesian curve': 9,
     'Check your knowledge: arc length of a parametric curve': 9,
     'Check your knowledge: arc length in polar coordinates': 8,
-    'Check your knowledge: surface area of revolution (Cartesian)': 8,
+    'Check your knowledge: surface area from a Cartesian curve': 8,
     'Check your knowledge: surface area from parametric equations': 8,
     'Check your knowledge: prove it': 4,
     'Check your knowledge: flip it': 5,

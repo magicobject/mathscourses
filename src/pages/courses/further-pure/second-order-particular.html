@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Particular integrals</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="second-order-homogeneous.html">Second-order equations: the auxiliary equation</a>. You need to find the roots of the auxiliary equation, write the general solution for two different real roots, a repeated root or complex roots, and find {m:A} and {m:B} from the starting values of {m:y} and {m:frac(dy, dx)} (remember the product rule for a repeated root). The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-complementary-function-plus-particular">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -598,7 +599,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. When the trial is already in the complementary function</h2>
+    <h2>4. A trial already in the complementary function</h2>
     <p>Sometimes the obvious trial is already a solution of the equation with zero on the right. Take {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=6e^(2x)}. The roots are 1 and 2, so {m:e^(2x)} is in the CF. Put {m:y=k e^(2x)} into the left side: {m:(4-6+2)k e^(2x)=0}. The left side is zero for every {m:k}, so it can never equal {m:6e^(2x)}. The trial has to be changed.</p>
     <div class="key">
       <p><b>Key idea:</b> find the roots first, then compare the trial with the CF. If the trial, or a term of it, is already in the CF, <b>multiply the trial by {m:x}</b>. If it is still in the CF, which happens for a repeated root, multiply by {m:x} again, so the factor is {m:x^2}. For {m:f(x)=r e^(p x)}: if {m:p} is a single root, try {m:y=k x e^(p x)}, which gives {m:k(2a p+b)e^(p x)}, so {m:k=frac(r, 2a p+b)}: the numerator is {m:r} and the denominator is {m:2a p+b}. If {m:p} is a repeated root, try {m:y=k x^2 e^(p x)}, which gives {m:2a k e^(p x)}, so {m:k=frac(r, 2a)}. For a sine or cosine, when the roots are {m:plusminus w i}, try {m:y=x(P cos w x+Q sin w x)}. For a polynomial when {m:c=0}, a constant is in the CF (it is {m:e^(0x)}), so multiply the polynomial trial by {m:x}.</p>
@@ -675,7 +676,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: when the trial is already in the complementary function</h2>
+    <h2>Check your knowledge: a trial already in the complementary function</h2>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">{m:frac(d^2y, dx^2)-7 frac(dy, dx)+10y=9e^(5x)} has a particular integral {m:y=k x e^(5x)}. Find {m:k}. Type only the number.</p>
       <ol class="ladder"><li>The left side is {m:k(2*5-7)e^(5x)}.</li><li>{m:2*5-7=3}.</li></ol>
@@ -773,7 +774,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. Finding A and B from starting values</h2>
+    <h2>5. A and B from starting values</h2>
     <p>The general solution has two constants, so it takes two starting values to fix them. The usual pair are the value of {m:y} and the value of {m:frac(dy, dx)} at {m:x=0}. The order of the work matters. You must <em>add the particular integral first</em>, then use the starting values on the <em>whole</em> solution. The PI is not zero at {m:x=0} in general, and its derivative is not zero either, so both starting values involve it.</p>
     <div class="key">
       <p><b>Key idea:</b> (1) Find the CF. (2) Find the PI. (3) Write {m:y=y_c+y_p}. (4) Differentiate the <em>whole</em> of it: {m:y'=y_c'+y_p'}. (5) Put {m:x=0} into {m:y} and into {m:y'} and solve the two equations for {m:A} and {m:B}. If you find {m:A} and {m:B} from the CF alone and add the PI afterwards, the answer fails the starting values.</p>
@@ -859,7 +860,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: finding A and B from starting values</h2>
+    <h2>Check your knowledge: A and B from starting values</h2>
     <div class="q" data-answers="-1" data-mode="value">
       <p class="qtext">{m:y=A e^x+B e^(3x)+2} is the general solution of {m:frac(d^2y, dx^2)-4 frac(dy, dx)+3y=6}, with {m:y=5} and {m:frac(dy, dx)=1} when {m:x=0}. Find {m:B}. Type only the number.</p>
       <ol class="ladder"><li>Write the two equations: {m:A+B+2=5} and {m:y'(0)=A+3B}.</li><li>Subtract the first equation, {m:A+B=3}, from {m:A+3B=1}.</li></ol>

@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Invariant points and lines</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="matrix-transformations.html">Matrices as transformations</a> (the columns of a matrix, and the matrices of reflections, rotations, enlargements and stretches) and on A-level <a href="../a-level/straight-lines.html">Straight lines</a> (the gradient, and the equation {m:y=mx+c} of a line). The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-invariant-points">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -313,7 +314,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>3. Invariant lines</h2>
+    <h2>3. Testing whether a line is invariant</h2>
     <p>A line is <b>invariant</b> (a <b>line sent to itself</b>) if the image of every point on the line is also on the line. The points do not have to stay where they are: they can slide along the line. This is a weaker condition than a line of invariant points, so every line of invariant points is an invariant line, but not the other way round.</p>
     <p>An example makes the difference clear. The stretch {m:M=mat(3, 0; 0, 1)} sends {m:(x, y)} to {m:(3x, y)}. The line {m:y=2} is made of points {m:(x, 2)}, which go to {m:(3x, 2)}. That is another point of the line {m:y=2}, so the line is invariant. But the point {m:(1, 2)} moves to {m:(3, 2)}, so the line is not a line of invariant points.</p>
     <figure class="figure-lg">{fig:invariant-points-lines-stretch}<figcaption>The stretch {m:mat(3, 0; 0, 1)} sends triangle T, with corners {m:(0, 1)}, {m:(1, 1)} and {m:(1, 2)}, to its shaded image T&prime;, with corners {m:(0, 1)}, {m:(3, 1)} and {m:(3, 2)}. The y-axis is a line of invariant points. The lines {m:y=1} and {m:y=2} are invariant, but their points slide along them.</figcaption></figure>
@@ -352,7 +353,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: invariant lines</h2>
+    <h2>Check your knowledge: testing whether a line is invariant</h2>
     <div class="q" data-type="mc">
       <p class="qtext">{m:M=mat(-1, 0; 0, 1)}, the reflection in the y-axis. Which of these lines is invariant under M?</p>
       <ul class="options">
@@ -674,7 +675,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>6. The standard transformations</h2>
+    <h2>6. Invariants of reflections, rotations and stretches</h2>
     <p>You know the matrices of the reflections, rotations, enlargements and stretches from the last topic. Their invariant points and lines follow from the pictures, and every one of them can be checked with the equations from lessons 1 to 5. Here is the summary.</p>
     <ul class="tick">
       <li><b>Reflection in a line through the origin.</b> The mirror line is a line of invariant points. Every line perpendicular to the mirror is an invariant line, because each point of it goes to its mirror image on the other side of the mirror, along the same perpendicular. The mirror line is invariant too.</li>
@@ -717,7 +718,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the standard transformations</h2>
+    <h2>Check your knowledge: invariants of reflections, rotations and stretches</h2>
     <div class="q" data-type="mc">
       <p class="qtext">{m:M=mat(-1, 0; 0, -1)} is the rotation through {m:180deg} about the origin. Which statement describes its invariant points?</p>
       <ul class="options">
@@ -786,7 +787,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>7. Finding unknown entries</h2>
+    <h2>7. Unknown entries from invariant points and lines</h2>
     <p>Often a matrix has an unknown entry, and the question tells you something is invariant. Turn the statement into an equation, and solve it.</p>
     <ul class="tick">
       <li><b>A point {m:(p, q)} is invariant.</b> Write {m:M mat(p; q)=mat(p; q)}. This gives two equations, one for each row. Each row may contain an unknown.</li>
@@ -827,7 +828,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: finding unknown entries</h2>
+    <h2>Check your knowledge: unknown entries from invariant points and lines</h2>
     <div class="q" data-answers="-1, 2" data-mode="value">
       <p class="qtext">{m:M=mat(s, 1; t, 0)}. The point {m:(1, 2)} is invariant. Find {m:s} and {m:t}. Type your answers like <span class="typed">3, 5</span>, with {m:s} first.</p>
       <ol class="ladder"><li>The image of {m:(1, 2)} must be {m:(1, 2)}. Use one row for each unknown.</li><li>Top row: {m:s*1+1*2=1}. Bottom row: {m:t*1+0*2=2}.</li></ol>

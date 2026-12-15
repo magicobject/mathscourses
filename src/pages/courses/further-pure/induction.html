@@ -14,9 +14,10 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Proof by induction</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/proof-methods.html">Proof</a>, and on <a href="sums-of-series.html">Standard sums</a> and <a href="matrices-arithmetic.html">Matrices</a> in this course. You need to know what a proof is, how to add the {m:r}th term to a sum, and how to multiply two matrices. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-idea-and-the-four-parts-of-a-proof">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-four-parts-of-a-proof">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Check your own board&rsquo;s specification for the exact list, and for which year each part is taught in. The usual contexts are sums of series, divisibility and powers of a matrix. Some courses also ask you to prove a given formula for the {m:n}th term of a sequence (lesson 6). Proving inequalities, derivatives and factorial results is the next topic.</p>
     <p><b>Calculator or by hand?</b> A calculator can check a formula for a few values of {m:n}, or work out {m:M^2} and {m:M^3} in its matrix mode. A check is not a proof, and an induction proof has to be written out. So every question here is meant to be done by hand. The exam questions say &ldquo;prove by induction&rdquo;, and you must write the four parts.</p></div>
   </div>
@@ -79,7 +80,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>1. The idea and the four parts of a proof</h2>
+    <h2>1. The four parts of a proof</h2>
     <p>A statement such as {m:sum(r=1, n)r=frac(n(n+1), 2)} says something about every positive whole number {m:n}. Call it {m:P(n)}. You cannot test it for every {m:n}, because there are infinitely many. Induction proves them all in a chain, like a row of dominoes. The first falls, and each one that falls knocks over the next.</p>
     <p>Every induction proof has four parts, and you must write all four.</p>
     <ol class="steps">
@@ -113,7 +114,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the idea and the four parts</h2>
+    <h2>Check your knowledge: the four parts of a proof</h2>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">{m:sum(r=1, n)(2r-1)=n^2}. Work out the left side when {m:n=3}. Type only the number.</p>
       <ol class="ladder"><li>The left side is the sum of the first 3 terms of {m:2r-1}.</li><li>The terms are {m:1, 3, 5}.</li></ol>
@@ -190,7 +191,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>2. Proving a formula for a sum</h2>
+    <h2>2. Formulas for sums of polynomial terms</h2>
     <p>The most common induction question gives a formula for {m:sum(r=1, n)u_r} and asks you to prove it. The basis puts {m:n=1} into both sides. The step always has the same shape:</p>
     <ol class="steps">
       <li>Write the sum to {m:k+1} as the sum to {m:k} plus the {m:(k+1)}th term: {m:sum(r=1, k+1)u_r=sum(r=1, k)u_r+u_(k+1)}.</li>
@@ -221,7 +222,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: proving a formula for a sum</h2>
+    <h2>Check your knowledge: formulas for sums of polynomial terms</h2>
     <div class="q" data-answers="91" data-mode="value">
       <p class="qtext">In a proof of {m:sum(r=1, n)r^2=frac(n(n+1)(2n+1), 6)}, take {m:k=5}. The assumption gives the sum of the first 5 squares as 55. Work out the sum of the first 6 squares by adding the next term. Type only the number.</p>
       <ol class="ladder"><li>The next term is the 6th term, {m:6^2}.</li><li>{m:55+36}.</li></ol>
@@ -404,7 +405,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>4. Proving divisibility</h2>
+    <h2>4. Divisibility results</h2>
     <p>A divisibility statement says that an expression in {m:n} is a multiple of a number for every positive whole number {m:n}: for example, {m:7^n-1} is a multiple of 6. In this lesson, call the expression {m:f(n)}.</p>
     <p>The basis puts {m:n=1} into {m:f(n)} and checks that the value is a multiple. The assumption is that {m:f(k)} is a multiple of the number. The step looks at {m:f(k+1)}, and writes it using {m:f(k)}. There are two ways.</p>
     <ul class="tick">
@@ -435,7 +436,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: divisibility</h2>
+    <h2>Check your knowledge: divisibility results</h2>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">{m:f(n)=7^n-1} is divisible by 6. Work out {m:frac(f(2), 6)}. Type only the number.</p>
       <ol class="ladder"><li>{m:f(2)=7^2-1}.</li><li>{m:7^2=49}.</li></ol>
@@ -511,7 +512,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>5. Proving a formula for a power of a matrix</h2>
+    <h2>5. Formulas for powers of a matrix</h2>
     <p>A power of a square matrix is repeated multiplication: {m:M^3=M*M*M}. A question gives a formula for {m:M^n} with {m:n} in the entries, and asks you to prove it. Call the statement {m:P(n)}.</p>
     <p>The basis is {m:n=1}: the formula must give {m:M} itself. Do not use {m:n=2} for the basis. Working out {m:M^2} is a useful check, but the starting case is {m:n=1}. The assumption is that {m:M^k} equals the formula for {m:n=k}. The step is {m:M^(k+1)=M^k*M}, which is the assumed matrix times {m:M}. Multiply the two matrices, and compare each entry with the formula for {m:n=k+1}.</p>
     <p>You can also write {m:M^(k+1)=M*M^k}. Either order gives the same matrix, because both are {m:k+1} copies of {m:M} multiplied together. Choose one order and keep to it. Write the whole product out, and state that its entries match the formula with {m:n=k+1}.</p>
@@ -549,7 +550,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: proving a formula for a power of a matrix</h2>
+    <h2>Check your knowledge: formulas for powers of a matrix</h2>
     <div class="q" data-answers="4, 3 | -3, -2" data-mode="matrix" data-rows="2" data-cols="2">
       <p class="qtext">{m:M=mat(2, 1; -1, 0)} and {m:M^n=mat(1+n, n; -n, 1-n)}. Use the formula to write {m:M^3}.</p>
       <ol class="ladder"><li>Put {m:n=3} into each entry.</li><li>The top left entry is {m:1+3}.</li></ol>
@@ -626,7 +627,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>6. Proving a formula for the nth term of a sequence</h2>
+    <h2>6. Formulas for the nth term</h2>
     <p>A sequence can be defined by a rule that builds each term from the one before, such as {m:u_(n+1)=2u_n+1} with {m:u_1=1}. A question may give a formula for {m:u_n} and ask you to prove it. The same idea ends the proofs in Recurrence relations.</p>
     <p>The basis checks {m:u_1} against the formula. The assumption is that {m:u_k} equals the formula. The step starts from the <em>rule</em>, not from the formula: write {m:u_(k+1)} using the rule, replace {m:u_k} by the assumed formula, and simplify to the formula with {m:n=k+1}. Do not begin by writing the formula for {m:u_(k+1)}, because that is the result you have to reach.</p>
     <div class="key">
@@ -652,7 +653,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the nth term of a sequence</h2>
+    <h2>Check your knowledge: formulas for the nth term</h2>
     <div class="q" data-answers="63" data-mode="value">
       <p class="qtext">{m:u_(n+1)=2u_n+1} and {m:u_1=1}. Work out {m:u_6}. Type only the number.</p>
       <ol class="ladder"><li>Work out the terms one at a time: {m:u_2=2*1+1}.</li><li>The terms are 1, 3, 7, 15, 31 and then {m:u_6}.</li></ol>
@@ -720,7 +721,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>7. Writing a proof, and spotting a bad one</h2>
+    <h2>7. Writing proofs and spotting bad ones</h2>
     <p>Examiners give marks for each of the four parts, and a proof that skips one loses marks, even when the algebra is right. Three failures are common.</p>
     <ul class="tick">
       <li><b>No basis, or a basis that fails.</b> A step that works does not help if the first case is false. The chain needs its first domino.</li>
@@ -751,7 +752,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: writing a proof, and spotting a bad one</h2>
+    <h2>Check your knowledge: writing proofs and spotting bad ones</h2>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the best conclusion to an induction proof?</p>
       <ul class="options">

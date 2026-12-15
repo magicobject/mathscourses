@@ -606,7 +606,7 @@ test('the first Key box links the topics the page builds on, and each exists', (
 
 test('a How to type box comes before the first typed question of the first check set, and every "Type it like" example is kept on one line', () => {
   const boxAt = SOURCE.indexOf('id="how-to-type"');
-  const firstCheckSet = SOURCE.indexOf('<h2>Check your knowledge: the sum and product');
+  const firstCheckSet = SOURCE.indexOf('<h2>Check your knowledge: sum and product of quadratic roots');
   assert.ok(boxAt > firstCheckSet && boxAt < SOURCE.indexOf('<div class="q"', firstCheckSet), 'the box comes first in the first check set');
   for (const found of SOURCE.matchAll(/<span class="typed">([^<]*)<\/span>/g)) assert.doesNotMatch(found[1], /\n/);
   const box = /id="how-to-type">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
