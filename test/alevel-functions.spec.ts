@@ -1048,8 +1048,8 @@ test('the page has six numbered lessons in order, each with a Key idea, worked e
     expect(sec, `${name}: a faded example`).toContain('class="worked faded"');
     expect((sec.match(/class="worked"/g) ?? []).length, `${name}: worked examples`).toBeGreaterThanOrEqual(3);
   }
-  // every lesson has a Check-your-knowledge set after it, and there is one for flip-it and one for the mixed review
-  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(8);
+  // every lesson has a Check-your-knowledge set after it, and there is one for flip-it, one for the mixed review and one of more practice on earlier sections
+  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(9);
 });
 
 test('the skip link goes to the first lesson heading (heading ids are cut at 40 characters)', () => {
@@ -1088,7 +1088,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   for (const area of [/x\^2-6x\+14/, /e\^x/, /sin\(x\)/, /fg\(x\)=gf\(x\)/, /\(x-1\)\(x-5\)/]) expect(text).toMatch(area);
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(9); // the warm-up and eight check sets
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(10); // the warm-up and nine check sets
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary, and the new terms are Year 2', async () => {
