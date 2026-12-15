@@ -50,6 +50,7 @@ Every topic or mission page opens its lessons with a roadmap: the page's numbere
 - **Renaming a heading changes its link.** Its id comes from its text, so update every link to the old id (lesson plans in `src/book/lessons.mjs`, Skip links, specs); the build fails on a lesson-plan link to a missing id.
 - **Enforced:** KS2 years listed in `ROADMAP_YEARS` (`scripts/build-ks2.mjs`) fail the build without `{roadmap}`; `test/roadmap.spec.ts` checks the pilot pages. Extend both as each course is done.
 - **KS3:** the box is headed "The plan for this unit", and the years listed in `ROADMAP_YEARS` in `scripts/build-ks3.mjs` fail the build without `{roadmap}`. The "Check: ..." sets stay off the "Also on this page" line, like "Check your knowledge"; a renamed section's "Check: ..." heading changes to match, and so does its line in the "Your four areas" box.
+- **GCSE:** every topic page has the plan ("The plan for this page"), and the build (`scripts/build.mjs`) fails on a topic page with no `{roadmap}`; `test/roadmap.spec.ts` checks every topic page at 320px. A renamed section's "Check your knowledge: ..." heading changes to match, and its lesson-plan ids in `src/book/lessons.mjs` change with it. Sub-sections numbered like "3b." are not in the plan, which lists only whole numbers.
 
 ## 3. Notation decisions (binding across courses)
 

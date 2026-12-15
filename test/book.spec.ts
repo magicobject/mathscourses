@@ -531,10 +531,11 @@ test.describe('display on a phone', () => {
     for (const h of heights) expect(h).toBeGreaterThanOrEqual(43);
   });
 
-  test('a topic page has an On this page list whose links go to real headings, and a back-to-top button', async ({ page }) => {
+  // The roadmap replaced the On this page list on GCSE topic pages: its plan and Also on this page links go to real headings.
+  test('a topic page has a plan whose links go to real headings, no On this page list, and a back-to-top button', async ({ page }) => {
     await page.goto('/courses/gcse/shapes-angles.html');
-    await page.locator('.toc summary').click();
-    const hrefs = await page.locator('.toc a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    await expect(page.locator('details.toc')).toHaveCount(0);
+    const hrefs = await page.locator('.roadmap a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     expect(hrefs.length).toBeGreaterThanOrEqual(8);
     for (const href of hrefs) expect(await page.locator(href!).count(), href!).toBe(1);
     await expect(page.locator('.to-top')).toBeHidden();

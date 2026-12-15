@@ -192,7 +192,7 @@ test('the teaching sequence never shows a doubled number or a doubled "Key idea"
     assert.doesNotMatch(html, /Key idea:<\/b>\s*Key idea/i, plan.slug);
   }
   const pythagoras = realPlans.find((p) => p.slug === 'pythagoras-1');
-  assert.equal(pythagoras.main.sections[0].title, 'The theorem');
+  assert.equal(pythagoras.main.sections[0].title, 'The hypotenuse from the shorter sides');
   assert.doesNotMatch(pythagoras.main.sections[0].keyIdea, /^key idea/i);
 });
 

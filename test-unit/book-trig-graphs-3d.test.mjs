@@ -106,7 +106,7 @@ test('the forward reference in sine-cosine-rules points at the new 3D section, w
   assert.ok(!rulesHtml.includes('Solids and 3D problems come later'));
   assert.ok(rulesHtml.includes('trigonometry.html#s-trigonometry-in-3d-higher'));
   assert.ok(html.includes('<h2>Trigonometry in 3D'));
-  assert.ok(html.includes('pythagoras.html#s-4-pythagoras-in-three-dimensions-higher'));
+  assert.ok(html.includes('pythagoras.html#s-4-the-longest-line-inside-a-cuboid-highe'));
 });
 
 test('the glossary has period, asymptote and the angle between a line and a plane, all Higher', () => {

@@ -2,7 +2,7 @@
 // "On this page" box. Each pilot page is checked against its own numbered headings, light and dark, and at 320px.
 import { test, expect } from './support/fixtures';
 import AxeBuilder from '@axe-core/playwright';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const PILOTS = ['/courses/a-level-statistics/sampling.html', '/courses/gcse/fractions.html', '/courses/a-level/trig-compound.html'];
@@ -234,5 +234,34 @@ for (const width of [320, 1280]) {
       expect(results.violations, scheme).toEqual([]);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
+// GCSE rollout (owner, 14 Dec 2026): every GCSE topic page opens with "The plan for this page" (the build refuses a topic
+// page without {roadmap}, scripts/build.mjs). The same checks as KS2 and KS3, one page load per topic at 320px, and the
+// whole page must not scroll sideways.
+const GCSE_PAGES = join(__dirname, '..', 'src/pages/courses/gcse');
+const gcseTopics = readdirSync(GCSE_PAGES).filter((file) => readFileSync(join(GCSE_PAGES, file), 'utf8').includes('data-book-page="topic"')).map((file) => file.replace(/\.html$/, ''));
+test('GCSE: there are topic pages to check', () => {
+  expect(gcseTopics.length).toBeGreaterThan(40);
+});
+for (const id of gcseTopics) {
+  test(`GCSE ${id}: "The plan for this page" links every numbered section, replaces On this page, and passes axe at 320px`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(`/courses/gcse/${id}.html`);
+    await expect(page.locator('.roadmap h2')).toHaveText('The plan for this page');
+    const numbered = await page.locator('main section h2').evaluateAll((hs) =>
+      hs.filter((h) => /^\d+\.\s/.test(h.textContent!.trim())).map((h) => `#${h.id}`));
+    const links = await page.locator('.roadmap ol a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(links.length).toBeGreaterThanOrEqual(2);
+    expect(links).toEqual(numbered);
+    await expect(page.locator('details.toc')).toHaveCount(0);
+    const also = await page.locator('.roadmap-also a').evaluateAll((as) => as.map((a) => a.textContent));
+    expect(also.some((t) => /^(Check your knowledge|Warm-up)/.test(t!))).toBe(false);
+    const results = await new AxeBuilder({ page }).include('.roadmap').analyze();
+    expect(results.violations).toEqual([]);
+    const overflow = await page.locator('.roadmap').evaluate((n) => n.scrollWidth - n.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
 }

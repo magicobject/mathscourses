@@ -6,7 +6,7 @@
 //
 // One entry per topic id (a live topic). Each lesson:
 //   title      a short name for the lesson
-//   sections   the ids of the topic page's own headings (h2), as the build gives them (see "On this page" on the topic page).
+//   sections   the ids of the topic page's own headings (h2), as the build gives them (the id on each heading of the built topic page).
 //              The build fails if one is not on the page.
 //   questions  the question numbers to set, as in the answer key and the ?q= link: "6-10" or "1-3,40-42". They must be
 //              on the page and inside the lesson's own sections (lesson 1 may also use the topic's warm-up).
@@ -23,7 +23,7 @@ export const LESSONS = {
   pythagoras: [
     {
       title: 'Finding the hypotenuse',
-      sections: ['s-1-the-theorem', 's-check-your-knowledge-the-hypotenuse'],
+      sections: ['s-1-the-hypotenuse-from-the-shorter-sides', 's-check-your-knowledge-the-hypotenuse-from'],
       questions: '6-10',
       can: [1, 2],
       hook: `A television is sold as a "32 inch" screen. Is that the width of the screen? Take guesses, then reveal that the size is measured corner to corner, along the diagonal. Ask: why must the width be less than 32 inches? (The diagonal is the longest side of a right-angled triangle, so the width, which is a shorter side, is less.)`,
@@ -31,7 +31,7 @@ export const LESSONS = {
     },
     {
       title: 'Finding a shorter side',
-      sections: ['s-2-finding-a-shorter-side', 's-check-your-knowledge-a-shorter-side'],
+      sections: ['s-2-a-shorter-side-from-the-hypotenuse', 's-check-your-knowledge-a-shorter-side-from'],
       questions: '15-18',
       can: [3],
       hook: `A 10 m ladder reaches a window 8 m up. How far from the wall must its foot be? Ask for a guess first, and ask whether 2 m (10 minus 8) is sensible: lengths do not subtract in a right-angled triangle. Then reveal 6 m: 10 squared minus 8 squared is 100 minus 64 = 36, and the square root of 36 is 6.`,
@@ -47,7 +47,7 @@ export const LESSONS = {
     },
     {
       title: 'Pythagoras in real problems, and mixed practice',
-      sections: ['s-3-using-it-in-the-real-world', 's-check-your-knowledge-in-context', 's-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style'],
+      sections: ['s-3-distances-diagonals-and-hidden-right-a', 's-check-your-knowledge-distances-diagonals', 's-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style'],
       questions: '25-27,32-41',
       can: [2, 3, 7],
       hook: `A rectangular gate is 1.2 m wide and 0.9 m tall. How long must the diagonal brace be? Ask students to sketch the gate and show where the right angle is. Reveal 1.5 m: 1.2 squared is 1.44, 0.9 squared is 0.81, they total 2.25, and the square root of 2.25 is 1.5.`,
@@ -55,7 +55,7 @@ export const LESSONS = {
     },
     {
       title: 'Higher: the proof, and three dimensions',
-      sections: ['s-a-proof-you-can-check-higher', 's-check-your-knowledge-the-proof-higher', 's-4-pythagoras-in-three-dimensions-higher', 's-check-your-knowledge-three-dimensions-hi'],
+      sections: ['s-a-proof-you-can-check-higher', 's-check-your-knowledge-the-proof-higher', 's-4-the-longest-line-inside-a-cuboid-highe', 's-check-your-knowledge-the-longest-line-in'],
       questions: '11-14,28-31',
       can: [4, 6],
       hook: `A box measures 2 m by 3 m by 6 m. What is the longest straight pole that fits inside it? Let students guess, then reveal 7 m: use the theorem twice, or note that 4 + 9 + 36 = 49 and the square root of 49 is 7.`,
@@ -66,7 +66,7 @@ export const LESSONS = {
   fractions: [
     {
       title: 'What a fraction is, and equivalent fractions',
-      sections: ['s-1-what-a-fraction-is', 's-check-your-knowledge-parts-and-equivalen'],
+      sections: ['s-1-equivalent-fractions-and-simplifying', 's-check-your-knowledge-equivalent-fraction'],
       questions: '5-8',
       can: [1, 2],
       hook: `Show a pizza cut into 4 equal slices with 1 slice eaten, then the same pizza cut into 8 equal slices with 2 slices eaten. Is the same amount eaten? Ask what "equal" has to mean here, and why 1 quarter and 2 eighths are the same amount.`,
@@ -117,7 +117,7 @@ export const LESSONS = {
   sequences: [
     {
       title: 'Term-to-term and position-to-term rules',
-      sections: ['s-1-term-to-term-rules', 's-check-your-knowledge-term-to-term-rules', 's-2-finding-any-term-from-its-position', 's-check-your-knowledge-finding-a-term'],
+      sections: ['s-1-term-to-term-rules', 's-check-your-knowledge-term-to-term-rules', 's-2-any-term-from-its-position', 's-check-your-knowledge-any-term-from-its-p'],
       questions: '6-15',
       can: [1, 2],
       hook: `Write 3, 10, 17, 24 on the board. Ask for the next term, then for the 100th term. Which question is easier if you have a rule that works from the position?`,
@@ -125,7 +125,7 @@ export const LESSONS = {
     },
     {
       title: 'The nth term of a linear sequence',
-      sections: ['s-3-finding-the-nth-term-of-a-linear-seque', 's-check-your-knowledge-the-nth-term'],
+      sections: ['s-3-the-nth-term-of-a-linear-sequence', 's-check-your-knowledge-the-nth-term-of-a-l'],
       questions: '16-21',
       can: [2, 5],
       hook: `A row of squares is made from matchsticks: 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10. How many sticks for 10 squares? Ask students to look at how the pattern grows (3 more sticks for each new square) and to explain how they would count it. The answer is 31.`,
@@ -141,7 +141,7 @@ export const LESSONS = {
     },
     {
       title: 'Other kinds of sequence',
-      sections: ['s-5-other-kinds-of-sequence', 's-check-your-knowledge-multiplying-and-fib', 's-6-quadratic-sequences-higher', 's-check-your-knowledge-quadratic-sequences'],
+      sections: ['s-5-multiplying-and-fibonacci-type-sequenc', 's-check-your-knowledge-multiplying-and-fib', 's-6-quadratic-sequences-higher', 's-check-your-knowledge-quadratic-sequences'],
       questions: '27-34',
       can: [4],
       hook: `Fold a piece of paper in half, then again, and again. How many layers are there after 1, 2, 3 and 4 folds? Is the pattern adding the same amount each time? (The layers are 2, 4, 8, 16: they double each time.)`,
@@ -178,7 +178,7 @@ export const LESSONS = {
     },
     {
       title: 'Rounding',
-      sections: ['s-4-rounding', 's-check-your-knowledge-rounding'],
+      sections: ['s-4-rounding-to-places-and-significant-fig', 's-check-your-knowledge-rounding-to-places-'],
       questions: '19-24',
       can: [5],
       hook: `A report says that 24,000 people came to a festival, rounded to the nearest thousand. Could 23,600 have been there? Could 24,500? Ask students to explain each answer by looking at the digit to the right of the thousands. (23,600 rounds to 24,000, so it could. 24,500 rounds up to 25,000, so it could not.)`,
@@ -197,7 +197,7 @@ export const LESSONS = {
   'four-operations': [
     {
       title: 'Adding and subtracting',
-      sections: ['s-1-adding-and-subtracting', 's-check-your-knowledge-add-and-subtract'],
+      sections: ['s-1-adding-and-subtracting-in-columns', 's-check-your-knowledge-adding-and-subtract'],
       questions: '5-10',
       can: [1],
       hook: `Without a calculator: 1,000 minus 467. Many students reach for the column method and struggle with the zeros. Ask for a different route: count up from 467 to 470 (3), then from 470 to 1,000 (530). The answer is 533.`,
@@ -205,7 +205,7 @@ export const LESSONS = {
     },
     {
       title: 'Multiplying',
-      sections: ['s-2-multiplying', 's-check-your-knowledge-multiply'],
+      sections: ['s-2-multiplying-whole-numbers-and-decimals', 's-check-your-knowledge-multiplying-whole-n'],
       questions: '11-15',
       can: [2],
       hook: `A cinema has 54 rows of 19 seats. How many seats is that? Ask for an estimate first, by rounding each number to 1 significant figure, then for ways to work it out exactly. The answer is 1,026.`,
@@ -213,7 +213,7 @@ export const LESSONS = {
     },
     {
       title: 'Dividing',
-      sections: ['s-3-dividing', 's-check-your-knowledge-divide'],
+      sections: ['s-3-dividing-with-remainders-and-decimals', 's-check-your-knowledge-dividing-with-remai'],
       questions: '16-20',
       can: [3],
       hook: `A teacher shares 251 pencils equally between 8 groups. How many does each group get, and how many are left over? Then ask what the answer would be if the pencils could be cut up (31.375 each). Which answer suits the question?`,
@@ -221,7 +221,7 @@ export const LESSONS = {
     },
     {
       title: 'Inverse operations and real problems',
-      sections: ['s-flip-it-every-operation-has-a-partner-th', 's-check-your-knowledge-flip-it', 's-4-using-it-in-real-situations', 's-check-your-knowledge-problems'],
+      sections: ['s-flip-it-every-operation-has-a-partner-th', 's-check-your-knowledge-flip-it', 's-4-choosing-the-operation-for-a-problem', 's-check-your-knowledge-choosing-the-operat'],
       questions: '21-31',
       can: [4, 5],
       hook: `I think of a number, multiply it by 3 and add 3. My answer is 90. What was my number? Ask students to undo the steps in reverse order: 90 minus 3 is 87, and 87 divided by 3 is 29. Check forwards: 29 times 3 is 87, plus 3 is 90.`,
@@ -283,7 +283,7 @@ export const LESSONS = {
   'order-of-operations': [
     {
       title: 'The order of operations',
-      sections: ['s-1-why-there-has-to-be-an-order', 's-check-your-knowledge-the-order'],
+      sections: ['s-1-bidmas-and-working-left-to-right', 's-check-your-knowledge-bidmas-and-working-'],
       questions: '5-9',
       can: [1, 2],
       hook: `Two students work out 2 plus 4 times 9. One says 54 and the other says 38. Who is right? Use a story to decide: you have 2 pounds and are then given four 9-pound notes, so you have 38 pounds in all. Ask what working left to right would have done wrong.`,
@@ -326,7 +326,7 @@ export const LESSONS = {
   'factors-multiples': [
     {
       title: 'Multiples and factors',
-      sections: ['s-1-multiples', 's-check-your-knowledge-multiples', 's-2-factors', 's-check-your-knowledge-factors'],
+      sections: ['s-1-multiples-and-how-to-spot-one', 's-check-your-knowledge-multiples-and-how-t', 's-2-factors-and-factor-pairs', 's-check-your-knowledge-factors-and-factor-'],
       questions: '5-14',
       can: [1],
       hook: `A teacher has 116 counters and wants to lay them out in a rectangle with no gaps and none left over. How many different rectangles can she make? Let students find them: 1 by 116, 2 by 58 and 4 by 29. Ask what the numbers in these pairs are called, and why no rectangle has a side of 3.`,
@@ -350,7 +350,7 @@ export const LESSONS = {
     },
     {
       title: 'Two views of one fact, and real problems',
-      sections: ['s-flip-it-factors-and-multiples-are-the-sa', 's-check-your-knowledge-flip-it', 's-5-using-it-in-real-situations', 's-check-your-knowledge-in-context'],
+      sections: ['s-flip-it-factors-and-multiples-are-the-sa', 's-check-your-knowledge-flip-it', 's-5-choosing-hcf-or-lcm-for-a-problem', 's-check-your-knowledge-choosing-hcf-or-lcm'],
       questions: '31-38',
       can: [4, 5],
       hook: `4 times 29 is 116. Ask students to write down everything this one fact tells them about factors and multiples: 4 and 29 are factors of 116, and 116 is a multiple of 4 and of 29. Then ask what it tells them about 232.`,
@@ -377,7 +377,7 @@ export const LESSONS = {
     },
     {
       title: 'Square roots, and roots that are not whole numbers',
-      sections: ['s-2-square-roots', 's-check-your-knowledge-roots', 's-3-roots-that-are-not-whole-numbers', 's-check-your-knowledge-estimating-roots'],
+      sections: ['s-2-square-roots', 's-check-your-knowledge-roots', 's-3-estimating-roots-that-are-not-whole-nu', 's-check-your-knowledge-estimating-roots-th'],
       questions: '10-18',
       can: [2, 3],
       hook: `A square garden has an area of 500 square metres. How long is each side? Is it more or less than 22 metres? Students can use 22 squared (484) to see that the side is just over 22 metres. A calculator gives 22.36 to 2 decimal places.`,
@@ -419,7 +419,7 @@ export const LESSONS = {
   percentages: [
     {
       title: 'Percent means out of 100',
-      sections: ['s-1-percent-means-out-of-100', 's-check-your-knowledge-switching-forms'],
+      sections: ['s-1-percentages-as-fractions-and-decimals', 's-check-your-knowledge-percentages-as-frac'],
       questions: '5-11',
       can: [1],
       hook: `Which is bigger, 9 out of 32 or 27 percent? Ask for ways to compare them, then convert 9 out of 32: 9 divided by 32 is 0.28125, which is 28.125 percent, so it is the bigger one.`,
@@ -526,7 +526,7 @@ export const LESSONS = {
     },
     {
       title: 'Powers of ten in units, and taking numbers apart',
-      sections: ['s-8-powers-of-ten-in-the-real-world', 's-check-your-knowledge-powers-of-ten-in-un', 's-flip-it-put-powers-together-take-them-ap', 's-check-your-knowledge-flip-it', 's-spot-the-mistake'],
+      sections: ['s-8-metric-prefixes-as-powers-of-ten', 's-check-your-knowledge-metric-prefixes-as-', 's-flip-it-put-powers-together-take-them-ap', 's-check-your-knowledge-flip-it', 's-spot-the-mistake'],
       questions: '63-80',
       can: [6],
       hook: `A number is 2 squared times 3 times 7 squared. What is it? (4 times 3 times 7 squared is 588.) Ask how you can tell, without dividing, that it divides exactly by 7 and by 4.`,
@@ -577,7 +577,7 @@ export const LESSONS = {
     },
     {
       title: 'Exact answers, and running surds backwards',
-      sections: ['s-7-exact-answers-in-diagrams', 's-check-your-knowledge-exact-answers', 's-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it'],
+      sections: ['s-7-exact-lengths-with-pythagoras', 's-check-your-knowledge-exact-lengths-with-', 's-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it'],
       questions: '43-55',
       can: [8],
       hook: `A rectangular screen is 4 cm by 10 cm. How long is its diagonal? Use Pythagoras: the root of 4 squared plus 10 squared is the root of 116. Ask for an exact answer, then simplify: 116 is 4 times 29, so the diagonal is 2 root 29 centimetres, about 10.77 cm.`,
@@ -596,7 +596,7 @@ export const LESSONS = {
   bounds: [
     {
       title: 'Bounds and error intervals',
-      sections: ['s-1-the-limits-of-a-rounded-number', 's-check-your-knowledge-lower-and-upper-bou', 's-2-error-intervals', 's-check-your-knowledge-error-intervals'],
+      sections: ['s-1-bounds-of-a-rounded-number', 's-check-your-knowledge-bounds-of-a-rounded', 's-2-error-intervals', 's-check-your-knowledge-error-intervals'],
       questions: '5-16',
       can: [1, 2],
       hook: `A village sign says "Population 4,700", rounded to the nearest hundred. Is it exactly 4,700? What are the smallest and the biggest the population could be? Students should find 4,650 and (just under) 4,750.`,
@@ -604,7 +604,7 @@ export const LESSONS = {
     },
     {
       title: 'Truncated numbers',
-      sections: ['s-3-truncated-numbers', 's-check-your-knowledge-truncation'],
+      sections: ['s-3-error-intervals-for-truncated-numbers', 's-check-your-knowledge-error-intervals-for'],
       questions: '17-21',
       can: [3],
       hook: `A calculator display cuts off digits instead of rounding, and shows 9.3 when it has truncated to 1 decimal place. Could the true value be 9.35? 9.39999? 9.29? Students decide by remembering that nothing is rounded up: 9.35 and 9.39999 are possible, and 9.29 is not.`,
@@ -647,7 +647,7 @@ export const LESSONS = {
     },
     {
       title: 'Collecting like terms and expanding brackets',
-      sections: ['s-3-collecting-like-terms', 's-check-your-knowledge-simplifying', 's-4-brackets-expanding', 's-check-your-knowledge-expanding'],
+      sections: ['s-3-collecting-like-terms', 's-check-your-knowledge-simplifying', 's-4-expanding-a-single-bracket', 's-check-your-knowledge-expanding-a-single-'],
       questions: '19-30',
       can: [3, 4],
       hook: `A pencil costs p pence and a rubber costs r pence. Ana buys 4 pencils and 1 rubber; Ben buys 2 pencils and 3 rubbers. Ask the class to write what they spend altogether, as simply as they can. (6p + 4r.) Can it be simpler still? Why can 4p and 2p be added, but 6p and 4r cannot?`,
@@ -682,7 +682,7 @@ export const LESSONS = {
   'solving-equations': [
     {
       title: 'One-step and two-step equations',
-      sections: ['s-1-an-equation-is-a-balance', 's-check-your-knowledge-one-step-equations', 's-2-two-steps', 's-check-your-knowledge-two-step-equations'],
+      sections: ['s-1-one-step-equations', 's-check-your-knowledge-one-step-equations', 's-2-two-step-equations', 's-check-your-knowledge-two-step-equations'],
       questions: '3-16',
       can: [1, 4],
       hook: `A gym charges a 26 pound joining fee, then 7 pounds for each visit. Sam has paid 89 pounds altogether, fee included. How many visits has Sam made? Let students find it any way they like, then compare methods. (9 visits: 89 minus 26 = 63, and 63 divided by 7 = 9.) Ask them to write it as an equation, 7v + 26 = 89, and to notice that they undid the steps in the opposite order.`,
@@ -717,7 +717,7 @@ export const LESSONS = {
   'rearranging-formulae': [
     {
       title: 'Using a formula, and making a letter the subject',
-      sections: ['s-1-formulae-and-putting-numbers-in', 's-check-your-knowledge-putting-numbers-in', 's-2-making-a-letter-the-subject', 's-check-your-knowledge-one-step'],
+      sections: ['s-1-formulae-and-putting-numbers-in', 's-check-your-knowledge-putting-numbers-in', 's-2-changing-the-subject-in-one-step', 's-check-your-knowledge-changing-the-subjec'],
       questions: '5-16',
       can: [1, 2],
       hook: `The perimeter of a square is P = 4s. A square paddock needs 108 m of fencing. How long is each side? (27 m.) Ask students how they found it, then ask for a formula that gives the side straight from the perimeter. (s = P divided by 4.)`,
@@ -725,7 +725,7 @@ export const LESSONS = {
     },
     {
       title: 'Two-step rearranging, and using a formula backwards',
-      sections: ['s-3-two-steps', 's-check-your-knowledge-two-steps', 's-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it'],
+      sections: ['s-3-changing-the-subject-in-two-steps', 's-check-your-knowledge-changing-the-subjec-x', 's-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it'],
       questions: '17-23,28-34',
       can: [3, 5],
       hook: `A rough rule for changing miles to kilometres is k = 8m divided by 5. How many kilometres is 80 miles? (128.) A road sign in France says 112 km. How many miles is that? Ask: if you had to convert a whole page of signs, what would you do first? (Rearrange once: m = 5k divided by 8, so 112 km is 70 miles.)`,
@@ -741,7 +741,7 @@ export const LESSONS = {
     },
     {
       title: 'Higher: squares, roots, and the letter on both sides',
-      sections: ['s-4-squares-and-roots-higher', 's-check-your-knowledge-squares-and-roots-h', 's-going-further'],
+      sections: ['s-4-changing-the-subject-when-it-is-square', 's-check-your-knowledge-changing-the-subjec-x-x', 's-going-further'],
       questions: '24-27,51-54',
       can: [4],
       hook: `A stone dropped from a cliff falls roughly d = 5t squared metres in t seconds. How long does it take to fall 245 m? (t squared = 245 divided by 5 = 49, so t = 7 seconds.) Ask students to write t as the subject: t = the square root of (d divided by 5).`,
@@ -752,7 +752,7 @@ export const LESSONS = {
   'simultaneous-equations': [
     {
       title: 'Two clues, and elimination by adding or subtracting',
-      sections: ['s-1-two-clues-two-unknowns', 's-check-your-knowledge-pairs-that-fit', 's-2-elimination-add-or-subtract', 's-check-your-knowledge-add-or-subtract'],
+      sections: ['s-1-pairs-that-fit-both-equations', 's-check-your-knowledge-pairs-that-fit-both', 's-2-elimination-add-or-subtract', 's-check-your-knowledge-add-or-subtract'],
       questions: '5-14',
       can: [1, 2],
       hook: `"I am thinking of two numbers. They add up to 91, and one is 9 more than the other." Ask for pairs that fit the first clue only, then for the pair that fits both. (50 and 41: 50 + 41 = 91 and 50 minus 41 = 9.) Ask why one clue on its own was not enough.`,
@@ -760,7 +760,7 @@ export const LESSONS = {
     },
     {
       title: 'Elimination by multiplying first, and substitution',
-      sections: ['s-3-elimination-multiply-first', 's-check-your-knowledge-multiply-first', 's-4-substitution', 's-check-your-knowledge-substitution'],
+      sections: ['s-3-elimination-multiply-first', 's-check-your-knowledge-multiply-first', 's-4-substituting-one-equation-into-the-oth', 's-check-your-knowledge-substituting-one-eq'],
       questions: '15-26',
       can: [3, 4],
       hook: `2 apples and 1 banana cost 80p. What do 4 apples and 2 bananas cost? (160p.) Ask how students knew without finding either price. Doubling everything keeps the statement true, just as doubling what is on both pans keeps a balance level. That is the move this lesson uses to make a letter match.`,
@@ -768,7 +768,7 @@ export const LESSONS = {
     },
     {
       title: 'Word problems, and the graph picture',
-      sections: ['s-5-from-words-to-equations', 's-check-your-knowledge-word-problems', 's-6-the-graph-picture', 's-check-your-knowledge-the-graph-picture', 's-going-further'],
+      sections: ['s-5-from-words-to-equations', 's-check-your-knowledge-word-problems', 's-6-where-the-two-lines-cross', 's-check-your-knowledge-where-the-two-lines', 's-going-further'],
       questions: '27-36,62-66',
       can: [5, 6],
       hook: `A farmer keeps hens and sheep. Altogether there are 59 heads and 136 legs. How many of each animal are there? Let students try, then ask which two facts they used and write them as h + s = 59 and 2h + 4s = 136. (50 hens and 9 sheep.)`,
@@ -819,7 +819,7 @@ export const LESSONS = {
     },
     {
       title: 'Solving by factorising, and when x squared equals a number',
-      sections: ['s-4-solving-by-factorising-and-why-there-a', 's-check-your-knowledge-the-zero-idea', 's-5-when-x-equals-a-number', 's-check-your-knowledge-plus-or-minus'],
+      sections: ['s-4-equations-solved-by-factorising', 's-check-your-knowledge-equations-solved-by', 's-5-when-x-equals-a-number', 's-check-your-knowledge-plus-or-minus'],
       questions: '23-37',
       can: [3, 4],
       hook: `I multiply two numbers and the answer is 0. What can you say about the numbers? (At least one of them must be 0.) What if the answer is 6? (Nothing much: there are endless pairs.) Ask why this makes 0 the number to aim for when solving a quadratic.`,
@@ -886,7 +886,7 @@ export const LESSONS = {
   'coordinates-graphs': [
     {
       title: 'Coordinates and midpoints',
-      sections: ['s-1-coordinates', 's-check-your-knowledge-coordinates', 's-2-the-midpoint-of-a-line', 's-check-your-knowledge-midpoints'],
+      sections: ['s-1-coordinates-in-all-four-quadrants', 's-check-your-knowledge-coordinates-in-all-', 's-2-the-midpoint-of-a-line', 's-check-your-knowledge-midpoints'],
       questions: '5-13',
       can: [1],
       hook: `A treasure map says the treasure is buried exactly halfway between the old oak at (minus 4, 7) and the well at (8, minus 3). Where should we dig? Ask students to plot both points and estimate before calculating. (At (2, 2): minus 4 + 8 = 4 and half of 4 is 2; 7 minus 3 = 4 and half of 4 is 2.)`,
@@ -945,7 +945,7 @@ export const LESSONS = {
     },
     {
       title: 'Whole-number solutions, and solving linear inequalities',
-      sections: ['s-3-whole-number-solutions', 's-check-your-knowledge-whole-number-soluti', 's-4-solving-linear-inequalities', 's-check-your-knowledge-solving-inequalitie'],
+      sections: ['s-3-whole-number-solutions', 's-check-your-knowledge-whole-number-soluti', 's-4-linear-inequalities-solved-like-equati', 's-check-your-knowledge-linear-inequalities'],
       questions: '15-25',
       can: [3, 4],
       hook: `Concert tickets cost 9 pounds each and Dev has 50 pounds. How many tickets can he buy? Let students work it out any way they like. (5 tickets: 5 times 9 = 45, but 6 times 9 = 54 is too much.) Ask them to write it as an inequality, 9n less than or equal to 50, and to say why the answer is a whole number even though 50 divided by 9 is about 5.56.`,
@@ -1004,7 +1004,7 @@ export const LESSONS = {
   'algebraic-fractions': [
     {
       title: 'Cancelling, and simplifying by factorising',
-      sections: ['s-1-what-is-an-algebraic-fraction', 's-check-your-knowledge-cancelling', 's-2-simplifying-by-factorising', 's-check-your-knowledge-simplifying-by-fact'],
+      sections: ['s-1-cancelling-a-common-factor', 's-check-your-knowledge-cancelling-a-common', 's-2-simplifying-by-factorising', 's-check-your-knowledge-simplifying-by-fact'],
       questions: '1-18',
       can: [1, 2],
       hook: `Dev says that (n + 9) divided by 9 simplifies to n. Ask students to test the claim with n = 3. ((3 + 9) divided by 9 = 12 over 9, which is 4 over 3, not 3.) What went wrong? Then ask what 9n divided by 9 gives (n), and what (9n + 18) divided by 9 gives (n + 2). Ask: what is different about the top of each fraction?`,
@@ -1020,7 +1020,7 @@ export const LESSONS = {
     },
     {
       title: 'Higher: bigger bottoms, and solving equations with fractions',
-      sections: ['s-bigger-bottoms-higher', 's-check-your-knowledge-bigger-bottoms-high', 's-5-solving-equations-with-fractions', 's-check-your-knowledge-solving'],
+      sections: ['s-bigger-bottoms-higher', 's-check-your-knowledge-bigger-bottoms-high', 's-5-equations-with-fractions', 's-check-your-knowledge-equations-with-frac'],
       questions: '32-40',
       can: [5, 6],
       hook: `Ask students to solve 20 over x = 4, and then 20 over (x + 1) = 4. (x = 5; then 20 = 4(x + 1), so x + 1 = 5 and x = 4.) What did they multiply both sides by each time? Why does the second one need a bracket?`,
@@ -1028,7 +1028,7 @@ export const LESSONS = {
     },
     {
       title: 'Rates, and proof with algebraic fractions',
-      sections: ['s-6-two-pipes-one-tank', 's-check-your-knowledge-combined-rates', 's-7-proof-with-algebraic-fractions-higher', 's-check-your-knowledge-proof-higher'],
+      sections: ['s-6-combined-rates-of-work', 's-check-your-knowledge-combined-rates-of-w', 's-7-proof-with-algebraic-fractions-higher', 's-check-your-knowledge-proof-higher'],
       questions: '41-47',
       can: [7, 8],
       hook: `One tap fills a bath in 9 minutes and a second tap fills it in 18 minutes. Before any calculation, ask: with both taps on, will the time be more or less than 9 minutes? (Less: the second tap only helps.) Ask students to estimate, then work out how much of the bath each tap fills in 1 minute. (1 over 9 and 1 over 18, which add to 3 over 18, or 1 over 6. So 6 minutes.)`,
@@ -1055,7 +1055,7 @@ export const LESSONS = {
   iteration: [
     {
       title: 'A rule you repeat, and terms that home in',
-      sections: ['s-1-a-rule-you-repeat', 's-check-your-knowledge-using-the-rule', 's-2-terms-that-home-in', 's-check-your-knowledge-homing-in'],
+      sections: ['s-1-terms-of-an-iterative-formula', 's-check-your-knowledge-terms-of-an-iterati', 's-2-terms-that-home-in', 's-check-your-knowledge-homing-in'],
       questions: '1-15',
       can: [1],
       hook: `Everyone types 1 into a calculator and presses equals. Then they repeat one rule: halve the answer and add 3. After a few presses, what do they notice? (1, 3.5, 4.75, 5.375, 5.6875, 5.84375: the answers creep towards 6.) Ask them to start again from 20. (13, 9.5, 7.75 ...: also towards 6.) Ask what does not seem to matter, and what number is the rule heading for.`,
@@ -1071,7 +1071,7 @@ export const LESSONS = {
     },
     {
       title: 'Starting values, accuracy, and money problems',
-      sections: ['s-5-starting-values-steps-and-accuracy', 's-check-your-knowledge-how-many-steps-and-', 's-6-iteration-in-money-and-growth', 's-check-your-knowledge-loans-and-growth'],
+      sections: ['s-5-solutions-to-a-given-accuracy', 's-check-your-knowledge-solutions-to-a-give', 's-6-iteration-in-money-and-growth', 's-check-your-knowledge-loans-and-growth'],
       questions: '28-39',
       can: [4, 5],
       hook: `Mia has 800 pounds in a savings account that pays 2 percent interest at the end of each year. She also adds 150 pounds each year. How much does she have after 1 year? After 2 years? (966 pounds, then 1.02 times 966 + 150 = 1135.32 pounds.) Ask for the rule that takes one year's balance to the next, and for the one multiplier that adds the interest. (Next = 1.02 times this year + 150.)`,
@@ -1106,7 +1106,7 @@ export const LESSONS = {
     },
     {
       title: 'Quadratic graphs, and three more graphs to know',
-      sections: ['s-3-quadratic-graphs', 's-check-your-knowledge-quadratic-graphs', 's-4-three-more-graphs-to-know', 's-check-your-knowledge-other-graphs'],
+      sections: ['s-3-roots-and-turning-point-of-a-quadratic', 's-check-your-knowledge-roots-and-turning-p', 's-4-cubic-reciprocal-and-exponential-graph', 's-check-your-knowledge-cubic-reciprocal-an'],
       questions: '17-29',
       can: [3, 4],
       hook: `Without plotting, ask students where y = x squared minus 10x crosses the x-axis. (Factorise: x(x minus 10) = 0, so at x = 0 and x = 10.) Where do they think the lowest point is? (Halfway between, at x = 5.) What is y there? (5 squared minus 50 = minus 25, so the turning point is (5, minus 25).)`,
@@ -1114,7 +1114,7 @@ export const LESSONS = {
     },
     {
       title: 'Reading solutions from a graph, and moving graphs around',
-      sections: ['s-5-reading-solutions-from-a-graph', 's-check-your-knowledge-reading-solutions', 's-6-moving-graphs-around-higher', 's-check-your-knowledge-moving-graphs'],
+      sections: ['s-5-reading-solutions-from-a-graph', 's-check-your-knowledge-reading-solutions', 's-6-translating-and-reflecting-graphs-high', 's-check-your-knowledge-translating-and-ref'],
       questions: '30-42',
       can: [5, 6],
       hook: `The lowest point of y = x squared is (0, 0). Ask where the lowest point of y = (x minus 4) squared + 1 is. Let students test values of x in a table: x = 4 gives 1, and nothing else gives less. (The lowest point is (4, 1).) Ask what the bracket did and what the plus 1 did, and which one moved the graph the way you might expect.`,
@@ -1141,7 +1141,7 @@ export const LESSONS = {
   ratio: [
     {
       title: 'Writing and simplifying ratios',
-      sections: ['s-1-what-a-ratio-is', 's-check-your-knowledge-writing-and-simplif'],
+      sections: ['s-1-simplest-form-and-equivalent-ratios', 's-check-your-knowledge-simplest-form-and-e'],
       questions: '4-9',
       can: [1],
       hook: `A fruit punch is made from 150 ml of lemonade and 450 ml of orange juice. Would a drink made from 450 ml of lemonade and 150 ml of orange juice taste the same? Take guesses, then write both as ratios: lemonade to orange juice is 150 : 450, which simplifies to 1 : 3, and the other drink is 3 : 1. The order matters.`,
@@ -1259,7 +1259,7 @@ export const LESSONS = {
     },
     {
       title: 'Telling direct and inverse proportion apart',
-      sections: ['s-4-telling-them-apart', 's-check-your-knowledge-telling-them-apart'],
+      sections: ['s-4-direct-inverse-or-neither', 's-check-your-knowledge-direct-inverse-or-n'],
       questions: '24-29',
       can: [3],
       hook: `Sort these into direct, inverse or neither. (a) The number of tickets bought and the total cost. (b) A runner's speed and the time to run 10 km. (c) The age of a car and its value. Let students argue, then test with a rule: tickets and cost double together (direct), speed and time are opposites (inverse), and the value of a car does not fall in step with its age (neither).`,
@@ -1302,7 +1302,7 @@ export const LESSONS = {
   'compound-measures': [
     {
       title: 'Speed, distance and time',
-      sections: ['s-1-speed', 's-check-your-knowledge-speed'],
+      sections: ['s-1-speed-distance-and-time', 's-check-your-knowledge-speed-distance-and-'],
       questions: '5-11',
       can: [1],
       hook: `A coach covers 130 km in 2 hours 36 minutes. What is its average speed? Many students will divide 130 by 2.36. Ask how many hours 2 hours 36 minutes really is: 2.6 hours, so the speed is 130 divided by 2.6 = 50 km/h.`,
@@ -1334,7 +1334,7 @@ export const LESSONS = {
     },
     {
       title: 'Density',
-      sections: ['s-5-density', 's-check-your-knowledge-density'],
+      sections: ['s-5-density-mass-and-volume', 's-check-your-knowledge-density-mass-and-vo'],
       questions: '29-35',
       can: [4],
       hook: `A lump of metal has a mass of 910 g and a volume of 350 cubic centimetres. How tightly packed is the metal? Ask how to compare two objects of different sizes, then divide the mass by the volume: the density is 2.6 g per cubic centimetre.`,
@@ -1350,7 +1350,7 @@ export const LESSONS = {
     },
     {
       title: 'Pressure',
-      sections: ['s-6-pressure', 's-check-your-knowledge-pressure'],
+      sections: ['s-6-pressure-force-and-area', 's-check-your-knowledge-pressure-force-and-'],
       questions: '40-45',
       can: [4],
       hook: `A person with a weight of 450 newtons stands on both flat feet, with a total area of 0.03 square metres, and then on the heel of one shoe with an area of 0.0015 square metres. Which hurts the floor more? Pressure is force divided by area: 15 000 newtons per square metre for the feet, and 300 000 for the heel.`,
@@ -1389,7 +1389,7 @@ export const LESSONS = {
     },
     {
       title: 'Timetables, and metric and imperial units',
-      sections: ['s-11-timetables', 's-check-your-knowledge-timetables', 's-12-metric-and-imperial-units', 's-check-your-knowledge-metric-and-imperial'],
+      sections: ['s-11-bus-and-train-timetables', 's-check-your-knowledge-bus-and-train-timet', 's-12-metric-and-imperial-units', 's-check-your-knowledge-metric-and-imperial'],
       questions: '104-117',
       hook: `A train runs from 09:48 to 12:10. How long is the journey? Count on in steps: 12 minutes to reach the hour, then 2 hours, then 10 more minutes, which makes 2 hours 22 minutes. Then ask: a road sign says 30 miles. Is that more or less than 30 km?`,
       notes: `A timetable is read down a column for one journey and across a row for one stop; find the column for the right bus, then the rows for the stops. Use the count-on method for the time between two times. For metric and imperial units, the conversion fact is given in the question or is one students are expected to remember: 1 inch is about 2.5 cm, and 1 kg is about 2.2 pounds. To go to the smaller unit, multiply; to go back, divide: 45 cm is about 45 divided by 2.5 = 18 inches, and 5 kg is about 5 times 2.2 = 11 pounds. A sense check is that a smaller unit needs a bigger number.`,
@@ -1406,7 +1406,7 @@ export const LESSONS = {
   'shapes-angles': [
     {
       title: 'Types of angle and angle facts',
-      sections: ['s-1-measuring-turns', 's-check-your-knowledge-types-of-angle', 's-2-angle-facts', 's-check-your-knowledge-angle-facts'],
+      sections: ['s-1-degrees-and-the-types-of-angle', 's-check-your-knowledge-degrees-and-the-typ', 's-2-angles-on-lines-and-at-points', 's-check-your-knowledge-angles-on-lines-and'],
       questions: '5-13',
       can: [1, 2],
       hook: `The minute hand of a clock turns from the 12 to the 7, which is 35 minutes past the hour. Through what angle has it turned? Let students estimate with quarter turns first, then reveal 210 degrees: each minute is 6 degrees, and 35 times 6 = 210. Ask what type of angle that is. (Reflex, because it is more than 180 degrees.)`,
@@ -1414,7 +1414,7 @@ export const LESSONS = {
     },
     {
       title: 'Angles in triangles',
-      sections: ['s-3-triangles', 's-check-your-knowledge-triangles'],
+      sections: ['s-3-angles-in-a-triangle', 's-check-your-knowledge-angles-in-a-triangl'],
       questions: '14-18',
       can: [3],
       hook: `Tear the three corners off a paper triangle and fit them together along a straight edge. What do students see? (The three corners make a straight line, so they add up to 180 degrees.)`,
@@ -1422,7 +1422,7 @@ export const LESSONS = {
     },
     {
       title: 'Polygons: interior and exterior angles',
-      sections: ['s-4-quadrilaterals-and-polygons', 's-check-your-knowledge-polygons'],
+      sections: ['s-4-angles-in-quadrilaterals-and-polygons', 's-check-your-knowledge-angles-in-quadrilat'],
       questions: '19-23',
       can: [3, 4],
       hook: `Mark out a rectangle on the floor and ask a student to walk round it, turning at each corner, and stop facing the way they started. How far did they turn in total? (A full turn, shared equally between the four corners.) Now ask: if you walked round a regular shape with 120 equal sides, how much would you turn at each corner? Let students reason it out from the total turn: 360 divided by 120 = 3 degrees.`,
@@ -1430,7 +1430,7 @@ export const LESSONS = {
     },
     {
       title: 'Parallel lines',
-      sections: ['s-5-parallel-lines', 's-check-your-knowledge-parallel-lines'],
+      sections: ['s-5-angles-on-parallel-lines', 's-check-your-knowledge-angles-on-parallel-'],
       questions: '24-30',
       can: [5],
       hook: `Stick two parallel strips of tape on the floor and a third strip across both. Ask what is the same about the corners where the third strip crosses each of the first two. Students should notice the angles match in the same position at each crossing. Mark one angle as 53 degrees and ask which other angles they can write down without measuring.`,
@@ -1513,7 +1513,7 @@ export const LESSONS = {
     },
     {
       title: 'Units and money',
-      sections: ['s-5-units-cm-and-m', 's-check-your-knowledge-units', 's-6-area-and-money', 's-check-your-knowledge-area-and-money'],
+      sections: ['s-5-converting-between-cm-and-m', 's-check-your-knowledge-converting-between-', 's-6-cost-and-materials-to-cover-an-area', 's-check-your-knowledge-cost-and-materials-'],
       questions: '33-44',
       can: [4],
       hook: `Which is bigger: a rug with an area of 0.8 square metres, or a doormat with an area of 5400 square centimetres? Take a vote. Reveal that 1 square metre is 100 cm by 100 cm = 10,000 square centimetres, so the rug is 0.8 times 10,000 = 8000 square centimetres, which is bigger.`,
@@ -1556,7 +1556,7 @@ export const LESSONS = {
   circles: [
     {
       title: 'Parts of a circle, and circumference',
-      sections: ['s-1-the-parts-of-a-circle', 's-check-your-knowledge-parts-of-a-circle', 's-2-circumference', 's-check-your-knowledge-circumference'],
+      sections: ['s-1-the-parts-of-a-circle', 's-check-your-knowledge-parts-of-a-circle', 's-2-circumference-of-a-circle', 's-check-your-knowledge-circumference-of-a-'],
       questions: '4-16',
       can: [1, 2, 3],
       hook: `A ribbon is to go once round a dinner plate with a diameter of 30 cm. Ask for estimates, then ask what the answer must be bigger than (3 diameters, which is 90 cm). Reveal 94.2 cm to 1 decimal place: pi times 30. Ask why the ribbon is only a little longer than 3 diameters.`,
@@ -1596,7 +1596,7 @@ export const LESSONS = {
     },
     {
       title: 'Answers in terms of pi, and cylinders',
-      sections: ['s-6-answers-in-terms-of', 's-7-cylinders', 's-check-your-knowledge-in-terms-of-and-cyl'],
+      sections: ['s-6-answers-in-terms-of', 's-7-volume-of-a-cylinder', 's-check-your-knowledge-in-terms-of-and-the'],
       questions: '45-52',
       can: [6],
       hook: `What is the volume of a tin of paint with a radius of 5.5 cm and a height of 8 cm? Let students find the area of the circular base first and then multiply by the height, as they did for prisms. In terms of pi the volume is 242 pi cubic centimetres (30.25 times 8). On a calculator it is 760.3 cubic centimetres to 1 decimal place. Ask which answer is exact.`,
@@ -1706,7 +1706,7 @@ export const LESSONS = {
     },
     {
       title: 'Finding a side',
-      sections: ['s-3-finding-a-side', 's-check-your-knowledge-finding-a-side'],
+      sections: ['s-3-a-missing-side-from-an-angle', 's-check-your-knowledge-a-missing-side-from'],
       questions: '18-23',
       can: [3],
       hook: `A kite is flying on a taut string 50 m long that makes an angle of 48 degrees with the flat ground. How high is the kite? Let students guess, then label the string as the hypotenuse and the height as the opposite side, so sin 48 = height over 50. The height is 50 times sin 48 = 37.2 m to 1 decimal place.`,
@@ -1714,7 +1714,7 @@ export const LESSONS = {
     },
     {
       title: 'Finding an angle',
-      sections: ['s-4-finding-an-angle', 's-check-your-knowledge-finding-an-angle'],
+      sections: ['s-4-a-missing-angle-from-two-sides', 's-check-your-knowledge-a-missing-angle-fro'],
       questions: '24-29',
       can: [4],
       hook: `A staircase has steps that rise 17 cm and go 29 cm along. What angle does the line of the stairs make with the horizontal? Draw one step as a right-angled triangle. The opposite side is 17 and the adjacent side is 29, so tan x = 17 over 29 = 0.5862 and x = 30.4 degrees to 1 decimal place.`,
@@ -1781,7 +1781,7 @@ export const LESSONS = {
   transformations: [
     {
       title: 'Object, image and translation',
-      sections: ['s-1-moving-shapes-object-and-image', 's-check-your-knowledge-object-and-image', 's-2-translation', 's-check-your-knowledge-translation'],
+      sections: ['s-1-moving-shapes-object-and-image', 's-check-your-knowledge-object-and-image', 's-2-translation-by-a-vector', 's-check-your-knowledge-translation-by-a-ve'],
       questions: '5-15',
       can: [1],
       hook: `A counter sits at (6, 9) on a coordinate grid. Move it 4 squares left and 7 squares down. Where does it land? Students should reach (2, 2). Then ask for the single vector that describes the move, and watch for the order and the signs: across first, with left as negative, then up or down, with down as negative, so the vector is (-4, -7).`,
@@ -1789,7 +1789,7 @@ export const LESSONS = {
     },
     {
       title: 'Reflection',
-      sections: ['s-3-reflection', 's-check-your-knowledge-reflection'],
+      sections: ['s-3-reflection-in-a-mirror-line', 's-check-your-knowledge-reflection-in-a-mir'],
       questions: '16-22',
       can: [2],
       hook: `Fold a sheet of squared paper along the line x = 6 and ask where the point (2, 4) will land when the paper is folded. Students count 4 squares to the mirror line and the same 4 squares beyond it, to reach (10, 4). Ask which number changed and which stayed the same, and why.`,
@@ -1797,7 +1797,7 @@ export const LESSONS = {
     },
     {
       title: 'Reflecting in y = x (Higher)',
-      sections: ['s-3b-reflecting-in-the-line-y-x-higher', 's-check-your-knowledge-reflecting-in-y-x'],
+      sections: ['s-3b-reflection-in-y-x-and-y-x-higher', 's-check-your-knowledge-reflection-in-y-x-a'],
       questions: '23-26',
       can: [7],
       hook: `Draw the line y = x, the diagonal through the origin where every point has equal coordinates. Ask students to reflect the point (7, 2) by counting squares, and then to look at the answer, (2, 7). What has happened to the two numbers? Ask them to predict the image of (1, 9) before checking. Then ask which points will not move at all, and why.`,
@@ -1805,7 +1805,7 @@ export const LESSONS = {
     },
     {
       title: 'Rotation',
-      sections: ['s-4-rotation', 's-check-your-knowledge-rotation'],
+      sections: ['s-4-rotation-about-a-centre', 's-check-your-knowledge-rotation-about-a-ce'],
       questions: '27-33',
       can: [3],
       hook: `The hour hand of a clock turns from the 2 to the 5. Through what angle has it turned, and in which direction? (3 hours at 30 degrees an hour is 90 degrees, clockwise.) Ask students how to describe a turn completely: the angle, the direction and the point it turns about, which is the centre of rotation.`,
@@ -1813,7 +1813,7 @@ export const LESSONS = {
     },
     {
       title: 'Enlargement',
-      sections: ['s-5-enlargement', 's-check-your-knowledge-enlargement'],
+      sections: ['s-5-enlargement-by-a-scale-factor', 's-check-your-knowledge-enlargement-by-a-sc'],
       questions: '34-40',
       can: [4],
       hook: `A photo is 8 cm wide and 6 cm tall. It is enlarged by scale factor 3.5. How wide and how tall is the copy? (28 cm by 21 cm.) Ask which measurements change and which stay the same: lengths are multiplied by the scale factor, but angles are not changed, so the shape is the same.`,
@@ -2078,7 +2078,7 @@ export const LESSONS = {
     },
     {
       title: 'Using a bearing to find where you end up',
-      sections: ['s-5-using-a-bearing-to-find-where-you-end-', 's-check-your-knowledge-using-a-bearing'],
+      sections: ['s-5-north-and-east-distances-from-a-bearin', 's-check-your-knowledge-north-and-east-dist'],
       questions: '23-27',
       can: [5],
       hook: `A walker goes 14 km on a bearing of 060 degrees. Without a calculator, is she further north or further east of her start? (East, because 60 degrees is more than half way from north to east.) Then use a calculator: she is 14 cos 60 = 7 km north and 14 sin 60 = 12.1 km east, to 1 decimal place. Check with Pythagoras that the two parts make a journey of 14 km.`,
@@ -2129,7 +2129,7 @@ export const LESSONS = {
     },
     {
       title: 'The sine rule: finding a side',
-      sections: ['s-3-the-sine-rule-finding-a-side', 's-check-your-knowledge-the-sine-rule-for-a'],
+      sections: ['s-3-a-side-from-the-sine-rule', 's-check-your-knowledge-a-side-from-the-sin'],
       questions: '16-21',
       can: [3],
       hook: `A triangle has side a = 8.2 cm opposite angle A = 41 degrees, and angle B = 58 degrees. Find side b. Students write the matching pairs a over sin A and b over sin B, put the unknown on the top, and get b = 8.2 times sin 58 divided by sin 41, which is 10.6 cm to 1 decimal place. Ask why the longer side is opposite the bigger angle.`,
@@ -2137,7 +2137,7 @@ export const LESSONS = {
     },
     {
       title: 'The sine rule: finding an angle',
-      sections: ['s-4-the-sine-rule-finding-an-angle', 's-check-your-knowledge-the-sine-rule-for-a-x'],
+      sections: ['s-4-an-angle-from-the-sine-rule', 's-check-your-knowledge-an-angle-from-the-s'],
       questions: '22-26',
       can: [3],
       hook: `The calculator says that the inverse sine of 0.8 is 53.1 degrees. Is there another angle between 0 and 180 degrees whose sine is 0.8? Students look at the graph of sine, or the symmetry about 90 degrees, and find 180 minus 53.1 = 126.9 degrees. Ask when a triangle could have the second angle.`,
@@ -2145,7 +2145,7 @@ export const LESSONS = {
     },
     {
       title: 'The cosine rule: finding a side',
-      sections: ['s-5-the-cosine-rule-finding-a-side', 's-check-your-knowledge-the-cosine-rule-for'],
+      sections: ['s-5-a-side-from-the-cosine-rule', 's-check-your-knowledge-a-side-from-the-cos'],
       questions: '27-31',
       can: [4],
       hook: `Two rods, 5 cm and 8 cm long, are hinged at one end. Open the hinge to 90 degrees: how far apart are the free ends? The gap is the square root of 25 + 64, which is 9.4 cm. Open the hinge wider, to 120 degrees: is the gap bigger or smaller? Bigger: the cosine rule gives the square root of 25 + 64 - 80 cos 120, which is the square root of 129, or 11.4 cm.`,
@@ -2153,7 +2153,7 @@ export const LESSONS = {
     },
     {
       title: 'The cosine rule: finding an angle',
-      sections: ['s-6-the-cosine-rule-finding-an-angle', 's-check-your-knowledge-the-cosine-rule-for-x'],
+      sections: ['s-6-an-angle-from-the-cosine-rule', 's-check-your-knowledge-an-angle-from-the-c'],
       questions: '32-36',
       can: [4],
       hook: `Can sides of 4 cm, 5 cm and 8 cm make a triangle? (Yes: 4 + 5 is more than 8.) Without a calculator, will the biggest angle be acute or obtuse? Then use the rule: cos A = (16 + 25 - 64) divided by 40 = -0.575, so A = 125.1 degrees, which is obtuse. Ask what the negative answer tells you.`,
@@ -2169,7 +2169,7 @@ export const LESSONS = {
     },
     {
       title: 'Mixed problems and bearings',
-      sections: ['s-8-mixed-problems-and-bearings', 's-check-your-knowledge-mixed-problems-and-'],
+      sections: ['s-8-two-step-problems-and-bearings', 's-check-your-knowledge-two-step-problems-a'],
       questions: '42-47',
       can: [6],
       hook: `A ship sails 10 km on a bearing of 040 degrees and then 10 km on a bearing of 100 degrees. How far is it from the start? Students draw north lines at the start and at the turn. The back bearing of the first leg is 220 degrees, and the second leg is on 100 degrees, so the angle at the turn is 120 degrees. The cosine rule gives 17.3 km.`,
@@ -2212,7 +2212,7 @@ export const LESSONS = {
     },
     {
       title: 'Nets',
-      sections: ['s-2-nets', 's-check-your-knowledge-nets'],
+      sections: ['s-2-nets-and-surface-area', 's-check-your-knowledge-nets-and-surface-ar'],
       questions: '10-14',
       can: [2],
       hook: `Give each pair an empty cuboid box, 7 cm by 4 cm by 3 cm, and ask them to cut it along enough edges to open it flat. How many different flat shapes are there? What do they all have in common? (Six rectangles, in three matching pairs.) Then ask for the area of the card used: 2 times (28 + 21 + 12) = 122 square centimetres.`,
@@ -2228,7 +2228,7 @@ export const LESSONS = {
     },
     {
       title: 'Cones',
-      sections: ['s-4-cones', 's-check-your-knowledge-the-volume-of-a-con', 's-check-your-knowledge-the-surface-area-of'],
+      sections: ['s-4-volume-and-surface-area-of-a-cone', 's-check-your-knowledge-the-volume-of-a-con', 's-check-your-knowledge-the-surface-area-of'],
       questions: '21-28',
       can: [4, 6],
       hook: `A party hat is a cone with a radius of 20 cm and a perpendicular height of 15 cm. How long is its sloping edge? Students draw the right-angled triangle: 400 + 225 = 625, so the slant height is 25 cm. Ask which of the two lengths, 15 cm and 25 cm, they would use for the volume, and which for the paper that covers the hat.`,
@@ -2244,7 +2244,7 @@ export const LESSONS = {
     },
     {
       title: 'Composite solids (Higher)',
-      sections: ['s-6-composite-solids-higher', 's-check-your-knowledge-composite-solids-hi'],
+      sections: ['s-6-composite-solids-built-from-simpler-on', 's-check-your-knowledge-composite-solids-bu'],
       questions: '36-41',
       can: [7],
       hook: `A toy is a cylinder with a cone on top. Hold up a model, or draw it. Which parts of the surface can be painted? The curved side of the cylinder, the curved side of the cone and the bottom circle. The circle where the cone sits on the cylinder is inside the solid and cannot be painted. Ask how that changes the surface area, and whether it changes the volume.`,
@@ -2252,7 +2252,7 @@ export const LESSONS = {
     },
     {
       title: 'Frustums (Higher)',
-      sections: ['s-7-frustums-higher', 's-check-your-knowledge-frustums-higher'],
+      sections: ['s-7-the-volume-of-a-frustum-higher', 's-check-your-knowledge-the-volume-of-a-fru'],
       questions: '42-46',
       can: [7],
       hook: `A cone is 20 cm tall with a base radius of 15 cm. A small cone is cut off the top, 8 cm from the point, with a cut parallel to the base. What fraction of the height is the small cone, and what is its radius? Students find 8 over 20, which is 2 over 5, so the radius is 2 over 5 of 15 = 6 cm. Then work out the frustum that is left: 1500 pi for the big cone minus 96 pi for the small cone is 1404 pi cubic centimetres.`,
@@ -2260,7 +2260,7 @@ export const LESSONS = {
     },
     {
       title: 'Finding a radius or height (Higher)',
-      sections: ['s-8-finding-a-radius-or-height-from-a-volu', 's-check-your-knowledge-running-it-backward'],
+      sections: ['s-8-radius-or-height-from-volume-or-area-h', 's-check-your-knowledge-radius-or-height-fr'],
       questions: '47-53',
       can: [8],
       hook: `A ball of clay is a sphere with a volume of 2304 pi cubic centimetres. Find its radius. Students write the formula, 4 over 3 times pi times r cubed = 2304 pi, and undo it in order: divide by pi, multiply by 3 and divide by 4 to get r cubed = 1728, then take the cube root, giving r = 12 cm. Check by going forwards.`,
@@ -2327,7 +2327,7 @@ export const LESSONS = {
     },
     {
       title: 'Tangents',
-      sections: ['s-6-tangents-higher', 's-check-your-knowledge-tangents'],
+      sections: ['s-6-the-tangent-the-radius-and-equal-tange', 's-check-your-knowledge-the-tangent-the-rad'],
       questions: '32-38',
       can: [4],
       hook: `A circle has a radius of 12 cm. A point T is 37 cm from the centre O, and a tangent is drawn from T to touch the circle at A. How long is the tangent TA? Ask students to draw the picture and decide where the right angle is. It is at A, between the tangent and the radius, so Pythagoras gives TA squared = 1369 - 144 = 1225, and TA = 35 cm.`,
@@ -2449,7 +2449,7 @@ export const LESSONS = {
     },
     {
       title: 'Without replacement',
-      sections: ['s-10-and-then-with-no-putting-back-higher', 's-check-your-knowledge-without-replacement'],
+      sections: ['s-10-picking-twice-without-replacement-hig', 's-check-your-knowledge-picking-twice-witho'],
       questions: '56-61',
       can: [6],
       hook: `A box has 9 chocolates: 4 milk and 5 dark. Two are taken at random and eaten. What is the probability that both are milk? It is 4/9 x 3/8 = 12/72 = 1/6. Twist: ask whether the second chocolate is milk with probability 4/9 as well. Students add the two paths: milk then milk is 12/72 and dark then milk is 5/9 x 4/8 = 20/72, which total 32/72 = 4/9. Ask why it is the same as the first.`,
@@ -2555,7 +2555,7 @@ export const LESSONS = {
     },
     {
       title: 'Frequency tables',
-      sections: ['s-2-frequency-tables', 's-check-your-knowledge-frequency-tables'],
+      sections: ['s-2-averages-from-a-frequency-table', 's-check-your-knowledge-averages-from-a-fre'],
       questions: '16-20',
       can: [1],
       hook: `30 pupils are asked how many pets they have. 0 pets: 9 pupils, 1 pet: 11, 2 pets: 6, 3 pets: 3, 4 pets: 1. Ask the class for the mode first (1 pet, not 11). Then ask for the mean: add a column f x x with 0, 11, 12, 9 and 4, which total 36, and 36 divided by 30 = 1.2 pets. Nobody has 1.2 pets, so the mean need not be a possible value. The median is the 15th and 16th values, which are both 1. Twist: the pupil with 4 pets moves away. The new mean is 32 divided by 29, which is about 1.1.`,
@@ -2717,7 +2717,7 @@ export const LESSONS = {
     },
     {
       title: 'Outliers',
-      sections: ['s-5-outliers', 's-check-your-knowledge-outliers'],
+      sections: ['s-5-outliers-and-the-1-5-iqr-rule', 's-check-your-knowledge-outliers-and-the-1-'],
       questions: '27-30',
       can: [4],
       hook: `The quartiles of some data are 26 and 40, so the interquartile range is 14. An outlier is a value more than 1.5 x 14 = 21 beyond a quartile. The upper limit is 40 + 21 = 61 and the lower limit is 26 - 21 = 5. Ask: is a value of 6 an outlier? No, it is inside the limit. Is 4? Yes. Twist: can data of positive numbers have a low outlier? Only if the lower quartile minus 1.5 times the IQR is above 0, so for a very spread set the answer is no.`,
@@ -2725,7 +2725,7 @@ export const LESSONS = {
     },
     {
       title: 'Comparing two distributions',
-      sections: ['s-6-comparing-two-distributions', 's-check-your-knowledge-comparing'],
+      sections: ['s-6-comparing-two-sets-of-data', 's-check-your-knowledge-comparing-two-sets-'],
       questions: '31-34',
       can: [5],
       hook: `Two cafes' queue times: cafe X has a median of 4 minutes and an interquartile range of 2 minutes. Cafe Y has a median of 3 minutes and an interquartile range of 6 minutes. A customer has a 5-minute break. Which cafe would you pick, and why? Cafe Y is quicker on average, but cafe X is more predictable. Twist: now the customer has 15 minutes. Does the answer change? The medians and the interquartile ranges do not tell us the longest wait, so ask what else you would want to know.`,
@@ -2775,7 +2775,7 @@ export const LESSONS = {
   'conditional-probability': [
     {
       title: 'Given that',
-      sections: ['s-1-given-that', 's-check-your-knowledge-given-that'],
+      sections: ['s-1-given-that-in-a-two-way-table', 's-check-your-knowledge-given-that-in-a-two'],
       questions: '5-10',
       can: [1],
       hook: `120 shoppers: 75 are women and 45 are men. 45 of the women and 18 of the men pay by card. Ask for P(card) first: 63/120 = 21/40. Then P(card | woman), "the chance of card, given woman": only the women count, so 45/75 = 3/5. For men it is 18/45 = 2/5. Twist: P(woman | card), given that someone paid by card, is 45/63 = 5/7. Same overlap, different group, a different answer. Ask students which group the probability is "out of" each time.`,
@@ -2791,7 +2791,7 @@ export const LESSONS = {
     },
     {
       title: 'Venn diagrams and the formula',
-      sections: ['s-3-venn-diagrams-and-the-formula', 's-check-your-knowledge-venn-diagrams-and-t'],
+      sections: ['s-3-given-that-in-a-venn-diagram', 's-check-your-knowledge-given-that-in-a-ven'],
       questions: '18-24',
       can: [3, 4],
       hook: `50 people were asked about drinks: 29 drink tea, 23 drink coffee, 9 drink both, so 7 drink neither (50 - (29 + 23 - 9) = 7). Ask for P(coffee | tea): of the 29 tea drinkers, 9 drink coffee, so 9/29. Then P(tea | coffee) = 9/23. Check the formula: P(tea and coffee) = 9/50 and P(tea) = 29/50, and 9/50 divided by 29/50 is 9/29. Twist: P(tea | not coffee)? The people who do not drink coffee are 20 tea only and 7 neither, so 27, and the answer is 20/27.`,
@@ -2807,7 +2807,7 @@ export const LESSONS = {
     },
     {
       title: 'A test that is nearly always right',
-      sections: ['s-5-a-test-that-is-nearly-always-right-hig', 's-check-your-knowledge-when-a-test-says-ye'],
+      sections: ['s-5-false-alarms-when-testing-for-somethin', 's-check-your-knowledge-false-alarms-when-t'],
       questions: '32-36',
       can: [6],
       hook: `A scanner finds a banned item in 95% of bags that contain one, but it also raises a false alarm on 5% of clean bags. Only 2 bags in 1000 contain the item, so take 10 000 bags: 20 contain it and 19 are flagged, and 9980 are clean and 499 of them are flagged. In all 518 are flagged. A bag is flagged: what is the chance it really contains the item? 19/518, which is under 4%. Twist: if 1 bag in 10 contained the item, then out of 1000 bags 100 would contain it and 95 would be flagged, 900 would be clean and 45 would be flagged, so P(contains | flagged) = 95/140 = 19/28, which is about 68%.`,
@@ -2849,7 +2849,7 @@ export const LESSONS = {
   'three-d-pythagoras-trig': [
     {
       title: 'Lines and planes: any face, not just the base',
-      sections: ['s-1-lines-and-planes-any-face-not-just-the', 's-check-your-knowledge-lines-and-planes'],
+      sections: ['s-1-angle-between-a-line-and-a-face', 's-check-your-knowledge-angle-between-a-lin'],
       questions: '5-9',
       can: [1],
       hook: `A box is 10 cm long (AB), 24 cm wide (BC) and 7 cm high (CG). Students find the angle between the space diagonal AG and the base, which is 15.1 degrees to 1 decimal place. Then ask for the angle between AG and the front face ABFE. The shadow is now the face diagonal AF, so the angle is 63.0 degrees. Ask why the same line makes such different angles with the two faces. (The width is the long side, and it is opposite the angle when the front face is the plane.)`,
@@ -2865,7 +2865,7 @@ export const LESSONS = {
     },
     {
       title: 'Pyramids: edges, faces and a top above a corner',
-      sections: ['s-3-pyramids-edges-faces-and-a-pyramid-wit', 's-check-your-knowledge-pyramids'],
+      sections: ['s-3-pyramid-edges-and-sloping-faces', 's-check-your-knowledge-pyramid-edges-and-s'],
       questions: '15-19',
       can: [3],
       hook: `A square-based pyramid has a base of side 30 cm and a vertical height of 25 cm above the centre. Students find the angle a sloping edge makes with the base, which is 49.7 degrees to 1 decimal place, and the angle a sloping face makes with the base, which is 59.0 degrees. Ask which is steeper and why the shadows are different lengths. (The shadow of the edge is half the diagonal, 21.2 cm. The shadow of the face is half a side, 15 cm. A shorter shadow means a steeper line.)`,
@@ -2873,7 +2873,7 @@ export const LESSONS = {
     },
     {
       title: 'Triangles inside a solid that have no right angle',
-      sections: ['s-4-when-the-triangle-inside-the-solid-has', 's-check-your-knowledge-triangles-with-no-r'],
+      sections: ['s-4-triangles-with-no-right-angle', 's-check-your-knowledge-triangles-with-no-r'],
       questions: '20-24',
       can: [4],
       hook: `Students sketch a cube of side 5 cm and predict the angle between two face diagonals that start at the same corner, for example AC and AF. Most guess 90 degrees. The three sides of triangle ACF are all the same length, so the triangle is equilateral and the angle is 60 degrees. Now change the box to 5 cm by 5 cm by 10 cm. Triangle ACF is no longer equilateral, and the angle at A is 71.6 degrees to 1 decimal place. Ask what changed.`,
@@ -2899,7 +2899,7 @@ export const LESSONS = {
     },
     {
       title: 'Finding a missing coordinate',
-      sections: ['s-2-finding-a-missing-coordinate', 's-check-your-knowledge-missing-coordinates'],
+      sections: ['s-2-a-missing-coordinate-on-the-circle', 's-check-your-knowledge-a-missing-coordinat'],
       questions: '12-17',
       can: [3],
       hook: `Students are told that the point (5, k) is on the circle x squared plus y squared = 74. They find k = 7 or k = -7 (25 + 49 = 74). Ask which other points with whole-number coordinates are on this circle. Only (7, 5) and the points made from the pair 5 and 7 by swapping and changing signs, because 74 is a sum of two squares in only one way, 25 + 49. Then ask where the circle crosses the positive x-axis. The answer is 8.6 to 1 decimal place, the square root of 74, which is not a whole number.`,
@@ -2923,7 +2923,7 @@ export const LESSONS = {
     },
     {
       title: 'Tangent problems with triangles, and working backwards',
-      sections: ['s-5-tangent-problems-with-triangles', 's-check-your-knowledge-tangent-problems', 's-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it'],
+      sections: ['s-5-lengths-and-areas-from-a-tangent', 's-check-your-knowledge-lengths-and-areas-f', 's-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it'],
       questions: '31-39',
       can: [6, 7],
       hook: `Students work with the circle x squared plus y squared = 1600 and the point P(32, 24). The tangent at P meets the x-axis at T. OT is 50 (1600 divided by 32) and the radius OP is 40, so PT squared is 2500 - 1600 = 900 and PT is 30. The area of triangle OPT is half of 40 times 30, which is 600. Then run it backwards: a tangent with gradient -4 over 3 touches the circle in the first quadrant. The radius has gradient 3 over 4, so x squared plus (3x over 4) squared = 1600, which gives x = 32, and the point is (32, 24) again. Ask why the same point comes back.`,
@@ -2950,7 +2950,7 @@ export const LESSONS = {
     },
     {
       title: 'Expanding, factorising and show that',
-      sections: ['s-3-expanding-factorising-and-show-that', 's-check-your-knowledge-expanding-factorisi'],
+      sections: ['s-3-expanding-brackets-to-prove-a-multiple', 's-check-your-knowledge-expanding-brackets-'],
       questions: '13-17',
       can: [4],
       hook: `Ask students to work out 12 squared minus 10 squared, and 31 squared minus 29 squared, without a calculator if they can. (44 and 120.) Ask what they notice about the answers: both are multiples of 4, and 44 = 4 times 11, 120 = 4 times 30. Then ask them to try 6 squared minus 4 squared. Say that you will prove why by writing the two numbers as n + 1 and n minus 1.`,
@@ -3025,7 +3025,7 @@ export const LESSONS = {
     },
     {
       title: 'The rate of change at a point: tangents',
-      sections: ['s-3-the-rate-of-change-at-a-point-tangents', 's-check-your-knowledge-tangents'],
+      sections: ['s-3-the-rate-of-change-at-one-point', 's-check-your-knowledge-the-rate-of-change-'],
       questions: '20-27',
       can: [3],
       hook: `Students meet a drone whose height is h = 10t - t squared metres. The average rate of change between 1 and 3 seconds is 6 m/s, because h is 9 and then 21. A tangent drawn at 2 seconds has the same gradient, 6 m/s. Then ask for the highest point: it is at 5 seconds and 25 metres, and the tangent there is flat, so the rate of change is 0. Finally the chord from 6 to 8 seconds gives -4 m/s: the drone is coming down, so the rate is negative.`,

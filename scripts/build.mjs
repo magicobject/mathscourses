@@ -77,6 +77,8 @@ const questionCounts = new Map(
 function renderBookContent(page, raw) {
   const topic = page.bookTopic ? graph.get(page.bookTopic) : null;
   checkClosedAttributes(raw, page.slug);
+  // The roadmap: every GCSE topic page must have one (docs/course-lessons.md).
+  if (topic && !raw.includes('{roadmap}')) throw new Error(`${page.slug}: a GCSE topic page needs {roadmap} after its breadcrumb`);
   let html = raw;
   if (topic) html = addQuestionIds(html, topic.id);
   html = html
