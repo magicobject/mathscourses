@@ -201,7 +201,6 @@ test('every listed "Type it like" fault is still there (fix the question, then d
 // A figure's title and description are read aloud before the student answers, so they never say the answer.
 // (KS3 checks this in test-unit/ks3.test.mjs and ks3-lints.test.mjs; this runs the same idea over every course.)
 const KNOWN_FIGURES_THAT_GIVE_A_TYPED_ANSWER = [
-  { file: 'gcse/bearings.html', questionStartsWith: 'The key is 128' },
   { file: 'gcse/place-value.html', questionStartsWith: 'The key is 5.2' },
   { file: 'gcse/shapes-angles.html', questionStartsWith: 'The key is 123' },
   { file: 'ks2/y4-data', questionStartsWith: 'The key is 750' },

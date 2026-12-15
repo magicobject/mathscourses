@@ -117,14 +117,14 @@ export const SPEC = {
   'compound-measures': [
     { id: 'tc1', find: 'Write 6:15 pm as a 24-hour', mode: 'exact', key: () => clockForms(6 + 12, 15), slips: [
       { because: 'pm read as am', value: () => clockForms(6, 15) }] },
-    { id: 'tc2', find: 'Write 12:20 am', mode: 'exact', key: () => clockForms(0, 20), slips: [
-      { because: '12 am read as 12 pm', value: () => clockForms(12, 20) }, { because: 'hour 24', value: () => [`24:20`, '2420'] }] },
+    { id: 'tc2', find: 'Write 12:05 am', mode: 'exact', key: () => clockForms(0, 5), slips: [
+      { because: '12 am read as 12 pm', value: () => clockForms(12, 5) }, { because: 'hour 24', value: () => [`24:05`, '2405'] }] },
     { id: 'tc3', find: 'Which of these is 20:45', choice: '8:45 pm' },
     { id: 'tc4', find: 'Which of these is the same time as 12:30 pm', choice: '12:30' },
     { id: 'tc5', find: 'Write 3:07 pm as a 24-hour', mode: 'exact', key: () => clockForms(3 + 12, 7), slips: [
       { because: 'pm read as am', value: () => clockForms(3, 7) }, { because: '1 pm hour', value: () => clockForms(13, 7) }] },
-    { id: 'tc6', find: 'Write 12:45 pm as a 24-hour', mode: 'exact', key: () => clockForms(12, 45), slips: [
-      { because: '12 pm read as 12 am', value: () => clockForms(0, 45) }, { because: '12 added at noon', value: () => ['24:45', '2445'] }] },
+    { id: 'tc6', find: 'Write 11:45 pm as a 24-hour', mode: 'exact', key: () => clockForms(11 + 12, 45), slips: [
+      { because: 'pm read as am', value: () => clockForms(11, 45) }] },
     { id: 'tc7', find: 'Write 00:40 as a 12-hour time', choice: '12:40 am' },
     // durations and decimal hours
     { id: 'td1', find: 'A film starts at 14:35 and ends at 16:10', mode: 'value', key: () => minutesBetween(14, 35, 16, 10), slips: [
@@ -135,17 +135,17 @@ export const SPEC = {
       { because: 'the break not taken off', value: () => minutesBetween(7, 15, 15, 45) / 60 },
       { because: '7 hours 45 written as 7.45', value: () => 7 + 45 / 100 },
       { because: '45 minutes taken off as 0.45 hours', value: () => roundTo(minutesBetween(7, 15, 15, 45) / 60 - 0.45, 2) }] },
-    { id: 'td4', find: 'Write 3 hours 45 minutes as a number of hours', mode: 'value', key: () => 3 + 45 / 60, slips: [
-      { because: 'minutes written straight after the point', value: () => 3 + 45 / 100 }] },
-    { id: 'td5', find: 'How many minutes are there in 2.4 hours', mode: 'value', key: () => 2.4 * 60, slips: [
-      { because: '0.4 read as 40 minutes', value: () => 2 * 60 + 40 }, { because: 'multiplied by 100', value: () => 2.4 * 100 }] },
-    { id: 'td6', find: 'cyclist rides 36 km in 1 hour 30 minutes', mode: 'value', key: () => 36 / (60 + 30) * 60, slips: [
-      { because: '1 hour 30 written as 1.3 hours', value: () => spread(36 / 1.3, [1, 2, 3]) }, { because: 'multiplied instead of divided', value: () => 36 * 1.5 }] },
+    { id: 'td4', find: 'Write 4 hours 36 minutes as a number of hours', mode: 'value', key: () => 4 + 36 / 60, slips: [
+      { because: 'minutes written straight after the point', value: () => 4 + 36 / 100 }] },
+    { id: 'td5', find: 'How many minutes are there in 1.7 hours', mode: 'value', key: () => 1.7 * 60, slips: [
+      { because: '0.7 read as 70 minutes', value: () => 1 * 60 + 70 }, { because: 'multiplied by 100', value: () => 1.7 * 100 }] },
+    { id: 'td6', find: 'cyclist rides 27 km in 1 hour 48 minutes', mode: 'value', key: () => 27 / (60 + 48) * 60, slips: [
+      { because: '1 hour 48 written as 1.48 hours', value: () => spread(27 / 1.48, [1, 2]) }, { because: 'multiplied instead of divided', value: () => 27 * 1.8 }] },
     { id: 'td7', find: 'A bus travels 70 miles in 2 hours 20 minutes', mode: 'value', key: () => 70 / ((2 * 60 + 20) / 60), slips: [
       { because: '2 hours 20 written as 2.2 hours', value: () => spread(70 / 2.2, [1, 2, 3]) }, { because: 'minutes ignored', value: () => 70 / 2 }] },
-    { id: 'td8', find: 'Which of these is the same as 0.2 hours', choice: '12 minutes' },
+    { id: 'td8', find: 'Which of these is the same as 0.9 hours', choice: '54 minutes' },
     // timetables
-    { id: 'tt1', find: 'bus that leaves the Station at 08:20 take to reach the College', mode: 'value',
+    { id: 'tt1', find: 'Bus 2 take to go from the Station to the College', mode: 'value',
       key: () => stopTime(minutesOf(8, 20), BUS_LEGS.stationToMarket, BUS_LEGS.marketToHospital, BUS_LEGS.hospitalToCollege) - minutesOf(8, 20), slips: [
         { because: 'times subtracted as decimals', value: () => 919 - 820 }] },
     { id: 'tt2', find: 'latest bus from the Station that gets her there before 09:00', mode: 'exact',
@@ -153,11 +153,12 @@ export const SPEC = {
       slips: [
         { because: 'the arrival time at the Hospital', value: () => clockForms(...[8, 56]) },
         { because: 'an earlier bus', value: () => clockForms(7, 50) }, { because: 'the next bus, which is too late', value: () => clockForms(9, 5) }] },
-    { id: 'tt3', find: 'Dev arrives at Market Square at 08:30', mode: 'value',
-      key: () => { const next = STATION_DEPARTURES.map((d) => stopTime(d, BUS_LEGS.stationToMarket)).find((t) => t >= minutesOf(8, 30)); return next - minutesOf(8, 30); },
-      slips: [{ because: 'time since the bus before', value: () => minutesOf(8, 30) - stopTime(STATION_DEPARTURES[0], BUS_LEGS.stationToMarket) }] },
-    { id: 'tt4', find: 'running 12 minutes late', mode: 'exact', key: () => clockAfter(9, 19, 12), slips: [
-      { because: '12 minutes early', value: () => clockAfter(9, 19, -12) }] },
+    { id: 'tt3', find: 'Dev arrives at the Station at 08:39', mode: 'value',
+      key: () => { const next = STATION_DEPARTURES.find((d) => d >= minutesOf(8, 39)); return next - minutesOf(8, 39); },
+      slips: [{ because: 'time since the bus before', value: () => minutesOf(8, 39) - STATION_DEPARTURES.filter((d) => d < minutesOf(8, 39)).at(-1) }] },
+    { id: 'tt4', find: 'running 12 minutes late', mode: 'exact',
+      key: () => { const due = stopTime(STATION_DEPARTURES[2], BUS_LEGS.stationToMarket, BUS_LEGS.marketToHospital, BUS_LEGS.hospitalToCollege); return clockAfter(Math.floor(due / 60), due % 60, 12); },
+      slips: [{ because: '12 minutes early', value: () => { const due = stopTime(STATION_DEPARTURES[2], BUS_LEGS.stationToMarket, BUS_LEGS.marketToHospital, BUS_LEGS.hospitalToCollege); return clockAfter(Math.floor(due / 60), due % 60, -12); } }] },
     { id: 'tt5', find: 'A tram runs every 15 minutes', mode: 'value',
       key: () => { let trams = 0; for (let t = minutesOf(6, 0); t <= minutesOf(23, 45); t += 15) trams += 1; return trams; }, slips: [
         { because: 'the gaps between trams, not the trams', value: () => (minutesOf(23, 45) - minutesOf(6, 0)) / 15 },
@@ -180,8 +181,8 @@ export const SPEC = {
     // flip it
     { id: 'tf1', find: 'film ends at 21:35 and lasts 115 minutes', mode: 'exact', key: () => clockAfter(21, 35, -115), slips: [
       { because: 'the length added on', value: () => clockAfter(21, 35, 115) }, { because: '115 minutes read as 1 hour 15 minutes', value: () => clockAfter(21, 35, -75) }] },
-    { id: 'tf2', find: 'car travels at 40 mph for 2 hours 15 minutes', mode: 'value', key: () => 40 * ((2 * 60 + 15) / 60), slips: [
-      { because: '2 hours 15 written as 2.15 hours', value: () => roundTo(40 * 2.15, 1) }, { because: 'minutes ignored', value: () => 40 * 2 }] },
+    { id: 'tf2', find: 'car travels at 60 mph for 1 hour 24 minutes', mode: 'value', key: () => 60 * ((1 * 60 + 24) / 60), slips: [
+      { because: '1 hour 24 written as 1.24 hours', value: () => roundTo(60 * 1.24, 1) }, { because: 'minutes ignored', value: () => 60 * 1 }] },
     { id: 'tf3', find: 'comes to 80 km', mode: 'value', key: () => 80 / 1.6, slips: [{ because: 'multiplied instead of divided', value: () => 80 * 1.6 }] },
     { id: 'tf4', find: 'picture is 30 cm wide', mode: 'value', key: () => 30 / 2.5, slips: [{ because: 'multiplied instead of divided', value: () => 30 * 2.5 }] },
     { id: 'tf5', find: 'meeting lasted 1.75 hours', mode: 'exact', key: () => clockAfter(15, 10, -105), slips: [
