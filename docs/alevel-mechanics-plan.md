@@ -5,7 +5,7 @@ A fifth interactive book, beside the A-level Pure, Further Pure and Statistics b
 ## 0. Decisions (the owner, 13 Dec 2026)
 
 1. **A separate book** at `/courses/a-level-mechanics/`. Book id `mech`, progress key `mc-mech-v1`, `data-audio="off"`, build `scripts/build-mech.mjs` on the shared topic-book build, data in `src/book/mech/`.
-2. **Core only**: A-level Mathematics mechanics, Year 1 and Year 2 (DfE sections P to S; see the syllabus for why it is "P to S"). No Further Mechanics.
+2. **Core only**: A-level Mathematics mechanics, Year 1 and Year 2 (DfE sections P to S; see the syllabus for why it is "P to S"). No Further Mechanics. (Reversed by the owner on 15 Dec 2026: Further Mechanics is built as its own course, [further-mechanics-plan.md](further-mechanics-plan.md); this course stays core only.)
 3. **g = 9.8 m s&#8315;&sup2;** unless a question says otherwise; a question may leave g as a letter. Answers are given to 2 or 3 significant figures as the question states.
 4. **i and j** for two-dimensional vectors, with column vectors in worked steps where clearer.
 
