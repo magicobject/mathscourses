@@ -11,6 +11,9 @@ import { liveFstatsTopicIds, loadFstatsTopicExtras, readFstatsPageSource, expand
 const extras = await loadFstatsTopicExtras();
 const topicById = new Map(TOPICS.map((t) => [t.id, t]));
 
+/** A topic that only part of a board covers says so in its own words, not with "minor" or "major" (decision, 15 Dec 2026). */
+const MEI_PARTIAL_COVER = { 'paired-pooled-t': /OCR MEI lists the paired confidence interval only \(lessons 1 and 4\)\./ };
+
 /** How a board is named in a page's board line: the patterns that must (or must not) appear. */
 const BOARD_NAMES = {
   aqa: /\bAQA\b/,
@@ -48,6 +51,10 @@ for (const id of liveFstatsTopicIds()) {
     }
     const hasMei = topic.boards.includes('mei-minor') || topic.boards.includes('mei-major');
     assert.equal(/\bMEI\b/.test(line), hasMei, 'MEI named exactly when the topic is for MEI');
+    if (MEI_PARTIAL_COVER[id]) {
+      assert.match(line, MEI_PARTIAL_COVER[id], 'MEI: says what part of the topic it lists');
+      return;
+    }
     if (topic.boards.includes('mei-minor')) assert.match(line, BOARD_NAMES['mei-minor'], 'MEI: says it is in the minor');
     if (topic.boards.includes('mei-major') && !topic.boards.includes('mei-minor')) {
       assert.match(line, BOARD_NAMES['mei-major'], 'MEI: says it is in the major');

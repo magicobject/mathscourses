@@ -59,6 +59,7 @@ test('the boards of each topic are the ones the syllabus records (stage E0, veri
   assert.equal(boardsOf['type-errors-power'], 'aqa edexcel-fs1');
   assert.equal(boardsOf['goodness-of-fit-continuous'], 'ocr');
   assert.equal(boardsOf['sign-wilcoxon'], 'ocr mei-major');
+  assert.equal(boardsOf['paired-pooled-t'], 'edexcel-fs2 mei-major', 'MEI lists the paired confidence interval only');
   const used = new Set(TOPICS.flatMap((t) => t.boards));
   assert.deepEqual([...used].sort(), Object.keys(BOARDS).sort(), 'every board is used by some topic');
   for (const topic of TOPICS) assert.equal(new Set(topic.boards).size, topic.boards.length, `${topic.id}: no board twice`);
