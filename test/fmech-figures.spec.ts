@@ -17,7 +17,7 @@ const FIGURES: Record<string, string> = JSON.parse(execFileSync(
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 test('there is a sample of every added figure', () => {
-  expect(Object.keys(FIGURES).sort()).toEqual(['circleFromAbove', 'circleFromAboveChange', 'collisionLine', 'collisionLineImpulses', 'collisionLineRelative', 'collisionLineWall', 'collisionLineWallRelative', 'conicalPendulum', 'conicalPendulumBanked', 'conicalPendulumCone', 'conicalPendulumTable', 'conicalPendulumTwoStrings', 'energyBars', 'energyBarsHidden', 'forceGraph', 'forceGraphDistance']);
+  expect(Object.keys(FIGURES).sort()).toEqual(['circleFromAbove', 'circleFromAboveCentreC', 'circleFromAboveChange', 'collisionLine', 'collisionLineImpulses', 'collisionLineRelative', 'collisionLineWall', 'collisionLineWallRelative', 'conicalPendulum', 'conicalPendulumBanked', 'conicalPendulumCone', 'conicalPendulumRing', 'conicalPendulumTable', 'conicalPendulumTwoStrings', 'energyBars', 'energyBarsHidden', 'forceGraph', 'forceGraphDistance', 'forceGraphSpeed']);
 });
 
 for (const [name, svg] of Object.entries(FIGURES)) {

@@ -172,6 +172,23 @@ test('circleFromAbove draws the circle, the radius, a dashed tangent velocity an
   assert.doesNotMatch(plain, /data-acceleration|acceleration-arrow/, 'no acceleration unless asked for');
 });
 
+test('circleFromAbove names the centre O unless a page asks for another letter, and refuses an empty one', () => {
+  const named = (svg) => />([A-Z])<\/text>/.exec(svg.slice(svg.indexOf('data-point="centre"')))[1];
+  assert.equal(named(SAMPLES.circleFromAbove()), 'O');
+  assert.equal(named(SAMPLES.circleFromAboveCentreC()), 'C');
+  assert.equal(named(circleFromAbove({ radiusLabel: 'r', speedLabel: 'v', angleSwept: 40, centreLabel: 'C', ...meta('q') })), 'C');
+  assert.throws(() => circleFromAbove({ radiusLabel: 'r', speedLabel: 'v', centreLabel: '', ...meta('x') }), /centre/);
+});
+
+test('conicalPendulum with a horizontal lower string (a ring) draws the acceleration just under the string', () => {
+  const svg = SAMPLES.conicalPendulumRing();
+  const particleY = Number(/data-point="particle"/.test(svg) && /cy="([\d.]+)" r="11" data-point="particle"/.exec(svg)[1]);
+  const acceleration = /<line class="motion-arrow acceleration-arrow" x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)"/.exec(svg);
+  assert.equal(Number(acceleration[1]), Number(acceleration[2]), 'the acceleration is horizontal');
+  assert.ok(Number(acceleration[1]) - particleY >= 20, 'it is drawn below the horizontal string, not along it');
+  assert.ok(!/data-point="centre"/.test(svg), 'the centre is B itself, already named');
+});
+
 test('circleFromAbove with angleSwept shows two positions, their velocities, and the change in velocity pointing to the centre', () => {
   const svg = SAMPLES.circleFromAboveChange();
   assert.match(svg, /data-angle-swept="40"/);
@@ -244,6 +261,7 @@ test('conicalPendulum refuses bad data', () => {
 
 const PINNED = {
   circleFromAbove: '8329737e167beb82',
+  circleFromAboveCentreC: '57cf2b2809360973',
   circleFromAboveChange: 'a42d20a6ad5bea23',
   collisionLine: '83ecd17ff3fea2e3',
   collisionLineImpulses: 'b5a959a008c92ff2',
@@ -251,14 +269,16 @@ const PINNED = {
   conicalPendulum: 'ccec6c01036d6eef',
   conicalPendulumBanked: '74b849463e7770db',
   conicalPendulumCone: 'e53195c47d5e7a8e',
+  conicalPendulumRing: 'a07407db82d17a86',
   conicalPendulumTable: 'dece93474ff75f68',
-  conicalPendulumTwoStrings: '3fb8132c795180ba',
+  conicalPendulumTwoStrings: 'a7bf96d93e4a8c6c',
   collisionLineRelative: '2fa502fa8d3f87ab',
   collisionLineWallRelative: 'd70fa6f54f695ee3',
   energyBars: '551bd577f8cff8bb',
   energyBarsHidden: '8138593d74cbc338',
   forceGraph: 'd21fe1c18a822211',
   forceGraphDistance: '9c952dc9cd8fb223',
+  forceGraphSpeed: 'de2a1bbc43966ec3',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {

@@ -341,9 +341,11 @@ const pointAt = (x, y, distance, angle) => [x + distance * Math.cos((angle * Mat
  *                    angle apart with their velocities, and beside it the two velocities from one point and the arrow
  *                    from the end of the first to the end of the second (the change in velocity, which points to the
  *                    centre). `changeLabel` names that arrow and `angleLabel` the angle (default "<angleSwept>°").
+ * centreLabel:       the letter on the centre of the circle (default "O"; a page whose side views call the centre C passes "C").
  */
-export function circleFromAbove({ radiusLabel, speedLabel, accelerationLabel = null, forces = [], angleSwept = null, changeLabel = 'v_2 - v_1', angleLabel = null, id, title, desc }) {
+export function circleFromAbove({ radiusLabel, speedLabel, accelerationLabel = null, forces = [], angleSwept = null, changeLabel = 'v_2 - v_1', angleLabel = null, centreLabel = 'O', id, title, desc }) {
   requireMeta('circleFromAbove', { id, title, desc });
+  requireLabel('circleFromAbove', 'the centre', centreLabel);
   requireLabel('circleFromAbove', 'the radius', radiusLabel);
   requireLabel('circleFromAbove', 'the speed', speedLabel);
   if (accelerationLabel !== null) requireLabel('circleFromAbove', 'the acceleration', accelerationLabel);
@@ -357,7 +359,7 @@ export function circleFromAbove({ radiusLabel, speedLabel, accelerationLabel = n
     const [cx, cy, radius] = [360, 200, 140];
     const [px, py] = [cx + radius, cy];
     parts.push(`<circle class="angle-mark" cx="${cx}" cy="${cy}" r="${radius}" stroke-dasharray="3 9" data-circle="path"/>`);
-    parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${cx - 12}" y="${cy - 12}" text-anchor="end">O</text>`);
+    parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${cx - 12}" y="${cy - 12}" text-anchor="end">${label(centreLabel)}</text>`);
     const [sx, sy] = pointAt(cx, cy, radius, 225);
     parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(sx)}" y2="${fmt(sy)}"/><text class="svg-t small" x="${fmt((cx + sx) / 2 - 14)}" y="${fmt((cy + sy) / 2 + 26)}" text-anchor="end">${label(radiusLabel)}</text></g>`);
     parts.push(`<circle class="body-particle" cx="${px}" cy="${py}" r="11" data-point="particle"/>`);
@@ -385,7 +387,7 @@ export function circleFromAbove({ radiusLabel, speedLabel, accelerationLabel = n
   const first = 90 - angleSwept / 2;
   const second = 90 + angleSwept / 2;
   parts.push(`<circle class="angle-mark" cx="${cx}" cy="${cy}" r="${radius}" stroke-dasharray="3 9" data-circle="path"/>`);
-  parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${cx + 12}" y="${cy + 24}" text-anchor="start">O</text>`);
+  parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${cx + 12}" y="${cy + 24}" text-anchor="start">${label(centreLabel)}</text>`);
   [['1', first], ['2', second]].forEach(([name, angle]) => {
     const [x, y] = pointAt(cx, cy, radius, angle);
     parts.push(`<line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(x)}" y2="${fmt(y)}"/><circle class="body-particle" cx="${fmt(x)}" cy="${fmt(y)}" r="9" data-point="position-${name}"/>`);
@@ -614,7 +616,8 @@ export function conicalPendulum({ variant = 'plain', angle, angleLabel, lowerAng
     const [x0, y0] = pointAt(particleX, particleY, start, direction);
     const arrowLength = variant === 'two-strings' && force.along !== 'weight' ? 72 : PENDULUM_FORCE;
     const [x1, y1] = pointAt(particleX, particleY, start + arrowLength, direction);
-    const sides = { string: 'right', 'lower-string': 'below' };
+    // a horizontal lower string has the acceleration arrow just under it, so its tension is labelled above
+    const sides = { string: 'right', 'lower-string': variant === 'two-strings' && lowerAngle === 90 ? 'above' : 'below' };
     const side = sides[force.along] ?? ((variant === 'banked' || variant === 'two-strings') && force.along === 'weight' ? 'right' : null);
     parts.push(arrowSvg(x0, y0, x1, y1, { kind: 'force', data: ` data-kind="force" data-force="${esc(force.label)}" data-along="${force.along}"` })
       + labelBeyond(x1, y1, direction, force.label, { cls: 'alt', side }));
@@ -622,8 +625,11 @@ export function conicalPendulum({ variant = 'plain', angle, angleLabel, lowerAng
   if (accelerationLabel !== null) {
     const start = particleX - (variant === 'banked' ? 54 : particleStart);
     const pull = variant === 'banked' ? PENDULUM_PULL : Math.min(PENDULUM_PULL, particleX - axisX - 30);
-    parts.push(arrowSvg(start, particleY, start - pull, particleY, { kind: 'acceleration', data: ' data-kind="acceleration" data-direction="centre" data-horizontal="true"' })
-      + `<text class="svg-t alt" x="${fmt(start - pull / 2)}" y="${fmt(variant === 'bead-on-cone' || variant === 'two-strings' ? particleY + 34 : particleY - 16)}" text-anchor="middle">${label(accelerationLabel)}</text>`);
+    // with a horizontal lower string the arrow would run along it, so it is drawn just below the string, its label beneath
+    const belowString = variant === 'two-strings' && lowerAngle === 90;
+    const arrowY = particleY + (belowString ? 26 : 0);
+    parts.push(arrowSvg(start, arrowY, start - pull, arrowY, { kind: 'acceleration', data: ' data-kind="acceleration" data-direction="centre" data-horizontal="true"' })
+      + `<text class="svg-t alt" x="${fmt(start - pull * (variant === 'two-strings' ? 0.8 : 0.5))}" y="${fmt(belowString ? arrowY + 26 : variant === 'bead-on-cone' ? particleY + 34 : particleY - 16)}" text-anchor="middle">${label(accelerationLabel)}</text>`);
   }
   const kinds = [...(forces.length ? ['force'] : []), ...(accelerationLabel === null ? [] : ['acceleration'])];
   if (kinds.length) parts.push(keySvg(kinds, PENDULUM_HEIGHT - 12));

@@ -25,7 +25,8 @@ export const FIGURES = {
   'horizontal-circles-from-above': () => circleFromAbove({
     id: 'horizontal-circles-from-above',
     title: 'The same circle seen from above',
-    desc: 'A circle with centre O, dashed: seen from above, the fixed point is directly over the centre of the circle. The particle moves anticlockwise at speed v. Its velocity is a dashed arrow along the tangent. The horizontal part of the tension, T sin theta, is a solid arrow from the particle towards C, and the acceleration, v squared over r, is a dotted arrow beside it, also towards O. The radius r is marked.',
+    desc: 'A circle with centre C, dashed: seen from above, the fixed point is directly over the centre of the circle. The particle moves anticlockwise at speed v. Its velocity is a dashed arrow along the tangent. The horizontal part of the tension, T sin theta, is a solid arrow from the particle towards C, and the acceleration, v squared over r, is a dotted arrow beside it, also towards C. The radius r is marked.',
+    centreLabel: 'C',
     radiusLabel: 'r',
     speedLabel: 'v',
     accelerationLabel: 'v^2/r',
@@ -63,7 +64,8 @@ export const FIGURES = {
   'horizontal-circles-level-bend': () => circleFromAbove({
     id: 'horizontal-circles-level-bend',
     title: 'A car on a level bend, seen from above',
-    desc: 'A circle with centre O, dashed, the centre of the bend. The car moves anticlockwise at speed v. Its velocity is a dashed arrow along the tangent. The friction F of the road on the tyres is a solid arrow towards O, and the acceleration, v squared over r, is a dotted arrow beside it, also towards O. The radius r is marked.',
+    desc: 'A circle with centre C, dashed, the centre of the bend. The car moves anticlockwise at speed v. Its velocity is a dashed arrow along the tangent. The friction F of the road on the tyres is a solid arrow towards C, and the acceleration, v squared over r, is a dotted arrow beside it, also towards C. The radius r is marked.',
+    centreLabel: 'C',
     radiusLabel: 'r',
     speedLabel: 'v',
     accelerationLabel: 'v^2/r',
@@ -150,9 +152,9 @@ export const FIGURES = {
     id: 'horizontal-circles-q-cone',
     variant: 'bead-on-cone',
     title: 'A particle on the smooth inside of a fixed cone',
-    desc: 'A hollow cone with its vertex V down and its axis vertical. Its wall makes an angle of 35 degrees with the axis. A particle goes round a horizontal circle on the inside of the wall, 0.4 metres above V. The centre C of the circle is on the axis, level with the particle.',
+    desc: 'A hollow cone with its vertex V down and its axis vertical. Its wall makes an angle of 35 degrees with the axis. A particle goes round a horizontal circle on the inside of the wall, 0.8 metres above V. The centre C of the circle is on the axis, level with the particle.',
     angle: 35,
     angleLabel: '35°',
-    depthLabel: '0.4 m',
+    depthLabel: '0.8 m',
   }),
 };

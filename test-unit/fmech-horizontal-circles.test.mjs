@@ -57,23 +57,23 @@ const typed = questions.filter((q) => q.keys !== null);
 /** keys: the page's keys, recomputed (a number is written exactly, `sig` writes the first one to 3 significant figures). */
 const CASES = [
   // warm-up
-  { q: 'A force of 10 newtons acts at 30 degrees', keys: [sig3(10 * Math.cos(rad(30)))], wrongs: [exactText(10 * Math.sin(rad(30)))] },
+  { q: 'A force of 10 newtons acts at 40 degrees', keys: [sig3(10 * Math.cos(rad(40)))], wrongs: [sig3(10 * Math.sin(rad(40)))] },
   { q: 'normal reaction is 25 newtons', keys: [exactText(0.4 * 25)], wrongs: [exactText(25 / 0.4)] },
   { q: 'circle of radius 4 metres at a steady 6', keys: [exactText(36 / 4)], wrongs: [exactText(6 / 4)] },
   { q: 'tan(theta)=0.75', keys: [sig3(deg(Math.atan(0.75)))], wrongs: [sig3(Math.atan(0.75))] },
   // lesson 1
-  { q: 'A light string 1 metre long', keys: [exactText(Math.sqrt(1 - 0.36))], wrongs: ['1'] },
+  { q: 'A light string 1.7 metres long', keys: [exactText(Math.sqrt(1.7 ** 2 - 0.8 ** 2))], wrongs: ['1.7'] },
   { q: 'mass 0.6 kilograms moves on a smooth', keys: [exactText((0.6 * 2 * 1.5 ** 2) / 0.8)], wrongs: [exactText(0.6 * 2 * 1.5 ** 2), sig3((0.6 * 2.5 * 1.5 ** 2) / 0.8), exactText((0.6 * 2.5 * 1.5 ** 2) / 0.8)] },
   { q: 'tension is 10 newtons and the string makes an angle of 60', keys: [sig3(2 * G - 10 * Math.cos(rad(60)))], wrongs: [sig3(2 * G), sig3(2 * G + 5)] },
   // lesson 2
   { q: 'conker of mass 0.05', keys: [sig3(pendulumTension(0.05, 25))], wrongs: [sig3(0.05 * G * Math.cos(rad(25)))] },
   { q: 'string 0.9 metres long moves as a conical pendulum', keys: [sig3(pendulumOmega(0.9, 50))], wrongs: ['3.6', sig3(Math.sqrt((G * Math.tan(rad(50))) / 0.9))] },
-  { q: 'swing ride', keys: [sig3(Math.sqrt(G * (3 + 5 * Math.sin(rad(35))) * Math.tan(rad(35))))], wrongs: [sig3(Math.sqrt(G * 5 * Math.sin(rad(35)) * Math.tan(rad(35)))), sig3(Math.sqrt(G * 5 * Math.tan(rad(35))))] },
+  { q: 'swing ride', keys: [sig3(Math.sqrt(G * (2.5 + 4 * Math.sin(rad(40))) * Math.tan(rad(40))))], wrongs: [sig3(Math.sqrt(G * 4 * Math.sin(rad(40)) * Math.tan(rad(40)))), sig3(Math.sqrt(G * 4 * Math.tan(rad(40))))] },
   { q: 'tension in its string is 4 newtons', keys: [sig3(deg(Math.acos((0.25 * G) / 4)))], wrongs: [sig3(deg(Math.asin((0.25 * G) / 4)))] },
   // lesson 3
   { q: 'turns at 3.5 radians per second', keys: [sig3(G / 3.5 ** 2)], wrongs: ['2.8', sig3(G / 3.5)] },
   { q: 'string 1.6 metres long', keys: [sig3(deg(Math.acos(G / (1.6 * 16))))], wrongs: [sig3(deg(Math.asin(G / (1.6 * 16))))] },
-  { q: 'string 0.2 metres long', keys: [sig3(Math.sqrt(G / 0.2))], wrongs: [exactText(G / 0.2), sig3(G / 0.2)] },
+  { q: 'string 0.45 metres long', keys: [sig3(Math.sqrt(G / 0.45))], wrongs: [sig3(G / 0.45), '21.78'] },
   { q: 'mass 0.15 kilograms on a light inextensible string 0.4', keys: [exactText(0.15 * 0.4 * 36)], wrongs: [exactText(0.15 * 0.4 * 6)] },
   // lesson 4
   { q: 'motorbike', keys: [sig3(Math.sqrt(0.7 * G * 25))], wrongs: [exactText(0.7 * G * 25), sig3(Math.sqrt(0.7 * 25))] },
@@ -83,8 +83,8 @@ const CASES = [
   // lesson 5
   { q: 'smooth cycle track', keys: [sig3(designSpeed(30, 25))], wrongs: [sig3(Math.sqrt(G * 25 * Math.sin(rad(30)))), sig3(Math.sqrt(G * 25 * Math.cos(rad(30))))] },
   { q: 'total mass 90 kilograms', keys: [sig3((90 * G) / Math.cos(rad(25)))], wrongs: [sig3(90 * G * Math.cos(rad(25)))] },
-  { q: 'banked at 10 degrees, with a design speed', keys: [sig3(400 / (G * Math.tan(rad(10))))], wrongs: [sig3((G * Math.tan(rad(10))) / 400)] },
-  { q: 'motorway bend', keys: [sig3(designSpeed(8, 300) * 3.6)], wrongs: [sig3(designSpeed(8, 300))] },
+  { q: 'banked at 9 degrees, with a design speed', keys: [sig3(400 / (G * Math.tan(rad(9))))], wrongs: [sig3((G * Math.tan(rad(9))) / 400)] },
+  { q: 'motorway bend', keys: [sig3(designSpeed(6, 500) * 3.6)], wrongs: [sig3(designSpeed(6, 500))] },
   // lesson 6
   { q: 'radius 60 metres is banked at 10 degrees', keys: [sig3(fastest(10, 0.4, 60))], wrongs: [sig3(Math.sqrt(0.4 * G * 60))] },
   { q: 'radius 40 metres is banked at 35 degrees', keys: [sig3(slowest(35, 0.3, 40))], wrongs: [sig3(fastest(35, 0.3, 40))] },
@@ -98,7 +98,7 @@ const CASES = [
   { q: 'Find the tension in the upper string', keys: [sig3(twoStrings(0.4, 1.3, 2.4, 5)[0])], wrongs: [sig3(twoStrings(0.4, 1.3, 2.4, 5)[1])] },
   { q: 'find the tension in the lower string', keys: [sig3(twoStrings(0.4, 1.3, 2.4, 5)[1])], wrongs: [exactText(twoStrings(0.4, 1.3, 2.4, 5).reduce((a, b) => a + b))] },
   { q: 'least angular speed at which the lower string is taut', keys: [sig3(Math.sqrt((G * (5 / 12)) / 0.5))], wrongs: [sig3((G * (5 / 12)) / 0.5)] },
-  { q: 'A light inextensible string has its ends fixed at A and B on a vertical rod, A 0.15', keys: [sig3(Math.sqrt((0.2 * 1.8 * ((0.1 * G) / 0.6)) / 0.1))], wrongs: [sig3(Math.sqrt((0.2 * 0.8 * ((0.1 * G) / 0.6)) / 0.1))] },
+  { q: 'A light inextensible string has its ends fixed at A and B on a vertical rod, A 0.45', keys: [sig3(Math.sqrt((0.6 * 1.8 * ((0.1 * G) / 0.6)) / 0.1))], wrongs: [sig3(Math.sqrt((0.6 * 0.8 * ((0.1 * G) / 0.6)) / 0.1))] },
   // flip it
   { q: 'one revolution every 1.5 seconds', keys: [sig3(G / (2 * Math.PI / 1.5) ** 2)], wrongs: [sig3(G / (2 * Math.PI / 1.5))] },
   { q: 'radius 300 metres is to have a design speed of 30', keys: [sig3(deg(Math.atan(900 / (G * 300))))], wrongs: [sig3(900 / (G * 300))] },
@@ -114,8 +114,8 @@ const CASES = [
   { q: 'greatest speed at which the car can go round the bend without skidding', keys: [sig3(Math.sqrt(0.5 * G * 50))], wrongs: [exactText(0.5 * G * 50)] },
   { q: 'Find the friction force on the car', keys: [exactText((1100 * 144) / 50)], wrongs: [exactText(0.5 * 1100 * G)] },
   { q: 'Find the normal reaction of the surface', keys: [sig3((0.2 * G) / Math.sin(rad(35)))], wrongs: [sig3((0.2 * G) / Math.cos(rad(35)))] },
-  { q: 'Find the speed of the particle', keys: [sig3(coneSpeed(35, 0.4 * Math.tan(rad(35))))], wrongs: [sig3(G * 0.4)] },
-  { q: 'go once round its circle', keys: [sig3((2 * Math.PI * 0.4 * Math.tan(rad(35))) / Math.sqrt(G * 0.4))], wrongs: [sig3((0.4 * Math.tan(rad(35))) / Math.sqrt(G * 0.4))] },
+  { q: 'Find the speed of the particle', keys: [sig3(coneSpeed(35, 0.8 * Math.tan(rad(35))))], wrongs: [sig3(G * 0.8)] },
+  { q: 'go once round its circle', keys: [sig3((2 * Math.PI * 0.8 * Math.tan(rad(35))) / Math.sqrt(G * 0.8))], wrongs: [sig3((0.8 * Math.tan(rad(35))) / Math.sqrt(G * 0.8))] },
   { q: 'Find mu', keys: [sig3(muFromFastest(24, 30, 100))], wrongs: [sig3(900 / 980)] },
 ];
 
@@ -138,7 +138,7 @@ for (const testCase of CASES) {
 }
 
 test('every answer that uses g is asked to 3 significant figures, never exactly', () => {
-  const noGravity = ['normal reaction is 25 newtons', 'circle of radius 4 metres', 'A light string 1 metre long', 'mass 0.6 kilograms moves on a smooth', 'mass 0.15 kilograms on a light inextensible string 0.4', 'mass 1200 kilograms takes a level bend', 'Find the friction force on the car'];
+  const noGravity = ['normal reaction is 25 newtons', 'circle of radius 4 metres', 'A light string 1.7 metres long', 'mass 0.6 kilograms moves on a smooth', 'mass 0.15 kilograms on a light inextensible string 0.4', 'mass 1200 kilograms takes a level bend', 'Find the friction force on the car'];
   for (const q of typed) {
     if (noGravity.some((text) => q.text.includes(text))) continue;
     assert.match(q.text, /3 significant figures/, q.text.slice(0, 60));
@@ -154,7 +154,7 @@ test('every faded blank is recomputed', () => {
     [exactText(0.6 * 0.75 * 25), sig3((0.6 * G) / 11.25), sig3(deg(Math.acos((0.6 * G) / 11.25)))],
     [exactText(0.45 * G * 70), sig3(Math.sqrt(0.45 * G * 70))],
     [sig3(Math.tan(rad(20))), sig3(G * 60 * 0.364), sig3(designSpeed(20, 60))],
-    [sig3((Math.tan(rad(25)) - 0.2) / (1 + 0.2 * Math.tan(rad(25)))), '120', sig3(slowest(25, 0.2, 50))],
+    [sig3((Math.tan(rad(25)) - 0.2) / (1 + 0.2 * Math.tan(rad(25)))), sig3(G * 48 * 0.244), sig3(slowest(25, 0.2, 48))],
     [sig3((tan18 + 0.35) / (1 - 0.35 * tan18)), sig3(G * 90 * 0.762), sig3(fastest(18, 0.35, 90))],
     [sig3(0.45 * Math.tan(rad(60))), exactText(G * 0.45), sig3(Math.sqrt(G * 0.45))],
     [sig3((0.25 * G * 13) / 5), sig3(((0.25 * G * 13) / 5) * (12 / 13)), sig3(0.25 * 1.2 * 25 - 0.25 * G * (12 / 5))],
@@ -164,13 +164,15 @@ test('every faded blank is recomputed', () => {
 
 test('each faded example gives the same 3 significant figures whether it uses the rounded or the unrounded earlier blank', () => {
   assert.equal(sig3(Math.sqrt(G * 60 * 0.364)), sig3(designSpeed(20, 60)));
-  assert.equal(sig3(Math.sqrt(490 * 0.244)), sig3(slowest(25, 0.2, 50)));
+  assert.equal(sig3(G * 48 * 0.244), sig3(G * 48 * (Math.tan(rad(25)) - 0.2) / (1 + 0.2 * Math.tan(rad(25)))), 'the squared speed: rounded and unrounded fraction');
+  assert.equal(sig3(Math.sqrt(G * 48 * 0.244)), sig3(slowest(25, 0.2, 48)));
+  assert.equal(sig3(Math.sqrt(115)), sig3(slowest(25, 0.2, 48)), 'from the rounded squared speed');
   assert.equal(sig3(Math.sqrt(882 * 0.762)), sig3(fastest(18, 0.35, 90)));
   assert.equal(sig3(deg(Math.atan(0.367))), sig3(deg(Math.atan(324 / 882))));
   assert.equal(sig3(deg(Math.acos(0.523))), sig3(deg(Math.acos(5.88 / 11.25))));
   // exam question 3(c) from the rounded speed of part (b)
-  const radius = 0.4 * Math.tan(rad(35));
-  assert.equal(sig3((2 * Math.PI * radius) / 1.98), sig3((2 * Math.PI * radius) / Math.sqrt(G * 0.4)));
+  const radius = 0.8 * Math.tan(rad(35));
+  assert.equal(sig3((2 * Math.PI * radius) / 2.8), sig3((2 * Math.PI * radius) / Math.sqrt(G * 0.8)));
 });
 
 test('the numbers in the worked examples are the recomputed ones', () => {
@@ -180,7 +182,7 @@ test('the numbers in the worked examples are the recomputed ones', () => {
     [deg(Math.acos(G / 18)), 2], [Math.sqrt(G / 0.5), 3],
     [Math.sqrt(0.6 * G * 35), 3], [196 / (G * 45), 4], [designSpeed(12, 150), 2], [(800 * G) / Math.cos(rad(12)), 1], [designSpeed(15, 100), 1],
     [fastest(15, 0.3, 80), 3], [coneSpeed(30, 0.25), 4], [0.5 * (0.98 / 1.8), 4], [twoStrings(0.5, 0.5, 0.6, 6)[0], 4], [twoStrings(0.5, 0.5, 0.6, 6)[1], 3],
-    [Math.sqrt((0.4 * 1.8 * ((0.2 * G) / 0.6)) / 0.2), 2], [G / (2 * Math.PI / 0.9) ** 2, 4], [deg(Math.atan(625 / 1960)), 2], [Math.sqrt(G * 0.3), 2],
+    [Math.sqrt((0.4 * 1.8 * ((0.2 * G) / 0.6)) / 0.2), 2], [Math.cos(rad(15)) - 0.3 * Math.sin(rad(15)), 5], [(Math.tan(rad(25)) - 0.2) / (1 + 0.2 * Math.tan(rad(25))) * G * 48, 2], [slowest(25, 0.2, 48), 3], [2.5 + 4 * Math.sin(rad(40)), 4], [G * (2.5 + 4 * Math.sin(rad(40))) * Math.tan(rad(40)), 2], [400 / (G * Math.tan(rad(9))), 2], [designSpeed(6, 500) * 3.6, 2], [0.8 * Math.tan(rad(35)), 5], [Math.sqrt(G * 0.8), 2], [G / (2 * Math.PI / 0.9) ** 2, 4], [deg(Math.atan(625 / 1960)), 2], [Math.sqrt(G * 0.3), 2],
   ];
   for (const [value, places] of printed) assert.ok(page.includes(value.toFixed(places)), `${value.toFixed(places)} is printed on the page`);
 });
@@ -249,8 +251,37 @@ test('the figures: every one on the page; side views mark the centre and draw on
   assert.match(FIGURES['horizontal-circles-banked-fast'](), /data-along="down-slope"/);
   assert.match(FIGURES['horizontal-circles-banked-slow'](), /data-along="up-slope"/);
   const exam = FIGURES['horizontal-circles-q-cone']();
-  for (const text of ['35°', '0.4 m']) assert.ok(exam.includes(text), `exam figure: ${text}`);
-  for (const answer of ['3.42', '1.98', '0.889']) assert.ok(!exam.includes(answer), `exam figure gives ${answer}`);
+  for (const text of ['35°', '0.8 m']) assert.ok(exam.includes(text), `exam figure: ${text}`);
+  assert.match(FIGURES['horizontal-circles-q-cone']().match(/<desc[^>]*>[^<]*/)[0], /0\.8 metres above V/);
+  for (const answer of ['3.42', '2.80', '1.26']) assert.ok(!exam.includes(answer), `exam figure gives ${answer}`);
+});
+
+test('the centre is C everywhere: the from-above figures name it C, and the page says so', () => {
+  for (const name of ['horizontal-circles-from-above', 'horizontal-circles-level-bend']) {
+    const svg = FIGURES[name]();
+    assert.match(svg.slice(svg.indexOf('data-point="centre"')), /^[^>]*\/><text[^>]*>C<\/text>/, `${name} names the centre C`);
+    assert.doesNotMatch(svg, />O<\/text>/, `${name} has no O`);
+    assert.doesNotMatch(svg.match(/<desc[^>]*>[^<]*/)[0], /centre O|towards O/, `${name} description`);
+  }
+  assert.match(page, /with its centre \{m:C\} and the body going round anticlockwise/);
+  assert.doesNotMatch(page, /centre \{m:O\}/);
+});
+
+test('the ring figure draws its acceleration under the horizontal string, not along it', () => {
+  const svg = FIGURES['horizontal-circles-ring']();
+  const particleY = Number(/cy="([\d.]+)" r="11" data-point="particle"/.exec(svg)[1]);
+  const acceleration = /<line class="motion-arrow acceleration-arrow" x1="[\d.]+" y1="([\d.]+)"/.exec(svg);
+  assert.ok(Number(acceleration[1]) - particleY >= 20, 'the acceleration arrow is clear of the string');
+});
+
+test('the letters paragraph defines a and l (a string or a bowl radius), the bowl uses l, and the friction box has its own title', () => {
+  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  assert.match(letters, /\{m:a\} is the acceleration towards the centre, shown as a dotted arrow/);
+  assert.match(letters, /\{m:l\} is the length of a string, or the radius of a bowl/);
+  assert.match(page, /bowl of radius \{m:l\}[^<]*string of length \{m:l\}[^<]*\{m:R=m l omega\^2\}/);
+  assert.doesNotMatch(page, /\{m:P\}/, 'P is a power, never a force, on this page');
+  assert.match(page, /<b>Just enough of limiting friction\.<\/b>/);
+  assert.doesNotMatch(page, /inclined-planes/);
 });
 
 test('the period is never written as T, and no outward force is named', () => {

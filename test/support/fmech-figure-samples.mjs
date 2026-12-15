@@ -90,6 +90,22 @@ export const SAMPLES = {
     angleSwept: 40,
     ...meta('cc'),
   }),
+  circleFromAboveCentreC: () => circleFromAbove({
+    centreLabel: 'C',
+    radiusLabel: 'r',
+    speedLabel: 'v',
+    accelerationLabel: 'a',
+    ...meta('cb'),
+  }),
+  conicalPendulumRing: () => conicalPendulum({
+    variant: 'two-strings',
+    angle: 53,
+    angleLabel: 'θ',
+    lowerAngle: 90,
+    forces: [{ label: 'T', along: 'string' }, { label: 'T', along: 'lower-string' }, { label: 'mg', along: 'weight' }],
+    accelerationLabel: 'a',
+    ...meta('cr'),
+  }),
   conicalPendulum: () => conicalPendulum({
     angle: 40,
     angleLabel: 'θ',

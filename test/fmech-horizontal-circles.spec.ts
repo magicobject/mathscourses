@@ -12,6 +12,8 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const CONKER = '.q:has-text("conker of mass 0.05")';
 const STRING_LENGTH_AS_RADIUS = '.q:has-text("string 0.9 metres long moves as a conical pendulum")';
 const SLOWEST = '.q:has-text("radius 40 metres is banked at 35 degrees")';
+const SWING_RIDE = '.q:has-text("swing ride")';
+const FADED_LEAST_SPEED = '.worked.faded:has-text("radius 48 m is banked at 25 degrees")';
 
 async function answer(page: Page, selector: string, typedAnswer: string) {
   const q = page.locator(selector).first();
@@ -36,6 +38,26 @@ test.describe('the horizontal circles page marks answers as it promises', () => 
     await expect(q.locator('.q-feedback')).toContainText('string length as the radius');
   });
 
+  test('the swing ride: the right answer, and using only the reach of the chain says so', async ({ page }) => {
+    const q = await answer(page, SWING_RIDE, '4.60');
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).toContainText('only the horizontal reach');
+    await expect(await answer(page, SWING_RIDE, '6.46')).toHaveClass(/q-correct/);
+  });
+
+  test('the faded least-speed example accepts both the rounded and the unrounded squared speed', async ({ page }) => {
+    for (const typedAnswer of ['115', '114.58', '114.78']) {
+      await page.goto(PAGE_PATH);
+      const box = page.locator(FADED_LEAST_SPEED);
+      const inputs = box.locator('.blank-input');
+      await inputs.nth(0).fill('0.244');
+      await inputs.nth(1).fill(typedAnswer);
+      await inputs.nth(2).fill('10.7');
+      await box.getByRole('button', { name: 'Check' }).click();
+      await expect(box.locator('.blank-status'), typedAnswer).toHaveClass(/blank-ok/);
+    }
+  });
+
   test('friction the wrong way at the least speed says so', async ({ page }) => {
     const q = await answer(page, SLOWEST, '22.3');
     await expect(q).not.toHaveClass(/q-correct/);
@@ -56,6 +78,8 @@ test.describe('the horizontal circles page is well formed', () => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="conicalPendulum"]')).toHaveCount(10);
     await expect(page.locator('svg.graph-svg[data-figure="circleFromAbove"]')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="circleFromAbove"] text:text-is("C")')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="circleFromAbove"] text:text-is("O")')).toHaveCount(0);
     await expect(page.locator('svg.graph-svg[data-figure="conicalPendulum"][data-variant="banked"]')).toHaveCount(3);
   });
 
