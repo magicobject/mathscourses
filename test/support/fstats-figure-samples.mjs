@@ -1,6 +1,6 @@
 // One sample of each figure the Further Statistics library adds (src/book/fstats/figure-lib.mjs), shared by the unit
 // test (test-unit/fstats-figures.test.mjs) and the browser spec (test/fstats-figures.spec.ts).
-import { eventLine, barsWithMean, trialStrip, densityCurve, twoNormalCurves, comparisonBars, horizontalBars, intervalStack, pairedDots, scatterWithGuides } from '../../src/book/fstats/figure-lib.mjs';
+import { eventLine, barsWithMean, trialStrip, densityCurve, twoNormalCurves, comparisonBars, horizontalBars, intervalStack, pairedDots, scatterWithGuides, rankLine } from '../../src/book/fstats/figure-lib.mjs';
 
 // The chi-squared density with 4 degrees of freedom, written out here (the sample needs no library of its own).
 const chiSquaredFour = (x) => (x <= 0 ? 0 : (x * Math.exp(-x / 2)) / 4);
@@ -19,4 +19,5 @@ export const SAMPLES = {
   intervalStack: () => intervalStack({ mu: 50, intervals: [[48.1, 51.9], [49.4, 53.2], [52.3, 56.1], [46.2, 49.8]], xlabel: 'Value of the mean', ...meta('is') }),
   pairedDots: () => pairedDots({ pairs: [[12, 15], [9, 14], [16, 15]], labels: ['Before', 'After'], xlabel: 'Score', ...meta('pd') }),
   scatterWithGuides: () => scatterWithGuides({ points: [[1, 3], [2, 7], [4, 6], [5, 10]], line: [2, 1.5], meanLines: { x: 3, y: 6.5 }, meanPoint: true, residuals: true, lineOfXOnY: [-1, 0.6], lineLabels: [{ at: [5.5, 9], text: 'y on x' }], x: [0, 6, 1], y: [0, 12, 2], xlabel: 'x', ylabel: 'y', ...meta('sg') }),
+  rankLine: () => rankLine({ values: [{ x: 3.5, group: 'second', rank: 3 }, { x: 6.2, group: 'first', rank: 1 }, { x: 9.8, group: 'first', rank: 4 }, { x: 4.4, group: 'second', rank: 2 }], centre: 5, labels: ['Above 5', 'Below 5'], xlabel: 'Value', ...meta('rl') }),
 };

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fstats from '../src/book/fstats/figure-lib.mjs';
 import * as stats from '../src/book/stats/figure-lib.mjs';
-import { eventLine, barsWithMean, trialStrip, densityCurve, twoNormalCurves, comparisonBars, horizontalBars, intervalStack, pairedDots, scatterWithGuides } from '../src/book/fstats/figure-lib.mjs';
+import { eventLine, barsWithMean, trialStrip, densityCurve, twoNormalCurves, comparisonBars, horizontalBars, intervalStack, pairedDots, scatterWithGuides, rankLine } from '../src/book/fstats/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fstats-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -236,6 +236,30 @@ test('paired dots draw one row per pair, a filled dot for the first value and an
   assert.throws(() => pairedDots({ pairs: [[1, 2], [3, 4]], labels: ['a', 'b'], xlabel: 'x', id: 'p', title: 't', desc: '' }), /desc/);
 });
 
+test('a rank line puts each value on the line with its rank above it, a dot or a square for its group, and a dashed centre', () => {
+  const svg = SAMPLES.rankLine();
+  assert.match(svg, /data-figure="rankLine" data-values="4"/);
+  assert.deepEqual(numbers(svg, 'data-x'), [3.5, 6.2, 9.8, 4.4]);
+  assert.deepEqual(numbers(svg, 'data-rank'), [3, 1, 4, 2]);
+  assert.deepEqual(attrs(svg, 'data-group'), ['second', 'first', 'first', 'second']);
+  assert.equal([...svg.matchAll(/<circle class="pt" data-x=/g)].length, 2, 'a filled dot for each value in the first group');
+  assert.equal([...svg.matchAll(/<rect class="pt-open" data-x=/g)].length, 2, 'an open square for each value in the second group: shape, not only colour');
+  assert.match(svg, /data-key="first"[^>]*\/><text[^>]*>Above 5</);
+  assert.match(svg, /data-key="second"[^>]*\/><text[^>]*>Below 5</);
+  assert.match(svg, /<line class="guide" data-centre="5"/);
+  assert.match(svg, /data-rank-of="9.8"[^>]*>4</);
+  const tickX = (value) => Number(new RegExp(`data-tick-x="${value}" x="([\\d.]+)"`).exec(svg)[1]);
+  const dotX = Number(/data-x="6.2" data-group="first" data-rank="1" cx="([\d.]+)"/.exec(svg)[1]);
+  assert.ok(Math.abs(dotX - (tickX(6) + 0.1 * (tickX(8) - tickX(6)))) < 0.02, 'each marker sits at its value');
+  assert.throws(() => rankLine({ values: [{ x: 1, group: 'first', rank: 1 }], labels: ['a', 'b'], xlabel: 'x', ...meta('r') }), /2 to 20/);
+  assert.throws(() => rankLine({ values: [{ x: 1, group: 'first', rank: 1 }, { x: 2, group: 'third', rank: 2 }], labels: ['a', 'b'], xlabel: 'x', ...meta('r') }), /first or second/);
+  assert.throws(() => rankLine({ values: [{ x: 1, group: 'first', rank: 1 }, { x: 2, group: 'second' }], labels: ['a', 'b'], xlabel: 'x', ...meta('r') }), /rank/);
+  assert.throws(() => rankLine({ values: [{ x: 1, group: 'first', rank: 1 }, { x: 2, group: 'second', rank: 2 }], centre: 'a', labels: ['a', 'b'], xlabel: 'x', ...meta('r') }), /centre/);
+  assert.throws(() => rankLine({ values: [{ x: 1, group: 'first', rank: 1 }, { x: 2, group: 'second', rank: 2 }], labels: ['a'], xlabel: 'x', ...meta('r') }), /label/);
+  assert.throws(() => rankLine({ values: [{ x: 1, group: 'first', rank: 1 }, { x: 2, group: 'second', rank: 2 }], labels: ['a', 'b'], ...meta('r') }), /name/);
+  assert.throws(() => rankLine({ values: [{ x: 1, group: 'first', rank: 1 }, { x: 2, group: 'second', rank: 2 }], labels: ['a', 'b'], xlabel: 'x', id: 'r', title: '', desc: 'd' }), /title/);
+});
+
 const PINNED = {
   eventLine: '1cfd7bf430aae96e',
   barsWithMean: '72c4fa369f441ab1',
@@ -247,6 +271,7 @@ const PINNED = {
   pairedDots: '713316736b89ca12',
   scatterWithGuides: '4fbc50f4d130a8c8',
   twoNormalCurves: '6eab2d77da2847a1',
+  rankLine: '28c5f1b4784de5b7',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {

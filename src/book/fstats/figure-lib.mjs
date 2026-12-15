@@ -14,6 +14,8 @@
 //   pairedDots({ pairs, labels })                   paired values, one row each: a filled dot, an open dot, a joining line
 //   scatterWithGuides({ meanLines, meanPoint, residuals, lineOfXOnY, lineLabels })  a scatter diagram with dashed
 //                                                   mean lines, residuals to the given line and a line of x on y
+//   rankLine({ values: [{ x, group, rank }], centre, labels })  values on a number line, each with its rank above it;
+//                                                   group 'first' a filled dot, 'second' an open square; a dashed centre
 import { distributionBars, normalCurve, scatter, histogram } from '../stats/figure-lib.mjs';
 import { plane, label, HATCH_FILL, HATCH_STROKE } from '../alevel/figure-lib.mjs';
 
@@ -410,4 +412,47 @@ export function pairedDots({ pairs, labels, xlabel, id, title, desc }) {
     p.raw(`<circle class="pt-open" cx="${fmt(p.X(second))}" cy="${fmt(y)}" r="6"/>`);
   });
   return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="pairedDots" data-pairs="${pairs.length}"`);
+}
+
+/** Values on one number line, each with its rank written above it. A value in group 'first' is a filled dot and one in
+ * group 'second' an open square, so the two groups never differ by colour alone; a key above the line names them. An
+ * optional dashed upright line marks a centre (such as the median in H0) and is labelled with its value. Each marker
+ * carries data-x, data-group and data-rank, read back by the tests. */
+export function rankLine({ values, centre, labels, xlabel, id, title, desc }) {
+  requireMeta('rankLine', { id, title, desc });
+  if (!Array.isArray(values) || values.length < 2 || values.length > 20) throw new Error('rankLine: give 2 to 20 values');
+  for (const value of values) {
+    if (!value || !Number.isFinite(value.x)) throw new Error('rankLine: each value needs a number x');
+    if (value.group !== 'first' && value.group !== 'second') throw new Error('rankLine: each value\'s group is first or second');
+    if (!Number.isFinite(value.rank)) throw new Error('rankLine: each value needs a rank');
+  }
+  if (centre !== undefined && !Number.isFinite(centre)) throw new Error('rankLine: centre must be a number');
+  if (!Array.isArray(labels) || labels.length !== 2 || !labels.every((text) => typeof text === 'string' && text.trim())) throw new Error('rankLine: give a label for each group');
+  if (!xlabel) throw new Error('rankLine: the line needs a name');
+  const xs = [...values.map((value) => value.x), ...(centre === undefined ? [] : [centre])];
+  const step = niceStep(Math.max(...xs) - Math.min(...xs) || 1, 6);
+  const [xmin, xmax] = [Math.floor(Math.min(...xs) / step) * step, Math.ceil(Math.max(...xs) / step) * step];
+  const p = plane({ xmin, xmax, ymin: 0, ymax: 1, width: 720, height: 300, left: 40, right: 40, top: 60, bottom: 100, grid: false, axes: false, ticks: false });
+  const baseline = p.Y(0.3);
+  p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(baseline)}" x2="${fmt(p.X(xmax))}" y2="${fmt(baseline)}"/>`);
+  for (const x of stepsOf(xmin, xmax, step)) {
+    p.raw(`<line class="tick" x1="${fmt(p.X(x))}" y1="${fmt(baseline)}" x2="${fmt(p.X(x))}" y2="${fmt(baseline + 8)}"/>`);
+    p.raw(`<text class="svg-t small" data-tick-x="${num(x)}" x="${fmt(p.X(x))}" y="${fmt(baseline + 32)}" text-anchor="middle">${label(num(x))}</text>`);
+  }
+  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((p.X(xmin) + p.X(xmax)) / 2)}" y="${fmt(baseline + 72)}" text-anchor="middle">${label(xlabel)}</text>`);
+  p.raw(`<circle class="pt" data-key="first" cx="60" cy="30" r="6"/><text class="svg-t small" x="76" y="37" text-anchor="start">${label(labels[0])}</text>`);
+  p.raw(`<rect class="pt-open" data-key="second" x="374" y="24" width="12" height="12"/><text class="svg-t small" x="396" y="37" text-anchor="start">${label(labels[1])}</text>`);
+  if (centre !== undefined) {
+    const [anchor, textX] = anchoredAt(p.X(centre));
+    p.raw(`<line class="guide" data-centre="${num(centre)}" x1="${fmt(p.X(centre))}" y1="${fmt(baseline + 8)}" x2="${fmt(p.X(centre))}" y2="${fmt(p.Y(0.95))}"/>`);
+    p.raw(`<text class="svg-t small" x="${fmt(textX)}" y="${fmt(p.Y(0.95) - 6)}" text-anchor="${anchor}">${label(num(centre))}</text>`);
+  }
+  for (const { x, group, rank } of values) {
+    const cx = p.X(x);
+    p.raw(group === 'first'
+      ? `<circle class="pt" data-x="${num(x)}" data-group="first" data-rank="${num(rank)}" cx="${fmt(cx)}" cy="${fmt(baseline)}" r="7"/>`
+      : `<rect class="pt-open" data-x="${num(x)}" data-group="second" data-rank="${num(rank)}" x="${fmt(cx - 7)}" y="${fmt(baseline - 7)}" width="14" height="14"/>`);
+    p.raw(`<text class="svg-t small" data-rank-of="${num(x)}" x="${fmt(cx)}" y="${fmt(baseline - 18)}" text-anchor="middle">${label(num(rank))}</text>`);
+  }
+  return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="rankLine" data-values="${values.length}"`);
 }
