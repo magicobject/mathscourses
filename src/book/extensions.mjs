@@ -293,10 +293,10 @@ export const EXTENSIONS = {
       bearings: 'a bearing is an angle measured clockwise from north.',
       'circle-theorems': 'the angle facts from this topic are used to prove the circle theorems.',
       proof: 'every step of a geometry proof is an angle fact with its reason, such as alternate angles or angles on a straight line.',
+      transformations: 'a rotation turns a shape through an angle such as 90 or 180 degrees, and a full turn is 360 degrees.',
     },
     also: [
       { id: 'trigonometry', why: 'in a right-angled triangle, the sides and an angle are linked by sine, cosine and tangent.' },
-      { id: 'transformations', why: 'a rotation turns a shape through an angle about a point.' },
     ],
     alevel: [
       { id: 'radians', why: 'angles measured in radians make the formulae for arcs and sectors much simpler.' },
