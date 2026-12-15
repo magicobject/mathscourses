@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fstats from '../src/book/fstats/figure-lib.mjs';
 import * as stats from '../src/book/stats/figure-lib.mjs';
-import { eventLine, barsWithMean, trialStrip, densityCurve, twoNormalCurves, comparisonBars, horizontalBars, intervalStack, scatterWithGuides } from '../src/book/fstats/figure-lib.mjs';
+import { eventLine, barsWithMean, trialStrip, densityCurve, twoNormalCurves, comparisonBars, horizontalBars, intervalStack, pairedDots, scatterWithGuides } from '../src/book/fstats/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fstats-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -214,6 +214,28 @@ test('an interval stack draws one row per interval, dashes a miss with open end 
   assert.throws(() => intervalStack({ mu: 2, intervals: [[1, 2], [2, 3]], xlabel: 'x', id: 'i', title: 't', desc: ' ' }), /desc/);
 });
 
+test('paired dots draw one row per pair, a filled dot for the first value and an open dot for the second, joined', () => {
+  const svg = SAMPLES.pairedDots();
+  assert.match(svg, /data-figure="pairedDots" data-pairs="3"/);
+  assert.deepEqual(numbers(svg, 'data-first'), [12, 9, 16]);
+  assert.deepEqual(numbers(svg, 'data-second'), [15, 14, 15]);
+  assert.deepEqual(numbers(svg, 'data-pair'), [1, 2, 3]);
+  assert.equal([...svg.matchAll(/<circle class="pt" cx/g)].length, 3, 'a filled dot for each first value');
+  assert.equal([...svg.matchAll(/<circle class="pt-open" cx/g)].length, 3, 'an open dot for each second value: shape, not only colour');
+  assert.match(svg, /data-key="first"[^>]*\/><text[^>]*>Before</);
+  assert.match(svg, /data-key="second"[^>]*\/><text[^>]*>After</);
+  assert.match(svg, /data-axis="x"[^>]*>Score</);
+  const tickX = (value) => Number(new RegExp(`data-tick-x="${value}" x="([\\d.]+)"`).exec(svg)[1]);
+  const row = /data-pair="1" data-first="12" data-second="15" x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"/.exec(svg).slice(1).map(Number);
+  const perUnit = (tickX(16) - tickX(8)) / 8;
+  assert.ok(Math.abs(row[0] - (tickX(8) + 4 * perUnit)) < 0.02 && Math.abs(row[1] - (tickX(8) + 7 * perUnit)) < 0.02, 'each dot sits at its value');
+  assert.throws(() => pairedDots({ pairs: [[1, 2]], labels: ['a', 'b'], xlabel: 'x', ...meta('p') }), /2 to 20/);
+  assert.throws(() => pairedDots({ pairs: [[1, 2], [3]], labels: ['a', 'b'], xlabel: 'x', ...meta('p') }), /two numbers/);
+  assert.throws(() => pairedDots({ pairs: [[1, 2], [3, 4]], labels: ['a'], xlabel: 'x', ...meta('p') }), /label/);
+  assert.throws(() => pairedDots({ pairs: [[1, 2], [3, 4]], labels: ['a', 'b'], ...meta('p') }), /x-axis/);
+  assert.throws(() => pairedDots({ pairs: [[1, 2], [3, 4]], labels: ['a', 'b'], xlabel: 'x', id: 'p', title: 't', desc: '' }), /desc/);
+});
+
 const PINNED = {
   eventLine: '1cfd7bf430aae96e',
   barsWithMean: '72c4fa369f441ab1',
@@ -222,6 +244,7 @@ const PINNED = {
   comparisonBars: '3d7d114908fdbbd3',
   horizontalBars: 'fab027d0c8a8bf54',
   intervalStack: 'fa05b3bc3bab1aa9',
+  pairedDots: '713316736b89ca12',
   scatterWithGuides: '4fbc50f4d130a8c8',
   twoNormalCurves: '6eab2d77da2847a1',
 };

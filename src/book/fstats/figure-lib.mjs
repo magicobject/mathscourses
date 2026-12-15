@@ -11,6 +11,7 @@
 //   comparisonBars({ categories, observed, expected })  observed bars solid beside expected bars hatched
 //   horizontalBars({ categories, values })          one solid horizontal bar per named category (long names fit)
 //   intervalStack({ mu, intervals })                repeated confidence intervals against the true mean; a miss is dashed
+//   pairedDots({ pairs, labels })                   paired values, one row each: a filled dot, an open dot, a joining line
 //   scatterWithGuides({ meanLines, meanPoint, residuals, lineOfXOnY, lineLabels })  a scatter diagram with dashed
 //                                                   mean lines, residuals to the given line and a line of x on y
 import { distributionBars, normalCurve, scatter, histogram } from '../stats/figure-lib.mjs';
@@ -377,4 +378,36 @@ export function intervalStack({ mu, intervals, xlabel, mulabel = 'True mean', id
     }
   });
   return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="intervalStack" data-intervals="${intervals.length}"`);
+}
+
+/** Paired values, one row per pair: the first value is a filled dot, the second an open dot, and a line joins them, so
+ * each pair's change can be seen and the two values never differ by colour alone. A key above the rows names the two
+ * dots. Each row carries data-pair, data-first and data-second, read back by the tests. */
+export function pairedDots({ pairs, labels, xlabel, id, title, desc }) {
+  requireMeta('pairedDots', { id, title, desc });
+  if (!Array.isArray(pairs) || pairs.length < 2 || pairs.length > 20) throw new Error('pairedDots: give 2 to 20 pairs');
+  for (const pair of pairs) if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(Number.isFinite)) throw new Error('pairedDots: each pair is [first, second], two numbers');
+  if (!Array.isArray(labels) || labels.length !== 2 || !labels.every((text) => typeof text === 'string' && text.trim())) throw new Error('pairedDots: give a label for the first and for the second value');
+  if (!xlabel) throw new Error('pairedDots: the x-axis needs a name');
+  const values = pairs.flat();
+  const step = niceStep(Math.max(...values) - Math.min(...values) || 1, 6);
+  const [xmin, xmax] = [Math.floor(Math.min(...values) / step) * step, Math.ceil(Math.max(...values) / step) * step];
+  const rowHeight = 30;
+  const p = plane({ xmin, xmax, ymin: 0, ymax: pairs.length, width: 720, height: 90 + pairs.length * rowHeight + 100, left: 40, right: 40, top: 90, bottom: 100, grid: false, axes: false, ticks: false });
+  const bottom = p.Y(0);
+  p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(bottom)}" x2="${fmt(p.X(xmax))}" y2="${fmt(bottom)}"/>`);
+  for (const x of stepsOf(xmin, xmax, step)) {
+    p.raw(`<line class="tick" x1="${fmt(p.X(x))}" y1="${fmt(bottom)}" x2="${fmt(p.X(x))}" y2="${fmt(bottom + 8)}"/>`);
+    p.raw(`<text class="svg-t small" data-tick-x="${num(x)}" x="${fmt(p.X(x))}" y="${fmt(bottom + 32)}" text-anchor="middle">${label(num(x))}</text>`);
+  }
+  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((p.X(xmin) + p.X(xmax)) / 2)}" y="${fmt(bottom + 72)}" text-anchor="middle">${label(xlabel)}</text>`);
+  p.raw(`<circle class="pt" data-key="first" cx="60" cy="30" r="6"/><text class="svg-t small" x="76" y="37" text-anchor="start">${label(labels[0])}</text>`);
+  p.raw(`<circle class="pt-open" data-key="second" cx="380" cy="30" r="6"/><text class="svg-t small" x="396" y="37" text-anchor="start">${label(labels[1])}</text>`);
+  pairs.forEach(([first, second], i) => {
+    const y = p.Y(pairs.length - i - 0.5);
+    p.raw(`<line class="curve" data-pair="${i + 1}" data-first="${num(first)}" data-second="${num(second)}" x1="${fmt(p.X(first))}" y1="${fmt(y)}" x2="${fmt(p.X(second))}" y2="${fmt(y)}"/>`);
+    p.raw(`<circle class="pt" cx="${fmt(p.X(first))}" cy="${fmt(y)}" r="6"/>`);
+    p.raw(`<circle class="pt-open" cx="${fmt(p.X(second))}" cy="${fmt(y)}" r="6"/>`);
+  });
+  return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="pairedDots" data-pairs="${pairs.length}"`);
 }
