@@ -217,7 +217,7 @@ test('every critical value quoted on the page is the generated table\'s value, a
     [0.62, 10, 0.05, 'reject'], [0.667, 8, 0.05, 'reject'], [-0.49, 14, 0.025, 'keep'], [0.41, 20, 0.05, 'reject'],
     [-0.65, 10, 0.05, 'reject'], [0.59, 12, 0.01, 'keep'], [-0.66, 9, 0.05, 'reject'], [0.30, 10, 0.05, 'keep'],
     [0.30, 50, 0.05, 'reject'], [0.28, 40, 0.05, 'reject'], [0.43, 18, 0.025, 'keep'], [sf(fromSummary(GARDEN).r), GARDEN.n, 0.05, 'keep'],
-    [-0.58, 15, 0.025, 'reject'], [0.45, 11, 0.05, 'keep'], [0.36, 30, 0.05, 'reject'],
+    [-0.58, 15, 0.025, 'reject'], [0.45, 11, 0.05, 'keep'], [0.36, 30, 0.05, 'reject'], [0.66, 6, 0.05, 'keep'], [0.52, 15, 0.05, 'reject'],
   ];
   for (const [value, n, level, decision] of decisions) {
     const sampleR = Number(value);

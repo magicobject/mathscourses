@@ -77,6 +77,7 @@ const gym = bound(45.5, 14, 100, 0.05, 1, 1);
 const tank = bound(120, 37.5, 225, 0.01, -1, 1);
 const tabletP = upperTail(Math.abs(testStatistic(498.3, 500, 7.2, 100)));
 const washer = limit(8.04, 0.12, 100, 0.005, -1);
+const busZ = testStatistic(36.4, 35, 5.6, 80);
 const cafeS = estimateS(80, 12240, 1884570);
 const cafeZ = testStatistic(12240 / 80, 150, cafeS, 80);
 const cafeBound = 150 + point(0.05) * standardError(cafeS, 80);
@@ -114,6 +115,7 @@ const CASES = [
   // mixed review
   { q: 'medicine maker', keys: [dp(tabletP, 4)], wrongs: [dp(2 * tabletP, 4), dp(1 - tabletP, 4)], places: 4, value: tabletP },
   { q: 'steel washers', keys: [sf(washer, 3)], wrongs: [...roundedWrongForms(8.04 - 1.96 * 0.012), ...roundedWrongForms(8.04 - 2.576 * 0.12)], figures: 3, value: washer },
+  { q: 'bus company', keys: [sf(busZ, 3)], wrongs: roundedWrongForms(1.4 / 5.6), figures: 3, value: busZ },
   // exam style
   { q: '(a)</b> [3 marks] Find the test statistic for the claim that the mean is 150', keys: [sf(cafeZ, 3)], wrongs: roundedWrongForms(3 / cafeS), figures: 3, value: cafeZ },
   { q: '(c)</b> [2 marks] The manager now says', keys: [sf(cafeBound, 3)], wrongs: [...roundedWrongForms(150 + 1.96 * standardError(cafeS, 80)), ...roundedWrongForms(150 + 1.645 * cafeS)], figures: 3, value: cafeBound },

@@ -78,6 +78,7 @@ const largestTwoTailed = tLimit(41.3, 2.5, 10, 0.025, 1, (value) => dp(value, 1)
 const birdseedS = Math.sqrt((21270 - 412 ** 2 / 8) / 7);
 const birdseedT = tStatistic(412 / 8, 48, birdseedS, 8);
 const bearing = tLimit(3.86, 0.21, 5, 0.025, 1, threeFigures);
+const loafLower = tLimit(786, 12, 6, 0.05, -1, threeFigures);
 const burgers = sampleOf([11.2, 12.5, 10.8, 13.1, 11.9, 12.4, 10.6, 12.8, 12.7]);
 const burgerUpper = tLimit(burgers.mean, burgers.s, 9, 0.025, 1, (value) => dp(value, 2));
 const oatsT = tStatistic(793.4, 800, 9.6, 12);
@@ -109,6 +110,7 @@ const CASES = [
   // mixed review
   { q: 'birdseed', keys: [sf(birdseedT, 3)], wrongs: [...roundedWrongForms(3.5 / standardError(Math.sqrt((21270 - 412 ** 2 / 8) / 8), 8)), ...roundedWrongForms(3.5 / birdseedS)], figures: 3, value: birdseedT },
   { q: 'ball bearings', keys: [sf(bearing, 3)], wrongs: [...roundedWrongForms(3.86 + printedZ(0.025) * standardError(0.21, 5)), ...roundedWrongForms(3.86 + printedT(0.05, 4) * standardError(0.21, 5))], figures: 3, value: bearing },
+  { q: 'baker says', keys: [sf(loafLower, 3)], wrongs: roundedWrongForms(786 - printedZ(0.05) * standardError(12, 6)), figures: 3, value: loafLower },
   // exam style
   { q: '(a)</b> [2 marks] Find {m:s}, to 3', keys: [sf(burgers.s, 3)], wrongs: roundedWrongForms(burgers.sWithN), figures: 3, value: burgers.s },
   { q: 'upper limit of a 95% confidence interval for the mean protein content, to 2', keys: [dp(burgerUpper, 2)], wrongs: [...roundedWrongForms(12 + printedZ(0.025) * standardError(burgers.s, 9)), ...roundedWrongForms(12 + printedT(0.025, 8) * burgers.s)], places: 2, value: burgerUpper },

@@ -26,9 +26,8 @@ const SHORT_SETS_BEFORE_THE_RULE = new Set([
   'continuous-mean-variance: Check your knowledge: flip it', 'continuous-random-variables: Check your knowledge: flip it',
   'continuous-uniform: Check your knowledge: flip it', 'cumulative-distribution-functions: Check your knowledge: flip it',
   'expectation-variance: Check your knowledge: mixed review', 'hypothesis-poisson: Check your knowledge: flip it',
-  'large-sample-tests: Check your knowledge: mixed review', 'product-moment-correlation: Check your knowledge: effect size [MEI]',
   'product-moment-correlation: Check your knowledge: flip it', 'regression: Check your knowledge: flip it',
-  'spearman-rank: Check your knowledge: flip it', 't-tests: Check your knowledge: flip it', 't-tests: Check your knowledge: mixed review',
+  'spearman-rank: Check your knowledge: flip it', 't-tests: Check your knowledge: flip it',
   'type-errors-power: Check your knowledge: flip it',
 ]);
 
