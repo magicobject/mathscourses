@@ -877,11 +877,11 @@ for (const width of [320, 1280]) {
 }
 
 const ANGLES = '/courses/ks3/y7-angles-basic.html';
-// Year 7 and Year 8 units have the roadmap ("The plan for this unit"), which replaces "On this page" and the jump links and
-// moves Print to the end of the page (test/roadmap.spec.ts). The top-controls checks below run on a unit without one. When
-// Year 9 gets the roadmap, convert these four checks to the roadmap layout, or drop only what the y7-angles-basic layout
-// tests in test/roadmap.spec.ts already cover.
-const UNIT_WITHOUT_ROADMAP = '/courses/ks3/y9-bearings.html';
+// Every KS3 unit has the roadmap ("The plan for this unit"), which replaces "On this page" and the jump links and moves Print
+// to a labelled group at the end of the page (test/roadmap.spec.ts runs the y7-angles-basic layout checks). The four
+// top-of-page checks below run on a Year 9 unit and cover what those do not: Reading options and the plan, both print
+// buttons, the colours of the plan's checklist link and the print buttons, and the worksheet button by keyboard.
+const BEARINGS = '/courses/ks3/y9-bearings.html';
 
 for (const width of [320, 1280]) {
   test(`unit page at ${width}px: every typed answer box has a short visible label, and its accessible name still says which question`, async ({ page }) => {
@@ -944,58 +944,71 @@ test('unit page at 1280px: the header, the hero words, the controls and the page
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
 });
 
-test('unit page top controls: Reading options and On this page share a row, Print is one disclosure, Skip the basics stays visible', async ({ page }) => {
+test('unit page top controls: Reading options sits above the plan, Skip the basics stays visible, and both print buttons wait at the end', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(UNIT_WITHOUT_ROADMAP);
+  await page.goto(BEARINGS);
+  // The plan replaces "On this page", so there is no contents disclosure and no Print disclosure at the top.
+  await expect(page.locator('.toc')).toHaveCount(0);
+  await expect(page.locator('.ks3-print')).toHaveCount(0);
   const reading = (await page.locator('.read-tools > summary').boundingBox())!;
-  const contents = (await page.locator('.toc > summary').boundingBox())!;
-  expect(Math.abs(reading.y - contents.y), 'same row').toBeLessThan(4);
-  expect(contents.x).toBeGreaterThan(reading.x + reading.width);
+  const plan = (await page.locator('.roadmap h2').boundingBox())!;
+  expect(reading.y, 'Reading options above the plan').toBeLessThan(plan.y);
   await expect(page.getByRole('button', { name: 'Skip the basics' })).toBeVisible();
-  const print = page.locator('.ks3-print');
-  await expect(print.locator('> summary')).toHaveText('Print');
-  await expect(page.getByRole('button', { name: 'Print worksheet (questions only)' })).toBeHidden();
-  await print.locator('> summary').click();
-  await expect(page.getByRole('button', { name: 'Print worksheet (questions only)' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Print with answers' })).toBeVisible();
-  await expect(page.locator('.ks3-controls .ks3-print-group .ks3-print')).toHaveCount(1); // Print is its own group, not part of "Know the basics?" (test/ks3-ux-round3-b.spec.ts)
-  // An open Reading options panel takes its own line, so "On this page" stays reachable.
+  const print = page.getByRole('group', { name: 'Print this page' });
+  await expect(print.getByRole('button', { name: 'Print worksheet (questions only)' })).toBeVisible();
+  await expect(print.getByRole('button', { name: 'Print with answers' })).toBeVisible();
+  // An open Reading options panel leaves the plan usable: its first link still goes to the first section.
   await page.locator('.read-tools > summary').click();
   await expect(page.getByRole('button', { name: 'Tinted page' })).toBeVisible();
-  await page.locator('.toc > summary').click();
-  await expect(page.locator('.toc a').first()).toBeVisible();
+  const firstLink = page.locator('.roadmap ol a').first();
+  await expect(firstLink).toBeVisible();
+  const target = await firstLink.getAttribute('href');
+  await firstLink.click();
+  await expect(page).toHaveURL(new RegExp(`${target}$`));
 });
 
-test('unit page on a phone: Print is its own group with its own button, and "Skip ahead" holds only the fast route', async ({ page }) => {
+test('unit page on a phone: "Skip ahead" holds only the fast route, and Print is its own group at the end with its buttons showing', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto(UNIT_WITHOUT_ROADMAP);
+  await page.goto(BEARINGS);
   await expect(page.locator('.fast-route .ks3-fold > summary')).toHaveText('Skip ahead');
   await expect(page.locator('.fast-route .ks3-print')).toHaveCount(0);
-  await page.locator('.ks3-print > summary').click();
-  await expect(page.getByRole('button', { name: 'Print worksheet (questions only)' })).toBeVisible();
+  await expect(page.locator('.fast-route .fast-print')).toHaveCount(0);
+  await expect(page.locator('.fast-route a.fast-link')).toHaveCount(0); // the plan's "Also on this page" line links the checklist
+  const print = page.getByRole('group', { name: 'Print this page' });
+  await expect(print.getByRole('button', { name: 'Print worksheet (questions only)' })).toBeVisible();
   await page.locator('.fast-route .ks3-fold > summary').click();
   await expect(page.getByRole('button', { name: 'Skip the basics' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
-test('"Jump to the checklist" is the same colour as its neighbours, in light and dark', async ({ page }) => {
-  await page.goto(UNIT_WITHOUT_ROADMAP);
+test('the plan\'s checklist link and the print buttons are readable, and the print buttons match Skip the basics, in light and dark', async ({ page }) => {
+  await page.goto(BEARINGS);
+  // The colour behind an element: its own fill, or the first ancestor that has one.
+  const fillBehind = (selector: string) => page.locator(selector).first().evaluate((start) => {
+    for (let node: Element | null = start; node; node = node.parentElement) {
+      const fill = getComputedStyle(node).backgroundColor;
+      if (fill !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(fill)) return fill;
+    }
+    return 'rgb(255, 255, 255)';
+  });
+  const colourOf = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).color);
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
-    const colourOf = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).color);
-    const jump = await colourOf('.fast-route a.fast-link');
-    expect(jump, scheme).toBe(await colourOf('.fast-route button.fast-toggle[aria-pressed]'));
-    const fill = await page.locator('.fast-route a.fast-link').first().evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(contrast(channels(jump), channels(fill)), scheme).toBeGreaterThanOrEqual(4.5);
+    const checklist = '.roadmap-also a[href="#s-i-can"]';
+    expect(contrast(channels(await colourOf(checklist)), channels(await fillBehind(checklist))), `${scheme} checklist link`).toBeGreaterThanOrEqual(4.5);
+    const printButton = '.print-route button.fast-print';
+    expect(await colourOf(printButton), scheme).toBe(await colourOf('.fast-route button.fast-toggle[aria-pressed]'));
+    expect(contrast(channels(await colourOf(printButton)), channels(await fillBehind(printButton))), `${scheme} print button`).toBeGreaterThanOrEqual(4.5);
   }
 });
 
-test('the Print disclosure opens by keyboard and the print buttons still work', async ({ page }) => {
+test('the worksheet button at the end of the page prints questions only, by keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(UNIT_WITHOUT_ROADMAP);
+  await page.goto(BEARINGS);
   await page.evaluate(() => { (window as unknown as { printCount: number }).printCount = 0; window.print = () => { (window as unknown as { printCount: number }).printCount += 1; }; });
-  await page.locator('.ks3-print > summary').focus();
+  await page.getByRole('group', { name: 'Print this page' }).getByRole('button', { name: 'Print worksheet (questions only)' }).focus();
   await page.keyboard.press('Enter');
-  await page.getByRole('button', { name: 'Print with answers' }).click();
   expect(await page.evaluate(() => (window as unknown as { printCount: number }).printCount)).toBe(1);
+  await expect(page.locator('main.print-sheet')).toHaveCount(1); // questions only: the answers are hidden while it prints
+  await expect(page.locator('main.print-answers')).toHaveCount(0);
 });
