@@ -195,7 +195,7 @@ test.describe('the page reads as the lesson says', () => {
   test('the sections come in order: warm-up, five lessons, flip it, modelling assumptions, spot the mistake, mixed review, exam style', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const headings = await page.locator('main h2').allTextContents();
-    const order = ['Warm-up', '1. ', 'Check your knowledge: position', '2. ', 'Check your knowledge: speed', '3. ', 'Check your knowledge: displacement', '4. ', 'Check your knowledge: velocity', '5. ', 'Check your knowledge: graphs side by side', 'Flip it', 'Check your knowledge: flip it', 'Modelling assumptions', 'Spot the mistake', 'Check your knowledge: mixed review', 'Exam style'];
+    const order = ['Warm-up', '1. ', 'Check your knowledge: position', '2. ', 'Check your knowledge: speed', '3. ', 'Check your knowledge: the gradient of a displacement', '4. ', 'Check your knowledge: gradient and area of a velocity', '5. ', 'Check your knowledge: matching the two graphs and a story', 'Flip it', 'Check your knowledge: flip it', 'Modelling assumptions', 'Spot the mistake', 'Check your knowledge: mixed review', 'Exam style'];
     let from = 0;
     for (const start of order) {
       const at = headings.findIndex((text, index) => index >= from && text.startsWith(start));

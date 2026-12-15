@@ -134,8 +134,8 @@ test.describe('the figures and the notation are drawn', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-given-that-a-smaller-whole$/);
-    await expect(page.locator('#s-1-given-that-a-smaller-whole')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-conditional-probability-from-a-two-way$/);
+    await expect(page.locator('#s-1-conditional-probability-from-a-two-way')).toBeVisible();
   });
 
   test('the topics it builds on and the data set page are linked and open', async ({ page }) => {

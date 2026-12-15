@@ -183,8 +183,8 @@ test.describe('the page navigation and notation work', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-friction-and-the-limit$/);
-    await expect(page.locator('#s-1-friction-and-the-limit')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-limiting-friction-and-the-point-of-sli$/);
+    await expect(page.locator('#s-1-limiting-friction-and-the-point-of-sli')).toBeVisible();
   });
 
   test('the topic it builds on is named in the "builds on" box', async ({ page }) => {

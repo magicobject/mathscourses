@@ -180,9 +180,9 @@ test.describe('the figures and the notation are drawn', () => {
   test('"Skip to the lesson" goes to the first lesson heading, and the Why it works link to its heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-three-models-and-how-to-choose$/);
-    await expect(page.locator('#s-1-three-models-and-how-to-choose')).toBeVisible();
-    await page.locator('a[href="#s-why-it-works"]:not(.toc a)').first().click();
+    await expect(page).toHaveURL(/#s-1-uniform-binomial-or-normal$/);
+    await expect(page.locator('#s-1-uniform-binomial-or-normal')).toBeVisible();
+    await page.locator('a[href="#s-why-it-works"]:not(.roadmap a)').first().click();
     await expect(page.locator('#s-why-it-works')).toBeVisible();
   });
 

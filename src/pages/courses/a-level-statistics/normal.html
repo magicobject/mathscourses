@@ -14,9 +14,10 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>The normal distribution</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on four topics: <a href="binomial.html">The binomial distribution</a> in this course, for a random variable {m:X}, its mean {m:mu} and your calculator&rsquo;s distribution menu; <a href="single-variable.html">Diagrams for one variable</a>, for histograms, where area stands for frequency or probability; <a href="measures.html">Location and spread</a>, for the standard deviation {m:sigma}; and A-level Pure <a href="../a-level/curve-sketching.html">Convexity and points of inflection</a>, for the point where a curve changes its bend. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-normal-curve">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-shape-of-the-normal-curve">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is Year 2 (A-level) content. Every board asks you to find a normal probability, to work backwards from a probability, and to find an unknown mean or standard deviation. That last step needs the standardising of lesson 3. Check your own board&rsquo;s specification.</p>
     <p><b>Calculator or table?</b> Your own calculator has normal functions in its distribution (or statistics) menu, and they are the main method on this page. Look for &ldquo;normal&rdquo;: the names differ between calculators. Some boards give a short table of percentage points of the normal distribution in their formulae booklet (Flip it explains what that is): check your own board&rsquo;s formulae booklet. Lesson 3 shows how a table of normal probabilities is used, in case you meet one. The calculator on this page is a scientific one: it has no normal functions, but you can use it for the arithmetic.</p>
     <p><b>Accuracy.</b> Every question says how accurately to give the answer, for example &ldquo;to 4 decimal places&rdquo;. Keep the calculator&rsquo;s full values while you work, and round only the final answer. Type the number only, with no &ldquo;P(X &lt; 3) =&rdquo; in front.</p></div>
@@ -85,7 +86,8 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>1. The normal curve</h2>
+    <h2>1. The shape of the normal curve</h2>
+    <p class="aim">About 68% of values lie within 1 standard deviation of the mean, about 95% within 2, and about 99.7% within 3.</p>
     <p><b>Continuous random variables.</b> The binomial counts successes, so it only takes whole numbers. A mass, a length or a time is measured instead, and it can take any value in a range. A random variable like this is <em>continuous</em>.</p>
     <p><b>An example first.</b> A machine fills bags of rice. 500 bags are weighed, to the nearest 0.1 gram, and the histogram below shows the masses.</p>
     <figure class="figure-lg">{fig:normal-rice-histogram}<figcaption>500 bags of rice. The bars are highest in the middle, near 1005 grams, and fall away the same on both sides.</figcaption></figure>
@@ -125,7 +127,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the normal curve</h2>
+    <h2>Check your knowledge: the shape of the normal curve</h2>
     <div class="q" data-answers="25.5" data-mode="value">
       <p class="qtext">{m:X sim N(24, 2.25)}. Find the value of {m:x} at the point of inflection to the right of the mean. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>The points of inflection are at {m:mu-sigma} and {m:mu+sigma}.</li><li>2.25 is the variance, so {m:sigma=sqrt(2.25)}.</li></ol>
@@ -512,7 +514,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Finding an unknown mean or standard deviation</h2>
+    <h2>4. An unknown mean or standard deviation</h2>
     <p><b>An example first.</b> {m:X sim N(mu, 9)}, and {m:P(X<20)=0.85}. The mean is unknown. 85% of the area is to the left of 20, so 20 is above the mean. How far above, in standard deviations? Inverse normal with area 0.85, {m:sigma=1} and {m:mu=0} gives {m:z=1.0364}. So 20 is 1.0364 standard deviations above {m:mu}, and {m:sigma=3}:</p>
     <p>{m:frac(20-mu, 3)=1.0364}.</p>
     <p>That is an equation in {m:mu} that you can solve. This is why standardising matters even with a calculator: the calculator&rsquo;s inverse normal needs {m:mu} and {m:sigma}, and here one of them is the unknown.</p>

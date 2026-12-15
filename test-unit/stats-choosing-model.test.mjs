@@ -747,7 +747,7 @@ test('the page teaches calculator first, defines its notation before use, source
   assert.doesNotMatch(SOURCE, /(?<!almost )never exactly/);
   // notation and models are taught before a question uses them
   const firstQuestionAfter = (marker) => SOURCE.indexOf('<div class="q"', SOURCE.indexOf(marker));
-  assert.ok(SOURCE.indexOf('To choose, ask three questions in order.') < firstQuestionAfter('<h2>Check your knowledge: three models, and how to choose</h2>'));
+  assert.ok(SOURCE.indexOf('To choose, ask three questions in order.') < firstQuestionAfter('<h2>Check your knowledge: uniform, binomial or normal?</h2>'));
   assert.ok(SOURCE.indexOf('Estimate {m:p} as the mean of the counts divided by {m:n}') < SOURCE.indexOf('Each of 150 bags holds 20 sweets'));
   assert.ok(SOURCE.indexOf('<td>binomial probability function</td>') < SOURCE.indexOf('{m:X sim B(16, 0.7)}. Which function'));
   assert.ok(SOURCE.indexOf('The column airfrost_days is the number of days of air frost') < SOURCE.indexOf('In how many of the 30 Marches at Tiree'));
@@ -755,7 +755,7 @@ test('the page teaches calculator first, defines its notation before use, source
   // links: the course hub, the practice data set and anchors on this page only
   const links = [...SOURCE.matchAll(/href="([^"#]+)"/g)].map((found) => found[1]);
   assert.deepEqual([...new Set(links)].sort(), ['data-set.html', 'index.html']);
-  for (const [, anchor] of SOURCE.matchAll(/href="#([^"]+)"/g)) assert.match(anchor, /^s-(1-three-models-and-how-to-choose|why-it-works)$/);
+  for (const [, anchor] of SOURCE.matchAll(/href="#([^"]+)"/g)) assert.match(anchor, /^s-(1-uniform-binomial-or-normal|why-it-works)$/);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script|href="https?:/);
   assert.doesNotMatch(SOURCE, /\b(just|simply|easy|easily|obviously|clearly)\b/i);
   // eslint-disable-next-line no-control-regex

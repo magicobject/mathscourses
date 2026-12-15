@@ -682,7 +682,7 @@ test('the page teaches calculator first, defines its notation before use, source
   // links: the course hub and anchors on this page only (no other page is linked by address)
   const links = [...SOURCE.matchAll(/href="([^"#]+)"/g)].map((found) => found[1]);
   assert.deepEqual([...new Set(links)].sort(), ['binomial.html', 'index.html', 'normal.html']);
-  for (const [, anchor] of SOURCE.matchAll(/href="#([^"]+)"/g)) assert.match(anchor, /^s-(1-the-spread-of-a-binomial-distribution|why-it-works)$/);
+  for (const [, anchor] of SOURCE.matchAll(/href="#([^"]+)"/g)) assert.match(anchor, /^s-(1-the-variance-of-a-binomial-distributio|why-it-works)$/);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script|href="https?:/);
   assert.doesNotMatch(SOURCE, /\b(just|simply|easy|easily|obviously|clearly)\b/i);
   // eslint-disable-next-line no-control-regex

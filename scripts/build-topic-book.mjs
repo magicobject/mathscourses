@@ -44,7 +44,7 @@ import { loadShell, renderShell } from './page-shell.mjs';
  * @property {Record<string, { topics: { id: string, title: string }[], isLive: (id: string) => boolean, hrefBase: string, label: string }>} externalBooks
  * @property {Record<string, () => string>} [extraTokens] `{name}` tokens this book's pages may use, e.g. { 'data-table': () => html }
  * @property {{ externalBookNames?: Record<string, string>, wording?: import('./page-facts.mjs').PageFactsWording }} [pageFacts] opt in to {page-facts} on this book's topic pages (scripts/page-facts.mjs); externalBookNames: how a cross-book prerequisite names its book, by prefix; wording: the calculator and accuracy paragraphs (default: the Mechanics wording)
- * @property {boolean} [requireRoadmap] every topic page must have {roadmap} ("The plan for this page"; docs/course-lessons.md)
+ * @property {boolean} [requireRoadmap] every topic page must have {roadmap} ("The plan for this page"; docs/course-lessons.md); checked after {page-facts}, which writes it
  * @property {(part: number) => string} [partListLabel] the accessible name of a part's topic list on the hub (default "Part N topics")
  */
 

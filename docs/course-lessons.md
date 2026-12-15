@@ -51,6 +51,7 @@ Every topic or mission page opens its lessons with a roadmap: the page's numbere
 - **Enforced:** KS2 years listed in `ROADMAP_YEARS` (`scripts/build-ks2.mjs`) fail the build without `{roadmap}`; `test/roadmap.spec.ts` checks the pilot pages. Extend both as each course is done.
 - **KS3:** the box is headed "The plan for this unit", and the years listed in `ROADMAP_YEARS` in `scripts/build-ks3.mjs` fail the build without `{roadmap}`. The "Check: ..." sets stay off the "Also on this page" line, like "Check your knowledge"; a renamed section's "Check: ..." heading changes to match, and so does its line in the "Your four areas" box.
 - **A-level Pure and Further Pure:** every topic page (`data-book-page="topic"`) has the plan. `scripts/build-alevel.mjs` and `requireRoadmap: true` in `scripts/build-further.mjs` (an option of `scripts/build-topic-book.mjs`) fail the build for a topic page without `{roadmap}`, and `test/roadmap.spec.ts` loads every topic page of both books at 320px. A renamed section's "Check your knowledge: ..." heading changes to match, and so do the unit tests that find a check set by its heading.
+- **A-level Statistics and Mechanics:** every topic page has the plan. `requireRoadmap: true` in `scripts/build-stats.mjs` and `scripts/build-mech.mjs` fails the build for a topic page without `{roadmap}` (on the Mechanics pages `{page-facts}` writes it), and `test/roadmap.spec.ts` checks every live topic page of both books at 320px.
 
 ## 3. Notation decisions (binding across courses)
 
