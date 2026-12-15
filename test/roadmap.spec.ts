@@ -182,7 +182,7 @@ for (const year of KS2_ROADMAP_YEARS) {
 // "The plan for this unit". The same checks as KS2, one page load per unit at 320px; the many "Check: ..." sets stay off
 // the "Also on this page" line.
 const KS3_UNITS = join(__dirname, '..', 'src/book/ks3/units');
-const KS3_ROADMAP_YEARS = [7, 8];
+const KS3_ROADMAP_YEARS = [7, 8, 9];
 for (const year of KS3_ROADMAP_YEARS) {
   const units = readdirSync(KS3_UNITS).filter((id) => id.startsWith(`y${year}-`) && existsSync(join(KS3_UNITS, id, 'page.html')));
   test(`KS3 Year ${year}: there are units to check`, () => {

@@ -119,7 +119,7 @@ const usage = new Map();
 // Each unit page is built once: the hub reads its question counts from it, and the page list below writes it.
 // Years whose every unit page has the roadmap ("The plan for this unit"). The owner's rollout (14 Dec 2026) adds one year
 // at a time; when all three are here, every KS3 unit has one, and a new unit must too.
-const ROADMAP_YEARS = [7, 8];
+const ROADMAP_YEARS = [7, 8, 9];
 
 const builtUnits = new Map();
 const unitHtml = (u) => {
