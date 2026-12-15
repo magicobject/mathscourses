@@ -76,10 +76,10 @@ const troutT = tStatistic(trout.mean, 21.5, trout.s, 6);
 const backToS = 1.85 * Math.sqrt(7) / tUpper(0.005, 6);
 const largestTwoTailed = tLimit(41.3, 2.5, 10, 0.025, 1, (value) => dp(value, 1));
 const birdseedS = Math.sqrt((21270 - 412 ** 2 / 8) / 7);
-const birdseedT = tStatistic(412 / 8, 49.2, birdseedS, 8);
+const birdseedT = tStatistic(412 / 8, 48, birdseedS, 8);
 const bearing = tLimit(3.86, 0.21, 5, 0.025, 1, threeFigures);
 const burgers = sampleOf([11.2, 12.5, 10.8, 13.1, 11.9, 12.4, 10.6, 12.8, 12.7]);
-const burgerLower = tLimit(burgers.mean, burgers.s, 9, 0.025, -1, threeFigures);
+const burgerUpper = tLimit(burgers.mean, burgers.s, 9, 0.025, 1, (value) => dp(value, 2));
 const oatsT = tStatistic(793.4, 800, 9.6, 12);
 const carrotS = Math.sqrt((400.05 - 63 ** 2 / 10) / 9);
 const carrotT = tStatistic(6.3, 5.9, carrotS, 10);
@@ -107,11 +107,11 @@ const CASES = [
   { q: '11.2 to 14.9', keys: [sf(backToS, 3)], wrongs: [...roundedWrongForms(1.85 * Math.sqrt(7) / printedZ(0.005)), ...roundedWrongForms(1.85 / printedT(0.005, 6))], figures: 3, value: backToS },
   { q: 'mean of 41.3', keys: [dp(largestTwoTailed, 1)], wrongs: [...roundedWrongForms(41.3 + printedZ(0.025) * standardError(2.5, 10)), ...roundedWrongForms(41.3 + printedT(0.05, 9) * standardError(2.5, 10))], places: 1, value: largestTwoTailed },
   // mixed review
-  { q: 'birdseed', keys: [sf(birdseedT, 3)], wrongs: [...roundedWrongForms(2.3 / standardError(Math.sqrt((21270 - 412 ** 2 / 8) / 8), 8)), ...roundedWrongForms(2.3 / birdseedS)], figures: 3, value: birdseedT },
+  { q: 'birdseed', keys: [sf(birdseedT, 3)], wrongs: [...roundedWrongForms(3.5 / standardError(Math.sqrt((21270 - 412 ** 2 / 8) / 8), 8)), ...roundedWrongForms(3.5 / birdseedS)], figures: 3, value: birdseedT },
   { q: 'ball bearings', keys: [sf(bearing, 3)], wrongs: [...roundedWrongForms(3.86 + printedZ(0.025) * standardError(0.21, 5)), ...roundedWrongForms(3.86 + printedT(0.05, 4) * standardError(0.21, 5))], figures: 3, value: bearing },
   // exam style
   { q: '(a)</b> [2 marks] Find {m:s}, to 3', keys: [sf(burgers.s, 3)], wrongs: roundedWrongForms(burgers.sWithN), figures: 3, value: burgers.s },
-  { q: 'mean protein content, to 3', keys: [sf(burgerLower, 3)], wrongs: [...roundedWrongForms(12 - printedZ(0.025) * standardError(burgers.s, 9)), ...roundedWrongForms(12 - printedT(0.025, 8) * burgers.s)], figures: 3, value: burgerLower },
+  { q: 'upper limit of a 95% confidence interval for the mean protein content, to 2', keys: [dp(burgerUpper, 2)], wrongs: [...roundedWrongForms(12 + printedZ(0.025) * standardError(burgers.s, 9)), ...roundedWrongForms(12 + printedT(0.025, 8) * burgers.s)], places: 2, value: burgerUpper },
   { q: '(a)</b> [2 marks] Find the test statistic', keys: [sf(oatsT, 3)], wrongs: roundedWrongForms(-6.6 / 9.6), figures: 3, value: oatsT },
   { q: 'standard deviation of the lengths', keys: [sf(carrotS, 3)], wrongs: roundedWrongForms(Math.sqrt(3.15 / 10)), figures: 3, value: carrotS },
   { q: 'gardener&rsquo;s claim', keys: [sf(carrotT, 3)], wrongs: [...roundedWrongForms(0.4 / standardError(Math.sqrt(3.15 / 10), 10)), ...roundedWrongForms(0.4 / carrotS)], figures: 3, value: carrotT },
@@ -203,10 +203,10 @@ test('the numbers printed in the lessons and worked examples are the recomputed 
   // flip it
   assert.ok(near((18.2 + 21.4) / 2, 19.8) && near(1.6 * Math.sqrt(10) / 2.262, 2.2368, 5e-5) && sf(1.6 * Math.sqrt(10) / tUpper(0.025, 9), 3) === '2.24');
   assert.ok(near(1.796 * standardError(0.9, 12), 0.4666, 5e-5) && near(5.6 + 0.4666, 6.0666) && sf(5.6 + tUpper(0.05, 11) * standardError(0.9, 12), 3) === '6.07');
-  assert.ok(near((30.4 + 33.6) / 2, 32) && near(33.6 - 32, 1.6) && near(1.6 * 3 / 2.306, 2.0815, 5e-5) && dp(1.6 * 3 / tUpper(0.025, 8), 2) === '2.08');
-  assert.ok(near(backToS, 1.3202, 5e-4) && near(standardError(2.5, 10), 0.79057, 5e-6) && near(41.3 + 2.262 * 0.79057, 43.088, 5e-4));
+  assert.ok(near((30.1 + 33.9) / 2, 32) && near(33.9 - 32, 1.9) && near(1.9 * 3 / 2.306, 2.4718, 5e-5) && dp(1.9 * 3 / tUpper(0.025, 8), 2) === '2.47');
+  assert.ok(near(1.85 * Math.sqrt(7) / 3.707, 1.3204, 5e-5) && near(backToS, 1.3204, 5e-4) && near(standardError(2.5, 10), 0.79057, 5e-6) && near(41.3 + 2.262 * 0.79057, 43.088, 5e-4));
   // mixed review
-  assert.ok(near(21270 - 412 ** 2 / 8, 52) && near(52 / 7, 7.4286, 5e-5) && near(birdseedS, 2.7255, 5e-5) && near(standardError(birdseedS, 8), 0.96362, 5e-6) && near(birdseedT, 2.3868, 5e-5));
+  assert.ok(near(21270 - 412 ** 2 / 8, 52) && near(52 / 7, 7.4286, 5e-5) && near(birdseedS, 2.7255, 5e-5) && near(standardError(birdseedS, 8), 0.96362, 5e-6) && near(birdseedT, 3.6321, 5e-5));
   assert.ok(near(standardError(0.21, 5), 0.093915, 5e-7) && near(2.776 * 0.093915, 0.26071, 5e-6) && near(3.86 + 0.26071, 4.1207, 5e-5));
   // exam style
   assert.ok(near(burgers.mean, 12) && near(burgers.squares, 6.8) && near([11.2, 12.5, 10.8, 13.1, 11.9, 12.4, 10.6, 12.8, 12.7].reduce((total, x) => total + x * x, 0), 1302.8) && near(burgers.s, 0.92195, 5e-6));
@@ -220,7 +220,7 @@ test('the numbers printed in the lessons and worked examples are the recomputed 
 
 test('the faded blanks are recomputed', () => {
   const blanks = [...page.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((m) => m[1]);
-  const expected = [12 - 1, 26.4 / 11, 20 - 1, 2.4 / 3, 2.306 * 0.8, 15.2 + 2.306 * 0.8, 3.2 / 4, 2.1 / 0.8, 25 - 1, 2.064 - 1.96, (30.4 + 33.6) / 2, 33.6 - 32];
+  const expected = [12 - 1, 26.4 / 11, 20 - 1, 2.4 / 3, 2.306 * 0.8, 15.2 + 2.306 * 0.8, 3.2 / 4, 2.1 / 0.8, 25 - 1, 2.064 - 1.96, (30.1 + 33.9) / 2, 33.9 - 32];
   assert.deepEqual(blanks, expected.map(exact));
   for (const value of blanks) assert.doesNotMatch(value, /\.\d*0$/, `the blank ${value} has a trailing zero`);
 });
@@ -245,9 +245,9 @@ test('every question that sets a test says its hypotheses in the solution, every
   let checked = 0;
   for (const q of questions) {
     const text = q.text.replace(/<[^>]+>/g, ' ');
-    if (!/\btests?\b|null hypothesis/i.test(text) || /confidence interval/i.test(text)) continue;
+    if (!/\btests?\b|null hypothesis/i.test(text)) continue;
     if (q.keys === null && !/data-type="show"/.test(q.opening)) continue;
-    assert.match(q.solution, /\{m:H_[01]\}/, `no hypotheses in the solution of: ${text.slice(0, 60)}`);
+    assert.match(q.solution, /\{m:H_0\}:/, `no hypotheses in the solution of: ${text.slice(0, 60)}`);
     checked += 1;
   }
   assert.ok(checked >= 10, `${checked} test questions checked`);
@@ -330,7 +330,7 @@ test('no typed key is the result of an earlier worked or faded example, and no q
 test('no question reuses a worked or faded example\'s context or data, on this page or on any other Further Statistics page', () => {
   const questionText = questions.map((q) => q.text.replace(/<[^>]+>/g, ' ')).join(' | ');
   for (const context of [/melting/i, /metal pin/i, /cress|sprout/i, /cartons?/i, /plant food|seedlings?/i, /dental|check-ups?/i]) assert.doesNotMatch(questionText, context, String(context));
-  for (const parameters of ['61.2', '28.9', '102.4', '52.1', '24.3', '18.2', '30.4', '26.4']) assert.ok(!questionText.includes(parameters), parameters);
+  for (const parameters of ['61.2', '28.9', '102.4', '52.1', '24.3', '18.2', '30.1', '26.4']) assert.ok(!questionText.includes(parameters), parameters);
   // the contexts of this page are on no other Further Statistics page
   const others = readdirSync(pageFolder).filter((name) => name.endsWith('.html') && name !== 't-tests.html').map((name) => [name, readFileSync(join(pageFolder, name), 'utf8').replace(/<[^>]+>/g, ' ')]);
   for (const context of [/strawberr/i, /paper crane/i, /\btram\b/i, /\btrout\b/i, /birdseed/i, /ball bearings?/i, /veggie burgers?/i, /porridge/i, /carrots?/i, /laptop/i, /melting point/i, /metal pin/i, /cress/i, /cartons of juice/i, /plant food/i, /check-up/i]) {
@@ -364,7 +364,7 @@ test('the letters keep one meaning each: s and sigma, t and T, and nu only for d
     for (const letter of letters) assert.ok(allowed.includes(letter), `{m:${maths}} uses the letter ${letter}`);
   }
   const lettersParagraph = /<p><b>The letters on this page\.<\/b>[\s\S]*?<\/p>/.exec(page)[0];
-  for (const introduced of ['{m:mu}', '{m:sigma}', '{m:n}', '{m:bar(X)}', '{m:bar(x)}', '{m:s}', '{m:Z}', '{m:z}', '{m:T}', '{m:t}', '{m:nu}', '{m:H_0}', '{m:H_1}']) assert.ok(lettersParagraph.includes(introduced), `${introduced} is in the letters paragraph`);
+  for (const introduced of ['{m:mu}', '{m:sigma}', '{m:n}', '{m:bar(X)}', '{m:bar(x)}', '{m:s}', '{m:Z}', '{m:z}', '{m:T}', '{m:t}', '{m:nu}', '{m:H_0}', '{m:H_1}', '{m:p}']) assert.ok(lettersParagraph.includes(introduced), `${introduced} is in the letters paragraph`);
   assert.match(lettersParagraph, /\{m:s\} is the estimate of \{m:sigma\} from a sample, found with divisor \{m:n-1\}/);
   assert.match(lettersParagraph, /\{m:nu\} \(the Greek letter nu\) is the number of degrees of freedom, and for one sample \{m:nu=n-1\}/);
   // nu is only ever a number of degrees of freedom: nu, nu = n - 1, or nu = a number

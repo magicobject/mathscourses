@@ -45,7 +45,7 @@ export const FIGURES = {
     xTickStep: 2,
     id: 'type-errors-power-alternative',
     title: 'A bar chart of the count if H1 is true, with the values outside the critical region hatched',
-    desc: 'Twenty-one thin bars, at x = 0 to 20, tallest at x = 7 and 8 and spread more widely to the right than the chart for H0. The bars from x = 0 to 9 are hatched: they are the values outside the critical region, and they hold most of the bars. Their total is the probability of a Type II error.',
+    desc: 'Twenty-one thin bars, at x = 0 to 20, tallest at x = 7 and 8 and spread more widely to the right than the chart for H0. The bars from x = 0 to 9 are hatched: they are the values outside the critical region, and they hold most of the probability. Their total is the probability of a Type II error.',
   }),
   'type-errors-power-curves': () => twoNormalCurves({
     nullCurve: NORMAL_NULL,

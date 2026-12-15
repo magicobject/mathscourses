@@ -5,7 +5,7 @@
       <span class="eyebrow">Hypothesis tests &middot; Part 2</span>
       <h1>Type I and Type II errors, and power</h1>
       <p class="lead">An airport scanner flags a bag that holds nothing wrong, and sometimes lets a bag with a prohibited item through. Any test that decides from a sample can go wrong in these two different ways, and a test cannot avoid both. This page names the two errors, works out the probability of each for binomial, Poisson and normal tests, defines the power of a test as the chance that it finds a real change, shows how the level and the sample size trade one error against the other, and then works backwards from the power wanted to the sample size needed.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the page on size and power functions, which works out the power for every value of the parameter at once. At university, designing a study starts from the power wanted.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the page on size and power functions, which works out the power for every value of the parameter at once. At university, designing a study often starts from the power wanted.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Type I and Type II errors, and power</span></nav>
     {page-facts}
-    <p><b>The letters on this page.</b> {m:alpha} (alpha) is the probability of a Type I error, and {m:beta} (beta) is the probability of a Type II error. The power of a test is {m:1-beta}. {m:H_0} is the null hypothesis and {m:H_1} is the alternative hypothesis. {m:X} is the count in a binomial or Poisson test, with {m:p} the probability of success of a binomial variable and {m:lambda} the mean of a Poisson variable. In a test of a normal mean, {m:mu} is the population mean, {m:sigma} is its known standard deviation, {m:n} is the sample size and {m:bar(X)} is the sample mean. {m:c} is a critical value, {m:Z sim N(0, 1)} is a standard normal variable and {m:z} is a value of it.</p>
+    <p><b>The letters on this page.</b> {m:alpha} (alpha) is the probability of a Type I error, and {m:beta} (beta) is the probability of a Type II error. The power of a test is {m:1-beta}. {m:H_0} is the null hypothesis and {m:H_1} is the alternative hypothesis. {m:X} is the count in a binomial or Poisson test, with {m:p} the probability of success of a binomial variable and {m:lambda} the mean of a Poisson variable. In a test of a normal mean, {m:mu} is the population mean, {m:sigma} is its known standard deviation, {m:n} is the sample size and {m:bar(X)} is the sample mean. {m:c} is a critical value, {m:Z sim N(0, 1)} is a standard normal variable and {m:z} is a value of it. {m:k} is a whole number in {m:P(X<=k)}, the largest count left out of a critical region. In the lesson on sample size, {m:mu_0} is the mean in {m:H_0}, {m:mu_1} is the true mean, {m:delta} is the distance between them, {m:z_(alpha)} is the value of {m:z} with the level above it, and {m:z_(beta)} is the value of {m:z} with {m:beta} above it.</p>
     <p><b>What to watch for.</b> A Type I error can happen only when {m:H_0} is true, and a Type II error only when {m:H_0} is false. A test never makes both at once, and the probability of each is worked out under a different assumption.</p>
     <p><b>Who needs this page.</b> This page is for AQA and Edexcel. OCR A and OCR MEI do not list Type I and Type II errors, so their students can skip it. Within the page, lessons 1 and 2 are for every student; lessons 3 to 6 and Flip it are for AQA A-level and Edexcel.</p>
     <p><b>Reading the table.</b> The table of normal percentage points is in a box you can open in lesson 4. A column gives the probability in the upper tail, and the number in that column is the value {m:z} with that probability above it.</p>
@@ -211,14 +211,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: Type I errors and the significance level</h2>
-    <div class="q" data-answers="0.0335" data-mode="value">
-      <p class="qtext">A box office takes bookings at a mean rate of 3 a minute, and a manager thinks an advert has raised it. {m:H_0}: {m:lambda=3} and {m:H_1}: {m:lambda>3}, using the count {m:X} of bookings in one minute, with critical region {m:X>=7}. Find the probability of a Type I error, to 4 decimal places. Type the number only.</p>
+    <div class="q" data-answers="0.0166" data-mode="value">
+      <p class="qtext">A box office takes bookings at a mean rate of 2 a minute, and a manager thinks an advert has raised it. {m:H_0}: {m:lambda=2} and {m:H_1}: {m:lambda>2}, using the count {m:X} of bookings in one minute, with critical region {m:X>=6}. Find the probability of a Type I error, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Which distribution does X have if H0 is true?</li><li>Add the probabilities of the values in the critical region, using the cumulative function.</li></ol>
       <ul class="wrong">
-        <li data-if="0.0119;0.012;0.011905">That is {m:1-P(X<=7)}, which is {m:P(X>=8)}. The region includes 7, so take away {m:P(X<=6)}.</li>
+        <li data-if="0.00453;0.0045;0.004534">That is {m:1-P(X<=6)}, which is {m:P(X>=7)}. The region includes 6, so take away {m:P(X<=5)}.</li>
       </ul>
       <div class="solution">
-        <p>If {m:H_0} is true, {m:X sim "Po"(3)}. {m:alpha=P(X>=7)=1-P(X<=6)=0.033509}, which is 0.0335.</p>
+        <p>If {m:H_0} is true, {m:X sim "Po"(2)}. {m:alpha=P(X>=6)=1-P(X<=5)=0.016564}, which is 0.0166.</p>
       </div>
     </div>
     <div class="q" data-answers="0.0468" data-mode="value">
@@ -414,7 +414,7 @@
         <li data-if="254;254.11;254.11225">That adds the multiple of the standard error. H1 says the mean is lower, so the critical region is below 250.</li>
       </ul>
       <div class="solution">
-        <p>The standard error is {m:frac(15, sqrt(36))=2.5}. {m:c=250-1.6449*2.5=245.8878}, which is 245.89 to 2 decimal places.</p>
+        <p>{m:H_0}: {m:mu=250} and {m:H_1}: {m:mu<250}. The standard error is {m:frac(15, sqrt(36))=2.5}. {m:c=250-1.6449*2.5=245.8878}, which is 245.89 to 2 decimal places.</p>
       </div>
     </div>
     <div class="q" data-answers="0.0253" data-mode="value">
@@ -423,9 +423,10 @@
       <ul class="wrong">
         <li data-if="0.975;0.97;0.9747">That takes the wrong side of the critical value. A Type II error is a sample mean above it, and this is the probability below it.</li>
         <li data-if="0.05">That is the probability of a Type I error. A Type II error uses the true mean, 241, and not the value in H0.</li>
+        <li data-if="0.0252;0.025;0.02523">You used the rounded {m:c}. Keep the unrounded critical value, or at least 4 decimal places of it, until the end.</li>
       </ul>
       <div class="solution">
-        <p>The standard error is 2.5 and {m:c=250-1.6449*2.5=245.8878}. If the true mean is 241, {m:bar(X) sim N(241, 2.5^2)}, and {m:z=frac(245.8878-241, 2.5)=1.9551}. {m:beta=P(Z>1.9551)=0.025283}, which is 0.0253.</p>
+        <p>{m:H_0}: {m:mu=250} and {m:H_1}: {m:mu<250}. The standard error is 2.5 and {m:c=250-1.6449*2.5=245.8878}. If the true mean is 241, {m:bar(X) sim N(241, 2.5^2)}, and {m:z=frac(245.8878-241, 2.5)=1.9551}. {m:beta=P(Z>1.9551)=0.025283}, which is 0.0253.</p>
       </div>
     </div>
     <div class="q" data-type="mc">
@@ -448,7 +449,7 @@
         <li data-if="0.1">That is the probability of a Type I error. A Type II error uses the true mean, 46.</li>
       </ul>
       <div class="solution">
-        <p>The standard error is {m:frac(5, sqrt(20))=1.1180}. {m:c=42+1.2816*1.1180=43.4329}. If the true mean is 46, {m:z=frac(43.4329-46, 1.1180)=-2.2961}, so {m:beta=P(Z<-2.2961)=0.010833}, which is 0.0108.</p>
+        <p>{m:H_0}: {m:mu=42} and {m:H_1}: {m:mu>42}. The standard error is {m:frac(5, sqrt(20))=1.1180}. {m:c=42+1.2816*1.1180=43.4329}. If the true mean is 46, {m:z=frac(43.4329-46, 1.1180)=-2.2961}, so {m:beta=P(Z<-2.2961)=0.010833}, which is 0.0108.</p>
       </div>
     </div>
   </div>
@@ -514,14 +515,14 @@
         <p>Power is the probability of rejecting {m:H_0} when it is false, {m:1-beta}. A Type I error is about rejecting a true {m:H_0}.</p>
       </div>
     </div>
-    <div class="q" data-answers="0.6695" data-mode="value">
+    <div class="q" data-answers="0.6695;0.6694" data-mode="value">
       <p class="qtext">A tea blender says that its bags hold 18 g of leaf on average, with a known standard deviation of 2.4 g. A buyer tests {m:H_0}: {m:mu=18} against {m:H_1}: {m:mu<18} on 25 bags at the 5% level. Find the power of the test if the true mean is 17 g, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Find the critical value under H0, then the probability of a sample mean in the critical region under the true mean.</li><li>Or find the probability of a Type II error and take it away from 1.</li></ol>
       <ul class="wrong">
         <li data-if="0.331;0.33;0.3305">That is the probability of a Type II error. The power is 1 minus it.</li>
       </ul>
       <div class="solution">
-        <p>The standard error is {m:frac(2.4, sqrt(25))=0.48} and {m:c=18-1.6449*0.48=17.2104}. If the true mean is 17, {m:z=frac(17.2104-17, 0.48)=0.4384}, so the power is {m:P(bar(X)<c)=P(Z<0.4384)=0.669481}, which is 0.6695.</p>
+        <p>{m:H_0}: {m:mu=18} and {m:H_1}: {m:mu<18}. The standard error is {m:frac(2.4, sqrt(25))=0.48} and {m:c=18-1.6449*0.48=17.2104}. If the true mean is 17, {m:z=frac(17.2104-17, 0.48)=0.4384}, so the power is {m:P(bar(X)<c)=P(Z<0.4384)=0.669481}, which is 0.6695.</p>
       </div>
     </div>
     <div class="q" data-answers="0.3712" data-mode="value">
@@ -604,7 +605,7 @@
         <li data-if="0.102;0.1;0.1017">That is the probability of a Type II error. The power is 1 minus it.</li>
       </ul>
       <div class="solution">
-        <p>The standard error is {m:frac(2.4, sqrt(49))=0.3429} and {m:c=18-1.6449*0.3429=17.4360}. If the true mean is 17, {m:z=frac(17.4360-17, 0.3429)=1.2718}, so the power is {m:P(Z<1.2718)=0.898280}, which is 0.8983.</p>
+        <p>{m:H_0}: {m:mu=18} and {m:H_1}: {m:mu<18}. The standard error is {m:frac(2.4, sqrt(49))=0.3429} and {m:c=18-1.6449*0.3429=17.4360}. If the true mean is 17, {m:z=frac(17.4360-17, 0.3429)=1.2718}, so the power is {m:P(Z<1.2718)=0.898280}, which is 0.8983.</p>
       </div>
     </div>
     <div class="q" data-type="mc">
@@ -631,6 +632,7 @@
       <div class="flip-side"><h3>Forwards</h3><p>From the sample size, the level and the true mean, the probability of a Type II error and the power.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From the level and the power wanted, the sample size needed, or the smallest change that the test can find.</p></div>
     </div>
+    <p><b>An example first.</b> A one-tailed test at the 5% level has a known standard deviation of 9, and it is to find a shift in the mean of 6 with power 0.9. The level gives the value 1.6449 and the power gives 1.2816, and together they are 2.9265. The shift of 6 is that many standard errors, so {m:frac(9, sqrt(n))*2.9265=6}, which gives {m:sqrt(n)=2.9265*frac(9, 6)=4.3898} and {m:n=19.27}. Round up to 20.</p>
     <div class="key">
       <p><b>Key idea:</b> for a one-tailed test of a normal mean with a known {m:sigma}, the critical value is {m:z_(alpha)} standard errors from {m:mu_0} and also {m:z_(beta)} standard errors from the true mean {m:mu_1}. Put those together.</p>
       <ul class="tick">
@@ -668,7 +670,7 @@
         <li data-if="53">That rounds down. A sample of 53 has power slightly below 0.9, so round up to the next whole number.</li>
       </ul>
       <div class="solution">
-        <p>{m:n >= (2.9265*frac(10, 4))^2=7.3163^2=53.53}, so the smallest sample size is 54.</p>
+        <p>{m:H_0}: {m:mu=mu_0} and {m:H_1}: {m:mu>mu_0}, taking the upper tail (the lower tail is the same by symmetry). {m:n >= (2.9265*frac(10, 4))^2=7.3163^2=53.53}, so the smallest sample size is 54.</p>
       </div>
     </div>
     <div class="q" data-answers="3.66" data-mode="value">
@@ -678,7 +680,7 @@
         <li data-if="2.06;2.056125">That uses only the value for the level. The shift must cover the distance to the critical value and the distance from it to the true mean.</li>
       </ul>
       <div class="solution">
-        <p>The standard error is {m:frac(5, sqrt(16))=1.25}. {m:delta=2.9265*1.25=3.6581}, which is 3.66 to 2 decimal places.</p>
+        <p>{m:H_0}: {m:mu=mu_0} and {m:H_1}: {m:mu>mu_0}, taking the upper tail (the lower tail is the same by symmetry). The standard error is {m:frac(5, sqrt(16))=1.25}. {m:delta=2.9265*1.25=3.6581}, which is 3.66 to 2 decimal places.</p>
       </div>
     </div>
     <div class="q" data-type="mc">
@@ -786,14 +788,14 @@
         <p>If the true mean is 8.5, {m:X sim "Po"(8.5)}. {m:beta=P(X<=11)=0.848662}, which is 0.8487.</p>
       </div>
     </div>
-    <div class="q" data-answers="0.8466" data-mode="value">
+    <div class="q" data-answers="0.8466;0.8465" data-mode="value">
       <p class="qtext">A ribbon maker says that its rolls are 10 m long on average, with a known standard deviation of 1.2 m. A test of {m:H_0}: {m:mu=10} against {m:H_1}: {m:mu<10} uses 16 rolls at the 5% level. Find the power of the test if the true mean is 9.2 m, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Find the standard error and the critical value under H0.</li><li>The power is the probability of a sample mean in the critical region, under the true mean.</li></ol>
       <ul class="wrong">
         <li data-if="0.153;0.15;0.1534">That is the probability of a Type II error. The power is 1 minus it.</li>
       </ul>
       <div class="solution">
-        <p>The standard error is {m:frac(1.2, sqrt(16))=0.3} and {m:c=10-1.6449*0.3=9.5065}. If the true mean is 9.2, {m:z=frac(9.5065-9.2, 0.3)=1.0218}, so the power is {m:P(Z<1.0218)=0.846565}, which is 0.8466.</p>
+        <p>{m:H_0}: {m:mu=10} and {m:H_1}: {m:mu<10}. The standard error is {m:frac(1.2, sqrt(16))=0.3} and {m:c=10-1.6449*0.3=9.5065}. If the true mean is 9.2, {m:z=frac(9.5065-9.2, 0.3)=1.0218}, so the power is {m:P(Z<1.0218)=0.846565}, which is 0.8466.</p>
       </div>
     </div>
     <div class="q" data-type="mc">
@@ -818,7 +820,7 @@
     <h3>Question 1 (8 marks) [AQA A-level, Edexcel]</h3>
     <p>A cinema kiosk says that 25% of its customers buy a large popcorn, and a manager thinks a promotion has raised it. She asks 20 randomly chosen customers, and uses {m:X}, the number who buy a large popcorn, to test {m:H_0}: {m:p=0.25} against {m:H_1}: {m:p>0.25} at the 5% level.</p>
     <div class="q" data-answers="9" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Find the critical region of the test, as its smallest count. Type the whole number, then write the working on paper and open the mark scheme.</p>
+      <p class="qtext"><b>(a)</b> [3 marks] Find the critical region of the test, as its smallest count. Type the whole number, then write the working on paper and open the mark scheme. <em>(AS-level content: Type I error.)</em></p>
       <ol class="ladder"><li>Which distribution does X have if H0 is true?</li><li>Find the probability of each possible region until it goes above the level.</li></ol>
       <ul class="wrong">
         <li data-if="8">That region has a probability above 0.05. Check the probability of X at least 8 against the level.</li>
@@ -829,7 +831,7 @@
       </div>
     </div>
     <div class="q" data-answers="0.0409" data-mode="value" data-marks="1">
-      <p class="qtext"><b>(b)</b> [1 mark] Find the probability of a Type I error, to 4 decimal places. Type the answer, then open the mark scheme.</p>
+      <p class="qtext"><b>(b)</b> [1 mark] Find the probability of a Type I error, to 4 decimal places. Type the answer, then open the mark scheme. <em>(AS-level content: Type I error.)</em></p>
       <ol class="ladder"><li>The probability of a Type I error is the probability of the critical region if H0 is true.</li></ol>
       <ul class="wrong">
         <li data-if="0.05">That is the significance level the test was set at. The probability of a Type I error is the actual probability of the region, which is below it.</li>
@@ -866,7 +868,7 @@
     <h3>Question 2 (7 marks) [AQA A-level, Edexcel]</h3>
     <p>A harbour master says that 8 ships an hour arrive on average. After a new route opens, she thinks it has risen, and tests {m:H_0}: {m:lambda=8} against {m:H_1}: {m:lambda>8} at the 5% level, using the number {m:X} of arrivals in one hour.</p>
     <div class="q" data-answers="14" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Find the smallest value of {m:c} such that the critical region {m:X>=c} has a probability of at most 0.05 if {m:H_0} is true. Type the whole number, then write the working on paper and open the mark scheme.</p>
+      <p class="qtext"><b>(a)</b> [3 marks] Find the smallest value of {m:c} such that the critical region {m:X>=c} has a probability of at most 0.05 if {m:H_0} is true. Type the whole number, then write the working on paper and open the mark scheme. <em>(AS-level content: Type I error.)</em></p>
       <ol class="ladder"><li>Which distribution does X have if H0 is true?</li><li>Find the probability of each possible region until it goes above the level.</li></ol>
       <ul class="wrong">
         <li data-if="13">That region has a probability above 0.05. Check the probability of X at least 13 against the level.</li>
@@ -888,7 +890,7 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Describe, in the situation of the harbour, a Type I error, and state its probability. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(c)</b> [2 marks] Describe, in the situation of the harbour, a Type I error, and state its probability. Write your answer on paper, then open the mark scheme. <em>(AS-level content: Type I error.)</em></p>
       <ol class="ladder"><li>A Type I error rejects H0 when it is true. What is H0 here?</li><li>Its probability is the probability of the critical region if H0 is true.</li></ol>
       <div class="solution">
         <p>A Type I error is concluding that the mean number of ships an hour has risen when it has not. Its probability is {m:P(X>=14)=0.0342}.</p>
@@ -904,7 +906,7 @@
         <li data-if="39.8;39.78;39.7755">That uses the standard deviation of one bulb, 5. The sample mean varies less: use the standard error.</li>
       </ul>
       <div class="solution">
-        <p>The standard error is {m:frac(5, sqrt(16))=1.25}. {m:c=48-1.6449*1.25=45.9439}, which is 45.94.</p>
+        <p>{m:H_0}: {m:mu=48} and {m:H_1}: {m:mu<48}. The standard error is {m:frac(5, sqrt(16))=1.25}. {m:c=48-1.6449*1.25=45.9439}, which is 45.94.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:48-1.6449*frac(5, sqrt(16))}</li><li><b>A1</b> for 45.94</li></ul>
       </div>
     </div>
@@ -913,9 +915,10 @@
       <ol class="ladder"><li>Under the true mean, the sample mean has the same standard error and a different mean.</li><li>A Type II error is a sample mean above the critical value.</li></ol>
       <ul class="wrong">
         <li data-if="0.775;0.77;0.7749">That is the power: the probability of a sample mean below the critical value. A Type II error is a sample mean above it.</li>
+        <li data-if="0.226;0.23;0.22603">You used the rounded {m:c}. Keep the unrounded critical value, or at least 4 decimal places of it, until the end.</li>
       </ul>
       <div class="solution">
-        <p>If the true mean is 45, {m:bar(X) sim N(45, 1.25^2)}. {m:z=frac(45.9439-45, 1.25)=0.7551}, so {m:beta=P(Z>0.7551)=0.225081}, which is 0.2251.</p>
+        <p>{m:H_0}: {m:mu=48} and {m:H_1}: {m:mu<48}. If the true mean is 45, {m:bar(X) sim N(45, 1.25^2)}. {m:z=frac(45.9439-45, 1.25)=0.7551}, so {m:beta=P(Z>0.7551)=0.225081}, which is 0.2251.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:P(bar(X)>c)} with {m:bar(X) sim N(45, 1.25^2)}</li><li><b>A1</b> for 0.2251</li></ul>
       </div>
     </div>
@@ -936,7 +939,7 @@
         <li data-if="56">That rounds down. A sample of 56 has power slightly below 0.9, so round up to the next whole number.</li>
       </ul>
       <div class="solution">
-        <p>{m:z=1.6449} for the level and {m:z=1.2816} for {m:beta=0.1}. {m:n >= (2.9265*frac(9, 3.5))^2=7.5253^2=56.63}, so the smallest sample size is 57.</p>
+        <p>{m:H_0}: {m:mu=mu_0} and {m:H_1}: {m:mu<mu_0}. {m:z=1.6449} for the level and {m:z=1.2816} for {m:beta=0.1}. {m:n >= (2.9265*frac(9, 3.5))^2=7.5253^2=56.63}, so the smallest sample size is 57.</p>
         <ul class="markscheme"><li><b>B1</b> for 1.6449 and 1.2816</li><li><b>M1</b> for {m:(2.9265*frac(9, 3.5))^2}</li><li><b>A1</b> for 57</li></ul>
       </div>
     </div>

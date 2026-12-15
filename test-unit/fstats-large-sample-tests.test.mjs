@@ -110,7 +110,7 @@ const CASES = [
   // flip it
   { q: 'treadmill', keys: [dp(gym, 1)], wrongs: [...roundedWrongForms(45.5 + 1.96 * 1.4), ...roundedWrongForms(45.5 + 1.645 * 14)], places: 1, value: gym },
   { q: 'smallest sample size for which a gap of 2 is significant', keys: [String(wholeSample(8, 2, 0.025))], wrongs: [String(wholeSample(8, 2, 0.025) - 1), ...roundedWrongForms((1.96 * 8 / 2) ** 2)] },
-  { q: 'tanks is 120 litres', keys: [dp(tank, 1)], wrongs: [...roundedWrongForms(120 - 1.645 * 2.5), ...roundedWrongForms(120 - 2.326 * 37.5)], places: 1, value: tank },
+  { q: 'tanks is 120 litres', keys: [dp(tank, 1)], wrongs: [...roundedWrongForms(120 - 1.645 * 2.5, { places: [1] }), ...roundedWrongForms(120 - 2.326 * 37.5)], places: 1, value: tank },
   // mixed review
   { q: 'medicine maker', keys: [dp(tabletP, 4)], wrongs: [dp(2 * tabletP, 4), dp(1 - tabletP, 4)], places: 4, value: tabletP },
   { q: 'steel washers', keys: [sf(washer, 3)], wrongs: [...roundedWrongForms(8.04 - 1.96 * 0.012), ...roundedWrongForms(8.04 - 2.576 * 0.12)], figures: 3, value: washer },
@@ -120,7 +120,7 @@ const CASES = [
   { q: '(a)</b> [2 marks] Find the test statistic, to 3 significant figures', keys: [sf(bottleZ, 3)], wrongs: roundedWrongForms(-1.05 / 5), figures: 3, value: bottleZ },
   { q: '(a)</b> [3 marks] Find the upper limit of a 95% confidence interval', keys: [sf(recycleUpper, 3)], wrongs: [...roundedWrongForms(19.3 + 1.645 * 0.3), ...roundedWrongForms(19.3 + 1.96 * 3.6)], figures: 3, value: recycleUpper },
   { q: '(c)</b> [2 marks] Take {m:s=3.6} again', keys: [String(wholeSample(3.6, 0.8, 0.025))], wrongs: [String(wholeSample(3.6, 0.8, 0.025) - 1), ...roundedWrongForms((1.96 * 3.6 / 0.8) ** 2)] },
-  { q: '(a)</b> [2 marks] Find the estimate {m:s}', keys: [sf(lunchS, 3)], wrongs: roundedWrongForms(Math.sqrt(sumOfSquaredDeviations(150, 6480, 283810) / 150)), figures: 3, value: lunchS },
+  { q: '(a)</b> [2 marks] Find the estimate {m:s}', keys: [sf(lunchS, 4)], wrongs: roundedWrongForms(Math.sqrt(sumOfSquaredDeviations(150, 6480, 283810) / 150)), figures: 4, value: lunchS },
   { q: '(b)</b> [3 marks] A parent thinks', keys: [dp(lunchP, 4)], wrongs: [dp(lunchP / 2, 4)], places: 4, value: lunchP },
 ];
 
@@ -243,9 +243,10 @@ test('every question that sets a test says its hypotheses in the solution, and t
   let checked = 0;
   for (const q of questions) {
     const text = q.text.replace(/<[^>]+>/g, ' ');
-    if (!/\btests?\b|p-value|null hypothesis/i.test(text) || /confidence interval/i.test(text)) continue;
+    if (!/\btests?\b|p-value|null hypothesis/i.test(text)) continue;
     if (q.keys === null && !/data-type="show"/.test(q.block.slice(0, 60))) continue;
-    assert.match(q.solution, /\{m:H_[01]\}/, `no hypotheses in the solution of: ${text.slice(0, 60)}`);
+    if (/test statistic of 2\.31/.test(text)) continue; // a bare table-reading question: no claim to state
+    assert.match(q.solution, /\{m:H_0\}:/, `no hypotheses in the solution of: ${text.slice(0, 60)}`);
     checked += 1;
   }
   assert.ok(checked >= 14, `${checked} test questions checked`);
@@ -453,7 +454,7 @@ test('the page links back to the topics it builds on, the facts match the needs,
   // the page uses only topics its needs list reaches: later pages are not linked, and the t-distribution is not named
   const body = page.replace(/<section class="hero book-hero">[\s\S]*?<\/section>/, ' ').replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(body, /exponential distribution|continuous random|chi-squared|probability density|degrees of freedom|t-distribution|paired|two-sample/i);
-  assert.doesNotMatch(page, /href="(?!index|central-limit-theorem|estimators)[a-z-]+\.html/);
+  assert.doesNotMatch(page, /href="(?!index|central-limit-theorem|confidence-intervals|estimators)[a-z-]+\.html/);
   assert.doesNotMatch(page, /\{term:(?!test-statistic\||large-sample-test\||standard-error\||p-value\||critical-value\||critical-region\|)/);
 });
 

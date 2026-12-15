@@ -84,6 +84,12 @@ const pastaNine = normalTest({ mu0: 500, sigma: 6, n: 9, level: 0.05, mu1: 497, 
 const pastaThirtySix = normalTest({ mu0: 500, sigma: 6, n: 36, level: 0.05, mu1: 497, tail: 'lower' });
 const pastaTen = normalTest({ mu0: 500, sigma: 6, n: 9, level: 0.1, mu1: 495, tail: 'lower' });
 
+/** A critical value as a student writes it, to 2 decimal places. */
+const roundedCriticalValue = (criticalValue) => Number(criticalValue.toFixed(2));
+/** The keys of a power to 4 decimal places: the rounded value, and the same value cut off at 4 places. A power is
+ * 1 - beta, and a student who rounds beta to 4 places first, or who cuts off, finishes 0.0001 away. */
+const powerKeys = (power) => [dp(power, 4), dp(Math.floor(power * 1e4) / 1e4, 4)];
+
 const popcornLevel = binomialUpper(20, 0.25, 9);
 const popcornBeta = binomialCdf(8, 20, 0.4);
 const harbourLevel = poissonUpper(8, 14);
@@ -96,7 +102,7 @@ const CASES = [
   { q: 'N(60, 12^2)', keys: [dp(1 - normalCdf((64 - 60) / standardError(12, 16)), 4)], wrongs: roundedWrongForms(1 - normalCdf((64 - 60) / 12)), places: 4, value: 1 - normalCdf(4 / 3) },
   { q: '"Po"(3.4)', keys: [dp(poissonCdf(4, 3.4), 4)], wrongs: roundedWrongForms(poissonCdf(3, 3.4)), places: 4, value: poissonCdf(4, 3.4) },
   // lesson 2
-  { q: 'A box office', keys: [dp(poissonUpper(3, 7), 4)], wrongs: roundedWrongForms(poissonUpper(3, 8)), places: 4, value: poissonUpper(3, 7) },
+  { q: 'A box office', keys: [dp(poissonUpper(2, 6), 4)], wrongs: roundedWrongForms(poissonUpper(2, 7)), places: 4, value: poissonUpper(2, 6) },
   { q: 'A tombola organiser', keys: [dp(binomialUpper(25, 0.2, 9), 4)], wrongs: roundedWrongForms(binomialUpper(25, 0.2, 10)), places: 4, value: binomialUpper(25, 0.2, 9) },
   { q: 'At a fair', keys: [dp(2 * binomialCdf(2, 12, 0.5), 4)], wrongs: roundedWrongForms(binomialCdf(2, 12, 0.5)), places: 4, value: 2 * binomialCdf(2, 12, 0.5) },
   // lesson 3
@@ -106,11 +112,11 @@ const CASES = [
   { q: 'A bag of 24 sweets', keys: [dp(binomialCdf(16, 24, 0.7), 4)], wrongs: roundedWrongForms(1 - binomialCdf(16, 24, 0.7)), places: 4, value: binomialCdf(16, 24, 0.7) },
   // lesson 4
   { q: 'granola maker', keys: [dp(cerealCritical.c, 2)], wrongs: [...roundedWrongForms(250 - printedZ(0.05) * 15, { places: [2] }), ...roundedWrongForms(250 + printedZ(0.05) * 2.5, { places: [2] })], places: 2, value: cerealCritical.c },
-  { q: 'For the granola test above', keys: [dp(cerealBeta.beta, 4)], wrongs: [...roundedWrongForms(1 - cerealBeta.beta), '0.05'], places: 4, value: cerealBeta.beta },
+  { q: 'For the granola test above', keys: [dp(cerealBeta.beta, 4)], wrongs: [...roundedWrongForms(1 - cerealBeta.beta), '0.05', ...roundedWrongForms(1 - normalCdf((roundedCriticalValue(cerealBeta.c) - 241) / cerealBeta.se))], places: 4, value: cerealBeta.beta },
   { q: 'solar panel', keys: [dp(solarBeta.beta, 4)], wrongs: [...roundedWrongForms(1 - solarBeta.beta), '0.1'], places: 4, value: solarBeta.beta },
   // lesson 5
   { q: 'with 16 trials', keys: [dp(binomialUpper(16, 0.5, 8), 4)], wrongs: [...roundedWrongForms(binomialCdf(7, 16, 0.5)), ...roundedWrongForms(binomialUpper(16, 0.25, 8))], places: 4, value: binomialUpper(16, 0.5, 8) },
-  { q: 'tea blender', keys: [dp(teaPower.power, 4)], wrongs: roundedWrongForms(teaPower.beta), places: 4, value: teaPower.power },
+  { q: 'tea blender', keys: powerKeys(teaPower.power), wrongs: roundedWrongForms(teaPower.beta), places: 4, value: teaPower.power },
   { q: 'turbine faults', keys: [dp(poissonUpper(4, 5), 4)], wrongs: [...roundedWrongForms(poissonCdf(4, 4)), ...roundedWrongForms(poissonUpper(1.5, 5))], places: 4, value: poissonUpper(4, 5) },
   // lesson 6
   { q: 'with 30 trials', keys: [dp(binomialCdf(9, 30, 0.4), 4)], wrongs: roundedWrongForms(binomialCdf(10, 30, 0.4)), places: 4, value: binomialCdf(9, 30, 0.4) },
@@ -121,7 +127,7 @@ const CASES = [
   // mixed review
   { q: 'A dairy', keys: [dp(binomialUpper(20, 0.15, 7), 4)], wrongs: roundedWrongForms(binomialUpper(20, 0.15, 6)), places: 4, value: binomialUpper(20, 0.15, 7) },
   { q: 'A railway signal', keys: [dp(poissonCdf(11, 8.5), 4)], wrongs: roundedWrongForms(1 - poissonCdf(11, 8.5)), places: 4, value: poissonCdf(11, 8.5) },
-  { q: 'ribbon maker', keys: [dp(ribbon.power, 4)], wrongs: roundedWrongForms(ribbon.beta), places: 4, value: ribbon.power },
+  { q: 'ribbon maker', keys: powerKeys(ribbon.power), wrongs: roundedWrongForms(ribbon.beta), places: 4, value: ribbon.power },
   // exam style
   { q: 'as its smallest count', keys: ['9'], wrongs: ['8'] },
   { q: '(b)</b> [1 mark] Find the probability of a Type I error', keys: [dp(popcornLevel, 4)], wrongs: ['0.05'], places: 4, value: popcornLevel },
@@ -129,7 +135,7 @@ const CASES = [
   { q: '(a)</b> [3 marks] Find the smallest value of', keys: ['14'], wrongs: ['13'] },
   { q: 'The true mean is now 11 ships', keys: [dp(harbourBeta, 4)], wrongs: roundedWrongForms(1 - harbourBeta), places: 4, value: harbourBeta },
   { q: '(a)</b> [2 marks] Find the critical value', keys: [dp(bulbs.c, 2)], wrongs: roundedWrongForms(48 - printedZ(0.05) * 5, { places: [2] }), places: 2, value: bulbs.c },
-  { q: 'The true mean is 45 hundred hours', keys: [dp(bulbs.beta, 4)], wrongs: roundedWrongForms(bulbs.power), places: 4, value: bulbs.beta },
+  { q: 'The true mean is 45 hundred hours', keys: [dp(bulbs.beta, 4)], wrongs: [...roundedWrongForms(bulbs.power), ...roundedWrongForms(1 - normalCdf((roundedCriticalValue(bulbs.c) - 45) / bulbs.se))], places: 4, value: bulbs.beta },
   { q: 'smallest sample size for the study', keys: ['57'], wrongs: ['56'], count: sampleSizeFor({ sigma: 9, shift: 3.5, level: 0.05, beta: 0.1 }) },
 ];
 
@@ -281,9 +287,14 @@ test('every question that sets a test says its hypotheses in the solution, every
     if (!/\btests?\b|null hypothesis|critical region/i.test(text)) continue;
     if (q.keys === null && !/data-type="show"/.test(q.opening)) continue;
     if (!/\{m:H_[01]\}|\{m:mu=|\{m:lambda=|\{m:p=/.test(q.text)) continue;
+    if (/\{m:mu=/.test(q.text)) assert.match(q.solution, /\{m:H_0\}: \{m:mu=[^}]*\} and \{m:H_1\}: \{m:mu[<>]/, `no hypotheses in the solution of: ${text.slice(0, 60)}`);
     checked += 1;
   }
   assert.ok(checked >= 15, `${checked} test questions checked`);
+  // every solution that works with a normal sample mean states the hypotheses, whether the question or its set-up gives them
+  const normalMeanSolutions = questions.filter((q) => q.solution !== "" && /\{m:c=|\{m:z=|\{m:delta=/.test(q.solution) && /Type I|power|level|test|critical|sample size/.test(q.text) && !/"Po"|B\(/.test(q.solution));
+  assert.ok(normalMeanSolutions.length >= 9, `${normalMeanSolutions.length} normal-mean solutions`);
+  for (const q of normalMeanSolutions) assert.match(q.solution, /\{m:H_0\}: \{m:mu=[^}]*\} and \{m:H_1\}: \{m:mu[<>]/, `no hypotheses in the solution of: ${q.text.replace(/<[^>]+>/g, ' ').slice(0, 60)}`);
   const conclusions = [...page.matchAll(/There (?:is evidence|is not enough evidence) at the \d+% level/g)];
   assert.ok(conclusions.length >= 0);
   assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /\baccept(?:ed|s)? (?:H|the null)/i);
@@ -379,7 +390,7 @@ test('the letters keep one meaning each: alpha and beta the two error probabilit
     for (const letter of letters) assert.ok(allowed.includes(letter), `{m:${maths}} uses the letter ${letter}`);
   }
   const lettersParagraph = /<p><b>The letters on this page\.<\/b>[\s\S]*?<\/p>/.exec(page)[0];
-  for (const introduced of ['{m:alpha}', '{m:beta}', '{m:1-beta}', '{m:H_0}', '{m:H_1}', '{m:X}', '{m:p}', '{m:lambda}', '{m:mu}', '{m:sigma}', '{m:n}', '{m:bar(X)}', '{m:c}', '{m:Z sim N(0, 1)}', '{m:z}']) assert.ok(lettersParagraph.includes(introduced), `${introduced} is in the letters paragraph`);
+  for (const introduced of ['{m:alpha}', '{m:beta}', '{m:1-beta}', '{m:H_0}', '{m:H_1}', '{m:X}', '{m:p}', '{m:lambda}', '{m:mu}', '{m:sigma}', '{m:n}', '{m:bar(X)}', '{m:c}', '{m:Z sim N(0, 1)}', '{m:z}', '{m:k}', '{m:mu_0}', '{m:mu_1}', '{m:delta}', '{m:z_(alpha)}', '{m:z_(beta)}']) assert.ok(lettersParagraph.includes(introduced), `${introduced} is in the letters paragraph`);
   // alpha is only ever a Type I probability and beta a Type II one: neither stands for a level or a power in a formula
   for (const maths of mathOf.filter((m) => /alpha|beta/.test(m))) assert.doesNotMatch(maths, /alpha=power|beta=power|1-alpha=beta/, `{m:${maths}}`);
   assert.doesNotMatch(page, /\{m:H_[01][^}]*bar\(x\)/);
@@ -518,4 +529,13 @@ test('no key equals a number printed in its own question', () => {
     const given = q.text.replace(/<[^>]+>/g, ' ');
     assert.ok(!new RegExp(`(?<![\\d.])${key.replace('.', '\\.')}(?![\\d]|\\.\\d)`).test(given), `${key} is printed in: ${given.slice(0, 60)}`);
   }
+});
+
+test('the Type I parts that AS students can do are tagged, and the sample-size lesson opens with a number example before its letters', () => {
+  const tagged = questions.filter((q) => q.text.includes('AS-level content: Type I error'));
+  assert.deepEqual(tagged.map((q) => q.text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 13).trim()), ['(a) [3 marks]', '(b) [1 mark]', '(a) [3 marks]', '(c) [2 marks]']);
+  assert.ok(tagged.every((q) => /Type I error|critical region/.test(q.text)), 'only Type I questions are tagged');
+  const lesson = page.slice(page.indexOf('<h2>Flip it: from the power wanted back to the sample size</h2>'));
+  assert.ok(lesson.indexOf('<b>An example first.</b>') > 0 && lesson.indexOf('<b>An example first.</b>') < lesson.indexOf('<b>Key idea:</b>'), 'the number example comes before the key idea with its letters');
+  assert.ok(near(((printedZ(0.05) + printedZ(0.1)) * 9 / 6) ** 2, 19.27, 5e-3) && near((printedZ(0.05) + printedZ(0.1)) * 9 / 6, 4.3898, 5e-5), 'the example sample size');
 });

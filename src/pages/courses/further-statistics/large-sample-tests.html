@@ -5,7 +5,7 @@
       <span class="eyebrow">Hypothesis tests &middot; Part 2</span>
       <h1>Testing a mean with a large sample</h1>
       <p class="lead">A company says that its songs last 210 seconds on average. You time 100 of them at random and find a mean of 218. Is that evidence against the claim, or the ordinary wobble of a sample mean? In A-level Statistics you answered this when the population was normal and its standard deviation was known. This page drops both conditions. For a large random sample, the central limit theorem lets you treat the sample mean as normal, and the estimate s stands in for the unknown standard deviation. It then builds the test statistic, decides with a p-value or a critical value, says which assumptions were needed, and shows that a test and a confidence interval give the same decision.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the page on comparing two means, which tests a difference between two means with the same kind of statistic. At university, tests like this are the everyday tool for judging a change in a large data set.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the page on comparing two means, which tests a difference between two means with the same kind of statistic. At university, tests like this are often the everyday tool for judging a change in a large data set.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -255,7 +255,7 @@
     </div>
     <div class="q" data-answers="-2.8" data-mode="value">
       <p class="qtext">A paint maker says that its tins hold 2.5 litres on average, and a customer thinks they hold less. A random sample of 64 tins has a mean of 2.43 and {m:s=0.2}. Find the test statistic. Give the exact value. Type the number only.</p>
-      <ol class="ladder"><li>The estimated standard error uses {m:s} and the square root of the sample size.</li><li>The sample mean is below the claim, so the statistic is negative.</li></ol>
+      <ol class="ladder"><li>The estimated standard error uses {m:s} and the square root of the sample size.</li><li>Is the sample mean above or below the claim, and what does that make the sign of the statistic?</li></ol>
       <ul class="wrong">
         <li data-if="-0.35">That divides by {m:s}, the spread of single tins. Divide by the estimated standard error.</li>
         <li data-if="2.8">That has the wrong sign. The sample mean is below the claim, so the test statistic is negative.</li>
@@ -483,7 +483,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Tests and confidence intervals agree</h2>
-    <p><b>An example first.</b> In lesson 2 the reaction times gave a test statistic of 2.06, which is beyond 1.96. The same data can be turned into an interval for the mean: the sample mean plus and minus 1.96 estimated standard errors. If the claimed mean is outside that interval, the claim is further than 1.96 standard errors from the sample mean, which is exactly what a statistic beyond 1.96 says. So the two give the same decision.</p>
+    <p><b>An example first.</b> In lesson 2 the reaction times gave a test statistic of 2.06, which is beyond 1.96. The same data can be turned into a <a href="confidence-intervals.html">confidence interval</a> for the mean: the sample mean plus and minus 1.96 estimated standard errors. If the claimed mean is outside that interval, the claim is further than 1.96 standard errors from the sample mean, which is exactly what a statistic beyond 1.96 says. So the two give the same decision.</p>
     <div class="key">
       <p><b>Key idea:</b> a two-tailed test at the 5% level and a 95% interval for {m:mu} agree.</p>
       <ul class="tick">
@@ -518,7 +518,7 @@
     <h2>Check your knowledge: tests and confidence intervals agree</h2>
     <div class="q" data-answers="59.2" data-mode="value">
       <p class="qtext">A scooter hire firm records the time, in minutes, that its scooters take to charge. A random sample of 196 scooters has a mean of 60.4 and {m:s=8.4}. Find the lower limit of a 95% confidence interval for the mean charging time. Give your answer to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Find the estimated standard error from {m:s} and the sample size.</li><li>Take 1.96 standard errors away from the sample mean.</li></ol>
+      <ol class="ladder"><li>Find the estimated standard error from {m:s} and the sample size.</li><li>Which multiple of the estimated standard error gives a 95% interval, and is the lower limit above or below the sample mean?</li></ol>
       <ul class="wrong">
         <li data-if="43.9;43.94;43.936">That uses {m:s} in place of the estimated standard error. Divide {m:s} by the square root of the sample size first.</li>
         <li data-if="59.4;59.41;59.413">That uses 1.645, the value with 5% in one tail. A 95% interval has 2.5% in each tail, which needs a larger multiple.</li>
@@ -634,14 +634,14 @@
         <li data-if="61.5;61.47;61.4656">That is the value before rounding. A sample size is a whole number, and it must be at least this, so round up.</li>
       </ul>
       <div class="solution">
-        <p>{m:H_0} is rejected when {m:frac(2, 8/sqrt(n))>1.96}, so {m:sqrt(n)>frac(1.96*8, 2)=7.84} and {m:n>7.84^2=61.47}. The smallest sample size is 62.</p>
+        <p>{m:H_0}: the mean equals the claimed mean, and {m:H_1}: it does not. {m:H_0} is rejected when {m:frac(2, 8/sqrt(n))>1.96}, so {m:sqrt(n)>frac(1.96*8, 2)=7.84} and {m:n>7.84^2=61.47}. The smallest sample size is 62.</p>
       </div>
     </div>
     <div class="q" data-answers="114.2" data-mode="value">
       <p class="qtext">A bottler claims that the mean fill of its tanks is 120 litres, and an inspector thinks it is less. A random sample of 225 tanks is to be taken and {m:s=37.5} is expected. At the 1% level, find the greatest sample mean that rejects {m:H_0}. Give your answer to 1 decimal place. Type the number only.</p>
       <ol class="ladder"><li>Find the estimated standard error, then the critical value at 1% for one tail.</li><li>The test is at the lower end, so subtract.</li></ol>
       <ul class="wrong">
-        <li data-if="116;115.89;115.8875">That uses the value for 5%. At the 1% level the critical value is further out.</li>
+        <li data-if="116;115.89;115.8875;115.9">That uses the value for 5%. At the 1% level the critical value is further out.</li>
         <li data-if="32.8;32.77;32.775">That leaves out the division by the square root of the sample size. The gap is a multiple of the estimated standard error.</li>
       </ul>
       <div class="solution">
@@ -812,7 +812,7 @@
     <p>A squash maker says that its bottles contain 500 ml on average, and a consumer group thinks they contain less. A random sample of 90 bottles has a mean of 498.95 ml and {m:s=5}.</p>
     <div class="q" data-answers="-1.99" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Find the test statistic, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Find the estimated standard error from {m:s} and the sample size.</li><li>The sample mean is below the claim, so the statistic is negative.</li></ol>
+      <ol class="ladder"><li>Find the estimated standard error from {m:s} and the sample size.</li><li>Is the sample mean above or below the claim, and what does that make the sign of the statistic?</li></ol>
       <ul class="wrong">
         <li data-if="-0.21">That divides by {m:s}, the spread of single bottles. Divide by the estimated standard error.</li>
       </ul>
@@ -870,10 +870,10 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] The lower limit of the interval is 18.712. Use the interval to say what a two-tailed test of the council&rsquo;s claim of 20 kg would decide at the 5% level. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(b)</b> [2 marks] Find the lower limit in the same way and use the interval to say what a two-tailed test of the council&rsquo;s claim of 20 kg would decide at the 5% level. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Is 20 inside the interval, or outside it?</li><li>A two-tailed test at 5% matches a 95% interval.</li></ol>
       <div class="solution">
-        <p>20 is above the upper limit, so it is outside the interval. A two-tailed test at the 5% level rejects the claim: there is evidence at the 5% level to suggest that the mean is not 20 kg.</p>
+        <p>{m:H_0}: {m:mu=20} and {m:H_1}: {m:mu != 20}. The lower limit is {m:19.3-0.588=18.712}, so the interval is 18.7 to 19.9. 20 is above the upper limit, so it is outside the interval. A two-tailed test at the 5% level rejects the claim: there is evidence at the 5% level to suggest that the mean is not 20 kg.</p>
         <ul class="markscheme"><li><b>B1</b> for 20 is outside the interval</li><li><b>B1</b> for reject {m:H_0}, as the two-tailed test at 5% matches the 95% interval</li></ul>
       </div>
     </div>
@@ -885,21 +885,21 @@
         <li data-if="77.8;77.79;77.7924">That is the value before rounding. A sample size is a whole number, and it must be at least this, so round up.</li>
       </ul>
       <div class="solution">
-        <p>{m:H_0} is rejected when the gap is at least 1.96 estimated standard errors, so {m:sqrt(n)>frac(1.96*3.6, 0.8)=8.82}, so {m:n>8.82^2=77.8}. The smallest sample size is 78.</p>
+        <p>{m:H_0}: {m:mu=20} and {m:H_1}: {m:mu != 20}. {m:H_0} is rejected when the gap is at least 1.96 estimated standard errors, so {m:sqrt(n)>frac(1.96*3.6, 0.8)=8.82}, so {m:n>8.82^2=77.8}. The smallest sample size is 78.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:frac(1.96*3.6, 0.8)} and squaring the value</li><li><b>A1</b> for 78</li></ul>
       </div>
     </div>
     <h3>Question 4 (6 marks)</h3>
     <p>A school says that pupils take 42.5 minutes on average to eat lunch. The times, in minutes, of a random sample of 150 pupils have {m:sum x=6480} and {m:sum x^2=283810}.</p>
-    <div class="q" data-answers="5.1" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Find the estimate {m:s} of the standard deviation, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+    <div class="q" data-answers="5.099" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the estimate {m:s} of the standard deviation, to 4 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Find the sum of squared deviations from the totals.</li><li>Divide by one less than the sample size, then take the square root.</li></ol>
       <ul class="wrong">
         <li data-if="5.08;5.082">That finds {m:s^2} with divisor {m:n}. The estimate {m:s} uses divisor {m:n-1}.</li>
       </ul>
       <div class="solution">
-        <p>The sum of squared deviations is {m:283810-frac(6480^2, 150)=3874}, so {m:s^2=frac(3874, 149)=26} and {m:s=5.099}, which is 5.1.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:283810-frac(6480^2, 150)}</li><li><b>A1</b> for 5.1</li></ul>
+        <p>The sum of squared deviations is {m:283810-frac(6480^2, 150)=3874}, so {m:s^2=frac(3874, 149)=26} and {m:s=5.099}, to 4 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:283810-frac(6480^2, 150)}</li><li><b>A1</b> for 5.099</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.0927" data-mode="value" data-marks="3">
