@@ -5,9 +5,9 @@ import { test, expect } from './support/fixtures';
 import { ALL_PAGES } from './support/pages';
 import { FSTATS_BOOK_PATH, FSTATS_PAGES, FSTATS_TOPICS, FSTATS_TOPIC_DATA } from './support/fstats-pages';
 
-// The Further Statistics book (docs/further-statistics-plan.md, section 10). Until the links stage (batch 12) it is linked from no page and
-// is not in the sitemap; its pages are indexable like the other books' (no noindex, no title that says preview or pilot), its teacher
-// answer keys are noindex, and nothing is sent anywhere.
+// The Further Statistics book (docs/further-statistics-plan.md, section 10). Since the links stage (batch 12) the home page, the Courses
+// page and the A-level Statistics home page link to it once each, and its pages are in the sitemap; its pages are indexable like the
+// other books' (no noindex, no title that says preview or pilot), its teacher answer keys are noindex, and nothing is sent anywhere.
 const PUBLIC = join(__dirname, '..', 'public');
 const BOOK_FOLDER = join(PUBLIC, 'courses', 'further-statistics');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -17,14 +17,23 @@ async function violations(page: import('@playwright/test').Page) {
   return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`);
 }
 
-test.describe('the Further Statistics book is not linked yet, is indexable, and its answer keys stay noindex', () => {
-  test('no page of the site links to it, and the sitemap does not list it', async ({ page }) => {
+test.describe('the Further Statistics book is public: linked from the home, Courses and A-level Statistics pages only, indexed, and its answer keys stay noindex', () => {
+  test('only the home page, the Courses page and the A-level Statistics home page link to it, once each, to its home page; the sitemap lists every page of the book', async ({ page }) => {
     const toBook = 'a[href*="further-statistics"]';
-    for (const path of [...ALL_PAGES.map((p) => p.path), '/courses/', '/courses/a-level-statistics/', '/courses/further-pure/', '/404.html']) {
+    const linkedFrom: Record<string, string> = { '/index.html': 'courses/further-statistics/', '/courses/': 'further-statistics/', '/courses/a-level-statistics/': '../further-statistics/' };
+    const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/a-level-statistics/', '/courses/a-level-mechanics/', '/courses/further-pure/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
+    for (const path of [...ALL_PAGES.map((p) => p.path), ...otherHubs]) {
       await page.goto(path);
-      await expect(page.locator(toBook), `${path} links to the Further Statistics book`).toHaveCount(0);
+      const expected = linkedFrom[path];
+      await expect(page.locator(toBook), `${path} links to the Further Statistics book`).toHaveCount(expected ? 1 : 0);
+      if (expected) await expect(page.locator(toBook)).toHaveAttribute('href', expected);
     }
-    expect(readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8')).not.toContain('further-statistics');
+    const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
+    const listed = [...sitemap.matchAll(/<loc>https:\/\/mathscourses\.uk\/courses\/further-statistics\/([^<]*)<\/loc>/g)].map((found) => found[1]);
+    const expectedPages = ['', ...FSTATS_PAGES.map((p) => p.path.replace(FSTATS_BOOK_PATH, '')).filter((name) => name !== '')];
+    expect(listed.sort(), 'the home page, boards, glossary, tables and every live topic: no answer key').toEqual(expectedPages.sort());
+    expect(sitemap).not.toMatch(/further-statistics\/key\//);
+    expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);
   });
 
   test('the teacher answer keys stay noindex', async ({ page }) => {

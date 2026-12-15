@@ -103,18 +103,22 @@ test('the resolver links an A-level Statistics or Further Pure page only when it
   for (const topic of FSTATS_EXTERNAL_BOOKS.al.topics) assert.equal('href' in resolveExternal('al', topic.id), topic.status === 'live', `al:${topic.id}`);
 });
 
-test('the hub, the glossary and the tables are the only non-topic pages, and every page file belongs to a topic or to them', () => {
+test('the hub, the glossary, the tables and the boards page are the only non-topic pages, and every page file belongs to a topic or to them', () => {
   const hubIds = FSTATS_PAGES.map((p) => p.slug.replace('courses/further-statistics/', ''));
-  assert.deepEqual(hubIds, ['index', 'glossary', 'tables']);
+  assert.deepEqual(hubIds, ['index', 'glossary', 'tables', 'boards']);
   const pageIds = readdirSync(PAGES).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, ''));
   assert.doesNotThrow(() => checkEveryPageHasATopic(pageIds, TOPICS.map((t) => t.id), hubIds, FSTATS));
 });
 
-test('until the links stage (plan batch 12) the book is linked from nowhere and is not in the sitemap', () => {
+test('since the links stage (plan batch 12) the book is linked once from the home page, the Courses page and the A-level Statistics home page, and every page is in the sitemap', () => {
   for (const file of ['src/pages/index.html', 'src/pages/courses/index.html', 'src/pages/courses/a-level-statistics/index.html']) {
-    assert.ok(!readFileSync(join(root, file), 'utf8').includes('further-statistics'), `${file} does not link to the course yet`);
+    assert.equal(readFileSync(join(root, file), 'utf8').split('further-statistics/').length - 1, 1, `${file} links to the course once`);
   }
-  assert.ok(!readFileSync(join(root, 'public/sitemap.xml'), 'utf8').includes('further-statistics'), 'not in the sitemap');
+  const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
+  for (const page of [...FSTATS_PAGES.map((p) => p.slug.replace('courses/further-statistics/', '')), ...TOPICS.map((t) => t.id)]) {
+    const path = page === 'index' ? '' : `${page}.html`;
+    assert.ok(sitemap.includes(`<loc>https://mathscourses.uk/courses/further-statistics/${path}</loc>`), `${page} is in the sitemap`);
+  }
   assert.equal(readFileSync(join(root, 'src/pages.config.mjs'), 'utf8').includes('further-statistics'), false, 'not in the feedback form\'s page list');
 });
 
