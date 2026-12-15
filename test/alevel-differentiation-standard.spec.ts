@@ -181,6 +181,8 @@ const wave1 = sols(waveD, 0.01, 6)[0];
 const alpha = Math.atan2(4, 3);
 const R = Math.hypot(3, 4);
 const NCHECKS: NCheck[] = [
+  // y = 3cos(5x): y' = -3*5 sin(5x) and y'' = -3*5^2 cos(5x), which is -5^2 times y
+  { find: 'The curve is y=3 cos(5x). Differentiate twice', answer: -(5 ** 2), slips: [{ typed: '25', calc: 5 ** 2, says: /lost a minus sign/ }, { typed: '-75', calc: -3 * 5 ** 2, says: /divide by 3/ }] },
   { find: 'Solve e^x=5', answer: sols((x) => Math.exp(x) - 5, -5, 5), slips: [{ typed: 'e^5', calc: Math.exp(5), says: /raised e to the power 5/ }] },
   { find: 'close to. Type only the number.'.slice(0, 0) + 'sin(8*theta), 2*theta', answer: 4, slips: [{ typed: '1', calc: 1, says: /value of frac\(sin\(theta\), theta\)/ }, { typed: '0.25', calc: 0.25, says: /upside down/ }] },
   { find: 'Write ln 6+ln 2 as a single logarithm', answer: ln(12), slips: [{ typed: 'ln8', calc: ln(8), says: /adds the numbers/ }] },

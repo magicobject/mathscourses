@@ -524,6 +524,17 @@ test('the page has the structure the A-level books ask for', () => {
   assert.ok(QUESTIONS.length >= 30, `${QUESTIONS.length} questions`);
   assert.ok((SOURCE.match(/<h2>Check your knowledge/g) ?? []).length >= 6);
   assert.equal((SOURCE.match(/<section class="flip-section">/g) ?? []).length, 1);
+  // Every check set follows a section of its own, so the plan at the top lists what it practises.
+  const headings = [...SOURCE.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
+  headings.forEach((heading, index) => {
+    if (index > 0 && heading.startsWith('Check your knowledge')) {
+      assert.ok(!headings[index - 1].startsWith('Check your knowledge'), `"${heading}" has no section of its own before it`);
+    }
+  });
+  const lessons = headings.filter((heading) => /^\d+\. /.test(heading));
+  assert.deepEqual(lessons.map((heading) => Number(heading.split('.')[0])), lessons.map((_, index) => index + 1), 'the lessons are numbered in order');
+  assert.equal(lessons.at(-1), '7. Outliers in the data set');
+  assert.equal(headings[headings.indexOf('7. Outliers in the data set') + 1], 'Check your knowledge: outliers in the data set');
   for (const q of QUESTIONS) {
     assert.match(q.block, /<ol class="ladder">/, q.text.slice(0, 50));
     assert.match(q.block, /<div class="solution">/, q.text.slice(0, 50));

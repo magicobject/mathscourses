@@ -288,6 +288,13 @@ test('every typed answer is recomputed, and each wrong answer is the slip its me
     { line: lineThrough(4, 8, 3 * 2 ** 2), says: /used frac\(dy, dt\) as the gradient/ },
     { line: lineThrough(4, 8, -1 / slope5), says: /equation of the normal/ },
   ]);
+  const fxN = (t: number) => 3 * t;
+  const fyN = (t: number) => t * t;
+  const slopeN = gradParametric(fxN, fyN, 1);
+  line('normal to the curve x=3t, y=t^2 at the point where t=1', lineThrough(fxN(1), fyN(1), -1 / slopeN), [
+    { line: lineThrough(fxN(1), fyN(1), slopeN), says: /equation of the tangent/ },
+    { line: lineThrough(fxN(1), fyN(1), -1 / (2 * 1)), says: /used frac\(dy, dt\) as the gradient/ },
+  ]);
   const fx6 = (t: number) => t * t + 1;
   const fy6 = (t: number) => t ** 3 - 12 * t;
   const dydt6 = (t: number) => (fy6(t + H) - fy6(t - H)) / (2 * H);
@@ -414,7 +421,7 @@ test('every typed answer is recomputed, and each wrong answer is the slip its me
   // ---------- every typed question has been claimed ----------
   const unclaimed = QUESTIONS.filter((q) => !/data-type="mc"/.test(q.block) && !claimed.has(q)).map((q) => q.plain.slice(0, 60));
   expect(unclaimed, 'typed questions that this test does not recompute').toEqual([]);
-  expect(QUESTIONS.filter((q) => !/data-type="mc"/.test(q.block)).length).toBe(39);
+  expect(QUESTIONS.filter((q) => !/data-type="mc"/.test(q.block)).length).toBe(40);
 });
 
 test('the multiple-choice keys are decided from the maths', () => {
@@ -707,7 +714,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   expect(SOURCE).not.toMatch(/\b(just|simply|obviously|easy|easily|clearly)\b/i);
   expect(SOURCE).not.toMatch(/data-[a-z-]+="[^"]*[<>][^"]*"/);
   expect(SOURCE).not.toMatch(/\{m:[^}]*&[a-z]+;/);
-  expect(QUESTIONS.length).toBe(51);
+  expect(QUESTIONS.length).toBe(52);
   expect(QUESTIONS.length).toBeGreaterThanOrEqual(30);
   for (const q of QUESTIONS) {
     expect((q.block.match(/class="solution"/g) ?? []).length, q.plain.slice(0, 40)).toBe(1);
@@ -757,7 +764,7 @@ test('the page at its own address: the built page has its figures, its answer bo
   await page.goto('/courses/a-level/differentiation-implicit-param.html');
   await expect(page.locator('h1')).toHaveText('Implicit and parametric differentiation');
   expect(await page.locator('main svg.graph-svg').count()).toBe(9);
-  expect(await page.locator('.q').count()).toBe(51);
+  expect(await page.locator('.q').count()).toBe(52);
   const text = await page.locator('main').innerText();
   expect(text).not.toMatch(/\{m:|\{fig:|\{term:|\{prereqs\}|\{words\}|\{unlocks\}/);
   // the first typed question accepts its key
