@@ -259,6 +259,7 @@ const CHECKS: Check[] = [
   set('Solve abs(2x+4) >= 6', (x) => A(2 * x + 4) >= 6, setString((x) => A(2 * x + 4) >= 6), [{ value: setString((x) => A(2 * x + 4) <= 6), says: /abs\(2x\+4\) <= 6/ }, { value: setString((x) => A(2 * x + 4) > 6), says: /end points are included/ }]),
   set('Solve abs(3x-3) < 9', (x) => A(3 * x - 3) < 9, setString((x) => A(3 * x - 3) < 9), [{ value: setString((x) => A(3 * x) < 9), says: /did not add 3 to every part/ }]),
   set('Solve abs(5-2x) <= 7', (x) => A(5 - 2 * x) <= 7, setString((x) => A(5 - 2 * x) <= 7), [{ value: setString((x) => A(5 - 2 * x) >= 7), says: /abs\(5-2x\) >= 7/ }, { value: setString((x) => A(5 - 2 * x) < 7), says: /end points are included/ }]),
+  set('Solve abs(x-5) < x-1', (x) => A(x - 5) < x - 1, setString((x) => A(x - 5) < x - 1), [{ value: setString((x) => x < 3), says: /wrong side of the meeting point/ }, { value: setString((x) => x > 3 && x < 5), says: /kept only the case/ }]),
   val('How many integers x satisfy abs(x-1) <= 3', String(intCount((n) => A(n - 1) <= 3)), [{ value: String(intCount((n) => A(n - 1) < 3)), says: /left out the end points/ }]),
   // ----- 6. within a distance -----
   set('Solve abs(x-10) < 4', (x) => A(x - 10) < 4, setString((x) => A(x - 10) < 4), [{ value: setString((x) => x > 10 && x < 14), says: /added 4 but did not take 4 away/ }, { value: setString((x) => A(x) < 4), says: /abs\(x\) < 4/ }]),
@@ -1168,7 +1169,7 @@ test('the page has eight numbered lessons in order, each with a Key idea, worked
     expect((sec.match(/class="worked"/g) ?? []).length, `${name}: worked examples`).toBeGreaterThanOrEqual(3);
   }
   // every lesson has a Check-your-knowledge set after it, and there is one for flip-it and one for the mixed review
-  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(10);
+  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(11);
 });
 
 test('the skip link goes to the first lesson heading (heading ids are cut at 40 characters)', () => {
@@ -1207,7 +1208,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   for (const area of [/x\^2-3x\+1/, /area of triangle ABC/, /f\^\(-1\)\(5\)/, /x\^2-2x-3 > 0/]) expect(text).toMatch(area);
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(11); // the warm-up and ten check sets
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(12); // the warm-up and eleven check sets (one is more practice on earlier sections)
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary, and the new terms are Year 2', async () => {

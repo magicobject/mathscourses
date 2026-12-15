@@ -140,6 +140,7 @@ const CHECKS: Check[] = [
   { find: 'first term 7 and common difference 4. Find u_10', answer: s(terms(7, 4, 10)[9]), slips: [{ value: s(7 + 10 * 4), says: /a\+nd, which takes 10 steps/ }] },
   { find: 'Find the common difference of the arithmetic sequence 20, 17, 14, 11', answer: s(17 - 20), slips: [{ value: s(20 - 17), says: /wrong way round/ }] },
   { find: 'Find the 30th term of the arithmetic sequence 5, 9, 13', answer: s(terms(5, 9 - 5, 30)[29]), slips: [{ value: s(5 + 30 * 4), says: /a\+nd, which takes 30 steps/ }, { value: s(29 * 4), says: /did not add the first term/ }] },
+  { find: 'u_1=9 and u_(n+1)=u_n-4. Find u_20', answer: s(Array.from({ length: 19 }).reduce((u: number) => u - 4, 9)), slips: [{ value: s(9 - 4 * 20), says: /a\+nd, which takes 20 steps/ }, { value: s(9 + 19 * 4), says: /common difference is -4/ }] },
   { find: 'u_3=14 and u_8=39. Find a and d', answer: findAD(3, 14, 8, 39).join(','), slips: [{ value: [...findAD(3, 14, 8, 39)].reverse().join(','), says: /swapped a and d/ }, { value: `${14 - findAD(3, 14, 8, 39)[1]},${findAD(3, 14, 8, 39)[1]}`, says: /only one step/ }] },
   { find: 'The picture shows the first five terms of an arithmetic sequence. Find the 40th term', answer: s(terms(AQ, DQ, 40)[39]), slips: [{ value: s(AQ + 40 * DQ), says: /a\+nd, which takes 40 steps/ }, { value: s(39 * DQ), says: /did not add the first term/ }] },
   // 2. using the nth term
@@ -221,8 +222,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     for (let i = 0; i < vals.length; i += 1) for (let j = i + 1; j < vals.length; j += 1) if (sameValue(vals[i], vals[j], 1e-4) && !/kr\+3/.test(c.find) ) problems.push(`${c.find}: two slips share the value ${vals[i]}`);
   }
   for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
-  expect(CHECKS.length).toBe(49);
-  expect(qs.length).toBe(60);
+  expect(CHECKS.length).toBe(50);
+  expect(qs.length).toBe(61);
   expect(qs.filter((q) => q.type === 'mc').length).toBe(9);
   expect(qs.filter((q) => q.type === 'show').length).toBe(2);
   expect(problems).toEqual([]);
@@ -1145,7 +1146,7 @@ test('the page has six numbered lessons in order, each with a Key idea, worked e
     expect(sec, `${name}: a faded example`).toContain('class="worked faded"');
     expect((sec.match(/class="worked"/g) ?? []).length, `${name}: worked examples`).toBeGreaterThanOrEqual(4);
   }
-  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(8);
+  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(9);
 });
 
 test('the skip link goes to the first lesson heading (heading ids are cut at 40 characters)', () => {
@@ -1189,7 +1190,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect(examQs.every((q) => /data-marks="\d"/.test(q))).toBe(true);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(9); // the warm-up, six lesson sets, the flip set and the mixed review
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(10); // the warm-up, six lesson sets, the flip set, the mixed review and more practice on earlier sections
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary, and the new terms are Year 2 in the sequences strand', async () => {
