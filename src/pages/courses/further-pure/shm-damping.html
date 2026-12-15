@@ -262,7 +262,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>2. Damping: reading the three cases from the roots</h2>
+    <h2>2. The three cases of damping</h2>
     <p>A real spring loses energy to friction or air resistance. A common model is a damping force that opposes the motion and is proportional to the speed: {m:c frac(dx, dt)}, with {m:c>0}. With Hooke&rsquo;s law for the spring, Newton&rsquo;s second law gives {m:M frac(d^2x, dt^2)=-k x-c frac(dx, dt)}, that is {m:M frac(d^2x, dt^2)+c frac(dx, dt)+k x=0}. In general, write {m:a frac(d^2x, dt^2)+b frac(dx, dt)+c x=0}, with {m:a}, {m:b} and {m:c} all positive. Take care with the letter {m:c}: in the spring model it is the damping constant, which is the middle coefficient {m:b} of the general form, and in the general form {m:c} is the constant term, which is the stiffness {m:k}. Each question says which equation it means. The letter {m:m} is kept for the auxiliary equation, and the mass is written {m:M}. You solve the equation by the auxiliary equation {m:a m^2+b m+c=0}, and the <em>discriminant</em> {m:b^2-4a c} decides what kind of motion you get.</p>
     <div class="key">
       <p><b>Key idea:</b> the three cases are the three kinds of root. <b>Light damping</b>: {m:b^2-4a c<0}, complex roots {m:-p plusminus q i}, and {m:x=e^(-p t)(A cos q t+B sin q t)}, an oscillation that dies away. <b>Critical damping</b>: {m:b^2-4a c=0}, a repeated root {m:-p}, and {m:x=(A+B t)e^(-p t)}, no oscillation, the fastest return to rest. <b>Heavy damping</b>: {m:b^2-4a c>0}, two different real roots, both negative, and {m:x=A e^(m_1 t)+B e^(m_2 t)}, no oscillation and a slower return. In every case {m:p=frac(b, 2a)} for the first two, and the motion dies away because every root has a negative real part.</p>
@@ -334,7 +334,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: damping and the roots</h2>
+    <h2>Check your knowledge: the three cases of damping</h2>
     <div class="q" data-answers="-36" data-mode="value">
       <p class="qtext">Find the discriminant {m:b^2-4a c} of {m:frac(d^2x, dt^2)+4 frac(dx, dt)+13x=0}. Type only the number.</p>
       <ol class="ladder"><li>{m:a=1}, {m:b=4} and {m:c=13}.</li><li>{m:b^2=16}.</li></ol>
@@ -424,7 +424,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Light damping: the decaying oscillation</h2>
+    <h2>3. Light damping</h2>
     <p>With light damping the roots are {m:-p plusminus q i}, and the motion is {m:x=e^(-p t)(A cos q t+B sin q t)}. The bracket oscillates as in SHM, and the factor {m:e^(-p t)} squeezes it. Writing the bracket as one cosine, {m:A cos q t+B sin q t=R cos(q t-alpha)} with {m:R=sqrt(A^2+B^2)}, gives {m:x=R e^(-p t)cos(q t-alpha)}. The curves {m:x=plusminus R e^(-p t)} are the <b>envelope</b>: the motion stays between them and touches each in turn.</p>
     <div class="key">
       <p><b>Key idea:</b> for roots {m:-p plusminus q i}, the equation is {m:frac(d^2x, dt^2)+2p frac(dx, dt)+(p^2+q^2)x=0}. The starting values give {m:x(0)=A} and {m:frac(dx, dt)=-p A+q B} at {m:t=0}. The motion is not exactly periodic, but it repeats its shape: the <b>pseudo-period</b> is {m:T=frac(2 pi, q)}, the time between successive maxima, and {m:x(t+T)=e^(-p T)x(t)}. So <b>successive maxima</b> are a constant fraction {m:e^(-p T)} of the one before, and the motion crosses the axis every {m:frac(T, 2)}. The oscillation is slower than the undamped motion with the same {m:a} and {m:c}, because {m:q} is smaller than the undamped {m:omega}.</p>
@@ -592,7 +592,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Critical and heavy damping: no oscillation</h2>
+    <h2>4. Critical and heavy damping</h2>
     <p>When the damping is critical or heavy the motion does not oscillate. It can pass through the equilibrium position {m:x=0} at most <em>once</em>, and then it creeps back. Engineers choose critical damping when they want a system to settle as fast as possible without swinging: a door closer, a car&rsquo;s shock absorber and the needle of a meter are all designed to be close to critical.</p>
     <div class="key">
       <p><b>Key idea:</b> critical damping gives {m:x=(A+B t)e^(-p t)}. It crosses {m:x=0} only if {m:A+B t=0} for some {m:t>0}, that is when {m:A} and {m:B} have opposite signs, at {m:t=-frac(A, B)}. Heavy damping gives {m:x=A e^(m_1 t)+B e^(m_2 t)}, with {m:m_1>m_2} and both negative. It crosses {m:x=0} when {m:e^((m_1-m_2)t)=-frac(B, A)}, which has at most one solution. For large {m:t} the term with the root nearer to zero, {m:A e^(m_1 t)}, dominates (if {m:A} is not 0), so the motion dies away like {m:e^(m_1 t)}. For the same {m:a} and {m:c}, critical damping returns to rest the fastest without oscillating, and heavier damping is slower.</p>

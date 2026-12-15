@@ -192,8 +192,8 @@ test.describe('the maths is drawn and the page is navigable', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-the-2-by-2-inverse$/);
-    await expect(page.locator('#s-1-the-2-by-2-inverse')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-the-inverse-when-the-determinant-is-1$/);
+    await expect(page.locator('#s-1-the-inverse-when-the-determinant-is-1')).toBeVisible();
   });
 
   test('the topic it builds on is linked and opens', async ({ page }) => {

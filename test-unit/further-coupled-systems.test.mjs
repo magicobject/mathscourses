@@ -326,7 +326,7 @@ number('gives {m:x\'\'+4x\'+3x=k}', () => fitEquation(NINE, 12, 7, 'x', [() => 1
 number('Given {m:x=12} and {m:y=7} when {m:t=0}, find {m:B}', () => fitBasis((t) => xAt(NINE, 12, 7, t) - stateAt(NINE, 12, 7, 40).x, [expOf(-1), expOf(-3)])[1], { '5/2': () => solveLinear([[1, 1], [1, -1]], [12, 7])[1] }, L4);
 number('Find {m:x} when {m:t=1}', () => xAt(NINE, 12, 7, 1), { 1.889: () => 5 * exp(-1) + exp(-3) }, L4);
 // lesson 5
-const L5 = 'Check your knowledge: long-term behaviour and contexts';
+const L5 = 'Check your knowledge: long-term behaviour of a model';
 number('Find the time between successive peaks of {m:x}', () => periodOf(system(0, -2, 8, 0), 1, 0), { 0.393: () => 2 * Math.PI / 16 }, L5);
 const ONE_TWO_FOUR_THREE = system(1, 2, 4, 3);
 number('what does {m:frac(y, x)} tend to', () => { const { x, y } = stateAt(ONE_TWO_FOUR_THREE, 1, 1, 6); return y / x; }, { '-1': () => { const [smaller] = rootsFromSystem(ONE_TWO_FOUR_THREE, 1, 1).roots; return (smaller - 1) / 2; } }, L5);

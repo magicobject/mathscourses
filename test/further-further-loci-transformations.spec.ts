@@ -114,8 +114,8 @@ test.describe('the maths is drawn and the page is navigable', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-shifts-stretches-and-turns$/);
-    await expect(page.locator('#s-1-shifts-stretches-and-turns')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-maps-of-the-form$/);
+    await expect(page.locator('#s-1-maps-of-the-form')).toBeVisible();
   });
 
   test('the topics it builds on are linked and open', async ({ page }) => {

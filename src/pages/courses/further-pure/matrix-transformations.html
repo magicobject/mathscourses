@@ -17,7 +17,7 @@
     {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="matrices-arithmetic.html">Matrices</a> (multiplying matrices), and on A-level <a href="../a-level/trig-graphs.html">Trigonometric graphs</a> (the values of sine and cosine for angles such as 30, 45, 60 and 90 degrees) and <a href="../a-level/vectors-3d.html">Vectors in three dimensions</a> (points and axes in 3-D). The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Before you start.</b> <a href="#s-1-a-matrix-moves-the-plane">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-image-of-a-point-under-a-matrix">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is in the AS course as well as the full A-level, so it is Part 1 of this course. The rule that {m:AB} means &ldquo;B first, then A&rdquo; has to be learned. AQA and OCR A print the rotation and reflection matrices in their formula booklets. Check your own board&rsquo;s booklet, and learn the matrices that yours does not give. The three-dimensional part is only reflections in the planes {m:x=0}, {m:y=0} and {m:z=0}, and rotations about an axis.</p>
     <p><b>Calculator or by hand?</b> Your exam calculator can multiply a matrix by a column, so it can check an image. But the exam asks you to write down a matrix, to describe a transformation in words, and to show a result, and none of that is a button. So every question here is meant to be done by hand. Use the calculator afterwards, to check.</p></div>
   </div>
@@ -101,7 +101,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>1. A matrix moves the plane</h2>
+    <h2>1. The image of a point under a matrix</h2>
     <p>A <b>transformation</b> moves every point of the plane to a new place. A point before it moves is the <b>object</b>. Where it ends up is its <b>image</b>. Here every point {m:(x, y)} is written as a column, {m:mat(x; y)}, and a 2 by 2 matrix M moves it by multiplying: the image of the point is {m:M mat(x; y)}. For example, with {m:M=mat(2, 1; 1, 2)}, the point {m:(3, -1)} goes to {m:mat(2, 1; 1, 2)mat(3; -1)=mat(5; 1)}, the point {m:(5, 1)}.</p>
     <p>The origin never moves, because {m:M mat(0; 0)=mat(0; 0)} for every matrix M. This is the first fact to remember about every matrix transformation.</p>
     <p>The second is the key to the whole topic. The two points {m:i=(1, 0)} and {m:j=(0, 1)} are one step along each axis. Multiply M by each of them and you get a column of M back: {m:mat(a, b; c, d)mat(1; 0)=mat(a; c)} and {m:mat(a, b; c, d)mat(0; 1)=mat(b; d)}. So <b>the columns of M are the images of i and j</b>. Every other point is {m:x} lots of i and {m:y} lots of j. So {m:M mat(x; y)=x mat(a; c)+y mat(b; d)}, and once you know where i and j go you know where every point goes.</p>
@@ -137,7 +137,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: a matrix moves the plane</h2>
+    <h2>Check your knowledge: the image of a point under a matrix</h2>
     <div class="key" id="how-to-type-matrix">
       <p><b>How to type a matrix answer.</b></p>
       <ul>
@@ -585,7 +585,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>5. Doing one transformation after another</h2>
+    <h2>5. One transformation after another</h2>
     <p>Suppose the transformation with matrix A is done first, then the transformation with matrix B. A point {m:P} goes to {m:A P}, and then to {m:B(A P)}. Matrix multiplication is associative, so {m:B(A P)=(B A)P}. The single matrix that does both is the product {m:B A}.</p>
     <p>The matrix of the transformation done <b>first</b> is the one <b>next to the point</b>, on the right. So {m:AB} means &ldquo;do B first, then A&rdquo;. This is a rule to learn, and the opposite of the order you read in. The order matters, because in general {m:AB != BA}.</p>
     <div class="key">
@@ -940,7 +940,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>8. Moving shapes and finding unknown entries</h2>
+    <h2>8. Images of shapes and unknown entries</h2>
     <p>To move a whole shape, write its corners as the columns of one matrix, with one column for each corner, and multiply once: the columns of {m:MP} are the images of the corners. A triangle with corners {m:(1, 1)}, {m:(3, 1)} and {m:(1, 2)} has corner matrix {m:P=mat(1, 3, 1; 1, 1, 2)}, and {m:MP} has the same number of columns, one for each image corner.</p>
     <p>If a matrix has an unknown entry, a point and its image give an equation. Multiply out and compare the entries of the image. Each number in the image gives one equation.</p>
     <div class="key">
@@ -974,7 +974,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: moving shapes and finding unknown entries</h2>
+    <h2>Check your knowledge: images of shapes and unknown entries</h2>
     <div class="q" data-answers="-1, -1, -3 | 2, 4, 2" data-mode="matrix" data-rows="2" data-cols="3">
       <p class="qtext">The triangle with corners {m:(2, 1)}, {m:(4, 1)} and {m:(2, 3)} has corner matrix {m:P=mat(2, 4, 2; 1, 1, 3)}. Work out its image under the rotation through {m:90deg} anticlockwise about the origin, as one matrix.</p>
       <ol class="ladder"><li>The rotation has matrix {m:mat(0, -1; 1, 0)}. Multiply it by P.</li><li>The first row of the answer is {m:0, -1} times each column of P.</li></ol>

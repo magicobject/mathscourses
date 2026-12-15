@@ -1160,7 +1160,7 @@ test('the page keeps to its scope: no radians, trigonometry, differentiation or 
 
 test('the page has eight numbered lessons in order, each with a Key idea, worked examples and a faded example', () => {
   const lessons = SOURCE.split('<section').filter((sec) => /<h2>\d+\./.test(sec));
-  expect(lessons.map((s) => /<h2>([^<]*)<\/h2>/.exec(s)![1])).toEqual(['1. The modulus as a distance from zero', '2. Graphs of modulus functions', '3. Equations with a number on the right', '4. Equations with x on both sides', '5. Inequalities with a modulus', '6. Within a distance: a bound on x', '7. The modulus as a function', '8. A modulus on both sides']);
+  expect(lessons.map((s) => /<h2>([^<]*)<\/h2>/.exec(s)![1])).toEqual(['1. The modulus as a distance from zero', '2. Graphs of modulus functions', '3. Equations with a number on the right', '4. Equations with x on both sides', '5. Inequalities with a modulus', '6. Intervals as modulus inequalities', '7. The modulus as a function', '8. A modulus on both sides']);
   for (const sec of lessons) {
     const name = /<h2>([^<]*)<\/h2>/.exec(sec)?.[1];
     expect(sec, `${name}: a Key idea box`).toContain('class="key"');

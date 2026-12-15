@@ -226,7 +226,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>2. Solving two equations when the determinant is 1</h2>
+    <h2>2. Two equations with determinant 1</h2>
     <p>Now you have {m:A}<b>x</b> = <b>c</b>. To find <b>x</b> you need to get rid of {m:A}, and you cannot divide by a matrix. The inverse does the job. Multiply <b>both sides on the left</b> by {m:A^(-1)}:</p>
     <p>{m:A^(-1) A}<b>x</b> = {m:A^(-1)}<b>c</b>. Since {m:A^(-1) A=I} and {m:I}<b>x</b> = <b>x</b>, this is <b>x</b> = {m:A^(-1)}<b>c</b>.</p>
     <p>The side matters. {m:A^(-1)} goes on the left of {m:A}<b>x</b> and so on the left of <b>c</b>. The product <b>c</b>{m:A^(-1)} is not even defined, because <b>c</b> is a column and {m:A^(-1)} is a 2 by 2 matrix. In this lesson the determinant is 1, so the inverse needs no division. Lesson 3 does the rest.</p>
@@ -270,7 +270,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: solving with the inverse</h2>
+    <h2>Check your knowledge: two equations with determinant 1</h2>
     <div class="q" data-answers="3 | -4" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">Use matrices to solve {m:5x+2y=7} and {m:7x+3y=9}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
       <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(5, 2; 7, 3)} is {m:dmat(5, 2; 7, 3)=1}, so {m:A^(-1)=mat(3, -2; -7, 5)}.</li></ol>
@@ -360,7 +360,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>3. Solving two equations when the determinant is not 1</h2>
+    <h2>3. Two equations with any non-zero determinant</h2>
     <p>When the determinant is not 1, the inverse is {m:frac(1, det A)} times the swapped matrix, so it has fractions in it, or a minus sign when the determinant is negative. The easiest way to keep the arithmetic clean is to leave the fraction at the front. Multiply the whole numbers first, then divide the result by the determinant:</p>
     <p>If {m:A=mat(a, b; c, d)} and the right-hand sides are {m:e} and {m:f}, then</p>
     <p>{m:mat(x; y)=frac(1, det A)mat(d, -b; -c, a)mat(e; f)}.</p>
@@ -405,7 +405,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: any non-zero determinant</h2>
+    <h2>Check your knowledge: two equations with any non-zero determinant</h2>
     <div class="q" data-answers="3 | -2" data-mode="matrix" data-rows="2" data-cols="1">
       <p class="qtext">Use matrices to solve {m:2x+y=4} and {m:4x+3y=6}. Type {m:mat(x; y)} in the grid, with {m:x} in the top box and {m:y} in the bottom box.</p>
       <ol class="ladder"><li>Write the equations as {m:A}<b>x</b> = <b>c</b>. The solution is <b>x</b> = {m:A^(-1)}<b>c</b>, with the inverse on the left.</li><li>The determinant of {m:mat(2, 1; 4, 3)} is {m:dmat(2, 1; 4, 3)=2}, so {m:A^(-1)=frac(1, 2)mat(3, -1; -4, 2)}.</li></ol>

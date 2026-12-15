@@ -555,7 +555,7 @@ test('the page has the planned shape: questions, check sets, help and mark schem
     assert.ok(question.block.includes('class="solution"'), `${readableText(question).slice(0, 60)}: a solution`);
   }
   for (const question of typed) assert.ok(question.wrongs.length >= 1, `${readableText(question).slice(0, 60)}: at least one wrong-answer message`);
-  const lessonSets = ['linear over linear', 'quadratic over quadratic', 'sloping asymptotes', 'the range of a rational function', 'sketching and solving inequalities from the graph'];
+  const lessonSets = ['linear over linear', 'quadratic over quadratic', 'sloping asymptotes', 'the range of a rational function', 'inequalities from the graph'];
   for (const name of lessonSets) assert.ok(QUESTIONS.filter((question) => question.heading === `Check your knowledge: ${name}`).length >= 8, `${name}: at least 8 questions`);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Check your knowledge: prove it').length, 4);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Check your knowledge: from the graph back to the equation').length, 6);

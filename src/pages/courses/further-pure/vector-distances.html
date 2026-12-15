@@ -17,7 +17,7 @@
     {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on planes (a normal vector, and the equation {m:r"."n=h}) and on the vector product (a vector at right angles to two others, and its length). The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-distance-from-a-point-to-a-line">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-distance-from-a-point-to-a-line">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Distances in three dimensions are listed by all four boards, AQA, Edexcel, OCR and MEI. AQA puts the distance from a point to a line, and the distance between lines, in its AS course, and Edexcel&rsquo;s AS course includes this topic too, so check when your own course reaches it. OCR and MEI print the distance from a point to a plane and the distance between skew lines in their formula booklets, and Edexcel&rsquo;s specification guidance mentions the distance from a point to a plane (this course has not checked Edexcel&rsquo;s booklet), so check your own booklet to see which formulas you are given. The specifications list four cases: a point and a line, a point and a plane, parallel lines, and skew lines. They do not list the distance between parallel planes, the foot of a perpendicular or the reflection of a point in a line or a plane as separate requests. They are taught here as uses of the same idea, so ask your teacher whether your own course asks for them. If your course has not reached the vector product yet, you can still do a point and a line with Method 1 (the foot), a point and a plane with lesson 2, and skew lines with the two equations {m:vec(AB)"."d_1=0} and {m:vec(AB)"."d_2=0} in lesson 4.</p>
     <p><b>Calculator or by hand?</b> Work out each distance by hand: a question that says &ldquo;show that&rdquo; needs your working written down, and most answers come out as a whole number or a square root that you can leave exact. Many calculators have a vector product, and it is a good way to check your answer, but check what your own course allows. A calculator is needed only to turn a square root into a decimal when the question asks for one.</p></div>
   </div>
@@ -93,7 +93,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>1. The distance from a point to a line</h2>
+    <h2>1. Distance from a point to a line</h2>
     <p>A point {m:P} is off a line {m:l}, which has equation {m:r=a+lambda d}. The points of the line are at many different distances from {m:P}. The nearest one is the <b>foot of the perpendicular</b>, written {m:F}: the point where the segment {m:PF} meets the line at a right angle. The shortest distance from {m:P} to {m:l} is the length {m:abs(vec(PF))}. There are two ways to find it.</p>
     <p><b>Method 1: find the foot.</b> A general point of the line is {m:a+lambda d}. At the foot, the vector from {m:P} to that point is perpendicular to the direction {m:d}, so {m:(a+lambda d-p)"."d=0}. Multiply out the bracket: {m:(a-p)"."d+lambda(d"."d)=0}, so {m:lambda(d"."d)=(p-a)"."d}. Dividing by {m:d"."d} gives</p>
     <p>{m:lambda=frac((p-a)"."d, d"."d)}</p>
@@ -148,7 +148,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: a point and a line</h2>
+    <h2>Check your knowledge: distance from a point to a line</h2>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">The line {m:l} has equation {m:r=col(1, 2, 0)+lambda col(2, 1, 2)}, and {m:P} is the point {m:(5, 1, 1)}. The foot of the perpendicular from {m:P} to {m:l} is the point where {m:lambda} has one value. Find {m:lambda}. Type only the number.</p>
       <ol class="ladder"><li>{m:lambda=frac((p-a)"."d, d"."d)}.</li><li>{m:p-a=col(5, 1, 1)-col(1, 2, 0)=col(4, -1, 1)}.</li></ol>
@@ -213,7 +213,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>2. The distance from a point to a plane</h2>
+    <h2>2. Distance from a point to a plane</h2>
     <p>A plane {m:r"."n=h} has a normal {m:n}, a vector at right angles to it. The shortest path from {m:P} to the plane runs <b>along the normal</b>, so the foot {m:F} is {m:P} moved by some multiple of {m:n}. Write {m:F=p-s n}. Then {m:F} is on the plane, so {m:(p-s n)"."n=h}, which gives {m:p"."n-s n"."n=h} and</p>
     <p>{m:s=frac(n"."p-h, n"."n)}</p>
     <p>The distance {m:abs(vec(PF))} is {m:abs(s n)=abs(s)abs(n)}, and {m:n"."n=abs(n)^2}, so</p>
@@ -266,7 +266,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: a point and a plane</h2>
+    <h2>Check your knowledge: distance from a point to a plane</h2>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">Find the distance from {m:P(2, 1, 3)} to the plane {m:3y+4z=10}. Type only the number.</p>
       <ol class="ladder"><li>The normal is {m:n=col(0, 3, 4)}, so {m:abs(n)=5}.</li><li>{m:n"."p-h=0*2+3*1+4*3-10}.</li></ol>
@@ -331,7 +331,7 @@
 </section>
 <section>
   <div class="wrap narrow">
-    <h2>3. Parallel lines and parallel planes</h2>
+    <h2>3. Distances between parallel lines and planes</h2>
     <p><b>Parallel lines.</b> Two parallel lines are the same distance apart all the way along. So take <b>any point</b> of one line and find its distance to the other line, with the method of lesson 1. The directions must be multiples of each other, and it does not matter whether they point the same way or opposite ways.</p>
     <p><b>Parallel planes.</b> Two parallel planes have normals that are multiples of each other. First write both planes with the <b>same</b> normal, by dividing one equation through. Then {m:n"."r=h_1} and {m:n"."r=h_2} are a distance</p>
     <p>{m:frac(abs(h_1-h_2), abs(n))}</p>
@@ -383,7 +383,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: parallel lines and planes</h2>
+    <h2>Check your knowledge: distances between parallel lines and planes</h2>
     <div class="q" data-answers="12" data-mode="value">
       <p class="qtext">The lines {m:l_1}: {m:r=col(1, 0, 1)+lambda col(3, 0, 4)} and {m:l_2}: {m:r=col(4, 12, 5)+mu col(-6, 0, -8)} are parallel. Find the distance between them. Type only the number.</p>
       <ol class="ladder"><li>Use the point {m:P(4, 12, 5)} of {m:l_2} and the line {m:l_1}, with {m:d=col(3, 0, 4)}.</li><li>{m:p-a=col(3, 12, 4)}, and the top entry of {m:(p-a)*d} is {m:12*4-4*0}.</li></ol>

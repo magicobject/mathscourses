@@ -422,7 +422,7 @@ test('every definite value a worked example states is right', () => {
     { value: I((x) => x / Math.sqrt(x + 1), 0, 3), expected: 8 / 3, says: ['frac(8, 3)'] },
     { value: I((x) => 1 / (1 + Math.sqrt(x)), 0, 4), expected: 4 - 2 * ln(3), says: ['4-2 ln 3', 'This is about 1.80'] },
     { value: I((x) => 6 * x * pw(sq(x) + 1, 2), 0, 1), expected: 7, says: ['=7}'] },
-    { value: I((x) => 2 * x * pw(sq(x) + 1, 3), 0, 1), expected: 15 / 4, says: [] }, // the glossary's example, "changing the limits"
+    { value: I((x) => 2 * x * pw(sq(x) + 1, 3), 0, 1), expected: 15 / 4, says: [] }, // the glossary's example, "changing the limits of a definite integral"
   ];
   const problems: string[] = [];
   for (const c of checks) {

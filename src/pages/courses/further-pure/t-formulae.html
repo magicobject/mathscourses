@@ -409,7 +409,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Solving a cosine plus b sine equals c</h2>
+    <h2>3. Equations {m:a cos(theta)+b sin(theta)=c}</h2>
     <p>An equation such as {m:3 cos(theta)+4 sin(theta)=4} has both a cosine and a sine, so no single inverse function undoes it. The t-formulae make it a quadratic in {m:t}. Solve the quadratic, then turn each value of {m:t} back into an angle. There is one trap: the method cannot see {m:theta=180deg}, because {m:t} is undefined there, so you must test {m:180deg} in the original equation yourself.</p>
     <div class="key">
       <p><b>Key idea:</b> to solve {m:a cos(theta)+b sin(theta)=c}: (1) replace {m:cos(theta)} and {m:sin(theta)} by the {m:t}-formulae and multiply every term by {m:1+t^2}. (2) Collect the terms into the quadratic {m:(a+c)t^2-2b t+(c-a)=0}. (3) Solve for {m:t}. (4) For each {m:t}, find {m:theta/2=tan^(-1)(t)}, adding {m:180deg} if {m:t} is negative so that {m:theta/2} lies between {m:0deg} and {m:180deg}, then double it. (5) Always test {m:theta=180deg} in the original equation.</p>
@@ -487,7 +487,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: solving a cosine plus b sine equals c</h2>
+    <h2>Check your knowledge: equations {m:a cos(theta)+b sin(theta)=c}</h2>
     <div class="q" data-answers="134.8" data-mode="value">
       <p class="qtext">{m:5 cos(theta)+12 sin(theta)=5} has two solutions for {m:0<=theta<360deg}. One is {m:theta=0deg}. Find the other, to 1 decimal place. Type only the number.</p>
       <ol class="ladder"><li>The quadratic is {m:10t^2-24t=0}. The root that is not 0 is {m:t=frac(12, 5)}.</li><li>{m:theta=2tan^(-1)(2.4)}. Keep two decimal places in {m:theta/2}.</li></ol>
@@ -588,7 +588,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Integrating with the substitution</h2>
+    <h2>4. Integrating with {m:t=tan(theta/2)}</h2>
     <p>The same substitution turns an integral in {m:theta} into an integral in {m:t}. Three things have to be changed: the integrand (by the {m:t}-formulae), the small piece {m:d theta} (by a derivative), and, for a definite integral, the limits. After that the integral is a fraction in {m:t}, which you can often do at sight.</p>
     <div class="key">
       <p><b>Key idea:</b> with {m:t=tan(theta/2)}, {m:frac(dt, d theta)=frac(1, 2)sec^2(theta/2)=frac(1, 2)(1+t^2)}, so {m:d theta=frac(2, 1+t^2) dt}. For a definite integral, change each limit with {m:t=tan(theta/2)}: {m:theta=0} gives {m:t=0}, {m:theta=frac(pi, 2)} gives {m:t=1}. The range of {m:theta} must not include {m:theta=pi}, where {m:t} is undefined.</p>
@@ -670,7 +670,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: integrating with the substitution</h2>
+    <h2>Check your knowledge: integrating with {m:t=tan(theta/2)}</h2>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">The substitution gives {m:d theta} equal to a number times {m:frac(dt, 1+t^2)}. Find the number. Type only the number.</p>
       <ol class="ladder"><li>Differentiate {m:t=tan(theta/2)} with respect to {m:theta}.</li><li>The chain rule gives a factor {m:frac(1, 2)}, so {m:frac(dt, d theta)=frac(1, 2)(1+t^2)}.</li></ol>
@@ -745,7 +745,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. Integrals that give an inverse tangent or a logarithm</h2>
+    <h2>5. Integrals giving an inverse tangent or logarithm</h2>
     <p>For {m:int() frac(1, a+b cos(theta)) d theta} the substitution gives {m:int() frac(2, (a+b)+(a-b)t^2) dt}. What you do next depends on the sign of {m:a-b}. If {m:a} is larger than {m:b} (both positive), the denominator is a sum of positive terms, and the integral is an inverse tangent. If {m:b} is larger, the {m:t^2} term is negative, the denominator factorises, and partial fractions give a logarithm. For a sine in the denominator, complete the square.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:a+b cos(theta)=frac((a+b)+(a-b)t^2, 1+t^2)}, so the integrand becomes {m:frac(2, (a+b)+(a-b)t^2)}. Use {m:int() frac(1, h^2+t^2) dt=frac(1, h)tan^(-1)(frac(t, h))+C} when both terms are positive, where {m:h} is a positive number. When {m:a-b} is negative, write {m:frac(1, h^2-t^2)=frac(1, 2h)(frac(1, h-t)+frac(1, h+t))}, and integrate to get {m:frac(1, 2h)ln(frac(h+t, h-t))}. For {m:a+b sin(theta)} the denominator is a quadratic in {m:t}: complete the square.</p>
@@ -801,7 +801,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: integrals that give an inverse tangent or a logarithm</h2>
+    <h2>Check your knowledge: integrals giving an inverse tangent or logarithm</h2>
     <div class="q" data-answers="ln(2)/3;(1/3)ln(2);ln2/3" data-mode="exact">
       <p class="qtext">Find the exact value of {m:int(0, pi/2) frac(1, 4+5cos(theta)) d theta}. Type it like <span class="typed">ln(5)/4</span>.</p>
       <ol class="ladder"><li>The integrand becomes {m:frac(2, 9-t^2)} and the limits are {m:t=0} to {m:t=1}.</li><li>{m:frac(2, 9-t^2)=frac(1, 3)(frac(1, 3-t)+frac(1, 3+t))}.</li></ol>

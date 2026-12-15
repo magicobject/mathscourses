@@ -69,7 +69,7 @@ const find = (...fragments) => findIn('', ...fragments);
 
 const HEADINGS = {
   warm: 'Warm-up',
-  shift: 'Check your knowledge: shifts',
+  shift: 'Check your knowledge: maps of the form {m:w=a z+b}',
   inverse: 'Check your knowledge: the map {m:w=frac(1, z)}',
   mobius: 'Check your knowledge: maps of the form',
   loci: 'Check your knowledge: circles and arcs in the z-plane',

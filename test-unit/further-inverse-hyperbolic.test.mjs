@@ -729,7 +729,7 @@ test('the five lessons each have a Key idea, a worked example, a "Now you finish
   assert.equal([...SOURCE.matchAll(/<h2>(\d+)\.[^<]*<\/h2>[\s\S]*?<h2>Check your knowledge: ([^<]*)<\/h2>/g)].length, 5, 'a check set after each lesson');
   const words = plain(SOURCE);
   for (const word of ['sinh^(-1)', 'cosh^(-1)', 'tanh^(-1)', 'arsinh', 'arcsinh', 'domain', 'range', 'principal value', 'reflection', 'quadratic', 'logarithm', 'odd', 'exact', 'No solution'.toLowerCase()]) assert.ok(words.toLowerCase().includes(word.toLowerCase()), word);
-  assert.ok(SOURCE.includes('href="#s-1-undoing-sinh-cosh-and-tanh"') && SOURCE.includes('<h2>1. Undoing sinh, cosh and tanh</h2>'), 'the skip link goes to the first lesson heading');
+  assert.ok(SOURCE.includes('href="#s-1-inverse-sinh-cosh-and-tanh"') && SOURCE.includes('<h2>1. Inverse sinh, cosh and tanh</h2>'), 'the skip link goes to the first lesson heading');
 });
 
 test('the notation switch left no self-equalities, and the other names appear only where they are introduced', () => {

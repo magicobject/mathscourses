@@ -360,7 +360,7 @@ number('speed when {m:x=5}', () => {
 }, { 16: () => 2 * (13 - 5), 12: () => Math.sqrt(13 * 13 - 5 * 5) }, SHM);
 formula('with {m:x=2} and {m:frac(dx, dt)=10}', (fn) => agreesWith(startRun(ode(1, 0, 4), 2, 10, 8), fn), { '2cos(2t)+10sin(2t)': (t) => 2 * Math.cos(2 * t) + 10 * Math.sin(2 * t), '2cos(2t)+20sin(2t)': (t) => 2 * Math.cos(2 * t) + 20 * Math.sin(2 * t) }, SHM);
 // lesson 2
-const DAMP = 'Check your knowledge: damping';
+const DAMP = 'Check your knowledge: the three cases of damping';
 number('Find the discriminant', () => discriminantOf(ode(1, 4, 13)), { '-48': () => 4 - 4 * 13, 3: () => 16 - 13 }, DAMP);
 number('nearer to zero', () => -decayRate(startRun(ode(1, 8, 12), 1, 0, 10), 6, 8), { '-6': () => -6, 2: () => 2 }, DAMP);
 number('gives critical damping for', () => criticalConstant(1, 36), { 6: () => Math.sqrt(36), 144: () => 4 * 36 }, DAMP);
@@ -912,7 +912,7 @@ test('every question has hints and a worked solution, and the page has the plann
   assert.ok(QUESTIONS.length >= 85, 'questions in all');
   const lessonSets = [
     'Check your knowledge: simple harmonic motion',
-    'Check your knowledge: damping and the roots',
+    'Check your knowledge: the three cases of damping',
     'Check your knowledge: light damping',
     'Check your knowledge: critical and heavy damping',
     'Check your knowledge: forced oscillations',
@@ -926,7 +926,7 @@ test('every question has hints and a worked solution, and the page has the plann
   assert.equal(written.length, 9, 'written show-that questions');
   assert.ok(SOURCE.includes('class="flip-section"') && SOURCE.includes('class="flip-grid"'), 'a flip-it section');
   assert.ok(SOURCE.includes('<details class="recap">') && (SOURCE.match(/class="worked faded"/g) ?? []).length === 5, 'a recap and five faded examples');
-  for (const heading of ['1. Simple harmonic motion', '2. Damping: reading the three cases from the roots', '3. Light damping: the decaying oscillation', '4. Critical and heavy damping: no oscillation', '5. Forced oscillations']) assert.ok(SOURCE.includes(`<h2>${heading}</h2>`), heading);
+  for (const heading of ['1. Simple harmonic motion', '2. The three cases of damping', '3. Light damping', '4. Critical and heavy damping', '5. Forced oscillations']) assert.ok(SOURCE.includes(`<h2>${heading}</h2>`), heading);
   // every lesson has at least five worked examples besides the faded one
   const lessons = SOURCE.split(/(?=<section>\s*<div class="wrap narrow">\s*<h2>\d\.)/).filter((chunk) => /^<section>\s*<div class="wrap narrow">\s*<h2>\d\./.test(chunk));
   assert.equal(lessons.length, 5);

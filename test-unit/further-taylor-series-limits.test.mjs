@@ -62,7 +62,7 @@ const HEADINGS = {
   warmUp: 'Warm-up',
   about: 'Check your knowledge: Taylor series about a point',
   estimating: 'Check your knowledge: estimating',
-  limitsWithSeries: 'Check your knowledge: finding limits',
+  limitsWithSeries: 'Check your knowledge: limits from series',
   lHopital: 'Check your knowledge: l&rsquo;H&ocirc;pital&rsquo;s rule',
   powers: 'Check your knowledge: limits with powers',
   proveIt: 'Check your knowledge: prove it',

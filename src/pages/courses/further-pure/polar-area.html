@@ -17,7 +17,7 @@
     {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the Further Pure topic <a href="polar-coordinates.html">Polar coordinates</a>, and on A-level <a href="../a-level/integration-standard.html">Integrating standard functions</a>. You need to sketch a curve given as {m:r} in terms of {m:theta}, to find the angles where {m:r=0}, and to integrate {m:cos(theta)}, {m:sin(theta)}, {m:cos(2theta)}, {m:e^(k theta)}, {m:sec^2(theta)} and powers. You will also use the double-angle formulae from <a href="../a-level/trig-compound.html">Addition formulae, double angles and the R-form</a>. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-area-formula-thin-sectors">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-polar-area-formula">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Further Maths specifications generally include finding the area of a region bounded by a polar curve and two half-lines, and the area between two polar curves. In some formula booklets the formula {m:frac(1, 2)int r^2 d theta} is printed, and in others you must remember it, so check your own formula booklet and specification.</p>
     <p><b>Calculator or by hand?</b> Do the exact values by hand, using the special angles and the double-angle formulae. Use the calculator, set to <b>radians</b>, for decimals. A question that says &ldquo;to 3 decimal places&rdquo; wants the calculator.</p></div>
   </div>
@@ -96,7 +96,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>1. The area formula: thin sectors</h2>
+    <h2>1. The polar area formula</h2>
     <p>You know the area of a sector of a circle: for radius {m:r} and angle {m:theta} in radians it is {m:frac(1, 2)r^2 theta}, the fraction {m:frac(theta, 2pi)} of the whole circle {m:pi r^2}. Now suppose the distance {m:r} changes as the angle turns, as it does on a polar curve {m:r=f(theta)}. The region between the curve and two half-lines {m:theta=alpha} and {m:theta=beta} is not a sector of a circle.</p>
     <p>Cut the region into thin slices by drawing half-lines from the pole, each a tiny angle {m:delta theta} from the next. One slice is almost exactly a sector of a circle, with radius {m:r} and angle {m:delta theta}, so its area is about {m:frac(1, 2)r^2 delta theta}. Add up all the slices. As the slices get thinner, the sum becomes an integral.</p>
     <figure class="figure-lg">{fig:polar-area-sweep}<figcaption>The region swept out by {m:r=frac(theta, 2)} as {m:theta} turns from 0 to {m:pi}. The two dashed lines mark one thin sector, of angle {m:delta theta}. Its area is close to {m:frac(1, 2)r^2 delta theta}.</figcaption></figure>
@@ -180,7 +180,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the area formula</h2>
+    <h2>Check your knowledge: the polar area formula</h2>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">Find the area of the region bounded by the curve {m:r=6} and the half-lines {m:theta=0} and {m:theta=frac(pi, 2)}. It equals {m:k pi}. Find {m:k}. Type a fraction such as <span class="typed">7/12</span> or a decimal.</p>
       <ol class="ladder"><li>The curve is a constant, {m:r=6}, so the region is a sector of a circle.</li><li>{m:A=frac(1, 2)int(0, pi/2) 6^2 d theta}.</li></ol>
@@ -278,7 +278,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>2. Squaring r: the double-angle identity</h2>
+    <h2>2. Squaring r with the double-angle identity</h2>
     <p>The formula needs {m:r^2}, and on many curves {m:r} is a sum, such as {m:1+cos(theta)}. Squaring a sum gives three terms: {m:(a+b)^2=a^2+2ab+b^2}. A student who writes {m:a^2+b^2} loses the middle term and gets the wrong area. A term in {m:cos^2(theta)} cannot be integrated as it stands, so rewrite it with the double-angle formula before you integrate.</p>
     <div class="key">
       <p><b>Key idea:</b> from {m:cos(2theta)=2cos^2(theta)-1} and {m:cos(2theta)=1-2sin^2(theta)} you get {m:cos^2(theta)=frac(1, 2)} {m:+frac(1, 2)cos(2theta)} and {m:sin^2(theta)=frac(1, 2)} {m:-frac(1, 2)cos(2theta)}. Over a whole turn the terms in {m:cos(theta)}, {m:sin(theta)} and {m:cos(2theta)} integrate to 0, because each integrates to a sine or a cosine that has the same value at 0 and at {m:2pi}. The constant term is all that is left. Over a part of a turn they do not vanish, so keep every term.</p>
@@ -361,7 +361,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: squaring r</h2>
+    <h2>Check your knowledge: squaring r with the double-angle identity</h2>
     <div class="q" data-answers="-3" data-mode="value">
       <p class="qtext">{m:6sin^2(theta)=a+b cos(2theta)}. Find {m:b}. Type only the number.</p>
       <ol class="ladder"><li>Use {m:cos(2theta)=1-2sin^2(theta)}.</li><li>Make {m:sin^2(theta)} the subject, then multiply by 6.</li></ol>

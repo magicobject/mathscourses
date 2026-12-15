@@ -17,7 +17,7 @@
     {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topics <a href="../a-level/integration-parts.html">Integration by parts</a> and <a href="induction.html">Proof by induction</a>. You need to integrate a product with {m:int() u frac(dv, dx) dx=u v-int() v frac(du, dx) dx}, including a definite integral, and to write an induction proof with a base case and a step. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Before you start.</b> <a href="#s-1-powers-of-x-times-e-to-the-x">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-powers-of-x-times">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Reduction formulae are listed in some Further Maths specifications as part of the compulsory content and in others as an option or extension, so check your own specification before you decide whether you need them. Where they are set, the usual question gives the integral, asks you to show the reduction formula, and then asks you to use it to find a particular value.</p>
     <p><b>Names.</b> {m:I_n} is the integral with index {m:n}, and {m:I_(n-1)} is the same integral with index {m:n-1}. This page gives each family of integrals its own letter, so the letter always tells you which integral is meant. The first value (often {m:I_0}, or {m:I_0} and {m:I_1}) is the <b>base case</b>, found directly. The formula then carries you up from it.</p>
     <p><b>Calculator or by hand?</b> The reduction is done by hand and the answers are exact, in terms of {m:e}, {m:pi} and {m:ln 2}. Use a calculator only where a question asks for a decimal, and keep the exact form until the last line, because the formulas subtract numbers that are close together.</p></div>
@@ -92,7 +92,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>1. Powers of x times e to the x</h2>
+    <h2>1. Powers of x times {m:e^x}</h2>
     <p>Take {m:I_n=int(0, 1) x^n e^x dx}. Integrating by parts with {m:u=x^n} lowers the power of {m:x} by one, because {m:frac(d, dx) x^n=n x^(n-1)}, and the other factor {m:e^x} does not change when it is integrated. So each round of parts turns {m:I_n} into a multiple of {m:I_(n-1)} plus a number. Do it once for general {m:n} and you have a formula that does every round for you.</p>
     <div class="key">
       <p><b>Key idea:</b> a <b>reduction formula</b> expresses {m:I_n} in terms of {m:I_(n-1)} (or {m:I_(n-2)}). To use one: (1) find the base case, here {m:I_0}, by integrating directly; (2) put {m:n=1}, then {m:n=2}, and so on, each time using the value you found in the step before; (3) stop at the {m:n} you want. The formula holds for {m:n>=1}: it says nothing about {m:I_0}, which has no {m:I_(-1)} to come from.</p>
@@ -159,7 +159,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: powers of x times e to the x</h2>
+    <h2>Check your knowledge: powers of x times {m:e^x}</h2>
     <div class="q" data-answers="9e-24;-24+9e" data-mode="exact">
       <p class="qtext">Use {m:I_n=e-n I_(n-1)} with {m:I_3=6-2e} to find {m:I_4} in the form {m:a e+b}. Type it like <span class="typed">3e-7</span>.</p>
       <ol class="ladder"><li>Put {m:n=4}: {m:I_4=e-4 I_3}.</li><li>{m:4 I_3=4(6-2e)=24-8e}. Subtract it from {m:e}.</li></ol>
