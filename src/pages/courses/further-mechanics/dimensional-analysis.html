@@ -1,0 +1,951 @@
+<main class="book strand-fm-models" data-calc="scientific" data-book-page="topic" data-topic="dimensional-analysis">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Models and dimensions &middot; Part 1</span>
+      <h1>Dimensional analysis</h1>
+      <p class="lead">A speed can be in metres per second or miles per hour, but it is always a length divided by a time. That &ldquo;kind of quantity&rdquo; is its dimension. Dimensions give a quick test of any formula: both sides must be the same kind of thing. This page shows how to build the dimensions of a quantity from its definition, how to check a formula, how to find the unknown powers in a proposed formula, how to find the dimensions and units of a constant, and what the method cannot tell you.</p>
+      <p class="where-use"><b>Where you will use this:</b> on every later page of this course, as a check on a formula before you trust it, and in resisted motion, where the constant in a resistance law has units you must state.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Dimensional analysis</span></nav>
+    {page-facts}
+    <p><b>Edexcel students.</b> Edexcel&rsquo;s specification does not list dimensional analysis, so you can leave this page out. AQA, OCR A and OCR MEI students need all of it.</p>
+    <p><b>The letters on this page.</b> The upright capital letters {m:"M"}, {m:"L"} and {m:"T"} are dimensions: mass, length and time. Italic letters are quantities: {m:m} is a mass, {m:l} and {m:h} are lengths, {m:r} is a radius, {m:t} is a time, {m:v} and {m:u} are speeds, {m:a} is an acceleration and {m:s} a displacement. An italic {m:T} is a tension, a force, which is not the same as the upright dimension {m:"T"}. {m:k} is always a pure number with no dimensions. {m:c} is a constant that may have dimensions; each formula that uses it says what it is. {m:alpha}, {m:beta} and {m:gamma} are unknown powers. Square brackets mean &ldquo;the dimensions of&rdquo;: {m:[v]} is read &ldquo;the dimensions of {m:v}&rdquo;.</p>
+    <p><b>How to type a power.</b> Most answers on this page are a power of {m:"M"}, {m:"L"} or {m:"T"}. Type a negative power with a minus sign, as in -4, a half as 0.5 or 1/2, and 0 when the letter does not appear.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Solve the simultaneous equations {m:alpha+beta=3} and {m:alpha-beta=1}. Type the value of {m:alpha}.</p>
+      <ol class="ladder"><li>Add the two equations: the {m:beta} terms cancel.</li><li>Divide both sides by the number in front of {m:alpha}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the value of {m:beta}. The question asks for {m:alpha}.</li>
+      </ul>
+      <div class="solution"><p>Adding gives {m:2 alpha=4}, so {m:alpha=2} (and {m:beta=1}).</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Write {m:x^3*x^(-5)} as a single power of {m:x}. Type the power.</p>
+      <ol class="ladder"><li>When you multiply powers of the same letter, add the powers.</li><li>Take care with the minus sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="-15">That multiplies the powers. When you multiply powers of the same letter, add the powers.</li>
+      </ul>
+      <div class="solution"><p>{m:x^3*x^(-5)=x^(3+(-5))=x^(-2)}, so the power is -2.</p></div>
+    </div>
+    <div class="q" data-answers="-0.5" data-mode="value">
+      <p class="qtext">Solve {m:2 beta+1=0}. Type the value of {m:beta}.</p>
+      <ol class="ladder"><li>Subtract the number on the left from both sides first.</li><li>Then divide both sides by the number in front of {m:beta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That loses the minus sign. Subtracting the number gives a negative right-hand side.</li>
+      </ul>
+      <div class="solution"><p>{m:2 beta=-1}, so {m:beta=-frac(1, 2)=-0.5}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">Write {m:sqrt(x)} as a power of {m:x}. Type the power.</p>
+      <ol class="ladder"><li>A square root is a fractional power.</li><li>Which power, used twice, gives {m:x} itself?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the power for a square. A square root undoes a square, so its power is a half.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(x)=x^(1/2)}, so the power is 0.5.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Write {m:frac(1, x^2)} as a power of {m:x}. Type the power.</p>
+      <ol class="ladder"><li>One over a power of {m:x} is a negative power of {m:x}.</li><li>Keep the size of the power, and change its sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That leaves out the minus sign. One over a power is a negative power.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, x^2)=x^(-2)}, so the power is -2.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Dimension and unit: what kind of quantity is it?</h2>
+    <p><b>An example first.</b> One lap of a running track is 400 metres. A marathon is about 26.2 miles. The nearest star after the Sun is about 4.2 light years away. These are three different units, but all three answer the same question: how far? All three are lengths. The kind of quantity is called its {term:dimension|dimension}, and the dimension of a length is written {m:"L"}, whatever unit it is measured in.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a unit says what a quantity is measured in. A dimension says what kind of quantity it is.</p>
+      <ul class="tick">
+        <li>Mechanics uses three base dimensions: mass {m:"M"}, length {m:"L"} and time {m:"T"}.</li>
+        <li>Square brackets mean &ldquo;the dimensions of&rdquo;: {m:["mass"]="M"}, {m:["length"]="L"}, {m:["time"]="T"}.</li>
+        <li>Grams, kilograms and tonnes are all {m:"M"}. Seconds, hours and years are all {m:"T"}.</li>
+        <li>An area is a length times a length, so {m:["area"]="L"^2}. A volume is a length times a length times a length, so {m:["volume"]="L"^3}. Multiplying adds the powers, as in the laws of indices.</li>
+        <li>&ldquo;Per&rdquo; means &ldquo;divided by&rdquo;, and dividing by a quantity gives it a negative power: per second is {m:"T"^(-1)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the dimensions of an area</h3>
+      <p>A rectangular field is 120 m long and 80 m wide. Find the dimensions of its area.</p>
+      <ol class="steps"><li>Area is length times width, and each is a length: {m:["area"]="L"*"L"="L"^2}.</li><li>The area is {m:120*80=9600} square metres, or 0.96 hectares. The units differ, the dimensions do not: both are {m:"L"^2}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a flow rate</h3>
+      <p>A tap fills a 12 litre bucket in 40 seconds. The flow rate is the volume of water divided by the time. Find the dimensions of a flow rate.</p>
+      <ol class="steps"><li>A litre is a volume, so {m:["volume"]="L"^3}, and {m:["time"]="T"}.</li><li>{m:["flow rate"]=frac("L"^3, "T")="L"^3 "T"^(-1)}.</li></ol>
+      <p>The flow rate is {m:frac(12, 40)=0.3} litres per second. The number 0.3 belongs to the units; the dimensions {m:"L"^3 "T"^(-1)} belong to the kind of quantity.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A cylindrical water tank has radius {m:r} and height {m:h}. Its volume is {m:pi r^2 h}, and {m:pi} is a plain number with no dimensions (lesson 4 says why). Find the dimensions of {m:pi r^2 h}.</p>
+      <ol class="steps"><li>{m:r} is a length, so {m:[r^2]="L"^n} with {m:n=}<span class="blank" data-answers="2">___</span>.</li><li>{m:h} is a length too, so {m:[pi r^2 h]="L"^m} with {m:m=}<span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:[r^2]="L"^2} and {m:[pi r^2 h]="L"^2*"L"="L"^3}: a volume, as it must be.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: dimension and unit</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A train journey takes 2 hours 40 minutes. What are the dimensions of the journey time?</p>
+      <ul class="options">
+        <li data-correct>{m:"T"}, because a time is a time whatever unit it is in</li>
+        <li data-why="Hours are a unit. The dimension says what kind of quantity it is, and a journey time is a time.">h, because the time is in hours</li>
+        <li data-why="That is the dimension of a speed, a length divided by a time. The journey time is a time on its own.">{m:"L" "T"^(-1)}, because the train is moving</li>
+      </ul>
+      <ol class="ladder"><li>Is the journey time a mass, a length or a time?</li><li>The unit it is measured in does not change what kind of quantity it is.</li></ol>
+      <div class="solution"><p>A journey time is a time, so its dimension is {m:"T"}. Hours and minutes are units of time.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a unit of area, not a unit of length?</p>
+      <ul class="options">
+        <li data-correct>The hectare</li>
+        <li data-why="A light year is the distance light travels in a year. It is a length, however large.">The light year</li>
+        <li data-why="A nautical mile is a distance used at sea and in the air. It is a length.">The nautical mile</li>
+      </ul>
+      <ol class="ladder"><li>For each unit, ask: does it answer &ldquo;how far?&rdquo; or &ldquo;how much ground?&rdquo;</li><li>A unit of area has dimensions of a length times a length.</li></ol>
+      <div class="solution"><p>A hectare is an area, with dimensions {m:"L"^2}. The light year and the nautical mile are lengths, with dimension {m:"L"}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Write the dimensions of the area of a tennis court as a power of {m:"L"}. Type the power.</p>
+      <ol class="ladder"><li>An area is one length multiplied by another.</li><li>When you multiply, add the powers of {m:"L"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is a length. An area is a length times a length.</li>
+      </ul>
+      <div class="solution"><p>{m:["area"]="L"*"L"="L"^2}, so the power is 2.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A fuel tank holds 60 litres. A litre is a unit of volume. Type the power of {m:"L"} in the dimensions of the capacity of the tank.</p>
+      <ol class="ladder"><li>A volume is a length times a length times a length.</li><li>Add the powers of {m:"L"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is an area. A volume has one more length in it.</li>
+      </ul>
+      <div class="solution"><p>{m:["volume"]="L"*"L"*"L"="L"^3}, so the power is 3.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Rainfall is measured as a depth of water per hour, such as millimetres per hour. Type the power of {m:"T"} in the dimensions of a rate of rainfall.</p>
+      <ol class="ladder"><li>&ldquo;Per hour&rdquo; means divided by a time.</li><li>Dividing by a quantity gives it a negative power.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That multiplies by the time. &ldquo;Per hour&rdquo; divides by it, so the power of {m:"T"} is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:["rate"]=frac("L", "T")="L" "T"^(-1)}, so the power of {m:"T"} is -1.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Building dimensions from definitions</h2>
+    <p><b>An example first.</b> A velocity is a displacement divided by a time, which is why it is measured in metres per second. Put the dimensions in place of the quantities: {m:["velocity"]=frac("L", "T")="L" "T"^(-1)}. An acceleration is a change of velocity divided by a time, so {m:["acceleration"]=frac("L" "T"^(-1), "T")="L" "T"^(-2)}. Each new quantity comes from the one before by a single multiplication or division. You never need to learn a list: you need the definition.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find the dimensions of a quantity, write its definition, put the dimensions in place of each quantity, and use the laws of indices.</p>
+      <ul class="tick">
+        <li>Multiplying adds powers; dividing subtracts them.</li>
+        <li>The definitions used most: force is mass times acceleration; work done (and every kind of energy, all measured in joules) is force times distance; power is work done divided by time; pressure is force divided by area; density is mass divided by volume.</li>
+        <li>Dimensions are not units. The newton is kg m s<sup>&minus;2</sup>: that is a unit. The dimensions of a force are {m:"M" "L" "T"^(-2)}. Never write a unit inside square brackets.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:dimensional-analysis-chain}<figcaption>Each quantity is one multiplication or division away from the one above it.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: force, energy and power</h3>
+      <p>Find the dimensions of a force, of an energy and of a power, each from its definition.</p>
+      <ol class="steps"><li>Force is mass times acceleration: {m:["force"]="M"*"L" "T"^(-2)="M" "L" "T"^(-2)}.</li><li>Work done is force times distance: {m:["energy"]="M" "L" "T"^(-2)*"L"="M" "L"^2 "T"^(-2)}.</li><li>Power is work done divided by time: {m:["power"]=frac("M" "L"^2 "T"^(-2), "T")="M" "L"^2 "T"^(-3)}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: pressure and density</h3>
+      <p>Pressure is force divided by area, and density is mass divided by volume. Find the dimensions of each.</p>
+      <ol class="steps"><li>{m:["pressure"]=frac("M" "L" "T"^(-2), "L"^2)="M" "L"^(-1) "T"^(-2)}, because {m:1-2=-1}.</li><li>{m:["density"]=frac("M", "L"^3)="M" "L"^(-3)}.</li></ol>
+      <p>Dividing by a volume gives a negative power of {m:"L"}. Losing that minus sign is a common slip.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Momentum is mass times velocity. Impulse is force times the time for which the force acts. Find the power of {m:"T"} in the dimensions of each.</p>
+      <ol class="steps"><li>{m:["momentum"]="M"*"L" "T"^(-1)}, so the power of {m:"T"} is <span class="blank" data-answers="-1">___</span>.</li><li>{m:["impulse"]="M" "L" "T"^(-2)*"T"}. Multiplying by {m:"T"} adds one to the power of {m:"T"}, so the power is <span class="blank" data-answers="-1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Both are {m:"M" "L" "T"^(-1)}. They must match, because an impulse equals a change in momentum.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: building dimensions</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The moment of a force about a point is the force multiplied by the perpendicular distance from the point to the line of the force. Type the power of {m:"L"} in the dimensions of a moment.</p>
+      <ol class="ladder"><li>Write the dimensions of a force.</li><li>Multiply by the dimension of a distance, adding the powers of {m:"L"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That divides by the distance. A moment is the force multiplied by the distance.</li>
+      </ul>
+      <div class="solution"><p>{m:["moment"]="M" "L" "T"^(-2)*"L"="M" "L"^2 "T"^(-2)}, so the power of {m:"L"} is 2.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">The stiffness of a spring is the tension in it divided by its extension, in newtons per metre. Type the power of {m:"L"} in the dimensions of stiffness.</p>
+      <ol class="ladder"><li>The tension is a force; the extension is a length.</li><li>Dividing by a length takes one away from the power of {m:"L"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That multiplies by the extension. Stiffness is the tension divided by the extension.</li>
+      </ul>
+      <div class="solution"><p>{m:["stiffness"]=frac("M" "L" "T"^(-2), "L")="M" "T"^(-2)}. There is no {m:"L"} left, so the power is 0.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The weight per unit volume of a liquid is the weight of some of it divided by its volume. Type the power of {m:"L"} in the dimensions of weight per unit volume.</p>
+      <ol class="ladder"><li>A weight is a force. Write its dimensions.</li><li>Divide by the dimensions of a volume, subtracting the powers of {m:"L"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That multiplies by the volume. &ldquo;Per unit volume&rdquo; means divided by the volume.</li>
+      </ul>
+      <div class="solution"><p>{m:frac("M" "L" "T"^(-2), "L"^3)="M" "L"^(-2) "T"^(-2)}, so the power of {m:"L"} is -2.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Asha writes the dimensions of a force as kg m s<sup>&minus;2</sup>. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>kg m s<sup>&minus;2</sup> is a unit; the dimensions are {m:"M" "L" "T"^(-2)}</li>
+        <li data-why="The power is right: an acceleration is divided by a time twice. The slip is writing units where dimensions are asked for.">The power of s should be &minus;1</li>
+        <li data-why="Units and dimensions are different. A force can be measured in other units, such as pounds-force, and its dimensions do not change.">Nothing: units and dimensions are the same thing</li>
+      </ul>
+      <ol class="ladder"><li>Is kg m s<sup>&minus;2</sup> a unit or a kind of quantity?</li><li>Dimensions use the letters M, L and T.</li></ol>
+      <div class="solution"><p>The kilogram, metre and second are SI units. The dimensions of a force are {m:"M" "L" "T"^(-2)}, which stay the same in any system of units.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">A car&rsquo;s engine drives it with force {m:F} at speed {m:v}. Type the power of {m:"T"} in the dimensions of {m:F v}.</p>
+      <ol class="ladder"><li>Write the dimensions of a force and of a speed.</li><li>Multiply them, adding the powers of {m:"T"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That divides the force by the speed. {m:F v} is the force multiplied by the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:[F v]="M" "L" "T"^(-2)*"L" "T"^(-1)="M" "L"^2 "T"^(-3)}, so the power of {m:"T"} is -3. These are the dimensions of a power, which is why the power of an engine is force times speed.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. You can only add like with like: checking a formula</h2>
+    <p><b>An example first.</b> 3 metres plus 2 metres is 5 metres. 3 metres plus 2 seconds is not anything at all: a length and a time cannot be added. So in a correct formula, everything that is added, subtracted or set equal must be the same kind of quantity. Adding two lengths gives a length: the dimensions of a sum are the dimensions of each term, never the product of them.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a formula is {term:dimensionally-consistent|dimensionally consistent} when both sides, and every term added or subtracted, have the same dimensions.</p>
+      <ul class="tick">
+        <li>{m:[A+B]=[A]}, and this needs {m:[A]=[B]}. It is never {m:[A][B]}.</li>
+        <li>A plain number such as 2 or {m:frac(1, 2)} has no dimensions; lesson 4 says why.</li>
+        <li>If a formula is not consistent, it is wrong. If it is consistent, it may be right: lesson 7 shows what the check misses.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:dimensional-analysis-balance}<figcaption>Both sides of a formula must be the same kind of thing. Each term on the right of {m:v^2=u^2+2as} has the dimensions of the left.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a formula that passes</h3>
+      <p>Show that {m:v^2=u^2+2as} is dimensionally consistent.</p>
+      <ol class="steps"><li>{m:[v^2]=("L" "T"^(-1))^2="L"^2 "T"^(-2)}, and {m:[u^2]} is the same.</li><li>{m:[2as]="L" "T"^(-2)*"L"="L"^2 "T"^(-2)}; the 2 has no dimensions.</li><li>All three terms are {m:"L"^2 "T"^(-2)}, so the formula is dimensionally consistent.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a formula that fails</h3>
+      <p>A student remembers a constant acceleration formula as {m:s=u t+frac(1, 2)a t}. Check it.</p>
+      <ol class="steps"><li>{m:[s]="L"} and {m:[u t]="L" "T"^(-1)*"T"="L"}.</li><li>{m:[frac(1, 2)a t]="L" "T"^(-2)*"T"="L" "T"^(-1)}, which is a speed, not a length.</li><li>The last term cannot be added to a length, so the formula is wrong. (The correct formula has {m:t^2} in that term.)</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Check that {m:F s=frac(1, 2)m v^2-frac(1, 2)m u^2} is dimensionally consistent, where {m:F} is a force and {m:s} a distance.</p>
+      <ol class="steps"><li>{m:[F s]="M" "L" "T"^(-2)*"L"}, so its power of {m:"L"} is <span class="blank" data-answers="2">___</span>.</li><li>{m:[frac(1, 2)m v^2]="M"("L" "T"^(-1))^2}, so its power of {m:"T"} is <span class="blank" data-answers="-2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Every term is {m:"M" "L"^2 "T"^(-2)}, an energy, so the formula is dimensionally consistent.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: checking a formula</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Is {m:v=u+a t^2} dimensionally consistent?</p>
+      <ul class="options">
+        <li data-correct>No: {m:a t^2} is a length, and it is added to a speed</li>
+        <li data-why="The left side and u are both speeds, but every term must match. Check the dimensions of the last term too.">Yes, because {m:v} and {m:u} are both speeds</li>
+        <li data-why="Squaring t changes the dimensions of the term: t squared has dimension T squared, not T.">Yes, because squaring a time does not change its dimensions</li>
+      </ul>
+      <ol class="ladder"><li>Write the dimensions of each of the three terms.</li><li>Do all three match?</li></ol>
+      <div class="solution"><p>{m:[v]=[u]="L" "T"^(-1)}, but {m:[a t^2]="L" "T"^(-2)*"T"^2="L"}. A length cannot be added to a speed, so the formula is wrong.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Dev says the dimensions of {m:u+a t} are {m:"L" "T"^(-1)*"L" "T"^(-1)="L"^2 "T"^(-2)}. Is he right?</p>
+      <ul class="options">
+        <li data-correct>No: adding two velocities gives a velocity, so {m:[u+a t]="L" "T"^(-1)}</li>
+        <li data-why="Dimensions of terms that are added are not multiplied. A speed plus a speed is a speed.">Yes: the dimensions of a sum are the product of the dimensions of its terms</li>
+        <li data-why="Dimensions of a sum are not added either. Each term has the same dimensions, and the sum has those dimensions too.">No: they are {m:"L"^2 "T"^(-1)}, from adding the powers</li>
+      </ul>
+      <ol class="ladder"><li>What kind of quantity do you get when you add two speeds?</li><li>Find the dimensions of each term, then of the sum.</li></ol>
+      <div class="solution"><p>{m:[u]="L" "T"^(-1)} and {m:[a t]="L" "T"^(-2)*"T"="L" "T"^(-1)}. The two terms are both velocities, and so is their sum: {m:"L" "T"^(-1)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">In {m:F t=m v-m u}, every term must have the same dimensions. Type the power of {m:"T"} in the dimensions of each term.</p>
+      <ol class="ladder"><li>Find the dimensions of {m:m v}, a mass times a velocity.</li><li>Check that {m:F t} gives the same.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That is the power of {m:"T"} in a force on its own. Multiplying by the time adds one.</li>
+      </ul>
+      <div class="solution"><p>{m:[m v]="M" "L" "T"^(-1)} and {m:[F t]="M" "L" "T"^(-2)*"T"="M" "L" "T"^(-1)}. The power of {m:"T"} is -1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A body of mass {m:m} is at height {m:h} with speed {m:v}. Which formula for an energy {m:E} is dimensionally consistent?</p>
+      <ul class="options">
+        <li data-correct>{m:E=m g h+frac(1, 2)m v^2}</li>
+        <li data-why="m v has dimensions M L T to the power minus 1, a momentum, not an energy. It cannot be added to m g h.">{m:E=m g h+frac(1, 2)m v}</li>
+        <li data-why="m g has dimensions M L T to the power minus 2, a force, not an energy. It cannot be added to half m v squared.">{m:E=m g+frac(1, 2)m v^2}</li>
+      </ul>
+      <ol class="ladder"><li>An energy has dimensions {m:"M" "L"^2 "T"^(-2)}.</li><li>Check each term of each formula against that.</li></ol>
+      <div class="solution"><p>{m:[m g h]="M"*"L" "T"^(-2)*"L"="M" "L"^2 "T"^(-2)} and {m:[frac(1, 2)m v^2]="M" "L"^2 "T"^(-2)}. Only the first formula has every term an energy.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">A formula is proposed for a distance {m:x} travelled in time {m:t}: {m:x=u t+c t^3}, where {m:u} is a speed and {m:c} is a constant. For the formula to be consistent, type the power of {m:"T"} that the dimensions of {m:c} must have.</p>
+      <ol class="ladder"><li>The term {m:c t^3} must be a length.</li><li>Divide the dimension of a length by the dimensions of {m:t^3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That multiplies by the time cubed. To leave a length, {m:c} must divide out the {m:"T"^3}, so its power is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:[c]*"T"^3="L"}, so {m:[c]="L" "T"^(-3)} and the power of {m:"T"} is -3.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Numbers, ratios and angles have no dimensions</h2>
+    <p><b>An example first.</b> A point on the rim of a wheel of radius 0.5 m moves 1.5 m along the rim. The angle turned, in radians, is the arc length divided by the radius: {m:frac(1.5, 0.5)=3} radians. Measure in centimetres instead: {m:frac(150, 50)=3} radians, the same. A length divided by a length has no dimensions left, {m:"L"^0}, so changing the units changes nothing. An angle in radians is {term:dimensionless|dimensionless}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a quantity is dimensionless when every power of {m:"M"}, {m:"L"} and {m:"T"} is 0.</p>
+      <ul class="tick">
+        <li>Pure numbers, such as 2, {m:frac(1, 2)} and {m:pi}, are dimensionless. Multiplying by one does not change the dimensions.</li>
+        <li>A ratio of two quantities of the same kind is dimensionless, such as the coefficient of friction, a friction force divided by a normal reaction.</li>
+        <li>An angle in radians is an arc length divided by a radius, so it is dimensionless. An angular speed, the angle turned per second, has dimensions {m:"T"^(-1)}.</li>
+        <li>The sine, cosine or exponential of something only makes sense when that something is dimensionless, and the result is dimensionless too.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the coefficient of friction</h3>
+      <p>When a block slides, the friction force {m:F} and the normal reaction {m:R} are linked by {m:F=mu R}. Find the dimensions of {m:mu}.</p>
+      <ol class="steps"><li>{m:[mu]=frac([F], [R])=frac("M" "L" "T"^(-2), "M" "L" "T"^(-2))}.</li><li>Every power cancels, so {m:mu} is dimensionless.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sine needs a dimensionless angle</h3>
+      <p>A point on a wheel turning at angular speed {m:omega} is at height {m:y=h sin(omega t)} above the axle at time {m:t}, where {m:h} is a length. Check the formula.</p>
+      <ol class="steps"><li>{m:[omega t]="T"^(-1)*"T"}, which is dimensionless, so the sine makes sense.</li><li>The sine is dimensionless, so {m:[h sin(omega t)]="L"}, the same as {m:[y]}. The formula is consistent.</li></ol>
+      <p>A formula with {m:sin(t)} would fail: the sine of a time has no meaning, because the number would change with the units of time.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>An angular speed {m:omega} is an angle divided by a time. Find the dimensions of {m:omega}, and check that the speed {m:v=r omega} of a point at radius {m:r} has the dimensions of a speed.</p>
+      <ol class="steps"><li>The angle is dimensionless, so {m:[omega]="T"^n} with {m:n=}<span class="blank" data-answers="-1">___</span>.</li><li>{m:[r omega]="L"*"T"^n}. Its power of {m:"L"} is <span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:[omega]="T"^(-1)} and {m:[r omega]="L" "T"^(-1)}, the dimensions of a speed.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: numbers, ratios and angles</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The coefficient of restitution for a collision is the speed of separation divided by the speed of approach. What are its dimensions?</p>
+      <ul class="options">
+        <li data-correct>None: it is a speed divided by a speed, so it is dimensionless</li>
+        <li data-why="Each speed is L T to the power minus 1, but one is divided by the other, so the powers cancel.">{m:"L" "T"^(-1)}, because it is made from speeds</li>
+        <li data-why="That would come from multiplying the two speeds. The coefficient divides one by the other.">{m:"L"^2 "T"^(-2)}</li>
+      </ul>
+      <ol class="ladder"><li>Write the dimensions of each speed.</li><li>Divide one by the other.</li></ol>
+      <div class="solution"><p>{m:frac("L" "T"^(-1), "L" "T"^(-1))}: every power cancels, so it is dimensionless.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The frequency of a spinning wheel is the number of complete turns it makes each second. Type the power of {m:"T"} in the dimensions of a frequency.</p>
+      <ol class="ladder"><li>A number of turns is a pure number.</li><li>&ldquo;Each second&rdquo; means divided by a time.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That multiplies by the time. A frequency is a number divided by a time.</li>
+      </ul>
+      <div class="solution"><p>{m:["frequency"]=frac(1, "T")="T"^(-1)}, so the power of {m:"T"} is -1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A kinetic energy is one half of {m:m v^2}. Does the one half change the dimensions?</p>
+      <ul class="options">
+        <li data-correct>No: one half is a pure number, and pure numbers have no dimensions</li>
+        <li data-why="A half is a number, not a quantity: it has no mass, length or time in it, so it cannot change M, L or T.">Yes: it halves the power of each dimension</li>
+        <li data-why="Halving the size of a quantity does not make it a different kind of quantity. Half an energy is still an energy.">Yes: it makes the expression dimensionless</li>
+      </ul>
+      <ol class="ladder"><li>Does one half have a mass, a length or a time in it?</li><li>Multiplying by something dimensionless leaves the dimensions as they were.</li></ol>
+      <div class="solution"><p>A half is a pure number, so {m:[frac(1, 2)m v^2]=[m v^2]="M" "L"^2 "T"^(-2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The angle {m:theta} turned by a wheel in time {m:t} is modelled as {m:theta=omega t+c t^2}, where {m:omega} is its angular speed at the start and {m:c} is a constant. Type the power of {m:"T"} in the dimensions of {m:c}.</p>
+      <ol class="ladder"><li>The angle is dimensionless, so the term {m:c t^2} must be dimensionless too.</li><li>Find what {m:c} must be to cancel the time squared.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That has the sign wrong. To cancel the time squared, {m:c} must have a negative power of {m:"T"}.</li>
+      </ul>
+      <div class="solution"><p>{m:[c]*"T"^2} is dimensionless, so {m:[c]="T"^(-2)} and the power is -2.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">A wheel turns at angular speed {m:omega} for a time {m:t}. Type the power of {m:"T"} in the dimensions of {m:omega t}.</p>
+      <ol class="ladder"><li>Write the dimensions of an angular speed.</li><li>Multiply by the dimension of a time, adding the powers.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That is the power in the angular speed alone. Multiplying by the time adds one.</li>
+      </ul>
+      <div class="solution"><p>{m:[omega t]="T"^(-1)*"T"="T"^0}: the power is 0, and {m:omega t} is an angle, as it should be.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Finding the powers in a formula</h2>
+    <p><b>An example first.</b> Suppose a speed {m:v} is made only from a height {m:h} and a time {m:t}, as {m:v=k h^alpha t^beta}, with {m:k} a pure number. Then {m:"L" "T"^(-1)="L"^alpha "T"^beta}. The powers of {m:"L"} must match, so {m:alpha=1}, and the powers of {m:"T"} must match, so {m:beta=-1}. The formula must be {m:v=frac(k h, t)}. Matching powers turns a question about physics into equations about numbers. The reason it is allowed is under &ldquo;Why matching powers works&rdquo; in &ldquo;Why it works&rdquo;.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find the powers in a proposed formula:</p>
+      <ul class="tick">
+        <li>write it as a pure number {m:k} times each quantity to an unknown power;</li>
+        <li>write the dimensions of each side, using the laws of indices on the right;</li>
+        <li>set out a table of the powers of {m:"M"}, {m:"L"} and {m:"T"} on each side, and set each pair equal;</li>
+        <li>solve the simultaneous equations. Match every one of {m:"M"}, {m:"L"} and {m:"T"}: an equation you leave out is a power you cannot find.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two unknown powers</h3>
+      <p>A stone is dropped from rest from a height {m:h}. Assume its speed {m:v} on landing depends only on {m:h} and the acceleration due to gravity, <i>g</i>, as {m:v=k h^alpha g^beta}. Find {m:alpha} and {m:beta}.</p>
+      <ol class="steps"><li>{m:[v]="L" "T"^(-1)}, {m:[h]="L"} and {m:[g]="L" "T"^(-2)}.</li><li>{m:[h^alpha g^beta]="L"^alpha ("L" "T"^(-2))^beta="L"^(alpha+beta) "T"^(-2 beta)}.</li><li>Powers of {m:"T"}: {m:-2 beta=-1}, so {m:beta=frac(1, 2)}.</li><li>Powers of {m:"L"}: {m:alpha+beta=1}, so {m:alpha=frac(1, 2)}.</li><li>So {m:v=k sqrt(g h)}. There is no {m:"M"} on either side, so two equations are enough.</li></ol>
+    </div>
+    <figure class="figure-lg">{fig:dimensional-analysis-pendulum}<figcaption>The bob of a pendulum on a string of length {m:l}. The tension {m:T} acts along the string; the weight acts down.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: three unknown powers, the pendulum</h3>
+      <p>A simple pendulum is a bob of mass {m:m} on a string of length {m:l}. Assume that the time {m:t} of one complete swing is {m:t=k l^alpha g^beta m^gamma}. Find {m:alpha}, {m:beta} and {m:gamma}.</p>
+      <ol class="steps"><li>The right-hand side has dimensions {m:"L"^alpha ("L" "T"^(-2))^beta "M"^gamma="M"^gamma "L"^(alpha+beta) "T"^(-2 beta)}, and {m:[t]="T"}.</li><li>Set out the powers:
+        <table class="data-table"><caption>Powers of M, L and T on each side of the pendulum formula</caption><thead><tr><th scope="col">Dimension</th><th scope="col">Left, {m:t}</th><th scope="col">Right</th><th scope="col">Equation</th></tr></thead><tbody>
+          <tr><th scope="row">{m:"M"}</th><td>0</td><td>{m:gamma}</td><td>{m:gamma=0}</td></tr>
+          <tr><th scope="row">{m:"L"}</th><td>0</td><td>{m:alpha+beta}</td><td>{m:alpha+beta=0}</td></tr>
+          <tr><th scope="row">{m:"T"}</th><td>1</td><td>{m:-2 beta}</td><td>{m:-2 beta=1}</td></tr>
+        </tbody></table></li><li>So {m:beta=-frac(1, 2)}, then {m:alpha=frac(1, 2)}, and {m:gamma=0}.</li><li>{m:t=k l^(1/2) g^(-1/2)=k sqrt(frac(l, g))}. The power of the mass is 0: the time of a swing does not depend on the mass of the bob.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A string has tension {m:T} and mass per unit length {m:sigma}, the mass of each metre of string, so {m:[sigma]="M" "L"^(-1)}. Assume the speed of a wave along it is {m:v=k T^alpha sigma^beta}. Find {m:alpha} and {m:beta}.</p>
+      <ol class="steps"><li>{m:[T^alpha sigma^beta]=("M" "L" "T"^(-2))^alpha ("M" "L"^(-1))^beta="M"^(alpha+beta) "L"^(alpha-beta) "T"^(-2 alpha)}, and {m:[v]="L" "T"^(-1)}.</li><li>Powers of {m:"T"}: {m:-2 alpha=-1}, so {m:alpha=}<span class="blank" data-answers="0.5">___</span>.</li><li>Powers of {m:"M"}: {m:alpha+beta=0}, so {m:beta=}<span class="blank" data-answers="-0.5">___</span>.</li><li>Powers of {m:"L"}: {m:alpha-beta} should be 1. Check that it is.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:alpha=frac(1, 2)} and {m:beta=-frac(1, 2)}, and {m:frac(1, 2)-(-frac(1, 2))=1}, so the third equation agrees: {m:v=k sqrt(frac(T, sigma))}. Three equations and two unknowns give a free check.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sphere of radius {m:r} moves fast at speed {m:v} through a fluid of density {m:rho}. Assume the resistance on it is {m:D=k rho^alpha v^beta r^gamma}. Find the three powers.</p>
+      <ol class="steps"><li>{m:[rho^alpha v^beta r^gamma]=("M" "L"^(-3))^alpha ("L" "T"^(-1))^beta "L"^gamma="M"^alpha "L"^(-3 alpha+beta+gamma) "T"^(-beta)}, and {m:[D]="M" "L" "T"^(-2)}.</li><li>Powers of {m:"M"}: {m:alpha=}<span class="blank" data-answers="1">___</span>.</li><li>Powers of {m:"T"}: {m:-beta=-2}, so {m:beta=}<span class="blank" data-answers="2">___</span>.</li><li>Powers of {m:"L"}: {m:-3 alpha+beta+gamma=1}, so {m:gamma=}<span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:alpha=1}, {m:beta=2} and {m:gamma=1+3-2=2}, so {m:D=k rho v^2 r^2}. The resistance grows with the square of the speed.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding the powers</h2>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">A mass {m:m} hangs on a spring of stiffness {m:S}, where {m:[S]="M" "T"^(-2)}. Assume the time of one oscillation is {m:t=k m^alpha S^beta}. Find {m:alpha}. Type the value.</p>
+      <ol class="ladder"><li>Write the dimensions of the right-hand side as powers of {m:"M"} and {m:"T"}.</li><li>Match the powers of {m:"T"} first, because only {m:S} has a {m:"T"} in it; then match the powers of {m:"M"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.5">That is the value of {m:beta}, the power of the stiffness. The question asks for the power of the mass.</li>
+      </ul>
+      <div class="solution"><p>{m:"M"^alpha ("M" "T"^(-2))^beta="M"^(alpha+beta) "T"^(-2 beta)}. Powers of {m:"T"}: {m:-2 beta=1}, so {m:beta=-frac(1, 2)}. Powers of {m:"M"}: {m:alpha+beta=0}, so {m:alpha=frac(1, 2)=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">A ball is thrown straight up with speed {m:u}. Assume the greatest height it reaches is {m:h=k u^alpha g^beta}. Find {m:beta}. Type the value.</p>
+      <ol class="ladder"><li>Write {m:[u^alpha g^beta]} as one power of {m:"L"} times one power of {m:"T"}.</li><li>Match the powers of {m:"L"} and of {m:"T"} to those of a height, and solve the two equations together.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That has the sign wrong. The powers of {m:"T"} give {m:-alpha-2 beta=0}; with {m:alpha+beta=1} this makes {m:beta} negative.</li>
+        <li data-if="2">That is the value of {m:alpha}, the power of the speed. The question asks for {m:beta}.</li>
+      </ul>
+      <div class="solution"><p>{m:"L"^(alpha+beta) "T"^(-alpha-2 beta)="L"}. So {m:alpha+beta=1} and {m:-alpha-2 beta=0}. Adding gives {m:-beta=1}, so {m:beta=-1} and {m:alpha=2}: {m:h=frac(k u^2, g)}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Assume the pressure {m:p} at depth {m:h} in a liquid of density {m:rho} is {m:p=k rho^alpha g^beta h^gamma}. Find {m:gamma}. Type the value.</p>
+      <ol class="ladder"><li>Pressure is force divided by area. Write its dimensions first.</li><li>Match the powers of {m:"M"}, then {m:"T"}, then {m:"L"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That uses the dimensions of a force for the pressure. Pressure is force divided by area.</li>
+      </ul>
+      <div class="solution"><p>{m:[p]="M" "L"^(-1) "T"^(-2)}, and the right side is {m:"M"^alpha "L"^(-3 alpha+beta+gamma) "T"^(-2 beta)}. So {m:alpha=1}, {m:beta=1} and {m:-3+1+gamma=-1}, giving {m:gamma=1}: {m:p=k rho g h}.</p></div>
+    </div>
+    <div class="q" data-answers="-0.5" data-mode="value">
+      <p class="qtext">Assume the speed of sound in a gas is {m:v=k p^alpha rho^beta}, where {m:p} is the pressure and {m:rho} the density of the gas. Find {m:beta}. Type the value.</p>
+      <ol class="ladder"><li>Write the dimensions of {m:p^alpha rho^beta} as powers of {m:"M"}, {m:"L"} and {m:"T"}.</li><li>Only {m:p} has a {m:"T"} in it, so match {m:"T"} first; then use {m:"M"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That loses a minus sign. The powers of {m:"M"} give {m:alpha+beta=0}, so {m:beta} is minus {m:alpha}.</li>
+      </ul>
+      <div class="solution"><p>{m:"M"^(alpha+beta) "L"^(-alpha-3 beta) "T"^(-2 alpha)="L" "T"^(-1)}. {m:"T"}: {m:alpha=frac(1, 2)}. {m:"M"}: {m:beta=-frac(1, 2)=-0.5}. Check {m:"L"}: {m:-frac(1, 2)+frac(3, 2)=1}. So {m:v=k sqrt(frac(p, rho))}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Assume the power {m:P} that a wind turbine with blades of length {m:r} can take from wind of speed {m:v} and density {m:rho} is {m:P=k rho^alpha v^beta r^gamma}. Find {m:beta}. Type the value.</p>
+      <ol class="ladder"><li>A power is work done divided by time. Write its dimensions.</li><li>Only {m:v} has a {m:"T"} in it, so the powers of {m:"T"} give {m:beta} at once.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">That has the sign wrong. The speed carries {m:"T"^(-1)}, so its power must be positive to give the negative power of {m:"T"} in a power.</li>
+      </ul>
+      <div class="solution"><p>{m:[P]="M" "L"^2 "T"^(-3)} and the right side is {m:"M"^alpha "L"^(-3 alpha+beta+gamma) "T"^(-beta)}. {m:"T"}: {m:-beta=-3}, so {m:beta=3}. (Then {m:alpha=1} and {m:gamma=2}.)</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. The dimensions and units of a constant</h2>
+    <p><b>An example first.</b> A model for the air resistance on a cyclist is {m:D=c v^2}. If the resistance is 90 newtons when the speed is 15 metres per second, then {m:c=frac(90, 15^2)=0.4}. But 0.4 of what? The units come with the numbers: newtons divided by metres squared per second squared. A newton is kg m s<sup>&minus;2</sup>, so the unit of {m:c} is kg m s<sup>&minus;2</sup> divided by m<sup>2</sup> s<sup>&minus;2</sup>, which is kg m<sup>&minus;1</sup>. So {m:c} is 0.4 kilograms per metre, not a pure number.</p>
+    <div class="key">
+      <p><b>Key idea:</b> rearrange the formula to make the constant the subject, then put in the dimensions of everything else.</p>
+      <ul class="tick">
+        <li>A constant that has dimensions changes its value when the units change, so its units must always be stated.</li>
+        <li>To turn dimensions into SI units, write kg for {m:"M"}, m for {m:"L"} and s for {m:"T"}, with the same powers.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the constant in a resistance law</h3>
+      <p>Find the dimensions and the SI units of {m:c} in {m:D=c v^2}, where {m:D} is a resistance force.</p>
+      <ol class="steps"><li>{m:c=frac(D, v^2)}, so {m:[c]=frac("M" "L" "T"^(-2), "L"^2 "T"^(-2))}.</li><li>Subtract powers: {m:[c]="M" "L"^(-1) "T"^0="M" "L"^(-1)}.</li><li>The SI units are kg m<sup>&minus;1</sup>, kilograms per metre.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the constant of gravitation</h3>
+      <p>Newton&rsquo;s law of gravitation gives the force between two masses {m:m_1} and {m:m_2} a distance {m:r} apart as {m:F=frac(G m_1 m_2, r^2)}. Find the dimensions and SI units of {m:G}.</p>
+      <ol class="steps"><li>{m:G=frac(F r^2, m_1 m_2)}, so {m:[G]=frac("M" "L" "T"^(-2)*"L"^2, "M"^2)}.</li><li>{m:[G]="M"^(-1) "L"^3 "T"^(-2)}.</li><li>The SI units are kg<sup>&minus;1</sup> m<sup>3</sup> s<sup>&minus;2</sup>. These are the same as N m<sup>2</sup> kg<sup>&minus;2</sup>, the units often printed beside {m:G}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>At low speeds a better model of a resistance is {m:D=c v}. Find the dimensions and SI units of this {m:c}.</p>
+      <ol class="steps"><li>{m:[c]=frac("M" "L" "T"^(-2), "L" "T"^(-1))}. Its power of {m:"L"} is <span class="blank" data-answers="0">___</span>.</li><li>Its power of {m:"T"} is <span class="blank" data-answers="-1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:[c]="M" "T"^(-1)}, so its SI units are kg s<sup>&minus;1</sup>, kilograms per second.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the dimensions and units of a constant</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Hooke&rsquo;s law for an elastic string of natural length {m:l} stretched by {m:x} gives the tension as {m:T=frac(lambda x, l)}, where {m:lambda} is the modulus of elasticity. Type the power of {m:"L"} in the dimensions of {m:lambda}.</p>
+      <ol class="ladder"><li>Make {m:lambda} the subject.</li><li>{m:x} and {m:l} are both lengths, so their ratio is dimensionless.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That divides the tension by the extension, which gives a stiffness. The extension over the natural length is a ratio of two lengths, so {m:lambda} has the dimensions of a force.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=frac(T l, x)}, so {m:[lambda]="M" "L" "T"^(-2)*frac("L", "L")="M" "L" "T"^(-2)}, a force. The power of {m:"L"} is 1.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A model of the resistance on a fast boat is {m:D=c v^3}. Find the SI units of {m:c}, and type the power of s in them.</p>
+      <ol class="ladder"><li>Make {m:c} the subject, and write the dimensions of the force and of the speed cubed.</li><li>Subtract the powers of {m:"T"}, then write s for {m:"T"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">That multiplies by the speed cubed. {m:c} is the force divided by the speed cubed.</li>
+      </ul>
+      <div class="solution"><p>{m:[c]=frac("M" "L" "T"^(-2), "L"^3 "T"^(-3))="M" "L"^(-2) "T"}, so the SI units are kg m<sup>&minus;2</sup> s, and the power of s is 1.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The resistance on a small sphere of radius {m:r} moving slowly at speed {m:v} through oil is {m:D=6 pi c r v}. Type the power of {m:"L"} in the dimensions of {m:c}.</p>
+      <ol class="ladder"><li>{m:6 pi} is a pure number. Make {m:c} the subject.</li><li>Divide the dimensions of a force by those of a length times a speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That multiplies the force by the radius and the speed. {m:c} is the force divided by them.</li>
+      </ul>
+      <div class="solution"><p>{m:[c]=frac("M" "L" "T"^(-2), "L"*"L" "T"^(-1))="M" "L"^(-1) "T"^(-1)}, so the power of {m:"L"} is -1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A constant {m:q} has dimensions {m:"M" "L"^2 "T"^(-2)}. Which are its SI units?</p>
+      <ul class="options">
+        <li data-correct>kg m<sup>2</sup> s<sup>&minus;2</sup>, the same as the joule</li>
+        <li data-why="That has L to the power 1, the units of a force. The dimensions have L squared.">kg m s<sup>&minus;2</sup>, the same as the newton</li>
+        <li data-why="That has T to the power minus 3, the units of a power. The dimensions have T to the power minus 2.">kg m<sup>2</sup> s<sup>&minus;3</sup>, the same as the watt</li>
+      </ul>
+      <ol class="ladder"><li>Write kg for {m:"M"}, m for {m:"L"} and s for {m:"T"}.</li><li>Keep every power as it is.</li></ol>
+      <div class="solution"><p>kg m<sup>2</sup> s<sup>&minus;2</sup>, the units of an energy: the joule.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. What dimensional analysis cannot tell you</h2>
+    <p><b>An example first.</b> A student writes {m:s=u t+a t^2}. Check it: {m:[u t]="L"} and {m:[a t^2]="L" "T"^(-2)*"T"^2="L"}. Every term is a length, so it is dimensionally consistent. Yet the correct formula is {m:s=u t+frac(1, 2)a t^2}. The missing {m:frac(1, 2)} has no dimensions, so a check of dimensions cannot see it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {term:dimensional-analysis|dimensional analysis} only sees the powers of {m:"M"}, {m:"L"} and {m:"T"}. Anything that does not change them is invisible to it.</p>
+      <ul class="tick">
+        <li>It cannot find a pure number: the {m:k} in every formula of lesson 5, a {m:2 pi} or a {m:frac(1, 2)}.</li>
+        <li>It cannot find a factor that is dimensionless, such as the sine of an angle, or a ratio of two lengths.</li>
+        <li>When two quantities have the same dimensions, it fixes only the total of their powers, not each power on its own.</li>
+        <li>A consistent formula can still be wrong: a wrong sign, a wrong number or a missing term all pass the check. And if the list of quantities leaves out one that matters, the answer is wrong however carefully the powers are matched.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: consistent but wrong</h3>
+      <p>A student says that a car speeding up from {m:u} to {m:v} over a distance {m:s} with acceleration {m:a} obeys {m:v^2=u^2-2as}. Check the dimensions, then decide whether the formula is right.</p>
+      <ol class="steps"><li>Each term has dimensions {m:"L"^2 "T"^(-2)}, as in lesson 3, so the formula is consistent.</li><li>But a car that speeds up has {m:v^2} larger than {m:u^2}, and this formula makes it smaller. The sign is wrong.</li></ol>
+      <p>Dimensions say whether a formula <i>could</i> be right. They never say it <i>is</i> right.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two lengths</h3>
+      <p>A pendulum&rsquo;s bob is a ball of radius {m:r} on a string of length {m:l}. Try {m:t=k l^alpha r^beta g^gamma} for the time of a swing.</p>
+      <ol class="steps"><li>The right-hand side has dimensions {m:"L"^(alpha+beta+gamma) "T"^(-2 gamma)}, and {m:[t]="T"}.</li><li>{m:"T"}: {m:-2 gamma=1}, so {m:gamma=-frac(1, 2)}. {m:"L"}: {m:alpha+beta+gamma=0}, so {m:alpha+beta=frac(1, 2)}.</li><li>That is one equation for two unknowns. Any split, such as {m:alpha=frac(1, 2)} and {m:beta=0}, fits. The method cannot tell how much of the length comes from the string and how much from the ball.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For a large swing, the time of a pendulum also depends on the angle {m:theta} at which it is let go. A book gives {m:t=k sqrt(frac(l, g))*f(theta)}, where {m:f} is some function of the angle. Check what the dimensions can and cannot say.</p>
+      <ol class="steps"><li>{m:[sqrt(frac(l, g))]=sqrt(frac("L", "L" "T"^(-2)))="T"^n} with {m:n=}<span class="blank" data-answers="1">___</span>.</li><li>The angle is dimensionless, so the power of {m:"T"} in {m:[f(theta)]} is <span class="blank" data-answers="0">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sqrt("T"^2)="T"} and {m:f(theta)} is dimensionless, so the formula is consistent. But any function of the angle would pass: dimensions cannot find {m:f}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: what the method cannot do</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A formula has been shown to be dimensionally consistent. What can you say?</p>
+      <ul class="options">
+        <li data-correct>It might be right, but the check cannot confirm its numbers or its signs</li>
+        <li data-why="Passing the check only rules out one kind of error. A wrong number or a wrong sign passes too.">It must be right</li>
+        <li data-why="A consistent formula may well be right. The check cannot prove it either way.">It must be wrong, because the check found nothing</li>
+      </ul>
+      <ol class="ladder"><li>Think of a formula you know is wrong but has every term of the right kind.</li><li>What does the check look at, and what does it not look at?</li></ol>
+      <div class="solution"><p>Consistency is needed for a formula to be right, but it is not enough. A missing {m:frac(1, 2)} or a wrong sign passes the check.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The time of one swing of a small pendulum is {m:2 pi sqrt(frac(l, g))}. Could dimensional analysis have found the {m:2 pi}?</p>
+      <ul class="options">
+        <li data-correct>No, because {m:2 pi} is a pure number with no dimensions</li>
+        <li data-why="Matching powers finds powers of M, L and T. A pure number has none, so it never appears in the equations.">Yes, by matching the powers of {m:"T"}</li>
+        <li data-why="An extra equation only helps find an unknown power. The 2 pi is not a power of anything.">Yes, if the powers of {m:"M"} are matched as well</li>
+      </ul>
+      <ol class="ladder"><li>What are the dimensions of {m:2 pi}?</li><li>Can something with no dimensions change any power of {m:"M"}, {m:"L"} or {m:"T"}?</li></ol>
+      <div class="solution"><p>{m:2 pi} is dimensionless, so it leaves every power unchanged. The method finds {m:k sqrt(frac(l, g))}; an experiment or a full derivation finds {m:k=2 pi}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The time for a ball to roll down a ramp is thought to depend on the length {m:l} of the ramp, its height {m:h} and <i>g</i>. Why can dimensional analysis not find the powers of {m:l} and {m:h} separately?</p>
+      <ul class="options">
+        <li data-correct>{m:l} and {m:h} are both lengths, so only the total of their powers is fixed</li>
+        <li data-why="g does have dimensions, L T to the power minus 2. The difficulty is that two of the quantities are the same kind.">Because <i>g</i> has no dimensions</li>
+        <li data-why="There is no mass in the list, but that only means the power of M is 0 on both sides. It is not why the two powers cannot be split.">Because the mass of the ball is left out</li>
+      </ul>
+      <ol class="ladder"><li>Write the dimensions of {m:l} and of {m:h}.</li><li>How many equations do the powers of {m:"L"} give?</li></ol>
+      <div class="solution"><p>Both are {m:"L"}, so the powers of {m:"L"} give one equation for their total. Their ratio {m:frac(h, l)} is dimensionless, and any function of it could appear.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Lena proposes that a ball launched at speed {m:u} at an angle {m:theta} to level ground lands a distance {m:x=frac(u^2 sin(2 theta), g)} away. Type the power of {m:"L"} in the dimensions of the right-hand side.</p>
+      <ol class="ladder"><li>The sine of an angle is dimensionless.</li><li>Divide the dimensions of a speed squared by those of an acceleration.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the power of {m:"L"} in the speed squared alone. Dividing by the acceleration takes one away.</li>
+      </ul>
+      <div class="solution"><p>{m:frac("L"^2 "T"^(-2), "L" "T"^(-2))="L"}, so the power is 1 and the formula is consistent. The check cannot confirm the {m:2 theta} inside the sine: any function of the angle would pass.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a formula back to a dimension, and from units back to dimensions</h2>
+    <p>So far you have started with the quantities and found the dimensions or the powers. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the definition of a quantity, find its dimensions. From the dimensions, find its SI units.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a formula you trust, find the dimensions of an unknown quantity in it. From the units of a constant, find its dimensions.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> a formula you trust is consistent, so make the unknown the subject and its dimensions follow. A unit made from other units turns into dimensions by writing each one in kg, m and s first.</p>
+      <ul class="tick">
+        <li>The newton is kg m s<sup>&minus;2</sup>, the joule kg m<sup>2</sup> s<sup>&minus;2</sup> and the watt kg m<sup>2</sup> s<sup>&minus;3</sup>.</li>
+        <li>Then write {m:"M"} for kg, {m:"L"} for m and {m:"T"} for s, keeping the powers.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a formula back to a dimension</h3>
+      <p>The kinetic energy of a spinning wheel is {m:E=frac(1, 2)c omega^2}, where {m:omega} is its angular speed. Find the dimensions of {m:c}.</p>
+      <ol class="steps"><li>{m:c=frac(2E, omega^2)}, and the 2 is a pure number.</li><li>{m:[c]=frac("M" "L"^2 "T"^(-2), "T"^(-2))="M" "L"^2}: a mass times a length squared.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from units back to dimensions</h3>
+      <p>A constant is given in N s m<sup>&minus;1</sup>. Find its dimensions.</p>
+      <ol class="steps"><li>Write the newton in base units: N s m<sup>&minus;1</sup> = kg m s<sup>&minus;2</sup> &times; s &times; m<sup>&minus;1</sup> = kg s<sup>&minus;1</sup>.</li><li>So the dimensions are {m:"M" "T"^(-1)}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A constant in atomic physics is measured in joule seconds, J s. Find its dimensions.</p>
+      <ol class="steps"><li>J s = kg m<sup>2</sup> s<sup>&minus;2</sup> &times; s. The power of {m:"L"} is <span class="blank" data-answers="2">___</span>.</li><li>The power of {m:"T"} is <span class="blank" data-answers="-1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>kg m<sup>2</sup> s<sup>&minus;1</sup>, so the dimensions are {m:"M" "L"^2 "T"^(-1)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The air resistance on a car is modelled as {m:D=c A v^2}, where {m:A} is the area of the front of the car and {m:v} its speed. Type the power of {m:"L"} in the dimensions of {m:c}.</p>
+      <ol class="ladder"><li>Make {m:c} the subject.</li><li>Divide the dimensions of a force by those of an area times a speed squared.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That leaves out the area. {m:c} is divided by the area as well as by the speed squared.</li>
+      </ul>
+      <div class="solution"><p>{m:[c]=frac("M" "L" "T"^(-2), "L"^2*"L"^2 "T"^(-2))="M" "L"^(-3)}: the power of {m:"L"} is -3, and {m:c} has the dimensions of a density.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The stiffness of a spring is given in N m<sup>&minus;1</sup>. Type the power of {m:"T"} in its dimensions.</p>
+      <ol class="ladder"><li>Write the newton in kilograms, metres and seconds.</li><li>Then multiply by the metre to the power given, and read off the power of s.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That reads the power of the metre. Write the newton in base units, and read the power of the second.</li>
+      </ul>
+      <div class="solution"><p>N m<sup>&minus;1</sup> = kg m s<sup>&minus;2</sup> &times; m<sup>&minus;1</sup> = kg s<sup>&minus;2</sup>, so the dimensions are {m:"M" "T"^(-2)} and the power of {m:"T"} is -2.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A quantity is measured in kg m<sup>2</sup> s<sup>&minus;3</sup>. Which quantity could it be?</p>
+      <ul class="options">
+        <li data-correct>A power, such as the output of an engine</li>
+        <li data-why="An energy has s to the power minus 2. This unit has one more division by a second.">An energy, such as the kinetic energy of a car</li>
+        <li data-why="A force has m to the power 1 and s to the power minus 2. This unit has m squared and s to the power minus 3.">A force, such as the weight of a car</li>
+      </ul>
+      <ol class="ladder"><li>Write the dimensions: kg is {m:"M"}, m is {m:"L"}, s is {m:"T"}.</li><li>Which quantity has those dimensions? Build it from the definitions in lesson 2.</li></ol>
+      <div class="solution"><p>{m:"M" "L"^2 "T"^(-3)} is an energy divided by a time: a power, in watts.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The height of a bouncing ball&rsquo;s bounces dies away as {m:x=h e^(-c t)}, where {m:h} is a length and {m:t} the time. Type the power of {m:"T"} in the dimensions of {m:c}.</p>
+      <ol class="ladder"><li>The power of {m:e} must be dimensionless.</li><li>What must {m:c} be to cancel the time?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That has the sign wrong. To cancel a time, {m:c} must be divided by a time.</li>
+      </ul>
+      <div class="solution"><p>{m:[c t]} is dimensionless, so {m:[c]="T"^(-1)} and the power is -1.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ravi says:</b> in {m:s=u t+frac(1, 2)a t^2} each term on the right is a length, so the right-hand side has dimensions {m:"L"*"L"="L"^2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Adding two lengths gives a length: the right-hand side has dimension {m:"L"}</li>
+        <li data-why="The terms are each a length; that part is right. The slip is in combining them.">One of the terms is not a length</li>
+        <li data-why="The half has no dimensions, but that is not the slip. The slip is multiplying dimensions of terms that are added.">The half should make it {m:"L"^(1/2)}</li>
+      </ul>
+      <ol class="ladder"><li>What do you get when you add 2 metres to 3 metres?</li><li>Are the two terms added or multiplied?</li></ol>
+      <div class="solution"><p>The terms are added, so the right-hand side is a length, {m:"L"}, the same as {m:[s]}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Mia says:</b> a rope is sold by its mass per metre, so the dimensions of its mass per unit length are {m:"M" "L"}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>&ldquo;Per metre&rdquo; divides by a length, so the dimensions are {m:"M" "L"^(-1)}</li>
+        <li data-why="Mass per unit length does have M in it: it is a mass divided by a length.">There should be no {m:"M"}</li>
+        <li data-why="There is no time in a mass per unit length, so there is no T.">It should be {m:"M" "L" "T"^(-1)}</li>
+      </ul>
+      <ol class="ladder"><li>What does &ldquo;per&rdquo; mean?</li><li>Dividing by a quantity gives it a negative power.</li></ol>
+      <div class="solution"><p>Mass per unit length is mass divided by length: {m:frac("M", "L")="M" "L"^(-1)}. The minus sign was lost.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Kai says:</b> I want the powers in {m:v=k h^alpha g^beta m^gamma} for a dropped stone of mass {m:m}. I matched the powers of {m:"L"} and {m:"T"} and found {m:alpha} and {m:beta}, so {m:gamma} can be anything. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He must match the powers of {m:"M"} too: only {m:m} has an {m:"M"}, so {m:gamma=0}</li>
+        <li data-why="Two unknowns can be found from two equations, but there are three unknowns here, and M gives the third equation.">Nothing: two equations are all you ever need</li>
+        <li data-why="The power of M on the left is 0, not 1: a speed has no mass in it.">{m:gamma} must be 1, because the stone has a mass</li>
+      </ul>
+      <ol class="ladder"><li>How many unknown powers are there, and how many dimensions?</li><li>What is the power of {m:"M"} in a speed?</li></ol>
+      <div class="solution"><p>The speed has no {m:"M"}, and only {m:m^gamma} brings one in, so matching {m:"M"} gives {m:gamma=0}: the mass does not affect the speed.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Newton&rsquo;s second law can be written as: force equals the rate of change of momentum, the change in momentum divided by the time taken. Type the power of {m:"T"} in the dimensions of a rate of change of momentum.</p>
+      <ol class="ladder"><li>Write the dimensions of a momentum, a mass times a velocity.</li><li>Divide by a time, taking one from the power of {m:"T"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That is the power of {m:"T"} in a momentum on its own. Dividing by the time takes one more away.</li>
+      </ul>
+      <div class="solution"><p>{m:frac("M" "L" "T"^(-1), "T")="M" "L" "T"^(-2)}, the dimensions of a force, as the law says. The power is -2.</p></div>
+    </div>
+    <div class="q" data-answers="-0.5" data-mode="value">
+      <p class="qtext">A bead of mass {m:m} sits at the middle of a stretched wire of length {m:l} and tension {m:T}. Assume the frequency of its small sideways vibrations is {m:f=k m^alpha T^beta l^gamma}. Find {m:alpha}. Type the value.</p>
+      <ol class="ladder"><li>A frequency has dimensions {m:"T"} to a negative power. Write the dimensions of the right-hand side.</li><li>Only the tension has a {m:"T"} in it, so find {m:beta} first; then match {m:"M"} to find {m:alpha}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That is the value of {m:beta}, or {m:alpha} with its sign lost. The powers of {m:"M"} give {m:alpha+beta=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:"M"^(alpha+beta) "L"^(beta+gamma) "T"^(-2 beta)="T"^(-1)}. {m:"T"}: {m:beta=frac(1, 2)}. {m:"M"}: {m:alpha=-frac(1, 2)=-0.5}. {m:"L"}: {m:gamma=-frac(1, 2)}. So {m:f=k sqrt(frac(T, m l))}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is dimensionless?</p>
+      <ul class="options">
+        <li data-correct>The coefficient of friction between a tyre and a road</li>
+        <li data-why="An angular speed is an angle per second, so it has dimensions T to the power minus 1.">The angular speed of a wheel</li>
+        <li data-why="The acceleration due to gravity is an acceleration, L T to the power minus 2.">The acceleration due to gravity</li>
+      </ul>
+      <ol class="ladder"><li>Write the dimensions of each.</li><li>Dimensionless means every power is 0.</li></ol>
+      <div class="solution"><p>The coefficient of friction is a force divided by a force, so it is dimensionless. The other two have a power of {m:"T"} that is not 0.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The energy stored in a stretched spring of stiffness {m:S} is half of {m:S x^2}, where {m:x} is the extension and the stiffness is the tension divided by the extension. Type the power of {m:"T"} in the dimensions of {m:S x^2}.</p>
+      <ol class="ladder"><li>Write the dimensions of the stiffness, a force divided by a length.</li><li>The extension is a length, so it has no {m:"T"} in it: only the stiffness does.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That leaves out the time in the stiffness. The extension has no {m:"T"}, but the stiffness does.</li>
+      </ul>
+      <div class="solution"><p>{m:"M" "T"^(-2)*"L"^2="M" "L"^2 "T"^(-2)}: an energy, as it should be. The power of {m:"T"} is -2.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Zoe checks that {m:s=frac(1, 3)(u+v)t} is dimensionally consistent, where {m:s} is a distance, {m:u} and {m:v} speeds and {m:t} a time. It is. What can she conclude?</p>
+      <ul class="options">
+        <li data-correct>The formula could be right, but the check cannot tell whether the third should be a half</li>
+        <li data-why="Every term is a length, so it passes. Passing does not prove it right: a pure number such as one third is invisible to the check.">The formula is correct</li>
+        <li data-why="A formula can only be rejected when it is not consistent. This one is consistent.">The formula is wrong, because it is not consistent</li>
+      </ul>
+      <ol class="ladder"><li>Does the number in front change the dimensions?</li><li>Could a different number in front also pass the check?</li></ol>
+      <div class="solution"><p>{m:[(u+v)t]="L"}, so the formula is consistent with any number in front. The correct formula has {m:frac(1, 2)}, which dimensions cannot find.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>A small drop of liquid vibrates. A model says that the frequency {m:f} of the vibration depends only on the surface tension {m:tau} of the liquid, its density {m:rho} and the radius {m:r} of the drop, as {m:f=k tau^alpha rho^beta r^gamma}, where {m:k} is a dimensionless constant. You are given that {m:[tau]="M" "T"^(-2)}.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Write down the dimensions of density and of frequency. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Density is mass divided by volume.</li><li>A frequency is a number of vibrations divided by a time.</li></ol>
+      <div class="solution">
+        <p>{m:[rho]="M" "L"^(-3)} and {m:[f]="T"^(-1)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:[rho]="M" "L"^(-3)}</li><li><b>B1</b> for {m:[f]="T"^(-1)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1.5" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Find {m:alpha}, {m:beta} and {m:gamma}. Type the value of {m:gamma}, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the dimensions of the right-hand side as one power each of {m:"M"}, {m:"L"} and {m:"T"}.</li><li>Only {m:tau} has a {m:"T"} in it, so find {m:alpha} first, then use {m:"M"} for {m:beta}, then {m:"L"} for {m:gamma}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That loses a minus sign. The powers of {m:"L"} give {m:gamma=3 beta}, and {m:beta} is negative.</li>
+        <li data-if="-0.5">That is the value of {m:beta}. The question asks you to type {m:gamma}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:("M" "T"^(-2))^alpha ("M" "L"^(-3))^beta "L"^gamma="M"^(alpha+beta) "L"^(-3 beta+gamma) "T"^(-2 alpha)}. {m:"T"}: {m:-2 alpha=-1}, so {m:alpha=frac(1, 2)}. {m:"M"}: {m:alpha+beta=0}, so {m:beta=-frac(1, 2)}. {m:"L"}: {m:-3 beta+gamma=0}, so {m:gamma=-frac(3, 2)}. So {m:f=k sqrt(frac(tau, rho r^3))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the dimensions of the right-hand side, {m:"M"^(alpha+beta) "L"^(-3 beta+gamma) "T"^(-2 alpha)}</li><li><b>M1</b> for equating the powers of {m:"M"}, {m:"L"} and {m:"T"} to 0, 0 and -1</li><li><b>A1</b> for {m:alpha=frac(1, 2)} and {m:beta=-frac(1, 2)}</li><li><b>A1</b> for {m:gamma=-1.5}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (5 marks)</h3>
+    <p>A puck slides across a rough horizontal floor, with coefficient of friction {m:mu}. Its speed falls from {m:u} to {m:v} while it slides a distance {m:d}. A student writes {m:v^2=u^2-2 mu d}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that the student&rsquo;s formula is not dimensionally consistent. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the dimensions of {m:v^2} and of {m:u^2}.</li><li>The coefficient of friction is dimensionless. What are the dimensions of the last term?</li></ol>
+      <div class="solution">
+        <p>{m:[v^2]=[u^2]="L"^2 "T"^(-2)}. {m:mu} is dimensionless, so {m:[2 mu d]="L"}. A length cannot be subtracted from a speed squared, so the formula is not consistent.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:[v^2]=[u^2]="L"^2 "T"^(-2)}</li><li><b>B1</b> for {m:[2 mu d]="L"}, with {m:mu} dimensionless</li><li><b>B1</b> for saying the terms do not match, so the formula is not consistent</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] In the correct formula the last term is also multiplied by <i>g</i>, the acceleration due to gravity, raised to a power {m:n}. Use dimensions to find {m:n}. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The last term must have the dimensions of a speed squared.</li><li>Compare the powers of {m:"T"}: only <i>g</i> has a {m:"T"} in it.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That gives {m:"L"^3 "T"^(-4)} for the last term. Match the powers of {m:"T"} to those of a speed squared.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:[mu g^n d]=("L" "T"^(-2))^n "L"="L"^(n+1) "T"^(-2n)}. Matching {m:"L"^2 "T"^(-2)} gives {m:n=1} from both powers.</p>
+        <ul class="markscheme"><li><b>M1</b> for equating the powers of {m:"L"} or of {m:"T"} in the last term to those of {m:u^2}</li><li><b>A1</b> for {m:n=1}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (6 marks)</h3>
+    <p>The power {m:P} needed to drive a boat at a steady speed {m:v} is modelled as {m:P=c v^3}, where {m:c} is a constant.</p>
+    <div class="q" data-answers="-1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the dimensions of {m:c}. Type the power of {m:"L"} in them, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the dimensions of a power, from work done divided by time.</li><li>Divide by the dimensions of a speed cubed.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That multiplies by the speed cubed. {m:c} is the power divided by the speed cubed.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:[P]="M" "L"^2 "T"^(-3)} and {m:[v^3]="L"^3 "T"^(-3)}, so {m:[c]=frac("M" "L"^2 "T"^(-3), "L"^3 "T"^(-3))="M" "L"^(-1)}. The power of {m:"L"} is -1.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:[P]="M" "L"^2 "T"^(-3)}</li><li><b>M1</b> for dividing by {m:[v^3]="L"^3 "T"^(-3)}</li><li><b>A1</b> for {m:[c]="M" "L"^(-1)}, power of {m:"L"} equal to -1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] State the SI units of {m:c}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write kg for {m:"M"}, m for {m:"L"} and s for {m:"T"}.</li><li>Keep each power from part (a).</li></ol>
+      <div class="solution">
+        <p>kg m<sup>&minus;1</sup>, kilograms per metre.</p>
+        <ul class="markscheme"><li><b>B1</b> for kg m<sup>&minus;1</sup></li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The model is improved to {m:P=c v^3+b v}, where {m:b} is another constant. Type the power of {m:"T"} in the dimensions of {m:b}, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The term {m:b v} must have the dimensions of a power.</li><li>Divide the dimensions of a power by those of a speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That multiplies by the speed. {m:b} is the power divided by the speed.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:[b]=frac("M" "L"^2 "T"^(-3), "L" "T"^(-1))="M" "L" "T"^(-2)}, the dimensions of a force. The power of {m:"T"} is -2.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:[b v]=[P]}, so {m:[b]=frac([P], [v])}</li><li><b>A1</b> for {m:[b]="M" "L" "T"^(-2)}, power of {m:"T"} equal to -2</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (5 marks)</h3>
+    <p>A satellite moves in a circular orbit of radius {m:r} around a planet of mass {m:m}. A model says that its speed is {m:v=k G^alpha m^beta r^gamma}, where {m:G} is the constant of gravitation, with {m:[G]="M"^(-1) "L"^3 "T"^(-2)}, and {m:k} is a dimensionless constant.</p>
+    <div class="q" data-answers="-0.5" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the three powers in the model of the satellite&rsquo;s speed. Type the value of {m:gamma}, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the dimensions of the right-hand side, collecting the powers of {m:"M"}, {m:"L"} and {m:"T"}.</li><li>Only {m:G} has a {m:"T"} in it, so find {m:alpha} first; then {m:"M"} gives {m:beta} and {m:"L"} gives {m:gamma}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That loses a minus sign, or is the value of {m:alpha} or {m:beta}. The powers of {m:"L"} give {m:3 alpha+gamma=1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:("M"^(-1) "L"^3 "T"^(-2))^alpha "M"^beta "L"^gamma="M"^(-alpha+beta) "L"^(3 alpha+gamma) "T"^(-2 alpha)="L" "T"^(-1)}. {m:"T"}: {m:alpha=frac(1, 2)}. {m:"M"}: {m:beta=alpha=frac(1, 2)}. {m:"L"}: {m:gamma=1-frac(3, 2)=-frac(1, 2)}. So {m:v=k sqrt(frac(G m, r))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the dimensions of the right-hand side, {m:"M"^(-alpha+beta) "L"^(3 alpha+gamma) "T"^(-2 alpha)}</li><li><b>M1</b> for equating the powers of {m:"M"}, {m:"L"} and {m:"T"} to those of a speed</li><li><b>A1</b> for {m:alpha=frac(1, 2)} and {m:beta=frac(1, 2)}</li><li><b>A1</b> for {m:gamma=-0.5}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Explain why dimensional analysis cannot find the value of {m:k}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What are the dimensions of {m:k}?</li><li>Does it change any power of {m:"M"}, {m:"L"} or {m:"T"}?</li></ol>
+      <div class="solution">
+        <p>{m:k} is dimensionless, so it changes no power of {m:"M"}, {m:"L"} or {m:"T"} and never appears in the equations for the powers.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:k} being dimensionless, so matching the powers gives no information about it</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer from dimensional analysis rests on assumptions about the model. Here is what each one means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>The list of quantities is complete.</b> The method assumes you have named every quantity the answer depends on. Leave one out, such as the density of the air for a falling feather, and the powers you find describe the wrong formula.</li>
+      <li><b>The formula is a product of powers.</b> Writing {m:k h^alpha g^beta} assumes the answer has that shape. A formula with a sum in it, such as {m:u t+frac(1, 2)a t^2}, is not of that shape, and the method can only check it, not find it.</li>
+      <li><b>Mass, length and time are enough.</b> Every quantity in mechanics is built from {m:"M"}, {m:"L"} and {m:"T"}. A problem involving temperature or electric charge needs more base dimensions.</li>
+      <li><b>No two quantities of the same kind.</b> When two lengths or two times appear, only the total of their powers is found, and a function of their ratio may be missing.</li>
+      <li><b>The constant is a pure number.</b> The {m:k} in front is assumed dimensionless. Its value comes from an experiment or a full derivation, never from the dimensions.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why matching powers works.</b> An equation between physical quantities must stay true whatever units we choose. If we change from metres to centimetres, every length is multiplied by 100. A term with {m:"L"^2} in its dimensions is then multiplied by {m:100^2}, and a term with {m:"L"^3} by {m:100^3}. Both sides of a true equation must change by the same factor, so they must contain the same power of {m:"L"}. The same goes for {m:"M"} (change grams to kilograms) and {m:"T"} (change seconds to minutes). Matching powers is nothing more than insisting that the formula survives a change of units.</li>
+      <li><b>Why you can only add like with like.</b> By the same argument, two terms that are added must change by the same factor when the units change, or their sum would mean something different in different units. So every term in a sum has the same dimensions, and the sum has them too.</li>
+      <li><b>Why numbers and angles have no dimensions.</b> A pure number such as 2 does not change when the units change. An angle in radians is a length divided by a length: change the units and both are multiplied by the same factor, which cancels. Anything that does not change with the units has every power equal to 0.</li>
+      <li><b>Why a sine needs a dimensionless input.</b> The sine of 3 seconds would be a different number from the sine of 0.05 minutes, though the time is the same. Only a dimensionless input gives the same answer in every system of units.</li>
+      <li><b>Why the method cannot find the constant.</b> A pure number such as {m:2 pi} is unchanged by a change of units, so the argument above says nothing about it. Only the powers are forced.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Writing units, such as kg m s<sup>&minus;2</sup>, where dimensions, {m:"M" "L" "T"^(-2)}, are asked for.</li>
+      <li>Multiplying or adding the dimensions of terms that are added. A sum has the dimensions of each of its terms.</li>
+      <li>Giving a pure number, such as {m:frac(1, 2)} or {m:2 pi}, or an angle, some dimensions.</li>
+      <li>Losing a minus sign when dividing: &ldquo;per metre&rdquo; is {m:"L"^(-1)}, not {m:"L"}.</li>
+      <li>Matching only two of {m:"M"}, {m:"L"} and {m:"T"} when there are three unknown powers.</li>
+      <li>Taking &ldquo;dimensionally consistent&rdquo; to mean &ldquo;correct&rdquo;.</li>
+      <li>Writing the sine or cosine of a quantity that has dimensions.</li>
+      <li>Reading an italic {m:T} (a tension) as the upright dimension {m:"T"} (time), or the other way round.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Dimensional analysis is used heavily in many engineering degrees, especially in fluid mechanics, and in chemical, aerospace and civil engineering. It explains how a scale model in a wind tunnel or a wave tank can predict the full-size result, through dimensionless groups such as the Reynolds number. Physicists often use it to check a formula, or to guess one. You may meet it again, more formally, as the Buckingham Pi theorem.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="dimensional-analysis">
+      <li><label><input type="checkbox"> say the difference between a unit and a dimension</label></li>
+      <li><label><input type="checkbox"> build the dimensions of a quantity from its definition, one step at a time</label></li>
+      <li><label><input type="checkbox"> check whether a formula is dimensionally consistent, term by term</label></li>
+      <li><label><input type="checkbox"> say why numbers, ratios and angles are dimensionless</label></li>
+      <li><label><input type="checkbox"> find the unknown powers in a proposed formula, matching every one of M, L and T</label></li>
+      <li><label><input type="checkbox"> find the dimensions and SI units of a constant, and go back from units to dimensions</label></li>
+      <li><label><input type="checkbox"> say what dimensional analysis cannot tell me</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
