@@ -1,0 +1,807 @@
+<main class="book strand-fs-discrete" data-calc="scientific" data-book-page="topic" data-topic="negative-binomial">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Discrete random variables &middot; Part 3</span>
+      <h1>The negative binomial distribution</h1>
+      <p class="lead">Test phone chargers until you have found three faulty ones. Toss a coin until it has shown four heads. Interview volunteers until eight have agreed to take part. In each, you repeat the same independent trial and count how many it takes to get a fixed number of successes. The negative binomial distribution is the model for that count, and it is the geometric distribution with the number of successes wanted raised from 1 to any whole number. This page builds its formula, finds its mean and variance, works back from them to the numbers that describe it, and helps you choose between the binomial, geometric and negative binomial models.</p>
+      <p class="where-use"><b>Where you will use this:</b> whenever you must choose a model for a situation made of repeated trials, and in probability generating functions, which needs this page.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The negative binomial distribution</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> For example, waiting for the 3rd success means waiting for 3 successes. {m:r} stands for that number, so here {m:r=3}. {m:X} is the number of trials up to and including the {m:r}th success, and {m:x} is a value it can take. {m:p} is the probability of success on each trial, so {m:1-p} is the probability of failure. In lesson 3, {m:W_1}, {m:W_2} and so on are the waits for the first success, then for the next one, and so on. In lesson 4, {m:Y} is a binomial count, {m:y} is a value it can take, and {m:n} is a fixed number of trials. In the link between the models in lesson 4, {m:Y} counts the successes in the first {m:x} trials.</p>
+    <p><b>Who needs this page.</b> This page is for Edexcel Further Statistics 1 only. AQA, OCR A and OCR MEI do not list it, so students of those boards can skip it.</p>
+    {/page-facts}
+    <div class="key">
+      <p><b>Enough of the binomial distribution and of adding independent variables for this page.</b> You may not have met these yet. The binomial distribution is taught in full on the A-level Statistics page <a href="../a-level-statistics/binomial.html">The binomial distribution</a>, and adding independent variables on the page <a href="linear-combinations.html">Linear combinations of random variables</a>.</p>
+      <p>If {m:Y sim B(n, p)}, then {m:Y} is the number of successes in {m:n} independent trials, each a success with probability {m:p}, and {m:P(Y=y)=nCr(n, y) p^y (1-p)^(n-y)}. For example {m:Y sim B(4, 0.5)} has {m:P(Y=2)=6*0.5^2*0.5^2=0.375}.</p>
+      <p>If two variables are independent, the mean of their sum is the sum of their means, and the variance of their sum is the sum of their variances. For example, independent variables with variances 2 and 7 have a sum with variance 9.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">Find {m:nCr(7, 3)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:nCr(n, r)} is the number of ways of choosing {m:r} places from {m:n}, in any order.</li><li>It is {m:frac(n(n-1)(n-2)"..."(n-r+1), r(r-1)"..."*2*1)}, with {m:r} factors on the top and on the bottom.</li></ol>
+      <ul class="wrong">
+        <li data-if="210">That is {m:7*6*5} only. Divide by {m:3*2*1}, because the order of the three chosen does not matter.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(7, 3)=frac(7*6*5, 3*2*1)=frac(210, 6)=35}.</p></div>
+    </div>
+    <div class="q" data-answers="0.032" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.8)}. Find {m:P(X=3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:X=3} is two failures, then a success.</li><li>The probability of failure is {m:1-0.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0064">That uses the power 3. Before the success there are only 2 failures.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=3)=0.2^2*0.8=0.04*0.8=0.032}.</p></div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">{m:X sim "Geo"(0.02)}. Find {m:E(X)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X)=frac(1, p)}.</li><li>Here {m:p=0.02}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.02">That is {m:p} itself. The mean wait is {m:frac(1, p)}.</li>
+        <li data-if="49">That is {m:frac(1-p, p)}, the mean number of failures before the success. {m:X} counts the success too.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(1, 0.02)=50}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.3087" data-mode="value">
+      <p class="qtext">{m:Y sim B(5, 0.3)}. Find {m:P(Y=2)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(Y=y)=nCr(n, y) p^y (1-p)^(n-y)}.</li><li>How many ways are there of choosing the 2 trials that succeed?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.03087">That is one arrangement only, successes first. Multiply by the number of ways of choosing which 2 of the 5 trials succeed.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y=2)=nCr(5, 2)*0.3^2*0.7^3=10*0.09*0.343=0.3087}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:X} and {m:Y} are independent, with {m:Var(X)=3} and {m:Var(Y)=5}. Find {m:Var(X+Y)}. Type the number only.</p>
+      <ol class="ladder"><li>For independent variables, variances add.</li><li>Do not add standard deviations.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That subtracts. Variances of independent variables add, for a sum and for a difference.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X+Y)=Var(X)+Var(Y)=3+5=8}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Waiting for the r-th success</h2>
+    <p><b>An example first.</b> An inspector tests phone chargers one at a time. Each is faulty with probability 0.1, independently, and she keeps going until she has found 3 faulty ones. Let {m:X} be the number of chargers she tests. If the faulty ones are the 2nd, the 5th and the 7th, she stops at the 7th, so {m:X=7}: two failures, a success, two more failures, a success, a failure, and then the success that ends it.</p>
+    <figure class="figure-lg">{fig:negative-binomial-strip-seven}<figcaption>Seven trials. The third success is on trial 7, so {m:X=7}. The trials after the third success are not counted.</figcaption></figure>
+    <p>She could be lucky and find 3 faulty ones in her first 3 tests, so {m:X} is never less than 3. There is no largest value, because she might be unlucky for a long time. The count {m:X} has a {term:negative-binomial-distribution|negative binomial distribution}, written {m:X sim "NB"(3, 0.1)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:X sim "NB"(r, p)} when {m:X} is the number of the {term:trial|trial} on which the {m:r}th success happens, and</p>
+      <ul class="tick">
+        <li>the trials are <b>independent</b>;</li>
+        <li>each trial has two outcomes, <b>success or failure</b>;</li>
+        <li>the probability of success, {m:p}, is the <b>same on every trial</b>;</li>
+        <li>you stop at the {m:r}th success, so the number of <em>successes</em> is fixed and the number of <em>trials</em> is what is counted.</li>
+      </ul>
+      <p>{m:X} counts the trials <b>up to and including</b> the last success, so {m:X} can be {m:r}, {m:r+1}, {m:r+2}, &hellip; with no largest value. When {m:r=1} you wait for one success, which is the geometric distribution: {m:"NB"(1, p)} is {m:"Geo"(p)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: is it negative binomial?</h3>
+      <p>Each seed sown sprouts with probability 0.8, independently. For each variable, say which model fits and give its parameters.</p>
+      <p>(a) The number of seeds sown until 5 have sprouted.<br>(b) The number of seeds that sprout out of 20 sown.<br>(c) The number of seeds sown until the first one sprouts.</p>
+      <ol class="steps"><li>(a) Independent seeds, counted until the 5th success. Yes: {m:"NB"(5, 0.8)}.</li><li>(b) There is a fixed number of trials, 20, and you count the successes. That is binomial, {m:B(20, 0.8)}.</li><li>(c) Counted until the first success: geometric, {m:"Geo"(0.8)}, which is {m:"NB"(1, 0.8)}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: what X means</h3>
+      <p>A museum checks postcards one at a time. Each has a torn corner with probability 0.05, independently, and staff keep checking until they have found 4 with a torn corner. {m:X} is the number of postcards checked. Write down the distribution of {m:X}, say what its smallest value means, and say what {m:X=9} means.</p>
+      <ol class="steps"><li>The postcards are independent, each torn or not, with the same probability, and you count until the 4th success. So {m:X sim "NB"(4, 0.05)}.</li><li>The smallest value is 4: the first 4 postcards are all torn.</li><li>{m:X=9} means that the first 8 postcards hold exactly 3 torn ones, and the 9th is torn.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A cafe bakes muffins, and each is burnt with probability 0.2, independently. {m:X} is the number of muffins baked up to and including the 2nd burnt one.</p>
+      <ol class="steps"><li>The number of successes waited for is {m:r=}<span class="blank" data-answers="2">___</span>.</li><li>The probability of a success is {m:p=}<span class="blank" data-answers="0.2">___</span>, so {m:X sim "NB"(r, p)}.</li><li>If the burnt muffins are the 3rd and the 8th, then {m:X=}<span class="blank" data-answers="8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The cafe waits for 2 burnt muffins, so {m:r=2}, and each is burnt with probability {m:p=0.2}. {m:X} is the number of the trial with the last success, so with burnt muffins at 3 and 8, {m:X=8}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: waiting for the r-th success</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A mechanic inspects cars one at a time, each with a faulty brake light independently with the same probability. Which variable is best modelled by a negative binomial distribution?</p>
+      <ul class="options">
+        <li data-correct>The number of cars inspected until she has found 3 with a faulty brake light</li>
+        <li data-why="A fixed number of trials, 15, with the successes counted: that is binomial.">The number of cars with a faulty brake light among the first 15 inspected</li>
+        <li data-why="Counted until the first success, which is the geometric distribution, the case of one success.">The number of cars inspected until the first one with a faulty brake light</li>
+      </ul>
+      <ol class="ladder"><li>Which one stops after a fixed number of successes, more than one?</li><li>Which ones have a fixed number of trials, or stop at the first success?</li></ol>
+      <div class="solution"><p>Inspecting until the 3rd faulty light counts the trials up to and including a fixed number of successes. That is negative binomial. The count out of 15 is binomial, and the wait for the first is geometric.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Trials are repeated until 5 successes have happened, and the 5th success is on trial 9. How many of the 9 trials were failures? Type the number only.</p>
+      <ol class="ladder"><li>Every trial is a success or a failure.</li><li>How many of the trials were successes?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the number of successes. The rest of the trials are failures.</li>
+      </ul>
+      <div class="solution"><p>There were 5 successes in the 9 trials, so there were {m:9-5=4} failures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "NB"(6, 0.4)}. Which values can {m:X} take?</p>
+      <ul class="options">
+        <li data-correct>6, 7, 8, &hellip; with no largest value</li>
+        <li data-why="X counts all the trials, so it is at least the number of successes wanted. It cannot be less than 6.">0, 1, 2, 3, &hellip;</li>
+        <li data-why="There is no fixed number of trials. You keep going until the last success.">6 to 10 only</li>
+      </ul>
+      <ol class="ladder"><li>What is the fewest trials you can need to get that many successes?</li><li>Is there a most?</li></ol>
+      <div class="solution"><p>The 6th success cannot come before trial 6, and it can take any number of trials, so {m:X} is 6, 7, 8 and so on with no largest value.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "NB"(1, 0.3)}. Which distribution is this?</p>
+      <ul class="options">
+        <li data-correct>{m:"Geo"(0.3)}: waiting for one success is the geometric distribution</li>
+        <li data-why="A binomial count has a fixed number of trials and counts the successes. This one counts trials.">{m:B(1, 0.3)}</li>
+        <li data-why="With one success wanted, nothing about the probabilities changes in this way: the mean number of trials is 1/p, not 1.">A distribution that always takes the value 1</li>
+      </ul>
+      <ol class="ladder"><li>How many successes are being waited for?</li><li>Which distribution waits for one?</li></ol>
+      <div class="solution"><p>{m:r=1} means waiting for the first success, which is the geometric distribution {m:"Geo"(0.3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A taster keeps trying cheeses until she has found 3 that she likes. Her record, in order, is: no, yes, no, no, yes, yes. In this course, what is the value of {m:X}?</p>
+      <ul class="options">
+        <li data-correct>6</li>
+        <li data-why="That is the number of successes. X counts the trials up to and including the last success.">3</li>
+        <li data-why="That leaves out the last trial, the third success itself. X counts it.">5</li>
+      </ul>
+      <ol class="ladder"><li>Count every trial, up to the one that gives the last success.</li><li>Where is the third &ldquo;yes&rdquo;?</li></ol>
+      <div class="solution"><p>The third &ldquo;yes&rdquo; is on the sixth trial, so {m:X=6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Building the formula</h2>
+    <p><b>An example first.</b> Toss a fair coin until it has shown 3 heads, and let {m:X} be the number of tosses. What is {m:P(X=5)}? For {m:X=5}, the 5th toss is the third head, and the first 4 tosses hold exactly 2 heads and 2 tails, in any order.</p>
+    <figure class="figure-lg">{fig:negative-binomial-strip-last}<figcaption>Five tosses. Toss 5 is the third success. Two of the first four tosses are successes, and nothing says which two.</figcaption></figure>
+    <p>There are {m:nCr(4, 2)=6} ways of choosing which 2 of the first 4 tosses are heads. Each way has probability {m:0.5^5}, because every one of the 5 tosses has probability {m:0.5}, whatever it shows. So</p>
+    <p>{m:P(X=5)=6*0.5^5=frac(6, 32)=0.1875}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim "NB"(r, p)}, then for {m:x=r, r+1, r+2}, and so on upwards</p>
+      <p>{md:P(X=x)=nCr(x-1, r-1) p^r (1-p)^(x-r)}</p>
+      <ul class="tick">
+        <li>The last trial, trial {m:x}, is a success, with probability {m:p}.</li>
+        <li>Before it, the first {m:x-1} trials hold exactly {m:r-1} successes, in {m:nCr(x-1, r-1)} different orders.</li>
+        <li>In all, there are {m:r} successes and {m:x-r} failures, so the probability of each order is {m:p^r (1-p)^(x-r)}.</li>
+        <li>The first number inside the {m:nCr} is {m:x-1} and the second is {m:r-1}: the last trial is fixed, so it is not chosen.</li>
+        <li>With {m:r=1}, {m:nCr(x-1, 0)=1} and the formula is {m:(1-p)^(x-1) p}, the geometric one.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:negative-binomial-three-half}<figcaption>{m:"NB"(3, 0.5)}: the bars start at {m:x=3}, rise to a peak, and fall away in a short tail to the right.</figcaption></figure>
+    <figure class="figure-lg">{fig:negative-binomial-three-small}<figcaption>{m:"NB"(3, 0.15)}: the same {m:r}, with a smaller {m:p}. The peak is lower and further to the right, and the tail is much longer. A smaller {m:p} means a longer wait.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the third cracked vase</h3>
+      <p>Vases come off a line, and each is cracked with probability 0.2, independently. A buyer inspects vases one at a time until she has found 3 cracked ones. Find the probability that she inspects exactly 6 vases.</p>
+      <ol class="steps"><li>{m:X sim "NB"(3, 0.2)}, and {m:x=6}. The 6th vase is the third cracked one, and the first 5 hold exactly 2 cracked vases.</li><li>{m:P(X=6)=nCr(5, 2)*0.2^3*0.8^3=10*0.008*0.512=0.04096}.</li></ol>
+      <p>So {m:P(X=6)=0.0410} to 4 decimal places.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the shortest possible wait</h3>
+      <p>A diver completes each dive cleanly with probability 0.7, independently. {m:X} is the number of dives up to and including her 4th clean one. Find {m:P(X=4)}.</p>
+      <ol class="steps"><li>{m:X sim "NB"(4, 0.7)}, and {m:x=4}. All four dives are clean.</li><li>{m:P(X=4)=nCr(3, 3)*0.7^4*0.3^0=1*0.2401*1=0.2401}.</li></ol>
+      <p>With only one way to fit in the successes, the coefficient is 1: {m:P(X=r)=p^r}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "NB"(2, 0.6)}. Find {m:P(X=4)}.</p>
+      <ol class="steps"><li>The first 3 trials hold exactly 1 success: {m:nCr(3, 1)=}<span class="blank" data-answers="3">___</span> ways.</li><li>Then {m:P(X=4)=3*0.6^2*0.4^2=}<span class="blank" data-answers="0.1728">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nCr(3, 1)=3}, and {m:0.6^2=0.36}, {m:0.4^2=0.16}, so {m:P(X=4)=3*0.36*0.16=0.1728}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the formula</h2>
+    <div class="q" data-answers="0.0527" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(3, 0.25)}. Find {m:P(X=5)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:P(X=x)=nCr(x-1, r-1) p^r (1-p)^(x-r)}.</li><li>How many failures are there among the 5 trials?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0879">That uses {m:nCr(5, 2)}. The last trial is fixed as a success, so you choose from the first 4: {m:nCr(4, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=5)=nCr(4, 2)*0.25^3*0.75^2=6*0.015625*0.5625=0.052734}, which is 0.0527.</p></div>
+    </div>
+    <div class="q" data-answers="0.1323" data-mode="value">
+      <p class="qtext">Each passer-by gives to a street fundraiser with probability 0.3, independently. Find the probability that her 2nd gift is from the 4th person she asks. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:X sim "NB"(2, 0.3)}, and you want {m:P(X=4)}.</li><li>The 4th person gives. Which of the first 3 people also gave?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0441">That is one order only, and it leaves out the number of ways of choosing which of the first 3 people gave.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=4)=nCr(3, 1)*0.3^2*0.7^2=3*0.09*0.49=0.1323}.</p></div>
+    </div>
+    <div class="q" data-answers="0.162" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(2, 0.9)}. Find {m:P(X=3)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The 3rd trial is a success, and one of the first two is.</li><li>{m:1-0.9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.081">That is one order only. Multiply by the number of ways of choosing which of the first two trials succeeds.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=3)=nCr(2, 1)*0.9^2*0.1=2*0.81*0.1=0.162}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "NB"(3, p)}. Which expression is {m:P(X=6)}?</p>
+      <ul class="options">
+        <li data-correct>{m:nCr(5, 2) p^3 (1-p)^3}</li>
+        <li data-why="The last trial is fixed as a success, so you choose the places of the other 2 successes from the first 5 trials, not 3 successes from 6.">{m:nCr(6, 3) p^3 (1-p)^3}</li>
+        <li data-why="There are 6 trials and 3 successes, so there are 3 failures. The power of (1 &minus; p) is x &minus; r = 3.">{m:nCr(5, 2) p^3 (1-p)^2}</li>
+      </ul>
+      <ol class="ladder"><li>How many trials come before the last one, and how many successes are among them?</li><li>How many failures are there in all?</li></ol>
+      <div class="solution"><p>The first 5 trials hold 2 successes, in {m:nCr(5, 2)} orders. All 6 trials hold 3 successes and 3 failures, so the probability of each order is {m:p^3 (1-p)^3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "NB"(r, p)}. Which expression is {m:P(X=r)}, the chance that the {m:r}th success is on the {m:r}th trial?</p>
+      <ul class="options">
+        <li data-correct>{m:p^r}</li>
+        <li data-why="There is only one way to fit r successes into r trials, so the coefficient is 1.">{m:r p^r}</li>
+        <li data-why="There are no failures at all, so there is no (1 &minus; p) factor.">{m:p^r (1-p)^r}</li>
+      </ul>
+      <ol class="ladder"><li>How many failures are there when {m:x=r}?</li><li>In how many orders can the first {m:r-1} successes be placed among {m:r-1} trials?</li></ol>
+      <div class="solution"><p>Every trial must succeed, which has probability {m:p^r}. In the formula {m:nCr(r-1, r-1)=1} and {m:(1-p)^0=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Mean and variance</h2>
+    <p><b>An example first.</b> A fair coin shows a head on average once in every 2 tosses, so the average wait for the first head is 2 tosses. To get 3 heads, the wait for the first head, then the wait from there for the second, then the wait from there for the third, are three waits, each with mean 2. So the mean number of tosses for 3 heads is {m:3*2=6}, which is {m:frac(r, p)} with {m:r=3} and {m:p=0.5}.</p>
+    <p>The variance works in the same way. Each wait is geometric, with variance {m:frac(1-0.5, 0.5^2)=2}. The three waits are independent, because the trials start afresh after each success, so their variances add: {m:3*2=6}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:X sim "NB"(r, p)}, then</p>
+      <p>{md:E(X)=frac(r, p)}</p>
+      <p>{md:Var(X)=frac(r(1-p), p^2)}</p>
+      <ul class="tick">
+        <li>{m:X=W_1+W_2+"..."+W_r}, where {m:W_1} is the number of trials to the first success, {m:W_2} the number of further trials to the next, and so on. Each wait is geometric: {m:W_1, W_2, "..."} are independent, each {m:"Geo"(p)}.</li>
+        <li>So the mean and the variance are {m:r} times those of a geometric variable: {m:r*frac(1, p)} and {m:r*frac(1-p, p^2)}.</li>
+        <li>The standard deviation is {m:frac(sqrt(r(1-p)), p)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the fourth catch</h3>
+      <p>A fisherman catches a fish at each cast with probability 0.25, independently. {m:X} is the number of casts up to and including his 4th catch. Find the mean, the variance and the standard deviation of {m:X}.</p>
+      <ol class="steps"><li>{m:X sim "NB"(4, 0.25)}, so {m:E(X)=frac(4, 0.25)=16}.</li><li>{m:Var(X)=frac(4*0.75, 0.25^2)=frac(3, 0.0625)=48}.</li><li>The standard deviation is {m:sqrt(48)=6.9282}, which is 6.93 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum of three geometric waits</h3>
+      <p>{m:X sim "NB"(3, 0.2)}. Find {m:E(X)} and {m:Var(X)} by adding three independent geometric waits, and check with the formulas.</p>
+      <ol class="steps"><li>Each wait is {m:"Geo"(0.2)}, with mean {m:frac(1, 0.2)=5} and variance {m:frac(0.8, 0.2^2)=20}.</li><li>The mean of the sum is {m:5+5+5=15}, and the variance of the sum is {m:20+20+20=60}.</li><li>Check: {m:frac(3, 0.2)=15} and {m:frac(3*0.8, 0.04)=60}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "NB"(6, 0.3)}. Find the mean, the variance and the standard deviation of {m:X}.</p>
+      <ol class="steps"><li>{m:E(X)=frac(6, 0.3)=}<span class="blank" data-answers="20">___</span>.</li><li>{m:Var(X)=frac(6*0.7, 0.3^2)=frac(4.2, 0.09)=}<span class="blank" data-answers="46.7">___</span> to 3 significant figures.</li><li>The standard deviation is <span class="blank" data-answers="6.83">___</span> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:E(X)=20}, {m:Var(X)=46.667}, which is 46.7, and {m:sqrt(46.667)=6.8313}, which is 6.83.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mean and variance</h2>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(6, 0.15)}. Find {m:E(X)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X)=frac(r, p)}.</li><li>Divide by {m:p}, not multiply.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9">That is {m:r p}. The mean is {m:r} divided by {m:p}.</li>
+        <li data-if="34">That is {m:frac(r(1-p), p)}, the mean number of failures. {m:X} counts the successes too.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(6, 0.15)=40}.</p></div>
+    </div>
+    <div class="q" data-answers="11.25" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(3, 0.4)}. Find {m:Var(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>{m:Var(X)=frac(r(1-p), p^2)}.</li><li>The denominator is {m:p^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That divides by {m:p}, not {m:p^2}. That is the mean number of failures.</li>
+        <li data-if="18.75">That leaves out the factor {m:1-p}. The variance is {m:frac(r(1-p), p^2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(3*0.6, 0.4^2)=frac(1.8, 0.16)=11.25}.</p></div>
+    </div>
+    <div class="q" data-answers="3.87" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(4, 0.4)}. Find the standard deviation of {m:X}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance first.</li><li>Then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is the variance. The standard deviation is its square root.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(4*0.6, 0.4^2)=frac(2.4, 0.16)=15}, so the standard deviation is {m:sqrt(15)=3.8730}, which is 3.87.</p></div>
+    </div>
+    <div class="q" data-answers="88" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(2, 0.25)}. Find {m:E(X^2)}. Type the number only.</p>
+      <ol class="ladder"><li>{m:E(X^2)=Var(X)+(E(X))^2}.</li><li>Find {m:E(X)} and {m:Var(X)} from the formulas.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That is {m:(E(X))^2} only. Add the variance.</li>
+        <li data-if="24">That is the variance only. Add the square of the mean.</li>
+      </ul>
+      <div class="solution"><p>{m:E(X)=frac(2, 0.25)=8} and {m:Var(X)=frac(2*0.75, 0.0625)=24}, so {m:E(X^2)=24+8^2=88}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "NB"(5, p)} and {m:W sim "Geo"(p)}, with the same {m:p}. How do their means and variances compare?</p>
+      <ul class="options">
+        <li data-correct>The mean and the variance of {m:X} are both 5 times those of {m:W}</li>
+        <li data-why="The variance of a sum of independent waits is the sum of their variances, so it is also multiplied by 5.">The mean of {m:X} is 5 times that of {m:W}, and the variances are equal</li>
+        <li data-why="X is the sum of 5 waits, each like W, so the mean is 5 times as big, not 6 times.">The mean and the variance of {m:X} are both 6 times those of {m:W}</li>
+      </ul>
+      <ol class="ladder"><li>{m:X} is a sum of how many independent geometric waits?</li><li>What happens to means and to variances in a sum of independent variables?</li></ol>
+      <div class="solution"><p>{m:X} is the sum of 5 independent waits, each with the distribution of {m:W}. Means add, and so do variances, so both are 5 times as big.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Binomial, geometric or negative binomial?</h2>
+    <p><b>An example first.</b> A fair coin gives three different questions. &ldquo;How many heads in 10 tosses?&rdquo; fixes the number of trials, 10, and counts the successes: binomial. &ldquo;How many tosses until the first head?&rdquo; stops at the first success and counts the trials: geometric. &ldquo;How many tosses until the third head?&rdquo; stops at the third success and counts the trials: negative binomial.</p>
+    <div class="key">
+      <p><b>Key idea:</b> ask what is fixed in advance, and what is counted. All three models need independent trials, each a success or a failure, with the same probability of success.</p>
+      <ul class="tick">
+        <li><b>Binomial {m:B(n, p)}:</b> the number of trials, {m:n}, is fixed. You count the successes.</li>
+        <li><b>Geometric {m:"Geo"(p)}:</b> you stop at the first success. You count the trials.</li>
+        <li><b>Negative binomial {m:"NB"(r, p)}:</b> you stop at the {m:r}th success. You count the trials.</li>
+      </ul>
+      <p>The models are linked. The {m:r}th success is on or before trial {m:x} exactly when the first {m:x} trials hold at least {m:r} successes, so if {m:X sim "NB"(r, p)} and {m:Y sim B(x, p)}</p>
+      <p>{md:P(X<=x)=P(Y>=r)}</p>
+      <p>This turns &ldquo;at most {m:x} trials&rdquo; into a binomial calculation, and so does its other side: {m:P(X>x)=P(Y<=r-1)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three situations</h3>
+      <p>A contestant spells each word correctly with probability 0.3, independently. Say which model fits each variable, and give its parameters.</p>
+      <p>(a) The number of words until she has spelled 5 correctly.<br>(b) The number of words she spells correctly in her first 12.<br>(c) The number of words until her first correct one.</p>
+      <ol class="steps"><li>(a) Stop at the 5th success and count the trials: {m:"NB"(5, 0.3)}.</li><li>(b) A fixed number of trials, 12, with the successes counted: {m:B(12, 0.3)}.</li><li>(c) Stop at the first success: {m:"Geo"(0.3)}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: at most seven trials</h3>
+      <p>A technician runs tests, each succeeding with probability 0.4, independently, until she has 4 successes. {m:X} is the number of tests. Find the probability that she needs at most 7 tests.</p>
+      <ol class="steps"><li>{m:X sim "NB"(4, 0.4)}. At most 7 tests means at least 4 successes in the first 7.</li><li>Let {m:Y sim B(7, 0.4)}. {m:P(X<=7)=P(Y>=4)=1-P(Y<=3)}.</li><li>{m:P(Y<=3)=0.710208}, so {m:P(X<=7)=1-0.710208=0.289792}.</li></ol>
+      <p>So {m:P(X<=7)=0.2898} to 4 decimal places.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "NB"(2, 0.3)}. Find {m:P(X<=5)}.</p>
+      <ol class="steps"><li>{m:P(X<=5)=P(Y>=2)}, where {m:Y sim B(5, 0.3)}, so {m:P(X<=5)=1-P(Y<=1)}.</li><li>{m:P(Y<=1)=0.7^5+5*0.3*0.7^4=}<span class="blank" data-answers="0.5282">___</span> to 4 decimal places.</li><li>{m:P(X<=5)=}<span class="blank" data-answers="0.4718">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.7^5=0.16807} and {m:5*0.3*0.7^4=0.36015}, so {m:P(Y<=1)=0.52822}, which is 0.5282. Then {m:P(X<=5)=1-0.52822=0.47178}, which is 0.4718.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: choosing the model</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A researcher interviews volunteers one at a time until 8 have agreed to take part. Each agrees with the same probability, independently. Which model fits the number of people interviewed?</p>
+      <ul class="options">
+        <li data-correct>Negative binomial: stop at the 8th success and count the trials</li>
+        <li data-why="The number of trials is not fixed in advance: the researcher stops when 8 have agreed.">Binomial: a fixed number of trials, with the successes counted</li>
+        <li data-why="Geometric stops at the first success, and here the researcher needs 8.">Geometric: stop at the first success</li>
+      </ul>
+      <ol class="ladder"><li>What is fixed in advance, and what is counted?</li><li>How many successes does the researcher wait for?</li></ol>
+      <div class="solution"><p>The number of successes, 8, is fixed and the number of trials is counted: negative binomial.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A clinic treats 25 patients, and each recovers with the same probability, independently. Which model fits the number of patients who recover?</p>
+      <ul class="options">
+        <li data-correct>Binomial: a fixed number of trials, with the successes counted</li>
+        <li data-why="Negative binomial counts trials until a fixed number of successes. Here the trials are fixed and the successes are counted.">Negative binomial</li>
+        <li data-why="Geometric counts trials until the first success. Nothing here stops at a success.">Geometric</li>
+      </ul>
+      <ol class="ladder"><li>Is the number of patients fixed in advance?</li><li>Is the thing counted trials or successes?</li></ol>
+      <div class="solution"><p>The 25 patients are the trials, fixed in advance, and the number of recoveries is counted: binomial.</p></div>
+    </div>
+    <div class="q" data-answers="0.5931" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(3, 0.55)}. Find {m:P(X<=5)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>At most 5 trials means at least 3 successes in the first 5.</li><li>Use a binomial variable with 5 trials, and {m:P(Y>=3)=1-P(Y<=2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2562">That is {m:P(Y>=4)}, which needs 4 successes. At least 3 successes is {m:1-P(Y<=2)}.</li>
+        <li data-if="0.8688">That is {m:P(Y>=2)}, which needs only 2 successes. The third success is what ends the wait.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X<=5)=P(Y>=3)=1-P(Y<=2)}, where {m:Y sim B(5, 0.55)}. {m:P(Y<=2)=0.406873}, so {m:P(X<=5)=0.593127}, which is 0.5931.</p></div>
+    </div>
+    <div class="q" data-answers="0.0972" data-mode="value">
+      <p class="qtext">A choir needs 3 tenors, and each volunteer who auditions is a tenor with probability 0.3, independently. Find the probability that the 3rd tenor is the 7th volunteer to audition, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>{m:X sim "NB"(3, 0.3)}, and you want {m:P(X=7)}.</li><li>The 7th volunteer is a tenor, and 2 of the first 6 are as well.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1361">That uses {m:nCr(7, 2)}. The 7th volunteer is fixed as a tenor, so you choose from the first 6: {m:nCr(6, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=7)=nCr(6, 2)*0.3^3*0.7^4=15*0.027*0.2401=0.0972405}, which is 0.0972.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "NB"(3, p)}, and {m:Y sim B(8, p)}. Which is the probability that the 3rd success comes after trial 8?</p>
+      <ul class="options">
+        <li data-correct>{m:P(Y<=2)}: at most 2 successes in the first 8 trials</li>
+        <li data-why="At least 3 successes in the first 8 trials means the third success has come by trial 8, which is P(X &le; 8), the opposite.">{m:P(Y>=3)}</li>
+        <li data-why="Exactly 3 or fewer includes 3 successes in the first 8, and then the third success has already happened by trial 8.">{m:P(Y<=3)}</li>
+      </ul>
+      <ol class="ladder"><li>After trial 8 means that by trial 8 the third success has not yet happened.</li><li>How many successes can there be in the first 8 trials, then?</li></ol>
+      <div class="solution"><p>{m:X>8} means that the first 8 trials hold fewer than 3 successes, so {m:P(X>8)=P(Y<=2)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>When this model fails</h2>
+    <p>The negative binomial model needs the same conditions as the geometric one: independent trials with the same probability of success every time. Check both in context.</p>
+    <ul class="tick">
+      <li><b>A probability that changes.</b> A player who warms up as she goes, or a machine that wears and becomes more likely to fail, has a probability that moves from trial to trial. Then {m:p} is not fixed.</li>
+      <li><b>Trials that are not independent.</b> Dealing cards without putting them back, or a fault in one item that makes the next more likely to be faulty, links the trials together.</li>
+      <li><b>Not one success or failure.</b> If each trial has three outcomes and you wait for one of them, merge the other two into &ldquo;failure&rdquo; first.</li>
+    </ul>
+    <p><b>A context where it is wrong.</b> A runner trains until she has beaten her personal best 3 times, and {m:X} is the number of training runs. As she gets fitter, each run is more likely to beat her best than the one before. A single {m:p} does not describe the runs, so {m:"NB"(3, p)} with {m:p} set to the chance on her first run gives the long waits too much probability.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when you are asked to criticise a negative binomial model, name the condition that fails, and say why it fails <em>in this context</em>.</p>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A pack of 52 cards is dealt one card at a time, without putting any back, until 3 hearts have appeared. A student models the number of cards dealt as {m:"NB"(3, 0.25)}. Why does the model fail?</p>
+      <ul class="options">
+        <li data-correct>Without replacement, the chance that the next card is a heart changes after each card, so the trials are not independent</li>
+        <li data-why="A negative binomial variable has no fixed number of trials, so that is not the problem. Independence is.">The number of cards dealt is not fixed in advance</li>
+        <li data-why="Each card is a heart or not a heart, which fits. What fails is that the probability does not stay at 0.25.">Each card has more than two outcomes</li>
+      </ul>
+      <ol class="ladder"><li>After a heart is dealt, is the chance that the next card is a heart still the same?</li><li>Which condition is about each trial not affecting the next?</li></ol>
+      <div class="solution"><p>The probability that the next card is a heart depends on the cards already dealt, so the trials are not independent and {m:p} is not constant. In fact at most 49 cards can be needed, but a negative binomial variable has no largest value.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student models the number of attempts a learner needs to land a skateboard trick 4 times as {m:"NB"(4, p)}. Why might the model fail?</p>
+      <ul class="options">
+        <li data-correct>The learner improves with practice, so the probability of landing it is likely to rise from one attempt to the next</li>
+        <li data-why="A negative binomial variable has no largest value, so the count need not be fixed. The problem is the changing chance.">The number of attempts is not fixed in advance</li>
+        <li data-why="Each attempt is a landing or not, which fits. The problem is the probability changing.">Each attempt has more than two outcomes</li>
+      </ul>
+      <ol class="ladder"><li>Which condition is about the probability of success?</li><li>Is it the same on every attempt?</li></ol>
+      <div class="solution"><p>The model needs the same {m:p} on every trial. Practice makes the learner more likely to succeed next time, so {m:p} is not constant.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the mean and variance back to r and p</h2>
+    <p>So far you have started with {m:r} and {m:p} and found probabilities, means and variances. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:r} and {m:p} to a probability, a mean or a variance: put them into the formulas.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a mean and a variance back to {m:r} and {m:p}: divide one formula by the other to get {m:p}, then find {m:r}.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> divide the variance by the mean, and {m:r} cancels:</p>
+      <p>{md:frac(Var(X), E(X))=frac(r(1-p)/p^2, r/p)=frac(1-p, p)}</p>
+      <ul class="tick">
+        <li>Write {m:frac(1-p, p)=frac(Var(X), E(X))}, which gives {m:frac(1, p)=1+frac(Var(X), E(X))}, so {m:p=frac(E(X), E(X)+Var(X))}.</li>
+        <li>Then {m:r=p E(X)}.</li>
+        <li>{m:r} must be a whole number. If it is not, no negative binomial distribution has that mean and variance.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the mean and the variance</h3>
+      <p>{m:X sim "NB"(r, p)}, {m:E(X)=28} and {m:Var(X)=84}. Find {m:r} and {m:p}.</p>
+      <ol class="steps"><li>{m:frac(1-p, p)=frac(84, 28)=3}, so {m:1-p=3p} and {m:p=0.25}.</li><li>{m:r=p E(X)=0.25*28=7}.</li><li>Check: {m:frac(7, 0.25)=28} and {m:frac(7*0.75, 0.0625)=84}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a variance smaller than the mean</h3>
+      <p>{m:X sim "NB"(r, p)}, {m:E(X)=15} and {m:Var(X)=10}. Find {m:r} and {m:p}.</p>
+      <ol class="steps"><li>{m:frac(1-p, p)=frac(10, 15)=frac(2, 3)}, so {m:3-3p=2p} and {m:p=0.6}.</li><li>{m:r=0.6*15=9}.</li></ol>
+      <p>The variance is less than the mean when {m:p} is more than 0.5.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:X sim "NB"(r, p)}, {m:E(X)=25} and {m:Var(X)=37.5}. Find {m:p} and {m:r}.</p>
+      <ol class="steps"><li>{m:frac(1-p, p)=frac(37.5, 25)=1.5}, so {m:1-p=1.5p}, which gives {m:p=}<span class="blank" data-answers="0.4">___</span>.</li><li>{m:r=p E(X)=}<span class="blank" data-answers="10">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:1=2.5p} gives {m:p=0.4}, and {m:r=0.4*25=10}. Check: {m:frac(10*0.6, 0.16)=37.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(r, p)}, {m:E(X)=20} and {m:Var(X)=80}. Find {m:p}. Type the number only.</p>
+      <ol class="ladder"><li>Divide the variance by the mean: it equals {m:frac(1-p, p)}.</li><li>Solve for {m:p}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That is {m:frac(E(X), Var(X))}. The ratio {m:frac(Var(X), E(X))} equals {m:frac(1-p, p)}, not {m:p}.</li>
+        <li data-if="4">That is {m:frac(Var(X), E(X))}, which equals {m:frac(1-p, p)}. Solve it for {m:p}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1-p, p)=frac(80, 20)=4}, so {m:1-p=4p} and {m:p=0.2}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(r, p)}, {m:E(X)=18} and {m:Var(X)=18}. Find {m:r}. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:p} first, from {m:frac(1-p, p)=frac(Var(X), E(X))}.</li><li>Then use {m:E(X)=frac(r, p)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That is {m:p}. Then {m:r=p E(X)}.</li>
+        <li data-if="18">That is the mean. {m:r} is {m:p E(X)}, which is smaller.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1-p, p)=1}, so {m:p=0.5}. Then {m:r=p E(X)=0.5*18=9}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0751" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(r, p)}, {m:E(X)=12} and {m:Var(X)=4}. Find the probability that the {m:r}th success is on the {m:r}th trial, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:p} and {m:r} first.</li><li>{m:P(X=r)=p^r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1001">That is {m:p^(r-1)}. All {m:r} trials must succeed.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1-p, p)=frac(4, 12)=frac(1, 3)}, so {m:p=0.75}, and {m:r=0.75*12=9}. Then {m:P(X=9)=0.75^9=0.075085}, which is 0.0751.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A variable has mean 10 and variance 12. Could it have a negative binomial distribution?</p>
+      <ul class="options">
+        <li data-correct>No: it would need {m:p=frac(10, 22)}, and then {m:r=p*10} is not a whole number</li>
+        <li data-why="Any p between 0 and 1 gives a valid probability, but r must be a whole number, and here it is not.">Yes: {m:p=frac(10, 22)} is a probability, so it is possible</li>
+        <li data-why="The variance can be less than the mean (when p is more than 0.5) or more than it. The problem is that r is not a whole number.">No: the variance of a negative binomial variable must be less than the mean</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:p} from the ratio of the variance to the mean.</li><li>Is {m:r=p E(X)} a whole number?</li></ol>
+      <div class="solution"><p>{m:frac(1-p, p)=frac(12, 10)}, so {m:p=frac(10, 22)=0.4545} and {m:r=p*10=4.545}. A number of successes must be a whole number, so no negative binomial distribution has this mean and variance.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Aya says:</b> {m:X sim "NB"(3, 0.45)}, so {m:P(X=5)=nCr(5, 2)*0.45^3*0.55^2=0.2757}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The last trial is fixed as a success, so the first 4 trials hold 2 successes: {m:nCr(4, 2)=6}, and {m:P(X=5)=6*0.45^3*0.55^2=0.1654}</li>
+        <li data-why="The powers 3 and 2 are right: 3 successes and 2 failures. The slip is the coefficient.">The powers should be 5 and 0</li>
+        <li data-why="The formula has a coefficient, because the earlier successes can go in different places. The slip is which coefficient.">There should be no coefficient</li>
+      </ul>
+      <ol class="ladder"><li>Which trial is fixed?</li><li>From how many trials do the other successes get chosen?</li></ol>
+      <div class="solution"><p>Choosing from 5 trials would let the third success fall earlier than trial 5. Fixing the last trial, the other 2 successes are chosen from the first 4: {m:nCr(4, 2)=6}, so {m:P(X=5)=6*0.091125*0.3025=0.165392}, which is 0.1654.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Bo says:</b> {m:X sim "NB"(5, 0.25)}, so the mean is {m:r p=5*0.25=1.25}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The mean is {m:frac(r, p)}, not {m:r p}: {m:E(X)=frac(5, 0.25)=20}</li>
+        <li data-why="r(1 &minus; p)/p&sup2; is the variance, not the mean.">The mean is {m:frac(r(1-p), p^2)}</li>
+        <li data-why="A mean number of trials must be at least r, which is 5, so 1.25 cannot be right.">The mean is correct but should be written as 5/4</li>
+      </ul>
+      <ol class="ladder"><li>The mean number of trials is at least the number of successes wanted.</li><li>Is 1.25 at least 5?</li></ol>
+      <div class="solution"><p>{m:X} is at least 5, so its mean cannot be 1.25. {m:E(X)=frac(r, p)=frac(5, 0.25)=20}: each success takes {m:frac(1, p)=4} trials on average.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cat says:</b> {m:X sim "NB"(2, 0.35)}, so {m:P(X=5)=nCr(4, 1)*0.35^2*0.65^4=0.0875}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>There are 5 trials and 2 successes, so 3 failures: the power of {m:0.65} is {m:x-r=3}, and {m:P(X=5)=4*0.35^2*0.65^3=0.1346}</li>
+        <li data-why="The coefficient nCr(4, 1) is right: the last trial is fixed and one of the first 4 is the other success. The slip is the power of 0.65.">The coefficient should be {m:nCr(5, 2)}</li>
+        <li data-why="The 0.35 appears twice, once for each success, which is right. The slip is the power of 0.65.">It should have 0.35 to the power 3</li>
+      </ul>
+      <ol class="ladder"><li>How many failures are there among the 5 trials?</li><li>Compare with the power Cat used.</li></ol>
+      <div class="solution"><p>{m:X=5} with 2 successes has {m:5-2=3} failures, so {m:P(X=5)=4*0.1225*0.274625=0.134566}, which is 0.1346.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> {m:X sim "NB"(3, 0.35)}, so {m:P(X=6)=P(Y=3)} where {m:Y sim B(6, 0.35)}, which is {m:nCr(6, 3)*0.35^3*0.65^3=0.2355}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:P(Y=3)} lets the third success fall anywhere in the 6 trials. For {m:X=6} the last trial must be the third success: {m:nCr(5, 2)*0.35^3*0.65^3=0.1177}</li>
+        <li data-why="The probability of success is 0.2, and Dan used it. The slip is that the binomial does not fix the last trial as a success.">He should have used {m:B(6, 0.65)}</li>
+        <li data-why="With 6 trials the binomial is fine as a count of successes, but it is a different event: it does not say the third success is on the last trial.">The binomial can never be used with a negative binomial variable</li>
+      </ul>
+      <ol class="ladder"><li>Does {m:P(Y=3)} say which trial gets the third success?</li><li>What must be true of trial 6 when {m:X=6}?</li></ol>
+      <div class="solution"><p>{m:P(Y=3)} includes outcomes where the third success is on trial 3, 4, 5 or 6. For {m:X=6}, trial 6 is the third success and the first 5 trials hold 2: {m:nCr(5, 2)=10}, so {m:P(X=6)=10*0.042875*0.274625=0.117745}, which is 0.1177.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.0837" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(5, 0.45)}. Find {m:P(X=7)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The 7th trial is the 5th success.</li><li>How many of the first 6 trials are successes?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1954">That uses {m:nCr(7, 4)}. The last trial is fixed, so choose from the first 6: {m:nCr(6, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=7)=nCr(6, 4)*0.45^5*0.55^2=15*0.018453*0.3025=0.083730}, which is 0.0837.</p></div>
+    </div>
+    <div class="q" data-answers="13.3" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(3, 0.6)} and {m:W=2X+5}. Find {m:Var(W)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:Var(X)} from the formula.</li><li>{m:Var(2X+5)=2^2 Var(X)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.67">That multiplies by 2. The variance multiplies by {m:2^2=4}.</li>
+        <li data-if="18.3">The {m:+5} does not belong in the variance. Adding a constant does not change the spread.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(X)=frac(3*0.4, 0.36)=3.3333}, so {m:Var(W)=4*3.3333=13.3333}, which is 13.3.</p></div>
+    </div>
+    <div class="q" data-answers="0.6090" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(2, 0.45)}. Find {m:P(X<=4)}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>At most 4 trials means at least 2 successes in the first 4.</li><li>{m:P(Y>=2)=1-P(Y<=1)} for {m:Y sim B(4, 0.45)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2415">That is {m:P(Y>=3)}, which needs 3 successes. The wait is for 2.</li>
+      </ul>
+      <div class="solution"><p>{m:P(Y<=1)=0.55^4+4*0.45*0.55^3=0.390981}, so {m:P(X<=4)=1-0.390981=0.609019}, which is 0.6090.</p></div>
+    </div>
+    <div class="q" data-answers="0.3146" data-mode="value">
+      <p class="qtext">{m:X sim "NB"(6, 0.8)}. Find the probability that the 6th success is on the 7th trial, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The 7th trial is a success, and exactly 5 of the first 6 trials are successes.</li><li>One of the first 6 trials is a failure. Which one?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0524">That is one order only. Multiply by the number of places the one failure can go among the first 6 trials.</li>
+      </ul>
+      <div class="solution"><p>{m:P(X=7)=nCr(6, 5)*0.8^6*0.2=6*0.262144*0.2=0.314573}, which is 0.3146.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:X sim "NB"(r, 0.4)} and {m:E(X)=30}. What is {m:r}?</p>
+      <ul class="options">
+        <li data-correct>12</li>
+        <li data-why="That is E(X) divided by p, which is the wrong way round: r = p E(X).">75</li>
+        <li data-why="That uses 1 &minus; p. The mean is r/p, so r = p E(X) with p = 0.4.">18</li>
+      </ul>
+      <ol class="ladder"><li>{m:E(X)=frac(r, p)}.</li><li>Make {m:r} the subject.</li></ol>
+      <div class="solution"><p>{m:frac(r, 0.4)=30}, so {m:r=0.4*30=12}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give probabilities to 4 decimal places. All the questions are for Edexcel Further Statistics 1.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A librarian checks returned items one at a time. Each has a torn page with probability 0.15, independently. She keeps checking until she has found 2 with a torn page. {m:X} is the number of items she checks.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] State two conditions needed for {m:X} to have a negative binomial distribution. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Think about how one item affects the next.</li><li>Think about the probability for each item.</li></ol>
+      <div class="solution">
+        <p>The items must be independent of each other, and the probability of a torn page must be the same, 0.15, for every item.</p>
+        <ul class="markscheme"><li><b>B1</b> for the items being independent</li><li><b>B1</b> for the same probability of a torn page for every item</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0587" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that she checks exactly 6 items. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The 6th item is the 2nd torn one.</li><li>{m:P(X=x)=nCr(x-1, r-1) p^r (1-p)^(x-r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0705">That uses {m:nCr(6, 1)}. The last item is fixed, so choose from the first 5: {m:nCr(5, 1)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:X sim "NB"(2, 0.15)}, and {m:P(X=6)=nCr(5, 1)*0.15^2*0.85^4=5*0.0225*0.522006=0.058726}, which is 0.0587.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:nCr(5, 1)*0.15^2*0.85^4}</li><li><b>A1</b> for 0.0587</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="75.6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the variance of {m:X}. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>{m:Var(X)=frac(r(1-p), p^2)}.</li><li>Keep the full value of the fraction until the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.3">That is {m:frac(r(1-p), p)}, which divides by {m:p} and not {m:p^2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(X)=frac(2*0.85, 0.15^2)=frac(1.7, 0.0225)=75.556}, which is 75.6.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:Var(X)=frac(r(1-p), p^2)}</li><li><b>M1</b> for {m:frac(2*0.85, 0.15^2)}</li><li><b>A1</b> for 75.6</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (5 marks)</h3>
+    <p>Ravi takes shots at goal in practice, and each scores with probability 0.35, independently. He keeps shooting until he has scored 3 goals. {m:X} is the number of shots he takes.</p>
+    <div class="q" data-answers="0.1265" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the probability that he needs at most 4 shots. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At most 4 shots means at least 3 goals in the first 4 shots.</li><li>Use a binomial variable with 4 trials.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4370">That is {m:P(Y>=2)}, which needs only 2 goals. He needs 3.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X<=4)=P(Y>=3)} with {m:Y sim B(4, 0.35)}. {m:P(Y>=3)=4*0.35^3*0.65+0.35^4=0.111475+0.015006=0.126481}, which is 0.1265.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(Y>=3)} with {m:Y sim B(4, 0.35)}</li><li><b>A1</b> for 0.1265</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.3668;0.3669" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Ravi does this practice on 10 separate days. Find the probability that on at least 2 of these days he needs at most 4 shots. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Each day is a trial whose success is &ldquo;at most 4 shots&rdquo;. How many days, and what probability?</li><li>That count is binomial. At least 2 is {m:1-P(Y<=1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1228">That is {m:1-P(Y<=2)}, which leaves out 2.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Y sim B(10, 0.1265)}, and {m:P(Y>=2)=1-P(Y<=1)=1-0.633105=0.366895}, which is 0.3669. Using the unrounded 0.126481 from part (a) gives 0.366823, which is 0.3668, and both are accepted.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:Y sim B(10, 0.1265)}</li><li><b>M1</b> for {m:1-P(Y<=1)}</li><li><b>A1</b> for 0.3669 (or 0.3668 from the unrounded probability)</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (5 marks)</h3>
+    <p>{m:X sim "NB"(r, p)}, with {m:E(X)=14} and {m:Var(X)=14}.</p>
+    <div class="q" data-answers="0.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:p}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Divide the variance by the mean.</li><li>The ratio equals {m:frac(1-p, p)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:frac(Var(X), E(X))}, which equals {m:frac(1-p, p)}. Solve it for {m:p}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(Var(X), E(X))=frac(r(1-p)/p^2, r/p)=frac(1-p, p)}, so {m:frac(1-p, p)=1} and {m:p=0.5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1-p, p)=frac(Var(X), E(X))}</li><li><b>A1</b> for 0.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0547" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:P(X=9)}. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:r} first, from the mean.</li><li>The last trial is fixed, so choose from the first 8.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1641">That uses {m:nCr(9, 6)}. The last trial is fixed, so choose from the first 8: {m:nCr(8, 6)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:r=p E(X)=0.5*14=7}. {m:P(X=9)=nCr(8, 6)*0.5^7*0.5^2=28*0.5^9=0.054688}, which is 0.0547.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:r=7}</li><li><b>M1</b> for {m:nCr(8, 6)*0.5^7*0.5^2}</li><li><b>A1</b> for 0.0547</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>A prize wheel shows red on each spin with probability 0.25, independently. A player keeps spinning until it has shown red 3 times. {m:X} is the number of spins.</p>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Write down the distribution of {m:X}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What is fixed, and what is counted?</li><li>Name the model, and give its two parameters.</li></ol>
+      <div class="solution">
+        <p>The number of successes is fixed at 3 and the trials are counted, so {m:X sim "NB"(3, 0.25)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:"NB"(3, 0.25)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the variance of {m:X}. Type the exact answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>{m:Var(X)=frac(r(1-p), p^2)}.</li><li>Square {m:p} before dividing.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:frac(r(1-p), p)}, which divides by {m:p}. The variance divides by {m:p^2}.</li>
+        <li data-if="48">That leaves out the factor {m:1-p}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(X)=frac(3*0.75, 0.25^2)=frac(2.25, 0.0625)=36}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(3*0.75, 0.25^2)}</li><li><b>A1</b> for 36</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.8965" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the probability that the player needs more than 5 spins. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>More than 5 spins means that the first 5 spins hold fewer than 3 reds.</li><li>Use a binomial variable with 5 trials.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1035">That is {m:P(Y>=3)=P(X<=5)}, the probability of 5 spins or fewer. More than 5 is the other side.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(X>5)=P(Y<=2)} with {m:Y sim B(5, 0.25)}. {m:P(Y<=2)=0.75^5+5*0.25*0.75^4+10*0.25^2*0.75^3=0.896484}, which is 0.8965.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(X>5)=P(Y<=2)}</li><li><b>M1</b> for {m:Y sim B(5, 0.25)}</li><li><b>A1</b> for 0.8965</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>The formula.</b> {m:X=x} happens only when trial {m:x} is a success and the first {m:x-1} trials hold exactly {m:r-1} successes. There are {m:nCr(x-1, r-1)} orders, and the trials are independent, so each order has probability {m:p^r (1-p)^(x-r)}, with {m:r} successes and {m:x-r} failures.</li>
+      <li><b>The probabilities add to 1.</b> The wait for the {m:r}th success is finite with probability 1, because each wait for the next success is a geometric wait, and a geometric variable is finite with probability 1.</li>
+      <li><b>Why the mean is {m:frac(r, p)}.</b> After each success the trials start afresh, and independence means the future does not depend on the past. So the wait for the first success, the further wait for the second, and so on, are {m:r} independent geometric waits {m:W_1, "...", W_r}, and {m:X=W_1+"..."+W_r}. The mean of a sum is the sum of the means: {m:E(X)=r*frac(1, p)}.</li>
+      <li><b>Why the variance is {m:frac(r(1-p), p^2)}.</b> The waits are independent, so their variances add: {m:Var(X)=r*frac(1-p, p^2)}. Check with {m:r=3} and {m:p=0.5}: {m:3*frac(0.5, 0.25)=6}, as in lesson 3.</li>
+      <li><b>Why {m:P(X<=x)=P(Y>=r)}.</b> The {m:r}th success is on or before trial {m:x} exactly when the first {m:x} trials hold at least {m:r} successes, and the number of successes in {m:x} trials is binomial.</li>
+      <li><b>Why {m:r} cancels in the ratio.</b> {m:Var(X)} and {m:E(X)} both have {m:r} as a factor, so {m:frac(Var(X), E(X))} depends on {m:p} alone, and gives {m:p} first.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Choosing from {m:x} instead of {m:x-1}: the last trial is fixed as a success.</li>
+      <li>Using the power {m:x} or {m:x-1} for {m:1-p}, instead of {m:x-r}.</li>
+      <li>Forgetting the coefficient {m:nCr(x-1, r-1)}.</li>
+      <li>Giving the mean as {m:r p}, or the variance as {m:frac(r(1-p), p)}.</li>
+      <li>Using a binomial probability for {m:P(X=x)}, which does not fix the last trial.</li>
+      <li>In {m:P(X<=x)=P(Y>=r)}, using the wrong side or the wrong number of successes.</li>
+      <li>Giving a value of {m:r} that is not a whole number.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Probability modules often meet the negative binomial as the waiting time for several successes, and as a sum of independent geometric waits. Ecology and epidemiology models often use a closely related form for counts that are more spread out than a Poisson count allows, genomics for models of sequencing counts, and insurance for numbers of claims. Many courses return to it when they study generating functions.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="negative-binomial">
+      <li><label><input type="checkbox"> say when a count of trials up to the {m:r}th success is negative binomial, and write {m:X sim "NB"(r, p)}</label></li>
+      <li><label><input type="checkbox"> find {m:P(X=x)=nCr(x-1, r-1) p^r (1-p)^(x-r)}</label></li>
+      <li><label><input type="checkbox"> use {m:E(X)=frac(r, p)} and {m:Var(X)=frac(r(1-p), p^2)}</label></li>
+      <li><label><input type="checkbox"> choose between the binomial, geometric and negative binomial models</label></li>
+      <li><label><input type="checkbox"> find {m:P(X<=x)} from a binomial probability</label></li>
+      <li><label><input type="checkbox"> find {m:r} and {m:p} from a mean and a variance</label></li>
+      <li><label><input type="checkbox"> say, in context, which condition fails when the model is not suitable</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
