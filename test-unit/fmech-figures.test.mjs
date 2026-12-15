@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fmech from '../src/book/fmech/figure-lib.mjs';
 import * as mech from '../src/book/mech/figure-lib.mjs';
-import { collisionLine, energyBars, forceGraph, ENERGY_KINDS } from '../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, ENERGY_KINDS } from '../src/book/fmech/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fmech-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -134,7 +134,43 @@ test('forceGraph refuses bad data, as motionGraph does', () => {
   assert.throws(() => forceGraph({ ...base, desc: '' }), /desc/);
 });
 
+test('circleFromAbove draws the circle, the radius, a dashed tangent velocity and a dotted acceleration to the centre', () => {
+  const svg = SAMPLES.circleFromAbove();
+  assert.match(svg, /data-figure="circleFromAbove" data-radius="0.6 m" data-speed="v" data-acceleration="a"/);
+  assert.deepEqual(attrs(svg, 'data-direction'), ['tangent', 'centre', 'centre']);
+  assert.equal((svg.match(/class="motion-arrow velocity-arrow"/g) ?? []).length, 2, 'the velocity arrow and its key sample are dashed');
+  assert.equal((svg.match(/class="motion-arrow acceleration-arrow"/g) ?? []).length, 2, 'the acceleration arrow and its key sample are dotted');
+  assert.deepEqual(attrs(svg, 'data-kind').filter((kind) => kind === 'force'), ['force']);
+  assert.match(svg, /data-circle="path"/);
+  assert.match(svg, /data-point="centre"/);
+  assert.deepEqual(attrs(svg, 'data-key'), ['force', 'velocity', 'acceleration']);
+  const plain = circleFromAbove({ radiusLabel: 'r', speedLabel: '5 m s^-1', ...meta('p') });
+  assert.doesNotMatch(plain, /data-acceleration|acceleration-arrow/, 'no acceleration unless asked for');
+});
+
+test('circleFromAbove with angleSwept shows two positions, their velocities, and the change in velocity pointing to the centre', () => {
+  const svg = SAMPLES.circleFromAboveChange();
+  assert.match(svg, /data-angle-swept="40"/);
+  assert.deepEqual(attrs(svg, 'data-position').sort(), ['1', '1', '2', '2']);
+  assert.deepEqual(attrs(svg, 'data-change'), ['v_2 - v_1']);
+  assert.deepEqual(attrs(svg, 'data-swept'), ['40']);
+  const change = /data-direction="centre" data-change="[^"]*"><line class="motion-arrow acceleration-arrow" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/.exec(svg);
+  assert.ok(change, 'the change arrow is drawn');
+  assert.ok(Number(change[4]) > Number(change[2]), 'it points downwards on the page: towards the centre, which is below the two positions');
+});
+
+test('circleFromAbove refuses bad data', () => {
+  assert.throws(() => circleFromAbove({ radiusLabel: '', speedLabel: 'v', ...meta('x') }), /radius/);
+  assert.throws(() => circleFromAbove({ radiusLabel: 'r', speedLabel: '', ...meta('x') }), /speed/);
+  assert.throws(() => circleFromAbove({ radiusLabel: 'r', speedLabel: 'v', angleSwept: 120, ...meta('x') }), /10 to 90/);
+  assert.throws(() => circleFromAbove({ radiusLabel: 'r', speedLabel: 'v', angleSwept: 40, accelerationLabel: 'a', ...meta('x') }), /no acceleration or force/);
+  assert.throws(() => circleFromAbove({ radiusLabel: 'r', speedLabel: 'v', forces: [{ label: 'T' }, { label: 'F' }], accelerationLabel: 'a', ...meta('x') }), /at most two/);
+  assert.throws(() => circleFromAbove({ radiusLabel: 'r', speedLabel: 'v', id: 'x', title: '', desc: 'd' }), /title/);
+});
+
 const PINNED = {
+  circleFromAbove: 'ad87924bdd6e726a',
+  circleFromAboveChange: '6656f3986bb84d9e',
   collisionLine: '83ecd17ff3fea2e3',
   collisionLineImpulses: 'b5a959a008c92ff2',
   collisionLineWall: 'd193e023fcbd6c4f',

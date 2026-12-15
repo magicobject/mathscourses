@@ -111,7 +111,9 @@ export function collisionLine({ bodies, positive, wall = null, impulses = false,
   }
 
   // Where the bodies sit: spread evenly, clear of a wall and of the picture's edges (with room for an arrow).
-  const left = wall === 'left' ? 200 : 150;
+  // a left-pointing arrow on the first body needs more room, or its label meets the row name at the left edge
+  const firstPointsLeft = ['before', 'after'].some((when) => bodies[0][when] && (bodies[0][when].direction ?? positive) === 'left');
+  const left = wall === 'left' ? 200 : firstPointsLeft && wall === null ? 240 : 150;
   const right = wall === 'right' ? 520 : 570;
   const xs = bodies.length === 1 ? [(left + right) / 2] : bodies.map((_, i) => left + (i * (right - left)) / (bodies.length - 1));
 
@@ -280,4 +282,96 @@ export function forceGraph({ against = 'time', xUnit, points, x, y, shade = null
   const axis = FORCE_GRAPH_AXES[against];
   const svg = motionGraph({ kind: 'velocity-time', yName: 'F', yUnit: 'N', xName: axis.xName, xUnit: xUnit ?? axis.xUnit, points, x, y, shade, marks, hideTickLabels, tickHalo: true, id, title, desc });
   return svg.replace('data-figure="motionGraph"', 'data-figure="forceGraph"').replaceAll('data-kind="velocity-time"', `data-kind="force-${against}"`);
+}
+
+// ---------- circleFromAbove ----------
+
+const CIRCLE_ARROW = 100; // the length of a velocity arrow on a circle
+const CIRCLE_PULL = 92; // the length of an arrow that points to the centre
+const CIRCLE_HEIGHT = 400;
+
+/** A point `distance` from (x, y) in the direction `angle` degrees (anticlockwise from the right; the page's y runs down). */
+const pointAt = (x, y, distance, angle) => [x + distance * Math.cos((angle * Math.PI) / 180), y - distance * Math.sin((angle * Math.PI) / 180)];
+
+/**
+ * A horizontal circle seen from above, with the particle going round it ANTICLOCKWISE: the centre O, the circle drawn
+ * dashed thin, the radius as a dimension line along a spoke away from the particle, the particle's velocity as a dashed
+ * arrow along the tangent, and its acceleration as a dotted double-headed arrow towards the centre. Every arrow is
+ * labelled with the text it is given, so a question's figure can show a letter or a question mark and never an answer.
+ *
+ * radiusLabel:       text on the radius, "r" or "0.8 m".
+ * speedLabel:        text on the velocity arrow, "v" or "4 m s^-1".
+ * accelerationLabel: text on the acceleration arrow, or null to draw no acceleration.
+ * forces:            [{ label }] solid arrows from the particle towards the centre (a string, a friction force), each
+ *                    labelled; when an acceleration is drawn too the two sit side by side, so neither hides the other.
+ * angleSwept:        null, or a number of degrees (10 to 90): the figure then shows two positions of the particle that
+ *                    angle apart with their velocities, and beside it the two velocities from one point and the arrow
+ *                    from the end of the first to the end of the second (the change in velocity, which points to the
+ *                    centre). `changeLabel` names that arrow and `angleLabel` the angle (default "<angleSwept>°").
+ */
+export function circleFromAbove({ radiusLabel, speedLabel, accelerationLabel = null, forces = [], angleSwept = null, changeLabel = 'v_2 - v_1', angleLabel = null, id, title, desc }) {
+  requireMeta('circleFromAbove', { id, title, desc });
+  requireLabel('circleFromAbove', 'the radius', radiusLabel);
+  requireLabel('circleFromAbove', 'the speed', speedLabel);
+  if (accelerationLabel !== null) requireLabel('circleFromAbove', 'the acceleration', accelerationLabel);
+  if (!Array.isArray(forces)) throw new Error('circleFromAbove: forces is a list');
+  for (const force of forces) requireLabel('circleFromAbove', 'a force', force.label);
+  if (angleSwept !== null && !(Number.isFinite(angleSwept) && angleSwept >= 10 && angleSwept <= 90)) throw new Error('circleFromAbove: angleSwept is 10 to 90 degrees');
+  if (angleSwept !== null && (accelerationLabel !== null || forces.length > 0)) throw new Error('circleFromAbove: the change-in-velocity picture draws no acceleration or force');
+
+  const parts = [];
+  if (angleSwept === null) {
+    const [cx, cy, radius] = [360, 200, 140];
+    const [px, py] = [cx + radius, cy];
+    parts.push(`<circle class="angle-mark" cx="${cx}" cy="${cy}" r="${radius}" stroke-dasharray="3 9" data-circle="path"/>`);
+    parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${cx + 12}" y="${cy + 24}" text-anchor="start">O</text>`);
+    const [sx, sy] = pointAt(cx, cy, radius, 225);
+    parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(sx)}" y2="${fmt(sy)}"/><text class="svg-t small" x="${fmt((cx + sx) / 2 - 14)}" y="${fmt((cy + sy) / 2 + 26)}" text-anchor="end">${label(radiusLabel)}</text></g>`);
+    parts.push(`<circle class="body-particle" cx="${px}" cy="${py}" r="11" data-point="particle"/>`);
+    const velocityData = ` data-kind="velocity" data-direction="tangent" data-velocity="${esc(speedLabel)}"`;
+    parts.push(arrowSvg(px, py - 14, px, py - 14 - CIRCLE_ARROW, { kind: 'velocity', data: velocityData })
+      + `<text class="svg-t alt" x="${px + 14}" y="${py - 14 - CIRCLE_ARROW + 8}" text-anchor="start">${label(speedLabel)}</text>`);
+    const pulls = [...forces.map((force) => ({ ...force, kind: 'force' })), ...(accelerationLabel === null ? [] : [{ label: accelerationLabel, kind: 'acceleration' }])];
+    if (pulls.length > 2) throw new Error('circleFromAbove: at most two arrows point to the centre');
+    pulls.forEach((pull, index) => {
+      const offset = pulls.length === 1 ? 0 : (index === 0 ? -17 : 17);
+      const y = py + offset;
+      const data = ` data-kind="${pull.kind}" data-direction="centre" data-${pull.kind === 'force' ? 'force' : 'acceleration'}="${esc(pull.label)}"`;
+      parts.push(arrowSvg(px - 14, y, px - 14 - CIRCLE_PULL, y, { kind: pull.kind, data })
+        + `<text class="svg-t alt" x="${px - 14 - CIRCLE_PULL - 8}" y="${y + (offset < 0 ? -10 : offset > 0 ? 28 : 8)}" text-anchor="end">${label(pull.label)}</text>`);
+    });
+    const kinds = ['velocity', ...(forces.length ? ['force'] : []), ...(accelerationLabel === null ? [] : ['acceleration'])];
+    parts.push(keySvg(kinds, CIRCLE_HEIGHT - 16));
+    return wrap('circleFromAbove', { id, title, desc }, WIDTH, CIRCLE_HEIGHT, parts.join(''), ` data-radius="${esc(radiusLabel)}" data-speed="${esc(speedLabel)}"${accelerationLabel === null ? '' : ` data-acceleration="${esc(accelerationLabel)}"`}`);
+  }
+
+  // Two positions a small angle apart, and what the change in velocity looks like.
+  const [cx, cy, radius] = [190, 215, 120];
+  const first = 90 - angleSwept / 2;
+  const second = 90 + angleSwept / 2;
+  parts.push(`<circle class="angle-mark" cx="${cx}" cy="${cy}" r="${radius}" stroke-dasharray="3 9" data-circle="path"/>`);
+  parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${cx + 12}" y="${cy + 24}" text-anchor="start">O</text>`);
+  [['1', first], ['2', second]].forEach(([name, angle]) => {
+    const [x, y] = pointAt(cx, cy, radius, angle);
+    parts.push(`<line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(x)}" y2="${fmt(y)}"/><circle class="body-particle" cx="${fmt(x)}" cy="${fmt(y)}" r="9" data-point="position-${name}"/>`);
+    const [tx, ty] = pointAt(x, y, 78, angle + 90);
+    const data = ` data-kind="velocity" data-direction="tangent" data-velocity="${esc(speedLabel)}" data-position="${name}"`;
+    parts.push(arrowSvg(x, y, tx, ty, { kind: 'velocity', data }) + `<text class="svg-t alt" x="${fmt(tx + (name === '1' ? 16 : -16))}" y="${fmt(ty - 10)}" text-anchor="${name === '1' ? 'start' : 'end'}">${label(`v_${name}`)}</text>`);
+  });
+  const [arcFromX, arcFromY] = pointAt(cx, cy, 52, first);
+  const [arcToX, arcToY] = pointAt(cx, cy, 52, second);
+  parts.push(`<path class="angle-mark" d="M ${fmt(arcFromX)} ${fmt(arcFromY)} A 52 52 0 0 0 ${fmt(arcToX)} ${fmt(arcToY)}" data-swept="${angleSwept}"/>`);
+  const [angleX, angleY] = pointAt(cx, cy, 80, 90);
+  parts.push(`<text class="svg-t small" x="${fmt(angleX)}" y="${fmt(angleY)}" text-anchor="middle">${label(angleLabel ?? `${angleSwept}°`)}</text>`);
+  // The two velocities from one point (drawn the same length: the speed does not change).
+  const [tailX, tailY, length] = [600, 160, 130];
+  const [firstX, firstY] = pointAt(tailX, tailY, length, first + 90);
+  const [secondX, secondY] = pointAt(tailX, tailY, length, second + 90);
+  parts.push(arrowSvg(tailX, tailY, firstX, firstY, { kind: 'velocity', data: ' data-kind="velocity" data-position="1" data-from="common-point"' }));
+  parts.push(arrowSvg(tailX, tailY, secondX, secondY, { kind: 'velocity', data: ' data-kind="velocity" data-position="2" data-from="common-point"' }));
+  parts.push(`<text class="svg-t alt" x="${fmt(firstX - 8)}" y="${fmt(firstY - 12)}" text-anchor="end">${label('v_1')}</text><text class="svg-t alt" x="${fmt(secondX - 8)}" y="${fmt(secondY + 32)}" text-anchor="end">${label('v_2')}</text>`);
+  parts.push(arrowSvg(firstX, firstY, secondX, secondY, { kind: 'acceleration', data: ` data-kind="acceleration" data-direction="centre" data-change="${esc(changeLabel)}"` })
+    + `<text class="svg-t alt" x="${fmt(firstX + 16)}" y="${fmt((firstY + secondY) / 2 + 8)}" text-anchor="start">${label(changeLabel)}</text>`);
+  parts.push(keySvg(['velocity', 'acceleration'], CIRCLE_HEIGHT - 16));
+  return wrap('circleFromAbove', { id, title, desc }, WIDTH, CIRCLE_HEIGHT, parts.join(''), ` data-radius="${esc(radiusLabel)}" data-speed="${esc(speedLabel)}" data-angle-swept="${angleSwept}"`);
 }

@@ -1,7 +1,7 @@
 // One sample of each figure the Further Mechanics library adds (src/book/fmech/figure-lib.mjs), shared by the unit
 // test (test-unit/fmech-figures.test.mjs) and the browser spec (test/fmech-figures.spec.ts). A kind added in a later
 // batch adds its samples here before any page uses it (docs/further-mechanics-plan.md, stage E3).
-import { collisionLine, energyBars, forceGraph } from '../../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove } from '../../src/book/fmech/figure-lib.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
 
@@ -60,5 +60,18 @@ export const SAMPLES = {
     y: [-6, 10, 2],
     shade: { from: 0, to: 7 },
     ...meta('fd'),
+  }),
+  circleFromAbove: () => circleFromAbove({
+    radiusLabel: '0.6 m',
+    speedLabel: 'v',
+    accelerationLabel: 'a',
+    forces: [{ label: 'T' }],
+    ...meta('ca'),
+  }),
+  circleFromAboveChange: () => circleFromAbove({
+    radiusLabel: 'r',
+    speedLabel: 'v',
+    angleSwept: 40,
+    ...meta('cc'),
   }),
 };
