@@ -625,9 +625,9 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Uni: the theory of statistical inference (most powerful tests); planning experiments and clinical trials.
 
 **`functions-of-random-variables` — The distribution of a function of a random variable** (OCR A)
-- Objectives: find the cumulative function of Y = g(X) through F, for increasing and decreasing g; then the density of Y; give the range of Y.
+- Objectives: find the cumulative function of Y = h(X) through F, for increasing and decreasing h; then the density of Y; give the range of Y.
 - Roadmap: 1. A new variable from an old one. 2. The method: go through F. 3. Decreasing functions. 4. From the cumulative function to the density of Y.
-- Flip it: from the density of Y back to the function g.
+- Flip it: from the density of Y back to the function h.
 - Slips: substituting into f directly; range not changed; inequality not reversed for a decreasing function.
 - Figures: the densities of X and Y side by side.
 - Glossary: transformation of a random variable.

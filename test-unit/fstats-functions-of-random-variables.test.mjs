@@ -181,9 +181,9 @@ const CASES = [
   { q: 'frac(x^2, 225)', keys: [exact(1 - transformed.squared225.G(81)), '16/25'], wrongs: [exact(transformed.squared225.G(81)), '9/25'] },
   { q: 'frac(x^2+x, 20)', keys: [exact(transformed.linear20.G(11)), '3/10'], wrongs: [exact((11 * 11 + 11) / 20), '33/5'] },
   // lesson 2
-  { q: 'frac(x^3, 216)', keys: ['y^3/27', '(1/27)y^3'], wrongs: ['y^3/1728'], algebra: { G: transformed.half216.G, of: 'G', range: [0, 3], slip: (y) => cube216(y / 2) } },
+  { q: 'frac(x^3, 216)', keys: ['y^3/27', '(1/27)y^3', '(y/3)^3'], wrongs: ['y^3/1728'], algebra: { G: transformed.half216.G, of: 'G', range: [0, 3], slip: (y) => cube216(y / 2) } },
   { q: 'Find {m:P(Y<=1.4)}', keys: [exact(transformed.root4.G(1.4))], wrongs: [exact(quarter(1.4))] },
-  { q: 'frac(x^2+x, 12)', keys: ['(y^2+2y)/48', 'y^2/48+y/24', 'y(y+2)/48'], wrongs: ['(4y^2+2y)/12', '(y^2+y)/12'], algebra: { G: transformed.double12.G, of: 'G', range: [0, 6], slip: (y) => ((2 * y) ** 2 + 2 * y) / 12 } },
+  { q: 'frac(x^2+x, 12)', keys: ['(y^2+2y)/48', 'y^2/48+y/24', 'y(y+2)/48', '(1/48)(y^2+2y)'], wrongs: ['(4y^2+2y)/12', '(y^2+y)/12'], algebra: { G: transformed.double12.G, of: 'G', range: [0, 6], slip: (y) => ((2 * y) ** 2 + 2 * y) / 12 } },
   // lesson 3
   { q: 'frac(x^3, 1000)', keys: [exact(transformed.gap1000.G(3))], wrongs: [exact(thousand(7)), exact(thousand(3))] },
   { q: 'frac(x, 6)} for {m:x} from 0 to 6, and {m:Y=6-X}', keys: ['y/6', '(1/6)y'], wrongs: ['(6-y)/6'], algebra: { G: transformed.gap6.G, of: 'G', range: [0, 6], slip: (y) => sixth(6 - y) } },
@@ -194,19 +194,19 @@ const CASES = [
   { q: 'frac(x^4, 256)', keys: ['(4-y)^3/64'], wrongs: ['-(4-y)^3/64', '(y-4)^3/64'], algebra: { G: transformed.gap256.G, of: 'g', range: [0, 4], slip: (y) => -derivative(transformed.gap256.G, y) } },
   // flip it
   { q: 'frac(y^2, 49)', keys: [exact(inverseOf(flips.fortyNine)(0.36))], wrongs: [exact(inverseOf(flips.fortyNine)(0.36) ** 2)] },
-  { q: 'frac(y^3, 64)', keys: ['4x^(1/3)', '4*x^(1/3)', '4cbrt(x)'], wrongs: ['x^3/64'], algebra: { h: inverseOf(flips.sixtyFour), slip: (x) => flips.sixtyFour.G(x) } },
+  { q: 'frac(y^3, 64)', keys: ['4x^(1/3)', '4*x^(1/3)', '4cbrt(x)', '(64x)^(1/3)', 'cbrt(64x)'], wrongs: ['x^3/64'], algebra: { h: inverseOf(flips.sixtyFour), slip: (x) => flips.sixtyFour.G(x) } },
   { q: 'frac(y, 32)', keys: [exact(inverseOf(flips.thirtyTwo)(0.49))], wrongs: [exact(Math.sqrt(0.49))] },
   // mixed review
   { q: 'frac(x^3, 343)', keys: [exact(transformed.plusOne.G(4.5)), '1/8'], wrongs: roundedWrongForms(cube343(4.5)) },
-  { q: 'frac(x-1, 2)} for {m:x} from 1 to 3', keys: ['1/(4sqrt(y))', '1/(4*sqrt(y))', '0.25y^(-1/2)', '0.25/sqrt(y)'], wrongs: ['(sqrt(y)-1)/2'], algebra: { G: transformed.square13.G, of: 'g', range: [1, 9], slip: transformed.square13.G } },
+  { q: 'frac(x-1, 2)} for {m:x} from 1 to 3', keys: ['1/(4sqrt(y))', '1/(4*sqrt(y))', '0.25y^(-1/2)', '0.25/sqrt(y)', '1/(4y^(1/2))'], wrongs: ['(sqrt(y)-1)/2'], algebra: { G: transformed.square13.G, of: 'g', range: [1, 9], slip: transformed.square13.G } },
   { q: '{m:F(x)=x^2} for {m:x} from 0 to 1, and {m:Y=1-X}', keys: [exact(transformed.oneMinus.G(0.3))], wrongs: [exact(squareUnit(0.7)), exact(squareUnit(0.3))] },
   { q: 'frac(x^2, 169)', keys: [sf(median(transformed.plusTwo.G, [2, 15]), 3)], wrongs: [exact((2 + 15) / 2), ...roundedWrongForms(median(square169, [0, 13]))], figures: 3, value: median(transformed.plusTwo.G, [2, 15]) },
   // exam style
   { q: 'more than 30 joules', keys: [exact(1 - transformed.energy.G(30)), '17/20'], wrongs: [exact(transformed.energy.G(30)), '3/20'] },
   { q: 'such as <span class="typed">(9-y)/40', keys: ['(10-y)/48', '5/24-y/48'], wrongs: ['(y-10)/48'], algebra: { G: transformed.strip.G, of: 'g', range: [0, 8], slip: (y) => -derivative(transformed.strip.G, y) } },
   { q: 'at most 12.5 km', keys: [exact(transformed.pace.G(12.5)), '3/5'], wrongs: [exact(runner(4.8)), '2/5'] },
-  { q: 'such as <span class="typed">20/y^2', keys: ['30/y^2', '30y^(-2)'], wrongs: ['3-30/y'], algebra: { G: transformed.pace.G, of: 'g', range: [10, 15], slip: transformed.pace.G } },
-  { q: 'Find {m:h(x)}', keys: ['9sqrt(x)', '9*sqrt(x)', '9x^(1/2)'], wrongs: ['x^2/81'], algebra: { h: inverseOf(flips.computer), slip: (x) => (x * x) / 81 } },
+  { q: 'such as <span class="typed">20/y^2', keys: ['30/y^2', '30y^(-2)', '30/(y^2)'], wrongs: ['3-30/y'], algebra: { G: transformed.pace.G, of: 'g', range: [10, 15], slip: transformed.pace.G } },
+  { q: 'Find {m:h(x)}', keys: ['9sqrt(x)', '9*sqrt(x)', '9x^(1/2)', '9x^0.5', 'sqrt(81x)'], wrongs: ['x^2/81'], algebra: { h: inverseOf(flips.computer), slip: (x) => (x * x) / 81 } },
   { q: 'Find the median of {m:Y}, to 3 significant figures. Type the answer', keys: [sf(median(flips.computer.G, [0, 9]), 3)], wrongs: [exact(9 / 2)], figures: 3, value: median(flips.computer.G, [0, 9]) },
 ];
 
@@ -277,7 +277,7 @@ test('every derived density of Y integrates to 1 over its new range, and is the 
 test('the algebraic keys: the checker accepts the equivalent forms and refuses the slips', () => {
   const keysOf = (text) => typed.find((q) => q.text.includes(text)).keys;
   const cubic = keysOf('frac(x^3, 216)');
-  for (const form of ['y^3/27', '(1/27)y^3', '8y^3/216', 'G(y)=y^3/27', 'y^3 / 27']) assert.ok(matches(form, cubic, 'value'), form);
+  for (const form of ['y^3/27', '(1/27)y^3', '(y/3)^3', '8y^3/216', 'G(y)=y^3/27', 'y^3 / 27']) assert.ok(matches(form, cubic, 'value'), form);
   for (const slip of ['y^3/1728', 'y^3/9', 'y^3', 'y^2/27', 'y^3/216']) assert.ok(!matches(slip, cubic, 'value'), slip);
   const gap = keysOf('frac(x^4, 256)');
   for (const form of ['(4-y)^3/64', '(64-48y+12y^2-y^3)/64', 'g(y)=(4-y)^3/64']) assert.ok(matches(form, gap, 'value'), form);
