@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fmech from '../src/book/fmech/figure-lib.mjs';
 import * as mech from '../src/book/mech/figure-lib.mjs';
-import { collisionLine, energyBars, forceGraph, circleFromAbove, ENERGY_KINDS } from '../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS } from '../src/book/fmech/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fmech-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -192,12 +192,67 @@ test('circleFromAbove refuses bad data', () => {
   assert.throws(() => circleFromAbove({ radiusLabel: 'r', speedLabel: 'v', id: 'x', title: '', desc: 'd' }), /title/);
 });
 
+test('conicalPendulum draws the circle edge on, its centre C, real forces only and one horizontal dotted acceleration to C', () => {
+  const svg = SAMPLES.conicalPendulum();
+  assert.match(svg, /data-figure="conicalPendulum"[^>]*data-variant="plain" data-angle="40"/);
+  assert.match(svg, /data-circle="path"/);
+  assert.match(svg, /data-point="centre"/);
+  assert.deepEqual(attrs(svg, 'data-force'), ['T', 'mg']);
+  assert.deepEqual(attrs(svg, 'data-along'), ['string', 'weight']);
+  const acceleration = /data-kind="acceleration" data-direction="centre" data-horizontal="true"><line class="motion-arrow acceleration-arrow" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/.exec(svg);
+  assert.ok(acceleration, 'one dotted acceleration');
+  assert.equal(acceleration[2], acceleration[4], 'horizontal');
+  assert.ok(Number(acceleration[3]) < Number(acceleration[1]), 'pointing in, towards the axis on the left');
+  assert.deepEqual(attrs(svg, 'data-key'), ['force', 'acceleration']);
+  assert.deepEqual(attrs(svg, 'data-depth'), ['h']);
+  assert.deepEqual(attrs(svg, 'data-radius'), ['r']);
+});
+
+test('conicalPendulum variants: a table, two strings, a cone and a banked road', () => {
+  assert.match(SAMPLES.conicalPendulumTable(), /data-table="smooth"/);
+  assert.deepEqual(attrs(SAMPLES.conicalPendulumTable(), 'data-along'), ['string', 'normal', 'weight']);
+  const two = SAMPLES.conicalPendulumTwoStrings();
+  assert.match(two, /data-rod="vertical"/);
+  assert.deepEqual(attrs(two, 'data-string'), ['lower', 'upper']);
+  assert.deepEqual(attrs(two, 'data-angle-mark').sort(), ['lower', 'string']);
+  const cone = SAMPLES.conicalPendulumCone();
+  assert.deepEqual(attrs(cone, 'data-wall'), ['right', 'left']);
+  assert.match(cone, /data-point="V"/);
+  const banked = SAMPLES.conicalPendulumBanked();
+  assert.match(banked, /data-bank="20"/);
+  assert.deepEqual(attrs(banked, 'data-along'), ['normal', 'weight', 'down-slope']);
+  assert.doesNotMatch(banked, /data-circle="path"/, 'a banked road draws no circle');
+  const plain = conicalPendulum({ angle: 30, angleLabel: 'θ', ...meta('p') });
+  assert.doesNotMatch(plain, /acceleration-arrow|data-key/, 'no arrows unless asked for');
+});
+
+test('conicalPendulum refuses bad data', () => {
+  const base = { angle: 40, angleLabel: 'θ', ...meta('x') };
+  assert.throws(() => conicalPendulum({ ...base, variant: 'hoop' }), /variant/);
+  assert.throws(() => conicalPendulum({ ...base, angle: 80 }), /25 to 70/);
+  assert.throws(() => conicalPendulum({ ...base, variant: 'banked', angle: 50 }), /10 to 40/);
+  assert.throws(() => conicalPendulum({ ...base, angleLabel: '' }), /angle/);
+  assert.throws(() => conicalPendulum({ ...base, forces: [{ label: 'R', along: 'normal' }] }), /needs the table/);
+  assert.throws(() => conicalPendulum({ ...base, forces: [{ label: 'F', along: 'up-slope' }] }), /along/);
+  assert.throws(() => conicalPendulum({ ...base, forces: [{ label: 'T', along: 'string' }, { label: 'S', along: 'string' }] }), /one force per direction/);
+  assert.throws(() => conicalPendulum({ ...base, variant: 'two-strings' }), /lowerAngle/);
+  assert.throws(() => conicalPendulum({ ...base, lowerAngle: 60 }), /only two-strings/);
+  assert.throws(() => conicalPendulum({ ...base, variant: 'banked', angle: 20, radiusLabel: 'r' }), /banked draws no/);
+  assert.throws(() => conicalPendulum({ ...base, variant: 'banked', angle: 20, table: true }), /only plain/);
+  assert.throws(() => conicalPendulum({ ...base, title: '' }), /title/);
+});
+
 const PINNED = {
   circleFromAbove: '8329737e167beb82',
   circleFromAboveChange: 'a42d20a6ad5bea23',
   collisionLine: '83ecd17ff3fea2e3',
   collisionLineImpulses: 'b5a959a008c92ff2',
   collisionLineWall: 'd193e023fcbd6c4f',
+  conicalPendulum: 'ccec6c01036d6eef',
+  conicalPendulumBanked: '74b849463e7770db',
+  conicalPendulumCone: 'e53195c47d5e7a8e',
+  conicalPendulumTable: 'dece93474ff75f68',
+  conicalPendulumTwoStrings: '3fb8132c795180ba',
   collisionLineRelative: '2fa502fa8d3f87ab',
   collisionLineWallRelative: 'd70fa6f54f695ee3',
   energyBars: '551bd577f8cff8bb',

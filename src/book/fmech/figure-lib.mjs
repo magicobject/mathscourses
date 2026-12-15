@@ -11,6 +11,8 @@
 //   collisionLine({ bodies, positive, wall, impulses, relative })   "Before" and "After" rows of a collision on one
 //                                                          track, with optional approach and separation brackets
 //   energyBars({ states, hideValues })                    stacked energy bars at two or three positions
+//   conicalPendulum({ variant, angle, forces, ... })      a horizontal circle seen from the side (plain, table, two
+//                                                          strings, bead-on-cone, banked), horizontal acceleration to C
 //   forceGraph({ against, points, ... })                  force against time (or distance), the area hatched (a thin
 //                                                          wrapper of motionGraph)
 //
@@ -23,7 +25,7 @@ import { DRAWING_HELPERS, motionGraph } from '../mech/figure-lib.mjs';
 
 export { forceDiagram, inclinedPlane, pulleySystem, beam, motionGraph, motionLine, projectilePath } from '../mech/figure-lib.mjs';
 
-const { fmt, num, esc, wrap, arrowSvg, keySvg, requireMeta, requireNumbers, requireLabel } = DRAWING_HELPERS;
+const { fmt, num, esc, wrap, arrowSvg, labelBeyond, keySvg, requireMeta, requireNumbers, requireLabel } = DRAWING_HELPERS;
 
 const WIDTH = 720;
 
@@ -407,4 +409,223 @@ export function circleFromAbove({ radiusLabel, speedLabel, accelerationLabel = n
     + `<text class="svg-t alt" x="${fmt(firstX - 14)}" y="${fmt((firstY + secondY) / 2 + 8)}" text-anchor="end">${label(changeLabel)}</text>`);
   parts.push(keySvg(['velocity', 'acceleration'], CIRCLE_HEIGHT - 16));
   return wrap('circleFromAbove', { id, title, desc }, WIDTH, CIRCLE_HEIGHT, parts.join(''), ` data-radius="${esc(radiusLabel)}" data-speed="${esc(speedLabel)}" data-angle-swept="${angleSwept}"`);
+}
+
+// ---------- conicalPendulum ----------
+
+const PENDULUM_HEIGHT = 460;
+const PENDULUM_FORCE = 96; // the length of a force arrow on the particle
+const PENDULUM_PULL = 88; // the length of the acceleration arrow towards the centre
+const PENDULUM_VARIANTS = Object.freeze(['plain', 'two-strings', 'bead-on-cone', 'banked']);
+/** Which force directions each variant can draw (a force is drawn from the particle in that direction). */
+const PENDULUM_DIRECTIONS = Object.freeze({
+  plain: ['string', 'weight', 'normal'],
+  'two-strings': ['string', 'lower-string', 'weight'],
+  'bead-on-cone': ['normal', 'weight'],
+  banked: ['normal', 'weight', 'up-slope', 'down-slope'],
+});
+
+/** The angle (degrees, anticlockwise from the right, the page's y running down) of the direction from (x0, y0) to (x1, y1). */
+const directionOf = (x0, y0, x1, y1) => (Math.atan2(y0 - y1, x1 - x0) * 180) / Math.PI;
+
+/** A hatched ceiling (or a rod's end) at height y, from x0 to x1, hatching above it. */
+function ceilingSvg(x0, x1, y) {
+  const hatch = [];
+  for (let x = x0 + 8; x <= x1; x += 22) hatch.push(`<line class="ground-hatch" x1="${fmt(x)}" y1="${fmt(y - 2)}" x2="${fmt(x + 14)}" y2="${fmt(y - 16)}"/>`);
+  return `<g class="surface ceiling"><line class="ground" x1="${fmt(x0)}" y1="${fmt(y)}" x2="${fmt(x1)}" y2="${fmt(y)}"/>${hatch.join('')}</g>`;
+}
+
+/** An angle mark: an arc of radius `radius` about (x, y) from direction `from` to direction `to` (degrees, from < to), and its label. */
+function angleMarkSvg(x, y, radius, from, to, text, name) {
+  const [x0, y0] = pointAt(x, y, radius, from);
+  const [x1, y1] = pointAt(x, y, radius, to);
+  const [lx, ly] = pointAt(x, y, radius + 30, (from + to) / 2);
+  return `<g class="angle" data-angle-mark="${esc(name)}"><path class="angle-mark" d="M ${fmt(x0)} ${fmt(y0)} A ${radius} ${radius} 0 0 0 ${fmt(x1)} ${fmt(y1)}"/>`
+    + `<text class="svg-t small" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(text)}</text></g>`;
+}
+
+/**
+ * A horizontal circle seen from the SIDE (docs/further-mechanics-plan.md, section 5 E3): the circle the particle goes
+ * round is a dashed ellipse seen almost edge on, its centre C on the vertical axis is marked, the radius is a dimension
+ * line under it, the real forces on the particle are solid arrows and the acceleration is ONE dotted double-headed
+ * arrow, horizontal, towards C. Nothing points outwards. Every label is the text it is given, so a question's figure
+ * shows only given values and letters.
+ *
+ * variant:           'plain' (a particle on a string from a fixed point O: a conical pendulum), 'two-strings' (a
+ *                    particle tied to two points A and B of a vertical rod), 'bead-on-cone' (a particle on the smooth
+ *                    inside of a cone with its vertex V down) or 'banked' (a car on a road banked at an angle, the
+ *                    centre of the bend to the left).
+ * angle:             degrees, the angle the picture is drawn at: the string to the downward vertical (plain, two
+ *                    strings: 25 to 70), the cone's wall to its axis (bead-on-cone) or the road to the horizontal (banked).
+ * angleLabel:        the text on that angle ("θ", "30°").
+ * lowerAngle:        two-strings only: the lower string's angle to the vertical, at B (30 to 90; 90 is horizontal).
+ * lowerAngleLabel:   two-strings only: its text, or null to leave it unmarked.
+ * lengthLabel:       text along the string (or the upper string), or null.
+ * lowerLengthLabel:  two-strings only: text along the lower string, or null.
+ * radiusLabel:       text on the radius, or null (banked draws no radius).
+ * depthLabel:        text on the vertical from the fixed point (or the vertex) to C, or null.
+ * forces:            [{ label, along }]: `along` is 'string', 'lower-string', 'weight', 'normal', 'up-slope' or
+ *                    'down-slope', as the variant allows.
+ * accelerationLabel: text on the acceleration arrow, or null to draw none.
+ * table:             plain only: true to put the particle on a smooth horizontal table, which pushes up on it (a force
+ *                    along 'normal' is then straight up). Without a table, plain has no normal force.
+ */
+export function conicalPendulum({ variant = 'plain', angle, angleLabel, lowerAngle = null, lowerAngleLabel = null, lengthLabel = null, lowerLengthLabel = null, radiusLabel = null, depthLabel = null, forces = [], accelerationLabel = null, table = false, id, title, desc }) {
+  requireMeta('conicalPendulum', { id, title, desc });
+  if (!PENDULUM_VARIANTS.includes(variant)) throw new Error(`conicalPendulum: variant is one of ${PENDULUM_VARIANTS.join(', ')}, not "${variant}"`);
+  requireNumbers('conicalPendulum', { angle });
+  const [low, high] = variant === 'banked' ? [10, 40] : variant === 'bead-on-cone' ? [25, 65] : [25, 70];
+  if (angle < low || angle > high) throw new Error(`conicalPendulum: a ${variant} angle is ${low} to ${high} degrees`);
+  requireLabel('conicalPendulum', 'the angle', angleLabel);
+  if (variant === 'two-strings') {
+    requireNumbers('conicalPendulum', { lowerAngle });
+    if (lowerAngle < 30 || lowerAngle > 90) throw new Error('conicalPendulum: lowerAngle is 30 to 90 degrees');
+  } else if (lowerAngle !== null || lowerAngleLabel !== null || lowerLengthLabel !== null) {
+    throw new Error('conicalPendulum: only two-strings has a lower string');
+  }
+  if (variant === 'banked' && (radiusLabel !== null || depthLabel !== null || lengthLabel !== null)) throw new Error('conicalPendulum: banked draws no string, radius or depth');
+  if (variant === 'bead-on-cone' && lengthLabel !== null) throw new Error('conicalPendulum: bead-on-cone has no string');
+  for (const [what, text] of Object.entries({ lengthLabel, lowerLengthLabel, radiusLabel, depthLabel, accelerationLabel, lowerAngleLabel })) {
+    if (text !== null) requireLabel('conicalPendulum', what, text);
+  }
+  if (!Array.isArray(forces)) throw new Error('conicalPendulum: forces is a list');
+  for (const force of forces) {
+    requireLabel('conicalPendulum', 'a force', force.label);
+    if (!PENDULUM_DIRECTIONS[variant].includes(force.along)) throw new Error(`conicalPendulum: a ${variant} force is along ${PENDULUM_DIRECTIONS[variant].join(', ')}, not "${force.along}"`);
+  }
+  if (new Set(forces.map((force) => force.along)).size !== forces.length) throw new Error('conicalPendulum: one force per direction');
+  if (table && variant !== 'plain') throw new Error('conicalPendulum: only plain can have a table');
+  if (variant === 'plain' && !table && forces.some((force) => force.along === 'normal')) throw new Error('conicalPendulum: a normal force on a plain pendulum needs the table');
+
+  const parts = [];
+  const axisX = 300;
+  let particleX;
+  let particleY;
+  const directions = {}; // the direction (degrees) of each force from the particle
+  let particleStart = 14; // how far from the particle's centre an arrow starts
+  let lowestY = 0; // the lowest point of the strings, so the radius line can go under it
+
+  if (variant === 'plain' || variant === 'two-strings') {
+    const topY = 56;
+    const length = variant === 'plain' ? 230 : 200;
+    particleX = axisX + length * Math.sin((angle * Math.PI) / 180);
+    particleY = topY + length * Math.cos((angle * Math.PI) / 180);
+    if (variant === 'plain') {
+      parts.push(ceilingSvg(axisX - 80, axisX + 80, topY));
+    }
+    let lowerY = null;
+    if (variant === 'two-strings') {
+      lowerY = lowerAngle === 90 ? particleY : particleY + (particleX - axisX) / Math.tan((lowerAngle * Math.PI) / 180);
+      parts.push(`<line class="support" data-rod="vertical" x1="${axisX}" y1="${topY - 26}" x2="${axisX}" y2="${fmt(lowerY + 40)}"/>`);
+      parts.push(`<circle class="body-particle" cx="${axisX}" cy="${fmt(lowerY)}" r="5" data-point="B"/><text class="svg-t small" x="${axisX - 14}" y="${fmt(lowerY + 8)}" text-anchor="end">B</text>`);
+      parts.push(`<line class="string" data-string="lower" x1="${axisX}" y1="${fmt(lowerY)}" x2="${fmt(particleX)}" y2="${fmt(particleY)}"/>`);
+      if (lowerAngleLabel !== null) {
+        const toParticle = directionOf(axisX, lowerY, particleX, particleY);
+        parts.push(angleMarkSvg(axisX, lowerY, 48, toParticle, 90, lowerAngleLabel, 'lower'));
+      }
+      if (lowerLengthLabel !== null) {
+        const lowerLength = Math.hypot(particleX - axisX, particleY - lowerY);
+        const [unitX, unitY] = [(particleX - axisX) / lowerLength, (particleY - lowerY) / lowerLength];
+        parts.push(`<text class="svg-t small" x="${fmt(axisX + 0.12 * (particleX - axisX) - unitY * 30)}" y="${fmt(lowerY + 0.12 * (particleY - lowerY) + unitX * 30 + 8)}" text-anchor="start">${label(lowerLengthLabel)}</text>`);
+      }
+      directions['lower-string'] = directionOf(particleX, particleY, axisX, lowerY);
+      lowestY = lowerY;
+    }
+    const topName = variant === 'plain' ? 'O' : 'A';
+    parts.push(`<circle class="body-particle" cx="${axisX}" cy="${topY}" r="5" data-point="${topName}"/><text class="svg-t small" x="${axisX - 14}" y="${topY + 26}" text-anchor="end">${topName}</text>`);
+    parts.push(`<line class="string" data-string="upper" x1="${axisX}" y1="${topY}" x2="${fmt(particleX)}" y2="${fmt(particleY)}"/>`);
+    parts.push(`<line class="guide" data-axis="vertical" x1="${axisX}" y1="${topY}" x2="${axisX}" y2="${fmt(particleY)}"/>`);
+    parts.push(angleMarkSvg(axisX, topY, 56, -90, directionOf(axisX, topY, particleX, particleY), angleLabel, 'string'));
+    if (lengthLabel !== null) {
+      const sin = Math.sin((angle * Math.PI) / 180);
+      const cos = Math.cos((angle * Math.PI) / 180);
+      parts.push(`<text class="svg-t small" x="${fmt(axisX + 0.3 * (particleX - axisX) + 22 * cos)}" y="${fmt(topY + 0.3 * (particleY - topY) - 22 * sin + 8)}" text-anchor="start">${label(lengthLabel)}</text>`);
+    }
+    if (depthLabel !== null) parts.push(`<text class="svg-t small" x="${axisX - 14}" y="${fmt((topY + particleY) / 2 + 20)}" text-anchor="end" data-depth="${esc(depthLabel)}">${label(depthLabel)}</text>`);
+    directions.string = directionOf(particleX, particleY, axisX, topY);
+    directions.weight = -90;
+    directions.normal = 90;
+    if (table) {
+      const tableY = particleY + 11;
+      const hatch = [];
+      for (let x = axisX - 230; x <= axisX + 250; x += 22) hatch.push(`<line class="ground-hatch" x1="${fmt(x)}" y1="${fmt(tableY + 2)}" x2="${fmt(x - 14)}" y2="${fmt(tableY + 16)}"/>`);
+      parts.push(`<g class="surface table" data-table="smooth"><line class="ground" x1="${axisX - 240}" y1="${fmt(tableY)}" x2="${axisX + 260}" y2="${fmt(tableY)}"/>${hatch.join('')}</g>`);
+    }
+  } else if (variant === 'bead-on-cone') {
+    const vertexY = 376;
+    const sin = Math.sin((angle * Math.PI) / 180);
+    const cos = Math.cos((angle * Math.PI) / 180);
+    particleX = axisX + 230 * sin;
+    particleY = vertexY - 230 * cos;
+    for (const side of [1, -1]) {
+      parts.push(`<line class="ground" data-wall="${side > 0 ? 'right' : 'left'}" x1="${axisX}" y1="${vertexY}" x2="${fmt(axisX + side * 300 * sin)}" y2="${fmt(vertexY - 300 * cos)}"/>`);
+    }
+    parts.push(`<circle class="body-particle" cx="${axisX}" cy="${vertexY}" r="5" data-point="V"/><text class="svg-t small" x="${axisX}" y="${vertexY + 34}" text-anchor="middle">V</text>`);
+    parts.push(`<line class="guide" data-axis="vertical" x1="${axisX}" y1="${vertexY}" x2="${axisX}" y2="${fmt(Math.min(particleY, vertexY - 300 * cos) - 20)}"/>`);
+    parts.push(angleMarkSvg(axisX, vertexY, 64, directionOf(axisX, vertexY, particleX, particleY), 90, angleLabel, 'cone'));
+    if (depthLabel !== null) parts.push(`<text class="svg-t small" x="${axisX - 14}" y="${fmt((vertexY + particleY) / 2 + 8)}" text-anchor="end" data-depth="${esc(depthLabel)}">${label(depthLabel)}</text>`);
+    directions.normal = directionOf(0, 0, -cos, -sin);
+    directions.weight = -90;
+  } else {
+    // banked: a road rising to the right at `angle`, the centre of the bend to the left
+    const tan = Math.tan((angle * Math.PI) / 180);
+    const sin = Math.sin((angle * Math.PI) / 180);
+    const cos = Math.cos((angle * Math.PI) / 180);
+    const [baseX, baseY, endX] = [70, 380, 660];
+    parts.push(`<polygon class="wedge" data-bank="${num(angle)}" points="${baseX},${baseY} ${endX},${baseY} ${endX},${fmt(baseY - (endX - baseX) * tan)}"/>`);
+    parts.push(angleMarkSvg(baseX, baseY, 70, 0, angle, angleLabel, 'bank'));
+    const contactX = 420;
+    const contactY = baseY - (contactX - baseX) * tan;
+    particleX = contactX - 28 * sin;
+    particleY = contactY - 28 * cos;
+    parts.push(`<rect class="body-block" data-body="car" x="${fmt(particleX - 46)}" y="${fmt(particleY - 28)}" width="92" height="56" transform="rotate(${fmt(-angle)} ${fmt(particleX)} ${fmt(particleY)})"/>`);
+    directions.normal = 90 + angle;
+    directions.weight = -90;
+    directions['up-slope'] = angle;
+    directions['down-slope'] = 180 + angle;
+    particleStart = 34;
+  }
+
+  // the centre of the circle and the radius
+  if (variant !== 'banked') {
+    const radius = particleX - axisX;
+    parts.push(`<ellipse class="guide" data-circle="path" cx="${axisX}" cy="${fmt(particleY)}" rx="${fmt(radius)}" ry="22"/>`);
+    // with a horizontal lower string the centre is B itself, already named
+    const centreIsB = variant === 'two-strings' && lowerAngle === 90;
+    if (!centreIsB) parts.push(`<circle class="body-particle" cx="${axisX}" cy="${fmt(particleY)}" r="5" data-point="centre"/><text class="svg-t small" x="${axisX - 14}" y="${fmt(particleY - 10)}" text-anchor="end">C</text>`);
+    if (radiusLabel !== null) {
+      // under the circle; inside a cone (whose wall runs under the particle) above the far half of it
+      const inCone = variant === 'bead-on-cone';
+      const dimY = inCone ? particleY - 56 : Math.max(particleY, lowestY) + 48;
+      const [fromX, toX] = inCone ? [axisX - radius, axisX] : [axisX, particleX];
+      const dropX = inCone ? fromX : particleX;
+      parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><line class="guide" x1="${fmt(dropX)}" y1="${fmt(particleY)}" x2="${fmt(dropX)}" y2="${fmt(dimY)}"/>`
+        + `<line class="axis" x1="${fmt(fromX)}" y1="${fmt(dimY)}" x2="${fmt(toX)}" y2="${fmt(dimY)}"/>`
+        + `<line class="axis" x1="${fmt(fromX)}" y1="${fmt(dimY - 9)}" x2="${fmt(fromX)}" y2="${fmt(dimY + 9)}"/><line class="axis" x1="${fmt(toX)}" y1="${fmt(dimY - 9)}" x2="${fmt(toX)}" y2="${fmt(dimY + 9)}"/>`
+        + `<text class="svg-t small" x="${fmt((fromX + toX) / 2)}" y="${fmt(inCone ? dimY - 12 : dimY + 32)}" text-anchor="middle">${label(radiusLabel)}</text></g>`);
+    }
+    parts.push(`<circle class="body-particle" cx="${fmt(particleX)}" cy="${fmt(particleY)}" r="11" data-point="particle"/>`);
+  }
+
+  for (const force of forces) {
+    const direction = directions[force.along];
+    const alongRoad = force.along === 'up-slope' || force.along === 'down-slope';
+    const start = alongRoad ? 54 : particleStart; // friction starts beyond the end of the car
+    const [x0, y0] = pointAt(particleX, particleY, start, direction);
+    const arrowLength = variant === 'two-strings' && force.along !== 'weight' ? 72 : PENDULUM_FORCE;
+    const [x1, y1] = pointAt(particleX, particleY, start + arrowLength, direction);
+    const sides = { string: 'right', 'lower-string': 'below' };
+    const side = sides[force.along] ?? ((variant === 'banked' || variant === 'two-strings') && force.along === 'weight' ? 'right' : null);
+    parts.push(arrowSvg(x0, y0, x1, y1, { kind: 'force', data: ` data-kind="force" data-force="${esc(force.label)}" data-along="${force.along}"` })
+      + labelBeyond(x1, y1, direction, force.label, { cls: 'alt', side }));
+  }
+  if (accelerationLabel !== null) {
+    const start = particleX - (variant === 'banked' ? 54 : particleStart);
+    const pull = variant === 'banked' ? PENDULUM_PULL : Math.min(PENDULUM_PULL, particleX - axisX - 30);
+    parts.push(arrowSvg(start, particleY, start - pull, particleY, { kind: 'acceleration', data: ' data-kind="acceleration" data-direction="centre" data-horizontal="true"' })
+      + `<text class="svg-t alt" x="${fmt(start - pull / 2)}" y="${fmt(variant === 'bead-on-cone' || variant === 'two-strings' ? particleY + 34 : particleY - 16)}" text-anchor="middle">${label(accelerationLabel)}</text>`);
+  }
+  const kinds = [...(forces.length ? ['force'] : []), ...(accelerationLabel === null ? [] : ['acceleration'])];
+  if (kinds.length) parts.push(keySvg(kinds, PENDULUM_HEIGHT - 12));
+  return wrap('conicalPendulum', { id, title, desc }, WIDTH, PENDULUM_HEIGHT, parts.join(''), ` data-variant="${variant}" data-angle="${num(angle)}"${table ? ' data-table="smooth"' : ''}`);
 }

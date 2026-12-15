@@ -1,7 +1,7 @@
 // One sample of each figure the Further Mechanics library adds (src/book/fmech/figure-lib.mjs), shared by the unit
 // test (test-unit/fmech-figures.test.mjs) and the browser spec (test/fmech-figures.spec.ts). A kind added in a later
 // batch adds its samples here before any page uses it (docs/further-mechanics-plan.md, stage E3).
-import { collisionLine, energyBars, forceGraph, circleFromAbove } from '../../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum } from '../../src/book/fmech/figure-lib.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
 
@@ -89,5 +89,53 @@ export const SAMPLES = {
     speedLabel: 'v',
     angleSwept: 40,
     ...meta('cc'),
+  }),
+  conicalPendulum: () => conicalPendulum({
+    angle: 40,
+    angleLabel: 'θ',
+    lengthLabel: 'l',
+    radiusLabel: 'r',
+    depthLabel: 'h',
+    forces: [{ label: 'T', along: 'string' }, { label: 'mg', along: 'weight' }],
+    accelerationLabel: 'a',
+    ...meta('cp'),
+  }),
+  conicalPendulumTable: () => conicalPendulum({
+    angle: 53,
+    angleLabel: 'θ',
+    lengthLabel: '0.5 m',
+    table: true,
+    forces: [{ label: 'T', along: 'string' }, { label: 'R', along: 'normal' }, { label: 'mg', along: 'weight' }],
+    accelerationLabel: 'a',
+    ...meta('ct'),
+  }),
+  conicalPendulumTwoStrings: () => conicalPendulum({
+    variant: 'two-strings',
+    angle: 50,
+    angleLabel: 'θ',
+    lowerAngle: 60,
+    lowerAngleLabel: '60°',
+    radiusLabel: 'r',
+    forces: [{ label: 'T_1', along: 'string' }, { label: 'T_2', along: 'lower-string' }, { label: 'mg', along: 'weight' }],
+    accelerationLabel: 'a',
+    ...meta('c2'),
+  }),
+  conicalPendulumCone: () => conicalPendulum({
+    variant: 'bead-on-cone',
+    angle: 40,
+    angleLabel: 'α',
+    radiusLabel: 'r',
+    depthLabel: 'h',
+    forces: [{ label: 'R', along: 'normal' }, { label: 'mg', along: 'weight' }],
+    accelerationLabel: 'a',
+    ...meta('cn'),
+  }),
+  conicalPendulumBanked: () => conicalPendulum({
+    variant: 'banked',
+    angle: 20,
+    angleLabel: 'θ',
+    forces: [{ label: 'R', along: 'normal' }, { label: 'mg', along: 'weight' }, { label: 'F', along: 'down-slope' }],
+    accelerationLabel: 'v^2/r',
+    ...meta('cb'),
   }),
 };
